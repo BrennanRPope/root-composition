@@ -4,11 +4,10 @@
 
 > **Names:** some words or symbols on this page (fused, wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 28 2026. Not versioned, not proved in Lean, not pushed to the repo. Round 2 of `spin-i-tie/`. Asked for by
-Brennan on a call: "keep chasing that", "having the very small clock that produces probability would be something that
-would unify things", "we've already done quite a bit of work on Bell's theorem ... just keep on hammering at it", then
-the torsion / Klein bottle idea, "if this one clock is time, it's literally time", a name for the idea and whether it
-already has one, and time "twisted like a helix" with "all the rest of space bent into time".*
+*Nov 28 2026. Not proved in Lean. Round 2 of `spin-i-tie/`. Questions: would a very small clock that produces
+probability unify things (building on the Bell's-theorem work already done)? Then the torsion / Klein bottle idea; if
+this one clock is time, is it literally time; a name for the idea and whether it already has one; and time "twisted like
+a helix" with "all the rest of space bent into time".*
 
 Checks: `checks.py` → `checks_output.txt` (**22 / 22 pass**; numpy, scipy, sympy; Monte Carlo where marked), results in
 `results.json`. Pictures: `figures.py` → `figures/` k1 to k7. Colour key: **blue = the operation's own reading; orange =
@@ -24,7 +23,7 @@ twisted spaces).
 can't make quantum chance on its own. A clock shared by two particles reaches the quantum 2√2 only if a signal passes
 between them (at least 0.41 bits per pair), and twisting time into a helix never changes the odds or the 2√2.**
 
-The version of Brennan's idea that survives every test here is already in the literature: a deterministic world with
+The version of the idea that survives every test here is already in the literature: a deterministic world with
 one global clock, nonlocal like Bohm's, where the Born rule is what you see when you can only read the clock coarsely
 (Valentini 1991). It has a known, testable prediction, but it is not specific to our operation.
 
@@ -34,7 +33,7 @@ one global clock, nonlocal like Bohm's, where the Born rule is what you see when
 > turn), and that wrapping is where the i and quantum chance come from. A twist in space or time would twist how the
 > clock wraps.**
 
-Working name: **the wrapped-clock hypothesis** (Brennan's to change). What the tests say about each clause:
+Working name: **the wrapped-clock hypothesis** (open to change). What the tests say about each clause:
 
 | Clause | Verdict | Where |
 |---|---|---|
@@ -52,19 +51,19 @@ Working name: **the wrapped-clock hypothesis** (Brennan's to change). What the t
 claims together. The closest pairs are Bohm with Valentini (deterministic, nonlocal, Born rule from coarse reading) and
 Wootters' ubit (one universal rotating hand that is the i).*
 
-| Prior work | What it shares with the idea | Where Brennan's version differs |
+| Prior work | What it shares with the idea | Where this version differs |
 |---|---|---|
 | **Page and Wootters (1983)** | The universe is frozen as a whole (H Ψ = 0), yet a part read against a clock evolves. One clock, made of the rest of the world | Quantum through and through, not deterministic; says nothing about where the odds come from |
-| **Connes and Rovelli, thermal time (1994)** | Time is the flow that a state itself generates (Tomita–Takesaki *modular* flow). It matches his word "modular", and the same object gives a part's probabilities and its time | The clock is derived from the quantum state, not a deterministic root, and nothing is "wrapped" |
+| **Connes and Rovelli, thermal time (1994)** | Time is the flow that a state itself generates (Tomita–Takesaki *modular* flow). It matches the idea's word "modular", and the same object gives a part's probabilities and its time | The clock is derived from the quantum state, not a deterministic root, and nothing is "wrapped" |
 | **Stueckelberg; Horwitz and Piron (1941, 1973)** | One universal evolution parameter τ for everything, separate from each object's own time coordinate | Ordinary quantum mechanics on top; no account of chance or of the i |
 | **de Broglie's internal clock (1924)** | Every particle carries a clock ticking at mc²/h, and waves come from keeping the clocks in phase | One clock per particle, not one for everything |
 | **Klein (1926), the fifth-dimension circle** | Motion around a small extra circle shows up as a phase; the wrapping is what quantizes charge | Per-charge phase on an extra circle, not time, and no probability |
 | **Bohm (1952) with Valentini (1991)** | Deterministic at the root, one global configuration; the Born rule is the equilibrium you see when you can only read things coarsely, like heat death | Nonlocal (forced by Bell). The clock isn't singled out as the source of the i |
-| **'t Hooft, cellular automaton (2016)** | Deterministic at the root; a step-k → k+1 mod n "cogwheel" is a quantum system with evenly spaced energies (Brennan's "mod operator") | Escapes Bell by superdeterminism (settings tied to the past); Born rule claimed from the ontological basis |
+| **'t Hooft, cellular automaton (2016)** | Deterministic at the root; a step-k → k+1 mod n "cogwheel" is a quantum system with evenly spaced energies (the idea's "mod operator") | Escapes Bell by superdeterminism (settings tied to the past); Born rule claimed from the ontological basis |
 | **Hestenes, zitterbewegung (1990)** | The i in Dirac's equation read as a real rotation (the spin plane) of an internal clock at 2mc²/ħ | Per particle, and it picks a direction in space (the same problem T2 finds) |
 | **Aleksandrova, Borish and Wootters, the ubit (2013)** | One universal real rotating hand that touches everything; when it spins fast, complex quantum mechanics comes out. This is "one clock everywhere is where the i comes from" | Doesn't give the Born rule, and the model is nonlocal |
 
-So: **no one of them says the whole thing**, but every clause has a well-known home. Brennan's own contribution is
+So: **no one of them says the whole thing**, but every clause has a well-known home. This page's own contribution is
 the combination, and the wording "the odds are the clock seen mod a turn".
 
 ## Part A · a clock in place of the energy zero (why-i's A4)
@@ -150,7 +149,7 @@ information causality (Pawłowski et al. 2009), as the earlier page found.
   With a mirror instead of a turn it is the non-orientable, Klein-bottle kind. In imaginary (Euclidean) time it is a
   thermal circle with a rotation chemical potential, e^(−β(H − ΩJ)). In real time a closed time circle means closed
   timelike curves (Gödel-type), which is why the closed case is usually treated in imaginary time.
-- **Open (Brennan's helix):** space turns steadily as time runs, never closing. Locally that is a rotating frame; for
+- **Open (the time helix):** space turns steadily as time runs, never closing. Locally that is a rotating frame; for
   the whole cosmos it is a rotating universe (Gödel 1949 is the famous exact one). The helix is the circle's universal
   cover, as `probability-entanglement/` §7 already notes for the operation's lift log(1 + x).
 - **Concentrated on a line:** a spinning cosmic string, where going round it shifts time by a fixed amount (Deser,
@@ -193,7 +192,7 @@ the cosmos to turn at most about 10⁻²⁸ rad/s; one radian per Hubble time is
   about 10⁻²⁸ rad/s, under 5 × 10⁻¹¹ rad over the universe's whole age. A pitch of one radian per Hubble time is excluded
   20 billion times over. The fast helix is internal (Compton), and its pitch is set by each particle's mass.
 
-**Does some pitch single itself out?** (Brennan: "there will be a twist that exactly matches our universe".) Three
+**Does some pitch single itself out?** (The hunch: one twist exactly matches our universe.) Three
 twists are special by structure: **half a turn** (spin-½ gets i), **a full turn** (the spinor sign; fermions'
 antiperiodic ladder) and **the mirror** (Pin±; ruled out for space by the weak force in `klein-universe/`). Among steady
 helices the data force the cosmic pitch to be essentially zero, and the internal pitch differs for every particle. So no

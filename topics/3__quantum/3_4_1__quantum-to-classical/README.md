@@ -4,10 +4,9 @@
 
 > **Names:** some words or symbols on this page (⊕, rung, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Nov 25, 2026. Asked for by Brennan on a voice call ("is there any way to use our paths to show how the quantum
-mechanical effects aggregate into real world sized laws"), then widened with his yes to path sums as aggregate
-functions ("is this already a whole branch of math?"). Checks: `checks.py` → `checks_output.txt`, **36/36 pass**
-(numpy, scipy, sympy). Pictures: `figures.py` → `figures/`. Pushed to the repo Nov 25 as a DRAFT so it isn't lost; CI runs `checks.py`.
+Nov 25, 2026. The question: can our paths show how quantum mechanical effects aggregate into real-world-sized laws?
+Then widened to path sums as aggregate functions: is this already a whole branch of math? Checks: `checks.py` → `checks_output.txt`, **36/36 pass**
+(numpy, scipy, sympy). Pictures: `figures.py` → `figures/`. Added Nov 25 as a DRAFT; CI runs `checks.py`.
 
 Builds on, and does not repeat: `why-i/` section 5 (a chain of steps is a product integral; Feynman's case is the dial
 k = −i/ħ; Wick rotation as a turn of the dial), `why-i/e-i-pi/chain-resolves/` (stationary phase for the oscillator,
@@ -74,9 +73,9 @@ every path through each midpoint.
   independently.
 - *Ours (negative result):* the two readings of k are different quantities composed, not one dial.
 
-## 4. Path sums as aggregates: the database view (his widened question)
+## 4. Path sums as aggregates: the database view (the widened question)
 
-Brennan's database picture is exactly right and is a whole branch of math. A path sum is "multiply along each path,
+The database picture is exactly right and is a whole branch of math. A path sum is "multiply along each path,
 aggregate over paths" (a GROUP BY over paths), and the rules it needs are a **semiring**: an "and" (⊗, along a path) that
 distributes over an "or" (⊕, across paths). Swap the pair and the same computation answers a different question.
 
@@ -130,7 +129,7 @@ Karvounarakis and Tannen, PODS 2007): compute one polynomial over the paths and 
   height flow's "fades like 2/height" is Kolmogorov's 1938 law for a critical tree, 2/(σ²n) with σ² = 1 (E2;
   simulation agrees, E3).
 - Two heights is a set of nonempty sets: Bell numbers, the GROUP BY of a set (E4; already on the combinatorics page).
-  So Brennan's "aggregate over a set of a set" is literally rung 2 of the height flow.
+  So an "aggregate over a set of a set" is literally rung 2 of the height flow.
 - Fractional heights: the half-height E^{1/2} has coefficients of both signs (1/4, 1/48, 0, 1/3840, −7/92160, …; E9)
   and a divergent series (Baker 1958), so no plain continuous-time family-tree reading is claimed.
 - **Renormalization.** The 1-D Ising chain's own zoom-out is linear (u = −ln tanh K doubles per 2× zoom, E8), not

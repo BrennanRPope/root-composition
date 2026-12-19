@@ -5,7 +5,7 @@
 ## What this is
 
 Multiplying two series term by term, used to prove exp (a + b) = exp a · exp b and exp x · exp (−x) = 1 exactly, on
-numbers made of brackets of fractions. Brennan, Dec 12, 2026: "Yes, after caching". Status: working. Parent:
+numbers made of brackets of fractions. Started Dec 12, 2026, after caching. Status: working. Parent:
 [9.2.5.4 Limits](../README.md); the step before is [9.2.5.4.3 Equality of numbers](../9_2_5_4_3__equality/README.md).
 Lean: [`Lean_9_2_5_4_4__SeriesProduct.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_4__SeriesProduct.lean),
 core Lean only, no `sorry`.

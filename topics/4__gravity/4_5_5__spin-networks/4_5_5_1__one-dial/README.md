@@ -8,8 +8,8 @@
 > u² = +1, dual with ε² = 0, quaternion). "Turn" is a rotation, "boost" a change of speed. See
 > [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md).
 
-Brennan, Dec 1, on a call, after hearing that only 3 + 1 spacetime has a symmetry that is one complex dial, and that
-nothing yet explained why the dial is single: "Let's dig into why there would only be one single complex dial."
+Question (Dec 1): only 3 + 1 spacetime has a symmetry that is one complex dial, and nothing yet explained why the dial
+is single. Why would there be only one single complex dial?
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **12 of 12 pass** (numpy, about 0.4 s).
 Pictures: [`figures.py`](figures.py) → [`figures/`](figures/). Lean:

@@ -15,9 +15,9 @@ Read literally today, the operation's tie Λ = 3/L² (L the curvature radius of 
 5. **Torsion is not the miss today (C6).** In Einstein–Cartan, torsion lives only inside spinning matter and adds a term falling as a⁻⁶, not a⁻² like curvature. To spare nucleosynthesis it must be below 6e−22 today, about 10²¹ times too small.
 6. **Torsion can supply the moment of rest (C7).** With the spin term, a toy universe bounces (H = 0) at high density, where ordinary matter never stops. At a closed bounce the tie holds with Λ read as the effective density; in flat space it says nothing.
 
-## Known vs his
+## Known vs new
 - Known: closed de Sitter and its Euclidean 4-sphere; the no-boundary proposal (Hartle & Hawking 1983); inflation diluting curvature; closed vs open as a test of eternal inflation (Kleban & Schillo 2012, arXiv:1202.5037); Einstein–Cartan spin bounces (Poplawski, e.g. arXiv:1111.4595).
-- His: reading the operation's tie as the waist condition of the Wick-rotated universe, so that the curvature miss and the horizon-dial miss are one identity used away from its moment of rest, and the operation predicts closed space.
+- New here: reading the operation's tie as the waist condition of the Wick-rotated universe, so that the curvature miss and the horizon-dial miss are one identity used away from its moment of rest, and the operation predicts closed space.
 
 ## Does it open a lead?
 A narrow one. It turns a 625σ miss into a consistent reading with one sign prediction (closed), which is the no-boundary prediction already on the books. It is only measurable if inflation ran barely longer than the minimum (dN between 2.9 and 4.6). Torsion as today's twist is ruled out.

@@ -5,8 +5,8 @@
 ## What this is
 
 cos (π/2) = 0 and sin (π/2) = 1 for π the number built from Gregory's sums, and so cos π = −1 and sin π = 0: π is
-where cos reaches its lowest value and turns. It is step 4 of 4 of the plan Brennan approved on Dec 13, 2026 ("Build
-it in that order") after asking "Let's prove that pi is the turning point of cos". Status: working. Parent:
+where cos reaches its lowest value and turns. It is step 4 of 4 of a plan set on Dec 13, 2026 to
+prove that π is the turning point of cos. Status: working. Parent:
 [9.2.5.4 Limits](../README.md); builds on [9.2.5.4.7 π](../9_2_5_4_7__pi/README.md),
 [9.2.5.4.10 cos and sin of a number](../9_2_5_4_10__cos-of-a-number/README.md) and
 [9.2.5.4.11 Gregory's sum is the angle of 1 + ix](../9_2_5_4_11__gregory-angle/README.md). Lean:

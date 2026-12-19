@@ -10,11 +10,10 @@ from AM–GM for n numbers plus one new candidate move, **yield bases ordered li
 [`Lean_9_2_5_3_13__GolfYoung.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_13__GolfYoung.lean), core Lean only, no `sorry`. The list of
 bounds this round is building toward is [docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md).
 
-*Dec 12, 2026 (move set 2.0, Brennan: "Drop those that you choose"):* the candidate yield bases ordered like powers was dropped as a copy (Mathlib's `le_of_pow_le_pow_left₀`); its lemma is now `le_of_pow_succ_le_pow_succ`. See [MOVES-VS-MATHLIB.md](../../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
+*Dec 12, 2026 (move set 2.0, copies of existing Lean or Mathlib facts dropped on review):* the candidate yield bases ordered like powers was dropped as a copy (Mathlib's `le_of_pow_le_pow_left₀`); its lemma is now `le_of_pow_succ_le_pow_succ`. See [MOVES-VS-MATHLIB.md](../../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
 
-*Dec 11, 2026, 9:37 to 9:40 PM CT.* Brennan, on a call, relayed: "I really also want to make sure we're using the
-new proof language we're building ... we started on this plan of doing like bounds"; "I think we're gonna have to
-build it up from proving different things, the pieces, from other proofs." Then: "Perfect. Let's do it."
+*Dec 11, 2026.* The next bounds hole, written in the new proof language: the bounds are built up from pieces, each
+proved on its own and reused by later proofs.
 
 **The result.** Young's inequality for every pair of rational conjugate exponents (`young`), proved globally: no
 case split. Over the fractions, 1/p + 1/q = 1 means p = (m + n)/m and q = (m + n)/n for whole m and n, and with

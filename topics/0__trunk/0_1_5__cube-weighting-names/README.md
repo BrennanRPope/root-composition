@@ -9,7 +9,7 @@ coordinate L_k = log(1 + kx)/k is exactly the series in Hoffman's log map, so th
 weight-k quasi-shuffle algebra, and our dial k is Yamamoto's t, which slides multiple zeta values (k = 0) to
 multiple zeta-star values (k = 1).
 
-Asked by Brennan ("Yes", Nov 27, to the naming check S2 from `closed-leads-revisit/`). The lead came from
+This page runs the naming check S2 from `closed-leads-revisit/` (Nov 27, 2026). The lead came from
 `boolean-lattice/`, which left "the k^(m−1) weighting may be one of Diehl, Ebrahimi-Fard and Tapia's deformed
 quasi-shuffles" unchecked.
 

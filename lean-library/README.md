@@ -325,7 +325,7 @@ Dynamics.pow_mul_R, because its later proofs use it and it does not import Dynam
 FractionalPowerset (11) was written without a toolchain and compiled unchanged, with no
 imports and no exact twins; it builds after the biology files.
 GeneralRelativity (28) imports only Base and builds last. Written and compiled in the same
-session: the dial's boosts close on −q·rotation, PPN fractions for dial-only theories, the river
+pass: the dial's boosts close on −q·rotation, PPN fractions for dial-only theories, the river
 facts (deficits are circle inverses, horizon at the wall, β = γ = 1 remainders, Friedmann as
 Newton, Gravity Probe B's factor), and the b = −a/2 step behind G = R − ½Rg.
 CounterexampleMap (24 theorems) was written without a toolchain and builds after

@@ -14,7 +14,7 @@ Status: not reviewed, not published. Picked up from lead R1 in
 
 The height flow's one rung step is the critical Poisson(1) branching process: each individual has a Poisson(1)
 number of children. Its generating function is f(s) = e^(s−1); with x = s − 1 it is the rung step
-g(x) = e^x − 1. Brennan asked whether this process can be run in **continuous** time (every real step size t),
+g(x) = e^x − 1. The question is whether this process can be run in **continuous** time (every real step size t),
 only in **rational** steps (½, ⅓, ⅔ ...), or only in **whole** steps.
 
 For a branching process this is a named question, *embeddability* (Karlin and McGregor, 1968): a whole-step

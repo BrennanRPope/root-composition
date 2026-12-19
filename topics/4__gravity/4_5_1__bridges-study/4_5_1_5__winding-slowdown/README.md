@@ -2,7 +2,7 @@
 
 **Tree [4.5.1.5-S](../../../../docs/TREE.md)** · solid · 4 Gravity, spacetime, time › 4.5 Quantum-gravity bridges
 
-Status: not checked by anyone outside this project. Brennan's picture: each clock's line is the centre of a helix; its quantum phase winds around it at E/ħ.
+Status: not checked by anyone outside this project. The picture: each clock's line is the centre of a helix; its quantum phase winds around it at E/ħ.
 
 ## Result
 

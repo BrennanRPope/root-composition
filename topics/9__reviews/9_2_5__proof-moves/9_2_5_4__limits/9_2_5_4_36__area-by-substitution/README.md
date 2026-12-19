@@ -4,7 +4,7 @@
 
 ## What this is
 
-Step 2 of 5 toward Γ(1/2)² = π (Brennan's ask, Dec 14, 2026: "Start Γ(1/2)² = π"). A new candidate move, yield
+Step 2 of 5 toward Γ(1/2)² = π (started Dec 14, 2026). A new candidate move, yield
 equal area by substitution, and with it: turning keeps the angle area, and the area under 1/(1 + s²) from 0 to 1
 is π/4, with π the number from Machin's brackets ([9.2.5.4.7](../9_2_5_4_7__pi/README.md)). Builds on step 1,
 [9.2.5.4.35](../9_2_5_4_35__angle-area/README.md). Status: working. Parent: [9.2.5.4 Limits](../README.md). Lean:

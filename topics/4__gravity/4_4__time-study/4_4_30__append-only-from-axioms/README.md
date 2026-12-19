@@ -8,7 +8,7 @@
 > μ is axiom 5's (see [AXIOMS.md](../../../../docs/AXIOMS.md)), not a measure. "The wall" is where a write can't be
 > undone. See [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md).
 
-*Dec 3, 2026.* Brennan picked this gap to try first ("Append-only log") when ranking what keeps Reality Check's
+*Dec 3, 2026.* This gap was picked to try first when ranking what keeps Reality Check's
 "causes before effects" (L4) and "information is preserved" (T4) at partly. Both lean on C25, an open hypothesis:
 the universe is an append-only log of steps of the operation, nothing is erased away from the wall, entropy is how hard
 the scattered record is to read back, and time's arrow is that difficulty. The question here: how much of C25 follows

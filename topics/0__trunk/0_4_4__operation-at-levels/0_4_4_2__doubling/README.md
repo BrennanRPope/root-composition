@@ -2,9 +2,9 @@
 
 **Tree [0.4.4.2-S](../../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.4 The operation at more levels · round 2 of [0.4.4](../README.md) · bound (C124) · also at [7.1.4](../../../7__pure-math/7_1_4__clifford/README.md) (Clifford) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Dec 8, 2026 (main chat): "Octonions should fit", then "Try the doubling". Then: "Also, what about
-biquaternions and vectors?" and "Add both"; "Add the Jordan test"; "I'm really interested in seeing how sedenions
-might help our theory".
+Questions (Dec 8, 2026): the octonions should fit, so does the doubling construction bring them in? What about
+biquaternions and vectors (both added)? This round also adds the Jordan test, and asks how the sedenions might help
+the theory.
 
 Lean: [`Lean_0_4_4_2__Doubling.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4_2__Doubling.lean)
 (43 theorems, no `sorry`, over any commutative ring, so over fractions). Checks: [`checks.py`](checks.py) →
@@ -42,7 +42,7 @@ is safe.
 
 **What octonions need beyond the axioms.** Axiom 7 asks that meetings group. Octonions meet that only two at a
 time. To count them as cell values, axiom 7 would read "meetings of two values group". That is an axiom change, so it
-waits for Brennan. Until then they stay where C116 put them, now with the exact reason (C124).
+is pending review by the maintainer. Until then they stay where C116 put them, now with the exact reason (C124).
 
 ## Biquaternions: the other way to double
 
@@ -119,7 +119,7 @@ without a light cone. Whether that has a physical reading is open; nothing here 
 
 ## Open
 
-- Axiom 7 loosened to "meetings of two group" would let octonions in as cell values. Brennan's call.
+- Axiom 7 loosened to "meetings of two group" would let octonions in as cell values. Pending review by the maintainer (an axiom change).
 - The Albert algebra identity in Lean (27 parts; needs a better normal form than the ring solver's).
 - A physical reading of the sedenion wall level, if any.
 

@@ -4,7 +4,7 @@
 
 ![Edge pieces](figures/ep1_edge_pieces.png)
 
-**Question (Brennan):** do the extra gauge pieces at a horizon (the "edge modes" flagged in `../4_4_18__winding-twist/`) change the count of 2 states per step? Earlier work was checked first: no page had tested this, and `../4_4_1__g-weakness/` and `../4_4_2__one-equation/4_4_2_7__sharpen/` both use 2.
+**Question:** do the extra gauge pieces at a horizon (the "edge modes" flagged in `../4_4_18__winding-twist/`) change the count of 2 states per step? Earlier work was checked first: no page had tested this, and `../4_4_1__g-weakness/` and `../4_4_2__one-equation/4_4_2_7__sharpen/` both use 2.
 
 **Answer:** not the winding count, but maybe the step.
 - The edge pieces never wind or twist, so the 2 winding states per step stay 2.

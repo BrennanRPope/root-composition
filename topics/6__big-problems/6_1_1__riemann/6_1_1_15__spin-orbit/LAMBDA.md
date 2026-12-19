@@ -1,6 +1,6 @@
 # DRAFT · Can the zeros-as-spins picture force Λ ≤ 0? (Nov 27, 2026)
 
-Asked for by Brennan on a voice call ("Let's investigate that."), following the spin–orbit page
+Follows the spin–orbit page
 (`README.md` here). Script: `squeeze.py` → `squeeze.json`, `figures/fig_squeeze.png`. Uses the rewind snapshots
 from `../6_1_1_10__known-tools/`. Checks: `checks.py` S1–S4 (added to this folder's checks).
 

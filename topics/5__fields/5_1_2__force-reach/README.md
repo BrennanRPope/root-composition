@@ -4,13 +4,13 @@
 
 > **Names:** some words or symbols on this page (rung, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 26, 2026. Brennan asked on a voice call (recorded as his words): "Is it possible that the distance of force... gravity versus weak nuclear force or strong nuclear force. Are those distances somehow one dial?" He said yes to looking for a dial that plays the carrier-mass role, then added: "Or it might be two dials, if you're saying there are two different forces at work."*
+*Nov 26, 2026. Question: are the reaches of the forces (gravity against the weak or strong nuclear force) somehow one dial? The search looks for a dial that plays the carrier-mass role, with the alternative in view that it might be two dials if two different things are at work.*
 
 Checks: `checks.py` → `checks_output.txt`, **41 / 41 pass** (numpy, scipy, sympy, mpmath; about 7 s), including a 30-digit polishing step (part P). The first run had 6 failures, all in my own setups or claims; each was fixed by correcting the setup or the claim (list at the end). Pictures: `figures.py` → `figures/f1` to `f8`. Lean: `lean/ForceReach.lean`, 8 theorems, **not compiled** (no Lean toolchain here); every statement checked true by `lean/check_statements.py`.
 
 ## The result in two sentences
 
-**It's two dials, as Brennan guessed.** The reach of a force with a massive carrier (the weak force, and the nuclear force between protons and neutrons) is set by one reading of our base dials, the carrier mass m with m² = Δ/4, which is minus our curvature reading; the reach of the quark force is set by a different dial, how many open directions the flux can spread into (the dimension dial at D = 1, a flux tube).
+**It's two dials, as the alternative guessed.** The reach of a force with a massive carrier (the weak force, and the nuclear force between protons and neutrons) is set by one reading of our base dials, the carrier mass m with m² = Δ/4, which is minus our curvature reading; the reach of the quark force is set by a different dial, how many open directions the flux can spread into (the dimension dial at D = 1, a flux tube).
 
 The two meet in one known model: a mass that screens the field sideways, acting on flux that cannot end, squeezes it into a tube whose width (2/m) and tension (about m²) come from that same mass. So the honest picture is **one continuous dial (mass) and one dimension dial, linked by a yes/no switch: can the flux end, or must it be kept?**
 
@@ -117,7 +117,7 @@ One nuance worth keeping: with real light quarks the tube breaks (a quark–anti
 | **Same reading Δ: gap on the circle side (Yang–Mills page), screening on the line side (here)** | | **New here (framing)** |
 | **One reading D_eff for all three behaviours; two dials plus a keep/end switch** | the pieces are known | **New here (framing)** |
 
-Brennan's two-dial guess, checked: right. The weak force's reach is a mass; the quark force's reach is a geometry of the flux (one open direction). In the best-known model they share the mass, and Fradkin–Shenker says the two regimes can be smoothly connected, so "two dials with a link" is the fair description, not "one dial".
+The two-dial guess, checked: right. The weak force's reach is a mass; the quark force's reach is a geometry of the flux (one open direction). In the best-known model they share the mass, and Fradkin–Shenker says the two regimes can be smoothly connected, so "two dials with a link" is the fair description, not "one dial".
 
 ## What this does not do
 

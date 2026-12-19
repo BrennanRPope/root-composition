@@ -1,7 +1,7 @@
 # Contributors
 
-Who has worked on Root Composition, and how credit is kept. Taken from the open math collaborations (Brennan,
-Dec 1, 2026: one of the six Polymath patterns), with one change: the Polymath projects published under a single
+Who has worked on Root Composition, and how credit is kept. Taken from the open math collaborations (Dec 1,
+2026: one of the six Polymath patterns), with one change: the Polymath projects published under a single
 shared pen name, but here credit goes to people by name, result by result.
 
 ## People

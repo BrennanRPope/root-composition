@@ -86,7 +86,7 @@ too (unproven Dec 1, 2026):
 - **Anyone can sum up.** When a discussion gets long, anyone may post a short "where this stands" summary.
 - **Criticise the argument, not the person.** Be polite and constructive; the [code of conduct](CODE_OF_CONDUCT.md)
   applies.
-- **Say where an idea came from.** Brennan's own hunches are kept in [docs/INTUITIONS.md](docs/INTUITIONS.md) as part
+- **Say where an idea came from.** The working conjectures that steer the project are kept in [docs/INTUITIONS.md](docs/INTUITIONS.md) as part
   of the story, misses included. A discussion that steers the work is linked from the page it led to, and the
   people in it are credited there and in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
@@ -112,11 +112,20 @@ missing on your machine is reported as skipped; CI installs the libraries and ru
 
 The project's first design principle is to build on published work, and most of the rules below come from it.
 
+The reason behind each standing rule, and the date it was adopted, is in [docs/DECISIONS.md](docs/DECISIONS.md).
+
+### Write for contributors
+
+Every page is written for an outside contributor or researcher. State goals, decisions, results and open questions
+the way the project would state them to someone joining it: no quotes of individuals, no call or chat notes, no
+personal remarks, and no notes addressed to whoever works on the page next. Where work is unfinished, give it a
+"Next steps" or "Future work" section. The journey of a result, misses included, is welcome; tell it as the steps
+that were taken.
+
 ### Build on published work first
 
 Follow the existing literature wherever possible: its names, notation, conventions and results. Don't invent new ones.
 Anything that goes beyond the literature is welcome, but it has to be labeled clearly as new.
-Brennan's words: "I prefer to use existing work to try to figure this out as opposed to just inventing new stuff."
 
 - Every claim is marked **known** (with the published work it rests on) or **new**, labeled plainly. The running tally
   [docs/KNOWN-VS-NEW.md](docs/KNOWN-VS-NEW.md) does this for the whole project; a write-up can also carry its own
@@ -125,7 +134,7 @@ Brennan's words: "I prefer to use existing work to try to figure this out as opp
   means something else elsewhere, [NAMING-COLLISIONS.md](docs/NAMING-COLLISIONS.md) says so.
 - When an idea turns out to be a case of an existing theory, say so and use that theory's language.
 
-### The other design principles (Brennan, Nov 26, 2026)
+### The other design principles
 
 - **New facts go to the goals.** Try each not-in-print result against quantum gravity and the theory of everything
   first, then the Millennium problems, and record the outcome in `topics/9__reviews/9_3_4__new-facts-levers/`.
@@ -134,36 +143,32 @@ Brennan's words: "I prefer to use existing work to try to figure this out as opp
   record useful links in `topics/9__reviews/9_1_4__mathlib-map/`.
 - **Watch for new dials** in the Root Composition vein, and add any you find to the dial map.
 
-### How results are made and labeled (Brennan, Dec 1, 2026)
+### How results are made and labeled
 
 - **Prove it in Lean as soon as it is exact.** Any piece of the model clear enough to state as a theorem goes into
-  Lean right away (Brennan: "the more we can prove um, strongly, the better"). Numerical checks are one-time runs
+  Lean right away. Numerical checks are one-time runs
   with saved output and a picture, kept out of CI so CI stays quick. Every report says which parts went into Lean and
   which stayed numerical.
 - **Write the rule-it-out test first.** Before a run, write down what result would kill the idea, then run it, and
-  keep the negatives (Brennan: "It's a lot like test-driven development").
+  keep the negatives, as in test-driven development.
 - **Let the moves pick the number system.** Before calculating, write the moves the problem makes, square each, and
   read the sign: a move that squares to −1 (or Δ = p² + 4q < 0) wants complex numbers, +1 (Δ > 0) split, 0 dual;
   moves that stop commuting but still group want the quaternions or the four-part join; moves that fail to group are
   octonion territory, outside the operation. Read results back as reals. The rule, the job of each system and worked
-  examples are on [0.4.4.1](topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md) (Brennan, Dec 4,
-  2026: picking the right number system should be "part of the main workflow").
+  examples are on [0.4.4.1](topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
 - **Ask before anything goes into the axioms or the core results.** A proved theorem does not change them by itself.
-  After each one, Brennan is asked whether and how to add it, with what that would change; pieces added by hand stay
-  marked *unproven* until they are derived (Brennan: "I do want to be asked if it should be"). Read
-  [docs/AXIOMS.md](docs/AXIOMS.md) before proposing any addition, update it in the same push as any addition Brennan
+  After each one, the maintainer decides whether and how to add it, with what that would change; pieces added by hand stay
+  marked *unproven* until they are derived. Read
+  [docs/AXIOMS.md](docs/AXIOMS.md) before proposing any addition, update it in the same push as any addition the maintainer
   approves, and add an entry to [docs/AXIOM-CHANGELOG.md](docs/AXIOM-CHANGELOG.md), the running list of every change
   to the axioms and core results, with what it fixed and what it broke.
 - **Keep one list of axioms.** Only [docs/AXIOMS.md](docs/AXIOMS.md) says how many axioms there are or lists them; every
-  other page links there, so a change to the axioms is made in one place (Brennan, Dec 2, 2026: "Doesn't that seem
-  like it'd be easier? To maintain?").
-- **Label every forced fit.** Trying a fit is fine, and a forced fit is never passed off as a result (Brennan: "we're
-  just trying to see how things fit, not trying to fit them... Sometimes you just have to try to fit them and then
-  see where it doesn't fit"). When a parameter, piece or form is chosen to match a target instead of derived, the page
+  other page links there, so a change to the axioms is made in one place and no other page goes out of date.
+- **Label every forced fit.** Trying a fit is fine, and a forced fit is never passed off as a result. When a parameter, piece or form is chosen to match a target instead of derived, the page
   is flagged **forced fit** on the tree and the claim in the `forced-fit` column of the claims table, each saying what
   was tuned, against what, and where it broke ([docs/TREE.md](docs/TREE.md)).
 
-### Saying no more than is shown (Brennan, Dec 16, 2026: "I just wanna make sure we're not over claiming anything"; then "Fix all 51")
+### Saying no more than is shown
 
 Six house rules from the Dec 15, 2026 review, one for each way a sentence here has said more than its evidence. A reviewer checks a change against them.
 
@@ -176,18 +181,18 @@ Six house rules from the Dec 15, 2026 review, one for each way a sentence here h
 
 Also: "not found in print" says which searches it rests on ("in the searches recorded on this page"); "new" in the novelty column means a real search found nothing, not that the reading is ours.
 
-### Test against observations, not against another theory's readings (Brennan, Dec 2, 2026)
+### Test against observations, not against another theory's readings
 
 When a page tests the theory against data, compare its predictions with what was observed, refitted with our own
 model where that is possible. Don't compare against a number someone already inferred from the data with general
 relativity or another theory (a mass fitted with Einstein's waveforms, a shadow size calibrated with Kerr simulations),
-because that number already assumes the answer. Brennan, on the GW250114 ringdown: "in the future, as a design
-principal, I don't want to do that again. If we can avoid it, in general". Where the raw data or the refit is out of
+because that number already assumes the answer. (An early reading of the GW250114 ringdown did this; the rule
+came out of that.) Where the raw data or the refit is out of
 reach, say so and mark the comparison as unproven, for example in a short "Raw or unproven" table on the page
 ([4.4.29.29](topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_29__spin-check/README.md) has one). Prefer
 quantities the other theory's reading can't move, like a ratio that cancels the fitted mass.
 
-### Write affine maps as y = mx + b (Brennan, Nov 30, 2026)
+### Write affine maps as y = mx + b
 
 When a page writes an affine map, use school algebra's letters: y = m·x + b, slope m, intercept b. The element a on
 dial k is the line with slope m = 1 + k·a (the lift) and intercept b = a. Where b would clash with the operation's second
@@ -221,8 +226,7 @@ of, before it counts as a result.
 6. **Lean proofs: no `sorry`, standard axioms only** (propext, Classical.choice, Quot.sound). `lean-library/build.sh`
    checks this for the core library through `Check.lean`, and the CI workflow runs it on every push and pull request,
    along with the framework checks. The Mathlib build workflow checks the mathlib edition on GitHub.
-   **No new use of choice** (Brennan, Dec 17, 2026: "I want everything in root composition to be constructive, and
-   not reliant on choice. That needs to be the new bar."): a new declaration in the core library may not reach
+   **No new use of choice**: a new declaration in the core library may not reach
    `Classical.choice`, directly or through what it uses (`by_contra`, `Classical.em`, `grind`, `omega` and core
    lemmas about `Rat` all do today). `#check_choice_free` in `Check.lean` fails the build otherwise; older
    declarations are on the to-do list `lean-library/tools/choice_known.txt`, which may only shrink. See
@@ -247,7 +251,7 @@ rule), page 1, and it is open. The number never changes; the mark moves:
 - **Forced fit (F flag):** beside any mark, for a page where a parameter, piece or form was chosen to match a target
   instead of derived. Mark it F in docs/TREE.tsv's `fit` column, add `· **forced fit**` to the tree header, and add a
   `## Forced fit` section (Tuned / Against / Where it broke). Claims use the `forced-fit` column of docs/claims.csv.
-  Trying a fit is welcome; labelling it is required (Brennan, Dec 1, 2026). Before proposing any addition to the operation
+  Trying a fit is welcome; labelling it is required. Before proposing any addition to the operation
   itself, read [docs/AXIOMS.md](docs/AXIOMS.md). Any change to the axioms or the core results also adds an entry on top of
   [docs/AXIOM-CHANGELOG.md](docs/AXIOM-CHANGELOG.md) in the same push.
 
@@ -295,8 +299,7 @@ A topic is one question, with its answer and its evidence, in one folder.
 3. **Add a check script,** `checks.py`, that tests every claim it can, and save its output next to it (see the next
    section).
 4. **Add the pictures** and the script that draws them (`figures.py` by convention). The script saves every
-   figure as a 256-colour palette PNG itself, when it makes it, so only small figures ever reach the repo (Brennan,
-   Dec 16, 2026: "put only the 256 color figures into the repo ... Whenever you're generating the figures").
+   figure as a 256-colour palette PNG itself, when it makes it, so only small figures ever reach the repo.
    With matplotlib, import the one shared saver, [tools/figure_save.py](tools/figure_save.py), and call
    `save_small(fig, path, dpi=..., bbox_inches=...)` where you would call `fig.savefig`:
 
@@ -305,8 +308,7 @@ A topic is one question, with its answer and its evidence, in one folder.
    from figure_save import save_small
    ```
 
-   Don't copy the saver into a script (Brennan, Dec 17, 2026: "anytime we see an inconsistency or an opportunity
-   for centralization, I want to take it"); the check below fails on a copy. An older script that still calls
+   Don't copy the saver into a script; the check below fails on a copy. An older script that still calls
    `savefig` straight to a PNG moves onto the saver when it is next changed.
 
    `tools/shrink_figures.py --check` in CI only catches a figure that slipped through (and a copied saver); it
@@ -319,8 +321,7 @@ A topic is one question, with its answer and its evidence, in one folder.
 7. **Keep large generated data out of git** (see [docs/DATA.md](docs/DATA.md)): commit the script that makes it, and a
    small summary file if the checks need one.
 
-**A README for every named effort** (Brennan, Dec 10, 2026: "any effort that we're doing that has a, a named piece
-should probably have a readme so that we could break it off into its own section later"). Every page, and every named
+**A README for every named effort**, so that any piece can later be split off into a section of its own. Every page, and every named
 piece of work inside one (a subfolder with its own checks, data or Lean, such as a referee's recheck or a follow-up
 study), has a README.md in its own folder. It opens with a short **What this is**: the purpose in two or three lines,
 the status, and links to the parent page and to the main page or file. Plain data folders (caches, raw downloads,
@@ -369,13 +370,11 @@ the figures.
 
 ## Lean proofs
 
-- Before suggesting or starting a proof of a known theorem, check the [proof index](docs/PROOF-INDEX.md)
-  (Brennan, Dec 11, 2026): it lists every known theorem the repo already proves, where, whether it is written in
+- Before suggesting or starting a proof of a known theorem, check the [proof index](docs/PROOF-INDEX.md): it lists every known theorem the repo already proves, where, whether it is written in
   moves yet, and the results proved more than once. When a proof lands, add or update its row in
   `docs/proof-index.tsv` in the same push and run `python3 tools/proof_index.py` (CI runs it with `--check`, which
-  also checks that every file and Lean name in the table exists). Don't delete a duplicate without Brennan's yes.
-- Each row of the proof index is a proof of one claim (Brennan, Dec 15, 2026: "take that same claim idea and put it
-  on the proofs"). A new row takes the next free id (P...), the claim it proves (an existing K row of
+  also checks that every file and Lean name in the table exists). Don't delete a duplicate without the maintainer's approval.
+- Each row of the proof index is a proof of one claim. A new row takes the next free id (P...), the claim it proves (an existing K row of
   `docs/supporting-claims.tsv`, or a new one with the next free K id), its route (`proof novelty`: known, reframing,
   unsure; new only after a literature search) and its scope (general, special case, value). A new move needs a row
   in `docs/move-labels.tsv` and a new field a row in `docs/fields.tsv`. Run `python3 tools/data_model.py --check`
@@ -458,7 +457,7 @@ Releases are made automatically, and cutting one is the maintainer's call. To cu
 [CHANGELOG.md](CHANGELOG.md), set the same number in [VERSION](VERSION) and in `version:` in
 [CITATION.cff](CITATION.cff), and push to main. The release workflow then tags it and publishes the GitHub release,
 and Zenodo archives that snapshot under a new permanent DOI. Pushes that leave VERSION unchanged make no release. An axiom change alone doesn't call for one: it goes to main
-when ready, and a release waits for a result worth announcing, on Brennan's word (Dec 15, 2026). The
+when ready, and a release waits for a result worth announcing, decided by the maintainer. The
 [version history](CHANGELOG.md#version-history) at the top of CHANGELOG.md lists every release with its DOI; once
 Zenodo mints a new one, add it there.
 

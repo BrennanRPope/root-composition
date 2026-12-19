@@ -6,7 +6,7 @@
 
 The link between the two kinds of area: a number curve's area ([9.2.5.4.16](../9_2_5_4_16__number-curves/README.md),
 from left sums) and a box area ([9.2.5.4.26](../9_2_5_4_26__box-areas/README.md), from floors and ceilings). The
-fourth part of the bridge to Γ written as ∫₀^∞ t^(s−1) e^(−t) dt (Brennan, Dec 14, 2026: "Yes, build those"), whose
+fourth part of the bridge to Γ written as ∫₀^∞ t^(s−1) e^(−t) dt (started Dec 14, 2026), whose
 u-side is a number curve and whose t-side is box heights. Status: working. Parent: [9.2.5.4 Limits](../README.md).
 Lean: [`Lean_9_2_5_4_27__CurveBoxes.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_27__CurveBoxes.lean), core Lean only, no `sorry`.
 

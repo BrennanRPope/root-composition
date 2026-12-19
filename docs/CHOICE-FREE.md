@@ -6,13 +6,13 @@ the check is on (a ratchet: the count can only go down); the older declarations 
 library's checks in [lean-library/Check.lean](../lean-library/Check.lean), beside [REAL-FREE.md](REAL-FREE.md); the
 to-do list is [lean-library/tools/choice_known.txt](../lean-library/tools/choice_known.txt). First case: the numbers
 of page [9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__constructive-reals/README.md),
-constructive reals (called computable reals until Dec 18, 2026, when Brennan said "Rename" once they could be built on fractions free of choice).
+constructive reals (called computable reals until Dec 18, 2026, when they were renamed once they could be built on fractions free of choice).
 
-## His words (Brennan, Dec 17, 2026)
+## The rule (Dec 17, 2026)
 
-"I want everything in root composition to be constructive, and not reliant on choice. That needs to be the new
-bar." On the numbers, the same call: "maybe right now they're computable reals, but then our target, our goal is
-constructive reals", and "maybe we should go the extra mile and make them actually constructive reals."
+Everything in Root Composition is to be constructive and not rely on choice; that is the bar for new work. For the
+numbers this means the computable reals were a step, and the goal is constructive reals: going the extra mile to make
+them actually constructive.
 
 ## The picture
 
@@ -66,7 +66,7 @@ their checked versions are in the library.
   So fractions built as pairs of whole numbers, compared by cross-multiplying, can be free of choice without
   rewriting arithmetic from scratch; it is lowest terms and the provers that bring choice in.
 
-## The plan, fundamental first (his order rule)
+## The plan, fundamental first (the order rule)
 
 1. **The ratchet** (on): no new use, count reported every build.
 2. **Sets and foundations** (branch 0.1 and 7.1.5): define fused addition and multiplication and the circle
@@ -116,7 +116,7 @@ their checked versions are in the library.
   on the foundation and number pages (the rest need what it doesn't read yet, such as remainders of sums or
   nonlinear facts). Count: 6855 → 6811; most of those pages still use `grind` elsewhere, so the count falls as
   those go too.
-- **Dec 18, 2026: the class-level choices, and one grouping tactic** (step 2, on Brennan's yes, "Yes to both"). Three
+- **Dec 18, 2026: the class-level choices, and one grouping tactic** (step 2, approved by the maintainer). Three
   foundation pages picked a value out of an existence proof. The circle-operation field (page 0.1.1) now carries its
   way back as a map (F2), with 1/0 = 0 (F3) and undoing the undo (F4, the meadows' involution law, so 1/(1/a) = a
   needs no case split); its reciprocal and its `Lean.Grind.Field` are choice-free. Fused Peano carries its counting
@@ -146,7 +146,7 @@ their checked versions are in the library.
   (a product keeps its sign above zero, a product grows with one input, a reciprocal keeps its sign) now hold in any
   ordered field, fractions included, proved from the everyday facts without choice; so do a square is never negative,
   the discriminant's sign (page 9.2.5.2) and the alternating-sum bracket (page 9.2.5.3.14). The circle-operation field's F4
-  is now a test that says whether an element is on the wall (Brennan's pick, "Switch to zero test"), the way a
+  is now a test that says whether an element is on the wall (the maintainer's pick), the way a
   discrete field is stated; the meadows' rule it replaced, back (back a) = a, is proved from it (`back_back`).
 - **Dec 18, 2026: e's staircase in any ordered field.** Page 0.3.1's e (the staircase (1 + 1/n)ⁿ, the partial sums
   s N and their upper partners u N, and the floor and ceiling that trap e) now holds in any ordered field, proved with
@@ -156,7 +156,7 @@ their checked versions are in the library.
   stay computed at `Rat`. 43 names came off the list.
 - **Dec 18, 2026: brackets in any ordered field.** A number's brackets (page 9.2.5.4) now hold over any ordered type
   with a subtraction and a zero, so the order of numbers, equality, and e as a number (in any Archimedean ordered
-  field: every element has a whole number above it, a provisional class name, Brennan's call) are proved once for
+  field: every element has a whole number above it, a provisional class name, the maintainer's call) are proved once for
   every field. The number pages still use brackets of fractions (`Bracket Rat`). 30 names came off the list. One
   thing the move showed: core Lean's fraction subtraction and zero (`Rat.instSub`, `Rat.instOfNat`) carry proofs
   that reach choice, so a definition whose type names brackets of fractions now counts as reaching it; before, the
@@ -164,7 +164,7 @@ their checked versions are in the library.
   declaration's type and value, not the field types of a structure it names). Equality, the heights on an interval
   or a rectangle, Watson's setting and the whole number above Γ's argument were made generic or reworded so none
   went on the list; the gap in the check is worth closing when fractions move to our own (page 9.2.5.7).
-- **Dec 18, 2026: the number pages split into batches** (Brennan: "Split them"). The shared brief and the batch table are in [CHOICE-FREE-BATCHES.md](CHOICE-FREE-BATCHES.md).
+- **Dec 18, 2026: the number pages split into batches**. The shared brief and the batch table are in [CHOICE-FREE-BATCHES.md](CHOICE-FREE-BATCHES.md).
 - **Dec 18, 2026: arithmetic and equality of numbers in any ordered field.** Adding, flipping, scaling and
   multiplying numbers (page 9.2.5.4.2), the points a number's bracket holds, equality, the usual laws and the number
   from cuts that never cross (page 9.2.5.4.3) are now stated once over the ordered-field classes and proved with
@@ -199,8 +199,8 @@ their checked versions are in the library.
 - **Dec 18, 2026: computable reals over any ordered field.** Page 9.2.5.4.53's type takes its fractions as a
   parameter, `BracketComputableReal α`, so the quotient, its sums and products and its commutative-ring instance reach
   only `propext` and `Quot.sound`. `BracketComputableReal Rat` is the usual one; only core's fraction arithmetic under
-  it still reaches choice. All 38 of the page's names came off. The plan's rename to constructive reals waits on
-  Brennan's word.
+  it still reaches choice. All 38 of the page's names came off. The plan's rename to constructive reals waited on
+  the maintainer's approval.
 - **Dec 18, 2026: the last generic uses on pages 9.2.5.4.2 and 9.2.5.4.3.** exp 0 = 1, the terms and sums of exp
   at 1, eˣ's first lower end being nonnegative and (1 + x)² ≤ eˣ · eˣ now hold in any ordered field. 6 names came off.
   What stays on those pages is stated at fractions by nature (worked values to so many places, and e = exp 1, which
@@ -239,7 +239,7 @@ their checked versions are in the library.
   so the two pages share one definition. Cleanups found on the way: the deprecated `if_pos`/`if_neg`/`dif_pos`/`dif_neg`
   became `ite_eq_left`/`ite_eq_right`/`dite_eq_left`/`dite_eq_right` (four files), and ten proof-index rows that
   pointed at stale Dec 11 copies under `topics/7__pure-math/7_3_1__topology/lean/` now point at the library files
-  (the stale copies are left in place until Brennan says to delete them). Still on the list here: the proof-golf
+  (the stale copies were left in place until the maintainer approved deleting them). Still on the list here: the proof-golf
   `yield_zero_crossing_witness`, which is stated on core's `Rat` (even writing `0 < a` on `Rat` reaches choice), so it
   waits for the move onto the choice-free fractions; and the necklace proof of Fermat.
 - **The necklaces and infinitely many primes** (Dec 18, 2026; 6334 → 6325). Fermat by necklaces (page 9.2.5.3.6) no
@@ -250,7 +250,7 @@ their checked versions are in the library.
   exactly one member of a list without repeats, 1). On the proof golf page, infinitely many primes, the chain's link
   factor (`grind` → `constructive_ring`) and n! are free. Still listed there: `yield_zero_crossing_witness`, stated on
   core `Rat`, which waits for the fractions. The necklaces proof and `little_fermat` prove the same fact (rows P0455 and
-  P0646); the necklaces page was asked for by name ("Do the necklaces"), so neither is deleted without Brennan's word.
+  P0646); the necklaces page was asked for by name, so neither is deleted without the maintainer's approval.
 - **The worked values onto our fractions** (Dec 18, 2026; 6325 → 6303). The choice-free fractions (page 9.2.5.7) got
   a ceiling, `ceilNat` (the top divided by the bottom, rounded up), so they are Archimedean and every generic limit fact
   applies to them. The worked values of the limit pages are now stated on them and checked by `decide +kernel`: e to
@@ -273,8 +273,8 @@ their checked versions are in the library.
   With this, the complex numbers whose parts are computable reals built on our fractions (page 9.2.5.4.53) are free of
   choice: their ring laws and i·i = −1 check with `propext` and `Quot.sound` only. The page's `Rat` section is left for
   branch 7's turn.
-- **Dec 18, 2026: computable reals renamed constructive reals; old topology copies deleted.** Brennan's word: "Rename
-  and do both". `BracketComputableReal` is now `BracketConstructiveReal` (namespace `BracketConstructiveReals`, tactic
+- **Dec 18, 2026: computable reals renamed constructive reals; old topology copies deleted.** Both approved by the
+  maintainer. `BracketComputableReal` is now `BracketConstructiveReal` (namespace `BracketConstructiveReals`, tactic
   `bracket_constructive_real_ring`, page folder `9_2_5_4_53__constructive-reals`); every use in the library moved with it,
   and the doc comment keeps the old names. The three stale copies under `topics/7__pure-math/7_3_1__topology/lean/`
   are deleted; the library's copies in `lean-library/FusedAlgebra/Topics/Topology/` are the ones built and checked, and
@@ -282,8 +282,8 @@ their checked versions are in the library.
   count (`fermat_by_necklaces`, page 9.2.5.3.6), one proof per fact; its climb proof is in git history.
 - **Dec 18, 2026: the Archimedean class renamed for what it says.** `OrderedFieldFacts.Archimedean` is now
   `OrderedFieldFacts.WholeNumbersUnbounded` (every element has a whole number at or above it, the field saying which);
-  its doc comment names the Archimedean property as the familiar term. Brennan, on a call: "I want to avoid ego";
-  "it's just too much ego in math right now". Its `Rat` instance swapped names on the to-do list.
+  its doc comment names the Archimedean property as the familiar term. The project names things for what they
+  say, not after people ([DECISIONS.md](DECISIONS.md)). Its `Rat` instance swapped names on the to-do list.
 - **Dec 18, 2026: integrals, number curves and Γ's first steps in any ordered field** (batch A, pages 9.2.5.4.15 to
   9.2.5.4.25). The rules of the integral, curves whose heights are numbers, areas out to infinity, Γ at whole numbers
   and at fractions, the chain rule, Γ(s + 1) = s·Γ(s), Γ(kp/kq) = Γ(p/q), and powers t^(±p/q) now hold in any ordered
@@ -365,8 +365,8 @@ their checked versions are in the library.
   whose own lemmas still reach choice, so those wait on the move to fractions. Three slow files
   (`ShapeDirections`, `GravityProbeB`, `ChemStoichiometry`) and seven that hit Lean's recursion limit while being
   tried were left as they were.
-- **Dec 18, 2026: one proof per fact on the number pages (9.2.5.4.6 to 52, not 14 or 53).** Brennan: "I don't want
-  duplicate proofs, but I do want each step to have its equation and its geometry." The copies the batches found were
+- **Dec 18, 2026: one proof per fact on the number pages (9.2.5.4.6 to 52, not 14 or 53).** No
+  duplicate proofs, but each step keeps its equation and its geometry. The copies the batches found were
   merged, each leaving a one-line note naming the copy kept: the `max`/`min` facts of page 37 (`HalfSquare.le_max_left`,
   `le_max_right`, `max_le`, `max_eq_left`, `min_le_left`, `min_le_right`) now cite the parked `OrderedFieldFacts` copies on
   pages 25, 26 and 34 (`max_eq_right` and `lt_min` have no other copy and stay); page 41's `inv_le_inv_of_pos_le` became
@@ -378,7 +378,7 @@ their checked versions are in the library.
   `StirlingRemainder.cast_succ'` for core's `Semiring.natCast_succ`, `StirlingConstant.eq_of_mul_eq_one` for
   `OrderedFieldFacts.eq_of_mul_eq_one`). Each page that lost a proof lists the step in its README with its equation,
   what it does to the picture and the kept name (pages 10, 11, 22, 25, 37, 41, 42, 43). Identical-statement groups:
-  3 before, 0 after. Then, on his "the deletes seem reasonable especially if they are unused", unused page-local
+  3 before, 0 after. Then, with the maintainer's approval for deletes of unused code, unused page-local
   helpers on the same pages went: `IntegralRules.exists_common_grid` (page 15, on `Rat`, unused since batch A),
   `LogAll.size_sq` and `size_cases` (page 6), `GammaOfNumber.outerEnd_mono` (33), `GammaStepOfNumber.gridAt_pos` and
   `gapOn_end_congr` (34), `StirlingConstant.ceilStair_eq` (43) and `WatsonError.within_symm` (51). Named results stay

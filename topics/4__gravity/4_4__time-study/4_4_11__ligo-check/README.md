@@ -2,7 +2,7 @@
 
 **Tree [4.4.11-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not proved in Lean.** Follows `../4_4_10__kerr-lines/`. Brennan: "Yes" to checking the 2-state and
+**Not proved in Lean.** Follows `../4_4_10__kerr-lines/`. Checks the 2-state and
 3-state line ladders against published ringdown results for several LIGO events.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **5 of 5 pass**. Numbers in [`results.json`](results.json).
@@ -52,7 +52,7 @@ value (blue line). Top axis: the same scale as states per step, D = e^(α/4).*
 |---|---|---|
 | Area-step ringdown model and its LIGO–Virgo test | known | Foit–Kleban 2019; Laghi et al. 2021, arXiv:2011.03816 |
 | α = 4 ln D for D states per step | known form (Bekenstein–Mukhanov) | Bekenstein–Mukhanov 1995 |
-| The chain's count as the D behind α | **his ask; reading not lit-checked** | tally U23 |
+| The chain's count as the D behind α | **new here; reading not lit-checked** | tally U23 |
 
 Not a unification. No new dial.
 

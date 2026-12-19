@@ -2,8 +2,8 @@
 
 **Tree [6.1.1.1-O](../../../../docs/TREE.md)** · open · 6 Big open problems › 6.1 Riemann hypothesis
 
-**Nov 26 2026.** Part of Root Composition Theory, built on Fused Hyperoperation Algebra. Brennan picked this
-from three missing pieces ("Try the elliptic object"), then asked two follow-ups on the same call: whether our prime
+**Nov 26 2026.** Part of Root Composition Theory, built on Fused Hyperoperation Algebra. This page takes
+the elliptic object, one of three missing pieces, plus two follow-up questions: whether our prime
 work has a positivity like Lee–Yang's lined-up spins, and whether our precession results give a probe-spin picture.
 Both are folded in as section 7.
 Checks: `checks.py` → `checks_output.txt`, **31 of 31 pass** (24 math, 7 polish). Lean: `lean/Lean_6_1_1_1__EllipticObject.lean`,
@@ -137,7 +137,7 @@ Zeros are checked on the line up to 3·10¹²; the largest n anyone has computed
 - **Verdict:** the check passes on the known zeros (G14), but it can't add anything past what zero-checking has
   already verified.
 
-### 7. Positivity among primes, and a probe spin (Brennan's follow-ups)
+### 7. Positivity among primes, and a probe spin (follow-ups)
 
 **Lee–Yang's positivity is spins that like to line up** (a ferromagnetic coupling, J ≥ 0, between pairs). I looked
 for that among primes in our prime cube and its dial k, the k = −1 corner signs, the primes and number-theory-geometries

@@ -3,8 +3,8 @@
 **Tree [4.4.9-X](../../../../docs/TREE.md)** · **forced fit** · dead end, kept · 4 Gravity, spacetime, time › 4.4 The time study
 
 **Not proved in Lean.** Follows `../4_4_7__einstein/`, where the chain supplied three of Jacobson's
-inputs but not η, the entropy per unit area, which sets G = 1/(4η). Brennan: "Test it", and "we can always add a dial if it
-earns its place". So: can any of the seven dials (k, t, s, d, q, r, p) fix η? If none can, what would a new dial need to be,
+inputs but not η, the entropy per unit area, which sets G = 1/(4η). A new dial may be added if it
+earns its place. So: can any of the seven dials (k, t, s, d, q, r, p) fix η? If none can, what would a new dial need to be,
 and does it earn its place?
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **8 of 8 pass** (seconds; numpy, sympy). Numbers in
@@ -93,6 +93,6 @@ says, as log₁₀(prediction / measurement): G is fitted (0), light delay is 10
 | Vacuum energy ~10¹²⁰ too big; Λ free in Jacobson's route | known | Weinberg 1989; Jacobson 1995 |
 | The repo's own finding that G sets the units, so ratios are G-free | already in the repo | `../../4_3__newton-g/` |
 | Reading the replica order as the k dial (n = 1 − k) | the bridges study's reading | `../../4_5_1__bridges-study/` |
-| A step-length dial for the chain, at the species scale | **his ask, tested: doesn't earn its place yet** | tally U20 |
+| A step-length dial for the chain, at the species scale | **new here, tested: doesn't earn its place yet** | tally U20 |
 
 Not a unification. The step length was checked against the seven: it is none of them.

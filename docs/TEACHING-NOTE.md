@@ -1,7 +1,7 @@
 # How to teach the operation: a note for teachers (very rough DRAFT)
 
-> **DRAFT, Dec 1, 2026.** Brennan asked for this ("how would you teach this?") and said "we'll leave it in a very
-> draft". It has not been tried with a class. The worked examples it leans on are on
+> **DRAFT, Dec 1, 2026.** A first answer to the question "how would you teach this?", left as a rough draft on
+> purpose. It has not been tried with a class. The worked examples it leans on are on
 > [7.2.9](../topics/7__pure-math/7_2_9__jet-solver/), and several spots below are marked **open**: that is where the
 > idea is still fuzzy. Where a standard method already exists, this note points to it instead of retelling it.
 
@@ -43,7 +43,7 @@ memorise it.
 
 ## Beside the standard curriculum
 
-Brennan expects there will be alternative approaches to the standard curriculum. Several published ones already
+Alternative approaches to the standard curriculum are to be expected. Several published ones already
 exist, and this note should sit beside them, not claim to be the first:
 
 - **Limits first** (the standard route, e.g. Stewart's *Calculus*): the derivative is a limit, finite steps come late
@@ -66,7 +66,7 @@ product rule (first-year calculus), stepping and stability (differential equatio
 
 **Open:** whether this is best as one extra unit inside the standard course or as a full alternative path. Not decided.
 
-**Either way, it needs side-by-sides.** Brennan's point: whichever path, the one-idea approach has to be shown next to
+**Either way, it needs side-by-sides.** Whichever path, the one-idea approach has to be shown next to
 many of the textbook's own worked examples, the textbook's method in one column and the operation's in the other. A few
 exist on [7.2.9](../topics/7__pure-math/7_2_9__jet-solver/README.md):
 

@@ -6,9 +6,9 @@
 > is one spin-½ strand of a network, Penrose's word. "Lift" is the operation's 1 + k·a, not anything in Penrose. "Dial" is
 > the operation's k. See [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).
 
-Brennan, Dec 1, on a call, after hearing that over one complex number the top of the perspective ladder is the Lorentz
-group, and that Penrose got three-dimensional angles out of nothing but combining quantum spins but never distances:
-"all right let's pick up where he left off".
+Question (Dec 1): over one complex number the top of the perspective ladder is the Lorentz group, and Penrose got
+three-dimensional angles out of nothing but combining quantum spins, but never distances. Can the work be picked up
+where Penrose left off?
 
 Checks: [`checks.py`](checks.py) (tools in [`spinlib.py`](spinlib.py)) → [`checks_output.txt`](checks_output.txt),
 **13 of 13 pass**, about 2 seconds, each under 1 second (numpy, sympy). Pictures: [`figures.py`](figures.py) →
@@ -174,7 +174,7 @@ the real slice.
 
 ## Step 6. The length unit: a bound
 
-The last step, the one the brief asked about most: can the operation supply a length? Three tries, all negative. (Follow-up: [4.4.25](../4_4__time-study/4_4_25__cell-unit/) tries one cell of the self-writing log as the unit; it works as a unit of spacetime, but its size still needs ħ and G.)
+The last step, the one the question is most about: can the operation supply a length? Three tries, all negative. (Follow-up: [4.4.25](../4_4__time-study/4_4_25__cell-unit/) tries one cell of the self-writing log as the unit; it works as a unit of spacetime, but its size still needs ħ and G.)
 
 - **Angles have no size (B2).** Scale every spin by λ and the large-spin chance doesn't move: (3, 4, 6)·λ gives
   0.73045, 0.72930, 0.72918 for λ = 10, 100, 1000, tending to 0.72917. Angles fix shape only.

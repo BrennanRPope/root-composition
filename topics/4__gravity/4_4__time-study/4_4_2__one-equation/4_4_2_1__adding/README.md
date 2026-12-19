@@ -2,8 +2,8 @@
 
 **Tree [4.4.2.1-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Brennan, Nov 28, after `../4_4_2_5__quantum/` said the operation gives the multiplying
-but not the adding: "That would be quite an insight if that were true"; he gave it the strongest go-ahead and added "Order does matter".
+**Not versioned, not proved in Lean.** Nov 28, after `../4_4_2_5__quantum/` said the operation gives the multiplying
+but not the adding: this page asks whether the adding is inside the axioms after all, keeping to the position that order matters.
 Builds on `../4_4_2_5__quantum/` (Q4, Q7), `../../../../3__quantum/3_2__spin-i-tie/3_2_9__interference-law/`, `../../../../3__quantum/3_2__spin-i-tie/3_2_20__matrix-operation/` and `helix-two-axes/`.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **5 of 5 pass** (seconds; numpy, sympy). Numbers in

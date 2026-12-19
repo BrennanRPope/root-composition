@@ -4,9 +4,7 @@
 
 > **Names:** some words or symbols on this page (rung, wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Nov 25, 2026. Asked for by Brennan: "And then Navier–Stokes: how close are we on that?", then "I want to look for math that has the same shape, not necessarily an identical underlying mechanic, just the same shape", and
-then "I want to add spacetime as a turbulent flow to that same effort." Background from his
-voice call: "I'm wondering if entanglement might be the key to unlocking Navier–Stokes", and "Maybe spacetime is a turbulent flow."
+Nov 25, 2026. Questions: how close is the work to Navier–Stokes, and where else does maths with the same shape live (the same shape, not necessarily the same underlying mechanism)? Spacetime as a turbulent flow is added to the same search. Two hunches frame it: entanglement might be the key to Navier–Stokes, and spacetime might be a turbulent flow.
 
 Checks: `checks.py` → `checks_output.txt` (**17 of 17 pass**, numpy only) → `results.json`. Pictures: `figures.py` →
 `figures/`. DRAFT: everything below is known work unless marked **ours**, and the "ours" items are readings, checks and
@@ -103,7 +101,7 @@ read as where they stop protecting the flow. I did not find this question posed.
 **The claim, checked.** Gourianov, Lubasch, Dolgov, van den Berg, Babaee, Givi, Kiffner and Jaksch, "A quantum-inspired
 approach to exploit turbulence structures", Nature Computational Science 2 (2022). They measured correlations between
 length scales with tools from quantum many-body physics, found them limited, and used matrix product states to solve
-Navier–Stokes with more than ten times fewer parameters than direct simulation. The voice assistant's summary ("scale-to-
+Navier–Stokes with more than ten times fewer parameters than direct simulation. The short summary ("scale-to-
 scale entanglement is low") is a fair paraphrase of the abstract; I could not read the full text for their numbers.
 
 **Our test (checks E1–E7; the computation is ours, the method is standard).** Write a function on 2²⁰ points as a chain of

@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.1-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 3.3 (quantum odds)
 
-> The first suspect the hunt followed, chosen by Brennan on Dec 1, 2026, 16:00–16:02. Claims C66 and C67.
+> The first suspect the hunt followed, chosen on Dec 1, 2026. Claims C66 and C67.
 
 ## The result first
 
@@ -20,7 +20,7 @@
    after you turn and resize one shape to sit best on the other.
 5. **The operation doesn't ask for a braid.** On one dial the operation commutes, so it can't braid at all. With all dials together,
    the braid rule holds only at the slope e^(±iπ/3), and there the braid collapses into the triple helix's own turn of
-   a third and a full turn does nothing. So Brennan's choice of the helix over the braid needs no braid added.
+   a third and a full turn does nothing. So choosing the helix over the braid needs no braid added.
 6. **Gravity isn't here yet.** Shapes leave out size, and a pull that falls as 1/r² needs a length. If the crowd makes
    gravity, it has to come from the size the shape sphere drops.
 
@@ -28,12 +28,11 @@
 
 ## How it came up
 
-On the call, after the hunt's brainstorm, the double helix pulled at Brennan. He wondered about a quadruple helix,
-"the three dimensions of space and then the one dimension of time", and turned it down himself: "that doesn't feel
-right to me because space and time aren't very symmetric, really". Time carries the opposite sign in relativity, so
-the call settled on three space strands with time as the line they wind along. First it was a braid; then, at 16:02:
-"the space strands just seems simpler as a helix to me. And I don't know why we would add the braid unless there was a
-reason." So this page follows a **triple helix**: three strands that turn together and never swap places, with a braid
+After the hunt's brainstorm, the double helix led to a further question: a quadruple helix, with the three
+dimensions of space and the one dimension of time as four strands? It was turned down, because space and time aren't
+very symmetric. Time carries the opposite sign in relativity, so the choice settled on three space strands with time as
+the line they wind along. First it was a braid; but the space strands are simpler as a helix, and a braid should be
+added only for a reason. So this page follows a **triple helix**: three strands that turn together and never swap places, with a braid
 allowed back in only if a result forces it.
 
 ## The steps
@@ -104,7 +103,7 @@ reach c. With the de Broglie clock ω = mc²/ħ (the time helix's tick), the wid
 3.86 × 10⁻¹³ m for an electron and 2.10 × 10⁻¹⁶ m for a proton. That is the reduced Compton wavelength, the radius of
 Schrödinger's zitterbewegung loop. So the speed limit, not the operation, sets how wide the coil can be.
 
-**Step 8: one, two, a crowd (T8).** We ran Brennan's test with the helix as the object:
+**Step 8: one, two, a crowd (T8).** We ran the one, two, crowd test with the helix as the object:
 
 - **One strand** carries a phase and nothing else: the time helix.
 - **Two strands** add a size but still have no shape.
@@ -120,7 +119,7 @@ taken out and one preferred way of slicing time left in.
 
 ## What this means
 
-Brennan's triple helix compresses well. Turning together, it is the time helix. Changing shape, it is a qubit, or a
+The triple helix compresses well. Turning together, it is the time helix. Changing shape, it is a qubit, or a
 bigger quantum system for more strands. Its area is the pull of probability, its best overlay is the Born rule, and
 the operation doesn't make it braid. The geometry is all known, which is why it can be trusted. What's new is reading the
 three strands as space and finding the earlier pieces (the coil, the second axis, the pull, the Born square) on one
@@ -129,7 +128,7 @@ would have to come from the size the shapes drop, and shape dynamics says that's
 
 ## Journey
 
-- The first plan was a braid of three strands. Brennan turned it into a helix. The operation check (step 6) then showed the
+- The first plan was a braid of three strands. It became a helix, the simpler shape. The operation check (step 6) then showed the
   braid would have added little: the operation braids only as the helix's own turn.
 - We expected the rigid triple helix might carry more than the time helix. It didn't (step 2). Everything new comes
   from the shape changing, which the rigid picture rules out. So "never swapping" still allows the shape to change;
@@ -140,8 +139,7 @@ would have to come from the size the shapes drop, and shape dynamics says that's
 
 ## What's open
 
-- **Do several helices braid "for certain things"?** (Brennan, 16:02). On the call we wondered whether those braids
-  could be particles. A known version is Bilson-Thompson's braided preons (2005): three twisted ribbons braided
+- **Do several helices braid for certain things?** If they do, those braids could be particles. A known version is Bilson-Thompson's braided preons (2005): three twisted ribbons braided
   together, where the twists give charge. One known limit: world lines in three space dimensions can't stay braided.
   The braid group needs a two-dimensional cross-section, or ribbons with twist. Untested.
 - **What does the shape's motion obey?** Here we put the mixing in by hand (as on 4.4.28.1). Whether the operation or the

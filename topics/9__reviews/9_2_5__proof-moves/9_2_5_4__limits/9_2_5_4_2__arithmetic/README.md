@@ -5,7 +5,7 @@
 ## What this is
 
 Adding, subtracting, scaling and multiplying the numbers of page [9.2.5.4](../README.md), which are brackets of
-fractions. Brennan, Dec 12, 2026: "Build it". Status: working. Parent: [9.2.5.4 Limits](../README.md); the step
+fractions. Started Dec 12, 2026. Status: working. Parent: [9.2.5.4 Limits](../README.md); the step
 before is [9.2.5.4.1 exp, log and cos](../9_2_5_4_1__exp-log-cos/README.md). Lean:
 [`Lean_9_2_5_4_2__Arithmetic.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_2__Arithmetic.lean),
 core Lean only, no `sorry`. The gap it fills is listed on [docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md).

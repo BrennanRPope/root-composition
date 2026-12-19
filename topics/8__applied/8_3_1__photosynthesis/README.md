@@ -4,7 +4,7 @@
 
 Nov 25, 2026 · Brennan Pope
 
-> Copied into the repo on Nov 29, 2026 from Brennan's page on claude.ai, so it can be read without access to that page. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. The page's interactive pictures (3) aren't copied; a line in brackets marks where each one was.
+> Copied into the repo on Nov 29, 2026 from the author's earlier web page, so it can be read without access to that page. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. The page's interactive pictures (3) aren't copied; a line in brackets marks where each one was.
 
 ## The short version
 

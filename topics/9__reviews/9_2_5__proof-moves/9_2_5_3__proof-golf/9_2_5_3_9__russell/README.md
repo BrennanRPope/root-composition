@@ -12,8 +12,7 @@ repo's first proof, in the append-only log: [7.1.5.1.1](../../../../7__pure-math
 [`Lean_9_2_5_3_9__GolfRussell.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_9__GolfRussell.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 11, 2026.* Brennan, picking the next hole: "Russell next"; and "feel free to add candidates as you come across
-them".
+*Dec 11, 2026.* The next hole: Russell's paradox. Candidate moves are added freely as they come up.
 
 **The result.** Proved, globally, for any type of sets and any membership table, with no rule about which sets exist.
 The proof is 1 line, against 3 for the first proof, because the whole argument is the diagonal move. The picture says
@@ -53,7 +52,7 @@ The diagonal move and the flip are shared with Cantor's hole and not counted.
   same argument on two readings (sequences, sets), so they don't yet show it working somewhere unrelated. The test for
   promotion is a third use that looks different, like the halting problem or Gödel's first incompleteness theorem,
   which are the same move on programs and on sentences.
-- **view as mirror about half** (was flip; new candidate, added under Brennan's "feel free to add candidates as you come across them"): the
+- **view as mirror about half** (was flip; new candidate, added under the rule that candidates are added freely as they come up): the
   operation on dial −2 with 1, m ↦ 1 − m, the mirror about 1/2, and the fact that it moves every whole number. Two
   uses (Cantor, Russell).
 

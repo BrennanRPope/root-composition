@@ -5,7 +5,7 @@
 ## What this is
 
 π as one number made of brackets of fractions, built from the circle operation's own brackets on page 0.3.2.
-Brennan, Dec 12, 2026: "Build π as a number". Status: working. Parent: [9.2.5.4 Limits](../README.md); the brackets
+Started Dec 12, 2026. Status: working. Parent: [9.2.5.4 Limits](../README.md); the brackets
 come from [0.3.2 pi](../../../../0__trunk/0_3_2__pi/README.md). Lean:
 [`Lean_9_2_5_4_7__Pi.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_7__Pi.lean), core Lean
 only, no `sorry`.

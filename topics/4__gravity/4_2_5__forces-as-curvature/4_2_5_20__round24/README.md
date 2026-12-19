@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 27 2026. Not versioned, not proved in Lean. Follows round 23 (`../4_2_5_19__round23/`). The question is the one Brennan was offered: can round 10's charge ½ act as a source of light on the operation's mesh? Light on the operation's 3-sphere is from round 17, and the operation's own field there is from round 18. Checks: `checks.py` → `checks_output.txt` (**5 / 5 pass**, about 90 seconds; numpy, scipy), numbers in `results.json`. Picture: `figures.py` → `figures/f31`. Colour key: **blue = the operation's mesh and field, orange = charges and their light, grey = smooth reference**.*
+*Nov 27 2026. Not versioned, not proved in Lean. Follows round 23 (`../4_2_5_19__round23/`). The question: can round 10's charge ½ act as a source of light on the operation's mesh? Light on the operation's 3-sphere is from round 17, and the operation's own field there is from round 18. Checks: `checks.py` → `checks_output.txt` (**5 / 5 pass**, about 90 seconds; numpy, scipy), numbers in `results.json`. Picture: `figures.py` → `figures/f31`. Colour key: **blue = the operation's mesh and field, orange = charges and their light, grey = smooth reference**.*
 
 ## Verdict first
 

@@ -2,8 +2,8 @@
 
 **Tree [0.4.5.3-O](../../../../docs/TREE.md)** · open · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.5 The operation across the Lie families · follows [0.4.5.1](../0_4_5_1__su3/README.md) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Nov 30, asked whether there were other gaps on the Lie map ([0.4.6](../../0_4_6__lie-map/README.md)), and said
-yes to running the first one: the unitary family from SU(5) up had never been run, only cited as failing. SU(5) is the
+This page takes the first of the other gaps on the Lie map ([0.4.6](../../0_4_6__lie-map/README.md)): the unitary
+family from SU(5) up had never been run, only cited as failing. SU(5) is the
 classic grand-unification group, so it is the natural first box. The question was whether the operation's miss there has a
 shape, as SU(3)'s does ([0.4.5.1](../0_4_5_1__su3/README.md): the miss is exactly the cubic Casimir).
 

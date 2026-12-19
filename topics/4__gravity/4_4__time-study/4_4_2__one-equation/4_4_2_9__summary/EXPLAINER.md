@@ -1,6 +1,6 @@
 # The one equation, step by step (DRAFT)
 
-> DRAFT. Asked for by Brennan: "our equation needs a lot of explaining".
+> DRAFT. The equation needs a lot of explaining.
 > This page builds the equation from things every physics student meets,
 > one step at a time, with a picture for each step. It marks what is
 > standard physics and what is new here.
@@ -68,7 +68,7 @@ $$A \;=\; a_1 \;\circ_k\; a_2 \;\circ_k\; \cdots \;\circ_k\; a_n,$$
 
 and multiplying the n lifts back together gives the exponential on the right
 of the equation. **The algebra is standard** (it is how exponentials multiply);
-**reading it as the operation a ∘ₖ b, the one way A combines, is Brennan's.**
+**reading it as the operation a ∘ₖ b, the one way A combines, is new here.**
 
 ## Step 4. The dial and the special point
 
@@ -89,7 +89,7 @@ axis the time helix winds round ([time helix](README.md#the-time-helix-drawn-as-
 
 ## The same equation in known objects only
 
-Brennan asked whether A and k can be restated as known objects. They can.
+Can A and k be restated as known objects? They can.
 
 - **A** is the T-matrix, rescaled: T = (k/i)·A. At k = i they are the same.
 - **k** is a Wick rotation. Write k·t = i·τ with τ = t·e^{−iφ} and φ = 90° − θ.
@@ -135,7 +135,7 @@ the pure numbers such as α ≈ 1/137, or the blank past the arrow needs. See
 ## Known and new
 
 - **Known:** S = e^{−iEt/ħ}, S = 1 + iT, the Argand circle, total absorption at S = 0, Wick rotation, the Hawking temperature.
-- **New here (Brennan's):** the dial k, the operation a ∘ₖ b as the way A combines, and −1/k as the one point all five jobs share.
+- **New here:** the dial k, the operation a ∘ₖ b as the way A combines, and −1/k as the one point all five jobs share.
 
 This is not a unification of quantum mechanics and gravity. It is one
 equation that puts five known effects round a single point.

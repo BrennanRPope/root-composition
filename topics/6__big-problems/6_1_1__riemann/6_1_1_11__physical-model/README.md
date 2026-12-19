@@ -4,8 +4,8 @@
 
 > **Names:** some words or symbols on this page (twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Asked for by Brennan: "What is the threshold in physical terms?" "Would an actual wire with beads behave this
-way?" "I'm looking for a physical model." Script: `phys.py` → `phys.json`, `burgers.npz`, `collapse.npz`.
+Questions: what is the threshold in physical terms, and would an actual wire with beads behave this way? The aim is a
+physical model. Script: `phys.py` → `phys.json`, `burgers.npz`, `collapse.npz`.
 Pictures: `figs.py` → `figures/`. Checks: `checks.py` → `checks_output.txt`, **13/13 pass**. Companion to
 `../6_1_1_13__pressure-blowup-twist/` and `../6_1_1_12__potential/`.
 
@@ -55,7 +55,7 @@ charge field mirrored in the wire (checks Q1–Q4).*
 
 **Why every bead system fails off the wire (Q5).** A force that comes from an energy V = Re g(z) in ordinary space is
 −conj(g′(z)). That is anti-holomorphic: it bends the opposite way to ζ's rule 2/(z − w), which is holomorphic. Only
-on the wire, where everything is real, do the two agree. The coordinator's call summary had the mirror right. Two
+on the wire, where everything is real, do the two agree. An earlier quick summary had the mirror right. Two
 details need correcting there. Point charges and trapped ions push as 1/r², not 1/r. And the dipole falloff is
 wrong only for the first-order flow: it is exactly right for the second-order (Calogero–Moser) form.
 

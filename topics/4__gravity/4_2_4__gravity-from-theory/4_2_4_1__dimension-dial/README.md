@@ -2,9 +2,8 @@
 
 **Tree [4.2.4.1-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.2 Curved space and general relativity
 
-Asked by Brennan (voice call). He answered "Yes" and then "Yep. Let's take a look at that." when asked whether to
-work out if the dimension dial gives inverse square in 3D and 1/r in 2D. He added: "And please use the right shape
-for the job."
+Question: does the dimension dial give the inverse square in 3D and 1/r in 2D? The work should use the right shape
+for the job.
 
 Follows `../4_2_4_5__velocity-lines/` (the velocity-line rule) and `../4_2_4_3__river-rebuild/` (the river built on it).
 

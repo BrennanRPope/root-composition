@@ -4,7 +4,7 @@
 
 Nov 24, 2026 · Brennan Pope
 
-> Copied into the repo on Nov 29, 2026 from Brennan's page on claude.ai, so it can be read without access to that page. Written Nov 24, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁.
+> Copied into the repo on Nov 29, 2026 from the author's earlier web page, so it can be read without access to that page. Written Nov 24, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁.
 
 ## The short version
 
@@ -197,4 +197,4 @@ Each remaining problem, restated through mult-add: what it looks like, what beco
 | Yang–Mills mass gap | None | n/a | Clay problem statement |
 | Hodge conjecture | None | n/a | Clay problem statement |
 
-The linked references are pages I found while checking; the rest are standard references cited from memory, so check details before quoting them. The numerical and symbolic checks (soliton cubes up to 6, the H1 cube, the 7th roots of unity, the 3D Cole–Hopf limits, ζ(2)) were run in this session with exact fractions and sympy.
+The linked references are pages I found while checking; the rest are standard references cited from memory, so check details before quoting them. The numerical and symbolic checks (soliton cubes up to 6, the H1 cube, the 7th roots of unity, the 3D Cole–Hopf limits, ζ(2)) were run when the page was written, with exact fractions and sympy.

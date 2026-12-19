@@ -5,8 +5,8 @@
 ## What this is
 
 log t read as the area under the curve 1/x, and shown equal to the series log of
-[9.2.5.4.6](../9_2_5_4_6__log/README.md), so there is still one log. Brennan, Dec 14, 2026: "Build area log". Step 2
-of his ask for t^s at every number s ([9.2.5.4.30](../9_2_5_4_30__power-of-a-number/README.md)). Status: working.
+[9.2.5.4.6](../9_2_5_4_6__log/README.md), so there is still one log. Started Dec 14, 2026. Step 2
+of the plan for t^s at every number s ([9.2.5.4.30](../9_2_5_4_30__power-of-a-number/README.md)). Status: working.
 Parent: [9.2.5.4 Limits](../README.md). Lean:
 [`Lean_9_2_5_4_31__AreaLog.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_31__AreaLog.lean),
 core Lean only, no `sorry`.
@@ -21,7 +21,7 @@ Draw 1/x. The area under it from 1 to t is log t. Two pictures carry everything:
 - **Scaling.** Multiply the x-axis by c: each box under 1/x gets c times wider and c times shorter, so its area
   stays put. The area from c·a to c·b is the area from a to b, and that is log(xy) = log x + log y.
 
-Brennan, Dec 14, 2026, on this route: "The more geometric proofs, the better." Where a choice comes up in this
+The project prefers geometric proofs, the more the better. Where a choice comes up in this
 line of work (e^(log t) = t, then Γ's integral for any s), the geometric route is the one to take.
 
 ## What is proved

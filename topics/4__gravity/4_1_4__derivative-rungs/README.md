@@ -12,7 +12,7 @@
 *Figure 3. Left: the hunch. Middle: what a boost does to each derivative, measured with each frame's own clock. Right:
 the same, measured with the body's own clock. The red line is the wall a group can't cross.*
 
-**Status: solid.** Dec 1, 2026. Asked by Brennan on a voice call. Checks: [`checks.py`](checks.py) →
+**Status: solid.** Dec 1, 2026. Checks: [`checks.py`](checks.py) →
 [`checks_output.txt`](checks_output.txt), **15 of 15 pass** (exact, sympy, except one numeric limit). Lean:
 [`Lean_4_1_4__DerivativeRungs.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_4_1_4__DerivativeRungs.lean),
 4 theorems, core Lean only. Claims C31 and C32.
@@ -35,7 +35,7 @@ jerk and every rung above are the same in every frame. Only the rapidity changes
 terms the jet is "add, then nothing": the multiplying and shifting at rungs 2 and up come entirely from each frame
 using its own clock.
 
-**What was done before.** The repo had velocity addition as the operation (C10, page 4.1.1), Brennan's Nov 27 rule
+**What was done before.** The repo had velocity addition as the operation (C10, page 4.1.1), the Nov 27 working rule
 "wherever velocity addition shows up, consider the jet" (used for jets as layered numbers 1 + x·N on the Carnot page,
 and for spatial jets, the velocity field and its tide, in the [jet river](../4_2_4__gravity-from-theory/4_2_4_2__jet-river/)),
 and the full ladder with its associativity theorem (0.2.1). No page had worked out how acceleration and jerk change
@@ -43,11 +43,9 @@ under a boost. That is new to the repo here, though the physics itself is textbo
 
 ## How it came up
 
-On the call, Brennan: "you take the whole jet and you don't just add it because maybe you add at velocity, but then at
-acceleration you multiply, and then ... at jolt you do something else ... All the way up." And: "the term velocity
-addition kind of throws me off because that's just one of the dimensions ... one rung of the ladder." Then, after
-hearing that velocity addition is already a theorem: "I don't know if my hunch on this one makes any sense at all."
-It does make sense as a question, and the question has a clean answer.
+The question: take the whole jet of a motion, not just its velocity. Perhaps velocity adds under a boost, acceleration
+multiplies, jerk does something higher again, and so on all the way up the ladder. On that view velocity addition is
+only one rung of a larger pattern. It is a fair question, and it has a clean answer.
 
 ## The steps, including the misses
 
@@ -117,7 +115,7 @@ c → ∞ leaves "add, then nothing" (R8).
 
 The operation sits exactly where boosts can live. It is the bridge between adding and multiplying (the dial k), and those
 are the only associative rungs. So a jet can never climb past the operation: the relativity of every derivative is the operation's
-own y = m·x + b shape, at most. Brennan's picture of "add, then multiply" is right for velocity and acceleration in lab
+own y = m·x + b shape, at most. The picture of "add, then multiply" is right for velocity and acceleration in lab
 time, and the reason it stops there is the same reason the ladder loses associativity at rung 3. This bounds the operation:
 it says what the operation can't be asked to do for higher derivatives, and why.
 

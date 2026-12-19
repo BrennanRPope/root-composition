@@ -3,7 +3,10 @@
 - aggregate.png: the grain of each dial, the aggregate as a carried pair, and the pole it steps over;
 - record-ladder.png: bag, list, tree, what each record lets you take out;
 - geometry.png: compose, undo, aggregate and decompose, each as turns of a point beside its equation;
-- core.png: panel 1 of geometry.png drawn large, the picture the repo's README opens with.
+- core.png: panel 1 of geometry.png drawn large;
+- hyperpolar.png: the operations as adding arrows of turn and log size, with each slice's read-back (opens the README);
+- slices.png: the same compose in the complex, split, dual and own-rule planes, and in quaternion space;
+- grids.png: the same compose in Cartesian coordinates, as what composing with a does to a whole square grid.
 
 Run: python3 figures.py
 """
@@ -258,3 +261,191 @@ ax.set_xlabel("re"); ax.set_ylabel("im")
 ax.set_title("Compose = multiply the points: the turns add, the answer is the slope", fontsize=12.5, loc="left")
 fig4.tight_layout()
 save_small(fig4, HERE / "core.png", dpi=100, bbox_inches="tight")
+
+# Figures 5 and 6 (hyperpolar.png, slices.png): the README's opening pair. Every two-part number system
+# x + y·ε with ε² = k·ε − d is one slice of one picture. Write a point as a size times a pure turn (hyperpolar or
+# log-polar coordinates, page 2.3.1): multiplying adds the turns and adds the logs of the sizes, in every slice. The
+# slice only decides how a turn is read back as a value: tan (complex), tanh (split), the turn itself (dual), and
+# (e^(k·turn) − 1)/k on the project's own rule a + b + k·ab (d = 0). Figure 6 draws the same compose in each slice's
+# own plane, with its equation; the complex panel is the old core picture.
+SLICES = [  # name, k, d, read a turn back as a value, colour
+    ("complex, d = 1: turns", 0.0, 1.0, math.tan, "#1f4e9c"),
+    ("split, d = −1: boosts", 0.0, -1.0, math.tanh, "#c0392b"),
+    ("dual, d = 0: shears", 0.0, 0.0, lambda t: t, "#2e8b57"),
+    ("own rule, k = 1, d = 0", 1.0, 0.0, lambda t: math.exp(t) - 1, "#8e44ad"),
+]
+al, be = 0.4, 0.5          # the two turns; each slice reads them as its own values a and b
+
+fig5, (axh, axw, axr) = plt.subplots(1, 3, figsize=(19, 5.8), gridspec_kw=dict(width_ratios=[1.1, 1, 1]))
+# Left: the hyperpolar plane. Horizontal: the turn. Vertical: the log of the size. Sizes drawn are the complex
+# slice's, log √(1 + x²); in every slice the logs of the sizes add the same way.
+def lsize(x):
+    return 0.5 * math.log(1 + x * x)
+
+
+def arrow(ax, p, q, c, lw=2.4, ls="-"):
+    ax.annotate("", q, p, arrowprops=dict(arrowstyle="->", color=c, lw=lw, ls=ls))
+
+
+A = (al, lsize(math.tan(al)))
+B = (be, lsize(math.tan(be)))
+AB = (A[0] + B[0], A[1] + B[1])
+U = (-al, lsize(math.tan(al)))          # undo: the turn back, with a's size (its conjugate's)
+AU = (0.0, A[1] + U[1])
+for ax in (axh, axw):
+    ax.axhline(0, color="#bbbbbb", lw=1, zorder=0)
+    ax.axvline(0, color="#999999", lw=1.4, zorder=0)
+    ax.set_xlabel("turn  (an angle, a rapidity, a slope or a log of the lift, by slice)")
+    ax.set_ylabel("log of the size")
+arrow(axh, (0, 0), A, "#1f4e9c")
+arrow(axh, A, AB, "#2e8b57")
+arrow(axh, (0, 0), AB, "#c0392b", lw=2.8)
+axh.text(A[0] + 0.02, A[1] - 0.025, "a: turn α", color="#1f4e9c", fontsize=11)
+axh.text(AB[0] - 0.02, AB[1] + 0.015, "a ∘ b: turn α + β,\nsizes multiply", color="#c0392b", fontsize=11, ha="right")
+axh.text(AB[0] + 0.03, (A[1] + AB[1]) / 2 - 0.02, "then b: turn β", color="#2e8b57", fontsize=11)
+arrow(axh, (0, 0), U, "#8e44ad")
+arrow(axh, U, AU, "#1f4e9c", lw=1.3, ls="--")
+axh.scatter([0], [AU[1]], color="#8e44ad", s=40, zorder=4)
+axh.text(U[0], U[1] + 0.02, "undo of a: turn −α", color="#8e44ad", fontsize=11, ha="center")
+axh.text(0.02, AU[1] + 0.012, "a ∘ undo: turn 0, the value 0", color="#8e44ad", fontsize=10)
+axh.set_xlim(-0.7, 1.15); axh.set_ylim(-0.04, 0.3)
+axh.set_title("Compose adds the arrows; undo is the arrow back", fontsize=12, loc="left")
+
+# Middle: aggregate and decompose, a walk of turns and the same walk with one step left out.
+steps = [0.35, 0.45, -0.5, 0.4, 0.3]
+def walk_of(st):
+    w = [(0.0, 0.0)]
+    for s_ in st:
+        w.append((w[-1][0] + s_, w[-1][1] + lsize(math.tan(s_))))
+    return w
+walk = walk_of(steps)
+cut = walk_of([0.0 if i == 2 else s_ for i, s_ in enumerate(steps)])
+axw.plot([q[0] for q in cut], [q[1] for q in cut], "-o", color="#bbbbbb", ms=4, lw=1.6)
+axw.plot([q[0] for q in walk], [q[1] for q in walk], "-o", color="#e67e22", ms=5, lw=2)
+for i, q in enumerate(walk[1:], 1):
+    axw.text(q[0] + 0.02, q[1] + 0.012, "x" + "₁₂₃₄₅"[i - 1], fontsize=10, color="#e67e22")
+arrow(axw, (0, 0), walk[-1], "#c0392b", lw=2.2)
+axw.text(walk[-1][0] - 0.05, walk[-1][1] + 0.03, "aggregate: the turns summed", color="#c0392b", fontsize=10.5,
+         ha="right")
+axw.text(cut[-1][0] + 0.03, cut[-1][1] - 0.035, "decompose: x₃ left out\n(grey)", color="#888888", fontsize=10.5)
+axw.set_xlim(-0.1, 1.85); axw.set_ylim(-0.04, 0.62)
+axw.set_title("Aggregate is a walk; decompose leaves a step out", fontsize=12, loc="left")
+
+# Right: read the value off the turn, slice by slice. The same α, β and α + β give each slice's a, b and a ∘ b.
+ts = [-0.95 + i * 0.01 for i in range(int((1.65 + 0.95) / 0.01) + 1)]
+for name, k, d, read, c in SLICES:
+    xs_, ys_ = [], []
+    for t_ in ts:
+        if name.startswith("complex") and abs(t_) > 1.3:
+            continue
+        xs_.append(t_); ys_.append(read(t_))
+    axr.plot(xs_, ys_, color=c, lw=2, label=name)
+    for t_, m in ((al, "o"), (be, "s"), (al + be, "D")):
+        axr.scatter([t_], [read(t_)], color=c, marker=m, s=36, zorder=4)
+for t_, lab in ((al, "α"), (be, "β"), (al + be, "α + β")):
+    axr.axvline(t_, color="#dddddd", lw=1, zorder=0)
+    axr.text(t_, -1.15, lab, ha="center", fontsize=11)
+axr.axhline(0, color="#bbbbbb", lw=1, zorder=0)
+axr.set_xlim(-0.95, 1.65); axr.set_ylim(-1.3, 3.2)
+axr.set_xlabel("turn"); axr.set_ylabel("value")
+axr.legend(loc="upper left", fontsize=10, frameon=False)
+axr.set_title("Each slice reads the turn back as a value", fontsize=12, loc="left")
+fig5.tight_layout()
+save_small(fig5, HERE / "hyperpolar.png", dpi=100, bbox_inches="tight")
+
+# Figure 6: the same compose drawn in each slice's own plane, with the curve that holds the size.
+fig6 = plt.figure(figsize=(22.5, 4.9))
+axs6 = [fig6.add_subplot(1, 5, i + 1) for i in range(4)]
+for ax, (name, k, d, read, c) in zip(axs6, SLICES):
+    a_, b_ = read(al), read(be)
+    pa, pb = (1.0, a_), (1.0, b_)
+    pab = mul(pa, pb, k, d)
+    val = pab[1] / pab[0]
+    ax.axhline(0, color="#bbbbbb", lw=1, zorder=0)
+    ax.axvline(0, color="#bbbbbb", lw=1, zorder=0)
+    ax.axvline(1, color="#dddddd", ls="--", lw=1, zorder=0)
+    # Curves of equal size x² + k·x·y + d·y² through a, b and the product.
+    import numpy as np
+    X, Y = np.meshgrid(np.linspace(-0.6, 2.2, 400), np.linspace(-0.6, 2.2, 400))
+    N = X * X + k * X * Y + d * Y * Y
+    lv = sorted({round(v, 6) for v in (pa[0] ** 2 + k * pa[0] * pa[1] + d * pa[1] ** 2,
+                                       pab[0] ** 2 + k * pab[0] * pab[1] + d * pab[1] ** 2)})
+    if len(lv) > 1 and lv[0] != lv[1]:
+        ax.contour(X, Y, N, levels=lv, colors="#cccccc", linewidths=1)
+    for p, col, l in [(pa, "#1f4e9c", f"a = {a_:.2f}"), (pb, "#2e8b57", f"b = {b_:.2f}")]:
+        ax.annotate("", p, (0, 0), arrowprops=dict(arrowstyle="->", color=col, lw=2))
+        ax.text(p[0] + 0.06, p[1] - 0.04, l, color=col, fontsize=9.5)
+    ax.annotate("", pab, (0, 0), arrowprops=dict(arrowstyle="->", color="#c0392b", lw=2.4))
+    if abs(pab[0] - 1) > 1e-9:
+        ax.plot([pab[0], 1], [pab[1], val], color="#c0392b", ls=":", lw=1.4)
+    ax.scatter([1], [val], color="#c0392b", s=28, zorder=4)
+    ax.text(0.94 if pab[0] > 1 else 1.06, val + 0.07, f"a ∘ b = {val:.2f}", color="#c0392b", fontsize=9.5,
+            ha="right" if pab[0] > 1 else "left")
+    ax.set_aspect("equal")
+    ax.set_xlim(-0.4, 2.0); ax.set_ylim(-0.4, 2.0)
+    ax.set_xlabel("re"); ax.set_ylabel("im")
+    eq = {"complex": "(a + b)/(1 − ab)", "split": "(a + b)/(1 + ab)", "dual": "a + b",
+          "own": "a + b + ab"}[name.split(",")[0].split()[0]]
+    ax.set_title(f"{name}\na ∘ b = {eq}", fontsize=10.5, loc="left")
+# Fifth slice: quaternions. The same two turns, α about the i axis and β about the j axis. An element is 1 + u with
+# u a vector; multiplying gives (1 + u)(1 + v) = (1 − u·v) + (u + v + u×v), so the composed value is the vector
+# (u + v + u×v)/(1 − u·v). Along one axis this is the complex slice; across two axes the cross term u×v makes order
+# matter, and turns no longer simply add.
+axq = fig6.add_subplot(1, 5, 5, projection="3d")
+u = (math.tan(al), 0.0, 0.0)
+v = (0.0, math.tan(be), 0.0)
+def cross(p_, q_):
+    return (p_[1] * q_[2] - p_[2] * q_[1], p_[2] * q_[0] - p_[0] * q_[2], p_[0] * q_[1] - p_[1] * q_[0])
+def qcompose(p_, q_):
+    c_ = cross(p_, q_)
+    den = 1 - sum(x * y for x, y in zip(p_, q_))
+    return tuple((p_[i] + q_[i] + c_[i]) / den for i in range(3))
+uv, vu = qcompose(u, v), qcompose(v, u)
+for vec, col, lab in [(u, "#1f4e9c", f"a = {u[0]:.2f}·i"), (v, "#2e8b57", f"b = {v[1]:.2f}·j"),
+                      (uv, "#c0392b", "a ∘ b"), (vu, "#e67e22", "b ∘ a")]:
+    axq.quiver(0, 0, 0, *vec, color=col, lw=2.2, arrow_length_ratio=0.12)
+    axq.text(vec[0] * 1.08, vec[1] * 1.08, vec[2] * 1.08 + 0.03, lab, color=col, fontsize=9.5)
+axq.plot([uv[0], uv[0]], [uv[1], uv[1]], [0, uv[2]], color="#c0392b", ls=":", lw=1)
+axq.plot([vu[0], vu[0]], [vu[1], vu[1]], [0, vu[2]], color="#e67e22", ls=":", lw=1)
+axq.set_xlim(0, 0.7); axq.set_ylim(0, 0.7); axq.set_zlim(-0.3, 0.3)
+axq.set_xlabel("i"); axq.set_ylabel("j"); axq.set_zlabel("k")
+axq.view_init(elev=18, azim=-60)
+axq.set_title(f"quaternion: turns in 3D\na ∘ b = (a + b + a×b)/(1 − a·b); k part ±{uv[2]:.2f}: order matters",
+              fontsize=10.5, loc="left")
+fig6.tight_layout()
+save_small(fig6, HERE / "slices.png", dpi=100, bbox_inches="tight")
+
+# Figure 7 (grids.png): the Cartesian row. Composing with a multiplies every point (x, y) of the plane by the
+# point (1, a), a linear map, so a square grid goes to a grid of parallelograms. The slice decides the map's shape:
+# a turn and stretch (complex), a boost along the light lines (split), a shear (dual), and on the own rule a shear
+# plus a stretch of the vertical by 1 + k·a. The unit square (shaded) and the point (1, b) are followed through it.
+fig7, axs7 = plt.subplots(1, 4, figsize=(18, 4.9))
+gs = [i * 0.25 for i in range(-4, 9)]
+for ax, (name, k, d, read, c) in zip(axs7, SLICES):
+    a_, b_ = read(al), read(be)
+    pa = (1.0, a_)
+    f = lambda q: mul(pa, q, k, d)
+    for g in gs:
+        line_h = [(x * 0.05 - 1.0, g) for x in range(61)]
+        line_v = [(g, y * 0.05 - 1.0) for y in range(61)]
+        for ln in (line_h, line_v):
+            ax.plot([q[0] for q in ln], [q[1] for q in ln], color="#e4e4e4", lw=0.8, zorder=0)
+            im_ = [f(q) for q in ln]
+            ax.plot([q[0] for q in im_], [q[1] for q in im_], color=c, lw=0.7, alpha=0.45, zorder=1)
+    sq = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0)]
+    ax.fill([q[0] for q in sq], [q[1] for q in sq], color="#cccccc", alpha=0.35, zorder=1)
+    sq2 = [f(q) for q in sq]
+    ax.fill([q[0] for q in sq2], [q[1] for q in sq2], color=c, alpha=0.25, zorder=2)
+    pb = (1.0, b_); pab = f(pb)
+    ax.annotate("", pb, (0, 0), arrowprops=dict(arrowstyle="->", color="#2e8b57", lw=2))
+    ax.annotate("", pab, (0, 0), arrowprops=dict(arrowstyle="->", color="#c0392b", lw=2.4))
+    ax.text(pb[0] + 0.06, pb[1] - 0.06, "b", color="#2e8b57", fontsize=10)
+    ax.text(pab[0] + 0.06, pab[1], "a ∘ b", color="#c0392b", fontsize=10)
+    ax.axhline(0, color="#bbbbbb", lw=1, zorder=0); ax.axvline(0, color="#bbbbbb", lw=1, zorder=0)
+    ax.set_aspect("equal"); ax.set_xlim(-0.6, 2.0); ax.set_ylim(-0.6, 2.0)
+    ax.set_xlabel("x"); ax.set_ylabel("y")
+    what = {"complex": "turn and stretch", "split": "boost", "dual": "shear", "own": "shear and stretch"}[
+        name.split(",")[0].split()[0]]
+    ax.set_title(f"{name.split(':')[0]}\ncompose with a = {a_:.2f}: a {what}", fontsize=10.5, loc="left")
+fig7.tight_layout()
+save_small(fig7, HERE / "grids.png", dpi=100, bbox_inches="tight")

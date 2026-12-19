@@ -7,10 +7,8 @@ list, Dec 12, 2026, refreshed Dec 15, 2026 (the ladder below). Parents: [proof g
 and the Lee–Yang work on the
 [shape-dial survey (2.2.5, section N3)](../topics/2__shapes/2_2_5__shape-dial-survey/README.md).
 
-*Dec 11, 2026, 9:37 to 9:40 PM CT.* Brennan, on a call, relayed: "I want to prove it with the new language, Root
-Composition Language"; "if there's something that's keeping it from[,] we know what it is. We know now how to prove
-it ... in regular math"; "I think we're gonna have to build it up from proving different things, the pieces, from
-other proofs." The ordinary-math proof is the reference; anything the language can't say is a gap in the language,
+*Aim (Dec 11, 2026).* Prove the bound in Root Composition Language, building it up from proved pieces. If something
+keeps the language from expressing a step, that is worth knowing too. The ordinary-math proof is the reference; anything the language can't say is a gap in the language,
 listed at the end.
 
 The two halves meet at roundness p = 4: the Gamma-centre bound for p ≥ 4 and the Kummer leash for 1 < p ≤ 4. Both
@@ -21,7 +19,7 @@ are checked numerically; each still has hand steps open (see the survey page). N
 | Bound, in plain words | Likely rests on | In moves? |
 |---|---|---|
 | The peak: the integrand's high point, times the width of its bump, is at most the full size. | **Proved on paper Dec 16, 2026** ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md), B1): the gap is exactly a sum of Stirling remainders (Binet's function μ), and it splits into two areas that are each ≥ 0, by Binet's formula (positive kernel), the partial fractions of coth and Pólya's criterion (a falling, convex curve has a cosine area ≥ 0). Robbins' whole-number bound is not enough: the peak needs Γ at complex points | no: needs rungs 10 to 12 below; the constant C = log √(2π) (rung 4) is used |
-| Stretch backward: along the exact steepest path the step length is at most 1. | **Proved on paper Dec 16, 2026** ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md); Fable, checked by Claude, not yet reviewed by a person): the drop is a chord integral of 1/((1 + rv)(1 + λrv)); in the wedge Re v ≥ 0, Re λv ≥ 0 both factors have size ≥ 1. Method: Olver ch. 4, Boyd 1994 (known). | no |
+| Stretch backward: along the exact steepest path the step length is at most 1. | **Proved on paper Dec 16, 2026** ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md); checked independently by machine, not yet reviewed by a person): the drop is a chord integral of 1/((1 + rv)(1 + λrv)); in the wedge Re v ≥ 0, Re λv ≥ 0 both factors have size ≥ 1. Method: Olver ch. 4, Boyd 1994 (known). | no |
 | Stretch forward, down to the half-turn: the step length is at most the real path's, which is at most 1 + √(L/q)·σ. | **Proved on paper Dec 16, 2026** (same page and status): the triangle inequality on the same chord. False past the half-turn, so the path is cut at depth min(pπ/2, π). | no |
 | Far leg (Dec 16): past the forward path, run flat at depth pπ/2, where the far end x = 0 falls off fastest; at large s its share is exactly p^(1−p) of the centre. | Cauchy's theorem (a contour shift with no branch point crossed) and Watson's lemma (cited) | no: needs contour integrals of complex functions |
 | Path located by hand (Dec 17): each point of the steepest path lies in a box worked out from σ alone, so the phase term W can be bounded without tracing the path. | The path's two exact relations (turning fixed, height down σ²/2) are a straight ray bent by q·log(1 − e^(−u)), and that bend is bounded by the disc of radius e^(−x); plus the stretch disc. Proved on paper; the legs' outward and inward motion is a trap in ζ = 1/(e^u − 1), whose walls the path's velocity can't cross. With the bend bounded over each box (two derivative signs), totals are under 1 from p ≈ 1.33 (0.75 at p = 2, 0.30 at p = 4), computed, matching the traced-path bound; below that the far end's own wave, not the location, is what's left ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md), `gamma_bent_ray.py`) | no |
@@ -62,15 +60,15 @@ are checked numerically; each still has hand steps open (see the survey page). N
   numbers (P0656 to P0668), i² = −1 too. **Pair arithmetic at numbers done Dec 17, 2026**
   ([9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__constructive-reals/README.md)):
   equal brackets glued into one number make numbers a commutative ring with `=`, so the library's complex record
-  works with number parts. The area of a pair-valued curve and chord ≤ arc on the unit circle are not yet moves. Per Brennan (Dec 16, 10:33–10:34 AM CT: derive, don't cite, in Root Composition
-  Language) these are logged here as gaps, not assumed.
+  works with number parts. The area of a pair-valued curve and chord ≤ arc on the unit circle are not yet moves. Under the project's rule to derive rather than cite
+  ([decisions](DECISIONS.md)), these are logged here as gaps, not assumed.
 - **The steepest path itself** is defined by an equation with exp in it; without exp the path is not a thing the
   language can name.
 
 ## The ladder, from the most basic piece up (Dec 15, 2026)
 
-Brennan, Dec 15, 2026, on a call: "work on the bound moves as much as we can, if there's anything they depend on,
-then let's work on [that]. I want to work our way fundamental to more complex stuff."
+The bound moves are built first, and anything they depend on before them, working from the most fundamental pieces
+toward the more complex ones.
 
 | Rung | Piece | Needs | Status |
 |---|---|---|---|
@@ -86,8 +84,8 @@ then let's work on [that]. I want to work our way fundamental to more complex st
 | 8a | The two stretch lemmas as inequalities on regions (no path): \|Ψ(v)\| ≤ \|λ\|\|v\|²/2 in the wedge; \|Ψ(v)\| ≤ Ψ_L(−\|v\|) in the box | complex log, one rational integral on [0, 1], triangle inequality | open; proved on paper Dec 16, 2026 |
 | 9 | The peak bound, then Lee–Yang in moves | rungs 3 to 8, and 10 to 12 for the peak | open; the peak bound is proved on paper (Dec 16, 2026) |
 | 10 | Γ at complex points, z = x + is with x > 0 (or its size as a product, \|Γ(x + is)\|² = Γ(x)²·Π (1 + s²/(x + n)²)⁻¹), and Binet's formula μ(z) = ∫ k(t) e^(−zt) dt | Γ, areas, cos and sin at numbers | open (added Dec 16, 2026: the peak needs it); Dec 16, later: the centre B(1 + is, a) needs no Γ (shift by parts, whole-number Beta values, chord ≤ arc for the far tail), and Binet's function is Robbins' step (rung 2) summed as an area, μ(z) = ∫₀^∞ (½ − {t})/(z + t) dt, proved on paper ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md)); in moves it needs complex numbers as pairs (**done** Dec 17, [9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__constructive-reals/README.md): numbers glued into a ring, complex numbers over them) and t^(is) as cos and sin of s·log t |
-| 11 | The partial fractions of the Binet kernel, k(t) = Σ 2/(t² + (2πn)²) (Euler's partial fractions of coth) | rung 0, sums of areas | open (added Dec 16, 2026); assumption until derived (Brennan, Dec 16, 2026: derive, don't cite) |
-| 12 | Pólya's criterion: a falling, convex curve has a cosine area ≥ 0 (by parts twice) | areas by parts, cos | open (added Dec 16, 2026); assumption until derived (Brennan, Dec 16, 2026: derive, don't cite) |
+| 11 | The partial fractions of the Binet kernel, k(t) = Σ 2/(t² + (2πn)²) (Euler's partial fractions of coth) | rung 0, sums of areas | open (added Dec 16, 2026); assumption until derived |
+| 12 | Pólya's criterion: a falling, convex curve has a cosine area ≥ 0 (by parts twice) | areas by parts, cos | open (added Dec 16, 2026); assumption until derived |
 
 ## Known vs new
 

@@ -4,8 +4,8 @@
 
 > **Names:** some words or symbols on this page (⊕, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Asked by Brennan (voice call), answering "should I look for a reason in the theory why orbits follow those straight
-lines? That would turn the 1/r² link into a real derivation": "That is what I want to look at."
+Question: is there a reason in the theory why orbits follow those straight lines? That would turn the 1/r² link
+into a real derivation.
 
 Follows `../README.md` (Part N.3), where 1/r² was shown to be equivalent to "orbit velocities run along straight
 lines of the dial's geometry, with dial κ = −1/(2E)".
@@ -134,7 +134,7 @@ atom (quantum).
 - **Is it worth following? Yes**, for three concrete reasons. (1) It replaces two inputs, "three dimensions" and
   "conserved flux", with one, and together with flux it picks n = 3. (2) Its symmetry is the theory's own dial
   family, with energy setting the dial, the same three ends as relativity. (3) The same sphere is the hydrogen atom,
-  which puts planets and atoms under one rule, the direction of the North Star.
+  which puts planets and atoms under one rule.
 - **The gap.** Nothing yet says why free fall should be straight in the dial geometry. One concrete next step: the
   general-relativity page's river flows at the escape speed, and here |v|² − v_esc² = 2E, so the river's speed is
   the scale of this velocity geometry (r = a·λ(v) is the same statement). Building the river on this rule instead of

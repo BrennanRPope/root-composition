@@ -3,9 +3,8 @@
 **Tree [4.5.4.1-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.5 Quantum-gravity bridges › 4.5.4 Holographic entropy cube · round 1 of [4.5.4](../README.md) (part 2 there) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
 **What this is.** The write-up of one inequality first proved on page [4.5.4](../README.md) (part 2, Nov 25, 2026):
-a soft (thermal) minimal cut still obeys monogamy of mutual information, at every softness. On Dec 17, 2026 Brennan
-picked it from the research-avenues review ("Let's go ahead and start working on all three of those"), and then
-"Keep pushing on all open threads". This page records the line-by-line check of the proof, a Lean file that turns its
+a soft (thermal) minimal cut still obeys monogamy of mutual information, at every softness. It was taken up as one of
+three research avenues on Dec 17, 2026. This page records the line-by-line check of the proof, a Lean file that turns its
 one cited step into a derived one, an independent numerical check, the literature search and where the result stops.
 Status: open. The proof is checked and every finite step is in Lean; the parts still open are listed at the end as
 future work. Lean: [`Lean_4_5_4_1__FuzzyGriffiths.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_5_4_1__FuzzyGriffiths.lean),
@@ -124,7 +123,7 @@ then distribute; `Q_cons`). Recorded here so it isn't lost; not added to the mov
 | Rényi-2 of random tensor networks as Ising free energies | Known: Hayden et al. 2016 |
 | Four copies, rotation, Griffiths expansion | Known technique: Griffiths 1967; Ginibre 1970; Ellis, Monroe and Newman 1976 |
 | Strong subadditivity for these soft entropies | Known in substance (FKG lattice condition) |
-| Monogamy at every softness; J_ABCO ≤ 0 for every ferromagnetic Ising marginal; the eight-pinning inequality | **Not found in print** (about 20 searches across both literatures; treat as "not found", not "new"). Asked of Michael Walter (LMU) on Dec 17, 2026; no answer yet |
+| Monogamy at every softness; J_ABCO ≤ 0 for every ferromagnetic Ising marginal; the eight-pinning inequality | **Not found in print** (about 20 searches across both literatures; treat as "not found", not "new"). A question on prior art was put to a specialist on Dec 17, 2026; no answer yet |
 | Nearest relative | Ding, Song and Sun (arXiv:2107.09243), extended by Abdelghani, Bauerschmidt, Bodineau and Dagallier (arXiv:2609.08980): a boundary's influence on a spin is largest at zero field. Same family, different statement |
 | Griffiths' first inequality for this site, in Lean | Known theorem (Ginibre 1970); this proof for the four-copy site is a re-derivation in integers |
 | 3-state Potts breaks it | New here (explicit counterexample, network K12b) |

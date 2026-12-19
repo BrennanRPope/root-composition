@@ -5,8 +5,8 @@
 > **Names:** some words or symbols on this page (⊕, fused, rung, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory, built on Fused Hyperoperation Algebra (repo: root-composition).
-Asked for by Brennan (timeline, Nov 26, voice): work on the elliptic functions lead reopened in
-[`closed-leads-fresh-look/`](../../9__reviews/9_3_3__closed-leads-fresh-look/) (F3), and "just explore … try out the model and maybe see if anything comes of it that looks promising as a feature … of the model", "that might be useful in other areas".
+This page works on the elliptic functions lead reopened in
+[`closed-leads-fresh-look/`](../../9__reviews/9_3_3__closed-leads-fresh-look/) (F3): an open exploration, trying out the model to see whether anything comes of it that looks promising as a feature of the model, or useful in other areas.
 So this page plays with the model one parameter off the plane dial and reports what came out, each finding judged on its own.
 Builds on F3, [`elliptic/`](../../7__pure-math/7_4_2__elliptic/) (Tate's curve, the node), [`named-functions/`](../../0__trunk/0_3_5__named-functions/) (generators,
 heights, the hypernatural logarithm), [`height-flow/`](../1_7_1__height-flow/) (the fingerprint), [`corner-weights/`](../1_4_3__corner-weights/).
@@ -213,7 +213,7 @@ positions. (c) The same τ as a KdV wave, u = 2∂²ₓ log τ: cnoidal for q = 
 
 ## 7. The pendulum picture, worked out (Nov 27)
 
-Asked for by Brennan (thread, Nov 26): "Let's work on the pendulum picture here." Checks: `pendulum/pendulum_checks.py` →
+This section works out the pendulum picture. Checks: `pendulum/pendulum_checks.py` →
 `pendulum/pendulum_checks_output.txt`, **12 of 12 pass** (mpmath 30 digits; the pendulum itself integrated with scipy at
 10⁻¹²). Lean: `pendulum/lean/Lean_1_3_2__EllipticPendulum.lean`, **7 theorems, compiled** in the shared library as `FusedAlgebra.Topics.Lean_1_3_2__EllipticPendulum`, standard axioms only. Pictures:
 `pendulum/figures_pendulum.py` → Figs 6–8. Time is in units where ω = 1.
@@ -278,7 +278,7 @@ Dashed green: the halfway lines, where the reading has size exactly 1.
 
 ## 8. The pendulum ideas checked against Lee–Yang zeros (Nov 27)
 
-Asked for by Brennan (thread, Nov 27): "Can we go ahead and check it?", about the three Lee–Yang ideas at the end of the
+This section checks the three Lee–Yang ideas at the end of the
 pendulum report. Checks: `pendulum/lee-yang-ideas/ly_checks.py` → `ly_checks_output.txt`, **11 of 11 pass** (about 9 s).
 It reads the Lee–Yang page's `dialgas.py` and `fisher_zeros.pkl` and changes nothing there. Lean:
 `pendulum/lee-yang-ideas/lean/Lean_1_3_2__PendulumLeeYang.lean`, **5 theorems, compiled** (core Lean, no import). Pictures:

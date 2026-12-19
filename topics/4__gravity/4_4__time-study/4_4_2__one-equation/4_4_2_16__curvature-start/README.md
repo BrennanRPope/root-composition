@@ -20,7 +20,7 @@
 
 *cs1. (a) Only closed space has a moment of rest. (b) Where each starting weight lands: Hartle–Hawking at the least-inflation edge, ruled out; tunneling at many e-folds, invisible. (c) The plateau with the operation's slope √(2/3) against Planck and ACT.*
 
-## The hypersphere view (his picture)
+## The hypersphere view
 `python3 -I hypersphere.py` → `figures/cs2_hypersphere.png` and `hypersphere_checks.txt` (2 of 2 pass).
 
 ![cs2](figures/cs2_hypersphere.png)
@@ -31,12 +31,12 @@
 - **H2:** a fixed patch on a circle of radius a bulges by ℓ²/(8a). Ten times more space means a ten times flatter patch.
 - **What the picture says:** the origin is not a place in space. It is where imaginary time begins, and nothing in space sits at the centre. The operation's tie belongs to the red circle. Today is a far outer circle, so a patch our size looks flat. The curvature miss came from applying the red circle's rule to an outer one.
 
-## Known vs his
+## Known vs new
 - Known: Hartle & Hawking (1983) and Vilenkin's tunneling (1984) wave functions; the de Sitter action equal to minus the entropy; Starobinsky inflation (1980) and its √(2/3); acceleration driving Ω_k to zero; the Planck-only closed hint (Planck 2018 VI; Di Valentino, Melchiorri & Silk 2019); the Lorentzian path integral giving the tunneling sign (Feldbrugge, Lehners & Turok 2017), disputed by others.
-- His: the operation's settling rule (one sign, k·E) as the thing that decides between the two weights, and the operation's conformal slope as the plateau exponent.
+- New here: the operation's settling rule (one sign, k·E) as the thing that decides between the two weights, and the operation's conformal slope as the plateau exponent.
 
 ## Does it open a lead?
-For curvature, no: it closes the chase. The operation's own sign hides curvature below what can be measured, so curvature can't confirm or kill the reading. Two things stay alive. The √(2/3) plateau is now tested by the tilt n_s, and newer data lean against it at 3σ. And his "forces keeping it flat" is real while the universe accelerates.
+For curvature, no: it closes the chase. The operation's own sign hides curvature below what can be measured, so curvature can't confirm or kill the reading. Two things stay alive. The √(2/3) plateau is now tested by the tilt n_s, and newer data lean against it at 3σ. And the idea of forces keeping it flat is real while the universe accelerates.
 
 ## Files
 `checks.py`, `checks_output.txt`, `results.json`, `figures.py`, `figures/cs1_curvature_start.png`, `hypersphere.py`, `hypersphere_checks.txt`, `figures/cs2_hypersphere.png`, `SHA256SUMS`.

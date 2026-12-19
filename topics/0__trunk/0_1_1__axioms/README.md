@@ -4,7 +4,7 @@
 
 Nov 25, 2026 · Brennan Pope
 
-> Copied into the repo on Nov 29, 2026 from Brennan's page on claude.ai, so it can be read without access to that page. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁.
+> Copied into the repo on Nov 29, 2026 from the author's earlier page, so it can be read without access to that page. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁.
 
 ## Verdict
 
@@ -26,9 +26,9 @@ A set with 0, +, − and the primitive ⊕, plus one constant w (the wall):
 | M3 | a ⊕ w = w | the wall: a side of length 0 flattens any box (w is −1) |
 | M4 | a ⊕ (b + c) = (a ⊕ b) + (a ⊕ c) − a | cut a box in two along one side; the shared unit strip is counted once |
 
-For fractions add more: F1, 0 ≠ w; F2, a map back with a ⊕ back(a) = 0 for every a off the wall; F3, back(w) = w; and F4, a test that tells whether a is on the wall. Until Dec 18, 2026, F2 only said a way back exists and the reciprocal was picked out of it with the axiom of choice; on Brennan's yes ("Yes to both") the field carries the map, the way constructive algebra states a field, so nothing here needs choice. F3 is the 1/0 = 0 convention core Lean's fields ask for. F4 is there because constructive logic doesn't give "every a is on the wall or off it" for free; with it the field is a discrete field (Mines, Richman and Ruitenburg). On Brennan's pick (Dec 18, 2026: "Switch to zero test") it replaced the earlier F4, back(back(a)) = a, the involution law of Bergstra and Tucker's meadows, which is now proved one side of the wall at a time (`back_back`). Every number system the library uses already has the test.
+For fractions add more: F1, 0 ≠ w; F2, a map back with a ⊕ back(a) = 0 for every a off the wall; F3, back(w) = w; and F4, a test that tells whether a is on the wall. Until Dec 18, 2026, F2 only said a way back exists and the reciprocal was picked out of it with the axiom of choice; since then the field carries the map, the way constructive algebra states a field, so nothing here needs choice. F3 is the 1/0 = 0 convention core Lean's fields ask for. F4 is there because constructive logic doesn't give "every a is on the wall or off it" for free; with it the field is a discrete field (Mines, Richman and Ruitenburg). On Dec 18, 2026 it replaced the earlier F4, back(back(a)) = a, the involution law of Bergstra and Tucker's meadows, which is now proved one side of the wall at a time (`back_back`). Every number system the library uses already has the test.
 
-**Proved:** "0 is the identity of ⊕" is not needed as an axiom; it follows from M4. **Proved:** M1, M2, M3 and M4 are each independent, with a counter-model for each: 2×2 matrices break only M1; a three-number algebra with x·x = y, y·y = x breaks only M2; whole numbers with a ⊕ b = a + b + 2ab (your weighted family at k = 2) break only M3, because its wall would be −1/2; whole numbers with a ⊕ b = a·b break only M4.
+**Proved:** "0 is the identity of ⊕" is not needed as an axiom; it follows from M4. **Proved:** M1, M2, M3 and M4 are each independent, with a counter-model for each: 2×2 matrices break only M1; a three-number algebra with x·x = y, y·y = x breaks only M2; whole numbers with a ⊕ b = a + b + 2ab (the weighted family at k = 2) break only M3, because its wall would be −1/2; whole numbers with a ⊕ b = a·b break only M4.
 
 ### Level 2: the whole numbers (fused Peano)
 
@@ -43,7 +43,7 @@ A starting point 0, a next step S, rung 1 (a ⊞ b = a + b + 1) and rung 2 (a �
 | I | induction | whatever starts at 0 and passes each step holds everywhere |
 | C | counting: a map c to the ordinary whole numbers with c 0 = 0 and c(S n) = c n + 1 | reading off how many steps from 0 |
 
-Rung 1 is in the axioms for the same reason ordinary Peano needs + before ×: the recursion for rung 2 is written with it. C carries the counting as data (Dec 18, 2026, Brennan's yes): induction only proves facts and can't build a value, so before C the page picked + and × and the way back to the whole numbers out of existence proofs with the axiom of choice. In type theory C is the recursor into the whole numbers that a natural numbers type comes with. For what can be *defined*, 0, S and ⊕ are enough (see Strength).
+Rung 1 is in the axioms for the same reason ordinary Peano needs + before ×: the recursion for rung 2 is written with it. C carries the counting as data (since Dec 18, 2026): induction only proves facts and can't build a value, so before C the page picked + and × and the way back to the whole numbers out of existence proofs with the axiom of choice. In type theory C is the recursor into the whole numbers that a natural numbers type comes with. For what can be *defined*, 0, S and ⊕ are enough (see Strength).
 
 ## How the lemmas depend on each other
 

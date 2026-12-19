@@ -5,9 +5,8 @@
 ## What this is
 
 cos (a + b) = cos a · cos b − sin a · sin b and sin (a + b) = sin a · cos b + cos a · sin b, proved for the numbers
-cos and sin (brackets of fractions) at every pair of fractions. It is step 1 of 4 toward cos (π/2) = 0, the plan
-Brennan approved on Dec 13, 2026 ("Build it in that order") after asking "Let's prove that pi is the turning point
-of cos". Status: working. Parent: [9.2.5.4 Limits](../README.md); builds on
+cos and sin (brackets of fractions) at every pair of fractions. It is step 1 of 4 toward cos (π/2) = 0, a plan
+set on Dec 13, 2026 to prove that π is the turning point of cos. Status: working. Parent: [9.2.5.4 Limits](../README.md); builds on
 [9.2.5.4.4 series product](../9_2_5_4_4__series-product/README.md), [9.2.5.4.5 sin](../9_2_5_4_5__sin/README.md)
 and [9.2.5.4.8 i](../9_2_5_4_8__i/README.md). Lean:
 [`Lean_9_2_5_4_9__AngleAddition.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_9__AngleAddition.lean),

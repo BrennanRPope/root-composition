@@ -7,7 +7,7 @@
 **What this is.** The undo of the operation a ∘ₖ b = a + b + k·ab, made one thing for every dial and every number
 system, in [lean-library/FusedAlgebra/Foundations/Lean_0_1_8__Undo.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_0_1_8__Undo.lean).
 Status: working; built choice-free and real-free on main's library. Core result
-[2.12](../../../docs/AXIOMS.md) since Dec 18, 2026 (Brennan: "Make it a core result"); claim C145. Parent: [0.1 Statement and axioms](../0_1_1__axioms/README.md); axioms are listed only in
+[2.12](../../../docs/AXIOMS.md) since Dec 18, 2026; claim C145. Parent: [0.1 Statement and axioms](../0_1_1__axioms/README.md); axioms are listed only in
 [docs/AXIOMS.md](../../../docs/AXIOMS.md).
 
 ![The undo as the mirror line, the wall with none, and whole-number splits](undo.png)
@@ -16,10 +16,9 @@ Status: working; built choice-free and real-free on main's library. Core result
 
 ## Why this page exists
 
-Brennan, Dec 18, 2026 (on a call): "let's do the undo first. I had the undo in my theory originally when I was
-first looking at this a couple decades ago. And I had trouble figuring out the best way to do it." And: "I was able
-to compose things ... deterministically, but whenever I went to go decompose them, then I had to choose different
-ways to do it. Or else it wasn't really interoperable."
+The undo was part of the theory from its earliest form, and it was the hard part: composing was deterministic, but
+decomposing meant choosing between different ways to do it, and the choices did not fit together. This page makes the
+undo one thing that works the same way on every dial and every number system.
 
 ## The picture
 
@@ -67,7 +66,7 @@ turn cancels a's, and their product lies on the flat axis, slope 0. The picture 
 
 ## Composing is deterministic, decomposing needs one choice
 
-This is the part Brennan ran into twenty years ago, and it splits cleanly in two.
+This is the part that was hard in the theory's earliest form, and it splits cleanly in two.
 
 - **Removing a part you know is always deterministic.** If you know b, the rest is a ⊖ₖ b, one answer, on every
   dial and every number system off the wall (items 3 and 4).
@@ -109,4 +108,4 @@ above. The wall is the one place the operation loses information, like a dot pro
 ## Duplicates and what is left
 
 The proof index ([docs/PROOF-INDEX.md](../../../docs/PROOF-INDEX.md)) now groups the older copies with this one and
-suggests keeping this one. None is deleted: making the dial-1 copies its k = 1 case waits for Brennan's yes.
+suggests keeping this one. None is deleted: making the dial-1 copies its k = 1 case is pending review by the maintainer.

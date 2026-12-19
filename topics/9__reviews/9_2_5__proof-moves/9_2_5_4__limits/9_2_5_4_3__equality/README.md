@@ -4,8 +4,8 @@
 
 ## What this is
 
-When two numbers made of brackets of fractions (page [9.2.5.4](../README.md)) are the same number. Brennan, Dec 12,
-2026: "Build equality next". Status: working. Parent: [9.2.5.4 Limits](../README.md); the step before is
+When two numbers made of brackets of fractions (page [9.2.5.4](../README.md)) are the same number. Started Dec 12,
+2026. Status: working. Parent: [9.2.5.4 Limits](../README.md); the step before is
 [9.2.5.4.2 Adding and multiplying numbers](../9_2_5_4_2__arithmetic/README.md). Lean:
 [`Lean_9_2_5_4_3__Equality.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_3__Equality.lean),
 core Lean only, no `sorry`.

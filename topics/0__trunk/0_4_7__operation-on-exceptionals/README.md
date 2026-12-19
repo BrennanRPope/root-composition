@@ -2,8 +2,8 @@
 
 **Tree [0.4.7-O](../../../docs/TREE.md)** · open · 0 Trunk: the operation › 0.4 The landscape of fused laws · follows [0.4.4](../0_4_4__operation-at-levels/README.md), [0.4.5](../0_4_5__operation-across-lie-families/README.md) and the [Lie map, 0.4.6](../0_4_6__lie-map/README.md) · also at [7.1.3](../../7__pure-math/7_1_3__groups-lie/README.md) · names: [collisions](../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Nov 30: "I want to understand where my law ... is missing ... if we just compare all of the known Lie algebras",
-then "let's start a couple threads on the pieces that we know we haven't touched." This page takes the exceptionals;
+Question (Nov 30, 2026): where is the operation missing, if we compare it with all of the known Lie algebras? Round 2 of
+the Lie work takes the pieces not yet touched, one page each. This page takes the exceptionals;
 SU(3) is [0.4.5.1](../0_4_5__operation-across-lie-families/0_4_5_1__su3/README.md), and the map of all of them is [0.4.6](../0_4_6__lie-map/README.md).
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **29 of 29 pass**, and round 2,
@@ -119,8 +119,7 @@ Round 1 ended here. The fourth row (F4, E6, E7, E8 again) was reached only by Ti
 which reproduces all sixteen dimensions up to E8 = 248 once der(J) is taken from D2 (F1). That is a count, not the operation,
 and this page said "E8 has no foothold".
 
-Brennan didn't accept that ("I still don't understand why we can't use the law there. I don't think that's correct"),
-and he was right. Round 2 ([`checks_e8.py`](checks_e8.py)) stacks the operation twice:
+That verdict was challenged at review (why couldn't the operation be used there?), and the challenge was right. Round 2 ([`checks_e8.py`](checks_e8.py)) stacks the operation twice:
 
 1. **Level one, the operation on J.** Round 1's E7 (the operation's shift, multiply and undo on the Albert algebra) moves points, so it
    also moves functions of points. Take the functions the wall is made of: the constant 1, the linear functions ⟨a, x⟩,

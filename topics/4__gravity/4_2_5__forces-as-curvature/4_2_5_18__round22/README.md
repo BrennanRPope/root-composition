@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (⊕, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 27 2026. Not versioned, not proved in Lean. Follows round 20 (`../4_2_5_16__round20/`), which built de Sitter spacetime from the axioms (one dial q, a dot product with one minus sign), and round 21 (`../4_2_5_17__round21/`), which asked why the sign is Lorentzian. This round is the other branch Brennan was offered: put the forces into the operation's spacetime, light first. Checks: `checks.py` → `checks_output.txt` (**5 / 5 pass**, about 30 seconds; numpy, scipy, sympy), numbers in `results.json`. Picture: `figures.py` → `figures/f29`. Colour key: **blue = light, orange = matter, grey = reference**.*
+*Nov 27 2026. Not versioned, not proved in Lean. Follows round 20 (`../4_2_5_16__round20/`), which built de Sitter spacetime from the axioms (one dial q, a dot product with one minus sign), and round 21 (`../4_2_5_17__round21/`), which asked why the sign is Lorentzian. This round takes the other branch: put the forces into the operation's spacetime, light first. Checks: `checks.py` → `checks_output.txt` (**5 / 5 pass**, about 30 seconds; numpy, scipy, sympy), numbers in `results.json`. Picture: `figures.py` → `figures/f29`. Colour key: **blue = light, orange = matter, grey = reference**.*
 
 ## Verdict first
 

@@ -7,7 +7,7 @@
 Γ's usual form, ∫ t^(s−1) e^(−t) dt, on a stretch [α^q, β^q] away from 0, for s = (n + 1)/q: its area equals q times
 the area of u^n·e^(−u^q) on [α, β], the height Γ at fractions was built from
 ([9.2.5.4.21](../9_2_5_4_21__gamma-at-fractions/README.md)). The fifth part of the bridge to Γ as an integral over t
-(Brennan, Dec 14, 2026: "Yes, build those"). Status: working. Parent: [9.2.5.4 Limits](../README.md).
+(started Dec 14, 2026). Status: working. Parent: [9.2.5.4 Limits](../README.md).
 Lean: [`Lean_9_2_5_4_28__GammaTForm.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_28__GammaTForm.lean), core Lean only, no `sorry`.
 
 ## The picture

@@ -6,13 +6,13 @@
 
 > **Names:** some words or symbols on this page (rung, wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 26, 2026. Brennan asked (timeline): "let's look at it from a fresh perspective ... without looking at existing work, and then a second pass with the existing work." Background from the voice call, recorded as his words: "that sounds like rungs to me. This idea of having these gaps ... or phase changes."*
+*Nov 26, 2026. Method: a first pass from a fresh perspective, without looking at existing work, then a second pass with the existing work. The hunch being tested: a mass gap sounds like rungs, gaps or phase changes.*
 
-Checks: `checks.py` → `checks_output.txt`, **46 / 46 pass** (numpy, scipy, mpmath, sympy; 14 s). The first run had 10 failures, all from my own thresholds or claims, each fixed by correcting the claim, never by loosening a real test (list in section 4). Pictures: `figures.py` → `figures/`. Lean: `lean/Lean_6_3__YangMillsGap.lean`, 10 statements, **not compiled** (no Lean toolchain in this container); every statement checked true by `lean/check_statements.py`.
+Checks: `checks.py` → `checks_output.txt`, **46 / 46 pass** (numpy, scipy, mpmath, sympy; 14 s). The first run had 10 failures, all from my own thresholds or claims, each fixed by correcting the claim, never by loosening a real test (list in section 4). Pictures: `figures.py` → `figures/`. Lean: `lean/Lean_6_3__YangMillsGap.lean`, 10 statements, **not compiled** when this page was written (no Lean toolchain was available then), with every statement checked true by `lean/check_statements.py`; the library copy has since been added to the library's import list (`lean-library/FusedAlgebra.lean`).
 
 ## The result in two sentences
 
-Our tools show where a gap comes from and the four ways one can close, and Brennan's "rungs" picture is exactly right at strong coupling: the gap is the cost of lifting four links one rung, and only laws that close into a circle (Δ < 0) have rungs at all. But 4D Yang–Mills is the case where the gap closes at no phase change, only at the very end of the coupling line, and the Millennium problem is to control that end; nothing in our framework reaches it, so this is not a lead toward the problem, though it is a clear way to explain it.
+Our tools show where a gap comes from and the four ways one can close, and the "rungs" picture is exactly right at strong coupling: the gap is the cost of lifting four links one rung, and only laws that close into a circle (Δ < 0) have rungs at all. But 4D Yang–Mills is the case where the gap closes at no phase change, only at the very end of the coupling line, and the Millennium problem is to control that end; nothing in our framework reaches it, so this is not a lead toward the problem, though it is a clear way to explain it.
 
 **Lead or not, on its own merits:** not a lead toward the mass gap. Every piece is known mathematics or physics; what is ours is the placement on our dials (gap = −Δ = 4 × curvature reading; the twist as a fractional rung). Worth keeping as an explainer page, not as a direction to push. No README Promising-leads entry proposed.
 
@@ -47,7 +47,7 @@ Our tools show where a gap comes from and the four ways one can close, and Brenn
 ![One plaquette](figures/f3_one_plaquette.png)
 *f3. A: the levels of one quantum plaquette against the coupling g. B: the gap. C: the first excited state, written over rungs.*
 
-- Strong coupling: the excited state is one rung up on all four links, so the gap is **4 links × the rung-1 cost**: 2g² for U(1) (C1), 2g² × C₂(½) = 1.5g² for SU(2) (C3). This is Brennan's rung picture, literally.
+- Strong coupling: the excited state is one rung up on all four links, so the gap is **4 links × the rung-1 cost**: 2g² for U(1) (C1), 2g² × C₂(½) = 1.5g² for SU(2) (C3). This is the rung picture, literally.
 - Weak coupling: many rungs mix and the levels are evenly spaced, gap 2 (C2).
 - In between the gap dips (to 1.76 for U(1), 1.55 for SU(2)) but never closes (C4). One plaquette is a finite system, so this is expected; the real question is the infinite lattice.
 
@@ -121,14 +121,14 @@ Our tools show where a gap comes from and the four ways one can close, and Brenn
 - **Lattice numerics:** strong evidence of a gap (glueball spectrum, Morningstar–Peardon 1999). A numerical continuum extrapolation is not a construction or a proof.
 - Several claimed full proofs exist as preprints (2025–2026); I found none accepted.
 
-**The voice-call claim, checked.** "A mass gap is the same as a finite correlation length" is right (gap = 1/ξ). "It closes at a phase change, marked by Lee–Yang zeros pinching the real axis" is only half right:
+**The starting claim, checked.** "A mass gap is the same as a finite correlation length" is right (gap = 1/ξ). "It closes at a phase change, marked by Lee–Yang zeros pinching the real axis" is only half right:
 
 - At a **continuous** change, yes (section 6).
 - At a **first-order** change the zeros pinch but the correlation length stays finite: the gap between two vacua closes, the particle gap does not (section 5; known for the 2D Potts model with q > 4, Buffenoir–Wallon 1993).
 - The gap can be zero over a **whole phase** with no single pinch point (4D U(1) Coulomb phase).
 - For **4D SU(N)** the expected picture has no phase change at all: the gap is open at every lattice coupling and closes only at zero coupling, the continuum limit. That limit is the Millennium problem.
 
-**Brennan's rung intuition, checked.** Right at strong coupling (sections 3 and 4) and right that compactness is what makes rungs and a gap possible (section 1). At weak coupling, where the problem lives, the rungs blur into a continuum and the gap comes from the running coupling instead (section 7).
+**The rung intuition, checked.** Right at strong coupling (sections 3 and 4) and right that compactness is what makes rungs and a gap possible (section 1). At weak coupling, where the problem lives, the rungs blur into a continuum and the gap comes from the running coupling instead (section 7).
 
 ---
 

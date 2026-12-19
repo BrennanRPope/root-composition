@@ -6,7 +6,7 @@
 
 *Nov 27 2026. Not versioned, not proved in Lean. Follows round 26 (`../4_2_5_22__round26/`). Runs alongside the prior-art audit (`../prior-art-audit/`), whose Predictions section points here. Checks: `checks.py` → `checks_output.txt` (**6 / 6 pass**, under a second; numpy, scipy), numbers in `results.json`. Picture: `figures.py` → `figures/f34`. Colour key: **blue = the operation, red = ruled out, green = agrees, amber = open, grey = reference**.*
 
-Brennan chose this over settling the 1997 dispute about spinning twist bubbles, asking to fold it into the audit: "Please merge this work as well". The audit keeps the novelty sort for the whole theory. This round tests gravity candidates: places where the operation fixes a number that textbook physics leaves free, or where the two give different numbers. For each: does the operation force it or is it only chosen, is it already known or measured, and what data would decide it.
+This round was chosen over settling the 1997 dispute about spinning twist bubbles, and folded into the prior-art audit. The audit keeps the novelty sort for the whole theory. This round tests gravity candidates: places where the operation fixes a number that textbook physics leaves free, or where the two give different numbers. For each: does the operation force it or is it only chosen, is it already known or measured, and what data would decide it.
 
 ## Verdict first
 

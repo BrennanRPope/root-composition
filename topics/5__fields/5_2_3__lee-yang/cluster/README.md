@@ -8,4 +8,4 @@ Saved output of `cluster_test.py`: the census of 85 fixed placements drawn from 
 
 Status: follows its parent page, 5.2.3 (solid). The write-up lives on the [parent page](../README.md); the saved output here is [`cluster_output.txt`](cluster_output.txt).
 
-This README is here so the folder can stand on its own as a section if it is ever split off (Brennan, Dec 10, 2026).
+This README is here so the folder can stand on its own as a section if it is ever split off.

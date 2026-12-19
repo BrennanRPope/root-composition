@@ -1,6 +1,6 @@
 # Importance: how much a claim matters
 
-The claims table ([CLAIMS.md](CLAIMS.md), source [claims.csv](claims.csv)) already sorts every row by rigor, on the ladder theorem, checked result, position, open. Rigor says how sure we are. It doesn't say how much a row matters. Brennan, Dec 1, 2026: "the rigor is one thing but the actual how important is this we didn't actually get to." He also said it "seems a bit subjective", so the rule is written down here, every score carries a one-line reason, and the script checks that each score follows from its reason. A score is a judgment you can argue with, not a measurement.
+The claims table ([CLAIMS.md](CLAIMS.md), source [claims.csv](claims.csv)) already sorts every row by rigor, on the ladder theorem, checked result, position, open. Rigor says how sure we are. It doesn't say how much a row matters, and that is what this page scores (Dec 1, 2026). Importance is partly subjective, so the rule is written down here, every score carries a one-line reason, and the script checks that each score follows from its reason. A score is a judgment you can argue with, not a measurement.
 
 ## The rule
 
@@ -17,7 +17,7 @@ Two steps: a base score from the README's guiding principle, then one step up fo
 
 The test against one step of the lift matters because every nonzero dial is plain multiplication in other units (claim C03). A reading that only says "this is multiplication by 1 + k·a" is real but small.
 
-**Step 2, the famous-problem step.** Brennan, Dec 1, 2026: "if we found something in a lead on a famous problem, it feels like that would be important." A row that gives a real lead on a famous problem goes up one, to at most 3, whatever its rung. A real lead says something specific that someone working on that problem could test or use, positive or negative. Naming the problem is not enough. The problem goes in the row's `famous` column. The ones in use: time's arrow, why 3+1, gravity and quantum gravity, union-closed sets (Frankl). Navier–Stokes and the other Millennium problems count as soon as a row gives a lead on one.
+**Step 2, the famous-problem step.** A lead on a famous problem is important in itself. A row that gives a real lead on a famous problem goes up one, to at most 3, whatever its rung. A real lead says something specific that someone working on that problem could test or use, positive or negative. Naming the problem is not enough. The problem goes in the row's `famous` column. The ones in use: time's arrow, why 3+1, gravity and quantum gravity, union-closed sets (Frankl). Navier–Stokes and the other Millennium problems count as soon as a row gives a lead on one.
 
 ## How a row is scored
 

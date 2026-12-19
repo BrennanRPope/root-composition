@@ -2,8 +2,8 @@
 
 **Tree [0.4.5.1-O](../../../../docs/TREE.md)** · open · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.5 The operation across the Lie families · follows [0.4.5](../README.md) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Nov 30: "I want to understand where my law ... is missing ... if we just compare all of the known Lie algebras",
-then "let's start a couple threads on the pieces that we know we haven't touched." This page is the SU(3) piece (the
+Question: where is the operation missing, if we compare it with all of the known Lie algebras? Round 2 of
+[0.4.5](../README.md) takes the pieces not yet touched, one page each. This page is the SU(3) piece (the
 Lie algebra A2, the symmetry of the strong force). [0.4.5](../README.md) already found that the operation's Cayley lift leaves
 SU(3); this round asks *where*, *by how much*, and *what the operation does reach*.
 

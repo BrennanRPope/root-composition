@@ -2,9 +2,8 @@
 
 **Tree [0.9.1-S](../../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.9 Fractions underneath › 0.9.1 Prime exponents · result and bound (C140, C141) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Dec 8, 2026 (math channel, on a voice call): "I want to see what we get if we start I think it might be more
-intuitive to work that way than with these decimals", "specifically, I think the operations just might be simpler",
-and "My only concern here is verbosity." Since Dec 8 the core runs on fractions ([0.9](../README.md), C123). This
+Question: does writing numbers by their prime exponents make the operations simpler and more intuitive than decimals,
+and at what cost in verbosity? Since Dec 8 the core runs on fractions ([0.9](../README.md), C123). This
 page writes those fractions by their prime exponents and asks what gets simpler, what gets harder, and how long the
 notation gets.
 

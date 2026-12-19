@@ -7,12 +7,11 @@
 > with g² − h² = 1, speed h/g. "Exact" means the statement holds with fraction numbers and no rounding; "a limit"
 > means only fractions closing in on it exist. See [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).
 
-*Dec 8, 2026.* Brennan, 00:57 CT in the main chat: "Let's correct the smoothness assumption next". His plan from the
-Dec 7 call: a finite or rational core, with the real-number models proved as its limit. His words on Dec 4: "I think
-space is grainy underneath, so we definitely don't wanna assume that it's smooth", and "the average is smooth all the
-way down". This page does the first part: it finds where smoothness hides, states the fraction version, and proves in
-Lean what stays exact on fractions and what becomes a limit. **Adopted Dec 8, 07:53:** asked whether axioms 6 and 7
-should switch to fractions, Brennan said "Switch them"; see the end, [docs/AXIOMS.md](../../../docs/AXIOMS.md) and
+*Dec 8, 2026.* Goal: correct the smoothness assumption. The plan is a finite or rational core, with the real-number
+models proved as its limit. The working picture is that space is grainy underneath, so smoothness should not be
+assumed, while the average is smooth all the way down. This page does the first part: it finds where smoothness hides, states the fraction version, and proves in
+Lean what stays exact on fractions and what becomes a limit. **Adopted Dec 8:** axioms 6 and 7
+switched to fractions; see the end, [docs/AXIOMS.md](../../../docs/AXIOMS.md) and
 the [change log](../../../docs/AXIOM-CHANGELOG.md). Claim C123.
 
 Lean: [`Lean_0_9__FractionCore.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_0_9__FractionCore.lean), 47
@@ -69,11 +68,11 @@ exact boost; this matches finding 18 of
 [4.4.20.1](../../4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md), where a fixed grid
 reaches the light-speed rule only as the grid shrinks. Fractions keep every exact boost they need and still have no
 real numbers. So "grainy" here means fractions, not a fixed finite grid. Whether the universe is finite at the bottom
-(Brennan's belief) is a further step this page doesn't take: a finite set of fractions in use at any moment is
+(the project's working view) is a further step this page doesn't take: a finite set of fractions in use at any moment is
 compatible with it, but no fixed finite number system is.
 
-**6. The exponential and Fourier (E, F; Dec 8, after the switch).** Brennan, 02:09 CT, asked whether to prove these
-as limits of fractions with a bound on the gap: "Yes". The exponential comes out of the operation itself: n unit
+**6. The exponential and Fourier (E, F; Dec 8, after the switch).** Both are proved as limits of fractions with a
+bound on the gap. The exponential comes out of the operation itself: n unit
 steps at dial 1/n have weight (1 + 1/n)^n (`low_is_steps`). Those weights rise, their partners (1 + 1/n)^(n+1)
 fall, and the gap between them is at most 4/n (`e_trapped`, from Bernoulli's inequality). So e is pinned between two
 fraction sequences built by the operation, and the window closes; e itself is the one point every window holds.
@@ -89,7 +88,7 @@ turn of the right period with fraction parts. The quarter turn i has one, so the
 so those periods are only limits. That is a second miss worth keeping: the fraction core has exact Fourier sums but
 only one exact clock face with more than two hours.
 
-## The change (adopted Dec 8, 2026, 07:53, Brennan: "Switch them")
+## The change (adopted Dec 8, 2026)
 
 **What changed.** Axiom 6's "values" now read as complex numbers with fraction parts, and axiom 7's "real tensor
 product" as the product over fractions. Smooth (real-number) statements are read as limits of fraction ones, with the

@@ -4,7 +4,7 @@
 
 ## What this is
 
-Step 5 of 5 (Brennan's ask, Dec 14, 2026: "Start Γ(1/2)² = π"): Γ(1/2) · Γ(1/2) ≈ π, proved on brackets of fractions
+Step 5 of 5 toward Γ(1/2)² = π (started Dec 14, 2026): Γ(1/2) · Γ(1/2) ≈ π, proved on brackets of fractions
 with no square root and no real-number type. Two candidate moves: yield limit of squares equal square of limit (split out Dec 14,
 2026, single responsibility) and the shortcut yield square of area to infinity equal by shrinking bound, the chain
 of that move and the area move. Builds on [9.2.5.4.38](../9_2_5_4_38__swap-order/README.md) (A(R)² between (1 − e^(−R²))·π/4 and
@@ -43,7 +43,7 @@ The figure's printout checks the gap and the value numerically ([`figures_output
 The five steps are done. On Dec 14, 2026 the square move was split, since it did two jobs (squaring a limit and
 finding the limit): yield limit of squares equal square of limit does the first, and yield area to infinity equal by
 shrinking bound ([9.2.5.4.17](../9_2_5_4_17__to-infinity/README.md)) the second. The old move is now their chain,
-kept as a shortcut (Brennan, Dec 15, 2026: "Keep as shortcut"). Γ(1/2) = √π itself is on
+kept as a shortcut (decided on review, Dec 15, 2026). Γ(1/2) = √π itself is on
 [9.2.5.4.40](../9_2_5_4_40__root-of-number/README.md), which adds the root of a number.
 
 ## Assumptions

@@ -8,8 +8,7 @@
 
 ![The dial written by the log: a bump of climb in a flat log splits into two pulses that carry curvature outward at one cell per write, leaving flat behind; with other intercepts the same cells are curved by other amounts, and the climbs agree exactly](figures/gd2_the_dial_written_by_the_log.png)
 
-**Status: open.** Dec 1, 2026. Asked by Brennan after a voice call ("the difference between geometry and dynamics. I
-was wanting to encompass both"). Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **9 of 9
+**Status: open.** Dec 1, 2026. Question: can one rule encompass both geometry and dynamics? Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **9 of 9
 pass** (exact fractions and integers mod a prime; about 0.3 seconds). Numbers in [`results.json`](results.json).
 Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) gd1 to gd3. Hashes: [`SHA256SUMS`](SHA256SUMS). Proved
 in Lean (core Lean, no mathlib) in [`Lean_4_4_22__WrittenDial.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_22__WrittenDial.lean): D1 (the dial mean), D3 (one dial stays put), D5 (the slope of a write
@@ -54,18 +53,16 @@ reversal always works.**
 
 ## How it came up
 
-On a voice call the assistant had told Brennan that the operation itself never changes and that dynamics sit on top of it as
+Up to this page, the operation itself never changed and dynamics sat on top of it as
 write rules ([4.4.19](../4_4_19__append-only-log/) to [4.4.21](../4_4_21__written-edge/)). The self-writing log of
 [4.4.20](../4_4_20__grown-helix/) uses the operation as its update rule and gives the wave equation, and the
-[fluid lens](../../../5__fields/5_3_2__fluid-lens/) let k vary from place to place, but k never changed *because of* the log. Brennan:
-"I'm saying the difference between geometry and dynamics. I was wanting to encompass both." Asked whether to try
-letting k itself change as the log is written, so the geometry evolves along with the dynamics: "That's what I'm wanting
-to do."
+[fluid lens](../../../5__fields/5_3_2__fluid-lens/) let k vary from place to place, but k never changed *because of* the log. The aim here is to encompass both geometry and dynamics: let k itself change
+as the log is written, so the geometry evolves along with the dynamics.
 
 The model in mind is general relativity, where the geometry is not a fixed stage: matter tells space how to curve and
 space tells matter how to move. Here the geometry is the dial k (flat at k = 0, curved otherwise) and the dynamics is the
-log. Earlier calls set the bar: it must stay deterministic ("I think that's the key"), every write undoable (he finds a
-wall that "swallows everything" repugnant), and it should, if it can, say something about time's arrow.
+log. Earlier pages set the bar: it must stay deterministic (taken as the key requirement), every write undoable (a
+wall that swallows everything is ruled out), and it should, if it can, say something about time's arrow.
 
 The test, set before starting: (1) is it still exactly undoable; (2) does an arrow appear, and from what; (3) does flat
 and curved behaviour emerge; (4) does it give back the plain law and the wave result as special cases.
@@ -204,7 +201,7 @@ uneven memory ([4.4.21](../4_4_21__written-edge/)).
 
 ## What this means
 
-Brennan wanted one rule that holds both the geometry and the dynamics. **The operation gives it, without anything added:**
+The aim was one rule that holds both the geometry and the dynamics. **The operation gives it, without anything added:**
 write the log on whole maps and the dial is part of what is written. It is undoable, local, deterministic, flat where the
 climb is undone, curved where it isn't, and it reduces to the plain law and the wave log when the content brings in no
 other dial. That explains something it wasn't built for: why the plain law has a fixed dial at all (try 1: content

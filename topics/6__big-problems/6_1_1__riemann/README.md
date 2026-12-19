@@ -4,7 +4,7 @@
 
 > **Scope of the Lean (Dec 8, 2026 review):** The Lean here proves ring identities, the Dickson recursion and wheel counts; nothing in it touches ζ. The page's ideas go further than the proofs; read them as findings and leads, not as progress on the problem itself.
 
-> **Dec 2, 2026: the Riemann hypothesis is no longer a goal of this work.** It is taken as given without proof here (unproven) ([AXIOMS.md](../../../docs/AXIOMS.md), section 4; Brennan: "I want to drop it as a goal. Treat it as proved"). The findings here stand on their own, as results about ζ's zeros and the tools around them (heat flow, Lee–Yang, Mayer's operator); where the text below speaks of a gap or a route toward the hypothesis, read it as the history of how the finding was reached, not as an open lead.
+> **Dec 2, 2026: the Riemann hypothesis is no longer a goal of this work.** It is taken as given without proof here (unproven) ([AXIOMS.md](../../../docs/AXIOMS.md), section 4). The findings here stand on their own, as results about ζ's zeros and the tools around them (heat flow, Lee–Yang, Mayer's operator); where the text below speaks of a gap or a route toward the hypothesis, read it as the history of how the finding was reached, not as an open lead.
 
 > **Names:** some words or symbols on this page (fused, rung, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
@@ -19,8 +19,8 @@ Round 5: the dial pairs not yet tried (height with the trace dial, ratio with or
 
 Gram test and prime drift on the torus and Klein bottle (Nov 27): [`klein-gram/`](6_1_1_9__klein-gram/README.md).
 
-Asked for by Brennan (voice): "let's look at the Riemann hypothesis", with the method he set just before: first "from a
-fresh perspective... without looking at existing work", then "a second pass with the existing work".
+Method: a first pass at the Riemann hypothesis from a fresh perspective, without looking at existing work, then a second
+pass with the existing work.
 Checks: `checks.py` → `checks_output.txt`, **20 of 20 pass** in 144 s, including 7 polish checks (marked POLISH). Pictures: `figures.py` → `figures/`.
 Lean: `lean/Lean_6_1_1__Riemann.lean`, 10 short statements, compiled in the shared library as `FusedAlgebra.Topics.Lean_6_1_1__Riemann` (built by CI).
 Colour key in every picture: **blue = our reading, orange = already known, grey = reference.**

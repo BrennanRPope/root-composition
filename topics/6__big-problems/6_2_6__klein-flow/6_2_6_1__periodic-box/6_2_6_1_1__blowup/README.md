@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Nov 27, 2026. Asked for by Brennan, after the periodic-box round (`../README.md`): "You said it could be used for a blow-up proof, so let's explore that as well". (The earlier round said the twisted class is a place to *search* for
+Nov 27, 2026. Follows the periodic-box round (`../README.md`), which named the twisted class as a possible route to a blow-up proof; this round explores that. (The earlier round said the twisted class is a place to *search* for
 blow-up, Clay's option D; it never offered a proof. This round runs that search on the best-known candidate.)
 
 Checks: `checks_blowup.py` → `checks_blowup_output.txt` (**9 of 10 pass**; B9 fails: peak spin does not settle between the 192³ and 256³ grids, section 3). This is a closed result, so the checks are a one-time record and are not run in CI; rerun the script by hand only to reproduce it. Runs: `tubes.py` (one run), `batch.sh`,

@@ -4,8 +4,8 @@
 
 ## What this is
 
-sin t for every fraction t, as a number made of brackets of fractions, and cos² t + sin² t = 1 exactly. Brennan,
-Dec 12, 2026: "Build sin next". Status: working. Parent: [9.2.5.4 Limits](../README.md); the step before is
+sin t for every fraction t, as a number made of brackets of fractions, and cos² t + sin² t = 1 exactly. Started
+Dec 12, 2026. Status: working. Parent: [9.2.5.4 Limits](../README.md); the step before is
 [9.2.5.4.4 The series product](../9_2_5_4_4__series-product/README.md). Lean:
 [`Lean_9_2_5_4_5__Sin.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_5__Sin.lean),
 core Lean only, no `sorry`.

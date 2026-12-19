@@ -2,8 +2,8 @@
 
 **Tree [4.4.2.4-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Brennan, Nov 28: "I also want to work out if the things we show as values
-we have to plug into the model can be derived somehow." The list is the "still from outside" box of `../4_4_2_9__summary/`. Builds on
+**Not versioned, not proved in Lean.** Question (Nov 28): can the values that have to be plugged into the model be derived
+somehow? The list is the "still from outside" box of `../4_4_2_9__summary/`. Builds on
 `../../4_4_1__g-weakness/` (the G task: G's value is a unit choice; gravity's weakness comes down to the strong coupling at the Planck
 scale, about 0.019), and does not redo it.
 

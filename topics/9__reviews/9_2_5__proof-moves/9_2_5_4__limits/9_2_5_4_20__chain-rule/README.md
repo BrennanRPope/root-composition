@@ -4,7 +4,7 @@
 
 ## What this is
 
-Step 2 of the road to Gamma at fractional points (Brennan, Dec 13, 2026: "Yes let's go!"): the chain rule as a
+Step 2 of the road to Gamma at fractional points (plan set Dec 13, 2026): the chain rule as a
 candidate move, a number curve read along a rising curve, and e^(−u^q) as a number curve, with the check
 ∫₀^X q u^(q−1) e^(−u^q) du = 1 − e^(−X^q). Status: working (step 2 of 4). Parent: [9.2.5.4 Limits](../README.md);
 builds on [9.2.5.4.18](../9_2_5_4_18__gamma/README.md) and [9.2.5.4.19](../9_2_5_4_19__number-curve-rules/README.md).

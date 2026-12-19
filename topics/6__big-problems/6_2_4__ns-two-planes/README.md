@@ -4,22 +4,20 @@
 
 > **Names:** some words or symbols on this page (twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-**Nov 27 2026.** Part of Fused Hyperoperation Algebra. Asked for by Brennan: "We might show that Navier–Stokes really is 2D, but that the flows are two intersecting planes", then "remember we found some stable vortex stretching
-in the Klein bottle work" and "The idea that reality itself is twisted might be a good tack". Round 2 (section 8):
-"On Navier–Stokes it might be three orthogonal planes". Round 3 (section 9): Brennan said yes to looking for a limit on how
-fast two planes can feed each other's spin. Round 4 (section 10): "What if there was a limit because we are only looking at
-a cross section of the real three dimensional behavior", then yes to testing whether a 3D view of a 4D flow is limited. Round 5 (section 11): "Let's look for a counter example where it
-clearly blows up in certain situations", with a dial from gravity's collapse to real flow. Round 6 (section 12): yes to building a solver with a wall, to try the
-one setup where Euler blow-up is proved, with the same dial. Round 7 (section 13): "I wanted the viscosity on the sticky wall", to
-investigate the "nothing in the box" result more, then "turn the dial of stickiness lower and lower". Round 8 (section 14):
-"Try the NS candidate", to see whether our box test would catch the known Navier–Stokes candidate. Round 9 (section 15):
-"What if you have two planes with the same starting conditions and then they are pushed closer and closer together?",
-"Parallel planes", "The planes should be able to talk to each other via composition", and "I think they should be very
-close to each other, maybe infinitely?" Section 16: "let's set up the problem like a 3D video", then yes to watching how fast
-neighbouring planes twist apart. Section 17: "could we turn a dial and make a plane fractionally turn into a volume",
-"Using the fractional hyperoperation ladder", and "take a line from the plane and show how it would look smoothly transitioning
-from 2D to 3D". Section 18: "what would you try next if it needed to be something never tried before", then yes to
-checking whether Miller's proved blow-up fits our solver, and yes to building it.
+**Nov 27 2026.** Part of Fused Hyperoperation Algebra. The starting idea: Navier–Stokes might really be 2D, with the flows
+living on two intersecting planes; the stable vortex stretching found in the Klein bottle work, and the idea that reality
+itself is twisted, point the same way. Round 2 (section 8): might it be three orthogonal planes? Round 3 (section 9): is
+there a limit on how fast two planes can feed each other's spin? Round 4 (section 10): could a limit come from seeing only a
+cross section of the real three-dimensional behaviour, that is, is a 3D view of a 4D flow limited? Round 5 (section 11): look
+for a counterexample where the flow clearly blows up in certain situations, with a dial from gravity's collapse to real
+flow. Round 6 (section 12): a solver with a wall, to try the one setup where Euler blow-up is proved, with the same dial.
+Round 7 (section 13): put the viscosity on the sticky wall, to look further into the "nothing in the box" result, then turn
+the dial of stickiness lower and lower. Round 8 (section 14): would our box test catch the known Navier–Stokes candidate?
+Round 9 (section 15): two parallel planes with the same starting conditions, pushed closer and closer together and talking
+to each other via composition. Section 16: the problem set up like a 3D video, watching how fast neighbouring planes twist
+apart. Section 17: a dial that makes a plane fractionally turn into a volume, using the fractional hyperoperation ladder,
+with a line from the plane shown passing smoothly from 2D to 3D. Section 18: what to try next if it had to be something
+never tried before; the answer was to check whether Miller's proved blow-up fits our solver, and to build it.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **74 of 74 pass** (seconds; reads the run files). Exact algebra:
 [`algebra.py`](algebra.py) (sympy). Runs: [`twoplanes.py`](twoplanes.py) (solver, with the k setting on the crossing),
@@ -55,7 +53,7 @@ theorems about blow-up.
   alone only decays, and within one or two turnovers 53–75% of the energy has left the two planes (figure 3).
 - **The twist (ours):** a quarter turn about the shared line, with a quarter shift along it, carries any flat flow on
   one plane onto a flat flow on the crossing plane. It is the only turning twist that makes exactly two planes, and
-  they come out perpendicular. So "reality is twisted" and "two crossing planes" are the same picture: Brennan's
+  they come out perpendicular. So "reality is twisted" and "two crossing planes" are the same picture: the two-planes
   flows are exactly the flows that live on the quarter-turn space (Conway–Rossetti's *tetracosm*, one of the ten
   flat 3D spaces). Over 9 seeds the twist trims the growth by only 3% on average (lower in 6 of 9, higher in 3), so
   it does **not** tame the crossing.
@@ -126,7 +124,7 @@ Check A6 (numeric, exact to rounding): any incompressible velocity field in the 
 
 The third piece is the y-average's motion in the xz-plane (9% of the energy for a random field). "Layered" means the
 velocity lies in the plane but may change from layer to layer. This is the axial gauge of the vector potential (one of
-its three components set to zero), known in substance; the two-planes reading is Brennan's.
+its three components set to zero), known in substance; the two-planes reading is ours.
 
 A *strict* flat flow is the same on every layer: true 2D. Two strict flat flows are functions of two variables each,
 so they cover only a thin slice of all 3D flows. The interesting question is what happens when you start from two
@@ -241,7 +239,7 @@ not why it stays finite.
 Known (verify before relying on it): Chae and Choe (1999, Electron. J. Differential Equations) proved smoothness from
 conditions on **two** components of the spin, the ones across a fixed direction (scale-critical conditions; see
 E. Miller's survey, arXiv:2111.00040). Take that direction to be the shared line: those two components are exactly the
-two planes' own spins. So, in Brennan's picture, **the shared-line spin cannot cause blow-up by itself while the planes'
+two planes' own spins. So, in the two-planes picture, **the shared-line spin cannot cause blow-up by itself while the planes'
 own spins stay controlled.** Any blow-up has to show up in the planes' own spins.
 
 That turns the idea into a concrete target: show that the crossing can never feed the planes' own spins faster than
@@ -414,9 +412,9 @@ exact for the pattern found, and the eigenproblem gives the strongest such patte
 grids close in on the exact blow-up time. As push-back rises the closing-in weakens, and at real flow it is gone on both
 starts we can resolve.** That matches the known picture. It is not a counterexample, and it is not a new lead toward one.
 
-**The question.** Brennan: "Let's look for a counter example where it clearly blows up in certain situations", "If we can find all the places it could blow up and prove that it doesn't, that could also work", and "If we could turn a dial and use
-the 'constant flow' of gravitational acceleration turning into black holes and then show same things happen in velocities
-when mapped back".
+**The question.** Can we find a counterexample where the flow clearly blows up in certain situations? Or, the other way,
+find all the places it could blow up and prove that it doesn't. The tool: turn a dial from the "constant flow" of
+gravitational acceleration turning into black holes, and see whether the same things happen in velocities when mapped back.
 
 **The dial (ours as a setup).** Write the flow's self-push as (u·∇)u = ∇|u|²/2 − u×ω, which holds for any flow. Then let a
 setting θ decide how much of the squeeze the pressure pushes back on: du/dt = −P_θ[(u·∇)u] + ν∆u, with P_θ = 1 − θ·(k kᵀ/|k|²)
@@ -581,7 +579,7 @@ better estimate.
 the flow something to pile up against and a fixed point where the flows meet. The wall's own push, which never turns off,
 keeps feeding the squeeze, and the fluid's own push-back can slow it but not stop it.
 
-In Brennan's gravity picture: a cloud with nothing to fall onto spreads out, but a cloud falling onto a surface piles up.
+In the gravity picture: a cloud with nothing to fall onto spreads out, but a cloud falling onto a surface piles up.
 
 The Clay problem has no walls (it is set in all of space or in the box). With viscosity and a no-slip wall, whether this
 blow-up survives is open. Hou has reported numerical evidence for a related Navier–Stokes candidate, which is not a proof.
@@ -608,8 +606,9 @@ by t = 0.006, long past the time Euler blows up (0.0035), and the finest grid fo
 stickiness down switches the growth back on. On a perfectly slippery wall with viscosity 0.001 it grows about 30 times and
 then levels off.
 
-Brennan's words: "I wanted the viscosity on the sticky wall", to see whether the "nothing in the box" result can be
-investigated more, then "turn the dial of stickiness lower and lower ... then move the walls away or make them permeable or semi-permeable". This round is the first step of that plan.
+The plan: put the viscosity on the sticky wall, to see whether the "nothing in the box" result can be investigated
+further, then turn the dial of stickiness lower and lower, and then move the walls away or make them permeable or
+semi-permeable. This round is the first step of that plan.
 
 **Setup (ours, built from known pieces).**
 
@@ -648,7 +647,7 @@ and piles up where the flows meet on it. When the wall grips, the spin can't rea
 perfectly slippery flat wall. Taylor–Green (round 5) has such planes and stayed smooth. The Luo–Hou wall is curved, and
 the spin is flung against it. Our reading, which is an inference and not yet tested: what the box lacks is a *curved*
 slippery surface for the spin to be flung against. The known Navier–Stokes candidate (Hou 2021, numerical, not a proof) moves
-the action off the wall onto the axis, with the wall far away and sticky. That is Brennan's "move the walls away" taken to
+the action off the wall onto the axis, with the wall far away and sticky. That is the plan's "move the walls away" taken to
 its end. It needed meshes near 10⁻⁸ to follow, far finer than our box grids. Section 14 runs it through our test.
 
 **Grades.**
@@ -670,7 +669,7 @@ which has neither walls nor curved mirror surfaces. It sharpens what a box blow-
 stopped, just as they did on the proved wall blow-up, and unlike the box. Our grids can't follow it to the end, but the
 test flags it.
 
-Brennan's words: "Try the NS candidate". The question it answers: could the box hunt (round 5) have missed a real
+This round tries the known Navier–Stokes candidate. The question it answers: could the box hunt (round 5) have missed a real
 candidate because our grids are too coarse?
 
 **Setup (known start, our runs).** Hou (2021, published 2022) reported numerical evidence of a possible blow-up in real
@@ -718,10 +717,9 @@ one way on top and the other way below. At zero gap that sheet is a perfectly go
 spacing changes nothing), and its peak spin grows about ×2.9 by t = 2 on the finer grid, against ×2.0 for one plane.
 **Not a new lead yet:** a sheet like this is a known strong grower, and whether finer grids close in on it is untested.
 
-Brennan's words: "What if you have two planes with the same starting conditions and then they are pushed closer and closer
-together?", "Parallel planes", "I'm curious if we could stack up planes on top of each other infinitely", "The planes should
-be able to talk to each other via composition", "I think they should be very close to each other, maybe infinitely?", "Or one
-plank length perhaps?", "How about the distance from one water molecule to the next".
+The question: what if two parallel planes with the same starting conditions are pushed closer and closer together? The
+picture is an infinite stack of planes that talk to each other via composition, very close to each other, perhaps
+infinitely close, or one Planck length apart, or the distance from one water molecule to the next.
 
 **Setup (ours).** Two horizontal planes in the periodic box, each carrying the same flat cell flow
 (sin x cos y, −cos x sin y, 0), which on its own as a 2D flow is steady: its whole push is pressure (NS58). Each plane is a
@@ -774,7 +772,7 @@ neighbours, turning opposite ways right next to each other, grow fastest. That i
 is a well-behaved sheet, not a singular one. The sheet does grow faster than anything else this round, but shear sheets
 are already known strong growers, and our grids run out on it by t ≈ 2 just as they did on Taylor–Green in the box. The
 next test would be the box test on the sheet itself (do 128, 256 and 512 close in on a time?), which needs a 512³ run of
-roughly 8–10 hours here. It does give a clean picture of Brennan's infinite stack: talk between neighbouring planes is the
+roughly 8–10 hours here. It does give a clean picture of the infinite stack: talk between neighbouring planes is the
 whole of the 3D part, and it vanishes only when the planes are identical.
 
 ![figure 21](figures/fig21-parallel-planes.png)
@@ -789,7 +787,7 @@ far energy drifts at k = 0.*
 sharply.** By t ≈ 1.5 on 128³ the spin direction flips completely from one grid plane to the next. One plane alone keeps
 its twist level while its spin doubles. **Not a lead yet:** whether the twist truly runs away needs finer grids.
 
-Brennan's words: "let's set up the problem like a 3D video. Each plane needs to be connected to the other, by the reasoning that a pixel should show up on one line if it left the other at the same point", then "Yes" to making the video.
+The setup: the problem as a 3D video. Each plane is connected to the next by the rule that a pixel shows up on one plane if it left the other at the same point. The video is made here.
 
 **The connection rule is already in the equations.** "What leaves one plane at a point shows up on the next plane at the same
 point" is incompressibility: whatever spreads out of a plane's flow must flow into its neighbours there. It keeps the frames
@@ -837,10 +835,9 @@ turns, with no sudden switch.** Up to about D = 2.25 it behaves like a flat flow
 and fastest near full 3D. **Not a lead yet:** the smooth turn-on is the useful part; whether the top end runs away still
 needs finer grids.
 
-Brennan's words: "Is there a way in our law to turn a dial and have both?", "could we turn a dial and make a plane
-fractionally turn into a volume", "Using the fractional hyperoperation ladder", then "take a line from the plane and show how
-it would look smoothly transitioning from 2D to 3D? So it would look like a cross section" and "I feel like the smooth
-transition would be the key to probing the problem".
+The question: can the operation turn a dial and have both, a plane fractionally turning into a volume, using the
+fractional hyperoperation ladder? A line taken from the plane then shows how the flow looks as it passes smoothly from
+2D to 3D, as a cross section. The hope is that a smooth transition is the key to probing the problem.
 
 **The dial (known method, our use of it).** A flow on the grid is a sum of waves. A plane's flow uses only waves that don't
 vary up and down. To make a space of dimension D between 2 and 3, keep all the plane's waves and all the long waves, and keep
@@ -854,7 +851,7 @@ don't talk, to full composition a + b + ab, where they do. Here D = 2 + s plays 
 dropping of waves is what turns it. We have not derived the decimation from the ladder.
 
 **Setup.** The zero-gap mirror sheet of section 15 at D = 2, 2.25, 2.5, 2.75 and 3, on 128³ and 64³, Euler (no viscosity),
-to t = 2.4. Figure 23 is the cross-section Brennan asked for: one vertical slice through the sheet, the same at every D, at
+to t = 2.4. Figure 23 is that cross-section: one vertical slice through the sheet, the same at every D, at
 t = 0, 1, 1.6 and 2.
 
 - **The cross-sections (figure 23):** at D = 2 the band stays flat and slowly fades. As D rises, finer folds appear above
@@ -878,7 +875,7 @@ t = 0, 1, 1.6 and 2.
 - Frames sit in /tmp while the figure is made and are not kept, so redoing figure 23 means rerunning the frames part of
   [`batch19.sh`](batch19.sh) (about 10 minutes).
 
-**Is it a lead?** Not yet, but it gives the probe Brennan described. The danger switches on gradually as the dial turns, so
+**Is it a lead?** Not yet, but it gives the probe described above. The danger switches on gradually as the dial turns, so
 there is a smooth path to follow from a flow known to be safe (D = 2) to the one in question (D = 3). It would become a lead
 if some quantity, such as the twist, stayed bounded up to a definite setting D* and only ran away past it, and if that D*
 held still as grids get finer. With two grids we see no such D*: the twist rises steadily and is cut off by the grid only
@@ -896,8 +893,8 @@ at each D on 128³, the growth by t = 2 against D on both grids, and when the tw
 coarse to show the blow-up itself.** The shell equations show it clearly, at t ≈ 2.06 in our units. **Not a lead by itself:**
 this is a verified starting point for the map, not a result about real flow.
 
-Brennan's words: "what would you try next if it needed to be something never tried before", then "Yes" to reading Miller's
-paper and "Yes" to building his end.
+The question: what to try next if it had to be something never tried before. The answer taken up here: read Miller's
+paper and build that end of the dial.
 
 **The idea (ours).** Two ends with proofs: at dimension 2 the flow is proved smooth (section 17's dial); with only Miller's
 waves kept, Euler is proved to blow up (Miller, *Finite-time blowup for the Fourier-restricted Euler and hypodissipative

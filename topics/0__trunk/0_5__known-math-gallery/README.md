@@ -4,9 +4,9 @@
 
 > **Names:** some words or symbols on this page (wall, k, d) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Asked for by Brennan (timeline, Nov 30), starting from Doppler shifts. In his words, cleaned: "Adding examples of known math in the law is instructional at the very least. And we may run into things that don't model well, and that may indicate we need to adjust the framework." Then: "These may be the best ideas for integration tests, or end-to-end tests."
+Started Nov 30, 2026, from Doppler shifts. Adding examples of known math to the operation is instructional at the very least, and things that don't model well may show where the framework needs adjusting. These examples also serve as the framework's integration tests, or end-to-end tests.
 
-Status: the first round of a gallery meant to grow field by field (Brennan, Nov 30: he likes "adding a comprehensive gallery of E2E tests"). Settled teaching page and test suite. Every entry is known mathematics or physics, credited below; nothing here is a new result. The value is in the misses, which show where the one-dial law stops and which part of the framework picks up from there.
+Status: the first round of a gallery meant to grow field by field into a comprehensive gallery of end-to-end tests. Settled teaching page and test suite. Every entry is known mathematics or physics, credited below; nothing here is a new result. The value is in the misses, which show where the one-dial law stops and which part of the framework picks up from there.
 
 Checks: `checks_end_to_end.py` → `checks_end_to_end_output.txt`, **41/41 pass** (31 math checks, one time check per entry, one for the whole suite), exact fractions, standard library only, about a tenth of a second. Pictures: `figures.py` → `figures/` (needs matplotlib).
 

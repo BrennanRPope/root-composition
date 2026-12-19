@@ -3,8 +3,8 @@
 **Tree [4.4.7-S](../../../../docs/TREE.md)** · solid · 4 Gravity, spacetime, time › 4.4 The time study
 
 **Not proved in Lean.** Follows `../4_4_12__probability/`, which found that only "nothing is here"
-removes the riding-along pieces. The rule behind that statement is Einstein's equation: matter sets those pieces. Brennan:
-"Start it": a lean first round testing whether the chain's entropy supplies the inputs of Jacobson's 1995 route to it.
+removes the riding-along pieces. The rule behind that statement is Einstein's equation: matter sets those pieces. This is a lean
+first round testing whether the chain's entropy supplies the inputs of Jacobson's 1995 route to it.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **8 of 8 pass** (seconds; numpy, sympy). Numbers in
 [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) jc1 to jc3. Hashes: [`SHA256SUMS`](SHA256SUMS).
@@ -78,7 +78,7 @@ law), but the value it stops at changes with the cutoff, so the chain doesn't fi
 | The area coefficient depends on the cutoff | known | Srednicki 1993; Jacobson 1994 on G's renormalization |
 | M·β = 2S (Smarr) | known | Smarr 1973 |
 | k = 0 is where horizon entropy adds | the bridges study's reading (B6, D1) | `../../4_5_1__bridges-study/` |
-| The chain supplies Jacobson's temperature, heat law and additivity; the 2π is the turn chain closing | **his reading**, not lit-checked | tally U19 |
+| The chain supplies Jacobson's temperature, heat law and additivity; the 2π is the turn chain closing | **our reading**, not lit-checked | tally U19 |
 
 Not a unification. No new dial: d and k are two of the seven (k, d, p, t, r, q, s).
 

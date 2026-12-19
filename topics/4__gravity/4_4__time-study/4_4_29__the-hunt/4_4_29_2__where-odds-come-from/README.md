@@ -2,8 +2,8 @@
 
 **Tree [4.4.29.2-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 1, 2026, 16:13: "How does probability work at its core? ... I'm trying to figure out a physical reason
-> for probability", and "probability and information would be from that same physical reason". Kept short on purpose.
+> Question (Dec 1, 2026): how does probability work at its core, and what is the physical reason for it? Would
+> probability and information come from that same physical reason? Kept short on purpose.
 > No new claims: everything here is known physics, plus our reading of how it fits.
 
 ## The result first
@@ -15,10 +15,10 @@ its wave along the probability current, which is our "pull of probability". Ther
 - **The particle's own motion mixes that ignorance until it spreads like |ψ|².**
 - **The same mixing wipes out what was known about the start, so information comes from the same root.**
 
-It is deterministic underneath, as Brennan wants. Its costs are kept below: it is nonlocal, it needs a preferred way of
+It is deterministic underneath, as the theory asks. Its costs are kept below: it is nonlocal, it needs a preferred way of
 slicing time, and it still assumes a smooth start.
 
-And Brennan's hunch that "we're starting to sound like the dials in our law" holds. At k = i the operation has two dials:
+And the hunch that these accounts sound like the operation's own dials holds. At k = i the operation has two dials:
 
 - **the width:** it sets the odds (width²) and the information (−2 × log of the width);
 - **the angle:** it only matters when two arrows are added (interference).
@@ -33,7 +33,7 @@ The Bloch helix of a qubit can be drawn with the operation on the complex dial.
 |---|---|---|---|
 | **Pilot wave** (de Broglie 1927; Bohm 1952; Dürr, Goldstein, Zanghì 1992; Valentini 1991) | A real particle we can't know the start of; its wave steers it | Information is the gap between what we know and \|ψ\|²; the same steering mixes it away (Valentini's H-theorem). Erasing a record costs kT ln 2 (Landauer) | **Best.** Its steering velocity is our pull (C65; check P3). It is deterministic, and collapse is a record written, as on 4.4.28 |
 | **Collapse** (Ghirardi, Rimini, Weber 1986; Pearle 1989; Diósi–Penrose) | Truly random collapse events, from noise or gravity | Each collapse writes a record and gives off a little heat | Matches collapse as a log write (4.4.28), but the randomness is basic, not deterministic, and a collapse on one cell is ruled out (C64) |
-| **Many worlds** (Everett 1957; Deutsch 1999; Wallace 2012) | No randomness; branch weights \|ψ\|² | Branch entropy, entanglement | Deterministic but has no single log. Brennan sets it aside |
+| **Many worlds** (Everett 1957; Deutsch 1999; Wallace 2012) | No randomness; branch weights \|ψ\|² | Branch entropy, entanglement | Deterministic but has no single log. Set aside, since the theory keeps a single log |
 | **Envariance / quantum Darwinism** (Zurek 2003–2005) | The symmetry of a system entangled with its surroundings fixes equal odds | Records copied many times into the surroundings | Good on "information is records", but still needs the branching |
 | **Ignorance, classical** (Laplace; Gibbs) | Not knowing the exact start | Shannon/Gibbs entropy of what we don't know | Right root, but it can't make interference: it has no angles |
 | **QBism** (Fuchs, Caves, Schack 2002) | An agent's degrees of belief | Belief updates | No physical root, so it fails the hunt's noun rule |
@@ -64,7 +64,7 @@ k = i the lift is an arrow.
 - **Two readings built this way make the Bloch helix.** Their angle gap climbs at the energy gap (1.3) while the
   height stays fixed.
 
-**What the coordinator told Brennan, corrected.** For one reading's arrow, "the width sets the odds" is right. For
+**An earlier summary, corrected.** For one reading's arrow, "the width sets the odds" is right. For
 the Bloch helix of the whole qubit it is not:
 
 - the Bloch helix's **height** carries the odds (0.64 against 0.36 here);

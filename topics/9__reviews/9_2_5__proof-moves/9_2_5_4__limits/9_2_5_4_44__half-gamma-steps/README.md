@@ -4,10 +4,10 @@
 
 ## What this is
 
-Rung 4 of the bound ladder toward Lee–Yang, through Gamma: C = log √(2π). Brennan, Dec 15, 2026: "Through Gamma",
-then on a call "let's try both and see which one we like best at the end". This page pins π between Wallis ratios from
+Rung 4 of the bound ladder toward Lee–Yang, through Gamma: C = log √(2π). This route was built on Dec 15, 2026,
+beside a Wallis route, to see which reads better at the end. This page pins π between Wallis ratios from
 Γ at the half steps; [9.2.5.4.43](../9_2_5_4_43__stirling-constant/README.md) turns the pin into the constant. One new
-candidate move, **yield middle moment bound by completed square**. Both routes were built; Brennan kept both ("Let's keep them both as progenitors of their rules"), so this page proves
+candidate move, **yield middle moment bound by completed square**. Both routes were built and both were kept, each as the source of its own rules, so this page proves
 the constant and [9.2.5.4.45](../9_2_5_4_45__wallis-sine-powers/README.md) keeps Wallis' integrals as the source of
 the reciprocal rule. Status: working. Parent:
 [9.2.5.4 Limits](../README.md); the ladder is on [docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md). Lean:

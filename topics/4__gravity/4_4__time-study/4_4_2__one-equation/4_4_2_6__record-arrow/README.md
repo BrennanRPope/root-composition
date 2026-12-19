@@ -2,8 +2,8 @@
 
 **Tree [4.4.2.6-S](../../../../../docs/TREE.md)** · solid · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Brennan, Nov 28: "Yes" to testing whether records can only form in the
-arrow's direction, which would tie decoherence's arrow to time's arrow; then "That would be a truly impressive find".
+**Not versioned, not proved in Lean.** Nov 28: tests whether records can only form in the
+arrow's direction, which would tie decoherence's arrow to time's arrow.
 Builds on `../4_4_2_3__decohere/` (records compose by the operation at k = −1; full decoherence is −1/k) and `../4_4_2_8__sign/` (stable matter).
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **6 of 6 pass** (seconds; numpy). Numbers in

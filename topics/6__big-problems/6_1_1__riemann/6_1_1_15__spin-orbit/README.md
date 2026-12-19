@@ -14,7 +14,7 @@ A correction to the earlier answer (my own words in the project chat): "the pull
 fail. Spin–orbit locking doesn't need a one-signed pull; Schnittman's couplings aren't ferromagnetic. Between primes
 the pull is exactly zero. Between zeros there is a pull, and it is one-signed (they repel).
 
-Task (Brennan, Nov 27): "Why not? Try applying spin–orbit resonance to RH and tell me where it doesn't fit."
+Task (Nov 27): apply spin–orbit resonance to RH and find where it doesn't fit.
 
 ## The mechanism being applied
 
@@ -94,7 +94,7 @@ of the red line the rewind makes the pair conjugate (180° family), right of it 
 
 ## Where it fits better than expected
 
-The zero picture (II) fits more closely than the coordinator's "not a lead" suggested: a real coupling, a slow sweep,
+The zero picture (II) fits more closely than an earlier quick assessment ("not a lead") suggested: a real coupling, a slow sweep,
 capture, and two families set by the starting state are all there, with formulas that match the full flow within 1 to
 7%. It is still not a route to RH, because the one step it cannot take, capture at zero drift, is exactly the
 statement Λ ≤ 0.

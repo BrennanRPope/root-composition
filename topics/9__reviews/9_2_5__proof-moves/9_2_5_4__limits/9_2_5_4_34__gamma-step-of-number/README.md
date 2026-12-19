@@ -5,7 +5,7 @@
 ## What this is
 
 Γ one step up is s times Γ, for every number s above 0, with Γ the area out to infinity built on
-[9.2.5.4.33](../9_2_5_4_33__gamma-of-number/README.md). Brennan's ask, Dec 14, 2026: "Prove Γ(s+1) = sΓ(s)".
+[9.2.5.4.33](../9_2_5_4_33__gamma-of-number/README.md). Started Dec 14, 2026.
 Status: working. Parent: [9.2.5.4 Limits](../README.md). Lean:
 [`Lean_9_2_5_4_34__GammaStepOfNumber.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_34__GammaStepOfNumber.lean),
 core Lean only, no `sorry`.
@@ -32,7 +32,7 @@ One argument for every s > 0, with no split at s = 1 and no case by case.
 | Piece | Lean | What it is |
 |---|---|---|
 | Strips stack | `yield_successive_cross_product_sum_at_most_twice_end_product` (candidate move) | Σ (r(i+1)f(i) − r(i)f(i+1)) ≤ 2·r(k)·f(0) for rising r, falling f |
-| By parts, any curves | `ByPartsCurves.yield_area_by_parts` (candidate move; was yield power times exp area by parts, generalized in Brennan's move review, Dec 14, 2026: "Generalize it") | for U rising, V falling with rates c·R₁F₁ and R₂F₂ (rising × falling, the fields of `ByPartsCurves`): ∫ U·(−V') = c·∫ R₁F₁·V + U(a)V(a) − U(b)V(b) |
+| By parts, any curves | `ByPartsCurves.yield_area_by_parts` (candidate move; was yield power times exp area by parts, generalized to any rising and falling curves in the move review, Dec 14, 2026) | for U rising, V falling with rates c·R₁F₁ and R₂F₂ (rising × falling, the fields of `ByPartsCurves`): ∫ U·(−V') = c·∫ R₁F₁·V + U(a)V(a) − U(b)V(b) |
 | By parts for Γ | `yield_area_by_parts_of_power_times_exp` (setting, built from `powerTimesExp`) | ∫ t^s e^(−t) = s·∫ t^(s−1) e^(−t) + a^s e^(−a) − b^s e^(−b) |
 | Two boxes | `rising_falling_area_between_corner_boxes` | the two-sided form of the corner box, a helper |
 | One piece | `ByPartsCurves.piece_gap`; for Γ the rate fields come from `pow_rise_ge`, `pow_rise_le`, `exp_drop_ge`, `exp_drop_le` | the two cuts differ by at most one strip |

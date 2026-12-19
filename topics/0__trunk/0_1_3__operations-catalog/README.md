@@ -2,13 +2,13 @@
 
 **Tree [0.1.3-S](../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.1 Statement and axioms
 
-*Nov 25, 2026. Brennan asked (timeline, voice): "If there are any other basic operations like this one that we're using that don't have coined names of their own, I'd like to know. They're basically combinations of functions. I'd like to start using the shorthand versions of them." And: "the shifting and bending and the different ways of using the dials. What could be operations?"*
+*Nov 25, 2026. Question: are there other basic operations like this one in use that don't have coined names of their own? They are basically combinations of functions, and the goal is to start using shorthand versions of them. And: which of the shifting, the bending and the different ways of using the dials could be operations?*
 
 Checks: `checks.py` → `checks_output.txt`, **33 of 33 pass** (mpmath). Usage counts: `count_uses.py` → `count_uses_output.txt`, `counts.json`. Pictures: `figures.py` → `figures/`, one per operation. No Lean file is added here; every identity checked below is either already in the library (cited by theorem name) or one line of algebra.
 
 ## Decision, Nov 25
 
-Brennan said yes (voice) to all five proposed shorthands, all marked ours, for the 1.0 rename pass: **ℓₖ** (lift), **φₖ** (flip), **a +⁽ˢ⁾ b** (replaces B_s), **fuse**, and **σ_c** (slide). Recorded in `roadmap/ROADMAP-1.0.md`, item 4. Nothing is renamed yet. The standard-name switches (f₊ for transport, Lₖ for bend/ruler/flat coordinate, a′ for way back, "class" for country) were not part of that question and are still open. Citation to add: Bennett 1915 on the fractional-rungs pages.
+All five proposed shorthands were accepted, all marked ours, for the 1.0 rename pass: **ℓₖ** (lift), **φₖ** (flip), **a +⁽ˢ⁾ b** (replaces B_s), **fuse**, and **σ_c** (slide). Recorded in `roadmap/ROADMAP-1.0.md`, item 4. Nothing is renamed yet. The standard-name switches (f₊ for transport, Lₖ for bend/ruler/flat coordinate, a′ for way back, "class" for country) were not part of that question and are still open. Citation to add: Bennett 1915 on the fractional-rungs pages.
 
 ## Result in plain words
 
@@ -60,7 +60,7 @@ Brennan said yes (voice) to all five proposed shorthands, all marked ours, for t
 
 **Existing names.** Transport of structure (Bourbaki). Conjugation. When ∗ is +, Aczél (1948) proved every continuous, cancellative, associative operation on an interval is f⁻¹(f(a) + f(b)) for some monotone f, its *generator*; the operation is called a *quasi-sum* (Marley and Ng). In formal group law language, F(a, b) = exp_F(log_F a + log_F b). mathlib does this under "transfer" (`Equiv.mul`, `Equiv.add` in `Mathlib.Algebra.Group.TransferInstance`).
 
-**What it buys us.** Every row of the table from 2 to 19 is f₊ with a named f, except the circle power, the combine and Möbius inversion, which are built from ∘ₖ itself. "Shifting" is f(x) = x + c, "bending" is f = Lₖ, "climbing" is f = E, "fusing" is f(x) = x − 1. Brennan's guess that these are "basically combinations of functions" is exactly right, and the literature already has the name.
+**What it buys us.** Every row of the table from 2 to 19 is f₊ with a named f, except the circle power, the combine and Möbius inversion, which are built from ∘ₖ itself. "Shifting" is f(x) = x + c, "bending" is f = Lₖ, "climbing" is f = E, "fusing" is f(x) = x − 1. The guess that these are "basically combinations of functions" is exactly right, and the literature already has the name.
 
 **Shorthand.** f₊ (standard). Checks 9, 13, 15, 17, 19 and 24 to 30 in `checks.py`.
 
@@ -177,7 +177,7 @@ B_s(a, b) = E^s(E^(−s)a + E^(−s)b) is (E^s)₊(+): addition transported by t
 - Add rows to `names-review/NAMING-COLLISIONS.md` for lift (topology), flip (algebraic geometry), bend (internal: GR light bending), B_s (Bernoulli).
 - Cite Bennett 1915 on the fractional-rungs pages.
 
-These are recommendations. Nothing in the library, the pages or VERSION is renamed here; if Brennan picks some, the repo thread folds them into the 1.0 rename pass (`names-review/RENAME-PLAN.md`).
+These are recommendations. Nothing in the library, the pages or VERSION is renamed here; any that are accepted go into the 1.0 rename pass (`names-review/RENAME-PLAN.md`).
 
 ## Already known vs new here (honest)
 

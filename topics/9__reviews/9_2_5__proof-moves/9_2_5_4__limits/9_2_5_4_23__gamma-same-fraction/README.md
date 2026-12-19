@@ -4,8 +4,8 @@
 
 ## What this is
 
-The same fraction written two ways gives the same Γ, so Γ(2/4) = Γ(1/2) (Brennan, Dec 13, 2026: "Prove it next",
-"Start it"). Status: working (proved; the bridge to t^s is later). Parent: [9.2.5.4 Limits](../README.md); builds on
+The same fraction written two ways gives the same Γ, so Γ(2/4) = Γ(1/2) (proved
+Dec 13, 2026). Status: working (proved; the bridge to t^s is later). Parent: [9.2.5.4 Limits](../README.md); builds on
 [9.2.5.4.21 Γ at fractions](../9_2_5_4_21__gamma-at-fractions/README.md) and [9.2.5.4.22 Γ step](../9_2_5_4_22__gamma-step/README.md).
 Lean: [`Lean_9_2_5_4_23__GammaSameFraction.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_23__GammaSameFraction.lean),
 core Lean only, no `sorry`.

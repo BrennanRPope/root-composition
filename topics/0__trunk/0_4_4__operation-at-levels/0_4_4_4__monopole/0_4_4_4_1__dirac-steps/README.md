@@ -2,7 +2,7 @@
 
 **Tree [0.4.4.4.1-S](../../../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.4 The operation at more levels › 0.4.4.4 The monopole test · round 1 of [0.4.4.4](../README.md) · result (C132, C133) and bound (C134) · also at [5.1.1](../../../../5__fields/5_1_1__electromagnetism/README.md) (electromagnetism) · names: [collisions](../../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Dec 8, 2026 (math channel): "Chase the Dirac idea", after the monopole page left open whether axiom 7's
+This page (Dec 8, 2026) chases the Dirac idea, after the monopole page left open whether axiom 7's
 grouping could be Dirac's rule that magnetic charge comes in fixed steps.
 
 ## The result first
@@ -92,8 +92,8 @@ unit that doesn't forbid it.
   in the real-number limit. Kept as open, not hidden.
 - A lead from the monopole thread: on whole-grain steps a uniform charge need not be zero, only a whole step per
   smallest tetrahedron, and the octonion charge, a direction, can't wrap. Checked and it holds (check E4, with
-  `uniform_on_grains` read with V counted in sixths of a cell). It fits Brennan's grainy-space view (Dec 4: "I think
-  space is grainy underneath") as long as the grains have a smallest size.
+  `uniform_on_grains` read with V counted in sixths of a cell). It fits the project's grainy-space view (space is grainy
+  underneath) as long as the grains have a smallest size.
 
 ## Bounds
 
@@ -107,7 +107,7 @@ unit that doesn't forbid it.
   finite, fraction-only world force the coupling eg into steps of ¼ (the Gaussian units), and is that a real
   constraint or an artefact of choosing Gaussian fractions? Novelty unsure.
 - Whether "a move is a turn between two records' frames" can be derived from the axioms instead of read into them.
-- Whether the grain splitting in `uniform_on_grains` meets Brennan's grainy-space picture: a uniform charge survives
+- Whether the grain splitting in `uniform_on_grains` meets the project's grainy-space picture: a uniform charge survives
   only down to a smallest cell.
 
 ## Assumptions

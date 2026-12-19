@@ -5,8 +5,8 @@
 ## What this is
 
 Fractions built so that no proof about them leans on `Classical.choice`, as step 3 of the plan on
-[docs/CHOICE-FREE.md](../../../../docs/CHOICE-FREE.md). Brennan, Dec 17, 2026: "I want everything in root composition
-to be constructive, and not reliant on choice. That needs to be the new bar." Status: working; the fractions are
+[docs/CHOICE-FREE.md](../../../../docs/CHOICE-FREE.md). Since Dec 17, 2026 the bar is that everything in Root Composition
+is constructive and does not rely on choice. Status: working; the fractions are
 built and checked, and the brackets of page [9.2.5.4](../9_2_5_4__limits/README.md) have not moved onto them yet.
 Parent: [9.2.5 Proof moves](../README.md). Lean:
 [`Lean_9_2_5_7__Fraction.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_7__Fraction.lean), core

@@ -8,7 +8,7 @@
 
 > **Prior-art note (DRAFT, added Nov 27 from the [prior-art audit](../prior-art-audit/), section 8):** the closed form of the 3D law used here is the κ-addition of the constant-curvature machine-learning papers, with κ = q (Bachmann, Bécigneul and Ganea, ICML 2020, arXiv:1911.05076, Eq. 2; audit check K1).
 
-Round 17 found that the operation's charge-½ twist is a lowest photon on the 3-sphere the operation grows. It named its own weak link: two different 3-spheres were matched by the standard ℝ⁴ = ℂ², not by the operation. One is the space the operation grows from its 3D form (rounds 12–13). The other is the group of its 2D boosts (round 10). This round compares the operation's own operations directly. It is part of Brennan's standing goal to "keep pushing until we are able to build them all in spacetime".
+Round 17 found that the operation's charge-½ twist is a lowest photon on the 3-sphere the operation grows. It named its own weak link: two different 3-spheres were matched by the standard ℝ⁴ = ℂ², not by the operation. One is the space the operation grows from its 3D form (rounds 12–13). The other is the group of its 2D boosts (round 10). This round compares the operation's own operations directly. It is part of the page's aim: keep going until all the forces are built in spacetime.
 
 ## Verdict first
 

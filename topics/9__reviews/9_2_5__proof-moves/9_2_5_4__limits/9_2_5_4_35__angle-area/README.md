@@ -4,7 +4,7 @@
 
 ## What this is
 
-Step 1 of 5 toward Γ(1/2)² = π (Brennan's ask, Dec 14, 2026: "Start Γ(1/2)² = π"). The area under the curve
+Step 1 of 5 toward Γ(1/2)² = π (started Dec 14, 2026). The area under the curve
 1/(1 + s²) from 0 to x is Gregory's sum x − x³/3 + x⁵/5 − …, for every fraction 0 ≤ x ≤ 1. That area is the angle
 of the ray to (1, x) ("arctan x"), so this ties angle as area to π: the next step turns the angle area and adds
 it up to a quarter turn. Status: working. Parent: [9.2.5.4 Limits](../README.md). Lean:

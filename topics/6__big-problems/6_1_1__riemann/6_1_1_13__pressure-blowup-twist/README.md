@@ -4,12 +4,12 @@
 
 > **Names:** some words or symbols on this page (twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Asked for by Brennan on a voice call, as three linked ideas:
+Three linked ideas, tested here:
 
 1. Forward-time models where heat piles up at a point might show how ζ's heat flow behaves run backward.
-2. "An outside pressure … could stabilize it, so there could be a dial that would make heat flow run in either
-   direction … an equilibrium where the pressure is exactly the right amount to make the heat stop."
-3. A twist: "link 2 different worlds, and then we could just map it back. By removing the twist."
+2. An outside pressure could stabilize it, so there could be a dial that makes heat flow run in either direction, with
+   an equilibrium where the pressure is exactly the right amount to make the heat stop.
+3. A twist could link two different worlds, so that a result could be mapped back by removing the twist.
 
 Script: `pbt.py` → `pbt.json`, `collapse.npz`, `velocity.npz`, `twist_traj.npz`. Pictures: `figs.py` → `figures/`.
 Checks: `checks.py` → `checks_output.txt`, **13/13 pass**. Uses our zeros' heat-flow snapshots
@@ -31,7 +31,7 @@ edge Λ.**
   the same family back, so nothing proved in the twisted world comes back for free.
 
 **Is any of it a lead?** Not toward Λ = 0. The collapse law and the per-pair threshold are good tools: they sharpen
-the rewind we already flagged on the known-tools page. The physics version of Brennan's "map it back" is real.
+the rewind we already flagged on the known-tools page. The physics version of "map it back" is real.
 Wick rotation turns positivity in imaginary time into unitarity in real time (Osterwalder–Schrader 1973). The
 number-theory version is Weil's positivity criterion on one side and a Hilbert–Pólya operator on the other. That
 bridge is known, and it is the open problem itself. The twisted heat flow of Ξ is not that bridge.
@@ -74,11 +74,11 @@ is 1.7 times the smooth drift (K8). It shrinks as heat time goes on: 1.31, 1.11,
 - **The pressure is a zoom and a clock, so it's derived.** A uniform pressure doesn't change what happens. It changes
   how fast you watch it, and at what magnification. Backward with pressure looks stable forever only because the
   clock never reaches the collision. The collision is at the same heat time as before, so Λ is unchanged. Under
-  Brennan's rule for dials, the pressure doesn't earn a place: it is t again, reparametrised.
+  the project's rule for dials, the pressure doesn't earn a place: it is t again, reparametrised.
 - **A general pressure is circular.** To freeze any given set of zeros you need force V′(z_j) = 2Σ 1/(z_j − z_k) at
   every zero. That is the zeros' own heat velocity. For ζ at t = 0 that field fluctuates zero to zero (B3). The
   pressure that stops ζ is read off ζ.
-- **Correction to what was said on the call.** RH does not mean ζ sits at a balance where pressure cancels heat and
+- **Correction to an earlier informal reading.** RH does not mean ζ sits at a balance where pressure cancels heat and
   the zeros stand still. Under the heat flow the zeros keep moving at t = 0 and at every t. RH means t = 0 is at or
   after the edge Λ, the time of the last collision.
 - **Known.** Stabilised backward diffusion is studied as an approximation scheme: quasi-reversibility

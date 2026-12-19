@@ -2,14 +2,13 @@
 
 **Tree [4.4.2-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Asked by Brennan on a voice call, Nov 28: "Let's look for an equation that ties all of these different ideas together." His hunches for its shape: c in it, i in it, quantities from
-quantum mechanics, something that shows "the axis of the helix", and "if we could get mass or energy in there too … but I'm not
-sure". Builds on `../4_4_4__tilt/` (arrow A9, speed limit S2), `../wick/` (W1 to W8), `../wick/hawking/` (H1 to H5) and
+**Not versioned, not proved in Lean.** Question (Nov 28): is there one equation that ties all of these different ideas together? The hunches for its shape: c in it, i in it, quantities from
+quantum mechanics, something that shows the axis of the helix, and, more tentatively, mass or energy too. Builds on `../4_4_4__tilt/` (arrow A9, speed limit S2), `../wick/` (W1 to W8), `../wick/hawking/` (H1 to H5) and
 `../wick/signature/`.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **10 of 10 pass** (about 2 seconds; numpy, sympy).
 Numbers in [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) oe1, oe2. Hashes:
-[`SHA256SUMS`](SHA256SUMS). Colour key: **green = known, blue = check, magenta = his chain or reading, orange = limit / from outside.**
+[`SHA256SUMS`](SHA256SUMS). Colour key: **green = known, blue = check, magenta = our chain or reading, orange = limit / from outside.**
 
 ## The result first
 
@@ -39,15 +38,15 @@ value an exponential never takes. Each job is that zero seen from a different di
    it falls to the horizon, which is the light cone, so −1/k again. Wick-turned it circles the horizon, and the circle is smooth
    only if one loop takes ħβ = 2πc/κ. With κ = c⁴/(4GM) that gives **T = ħc³/(8πGMk_B)**, 6.17 × 10⁻⁸ K for a solar mass.
 
-**His hunches, checked one by one (none forced in):**
+**The hunches, checked one by one (none forced in):**
 
 - **i: yes, naturally.** It is k at θ = 90°, the setting where the chain is a helix.
 - **c: yes, naturally**, but in the readings rather than as a new symbol: as v/c in the speed lift, as x − ct at a horizon, and
   through E = mc² below.
 - **ħ: yes, naturally.** It turns energy × time into a turn of the helix.
 - **The axis of the helix: yes, and it is −1/k itself (O2).** At k = i the chain stays exactly 1/|k| from −1/k for all time, so
-  the chain is a helix wound round a straight line, and that line is the absorbing point carried along in time. His earlier
-  picture ("what if the line really is the center of the helix?") is exactly this: the axis is straight time, the turns are the
+  the chain is a helix wound round a straight line, and that line is the absorbing point carried along in time. An earlier
+  picture, in which that line is the centre of the helix, is exactly this: the axis is straight time, the turns are the
   quantum phase.
 - **Mass or energy: yes, in two places (O2, O8, O9).** E is the helix's turn rate; for a mass at rest E = mc², so one turn takes
   h/(mc²) (8.1 × 10⁻²¹ s for an electron). For a black hole, M also sets the loop length through κ. Winding the hole's own helix
@@ -66,7 +65,7 @@ horizon the Wick-turned lift circles the horizon; only the loop length 2πc/κ c
 
 ![oe2](figures/oe2_map.png)
 
-*oe2. The equation (centre), the four jobs it ties (top, all known physics), his helix and the place of mass/energy (bottom left),
+*oe2. The equation (centre), the four jobs it ties (top, all known physics), the helix and the place of mass/energy (bottom left),
 and what it still takes from outside (bottom right, orange).*
 
 ## The checks
@@ -100,8 +99,8 @@ Quick literature check, Nov 28 (web search; see links).
 | A mass carries an internal clock at rate mc²/h | known | de Broglie 1924 |
 | Reading all four jobs as the one zero of the operation's lift; the helix's axis as −1/k; the Boltzmann factor as one horizon loop of a mode's helix | **new here** (a reading in the operation's language) | search found no source that ties these four to one point of one law |
 
-Plainly: every equation on this page is known. What is his is the organisation: the four jobs, the helix and its axis, and where
-mass and energy sit, all read off one equation built from his law, with −1/k as the single point they share.
+Plainly: every equation on this page is known. What is new here is the organisation: the four jobs, the helix and its axis, and where
+mass and energy sit, all read off one equation built from the operation, with −1/k as the single point they share.
 
 ## Does it open a lead?
 

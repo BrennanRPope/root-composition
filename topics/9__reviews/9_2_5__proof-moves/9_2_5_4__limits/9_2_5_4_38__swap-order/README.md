@@ -4,7 +4,7 @@
 
 ## What this is
 
-Step 4 of 5 toward Γ(1/2)² = π (Brennan's ask, Dec 14, 2026: "Start Γ(1/2)² = π"). A(R) is the area under the
+Step 4 of 5 toward Γ(1/2)² = π (started Dec 14, 2026). A(R) is the area under the
 bell e^(−t²) from 0 to R. Proved here: (1 − e^(−R²))·π/4 ≤ A(R)² ≤ π/4. Two new candidate moves: yield equal
 iterated areas by swapping order, and yield area of box heights monotone in heights. Builds on
 [9.2.5.4.37](../9_2_5_4_37__half-square/README.md) and [9.2.5.4.35](../9_2_5_4_35__angle-area/README.md). Status:

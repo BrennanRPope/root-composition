@@ -4,8 +4,8 @@
 
 ## What this is
 
-How the Root Composition Language takes a limit, without real numbers underneath. Brennan, Dec 12, 2026 (relayed):
-"Work out limits". A number the fractions can't hit exactly is given by its brackets, and two candidate moves carry a
+How the Root Composition Language takes a limit, without real numbers underneath. Started Dec 12, 2026.
+A number the fractions can't hit exactly is given by its brackets, and two candidate moves carry a
 bound from every bracket to the number. First use: e. Status: working. Parent: [9.2.5 Proof moves](../README.md).
 Lean: [`Lean_9_2_5_4__Limits.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4__Limits.lean), core Lean only, no `sorry`. The gap it fills is listed on
 [docs/LEE-YANG-BOUNDS.md](../../../../docs/LEE-YANG-BOUNDS.md).
@@ -23,8 +23,8 @@ it is just two fractions, in keeping with the finite, rational core whose real m
 
 ## Why our own limits and not Mathlib's
 
-Brennan, Dec 12, 2026 (relayed): "Mathlib probably has limits but if we can do our own more efficient derivation it may
-be worth it"; "Limits also might rely on real numbers". Mathlib does have them, and they do rely on the reals:
+Question (Dec 12, 2026): Mathlib probably has limits, but would a derivation of our own be more efficient, and do
+Mathlib's limits rely on real numbers? Mathlib does have them, and they do rely on the reals:
 `Filter.Tendsto` lives on topological spaces and Mathlib's real numbers are themselves built as Cauchy sequences of
 fractions. This page goes the other way, for three reasons:
 
@@ -90,7 +90,7 @@ the facts about e are stated about the number itself.
 - **log for every fraction y > 0: done Dec 12, 2026** on [9.2.5.4.6](9_2_5_4_6__log/README.md), one series past 2 and below 1.
 - **π as a number: done Dec 12, 2026** on [9.2.5.4.7](9_2_5_4_7__pi/README.md): the Machin brackets of page 0.3.2 close.
 - **i: done Dec 12, 2026** on [9.2.5.4.8](9_2_5_4_8__i/README.md): the quarter turn that steps cos's and sin's sign patterns is i, and e^(it) = cos t + i sin t on brackets.
-- **Angle addition: done Dec 13, 2026** on [9.2.5.4.9](9_2_5_4_9__angle-addition/README.md): step 1 of 4 toward cos (π/2) = 0 (Brennan: "Build it in that order").
+- **Angle addition: done Dec 13, 2026** on [9.2.5.4.9](9_2_5_4_9__angle-addition/README.md): step 1 of 4 toward cos (π/2) = 0.
 - **cos and sin of a number: done Dec 13, 2026** on [9.2.5.4.10](9_2_5_4_10__cos-of-a-number/README.md): step 2 of 4 toward cos (π/2) = 0. cos X and sin X for any number X, with cos² + sin² = 1 and angle addition for numbers.
 - **Gregory's sum is the angle of 1 + ix: done Dec 13, 2026** on [9.2.5.4.11](9_2_5_4_11__gregory-angle/README.md): step 3 of 4 toward cos (π/2) = 0. For 0 ≤ x ≤ 1/5, cos and sin of twice Gregory's sum are (1 − x²)/(1 + x²) and 2x/(1 + x²), by short steps and angle addition.
 - **cos (π/2) = 0: done Dec 13, 2026** on [9.2.5.4.12](9_2_5_4_12__cos-half-pi/README.md): step 4 of 4. cos (π/2) = 0, sin (π/2) = 1, cos π = −1 and sin π = 0 for the number π: π is the turning point of cos.
@@ -112,7 +112,7 @@ the facts about e are stated about the number itself.
 - **Γ's t-form on [α, β], done Dec 14, 2026** on [9.2.5.4.28](9_2_5_4_28__gamma-t-form/README.md): substituting t = u^q, the t-area is q times the u-area.
 - **Γ's t-form out to infinity, done Dec 14, 2026** on [9.2.5.4.29](9_2_5_4_29__gamma-t-form-to-infinity/README.md): the blow-up near t = 0 bounded, and Γ(s) = ∫₀^∞ t^(s−1) e^(−t) dt at every fraction s.
 - **e and t to the power of a number, done Dec 14, 2026** on [9.2.5.4.30](9_2_5_4_30__power-of-a-number/README.md): e^X for any number X, and t^s = e^(s·log t) for any number s, with t^0 = 1 and t^(s + r) = t^s·t^r. Next: e^(log t) = t, then Γ's integral for any s.
-- **log as the area under 1/x, done Dec 14, 2026** on [9.2.5.4.31](9_2_5_4_31__area-log/README.md): the area under 1/x from a to b equals log b − log a, so the area log and the series log are one log; scaling the x-axis keeps the area, which gives log(xy) = log x + log y. Brennan: "The more geometric proofs, the better." Next: e^(log t) = t.
+- **log as the area under 1/x, done Dec 14, 2026** on [9.2.5.4.31](9_2_5_4_31__area-log/README.md): the area under 1/x from a to b equals log b − log a, so the area log and the series log are one log; scaling the x-axis keeps the area, which gives log(xy) = log x + log y. This is the geometric route, which the project prefers. Next: e^(log t) = t.
 - **e^(log t) = t, done Dec 14, 2026** on [9.2.5.4.32](9_2_5_4_32__exp-of-log/README.md): the area under 1/x sits between an inner and an outer box, e sits above its tangent line, and a telescope along [1, t] closes e^(log t) onto t for every fraction t > 0, so t^1 = t. Next: Γ's integral for any s.
 - **Γ(s) for every number s, done Dec 14, 2026** on [9.2.5.4.33](9_2_5_4_33__gamma-of-number/README.md): the height is t^s (rising) times e^(−t)/t (falling), one shape for every s with no split at s = 1; halving shells near 0 and unit pieces far out telescope, so the area out to both ends settles. It does not depend on σ, and Γ(1) = 1. Candidate moves yield area over joined intervals equal sum of areas and yield rising falling area at most corner box (in move review round 2 the first merged into the split-at-point move and the second became the field `RisingFalling.height_at_most_corner`). Next: Γ(s + 1) = s·Γ(s) for every s.
 - **Γ(s + 1) = s·Γ(s) for every number s, done Dec 14, 2026** on [9.2.5.4.34](9_2_5_4_34__gamma-step-of-number/README.md): the region under the curve (t^s, e^(−t)) cut across gives Γ(s + 1), cut down gives s·Γ(s); on each piece the two cuts differ by a thin strip, the strips stack into one box that shrinks to 0, and the corners vanish at both ends. Candidate moves yield successive cross product sum at most twice end product and yield power times exp area by parts (generalized in move review round 2 to yield area by parts, for any rising curve times any falling curve).
@@ -134,8 +134,8 @@ the facts about e are stated about the number itself.
   at n = κ² pin π (rung 4 of the Lee–Yang bound ladder).
 - **Wallis' integrals, done Dec 15, 2026** on [9.2.5.4.45](9_2_5_4_45__wallis-sine-powers/README.md): candidate move
   yield close antiderivative of reciprocal; the quarter circle walked by the half-angle slope gives the sine power areas as
-  fraction curve areas, with I₀ = π/2, I₁ = 1 and the reduction. Kept beside the Gamma route as the source of its move
-  (Brennan: "Let's keep them both as progenitors of their rules").
+  fraction curve areas, with I₀ = π/2, I₁ = 1 and the reduction. Kept beside the Gamma route as the source of its move;
+  both routes are kept, each as the source of its own rules.
 - **sinh(z)/z rises, done Dec 17, 2026** on [9.2.5.4.46](9_2_5_4_46__sinh-over-argument/README.md): candidate move
   yield power sum monotone in argument for nonnegative coefficients; y · sinh x ≤ x · sinh y for 0 ≤ x ≤ y, with sinh a
   bracket of fractions (rung 5 of the Lee–Yang bound ladder).

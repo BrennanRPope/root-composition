@@ -2,7 +2,7 @@
 
 **Tree [0.2.1-S](../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.2 The rungs (hyperoperation ladder)
 
-*Nov 26, 2026. Brennan asked to make the word "hyperoperation" rigorous and complete. Lean: [`lean-library/FusedAlgebra/Topics/Lean_0_2_1__HyperLadder.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_0_2_1__HyperLadder.lean), **80 theorems, core Lean only, no sorry, standard axioms only**. Checks: [`checks.py`](checks.py), **26 of 26 pass** ([`checks_output.txt`](checks_output.txt)). Pictures: [`figures.py`](figures.py).*
+*Nov 26, 2026. Goal: make the word "hyperoperation" rigorous and complete. Lean: [`lean-library/FusedAlgebra/Topics/Lean_0_2_1__HyperLadder.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_0_2_1__HyperLadder.lean), **80 theorems, core Lean only, no sorry, standard axioms only**. Checks: [`checks.py`](checks.py), **26 of 26 pass** ([`checks_output.txt`](checks_output.txt)). Pictures: [`figures.py`](figures.py).*
 
 ## The answer
 

@@ -9,7 +9,7 @@
 
 ![Geometry and content moving each other: a pulse of content travels; a curved patch of dial leaves as two waves at the write speed; where the dial's waves cross the content, they change it](figures/ga2_geometry_and_content_move_each_other.png)
 
-**Status: open.** Dec 1, 2026. Asked by Brennan on a voice call. Checks: [`checks.py`](checks.py) →
+**Status: open.** Dec 1, 2026. Checks: [`checks.py`](checks.py) →
 [`checks_output.txt`](checks_output.txt), **11 of 11 pass** (exact fractions and integers mod a prime, one run in floating
 point; under a second). Numbers in [`results.json`](results.json). Pictures: [`figures.py`](figures.py) →
 [`figures/`](figures/) ga1 to ga3. Hashes: [`SHA256SUMS`](SHA256SUMS). Proved in Lean (core Lean, no mathlib) in
@@ -43,9 +43,9 @@ boundary condition put in by hand, exactly the two places physics puts it.
 
 ## How it came up
 
-On a call, after [4.4.22](../4_4_22__written-dial/) showed that a dial written by the log runs one way (the climb drags
-the dial, the dial never pushes back, and no arrow appears), Brennan asked whether the evolving dial gives time a
-direction, then: "can we look at general relativity for that answer?" General relativity is the obvious place to look:
+After [4.4.22](../4_4_22__written-dial/) showed that a dial written by the log runs one way (the climb drags
+the dial, the dial never pushes back, and no arrow appears), the next question was whether the evolving dial gives time a
+direction, and whether general relativity can answer that. General relativity is the obvious place to look:
 its geometry is not a fixed stage, it is moved by matter and moves matter in turn ("matter tells space how to curve,
 space tells matter how to move", in Wheeler's line). If anything in the axioms should produce an arrow from coupling, a
 two-way dial should.
@@ -178,7 +178,7 @@ matrix fields agree at every write). A dial per pair of directions still needs a
 
 ## What this means
 
-**The answer to Brennan's question is no, and the reason is the same as in general relativity.** A rule in which geometry
+**The answer to the question is no, and the reason is the same as in general relativity.** A rule in which geometry
 and content move each other, built from the axioms and undoable at every step, is its own time reverse; so are Einstein's
 equations. The direction we see is not in the coupling.
 

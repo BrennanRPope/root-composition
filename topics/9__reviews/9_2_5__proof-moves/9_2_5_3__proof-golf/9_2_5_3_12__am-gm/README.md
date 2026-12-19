@@ -11,8 +11,7 @@ move in the set aimed at size bounds instead of counting. Status: working. Paren
 [`Lean_9_2_5_3_12__GolfAMGM.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_12__GolfAMGM.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 11, 2026.* Brennan, on a call: "let's see if we can work on proofs that are a little bit more like this. In the
-sense that we need to prove bounds as opposed to count zeros." The aim is a move set that can reach the size bounds
+*Dec 11, 2026.* The holes turn from counting zeros to proving bounds. The aim is a move set that can reach the size bounds
 the Lee–Yang hand proofs need, working up from the most fundamental bounds.
 
 **The result.** AM–GM for any number of fractions that are not negative (`am_gm`), proved globally: one induction,

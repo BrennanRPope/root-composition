@@ -4,7 +4,7 @@
 
 ## What this is
 
-Step 3 of 5 toward Γ(1/2)² = π (Brennan's ask, Dec 14, 2026: "Start Γ(1/2)² = π"). A(x) is the area under the
+Step 3 of 5 toward Γ(1/2)² = π (started Dec 14, 2026). A(x) is the area under the
 bell e^(−t²) from 0 to x. Proved here: the area under A(x)·e^(−x²) from 0 to R is A(R)²/2 (half the square), and
 each row along the ray y = x·s has area e^(−x²)·A(x). Both come from a new candidate move, yield area of rising
 falling equal by antiderivative. Builds on [9.2.5.4.36](../9_2_5_4_36__area-by-substitution/README.md). Status:

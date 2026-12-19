@@ -2,8 +2,8 @@
 
 **Tree [4.4.2.7-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Brennan asked what unification would need and said "I still want to
-work on it"; of three next steps he chose "Easiest first". This is the easiest: no new theory, just how clean a black-hole
+**Not versioned, not proved in Lean.** Of three next steps toward what unification would need, this is the easiest, taken
+first: no new theory, just how clean a black-hole
 ringdown must be to tell the chain's state counts apart. Builds on [`../../4_4_10__kerr-lines/`](../../4_4_10__kerr-lines/README.md) (the line
 ladder for spinning holes) and [`../../4_4_11__ligo-check/`](../../4_4_11__ligo-check/README.md) (today's data allow every count).
 
@@ -75,7 +75,7 @@ after a merger, because the hole emits so fast. If they're right, no ringdown ca
 | Single-event ringdown test of area steps; two spins rule out any α | known | Foit–Kleban 2016, arXiv:1611.07009 |
 | Line ladder n·T·ln D + mΩ_H | known form (first law of black holes) | Bekenstein–Mukhanov 1995; kerr-lines |
 | Washing-out objection | known | Coates–Völkel–Kokkotas 2022, arXiv:2201.03245 |
-| The chain's count as the D being tested, and how clean each D needs | **this round (his ask)** | |
+| The chain's count as the D being tested, and how clean each D needs | **new here (this round)** | |
 
 Not a unification. No new dial.
 

@@ -2,11 +2,10 @@
 
 **Tree [0.4.9-O](../../../docs/TREE.md)** · open · 0 Trunk: the operation › 0.4 The landscape of fused laws · follows [0.4.8, perspective maps](../0_4_8__perspective-maps/README.md) · also at [1.5.5.1](../../1__dials/1_5_5__fractals-through-the-operation/1_5_5_1__mandelbrot/README.md) (Mandelbrot), [6.2.8](../../6__big-problems/6_2_8__viscous-pins/README.md) (vortex ovals), [1.6.4](../../1__dials/1_6_4__chaos-composition/README.md) (chaos) · names: [collisions](../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Nov 30, on a call, after hearing that the ladder of view changes stops at perspective (0.4.8): "Wow. I uh,
-definitely want to study this bridge between curved maps and affine maps." Then: "I want to do a full study of all the
-conjugacy that we could think of. And how it might relate to a graphics engine ... I guess really more like what how
-could it relate to view changes?" Earlier on the same call: "it feels like we should join the two, but I don't really
-know how", and, on conjugacy as finding the right view: "It is. Yeah, that's absolutely yes."
+Question (Nov 30, 2026), after the ladder of view changes was found to stop at perspective (0.4.8): what is the bridge
+between curved maps and affine maps? The aim is a full study of every kind of conjugacy, and how it relates to view
+changes, as in a graphics engine. Conjugacy is read here as finding the right view, which is how the two kinds of map
+might be joined.
 
 ## Result first
 
@@ -22,7 +21,7 @@ of the operation:**
 | slope on the unit circle, irrational | a turn | the operation at imaginary dial | Siegel, only if the angle is far enough from fractions |
 | slope 0 (superattracting) | squaring u ↦ u² | the operation's own x ∘ x | Böttcher |
 
-So the bridge Brennan asked for exists, and it is the classical theory of linearisation. The view itself is not a law
+So the bridge asked for exists, and it is the classical theory of linearisation. The view itself is not a law
 element (for a curved map it is curved), but it is built from them: Koenigs' view is the limit of "do f n times, then
 undo n law scalings", φ = lim m⁻ⁿ·fⁿ.
 
@@ -53,8 +52,8 @@ analogue.*
 
 ## Curved shapes and curved maps are different things
 
-Brennan, on the call: "I'm also not understanding this difference between curved and affine now because I feel like
-we've got a lot of curved things." The answer is in Figure 1. Repeat one law element, a turn and a shrink about a point,
+Question: what is the difference between curved and affine, when the repo has so many curved things? The answer is
+in Figure 1. Repeat one law element, a turn and a shrink about a point,
 and a single point traces a spiral: a curved *path*. But every step is affine, and a straight grid stays straight after
 any number of steps. A curved *map* is different: one step of z ↦ z² − 0.2 bends the grid itself. Spirals, circles,
 helices and hyperbolas in the repo are curved paths of affine steps (orbits of the operation). Mandelbrot's squaring and the
