@@ -15,6 +15,29 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-19 · split: axiom 3b's direction becomes axiom 3c, a floor (draft on a branch)
+
+- **What changed:** axiom 3b, "each update moves a point's zero toward its neighbours'", no longer gives the direction.
+  It now says only that neighbouring zeros pull on each other (the pull is not zero). New axiom 3c: the quantity an
+  update keeps has a least value, on a world of any size. Toward, not away, follows from 3c with core result 2.11
+  (`OwnZeroTick.floor_iff_strength`), and with 3b the strength on whole numbers is exactly 1
+  (`floor_whole_strength`).
+- **Why:** the direction was assumed. Round 16 of the own-zero tick page (4.4.29.32.1.4, Lean, choice-free) found it
+  follows from a floor on the tick's kept quantity, and that the same floor fixes the strength, so one plain
+  principle replaces a chosen sign. Drafted Dec 19, 2026, at the maintainer's request; it merges only on the
+  maintainer's approval.
+- **What it fixed:** the pull's sign and strength are no longer chosen; strength 1 is round 2's magic step, a wave
+  that moves one cell per tick.
+- **What it broke or put at risk:** axiom 3 is now three parts, not two. 3c is new and not derived; the floor is shown
+  needed on the checkerboard pattern only, and that it holds on every ring for strengths 0 to 1 is the standard
+  leapfrog result, not proved here. Whether step 6's energy floor (sign of mass) is the same floor is not shown. With
+  fractions for the strength the floor allows anything from 0 to 1, so the strength is fixed only on whole numbers.
+  At strength 1 the floor is reached by a growing zigzag (`keptQ_magic`), so the floor stops runaway growth, not all
+  growth.
+- **Pages and claims affected:** docs/AXIOMS.md (axiom 3, the pieces table); page 4.4.29.32.1.4 round 16; proof index
+  P0791 (K566). No claims rows.
+- **Commit:** draft on branch claude/project-thread-grdfdh, Dec 19, 2026; not on main.
+
 ### 2026-12-18 · reworded: core results 2.9 and 2.10 cite what axiom 7 became
 
 - **What changed:** wording only. 2.9's heading and text, 2.10's heading and its entanglement corollary, and section 4's

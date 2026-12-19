@@ -78,8 +78,8 @@ reading, not a further assumption.
 *Before (Nov 2026 to Dec 14, 2026):* **a ∘ₖ b = a + b + k·a·b** was itself the axiom, on values of any level, with
 "k is a number"; since Dec 8 its values had fraction parts. It assumed adding and multiplying on every level at once.
 
-**Axioms 2 and 3, local frames that tend to agree: five single-purpose parts** (split Dec 14, 2026, and axiom 3 split
-in two Dec 18, 2026; accepted Dec 15, 2026, after review on a branch). Every axiom is to be single-responsibility and
+**Axioms 2 and 3, local frames that tend to agree: six single-purpose parts** (split Dec 14, 2026, axiom 3 split
+in two Dec 18, 2026 and in three Dec 19, 2026 (draft); accepted Dec 15, 2026, after review on a branch). Every axiom is to be single-responsibility and
 composable. Each part below does one job, and results cite only the parts they use.
 
 <p align="center"><img src="axioms/axiom2_frames.png" width="96%" alt="Four panels on the same six points: 2a the points and their links; 2b a clock at each point with its own hand and size; 2c the same clocks with two points moving, which no point can tell; 3 each hand turned part of the way toward its neighbours'"></p>
@@ -108,7 +108,25 @@ composable. Each part below does one job, and results cite only the parts they u
   far cell's values that share nothing with this point are inputs; an empty slot reads nothing. Read this way it
   gives no signalling for the pull and for the form of a reading (`OwnZeroTick.pull_is_meeting_local`,
   `localReading_iff_readingNoSignal`, `unlinked_far_values_read_nothing`). The wording is unchanged.
-- **Axiom 3b, agreement:** neighbouring zeros tend to agree: each update moves a point's zero toward its neighbours'.
+- **Axiom 3b, agreement:** neighbouring zeros pull on each other: an update moves a point's zero by a pull from its
+  neighbours that is not zero. They tend to be the same, not shared. *Draft, Dec 19, 2026:* this part no longer says
+  which way the pull points; toward, not away, follows from 3c. The form of the pull is settled by core result 2.11
+  (a straight line in the displacement, built from meetings with the neighbours); whether it settles to exact
+  agreement stays open (section 5). A turn held round a loop of neighbours can't be synced away
+  (`ClockSync.loop_invariant`).
+- **Axiom 3c, a floor:** the quantity an update keeps (the motion squared plus the pull's strength times the stretch
+  between neighbours) has a least value, on a world of any size. *Draft, Dec 19, 2026.* With 2.11's pull this forces
+  the pull toward the neighbours and not past them, a strength between 0 and 1 (`OwnZeroTick.floor_iff_strength`); a
+  push or an overshoot has no least value and runs away (`keptQ_no_floor`, `off_strength_runs_away`). With 3b, on
+  whole numbers, the strength is exactly 1 (`floor_whole_strength`): a wave moves one cell per tick, a number not
+  chosen to fit. Shown on the checkerboard pattern, which every even ring and the endless line have; that the whole
+  ring's kept quantity has the same floor for those strengths is the standard leapfrog result (the CFL condition), not
+  proved here. Page: [4.4.29.32.1.4, round 16](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md).
+  The sign of mass rests on "one energy floor for every size of world"
+  ([PHYSICS-WITHOUT-TUNING.md](PHYSICS-WITHOUT-TUNING.md), step 6); if that energy is this kept quantity, 3c does
+  both jobs. That has not been shown.
+
+  *Before (Dec 18, 2026 to the draft), kept as it was:* **Axiom 3b, agreement:** neighbouring zeros tend to agree: each update moves a point's zero toward its neighbours'.
   They tend to be the same, not shared. *Since Dec 18, 2026* this part says only the direction (toward, not away);
   which points an update reads is 3a. The form of the pull is now partly settled: it is a straight line in the
   displacement if no far reading may signal, and built from meetings with the neighbours (axiom 6, unflagged Dec 18,
@@ -116,9 +134,10 @@ composable. Each part below does one job, and results cite only the parts they u
   round a loop of neighbours can't be synced away (`ClockSync.loop_invariant`).
 
 Nothing is loosened: 2b and 2c say what the Dec 1 to Dec 6 wording said, 2a says out loud what it took for granted,
-and 3 is unchanged except that its locality is now its own part, 3a (Dec 18, 2026). Working assumptions outside the axioms stay outside (the cheapest sync cost behind the space
+and 3 is unchanged except that its locality is now its own part, 3a (Dec 18, 2026), and its direction now follows
+from a floor, 3c (Dec 19, 2026, draft), which implies the old direction rather than loosening it. Working assumptions outside the axioms stay outside (the cheapest sync cost behind the space
 stretch, below). Pages that cite "axiom 2" or "axioms 1 to 3" keep their meaning: axiom 2 is the chain 2a to 2c, and axiom 3 is the
-chain 3a to 3b.
+chain 3a to 3c (3c a draft, Dec 19, 2026).
 
 *Before (Dec 1 to Dec 14, 2026), kept as it was:*
 
@@ -713,6 +732,8 @@ its count; grey physics pieces hold up only the reading of number systems in phy
 | 1b side picks | axiom | yes | One from the first or one from the second, giving a + b. Reworded Dec 17: it used to name the one-from-each pick too, so 1c had to qualify it ("k = 0 is no pairing at all"). Now each part gives one term, as the Lean count already did (`TheseK`: two side constructors and one tagged pair). |
 | 1c pair picks | axiom | yes | One from each, in one of k kinds, giving k·a·b; k = 0 needs no clause. |
 | 3a locality | axiom | yes | Split out of axiom 3 Dec 18, 2026; the proof of 2.11 (axiom 6 until Dec 18) uses it. |
+| 3b agreement | axiom | yes | Draft Dec 19, 2026: says only that neighbours pull (a strength that is not zero); the direction moved to 3c. |
+| 3c a floor | axiom | yes | Draft Dec 19, 2026: the kept quantity has a least value. Gives the pull's direction and, with 3b, strength 1 (round 16 of 4.4.29.32.1.4). Could also carry the sign of mass if step 6's energy is this quantity, not yet shown; deriving the floor itself is open. |
 | 2a points and neighbours | axiom | yes | Reworded Dec 17: "finitely many" repeated 1a and was taken out; the points are finite because they are a collection (1a). |
 | the join's four maps (2.3) | witnesses | not an assumption | Four 4×4 maps on fractions written out to show the systems sit inside one home. An existence proof writes its witnesses by hand; they are built from fractions, so from axiom 1. |
 | a map that keeps products (2.5) | theorem input | not an assumption | The Fourier theorems hold "for any φ with φ(x·y) = φ(x)·φ(y)", so nothing about the world is assumed. |
