@@ -64,7 +64,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi
 import FusedAlgebra.Foundations.Lean_9_2_5_4_8__I
 import FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition
 import FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber
-import FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle
+import FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle
 import FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi
 import FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity
 import FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral

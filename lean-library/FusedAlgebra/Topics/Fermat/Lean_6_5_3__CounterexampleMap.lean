@@ -149,7 +149,7 @@ theorem disc_two_part (a m c : Int) {v p : Nat} (h8 : 8 ≤ 2 * p * v) :
   rw [e1, mul_pow', e2]
   generalize 2 * p * v = M at h8 ⊢
   obtain ⟨k, rfl⟩ : ∃ k, M = 8 + k := ⟨M - 8, by omega⟩
-  rw [Nat.add_sub_cancel_left, pow_add']
+  rw [Nat.add_sub_cancel_left, OrderedFieldFacts.pow_add]
   grind
 
 /-- C2. For a prime p ≥ 5 and v ≥ 1, p never divides 2pv − 8: the exponent of 2 in the

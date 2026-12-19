@@ -6,7 +6,7 @@
   tackle? ... Proof golf"; then, on the pick: "let's just do Fermat's uh, little theorem and see how it goes."
 
   Page 7.3.1 proved Fermat's little theorem through the p-cube: (1 + x)ᵖ ≡ 1 + xᵖ mod p (`CircleOp.Cube.frobenius`),
-  then a walk up from 0. This file rewrote it in moves, and since Dec 17, 2026 (one proof per fact) `little_fermat`
+  then a walk up from 0. This file rewrote it in moves, and since Dec 17, 2026 (one proof per fact) `prime_power_congruence`
   here is the library's only statement of it. Since Dec 18, 2026 (Brennan: "do both") it follows from the necklace
   proof of page 9.2.5.3.6 (`fermat_by_necklaces`), so the necklaces are the one proof; the climb proof below in
   words is kept as the story of the move `yield_equal_composition_power_and_power_mod_prime`, which stays, and its
@@ -63,13 +63,14 @@ theorem yield_equal_composition_power_and_power_mod_prime {p : Nat} (hp : IsPrim
 
 /-! ## The golf: Fermat's little theorem -/
 
-/-- **Fermat's little theorem**: aᵖ ≡ a mod p. One proof per fact (Dec 18, 2026, Brennan's "do both"): it follows
+/-- **Prime power congruence**: aᵖ ≡ a mod p. Also called Fermat's little theorem (the old name was `little_fermat`).
+    One proof per fact (decided Dec 18, 2026): it follows
     from the necklace proof, `Moves.ProofGolf.Necklaces.fermat_by_necklaces` (page 9.2.5.3.6): spin the strings of p
     beads in a colours; the a one-colour strings stay put and the rest fall into loops of p, so p divides aᵖ − a. Here
     that whole-number statement is read as a congruence of integers. The climb proof that stood here (walk up the ones
     on dial 0, each step by `yield_equal_composition_power_and_power_mod_prime`) is in the git history; the move itself
     stays above. -/
-theorem little_fermat {p : Nat} (hp : IsPrime p) (a : Nat) : MEq p ((a : Int) ^ p) a := by
+theorem prime_power_congruence {p : Nat} (hp : IsPrime p) (a : Nat) : MEq p ((a : Int) ^ p) a := by
   obtain ⟨c, hc⟩ := Moves.ProofGolf.Necklaces.fermat_by_necklaces hp a
   have hle : a ≤ a ^ p := Nat.le_self_pow (Nat.ne_of_gt (Nat.lt_of_lt_of_le (by decide) hp.1)) a
   refine ⟨c, ?_⟩

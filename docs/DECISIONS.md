@@ -52,7 +52,12 @@ within each group last. Changes to the axioms and core results have their own lo
   ([0.7](../topics/0__trunk/0_7__slope-intercept/README.md)).
 - **No person names for things** (Dec 18, 2026). New moves, fields, pages and results get descriptive names, not
   eponyms; where a standard name is an eponym, the doc comment says "also called ...". Existing names are changed as
-  pages are touched. Credit to the people behind a result stays in the text and citations.
+  pages are touched. Credit to the people behind a result stays in the text and citations. On Dec 19, 2026 the names
+  on the number pages reworked that week were changed this way: `centralBinomialRatio` (Wallis ratio),
+  `doubleArctanBracket` (twice Gregory's sum), `logFactorialConstant` (Stirling's constant),
+  `LaplaceExpansionSetting` (Watson's lemma), `turned_slope_second_order` (Taylor remainder), `prime_power_congruence`
+  (Fermat's little theorem), `doubleCopyTurnCoef` and `turn_coef_*` (Kerr–Schild coefficient), `nodal_scaling_derivative`
+  (Euler operator), and page 9.2.5.4.11's file and namespace `ArctanAngle` (was Gregory angle).
 
 ## Proofs and the proof language
 

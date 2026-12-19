@@ -9,7 +9,7 @@ where cos reaches its lowest value and turns. It is step 4 of 4 of a plan set on
 prove that π is the turning point of cos. Status: working. Parent:
 [9.2.5.4 Limits](../README.md); builds on [9.2.5.4.7 π](../9_2_5_4_7__pi/README.md),
 [9.2.5.4.10 cos and sin of a number](../9_2_5_4_10__cos-of-a-number/README.md) and
-[9.2.5.4.11 Gregory's sum is the angle of 1 + ix](../9_2_5_4_11__gregory-angle/README.md). Lean:
+[9.2.5.4.11 Gregory's sum is the angle of 1 + ix](../9_2_5_4_11__arctan-angle/README.md). Lean:
 [`Lean_9_2_5_4_12__CosHalfPi.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_12__CosHalfPi.lean),
 core Lean only, no `sorry`.
 

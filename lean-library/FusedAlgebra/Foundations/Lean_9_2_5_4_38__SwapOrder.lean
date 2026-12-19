@@ -486,7 +486,7 @@ open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
   [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 
-theorem angleRate_nonneg (s : α) : 0 ≤ angleRate s := OrderedFieldFacts.le_of_lt (GregoryAngle.inv_one_add_sq s).1
+theorem angleRate_nonneg (s : α) : 0 ≤ angleRate s := OrderedFieldFacts.le_of_lt (ArctanAngle.inv_one_add_sq s).1
 
 end Generic
 
@@ -516,7 +516,7 @@ theorem angleArea_zero : angleArea 0 OrderedFieldFacts.le_refl ≈ ofRat (0 : Ra
     (Moves.Limits.ChainRule.slope_const 0 0 0) (angleRate_slope (a := 0) (b := 0) OrderedFieldFacts.le_refl) (fun x _ _ => angleRate_nonneg x)
   have hi := yield_area_monotone_in_curve_of_fraction_curves (OrderedFieldFacts.le_refl : (0 : Rat) ≤ 0) (by decide) OrderedFieldFacts.le_refl
     (angleRate_slope (a := 0) (b := 0) OrderedFieldFacts.le_refl) (Moves.Limits.ChainRule.slope_const 1 0 0)
-    (fun x _ _ => by unfold angleRate; exact (GregoryAngle.inv_one_add_sq x).2.1)
+    (fun x _ _ => by unfold angleRate; exact (ArctanAngle.inv_one_add_sq x).2.1)
   have c1 := ExpOfLog.area_const_equal (OrderedFieldFacts.le_refl : (0 : Rat) ≤ 0) 0
   have c2 := ExpOfLog.area_const_equal (OrderedFieldFacts.le_refl : (0 : Rat) ≤ 0) 1
   rw [show (0 : Rat) * (0 - 0) = 0 by decide +kernel] at c1

@@ -92,7 +92,7 @@ theorem lucas_eds (P Q : R) (f e : Nat) :
   rw [show e + 1 + (f + 1) = f + e + 2 by constructive_linarith,
     show f + e + 2 + (f + 1) = 2 * f + e + 3 by constructive_linarith] at hC
   have hp : Q ^ (f + e + 1) = Q ^ f * Q ^ (e + 1) := by
-    rw [show f + e + 1 = f + (e + 1) by constructive_linarith, CircleOp.pow_add']
+    rw [show f + e + 1 = f + (e + 1) by constructive_linarith, OrderedFieldFacts.pow_add]
   grind
 
 /-- with Q = 1 the Lucas sequence satisfies the elliptic divisibility recurrence exactly -/

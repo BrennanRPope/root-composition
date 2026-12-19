@@ -15,7 +15,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
-### 2026-12-19 · reworded: 2.11's assumption named, meetings' reading named, 3c's claims bounded (draft on a branch)
+### 2026-12-19 · reworded: 2.11's assumption named, meetings' reading named, 3c's claims bounded
 
 - **What changed:** wording only; no result, proof or status changed. (1) Core result 2.11 now names its assumption,
   ensemble additivity (a tick adds member by member over a far frame's readings), states that its local-tick input is
@@ -30,7 +30,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   line is the marginal edge. Its mass-floor note now says those facts are short and about the field's own pairs.
 - **Why:** an outside review (Dec 19, 2026) found the headline words stronger than the Lean: "no longer an input",
   "follows" and "not chosen to fit" where an assumption had been restated or a bound read as a value. The maintainer
-  asked for its findings to be folded in.
+  asked for its findings to be folded in, and approved merging the wording the same day.
 - **What it fixed:** the assumptions behind 2.11 and 2.13 to 2.15 are named in section 1; 3c's note matches what is
   proved, including round 19's three-direction bound.
 - **What it broke or put at risk:** none known yet. Two readings are now listed beside the axioms, so the list of
@@ -38,7 +38,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **Pages and claims affected:** docs/AXIOMS.md (section 1, 2.10, 2.11, 2.15, the pieces table); the Lean doc comment
   of `OwnZeroTick.pull_is_meeting_local`; pages 4.4.29.32.1.4 (round 16's result) and 4.4.29.18 (third pass); the
   axiom review. No claims rows.
-- **Commit:** draft on branch claude/project-thread-grdfdh, Dec 19, 2026; not on main.
+- **Commit:** merged to main Dec 19, 2026 (branch claude/project-thread-grdfdh).
 
 ### 2026-12-19 · note widened: axiom 3c is the mass floor for the field's own pairs
 

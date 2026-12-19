@@ -1,5 +1,5 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction
-import FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle
+import FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle
 
 /-! # sinh(z)/z rises (page 9.2.5.4.46, rung 5 of docs/LEE-YANG-BOUNDS.md)
 

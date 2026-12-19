@@ -5,7 +5,7 @@
 ## What this is
 
 The second hole of proof golf: Fermat's little theorem, aᵖ ≡ a (mod p) for a prime p, rewritten in as few moves as
-we can and drawn on the helix. The repo already proved it on the p-cube (`CircleOp.Cube.fermat`, page 7.3.1; since Dec 17, 2026 the moves proof `Moves.ProofGolf.Fermat.little_fermat` is the one kept, one proof per fact); that
+we can and drawn on the helix. The repo already proved it on the p-cube (`CircleOp.Cube.fermat`, page 7.3.1; since Dec 17, 2026 the moves proof `Moves.ProofGolf.Fermat.prime_power_congruence` is the one kept, one proof per fact); that
 proof stays as it is, and this page puts the moves version beside it. Status: working. Parent:
 [9.2.5.3 Proof golf](../README.md) (hole one, infinitely many primes). Lean:
 [`Lean_9_2_5_3_1__GolfFermat.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_1__GolfFermat.lean),
@@ -20,7 +20,7 @@ same day, shortens the cube fact underneath too: turning the p axes puts the mid
 the p-th power is a climb with no turning, so aᵖ sits straight above a.
 
 **Dec 18, 2026: one proof per fact.** The library had two proofs of the same theorem, this climb and the necklace
-count of hole [9.2.5.3.6](../9_2_5_3_6__necklaces/README.md). The necklaces were kept: `little_fermat`
+count of hole [9.2.5.3.6](../9_2_5_3_6__necklaces/README.md). The necklaces were kept: `prime_power_congruence`
 now follows from `fermat_by_necklaces` in four lines, reading its whole-number divisibility as a congruence. The climb
 below stays as the story of the move yield equal composition power and power mod prime, which stays in the library;
 the climb's Lean proof is in git history.
@@ -46,13 +46,13 @@ For a prime p and every a:
    walk so far. (Plain induction; it starts at 0ᵖ = 0.)
 
 ```lean
-theorem little_fermat {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int) ^ p) a
+theorem prime_power_congruence {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int) ^ p) a
   | 0 => ⟨0, by rw [Int.natCast_zero, Int.zero_pow (by have := hp.1; omega)]; rfl⟩
   | a + 1 => by
     have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, stretch_climb]
     simp only [Int.one_mul] at h
     rw [show ((a + 1 : Nat) : Int) = 1 + a by push_cast; grind, ← h]
-    exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_equal_composition_power_and_power_mod_prime hp a) (little_fermat hp a))
+    exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_equal_composition_power_and_power_mod_prime hp a) (prime_power_congruence hp a))
 ```
 
 **What the operation adds.** The cube proof reads (1 + x)ᵖ as a box. In moves it is the stretch of a climb, the
@@ -71,7 +71,7 @@ it as height without turn.
 | **total** | | **19** | | **34** |
 
 One proof per fact (Dec 17, 2026): the table is kept as the record of the comparison, but the library now
-holds one proof of each line. Fermat's little theorem is proved only by the moves version, `little_fermat` (the cube's
+holds one proof of each line. Fermat's little theorem is proved only by the moves version, `prime_power_congruence` (the cube's
 `fermat` was removed); the cube fact is proved only by the cube's `frobenius`, which page 7.3.1 needs first, so
 `frobenius_by_turn` was removed and the moves proof calls `frobenius`.
 
@@ -127,7 +127,7 @@ The least move from hole one was not needed here, so it stays at 1 use.
 
 ## Assumptions
 
-- `yield_equal_composition_power_and_power_mod_prime` and `little_fermat` need p prime (`IsPrime p` from page 7.3.1: at least 2, divisible only by
+- `yield_equal_composition_power_and_power_mod_prime` and `prime_power_congruence` need p prime (`IsPrime p` from page 7.3.1: at least 2, divisible only by
   1 and itself). Congruence is `MEq p x y`, meaning p divides x − y in the integers.
 - The proof leans on `binomial`, `absorb`, `coprime_of_lt` and `bsum_dvd` from the cube proofs (page 7.3.1), proved
   there in core Lean.

@@ -51,7 +51,7 @@ For p prime and any number of colours a:
 | `spin`, `spin_perm`, `walk_spin`, `spin_fixed` (the spin) | 20 |
 | `walk_gcd` (back after i and j spins, so after gcd(i, j)) | 5 |
 | **total** | **81** |
-| Hole two, the turn proof (`little_fermat` and its moves) | 19 |
+| Hole two, the turn proof (`prime_power_congruence` and its moves) | 19 |
 | The cube proof (`fermat`, page 7.3.1) | 34 |
 
 The loops move itself (61 lines with `walk`) is shared with Euler by loops and not counted here. Lines are proof lines

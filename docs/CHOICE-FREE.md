@@ -21,7 +21,8 @@ or how. A constructive proof always shows its work: every step can be run. Lean'
 that lets a proof skip the showing; excluded middle (`Classical.em`), proof by contradiction on an open question
 (`by_contra`) and Lean's automatic provers `grind` and `omega` all lean on it. `propext` (equal statements are equal)
 and `Quot.sound` (gluing classes, as the constructive reals do) are allowed: both are standard in constructive Lean
-work and neither picks anything.
+work and neither picks anything. So "constructive" here has its usual Lean meaning: a declaration is constructive when it does not reach
+`Classical.choice`.
 
 ## What is checked
 
@@ -43,7 +44,11 @@ Dec 17, 2026) are outside this check: Mathlib's real numbers and most of its lem
 cannot meet the bar while they rest on Mathlib. The topic drafts compiled by `tools/topic_lean.py` are outside it too;
 their checked versions are in the library.
 
-## The measurement (Dec 17, 2026, main at 1b200ea6)
+## The starting measurement (Dec 17, 2026, main at 1b200ea6)
+
+The baseline when the rule was adopted, kept as history; the counts in the dated entries below are history too.
+For where things stand now, read the count by page that every build writes to `build/choice-by-page.tsv`, not a
+number on this page.
 
 - **Whole core library:** 7125 of 10661 declarations reach choice; 3536 are free of it. Of the 7109 theorems, 6163
   reach it and 946 do not. Of 346 pages (Lean modules), 8 are free of it entirely.
@@ -444,8 +449,24 @@ their checked versions are in the library.
   3698). Found on the way: `constructive_ac` reads two sums as different when their `+` comes by different instance
   paths; reading operations up to definitional equality would fix it.
 - **Dec 19, 2026: two copies merged.** The 3×3 determinant is defined once, on page 1.4.3 (`CornerWeights.det3`);
-  page 0.4.4.4 uses it as the signed volume of three vectors. The power rules `pow_add'` and `one_pow'` on page
-  0.4.4.4.1 were copies of the base page's (`CircleOp.pow_add'`, `CircleOp.one_pow'`) and now point there.
+  page 0.4.4.4 uses it as the signed volume of three vectors, page 2.2.7 on whole numbers and page 4.4.20.1 on its
+  3×3 tables. `pow_add` is proved once, in `OrderedFieldFacts` (the base page's `pow_add'` and page 0.4.4.4.1's copy
+  point there), and `one_pow'` once, on the base page. Page 1.6.1 keeps a whole-number `pow_add'` of its own, still to
+  be folded in.
+- **Dec 19, 2026: page 0.9 (fractions underneath), first part.** Turns, boosts, velocity addition and the limit
+  (sections A to C) hold in any ordered field, so on the choice-free fractions of page 9.2.5.7 too; the field
+  identities clear denominators by hand (`div_def`, `mul_inv_cancel`, `inv_mul_rev`), with a new shared bound,
+  `OrderedFieldFacts.div_le_of_le_mul`. Sections D to F follow. 17 names came off (3698 to 3681).
+- **Dec 19, 2026: descriptive names.** Nine person-named declarations on the reworked number pages and page
+  9.2.5.4.11's namespace took descriptive names (list in docs/DECISIONS.md); the to-do list swapped the names in place,
+  so the count is unchanged at 3681.
+- **Dec 19, 2026: √2 and √3 on our own fractions (page 0.9 section D; 3681 → 3666).** "If k divides x², it divides x"
+  for k = 2, 3 now reads the remainders through core `Int.mul_emod`, and the two descents share one proof,
+  `no_int_root_of_dvd_sq`. "No fraction squares to 2 or 3" is now stated on the fractions of page 9.2.5.7
+  (`no_fraction_root2`, `no_fraction_root3`, was `no_rat_root2`, `no_rat_root3`), and so are the facts that rest on
+  it: half light speed, the eighth, third and sixth turns and 2√2 are never exact, the root-2 field has no reading
+  down to fractions (page 0.4.4.5), pulls 1 and 2 pass no turn (0.4.4.5.1), u² = 2 has no wall (0.4.4.3) and an odd
+  power of 2 blocks a turn (0.9.1). All are free of choice.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

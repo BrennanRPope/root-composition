@@ -279,9 +279,9 @@ end OrderedField
 /-! ## The boundary over the core fractions -/
 
 /-- Pulls 1 and 2 can't pass a turn: it would need a fraction y with 2y² = 1. -/
-theorem no_transport_1_2 : ¬ ∃ r : Rat × Rat, umul 0 (-2) r r = (-1, 0) := by
+theorem no_transport_1_2 : ¬ ∃ r : Moves.Fraction × Moves.Fraction, umul 0 (-2) r r = (-1, 0) := by
   intro h
-  obtain ⟨y, hy⟩ := (transport_pulls (1 : Rat) 2 (by decide)).1 h
-  exact FractionCore.no_rat_root2 (2 * y) (by constructive_linarith)
+  obtain ⟨y, hy⟩ := (transport_pulls (1 : Moves.Fraction) 2 (by decide)).1 h
+  exact FractionCore.no_fraction_root2 (2 * y) (by constructive_linarith)
 
 end PullByPosition

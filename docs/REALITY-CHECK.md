@@ -35,7 +35,7 @@ The score is built so that anyone can see at a glance where a theory stands on i
 
 ## Rounds so far, honestly
 
-- **The five quick wins (Dec 2, 2026).** Quick wins were tried first. Five targets were checked by script and seemed to need only Lean. None could be made to count: light bending (G3) and Mercury (G4) rest on the relabelling-fair frame, which at this order is general relativity, and their measured values are fitted through PPN, so both are unproven; clocks slowing lower down (G5) rests on the hand-added "every mass slows its clock the same way", unproven; complex amplitudes (Q4) come from axioms 6 and 7, which were found to make complex values fall out, a forced fit; Bell's limit beaten up to 2√2 (Q5) is now proved in Lean (cap, reached, no signal) but rests on flagged axioms 6 and 7, so partly.
+- **The five quick wins (Dec 2, 2026).** Quick wins were tried first. Five targets were checked by script and seemed to need only Lean. None could be made to count: light bending (G3) and Mercury (G4) rest on the relabelling-fair frame, which at this order is general relativity, and their measured values are fitted through PPN, so both are unproven; clocks slowing lower down (G5) rests on the hand-added "every mass slows its clock the same way", unproven; complex amplitudes (Q4) come from axioms 6 and 7, which were found to make complex values fall out, a forced fit; Bell's limit beaten up to 2√2 (Q5) is now proved in Lean (cap, reached, no signal) but rests on axioms 6 and 7, now core results 2.11 and 2.13 to 2.15, so partly.
 - **The append-only log (Dec 3, 2026).** The append-only log is the gap behind "causes before effects" (L4) and "information is preserved" (T4). With flagged axiom 5 the last two entries fix the whole past, so nothing is erased off the wall, and reading back costs ln(1/μ) per clock per step when the memory dial μ < 1 (proved; C102, [4.4.30](../topics/4__gravity/4_4__time-study/4_4_30__append-only-from-axioms/README.md)). But reading back is the same write with dial 1/μ, so which way is the future stays one bit outside the axioms. Both targets stay partly: the proofs rest on flagged axiom 5, and the arrow isn't derived. (Axiom 5 was folded into axiom 6's tick on Dec 4, C113; see [AXIOMS.md](AXIOMS.md).)
 - **The labels (Dec 3, 2026).** Every answer got a coloured label and, where the idea came from elsewhere, a credit note. Energy as a turning rate (Q7) moved from unproven to adapted: E = ħω is Planck's and Einstein's rule reworked into the operation's quantum dial (C14, a reading we hold), not taken over as it stands. The four forced fits (M4, M10, F3, Q4) show as adapted. Nothing else moved.
 
@@ -67,7 +67,7 @@ The score is built so that anyone can see at a glance where a theory stands on i
   | Proved for the log, resting on axiom 6's flagged tick | L4 (and the arrow, C27), T4 |
   | Needs the tick's pull (an exchange, a decay, something that lasts) | M1, M2, C1, C2, C3, C4 |
   | Needs an arrow of time, which the axioms don't give (C27, C35) | T1, T2 |
-  | Rests on flagged axioms 6 and 7 (complex values, cells combining as a product) | L3, Q1, Q3, Q4, Q5, M6, M7 |
+  | Rests on axioms 6 and 7, now core results 2.11 and 2.13 to 2.15 (complex values, cells combining as a product) | L3, Q1, Q3, Q4, Q5, M6, M7 |
   | Needs a lasting particle, or matter built from the net, first (M1) | M3, M5, M8, M9, Q2, G1 |
   | A reading or a piece chosen to match (adapted) | L1, L5, Q7, M4, M10, F3 |
   | Needs exact boosts, which the grid lacks | L2, L6 |

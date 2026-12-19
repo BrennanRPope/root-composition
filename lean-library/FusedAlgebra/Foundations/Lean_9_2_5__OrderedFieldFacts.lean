@@ -435,6 +435,11 @@ theorem mul_le_of_le_div {a b c : α} (hc : 0 < c) (h : a ≤ b / c) : a * c ≤
   have := mul_le_mul_of_nonneg_right h (le_of_lt hc)
   rwa [div_mul_cancel (ne_of_gt hc)] at this
 
+/-- Dividing keeps a bound from above: if a ≤ b·c with c > 0, then a / c ≤ b. -/
+theorem div_le_of_le_mul {a b c : α} (hc : 0 < c) (h : a ≤ b * c) : a / c ≤ b := by
+  have := mul_le_mul_of_nonneg_right h (le_of_lt (inv_pos_of_pos hc))
+  rwa [mul_assoc, mul_inv_cancel c (ne_of_gt hc), mul_one, ← div_def] at this
+
 theorem one_div_nonneg {a : α} (ha : 0 ≤ a) : 0 ≤ 1 / a := by
   rw [div_def, one_mul]; exact inv_nonneg_of_nonneg ha
 

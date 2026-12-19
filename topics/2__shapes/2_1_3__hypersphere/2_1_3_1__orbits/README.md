@@ -259,7 +259,7 @@ exactly and in simulated orbits (K4–K10):
   square doubles its strength, from M to 2M, so it gives 2² × 1 = 4 (K10).
 
 So **6 = 2 (space) + 2² (the cross term)**, and all three together give exactly 1 − 6M/r = (1 − 2M/r)(1 − (2v)²) (K6;
-Lean `ks_all`, `six_is_space_plus_square`). The 2 in 2v is the 2 of the binomial square.
+Lean `turn_coef_all`, `six_is_space_plus_square`). The 2 in 2v is the 2 of the binomial square.
 
 ### How the two fit
 

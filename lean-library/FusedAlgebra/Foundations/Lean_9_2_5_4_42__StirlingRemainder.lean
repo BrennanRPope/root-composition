@@ -302,8 +302,9 @@ def gaps : OutwardAreas where
       have c := le_trans (le_add_of_zero_le (ofRat_le_ofRat w)) a
       intro n; have b := c n; simp only [add, ofRat] at b ⊢; constructive_linarith
 
-/-- **Stirling's constant** C, the number log n! − (n + ½)·log n + n settles on. -/
-def stirlingConstant : Bracket Rat := gaps.toInfinity
+/-- **The log-factorial constant** C, the number log n! − (n + ½)·log n + n settles on. Also called Stirling's
+    constant (the old name was `stirlingConstant`). -/
+def logFactorialConstant : Bracket Rat := gaps.toInfinity
 
 /-- **Stirling's formula with Robbins' remainder**: for every whole number n ≥ 1 (n = j + 1),
     C + 1/(12n + 1) ≤ log n! − (n + ½)·log n + n ≤ C + 1/(12n).
@@ -313,7 +314,7 @@ def stirlingConstant : Bracket Rat := gaps.toInfinity
     every n, no cases. (Robbins, 1955: log n! = (n + ½)·log n − n + log √(2π) + r_n, 1/(12n + 1) < r_n < 1/(12n);
     that C = log √(2π) is the next rung.) -/
 theorem stirling_with_remainder (j : Nat) :
-    add stirlingConstant (ofRat (floorStair j)) ≤ gap j ∧ gap j ≤ add stirlingConstant (ofRat (ceilStair j)) := by
+    add logFactorialConstant (ofRat (floorStair j)) ≤ gap j ∧ gap j ≤ add logFactorialConstant (ofRat (ceilStair j)) := by
   constructor
   · apply le_of_le_add_small
     intro ε hε
@@ -325,7 +326,7 @@ theorem stirling_with_remainder (j : Nat) :
     have hjk : (ceilStair (j + k) : Rat) ≤ ε / 2 := by rw [Nat.add_comm]; constructive_linarith
     have a := (yield_area_to_end_within_tail_bound_of_area_to_infinity gaps (j + k)).2
     have b := gap_run_below j k
-    have s1 : add stirlingConstant (ofRat (floorStair j)) ≤
+    have s1 : add logFactorialConstant (ofRat (floorStair j)) ≤
         add (add (gap (j + k)) (ofRat (ceilStair (j + k)))) (ofRat (floorStair j)) :=
       add_le_add a (le_refl _)
     have s2 : add (add (gap (j + k)) (ofRat (floorStair j - floorStair (j + k))))

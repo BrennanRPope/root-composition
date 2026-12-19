@@ -431,8 +431,8 @@ end OrderedField
 /-! ## The root-2 field over the fractions -/
 
 /-- The root-2 field (u² = 2): no reading down to fractions. -/
-theorem root2_no_channel (r : Rat) : ¬ (r * r = 0 * r + 2) := by
-  have := FractionCore.no_rat_root2 r; grind
+theorem root2_no_channel (r : Moves.Fraction) : ¬ (r * r = 0 * r + 2) := fun h =>
+  FractionCore.no_fraction_root2 r (by rw [h]; constructive_ring)
 
 /-! ## F. The tick: λ² = t·λ − 1, t = 2 − w with w the pull -/
 

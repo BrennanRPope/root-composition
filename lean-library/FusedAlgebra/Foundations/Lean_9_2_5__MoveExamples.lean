@@ -638,8 +638,8 @@ example := @Moves.Limits.SinhOverArgument.odd_part_cross_le
 -- move: yield area to infinity within dominating area to infinity | query | candidate | Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
 -- Example (setting: the remainder of Watson's lemma, held by the error curve K·t^(λ+N−1)·e^(−xt)): its area out to
 -- infinity lies between minus and plus K·x^(−(λ+N))·Γ(λ+N), rung 7 of the Lee–Yang bound ladder.
-example (W : Moves.Limits.WatsonError.WatsonSetting Rat) (F : Moves.Limits.WatsonError.HalfLineCurve) (hF : W.Hugs F) :=
+example (W : Moves.Limits.WatsonError.LaplaceExpansionSetting Rat) (F : Moves.Limits.WatsonError.HalfLineCurve) (hF : W.Hugs F) :=
   Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
-    (Moves.Limits.WatsonError.WatsonSetting.remainder hF)
+    (Moves.Limits.WatsonError.LaplaceExpansionSetting.remainder hF)
 
 end Moves.Examples

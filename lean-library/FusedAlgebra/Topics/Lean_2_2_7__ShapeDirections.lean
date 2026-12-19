@@ -35,6 +35,7 @@
        (additive there) and ≡ x^p otherwise (multiplicative), shown for p = 2, 3, 5.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Topics.Lean_1_4_3__CornerWeights
 
 namespace ShapeDirections
 open CircleOp
@@ -178,12 +179,11 @@ theorem rung_crossings :
 
 /-- Jet-space rank at the circle operation, coordinates (r₁, r₂, r₃), scaled by 12:
     zoom (12, 0, 0), weight (12, 0, 0), bend (0, 12, 0), rung (12, 3, −1).
-    The weight is the zoom (no new direction); zoom, bend, rung have determinant −144 ≠ 0. -/
-def det3 (a1 a2 a3 b1 b2 b3 c1 c2 c3 : Int) : Int :=
-  a1 * (b2 * c3 - b3 * c2) - a2 * (b1 * c3 - b3 * c1) + a3 * (b1 * c2 - b2 * c1)
-
+    The weight is the zoom (no new direction); zoom, bend, rung have determinant −144 ≠ 0 (page 1.4.3's `det3`,
+    on whole numbers). -/
 theorem jet_rank :
-    det3 12 0 0 0 12 0 12 3 (-1) = -144 ∧ det3 12 0 0 12 0 0 0 12 0 = 0 := by decide
+    CornerWeights.det3 (R := Int) 12 0 0 0 12 0 12 3 (-1) = -144 ∧
+      CornerWeights.det3 (R := Int) 12 0 0 12 0 0 0 12 0 = 0 := by decide
 
 /-! ## D. The nome: a gluing the operation never sees -/
 

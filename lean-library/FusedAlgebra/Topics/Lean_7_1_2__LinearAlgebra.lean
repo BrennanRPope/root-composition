@@ -441,7 +441,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 theorem pow_mul'' (a : R) (m n : Nat) : (a ^ m) ^ n = a ^ (m * n) := by
   induction n with
   | zero => rw [Nat.mul_zero, Lean.Grind.Semiring.pow_zero, Lean.Grind.Semiring.pow_zero]
-  | succ n ih => rw [Lean.Grind.Semiring.pow_succ, ih, Nat.mul_succ, pow_add']
+  | succ n ih => rw [Lean.Grind.Semiring.pow_succ, ih, Nat.mul_succ, OrderedFieldFacts.pow_add]
 
 /-- A monomial map, first coordinate, in circle-operation coordinates: (1 + x₁)^p (1 + x₂)^q − 1. -/
 def mono (p q : Nat) (x1 x2 : R) : R := (1 + x1) ^ p * (1 + x2) ^ q - 1
@@ -461,7 +461,7 @@ theorem mono_hom (p q : Nat) (x1 x2 y1 y2 : R) :
     the same statement with the other row of exponents). -/
 theorem mono_compose (u1 u2 : R) (a b c d e f : Nat) :
     (u1 ^ a * u2 ^ b) ^ c * (u1 ^ d * u2 ^ e) ^ f = u1 ^ (a * c + d * f) * u2 ^ (b * c + e * f) := by
-  rw [mul_pow', mul_pow', pow_mul'', pow_mul'', pow_mul'', pow_mul'', pow_add', pow_add']
+  rw [mul_pow', mul_pow', pow_mul'', pow_mul'', pow_mul'', pow_mul'', OrderedFieldFacts.pow_add, OrderedFieldFacts.pow_add]
   generalize u1 ^ (a * c) = A1
   generalize u1 ^ (d * f) = A2
   generalize u2 ^ (b * c) = B1

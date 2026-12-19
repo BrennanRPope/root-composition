@@ -36,7 +36,7 @@ the reciprocal rule. Status: working. Parent:
 | The move | `yield_middle_moment_bound_by_completed_square` (candidate) | 2λ·Mₙ₊₁ ≤ λ²·Mₙ + Mₙ₊₂ for every fraction λ ≥ 0 |
 | In Γ's terms | `gamma_half_midpoint`, `gamma_half_at_one`, `frac_half` | the same bound on Γ at half steps; Γ(1) = 1 |
 | Closed forms | `gamma_half_odd`, `gamma_half_even` | Γ(N + 1) = N!, Γ(n + ½) = cₙ·n!·Γ(1/2); cₙ is page 43's `middleShare` |
-| The squeeze | `pi_le_wallisRatio`, `wallisRatio_le` | at κ² = N + 1: π ≤ w(N + 1) ≤ (1 + 1/κ)·π |
+| The squeeze | `pi_le_centralBinomialRatio`, `centralBinomialRatio_le` | at κ² = N + 1: π ≤ w(N + 1) ≤ (1 + 1/κ)·π |
 | **The constant** | `exp_of_twice_stirling_constant_equal_two_pi_through_half_gamma` | e^(2C) ≈ 2π, through page 43 at N(k) = (k + 1)² |
 
 The figure's printout checks the square, the closed forms and the squeeze numerically

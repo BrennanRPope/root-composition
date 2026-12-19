@@ -20,11 +20,11 @@
   Core Lean only, no `sorry`.
 -/
 
-import FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle
+import FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle
 
 namespace Moves.Limits.CosHalfPi
 
-open Moves.Limits Moves.Limits.Bracket Moves.Limits.CosOfNumber Moves.Limits.Trig Moves.Limits.GregoryAngle
+open Moves.Limits Moves.Limits.Bracket Moves.Limits.CosOfNumber Moves.Limits.Trig Moves.Limits.ArctanAngle
 open PiCircle CircleOp.E Moves.Limits.SeriesProduct
 
 section Generic
@@ -108,16 +108,16 @@ theorem small_nonneg : (0 : Rat) ≤ 1 / 239 := by decide +kernel
 theorem small_le : (1 : Rat) / 239 ≤ 1 / 5 := by decide +kernel
 
 /-- Twice Gregory's sum at 1/5, twice arctan (1/5): the angle of (5 + i)². -/
-def angleFifth : Bracket Rat := gregoryDoubleAngle (1 / 5) fifth_nonneg (by decide +kernel)
+def angleFifth : Bracket Rat := doubleArctanBracket (1 / 5) fifth_nonneg (by decide +kernel)
 /-- Twice Gregory's sum at 1/239, twice arctan (1/239): the angle of (239 + i)². -/
-def angleSmall : Bracket Rat := gregoryDoubleAngle (1 / 239) small_nonneg (by decide +kernel)
+def angleSmall : Bracket Rat := doubleArctanBracket (1 / 239) small_nonneg (by decide +kernel)
 
 theorem angleFifth_angle : HasAngle angleFifth (12 / 13) (5 / 13) :=
-  hasAngle_values ⟨cos_gregoryDoubleAngle fifth_nonneg fifth_le, sin_gregoryDoubleAngle fifth_nonneg fifth_le⟩
+  hasAngle_values ⟨cos_doubleArctanBracket fifth_nonneg fifth_le, sin_doubleArctanBracket fifth_nonneg fifth_le⟩
     (by decide +kernel) (by decide +kernel)
 
 theorem angleSmall_angle : HasAngle angleSmall (28560 / 28561) (239 / 28561) :=
-  hasAngle_values ⟨cos_gregoryDoubleAngle small_nonneg small_le, sin_gregoryDoubleAngle small_nonneg small_le⟩
+  hasAngle_values ⟨cos_doubleArctanBracket small_nonneg small_le, sin_doubleArctanBracket small_nonneg small_le⟩
     (by decide +kernel) (by decide +kernel)
 
 /-- **Machin's angle**: four times the angle of (5 + i)², less the angle of (239 + i)². Its angle is (0, 1), the

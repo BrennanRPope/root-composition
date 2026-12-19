@@ -20,7 +20,8 @@
        (`boosts_dense`, by a discrete intermediate-value step `ivt` and the bounds `sp_mono`, `sp_lip`).
     D. Only limits. Some smooth values are never exact on fractions: a boost at half light speed
        (`half_speed_not_exact`), an eighth of a turn (`eighth_turn_not_exact`) and Tsirelson's 2√2
-       (`tsirelson_not_exact`), all from "no fraction squares to 2 or 3" (`no_rat_root2`, `no_rat_root3`).
+       (`tsirelson_not_exact`), all from "no fraction squares to 2 or 3" (`no_fraction_root2`, `no_fraction_root3`, by descent
+       `no_int_root_of_dvd_sq`), on our own fractions (page 9.2.5.7).
     E. The exponential. n unit steps of the operation at dial 1/n have weight low n = (1 + 1/n)^n
        (`low_is_steps`, `steps_weight`). These rise, their partners up n = (1 + 1/n)^(n+1) fall, every low sits
        below every up, and the gap at n is at most 4/n (`e_trapped`, by Bernoulli's inequality `bernoulli`). So e
@@ -50,244 +51,315 @@ namespace FractionCore
 
 -- `sq_nonneg` (A fraction times itself is never negative): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
+open Lean.Grind
+
+section OrderedField
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+open OrderedFieldFacts (div_def mul_inv_cancel)
+
 /-! ## A. Turns with fraction parts -/
 
 /-- Multiplying two turns (c, s): complex multiplication. -/
-def tmul (x y : Rat × Rat) : Rat × Rat := (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
+def tmul (x y : α × α) : α × α := (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
 /-- Turns with fraction parts close under multiplication. -/
-theorem turn_closed (x y : Rat × Rat) (hx : x.1 * x.1 + x.2 * x.2 = 1) (hy : y.1 * y.1 + y.2 * y.2 = 1) :
+theorem turn_closed (x y : α × α) (hx : x.1 * x.1 + x.2 * x.2 = 1) (hy : y.1 * y.1 + y.2 * y.2 = 1) :
     (tmul x y).1 * (tmul x y).1 + (tmul x y).2 * (tmul x y).2 = 1 := by
   simp only [tmul]
   have : (x.1 * y.1 - x.2 * y.2) * (x.1 * y.1 - x.2 * y.2) + (x.1 * y.2 + x.2 * y.1) * (x.1 * y.2 + x.2 * y.1)
       = (x.1 * x.1 + x.2 * x.2) * (y.1 * y.1 + y.2 * y.2) := by constructive_ring
-  rw [this, hx, hy, Rat.mul_one]
+  rw [this, hx, hy, OrderedFieldFacts.mul_one]
 /-- Every fraction t gives a turn with fraction parts (the half-angle substitution). -/
-theorem turn_param (t : Rat) :
+theorem turn_param (t : α) :
     ((1 - t * t) / (1 + t * t)) * ((1 - t * t) / (1 + t * t)) + (2 * t / (1 + t * t)) * (2 * t / (1 + t * t)) = 1 := by
-  have h : 1 + t * t ≠ 0 := by have := Moves.Missing.sq_nonneg t; constructive_linarith
-  grind
+  have h : 1 + t * t ≠ 0 := OrderedFieldFacts.ne_of_gt (Moves.Limits.SwapOrder.col_c_pos t)
+  simp only [div_def]
+  calc _ = ((1 + t * t) * (1 + t * t)⁻¹) * ((1 + t * t) * (1 + t * t)⁻¹) := by constructive_ring
+    _ = 1 := by rw [mul_inv_cancel _ h]; constructive_ring
 
 /-! ## B. Boosts with fraction parts -/
 
 /-- Composing two changes of moving frame (g, h), g² − h² = 1. -/
-def bmul (x y : Rat × Rat) : Rat × Rat := (x.1 * y.1 + x.2 * y.2, x.1 * y.2 + x.2 * y.1)
+def bmul (x y : α × α) : α × α := (x.1 * y.1 + x.2 * y.2, x.1 * y.2 + x.2 * y.1)
 /-- Boosts with fraction parts close under composition. -/
-theorem boost_closed (x y : Rat × Rat) (hx : x.1 * x.1 - x.2 * x.2 = 1) (hy : y.1 * y.1 - y.2 * y.2 = 1) :
+theorem boost_closed (x y : α × α) (hx : x.1 * x.1 - x.2 * x.2 = 1) (hy : y.1 * y.1 - y.2 * y.2 = 1) :
     (bmul x y).1 * (bmul x y).1 - (bmul x y).2 * (bmul x y).2 = 1 := by
   simp only [bmul]
   have : (x.1 * y.1 + x.2 * y.2) * (x.1 * y.1 + x.2 * y.2) - (x.1 * y.2 + x.2 * y.1) * (x.1 * y.2 + x.2 * y.1)
       = (x.1 * x.1 - x.2 * x.2) * (y.1 * y.1 - y.2 * y.2) := by constructive_ring
-  rw [this, hx, hy, Rat.mul_one]
+  rw [this, hx, hy, OrderedFieldFacts.mul_one]
 
 /-- A boost keeps t² − x² for every event (t, x) with fraction coordinates. -/
-theorem boost_keeps_interval (g h t x : Rat) (hb : g * g - h * h = 1) :
+theorem boost_keeps_interval (g h t x : α) (hb : g * g - h * h = 1) :
     (g * t + h * x) * (g * t + h * x) - (h * t + g * x) * (h * t + g * x) = t * t - x * x := by
   have : (g * t + h * x) * (g * t + h * x) - (h * t + g * x) * (h * t + g * x) = (g * g - h * h) * (t * t - x * x) := by
     constructive_ring
-  rw [this, hb, Rat.one_mul]
+  rw [this, hb, OrderedFieldFacts.one_mul]
+
+/-- 1 − t² is not zero when t² ≠ 1. -/
+private theorem one_sub_ne {t : α} (h : t * t ≠ 1) : 1 - t * t ≠ 0 := fun e =>
+  h (Std.le_antisymm (by constructive_linarith) (by constructive_linarith))
 
 /-- Every fraction half-speed t (t² ≠ 1) gives a boost with fraction parts. -/
-theorem boost_param (t : Rat) (h : t * t ≠ 1) :
+theorem boost_param (t : α) (h : t * t ≠ 1) :
     ((1 + t * t) / (1 - t * t)) * ((1 + t * t) / (1 - t * t)) - (2 * t / (1 - t * t)) * (2 * t / (1 - t * t)) = 1 := by
-  have h' : 1 - t * t ≠ 0 := by grind
-  grind
+  have h' := one_sub_ne h
+  simp only [div_def]
+  calc _ = ((1 - t * t) * (1 - t * t)⁻¹) * ((1 - t * t) * (1 - t * t)⁻¹) := by constructive_ring
+    _ = 1 := by rw [mul_inv_cancel _ h']; constructive_ring
 /-- The speed h/g of that boost is sp t = 2t/(1 + t²). -/
-theorem boost_speed (t : Rat) (h : t * t ≠ 1) :
+theorem boost_speed (t : α) (h : t * t ≠ 1) :
     (2 * t / (1 - t * t)) / ((1 + t * t) / (1 - t * t)) = 2 * t / (1 + t * t) := by
-  have h1 : 1 - t * t ≠ 0 := by grind
-  have h2 : 1 + t * t ≠ 0 := by have := Moves.Missing.sq_nonneg t; constructive_linarith
-  grind
+  have h1 := one_sub_ne h
+  have h2 : 1 + t * t ≠ 0 := OrderedFieldFacts.ne_of_gt (Moves.Limits.SwapOrder.col_c_pos t)
+  have hY : (1 + t * t) / (1 - t * t) ≠ 0 := by
+    rw [div_def]; exact OrderedFieldFacts.mul_ne_zero h2 (OrderedFieldFacts.inv_ne_zero h1)
+  apply OrderedFieldFacts.div_eq_of_eq_mul hY
+  simp only [div_def]
+  calc 2 * t * (1 - t * t)⁻¹ = 2 * t * (1 - t * t)⁻¹ * ((1 + t * t) * (1 + t * t)⁻¹) := by
+        rw [mul_inv_cancel _ h2]; constructive_ring
+    _ = _ := by constructive_ring
 
 /-- Half-speeds compose by velocity addition, u = (s + t)/(1 + s·t), the operation at its wall. -/
-theorem boost_half (s t : Rat) (hs : s * s ≠ 1) (ht : t * t ≠ 1) (hst : 1 + s * t ≠ 0) :
+theorem boost_half (s t : α) (hs : s * s ≠ 1) (ht : t * t ≠ 1) (hst : 1 + s * t ≠ 0) :
     let u := (s + t) / (1 + s * t)
     bmul ((1 + s * s) / (1 - s * s), 2 * s / (1 - s * s)) ((1 + t * t) / (1 - t * t), 2 * t / (1 - t * t))
       = ((1 + u * u) / (1 - u * u), 2 * u / (1 - u * u)) := by
   intro u
-  have hs' : 1 - s * s ≠ 0 := by grind
-  have ht' : 1 - t * t ≠ 0 := by grind
-  have hu : 1 - u * u ≠ 0 := by
-    have : 1 - u * u = (1 - s * s) * (1 - t * t) / ((1 + s * t) * (1 + s * t)) := by simp only [u]; grind
-    rw [this]; grind
-  simp only [bmul, Prod.mk.injEq, u] at *
-  constructor <;> grind
+  have ha := one_sub_ne hs
+  have hb := one_sub_ne ht
+  have hcc : (1 + s * t) * (1 + s * t)⁻¹ = 1 := mul_inv_cancel _ hst
+  -- 1 − u² = (1 − s²)(1 − t²)/(1 + st)²
+  have hu : 1 - u * u = (1 - s * s) * (1 - t * t) * ((1 + s * t)⁻¹ * (1 + s * t)⁻¹) := by
+    simp only [u, div_def]
+    calc 1 - (s + t) * (1 + s * t)⁻¹ * ((s + t) * (1 + s * t)⁻¹)
+        = ((1 + s * t) * (1 + s * t)⁻¹) * ((1 + s * t) * (1 + s * t)⁻¹)
+          - (s + t) * (1 + s * t)⁻¹ * ((s + t) * (1 + s * t)⁻¹) := by rw [hcc]; constructive_ring
+      _ = _ := by constructive_ring
+  have hui : (1 - u * u)⁻¹ = (1 - s * s)⁻¹ * (1 - t * t)⁻¹ * ((1 + s * t) * (1 + s * t)) := by
+    rw [hu, OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.inv_mul_rev,
+      OrderedFieldFacts.inv_inv]
+    constructive_ring
+  simp only [bmul, Prod.mk.injEq]
+  constructor
+  · rw [div_def (1 + u * u), hui]
+    simp only [u, div_def]
+    calc (1 + s * s) * (1 - s * s)⁻¹ * ((1 + t * t) * (1 - t * t)⁻¹) + 2 * s * (1 - s * s)⁻¹ * (2 * t * (1 - t * t)⁻¹)
+        = ((1 + s * t) * (1 + s * t) + (s + t) * (s + t) * (((1 + s * t) * (1 + s * t)⁻¹)
+            * ((1 + s * t) * (1 + s * t)⁻¹))) * ((1 - s * s)⁻¹ * (1 - t * t)⁻¹) := by rw [hcc]; constructive_ring
+      _ = _ := by constructive_ring
+  · rw [div_def (2 * u), hui]
+    simp only [u, div_def]
+    calc (1 + s * s) * (1 - s * s)⁻¹ * (2 * t * (1 - t * t)⁻¹) + 2 * s * (1 - s * s)⁻¹ * ((1 + t * t) * (1 - t * t)⁻¹)
+        = 2 * (s + t) * (1 + s * t) * ((1 + s * t) * (1 + s * t)⁻¹) * ((1 - s * s)⁻¹ * (1 - t * t)⁻¹) := by
+          rw [hcc]; constructive_ring
+      _ = _ := by constructive_ring
 
 /-! ## C. The limit: exact fraction boosts and turns come within 2/N of every speed -/
 
 /-- The speed of half-speed t, and the sine of the turn with half-angle tangent t. -/
-def sp (t : Rat) : Rat := 2 * t / (1 + t * t)
+def sp (t : α) : α := 2 * t / (1 + t * t)
 -- `den_pos` (1 + x² is positive): same statement as `Moves.Limits.SwapOrder.col_c_pos`, kept there (one proof per fact, Dec 17, 2026).
 /-- The gap between two speeds. -/
-theorem sp_diff (x y : Rat) : sp y - sp x = 2 * (y - x) * (1 - x * y) / ((1 + x * x) * (1 + y * y)) := by
-  have hx := Moves.Limits.SwapOrder.col_c_pos x; have hy := Moves.Limits.SwapOrder.col_c_pos y
-  simp only [sp]; grind
-/-- a ≤ c·D gives a/D ≤ c for positive D. -/
-theorem div_le_of (a c D : Rat) (hD : 0 < D) (h : a ≤ c * D) : a / D ≤ c := by
-  rcases @Rat.le_total (a / D) c with h1 | h1
-  · exact h1
-  · rcases Rat.le_iff_lt_or_eq.mp h1 with h2 | h2
-    · exact absurd ((Rat.lt_div_iff hD).mp h2) (by constructive_linarith)
-    · constructive_linarith
-/-- c·D ≤ a gives c ≤ a/D for positive D. -/
-theorem le_div_of (a c D : Rat) (hD : 0 < D) (h : c * D ≤ a) : c ≤ a / D := by
-  rcases @Rat.le_total c (a / D) with h1 | h1
-  · exact h1
-  · rcases Rat.le_iff_lt_or_eq.mp h1 with h2 | h2
-    · exact absurd ((Rat.div_lt_iff hD).mp h2) (by constructive_linarith)
-    · constructive_linarith
+theorem sp_diff (x y : α) : sp y - sp x = 2 * (y - x) * (1 - x * y) / ((1 + x * x) * (1 + y * y)) := by
+  have hx := OrderedFieldFacts.ne_of_gt (Moves.Limits.SwapOrder.col_c_pos x)
+  have hy := OrderedFieldFacts.ne_of_gt (Moves.Limits.SwapOrder.col_c_pos y)
+  have hxx := mul_inv_cancel _ hx; have hyy := mul_inv_cancel _ hy
+  simp only [sp, div_def, OrderedFieldFacts.inv_mul_rev]
+  calc 2 * y * (1 + y * y)⁻¹ - 2 * x * (1 + x * x)⁻¹
+      = 2 * y * (1 + y * y)⁻¹ * ((1 + x * x) * (1 + x * x)⁻¹) - 2 * x * (1 + x * x)⁻¹ * ((1 + y * y) * (1 + y * y)⁻¹) := by
+        rw [hxx, hyy]; constructive_ring
+    _ = _ := by constructive_ring
+/-- a ≤ c·D gives a/D ≤ c for positive D (the shared `OrderedFieldFacts.div_le_of_le_mul`). -/
+theorem div_le_of (a c D : α) (hD : 0 < D) (h : a ≤ c * D) : a / D ≤ c := OrderedFieldFacts.div_le_of_le_mul hD h
+/-- c·D ≤ a gives c ≤ a/D for positive D (the shared `OrderedFieldFacts.le_div_of_mul_le`). -/
+theorem le_div_of (a c D : α) (hD : 0 < D) (h : c * D ≤ a) : c ≤ a / D := OrderedFieldFacts.le_div_of_mul_le hD h
 /-- Speed grows with half-speed on [0, 1]. -/
-theorem sp_mono (x y : Rat) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) : sp x ≤ sp y := by
-  have hD : 0 < (1 + x * x) * (1 + y * y) := Rat.mul_pos (Moves.Limits.SwapOrder.col_c_pos x) (Moves.Limits.SwapOrder.col_c_pos y)
+theorem sp_mono (x y : α) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) : sp x ≤ sp y := by
+  have hD : 0 < (1 + x * x) * (1 + y * y) := OrderedFieldFacts.mul_pos (Moves.Limits.SwapOrder.col_c_pos x) (Moves.Limits.SwapOrder.col_c_pos y)
   have hxy1 : x * y ≤ 1 := by
-    have h1 := Rat.mul_le_mul_of_nonneg_left hy hx
-    rw [Rat.mul_one] at h1
+    have h1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hy hx
+    rw [OrderedFieldFacts.mul_one] at h1
     constructive_linarith
-  have h2 : (0 : Rat) ≤ 2 * (y - x) := by constructive_linarith
-  have h3 : (0 : Rat) ≤ 1 - x * y := by constructive_linarith
-  have hN : 0 ≤ 2 * (y - x) * (1 - x * y) := Rat.mul_nonneg h2 h3
+  have h2 : (0 : α) ≤ 2 * (y - x) := by constructive_linarith
+  have h3 : (0 : α) ≤ 1 - x * y := by constructive_linarith
+  have hN : 0 ≤ 2 * (y - x) * (1 - x * y) := OrderedFieldFacts.mul_nonneg h2 h3
   have h4 : 0 ≤ 2 * (y - x) * (1 - x * y) / ((1 + x * x) * (1 + y * y)) :=
-    le_div_of _ 0 _ hD (by rw [Rat.zero_mul]; exact hN)
+    le_div_of _ 0 _ hD (by rw [OrderedFieldFacts.zero_mul]; exact hN)
   rw [← sp_diff] at h4; constructive_linarith
 /-- Speed grows at most twice as fast as half-speed on [0, 1]. -/
-theorem sp_lip (x y : Rat) (hx : 0 ≤ x) (hxy : x ≤ y) (_hy : y ≤ 1) : sp y - sp x ≤ 2 * (y - x) := by
-  have hD : 0 < (1 + x * x) * (1 + y * y) := Rat.mul_pos (Moves.Limits.SwapOrder.col_c_pos x) (Moves.Limits.SwapOrder.col_c_pos y)
-  have hxy0 : 0 ≤ x * y := Rat.mul_nonneg hx (by constructive_linarith)
+theorem sp_lip (x y : α) (hx : 0 ≤ x) (hxy : x ≤ y) (_hy : y ≤ 1) : sp y - sp x ≤ 2 * (y - x) := by
+  have hD : 0 < (1 + x * x) * (1 + y * y) := OrderedFieldFacts.mul_pos (Moves.Limits.SwapOrder.col_c_pos x) (Moves.Limits.SwapOrder.col_c_pos y)
+  have hxy0 : 0 ≤ x * y := OrderedFieldFacts.mul_nonneg hx (by constructive_linarith)
   have hD1 : 1 ≤ (1 + x * x) * (1 + y * y) := by
-    have := Moves.Missing.sq_nonneg x; have := Moves.Missing.sq_nonneg y; have := Rat.mul_nonneg (Moves.Missing.sq_nonneg x) (Moves.Missing.sq_nonneg y); constructive_linarith
+    have := Moves.Missing.sq_nonneg x; have := Moves.Missing.sq_nonneg y; have := OrderedFieldFacts.mul_nonneg (Moves.Missing.sq_nonneg x) (Moves.Missing.sq_nonneg y); constructive_linarith
   have h2 : 0 ≤ 2 * (y - x) := by constructive_linarith
   have key : 2 * (y - x) * (1 - x * y) ≤ 2 * (y - x) * ((1 + x * x) * (1 + y * y)) := by
-    apply Rat.mul_le_mul_of_nonneg_left _ h2; constructive_linarith
+    apply OrderedFieldFacts.mul_le_mul_of_nonneg_left _ h2; constructive_linarith
   rw [sp_diff]; exact div_le_of _ _ _ hD key
 /-- A discrete intermediate-value step: a list that starts at or below v and ends above it crosses v somewhere. -/
-theorem ivt (g : Nat → Rat) (v : Rat) : ∀ m : Nat, g 0 ≤ v → v < g m → ∃ k, k < m ∧ g k ≤ v ∧ v < g (k + 1) := by
+theorem ivt (g : Nat → α) (v : α) : ∀ m : Nat, g 0 ≤ v → v < g m → ∃ k, k < m ∧ g k ≤ v ∧ v < g (k + 1) := by
   intro m
   induction m with
   | zero => intro h0 h1; exact absurd h1 (by constructive_linarith)
   | succ m ih =>
     intro h0 h1
-    rcases @Rat.le_total (g m) v with h | h
+    rcases @OrderedFieldFacts.le_total _ _ _ _ _ (g m) v with h | h
     · exact ⟨m, by constructive_linarith, h, h1⟩
-    · rcases Rat.le_iff_lt_or_eq.mp h with h2 | h2
+    · rcases OrderedFieldFacts.lt_or_eq_of_le h with h2 | h2
       · obtain ⟨k, hk, hk1, hk2⟩ := ih h0 h2; exact ⟨k, by constructive_linarith, hk1, hk2⟩
       · exact ⟨m, by constructive_linarith, by constructive_linarith, h1⟩
 /-- **The limit.** For every speed v in [0, 1) and every N there is an exact fraction boost (half-speed t,
     0 ≤ t < 1) whose speed is within 2/N below v. Negative speeds follow by the mirror sp(−t) = −sp t. The same
     statement reads for turns: sp t is the sine of the turn with half-angle tangent t. -/
-theorem boosts_dense (v : Rat) (hv0 : 0 ≤ v) (hv1 : v < 1) (N : Nat) (hN : 0 < N) :
-    ∃ t : Rat, 0 ≤ t ∧ t < 1 ∧ sp t ≤ v ∧ v - sp t ≤ 2 / N := by
-  have hNq : (0 : Rat) < N := by exact_mod_cast hN
-  let g : Nat → Rat := fun k => sp ((k : Rat) / N)
-  have g0 : g 0 = 0 := by simp only [g, sp]; grind
-  have gN : g N = 1 := by simp only [g, sp]; grind
+theorem boosts_dense (v : α) (hv0 : 0 ≤ v) (hv1 : v < 1) (N : Nat) (hN : 0 < N) :
+    ∃ t : α, 0 ≤ t ∧ t < 1 ∧ sp t ≤ v ∧ v - sp t ≤ 2 / N := by
+  have hNq : (0 : α) < N := OrderedFieldFacts.natCast_pos.mpr hN
+  have hN0 : (N : α) ≠ 0 := OrderedFieldFacts.ne_of_gt hNq
+  let g : Nat → α := fun k => sp ((k : α) / N)
+  have g0 : g 0 = 0 := by
+    simp only [g, sp, div_def, Semiring.natCast_zero]; constructive_ring
+  have gN : g N = 1 := by
+    show sp ((N : α) / N) = 1
+    rw [div_def, mul_inv_cancel _ hN0]
+    have h2 : (1 + 1 * 1 : α) ≠ 0 := OrderedFieldFacts.ne_of_gt (by constructive_linarith)
+    simp only [sp, div_def]
+    calc 2 * 1 * (1 + 1 * 1)⁻¹ = (1 + 1 * 1) * (1 + 1 * 1)⁻¹ := by constructive_ring
+      _ = (1 : α) := mul_inv_cancel _ h2
   obtain ⟨k, hk, hk1, hk2⟩ := ivt g v N (by constructive_linarith) (by constructive_linarith)
-  have hkq : (k : Rat) + 1 ≤ N := by exact_mod_cast hk
-  have hk0 : (0 : Rat) ≤ k := by exact_mod_cast Nat.zero_le k
-  have t0 : 0 ≤ (k : Rat) / N := le_div_of _ _ _ hNq (by rw [Rat.zero_mul]; exact hk0)
-  have t1 : ((k : Rat) + 1) / N ≤ 1 := div_le_of _ _ _ hNq (by rw [Rat.one_mul]; exact hkq)
-  have tt : (k : Rat) / N ≤ ((k : Rat) + 1) / N := by
-    have e : ((k : Rat) + 1) / N = (k : Rat) / N + 1 / N := by constructive_linarith
-    have : (0 : Rat) ≤ 1 / N := le_div_of _ _ _ hNq (by rw [Rat.zero_mul]; decide)
+  have hkq : (k : α) + 1 ≤ N := by
+    have e : N = k + 1 + (N - (k + 1)) := (Nat.add_sub_of_le hk).symm
+    have hd : (0 : α) ≤ ((N - (k + 1) : Nat) : α) := OrderedFieldFacts.natCast_nonneg
+    have ec : (N : α) = (k : α) + 1 + ((N - (k + 1) : Nat) : α) := by
+      conv => lhs; rw [e]
+      rw [OrderedFieldFacts.natCast_add, OrderedFieldFacts.natCast_add, Semiring.natCast_one]
     constructive_linarith
-  have tlt : (k : Rat) / N < 1 := by
-    have e : ((k : Rat) + 1) / N = (k : Rat) / N + 1 / N := by constructive_linarith
-    have : (0 : Rat) < 1 / N := (Rat.lt_div_iff hNq).mpr (by rw [Rat.zero_mul]; decide)
+  have hk0 : (0 : α) ≤ k := OrderedFieldFacts.natCast_nonneg
+  have t0 : 0 ≤ (k : α) / N := le_div_of _ _ _ hNq (by rw [OrderedFieldFacts.zero_mul]; exact hk0)
+  have t1 : ((k : α) + 1) / N ≤ 1 := div_le_of _ _ _ hNq (by rw [OrderedFieldFacts.one_mul]; exact hkq)
+  have tt : (k : α) / N ≤ ((k : α) + 1) / N := by
+    have e : ((k : α) + 1) / N = (k : α) / N + 1 / N := by constructive_linarith
+    have : (0 : α) ≤ 1 / N := OrderedFieldFacts.one_div_nonneg (OrderedFieldFacts.le_of_lt hNq)
     constructive_linarith
-  refine ⟨(k : Rat) / N, t0, tlt, hk1, ?_⟩
-  have hl := sp_lip ((k : Rat) / N) (((k : Rat) + 1) / N) t0 tt t1
-  have e : ((k : Rat) + 1) / N - (k : Rat) / N = 1 / N := by constructive_linarith
-  have hk2' : v < sp (((k : Rat) + 1) / N) := by
-    have : g (k + 1) = sp (((k : Rat) + 1) / N) := by simp only [g]; push_cast; rfl
+  have tlt : (k : α) / N < 1 := by
+    have e : ((k : α) + 1) / N = (k : α) / N + 1 / N := by constructive_linarith
+    have : (0 : α) < 1 / N := OrderedFieldFacts.one_div_pos hNq
+    constructive_linarith
+  refine ⟨(k : α) / N, t0, tlt, hk1, ?_⟩
+  have hl := sp_lip ((k : α) / N) (((k : α) + 1) / N) t0 tt t1
+  have e : ((k : α) + 1) / N - (k : α) / N = 1 / N := by constructive_linarith
+  have hk2' : v < sp (((k : α) + 1) / N) := by
+    have : g (k + 1) = sp (((k : α) + 1) / N) := by
+      show sp (((k + 1 : Nat) : α) / N) = _
+      rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one]
     rw [← this]; exact hk2
-  have e2 : 2 * (1 / (N : Rat)) = 2 / N := by constructive_linarith
+  have e2 : 2 * (1 / (N : α)) = 2 / N := by constructive_linarith
   constructive_linarith
+
+end OrderedField
 
 /-! ## D. Only limits: smooth values no fraction reaches -/
 
-/-- If 3 divides x², it divides x. -/
+/-- **Remainders of a square mod 3**: if 3 divides x², it divides x (the squares of 1 and 2 leave 1). -/
 theorem dvd3_of_sq (x : Int) (h : 3 ∣ x * x) : 3 ∣ x := by
-  have hx : x = 3 * (x / 3) + x % 3 := by omega
-  have hr : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by omega
-  generalize x / 3 = a at hx
-  generalize x % 3 = r at hx hr
-  subst hx
-  have e : (3 * a + r) * (3 * a + r) = 3 * (3 * a * a + 2 * a * r) + r * r := by constructive_ring
-  rw [e] at h
-  generalize 3 * a * a + 2 * a * r = m at h
-  rcases hr with rfl | rfl | rfl <;> omega
-/-- If 2 divides x², it divides x. -/
+  rw [Int.dvd_iff_emod_eq_zero] at h ⊢
+  rw [Int.mul_emod] at h
+  have h0 := Int.emod_nonneg x (by decide : (3 : Int) ≠ 0)
+  have h1 := Int.emod_lt_of_pos x (by decide : (0 : Int) < 3)
+  generalize x % 3 = r at h h0 h1 ⊢
+  rcases Int.lt_or_le r 1 with a | a
+  · constructive_linarith
+  · rcases Int.lt_or_le r 2 with b | b
+    · have e : r = 1 := by constructive_linarith
+      subst e; exact absurd h (by decide)
+    · have e : r = 2 := by constructive_linarith
+      subst e; exact absurd h (by decide)
+
+/-- **Remainders of a square mod 2**: if 2 divides x², it divides x (the square of 1 leaves 1). -/
 theorem dvd2_of_sq (x : Int) (h : 2 ∣ x * x) : 2 ∣ x := by
-  have hx : x = 2 * (x / 2) + x % 2 := by omega
-  have hr : x % 2 = 0 ∨ x % 2 = 1 := by omega
-  generalize x / 2 = a at hx
-  generalize x % 2 = r at hx hr
-  subst hx
-  have e : (2 * a + r) * (2 * a + r) = 2 * (2 * a * a + 2 * a * r) + r * r := by constructive_ring
-  rw [e] at h
-  generalize 2 * a * a + 2 * a * r = m at h
-  rcases hr with rfl | rfl <;> omega
+  rw [Int.dvd_iff_emod_eq_zero] at h ⊢
+  rw [Int.mul_emod] at h
+  have h0 := Int.emod_nonneg x (by decide : (2 : Int) ≠ 0)
+  have h1 := Int.emod_lt_of_pos x (by decide : (0 : Int) < 2)
+  generalize x % 2 = r at h h0 h1 ⊢
+  rcases Int.lt_or_le r 1 with a | a
+  · constructive_linarith
+  · have e : r = 1 := by constructive_linarith
+    subst e; exact absurd h (by decide)
+
+private theorem natAbs_lt_of_mul {k : Nat} {r : Int} (hk : 1 < k) (hr : r ≠ 0) :
+    r.natAbs < ((k : Int) * r).natAbs := by
+  rw [Int.natAbs_mul]
+  have hp : 0 < r.natAbs := Nat.pos_of_ne_zero (fun e => hr (Int.natAbs_eq_zero.mp e))
+  have := Nat.mul_lt_mul_of_pos_right hk hp
+  rw [Nat.one_mul] at this; exact this
+
+/-- **Descent for k·p² = q²**: when k > 1 divides x whenever it divides x², k·p² = q² has no whole-number solution
+    with q ≠ 0. A solution gives q = k·r, then p = k·s, then k·s² = r² with |r| < |q|, smaller again. -/
+theorem no_int_root_of_dvd_sq {k : Nat} (hk : 1 < k) (hsq : ∀ x : Int, (k : Int) ∣ x * x → (k : Int) ∣ x) :
+    ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → (k : Int) * p * p ≠ q * q := by
+  have hk0 : (k : Int) ≠ 0 := fun e => by
+    have : k = 0 := Int.ofNat.inj e
+    subst this; exact absurd hk (by decide)
+  intro n
+  induction n using WholeNumberFacts.strong_induction with
+  | h n ih =>
+    intro p q hn hq h
+    obtain ⟨r, rfl⟩ := hsq q ⟨p * p, by rw [← h]; constructive_ring⟩
+    have hpr : p * p = (k : Int) * (r * r) :=
+      Int.eq_of_mul_eq_mul_left hk0 (by rw [← Int.mul_assoc, h]; constructive_ring)
+    obtain ⟨s, rfl⟩ := hsq p ⟨r * r, hpr⟩
+    have hr0 : r ≠ 0 := by intro h0; apply hq; rw [h0]; rfl
+    refine ih r.natAbs (hn ▸ natAbs_lt_of_mul hk hr0) s r rfl hr0 ?_
+    exact Int.eq_of_mul_eq_mul_left hk0 (by rw [← hpr]; constructive_ring)
 
 /-- Descent: 3·p² = q² has no whole-number solution with q ≠ 0. -/
-theorem no_int_root3 : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → 3 * p * p ≠ q * q := by
-  intro n
-  induction n using WholeNumberFacts.strong_induction with
-  | h n ih =>
-    intro p q hn hq h
-    have h3q : 3 ∣ q := dvd3_of_sq q ⟨p * p, by grind⟩
-    obtain ⟨r, rfl⟩ := h3q
-    have hpr : p * p = 3 * r * r := by grind
-    have h3p : 3 ∣ p := dvd3_of_sq p ⟨r * r, by grind⟩
-    obtain ⟨s, rfl⟩ := h3p
-    have hr0 : r ≠ 0 := by intro h0; apply hq; rw [h0]; rfl
-    exact ih r.natAbs (by omega) s r rfl hr0 (by grind)
+theorem no_int_root3 : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → 3 * p * p ≠ q * q :=
+  no_int_root_of_dvd_sq (k := 3) (by decide) dvd3_of_sq
 
 /-- Descent: 2·p² = q² has no whole-number solution with q ≠ 0. -/
-theorem no_int_root2 : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → 2 * p * p ≠ q * q := by
-  intro n
-  induction n using WholeNumberFacts.strong_induction with
-  | h n ih =>
-    intro p q hn hq h
-    have h2q : 2 ∣ q := dvd2_of_sq q ⟨p * p, by grind⟩
-    obtain ⟨r, rfl⟩ := h2q
-    have hpr : p * p = 2 * r * r := by grind
-    have h2p : 2 ∣ p := dvd2_of_sq p ⟨r * r, by grind⟩
-    obtain ⟨s, rfl⟩ := h2p
-    have hr0 : r ≠ 0 := by intro h0; apply hq; rw [h0]; rfl
-    exact ih r.natAbs (by omega) s r rfl hr0 (by grind)
+theorem no_int_root2 : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → 2 * p * p ≠ q * q :=
+  no_int_root_of_dvd_sq (k := 2) (by decide) dvd2_of_sq
+
+/-- **No fraction squares to k** when k·p² = q² has no whole-number solution with q ≠ 0: write x = q/p with p > 0;
+    x² = k reads q² = k·p², and q ≠ 0 since k·p² > 0. -/
+theorem no_fraction_root_of {k : Nat} (hk : 0 < k)
+    (hint : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → (k : Int) * p * p ≠ q * q) (x : Moves.Fraction) :
+    x * x ≠ (k : Moves.Fraction) := by
+  induction x using Moves.Fraction.ind with
+  | h a =>
+    intro e
+    rw [Moves.Fraction.natCast_eq, Moves.Fraction.mk_mul, Moves.Fraction.mk_eq_mk] at e
+    change a.num * a.num * 1 = (k : Int) * (a.den * a.den) at e
+    have hd := a.den_pos
+    have hq : a.num ≠ 0 := by
+      intro h0; rw [h0] at e
+      have hk' : (0 : Int) < (k : Int) := Int.ofNat_lt.mpr hk
+      have : 0 < (k : Int) * (a.den * a.den) := Int.mul_pos hk' (Int.mul_pos hd hd)
+      constructive_linarith
+    exact hint _ a.den a.num rfl hq (by rw [Int.mul_assoc, ← e, Int.mul_one])
 
 /-- No fraction squares to 3. -/
-theorem no_rat_root3 (x : Rat) : x * x ≠ 3 := by
-  intro h
-  rw [Rat.mul_def', show (3 : Rat) = mkRat 3 1 by rfl] at h
-  have hd : x.den * x.den ≠ 0 := Nat.mul_ne_zero x.den_nz x.den_nz
-  have hi := (Rat.mkRat_eq_iff hd (by decide)).mp h
-  push_cast at hi
-  have hn : x.num ≠ 0 := by intro h0; rw [h0] at hi; have := x.den_nz; grind
-  exact no_int_root3 _ x.den x.num rfl hn (by grind)
+theorem no_fraction_root3 (x : Moves.Fraction) : x * x ≠ 3 := no_fraction_root_of (by decide) no_int_root3 x
 
 /-- No fraction squares to 2. -/
-theorem no_rat_root2 (x : Rat) : x * x ≠ 2 := by
-  intro h
-  rw [Rat.mul_def', show (2 : Rat) = mkRat 2 1 by rfl] at h
-  have hd : x.den * x.den ≠ 0 := Nat.mul_ne_zero x.den_nz x.den_nz
-  have hi := (Rat.mkRat_eq_iff hd (by decide)).mp h
-  push_cast at hi
-  have hn : x.num ≠ 0 := by intro h0; rw [h0] at hi; have := x.den_nz; grind
-  exact no_int_root2 _ x.den x.num rfl hn (by grind)
+theorem no_fraction_root2 (x : Moves.Fraction) : x * x ≠ 2 := no_fraction_root_of (by decide) no_int_root2 x
 
 /-- No exact fraction boost moves at half light speed: speed h/g = 1/2 means g = 2h, and then 3h² = 1. -/
-theorem half_speed_not_exact : ¬ ∃ g h : Rat, g * g - h * h = 1 ∧ g = 2 * h := by
+theorem half_speed_not_exact : ¬ ∃ g h : Moves.Fraction, g * g - h * h = 1 ∧ g = 2 * h := by
   rintro ⟨g, h, hb, rfl⟩
-  exact no_rat_root3 (3 * h) (by constructive_linarith)
+  exact no_fraction_root3 (3 * h) (by constructive_linarith)
 
 /-- No turn with fraction parts is an eighth of a full turn (cosine equal to sine). -/
-theorem eighth_turn_not_exact : ¬ ∃ c : Rat, c * c + c * c = 1 := by
+theorem eighth_turn_not_exact : ¬ ∃ c : Moves.Fraction, c * c + c * c = 1 := by
   rintro ⟨c, hc⟩
-  exact no_rat_root2 (2 * c) (by constructive_linarith)
+  exact no_fraction_root2 (2 * c) (by constructive_linarith)
 
 /-- Tsirelson's value 2√2 is no fraction: no fraction squares to 8. -/
-theorem tsirelson_not_exact : ¬ ∃ s : Rat, s * s = 8 := by
+theorem tsirelson_not_exact : ¬ ∃ s : Moves.Fraction, s * s = 8 := by
   rintro ⟨s, hs⟩
-  exact no_rat_root2 (s / 2) (by constructive_linarith)
+  exact no_fraction_root2 (s / 2) (by constructive_linarith)
 
 /-! ## E. The exponential as a limit: e trapped between fractions the operation builds -/
 
@@ -473,21 +545,21 @@ theorem fourier_exact (φ : Rat → Rat) (hφ : ∀ x y, φ (x * y) = φ x * φ 
 
 /-- The quarter turn i = (0, 1) has period 4 among fraction turns. -/
 theorem quarter_turn_period :
-    tmul (0, 1) (0, 1) = (-1, 0) ∧ tmul (tmul (0, 1) (0, 1)) (tmul (0, 1) (0, 1)) = (1, 0) := by
+    tmul (α := Rat) (0, 1) (0, 1) = (-1, 0) ∧ tmul (α := Rat) (tmul (0, 1) (0, 1)) (tmul (0, 1) (0, 1)) = (1, 0) := by
   simp [tmul]
   constructor <;> constructor <;> constructive_ring
 
 /-- A third of a turn (cosine −1/2) is never a fraction turn: it would need √3. -/
-theorem third_turn_not_exact : ¬ ∃ c s : Rat, c * c + s * s = 1 ∧ 2 * c = -1 := by
+theorem third_turn_not_exact : ¬ ∃ c s : Moves.Fraction, c * c + s * s = 1 ∧ 2 * c = -1 := by
   intro ⟨c, s, h1, h2⟩
-  apply no_rat_root3 (2 * s)
+  apply no_fraction_root3 (2 * s)
   have hc : c = -1 / 2 := by constructive_linarith
   subst hc; constructive_linarith
 
 /-- A sixth of a turn (cosine 1/2) is never a fraction turn either. -/
-theorem sixth_turn_not_exact : ¬ ∃ c s : Rat, c * c + s * s = 1 ∧ 2 * c = 1 := by
+theorem sixth_turn_not_exact : ¬ ∃ c s : Moves.Fraction, c * c + s * s = 1 ∧ 2 * c = 1 := by
   intro ⟨c, s, h1, h2⟩
-  apply no_rat_root3 (2 * s)
+  apply no_fraction_root3 (2 * s)
   have hc : c = 1 / 2 := by constructive_linarith
   subst hc; constructive_linarith
 

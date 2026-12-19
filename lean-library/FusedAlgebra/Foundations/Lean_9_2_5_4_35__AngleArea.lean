@@ -22,7 +22,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi
 
 namespace Moves.Limits.AngleArea
 
-open Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.IntegralRules Moves.Limits.GregoryAngle
+open Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.IntegralRules Moves.Limits.ArctanAngle
 open PiCircle Moves Moves.Limits.PiNumber
 
 /-! ## The height 1/(1 + s²) -/
@@ -123,12 +123,12 @@ theorem pow_spread {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
     simp only [ProductInput.withFactor, Strictness.bound] at m3 m4 m5
     rw [e, Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one]; constructor <;> constructive_linarith
 
--- `neg_one_pow_cases`: same statement as `Moves.Limits.GregoryAngle.neg_one_pow_cases`, kept there (one proof per fact, Dec 17, 2026).
+-- `neg_one_pow_cases`: same statement as `Moves.Limits.ArctanAngle.neg_one_pow_cases`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- A signed term ±d with |d| ≤ D stays within ±D. -/
 theorem signed_within {d D : α} (n : Nat) (h1 : -D ≤ d) (h2 : d ≤ D) :
     -D ≤ ((-1 : α)) ^ n * d ∧ ((-1 : α)) ^ n * d ≤ D := by
-  rcases Moves.Limits.GregoryAngle.neg_one_pow_cases (α := α) n with h | h <;> rw [h] <;> constructor <;> constructive_linarith
+  rcases Moves.Limits.ArctanAngle.neg_one_pow_cases (α := α) n with h | h <;> rw [h] <;> constructor <;> constructive_linarith
 
 /-- **Slope bound of Gregory's polynomial** on [0, x], x ≤ 1: the first n terms change by at most n² times the
     distance. -/

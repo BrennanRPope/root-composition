@@ -131,12 +131,9 @@ theorem pw_mul_base (x y : R) (n : Nat) : pw (x * y) n = pw x n * pw y n := by
   | zero => simp only [pw]; constructive_ring
   | succ n ih => rw [pw, pw, pw, ih]; constructive_ring
 
-/-! ### Three power laws core Lean does not state for every number type -/
+/-! ### Two power laws core Lean does not state for every number type (the third, `pow_add`, is shared) -/
 
-theorem pow_add' (a : R) (m n : Nat) : a ^ (m + n) = a ^ m * a ^ n := by
-  induction n with
-  | zero => rw [Nat.add_zero, Semiring.pow_zero]; constructive_ring
-  | succ n ih => rw [← Nat.add_assoc, Semiring.pow_succ, Semiring.pow_succ, ih]; constructive_ring
+-- `pow_add'` (a^(m+n) = a^m·a^n): the shared `OrderedFieldFacts.pow_add`, one proof per fact.
 
 theorem mul_pow' (a b : R) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n := by
   induction n with

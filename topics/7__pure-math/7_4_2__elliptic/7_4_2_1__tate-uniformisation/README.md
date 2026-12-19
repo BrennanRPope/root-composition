@@ -53,7 +53,7 @@ The derivative u·d/du multiplies the monomial uᵉ by its exponent e. So u·dX/
 | u⁰ | 0 | −2d + 2d |
 | q⁰ term (the node) | u(1 + u)/(1 − u)³ | (u(1 − u) + 2u²)/(1 − u)³ |
 
-The Lean file proves each line (`euler_operator_on_divisor_share`), adds them over any list of divisors (`euler_operator_on_coefficient`, `tate_euler_operator_qn`), and proves the node's line twice, in the slope u (`nodal_euler_operator`) and in the operation's coordinate a = u − 1 (`nodal_euler_operator_in_operation_coordinate`). It is core Lean with integers only, so no real numbers anywhere.
+The Lean file proves each line (`euler_operator_on_divisor_share`), adds them over any list of divisors (`euler_operator_on_coefficient`, `tate_euler_operator_qn`), and proves the node's line twice, in the slope u (`nodal_scaling_derivative`) and in the operation's coordinate a = u − 1 (`nodal_scaling_derivative_in_operation_coordinate`). It is core Lean with integers only, so no real numbers anywhere.
 
 What the Lean file does not yet do: state the identity for the series themselves (the sum over n inside ℚ(u)⟦q⟧). That is bookkeeping in `lean-library-mathlib`, next to the curve.
 
