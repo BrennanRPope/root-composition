@@ -15,7 +15,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
-### 2026-12-19 · split: axiom 3b's direction becomes axiom 3c, a floor (draft on a branch)
+### 2026-12-19 · split: axiom 3b's direction becomes axiom 3c, a floor
 
 - **What changed:** axiom 3b, "each update moves a point's zero toward its neighbours'", no longer gives the direction.
   It now says only that neighbouring zeros pull on each other (the pull is not zero). New axiom 3c: the quantity an
@@ -24,7 +24,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   (`floor_whole_strength`).
 - **Why:** the direction was assumed. Round 16 of the own-zero tick page (4.4.29.32.1.4, Lean, choice-free) found it
   follows from a floor on the tick's kept quantity, and that the same floor fixes the strength, so one plain
-  principle replaces a chosen sign. Drafted Dec 19, 2026, at the maintainer's request; it merges only on the
+  principle replaces a chosen sign. Drafted Dec 19, 2026, at the maintainer's request, and merged the same day on the
   maintainer's approval.
 - **What it fixed:** the pull's sign and strength are no longer chosen; strength 1 is round 2's magic step, a wave
   that moves one cell per tick.
@@ -36,7 +36,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   growth.
 - **Pages and claims affected:** docs/AXIOMS.md (axiom 3, the pieces table); page 4.4.29.32.1.4 round 16; proof index
   P0791 (K566). No claims rows.
-- **Commit:** draft on branch claude/project-thread-grdfdh, Dec 19, 2026; not on main.
+- **Commit:** merged to main Dec 19, 2026 (branch claude/project-thread-grdfdh).
 
 ### 2026-12-18 · reworded: core results 2.9 and 2.10 cite what axiom 7 became
 
