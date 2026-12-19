@@ -297,7 +297,7 @@ theorem ring_zero_at_q1 (n : Nat) : pottsRing (1 : R) (-1) (n + 1) = 0 := by
   have : (0 : R) ^ (n + 1) = 0 := by grind
   rw [this]; constructive_ring
 
--- `one_pow'`: same statement as `DiracSteps.one_pow'`, kept there (one proof per fact, Dec 17, 2026).
+-- `one_pow'`: same statement as `CircleOp.one_pow'` on the base page, kept there (one proof per fact).
 
 /-- q = 2 (the circle operation, k = 1) is a zero exactly for odd rings. -/
 theorem ring_zero_at_q2_odd (m : Nat) : pottsRing (2 : R) (-1) (2 * m + 1) = 0 := by
@@ -313,7 +313,7 @@ theorem ring_zero_at_q2_odd (m : Nat) : pottsRing (2 : R) (-1) (2 * m + 1) = 0 :
       rw [e]
       have : ((-1 : R)) ^ (2 * m + 1 + 2) = (-1) ^ (2 * m + 1) * ((-1) * (-1)) := by grind
       rw [this, ih]; constructive_ring
-  have h1' : (1 : R) ^ (2 * m + 1) = 1 := DiracSteps.one_pow' _
+  have h1' : (1 : R) ^ (2 * m + 1) = 1 := CircleOp.one_pow' _
   rw [this, h1']; constructive_ring
 
 theorem ring_at_q2_even (m : Nat) : pottsRing (2 : R) (-1) (2 * m) = 2 := by
@@ -329,7 +329,7 @@ theorem ring_at_q2_even (m : Nat) : pottsRing (2 : R) (-1) (2 * m) = 2 := by
       rw [e]
       have : ((-1 : R)) ^ (2 * m + 2) = (-1) ^ (2 * m) * ((-1) * (-1)) := by grind
       rw [this, ih]; constructive_ring
-  have h1' : (1 : R) ^ (2 * m) = 1 := DiracSteps.one_pow' _
+  have h1' : (1 : R) ^ (2 * m) = 1 := CircleOp.one_pow' _
   rw [this, h1']; constructive_ring
 
 /-- q = −1 (parity, k = −2): the ring gives (−1)ⁿ(2ⁿ − 2), the signed number of acyclic

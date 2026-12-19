@@ -21,7 +21,8 @@ namespace CornerWeights
 section Comm
 variable {R : Type} [Lean.Grind.CommRing R]
 
-/-- 3×3 determinant written out. -/
+/-- 3×3 determinant written out, rows (a, b, c), (d, e, f), (g, h, i). Read by columns instead it gives the same
+    number, the signed volume of three vectors; page 0.4.4.4 (`Monopole`) uses it that way. -/
 def det3 (a b c d e f g h i : R) : R :=
   a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
 

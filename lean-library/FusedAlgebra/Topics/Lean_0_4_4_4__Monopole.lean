@@ -1,4 +1,5 @@
 import FusedAlgebra.Topics.Lean_0_4_4_2__Doubling
+import FusedAlgebra.Topics.Lean_1_4_3__CornerWeights
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 /-
@@ -76,15 +77,14 @@ def ocv (a1 a2 a4 : R) : O8 R := (((0, a1), (a2, 0)), ((a4, 0), (0, 0)))
 /-- A point of the quaternion plane span(e1, e2, e3), e3 = e1 e2. -/
 def ocq (a1 a2 a3 : R) : O8 R := (((0, a1), (a2, a3)), ((0, 0), (0, 0)))
 
-/-- The determinant of three columns. -/
-def det3 (a1 a2 a3 b1 b2 b3 c1 c2 c3 : R) : R :=
-  a1 * (b2 * c3 - b3 * c2) - a2 * (b1 * c3 - b3 * c1) + a3 * (b1 * c2 - b2 * c1)
+-- The determinant of three columns, `det3`, is page 1.4.3's (`CornerWeights.det3`), one definition for the repo.
+export CornerWeights (det3)
 
 /-- The charge direction: a multiple of e7. -/
 def e7 (t : R) : O8 R := (((0, 0), (0, 0)), ((0, 0), (0, t)))
 
 macro "mparts" : tactic =>
-  `(tactic| (simp only [Monopole.ocA, Monopole.ocC, Monopole.ocJ, Monopole.ocv, Monopole.ocq, Monopole.det3,
+  `(tactic| (simp only [Monopole.ocA, Monopole.ocC, Monopole.ocJ, Monopole.ocv, Monopole.ocq, CornerWeights.det3,
       Monopole.e7, Doubling.cx, Doubling.qt, Doubling.oc, Doubling.dbl, Doubling.base, Doubling.circ,
       Prod.mk.injEq]
              repeat' apply And.intro
@@ -169,7 +169,7 @@ def circ3 (m : V3 R → V3 R → V3 R) (k : R) (x y : V3 R) : V3 R :=
 
 macro "tparts" : tactic =>
   `(tactic| (simp only [Monopole.cross3, Monopole.add3, Monopole.sub3, Monopole.t3, Monopole.jac3,
-      Monopole.circ3, Monopole.det3, Prod.mk.injEq]
+      Monopole.circ3, CornerWeights.det3, Prod.mk.injEq]
              repeat' apply And.intro
              all_goals (first | trivial | constructive_ring)))
 
