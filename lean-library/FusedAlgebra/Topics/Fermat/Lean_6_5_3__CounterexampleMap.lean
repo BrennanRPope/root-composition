@@ -146,7 +146,7 @@ theorem disc_two_part (a m c : Int) {v p : Nat} (h8 : 8 ≤ 2 * p * v) :
   have e1 : (a * (2 ^ v * m) * c) ^ 2 = (2 ^ v) ^ 2 * (a * m * c) ^ 2 := by grind
   have e2 : (((2 : Int) ^ v) ^ 2) ^ p = 2 ^ (2 * p * v) := by
     rw [← Int.pow_mul, ← Int.pow_mul]; congr 1; grind
-  rw [e1, mul_pow', e2]
+  rw [e1, OrderedFieldFacts.mul_pow, e2]
   generalize 2 * p * v = M at h8 ⊢
   obtain ⟨k, rfl⟩ : ∃ k, M = 8 + k := ⟨M - 8, by omega⟩
   rw [Nat.add_sub_cancel_left, OrderedFieldFacts.pow_add]

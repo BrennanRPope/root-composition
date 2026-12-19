@@ -363,170 +363,190 @@ theorem tsirelson_not_exact : ¬ ∃ s : Moves.Fraction, s * s = 8 := by
 
 /-! ## E. The exponential as a limit: e trapped between fractions the operation builds -/
 
--- `mul_pow'`: same statement as `Moves.ProofGolf.Young.mul_pow`, kept there (one proof per fact, Dec 17, 2026).
+-- `mul_pow'`: same statement as `OrderedFieldFacts.mul_pow`, kept there (one proof per fact, Dec 17, 2026).
 
 -- `one_pow'`: same statement as `Moves.Limits.GammaTFormToInfinity.one_pow_rat`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- Bernoulli's inequality on fractions. -/
-theorem bernoulli (x : Rat) (hx : -1 ≤ x) : ∀ n : Nat, 1 + (n : Rat) * x ≤ (1 + x) ^ n
-  | 0 => by rw [Rat.pow_zero]; have : ((0 : Nat) : Rat) * x = 0 := by simp
-            rw [this, Rat.add_zero]; exact Rat.le_refl
+section OrderedFieldE
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+open OrderedFieldFacts (pow_zero pow_succ mul_pow natCast_nonneg mul_nonneg mul_le_mul_of_nonneg_left
+  mul_le_mul_of_nonneg_right pow_pos le_of_lt le_trans le_refl one_div_pos div_def)
+
+/-- **Bernoulli's inequality** in any ordered field: 1 + n·x ≤ (1 + x)ⁿ for x ≥ −1. -/
+theorem bernoulli (x : α) (hx : -1 ≤ x) : ∀ n : Nat, 1 + (n : α) * x ≤ (1 + x) ^ n
+  | 0 => by
+    rw [pow_zero, Semiring.natCast_zero, Semiring.zero_mul, AddCommMonoid.add_zero]; exact le_refl
   | n + 1 => by
     have ih := bernoulli x hx n
     have h1 : 0 ≤ 1 + x := by constructive_linarith
-    have h2 := Rat.mul_le_mul_of_nonneg_right ih h1
-    have h3 : 0 ≤ (n : Rat) * (x * x) := Rat.mul_nonneg (by exact_mod_cast Nat.zero_le n) (by
-      rcases @Rat.le_total 0 x with h | h
-      · exact Rat.mul_nonneg h h
-      · have : x * x = (-x) * (-x) := by constructive_ring
-        rw [this]; exact Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith))
-    rw [Rat.pow_succ]
-    push_cast
-    have : (1 + (n : Rat) * x) * (1 + x) = 1 + ((n : Rat) + 1) * x + (n : Rat) * (x * x) := by constructive_ring
+    have h2 := mul_le_mul_of_nonneg_right ih h1
+    have h3 : 0 ≤ (n : α) * (x * x) := mul_nonneg natCast_nonneg (Moves.Missing.sq_nonneg x)
+    rw [pow_succ, OrderedFieldFacts.natCast_add, Semiring.natCast_one]
+    have : (1 + (n : α) * x) * (1 + x) = 1 + ((n : α) + 1) * x + (n : α) * (x * x) := by constructive_ring
     constructive_linarith
 
 /-- n steps of the operation at dial 1/n from 0, each step 1: weight (1 + 1/n)^n. -/
-def low (n : Nat) : Rat := (1 + 1 / (n : Rat)) ^ n
+def low (n : Nat) : α := (1 + 1 / (n : α)) ^ n
 /-- The upper partner: (1 + 1/n)^(n+1). -/
-def up (n : Nat) : Rat := (1 + 1 / (n : Rat)) ^ (n + 1)
+def up (n : Nat) : α := (1 + 1 / (n : α)) ^ (n + 1)
 
-theorem npos (n : Nat) (hn : 1 ≤ n) : (0 : Rat) < n := by exact_mod_cast hn
+theorem npos (n : Nat) (hn : 1 ≤ n) : (0 : α) < n := OrderedFieldFacts.natCast_pos.mpr hn
 
 -- `inv_pos'`: same statement as `CircleOp.OsgoodInverse.one_div_pos`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The step 1 + 1/n is at least 1 and positive. -/
-theorem step_ge (n : Nat) (hn : 1 ≤ n) : 1 ≤ 1 + 1 / (n : Rat) ∧ 0 < 1 + 1 / (n : Rat) := by
-  have h := CircleOp.OsgoodInverse.one_div_pos _ (npos n hn)
-  generalize 1 / (n : Rat) = y at h ⊢
+theorem step_ge (n : Nat) (hn : 1 ≤ n) : 1 ≤ 1 + 1 / (n : α) ∧ 0 < 1 + 1 / (n : α) := by
+  have h := one_div_pos (npos (α := α) n hn)
+  generalize 1 / (n : α) = y at h ⊢
   constructor <;> constructive_linarith
 
-theorem low_le_up (n : Nat) (hn : 1 ≤ n) : low n ≤ up n := by
-  have hs := step_ge n hn
-  have hp : 0 < (1 + 1 / (n : Rat)) ^ n := Rat.pow_pos hs.2
-  unfold low up; rw [Rat.pow_succ]
-  have := Rat.mul_le_mul_of_nonneg_left hs.1 (Rat.le_of_lt hp)
-  rw [Rat.mul_one] at this; exact this
+theorem low_le_up (n : Nat) (hn : 1 ≤ n) : low (α := α) n ≤ up n := by
+  have hs := step_ge (α := α) n hn
+  have hp : 0 < (1 + 1 / (n : α)) ^ n := pow_pos hs.2
+  unfold low up; rw [pow_succ]
+  have := mul_le_mul_of_nonneg_left hs.1 (le_of_lt hp)
+  rw [Semiring.mul_one] at this; exact this
 
-theorem e_gap (n : Nat) (hn : 1 ≤ n) : up n - low n = low n / n := by
-  have := npos n hn
-  unfold low up; rw [Rat.pow_succ]; constructive_linarith
+theorem e_gap (n : Nat) (_hn : 1 ≤ n) : up (α := α) n - low n = low n / n := by
+  unfold low up; rw [pow_succ]; simp only [div_def]
+  generalize (n : α)⁻¹ = q
+  generalize ((1 + 1 * q) ^ n : α) = P
+  constructive_ring
 
+theorem cancel_pos (a b c : α) (hc : 0 < c) (h : a * c ≤ b * c) : a ≤ b := OrderedFieldFacts.le_of_mul_le_mul_right h hc
 
-theorem cancel_pos (a b c : Rat) (hc : 0 < c) (h : a * c ≤ b * c) : a ≤ b := Rat.le_of_mul_le_mul_right h hc
+theorem recip (a : α) (h : 0 < a) : (1 / a) * a = 1 := by
+  rw [div_def, Semiring.one_mul, OrderedFieldFacts.mul_comm]
+  exact OrderedFieldFacts.mul_inv_cancel a (OrderedFieldFacts.ne_of_gt h)
 
-theorem recip (a : Rat) (h : 0 < a) : (1 / a) * a = 1 := by
-  have : a ≠ 0 := by intro h0; rw [h0] at h; exact absurd h (by decide)
-  grind
-
-theorem low_step (n : Nat) (hn : 1 ≤ n) : low n ≤ low (n + 1) := by
-  have hN := npos n hn
-  generalize hNdef : (n : Rat) = N at hN
-  have hN1 : (0 : Rat) < N + 1 := by constructive_linarith
-  have hcast : ((n + 1 : Nat) : Rat) = N + 1 := by push_cast; rw [hNdef]
-  unfold low; rw [hcast, hNdef, Rat.pow_succ]
+theorem low_step (n : Nat) (hn : 1 ≤ n) : low (α := α) n ≤ low (n + 1) := by
+  have hN := npos (α := α) n hn
+  generalize hNdef : (n : α) = N at hN
+  have hN1 : (0 : α) < N + 1 := by constructive_linarith
+  have hcast : ((n + 1 : Nat) : α) = N + 1 := by rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one, hNdef]
+  unfold low; rw [hcast, hNdef, pow_succ]
   have hq := recip N hN; have hr := recip (N + 1) hN1
-  have hq0 := CircleOp.OsgoodInverse.one_div_pos N hN; have hr0 := CircleOp.OsgoodInverse.one_div_pos (N + 1) hN1
+  have hq0 := one_div_pos hN; have hr0 := one_div_pos hN1
   generalize 1 / N = q at hq hq0 ⊢
   generalize 1 / (N + 1) = r at hr hr0 ⊢
   -- w = N·r, the inverse of 1 + q
-  have hw : 0 < N * r := Rat.mul_pos hN hr0
-  have hvw : (1 + q) * (N * r) = 1 := by grind
-  have hP : (1 + q) ^ n * (N * r) ^ n = 1 := by rw [← Moves.ProofGolf.Young.mul_pow, hvw, Moves.Limits.GammaTFormToInfinity.one_pow_rat]
+  have hw : 0 < N * r := OrderedFieldFacts.mul_pos hN hr0
+  have hvw : (1 + q) * (N * r) = 1 := by
+    rw [show (1 + q) * (N * r) = r * (N + 1) + (q * N - 1) * r by constructive_ring, hq, hr]; constructive_ring
+  have hP : (1 + q) ^ n * (N * r) ^ n = 1 := by
+    rw [← mul_pow, hvw, OrderedFieldFacts.one_pow]
   have hrr : r * r ≤ 1 := by
     have h1 : r ≤ 1 := by
-      have := Rat.mul_le_mul_of_nonneg_left (show (1:Rat) ≤ N + 1 by constructive_linarith) (Rat.le_of_lt hr0); constructive_linarith
-    have := Rat.mul_le_mul_of_nonneg_left h1 (Rat.le_of_lt hr0); constructive_linarith
+      have := mul_le_mul_of_nonneg_left (show (1 : α) ≤ N + 1 by constructive_linarith) (le_of_lt hr0); constructive_linarith
+    have := mul_le_mul_of_nonneg_left h1 (le_of_lt hr0); constructive_linarith
   have hx : -1 ≤ -(r * r) := by constructive_linarith
-  have huw : (1 + r) * (N * r) = 1 + -(r * r) := by grind
+  have huw : (1 + r) * (N * r) = 1 + -(r * r) := by
+    rw [show (1 + r) * (N * r) = (r * (N + 1) - 1) * (1 + r) + (1 + -(r * r)) by constructive_ring, hr]; constructive_ring
   have hb := bernoulli _ hx n
-  rw [← huw, Moves.ProofGolf.Young.mul_pow, hNdef] at hb
-  have hb2 := Rat.mul_le_mul_of_nonneg_right hb (show 0 ≤ 1 + r by constructive_linarith)
+  rw [← huw, mul_pow, hNdef] at hb
+  have hb2 := mul_le_mul_of_nonneg_right hb (show 0 ≤ 1 + r by constructive_linarith)
   have hpoly : 1 ≤ (1 + N * -(r * r)) * (1 + r) := by
-    have he : (1 + N * -(r * r)) * (1 + r) = 1 + r * r * r := by grind
-    rw [he]; have := Rat.mul_pos (Rat.mul_pos hr0 hr0) hr0; constructive_linarith
-  apply cancel_pos _ _ ((N * r) ^ n) (Rat.pow_pos hw)
+    have he : (1 + N * -(r * r)) * (1 + r) = 1 + r * r * r := by
+      rw [show (1 + N * -(r * r)) * (1 + r) = 1 + r * r * r - (r * (N + 1) - 1) * (r + r * r) by constructive_ring, hr]
+      constructive_ring
+    rw [he]; have := OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos hr0 hr0) hr0; constructive_linarith
+  apply cancel_pos _ _ ((N * r) ^ n) (pow_pos hw)
   rw [hP]
   have : (1 + r) ^ n * (1 + r) * (N * r) ^ n = (1 + r) ^ n * (N * r) ^ n * (1 + r) := by constructive_ring
   rw [this]
-  exact Rat.le_trans hpoly hb2
+  exact le_trans hpoly hb2
 
-theorem up_step (n : Nat) (hn : 1 ≤ n) : up (n + 1) ≤ up n := by
-  have hN := npos n hn
-  generalize hNdef : (n : Rat) = N at hN
-  have hN1 : (0 : Rat) < N + 1 := by constructive_linarith
-  have hN2 : (0 : Rat) < N + 2 := by constructive_linarith
-  have hcast : ((n + 1 : Nat) : Rat) = N + 1 := by push_cast; rw [hNdef]
+theorem up_step (n : Nat) (hn : 1 ≤ n) : up (α := α) (n + 1) ≤ up n := by
+  have hN := npos (α := α) n hn
+  generalize hNdef : (n : α) = N at hN
+  have hN1 : (0 : α) < N + 1 := by constructive_linarith
+  have hN2 : (0 : α) < N + 2 := by constructive_linarith
+  have hcast : ((n + 1 : Nat) : α) = N + 1 := by rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one, hNdef]
   unfold up; rw [hcast, hNdef]
   have hq := recip N hN; have hr := recip (N + 1) hN1; have hs := recip (N + 2) hN2
-  have hq0 := CircleOp.OsgoodInverse.one_div_pos N hN; have hr0 := CircleOp.OsgoodInverse.one_div_pos (N + 1) hN1; have hs0 := CircleOp.OsgoodInverse.one_div_pos (N + 2) hN2
+  have hq0 := one_div_pos hN; have hr0 := one_div_pos hN1; have hs0 := one_div_pos hN2
   generalize 1 / N = q at hq hq0 ⊢
   generalize 1 / (N + 1) = r at hr hr0 ⊢
   generalize 1 / (N + 2) = t at hs hs0
-  have hw : 0 < (N + 1) * t := Rat.mul_pos hN1 hs0
+  have hw : 0 < (N + 1) * t := OrderedFieldFacts.mul_pos hN1 hs0
   have hQ : (1 + r) ^ (n + 1 + 1) * ((N + 1) * t) ^ (n + 1 + 1) = 1 := by
-    rw [← Moves.ProofGolf.Young.mul_pow, show (1 + r) * ((N + 1) * t) = 1 by grind, Moves.Limits.GammaTFormToInfinity.one_pow_rat]
-  have hx : -1 ≤ q * t := by have := Rat.mul_pos hq0 hs0; constructive_linarith
+    rw [← mul_pow, show (1 + r) * ((N + 1) * t) = 1 by
+      rw [show (1 + r) * ((N + 1) * t) = t * (N + 2) + (r * (N + 1) - 1) * t by constructive_ring, hs, hr]
+      constructive_ring, OrderedFieldFacts.one_pow]
+  have hx : -1 ≤ q * t := by have := OrderedFieldFacts.mul_pos hq0 hs0; constructive_linarith
   have hb := bernoulli _ hx (n + 1)
   rw [hcast] at hb
-  have hvw : (1 + q) * ((N + 1) * t) = 1 + q * t := by grind
-  have hb2 := Rat.mul_le_mul_of_nonneg_right hb (Rat.le_of_lt hw)
+  have hvw : (1 + q) * ((N + 1) * t) = 1 + q * t := by
+    rw [show (1 + q) * ((N + 1) * t) = t * (N + 2) + q * t + (q * N - 1) * t by constructive_ring, hs, hq]
+    constructive_ring
+  have hb2 := mul_le_mul_of_nonneg_right hb (le_of_lt hw)
   have hpoly : 1 ≤ (1 + (N + 1) * (q * t)) * ((N + 1) * t) := by
-    have he : (1 + (N + 1) * (q * t)) * ((N + 1) * t) = 1 + q * t * t := by grind
-    rw [he]; have := Rat.mul_pos (Rat.mul_pos hq0 hs0) hs0; constructive_linarith
-  apply cancel_pos _ _ (((N + 1) * t) ^ (n + 1 + 1)) (Rat.pow_pos hw)
+    have he : (1 + (N + 1) * (q * t)) * ((N + 1) * t) = 1 + q * t * t := by
+      rw [show (1 + (N + 1) * (q * t)) * ((N + 1) * t)
+          = 1 + q * t * t + (t * (N + 2) - 1) * (1 + t) + (q * N - 1) * ((N + 2) * t * t) by constructive_ring, hs, hq]
+      constructive_ring
+    rw [he]; have := OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos hq0 hs0) hs0; constructive_linarith
+  apply cancel_pos _ _ (((N + 1) * t) ^ (n + 1 + 1)) (pow_pos hw)
   rw [hQ]
-  have key : ∀ w : Rat, (1 + q) * w = 1 + q * t → (1 + q) ^ (n + 1) * w ^ (n + 1 + 1) = (1 + q * t) ^ (n + 1) * w := by
-    intro w hw'; rw [Rat.pow_succ w (n + 1), ← hw', Moves.ProofGolf.Young.mul_pow, Rat.mul_assoc]
+  have key : ∀ w : α, (1 + q) * w = 1 + q * t →
+      (1 + q) ^ (n + 1) * w ^ (n + 1 + 1) = (1 + q * t) ^ (n + 1) * w := by
+    intro w hw'; rw [pow_succ w (n + 1), ← hw', mul_pow, Semiring.mul_assoc]
   have := key _ hvw
   rw [this]
-  exact Rat.le_trans hpoly hb2
+  exact le_trans hpoly hb2
 
-theorem low_mono (n : Nat) (hn : 1 ≤ n) : ∀ k : Nat, low n ≤ low (n + k)
-  | 0 => Rat.le_refl
-  | k + 1 => Rat.le_trans (low_mono n hn k) (low_step (n + k) (by constructive_linarith))
+theorem low_mono (n : Nat) (hn : 1 ≤ n) : ∀ k : Nat, low (α := α) n ≤ low (n + k)
+  | 0 => le_refl
+  | k + 1 => le_trans (low_mono n hn k) (low_step (n + k) (by constructive_linarith))
 
-theorem up_mono (n : Nat) (hn : 1 ≤ n) : ∀ k : Nat, up (n + k) ≤ up n
-  | 0 => Rat.le_refl
-  | k + 1 => Rat.le_trans (up_step (n + k) (by constructive_linarith)) (up_mono n hn k)
+theorem up_mono (n : Nat) (hn : 1 ≤ n) : ∀ k : Nat, up (α := α) (n + k) ≤ up n
+  | 0 => le_refl
+  | k + 1 => le_trans (up_step (n + k) (by constructive_linarith)) (up_mono n hn k)
 
-theorem up_one : up 1 = 4 := by
-  unfold up; rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_zero]
-  have : ((1 : Nat) : Rat) = 1 := by simp
-  rw [this]; constructive_linarith
+theorem up_one : up (α := α) 1 = 4 := by
+  unfold up; rw [pow_succ, pow_succ, pow_zero, Semiring.natCast_one, div_def, OrderedFieldFacts.inv_one]
+  constructive_ring
 
 /-- **e as a limit of fractions.** The weights low n = (1 + 1/n)^n of n steps of the operation at dial 1/n rise,
     their partners up n = (1 + 1/n)^(n+1) fall, each low sits below each up, and the gap at n is at most 4/n. So
-    the intervals [low n, up n] shrink onto one point, e, which no fraction need equal. -/
+    the intervals [low n, up n] shrink onto one point, e, which no fraction need equal. Stated in any ordered field;
+    on the fractions (page 9.2.5.7) its ends are fractions. -/
 theorem e_trapped (n k : Nat) (hn : 1 ≤ n) :
-    low n ≤ low (n + k) ∧ low (n + k) ≤ up (n + k) ∧ up (n + k) ≤ up n ∧ up n - low n ≤ 4 / n := by
+    low (α := α) n ≤ low (n + k) ∧ low (α := α) (n + k) ≤ up (n + k) ∧ up (α := α) (n + k) ≤ up n ∧
+      up (α := α) n - low n ≤ 4 / n := by
   refine ⟨low_mono n hn k, low_le_up (n + k) (by constructive_linarith), up_mono n hn k, ?_⟩
-  have hN := npos n hn
+  have hN := npos (α := α) n hn
   rw [e_gap n hn]
-  have hu : up n ≤ 4 := by
-    have := up_mono 1 (by decide) (n - 1)
+  have hu : up (α := α) n ≤ 4 := by
+    have := up_mono (α := α) 1 (by decide) (n - 1)
     rw [show 1 + (n - 1) = n by constructive_linarith, up_one] at this; exact this
   apply div_le_of _ _ _ hN
-  have : 4 / (n : Rat) * n = 4 := by have : (n : Rat) ≠ 0 := by intro h0; rw [h0] at hN; exact absurd hN (by decide)
-                                     grind
-  rw [this]; exact Rat.le_trans (low_le_up n hn) hu
+  have : 4 / (n : α) * n = 4 := by
+    rw [div_def, Semiring.mul_assoc, OrderedFieldFacts.mul_comm _ (n : α),
+      OrderedFieldFacts.mul_inv_cancel (n : α) (OrderedFieldFacts.ne_of_gt hN), Semiring.mul_one]
+  rw [this]; exact le_trans (low_le_up n hn) hu
 
 /-- The operation on dial k. -/
-def opk (k a b : Rat) : Rat := a + b + k * a * b
+def opk (k a b : α) : α := a + b + k * a * b
 
 /-- j steps of size 1 from 0, composed by the operation on dial k. -/
-def steps (k : Rat) : Nat → Rat
+def steps (k : α) : Nat → α
   | 0 => 0
   | j + 1 => opk k (steps k j) 1
 
 /-- The weight 1 + k·a of j unit steps is (1 + k)^j: the operation compounds. -/
-theorem steps_weight (k : Rat) : ∀ j : Nat, 1 + k * steps k j = (1 + k) ^ j
-  | 0 => by simp [steps, Rat.pow_zero]; exact Rat.add_zero 1
+theorem steps_weight (k : α) : ∀ j : Nat, 1 + k * steps k j = (1 + k) ^ j
+  | 0 => by simp only [steps]; rw [pow_zero]; constructive_ring
   | j + 1 => by
-    rw [Rat.pow_succ, ← steps_weight k j]; simp only [steps, opk]; constructive_ring
+    rw [pow_succ, ← steps_weight k j]; simp only [steps, opk]; constructive_ring
 
 /-- low n is the weight of n unit steps of the operation at dial 1/n. -/
-theorem low_is_steps (n : Nat) : low n = 1 + (1 / (n : Rat)) * steps (1 / n) n := by
+theorem low_is_steps (n : Nat) : low (α := α) n = 1 + (1 / (n : α)) * steps (1 / (n : α)) n := by
   rw [steps_weight]; rfl
+
+end OrderedFieldE
 
 /-! ## F. Fourier on fractions: the finite sums stay exact; the smooth waves are limits
 

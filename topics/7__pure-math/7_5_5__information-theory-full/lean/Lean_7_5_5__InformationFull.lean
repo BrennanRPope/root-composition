@@ -40,7 +40,7 @@ theorem qlogN_mul (m : Nat) (hm : m ≠ 0) (x y : Rat) :
   unfold qlogN circK
   have h : (m : Rat) ≠ 0 := by
     intro e; exact hm (by exact_mod_cast e)
-  rw [mul_pow']; grind
+  rw [OrderedFieldFacts.mul_pow]; grind
 
 /-- Its lift is the plain power: 1 + m·ln(x) = x^m. -/
 theorem qlogN_lift (m : Nat) (hm : m ≠ 0) (x : Rat) : 1 + (m : Rat) * qlogN m x = x ^ m := by
@@ -50,7 +50,7 @@ theorem qlogN_lift (m : Nat) (hm : m ≠ 0) (x : Rat) : 1 + (m : Rat) * qlogN m 
   grind
 
 theorem qlogN_one (m : Nat) : qlogN m 1 = 0 := by
-  unfold qlogN; rw [one_pow']; grind
+  unfold qlogN; rw [OrderedFieldFacts.one_pow]; grind
 
 /-- k = 1 (Tsallis q = 0): ln x = x − 1, the "count minus one". -/
 theorem qlogN_one_weight (x : Rat) : qlogN 1 x = x - 1 := by
@@ -93,7 +93,7 @@ def qexpN (n : Nat) (x : Rat) : Rat := (1 + x / n) ^ n
 theorem qexpN_mul (n : Nat) (hn : n ≠ 0) (x y : Rat) :
     qexpN n x * qexpN n y = qexpN n (circK (1 / (n : Rat)) x y) := by
   unfold qexpN
-  rw [← mul_pow']
+  rw [← OrderedFieldFacts.mul_pow]
   congr 1
   have h : (n : Rat) ≠ 0 := by
     intro e; exact hn (by exact_mod_cast e)
@@ -106,7 +106,7 @@ theorem qexp_climb (n : Nat) (x : Rat) : qexpN n x - 1 = mpow (x / n) n := by
 theorem qexpN_zero (n : Nat) : qexpN n 0 = 1 := by
   unfold qexpN
   have : (1 : Rat) + 0 / n = 1 := by grind
-  rw [this, one_pow']
+  rw [this, OrderedFieldFacts.one_pow]
 
 /-! # 2. Tsallis entropy as an expectation: the weighted outer-log lemma -/
 

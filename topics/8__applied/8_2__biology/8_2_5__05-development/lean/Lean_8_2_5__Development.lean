@@ -32,7 +32,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 theorem pow_mul' (a : R) (m n : Nat) : a ^ (m * n) = (a ^ m) ^ n := by
   induction n with
   | zero => rw [Nat.mul_zero, Semiring.pow_zero, Semiring.pow_zero]
-  | succ n ih => rw [Nat.mul_succ, pow_add', ih, Semiring.pow_succ]
+  | succ n ih => rw [Nat.mul_succ, OrderedFieldFacts.pow_add, ih, Semiring.pow_succ]
 
 -- LIBRARY: mpow_mpow (**Powers compose.** mpow(mpow(x, a), b) = mpow(x, a·b)) was an exact twin of Dynamics.mpow_mpow and is removed.
 
@@ -55,7 +55,7 @@ theorem bertalanffy (x : R) : (1 + x) ^ 3 = 1 + mpow x 3 := (mpow_lift x 3).symm
 /-- Allometry: if x grows by the factor 1 + g, then y ∝ xᵃ grows by 1 + mpow(g, a). -/
 theorem allometry (b g : R) (a : Nat) (x : R) :
     b * ((1 + g) * x) ^ a = (1 + mpow g a) * (b * x ^ a) := by
-  rw [mpow_lift, mul_pow']; grind
+  rw [mpow_lift, OrderedFieldFacts.mul_pow]; grind
 
 end Ring
 

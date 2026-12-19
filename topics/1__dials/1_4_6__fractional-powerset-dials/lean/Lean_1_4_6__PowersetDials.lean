@@ -445,7 +445,7 @@ theorem fermi_dirac (x : R) (k : Nat) :
       | cons a l ih2 => simp only [List.cons_append, prodL]; rw [ih2]; grind
     rw [hp]; simp only [List.map, prodL]
     have e : x ^ (2 ^ (k + 1)) = x ^ (2 ^ k) * x ^ (2 ^ k) := by
-      rw [Nat.pow_succ, Nat.mul_two, pow_add']
+      rw [Nat.pow_succ, Nat.mul_two, OrderedFieldFacts.pow_add]
     rw [e]; grind
 
 /-- **Rationals: the exponent of a prime runs over all of ℤ.** Weighing exponent e

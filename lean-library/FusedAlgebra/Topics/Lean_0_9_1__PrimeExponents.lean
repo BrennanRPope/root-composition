@@ -158,7 +158,7 @@ theorem ev_neg (ps : List Rat) (h : ∀ p ∈ ps, p ≠ 0) (v : Nat → Int) : e
 
 /-- n times an arrow names the n-th power. -/
 theorem ev_smul : ∀ (ps : List Rat), (∀ p ∈ ps, p ≠ 0) → ∀ (n : Nat) v, ev ps (vsmul n v) = (ev ps v) ^ n
-  | [], _, n, v => by simp [ev, Moves.Limits.GammaTFormToInfinity.one_pow_rat]
+  | [], _, n, v => by simp [ev, OrderedFieldFacts.one_pow]
   | p :: ps, h, n, v => by
     have hp : p ≠ 0 := h p (by simp)
     have ht : ∀ q ∈ ps, q ≠ 0 := fun q hq => h q (by simp [hq])
@@ -166,7 +166,7 @@ theorem ev_smul : ∀ (ps : List Rat), (∀ p ∈ ps, p ≠ 0) → ∀ (n : Nat)
     rw [zp_smul p hp]
     have := ev_smul ps ht n (fun i => v (i + 1))
     change ev ps (fun i => (n : Int) * v (i + 1)) = _ at this
-    rw [this, Moves.ProofGolf.Young.mul_pow]
+    rw [this, OrderedFieldFacts.mul_pow]
 
 /-! ## B. The operation is adding arrows (on slopes) -/
 

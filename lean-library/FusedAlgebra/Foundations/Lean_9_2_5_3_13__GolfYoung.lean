@@ -38,9 +38,8 @@ theorem sum_replicate (a : Rat) : ∀ n : Nat, (List.replicate n a).sum = n * a
   | 0 => by simp
   | n + 1 => by rw [List.replicate_succ, List.sum_cons, sum_replicate a n]; push_cast; constructive_ring
 
-theorem mul_pow (a b : Rat) : ∀ n : Nat, (a * b) ^ n = a ^ n * b ^ n
-  | 0 => by simp
-  | n + 1 => by rw [view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, mul_pow a b n]; constructive_ring
+-- `mul_pow`: same statement as `OrderedFieldFacts.mul_pow` (any commutative semiring), kept there (one proof per fact,
+-- Dec 19, 2026).
 
 -- `pow_add`: same statement as `OrderedFieldFacts.pow_add`, kept there (one proof per fact, Dec 17, 2026; the page-9.2.5.4.22
 -- name `GammaStep.pow_split` it first pointed to went on Dec 18, 2026).
@@ -101,7 +100,7 @@ theorem young (x y : Rat) (hx : 0 ≤ x) (hy : 0 ≤ y) (m n : Nat) (hmn : 0 < m
   have hlen : l.length = m + n := by simp [l]
   have hprod : l.prod = (x ^ m * y ^ n) ^ (m + n) := by
     simp only [l]
-    rw [prod_app, prod_replicate, prod_replicate, mul_pow, ← pow_mul, ← pow_mul,
+    rw [prod_app, prod_replicate, prod_replicate, OrderedFieldFacts.mul_pow, ← pow_mul, ← pow_mul,
       Nat.mul_comm (m + n) m, Nat.mul_comm (m + n) n, pow_mul, pow_mul]
   have hmean : mean l = (m * x ^ (m + n) + n * y ^ (m + n)) / (m + n) := by
     unfold mean

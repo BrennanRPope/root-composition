@@ -467,6 +467,13 @@ number on this page.
   it: half light speed, the eighth, third and sixth turns and 2√2 are never exact, the root-2 field has no reading
   down to fractions (page 0.4.4.5), pulls 1 and 2 pass no turn (0.4.4.5.1), u² = 2 has no wall (0.4.4.3) and an odd
   power of 2 blocks a turn (0.9.1). All are free of choice.
+- **Dec 19, 2026: e trapped in any ordered field (page 0.9 section E; 3666 → 3646).** Bernoulli's inequality, the
+  weights low n = (1 + 1/n)ⁿ and up n = (1 + 1/n)ⁿ⁺¹, their monotone steps, the 4/n gap and the operation's unit steps
+  are now stated over any ordered field, so on the fractions of page 9.2.5.7 they are free of choice. The power rules
+  (a·b)ⁿ = aⁿ·bⁿ and 1ⁿ = 1 had five more copies (`CircleOp.mul_pow'`, `CircleOp.one_pow'`, the constructive-ring page's
+  `mul_pow'`, page 9.2.5.4.29's `one_pow_rat` and page 9.2.5.3.13's `mul_pow`); they now share
+  `OrderedFieldFacts.mul_pow` and `OrderedFieldFacts.one_pow`. Still on `Rat`: section F (Fourier). Page 1.6.1
+  (order dial) keeps its own whole-number `pow_add'`, still to fold into the shared rule.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

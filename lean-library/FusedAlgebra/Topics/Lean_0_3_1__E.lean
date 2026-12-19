@@ -543,9 +543,9 @@ theorem stair_lt_succ (n : Nat) (hn : 1 ≤ n) : stair n < (stair (n + 1) : α) 
         constructive_ring,
       OrderedFieldFacts.div_mul_cancel hj]
   have hA : stair (m + 1) * ((m + 1 : Nat) : α) ^ (m + 1) = ((m + 2 : Nat) : α) ^ (m + 1) := by
-    unfold stair; rw [← mul_pow', OrderedFieldFacts.mul_comm, cast2]
+    unfold stair; rw [← OrderedFieldFacts.mul_pow, OrderedFieldFacts.mul_comm, cast2]
   have hB : stair (m + 2) * ((m + 2 : Nat) : α) ^ (m + 2) = ((m + 3 : Nat) : α) ^ (m + 2) := by
-    unfold stair; rw [← mul_pow', OrderedFieldFacts.mul_comm, cast2 (m + 1)]
+    unfold stair; rw [← OrderedFieldFacts.mul_pow, OrderedFieldFacts.mul_comm, cast2 (m + 1)]
   have hnat := OrderedFieldFacts.natCast_lt_natCast_of_lt (α := α) (stair_nat_lt m)
   rw [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_pow, OrderedFieldFacts.natCast_pow,
     OrderedFieldFacts.natCast_pow] at hnat

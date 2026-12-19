@@ -144,7 +144,7 @@ theorem atRateSum_within : ∀ K : Nat, BoundedBy (fun z => atRateSum z K) (-1) 
     have ih : -(2 * (K : 𝕜)) ≤ atRateSum t K ∧ atRateSum t K ≤ 2 * (K : 𝕜) := atRateSum_within K t ht ht1
     have hp : -(1 ^ (2 * K)) ≤ t ^ (2 * K) ∧ t ^ (2 * K) ≤ (1 : 𝕜) ^ (2 * K) := pow_within (X := 1) (2 * K) t ht ht1
     have h0 : 0 ≤ (t * t) ^ K := OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg t)
-    rw [Moves.Limits.GammaTFormToInfinity.one_pow_rat, ← sq_pow] at hp
+    rw [OrderedFieldFacts.one_pow, ← sq_pow] at hp
     obtain ⟨ih1, ih2⟩ := ih
     obtain ⟨hp1, hp2⟩ := hp
     show -(2 * ((K + 1 : Nat) : 𝕜)) ≤ atRateSum t (K + 1) ∧ atRateSum t (K + 1) ≤ 2 * ((K + 1 : Nat) : 𝕜)

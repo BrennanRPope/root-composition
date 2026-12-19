@@ -131,7 +131,7 @@ theorem ts_exp (h p : R) (n : Nat) : 1 + h * wpow h p n = (1 + h * p) ^ n := wpo
 /-- e_p · e_q = e_(p ◯[h] q): the exponential turns the circle operation with dial k into ×. -/
 theorem ts_exp_mul (h p q : R) (n : Nat) :
     (1 + h * wpow h p n) * (1 + h * wpow h q n) = 1 + h * wpow h (circK h p q) n := by
-  rw [ts_exp, ts_exp, ts_exp, ← mul_pow', circK_lift]
+  rw [ts_exp, ts_exp, ts_exp, ← OrderedFieldFacts.mul_pow, circK_lift]
 
 end Semiring
 
