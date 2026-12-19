@@ -97,7 +97,7 @@ tick keeps has a least value; round 16 of
 [4.4.29.32.1.4](../4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)
 found it gives the pull's direction and strength. The question here: is it the floor the second pass ended on?
 
-**Result. Yes, for the field's own pairs, and it gives two of the three assumptions at once. On the tick's own field a
+**Result. For the field's own pairs, yes, in a short way: once the energy is written down the floor is n·Σ stretch² ≥ 0, so it bounds the sign of their energy, and a kink costs what its antikink costs. Whether this covers the mass of matter is the open step. On the tick's own field a
 pair is a bump: a kink up and an antikink down in the stretch between neighbours, which leaves the net stretch (the
 kept count) as it was. At rest the kept quantity is n times the sum of the stretches squared, so the floor is one bound,
 0, for a line of any length, and it holds exactly when the pull's strength n is at least zero, which 3c gives. A kink

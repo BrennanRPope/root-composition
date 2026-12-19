@@ -15,6 +15,31 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-19 · reworded: 2.11's assumption named, meetings' reading named, 3c's claims bounded (draft on a branch)
+
+- **What changed:** wording only; no result, proof or status changed. (1) Core result 2.11 now names its assumption,
+  ensemble additivity (a tick adds member by member over a far frame's readings), states that its local-tick input is
+  the same statement as no signalling on the pair (`localPairTick_iff_steeredPairNoSignal`), and names Jensen's
+  functional equation as its mathematical core; the Lean doc comment that said no signalling "is no longer an input"
+  is corrected. (2) Section 1 gains "Named readings (not numbered)": *meetings are combined picks* (behind 2.13 to
+  2.15) and *ensemble additivity* (behind 2.11), so the list of assumptions is complete on its face. (3) 2.15 and 2.10
+  say which object is the joint state: the pair block of 2.13's record is the tensor product; the side corners are
+  extra; that the pair block is the universal bilinear map is open. (4) Axiom 3c's note no longer says the strength is
+  "exactly 1, a number not chosen to fit": the floor is the leapfrog stability bound (CFL) read as an axiom, it bounds
+  the strength (at most 1 per link on a line, 1/3 in three directions, round 19) and doesn't pick it; strength 1 on a
+  line is the marginal edge. Its mass-floor note now says those facts are short and about the field's own pairs.
+- **Why:** an outside review (Dec 19, 2026) found the headline words stronger than the Lean: "no longer an input",
+  "follows" and "not chosen to fit" where an assumption had been restated or a bound read as a value. The maintainer
+  asked for its findings to be folded in.
+- **What it fixed:** the assumptions behind 2.11 and 2.13 to 2.15 are named in section 1; 3c's note matches what is
+  proved, including round 19's three-direction bound.
+- **What it broke or put at risk:** none known yet. Two readings are now listed beside the axioms, so the list of
+  assumptions is longer on its face, though no assumption was added.
+- **Pages and claims affected:** docs/AXIOMS.md (section 1, 2.10, 2.11, 2.15, the pieces table); the Lean doc comment
+  of `OwnZeroTick.pull_is_meeting_local`; pages 4.4.29.32.1.4 (round 16's result) and 4.4.29.18 (third pass); the
+  axiom review. No claims rows.
+- **Commit:** draft on branch claude/project-thread-grdfdh, Dec 19, 2026; not on main.
+
 ### 2026-12-19 · note widened: axiom 3c is the mass floor for the field's own pairs
 
 - **What changed:** axiom 3c's note, not its wording. It said that 3c's floor might also be step 6's "one energy floor

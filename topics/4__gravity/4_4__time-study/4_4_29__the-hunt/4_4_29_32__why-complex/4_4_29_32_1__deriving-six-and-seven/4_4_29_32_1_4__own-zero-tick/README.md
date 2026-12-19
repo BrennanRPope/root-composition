@@ -535,8 +535,9 @@ that has a floor (a cheapest state). On the checkerboard pattern the pull of rou
 values by gap' = (2 − 4n)·gap − gap_before, with the rest dropping out (`checker_gap_of_pull`). That recurrence keeps
 one quantity (`keptQ_kept`), and it has a floor exactly when 0 ≤ n ≤ 1 (`keptQ_floor_iff`, `floor_iff_strength`): a
 pull toward the neighbours and not past them. On whole numbers that leaves strength 0 (no pull) or 1
-(`floor_whole_strength`), and 1 is round 2's magic step, a wave that moves one cell per tick. So the floor fixes the
-strength too, with nothing tuned. Not derived from the axioms alone: the floor is still an assumption, the same kind
+(`floor_whole_strength`), and 1 is round 2's magic step, a wave that moves one cell per tick. Strength 1 is the
+marginal edge of the window (the leapfrog stability edge, Courant number 1), where the floor holds but isn't strict,
+and round 19 finds it fails in three space directions, so the floor bounds the strength rather than fixing it. Not derived from the axioms alone: the floor is still an assumption, the same kind
 as step 6's "one energy floor for every size of world".**
 
 ![Left: one raised cell at rest, ticked with a pull toward the neighbours (strength 1: a wave moving one cell per
