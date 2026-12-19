@@ -1,6 +1,6 @@
-# Lucas corner weights U_m(k, d): handoff (Nov 25, 2026)
+# Lucas corner weights U_m(k, d): status and next steps (Nov 25, 2026)
 
-Stopped partway at the coordinator's request: Brennan asked for the corner-weights work to be merged into one stream, led by the size/pair-weights task (corner weights as principal minors of one matrix). This file holds everything this thread found. Nothing here is pushed.
+Stopped partway when the corner-weights work was merged into one stream, led by the size/pair-weights work (corner weights as principal minors of one matrix). This page holds everything found up to that point, as a record and a starting point for further work.
 
 ## Verdict so far
 
