@@ -425,6 +425,11 @@ their checked versions are in the library.
 - **Dec 19, 2026: page 0.4.4.6 (tropical numbers) without choice.** `trop_omega` now turns tropical sums into `min`,
   splits each `min` into its two cases (`Int.min_def`) and closes them with `constructive_linarith`, in place of
   `omega`; the strict triangle fact splits its p ≠ q into p < q or p > q first. 29 names came off (3819 to 3790).
+- **Dec 19, 2026: page 0.4.4.5 (gain and lose) onto any ordered field.** The two-cell and quaternion products are
+  defined over any commutative ring, and the facts that need an order (the bounded shell, the decay channels, the
+  quaternion pair) hold in any ordered field, so they cover the choice-free fractions of page 9.2.5.7 as well as core
+  `Rat`; the product facts use `constructive_ring` and the zero product property. Two facts stay on core fractions
+  (the root-2 field and the tick's fraction reading, which uses lowest terms). 29 names came off (3790 to 3761).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

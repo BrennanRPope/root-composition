@@ -7,8 +7,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
   ====================================================================
 
   Companion: topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/README.md and checks.py.
-  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Over any commutative ring R (so over fractions) unless a
-  theorem names `Rat` or `Int`.
+  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Over any commutative ring R, or any ordered field where an
+  order is needed (the fractions, core or choice-free), unless a theorem names `Rat` or `Int`.
 
   Brennan, Dec 8, 2026 (math channel): "If we can show that an underlying mechanism has whatever set of numbers it
   needs, maybe some way it loses a dimension or gains one, and then the numbering system is a derived property that
@@ -99,10 +99,8 @@ def dnorm (s : R) (x : (R × R) × (R × R)) : R :=
 def ccirc (k : R) (a b : R × R) : R × R :=
   (a.1 + b.1 + k * (cmul a b).1, a.2 + b.2 + k * (cmul a b).2)
 
-end Defs
-
 /-- Two complex cells: a + b·i + c·j + d·ij with i, j commuting, i² = j² = −1. -/
-def pmul (x y : Rat × Rat × Rat × Rat) : Rat × Rat × Rat × Rat :=
+def pmul (x y : R × R × R × R) : R × R × R × R :=
   let (a, b, c, d) := x
   let (e, f, g, h) := y
   (a * e - b * f - c * g + d * h,
@@ -111,12 +109,12 @@ def pmul (x y : Rat × Rat × Rat × Rat) : Rat × Rat × Rat × Rat :=
    a * h + d * e + b * g + c * f)
 
 /-- Read cell B's turn as cell A's (j ↦ i): a sync. -/
-def syncRead (x : Rat × Rat × Rat × Rat) : Rat × Rat := let (a, b, c, d) := x; (a - d, b + c)
+def syncRead (x : R × R × R × R) : R × R := let (a, b, c, d) := x; (a - d, b + c)
 /-- Read cell B's turn as A's turn backwards (j ↦ −i). -/
-def antiRead (x : Rat × Rat × Rat × Rat) : Rat × Rat := let (a, b, c, d) := x; (a + d, b - c)
+def antiRead (x : R × R × R × R) : R × R := let (a, b, c, d) := x; (a + d, b - c)
 
 /-- Hamilton's quaternions (a, b, c, d) = a + b·i + c·j + d·k. -/
-def qmul (x y : Rat × Rat × Rat × Rat) : Rat × Rat × Rat × Rat :=
+def qmul (x y : R × R × R × R) : R × R × R × R :=
   let (a, b, c, d) := x
   let (e, f, g, h) := y
   (a * e - b * f - c * g - d * h,
@@ -124,18 +122,20 @@ def qmul (x y : Rat × Rat × Rat × Rat) : Rat × Rat × Rat × Rat :=
    a * g - b * h + c * e + d * f,
    a * h + b * g - c * f + d * e)
 
-def qi : Rat × Rat × Rat × Rat := (0, 1, 0, 0)
-def qj : Rat × Rat × Rat × Rat := (0, 0, 1, 0)
+def qi : R × R × R × R := (0, 1, 0, 0)
+def qj : R × R × R × R := (0, 0, 1, 0)
+
+end Defs
 
 set_option hygiene false in
-/-- Unfold this file's products, split pairs into parts, and let `grind` do each part. -/
+/-- Unfold this file's products, split pairs into parts, and let `constructive_ring` do each part (no choice). -/
 macro "gparts" : tactic =>
   `(tactic| (simp only [GainLose.umul, GainLose.uadd, GainLose.ucirc, GainLose.down, GainLose.cmul,
       GainLose.cconj, GainLose.dmul, GainLose.ell, GainLose.dread, GainLose.dnorm, GainLose.ccirc,
       GainLose.pmul, GainLose.syncRead, GainLose.antiRead, GainLose.qmul, GainLose.qi, GainLose.qj,
       Prod.mk.injEq] at *
              repeat' apply And.intro
-             all_goals grind))
+             all_goals (first | trivial | constructive_ring)))
 
 
 section Ring
@@ -160,17 +160,25 @@ theorem down_mul_iff (p q r : R) :
   · intro h
     have e := h (0, 1) (0, 1)
     simp only [down, umul] at e
-    grind
+    calc r * r = (0 + 1 * r) * (0 + 1 * r) := by constructive_ring
+      _ = 0 * 0 + q * (1 * 1) + (0 * 1 + 1 * 0 + p * (1 * 1)) * r := e.symm
+      _ = p * r + q := by constructive_ring
   · intro h a b
     simp only [down, umul]
-    grind
+    calc a.1 * b.1 + q * (a.2 * b.2) + (a.1 * b.2 + a.2 * b.1 + p * (a.2 * b.2)) * r
+        = a.1 * b.1 + (a.1 * b.2 + a.2 * b.1) * r + a.2 * b.2 * (p * r + q) := by constructive_ring
+      _ = a.1 * b.1 + (a.1 * b.2 + a.2 * b.1) * r + a.2 * b.2 * (r * r) := by rw [h]
+      _ = (a.1 + a.2 * r) * (b.1 + b.2 * r) := by constructive_ring
 
 /-- Such a reading keeps the operation. -/
 theorem down_circ (p q k r : R) (h : r * r = p * r + q) (a b : R × R) :
     down r (ucirc p q k a b) = down r a + down r b + k * (down r a * down r b) := by
   have hm := (down_mul_iff p q r).2 h a b
-  simp only [down, ucirc, uadd, umul] at hm ⊢
-  grind
+  simp only [down] at hm
+  simp only [down, ucirc, uadd]
+  calc a.1 + b.1 + k * (umul p q a b).1 + (a.2 + b.2 + k * (umul p q a b).2) * r
+      = a.1 + a.2 * r + (b.1 + b.2 * r) + k * ((umul p q a b).1 + (umul p q a b).2 * r) := by constructive_ring
+    _ = a.1 + a.2 * r + (b.1 + b.2 * r) + k * ((a.1 + a.2 * r) * (b.1 + b.2 * r)) := by rw [hm]
 
 /-! ## B. A doubling step with dial s, on the complex numbers -/
 
@@ -185,7 +193,8 @@ theorem forget_mul_iff (s : R) :
   · intro h
     have e := h ell ell
     rw [ell_sq] at e
-    gparts
+    simp only [ell, cmul, Prod.mk.injEq] at e
+    rw [e.1]; constructive_ring
   · intro h x y
     subst h
     obtain ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩ := x
@@ -206,13 +215,27 @@ theorem reading_forces_zero (s : R) (r : R × R) (h2 : ∀ z : R, z + z = 0 → 
   obtain ⟨u, v⟩ := r
   have e2 := h ell ((0, 1), (0, 0))
   have e3 := h ell ell
-  simp only [dread, dmul, ell, cmul, cconj, Prod.mk.injEq] at e2 e3
-  obtain ⟨b1, b2⟩ := e2
-  obtain ⟨c1, c2⟩ := e3
-  have hv : v = 0 := h2 _ (by grind)
-  have hu : u = 0 := h2 _ (by grind)
-  subst hu; subst hv
-  exact ⟨rfl, by grind⟩
+  have kv : v = -v := by
+    calc v = (dread (u, v) (dmul s ell ((0, 1), (0, 0)))).1 := by
+          simp only [dread, dmul, ell, cmul, cconj]; constructive_ring
+      _ = (cmul (dread (u, v) ell) (dread (u, v) ((0, 1), (0, 0)))).1 := congrArg Prod.fst e2
+      _ = -v := by simp only [dread, ell, cmul]; constructive_ring
+  have ku : u = -u := by
+    calc u = (cmul (dread (u, v) ell) (dread (u, v) ((0, 1), (0, 0)))).2 := by
+          simp only [dread, ell, cmul]; constructive_ring
+      _ = (dread (u, v) (dmul s ell ((0, 1), (0, 0)))).2 := (congrArg Prod.snd e2).symm
+      _ = -u := by simp only [dread, dmul, ell, cmul, cconj]; constructive_ring
+  have hv : v = 0 := h2 v (by
+    calc v + v = v + -v := by rw [← kv]
+      _ = 0 := OrderedFieldFacts.add_neg_cancel v)
+  have hu : u = 0 := h2 u (by
+    calc u + u = u + -u := by rw [← ku]
+      _ = 0 := OrderedFieldFacts.add_neg_cancel u)
+  refine ⟨by rw [hu, hv], ?_⟩
+  calc s = (dread (u, v) (dmul s ell ell)).1 := by simp only [dread, dmul, ell, cmul, cconj]; constructive_ring
+    _ = (cmul (dread (u, v) ell) (dread (u, v) ell)).1 := congrArg Prod.fst e3
+    _ = u * u - v * v := by simp only [dread, ell, cmul]; constructive_ring
+    _ = 0 := by rw [hu, hv]; constructive_ring
 
 /-- Sizes multiply at every dial s, so the unit shell is closed under the product (and the operation, through the
     lift) for every s. -/
@@ -230,19 +253,6 @@ theorem shell_line (t : R) : dnorm 0 ((1, 0), (t, 0)) = 1 := by
 /-- The ghost half moves nothing a size can see: at s = 0 the size forgets b. -/
 theorem shell_forgets (a b : R × R) : dnorm 0 (a, b) = dnorm 0 (a, (0, 0)) := by
   simp only [dnorm]; constructive_ring
-
-/-- For s < 0 the unit shell is bounded: every part of a unit-size value has square at most 1 (scaled by −s on the
-    new half). A sphere. -/
-theorem shell_bounded (s : Rat) (hs : s < 0) (x : (Rat × Rat) × (Rat × Rat)) (h : dnorm s x = 1) :
-    x.1.1 * x.1.1 ≤ 1 ∧ x.1.2 * x.1.2 ≤ 1 ∧ (-s) * (x.2.1 * x.2.1) ≤ 1 ∧ (-s) * (x.2.2 * x.2.2) ≤ 1 := by
-  obtain ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩ := x
-  simp only [dnorm] at h ⊢
-  have e1 := Moves.Missing.sq_nonneg a1
-  have e2 := Moves.Missing.sq_nonneg a2
-  have ns : (0 : Rat) ≤ -s := by constructive_linarith
-  have e3 : (0 : Rat) ≤ (-s) * (b1 * b1) := Rat.mul_nonneg ns (Moves.Missing.sq_nonneg b1)
-  have e4 : (0 : Rat) ≤ (-s) * (b2 * b2) := Rat.mul_nonneg ns (Moves.Missing.sq_nonneg b2)
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_linarith
 
 /-! ## E. Averages over mirror choices (complex) -/
 
@@ -286,74 +296,106 @@ theorem scale_half (e s : R) (x y : (R × R) × (R × R)) :
   obtain ⟨⟨c1, c2⟩, ⟨d1, d2⟩⟩ := y
   simp only [dmul, cmul, cconj, Prod.mk.injEq]; refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> constructive_ring
 
-end Ring
+/-! ## C. Two cells (axiom 7's joint), and the quaternions' plain part -/
 
-/-! ## A over fractions: counting decay channels -/
-
-/-- Complex (u² = −1): no reading down to fractions. -/
-theorem complex_no_channel (r : Rat) : ¬ (r * r = 0 * r + -1) := by
-  have := Moves.Missing.sq_nonneg r; constructive_linarith
-
-/-- The root-2 field (u² = 2): no reading down to fractions. -/
-theorem root2_no_channel (r : Rat) : ¬ (r * r = 0 * r + 2) := by
-  have := FractionCore.no_rat_root2 r; grind
-
-/-- Dual (u² = 0): exactly one reading, u ↦ 0. -/
-theorem dual_one_channel (r : Rat) : r * r = 0 * r + 0 ↔ r = 0 := by
-  constructor
-  · intro h
-    have : r * r = 0 := by constructive_linarith
-    rcases Rat.mul_eq_zero.1 this with h | h <;> exact h
-  · intro h; subst h; constructive_ring
-
-/-- Split (u² = 1): exactly two readings, u ↦ 1 and u ↦ −1. -/
-theorem split_two_channels (r : Rat) : r * r = 0 * r + 1 ↔ r = 1 ∨ r = -1 := by
-  constructor
-  · intro h
-    have : (r - 1) * (r + 1) = 0 := by constructive_linarith
-    rcases Rat.mul_eq_zero.1 this with h | h
-    · left; constructive_linarith
-    · right; constructive_linarith
-  · intro h; rcases h with h | h <;> subst h <;> constructive_ring
-
-/-! ## C. Two cells (axiom 7's joint) -/
-
-theorem sync_reading (x y : Rat × Rat × Rat × Rat) :
+theorem sync_reading (x y : R × R × R × R) :
     syncRead (pmul x y) = cmul (syncRead x) (syncRead y) := by
   obtain ⟨a, b, c, d⟩ := x; obtain ⟨e, f, g, h⟩ := y
   gparts
 
-theorem antisync_reading (x y : Rat × Rat × Rat × Rat) :
+theorem antisync_reading (x y : R × R × R × R) :
     antiRead (pmul x y) = cmul (antiRead x) (antiRead y) := by
   obtain ⟨a, b, c, d⟩ := x; obtain ⟨e, f, g, h⟩ := y
   gparts
 
 /-- Both keep cell A's values and send a pure turn of B to the same (or opposite) turn of A. -/
-theorem readings_keep_A (a b : Rat) :
+theorem readings_keep_A (a b : R) :
     syncRead (a, b, 0, 0) = (a, b) ∧ antiRead (a, b, 0, 0) = (a, b) ∧
     syncRead (a, 0, b, 0) = (a, b) ∧ antiRead (a, 0, b, 0) = (a, -b) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> gparts
 
+/-- Quaternions averaged over turns by 1, i, j, k (g·q·ḡ) give 4 × their plain part. -/
+theorem quat_average (q : R × R × R × R) :
+    let cj := fun (x : R × R × R × R) => (x.1, -x.2.1, -x.2.2.1, -x.2.2.2)
+    let add := fun (x y : R × R × R × R) => (x.1 + y.1, x.2.1 + y.2.1, x.2.2.1 + y.2.2.1, x.2.2.2 + y.2.2.2)
+    add (add q (qmul (qmul qi q) (cj qi))) (add (qmul (qmul qj q) (cj qj)) (qmul (qmul (0, 0, 0, 1) q) (cj (0, 0, 0, 1))))
+      = (4 * q.1, 0, 0, 0) := by
+  obtain ⟨a, b, c, d⟩ := q
+  gparts
+
+/-- The plain part of a product keeps the dot product of the hidden parts: what a correlated pair carries. -/
+theorem quat_correlated (q p : R × R × R × R) :
+    (qmul q p).1 = q.1 * p.1 - (q.2.1 * p.2.1 + q.2.2.1 * p.2.2.1 + q.2.2.2 * p.2.2.2) := by
+  obtain ⟨a, b, c, d⟩ := q; obtain ⟨e, f, g, h⟩ := p
+  gparts
+
+end Ring
+
+/-! ## On an ordered line (the fractions, say): the shell, counting decay channels, the quaternion pair -/
+
+section OrderedField
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+attribute [local instance] OrderedFieldFacts.decEqOfDecLE
+
+/-- For s < 0 the unit shell is bounded: every part of a unit-size value has square at most 1 (scaled by −s on the
+    new half). A sphere. -/
+theorem shell_bounded (s : α) (hs : s < 0) (x : (α × α) × (α × α)) (h : dnorm s x = 1) :
+    x.1.1 * x.1.1 ≤ 1 ∧ x.1.2 * x.1.2 ≤ 1 ∧ (-s) * (x.2.1 * x.2.1) ≤ 1 ∧ (-s) * (x.2.2 * x.2.2) ≤ 1 := by
+  obtain ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩ := x
+  simp only [dnorm] at h ⊢
+  have e1 := Moves.Missing.sq_nonneg a1
+  have e2 := Moves.Missing.sq_nonneg a2
+  have ns : (0 : α) ≤ -s := by constructive_linarith
+  have e3 : (0 : α) ≤ (-s) * (b1 * b1) := OrderedFieldFacts.mul_nonneg ns (Moves.Missing.sq_nonneg b1)
+  have e4 : (0 : α) ≤ (-s) * (b2 * b2) := OrderedFieldFacts.mul_nonneg ns (Moves.Missing.sq_nonneg b2)
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_linarith
+
+
+/-! ## A over fractions: counting decay channels -/
+
+/-- Complex (u² = −1): no reading down to fractions. -/
+theorem complex_no_channel (r : α) : ¬ (r * r = 0 * r + -1) := by
+  have := Moves.Missing.sq_nonneg r; constructive_linarith
+
+/-- Dual (u² = 0): exactly one reading, u ↦ 0. -/
+theorem dual_one_channel (r : α) : r * r = 0 * r + 0 ↔ r = 0 := by
+  constructor
+  · intro h
+    have : r * r = 0 := by constructive_linarith
+    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero this with h | h <;> exact h
+  · intro h; subst h; constructive_ring
+
+/-- Split (u² = 1): exactly two readings, u ↦ 1 and u ↦ −1. -/
+theorem split_two_channels (r : α) : r * r = 0 * r + 1 ↔ r = 1 ∨ r = -1 := by
+  constructor
+  · intro h
+    have : (r - 1) * (r + 1) = 0 := by constructive_linarith
+    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero this with h | h
+    · left; constructive_linarith
+    · right; constructive_linarith
+  · intro h; rcases h with h | h <;> subst h <;> constructive_ring
+
 /-- A reading that keeps cell A and sends j to r (complex) multiplies only if r = i or r = −i:
     j·j = −1 must read as r·r = −1. -/
-theorem pair_readings (r : Rat × Rat) (h : cmul r r = (-1, 0)) : r = (0, 1) ∨ r = (0, -1) := by
+theorem pair_readings (r : α × α) (h : cmul r r = (-1, 0)) : r = (0, 1) ∨ r = (0, -1) := by
   obtain ⟨u, v⟩ := r
   simp only [cmul] at h
   have h1 := congrArg Prod.fst h; have h2 := congrArg Prod.snd h
   simp only at h1 h2
   have huv : u * v = 0 := by constructive_linarith
-  rcases Rat.mul_eq_zero.1 huv with hu | hv
+  rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero huv with hu | hv
   · subst hu
     have : (v - 1) * (v + 1) = 0 := by constructive_linarith
-    rcases Rat.mul_eq_zero.1 this with h | h
+    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero this with h | h
     · left; congr 1; constructive_linarith
     · right; congr 1; constructive_linarith
-  · subst hv; have := Moves.Missing.sq_nonneg u; grind
+  · subst hv; have := Moves.Missing.sq_nonneg u; exfalso; constructive_linarith
 
 /-! ## D. Picking a direction, and the quaternion pair -/
 
 /-- The quaternions that commute with i are exactly span(1, i): picking a direction leaves a complex plane. -/
-theorem commutes_with_i_iff (x : Rat × Rat × Rat × Rat) :
+theorem commutes_with_i_iff (x : α × α × α × α) :
     qmul x qi = qmul qi x ↔ x.2.2.1 = 0 ∧ x.2.2.2 = 0 := by
   obtain ⟨a, b, c, d⟩ := x
   simp only [qmul, qi]
@@ -362,12 +404,13 @@ theorem commutes_with_i_iff (x : Rat × Rat × Rat × Rat) :
     have h3 := congrArg (fun t => t.2.2.1) h; have h4 := congrArg (fun t => t.2.2.2) h
     simp only at h3 h4
     exact ⟨by constructive_linarith, by constructive_linarith⟩
-  · intro ⟨h3, h4⟩; subst h3; subst h4; simp only [Prod.mk.injEq]; grind
+  · intro ⟨h3, h4⟩; subst h3; subst h4; simp only [Prod.mk.injEq]
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- Two quaternion cells: a reading that keeps cell A must send B's i to a value r that commutes with A's i and j
     (in the joint, B's units commute with A's) and squares to −1. No quaternion does that. -/
 theorem quaternion_pair_no_reading :
-    ¬ ∃ r : Rat × Rat × Rat × Rat, qmul r qi = qmul qi r ∧ qmul r qj = qmul qj r ∧ qmul r r = (-1, 0, 0, 0) := by
+    ¬ ∃ r : α × α × α × α, qmul r qi = qmul qi r ∧ qmul r qj = qmul qj r ∧ qmul r r = (-1, 0, 0, 0) := by
   intro ⟨r, hi, hj, hsq⟩
   obtain ⟨a, b, c, d⟩ := r
   simp only [qmul, qi, qj] at hi hj hsq
@@ -377,24 +420,19 @@ theorem quaternion_pair_no_reading :
   simp only at i3 i4 j2 s1
   have hc : c = 0 := by constructive_linarith
   have hd : d = 0 := by constructive_linarith
-  have hb : b = 0 := by grind
+  have j4 := congrArg (fun t => t.2.2.2) hj
+  simp only at j4
+  have hb : b = 0 := Std.le_antisymm (by constructive_linarith) (by constructive_linarith)
   subst hb; subst hc; subst hd
   have := Moves.Missing.sq_nonneg a; constructive_linarith
 
-/-- Quaternions averaged over turns by 1, i, j, k (g·q·ḡ) give 4 × their plain part. -/
-theorem quat_average (q : Rat × Rat × Rat × Rat) :
-    let cj := fun (x : Rat × Rat × Rat × Rat) => (x.1, -x.2.1, -x.2.2.1, -x.2.2.2)
-    let add := fun (x y : Rat × Rat × Rat × Rat) => (x.1 + y.1, x.2.1 + y.2.1, x.2.2.1 + y.2.2.1, x.2.2.2 + y.2.2.2)
-    add (add q (qmul (qmul qi q) (cj qi))) (add (qmul (qmul qj q) (cj qj)) (qmul (qmul (0, 0, 0, 1) q) (cj (0, 0, 0, 1))))
-      = (4 * q.1, 0, 0, 0) := by
-  obtain ⟨a, b, c, d⟩ := q
-  gparts
+end OrderedField
 
-/-- The plain part of a product keeps the dot product of the hidden parts: what a correlated pair carries. -/
-theorem quat_correlated (q p : Rat × Rat × Rat × Rat) :
-    (qmul q p).1 = q.1 * p.1 - (q.2.1 * p.2.1 + q.2.2.1 * p.2.2.1 + q.2.2.2 * p.2.2.2) := by
-  obtain ⟨a, b, c, d⟩ := q; obtain ⟨e, f, g, h⟩ := p
-  gparts
+/-! ## The root-2 field over the fractions -/
+
+/-- The root-2 field (u² = 2): no reading down to fractions. -/
+theorem root2_no_channel (r : Rat) : ¬ (r * r = 0 * r + 2) := by
+  have := FractionCore.no_rat_root2 r; grind
 
 /-! ## F. The tick: λ² = t·λ − 1, t = 2 − w with w the pull -/
 
@@ -404,19 +442,24 @@ theorem tick_ghost {R : Type} [CommRing R] (t : R) : umul t (-1) (-1, 1) (-1, 1)
 
 /-- With no pull (t = 2) the tick's ghost squares to zero. -/
 theorem tick_ghost_no_pull {R : Type} [CommRing R] : umul (2 : R) (-1) (-1, 1) (-1, 1) = (0, 0) := by
-  rw [tick_ghost]; simp only [Prod.mk.injEq]; constructor <;> grind
+  rw [tick_ghost]; simp only [Prod.mk.injEq]; constructor <;> first | trivial | constructive_ring
 
 /-- A whole-number reading of a whole-number tick exists iff t = 2 (no pull) or t = −2 (the wall mode). -/
 theorem tick_channel_int (t : Int) : (∃ r : Int, r * r = t * r + -1) ↔ t = 2 ∨ t = -2 := by
   constructor
   · intro ⟨r, h⟩
-    have hu : r * (t - r) = 1 := by grind
+    have hu : r * (t - r) = 1 := by
+      calc r * (t - r) = t * r - r * r := by constructive_ring
+        _ = t * r - (t * r + -1) := by rw [h]
+        _ = 1 := by constructive_ring
     have ha : r.natAbs * (t - r).natAbs = 1 := by
       have := congrArg Int.natAbs hu; rw [Int.natAbs_mul] at this; simpa using this
     have hr : r.natAbs = 1 := Nat.eq_one_of_mul_eq_one_right ha
     rcases Int.natAbs_eq_iff.1 hr with h1 | h1
-    · left; subst h1; grind
-    · right; subst h1; grind
+    · left; subst h1; simp only [Int.natCast_one] at h
+      exact Int.le_antisymm (by constructive_linarith) (by constructive_linarith)
+    · right; subst h1; simp only [Int.natCast_one] at h
+      exact Int.le_antisymm (by constructive_linarith) (by constructive_linarith)
   · intro h; rcases h with h | h
     · exact ⟨1, by subst h; constructive_ring⟩
     · exact ⟨-1, by subst h; constructive_ring⟩
