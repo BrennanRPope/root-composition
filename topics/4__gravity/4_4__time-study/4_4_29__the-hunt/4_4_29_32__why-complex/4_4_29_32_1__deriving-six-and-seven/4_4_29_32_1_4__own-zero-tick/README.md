@@ -1961,8 +1961,9 @@ leptons' phase marked](figures/harmonics.png)
     2.143°, a seventh of 15°).
     *Picture:* both panels.
 164. **Why turns can't make 2/9 of a radian.** The theory's turns, whole or from fraction grains, have cosines that
-    are fractions or square roots of fractions, and so do their harmonics. A nonzero angle that is a fraction of a
-    radian has a cosine that is no such number (Lindemann's theorem). So a 2/9 phase is out of reach of every turn the
+    are fractions or square roots of fractions, and their harmonics have cosines that are roots of whole-number
+    equations. A nonzero angle that is a fraction of a radian has a cosine that is no such number (Lindemann's
+    theorem). So a 2/9 phase is out of reach of every turn the
     theory builds from whole numbers and fractions, however they are combined.
 
 **Quark check (a check only).** Not about quarks.
