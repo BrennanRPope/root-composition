@@ -15,6 +15,24 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-20 · reworded: one name for the turn at every dial
+
+- **What changed:** wording only; no axiom or core result changed in content, number or status. Axiom 2's note and core
+  result 2.6 now say a change of frame multiplies by one value of the plane, a turn and a stretch, and that speed reads
+  only the turn; 2.6 names Einstein's rule as the hyperbolic-turn case (familiar as a Lorentz boost) and Galileo's as the
+  parabolic-turn case (a Galilean boost). The list of results the old wording gave now says "steps are multiplications
+  ..., each a turn and a stretch" and "a frame's tick is one of those steps". The "Before (Dec 2 to Dec 15, 2026)" block
+  is history and keeps its old wording ("turns at a cell are multiplications", "the plane a tick turns in").
+- **Why:** the repo adopted one name for multiplication by a size-one value of the dial's plane, a turn at every dial,
+  with its kind elliptic, parabolic or hyperbolic by the sign of k² − 4d (DECISIONS.md, NAMING-COLLISIONS.md). The
+  axioms page called a frame change "a turn" though it multiplies by any value, size included, and named no kind.
+- **What it fixed:** the axioms page now matches C119 (any value, a turn and a stretch) and the repo-wide naming.
+- **What it broke or put at risk:** none known yet. Pages written before Dec 20, 2026 that say "turn" for the whole
+  step, or "turn / shear / boost" for the kinds, read by the NAMING-COLLISIONS row.
+- **Pages and claims affected:** docs/AXIOMS.md (axiom 2's note, the list of results the old wording gave, 2.6). No
+  claims rows.
+- **Commit:** on main, Dec 20, 2026.
+
 ### 2026-12-20 · reworded: 2.13's definition names its assumption
 
 - **What changed:** wording only. 2.13's definition said "a definition of the word, not a new assumption"; it now says

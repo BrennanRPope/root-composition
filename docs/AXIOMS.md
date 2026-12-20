@@ -183,7 +183,8 @@ chain 3a to 3c (3c since Dec 19, 2026).
   **Widened to motion (Dec 6).** The question was whether axiom 2 should cover a frame's motion, and it was
   widened. So a frame's own zero covers its state of motion too, as it covers its zero of turn and its unit of size
   (C119) and its rest (C121): a frame's clock and ruler readings of a step are one two-part value, and a change to a
-  moving frame is a turn that can't tell which frame it starts from. This is the relativity principle in the theory's
+  moving frame multiplies by one value of the plane, a turn and a stretch (on the relativity plane a hyperbolic
+  turn, familiar as a boost), and can't tell which frame it starts from. This is the relativity principle in the theory's
   words; it makes the speed ruler a core result (heading 2.6, C122) instead of a choice of ruler. *Originally from*
   Ignatowski (1910) and Lévy-Leblond (1976), relativity without a light postulate.
 - **Axiom 4, long threads: retired Dec 2, 2026, because it follows from axioms 6 and 7.**
@@ -293,8 +294,8 @@ the core results it already is.
 
 What the old wording said that is now proved, kept as core results and no longer assumed:
 
-- **Turns are multiplications** by a cell's values: from 2b alone (C119, `NoSharedZero.rezero_is_mult`), on any set.
-- **A frame's tick is one of those turns**, reading its last two entries (what was axiom 5): from 2b, 2c and the pull as a meeting (2.11, axiom 6 until Dec 18, 2026)
+- **Steps are multiplications** by a cell's values, each a turn and a stretch: from 2b alone (C119, `NoSharedZero.rezero_is_mult`), on any set.
+- **A frame's tick is one of those steps**, reading its last two entries (what was axiom 5): from 2b, 2c and the pull as a meeting (2.11, axiom 6 until Dec 18, 2026)
   (C121, C113; the proof moves a frame's rest as well as its zero, with C119's `NoSharedZero.rezero_is_mult` read on the step, and a frame's rest is
   its state of motion, 2c).
 - **Two cells combine as a product** (the tensor product over fractions), and the four-product record: from 2b and
@@ -470,7 +471,7 @@ The Fourier transform: waves turn the operation into a product, and its convolut
 
 Velocity addition is the operation (C10, `Relativity.dop_vel`). The wall is light speed (a core result since Dec 4): read the lift as the Doppler factor squared, and speed is light exactly at the wall, below it only on the wall's near side; a moving clock stops there and nowhere before; the lean between time and space is hyperbolic, and on real values no lean keeps a circle (so axiom 6's circular turns need axiom 7's complex values). Two catches kept: the wall is light going one way only (the other way sits at infinity, which the operation never reaches either), and past the wall speeds pass light. The reading "lift = Doppler factor squared" was a choice of ruler until Dec 6, 2026; it is now a theorem, the speed ruler below, and only c's value stays a choice of units (4.4.20, H9). *Originally from* Minkowski (1908) and Bondi's k-calculus (1964). Lean: `LeaningHelix.Wall.light_iff_wall`, `below_light_iff`, `clock_stops_near_wall`, `lean_hyperbola`, `undo_flips`, `forced_hyperbola`. Page: [4.4.20.1](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md).
 
-The speed ruler (C122 · Lean; a core result since Dec 6, when axiom 2 was widened to cover motion). A frame's own zero covers its state of motion, so a change of frame is a turn that can't tell the zero, which multiplies a frame's two-part (clock, ruler) reading by one value of the plane (C119). Speed is ruler part over clock part; chaining gives (v + w + p·v·w)/(1 + q·v·w), Einstein's rule on the hyperbolic plane and Galileo's on the dual one; the plane's walls are speeds every frame shares, and the old ruler v = c(s − 1)/(s + 1) is the ratio of the two walls' stretches; with no time direction (C27) in place of isotropy, a moving clock runs at r² = 1 − v²/c². One constant, c, is observed. Along one line only: boosts in different directions are not built (L3). *Originally from* Ignatowski (1910) and Lévy-Leblond (1976); the one-step route from own zero and no time direction in place of isotropy are ours. Lean: `SpeedRuler.frame_change_is_turn`, `speed_chain`, `einstein`, `galileo`, `ruler_is_operation`, `speed_from_lift`, `clock_rate`, `size_one_of_no_time_direction`, `interval_kept`. Page: [4.1.5](../topics/4__gravity/4_1_5__speed-ruler/README.md).
+The speed ruler (C122 · Lean; a core result since Dec 6, when axiom 2 was widened to cover motion). A frame's own zero covers its state of motion, so a change of frame is a step that can't tell the zero: it multiplies a frame's two-part (clock, ruler) reading by one value of the plane, a turn and a stretch (C119), and speed reads only the turn. Speed is ruler part over clock part; chaining gives (v + w + p·v·w)/(1 + q·v·w), Einstein's rule where the turn is hyperbolic (familiar as a Lorentz boost) and Galileo's where it is parabolic (a Galilean boost); the plane's walls are speeds every frame shares, and the old ruler v = c(s − 1)/(s + 1) is the ratio of the two walls' stretches; with no time direction (C27) in place of isotropy, a moving clock runs at r² = 1 − v²/c². One constant, c, is observed. Along one line only: boosts in different directions are not built (L3). *Originally from* Ignatowski (1910) and Lévy-Leblond (1976); the one-step route from own zero and no time direction in place of isotropy are ours. Lean: `SpeedRuler.frame_change_is_turn`, `speed_chain`, `einstein`, `galileo`, `ruler_is_operation`, `speed_from_lift`, `clock_rate`, `size_one_of_no_time_direction`, `interval_kept`. Page: [4.1.5](../topics/4__gravity/4_1_5__speed-ruler/README.md).
 
 ### 2.7 The self-writing log reads back and erases nothing (C28, C29 · Lean)
 
