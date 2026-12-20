@@ -2189,6 +2189,61 @@ fit narrows to two readings. The leptons' phase needs the clock and the shift to
 the shift counts meetings (round 34), each with its own strength, is the open step; it would also make the electron's
 small mass the size of that break.
 
+## Round 46: the weights of the clock and the shift (Dec 20, 2026)
+
+The question: round 45 built the mass table from the clock and the shift at equal weights, which the Fourier turn
+forces, and got 15°; the leptons' 12.73° needs the two to weigh differently. Is there a weighting the theory already
+gives, for instance ticks for the clock and meetings for the shift, each with its own strength?
+
+**Result. No weighting the theory has produced gives the leptons' phase, and the reason is now exact. With weight r on
+the clock (at angle a) and 1 on the shift, Koide's phase obeys cos 3φ = (1 + r³cos 3a)/(1 + r²)^(3/2); for real
+weights, writing them as a direction (cos θ, sin θ), cos 3φ = cos³θ + sin³θ ([weights.py](weights.py)). The phase is
+at most 15°, reached only at equal weights (`slot_phase_at_most_fifteen`, from the identity 2(p³ + q³)² − (p² + q²)³ =
+(p − q)²(p⁴ + 2p³q + 2pq³ + q⁴), `phase_gap_polynomial`), and turning the clock's weight by an angle only raises it.
+So the leptons' 12.73° needs the clock and the shift to differ in size, in the ratio 0.5468 (θ = 28.67°). A list
+fixed before computing, every ratio of two numbers the theory has produced (the strengths 1/2 and 1/3, the hop √2,
+the stay 2, √3, the levels 3 ± √3, and others) at every angle its turns give, makes 605 weights and 320 different
+phases; none lands in the leptons' band, the nearest being 0.05° off, where about 0.008 would by chance. Ticks
+against meetings at strength 1/2 give 12.13°.**
+
+![Left: the weights as a direction, cos θ on the shift and sin θ on the clock: equal weights (45°) give 15°, the
+leptons need θ = 28.67°. Middle: the phase against the ratio of the weights, topping out at 15°, with the theory's
+real ratios marked; none sits on the leptons' line. Right: near the leptons' phase, the 605 weights tried; none in the
+0.001°-wide band](figures/weights.png)
+
+182. **The exact phase.** With weight q on the shift and p on the clock the levels add to 0, their squares to
+    6(p² + q²) and their product to 2(p³ + q³) (`slot_weighted_levels`). With Koide's form 2|b|cos(φ + 120°k),
+    cos 3φ = (p³ + q³)/(p² + q²)^(3/2), which with p = sin θ, q = cos θ is sin³θ + cos³θ. A complex weight on the clock
+    at angle a puts cos 3a on the p³ term (checked against the levels for 200 random weights).
+    *Picture:* the left panel.
+183. **15° is the top.** 108·det² − (squares)³ = 216(p − q)²(p⁴ + 2p³q + 2pq³ + q⁴) (`slot_phase_gap`), which is
+    never negative for weights of the same sign, so cos²3φ ≥ 1/2 and φ ≤ 15°, with 15° only at p = q
+    (`slot_phase_at_most_fifteen`). At equal sizes and any angle the phase is at least 15°. So round 45's table sits
+    at the top of the curve, and the leptons sit on its side.
+    *Picture:* the middle panel.
+184. **What the leptons need.** The phase 12.7328° (band 12.7323° to 12.7333°) needs a ratio 0.5468 or its inverse
+    1.8288, r² = 0.2990; none of these is a number the theory gives.
+185. **The weights the theory gives.** Ratios of 1, 2, 3, 4, 6, √2, √3, √3 ± 1 and 3 ± √3 (the strengths, hop, stay,
+    third-turn and levels of rounds 20 to 45), at angles 0°, 15°, 30°, 45° and 60°: none in the band, nearest
+    12.68° and 12.87° ([weights_output.txt](weights_output.txt)). Ticks for the clock at the plane strength 1/2
+    against meetings for the shift at strength 1 give 12.13°; at 1/√3, 13.08°.
+    *Picture:* the right panel.
+186. **Exact 2/9 of a radian.** If the phase is exactly 2/9 of a radian, the weights must make cos 3φ = cos(2/3).
+    For weights whose size and angle are roots of whole-number equations, the left side is such a root too, and
+    cos(2/3) is not (Lindemann's theorem, cited): the same barrier as rounds 42 and 43.
+
+**Quark check (a check only).** Not about quarks.
+
+**Misses kept.** *No theory weight in the band:* 605 tried, none within 0.05°. *Exact 2/9 needs a weight that is not
+a root of a whole-number equation:* the same barrier as the turns and the helix. *Equal weights are what the
+symmetry gives:* any reason for unequal weights breaks the Fourier turn, and nothing in the theory breaks it yet.
+
+**What it could become.** The weights now carry the whole question in one number, the ratio 0.5468 of the clock's
+weight to the shift's, or the direction θ = 28.67°. A clock that ticks and a shift that meets could weigh differently
+if their strengths came from different places, such as the tick's own strength and the meeting's, and the ratio
+they need is fixed to four figures, so any proposal can be checked at once. If the phase is exactly 2/9 of a radian,
+the ratio has to come from a rhythm counted in radians, as rounds 42 and 43 found.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -2362,6 +2417,10 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   as the one-step words (both readings, not derived); the stay as the least that keeps every mass at or above zero.
   Schur's lemma counts, the two-step and eight-word tables and the weights for the leptons' phase are floating point
   (slots.py); the lepton masses from the Particle Data Group, read through QED as in round 24.
+- Section AP (round 46): whole-number weights p, q (the identities hold for every pair, so for every ratio of whole
+  numbers); the phase read by Koide's form from trace, sum of squares and determinant; the angle case, the weights
+  the leptons need and the 605-weight search are floating point, the search's list and angles fixed before computing;
+  the leptons' band from the tau's Particle Data Group error; Lindemann's theorem cited.
 
 ## Known vs new
 
@@ -2540,12 +2599,15 @@ discrete Fourier transform (standard); X + X^(-1) + λ(Z + Z^(-1)) is Harper's o
 1955, Aubry and André 1980), here on three sites; round 35's 15° levels (that round). Ours: reading the generations as
 the slots, the derivation of round 35's table from the Fourier turn with no orientation chosen, the floor stay that
 makes Koide's 2/3 follow, the weights the leptons would need, and the core-Lean, choice-free proofs. Novelty: new as a
-reading; the algebra is known.
+reading; the algebra is known. Known (round 46): the phase of a three-level Hermitian table from its trace, sum of squares and
+determinant (the trigonometric solution of the cubic, Viète); Lindemann's theorem. Ours: the exact phase of the slot
+table as a function of the clock and shift weights, the sum-of-squares identity that makes 15° its top, and the
+pre-fixed search over the theory's own weights with its chance rate.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py); round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py); round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

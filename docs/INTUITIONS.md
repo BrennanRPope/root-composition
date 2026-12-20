@@ -26,7 +26,8 @@ the idea was already in print, so that nobody reads a match with the literature 
   divides over the reals, rung 3 needs the doubled numbers inside, and the masses' phase is still not fixed. Round
   45 read the generations as rung 2's three slots: the clock, the shift and their undos, weighted equally by the
   Fourier turn, give round 35's 15° table with no orientation chosen; the leptons' 12.73° would need the clock and
-  shift to weigh 0.547 : 1.
+  shift to weigh 0.547 : 1. Round 46: 15° is the largest phase any same-sign weighting gives, and none of 605
+  weights built from the theory's numbers lands on 12.73°.
 - *Known:* all the algebra is known (Dickson's cyclic algebras, Sylvester's nonions, the Freudenthal–Tits magic
   square); the reading beside the doubling ladder is ours.
 
@@ -1761,7 +1762,7 @@ Bell at the heart and the cosine derived.**
 ## Not yet tested
 
 - **Number systems with three at the core**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds
-  44 and 45).
+  44 to 46).
 - **The 2.27° gap as harmonics**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds 42 and 43).
 - **Getting around zero by changing the centre**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round
   38).

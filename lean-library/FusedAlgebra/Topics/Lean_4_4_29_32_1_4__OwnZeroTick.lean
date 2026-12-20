@@ -195,6 +195,11 @@
      15° (`slot_table_phase_fifteen`); Koide's 2/3 needs a stay of ±2 (`slot_stay_koide`), and stay 2 is the least
      that keeps every mass at or above zero, with the lightest at zero (`slot_stay_det`, `slot_stay_two_massless`).
      Round 35's 15° table, derived with no orientation chosen. Miss kept: still 15°, not the leptons' 12.73°.
+  AP. Round 46. The weights of the clock and the shift: with weight q on the shift and p on the clock the table's
+     levels add to 0, their squares to 6(p² + q²) and their product to 2(p³ + q³) (`slot_weighted_levels`), so
+     108·det² − (squares)³ = 216(p − q)²(p⁴ + 2p³q + 2pq³ + q⁴) (`phase_gap_polynomial`, `slot_phase_gap`): for weights of
+     the same sign the phase is at most 15°, reached only at equal weights (`slot_phase_at_most_fifteen`). Miss kept:
+     the leptons' 12.73° needs the weights in the ratio 0.547, which no number the theory has produced gives.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3476,5 +3481,64 @@ put the lightest mass at zero, as round 35's 15° table does. Formally: det(T + 
 theorem slot_stay_two_massless : tableDetW (withStay 2 slotWhole) = 0 := by decide
 
 end GenerationSlots
+
+/-! ## AP. Round 46: the weights of the clock and the shift (Dec 20, 2026)
+Round 45's slot table puts equal weights on the clock and the shift. Here the weights are left open, p on the clock
+and q on the shift, and the phase is worked out exactly for all of them. -/
+
+section SlotWeights
+
+/-- The slot table with weight p on the clock and q on the shift: p·(Z + Z²) + q·(X + X²), whole numbers. -/
+def slotWeighted (p q : Int) : WholeTable := ((2 * p, q, q), (q, -p, q), (q, q, -p))
+
+/-- **The weighted table's levels.** Plain words: whatever the weights, the levels add to zero, their squares to
+6(p² + q²) and their product to 2(p³ + q³). Formally: trace 0, sum of squares 6(p² + q²), determinant 2(p³ + q³). -/
+theorem slot_weighted_levels (p q : Int) :
+    tableTraceW (slotWeighted p q) = 0 ∧ tableSquaresW (slotWeighted p q) = 6 * (p * p + q * q) ∧
+      tableDetW (slotWeighted p q) = 2 * (p * p * p + q * q * q) := by
+  simp only [slotWeighted, tableTraceW, tableSquaresW, tableDetW]
+  exact ⟨by constructive_ring, by constructive_ring, by constructive_ring⟩
+
+/-- **The gap from 15° is a square.** Plain words: twice the square of p³ + q³, less the cube of p² + q², is the square
+of p − q times a quartic. Formally: 2(p³ + q³)² − (p² + q²)³ = (p − q)²(p⁴ + 2p³q + 2pq³ + q⁴). -/
+theorem phase_gap_polynomial (p q : Int) :
+    2 * ((p * p * p + q * q * q) * (p * p * p + q * q * q)) - (p * p + q * q) * (p * p + q * q) * (p * p + q * q) =
+      (p - q) * (p - q) * (p * p * p * p + 2 * p * p * p * q + 2 * p * q * q * q + q * q * q * q) := by
+  constructive_ring
+
+/-- **The weighted table's distance from 15°.** Plain words: Koide's phase φ has cos²3φ = 54·det²/(squares)³, which
+is 1/2 (15°) exactly when 108·det² = (squares)³; the difference is 216 times the square of the weights' gap times a
+quartic. Formally: 108·det² − (squares)³ = 216(p − q)²(p⁴ + 2p³q + 2pq³ + q⁴). -/
+theorem slot_phase_gap (p q : Int) :
+    108 * (tableDetW (slotWeighted p q) * tableDetW (slotWeighted p q)) -
+        tableSquaresW (slotWeighted p q) * tableSquaresW (slotWeighted p q) * tableSquaresW (slotWeighted p q) =
+      216 * ((p - q) * (p - q) * (p * p * p * p + 2 * p * p * p * q + 2 * p * q * q * q + q * q * q * q)) := by
+  obtain ⟨_, hs, hd⟩ := slot_weighted_levels p q
+  rw [hs, hd, ← phase_gap_polynomial]
+  generalize p * p * p + q * q * q = A
+  generalize p * p + q * q = B
+  constructive_ring
+
+/-- **15° is the largest phase.** Plain words: for clock and shift weights of the same sign, cos²3φ is at least 1/2,
+so Koide's phase is at most 15°, reached only when the weights are equal; the leptons' 12.73° therefore needs the
+clock and the shift to weigh differently. Formally: for p, q ≥ 0, (squares)³ ≤ 108·det². -/
+theorem slot_phase_at_most_fifteen (p q : Int) (hp : 0 ≤ p) (hq : 0 ≤ q) :
+    tableSquaresW (slotWeighted p q) * tableSquaresW (slotWeighted p q) * tableSquaresW (slotWeighted p q) ≤
+      108 * (tableDetW (slotWeighted p q) * tableDetW (slotWeighted p q)) := by
+  apply Int.le_of_sub_nonneg
+  rw [slot_phase_gap]
+  have h4 : 0 ≤ p * p * p * p + 2 * p * p * p * q + 2 * p * q * q * q + q * q * q * q := by
+    have a := Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg hp hp) hp) hp
+    have b := Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg (by decide : (0:Int) ≤ 2) hp) hp) hp) hq
+    have c := Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg (by decide : (0:Int) ≤ 2) hp) hq) hq) hq
+    have d := Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg hq hq) hq) hq
+    exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg a b) c) d
+  have hsq : 0 ≤ (p - q) * (p - q) := by
+    rcases Int.le_total 0 (p - q) with h | h
+    · exact Int.mul_nonneg h h
+    · exact Int.mul_nonneg_of_nonpos_of_nonpos h h
+  exact Int.mul_nonneg (by decide) (Int.mul_nonneg hsq h4)
+
+end SlotWeights
 
 end OwnZeroTick

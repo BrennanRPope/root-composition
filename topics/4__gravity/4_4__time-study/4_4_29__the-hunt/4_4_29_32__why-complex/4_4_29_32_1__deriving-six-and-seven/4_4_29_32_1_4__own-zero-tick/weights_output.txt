@@ -1,0 +1,19 @@
+== The exact phase ==
+formula against the table's levels, 200 random weights: largest difference 5.48e-13 deg
+equal sizes (r = 1), any angle: phase >= 15 deg; smallest over angles: 15.0
+real weights: phase 0 at r = 0, 15 at r = 1, back to 0 as r grows; r and 1/r give the same phase
+
+== What the leptons need ==
+leptons' phase 12.7328 deg, band 12.7323 to 12.7333 from the tau's error
+real clock weight: r = 0.54680 (or 1/r = 1.82882), r^2 = 0.29899; angle of (1, r) = 28.6699 deg
+with t = tan(theta): cos 3phi = cos^3 theta + sin^3 theta, so theta = 28.6699 deg
+
+== Weights the theory gives (fixed before computing) ==
+weights tried: 605 giving 320 different phases
+in the band: none
+nearest: [(('1/sqrt3+1', '60'), 12.6821), (('sqrt3/3+sqrt3', '60'), 12.6821), (('sqrt3-1/2', '60'), 12.6821), (('2/3+sqrt3', '30'), 12.8671), (('3-sqrt3/3', '30'), 12.8671)]
+expected in the band by chance: 0.008
+
+== Exact 2/9 of a radian ==
+cos 3phi = cos(2/3) would need (1 + r^3 cos 3a) / (1 + r^2)^(3/2) = cos(2/3); for any weight whose size and
+angle's cosine are roots of whole-number equations the left side is one too, and cos(2/3) is not (Lindemann).
