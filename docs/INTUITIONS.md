@@ -26,7 +26,9 @@ the idea was already in print, so that nobody reads a match with the literature 
   generation, not three. Round 33 tried triality: its three slots give three generations colour can't tell apart,
   and their allowed mass maps have exactly Koide's form, but with three free numbers, so any masses fit. Round 34
   read the hop between generations as a meeting with neighbours: it fixes Koide's quotient, at 1/2 rather than 2/3;
-  2/3 would need a hop of size √2.
+  2/3 would need a hop of size √2. Round 35 took tetrahedral turns in both orders: the hop is √2 with nothing
+  tuned and the quotient is 2/3, but that reading was chosen with the target in view (a forced fit), and the phase it
+  fixes, 15°, misses the leptons' 12.73°.
 - *Known:* colour as the octonion symmetries fixing one unit, and a singlet plus triplet as one generation (Günaydin
   and Gürsey 1973; Dixon 1994; Furey 2016, 2018); three generations from the sedenions (Gillard and Gresnigt 2019).
   Octonions as the cells of the theory's tick, read through its own doubling, would be new.
@@ -1707,7 +1709,7 @@ Bell at the heart and the cosine derived.**
 ## Not yet tested
 
 - **An octonion fabric: cells that don't group**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds
-  32 to 34).
+  32 to 35).
 - **Something below quarks, behaving more continuously**, Dec 20, 2026 (full entry under Dec 20 above; partly
   tested in round 30).
 - **Matter as a snowflake: small held shapes packing into larger ones, in levels**, Dec 20, 2026 (full entry under Dec 20

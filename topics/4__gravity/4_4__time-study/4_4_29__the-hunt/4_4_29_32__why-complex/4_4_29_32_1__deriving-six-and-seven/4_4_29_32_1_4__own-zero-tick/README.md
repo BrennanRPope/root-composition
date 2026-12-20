@@ -1,4 +1,4 @@
-**Tree [4.4.29.32.1.4-O](../../../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../../../README.md) › [4.4.29.32 why complex](../../README.md) › [4.4.29.32.1 deriving axioms 6 and 7](../README.md)
+**Tree [4.4.29.32.1.4-O](../../../../../../../docs/TREE.md)** · open · **forced fit** · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../../../README.md) › [4.4.29.32 why complex](../../README.md) › [4.4.29.32.1 deriving axioms 6 and 7](../README.md)
 
 # Own-zero tick: does axiom 2 give axiom 6's tick part?
 
@@ -42,7 +42,10 @@ but not for the lepton masses (Dec 20, 2026); round 32 takes whole-number octoni
 colour's eight and a triplet with a handedness, but the triplet keeps one mass and three generations don't appear
 (Dec 20, 2026); round 33 finds triality's three slots give three generations colour can't tell apart, whose allowed
 mass maps have exactly Koide's form but leave its numbers free (Dec 20, 2026); round 34 reads the hop between
-generations as a meeting with neighbours, which fixes Koide's quotient, but at 1/2 instead of 2/3 (Dec 20, 2026).**
+generations as a meeting with neighbours, which fixes Koide's quotient, but at 1/2 instead of 2/3 (Dec 20, 2026);
+round 35 finds that tetrahedral turns, taken in both orders, give the hop of size √2 with nothing tuned, so Koide's
+2/3 holds, but the reading was picked with the target in view (flagged as a forced fit) and the phase it gives, 15°,
+misses the leptons' 12.73° (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1558,6 +1561,61 @@ quaternions and Gaussian values of size² 2 (such as 1 + i, the 24 Hurwitz value
 whole turns. The test is whether the hop between generations is one of those rather than a unit: for instance, a hop
 that passes through a cell of the other generation on the way (two unit steps at right angles) would have size √2.
 
+## Round 35: the right angle (Dec 20, 2026)
+
+The question: round 34 found that Koide's 2/3 needs the hop between generations to be √2 times the unit, such as two
+unit steps at right angles. Because √2 was read off the target, it counts only if the theory picks it without help.
+Does it?
+
+**Result. The size √2 comes out with nothing tuned, but the reading that gives it was chosen with the target in view,
+so it is flagged as a forced fit, and the check it wasn't built for misses. Round 27 found the theory's whole turns
+are the tetrahedron's. Give each generation one of its turns of order three, about its own axis, and read the hop
+from one generation to another as both orders of the two turns added (twice their symmetric, or Jordan, product).
+Then two turns about different axes always meet at a right angle: the hop has size √2 every time, never 0 or 2
+(`tetrahedral_turns_meet_at_right_angles`), and a turn with itself gives the stay 2 (`tetrahedral_turn_stays_two`).
+So Koide's c² = 2n holds and the quotient is 2/3 (`tetrahedral_hop_gives_koide`). The levels are fixed too, with no
+free number: for 24 of the 32 ways to pick three axes they are 0, 3 − √3 and 3 + √3, Koide's phase 15° with the
+lightest exactly massless and the heaviest 13.9 times the middle. The leptons sit at 12.73°, with the tau 16.8 times
+the muon ([right_angle.py](right_angle.py)).**
+
+![Left: two tetrahedral turns taken in both orders give two routes at a right angle, and their sum has size √2.
+Middle: the hop's size² from adding both orders: 0, 2 or 4 over all whole turns; 4 for one tetrahedral axis; always 2
+for two different axes. Right: three masses' square roots on Koide's circle of radius √2: the tetrahedral table at 15°
+(crosses), the leptons at 12.73° (dots)](figures/right_angle.png)
+
+133. **Both orders added.** Two turns a and b can be done as a then b or b then a. Adding the two routes,
+    ab̄ + b̄a, is the symmetric meeting of two values that don't commute (the Jordan product, doubled). Over all 24
+    whole turns it gives hops of size² 0, 2 or 4 ([right_angle_output.txt](right_angle_output.txt)).
+    *Picture:* the grey bars in the middle panel.
+134. **Different tetrahedral axes always meet at a right angle.** For the tetrahedron's eight turns of order three,
+    the same axis gives size² 4 and different axes give size² 2 in all 48 cases
+    (`tetrahedral_turns_meet_at_right_angles`). The reason is the tetrahedron's own: going round two different
+    vertices and back in the other order leaves a half turn about an edge's midpoint, and a half turn is a right angle
+    between the two routes (the tetrahedral group's commutators are the three half turns).
+    *Picture:* the left panel and the red bar.
+135. **The stay is 2 by the same rule.** A turn met with itself gives aā + āa = 2 (`tetrahedral_turn_stays_two`). With
+    stay 2 and hop size² 2, round 34's rule c² = 2n holds: Koide's quotient is 2/3 (`tetrahedral_hop_gives_koide`),
+    for every choice of three different axes.
+136. **The levels are fixed, and they miss.** The 32 choices of three axes give two kinds of table. 24 have levels
+    0, 3 − √3, 3 + √3: masses 0 : 1 : (2 + √3)² = 0 : 1 : 13.93, Koide's phase exactly 15°. The other 8 have a negative
+    level, 2 − √6, which as a mass gives 1 : 19.8 : 98 and an unsigned quotient of 0.504. The leptons are
+    1 : 207 : 3477, phase 12.73°: the electron is light but not massless, and the tau is 16.8 times the muon, not 13.9.
+    *Picture:* the right panel.
+
+**Quark check (a check only).** The quark triplets ride in the same generations, so the same table would give each
+quark family the same 0 : 1 : 13.9 pattern. Quarks don't follow it (nor Koide's 2/3), so the table would need
+something more for quarks in any case.
+
+**Misses kept.** *The phase:* 15° is fixed and is not 12.73°; the electron comes out massless. *The reading:* adding
+both orders, and giving each generation one tetrahedral axis, were picked knowing that √2 was wanted; see
+[Forced fit](#forced-fit). *Two kinds:* nothing here picks the 24 over the 8; the 8 give a negative level.
+
+**What it could become.** Two things would make this a derivation. First, deriving the symmetric meeting of two
+values that don't commute from axiom 1's meeting, so that "both orders added" is not a reading but the operation.
+Second, a small push off the massless point: a 2.27° turn of the phase takes 15° to 12.73° and gives the electron its
+mass; whether anything in the theory supplies that turn (round 29's gap is 7.36°, about three times as much) is the
+next test. Because the 15° point is fixed by whole numbers, a correction to it is a sharp target.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1571,6 +1629,18 @@ The one new reading is that **a pull is a meeting of a cell with its neighbours*
 and sine sync keep every rule tried here except it (round 3). Round 8 (Dec 18, 2026) found what does force it: own zero together with no signalling on the pair of differences a
 cell reads, which rules out the cross term that slips past every rule taken one at a time; round 9 builds that no signalling from one shared record of the two neighbours and a far cell. It is the natural reading once axiom 7 says cells combine only by meeting, so
 The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
+
+## Forced fit
+
+- **Tuned:** no number. Two readings were chosen in round 35 knowing that a hop of size √2 was wanted: the hop between
+  generations is both orders of two turns added (the symmetric, Jordan, product), and each generation carries one
+  tetrahedral turn about its own axis. With those readings the size √2, the stay 2 and Koide's 2/3 follow from the
+  tetrahedron's group.
+- **Against:** the charged-lepton masses (Particle Data Group, read through QED as in round 24), through Koide's
+  quotient and phase.
+- **Where it broke:** the quotient fits by construction; the phase, which nothing aimed at, comes out 15° against
+  12.73°, so the electron is massless and the tau is 13.9 times the muon instead of 16.8. The flag stays until the
+  symmetric meeting is derived from the operation.
 
 ## Assumptions
 
@@ -1642,6 +1712,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AG: doubled whole quaternions (round 22), exact; the levels are floating point in Python; the two readings
+  of round 35 (both orders added, one tetrahedral axis per generation) are forced-fit choices, see Forced fit; lepton
+  masses as in round 24.
 - Section AF: whole numbers for the stay and the hop's size² (`koide_iff_hop_size`) and for the phase bound in whole
   degrees (`rest_rate_ratio_at_most_three`; the bound holds for every real phase, argued in the text); the levels and
   rest rates are floating point in Python; reading generations as a ring of three cells, and the pull between them as
@@ -1808,12 +1881,18 @@ leave exactly three mass numbers, so the form fits any masses. Known (round 34):
 weight of the diagonal and off-diagonal parts of a circulant, and the phase near 2/9 (Brannen 2006);
 circulant spectra (standard). Ours: reading the hop as the theory's meeting with neighbours, the core-Lean, choice-free
 proofs that this fixes the quotient at 1/2 and that its rest rates stay within a factor 3, and the whole-number form
-of what the relation would take (a hop of size √2, such as 1 + i).
+of what the relation would take (a hop of size √2, such as 1 + i). Known (round 35): the Jordan product
+(Jordan, von Neumann and Wigner 1934) and three generations from 3 × 3 Hermitian matrices of the exceptional Jordan
+algebra (Dubois-Violette and Todorov 2018; Boyle 2020); the tetrahedral group's commutators as its half turns
+(standard); Koide's relation with a massless lightest member giving (2 + √3)² (a direct consequence of Koide 1982);
+tetrahedral flavour symmetry (Ma and Rajasekaran 2001). Ours: the core-Lean, choice-free proof that two tetrahedral
+turns about different axes, added in both orders, always give a hop of size √2 and so Koide's 2/3, and the fixed
+miss at 15°.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py); round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py); round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -1852,6 +1931,10 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
   Scientific (1996).
 - C. Furey, "Standard model physics from an algebra?", PhD thesis, University of Waterloo (2016), arXiv:1611.09182;
   "Three generations, two unbroken gauge symmetries, and one eight-dimensional algebra", Phys. Lett. B 785 (2018) 84.
+- P. Jordan, J. von Neumann and E. Wigner, "On an algebraic generalization of the quantum mechanical formalism",
+  Ann. of Math. 35 (1934) 29.
+- M. Dubois-Violette and I. Todorov, "Exceptional quantum geometry and particle physics II", Nucl. Phys. B 938 (2019)
+  751; arXiv:1808.08110 (2018).
 - C. A. Manogue and T. Dray, "Octonions, E6, and particle physics", J. Phys. Conf. Ser. 254 (2010) 012005.
 - L. Boyle, "The Standard Model, the exceptional Jordan algebra, and triality", arXiv:2006.16265 (2020).
 - A. B. Gillard and N. G. Gresnigt, "Three fermion generations with two unbroken gauge symmetries from the complex

@@ -148,6 +148,10 @@
      ratio at Q = 1/2 for every phase (`neighbour_meeting_gives_half`), and its rest rates keep the heaviest within
      three times the middle (`rest_rate_ratio_at_most_three`). Miss kept: the meeting fixes the ratio, at the wrong
      value.
+  AG. Round 35. The right angle: two tetrahedral turns about different axes, taken in both orders and added, always
+     give a hop of size √2 (`tetrahedral_turns_meet_at_right_angles`), and a turn with its own inverse stays 2
+     (`tetrahedral_turn_stays_two`), so Koide's c² = 2n holds with no number tuned. Forced fit kept: adding both
+     orders is a reading picked with the target in view; the phase it gives, 15°, misses the leptons' 12.73°.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2773,5 +2777,47 @@ theorem rest_rate_ratio_at_most_three (φ : Int) (h0 : 0 ≤ φ) (h1 : φ ≤ 60
   constructive_linarith
 
 end GenerationRing
+
+/-! ## AG. Round 35: the right angle (Dec 20, 2026)
+
+Generations carry tetrahedral turns (round 27's whole turns of order three), one axis each. The hop from one
+generation to another is read as both orders of the two turns added, ab̄ + b̄a, which is twice their symmetric (Jordan)
+product; the stay is the same rule with a turn and itself. Coordinates are doubled, as in round 22, so every turn is
+whole: a doubled turn has size² 4 and a product of two has size² 16. -/
+
+section RightAngle
+
+/-- The eight tetrahedral turns of order three, (−1 ± i ± j ± k)/2, doubled. -/
+def doubledThirdTurns : List Quat :=
+  [((-1, 1), (1, 1)), ((-1, 1), (1, -1)), ((-1, 1), (-1, 1)), ((-1, 1), (-1, -1)),
+   ((-1, -1), (1, 1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, 1)), ((-1, -1), (-1, -1))]
+
+/-- Quaternion sum. -/
+def quatAdd (x y : Quat) : Quat := ((x.1.1 + y.1.1, x.1.2 + y.1.2), (x.2.1 + y.2.1, x.2.2 + y.2.2))
+
+/-- Two turns about the same axis (the same three-part direction, up to sign). -/
+def sameAxis (x y : Quat) : Bool :=
+  decide ((x.1.2, x.2.1, x.2.2) = (y.1.2, y.2.1, y.2.2)) ||
+  decide ((x.1.2, x.2.1, x.2.2) = (-y.1.2, -y.2.1, -y.2.2))
+
+/-- Both orders added: xy + yx, twice the symmetric (Jordan) product. -/
+def bothOrders (x y : Quat) : Quat := quatAdd (GainLose.dmul (-1) x y) (GainLose.dmul (-1) y x)
+
+/-- **Different tetrahedral turns meet at right angles.** Plain words: take two tetrahedral turns about different axes;
+going by one then the other, and the other way round, gives two routes at right angles, so their sum has size √2,
+never 0 or 2. Formally: on the doubled turns, |ab̄ + b̄a|² = 32 = 16·2 whenever a and b have different axes. -/
+theorem tetrahedral_turns_meet_at_right_angles :
+    doubledThirdTurns.all (fun a => doubledThirdTurns.all (fun b =>
+      sameAxis a b || decide (GainLose.dnorm (-1) (bothOrders a (quatConj b)) = 32))) = true := by decide
+
+/-- **A turn with itself stays 2.** Plain words: the same rule applied to a turn and itself gives aā + āa = 2: the stay.
+Formally: on the doubled turns, aā + āa = 8 = 4·2. -/
+theorem tetrahedral_turn_stays_two :
+    doubledThirdTurns.all (fun a => decide (bothOrders a (quatConj a) = ((8, 0), (0, 0)))) = true := by decide
+
+/-- **So Koide's quotient is 2/3.** With stay 2 and hops of size² 2, `koide_iff_hop_size` holds: 2² = 2·2. -/
+theorem tetrahedral_hop_gives_koide : 3 * (3 * (2 * 2) + 6 * 2) = (2 * (9 * (2 * 2)) : Int) := by decide
+
+end RightAngle
 
 end OwnZeroTick

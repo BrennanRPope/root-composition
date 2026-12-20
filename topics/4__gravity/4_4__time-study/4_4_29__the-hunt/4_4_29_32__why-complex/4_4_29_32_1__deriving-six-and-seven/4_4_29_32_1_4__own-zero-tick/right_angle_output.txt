@@ -1,0 +1,9 @@
+hop size^2 from both orders added, over all 24 x 24 whole turns: {Fraction(0, 1): 24, Fraction(2, 1): 384, Fraction(4, 1): 168}
+tetrahedral turns of order three (8): same axis -> size^2, different axes -> size^2: {(True, Fraction(4, 1)): 16, (False, Fraction(2, 1)): 48}
+a turn with itself (the stay): {(Fraction(2, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))}
+three-generation tables from three different axes: 32
+  levels (np.float64(-0.0), np.float64(1.267949), np.float64(4.732051)) for 24 of them; Koide's quotient (signed) = 0.66667
+  levels (np.float64(-0.44949), np.float64(2.0), np.float64(4.44949)) for 8 of them; Koide's quotient (signed) = 0.66667
+the common kind: masses 0 : 1 : 13.9282 (2 + sqrt 3)^2 = 13.9282; phase 15.0000 degrees
+observed: masses 1 : 206.8 : 3477.2 (muon to tau 16.82); phase 12.7329 degrees
+the other kind has a negative level -0.44949: as masses 1 : 19.8 : 98.0, unsigned Koide quotient 0.5042
