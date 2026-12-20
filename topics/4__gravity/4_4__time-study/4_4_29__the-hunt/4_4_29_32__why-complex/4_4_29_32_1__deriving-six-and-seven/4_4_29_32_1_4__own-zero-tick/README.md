@@ -52,7 +52,9 @@ two readings (Dec 20, 2026); round 38 finds a different centre moves the sedenio
 them, while two neighbouring centres read together always give the undo back (Dec 20, 2026); round 39 derives three
 different axes from a whole-turn cycle between generations, but the tables it gives sit at 30° with a negative level,
 not round 35's 15° (Dec 20, 2026); round 40 adds the tetrahedron's mirrors and finds they keep no table, so they don't
-pick the 15° tables, which are the ones with no symmetry at all (Dec 20, 2026).**
+pick the 15° tables, which are the ones with no symmetry at all (Dec 20, 2026); round 41 puts round 30's tick
+difference between generations: it reverses one generation but stops another, giving Koide's quotient 8/9, never the
+15° tables (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1885,6 +1887,48 @@ completes colour's eight, and a generation that ticks the other way would be a g
 whether a tick difference between generations reverses exactly one of them is the next step that could take the flag
 off.
 
+## Round 41: a tick difference between generations (Dec 20, 2026)
+
+The question: round 40 found that the 15° tables need one generation reversed alone, which no motion of the
+tetrahedron does. Rounds 30 and 31 found one piece that does tell a triplet's members apart: a tick difference, member
+g ticked g·d more times than member 0. Put the same tick difference between generations: does it reverse just one of
+them and reach the 15° tables, with nothing chosen by hand?
+
+**Result. No: a tick difference does reverse one generation, but it also stops another, and the tables it gives have
+Koide's quotient 8/9, never the 15° kind. A third-turn has only three tick states: ticked twice it is its own reverse,
+and ticked three times it is no turn (`third_turn_ticked_twice_reverses`). Three generations ticked n, n + d and n + 2d
+times with a tick difference d therefore land on all three states: one turned, one reversed, one stopped
+(`tick_difference_stops_one`). The stopped generation's hops to the others have size² 4, not 2, and every such table
+has quotient 8/9 (`tick_difference_gives_eight_ninths`). With no tick difference the tables are round 39's 30° kind.
+Round 35's 15° tables, with all three generations turning and one reversed, never come out
+([tick_generations.py](tick_generations.py)).**
+
+![Left: a third-turn's three tick states: no turn, the turn, the turn reversed. Middle: three generations ticked n,
+n + d, n + 2d: one turned, one reversed, one stopped. Right: Koide's quotient: 2/3 with no tick difference (round 39's
+30° tables), 8/9 with one; the 15° tables never appear](figures/tick_generations.png)
+
+159. **Three tick states.** A third-turn a ticked twice is ā, its reverse, and ticked three times is no turn
+    (`third_turn_ticked_twice_reverses`).
+    *Picture:* the left panel.
+160. **The tick difference covers all three.** With d = 1 or 2, the tick counts n, n + d, n + 2d leave three different
+    remainders on division by three (`tick_difference_stops_one`), so one generation turns, one is reversed, one
+    stops.
+    *Picture:* the middle panel.
+161. **The quotient is 8/9.** A stopped generation meets a turning one with a hop of size² 4 (both orders of 1 and a
+    third-turn add to twice the turn); with stays of 2 and hops 4, 4 and 2, Koide's quotient is 32/36 = 8/9 in every
+    case (`tick_difference_gives_eight_ninths`; levels −0.64, 1.14, 5.50 in
+    [tick_generations_output.txt](tick_generations_output.txt)).
+    *Picture:* the right panel.
+
+**Quark check (a check only).** Not about quarks; round 30's tick difference among a triplet's members is unchanged.
+
+**Misses kept.** *Reverses one, stops one:* a third-turn's three tick states mean a tick difference can't reverse one
+generation without stopping another. *No 15° tables:* the flag on round 35 stays.
+
+**What it could become.** The trouble is that a third-turn has only three tick states. A turn with more states, such
+as round 31's finer grains, whose powers never repeat, would let a tick difference reverse one generation without
+stopping another; whether that also picks the 15° tables is open, and it is where round 42's harmonics test starts.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1985,6 +2029,8 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AM: doubled whole quaternions, exact; the tick difference between generations in round 30's form (member g
+  ticked g·d more times); levels in Python, floating point.
 - Section AL: doubled whole quaternions, exact; the 32 tables and 12 turns listed explicitly; a mirror acts on a turn
   as −nqn/|n|²; motions act on all three generations together (a reading of a symmetry).
 - Section AK: doubled whole quaternions, exact; the cycle between generations taken as a whole third-turn (a
@@ -2191,11 +2237,13 @@ proofs that the cycle gives three axes and always the tables with third invarian
 30° with masses 1 : 19.8 : 98. Known (round 40): the full tetrahedral group with reflections, and axial vectors
 reversing under reflection (standard). Ours: the core-Lean, choice-free proofs that no motion with a mirror keeps a
 three-generation table and that the 15° tables have no symmetry, with the miss that mirrors don't pick them.
+Known (round 41): elementary (a third-turn has order three). Ours: putting the theory's tick difference between
+generations, and the core-Lean, choice-free proof that it always gives Koide's quotient 8/9.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py); round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py); round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

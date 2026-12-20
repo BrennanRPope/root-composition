@@ -173,6 +173,10 @@
      mirror keeps any three-generation table (`no_mirror_keeps_a_table`), and round 35's 15° tables are kept by no
      motion at all (`mixed_tables_have_no_symmetry`). Miss kept: the mirrors don't pick the 15° tables; they are the
      tables with no symmetry, reached only by mirroring one generation alone.
+  AM. Round 41. A tick difference between generations: a third-turn ticked twice is its reverse and three times is no
+     turn (`third_turn_ticked_twice_reverses`), so round 30's tick difference between three generations reverses one
+     but stops another (`tick_difference_stops_one`), and every such table has Koide's quotient 8/9
+     (`tick_difference_gives_eight_ninths`). Miss kept: the tick never gives the 15° tables.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3107,5 +3111,53 @@ theorem mixed_tables_have_no_symmetry :
       decide (traceCube t.1 t.2.1 t.2.2 = 6144) || !keepsTriple (conjugateBy u) t ||
         (decide (conjugateBy u t.1 = t.1) && decide (conjugateBy u t.2.1 = t.2.1)))) = true := by decide +kernel
 end AddingTheMirror
+
+/-! ## AM. Round 41: a tick difference between generations (Dec 20, 2026)
+
+Rounds 30 and 31 found that one tick difference between a triplet's members completes colour's eight: member g is
+ticked g·d more times than member 0. Here the same tick difference is put between generations: generation g carries
+its cycle turn (round 39) ticked n + g·d times. Doubled coordinates as in round 35. -/
+
+section TickBetweenGenerations
+
+/-- A doubled third-turn ticked n times: no turn, the turn, or the turn twice. -/
+def tickTurn (a : Quat) (n : Nat) : Quat :=
+  if n % 3 = 0 then ((2, 0), (0, 0)) else if n % 3 = 1 then a else halveQuat (GainLose.dmul (-1) a a)
+
+/-- **Ticked twice, a third-turn reverses; three times, it stops.** Plain words: a third of a turn done twice is the
+same axis turned the other way, and done three times is no turn at all. Formally: on the doubled third-turns,
+a·a / 2 = ā and a·a·a = 8 (eight times no turn). -/
+theorem third_turn_ticked_twice_reverses :
+    doubledThirdTurns.all (fun a => decide (halveQuat (GainLose.dmul (-1) a a) = quatConj a) &&
+      decide (GainLose.dmul (-1) (GainLose.dmul (-1) a a) a = ((8, 0), (0, 0)))) = true := by decide
+
+/-- **A tick difference stops one generation.** Plain words: with three generations ticked n, n + d and n + 2d times
+and d not a multiple of three, one of the three tick counts is a multiple of three, so that generation carries no
+turn. Formally: for n in 0..2 and d in 1..2, one of n, n + d, n + 2d is divisible by 3. -/
+theorem tick_difference_stops_one :
+    [0, 1, 2].all (fun n => [1, 2].all fun d =>
+      decide (n % 3 = 0) || decide ((n + d) % 3 = 0) || decide ((n + 2 * d) % 3 = 0)) = true := by decide
+
+/-- The trace of a three-generation table (sum of the stays' real parts). -/
+def tableTrace (a b c : Quat) : Int := (massEntry a a).1.1 + (massEntry b b).1.1 + (massEntry c c).1.1
+
+/-- The sum of the sizes² of a three-generation table's entries. -/
+def tableSquares (a b c : Quat) : Int :=
+  let t := [a, b, c]
+  (t.flatMap fun x => t.map fun y => GainLose.dnorm (-1) (massEntry x y)).foldr (· + ·) 0
+
+/-- **Every tick-difference table has Koide's quotient 8/9.** Plain words: with one generation stopped, its hops to
+the others have size² 4, not 2, and the quotient is 8/9, never Koide's 2/3. Formally: for every cycle orbit and every
+tick difference d in 1..2, 9 · (sum of sizes²) = 8 · trace². -/
+theorem tick_difference_gives_eight_ninths :
+    doubledThirdTurns.all (fun s => doubledThirdTurns.all (fun a => sameAxis s a ||
+      ([0, 1, 2].all fun n => [1, 2].all fun d =>
+        let t0 := tickTurn a n
+        let t1 := tickTurn (conjugateBy s a) (n + d)
+        let t2 := tickTurn (conjugateBy s (conjugateBy s a)) (n + 2 * d)
+        decide (9 * tableSquares t0 t1 t2 = 8 * (tableTrace t0 t1 t2 * tableTrace t0 t1 t2))))) = true := by
+  decide +kernel
+
+end TickBetweenGenerations
 
 end OwnZeroTick

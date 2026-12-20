@@ -589,3 +589,4 @@ K587	Axiom 1's pair pick, read for values that don't commute, forces the symmetr
 K588	A different centre moves the sedenion zero divisors but can't remove them; two neighbouring centres read together give the undo back for every pair	1		
 K589	Generations related by a whole-turn cycle carry three different axes, but their tables sit at 30° with a negative level (masses 1:19.8:98), never round 35's 15° kind	1		
 K590	The tetrahedron's mirrors keep no three-generation table, so they don't pick round 35's 15° tables, which have no symmetry at all	1		
+K591	Round 30's tick difference, put between generations, reverses one but stops another, giving Koide's quotient 8/9, never round 35's 15° tables	1		

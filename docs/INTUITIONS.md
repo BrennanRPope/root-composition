@@ -45,7 +45,8 @@ the idea was already in print, so that nobody reads a match with the literature 
   copies span two directions, so at most two masses. Round 37 derived round 35's "both orders added" from axiom 1's
   pair pick; two readings stay flagged. Round 39 derived three different axes from a whole-turn cycle between generations,
   but those tables sit at 30° with a negative level, not the 15° kind. Round 40 added the tetrahedron's mirrors: they
-  keep no table, and the 15° tables are the ones with no symmetry at all.
+  keep no table, and the 15° tables are the ones with no symmetry at all. Round 41 put the tick difference between
+  generations: it reverses one but stops another, quotient 8/9.
 - *Known:* colour as the octonion symmetries fixing one unit, and a singlet plus triplet as one generation (Günaydin
   and Gürsey 1973; Dixon 1994; Furey 2016, 2018); three generations from the sedenions (Gillard and Gresnigt 2019).
   Octonions as the cells of the theory's tick, read through its own doubling, would be new.
@@ -1728,7 +1729,7 @@ Bell at the heart and the cosine derived.**
 - **Getting around zero by changing the centre**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round
   38).
 - **An octonion fabric: cells that don't group**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds
-  32 to 40).
+  32 to 41).
 - **Something below quarks, behaving more continuously**, Dec 20, 2026 (full entry under Dec 20 above; partly
   tested in round 30).
 - **Matter as a snowflake: small held shapes packing into larger ones, in levels**, Dec 20, 2026 (full entry under Dec 20

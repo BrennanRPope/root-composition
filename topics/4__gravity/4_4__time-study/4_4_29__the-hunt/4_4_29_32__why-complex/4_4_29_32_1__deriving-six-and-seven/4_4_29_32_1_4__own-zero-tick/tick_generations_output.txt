@@ -1,0 +1,5 @@
+no tick difference: 0 generation(s) with no turn; levels (-0.4495, 2.0, 4.4495) quotient 2/3 - 96 choices
+no tick difference: 3 generation(s) with no turn; levels (0.0, 0.0, 6.0) quotient 1.0 - 48 choices
+tick difference 1: 1 generation(s) with no turn; levels (-0.64, 1.1354, 5.5047) quotient 8/9 - 144 choices
+tick difference 2: 1 generation(s) with no turn; levels (-0.64, 1.1354, 5.5047) quotient 8/9 - 144 choices
+round 35's 15-degree levels (0, 3 - sqrt 3, 3 + sqrt 3) never appear
