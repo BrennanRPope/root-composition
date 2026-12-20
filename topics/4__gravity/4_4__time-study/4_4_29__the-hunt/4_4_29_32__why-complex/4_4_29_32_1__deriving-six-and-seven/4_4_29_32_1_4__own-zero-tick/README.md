@@ -33,7 +33,8 @@ chosen number, picks equal sizes and, on a plane, hexagons (Dec 20, 2026); round
 packing and finds the theory's whole turns are exactly the tetrahedron's 12 turns, which give triplets of equal
 masses but not three different ones (Dec 20, 2026); round 28 proves that turning by whole turns between cells
 can't split a triplet three ways, and places the observed leptons on Koide's form between the phases whole turns
-allow (Dec 20, 2026).**
+allow (Dec 20, 2026); round 29 proves that tetrahedra never close around an edge and finds that the leftover turn
+still can't split a triplet three ways, nor reach the lepton ratios as a phase (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1228,6 +1229,58 @@ happens where cells can't pack flat: five regular tetrahedra around an edge leav
 of tetrahedra close up only in curved space (the 600-cell). A loop around such a gap turns by an angle that is not a
 whole turn. Whether the families' phase could come from that is a lead, not a result.
 
+## Round 29: the gap around an edge of tetrahedra (Dec 20, 2026)
+
+The question: three different masses need a phase whole turns don't have (round 28). Regular tetrahedra can't fill
+space alone: five around an edge leave a gap of about 7.36°, and a loop around that edge comes back turned by the gap,
+a turn that isn't whole. Does it give the missing phase? The quarks are held as a later layer and used here only as
+a check on each step.
+
+**Result. The gap is real and never closes, but it doesn't give the missing phase. No number of regular tetrahedra
+closes around an edge (`tetrahedra_never_close`, proved in whole numbers for every number of them), so the leftover
+turn is never whole. But as a turn of space it still acts on a triplet with a phase 1 and a mirror pair, so it gives
+at most two masses, as every turn of space does (round 28's argument holds for any angle). Read instead as a common
+phase in Koide's form, the gap, half of it, a third of it and twice it give 1 : 10 : 287, 1 : 3 : 125, 1 : 2 : 100 and
+1 : 15 500 : 221 000, not 1 : 207 : 3477 ([gap_phase.py](gap_phase.py)); the observed phase, 12.73°, lies between the
+gap and twice the gap and matches neither.**
+
+![Left: five regular tetrahedra around an edge seen end on, leaving a gap of 7.36°. Middle: for 1 to 60 tetrahedra,
+how far their total angle is from a whole half turn: never zero. Right: Koide's form against the phase, with the
+phases the gap supplies dotted and the observed leptons' phase dashed](figures/edge_gap.png)
+
+105. **Whole numbers for the dihedral angle.** The angle between two faces of a regular tetrahedron has cosine 1/3,
+    so three times its turn is 1 + 2√2·i. Writing a + b√2·i as the pair (a, b), each more tetrahedron multiplies by it:
+    (a, b) goes to (a − 4b, 2a + b) (`dihedralStep`).
+    *Picture:* each coloured wedge in the left panel is one such step.
+106. **It never closes.** After one or more steps, a + b is a multiple of 3 and b isn't (`dihedral_invariant`), so b
+    is never 0 and the total turn is never a whole number of half turns (`tetrahedra_never_close`). One argument
+    covers every number of tetrahedra.
+    *Picture:* no bar in the middle panel reaches zero.
+107. **A turn of space still can't split three ways.** The loop's leftover turn is about the edge; on a triplet it
+    has the phase 1 along the edge and θ, −θ across it, and θ and −θ tick alike: at most two masses, whatever θ is.
+108. **Phases from the gap miss.** Read as the common phase δ in Koide's form (r = √2), the gap θ = 7.356°, θ/2 (a
+    spinor turns by half), θ/3 (one hop of a loop of three) and 2θ give the ratios above
+    ([gap_phase_output.txt](gap_phase_output.txt)). These four were chosen before computing as the ones the geometry
+    supplies; none is near 12.733°.
+    *Picture:* the dotted lines in the right panel, none on the dashed one.
+
+**Checked against quarks (held as a later layer).** *Colour:* the threefold label from round 27 survives the gap
+unchanged: the gap turn is about one edge and does not mix the three labels into three masses, so it says nothing new
+about colour. *Thirds of charge:* the gap's angle is not a third of a whole turn, so it gives no charges in thirds. If
+each part's charge in thirds were locked to its threefold label, a group would have a whole charge exactly when its
+labels cancel (three quarks, or a quark and an antiquark), the known rule; that lock is not derived here. *Three per group:* nothing in the gap picks groups of three.
+
+**Misses kept.** *No three-way split:* the gap, like every turn of space, leaves a mirror pair. *No lepton phase:* the
+four phases the gap supplies miss. *Curved space:* packings of tetrahedra close only in curved space (the 600-cell);
+that route needs numbers with the golden ratio, which are not whole, and is not tried. *Choice of readings:* reading
+the gap as a phase in Koide's form is a reading; other readings were not tried.
+
+**What it could become.** Every route tried for three masses (whole turns, turns between cells, the gap) runs into
+the same wall: a turn of space gives a value and a mirror pair. Three masses need something that is not a turn of
+space, such as a phase shared by the whole triplet that tells a phase from its mirror (a handedness), or values with
+more parts than the quaternions (the octonions, which round 21's number-system rule reaches next, and where colour's
+continuous symmetry is known to sit).
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1312,6 +1365,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AA: whole numbers; the dihedral turn written as 1 + 2√2·i times 1/3, kept as whole pairs (a, b) for
+  a + b√2·i; the phase readings (round 29) are floating point with r = √2, and the four phases were fixed before
+  computing.
 - Round 26 (numerical only, no new Lean): shared walls move to lower the total rest rate (a settling rule assumed, not
   the tick); tiles are Voronoi cells of the square, triangular, cubic, face-centred and body-centred lattices, made of
   grid cells, with mirror cells outside; round 20's edge tick inside (strength 1/2 on a plane, 1/3 in three
@@ -1426,12 +1482,17 @@ Known (round 28): a uniform turn on every link is a gauge choice and can be remo
 1974); a real rotation's eigenvalues are 1 and a conjugate pair (standard); Koide's form with r = √2 and its phase
 (Koide 1982; Brannen 2006); geometric frustration of tetrahedral packing and its curved-space resolution, the 600-cell
 (Coxeter 1973; Nelson 1983; Sadoc and Mosseri 1999). Ours: the core-Lean, choice-free proofs for the theory's own
-whole turns, and the miss that they give at most two masses on a triplet.
+whole turns, and the miss that they give at most two masses on a triplet. Known (round 29): the dihedral angle of the
+regular tetrahedron, arccos(1/3), is not a rational multiple of a turn, so tetrahedra never close around an edge (a
+consequence of Niven's theorem on rational angles with rational cosines; the gap as the source of frustration in
+tetrahedral packing, Nelson 1983); colour's symmetry SU(3) as the turns of the octonions that fix one direction
+(Günaydin and Gürsey 1973). Ours: the core-Lean, choice-free whole-number proof that the gap never closes, and the
+misses that its turn gives at most two masses and its phases miss the lepton ratios.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py); round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py); round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -1456,6 +1517,8 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
 - U. Nzongani, N. Eon, I. Márquez-Martín, A. Pérez, G. Di Molfetta and P. Arrighi, "Dirac quantum walk on
   tetrahedra", arXiv:2404.09840 (2024).
 - C. A. Brannen, "The lepton masses", preprint (2006).
+- M. Günaydin and F. Gürsey, "Quark structure and octonions", J. Math. Phys. 14 (1973) 1651.
+- I. Niven, *Irrational Numbers*, Carus Mathematical Monographs 11 (1956).
 - H. S. M. Coxeter, *Regular Polytopes*, 3rd ed., Dover (1973).
 - D. R. Nelson, "Order, frustration, and defects in liquids and glasses", Phys. Rev. B 28 (1983) 5515.
 - J.-F. Sadoc and R. Mosseri, *Geometrical Frustration*, Cambridge (1999).

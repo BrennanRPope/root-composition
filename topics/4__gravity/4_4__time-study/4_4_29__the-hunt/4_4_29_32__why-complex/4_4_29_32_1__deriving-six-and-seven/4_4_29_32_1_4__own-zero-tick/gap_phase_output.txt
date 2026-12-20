@@ -1,0 +1,6 @@
+gap theta = 7.3561 degrees
+  theta                        delta =   7.356 degrees:  1 : 10.3 : 286.7
+  theta / 2                    delta =   3.678 degrees:  1 : 2.987 : 124.9
+  theta / 3                    delta =   2.452 degrees:  1 : 2.058 : 100.1
+  2 theta                      delta =  14.712 degrees:  1 : 1.551e+04 : 2.211e+05
+  observed leptons (round 28)  delta =  12.733 degrees:  1 : 206.9 : 3480

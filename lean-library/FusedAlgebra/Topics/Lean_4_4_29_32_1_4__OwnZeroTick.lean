@@ -124,6 +124,9 @@
   Z. Round 28. Turning between cells: a turn at every hop is one common turn of the whole state (`hopTurn_repeat`),
      and every whole turn has order two or three (`whole_turns_order_two_or_three`), so its phases on a triplet give
      at most two rest rates. Miss kept: whole turns between cells can't split a triplet three ways.
+  AA. Round 29. The gap around an edge of tetrahedra: no number of tetrahedra ever closes around an edge
+     (`tetrahedra_never_close`), so the leftover turn is never whole. Miss kept: as a turn of space it still gives a
+     triplet at most two masses, and phases taken from it don't reach the lepton ratios.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2484,5 +2487,47 @@ theorem whole_turns_order_two_or_three :
       axesQuat.all (fun x => decide (turnBy u (turnBy u (turnBy u x)) = scaleQuat 64 x))) = true := by decide
 
 end TurnBetween
+
+/-! ## AA. Round 29: the gap around an edge of tetrahedra (Dec 20, 2026)
+
+Round 28 found that three different masses need a phase whole turns don't have. Regular tetrahedra alone don't fill
+space: around an edge they always leave a gap. Here: that the gap never closes, proved in whole numbers. -/
+
+section EdgeGap
+
+/-- One more tetrahedron around an edge: multiply by the turn of its dihedral angle, written as 1 + 2√2·i (three
+times the turn, whose cosine is 1/3). A pair (a, b) stands for a + b√2·i, so everything stays whole. -/
+def dihedralStep (v : Int × Int) : Int × Int := (v.1 - 4 * v.2, 2 * v.1 + v.2)
+
+/-- n tetrahedra around an edge: the dihedral turn taken n times, times 3ⁿ. -/
+def dihedralPow : Nat → Int × Int
+  | 0 => (1, 0)
+  | n + 1 => dihedralStep (dihedralPow n)
+
+/-- After one or more tetrahedra, a + b is a multiple of 3 and b is not. Taking one more keeps both: the new sum is
+3a − 3b, and the new b is 2(a + b) − b. -/
+theorem dihedral_invariant (n : Nat) :
+    3 ∣ (dihedralPow (n + 1)).1 + (dihedralPow (n + 1)).2 ∧ ¬ 3 ∣ (dihedralPow (n + 1)).2 := by
+  induction n with
+  | zero => exact ⟨⟨1, by decide⟩, by decide⟩
+  | succ n ih =>
+    obtain ⟨⟨c, hc⟩, hb⟩ := ih
+    show 3 ∣ (dihedralStep (dihedralPow (n + 1))).1 + (dihedralStep (dihedralPow (n + 1))).2 ∧
+      ¬ 3 ∣ (dihedralStep (dihedralPow (n + 1))).2
+    generalize dihedralPow (n + 1) = v at hc hb ⊢
+    simp only [dihedralStep]
+    refine ⟨⟨v.1 - v.2, by constructive_linarith⟩, fun ⟨d, hd⟩ => hb ⟨2 * c - d, by constructive_linarith⟩⟩
+
+/-- **No number of tetrahedra closes around an edge.** Plain words: put regular tetrahedra face to face around one
+edge, as many as you like; their angles never add up to a whole number of half turns, so a gap or an overlap is always
+left (five leave a gap of about 7.36°), and the leftover turn is never a whole turn. Formally: the dihedral turn taken
+n + 1 times has a nonzero √2·i part, so it is never real, for every n. -/
+theorem tetrahedra_never_close (n : Nat) : (dihedralPow (n + 1)).2 ≠ 0 := by
+  intro h
+  have := (dihedral_invariant n).2
+  rw [h] at this
+  exact this ⟨0, rfl⟩
+
+end EdgeGap
 
 end OwnZeroTick
