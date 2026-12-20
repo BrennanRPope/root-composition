@@ -78,12 +78,12 @@ and the heat map shows which pairs fail to commute (white is zero).*
 Check A1 makes the table exact. A3 adds the spacetime each number system gives, from the determinant
 t² − z² − |w|² of a 2×2 Hermitian value:
 
-| Number system | Motions keeping an axis | Commute? | Turns among them | Spacetime |
+| Number system | Motions keeping an axis | Commute? | Elliptic turns (rotations) among them | Spacetime |
 |---|---|---|---|---|
 | real | 1 | yes | 0 | 2 + 1 |
 | **complex** | **2** | **yes** | **1** | **3 + 1** |
-| split-complex | 2 | yes | 0 (two boosts) | 2 + 2 |
-| dual | 2 | yes | 0 (a boost and a slide) | degenerate (a null direction) |
+| split-complex | 2 | yes | 0 (two Lorentz boosts, hyperbolic turns) | 2 + 2 |
+| dual | 2 | yes | 0 (a Galilean boost, a parabolic turn, and a slide) | degenerate (a null direction) |
 | quaternion | 7 | no | 6 | 5 + 1 |
 | octonion | no group | no | | 9 + 1 (Kugo and Townsend) |
 

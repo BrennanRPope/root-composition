@@ -10,13 +10,13 @@ Repeat one landscape law with a fixed step `x`:
 determinant `1 + k * x + q * x ^ 2`. Its discriminant is `x ^ 2 * (k ^ 2 - 4 * q)`
 (`step_disc`), so for every step size it is
 
-* hyperbolic (two walls, the orbit settles) when `4 * q < k ^ 2`,
-* parabolic (one double wall) on the border `4 * q = k ^ 2`,
-* a turn (the orbit lingers, spills through infinity, comes round) when `4 * q > k ^ 2`.
+* a hyperbolic turn (two walls, the orbit settles) when `4 * q < k ^ 2`,
+* a parabolic turn (one double wall) on the border `4 * q = k ^ 2`,
+* an elliptic turn (the orbit lingers, spills through infinity, comes round) when `4 * q > k ^ 2`.
 
 How far `a` moves in one step is `x * (1 + k * a + q * a ^ 2) / (1 - q * a * x)` (`step_gap`), and
 `4 * q * (1 + k * a + q * a ^ 2) = (2 * q * a + k) ^ 2 + (4 * q - k ^ 2)` (`wall_square`): on the
-turning side the slowest step is set by the distance to the border (`slowest_step`,
+elliptic side (the name `turning_never_stalls` keeps the older word) the slowest step is set by the distance to the border (`slowest_step`,
 `turning_never_stalls`).
 
 All of this is the standard classification of Möbius maps by trace squared over determinant and

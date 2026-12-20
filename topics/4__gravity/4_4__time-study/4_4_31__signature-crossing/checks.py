@@ -1,9 +1,9 @@
-"""Checks for 4.4.31: one chain composed across the turn-to-boost line (Delta = k^2 - 4d changes sign).
+"""Checks for 4.4.31: one chain composed across the elliptic-to-hyperbolic line (Delta = k^2 - 4d changes sign).
 
 The state of a chain is the pair (re, im) = re + im*eps (page 0.1.9). One step with element a on dials (k, d)
 multiplies it by 1 + a*eps in the number system eps^2 = k*eps - d:
     re' = re - d*a*im,   im' = im + a*re + k*a*im.
-Here the dials may change from step to step, so one chain can cross from turns (Delta < 0) to boosts (Delta > 0).
+Here the dials may change from step to step, so one chain can cross from elliptic turns (Delta < 0) to hyperbolic turns (Delta > 0).
 Exact checks use sympy (rational arithmetic); the continuum and Airy comparisons use mpmath.
 """
 import json
@@ -29,12 +29,12 @@ T = lambda kk, dd, x: sp.Matrix([[1, -dd*x], [x, 1 + kk*x]])   # the step on the
 # C1. The kind of a step is one global expression: trace^2 - 4 det = a^2 * Delta.
 M = T(k, d, a)
 check("C1", sp.expand(M.trace()**2 - 4*M.det() - a**2*Delta) == 0 and sp.expand(M.det() - N(k, d, a)) == 0,
-      "one step: det = 1 + ka + da^2 and trace^2 - 4 det = a^2 (k^2 - 4d); the sign of Delta alone picks turn / shear / boost")
+      "one step: det = 1 + ka + da^2 and trace^2 - 4 det = a^2 (k^2 - 4d); the sign of Delta alone picks an elliptic, parabolic or hyperbolic turn")
 
-# C2. Completing the square: 4d N(a) = (2da + k)^2 - Delta. On the turn side (Delta < 0, hence d > 0) N(a) > 0 for every a:
-#     a turn step can never stop the chain. On the boost side N vanishes at exactly the two null slopes.
+# C2. Completing the square: 4d N(a) = (2da + k)^2 - Delta. On the elliptic side (Delta < 0, hence d > 0) N(a) > 0 for every a:
+#     an elliptic step can never stop the chain. On the hyperbolic side N vanishes at exactly the two null slopes.
 check("C2", sp.expand(4*d*N(k, d, a) - ((2*d*a + k)**2 - Delta)) == 0,
-      "4d(1 + ka + da^2) = (2da + k)^2 - Delta: turn steps never hit a wall; boost steps only at the two null slopes")
+      "4d(1 + ka + da^2) = (2da + k)^2 - Delta: elliptic steps never hit a wall; hyperbolic steps only at the two null slopes")
 
 # C3. The chain's size is the product of the steps' norms, whatever dials each step uses (dials may differ per step).
 k1, d1, k2, d2, k3, d3 = sp.symbols('k1 d1 k2 d2 k3 d3')
@@ -47,7 +47,7 @@ P2 = T(k, d, a) * T(k, d, b)
 check("C4", sp.expand(P2.trace()**2 - 4*P2.det() - Delta*(a + b + k*a*b)**2) == 0,
       "two steps on one dial: trace^2 - 4 det = Delta (a o b)^2, the plane law's numerator")
 
-# C5. Boost side, centred dial (k = 0, d <= 0, a >= 0): the step maps the closed positive quadrant into itself.
+# C5. Hyperbolic side, centred dial (k = 0, d <= 0, a >= 0): the step maps the closed positive quadrant into itself.
 #     All four matrix entries are >= 0, so a state that has entered the cone between the null directions stays.
 m_, s_ = sp.symbols('m s', nonnegative=True)      # d = -m <= 0, a = s >= 0
 ok5 = all(sp.sympify(e).is_nonnegative for e in T(0, -m_, s_))
@@ -71,8 +71,8 @@ def sign_changes(xs):
     return sum(1 for u, v in zip(s, s[1:]) if (u > 0) != (v > 0))
 
 
-# C6. A chain that slides from turns to boosts: d(t) = 1 - t/L, crossing at t = L. Exact rationals.
-#     The state never blows up, it winds on the turn side, and past the crossing the slope changes sign at most once more.
+# C6. A chain that slides from elliptic to hyperbolic turns: d(t) = 1 - t/L, crossing at t = L. Exact rationals.
+#     The state never blows up, it winds on the elliptic side, and past the crossing the slope changes sign at most once more.
 a_step = Fr(1, 50)
 worst_after = 0
 finite = True
@@ -95,7 +95,7 @@ check("C6", finite and worst_after <= 1,
 mp.mp.dps = 30
 g = mp.mpf(1)
 def airy_fit_error(a_step, T0=-8, T1=1.5):
-    # start on the turn side (d = -g t > 0 for t < 0) with Ai's own values, so the exact solution is Ai(g^(1/3) t)
+    # start on the elliptic side (d = -g t > 0 for t < 0) with Ai's own values, so the exact solution is Ai(g^(1/3) t)
     s = g**(mp.mpf(1)/3)
     im, re = mp.airyai(s*T0), s*mp.airyai(s*T0, derivative=1)
     t, worst = mp.mpf(T0), mp.mpf(0)
@@ -111,7 +111,7 @@ check("C7", e2 < e1/3,
       f"chain vs Ai across the crossing: max error {mp.nstr(e1, 3)} at a = 0.01, {mp.nstr(e2, 3)} at a = 0.0025 (first order: a quarter of the step, about a quarter of the error)")
 
 # C8. What sits at the crossing: the turn-side phase zeta = (2/3) x^(3/2) is finite at the crossing, and the decaying
-#     (boost-side) solution leaves the crossing a quarter of a half-turn (pi/4) ahead: Ai(-x) ~ x^(-1/4) sin(zeta + pi/4)/sqrt(pi).
+#     (hyperbolic-side) solution leaves the crossing an eighth of a full turn (pi/4) ahead: Ai(-x) ~ x^(-1/4) sin(zeta + pi/4)/sqrt(pi).
 #     Known: the Airy connection formula (Jeffreys 1924, Kramers 1926; Maslov index 1/2 per turning point).
 x = mp.mpf(400)
 zeta = mp.mpf(2)/3 * x**mp.mpf(1.5)
@@ -124,10 +124,10 @@ offsets = [zn/mp.pi - n for n, zn in zip(range(1, 21), zeta_n)]
 check("C8", abs(lhs - rhs) < 1e-3 and abs(offsets[-1] + mp.mpf(0.25)) < 1e-3,
       f"connection formula holds to {mp.nstr(abs(lhs - rhs), 2)} at x = 400; n-th winding at phase (n - {mp.nstr(-offsets[-1], 4)})·pi -> (n - 1/4)·pi")
 
-# C9. The chain's own offsets: start on the boost side with the decaying pair and run toward the turns; count
+# C9. The chain's own offsets: start on the hyperbolic side with the decaying pair and run toward the elliptic side; count
 #     the turn-side windings against the phase zeta/pi. The offset tends to -1/4 at first order, as forward Euler must.
 def discrete_offset(a_step, X=30.0):
-    # run backwards in t from t = +4 (boost side) with Ai's values, i.e. the decaying solution, to t = -X
+    # run backwards in t from t = +4 (hyperbolic side) with Ai's values, i.e. the decaying solution, to t = -X
     h = mp.mpf(a_step)
     t = mp.mpf(4)
     im, re = mp.airyai(t), mp.airyai(t, derivative=1)
@@ -150,7 +150,7 @@ check("C9", abs(o2 + mp.mpf(0.25)) < abs(o1 + mp.mpf(0.25)) + 1e-9 and abs(o2 + 
 
 # C10. The simplest quantum-cosmology model has this crossing. de Sitter minisuperspace (units with the constant set to 1):
 #      psi'' = (a^2 - H^2 a^4) psi. Read as a chain, d(a) = H^2 a^4 - a^2: the dial crosses Delta = 0 once, at a = 1/H
-#      (a simple crossing: d'(1/H) = 2/H != 0), turns for a > 1/H (Lorentzian, oscillating) and boosts for a < 1/H (Euclidean).
+#      (a simple crossing: d'(1/H) = 2/H != 0), elliptic for a > 1/H (Lorentzian, oscillating) and hyperbolic for a < 1/H (Euclidean).
 #      Known: Hartle-Hawking 1983, Vilenkin 1982-84; the Airy form near a = 1/H is textbook.
 A, H = sp.symbols('A H', positive=True)
 dA = H**2*A**4 - A**2

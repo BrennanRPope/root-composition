@@ -172,7 +172,7 @@ for p, c, l in [(pa, "#1f4e9c", "a = 0.5"), (pb, "#2e8b57", "b = 1.2"), (pab, "#
 ax.axvline(1, color="#dddddd", ls="--", lw=1)
 ax.text(1.03, -0.45, "re = 1: where\nevery element sits", fontsize=8.5, color="#777777")
 ax.set_xlim(-0.6, 2.2); ax.set_ylim(-0.7, 2.3)
-ax.set_title("1. Compose: (a+b+kab)/(1−dab)\n= slope of (1, a)·(1, b): turns add", fontsize=10.5, loc="left")
+ax.set_title("1. Compose: (a+b+kab)/(1−dab)\n= slope of (1, a)·(1, b): log rulers add", fontsize=10.5, loc="left")
 
 # 2. Undo: the point that brings the ray back to slope 0 (the mirror across the axis when k = 0).
 ax = axs[1]
@@ -187,7 +187,7 @@ t = [i / 60 * 2 * math.pi for i in range(61)]
 r = math.hypot(*pa)
 ax.plot([r * math.cos(s) for s in t], [r * math.sin(s) for s in t], color="#dddddd", ls="--", lw=1)
 ax.set_xlim(-0.6, 2.2); ax.set_ylim(-1.4, 1.4)
-ax.set_title("2. Undo: −a/(1+ka)\n= the point whose turn cancels a's", fontsize=10.5, loc="left")
+ax.set_title("2. Undo: −a/(1+ka)\n= the point whose log ruler cancels a's", fontsize=10.5, loc="left")
 
 # 3. Aggregate: the state walks from (1, 0); each element turns and stretches it; read the slope once at the end.
 ax = axs[2]
@@ -255,10 +255,10 @@ arc(0.40, 0, ang[0], "#1f4e9c", "α", None, (0.52, 0.06))
 arc(0.66, 0, ang[1], "#2e8b57", "β", None, (0.70, 0.30))
 arc(1.00, 0, ang[2], "#c0392b", "α + β", None, (0.02, 1.12))
 ax.text(1.08, 2.6, "re = 1: where every\nelement sits", fontsize=10, color="#777777")
-ax.text(-1.25, -0.55, "turns add:  α + β\nlengths multiply:  |a|·|b|", fontsize=11.5, color="#333333")
+ax.text(-1.25, -0.55, "log rulers add:  α + β\nlengths multiply:  |a|·|b|", fontsize=11.5, color="#333333")
 ax.set_xlim(-1.3, 3.4); ax.set_ylim(-0.7, 4.6)
 ax.set_xlabel("re"); ax.set_ylabel("im")
-ax.set_title("Compose = multiply the points: the turns add, the answer is the slope", fontsize=12.5, loc="left")
+ax.set_title("Compose = multiply the points: the log rulers add, the answer is the slope", fontsize=12.5, loc="left")
 fig4.tight_layout()
 save_small(fig4, HERE / "core.png", dpi=100, bbox_inches="tight")
 
@@ -269,9 +269,9 @@ save_small(fig4, HERE / "core.png", dpi=100, bbox_inches="tight")
 # (e^(k·turn) − 1)/k on the project's own rule a + b + k·ab (d = 0). Figure 6 draws the same compose in each slice's
 # own plane, with its equation; the complex panel is the old core picture.
 SLICES = [  # name, k, d, read a turn back as a value, colour
-    ("complex, d = 1: turns", 0.0, 1.0, math.tan, "#1f4e9c"),
-    ("split, d = −1: boosts", 0.0, -1.0, math.tanh, "#c0392b"),
-    ("dual, d = 0: shears", 0.0, 0.0, lambda t: t, "#2e8b57"),
+    ("complex, d = 1: elliptic turns", 0.0, 1.0, math.tan, "#1f4e9c"),
+    ("split, d = −1: hyperbolic turns", 0.0, -1.0, math.tanh, "#c0392b"),
+    ("dual, d = 0: parabolic turns", 0.0, 0.0, lambda t: t, "#2e8b57"),
     ("own rule, k = 1, d = 0", 1.0, 0.0, lambda t: math.exp(t) - 1, "#8e44ad"),
 ]
 al, be = 0.4, 0.5          # the two turns; each slice reads them as its own values a and b
@@ -295,19 +295,19 @@ AU = (0.0, A[1] + U[1])
 for ax in (axh, axw):
     ax.axhline(0, color="#bbbbbb", lw=1, zorder=0)
     ax.axvline(0, color="#999999", lw=1.4, zorder=0)
-    ax.set_xlabel("turn  (an angle, a rapidity, a slope or a log of the lift, by slice)")
+    ax.set_xlabel("log ruler τ  (an angle, a rapidity, a slope or a log of the lift, by slice)")
     ax.set_ylabel("log of the size")
 arrow(axh, (0, 0), A, "#1f4e9c")
 arrow(axh, A, AB, "#2e8b57")
 arrow(axh, (0, 0), AB, "#c0392b", lw=2.8)
-axh.text(A[0] + 0.02, A[1] - 0.025, "a: turn α", color="#1f4e9c", fontsize=11)
-axh.text(AB[0] - 0.02, AB[1] + 0.015, "a ∘ b: turn α + β,\nsizes multiply", color="#c0392b", fontsize=11, ha="right")
-axh.text(AB[0] + 0.03, (A[1] + AB[1]) / 2 - 0.02, "then b: turn β", color="#2e8b57", fontsize=11)
+axh.text(A[0] + 0.02, A[1] - 0.025, "a: τ = α", color="#1f4e9c", fontsize=11)
+axh.text(AB[0] - 0.02, AB[1] + 0.015, "a ∘ b: τ = α + β,\nsizes multiply", color="#c0392b", fontsize=11, ha="right")
+axh.text(AB[0] + 0.03, (A[1] + AB[1]) / 2 - 0.02, "then b: τ = β", color="#2e8b57", fontsize=11)
 arrow(axh, (0, 0), U, "#8e44ad")
 arrow(axh, U, AU, "#1f4e9c", lw=1.3, ls="--")
 axh.scatter([0], [AU[1]], color="#8e44ad", s=40, zorder=4)
-axh.text(U[0], U[1] + 0.02, "undo of a: turn −α", color="#8e44ad", fontsize=11, ha="center")
-axh.text(0.02, AU[1] + 0.012, "a ∘ undo: turn 0, the value 0", color="#8e44ad", fontsize=10)
+axh.text(U[0], U[1] + 0.02, "undo of a: τ = −α", color="#8e44ad", fontsize=11, ha="center")
+axh.text(0.02, AU[1] + 0.012, "a ∘ undo: τ = 0, the value 0", color="#8e44ad", fontsize=10)
 axh.set_xlim(-0.7, 1.15); axh.set_ylim(-0.04, 0.3)
 axh.set_title("Compose adds the arrows; undo is the arrow back", fontsize=12, loc="left")
 
@@ -325,7 +325,7 @@ axw.plot([q[0] for q in walk], [q[1] for q in walk], "-o", color="#e67e22", ms=5
 for i, q in enumerate(walk[1:], 1):
     axw.text(q[0] + 0.02, q[1] + 0.012, "x" + "₁₂₃₄₅"[i - 1], fontsize=10, color="#e67e22")
 arrow(axw, (0, 0), walk[-1], "#c0392b", lw=2.2)
-axw.text(walk[-1][0] - 0.05, walk[-1][1] + 0.03, "aggregate: the turns summed", color="#c0392b", fontsize=10.5,
+axw.text(walk[-1][0] - 0.05, walk[-1][1] + 0.03, "aggregate: the log rulers summed", color="#c0392b", fontsize=10.5,
          ha="right")
 axw.text(cut[-1][0] + 0.03, cut[-1][1] - 0.035, "decompose: x₃ left out\n(grey)", color="#888888", fontsize=10.5)
 axw.set_xlim(-0.1, 1.85); axw.set_ylim(-0.04, 0.62)
@@ -347,9 +347,9 @@ for t_, lab in ((al, "α"), (be, "β"), (al + be, "α + β")):
     axr.text(t_, -1.15, lab, ha="center", fontsize=11)
 axr.axhline(0, color="#bbbbbb", lw=1, zorder=0)
 axr.set_xlim(-0.95, 1.65); axr.set_ylim(-1.3, 3.2)
-axr.set_xlabel("turn"); axr.set_ylabel("value")
+axr.set_xlabel("log ruler τ"); axr.set_ylabel("value")
 axr.legend(loc="upper left", fontsize=10, frameon=False)
-axr.set_title("Each slice reads the turn back as a value", fontsize=12, loc="left")
+axr.set_title("Each slice reads the log ruler back as a value", fontsize=12, loc="left")
 fig5.tight_layout()
 save_small(fig5, HERE / "hyperpolar.png", dpi=100, bbox_inches="tight")
 
@@ -417,7 +417,7 @@ save_small(fig6, HERE / "slices.png", dpi=100, bbox_inches="tight")
 
 # Figure 7 (grids.png): the Cartesian row. Composing with a multiplies every point (x, y) of the plane by the
 # point (1, a), a linear map, so a square grid goes to a grid of parallelograms. The slice decides the map's shape:
-# a turn and stretch (complex), a boost and stretch along the light lines (split), a shear (dual), and on the own rule a skew stretch
+# an elliptic turn and stretch (complex), a hyperbolic turn and stretch along the light lines (split), a parabolic turn (dual), and on the own rule a skew stretch
 # (one wall line held, the other stretched by 1 + k·a). The unit square (shaded) and the point (1, b) are followed through it.
 fig7, axs7 = plt.subplots(1, 4, figsize=(18, 4.9))
 gs = [i * 0.25 for i in range(-4, 9)]
@@ -444,7 +444,7 @@ for ax, (name, k, d, read, c) in zip(axs7, SLICES):
     ax.axhline(0, color="#bbbbbb", lw=1, zorder=0); ax.axvline(0, color="#bbbbbb", lw=1, zorder=0)
     ax.set_aspect("equal"); ax.set_xlim(-0.6, 2.0); ax.set_ylim(-0.6, 2.0)
     ax.set_xlabel("x"); ax.set_ylabel("y")
-    what = {"complex": "turn and stretch", "split": "boost and stretch", "dual": "shear", "own": "skew stretch"}[
+    what = {"complex": "elliptic turn and stretch", "split": "hyperbolic turn and stretch", "dual": "parabolic turn", "own": "skew stretch"}[
         name.split(",")[0].split()[0]]
     ax.set_title(f"{name.split(':')[0]}\ncompose with a = {a_:.2f}: a {what}", fontsize=10.5, loc="left")
 fig7.tight_layout()

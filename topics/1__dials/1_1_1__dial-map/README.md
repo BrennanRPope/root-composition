@@ -110,8 +110,8 @@ different centres (where order turns on). Rulecraft's history result lives in pa
 
 ![The plane with its parabola and placed laws](figures/fig4-kd-plane.png)
 
-*Figure 4. Every law (a + b + k·ab)/(1 − d·ab) is one point. Above the parabola k² = 4d the operation turns (no real wall);
-below it the operation saturates (two walls). Hirzebruch's χ_y genera lie on one line, from the Todd genus at the circle
+*Figure 4. Every law (a + b + k·ab)/(1 − d·ab) is one point. Above the parabola k² = 4d each step is an elliptic turn (no real wall);
+below it each step is a hyperbolic turn and the operation saturates (two walls). Hirzebruch's χ_y genera lie on one line, from the Todd genus at the circle
 operation to the Euler characteristic on the parabola. Placements from [`landscape/`](../../0__trunk/0_4_1__landscape/).*
 
 ## 6. Real benefits, each with what backs it

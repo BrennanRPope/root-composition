@@ -528,7 +528,7 @@ The two-dial law (a + b + k·ab)/(1 − d·ab) is associative, is the map x ↦ 
 
 - **Page:** [0.4.1-S](../topics/0__trunk/0_4_1__landscape/README.md) Landscape map of fused laws (write-up ready)
 - **Lean:** `LandscapeMap.assoc_num`, `LandscapeMap.assoc_den`, `SlopeIntercept.plane_law_as_map`, `LandscapeMap.units_num`, `LandscapeMap.units_den`, `LandscapeMap.discriminant`
-- **Importance 2 (unifies):** Base 2: one (k, d) plane holds rotations, shears and boosts, split by k² = 4d; known (Cayley–Klein, Yaglom).
+- **Importance 2 (unifies):** Base 2: one (k, d) plane holds elliptic, parabolic and hyperbolic turns (rotations, shears, boosts), split by k² = 4d; known (Cayley–Klein, Yaglom).
 - **Uses:** C01, C05
 - **Sources and notes:** Coleman and McGuinness 1991 (rational formal group laws); Lie and Klein's one-parameter Möbius groups. The associativity theorems are cross-multiplied polynomial identities over the integers
 

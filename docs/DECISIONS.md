@@ -58,6 +58,13 @@ within each group last. Changes to the axioms and core results have their own lo
   `LaplaceExpansionSetting` (Watson's lemma), `turned_slope_second_order` (Taylor remainder), `prime_power_congruence`
   (Fermat's little theorem), `doubleCopyTurnCoef` and `turn_coef_*` (Kerr–Schild coefficient), `nodal_scaling_derivative`
   (Euler operator), and page 9.2.5.4.11's file and namespace `ArctanAngle` (was Gregory angle).
+- **One name for the turn at every dial** (Dec 20, 2026). Multiplying by a size-one value of the dial's plane is a
+  **turn** at any dial; its kind is an **elliptic, parabolic or hyperbolic turn** by the sign of Δ = k² − 4d, the kind
+  word never standing alone. Rotation, shear, squeeze and boost are glosses only, and "boost" is used only when a chain
+  composes changes of frame. A step is a turn and a stretch (the size part, not a fourth kind), and a turn's amount is
+  its reading on the log ruler. Lean names keep their words; doc comments carry the kind. Reason: it is one operation at
+  different dial settings, so it gets one name with the dial as a qualifier; three nouns suggested three operations, and
+  "boost" read as a Lorentz boost where the chain composes no frames (4.4.31). See NAMING-COLLISIONS.md.
 
 ## Proofs and the proof language
 

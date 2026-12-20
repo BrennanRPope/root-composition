@@ -13,7 +13,7 @@ digits). Pictures: `figures.py` → `figures/`. Lean: `lean/Lean_3_5_3__Tunnelli
 
 ## What came out, in one paragraph
 
-A barrier is a **boost of our dial**: its reflection amplitude is twisted-boosts' half-velocity, with curvature −1.
+A barrier is a **hyperbolic turn of our dial** (the same matrix as a Lorentz boost, though nothing moves): its reflection amplitude is twisted-boosts' half-velocity, with curvature −1.
 Its lossless cousin, a two-mode mixer (beam splitter, Rabi pulse, polarizer), is the same thing on the sphere,
 curvature +1. Once you see that, one interference of two paths gives **three arithmetics at once**: at a fixed phase
 the amplitudes compose by our (k = 0, d = K) law and pick up a twist equal to half the triangle's area; averaged

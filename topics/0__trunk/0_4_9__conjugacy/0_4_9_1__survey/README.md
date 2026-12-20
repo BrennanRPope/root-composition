@@ -88,13 +88,13 @@ with the same (k, d) are one generator seen from two frames (P4; the frame is bu
 basis w, Xw). Rescaling the dial sends (k, d) to (sk, s²d), which keeps the sign of k² − 4d, so the kind is the sign
 (P3):
 
-- **k² > 4d:** two real eigenvalues, two copies of the operation side by side; the step is a stretch; it composes like
-  velocities.
-- **k² = 4d:** one repeated eigenvalue; plain addition; a shear.
-- **k² < 4d:** a complex pair; turning (tan addition) with a scale.
+- **k² > 4d:** two real eigenvalues, two copies of the operation side by side; the step is a hyperbolic turn with a stretch
+  (familiar as a squeeze); it composes like velocities.
+- **k² = 4d:** one repeated eigenvalue; plain addition; a parabolic turn (familiar as a shear).
+- **k² < 4d:** a complex pair; an elliptic turn (tan addition, familiar as a rotation) with a stretch.
 
-A graphics engine asks this question of every 2D transform: is it a turn, a shear or a stretch? The answer ignores
-the frame (G2).
+A graphics engine asks this question of every 2D transform: which kind of turn is it (elliptic, parabolic or
+hyperbolic; familiar as a rotation, a shear or a squeeze), and what stretch rides with it? The answer ignores the frame (G2).
 
 The perspective maps of a line, 2×2 matrices up to scale, are sorted by the same plane: tr²/det > 4 gives two fixed
 points, where the map is the operation's scaling with multiplier m and m + 1/m + 2 = tr²/det; = 4 gives one (addition);
@@ -130,7 +130,7 @@ same path, different timing.
 | inner (one dial) | everything | yes, and it is trivial (A1) | turning about one axis commutes |
 | affine | slope m, the kind | yes: the wall moves, k rescales (A2) | model/view matrix, P M P⁻¹ |
 | perspective | cross-ratio, tr²/det | yes: law elements with the wall anywhere (0.4.8) | projection matrix, divide by w |
-| similarity of generators | (k, d); in n dims the eigenvalue blocks | it sorts the dials (P, D) | turn, shear or stretch? |
+| similarity of generators | (k, d); in n dims the eigenvalue blocks | it sorts the dials (P, D) | which kind of turn (elliptic, parabolic, hyperbolic)? |
 | slope (log) | the operation, as addition | no, curved, but the operation's own log (E) | exposure in stops, log-space blending |
 | analytic (Koenigs, Böttcher, Fatou, Siegel) | the multiplier, near one point | no, curved; a limit of law steps (0.4.9) | a local frame per object, stops at a fold |
 | smooth (Sternberg) | the multiplier if no resonance | no (0.4.9 N1) | a smooth warp |

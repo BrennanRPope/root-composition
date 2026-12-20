@@ -170,14 +170,14 @@ Question: are there other transformations from affine geometry that the theory s
 `checks_more.py` → `checks_more_output.txt`, **23 of 23 pass**.
 
 **Verdict.** One adds something real: **centro-affine geometry** (maps that keep one point fixed). It gives the
-curvature −Δ/4 exactly, with no 2^(4/3), and it shows the determinant dial choosing between rotation, shear and squeeze. Projective
+curvature −Δ/4 exactly, with no 2^(4/3), and it shows the determinant dial choosing between elliptic, parabolic and hyperbolic turns (rotation, shear and squeeze). Projective
 geometry is too coarse to name a dial, because it treats every conic as the same, but it gives two good readings of Δ.
 The rest of the affine group is already in our dials.
 
 | Transformation | What it is in our theory | Adds something real? |
 |---|---|---|
 | **Centro-affine** (fix a centre, keep area) | The unit circle of the plane numbers, \|z\|² = x² + kxy + dy² = 1, has centro-affine curvature **exactly −Δ/4** at every (k, d) (CA1, CA2). | **Yes.** A cleaner reading of the curvature than the chord conic's 2^(4/3)·(−Δ/4). |
-| **Rotation, shear, squeeze** | Multiplying by a unit plane number keeps area and turns: a rotation when Δ < 0, a shear when Δ = 0, a squeeze when Δ > 0 (CA3). | **Yes, as a unification.** Shear and squeeze already appear across our notes; they are the determinant dial at zero and below. No new dial. |
+| **Elliptic, parabolic, hyperbolic turn** (rotation, shear, squeeze) | Multiplying by a unit plane number keeps area and is a turn: an elliptic turn (rotation) when Δ < 0, a parabolic turn (shear) when Δ = 0, a hyperbolic turn (squeeze) when Δ > 0 (CA3). | **Yes, as a unification.** Shear and squeeze already appear across our notes; they are the determinant dial at zero and below. No new dial. |
 | **Equi-affine** (keep area) | ε = (k/2) + ε₀ splits each move into a scaling (rate k) and an area-keeping part (type set by Δ) (EQ1). | Already on this page (Figure 2). It confirms the system: k is exactly the part that is not equi-affine. |
 | **Translation** | The trace dial at k = 0 (H2). | No, already there. |
 | **Dilation** | The trace dial at k ≠ 0, about the wall (H1, CA4). The half-turn about the wall is the element a = −2/k (RF2). | No, already there. |
@@ -187,7 +187,7 @@ The rest of the affine group is already in our dials.
 ![Other transformations](figures/fig5-other-transformations.png)
 
 *Figure 5. Left to right: the unit circles \|z\| = 1 for Δ < 0, = 0, > 0, with equal centro-affine arcs shaded; unit
-multiplication as rotation, shear and squeeze, every step keeping area; the chord conics with the plane squeezed into a
+multiplication as elliptic, parabolic and hyperbolic turns (rotation, shear and squeeze), every step keeping area; the chord conics with the plane squeezed into a
 disk, so the line at infinity is the dashed circle; conjugation as a slanted mirror.*
 
 - **Where the centre is.** In the plane-number picture the centre is 0 and the identity is 1. On the line, the moves
@@ -296,7 +296,7 @@ differentials. Frits Zernike's trefoil (1934) is the optics bridge.
 | P1–P2 | trace-free cubic in 2D is cos 3θ, sin 3θ; cubic form is 0 at a centre of symmetry | pass |
 | L1, L3 | affine roundness of ℓp balls peaks at p = 2; their first non-round harmonic is 4 | pass |
 | L2 | affine roundness of a ball versus its polar partner (measurement) | differ |
-| CA1–CA4 | unit circle \|z\| = 1 has centro-affine curvature −Δ/4 (six settings, and exactly for ellipses); unit multiplication is rotation / shear / squeeze with det 1; the line moves fix the wall | pass |
+| CA1–CA4 | unit circle \|z\| = 1 has centro-affine curvature −Δ/4 (six settings, and exactly for ellipses); unit multiplication is an elliptic / parabolic / hyperbolic turn (rotation / shear / squeeze) with det 1; the line moves fix the wall | pass |
 | EQ1, RF1–RF2 | area rate k, trace-free part keeps area; conjugation is a mirror keeping \|z\|; a = −2/k is the half-turn | pass |
 | PR1–PR3 | points at infinity counted by the sign of Δ; Laguerre angle for Δ < 0 and Δ > 0; one projective swap turns a circle into a hyperbola | pass |
 | DL1–DL3 | curvature = −Δ/4 = d − k²/4; trace-free part squares to Δ/4; the repo's round side (k = 0, d = 1) has Δ < 0 | pass |

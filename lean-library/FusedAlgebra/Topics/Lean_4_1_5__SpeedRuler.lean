@@ -73,9 +73,13 @@ theorem pmul_assoc (p q : Rat) (a b c : V) : pmul p q (pmul p q a b) c = pmul p 
 theorem pmul_comm (p q : Rat) (a b : V) : pmul p q a b = pmul p q b a := by
   simp only [pmul]; ext <;> simp <;> grind
 
-/-- **A change of frame is a turn.** If the rule T can't tell where the frame's zero sits (moving the zero by any
-value c and then changing frame is the same as changing frame and then moving the zero), then T multiplies by
-one fixed value: the reading of the old clock's tick. This is C119 (`NoSharedZero.rezero_is_mult`) on the plane. -/
+/-- **A change of frame multiplies by one fixed value: a turn and a stretch.** If the rule T can't tell where the
+frame's zero sits (moving the zero by any value c and then changing frame is the same as changing frame and then
+moving the zero), then T multiplies by one fixed value: the reading of the old clock's tick. A value is a turn (its
+size-one part) and a stretch (its size); the speed reads only the turn. This is C119 (`NoSharedZero.rezero_is_mult`)
+on the plane. Familiar terms, with the dials (u² = p·u + q, so the kind is set by the sign of p² + 4q): Lorentz boost
+(p = 0, q = 1/c²), a hyperbolic turn; Galilean boost (q = 0), a parabolic turn; rotation (p² + 4q < 0), an elliptic
+turn. The name keeps "turn" as the umbrella word for all three. -/
 theorem frame_change_is_turn (p q : Rat) (T : V → V) (h : ∀ c v, T (pmul p q c v) = pmul p q c (T v)) :
     ∀ v, T v = pmul p q v (T tick) :=
   NoSharedZero.rezero_is_mult (pmul p q) tick (pmul_tick p q) T h
@@ -438,7 +442,8 @@ theorem lift_is_doppler_sq (q c : Rat) (hq : q * (c * c) = 1) (z : V) (h : psize
 
 /-! ## F. Names for the answer sheet -/
 
-/-- The size-one turn whose forward wall stretches by D (D > 0). -/
+/-- The size-one turn whose forward wall stretches by D (D > 0): a hyperbolic turn (q·c² = 1 here); familiar names:
+Lorentz boost, squeeze. -/
 def turnOf (c D : Rat) : V := ⟨(D * D + 1) / (2 * D), c * (D * D - 1) / (2 * D)⟩
 
 theorem turnOf_plus (c D : Rat) (hc : c ≠ 0) (hD : D ≠ 0) : plus c (turnOf c D) = D := by

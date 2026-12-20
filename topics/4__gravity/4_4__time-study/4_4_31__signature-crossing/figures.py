@@ -1,4 +1,4 @@
-"""Figure for 4.4.31: one chain composed across the turn-to-boost line."""
+"""Figure for 4.4.31: one chain composed across the elliptic-to-hyperbolic line."""
 import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small
 import numpy as np
@@ -33,9 +33,9 @@ a0.fill_between(kk, -1.6, kk**2/4, color=ORANGE, alpha=0.12)
 a0.plot(kk, kk**2/4, color="k", lw=1.5)
 a0.annotate("", xy=(0, -1.3), xytext=(0, 1.3), arrowprops=dict(arrowstyle="->", color=MAG, lw=2.5))
 a0.text(0.08, 1.15, "the chain:\nd slides down,\nk = 0", color=MAG, fontsize=10, va="top")
-a0.text(-2.0, 1.35, "turns  (Δ < 0)\nphase winds", color=BLUE, fontsize=10, va="top")
-a0.text(-2.0, -1.0, "boosts  (Δ > 0)\ngrowth / decay", color=ORANGE, fontsize=10)
-a0.text(0.75, -0.35, "shear\nΔ = k² − 4d = 0", fontsize=9, rotation=0)
+a0.text(-2.0, 1.35, "elliptic turns  (Δ < 0)\nphase winds", color=BLUE, fontsize=10, va="top")
+a0.text(-2.0, -1.0, "hyperbolic turns  (Δ > 0)\ngrowth / decay", color=ORANGE, fontsize=10)
+a0.text(0.75, -0.35, "parabolic turns\nΔ = k² − 4d = 0", fontsize=9, rotation=0)
 a0.set_xlim(-2.2, 2.2); a0.set_ylim(-1.6, 1.6)
 a0.set_xlabel("trace dial k"); a0.set_ylabel("determinant dial d")
 a0.set_title("(a) where the chain goes on the (k, d) plane", fontsize=11)
@@ -51,8 +51,8 @@ for start, col, lab, f in ((mp.airyai, BLUE, "chain started on Ai", mp.airyai), 
 ax[1].axvline(0, color="k", lw=1)
 ax[1].axvspan(T0, 0, color=BLUE, alpha=0.07); ax[1].axvspan(0, T1, color=ORANGE, alpha=0.07)
 ax[1].set_ylim(-0.6, 1.6); ax[1].set_xlim(T0, T1)
-ax[1].text(-11.5, 1.35, "turn side: the pair oscillates\n(a phase that winds)", color=BLUE, fontsize=9)
-ax[1].text(-0.15, 1.15, "boost side →\none grows, one decays", color=ORANGE, fontsize=9, ha="right")
+ax[1].text(-11.5, 1.35, "elliptic side: the pair oscillates\n(a phase that winds)", color=BLUE, fontsize=9)
+ax[1].text(-0.15, 1.15, "hyperbolic side →\none grows, one decays", color=ORANGE, fontsize=9, ha="right")
 ax[1].set_xlabel("position along the chain t   (dial d = −t)")
 ax[1].set_ylabel("im part of the state")
 ax[1].legend(loc="lower left", fontsize=8, frameon=False)
@@ -62,8 +62,8 @@ ax[1].set_title("(b) the chain is Airy's equation; dashed = Ai, Bi", fontsize=11
 ts, R, I = chain(-12.0, 2.0, h, 0.35, 0.25)
 s = np.arcsinh(4*R)/4, np.arcsinh(4*I)/4   # asinh scale so the small turns and the large run both fit
 turn = ts <= 0
-ax[2].plot(s[0][turn], s[1][turn], color=BLUE, lw=1.4, label="turn side: winds round")
-ax[2].plot(s[0][~turn], s[1][~turn], color=ORANGE, lw=2.2, label="boost side: straight out")
+ax[2].plot(s[0][turn], s[1][turn], color=BLUE, lw=1.4, label="elliptic side: winds round")
+ax[2].plot(s[0][~turn], s[1][~turn], color=ORANGE, lw=2.2, label="hyperbolic side: straight out")
 ax[2].plot(0, 0, "k+", ms=8)
 ax[2].set_aspect("equal"); ax[2].set_xlim(-1.3, 1.3); ax[2].set_ylim(-1.3, 1.3)
 ax[2].set_xlabel("re (asinh scale)"); ax[2].set_ylabel("im (asinh scale)")

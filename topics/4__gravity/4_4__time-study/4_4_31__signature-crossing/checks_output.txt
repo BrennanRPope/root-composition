@@ -1,5 +1,5 @@
-C1: pass  one step: det = 1 + ka + da^2 and trace^2 - 4 det = a^2 (k^2 - 4d); the sign of Delta alone picks turn / shear / boost
-C2: pass  4d(1 + ka + da^2) = (2da + k)^2 - Delta: turn steps never hit a wall; boost steps only at the two null slopes
+C1: pass  one step: det = 1 + ka + da^2 and trace^2 - 4 det = a^2 (k^2 - 4d); the sign of Delta alone picks an elliptic, parabolic or hyperbolic turn
+C2: pass  4d(1 + ka + da^2) = (2da + k)^2 - Delta: elliptic steps never hit a wall; hyperbolic steps only at the two null slopes
 C3: pass  det of a 3-step chain with three different dials = product of the three norms: crossing Delta = 0 changes nothing here
 C4: pass  two steps on one dial: trace^2 - 4 det = Delta (a o b)^2, the plane law's numerator
 C5: pass  k = 0, d <= 0, a >= 0: entries 1, -da, a, 1 are all >= 0, so the positive quadrant is kept: no more winding

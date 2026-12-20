@@ -6,7 +6,7 @@ Nov 25, 2026. Part of topics/3__quantum/3_1__why-i.
 
 *Notation: κ, κ₁ and κ₂ on this page are the Cayley–Klein labels of the literature (Herranz–Ortega–Santander). The dials keep their letters k and d; in the dial names (`affine-names/`) the single label κ is the reading −Δ/4 = d − k²/4, with Δ = k² − 4d.*
 
-**Verdict.** Yes, k is a Cayley–Klein dial, but only one of them at a time. After a change of coordinates it is the curvature label κ = −k²/4 of whatever one-parameter motion the chain composes. Real k is the hyperbolic case (boosts, κ < 0). Zero is the flat case. Imaginary k is the elliptic case (rotations, κ > 0). So our step from k = −1 to k = −i is exactly the Cayley–Klein flip from a boost to a rotation.
+**Verdict.** Yes, k is a Cayley–Klein dial, but only one of them at a time. After a change of coordinates it is the curvature label κ = −k²/4 of whatever one-parameter motion the chain composes. Real k gives a hyperbolic turn (boosts, κ < 0). Zero gives a parabolic turn (the flat case). Imaginary k gives an elliptic turn (rotations, κ > 0). So our step from k = −1 to k = −i is exactly the Cayley–Klein flip from a boost to a rotation.
 
 The plane's second dial d is **not** the second Cayley–Klein dial. Together, k and d collapse to one value, the label κ = d − k²/4 = −Δ/4, where Δ = k² − 4d is the form's discriminant.
 
