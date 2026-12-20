@@ -158,6 +158,26 @@ from a floor, 3c (Dec 19, 2026), which implies the old direction rather than loo
 stretch, below). Pages that cite "axiom 2" or "axioms 1 to 3" keep their meaning: axiom 2 is the chain 2a to 2c, and axiom 3 is the
 chain 3a to 3c (3c since Dec 19, 2026).
 
+**Axiom 8, the tick's unit: proposed Dec 20, 2026, on a branch; not accepted.** This axiom is a proposal for the
+maintainer's decision. It is not on main, and nothing on main rests on it.
+
+- **Axiom 8, one radian per tick:** one tick turns each cell's own clock hand (its zero's turn, 2b) by one radian, the
+  turn whose arc equals the radius. *Through the operation:* it is the limit of n meetings of size i/n at the
+  quarter-turn as n grows, (1 + i/n)ⁿ, the operation compounded (standard; the proof language's exponential and cosine
+  of a fraction are brackets of fractions, choice-free, page 9.2.5.4.1). *Single-purpose:* it sets only the size of a
+  tick's turn; how that turn is shared and which hops take it are the results and readings below.
+- *What it would give:* with round 49's ninths (the clock and shift share a tick's turn equally over the nine points
+  of the nine-part numbers, `translation_kept_share_is_a_ninth`) and round 37's two orders of a meeting, the hop
+  between generations turns by 2/9 of a radian: the charged leptons' Koide phase, 12.7324° against 12.7328 ± 0.0005°,
+  and with Koide's 2/3 a tau mass of 1776.97 MeV against 1776.86 ± 0.12
+  ([4.4.29.32.1.4, rounds 47 to 50](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)).
+- *What it puts at risk:* it is the first axiom whose value is not a count or a fraction: cells would carry cosines of
+  fractions, constructive reals reached as a limit, where every other axiom rests on the finite work. It was found
+  while aiming at the leptons' phase, so if accepted it is a forced fit until a check it was not aimed at passes. The
+  readings it needs stay readings: the generations as the slots of the nine-part numbers, one share per order of a
+  meeting, and levels as square roots of masses.
+
+
 *Before (Dec 1 to Dec 14, 2026), kept as it was:*
 
 - **Axioms 2 and 3, local frames that tend to agree** (local clocks added Dec 1, 2026, and widened to frames
