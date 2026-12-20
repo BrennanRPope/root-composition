@@ -23,7 +23,8 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *How it came out:* partly. Colour's eight come out from one unit (14 symmetries, 8 keeping it), the cell splits
   into a singlet and a triplet, and regrouping leaves a signed leftover along the unit, a handedness. But only a
   complex number's worth of maps on the triplet respects colour, so the triplet keeps one mass, and one cell gives one
-  generation, not three.
+  generation, not three. Round 33 tried triality: its three slots give three generations colour can't tell apart,
+  and their allowed mass maps have exactly Koide's form, but with three free numbers, so any masses fit.
 - *Known:* colour as the octonion symmetries fixing one unit, and a singlet plus triplet as one generation (Günaydin
   and Gürsey 1973; Dixon 1994; Furey 2016, 2018); three generations from the sedenions (Gillard and Gresnigt 2019).
   Octonions as the cells of the theory's tick, read through its own doubling, would be new.
@@ -1704,7 +1705,7 @@ Bell at the heart and the cosine derived.**
 ## Not yet tested
 
 - **An octonion fabric: cells that don't group**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round
-  32).
+  32 and 33).
 - **Something below quarks, behaving more continuously**, Dec 20, 2026 (full entry under Dec 20 above; partly
   tested in round 30).
 - **Matter as a snowflake: small held shapes packing into larger ones, in levels**, Dec 20, 2026 (full entry under Dec 20

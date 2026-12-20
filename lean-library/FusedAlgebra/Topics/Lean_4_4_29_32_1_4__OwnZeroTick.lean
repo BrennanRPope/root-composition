@@ -139,6 +139,10 @@
      (`one_unit_pairs_the_rest`), and the leftover of regrouping points along that unit and flips sign when two inputs
      swap (`octonion_leftover_flips`). Miss kept: the leftover is a handedness, but nothing in it tells the three
      parts apart, so the triplet stays equal.
+  AE. Round 33. Triality: the octonion product gives a three-slot form Re((xy)z) that is unchanged when the slots are
+     cycled (`triple_form_cycles`) and doesn't see regrouping (`regrouping_leftover_has_no_real_part`), so its three
+     slots are three copies colour can't tell apart. Miss kept: a mass map that colour and the cycling leave alone
+     has exactly Koide's form, but its three numbers are free, so any three masses fit.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2700,5 +2704,36 @@ theorem octonion_leftover_flips :
     octMul (octUnit 2) (octMul (octUnit 1) (octUnit 4)) = octUnit 7 := by decide
 
 end OctonionFabric
+
+/-! ## AE. Round 33: triality (Dec 20, 2026)
+
+The octonion product gives one number from three octonions, Re((xy)z). The two results below are what make its three
+slots interchangeable: cycling them changes nothing, and regrouping changes nothing. The counts that follow from this
+(28 turns of the three slots, 14 left alone by cycling, 8 keeping e7, and 3 mass maps) live in the page's
+`triality.py`. -/
+
+section Triality
+
+/-- The real part of a whole-number octonion. -/
+def octRe (x : WholeOctonion) : Int := x.1.1.1
+
+/-- The three-slot form on units: Re((e_i e_j) e_k). -/
+def tripleForm (i j k : Nat) : Int := octRe (octMul (octMul (octUnit i) (octUnit j)) (octUnit k))
+
+/-- **The three slots can be cycled.** Plain words: reading one number from three octonions, Re((xy)z), gives the same
+answer when the three are passed round in a circle, so no slot is first. Formally: Re((e_i e_j) e_k) =
+Re((e_j e_k) e_i) for all units. -/
+theorem triple_form_cycles :
+    (List.range 8).all (fun i => (List.range 8).all (fun j => (List.range 8).all (fun k =>
+      decide (tripleForm i j k = tripleForm j k i)))) = true := by decide
+
+/-- **Regrouping leaves no real part.** Plain words: the leftover of regrouping (round 32) points along an imaginary
+unit, never along 1, so the three-slot form doesn't depend on grouping. Formally: Re((e_i e_j) e_k) =
+Re(e_i (e_j e_k)) for all units. -/
+theorem regrouping_leftover_has_no_real_part :
+    (List.range 8).all (fun i => (List.range 8).all (fun j => (List.range 8).all (fun k =>
+      decide (tripleForm i j k = octRe (octMul (octUnit i) (octMul (octUnit j) (octUnit k))))))) = true := by decide
+
+end Triality
 
 end OwnZeroTick

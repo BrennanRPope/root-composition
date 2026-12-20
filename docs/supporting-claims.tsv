@@ -581,3 +581,4 @@ K579	Tetrahedra never close around an edge, but the leftover turn still gives a 
 K580	Whole turns give no small turns, a fraction turn never repeats, and one tick difference completes colour's eight small turns	1		
 K581	The smallest fraction grain picks the tetrahedron's dihedral turn, enough for colour's eight small turns but not for the lepton masses	1		
 K582	Whole-number octonion cells give colour's eight and a handed triplet, but the triplet keeps one mass and no generations appear	1		
+K583	Triality's three slots give three generations colour can't tell apart; their mass maps have Koide's form with three free numbers	1		

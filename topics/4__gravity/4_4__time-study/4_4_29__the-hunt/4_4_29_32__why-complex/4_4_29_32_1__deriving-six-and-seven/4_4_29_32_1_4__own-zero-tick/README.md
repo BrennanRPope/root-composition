@@ -40,7 +40,8 @@ turns, and that small turns need a grain finer than whole turns (Dec 20, 2026); 
 thirds come first for four parts and their first turn is the tetrahedron's dihedral turn, enough for colour's eight
 but not for the lepton masses (Dec 20, 2026); round 32 takes whole-number octonions as cells: one picked unit gives
 colour's eight and a triplet with a handedness, but the triplet keeps one mass and three generations don't appear
-(Dec 20, 2026).**
+(Dec 20, 2026); round 33 finds triality's three slots give three generations colour can't tell apart, whose allowed
+mass maps have exactly Koide's form but leave its numbers free (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1449,6 +1450,59 @@ next doubling, the sixteen-part sedenions, has been read as giving three generat
 unbroken. Both sit on the theory's own number ladder, so the next test is the same as this one, one level up: does
 the doubled cell, or triality, give three triplets that colour can't tell apart but something else can?
 
+## Round 33: triality (Dec 20, 2026)
+
+The question: round 32's single octonion cell gave one generation. The octonions carry a three-fold symmetry of their
+own, triality, which needs no new level. Do its three copies give three generations, and do they bring three
+different masses, with Koide's form as an open target only?
+
+**Result. Triality gives three generations that colour can't tell apart, and lets them have different masses, but it
+doesn't fix the masses. The product gives one number from three octonions, Re((xy)z), which is unchanged when the
+three slots are passed round in a circle (`triple_form_cycles`) and doesn't see regrouping
+(`regrouping_leftover_has_no_real_part`). The turns of the three slots that keep it number exactly 28; cycling leaves
+14 of them alone (round 32's symmetries), and 8 of those keep e7 (colour) ([triality.py](triality.py)). Each slot
+carries the same singlet and triplet, so there are three copies. Maps on the three triplets that colour leaves alone
+number 18; cycling leaves 6 of those alone, and 3 are mass maps. Such a map's three masses are always
+a(1 + r cos(δ + k·120°)), k = 0, 1, 2: Koide's form came out without being put in. But the map has three free
+numbers, so any three masses fit, and the leptons' r = √2 and δ = 12.73° are not picked.**
+
+![Left: the three slots of Re((xy)z), passed round with nothing changed, each carrying a singlet and a triplet. Middle:
+the exact counts, 28, 14, 8 for the turns and 18, 6, 3 for the maps on the three triplets. Right: three masses as
+points a third of a turn apart on a circle about the mean; the leptons' square roots on the circle of radius √2,
+turned by 12.73°, and the other circles equally allowed](figures/triality.png)
+
+124. **One number from three octonions.** Re((xy)z) is the same for every cycling of the slots
+    (`triple_form_cycles`) and equal to Re(x(yz)) (`regrouping_leftover_has_no_real_part`): round 32's leftover has
+    no real part, so this form ignores grouping.
+125. **Triality, counted.** Triples of turns (A, B, C) of the three slots with t(Ax, y, z) + t(x, By, z) + t(x, y, Cz)
+    = 0 form a space of exactly 28, the turns of eight parts. Those with A = B = C, the ones cycling leaves alone, are
+    14, and those that also keep e7 are 8 ([triality_output.txt](triality_output.txt)).
+    *Picture:* the first three bars.
+126. **Three copies.** Colour acts the same way in each slot, so each slot carries round 32's singlet and triplet and
+    colour can't tell the slots apart: the layout of three generations.
+    *Picture:* the left panel.
+127. **Three masses are allowed.** Maps on the three triplets that colour leaves alone: 18 (a 3 × 3 table of complex
+    numbers, mixing the copies). Unlike round 32, these can treat the copies differently.
+128. **Cycling makes the form, not the numbers.** Of those, cycling leaves 6 alone (a table that repeats along its
+    diagonals), and 3 are mass maps: a, and the two parts of b, the hop from one copy to the next. Their masses are
+    a + 2|b| cos(φ + k·120°), Koide's form. Any three masses give back their own a and b, the leptons' too (read on
+    square roots: 2|b|/a = 1.4142 and 120° − 107.267° = 12.733°, round 28's fit).
+    *Picture:* the right panel.
+
+**Quark check (a check only).** The quarks' triplets ride in the same three copies, so the same holds for them: three
+generations of quarks colour can't tell apart, masses allowed to differ, not fixed.
+
+**Misses kept.** *The numbers are free:* the form has as many numbers as there are masses, so it predicts nothing
+until r and the phase are fixed; Koide's relation is the statement r = √2, and nothing here gives it. *Square roots or
+masses:* the form fits either the masses or their square roots; reading it on square roots, as Koide does, is a
+choice. *Generations as slots:* reading triality's three slots as the three generations is a reading taken from the
+literature, not derived. *Cycling as a symmetry of matter:* the mass maps are asked to respect the cycling of slots,
+which is a symmetry of the form, not shown to be one of the tick.
+
+**What it could become.** The three free numbers are a, |b| and the phase of b. Two concrete tests follow: whether the
+hop b between copies is itself a meeting of cells, so that its size relative to a is set by the operation (r = √2
+would be |b|² = a²/2, half the diagonal's square); and whether its phase is one the theory's own turns supply.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1533,6 +1587,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AE: whole-number octonions; the counts (28, 14, 8; 18, 6, 3) are exact rational linear algebra in Python;
+  reading triality's three slots as generations and asking mass maps to respect the cycling are modeling assumptions;
+  the lepton masses (Particle Data Group, read through QED as in round 24) are used only to show they fit.
 - Section AD: whole-number octonions from the repo's doubling (`Doubling.oc`); one imaginary unit picked (e7, a
   choice; all seven are alike); the symmetry counts (14, 8) and the commuting-map counts (2, 1) are exact rational
   linear algebra in Python, not Lean; "a mass is a map on the triplet that colour leaves alone" is a modeling
@@ -1682,12 +1739,17 @@ generation of quarks and leptons (Günaydin and Gürsey 1973; Gürsey and Tze 19
 maps commuting with SU(3) on its triplet are scalars (Schur's lemma); triality (Cartan 1925) and three generations
 from the sedenions (Gillard and Gresnigt 2019) or from larger algebras (Furey 2018). Ours: the exact counts in the
 repo's own doubling convention, the core-Lean, choice-free proofs of the complex structure and the signed leftover,
-and the misses that the triplet keeps one mass and that one cell gives no generations.
+and the misses that the triplet keeps one mass and that one cell gives no generations. Known (round 33): triality
+of Spin(8) and the cyclic trilinear form Re((xy)z) (Cartan 1925; Baez 2002); triality as the source of three
+generations (Manogue and Dray 2010; Furey 2018; Boyle 2020); Koide's form as the spectrum of a 3 × 3 table that repeats
+along its diagonals (Brannen 2006; Koide's S3 models). Ours: the exact counts in the repo's doubling convention, the
+core-Lean, choice-free proofs of the cycling and the grouping-blind form, and the sharp miss that colour and cycling
+leave exactly three mass numbers, so the form fits any masses.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py); round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py); round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -1726,6 +1788,8 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
   Scientific (1996).
 - C. Furey, "Standard model physics from an algebra?", PhD thesis, University of Waterloo (2016), arXiv:1611.09182;
   "Three generations, two unbroken gauge symmetries, and one eight-dimensional algebra", Phys. Lett. B 785 (2018) 84.
+- C. A. Manogue and T. Dray, "Octonions, E6, and particle physics", J. Phys. Conf. Ser. 254 (2010) 012005.
+- L. Boyle, "The Standard Model, the exceptional Jordan algebra, and triality", arXiv:2006.16265 (2020).
 - A. B. Gillard and N. G. Gresnigt, "Three fermion generations with two unbroken gauge symmetries from the complex
   sedenions", Eur. Phys. J. C 79 (2019) 446.
 - É. Cartan, "Le principe de dualité et la théorie des groupes simples et semi-simples", Bull. Sci. Math. 49 (1925)

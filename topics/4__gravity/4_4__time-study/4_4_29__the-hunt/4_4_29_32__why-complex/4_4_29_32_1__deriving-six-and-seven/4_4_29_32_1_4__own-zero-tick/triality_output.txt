@@ -1,0 +1,11 @@
+t(x,y,z) = Re((xy)z) is unchanged by cycling the slots: True
+turns of the three slots keeping t: 28
+  of these, left alone by cycling the slots (A = B = C): 14
+  of these, also keeping e7 (colour): 8
+maps on the three slots' triplets that colour leaves alone: 18
+  that cycling the slots leaves alone too: 6
+  of these, symmetric (a mass map, Hermitian): 3
+  three masses [1, 2, 3] -> a = 2.0 , |b| = 0.57735 , back: [1.0, 2.0, 3.0]
+  three masses [0.000511, 0.10566, 1.77686] -> a = 0.627677 , |b| = 0.575393 , back: [0.000511, 0.10566, 1.77686]
+  read on square roots of the lepton masses: 2|b|/a = 1.4142 (sqrt 2 = 1.41421 is Koide's 2/3), phase = 107.267 degrees
+  so the form fits any three numbers: it constrains nothing until |b| / a and the phase are fixed
