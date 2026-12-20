@@ -177,6 +177,17 @@
      turn (`third_turn_ticked_twice_reverses`), so round 30's tick difference between three generations reverses one
      but stops another (`tick_difference_stops_one`), and every such table has Koide's quotient 8/9
      (`tick_difference_gives_eight_ninths`). Miss kept: the tick never gives the 15° tables.
+  AN. Round 44. A tripling ladder: triples with a third-turn twist in place of pairs with a half-turn twist. Three-part
+     numbers a + bj + cj² (j³ = 1) multiply as circulant tables, commute and group (`three_part_assoc`), have a
+     third-turn (`three_part_third_turn`) and a zero divisor (`three_part_zero_divisor`), and land on the Eisenstein
+     numbers, the hexagon (`three_part_to_eisenstein_keeps_product`). Nine-part numbers: clock and shift over the
+     Eisenstein numbers, each a third-turn (`shift_cubed`, `clock_cubed`), meet up to a third-turn
+     (`clock_shift_third_turn`); their symmetry table SL(2,3) has the tetrahedron's double cover's order count
+     (`tripled_symmetry_is_the_tetrahedron`). The operation at the Eisenstein dial 1 − ω keeps exactly a three-cycle
+     (`eisenstein_dial_whole_turns`, `eisenstein_dial_cycle`); dial 3 on whole numbers is a single clock
+     (`three_adic_clock_mod_81`); the heptagon cubic has no root mod 2 (`heptagon_cubic_no_root_mod_two`), the input to
+     the cited norm test that makes a nine-part division algebra over the fractions. Misses kept: no division over the
+     reals, and the masses are still not fixed.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3159,5 +3170,189 @@ theorem tick_difference_gives_eight_ninths :
   decide +kernel
 
 end TickBetweenGenerations
+
+/-! ## AN. Round 44: a tripling ladder (Dec 20, 2026)
+Every number system so far on this page is made by doubling (pairs with a half-turn twist). This section builds the
+other ladder: triples with a third-turn twist. The first rung is the three-part numbers a + b·j + c·j² with j³ = 1; the
+second is the nine-part numbers made by a clock Z and a shift X over the Eisenstein numbers, which meet up to the
+third-turn ω. The section also asks which dial of the operation keeps a three-cycle. -/
+
+section TriplingLadder
+
+/-- Three-part numbers a + b·j + c·j², stored as (a, b, c). -/
+abbrev ThreePart := Int × Int × Int
+
+/-- The three-part product, with j³ = 1: the circulant table. Plain words: each part of the product collects the pairs
+whose turns add to that part's turn, counting turns in thirds. Formally: (a, b, c)(a', b', c') = (aa' + bc' + cb',
+ab' + ba' + cc', ac' + bb' + ca'). -/
+def threeMul (a b : ThreePart) : ThreePart :=
+  (a.1 * b.1 + a.2.1 * b.2.2 + a.2.2 * b.2.1,
+   a.1 * b.2.1 + a.2.1 * b.1 + a.2.2 * b.2.2,
+   a.1 * b.2.2 + a.2.1 * b.2.1 + a.2.2 * b.1)
+
+/-- **Three-part numbers commute.** Plain words: the order of the two factors doesn't change the product. Formally:
+threeMul a b = threeMul b a. -/
+theorem three_part_comm (a b : ThreePart) : threeMul a b = threeMul b a := by
+  obtain ⟨a0, a1, a2⟩ := a; obtain ⟨b0, b1, b2⟩ := b
+  simp only [threeMul, Prod.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
+
+/-- **Three-part numbers group.** Plain words: unlike the octonions, the tripled level keeps grouping. Formally:
+threeMul (threeMul a b) c = threeMul a (threeMul b c). -/
+theorem three_part_assoc (a b c : ThreePart) : threeMul (threeMul a b) c = threeMul a (threeMul b c) := by
+  obtain ⟨a0, a1, a2⟩ := a; obtain ⟨b0, b1, b2⟩ := b; obtain ⟨c0, c1, c2⟩ := c
+  simp only [threeMul, Prod.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
+
+/-- **j is a third-turn.** Plain words: three steps of j come back to the start, where i on the doubled level needs
+four. Formally: j·j·j = 1. -/
+theorem three_part_third_turn : threeMul (0, 1, 0) (threeMul (0, 1, 0) (0, 1, 0)) = (1, 0, 0) := by decide
+
+/-- **The three-part numbers have a zero divisor.** Plain words: one minus a third-turn, times the sum of all three
+turns, is nothing, so this rung can't divide. Formally: (1 − j)(1 + j + j²) = 0. -/
+theorem three_part_zero_divisor : threeMul (1, -1, 0) (1, 1, 1) = (0, 0, 0) := by decide
+
+/-- Eisenstein whole numbers x + y·ω with ω² = −1 − ω, stored as (x, y). -/
+abbrev EisWhole := Int × Int
+
+/-- The Eisenstein product. Plain words: multiply as polynomials in ω, then trade ω² for −1 − ω. Formally:
+(x, y)(x', y') = (xx' − yy', xy' + yx' − yy'). -/
+def eisMul (a b : EisWhole) : EisWhole := (a.1 * b.1 - a.2 * b.2, a.1 * b.2 + a.2 * b.1 - a.2 * b.2)
+
+/-- The Eisenstein sum, part by part. -/
+def eisAdd (a b : EisWhole) : EisWhole := (a.1 + b.1, a.2 + b.2)
+
+/-- The squared size of x + yω: x² − xy + y². -/
+def eisNorm (a : EisWhole) : Int := a.1 * a.1 - a.1 * a.2 + a.2 * a.2
+
+/-- Send j to ω: a + bj + cj² ↦ (a − c) + (b − c)ω. -/
+def threeToEis (a : ThreePart) : EisWhole := (a.1 - a.2.2, a.2.1 - a.2.2)
+
+/-- **The three-part numbers land on the hexagon's numbers.** Plain words: reading j as the third-turn ω of the plane
+keeps every product, so the first tripled rung lands on the Eisenstein numbers, whose six units are the hexagon.
+Formally: threeToEis (threeMul a b) = eisMul (threeToEis a) (threeToEis b). -/
+theorem three_part_to_eisenstein_keeps_product (a b : ThreePart) :
+    threeToEis (threeMul a b) = eisMul (threeToEis a) (threeToEis b) := by
+  obtain ⟨a0, a1, a2⟩ := a; obtain ⟨b0, b1, b2⟩ := b
+  simp only [threeToEis, threeMul, eisMul, Prod.mk.injEq]; refine ⟨?_, ?_⟩ <;> constructive_ring
+
+/-- A row of three Eisenstein numbers. -/
+abbrev NonionRow := EisWhole × EisWhole × EisWhole
+
+/-- Nine-part numbers: 3 × 3 tables of Eisenstein numbers, stored as three rows. -/
+abbrev Nonion := NonionRow × NonionRow × NonionRow
+
+/-- Column j (0, 1 or 2) of a nine-part number. -/
+def nonionColumn (m : Nonion) (j : Nat) : NonionRow :=
+  let pick (r : NonionRow) : EisWhole := if j = 0 then r.1 else if j = 1 then r.2.1 else r.2.2
+  (pick m.1, pick m.2.1, pick m.2.2)
+
+/-- The row-times-column sum. -/
+def nonionRowDot (r c : NonionRow) : EisWhole :=
+  eisAdd (eisAdd (eisMul r.1 c.1) (eisMul r.2.1 c.2.1)) (eisMul r.2.2 c.2.2)
+
+/-- A row times a nine-part number. -/
+def nonionRowTimes (r : NonionRow) (m : Nonion) : NonionRow :=
+  (nonionRowDot r (nonionColumn m 0), nonionRowDot r (nonionColumn m 1), nonionRowDot r (nonionColumn m 2))
+
+/-- The nine-part product: the table product. -/
+def nonMul (a b : Nonion) : Nonion := (nonionRowTimes a.1 b, nonionRowTimes a.2.1 b, nonionRowTimes a.2.2 b)
+
+/-- Every entry times one Eisenstein number. -/
+def nonScale (s : EisWhole) (m : Nonion) : Nonion :=
+  let sr (r : NonionRow) : NonionRow := (eisMul s r.1, eisMul s r.2.1, eisMul s r.2.2)
+  (sr m.1, sr m.2.1, sr m.2.2)
+
+/-- The Eisenstein zero, one, ω and ω². -/
+def eisZero : EisWhole := (0, 0)
+/-- The Eisenstein one. -/
+def eisOne : EisWhole := (1, 0)
+/-- ω, the third-turn. -/
+def eisOmega : EisWhole := (0, 1)
+/-- ω² = −1 − ω. -/
+def eisOmegaSq : EisWhole := (-1, -1)
+
+/-- The nine-part one. -/
+def nonOne : Nonion := ((eisOne, eisZero, eisZero), (eisZero, eisOne, eisZero), (eisZero, eisZero, eisOne))
+
+/-- The shift X: moves each slot to the next, round a ring of three. -/
+def shiftX : Nonion := ((eisZero, eisZero, eisOne), (eisOne, eisZero, eisZero), (eisZero, eisOne, eisZero))
+
+/-- The clock Z: turns slot n by n third-turns. -/
+def clockZ : Nonion := ((eisOne, eisZero, eisZero), (eisZero, eisOmega, eisZero), (eisZero, eisZero, eisOmegaSq))
+
+/-- **The shift is a third-turn of the ring.** Plain words: three shifts come back. Formally: X³ = 1. -/
+theorem shift_cubed : nonMul shiftX (nonMul shiftX shiftX) = nonOne := by decide
+
+/-- **The clock is a third-turn of each slot.** Plain words: three clock steps come back. Formally: Z³ = 1. -/
+theorem clock_cubed : nonMul clockZ (nonMul clockZ clockZ) = nonOne := by decide
+
+/-- **Clock and shift meet up to a third-turn.** Plain words: taking them in the two orders differs by ω, where the
+doubled level's i and j differ by a half-turn (a sign). Formally: Z·X = ω·(X·Z). -/
+theorem clock_shift_third_turn : nonMul clockZ shiftX = nonScale eisOmega (nonMul shiftX clockZ) := by decide
+
+/-- The 2 × 2 tables mod 3 with determinant 1: the symmetries of the clock-and-shift exponents that keep ω. -/
+def sl23 : List (Nat × Nat × Nat × Nat) :=
+  ((List.range 3).flatMap fun a => (List.range 3).flatMap fun b => (List.range 3).flatMap fun c =>
+    (List.range 3).map fun d => (a, b, c, d)).filter fun m => decide ((m.1 * m.2.2.2 + 2 * m.2.1 * m.2.2.1) % 3 = 1)
+
+/-- The table product mod 3. -/
+def m3mul (x y : Nat × Nat × Nat × Nat) : Nat × Nat × Nat × Nat :=
+  ((x.1 * y.1 + x.2.1 * y.2.2.1) % 3, (x.1 * y.2.1 + x.2.1 * y.2.2.2) % 3,
+   (x.2.2.1 * y.1 + x.2.2.2 * y.2.2.1) % 3, (x.2.2.1 * y.2.1 + x.2.2.2 * y.2.2.2) % 3)
+
+/-- The order of a table mod 3 (how many steps bring it back), searched up to 6. -/
+def m3order (x : Nat × Nat × Nat × Nat) : Nat :=
+  ([1, 2, 3, 4, 5, 6].find? fun n => decide ((List.replicate n x).foldl m3mul (1, 0, 0, 1) = (1, 0, 0, 1))).getD 0
+
+/-- The order of a doubled Hurwitz unit (how many steps bring it back), searched up to 6. -/
+def quatOrder (x : Quat) : Nat :=
+  ([1, 2, 3, 4, 5, 6].find? fun n => decide ((List.replicate n x).foldl
+    (fun a b => halveQuat (GainLose.dmul (-1) a b)) ((2, 0), (0, 0)) = ((2, 0), (0, 0)))).getD 0
+
+/-- How many elements have order 1, 2, 3, 4 and 6. -/
+def orderProfile (l : List Nat) : List Nat := [1, 2, 3, 4, 6].map fun n => l.count n
+
+/-- **The tripled level's symmetry is the tetrahedron's.** Plain words: the 24 symmetries of the nine-part numbers'
+clock and shift have exactly the same count of orders as the 24 whole quaternion turns of round 27, the double cover
+of the tetrahedron's turns: one of order 1, one of order 2, eight of order 3, six of order 4, eight of order 6.
+Formally: |SL(2, 3)| = 24 and its order profile equals the Hurwitz units', [1, 1, 8, 6, 8]. -/
+theorem tripled_symmetry_is_the_tetrahedron :
+    sl23.length = 24 ∧ orderProfile (sl23.map m3order) = orderProfile (doubledWholeTurns.map quatOrder) ∧
+      orderProfile (sl23.map m3order) = [1, 1, 8, 6, 8] := by decide +kernel
+
+/-- The operation a ∘ₖ b = a + b + k·ab on Eisenstein numbers. -/
+def eisCirc (k a b : EisWhole) : EisWhole := eisAdd (eisAdd a b) (eisMul k (eisMul a b))
+
+/-- The dial λ = 1 − ω, the prime over 3. -/
+def lambdaDial : EisWhole := (1, -1)
+
+/-- The three whole values whose lift at dial λ is a unit: 0, −1 and ω² = −1 − ω. -/
+def dialThree : List EisWhole := [(0, 0), (-1, 0), (-1, -1)]
+
+/-- **At the dial 1 − ω, exactly three values keep a whole undo.** Plain words: on the Eisenstein numbers, the dial
+that is the prime over 3 leaves exactly three values whose lift 1 + λa is a unit, so their undo is whole too, where
+dial 2 on whole numbers leaves two and dial 1 − i on Gaussian numbers four. Formally: on the box [−5, 5]², the size of
+1 + λa is 1 exactly when a is 0, −1 or −1 − ω. -/
+theorem eisenstein_dial_whole_turns :
+    ((List.range 11).flatMap fun i => (List.range 11).map fun j => (((i : Nat) : Int) - 5, ((j : Nat) : Int) - 5)).all
+      (fun a => decide (eisNorm (eisAdd (1, 0) (eisMul lambdaDial a)) = 1) == dialThree.any (fun v => decide (v = a)))
+      = true := by decide +kernel
+
+/-- **The three values make a three-cycle.** Plain words: at dial 1 − ω, −1 composed with itself gives ω², the third
+value, and ω² composed with −1 gives the zero back. Formally: (−1) ∘ (−1) = −1 − ω and (−1) ∘ (−1 − ω) = 0. -/
+theorem eisenstein_dial_cycle :
+    eisCirc lambdaDial (-1, 0) (-1, 0) = (-1, -1) ∧ eisCirc lambdaDial (-1, 0) (-1, -1) = (0, 0) := by decide
+
+/-- **The heptagon cubic has no root mod 2.** Plain words: θ³ + θ² − 2θ − 1 (the cubic of 2cos(2π/7)) is odd for
+every whole θ, the input to Wedderburn's norm test (cited) that makes the cyclic algebra with twist 2 a division
+algebra over the fractions. Formally: t³ + t² − 2t − 1 ≢ 0 (mod 2) for t = 0, 1. -/
+theorem heptagon_cubic_no_root_mod_two :
+    [0, 1].all (fun t : Int => decide ((t * t * t + t * t - 2 * t - 1) % 2 ≠ 0)) = true := by decide
+
+/-- **Dial 3 on whole numbers is one clock.** Plain words: the lifts 1 + 3a mod 81 are all powers of 4, so every value
+is a number of ticks of one step. Formally: the powers 4⁰, …, 4²⁶ mod 81 are 27 different values. -/
+theorem three_adic_clock_mod_81 :
+    ((List.range 27).map fun n => (4 ^ n : Nat) % 81).eraseDups.length = 27 := by decide +kernel
+
+end TriplingLadder
 
 end OwnZeroTick

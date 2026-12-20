@@ -11,6 +11,22 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 20, 2026
 
+### Number systems with three at the core
+
+- *The hunch:* the number systems so far are all made by doubling; systems with three at the core, built from
+  third-turns, might be what reaches the known shapes the work keeps needing.
+- *Context:* rounds 26 to 41 kept needing third-turns (hexagons, tetrahedral turns, three generations, round 36's √3,
+  round 41's three tick states) and finding them only inside the doubled numbers *(guess: the hunch came from seeing
+  every level of the ladder made by pairs)*.
+- *Tried:* round 44 of the own-zero tick: a tripling ladder (triples with a third-turn twist), rung by rung, against
+  known shapes, and the operation's dials on the Eisenstein numbers.
+- *How it came out:* every rung lands on a known shape: rung 1 on the hexagon's Eisenstein numbers, rung 2 on the
+  tetrahedron's group (and the Hesse configuration), rung 3 (3 × 3 tables of the doubled numbers) on F4 and E6; the dial
+  1 − ω keeps exactly a three-cycle; Koide's form is rung 1 read at the three cube roots. Misses: no tripled level
+  divides over the reals, rung 3 needs the doubled numbers inside, and the masses' phase is still not fixed.
+- *Known:* all the algebra is known (Dickson's cyclic algebras, Sylvester's nonions, the Freudenthal–Tits magic
+  square); the reading beside the doubling ladder is ours.
+
 ### The 2.27° gap as harmonics
 
 - *The hunch:* the 2.27° between round 35's 15° and the leptons' 12.73° looks like harmonics: a whole-number part of
@@ -1741,6 +1757,8 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
+- **Number systems with three at the core**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round
+  44).
 - **The 2.27° gap as harmonics**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds 42 and 43).
 - **Getting around zero by changing the centre**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round
   38).

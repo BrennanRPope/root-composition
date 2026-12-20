@@ -2027,6 +2027,107 @@ advances the log ruler by a whole amount rather than multiplying by a whole-numb
 reals' exponential, which RCL already has, can serve as such a clock without leaving the whole-number core is the
 question this round leaves; it is a question about the axioms, not a test to run, so it waits for the maintainer.
 
+## Round 44: a tripling ladder (Dec 20, 2026)
+
+The question: every number system on this page, from the complex numbers to the sedenions, is made by doubling: a
+pair (a, b) with a half-turn twist, the sign flip of 0.4.4.2's (a, b)(c, d) = (ac − d̄b, da + bc̄). A hunch from the
+maintainer is that systems with three at the core, built from third-turns, might reach known shapes that doubling
+doesn't. So build the other ladder, triples with a third-turn twist, and for each rung ask which known shapes it lands
+on and which it misses: the hexagon, the tetrahedron and the other symmetric solids, E6-type structures.
+
+**Result. Tripling lands on a known shape at every rung, and the shapes are the ones the earlier rounds kept reaching
+for. Rung 1, the three-part numbers a + bj + cj² with j³ = 1, multiply as circulant tables, commute and group, and
+land on the Eisenstein numbers, whose six units are the hexagon (`three_part_to_eisenstein_keeps_product`). Rung 2,
+the nine-part numbers made by a clock Z and a shift X that meet up to a third-turn (ZX = ωXZ,
+`clock_shift_third_turn`), has 24 symmetries with exactly the order count of the tetrahedron's double cover, the 24
+whole quaternion turns of round 27 (`tripled_symmetry_is_the_tetrahedron`), and its nine basis numbers sit on the
+Hesse configuration (9 points, 12 lines). Rung 3, 3 × 3 tables of the doubled numbers with the both-orders product of
+round 37, keeps 3, 8, 21 and 52 symmetries of the product and 8, 16, 35 and 78 of the determinant for real, complex,
+quaternion and octonion entries: the last pair is F4 and E6 ([tripling.py](tripling.py)). The operation also has a
+dial that belongs to this ladder: at 1 − ω, the prime over 3, exactly three values keep a whole undo, and they make a
+three-cycle (`eisenstein_dial_whole_turns`, `eisenstein_dial_cycle`). Misses kept: no tripled level divides over the
+reals (it can over the fractions), rung 3 reaches F4 and E6 only by putting the doubled numbers inside, and the
+masses are still not fixed.**
+
+![Left: doubling twists by a half-turn (two slots, a sign), tripling by a third-turn (three slots, ω). Second: rung 1
+lands on the Eisenstein numbers, six units on a hexagon; at the dial 1 − ω the operation keeps 0, −1 and ω², a
+three-cycle. Third: rung 2's 24 symmetries and the tetrahedron's 24 whole quaternion turns have the same count of
+orders. Right: rung 3, symmetries keeping the product and the determinant of 3 × 3 tables, reaching F4 (52) and E6
+(78) on the octonion row](figures/tripling.png)
+
+**What three at the core gives that doubling didn't.** Doubling makes each level from two copies of the last, joined
+by a sign, so its symmetries come in twos and its turns are quarter-turns; the third-turns the earlier rounds needed
+(round 26's hexagons, round 27's tetrahedral turns, round 33's mass tables, round 36's √3) had to be found inside the
+doubled numbers or brought in. Tripling makes them the building step: j is a third-turn by construction, the
+hexagon's numbers are its first rung, the tetrahedron's group is the symmetry of its second, and Koide's form is how
+its first rung reads its numbers.
+
+168. **The twist.** Doubling: (a, b) with x·a = ā·x and x² = −1, a half-turn twist. Tripling: (a, b, c) meaning
+    a + bx + cx², with x·a = σ(a)·x for a symmetry σ of order three and x³ = u, a third-turn twist (Dickson's cyclic
+    construction; doubling is its order-two case).
+    *Picture:* the left panel.
+169. **Rung 1: three-part numbers.** With σ trivial and u = 1, (a + bj + cj²)(a' + b'j + c'j²) collects the pairs
+    whose turns add up in thirds: the circulant table. The product commutes and groups (`three_part_comm`,
+    `three_part_assoc`), j³ = 1 (`three_part_third_turn`), and (1 − j)(1 + j + j²) = 0 (`three_part_zero_divisor`).
+    Reading j as ω, the third-turn of the plane, keeps every product
+    (`three_part_to_eisenstein_keeps_product`): the rung lands on the Eisenstein numbers, whose six units sit on a
+    hexagon, the shape round 26's shared walls picked on the plane.
+    *Picture:* the second panel.
+170. **Koide's form is rung 1 read three ways.** A three-generation mass table that a cycle of the generations keeps
+    is a circulant a + bj + b̄j² (round 33's mass maps), and its three masses are its values at j = 1, ω and ω²:
+    a + 2|b|cos(φ + 120°k). So Koide's form is a three-part number read at the three cube roots of one; its phase φ is
+    still the phase of b, which rung 1 doesn't fix.
+171. **Rung 2: nine-part numbers.** Over the Eisenstein numbers, the shift X (each slot to the next round a ring of
+    three) and the clock Z (slot n turned by n third-turns) are third-turns (`shift_cubed`, `clock_cubed`) that meet
+    up to ω: ZX = ωXZ (`clock_shift_third_turn`), where the doubled level's i and j meet up to a sign. The nine
+    products ZᵃXᵇ fill every 3 × 3 table, and with ω they make a group of 27 (the Heisenberg group mod 3).
+    *Picture:* the third panel's title.
+172. **Rung 2's symmetry is the tetrahedron's.** The changes of ZᵃXᵇ that keep ω are the 2 × 2 tables mod 3 with
+    determinant 1, SL(2, 3): 24 of them, with one of order 1, one of order 2, eight of order 3, six of order 4 and
+    eight of order 6, the same count as the 24 whole quaternion turns of round 27, the double cover of the
+    tetrahedron's turns (`tripled_symmetry_is_the_tetrahedron`; the two groups are the same group, cited below). The
+    nine (a, b) sit on the Hesse configuration: 9 points on 12 lines of three, every two points on one line
+    ([tripling_output.txt](tripling_output.txt)).
+    *Picture:* the third panel.
+173. **Rung 3: 3 × 3 tables of the doubled numbers.** Tables with real numbers on the diagonal and an entry and its
+    conjugate across it, multiplied by both orders (round 37's product), have 6, 9, 15 and 27 parts for real,
+    complex, quaternion and octonion entries. The small symmetries that keep the product number 3, 8, 21 and 52, and
+    those that keep the determinant 8, 16, 35 and 78, counted exactly (rank mod a prime, matching the literature in
+    every case): so(3), su(3), sp(3) and F4, then sl(3) over each and E6. The cyclic shift of the three diagonal slots
+    is a third-turn symmetry of every row.
+    *Picture:* the right panel.
+174. **Division.** Over the reals no algebra of 3 or 9 parts divides (Frobenius for those that group, cited): rung 1
+    has its zero divisor and rung 2 is all 3 × 3 tables. Over the fractions a tripled level can divide: with σ the
+    third-turn of the heptagon's three chord lengths (2cos(2π/7) ↦ its square minus 2) and twist u = 2, no nonzero
+    element on a test box has norm 0, while u = 1 gives 2972 that do ([tripling.py](tripling.py)); Wedderburn's norm
+    test (cited) turns the box check into a proof, its input being that the heptagon cubic has no root mod 2
+    (`heptagon_cubic_no_root_mod_two`).
+175. **The operation on the tripled numbers.** On the Eisenstein numbers, a ∘ₖ b = a + b + k·ab at k = 1 − ω keeps
+    exactly three values with a whole undo, 0, −1 and ω² (`eisenstein_dial_whole_turns`), and they make a three-cycle
+    (`eisenstein_dial_cycle`): their lifts 1 + λa are the units that are 1 mod λ, the three cube roots of one. Dial 2
+    on whole numbers keeps two values, dial 1 − i on Gaussian numbers four, dial 1 on the Eisenstein numbers six (the
+    hexagon) and dial 3 one. On whole numbers, dial 3 is a single clock: every lift 1 + 3a mod 3ⁿ is a power of 4
+    (`three_adic_clock_mod_81` for n = 4; n = 2 to 8 in the output), the 3-adic log's clock.
+176. **Ties to earlier rounds.** Round 41's three tick states (no turn, turned, reversed) are the powers of j; round
+    36's whole symmetry of the sedenions needed a third-turn in each plane and so √3, which rung 1 holds as the whole
+    number ω − ω² = √3·i; round 27's tetrahedral turns are rung 2's symmetry; and three generations are three slots,
+    the same three the clock and the shift cycle.
+
+**Quark check (a check only).** Rung 2's three slots, cycled by X and turned by Z, have the form of a colour triplet
+with its third-turn phases; whether colour is a rung-2 structure is not tested here.
+
+**Misses kept.** *No division over the reals:* the tripled rungs have zero divisors or are whole tables, so they don't
+give a fabric of the kind the division ladder gave; only over the fractions does one divide. *Rung 3 is mixed:* it
+reaches F4 and E6 by putting the doubled numbers inside 3 × 3 tables, not by tripling alone. *Masses not fixed:* rung 1
+gives Koide's form but not its phase; 2/9 of a radian is still out of reach (rounds 42 and 43). *The tetrahedron's
+group is matched by its order count in Lean;* that the two groups are the same is cited, not proved here.
+
+**What it could become.** The tripling ladder gives the third-turn shapes their own number systems, which the doubling
+ladder never did. Two steps would make it bear on the masses: a reason for the twist u (round 31's fraction grains, or
+the operation's own dial λ, are candidates), and a reading of the three generations as rung 2's three slots, so that
+the clock and the shift, not a chosen table, set the mass table. Whether rung 3's E6 and the three generations of
+Dubois-Violette and Todorov or Boyle are the same three slots is the bridge to the literature.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -2182,7 +2283,14 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
-
+- Section AN (round 44): whole numbers and Eisenstein numbers (pairs (x, y) for x + yω); the tetrahedron match is an
+  equal count of orders, checked by `decide +kernel`, with the isomorphism SL(2, 3) ≅ binary tetrahedral group cited;
+  the Eisenstein dial's three values are checked on the box [−5, 5]², and outside it follow from the lift 1 + λa
+  needing size 1 (stated, not in Lean); the 3-adic clock is in Lean for 3⁴ only. Rung 3's counts (3, 8, 21, 52 and
+  8, 16, 35, 78) are Python ranks modulo the prime 32003, which can only fall short of the true rank, so each count is
+  an upper bound on the symmetry's dimension that matches the cited value; the determinant formula is checked against
+  ordinary determinants for real and complex entries. Division over the fractions: a box check, with Wedderburn's norm
+  test cited; no division over the reals is cited (Frobenius).
 ## Known vs new
 
 - Known: maps commuting with every shift are shifts (Cayley; the centralizer of the regular action); Verlet's step and
@@ -2345,12 +2453,22 @@ the leptons' Koide phase close to 2/9 of a radian (Brannen 2006); Lindemann's th
 algebraic a ≠ 0 (Lindemann 1882). Ours: the pre-fixed harmonic search over the theory's own angles with its chance
 rate, and the observation that the theory's turns can't make a phase that is a fraction of a radian. Known
 (round 43): the logarithm of a positive rational other than 1 is transcendental (Lindemann 1882). Ours: the
-pre-fixed search over the helix's steps for whole-number cells, with its chance rate, and the miss.
+pre-fixed search over the helix's steps for whole-number cells, with its chance rate, and the miss. Known
+(round 44): nearly all of it. Cyclic algebras and the twist x·a = σ(a)·x, x³ = u (Dickson 1923); the clock and shift
+and ZX = ωXZ (Sylvester's nonions 1882, Weyl 1928); SL(2, 3) as the binary tetrahedral group and the Hesse
+configuration (standard; Hesse 1844); the norm test for cyclic division algebras (Wedderburn 1914); no real division
+algebras outside dimensions 1, 2, 4, 8 (Frobenius 1878; Bott and Milnor 1958, Kervaire 1958); the 3 × 3 octonion
+Jordan algebra (Jordan, von Neumann and Wigner 1934; Albert 1934), its derivations F4 and determinant symmetries E6
+(Chevalley and Schafer 1950), and the magic square (Freudenthal 1954, Tits 1966); Eisenstein units 1 mod 1 − ω as the
+cube roots of one (standard). Ours: putting tripling beside the repo's doubling as a second ladder and reading which
+shapes each rung reaches against the earlier rounds; the operation's dial 1 − ω as the dial that keeps exactly a
+three-cycle; Koide's form read as a three-part number at the three cube roots; and the core-Lean, choice-free proofs.
+Novelty: a reframing.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py); round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py); round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -2405,6 +2523,20 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
   sedenions", Eur. Phys. J. C 79 (2019) 446.
 - É. Cartan, "Le principe de dualité et la théorie des groupes simples et semi-simples", Bull. Sci. Math. 49 (1925)
   361.
+- L. E. Dickson, *Algebras and Their Arithmetics*, University of Chicago Press (1923).
+- J. J. Sylvester, "A word on nonions", Johns Hopkins Univ. Circulars 1 (1882) 241.
+- H. Weyl, *Gruppentheorie und Quantenmechanik*, Hirzel, Leipzig (1928).
+- J. H. M. Wedderburn, "A type of primitive algebra", Trans. Amer. Math. Soc. 15 (1914) 162.
+- F. G. Frobenius, "Über lineare Substitutionen und bilineare Formen", J. reine angew. Math. 84 (1878) 1.
+- R. Bott and J. Milnor, "On the parallelizability of the spheres", Bull. Amer. Math. Soc. 64 (1958) 87; M. Kervaire,
+  "Non-parallelizability of the n-sphere for n > 7", Proc. Natl. Acad. Sci. USA 44 (1958) 280.
+- A. A. Albert, "On a certain algebra of quantum mechanics", Ann. of Math. 35 (1934) 65.
+- C. Chevalley and R. D. Schafer, "The exceptional simple Lie algebras F4 and E6", Proc. Natl. Acad. Sci. USA 36 (1950)
+  137.
+- H. Freudenthal, "Beziehungen der E7 und E8 zur Oktavenebene I", Indag. Math. 16 (1954) 218; J. Tits, "Algèbres
+  alternatives, algèbres de Jordan et algèbres de Lie exceptionnelles", Indag. Math. 28 (1966) 223.
+- O. Hesse, "Über die Elimination der Variabeln aus drei algebraischen Gleichungen vom zweiten Grade mit zwei
+  Variabeln", J. reine angew. Math. 28 (1844) 68.
 - I. Niven, *Irrational Numbers*, Carus Mathematical Monographs 11 (1956).
 - H. S. M. Coxeter, *Regular Polytopes*, 3rd ed., Dover (1973).
 - D. R. Nelson, "Order, frustration, and defects in liquids and glasses", Phys. Rev. B 28 (1983) 5515.
