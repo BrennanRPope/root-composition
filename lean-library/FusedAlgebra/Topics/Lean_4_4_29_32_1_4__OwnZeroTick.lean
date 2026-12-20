@@ -100,10 +100,16 @@
      the cell's own value (`edge_reads_no_self`) and becomes "reflect the value before through the neighbours' average",
      the same rule in every dimension (`edge_is_reflection`), exact for any profile along the diagonal
      (`diagonal_exact_three_dims`). Below the edge nothing tried picks a value; the edge itself leaves no mass.
+  U. Round 21. The corner turn in three directions, on four parts per place (a quaternion, the number system that
+     non-commuting turns pick): a turn keeps the size for every unit (`quaternion_turn_keeps`, from
+     `GainLose.norm_mul`); beyond none, a quarter and a half, the whole quaternions (Hurwitz's) hold the unit
+     (1 + i + j + k)/2, a sixth of a turn (`sixth_turn_unit_size`, `sixth_turn_unit_cube`, `sixth_turn_flips_in_three`), a clock at
+     rest that is not frozen. Miss kept: its rest rate is of the grid's own size.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
+import FusedAlgebra.Topics.Lean_0_4_4_5__GainLose
 namespace OwnZeroTick
 
 /-! ## A–B. A tick that can't tell where the frame's zero, or its rest, sits -/
@@ -2011,5 +2017,52 @@ theorem edge_no_mass (q2 d p m : Int) (he : d * p = q2)
   exact Int.le_antisymm hle a
 
 end Edge
+
+/-! ## U. Round 21: the corner turn in three directions (Dec 20, 2026)
+
+On a line the corner turn mixes two parts (round 18), and the whole-number turns are none, a quarter or a half; a
+quarter freezes everything. In three directions turns don't commute, and the number system that non-commuting,
+grouped moves pick is the quaternions (core result C115): four parts per place. Their whole numbers, Hurwitz's
+quaternions (coordinates all whole or all halves), hold one more kind of unit: (±1 ± i ± j ± k)/2, a sixth of a turn.
+Written here with coordinates doubled, so everything stays whole: 2h = (1, 1, 1, 1). -/
+
+section SixthTurn
+
+/-- A quaternion with whole coordinates, as the repo's doubling builds it (`GainLose.dmul` at s = −1). -/
+abbrev Quat := (Int × Int) × (Int × Int)
+
+/-- Doubled Hurwitz unit: 2h = 1 + i + j + k. -/
+def twoH : Quat := ((1, 1), (1, 1))
+
+/-- **A quaternion turn keeps the size.** Plain words: multiplying the four parts at a place by a quaternion of size 1
+keeps their sum of squares, so the floor holds for every such turn (no window), as in round 18. Formally:
+|u·v|² = |u|²·|v|² (Euler's four-square identity, `GainLose.norm_mul` at s = −1). -/
+theorem quaternion_turn_keeps (u v : Quat) :
+    GainLose.dnorm (-1) (GainLose.dmul (-1) u v) = GainLose.dnorm (-1) u * GainLose.dnorm (-1) v :=
+  GainLose.norm_mul (-1) u v
+
+/-- **The Hurwitz unit has size 1.** |2h|² = 4, so |h| = 1. -/
+theorem sixth_turn_unit_size : GainLose.dnorm (-1) twoH = 4 := by decide
+
+/-- **Its cube is −1: a sixth of a turn.** (2h)³ = −8, so h³ = −1 and h⁶ = 1: h turns by 60°. Its real part is 1/2. -/
+theorem sixth_turn_unit_cube :
+    GainLose.dmul (-1) twoH (GainLose.dmul (-1) twoH twoH) = ((-8, 0), (0, 0)) := by decide
+
+/-- **As a corner turn it is a clock at rest with period six.** Turning any four parts by h three times flips them:
+(2h)·((2h)·((2h)·v)) = −8·v, so six ticks bring every value back. Unlike the quarter turn on a line
+(`quarter_turn_frozen`), h² is not ±1, so the turn does not freeze the parts. -/
+theorem sixth_turn_flips_in_three (v : Quat) :
+    GainLose.dmul (-1) twoH (GainLose.dmul (-1) twoH (GainLose.dmul (-1) twoH v)) =
+      ((-8 * v.1.1, -8 * v.1.2), (-8 * v.2.1, -8 * v.2.2)) := by
+  obtain ⟨⟨a, b⟩, ⟨c, d⟩⟩ := v
+  simp only [GainLose.dmul, GainLose.cmul, GainLose.cconj, twoH]
+  refine Prod.ext (Prod.ext ?_ ?_) (Prod.ext ?_ ?_) <;> simp only <;> constructive_ring
+
+/-- **Its square is not ±1.** (2h)² = −2 + 2i + 2j + 2k, so h² = (−1 + i + j + k)/2: not a sign, which is what lets
+the parts move. -/
+theorem sixth_turn_square_not_sign : GainLose.dmul (-1) twoH twoH ≠ ((4, 0), (0, 0)) ∧
+    GainLose.dmul (-1) twoH twoH ≠ ((-4, 0), (0, 0)) := by decide
+
+end SixthTurn
 
 end OwnZeroTick

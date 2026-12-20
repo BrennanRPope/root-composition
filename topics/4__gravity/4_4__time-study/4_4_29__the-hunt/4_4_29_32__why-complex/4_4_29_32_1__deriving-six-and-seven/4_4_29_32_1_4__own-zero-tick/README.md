@@ -20,7 +20,8 @@ corner between the wave's two parts the better path to a mass, at the cost of re
 (Dec 19, 2026); round 19 finds that in three space directions no whole-number strength passes the floor, so the
 strength is a fraction at most 1/3 per link, and below that edge there is room for a mass (Dec 19, 2026); round 20
 finds the edge is the one strength the theory singles out, a reflection through the neighbours' average with no mass,
-and nothing picks a value below it (Dec 20, 2026).**
+and nothing picks a value below it (Dec 20, 2026); round 21 finds that in three directions the whole quaternions
+pick a corner turn of a sixth of a turn, a mass that needs no tuning but sits at the grid's own scale (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -788,6 +789,53 @@ So mass has to come from something the edge leaves free, and round 18's corner t
 so it works at the edge. The open number is now only the turn's size. A three-direction corner turn needs more than two
 parts (the Dirac form in three directions), which is the next test.
 
+## Round 21: the corner turn in three directions (Dec 20, 2026)
+
+The question: mass rests on round 18's corner turn, and on whole numbers a two-part turn is none, a quarter or a half,
+and a quarter freezes everything. In three directions the turns don't commute, so the number system the problem picks
+(core result C115) is the quaternions: four parts per place. Do their whole numbers allow a turn that gives a finite
+mass?
+
+**Result. Yes, one more: a sixth of a turn. The whole quaternions (coordinates all whole or all halves, Hurwitz's
+quaternions) hold the unit h = (1 + i + j + k)/2, of size 1 (`sixth_turn_unit_size`), with h³ = −1
+(`sixth_turn_unit_cube`): it turns by 60°. As a corner turn it keeps the floor for any parts
+(`quaternion_turn_keeps`, Euler's four-square identity), makes a clock at rest with period six
+(`sixth_turn_flips_in_three`), and does not freeze the parts, since h² is not a sign (`sixth_turn_square_not_sign`). So
+in three directions the theory's own whole numbers pick a turn size, not a tuned one. Miss kept: that turn's rest rate
+is a sixth of a turn per tick, a mass on the scale of the grid itself, far too heavy for any known particle.**
+
+![Left: the turns whole numbers allow: none, a quarter and a half on two parts, plus a sixth and a third on four parts.
+Middle: the clock at rest, period four for a quarter turn and six for the sixth-of-a-turn unit. Right: frequency
+against wavenumber for these turn sizes: no turn has no gap, a quarter turn is flat (frozen), a sixth of a turn has a
+gap and still moves](figures/hurwitz_turn.png)
+
+73. **Four parts per place.** Turns in three directions don't commute; non-commuting, grouped moves pick the
+    quaternions (C115). The repo builds them by doubling the complex numbers (`GainLose.dmul` at s = −1).
+    *Picture:* the two parts of round 18 become four, one quaternion at each place.
+74. **Every unit keeps the floor.** |u·v|² = |u|²·|v|² (`quaternion_turn_keeps`, from `GainLose.norm_mul`): a turn by
+    a quaternion of size 1 keeps the sum of squares, so the floor holds with no window, as in round 18.
+    *Picture:* a turn of four-dimensional space keeps every sphere about the origin.
+75. **A sixth of a turn.** With coordinates doubled, 2h = (1, 1, 1, 1) has |2h|² = 4 (`sixth_turn_unit_size`) and
+    (2h)³ = −8 (`sixth_turn_unit_cube`): h has size 1, real part 1/2 and h³ = −1, a turn of 60°. Two parts can't
+    hold it with fractions, since its sine is √3/2; four parts can, with halves only.
+    *Picture:* the green points in the left panel, between the blue ones.
+76. **A clock that still moves.** Turning any four parts by h three times flips them (`sixth_turn_flips_in_three`),
+    so a uniform state cycles every six ticks: a rest rate, a mass. Because h² is not ±1
+    (`sixth_turn_square_not_sign`), the turn doesn't cancel motion the way the quarter turn did
+    (`quarter_turn_frozen`); a two-part walk with this turn size has a gap and a band that moves (right panel, checked
+    numerically).
+
+**Misses kept.** *Scale:* the rest rate is π/3 per tick, a mass of order one in grid units, which on a grid as fine as
+the Planck length is the Planck mass, about 10²² times the electron's. So the turn the whole numbers pick explains
+that a mass can exist with nothing tuned, not why real masses are so small. *Construction:* the four-part walk in
+three directions (the shifts that move each part one cell per tick, Bialynicki-Birula's form) is not built here; only
+the turn at a place is. *Uniqueness:* the other whole-quaternion turns are a third (h²) and a half; a third of a turn
+gives the same kind of clock, so "a sixth" is the smallest, not the only one.
+
+**What it could become.** Small masses would need many ticks per turn of the rest clock. One route the theory already
+has: meetings and their records (2.13 to 2.15) build composite values, and a composite's rest rate could be a small
+difference of large ones. That is open; this round only shows that the corner turn's size need not be tuned.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -853,6 +901,8 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   patterns only.
 - Section T: whole numbers with a tick q times finer; a cubic grid in d directions; the isotropy comparison and the
   equal-sharing, dial-step and loop-count candidates are checked numerically or argued only.
+- Section U: quaternions with whole coordinates, doubled to hold the halves; the corner turn at a place only (the
+  three-direction walk's shifts are not built); the walk's dispersion is checked numerically only.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -910,12 +960,15 @@ number at most 1/√d (Courant, Friedrichs and Lewy 1928). Ours: reading it with
 strengths in three directions, and that the same bound opens round 17's mass window. Known (round 20): the leapfrog
 scheme at its stability edge reduces to next = 2·average − before and is exact along the grid diagonal (the
 magic time step and its multidimensional diagonal form); the grid's anisotropy at fourth order (standard). Ours:
-reading the edge as the theory's one singled-out strength and showing it leaves no mass, in core Lean.
+reading the edge as the theory's one singled-out strength and showing it leaves no mass, in core Lean. Known (round
+21): the integral quaternions and their 24 units (Hurwitz 1919), Euler's four-square identity, quantum walks for the
+Dirac equation in three dimensions (Bialynicki-Birula 1994). Ours: that the number system the problem picks supplies a
+whole-number corner turn of a sixth of a turn, giving a rest mass with nothing tuned, and the scale miss.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -924,6 +977,7 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
 - R. P. Feynman and A. R. Hibbs, *Quantum Mechanics and Path Integrals*, McGraw-Hill (1965), problem 2-6.
 - I. Bialynicki-Birula, "Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata", Phys. Rev. D
   49 (1994) 6920.
+- A. Hurwitz, *Vorlesungen über die Zahlentheorie der Quaternionen*, Springer (1919).
 - D. A. Meyer, "From quantum cellular automata to quantum lattice gases", J. Stat. Phys. 85 (1996) 551.
 - Y. Kuramoto, "Self-entrainment of a population of coupled non-linear oscillators", Lecture Notes in Physics 39 (1975) 420.
 - P. Jordan and J. von Neumann, "On inner products in linear, metric spaces", Ann. of Math. 36 (1935) 719.
