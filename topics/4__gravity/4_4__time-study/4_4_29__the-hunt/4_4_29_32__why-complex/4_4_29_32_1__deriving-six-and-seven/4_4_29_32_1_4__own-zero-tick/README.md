@@ -936,7 +936,8 @@ quaternion turn, not built.
 **What it could become.** The question has moved from "what holds the walls" to "what puts a mirror cell where it
 is". If the turn at a cell is itself a value that the tick updates (a field of turns), the walls could move and push
 back on what they hold, and the box size would be where the two balance, a size the theory would pick rather than
-one fitted.
+one fitted. A second open lead: if nothing picks one size, boxes of different sizes could coexist, and they might
+be what tells the forms of matter apart ([intuitions, Dec 20, 2026](../../../../../../../docs/INTUITIONS.md)).
 
 ## What it means
 

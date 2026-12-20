@@ -9,6 +9,23 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 20, 2026
+
+### Coexisting cell sizes as the different forms of matter
+
+- *The hunch:* the grid need not hold boxes of one size only. Composites of different sizes, held side by side, might
+  be what tells the different forms of matter apart.
+- *Context:* round 23 of the own-zero tick had just found the walls: a cell with the quarter corner turn is a mirror,
+  and a composite held between two mirrors N cells apart rests at a rate falling as 1/N, with nothing yet setting N
+  ([own-zero tick, round 23](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)).
+  If nothing picks one N, several could coexist *(guess: each size a family of masses, as each box has its own ladder
+  of standing waves)*.
+- *Tried:* nothing yet; open lead, to be tested alongside letting the walls move.
+- *How it came out:* open.
+- *Known:* that a confined field's lowest frequency is set by its size is standard (standing waves; the bag model of
+  hadrons, where heavier quarks and excited states come from the same bag). Mass ratios set by coexisting sizes on one
+  grid, with no fitted constant, would be new.
+
 ## Dec 18, 2026
 
 ### Beneath addition and subtraction: the dials pick how a value can be taken apart
@@ -1627,6 +1644,7 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
+- **Coexisting cell or box sizes as the different forms of matter**, Dec 20, 2026 (full entry under Dec 20 above).
 - **Nothing is "always": dimensions, number system and grouping are set by the local context**, Dec 8, 2026 (full
   entry under Dec 8 above).
 - **Reality lives in every number system, every level including the very strange ones, and its properties can be
