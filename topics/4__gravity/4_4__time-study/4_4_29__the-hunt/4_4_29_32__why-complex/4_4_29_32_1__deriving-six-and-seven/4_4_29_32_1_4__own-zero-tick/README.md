@@ -1290,7 +1290,16 @@ hexagon is the best tile of the plane for perimeter (Hales 2001) and conjectured
 (Caffarelli and Lin 2007); space-filling cells of least area (Thomson 1887; Weaire and Phelan 1994); the densest
 packing of spheres (Hales 2005); snowflake branching from unstable growth (Mullins and Sekerka 1964; Libbrecht 2005).
 Ours: shared mirror walls as the theory's way to hold pieces with no new number, and the grid measurements that the
-packing picks equal sizes and hexagons on a plane.
+packing picks equal sizes and hexagons on a plane. Known (literature search for the tetrahedron step, Dec 20, 2026):
+a Dirac walk on a tetrahedral filling of space, with its mass put in as a coin (Nzongani and others 2024); fermion
+doublers in Dirac walks and walks that avoid them (Gupta and Short 2026); tetrahedral (A4) symmetry for the three
+families, with the group, its breaking fields and their alignment chosen by hand, whose first prediction
+(tri-bimaximal mixing) was ruled out by the measured θ13 in 2012 (Ma and Rajasekaran 2001; review Ding and Valle
+2024); modular versions with hierarchies from a modulus near a fixed point, the modulus chosen (Chen, Li, Liu and Ratz
+2025); Koide's lepton relation, (√m_e, √m_μ, √m_τ) at 45° to the threefold axis (1, 1, 1), holding to about one part
+in 10⁵ with no accepted explanation (Koide 1982; Foot 1994). Not found in print: the three families, or a three-way
+pattern, arising from the turn group of cells that the walk itself picks; that is the open part of the tetrahedron
+test.
 
 ## Checks
 
@@ -1308,6 +1317,17 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
 - Particle Data Group, R. L. Workman et al., "Review of Particle Physics", Prog. Theor. Exp. Phys. 2022 (2022) 083C01.
 - M. V. Berry and R. J. Mondragon, "Neutrino billiards: time-reversal symmetry-breaking without magnetic fields",
   Proc. R. Soc. Lond. A 412 (1987) 53.
+- G.-J. Ding and J. W. F. Valle, "The symmetry approach to quark and lepton masses and mixing", arXiv:2402.16963
+  (2024).
+- M.-C. Chen, X. Li, X.-G. Liu and M. Ratz, "Modular flavor symmetries and fermion mass hierarchies", arXiv:2506.23343
+  (2025).
+- R. Foot, "A note on Koide's lepton mass relation", arXiv:hep-ph/9402242 (1994); Y. Koide, Lett. Nuovo Cim. 34
+  (1982) 201.
+- C. Gupta and A. J. Short, "Fermion doubling in Dirac quantum walks", Phys. Rev. A 114 (2026) 012208.
+- E. Ma and G. Rajasekaran, "Softly broken A4 symmetry for nearly degenerate neutrino masses", Phys. Rev. D 64 (2001)
+  113012.
+- U. Nzongani, N. Eon, I. Márquez-Martín, A. Pérez, G. Di Molfetta and P. Arrighi, "Dirac quantum walk on
+  tetrahedra", arXiv:2404.09840 (2024).
 - L. A. Caffarelli and F. H. Lin, "An optimal partition problem for eigenvalues", J. Sci. Comput. 31 (2007) 5.
 - G. Faber, "Beweis, dass unter allen homogenen Membranen von gleicher Fläche und gleicher Spannung die
   kreisförmige den tiefsten Grundton gibt", Sitz. bayer. Akad. Wiss. (1923) 169; E. Krahn, Math. Ann. 94 (1925) 97.
