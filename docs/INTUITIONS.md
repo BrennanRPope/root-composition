@@ -24,6 +24,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   add (the generations' state) and the 2/9 phase when they compound (the tick); the other two pairings miss, so which
   is which is a reading.
 - *Round 54 (on the branch with axiom 8):* the dial decides the split: order carries nothing exactly on dial 0, so one walk as long as the arm is straight (45°, Koide's 2/3) on dial 0 and curls toward one radian (2/9) on the quarter-turn dial. The generations sit on dial 0 if they are read as alternatives (axiom 1b). Miss: with quoted quark masses (inferred through QCD) the quarks sit off the 45° cone, at 47.5° and 51.2°. Known math: elementary.
+- *Round 55 (on the branch with axiom 8):* the quark test, fixed before computing, fails: at one common scale (one published table) the down-type quarks give Q = 0.7456 and the up-type 0.8886, 2/3 outside both uncertainty ranges; the scale drops out of the test (Lean). Round 54's rule as stated does not hold for quarks; known math: the failure is widely noted.
 - *Known:* Koide's 2/3 as a 45° angle is known (Foot 1994); the equal-parts reading and the table comparison are ours.
 
 ### Number systems with three at the core

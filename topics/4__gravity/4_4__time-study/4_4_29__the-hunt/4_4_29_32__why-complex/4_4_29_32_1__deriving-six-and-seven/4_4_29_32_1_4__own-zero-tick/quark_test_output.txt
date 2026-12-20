@@ -1,0 +1,18 @@
+== The test: one table, one common scale (the Z mass), all roots positive ==
+  down-type d, s, b  Q = 0.7456 (48.04 deg to the diagonal); range 0.7158 to 0.7805 -> FAIL: 2/3 is outside
+  up-type u, c, t    Q = 0.8886 (52.23 deg to the diagonal); range 0.8807 to 0.8969 -> FAIL: 2/3 is outside
+
+== Scale-free check: the same table at the top mass ==
+  down-type d, s, b  Q = 0.7461 (at the Z mass 0.7456)
+  up-type u, c, t    Q = 0.8883 (at the Z mass 0.8886)
+
+== The charged leptons, for comparison ==
+  Q = 0.666661 (45.000 deg)
+
+== Not the test: readings with more chances (looking elsewhere) ==
+  -d, s, b  Q = 0.8335
+  -u, c, t  Q = 0.8977
+  s, c, b   Q = 0.4813
+  -s, c, b  Q = 0.7026
+  c, b, t   Q = 0.7209
+  none of these is the test; none lands on 2/3 at this scale either

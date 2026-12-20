@@ -228,6 +228,9 @@
      (ε² = 0), n small steps of 1/n end at exactly an eighth of a turn at every grain n (`parabolic_walk_slope`),
      while on the elliptic turn they close in on one radian (section AT). So the one reading, a walk as long as the
      arm, gives 45° wherever the order of the parts carries nothing and one radian where it does.
+  AX. Round 55 (with the axiom 8 proposal, on a branch). Testing the quarks: one common factor on a family's
+     square-root masses scales the cone test by its square and never moves the family on or off the cone
+     (`cone_test_scale_free`), so masses at one common scale give one answer at every common scale.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3770,6 +3773,25 @@ theorem parabolic_walk_slope (n : Int) (k : Nat) :
     rw [e, ih, Int.natCast_succ]; constructive_ring
 
 end DerivingTheSplit
+
+/-! ## AX. Round 55: testing the quarks (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+The cone test reads only how the square-root masses lean against the diagonal, not their common size. -/
+
+section QuarkTest
+
+/-- **A common factor never moves a family on or off the cone.** Plain words: Koide's test asks whether three times
+the sum of the squared square-root masses less twice the square of their sum is zero (on the cone), positive (outside
+it) or negative (inside). Multiply all three square-root masses by one number c and that quantity is multiplied by
+c², which is never negative, so the answer is the same. Moving the scale at which quark masses are quoted multiplies
+every mass of a family by one common factor in the MS-bar scheme, so a family's place against the cone does not depend
+on which common scale is used. Formally: 3Σ(c·eₖ)² − 2(Σ c·eₖ)² = c²·(3Σeₖ² − 2(Σeₖ)²). -/
+theorem cone_test_scale_free (c e0 e1 e2 : Int) :
+    3 * ((c * e0) * (c * e0) + (c * e1) * (c * e1) + (c * e2) * (c * e2)) -
+        2 * ((c * e0 + c * e1 + c * e2) * (c * e0 + c * e1 + c * e2)) =
+      c * c * (3 * (e0 * e0 + e1 * e1 + e2 * e2) - 2 * ((e0 + e1 + e2) * (e0 + e1 + e2))) := by
+  constructive_ring
+
+end QuarkTest
 
 end OwnZeroTick
 
