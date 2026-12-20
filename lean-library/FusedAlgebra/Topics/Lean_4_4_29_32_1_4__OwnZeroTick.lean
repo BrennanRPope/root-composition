@@ -156,6 +156,10 @@
      (`sedenion_doubles_each_unit`), and the three-fold symmetry this brings turns each pair's plane by a third of a
      turn, which no whole-number turn of a plane does (`no_whole_three_fold_turn_of_a_plane`). Miss kept: its three
      copies span only two directions, and with the symmetry in force they share one mass.
+  AI. Round 37. Both orders from axiom 1: a pair term that adds over collections, has no first, and gives a value's
+     own square when it meets itself must be half of both orders added (`pair_term_is_both_orders`), so round 35's
+     reading is axiom 1c's pair pick for values that don't commute. Kept as readings: which values the generations
+     carry, and that the mass table is built from pair terms.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2871,5 +2875,50 @@ theorem no_whole_three_fold_turn_of_a_plane :
   decide
 
 end SedenionLevel
+
+/-! ## AI. Round 37: both orders from axiom 1 (Dec 20, 2026)
+
+Axiom 1c's pair pick takes one item from each collection. For values that don't commute, the product ab depends on
+order, but a one-from-each pick has no first. Three things the pair term keeps from axiom 1 force it to be half of both
+orders added, the symmetric (Jordan) product. -/
+
+section BothOrdersFromAxiomOne
+
+/-- Squaring a sum of quaternions: (a + b)² = a² + (ab + ba) + b². -/
+theorem quat_square_of_sum (a b : Quat) :
+    GainLose.dmul (-1) (quatAdd a b) (quatAdd a b) =
+      quatAdd (quatAdd (GainLose.dmul (-1) a a) (bothOrders a b)) (GainLose.dmul (-1) b b) := by
+  obtain ⟨⟨a0, a1⟩, ⟨a2, a3⟩⟩ := a
+  obtain ⟨⟨b0, b1⟩, ⟨b2, b3⟩⟩ := b
+  simp only [GainLose.dmul, GainLose.cmul, GainLose.cconj, quatAdd, bothOrders]
+  refine Prod.ext (Prod.ext ?_ ?_) (Prod.ext ?_ ?_) <;> simp only <;> constructive_ring
+
+/-- **The pair term is both orders added.** Plain words: suppose the pair part of a meeting (a) adds up when a
+collection is split in two, as picks from a union do (axiom 1b's side picks inside a collection), (b) has no first,
+since a one-from-each pick is one item from each (axiom 1c), and (c) gives a value's own square when the value meets
+itself, where order can't matter. Then twice the pair term is ab + ba: the reading round 35 picked is forced.
+Formally: for f additive in its first input, symmetric, with f(a, a) = a², f(a, b) + f(a, b) = ab + ba. -/
+theorem pair_term_is_both_orders (f : Quat → Quat → Quat)
+    (hadd : ∀ a a' b, f (quatAdd a a') b = quatAdd (f a b) (f a' b))
+    (hsym : ∀ a b, f a b = f b a)
+    (hself : ∀ a, f a a = GainLose.dmul (-1) a a) (a b : Quat) :
+    quatAdd (f a b) (f a b) = bothOrders a b := by
+  have h := hself (quatAdd a b)
+  rw [hadd, hsym a (quatAdd a b), hsym b (quatAdd a b), hadd, hadd, hself a, hself b, hsym b a,
+    quat_square_of_sum] at h
+  revert h
+  generalize f a b = x
+  generalize GainLose.dmul (-1) a a = p
+  generalize GainLose.dmul (-1) b b = q
+  generalize bothOrders a b = r
+  obtain ⟨⟨x0, x1⟩, ⟨x2, x3⟩⟩ := x
+  obtain ⟨⟨p0, p1⟩, ⟨p2, p3⟩⟩ := p
+  obtain ⟨⟨q0, q1⟩, ⟨q2, q3⟩⟩ := q
+  obtain ⟨⟨r0, r1⟩, ⟨r2, r3⟩⟩ := r
+  simp only [quatAdd, Prod.mk.injEq]
+  intro ⟨⟨h0, h1⟩, ⟨h2, h3⟩⟩
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> constructive_linarith
+
+end BothOrdersFromAxiomOne
 
 end OwnZeroTick

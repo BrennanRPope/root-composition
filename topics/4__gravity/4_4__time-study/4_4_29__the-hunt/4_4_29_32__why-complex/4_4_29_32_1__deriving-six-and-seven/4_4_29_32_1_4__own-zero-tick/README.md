@@ -47,7 +47,8 @@ round 35 finds that tetrahedral turns, taken in both orders, give the hop of siz
 2/3 holds, but the reading was picked with the target in view (flagged as a forced fit) and the phase it gives, 15°,
 misses the leptons' 12.73° (Dec 20, 2026); round 36 tries the sedenions as a deeper level: no new small symmetry,
 a three-fold turn that needs √3, and three copies that span only two directions, so at most two masses (Dec 20,
-2026).**
+2026); round 37 derives round 35's "both orders added" from axiom 1's pair pick, narrowing its forced-fit flag to
+two readings (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1675,6 +1676,52 @@ where its turn would be native. And the third direction: three independent copie
 direction, which one more doubling (32 parts) or a complex form of the sedenions supplies; the published three
 generations use the complex sedenions, and whether their third copy is independent is the test to run.
 
+## Round 37: both orders from axiom 1 (Dec 20, 2026)
+
+The question: round 35 got Koide's 2/3 by adding a meeting's two orders, ab + ba, and that step was flagged as a
+forced fit because it was picked knowing √2 was wanted. Can it be derived from axiom 1 instead?
+
+**Result. Yes for that step: axiom 1's pair pick forces "both orders added", so round 35's flag narrows to two
+readings that remain. Axiom 1c's pair pick takes one item from each collection. Three things the pair term keeps from
+axiom 1 are enough: it adds up when a collection is split in two (a pick from a union is a pick from one part or the
+other), it has no first (a one-from-each pick is one item from each, not an ordered pair), and a value meeting itself
+gives its own square (where order can't matter). Any rule with those three is half of ab + ba
+(`pair_term_is_both_orders`): the symmetric (Jordan) product, which for values that commute is plain ab, axiom 1's own
+term. The two readings that stay flagged are that each generation carries one tetrahedral turn, and that the mass table
+is built from pair terms.**
+
+![Left: the square on a + b in four tiles: a with itself, b with itself, and the two one-from-each tiles; with no first,
+the two pair tiles share one value, half of ab + ba. Right: what round 35's Koide result rests on now, three properties
+read from axiom 1 and the proved pair term, and the two readings still flagged](figures/both_orders.png)
+
+142. **The square of a sum.** For quaternions, (a + b)² = a² + (ab + ba) + b² (`quat_square_of_sum`): the square on
+    a + b is four tiles, and the two pair tiles are the two orders.
+    *Picture:* the left panel.
+143. **Three properties from axiom 1.** The pair term f(a, b) adds over a split collection (axiom 1b's side picks,
+    applied inside a collection), is the same read either way (axiom 1c's one-from-each pick has no first), and
+    f(a, a) = a² (a value with itself, where axiom 1 applies as it stands).
+144. **Polarization.** Applying the third property to a + b and expanding with the first two gives
+    f(a, b) + f(a, b) = ab + ba (`pair_term_is_both_orders`), in core Lean with no choice. The pair term is forced; no
+    other rule keeps the three.
+145. **What this does to round 35.** Its "both orders added" is now axiom 1c's pair pick for values that don't commute,
+    not a reading. Its 2/3 still rests on two readings, both picked with the target in view, so the page keeps its
+    forced-fit flag with those two named ([Forced fit](#forced-fit)). The phase it fixes, 15°, is unchanged and still
+    misses 12.73°.
+
+**Quark check (a check only).** The derivation is about meetings of any values, so it holds for quark cells too; it
+fixes no quark masses.
+
+**Misses kept.** *Two readings left:* why each generation carries one tetrahedral turn, about its own axis, and why
+masses come from pair terms rather than from the whole meeting a + b + k·ab, are not derived. *Reading the
+properties:* the three properties are readings of axiom 1's counting, which counts collections, applied to values
+that don't commute; that the counting carries over to such values is itself the step the axioms state only for
+whole numbers.
+
+**What it could become.** The next readings to derive are the two left. The tetrahedral turns already came from the
+theory (round 27); a generation carrying one of them would follow if a generation is a cell's whole turn, which round
+28 read for turns between cells. The mass table from pair terms would follow if mass is the part of a meeting that
+needs both cells, as rounds 17 to 22 read rest rates.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1691,15 +1738,16 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 
 ## Forced fit
 
-- **Tuned:** no number. Two readings were chosen in round 35 knowing that a hop of size √2 was wanted: the hop between
-  generations is both orders of two turns added (the symmetric, Jordan, product), and each generation carries one
-  tetrahedral turn about its own axis. With those readings the size √2, the stay 2 and Koide's 2/3 follow from the
-  tetrahedron's group.
+- **Tuned:** no number. Round 35 chose three readings knowing that a hop of size √2 was wanted: the hop between
+  generations is both orders of two turns added (the symmetric, Jordan, product), each generation carries one
+  tetrahedral turn about its own axis, and the mass table is built from pair terms. Round 37 derived the first from
+  axiom 1's pair pick (`pair_term_is_both_orders`); the other two remain readings. With them the size √2, the stay 2
+  and Koide's 2/3 follow from the tetrahedron's group.
 - **Against:** the charged-lepton masses (Particle Data Group, read through QED as in round 24), through Koide's
   quotient and phase.
 - **Where it broke:** the quotient fits by construction; the phase, which nothing aimed at, comes out 15° against
   12.73°, so the electron is massless and the tau is 13.9 times the muon instead of 16.8. The flag stays until the
-  symmetric meeting is derived from the operation.
+  two remaining readings are derived.
 
 ## Assumptions
 
@@ -1771,6 +1819,8 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AI: whole-number quaternions, exact; the three properties of the pair term are read from axiom 1's counting
+  and carried over to values that don't commute (stated as hypotheses of `pair_term_is_both_orders`).
 - Section AH: whole-number sedenions from the repo's doubling; the count of 14 small symmetries is an upper bound
   from the equations' rank mod a large prime and a lower bound from the octonions' 14; the search for whole
   symmetries of the planes tried a finite set of entries (completeness is the known result, Brown 1967); mass maps are
@@ -1955,12 +2005,14 @@ sedenions have zero divisors (Cawagas 2004; page 0.4.4.2); three generations fro
 group of six (Gillard and Gresnigt 2019). Ours: the exact count in the repo's convention, the core-Lean, choice-free
 proofs that doubling pairs each direction and that no whole-number turn of a plane is three-fold, and the miss that
 the three copies span two directions and allow at most two masses (novelty unsure: the dependence may be noted in the
-literature).
+literature). Known (round 37): polarization, a symmetric bilinear form fixed by its square (standard); the Jordan
+product as the symmetrised product of observables (Jordan, von Neumann and Wigner 1934). Ours: reading
+its three properties from axiom 1's pair pick, and the core-Lean, choice-free proof for quaternions.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py); round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py); round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
