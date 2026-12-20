@@ -54,7 +54,8 @@ different axes from a whole-turn cycle between generations, but the tables it gi
 not round 35's 15° (Dec 20, 2026); round 40 adds the tetrahedron's mirrors and finds they keep no table, so they don't
 pick the 15° tables, which are the ones with no symmetry at all (Dec 20, 2026); round 41 puts round 30's tick
 difference between generations: it reverses one generation but stops another, giving Koide's quotient 8/9, never the
-15° tables (Dec 20, 2026).**
+15° tables (Dec 20, 2026); round 42 finds no harmonic of the theory's angles hits the leptons' phase, which matches
+2/9 of a radian, an angle the theory's turns can't make (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1929,6 +1930,53 @@ generation without stopping another. *No 15° tables:* the flag on round 35 stay
 as round 31's finer grains, whose powers never repeat, would let a tick difference reverse one generation without
 stopping another; whether that also picks the 15° tables is open, and it is where round 42's harmonics test starts.
 
+## Round 42: harmonics (Dec 20, 2026)
+
+The question: the leptons' Koide phase, 12.73°, sits 2.27° below round 35's 15°. A hunch from the maintainer is that
+the gap looks like harmonics. A known lead points the same way: the phase is very close to 2/9 of a radian, noted in
+the Koide literature (Brannen 2006). Does the theory's own rhythm, its turns and the angles it has produced, give a
+harmonic that lands on 12.73°, or a 2/9 phase, with nothing chosen by hand?
+
+**Result. No harmonic of the theory's angles lands on the leptons' phase, and the phase it matches, 2/9 of a radian,
+is a kind of angle the theory's turns can't make. Read from the Particle Data Group masses, the phase is 12.7328°,
+with a band from 12.7323° to 12.7333° set by the tau's measured mass; 2/9 of a radian, 12.7324°, sits inside it
+([harmonics.py](harmonics.py)). A search fixed before computing, every angle the theory has produced (15°, 30°, the
+whole turns' 60°, 90° and 120°, round 29's gap and dihedral angle, round 30's fifths) times p/q for whole numbers up to
+9, and their differences, gives 370 angles; none lands in the band, the nearest being off by 0.12°, and about 0.004
+would by chance. The deeper reason: every turn the theory has built has a cosine that is a fraction or the square
+root of one, while an angle of 2/9 of a radian has a cosine that is not even a root of a whole-number equation
+(Lindemann 1882, cited, not proved here). So if the phase is exactly 2/9 of a radian, no harmonic of the theory's
+turns can give it; it would have to come from a rhythm measured as a length along the turn, a radian, which the
+theory has only through its log ruler.**
+
+![Left: near 12.73°, the leptons' phase band (0.001° wide, under the black line at 2/9 of a radian) and the nearest
+harmonics of the theory's angles, none within 0.12°. Right: the 370 harmonics tried between 0° and 60°, with the
+leptons' phase marked](figures/harmonics.png)
+
+162. **The target, read honestly.** The phase from the measured masses is 12.7328°, and the tau's error alone moves
+    it by ±0.0005°. 2/9 of a radian is inside that band; 15° − 12.7328° = 2.2672° is the gap.
+163. **Harmonics of the theory's angles.** Every angle produced so far times p/q (p, q from 1 to 9), and every
+    difference of two, fixed before computing: 370 angles, none in the band, nearest 12.857° (a seventh of 90°), off
+    by 0.12° ([harmonics_output.txt](harmonics_output.txt)). The gap 2.267° is not a near-harmonic either (nearest
+    2.143°, a seventh of 15°).
+    *Picture:* both panels.
+164. **Why turns can't make 2/9 of a radian.** The theory's turns, whole or from fraction grains, have cosines that
+    are fractions or square roots of fractions, and so do their harmonics. A nonzero angle that is a fraction of a
+    radian has a cosine that is no such number (Lindemann's theorem). So a 2/9 phase is out of reach of every turn the
+    theory builds from whole numbers and fractions, however they are combined.
+
+**Quark check (a check only).** Not about quarks.
+
+**Misses kept.** *No harmonic hit:* the theory's angles and their simple harmonics miss by at least 0.12°. *2/9 not
+derived:* reading 2/9 of a radian off the target would be a forced fit, so it is not adopted. *Lindemann's theorem* is
+cited, not proved in Lean.
+
+**What it could become.** The one place the theory measures turning as a length, in radians, is its log ruler: the
+amount of a turn read along the helix rather than as a fraction of a whole turn. A phase of 2/9 of a radian would need
+a rhythm of that kind, such as a phase gathered along the helix at a whole-number rate, with 2 and 9 coming from the
+theory itself (for instance 9 = 3², three generations each way). Finding such a rhythm without reading it off the
+target is the open step, and the harmonics hunch points at it.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -2029,6 +2077,8 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Round 42 (no Lean section): the lepton masses are the Particle Data Group's, read through QED as in round 24; the
+  harmonics searched were fixed before computing; Lindemann's theorem is cited, not proved here.
 - Section AM: doubled whole quaternions, exact; the tick difference between generations in round 30's form (member g
   ticked g·d more times); levels in Python, floating point.
 - Section AL: doubled whole quaternions, exact; the 32 tables and 12 turns listed explicitly; a mirror acts on a turn
@@ -2238,12 +2288,15 @@ proofs that the cycle gives three axes and always the tables with third invarian
 reversing under reflection (standard). Ours: the core-Lean, choice-free proofs that no motion with a mirror keeps a
 three-generation table and that the 15° tables have no symmetry, with the miss that mirrors don't pick them.
 Known (round 41): elementary (a third-turn has order three). Ours: putting the theory's tick difference between
-generations, and the core-Lean, choice-free proof that it always gives Koide's quotient 8/9.
+generations, and the core-Lean, choice-free proof that it always gives Koide's quotient 8/9. Known (round 42):
+the leptons' Koide phase close to 2/9 of a radian (Brannen 2006); Lindemann's theorem, that e^a is transcendental for
+algebraic a ≠ 0 (Lindemann 1882). Ours: the pre-fixed harmonic search over the theory's own angles with its chance
+rate, and the observation that the theory's turns can't make a phase that is a fraction of a radian.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py); round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py); round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -2286,6 +2339,7 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
   Ann. of Math. 35 (1934) 29.
 - M. Dubois-Violette and I. Todorov, "Exceptional quantum geometry and particle physics II", Nucl. Phys. B 938 (2019)
   751; arXiv:1808.08110 (2018).
+- F. Lindemann, "Über die Zahl π", Math. Ann. 20 (1882) 213.
 - G. Moreno, "The zero divisors of the Cayley-Dickson algebras over the real numbers", Bol. Soc. Mat. Mexicana (3) 4
   (1998) 13.
 - R. B. Brown, "On generalized Cayley-Dickson algebras", Pacific J. Math. 20 (1967) 415.

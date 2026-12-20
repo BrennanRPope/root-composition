@@ -11,6 +11,20 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 20, 2026
 
+### The 2.27° gap as harmonics
+
+- *The hunch:* the 2.27° between round 35's 15° and the leptons' 12.73° looks like harmonics: a whole-number part of
+  some rhythm of the theory.
+- *Context:* rounds 35 to 41 kept landing on fixed phases (15°, 30°) from the tetrahedron's turns, and the leptons'
+  phase sits just below 15°; the phase is close to 2/9 of a radian, a coincidence noted in the Koide literature
+  (Brannen 2006).
+- *Tried:* round 42 of the own-zero tick: harmonics (p/q multiples and differences) of every angle the theory has
+  produced, fixed before computing.
+- *How it came out:* a miss for harmonics of turns (nearest 0.12° away), and a pointer: 2/9 of a radian is an angle no
+  turn built from whole numbers and fractions can make, so a harmonic would have to be of a rhythm measured in
+  radians, along the log ruler or the helix, which is open.
+- *Known:* the 2/9 coincidence is known and unexplained; Lindemann's theorem rules out turns with rational cosines.
+
 ### Getting around zero by changing the centre
 
 - *The hunch:* a value that wipes out information, like multiplying by zero, can be got around by looking from a
@@ -1726,6 +1740,7 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
+- **The 2.27° gap as harmonics**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round 42).
 - **Getting around zero by changing the centre**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round
   38).
 - **An octonion fabric: cells that don't group**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds
