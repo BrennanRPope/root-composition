@@ -611,8 +611,9 @@ second operation: a meeting is the operation itself, acting on two cells.
 *meeting* of cells A and B is axiom 1's combined pick of their collections: one item of A alone or one of B alone (1b),
 or one of each in one of k kinds (1c), `CategoryTheory.TheseK κ A B`, the type that counts the operation on page 7.1.5.
 Its *record* is that collection. As an equation, A ∘ₖ B = A ⊔ B ⊔ (κ × A × B). As a picture: two piles of items, and
-between them a grid of pairs with each square in k colours (left panel). This is a definition of the word, not a new
-assumption: it is the same ∘ₖ that 2.11's pull is built from, now read on the cells' collections.
+between them a grid of pairs with each square in k colours (left panel). This defines the word. The
+assumption is the named reading of section 1, *meetings are combined picks*: that two cells interact by a meeting in
+this sense. The ∘ₖ is the same one that 2.11's pull is built from, now read on the cells' collections.
 
 **Statement, step by step.** Each step gives its equation and what it does to the picture.
 
@@ -955,7 +956,8 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   pending the maintainer's review. **What C80 leans on** (4.4.29.31, C81, Dec 2): of Lovelock's conditions, the axioms give a metric with one
   time direction, locality, and fairness to turning each frame (no shared clock forces loop turns; a plain sync sum
   fails) and to renaming cells; smoothness and second order hold only far above the cell; four dimensions follows from complex
-  values, derived (C82) from axioms 6 and 7, now core results 2.11 and 2.13 to 2.15. Fairness to sliding points in four dimensions was the hardest piece. On a finite grid (Dec 15) it holds exactly at
+  values, derived (C82) from axioms 6 and 7, now core results 2.11 and 2.13 to 2.15 (which rest on the named readings of
+  section 1). Fairness to sliding points in four dimensions was the hardest piece. On a finite grid (Dec 15) it holds exactly at
   first order on every grid (`SlideFairGrid.curvature_of_slide_eq_curvature`), cannot hold exactly past first order on
   a fixed curved grid (Bahr and Dittrich 2009, kept), and holds for whole-region loop-turn totals as the grid refines
   (Cheeger, Müller and Schrader 1984, proved for positive signature; spacetime signature still unproven here). Lovelock also leaves a cosmological

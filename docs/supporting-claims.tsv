@@ -570,3 +570,5 @@ K568	A spring between kinds is the only hold at rest that keeps the own zero her
 K569	A turn at the corner between the wave's two parts gives a rest mass with the floor kept and light at one cell per tick	1		
 K570	A finer tick leaves room for a mass only when light is slower than one cell per tick	1		
 K571	In three space directions the floor needs a fraction strength at most 1/3 per link, and below it leaves room for a mass	1		
+K572	The floor's edge is the one strength the theory singles out (a reflection through the neighbours' average), and it leaves no room for a mass	1		
+K573	In three directions the whole quaternions supply a corner turn of a sixth of a turn, a rest mass with nothing tuned, at the grid's own scale	1		

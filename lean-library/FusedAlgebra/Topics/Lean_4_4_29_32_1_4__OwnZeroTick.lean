@@ -96,10 +96,20 @@
      so the floor asks 0 ≤ d·n ≤ 1 (`dims_floor_iff`, with a tick q times finer). In three directions no whole-number
      pull passes (`three_dims_whole_no_pull`); a fraction at most 1/3 does, and below the edge round 17's mass window
      opens (`dims_mass_window`, `three_dims_room_for_mass`).
+  T. Round 20. What could fix the strength: the floor's edge, d·n = 1, is the one strength where the tick stops reading
+     the cell's own value (`edge_reads_no_self`) and becomes "reflect the value before through the neighbours' average",
+     the same rule in every dimension (`edge_is_reflection`), exact for any profile along the diagonal
+     (`diagonal_exact_three_dims`). Below the edge nothing tried picks a value; the edge itself leaves no mass.
+  U. Round 21. The corner turn in three directions, on four parts per place (a quaternion, the number system that
+     non-commuting turns pick): a turn keeps the size for every unit (`quaternion_turn_keeps`, from
+     `GainLose.norm_mul`); beyond none, a quarter and a half, the whole quaternions (Hurwitz's) hold the unit
+     (1 + i + j + k)/2, a sixth of a turn (`sixth_turn_unit_size`, `sixth_turn_unit_cube`, `sixth_turn_flips_in_three`), a clock at
+     rest that is not frozen. Miss kept: its rest rate is of the grid's own size.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
+import FusedAlgebra.Topics.Lean_0_4_4_5__GainLose
 namespace OwnZeroTick
 
 /-! ## A–B. A tick that can't tell where the frame's zero, or its rest, sits -/
@@ -1955,5 +1965,104 @@ theorem three_dims_room_for_mass :
   (dims_mass_window 4 3 1 4).2 (by decide)
 
 end Dims
+
+/-! ## T. Round 20: what could fix the strength (Dec 20, 2026)
+
+The floor caps the pull's strength at 1/d per link (round 19) but doesn't pick it. Looking for a value the theory
+already singles out: the edge d·n = 1 is special three ways, proved here, and it is the only one found. -/
+
+section Edge
+
+/-- **The edge is where the tick stops reading the cell itself.** With 2d neighbours and strength p/q² per link (a tick
+q times finer), q²·next = (2q² − 2d·p)·now − q²·before + p·(sum of the neighbours); the coefficient of the cell's own
+current value is zero exactly when d·p = q², the floor's edge. -/
+theorem edge_reads_no_self (q2 d p : Int) : 2 * q2 - 2 * (d * p) = 0 ↔ d * p = q2 := by
+  constructor
+  · intro h; constructive_linarith
+  · intro h; rw [h]; constructive_ring
+
+/-- **At the edge the tick is a reflection through the neighbours' average.** With d·n = 1 the next value is twice the
+neighbours' average less the value before: in d directions, d·next = (sum of the 2d neighbours) − d·before. On a line
+(d = 1) this is round 2's magic step, next = l + r − before; the rule is the same in every dimension. -/
+theorem edge_is_reflection (d X Xb S : Int) :
+    d * (2 * X - Xb) + (S - 2 * d * X) = S - d * Xb := by
+  constructive_ring
+
+/-- **At the three-direction edge, waves along the diagonal are exact.** Any profile f of i + j + k − t solves the edge
+tick 3·next = (sum of the six neighbours) − 3·before: the wave keeps its shape and moves one step of i + j + k per tick,
+as round 2's magic step does on a line. -/
+theorem diagonal_exact_three_dims (f : Int → Int) (i j k t : Int) :
+    let x := fun (a b c s : Int) => f (a + b + c - s)
+    3 * x i j k (t + 1) =
+      (x (i + 1) j k t + x (i - 1) j k t + x i (j + 1) k t + x i (j - 1) k t + x i j (k + 1) t + x i j (k - 1) t) -
+        3 * x i j k (t - 1) := by
+  simp only
+  have e1 : i + 1 + j + k - t = i + j + k - (t - 1) := by constructive_ring
+  have e2 : i - 1 + j + k - t = i + j + k - (t + 1) := by constructive_ring
+  have e3 : i + (j + 1) + k - t = i + j + k - (t - 1) := by constructive_ring
+  have e4 : i + (j - 1) + k - t = i + j + k - (t + 1) := by constructive_ring
+  have e5 : i + j + (k + 1) - t = i + j + k - (t - 1) := by constructive_ring
+  have e6 : i + j + (k - 1) - t = i + j + k - (t + 1) := by constructive_ring
+  rw [e1, e2, e3, e4, e5, e6]
+  constructive_ring
+
+/-- **Miss kept: the edge leaves no mass.** At d·p = q² the kind spring must be zero (`dims_mass_window` with the edge
+put in): the one strength the theory singles out is the one with no room for a mass. -/
+theorem edge_no_mass (q2 d p m : Int) (he : d * p = q2)
+    (h : (∀ a b, 0 ≤ scaledKept q2 (2 * q2 - m) a b) ∧ (∀ a b, 0 ≤ scaledKept q2 (2 * q2 - 4 * (d * p) - m) a b)) :
+    m = 0 := by
+  have ⟨a, _, _, d'⟩ := (dims_mass_window q2 d p m).1 h
+  rw [he] at d'
+  have hle : m ≤ 0 := by constructive_linarith
+  exact Int.le_antisymm hle a
+
+end Edge
+
+/-! ## U. Round 21: the corner turn in three directions (Dec 20, 2026)
+
+On a line the corner turn mixes two parts (round 18), and the whole-number turns are none, a quarter or a half; a
+quarter freezes everything. In three directions turns don't commute, and the number system that non-commuting,
+grouped moves pick is the quaternions (core result C115): four parts per place. Their whole numbers, Hurwitz's
+quaternions (coordinates all whole or all halves), hold one more kind of unit: (±1 ± i ± j ± k)/2, a sixth of a turn.
+Written here with coordinates doubled, so everything stays whole: 2h = (1, 1, 1, 1). -/
+
+section SixthTurn
+
+/-- A quaternion with whole coordinates, as the repo's doubling builds it (`GainLose.dmul` at s = −1). -/
+abbrev Quat := (Int × Int) × (Int × Int)
+
+/-- Doubled Hurwitz unit: 2h = 1 + i + j + k. -/
+def twoH : Quat := ((1, 1), (1, 1))
+
+/-- **A quaternion turn keeps the size.** Plain words: multiplying the four parts at a place by a quaternion of size 1
+keeps their sum of squares, so the floor holds for every such turn (no window), as in round 18. Formally:
+|u·v|² = |u|²·|v|² (Euler's four-square identity, `GainLose.norm_mul` at s = −1). -/
+theorem quaternion_turn_keeps (u v : Quat) :
+    GainLose.dnorm (-1) (GainLose.dmul (-1) u v) = GainLose.dnorm (-1) u * GainLose.dnorm (-1) v :=
+  GainLose.norm_mul (-1) u v
+
+/-- **The Hurwitz unit has size 1.** |2h|² = 4, so |h| = 1. -/
+theorem sixth_turn_unit_size : GainLose.dnorm (-1) twoH = 4 := by decide
+
+/-- **Its cube is −1: a sixth of a turn.** (2h)³ = −8, so h³ = −1 and h⁶ = 1: h turns by 60°. Its real part is 1/2. -/
+theorem sixth_turn_unit_cube :
+    GainLose.dmul (-1) twoH (GainLose.dmul (-1) twoH twoH) = ((-8, 0), (0, 0)) := by decide
+
+/-- **As a corner turn it is a clock at rest with period six.** Turning any four parts by h three times flips them:
+(2h)·((2h)·((2h)·v)) = −8·v, so six ticks bring every value back. Unlike the quarter turn on a line
+(`quarter_turn_frozen`), h² is not ±1, so the turn does not freeze the parts. -/
+theorem sixth_turn_flips_in_three (v : Quat) :
+    GainLose.dmul (-1) twoH (GainLose.dmul (-1) twoH (GainLose.dmul (-1) twoH v)) =
+      ((-8 * v.1.1, -8 * v.1.2), (-8 * v.2.1, -8 * v.2.2)) := by
+  obtain ⟨⟨a, b⟩, ⟨c, d⟩⟩ := v
+  simp only [GainLose.dmul, GainLose.cmul, GainLose.cconj, twoH]
+  refine Prod.ext (Prod.ext ?_ ?_) (Prod.ext ?_ ?_) <;> simp only <;> constructive_ring
+
+/-- **Its square is not ±1.** (2h)² = −2 + 2i + 2j + 2k, so h² = (−1 + i + j + k)/2: not a sign, which is what lets
+the parts move. -/
+theorem sixth_turn_square_not_sign : GainLose.dmul (-1) twoH twoH ≠ ((4, 0), (0, 0)) ∧
+    GainLose.dmul (-1) twoH twoH ≠ ((-4, 0), (0, 0)) := by decide
+
+end SixthTurn
 
 end OwnZeroTick

@@ -15,6 +15,23 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-20 · reworded: 2.13's definition names its assumption
+
+- **What changed:** wording only. 2.13's definition said "a definition of the word, not a new assumption"; it now says
+  the assumption is section 1's named reading, *meetings are combined picks*. Two citations that call complex values
+  derived from 2.11 and 2.13 to 2.15 (section 4 of AXIOMS.md, LEADS.md) now add that those rest on the named readings,
+  and page 4.4.29.32.1.3 says 7b and 7c follow with nothing assumed beyond 2.13's reading. 2.13 to 2.15 keep the
+  "reframing" label; none is called derived.
+- **Why:** a review of the disputed points of the Dec 19, 2026 review found the 7a to 7c move a real simplification
+  (three axioms to one named reading plus a definition) but the content moved rather than disappeared, so "reframing"
+  is the honest label, and 2.13's "not a new assumption" contradicted section 1's named reading. The maintainer
+  approved the fixes.
+- **What it fixed:** 2.13 no longer contradicts section 1.
+- **What it broke or put at risk:** none known yet.
+- **Pages and claims affected:** docs/AXIOMS.md (2.13, section 4), docs/LEADS.md, page 4.4.29.32.1.3. No claims rows
+  (C146 to C148 already say "reframing").
+- **Commit:** on main, Dec 20, 2026.
+
 ### 2026-12-19 · reworded: 2.11's assumption named, meetings' reading named, 3c's claims bounded
 
 - **What changed:** wording only; no result, proof or status changed. (1) Core result 2.11 now names its assumption,
