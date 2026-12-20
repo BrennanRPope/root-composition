@@ -1,4 +1,4 @@
-**Tree [9.1.7-W](../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.1 Lean library and Mathlib
+**Tree [9.1.7-S](../docs/TREE.md)** · solid · 9 Tools, maps, reviews › 9.1 Lean library and Mathlib
 
 # JunkFix: an opt-in Lean linter that counts junk values and writes the fix
 
