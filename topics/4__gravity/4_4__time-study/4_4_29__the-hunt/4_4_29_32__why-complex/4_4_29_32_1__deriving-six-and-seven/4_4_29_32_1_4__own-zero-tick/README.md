@@ -2701,6 +2701,31 @@ fails is the shape of a forced fit and would be flagged as one, unless the narro
 own, for instance from a count of what confinement does to the reading. *Give the theory its own count of a quark's
 mass:* then the test could be made without QCD's inference at all; nothing in the repo does this yet.
 
+## Round 56: the theory's own count of a quark's mass (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+
+The question: round 55 found both quark families off the 45° cone, with masses inferred through QCD. What does the
+theory itself say a family of quarks should look like, and does that pass where the rule failed?
+
+**The test, fixed before computing (committed on its own before any number below was worked out).**
+
+1. *What is counted.* Not a quark's mass in MeV: the overall size of a family's masses is measured, as for the
+   leptons. The count is the family's shape, Koide's quotient Q, which round 55 showed does not depend on the scale.
+2. *What the count may use.* Only pieces already in the theory, with no new number chosen: round 54's rule (a state's
+   parts add on dial 0, meetings one after another compound on the quarter-turn dial, one walk as long as the arm),
+   and the two things the theory has that set quarks apart from leptons: a quark carries colour, a triplet that the
+   clock and shift cycle (rounds 32 and 44), and a quark is never read alone but always with partners in a colourless
+   meeting, a quark and an antiquark (one of each, axiom 1c) or three quarks.
+3. *The readings, all listed now.* R1: colour as three alternatives of each generation, on dial 0. R2: the nine
+   (generation, colour) pairs as one state of alternatives, summed over colour for each generation. R3: colour as a
+   process, the colour cycling compounding in the tick, so it reaches the phase and not the state. R4: the quark read
+   inside a pairing with an antiquark (a pair pick, one of each), so the family's state is read compounded on the
+   quarter-turn dial: the walk as long as the arm curls to one radian instead of 45°. No other reading is tried in
+   this round.
+4. *Pass and fail.* A reading passes for a family if its Q lies inside round 55's range for that family (down-type
+   0.7158 to 0.7805, up-type 0.8807 to 0.8969). The theory's count passes only if one reading passes for both families.
+5. *What was known before computing.* Round 55's quotients for both families were known, and so were the angles they
+   give (48.0° and 52.2°). The readings above come from pieces already in the repo, not from those numbers.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
