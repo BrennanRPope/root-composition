@@ -156,6 +156,27 @@
      (`sedenion_doubles_each_unit`), and the three-fold symmetry this brings turns each pair's plane by a third of a
      turn, which no whole-number turn of a plane does (`no_whole_three_fold_turn_of_a_plane`). Miss kept: its three
      copies span only two directions, and with the symmetry in force they share one mass.
+  AI. Round 37. Both orders from axiom 1: a pair term that adds over collections, has no first, and gives a value's
+     own square when it meets itself must be half of both orders added (`pair_term_is_both_orders`), so round 35's
+     reading is axiom 1c's pair pick for values that don't commute. Kept as readings: which values the generations
+     carry, and that the mass table is built from pair terms.
+  AJ. Round 38. A different centre around the sedenion zeros: at dial 1 a sedenion meeting can lose its second
+     value (`dial_one_loses`) while at dial −1 the same pair keeps it (`dial_minus_one_keeps`); two dials together
+     give the side picks a + b (`two_dials_give_side_picks`), and two neighbouring dials give the second value back
+     exactly, for every pair of sedenions (`neighbour_dials_undo`).
+  AK. Round 39. Generations related by a whole third-turn: turning a third-turn about one axis by a third-turn about
+     another gives a third-turn about a third axis, and three such steps come back (`third_turn_cycles_the_other_axes`),
+     so three different axes follow with no choice; but these tables all have the third invariant 96
+     (`cycle_orbit_trace_cube`), not round 35's 108 (`mixed_triple_trace_cube`). Miss kept: the derived tables are the
+     kind with a negative level, not the 15° kind.
+  AL. Round 40. The mirror: a mirror of the tetrahedron reverses every generation's turn at once, so no motion with a
+     mirror keeps any three-generation table (`no_mirror_keeps_a_table`), and round 35's 15° tables are kept by no
+     motion at all (`mixed_tables_have_no_symmetry`). Miss kept: the mirrors don't pick the 15° tables; they are the
+     tables with no symmetry, reached only by mirroring one generation alone.
+  AM. Round 41. A tick difference between generations: a third-turn ticked twice is its reverse and three times is no
+     turn (`third_turn_ticked_twice_reverses`), so round 30's tick difference between three generations reverses one
+     but stops another (`tick_difference_stops_one`), and every such table has Koide's quotient 8/9
+     (`tick_difference_gives_eight_ninths`). Miss kept: the tick never gives the 15° tables.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2871,5 +2892,272 @@ theorem no_whole_three_fold_turn_of_a_plane :
   decide
 
 end SedenionLevel
+
+/-! ## AI. Round 37: both orders from axiom 1 (Dec 20, 2026)
+
+Axiom 1c's pair pick takes one item from each collection. For values that don't commute, the product ab depends on
+order, but a one-from-each pick has no first. Three things the pair term keeps from axiom 1 force it to be half of both
+orders added, the symmetric (Jordan) product. -/
+
+section BothOrdersFromAxiomOne
+
+/-- Squaring a sum of quaternions: (a + b)² = a² + (ab + ba) + b². -/
+theorem quat_square_of_sum (a b : Quat) :
+    GainLose.dmul (-1) (quatAdd a b) (quatAdd a b) =
+      quatAdd (quatAdd (GainLose.dmul (-1) a a) (bothOrders a b)) (GainLose.dmul (-1) b b) := by
+  obtain ⟨⟨a0, a1⟩, ⟨a2, a3⟩⟩ := a
+  obtain ⟨⟨b0, b1⟩, ⟨b2, b3⟩⟩ := b
+  simp only [GainLose.dmul, GainLose.cmul, GainLose.cconj, quatAdd, bothOrders]
+  refine Prod.ext (Prod.ext ?_ ?_) (Prod.ext ?_ ?_) <;> simp only <;> constructive_ring
+
+/-- **The pair term is both orders added.** Plain words: suppose the pair part of a meeting (a) adds up when a
+collection is split in two, as picks from a union do (axiom 1b's side picks inside a collection), (b) has no first,
+since a one-from-each pick is one item from each (axiom 1c), and (c) gives a value's own square when the value meets
+itself, where order can't matter. Then twice the pair term is ab + ba: the reading round 35 picked is forced.
+Formally: for f additive in its first input, symmetric, with f(a, a) = a², f(a, b) + f(a, b) = ab + ba. -/
+theorem pair_term_is_both_orders (f : Quat → Quat → Quat)
+    (hadd : ∀ a a' b, f (quatAdd a a') b = quatAdd (f a b) (f a' b))
+    (hsym : ∀ a b, f a b = f b a)
+    (hself : ∀ a, f a a = GainLose.dmul (-1) a a) (a b : Quat) :
+    quatAdd (f a b) (f a b) = bothOrders a b := by
+  have h := hself (quatAdd a b)
+  rw [hadd, hsym a (quatAdd a b), hsym b (quatAdd a b), hadd, hadd, hself a, hself b, hsym b a,
+    quat_square_of_sum] at h
+  revert h
+  generalize f a b = x
+  generalize GainLose.dmul (-1) a a = p
+  generalize GainLose.dmul (-1) b b = q
+  generalize bothOrders a b = r
+  obtain ⟨⟨x0, x1⟩, ⟨x2, x3⟩⟩ := x
+  obtain ⟨⟨p0, p1⟩, ⟨p2, p3⟩⟩ := p
+  obtain ⟨⟨q0, q1⟩, ⟨q2, q3⟩⟩ := q
+  obtain ⟨⟨r0, r1⟩, ⟨r2, r3⟩⟩ := r
+  simp only [quatAdd, Prod.mk.injEq]
+  intro ⟨⟨h0, h1⟩, ⟨h2, h3⟩⟩
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> constructive_linarith
+
+end BothOrdersFromAxiomOne
+
+/-! ## AJ. Round 38: a different centre around the sedenion zeros (Dec 20, 2026)
+
+In the lift, a meeting at dial k is (1 + ka)(1 + kb), so the dial sets where the product's zero sits: at the wall
+−1/k. A sedenion meeting at dial k loses information only when 1 + ka is a zero divisor, and zero divisors are pure
+imaginary (`Doubling.se_zero_divisor_imaginary`), so only values with real part −1/k are caught. Changing the dial
+moves the centre; two dials read together lose nothing. -/
+
+section DifferentCentre
+
+open Doubling in
+/-- −1 + e1 + e10: real part −1, imaginary part the repo's zero divisor e1 + e10 (`Doubling.se_zero_divisor`). -/
+def zeroViewA : Sed Int := (((((-1, 1), (0, 0)), ((0, 0), (0, 0)))), oe2)
+
+open Doubling in
+/-- e4 − e15, the partner of e1 + e10. -/
+def zeroViewY : Sed Int := (oe4, oe15)
+
+open Doubling in
+/-- **At dial 1 the meeting loses its second value.** Plain words: meeting −1 + e1 + e10 with nothing, or with
+e4 − e15, gives the same result at dial 1, so the second value can't be read back. Formally: a ∘₁ 0 = a ∘₁ y. -/
+theorem dial_one_loses : circ (se Int) 1 zeroViewA (se Int).zero = circ (se Int) 1 zeroViewA zeroViewY := by decide
+
+open Doubling in
+/-- **At dial −1 the same pair keeps it.** Plain words: moving the centre to the other side, the same two meetings
+differ, so the second value can be read back. Formally: a ∘₋₁ 0 ≠ a ∘₋₁ y. -/
+theorem dial_minus_one_keeps : circ (se Int) (-1) zeroViewA (se Int).zero ≠ circ (se Int) (-1) zeroViewA zeroViewY := by
+  decide
+
+open Doubling in
+/-- **Two dials give the side picks.** Plain words: the same two sedenions met at two dials k₁ and k₂ give, by whole-
+number arithmetic, (k₂ − k₁) times a + b, so the pair term, the only part that can lose anything, drops out.
+Formally: k₂(a ∘_k₁ b) − k₁(a ∘_k₂ b) = (k₂ − k₁)(a + b). -/
+theorem two_dials_give_side_picks (k₁ k₂ : Int) (a b : Sed Int) :
+    (se Int).sub ((se Int).smul k₂ (circ (se Int) k₁ a b)) ((se Int).smul k₁ (circ (se Int) k₂ a b)) =
+      (se Int).smul (k₂ - k₁) ((se Int).add a b) := by
+  cparts
+
+open Doubling in
+/-- **Two neighbouring dials give the undo back, for every pair.** Plain words: meet a and b at dial k and at dial
+k + 1; then (k + 1) times the first minus k times the second, minus a, is b, with no division and no exception, zero
+divisors included. Formally: (k + 1)(a ∘_k b) − k(a ∘_(k+1) b) − a = b. -/
+theorem neighbour_dials_undo (k : Int) (a b : Sed Int) :
+    (se Int).sub ((se Int).sub ((se Int).smul (k + 1) (circ (se Int) k a b))
+      ((se Int).smul k (circ (se Int) (k + 1) a b))) a = b := by
+  obtain ⟨⟨⟨⟨a0, a1⟩, ⟨a2, a3⟩⟩, ⟨⟨a4, a5⟩, ⟨a6, a7⟩⟩⟩, ⟨⟨⟨a8, a9⟩, ⟨a10, a11⟩⟩, ⟨⟨a12, a13⟩, ⟨a14, a15⟩⟩⟩⟩ := a
+  obtain ⟨⟨⟨⟨b0, b1⟩, ⟨b2, b3⟩⟩, ⟨⟨b4, b5⟩, ⟨b6, b7⟩⟩⟩, ⟨⟨⟨b8, b9⟩, ⟨b10, b11⟩⟩, ⟨⟨b12, b13⟩, ⟨b14, b15⟩⟩⟩⟩ := b
+  cparts
+
+end DifferentCentre
+
+/-! ## AK. Round 39: generations related by a whole turn (Dec 20, 2026)
+
+Round 35 read each generation as carrying one tetrahedral third-turn about its own axis. Here that is replaced by a
+rule with no choice in it beyond one: the three generations are related by the cycle of round 33, and the cycle is a
+whole turn (round 27), a third-turn σ, so generation g + 1 carries σ A_g σ̄. Doubled coordinates as in round 35. -/
+
+section TurnsFromTheCycle
+
+/-- σ a σ̄ for doubled turns, brought back to doubled size (a product of three doubled turns is four times one). -/
+def conjugateBy (s a : Quat) : Quat :=
+  quarterQuat (GainLose.dmul (-1) (GainLose.dmul (-1) s a) (quatConj s))
+
+/-- **A third-turn cycles the other three axes.** Plain words: turning a tetrahedral third-turn about one vertex by a
+third-turn about another vertex gives a third-turn about a third vertex, and three such steps come back to the start.
+So if the three generations are related by a whole third-turn, they carry third-turns about three different axes,
+with nothing chosen. Formally: for doubled third-turns s, a on different axes, sas̄ is a doubled third-turn on neither
+axis, and s³ acting on a gives a back. -/
+theorem third_turn_cycles_the_other_axes :
+    doubledThirdTurns.all (fun s => doubledThirdTurns.all (fun a =>
+      sameAxis s a || (quatIn (conjugateBy s a) doubledThirdTurns && !sameAxis (conjugateBy s a) s &&
+        !sameAxis (conjugateBy s a) a &&
+        decide (conjugateBy s (conjugateBy s (conjugateBy s a)) = a)))) = true := by decide
+
+/-- An entry of the mass table: both orders of x and ȳ added (round 37). -/
+def massEntry (x y : Quat) : Quat := bothOrders x (quatConj y)
+
+/-- The real part of a triple product. -/
+def realOfTriple (x y z : Quat) : Int := (GainLose.dmul (-1) (GainLose.dmul (-1) x y) z).1.1
+
+/-- The real part of the trace of the cube of the three-generation table. -/
+def traceCube (a b c : Quat) : Int :=
+  let t := [a, b, c]
+  (t.flatMap fun x => t.flatMap fun y => t.map fun z =>
+    realOfTriple (massEntry x y) (massEntry y z) (massEntry z x)).foldr (· + ·) 0
+
+/-- **The cycle picks the tables with third invariant 96.** Plain words: the sum of the cubes of the three levels
+tells the two kinds of round 35 apart: (2 − √6)³ + 2³ + (2 + √6)³ = 96 for the kind with a negative level, and
+0³ + (3 − √3)³ + (3 + √3)³ = 108 for the 15° kind. Every table the cycle makes has 96. Formally: on doubled turns
+(entries four times the true ones), the trace of the cube is 64 · 96 = 6144 for every cycle orbit. -/
+theorem cycle_orbit_trace_cube :
+    doubledThirdTurns.all (fun s => doubledThirdTurns.all (fun a =>
+      sameAxis s a || decide (traceCube a (conjugateBy s a) (conjugateBy s (conjugateBy s a)) = 6144))) = true := by
+  decide
+
+/-- **Round 35's 15° kind has 108.** One of its tables: the trace of the cube is 64 · 108 = 6912. -/
+theorem mixed_triple_trace_cube :
+    traceCube ((-1, 1), (1, 1)) ((-1, 1), (1, -1)) ((-1, 1), (-1, 1)) = 6912 := by decide
+
+end TurnsFromTheCycle
+
+
+/-! ## AL. Round 40: adding the mirror (Dec 20, 2026)
+
+The tetrahedron's full set of motions adds six mirrors to its twelve turns. A mirror reverses the sense of a turn.
+Here every motion, with or without a mirror, is applied to all three generations' turns at once, and the question is
+which three-generation tables any of them keeps. -/
+
+section AddingTheMirror
+
+/-- The tetrahedron's six mirror planes, by their normals (an edge's direction): each mirror swaps two vertices. -/
+def mirrorNormals : List Quat :=
+  [((0, 1), (-1, 0)), ((0, 1), (1, 0)), ((0, 1), (0, -1)), ((0, 1), (0, 1)), ((0, 0), (1, -1)), ((0, 0), (1, 1))]
+/-- Minus a quaternion. -/
+def negQuat (v : Quat) : Quat := ((-v.1.1, -v.1.2), (-v.2.1, -v.2.2))
+/-- A doubled turn seen in the mirror with normal n: −n a n / |n|², with |n|² = 2. A mirror reverses a turn's sense. -/
+def mirrorBy (n a : Quat) : Quat := halveQuat (negQuat (GainLose.dmul (-1) (GainLose.dmul (-1) n a) n))
+/-- The 32 three-generation choices of round 35: doubled third-turns about three different axes. -/
+def distinctAxisTriples : List (Quat × Quat × Quat) :=
+  [(((-1, 1), (1, 1)), ((-1, 1), (1, -1)), ((-1, 1), (-1, 1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (1, -1)), ((-1, 1), (-1, -1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (1, -1)), ((-1, -1), (1, 1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (1, -1)), ((-1, -1), (1, -1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (-1, 1)), ((-1, 1), (-1, -1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (-1, 1)), ((-1, -1), (1, 1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (-1, 1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (-1, -1)), ((-1, -1), (1, -1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (-1, -1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (1, 1)), ((-1, -1), (1, 1)), ((-1, -1), (1, -1))),
+   (((-1, 1), (1, 1)), ((-1, -1), (1, 1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (1, 1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (1, -1)), ((-1, 1), (-1, 1)), ((-1, 1), (-1, -1))),
+   (((-1, 1), (1, -1)), ((-1, 1), (-1, 1)), ((-1, -1), (1, 1))),
+   (((-1, 1), (1, -1)), ((-1, 1), (-1, 1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (1, -1)), ((-1, 1), (-1, -1)), ((-1, -1), (1, -1))),
+   (((-1, 1), (1, -1)), ((-1, 1), (-1, -1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (1, -1)), ((-1, -1), (1, 1)), ((-1, -1), (1, -1))),
+   (((-1, 1), (1, -1)), ((-1, -1), (1, 1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (1, -1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (-1, 1)), ((-1, 1), (-1, -1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (-1, 1)), ((-1, 1), (-1, -1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (-1, 1)), ((-1, -1), (1, 1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (-1, 1)), ((-1, -1), (1, 1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (-1, 1)), ((-1, -1), (-1, 1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (-1, -1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (-1, -1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (-1, -1)), ((-1, -1), (-1, 1)), ((-1, -1), (-1, -1))),
+   (((-1, -1), (1, 1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, 1))),
+   (((-1, -1), (1, 1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, -1))),
+   (((-1, -1), (1, 1)), ((-1, -1), (-1, 1)), ((-1, -1), (-1, -1))),
+   (((-1, -1), (1, -1)), ((-1, -1), (-1, 1)), ((-1, -1), (-1, -1)))]
+/-- The tetrahedron's 12 turns, one doubled representative each. -/
+def rotationTurns : List Quat := [((2, 0), (0, 0)), ((0, 2), (0, 0)), ((0, 0), (2, 0)), ((0, 0), (0, 2)), ((1, 1), (1, 1)), ((1, 1), (1, -1)), ((1, 1), (-1, 1)), ((1, 1), (-1, -1)), ((1, -1), (1, 1)), ((1, -1), (1, -1)), ((1, -1), (-1, 1)), ((1, -1), (-1, -1))]
+/-- A motion carries a three-generation choice onto itself. -/
+def keepsTriple (g : Quat → Quat) (t : Quat × Quat × Quat) : Bool :=
+  let l := [t.1, t.2.1, t.2.2]
+  quatIn (g t.1) l && quatIn (g t.2.1) l && quatIn (g t.2.2) l
+/-- **No mirror keeps a three-generation table.** Plain words: a mirror of the tetrahedron, with or without a turn,
+reverses the sense of every generation's turn at once, so it never carries a choice of three turns onto itself:
+neither round 35's 15° kind nor round 39's 30° kind. Formally: for every mirror n and turn u, a ↦ mirror_n(u a ū)
+maps no distinct-axis triple into itself. -/
+theorem no_mirror_keeps_a_table :
+    mirrorNormals.all (fun n => rotationTurns.all (fun u => distinctAxisTriples.all (fun t =>
+      !keepsTriple (fun a => mirrorBy n (conjugateBy u a)) t))) = true := by decide +kernel
+/-- **The 15° tables have no symmetry at all.** Plain words: every motion of the tetrahedron that carries one of round
+35's 15° tables onto itself is the motion that does nothing; the 30° tables (trace of the cube 6144) are the ones
+the cycle keeps. With `no_mirror_keeps_a_table`, the 15° kind is exactly the kind no motion of the tetrahedron, with
+or without mirrors, singles out. Formally: for a distinct-axis triple with trace of the cube other than 6144, a turn
+carrying it into itself fixes its turns. -/
+theorem mixed_tables_have_no_symmetry :
+    rotationTurns.all (fun u => distinctAxisTriples.all (fun t =>
+      decide (traceCube t.1 t.2.1 t.2.2 = 6144) || !keepsTriple (conjugateBy u) t ||
+        (decide (conjugateBy u t.1 = t.1) && decide (conjugateBy u t.2.1 = t.2.1)))) = true := by decide +kernel
+end AddingTheMirror
+
+/-! ## AM. Round 41: a tick difference between generations (Dec 20, 2026)
+
+Rounds 30 and 31 found that one tick difference between a triplet's members completes colour's eight: member g is
+ticked g·d more times than member 0. Here the same tick difference is put between generations: generation g carries
+its cycle turn (round 39) ticked n + g·d times. Doubled coordinates as in round 35. -/
+
+section TickBetweenGenerations
+
+/-- A doubled third-turn ticked n times: no turn, the turn, or the turn twice. -/
+def tickTurn (a : Quat) (n : Nat) : Quat :=
+  if n % 3 = 0 then ((2, 0), (0, 0)) else if n % 3 = 1 then a else halveQuat (GainLose.dmul (-1) a a)
+
+/-- **Ticked twice, a third-turn reverses; three times, it stops.** Plain words: a third of a turn done twice is the
+same axis turned the other way, and done three times is no turn at all. Formally: on the doubled third-turns,
+a·a / 2 = ā and a·a·a = 8 (eight times no turn). -/
+theorem third_turn_ticked_twice_reverses :
+    doubledThirdTurns.all (fun a => decide (halveQuat (GainLose.dmul (-1) a a) = quatConj a) &&
+      decide (GainLose.dmul (-1) (GainLose.dmul (-1) a a) a = ((8, 0), (0, 0)))) = true := by decide
+
+/-- **A tick difference stops one generation.** Plain words: with three generations ticked n, n + d and n + 2d times
+and d not a multiple of three, one of the three tick counts is a multiple of three, so that generation carries no
+turn. Formally: for n in 0..2 and d in 1..2, one of n, n + d, n + 2d is divisible by 3. -/
+theorem tick_difference_stops_one :
+    [0, 1, 2].all (fun n => [1, 2].all fun d =>
+      decide (n % 3 = 0) || decide ((n + d) % 3 = 0) || decide ((n + 2 * d) % 3 = 0)) = true := by decide
+
+/-- The trace of a three-generation table (sum of the stays' real parts). -/
+def tableTrace (a b c : Quat) : Int := (massEntry a a).1.1 + (massEntry b b).1.1 + (massEntry c c).1.1
+
+/-- The sum of the sizes² of a three-generation table's entries. -/
+def tableSquares (a b c : Quat) : Int :=
+  let t := [a, b, c]
+  (t.flatMap fun x => t.map fun y => GainLose.dnorm (-1) (massEntry x y)).foldr (· + ·) 0
+
+/-- **Every tick-difference table has Koide's quotient 8/9.** Plain words: with one generation stopped, its hops to
+the others have size² 4, not 2, and the quotient is 8/9, never Koide's 2/3. Formally: for every cycle orbit and every
+tick difference d in 1..2, 9 · (sum of sizes²) = 8 · trace². -/
+theorem tick_difference_gives_eight_ninths :
+    doubledThirdTurns.all (fun s => doubledThirdTurns.all (fun a => sameAxis s a ||
+      ([0, 1, 2].all fun n => [1, 2].all fun d =>
+        let t0 := tickTurn a n
+        let t1 := tickTurn (conjugateBy s a) (n + d)
+        let t2 := tickTurn (conjugateBy s (conjugateBy s a)) (n + 2 * d)
+        decide (9 * tableSquares t0 t1 t2 = 8 * (tableTrace t0 t1 t2 * tableTrace t0 t1 t2))))) = true := by
+  decide +kernel
+
+end TickBetweenGenerations
 
 end OwnZeroTick

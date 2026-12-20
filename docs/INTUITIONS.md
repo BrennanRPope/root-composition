@@ -11,6 +11,19 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 20, 2026
 
+### Getting around zero by changing the centre
+
+- *The hunch:* a value that wipes out information, like multiplying by zero, can be got around by looking from a
+  different centre: the same problem from another view has its zeros in other places, and views can be switched case
+  by case or stitched together.
+- *Context:* the sedenion level (round 36) has zero divisors, values that multiply to nothing; the hunch goes back to
+  the project's starting point, that multiplying by zero destroys information.
+- *Tried:* round 38 of the own-zero tick: the dial as the centre of the operation's lift, on whole-number sedenions.
+- *How it came out:* partly, in a sharp form. One change of centre only moves the trouble (each dial loses information
+  on one slice, real part −1/k), but two neighbouring centres read together give the undo back for every pair.
+- *Known:* moving charts around singular points is standard; the two-dial undo is elementary once the meeting is
+  written as a + b + k·ab. Reading the dial as the centre that sets where zero divisors bite is ours.
+
 ### An octonion fabric: cells that don't group
 
 - *The hunch:* the fabric's cells may be octonions, the level of the number ladder where values stop grouping, and
@@ -29,7 +42,11 @@ the idea was already in print, so that nobody reads a match with the literature 
   2/3 would need a hop of size √2. Round 35 took tetrahedral turns in both orders: the hop is √2 with nothing
   tuned and the quotient is 2/3, but that reading was chosen with the target in view (a forced fit), and the phase it
   fixes, 15°, misses the leptons' 12.73°. Round 36 tried the sedenions as a deeper level: a three-fold turn appears, but its three
-  copies span two directions, so at most two masses.
+  copies span two directions, so at most two masses. Round 37 derived round 35's "both orders added" from axiom 1's
+  pair pick; two readings stay flagged. Round 39 derived three different axes from a whole-turn cycle between generations,
+  but those tables sit at 30° with a negative level, not the 15° kind. Round 40 added the tetrahedron's mirrors: they
+  keep no table, and the 15° tables are the ones with no symmetry at all. Round 41 put the tick difference between
+  generations: it reverses one but stops another, quotient 8/9.
 - *Known:* colour as the octonion symmetries fixing one unit, and a singlet plus triplet as one generation (Günaydin
   and Gürsey 1973; Dixon 1994; Furey 2016, 2018); three generations from the sedenions (Gillard and Gresnigt 2019).
   Octonions as the cells of the theory's tick, read through its own doubling, would be new.
@@ -1709,8 +1726,10 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
+- **Getting around zero by changing the centre**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round
+  38).
 - **An octonion fabric: cells that don't group**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds
-  32 to 36).
+  32 to 41).
 - **Something below quarks, behaving more continuously**, Dec 20, 2026 (full entry under Dec 20 above; partly
   tested in round 30).
 - **Matter as a snowflake: small held shapes packing into larger ones, in levels**, Dec 20, 2026 (full entry under Dec 20

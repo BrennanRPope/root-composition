@@ -1,0 +1,4 @@
+motions of the tetrahedron acting on the turns: 24 (turns: 12, with a mirror: 12)
+  15 degrees tables: 24 of them, kept by 1 turns, 0 with a mirror
+  30 degrees tables: 8 of them, kept by 3 turns, 0 with a mirror
+mirroring one generation of a 30-degree table (8 tables x 3 generations x 6 mirrors): {'a 15 degrees table': 96, 'two generations land on one axis': 48}

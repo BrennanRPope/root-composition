@@ -1,0 +1,11 @@
+('generations not distinct', 1) : 8 of the 192 choices
+('generations not distinct', 2) : 8 of the 192 choices
+('generations not distinct', 3) : 16 of the 192 choices
+('generations not distinct', 6) : 16 of the 192 choices
+('order of the starting turn 3', (np.float64(-0.4495), np.float64(2.0), np.float64(4.4495))) : 48 of the 192 choices
+('order of the starting turn 4', (np.float64(2.0), np.float64(2.0), np.float64(2.0))) : 48 of the 192 choices
+('order of the starting turn 6', (np.float64(-0.4495), np.float64(2.0), np.float64(4.4495))) : 48 of the 192 choices
+the third-turn tables: levels 2 - sqrt 6, 2, 2 + sqrt 6; Koide's quotient with signs 0.6667; phase 30.00 degrees
+  as masses (sign moved into the partner): 1 : 19.8 : 98.0, unsigned quotient 0.5042
+round 35's other kind (not reachable by the cycle): levels 0, 3 - sqrt 3, 3 + sqrt 3, phase 15 degrees
+observed: 1 : 206.8 : 3477.2, quotient 0.6667, phase 12.73 degrees

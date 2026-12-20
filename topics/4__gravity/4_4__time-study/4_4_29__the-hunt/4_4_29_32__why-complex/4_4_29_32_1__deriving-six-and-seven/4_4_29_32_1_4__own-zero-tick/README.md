@@ -47,7 +47,14 @@ round 35 finds that tetrahedral turns, taken in both orders, give the hop of siz
 2/3 holds, but the reading was picked with the target in view (flagged as a forced fit) and the phase it gives, 15°,
 misses the leptons' 12.73° (Dec 20, 2026); round 36 tries the sedenions as a deeper level: no new small symmetry,
 a three-fold turn that needs √3, and three copies that span only two directions, so at most two masses (Dec 20,
-2026).**
+2026); round 37 derives round 35's "both orders added" from axiom 1's pair pick, narrowing its forced-fit flag to
+two readings (Dec 20, 2026); round 38 finds a different centre moves the sedenion zero divisors but can't remove
+them, while two neighbouring centres read together always give the undo back (Dec 20, 2026); round 39 derives three
+different axes from a whole-turn cycle between generations, but the tables it gives sit at 30° with a negative level,
+not round 35's 15° (Dec 20, 2026); round 40 adds the tetrahedron's mirrors and finds they keep no table, so they don't
+pick the 15° tables, which are the ones with no symmetry at all (Dec 20, 2026); round 41 puts round 30's tick
+difference between generations: it reverses one generation but stops another, giving Koide's quotient 8/9, never the
+15° tables (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1675,6 +1682,253 @@ where its turn would be native. And the third direction: three independent copie
 direction, which one more doubling (32 parts) or a complex form of the sedenions supplies; the published three
 generations use the complex sedenions, and whether their third copy is independent is the test to run.
 
+## Round 37: both orders from axiom 1 (Dec 20, 2026)
+
+The question: round 35 got Koide's 2/3 by adding a meeting's two orders, ab + ba, and that step was flagged as a
+forced fit because it was picked knowing √2 was wanted. Can it be derived from axiom 1 instead?
+
+**Result. Yes for that step: axiom 1's pair pick forces "both orders added", so round 35's flag narrows to two
+readings that remain. Axiom 1c's pair pick takes one item from each collection. Three things the pair term keeps from
+axiom 1 are enough: it adds up when a collection is split in two (a pick from a union is a pick from one part or the
+other), it has no first (a one-from-each pick is one item from each, not an ordered pair), and a value meeting itself
+gives its own square (where order can't matter). Any rule with those three is half of ab + ba
+(`pair_term_is_both_orders`): the symmetric (Jordan) product, which for values that commute is plain ab, axiom 1's own
+term. The two readings that stay flagged are that each generation carries one tetrahedral turn, and that the mass table
+is built from pair terms.**
+
+![Left: the square on a + b in four tiles: a with itself, b with itself, and the two one-from-each tiles; with no first,
+the two pair tiles share one value, half of ab + ba. Right: what round 35's Koide result rests on now, three properties
+read from axiom 1 and the proved pair term, and the two readings still flagged](figures/both_orders.png)
+
+142. **The square of a sum.** For quaternions, (a + b)² = a² + (ab + ba) + b² (`quat_square_of_sum`): the square on
+    a + b is four tiles, and the two pair tiles are the two orders.
+    *Picture:* the left panel.
+143. **Three properties from axiom 1.** The pair term f(a, b) adds over a split collection (axiom 1b's side picks,
+    applied inside a collection), is the same read either way (axiom 1c's one-from-each pick has no first), and
+    f(a, a) = a² (a value with itself, where axiom 1 applies as it stands).
+144. **Polarization.** Applying the third property to a + b and expanding with the first two gives
+    f(a, b) + f(a, b) = ab + ba (`pair_term_is_both_orders`), in core Lean with no choice. The pair term is forced; no
+    other rule keeps the three.
+145. **What this does to round 35.** Its "both orders added" is now axiom 1c's pair pick for values that don't commute,
+    not a reading. Its 2/3 still rests on two readings, both picked with the target in view, so the page keeps its
+    forced-fit flag with those two named ([Forced fit](#forced-fit)). The phase it fixes, 15°, is unchanged and still
+    misses 12.73°.
+
+**Quark check (a check only).** The derivation is about meetings of any values, so it holds for quark cells too; it
+fixes no quark masses.
+
+**Misses kept.** *Two readings left:* why each generation carries one tetrahedral turn, about its own axis, and why
+masses come from pair terms rather than from the whole meeting a + b + k·ab, are not derived. *Reading the
+properties:* the three properties are readings of axiom 1's counting, which counts collections, applied to values
+that don't commute; that the counting carries over to such values is itself the step the axioms state only for
+whole numbers.
+
+**What it could become.** The next readings to derive are the two left. The tetrahedral turns already came from the
+theory (round 27); a generation carrying one of them would follow if a generation is a cell's whole turn, which round
+28 read for turns between cells. The mass table from pair terms would follow if mass is the part of a meeting that
+needs both cells, as rounds 17 to 22 read rest rates.
+
+## Round 38: a different centre around the sedenion zeros (Dec 20, 2026)
+
+The question: the sedenions have zero divisors, values that multiply to nothing, so a meeting can lose information
+and its undo fails. A familiar way around a bad point is to change the view: move the centre so the bad spot isn't
+where you stand, or cover the space with several local views and stitch them together. Does moving the centre, or a
+family of views stitched back together, get around the sedenion zero divisors and give back an undo? A side claim to
+check first: that the zero divisors form a shape tied to G2, the octonions' symmetry.
+
+**Result. One change of centre only moves the trouble, but two centres read together always give the undo back.
+The G2 claim checks out at the level tested: pairs of size-1 zero divisors form a 14-dimensional family, G2's
+dimension, and each zero divisor has a 4-dimensional space of partners ([zero_views.py](zero_views.py)); that the
+family is G2 itself is a published result (Moreno 1998). In the operation's lift a meeting at dial k is
+(1 + ka)(1 + kb), so the dial is where the product's zero sits. Since zero divisors are pure imaginary, a meeting at
+dial k loses information only for values with real part −1/k: moving the dial moves that slice, and each value is
+caught at one dial at most. So −1 + e1 + e10 loses its partner at dial 1 (`dial_one_loses`) but keeps it at dial −1
+(`dial_minus_one_keeps`). No single view removes the zero divisors, since a view that keeps the product keeps them.
+But the same pair met at two dials gives, by whole-number arithmetic, (k₂ − k₁)(a + b) (`two_dials_give_side_picks`):
+the pair term, the only part that can lose anything, drops out. At two neighbouring dials this is the undo itself,
+(k + 1)(a ∘ₖ b) − k(a ∘ₖ₊₁ b) − a = b, for every pair of sedenions, with no division and no exception
+(`neighbour_dials_undo`).**
+
+![Left: the slice where a meeting at dial k can lose information, real part −1/k, for dials 1, 2, 3, −1, −2: moving the
+dial moves the slice, and imaginary values are never caught. Middle: the value −1 + e1 + e10 sends a 4-dimensional
+space to nothing at dial 1 and nothing at any other dial. Right: two neighbouring dials read together give b back for
+every pair](figures/zero_views.png)
+
+146. **The G2 claim.** At the zero divisor pair (e1 + e10, e4 − e15), scaled to size 1, the pairs nearby with xy = 0
+    and both of size 1 form a family of dimension 14, the dimension of G2, and x's partners fill dimension 4
+    ([zero_views_output.txt](zero_views_output.txt)). Dimension is what was checked; the shape being G2 is cited.
+147. **The dial is the centre.** The lift 1 + k(a ∘ b) = (1 + ka)(1 + kb) (round 32's octonion form,
+    `Doubling.oc_lift`, holds the same way) puts the product's zero at the wall −1/k. A meeting at dial k loses
+    information exactly when 1 + ka is a zero divisor, and zero divisors are pure imaginary
+    (`Doubling.se_zero_divisor_imaginary`), so only the slice with real part −1/k is caught.
+    *Picture:* the left panel.
+148. **Moving the centre moves the trouble.** −1 + e1 + e10 at dial 1 meets nothing and e4 − e15 to the same result
+    (`dial_one_loses`); at dial −1 the two differ (`dial_minus_one_keeps`). Each value is caught at one dial at most,
+    and imaginary values at none. One view can't remove the zero divisors altogether: a change of view that keeps the
+    product carries zero divisors to zero divisors.
+    *Picture:* the middle panel.
+149. **Stitching two views gives the undo.** The meeting is a + b + k·ab, so two dials separate its parts:
+    k₂(a ∘_k₁ b) − k₁(a ∘_k₂ b) = (k₂ − k₁)(a + b) (`two_dials_give_side_picks`). With neighbouring dials the factor
+    is 1 and b comes straight out (`neighbour_dials_undo`), for all sedenions, in core Lean with no choice.
+    *Picture:* the right panel.
+
+**Quark check (a check only).** Not touched: this round is about the number level, not about particles.
+
+**Misses kept.** *One view isn't enough:* any single centre leaves its own slice of trouble. *Two readings, not one:*
+the undo needs the same pair recorded at two dials; a single meeting at one dial can still lose information.
+*Elementary:* the stitching works because the meeting is linear in the dial; it says nothing about the zero
+divisors' structure beyond where they sit.
+
+**What it could become.** Two dials at once is the step-level form of a record that keeps a pair's side picks and
+pair term apart. Whether the theory's own records (the self-writing log, core result 2.7) already keep two dials'
+readings of each meeting, so that nothing is ever lost even at the sedenion level, is the natural next check.
+
+## Round 39: generations related by a whole turn (Dec 20, 2026)
+
+The question: round 35 got Koide's 2/3 by giving each generation one tetrahedral third-turn about its own axis, a
+reading picked with the target in view. Can it be derived? The theory already has two pieces: round 33's cycle that
+passes each generation to the next, and round 27's finding that whole turns are the tetrahedron's. Take the cycle to
+be a whole turn σ, so generation g + 1 carries σ A_g σ̄, and see what follows.
+
+**Result. Three different axes follow with no choice, but the tables they give are not round 35's: they sit at 30°
+with one negative level, and as masses they miss further. A third-turn about one vertex carries each of the other
+three vertices to the next and comes back in three steps (`third_turn_cycles_the_other_axes`), so generations related
+by it carry third-turns about three different axes, exactly round 35's condition. Over all 192 choices of cycle and
+starting turn ([turns_cycle.py](turns_cycle.py)), 48 give generations that aren't distinct, 48 (half-turns) give three
+equal masses, and 96 give levels 2 − √6, 2, 2 + √6: Koide's 2/3 with signs, phase 30°. None gives round 35's 15° kind,
+and the third invariant tells them apart exactly: 96 for every table the cycle makes (`cycle_orbit_trace_cube`), 108
+for the 15° kind (`mixed_triple_trace_cube`). Read as masses, with the negative level's sign moved into its partner,
+the cycle's tables give 1 : 19.8 : 98, Koide's quotient 0.504, against the leptons' 1 : 207 : 3477. So the reading
+"one axis each" is derived, but only in the form that misses; round 35's 15° tables need turns of mixed orientation
+that nothing here picks, and they stay a forced fit.**
+
+![Left: a tetrahedron seen down the cycle's axis: the third-turn about that vertex carries each of the other three to
+the next, so three generations carry turns about three different axes. Middle: the 192 choices of cycle and starting
+turn: 48 not distinct, 48 with three equal masses, 96 of the kind with a negative level, none of round 35's 15° kind.
+Right: Koide's circle with the cycle's tables at 30°, round 35's mixed tables at 15° and the leptons at 12.73°
+](figures/turns_cycle.png)
+
+150. **The cycle as a whole turn.** Round 33's cycle passes each generation to the next; round 27 found the whole
+    turns are the tetrahedron's. Taking the cycle as one of them, a third-turn σ, generation g + 1 carries σ A_g σ̄.
+151. **Three different axes, unchosen.** σ about one vertex carries the other three vertices round
+    (`third_turn_cycles_the_other_axes`): starting from a third-turn about any other vertex, the three generations
+    carry third-turns about three different axes.
+    *Picture:* the left panel.
+152. **Which tables come out.** Half-turns as the starting turn give hops of size 0 and three equal masses; turns that
+    the cycle leaves alone give generations that aren't distinct; third-turns give levels 2 − √6, 2, 2 + √6
+    ([turns_cycle_output.txt](turns_cycle_output.txt)).
+    *Picture:* the middle panel.
+153. **Not round 35's kind.** The sum of the levels' cubes is 96 for every table the cycle makes
+    (`cycle_orbit_trace_cube`) and 108 for round 35's 15° kind (`mixed_triple_trace_cube`); the cycle never reaches
+    the 15° kind, which needs two generations' turns of opposite orientation.
+154. **The masses miss.** With signs, the cycle's tables keep Koide's 2/3 at phase 30°. A mass is the size of a
+    level, so the negative level counts as positive: 1 : 19.8 : 98, quotient 0.504.
+    *Picture:* the right panel.
+
+**Quark check (a check only).** The same tables would give every quark family 1 : 19.8 : 98; quarks don't follow it.
+
+**Misses kept.** *The derived form misses:* deriving "one axis each" from the cycle lands on the 30° tables. *The 15°
+kind stays a forced fit:* it needs turns of mixed orientation that the cycle doesn't make. *The cycle as a whole
+turn is a reading:* that triality's cycle is one of the whole turns of space is taken, not derived.
+
+**What it could become.** Mixed orientation is a mirror: the 15° tables need one generation's turn reflected
+relative to the others. Round 23 found the quarter-turn cell is a mirror and round 29 found a turn of space gives a
+mirror pair; whether the cycle composed with one of those mirrors (an improper turn, giving the full tetrahedral group
+with reflections) reaches the 15° tables, and whether anything in the theory makes one generation the mirror of the
+others, is the test that would decide whether round 35's result can be derived at all.
+
+## Round 40: adding the mirror (Dec 20, 2026)
+
+The question: round 39 found that generations related by a whole turn give the 30° tables, while round 35's 15°
+tables need one generation's turn reversed against the other two. The theory has mirrors (round 23's quarter-turn
+cell, round 29's mirror pair). Adding the tetrahedron's mirrors to its turns, do they pick out the 15° tables by
+themselves?
+
+**Result. No: a mirror reverses every generation's turn at once, so mirrors keep no three-generation table at all,
+and the 15° tables turn out to be the ones no motion of the tetrahedron singles out. With its six mirrors the
+tetrahedron has 24 motions; each acts on all three generations' turns together. Of round 35's 32 tables, the 8 of
+round 39's 30° kind are kept by 3 turns (the cycle) and by no motion with a mirror; the 24 of the 15° kind are kept
+only by doing nothing ([mirror.py](mirror.py)). In Lean: no motion with a mirror keeps any table
+(`no_mirror_keeps_a_table`), and a turn that keeps a 15° table fixes its turns (`mixed_tables_have_no_symmetry`).
+Mirroring one generation alone turns a 30° table into a 15° one two times in three, but mirroring one alone is a
+choice nothing in the theory makes, so round 35's result stays a forced fit.**
+
+![Left: three generations' turns, drawn with their sense, before and after a mirror: all three reverse together.
+Middle: motions that keep each kind of table: the 30° kind is kept by 3 turns, the 15° kind only by doing nothing, and
+no motion with a mirror keeps either. Right: mirroring one generation of a 30° table gives a 15° table in 96 of 144
+ways and puts two generations on one axis in the other 48](figures/mirror.png)
+
+155. **Mirrors reverse a turn's sense.** A mirror with normal n carries a turn q to −nqn/|n|² (a turn's axis is an
+    axial direction, so a mirror flips it), which turns a third-turn about one vertex into a third-turn of the other
+    sense about the mirrored vertex.
+156. **Applied to all generations, a mirror keeps nothing.** Every motion with a mirror reverses all three senses,
+    so it never carries a table onto itself (`no_mirror_keeps_a_table`, all 32 tables, all 12 motions with a mirror).
+    *Picture:* the left panel and the red bars.
+157. **The 15° tables have no symmetry.** A turn that keeps a 15° table fixes it (`mixed_tables_have_no_symmetry`):
+    of the 24 motions, only doing nothing keeps one. The 30° tables are kept by the cycle's three turns
+    ([mirror_output.txt](mirror_output.txt)).
+    *Picture:* the grey bars.
+158. **Mirroring one generation alone.** Reversing one generation's turn in a 30° table gives a 15° table in 96 of the
+    144 ways and puts two generations on one axis in the rest. That is how the 15° tables are reached, and it is a
+    step taken on one generation, not a motion of the whole.
+    *Picture:* the right panel.
+
+**Quark check (a check only).** Nothing here is about quarks; the same tables would give every family the same
+pattern, as in rounds 35 and 39.
+
+**Misses kept.** *Mirrors don't pick:* every motion of the tetrahedron, mirrors included, either keeps the 30° kind
+or keeps nothing. *The 15° tables are generic:* they are the ones with no symmetry, so if they are right, what makes
+them right is not a symmetry of the tetrahedron. *Flag stays:* round 35's 15° result remains a forced fit.
+
+**What it could become.** The 15° tables are reached by reversing one generation alone. A rule that acts on one
+generation and not the others would have to tell the generations apart, which the cycle and the mirrors never do. One
+candidate already in the theory is the tick: rounds 30 and 31 found a tick difference between a triplet's members
+completes colour's eight, and a generation that ticks the other way would be a generation reversed alone. Testing
+whether a tick difference between generations reverses exactly one of them is the next step that could take the flag
+off.
+
+## Round 41: a tick difference between generations (Dec 20, 2026)
+
+The question: round 40 found that the 15° tables need one generation reversed alone, which no motion of the
+tetrahedron does. Rounds 30 and 31 found one piece that does tell a triplet's members apart: a tick difference, member
+g ticked g·d more times than member 0. Put the same tick difference between generations: does it reverse just one of
+them and reach the 15° tables, with nothing chosen by hand?
+
+**Result. No: a tick difference does reverse one generation, but it also stops another, and the tables it gives have
+Koide's quotient 8/9, never the 15° kind. A third-turn has only three tick states: ticked twice it is its own reverse,
+and ticked three times it is no turn (`third_turn_ticked_twice_reverses`). Three generations ticked n, n + d and n + 2d
+times with a tick difference d therefore land on all three states: one turned, one reversed, one stopped
+(`tick_difference_stops_one`). The stopped generation's hops to the others have size² 4, not 2, and every such table
+has quotient 8/9 (`tick_difference_gives_eight_ninths`). With no tick difference the tables are round 39's 30° kind.
+Round 35's 15° tables, with all three generations turning and one reversed, never come out
+([tick_generations.py](tick_generations.py)).**
+
+![Left: a third-turn's three tick states: no turn, the turn, the turn reversed. Middle: three generations ticked n,
+n + d, n + 2d: one turned, one reversed, one stopped. Right: Koide's quotient: 2/3 with no tick difference (round 39's
+30° tables), 8/9 with one; the 15° tables never appear](figures/tick_generations.png)
+
+159. **Three tick states.** A third-turn a ticked twice is ā, its reverse, and ticked three times is no turn
+    (`third_turn_ticked_twice_reverses`).
+    *Picture:* the left panel.
+160. **The tick difference covers all three.** With d = 1 or 2, the tick counts n, n + d, n + 2d leave three different
+    remainders on division by three (`tick_difference_stops_one`), so one generation turns, one is reversed, one
+    stops.
+    *Picture:* the middle panel.
+161. **The quotient is 8/9.** A stopped generation meets a turning one with a hop of size² 4 (both orders of 1 and a
+    third-turn add to twice the turn); with stays of 2 and hops 4, 4 and 2, Koide's quotient is 32/36 = 8/9 in every
+    case (`tick_difference_gives_eight_ninths`; levels −0.64, 1.14, 5.50 in
+    [tick_generations_output.txt](tick_generations_output.txt)).
+    *Picture:* the right panel.
+
+**Quark check (a check only).** Not about quarks; round 30's tick difference among a triplet's members is unchanged.
+
+**Misses kept.** *Reverses one, stops one:* a third-turn's three tick states mean a tick difference can't reverse one
+generation without stopping another. *No 15° tables:* the flag on round 35 stays.
+
+**What it could become.** The trouble is that a third-turn has only three tick states. A turn with more states, such
+as round 31's finer grains, whose powers never repeat, would let a tick difference reverse one generation without
+stopping another; whether that also picks the 15° tables is open, and it is where round 42's harmonics test starts.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1691,15 +1945,19 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 
 ## Forced fit
 
-- **Tuned:** no number. Two readings were chosen in round 35 knowing that a hop of size √2 was wanted: the hop between
-  generations is both orders of two turns added (the symmetric, Jordan, product), and each generation carries one
-  tetrahedral turn about its own axis. With those readings the size √2, the stay 2 and Koide's 2/3 follow from the
-  tetrahedron's group.
+- **Tuned:** no number. Round 35 chose three readings knowing that a hop of size √2 was wanted: the hop between
+  generations is both orders of two turns added (the symmetric, Jordan, product), each generation carries one
+  tetrahedral turn about its own axis, and the mass table is built from pair terms. Round 37 derived the first from
+  axiom 1's pair pick (`pair_term_is_both_orders`). Round 39 derived three different axes from the cycle between
+  generations taken as a whole turn, but those tables are the 30° kind (`cycle_orbit_trace_cube`); the 15° tables
+  still need turns of mixed orientation, chosen; round 40 found the tetrahedron's mirrors don't pick them
+  (`no_mirror_keeps_a_table`, `mixed_tables_have_no_symmetry`); and the mass table from pair terms remains a reading. With those the
+  size √2, the stay 2 and Koide's 2/3 follow from the tetrahedron's group.
 - **Against:** the charged-lepton masses (Particle Data Group, read through QED as in round 24), through Koide's
   quotient and phase.
 - **Where it broke:** the quotient fits by construction; the phase, which nothing aimed at, comes out 15° against
   12.73°, so the electron is massless and the tau is 13.9 times the muon instead of 16.8. The flag stays until the
-  symmetric meeting is derived from the operation.
+  two remaining readings are derived.
 
 ## Assumptions
 
@@ -1771,6 +2029,17 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AM: doubled whole quaternions, exact; the tick difference between generations in round 30's form (member g
+  ticked g·d more times); levels in Python, floating point.
+- Section AL: doubled whole quaternions, exact; the 32 tables and 12 turns listed explicitly; a mirror acts on a turn
+  as −nqn/|n|²; motions act on all three generations together (a reading of a symmetry).
+- Section AK: doubled whole quaternions, exact; the cycle between generations taken as a whole third-turn (a
+  reading); levels in Python with floating point; masses as sizes of levels.
+- Section AJ: whole-number sedenions from the repo's doubling, exact; the G2 check is a floating-point dimension count
+  at one pair (the shape is cited, Moreno 1998); "a view that keeps the product keeps zero divisors" is argued in the
+  text, not proved in Lean.
+- Section AI: whole-number quaternions, exact; the three properties of the pair term are read from axiom 1's counting
+  and carried over to values that don't commute (stated as hypotheses of `pair_term_is_both_orders`).
 - Section AH: whole-number sedenions from the repo's doubling; the count of 14 small symmetries is an upper bound
   from the equations' rank mod a large prime and a lower bound from the octonions' 14; the search for whole
   symmetries of the planes tried a finite set of entries (completeness is the known result, Brown 1967); mass maps are
@@ -1955,12 +2224,26 @@ sedenions have zero divisors (Cawagas 2004; page 0.4.4.2); three generations fro
 group of six (Gillard and Gresnigt 2019). Ours: the exact count in the repo's convention, the core-Lean, choice-free
 proofs that doubling pairs each direction and that no whole-number turn of a plane is three-fold, and the miss that
 the three copies span two directions and allow at most two masses (novelty unsure: the dependence may be noted in the
-literature).
+literature). Known (round 37): polarization, a symmetric bilinear form fixed by its square (standard); the Jordan
+product as the symmetrised product of observables (Jordan, von Neumann and Wigner 1934). Ours: reading
+its three properties from axiom 1's pair pick, and the core-Lean, choice-free proof for quaternions. Known (round 38):
+the sedenion zero divisors of size 1 and their pairs (Moreno 1998, pairs homeomorphic to G2); changing charts to move
+singular points (standard). Ours: reading the dial as the centre that sets where the zero divisors bite, and the
+core-Lean, choice-free proofs that one dial loses and another keeps the same pair, and that two neighbouring dials
+give the undo back for every pair of sedenions (a reframing of the meeting being linear in the dial). Known
+(round 39): conjugation by a 3-cycle in the tetrahedral group permutes the other three 3-cycle axes (standard); A4 as
+a flavour symmetry with generations permuted cyclically (Ma and Rajasekaran 2001). Ours: the core-Lean, choice-free
+proofs that the cycle gives three axes and always the tables with third invariant 96, and the miss that these sit at
+30° with masses 1 : 19.8 : 98. Known (round 40): the full tetrahedral group with reflections, and axial vectors
+reversing under reflection (standard). Ours: the core-Lean, choice-free proofs that no motion with a mirror keeps a
+three-generation table and that the 15° tables have no symmetry, with the miss that mirrors don't pick them.
+Known (round 41): elementary (a third-turn has order three). Ours: putting the theory's tick difference between
+generations, and the core-Lean, choice-free proof that it always gives Koide's quotient 8/9.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py); round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py); round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -2003,6 +2286,8 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
   Ann. of Math. 35 (1934) 29.
 - M. Dubois-Violette and I. Todorov, "Exceptional quantum geometry and particle physics II", Nucl. Phys. B 938 (2019)
   751; arXiv:1808.08110 (2018).
+- G. Moreno, "The zero divisors of the Cayley-Dickson algebras over the real numbers", Bol. Soc. Mat. Mexicana (3) 4
+  (1998) 13.
 - R. B. Brown, "On generalized Cayley-Dickson algebras", Pacific J. Math. 20 (1967) 415.
 - R. E. Cawagas, "On the structure and zero divisors of the Cayley-Dickson sedenion algebra", Discuss. Math. Gen.
   Algebra Appl. 24 (2004) 251.
