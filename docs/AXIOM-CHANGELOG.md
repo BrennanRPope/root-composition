@@ -15,6 +15,21 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-20 · proposed, on a branch, reworded: axiom 8, a tick turns as much as it walks
+
+- **What changed:** the proposed axiom 8 on the branch `claude/project-thread-grdfdh` is reworded from "one tick turns a
+  hand by one radian" to "in one tick the tip of a hand walks a distance equal to the hand's length". Main is
+  unchanged.
+- **Why:** on the maintainer's word, so that the axiom holds no number and the radian comes out of it.
+- **What it fixed:** the radian is no longer put in: 64 small meetings walking one arm land inside cos 1's bracket
+  (`OwnZeroTick.tangent_walk_lands_on_cos_one`, choice-free), and finer ones close in on one radian. Rounds 48 and 49
+  follow as before in the limit, and with a finite number of meetings per tick from 270 on.
+- **What it broke or put at risk:** the forced-fit concern is reframed, not removed: the ratio of one arm needs no
+  number, but choosing it is still what hits the leptons' phase. The turn is still a limit, a constructive real.
+  Rounds 20 to 23 are still unchecked against it (*unconfirmed*).
+- **Pages and claims affected:** docs/AXIOMS.md (axiom 8, proposed); page 4.4.29.32.1.4, round 51; no claims row.
+- **Commit:** on the branch, Dec 20, 2026 (not on main).
+
 ### 2026-12-20 · proposed, on a branch, not accepted: axiom 8, one radian per tick
 
 - **What changed:** a proposed new axiom, 8: one tick turns each cell's own clock hand by one radian. Written into

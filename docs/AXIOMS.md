@@ -162,21 +162,26 @@ chain 3a to 3c (3c since Dec 19, 2026).
 maintainer's decision. It is not on main, and nothing on main rests on it. *Kept on the branch, Dec 20, 2026,* on the
 maintainer's word: it waits for an outside check, one it was not aimed at, before it is considered for main.
 
-- **Axiom 8, one radian per tick:** one tick turns each cell's own clock hand (its zero's turn, 2b) by one radian, the
-  turn whose arc equals the radius. *Through the operation:* it is the limit of n meetings of size i/n at the
-  quarter-turn as n grows, (1 + i/n)ⁿ, the operation compounded (standard; the proof language's exponential and cosine
-  of a fraction are brackets of fractions, choice-free, page 9.2.5.4.1). *Single-purpose:* it sets only the size of a
-  tick's turn; how that turn is shared and which hops take it are the results and readings below.
+- **Axiom 8, a tick turns as much as it walks:** in one tick the tip of each cell's own clock hand (its zero's turn,
+  2b) walks a distance equal to the hand's length. *Reworded Dec 20, 2026,* on the maintainer's word, so that the axiom
+  holds no number: the tick is many small meetings at the quarter-turn, each moving the tip across by a small share of
+  the arm, the shares adding to one arm. The turn they close in on is one radian, which comes out of the rule as a
+  constructive real (64 meetings already land inside cos 1's bracket, `OwnZeroTick.tangent_walk_lands_on_cos_one`,
+  choice-free) instead of being put in. *Single-purpose:* it sets only how far a tick turns a hand; how that turn is
+  shared and which hops take it are the results and readings below.
+  *Before (Dec 20, 2026), kept as it was:* "one tick turns each cell's own clock hand (its zero's turn, 2b) by one
+  radian, the turn whose arc equals the radius."
 - *What it would give:* with round 49's ninths (the clock and shift share a tick's turn equally over the nine points
   of the nine-part numbers, `translation_kept_share_is_a_ninth`) and round 37's two orders of a meeting, the hop
   between generations turns by 2/9 of a radian: the charged leptons' Koide phase, 12.7324° against 12.7328 ± 0.0005°,
   and with Koide's 2/3 a tau mass of 1776.97 MeV against 1776.86 ± 0.12
   ([4.4.29.32.1.4, rounds 47 to 50](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)).
-- *What it puts at risk:* it is the first axiom whose value is not a count or a fraction: cells would carry cosines of
-  fractions, constructive reals reached as a limit, where every other axiom rests on the finite work. It was found
-  while aiming at the leptons' phase, so if accepted it is a forced fit until a check it was not aimed at passes. The
-  readings it needs stay readings: the generations as the slots of the nine-part numbers, one share per order of a
-  meeting, and levels as square roots of masses.
+- *What it puts at risk:* the rule itself is finite (small meetings whose shares add to one arm), but the turn it
+  gives is reached as a limit, a constructive real, where every other axiom's values are counts or fractions. It was
+  found while aiming at the leptons' phase; the rewording takes the number out of the axiom, and a walk of one arm is
+  the one ratio that needs no number, but the choice of that ratio is still what hits the target, so if accepted it is
+  a forced fit until a check it was not aimed at passes. The readings it needs stay readings: the generations as the
+  slots of the nine-part numbers, one share per order of a meeting, and levels as square roots of masses.
 
 
 *Before (Dec 1 to Dec 14, 2026), kept as it was:*

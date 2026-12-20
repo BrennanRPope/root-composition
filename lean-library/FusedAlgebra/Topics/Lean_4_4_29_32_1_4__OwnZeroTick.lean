@@ -213,6 +213,10 @@
      to any other in exactly one way (`translations_act_regularly`), so a share of a tick's turn that they keep is
      the same at every point, a ninth of the whole (`translation_kept_share_is_a_ninth`). Miss kept: that the whole
      is one radian per tick is the radian clock, still assumed.
+  AT. Round 51 (a proposal, on a branch). A tick that turns as much as it walks: 64 small meetings at the
+     quarter-turn, each moving the hand's tip across by 1/64 of the arm, walk exactly the arm's length and land on a
+     direction whose cosine is inside cos 1's bracket, 0.5403 to 0.5404, with the arm stretched by under 1.6%
+     (`tangent_walk_lands_on_cos_one`). The radian comes out of the rule rather than being put in.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3642,6 +3646,33 @@ theorem translation_kept_share_is_a_ninth (s : Fin 3 → Fin 3 → Int)
   constructive_ring
 
 end DerivingTheNinth
+
+/-! ## AT. Round 51: a tick that turns as much as it walks (Dec 20, 2026; a proposal, on a branch)
+The proposed axiom 8, reworded with no number in it: in one tick the tip of a cell's hand walks a distance equal to
+the hand's length. Made of n small meetings at the quarter-turn, each moving the tip across by 1/n of the arm. -/
+
+section TurnAsMuchAsItWalks
+
+/-- The hand after k of n small meetings at the quarter-turn, each moving its tip across by 1/n of the arm: the
+whole-number point (n + i)ᵏ, which is nᵏ·(1 + i/n)ᵏ. -/
+def tangentWalk (n : Int) : Nat → Int × Int
+  | 0 => (1, 0)
+  | k + 1 => let p := tangentWalk n k; (n * p.1 - p.2, p.1 + n * p.2)
+
+/-- **Walking the arm's length lands on the radian.** Plain words: 64 small meetings, each moving the hand's tip
+across by 1/64 of the arm, walk exactly one arm's length in all; the hand then points in a direction whose cosine is
+between 0.5403 and 0.5404, the bracket of cos 1 (`Moves.Limits.cos_one_four_places`), and the arm has stretched by
+less than 1.6%. Finer meetings close in further; the radian is the turn they close in on, not a number put in.
+Formally: with (x, y) = (64 + i)⁶⁴ and r² = x² + y², x and y are positive, 0.5403² · r² ≤ x² ≤ 0.5404² · r², and
+64¹²⁸ ≤ r² ≤ 1.016 · 64¹²⁸. -/
+theorem tangent_walk_lands_on_cos_one :
+    let p := tangentWalk 64 64
+    let r2 := p.1 * p.1 + p.2 * p.2
+    0 < p.1 ∧ 0 < p.2 ∧ 5403 * 5403 * r2 ≤ 100000000 * (p.1 * p.1) ∧
+      100000000 * (p.1 * p.1) ≤ 5404 * 5404 * r2 ∧
+      (64 : Int) ^ 128 ≤ r2 ∧ 1000 * r2 ≤ 1016 * (64 : Int) ^ 128 := by decide +kernel
+
+end TurnAsMuchAsItWalks
 
 end OwnZeroTick
 
