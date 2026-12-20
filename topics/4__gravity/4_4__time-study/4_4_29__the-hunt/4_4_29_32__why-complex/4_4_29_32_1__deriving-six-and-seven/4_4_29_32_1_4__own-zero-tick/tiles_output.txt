@@ -1,0 +1,15 @@
+plane: tile, open cells, lowest rate x area^(1/2), over a disc of the same area
+  h= 40  square                         1600   0.4878   1.0335
+  h= 40  hexagon (honeycomb)            1387   0.4758   1.0091
+  h= 40  triangle                       4667   0.5226   1.0997
+  h= 60  square                         3600   0.4918   1.0362
+  h= 60  hexagon (honeycomb)            3118   0.4791   1.0104
+  h= 60  triangle                      10279   0.5245   1.1005
+three directions: tile, open cells, lowest rate x volume^(1/3), over a ball of the same volume
+  h= 11  cube (simple cubic)                         10648   0.4783   1.0515
+  h= 11  rhombic dodecahedron (face-centred cubic)    2662   0.4562   1.0167
+  h= 11  truncated octahedron (body-centred cubic)    5324   0.4626   1.0231
+  h= 14  rhombic dodecahedron (face-centred cubic)    5488   0.4606   1.0186
+  h= 14  truncated octahedron (body-centred cubic)   10976   0.4658   1.0238
+  h= 18  rhombic dodecahedron (face-centred cubic)   11664   0.4643   1.0199
+  h= 18  truncated octahedron (body-centred cubic)   23328   0.4684   1.0243

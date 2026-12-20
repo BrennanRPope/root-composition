@@ -11,6 +11,24 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 20, 2026
 
+### Matter as a snowflake: small held shapes packing into larger ones
+
+- *The hunch:* a lone piece with nothing around it would have little behaviour, because nothing constrains it; the
+  pieces around it are what give it its many behaviours. The shapes seen at larger scales would then emerge from how
+  smaller underlying shapes are arranged together, in levels, fractal-like, very like a snowflake, possibly literally
+  at the smallest scale.
+- *Context:* round 25 of the own-zero tick had just shown that a lone enclosure can't hold its walls without a new
+  number, and the next step was to let enclosures share their walls in a packing (round 26). *(guess: the shared-wall
+  picture, where each region is held by its neighbours, is what made the snowflake's six-fold, repeating pattern come
+  to mind)*.
+- *Tried:* round 26: shared walls between enclosures, and which tile a packing picks on a plane and in space.
+- *How it came out:* partly. A packing of shared-wall enclosures settles at equal sizes and, on a plane, picks the
+  hexagon, the snowflake's six-fold symmetry, with no number put in. Levels did not appear: a packing at rest is one
+  repeating crystal, and a snowflake's branches come from growth, which is not built yet.
+- *Known:* snow crystals' six-fold shape comes from the hexagonal lattice of ice, and their branches from unstable
+  growth (Mullins and Sekerka 1964; Libbrecht 2005); the hexagon as the best tile of the plane (Hales 2001 for
+  perimeter). Reading matter's pieces as a packing of the theory's own enclosures would be new.
+
 ### Coexisting cell sizes as the different forms of matter
 
 - *The hunch:* the grid need not hold boxes of one size only. Composites of different sizes, held side by side, might
@@ -1653,6 +1671,8 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
+- **Matter as a snowflake: small held shapes packing into larger ones, in levels**, Dec 20, 2026 (full entry under Dec 20
+  above; partly tested in round 26).
 - **Coexisting cell or box sizes as the different forms of matter**, Dec 20, 2026 (full entry under Dec 20 above).
 - **Nothing is "always": dimensions, number system and grouping are set by the local context**, Dec 8, 2026 (full
   entry under Dec 8 above).

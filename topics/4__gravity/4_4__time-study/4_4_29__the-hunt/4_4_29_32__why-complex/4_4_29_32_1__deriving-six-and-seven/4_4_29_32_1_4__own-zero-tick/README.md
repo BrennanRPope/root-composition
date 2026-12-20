@@ -28,7 +28,8 @@ walls in round 18's quarter turn, a mirror cell, so the box needs nothing put in
 24 tries enclosures of several shapes and sizes side by side and finds that shape changes the mass only a little,
 size carries the large ratios, and nothing yet picks either (Dec 20, 2026); round 25 proves that under the tick the
 theory gives no wall can rest, and finds that walls held in place, or a size picked by balance, each need one new
-number (Dec 20, 2026).**
+number (Dec 20, 2026); round 26 lets neighbouring enclosures share their walls and finds that the packing, not a
+chosen number, picks equal sizes and, on a plane, hexagons (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1062,6 +1063,59 @@ axiom-level choice and needs the maintainer's word, and it still leaves one stre
 hold themselves: in a space filled with enclosures, like the packed spheres of the intuitions page, every wall is
 shared, and each region is held by its neighbours rather than by a cost of its own.
 
+## Round 26: shared walls (Dec 20, 2026)
+
+The question: round 25 found that a lone enclosure can't hold its own walls without a new number. In a space packed
+with enclosures every wall is shared, so each region is held by its neighbours. Does a packing pick its pieces' sizes
+and shapes by itself? And do small held shapes pack into larger ones, in levels, the way a snowflake's
+six-fold pattern repeats at larger scales ([intuitions, Dec 20, 2026](../../../../../../../docs/INTUITIONS.md))?
+
+**Result. The packing picks equal sizes and, on a plane, hexagons, with no new number; it does not yet pick a scale or
+build levels. With walls shared, a wall settles where the total rest rate of its two neighbours is least, and for two
+boxes on a line that is the middle: 1/a + 1/b with a + b fixed is least at a = b (the two-variable mean inequality,
+already proved in the repo, `four_mul_le`). Among tiles that fill the plane at equal area, the hexagon is lightest:
+its lowest rest rate is 1.0 % above a disc's, against 3.6 % for the square and 10 % for the triangle
+([tiles.py](tiles.py)). So a plane packed with shared-wall enclosures takes the honeycomb, the snowflake's six-fold
+symmetry, picked by the packing. In space the two cells of sphere packings come within half a percent of each other
+(rhombic dodecahedron, the densest packing's cell, 2.0 % above a ball; truncated octahedron 2.4 %), both well below the
+cube (5.2 %); this grid can't yet say which is lighter. Misses kept: the total amount of space over the number of
+pieces still sets the size, and a packing at rest is one repeating crystal, not a snowflake's branching levels.**
+
+![Left: five boxes in a row with shared walls, each step moving one wall to lower the total rest rate; from uneven
+sizes they settle near equal sizes. Middle: tiles of the plane at equal area, lowest rest rate over a disc's: the
+hexagon is lightest. Right: tiles of space, lowest rest rate over a ball's against size: the rhombic dodecahedron and
+truncated octahedron are close, the cube heavier](figures/packing.png)
+
+94. **A shared wall settles in the middle.** Two boxes of a and b cells share a mirror. Their rest rates are 1/(4a)
+    and 1/(4b) (round 23), and with a + b fixed the total is least when ab is largest, at a = b
+    (4ab ≤ (a + b)², `four_mul_le`). No cost per wall cell enters, because a shared wall's cost doesn't change when it
+    moves.
+    *Picture:* the left panel's middle walls drifting until the boxes match.
+95. **A row settles near equal.** With five boxes and each wall stepped to lower the total, the sizes go from
+    5, 26, 7, 14, 48 to 18, 19, 20, 21, 22. On whole cells a wall between boxes one cell apart has nowhere better to
+    go, so a gentle slope of one cell per neighbour can remain.
+    *Picture:* the last row of the left panel.
+96. **On a plane, hexagons.** The square, hexagon and equilateral triangle each fill the plane; at the same area the
+    hexagon's lowest rest rate is closest to a disc's (1.010, against 1.036 and 1.100; [tiles_output.txt](tiles_output.txt)).
+    *Picture:* the middle panel's short green bar.
+97. **In space, the sphere packings' cells.** The rhombic dodecahedron (the cell of the face-centred, densest sphere
+    packing) and the truncated octahedron (body-centred) are 2.0 % and 2.4 % above a ball, the cube 5.2 %; the gap
+    between the first two is about the size of the grid's own error and shrinks a little as the cells grow.
+    *Picture:* the right panel's two close lines.
+
+**Misses kept.** *Scale:* equal sizes come from the packing, but how big each piece is still comes from how much space
+holds how many pieces, which nothing here sets. *Levels:* a packing at rest repeats one cell everywhere, a crystal; a
+snowflake's branches, and levels of shapes built from shapes, come from growth, where a bump on a growing edge grows
+faster than its neighbours, and nothing here grows. *Moving the walls:* the walls are moved to lower the total rest
+rate; the tick itself doesn't move them (round 25), so this is a rule of settling assumed on top. *Whole cells:* walls
+stop with a slope of up to one cell per neighbour. *Three directions:* the winner between the two packing cells is not
+decided on this grid. *Charge:* a reading of charge as how strongly a cell's turn locks onto its neighbour's was not
+tested here.
+
+**What it could become.** Two steps would bring the snowflake in: grow a packing from a seed, adding a piece wherever
+the push is least, and see whether branches with six-fold symmetry appear and repeat at larger scales; and find what
+fixes the amount of space per piece, which would then be the scale of matter.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1139,6 +1193,10 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   rest means before = now = next. The balance (round 25) is an estimate with floating-point eigenvalues and wall-cell
   counts, and a wall cost σ that is not derived; the discrete Liouville theorem in three directions is cited, not
   proved.
+- Round 26 (numerical only, no new Lean): shared walls move to lower the total rest rate (a settling rule assumed, not
+  the tick); tiles are Voronoi cells of the square, triangular, cubic, face-centred and body-centred lattices, made of
+  grid cells, with mirror cells outside; round 20's edge tick inside (strength 1/2 on a plane, 1/3 in three
+  directions); floating-point eigenvalues; the two-box result cites the repo's proved mean inequality.
 - Round 24 (numerical only, no Lean): mirror cells held at zero around a shape, round 20's edge tick (strength 1/3)
   inside, floating-point eigenvalues; the turn field updated by the strength-1 tick on whole quarter-turn counts, one
   direction; moving mirrors stepping whole cells, one direction, N = 60; observed lepton masses from the Particle Data
@@ -1226,12 +1284,18 @@ walls need a potential with separate minima (Frenkel and Kontorova 1938; Perring
 Kobzarev and Okun 1974); the bag model's size comes from a fitted bag constant (Chodos and others 1974); bounded
 harmonic functions on the integer lattice are constant (discrete Liouville theorem). Ours: the core-Lean, choice-free
 proof that the theory's tick lets only ramps rest, the reading that own zero rules out the held wall's potential,
-and the estimate that a size from balance needs a cost the theory doesn't give.
+and the estimate that a size from balance needs a cost the theory doesn't give. Known (round 26): among shapes of a
+given area or volume the disc and ball have the lowest first Dirichlet eigenvalue (Faber 1923, Krahn 1925); the
+hexagon is the best tile of the plane for perimeter (Hales 2001) and conjectured to be for the first eigenvalue
+(Caffarelli and Lin 2007); space-filling cells of least area (Thomson 1887; Weaire and Phelan 1994); the densest
+packing of spheres (Hales 2005); snowflake branching from unstable growth (Mullins and Sekerka 1964; Libbrecht 2005).
+Ours: shared mirror walls as the theory's way to hold pieces with no new number, and the grid measurements that the
+packing picks equal sizes and hexagons on a plane.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py); round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py); round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -1244,6 +1308,16 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
 - Particle Data Group, R. L. Workman et al., "Review of Particle Physics", Prog. Theor. Exp. Phys. 2022 (2022) 083C01.
 - M. V. Berry and R. J. Mondragon, "Neutrino billiards: time-reversal symmetry-breaking without magnetic fields",
   Proc. R. Soc. Lond. A 412 (1987) 53.
+- L. A. Caffarelli and F. H. Lin, "An optimal partition problem for eigenvalues", J. Sci. Comput. 31 (2007) 5.
+- G. Faber, "Beweis, dass unter allen homogenen Membranen von gleicher Fläche und gleicher Spannung die
+  kreisförmige den tiefsten Grundton gibt", Sitz. bayer. Akad. Wiss. (1923) 169; E. Krahn, Math. Ann. 94 (1925) 97.
+- T. C. Hales, "The honeycomb conjecture", Discrete Comput. Geom. 25 (2001) 1.
+- K. G. Libbrecht, "The physics of snow crystals", Rep. Prog. Phys. 68 (2005) 855.
+- W. W. Mullins and R. F. Sekerka, "Stability of a planar interface during solidification of a dilute binary alloy",
+  J. Appl. Phys. 35 (1964) 444.
+- W. Thomson, "On the division of space with minimum partitional area", Phil. Mag. 24 (1887) 503.
+- D. Weaire and R. Phelan, "A counter-example to Kelvin's conjecture on minimal surfaces", Phil. Mag. Lett. 69 (1994)
+  107.
 - G. H. Derrick, "Comments on nonlinear wave equations as models for elementary particles", J. Math. Phys. 5 (1964)
   1252.
 - J. Frenkel and T. Kontorova, "On the theory of plastic deformation and twinning", Phys. Z. Sowjetunion 13 (1938) 1.
