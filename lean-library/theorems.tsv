@@ -716,7 +716,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity	Moves.Limits.ToInfinity.exp
 FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity	Moves.Limits.ToInfinity.expSum_neg_eventually_bounded	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity	Moves.Limits.ToInfinity.expTerm_eventually_at_most_half	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity	Moves.Limits.ToInfinity.exp_neg_between_zero_and_two_over	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity	Moves.Limits.ToInfinity.inv_le_inv_of_le	
 FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity	Moves.Limits.ToInfinity.le_of_le_add_small	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity	Moves.Limits.ToInfinity.settle_of_shared_bound	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity	Moves.Limits.ToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity	propext
@@ -1841,6 +1840,25 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.
 FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.ofNat_succ	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.sound	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.zero_mul	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.ConstructiveComplex.I_mul_I	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.ConstructiveComplex.exists_mul_eq_one	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.commutes_with_quarter_turn_iff_turn_stretch	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.complex_scalars_of_central_quarter_turn	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.eq_turnStretch_of_commutes	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.eq_zero_of_four_mul_eq_zero	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.eq_zero_of_sub_eq_two_mul	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.exists_mul_eq_one_of_apart	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.mul_inv_of_normSq_mul_eq_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.mul_recipOfPos	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.mul_self_ne_neg_one	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.quarterTurn_mul_self	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.turnStretch_I	
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.turnStretch_add	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.turnStretch_commutes	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.turnStretch_injective	
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.turnStretch_mul	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.turnStretch_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.two_mul_half	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.Trig.altSum_succ	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.Trig.corners_bound	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.Trig.cosTerm_eq	propext
@@ -2149,6 +2167,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.intCast
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.intCast_mul_natCast	propext
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.intCast_natCast	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_inv	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_le_inv_of_le	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_mul_cancel	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_mul_rev	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_ne_zero	
@@ -5566,50 +5585,38 @@ FusedAlgebra.Topics.Lean_4_4_29_32_1__ReadingsFromCore	ReadingsFromCore.side_by_
 FusedAlgebra.Topics.Lean_4_4_29_32_1__ReadingsFromCore	ReadingsFromCore.split_turn_not_step	propext
 FusedAlgebra.Topics.Lean_4_4_29_32_1__ReadingsFromCore	ReadingsFromCore.stretch_commutator_is_turn	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1__ReadingsFromCore	ReadingsFromCore.turn_not_symmetry	
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.add_im	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.add_re	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.ext	propext
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.ext_iff	propext
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.mul_im	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.mul_re	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.sub_im	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.sub_re	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.CC.ext	propext
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.CC.ext_iff	propext
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.CC.mul_w	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.CC.mul_x	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.add_w	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.add_x	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.add_y	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.add_z	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.ext	propext
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.ext_iff	propext
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.mul_w	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.mul_x	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.mul_y	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.mul_z	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.neg_w	
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.neg_x	
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.neg_y	
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.neg_z	
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.sub_w	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.sub_x	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.sub_y	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.sub_z	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.ext	propext
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.ext_iff	propext
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.mul_w	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.mul_x	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.mul_y	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.mul_z	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.complex_pair_shared	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.hidden_is_local_over_complex	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.pair_central	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.quat_central	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.quat_pair_no_shared	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.real_no_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.rebit_hidden	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.rungs_picked	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.add_w	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.add_x	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.add_y	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.add_z	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.ext	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.ext_iff	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.mul_w	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.mul_x	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.mul_y	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.mul_z	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.sub_w	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.sub_x	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.sub_y	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.sub_z	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.ext	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.ext_iff	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.mul_w	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.mul_x	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.mul_y	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.mul_z	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.complex_pair_shared	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.hidden_is_local_over_complex	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.local_reads_see_every_joint_value	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.pair_central	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.quat_central	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.quat_pair_no_shared	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.readY_eq	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.real_no_turn	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.rebit_hidden	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.rungs_picked	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.trProd_kron_smul_left	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.trProd_kron_smul_right	propext
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.commuting_no_twist	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.derrick_balance	propext
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.derrick_equal_iff	propext
@@ -6703,7 +6710,17 @@ FusedAlgebra.Topics.Lean_7_2_1__Calculus	CircleOp.Calculus.rate_product	propext
 FusedAlgebra.Topics.Lean_7_2_1__Calculus	CircleOp.Calculus.step_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_1__Calculus	CircleOp.Calculus.ts_exp_mul	propext
 FusedAlgebra.Topics.Lean_7_2_1__Calculus	CircleOp.Calculus.ts_inverse	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.I_mul_I_eq_neg_one	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.add_im'	
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.add_re'	
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.conj_add	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.conj_conj	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.conj_mul	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.eq_ofReal_add_I_mul	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.ext'	
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.mul_conj	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.mul_im'	
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.mul_re'	
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Eis.ext'	
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.I_mul_I	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Mob.ext'	

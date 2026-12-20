@@ -19,7 +19,7 @@ definition and proof about these numbers to be free of `Classical.choice`, check
 fractions from any ordered field, `BracketConstructiveReal α`, and every definition and proof on the page, the ring
 instance included, reaches only `propext` and `Quot.sound`. Built on the choice-free fractions of page
 [9.2.5.7](../../9_2_5_7__fractions/README.md) nothing reaches choice; on core Lean's `Rat`
-(`BracketConstructiveReal Rat`) only core's own fraction arithmetic still does. The type was renamed the same day.
+(`BracketConstructiveReal Rat`) only core's own fraction arithmetic still does. Page [9.2.5.4.54](../9_2_5_4_54__complex-from-constructive-reals/README.md) names the choice-free ones `ConstructiveReal` and builds the complex numbers on them, and the usage example here now uses those fractions. The type was renamed the same day.
 The Lean type is `BracketConstructiveReal` (tactic `bracket_constructive_real_ring`; was `BracketComputableReal`),
 with `Bracket` in front so it never reads as Alex Meiburg's ComputableReal package (`Computableℝ`), the same quotient
 built on Mathlib's real numbers, which the no-reals check forbids, so it is credited, not used. Coq's CoRN is the main

@@ -489,6 +489,16 @@ number on this page.
   `intCast_le_intCast_of_le`, `intCast_lt_intCast_of_lt`), proved case by case on the sign, since core's
   `Lean.Grind.Ring.intCast_add` and `intCast_mul` reach choice. Euclid's recursion now states its own decrease in
   place of the default tactic, which reached choice through `omega`.
+- **Dec 20, 2026: complex numbers from the constructive reals, and why complex, free of choice.** Page 9.2.5.4.54
+  names the constructive reals on our own fractions (`ConstructiveReal = BracketConstructiveReal Fraction`) and the
+  complex numbers on them (`ConstructiveComplex`); page 9.2.5.4.53's worked example moved off core `Rat`. Complex
+  numbers over any commutative ring are now a commutative ring (page 7.2.2, `Cx.commRing`, with the conjugate), and
+  page 9.2.5.4.54 adds inverses for numbers and complex numbers apart from zero and the complex numbers as the maps
+  that keep a quarter turn, all using `propext` and `Quot.sound` only. Page 4.4.29.32's why-complex proofs were stated
+  on core `Rat` and are now proved for any commutative ring with a half and set at the constructive reals; their own
+  complex records gave way to page 7.2.2's. `inv_le_inv_of_le` moved from page 9.2.5.4.17 to `OrderedFieldFacts`
+  (core's own `Lean.Grind.Ring.mul_neg` reaches choice; `OrderedFieldFacts.mul_neg` does not). 57 names came off the
+  list.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

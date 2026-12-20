@@ -15,6 +15,27 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-20 · core result 2.9: values are complex, now over the constructive reals with the step from a shared quarter turn in Lean
+
+- **What changed:** core result 2.9 (C82) keeps its statement and status. Its Lean backing moved from fraction parts
+  to the constructive reals of page 9.2.5.4.54 (brackets of the choice-free fractions of page 9.2.5.7) and is free of
+  `Classical.choice`. Two pieces the page used to argue or only check are now proved: a quarter turn that commutes
+  with every value and squares to −1 makes the complex numbers act as the values' scalars, for any ring of values
+  (`complex_scalars_of_central_quarter_turn`), so no list of rival number systems is needed for that step; and two
+  complex cells hide nothing from local reads, 16 of 16 (`WhyComplex.local_reads_see_every_joint_value`). The rival
+  rungs are ruled out over the constructive reals (`WhyComplex.rungs_picked`).
+- **Why:** to build complex numbers from the constructive reals in Lean, choice-free, and to close as much of 2.9's
+  step from the axioms as can be proved.
+- **What it fixed:** 2.9 no longer rests on core Lean's fractions (whose lowest-terms lemmas reach choice), on the
+  Frobenius list of candidate number systems for the step to complex values, or on a numerical check for local
+  tomography.
+- **What it broke or put at risk:** none known yet. Still argued on the page, not derived: that each cell has a quarter
+  turn with J·J = −1 (3.1.8's reading of the clock axioms, its algebra in Lean, its analytic steps checked) and that
+  neighbouring cells' quarter turns agree exactly (axiom 3b read as exact agreement, section 5).
+- **Pages and claims affected:** docs/AXIOMS.md (2.9 and the note on axioms 6 and 7's history); C82; pages 4.4.29.32
+  and 9.2.5.4.54 (new).
+- **Commit:** on main, Dec 20, 2026.
+
 ### 2026-12-20 · reworded: one name for the turn at every dial
 
 - **What changed:** wording only; no axiom or core result changed in content, number or status. Axiom 2's note and core

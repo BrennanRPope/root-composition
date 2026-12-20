@@ -138,7 +138,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C35 | theorem | 2 | ready | reframing, bound | A dial that pushes back gives time no direction: carrying values between dials and writing value and dial by the … | C01, C30 |
 | C36 | theorem | 2 | ready | reframing | Counting the down-sets of a causal set with weights, pieces side by side multiply and two points of weights k·a and … | C01 |
 | C55 | theorem | 1 | ready | reframing | A writer of the operation's log hides its order and cost: an event's seed composed with the values just below it is … | C01, C04, C27 |
-| C82 | theorem | 2 | ready | reframing | With turns as multiplications (C119) and two cells as a product (C120), both from axioms 2b and 7a to 7c, we argue … | C01, C47, C70 |
+| C82 | theorem | 2 | ready | reframing | With turns as multiplications (C119) and two cells as a product (C120), a quarter turn the cells share makes values … | C01, C47, C70 |
 | C102 | theorem | 2 | ready | reframing, bound, **forced fit** | With flagged axiom 5's write next = cur + μ(cur − prev) + pull(cur) (since folded into axiom 6's tick, C113), the last … | C27, C29 |
 | C104 | theorem | 2 | ready | reframing, bound | Old axiom 6, turns are multiplications (now derived, C119), is exactly closure (a cell changes only by the operation's … | C02, C82 |
 | C105 | theorem | 2 | ready | reframing, bound | Axiom 7, now core results 2.13 to 2.15, narrows to one unproven piece: side by side two cells meet only by a plain … | C02, C82 |
@@ -421,7 +421,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C45 [checked result, reframing, bound] Only so(3, 1) among all so(p, q) is one complex algebra (its centroid holds an i), and …   (also uses C23)
     C47 [checked result, reframing] A single complex dial is exactly one time and three space directions: of the real, …   (also uses C23, C45)
     C55 [theorem, reframing] A writer of the operation's log hides its order and cost: an event's seed composed with …   (also uses C04, C27)
-    C82 [theorem, reframing] With turns as multiplications (C119) and two cells as a product (C120), both from axioms …   (also uses C47, C70)
+    C82 [theorem, reframing] With turns as multiplications (C119) and two cells as a product (C120), a quarter turn …   (also uses C47, C70)
         C83 [checked result, reframing, bound] Quark colour can't be the frame's three rulers: SO(3) makes two quarks a colour-neutral …
             C85 [checked result, reframing, bound] The cubic cell grid does not give quark colour: straight held-quark strands run cheapest …
             C92 [checked result, reframing, bound] The two-coil crowd binds quarks the abelian way: a lone odd strand's cost grows with the …   (also uses C85)
@@ -766,12 +766,12 @@ A writer of the operation's log hides its order and cost: an event's seed compos
 
 ### C82 · theorem · reframing
 
-With turns as multiplications (C119) and two cells as a product (C120), both from axioms 2b and 7a to 7c, we argue axioms 1 to 3 pick complex values; Lean proves the ingredients (octonions break grouping; reals and quaternions can't hold the one quarter turn neighbouring cells must share), while the step from the axioms is argued on the page; local tomography then comes out (checked).
+With turns as multiplications (C119) and two cells as a product (C120), a quarter turn the cells share makes values complex; Lean proves this over the constructive reals, free of choice, with the rival rungs ruled out and local tomography (16 of 16), while each cell's quarter turn and its being shared exactly are still argued on the page.
 
 - **Page:** [4.4.29.32-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md) Why complex: with two readings (now axioms 6 and 7, now core results 2.11 and 2.13 to 2.15), the other axioms pick complex values; octonions break the operation's grouping (axiom 1), reals and quaternions can't hold the one quarter turn that the clock axioms and sync ask every cell to share; local tomography comes out (write-up ready)
-- **Lean:** `WhyComplex.rungs_picked`, `WhyComplex.real_no_turn`, `WhyComplex.quat_central`, `WhyComplex.pair_central`, `WhyComplex.quat_pair_no_shared`, `WhyComplex.complex_pair_shared`, `WhyComplex.rebit_hidden`, `NumberJobs.oct_not_grouped`
+- **Lean:** `Moves.Limits.ComplexFromConstructiveReals.complex_scalars_of_central_quarter_turn`, `WhyComplex.rungs_picked`, `WhyComplex.real_no_turn`, `WhyComplex.quat_central`, `WhyComplex.pair_central`, `WhyComplex.quat_pair_no_shared`, `WhyComplex.complex_pair_shared`, `WhyComplex.rebit_hidden`, `WhyComplex.local_reads_see_every_joint_value`, `NumberJobs.oct_not_grouped`
 - **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (unifies: one shared quarter turn backs both 3 + 1 and quantum's i, each rival rung thrown out by a different axiom). *Hinges on:* Rises to 3 if axioms 6 and 7, now core results 2.11 and 2.13 to 2.15, are derived, so complex values come from axioms 1 to 3 outright.
+- **Importance 2 (unifies):** Base 2 (unifies: one shared quarter turn backs both 3 + 1 and quantum's i, each rival rung thrown out by a different axiom). *Hinges on:* Rises to 3 if the shared quarter turn is derived from the axioms in Lean (exact sync or 3.1.8's A6 from axiom 2), so complex values come from axioms 1 to 3 outright.
 - **Uses:** C01, C47, C70
 - **Sources and notes:** Frobenius 1878; Stueckelberg 1960; Adler 1995 (quaternionic composites); Wootters 1990, Hardy 2001, Masanes and Muller 2011 (local tomography); Baez 2012; Kugo and Townsend 1983; Renou et al. 2021 and the 2022 tests. Ours: the shared quarter turn read as the clock axioms plus sync, so local tomography is an output.
 

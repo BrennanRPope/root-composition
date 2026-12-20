@@ -22,6 +22,8 @@
     its reciprocal is 1 (`mul_recipOfPos`); every constructive real apart from 0 has an inverse
     (`exists_mul_eq_one_of_apart`); every complex number whose squared size is apart from 0 has one too
     (`ConstructiveComplex.exists_mul_eq_one`).
+  - A shared quarter turn makes every value complex, over any ring: if J commutes with every value and J·J = −1, then
+    a + bi ↦ a + b·J keeps sums and products and commutes with every value (`complex_scalars_of_central_quarter_turn`).
   - The bridge to the plane, over any commutative ring: `turnStretch` sends a complex number to its 2×2 map,
     turns sums into sums and products into products, sends i to the quarter turn, and is one to one; the maps that
     commute with the quarter turn are exactly its values (`commutes_with_quarter_turn_iff_turn_stretch`).
@@ -289,6 +291,60 @@ theorem mul_inv_of_normSq_mul_eq_one {z : Cx R} {s : R} (h : Cx.normSq z * s = 1
   · show s * 0 + 0 * Cx.normSq z = 0; constructive_ring
 
 end Plane
+
+/-! ## A shared quarter turn makes every value complex, over any ring -/
+
+section SharedQuarterTurn
+open Lean.Grind
+variable {R A : Type} [CommRing R] [Ring A]
+
+/-- **The action of complex numbers through a quarter turn**: a + bi acts on the values A as f a + f b · J, where f
+    puts plain numbers among the values and J is a quarter turn. -/
+def quarterTurnAction (f : R → A) (J : A) (z : Cx R) : A := f z.re + f z.im * J
+
+/-- **A shared quarter turn makes every value complex.**
+    Plain words: take any system of values that multiply in order (they need not commute), with the plain numbers
+    among them, and a quarter turn J that commutes with every value and squares to −1. Then the numbers a + bJ add and
+    multiply exactly like complex numbers, i becomes J, and they commute with every value: the values carry the
+    complex numbers as their scalars. No list of candidate number systems is needed; the shared quarter turn alone
+    does it.
+    Formal: for a ring A, a map f : R → A that keeps sums, differences and products, sends 0 to 0 and 1 to 1 and lands
+    in the centre, and a central J with J·J = −1, the map a + bi ↦ f a + f b·J keeps products and sums, sends i to J,
+    and lands in the centre. Standard terms: a complex structure; A becomes a ℂ-algebra (an algebra over the
+    complex numbers) once a central square root of −1 is fixed. -/
+theorem complex_scalars_of_central_quarter_turn (f : R → A) (hadd : ∀ a b, f (a + b) = f a + f b)
+    (hsub : ∀ a b, f (a - b) = f a - f b) (hmul : ∀ a b, f (a * b) = f a * f b) (hzero : f 0 = 0) (hone : f 1 = 1)
+    (hcen : ∀ r x, f r * x = x * f r) (J : A) (hJ : ∀ x, J * x = x * J) (hJJ : J * J = -1) :
+    (∀ z w : Cx R, quarterTurnAction f J (z * w) = quarterTurnAction f J z * quarterTurnAction f J w) ∧
+    (∀ z w : Cx R, quarterTurnAction f J (z + w) = quarterTurnAction f J z + quarterTurnAction f J w) ∧
+    quarterTurnAction f J Cx.I = J ∧
+    (∀ (z : Cx R) (x : A), quarterTurnAction f J z * x = x * quarterTurnAction f J z) := by
+  refine ⟨fun z w => ?_, fun z w => ?_, ?_, fun z x => ?_⟩
+  · show f (z.re * w.re - z.im * w.im) + f (z.re * w.im + z.im * w.re) * J = _
+    rw [hsub, hadd, hmul, hmul, hmul, hmul]
+    have e1 : f z.re * (f w.im * J) = f z.re * f w.im * J := (Semiring.mul_assoc _ _ _).symm
+    have e2 : f z.im * J * f w.re = f z.im * f w.re * J := by
+      rw [Semiring.mul_assoc, hJ, ← Semiring.mul_assoc]
+    have e3 : f z.im * J * (f w.im * J) = -(f z.im * f w.im) := by
+      rw [Semiring.mul_assoc, ← Semiring.mul_assoc J, hJ, Semiring.mul_assoc, hJJ, ← Semiring.mul_assoc,
+        OrderedFieldFacts.mul_neg, Semiring.mul_one]
+    have expand : (f z.re + f z.im * J) * (f w.re + f w.im * J) =
+        f z.re * f w.re + f z.re * (f w.im * J) + (f z.im * J * f w.re + f z.im * J * (f w.im * J)) := by
+      rw [Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib]
+      constructive_ac
+    show _ = (f z.re + f z.im * J) * (f w.re + f w.im * J)
+    rw [expand, e1, e2, e3, Semiring.right_distrib, Ring.sub_eq_add_neg]
+    constructive_ac
+  · show f (z.re + w.re) + f (z.im + w.im) * J = (f z.re + f z.im * J) + (f w.re + f w.im * J)
+    rw [hadd, hadd, Semiring.right_distrib]
+    constructive_ac
+  · show f 0 + f 1 * J = J
+    rw [hzero, hone, Semiring.one_mul, Semiring.add_comm, Semiring.add_zero]
+  · show (f z.re + f z.im * J) * x = x * (f z.re + f z.im * J)
+    rw [Semiring.right_distrib, Semiring.left_distrib, hcen, Semiring.mul_assoc, hJ, ← Semiring.mul_assoc, hcen,
+      Semiring.mul_assoc]
+
+end SharedQuarterTurn
 
 /-! ## The constructive reals and complex numbers on our own fractions -/
 
