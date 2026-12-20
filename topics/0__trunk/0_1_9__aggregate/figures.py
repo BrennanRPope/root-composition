@@ -417,8 +417,8 @@ save_small(fig6, HERE / "slices.png", dpi=100, bbox_inches="tight")
 
 # Figure 7 (grids.png): the Cartesian row. Composing with a multiplies every point (x, y) of the plane by the
 # point (1, a), a linear map, so a square grid goes to a grid of parallelograms. The slice decides the map's shape:
-# a turn and stretch (complex), a boost along the light lines (split), a shear (dual), and on the own rule a shear
-# plus a stretch of the vertical by 1 + k·a. The unit square (shaded) and the point (1, b) are followed through it.
+# a turn and stretch (complex), a boost and stretch along the light lines (split), a shear (dual), and on the own rule a skew stretch
+# (one wall line held, the other stretched by 1 + k·a). The unit square (shaded) and the point (1, b) are followed through it.
 fig7, axs7 = plt.subplots(1, 4, figsize=(18, 4.9))
 gs = [i * 0.25 for i in range(-4, 9)]
 for ax, (name, k, d, read, c) in zip(axs7, SLICES):
@@ -444,7 +444,7 @@ for ax, (name, k, d, read, c) in zip(axs7, SLICES):
     ax.axhline(0, color="#bbbbbb", lw=1, zorder=0); ax.axvline(0, color="#bbbbbb", lw=1, zorder=0)
     ax.set_aspect("equal"); ax.set_xlim(-0.6, 2.0); ax.set_ylim(-0.6, 2.0)
     ax.set_xlabel("x"); ax.set_ylabel("y")
-    what = {"complex": "turn and stretch", "split": "boost", "dual": "shear", "own": "shear and stretch"}[
+    what = {"complex": "turn and stretch", "split": "boost and stretch", "dual": "shear", "own": "skew stretch"}[
         name.split(",")[0].split()[0]]
     ax.set_title(f"{name.split(':')[0]}\ncompose with a = {a_:.2f}: a {what}", fontsize=10.5, loc="left")
 fig7.tight_layout()

@@ -28,7 +28,7 @@ No single-number law can hold two Cayley–Klein dials, because all nine plane g
 
 ## 2. k is one Cayley–Klein label (checks K1–K5)
 
-- **The Cayley map** a = T/(1 − (k/2)T) turns κ-tangent addition into a ∘ₖ b exactly, with **κ = −k²/4** (ours, a short derivation; K2).
+- **The Cayley map** a = T/(1 − (k/2)T) (a Möbius change of variable; not the classical Cayley transform of matrices) turns κ-tangent addition into a ∘ₖ b exactly, with **κ = −k²/4** (ours, a short derivation; K2).
   - Only the sign of κ is a true invariant. Its size is a choice of units, both in Cayley–Klein and for ∘ₖ.
 - **The hidden coordinate** log(1 + ka)/k is the Cayley–Klein arc length, meaning the rapidity or the angle (K3).
 - **The lift 1 + ka** (the slope m of y = mx + b, [0.7](../../../0__trunk/0_7__slope-intercept/README.md)) is a positive number e^(kθ) when k is real. The same e^(kθ) is a unit phase when k is imaginary (K4). So the quantum setting k = −i composes phases on a circle, and the random setting k = −1 composes positive factors on a hyperbola.

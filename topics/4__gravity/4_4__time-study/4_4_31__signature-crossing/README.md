@@ -7,18 +7,23 @@
 > the aggregate of [0.1.9](../../../0__trunk/0_1_9__aggregate/README.md). "Wall" is a zero of the generator 1 + kx + dx².
 > See [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md).
 
+> **Not a signature in the dial's own geometry.** On this page the sign of Δ sorts how a wave behaves along one chain
+> (oscillating against growing and decaying), which is the allowed and forbidden regions of one wave equation. It is not
+> the signature of a spacetime: in de Sitter minisuperspace (step 7) the oscillating, turn side is the Lorentzian one,
+> the reverse of the Cayley–Klein reading, where Δ < 0 is the Euclidean plane and Δ > 0 the Minkowski plane.
+
 > **Parked area.** This touches Wick rotation, which is on [docs/PARKED-LEADS.md](../../../../docs/PARKED-LEADS.md). It
 > does not reopen it: the result below is that the real dial crossing is a turning point, not a Wick rotation, which agrees
 > with the checkerboard page ([3.1.2](../../../3__quantum/3_1__why-i/3_1_2__checkerboard/README.md)).
 
 **Dec 19, 2026.** The time study left one test open on its "Signature and the i" row: compose the helix across a sign change
 of the dial and see whether the phase stays finite. **It does, for every chain, and the crossing has a name: it is a turning
-point.** A chain whose dial slides from turns (Δ < 0) to boosts (Δ > 0) is, step for step, Airy's equation. On the turn side
+point.** A chain whose dial slides steadily from turns (Δ < 0) to boosts (Δ > 0) is, in the small-step limit, Airy's equation. On the turn side
 its state winds (a phase); on the boost side it stops winding and splits into one growing and one decaying part (the two null
-directions); at the crossing the winding phase is finite and hands over with the known quarter of a half-turn, π/4. Nothing
+directions); at the crossing the winding phase is finite and hands over with the known π/4, an eighth of a full turn. Nothing
 here is new physics: the same crossing is the Lorentzian-to-Euclidean boundary of the simplest quantum-cosmology model (de
 Sitter minisuperspace, Hartle–Hawking 1983, Vilenkin 1982–84). What is ours is the placement, a finite whole-step version of
-it, and one measured number (the π/4 survives in the chain's own steps).
+it, and the finite-step offsets measured in the chain's own steps.
 
 Checked: 10 of 10 checks (`checks.py`, output in [`checks_output.txt`](checks_output.txt), numbers in `results.json`; sympy
 exact, mpmath for Airy; about 2 seconds). Picture: `figures.py` → `figures/`. **No Lean yet** (see Next steps).
@@ -60,7 +65,7 @@ known (the Killing form of the generator, [7.1.3](../../../7__pure-math/7_1_3__g
 
 Equation view: on the turn side Δ < 0 forces d > 0, so the right side is a square plus a positive number and the generator
 can never be zero. Shape view: the turn's unit curve is an ellipse with no asymptotes, so no slope is a wall. On the boost
-side the generator vanishes at exactly two slopes, the null directions (the speed limit in the relativity reading). One
+side the generator vanishes at exactly two slopes (one of them at infinity when d = 0), the null directions (the speed limit in the relativity reading). One
 argument covers the whole plane.
 
 **3. The chain's size never notices the crossing (C3).** For three steps with three unrelated dials, the determinant of the
@@ -69,29 +74,35 @@ is a point of the projective line carried by area-scaling maps; it reaches (0, 0
 slope. So **the phase stays finite** across Δ = 0 for every chain whose steps avoid the walls, and turn steps never meet one.
 This answers test (b) as posed.
 
-**4. What happens at the crossing (C5, C6).** Taking the centred dial k = 0 (any dial reduces to it by the Cayley map of
-3.1.1), let d slide from +1 to −1. Exact rational chains (15 of them, three slide speeds, five starts) never reach (0, 0);
+**4. What happens at the crossing (C5, C6).** Taking the centred dial k = 0 (a chain with constant k reduces to it by the
+Möbius change of variable of 3.1.1; a chain whose k also slides is not covered, see Next steps), let d slide from +1 to −1. Exact rational chains (15 of them, three slide speeds, five starts) never reach (0, 0);
 they wind on the turn side, and past the crossing the slope changes sign at most once more. The reason is one line (C5): with
-d ≤ 0 and a ≥ 0 every entry of the step's matrix is ≥ 0, so the positive and negative quadrants, the cone between the null
-directions, are kept. Equation view: no minus sign is left to turn the state. Shape view: the helix seen end-on stops
-circling and runs straight out along the light cone (panel c).
+d ≤ 0 and a ≥ 0 every entry of the step's matrix is ≥ 0, so the positive and negative quadrants are kept. Each contains
+the step's growing null direction (re = √(−d)·im), and the state is drawn toward it. Equation view: no minus sign is left
+to turn the state. Shape view: the helix seen end-on stops circling and runs straight out toward the growing null
+direction, which itself moves as d slides (panel c).
 
 **5. The crossing is a turning point (C7).** In the limit of small steps the chain's pair obeys im″ = −d·im. With the dial
 sliding at a steady rate, d = −g·t, that is Airy's equation im″ = g·t·im, the textbook equation at a classical turning
 point. The chain's own steps follow Airy's Ai and Bi across the crossing (panel b), with an error that falls in step with
 the step size (0.09 at a = 0.01, 0.021 at a = 0.0025: first order).
 
-**6. The quarter at the crossing (C8, C9).** On the turn side the accumulated phase is ζ = (2/3)·x^(3/2), finite at the
-crossing (it starts there at zero). The decaying solution on the boost side fixes the turn-side phase: its n-th winding sits
-at ζ = (n − 1/4)·π, the π/4 of the connection formula (known: Jeffreys 1924, Kramers 1926; the Maslov index ½ per turning
-point). Measured in the chain's own steps (C9), the offset is −0.218 at a = 0.01 and −0.244 at a = 0.0025, heading to −1/4:
-the quarter is not an artefact of the smooth limit.
+**6. The quarter at the crossing (C8, C9).** Write s = −g^(1/3)·t for the distance into the turn side. There the accumulated
+phase is ζ = (2/3)·s^(3/2), finite at the crossing (it starts there at zero). The decaying solution on the boost side fixes
+the turn-side phase: its n-th winding sits at ζ = (n − 1/4)·π, an eighth of a full turn short, the π/4 of the WKB (JWKB)
+connection formula (known: Jeffreys 1924; Wentzel, Kramers and Brillouin 1926; each simple turning point adds 1 to the
+Maslov index). Measured in the chain's own steps (C9), the offset is −0.218 at a = 0.01 and −0.244 at a = 0.0025: it
+converges to the smooth value −1/4 at first order, as expected, since at k = 0 the chain is the forward Euler scheme for
+Airy's equation. The finite-step offsets are the chain's own; the quarter is the limit.
 
 **7. Where this crossing already lives in physics (C10).** In de Sitter minisuperspace the wave function of the universe
-obeys ψ″ = (a² − H²a⁴)·ψ. Read as a chain, its dial is d(a) = H²a⁴ − a², which crosses zero once, at a = 1/H, with nonzero
-slope 2/H: a single clean crossing. For a > 1/H it is on the turn side (oscillating, the Lorentzian universe); for a < 1/H
-on the boost side (growing or decaying, the Euclidean region). The two standard choices of boundary condition, Hartle–Hawking
-(decaying, Ai-like) and Vilenkin (outgoing), differ exactly in which mix of the two boost-side parts the chain starts with.
+obeys ψ″ = (R² − H²R⁴)·ψ, with R the scale factor (R, not a, since a is the chain's element on this page). Read as a chain,
+its dial is d(R) = H²R⁴ − R², which crosses zero once for R > 0, at R = 1/H, with nonzero slope 2/H: a single clean
+crossing (it also touches zero at R = 0 without crossing). For R > 1/H it is on the turn side (oscillating, the Lorentzian
+universe); for R < 1/H on the boost side (growing or decaying, the Euclidean region). The two standard boundary conditions
+differ exactly in which mix of the two boost-side parts the chain carries: Hartle–Hawking is real and Ai-like (it dies away
+from the crossing into the boost side, so it grows with the scale factor toward R = 1/H), and Vilenkin's has only an
+outgoing wave on the turn side (Ai + i·Bi-like).
 
 ## The misses and limits, kept
 
@@ -109,10 +120,11 @@ on the boost side (growing or decaying, the Euclidean region). The two standard 
 
 - The chain is the pair rule of 0.1.9 with dials allowed to change per step; the chain itself is axiom 1's operation on the
   two dials (docs/AXIOMS.md), with no further assumption.
-- Steps 4–6 use the centred dial k = 0. The general case follows by the Cayley map of 3.1.1 (only κ = −Δ/4 is invariant);
-  that reduction is cited, not re-checked here.
+- Steps 4–6 use the centred dial k = 0. A chain with constant k reduces to it by the Möbius change of variable of 3.1.1
+  (only κ = −Δ/4 is invariant), cited, not re-checked here. When k changes from step to step the change of variable changes
+  too and does not cancel, so that case is not covered.
 - Steps 5–6 compare the chain with Airy functions in floating point (mpmath, 30 digits); only C1–C6 and C10 are exact.
-  Step 6's limit −1/4 for the chain is measured at two step sizes, not proved.
+  Step 6's offsets are measured at two step sizes; their limit −1/4 follows from Euler convergence, not proved here.
 - Step 7 uses the minisuperspace equation in units with its constants set to 1; it is a reading of a known model, not a
   derivation of it from the axioms (unproven, in the repo's labels).
 
@@ -123,11 +135,11 @@ on the boost side (growing or decaying, the Euclidean region). The two standard 
 | trace² − 4 det = a²Δ; kind of a step from the sign of Δ | known (Killing form; Möbius classification) |
 | Completing the square: turn steps have no wall | known (elementary) |
 | det of a chain = product of generators, any dials | known (multiplicativity of the norm) |
-| Cone invariance on the boost side; at most one more sign change | known (discrete Sturm non-oscillation); the cone-as-null-directions reading is standard relativity |
-| Slow dial slide = Airy equation; π/4 at the crossing | known (Airy 1838; Jeffreys 1924; Kramers 1926; Maslov) |
+| Quadrants kept on the boost side; at most one more sign change; the state drawn toward the growing null direction | known (discrete Sturm non-oscillation) |
+| Slow dial slide = Airy equation in the small-step limit; π/4 at the crossing | known (Airy 1838; WKB connection formula: Jeffreys 1924, Wentzel, Kramers, Brillouin 1926; Maslov) |
 | de Sitter minisuperspace has one simple crossing at a = 1/H | known (Hartle–Hawking 1983; Vilenkin 1982–84) |
 | The time study's signature test, answered: one chain across Δ = 0 is a turning point, finite throughout | ours (placement) |
-| The π/4 survives in the chain's own whole steps, measured to −0.244 at a = 0.0025 | ours (measured, not proved) |
+| The chain's offsets converge to −1/4 | known in the limit (forward Euler convergence); ours: the finite-step offsets, −0.218 at a = 0.01 and −0.244 at a = 0.0025 |
 
 ## Does it open a lead?
 
@@ -146,7 +158,8 @@ the operation, which is also worth keeping.
 
 1. Prove C3 and C5 in core Lean next to `Lean_0_1_9__Aggregate.lean` (det of a mixed-dial chain; quadrant kept for
    d ≤ 0, a ≥ 0; at most one more sign change), choice-free.
-2. State the winding count in whole numbers (sign changes of re) and test whether its quarter offset can be proved for the
-   discrete chain, not only measured.
-3. Ask the boundary-condition question above: run the chain from the boost side under the append-only rules and see which
+2. State the winding count in whole numbers (sign changes of re) for a rational chain, with an explicit bound on its offset
+   from −1/4 in terms of the step a. That bound, not the limit, is where something of the chain's own would start.
+3. Check a chain whose k slides as well as d, which the change of variable to k = 0 does not cover.
+4. Ask the boundary-condition question above: run the chain from the boost side under the append-only rules and see which
    mix survives.

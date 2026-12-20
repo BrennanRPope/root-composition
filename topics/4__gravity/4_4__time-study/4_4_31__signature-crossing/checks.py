@@ -124,8 +124,8 @@ offsets = [zn/mp.pi - n for n, zn in zip(range(1, 21), zeta_n)]
 check("C8", abs(lhs - rhs) < 1e-3 and abs(offsets[-1] + mp.mpf(0.25)) < 1e-3,
       f"connection formula holds to {mp.nstr(abs(lhs - rhs), 2)} at x = 400; n-th winding at phase (n - {mp.nstr(-offsets[-1], 4)})·pi -> (n - 1/4)·pi")
 
-# C9. The discrete chain's own quarter: start on the boost side with the decaying pair and run toward the turns; count
-#     the turn-side windings against the phase zeta/pi. The excess tends to 1/4 as the step shrinks (measured, not proved).
+# C9. The chain's own offsets: start on the boost side with the decaying pair and run toward the turns; count
+#     the turn-side windings against the phase zeta/pi. The offset tends to -1/4 at first order, as forward Euler must.
 def discrete_offset(a_step, X=30.0):
     # run backwards in t from t = +4 (boost side) with Ai's values, i.e. the decaying solution, to t = -X
     h = mp.mpf(a_step)
@@ -146,7 +146,7 @@ def discrete_offset(a_step, X=30.0):
     return mp.mpf(2)/3 * (-z)**mp.mpf(1.5) / mp.pi - len(zeros_t)
 o1, o2 = discrete_offset(0.01), discrete_offset(0.0025)
 check("C9", abs(o2 + mp.mpf(0.25)) < abs(o1 + mp.mpf(0.25)) + 1e-9 and abs(o2 + mp.mpf(0.25)) < 0.02,
-      f"chain's own step: n-th winding at phase (n {mp.nstr(o1, 4)})·pi at a = 0.01, (n {mp.nstr(o2, 4)})·pi at a = 0.0025; the pi/4 survives in the chain")
+      f"chain's own step: n-th winding at phase (n {mp.nstr(o1, 4)})·pi at a = 0.01, (n {mp.nstr(o2, 4)})·pi at a = 0.0025; converging to -1/4 at first order (the chain is forward Euler for Airy)")
 
 # C10. The simplest quantum-cosmology model has this crossing. de Sitter minisuperspace (units with the constant set to 1):
 #      psi'' = (a^2 - H^2 a^4) psi. Read as a chain, d(a) = H^2 a^4 - a^2: the dial crosses Delta = 0 once, at a = 1/H
@@ -156,7 +156,7 @@ A, H = sp.symbols('A H', positive=True)
 dA = H**2*A**4 - A**2
 roots = sp.solve(sp.Eq(dA, 0), A)
 check("C10", roots == [1/H] and sp.simplify(sp.diff(dA, A).subs(A, 1/H) - 2/H) == 0,
-      "de Sitter minisuperspace: dial d(a) = H^2 a^4 - a^2 crosses zero only at a = 1/H, with slope 2/H (a simple turning point)")
+      "de Sitter minisuperspace: dial d(R) = H^2 R^4 - R^2 (R the scale factor) crosses zero for R > 0 only at R = 1/H, with slope 2/H (a simple turning point)")
 
 print(f"\n{passed} of {len(results)} pass")
 json.dump({"passed": passed, "total": len(results), "cases_C6": [[L, list(s), bf, af] for L, s, bf, af in cases],

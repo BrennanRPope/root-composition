@@ -6,7 +6,7 @@ C5: pass  k = 0, d <= 0, a >= 0: entries 1, -da, a, 1 are all >= 0, so the posit
 C6: pass  15 exact chains slid through Delta = 0: state never (0,0); windings before the crossing [0, 1, 2], sign changes of the slope after it at most 1
 C7: pass  chain vs Ai across the crossing: max error 0.09 at a = 0.01, 0.0212 at a = 0.0025 (first order: a quarter of the step, about a quarter of the error)
 C8: pass  connection formula holds to 1.2e-5 at x = 400; n-th winding at phase (n - 0.2496)·pi -> (n - 1/4)·pi
-C9: pass  chain's own step: n-th winding at phase (n -0.218)·pi at a = 0.01, (n -0.2442)·pi at a = 0.0025; the pi/4 survives in the chain
-C10: pass  de Sitter minisuperspace: dial d(a) = H^2 a^4 - a^2 crosses zero only at a = 1/H, with slope 2/H (a simple turning point)
+C9: pass  chain's own step: n-th winding at phase (n -0.218)·pi at a = 0.01, (n -0.2442)·pi at a = 0.0025; converging to -1/4 at first order (the chain is forward Euler for Airy)
+C10: pass  de Sitter minisuperspace: dial d(R) = H^2 R^4 - R^2 (R the scale factor) crosses zero for R > 0 only at R = 1/H, with slope 2/H (a simple turning point)
 
 10 of 10 pass
