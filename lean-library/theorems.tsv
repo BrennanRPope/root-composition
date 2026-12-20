@@ -3573,43 +3573,43 @@ FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.quat_full_turn
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.quat_half_turn	
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.quat_order_matters	
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.zero_circ	
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.boostOf_is_boost	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.boostOf_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.boost_is_boostOf	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.boosts_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.dual_ratio	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.ev_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.ev_ne	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.ev_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.ev_smul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.ev_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.even_square	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.even_transports	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.boostOf_is_boost	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.boostOf_mul	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.boost_is_boostOf	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.boosts_add	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.dual_ratio	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.ev_add	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.ev_ne	
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.ev_neg	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.ev_smul	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.ev_zero	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.even_square	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.even_transports	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.odd_two_blocks	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.op_adds	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.op_undo	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.opn_arrow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.opn_slope	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.pow_ne	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.ratio_eq	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.op_adds	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.op_undo	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.opn_arrow	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.opn_slope	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.pow_ne	
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.ratio_eq	propext
 FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.shift_keeps_denominator	propext
 FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.shift_shares_no_prime	propext
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_conj	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_five	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_quarter	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_real	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_scale	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_thirteen	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turn_is_turnOf	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.wall_has_no_arrow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.zp_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.zp_nat	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.zp_ne	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.zp_rep	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.zp_smul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.zp_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_conj	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_five	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_mul	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_quarter	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_real	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_scale	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_thirteen	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turnOf_turn	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.turn_is_turnOf	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.wall_has_no_arrow	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.zp_add	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.zp_nat	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.zp_ne	
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.zp_rep	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.zp_smul	propext
+FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.zp_zero	propext
 FusedAlgebra.Topics.Lean_0_9_2__ContinuedFractions	ContinuedFractions.at_least	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9_2__ContinuedFractions	ContinuedFractions.below_next	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9_2__ContinuedFractions	ContinuedFractions.compare_rule	propext, Classical.choice, Quot.sound
