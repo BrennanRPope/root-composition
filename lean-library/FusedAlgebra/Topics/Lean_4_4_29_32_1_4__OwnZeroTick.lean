@@ -220,6 +220,9 @@
   AU. Round 52. The generations on a sphere: with levels a + cₖ, the c's adding to zero, 3Σe² − 2(Σe)² =
      3(Σc² − 3a²) (`koide_cone_is_equal_parts`), so Koide's 2/3, the 45° cone round the diagonal, is exactly where the
      moving part of the three square-root masses is as large as their staying part.
+  AV. Round 53 (with the axiom 8 proposal, on a branch). One principle, moving as much as staying, read by adding
+     and by compounding: one straight step as long as the arm turns the hand exactly an eighth of a turn
+     (`straight_step_is_eighth_turn`), the cone's 45°, while many small steps close in on one radian (section AT).
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3697,6 +3700,20 @@ theorem koide_cone_is_equal_parts (a c0 c1 : Int) :
   simp only []; constructive_ring
 
 end GenerationSphere
+
+/-! ## AV. Round 53: one principle, moving as much as staying (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+Moving as much as staying, read by adding (one straight step) and by compounding (many small meetings). -/
+
+section OnePrinciple
+
+/-- **One straight step as long as the arm is an eighth of a turn.** Plain words: if the hand's tip moves across by
+one arm's length in a single straight step, the moving part and the staying part are equal, and the hand points
+exactly halfway between across and along: 45°, the angle of Koide's cone. Done instead in many small steps whose
+lengths add to the arm, the same rule turns the hand by one radian (`tangent_walk_lands_on_cos_one`). Formally: the
+one-step walk with step 1 is (1, 1), equal parts. -/
+theorem straight_step_is_eighth_turn : tangentWalk 1 1 = (1, 1) := by decide
+
+end OnePrinciple
 
 end OwnZeroTick
 

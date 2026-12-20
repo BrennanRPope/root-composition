@@ -5541,6 +5541,7 @@ FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.steeredPairNoSig
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.steeredPair_affine,yes,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.steeredPair_midpoint,yes,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.steeredReading_parallelogram,yes,,,
+FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.straight_step_is_eighth_turn,,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.sumOver_expectedValue,yes,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.sumOver_pair_parts,yes,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.sum_map_line,yes,,,

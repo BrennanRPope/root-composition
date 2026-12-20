@@ -2543,6 +2543,52 @@ proposal on the branch. *Nothing here puts the quarks on a circle.*
 balance, turned 2/9 of a radian along it. The balance has the same shape as the proposed tick rule, a tick turning as
 much as it walks; whether one principle, moving as much as staying, gives both is the question this round leaves.
 
+## Round 53: one principle, moving as much as staying (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+
+The question: round 52 found that Koide's 2/3 is where the generations' moving part is as large as their staying
+part, and the proposed axiom 8 has a tick's hand walk as far as it is long. Is that one principle, moving as much as
+staying, and does it give both the leptons' 2/3 and their 2/9?
+
+**Result. One principle gives both, read two ways: by adding for the generations and by compounding for the tick.
+Moving as much as staying can be taken as one straight step (the moving part added to the staying part, the
+operation at dial 0) or as many small meetings compounded (the operation at a curved dial). Straight, it puts an arrow
+exactly an eighth of a turn from the staying direction (`straight_step_is_eighth_turn`); compounded, one radian
+(`tangent_walk_lands_on_cos_one`). Of the four pairings, two match the leptons and two miss
+([one_principle.py](one_principle.py)): the generations' cone by adding gives 45° and Koide's 2/3, and by compounding
+57.3° and 1.14; the tick by compounding gives one radian and the 2/9 phase, and by a single straight step 45° and a
+10.00° phase. What decides is a reading: the square-root masses are parts of one state, added side by side, while a
+tick is a process, meetings taken one after another. With that reading, one principle replaces two choices made
+with the leptons in view (round 35's hop size √2 and axiom 8's walk of one arm), but the reading itself is a third
+choice, so the fit narrows without going away.**
+
+![Two rows, the generations' cone and the tick; two columns, by adding (one straight step) and by compounding (many
+small meetings). The cone by adding (45°, Koide's 2/3) and the tick by compounding (one radian, phase 2/9) match the
+leptons; the other two miss](figures/one_principle.png)
+
+213. **Straight and compounded.** A single step across as long as the arm makes the moving and staying parts equal at
+    45° (`straight_step_is_eighth_turn`); the same length walked in many small meetings turns the hand by one radian
+    (`tangent_walk_lands_on_cos_one`, round 51).
+    *Picture:* the left and right columns.
+214. **Four pairings.** Cone by adding: 45°, Q = 2/3, matches. Cone by compounding: 57.3° to the diagonal,
+    Q = 1.14, misses. Tick by adding: 45° per tick, phase 10.00°, misses. Tick by compounding: one radian per tick,
+    phase 12.7324°, matches ([one_principle_output.txt](one_principle_output.txt)).
+215. **It gives round 35's hop.** On the cone by adding, the moving part's squared size 6|b|² equals the staying
+    part's 3a², so the hop is the stay over √2: round 35's hop of √2 beside a stay of 2, now from the principle rather
+    than chosen (`koide_cone_is_equal_parts`, `koide_iff_hop_size`).
+216. **What decides.** The generations' square-root masses add side by side in Koide's sums, a state's parts: dial 0.
+    A tick is meetings one after another, a process: the operation compounded. That a state adds and a process
+    compounds is a reading, not derived.
+
+**Quark check (a check only).** Not about quarks.
+
+**Misses kept.** *A third choice:* which pairing to use is a reading; the other two pairings miss, so the reading is
+what picks the leptons. *Still found with the leptons in view*, so the proposal stays on the branch until a check it
+was not aimed at passes.
+
+**What it could become.** If the theory showed why a state's parts add and a process compounds, which the operation
+already separates (dial 0 adds, a curved dial compounds), the two leptons' numbers would rest on one principle and
+nothing else, and axiom 8 could be reworded as that principle.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -2741,6 +2787,8 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section AU (round 52): whole numbers for the cone identity; the levels read as square roots of masses (Koide's
   reading); the tables' angles and the triplets' places are floating point; quark masses (Particle Data Group 2022,
   inferred through QCD) a check only.
+- Section AV (round 53, with the proposal, on a branch): whole numbers; the pairing of adding with the generations'
+  state and compounding with the tick is a reading, not derived; the four pairings' numbers are floating point.
 
 ## Known vs new
 
@@ -2934,12 +2982,13 @@ Heisenberg group's translations, standard). Ours: sharing a tick's radian among 
 that only the nine points give the leptons' phase. Known (round 51): (1 + i/n)ⁿ → e^i and n·arctan(1/n) → 1
 (standard). Ours: the reading of a tick as a walk of one arm, and the exact whole-number check at n = 64. Known (round 52): Koide's 2/3 as the 45° angle between the square-root-mass vector and
 (1, 1, 1) (Foot 1994). Ours: the equal-parts reading, the comparison of the theory's tables, and the core-Lean
-identity.
+identity. Known (round 53): elementary geometry. Ours: one principle read by adding and by compounding,
+and the four-pairing comparison.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py); round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py); round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

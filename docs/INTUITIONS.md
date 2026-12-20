@@ -20,6 +20,9 @@ the idea was already in print, so that nobody reads a match with the literature 
   theory's tables put it on Koide's circle.
 - *How it came out:* the circle is where the moving and staying parts are equal (Lean); round 35's hop puts every phase
   on it, and with the 2/9 position the leptons sit where measured; the quark triplets sit off it (a check only).
+- *Round 53 (on the branch with axiom 8):* one principle, moving as much as staying, gives Koide's 2/3 when the parts
+  add (the generations' state) and the 2/9 phase when they compound (the tick); the other two pairings miss, so which
+  is which is a reading.
 - *Known:* Koide's 2/3 as a 45° angle is known (Foot 1994); the equal-parts reading and the table comparison are ours.
 
 ### Number systems with three at the core

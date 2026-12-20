@@ -6,7 +6,7 @@
 
 **Labels (Dec 15, 2026, Brennan: "take that same claim idea and put it on the proofs").** Each row is a proof of one claim, in the [data model](data-model/README.md). **Route**: *known*, the textbook proof; *reframing*, the proof runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is written in moves; *unsure*, only a literature search could say; *new* is given only after one. **Scope**: *general*, a whole family; *special case*, one case of a bigger theorem; *value*, one number or finite check. Labels were first set by reading each row's statement and Lean names (Dec 15, 2026), not by a literature search. Every word is defined in [terms.tsv](terms.tsv).
 
-**Counts.** 827 rows: 721 places in core Lean or on pages, 106 Mathlib ports; 127 rows written in moves; 88 results proved in more than one place. By route: 436 known, 377 reframing, 9 new, 5 unsure. By scope: 610 general, 166 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 828 rows: 722 places in core Lean or on pages, 106 Mathlib ports; 127 rows written in moves; 88 results proved in more than one place. By route: 437 known, 377 reframing, 9 new, 5 unsure. By scope: 611 general, 166 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -599,6 +599,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | P0827 | A share of a tick's turn that the clock and shift keep is a ninth | The translations of Z₃ × Z₃ act regularly (exactly one t with p + t = q for all p, q); so if s(a + c, b + d) = s(a, b) for all a, b, c, d then 9·s(a, b) = the sum of s over the nine points | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `translations_act_regularly`, `translation_kept_share_is_a_ninth` |  |  |
 | P0828 | Small meetings walking one arm's length land on the radian | With (x, y) = (64 + i)^64 and r² = x² + y²: x, y > 0, 0.5403²·r² ≤ x² ≤ 0.5404²·r², and 64^128 ≤ r² ≤ 1.016·64^128 | new | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `tangent_walk_lands_on_cos_one` |  |  |
 | P0829 | Koide's 2/3 is the cone where the moving part equals the staying part | With c₂ = −c₀ − c₁ and eₖ = a + cₖ: 3(e₀² + e₁² + e₂²) − 2(e₀ + e₁ + e₂)² = 3((c₀² + c₁² + c₂²) − 3a²) | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `koide_cone_is_equal_parts` |  |  |
+| P0830 | One straight step as long as the arm is an eighth of a turn | The one-step walk with step 1 is (1, 1): equal moving and staying parts, 45° | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `straight_step_is_eighth_turn` |  |  |
 
 ### 5 Fields
 
