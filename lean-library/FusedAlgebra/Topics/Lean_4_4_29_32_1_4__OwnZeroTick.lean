@@ -213,6 +213,9 @@
      to any other in exactly one way (`translations_act_regularly`), so a share of a tick's turn that they keep is
      the same at every point, a ninth of the whole (`translation_kept_share_is_a_ninth`). Miss kept: that the whole
      is one radian per tick is the radian clock, still assumed.
+  AU. Round 52. The generations on a sphere: with levels a + cₖ, the c's adding to zero, 3Σe² − 2(Σe)² =
+     3(Σc² − 3a²) (`koide_cone_is_equal_parts`), so Koide's 2/3, the 45° cone round the diagonal, is exactly where the
+     moving part of the three square-root masses is as large as their staying part.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3642,6 +3645,28 @@ theorem translation_kept_share_is_a_ninth (s : Fin 3 → Fin 3 → Int)
   constructive_ring
 
 end DerivingTheNinth
+
+/-! ## AU. Round 52: the generations on a sphere (Dec 20, 2026)
+The three square-root masses read as one arrow: its staying part along the diagonal and its moving part across it. -/
+
+section GenerationSphere
+
+/-- **Koide's 2/3 is the cone of equal parts.** Plain words: split three levels into a staying part a, the same for
+all three, and moving parts c₀, c₁, c₂ that add to zero; then three times the sum of the squared levels, less twice
+the square of their sum, is three times (the moving part's squared size less the staying part's). So Koide's quotient
+is 2/3 exactly when the moving part is as large as the staying part: the arrow of square-root masses sits at 45° to
+the diagonal, on one circle of the sphere. Formally: with c₂ = −c₀ − c₁ and eₖ = a + cₖ,
+3(e₀² + e₁² + e₂²) − 2(e₀ + e₁ + e₂)² = 3((c₀² + c₁² + c₂²) − 3a²). -/
+theorem koide_cone_is_equal_parts (a c0 c1 : Int) :
+    let c2 := -c0 - c1
+    let e0 := a + c0
+    let e1 := a + c1
+    let e2 := a + c2
+    3 * (e0 * e0 + e1 * e1 + e2 * e2) - 2 * ((e0 + e1 + e2) * (e0 + e1 + e2)) =
+      3 * ((c0 * c0 + c1 * c1 + c2 * c2) - 3 * (a * a)) := by
+  simp only []; constructive_ring
+
+end GenerationSphere
 
 end OwnZeroTick
 
