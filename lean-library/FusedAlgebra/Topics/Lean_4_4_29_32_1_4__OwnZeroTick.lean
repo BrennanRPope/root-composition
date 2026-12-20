@@ -130,6 +130,10 @@
   AB. Round 30. Colour's eight: whole turns of a three-part value are only reorderings (`whole_three_part_turn`),
      while a fraction turn never repeats (`fraction_turn_never_repeats`), so small turns, and with them a continuous
      group like colour's, need a grain finer than whole numbers.
+  AC. Round 31. The first fraction grains: two parts get no new turns before fifths
+     (`two_part_grains_below_five_whole`); four parts get thirds first, and the first such turn, (1 + 2i + 2j)/3, is
+     the tetrahedron's dihedral turn (`third_grain_turn_is_dihedral`, `third_grain_turn_size`). Miss kept: their
+     angles, read as phases, don't give the lepton ratios.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2600,5 +2604,45 @@ theorem fraction_turn_never_repeats (n : Nat) : (fifthPow (n + 1)).2 ≠ 0 := by
   exact absurd this (by decide)
 
 end ColourGrain
+
+/-! ## AC. Round 31: the first fraction grains (Dec 20, 2026)
+
+Round 30 found that colour's eight need a grain finer than whole turns. Here the grain is not chosen: allowing
+denominators 2, 3, 4, 5 in turn, the first new turns appear with thirds for four parts and with fifths for two. -/
+
+section FirstGrains
+
+/-- a + b·(i + j): the pairs of round 29, placed in the quaternions. (i + j)² = −2, so i + j plays the part of √2·i. -/
+def embedW (v : Int × Int) : Quat := ((v.1, v.2), (v.2, 0))
+
+/-- The first quaternion turn with thirds: 1 + 2i + 2j, of size 3 (`third_grain_turn_size`), so (1 + 2i + 2j)/3 is a
+turn of size 1 that is not a whole turn. -/
+def thirdGrainTurn : Quat := ((1, 2), (2, 0))
+
+/-- **The first fraction grain of four parts is the tetrahedron's dihedral turn.** Plain words: the first new turn
+when quaternions may have thirds, (1 + 2i + 2j)/3, multiplies like round 29's turn by the tetrahedron's dihedral
+angle (cosine 1/3). So, by `tetrahedra_never_close`, its powers never repeat: the finer grain brings in, by itself,
+the same angle that tetrahedra leave as a gap. Formally: multiplying a + b(i + j) by 1 + 2i + 2j gives
+(a − 4b) + (2a + b)(i + j), round 29's `dihedralStep`. -/
+theorem third_grain_turn_is_dihedral (v : Int × Int) :
+    GainLose.dmul (-1) (embedW v) thirdGrainTurn = embedW (dihedralStep v) := by
+  obtain ⟨a, b⟩ := v
+  simp only [GainLose.dmul, GainLose.cmul, GainLose.cconj, embedW, thirdGrainTurn, dihedralStep]
+  refine Prod.ext (Prod.ext ?_ ?_) (Prod.ext ?_ ?_) <;> simp only <;> constructive_ring
+
+/-- 1 + 2i + 2j has size 3: 1 + 4 + 4 = 9. -/
+theorem third_grain_turn_size : GainLose.dnorm (-1) thirdGrainTurn = 9 := by decide
+
+/-- Whole numbers from −4 to 4. -/
+def smallTwoPartRange : List Int := [-4, -3, -2, -1, 0, 1, 2, 3, 4]
+
+/-- **Two parts: no new turns before fifths.** With halves, thirds or quarters, every turn of two parts of size 1 is
+still a whole one (a·b = 0); the first new turns come with fifths, (3 + 4i)/5 (round 30). Formally: a² + b² = n² for
+n = 2, 3, 4 and whole a, b leaves a·b = 0 (checked over every a, b from −4 to 4). -/
+theorem two_part_grains_below_five_whole :
+    [2, 3, 4].all (fun n => smallTwoPartRange.all (fun a => smallTwoPartRange.all (fun b =>
+      !(decide (a * a + b * b = n * n)) || decide (a * b = 0)))) = true := by decide
+
+end FirstGrains
 
 end OwnZeroTick

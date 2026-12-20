@@ -36,7 +36,9 @@ can't split a triplet three ways, and places the observed leptons on Koide's for
 allow (Dec 20, 2026); round 29 proves that tetrahedra never close around an edge and finds that the leftover turn
 still can't split a triplet three ways, nor reach the lepton ratios as a phase (Dec 20, 2026); round 30 finds that one
 tick difference between a triplet's members, added to turns of space or hops, gives all eight of colour's small
-turns, and that small turns need a grain finer than whole turns (Dec 20, 2026).**
+turns, and that small turns need a grain finer than whole turns (Dec 20, 2026); round 31 lets the grain pick itself:
+thirds come first for four parts and their first turn is the tetrahedron's dihedral turn, enough for colour's eight
+but not for the lepton masses (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1332,6 +1334,57 @@ here makes quarks or confines them.
 whose large-scale pieces look like the whole turns found so far. The test would be whether the theory's own operation,
 on finer grains, picks a fraction turn and a tick difference by itself, the way it picked the sixth turn in round 21.
 
+## Round 31: the first fraction grains (Dec 20, 2026)
+
+The question: round 30 needed a grain finer than whole turns, and chose (3 + 4i)/5 as an example. Here nothing is
+chosen but "the smallest": allow denominators 2, 3, 4, 5 in turn and see which turns of size 1 first appear that are
+not whole turns, as round 21 let the whole quaternions pick the sixth turn. Then check the picked turns against
+colour's eight and the three lepton masses.
+
+**Result. The grain picks itself, and it picks the tetrahedron again; it gives colour's eight but not the lepton
+masses. With halves nothing new appears (the halves are already the whole quaternions). Four parts get new turns first
+with thirds, and the first of them, (1 + 2i + 2j)/3, multiplies exactly like the tetrahedron's dihedral turn of round
+29 (`third_grain_turn_is_dihedral`), so it never repeats. Two parts get no new turns before fifths
+(`two_part_grains_below_five_whole`), and the first, (3 + 4i)/5, is round 30's example, now picked rather than chosen.
+Turns from the thirds grain about two different axes never repeat and together give every turn of space, and the
+fifths grain gives a tick difference that never repeats; with round 30's count that is all eight of colour's small
+turns. But the six phases these grains supply, fixed before computing, give lepton ratios from 1 : 14 : 21 to
+1 : 61 : 539, not 1 : 207 : 3477 ([grains.py](grains.py)).**
+
+![Left: turns of size 1 that are not whole, by denominator, for two and four parts: none with halves, four parts first
+with thirds, two parts first with fifths. Middle: forty powers of (1 + 2i + 2j)/3 as angles, all different. Right:
+Koide's form against the phase, with the six phases of the first grains dotted and the observed leptons'
+dashed](figures/first_grains.png)
+
+113. **Halves add nothing.** Four whole numbers with squares summing to 4 are the 24 doubled whole turns (round 22),
+    and two with squares summing to 4, 9 or 16 have one of them zero (`two_part_grains_below_five_whole`).
+114. **Thirds come first for four parts.** 96 turns of size 1 with thirds are not whole; their real parts are 0, 1/3
+    and 2/3 ([grains_output.txt](grains_output.txt)). The first, (1 + 2i + 2j)/3, has size 1
+    (`third_grain_turn_size`), and multiplying by it is round 29's step for one more tetrahedron around an edge
+    (`third_grain_turn_is_dihedral`): the finer grain brings in the tetrahedron's angle by itself, and its powers
+    never repeat (`tetrahedra_never_close`).
+    *Picture:* the middle panel.
+115. **Fifths come first for two parts.** (3 + 4i)/5 and its seven relatives, whose powers never repeat (round 30).
+116. **Colour's eight.** Two turns of space that never repeat, about different axes, together reach every turn of space
+    (3 small turns); a tick difference that never repeats adds the phase; round 30's exact count then gives all 8.
+    Everything used was picked by the smallest grain.
+117. **The lepton phases miss.** Read as δ in Koide's form, the first grains' angles (cosines 3/5, 4/5, 1/3 and 2/3 as
+    phases, and cosines 1/3 and 2/3 as turns of space) give 1 : 14.8 : 20.9, 1 : 15.1 : 50.3, 1 : 14.2 : 24.2,
+    1 : 14.1 : 25.6, 1 : 60.9 : 539 and 1 : 37.0 : 274.
+    *Picture:* the dotted lines in the right panel, all to the right of the dashed one.
+
+**Misses kept.** *Lepton masses:* the picked grains' phases don't reach 12.73°. *"Smallest" is a rule:* picking the
+smallest denominator is a choice of how to pick, the same kind as round 21's "whole numbers"; nothing in the axioms
+says the grain is the smallest one. *Colour's eight, not colour:* reaching all eight small turns in the limit is
+shown; how the turns become fields, and whether quarks are what they act on, is not. *The tick difference's source:*
+the fifths grain supplies a phase that never repeats, but what makes one member tick ahead of another is still not
+derived.
+
+**What it could become.** The same angle keeps coming back: the tetrahedron's dihedral angle (cosine 1/3) is the gap
+around an edge (round 29) and the first turn of the finer grain (this round). The lepton phase, 12.73°, has not
+appeared among these angles or simple combinations tried so far; finding what combination of the picked turns, if any,
+produces it without fitting is the next test.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1416,6 +1469,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AC: whole numbers; the grain picked as the smallest denominator with new turns (a rule of picking, stated);
+  the counts by denominator and the phase readings are Python (exact counts, floating-point phases); the six phases
+  were fixed before computing.
 - Section AB: whole numbers for `whole_three_part_turn`; the fraction turn (3 + 4i)/5 kept whole as 5ⁿ times its
   powers; the small-turn counts are exact rational linear algebra in Python, not Lean; the generator sets are chosen
   as the theory's pieces named on the page.
@@ -1547,12 +1603,16 @@ SU(3) before the continuum (Wilson 1974; Bhanot and Rebbi 1981); rotations with 
 have infinite order (Niven 1956); preon and rishon models of quarks and leptons as composites (Pati and Salam 1974;
 Harari 1979; Shupe 1979), with no sign of compositeness so far. Ours: the exact count from the theory's pieces, the
 finding that one tick difference completes the eight, and the core-Lean, choice-free proofs that whole turns are
-finite and a fraction turn never repeats.
+finite and a fraction turn never repeats. Known (round 31): unit quaternions with rational coordinates and their
+denominators (sums of four squares; Lagrange, Jacobi); the Pythagorean triple 3, 4, 5 as the smallest (Euclid's
+formula); two rotations of infinite order about different axes generate a dense subgroup of the rotations (standard).
+Ours: letting the smallest grain pick the turns, the core-Lean, choice-free proof that the first four-part grain's
+turn is the tetrahedron's dihedral turn, and the miss that the grains' phases don't give the lepton ratios.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py); round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py); round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
