@@ -1,0 +1,12 @@
+sedenion small symmetries: at most 14 (mod-p nullity), at least 14 (the octonions')
+whole symmetries turning each plane (e_i, e_i e8): 6
+  p, q, r, s = (1, 0, 0, 1) e8 -> 1 e8
+  p, q, r, s = (1, 0, 0, -1) e8 -> -1 e8
+  p, q, r, s = (-0.5, 0.866, 0.866, 0.5) e8 -> -1 e8
+  p, q, r, s = (-0.5, 0.866, -0.866, -0.5) e8 -> 1 e8
+  p, q, r, s = (-0.5, -0.866, 0.866, -0.5) e8 -> 1 e8
+  p, q, r, s = (-0.5, -0.866, -0.866, 0.5) e8 -> -1 e8
+the three-fold turn's three copies of a direction span: 2 directions, not 3
+maps on the triplets and partners kept by colour: 8 ; mass maps: 4
+  also kept by the three-fold turn: 4 ; mass maps: 2
+  also kept by the turn and the mirrors: 2 ; mass maps: 1 (one mass for every copy)

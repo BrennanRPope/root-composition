@@ -45,7 +45,9 @@ mass maps have exactly Koide's form but leave its numbers free (Dec 20, 2026); r
 generations as a meeting with neighbours, which fixes Koide's quotient, but at 1/2 instead of 2/3 (Dec 20, 2026);
 round 35 finds that tetrahedral turns, taken in both orders, give the hop of size √2 with nothing tuned, so Koide's
 2/3 holds, but the reading was picked with the target in view (flagged as a forced fit) and the phase it gives, 15°,
-misses the leptons' 12.73° (Dec 20, 2026).**
+misses the leptons' 12.73° (Dec 20, 2026); round 36 tries the sedenions as a deeper level: no new small symmetry,
+a three-fold turn that needs √3, and three copies that span only two directions, so at most two masses (Dec 20,
+2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1616,6 +1618,63 @@ Second, a small push off the massless point: a 2.27° turn of the phase takes 15
 mass; whether anything in the theory supplies that turn (round 29's gap is 7.36°, about three times as much) is the
 next test. Because the 15° point is fixed by whole numbers, a correction to it is a sharp target.
 
+## Round 36: the sedenion level (Dec 20, 2026)
+
+The question: one more doubling of the octonions gives the sedenions, sixteen parts. Published work reads three
+generations from them, and the theory's own number ladder reaches them. Taken as a possible deeper level of reality
+rather than a replacement for the octonions, does the sedenion level give three generations and fix their masses,
+Koide's √2 or its phase, with no choice made with the target in view?
+
+**Result. No: the sedenion level brings a three-fold symmetry, but its three copies span only two independent
+directions, so it allows at most two different masses, and one once its mirrors are kept. Doubling gives each octonion
+direction a partner, making a plane (`sedenion_doubles_each_unit`). The small symmetries stay exactly the octonions'
+14, so colour is unchanged ([sedenions.py](sedenions.py)). What is new is finite: six whole symmetries that turn every
+plane together, a third of a turn and three mirrors. A third of a turn of a plane is not a whole-number turn
+(`no_whole_three_fold_turn_of_a_plane`): it needs √3, the hexagon's grain of round 26. Its three copies of a direction
+lie in one plane, so only two are independent. On colour's triplets and their partners, keeping the three-fold turn
+leaves room for two masses at most, and keeping the mirrors too leaves one. Nothing here was chosen with Koide in
+view, and nothing here reaches it.**
+
+![Left: one plane (e_i, e_i e8) with the three copies the third of a turn makes, 120° apart along a hexagon's
+directions, two of them independent. Middle: 14 small symmetries, as for the octonions, and 6 whole symmetries of the
+planes. Right: masses that can differ on colour's triplets and their partners: 2 with colour alone or with the
+three-fold turn, 1 once the mirrors are kept, against the 3 that three generations need](figures/sedenions.png)
+
+137. **One more doubling.** The repo's doubling applied to the octonions gives the sedenions; each imaginary octonion
+    unit e_i gets a partner e_i e8 = e_(i+8) (`sedenion_doubles_each_unit`). The sedenions have zero divisors, values
+    that multiply to nothing (`se_zero_divisor`, page 0.4.4.2), which is why they were read here as a separate level
+    and not as cells that replace the octonions.
+138. **No new small symmetry.** The small symmetries number exactly 14: each octonion symmetry acts on both halves,
+    giving at least 14, and the equations have no more solutions ([sedenions_output.txt](sedenions_output.txt)).
+    Colour's 8 are the same as in round 32.
+    *Picture:* the first bar in the middle panel.
+139. **A finite three-fold turn, needing √3.** Among maps that keep the octonions' symmetries, exactly six keep the
+    sedenion product: the identity, a third of a turn each way in every plane (e_i, e_i e8), and three mirrors. A third
+    of a turn of a plane has no whole-number form on square coordinates (`no_whole_three_fold_turn_of_a_plane`); on a
+    hexagonal grid it is whole, which ties it to round 26's hexagons, but the cells used so far are square.
+    *Picture:* the left panel and the second bar.
+140. **Three copies, two directions.** The third of a turn makes three copies of each direction, 120° apart in its
+    plane, the layout read as three generations in the literature. Three directions in a plane are not independent:
+    any one is minus the sum of the other two.
+141. **At most two masses.** Maps on colour's triplets and their partners that colour keeps: 8, of which 4 are mass
+    maps, acting on two independent copies, so two masses at most. Keeping the three-fold turn too leaves 2 mass maps,
+    and keeping the mirrors leaves 1: every copy has the same mass.
+    *Picture:* the right panel.
+
+**Quark check (a check only).** Quark triplets sit in the same planes, so the same holds: at most two quark masses per
+family of copies, one once the mirrors hold.
+
+**Misses kept.** *Two, not three:* the three-fold turn's copies are dependent. *No masses fixed:* with the turn alone,
+the two allowed masses are free; with the mirrors, they are equal. *Not whole:* the three-fold turn needs √3, which
+square whole-number cells don't have. *The search for whole symmetries* tried entries 0, ±1, ±1/2 and ±√3/2 on each
+plane; that these six are all of them is the known result (Brown 1967), not proved here.
+
+**What it could become.** Two things are left at this level. The hexagonal grain: the three-fold turn is whole on a
+hexagonal grid, and round 26 found shared walls pick hexagons, so a sedenion level on hexagonal cells is the one place
+where its turn would be native. And the third direction: three independent copies need a third partner for each
+direction, which one more doubling (32 parts) or a complex form of the sedenions supplies; the published three
+generations use the complex sedenions, and whether their third copy is independent is the test to run.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1712,6 +1771,10 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AH: whole-number sedenions from the repo's doubling; the count of 14 small symmetries is an upper bound
+  from the equations' rank mod a large prime and a lower bound from the octonions' 14; the search for whole
+  symmetries of the planes tried a finite set of entries (completeness is the known result, Brown 1967); mass maps are
+  read as symmetric maps that colour (and the turn, and the mirrors) keep, as in rounds 32 and 33.
 - Section AG: doubled whole quaternions (round 22), exact; the levels are floating point in Python; the two readings
   of round 35 (both orders added, one tetrahedral axis per generation) are forced-fit choices, see Forced fit; lepton
   masses as in round 24.
@@ -1887,12 +1950,17 @@ algebra (Dubois-Violette and Todorov 2018; Boyle 2020); the tetrahedral group's 
 (standard); Koide's relation with a massless lightest member giving (2 + √3)² (a direct consequence of Koide 1982);
 tetrahedral flavour symmetry (Ma and Rajasekaran 2001). Ours: the core-Lean, choice-free proof that two tetrahedral
 turns about different axes, added in both orders, always give a hop of size √2 and so Koide's 2/3, and the fixed
-miss at 15°.
+miss at 15°. Known (round 36): the sedenions' symmetries are the octonions' G2 times a group of six (Brown 1967);
+sedenions have zero divisors (Cawagas 2004; page 0.4.4.2); three generations from the complex sedenions and that
+group of six (Gillard and Gresnigt 2019). Ours: the exact count in the repo's convention, the core-Lean, choice-free
+proofs that doubling pairs each direction and that no whole-number turn of a plane is three-fold, and the miss that
+the three copies span two directions and allow at most two masses (novelty unsure: the dependence may be noted in the
+literature).
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py); round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py); round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -1935,6 +2003,9 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
   Ann. of Math. 35 (1934) 29.
 - M. Dubois-Violette and I. Todorov, "Exceptional quantum geometry and particle physics II", Nucl. Phys. B 938 (2019)
   751; arXiv:1808.08110 (2018).
+- R. B. Brown, "On generalized Cayley-Dickson algebras", Pacific J. Math. 20 (1967) 415.
+- R. E. Cawagas, "On the structure and zero divisors of the Cayley-Dickson sedenion algebra", Discuss. Math. Gen.
+  Algebra Appl. 24 (2004) 251.
 - C. A. Manogue and T. Dray, "Octonions, E6, and particle physics", J. Phys. Conf. Ser. 254 (2010) 012005.
 - L. Boyle, "The Standard Model, the exceptional Jordan algebra, and triality", arXiv:2006.16265 (2020).
 - A. B. Gillard and N. G. Gresnigt, "Three fermion generations with two unbroken gauge symmetries from the complex

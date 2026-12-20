@@ -152,6 +152,10 @@
      give a hop of size √2 (`tetrahedral_turns_meet_at_right_angles`), and a turn with its own inverse stays 2
      (`tetrahedral_turn_stays_two`), so Koide's c² = 2n holds with no number tuned. Forced fit kept: adding both
      orders is a reading picked with the target in view; the phase it gives, 15°, misses the leptons' 12.73°.
+  AH. Round 36. The sedenion level: one more doubling pairs each octonion unit with a new partner
+     (`sedenion_doubles_each_unit`), and the three-fold symmetry this brings turns each pair's plane by a third of a
+     turn, which no whole-number turn of a plane does (`no_whole_three_fold_turn_of_a_plane`). Miss kept: its three
+     copies span only two directions, and with the symmetry in force they share one mass.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2819,5 +2823,53 @@ theorem tetrahedral_turn_stays_two :
 theorem tetrahedral_hop_gives_koide : 3 * (3 * (2 * 2) + 6 * 2) = (2 * (9 * (2 * 2)) : Int) := by decide
 
 end RightAngle
+
+/-! ## AH. Round 36: the sedenion level (Dec 20, 2026)
+
+Sedenions are the next doubling of the octonions, (Doubling.se), read here as a possible deeper level, not a
+replacement. Their symmetries are counted in the page's `sedenions.py`: the same 14 small ones as the octonions, plus
+six whole symmetries (a three-fold turn and three mirrors) that turn the plane of each unit and its new partner. -/
+
+section SedenionLevel
+
+/-- The zero octonion. -/
+def octZero : WholeOctonion := (((0, 0), (0, 0)), ((0, 0), (0, 0)))
+
+/-- The sedenion unit e_k: e_0..e_7 are the octonions', e_8..e_15 their doubled partners. -/
+def sedUnit (k : Nat) : WholeOctonion × WholeOctonion :=
+  if k < 8 then (octUnit k, octZero) else (octZero, octUnit (k - 8))
+
+/-- Sedenion product. -/
+def sedMul (x y : WholeOctonion × WholeOctonion) : WholeOctonion × WholeOctonion := (Doubling.se Int).mul x y
+
+/-- **Doubling gives each octonion unit a partner.** Plain words: multiplying an imaginary octonion unit by the new unit
+e8 gives its partner, so each of the seven directions becomes a plane, (e_i, e_(i+8)). Formally: e_i e8 = e_(i+8) for
+i = 1..7. -/
+theorem sedenion_doubles_each_unit :
+    [1, 2, 3, 4, 5, 6, 7].all (fun i => decide (sedMul (sedUnit i) (sedUnit 8) = sedUnit (i + 8))) = true := by
+  decide
+
+/-- Two-part turns of a plane with entries −1, 0, 1 that keep sizes (rows of size 1 at right angles); a whole-number
+turn that keeps sizes has no other entries, since p² + q² = 1. -/
+def smallTurns : List (Int × Int × Int × Int) :=
+  (([-1, 0, 1].flatMap fun p => [-1, 0, 1].flatMap fun q => [-1, 0, 1].flatMap fun r =>
+    [-1, 0, 1].map fun s => (p, q, r, s))).filter fun m =>
+      decide (m.1 * m.1 + m.2.1 * m.2.1 = 1) && decide (m.2.2.1 * m.2.2.1 + m.2.2.2 * m.2.2.2 = 1) &&
+      decide (m.1 * m.2.2.1 + m.2.1 * m.2.2.2 = 0)
+
+/-- Product of two 2 × 2 tables (p, q, r, s). -/
+def turnMul (x y : Int × Int × Int × Int) : Int × Int × Int × Int :=
+  (x.1 * y.1 + x.2.1 * y.2.2.1, x.1 * y.2.1 + x.2.1 * y.2.2.2,
+   x.2.2.1 * y.1 + x.2.2.2 * y.2.2.1, x.2.2.1 * y.2.1 + x.2.2.2 * y.2.2.2)
+
+/-- **No whole-number three-fold turn of a plane.** Plain words: the sedenions' three-fold symmetry turns each plane
+(e_i, e_(i+8)) by a third of a turn; on square whole-number coordinates the only size-keeping turn whose cube is
+nothing is nothing itself, so that symmetry needs √3 (the hexagon's grain of round 26). Formally: among the
+size-keeping 2 × 2 whole tables, m³ = 1 only for m = 1. -/
+theorem no_whole_three_fold_turn_of_a_plane :
+    smallTurns.all (fun m => !(decide (turnMul m (turnMul m m) = (1, 0, 0, 1))) || decide (m = (1, 0, 0, 1))) = true := by
+  decide
+
+end SedenionLevel
 
 end OwnZeroTick
