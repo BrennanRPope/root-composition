@@ -192,6 +192,7 @@ bash lean-library/build.sh                                             # needs L
   code, like `3.3.1`: where it hangs (main branch 3, quantum; branch line 3.3; page 1), with a letter for how
   settled it is: W working, O open, S solid, X a dead end kept on purpose ([docs/TREE.md](docs/TREE.md)).
   Glossaries, ledgers and plans are in [docs/](docs/).
+- **A tool for Lean users:** [junk-fix/](junk-fix/README.md) is the junk-value linter, an opt-in Lean linter that flags theorems that can reach one of Mathlib's junk values (such as `Real.log 0 = 0`) and writes the fix.
 - **Everything else:** [docs/LEADS.md](docs/LEADS.md) keeps every lead, open or closed; [docs/KNOWN-VS-NEW.md](docs/KNOWN-VS-NEW.md) sorts what is known from what is ours; [docs/INTUITIONS.md](docs/INTUITIONS.md) keeps the hunches that steered the work, misses included; [docs/CI-COVERAGE.md](docs/CI-COVERAGE.md) says what the automatic checks cover and what they don't; [docs/GOVERNANCE.md](docs/GOVERNANCE.md) says who decides what; [docs/DATA.md](docs/DATA.md) lists large files left out.
 
 ## How to contribute
