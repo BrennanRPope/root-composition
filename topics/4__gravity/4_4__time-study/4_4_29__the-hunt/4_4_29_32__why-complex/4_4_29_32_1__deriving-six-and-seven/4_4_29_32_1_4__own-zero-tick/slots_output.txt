@@ -1,0 +1,30 @@
+== 1. Symmetry alone (Schur) ==
+tables kept by the shift (cycle of generations): 6 real numbers (circulants; Hermitian ones carry 3: Koide's a, |b|, phase)
+tables kept by the clock: 6 real numbers (diagonal: any three masses)
+tables kept by both: 2 real numbers (a multiple of 1: one mass)
+
+== 2. The generators and their undos ==
+symmetries of rung 2 that map the generators to generators: 4 (the Fourier turn and its powers)
+F Z = X^2 F: True  F X = Z F: True
+T = X + X^2 + Z + Z^2 =
+ [[ 2  1  1]
+ [ 1 -1  1]
+ [ 1  1 -1]] 
+kept by F: True
+  weight 0.5 on the clock: kept by F: False, phase 12.1304 deg
+  weight 2 on the clock: kept by F: False, phase 12.1304 deg
+levels of T: [-2.       -0.732051  2.732051] (-2, 1 - sqrt3, 1 + sqrt3); phase 15.0 deg
+stay s: Koide 2/3 needs s^2 = 4; the least stay keeping every level >= 0 is 1.9999999999999996
+levels with stay 2: [0.       1.267949 4.732051]  = 0, 3 - sqrt3, 3 + sqrt3 (round 35's 15 deg tables)
+masses heaviest/middle: 13.9282  leptons: 16.817  lightest: 0.0  electron/muon: 0.004836
+Koide quotient: 0.666667
+
+== 3. Two-step words and all eight words ==
+two-step table (F-averaged XZ + its undo): phase 45.0 deg; commutes with T: True
+all eight words (all eight alike): levels [-4.  2.  2.] -> two equal masses
+leptons' phase: 12.7328 deg
+
+== 4. What the leptons' phase would need ==
+phase 15 deg at weight 1 (the only weight F keeps); weight t and 1/t give the same phase: [7.3253, 12.1304, 14.427, 15.0, 12.1304, 7.3253]
+clock weight for the leptons' phase: t = 0.54680 (or 1/t = 1.82882); t = 1/2 gives 12.13 deg
+mixing the two-step table at weight t = 0.07918 (no whole-number or simple fraction) gives the leptons' phase

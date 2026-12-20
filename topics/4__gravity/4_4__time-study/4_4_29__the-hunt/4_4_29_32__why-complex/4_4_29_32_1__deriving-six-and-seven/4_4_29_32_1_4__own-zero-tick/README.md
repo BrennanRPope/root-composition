@@ -2128,6 +2128,67 @@ the operation's own dial λ, are candidates), and a reading of the three generat
 the clock and the shift, not a chosen table, set the mass table. Whether rung 3's E6 and the three generations of
 Dubois-Violette and Todorov or Boyle are the same three slots is the bridge to the literature.
 
+## Round 45: the generations as three slots (Dec 20, 2026)
+
+The question: round 44's nine-part numbers act on three slots, with a shift X that moves each slot to the next and a
+clock Z that turns slot n by n third-turns. Read the three generations as those slots. Do the clock and the shift, and
+nothing chosen, set the mass table?
+
+**Result. Yes, up to the phase: built from the clock, the shift and their undos, the mass table is round 35's 15°
+table, now with no turn orientations chosen. Symmetry alone settles nothing: a table kept by the shift is any
+circulant (Koide's three free numbers), one kept by the clock any diagonal, one kept by both a single mass (Schur's
+lemma, [slots.py](slots.py)). Building the table instead from the generators, T = X + X² + Z + Z², the one symmetry of
+the slots that maps generators to generators, the Fourier turn, swaps clock and shift
+(`fourier_turns_shift_to_clock`, `fourier_turns_clock_to_shift`) and keeps T only when both weigh the same
+(`only_equal_weight_kept`). T is a whole-number table, 2, −1, −1 on the diagonal and 1 off it (`slot_table_whole`), and
+its levels have Koide's phase exactly 15° (`slot_table_phase_fifteen`). With the least stay that keeps every mass at
+or above zero, the levels are 0, 3 − √3 and 3 + √3, Koide's quotient is 2/3 (`slot_stay_koide`) and the lightest
+generation is massless (`slot_stay_two_massless`): masses 0 : 1 : 13.9. Miss kept: the leptons' phase, 12.73°, would
+need weight 0.547 on the clock, a tuned number.**
+
+![Left: the three generations as three slots; the shift moves each to the next, the clock turns generation n by n
+thirds. Second: the table built from both and their undos, X + X² + Z + Z², whole numbers. Third: Koide's phase
+against the weight on the clock: 15° at weight 1, the one weight the Fourier turn keeps; the leptons' 12.73° needs
+0.547 or 1.83. Right: the masses with stay 2 (lightest at zero) against the charged leptons](figures/slots.png)
+
+177. **Symmetry alone.** Tables kept by the shift (the cycle of generations, round 39) are circulants, with Koide's
+    three free numbers; tables kept by the clock are diagonal, any three masses; tables kept by both are one mass,
+    since clock and shift together make every 3 × 3 table (round 44). So the symmetries pick nothing by themselves.
+    *Picture:* the left panel.
+178. **Build from the generators.** The table is the sum of the generators and their undos, X + X² + Z + Z², the
+    slots' version of round 34's meeting with neighbours: each generation meets the next and the one before (the
+    shift), and its own clock turn both ways (the clock). Of rung 2's 24 symmetries, 4 map the generators to
+    generators: the Fourier turn F and its powers. F turns the shift into the clock and the clock into the shift run
+    backwards, so it keeps X + X² + t(Z + Z²) only at t = 1: one entry of FT − TF is 3(1 − t)
+    (`fourier_gap_entry`, `only_equal_weight_kept`).
+    *Picture:* the second panel.
+179. **The phase is 15°.** T's levels are −2, 1 − √3 and 1 + √3: they add to 0, their squares to 12 and their product
+    to 4. Written as 2|b|cos(φ + 120°k), that gives cos²3φ = 54·4²/12³ = 1/2, so φ = 15° exactly
+    (`slot_table_phase_fifteen`). Weight t and 1/t give the same phase; it peaks at 15° at t = 1.
+    *Picture:* the third panel.
+180. **The stay.** Adding a stay s to every generation: Koide's 2/3 holds exactly when s² = 4 (`slot_stay_koide`), and
+    the product of the levels is (s − 2)(s² + 2s − 2) (`slot_stay_det`), so s = 2 is also the least stay that keeps
+    every level at or above zero. The two readings agree, and they put the lightest generation at zero
+    (`slot_stay_two_massless`): levels 0, 3 − √3, 3 + √3, the 24 tables of round 35.
+    *Picture:* the right panel.
+181. **Longer words and the leptons' phase.** The two-step words (XZ and its images under F) give a table with phase
+    45° that commutes with T; all eight words alike give two equal masses. The leptons' phase, 12.7328°, needs clock
+    weight 0.5468 (or 1.8288), which F doesn't keep; weight 1/2 gives 12.13°. Mixing in the two-step table needs
+    weight 0.0792. Neither is a number the theory gives ([slots_output.txt](slots_output.txt)).
+
+**Quark check (a check only).** Not about quarks.
+
+**Misses kept.** *Still 15°:* the derived table is round 35's, with the electron massless and the tau 13.9 times the
+muon, not 16.8. *Two readings left:* the generations as the slots, and the table as one-step words only (the two-step
+words are also kept by F). *The stay* is read from the floor (masses at or above zero, derived earlier) together with
+the least such stay; Koide's 2/3 then follows rather than being aimed at.
+
+**What it could become.** Round 35's 15° table now has a derivation from round 44's tripled numbers, so the forced
+fit narrows to two readings. The leptons' phase needs the clock and the shift to weigh differently, by about
+0.547 : 1, which breaks the Fourier turn. A reason for that break, such as the clock counting ticks (round 41) while
+the shift counts meetings (round 34), each with its own strength, is the open step; it would also make the electron's
+small mass the size of that break.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -2150,13 +2211,17 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   axiom 1's pair pick (`pair_term_is_both_orders`). Round 39 derived three different axes from the cycle between
   generations taken as a whole turn, but those tables are the 30° kind (`cycle_orbit_trace_cube`); the 15° tables
   still need turns of mixed orientation, chosen; round 40 found the tetrahedron's mirrors don't pick them
-  (`no_mirror_keeps_a_table`, `mixed_tables_have_no_symmetry`); and the mass table from pair terms remains a reading. With those the
+  (`no_mirror_keeps_a_table`, `mixed_tables_have_no_symmetry`); and the mass table from pair terms remains a reading. Round 45 derived
+  the 15° table itself, with no orientation chosen, from round 44's clock and shift: the table is the sum of the
+  generators and their undos, the Fourier turn forces equal weights (`only_equal_weight_kept`), and the least stay
+  that keeps every mass at or above zero gives Koide's 2/3 (`slot_stay_koide`, `slot_stay_det`). What remains read
+  is that the generations are the three slots and that the table holds one-step words only. With those the
   size √2, the stay 2 and Koide's 2/3 follow from the tetrahedron's group.
 - **Against:** the charged-lepton masses (Particle Data Group, read through QED as in round 24), through Koide's
   quotient and phase.
 - **Where it broke:** the quotient fits by construction; the phase, which nothing aimed at, comes out 15° against
   12.73°, so the electron is massless and the tau is 13.9 times the muon instead of 16.8. The flag stays until the
-  two remaining readings are derived.
+  two remaining readings (generations as the slots, one-step words) are derived, and the phase still misses.
 
 ## Assumptions
 
@@ -2291,6 +2356,13 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   an upper bound on the symmetry's dimension that matches the cited value; the determinant formula is checked against
   ordinary determinants for real and complex entries. Division over the fractions: a box check, with Wedderburn's norm
   test cited; no division over the reals is cited (Frobenius).
+- Section AO (round 45): whole numbers and Eisenstein numbers; the Fourier turn left unscaled (entries ω^(jk)) so it
+  stays whole; the phase read from trace, sum of squares and determinant by Koide's form 2|b|cos(φ + 120°k), with
+  levels read as square roots of masses (Koide's reading); the generations read as rung 2's three slots and the table
+  as the one-step words (both readings, not derived); the stay as the least that keeps every mass at or above zero.
+  Schur's lemma counts, the two-step and eight-word tables and the weights for the leptons' phase are floating point
+  (slots.py); the lepton masses from the Particle Data Group, read through QED as in round 24.
+
 ## Known vs new
 
 - Known: maps commuting with every shift are shifts (Cayley; the centralizer of the regular action); Verlet's step and
@@ -2463,12 +2535,17 @@ Jordan algebra (Jordan, von Neumann and Wigner 1934; Albert 1934), its derivatio
 cube roots of one (standard). Ours: putting tripling beside the repo's doubling as a second ladder and reading which
 shapes each rung reaches against the earlier rounds; the operation's dial 1 − ω as the dial that keeps exactly a
 three-cycle; Koide's form read as a three-part number at the three cube roots; and the core-Lean, choice-free proofs.
-Novelty: a reframing.
+Novelty: a reframing. Known (round 45): Schur's lemma; the clock and shift exchanged by the
+discrete Fourier transform (standard); X + X^(-1) + λ(Z + Z^(-1)) is Harper's operator, self-dual at λ = 1 (Harper
+1955, Aubry and André 1980), here on three sites; round 35's 15° levels (that round). Ours: reading the generations as
+the slots, the derivation of round 35's table from the Fourier turn with no orientation chosen, the floor stay that
+makes Koide's 2/3 follow, the weights the leptons would need, and the core-Lean, choice-free proofs. Novelty: new as a
+reading; the algebra is known.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py); round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py); round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -2535,6 +2612,10 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
   137.
 - H. Freudenthal, "Beziehungen der E7 und E8 zur Oktavenebene I", Indag. Math. 16 (1954) 218; J. Tits, "Algèbres
   alternatives, algèbres de Jordan et algèbres de Lie exceptionnelles", Indag. Math. 28 (1966) 223.
+- P. G. Harper, "Single band motion of conduction electrons in a uniform magnetic field", Proc. Phys. Soc. A 68
+  (1955) 874.
+- S. Aubry and G. André, "Analyticity breaking and Anderson localization in incommensurate lattices", Ann. Israel
+  Phys. Soc. 3 (1980) 133.
 - O. Hesse, "Über die Elimination der Variabeln aus drei algebraischen Gleichungen vom zweiten Grade mit zwei
   Variabeln", J. reine angew. Math. 28 (1844) 68.
 - I. Niven, *Irrational Numbers*, Carus Mathematical Monographs 11 (1956).

@@ -188,6 +188,13 @@
      (`three_adic_clock_mod_81`); the heptagon cubic has no root mod 2 (`heptagon_cubic_no_root_mod_two`), the input to
      the cited norm test that makes a nine-part division algebra over the fractions. Misses kept: no division over the
      reals, and the masses are still not fixed.
+  AO. Round 45. The three generations as the three slots of the nine-part numbers: the Fourier turn swaps the shift
+     and the clock (`fourier_turns_shift_to_clock`, `fourier_turns_clock_to_shift`), so the table built from the
+     generators and their undos, X + X² + Z + Z², is kept by it (`slot_table_kept_by_fourier`) only at equal weight
+     (`fourier_gap_entry`, `only_equal_weight_kept`). It is a whole-number table (`slot_table_whole`) with Koide's phase
+     15° (`slot_table_phase_fifteen`); Koide's 2/3 needs a stay of ±2 (`slot_stay_koide`), and stay 2 is the least
+     that keeps every mass at or above zero, with the lightest at zero (`slot_stay_det`, `slot_stay_two_massless`).
+     Round 35's 15° table, derived with no orientation chosen. Miss kept: still 15°, not the leptons' 12.73°.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3354,5 +3361,120 @@ theorem three_adic_clock_mod_81 :
     ((List.range 27).map fun n => (4 ^ n : Nat) % 81).eraseDups.length = 27 := by decide +kernel
 
 end TriplingLadder
+
+/-! ## AO. Round 45: the three generations as the three slots (Dec 20, 2026)
+Round 44's nine-part numbers act on three slots: the shift X moves each slot to the next and the clock Z turns slot n
+by n third-turns. Reading the three generations as those slots, this section builds the mass table from the
+generators and their undos, finds the one weighting that the slots' own symmetry keeps, and reads its phase, its
+quotient and its stay. -/
+
+section GenerationSlots
+
+/-- The sum of two nine-part numbers, entry by entry. -/
+def nonAdd (a b : Nonion) : Nonion :=
+  let ra (r s : NonionRow) : NonionRow := (eisAdd r.1 s.1, eisAdd r.2.1 s.2.1, eisAdd r.2.2 s.2.2)
+  (ra a.1 b.1, ra a.2.1 b.2.1, ra a.2.2 b.2.2)
+
+/-- The Fourier turn of the three slots, entry (j, k) = ω^(jk), left unscaled so that it stays whole. -/
+def fourierTurn : Nonion :=
+  ((eisOne, eisOne, eisOne), (eisOne, eisOmega, eisOmegaSq), (eisOne, eisOmegaSq, eisOmega))
+
+/-- The slot table with weight t on the clock: X + X² + t·(Z + Z²). -/
+def slotTable (t : Int) : Nonion :=
+  nonAdd (nonAdd shiftX (nonMul shiftX shiftX)) (nonScale (t, 0) (nonAdd clockZ (nonMul clockZ clockZ)))
+
+/-- **The Fourier turn makes the shift a clock.** Plain words: seen through the Fourier turn, moving each generation
+to the next becomes turning generation n by n thirds. Formally: F·X = Z·F. -/
+theorem fourier_turns_shift_to_clock : nonMul fourierTurn shiftX = nonMul clockZ fourierTurn := by decide
+
+/-- **The Fourier turn makes the clock a shift back.** Plain words: and the clock becomes the shift run backwards, so
+the Fourier turn swaps the two generators (and their undos). Formally: F·Z = X²·F. -/
+theorem fourier_turns_clock_to_shift :
+    nonMul fourierTurn clockZ = nonMul (nonMul shiftX shiftX) fourierTurn := by decide
+
+/-- **The slot table is whole.** Plain words: the generators and their undos add to a table of whole numbers: 2, −1, −1
+on the diagonal and 1 everywhere else. Formally: X + X² + Z + Z² = ((2, 1, 1), (1, −1, 1), (1, 1, −1)). -/
+theorem slot_table_whole :
+    slotTable 1 = (((2, 0), (1, 0), (1, 0)), ((1, 0), (-1, 0), (1, 0)), ((1, 0), (1, 0), (-1, 0))) := by decide
+
+/-- **The Fourier turn keeps the slot table.** Plain words: swapping clock and shift leaves the table as it was.
+Formally: F·T = T·F for T = X + X² + Z + Z². -/
+theorem slot_table_kept_by_fourier : nonMul fourierTurn (slotTable 1) = nonMul (slotTable 1) fourierTurn := by decide
+
+/-- **How far a weight is from being kept.** Plain words: with weight t on the clock, one entry of F·T − T·F is
+3·(1 − t), so the gap grows with the distance from equal weight. Formally: entry (0, 1), first part, of
+F·T(t) − T(t)·F is 3·(1 − t). -/
+theorem fourier_gap_entry (t : Int) :
+    (nonMul fourierTurn (slotTable t)).1.2.1.1 - (nonMul (slotTable t) fourierTurn).1.2.1.1 = 3 * (1 - t) := by
+  simp only [nonMul, slotTable, nonAdd, nonScale, nonionRowTimes, nonionRowDot, nonionColumn, fourierTurn, shiftX,
+    clockZ, eisMul, eisAdd, eisOne, eisZero, eisOmega, eisOmegaSq,
+    show ((1 : Nat) = 0) = False from by decide, show ((2 : Nat) = 0) = False from by decide,
+    show ((2 : Nat) = 1) = False from by decide, ite_true, ite_false]
+  constructive_ring
+
+/-- **Only equal weight is kept.** Plain words: the Fourier turn keeps the table only when clock and shift weigh the
+same, so the slots' own symmetry, not a choice, sets the weighting. Formally: F·T(t) = T(t)·F implies t = 1. -/
+theorem only_equal_weight_kept (t : Int)
+    (h : nonMul fourierTurn (slotTable t) = nonMul (slotTable t) fourierTurn) : t = 1 := by
+  have h3 := fourier_gap_entry t
+  rw [h, Int.sub_self] at h3
+  have h4 : 1 - t = 0 := by
+    rcases Int.mul_eq_zero.mp h3.symm with h5 | h5
+    · exact absurd h5 (by decide)
+    · exact h5
+  have := congrArg (· + t) h4
+  simp only [Int.sub_add_cancel, Int.zero_add] at this
+  exact this.symm
+
+/-- A 3 × 3 table of whole numbers, stored as three rows. -/
+abbrev WholeTable := (Int × Int × Int) × (Int × Int × Int) × (Int × Int × Int)
+
+/-- The slot table X + X² + Z + Z² read as whole numbers. -/
+def slotWhole : WholeTable := ((2, 1, 1), (1, -1, 1), (1, 1, -1))
+
+/-- Add the stay s along the diagonal. -/
+def withStay (s : Int) (m : WholeTable) : WholeTable :=
+  ((m.1.1 + s, m.1.2.1, m.1.2.2), (m.2.1.1, m.2.1.2.1 + s, m.2.1.2.2), (m.2.2.1, m.2.2.2.1, m.2.2.2.2 + s))
+
+/-- The trace: the sum of the levels. -/
+def tableTraceW (m : WholeTable) : Int := m.1.1 + m.2.1.2.1 + m.2.2.2.2
+
+/-- The sum of the squares of the entries: the sum of the squared levels, for a symmetric table. -/
+def tableSquaresW (m : WholeTable) : Int :=
+  m.1.1 * m.1.1 + m.1.2.1 * m.1.2.1 + m.1.2.2 * m.1.2.2 + m.2.1.1 * m.2.1.1 + m.2.1.2.1 * m.2.1.2.1 +
+    m.2.1.2.2 * m.2.1.2.2 + m.2.2.1 * m.2.2.1 + m.2.2.2.1 * m.2.2.2.1 + m.2.2.2.2 * m.2.2.2.2
+
+/-- The determinant: the product of the levels. -/
+def tableDetW (m : WholeTable) : Int :=
+  m.1.1 * (m.2.1.2.1 * m.2.2.2.2 - m.2.1.2.2 * m.2.2.2.1) - m.1.2.1 * (m.2.1.1 * m.2.2.2.2 - m.2.1.2.2 * m.2.2.1) +
+    m.1.2.2 * (m.2.1.1 * m.2.2.2.1 - m.2.1.2.1 * m.2.2.1)
+
+/-- **The slot table has Koide's phase 15°.** Plain words: the levels add to 0, their squares to 12 and their product
+to 4; written as 2|b|cos(φ + 120°k), that fixes cos²3φ = 54·4²/12³ = 1/2, so 3φ = 45° and φ = 15°, round 35's
+phase. Formally: trace 0, sum of squares 12, determinant 4, and 108·det² = (sum of squares)³. -/
+theorem slot_table_phase_fifteen :
+    tableTraceW slotWhole = 0 ∧ tableSquaresW slotWhole = 12 ∧ tableDetW slotWhole = 4 ∧
+      108 * (tableDetW slotWhole * tableDetW slotWhole) =
+        tableSquaresW slotWhole * tableSquaresW slotWhole * tableSquaresW slotWhole := by decide
+
+/-- **Koide's 2/3 needs a stay of ±2.** Plain words: adding a stay s to every generation, three times the sum of the
+squared levels equals twice the square of their sum exactly when s² = 4. Formally: for every s,
+3·Σe² − 2·(Σe)² = 9·(4 − s²) for the table T + s. -/
+theorem slot_stay_koide (s : Int) :
+    3 * tableSquaresW (withStay s slotWhole) -
+        2 * (tableTraceW (withStay s slotWhole) * tableTraceW (withStay s slotWhole)) = 9 * (4 - s * s) := by
+  simp only [withStay, slotWhole, tableSquaresW, tableTraceW]; constructive_ring
+
+/-- **The product of the levels with a stay.** Plain words: with stay s the product of the three levels is
+(s − 2)(s² + 2s − 2), so the lowest level, −2 + s, reaches zero at s = 2: the least stay that keeps every level at or
+above zero. Formally: det(T + s) = (s − 2)(s² + 2s − 2) for every s. -/
+theorem slot_stay_det (s : Int) : tableDetW (withStay s slotWhole) = (s - 2) * (s * s + 2 * s - 2) := by
+  simp only [withStay, slotWhole, tableDetW]; constructive_ring
+
+/-- **At stay 2 the lightest generation is massless.** Plain words: the floor stay and Koide's stay agree, and they
+put the lightest mass at zero, as round 35's 15° table does. Formally: det(T + 2) = 0. -/
+theorem slot_stay_two_massless : tableDetW (withStay 2 slotWhole) = 0 := by decide
+
+end GenerationSlots
 
 end OwnZeroTick
