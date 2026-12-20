@@ -2760,6 +2760,29 @@ family's moving and staying parts and be tested against these two ranges. That i
 the rule for how charge enters would have to be fixed from the theory before the comparison, with the two targets
 already known and said so.
 
+## Round 57: deriving the charges (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+
+The question: round 56 found that up-type and down-type quarks need different shapes, and that the theory has nothing
+yet to tell them apart; a quark's charge would. Can the theory derive the charges?
+
+**How charge enters, fixed before comparing (committed on its own before any comparison below).** The targets are
+already known and were known before these rules were written: the electron's charge is −1, the neutrino's 0, the
+down-type quark's −1/3 and the up-type quark's +2/3, and quarks come in three colours while leptons do not.
+
+1. *The cell.* A state is a filling of round 44's three colour slots: each slot filled or empty (axiom 1a, a pick from
+   a collection of three), eight fillings in all.
+2. *Charge adds over the slots.* Charge is a state's part-by-part total, so by round 54's rule it adds (dial 0): the
+   charge of a filling is the sum of its filled slots' charges.
+3. *Every slot carries the same charge.* The clock and shift move any slot to any other (round 44's shift X cycles
+   the three slots), so a quantity they keep is the same in every slot, as in round 49.
+4. *The unit.* The filling with all three slots filled is the electron, charge −1. This sets the unit (one measured
+   charge, as the mass scale is measured) and is the only input; nothing else is chosen.
+5. *Colour.* A filling is colourless when the shift leaves it unchanged, and coloured when the shift moves it; a
+   coloured filling comes with the fillings the shift moves it to.
+6. *Pass and fail.* The rules pass if the fillings give exactly the known charges with the known colour counts: one
+   colourless state of charge 0, three coloured states of charge −1/3, three coloured of −2/3 (whose opposites, the
+   antiparticles, have +2/3, the up-type quark), and one colourless state of −1. Any other count or charge fails.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
