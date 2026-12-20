@@ -51,7 +51,8 @@ a three-fold turn that needs √3, and three copies that span only two direction
 two readings (Dec 20, 2026); round 38 finds a different centre moves the sedenion zero divisors but can't remove
 them, while two neighbouring centres read together always give the undo back (Dec 20, 2026); round 39 derives three
 different axes from a whole-turn cycle between generations, but the tables it gives sit at 30° with a negative level,
-not round 35's 15° (Dec 20, 2026).**
+not round 35's 15° (Dec 20, 2026); round 40 adds the tetrahedron's mirrors and finds they keep no table, so they don't
+pick the 15° tables, which are the ones with no symmetry at all (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1834,6 +1835,56 @@ mirror pair; whether the cycle composed with one of those mirrors (an improper t
 with reflections) reaches the 15° tables, and whether anything in the theory makes one generation the mirror of the
 others, is the test that would decide whether round 35's result can be derived at all.
 
+## Round 40: adding the mirror (Dec 20, 2026)
+
+The question: round 39 found that generations related by a whole turn give the 30° tables, while round 35's 15°
+tables need one generation's turn reversed against the other two. The theory has mirrors (round 23's quarter-turn
+cell, round 29's mirror pair). Adding the tetrahedron's mirrors to its turns, do they pick out the 15° tables by
+themselves?
+
+**Result. No: a mirror reverses every generation's turn at once, so mirrors keep no three-generation table at all,
+and the 15° tables turn out to be the ones no motion of the tetrahedron singles out. With its six mirrors the
+tetrahedron has 24 motions; each acts on all three generations' turns together. Of round 35's 32 tables, the 8 of
+round 39's 30° kind are kept by 3 turns (the cycle) and by no motion with a mirror; the 24 of the 15° kind are kept
+only by doing nothing ([mirror.py](mirror.py)). In Lean: no motion with a mirror keeps any table
+(`no_mirror_keeps_a_table`), and a turn that keeps a 15° table fixes its turns (`mixed_tables_have_no_symmetry`).
+Mirroring one generation alone turns a 30° table into a 15° one two times in three, but mirroring one alone is a
+choice nothing in the theory makes, so round 35's result stays a forced fit.**
+
+![Left: three generations' turns, drawn with their sense, before and after a mirror: all three reverse together.
+Middle: motions that keep each kind of table: the 30° kind is kept by 3 turns, the 15° kind only by doing nothing, and
+no motion with a mirror keeps either. Right: mirroring one generation of a 30° table gives a 15° table in 96 of 144
+ways and puts two generations on one axis in the other 48](figures/mirror.png)
+
+155. **Mirrors reverse a turn's sense.** A mirror with normal n carries a turn q to −nqn/|n|² (a turn's axis is an
+    axial direction, so a mirror flips it), which turns a third-turn about one vertex into a third-turn of the other
+    sense about the mirrored vertex.
+156. **Applied to all generations, a mirror keeps nothing.** Every motion with a mirror reverses all three senses,
+    so it never carries a table onto itself (`no_mirror_keeps_a_table`, all 32 tables, all 12 motions with a mirror).
+    *Picture:* the left panel and the red bars.
+157. **The 15° tables have no symmetry.** A turn that keeps a 15° table fixes it (`mixed_tables_have_no_symmetry`):
+    of the 24 motions, only doing nothing keeps one. The 30° tables are kept by the cycle's three turns
+    ([mirror_output.txt](mirror_output.txt)).
+    *Picture:* the grey bars.
+158. **Mirroring one generation alone.** Reversing one generation's turn in a 30° table gives a 15° table in 96 of the
+    144 ways and puts two generations on one axis in the rest. That is how the 15° tables are reached, and it is a
+    step taken on one generation, not a motion of the whole.
+    *Picture:* the right panel.
+
+**Quark check (a check only).** Nothing here is about quarks; the same tables would give every family the same
+pattern, as in rounds 35 and 39.
+
+**Misses kept.** *Mirrors don't pick:* every motion of the tetrahedron, mirrors included, either keeps the 30° kind
+or keeps nothing. *The 15° tables are generic:* they are the ones with no symmetry, so if they are right, what makes
+them right is not a symmetry of the tetrahedron. *Flag stays:* round 35's 15° result remains a forced fit.
+
+**What it could become.** The 15° tables are reached by reversing one generation alone. A rule that acts on one
+generation and not the others would have to tell the generations apart, which the cycle and the mirrors never do. One
+candidate already in the theory is the tick: rounds 30 and 31 found a tick difference between a triplet's members
+completes colour's eight, and a generation that ticks the other way would be a generation reversed alone. Testing
+whether a tick difference between generations reverses exactly one of them is the next step that could take the flag
+off.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1855,7 +1906,8 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   tetrahedral turn about its own axis, and the mass table is built from pair terms. Round 37 derived the first from
   axiom 1's pair pick (`pair_term_is_both_orders`). Round 39 derived three different axes from the cycle between
   generations taken as a whole turn, but those tables are the 30° kind (`cycle_orbit_trace_cube`); the 15° tables
-  still need turns of mixed orientation, chosen, and the mass table from pair terms remains a reading. With those the
+  still need turns of mixed orientation, chosen; round 40 found the tetrahedron's mirrors don't pick them
+  (`no_mirror_keeps_a_table`, `mixed_tables_have_no_symmetry`); and the mass table from pair terms remains a reading. With those the
   size √2, the stay 2 and Koide's 2/3 follow from the tetrahedron's group.
 - **Against:** the charged-lepton masses (Particle Data Group, read through QED as in round 24), through Koide's
   quotient and phase.
@@ -1933,6 +1985,8 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AL: doubled whole quaternions, exact; the 32 tables and 12 turns listed explicitly; a mirror acts on a turn
+  as −nqn/|n|²; motions act on all three generations together (a reading of a symmetry).
 - Section AK: doubled whole quaternions, exact; the cycle between generations taken as a whole third-turn (a
   reading); levels in Python with floating point; masses as sizes of levels.
 - Section AJ: whole-number sedenions from the repo's doubling, exact; the G2 check is a floating-point dimension count
@@ -2134,12 +2188,14 @@ give the undo back for every pair of sedenions (a reframing of the meeting being
 (round 39): conjugation by a 3-cycle in the tetrahedral group permutes the other three 3-cycle axes (standard); A4 as
 a flavour symmetry with generations permuted cyclically (Ma and Rajasekaran 2001). Ours: the core-Lean, choice-free
 proofs that the cycle gives three axes and always the tables with third invariant 96, and the miss that these sit at
-30° with masses 1 : 19.8 : 98.
+30° with masses 1 : 19.8 : 98. Known (round 40): the full tetrahedral group with reflections, and axial vectors
+reversing under reflection (standard). Ours: the core-Lean, choice-free proofs that no motion with a mirror keeps a
+three-generation table and that the 15° tables have no symmetry, with the miss that mirrors don't pick them.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py); round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py); round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

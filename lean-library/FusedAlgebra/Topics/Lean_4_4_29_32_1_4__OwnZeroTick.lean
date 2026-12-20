@@ -169,6 +169,10 @@
      so three different axes follow with no choice; but these tables all have the third invariant 96
      (`cycle_orbit_trace_cube`), not round 35's 108 (`mixed_triple_trace_cube`). Miss kept: the derived tables are the
      kind with a negative level, not the 15° kind.
+  AL. Round 40. The mirror: a mirror of the tetrahedron reverses every generation's turn at once, so no motion with a
+     mirror keeps any three-generation table (`no_mirror_keeps_a_table`), and round 35's 15° tables are kept by no
+     motion at all (`mixed_tables_have_no_symmetry`). Miss kept: the mirrors don't pick the 15° tables; they are the
+     tables with no symmetry, reached only by mirroring one generation alone.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3029,5 +3033,79 @@ theorem mixed_triple_trace_cube :
     traceCube ((-1, 1), (1, 1)) ((-1, 1), (1, -1)) ((-1, 1), (-1, 1)) = 6912 := by decide
 
 end TurnsFromTheCycle
+
+
+/-! ## AL. Round 40: adding the mirror (Dec 20, 2026)
+
+The tetrahedron's full set of motions adds six mirrors to its twelve turns. A mirror reverses the sense of a turn.
+Here every motion, with or without a mirror, is applied to all three generations' turns at once, and the question is
+which three-generation tables any of them keeps. -/
+
+section AddingTheMirror
+
+/-- The tetrahedron's six mirror planes, by their normals (an edge's direction): each mirror swaps two vertices. -/
+def mirrorNormals : List Quat :=
+  [((0, 1), (-1, 0)), ((0, 1), (1, 0)), ((0, 1), (0, -1)), ((0, 1), (0, 1)), ((0, 0), (1, -1)), ((0, 0), (1, 1))]
+/-- Minus a quaternion. -/
+def negQuat (v : Quat) : Quat := ((-v.1.1, -v.1.2), (-v.2.1, -v.2.2))
+/-- A doubled turn seen in the mirror with normal n: −n a n / |n|², with |n|² = 2. A mirror reverses a turn's sense. -/
+def mirrorBy (n a : Quat) : Quat := halveQuat (negQuat (GainLose.dmul (-1) (GainLose.dmul (-1) n a) n))
+/-- The 32 three-generation choices of round 35: doubled third-turns about three different axes. -/
+def distinctAxisTriples : List (Quat × Quat × Quat) :=
+  [(((-1, 1), (1, 1)), ((-1, 1), (1, -1)), ((-1, 1), (-1, 1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (1, -1)), ((-1, 1), (-1, -1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (1, -1)), ((-1, -1), (1, 1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (1, -1)), ((-1, -1), (1, -1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (-1, 1)), ((-1, 1), (-1, -1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (-1, 1)), ((-1, -1), (1, 1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (-1, 1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (-1, -1)), ((-1, -1), (1, -1))),
+   (((-1, 1), (1, 1)), ((-1, 1), (-1, -1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (1, 1)), ((-1, -1), (1, 1)), ((-1, -1), (1, -1))),
+   (((-1, 1), (1, 1)), ((-1, -1), (1, 1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (1, 1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (1, -1)), ((-1, 1), (-1, 1)), ((-1, 1), (-1, -1))),
+   (((-1, 1), (1, -1)), ((-1, 1), (-1, 1)), ((-1, -1), (1, 1))),
+   (((-1, 1), (1, -1)), ((-1, 1), (-1, 1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (1, -1)), ((-1, 1), (-1, -1)), ((-1, -1), (1, -1))),
+   (((-1, 1), (1, -1)), ((-1, 1), (-1, -1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (1, -1)), ((-1, -1), (1, 1)), ((-1, -1), (1, -1))),
+   (((-1, 1), (1, -1)), ((-1, -1), (1, 1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (1, -1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (-1, 1)), ((-1, 1), (-1, -1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (-1, 1)), ((-1, 1), (-1, -1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (-1, 1)), ((-1, -1), (1, 1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (-1, 1)), ((-1, -1), (1, 1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (-1, 1)), ((-1, -1), (-1, 1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (-1, -1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, 1))),
+   (((-1, 1), (-1, -1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, -1))),
+   (((-1, 1), (-1, -1)), ((-1, -1), (-1, 1)), ((-1, -1), (-1, -1))),
+   (((-1, -1), (1, 1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, 1))),
+   (((-1, -1), (1, 1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, -1))),
+   (((-1, -1), (1, 1)), ((-1, -1), (-1, 1)), ((-1, -1), (-1, -1))),
+   (((-1, -1), (1, -1)), ((-1, -1), (-1, 1)), ((-1, -1), (-1, -1)))]
+/-- The tetrahedron's 12 turns, one doubled representative each. -/
+def rotationTurns : List Quat := [((2, 0), (0, 0)), ((0, 2), (0, 0)), ((0, 0), (2, 0)), ((0, 0), (0, 2)), ((1, 1), (1, 1)), ((1, 1), (1, -1)), ((1, 1), (-1, 1)), ((1, 1), (-1, -1)), ((1, -1), (1, 1)), ((1, -1), (1, -1)), ((1, -1), (-1, 1)), ((1, -1), (-1, -1))]
+/-- A motion carries a three-generation choice onto itself. -/
+def keepsTriple (g : Quat → Quat) (t : Quat × Quat × Quat) : Bool :=
+  let l := [t.1, t.2.1, t.2.2]
+  quatIn (g t.1) l && quatIn (g t.2.1) l && quatIn (g t.2.2) l
+/-- **No mirror keeps a three-generation table.** Plain words: a mirror of the tetrahedron, with or without a turn,
+reverses the sense of every generation's turn at once, so it never carries a choice of three turns onto itself:
+neither round 35's 15° kind nor round 39's 30° kind. Formally: for every mirror n and turn u, a ↦ mirror_n(u a ū)
+maps no distinct-axis triple into itself. -/
+theorem no_mirror_keeps_a_table :
+    mirrorNormals.all (fun n => rotationTurns.all (fun u => distinctAxisTriples.all (fun t =>
+      !keepsTriple (fun a => mirrorBy n (conjugateBy u a)) t))) = true := by decide +kernel
+/-- **The 15° tables have no symmetry at all.** Plain words: every motion of the tetrahedron that carries one of round
+35's 15° tables onto itself is the motion that does nothing; the 30° tables (trace of the cube 6144) are the ones
+the cycle keeps. With `no_mirror_keeps_a_table`, the 15° kind is exactly the kind no motion of the tetrahedron, with
+or without mirrors, singles out. Formally: for a distinct-axis triple with trace of the cube other than 6144, a turn
+carrying it into itself fixes its turns. -/
+theorem mixed_tables_have_no_symmetry :
+    rotationTurns.all (fun u => distinctAxisTriples.all (fun t =>
+      decide (traceCube t.1 t.2.1 t.2.2 = 6144) || !keepsTriple (conjugateBy u) t ||
+        (decide (conjugateBy u t.1 = t.1) && decide (conjugateBy u t.2.1 = t.2.1)))) = true := by decide +kernel
+end AddingTheMirror
 
 end OwnZeroTick
