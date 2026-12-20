@@ -117,6 +117,10 @@
   X. Round 25. Can walls hold themselves: under the tick the theory gives, a profile at rest is a straight ramp
      (`rest_is_ramp`), so no wall between flat stretches can rest (`no_wall_at_rest`). Miss kept: a wall needs a term
      that favours some turns, which own zero rules out.
+  Y. Round 27. Tetrahedra rederived: a cube splits into one regular tetrahedron and four octahedron corners
+     (`cube_splits`), so tetrahedra and octahedra fill space; the 24 whole turns keep the tetrahedron
+     (`whole_turns_keep_tetrahedron`), so they are its 12 turns, and the sixth turn is its threefold turn
+     (`sixth_turn_cycles_axes`). Miss kept: the cells' held modes come in equal triplets, not three masses.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2377,5 +2381,59 @@ theorem no_wall_at_rest (n : Int) (hn : n ≠ 0) (x : Int → Int) (h : RestsUnd
   exact hN (by rw [b]; constructive_ring)
 
 end SelfWalls
+
+/-! ## Y. Round 27: tetrahedra, rederived (Dec 20, 2026)
+
+Tetrahedra and octahedra fill space, and the tetrahedron's 12 turns are a known group (A4), used by hand in models
+of the three particle families. Here both are rederived from the theory's own pieces: the cube split by linear
+inequalities, and the turns from round 22's whole quaternions. -/
+
+section Tetrahedra
+
+/-- A quaternion's conjugate: the real part kept, the three turning parts negated. -/
+def quatConj (v : Quat) : Quat := ((v.1.1, -v.1.2), (-v.2.1, -v.2.2))
+/-- Four times each coordinate. -/
+def quadQuat (v : Quat) : Quat := ((4 * v.1.1, 4 * v.1.2), (4 * v.2.1, 4 * v.2.2))
+/-- A quarter of each coordinate (used on a turn by a doubled unit, which is four times the turned value). -/
+def quarterQuat (v : Quat) : Quat := ((v.1.1 / 4, v.1.2 / 4), (v.2.1 / 4, v.2.2 / 4))
+/-- Turning a pure quaternion v (a direction in space) by u: u·v·ū. With u a doubled unit this is four times the
+turned direction. -/
+def turnBy (u v : Quat) : Quat := GainLose.dmul (-1) (GainLose.dmul (-1) u v) (quatConj u)
+
+/-- The four corners of a regular tetrahedron, as directions: (1, 1, 1), (1, −1, −1), (−1, 1, −1), (−1, −1, 1). They are
+alternate corners of a cube. -/
+def tetraCorners : List Quat := [((0, 1), (1, 1)), ((0, 1), (-1, -1)), ((0, -1), (1, -1)), ((0, -1), (-1, 1))]
+
+/-- **The whole turns are the tetrahedron's turns.** Plain words: turning space by any of the 24 whole quaternion turns
+(round 22) sends the corners of the tetrahedron to corners of the same tetrahedron. Since u and −u turn space alike,
+the 24 give the 12 turns of a tetrahedron (the group called A4), with nothing chosen: whole numbers can't hold the
+cube's quarter turns about an axis, which would need √2 (`whole_turn_least_angle`). Formally: for each doubled whole
+turn u and each corner t, u·t·ū is four times a corner (checked over all 24 × 4 pairs). -/
+theorem whole_turns_keep_tetrahedron :
+    doubledWholeTurns.all (fun u => tetraCorners.all (fun t =>
+      quatIn (quarterQuat (turnBy u t)) tetraCorners &&
+        decide (quadQuat (quarterQuat (turnBy u t)) = turnBy u t))) = true := by decide
+
+/-- **The sixth turn of round 21 is the tetrahedron's threefold turn.** Turning space by h = (1 + i + j + k)/2 sends
+i to j, j to k and k to i: a third of a turn of space about the (1, 1, 1) axis, through a corner of the tetrahedron. -/
+theorem sixth_turn_cycles_axes :
+    turnBy twoH ((0, 1), (0, 0)) = ((0, 0), (4, 0)) ∧ turnBy twoH ((0, 0), (1, 0)) = ((0, 0), (0, 4)) ∧
+      turnBy twoH ((0, 0), (0, 1)) = ((0, 4), (0, 0)) := by decide
+
+/-- **A cube splits into one regular tetrahedron and four corners of octahedra.** Plain words: in a cube of side m with
+corners at whole points, the region nearer than m (counting steps along the axes) to one of its four odd corners is
+an eighth of an octahedron centred there; no point is strictly inside two of these, and what is left is the regular
+tetrahedron on the four even corners (y₂ + y₃ ≥ y₁, y₁ + y₃ ≥ y₂, y₁ + y₂ ≥ y₃, y₁ + y₂ + y₃ ≤ 2m). Eight cubes
+around an odd corner give a whole octahedron, so tetrahedra and octahedra fill space, two tetrahedra to each
+octahedron. Formally: the four corner regions, written as their linear inequalities inside the cube, are pairwise
+disjoint, for every m and every whole point. -/
+theorem cube_splits (m y1 y2 y3 : Int) (h1 : 0 ≤ y1) (h2 : 0 ≤ y2) (h3 : 0 ≤ y3) (k1 : y1 ≤ m) (k2 : y2 ≤ m) (k3 : y3 ≤ m) :
+    ¬ (y2 + y3 < y1 ∧ y1 + y3 < y2) ∧ ¬ (y2 + y3 < y1 ∧ y1 + y2 < y3) ∧ ¬ (y1 + y3 < y2 ∧ y1 + y2 < y3) ∧
+    ¬ (y2 + y3 < y1 ∧ 2 * m < y1 + y2 + y3) ∧ ¬ (y1 + y3 < y2 ∧ 2 * m < y1 + y2 + y3) ∧
+    ¬ (y1 + y2 < y3 ∧ 2 * m < y1 + y2 + y3) := by
+  refine ⟨fun ⟨a, b⟩ => ?_, fun ⟨a, b⟩ => ?_, fun ⟨a, b⟩ => ?_, fun ⟨a, b⟩ => ?_, fun ⟨a, b⟩ => ?_, fun ⟨a, b⟩ => ?_⟩ <;>
+    constructive_linarith
+
+end Tetrahedra
 
 end OwnZeroTick

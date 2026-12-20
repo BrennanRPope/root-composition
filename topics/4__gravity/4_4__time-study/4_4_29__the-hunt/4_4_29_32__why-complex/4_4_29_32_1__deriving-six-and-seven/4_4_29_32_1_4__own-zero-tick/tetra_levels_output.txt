@@ -1,0 +1,4 @@
+tetrahedron, size 16, 1376 open cells: level (rate / lowest) x how many
+  1.0000 x1   1.3547 x3   1.6523 x1   1.7032 x3   1.7356 x2   1.9874 x3   2.0378 x1   2.0698 x3   2.1018 x3
+octahedron, size 16, 833 open cells: level (rate / lowest) x how many
+  1.0000 x1   1.4144 x3   1.6978 x2   1.8698 x3   1.9196 x1   2.0403 x3   2.1729 x3   2.3245 x1   2.3507 x2   2.3644 x1

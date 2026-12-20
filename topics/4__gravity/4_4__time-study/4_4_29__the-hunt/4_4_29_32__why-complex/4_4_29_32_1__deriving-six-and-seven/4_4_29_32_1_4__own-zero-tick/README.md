@@ -29,7 +29,9 @@ walls in round 18's quarter turn, a mirror cell, so the box needs nothing put in
 size carries the large ratios, and nothing yet picks either (Dec 20, 2026); round 25 proves that under the tick the
 theory gives no wall can rest, and finds that walls held in place, or a size picked by balance, each need one new
 number (Dec 20, 2026); round 26 lets neighbouring enclosures share their walls and finds that the packing, not a
-chosen number, picks equal sizes and, on a plane, hexagons (Dec 20, 2026).**
+chosen number, picks equal sizes and, on a plane, hexagons (Dec 20, 2026); round 27 rederives the tetrahedral
+packing and finds the theory's whole turns are exactly the tetrahedron's 12 turns, which give triplets of equal
+masses but not three different ones (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1116,6 +1118,67 @@ tested here.
 the push is least, and see whether branches with six-fold symmetry appear and repeat at larger scales; and find what
 fixes the amount of space per piece, which would then be the scale of matter.
 
+## Round 27: tetrahedra, rederived (Dec 20, 2026)
+
+The question: the tetrahedron is the simplest solid. A literature search came first
+(credits under Known vs new): a Dirac walk on a tetrahedral filling of space exists, with its mass put in by hand;
+tetrahedral symmetry (the group A4) is used for the three particle families, also put in by hand; and nothing in
+print gets the families, or a three-way pattern, from the turns of cells that the walk itself picks. So, rederived
+here from the theory's own pieces: do tetrahedra pack, are the theory's turns the tetrahedron's, and do held modes in
+tetrahedral cells fall into threes?
+
+**Result. Tetrahedra and their turns come out with nothing chosen; three families don't, yet. A cube splits by
+four linear inequalities into one regular tetrahedron and four corners of octahedra (`cube_splits`), so tetrahedra
+and octahedra fill space, two to one. The 24 whole quaternion turns of round 22 keep the tetrahedron's corners on
+corners (`whole_turns_keep_tetrahedron`), so as turns of space they are exactly the tetrahedron's 12 turns, A4, the
+group flavour models choose by hand; the cube's quarter turns about an axis are not among them, because they need √2.
+Round 21's sixth-turn unit is the tetrahedron's threefold turn: it sends x to y to z (`sixth_turn_cycles_axes`). In
+the held modes of a tetrahedral and an octahedral cell, threes do appear, but as triplets of equal masses (the
+three directions of space), which the threefold turn labels with three phases and does not split
+([tetra_levels.py](tetra_levels.py)). Miss kept: three different masses, like the three families, need something that
+breaks the triplet, and that is not here.**
+
+![Left: a cube split into a regular tetrahedron on its even corners and four octahedron corners. Middle: the threefold
+turn about (1, 1, 1) sending the x axis to y, y to z and z to x. Right: held-mode levels of a tetrahedral and an
+octahedral cell, each bar's width the number of equal modes; many triplets, no three-way split](figures/tetrahedra.png)
+
+98. **A cube splits into a tetrahedron and four octahedron corners.** In a cube of side m, the points nearer than m
+    (in steps along the axes) to an odd corner form an eighth of an octahedron; inside the cube these four regions are
+    linear (for the corner (1, 0, 0): y₂ + y₃ < y₁; for (1, 1, 1): y₁ + y₂ + y₃ > 2m), no point is in two
+    (`cube_splits`), and the rest is the regular tetrahedron on the even corners. Eight cubes around one odd corner
+    make a whole octahedron.
+    *Picture:* the left panel, green inside grey.
+99. **The whole turns are the tetrahedron's turns.** Each doubled whole turn u sends each corner direction t to
+    u·t·ū = 4·(a corner) (`whole_turns_keep_tetrahedron`, all 24 × 4 pairs). u and −u turn space alike, so the 24
+    give 12 turns: the tetrahedron's rotation group, A4. Whole numbers can't make the cube's quarter turn about an
+    axis (real part √2/2, below the least whole angle of `whole_turn_least_angle`), so the larger cube group S4 is not
+    reached.
+    *Picture:* every grey corner region in the left panel is carried onto another by these turns.
+100. **The sixth turn is the threefold axis.** h = (1 + i + j + k)/2 turns space by a third of a turn about (1, 1, 1),
+    sending i to j, j to k and k to i (`sixth_turn_cycles_axes`).
+    *Picture:* the middle panel's purple arc.
+101. **Triplets, not three masses.** On the grid both cells keep their full symmetry, so equal levels are exact.
+    The tetrahedral cell's levels go 1, 3, 1, 3, 2, 3, 1, 3, 3 modes; the octahedral cell's 1, 3, 2, 3, 1, 3, 3, 1, 2,
+    1 ([tetra_levels_output.txt](tetra_levels_output.txt)). The threes are the three directions of space. The
+    threefold turn gives the three members of a triplet the phases 1, ω and ω² (the three one-turn labels that A4
+    models give to the electron, muon and tau) but leaves their masses equal.
+    *Picture:* the red bars in the right panel.
+
+**Misses kept.** *No split:* the turn group the theory gives keeps triplets equal; three masses need a breaking that
+is not derived here. *Not specific:* triplets come from any cell with three equal directions (cube, sphere and
+octahedron too, round 24), so they are not a sign of the tetrahedron in particular. *The rest of A4 models:* their
+mixing predictions rest on chosen breaking fields, which this round doesn't touch. *Numbers:* nothing here comes near
+the observed lepton ratios. *Counting:* that the 24 give exactly 12 distinct turns uses the fact that only ±1 turn
+space trivially, stated, not proved in Lean here.
+
+**What it could become.** The labels are already there: the threefold turn gives each member of a triplet one of
+three phases, which is how the three families are told apart in A4 models. What is missing is anything that makes the
+masses depend on that phase. In a packing, the cells around a tetrahedral cell are arranged along its threefold axes,
+and a walk that turns as it passes from cell to cell could give the three phases different rest rates. Koide's
+relation, (√m_e, √m_μ, √m_τ) at 45° to (1, 1, 1), is the form such a split would have to reach, as
+√m_k ∝ 1 + √2·cos(δ + 2πk/3) with δ about 2/9 (Brannen's form of it); the √2 and the δ would have to come out, not be
+fitted.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1193,6 +1256,10 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   rest means before = now = next. The balance (round 25) is an estimate with floating-point eigenvalues and wall-cell
   counts, and a wall cost σ that is not derived; the discrete Liouville theorem in three directions is cited, not
   proved.
+- Section Y: whole numbers; quaternions with doubled coordinates; the turn check is finite (24 × 4 pairs); the cube
+  split is stated for every m and whole point by linear inequalities; that tetrahedra and octahedra then fill space is
+  argued (eight cubes around a corner), not proved in Lean; the held-mode levels (round 27) are floating-point
+  eigenvalues of round 20's edge tick with mirror walls.
 - Round 26 (numerical only, no new Lean): shared walls move to lower the total rest rate (a settling rule assumed, not
   the tick); tiles are Voronoi cells of the square, triangular, cubic, face-centred and body-centred lattices, made of
   grid cells, with mirror cells outside; round 20's edge tick inside (strength 1/2 on a plane, 1/3 in three
@@ -1299,12 +1366,15 @@ families, with the group, its breaking fields and their alignment chosen by hand
 2025); Koide's lepton relation, (√m_e, √m_μ, √m_τ) at 45° to the threefold axis (1, 1, 1), holding to about one part
 in 10⁵ with no accepted explanation (Koide 1982; Foot 1994). Not found in print: the three families, or a three-way
 pattern, arising from the turn group of cells that the walk itself picks; that is the open part of the tetrahedron
-test.
+test. Known (round 27): the tetrahedral-octahedral honeycomb and its split of the cube (standard geometry); the 24
+Hurwitz units as the binary tetrahedral group, covering the tetrahedral rotation group A4 (standard); Brannen's
+form of Koide's relation (Brannen 2006). Ours: the core-Lean, choice-free rederivation from the theory's whole
+turns, the finding that whole numbers reach A4 and not the cube's S4, and the miss that its triplets stay equal.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py); round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py); round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -1328,6 +1398,7 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
   113012.
 - U. Nzongani, N. Eon, I. Márquez-Martín, A. Pérez, G. Di Molfetta and P. Arrighi, "Dirac quantum walk on
   tetrahedra", arXiv:2404.09840 (2024).
+- C. A. Brannen, "The lepton masses", preprint (2006).
 - L. A. Caffarelli and F. H. Lin, "An optimal partition problem for eigenvalues", J. Sci. Comput. 31 (2007) 5.
 - G. Faber, "Beweis, dass unter allen homogenen Membranen von gleicher Fläche und gleicher Spannung die
   kreisförmige den tiefsten Grundton gibt", Sitz. bayer. Akad. Wiss. (1923) 169; E. Krahn, Math. Ann. 94 (1925) 97.
