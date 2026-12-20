@@ -20,11 +20,20 @@ the idea was already in print, so that nobody reads a match with the literature 
   ([own-zero tick, round 23](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)).
   If nothing picks one N, several could coexist *(guess: each size a family of masses, as each box has its own ladder
   of standing waves)*.
-- *Tried:* nothing yet; open lead, to be tested alongside letting the walls move.
-- *How it came out:* open.
+- *Pictures that came with it:* the enclosures need not be cubes; tetrahedra and spheres were named. Two more
+  pictures followed: a moving river of spheres, and space filled by round spheres flowing like a liquid. Equal spheres
+  can't fill space alone: packed as closely as possible they leave tetrahedral and octahedral holes, so the holes could
+  be enclosures too.
+- *Tried:* round 24 of the own-zero tick: mirror-cell enclosures shaped as cube, tetrahedron, octahedron and sphere at
+  several sizes; walls whose turns follow the tick; boxes whose mirrors move.
+- *How it came out:* open, with misses. Every shape rests at a rate falling as 1/size, and shape gives each its own
+  ladder (first steps 1.36 to 1.43), so spheres and their holes are told apart, but by small factors, far from the
+  lepton mass ratios; sizes would have to carry those, and nothing picks them. Walls that follow the plain tick fly
+  apart, and mirrors that hop a cell at a time leak when moving. The packing and its flow are not built yet.
 - *Known:* that a confined field's lowest frequency is set by its size is standard (standing waves; the bag model of
-  hadrons, where heavier quarks and excited states come from the same bag). Mass ratios set by coexisting sizes on one
-  grid, with no fitted constant, would be new.
+  hadrons, where heavier quarks and excited states come from the same bag); the densest packing of equal spheres and its
+  holes (Hales 2005 for the proof). Mass ratios set by coexisting sizes on one grid, with no fitted constant, would be
+  new.
 
 ## Dec 18, 2026
 

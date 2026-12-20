@@ -24,7 +24,9 @@ and nothing picks a value below it (Dec 20, 2026); round 21 finds that in three 
 pick a corner turn of a sixth of a turn, a mass that needs no tuning but sits at the grid's own scale (Dec 20, 2026);
 round 22 finds that composing whole turns never makes a lighter one, but a composite held in a box of N cells rests
 at a rate that falls as 1/N, with what holds the walls and sets N still open (Dec 20, 2026); round 23 finds the
-walls in round 18's quarter turn, a mirror cell, so the box needs nothing put in but its size (Dec 20, 2026).**
+walls in round 18's quarter turn, a mirror cell, so the box needs nothing put in but its size (Dec 20, 2026); round
+24 tries enclosures of several shapes and sizes side by side and finds that shape changes the mass only a little,
+size carries the large ratios, and nothing yet picks either (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -939,6 +941,71 @@ back on what they hold, and the box size would be where the two balance, a size 
 one fitted. A second open lead: if nothing picks one size, boxes of different sizes could coexist, and they might
 be what tells the forms of matter apart ([intuitions, Dec 20, 2026](../../../../../../../docs/INTUITIONS.md)).
 
+## Round 24: coexisting sizes and shapes (Dec 20, 2026)
+
+The question: if nothing picks one box size, enclosures of different sizes and shapes could coexist, and they might be
+what tells the forms of matter apart ([intuitions, Dec 20, 2026](../../../../../../../docs/INTUITIONS.md)). Spheres are
+the natural shape to try, and spheres packed together leave two kinds of hole, tetrahedral and octahedral, which
+could be enclosures too. Three tests, all numerical: the mass ladders of different shapes at rest; whether walls that
+follow the tick hold themselves; whether a moving enclosure keeps its clock the way time dilation says.
+
+**Result. Shape and size do give distinct ladders, but they don't yet make the forms of matter. Every enclosure of
+mirror cells is a rest clock whose rate falls as one over its size, whatever its shape. Shape sets the ladder above
+the lowest rate: the first step is 1.43 for the sphere, 1.41 for the cube and octahedron and 1.36 for the tetrahedron,
+and the first eight levels of every shape stay below 2 ([shapes.py](shapes.py)). So the sphere and its two holes are
+told apart by their ladders, but only by a few percent per step, while the observed lepton ratios are 207 and 3477;
+those would have to come from sizes, and nothing picks the sizes. Walls that follow the tick do not hold: each mirror
+cell spreads into two that run apart at one cell per tick, and the box is empty after 2N ticks
+([turnwave.py](turnwave.py)). Moving boxes: mirrors that hop one cell at a time let the wave out at some speeds; where
+the box holds, its round trip slows by about γ² if its length stays fixed and by about γ if it shrinks by γ along the
+motion ([moving.py](moving.py)).**
+
+![Left: the ladder of rest rates over the lowest for a cube, regular tetrahedron, octahedron and sphere of size 20,
+all below 2, with the muon and tau to electron mass ratios far above. Middle: lowest rest rate against size for the
+four shapes, each falling as 1/size. Right: mirror cells (red) when each cell's turn follows the tick: they run apart
+at one cell per tick, and the share of the wave inside the first box (green) falls to zero by tick 16 for a box of
+8](figures/shapes.png)
+
+85. **Enclosures in three directions.** Cells outside a shape are mirrors, held at zero; inside, round 20's edge tick
+    (strength 1/3 per link). A standing wave with lattice-Laplacian value λ rests at angle w per tick with
+    2 − 2 cos w = λ/3. Sizes 4 to 20 cells for a cube, a regular tetrahedron (alternate corners of a cube), an
+    octahedron and a sphere.
+    *Picture:* each shape as a block of open cells in a sea of mirror cells.
+86. **Lighter as it grows, for every shape.** Size times the lowest rate settles to a constant for each shape (0.48
+    cube, 0.56 sphere, 0.76 tetrahedron, 0.81 octahedron, with size measured as side, diameter or edge), so the 1/N of
+    rounds 22 and 23 holds in three directions. At equal size, shape changes the mass by less than a factor of 2.
+    *Picture:* the four parallel lines in the middle panel.
+87. **Ladders tell shapes apart, but only a little.** The first steps settle to √2 for the cube (1.413), 4.493/π for
+    the sphere (1.429), 1.36 for the tetrahedron and 1.42 for the octahedron; the eighth level is under 2 for all of
+    them. A ladder grows only as the cube root of the level number (Weyl's law), so a ratio of 207 inside one
+    enclosure would need millions of levels below it.
+    *Picture:* the left panel's short bars, two and three decades under the lepton lines.
+88. **Walls that follow the tick fly apart.** Count each cell's turn in quarter turns and let the strength-1 tick
+    update it like any value. A wall cell at rest splits into two that run outward at one cell per tick (round 2's
+    magic step), the box opens, and the wave is gone from it after 2N ticks ([turnwave_output.txt](turnwave_output.txt)).
+    *Picture:* the red fan in the right panel and the green share falling to zero.
+89. **A moving box.** Mirrors that step one cell every q ticks, speed v = 1/q, with N = 60
+    ([moving_output.txt](moving_output.txt)). A mirror that steps toward an arriving pulse can swap places with it and
+    let it out; that happens at some speeds whether or not the mirror carries its cell with it. Where the box holds,
+    the round trip over the rest round trip is 1.033, 1.058 and 1.117 at v = 1/5, 1/4 and 1/3 with the length kept
+    (γ² = 1.042, 1.067, 1.125), and 1.008 to 1.058 with the length shrunk to N/γ, near γ (1.005 to 1.061); whole-cell
+    steps and rounding account for the rest.
+    *Picture:* the light clock: a pulse chasing a receding mirror and meeting an approaching one.
+
+**Misses kept.** *Lepton ratios:* no shape's ladder comes near 207 or 3477, so the forms of matter can't be told apart
+by shape alone; sizes would have to carry those ratios, and nothing picks the sizes. *Self-holding walls:* the plainest
+rule for turns, the tick itself, scatters the walls; a rule that keeps them would be a new choice, not made here.
+*Moving walls:* hopping mirror cells leak; a moving enclosure needs walls that move without crossing what they hold.
+The clock follows γ only if the box shrinks along its motion, and nothing here makes it shrink: in special relativity
+that shrinking comes from the binding forces obeying the same wave law, which these hand-moved walls don't.
+*Numerical only:* nothing in this round is proved in Lean. *Packing:* the packed lattice of spheres and holes, and its
+flow, are not built; only single enclosures of each shape are.
+
+**What it could become.** Two pieces are missing and they may be one: walls that hold themselves and walls that move
+with what they hold. If the turn at a cell had a tick of its own whose stable patterns are domain walls (a field with
+two whole values and a kink between them), walls would persist, carry their contents and shrink when moving, as fields
+that obey one wave law do. That would also be where a packing of spheres and holes, and their sizes, could settle.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1012,6 +1079,11 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section W: whole numbers on a line; a turn given at each cell (not derived), whole turns only; nothing arriving at
   the walls from outside at the start; the box shape flipping every 2N steps is chosen; the box's rate as the
   composite's mass is a reading, not a theorem.
+- Round 24 (numerical only, no Lean): mirror cells held at zero around a shape, round 20's edge tick (strength 1/3)
+  inside, floating-point eigenvalues; the turn field updated by the strength-1 tick on whole quarter-turn counts, one
+  direction; moving mirrors stepping whole cells, one direction, N = 60; observed lepton masses from the Particle Data
+  Group (read through QED: Penning-trap cyclotron frequencies for the electron, muonium spectroscopy for the muon,
+  threshold production for the tau).
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -1082,17 +1154,28 @@ Known (round 23): a Dirac particle with an infinite mass outside a region is con
 boundary condition (Berry and Mondragon 1987), the same condition as the bag model's wall (Chodos and others 1974);
 reflection of a quantum walk at a coin that swaps its parts (standard). Ours: that the theory's own whole-number
 corner turns are exactly pass and mirror, the core-Lean, choice-free proofs that two mirror cells confine any state and
-carry a box clock with rate 1/(4N), and the miss that nothing yet sets the size.
+carry a box clock with rate 1/(4N), and the miss that nothing yet sets the size. Known (round 24): cavity modes of a
+cube and a sphere (Rayleigh; the sphere's first ratio is the first zero of the order-one spherical Bessel function
+over π), the growth of eigenvalues with level (Weyl 1911), the light clock and time dilation, length contraction
+arising when the binding forces obey the same wave law (Bell 1976), the densest packing of equal spheres and its
+tetrahedral and octahedral holes (Hales 2005 for the proof; standard crystallography for the holes). Ours: the
+mirror-cell versions, the measured shape constants and ladders on the grid, and the misses that shape alone can't
+reach lepton ratios and that walls following the plain tick don't hold.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py); round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
 
 - L. Verlet, "Computer experiments on classical fluids", Phys. Rev. 159 (1967) 98.
+- J. S. Bell, "How to teach special relativity", Progress in Scientific Culture 1 (1976); reprinted in *Speakable and
+  Unspeakable in Quantum Mechanics*, Cambridge (1987).
+- T. C. Hales, "A proof of the Kepler conjecture", Ann. of Math. 162 (2005) 1065.
+- H. Weyl, "Über die asymptotische Verteilung der Eigenwerte", Nachr. Ges. Wiss. Göttingen (1911) 110.
+- Particle Data Group, R. L. Workman et al., "Review of Particle Physics", Prog. Theor. Exp. Phys. 2022 (2022) 083C01.
 - M. V. Berry and R. J. Mondragon, "Neutrino billiards: time-reversal symmetry-breaking without magnetic fields",
   Proc. R. Soc. Lond. A 412 (1987) 53.
 - R. P. Feynman and A. R. Hibbs, *Quantum Mechanics and Path Integrals*, McGraw-Hill (1965), problem 2-6.

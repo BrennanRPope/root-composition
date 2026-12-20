@@ -1,0 +1,15 @@
+rest round trip for N = 60: 120 ticks
+mirror just steps
+   v      gamma   gamma^2   rigid/rest   contracted N'   contracted/rest
+ 0.100   1.0050   1.0101       leaks         60              leaks
+ 0.200   1.0206   1.0417      1.0333         59             1.0167
+ 0.250   1.0328   1.0667      1.0583         58             1.0167
+ 0.333   1.0607   1.1250      1.1167         57              leaks
+ 0.500   1.1547   1.3333       leaks         52              leaks
+mirror carries its cell when it steps
+   v      gamma   gamma^2   rigid/rest   contracted N'   contracted/rest
+ 0.100   1.0050   1.0101      1.0083         60             1.0083
+ 0.200   1.0206   1.0417      1.0333         59             1.0167
+ 0.250   1.0328   1.0667      1.0583         58             1.0167
+ 0.333   1.0607   1.1250       leaks         57             1.0583
+ 0.500   1.1547   1.3333       leaks         52              leaks
