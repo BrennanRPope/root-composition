@@ -164,6 +164,11 @@
      value (`dial_one_loses`) while at dial −1 the same pair keeps it (`dial_minus_one_keeps`); two dials together
      give the side picks a + b (`two_dials_give_side_picks`), and two neighbouring dials give the second value back
      exactly, for every pair of sedenions (`neighbour_dials_undo`).
+  AK. Round 39. Generations related by a whole third-turn: turning a third-turn about one axis by a third-turn about
+     another gives a third-turn about a third axis, and three such steps come back (`third_turn_cycles_the_other_axes`),
+     so three different axes follow with no choice; but these tables all have the third invariant 96
+     (`cycle_orbit_trace_cube`), not round 35's 108 (`mixed_triple_trace_cube`). Miss kept: the derived tables are the
+     kind with a negative level, not the 15° kind.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2974,5 +2979,55 @@ theorem neighbour_dials_undo (k : Int) (a b : Sed Int) :
   cparts
 
 end DifferentCentre
+
+/-! ## AK. Round 39: generations related by a whole turn (Dec 20, 2026)
+
+Round 35 read each generation as carrying one tetrahedral third-turn about its own axis. Here that is replaced by a
+rule with no choice in it beyond one: the three generations are related by the cycle of round 33, and the cycle is a
+whole turn (round 27), a third-turn σ, so generation g + 1 carries σ A_g σ̄. Doubled coordinates as in round 35. -/
+
+section TurnsFromTheCycle
+
+/-- σ a σ̄ for doubled turns, brought back to doubled size (a product of three doubled turns is four times one). -/
+def conjugateBy (s a : Quat) : Quat :=
+  quarterQuat (GainLose.dmul (-1) (GainLose.dmul (-1) s a) (quatConj s))
+
+/-- **A third-turn cycles the other three axes.** Plain words: turning a tetrahedral third-turn about one vertex by a
+third-turn about another vertex gives a third-turn about a third vertex, and three such steps come back to the start.
+So if the three generations are related by a whole third-turn, they carry third-turns about three different axes,
+with nothing chosen. Formally: for doubled third-turns s, a on different axes, sas̄ is a doubled third-turn on neither
+axis, and s³ acting on a gives a back. -/
+theorem third_turn_cycles_the_other_axes :
+    doubledThirdTurns.all (fun s => doubledThirdTurns.all (fun a =>
+      sameAxis s a || (quatIn (conjugateBy s a) doubledThirdTurns && !sameAxis (conjugateBy s a) s &&
+        !sameAxis (conjugateBy s a) a &&
+        decide (conjugateBy s (conjugateBy s (conjugateBy s a)) = a)))) = true := by decide
+
+/-- An entry of the mass table: both orders of x and ȳ added (round 37). -/
+def massEntry (x y : Quat) : Quat := bothOrders x (quatConj y)
+
+/-- The real part of a triple product. -/
+def realOfTriple (x y z : Quat) : Int := (GainLose.dmul (-1) (GainLose.dmul (-1) x y) z).1.1
+
+/-- The real part of the trace of the cube of the three-generation table. -/
+def traceCube (a b c : Quat) : Int :=
+  let t := [a, b, c]
+  (t.flatMap fun x => t.flatMap fun y => t.map fun z =>
+    realOfTriple (massEntry x y) (massEntry y z) (massEntry z x)).foldr (· + ·) 0
+
+/-- **The cycle picks the tables with third invariant 96.** Plain words: the sum of the cubes of the three levels
+tells the two kinds of round 35 apart: (2 − √6)³ + 2³ + (2 + √6)³ = 96 for the kind with a negative level, and
+0³ + (3 − √3)³ + (3 + √3)³ = 108 for the 15° kind. Every table the cycle makes has 96. Formally: on doubled turns
+(entries four times the true ones), the trace of the cube is 64 · 96 = 6144 for every cycle orbit. -/
+theorem cycle_orbit_trace_cube :
+    doubledThirdTurns.all (fun s => doubledThirdTurns.all (fun a =>
+      sameAxis s a || decide (traceCube a (conjugateBy s a) (conjugateBy s (conjugateBy s a)) = 6144))) = true := by
+  decide
+
+/-- **Round 35's 15° kind has 108.** One of its tables: the trace of the cube is 64 · 108 = 6912. -/
+theorem mixed_triple_trace_cube :
+    traceCube ((-1, 1), (1, 1)) ((-1, 1), (1, -1)) ((-1, 1), (-1, 1)) = 6912 := by decide
+
+end TurnsFromTheCycle
 
 end OwnZeroTick
