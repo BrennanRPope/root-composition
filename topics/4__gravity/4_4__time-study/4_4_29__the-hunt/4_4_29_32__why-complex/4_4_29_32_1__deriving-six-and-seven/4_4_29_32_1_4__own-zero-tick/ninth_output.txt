@@ -1,0 +1,28 @@
+leptons' phase band, widened outward to 7 places: 555553/2500000 to 111119/500000 rad
+
+== Unit steps 1/N and hops of h steps (fixed before computing) ==
+pairs tried: 50 ; in the band: [(2, 9), (6, 27)]
+so the unit is 1/9 rad with 2 steps per hop, or 1/27 rad with 6: both are 2/9
+
+== What the two steps are ==
+round 37: a hop between two generations is a meeting taken in both orders (pair_term_is_both_orders): 2 orders
+round 35: the same both-orders hop has size^2 2, which with stay 2 makes Koide's quotient 2/3
+so with one step per order: quotient 2/3 = 2 / 3, phase 2/9 rad = 2 / 3^2, ring turn 3 hops x 2 steps x 1/9 = 2/3 rad
+
+== What the nine could be (readings, none derived) ==
+  - the nine parts of round 44's nine-part numbers (3 x 3 slots)
+  - three generations times a third-turn's three tick states (round 41)
+  - 3^2: one factor 3 per generation ring, one per ring of tick states
+
+== Other hop counts with the same unit ==
+  h = 1: phase 6.3662 deg
+  h = 2: phase 12.7324 deg
+  h = 3: phase 19.0986 deg
+  h = 4: phase 25.4648 deg
+  h = 5: phase 31.8310 deg
+
+== Quark check (a check only; masses inferred through QCD, scheme-dependent) ==
+  down, strange, bottom  quotient 0.7314 (leptons 2/3), phase 0.1102 rad = 0.992 ninths
+  up, charm, top         quotient 0.8490 (leptons 2/3), phase 0.0744 rad = 0.670 ninths
+  leptons               quotient 0.666661, phase 0.2222296 rad = 2.00007 ninths
+  down-type phase over the quoted error ranges (PDG 2022): 0.950 to 1.060 ninths

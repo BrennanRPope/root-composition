@@ -206,6 +206,9 @@
      number of radians per tick; at 2/9 the turn round the ring is 2/3 of a radian, and the proof language's cosine
      gives cos(2/3) to six places inside the leptons' band (`Moves.Limits.cos_two_thirds_six_places`, after the
      namespace). Miss kept: nothing in the theory sets the tick at 2/9 of a radian.
+  AR. Round 48. Turns of one ninth of a radian: of 50 unit steps 1/N and hop counts h from the theory's counts, only
+     two steps of 1/9 (and six of 1/27) land in the leptons' band, in exact fractions (`only_two_ninths_in_band`).
+     The two steps read as round 37's two orders of a meeting. Miss kept: the nine is a reading, not derived.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3577,6 +3580,32 @@ theorem ring_reads_hop_three_times (a : Int) (b : EisWhole) :
   exact ⟨by constructive_ring, by constructive_ring⟩
 
 end RadianClock
+
+/-! ## AR. Round 48: turns of one ninth of a radian (Dec 20, 2026)
+Round 47's 2/9 of a radian read as a unit step of 1/9 with two steps per hop. -/
+
+section NinthRadian
+
+/-- Unit steps 1/N of a radian, N from the theory's counts (generations, slots, turns, units, symmetries). -/
+def unitSteps : List Nat := [1, 2, 3, 4, 6, 8, 9, 12, 24, 27]
+
+/-- Steps per hop, from the theory's counts. -/
+def hopCounts : List Nat := [1, 2, 3, 4, 6]
+
+/-- Whether h steps of 1/N of a radian lie in the leptons' band, 555553/2500000 to 111119/500000 of a radian (the
+measured masses' band widened outward to seven places). -/
+def inLeptonBand (h N : Nat) : Bool :=
+  decide (555553 * N ≤ 2500000 * h) && decide (500000 * h ≤ 111119 * N)
+
+/-- **Only two ninths land in the band.** Plain words: of the 50 ways to make a hop from a whole number of equal
+steps, each step a whole fraction of a radian taken from the theory's counts, only two steps of a ninth (and six of a
+twenty-seventh, the same angle) give the leptons' phase. Formally: filtering hop counts × unit steps by the band
+leaves exactly (2, 9) and (6, 27). -/
+theorem only_two_ninths_in_band :
+    (hopCounts.flatMap fun h => unitSteps.filterMap fun N => if inLeptonBand h N then some (h, N) else none) =
+      [(2, 9), (6, 27)] := by decide
+
+end NinthRadian
 
 end OwnZeroTick
 

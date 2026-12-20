@@ -46,7 +46,9 @@ the idea was already in print, so that nobody reads a match with the literature 
   it would need a clock that counts its turning in radians. Round 47 tested that clock: the phase is the hop's angle round the ring
   of three generations, and of 19 tick rates built from the theory's counts only 2/9 of a radian lands in the band
   (0.0005 by chance), with cos(2/3) bracketed in the proof language; nothing yet sets the rate, and the turn round
-  the ring, 2/3 of a radian, equals Koide's quotient, an observation only.
+  the ring, 2/3 of a radian, equals Koide's quotient, an observation only. Round 48 read it as two steps of a ninth of a
+  radian, the maintainer's suggestion: only 2 × 1/9 (and 6 × 1/27) of 50 pairs from the theory's counts fit, the two
+  is a meeting's two orders, and the ninth is not yet derived.
 - *Known:* the 2/9 coincidence is known and unexplained; Lindemann's theorem rules out turns with rational cosines.
 
 ### Getting around zero by changing the centre
@@ -1766,7 +1768,7 @@ Bell at the heart and the cosine derived.**
 
 - **Number systems with three at the core**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds
   44 to 46).
-- **The 2.27° gap as harmonics**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds 42, 43 and 47).
+- **The 2.27° gap as harmonics**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds 42, 43, 47 and 48).
 - **Getting around zero by changing the centre**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round
   38).
 - **An octonion fabric: cells that don't group**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds

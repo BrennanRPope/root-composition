@@ -2302,6 +2302,58 @@ rule in the theory that sets the turn round the ring of three generations (the o
 quotient, 2/3 of a radian, is one candidate to test), and a decision on whether a tick may turn a cell by a cosine of
 a fraction. The second is a question about the axioms, so it waits for the maintainer.
 
+## Round 48: turns of one ninth of a radian (Dec 20, 2026)
+
+The question: round 47 found the leptons' phase is the hop's angle round the ring of three generations, and 2/9 of a
+radian the one rate from the theory's counts that fits. A suggestion from the maintainer is to read it as turns of
+one ninth of a radian, two per hop. Does a unit step of 1/9 come out of the theory, and what is the hop's count of 2?
+
+**Result. The two steps have a reading the theory already derives, and the nine does not yet. Making a hop from h
+equal steps of 1/N of a radian, with h and N from the theory's counts and fixed before computing, gives 50 pairs;
+in exact fractions only two steps of 1/9 (and six of 1/27, the same angle) land in the leptons' band
+(`only_two_ninths_in_band`, [ninth.py](ninth.py)). The 2 is the two orders of a meeting: round 37 derived the hop
+between generations as a meeting taken in both orders (`pair_term_is_both_orders`), and round 35's both-orders hop,
+of size² 2, is what gives Koide's quotient 2/3. With one step per order, the quotient and the phase read as the same
+two over powers of three: 2/3, and 2/9 = 2/3² of a radian, while once round the ring is 3 hops × 2 steps = 6 ninths =
+2/3 of a radian. The 9 has readings (round 44's nine parts, or three generations times a third-turn's three tick
+states) but no derivation. As a check only, the down-type quarks' phase is about one ninth of a radian (0.95 to 1.06
+ninths over their quoted errors) and the up-type quarks' 0.67.**
+
+![Left: one radian split into nine steps; a hop is two of them, so the phase is 2/9 of a radian and the ring of
+three hops turns by six ninths, 2/3 of a radian. Middle: the 50 hop counts and unit steps from the theory's counts,
+shaded by distance from the leptons' phase; only 2 × 1/9 and 6 × 1/27 are in the band. Right: Koide phases counted in
+ninths of a radian: the leptons at 2.0001; as a check only, the down-type quarks near 1 and the up-type near
+0.67](figures/ninth.png)
+
+192. **The search, in exact fractions.** Unit steps 1/N for N in 1, 2, 3, 4, 6, 8, 9, 12, 24, 27 and hops of h = 1, 2,
+    3, 4, 6 steps: the band 555553/2500000 to 111119/500000 of a radian (the measured band widened outward) holds only
+    2/9 and 6/27 (`only_two_ninths_in_band`).
+    *Picture:* the middle panel.
+193. **The 2 is a meeting's two orders.** The hop between generations is the both-orders product (round 37), so a
+    hop has two steps when each order turns by one unit. The same two orders give round 35's hop size² 2 and with it
+    Koide's 2/3 ([ninth_output.txt](ninth_output.txt)).
+    *Picture:* the left panel.
+194. **The 9 is a reading.** Three candidates, none derived: the nine parts of round 44's nine-part numbers; three
+    generations times a third-turn's three tick states (round 41); 3², one factor for each ring. A unit of 1/27 with
+    six steps per hop is the same angle and would read 27 as round 44's group of 27.
+195. **Other hop counts.** With the same unit, one step per hop gives 6.37°, three give 19.10°. As a check only (quark
+    masses inferred through QCD and scheme-dependent), the down, strange and bottom quarks' phase is 0.95 to 1.06
+    ninths of a radian, near one step, though their quotient is 0.73, not 2/3; the up, charm and top quarks' is 0.67.
+    *Picture:* the right panel.
+
+**Quark check (a check only).** Item 195: the down-type quarks sit near one ninth of a radian, a single step, within
+their wide errors; the up-type quarks sit on no whole number of ninths. Neither is a test, since their masses are
+inferred through another theory.
+
+**Misses kept.** *The nine isn't derived:* the unit 1/9 of a radian is read off three candidate counts. *A radian is
+still assumed:* the steps are fractions of a radian, so this needs round 47's radian clock, a change to how a cell
+turns that waits for the maintainer. *The down-type match is loose* and rests on masses inferred through QCD.
+
+**What it could become.** The leptons' phase now reads as two steps of a unit, with the two derived and the unit
+open. A derivation of the ninth, for instance a radian shared equally among the nine parts of round 44's nine-part
+numbers, would turn 2/9 from a fit into a result and predict the tau's mass to 0.01%. If the down-type quarks' near
+one-step phase survives better quark masses, a single step per hop for them would be the next thing to explain.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -2483,6 +2535,10 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   fractions from the proof language's alternating series (page 9.2.5.4.1), choice-free; the reading of the levels as
   square roots of masses (Koide's reading); the leptons' band in cos 3φ and the 19-rate search are floating point,
   the list of counts fixed before computing; the tau prediction uses Koide's 2/3 and the muon's mass as inputs.
+- Section AR (round 48): the band in exact fractions, widened outward to seven places from the measured masses; the
+  lists of unit steps and hop counts fixed before computing; the reading of a hop's two steps as round 37's two
+  orders, and of the nine as a count (not derived); the quark masses (Particle Data Group 2022, inferred through
+  QCD, scheme-dependent) used as a check only.
 
 ## Known vs new
 
@@ -2669,12 +2725,14 @@ x³ + y³ + z³ − 3xyz over the cube roots of one (standard); the leptons' pha
 prediction (Brannen 2006). Ours: reading the phase as the hop's angle on the theory's ring of generations, the
 pre-fixed search over tick rates from the theory's counts with its chance rate, the proof-language bracket for
 cos(2/3), and the observation that the turn round the ring equals Koide's quotient in radians (not checked against
-the literature).
+the literature). Known (round 48): Koide-type phases for the quark triplets have been fitted in the literature
+(not checked here); the rest is arithmetic. Ours: reading 2/9 as two steps of a ninth, with the two as round 37's two
+orders of a meeting, and the exact-fraction search.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py); round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py); round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
