@@ -1,0 +1,27 @@
+observed lepton ratios 1 : 206.8 : 3477.2, Koide Q = 0.66666
+(a) levels of the ring meeting as square roots of masses:
+  phase   0.000: Q = 0.50000, masses inf : inf : inf
+  phase  30.000: Q = 0.50000, masses 1.0 : 55.7 : 194.0
+  phase  45.000: Q = 0.50000, masses 1.0 : 6.4 : 45.1
+  phase  60.000: Q = 0.50000, masses 1.0 : 1.0 : 16.0
+  phase  90.000: Q = 0.50000, masses 1.0 : 55.7 : 194.0
+  phase   7.356: Q = 0.50000, masses 1.0 : 28319.1 : 38113.8
+  phase  70.529: Q = 0.50000, masses 1.0 : 3.6 : 32.1
+  phase  36.870: Q = 0.50000, masses 1.0 : 19.4 : 92.1
+  phase  53.130: Q = 0.50000, masses 1.0 : 2.3 : 24.8
+  Q is 1/2 at every phase: stay 2 and hop 1 fix 2|b|/a = 1, not sqrt 2
+(b) rest rates under the tick as masses (cos w = 1 - level/2, so w = the folded angles):
+  phase   0.000: one rate is zero, the other two equal (120, 120)
+  phase  30.000: masses 1 : 3.00 : 5.00, Q = 0.36464
+  phase  45.000: masses 1 : 1.67 : 3.67, Q = 0.35803
+  phase  60.000: masses 1 : 1.00 : 3.00, Q = 0.35898
+  phase  90.000: masses 1 : 3.00 : 5.00, Q = 0.36464
+  phase   7.356: masses 1 : 15.31 : 17.31, Q = 0.40839
+  phase  70.529: masses 1 : 1.43 : 3.43, Q = 0.35764
+  phase  36.870: masses 1 : 2.25 : 4.25, Q = 0.36047
+  phase  53.130: masses 1 : 1.26 : 3.26, Q = 0.35776
+  largest heaviest-to-middle ratio over every phase: 3.0000 (observed tau/muon 16.82)
+What Koide needs on whole numbers: stay^2 = 2 x (size^2 of the hop)
+  stay 2, hop of size^2 2 (e.g. 1 + i)
+  stay 4, hop of size^2 8 
+  stay 6, hop of size^2 18 

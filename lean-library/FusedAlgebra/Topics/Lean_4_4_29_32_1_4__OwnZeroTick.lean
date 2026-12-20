@@ -143,6 +143,11 @@
      cycled (`triple_form_cycles`) and doesn't see regrouping (`regrouping_leftover_has_no_real_part`), so its three
      slots are three copies colour can't tell apart. Miss kept: a mass map that colour and the cycling leave alone
      has exactly Koide's form, but its three numbers are free, so any three masses fit.
+  AF. Round 34. The hop between generations as a meeting: Koide's relation holds exactly when the stay's square is twice
+     the hop's (`koide_iff_hop_size`); a meeting with two neighbours at strength 1 has stay 2 and hop 1, so it fixes the
+     ratio at Q = 1/2 for every phase (`neighbour_meeting_gives_half`), and its rest rates keep the heaviest within
+     three times the middle (`rest_rate_ratio_at_most_three`). Miss kept: the meeting fixes the ratio, at the wrong
+     value.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2735,5 +2740,38 @@ theorem regrouping_leftover_has_no_real_part :
       decide (tripleForm i j k = octRe (octMul (octUnit i) (octMul (octUnit j) (octUnit k))))))) = true := by decide
 
 end Triality
+
+/-! ## AF. Round 34: the hop between generations as a meeting (Dec 20, 2026)
+
+The three generations of round 33 as a ring of three cells, pulled as the theory reads a pull: a meeting of each cell
+with its two neighbours at strength 1, the table L = 2 − e^(iφ)P − e^(−iφ)P². Its trace is 3·2 and the sum of its
+entries' squares is 3·2² + 6·1², so Koide's quotient, (sum of squares of the levels) over (sum of the levels)², is fixed
+without the levels themselves. The levels and rest rates are in the page's `generation_ring.py`. -/
+
+section GenerationRing
+
+/-- **Koide's relation is a size rule on the hop.** Plain words: for a table that stays c on each generation and hops
+with size² n to each other one, Koide's 2/3 holds exactly when c² = 2n. Formally: with trace 3c and sum of squares
+3c² + 6n, (3c² + 6n)/(3c)² = 2/3 if and only if c² = 2n. -/
+theorem koide_iff_hop_size (c n : Int) :
+    3 * (3 * (c * c) + 6 * n) = 2 * (9 * (c * c)) ↔ c * c = 2 * n := by
+  generalize c * c = C
+  constructor
+  · intro h; constructive_linarith
+  · intro h; subst h; constructive_ring
+
+/-- **The neighbour meeting fixes Koide's quotient at 1/2.** Plain words: a meeting with two neighbours at strength 1
+stays 2 and hops 1, so the quotient is 18/36 at every phase, not 2/3. Formally: 2·(3·2² + 6·1) = 9·2², and 2² ≠ 2·1. -/
+theorem neighbour_meeting_gives_half :
+    2 * (3 * (2 * 2) + 6 * 1) = (9 * (2 * 2) : Int) ∧ ¬ ((2 : Int) * 2 = 2 * 1) := by decide
+
+/-- **Rest rates keep the heaviest within three times the middle.** Plain words: under the tick the ring's three rest
+rates are the angles φ, 120° − φ and 120° + φ (φ between 0° and 60°), so the heaviest is at most three times the
+middle; the tau is 16.8 times the muon. Formally: 0 ≤ φ ≤ 60 gives 120 + φ ≤ 3(120 − φ). -/
+theorem rest_rate_ratio_at_most_three (φ : Int) (h0 : 0 ≤ φ) (h1 : φ ≤ 60) :
+    120 + φ ≤ 3 * (120 - φ) := by
+  constructive_linarith
+
+end GenerationRing
 
 end OwnZeroTick

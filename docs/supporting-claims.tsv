@@ -582,3 +582,4 @@ K580	Whole turns give no small turns, a fraction turn never repeats, and one tic
 K581	The smallest fraction grain picks the tetrahedron's dihedral turn, enough for colour's eight small turns but not for the lepton masses	1		
 K582	Whole-number octonion cells give colour's eight and a handed triplet, but the triplet keeps one mass and no generations appear	1		
 K583	Triality's three slots give three generations colour can't tell apart; their mass maps have Koide's form with three free numbers	1		
+K584	Reading the hop between generations as a meeting with neighbours fixes Koide's quotient at 1/2, not 2/3; 2/3 needs a hop of size √2	1		

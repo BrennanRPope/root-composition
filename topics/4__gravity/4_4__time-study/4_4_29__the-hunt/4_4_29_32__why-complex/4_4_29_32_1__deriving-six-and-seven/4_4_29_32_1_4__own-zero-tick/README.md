@@ -41,7 +41,8 @@ thirds come first for four parts and their first turn is the tetrahedron's dihed
 but not for the lepton masses (Dec 20, 2026); round 32 takes whole-number octonions as cells: one picked unit gives
 colour's eight and a triplet with a handedness, but the triplet keeps one mass and three generations don't appear
 (Dec 20, 2026); round 33 finds triality's three slots give three generations colour can't tell apart, whose allowed
-mass maps have exactly Koide's form but leave its numbers free (Dec 20, 2026).**
+mass maps have exactly Koide's form but leave its numbers free (Dec 20, 2026); round 34 reads the hop between
+generations as a meeting with neighbours, which fixes Koide's quotient, but at 1/2 instead of 2/3 (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1503,6 +1504,60 @@ which is a symmetry of the form, not shown to be one of the tick.
 hop b between copies is itself a meeting of cells, so that its size relative to a is set by the operation (r = √2
 would be |b|² = a²/2, half the diagonal's square); and whether its phase is one the theory's own turns supply.
 
+## Round 34: the hop between generations as a meeting (Dec 20, 2026)
+
+The question: round 33 left three free numbers in the generations' mass map: a stay a, and a hop b with a size and a
+phase. Koide's relation is one rule on them, 2|b|/a = √2. If the hop is a meeting of cells, the way the theory
+already reads a pull (a meeting of a cell with its neighbours, adopted Dec 5), the operation itself would set |b|/a.
+Does it set √2? Two readings of the masses were fixed before computing: the ring's levels as square roots of masses
+(Koide's reading), and its rest rates under the tick as masses (rounds 17 to 22). The phases tried are the ones the
+theory has supplied so far.
+
+**Result. The meeting fixes Koide's ratio, but at the wrong value. Three generations in a ring, each meeting its two
+neighbours at strength 1, stay with weight 2 and hop with weight 1, whatever the handedness phase. Koide's relation
+holds exactly when the stay's square is twice the hop's (`koide_iff_hop_size`); the meeting has 4 against 1, so its
+quotient is 1/2 at every phase, not 2/3 (`neighbour_meeting_gives_half`). Read the other way, as rest rates under the
+tick, the masses can't spread far enough: the heaviest stays within three times the middle at any phase
+(`rest_rate_ratio_at_most_three`), against the tau's 16.8 times the muon ([generation_ring.py](generation_ring.py)).
+What the relation would take on whole numbers is a hop of size √2 against a stay of 2, such as 1 + i.**
+
+![Left: the three generations as a ring, each staying with weight 2 and hopping to each neighbour with weight 1,
+turned by the handedness phase. Middle: Koide's quotient against the phase, reading the levels as square roots of
+masses: flat at 1/2, against the observed 2/3, which a hop of size √2 reaches (dashed). Right: reading the rest rates
+as masses, the heaviest over the middle stays at or below 3 at every phase, against 16.8](figures/generation_ring.png)
+
+129. **The ring meeting.** Generations as three cells in a ring; the pull is the theory's meeting with both
+    neighbours at strength 1, with round 32's handedness as a phase φ on each hop: L = 2 − e^(iφ)P − e^(−iφ)P². Its
+    levels are 2 − 2cos(φ + k·120°), Koide's form (round 33), now with its ratio set: 2|b|/a = 2·1/2 = 1.
+    *Picture:* the left panel.
+130. **Koide's relation is a size rule.** For a table staying c and hopping with size² n, the levels sum to 3c and their
+    squares to 3c² + 6n, so the quotient is 2/3 exactly when c² = 2n (`koide_iff_hop_size`). The meeting has c = 2,
+    n = 1: the quotient is 1/2 at every phase (`neighbour_meeting_gives_half`).
+    *Picture:* the flat red line in the middle panel.
+131. **Rest rates as masses stay bunched.** Under the tick, a level λ rests at the angle w with cos w = 1 − λ/2, so the
+    three rest rates are the angles φ, 120° − φ and 120° + φ. The heaviest is at most 3 times the middle
+    (`rest_rate_ratio_at_most_three`), so 1 : 207 : 3477 is out of reach; the phases tried give 1 : 3 : 5 at 30° and
+    1 : 15.3 : 17.3 at round 29's gap ([generation_ring_output.txt](generation_ring_output.txt)).
+    *Picture:* the right panel.
+132. **What would work.** On whole numbers c² = 2n first holds at a stay of 2 and a hop of size² 2: a hop like 1 + i,
+    a whole value of size √2 rather than a unit. The dashed line in the middle panel is that ring; it sits on 2/3 at
+    every phase. It is the target, not a result: nothing here makes the hop 1 + i.
+
+**Quark check (a check only).** Quark masses don't satisfy Koide's 2/3, so the ring meeting's 1/2 can't be ruled out
+for them by this test; it fixes no quark masses either, since the phase stays free.
+
+**Misses kept.** *The wrong ratio:* the meeting with neighbours sets Q = 1/2; the leptons have 2/3. *Bunched rest
+rates:* the tick's reading can't spread three masses past 1 : 3 between the top two. *The phase:* still free; none of
+the theory's phases is singled out, and the leptons' 12.73° (close to 2/9 of a radian, a coincidence noted in the
+literature and not explained) has not appeared. *Strength 1:* the meeting's strength is the magic step's; a different
+strength would change c and n together and keep their ratio, so it doesn't help.
+
+**What it could become.** Koide's relation now reads as one plain rule: the hop between generations must be √2 times
+a unit, so that staying and hopping carry equal weight. Two places in the theory have values of that size: whole
+quaternions and Gaussian values of size² 2 (such as 1 + i, the 24 Hurwitz values of size² 2), and round 22's doubled
+whole turns. The test is whether the hop between generations is one of those rather than a unit: for instance, a hop
+that passes through a cell of the other generation on the way (two unit steps at right angles) would have size √2.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1587,6 +1642,11 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AF: whole numbers for the stay and the hop's size² (`koide_iff_hop_size`) and for the phase bound in whole
+  degrees (`rest_rate_ratio_at_most_three`; the bound holds for every real phase, argued in the text); the levels and
+  rest rates are floating point in Python; reading generations as a ring of three cells, and the pull between them as
+  a meeting with neighbours at strength 1, are modeling assumptions; the two readings of mass were fixed before
+  computing; lepton masses as in round 24.
 - Section AE: whole-number octonions; the counts (28, 14, 8; 18, 6, 3) are exact rational linear algebra in Python;
   reading triality's three slots as generations and asking mass maps to respect the cycling are modeling assumptions;
   the lepton masses (Particle Data Group, read through QED as in round 24) are used only to show they fit.
@@ -1744,12 +1804,16 @@ of Spin(8) and the cyclic trilinear form Re((xy)z) (Cartan 1925; Baez 2002); tri
 generations (Manogue and Dray 2010; Furey 2018; Boyle 2020); Koide's form as the spectrum of a 3 × 3 table that repeats
 along its diagonals (Brannen 2006; Koide's S3 models). Ours: the exact counts in the repo's doubling convention, the
 core-Lean, choice-free proofs of the cycling and the grouping-blind form, and the sharp miss that colour and cycling
-leave exactly three mass numbers, so the form fits any masses.
+leave exactly three mass numbers, so the form fits any masses. Known (round 34): Koide's relation as equal
+weight of the diagonal and off-diagonal parts of a circulant, and the phase near 2/9 (Brannen 2006);
+circulant spectra (standard). Ours: reading the hop as the theory's meeting with neighbours, the core-Lean, choice-free
+proofs that this fixes the quotient at 1/2 and that its rest rates stay within a factor 3, and the whole-number form
+of what the relation would take (a hop of size √2, such as 1 + i).
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py); round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py); round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
