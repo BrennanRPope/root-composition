@@ -23,7 +23,8 @@ finds the edge is the one strength the theory singles out, a reflection through 
 and nothing picks a value below it (Dec 20, 2026); round 21 finds that in three directions the whole quaternions
 pick a corner turn of a sixth of a turn, a mass that needs no tuning but sits at the grid's own scale (Dec 20, 2026);
 round 22 finds that composing whole turns never makes a lighter one, but a composite held in a box of N cells rests
-at a rate that falls as 1/N, with what holds the walls and sets N still open (Dec 20, 2026).**
+at a rate that falls as 1/N, with what holds the walls and sets N still open (Dec 20, 2026); round 23 finds the
+walls in round 18's quarter turn, a mirror cell, so the box needs nothing put in but its size (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -889,6 +890,54 @@ not by its parts. The next questions are what in the theory could make walls (a 
 forbids motion, or a pair of kinds that pull each other, round 17's spring, at the box's ends) and whether anything
 picks a size.
 
+## Round 23: what could hold the walls (Dec 20, 2026)
+
+The question: round 22's box rests at a rate falling as 1/N, but its two walls were put in by hand. Is there
+something already in the theory that holds a composite in place? Round 18 had set one piece aside: on whole numbers a
+corner turn is none, a quarter or a half, and the quarter turn freezes a cell. A frozen cell is the heaviest thing the
+walk allows. Could it be a wall?
+
+**Result. Yes: a cell with the quarter turn is a mirror. It sends whatever arrives moving right back to the left, and
+whatever arrives moving left back to the right (`quarter_turn_mirrors`), while no turn and a half turn pass everything
+on. So the theory's own whole turns are exactly "pass" and "reflect". Two quarter-turn cells hold everything between
+them, whatever the cells between carry (`walls_hold`). With no turn between, a bouncing shape is carried exactly
+(`wall_box_step`, `wall_box_inside`) and flips every 2N ticks (`wall_box_flips`): a clock at rest with rate 1/(4N),
+from the walk alone. Light inside, frozen at the ends: the walls come from the same whole turns as everything else.
+Miss kept: nothing yet sets N.**
+
+![Left: a pulse meeting one turning cell: no turn and a half turn pass it on, a quarter turn sends it back. Middle: a
+pulse between quarter-turn cells at 0 and 8, cell against tick: it bounces between them and the cells outside stay
+empty. Right: rest rate against box size on log scales: 1/(4N) with quarter-turn walls, beside round 22's 1/(2N)
+with walls put in](figures/walls.png)
+
+81. **One walk, a turn per cell.** Let each cell carry its own whole turn, then move the left part one cell left and
+    the right part one cell right (`wallStep`); with one turn everywhere this is round 18's corner turn
+    (`wallStep_same`).
+    *Picture:* the left panel's dotted line is one cell whose turn differs from the rest.
+82. **A quarter turn is a mirror.** At a cell with turn (0, 1) the part leaving left is minus what arrived moving
+    right, and the part leaving right is what arrived moving left (`quarter_turn_mirrors`). A whole turn is either a
+    quarter (and reflects) or none or a half (and passes), by round 18's `whole_turn_cases`.
+    *Picture:* the green path in the left panel turns back at the cell; the blue and orange paths go straight on.
+83. **Two mirrors hold everything.** If cells 0 and N carry the quarter turn and nothing arrives from outside, nothing
+    ever reaches a cell outside, tick after tick, whatever turns the cells between carry (`walls_hold`).
+    *Picture:* the middle panel's outer cells stay pale.
+84. **A clock at rest.** With no turn between, a shape f moving left and its mirror moving right, f flipping every 2N
+    steps, solve the walk exactly (`wall_box_step`), stay inside (`wall_box_inside`) and flip every 2N ticks
+    (`wall_box_flips`): one turn per 4N ticks, so the rest rate falls as 1/N.
+    *Picture:* the zigzag in the middle panel, back where it started after two round trips.
+
+**Misses kept.** *Size:* nothing here sets N; the walls can sit any distance apart. The bag model of hadrons fixes its
+size by a pressure balance with a fitted constant, which this theory would count as tuned, so that route is not taken.
+*What places the walls:* each cell's turn is given, not derived; what makes some cells quarter-turn and the rest none
+is open. *Rate:* the wall cells are part of the box, so the rate is 1/(4N) here against round 22's 1/(2N) with walls
+put in; the 1/N fall is the same. *One direction:* built on a line; in three directions the mirror would be a
+quaternion turn, not built.
+
+**What it could become.** The question has moved from "what holds the walls" to "what puts a mirror cell where it
+is". If the turn at a cell is itself a value that the tick updates (a field of turns), the walls could move and push
+back on what they hold, and the box size would be where the two balance, a size the theory would pick rather than
+one fitted.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -959,6 +1008,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section V: whole numbers; quaternions with doubled coordinates; the closure is a finite check over 24 × 24 pairs;
   the box is on a line at strength 1 with its two walls imposed as zeros (not derived), and the shape flipping every
   N cells is chosen, not derived; the box's lowest rate as the composite's mass is a reading, not a theorem.
+- Section W: whole numbers on a line; a turn given at each cell (not derived), whole turns only; nothing arriving at
+  the walls from outside at the start; the box shape flipping every 2N steps is chosen; the box's rate as the
+  composite's mass is a reading, not a theorem.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -1025,16 +1077,23 @@ lowest frequency of order 1/L, so confinement gives mass (standing waves; the Co
 model of hadrons, Chodos, Jaffe, Johnson, Thorn and Weisskopf 1974); the seesaw mechanism (Minkowski 1977; Gell-Mann,
 Ramond and Slansky 1979). Ours: the core-Lean, choice-free proofs that whole turns never compose into a small one and
 that the strength-1 tick's own waves make a box clock with rate 1/(2N); reading the hierarchy question as a size.
+Known (round 23): a Dirac particle with an infinite mass outside a region is confined by it, the infinite-mass
+boundary condition (Berry and Mondragon 1987), the same condition as the bag model's wall (Chodos and others 1974);
+reflection of a quantum walk at a coin that swaps its parts (standard). Ours: that the theory's own whole-number
+corner turns are exactly pass and mirror, the core-Lean, choice-free proofs that two mirror cells confine any state and
+carry a box clock with rate 1/(4N), and the miss that nothing yet sets the size.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
 
 - L. Verlet, "Computer experiments on classical fluids", Phys. Rev. 159 (1967) 98.
+- M. V. Berry and R. J. Mondragon, "Neutrino billiards: time-reversal symmetry-breaking without magnetic fields",
+  Proc. R. Soc. Lond. A 412 (1987) 53.
 - R. P. Feynman and A. R. Hibbs, *Quantum Mechanics and Path Integrals*, McGraw-Hill (1965), problem 2-6.
 - I. Bialynicki-Birula, "Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata", Phys. Rev. D
   49 (1994) 6920.

@@ -573,3 +573,4 @@ K571	In three space directions the floor needs a fraction strength at most 1/3 p
 K572	The floor's edge is the one strength the theory singles out (a reflection through the neighbours' average), and it leaves no room for a mass	1		
 K573	In three directions the whole quaternions supply a corner turn of a sixth of a turn, a rest mass with nothing tuned, at the grid's own scale	1		
 K574	Composing whole turns never gives a small rest rate, but a composite confined to N cells rests at a rate falling as 1/N	1		
+K575	The whole-number corner turns are exactly pass and mirror, and two mirror cells hold a composite whose rest rate falls as 1/N	1		

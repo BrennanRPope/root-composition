@@ -110,6 +110,10 @@
      of N cells the tick's own waves, with nothing added (`box_tick`, `box_left_wall`, `box_right_wall`), make a rest
      clock that flips every N ticks (`box_flips_in_N`, `box_three_moves`): a rest rate that falls as 1/N. Open: what
      holds the walls and sets N.
+  W. Round 23. The walls: a cell with the quarter corner turn is a mirror (`quarter_turn_mirrors`); two such cells hold
+     everything between them whatever the cells between carry (`walls_hold`), and with no turn between they carry a
+     bouncing shape exactly (`wall_box_step`, `wall_box_inside`) that flips every 2N ticks (`wall_box_flips`): a
+     rest clock with rate 1/(4N), its walls from the theory's own whole turns. Open: what sets N.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2195,5 +2199,140 @@ theorem box_three_moves :
     boxWave (fun s => if (s / 3) % 2 = 0 then 1 else -1) 1 0 ≠ 0 := by decide
 
 end SmallMass
+
+/-! ## W. Round 23: what could hold the walls (Dec 20, 2026)
+
+Round 22's box put its walls in by hand. Round 18 found that whole-number corner turns are none, a quarter or a half,
+and set the quarter turn aside because it freezes a cell. Here the quarter turn is what holds a composite: a cell
+with it is a mirror. -/
+
+section Walls
+
+/-- The corner-turn walk with a turn that can differ from cell to cell: each cell turns its own two parts, then the
+left part moves one cell left and the right part one cell right. With the same turn everywhere it is round 18's
+`cornerStep` (`wallStep_same`). -/
+def wallStep (turn : Int → Int × Int) (L R : Int → Int) : (Int → Int) × (Int → Int) :=
+  (fun i => (turn (i + 1)).1 * L (i + 1) - (turn (i + 1)).2 * R (i + 1),
+   fun i => (turn (i - 1)).2 * L (i - 1) + (turn (i - 1)).1 * R (i - 1))
+
+/-- With one turn everywhere the walk is round 18's corner turn. -/
+theorem wallStep_same (a b : Int) (L R : Int → Int) : wallStep (fun _ => (a, b)) L R = cornerStep a b L R := rfl
+
+/-- **A quarter turn is a mirror.** Plain words: a cell with the quarter turn sends what arrived moving right back to
+the left (sign flipped) and what arrived moving left back to the right, so nothing passes it. Round 18's other whole
+turns, none and a half, pass everything on (`whole_turn_cases`: a whole turn is one or the other). Formally: if
+turn j = (0, 1), the left part leaving j is −R j and the right part leaving j is L j. -/
+theorem quarter_turn_mirrors (turn : Int → Int × Int) (L R : Int → Int) (j : Int) (hj : turn j = (0, 1)) :
+    (wallStep turn L R).1 (j - 1) = -R j ∧ (wallStep turn L R).2 (j + 1) = L j := by
+  simp only [wallStep]
+  rw [show j - 1 + 1 = j by constructive_ring, show j + 1 - 1 = j by constructive_ring, hj]
+  dsimp only
+  constructor <;> constructive_ring
+
+/-- Everything lies in cells 0 to N, and nothing is arriving at the walls from outside (R 0 = L N = 0). -/
+def Inside (N : Int) (L R : Int → Int) : Prop :=
+  (∀ i, i < 0 → L i = 0 ∧ R i = 0) ∧ (∀ i, N < i → L i = 0 ∧ R i = 0) ∧ R 0 = 0 ∧ L N = 0
+
+/-- **Two quarter-turn cells hold everything between them.** Plain words: put the quarter turn at cells 0 and N; whatever
+turns the cells between them carry, a state inside stays inside, tick after tick. Formally: if turn 0 = turn N =
+(0, 1) then `Inside N` is kept by `wallStep`. -/
+theorem walls_hold (turn : Int → Int × Int) (N : Int) (h0 : turn 0 = (0, 1)) (hN : turn N = (0, 1))
+    (L R : Int → Int) (h : Inside N L R) : Inside N (wallStep turn L R).1 (wallStep turn L R).2 := by
+  obtain ⟨hlo, hhi, hR0, hLN⟩ := h
+  simp only [Inside, wallStep]
+  refine ⟨fun i hi => ⟨?_, ?_⟩, fun i hi => ⟨?_, ?_⟩, ?_, ?_⟩
+  · rcases Int.lt_trichotomy (i + 1) 0 with h | h | h
+    · rw [(hlo _ h).1, (hlo _ h).2]; constructive_ring
+    · rw [h, h0, hR0]; dsimp only; constructive_ring
+    · exact absurd h (by constructive_linarith)
+  · have := hlo (i - 1) (by constructive_linarith); rw [this.1, this.2]; constructive_ring
+  · have := hhi (i + 1) (by constructive_linarith); rw [this.1, this.2]; constructive_ring
+  · rcases Int.lt_trichotomy N (i - 1) with h | h | h
+    · rw [(hhi _ h).1, (hhi _ h).2]; constructive_ring
+    · rw [← h, hN, hLN]; dsimp only; constructive_ring
+    · exact absurd h (by constructive_linarith)
+  · have := hlo (0 - 1) (by decide); rw [this.1, this.2]; constructive_ring
+  · have := hhi (N + 1) (by constructive_linarith); rw [this.1, this.2]; constructive_ring
+
+/-- The box's left movers: a shape f read along i + t on cells 0 to N − 1. -/
+def wallBoxL (f : Int → Int) (N t i : Int) : Int := if 0 ≤ i ∧ i < N then f (i + t) else 0
+/-- The box's right movers: the same shape read along t − i on cells 1 to N (the mirror image of the left movers). -/
+def wallBoxR (f : Int → Int) (N t i : Int) : Int := if 0 < i ∧ i ≤ N then f (t - i) else 0
+
+/-- Inside the box the left movers read f(i + t). -/
+theorem wallBoxL_in (f : Int → Int) (N t i : Int) (h1 : 0 ≤ i) (h2 : i < N) : wallBoxL f N t i = f (i + t) := by
+  simp only [wallBoxL]; rw [ite_eq_left ⟨h1, h2⟩]
+/-- Outside cells 0 to N − 1 there are no left movers. -/
+theorem wallBoxL_out (f : Int → Int) (N t i : Int) (h : i < 0 ∨ N ≤ i) : wallBoxL f N t i = 0 := by
+  simp only [wallBoxL]
+  rw [ite_eq_right (fun ⟨a, b⟩ => by rcases h with h | h <;> constructive_linarith)]
+/-- Inside the box the right movers read f(t − i). -/
+theorem wallBoxR_in (f : Int → Int) (N t i : Int) (h1 : 0 < i) (h2 : i ≤ N) : wallBoxR f N t i = f (t - i) := by
+  simp only [wallBoxR]; rw [ite_eq_left ⟨h1, h2⟩]
+/-- Outside cells 1 to N there are no right movers. -/
+theorem wallBoxR_out (f : Int → Int) (N t i : Int) (h : i ≤ 0 ∨ N < i) : wallBoxR f N t i = 0 := by
+  simp only [wallBoxR]
+  rw [ite_eq_right (fun ⟨a, b⟩ => by rcases h with h | h <;> constructive_linarith)]
+
+/-- **The box solves the walk.** Plain words: with quarter turns at cells 0 and N and no turn between, a shape that
+flips every 2N steps, moving left and mirrored moving right, is carried exactly by the walk: the left movers bounce
+off cell 0 into right movers and the right movers bounce off cell N into left movers. Formally: `wallStep` takes the
+box state at tick t to the box state at tick t + 1, for every N ≥ 1. -/
+theorem wall_box_step (turn : Int → Int × Int) (N : Int) (hN1 : 1 ≤ N) (h0 : turn 0 = (0, 1))
+    (hN : turn N = (0, 1)) (hfree : ∀ i, 0 < i → i < N → turn i = (1, 0)) (f : Int → Int)
+    (hf : ∀ s, f (s + 2 * N) = -f s) (t : Int) :
+    wallStep turn (wallBoxL f N t) (wallBoxR f N t) = (wallBoxL f N (t + 1), wallBoxR f N (t + 1)) := by
+  simp only [wallStep]
+  refine Prod.ext (funext fun i => ?_) (funext fun i => ?_) <;> dsimp only
+  · rcases Int.lt_trichotomy (i + 1) 0 with h | h | h
+    · rw [wallBoxL_out f N t _ (Or.inl h), wallBoxR_out f N t _ (Or.inl (by constructive_linarith)),
+        wallBoxL_out f N (t + 1) _ (Or.inl (by constructive_linarith))]; constructive_ring
+    · rw [h, h0, wallBoxR_out f N t 0 (Or.inl (by decide)),
+        wallBoxL_out f N (t + 1) _ (Or.inl (by constructive_linarith))]; dsimp only; constructive_ring
+    · rcases Int.lt_trichotomy (i + 1) N with g | g | g
+      · rw [hfree _ h g, wallBoxL_in f N t _ (by constructive_linarith) g,
+          wallBoxL_in f N (t + 1) _ (by constructive_linarith) (by constructive_linarith),
+          show i + 1 + t = i + (t + 1) by constructive_ring]; dsimp only; constructive_ring
+      · have e := hf (t - N)
+        rw [show t - N + 2 * N = i + (t + 1) by rw [← g]; constructive_ring] at e
+        rw [g, hN, wallBoxR_in f N t N (by constructive_linarith) (Int.le_refl N),
+          wallBoxL_in f N (t + 1) i (by constructive_linarith) (by constructive_linarith), e]
+        dsimp only; constructive_ring
+      · rw [wallBoxL_out f N t _ (Or.inr (by constructive_linarith)), wallBoxR_out f N t _ (Or.inr g),
+          wallBoxL_out f N (t + 1) _ (Or.inr (by constructive_linarith))]; constructive_ring
+  · rcases Int.lt_trichotomy (i - 1) 0 with h | h | h
+    · rw [wallBoxL_out f N t _ (Or.inl h), wallBoxR_out f N t _ (Or.inl (by constructive_linarith)),
+        wallBoxR_out f N (t + 1) _ (Or.inl (by constructive_linarith))]; constructive_ring
+    · rw [h, h0, wallBoxL_in f N t 0 (by decide) (by constructive_linarith),
+        wallBoxR_in f N (t + 1) i (by constructive_linarith) (by constructive_linarith),
+        show t + 1 - i = 0 + t by constructive_linarith]; dsimp only; constructive_ring
+    · rcases Int.lt_trichotomy (i - 1) N with g | g | g
+      · rw [hfree _ h g, wallBoxR_in f N t _ h (by constructive_linarith),
+          wallBoxR_in f N (t + 1) _ (by constructive_linarith) (by constructive_linarith),
+          show t - (i - 1) = t + 1 - i by constructive_ring]; dsimp only; constructive_ring
+      · rw [g, hN, wallBoxL_out f N t N (Or.inr (Int.le_refl N)),
+          wallBoxR_out f N (t + 1) i (Or.inr (by constructive_linarith))]; dsimp only; constructive_ring
+      · rw [wallBoxL_out f N t _ (Or.inr (by constructive_linarith)), wallBoxR_out f N t _ (Or.inr g),
+          wallBoxR_out f N (t + 1) _ (Or.inr (by constructive_linarith))]; constructive_ring
+
+/-- **The box is a clock at rest that flips every 2N ticks.** Plain words: after 2N ticks every part holds minus its
+value, so after 4N it is back: a rest rate of one turn per 4N ticks, falling as 1/N. Formally: the box state at
+t + 2N is minus the state at t. -/
+theorem wall_box_flips (f : Int → Int) (N : Int) (hf : ∀ s, f (s + 2 * N) = -f s) (t i : Int) :
+    wallBoxL f N (t + 2 * N) i = -wallBoxL f N t i ∧ wallBoxR f N (t + 2 * N) i = -wallBoxR f N t i := by
+  simp only [wallBoxL, wallBoxR]
+  rw [show i + (t + 2 * N) = i + t + 2 * N by constructive_ring, hf,
+    show t + 2 * N - i = t - i + 2 * N by constructive_ring, hf]
+  constructor
+  · split <;> constructive_ring
+  · split <;> constructive_ring
+
+/-- The box state lies inside its walls (so `walls_hold` applies to it). -/
+theorem wall_box_inside (f : Int → Int) (N t : Int) : Inside N (wallBoxL f N t) (wallBoxR f N t) :=
+  ⟨fun i h => ⟨wallBoxL_out f N t i (Or.inl h), wallBoxR_out f N t i (Or.inl (by constructive_linarith))⟩,
+   fun i h => ⟨wallBoxL_out f N t i (Or.inr (by constructive_linarith)), wallBoxR_out f N t i (Or.inr h)⟩,
+   wallBoxR_out f N t 0 (Or.inl (by decide)), wallBoxL_out f N t N (Or.inr (Int.le_refl N))⟩
+
+end Walls
 
 end OwnZeroTick
