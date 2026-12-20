@@ -22,7 +22,8 @@ the idea was already in print, so that nobody reads a match with the literature 
   produced, fixed before computing.
 - *How it came out:* a miss for harmonics of turns (nearest 0.12° away), and a pointer: 2/9 of a radian is an angle no
   turn built from whole numbers and fractions can make, so a harmonic would have to be of a rhythm measured in
-  radians, along the log ruler or the helix, which is open.
+  radians, along the log ruler or the helix, which is open. Round 43 looked along the helix: no step of whole-number cells reaches it either, so
+  it would need a clock that counts its turning in radians.
 - *Known:* the 2/9 coincidence is known and unexplained; Lindemann's theorem rules out turns with rational cosines.
 
 ### Getting around zero by changing the centre
@@ -1740,7 +1741,7 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
-- **The 2.27° gap as harmonics**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round 42).
+- **The 2.27° gap as harmonics**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds 42 and 43).
 - **Getting around zero by changing the centre**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round
   38).
 - **An octonion fabric: cells that don't group**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds
