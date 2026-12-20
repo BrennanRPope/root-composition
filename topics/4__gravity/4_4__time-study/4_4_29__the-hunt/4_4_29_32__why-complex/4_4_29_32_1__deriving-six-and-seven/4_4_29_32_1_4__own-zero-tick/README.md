@@ -2642,6 +2642,34 @@ or showed why quarks leave it (a guess: the weak force reads quarks as mixtures 
 generations are not plain alternatives), the rule would pass a check it was not aimed at, the test axiom 8 is waiting
 for. Axiom 8 could then be reworded as the one principle with no choice of reading left in it.
 
+## Round 55: testing the quarks (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+
+The question: round 54's rule says every family of three generations, read as alternatives on dial 0, sits on the
+45° cone (Koide's 2/3). Round 54 checked the quarks with masses quoted at mixed scales, which mixes QCD's running into
+the check. Do the quarks sit on the cone when the check is made without that?
+
+**The test, fixed before computing (committed on its own before any number below was worked out).**
+
+1. *What the theory counts.* The theory has no count of its own for a quark's mass: every page that uses quark masses
+   takes them from outside (page 4.4.1 lists them as outside inputs). So the test cannot use the theory's own masses;
+   it uses the nearest thing that leaves out the scale at which masses are quoted.
+2. *Why the scale can be left out.* The cone test reads only how the three square-root masses lean against the
+   diagonal, so multiplying all three masses of a family by one common number leaves it unchanged (to be proved in
+   Lean in this round). In the MS-bar scheme, moving the scale multiplies every quark mass by the same factor (the
+   mass's running does not depend on which quark it is, only on how many are active), so masses of one family taken
+   at one common scale give the same answer at every common scale. The test uses masses at one common scale, from a
+   single published table or from published ratios at a common scale. This leaves QCD's running out; it does not leave
+   out QCD's inference of the masses themselves, so the comparison stays unproven.
+3. *The reading.* All three square roots positive, as for the charged leptons. Down-type family d, s, b; up-type
+   family u, c, t.
+4. *Pass and fail.* A family passes if 2/3 lies inside the range of Koide's quotient that the quoted uncertainties
+   allow; it fails if 2/3 lies outside that range.
+5. *Not the test.* Readings with a negative square root, or families that mix up- and down-type quarks (as in
+   published variants), give more chances to land near 2/3. They may be shown afterwards, marked as looking elsewhere,
+   and do not count as a pass.
+6. *What was already known before computing.* Round 54's mixed-scale figures (0.7313 and 0.8488) were already seen;
+   this test changes the scale reading, not the pass mark.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
