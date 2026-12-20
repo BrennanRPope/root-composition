@@ -18,7 +18,9 @@ on the tick's kept quantity, which also fixes the strength at 1 on whole numbers
 at that strength the floor leaves no room for a mass on whole numbers (Dec 19, 2026); round 18 finds a turn at the
 corner between the wave's two parts the better path to a mass, at the cost of reading the parts' zero as a common turn
 (Dec 19, 2026); round 19 finds that in three space directions no whole-number strength passes the floor, so the
-strength is a fraction at most 1/3 per link, and below that edge there is room for a mass (Dec 19, 2026).**
+strength is a fraction at most 1/3 per link, and below that edge there is room for a mass (Dec 19, 2026); round 20
+finds the edge is the one strength the theory singles out, a reflection through the neighbours' average with no mass,
+and nothing picks a value below it (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -744,6 +746,48 @@ directions) and isn't tested here.
 the same way: a mass needs the pull below the edge. A natural next test is whether something already in the theory
 fixes the fraction, such as the dial's own step or the count of directions itself.
 
+## Round 20: what could fix the strength (Dec 20, 2026)
+
+The question: the floor caps the pull's strength at 1/d per link in d space directions (round 19) but doesn't pick
+it, and the same open number sets the size of round 18's corner turn. Does anything already in the theory single out
+a value, without tuning?
+
+**Result. Exactly one value is singled out, and it is the edge, 1/d per link (1/3 in space). There the tick stops
+reading the cell's own current value (`edge_reads_no_self`) and becomes one rule for every dimension: reflect the
+value before through the neighbours' average (`edge_is_reflection`); in three directions any wave along the diagonal
+then keeps its shape exactly (`diagonal_exact_three_dims`). That is round 2's magic step carried to any dimension. But
+the edge is the one strength with no room for a mass (`edge_no_mass`). Below the edge nothing tried picks a value, so
+the strength stays a free fraction between 0 and 1/d: a clean bound, not a number.**
+
+![Left: at the edge the next value is the value before reflected through the neighbours' average. Middle: the weight
+the tick puts on the cell's own current value, 2 − 2dn, reaches zero exactly at the edge n = 1/d for one, two and three
+directions. Right: the wave speed along an axis and along the diagonal never match for any strength, and the diagonal
+is exact only at the edge](figures/edge.png)
+
+69. **The edge reads no self.** With 2d neighbours the tick is next = (2 − 2dn)·now − before + n·(sum of the
+    neighbours). The weight on the cell's own current value is zero exactly when d·n = 1 (`edge_reads_no_self`, with a
+    finer tick, 2q² − 2dp = 0 ↔ dp = q²).
+    *Picture:* the middle panel; each line crosses zero at its own edge.
+70. **A reflection.** At the edge, d·next = (sum of the neighbours) − d·before, so next = 2·(average) − before
+    (`edge_is_reflection`): the value before, reflected through the neighbours' average. On a line it is round 2's
+    magic step, next = l + r − before.
+    *Picture:* the left panel; the average is the midpoint of before and next.
+71. **Exact along the diagonal.** In three directions at the edge, any profile f(i + j + k − t) solves the tick
+    (`diagonal_exact_three_dims`): waves along the diagonal keep their shape, as every wave does on a line at strength 1.
+72. **No mass at the edge.** Put d·p = q² into round 19's window and the kind spring must be 0 (`edge_no_mass`).
+
+**Misses kept.** *The same in every direction:* the long-wave speed along an axis and along the diagonal differ for
+every strength (right panel, checked numerically); the grid is never isotropic at fourth order, which is the standard
+leapfrog result, so isotropy picks nothing. *Equal sharing* (n = 1/(2d), each neighbour getting the same share as the
+cell keeps) gives no rule the theory needs; nothing ties to it. *The dial's own step* and *a count held round a loop*
+were looked at: a held count sets a twist along the loop (a momentum), not a rest rate, and the dial's step counts
+values, not strengths, so neither fixes n; not formalized.
+
+**What it could become.** The theory's one natural strength, the edge, is light only: a pure reflection with no mass.
+So mass has to come from something the edge leaves free, and round 18's corner turn is that: its floor needs no window,
+so it works at the edge. The open number is now only the turn's size. A three-direction corner turn needs more than two
+parts (the Dirac form in three directions), which is the next test.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -807,6 +851,8 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section S: whole numbers with a tick q times finer (fractions as p/q²); a cubic grid in d directions with 2d
   neighbours; round 8's pull summed over all 2d differences, one strength per link; the checkerboard and uniform
   patterns only.
+- Section T: whole numbers with a tick q times finer; a cubic grid in d directions; the isotropy comparison and the
+  equal-sharing, dial-step and loop-count candidates are checked numerically or argued only.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -861,12 +907,15 @@ allows a mass where a shift symmetry forbids it (standard). Ours: reaching the c
 strength-1 wave, the core-Lean proofs that whole-number turns are none or a quarter and that a quarter turn freezes,
 and the comparison with the finer tick. Known (round 19): the leapfrog stability bound in d directions, Courant
 number at most 1/√d (Courant, Friedrichs and Lewy 1928). Ours: reading it with axioms 3b and 3c to rule out whole-number
-strengths in three directions, and that the same bound opens round 17's mass window.
+strengths in three directions, and that the same bound opens round 17's mass window. Known (round 20): the leapfrog
+scheme at its stability edge reduces to next = 2·average − before and is exact along the grid diagonal (the
+magic time step and its multidimensional diagonal form); the grid's anisotropy at fourth order (standard). Ours:
+reading the edge as the theory's one singled-out strength and showing it leaves no mass, in core Lean.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
