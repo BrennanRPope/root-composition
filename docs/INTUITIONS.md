@@ -11,6 +11,17 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 20, 2026
 
+### Leptons on the surface of a sphere
+
+- *The hunch:* some of the leptons live on the surface of a sphere.
+- *Context:* rounds 47 to 51 read the leptons' phase as a position on a turn; Koide's 2/3 is a fixed angle, 45°, to
+  the diagonal *(guess: the two together suggested a point on a sphere)*.
+- *Tried:* round 52 of the own-zero tick: the square-root masses as one arrow on the unit sphere, and which of the
+  theory's tables put it on Koide's circle.
+- *How it came out:* the circle is where the moving and staying parts are equal (Lean); round 35's hop puts every phase
+  on it, and with the 2/9 position the leptons sit where measured; the quark triplets sit off it (a check only).
+- *Known:* Koide's 2/3 as a 45° angle is known (Foot 1994); the equal-parts reading and the table comparison are ours.
+
 ### Number systems with three at the core
 
 - *The hunch:* the number systems so far are all made by doubling; systems with three at the core, built from
@@ -1768,6 +1779,7 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
+- **Leptons on the surface of a sphere**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round 52).
 - **Number systems with three at the core**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds
   44 to 46).
 - **The 2.27° gap as harmonics**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds 42, 43 and 47 to 49).
