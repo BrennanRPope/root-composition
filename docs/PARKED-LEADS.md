@@ -117,8 +117,11 @@ These sit near the parked leads, but nothing on record parks them. They are list
 the maintainer decides, they stay where they are in the [leads list](LEADS.md#the-list).
 
 - **The time helix** ([4.4.20](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/README.md), [4.4.20.1](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md), [4.4.28.1](../topics/4__gravity/4_4__time-study/4_4_28__collapse-as-write/4_4_28_1__cell-clock-helix/README.md), [4.4.29.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_1__triple-helix/README.md), [4.4.2.14](../topics/4__gravity/4_4__time-study/4_4_2__one-equation/4_4_2_14__helix-entropy/README.md), [3.2.19](../topics/3__quantum/3_2__spin-i-tie/3_2_19__helix-two-axes/README.md), and the Kerr helix [4.5.1.3](../topics/4__gravity/4_5_1__bridges-study/4_5_1_3__helix-from-operation/README.md)):
-  his main picture of time; the Dec 16 physics review found nothing yet that the helix says and the phase alone
-  doesn't.
+  the main picture of time in the time study; the Dec 16 physics review found nothing yet that the helix says and the phase alone
+  doesn't. *Used once (Dec 20, 2026):* round 43 of the own-zero tick
+  ([4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md#round-43-a-phase-along-the-time-helix-dec-20-2026))
+  looked along the helix for the leptons' Koide phase and found no step of whole-number cells reaches it. This one test
+  doesn't change the helix's place here.
 - **Wick rotation:** the checkerboard ([3.1.2](../topics/3__quantum/3_1__why-i/3_1_2__checkerboard/README.md)) finds the dial is a continuation in the mass, not a Wick
   rotation; Dial-Wick ([6.1.1.19](../topics/6__big-problems/6_1_1__riemann/6_1_1_19__dial-wick/README.md)) is a tool for the Riemann pages, not physics.
 - **The Higgs reading of the dial** (in [5.5.2](../topics/5__fields/5_5_2__dial-potential/README.md)): the physics review suggested parking it, but it sits on the

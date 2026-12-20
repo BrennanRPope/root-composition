@@ -1,0 +1,10 @@
+target: 0.222221 to 0.222238 radians (2/9 = 0.222222)
+helix steps tried: 756 ; with whole-number rates: 14308 different values
+inside the band: 0
+expected by chance: 0.09 (values between 0 and a quarter turn, band width 1.67e-05 rad)
+nearest single steps (rate 1):
+  0.223144  ln(4/5), off by 0.0524 degrees
+  0.223144  ln(5/4), off by 0.0524 degrees
+  0.218669  arg(9 + -2i), off by -0.2040 degrees
+  0.218669  arg(9 + 2i), off by -0.2040 degrees
+  0.213216  arg(7 + -2w), off by -0.5165 degrees

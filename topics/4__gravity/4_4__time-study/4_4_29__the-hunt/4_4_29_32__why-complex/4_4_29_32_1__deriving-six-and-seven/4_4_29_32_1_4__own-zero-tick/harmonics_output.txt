@@ -1,0 +1,14 @@
+leptons' Koide phase: 12.73282 degrees, band 12.73234 to 12.73330 (tau mass error)
+2/9 of a radian: 12.73240 degrees, inside the band: True
+harmonics tried: 370 different angles
+inside the band: none
+  closest: 12.8571 degrees, 30 (round 39) x 3/7, off by 0.1243 degrees
+  closest: 12.8571 degrees, 15 (round 35) x 6/7, off by 0.1243 degrees
+  closest: 12.8571 degrees, 90 (quarter turn, round 23) x 1/7, off by 0.1243 degrees
+  closest: 12.8732 degrees, edge gap (round 29) x 7/4, off by 0.1404 degrees
+  closest: 12.5000 degrees, 15 (round 35) x 5/6, off by -0.2328 degrees
+expected chance hits: 0.004 (228 angles between 0 and 60 degrees, band width 0.00096)
+the gap 15 - phase = 2.2672 degrees; closest harmonics:
+  2.1429 degrees, 15 (round 35) x 1/7
+  2.1017 degrees, edge gap (round 29) x 2/7
+  2.4520 degrees, edge gap (round 29) x 1/3
