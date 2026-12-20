@@ -38,7 +38,9 @@ still can't split a triplet three ways, nor reach the lepton ratios as a phase (
 tick difference between a triplet's members, added to turns of space or hops, gives all eight of colour's small
 turns, and that small turns need a grain finer than whole turns (Dec 20, 2026); round 31 lets the grain pick itself:
 thirds come first for four parts and their first turn is the tetrahedron's dihedral turn, enough for colour's eight
-but not for the lepton masses (Dec 20, 2026).**
+but not for the lepton masses (Dec 20, 2026); round 32 takes whole-number octonions as cells: one picked unit gives
+colour's eight and a triplet with a handedness, but the triplet keeps one mass and three generations don't appear
+(Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1385,6 +1387,68 @@ around an edge (round 29) and the first turn of the finer grain (this round). Th
 appeared among these angles or simple combinations tried so far; finding what combination of the picked turns, if any,
 produces it without fitting is the next test.
 
+## Round 32: the octonion fabric (Dec 20, 2026)
+
+The question: rounds 28 to 31 kept finding equal triplets, and one reason is that every value used so far groups:
+(xy)z = x(yz). The theory's own number ladder (page 0.4.4.2) goes one level past the quaternions, to the octonions,
+which don't group. Here the cells are whole-number octonions, built by the same doubling the repo uses, and three
+things are asked. (1) Does the failure to group give the handedness rounds 28 to 30 were missing, and with it three
+different masses in a triplet (Koide's form as an open target only)? (2) Does colour's symmetry, with its eight small
+turns, come out by itself? (3) Do three generations appear?
+
+**Result. Colour's eight come out and a handedness comes with them, but the triplet keeps one mass, and three
+generations don't appear. The octonions have exactly 14 small symmetries; picking one imaginary unit, e7, leaves
+exactly 8, colour's count ([octonions.py](octonions.py)). That unit squares every cell to its negative
+(`one_unit_makes_complex`) and pairs the other six units into three complex parts (`one_unit_pairs_the_rest`): a
+triplet, with the unit and 1 as a pair of singlets. Regrouping leaves a leftover, (xy)z − x(yz), that always points
+along e7 and flips sign when two inputs swap (`octonion_leftover_flips`): a handedness built in, not added. But only
+two maps on the triplet commute with all eight (1 and e7, so a complex number), which means anything the cell can
+build that colour leaves alone treats the three parts alike: one mass, not three. And only multiples of 1 commute with
+all 14 on the seven units, so the seven choices of unit are all alike and give no three-way split either.**
+
+![Left: picking e7 pairs the other six units into three complex parts. Middle: the e7 part of (xy)z − x(yz) for one
+unit from each pair: +2, −2 or 0, and every other part 0. Right: the exact counts, 14 symmetries, 8 keeping e7, 2 maps
+on the triplet kept by those 8, 1 map on all seven kept by all 14](figures/octonions.png)
+
+118. **The octonions, from the repo's doubling.** (a, b)(c, d) = (ac − d̄b, da + bc̄), three times from whole numbers,
+    as `Doubling.oc` builds them; whole numbers keep every count exact.
+119. **Fourteen symmetries, eight keeping one unit.** A small symmetry is a map D with D(xy) = D(x)y + xD(y). Solving
+    those equations exactly gives 14 independent ones; asking also that D fix e7 leaves 8
+    ([octonions_output.txt](octonions_output.txt)). The 8 is not tuned: it is what one unit leaves.
+    *Picture:* the first two bars on the right.
+120. **One unit makes a triplet.** e7 times e7 times any unit is minus that unit (`one_unit_makes_complex`), so e7 acts
+    like i; it sends e1 to ±e6, e2 to ±e5, e3 to ±e4 (`one_unit_pairs_the_rest`). The cell splits as 1 and e7 (a
+    complex singlet) plus three complex parts (a triplet), one generation's layout in the octonion literature.
+    *Picture:* the left panel.
+121. **Not grouping gives a handedness.** (e1e2)e4 = e7 while e1(e2e4) = −e7, and swapping e1 and e2 swaps the two
+    (`octonion_leftover_flips`). For one unit from each pair, the leftover is +2e7, −2e7 or 0, never anything else:
+    a signed reading along the picked unit, which is the handedness rounds 28 to 30 lacked.
+    *Picture:* the middle panel.
+122. **The triplet keeps one mass.** Any map on the six triplet units that all 8 symmetries leave alone is a
+    combination of 1 and e7: exactly 2 of them. On the triplet as three complex parts that is one complex number
+    times each part, the same for all three. So the handedness is a phase common to the triplet, not a split.
+    *Picture:* the third bar.
+123. **Three generations don't appear.** Only multiples of 1 commute with all 14 symmetries on the seven units, so no
+    unit is special and the seven choices of e7 are copies of one another. Nothing here makes three of anything but
+    colour.
+    *Picture:* the last bar.
+
+**Quark check (a check only).** The triplet carries colour's eight and the singlet doesn't, so in this cell the
+triplet is quark-like and the singlet lepton-like, as in Günaydin and Gürsey's reading. That moves the lepton problem:
+the three charged leptons are then three generations of a singlet, not a colour triplet, so Koide's form asks for
+generations, which the octonions alone don't supply.
+
+**Misses kept.** *No three masses:* the exact count of 2 rules out any colour-respecting split of the triplet. *No
+generations:* one octonion cell gives one generation's layout. *The unit is picked:* choosing e7 is a choice; all
+seven are alike, and nothing in the axioms says which, or why one is picked at all. *Symmetries as counts, not
+fields:* the 8 are counted; how they become fields acting between cells is not built.
+
+**What it could become.** Two routes are known in the literature and untested here. Octonions have triality, a
+three-fold symmetry of their eight-part spaces, which is the most direct place a "three" could come from; and the
+next doubling, the sixteen-part sedenions, has been read as giving three generations with colour and charge left
+unbroken. Both sit on the theory's own number ladder, so the next test is the same as this one, one level up: does
+the doubled cell, or triality, give three triplets that colour can't tell apart but something else can?
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1469,6 +1533,10 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AD: whole-number octonions from the repo's doubling (`Doubling.oc`); one imaginary unit picked (e7, a
+  choice; all seven are alike); the symmetry counts (14, 8) and the commuting-map counts (2, 1) are exact rational
+  linear algebra in Python, not Lean; "a mass is a map on the triplet that colour leaves alone" is a modeling
+  assumption.
 - Section AC: whole numbers; the grain picked as the smallest denominator with new turns (a rule of picking, stated);
   the counts by denominator and the phase readings are Python (exact counts, floating-point phases); the six phases
   were fixed before computing.
@@ -1607,12 +1675,19 @@ finite and a fraction turn never repeats. Known (round 31): unit quaternions wit
 denominators (sums of four squares; Lagrange, Jacobi); the Pythagorean triple 3, 4, 5 as the smallest (Euclid's
 formula); two rotations of infinite order about different axes generate a dense subgroup of the rotations (standard).
 Ours: letting the smallest grain pick the turns, the core-Lean, choice-free proof that the first four-part grain's
-turn is the tetrahedron's dihedral turn, and the miss that the grains' phases don't give the lepton ratios.
+turn is the tetrahedron's dihedral turn, and the miss that the grains' phases don't give the lepton ratios. Known
+(round 32): the octonions' symmetries form G2, of dimension 14, and those fixing one imaginary unit form SU(3)
+(Cartan; Günaydin and Gürsey 1973; Baez 2002); the split of the octonions into a singlet and a colour triplet as one
+generation of quarks and leptons (Günaydin and Gürsey 1973; Gürsey and Tze 1996; Dixon 1994; Furey 2016, 2018); that
+maps commuting with SU(3) on its triplet are scalars (Schur's lemma); triality (Cartan 1925) and three generations
+from the sedenions (Gillard and Gresnigt 2019) or from larger algebras (Furey 2018). Ours: the exact counts in the
+repo's own doubling convention, the core-Lean, choice-free proofs of the complex structure and the signed leftover,
+and the misses that the triplet keeps one mass and that one cell gives no generations.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py); round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py); round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -1644,6 +1719,17 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
   (1979) 87.
 - J. C. Pati and A. Salam, "Lepton number as the fourth color", Phys. Rev. D 10 (1974) 275.
 - M. Günaydin and F. Gürsey, "Quark structure and octonions", J. Math. Phys. 14 (1973) 1651.
+- J. C. Baez, "The octonions", Bull. Amer. Math. Soc. 39 (2002) 145.
+- G. M. Dixon, *Division Algebras: Octonions, Quaternions, Complex Numbers and the Algebraic Design of Physics*,
+  Kluwer (1994).
+- F. Gürsey and C.-H. Tze, *On the Role of Division, Jordan and Related Algebras in Particle Physics*, World
+  Scientific (1996).
+- C. Furey, "Standard model physics from an algebra?", PhD thesis, University of Waterloo (2016), arXiv:1611.09182;
+  "Three generations, two unbroken gauge symmetries, and one eight-dimensional algebra", Phys. Lett. B 785 (2018) 84.
+- A. B. Gillard and N. G. Gresnigt, "Three fermion generations with two unbroken gauge symmetries from the complex
+  sedenions", Eur. Phys. J. C 79 (2019) 446.
+- É. Cartan, "Le principe de dualité et la théorie des groupes simples et semi-simples", Bull. Sci. Math. 49 (1925)
+  361.
 - I. Niven, *Irrational Numbers*, Carus Mathematical Monographs 11 (1956).
 - H. S. M. Coxeter, *Regular Polytopes*, 3rd ed., Dover (1973).
 - D. R. Nelson, "Order, frustration, and defects in liquids and glasses", Phys. Rev. B 28 (1983) 5515.

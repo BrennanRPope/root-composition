@@ -134,11 +134,17 @@
      (`two_part_grains_below_five_whole`); four parts get thirds first, and the first such turn, (1 + 2i + 2j)/3, is
      the tetrahedron's dihedral turn (`third_grain_turn_is_dihedral`, `third_grain_turn_size`). Miss kept: their
      angles, read as phases, don't give the lepton ratios.
+  AD. Round 32. The octonion fabric: with whole-number octonions as cells, one imaginary unit squares every unit to
+     its negative (`one_unit_makes_complex`) and pairs the other six into three complex parts
+     (`one_unit_pairs_the_rest`), and the leftover of regrouping points along that unit and flips sign when two inputs
+     swap (`octonion_leftover_flips`). Miss kept: the leftover is a handedness, but nothing in it tells the three
+     parts apart, so the triplet stays equal.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 import FusedAlgebra.Topics.Lean_0_4_4_5__GainLose
+import FusedAlgebra.Topics.Lean_0_4_4_2__Doubling
 namespace OwnZeroTick
 
 /-! ## A–B. A tick that can't tell where the frame's zero, or its rest, sits -/
@@ -2644,5 +2650,55 @@ theorem two_part_grains_below_five_whole :
       !(decide (a * a + b * b = n * n)) || decide (a * b = 0)))) = true := by decide
 
 end FirstGrains
+
+/-! ## AD. Round 32: the octonion fabric (Dec 20, 2026)
+
+Cells are whole-number octonions, built by the repo's own doubling (`Doubling.oc`). One imaginary unit, e7, is picked;
+the three results below are what that pick gives. Counting the symmetries (14 in all, 8 fixing e7) is exact linear
+algebra and lives in the page's `octonions.py`. -/
+
+section OctonionFabric
+
+/-- Whole-number octonions, as the repo's doubling builds them. -/
+abbrev WholeOctonion := ((Int × Int) × (Int × Int)) × ((Int × Int) × (Int × Int))
+
+/-- The unit e_k (k = 0 is 1, k = 1..7 the imaginary units, in the doubling's order). -/
+def octUnit (k : Nat) : WholeOctonion :=
+  (((if k = 0 then 1 else 0, if k = 1 then 1 else 0), (if k = 2 then 1 else 0, if k = 3 then 1 else 0)),
+   ((if k = 4 then 1 else 0, if k = 5 then 1 else 0), (if k = 6 then 1 else 0, if k = 7 then 1 else 0)))
+
+/-- Minus an octonion, part by part. -/
+def octNeg (x : WholeOctonion) : WholeOctonion :=
+  (((-x.1.1.1, -x.1.1.2), (-x.1.2.1, -x.1.2.2)), ((-x.2.1.1, -x.2.1.2), (-x.2.2.1, -x.2.2.2)))
+
+/-- Octonion product. -/
+def octMul (x y : WholeOctonion) : WholeOctonion := (Doubling.oc Int).mul x y
+
+/-- **One unit makes every cell complex.** Plain words: multiplying twice by e7 turns every unit to its negative, so
+e7 acts on the whole octonion as i acts on the complex plane. Formally: e7(e7 e_k) = −e_k for k = 0..7. -/
+theorem one_unit_makes_complex :
+    [0, 1, 2, 3, 4, 5, 6, 7].all (fun k =>
+      decide (octMul (octUnit 7) (octMul (octUnit 7) (octUnit k)) = octNeg (octUnit k))) = true := by
+  decide
+
+/-- **One unit splits the rest into three complex parts.** Plain words: e7 sends e1 to ±e6, e2 to ±e5, e3 to ±e4, so the
+six other units fall into three pairs, each a copy of the complex plane: a triplet. Formally: e7·e_k = ±e_(7−k)
+for k = 1..6. -/
+theorem one_unit_pairs_the_rest :
+    [1, 2, 3, 4, 5, 6].all (fun k =>
+      decide (octMul (octUnit 7) (octUnit k) = octUnit (7 - k)) ||
+      decide (octMul (octUnit 7) (octUnit k) = octNeg (octUnit (7 - k)))) = true := by
+  decide
+
+/-- **The leftover of regrouping is a handedness along the picked unit.** Plain words: (e1 e2) e4 and e1 (e2 e4)
+differ by 2·e7, and swapping e1 and e2 flips the difference, so regrouping leaves a signed leftover pointing along
+the one unit. Formally: (e1e2)e4 = e7 and e1(e2e4) = −e7; with e1, e2 swapped the two signs swap. -/
+theorem octonion_leftover_flips :
+    octMul (octMul (octUnit 1) (octUnit 2)) (octUnit 4) = octUnit 7 ∧
+    octMul (octUnit 1) (octMul (octUnit 2) (octUnit 4)) = octNeg (octUnit 7) ∧
+    octMul (octMul (octUnit 2) (octUnit 1)) (octUnit 4) = octNeg (octUnit 7) ∧
+    octMul (octUnit 2) (octMul (octUnit 1) (octUnit 4)) = octUnit 7 := by decide
+
+end OctonionFabric
 
 end OwnZeroTick

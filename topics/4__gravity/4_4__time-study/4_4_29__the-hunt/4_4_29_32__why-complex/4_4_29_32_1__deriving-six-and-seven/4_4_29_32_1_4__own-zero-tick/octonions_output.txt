@@ -1,0 +1,16 @@
+octonion symmetries (derivations), counted exactly: 14
+those fixing the unit e7 as well: 8
+left multiplication by e7 twice gives minus every unit: True
+e7 pairs the other six units into three complex parts: [(1, [6]), (2, [5]), (3, [4]), (4, [3]), (5, [2]), (6, [1])]
+associator (e1 e2) e4 - e1 (e2 e4): [0, 0, 0, 0, 0, 0, 0, 2] ; with e1, e2 swapped: [0, 0, 0, 0, 0, 0, 0, -2]
+colour symmetries found as matrices: 8
+maps on the six triplet units commuting with all of them: 2 (1 and e7: a complex number, so the same mass for all three parts)
+maps on the seven imaginary units commuting with all 14: 1 (only multiples of 1: no unit is singled out, so the seven choices are all alike)
+associator of e1, e2, e3: [0, 0, 0, 0, 0, 0, 0, 0]
+associator of e1, e2, e4: [0, 0, 0, 0, 0, 0, 0, 2]
+associator of e1, e5, e3: [0, 0, 0, 0, 0, 0, 0, 2]
+associator of e1, e5, e4: [0, 0, 0, 0, 0, 0, 0, 0]
+associator of e6, e2, e3: [0, 0, 0, 0, 0, 0, 0, -2]
+associator of e6, e2, e4: [0, 0, 0, 0, 0, 0, 0, 0]
+associator of e6, e5, e3: [0, 0, 0, 0, 0, 0, 0, 0]
+associator of e6, e5, e4: [0, 0, 0, 0, 0, 0, 0, 2]

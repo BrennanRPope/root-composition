@@ -11,6 +11,23 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 20, 2026
 
+### An octonion fabric: cells that don't group
+
+- *The hunch:* the fabric's cells may be octonions, the level of the number ladder where values stop grouping, and
+  their failure to group may be what gives matter its handedness and its families.
+- *Context:* rounds 27 to 31 of the own-zero tick kept finding triplets of equal mass, built from values that group;
+  the next level of the theory's own doubling (page 0.4.4.2) is the first that doesn't, and colour's group is known to
+  sit inside the octonions' symmetries.
+- *Tried:* round 32 of the own-zero tick: whole-number octonions as cells, counting their symmetries exactly and
+  testing what one picked unit gives.
+- *How it came out:* partly. Colour's eight come out from one unit (14 symmetries, 8 keeping it), the cell splits
+  into a singlet and a triplet, and regrouping leaves a signed leftover along the unit, a handedness. But only a
+  complex number's worth of maps on the triplet respects colour, so the triplet keeps one mass, and one cell gives one
+  generation, not three.
+- *Known:* colour as the octonion symmetries fixing one unit, and a singlet plus triplet as one generation (Günaydin
+  and Gürsey 1973; Dixon 1994; Furey 2016, 2018); three generations from the sedenions (Gillard and Gresnigt 2019).
+  Octonions as the cells of the theory's tick, read through its own doubling, would be new.
+
 ### Something below quarks, behaving more continuously
 
 - *The hunch:* quarks may not be the bottom layer. Something underneath them could still behave like colour's eight,
@@ -1686,6 +1703,8 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
+- **An octonion fabric: cells that don't group**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round
+  32).
 - **Something below quarks, behaving more continuously**, Dec 20, 2026 (full entry under Dec 20 above; partly
   tested in round 30).
 - **Matter as a snowflake: small held shapes packing into larger ones, in levels**, Dec 20, 2026 (full entry under Dec 20
