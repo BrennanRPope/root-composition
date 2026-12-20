@@ -21,7 +21,9 @@ corner between the wave's two parts the better path to a mass, at the cost of re
 strength is a fraction at most 1/3 per link, and below that edge there is room for a mass (Dec 19, 2026); round 20
 finds the edge is the one strength the theory singles out, a reflection through the neighbours' average with no mass,
 and nothing picks a value below it (Dec 20, 2026); round 21 finds that in three directions the whole quaternions
-pick a corner turn of a sixth of a turn, a mass that needs no tuning but sits at the grid's own scale (Dec 20, 2026).**
+pick a corner turn of a sixth of a turn, a mass that needs no tuning but sits at the grid's own scale (Dec 20, 2026);
+round 22 finds that composing whole turns never makes a lighter one, but a composite held in a box of N cells rests
+at a rate that falls as 1/N, with what holds the walls and sets N still open (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -836,6 +838,57 @@ gives the same kind of clock, so "a sixth" is the smallest, not the only one.
 has: meetings and their records (2.13 to 2.15) build composite values, and a composite's rest rate could be a small
 difference of large ones. That is open; this round only shows that the corner turn's size need not be tuned.
 
+## Round 22: can a composite be much lighter than the grid? (Dec 20, 2026)
+
+The question: round 21's sixth turn rests at a sixth of a turn per tick, a mass at the grid's own scale. Real masses
+are far smaller (the electron's is about 10⁻²² of the Planck mass). Can a composite built from meetings rest much
+slower, with nothing tuned? Two routes were tried: compose whole turns, hoping a small difference of large rates
+appears (a near-cancellation), or spread one composite over many cells.
+
+**Result. Composing turns: no. Spreading over cells: yes, with an open question left. The 24 whole quaternion turns
+compose only into each other (`whole_turns_closed`), and every whole turn is either none or at least a sixth
+(`whole_turn_least_angle`), so no chain of them, however long, rests slowly. But the strength-1 tick's own waves,
+with nothing added, hold a standing wave between two walls N cells apart (`box_tick`, `box_left_wall`,
+`box_right_wall`) that flips every N ticks (`box_flips_in_N`): a clock at rest whose rate, 1/(2N) of a turn per tick,
+falls as 1/N. A box of three cells rests at exactly the sixth turn's rate. What holds the walls, and what sets N, is
+open: an electron would need N near 10²², which is the same small number asked about, now as a size.**
+
+![Left: the angles of the 24 whole turns, 0, 60, 90, 120 and 180 degrees; composing them never reaches anything
+between 0 and 60. Middle: a box of 8 cells, the standing wave at ticks 0, 2 and 8, zero at both walls, flipped after
+8 ticks. Right: rest rate against box size on log scales, 1/(2N), crossing the sixth turn's 1/6 at N = 3](figures/small_masses.png)
+
+77. **No small whole turn.** A turn with whole doubled coordinates has a² + b² + c² + d² = 4. If it moves anything,
+    its real part a is at most 1, so its angle is at least 60° (`whole_turn_least_angle`), one argument for every
+    whole a, b, c, d.
+    *Picture:* the red band in the left panel: the whole points of the sphere stop short of the pole.
+78. **Composing stays among 24.** The product of any two of the 24 whole turns is twice one of them
+    (`whole_turns_closed`, checked over all 24 × 24 pairs): they form a group, the binary tetrahedral group, so any
+    chain of them is one of them. The smallest difference of two whole turn rates is 30° (90° less 60°), still the
+    grid's scale.
+    *Picture:* the bars in the left panel never move, however many turns are chained.
+79. **A box from the tick's own waves.** Take a shape f moving right and its mirror, sign flipped, moving left:
+    x(i, t) = f(i − t) − f(−i − t). It is round 2's magic step with g(s) = −f(−s) (`box_tick`), so it is the tick
+    itself, nothing added. Cell 0 is zero at every tick (`box_left_wall`); if f flips every N cells, cell N is too
+    (`box_right_wall`).
+    *Picture:* the middle panel's two black walls, where the curve is pinned to zero.
+80. **A clock at rest, slower as it grows.** If f flips every N cells, every cell flips every N ticks
+    (`box_flips_in_N`), so the composite comes back in 2N ticks: equal shapes move each way, so it has no net
+    motion, and its rest rate is 1/(2N) of a turn per tick. The clock is not stopped: in a box of three cells,
+    cell 1 moves (`box_three_moves`).
+    *Picture:* tick 8 in the middle panel is tick 0 upside down; the right panel's line falls as 1/N.
+
+**Misses kept.** *Composing turns:* whole turns give no small mass, however they are chained (77, 78). A seesaw, where
+a small mass comes out as m²/M from a light and a heavy one, would need a small coupling, and whole numbers supply
+none. *The walls are put in:* the box's zeros at cells 0 and N are boundary conditions here, not derived from
+meetings; nothing in this round says what would hold them. *The size is not explained:* 1/N turns the question "why
+is the mass so small" into "why is N so large", the hierarchy problem asked as a size. *One direction:* the box is
+built on a line at strength 1; the three-direction version at round 19's strength below 1/3 is not built.
+
+**What it could become.** The route that worked is confinement: a composite's rest rate set by how far it is spread,
+not by its parts. The next questions are what in the theory could make walls (a region where the floor of axiom 3c
+forbids motion, or a pair of kinds that pull each other, round 17's spring, at the box's ends) and whether anything
+picks a size.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -903,6 +956,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   equal-sharing, dial-step and loop-count candidates are checked numerically or argued only.
 - Section U: quaternions with whole coordinates, doubled to hold the halves; the corner turn at a place only (the
   three-direction walk's shifts are not built); the walk's dispersion is checked numerically only.
+- Section V: whole numbers; quaternions with doubled coordinates; the closure is a finite check over 24 × 24 pairs;
+  the box is on a line at strength 1 with its two walls imposed as zeros (not derived), and the shape flipping every
+  N cells is chosen, not derived; the box's lowest rate as the composite's mass is a reading, not a theorem.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -963,12 +1019,17 @@ magic time step and its multidimensional diagonal form); the grid's anisotropy a
 reading the edge as the theory's one singled-out strength and showing it leaves no mass, in core Lean. Known (round
 21): the integral quaternions and their 24 units (Hurwitz 1919), Euler's four-square identity, quantum walks for the
 Dirac equation in three dimensions (Bialynicki-Birula 1994). Ours: that the number system the problem picks supplies a
-whole-number corner turn of a sixth of a turn, giving a rest mass with nothing tuned, and the scale miss.
+whole-number corner turn of a sixth of a turn, giving a rest mass with nothing tuned, and the scale miss. Known (round
+22): the 24 Hurwitz units form the binary tetrahedral group (standard); a field confined to a box of size L has a
+lowest frequency of order 1/L, so confinement gives mass (standing waves; the Compton relation, Compton 1923; the bag
+model of hadrons, Chodos, Jaffe, Johnson, Thorn and Weisskopf 1974); the seesaw mechanism (Minkowski 1977; Gell-Mann,
+Ramond and Slansky 1979). Ours: the core-Lean, choice-free proofs that whole turns never compose into a small one and
+that the strength-1 tick's own waves make a box clock with rate 1/(2N); reading the hierarchy question as a size.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -978,6 +1039,12 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
 - I. Bialynicki-Birula, "Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata", Phys. Rev. D
   49 (1994) 6920.
 - A. Hurwitz, *Vorlesungen über die Zahlentheorie der Quaternionen*, Springer (1919).
+- A. H. Compton, "A quantum theory of the scattering of X-rays by light elements", Phys. Rev. 21 (1923) 483.
+- A. Chodos, R. L. Jaffe, K. Johnson, C. B. Thorn and V. F. Weisskopf, "New extended model of hadrons", Phys. Rev. D
+  9 (1974) 3471.
+- P. Minkowski, "μ → eγ at a rate of one out of 10⁹ muon decays?", Phys. Lett. B 67 (1977) 421.
+- M. Gell-Mann, P. Ramond and R. Slansky, "Complex spinors and unified theories", in *Supergravity*, North-Holland
+  (1979) 315.
 - D. A. Meyer, "From quantum cellular automata to quantum lattice gases", J. Stat. Phys. 85 (1996) 551.
 - Y. Kuramoto, "Self-entrainment of a population of coupled non-linear oscillators", Lecture Notes in Physics 39 (1975) 420.
 - P. Jordan and J. von Neumann, "On inner products in linear, metric spaces", Ann. of Math. 36 (1935) 719.

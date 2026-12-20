@@ -105,6 +105,11 @@
      `GainLose.norm_mul`); beyond none, a quarter and a half, the whole quaternions (Hurwitz's) hold the unit
      (1 + i + j + k)/2, a sixth of a turn (`sixth_turn_unit_size`, `sixth_turn_unit_cube`, `sixth_turn_flips_in_three`), a clock at
      rest that is not frozen. Miss kept: its rest rate is of the grid's own size.
+  V. Round 22. Small masses. Composites of whole turns stay whole turns (`whole_turns_closed`), and a whole turn is none
+     or at least a sixth (`whole_turn_least_angle`): miss kept, no small mass from composing turns. Spread over a box
+     of N cells the tick's own waves, with nothing added (`box_tick`, `box_left_wall`, `box_right_wall`), make a rest
+     clock that flips every N ticks (`box_flips_in_N`, `box_three_moves`): a rest rate that falls as 1/N. Open: what
+     holds the walls and sets N.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2064,5 +2069,131 @@ theorem sixth_turn_square_not_sign : GainLose.dmul (-1) twoH twoH ≠ ((4, 0), (
     GainLose.dmul (-1) twoH twoH ≠ ((-4, 0), (0, 0)) := by decide
 
 end SixthTurn
+
+/-! ## V. Round 22: can a composite be much lighter than the grid? (Dec 20, 2026)
+
+Round 21's sixth turn rests at the grid's own rate. Two ways a composite built from meetings could rest far slower:
+compose whole turns (a near-cancellation of large rates), or spread the composite over many cells (confinement). -/
+
+section SmallMass
+
+/-- **A whole turn is no turn or at least a sixth.** Plain words: with whole coordinates (doubled, size 2), a turn
+that moves anything has real part at most 1, so its angle is at least 60°: there is no small whole turn. Formally: if
+a² + b² + c² + d² = 4 and (b, c, d) ≠ 0 then a ≤ 1, for every whole a, b, c, d (one argument, no cases on values). -/
+theorem whole_turn_least_angle (a b c d : Int) (h : a * a + b * b + c * c + d * d = 4)
+    (hmove : ¬ (b = 0 ∧ c = 0 ∧ d = 0)) : a ≤ 1 :=
+  match Int.decLe a 1 with
+  | isTrue ha => ha
+  | isFalse ha => by
+    have a2 : 2 ≤ a := Int.not_le.mp ha
+    have p := Int.mul_le_mul_of_nonneg_left (show (4 : Int) ≤ a + 2 by clear h hmove ha; constructive_linarith)
+      (show (0 : Int) ≤ a - 2 by clear h hmove ha; constructive_linarith)
+    rw [show (a - 2) * 4 = 4 * a - 8 by constructive_ring,
+      show (a - 2) * (a + 2) = a * a - 4 by constructive_ring] at p
+    have zb := CircleOp.JetFields.sq_nonneg_int b
+    have zc := CircleOp.JetFields.sq_nonneg_int c
+    have zd := CircleOp.JetFields.sq_nonneg_int d
+    have sq0 : ∀ x : Int, x * x ≤ 0 → x = 0 := fun x hx =>
+      match Int.decEq x 0 with
+      | isTrue hx0 => hx0
+      | isFalse hx0 => by
+        have q := one_le_sq_of_ne x hx0
+        generalize x * x = X at q hx
+        constructive_linarith
+    generalize a * a = A at h p
+    generalize hB : b * b = B at h zb
+    generalize hC : c * c = C at h zc
+    generalize hD : d * d = D at h zd
+    have eb : B ≤ 0 := by clear hmove ha hB hC hD sq0; constructive_linarith
+    have ec : C ≤ 0 := by clear hmove ha hB hC hD sq0; constructive_linarith
+    have ed : D ≤ 0 := by clear hmove ha hB hC hD sq0; constructive_linarith
+    rw [← hB] at eb; rw [← hC] at ec; rw [← hD] at ed
+    exact absurd ⟨sq0 b eb, sq0 c ec, sq0 d ed⟩ hmove
+
+/-- The 24 whole turns, doubled: the eight (±2, 0, 0, 0) in each place and the sixteen (±1, ±1, ±1, ±1). They are all
+the whole points of size 2 (4 = 4 + 0 + 0 + 0 = 1 + 1 + 1 + 1). -/
+def doubledWholeTurns : List Quat :=
+  [((2, 0), (0, 0)), ((-2, 0), (0, 0)), ((0, 2), (0, 0)), ((0, -2), (0, 0)),
+   ((0, 0), (2, 0)), ((0, 0), (-2, 0)), ((0, 0), (0, 2)), ((0, 0), (0, -2)),
+   ((1, 1), (1, 1)), ((1, 1), (1, -1)), ((1, 1), (-1, 1)), ((1, 1), (-1, -1)),
+   ((1, -1), (1, 1)), ((1, -1), (1, -1)), ((1, -1), (-1, 1)), ((1, -1), (-1, -1)),
+   ((-1, 1), (1, 1)), ((-1, 1), (1, -1)), ((-1, 1), (-1, 1)), ((-1, 1), (-1, -1)),
+   ((-1, -1), (1, 1)), ((-1, -1), (1, -1)), ((-1, -1), (-1, 1)), ((-1, -1), (-1, -1))]
+
+/-- Halve each coordinate (used on a product of two doubled turns, which is doubled twice). -/
+def halveQuat (v : Quat) : Quat := ((v.1.1 / 2, v.1.2 / 2), (v.2.1 / 2, v.2.2 / 2))
+
+/-- Double each coordinate. -/
+def doubleQuat (v : Quat) : Quat := ((2 * v.1.1, 2 * v.1.2), (2 * v.2.1, 2 * v.2.2))
+
+/-- Is v in the list? (Written out with `decide` on equality, so the check stays free of choice.) -/
+def quatIn (v : Quat) : List Quat → Bool
+  | [] => false
+  | x :: l => decide (x = v) || quatIn v l
+
+/-- **Composites of whole turns stay whole turns.** Plain words: composing any two of the 24 whole turns gives one of
+the 24 again (they form a group of 24, the binary tetrahedral group), so no chain of whole turns, however long, ever
+makes a small one: by `whole_turn_least_angle` its rest rate is none or at least a sixth of a turn per tick. Formally:
+for all p, q in the list, p·q is twice a member (checked over all 24 × 24 pairs). -/
+theorem whole_turns_closed :
+    doubledWholeTurns.all (fun p => doubledWholeTurns.all (fun q =>
+      quatIn (halveQuat (GainLose.dmul (-1) p q)) doubledWholeTurns &&
+        decide (doubleQuat (halveQuat (GainLose.dmul (-1) p q)) = GainLose.dmul (-1) p q))) = true := by decide
+
+/-- A composite held between two walls at cells 0 and N: one shape moving right, its mirror moving left, flipped in
+sign, so the two cancel at cell 0. -/
+def boxWave (f : Int → Int) (i t : Int) : Int := f (i - t) - f (-i - t)
+
+/-- **The box wave solves the tick at strength 1.** It is round 2's magic step with the left mover the mirror of the
+right one (`magic_step` with g(s) = −f(−s)); nothing new is assumed about the tick. -/
+theorem box_tick (f : Int → Int) (i t : Int) :
+    2 * boxWave f i t - boxWave f i (t - 1) +
+      ((boxWave f (i + 1) t - boxWave f i t) + (boxWave f (i - 1) t - boxWave f i t)) = boxWave f i (t + 1) := by
+  have h := magic_step f (fun s => -f (-s)) i t
+  simp only at h
+  simp only [boxWave]
+  rw [show -(i + 1 + t) = -(i + 1) - t by constructive_ring, show -(i + t) = -i - t by constructive_ring,
+    show -(i + (t - 1)) = -i - (t - 1) by constructive_ring, show -(i - 1 + t) = -(i - 1) - t by constructive_ring,
+    show -(i + (t + 1)) = -i - (t + 1) by constructive_ring] at h
+  constructive_linarith
+
+/-- **The left wall holds by itself.** Cell 0 is zero at every tick. -/
+theorem box_left_wall (f : Int → Int) (t : Int) : boxWave f 0 t = 0 := by
+  simp only [boxWave]
+  rw [show -0 - t = 0 - t by constructive_ring]
+  constructive_ring
+
+/-- **The right wall holds when the shape flips every N cells.** If f(s + N) = −f(s), cell N is zero at every tick. -/
+theorem box_right_wall (f : Int → Int) (N : Int) (hf : ∀ s, f (s + N) = -f s) (t : Int) : boxWave f N t = 0 := by
+  simp only [boxWave]
+  have h := hf (-N - t)
+  rw [show -N - t + N = N - t - N - N + N + N - N by constructive_ring] at h
+  have h2 := hf (N - t - N - N)
+  have h3 := hf (N - t - N)
+  rw [show N - t - N - N + N = N - t - N by constructive_ring] at h2
+  rw [show N - t - N + N = N - t by constructive_ring] at h3
+  rw [show -N - t = N - t - N - N by constructive_ring]
+  constructive_linarith
+
+/-- **A box of N cells is a clock at rest that flips every N ticks.** Plain words: the composite has no net motion
+(equal shapes moving each way), and after N ticks every cell holds minus its value, so after 2N ticks it is back:
+rest rate one turn per 2N ticks, falling as 1/N with the box's size. Its rest rate is set by its size, not by any
+tuned number. Formally: boxWave f i (t + N) = −boxWave f i t whenever f(s + N) = −f(s). -/
+theorem box_flips_in_N (f : Int → Int) (N : Int) (hf : ∀ s, f (s + N) = -f s) (i t : Int) :
+    boxWave f i (t + N) = -boxWave f i t := by
+  simp only [boxWave]
+  have h1 := hf (i - (t + N))
+  have h2 := hf (-i - (t + N))
+  rw [show i - (t + N) + N = i - t by constructive_ring] at h1
+  rw [show -i - (t + N) + N = -i - t by constructive_ring] at h2
+  constructive_linarith
+
+/-- **A box of three cells rests at the sixth turn's rate.** The two ways to make a rest clock meet at N = 3: the box
+flips in 3 ticks (`box_flips_in_N`), as the sixth turn does (`sixth_turn_flips_in_three`). Here the 3-flipping shape
+f(s) = (−1)^⌊s/3⌋ shows the box clock is not stopped: cell 1 moves. -/
+theorem box_three_moves :
+    boxWave (fun s => if (s / 3) % 2 = 0 then 1 else -1) 1 0 ≠ 0 := by decide
+
+end SmallMass
 
 end OwnZeroTick
