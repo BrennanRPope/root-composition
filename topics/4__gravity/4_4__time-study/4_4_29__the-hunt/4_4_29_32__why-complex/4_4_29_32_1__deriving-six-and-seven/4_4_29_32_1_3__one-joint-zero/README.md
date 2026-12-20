@@ -303,7 +303,7 @@ those corners turns by the same quarter turn. Right: a placement that conjugates
 44. **Found on the way: the record keeps each cell** (`partedRecord_keeps_left`, `partedRecord_keeps_right`). The side
    corners hold the cells themselves, so different cells leave different records. That is axiom 7c for the combined
    pick. Not folded into the axioms: 7c was not the ask.
-45. **What is left.** 7b follows from 2.13's meeting with nothing new assumed, so it can be core result 2.14
+45. **What is left.** 7b follows from 2.13's meeting with nothing assumed beyond 2.13's reading (meetings are combined picks), so it can be core result 2.14
    (docs/AXIOMS.md; merged Dec 18, Brennan: "Yes please merge 2.14 to main"). Its turning content now sits in what "pick" means:
    an item is picked as it is.
 
@@ -341,7 +341,7 @@ a line in a with slope 1 + k·b, flat where k·b = −1.*
    1 + k·b being 0. On dial 1, meeting −1 leaves −1 whether the other cell was 0 or 1. *Picture:* right panel, each b
    gives a line in a with slope 1 + k·b, flat at b = −1. 7c is about the record, which keeps the cells; reading the
    record as one number is a reading, and it can lose them.
-51. **What is left.** 7c follows from 2.13's meeting with nothing new assumed, so it can be core result 2.15
+51. **What is left.** 7c follows from 2.13's meeting with nothing assumed beyond 2.13's reading (meetings are combined picks), so it can be core result 2.15
    (docs/AXIOMS.md; merged Dec 18, Brennan: "Yes"). With 7a, 7b and 7c all core results, axiom 7 has no part
    left: what stays a reading is 2.13's, that nature's interactions are meetings in this sense.
 
