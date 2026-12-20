@@ -531,6 +531,14 @@ theorem one_div_le_one_div {a b : α} (hb : 0 < b) (h : b ≤ a) : 1 / a ≤ 1 /
   have h1 := mul_le_mul_of_nonneg_left h (one_div_nonneg (le_of_lt ha))
   rwa [div_mul_cancel (ne_of_gt ha)] at h1
 
+/-- A bigger positive element has a smaller inverse: 0 < p ≤ q gives q⁻¹ ≤ p⁻¹ (`one_div_le_one_div` read with
+    inverses). Moved here from page 9.2.5.4.17 (`ToInfinity.inv_le_inv_of_le`, Dec 20, 2026), so every page that
+    flips a bracket's ends, the reciprocal of a number among them (page 9.2.5.4.54), shares one proof. -/
+theorem inv_le_inv_of_le {p q : α} (hp : 0 < p) (h : p ≤ q) : q⁻¹ ≤ p⁻¹ := by
+  have := one_div_le_one_div hp h
+  rw [div_def, div_def, one_mul, one_mul] at this
+  exact this
+
 end OrderedFieldFacts
 
 /-- **Whole numbers unbounded**: every element has a whole number at or above it, and the field says which one.

@@ -50,7 +50,7 @@ theorem expTerm_le_pow {s : 𝕜} (hs : 0 ≤ s) : ∀ k, expTerm s k ≤ s ^ k
     have hk0 := OrderedFieldFacts.natCast_nonneg (a := k) (α := 𝕜)
     have hk : (0 : 𝕜) < (k : 𝕜) + 1 := by constructive_linarith
     have hi : ((k : 𝕜) + 1)⁻¹ ≤ 1 := by
-      have := Moves.Limits.ToInfinity.inv_le_inv_of_le OrderedFieldFacts.zero_lt_one
+      have := OrderedFieldFacts.inv_le_inv_of_le OrderedFieldFacts.zero_lt_one
         (show (1 : 𝕜) ≤ (k : 𝕜) + 1 by constructive_linarith)
       rwa [OrderedFieldFacts.inv_one] at this
     have h1 : s * ((k : 𝕜) + 1)⁻¹ ≤ s * 1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hi hs
@@ -183,9 +183,9 @@ theorem yield_log_rise_between_inner_and_outer_box_areas {a b : 𝕜} (ha : 0 < 
   have hai := yield_inverse_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound ha)
   have hbi := yield_inverse_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hb)
   have lo := yield_area_monotone_in_curve_of_fraction_curves hab OrderedFieldFacts.le_refl (inv_slope_nonneg ha) (Moves.Limits.ChainRule.slope_const b⁻¹ a b) (slope_inv ha)
-    (fun x hx hxb => ToInfinity.inv_le_inv_of_le (by constructive_linarith) hxb)
+    (fun x hx hxb => OrderedFieldFacts.inv_le_inv_of_le (by constructive_linarith) hxb)
   have hi := yield_area_monotone_in_curve_of_fraction_curves hab (inv_slope_nonneg ha) OrderedFieldFacts.le_refl (slope_inv ha) (Moves.Limits.ChainRule.slope_const a⁻¹ a b)
-    (fun x hx _ => ToInfinity.inv_le_inv_of_le ha hx)
+    (fun x hx _ => OrderedFieldFacts.inv_le_inv_of_le ha hx)
   have c1 : areaUnder (fun _ => b⁻¹) a b 0 hab OrderedFieldFacts.le_refl (Moves.Limits.ChainRule.slope_const b⁻¹ a b) ≈ ofRat ((b - a) * b⁻¹) := by
     rw [show (b - a) * b⁻¹ = b⁻¹ * (b - a) by constructive_ring]; exact area_const_equal hab b⁻¹
   have c2 : areaUnder (fun _ => a⁻¹) a b 0 hab OrderedFieldFacts.le_refl (Moves.Limits.ChainRule.slope_const a⁻¹ a b) ≈ ofRat ((b - a) * a⁻¹) := by
@@ -327,7 +327,7 @@ theorem expLogAt_ceiling (hy : 1 ≤ y) (N : Nat) (hd1 : (y - 1) * (N : 𝕜)⁻
     have hP := cutPoint_pos hy N j
     have hPi := yield_inverse_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hP)
     have hPi1 : (cutPoint y N j)⁻¹ ≤ 1 := by
-      have := Moves.Limits.ToInfinity.inv_le_inv_of_le OrderedFieldFacts.zero_lt_one hP1
+      have := OrderedFieldFacts.inv_le_inv_of_le OrderedFieldFacts.zero_lt_one hP1
       rwa [OrderedFieldFacts.inv_one] at this
     -- the rise D_j: between 0 and u = Δ / P_j < 1
     obtain ⟨rlo, rhi⟩ := rise_between hy N j

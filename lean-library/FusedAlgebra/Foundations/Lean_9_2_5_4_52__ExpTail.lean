@@ -71,7 +71,7 @@ theorem tailArea_near (j : Nat) :
   have hA := area_under_exp_neg_on_piece X (X + (j : α)) hX (le_end X j)
   have hjn := OrderedFieldFacts.natCast_nonneg (α := α) (a := j)
   have hb := exp_neg_between_zero_and_two_over (X + (j : α)) (by constructive_linarith)
-  have hi := inv_le_inv_of_le (show (0 : α) < 1 + (j : α) by constructive_linarith)
+  have hi := OrderedFieldFacts.inv_le_inv_of_le (show (0 : α) < 1 + (j : α) by constructive_linarith)
     (show 1 + (j : α) ≤ 1 + (X + (j : α)) by constructive_linarith)
   constructor
   · refine le_trans hA.1 ?_

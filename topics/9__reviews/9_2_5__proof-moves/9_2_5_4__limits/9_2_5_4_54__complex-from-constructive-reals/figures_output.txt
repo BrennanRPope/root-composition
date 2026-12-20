@@ -1,0 +1,3 @@
+turn-and-stretch commutes with the quarter turn: True
+shear commutes with the quarter turn: False
+reciprocal brackets ordered and a matching product is 1 at every step: True

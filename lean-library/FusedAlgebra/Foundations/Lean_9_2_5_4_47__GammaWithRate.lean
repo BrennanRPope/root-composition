@@ -305,7 +305,7 @@ include hc in
 theorem rateFalling_falls {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) : rateFalling c y ≤ rateFalling c x :=
   bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (lt_le_trans hx hxy)))
     (exp_neg_between_zero_and_two_over (c * y) (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt hc) (OrderedFieldFacts.le_of_lt (lt_le_trans hx hxy)))).1
-    (fun _ => inv_le_inv_of_le hx hxy)
+    (fun _ => OrderedFieldFacts.inv_le_inv_of_le hx hxy)
     (exp_neg_antitone (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt hc) (OrderedFieldFacts.le_of_lt hx)) (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxy (OrderedFieldFacts.le_of_lt hc)))
 
 /-- **Γ's height with a rate c**, t^(s−1)·e^(−ct) on [a, b], 0 < a: rising t^s times falling e^(−ct)/t. -/

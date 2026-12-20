@@ -159,6 +159,10 @@ the facts about e are stated about the number itself.
 - **Constructive reals, equal brackets glued into one number, done Dec 17, 2026** on [9.2.5.4.53](9_2_5_4_53__constructive-reals/README.md):
   the quotient of brackets by equality is a commutative ring with plain `=`, so the library's complex record works
   over numbers (groundwork for rungs 8 to 10). The one `bracket_ring` tactic now lives on page 9.2.5.4.3.
+- **Complex numbers from the constructive reals, done Dec 20, 2026** on [9.2.5.4.54](9_2_5_4_54__complex-from-constructive-reals/README.md):
+  constructive reals on the choice-free fractions, complex numbers as a commutative ring with inverses wherever the
+  size is apart from zero, and the complex numbers as exactly the maps of the plane that keep a quarter turn; free
+  of choice.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

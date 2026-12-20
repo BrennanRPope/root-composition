@@ -307,7 +307,7 @@ theorem inv_mul_self_pos {p : α} (hp : 0 < p) : p * p⁻¹ = 1 ∧ 0 < p⁻¹ :
   ⟨yield_equal_one_from_product_with_inverse .second _ (OrderedFieldFacts.ne_of_gt hp),
     yield_inverse_keeps_sign_above_zero .strict hp⟩
 
--- `inv_le_of_le`: same statement as `Moves.Limits.ToInfinity.inv_le_inv_of_le`, kept there (one proof per fact, Dec 17, 2026).
+-- `inv_le_of_le`: same statement as `OrderedFieldFacts.inv_le_inv_of_le`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem turn_rise {c x y : α} (hx : 0 < 1 - c * x) (hy : 0 < 1 - c * y) :
     turnedSlope c y - turnedSlope c x = (1 + c * c) * (y - x) * ((1 - c * x)⁻¹ * (1 - c * y)⁻¹) := by

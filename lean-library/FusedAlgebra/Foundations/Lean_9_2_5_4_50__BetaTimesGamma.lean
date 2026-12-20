@@ -166,11 +166,11 @@ theorem ends_reach {x : Rat} (hx : 0 < x) (X : Rat) : ∃ J, ∀ m, J ≤ m → 
   refine ⟨max J1 J2, fun m hm => ⟨?_, ?_⟩⟩
   · have a := h1 m (Nat.le_trans (Nat.le_max_left J1 J2) hm)
     have b : innerEnd (𝕜 := Rat) m ≤ overNext m :=
-      inv_le_inv_of_le (by have : (0:Rat) ≤ (m : Rat) := OrderedFieldFacts.natCast_nonneg
-                           constructive_linarith) (succ_le_two_pow m)
+      OrderedFieldFacts.inv_le_inv_of_le (by have : (0:Rat) ≤ (m : Rat) := OrderedFieldFacts.natCast_nonneg; constructive_linarith)
+        (succ_le_two_pow m)
     constructive_linarith
   · have a := h2 m (Nat.le_trans (Nat.le_max_right J1 J2) hm)
-    have b := inv_le_inv_of_le (overNext_pos m) (show overNext m ≤ (max X 1)⁻¹ by constructive_linarith)
+    have b := OrderedFieldFacts.inv_le_inv_of_le (overNext_pos m) (show overNext m ≤ (max X 1)⁻¹ by constructive_linarith)
     rw [OrderedFieldFacts.inv_inv] at b
     have e : (overNext (𝕜 := Rat) m)⁻¹ = outerEnd m := by simp only [overNext, outerEnd]; rw [OrderedFieldFacts.inv_inv]
     have mx := OrderedFieldFacts.le_max_left X 1
@@ -220,7 +220,7 @@ theorem swapFalling_falls {t w t' w' : Rat} (ht : 0 < t) (hw : 0 < w) (h1 : t �
   exact bracket_mul_le_mul_of_nonneg
     (zero_le_ofRat (yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (lt_le_trans tw le))))
     (zero_le_mul (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans ht h1))) (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans tw le))))
-    (ofRat_le_ofRat (inv_le_inv_of_le tw le))
+    (ofRat_le_ofRat (OrderedFieldFacts.inv_le_inv_of_le tw le))
     (bracket_mul_le_mul_of_nonneg (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans ht h1)))
       (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans tw le)))
       (exp_neg_antitone (OrderedFieldFacts.le_of_lt ht) h1) (exp_neg_antitone (OrderedFieldFacts.le_of_lt tw) le))
@@ -535,7 +535,7 @@ theorem gamma_step_mul_gamma_step_le (j k : Nat) :
   have i2 : innerEnd (𝕜 := Rat) j * (innerEnd (𝕜 := Rat) j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
   have hy : 0 < y := hyd ▸ OrderedFieldFacts.mul_pos (innerEnd_pos k) iX
   have hyY : y ≤ Y := by
-    have a := OrderedFieldFacts.mul_le_mul_of_nonneg_left (inv_le_inv_of_le hx hxX) (OrderedFieldFacts.le_of_lt (innerEnd_pos k))
+    have a := OrderedFieldFacts.mul_le_mul_of_nonneg_left (OrderedFieldFacts.inv_le_inv_of_le hx hxX) (OrderedFieldFacts.le_of_lt (innerEnd_pos k))
     have b := OrderedFieldFacts.mul_le_mul_of_nonneg_right (innerEnd_le_outerEnd k) (OrderedFieldFacts.le_of_lt ix)
     rw [hyd, hYd]; exact OrderedFieldFacts.le_trans a b
   have e1 : outerEnd (𝕜 := Rat) j * y = innerEnd (𝕜 := Rat) k := by

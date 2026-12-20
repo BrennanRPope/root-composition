@@ -56,8 +56,8 @@ theorem betaFalling_nonneg (C : Bracket Rat) {w : Rat} (hw : 0 < w) : ofRat (0 :
 theorem betaFalling_falls (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {x y : Rat} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
     betaFalling C hy ≤ betaFalling C hx :=
   bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hy))
-    (expOfNumber_nonneg _) (fun _ => inv_le_inv_of_le hx hxy)
-    (pow_rises C hC _ _ (inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith)))
+    (expOfNumber_nonneg _) (fun _ => OrderedFieldFacts.inv_le_inv_of_le hx hxy)
+    (pow_rises C hC _ _ (OrderedFieldFacts.inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith)))
 
 /-- A power at or above 0 of a base at most 1 is at most 1. -/
 theorem pow_le_one_of_le_one (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {t : Rat} (ht : 0 < t) (h1 : t ≤ 1) :
@@ -71,7 +71,7 @@ theorem pow_le_one_of_le_one (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {t :
 /-- The falling part is at most 2/w (in fact 1/w). -/
 theorem betaFalling_le (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {w : Rat} (hw : 0 < w) :
     betaFalling C hw ≤ ofRat (w⁻¹ * 2) := by
-  have i1 : (1 + w)⁻¹ ≤ (1:Rat)⁻¹ := inv_le_inv_of_le (by decide +kernel) (by constructive_linarith)
+  have i1 : (1 + w)⁻¹ ≤ (1:Rat)⁻¹ := OrderedFieldFacts.inv_le_inv_of_le (by decide +kernel) (by constructive_linarith)
   have i2 : (1:Rat)⁻¹ = 1 := by decide +kernel
   have p := pow_le_one_of_le_one C hC (one_add_inv_pos hw) (by constructive_linarith)
   exact le_of_equal_le (equal_refl _) (mul_ofRat_equal _ _)
@@ -154,7 +154,7 @@ theorem far_shell_le (k : Nat) (hx : 0 < (2:Rat) ^ (k + 1)) (hxy : (2:Rat) ^ (k 
       equal_trans (powOfNumber_base_eq (show (2:Rat) ^ (k + 1 + 1) = 2 * u by rw [OrderedFieldFacts.pow_succ]; constructive_linarith) _ h2u A)
         (GammaWithRate.powOfNumber_mul_base A h2 hu h2u)
     have f1 : powOfNumber (1 + u)⁻¹ (one_add_inv_pos hu) (add A B) ≤ powOfNumber u⁻¹ hu' (add A B) :=
-      pow_rises _ (add_nonneg hA hB) _ _ (inv_le_inv_of_le hu (by constructive_linarith))
+      pow_rises _ (add_nonneg hA hB) _ _ (OrderedFieldFacts.inv_le_inv_of_le hu (by constructive_linarith))
     have p2 : powOfNumber 2 h2 A ≤ ofRat ((2:Rat) ^ K) :=
       pow_le_whole_of_one_le A hK h2 (by decide)
     have pb : powOfNumber u⁻¹ hu' B ≤ ofRat E⁻¹ := by

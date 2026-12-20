@@ -510,7 +510,7 @@ theorem overOnePlus_nonneg {D : α} (hD : 0 ≤ D) (j : Nat) : 0 ≤ overOnePlus
 theorem overOnePlus_shrinks {D : α} (hD : 0 ≤ D) (j m : Nat) (h : j ≤ m) : overOnePlus D m ≤ overOnePlus D j := by
   have hj := OrderedFieldFacts.natCast_nonneg (α := α) (a := j)
   have hjm : (j : α) ≤ (m : α) := OrderedFieldFacts.natCast_le_natCast_of_le h
-  have := inv_le_inv_of_le (show (0 : α) < 1 + (j : α) by constructive_linarith) (show 1 + (j : α) ≤ 1 + (m : α) by constructive_linarith)
+  have := OrderedFieldFacts.inv_le_inv_of_le (show (0 : α) < 1 + (j : α) by constructive_linarith) (show 1 + (j : α) ≤ 1 + (m : α) by constructive_linarith)
   have mm := yield_product_monotone_in_one_input .weak .second this hD
   simp only [ProductInput.withFactor, Strictness.bound] at mm
   exact mm

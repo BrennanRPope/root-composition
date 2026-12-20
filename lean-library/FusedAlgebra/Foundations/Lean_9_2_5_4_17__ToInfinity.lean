@@ -230,13 +230,7 @@ theorem settle_of_shared_bound (A : Nat → Bracket α) (Y : Bracket α) (b : Na
 
 /-! ## First check: ∫₀^∞ e^(−t) dt = 1 -/
 
-omit [OrderedFieldFacts.WholeNumbersUnbounded α] in
-/-- A bigger positive fraction has a smaller inverse: 0 < p ≤ q gives 1/q ≤ 1/p (`OrderedFieldFacts.one_div_le_one_div`
-    read with inverses). It needs no whole numbers above every element, so any ordered field takes it. -/
-theorem inv_le_inv_of_le {p q : α} (hp : 0 < p) (h : p ≤ q) : q⁻¹ ≤ p⁻¹ := by
-  have := OrderedFieldFacts.one_div_le_one_div hp h
-  rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul, OrderedFieldFacts.one_mul] at this
-  exact this
+-- `inv_le_inv_of_le` (a bigger positive element has a smaller inverse) moved to `OrderedFieldFacts` (Dec 20, 2026).
 
 /-- Past some point, twice a term of the series of c ≥ 0 is at most 1. -/
 theorem expTerm_eventually_at_most_half (c : α) (hc : 0 ≤ c) :
@@ -320,7 +314,7 @@ theorem expNegTailBound_nonneg (j : Nat) : (0 : α) ≤ expNegTailBound j := by
 theorem expNegTailBound_shrinks (j m : Nat) (h : j ≤ m) : expNegTailBound (α := α) m ≤ expNegTailBound j := by
   have hj := OrderedFieldFacts.natCast_nonneg (α := α) (a := j)
   have hjm : (j : α) ≤ (m : α) := OrderedFieldFacts.natCast_le_natCast_of_le h
-  have := inv_le_inv_of_le (show (0 : α) < 1 + (j : α) by constructive_linarith) (show 1 + (j : α) ≤ 1 + (m : α) by constructive_linarith)
+  have := OrderedFieldFacts.inv_le_inv_of_le (show (0 : α) < 1 + (j : α) by constructive_linarith) (show 1 + (j : α) ≤ 1 + (m : α) by constructive_linarith)
   simp only [expNegTailBound]; constructive_linarith
 
 theorem expNegTailBound_small (ε : α) (hε : 0 < ε) : ∃ j, 2 * expNegTailBound j ≤ ε := by

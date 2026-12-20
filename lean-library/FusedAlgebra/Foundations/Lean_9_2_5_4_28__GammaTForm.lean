@@ -140,7 +140,7 @@ def uSide : RisingFalling α β where
     have qxy := pow_le_pow_of_le (OrderedFieldFacts.le_of_lt x0) hxy (Q + 1)
     have ex := (exp_neg_between_zero_and_two_over _ qx).1
     exact le_trans (scale_le_scale_of_nonneg (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos py)) (exp_neg_antitone qx qxy))
-      (scale_le_scale_of_factor (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos py)) (inv_le_inv_of_le px pxy) ex)
+      (scale_le_scale_of_factor (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos py)) (OrderedFieldFacts.inv_le_inv_of_le px pxy) ex)
 
 /-- The u-side's heights are u^n e^(−u^q). -/
 theorem uSide_height (u : K) (hu : α ≤ u ∧ u ≤ β) :

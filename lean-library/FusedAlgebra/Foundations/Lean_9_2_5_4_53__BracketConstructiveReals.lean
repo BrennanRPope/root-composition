@@ -61,8 +61,10 @@ variable (α) in
     (Cantor, Méray; Mathlib's `Real`); in Lean, Alex Meiburg's `Computableℝ` (ComputableReal
     package), the same quotient built on Mathlib's `ℝ`, so not used here; in Coq, CoRN's reals.
     Unlike those, no real-number type stands behind it: the fractions are the number.
-    The fractions are any ordered field's (`BracketConstructiveReal Rat` for the usual fractions), so
-    nothing here reaches `Classical.choice`; only core's own fraction arithmetic does.
+    The fractions are any ordered field's, so nothing here reaches `Classical.choice`. The constructive reals
+    proper are `BracketConstructiveReal Fraction`, on the fractions of page 9.2.5.7 (named `ConstructiveReal` on
+    page 9.2.5.4.54), and are free of choice all the way down; `BracketConstructiveReal Rat`, on core Lean's
+    fractions, reaches choice through core's lowest-terms lemmas.
     Was: computable real, `BracketComputableReal`, tactic `bracket_computable_real_ring` (Dec 17 to 18, 2026);
     composable real, glued number (both Dec 17, 2026). -/
 def BracketConstructiveReal : Type := Quotient (bracketSetoid α)
@@ -207,7 +209,8 @@ abbrev ComplexNumber : Type := Cx (BracketConstructiveReal α)
 end Generic
 
 open ComplexAnalysis in
-/-- Usage: i² = −1 for complex numbers whose parts are numbers, as a setting of page 7.2.2's `I_mul_I`. -/
-example : Cx.mul (Cx.I : ComplexNumber Rat) Cx.I = Cx.wall := I_mul_I
+/-- Usage: i² = −1 for complex numbers whose parts are numbers on our own fractions (page 9.2.5.7), as a setting of
+    page 7.2.2's `I_mul_I`; page 9.2.5.4.54 builds on this. -/
+example : Cx.mul (Cx.I : ComplexNumber Fraction) Cx.I = Cx.wall := I_mul_I
 
 end Moves.Limits.BracketConstructiveReals

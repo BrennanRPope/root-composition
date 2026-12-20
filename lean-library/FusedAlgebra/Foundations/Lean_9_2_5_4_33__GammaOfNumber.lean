@@ -358,7 +358,7 @@ theorem fallingPart_falls {x y : 𝕜} (hx : 0 < x) (hxy : x ≤ y) : fallingPar
   bracket_mul_le_mul_of_nonneg
     (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (lt_le_trans hx hxy)))
     (exp_neg_between_zero_and_two_over y (OrderedFieldFacts.le_of_lt (lt_le_trans hx hxy))).1
-    (fun _ => inv_le_inv_of_le hx hxy) (exp_neg_antitone (OrderedFieldFacts.le_of_lt hx) hxy)
+    (fun _ => OrderedFieldFacts.inv_le_inv_of_le hx hxy) (exp_neg_antitone (OrderedFieldFacts.le_of_lt hx) hxy)
 
 /-- **Γ's height t^(s−1)·e^(−t) on [a, b], 0 < a**, as rising t^s times falling e^(−t)/t: one shape for every
     s ≥ 0, no cases. -/
@@ -456,7 +456,7 @@ theorem expTerm_two (v : 𝕜) : expTerm v 2 = v * v * (1/2) := by
 /-- e^(−x)/x is at most 2/x. -/
 theorem fallingPart_le {x : 𝕜} (hx : 0 < x) : fallingPart x ≤ ofRat (x⁻¹ * 2) := by
   have b := exp_neg_between_zero_and_two_over x (OrderedFieldFacts.le_of_lt hx)
-  have i1 : (1 + x)⁻¹ ≤ (1:𝕜)⁻¹ := inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith)
+  have i1 : (1 + x)⁻¹ ≤ (1:𝕜)⁻¹ := OrderedFieldFacts.inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith)
   have i2 : (1:𝕜)⁻¹ = 1 := OrderedFieldFacts.inv_one
   exact le_of_equal_le (equal_refl _) (mul_ofRat_equal _ _)
     (bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hx)) b.1
@@ -516,7 +516,7 @@ theorem innerEnd_succ_le (j : Nat) : (innerEnd (j + 1) : 𝕜) ≤ innerEnd j :=
   have := two_pow_pos (𝕜 := 𝕜) (j + 1)
   have e : (2:𝕜) ^ (j + 1 + 1) = 2 ^ (j + 1) * 2 := OrderedFieldFacts.pow_succ _ _
   simp only [innerEnd]; rw [e]
-  exact inv_le_inv_of_le this (by constructive_linarith)
+  exact OrderedFieldFacts.inv_le_inv_of_le this (by constructive_linarith)
 
 /-- One shell [2^(−(k+1)), 2^(−k)] holds area at most 32/σ² · (1/k − 1/(k+1)). -/
 theorem inner_shell_le (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {σ : 𝕜} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) (k : Nat)
@@ -559,7 +559,7 @@ theorem powOfNumber_whole {t : 𝕜} (ht : 0 < t) : ∀ K : Nat, powOfNumber t h
     rw [OrderedFieldFacts.pow_succ]; exact mul_ofRat_equal _ _
 
 theorem log_nonneg_of_one_le {t : 𝕜} (ht : 0 < t) (h1 : 1 ≤ t) : ofRat (0 : 𝕜) ≤ log t ht := by
-  have i : t⁻¹ ≤ (1:𝕜)⁻¹ := inv_le_inv_of_le (by constructive_linarith) h1
+  have i : t⁻¹ ≤ (1:𝕜)⁻¹ := OrderedFieldFacts.inv_le_inv_of_le (by constructive_linarith) h1
   have i2 : (1:𝕜)⁻¹ = 1 := OrderedFieldFacts.inv_one
   exact le_trans (show ofRat (0:𝕜) ≤ ofRat (1 - t⁻¹) from fun _ => show (0:𝕜) ≤ 1 - t⁻¹ by constructive_linarith)
     (one_sub_inv_le_log t ht)
@@ -650,7 +650,7 @@ theorem overNext_pos (j : Nat) : (0 : 𝕜) < overNext j :=
 
 theorem overNext_anti {j m : Nat} (h : j ≤ m) : (overNext m : 𝕜) ≤ overNext j := by
   have hjm : (j : 𝕜) ≤ (m : 𝕜) := OrderedFieldFacts.natCast_le_natCast_of_le h
-  exact inv_le_inv_of_le (by have : (0 : 𝕜) ≤ (j : 𝕜) := OrderedFieldFacts.natCast_nonneg; constructive_linarith)
+  exact OrderedFieldFacts.inv_le_inv_of_le (by have : (0 : 𝕜) ≤ (j : 𝕜) := OrderedFieldFacts.natCast_nonneg; constructive_linarith)
     (by constructive_linarith)
 
 theorem overNext_small (C : 𝕜) (hC : 0 ≤ C) (ε : 𝕜) (hε : 0 < ε) : ∃ J, ∀ j, J ≤ j → C * overNext j ≤ ε := by
@@ -661,7 +661,7 @@ theorem overNext_small (C : 𝕜) (hC : 0 ≤ C) (ε : 𝕜) (hε : 0 < ε) : �
     have : 0 ≤ C * ε⁻¹ := yield_product_keeps_sign_above_zero .weak hC
       (yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hε))
     constructive_linarith
-  have i := inv_le_inv_of_le hw (show C * ε⁻¹ + 1 ≤ (j : 𝕜) + 1 by constructive_linarith)
+  have i := OrderedFieldFacts.inv_le_inv_of_le hw (show C * ε⁻¹ + 1 ≤ (j : 𝕜) + 1 by constructive_linarith)
   have m : 0 ≤ C * ((C * ε⁻¹ + 1)⁻¹ - overNext j) := yield_product_keeps_sign_above_zero .weak hC
     (show 0 ≤ (C * ε⁻¹ + 1)⁻¹ - overNext j by simp only [overNext]; constructive_linarith)
   have e : C * (C * ε⁻¹ + 1)⁻¹ = ε - ε * (C * ε⁻¹ + 1)⁻¹ := by
@@ -682,7 +682,7 @@ theorem one_le_two_pow : ∀ k : Nat, (1:𝕜) ≤ 2 ^ k
 
 
 theorem innerEnd_le_one (j : Nat) : (innerEnd j : 𝕜) ≤ 1 := by
-  have i := inv_le_inv_of_le (by constructive_linarith) (one_le_two_pow (𝕜 := 𝕜) (j + 1))
+  have i := OrderedFieldFacts.inv_le_inv_of_le (by constructive_linarith) (one_le_two_pow (𝕜 := 𝕜) (j + 1))
   have e : (1:𝕜)⁻¹ = 1 := OrderedFieldFacts.inv_one
   simp only [innerEnd]; constructive_linarith
 
@@ -1009,7 +1009,7 @@ theorem gamma_one_step_split (j : Nat) :
         (show (innerEnd j : 𝕜) ≤ Moves.Limits.GammaTFormToInfinity.innerEnd j by
           have := succ_le_two_pow (𝕜 := 𝕜) j; have : (0 : 𝕜) ≤ (j : 𝕜) := OrderedFieldFacts.natCast_nonneg
           simp only [innerEnd, Moves.Limits.GammaTFormToInfinity.innerEnd]
-          exact inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith)))
+          exact OrderedFieldFacts.inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith)))
         ((Moves.Limits.GammaTFormToInfinity.tFormOutward (K := 𝕜) 0 0).area j) := by
   have hS := zero_le_of_above (σ := 1) (by constructive_linarith) (le_refl (ofRat (1 : 𝕜)))
   have α0 := Moves.Limits.GammaTFormToInfinity.innerEnd_pos (K := 𝕜) j
@@ -1049,13 +1049,13 @@ theorem gamma_of_number_at_one_equal_one :
         (show (innerEnd j : 𝕜) ≤ Moves.Limits.GammaTFormToInfinity.innerEnd j by
           have := succ_le_two_pow (𝕜 := 𝕜) j; have : (0 : 𝕜) ≤ (j : 𝕜) := OrderedFieldFacts.natCast_nonneg
           simp only [innerEnd, Moves.Limits.GammaTFormToInfinity.innerEnd]
-          exact inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith))
+          exact OrderedFieldFacts.inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith))
   have P0 : ofRat (0 : 𝕜) ≤ P := rising_falling_area_nonneg _
   have P1 : P ≤ ofRat (2 * (Moves.Limits.GammaTFormToInfinity.innerEnd j - innerEnd j)) :=
     area_le_one_box _ fun t ht => by
       have t0 : 0 < t := lt_le_trans (innerEnd_pos j) ht.1
       have b := exp_neg_between_zero_and_two_over t (OrderedFieldFacts.le_of_lt t0)
-      have i : (1 + t)⁻¹ ≤ (1:𝕜)⁻¹ := inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith)
+      have i : (1 + t)⁻¹ ≤ (1:𝕜)⁻¹ := OrderedFieldFacts.inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith)
       have i2 : (1:𝕜)⁻¹ = 1 := OrderedFieldFacts.inv_one
       exact le_of_equal_le (equal_symm (pow_one_height t0)) (equal_refl _)
         (le_trans b.2 (show ofRat (2 * (1 + t)⁻¹) ≤ ofRat (2:𝕜) from fun _ => show 2 * (1 + t)⁻¹ ≤ (2:𝕜) by constructive_linarith))

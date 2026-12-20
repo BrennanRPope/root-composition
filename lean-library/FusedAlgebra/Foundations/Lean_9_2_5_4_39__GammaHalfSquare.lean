@@ -245,7 +245,7 @@ theorem bell_square_near_quarter_pi (j : Nat) :
   have st := bell_area_square_between (1 + (j : Rat)) (natEnd_nonneg j)
   have eq := mul_congr (fracArea_equal_bellArea j) (fracArea_equal_bellArea j)
   have small : 1 / 4 * (2 * (1 + (1 + (j : Rat)) * (1 + (j : Rat)))⁻¹ * 4) ≤ 2 * (1 + (j : Rat))⁻¹ := by
-    have := ToInfinity.inv_le_inv_of_le (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith)
+    have := OrderedFieldFacts.inv_le_inv_of_le (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith)
       (show 1 + (j : Rat) ≤ 1 + (1 + (j : Rat)) * (1 + (j : Rat)) by have := OrderedFieldFacts.mul_nonneg hj hj; constructive_linarith)
     constructive_linarith
   have two0 : (0 : Rat) ≤ 2 * (1 + (j : Rat))⁻¹ := by
@@ -271,7 +271,7 @@ theorem bell_area_to_infinity_squared_equal_quarter_pi :
   refine ⟨j, ?_⟩
   have hjn := Rat.natCast_nonneg (a := j)
   have ip := OrderedFieldFacts.inv_pos_of_pos (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith)
-  have i1 := ToInfinity.inv_le_inv_of_le (show (0 : Rat) < 1 by decide) (show (1 : Rat) ≤ 1 + (j : Rat) by constructive_linarith)
+  have i1 := OrderedFieldFacts.inv_le_inv_of_le (show (0 : Rat) < 1 by decide) (show (1 : Rat) ≤ 1 + (j : Rat) by constructive_linarith)
   rw [show (1 : Rat)⁻¹ = 1 by decide +kernel] at i1
   rw [bell_tail_eq]
   have bt := bellTop_nonneg

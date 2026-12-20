@@ -1,319 +1,437 @@
--- Name note (Dec 8, 2026 review): The file does not prove that complex numbers are forced; that conclusion is
---  argued on the page. It proves three supporting facts: no fraction squares to −1, the quaternion pair has no
---  central quarter turn, and real two-cell matrices miss local tomography (plus octonions failing to group).
 /-
-  4.4.29.32 Why complex: the rungs ruled out, in Lean, with fraction parts
-  ========================================================================
+  4.4.29.32 Why complex: the rungs ruled out, in Lean, over the constructive reals
+  ===============================================================================
 
   Companion: topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md and
-  checks.py (W1 to W4). Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Every number here is a
-  fraction (`Rat`): no real numbers are used, in line with the finite, rational core (Brennan, Dec 7,
-  2026, on a call: a finite or rational core, with real-number models proved as its limit).
+  checks.py (W1 to W4). Core Lean only (no Mathlib), no `sorry`, and nothing here reaches `Classical.choice`.
 
-  Brennan (Dec 7, 2026, on a call): "I'd like to do both ... let's just go ahead and go with any
-  recommended work next", to proving in Lean that the axioms pick complex values (C82), which until
-  now was checked by numbers only.
+  The numbers are the constructive reals of page 9.2.5.4.54 (brackets of the choice-free fractions of page 9.2.5.7,
+  glued), and every algebraic fact is proved once for any commutative ring in which 2 has a half, so it holds for
+  them, for the fractions and for every rung's parts alike. No real-number type is used.
 
-  The claim (C82): with flagged axioms 6 and 7, axioms 1 to 3 pick complex values. The rungs to beat
-  are real, quaternion and octonion. checks.py ran four checks; this file proves three of them and
-  points to the fourth:
+  The claim (C82, core result 2.9): with core results 2.11 and 2.13 to 2.15 (axioms 6 and 7 until Dec 18, 2026),
+  axioms 1 to 3 pick complex values. The rungs to beat are real, quaternion and octonion. This file proves:
 
-    W1 octonions break the operation's grouping (axiom 1). Already proved:
-       `NumberJobs.oct_not_grouped`, `NumberJobs.no_grouped_home` (0.4.4.1).
+    W1 octonions break the operation's grouping (axiom 1): `NumberJobs.oct_not_grouped` (0.4.4.1).
 
-    W3 the shared quarter turn. The clock axioms give each system a quarter turn J with J·J = −1
-       (energy is a turning rate, C70; each point keeps its own zero, axiom 2), and sync (axiom 3)
-       asks two cells to share it, so it must sit in their joint values (axiom 7's product) and be
-       untouched by every turn made at either cell alone. Proved here:
-         reals: no fraction squares to −1, so a real cell has no quarter turn (`real_no_turn`);
-         quaternions: a quaternion that commutes with i and j is a plain number (`quat_central`),
-           and a joint value of two quaternion cells that commutes with i and j at each cell is a
-           plain number too (`pair_central`), so no quarter turn can be shared (`quat_pair_no_shared`);
-         complex: the quarter turn i at either cell commutes with every joint value and squares to −1
-           (`complex_pair_shared`), so complex cells can share one.
+    W3 the shared quarter turn. The clock axioms give each system a quarter turn J with J·J = −1, and sync asks two
+       cells to share it, so it sits in their joint values and is untouched by every turn made at either cell.
+         reals: no constructive real squares to −1 (`real_no_turn`, from page 9.2.5.4.54);
+         quaternions: a quaternion that commutes with i and j is a plain number (`quat_central`), and so is a joint
+           value of two quaternion cells that commutes with i and j at each cell (`pair_central`), so no quarter
+           turn can be shared (`quat_pair_no_shared`);
+         complex: i at either cell commutes with every joint value of two complex cells and squares to −1
+           (`complex_pair_shared`).
 
-    W2 reals hide a record. Two real cells (two rebits, Wootters 1990): the joint value Y⊗Y, with Y
-       the real quarter turn [[0, −1], [1, 0]], is symmetric and nonzero, yet every product of local
-       reads gives it weight exactly zero (`rebit_hidden`), so two joint states that differ by it look
-       the same to every local read: a record written nowhere. Over the complex numbers the same
-       direction is −σ_y⊗σ_y, a product of local reads (`hidden_is_local_over_complex`), so nothing hides.
+    W2 what local reads see.
+         reals hide a record: for two real cells the joint value Y⊗Y (Y the real quarter turn) is symmetric and
+           nonzero, yet every product of symmetric local reads weighs it zero (`rebit_hidden`);
+         over the complex numbers that direction is a product of local reads (`hidden_is_local_over_complex`);
+         complex cells hide nothing: a joint value of two complex cells that every product of local reads (the 16
+           products of the Pauli reads 1, σx, σy, σz at each cell) weighs zero is zero
+           (`local_reads_see_every_joint_value`). So the 16 numbers those reads return fix the joint value, which
+           for a Hermitian joint value is exactly its 16 real parameters: local tomography, 16 of 16.
 
     W4 the survivor gives one time and three space directions: `OneDial` (C47, 0.4.4 G3).
 
-  `rungs_picked` gathers W1 and W3 in one statement.
+  `rungs_picked` gathers W1 and W3 over the constructive reals.
 
-  Assumptions: the quarter turn J with J·J = −1 is the clock axioms' reading (3.1.8, C70), taken as
-  given here, not re-derived; "untouched by every local turn" is axiom 3's sync read as agreement
-  of neighbouring quarter turns (AXIOMS.md section 5); the joint is axiom 7's product, flagged. Only
-  i and j are used as local turns (k = i·j follows), which makes the theorems stronger. Not proved
-  here: that local reads of two complex cells reach every joint value (16 of 16, checked in
-  checks.py W2), and the parameter counts of W2 (10 joint, 9 reached for rebits) beyond the one
-  hidden direction exhibited.
+  Assumptions: the quarter turn J with J·J = −1 is the clock axioms' reading (3.1.8, C70), taken as given here;
+  "untouched by every local turn" is sync (axiom 3b) read as exact agreement of neighbouring quarter turns, which
+  docs/AXIOMS.md section 5 lists as open; the joint is core results 2.13 to 2.15's product. Only i and j are used as
+  local turns (k = i·j follows), which makes the theorems stronger.
 
-  Known vs new: the rung results are known (Frobenius 1878; Stueckelberg 1960; Wootters 1990; Hardy
-  2001; Baez 2012); the reading that the clock axioms plus sync supply the shared quarter turn is ours.
+  Known vs new: the rung results are known (Frobenius 1878; Stueckelberg 1960; Wootters 1990; Hardy 2001;
+  Baez 2012); local tomography for complex quantum theory is known (Hardy 2001; Masanes and Müller 2011); the
+  reading that the clock axioms plus sync supply the shared quarter turn is ours.
 -/
 
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
-import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals
 
 namespace WhyComplex
 
--- `sq_nonneg` (A fraction times itself is never negative): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+open Lean.Grind ComplexAnalysis LinearAlgebraCirc Moves.Limits.ComplexFromConstructiveReals
 
-/-- **Reals: no quarter turn.** No fraction squares to −1, so a cell of plain numbers has no J. -/
-theorem real_no_turn (c : Rat) : c * c ≠ -1 := by
-  have := Moves.Missing.sq_nonneg c; constructive_linarith
+/-- **Reals: no quarter turn.** No constructive real squares to −1, so a cell of plain numbers has no J. -/
+theorem real_no_turn (c : ConstructiveReal) : c * c ≠ -1 := mul_self_ne_neg_one c
 
-/-! ## Quaternions with fraction parts -/
+/-! ## Quaternions over any commutative ring -/
 
-/-- A quaternion w + x·i + y·j + z·k with fraction parts. -/
-structure Q where
-  w : Rat
-  x : Rat
-  y : Rat
-  z : Rat
-deriving DecidableEq
+section Quaternions
+variable {R : Type} [CommRing R]
+
+/-- A quaternion w + x·i + y·j + z·k with parts in R. -/
+structure Q (R : Type) where
+  w : R
+  x : R
+  y : R
+  z : R
 
 namespace Q
 
-@[ext] theorem ext {a b : Q} (hw : a.w = b.w) (hx : a.x = b.x) (hy : a.y = b.y) (hz : a.z = b.z) :
-    a = b := by cases a; cases b; simp_all
+omit [CommRing R] in
+@[ext] theorem ext {a b : Q R} (hw : a.w = b.w) (hx : a.x = b.x) (hy : a.y = b.y) (hz : a.z = b.z) :
+    a = b := by cases a; cases b; cases hw; cases hx; cases hy; cases hz; rfl
 
-instance : Add Q := ⟨fun a b => ⟨a.w + b.w, a.x + b.x, a.y + b.y, a.z + b.z⟩⟩
-instance : Sub Q := ⟨fun a b => ⟨a.w - b.w, a.x - b.x, a.y - b.y, a.z - b.z⟩⟩
-instance : Neg Q := ⟨fun a => ⟨-a.w, -a.x, -a.y, -a.z⟩⟩
+instance : Add (Q R) := ⟨fun a b => ⟨a.w + b.w, a.x + b.x, a.y + b.y, a.z + b.z⟩⟩
+instance : Sub (Q R) := ⟨fun a b => ⟨a.w - b.w, a.x - b.x, a.y - b.y, a.z - b.z⟩⟩
 /-- Hamilton's product. -/
-instance : Mul Q := ⟨fun a b =>
+instance : Mul (Q R) := ⟨fun a b =>
   ⟨a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
    a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
    a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
    a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w⟩⟩
 
 /-- A plain number as a quaternion. -/
-def num (r : Rat) : Q := ⟨r, 0, 0, 0⟩
-def one : Q := num 1
-def zero : Q := num 0
-def qi : Q := ⟨0, 1, 0, 0⟩
-def qj : Q := ⟨0, 0, 1, 0⟩
+def num (r : R) : Q R := ⟨r, 0, 0, 0⟩
+/-- The quaternion 1. -/
+def one : Q R := num 1
+/-- The quaternion 0. -/
+def zero : Q R := num 0
+/-- The unit i. -/
+def qi : Q R := ⟨0, 1, 0, 0⟩
+/-- The unit j. -/
+def qj : Q R := ⟨0, 0, 1, 0⟩
 
-@[simp] theorem add_w (a b : Q) : (a + b).w = a.w + b.w := rfl
-@[simp] theorem add_x (a b : Q) : (a + b).x = a.x + b.x := rfl
-@[simp] theorem add_y (a b : Q) : (a + b).y = a.y + b.y := rfl
-@[simp] theorem add_z (a b : Q) : (a + b).z = a.z + b.z := rfl
-@[simp] theorem sub_w (a b : Q) : (a - b).w = a.w - b.w := rfl
-@[simp] theorem sub_x (a b : Q) : (a - b).x = a.x - b.x := rfl
-@[simp] theorem sub_y (a b : Q) : (a - b).y = a.y - b.y := rfl
-@[simp] theorem sub_z (a b : Q) : (a - b).z = a.z - b.z := rfl
-@[simp] theorem neg_w (a : Q) : (-a).w = -a.w := rfl
-@[simp] theorem neg_x (a : Q) : (-a).x = -a.x := rfl
-@[simp] theorem neg_y (a : Q) : (-a).y = -a.y := rfl
-@[simp] theorem neg_z (a : Q) : (-a).z = -a.z := rfl
-@[simp] theorem mul_w (a b : Q) : (a * b).w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z := rfl
-@[simp] theorem mul_x (a b : Q) : (a * b).x = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y := rfl
-@[simp] theorem mul_y (a b : Q) : (a * b).y = a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x := rfl
-@[simp] theorem mul_z (a b : Q) : (a * b).z = a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w := rfl
+theorem add_w (a b : Q R) : (a + b).w = a.w + b.w := rfl
+theorem add_x (a b : Q R) : (a + b).x = a.x + b.x := rfl
+theorem add_y (a b : Q R) : (a + b).y = a.y + b.y := rfl
+theorem add_z (a b : Q R) : (a + b).z = a.z + b.z := rfl
+theorem sub_w (a b : Q R) : (a - b).w = a.w - b.w := rfl
+theorem sub_x (a b : Q R) : (a - b).x = a.x - b.x := rfl
+theorem sub_y (a b : Q R) : (a - b).y = a.y - b.y := rfl
+theorem sub_z (a b : Q R) : (a - b).z = a.z - b.z := rfl
+theorem mul_w (a b : Q R) : (a * b).w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z := rfl
+theorem mul_x (a b : Q R) : (a * b).x = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y := rfl
+theorem mul_y (a b : Q R) : (a * b).y = a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x := rfl
+theorem mul_z (a b : Q R) : (a * b).z = a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w := rfl
 
 end Q
 
 open Q
 
-/-- **A quaternion that commutes with i and j is a plain number.** The centre of the quaternions is
-the real line (here, the fractions). -/
-theorem quat_central (q : Q) (hi : q * qi = qi * q) (hj : q * qj = qj * q) : q = num q.w := by
-  have h1 := congrArg Q.y hi; have h2 := congrArg Q.z hi; have h3 := congrArg Q.z hj
-  simp [qi, qj] at h1 h2 h3
-  ext <;> simp [num] <;> constructive_linarith
+/-- **A quaternion that commutes with i and j is a plain number.** The centre of the quaternions is the line of
+plain numbers. Needs only that 2 has a half. -/
+theorem quat_central {h : R} (h2 : 2 * h = 1) (q : Q R) (hi : q * qi = qi * q) (hj : q * qj = qj * q) :
+    q = num q.w := by
+  have fx : q.x = 0 := eq_zero_of_sub_eq_two_mul h2 (congrArg Q.z hj)
+    (by simp only [Q.mul_z, Q.qj]; constructive_ring)
+  have fy : q.y = 0 := eq_zero_of_sub_eq_two_mul h2 (congrArg Q.z hi).symm
+    (by simp only [Q.mul_z, Q.qi]; constructive_ring)
+  have fz : q.z = 0 := eq_zero_of_sub_eq_two_mul h2 (congrArg Q.y hi)
+    (by simp only [Q.mul_y, Q.qi]; constructive_ring)
+  exact Q.ext rfl fx fy fz
 
 /-! ## Two quaternion cells
 
-A joint value of two quaternion cells is written with the first cell's units 1, i, j, k and a
-quaternion coefficient for the second cell: X = 1⊗X.w + i⊗X.x + j⊗X.y + k⊗X.z. Units of the two
-cells commute with each other, so the product follows Hamilton's table on the first cell's units and
-multiplies the coefficients in order. This is the real tensor product of axiom 7. -/
+A joint value of two quaternion cells is written with the first cell's units 1, i, j, k and a quaternion
+coefficient for the second cell: X = 1⊗X.w + i⊗X.x + j⊗X.y + k⊗X.z. Units of the two cells commute with each
+other, so the product follows Hamilton's table on the first cell's units and multiplies the coefficients in
+order. This is the real tensor product of core results 2.13 to 2.15. -/
 
 /-- A joint value of two quaternion cells. -/
-structure QQ where
-  w : Q
-  x : Q
-  y : Q
-  z : Q
+structure QQ (R : Type) where
+  w : Q R
+  x : Q R
+  y : Q R
+  z : Q R
 
 namespace QQ
 
-@[ext] theorem ext {a b : QQ} (hw : a.w = b.w) (hx : a.x = b.x) (hy : a.y = b.y) (hz : a.z = b.z) :
-    a = b := by cases a; cases b; simp_all
+omit [CommRing R] in
+@[ext] theorem ext {a b : QQ R} (hw : a.w = b.w) (hx : a.x = b.x) (hy : a.y = b.y) (hz : a.z = b.z) :
+    a = b := by cases a; cases b; cases hw; cases hx; cases hy; cases hz; rfl
 
 /-- The product of two joint values. -/
-instance : Mul QQ := ⟨fun a b =>
+instance : Mul (QQ R) := ⟨fun a b =>
   ⟨a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
    a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
    a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
    a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w⟩⟩
 
-@[simp] theorem mul_w (a b : QQ) : (a * b).w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z := rfl
-@[simp] theorem mul_x (a b : QQ) : (a * b).x = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y := rfl
-@[simp] theorem mul_y (a b : QQ) : (a * b).y = a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x := rfl
-@[simp] theorem mul_z (a b : QQ) : (a * b).z = a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w := rfl
+theorem mul_w (a b : QQ R) : (a * b).w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z := rfl
+theorem mul_x (a b : QQ R) : (a * b).x = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y := rfl
+theorem mul_y (a b : QQ R) : (a * b).y = a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x := rfl
+theorem mul_z (a b : QQ R) : (a * b).z = a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w := rfl
 
-/-- i at the first cell (i⊗1) and j at the first cell (j⊗1). -/
-def iA : QQ := ⟨Q.zero, Q.one, Q.zero, Q.zero⟩
-def jA : QQ := ⟨Q.zero, Q.zero, Q.one, Q.zero⟩
-/-- i at the second cell (1⊗i) and j at the second cell (1⊗j). -/
-def iB : QQ := ⟨Q.qi, Q.zero, Q.zero, Q.zero⟩
-def jB : QQ := ⟨Q.qj, Q.zero, Q.zero, Q.zero⟩
+/-- i at the first cell (i⊗1). -/
+def iA : QQ R := ⟨Q.zero, Q.one, Q.zero, Q.zero⟩
+/-- j at the first cell (j⊗1). -/
+def jA : QQ R := ⟨Q.zero, Q.zero, Q.one, Q.zero⟩
+/-- i at the second cell (1⊗i). -/
+def iB : QQ R := ⟨Q.qi, Q.zero, Q.zero, Q.zero⟩
+/-- j at the second cell (1⊗j). -/
+def jB : QQ R := ⟨Q.qj, Q.zero, Q.zero, Q.zero⟩
 /-- A plain number r as a joint value (r·1⊗1). -/
-def num (r : Rat) : QQ := ⟨Q.num r, Q.zero, Q.zero, Q.zero⟩
+def num (r : R) : QQ R := ⟨Q.num r, Q.zero, Q.zero, Q.zero⟩
 
 end QQ
 
 open QQ
 
-/-- **A joint value of two quaternion cells that commutes with i and j at each cell is a plain
-number.** The centre of the quaternion pair is the real line. -/
-theorem pair_central (X : QQ) (h1 : X * iA = iA * X) (h2 : X * jA = jA * X)
+/-- **A joint value of two quaternion cells that commutes with i and j at each cell is a plain number.** The
+centre of the quaternion pair is the line of plain numbers. Each of the fifteen other parts is forced to 0 by one
+of the four commuting conditions, read at one place, where its two sides differ by twice that part. -/
+theorem pair_central {h : R} (half : 2 * h = 1) (X : QQ R) (h1 : X * iA = iA * X) (h2 : X * jA = jA * X)
     (h3 : X * iB = iB * X) (h4 : X * jB = jB * X) : X = QQ.num X.w.w := by
-  -- commuting with i and j at the first cell clears the i, j, k slots
-  have a1 := congrArg QQ.y h1; have a2 := congrArg QQ.z h1; have a3 := congrArg QQ.z h2
-  have a4 := congrArg QQ.w h3; have a5 := congrArg QQ.w h4
-  simp [iA, jA, iB, jB, Q.one, Q.zero, Q.num] at a1 a2 a3 a4 a5
-  have b1 := congrArg Q.w a1; have b2 := congrArg Q.x a1; have b3 := congrArg Q.y a1
-  have b4 := congrArg Q.z a1
-  have c1 := congrArg Q.w a2; have c2 := congrArg Q.x a2; have c3 := congrArg Q.y a2
-  have c4 := congrArg Q.z a2
-  have d1 := congrArg Q.w a3; have d2 := congrArg Q.x a3; have d3 := congrArg Q.y a3
-  have d4 := congrArg Q.z a3
-  have e2 := congrArg Q.y a4; have e3 := congrArg Q.z a4; have e4 := congrArg Q.z a5
-  simp [Q.qi, Q.qj] at b1 b2 b3 b4 c1 c2 c3 c4 d1 d2 d3 d4 e2 e3 e4
-  ext <;> simp [QQ.num, Q.num, Q.zero] <;> constructive_linarith
+  have fwx : X.w.x = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.w.z) h4) (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fwy : X.w.y = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.w.z) h3).symm (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fwz : X.w.z = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.w.y) h3) (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fxw : X.x.w = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.z.w) h2) (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fxx : X.x.x = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.z.x) h2) (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fxy : X.x.y = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.z.y) h2) (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fxz : X.x.z = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.z.z) h2) (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fyw : X.y.w = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.z.w) h1).symm (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fyx : X.y.x = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.z.x) h1).symm (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fyy : X.y.y = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.z.y) h1).symm (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fyz : X.y.z = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.z.z) h1).symm (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fzw : X.z.w = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.y.w) h1) (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fzx : X.z.x = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.y.x) h1) (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fzy : X.z.y = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.y.y) h1) (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
+  have fzz : X.z.z = 0 := eq_zero_of_sub_eq_two_mul half (congrArg (fun Y : QQ R => Y.y.z) h1) (by simp only [QQ.mul_w, QQ.mul_x, QQ.mul_y, QQ.mul_z, Q.mul_w, Q.mul_x, Q.mul_y, Q.mul_z, Q.sub_w, Q.sub_x, Q.sub_y, Q.sub_z, Q.add_w, Q.add_x, Q.add_y, Q.add_z, QQ.iA, QQ.jA, QQ.iB, QQ.jB, Q.zero, Q.one, Q.num, Q.qi, Q.qj]; constructive_ring)
 
-/-- **Quaternion cells can't share a quarter turn.** No joint value of two quaternion cells that is
-untouched by the turns i and j at either cell squares to −1. -/
-theorem quat_pair_no_shared (J : QQ) (h1 : J * iA = iA * J) (h2 : J * jA = jA * J)
-    (h3 : J * iB = iB * J) (h4 : J * jB = jB * J) : J * J ≠ QQ.num (-1) := by
+  exact QQ.ext (Q.ext rfl fwx fwy fwz) (Q.ext fxw fxx fxy fxz) (Q.ext fyw fyx fyy fyz) (Q.ext fzw fzx fzy fzz)
+
+/-- **Quaternion cells can't share a quarter turn.** Where no plain number squares to −1, no joint value of two
+quaternion cells that is untouched by the turns i and j at either cell squares to −1. -/
+theorem quat_pair_no_shared {h : R} (h2 : 2 * h = 1) (hR : ∀ c : R, c * c ≠ -1) (J : QQ R)
+    (h1 : J * iA = iA * J) (h2' : J * jA = jA * J) (h3 : J * iB = iB * J) (h4 : J * jB = jB * J) :
+    J * J ≠ QQ.num (-1) := by
   intro hJ
-  have hc := pair_central J h1 h2 h3 h4
+  have hc := pair_central h2 J h1 h2' h3 h4
   rw [hc] at hJ
-  have := congrArg (fun X : QQ => X.w.w) hJ
-  simp [QQ.num, Q.num, Q.zero] at this
-  exact real_no_turn J.w.w (by constructive_linarith)
+  have e := congrArg (fun X : QQ R => X.w.w) hJ
+  simp only [QQ.mul_w, Q.mul_w, Q.sub_w, QQ.num, Q.num, Q.zero] at e
+  exact hR J.w.w (by rw [← e]; constructive_ring)
 
-/-! ## Two complex cells -/
+end Quaternions
 
-/-- A complex number with fraction parts. -/
-structure C where
-  re : Rat
-  im : Rat
+/-! ## Two complex cells
 
-namespace C
-@[ext] theorem ext {a b : C} (h1 : a.re = b.re) (h2 : a.im = b.im) : a = b := by
-  cases a; cases b; simp_all
-instance : Mul C := ⟨fun a b => ⟨a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re⟩⟩
-instance : Add C := ⟨fun a b => ⟨a.re + b.re, a.im + b.im⟩⟩
-instance : Sub C := ⟨fun a b => ⟨a.re - b.re, a.im - b.im⟩⟩
-@[simp] theorem mul_re (a b : C) : (a * b).re = a.re * b.re - a.im * b.im := rfl
-@[simp] theorem mul_im (a b : C) : (a * b).im = a.re * b.im + a.im * b.re := rfl
-@[simp] theorem add_re (a b : C) : (a + b).re = a.re + b.re := rfl
-@[simp] theorem add_im (a b : C) : (a + b).im = a.im + b.im := rfl
-@[simp] theorem sub_re (a b : C) : (a - b).re = a.re - b.re := rfl
-@[simp] theorem sub_im (a b : C) : (a - b).im = a.im - b.im := rfl
-end C
+A joint value of two complex cells is a complex number whose parts are complex numbers, X = 1⊗X.re + i⊗X.im,
+with the second cell's values as coefficients: `Cx (Cx R)`, a commutative ring (page 7.2.2), the real tensor
+product of core results 2.13 to 2.15. -/
 
-/-- A joint value of two complex cells: X = 1⊗X.w + i⊗X.x with complex coefficients for the second
-cell (the real tensor product of axiom 7). -/
-structure CC where
-  w : C
-  x : C
+section ComplexPair
+variable {R : Type} [CommRing R]
 
-namespace CC
-@[ext] theorem ext {a b : CC} (h1 : a.w = b.w) (h2 : a.x = b.x) : a = b := by
-  cases a; cases b; simp_all
-instance : Mul CC := ⟨fun a b => ⟨a.w * b.w - a.x * b.x, a.w * b.x + a.x * b.w⟩⟩
-@[simp] theorem mul_w (a b : CC) : (a * b).w = a.w * b.w - a.x * b.x := rfl
-@[simp] theorem mul_x (a b : CC) : (a * b).x = a.w * b.x + a.x * b.w := rfl
-/-- i at the first cell, i at the second cell, and −1. -/
-def iA : CC := ⟨⟨0, 0⟩, ⟨1, 0⟩⟩
-def iB : CC := ⟨⟨0, 1⟩, ⟨0, 0⟩⟩
-def negOne : CC := ⟨⟨-1, 0⟩, ⟨0, 0⟩⟩
-end CC
+/-- i at the first cell, i⊗1. -/
+def iA : Cx (Cx R) := Cx.I
+/-- i at the second cell, 1⊗i. -/
+def iB : Cx (Cx R) := Cx.ofReal Cx.I
 
-/-- **Complex cells can share a quarter turn.** The turn i at the first cell commutes with every
-joint value of two complex cells and squares to −1; so does i at the second cell. Sync (axiom 3)
-then makes the two one (checks.py W2). -/
+/-- **Complex cells can share a quarter turn.** The turn i at the first cell commutes with every joint value of two
+complex cells and squares to −1; so does i at the second cell. Sync (axiom 3b) then makes the two one. -/
 theorem complex_pair_shared :
-    (∀ X : CC, X * CC.iA = CC.iA * X) ∧ CC.iA * CC.iA = CC.negOne ∧
-    (∀ X : CC, X * CC.iB = CC.iB * X) ∧ CC.iB * CC.iB = CC.negOne := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro X; ext <;> simp [CC.iA] <;> constructive_ring
-  · ext <;> simp [CC.iA, CC.negOne] <;> constructive_ring
-  · intro X; ext <;> simp [CC.iB] <;> constructive_ring
-  · ext <;> simp [CC.iB, CC.negOne] <;> constructive_ring
+    (∀ X : Cx (Cx R), X * iA = iA * X) ∧ (iA : Cx (Cx R)) * iA = -1 ∧
+    (∀ X : Cx (Cx R), X * iB = iB * X) ∧ (iB : Cx (Cx R)) * iB = -1 := by
+  refine ⟨fun X => by constructive_ring, Cx.I_mul_I_eq_neg_one, fun X => by constructive_ring, ?_⟩
+  apply Cx.ext'
+  · show Cx.I * Cx.I - 0 * 0 = -1
+    rw [Cx.I_mul_I_eq_neg_one]; constructive_ring
+  · show Cx.I * 0 + 0 * Cx.I = -0
+    constructive_ring
 
-/-! ## W2: two real cells hide a record -/
+end ComplexPair
 
-/-- A 2 × 2 real matrix with fraction entries, by its four entries. -/
-abbrev M2 := Fin 2 → Fin 2 → Rat
-/-- A 4 × 4 joint matrix of two cells, indexed by (row at A, column at A, row at B, column at B). -/
-abbrev M4 := Fin 2 → Fin 2 → Fin 2 → Fin 2 → Rat
+/-! ## W2: what products of local reads see
 
-/-- The joint matrix of a read at A and a read at B (the Kronecker product). -/
-def kron (A B : M2) : M4 := fun i j k l => A i j * B k l
-/-- Sum over the two values of an index. -/
-def s2 (f : Fin 2 → Rat) : Rat := f 0 + f 1
-/-- The weight a joint state P gives a joint read R: the trace of their product, written for
-symmetric matrices as the sum of entry-by-entry products. -/
-def weight (P R : M4) : Rat :=
-  s2 fun i => s2 fun j => s2 fun k => s2 fun l => P i j k l * R i j k l
+A joint value of two cells is a 2×2 table of 2×2 blocks (`M2 (M2 S)`): block (i, j) belongs to the first cell's
+row i and column j, and the entry (k, l) inside it to the second cell's. A read at each cell gives the joint read
+`kron A B`, whose block (i, j) is A's entry (i, j) times B. A joint value P weighs a joint read E by the trace of
+their product, Σ P(i, j, k, l)·E(j, i, l, k) (`trProd`). -/
 
-/-- The real quarter turn Y = [[0, −1], [1, 0]]: Y·Y = −1. -/
-def Y : M2 := fun i j => if i = 0 ∧ j = 1 then -1 else if i = 1 ∧ j = 0 then 1 else 0
+section LocalReads
+variable {S : Type} [CommRing S]
 
-/-- **Two real cells hide a record (W2).** The joint value Y⊗Y is symmetric (as a joint matrix, its
-entry at (i, j, k, l) equals the one at (j, i, l, k)) and nonzero, yet every product of symmetric
-local reads gives it weight zero: adding it to a joint state changes no local read at all. -/
+/-- The joint read of a read at each cell (the Kronecker product A ⊗ B). -/
+def kron (A B : M2 S) : M2 (M2 S) := ⟨M2.smul A.a B, M2.smul A.b B, M2.smul A.c B, M2.smul A.d B⟩
+
+/-- The trace of a product of two 2×2 tables: tr(M·N). -/
+def tdot (M N : M2 S) : S := M.a * N.a + M.b * N.c + M.c * N.b + M.d * N.d
+
+/-- **The weight a joint value gives a joint read**: the trace of their product, tr(P·E). -/
+def trProd (P E : M2 (M2 S)) : S := tdot P.a E.a + tdot P.b E.c + tdot P.c E.b + tdot P.d E.d
+
+/-- The joint value that is 0 everywhere. -/
+def jointZero : M2 (M2 S) := ⟨M2.zero, M2.zero, M2.zero, M2.zero⟩
+
+/-- A scale on the first cell's read comes out of the weight. -/
+theorem trProd_kron_smul_left (P : M2 (M2 S)) (c : S) (A B : M2 S) :
+    trProd P (kron (M2.smul c A) B) = c * trProd P (kron A B) := by
+  simp only [trProd, tdot, kron, M2.smul]; constructive_ring
+
+/-- A scale on the second cell's read comes out of the weight. -/
+theorem trProd_kron_smul_right (P : M2 (M2 S)) (c : S) (A B : M2 S) :
+    trProd P (kron A (M2.smul c B)) = c * trProd P (kron A B) := by
+  simp only [trProd, tdot, kron, M2.smul]; constructive_ring
+
+/-- The real reads at a cell: 1, σx, the real quarter turn Y = [[0, 1], [−1, 0]] and σz. -/
+def readOne : M2 S := M2.one
+/-- σx = [[0, 1], [1, 0]]. -/
+def readX : M2 S := ⟨0, 1, 1, 0⟩
+/-- The real quarter turn Y = [[0, 1], [−1, 0]], Y·Y = −1. -/
+def readY : M2 S := ⟨0, 1, -1, 0⟩
+/-- σz = [[1, 0], [0, −1]]. -/
+def readZ : M2 S := ⟨1, 0, 0, -1⟩
+
+/-- **Two real cells hide a record (W2).** The joint value Y⊗Y is symmetric (its entry at (i, j, k, l) equals the one
+at (j, i, l, k)) and nonzero wherever 1 ≠ 0, yet every product of symmetric local reads gives it weight zero:
+adding it to a joint state changes no local read at all. -/
 theorem rebit_hidden :
-    (∀ i j k l, kron Y Y i j k l = kron Y Y j i l k) ∧ kron Y Y 0 1 0 1 ≠ 0 ∧
-    ∀ A B : M2, A 0 1 = A 1 0 → B 0 1 = B 1 0 → weight (kron Y Y) (kron A B) = 0 := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro i j k l
-    match i, j, k, l with
-    | 0, 0, _, _ => simp [kron, Y]
-    | 1, 1, _, _ => simp [kron, Y]
-    | 0, 1, 0, 0 => simp [kron, Y]
-    | 0, 1, 1, 1 => simp [kron, Y]
-    | 0, 1, 0, 1 => simp [kron, Y] <;> constructive_ring
-    | 0, 1, 1, 0 => simp [kron, Y]
-    | 1, 0, 0, 0 => simp [kron, Y]
-    | 1, 0, 1, 1 => simp [kron, Y]
-    | 1, 0, 0, 1 => simp [kron, Y]
-    | 1, 0, 1, 0 => simp [kron, Y] <;> constructive_ring
-  · simp [kron, Y]; constructive_linarith
+    (kron (readY : M2 S) readY).a = (kron (readY : M2 S) readY).a ∧
+    (kron (readY : M2 S) readY).b = M2.transpose (kron (readY : M2 S) readY).c ∧
+    (kron (readY : M2 S) readY).b.b = 1 ∧
+    ∀ A B : M2 S, A.b = A.c → B.b = B.c → trProd (kron readY readY) (kron A B) = 0 := by
+  refine ⟨rfl, ?_, ?_, ?_⟩
+  · apply M2.ext' <;> simp only [kron, M2.smul, M2.transpose, readY] <;> constructive_ring
+  · show (1 : S) * 1 = 1; constructive_ring
   · intro A B hA hB
-    simp [weight, s2, kron, Y]
+    simp only [trProd, tdot, kron, M2.smul, readY]
     rw [hA, hB]; constructive_ring
 
-/-- **Over the complex numbers nothing hides.** The same direction is a product of local reads:
-with σ_y = −i·Y (Hermitian), Y⊗Y = (i·σ_y)⊗(i·σ_y) = −σ_y⊗σ_y, since i·i = −1. Stated on the
-scalars: for any entries a, b of σ_y at A and B, (i·a)(i·b) = −(a·b). -/
-theorem hidden_is_local_over_complex (a b : C) :
-    (⟨0, 1⟩ * a) * (⟨0, 1⟩ * b) = (⟨-1, 0⟩ : C) * (a * b) := by
-  ext <;> simp <;> constructive_ring
+end LocalReads
+
+section ComplexReads
+variable {R : Type} [CommRing R]
+
+/-- **Over the complex numbers nothing hides there.** The same direction is a product of local reads:
+with σ_y = −i·Y, Y⊗Y = (i·σ_y)⊗(i·σ_y) = −σ_y⊗σ_y, since i·i = −1. Stated on the scalars: for any entries a, b of
+σ_y at A and B, (i·a)(i·b) = −(a·b). -/
+theorem hidden_is_local_over_complex (a b : Cx R) : (Cx.I * a) * (Cx.I * b) = -(a * b) := by
+  calc (Cx.I * a) * (Cx.I * b) = (Cx.I * Cx.I) * (a * b) := by constructive_ring
+    _ = -(a * b) := by rw [Cx.I_mul_I_eq_neg_one]; constructive_ring
+
+/-- σy = [[0, −i], [i, 0]], the Hermitian read the real quarter turn becomes over the complex numbers. -/
+def readSigmaY : M2 (Cx R) := ⟨0, -Cx.I, Cx.I, 0⟩
+
+/-- **The Pauli reads** 1, σx, σy, σz at a cell: the Hermitian 2×2 reads. -/
+def pauli : Fin 4 → M2 (Cx R)
+  | ⟨0, _⟩ => readOne
+  | ⟨1, _⟩ => readX
+  | ⟨2, _⟩ => readSigmaY
+  | _ => readZ
+
+/-- The real quarter turn is i times σy: Y = i·σy. -/
+theorem readY_eq : (readY : M2 (Cx R)) = M2.smul Cx.I readSigmaY := by
+  apply M2.ext'
+  · show (0 : Cx R) = Cx.I * 0; constructive_ring
+  · show (1 : Cx R) = Cx.I * -Cx.I
+    calc (1 : Cx R) = -(Cx.I * Cx.I) := by rw [Cx.I_mul_I_eq_neg_one]; constructive_ring
+      _ = Cx.I * -Cx.I := by constructive_ring
+  · show (-1 : Cx R) = Cx.I * Cx.I; rw [Cx.I_mul_I_eq_neg_one]
+  · show (0 : Cx R) = Cx.I * 0; constructive_ring
+
+/-- **Complex cells hide nothing (local tomography, 16 of 16).** A joint value of two complex cells that every
+product of local Pauli reads weighs zero is zero. So the 16 weights of the 16 products of local reads fix a joint
+value of two complex cells completely; for a Hermitian joint value they are its 16 real parameters, all reached.
+Needs only that 2 has a half.
+    Proof: each entry of the joint value, times 4, is a signed sum of four of the weights against products of the
+real reads 1, σx, Y and σz (the reads form a basis whose traces are ±2), and Y = i·σy turns the σy weights into
+these. -/
+theorem local_reads_see_every_joint_value {h : R} (h2 : 2 * h = 1) (D : M2 (M2 (Cx R)))
+    (hw : ∀ a b : Fin 4, trProd D (kron (pauli a) (pauli b)) = 0) : D = jointZero := by
+  have h2c : (2 : Cx R) * Cx.ofReal h = 1 := Cx.ext'
+    (by show (2 : R) * h - 0 * 0 = 1; rw [h2]; constructive_ring) (by show (2 : R) * 0 + 0 * h = 0; constructive_ring)
+  have sy : ∀ A : M2 (Cx R), trProd D (kron readY A) = Cx.I * trProd D (kron readSigmaY A) := fun A => by
+    rw [readY_eq, trProd_kron_smul_left]
+  have sy' : ∀ A : M2 (Cx R), trProd D (kron A readY) = Cx.I * trProd D (kron A readSigmaY) := fun A => by
+    rw [readY_eq, trProd_kron_smul_right]
+  have z00 : trProd D (kron readOne readOne) = 0 := hw 0 0
+  have z01 : trProd D (kron readOne readX) = 0 := hw 0 1
+  have z03 : trProd D (kron readOne readZ) = 0 := hw 0 3
+  have z10 : trProd D (kron readX readOne) = 0 := hw 1 0
+  have z11 : trProd D (kron readX readX) = 0 := hw 1 1
+  have z13 : trProd D (kron readX readZ) = 0 := hw 1 3
+  have z30 : trProd D (kron readZ readOne) = 0 := hw 3 0
+  have z31 : trProd D (kron readZ readX) = 0 := hw 3 1
+  have z33 : trProd D (kron readZ readZ) = 0 := hw 3 3
+  have z02 : trProd D (kron readOne readY) = 0 := by
+    rw [sy']; have : trProd D (kron readOne readSigmaY) = 0 := hw 0 2; rw [this]; constructive_ring
+  have z12 : trProd D (kron readX readY) = 0 := by
+    rw [sy']; have : trProd D (kron readX readSigmaY) = 0 := hw 1 2; rw [this]; constructive_ring
+  have z32 : trProd D (kron readZ readY) = 0 := by
+    rw [sy']; have : trProd D (kron readZ readSigmaY) = 0 := hw 3 2; rw [this]; constructive_ring
+  have z20 : trProd D (kron readY readOne) = 0 := by
+    rw [sy]; have : trProd D (kron readSigmaY readOne) = 0 := hw 2 0; rw [this]; constructive_ring
+  have z21 : trProd D (kron readY readX) = 0 := by
+    rw [sy]; have : trProd D (kron readSigmaY readX) = 0 := hw 2 1; rw [this]; constructive_ring
+  have z23 : trProd D (kron readY readZ) = 0 := by
+    rw [sy]; have : trProd D (kron readSigmaY readZ) = 0 := hw 2 3; rw [this]; constructive_ring
+  have z22 : trProd D (kron readY readY) = 0 := by
+    rw [sy, sy']; have : trProd D (kron readSigmaY readSigmaY) = 0 := hw 2 2; rw [this]; constructive_ring
+  have eaa : (4 : Cx R) * D.a.a = trProd D (kron readOne readOne) + trProd D (kron readOne readZ) + trProd D (kron readZ readOne) + trProd D (kron readZ readZ) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z00, z03, z30, z33] at eaa
+  have eab : (4 : Cx R) * D.a.b = trProd D (kron readOne readX) - trProd D (kron readOne readY) + trProd D (kron readZ readX) - trProd D (kron readZ readY) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z01, z02, z31, z32] at eab
+  have eac : (4 : Cx R) * D.a.c = trProd D (kron readOne readX) + trProd D (kron readOne readY) + trProd D (kron readZ readX) + trProd D (kron readZ readY) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z01, z02, z31, z32] at eac
+  have ead : (4 : Cx R) * D.a.d = trProd D (kron readOne readOne) - trProd D (kron readOne readZ) + trProd D (kron readZ readOne) - trProd D (kron readZ readZ) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z00, z03, z30, z33] at ead
+  have eba : (4 : Cx R) * D.b.a = trProd D (kron readX readOne) + trProd D (kron readX readZ) - trProd D (kron readY readOne) - trProd D (kron readY readZ) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z10, z13, z20, z23] at eba
+  have ebb : (4 : Cx R) * D.b.b = trProd D (kron readX readX) - trProd D (kron readX readY) - trProd D (kron readY readX) + trProd D (kron readY readY) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z11, z12, z21, z22] at ebb
+  have ebc : (4 : Cx R) * D.b.c = trProd D (kron readX readX) + trProd D (kron readX readY) - trProd D (kron readY readX) - trProd D (kron readY readY) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z11, z12, z21, z22] at ebc
+  have ebd : (4 : Cx R) * D.b.d = trProd D (kron readX readOne) - trProd D (kron readX readZ) - trProd D (kron readY readOne) + trProd D (kron readY readZ) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z10, z13, z20, z23] at ebd
+  have eca : (4 : Cx R) * D.c.a = trProd D (kron readX readOne) + trProd D (kron readX readZ) + trProd D (kron readY readOne) + trProd D (kron readY readZ) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z10, z13, z20, z23] at eca
+  have ecb : (4 : Cx R) * D.c.b = trProd D (kron readX readX) - trProd D (kron readX readY) + trProd D (kron readY readX) - trProd D (kron readY readY) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z11, z12, z21, z22] at ecb
+  have ecc : (4 : Cx R) * D.c.c = trProd D (kron readX readX) + trProd D (kron readX readY) + trProd D (kron readY readX) + trProd D (kron readY readY) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z11, z12, z21, z22] at ecc
+  have ecd : (4 : Cx R) * D.c.d = trProd D (kron readX readOne) - trProd D (kron readX readZ) + trProd D (kron readY readOne) - trProd D (kron readY readZ) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z10, z13, z20, z23] at ecd
+  have eda : (4 : Cx R) * D.d.a = trProd D (kron readOne readOne) + trProd D (kron readOne readZ) - trProd D (kron readZ readOne) - trProd D (kron readZ readZ) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z00, z03, z30, z33] at eda
+  have edb : (4 : Cx R) * D.d.b = trProd D (kron readOne readX) - trProd D (kron readOne readY) - trProd D (kron readZ readX) + trProd D (kron readZ readY) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z01, z02, z31, z32] at edb
+  have edc : (4 : Cx R) * D.d.c = trProd D (kron readOne readX) + trProd D (kron readOne readY) - trProd D (kron readZ readX) - trProd D (kron readZ readY) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z01, z02, z31, z32] at edc
+  have edd : (4 : Cx R) * D.d.d = trProd D (kron readOne readOne) - trProd D (kron readOne readZ) - trProd D (kron readZ readOne) + trProd D (kron readZ readZ) := by
+    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  rw [z00, z03, z30, z33] at edd
+  exact M2.ext' (M2.ext' (eq_zero_of_four_mul_eq_zero h2c (by rw [eaa]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [eab]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [eac]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ead]; constructive_ring)))
+    (M2.ext' (eq_zero_of_four_mul_eq_zero h2c (by rw [eba]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ebb]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ebc]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ebd]; constructive_ring)))
+    (M2.ext' (eq_zero_of_four_mul_eq_zero h2c (by rw [eca]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ecb]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ecc]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ecd]; constructive_ring)))
+    (M2.ext' (eq_zero_of_four_mul_eq_zero h2c (by rw [eda]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [edb]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [edc]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [edd]; constructive_ring)))
+
+
+end ComplexReads
 
 /-! ## The rungs, together -/
 
-/-- **The rungs picked (C82, W1 and W3).** Octonions break the operation's grouping, so no grouped
-system holds them (axiom 1); a real cell has no quarter turn; two quaternion cells can't share one
-that is untouched by the turns at either cell; two complex cells can. -/
+/-- **The rungs picked (C82, W1 and W3), over the constructive reals.** Octonions break the operation's grouping, so
+no grouped system holds them (axiom 1); a cell of constructive reals has no quarter turn; two quaternion cells with
+constructive-real parts can't share one that is untouched by the turns at either cell; two complex cells can. -/
 theorem rungs_picked :
     NumberJobs.ocirc (NumberJobs.ocirc NumberJobs.e1 NumberJobs.e2) NumberJobs.e4 ≠
       NumberJobs.ocirc NumberJobs.e1 (NumberJobs.ocirc NumberJobs.e2 NumberJobs.e4) ∧
-    (∀ c : Rat, c * c ≠ -1) ∧
-    (∀ J : QQ, J * QQ.iA = QQ.iA * J → J * QQ.jA = QQ.jA * J → J * QQ.iB = QQ.iB * J →
+    (∀ c : ConstructiveReal, c * c ≠ -1) ∧
+    (∀ J : QQ ConstructiveReal, J * QQ.iA = QQ.iA * J → J * QQ.jA = QQ.jA * J → J * QQ.iB = QQ.iB * J →
       J * QQ.jB = QQ.jB * J → J * J ≠ QQ.num (-1)) ∧
-    (∀ X : CC, X * CC.iA = CC.iA * X) ∧ CC.iA * CC.iA = CC.negOne :=
-  ⟨NumberJobs.oct_not_grouped, real_no_turn, quat_pair_no_shared,
+    (∀ X : Cx ConstructiveComplex, X * iA = iA * X) ∧ (iA : Cx ConstructiveComplex) * iA = -1 :=
+  ⟨NumberJobs.oct_not_grouped, real_no_turn,
+   fun J => quat_pair_no_shared two_mul_half real_no_turn J,
    complex_pair_shared.1, complex_pair_shared.2.1⟩
 
 end WhyComplex

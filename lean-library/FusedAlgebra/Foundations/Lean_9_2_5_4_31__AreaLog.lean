@@ -298,7 +298,7 @@ theorem inv_sub_rate_between {a b x : 𝕜} (ha : 0 < a) (hax : a ≤ x) (hxb : 
   have r1 := rises_zOf (yield_weak_bound_from_strict_bound ha) a x OrderedFieldFacts.le_refl hax hxb
   have r2 := rises_zOf (yield_weak_bound_from_strict_bound ha) x b hax hxb OrderedFieldFacts.le_refl
   have hp := pow_between (Moves.Missing.sq_nonneg (zOf x)) (sq_le_sqTop r1 r2) K
-  have hi := inv_le_inv_of_le ha hax
+  have hi := OrderedFieldFacts.inv_le_inv_of_le ha hax
   have hi0 := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos hx)
   have m1 : x⁻¹ * (zOf x * zOf x) ^ K ≤ a⁻¹ * (zOf x * zOf x) ^ K :=
     OrderedFieldFacts.mul_le_mul_of_nonneg_right hi hp.1
@@ -355,8 +355,8 @@ theorem slope_inv {a b : 𝕜} (ha : 0 < a) : SlopeBound (fun x => x⁻¹) a b (
   have e : x⁻¹ - y⁻¹ = x⁻¹ * y⁻¹ * (y - x) := by
     rw [show x⁻¹ * y⁻¹ * (y - x) = x⁻¹ * (y * y⁻¹) - (x * x⁻¹) * y⁻¹ by constructive_ring, hxw, hyw]
     constructive_ring
-  have b1 := Moves.Limits.ToInfinity.inv_le_inv_of_le ha hx
-  have b2 := Moves.Limits.ToInfinity.inv_le_inv_of_le ha (show a ≤ y by constructive_linarith)
+  have b1 := OrderedFieldFacts.inv_le_inv_of_le ha hx
+  have b2 := OrderedFieldFacts.inv_le_inv_of_le ha (show a ≤ y by constructive_linarith)
   have m1 : x⁻¹ * y⁻¹ ≤ a⁻¹ * y⁻¹ := OrderedFieldFacts.mul_le_mul_of_nonneg_right b1 iy
   have m2 : a⁻¹ * y⁻¹ ≤ a⁻¹ * a⁻¹ := OrderedFieldFacts.mul_le_mul_of_nonneg_left b2 ia
   have hd : (0 : 𝕜) ≤ y - x := by constructive_linarith

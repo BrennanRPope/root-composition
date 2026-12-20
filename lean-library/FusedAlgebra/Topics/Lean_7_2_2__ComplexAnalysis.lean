@@ -262,6 +262,116 @@ theorem double_wall_adds (c a b : R) :
   intro N D; simp only [N, D]; constructive_ring
 
 end Ring
+/-! ## 4b. Complex numbers form a commutative ring
+
+The record's sums and products, with negation, numerals and powers, satisfy every ring law, so `Cx R` is a
+`Lean.Grind.CommRing` whenever `R` is: `z + w`, `z * w` and `constructive_ring` work on complex numbers as on any
+ring. Each law is the matching law of the parts, checked by `constructive_ring`; nothing reaches `Classical.choice`.
+Conjugation flips the imaginary part; a number times its conjugate is its squared size. -/
+
+section CxRing
+variable {R : Type} [Lean.Grind.CommRing R]
+open Lean.Grind
+attribute [local instance] Semiring.natCast Ring.intCast
+
+namespace Cx
+instance : Add (Cx R) := ⟨add⟩
+instance : Mul (Cx R) := ⟨mul⟩
+instance : Neg (Cx R) := ⟨fun z => ⟨-z.re, -z.im⟩⟩
+instance : Sub (Cx R) := ⟨sub⟩
+instance : NatCast (Cx R) := ⟨fun n => ⟨n, 0⟩⟩
+instance : IntCast (Cx R) := ⟨fun i => ⟨i, 0⟩⟩
+instance (n : Nat) : OfNat (Cx R) n := ⟨⟨OfNat.ofNat n, 0⟩⟩
+/-- Whole powers by repeated products. -/
+def npow (z : Cx R) : Nat → Cx R
+  | 0 => one
+  | n + 1 => mul (npow z n) z
+instance : HPow (Cx R) Nat (Cx R) := ⟨npow⟩
+instance : SMul Nat (Cx R) := ⟨fun n z => mul (n : Cx R) z⟩
+instance : SMul Int (Cx R) := ⟨fun i z => mul (i : Cx R) z⟩
+
+/-- The real part of a sum. -/
+theorem add_re' (z w : Cx R) : (z + w).re = z.re + w.re := rfl
+/-- The imaginary part of a sum. -/
+theorem add_im' (z w : Cx R) : (z + w).im = z.im + w.im := rfl
+/-- The real part of a product. -/
+theorem mul_re' (z w : Cx R) : (z * w).re = z.re * w.re - z.im * w.im := rfl
+/-- The imaginary part of a product. -/
+theorem mul_im' (z w : Cx R) : (z * w).im = z.re * w.im + z.im * w.re := rfl
+
+/-- **Complex numbers are a commutative ring** whenever their parts are: every law is the parts' law. -/
+instance commRing : CommRing (Cx R) where
+  add_zero z := Cx.ext' (by show z.re + 0 = z.re; constructive_ring) (by show z.im + 0 = z.im; constructive_ring)
+  add_comm z w := Cx.ext' (by show z.re + w.re = w.re + z.re; constructive_ring) (by show z.im + w.im = w.im + z.im; constructive_ring)
+  add_assoc z w u := Cx.ext' (by show z.re + w.re + u.re = z.re + (w.re + u.re); constructive_ring)
+    (by show z.im + w.im + u.im = z.im + (w.im + u.im); constructive_ring)
+  mul_assoc z w u := Cx.ext'
+    (by show (z.re * w.re - z.im * w.im) * u.re - (z.re * w.im + z.im * w.re) * u.im =
+          z.re * (w.re * u.re - w.im * u.im) - z.im * (w.re * u.im + w.im * u.re); constructive_ring)
+    (by show (z.re * w.re - z.im * w.im) * u.im + (z.re * w.im + z.im * w.re) * u.re =
+          z.re * (w.re * u.im + w.im * u.re) + z.im * (w.re * u.re - w.im * u.im); constructive_ring)
+  mul_one z := Cx.ext' (by show z.re * 1 - z.im * 0 = z.re; constructive_ring) (by show z.re * 0 + z.im * 1 = z.im; constructive_ring)
+  one_mul z := Cx.ext' (by show 1 * z.re - 0 * z.im = z.re; constructive_ring) (by show 1 * z.im + 0 * z.re = z.im; constructive_ring)
+  left_distrib z w u := Cx.ext'
+    (by show z.re * (w.re + u.re) - z.im * (w.im + u.im) = (z.re * w.re - z.im * w.im) + (z.re * u.re - z.im * u.im); constructive_ring)
+    (by show z.re * (w.im + u.im) + z.im * (w.re + u.re) = (z.re * w.im + z.im * w.re) + (z.re * u.im + z.im * u.re); constructive_ring)
+  right_distrib z w u := Cx.ext'
+    (by show (z.re + w.re) * u.re - (z.im + w.im) * u.im = (z.re * u.re - z.im * u.im) + (w.re * u.re - w.im * u.im); constructive_ring)
+    (by show (z.re + w.re) * u.im + (z.im + w.im) * u.re = (z.re * u.im + z.im * u.re) + (w.re * u.im + w.im * u.re); constructive_ring)
+  zero_mul z := Cx.ext' (by show 0 * z.re - 0 * z.im = 0; constructive_ring) (by show 0 * z.im + 0 * z.re = 0; constructive_ring)
+  mul_zero z := Cx.ext' (by show z.re * 0 - z.im * 0 = 0; constructive_ring) (by show z.re * 0 + z.im * 0 = 0; constructive_ring)
+  pow_zero _ := rfl
+  pow_succ _ _ := rfl
+  ofNat_succ n := Cx.ext' (Semiring.ofNat_succ n) (by show (0 : R) = 0 + 0; constructive_ring)
+  neg_add_cancel z := Cx.ext' (by show -z.re + z.re = 0; constructive_ring) (by show -z.im + z.im = 0; constructive_ring)
+  sub_eq_add_neg z w := Cx.ext' (by show z.re - w.re = z.re + -w.re; constructive_ring) (by show z.im - w.im = z.im + -w.im; constructive_ring)
+  neg_zsmul i z := Cx.ext'
+    (by show ((-i : Int) : R) * z.re - 0 * z.im = -((i : R) * z.re - 0 * z.im); rw [Ring.intCast_neg]; constructive_ring)
+    (by show ((-i : Int) : R) * z.im + 0 * z.re = -((i : R) * z.im + 0 * z.re); rw [Ring.intCast_neg]; constructive_ring)
+  zsmul_natCast_eq_nsmul n z := Cx.ext'
+    (by show ((n : Int) : R) * z.re - 0 * z.im = (n : R) * z.re - 0 * z.im; rw [Ring.intCast_natCast])
+    (by show ((n : Int) : R) * z.im + 0 * z.re = (n : R) * z.im + 0 * z.re; rw [Ring.intCast_natCast])
+  intCast_ofNat n := Cx.ext' (Ring.intCast_ofNat n) rfl
+  intCast_neg i := Cx.ext' (Ring.intCast_neg i) (by show (0 : R) = -0; constructive_ring)
+  mul_comm z w := Cx.ext' (by show z.re * w.re - z.im * w.im = w.re * z.re - w.im * z.im; constructive_ring)
+    (by show z.re * w.im + z.im * w.re = w.re * z.im + w.im * z.re; constructive_ring)
+  ofNat_eq_natCast n := Cx.ext' (Semiring.ofNat_eq_natCast n) rfl
+
+/-- **Complex conjugate**: the mirror across the real line, ⟨re, −im⟩.
+    Plain words: flip the picture top to bottom; the real line stays put.
+    Formal: conj ⟨a, b⟩ = ⟨a, −b⟩. Standard terms: complex conjugation (z̄, z*). -/
+def conj (z : Cx R) : Cx R := ⟨z.re, -z.im⟩
+
+/-- A real number as a complex number, ⟨r, 0⟩. -/
+def ofReal (r : R) : Cx R := ⟨r, 0⟩
+
+/-- A number times its mirror is its squared size, a real number: z·z̄ = |z|². -/
+theorem mul_conj (z : Cx R) : z * conj z = ofReal (normSq z) := Cx.ext'
+  (by show z.re * z.re - z.im * -z.im = z.re * z.re + z.im * z.im; constructive_ring)
+  (by show z.re * -z.im + z.im * z.re = 0; constructive_ring)
+
+/-- Mirroring twice gives the number back. -/
+theorem conj_conj (z : Cx R) : conj (conj z) = z := Cx.ext' rfl (by show -(-z.im) = z.im; constructive_ring)
+
+/-- The mirror of a product is the product of the mirrors. -/
+theorem conj_mul (z w : Cx R) : conj (z * w) = conj z * conj w := Cx.ext'
+  (by show z.re * w.re - z.im * w.im = z.re * w.re - -z.im * -w.im; constructive_ring)
+  (by show -(z.re * w.im + z.im * w.re) = z.re * -w.im + -z.im * w.re; constructive_ring)
+
+/-- The mirror of a sum is the sum of the mirrors. -/
+theorem conj_add (z w : Cx R) : conj (z + w) = conj z + conj w := Cx.ext' rfl
+  (by show -(z.im + w.im) = -z.im + -w.im; constructive_ring)
+
+/-- The quarter turn squares to −1 in the ring's own notation: i·i = −1. -/
+theorem I_mul_I_eq_neg_one : (I : Cx R) * I = -1 := Cx.ext'
+  (by show (0 : R) * 0 - 1 * 1 = -1; constructive_ring) (by show (0 : R) * 1 + 1 * 0 = -0; constructive_ring)
+
+/-- Every complex number is its real part plus i times its imaginary part: z = re + i·im. -/
+theorem eq_ofReal_add_I_mul (z : Cx R) : z = ofReal z.re + I * ofReal z.im := Cx.ext'
+  (by show z.re = z.re + (0 * z.im - 1 * 0); constructive_ring)
+  (by show z.im = 0 + (0 * 0 + 1 * z.im); constructive_ring)
+end Cx
+end CxRing
 
 /-! ## 5. Products: wall hits and the size bound -/
 

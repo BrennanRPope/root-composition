@@ -1155,7 +1155,7 @@ theorem no_turn_three (B : M3) : B * B ≠ negI := by
   have := Moves.Missing.sq_nonneg (det3 B)
   grind
 
--- `no_turn_one` (Nor on one real part): same statement as `WhyComplex.real_no_turn`, kept there (one proof per fact, Dec 17, 2026).
+-- `no_turn_one` (Nor on one real part): no plain number squares to −1; proved once, now for the constructive reals, as `WhyComplex.real_no_turn` (one proof per fact, Dec 17, 2026; moved to constructive reals Dec 20, 2026).
 
 /-! ### P. Every working four-part system holds the built one -/
 

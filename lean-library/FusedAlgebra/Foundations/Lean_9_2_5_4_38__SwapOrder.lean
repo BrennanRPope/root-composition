@@ -477,7 +477,7 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
 
 theorem angleRate_anti {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) : angleRate y ≤ angleRate x := by
   unfold angleRate
-  exact ToInfinity.inv_le_inv_of_le (by have := Moves.Missing.sq_nonneg x; constructive_linarith) (by have := sq_le_sq_of hx hxy; constructive_linarith)
+  exact OrderedFieldFacts.inv_le_inv_of_le (by have := Moves.Missing.sq_nonneg x; constructive_linarith) (by have := sq_le_sq_of hx hxy; constructive_linarith)
 
 end Generic
 

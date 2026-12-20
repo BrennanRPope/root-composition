@@ -70,8 +70,8 @@ theorem inv_sub_inv_le {p q c d : α} (hc : 0 < c) (hd : 0 < d) (hp : c ≤ p) (
     p⁻¹ - q⁻¹ ≤ (q - p) * (c⁻¹ * d⁻¹) := by
   have hp0 : 0 < p := by constructive_linarith
   have hq0 : 0 < q := by constructive_linarith
-  have ip := inv_le_inv_of_le hc hp
-  have iq := inv_le_inv_of_le hd hq
+  have ip := OrderedFieldFacts.inv_le_inv_of_le hc hp
+  have iq := OrderedFieldFacts.inv_le_inv_of_le hd hq
   have ep := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hp0)
   have eq := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hq0)
   have pi0 := OrderedFieldFacts.inv_pos_of_pos hp0
@@ -98,14 +98,14 @@ def invNum (x : Bracket α) (c : α) (hc : 0 < c) (hx : ofRat c ≤ x) : Bracket
   lo_le_hi n := by
     have h1 := le_hi_of_ofRat_le hx n
     have h2 := x.lo_le_hi n
-    exact inv_le_inv_of_le (show 0 < max (x.lo n) (c / 2) by have := OrderedFieldFacts.le_max_right (x.lo n) (c / 2); constructive_linarith)
+    exact OrderedFieldFacts.inv_le_inv_of_le (show 0 < max (x.lo n) (c / 2) by have := OrderedFieldFacts.le_max_right (x.lo n) (c / 2); constructive_linarith)
       (OrderedFieldFacts.max_le h2 (by constructive_linarith))
   lo_up n := by
     have h1 := le_hi_of_ofRat_le hx (n + 1)
-    exact inv_le_inv_of_le (by constructive_linarith) (x.hi_down n)
+    exact OrderedFieldFacts.inv_le_inv_of_le (by constructive_linarith) (x.hi_down n)
   hi_down n := by
     have h := x.lo_up n
-    exact inv_le_inv_of_le (show 0 < max (x.lo n) (c / 2) by have := OrderedFieldFacts.le_max_right (x.lo n) (c / 2); constructive_linarith)
+    exact OrderedFieldFacts.inv_le_inv_of_le (show 0 < max (x.lo n) (c / 2) by have := OrderedFieldFacts.le_max_right (x.lo n) (c / 2); constructive_linarith)
       (OrderedFieldFacts.max_le (OrderedFieldFacts.le_trans h (OrderedFieldFacts.le_max_left _ _))
         (OrderedFieldFacts.le_max_right _ _))
   narrows ε hε := by
@@ -197,7 +197,7 @@ theorem invNum_anti {x y : Bracket α} {c d : α} (hc : 0 < c) (hd : 0 < d) (hx 
   have h2 := le_hi_of_ofRat_le hy n
   have h3 : x.lo n ≤ y.hi n := h n
   have h4 := le_hi_of_ofRat_le (le_trans hx h) n
-  exact inv_le_inv_of_le (show 0 < max (x.lo n) (c / 2) by have := OrderedFieldFacts.le_max_right (x.lo n) (c / 2); constructive_linarith)
+  exact OrderedFieldFacts.inv_le_inv_of_le (show 0 < max (x.lo n) (c / 2) by have := OrderedFieldFacts.le_max_right (x.lo n) (c / 2); constructive_linarith)
     (OrderedFieldFacts.max_le h3 (by constructive_linarith))
 
 theorem invNum_nonneg (x : Bracket α) {c : α} (hc : 0 < c) (hx : ofRat c ≤ x) : ofRat (0 : α) ≤ invNum x c hc hx := by
@@ -265,7 +265,7 @@ theorem floor_facts {T : α} (hT : 0 < T) : 0 < T * (1 + T)⁻¹ ∧ T * (1 + T)
   rw [e] at a
   -- (1+T)⁻¹ ≤ 1, so T (1+T)⁻¹ ≤ T
   have b : (1 + T)⁻¹ ≤ 1 := by
-    have := inv_le_inv_of_le (show (0 : α) < 1 by constructive_linarith) (show 1 ≤ 1 + T by constructive_linarith)
+    have := OrderedFieldFacts.inv_le_inv_of_le (show (0 : α) < 1 by constructive_linarith) (show 1 ≤ 1 + T by constructive_linarith)
     rwa [OrderedFieldFacts.inv_one] at this
   have c := yield_product_monotone_in_one_input .weak .second b (OrderedFieldFacts.le_of_lt hT)
   simp only [ProductInput.withFactor, Strictness.bound] at c

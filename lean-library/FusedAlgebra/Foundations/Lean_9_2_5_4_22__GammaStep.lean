@@ -71,7 +71,7 @@ theorem overQ_nonneg (Q : Nat) : (0 : α) ≤ overQ Q :=
   inv_nonneg_of_pos (by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := Q); constructive_linarith)
 
 theorem overQ_le_one (Q : Nat) : overQ (α := α) Q ≤ 1 := by
-  have h := inv_le_inv_of_le (p := 1) (q := (Q : α) + 1) (by constructive_linarith)
+  have h := OrderedFieldFacts.inv_le_inv_of_le (p := 1) (q := (Q : α) + 1) (by constructive_linarith)
     (by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := Q); constructive_linarith)
   simp only [overQ]
   have e : (1 : α)⁻¹ = 1 := OrderedFieldFacts.inv_one

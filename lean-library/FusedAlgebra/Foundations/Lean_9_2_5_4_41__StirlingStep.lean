@@ -38,7 +38,7 @@ theorem one_le_natCast {n : Nat} (h : 1 ≤ n) : (1 : α) ≤ (n : α) := by
   have := OrderedFieldFacts.natCast_le_natCast_of_le (α := α) h
   rwa [Semiring.natCast_one] at this
 
--- `inv_le_inv_of_pos_le`: same statement as `Moves.Limits.ToInfinity.inv_le_inv_of_le` (page 9.2.5.4.17), kept there
+-- `inv_le_inv_of_pos_le`: same statement as `OrderedFieldFacts.inv_le_inv_of_le` (page 9.2.5.4.17), kept there
 -- (one proof per fact, Dec 18, 2026).
 
 end ToMove

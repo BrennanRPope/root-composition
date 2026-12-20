@@ -814,7 +814,7 @@ def powerTimesExp (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b : 𝕜} 
   drop_rising_nonneg _ _ := zero_le_ofRat (by constructive_linarith)
   drop_falling_nonneg _ ht := (exp_neg_between_zero_and_two_over _ (OrderedFieldFacts.le_of_lt (pos_of_ge ha ht.1))).1
   rate_rising_rises _ _ _ _ hxy := pow_rises S hS _ _ hxy
-  rate_falling_falls _ _ hx _ hxy := fun _ => inv_le_inv_of_le (pos_of_ge ha hx.1) hxy
+  rate_falling_falls _ _ hx _ hxy := fun _ => OrderedFieldFacts.inv_le_inv_of_le (pos_of_ge ha hx.1) hxy
   drop_rising_rises _ _ _ _ _ := le_refl _
   drop_falling_falls _ _ hx _ hxy := exp_neg_antitone (OrderedFieldFacts.le_of_lt (pos_of_ge ha hx.1)) hxy
   rise_between x y hx hy hxy :=

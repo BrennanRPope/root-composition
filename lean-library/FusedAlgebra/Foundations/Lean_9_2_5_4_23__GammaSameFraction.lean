@@ -218,7 +218,7 @@ theorem gamma_at_fraction_depends_only_on_fraction (n Q K : Nat) :
   have one : ((K : α) + 1) * ((K : α) + 1)⁻¹ = 1 :=
     OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hk)
   have hw1 : ((K : α) + 1)⁻¹ ≤ 1 := by
-    have := inv_le_inv_of_le (p := 1) (q := (K : α) + 1) (by constructive_linarith) (by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := K); constructive_linarith)
+    have := OrderedFieldFacts.inv_le_inv_of_le (p := 1) (q := (K : α) + 1) (by constructive_linarith) (by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := K); constructive_linarith)
     have e : (1 : α)⁻¹ = 1 := OrderedFieldFacts.inv_one
     constructive_linarith
   have Z := yield_area_to_infinity_equal_by_shrinking_bound (fracOutward ((K + 1) * n + K) ((K + 1) * Q + K))

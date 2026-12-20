@@ -272,7 +272,7 @@ theorem inv_succ_small (ε : α) (hε : 0 < ε) : ∃ k : Nat, ((k : α) + 1)⁻
   obtain ⟨k, hk⟩ := OrderedFieldFacts.WholeNumbersUnbounded.exists_nat_ge ε⁻¹
   refine ⟨k, ?_⟩
   have hi : 0 < ε⁻¹ := OrderedFieldFacts.inv_pos.mpr hε
-  have := ToInfinity.inv_le_inv_of_le hi (show ε⁻¹ ≤ (k : α) + 1 by constructive_linarith)
+  have := OrderedFieldFacts.inv_le_inv_of_le hi (show ε⁻¹ ≤ (k : α) + 1 by constructive_linarith)
   rw [OrderedFieldFacts.inv_inv] at this; exact this
 
 end Generic
@@ -298,7 +298,7 @@ theorem stairs_small (k m : Nat) (h : k + 1 ≤ m + 1) :
   have hn0 := nat_pos (α := α) m
   have f1 := floorStair_nonneg (α := α) (2 * m + 1)
   have f2 := floorStair_nonneg (α := α) m
-  have i1 := ToInfinity.inv_le_inv_of_le hk hn
+  have i1 := OrderedFieldFacts.inv_le_inv_of_le hk hn
   have y0 : (0 : α) ≤ ((m + 1 : Nat) : α)⁻¹ := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos.mpr hn0)
   have h12 : (12 : α) * 12⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ofNat_ne_zero 11)
   have h24 : (24 : α) * 24⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ofNat_ne_zero 23)
