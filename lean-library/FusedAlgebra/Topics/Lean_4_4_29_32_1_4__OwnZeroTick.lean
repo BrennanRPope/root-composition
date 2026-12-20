@@ -209,6 +209,10 @@
   AR. Round 48. Turns of one ninth of a radian: of 50 unit steps 1/N and hop counts h from the theory's counts, only
      two steps of 1/9 (and six of 1/27) land in the leptons' band, in exact fractions (`only_two_ninths_in_band`).
      The two steps read as round 37's two orders of a meeting. Miss kept: the nine is a reading, not derived.
+  AS. Round 49. Deriving the ninth: the clock and shift translations move any of the nine points of the 3 × 3 torus
+     to any other in exactly one way (`translations_act_regularly`), so a share of a tick's turn that they keep is
+     the same at every point, a ninth of the whole (`translation_kept_share_is_a_ninth`). Miss kept: that the whole
+     is one radian per tick is the radian clock, still assumed.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3606,6 +3610,38 @@ theorem only_two_ninths_in_band :
       [(2, 9), (6, 27)] := by decide
 
 end NinthRadian
+
+/-! ## AS. Round 49: deriving the ninth (Dec 20, 2026)
+A tick's turn shared among the nine points of round 44's nine-part numbers, as the clock and the shift move them. -/
+
+section DerivingTheNinth
+
+/-- The nine points (a, b) of the 3 × 3 torus: the exponents of the nine parts Zᵃ·Xᵇ. -/
+def torusPoints : List (Fin 3 × Fin 3) :=
+  [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)]
+
+/-- **The clock and the shift reach every point once.** Plain words: from any of the nine points, exactly one
+combination of clock and shift steps leads to any other, so the clock and the shift treat all nine points alike.
+Formally: for all points p, q of Z₃ × Z₃ exactly one translation t has p + t = q. -/
+theorem translations_act_regularly :
+    torusPoints.all (fun p => torusPoints.all fun q =>
+      decide ((torusPoints.filter fun t => decide ((p.1 + t.1, p.2 + t.2) = q)).length = 1)) = true := by decide
+
+/-- **A share the clock and the shift keep is a ninth.** Plain words: if moving by clock and shift steps never changes
+how much of a tick's turn a point carries, every point carries the same amount, a ninth of the total. Formally: if
+s(a + c, b + d) = s(a, b) for all a, b, c, d in Z₃, then 9·s(a, b) = Σ s over the nine points. -/
+theorem translation_kept_share_is_a_ninth (s : Fin 3 → Fin 3 → Int)
+    (h : ∀ a b c d : Fin 3, s (a + c) (b + d) = s a b) (a b : Fin 3) :
+    9 * s a b = (torusPoints.map fun p => s p.1 p.2).foldr (· + ·) 0 := by
+  have hc : ∀ x y : Fin 3, s x y = s 0 0 := by
+    intro x y
+    have := h 0 0 x y
+    simp only [Fin.zero_add] at this
+    exact this
+  simp only [torusPoints, List.map, List.foldr, hc]
+  constructive_ring
+
+end DerivingTheNinth
 
 end OwnZeroTick
 

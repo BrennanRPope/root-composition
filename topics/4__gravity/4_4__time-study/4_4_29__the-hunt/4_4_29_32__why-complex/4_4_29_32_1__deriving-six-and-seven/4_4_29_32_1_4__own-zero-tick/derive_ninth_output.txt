@@ -1,0 +1,20 @@
+translations Z^a X^b act on the nine points regularly (one translation from any point to any other): True
+SL(2,3) moves the direction (1, 0) to 8 of the 8 nonzero directions (so it shares among 8)
+
+== Sharing one radian per tick, a hop taking two shares (fixed before computing) ==
+  9 points of the 3x3 torus (translations)     share 1/9  hop 2/9  =  12.7324 deg  in band: True
+  8 nonzero directions (SL(2,3))               share 1/8  hop 2/8  =  14.3239 deg  in band: False
+  27 elements of the clock-shift group         share 1/27 hop 2/27 =   4.2441 deg  in band: False
+  3 generations                                share 1/3  hop 2/3  =  38.1972 deg  in band: False
+  6 hexagon units                              share 1/6  hop 2/6  =  19.0986 deg  in band: False
+  12 Hesse lines                               share 1/12 hop 2/12 =   9.5493 deg  in band: False
+  24 tetrahedral turns                         share 1/24 hop 2/24 =   4.7746 deg  in band: False
+
+== Sharing a whole turn instead of a radian ==
+  a whole turn over 9 points, hop 2 shares: 80.00 deg (whole-turn fractions miss, as in rounds 28 to 42)
+
+== What is derived and what is assumed ==
+  - derived: the share is equal at all nine points (the translations act regularly; Lean)
+  - derived: a hop between generations is a meeting in both orders, two shares (round 37; Lean)
+  - assumed: a tick turns the whole nine-point cell by one radian, the exponential's own unit (the radian clock)
+  - assumed: each order of the meeting takes one point's share
