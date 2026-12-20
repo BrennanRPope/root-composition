@@ -159,7 +159,8 @@ stretch, below). Pages that cite "axiom 2" or "axioms 1 to 3" keep their meaning
 chain 3a to 3c (3c since Dec 19, 2026).
 
 **Axiom 8, the tick's unit: proposed Dec 20, 2026, on a branch; not accepted.** This axiom is a proposal for the
-maintainer's decision. It is not on main, and nothing on main rests on it.
+maintainer's decision. It is not on main, and nothing on main rests on it. *Kept on the branch, Dec 20, 2026,* on the
+maintainer's word: it waits for an outside check, one it was not aimed at, before it is considered for main.
 
 - **Axiom 8, one radian per tick:** one tick turns each cell's own clock hand (its zero's turn, 2b) by one radian, the
   turn whose arc equals the radius. *Through the operation:* it is the limit of n meetings of size i/n at the

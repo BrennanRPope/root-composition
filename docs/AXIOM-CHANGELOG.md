@@ -29,7 +29,8 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   per tick are whole fractions of a turn and have not been rechecked against a radian tick (*unconfirmed* whether they
   change).
 - **Pages and claims affected:** docs/AXIOMS.md (axiom 8, proposed); page 4.4.29.32.1.4, round 50; no claims row.
-- **Commit:** on the branch, Dec 20, 2026 (not on main).
+- **Commit:** on the branch, Dec 20, 2026 (not on main). Kept on the branch by the maintainer the same day, waiting for an outside check it was
+  not aimed at.
 
 ### 2026-12-20 · core result 2.9: values are complex, now over the constructive reals with the step from a shared quarter turn in Lean
 

@@ -2449,6 +2449,9 @@ and the tau's mass](figures/radian_tick.png)
 **Misses kept.** Nothing is derived here that was not derived before; this round only writes the assumption down as
 an axiom, as asked, so that its cost can be seen.
 
+**Decision.** Kept on the branch (Dec 20, 2026), on the maintainer's word: it waits for an outside check, one it was
+not aimed at, before it is considered for main.
+
 **What it could become.** If the maintainer accepts it, the phase and the tau's mass become consequences, and the
 page's forced-fit flag would move from the phase to this axiom until a check it was not aimed at passes. If not, the
 three rounds that point to it stay as a lead: the leptons' phase needs exactly one radian per tick shared nine ways.
