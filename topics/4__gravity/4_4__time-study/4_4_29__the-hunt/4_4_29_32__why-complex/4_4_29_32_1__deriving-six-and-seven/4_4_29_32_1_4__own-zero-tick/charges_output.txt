@@ -1,0 +1,19 @@
+== The eight fillings ==
+  ... filled 0  charge     0  colourless
+  ..# filled 1  charge  -1/3  one of 3 colours
+  .#. filled 1  charge  -1/3  one of 3 colours
+  .## filled 2  charge  -2/3  one of 3 colours
+  #.. filled 1  charge  -1/3  one of 3 colours
+  #.# filled 2  charge  -2/3  one of 3 colours
+  ##. filled 2  charge  -2/3  one of 3 colours
+  ### filled 3  charge    -1  colourless
+
+== Grouped by charge, against one generation ==
+  0 filled: 1 state, charge     0   known: neutrino                                                       0, 1   match
+  1 filled: 3 states, charge  -1/3   known: down-type quark                                             -1/3, 3   match
+  2 filled: 3 states, charge  -2/3   known: anti-up-type quark (its opposite, the up-type quark: +2/3)  -2/3, 3   match
+  3 filled: 1 state, charge    -1   known: electron                                                      -1, 1   match
+  pass
+
+== What the charges give the quark count of round 56 (not computed here) ==
+  the up-type and down-type families now differ in a number the theory derives: two filled slots against one

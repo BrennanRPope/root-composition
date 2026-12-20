@@ -231,6 +231,11 @@
   AX. Round 55 (with the axiom 8 proposal, on a branch). Testing the quarks: one common factor on a family's
      square-root masses scales the cone test by its square and never moves the family on or off the cone
      (`cone_test_scale_free`), so masses at one common scale give one answer at every common scale.
+  AY. Round 57 (with the axiom 8 proposal, on a branch). Deriving the charges: the eight fillings of three colour
+     slots come 1, 3, 3, 1 by how many are filled (`slot_fillings_by_size`); the shift leaves a filling alone exactly
+     when it is empty or full (`shift_fixes_iff_empty_or_full`), and moves each other filling round three distinct
+     ones (`coloured_fillings_come_in_threes`); a charge the shift keeps, totalling −1 on the full cell, is −1/3 per
+     slot (`slot_charge_is_a_third`). So charges 0, −1/3, −2/3, −1 come with no colour, three colours, three, none.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3792,6 +3797,73 @@ theorem cone_test_scale_free (c e0 e1 e2 : Int) :
   constructive_ring
 
 end QuarkTest
+
+/-! ## AY. Round 57: deriving the charges (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+A state fills some of the three colour slots; charge adds over the filled slots and is the same in each. -/
+
+section DerivingTheCharges
+
+/-- The eight fillings of three colour slots, each filled (true) or empty (false). -/
+def slotFillings : List (Bool × Bool × Bool) :=
+  [false, true].flatMap fun a => [false, true].flatMap fun b => [false, true].map fun c => (a, b, c)
+
+/-- How many of the three slots a filling fills. -/
+def filledCount (f : Bool × Bool × Bool) : Nat :=
+  (if f.1 then 1 else 0) + (if f.2.1 then 1 else 0) + (if f.2.2 then 1 else 0)
+
+/-- The shift on fillings: each slot's content moves to the next slot, round 44's X. -/
+def shiftFilling (f : Bool × Bool × Bool) : Bool × Bool × Bool := (f.2.2, f.1, f.2.1)
+
+/-- **The fillings come one, three, three, one.** Plain words: of the eight ways to fill three slots, one fills none,
+three fill one, three fill two and one fills all three: the counts of one generation's states by charge. Formally:
+the number of fillings with j slots filled is 1, 3, 3, 1 for j = 0, 1, 2, 3. -/
+theorem slot_fillings_by_size :
+    [0, 1, 2, 3].map (fun j => (slotFillings.filter fun f => decide (filledCount f = j)).length) = [1, 3, 3, 1] := by
+  decide
+
+/-- **Colourless exactly when empty or full.** Plain words: the shift, which colour's turns use to move one slot to
+the next, leaves a filling unchanged only when no slot or every slot is filled; every other filling it moves. So the
+fillings colour cannot tell apart are the empty one and the full one, the leptons' places. Formally: for each of the
+eight fillings, shiftFilling f = f exactly when filledCount f is 0 or 3. -/
+theorem shift_fixes_iff_empty_or_full :
+    slotFillings.all (fun f => decide (shiftFilling f = f) == (filledCount f == 0 || filledCount f == 3)) = true := by
+  decide
+
+/-- **A coloured filling comes in three.** Plain words: shift a filling with one or two slots filled and it visits
+three different fillings before it comes back, all with the same number filled: three colours of one state. Formally:
+for each filling with 1 or 2 slots filled, f, shift f and shift² f are distinct, shift³ f = f, and all three have the
+same count. -/
+theorem coloured_fillings_come_in_threes :
+    slotFillings.all (fun f => (filledCount f == 0 || filledCount f == 3) ||
+      (shiftFilling f != f && shiftFilling (shiftFilling f) != f &&
+        shiftFilling (shiftFilling f) != shiftFilling f &&
+        shiftFilling (shiftFilling (shiftFilling f)) == f &&
+        filledCount (shiftFilling f) == filledCount f &&
+        filledCount (shiftFilling (shiftFilling f)) == filledCount f)) = true := by
+  decide
+
+/-- **Each slot carries a third.** Plain words: if a charge, counted in thirds of the electron's, is the same in every
+slot (the shift keeps it) and the three slots together carry the electron's −3 thirds, then each slot carries −1
+third. A filling with j slots filled then carries −j thirds: 0, −1/3, −2/3, −1. Formally: for q : Fin 3 → Int with
+q (i + 1) = q i for all i and q 0 + q 1 + q 2 = −3, q i = −1 for every i. -/
+theorem slot_charge_is_a_third (q : Fin 3 → Int) (hshift : ∀ i : Fin 3, q (i + 1) = q i)
+    (htotal : q 0 + q 1 + q 2 = -3) (i : Fin 3) : q i = -1 := by
+  have h1 : q 1 = q 0 := hshift 0
+  have h2 : q 2 = q 0 := by
+    have := hshift 1
+    have e : (1 : Fin 3) + 1 = 2 := by decide
+    rw [e] at this; rw [this, h1]
+  have h3 : (3 : Int) * q 0 = 3 * (-1) := by
+    rw [h1, h2] at htotal
+    have e : (3 : Int) * q 0 = q 0 + q 0 + q 0 := by constructive_ring
+    rw [e, htotal]; decide
+  have h0 : q 0 = -1 := Int.eq_of_mul_eq_mul_left (by decide) h3
+  match i with
+  | ⟨0, _⟩ => exact h0
+  | ⟨1, _⟩ => rw [show (⟨1, by decide⟩ : Fin 3) = 1 from rfl, h1, h0]
+  | ⟨2, _⟩ => rw [show (⟨2, by decide⟩ : Fin 3) = 2 from rfl, h2, h0]
+
+end DerivingTheCharges
 
 end OwnZeroTick
 

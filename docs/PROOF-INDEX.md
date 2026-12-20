@@ -6,7 +6,7 @@
 
 **Labels (Dec 15, 2026, Brennan: "take that same claim idea and put it on the proofs").** Each row is a proof of one claim, in the [data model](data-model/README.md). **Route**: *known*, the textbook proof; *reframing*, the proof runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is written in moves; *unsure*, only a literature search could say; *new* is given only after one. **Scope**: *general*, a whole family; *special case*, one case of a bigger theorem; *value*, one number or finite check. Labels were first set by reading each row's statement and Lean names (Dec 15, 2026), not by a literature search. Every word is defined in [terms.tsv](terms.tsv).
 
-**Counts.** 831 rows: 725 places in core Lean or on pages, 106 Mathlib ports; 127 rows written in moves; 88 results proved in more than one place. By route: 440 known, 377 reframing, 9 new, 5 unsure. By scope: 614 general, 166 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 834 rows: 728 places in core Lean or on pages, 106 Mathlib ports; 127 rows written in moves; 88 results proved in more than one place. By route: 443 known, 377 reframing, 9 new, 5 unsure. By scope: 617 general, 166 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -603,6 +603,9 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | P0831 | Grouping a reading into steps changes nothing exactly on dial 0 | x ◯[k] x = 2x for every whole number x if and only if k = 0 | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `chunk_free_iff_dial_zero` |  |  |
 | P0832 | On the dial-0 turn a walk is straight at every grain | On the parabolic turn (ε² = 0), k steps of (n + ε) give (a, b) with n·b = k·a: slope k/n at every grain, 45° after n steps | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `parabolic_walk_slope` |  |  |
 | P0833 | A common factor never moves a family on or off Koide's cone | 3Σ(c·eₖ)² − 2(Σ c·eₖ)² = c²·(3Σeₖ² − 2(Σeₖ)²) | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `cone_test_scale_free` |  |  |
+| P0834 | The fillings of three slots come 1, 3, 3, 1 by size | Of the eight fillings of three slots, 1, 3, 3, 1 fill 0, 1, 2, 3 | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `slot_fillings_by_size` |  |  |
+| P0835 | The shift fixes a filling of three slots exactly when it is empty or full | shiftFilling f = f iff filledCount f is 0 or 3; other fillings come round three distinct ones with equal counts | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `shift_fixes_iff_empty_or_full`, `coloured_fillings_come_in_threes` |  |  |
+| P0836 | A charge the shift keeps is a third per slot | q : Fin 3 → Int with q (i + 1) = q i and q 0 + q 1 + q 2 = −3 gives q i = −1 | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `slot_charge_is_a_third` |  |  |
 
 ### 5 Fields
 
