@@ -1,0 +1,6 @@
+turns of space on a real triplet           3 independent generators
+different ticks only (phases)              2 independent generators
+hops around the triangle, both kinds       2 independent generators
+hops plus one tick difference              8 independent generators
+one real hop plus one tick difference      8 independent generators
+turns of space plus one tick difference    8 independent generators

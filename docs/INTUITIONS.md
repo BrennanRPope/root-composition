@@ -11,6 +11,21 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 20, 2026
 
+### Something below quarks, behaving more continuously
+
+- *The hunch:* quarks may not be the bottom layer. Something underneath them could still behave like colour's eight,
+  and could behave in a more continuous way than the layers above it.
+- *Context:* the physics rebuild had found that the theory's whole turns are finite (rounds 21 to 29), while colour's
+  group is continuous with eight small turns; the question was how finite turns could look continuous from far away.
+- *Tried:* round 30 of the own-zero tick: counting the small turns the theory's pieces give a three-part value, and
+  comparing whole turns with fraction turns.
+- *How it came out:* partly. One tick difference between members, added to turns of space or hops, gives all eight;
+  whole turns are finite and give none, but a single fraction turn never repeats, so a layer of fraction turns below
+  the whole turns could carry the eight. What would supply that layer is open.
+- *Known:* preon and rishon models put a layer below quarks (Pati and Salam 1974; Harari 1979; Shupe 1979), with no
+  sign of compositeness so far; finite subgroups of colour's group freeze on a lattice (Bhanot and Rebbi 1981). A
+  finer grain of the theory's own turns as that layer would be new.
+
 ### Matter as a snowflake: small held shapes packing into larger ones
 
 - *The hunch:* a lone piece with nothing around it would have little behaviour, because nothing constrains it; the
@@ -1671,6 +1686,8 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
+- **Something below quarks, behaving more continuously**, Dec 20, 2026 (full entry under Dec 20 above; partly
+  tested in round 30).
 - **Matter as a snowflake: small held shapes packing into larger ones, in levels**, Dec 20, 2026 (full entry under Dec 20
   above; partly tested in round 26).
 - **Coexisting cell or box sizes as the different forms of matter**, Dec 20, 2026 (full entry under Dec 20 above).

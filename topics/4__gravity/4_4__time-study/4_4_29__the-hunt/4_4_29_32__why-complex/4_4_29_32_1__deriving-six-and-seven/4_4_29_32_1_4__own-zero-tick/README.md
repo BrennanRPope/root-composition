@@ -34,7 +34,9 @@ packing and finds the theory's whole turns are exactly the tetrahedron's 12 turn
 masses but not three different ones (Dec 20, 2026); round 28 proves that turning by whole turns between cells
 can't split a triplet three ways, and places the observed leptons on Koide's form between the phases whole turns
 allow (Dec 20, 2026); round 29 proves that tetrahedra never close around an edge and finds that the leftover turn
-still can't split a triplet three ways, nor reach the lepton ratios as a phase (Dec 20, 2026).**
+still can't split a triplet three ways, nor reach the lepton ratios as a phase (Dec 20, 2026); round 30 finds that one
+tick difference between a triplet's members, added to turns of space or hops, gives all eight of colour's small
+turns, and that small turns need a grain finer than whole turns (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1281,6 +1283,55 @@ space, such as a phase shared by the whole triplet that tells a phase from its m
 more parts than the quaternions (the octonions, which round 21's number-system rule reaches next, and where colour's
 continuous symmetry is known to sit).
 
+## Round 30: colour's eight and a finer grain (Dec 20, 2026)
+
+The question: colour's group, SU(3), is continuous and has eight independent small turns, one per gluon; the theory's
+whole turns are finite. Do the theory's pieces give the eight in some limit, and would a layer below quarks, behaving
+more continuously, be what supplies them ([intuitions, Dec 20, 2026](../../../../../../../docs/INTUITIONS.md))? The
+quarks stay a later layer; this round only asks what the pieces allow.
+
+**Result. Yes, with one ingredient the leptons also lack, and only with a finer grain. Counting exactly, with whole
+numbers ([gluons.py](gluons.py)): turns of space on a three-part value give 3 small turns; hops around a triangle of
+members, or different ticks alone, give 2; but any of these together with one tick difference between members (one
+member ticking ahead of another, a complex phase) give 8, all of colour's small turns. Whole turns of a three-part
+value, though, are only reorderings and sign flips (`whole_three_part_turn`), finitely many, with no small turns, and
+finite colour groups are known to freeze before the continuum on a lattice. A single fraction turn, (3 + 4i)/5, never
+repeats (`fraction_turn_never_repeats`), so a grain of fractions below the whole turns gives turns as fine as wanted.
+So the eight fit a picture of a finer layer below the whole turns, as the sub-quark hunch has it; what supplies that
+grain and the tick difference is open.**
+
+![Left: the number of independent small turns for each set of the theory's pieces: 3, 2 and 2, then 8 whenever one
+tick difference is added. Middle: a whole quarter turn's powers repeat after 4 steps; the fraction turn (3 + 4i)/5
+keeps landing on new angles over 60 steps. Right: the layers: whole turns (finite), fraction turns below (fine), and
+what supplies them, open](figures/gluons.png)
+
+109. **Counting small turns.** A small turn of a three-part value is a 3 × 3 matrix, i times a Hermitian one with no
+    trace; two small turns done in opposite orders leave a third (their commutator). Closing each set under that and
+    counting the independent ones, exactly in whole numbers and fractions ([gluons_output.txt](gluons_output.txt)):
+    turns of space 3; tick differences alone 2; hops around the triangle of members 2; any of these with one tick
+    difference 8. Eight is every small turn there is, so the set fills colour's group.
+    *Picture:* the left panel's red bars.
+110. **Whole turns are finite.** A whole turn of three parts has rows of size 1, and a whole row of size 1 has one ±1
+    (`whole_three_part_turn`): the turn only reorders and flips. With complex whole numbers the same holds with phases
+    of quarter turns, still finitely many. A finite set of turns has no small turns, so no gluons in any limit; on a
+    lattice, finite subgroups of colour's group freeze before the continuum is reached (Bhanot and Rebbi 1981).
+111. **A fraction turn never repeats.** Taking (3 + 4i)/5 again and again, the turning part is always 4 more than a
+    multiple of 5 (times 5ⁿ), so never zero (`fraction_turn_never_repeats`): the turn never comes back, and its steps
+    reach angles as fine as wanted.
+    *Picture:* the middle panel's green dots.
+112. **The same missing piece.** The tick difference that turns 3 or 2 into 8 is a phase that tells one member from
+    another, the same kind of piece round 29 found missing for three lepton masses.
+
+**Misses kept.** *Not derived:* the theory doesn't yet say where the tick difference comes from, or why its grain
+would be fractions below the whole numbers. *A count, not a theory of colour:* eight small turns is the right group;
+how the turns become fields that carry force between cells (gluons as moving things) is not built. *Fractions here
+are chosen:* (3 + 4i)/5 is the simplest fraction turn, picked as an example of a grain, not derived. *Quarks:* nothing
+here makes quarks or confines them.
+
+**What it could become.** A layer below the whole turns, with fraction turns, could carry a continuous colour group
+whose large-scale pieces look like the whole turns found so far. The test would be whether the theory's own operation,
+on finer grains, picks a fraction turn and a tick difference by itself, the way it picked the sixth turn in round 21.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1365,6 +1416,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AB: whole numbers for `whole_three_part_turn`; the fraction turn (3 + 4i)/5 kept whole as 5ⁿ times its
+  powers; the small-turn counts are exact rational linear algebra in Python, not Lean; the generator sets are chosen
+  as the theory's pieces named on the page.
 - Section AA: whole numbers; the dihedral turn written as 1 + 2√2·i times 1/3, kept as whole pairs (a, b) for
   a + b√2·i; the phase readings (round 29) are floating point with r = √2, and the four phases were fixed before
   computing.
@@ -1487,12 +1541,18 @@ regular tetrahedron, arccos(1/3), is not a rational multiple of a turn, so tetra
 consequence of Niven's theorem on rational angles with rational cosines; the gap as the source of frustration in
 tetrahedral packing, Nelson 1983); colour's symmetry SU(3) as the turns of the octonions that fix one direction
 (Günaydin and Gürsey 1973). Ours: the core-Lean, choice-free whole-number proof that the gap never closes, and the
-misses that its turn gives at most two masses and its phases miss the lepton ratios.
+misses that its turn gives at most two masses and its phases miss the lepton ratios. Known (round 30): SU(3) has eight
+generators (Gell-Mann 1962); lattice QCD as a computing tool with a grain, and the freezing of finite subgroups of
+SU(3) before the continuum (Wilson 1974; Bhanot and Rebbi 1981); rotations with rational cosines other than 0, ±1/2 and ±1
+have infinite order (Niven 1956); preon and rishon models of quarks and leptons as composites (Pati and Salam 1974;
+Harari 1979; Shupe 1979), with no sign of compositeness so far. Ours: the exact count from the theory's pieces, the
+finding that one tick difference completes the eight, and the core-Lean, choice-free proofs that whole turns are
+finite and a fraction turn never repeats.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py); round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py); round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -1517,6 +1577,12 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
 - U. Nzongani, N. Eon, I. Márquez-Martín, A. Pérez, G. Di Molfetta and P. Arrighi, "Dirac quantum walk on
   tetrahedra", arXiv:2404.09840 (2024).
 - C. A. Brannen, "The lepton masses", preprint (2006).
+- G. Bhanot and C. Rebbi, "Monte Carlo simulations of lattice models with finite subgroups of SU(3) as gauge groups",
+  Phys. Rev. D 24 (1981) 3319.
+- M. Gell-Mann, "Symmetries of baryons and mesons", Phys. Rev. 125 (1962) 1067.
+- H. Harari, "A schematic model of quarks and leptons", Phys. Lett. B 86 (1979) 83; M. A. Shupe, Phys. Lett. B 86
+  (1979) 87.
+- J. C. Pati and A. Salam, "Lepton number as the fourth color", Phys. Rev. D 10 (1974) 275.
 - M. Günaydin and F. Gürsey, "Quark structure and octonions", J. Math. Phys. 14 (1973) 1651.
 - I. Niven, *Irrational Numbers*, Carus Mathematical Monographs 11 (1956).
 - H. S. M. Coxeter, *Regular Polytopes*, 3rd ed., Dover (1973).

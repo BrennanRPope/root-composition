@@ -127,6 +127,9 @@
   AA. Round 29. The gap around an edge of tetrahedra: no number of tetrahedra ever closes around an edge
      (`tetrahedra_never_close`), so the leftover turn is never whole. Miss kept: as a turn of space it still gives a
      triplet at most two masses, and phases taken from it don't reach the lepton ratios.
+  AB. Round 30. Colour's eight: whole turns of a three-part value are only reorderings (`whole_three_part_turn`),
+     while a fraction turn never repeats (`fraction_turn_never_repeats`), so small turns, and with them a continuous
+     group like colour's, need a grain finer than whole numbers.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2529,5 +2532,73 @@ theorem tetrahedra_never_close (n : Nat) : (dihedralPow (n + 1)).2 ≠ 0 := by
   exact this ⟨0, rfl⟩
 
 end EdgeGap
+
+/-! ## AB. Round 30: colour's eight and a finer grain (Dec 20, 2026)
+
+Colour's group, SU(3), has eight small turns (one per gluon); it is continuous. Here: whole turns of a three-part
+value are finite, while a single fraction turn never repeats, so small turns need a grain finer than the whole
+numbers. The count of eight is checked exactly in `gluons.py` on the page. -/
+
+section ColourGrain
+
+/-- **Whole turns of a three-part value are only reorderings.** Plain words: a turn of three parts with whole numbers
+has rows of size 1, and a whole row of size 1 has a single ±1 in it; so every whole turn just swaps the three parts and
+flips signs (finitely many), and none is a small turn. Formally: a² + b² + c² = 1 on whole numbers leaves two of the
+three zero. -/
+theorem whole_three_part_turn (a b c : Int) (h : a * a + b * b + c * c = 1) :
+    (b = 0 ∧ c = 0) ∨ (a = 0 ∧ c = 0) ∨ (a = 0 ∧ b = 0) :=
+  match Int.decEq a 0, Int.decEq b 0, Int.decEq c 0 with
+  | _, isTrue hb, isTrue hc => Or.inl ⟨hb, hc⟩
+  | isTrue ha, _, isTrue hc => Or.inr (Or.inl ⟨ha, hc⟩)
+  | isTrue ha, isTrue hb, _ => Or.inr (Or.inr ⟨ha, hb⟩)
+  | isFalse ha, isFalse hb, _ => by
+    have p := one_le_sq_of_ne a ha; have q := one_le_sq_of_ne b hb
+    have r := CircleOp.JetFields.sq_nonneg_int c
+    generalize a * a = A at h p; generalize b * b = B at h q; generalize c * c = C at h r
+    exact absurd h (by intro e; constructive_linarith)
+  | isFalse ha, _, isFalse hc => by
+    have p := one_le_sq_of_ne a ha; have q := one_le_sq_of_ne c hc
+    have r := CircleOp.JetFields.sq_nonneg_int b
+    generalize a * a = A at h p; generalize c * c = C at h q; generalize b * b = B at h r
+    exact absurd h (by intro e; constructive_linarith)
+  | _, isFalse hb, isFalse hc => by
+    have p := one_le_sq_of_ne b hb; have q := one_le_sq_of_ne c hc
+    have r := CircleOp.JetFields.sq_nonneg_int a
+    generalize b * b = B at h p; generalize c * c = C at h q; generalize a * a = A at h r
+    exact absurd h (by intro e; constructive_linarith)
+
+/-- The fraction turn (3 + 4i)/5, a turn whose cosine is 3/5, kept whole by working with 5ⁿ times it: (a, b) for
+a + bi goes to (3a − 4b, 4a + 3b). -/
+def fifthStep (v : Int × Int) : Int × Int := (3 * v.1 - 4 * v.2, 4 * v.1 + 3 * v.2)
+
+/-- The fraction turn taken n times, times 5ⁿ. -/
+def fifthPow : Nat → Int × Int
+  | 0 => (1, 0)
+  | n + 1 => fifthStep (fifthPow n)
+
+/-- After one or more steps, a − 2b is a multiple of 5 and b is 4 more than a multiple of 5; one more step keeps both. -/
+theorem fifth_invariant (n : Nat) :
+    5 ∣ (fifthPow (n + 1)).1 - 2 * (fifthPow (n + 1)).2 ∧ 5 ∣ (fifthPow (n + 1)).2 - 4 := by
+  induction n with
+  | zero => exact ⟨⟨-1, by decide⟩, ⟨0, by decide⟩⟩
+  | succ n ih =>
+    obtain ⟨⟨c, hc⟩, ⟨e, he⟩⟩ := ih
+    show 5 ∣ (fifthStep (fifthPow (n + 1))).1 - 2 * (fifthStep (fifthPow (n + 1))).2 ∧
+      5 ∣ (fifthStep (fifthPow (n + 1))).2 - 4
+    generalize fifthPow (n + 1) = v at hc he ⊢
+    simp only [fifthStep]
+    exact ⟨⟨-v.1 - 2 * v.2, by constructive_linarith⟩, ⟨4 * c + 11 * e + 8, by constructive_linarith⟩⟩
+
+/-- **A fraction turn never comes back.** Plain words: turning by (3 + 4i)/5 again and again never lands on a whole
+half turn, so it never repeats, and its steps keep reaching new angles: one fraction turn gives turns as fine as you
+like, which whole turns never do. Formally: its n + 1 powers always have a nonzero turning part. -/
+theorem fraction_turn_never_repeats (n : Nat) : (fifthPow (n + 1)).2 ≠ 0 := by
+  intro h
+  obtain ⟨e, he⟩ := (fifth_invariant n).2
+  rw [h] at he
+  have : (5 : Int) ∣ -4 := ⟨e, by constructive_linarith⟩
+  exact absurd this (by decide)
+
+end ColourGrain
 
 end OwnZeroTick
