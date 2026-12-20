@@ -159,6 +159,58 @@ theorem eq_of_sub_eq_zero {a b : α} (h : a + -b = 0) : a = b := by
 
 theorem intCast_natCast (n : Nat) : (Int.cast (n : Int) : α) = Nat.cast n := Ring.intCast_natCast n
 
+/-- **A whole number plus one, cast**: ((m + 1 : Int) : α) = (m : α) + 1, case by case on the sign of m (core's
+    `Lean.Grind.Ring.intCast_add` reaches the axiom of choice; this does not). -/
+theorem intCast_add_one (m : Int) : (Int.cast (m + 1) : α) = Int.cast m + 1 := by
+  cases m with
+  | ofNat k =>
+    show (Int.cast ((k + 1 : Nat) : Int) : α) = Int.cast ((k : Nat) : Int) + 1
+    rw [intCast_natCast, intCast_natCast, Semiring.natCast_add, Semiring.natCast_one]
+  | negSucc k =>
+    cases k with
+    | zero =>
+      show (Int.cast (0 : Int) : α) = Int.cast (-(((0 : Nat) : Int) + 1)) + 1
+      rw [Ring.intCast_negSucc, Ring.intCast_zero, Semiring.natCast_zero, zero_add, Ring.neg_add_cancel]
+    | succ j =>
+      show (Int.cast (-((j : Int) + 1)) : α) = Int.cast (-(((j + 1 : Nat) : Int) + 1)) + 1
+      rw [Ring.intCast_negSucc, Ring.intCast_negSucc, Semiring.natCast_add, Semiring.natCast_one, neg_add (_ + 1) 1,
+        Semiring.add_assoc, Ring.neg_add_cancel, Semiring.add_zero]
+
+/-- A whole number plus a natural number, cast. -/
+theorem intCast_add_natCast (m : Int) : ∀ k : Nat, (Int.cast (m + (k : Int)) : α) = Int.cast m + Nat.cast k
+  | 0 => by
+    show (Int.cast (m + 0) : α) = _
+    rw [Int.add_zero, Semiring.natCast_zero, Semiring.add_zero]
+  | k + 1 => by
+    have e : m + ((k + 1 : Nat) : Int) = (m + (k : Int)) + 1 := by rw [Int.natCast_add, Int.add_assoc]; rfl
+    rw [e, intCast_add_one, intCast_add_natCast m k, Semiring.natCast_add, Semiring.natCast_one, Semiring.add_assoc]
+
+/-- **Casting whole numbers keeps sums**: ((m + n : Int) : α) = (m : α) + (n : α), in any ring, without choice. -/
+theorem intCast_add (m n : Int) : (Int.cast (m + n) : α) = Int.cast m + Int.cast n := by
+  cases n with
+  | ofNat k =>
+    show (Int.cast (m + ((k : Nat) : Int)) : α) = _ + Int.cast ((k : Nat) : Int)
+    rw [intCast_add_natCast, intCast_natCast]
+  | negSucc k =>
+    have e : m = (m + Int.negSucc k) + ((k + 1 : Nat) : Int) := by
+      rw [Int.add_assoc, Int.negSucc_eq, Int.natCast_add]
+      exact (Int.add_zero m).symm.trans (congrArg (m + ·) (Int.add_left_neg _).symm)
+    have h1 := intCast_add_natCast (α := α) (m + Int.negSucc k) (k + 1)
+    rw [← e, Semiring.natCast_add, Semiring.natCast_one] at h1
+    show (Int.cast (m + Int.negSucc k) : α) = Int.cast m + Int.cast (-((k : Int) + 1))
+    rw [Ring.intCast_negSucc, h1, Semiring.add_assoc, add_neg_cancel, Semiring.add_zero]
+
+/-- **A whole number times a natural number, cast**: ((m · k : Int) : α) = (m : α) · k, without choice. -/
+theorem intCast_mul_natCast (m : Int) : ∀ k : Nat, (Int.cast (m * (k : Int)) : α) = Int.cast m * Nat.cast k
+  | 0 => by
+    show (Int.cast (m * 0) : α) = _
+    rw [Int.mul_zero, Ring.intCast_zero, Semiring.natCast_zero, Semiring.mul_zero]
+  | k + 1 => by
+    have e : m * ((k + 1 : Nat) : Int) = m * (k : Int) + m := by
+      rw [Int.natCast_add, Int.natCast_one, Int.mul_add, Int.mul_one]
+    rw [e, intCast_add, intCast_mul_natCast m k, Semiring.natCast_add, Semiring.natCast_one, Semiring.left_distrib,
+      Semiring.mul_one]
+
 end RingFacts
 
 /-! ## 2. Order facts in a linear order (no arithmetic needed), then in an ordered ring -/
@@ -303,6 +355,21 @@ theorem natCast_lt_natCast {a b : Nat} : (Nat.cast a : α) < Nat.cast b ↔ a < 
 
 theorem natCast_pos {a : Nat} : 0 < (Nat.cast a : α) ↔ 0 < a := by
   rw [← Semiring.natCast_zero]; exact natCast_lt_natCast
+
+/-- **Casting whole numbers keeps order**: m ≤ n gives (m : α) ≤ (n : α). -/
+theorem intCast_le_intCast_of_le {m n : Int} (h : m ≤ n) : (Int.cast m : α) ≤ Int.cast n := by
+  obtain ⟨k, hk⟩ := Int.le.dest h
+  rw [← hk, intCast_add_natCast]
+  have := add_le_add_right (natCast_nonneg (α := α) (a := k)) (Int.cast m)
+  rw [zero_add, Semiring.add_comm] at this; exact this
+
+/-- **Casting whole numbers keeps strict order**: m < n gives (m : α) < (n : α). -/
+theorem intCast_lt_intCast_of_lt {m n : Int} (h : m < n) : (Int.cast m : α) < Int.cast n := by
+  have h1 := intCast_le_intCast_of_le (α := α) (Int.lt_iff_add_one_le.mp h)
+  rw [intCast_add_one] at h1
+  have h2 := add_lt_add_right (zero_lt_one (α := α)) (Int.cast m)
+  rw [zero_add, Semiring.add_comm] at h2
+  exact lt_of_lt_of_le h2 h1
 
 variable [DecidableLE α]
 

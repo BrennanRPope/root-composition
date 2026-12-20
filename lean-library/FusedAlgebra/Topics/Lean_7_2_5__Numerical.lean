@@ -23,6 +23,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 import FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Topics.Lean_0_9__FractionCore
 
 namespace Numerical
 
@@ -265,18 +266,11 @@ theorem gamma_bound {u : Rat} (hu : 0 ≤ u) (n : Nat) : mpow u n * (1 - n * u) 
   have h := gamma_lift hu n
   rw [mpow_eq]; constructive_linarith
 
-/-- Bernoulli: compounding never loses to simple interest, a^(◯n) ≥ n·a for a ≥ −1. -/
-theorem bernoulli {a : Rat} (ha : -1 ≤ a) : ∀ n : Nat, (n : Rat) * a ≤ mpow a n
-  | 0 => by simp only [mpow]; grind
-  | n + 1 => by
-    have ih := bernoulli ha n
-    have hstep : mpow a (n + 1) = mpow a n + a + mpow a n * a := rfl
-    rw [hstep]
-    -- mpow a n * a ≥ n a · a: (mpow a n − n a)·a ≥ … split on the sign of a
-    have hn : (0:Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
-    have hm : 0 ≤ (mpow a n - n * a) * (1 + a) :=
-      Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
-    have hsq : 0 ≤ (n : Rat) * (a * a) := Rat.mul_nonneg hn (Moves.Missing.sq_nonneg a)
-    push_cast; constructive_linarith
+/-- Bernoulli: compounding never loses to simple interest, a^(◯n) ≥ n·a for a ≥ −1. The operation-power reading of
+    Bernoulli's inequality, `FractionCore.bernoulli` (page 0.9), through a^(◯n) = (1 + a)ⁿ − 1 (one proof per fact,
+    Dec 20, 2026). -/
+theorem bernoulli {a : Rat} (ha : -1 ≤ a) (n : Nat) : (n : Rat) * a ≤ mpow a n := by
+  have h := FractionCore.bernoulli a ha n
+  rw [mpow_eq]; constructive_linarith
 
 end Numerical

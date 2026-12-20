@@ -188,15 +188,13 @@ def shift (a : Nat) (f : Nat → Int) : Nat → Int := fun n => f (n + a)
 /-- Multiply a sequence by λⁿ. -/
 def mulPow (l : Int) (f : Nat → Int) : Nat → Int := fun n => l ^ n * f n
 
-theorem pow_add' (l : Int) (n a : Nat) : l ^ (n + a) = l ^ n * l ^ a := by
-  induction a with
-  | zero => simp
-  | succ a ih => rw [← Nat.add_assoc, Int.pow_succ, ih, Int.pow_succ]; constructive_ring
+-- `pow_add'` (l^(n+a) = lⁿ·lᵃ on whole numbers): the shared `OrderedFieldFacts.pow_add`, one proof per fact
+-- (Dec 20, 2026).
 
 /-- Shifting after multiplying = λ^a times multiplying after shifting: the q-commutation yx = q·xy with q = λ^a. -/
 theorem weyl (a : Nat) (l : Int) (f : Nat → Int) (n : Nat) :
     shift a (mulPow l f) n = l ^ a * mulPow l (shift a f) n := by
-  simp only [shift, mulPow, pow_add']; constructive_ring
+  simp only [shift, mulPow, OrderedFieldFacts.pow_add]; constructive_ring
 
 /-! ## 6. Kleisli composition and the k-sum -/
 

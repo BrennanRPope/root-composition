@@ -473,13 +473,22 @@ number on this page.
   (a·b)ⁿ = aⁿ·bⁿ and 1ⁿ = 1 had five more copies (`CircleOp.mul_pow'`, `CircleOp.one_pow'`, the constructive-ring page's
   `mul_pow'`, page 9.2.5.4.29's `one_pow_rat` and page 9.2.5.3.13's `mul_pow`); they now share
   `OrderedFieldFacts.mul_pow` and `OrderedFieldFacts.one_pow`. Section F (Fourier's transform exact on fractions, the
-  quarter turn of period 4) now reads the same fractions, so page 0.9 is wholly free of choice (3644). Page 1.6.1
-  (order dial) keeps its own whole-number `pow_add'`, still to fold into the shared rule.
+  quarter turn of period 4) now reads the same fractions, so page 0.9 is wholly free of choice (3644). On Dec 20 page
+  1.6.1 (order dial) gave up its own whole-number `pow_add'` for the shared rule, and page 7.2.5's Bernoulli inequality
+  (in operation-power form) became a reading of page 0.9's. Page 9.2.5.4.6's rⁿ·(1 + n(1 − r)) ≤ 1 is the inequality
+  turned round and keeps its own proof.
 - **Dec 19, 2026: prime exponents in any ordered field (page 0.9.1; 3644 → 3605).** Powers with whole-number
   exponents, the arrows they name, the operation as adding arrows, the undo, the wall, pulls, boosts by Doppler
   factor, turns as z/z̄ and the dual drift are now stated over any ordered field and proved without choice; the
   exponent bookkeeping reads core `Int.toNat_sub_toNat_neg` in place of `omega`. The page's one fact about a
   particular number, that an odd power of 2 blocks a turn, is on the fractions of page 9.2.5.7.
+- **Dec 20, 2026: continued fractions in any ordered field (page 0.9.2; 3605 → 3573).** Expansions, the term rule
+  for comparing them, Euclid's expansion of p/q and its canonical form, Gosper's stream moves and the square-root
+  classes are now stated over any ordered field and proved without choice. Two shared facts made this possible:
+  casting whole numbers keeps sums and order (`OrderedFieldFacts.intCast_add`, `intCast_mul_natCast`,
+  `intCast_le_intCast_of_le`, `intCast_lt_intCast_of_lt`), proved case by case on the sign, since core's
+  `Lean.Grind.Ring.intCast_add` and `intCast_mul` reach choice. Euclid's recursion now states its own decrease in
+  place of the default tactic, which reached choice through `omega`.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
