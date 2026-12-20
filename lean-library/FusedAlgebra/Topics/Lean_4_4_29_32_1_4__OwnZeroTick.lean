@@ -223,6 +223,11 @@
   AV. Round 53 (with the axiom 8 proposal, on a branch). One principle, moving as much as staying, read by adding
      and by compounding: one straight step as long as the arm turns the hand exactly an eighth of a turn
      (`straight_step_is_eighth_turn`), the cone's 45°, while many small steps close in on one radian (section AT).
+  AW. Round 54 (with the axiom 8 proposal, on a branch). Deriving the split: two meetings of x land where one of 2x
+     does, for every x, exactly on dial 0 (`chunk_free_iff_dial_zero`), and on the parabolic turn, the dial-0 turn
+     (ε² = 0), n small steps of 1/n end at exactly an eighth of a turn at every grain n (`parabolic_walk_slope`),
+     while on the elliptic turn they close in on one radian (section AT). So the one reading, a walk as long as the
+     arm, gives 45° wherever the order of the parts carries nothing and one radian where it does.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3714,6 +3719,57 @@ one-step walk with step 1 is (1, 1), equal parts. -/
 theorem straight_step_is_eighth_turn : tangentWalk 1 1 = (1, 1) := by decide
 
 end OnePrinciple
+
+/-! ## AW. Round 54: deriving the split (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+Where the order of the parts carries nothing, the dial is 0 and a walk is straight; where it carries something, the
+walk curls. -/
+
+section DerivingTheSplit
+
+/-- **Grouping a reading into steps changes nothing exactly on dial 0.** Plain words: meet x, then meet x again, and
+compare with meeting 2x once. The two agree for every x when the dial is 0 and for no dial else: the second meeting
+picks up the pair-pick term k·x·x, the share that remembers the first. So a reading whose parts carry no order (the
+parts of one state, alternatives of which only one is there) can only be dial 0, adding. Formally: on the whole
+numbers, x ◯[k] x = 2x for every x (the two-fold power `wpow k x 2`) if and only if k = 0. -/
+theorem chunk_free_iff_dial_zero (k : Int) : (∀ x : Int, CircleOp.wpow k x 2 = 2 * x) ↔ k = 0 := by
+  constructor
+  · intro H
+    have h := H 1
+    have e : CircleOp.wpow k (1 : Int) 2 = 2 + k := by
+      show CircleOp.circK k (CircleOp.circK k (0 : Int) 1) 1 = 2 + k
+      unfold CircleOp.circK; constructive_ring
+    rw [e] at h
+    have h2 : (2 : Int) + k = 2 + 0 := by rw [h]; constructive_ring
+    exact Int.add_left_cancel h2
+  · intro hk x
+    subst hk
+    show CircleOp.circK 0 (CircleOp.circK (0 : Int) 0 x) x = 2 * x
+    unfold CircleOp.circK; constructive_ring
+
+/-- The walk on the parabolic turn, the dial-0 turn (ε² = 0): each step multiplies the hand (a + bε) by (n + ε),
+staying part n and moving part one, a step of 1/n of the arm across. -/
+def parabolicWalk (n : Int) : Nat → Int × Int
+  | 0 => (1, 0)
+  | k + 1 => let p := parabolicWalk n k; (n * p.1, p.1 + n * p.2)
+
+/-- **On the dial-0 turn the walk is straight at every grain.** Plain words: walk the hand's tip across in k steps,
+each a 1/n share of the arm, on the parabolic turn, where the moving part's square is zero. The tip's slope is k/n
+exactly, whatever the grain: k steps of 1/n are one step of k/n, so after n steps the slope is one and the hand sits
+an eighth of a turn from where it started, the cone's 45°, whether walked in one step or in a thousand. On the
+elliptic turn (i² = −1) the same walk curls and closes in on one radian (`tangent_walk_lands_on_cos_one`). Formally:
+with (a, b) the k-step walk, n·b = k·a. -/
+theorem parabolic_walk_slope (n : Int) (k : Nat) :
+    n * (parabolicWalk n k).2 = (k : Int) * (parabolicWalk n k).1 := by
+  induction k with
+  | zero => show n * 0 = ((0 : Nat) : Int) * 1; rw [Int.natCast_zero]; constructive_ring
+  | succ k ih =>
+    show n * ((parabolicWalk n k).1 + n * (parabolicWalk n k).2) =
+      ((k + 1 : Nat) : Int) * (n * (parabolicWalk n k).1)
+    have e : n * ((parabolicWalk n k).1 + n * (parabolicWalk n k).2) =
+        n * (parabolicWalk n k).1 + n * (n * (parabolicWalk n k).2) := by constructive_ring
+    rw [e, ih, Int.natCast_succ]; constructive_ring
+
+end DerivingTheSplit
 
 end OwnZeroTick
 

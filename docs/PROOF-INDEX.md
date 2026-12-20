@@ -6,7 +6,7 @@
 
 **Labels (Dec 15, 2026, Brennan: "take that same claim idea and put it on the proofs").** Each row is a proof of one claim, in the [data model](data-model/README.md). **Route**: *known*, the textbook proof; *reframing*, the proof runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is written in moves; *unsure*, only a literature search could say; *new* is given only after one. **Scope**: *general*, a whole family; *special case*, one case of a bigger theorem; *value*, one number or finite check. Labels were first set by reading each row's statement and Lean names (Dec 15, 2026), not by a literature search. Every word is defined in [terms.tsv](terms.tsv).
 
-**Counts.** 828 rows: 722 places in core Lean or on pages, 106 Mathlib ports; 127 rows written in moves; 88 results proved in more than one place. By route: 437 known, 377 reframing, 9 new, 5 unsure. By scope: 611 general, 166 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 830 rows: 724 places in core Lean or on pages, 106 Mathlib ports; 127 rows written in moves; 88 results proved in more than one place. By route: 439 known, 377 reframing, 9 new, 5 unsure. By scope: 613 general, 166 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -600,6 +600,8 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | P0828 | Small meetings walking one arm's length land on the radian | With (x, y) = (64 + i)^64 and r² = x² + y²: x, y > 0, 0.5403²·r² ≤ x² ≤ 0.5404²·r², and 64^128 ≤ r² ≤ 1.016·64^128 | new | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `tangent_walk_lands_on_cos_one` |  |  |
 | P0829 | Koide's 2/3 is the cone where the moving part equals the staying part | With c₂ = −c₀ − c₁ and eₖ = a + cₖ: 3(e₀² + e₁² + e₂²) − 2(e₀ + e₁ + e₂)² = 3((c₀² + c₁² + c₂²) − 3a²) | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `koide_cone_is_equal_parts` |  |  |
 | P0830 | One straight step as long as the arm is an eighth of a turn | The one-step walk with step 1 is (1, 1): equal moving and staying parts, 45° | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `straight_step_is_eighth_turn` |  |  |
+| P0831 | Grouping a reading into steps changes nothing exactly on dial 0 | x ◯[k] x = 2x for every whole number x if and only if k = 0 | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `chunk_free_iff_dial_zero` |  |  |
+| P0832 | On the dial-0 turn a walk is straight at every grain | On the parabolic turn (ε² = 0), k steps of (n + ε) give (a, b) with n·b = k·a: slope k/n at every grain, 45° after n steps | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `parabolic_walk_slope` |  |  |
 
 ### 5 Fields
 
