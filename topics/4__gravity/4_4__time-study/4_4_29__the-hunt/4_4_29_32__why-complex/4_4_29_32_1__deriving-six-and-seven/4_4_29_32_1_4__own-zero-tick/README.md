@@ -26,7 +26,9 @@ round 22 finds that composing whole turns never makes a lighter one, but a compo
 at a rate that falls as 1/N, with what holds the walls and sets N still open (Dec 20, 2026); round 23 finds the
 walls in round 18's quarter turn, a mirror cell, so the box needs nothing put in but its size (Dec 20, 2026); round
 24 tries enclosures of several shapes and sizes side by side and finds that shape changes the mass only a little,
-size carries the large ratios, and nothing yet picks either (Dec 20, 2026).**
+size carries the large ratios, and nothing yet picks either (Dec 20, 2026); round 25 proves that under the tick the
+theory gives no wall can rest, and finds that walls held in place, or a size picked by balance, each need one new
+number (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1006,6 +1008,60 @@ with what they hold. If the turn at a cell had a tick of its own whose stable pa
 two whole values and a kink between them), walls would persist, carry their contents and shrink when moving, as fields
 that obey one wave law do. That would also be where a packing of spheres and holes, and their sizes, could settle.
 
+## Round 25: can walls hold themselves? (Dec 20, 2026)
+
+The question: in round 24 the walls ran apart when each cell's turn followed the tick. Is there a tick, built from the
+theory's own pieces, whose stable patterns are walls? Three tests: whether any wall can rest under the tick the theory
+already gives; whether a balance between the walls and their contents picks a size; and what the theory would have to
+add for walls to hold.
+
+**Result. Not from what the theory has now; each way to get them needs one new number. Under the tick the theory
+gives (a pull that is a meeting with the neighbours and keeps own zero), the only profiles that stay still are
+straight ramps (`rest_is_ramp`), so no wall between two flat stretches can rest (`no_wall_at_rest`). Walls held in
+place, the standard kind, need a term that favours some turns over others; own zero rules out such a term at a cell
+(`onSite_spring_breaks_ownZero`), and a term that repeats every quarter turn is flat on whole quarter-turn counts
+(`lone_rezero_const`), so it would act only on finer turn grains, with a strength of its own. A balance between the
+contents' outward push and the walls' cost picks a size only in three directions, and the size it picks depends on a
+cost per wall cell that the theory doesn't give: with a cost of 1 the size is under one cell, and a size of 10²² cells
+needs a cost near 10⁻⁶⁷ ([balance.py](balance.py)). On a line there is no balance at all.**
+
+![Left: under the tick a straight ramp stays still, while a wall between two flat stretches breaks up and runs. Middle:
+a box's total rest rate against size for three wall costs, each with its least value at a size set by the cost, and on
+a line (dashed) no least value. Right: a term that repeats every quarter turn has wells between whole counts but is
+flat on them](figures/self_walls.png)
+
+90. **At rest means a ramp.** With before = now = next, the tick asks n·(left + right − 2·now) = 0 at every cell; for
+    n ≠ 0 each cell is the average of its neighbours, and a profile with that property is a straight line in the cell
+    number (`rest_is_ramp`, from round 5's `secondDiff_line`).
+    *Picture:* the green line in the left panel.
+91. **No wall rests.** A ramp that is flat across one pair of cells is flat everywhere (`no_wall_at_rest`). A wall,
+    flat on one side and different on the other, has to move.
+    *Picture:* the red step at tick 0 and its broken-up copy at tick 5.
+92. **What would hold a wall.** Every standard self-holding wall (a kink between two wells) rests on a term that makes
+    some values cheaper than others at a cell. Own zero (axiom 2) says a cell's zero is its own, which rules that out
+    for any common shift (`onSite_spring_breaks_ownZero`). If the shift were only by whole quarter turns, a term
+    repeating every quarter turn would be allowed, but on whole counts it is constant (`lone_rezero_const`); it acts
+    only if turns come in finer grains, and its depth is one new number.
+    *Picture:* the right panel: wells between the dots, flat at the dots.
+93. **A balance picks a size only from a chosen cost.** The contents' lowest rate is c/s with c = 0.56 for a sphere
+    (round 24); its wall has about a·s² cells with a = 2.8. With a cost σ per wall cell the total c/s + σ·a·s² is least
+    at s* = (c/(2σa))^(1/3): under one cell for σ = 1, 46 cells for σ = 10⁻⁶, and 10²² cells only for σ near 10⁻⁶⁷
+    ([balance_output.txt](balance_output.txt)). On a line the wall is two cells at any size, so c/N + 2σ falls forever.
+    *Picture:* the middle panel's three curves and the dashed line.
+
+**Misses kept.** *No wall rests:* proved for one direction; in three directions the same holds for walls that are
+flat on both sides, by the discrete version of Liouville's theorem, which is not proved here. *Held walls need a new
+number:* the depth of a repeating term, and finer turn grains, neither of which the theory has. *The balance:* the
+wall's cost per cell and the contents' rate are kept by two different quantities that nothing converts, so σ is free;
+picking it to give a real particle's size would be a forced fit. *Units:* the size the balance picks is at the grid
+scale for any σ near 1, the same small-number question as before.
+
+**What it could become.** Two openings stay. Own zero could hold for turns only under whole quarter turns, a narrower
+reading of axiom 2 for turns, which would allow held walls between quarter-turn values on finer grains; that is an
+axiom-level choice and needs the maintainer's word, and it still leaves one strength to find. Or the walls need not
+hold themselves: in a space filled with enclosures, like the packed spheres of the intuitions page, every wall is
+shared, and each region is held by its neighbours rather than by a cost of its own.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1079,6 +1135,10 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section W: whole numbers on a line; a turn given at each cell (not derived), whole turns only; nothing arriving at
   the walls from outside at the start; the box shape flipping every 2N steps is chosen; the box's rate as the
   composite's mass is a reading, not a theorem.
+- Section X: whole numbers on a line; the tick with any nonzero strength and pull as the sum of the two differences;
+  rest means before = now = next. The balance (round 25) is an estimate with floating-point eigenvalues and wall-cell
+  counts, and a wall cost σ that is not derived; the discrete Liouville theorem in three directions is cited, not
+  proved.
 - Round 24 (numerical only, no Lean): mirror cells held at zero around a shape, round 20's edge tick (strength 1/3)
   inside, floating-point eigenvalues; the turn field updated by the strength-1 tick on whole quarter-turn counts, one
   direction; moving mirrors stepping whole cells, one direction, N = 60; observed lepton masses from the Particle Data
@@ -1160,12 +1220,18 @@ over π), the growth of eigenvalues with level (Weyl 1911), the light clock and 
 arising when the binding forces obey the same wave law (Bell 1976), the densest packing of equal spheres and its
 tetrahedral and octahedral holes (Hales 2005 for the proof; standard crystallography for the holes). Ours: the
 mirror-cell versions, the measured shape constants and ladders on the grid, and the misses that shape alone can't
-reach lepton ratios and that walls following the plain tick don't hold.
+reach lepton ratios and that walls following the plain tick don't hold. Known (round 25): a field with only gradient
+energy has no static localized solutions beyond one dimension, by a scaling argument (Derrick 1964); kinks and domain
+walls need a potential with separate minima (Frenkel and Kontorova 1938; Perring and Skyrme 1962; Zel'dovich,
+Kobzarev and Okun 1974); the bag model's size comes from a fitted bag constant (Chodos and others 1974); bounded
+harmonic functions on the integer lattice are constant (discrete Liouville theorem). Ours: the core-Lean, choice-free
+proof that the theory's tick lets only ramps rest, the reading that own zero rules out the held wall's potential,
+and the estimate that a size from balance needs a cost the theory doesn't give.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py); round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py); round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -1178,6 +1244,12 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
 - Particle Data Group, R. L. Workman et al., "Review of Particle Physics", Prog. Theor. Exp. Phys. 2022 (2022) 083C01.
 - M. V. Berry and R. J. Mondragon, "Neutrino billiards: time-reversal symmetry-breaking without magnetic fields",
   Proc. R. Soc. Lond. A 412 (1987) 53.
+- G. H. Derrick, "Comments on nonlinear wave equations as models for elementary particles", J. Math. Phys. 5 (1964)
+  1252.
+- J. Frenkel and T. Kontorova, "On the theory of plastic deformation and twinning", Phys. Z. Sowjetunion 13 (1938) 1.
+- J. K. Perring and T. H. R. Skyrme, "A model unified field equation", Nucl. Phys. 31 (1962) 550.
+- Ya. B. Zel'dovich, I. Yu. Kobzarev and L. B. Okun, "Cosmological consequences of a spontaneous breakdown of a
+  discrete symmetry", Sov. Phys. JETP 40 (1975) 1.
 - R. P. Feynman and A. R. Hibbs, *Quantum Mechanics and Path Integrals*, McGraw-Hill (1965), problem 2-6.
 - I. Bialynicki-Birula, "Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata", Phys. Rev. D
   49 (1994) 6920.

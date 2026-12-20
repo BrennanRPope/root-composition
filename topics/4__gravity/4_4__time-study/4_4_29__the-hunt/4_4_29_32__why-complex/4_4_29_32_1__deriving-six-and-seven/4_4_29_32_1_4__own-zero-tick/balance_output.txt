@@ -1,0 +1,11 @@
+line: the wall is two cells at any size, so c / N + 2 sigma has no least value: the box grows without end
+sphere: size, contents' lowest rate x size (c), wall cells / size^2 (a)
+    8   c = 0.5368   a = 2.906
+   12   c = 0.5425   a = 3.042
+   16   c = 0.5574   a = 2.789
+   20   c = 0.5607   a = 2.795
+wall cost sigma per cell  ->  size of least total s* (cells)
+     1e+00        0.465
+     1e-03        4.646
+     1e-06       46.462
+for s* = 1e22 cells, sigma would have to be 1.0e-67: a tuned number, not one the theory gives

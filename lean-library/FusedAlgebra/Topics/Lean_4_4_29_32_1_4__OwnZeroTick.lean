@@ -114,6 +114,9 @@
      everything between them whatever the cells between carry (`walls_hold`), and with no turn between they carry a
      bouncing shape exactly (`wall_box_step`, `wall_box_inside`) that flips every 2N ticks (`wall_box_flips`): a
      rest clock with rate 1/(4N), its walls from the theory's own whole turns. Open: what sets N.
+  X. Round 25. Can walls hold themselves: under the tick the theory gives, a profile at rest is a straight ramp
+     (`rest_is_ramp`), so no wall between flat stretches can rest (`no_wall_at_rest`). Miss kept: a wall needs a term
+     that favours some turns, which own zero rules out.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2334,5 +2337,45 @@ theorem wall_box_inside (f : Int → Int) (N t : Int) : Inside N (wallBoxL f N t
    wallBoxR_out f N t 0 (Or.inl (by decide)), wallBoxL_out f N t N (Or.inr (Int.le_refl N))⟩
 
 end Walls
+
+/-! ## X. Round 25: can walls hold themselves? (Dec 20, 2026)
+
+Round 24 let each cell's turn follow the tick and the walls ran apart. Here: is there any wall the tick lets rest? -/
+
+section SelfWalls
+
+/-- A profile at rest under the tick with strength n: next = 2·now − before + n·(pull), with before = now = next. -/
+def RestsUnder (n : Int) (x : Int → Int) : Prop :=
+  ∀ i, 2 * x i - x i + n * ((x (i + 1) - x i) + (x (i - 1) - x i)) = x i
+
+/-- **At rest means a straight ramp.** Plain words: under the tick the theory gives (a pull that is a meeting with the
+neighbours, keeping own zero), a profile can stay still only if each cell is the average of its two neighbours, so the
+profile is a straight line in the cell number. Formally: for strength n ≠ 0, a rest profile has
+x(d) = x(0) + d·(x(1) − x(0)) for every d (from `secondDiff_line`). -/
+theorem rest_is_ramp (n : Int) (hn : n ≠ 0) (x : Int → Int) (h : RestsUnder n x) (d : Int) :
+    x d = x 0 + d * (x 1 - x 0) := by
+  apply secondDiff_line x _ d
+  intro c
+  have hc := h c
+  have z : n * ((x (c + 1) - x c) + (x (c - 1) - x c)) = 0 := by constructive_linarith
+  match Int.mul_eq_zero.mp z with
+  | Or.inl h0 => exact absurd h0 hn
+  | Or.inr h1 => constructive_linarith
+
+/-- **No wall can rest.** Plain words: a wall is a place where the turn changes between two flat stretches; a straight
+line that is flat somewhere is flat everywhere, so no wall stays still under the tick: it has to move (round 24 saw
+it split and run). Formally: a rest profile with x(−1) = x(0) has x(N) = x(0) for every N. A rest needs a term that
+favours some values over others, and own zero (axiom 2) rules out such a term at a cell
+(`onSite_spring_breaks_ownZero`); on whole numbers a term that repeats every whole turn count is a constant anyway
+(`lone_rezero_const`). -/
+theorem no_wall_at_rest (n : Int) (hn : n ≠ 0) (x : Int → Int) (h : RestsUnder n x)
+    (hflat : x (-1) = x 0) (N : Int) (hN : x N ≠ x 0) : False := by
+  have a := rest_is_ramp n hn x h (-1)
+  have b := rest_is_ramp n hn x h N
+  have s : x 1 - x 0 = 0 := by constructive_linarith
+  rw [s] at b
+  exact hN (by rw [b]; constructive_ring)
+
+end SelfWalls
 
 end OwnZeroTick
