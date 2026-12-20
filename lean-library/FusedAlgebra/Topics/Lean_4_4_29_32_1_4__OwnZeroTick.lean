@@ -200,12 +200,19 @@
      108·det² − (squares)³ = 216(p − q)²(p⁴ + 2p³q + 2pq³ + q⁴) (`phase_gap_polynomial`, `slot_phase_gap`): for weights of
      the same sign the phase is at most 15°, reached only at equal weights (`slot_phase_at_most_fifteen`). Miss kept:
      the leptons' 12.73° needs the weights in the ratio 0.547, which no number the theory has produced gives.
+  AQ. Round 47. A clock that counts in radians: three generations meeting round a ring read the hop b three times,
+     since the product of their levels a + bω^k + b̄ω^(2k) is a³ + b³ + b̄³ − 3abb̄ (`ring_reads_hop_three_times`), so
+     Koide's phase is a third of the turn round the ring, the hop's own angle. A radian clock makes that angle a
+     number of radians per tick; at 2/9 the turn round the ring is 2/3 of a radian, and the proof language's cosine
+     gives cos(2/3) to six places inside the leptons' band (`Moves.Limits.cos_two_thirds_six_places`, after the
+     namespace). Miss kept: nothing in the theory sets the tick at 2/9 of a radian.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 import FusedAlgebra.Topics.Lean_0_4_4_5__GainLose
 import FusedAlgebra.Topics.Lean_0_4_4_2__Doubling
+import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
 namespace OwnZeroTick
 
 /-! ## A–B. A tick that can't tell where the frame's zero, or its rest, sits -/
@@ -3541,4 +3548,61 @@ theorem slot_phase_at_most_fifteen (p q : Int) (hp : 0 ≤ p) (hq : 0 ≤ q) :
 
 end SlotWeights
 
+/-! ## AQ. Round 47: a clock that counts in radians (Dec 20, 2026)
+Three generations meeting round a ring, each hop carrying a turn b: what the ring reads of b, and what a tick
+counted in radians would set. -/
+
+section RadianClock
+
+/-- The conjugate of x + yω: x + yω² = (x − y) − yω. -/
+def eisConj (b : EisWhole) : EisWhole := (b.1 - b.2, -b.2)
+
+/-- The k-th reading of the ring of three with stay a and hop b: a + b·ω^k + b̄·ω^(2k), for k = 0, 1, 2. -/
+def ringReading (a : Int) (b : EisWhole) (k : Nat) : EisWhole :=
+  let wk : EisWhole := if k = 0 then eisOne else if k = 1 then eisOmega else eisOmegaSq
+  eisAdd (eisAdd (a, 0) (eisMul b wk)) (eisMul (eisConj b) (eisMul wk wk))
+
+/-- **The ring of three reads its hop three times.** Plain words: the product of the three generations' readings
+depends on the hop b only through b³ and its conjugate and the hop's size, so the angle that sets the masses is the
+turn picked up going once round the ring, three hops: Koide's phase is a third of that turn. Formally:
+∏ₖ (a + bωᵏ + b̄ω²ᵏ) = a³ + b³ + b̄³ − 3a·b·b̄. -/
+theorem ring_reads_hop_three_times (a : Int) (b : EisWhole) :
+    eisMul (eisMul (ringReading a b 0) (ringReading a b 1)) (ringReading a b 2) =
+      eisAdd (eisAdd (eisAdd (a * a * a, 0) (eisMul b (eisMul b b))) (eisMul (eisConj b) (eisMul (eisConj b) (eisConj b))))
+        (eisMul (-3 * a, 0) (eisMul b (eisConj b))) := by
+  obtain ⟨x, y⟩ := b
+  simp only [ringReading, eisConj, eisMul, eisAdd, eisOne, eisOmega, eisOmegaSq,
+    show ((1 : Nat) = 0) = False from by decide, show ((2 : Nat) = 0) = False from by decide,
+    show ((2 : Nat) = 1) = False from by decide, ite_true, ite_false, Prod.mk.injEq]
+  exact ⟨by constructive_ring, by constructive_ring⟩
+
+end RadianClock
+
 end OwnZeroTick
+
+namespace Moves.Limits
+open Bracket Moves.ProofGolf.Alternating
+
+/-- **The radian clock's turn round the ring, to six places.** Plain words: a tick of 2/9 of a radian per hop turns the
+ring of three by 2/3 of a radian, and the proof language's own cosine, a bracket of fractions, puts cos(2/3) between
+0.785887 and 0.785888, inside the band 0.785858 to 0.785889 that the charged leptons' measured masses give for
+cos 3φ (round 47 of page 4.4.29.32.1.4). Formally: 0.785887 ≤ cos(2/3) ≤ 0.785888. -/
+theorem cos_two_thirds_six_places : ofRat (785887 / 1000000 : Fraction) ≤ cos (2 / 3 : Fraction) ∧
+    cos (2 / 3 : Fraction) ≤ ofRat (785888 / 1000000 : Fraction) := by
+  constructor
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
+    intro m
+    have hs : (785887 / 1000000 : Fraction) ≤
+        altSum (cosTerm (2 / 3 : Fraction)) (2 * cosStart (2 / 3 : Fraction) + 2 * 3) := by decide +kernel
+    have := (cos (2 / 3 : Fraction)).lo_le_hi_any 3 m
+    simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
+    exact OrderedFieldFacts.le_trans hs this
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
+    intro m
+    have hu : altSum (cosTerm (2 / 3 : Fraction)) (2 * cosStart (2 / 3 : Fraction) + (2 * 3 + 1)) ≤
+        (785888 / 1000000 : Fraction) := by decide +kernel
+    have := (cos (2 / 3 : Fraction)).lo_le_hi_any m 3
+    simp only [cos] at this ⊢; rw [ofAlternatingFrom_hi] at this
+    exact OrderedFieldFacts.le_trans this hu
+
+end Moves.Limits

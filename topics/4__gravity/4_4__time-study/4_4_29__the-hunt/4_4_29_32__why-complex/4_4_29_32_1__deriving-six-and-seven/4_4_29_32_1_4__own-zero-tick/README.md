@@ -2244,6 +2244,64 @@ if their strengths came from different places, such as the tick's own strength a
 they need is fixed to four figures, so any proposal can be checked at once. If the phase is exactly 2/9 of a radian,
 the ratio has to come from a rhythm counted in radians, as rounds 42 and 43 found.
 
+## Round 47: a clock that counts in radians (Dec 20, 2026)
+
+The question: rounds 42, 43 and 46 found that the leptons' phase, 12.73°, matches 2/9 of a radian, which no turn,
+helix step or weighting built from whole numbers and fractions can give. Each pointed to a clock that counts its
+turning in radians. The proof language already has an exponential and a cosine, built as brackets of fractions. Can a
+tick counted that way give the leptons' phase, and does it stay inside the proof language?
+
+**Result. Yes, it can reach the phase, and it stays inside the proof language, but nothing in the theory sets its
+rate. Three generations meeting round a ring (round 34) read the hop b three times: the product of their levels is
+a³ + b³ + b̄³ − 3a·b·b̄ (`ring_reads_hop_three_times`), so Koide's phase is the hop's own angle, a third of the turn
+picked up going once round the ring. A clock that counts in radians makes that angle a number τ of radians per hop.
+A list fixed before computing, the rates n/d with n and d among the theory's counts (2, 3, 4, 6, 8, 9, 12, 24, 27),
+gives 19 rates below 60°; exactly one, 2/9 of a radian (also 6/27), lands in the leptons' 0.001°-wide band, where
+about 0.0005 would by chance ([radian_clock.py](radian_clock.py)). The turn round the ring is then 2/3 of a radian,
+and the proof language's own cosine puts cos(2/3) between 0.785887 and 0.785888, inside the band 0.785858 to
+0.785889 the measured masses give (`cos_two_thirds_six_places`, no choice). With Koide's 2/3 and scaled to the muon,
+a 2/9 tick predicts the tau at 1776.97 MeV against the measured 1776.86 ± 0.12. Miss kept: the theory does not say
+why the tick is 2/9 of a radian rather than 1/4 or 1/6, so adopting it would be a forced fit.**
+
+![Left: three generations round a ring, each hop turning by τ radians; once round the ring is 3τ. Second: Koide's
+circle: three points a third of a turn apart, turned by the hop's angle; at 2/9 of a radian their shadows fall on the
+leptons' square-root masses. Third: the 19 tick rates n/d radians from the theory's counts, with the leptons' band;
+only 2/9 lands in it. Right: the tau mass a 2/9 tick predicts, against the measured value](figures/radian_clock.png)
+
+187. **The ring reads the hop three times.** With stay a and hop b, the three readings a + bωᵏ + b̄ω²ᵏ multiply to
+    a³ + b³ + b̄³ − 3a·b·b̄ (`ring_reads_hop_three_times`; the factorization of x³ + y³ + z³ − 3xyz). The levels are
+    a + 2|b|cos(arg b + 120°k): Koide's form, with the phase the hop's angle, a third of arg(b³), the turn once round
+    the ring (checked on 100 random rings).
+    *Picture:* the left and second panels.
+188. **Whole-number hops can't give it.** For a hop that is a whole or fraction cell, arg b is an angle whose cosine
+    is a root of a whole-number equation, and 2/9 of a radian is not such an angle (Lindemann, rounds 42 and 43).
+189. **A radian clock can.** A hop turned by e^(iτ), τ a fraction of a radian, has phase τ. The proof language has
+    cos and sin of a fraction as brackets of fractions (page 9.2.5.4.1), so the clock is constructive and free of
+    real numbers; its cell values are constructive reals rather than fractions.
+190. **The rates the theory's counts give.** n/d radians for n, d in 1, 2, 3, 4, 6, 8, 9, 12, 24, 27: 19 rates below
+    60°, one in the band, 2/9 (= 6/27); the next nearest are 1/4 (14.32°) and 1/6 (9.55°)
+    ([radian_clock_output.txt](radian_clock_output.txt)). The chance of a hit from this list is about 0.0005.
+    *Picture:* the third panel.
+191. **What 2/9 predicts.** With Q = 2/3 and phase 2/9 of a radian, scaled to the muon: electron 0.510994 MeV
+    (measured 0.510999), tau 1776.967 MeV (measured 1776.86 ± 0.12), as the Koide literature notes (Brannen 2006).
+    The turn round the ring, 3 × 2/9, is 2/3 of a radian: the same number as Koide's quotient 2/3. That is an
+    observation only, not derived here.
+    *Picture:* the right panel.
+
+**Quark check (a check only).** Not about quarks.
+
+**Misses kept.** *The rate isn't set:* 2/9 is the only small-number rate in the band, but nothing in the theory
+picks it over 1/4 or 1/6; reading it off the target is a forced fit, so it is not adopted. *A new kind of value:* a
+radian clock's cells are constructive reals (cosines of fractions), not whole numbers or fractions, so using it for
+the tick would be a change to how a cell turns, which only the maintainer can make. *The 2/3 coincidence* is noted,
+not derived.
+
+**What it could become.** Everything the leptons' phase needs now sits in one number, the hop's angle in radians,
+and one small fraction, 2/9, gives it to the precision the tau's mass allows. Two steps would make it a result: a
+rule in the theory that sets the turn round the ring of three generations (the observation that it equals Koide's
+quotient, 2/3 of a radian, is one candidate to test), and a decision on whether a tick may turn a cell by a cosine of
+a fraction. The second is a question about the axioms, so it waits for the maintainer.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -2421,6 +2479,10 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   numbers); the phase read by Koide's form from trace, sum of squares and determinant; the angle case, the weights
   the leptons need and the 605-weight search are floating point, the search's list and angles fixed before computing;
   the leptons' band from the tau's Particle Data Group error; Lindemann's theorem cited.
+- Section AQ (round 47): whole numbers and Eisenstein numbers for the ring identity; cos(2/3) as a bracket of
+  fractions from the proof language's alternating series (page 9.2.5.4.1), choice-free; the reading of the levels as
+  square roots of masses (Koide's reading); the leptons' band in cos 3φ and the 19-rate search are floating point,
+  the list of counts fixed before computing; the tau prediction uses Koide's 2/3 and the muon's mass as inputs.
 
 ## Known vs new
 
@@ -2602,12 +2664,17 @@ makes Koide's 2/3 follow, the weights the leptons would need, and the core-Lean,
 reading; the algebra is known. Known (round 46): the phase of a three-level Hermitian table from its trace, sum of squares and
 determinant (the trigonometric solution of the cubic, Viète); Lindemann's theorem. Ours: the exact phase of the slot
 table as a function of the clock and shift weights, the sum-of-squares identity that makes 15° its top, and the
-pre-fixed search over the theory's own weights with its chance rate.
+pre-fixed search over the theory's own weights with its chance rate. Known (round 47): the factorization
+x³ + y³ + z³ − 3xyz over the cube roots of one (standard); the leptons' phase close to 2/9 of a radian and its tau
+prediction (Brannen 2006). Ours: reading the phase as the hop's angle on the theory's ring of generations, the
+pre-fixed search over tick rates from the theory's counts with its chance rate, the proof-language bracket for
+cos(2/3), and the observation that the turn round the ring equals Koide's quotient in radians (not checked against
+the literature).
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py); round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py); round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

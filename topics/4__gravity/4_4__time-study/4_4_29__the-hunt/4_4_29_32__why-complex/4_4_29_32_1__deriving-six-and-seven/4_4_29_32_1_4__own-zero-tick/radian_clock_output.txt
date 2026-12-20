@@ -1,0 +1,16 @@
+== The ring reads the hop three times ==
+levels a + 2|b|cos(arg b + 120k) and product a^3 - 3a|b|^2 + 2Re(b^3), 100 random rings: largest error 2.1e-14
+so Koide's phase is arg b (mod 120 deg): a third of the turn round the ring, arg(b^3)
+
+== The leptons ==
+phase 0.2222296 rad (12.7328 deg), band 0.2222213 to 0.2222380 rad
+turn round the ring 3 phi = 0.666689 rad; cos(3 phi) band 0.7858580 to 0.7858890; cos(2/3) = 0.785887261
+
+== Tick rates n/d radians, n and d among the theory's counts (fixed before computing) ==
+distinct rates below 60 deg: 19 ; in the band: {0.222222222222: ['2/9', '6/27']}
+expected in the band by chance: 0.0005
+nearest: [('2/9', 12.7324), ('1/4', 14.3239), ('1/6', 9.5493), ('8/27', 16.9765)]
+
+== What a 2/9 tick would predict ==
+with Q = 2/3 and phase 2/9 rad, scaled to the muon: electron 0.510994 MeV (measured 0.510999), tau 1776.967 MeV (measured 1776.86 +- 0.12)
+the turn round the ring would be 3 x 2/9 = 2/3 rad, the same number as Koide's quotient 2/3 (an observation, not derived)
