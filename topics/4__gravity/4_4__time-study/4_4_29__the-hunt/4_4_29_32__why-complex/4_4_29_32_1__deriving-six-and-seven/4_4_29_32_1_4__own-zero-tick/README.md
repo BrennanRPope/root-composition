@@ -31,7 +31,9 @@ theory gives no wall can rest, and finds that walls held in place, or a size pic
 number (Dec 20, 2026); round 26 lets neighbouring enclosures share their walls and finds that the packing, not a
 chosen number, picks equal sizes and, on a plane, hexagons (Dec 20, 2026); round 27 rederives the tetrahedral
 packing and finds the theory's whole turns are exactly the tetrahedron's 12 turns, which give triplets of equal
-masses but not three different ones (Dec 20, 2026).**
+masses but not three different ones (Dec 20, 2026); round 28 proves that turning by whole turns between cells
+can't split a triplet three ways, and places the observed leptons on Koide's form between the phases whole turns
+allow (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1179,6 +1181,53 @@ relation, (√m_e, √m_μ, √m_τ) at 45° to (1, 1, 1), is the form such a sp
 √m_k ∝ 1 + √2·cos(δ + 2πk/3) with δ about 2/9 (Brannen's form of it); the √2 and the δ would have to come out, not be
 fitted.
 
+## Round 28: turning between cells (Dec 20, 2026)
+
+The question: round 27's triplets stay equal. If the value is turned by a whole turn each time it passes into the next
+cell, does that give the three members different masses, with no strength chosen? Koide's relation is the open
+target: (√m_e, √m_μ, √m_τ) at 45° to (1, 1, 1).
+
+**Result. No: whole turns between cells can't give three different masses, and the observed leptons need a phase
+whole turns don't have. A turn at every hop is one common turn of the whole state: after t ticks every cell holds
+its old value turned by g^t, the same for all (`hopTurn_repeat`), which relabels the three members alike. Every whole
+turn has order two or three (`whole_turns_order_two_or_three`), so on a triplet its phases are 1 with a value and its
+mirror (ω and ω̄, or −1 and −1), and a phase and its mirror give the same rest rate: at most two masses, never
+three. Koide's form, √m_k ∝ 1 + r·cos(δ + 2πk/3), fits the observed leptons with r = 1.41420 (√2 to five digits) and
+δ = 12.733° ([koide_form.py](koide_form.py)); the phases whole turns allow are multiples of 30°, and at those the form
+gives 1 : 1 : 68, 1 : 20 : 98 or 1 : 17 : 17, not 1 : 207 : 3477.**
+
+![Left: a chain of cells where each hop turns the value by g; after t ticks every cell is turned by the same g^t.
+Middle: the phases of the whole turns on a triplet: none, a half turn (1, −1, −1) and a third of a turn (1, ω, ω̄).
+Right: Koide's form with r = √2, heaviest and middle mass over the lightest against δ, with whole-turn phases dotted
+and the phase that fits the leptons dashed](figures/turn_between.png)
+
+102. **A turn per hop is common.** If each hop moves the value one cell and turns it by g, then t ticks later the cell
+    n holds g^t applied to what cell n − t held (`hopTurn_repeat`, for any values and any turn, by counting ticks).
+    The turn is the same in every cell, so it can be undone by turning the whole state back: it labels, it doesn't
+    weigh.
+    *Picture:* the left panel, one power of g per row.
+103. **Whole turns have order two or three.** Each of the 24, turned twice or three times, gives back every axis
+    (`whole_turns_order_two_or_three`). On a triplet a turn of space has the phase 1 along its axis and a pair θ, −θ
+    across it, and θ and −θ tick at the same rate: one mass and a pair.
+    *Picture:* the middle panel's points come in mirror pairs.
+104. **Where the leptons sit on Koide's form.** With r = √2, the form gives Koide's relation for any δ. The observed
+    masses fit δ = 12.733° ([koide_form_output.txt](koide_form_output.txt)). Whole turns give δ only in steps of 30°,
+    where the ratios are 1 : 1 : 68, 1 : 20 : 98 and 1 : 17 : 17. The fitted δ lies 2.27° from 15°, where the lightest
+    mass would vanish, which is why the electron is so light on this form; 15° is not a whole-turn phase either.
+    *Picture:* the dashed line beside the spike in the right panel, away from every dotted line.
+
+**Misses kept.** *No three-way split:* proved for turns between cells along one line, with whole turns. A turn that
+differs from cell to cell around a closed loop (one that doesn't multiply out to nothing) is not tried; on a flat
+packing the loops of rigid cells multiply out. *Koide is not derived:* r = √2 and δ = 12.733° are fitted to observed
+masses here, and nothing in the theory gives either. *Readings:* the triplet as the three families, and the phase δ
+as a turn, are readings, not results.
+
+**What it could become.** Three different masses need a phase that is not a mirror pair: an extra common phase on top
+of the threefold turn, as in Koide's form, or turns around a closed loop of cells that don't multiply out. The second
+happens where cells can't pack flat: five regular tetrahedra around an edge leave a gap of about 7.36°, and packings
+of tetrahedra close up only in curved space (the 600-cell). A loop around such a gap turns by an angle that is not a
+whole turn. Whether the families' phase could come from that is a lead, not a result.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1260,6 +1309,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   split is stated for every m and whole point by linear inequalities; that tetrahedra and octahedra then fill space is
   argued (eight cubes around a corner), not proved in Lean; the held-mode levels (round 27) are floating-point
   eigenvalues of round 20's edge tick with mirror walls.
+- Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
+  coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
+  masses (Particle Data Group, read through QED as in round 24).
 - Round 26 (numerical only, no new Lean): shared walls move to lower the total rest rate (a settling rule assumed, not
   the tick); tiles are Voronoi cells of the square, triangular, cubic, face-centred and body-centred lattices, made of
   grid cells, with mirror cells outside; round 20's edge tick inside (strength 1/2 on a plane, 1/3 in three
@@ -1370,11 +1422,16 @@ test. Known (round 27): the tetrahedral-octahedral honeycomb and its split of th
 Hurwitz units as the binary tetrahedral group, covering the tetrahedral rotation group A4 (standard); Brannen's
 form of Koide's relation (Brannen 2006). Ours: the core-Lean, choice-free rederivation from the theory's whole
 turns, the finding that whole numbers reach A4 and not the cube's S4, and the miss that its triplets stay equal.
+Known (round 28): a uniform turn on every link is a gauge choice and can be removed (lattice gauge theory: Wilson
+1974); a real rotation's eigenvalues are 1 and a conjugate pair (standard); Koide's form with r = √2 and its phase
+(Koide 1982; Brannen 2006); geometric frustration of tetrahedral packing and its curved-space resolution, the 600-cell
+(Coxeter 1973; Nelson 1983; Sadoc and Mosseri 1999). Ours: the core-Lean, choice-free proofs for the theory's own
+whole turns, and the miss that they give at most two masses on a triplet.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py); round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py); round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -1399,6 +1456,10 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
 - U. Nzongani, N. Eon, I. Márquez-Martín, A. Pérez, G. Di Molfetta and P. Arrighi, "Dirac quantum walk on
   tetrahedra", arXiv:2404.09840 (2024).
 - C. A. Brannen, "The lepton masses", preprint (2006).
+- H. S. M. Coxeter, *Regular Polytopes*, 3rd ed., Dover (1973).
+- D. R. Nelson, "Order, frustration, and defects in liquids and glasses", Phys. Rev. B 28 (1983) 5515.
+- J.-F. Sadoc and R. Mosseri, *Geometrical Frustration*, Cambridge (1999).
+- K. G. Wilson, "Confinement of quarks", Phys. Rev. D 10 (1974) 2445.
 - L. A. Caffarelli and F. H. Lin, "An optimal partition problem for eigenvalues", J. Sci. Comput. 31 (2007) 5.
 - G. Faber, "Beweis, dass unter allen homogenen Membranen von gleicher Fläche und gleicher Spannung die
   kreisförmige den tiefsten Grundton gibt", Sitz. bayer. Akad. Wiss. (1923) 169; E. Krahn, Math. Ann. 94 (1925) 97.

@@ -121,6 +121,9 @@
      (`cube_splits`), so tetrahedra and octahedra fill space; the 24 whole turns keep the tetrahedron
      (`whole_turns_keep_tetrahedron`), so they are its 12 turns, and the sixth turn is its threefold turn
      (`sixth_turn_cycles_axes`). Miss kept: the cells' held modes come in equal triplets, not three masses.
+  Z. Round 28. Turning between cells: a turn at every hop is one common turn of the whole state (`hopTurn_repeat`),
+     and every whole turn has order two or three (`whole_turns_order_two_or_three`), so its phases on a triplet give
+     at most two rest rates. Miss kept: whole turns between cells can't split a triplet three ways.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2435,5 +2438,51 @@ theorem cube_splits (m y1 y2 y3 : Int) (h1 : 0 ≤ y1) (h2 : 0 ≤ y2) (h3 : 0 �
     constructive_linarith
 
 end Tetrahedra
+
+/-! ## Z. Round 28: turning between cells (Dec 20, 2026)
+
+Round 27 left the triplets equal. Here the walk turns the value by a whole turn each time it passes into the next
+cell: does that give the three members different masses? -/
+
+section TurnBetween
+
+/-- A walk that turns as it passes: every value moves one cell along and is turned by g on the way. -/
+def hopTurn {α : Type} (g : α → α) (v : Int → α) : Int → α := fun n => g (v (n - 1))
+
+/-- Apply a tick t times. -/
+def repeatTick {β : Type} (f : β → β) : Nat → β → β
+  | 0, x => x
+  | k + 1, x => f (repeatTick f k x)
+
+/-- **A turn at every hop is a common turn, not a mass.** Plain words: if every hop turns the value by the same g,
+then after t ticks every cell holds its old value from t cells back turned by g^t, the same turn for every cell. That
+is one turn of the whole state at once, which relabels the three members of a triplet alike in every cell; it can't
+make one member heavier than another. Formally: repeating `hopTurn g` t times gives v(n − t) turned t times by g, for
+any values and any turn. -/
+theorem hopTurn_repeat {α : Type} (g : α → α) (v : Int → α) (t : Nat) (n : Int) :
+    repeatTick (hopTurn g) t v n = repeatTick g t (v (n - t)) := by
+  induction t generalizing n with
+  | zero => simp only [repeatTick]; rw [show ((0 : Nat) : Int) = 0 from rfl, show n - 0 = n by constructive_ring]
+  | succ t ih =>
+    simp only [repeatTick, hopTurn]
+    rw [ih (n - 1), show n - 1 - (t : Int) = n - ((t + 1 : Nat) : Int) by rw [Int.natCast_succ]; constructive_ring]
+
+/-- c times each coordinate. -/
+def scaleQuat (c : Int) (v : Quat) : Quat := ((c * v.1.1, c * v.1.2), (c * v.2.1, c * v.2.2))
+
+/-- The three directions i, j and k. -/
+def axesQuat : List Quat := [((0, 1), (0, 0)), ((0, 0), (1, 0)), ((0, 0), (0, 1))]
+
+/-- **Every whole turn has order two or three.** Plain words: as a turn of space, each of the 24 whole turns comes back
+to where it started after two turns or after three (it is a half turn or a third of a turn, or none). Its phases on a
+triplet are then 1 and a pair ω, ω̄ or −1, −1, a value and its mirror: at most two different rest rates, never three.
+Formally: for each doubled whole turn u, turning the three axes by u twice gives 16 times each, or three times gives
+64 times each (checked over all 24). -/
+theorem whole_turns_order_two_or_three :
+    doubledWholeTurns.all (fun u =>
+      axesQuat.all (fun x => decide (turnBy u (turnBy u x) = scaleQuat 16 x)) ||
+      axesQuat.all (fun x => decide (turnBy u (turnBy u (turnBy u x)) = scaleQuat 64 x))) = true := by decide
+
+end TurnBetween
 
 end OwnZeroTick

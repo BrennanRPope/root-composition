@@ -576,3 +576,4 @@ K574	Composing whole turns never gives a small rest rate, but a composite confin
 K575	The whole-number corner turns are exactly pass and mirror, and two mirror cells hold a composite whose rest rate falls as 1/N	1		
 K576	Under the tick the theory gives no wall can rest; held walls or a size from balance each need a number the theory does not supply	1		
 K577	The theory's whole turns are exactly the tetrahedron's 12 turns (A4), whose held modes come in equal triplets, not three masses	1		
+K578	Turning by whole turns between cells relabels a triplet but gives it at most two masses, never three	1		

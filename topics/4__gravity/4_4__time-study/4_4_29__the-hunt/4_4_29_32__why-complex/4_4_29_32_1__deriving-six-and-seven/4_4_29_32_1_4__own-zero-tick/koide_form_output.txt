@@ -1,0 +1,8 @@
+observed: mu/e = 206.77, tau/e = 3477.2
+Koide Q = 0.666661 (2/3 = 0.666667)
+fitted form: r = 1.41420 (sqrt 2 = 1.41421), delta = 1.87217 rad = 107.267 degrees (the same as 12.733 degrees with the labels k turned; nearest multiples of 30 degrees: 90 and 120)
+with r = sqrt 2 and delta a multiple of 30 degrees (whole turns): the three masses over the lightest
+  delta =   0 degrees:  1.00 : 1.00 : 67.94
+  delta =  30 degrees:  1.00 : 19.80 : 97.99
+  delta =  60 degrees:  1.00 : 16.99 : 16.99
+  delta =  90 degrees:  1.00 : 19.80 : 97.99
