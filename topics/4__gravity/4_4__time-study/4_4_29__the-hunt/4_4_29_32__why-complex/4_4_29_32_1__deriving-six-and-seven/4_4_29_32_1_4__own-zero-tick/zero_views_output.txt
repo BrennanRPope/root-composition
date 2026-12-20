@@ -1,0 +1,10 @@
+x y = 0: True
+partners of x (y with x y = 0) fill a space of dimension: 4
+pairs of size-1 zero divisors near (x, y): a family of dimension 14 (G2 has dimension 14)
+moving the centre: the meeting at dial k is (1 + ka)(1 + kb) in the lift
+  dial  1: 1 + ka has real part +0, its partners fill dimension 4
+  dial -1: 1 + ka has real part +2, its partners fill dimension 0
+  dial  2: 1 + ka has real part -1, its partners fill dimension 0
+  dial  3: 1 + ka has real part -2, its partners fill dimension 0
+  so the value with real part -1 loses information only at dial 1; at every other dial it can be undone
+two dials together: proved exactly in Lean (two_dials_give_side_picks, neighbour_dials_undo)

@@ -160,6 +160,10 @@
      own square when it meets itself must be half of both orders added (`pair_term_is_both_orders`), so round 35's
      reading is axiom 1c's pair pick for values that don't commute. Kept as readings: which values the generations
      carry, and that the mass table is built from pair terms.
+  AJ. Round 38. A different centre around the sedenion zeros: at dial 1 a sedenion meeting can lose its second
+     value (`dial_one_loses`) while at dial −1 the same pair keeps it (`dial_minus_one_keeps`); two dials together
+     give the side picks a + b (`two_dials_give_side_picks`), and two neighbouring dials give the second value back
+     exactly, for every pair of sedenions (`neighbour_dials_undo`).
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -2920,5 +2924,55 @@ theorem pair_term_is_both_orders (f : Quat → Quat → Quat)
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> constructive_linarith
 
 end BothOrdersFromAxiomOne
+
+/-! ## AJ. Round 38: a different centre around the sedenion zeros (Dec 20, 2026)
+
+In the lift, a meeting at dial k is (1 + ka)(1 + kb), so the dial sets where the product's zero sits: at the wall
+−1/k. A sedenion meeting at dial k loses information only when 1 + ka is a zero divisor, and zero divisors are pure
+imaginary (`Doubling.se_zero_divisor_imaginary`), so only values with real part −1/k are caught. Changing the dial
+moves the centre; two dials read together lose nothing. -/
+
+section DifferentCentre
+
+open Doubling in
+/-- −1 + e1 + e10: real part −1, imaginary part the repo's zero divisor e1 + e10 (`Doubling.se_zero_divisor`). -/
+def zeroViewA : Sed Int := (((((-1, 1), (0, 0)), ((0, 0), (0, 0)))), oe2)
+
+open Doubling in
+/-- e4 − e15, the partner of e1 + e10. -/
+def zeroViewY : Sed Int := (oe4, oe15)
+
+open Doubling in
+/-- **At dial 1 the meeting loses its second value.** Plain words: meeting −1 + e1 + e10 with nothing, or with
+e4 − e15, gives the same result at dial 1, so the second value can't be read back. Formally: a ∘₁ 0 = a ∘₁ y. -/
+theorem dial_one_loses : circ (se Int) 1 zeroViewA (se Int).zero = circ (se Int) 1 zeroViewA zeroViewY := by decide
+
+open Doubling in
+/-- **At dial −1 the same pair keeps it.** Plain words: moving the centre to the other side, the same two meetings
+differ, so the second value can be read back. Formally: a ∘₋₁ 0 ≠ a ∘₋₁ y. -/
+theorem dial_minus_one_keeps : circ (se Int) (-1) zeroViewA (se Int).zero ≠ circ (se Int) (-1) zeroViewA zeroViewY := by
+  decide
+
+open Doubling in
+/-- **Two dials give the side picks.** Plain words: the same two sedenions met at two dials k₁ and k₂ give, by whole-
+number arithmetic, (k₂ − k₁) times a + b, so the pair term, the only part that can lose anything, drops out.
+Formally: k₂(a ∘_k₁ b) − k₁(a ∘_k₂ b) = (k₂ − k₁)(a + b). -/
+theorem two_dials_give_side_picks (k₁ k₂ : Int) (a b : Sed Int) :
+    (se Int).sub ((se Int).smul k₂ (circ (se Int) k₁ a b)) ((se Int).smul k₁ (circ (se Int) k₂ a b)) =
+      (se Int).smul (k₂ - k₁) ((se Int).add a b) := by
+  cparts
+
+open Doubling in
+/-- **Two neighbouring dials give the undo back, for every pair.** Plain words: meet a and b at dial k and at dial
+k + 1; then (k + 1) times the first minus k times the second, minus a, is b, with no division and no exception, zero
+divisors included. Formally: (k + 1)(a ∘_k b) − k(a ∘_(k+1) b) − a = b. -/
+theorem neighbour_dials_undo (k : Int) (a b : Sed Int) :
+    (se Int).sub ((se Int).sub ((se Int).smul (k + 1) (circ (se Int) k a b))
+      ((se Int).smul k (circ (se Int) (k + 1) a b))) a = b := by
+  obtain ⟨⟨⟨⟨a0, a1⟩, ⟨a2, a3⟩⟩, ⟨⟨a4, a5⟩, ⟨a6, a7⟩⟩⟩, ⟨⟨⟨a8, a9⟩, ⟨a10, a11⟩⟩, ⟨⟨a12, a13⟩, ⟨a14, a15⟩⟩⟩⟩ := a
+  obtain ⟨⟨⟨⟨b0, b1⟩, ⟨b2, b3⟩⟩, ⟨⟨b4, b5⟩, ⟨b6, b7⟩⟩⟩, ⟨⟨⟨b8, b9⟩, ⟨b10, b11⟩⟩, ⟨⟨b12, b13⟩, ⟨b14, b15⟩⟩⟩⟩ := b
+  cparts
+
+end DifferentCentre
 
 end OwnZeroTick

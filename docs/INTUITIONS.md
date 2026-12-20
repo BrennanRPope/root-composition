@@ -11,6 +11,19 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 20, 2026
 
+### Getting around zero by changing the centre
+
+- *The hunch:* a value that wipes out information, like multiplying by zero, can be got around by looking from a
+  different centre: the same problem from another view has its zeros in other places, and views can be switched case
+  by case or stitched together.
+- *Context:* the sedenion level (round 36) has zero divisors, values that multiply to nothing; the hunch goes back to
+  the project's starting point, that multiplying by zero destroys information.
+- *Tried:* round 38 of the own-zero tick: the dial as the centre of the operation's lift, on whole-number sedenions.
+- *How it came out:* partly, in a sharp form. One change of centre only moves the trouble (each dial loses information
+  on one slice, real part −1/k), but two neighbouring centres read together give the undo back for every pair.
+- *Known:* moving charts around singular points is standard; the two-dial undo is elementary once the meeting is
+  written as a + b + k·ab. Reading the dial as the centre that sets where zero divisors bite is ours.
+
 ### An octonion fabric: cells that don't group
 
 - *The hunch:* the fabric's cells may be octonions, the level of the number ladder where values stop grouping, and
@@ -1710,6 +1723,8 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
+- **Getting around zero by changing the centre**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round
+  38).
 - **An octonion fabric: cells that don't group**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds
   32 to 37).
 - **Something below quarks, behaving more continuously**, Dec 20, 2026 (full entry under Dec 20 above; partly

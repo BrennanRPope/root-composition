@@ -48,7 +48,8 @@ round 35 finds that tetrahedral turns, taken in both orders, give the hop of siz
 misses the leptons' 12.73° (Dec 20, 2026); round 36 tries the sedenions as a deeper level: no new small symmetry,
 a three-fold turn that needs √3, and three copies that span only two directions, so at most two masses (Dec 20,
 2026); round 37 derives round 35's "both orders added" from axiom 1's pair pick, narrowing its forced-fit flag to
-two readings (Dec 20, 2026).**
+two readings (Dec 20, 2026); round 38 finds a different centre moves the sedenion zero divisors but can't remove
+them, while two neighbouring centres read together always give the undo back (Dec 20, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -1722,6 +1723,61 @@ theory (round 27); a generation carrying one of them would follow if a generatio
 28 read for turns between cells. The mass table from pair terms would follow if mass is the part of a meeting that
 needs both cells, as rounds 17 to 22 read rest rates.
 
+## Round 38: a different centre around the sedenion zeros (Dec 20, 2026)
+
+The question: the sedenions have zero divisors, values that multiply to nothing, so a meeting can lose information
+and its undo fails. A familiar way around a bad point is to change the view: move the centre so the bad spot isn't
+where you stand, or cover the space with several local views and stitch them together. Does moving the centre, or a
+family of views stitched back together, get around the sedenion zero divisors and give back an undo? A side claim to
+check first: that the zero divisors form a shape tied to G2, the octonions' symmetry.
+
+**Result. One change of centre only moves the trouble, but two centres read together always give the undo back.
+The G2 claim checks out at the level tested: pairs of size-1 zero divisors form a 14-dimensional family, G2's
+dimension, and each zero divisor has a 4-dimensional space of partners ([zero_views.py](zero_views.py)); that the
+family is G2 itself is a published result (Moreno 1998). In the operation's lift a meeting at dial k is
+(1 + ka)(1 + kb), so the dial is where the product's zero sits. Since zero divisors are pure imaginary, a meeting at
+dial k loses information only for values with real part −1/k: moving the dial moves that slice, and each value is
+caught at one dial at most. So −1 + e1 + e10 loses its partner at dial 1 (`dial_one_loses`) but keeps it at dial −1
+(`dial_minus_one_keeps`). No single view removes the zero divisors, since a view that keeps the product keeps them.
+But the same pair met at two dials gives, by whole-number arithmetic, (k₂ − k₁)(a + b) (`two_dials_give_side_picks`):
+the pair term, the only part that can lose anything, drops out. At two neighbouring dials this is the undo itself,
+(k + 1)(a ∘ₖ b) − k(a ∘ₖ₊₁ b) − a = b, for every pair of sedenions, with no division and no exception
+(`neighbour_dials_undo`).**
+
+![Left: the slice where a meeting at dial k can lose information, real part −1/k, for dials 1, 2, 3, −1, −2: moving the
+dial moves the slice, and imaginary values are never caught. Middle: the value −1 + e1 + e10 sends a 4-dimensional
+space to nothing at dial 1 and nothing at any other dial. Right: two neighbouring dials read together give b back for
+every pair](figures/zero_views.png)
+
+146. **The G2 claim.** At the zero divisor pair (e1 + e10, e4 − e15), scaled to size 1, the pairs nearby with xy = 0
+    and both of size 1 form a family of dimension 14, the dimension of G2, and x's partners fill dimension 4
+    ([zero_views_output.txt](zero_views_output.txt)). Dimension is what was checked; the shape being G2 is cited.
+147. **The dial is the centre.** The lift 1 + k(a ∘ b) = (1 + ka)(1 + kb) (round 32's octonion form,
+    `Doubling.oc_lift`, holds the same way) puts the product's zero at the wall −1/k. A meeting at dial k loses
+    information exactly when 1 + ka is a zero divisor, and zero divisors are pure imaginary
+    (`Doubling.se_zero_divisor_imaginary`), so only the slice with real part −1/k is caught.
+    *Picture:* the left panel.
+148. **Moving the centre moves the trouble.** −1 + e1 + e10 at dial 1 meets nothing and e4 − e15 to the same result
+    (`dial_one_loses`); at dial −1 the two differ (`dial_minus_one_keeps`). Each value is caught at one dial at most,
+    and imaginary values at none. One view can't remove the zero divisors altogether: a change of view that keeps the
+    product carries zero divisors to zero divisors.
+    *Picture:* the middle panel.
+149. **Stitching two views gives the undo.** The meeting is a + b + k·ab, so two dials separate its parts:
+    k₂(a ∘_k₁ b) − k₁(a ∘_k₂ b) = (k₂ − k₁)(a + b) (`two_dials_give_side_picks`). With neighbouring dials the factor
+    is 1 and b comes straight out (`neighbour_dials_undo`), for all sedenions, in core Lean with no choice.
+    *Picture:* the right panel.
+
+**Quark check (a check only).** Not touched: this round is about the number level, not about particles.
+
+**Misses kept.** *One view isn't enough:* any single centre leaves its own slice of trouble. *Two readings, not one:*
+the undo needs the same pair recorded at two dials; a single meeting at one dial can still lose information.
+*Elementary:* the stitching works because the meeting is linear in the dial; it says nothing about the zero
+divisors' structure beyond where they sit.
+
+**What it could become.** Two dials at once is the step-level form of a record that keeps a pair's side picks and
+pair term apart. Whether the theory's own records (the self-writing log, core result 2.7) already keep two dials'
+readings of each meeting, so that nothing is ever lost even at the sedenion level, is the natural next check.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -1819,6 +1875,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Z: any values and any turn for `hopTurn_repeat` (one line of cells); whole quaternions with doubled
   coordinates for the order check (24 units); Koide's form fitted with floating point to the observed charged-lepton
   masses (Particle Data Group, read through QED as in round 24).
+- Section AJ: whole-number sedenions from the repo's doubling, exact; the G2 check is a floating-point dimension count
+  at one pair (the shape is cited, Moreno 1998); "a view that keeps the product keeps zero divisors" is argued in the
+  text, not proved in Lean.
 - Section AI: whole-number quaternions, exact; the three properties of the pair term are read from axiom 1's counting
   and carried over to values that don't commute (stated as hypotheses of `pair_term_is_both_orders`).
 - Section AH: whole-number sedenions from the repo's doubling; the count of 14 small symmetries is an upper bound
@@ -2007,12 +2066,16 @@ proofs that doubling pairs each direction and that no whole-number turn of a pla
 the three copies span two directions and allow at most two masses (novelty unsure: the dependence may be noted in the
 literature). Known (round 37): polarization, a symmetric bilinear form fixed by its square (standard); the Jordan
 product as the symmetrised product of observables (Jordan, von Neumann and Wigner 1934). Ours: reading
-its three properties from axiom 1's pair pick, and the core-Lean, choice-free proof for quaternions.
+its three properties from axiom 1's pair pick, and the core-Lean, choice-free proof for quaternions. Known (round 38):
+the sedenion zero divisors of size 1 and their pairs (Moreno 1998, pairs homeomorphic to G2); changing charts to move
+singular points (standard). Ours: reading the dial as the centre that sets where the zero divisors bite, and the
+core-Lean, choice-free proofs that one dial loses and another keeps the same pair, and that two neighbouring dials
+give the undo back for every pair of sedenions (a reframing of the meeting being linear in the dial).
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py); round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py); round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -2055,6 +2118,8 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
   Ann. of Math. 35 (1934) 29.
 - M. Dubois-Violette and I. Todorov, "Exceptional quantum geometry and particle physics II", Nucl. Phys. B 938 (2019)
   751; arXiv:1808.08110 (2018).
+- G. Moreno, "The zero divisors of the Cayley-Dickson algebras over the real numbers", Bol. Soc. Mat. Mexicana (3) 4
+  (1998) 13.
 - R. B. Brown, "On generalized Cayley-Dickson algebras", Pacific J. Math. 20 (1967) 415.
 - R. E. Cawagas, "On the structure and zero divisors of the Cayley-Dickson sedenion algebra", Discuss. Math. Gen.
   Algebra Appl. 24 (2004) 251.
