@@ -1,0 +1,30 @@
+== T1: a wall stepped out from 40 to 60 cells ==
+     1 ticks per step: lowest pattern's count kept 0.4377 of the start, its share at least 0.4791, energy x width within 51.86%
+    20 ticks per step: lowest pattern's count kept 1.0209 of the start, its share at least 0.9595, energy x width within 63.97%
+   200 ticks per step: lowest pattern's count kept 0.9081 of the start, its share at least 0.9352, energy x width within 66.91%
+  2000 ticks per step: lowest pattern's count kept 0.9407 of the start, its share at least 0.9304, energy x width within 67.44% -> FAILS
+
+== T2: a shared wall between two boxes, a + b = 120 ==
+  counts 1 and 1: least total at a = 60 (b = 60, a/b = 1.000); pushes change sign moving from a = [60]; passes
+  counts 4 and 1: least total at a = 80 (b = 40, a/b = 2.000); pushes change sign moving from a = [80]; passes
+
+== T3: does the derived rule pick a grid cell? ==
+  h = 10: rhombic dodecahedron   2000 cells, 0.94855 of a ball; truncated octahedron   4000 cells, 0.97873 of a ball
+  h = 14: rhombic dodecahedron   5488 cells, 0.97764 of a ball; truncated octahedron  10976 cells, 1.00033 of a ball
+  h = 18: rhombic dodecahedron  11664 cells, 0.99395 of a ball; truncated octahedron  23328 cells, 1.01232 of a ball
+  h = 22: rhombic dodecahedron  21296 cells, 1.00439 of a ball; truncated octahedron  42592 cells, 1.01994 of a ball
+  h = 26: rhombic dodecahedron  35152 cells, 1.01165 of a ball; truncated octahedron  70304 cells, 1.02521 of a ball
+  smooth cube: 1.15450 of a ball (exact)
+  rhombic dodecahedron, smooth limit: 1.05144 (straight fit, three finest) and 1.05193 (quadratic fit, all five)
+  truncated octahedron, smooth limit: 1.05422 (straight fit, three finest) and 1.05417 (quadratic fit, all five)
+  cube                  rest energy 5.4414, field energy of one count 0.01159, total 5.4530 (hbar c per cell width)
+  rhombic dodecahedron  rest energy 5.1934, field energy of one count 0.01295, total 5.2064 (hbar c per cell width)
+  truncated octahedron  rest energy 5.1996, field energy of one count 0.01267, total 5.2123 (hbar c per cell width)
+  (i) cube's rest-energy excess over the rhombic dodecahedron 0.2479, against the field-energy edge of cubes 0.00136: ratio 183 -> passes
+  (ii) rhombic dodecahedron 1.05169 vs truncated octahedron 1.05420 of a ball: gap 0.00251, spread of fits 0.00049, ratio 5.2 -> passes: the rhombic dodecahedron is lighter
+
+== Rerun after T1's miss, reported apart: the lowest pattern alone, and a box ten times larger ==
+  box  40 ->  60,  200 ticks per step: lowest pattern's share 0.9352, its energy x width 0.9082 of the start; total energy 1.1128 of the start (it does not fall with the width: the stepped wall takes no energy)
+  box  40 ->  60, 2000 ticks per step: lowest pattern's share 0.9304, its energy x width 0.9408 of the start; total energy 1.1163 of the start (it does not fall with the width: the stepped wall takes no energy)
+  box 400 -> 600,  200 ticks per step: lowest pattern's share 0.9916, its energy x width 1.0019 of the start; total energy 1.0922 of the start (it does not fall with the width: the stepped wall takes no energy)
+  box 400 -> 600, 2000 ticks per step: lowest pattern's share 0.9914, its energy x width 0.9933 of the start; total energy 1.0940 of the start (it does not fall with the width: the stepped wall takes no energy)
