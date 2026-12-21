@@ -4894,6 +4894,131 @@ into the loop and partly along it, like a helix, with the split fixed by somethi
 real candidate; the needed split is about one eight-hundredth sideways. The cosmic-background coincidence is a
 separate, testable question about whether the gap varies over the year.
 
+## Round 87: can a helix set the loop speed? (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: round 86 found that the Thomas turn of something going round a loop tilts the phase the way the muon
+needs, but only at a loop speed of about 376 km/s, while light's own speed gives an infinite tilt. Could light that
+mostly runs along a helix, and goes only partly round, set that speed, with the helix's pitch fixed by the theory?
+
+**Which speed goes into the turn (fixed first).** The Thomas turn per loop is the area that the velocity's loop
+encloses on the saddle-shaped space of velocities. A helix's velocity traces a circle at a fixed speed along the axis.
+Boosting along the axis is a symmetry of that space, so the area is the same as for a plain circle seen from the frame
+that rides along the axis, where the speed round is the round part times γ of the along part. For light, whose total
+speed is light's, that speed round comes out at exactly light's, whatever the pitch. So the prediction is that the
+helix alone doesn't help light: the tilt stays infinite.
+
+**The tests (committed on their own before any result below).**
+
+1. *H1, light on a helix.* Compute the turn per loop directly, as an area on the space of velocities, for total speeds
+   approaching light's and pitches from shallow to steep. Pass ("the helix gives light a finite tilt") if it stays
+   finite as the total speed reaches light's at any fixed pitch.
+2. *H2, the theory's own helix.* The theory's helix is time's: a phase turning while moving forward in time. Its axis
+   is time, not a direction in space, so motion along it is not a velocity and leaves no Thomas turn; a turn round it
+   at light's speed gives an infinite one. Pass if either reading gives the needed change of minus 7.9 parts in ten
+   million with no number put in.
+3. *H3, recorded as a fit, not a test.* For a total speed below light's, the pitch that gives 376 km/s in the axial
+   frame, to show what would have to be chosen.
+
+**Result. A helix doesn't help light. Seen from the frame that rides along the helix's axis, light still goes round at
+full light speed, whatever the pitch, so the tilt stays infinite. Only something moving slower than light could have
+the needed tilt, and then the pitch is a free choice.** ([helix_tilt.py](helix_tilt.py),
+[helix_tilt_output.txt](helix_tilt_output.txt).)
+
+- *Check of the method: passes.* Below light's speed, the area on the space of velocities matches 2π(γ′ − 1), with
+  the speed round seen from the axial frame, to six figures.
+- *H1, light on a helix: fails.* At pitches of 10, 45 and 80 degrees from the axis, as the total speed approaches
+  light's, the speed round in the axial frame approaches light's too (0.99997 to 0.999999 at a millionth below), and
+  the turn grows without limit. A helix turns a loop's motion into motion along the axis plus a loop, but a boost along
+  the axis gives the loop back its full speed.
+- *H2, the theory's own helix: fails.* Time's helix has time as its axis, so moving along it is not a velocity in
+  space and leaves no Thomas turn; going round it at light's speed leaves an infinite one.
+- *H3, the fit, recorded only.* Below light's speed, a speed round of 376 km/s in the axial frame gives the needed
+  change, which for a body also moving along the axis at 0.5, 0.9 or 0.99 of light's speed means 326, 164 or 53 km/s
+  round in our frame. A pitch can be chosen to give it at any speed; nothing in the theory chooses it.
+
+304. **A helix doesn't tame light's tilt.** For light on a helix, the speed round in the frame riding along the axis
+     is light's at every pitch, so the Thomas turn is infinite, as for a plain loop.
+
+**Labels.** *Known:* Thomas precession, and that boosts along an axis are symmetries of the space of velocities
+(special relativity). *Unproven:* the reading of the phase as swept by moving light (round 86); the rule (Koide's two
+thirds and proposed axiom 8's two ninths, under review).
+
+**Misses kept.** The helix fails for light and for time's helix. The one way to a finite tilt, motion below light's
+speed, leaves the speed as a free choice.
+
+**What it could become.** The muon's gap, if it comes from a Thomas turn, needs something moving at a fixed speed below
+light's: something with mass going round, not light. A trapped pattern's own centre could move that way, for example
+a pattern whose energy circulates at light's speed while its centre drifts round more slowly. That would need the drift
+speed fixed by the theory, as a ratio like one eight-hundredth, before it could be tested.
+
+## Round 88: is anything going round at the speed the muon needs? (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: rounds 86 and 87 found that a Thomas turn would close the muon's gap only for something going round at
+about 376 km/s, one eight-hundredth of light's speed, and light itself can't do it. Is anything slower, among
+particles that interact or among the theory's own moving parts, already going round at that speed, with its speed fixed
+by something other than this target? Quarks are one place to look
+([intuitions](../../../../../../../docs/INTUITIONS.md)).
+
+**What counts as a match (fixed first).** Round 82's test asks for the muon within one part in a million, a tenth of
+the gap, so the tilt must be within a tenth of its needed size, which puts the speed within 5 % of 376 km/s: 357 to
+395 km/s. A speed found by combining constants afterwards is a fit, not a match. A candidate must also say why it
+would turn the phase, and since Koide's rule has one phase for all three leptons, it must act on the electron, the
+muon and the tau alike.
+
+**The candidates (fixed before computing any speed), with the source of each speed.**
+
+1. *An electron bound in hydrogen, or in muonium* (where the muon's mass is measured): the fine-structure constant
+   times light's speed.
+2. *The muon's own recoil in muonium:* the electron's speed times the electron-to-muon mass ratio.
+3. *Quarks inside a proton:* light quarks move close to light's speed (the proton's mass is mostly their motion);
+   heavy quarks in charmonium and bottomonium, from the measured spread of their levels (v squared over c squared
+   about three tenths and one tenth).
+4. *The theory's own moving parts:* waves on the grid (light's speed), round 80's wall swing (set by the wall mass,
+   which has no value), round 81's settling (no speed).
+5. *Motions the laboratory shares:* the Earth's spin at the equator, its orbit round the Sun, the Sun's orbit round
+   the galaxy (about 230 km/s), and the Sun's motion through the cosmic microwave background (about 370 km/s, a
+   straight drift, not a loop; a straight drift leaves no Thomas turn).
+
+**Result. Nothing on the list goes round at the needed speed. Quarks move far too fast: hundreds of thousands to
+millions of times the needed tilt. The bound electron is about 34 times too much, the muon's own recoil and the Earth's
+motions far too little, and the Sun's orbit round the galaxy, the closest loop, gives a bit over a third. The one speed
+that matches, the Sun's motion through the cosmic microwave background, is a straight drift, which leaves no turn.**
+([slow_loops.py](slow_loops.py), [slow_loops_output.txt](slow_loops_output.txt).)
+
+- *Bound electron (hydrogen, muonium):* 2188 km/s, a tilt 33.8 times the needed one. No match.
+- *The muon's recoil in muonium:* 10.6 km/s, under a thousandth of the needed tilt. No match.
+- *Quarks:* light quarks in a proton move at nearly light's speed, 7.7 million times the needed tilt; heavy quarks in
+  charmonium and bottomonium give 250 000 and 69 000 times. Quarks are far too fast, and a lone muon has none in it.
+- *The theory's own parts:* waves on the grid move at light's speed (infinite tilt); the wall swing and settling have
+  no fixed speed.
+- *Motions the laboratory shares:* the Earth's spin and orbit give almost nothing; the Sun's orbit round the galaxy,
+  230 km/s, gives 0.37 of the needed tilt. The Sun's 370 km/s through the cosmic background matches the speed but is a
+  straight drift, and a straight drift leaves no Thomas turn.
+- *Late candidate, added after the speeds were computed (the maintainer's suggestion that it could be the muon
+  itself): the muon's own inner motion.* As the theory pictures a particle, its energy circulates at light's speed,
+  which gives an infinite tilt (round 86); its standing pattern in a held box has parts moving both ways at light's
+  speed and no net circling slower; and its motion through space can be any speed, so it fixes nothing. No match. The
+  same picture holds for the electron and the tau, so it would act on all three alike, but nothing in it runs at a
+  fixed speed below light's.
+- *Acting on all three leptons alike.* Only the shared motions would act on the electron, muon and tau alike. But
+  the masses are measured in the laboratory's own frame, and a mass doesn't change with the frame's turning, so even a
+  shared turn would need a reason to reach the phase, which none of these has.
+
+305. **No known motion supplies the muon's loop speed.** Every candidate, quarks and the muon's own inner motion included, is off by at least a factor
+     of about two and a half, most by orders of magnitude; the one speed match is a straight drift that leaves no turn.
+
+**Labels.** *Known:* each candidate's speed (atomic physics, quark spectroscopy, astronomy). *Unproven:* the reading of
+the phase as swept by something moving round a loop (round 86); the rule (Koide's two thirds and proposed axiom 8's two
+ninths, under review).
+
+**Misses kept.** Every candidate misses; the galaxy's orbit is the nearest loop and is still well short.
+
+**What it could become.** The Thomas route has now been followed to the end of what is known: it has the right sign
+(round 86), but no known or theory-fixed motion has the speed. Two ways remain. The phase may come from something that
+isn't a motion at all, so that the gap is a sign that two ninths is close but not exact; or a slow drift could come
+from inside the theory, if some piece fixed a ratio near one eight-hundredth on its own, which would then have to be
+found before being compared.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -5352,7 +5477,7 @@ fillings, and the free-and-bound reading of Koide's cone, with its miss.
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py), [figure_electric_magnetic.py](figure_electric_magnetic.py), [figure_matter_energy.py](figure_matter_energy.py), [figure_packed_cells.py](figure_packed_cells.py), [figure_near_count.py](figure_near_count.py), [figure_settling.py](figure_settling.py), [figure_wall_energy.py](figure_wall_energy.py), [figure_settle.py](figure_settle.py), [figure_membrane.py](figure_membrane.py); round 82's muon gap: [koide_gap.py](koide_gap.py) with its `_output.txt`; round 83's second order: [koide_second_order.py](koide_second_order.py) with its `_output.txt`; round 84's shared scale: [shared_scale.py](shared_scale.py) with its `_output.txt`; round 85's curvature: [curvature_gap.py](curvature_gap.py) with its `_output.txt`; round 86's loop tilt: [loop_tilt.py](loop_tilt.py) with its `_output.txt`; round 81's membrane: [membrane.py](membrane.py) and [membrane_rerun.py](membrane_rerun.py) with their `_output.txt`; round 80's swing: [settle.py](settle.py) and [swing_freq.py](swing_freq.py) with their `_output.txt`; round 79's walls with energy: [wall_energy.py](wall_energy.py) with its `_output.txt`; round 78's settling rule: [settling.py](settling.py) with its `_output.txt`; round 77's test near a count: [near_count.py](near_count.py) with its `_output.txt`; round 76's packed grids: [packed_cells.py](packed_cells.py) with its `_output.txt`; round 75's energy: [matter_energy.py](matter_energy.py) with its `_output.txt`; round 74's counts: [electric_magnetic.py](electric_magnetic.py) with its `_output.txt`; round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py), [figure_electric_magnetic.py](figure_electric_magnetic.py), [figure_matter_energy.py](figure_matter_energy.py), [figure_packed_cells.py](figure_packed_cells.py), [figure_near_count.py](figure_near_count.py), [figure_settling.py](figure_settling.py), [figure_wall_energy.py](figure_wall_energy.py), [figure_settle.py](figure_settle.py), [figure_membrane.py](figure_membrane.py); round 82's muon gap: [koide_gap.py](koide_gap.py) with its `_output.txt`; round 83's second order: [koide_second_order.py](koide_second_order.py) with its `_output.txt`; round 84's shared scale: [shared_scale.py](shared_scale.py) with its `_output.txt`; round 85's curvature: [curvature_gap.py](curvature_gap.py) with its `_output.txt`; round 86's loop tilt: [loop_tilt.py](loop_tilt.py) with its `_output.txt`; round 87's helix: [helix_tilt.py](helix_tilt.py) with its `_output.txt`; round 88's slow loops: [slow_loops.py](slow_loops.py) with its `_output.txt`; round 81's membrane: [membrane.py](membrane.py) and [membrane_rerun.py](membrane_rerun.py) with their `_output.txt`; round 80's swing: [settle.py](settle.py) and [swing_freq.py](swing_freq.py) with their `_output.txt`; round 79's walls with energy: [wall_energy.py](wall_energy.py) with its `_output.txt`; round 78's settling rule: [settling.py](settling.py) with its `_output.txt`; round 77's test near a count: [near_count.py](near_count.py) with its `_output.txt`; round 76's packed grids: [packed_cells.py](packed_cells.py) with its `_output.txt`; round 75's energy: [matter_energy.py](matter_energy.py) with its `_output.txt`; round 74's counts: [electric_magnetic.py](electric_magnetic.py) with its `_output.txt`; round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

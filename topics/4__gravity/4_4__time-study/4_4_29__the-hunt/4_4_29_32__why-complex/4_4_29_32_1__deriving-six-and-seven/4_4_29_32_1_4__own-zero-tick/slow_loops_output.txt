@@ -1,0 +1,18 @@
+needed: 376.4 km/s (gamma - 1 = 7.88e-07); a match is 357 to 395 km/s, and must be a loop
+  electron bound in hydrogen or muonium (alpha c)        2187.691 km/s; turn per loop over the needed: 33.8 -> no match
+  muon's recoil in muonium (alpha c x m_e / m_mu)          10.580 km/s; turn per loop over the needed: 0.00079 -> no match
+  light quarks in a proton (close to light's speed)    296794.533 km/s; turn per loop over the needed: 7.73e+06 -> no match
+  charm quark in charmonium (v^2 about 0.3)            164203.092 km/s; turn per loop over the needed: 2.48e+05 -> no match
+  bottom quark in bottomonium (v^2 about 0.1)           94802.699 km/s; turn per loop over the needed: 6.86e+04 -> no match
+  waves on the theory's grid (light's speed)           299792.458 km/s; turn per loop over the needed: infinite -> no match
+  Earth's spin at the equator                               0.465 km/s; turn per loop over the needed: 1.53e-06 -> no match
+  Earth's orbit round the Sun                              29.780 km/s; turn per loop over the needed: 0.00626 -> no match
+  Sun's orbit round the galaxy                            230.000 km/s; turn per loop over the needed: 0.373 -> no match
+  Sun through the cosmic microwave background             369.800 km/s; turn per loop over the needed: 0 -> speed matches, but a straight drift leaves no turn
+  theory's wall swing and settling: no speed fixed (the wall mass has no value) -> no match
+
+== Late candidate, added after the speeds above were computed: the muon's own inner motion ==
+  as the theory pictures a particle, its energy circulates at light's speed (round 86): infinite tilt -> no match
+  its standing pattern in a held box (rounds 23 and 78) has parts moving both ways at light's speed and no net circling below it -> no match
+  its motion through space can be any speed, so it fixes nothing -> no match
+  the same inner picture holds for the electron and the tau, so it would tilt all three alike, but nothing in it runs at a fixed speed below light's

@@ -1,0 +1,21 @@
+== Check of the method: a helix below light's speed ==
+  along 0.00, round 0.10: area 3.165351e-02, formula 3.165353e-02 (speed round in the axial frame 0.1000)
+  along 0.50, round 0.10: area 4.231147e-02, formula 4.231149e-02 (speed round in the axial frame 0.1155)
+  along 0.90, round 0.05: area 4.174918e-02, formula 4.174920e-02 (speed round in the axial frame 0.1147)
+
+== H1: light on a helix (total speed approaching light's) ==
+  pitch 10 degrees from the axis: s = 1 - 1e-02: speed round 0.77304777, turn 5.764e-01; s = 1 - 1e-04: speed round 0.99669957, turn 1.132e+01; s = 1 - 1e-06: speed round 0.99996684, turn 1.218e+02
+  pitch 45 degrees from the axis: s = 1 - 1e-02: speed round 0.98029412, turn 4.062e+00; s = 1 - 1e-04: speed round 0.99980003, turn 4.901e+01; s = 1 - 1e-06: speed round 0.99999800, turn 4.990e+02
+  pitch 80 degrees from the axis: s = 1 - 1e-02: speed round 0.98969388, turn 5.983e+00; s = 1 - 1e-04: speed round 0.99989689, turn 6.864e+01; s = 1 - 1e-06: speed round 0.99999897, turn 6.954e+02
+  the speed round in the axial frame reaches light's at every pitch, so the turn has no limit -> fails
+
+== H2: the theory's own helix (time's) ==
+  axis along time: motion along it is not a velocity in space, so no Thomas turn (change 0) -> fails
+  turning round it at light's speed: the turn has no limit -> fails
+
+== H3: the fit, recorded only ==
+  along 0.00: speed round 1.2554e-03 of light's (376 km/s) gives the needed change
+  along 0.50: speed round 1.0872e-03 of light's (326 km/s) gives the needed change
+  along 0.90: speed round 5.4721e-04 of light's (164 km/s) gives the needed change
+  along 0.99: speed round 1.7709e-04 of light's (53 km/s) gives the needed change
+  a pitch can be chosen to give it at any speed along the axis below light's; nothing in the theory chooses it
