@@ -41,7 +41,7 @@ theorem gluing (a₁ a₂ b₁ m b₂ : K)
       = ((b₁ - a₂) * (m - a₁) / ((b₁ - a₁) * (m - a₂))) * ((m - a₂) * (b₂ - a₁) / ((m - a₁) * (b₂ - a₂))) := by
     have i2 : (m - a₂) * (m - a₂)⁻¹ = 1 := Field.mul_inv_cancel h2
     have i3 : (m - a₁) * (m - a₁)⁻¹ = 1 := Field.mul_inv_cancel h3
-    simp only [Field.div_eq_mul_inv, Field.inv_mul]
+    simp only [Field.div_eq_mul_inv, OrderedFieldFacts.inv_mul_rev]
     constructive_arith
   rw [e1, e2, e3, e4]; unfold circK; constructive_ring
 

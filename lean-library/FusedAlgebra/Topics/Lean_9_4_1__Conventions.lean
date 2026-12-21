@@ -43,8 +43,7 @@ theorem weight_prob_flip (k x y : K) (hx : 1 + k * x ≠ 0) (hy : 1 + k * y ≠ 
     prob k (circK k x y) = circK (-k) (prob k x) (prob k y) := by
   have hxy : 1 + k * circK k x y = (1 + k * x) * (1 + k * y) := circK_lift k x y
   have hne : 1 + k * circK k x y ≠ 0 := by
-    rw [hxy]; intro h0
-    rcases (Field.of_mul_eq_zero h0) with h | h <;> contradiction
+    rw [hxy]; exact OrderedFieldFacts.mul_ne_zero hx hy
   unfold prob circK at *
   constructive_arith
 

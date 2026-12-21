@@ -4442,14 +4442,14 @@ FusedAlgebra.Topics.Lean_3_1_8__Unseen	CircleOp.Unseen.invariant_of_comm	propext
 FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.feynman_pairing_negative	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.hermitian_iff_real_dial	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.link_fails_negative_diag	propext, Quot.sound
-FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.link_rp	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.link_rp	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.pairing_im	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.pairing_not_real	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.positive_side_inverse	propext, Quot.sound
-FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.rewind_all_steps_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.rewind_denominator_ge_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.rewind_all_steps_iff	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.rewind_denominator_ge_one	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.rewind_fails_if_kE_pos	propext, Quot.sound
-FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.rewind_pos	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.rewind_pos	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.shift_rotation_shared	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.sitePair_square	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity	CircleOp.ReflectionPositivity.site_rp	propext, Quot.sound
@@ -5855,7 +5855,7 @@ FusedAlgebra.Topics.Lean_4_5_4__HoloGluing	HoloGluing.oneSub_numer	propext
 FusedAlgebra.Topics.Lean_4_5_4__HoloGluing	HoloGluing.one_le_phase	propext, Quot.sound
 FusedAlgebra.Topics.Lean_4_5_4__HoloGluing	HoloGluing.ptolemy	propext
 FusedAlgebra.Topics.Lean_4_5_4__HoloGluingField	HoloGluingField.flip_glue	propext
-FusedAlgebra.Topics.Lean_4_5_4__HoloGluingField	HoloGluingField.gluing	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4__HoloGluingField	HoloGluingField.gluing	propext
 FusedAlgebra.Topics.Lean_4_5_4__HoloGluingField	HoloGluingField.shadow	propext
 FusedAlgebra.Topics.Lean_4_5_5_1__OneDial	OneDial.complex_size	propext
 FusedAlgebra.Topics.Lean_4_5_5_1__OneDial	OneDial.quat_ij_ne_ji	
@@ -7634,7 +7634,7 @@ FusedAlgebra.Topics.Lean_9_4_1__Conventions	Conventions.circle_mirror	propext
 FusedAlgebra.Topics.Lean_9_4_1__Conventions	Conventions.fair_example	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_9_4_1__Conventions	Conventions.one_sub_prob	propext
 FusedAlgebra.Topics.Lean_9_4_1__Conventions	Conventions.prob_inverse	propext
-FusedAlgebra.Topics.Lean_9_4_1__Conventions	Conventions.weight_prob_flip	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_9_4_1__Conventions	Conventions.weight_prob_flip	propext
 FusedAlgebra.Topics.Lean_9_4_1__PathNames	PathNames.chain3_dial	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_9_4_1__PathNames	PathNames.chain4_landscape	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_9_4_1__PathNames	PathNames.circ_one_assoc	propext, Classical.choice, Quot.sound

@@ -99,7 +99,7 @@ theorem link_rp (t11 t12 t22 f1 f2 : Moves.Fraction) (h11 : 0 ≤ t11) (h22 : 0 
     by_cases hneg : 0 ≤ f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2
     · exact hneg
     · have hlt : f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2 < 0 := by constructive_linarith
-      have := OrderedRing.mul_neg_of_pos_of_neg hpos hlt
+      have := OrderedFieldFacts.mul_pos hpos (OrderedFieldFacts.sub_pos_of_lt hlt)
       constructive_linarith
 
 /-- A negative diagonal entry breaks link positivity: F = indicator of that state. -/
@@ -119,7 +119,7 @@ theorem slice_nonneg_iff (k e E : Moves.Fraction) : 0 ≤ 1 + k * e * E ↔ -1 �
 /-- If k·E ≤ 0, the rewind slice's denominator 1 − k·ε·E is at least 1 for every ε ≥ 0. -/
 theorem rewind_denominator_ge_one (k e E : Moves.Fraction) (he : 0 ≤ e) (hkE : k * E ≤ 0) :
     1 ≤ 1 - k * e * E := by
-  have := OrderedRing.mul_nonpos_of_nonneg_of_nonpos he hkE
+  have := OrderedFieldFacts.mul_nonneg he (OrderedFieldFacts.sub_nonneg_of_le hkE)
   constructive_linarith
 
 /-- The rewind slice (1 − k·ε·E)⁻¹ is then positive for every step size. -/
