@@ -1,0 +1,19 @@
+== The rule's phase: two ninths of a radian = 0.222222 rad (12.7324 deg) for every family ==
+
+== S1, charged leptons (built to hit) ==
+  measured band 0.222221 to 0.222238 rad: hit
+
+== S2, quark families: MS-bar Yukawa couplings at the Z mass (round 55's table) ==
+  down-type d, s, b phase 0.1001 rad (5.74 deg), band 0.0988 to 0.1015: miss (rule 0.2222)
+  up-type u, c, t   phase 0.0518 rad (2.97 deg), band 0.0512 to 0.0524: miss (rule 0.2222)
+
+== S3, neutrinos: the rule's masses and splitting ratio ==
+  masses 1 : 206.77 : 3477.47, ratio r = 0.003535 (recorded before the lookup)
+  measured (NuFIT 6.0, normal ordering): r = 0.02956, three-standard-deviation range about 0.02655 to 0.03268
+  MISS: the rule's ratio is 8.4 times too small
+
+== The advance prediction: lightest mass and sum, scale from the atmospheric splitting ==
+  m1 = 1.448e-05 eV, m2 = 0.00299 eV, m3 = 0.05034 eV, sum = 0.05335 eV
+  smallest sum the measured splittings allow (normal ordering, lightest mass zero): 0.05899 eV
+  the rule's sum is below it: the prediction is already excluded by measured data (a miss, kept)
+  its solar splitting would be 8.96e-06 eV^2 against the measured 7.49e-05
