@@ -1,0 +1,29 @@
+== 1. Grouping into steps: two meetings of x against one of 2x ==
+  dial  0: x o x - 2x for x = 1, 2, 3 -> [0, 0, 0] (always 0: order carries nothing)
+  dial  1: x o x - 2x for x = 1, 2, 3 -> [1, 4, 9] (the pair term k x x)
+  dial -1: x o x - 2x for x = 1, 2, 3 -> [-1, -4, -9] (the pair term k x x)
+  dial  2: x o x - 2x for x = 1, 2, 3 -> [2, 8, 18] (the pair term k x x)
+
+== 2. A walk as long as the arm, in n steps of 1/n ==
+       n  dial-0 turn (eps^2 = 0)       quarter-turn dial (i^2 = -1)
+       1  slope 1      angle 45.000 deg  angle  0.78540 rad ( 45.000 deg)
+       2  slope 1      angle 45.000 deg  angle  0.92730 rad ( 53.130 deg)
+       4  slope 1      angle 45.000 deg  angle  0.97991 rad ( 56.145 deg)
+      16  slope 1      angle 45.000 deg  angle  0.99870 rad ( 57.221 deg)
+      64  slope 1      angle 45.000 deg  angle  0.99992 rad ( 57.291 deg)
+     270  slope 1      angle 45.000 deg  angle  1.00000 rad ( 57.296 deg)
+   10000  slope 1      angle 45.000 deg  angle  1.00000 rad ( 57.296 deg)
+  dial 0: exactly 45 deg at every grain; quarter-turn dial: closes in on 1 radian
+
+== 3. The derived rule applied to the four pairings ==
+  cone (a state: one generation OR another)    dial 0       0.785398 rad -> Q = 0.666667   kept by the rule
+  cone read on a curved dial                   not allowed  1.000000 rad -> Q = 1.141840   ruled out
+  tick read on dial 0                          not allowed  0.785398 rad -> phase 10.0000 deg   ruled out
+  tick (a process: meeting AND THEN meeting)   quarter-turn 1.000000 rad -> phase 12.7324 deg   kept by the rule
+  leptons: Q = 0.666661, phase 2/9 rad = 12.7324 deg, band 0.2222212 to 0.2222380 rad
+  the rule keeps exactly the two pairings that match the leptons
+
+== 4. Outside check: the quarks (masses inferred through QCD, quoted at different scales) ==
+  down-type d, s, b (MeV)    Q = 0.7313, angle to the diagonal 47.53 deg (the rule says 45.00)
+  up-type u, c, t (MeV)      Q = 0.8488, angle to the diagonal 51.20 deg (the rule says 45.00)
+  the rule says every three-generation family sits on the 45 deg cone; with quoted quark masses neither does

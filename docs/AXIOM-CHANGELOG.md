@@ -15,6 +15,40 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-20 · proposed, on a branch, reworded: axiom 8, a tick turns as much as it walks
+
+- **What changed:** the proposed axiom 8 on the branch `claude/project-thread-grdfdh` is reworded from "one tick turns a
+  hand by one radian" to "in one tick the tip of a hand walks a distance equal to the hand's length". Main is
+  unchanged.
+- **Why:** on the maintainer's word, so that the axiom holds no number and the radian comes out of it.
+- **What it fixed:** the radian is no longer put in: 64 small meetings walking one arm land inside cos 1's bracket
+  (`OwnZeroTick.tangent_walk_lands_on_cos_one`, choice-free), and finer ones close in on one radian. Rounds 48 and 49
+  follow as before in the limit, and with a finite number of meetings per tick from 270 on.
+- **What it broke or put at risk:** the forced-fit concern is reframed, not removed: the ratio of one arm needs no
+  number, but choosing it is still what hits the leptons' phase. The turn is still a limit, a constructive real.
+  Rounds 20 to 23 are still unchecked against it (*unconfirmed*).
+- **Pages and claims affected:** docs/AXIOMS.md (axiom 8, proposed); page 4.4.29.32.1.4, round 51; no claims row.
+- **Commit:** on the branch, Dec 20, 2026 (not on main).
+
+### 2026-12-20 · proposed, on a branch, not accepted: axiom 8, one radian per tick
+
+- **What changed:** a proposed new axiom, 8: one tick turns each cell's own clock hand by one radian. Written into
+  AXIOMS.md on the branch `claude/project-thread-grdfdh` only; main is unchanged until the maintainer decides.
+- **Why:** rounds 42 to 49 of page 4.4.29.32.1.4 found that the charged leptons' Koide phase matches 2/9 of a radian,
+  which no turn built from whole numbers or fractions can make, and that it follows from the clock and shift's equal
+  ninths (round 49) and a meeting's two orders (round 37) once a tick turns a cell by one radian.
+- **Credit:** the 2/9 phase and the tau mass it gives were noticed earlier in Koide's formula (Koide 1982; Brannen
+  2006); the proposal would supply a reason, not the numbers.
+- **What it fixed:** would make the leptons' phase, 2/9 of a radian, and with Koide's 2/3 the tau's mass (1776.97 MeV
+  against 1776.86 ± 0.12) follow from the axioms plus three named readings.
+- **What it broke or put at risk:** the first axiom that is not a count or a fraction (a limit, the operation
+  compounded); found while aiming at a target, so a forced fit until an unaimed check passes; rounds 20 to 23's turns
+  per tick are whole fractions of a turn and have not been rechecked against a radian tick (*unconfirmed* whether they
+  change).
+- **Pages and claims affected:** docs/AXIOMS.md (axiom 8, proposed); page 4.4.29.32.1.4, round 50; no claims row.
+- **Commit:** on the branch, Dec 20, 2026 (not on main). Kept on the branch by the maintainer the same day, waiting for an outside check it was
+  not aimed at.
+
 ### 2026-12-20 · core result 2.9: values are complex, now over the constructive reals with the step from a shared quarter turn in Lean
 
 - **What changed:** core result 2.9 (C82) keeps its statement and status. Its Lean backing moved from fraction parts

@@ -213,21 +213,40 @@
      to any other in exactly one way (`translations_act_regularly`), so a share of a tick's turn that they keep is
      the same at every point, a ninth of the whole (`translation_kept_share_is_a_ninth`). Miss kept: that the whole
      is one radian per tick is the radian clock, still assumed.
+  AT. Round 51 (a proposal, on a branch). A tick that turns as much as it walks: 64 small meetings at the
+     quarter-turn, each moving the hand's tip across by 1/64 of the arm, walk exactly the arm's length and land on a
+     direction whose cosine is inside cos 1's bracket, 0.5403 to 0.5404, with the arm stretched by under 0.8%
+     (`tangent_walk_lands_on_cos_one`). The radian comes out of the rule rather than being put in.
   AU. Round 52. The generations on a sphere: with levels a + cₖ, the c's adding to zero, 3Σe² − 2(Σe)² =
      3(Σc² − 3a²) (`koide_cone_is_equal_parts`), so Koide's 2/3, the 45° cone round the diagonal, is exactly where the
      moving part of the three square-root masses is as large as their staying part.
-  AW. When grouping into steps matters: two meetings of x land where one of 2x does, for every x, exactly on dial 0
-     (`chunk_free_iff_dial_zero`), and on the parabolic turn, the dial-0 turn (ε² = 0), n small steps of 1/n end at
-     exactly an eighth of a turn at every grain n (`parabolic_walk_slope`).
-  AX. Round 55. Testing the quarks on Koide's cone: one common factor on a family's square-root masses scales the cone
-     test by its square and never moves the family on or off the cone (`cone_test_scale_free`), so values at one
-     common scale give one answer at every common scale.
-  AY. Round 57. Deriving the charges: the eight fillings of three colour slots come 1, 3, 3, 1 by how many are filled
-     (`slot_fillings_by_size`); the shift leaves a filling alone exactly when it is empty or full
-     (`shift_fixes_iff_empty_or_full`), and moves each other filling round three distinct ones
-     (`coloured_fillings_come_in_threes`); a charge the shift keeps, totalling −1 on the full cell, is −1/3 per slot
-     (`slot_charge_is_a_third`, near-trivial). So charges 0, −1/3, −2/3, −1 come with no colour, three colours, three,
-     none.
+  AV. Round 53 (with the axiom 8 proposal, on a branch). One principle, moving as much as staying, read by adding
+     and by compounding: one straight step as long as the arm turns the hand exactly an eighth of a turn
+     (`straight_step_is_eighth_turn`), the cone's 45°, while many small steps close in on one radian (section AT).
+  AW. Round 54 (with the axiom 8 proposal, on a branch). Deriving the split: two meetings of x land where one of 2x
+     does, for every x, exactly on dial 0 (`chunk_free_iff_dial_zero`), and on the parabolic turn, the dial-0 turn
+     (ε² = 0), n small steps of 1/n end at exactly an eighth of a turn at every grain n (`parabolic_walk_slope`),
+     while on the elliptic turn they close in on one radian (section AT). So the one reading, a walk as long as the
+     arm, gives 45° wherever the order of the parts carries nothing and one radian where it does.
+  AX. Round 55 (with the axiom 8 proposal, on a branch). Testing the quarks: one common factor on a family's
+     square-root masses scales the cone test by its square and never moves the family on or off the cone
+     (`cone_test_scale_free`), so masses at one common scale give one answer at every common scale.
+  AY. Round 57 (with the axiom 8 proposal, on a branch). Deriving the charges: the eight fillings of three colour
+     slots come 1, 3, 3, 1 by how many are filled (`slot_fillings_by_size`); the shift leaves a filling alone exactly
+     when it is empty or full (`shift_fixes_iff_empty_or_full`), and moves each other filling round three distinct
+     ones (`coloured_fillings_come_in_threes`); a charge the shift keeps, totalling −1 on the full cell, is −1/3 per
+     slot (`slot_charge_is_a_third`). So charges 0, −1/3, −2/3, −1 come with no colour, three colours, three, none.
+  AZ. Round 59 (with the axiom 8 proposal, on a branch). Do the quarks set the leptons' phase? The full cell's two
+     complementary pieces, shares j/3 and (3 − j)/3, meet on the quarter-turn dial to the whole charge with a pair
+     pick of j(3 − j)/9 across (`complementary_pieces_meet`), which is 2/9 for both quark splits and 0 for the empty
+     and full one (`complementary_pair_picks`). Read as the electron's tick, that walks 2/9 of the arm; the reading is
+     new, so it is flagged as a forced fit.
+  BA. Round 62 (with the axiom 8 proposal, on a branch). Two gears: a quarter-turn gear and a third-turn gear turning
+     together reach twelve positions, each from exactly one pair of gear positions (`two_gears_reach_twelve`), and
+     their clicks differ by one twelfth of a turn (`gear_clicks_differ_by_a_twelfth`).
+  BB. Round 63 (with the axiom 8 proposal, on a branch). Free and bound: a filling of the three colour slots is left
+     as it is by the colour shift exactly when its charge is a whole number of the electron's
+     (`shift_fixed_iff_whole_charge`): the states that can be read alone are the whole-charge ones.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3659,6 +3678,32 @@ theorem translation_kept_share_is_a_ninth (s : Fin 3 → Fin 3 → Int)
 
 end DerivingTheNinth
 
+/-! ## AT. Round 51: a tick that turns as much as it walks (Dec 20, 2026; a proposal, on a branch)
+The proposed axiom 8, reworded with no number in it: in one tick the tip of a cell's hand walks a distance equal to
+the hand's length. Made of n small meetings at the quarter-turn, each moving the tip across by 1/n of the arm. -/
+
+section TurnAsMuchAsItWalks
+
+/-- The hand after k of n small meetings at the quarter-turn, each moving its tip across by 1/n of the arm: the
+whole-number point (n + i)ᵏ, which is nᵏ·(1 + i/n)ᵏ. -/
+def tangentWalk (n : Int) : Nat → Int × Int
+  | 0 => (1, 0)
+  | k + 1 => let p := tangentWalk n k; (n * p.1 - p.2, p.1 + n * p.2)
+
+/-- **Walking the arm's length lands on the radian.** Plain words: 64 small meetings, each moving the hand's tip
+across by 1/64 of the arm, walk exactly one arm's length in all; the hand then points in a direction whose cosine is
+between 0.5403 and 0.5404, the bracket of cos 1 (`Moves.Limits.cos_one_four_places`), and the arm has stretched by
+less than 0.8% (the squared length grows by under 1.6%). Finer meetings close in further; the radian is the turn they close in on, not a number put in.
+Formally: with (x, y) = (64 + i)⁶⁴ and r² = x² + y², x and y are positive, 0.5403² · r² ≤ x² ≤ 0.5404² · r², and
+64¹²⁸ ≤ r² ≤ 1.016 · 64¹²⁸. -/
+theorem tangent_walk_lands_on_cos_one :
+    let p := tangentWalk 64 64
+    let r2 := p.1 * p.1 + p.2 * p.2
+    0 < p.1 ∧ 0 < p.2 ∧ 5403 * 5403 * r2 ≤ 100000000 * (p.1 * p.1) ∧
+      100000000 * (p.1 * p.1) ≤ 5404 * 5404 * r2 ∧
+      (64 : Int) ^ 128 ≤ r2 ∧ 1000 * r2 ≤ 1016 * (64 : Int) ^ 128 := by decide +kernel
+
+end TurnAsMuchAsItWalks
 /-! ## AU. Round 52: the generations on a sphere (Dec 20, 2026)
 The three square-root masses read as one arrow: its staying part along the diagonal and its moving part across it. -/
 
@@ -3681,8 +3726,23 @@ theorem koide_cone_is_equal_parts (a c0 c1 : Int) :
 
 end GenerationSphere
 
-/-! ## AW. When grouping into steps matters (Dec 20, 2026)
-Where the order of the parts carries nothing, the dial is 0 and a walk is straight. -/
+/-! ## AV. Round 53: one principle, moving as much as staying (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+Moving as much as staying, read by adding (one straight step) and by compounding (many small meetings). -/
+
+section OnePrinciple
+
+/-- **One straight step as long as the arm is an eighth of a turn.** Plain words: if the hand's tip moves across by
+one arm's length in a single straight step, the moving part and the staying part are equal, and the hand points
+exactly halfway between across and along: 45°, the angle of Koide's cone. Done instead in many small steps whose
+lengths add to the arm, the same rule turns the hand by one radian (`tangent_walk_lands_on_cos_one`). Formally: the
+one-step walk with step 1 is (1, 1), equal parts. -/
+theorem straight_step_is_eighth_turn : tangentWalk 1 1 = (1, 1) := by decide
+
+end OnePrinciple
+
+/-! ## AW. Round 54: deriving the split (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+Where the order of the parts carries nothing, the dial is 0 and a walk is straight; where it carries something, the
+walk curls. -/
 
 section DerivingTheSplit
 
@@ -3715,7 +3775,7 @@ def parabolicWalk (n : Int) : Nat → Int × Int
 each a 1/n share of the arm, on the parabolic turn, where the moving part's square is zero. The tip's slope is k/n
 exactly, whatever the grain: k steps of 1/n are one step of k/n, so after n steps the slope is one and the hand sits
 an eighth of a turn from where it started, the cone's 45°, whether walked in one step or in a thousand. On the
-elliptic turn (i² = −1) the same walk curls instead. Formally:
+elliptic turn (i² = −1) the same walk curls and closes in on one radian (`tangent_walk_lands_on_cos_one`). Formally:
 with (a, b) the k-step walk, n·b = k·a. -/
 theorem parabolic_walk_slope (n : Int) (k : Nat) :
     n * (parabolicWalk n k).2 = (k : Int) * (parabolicWalk n k).1 := by
@@ -3730,7 +3790,7 @@ theorem parabolic_walk_slope (n : Int) (k : Nat) :
 
 end DerivingTheSplit
 
-/-! ## AX. Round 55: testing the quarks (Dec 20, 2026)
+/-! ## AX. Round 55: testing the quarks (Dec 20, 2026; with the axiom 8 proposal, on a branch)
 The cone test reads only how the square-root masses lean against the diagonal, not their common size. -/
 
 section QuarkTest
@@ -3749,7 +3809,7 @@ theorem cone_test_scale_free (c e0 e1 e2 : Int) :
 
 end QuarkTest
 
-/-! ## AY. Round 57: deriving the charges (Dec 20, 2026)
+/-! ## AY. Round 57: deriving the charges (Dec 20, 2026; with the axiom 8 proposal, on a branch)
 A state fills some of the three colour slots; charge adds over the filled slots and is the same in each. -/
 
 section DerivingTheCharges
@@ -3815,6 +3875,137 @@ theorem slot_charge_is_a_third (q : Fin 3 → Int) (hshift : ∀ i : Fin 3, q (i
   | ⟨2, _⟩ => rw [show (⟨2, by decide⟩ : Fin 3) = 2 from rfl, h2, h0]
 
 end DerivingTheCharges
+
+/-! ## AZ. Round 59: do the quarks set the leptons' phase? (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+The electron's full cell split into its two quark-shaped pieces, and the meeting of those pieces on the quarter-turn
+dial. -/
+
+section QuarkPhase
+
+/-- **Two complementary pieces meet to the whole, moved across by their pair pick.** Plain words: split the three
+colour slots into j filled and 3 − j filled, charge shares j/3 and (3 − j)/3. On the quarter-turn dial a meeting is
+a + b + i·a·b: the side picks add to the whole charge, one, and the pair pick a·b is the part moved across. Counted in
+ninths, the meeting is 9 along and j(3 − j) across; its lift, (3 + j·i)(3 + (3 − j)·i), is 9 − j(3 − j) along and
+9 across, the pair pick showing as the shortfall along. Formally: with a = 3j and b = 3(3 − j) (shares in ninths),
+(a + b, a·b/9) = (9, j(3 − j)) and (3·3 − j(3 − j), 3(3 − j) + 3j) = (9 − j(3 − j), 9). -/
+theorem complementary_pieces_meet (j : Int) :
+    (3 * j + 3 * (3 - j), j * (3 - j)) = (9, j * (3 - j)) ∧
+      (3 * 3 - j * (3 - j), 3 * (3 - j) + j * 3) = (9 - j * (3 - j), 9) := by
+  constructor
+  · have e : 3 * j + 3 * (3 - j) = 9 := by constructive_ring
+    rw [e]
+  · have e : 3 * (3 - j) + j * 3 = 9 := by constructive_ring
+    have e2 : (3 : Int) * 3 = 9 := by decide
+    rw [e, e2]
+
+/-- **The pair pick is two ninths for both quark splits.** Plain words: the full cell splits as empty with full, one
+with two, or two with one; the pair pick, in ninths, is 0, 2, 2, 0. Both quark-shaped splits give 2/9, the leptons'
+phase in radians if the electron's tick walks it; the empty-with-full split gives nothing. Formally: j(3 − j) for
+j = 0, 1, 2, 3 is 0, 2, 2, 0. -/
+theorem complementary_pair_picks : [0, 1, 2, 3].map (fun j : Nat => j * (3 - j)) = [0, 2, 2, 0] := by decide
+
+end QuarkPhase
+
+/-! ## BA. Round 62: two gears (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+A gear that clicks a quarter turn and a gear that clicks a third, turning together. -/
+
+section TwoGears
+
+/-- **Two gears reach twelve places.** Plain words: let one gear click a quarter of a turn and the other a third, and
+count n clicks of each; the pair of places (n mod 4, n mod 3) runs through all twelve pairs before it repeats, each
+once, because 4 and 3 share no factor. So the two gears together mark twelve places 30° apart. Formally: the map
+n ↦ (n mod 4, n mod 3) on 0, …, 11 hits each of the twelve pairs exactly once. -/
+theorem two_gears_reach_twelve :
+    ((List.range 4).flatMap fun a => (List.range 3).map fun b => (a, b)).all
+      (fun p => decide (((List.range 12).filter fun n => decide ((n % 4, n % 3) = p)).length = 1)) = true := by
+  decide
+
+/-- **The two clicks differ by a twelfth.** Plain words: a quarter turn less a third of a turn is minus a twelfth, so
+one click forward on the quarter gear and one back on the third gear moves by one twelfth of a turn, 30°: the two
+gears' clicks make the twelve-place clock's click. Formally, in twelfths of a turn: 3 − 4 = −1. -/
+theorem gear_clicks_differ_by_a_twelfth : (3 : Int) - 4 = -1 := by decide
+
+end TwoGears
+
+/-! ## BB. Round 63: free and bound (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+Which fillings of the colour slots the colour shift leaves alone. -/
+
+section FreeAndBound
+
+/-- **Left alone by colour exactly when the charge is whole.** Plain words: the colour shift leaves a filling of the
+three slots as it is exactly when the number of filled slots is a multiple of three, that is, exactly when its charge,
+a third per filled slot, is a whole number of the electron's: 0 or −1. Those are the states whose reading does not
+depend on which colour they are in, the ones that can be read alone; every state with a fraction of a charge is moved
+by colour. Formally: for each of the eight fillings, shiftFilling f = f exactly when filledCount f % 3 = 0. -/
+theorem shift_fixed_iff_whole_charge :
+    slotFillings.all (fun f => decide (shiftFilling f = f) == (filledCount f % 3 == 0)) = true := by decide
+
+end FreeAndBound
+
+/-! ## BC. Round 65: triality from the clock and the shift (Dec 21, 2026; on a branch)
+The centre of round 44's clock-and-shift group acting on the fillings of the three colour slots. -/
+
+section Triality
+
+/-- The shift undone: slot s takes what slot s + 1 held, so `unshiftFilling (shiftFilling f) = f`. -/
+def unshiftFilling (f : Bool × Bool × Bool) : Bool × Bool × Bool := (f.2.1, f.2.2, f.1)
+
+/-- The clock's turn on a filling, in third-turns: round 44's clock turns slot n by n third-turns
+(`clockZ` = diag(1, ω, ω²)), and the turns of a filling's filled slots multiply, so their counts add. -/
+def clockThirds (f : Bool × Bool × Bool) : Nat :=
+  (if f.2.1 then 1 else 0) + (if f.2.2 then 2 else 0)
+
+/-- **The centre turns a filling by its count of filled slots.** Plain words: clock-then-shift and shift-then-clock
+differ by a turn that is the same for every slot, a whole third-turn (`clock_shift_third_turn`); on a filling of the
+three colour slots this turn is as many third-turns as the filling has filled slots. That count, taken in thirds, is
+triality: the empty and full fillings are left alone, one filled slot is turned a third, two are turned two thirds.
+So the centre leaves a filling alone exactly when its charge, a third per filled slot, is whole. Formally: for each of
+the eight fillings, unshiftFilling undoes shiftFilling, and the clock's turn on the filling less its turn on the
+filling shifted back is filledCount f third-turns, counted mod 3. -/
+theorem centre_turns_by_filled_count :
+    slotFillings.all (fun f => unshiftFilling (shiftFilling f) == f &&
+      ((clockThirds f + 6 - clockThirds (unshiftFilling f)) % 3 == filledCount f % 3)) = true := by decide
+
+end Triality
+
+/-! ## BD. Round 66: charge as the centre's turn (Dec 21, 2026; on a branch)
+Charge read as the colour centre's turn: on the circle it adds up to whole units; on the helix it adds outright. -/
+
+section ChargeAsTurn
+
+/-- The colour centre's turn on a filling, in thirds of a turn round the circle (round 65). -/
+def centreThirds (f : Bool × Bool × Bool) : Nat := (clockThirds f + 6 - clockThirds (unshiftFilling f)) % 3
+
+/-- Two fillings put together, slot by slot. -/
+def fillUnion (f g : Bool × Bool × Bool) : Bool × Bool × Bool := (f.1 || g.1, f.2.1 || g.2.1, f.2.2 || g.2.2)
+
+/-- Two fillings with no slot in common. -/
+def fillDisjoint (f g : Bool × Bool × Bool) : Bool := !(f.1 && g.1) && !(f.2.1 && g.2.1) && !(f.2.2 && g.2.2)
+
+/-- **The centre's turns add round the circle.** Plain words: put two fillings with no slot in common together, and
+the colour centre turns the result by the sum of their two turns, counted round the circle in thirds. So charge,
+read as minus that turn, adds over the slots up to whole units, from the clock and the shift alone, with no adding
+assumed. Formally: for every two disjoint fillings f and g of the three slots,
+centreThirds (fillUnion f g) = (centreThirds f + centreThirds g) mod 3. -/
+theorem centre_turn_adds :
+    slotFillings.all (fun f => slotFillings.all (fun g =>
+      !fillDisjoint f g || centreThirds (fillUnion f g) == (centreThirds f + centreThirds g) % 3)) = true := by
+  decide
+
+/-- **On the helix the turn adds outright, and the full filling is one whole turn.** Plain words: built one slot at
+a time, each step is one meeting of the centre with one slot, a third of a turn read as its smallest turn; counted up
+the helix instead of round the circle, a filling's turn is its number of filled slots in thirds. That count adds for
+fillings with no slot in common, wraps round the circle to the centre's turn, and the full filling is exactly three
+thirds, one whole turn: the electron's charge is the turn's own unit, up to its sign. Formally: for every filling f,
+centreThirds f = filledCount f mod 3; for disjoint f and g, filledCount (fillUnion f g) = filledCount f + filledCount
+g; and filledCount of the full filling is 3. -/
+theorem helix_turn_adds_and_wraps_to_centre :
+    slotFillings.all (fun f => centreThirds f == filledCount f % 3 && slotFillings.all (fun g =>
+      !fillDisjoint f g || filledCount (fillUnion f g) == filledCount f + filledCount g)) = true ∧
+    filledCount (true, true, true) = 3 := by
+  decide
+
+end ChargeAsTurn
 
 end OwnZeroTick
 
