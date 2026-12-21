@@ -15,6 +15,29 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 21, 2026: new status "under review"; proposed axiom 8 brought to main under it
+
+- **What changed:** a new status, **under review**, defined once in AXIOMS.md (section "Under review: proposed axioms,
+  not adopted"): a drafted proposal on main that is readable and testable but not adopted, not counted among the
+  axioms, holding up no core result, claim, README headline or Reality Check score, and passing its status on to every
+  result that uses it. The proposed axiom 8 (a tick turns as much as it walks), kept on the branch
+  `claude/project-thread-grdfdh` since Dec 20, is brought to main under it, with rounds 50 to 66 of page 4.4.29.32.1.4.
+  The axioms in section 1 and their number are unchanged.
+- **Why:** the maintainer's decision that drafted proposals should live on main, with a status that says they are not
+  yet adopted, rather than on branches where they are hard to find and build on.
+- **What it fixed:** the proposal and the results built on it (the radian walk, the two ninths cross term, the
+  free-and-bound, triality and charge-as-turn rounds) can be read and checked from main; the status is reusable for any
+  later proposal.
+- **What it broke or put at risk:** a reader could take a result under review for an adopted one; every such result
+  carries the words "under review" in its heading and doc comments to prevent that. The proposal remains a forced fit:
+  an independent review (Dec 21, 2026) found the one-dial reading of the two ninths does not hold as stated, and round
+  64 found no single reading of the hand gives both one radian and two ninths.
+- **Pages and claims affected:** AXIOMS.md (new section; axiom 8 moved there from section 1's history),
+  page 4.4.29.32.1.4 (round headings), docs/INTUITIONS.md, docs/DECISIONS.md, CONTRIBUTING.md; supporting claims
+  K603 to K613 (none is a core claim).
+- **Commit:** the merge of `claude/project-thread-grdfdh` into main, Dec 21, 2026.
+
+
 ### 2026-12-20 · proposed, on a branch, reworded: axiom 8, a tick turns as much as it walks
 
 - **What changed:** the proposed axiom 8 on the branch `claude/project-thread-grdfdh` is reworded from "one tick turns a

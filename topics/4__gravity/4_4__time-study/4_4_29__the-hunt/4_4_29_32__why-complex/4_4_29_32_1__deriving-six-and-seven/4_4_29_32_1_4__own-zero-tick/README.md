@@ -2408,7 +2408,7 @@ the phase 2/9 and the tau's mass, 1776.97 MeV against the measured 1776.86 ± 0.
 the phase could be reviewed. A test that the same rule passes elsewhere, such as a single share per hop for the
 down-type quarks with better masses, would show whether it is more than a fit.
 
-## Round 50: the radian tick, a proposed axiom (Dec 20, 2026; on a branch, not accepted)
+## Round 50: the radian tick, a proposed axiom (Dec 20, 2026; proposed axiom 8, under review)
 
 **The plain picture.** Every cell carries a clock hand (axiom 2b). The proposal is that one tick of time turns that
 hand by one radian: the turn whose arc along the circle is as long as the radius, about 57.3°. It is the same turn
@@ -2452,11 +2452,15 @@ an axiom, as asked, so that its cost can be seen.
 **Decision.** Kept on the branch (Dec 20, 2026), on the maintainer's word: it waits for an outside check, one it was
 not aimed at, before it is considered for main.
 
+**Under review (Dec 21, 2026).** On main under the status "under review" (docs/AXIOMS.md, section "Under review"),
+on the maintainer's decision: readable and testable in the open, not adopted, not counted among the axioms. Every
+round below that uses it says so in its heading.
+
 **What it could become.** If the maintainer accepts it, the phase and the tau's mass become consequences, and the
 page's forced-fit flag would move from the phase to this axiom until a check it was not aimed at passes. If not, the
 three rounds that point to it stay as a lead: the leptons' phase needs exactly one radian per tick shared nine ways.
 
-## Round 51: a tick that turns as much as it walks (Dec 20, 2026; a proposal, on a branch)
+## Round 51: a tick that turns as much as it walks (Dec 20, 2026; proposed axiom 8, under review)
 
 **The plain picture.** Round 50's proposal put a number in the axiom: one radian. Reworded, the axiom holds no
 number: in one tick the tip of a cell's hand walks as far as the hand is long. The tick is many small meetings at the
@@ -2537,13 +2541,13 @@ tables; round 35's hop is on the cone at every phase](figures/sphere.png)
 
 **Misses kept.** *Round 35's hop is still flagged:* its size √2 rests on readings chosen while aiming at Koide's 2/3
 (the page's forced-fit section), so the circle rests on them too. *The position needs the radian tick* of the
-proposal on the branch. *Nothing here puts the quarks on a circle.*
+proposal, under review. *Nothing here puts the quarks on a circle.*
 
 **What it could become.** The sphere gives the leptons one picture: their arrow on the circle where moving and staying
 balance, turned 2/9 of a radian along it. The balance has the same shape as the proposed tick rule, a tick turning as
 much as it walks; whether one principle, moving as much as staying, gives both is the question this round leaves.
 
-## Round 53: one principle, moving as much as staying (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+## Round 53: one principle, moving as much as staying (Dec 20, 2026; rests on proposed axiom 8, under review)
 
 The question: round 52 found that Koide's 2/3 is where the generations' moving part is as large as their staying
 part, and the proposed axiom 8 has a tick's hand walk as far as it is long. Is that one principle, moving as much as
@@ -2589,7 +2593,7 @@ was not aimed at passes.
 already separates (dial 0 adds, a curved dial compounds), the two leptons' numbers would rest on one principle and
 nothing else, and axiom 8 could be reworded as that principle.
 
-## Round 54: deriving the split (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+## Round 54: deriving the split (Dec 20, 2026; its one-radian reading rests on proposed axiom 8, under review)
 
 The question: round 53 found that one principle, moving as much as staying, gives the leptons' 2/3 when added and
 their 2/9 when compounded, and left which is which as a reading. Can the dials decide it?
@@ -2695,7 +2699,7 @@ fails is the shape of a forced fit and would be flagged as one, unless the narro
 own. *Give the theory its own count of a quark's mass:* then the test could be made without QCD's inference at all,
 and, since the families sit apart, that count would need something that tells up-type from down-type quarks.
 
-## Round 56: the theory's own count of a quark's mass (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+## Round 56: the theory's own count of a quark's mass (Dec 20, 2026; rests on proposed axiom 8, under review)
 
 The question: round 55 found both quark families off the 45° cone, with masses inferred through QCD. What does the
 theory itself say a family of quarks should look like, and does that pass where the rule failed?
@@ -2856,7 +2860,7 @@ through QCD.
 **What it could become.** A rule the theory gives for how the filled slots enter a family's shape, fixed before
 comparing, could be tested against these two ranges; the four tried here are ruled out.
 
-## Round 59: do the quarks set the leptons' phase? (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+## Round 59: do the quarks set the leptons' phase? (Dec 21, 2026; rests on proposed axiom 8, under review)
 
 The question, a working conjecture: the leptons' phase on Koide's ring is 2/9 of a radian (rounds 47 and 48), and the
 quarks carry thirds (round 57); 2/9 = (1/3)·(2/3), the product of the two quark charge sizes. Do the quark charges
@@ -2920,7 +2924,7 @@ the 2/9 would follow from the quarks' charges with no reading left, and round 49
 shown to be the same thing (the two-slot piece as the "two"). T1's three crossing spots, the ring's 120° places, are a
 separate lead: the generations' spacing from two charges turning opposite ways.
 
-## Round 60: quark mixing as the up and down twist (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+## Round 60: quark mixing as the up and down twist (Dec 21, 2026; rests on proposed axiom 8, under review)
 
 The question, a working conjecture (taken up from the parked leads): the up-type and down-type quarks turn in
 opposite directions, and round 59 found their meeting twists the arm by two ninths across. Is quark mixing, the
@@ -2969,7 +2973,7 @@ read through the Standard Model.*
 comparing, would turn the near-miss into a test: if that step gave the tangent, the up and down twist would be a
 derived Cabibbo angle; if it gave the walk, this round stands as a bound.
 
-## Round 61: the cross term on a curved dial (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+## Round 61: the cross term on a curved dial (Dec 21, 2026; rests on proposed axiom 8, under review)
 
 The question, a working conjecture: two ninths is one third times two thirds, a product, and the operation's cross
 term k·a·b is a product too. Is the leptons' phase that cross term, multiplication on a curved surface, read as an
@@ -3030,7 +3034,7 @@ derived (the axiom 8 proposal turned into a result) and the electron's tick show
 pieces, the two ninths would be the operation's own cross term
 on the tick's dial, with no reading left.
 
-## Round 62: two gears, a quarter-turn and a third-turn (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+## Round 62: two gears, a quarter-turn and a third-turn (Dec 21, 2026; rests on proposed axiom 8, under review)
 
 The question, a working conjecture: today's hints come from two places, the quarter-turn dial (the walk that curls to
 one radian, the doubling side) and the thirds (the charges, the two ninths, three generations, the tripling side).
@@ -3083,7 +3087,7 @@ and 59).
 walk) and a third-turn part (colour, generations), the two kinds of hint would have one source each, and the split
 here would be the reason the phase is a radian times two ninths.
 
-## Round 63: free and bound (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+## Round 63: free and bound (Dec 21, 2026; rests on proposed axiom 8, under review)
 
 The question: the charged leptons sit on Koide's cone and the quarks do not (round 55). Quarks are never seen alone;
 leptons are. Can the theory say, from its own pieces, why a free family sits on the cone and a bound one does not,
@@ -3140,7 +3144,7 @@ same for both families except through something that tells them apart (their cha
 two quark positions. Deriving that colour-moved states cannot be read alone would make P1 a result rather than a
 reading.
 
-## Round 64: one reading for both numbers? (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+## Round 64: one reading for both numbers? (Dec 21, 2026; rests on proposed axiom 8, under review)
 
 The question: an independent review of round 61 found that the tick's walk to one radian (round 51) reads the hand as
 the lift, 1 + k·a, compounded, while round 59's two ninths reads it as the element, a ∘ b, once. That choice is a knob.
@@ -3197,7 +3201,7 @@ reading, not a derivation.
 for example if a frame's pull were itself a fold of meetings at a finer grain; that is a claim about the grain, to be
 derived, not assumed. Not tested here, and not to be tuned: a reading of the lift's dropped staying part as an angle.
 
-## Round 65: is triality derived or put in? (Dec 21, 2026; on a branch)
+## Round 65: is triality derived or put in? (Dec 21, 2026)
 
 The question: rounds 57 and 63 found that the colour shift leaves a filling of the three colour slots alone exactly
 when its charge is whole. In the Standard Model that lock between colour and charge is triality: the centre of the
@@ -3269,7 +3273,7 @@ amount in thirds, which is how the Standard Model ties charge to colour too. If 
 adding of round 57 would follow from turns multiplying, and the remaining whole part would need one more piece. A
 derivation of why the tripling rung, rather than a doubling one, carries colour would make the slots derived too.
 
-## Round 66: charge as the centre's turn (Dec 21, 2026; on a branch)
+## Round 66: charge as the centre's turn (Dec 21, 2026)
 
 The question: round 57 assumed that charge adds over the filled slots, and round 65 found the colour centre turns a
 filling by its count of filled slots. Define charge as that turn instead. Does adding then follow, and what is the
@@ -3367,7 +3371,7 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - **Where it broke:** the quotient fits by construction; the phase, which nothing aimed at, comes out 15° against
   12.73°, so the electron is massless and the tau is 13.9 times the muon instead of 16.8. The flag stays until the
   two remaining readings (generations as the slots, one-step words) are derived, and the phase still misses.
-- **Round 59 (on the branch, with the axiom 8 proposal):** *tuned:* no number; one reading, the electron's tick as the
+- **Round 59 (rests on proposed axiom 8, under review):** *tuned:* no number; one reading, the electron's tick as the
   meeting of its two quark-shaped pieces (shares one third and two thirds), chosen knowing the target 2/9.
   *Against:* the charged leptons' phase band. *Where it broke:* not yet; the number lands in the band by
   construction, so the flag stays until that reading is derived.
@@ -3527,41 +3531,41 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   result holds for any total); assumed, not derived: one radian of turn per tick for the whole nine-point cell (the
   radian clock of round 47), and one point's share per order of a meeting; the comparison of other sharings is exact
   fractions against round 48's band.
-- Round 50 (a proposal, on a branch): axiom 8 as proposed, one radian of turn per tick, assumed; that the exponential's
+- Round 50 (proposed axiom 8, under review): axiom 8 as proposed, one radian of turn per tick, assumed; that the exponential's
   series and the compounded product (1 + i/n)ⁿ agree is standard and not proved here; no new Lean.
-- Section AT (round 51, a proposal, on a branch): whole numbers only, (64 + i)⁶⁴ computed exactly; the tick read as
+- Section AT (round 51, proposed axiom 8, under review): whole numbers only, (64 + i)⁶⁴ computed exactly; the tick read as
   many equal small meetings at the quarter-turn whose sizes add to one arm (the reworded axiom 8, assumed); the turn's
   bounds n·arctan(1/n) ∈ [1 − 1/(3n²), 1] and the 270-meeting threshold are floating point; the forced-fit comparison
   uses exact fractions.
 - Section AU (round 52): whole numbers for the cone identity; the levels read as square roots of masses (Koide's
   reading); the tables' angles and the triplets' places are floating point; quark masses (Particle Data Group 2022,
   inferred through QCD) a check only.
-- Section AV (round 53, with the proposal, on a branch): whole numbers; the pairing of adding with the generations'
+- Section AV (round 53, rests on proposed axiom 8, under review): whole numbers; the pairing of adding with the generations'
   state and compounding with the tick is a reading, not derived; the four pairings' numbers are floating point.
-- Section AW (round 54, with the proposal, on a branch): whole numbers; that the generations are alternatives (axiom
+- Section AW (round 54, rests on proposed axiom 8, under review): whole numbers; that the generations are alternatives (axiom
   1b's side pick) is a reading; the quark masses are unproven (inferred through QCD, quoted at mixed scales); the
   angles and quotients in split.py are floating point.
 - Section AX (round 55): whole numbers; the quark values are MS-bar Yukawa couplings at the Z mass from Particle
   Data Group 2024 inputs (Antusch, Hinze and Saad 2025), inferred through QCD, so the comparison is unproven; that
   MS-bar running multiplies every quark mass by one common factor is taken from QCD, not derived here; quark_test.py
   is floating point.
-- Round 56 (with the proposal, on a branch; no new Lean): the four readings are the only ones tried; the quark ranges
+- Round 56 (rests on proposed axiom 8, under review; no new Lean): the four readings are the only ones tried; the quark ranges
   are round 55's, so the comparison stays unproven; quark_count.py is floating point.
 - Section AY (round 57): whole numbers; that charge adds over the slots is assumed; a state as a filling of the three
   colour slots, and two filled slots as the anti-up-type quark, are readings; the electron's charge is the unit.
 - Round 58 (no new Lean): the four rules are the only ones tried; the ranges are round 55's, from masses inferred
   through QCD; charge_count.py works in exact fractions.
-- Section AZ (round 59, with the proposal, on a branch): whole numbers; the electron's tick read as the meeting of its
+- Section AZ (round 59, rests on proposed axiom 8, under review): whole numbers; the electron's tick read as the meeting of its
   two quark-shaped pieces is a reading chosen with 2/9 known (forced fit); the walk reading is axiom 8's proposal;
   quark_phase.py works in exact fractions except the straight-step angle.
-- Round 60 (with the proposal, on a branch; no new Lean): the target |V_us| is the Particle Data Group's 2024 value,
+- Round 60 (rests on proposed axiom 8, under review; no new Lean): the target |V_us| is the Particle Data Group's 2024 value,
   inferred through the Standard Model (unproven); the readings are the only ones counted; mixing.py is floating point.
-- Round 61 (with the proposal, on a branch; no new Lean): the quarter-turn dial is the tick's, from round 54; the walk
+- Round 61 (rests on proposed axiom 8, under review; no new Lean): the quarter-turn dial is the tick's, from round 54; the walk
   reading is axiom 8's proposal; the electron's tick as the meeting of its quark-shaped pieces is round 59's forced
   fit; cross_term.py is floating point except the meeting.
-- Section BA (round 62, with the proposal, on a branch): whole numbers; the sorting in Q2 is a reading of known
+- Section BA (round 62, rests on proposed axiom 8, under review): whole numbers; the sorting in Q2 is a reading of known
   numbers; two_gears.py is floating point for the phase.
-- Section BB (round 63, with the proposal, on a branch): whole numbers; that a state colour moves cannot be read alone
+- Section BB (round 63, rests on proposed axiom 8, under review): whole numbers; that a state colour moves cannot be read alone
   is a reading of confinement; the quark ranges are round 55's (unproven); free_bound.py is floating point.
 
 ## Known vs new

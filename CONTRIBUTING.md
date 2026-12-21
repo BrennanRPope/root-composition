@@ -261,6 +261,11 @@ suggest a new mark but should say why.
 
 A new page starts as W (or O if you stop with a gap named).
 
+
+**Under review.** A drafted proposal (an axiom, a core result or a rule) can go to main with the status "under
+review": it is readable and testable but not adopted, and anything that uses it says "rests on proposed axiom N, under
+review" (or the like) in its heading and doc comments. The status is defined in docs/AXIOMS.md, section "Under review";
+the reason is in docs/DECISIONS.md.
 ## How to add a topic
 
 A topic is one question, with its answer and its evidence, in one folder.

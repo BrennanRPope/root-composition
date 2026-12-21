@@ -37,6 +37,12 @@ within each group last. Changes to the axioms and core results have their own lo
   "law" was ambiguous. Lean identifiers and older file names keep the old word; folders were renamed (Dec 5, 2026).
 - **One list of axioms** (Dec 2, 2026). Only AXIOMS.md says how many axioms there are or lists them. Reason: one place
   to change, nothing else goes stale.
+- **Drafted proposals go to main "under review"** (Dec 21, 2026). A drafted proposal, an axiom, a core result or a
+  rule, goes to main with the status "under review", defined once in [AXIOMS.md](AXIOMS.md#under-review-proposed-axioms-not-adopted):
+  readable and testable in the open, not adopted, not counted, holding up nothing adopted, and passing its status on
+  to every result that uses it. It is adopted or withdrawn only by the maintainer. Reason: proposals kept on branches
+  are hard to find and build on, and a status that says plainly "not adopted" keeps them from being mistaken for
+  axioms. The first use is the proposed axiom 8.
 - **An axiom change log** (Dec 2, 2026). Every change to the axioms or core results gets an entry in
   [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md): what changed, why, what it fixed, what it put at risk.
 - **Nothing added to the axioms or core results without the maintainer's approval** (Dec 1, 2026). A proved theorem
