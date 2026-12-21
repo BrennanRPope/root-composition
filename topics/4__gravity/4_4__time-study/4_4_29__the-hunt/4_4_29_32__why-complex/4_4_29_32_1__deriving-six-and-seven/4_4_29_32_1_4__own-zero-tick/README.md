@@ -3129,8 +3129,9 @@ two thirds). Fully compounded, the walk ends at one radian, Q = 1.1418, far beyo
 
 **Misses kept.** *P3 fails.* *P2 carries little weight:* a family with one mass far larger than the others has Q near
 one, so masses spread as widely as the quarks' sit above two thirds almost whatever the rule; the side was also known
-before the test. *Confinement is a reading:* that a state colour moves cannot be read alone is put in, not derived from
-the axioms. The rule is narrowed to free states with a reason the theory gives (P1), not after the fact, but the
+before the test. *Confinement is an outside assumption:* that a state colour moves cannot be read alone is put in, not
+derived from the axioms, and the project does not take quarks staying bound as given; later rounds do not build on
+this result as if it were. The rule is narrowed to free states with a reason the theory gives (P1), not after the fact, but the
 reason rests on that reading, so the narrowing is partly derived.
 
 **What it could become.** A reading of how much of a bound state's meeting compounds, fixed before comparing and the
@@ -3161,6 +3162,39 @@ the hand's tip travels along the turn in arms (the way both numbers were read be
    phase is a property of their state of alternatives, which adds on dial 0 (round 54): a compose with no cross term.
    A run of many ticks is an aggregate. *Route B passes* if, so placed, the compose quantities give two ninths and the
    aggregate gives one radian per tick, with no placement chosen for the purpose.
+
+**Result. Both routes fail: no single reading gives both numbers, and the theory's own placements point the other
+way, so the choice between the two readings stays a fit.** Read off the lift (A1), the tick's arm walked in finer and
+finer meetings turns 0.785, 0.927, 0.965, ... and closes in on one radian, but one third meeting two thirds turns the
+lift to 7/9 + i, an angle of 0.910 radians, not two ninths; walked finely, those same shares give one radian again.
+Under the lift, two ninths shows only as how much the staying part drops, from 1 to seven ninths, which is not an
+angle. Read off the element (A2), the meeting's part across is exactly two ninths, but the tick's part across levels
+off at 1 − cos 1 = 0.460, well short of one radian ([one_reading.py](one_reading.py)). Placed by what the theory
+already says each is (B), the tick is one meeting, whose lift 1 + i turns an eighth turn, and the generations' phase
+is a state of alternatives, which adds on dial 0 with no cross term at all. The assignment that would fit, the tick as
+an aggregate of many fine meetings and the phase as a single compose on the curved dial, is the opposite of both
+placements, so it would be chosen to fit.
+
+![Left: the tick's arm walked in more and more meetings, read off the lift (climbing to one radian) and off the
+element's part across (levelling at 0.46); right: one third meeting two thirds once, the lift at 0.910 radians, the
+element at two ninths](figures/one_reading.png)
+
+249. **The lift reading.** The tick reaches one radian; the meeting gives 0.910 radians, and two ninths only as the
+    drop in the staying part ([one_reading_output.txt](one_reading_output.txt)).
+    *Picture:* the blue curve meets the dashed line; the blue bar stands far above the dotted one.
+250. **The element reading.** The meeting gives two ninths exactly; the tick levels off at 1 − cos 1.
+    *Picture:* the orange bar sits on the dotted line; the orange curve stops near 0.46.
+251. **Compose against aggregate.** The tick placed as one meeting turns an eighth turn (`straight_step_is_eighth_turn`);
+    the phase placed as a state of alternatives has no cross term. Neither number comes out.
+
+**Misses kept.** *Route A fails both ways.* *Route B fails as placed:* the theory's pieces call a tick one meeting
+(core result 2.11) and a family's state of alternatives a sum (round 54); the fitting assignment reverses both. So
+the simple-or-compound choice behind round 59's two ninths is still a forced fit, and the one-dial result stays a
+reading, not a derivation.
+
+**What it could become.** Route B would revive if a tick could be shown to be many finer meetings rather than one,
+for example if a frame's pull were itself a fold of meetings at a finer grain; that is a claim about the grain, to be
+derived, not assumed. Not tested here, and not to be tuned: a reading of the lift's dropped staying part as an angle.
 
 ## What it means
 
