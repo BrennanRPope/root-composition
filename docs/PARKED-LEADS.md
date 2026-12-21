@@ -111,6 +111,18 @@ Lee–Yang paper), and [Reality Check](REALITY-CHECK.md) as a tool for screening
 - **Lean:** [`Lean_6_3__YangMillsGap`](../lean-library/FusedAlgebra/Topics/Lean_6_3__YangMillsGap.lean).
 - **Back when:** the dark-energy question gives a fixed number: the theory's rules fix the dial's slope before any fit to data, and that slope then holds up against new survey data.
 
+## Near-misses as a comma (added Dec 21, 2026)
+
+**Where it stands:** in equal temperament pure frequency ratios fail to close up by a small gap, a comma, because
+pitch is read on a log scale. The lead: the theory's near-misses (the charged leptons' phase against two ninths of a
+radian, the up-and-down twist 12.73° against the Cabibbo angle 12.96°) may be such gaps, left where a quantity's value
+and its log ruler are read against each other. Round 67 of
+[4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)
+found the value and log ruler are exactly round 64's two readings, and that the gap at two ninths, 0.21°, sits near the
+Cabibbo gap, but that was seen after the angle was known, so it is not evidence. **What brings it back:** a rule, fixed
+before comparing, saying which quantities are read raw and which on the log ruler, with a comma it predicts for a gap
+not yet looked at.
+
 ## Not marked parked: the maintainer's call
 
 These sit near the parked leads, but nothing on record parks them. They are listed so the question isn't lost; until
