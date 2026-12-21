@@ -3,8 +3,7 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_41__stirling-step/
 
-  Brennan (Dec 15, 2026, call): "work on the bound moves as much as we can, if there's anything they depend on, then
-  let's work on [that]. I want to work our way fundamental to more complex stuff." The Lee–Yang peak bound rests on
+  The bound moves are built from the most fundamental pieces they depend on. The Lee–Yang peak bound rests on
   Stirling's formula with an explicit remainder (Robbins, 1955); its one step is the bound proved here.
 
   The picture: log y is the sum of 2·z^(2k+1)/(2k + 1) with z = (y − 1)/(y + 1) (page 9.2.5.4.6). Keep the first two
@@ -83,26 +82,33 @@ theorem yield_partial_sum_at_most_geometric_series_by_termwise_bound (t : Nat �
     constructive_linarith
 
 end Generic
+section GenericNumber1
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 /-! ## log y between two terms and a geometric cap -/
 
-theorem atSum_eq_rsum (z : Rat) : ∀ m, atSum z m = rsum (atTerm z) m
+theorem atSum_eq_rsum (z : α) : ∀ m, atSum z m = rsum (atTerm z) m
   | 0 => rfl
   | m + 1 => by simp only [atSum, rsum, atSum_eq_rsum z m]
 
-theorem atTerm_nonneg {z : Rat} (hz : 0 ≤ z) (k : Nat) : 0 ≤ atTerm z k := by
+theorem atTerm_nonneg {z : α} (hz : 0 ≤ z) (k : Nat) : 0 ≤ atTerm z k := by
   unfold atTerm
   exact OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg z))) (odd_inv_le_one k).1
 
-theorem atSum_two (z : Rat) : atSum z 2 = 2 * z + 2 * z * (z * z) * 3⁻¹ := by
+theorem atSum_two (z : α) : atSum z 2 = 2 * z + 2 * z * (z * z) * 3⁻¹ := by
   show 0 + atTerm z 0 + atTerm z 1 = _
   unfold atTerm
   rw [Lean.Grind.Semiring.natCast_zero, Lean.Grind.Semiring.natCast_one, OrderedFieldFacts.pow_zero,
-    OrderedFieldFacts.pow_one, show (2 * (0 : Rat) + 1) = 1 by constructive_ring,
-    show (2 * (1 : Rat) + 1) = 3 by constructive_ring]
+    OrderedFieldFacts.pow_one, show (2 * (0 : α) + 1) = 1 by constructive_ring,
+    show (2 * (1 : α) + 1) = 3 by constructive_ring]
   constructive_linarith
 
-theorem atSum_mono {z : Rat} (hz : 0 ≤ z) : ∀ m, atSum z 2 ≤ atSum z (m + 2)
+theorem atSum_mono {z : α} (hz : 0 ≤ z) : ∀ m, atSum z 2 ≤ atSum z (m + 2)
   | 0 => OrderedFieldFacts.le_refl
   | m + 1 => by
     have := atSum_mono hz m
@@ -111,17 +117,17 @@ theorem atSum_mono {z : Rat} (hz : 0 ≤ z) : ∀ m, atSum z 2 ≤ atSum z (m + 
     constructive_linarith
 
 /-- Every term past the first is at most (2z/3)·(z²)ᵏ. -/
-theorem atTerm_succ_le {z : Rat} (hz : 0 ≤ z) (k : Nat) :
+theorem atTerm_succ_le {z : α} (hz : 0 ≤ z) (k : Nat) :
     atTerm z (k + 1) ≤ 2 * z * (z * z) * 3⁻¹ * (z * z) ^ k := by
   unfold atTerm
   have hp : 0 ≤ 2 * z * (z * z) ^ (k + 1) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg z))
-  have hk : (2 * ((k + 1 : Nat) : Rat) + 1)⁻¹ ≤ 3⁻¹ := by
-    have h3 : (3 : Rat) ≤ 2 * ((k + 1 : Nat) : Rat) + 1 := by
-      have := OrderedFieldFacts.natCast_nonneg (α := Rat) (a := k)
+  have hk : (2 * ((k + 1 : Nat) : α) + 1)⁻¹ ≤ 3⁻¹ := by
+    have h3 : (3 : α) ≤ 2 * ((k + 1 : Nat) : α) + 1 := by
+      have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k)
       rw [Lean.Grind.Semiring.natCast_succ]; constructive_linarith
-    have hp3 : (0 : Rat) < 2 * ((k + 1 : Nat) : Rat) + 1 := by constructive_linarith
+    have hp3 : (0 : α) < 2 * ((k + 1 : Nat) : α) + 1 := by constructive_linarith
     have hu := yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hp3)
-    have hm : (2 * ((k + 1 : Nat) : Rat) + 1) * (2 * ((k + 1 : Nat) : Rat) + 1)⁻¹ = 1 :=
+    have hm : (2 * ((k + 1 : Nat) : α) + 1) * (2 * ((k + 1 : Nat) : α) + 1)⁻¹ = 1 :=
       yield_equal_one_from_product_with_inverse .second _ (OrderedFieldFacts.ne_of_gt hp3)
     have := OrderedFieldFacts.mul_le_mul_of_nonneg_right h3 hu
     constructive_linarith
@@ -130,12 +136,12 @@ theorem atTerm_succ_le {z : Rat} (hz : 0 ≤ z) (k : Nat) :
   constructive_linarith
 
 /-- The sum of the first m terms is at most 2z + (2z³/3)/(1 − z²). -/
-theorem atSum_le_cap {z : Rat} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
+theorem atSum_le_cap {z : α} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
     atSum z m ≤ 2 * z + 2 * z * (z * z) * 3⁻¹ * (1 - z * z)⁻¹ := by
   have hw : 0 ≤ (1 - z * z)⁻¹ := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos.mpr (by constructive_linarith))
   have hc : 0 ≤ 2 * z * (z * z) * 3⁻¹ := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (by constructive_linarith) (Moves.Missing.sq_nonneg z)) (by constructive_linarith)
   cases m with
-  | zero => show (0 : Rat) ≤ _; exact OrderedFieldFacts.add_nonneg (by constructive_linarith) (OrderedFieldFacts.mul_nonneg hc hw)
+  | zero => show (0 : α) ≤ _; exact OrderedFieldFacts.add_nonneg (by constructive_linarith) (OrderedFieldFacts.mul_nonneg hc hw)
   | succ m =>
     have g := yield_partial_sum_at_most_geometric_series_by_termwise_bound (fun k => atTerm z (k + 1))
       (2 * z * (z * z) * 3⁻¹) (z * z) hz1 (atTerm_succ_le hz) m
@@ -145,12 +151,12 @@ theorem atSum_le_cap {z : Rat} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
       rw [atSum_eq_rsum, rsum_shift]
     have h0 : atTerm z 0 = 2 * z := by
       unfold atTerm
-      rw [OrderedFieldFacts.pow_zero, Lean.Grind.Semiring.natCast_zero, show (2 * (0 : Rat) + 1) = 1 by constructive_ring]
+      rw [OrderedFieldFacts.pow_zero, Lean.Grind.Semiring.natCast_zero, show (2 * (0 : α) + 1) = 1 by constructive_ring]
       constructive_linarith
     rw [shift m, h0]; constructive_linarith
 
 /-- The geometric tail is at least its first two terms: 2z(z²)ᵐ·(1 + z²). -/
-theorem tail_ge_two_terms {z : Rat} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
+theorem tail_ge_two_terms {z : α} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
     2 * z * (z * z) ^ m * (1 + z * z) ≤ tail z m := by
   unfold tail
   have hs : size z = z := by unfold size; split <;> constructive_linarith
@@ -169,7 +175,7 @@ theorem tail_ge_two_terms {z : Rat} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
 
 /-- **log y between its first two terms and a geometric cap**: for y ≥ 1 with z = (y − 1)/(y + 1),
     2z + 2z³/3 ≤ log y ≤ 2z + (2z³/3)/(1 − z²). One argument for every y ≥ 1. -/
-theorem log_between_two_terms_and_geometric_cap (y : Rat) (hy : 1 ≤ y) :
+theorem log_between_two_terms_and_geometric_cap (y : α) (hy : 1 ≤ y) :
     ofRat (2 * zOf y + 2 * zOf y * (zOf y * zOf y) * 3⁻¹) ≤ log y (by constructive_linarith) ∧
     log y (by constructive_linarith) ≤ ofRat (2 * zOf y + 2 * zOf y * (zOf y * zOf y) * 3⁻¹ * (1 - zOf y * zOf y)⁻¹) := by
   have hz : 0 ≤ zOf y := by
@@ -203,15 +209,16 @@ theorem log_between_two_terms_and_geometric_cap (y : Rat) (hy : 1 ≤ y) :
 
 /-! ## The Stirling step -/
 
-theorem zOf_step (n : Nat) (hn : 1 ≤ n) : zOf (((n : Rat) + 1) * (n : Rat)⁻¹) = (2 * (n : Rat) + 1)⁻¹ := by
-  have hn' : (1 : Rat) ≤ n := one_le_natCast hn
+theorem zOf_step (n : Nat) (hn : 1 ≤ n) : zOf (((n : α) + 1) * (n : α)⁻¹) = (2 * (n : α) + 1)⁻¹ := by
+  have hn' : (1 : α) ≤ n := one_le_natCast hn
   unfold zOf
-  have h1 : (n : Rat) * (n : Rat)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
-  have e1 : ((n : Rat) + 1) * (n : Rat)⁻¹ - 1 = (n : Rat)⁻¹ := by constructive_linarith
-  have e2 : ((n : Rat) + 1) * (n : Rat)⁻¹ + 1 = (2 * (n : Rat) + 1) * (n : Rat)⁻¹ := by constructive_linarith
+  have h1 : (n : α) * (n : α)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
+  have e1 : ((n : α) + 1) * (n : α)⁻¹ - 1 = (n : α)⁻¹ := by constructive_linarith
+  have e2 : ((n : α) + 1) * (n : α)⁻¹ + 1 = (2 * (n : α) + 1) * (n : α)⁻¹ := by constructive_linarith
   rw [e1, e2, OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.inv_inv]
-  exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (2 * (n : Rat) + 1)⁻¹ h1 (by constructive_ring)
+  exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (2 * (n : α) + 1)⁻¹ h1 (by constructive_ring)
 
+end GenericNumber1
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
@@ -222,6 +229,13 @@ theorem step_pos (n : Nat) (hn : 1 ≤ n) : 0 < ((n : α) + 1) * (n : α)⁻¹ :
   exact OrderedFieldFacts.mul_pos (by constructive_linarith) (yield_inverse_keeps_sign_above_zero .strict (by constructive_linarith))
 
 end Generic
+section GenericNumber2
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 /-- **The Stirling step (Robbins, 1955)**: for every whole number n ≥ 1, with z = 1/(2n + 1),
     2z·(1 + z²/3) ≤ log(1 + 1/n) ≤ 2z·(1 + z²/(3(1 − z²))), and z²/(3(1 − z²)) = 1/(12n) − 1/(12(n + 1)).
@@ -229,54 +243,55 @@ end Generic
     So (n + ½)·log(1 + 1/n) − 1 sits between 1/(3(2n + 1)²) and 1/(12n) − 1/(12(n + 1)): the step that makes
     log n! − (n + ½)·log n + n fall, and fall by less than 1/(12n) in all. -/
 theorem stirling_step (n : Nat) (hn : 1 ≤ n) :
-    ofRat (2 * (2 * (n : Rat) + 1)⁻¹ * (1 + (2 * (n : Rat) + 1)⁻¹ * (2 * (n : Rat) + 1)⁻¹ * 3⁻¹))
-        ≤ log (((n : Rat) + 1) * (n : Rat)⁻¹) (step_pos n hn) ∧
-    log (((n : Rat) + 1) * (n : Rat)⁻¹) (step_pos n hn)
-        ≤ ofRat (2 * (2 * (n : Rat) + 1)⁻¹ * (1 + ((12 * (n : Rat))⁻¹ - (12 * ((n : Rat) + 1))⁻¹))) := by
-  have hn' : (1 : Rat) ≤ n := one_le_natCast hn
-  have hy : (1 : Rat) ≤ ((n : Rat) + 1) * (n : Rat)⁻¹ := by
-    have h1 : (n : Rat) * (n : Rat)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
-    have : 0 ≤ (n : Rat)⁻¹ := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos.mpr (by constructive_linarith))
+    ofRat (2 * (2 * (n : α) + 1)⁻¹ * (1 + (2 * (n : α) + 1)⁻¹ * (2 * (n : α) + 1)⁻¹ * 3⁻¹))
+        ≤ log (((n : α) + 1) * (n : α)⁻¹) (step_pos n hn) ∧
+    log (((n : α) + 1) * (n : α)⁻¹) (step_pos n hn)
+        ≤ ofRat (2 * (2 * (n : α) + 1)⁻¹ * (1 + ((12 * (n : α))⁻¹ - (12 * ((n : α) + 1))⁻¹))) := by
+  have hn' : (1 : α) ≤ n := one_le_natCast hn
+  have hy : (1 : α) ≤ ((n : α) + 1) * (n : α)⁻¹ := by
+    have h1 : (n : α) * (n : α)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
+    have : 0 ≤ (n : α)⁻¹ := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos.mpr (by constructive_linarith))
     constructive_linarith
   have B := log_between_two_terms_and_geometric_cap _ hy
   rw [zOf_step n hn] at B
-  have hwd : (2 * (n : Rat) + 1) * (2 * (n : Rat) + 1)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
-  have hw0 : 0 < (2 * (n : Rat) + 1)⁻¹ := yield_inverse_keeps_sign_above_zero .strict (by constructive_linarith)
-  generalize (2 * (n : Rat) + 1)⁻¹ = w at B hwd hw0 ⊢
+  have hwd : (2 * (n : α) + 1) * (2 * (n : α) + 1)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
+  have hw0 : 0 < (2 * (n : α) + 1)⁻¹ := yield_inverse_keeps_sign_above_zero .strict (by constructive_linarith)
+  generalize (2 * (n : α) + 1)⁻¹ = w at B hwd hw0 ⊢
   constructor
   · have e : 2 * w * (1 + w * w * 3⁻¹) = 2 * w + 2 * w * (w * w) * 3⁻¹ := by constructive_ring
     rw [e]; exact B.1
   · have B2 := B.2
     -- 1 − w² = 4n(n + 1)·w², so (w²/3)/(1 − w²) = 1/(12n(n + 1)) = 1/(12n) − 1/(12(n + 1))
-    have hone : 1 - w * w = 4 * (n : Rat) * ((n : Rat) + 1) * (w * w) := by
-      have : ((2 * (n : Rat) + 1) * w) * ((2 * (n : Rat) + 1) * w) = 1 := by rw [hwd, OrderedFieldFacts.mul_one]
+    have hone : 1 - w * w = 4 * (n : α) * ((n : α) + 1) * (w * w) := by
+      have : ((2 * (n : α) + 1) * w) * ((2 * (n : α) + 1) * w) = 1 := by rw [hwd, OrderedFieldFacts.mul_one]
       constructive_linarith
     have hpos : 0 < 1 - w * w := by
       rw [hone]; exact OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos (by constructive_linarith) (by constructive_linarith)) (OrderedFieldFacts.mul_pos hw0 hw0)
     have hq : (1 - w * w) * (1 - w * w)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
-    have h12n : (12 * (n : Rat)) * (12 * (n : Rat))⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
-    have h12m : (12 * ((n : Rat) + 1)) * (12 * ((n : Rat) + 1))⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
+    have h12n : (12 * (n : α)) * (12 * (n : α))⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
+    have h12m : (12 * ((n : α) + 1)) * (12 * ((n : α) + 1))⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
     generalize (1 - w * w)⁻¹ = q at hq B2 ⊢
-    generalize (12 * (n : Rat))⁻¹ = a at h12n ⊢
-    generalize (12 * ((n : Rat) + 1))⁻¹ = b at h12m ⊢
-    have hK : (w * w * 3⁻¹ * q) * (12 * (n : Rat) * ((n : Rat) + 1)) = 1 := by
-      have e : (w * w * 3⁻¹ * q) * (12 * (n : Rat) * ((n : Rat) + 1)) = q * (4 * (n : Rat) * ((n : Rat) + 1) * (w * w)) :=
-        Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (4 * q * (n : Rat) * ((n : Rat) + 1) * (w * w))
-          (OrderedFieldFacts.mul_inv_cancel (3 : Rat) (OrderedFieldFacts.ofNat_ne_zero 2)) (by constructive_ring)
+    generalize (12 * (n : α))⁻¹ = a at h12n ⊢
+    generalize (12 * ((n : α) + 1))⁻¹ = b at h12m ⊢
+    have hK : (w * w * 3⁻¹ * q) * (12 * (n : α) * ((n : α) + 1)) = 1 := by
+      have e : (w * w * 3⁻¹ * q) * (12 * (n : α) * ((n : α) + 1)) = q * (4 * (n : α) * ((n : α) + 1) * (w * w)) :=
+        Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (4 * q * (n : α) * ((n : α) + 1) * (w * w))
+          (OrderedFieldFacts.mul_inv_cancel (3 : α) (OrderedFieldFacts.ofNat_ne_zero 2)) (by constructive_ring)
       rw [e, ← hone, OrderedFieldFacts.mul_comm]; exact hq
-    have hL : (a - b) * (12 * (n : Rat) * ((n : Rat) + 1)) = 1 := by
-      have e : (a - b) * (12 * (n : Rat) * ((n : Rat) + 1))
-          = ((n : Rat) + 1) * ((12 * (n : Rat)) * a) - (n : Rat) * ((12 * ((n : Rat) + 1)) * b) := by constructive_ring
+    have hL : (a - b) * (12 * (n : α) * ((n : α) + 1)) = 1 := by
+      have e : (a - b) * (12 * (n : α) * ((n : α) + 1))
+          = ((n : α) + 1) * ((12 * (n : α)) * a) - (n : α) * ((12 * ((n : α) + 1)) * b) := by constructive_ring
       rw [e, h12n, h12m]; constructive_ring
     have hX : w * w * 3⁻¹ * q = a - b := by
-      have e1 : w * w * 3⁻¹ * q = (w * w * 3⁻¹ * q) * ((a - b) * (12 * (n : Rat) * ((n : Rat) + 1))) := by
+      have e1 : w * w * 3⁻¹ * q = (w * w * 3⁻¹ * q) * ((a - b) * (12 * (n : α) * ((n : α) + 1))) := by
         rw [hL]; constructive_ring
-      have e2 : (w * w * 3⁻¹ * q) * ((a - b) * (12 * (n : Rat) * ((n : Rat) + 1)))
-          = (a - b) * ((w * w * 3⁻¹ * q) * (12 * (n : Rat) * ((n : Rat) + 1))) := by constructive_ring
+      have e2 : (w * w * 3⁻¹ * q) * ((a - b) * (12 * (n : α) * ((n : α) + 1)))
+          = (a - b) * ((w * w * 3⁻¹ * q) * (12 * (n : α) * ((n : α) + 1))) := by constructive_ring
       rw [e1, e2, hK]; constructive_ring
     have e : 2 * w + 2 * w * (w * w) * 3⁻¹ * q = 2 * w * (1 + (a - b)) := by
       have : 2 * w * (w * w) * 3⁻¹ * q = 2 * w * (w * w * 3⁻¹ * q) := by constructive_ring
       rw [this, hX]; constructive_ring
     rw [e] at B2; exact B2
 
+end GenericNumber2
 end Moves.Limits.StirlingStep

@@ -563,8 +563,12 @@ number on this page.
 - **Dec 21, 2026: Euler's walk (3191 → 3185).** The walk (1 + iθ/n)ⁿ of page 9.2.5.2, its stretch and its turn,
   is stated over any ordered field; Bernoulli's inequality and the bound on powers below 1 were already generic, and
   the page's `grind` steps are written out.
-- **Still to do in the proof language:** the later limits pages (Γ with a rate, Β, rows and columns, Watson's
-  error, Stirling's steps and constant) are still stated over core Lean's fractions.
+- **Dec 21, 2026: Γ(1/2)² = π, √π and Stirling's formula (3185 → 3089).** The half square, the swap of order, the
+  bell's area to infinity squared equal to a quarter of π (pages 9.2.5.4.37 to 39), the root of any number at least 0
+  (page 9.2.5.4.40), and Stirling's step, remainder and constant (pages 9.2.5.4.41 to 43) are stated over any ordered
+  field with unbounded whole numbers; the worked examples run on the fractions.
+- **Still to do in the proof language:** the later limits pages (Γ's half steps, Wallis' sine powers, Γ with a rate,
+  Β, rows and columns, Watson's error) are still stated over core Lean's fractions.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

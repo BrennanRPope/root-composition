@@ -599,27 +599,27 @@ example := Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning (c := (1 
 
 -- move: yield equal iterated areas by swapping order | query | candidate | Moves.Limits.SwapOrder.yield_equal_iterated_areas_by_swapping_order, Moves.Limits.SwapOrder.wedge_rows_equal_columns
 -- Example (setting: the wedge 0 ≤ y ≤ x ≤ 1): added by rows it equals added by columns along the rays y = x·s.
-example := Moves.Limits.SwapOrder.wedge_rows_equal_columns 1 (by decide)
+example := Moves.Limits.SwapOrder.wedge_rows_equal_columns (α := Moves.Fraction) 1 (by decide)
 
 -- move: yield limit of squares equal square of limit | query | candidate | Moves.Limits.GammaHalfSquare.yield_limit_of_squares_equal_square_of_limit, def:Moves.Limits.ToInfinity.OutwardAreas.squares
 -- Example (setting: the bell e^(−u²) out to each end, every area between 0 and its top): the squares of its areas
 -- settle on the square of its area out to infinity.
 example := Moves.Limits.GammaHalfSquare.yield_limit_of_squares_equal_square_of_limit _ _
-  Moves.Limits.GammaHalfSquare.bell_outward_nonneg Moves.Limits.GammaHalfSquare.bell_outward_le_top
+  (Moves.Limits.GammaHalfSquare.bell_outward_nonneg (α := Moves.Fraction)) Moves.Limits.GammaHalfSquare.bell_outward_le_top
 
 -- move: yield square of area to infinity equal by shrinking bound | query | shortcut | Moves.Limits.GammaHalfSquare.yield_square_of_area_to_infinity_equal_by_shrinking_bound, Moves.Limits.GammaHalfSquare.bell_area_to_infinity_squared_equal_quarter_pi, Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
 -- Example (setting: the bell e^(−u²)): its area out to infinity, squared, is π/4, so Γ(1/2)² = π.
-example := Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
+example := Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi (α := Moves.Fraction)
 
 -- move: yield partial sum at most geometric series by termwise bound | query | candidate | Moves.Limits.StirlingStep.yield_partial_sum_at_most_geometric_series_by_termwise_bound
 -- Example (setting: log's atanh series past its first term, each 1/(2k + 1) rounded up to 1/3): Robbins' Stirling step,
 -- (n + ½)·log(1 + 1/n) − 1 between 1/(3(2n + 1)²) and 1/(12n) − 1/(12(n + 1)), here at n = 1.
-example := Moves.Limits.StirlingStep.stirling_step 1 (by decide)
+example := Moves.Limits.StirlingStep.stirling_step (α := Moves.Fraction) 1 (by decide)
 
 -- move: yield bound across many steps by telescoping step bounds | query | candidate | Moves.Limits.StirlingRemainder.yield_bound_across_many_steps_by_telescoping_step_bounds, def:Moves.LineSide.boundsStep
 -- Example (setting: the Stirling gaps d(n) = log n! − (n + ½)·log n + n, above side, ceiling staircase 1/(12n)):
 -- over any run of steps, d(n) ≤ d(n + m) + (1/(12n) − 1/(12(n + m))); here n = 1, m = 3.
-example := Moves.Limits.StirlingRemainder.gap_run_above 0 3
+example := Moves.Limits.StirlingRemainder.gap_run_above (α := Moves.Fraction) 0 3
 
 -- move: yield middle moment bound by completed square | query | candidate | Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square
 -- Example (n = 0, λ = 1): 2·M₁ ≤ M₀ + M₂ for the bell's moments, the area under e^(−u²)·(1 − u)² never below 0.
