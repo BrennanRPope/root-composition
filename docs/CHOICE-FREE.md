@@ -543,6 +543,17 @@ number on this page.
   The digit checks are computed once on the fractions by `decide +kernel` and carried into the field by the
   embedding, so π to four and to fifty places holds in every such field without choice. Pages that still work over
   `Rat` name the field (`pi (α := Rat)`) until they move.
+- **Dec 21, 2026: the ring prover's coefficients, the arctangent walk, cos (π/2) = 0 and Euler's identity over any
+  ordered field (3236 → 3205).** `constructive_ring` used to keep a numeral as that many copies of 1, so the linear
+  prover built on it ran out of room on constants in the hundreds. Each monomial now carries a whole-number
+  coefficient that adds when like monomials meet (soundness from the choice-free casts of whole numbers), so large
+  constants cost no more than small ones. With it the arctangent walk (page 9.2.5.4.11), Machin's angle and
+  cos (π/2) = 0 (page 9.2.5.4.12) and Euler's identity (page 9.2.5.4.13) are stated over any ordered field with a
+  whole-number ceiling (`OrderedFieldFacts.WholeCeiling`: the whole number above x is the least one; the fractions
+  have one, read off the pair by whole-number division). The angle values of (5 + i)² and (239 + i)² are computed on
+  the fractions and carried across by the embedding. The term-by-term bound on how far the cos and sin series move
+  (`series_succ_close_of_points_close`) is now its own lemma, and the arctangent page's bound on the series uses it
+  with exp 1's partial sums under 3.
 - **Still to do in the proof language:** Euler's walk waits on the limits pages, which are still stated over the
   fractions.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.

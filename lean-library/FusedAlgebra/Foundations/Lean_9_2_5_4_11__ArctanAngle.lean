@@ -436,26 +436,21 @@ theorem pow_mul_succ_le {a : α} (h0 : 0 ≤ a) (h1 : a ≤ 1 / 2) : ∀ k : Nat
     rw [hc, view_as_power_with_one_factor_split_off]
     gregory_arith
 
-end Generic
-
-/-! ## Gregory's sums themselves (page 0.3.2), on core Lean's fractions
-
-  Gregory's terms `gt` and sums `greg` are defined on `Rat` on page 0.3.2, so the steps that name them stay on
-  `Rat` until that page moves to any ordered field. -/
+/-! ## Gregory's sums themselves (page 0.3.2) -/
 
 /-- Gregory's term moves by at least aᵏ·h and at most bᵏ·h (k = 2j). -/
-theorem gt_step_between {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (j : Nat) :
+theorem gt_step_between {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) (j : Nat) :
     a ^ (2 * j) * (b - a) ≤ gt b j - gt a j ∧ gt b j - gt a j ≤ b ^ (2 * j) * (b - a) := by
   obtain ⟨lo, hi⟩ := pow_step_between ha hab (2 * j)
-  have hd : (0 : Rat) < ((2 * j + 1 : Nat) : Rat) := by exact_mod_cast (by constructive_linarith : 0 < 2 * j + 1)
-  have hc : ((2 * j : Nat) : Rat) + 1 = ((2 * j + 1 : Nat) : Rat) := by push_cast; rfl
+  have hd : (0 : α) < ((2 * j + 1 : Nat) : α) := OrderedFieldFacts.natCast_pos.mpr (Nat.succ_pos _)
+  have hc : ((2 * j : Nat) : α) + 1 = ((2 * j + 1 : Nat) : α) := (Semiring.natCast_succ _).symm
   rw [hc] at lo hi
   unfold gt
-  have e : b ^ (2 * j + 1) / ((2 * j + 1 : Nat) : Rat) - a ^ (2 * j + 1) / ((2 * j + 1 : Nat) : Rat) =
-      (b ^ (2 * j + 1) - a ^ (2 * j + 1)) / ((2 * j + 1 : Nat) : Rat) := by
+  have e : b ^ (2 * j + 1) / ((2 * j + 1 : Nat) : α) - a ^ (2 * j + 1) / ((2 * j + 1 : Nat) : α) =
+      (b ^ (2 * j + 1) - a ^ (2 * j + 1)) / ((2 * j + 1 : Nat) : α) := by
     rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.div_def]; gregory_arith
   rw [e]
-  obtain ⟨d, hdd⟩ : ∃ d, d = ((2 * j + 1 : Nat) : Rat) := ⟨_, rfl⟩
+  obtain ⟨d, hdd⟩ : ∃ d, d = ((2 * j + 1 : Nat) : α) := ⟨_, rfl⟩
   rw [← hdd] at lo hi hd ⊢
   have hdi : d * d⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by gregory_arith)
   have hinv : 0 ≤ d⁻¹ := yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hd)
@@ -468,9 +463,55 @@ theorem gt_step_between {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (j : Nat) :
     rw [show d * b ^ (2 * j) * (b - a) * d⁻¹ = (d * d⁻¹) * (b ^ (2 * j) * (b - a)) by gregory_arith, hdi]; gregory_arith
   constructor <;> gregory_arith
 
+/-- From (24/25)²·D ≤ (2/5)·h with h ≥ 0, D ≤ h/2. -/
+private theorem le_half_of_scaled {D h : α} (hh : 0 ≤ h) (c : (24 / 25 : α) * ((24 / 25 : α) * D) ≤ h * (2 / 5)) :
+    D ≤ h / 2 := by
+  gregory_arith
+
+/-- The cosine leg of a short step: the turn's cosine within 3w² of 1, w within 22/5·h, the turn of w within 2h². -/
+private theorem cd_close {cd tr D h P : α} (hhh : 0 ≤ h * h) (hP : 0 ≤ h * P)
+    (sc : -(3 * ((2 * D) * (2 * D))) ≤ cd - 1 ∧ cd - 1 ≤ 3 * ((2 * D) * (2 * D)))
+    (htr : -(2 * (h * h)) ≤ tr - 1 ∧ tr - 1 ≤ 2 * (h * h))
+    (hww : (2 * D) * (2 * D) ≤ 22 / 5 * h * (22 / 5 * h)) :
+    -(64 * (h * h) + 2 * (h * P)) ≤ cd - tr ∧ cd - tr ≤ 64 * (h * h) + 2 * (h * P) := by
+  obtain ⟨s1, s2⟩ := sc; obtain ⟨t1, t2⟩ := htr
+  constructor <;> gregory_arith
+
+/-- The sine leg of a short step: the turn's sine within 3w² of w = 2D, D within h² + hP of h·A, the turn of w
+    within h² of 2h·A. -/
+private theorem sd_close {sd ti D h A P : α} (hhh : 0 ≤ h * h) (hP : 0 ≤ h * P)
+    (ss : -(3 * ((2 * D) * (2 * D))) ≤ sd - 2 * D ∧ sd - 2 * D ≤ 3 * ((2 * D) * (2 * D)))
+    (hti : -(h * h) ≤ ti - 2 * h * A ∧ ti - 2 * h * A ≤ h * h)
+    (hR : -(h * h + h * P) ≤ D - h * A ∧ D - h * A ≤ h * h + h * P)
+    (hww : (2 * D) * (2 * D) ≤ 22 / 5 * h * (22 / 5 * h)) :
+    -(64 * (h * h) + 2 * (h * P)) ≤ sd - ti ∧ sd - ti ≤ 64 * (h * h) + 2 * (h * P) := by
+  obtain ⟨s1, s2⟩ := ss; obtain ⟨t1, t2⟩ := hti; obtain ⟨r1, r2⟩ := hR
+  constructor <;> gregory_arith
+
+/-- The cosine combination of a product of series, read as a turn: within E gives within any e ≥ E. -/
+private theorem cos_combo_within {cb p cd q sd E e : α}
+    (hc : -E ≤ p * cd + -1 * (q * sd) - cb ∧ p * cd + -1 * (q * sd) - cb ≤ E) (hE : E ≤ e) :
+    -e ≤ cb - (p * cd - q * sd) ∧ cb - (p * cd - q * sd) ≤ e := by
+  obtain ⟨c1, c2⟩ := hc
+  constructor <;> gregory_arith
+
+/-- The sine combination of a product of series, read as a turn: within E gives within any e ≥ E. -/
+private theorem sin_combo_within {sb q cd p sd E e : α}
+    (hs : -E ≤ q * cd + 1 * (p * sd) - sb ∧ q * cd + 1 * (p * sd) - sb ≤ E) (hE : E ≤ e) :
+    -e ≤ sb - (q * cd + p * sd) ∧ sb - (q * cd + p * sd) ≤ e := by
+  obtain ⟨c1, c2⟩ := hs
+  constructor <;> gregory_arith
+
+/-- A step of Gregory's sum is within 22/5 of its length: D within h² + hP of h·A, 0 ≤ h·A ≤ h, hP ≤ h, h² ≤ h/5. -/
+private theorem step_within {D h A P : α} (hR : -(h * h + h * P) ≤ D - h * A ∧ D - h * A ≤ h * h + h * P)
+    (k1 : h * A ≤ h * 1) (k2 : 0 ≤ h * A) (k3 : h * P ≤ h * 1) (k4 : h * h ≤ h * (1 / 5)) (k5 : 0 ≤ h * P) :
+    -(22 / 5 * h) ≤ 2 * D ∧ 2 * D ≤ 22 / 5 * h := by
+  obtain ⟨r1, r2⟩ := hR
+  constructor <;> gregory_arith
+
 /-- **A short step of Gregory's sum**: for 0 ≤ a ≤ b ≤ 1/5 and h = b − a, the first n terms move by
     h/(1 + a²) give or take h² + h·a^(2n). -/
-theorem greg_step_close {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) (n : Nat) :
+theorem greg_step_close {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) (n : Nat) :
     -((b - a) * (b - a) + (b - a) * a ^ (2 * n)) ≤ greg b n - greg a n - (b - a) * (1 + a * a)⁻¹ ∧
       greg b n - greg a n - (b - a) * (1 + a * a)⁻¹ ≤ (b - a) * (b - a) + (b - a) * a ^ (2 * n) := by
   have hh : 0 ≤ b - a := by gregory_arith
@@ -480,14 +521,14 @@ theorem greg_step_close {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1
     intro n
     induction n with
     | zero =>
-      show -((b - a) * (0 - 0)) ≤ (0 : Rat) - 0 - (b - a) * 0 ∧ (0 : Rat) - 0 - (b - a) * 0 ≤ (b - a) * (0 - 0)
+      show -((b - a) * (0 - 0)) ≤ (0 : α) - 0 - (b - a) * 0 ∧ (0 : α) - 0 - (b - a) * 0 ≤ (b - a) * (0 - 0)
       constructor <;> gregory_arith
     | succ n ih =>
       obtain ⟨lo, hi⟩ := gt_step_between ha hab n
       simp only [greg, geoAlt, evenSum]
       have m1 : a ^ (2 * n) * (b - a) = (b - a) * a ^ (2 * n) := by gregory_arith
       have m2 : b ^ (2 * n) * (b - a) = (b - a) * b ^ (2 * n) := by gregory_arith
-      rcases neg_one_pow_cases (α := Rat) n with hs | hs <;> rw [hs] <;> constructor <;> gregory_arith
+      rcases neg_one_pow_cases (α := α) n with hs | hs <;> rw [hs] <;> constructor <;> gregory_arith
   obtain ⟨Elo, Ehi⟩ := hE n
   have hG := geoAlt_mul a n
   obtain ⟨hA0, hA1, hAi⟩ := inv_one_add_sq a
@@ -503,7 +544,7 @@ theorem greg_step_close {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1
     rw [hgA]
     have t1 := yield_product_monotone_in_one_input .weak .first hA1 hpa
     have t0 := yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hA0) hpa
-    rcases neg_one_pow_cases (α := Rat) n with hs | hs <;> rw [hs]
+    rcases neg_one_pow_cases (α := α) n with hs | hs <;> rw [hs]
     · have u1 := yield_product_monotone_in_one_input .weak .second t1 hh
       have u0 := yield_product_keeps_sign_above_zero .weak hh t0
       constructor <;> gregory_arith
@@ -515,24 +556,25 @@ theorem greg_step_close {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1
   have hD0 : 0 ≤ evenSum b n - evenSum a n := by have := evenSum_le ha hab n; gregory_arith
   have hbb : b * b ≤ 1 / 25 := by
     have := yield_product_monotone_in_one_input .weak .second hb (show 0 ≤ b by gregory_arith)
-    have := yield_product_monotone_in_one_input .weak .first hb (show (0 : Rat) ≤ 1 / 5 by gregory_arith); gregory_arith
+    have := yield_product_monotone_in_one_input .weak .first hb (show (0 : α) ≤ 1 / 5 by gregory_arith); gregory_arith
   have haa : a * a ≤ b * b := by
     have s1 := yield_product_monotone_in_one_input .weak .second hab ha
     have s2 := yield_product_monotone_in_one_input .weak .first hab (show 0 ≤ b by gregory_arith); gregory_arith
   have hD : evenSum b n - evenSum a n ≤ (b - a) / 2 := by
-    have k1 : (24 / 25 : Rat) * (evenSum b n - evenSum a n) ≤ (1 - b * b) * (evenSum b n - evenSum a n) :=
+    have k1 : (24 / 25 : α) * (evenSum b n - evenSum a n) ≤ (1 - b * b) * (evenSum b n - evenSum a n) :=
       yield_product_monotone_in_one_input .weak .first (by gregory_arith) hD0
-    have k2 : (24 / 25 : Rat) * ((1 - b * b) * (evenSum b n - evenSum a n)) ≤
+    have k2 : (24 / 25 : α) * ((1 - b * b) * (evenSum b n - evenSum a n)) ≤
         (1 - a * a) * ((1 - b * b) * (evenSum b n - evenSum a n)) :=
       yield_product_monotone_in_one_input .weak .first (by gregory_arith) (yield_product_keeps_sign_above_zero .weak (by gregory_arith) hD0)
-    have k3 : (24 / 25 : Rat) * ((24 / 25 : Rat) * (evenSum b n - evenSum a n)) ≤
-        (24 / 25 : Rat) * ((1 - b * b) * (evenSum b n - evenSum a n)) :=
-      yield_product_monotone_in_one_input .weak .second k1 (show (0 : Rat) ≤ 24 / 25 by gregory_arith)
+    have k3 : (24 / 25 : α) * ((24 / 25 : α) * (evenSum b n - evenSum a n)) ≤
+        (24 / 25 : α) * ((1 - b * b) * (evenSum b n - evenSum a n)) :=
+      yield_product_monotone_in_one_input .weak .second k1 (show (0 : α) ≤ 24 / 25 by gregory_arith)
     have k4 : (b - a) * (b + a) ≤ (b - a) * (2 / 5) :=
       yield_product_monotone_in_one_input .weak .second (show b + a ≤ 2 / 5 by gregory_arith) hh
     have e : b * b - a * a = (b - a) * (b + a) := by constructive_ring
     rw [e] at hgap
-    grind
+    exact le_half_of_scaled hh (OrderedFieldFacts.le_trans k3 (OrderedFieldFacts.le_trans k2
+      (OrderedFieldFacts.le_trans hgap k4)))
   have hD2 := yield_product_monotone_in_one_input .weak .second hD hh
   have hhh := Moves.Missing.sq_nonneg (b - a)
   have e : greg b n - greg a n - (b - a) * (1 + a * a)⁻¹ =
@@ -540,56 +582,69 @@ theorem greg_step_close {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1
   rw [e]
   constructor <;> gregory_arith
 
-theorem expBound_one_le : NumberCurves.expSumCeiling (1 : Rat) ≤ 3 := by decide +kernel
+/-- The bound on exp 1's partial sums, computed on the fractions of page 9.2.5.7. -/
+theorem expBound_one_le : NumberCurves.expSumCeiling (1 : Moves.Fraction) ≤ 3 := by decide +kernel
 
 /-! ## One step: the measured angle moves by at most a constant times h² -/
 
-theorem greg_zero : ∀ n, greg (0 : Rat) n = 0
+theorem greg_zero : ∀ n, greg (0 : α) n = 0
   | 0 => rfl
   | n + 1 => by
     simp only [greg, greg_zero n, gt]
     rw [view_as_power_with_one_factor_split_off]; gregory_arith
 
 /-- Gregory's sum at a ≤ 1/5 stays within 1/2 of 0. -/
-theorem greg_small {a : Rat} (ha : 0 ≤ a) (hb : a ≤ 1 / 5) (n : Nat) : -(1 / 2) ≤ greg a n ∧ greg a n ≤ 1 / 2 := by
+theorem greg_small {a : α} (ha : 0 ≤ a) (hb : a ≤ 1 / 5) (n : Nat) : -(1 / 2) ≤ greg a n ∧ greg a n ≤ 1 / 2 := by
   have h := greg_step_close (OrderedFieldFacts.le_refl) ha hb n
   rw [greg_zero] at h
-  have e : (1 + (0 : Rat) * 0)⁻¹ = 1 := by decide +kernel
+  have e : (1 + (0 : α) * 0)⁻¹ = 1 := by
+    rw [Semiring.mul_zero, Semiring.add_zero, OrderedFieldFacts.inv_one]
   rw [e] at h
-  have hp := pow_two_le_one (OrderedFieldFacts.le_refl : (0:Rat) ≤ 0) (by gregory_arith) n
-  have hp0 : 0 ≤ (0 : Rat) ^ (2 * n) := yield_product_keeps_sign_above_zero_power .weak (OrderedFieldFacts.le_refl)
+  have hp := pow_two_le_one (OrderedFieldFacts.le_refl : (0:α) ≤ 0) (by gregory_arith) n
+  have hp0 : 0 ≤ (0 : α) ^ (2 * n) := yield_product_keeps_sign_above_zero_power .weak (OrderedFieldFacts.le_refl)
   have m := yield_product_monotone_in_one_input .weak .second hp (show 0 ≤ a - 0 by gregory_arith)
   have m2 := yield_product_monotone_in_one_input .weak .second hb (show 0 ≤ a by gregory_arith)
-  constructor <;> grind
-
-/-- Partial sums of cos and sin at |u| ≤ 1 stay within 4 of 0. -/
-theorem series_bounded {c : Nat → Rat} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1) {u : Rat}
-    (hu : -1 ≤ u ∧ u ≤ 1) (N : Nat) : -4 ≤ seriesAt c u N ∧ seriesAt c u N ≤ 4 := by
-  have h := series_close_of_points_close hc (M := 1) (d := 1) (s := u) (t := 0) hu (by constructor <;> gregory_arith) (by constructor <;> gregory_arith) N
-  have hz := series_at_zero hc N
-  have hB := expBound_one_le
+  generalize (0 : α) ^ (2 * n) = P at h hp hp0 m
+  generalize greg a n = g at h ⊢
+  obtain ⟨h1, h2⟩ := h
   constructor <;> gregory_arith
 
-theorem expStart_le_six {x : Rat} (h : x ≤ 2) : expStart x ≤ 6 := by
-  have : (2 * x).ceil ≤ (4 : Int) := Rat.ceil_le_iff.mpr (by push_cast; gregory_arith)
-  have h2 : (2 * x).ceil.toNat ≤ 4 := Int.toNat_le.mpr this
-  show (2 * x).ceil.toNat + 2 ≤ 6; constructive_linarith
+/-- Partial sums of cos and sin at |u| ≤ 1 stay within 4 of 0. -/
+theorem series_bounded {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1) {u : α}
+    (hu : -1 ≤ u ∧ u ≤ 1) : ∀ N : Nat, -4 ≤ seriesAt c u N ∧ seriesAt c u N ≤ 4
+  | 0 => by show -4 ≤ (0 : α) ∧ (0 : α) ≤ 4; constructor <;> gregory_arith
+  | N + 1 => by
+    have h := series_succ_close_of_points_close hc (M := 1) (d := 1) (s := u) (t := 0) hu
+      (by constructor <;> gregory_arith) (by constructor <;> gregory_arith) N
+    have hz := series_at_zero hc (N + 1)
+    have hB := expSum_one_le_three (α := α) N
+    constructor <;> gregory_arith
+
+variable [OrderedFieldFacts.WholeCeiling α]
+
+theorem expStart_le_six {x : α} (h : x ≤ 2) : expStart x ≤ 6 := by
+  have h4' : 2 * x ≤ (4 : α) := by gregory_arith
+  have h4 : 2 * x ≤ ((4 : Nat) : α) :=
+    OrderedFieldFacts.le_trans h4' (OrderedFieldFacts.le_of_eq (Semiring.ofNat_eq_natCast 4))
+  have := OrderedFieldFacts.WholeCeiling.wholeAbove_le _ _ h4
+  show OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (2 * x) + 2 ≤ 6
+  exact Nat.add_le_add_right this 2
 
 /-- **One short step**: between Gregory's sums at a and b (0 ≤ a ≤ b ≤ 1/5, h = b − a), the angle 2·(Gregory's sum)
     measured against w moves by at most 2η + 16κ, with η = 2·2ᴺ/N! the series' leftover and κ = 64h² + 2h·a^(2n). -/
-theorem trig_step {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) (n N : Nat) (hN : 6 ≤ N) :
-    (-(2 * (2 * expTerm (2 : Rat) N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) ≤
+theorem trig_step {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) (n N : Nat) (hN : 6 ≤ N) :
+    (-(2 * (2 * expTerm (2 : α) N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) ≤
         Fr b (seriesAt cw (2 * greg b n) N) (seriesAt sw (2 * greg b n) N) -
           Fr a (seriesAt cw (2 * greg a n) N) (seriesAt sw (2 * greg a n) N) ∧
       Fr b (seriesAt cw (2 * greg b n) N) (seriesAt sw (2 * greg b n) N) -
           Fr a (seriesAt cw (2 * greg a n) N) (seriesAt sw (2 * greg a n) N) ≤
-        2 * (2 * expTerm (2 : Rat) N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) ∧
-    (-(2 * (2 * expTerm (2 : Rat) N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) ≤
+        2 * (2 * expTerm (2 : α) N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) ∧
+    (-(2 * (2 * expTerm (2 : α) N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) ≤
         Fi b (seriesAt cw (2 * greg b n) N) (seriesAt sw (2 * greg b n) N) -
           Fi a (seriesAt cw (2 * greg a n) N) (seriesAt sw (2 * greg a n) N) ∧
       Fi b (seriesAt cw (2 * greg b n) N) (seriesAt sw (2 * greg b n) N) -
           Fi a (seriesAt cw (2 * greg a n) N) (seriesAt sw (2 * greg a n) N) ≤
-        2 * (2 * expTerm (2 : Rat) N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) := by
+        2 * (2 * expTerm (2 : α) N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) := by
   have hh : 0 ≤ b - a := by gregory_arith
   have hR := greg_step_close ha hab hb n
   obtain ⟨hA0, hA1, hAi⟩ := inv_one_add_sq a
@@ -602,9 +657,13 @@ theorem trig_step {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) 
   have k3 := yield_product_monotone_in_one_input .weak .second hpa hh
   have k4 := yield_product_monotone_in_one_input .weak .second (show b - a ≤ 1 / 5 by gregory_arith) hh
   have k5 := yield_product_keeps_sign_above_zero .weak hh hpa0
-  have hw : -(22 / 5 * (b - a)) ≤ 2 * (greg b n - greg a n) ∧ 2 * (greg b n - greg a n) ≤ 22 / 5 * (b - a) := by
-    constructor <;> grind
-  have hw1 : -1 ≤ 2 * (greg b n - greg a n) ∧ 2 * (greg b n - greg a n) ≤ 1 := by constructor <;> grind
+  have hw : -(22 / 5 * (b - a)) ≤ 2 * (greg b n - greg a n) ∧ 2 * (greg b n - greg a n) ≤ 22 / 5 * (b - a) :=
+    step_within hR k1 k2 k3 k4 k5
+  have hh5 : b - a ≤ 1 / 5 := by gregory_arith
+  have hw1 : -1 ≤ 2 * (greg b n - greg a n) ∧ 2 * (greg b n - greg a n) ≤ 1 := by
+    obtain ⟨w1, w2⟩ := hw
+    generalize greg b n - greg a n = D at w1 w2 ⊢
+    constructor <;> gregory_arith
   have hu1 : -1 ≤ 2 * greg a n ∧ 2 * greg a n ≤ 1 := by constructor <;> gregory_arith
   have hww := mul_within hw hw
   -- the series pieces
@@ -614,22 +673,22 @@ theorem trig_step {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) 
     unfold size; split <;> split <;> gregory_arith
   have hM : expStart (size (2 * greg a n) + size (2 * (greg b n - greg a n))) ≤ N :=
     Nat.le_trans (expStart_le_six hsz) hN
-  have hη : 2 * expTerm (size (2 * greg a n) + size (2 * (greg b n - greg a n))) N ≤ 2 * expTerm (2 : Rat) N := by
+  have hη : 2 * expTerm (size (2 * greg a n) + size (2 * (greg b n - greg a n))) N ≤ 2 * expTerm (2 : α) N := by
     have := expTerm_le_of_le (OrderedFieldFacts.add_nonneg (size_nonneg _) (size_nonneg _)) hsz N; gregory_arith
   have hc := combo_gap_le (2 * greg a n) (2 * (greg b n - greg a n)) (-1)
     (cp (2 * greg a n)) (cp (2 * (greg b n - greg a n))) (sp (2 * greg a n)) (sp (2 * (greg b n - greg a n))) cw
-    (by intro i j; unfold cp sp; rw [(cw_sw_add (α := Rat) i j).1]; gregory_arith) cw_cases hM
+    (by intro i j; unfold cp sp; rw [(cw_sw_add (α := α) i j).1]; gregory_arith) cw_cases hM
   have hs := combo_gap_le (2 * greg a n) (2 * (greg b n - greg a n)) 1
     (sp (2 * greg a n)) (cp (2 * (greg b n - greg a n))) (cp (2 * greg a n)) (sp (2 * (greg b n - greg a n))) sw
-    (by intro i j; unfold cp sp; rw [(cw_sw_add (α := Rat) i j).2]; gregory_arith) sw_cases hM
-  have ec : ∀ t : Rat, rsum (cp t) N = seriesAt cw t N := fun _ => rfl
-  have es : ∀ t : Rat, rsum (sp t) N = seriesAt sw t N := fun _ => rfl
-  have ec' : ∀ t : Rat, rsum (fun N => cw N * expTerm t N) N = seriesAt cw t N := fun _ => rfl
-  have es' : ∀ t : Rat, rsum (fun N => sw N * expTerm t N) N = seriesAt sw t N := fun _ => rfl
+    (by intro i j; unfold cp sp; rw [(cw_sw_add (α := α) i j).2]; gregory_arith) sw_cases hM
+  have ec : ∀ t : α, rsum (cp t) N = seriesAt cw t N := fun _ => rfl
+  have es : ∀ t : α, rsum (sp t) N = seriesAt sw t N := fun _ => rfl
+  have ec' : ∀ t : α, rsum (fun N => cw N * expTerm t N) N = seriesAt cw t N := fun _ => rfl
+  have es' : ∀ t : α, rsum (fun N => sw N * expTerm t N) N = seriesAt sw t N := fun _ => rfl
   simp only [ec, es, ec'] at hc
   simp only [ec, es, es'] at hs
   -- small angle
-  have hN2 : N = (N - 2) + 2 := by constructive_linarith
+  have hN2 : N = (N - 2) + 2 := (Nat.sub_add_cancel (Nat.le_trans (by decide) hN)).symm
   have sc := series_past_two cw_cases hw1 (N - 2)
   have ss := series_past_two sw_cases hw1 (N - 2)
   rw [← hN2, cos_two_terms] at sc
@@ -640,31 +699,33 @@ theorem trig_step {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) 
   have alg := step_algebra (a := a) (b := b) (cb := seriesAt cw (2 * greg a n + 2 * (greg b n - greg a n)) N)
     (sb := seriesAt sw (2 * greg a n + 2 * (greg b n - greg a n)) N)
     (cd := seriesAt cw (2 * (greg b n - greg a n)) N) (sd := seriesAt sw (2 * (greg b n - greg a n)) N)
-    (η := 2 * expTerm (2 : Rat) N) (κ := 64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n))) hp hq
-    (by constructor <;> gregory_arith) (by constructor <;> gregory_arith) (by constructor <;> grind) (by constructor <;> grind)
+    (η := 2 * expTerm (2 : α) N) (κ := 64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n))) hp hq
+    (cos_combo_within hc hη) (sin_combo_within hs hη)
+    (cd_close (Moves.Missing.sq_nonneg (b - a)) k5 sc htr hww.2)
+    (sd_close (Moves.Missing.sq_nonneg (b - a)) k5 ss hti hR hww.2)
   exact alg
 
 /-- The walk starts at (1, 0): Gregory's sum at 0 is 0, so the angle is 0. -/
 theorem walk_start (n j : Nat) :
-    Fr 0 (seriesAt cw (2 * greg (0 : Rat) n) (j + 2)) (seriesAt sw (2 * greg (0 : Rat) n) (j + 2)) = 1 ∧
-      Fi 0 (seriesAt cw (2 * greg (0 : Rat) n) (j + 2)) (seriesAt sw (2 * greg (0 : Rat) n) (j + 2)) = 0 := by
-  rw [greg_zero, show (2 : Rat) * 0 = 0 by gregory_arith]
-  obtain ⟨c, s⟩ := series_at_zero_eq (α := Rat) j
-  obtain ⟨w1, w2⟩ := w_zero (α := Rat)
+    Fr 0 (seriesAt cw (2 * greg (0 : α) n) (j + 2)) (seriesAt sw (2 * greg (0 : α) n) (j + 2)) = 1 ∧
+      Fi 0 (seriesAt cw (2 * greg (0 : α) n) (j + 2)) (seriesAt sw (2 * greg (0 : α) n) (j + 2)) = 0 := by
+  rw [greg_zero, show (2 : α) * 0 = 0 by gregory_arith]
+  obtain ⟨c, s⟩ := series_at_zero_eq (α := α) j
+  obtain ⟨w1, w2⟩ := w_zero (α := α)
   unfold Fr Fi; rw [c, s, w1, w2]; constructor <;> gregory_arith
 
 /-- **The walk**: L steps of size h from 0 to L·h ≤ 1/5. The angle 2·(Gregory's sum) measured against w(L·h)
     ends within L·e of (1, 0), e = 4·2ᴺ/N! + 16·(64h² + 2h·(Lh)^(2n)). -/
-theorem walk {h : Rat} (h0 : 0 ≤ h) (L : Nat) (hL : (L : Rat) * h ≤ 1 / 5) (n N : Nat) (hN : 6 ≤ N) :
-    let e := 4 * expTerm (2 : Rat) N + 16 * (64 * (h * h) + 2 * (h * ((L : Rat) * h) ^ (2 * n)))
-    let x := (L : Rat) * h
-    (-((L : Rat) * e) ≤ Fr x (seriesAt cw (2 * greg x n) N) (seriesAt sw (2 * greg x n) N) - 1 ∧
-      Fr x (seriesAt cw (2 * greg x n) N) (seriesAt sw (2 * greg x n) N) - 1 ≤ (L : Rat) * e) ∧
-    (-((L : Rat) * e) ≤ Fi x (seriesAt cw (2 * greg x n) N) (seriesAt sw (2 * greg x n) N) ∧
-      Fi x (seriesAt cw (2 * greg x n) N) (seriesAt sw (2 * greg x n) N) ≤ (L : Rat) * e) := by
+theorem walk {h : α} (h0 : 0 ≤ h) (L : Nat) (hL : (L : α) * h ≤ 1 / 5) (n N : Nat) (hN : 6 ≤ N) :
+    let e := 4 * expTerm (2 : α) N + 16 * (64 * (h * h) + 2 * (h * ((L : α) * h) ^ (2 * n)))
+    let x := (L : α) * h
+    (-((L : α) * e) ≤ Fr x (seriesAt cw (2 * greg x n) N) (seriesAt sw (2 * greg x n) N) - 1 ∧
+      Fr x (seriesAt cw (2 * greg x n) N) (seriesAt sw (2 * greg x n) N) - 1 ≤ (L : α) * e) ∧
+    (-((L : α) * e) ≤ Fi x (seriesAt cw (2 * greg x n) N) (seriesAt sw (2 * greg x n) N) ∧
+      Fi x (seriesAt cw (2 * greg x n) N) (seriesAt sw (2 * greg x n) N) ≤ (L : α) * e) := by
   intro e x
-  have hN2 : N = (N - 2) + 2 := by constructive_linarith
-  obtain ⟨s1, s2⟩ := walk_start n (N - 2)
+  have hN2 : N = (N - 2) + 2 := (Nat.sub_add_cancel (Nat.le_trans (by decide) hN)).symm
+  obtain ⟨s1, s2⟩ := walk_start (α := α) n (N - 2)
   rw [← hN2] at s1 s2
   have hstep : ∀ j, j < L →
       (-e ≤ Fr ((j + 1 : Nat) * h) (seriesAt cw (2 * greg ((j + 1 : Nat) * h) n) N)
@@ -680,29 +741,29 @@ theorem walk {h : Rat} (h0 : 0 ≤ h) (L : Nat) (hL : (L : Rat) * h ≤ 1 / 5) (
           (seriesAt sw (2 * greg ((j + 1 : Nat) * h) n) N) -
         Fi ((j : Nat) * h) (seriesAt cw (2 * greg ((j : Nat) * h) n) N) (seriesAt sw (2 * greg ((j : Nat) * h) n) N) ≤ e) := by
     intro j hj
-    have hc : ((j + 1 : Nat) : Rat) = (j : Rat) + 1 := Lean.Grind.Semiring.natCast_succ j
-    have hjL : (j : Rat) + 1 ≤ (L : Rat) := by
-      rw [← hc]; exact OrderedFieldFacts.natCast_le_natCast.mpr (show j + 1 ≤ L by constructive_linarith)
-    have hj0 := Rat.natCast_nonneg (a := j)
+    have hc : ((j + 1 : Nat) : α) = (j : α) + 1 := Lean.Grind.Semiring.natCast_succ j
+    have hjL : (j : α) + 1 ≤ (L : α) := by
+      rw [← hc]; exact OrderedFieldFacts.natCast_le_natCast.mpr hj
+    have hj0 := OrderedFieldFacts.natCast_nonneg (α := α) (a := j)
     have m1 := yield_product_monotone_in_one_input .weak .first hjL h0
     have m0 := yield_product_keeps_sign_above_zero .weak hj0 h0
     rw [hc]
-    have ha : 0 ≤ (j : Rat) * h := m0
-    have hab : (j : Rat) * h ≤ ((j : Rat) + 1) * h := by gregory_arith
-    have hb : ((j : Rat) + 1) * h ≤ 1 / 5 := by gregory_arith
+    have ha : 0 ≤ (j : α) * h := m0
+    have hab : (j : α) * h ≤ ((j : α) + 1) * h := by gregory_arith
+    have hb : ((j : α) + 1) * h ≤ 1 / 5 := by gregory_arith
     have hst := trig_step ha hab hb n N hN
-    have hd : ((j : Rat) + 1) * h - (j : Rat) * h = h := by gregory_arith
+    have hd : ((j : α) + 1) * h - (j : α) * h = h := by gregory_arith
     rw [hd] at hst
-    have hp := FractionPowers.pow_le_pow_of_le ha (show (j : Rat) * h ≤ (L : Rat) * h by gregory_arith) (2 * n)
+    have hp := FractionPowers.pow_le_pow_of_le ha (show (j : α) * h ≤ (L : α) * h by gregory_arith) (2 * n)
     have hpm := yield_product_monotone_in_one_input .weak .second hp h0
-    have : 2 * (2 * expTerm (2 : Rat) N) + 16 * (64 * (h * h) + 2 * (h * ((j : Rat) * h) ^ (2 * n))) ≤ e := by
-      show _ ≤ 4 * expTerm (2 : Rat) N + 16 * (64 * (h * h) + 2 * (h * ((L : Rat) * h) ^ (2 * n))); grind
-    constructor <;> constructor <;> grind
+    have : 2 * (2 * expTerm (2 : α) N) + 16 * (64 * (h * h) + 2 * (h * ((j : α) * h) ^ (2 * n))) ≤ e := by
+      show _ ≤ 4 * expTerm (2 : α) N + 16 * (64 * (h * h) + 2 * (h * ((L : α) * h) ^ (2 * n))); gregory_arith
+    constructor <;> constructor <;> gregory_arith
   have tr1 := telescope (f := fun j => Fr ((j : Nat) * h) (seriesAt cw (2 * greg ((j : Nat) * h) n) N)
     (seriesAt sw (2 * greg ((j : Nat) * h) n) N)) (e := e) L (fun j hj => (hstep j hj).1)
   have tr2 := telescope (f := fun j => Fi ((j : Nat) * h) (seriesAt cw (2 * greg ((j : Nat) * h) n) N)
     (seriesAt sw (2 * greg ((j : Nat) * h) n) N)) (e := e) L (fun j hj => (hstep j hj).2)
-  have z : ((0 : Nat) : Rat) * h = 0 := by rw [Lean.Grind.Semiring.natCast_zero]; constructive_ring
+  have z : ((0 : Nat) : α) * h = 0 := by rw [Lean.Grind.Semiring.natCast_zero]; constructive_ring
   simp only [z] at tr1 tr2
   rw [s1] at tr1
   rw [s2] at tr2
@@ -710,133 +771,152 @@ theorem walk {h : Rat} (h0 : 0 ≤ h) (L : Nat) (hL : (L : Rat) * h ≤ 1 / 5) (
 
 /-- **The end of the walk**: for 0 ≤ x ≤ 1/5, past any start, the cosine and sine series at 2·(Gregory's even sum)
     come within ε of the real and imaginary parts of (1 + ix)²/(1 + x²). -/
-theorem walk_end {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) (N0 : Nat) {ε : Rat} (hε : 0 < ε) :
+theorem walk_end {x : α} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) (N0 : Nat) {ε : α} (hε : 0 < ε) :
     ∃ m N, N0 ≤ m ∧ N0 ≤ N ∧
       (-ε ≤ seriesAt cw (2 * greg x (2 * m)) N - wr x ∧ seriesAt cw (2 * greg x (2 * m)) N - wr x ≤ ε) ∧
       (-ε ≤ seriesAt sw (2 * greg x (2 * m)) N - wi x ∧ seriesAt sw (2 * greg x (2 * m)) N - wi x ≤ ε) := by
-  have hεi : ε * ε⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
+  have hεi : ε * ε⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by gregory_arith)
   have hεi0 : 0 < ε⁻¹ := yield_inverse_keeps_sign_above_zero .strict hε
   -- the number of steps
-  let L := (400 * ε⁻¹).ceil.toNat + 1
-  have hL1 : 400 * ε⁻¹ ≤ ((400 * ε⁻¹).ceil.toNat : Rat) := le_ceil_toNat _
-  have hLc : (L : Rat) = ((400 * ε⁻¹).ceil.toNat : Rat) + 1 := by show (((400 * ε⁻¹).ceil.toNat + 1 : Nat) : Rat) = _; push_cast; rfl
-  have hL0 : (0 : Rat) < (L : Rat) := by have := Rat.natCast_nonneg (a := (400 * ε⁻¹).ceil.toNat); grind
-  have hεL : 400 ≤ ε * (L : Rat) := by
-    have := yield_product_monotone_in_one_input .weak .second (show 400 * ε⁻¹ ≤ (L : Rat) by grind) (yield_weak_bound_from_strict_bound hε)
-    grind
+  let L := OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (400 * ε⁻¹) + 1
+  have hL1 : 400 * ε⁻¹ ≤ (OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (400 * ε⁻¹) : α) :=
+    OrderedFieldFacts.WholeNumbersUnbounded.le_wholeAbove _
+  have hLc : (L : α) = (OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (400 * ε⁻¹) : α) + 1 :=
+    Semiring.natCast_succ _
+  have hL0 : (0 : α) < (L : α) := by
+    have := OrderedFieldFacts.natCast_nonneg (α := α) (a := OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (400 * ε⁻¹))
+    gregory_arith
+  have hεL : 400 ≤ ε * (L : α) := by
+    have := yield_product_monotone_in_one_input .weak .second (show 400 * ε⁻¹ ≤ (L : α) by gregory_arith) (yield_weak_bound_from_strict_bound hε)
+    dsimp only [Moves.Strictness.bound, Moves.ProductInput.withFactor] at this
+    rwa [show ε * (400 * ε⁻¹) = 400 by rw [show ε * (400 * ε⁻¹) = 400 * (ε * ε⁻¹) by constructive_ring, hεi,
+      Semiring.mul_one]] at this
   -- the Gregory count
-  let m := (60 * ε⁻¹).ceil.toNat + N0
-  have hm1 : 60 * ε⁻¹ ≤ ((60 * ε⁻¹).ceil.toNat : Rat) := le_ceil_toNat _
-  have hmc : ((2 * (2 * m) : Nat) : Rat) + 1 = 4 * (((60 * ε⁻¹).ceil.toNat : Nat) : Rat) + 4 * (N0 : Rat) + 1 := by
-    push_cast; grind
-  have hN00 := Rat.natCast_nonneg (a := N0)
-  have hεm : 60 ≤ ε * (((2 * (2 * m) : Nat) : Rat) + 1) := by
+  let m := OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (60 * ε⁻¹) + N0
+  have hm1 : 60 * ε⁻¹ ≤ (OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (60 * ε⁻¹) : α) :=
+    OrderedFieldFacts.WholeNumbersUnbounded.le_wholeAbove _
+  have hmc : ((2 * (2 * m) : Nat) : α) + 1 =
+      4 * ((OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (60 * ε⁻¹) : Nat) : α) + 4 * (N0 : α) + 1 := by
+    have e1 : ((2 * (2 * m) : Nat) : α) = ((4 : Nat) : α) * (m : α) := by
+      rw [show 2 * (2 * m) = 4 * m by rw [← Nat.mul_assoc], OrderedFieldFacts.natCast_mul]
+    have e2 : ((4 : Nat) : α) = 4 := (Semiring.ofNat_eq_natCast 4).symm
+    have e3 : (m : α) = (OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (60 * ε⁻¹) : α) + (N0 : α) :=
+      OrderedFieldFacts.natCast_add _ _
+    rw [e1, e2, e3]; constructive_ring
+  have hN00 := OrderedFieldFacts.natCast_nonneg (α := α) (a := N0)
+  have hεm : 60 ≤ ε * (((2 * (2 * m) : Nat) : α) + 1) := by
     have := yield_product_monotone_in_one_input .weak .second
-      (show 60 * ε⁻¹ ≤ ((2 * (2 * m) : Nat) : Rat) + 1 by grind) (yield_weak_bound_from_strict_bound hε)
-    grind
+      (show 60 * ε⁻¹ ≤ ((2 * (2 * m) : Nat) : α) + 1 by gregory_arith) (yield_weak_bound_from_strict_bound hε)
+    gregory_arith
   -- the step size
-  have hLi : (L : Rat) * (L : Rat)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
-  have hLi0 : 0 < (L : Rat)⁻¹ := yield_inverse_keeps_sign_above_zero .strict hL0
-  let h := x * (L : Rat)⁻¹
+  have hLi : (L : α) * (L : α)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by gregory_arith)
+  have hLi0 : 0 < (L : α)⁻¹ := yield_inverse_keeps_sign_above_zero .strict hL0
+  let h := x * (L : α)⁻¹
   have hh0 : 0 ≤ h := yield_product_keeps_sign_above_zero .weak h0 (yield_weak_bound_from_strict_bound hLi0)
-  have hLh : (L : Rat) * h = x := by
-    show (L : Rat) * (x * (L : Rat)⁻¹) = x
-    rw [show (L : Rat) * (x * (L : Rat)⁻¹) = x * ((L : Rat) * (L : Rat)⁻¹) by grind, hLi]; grind
+  have hLh : (L : α) * h = x := by
+    show (L : α) * (x * (L : α)⁻¹) = x
+    rw [show (L : α) * (x * (L : α)⁻¹) = x * ((L : α) * (L : α)⁻¹) by gregory_arith, hLi]; gregory_arith
   -- the series length
-  have hLe : (0 : Rat) < 12 * (L : Rat) := by grind
-  have hLei : (12 * (L : Rat)) * (12 * (L : Rat))⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
-  have hε' : 0 < ε * (12 * (L : Rat))⁻¹ := yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict hLe)
-  obtain ⟨N, hN0, _, hNe⟩ := expTerm_eventually_le (M := 2) (by grind) (N0 + 6) hε'
-  have hw := walk hh0 L (by grind) (2 * m) N (by constructive_linarith)
+  have hLe : (0 : α) < 12 * (L : α) := by gregory_arith
+  have hLei : (12 * (L : α)) * (12 * (L : α))⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by gregory_arith)
+  have hε' : 0 < ε * (12 * (L : α))⁻¹ := yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict hLe)
+  obtain ⟨N, hN0, _, hNe⟩ := expTerm_eventually_le (M := 2) (by gregory_arith) (N0 + 6) hε'
+  have hw := walk hh0 L (by gregory_arith) (2 * m) N (Nat.le_trans (Nat.le_add_left 6 N0) hN0)
   dsimp only at hw
   rw [hLh] at hw
   obtain ⟨⟨f1, f2⟩, ⟨g1, g2⟩⟩ := hw
-  refine ⟨m, N, by omega, by omega, ?_⟩
+  refine ⟨m, N, Nat.le_add_left N0 _, Nat.le_trans (Nat.le_add_right N0 6) hN0, ?_⟩
   -- read the cosine and sine back from the walk
   obtain ⟨⟨wr1, wr2⟩, ⟨wi1, wi2⟩⟩ := w_bounds x
   have hu := w_unit x
-  have hT0 : 0 ≤ expTerm (2 : Rat) N := expTerm_nonneg (by grind) N
+  have hT0 : 0 ≤ expTerm (2 : α) N := expTerm_nonneg (by gregory_arith) N
   have hpow0 : 0 ≤ x ^ (2 * (2 * m)) := yield_product_keeps_sign_above_zero_power .weak h0
-  have hT : 0 ≤ (L : Rat) * (4 * expTerm (2 : Rat) N + 16 * (64 * (h * h) + 2 * (h * x ^ (2 * (2 * m))))) := by
+  have hT : 0 ≤ (L : α) * (4 * expTerm (2 : α) N + 16 * (64 * (h * h) + 2 * (h * x ^ (2 * (2 * m))))) := by
     have := yield_product_keeps_sign_above_zero .weak hh0 hpow0
     have := yield_product_keeps_sign_above_zero .weak hh0 hh0
-    exact yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hL0) (by grind)
-  obtain ⟨T, hTd⟩ : ∃ T, T = (L : Rat) * (4 * expTerm (2 : Rat) N + 16 * (64 * (h * h) + 2 * (h * x ^ (2 * (2 * m))))) :=
+    exact yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hL0) (by gregory_arith)
+  obtain ⟨T, hTd⟩ : ∃ T, T = (L : α) * (4 * expTerm (2 : α) N + 16 * (64 * (h * h) + 2 * (h * x ^ (2 * (2 * m))))) :=
     ⟨_, rfl⟩
   rw [← hTd] at f1 f2 g1 g2 hT
   obtain ⟨c, hcd⟩ : ∃ c, c = seriesAt cw (2 * greg x (2 * m)) N := ⟨_, rfl⟩
   obtain ⟨s, hsd⟩ : ∃ s, s = seriesAt sw (2 * greg x (2 * m)) N := ⟨_, rfl⟩
   rw [← hcd, ← hsd] at f1 f2 g1 g2
   rw [← hcd, ← hsd]
-  have ec : c - wr x = (Fr x c s - 1) * wr x - Fi x c s * wi x := by unfold Fr Fi; grind
-  have es : s - wi x = Fi x c s * wr x + (Fr x c s - 1) * wi x := by unfold Fr Fi; grind
+  have ec : c - wr x = (Fr x c s - 1) * wr x - Fi x c s * wi x := by
+    have k : (Fr x c s - 1) * wr x - Fi x c s * wi x = c * (wr x * wr x + wi x * wi x) - wr x := by
+      unfold Fr Fi; constructive_ring
+    rw [k, hu, Semiring.mul_one]
+  have es : s - wi x = Fi x c s * wr x + (Fr x c s - 1) * wi x := by
+    have k : Fi x c s * wr x + (Fr x c s - 1) * wi x = s * (wr x * wr x + wi x * wi x) - wi x := by
+      unfold Fr Fi; constructive_ring
+    rw [k, hu, Semiring.mul_one]
   have a1 := mul_within (u := Fr x c s - 1) (v := wr x) ⟨f1, f2⟩ ⟨wr1, wr2⟩
   have a2 := mul_within (u := Fi x c s) (v := wi x) ⟨g1, g2⟩ ⟨wi1, wi2⟩
   have a3 := mul_within (u := Fi x c s) (v := wr x) ⟨g1, g2⟩ ⟨wr1, wr2⟩
   have a4 := mul_within (u := Fr x c s - 1) (v := wi x) ⟨f1, f2⟩ ⟨wi1, wi2⟩
   -- 2T ≤ ε
-  have b1 : (L : Rat) * (2 * expTerm (2 : Rat) N) ≤ (L : Rat) * (ε * (12 * (L : Rat))⁻¹) :=
+  have b1 : (L : α) * (2 * expTerm (2 : α) N) ≤ (L : α) * (ε * (12 * (L : α))⁻¹) :=
     yield_product_monotone_in_one_input .weak .second hNe (yield_weak_bound_from_strict_bound hL0)
-  have b1' : (L : Rat) * (ε * (12 * (L : Rat))⁻¹) * 12 = ε := by
-    rw [show (L : Rat) * (ε * (12 * (L : Rat))⁻¹) * 12 = ε * ((12 * (L : Rat)) * (12 * (L : Rat))⁻¹) by grind,
-      hLei]; grind
+  have b1' : (L : α) * (ε * (12 * (L : α))⁻¹) * 12 = ε := by
+    rw [show (L : α) * (ε * (12 * (L : α))⁻¹) * 12 = ε * ((12 * (L : α)) * (12 * (L : α))⁻¹) by gregory_arith,
+      hLei]; gregory_arith
   have b2 := yield_product_monotone_in_one_input .weak .second hεL hh0
   have b3 := yield_product_monotone_in_one_input .weak .second h1 (yield_weak_bound_from_strict_bound hε)
   have b4 := yield_product_monotone_in_one_input .weak .first h1 hh0
-  have hp := pow_mul_succ_le h0 (by grind) (2 * (2 * m))
+  have hp := pow_mul_succ_le h0 (by gregory_arith) (2 * (2 * m))
   have b5 := yield_product_monotone_in_one_input .weak .second hεm hpow0
   have b6 := yield_product_monotone_in_one_input .weak .first hp (yield_weak_bound_from_strict_bound hε)
   have b7 := yield_product_monotone_in_one_input .weak .first h1 hpow0
   have hTe : 2 * T ≤ ε := by
-    have e1 : (L : Rat) * (h * h) = x * h := by rw [← hLh]; grind
-    have e2 : (L : Rat) * (h * x ^ (2 * (2 * m))) = x * x ^ (2 * (2 * m)) := by rw [← hLh]; grind
-    have e3 : h * (ε * (L : Rat)) = ε * x := by rw [← hLh]; grind
+    have e1 : (L : α) * (h * h) = x * h := by rw [← hLh]; gregory_arith
+    have e2 : (L : α) * (h * x ^ (2 * (2 * m))) = x * x ^ (2 * (2 * m)) := by rw [← hLh]; gregory_arith
+    have e3 : h * (ε * (L : α)) = ε * x := by rw [← hLh]; gregory_arith
     rw [hTd]
-    grind
-  constructor <;> constructor <;> grind
+    gregory_arith
+  constructor <;> constructor <;> gregory_arith
 
 open Moves.Limits.PiNumber in
 /-- **Twice the arctangent as a bracket** (twice arctan x, for 0 ≤ x ≤ 1), from the alternating arctangent series:
     even sums below, odd sums above, gap after n rounds 2xᴺ/N with N = 4n + 1. Also called twice Gregory's sum (the old
     name was `gregoryDoubleAngle`). -/
-def doubleArctanBracket (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket Rat where
+def doubleArctanBracket (x : α) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket α where
   lo n := 2 * greg x (2 * n)
   hi n := 2 * greg x (2 * n + 1)
   lo_le_hi n := by have := greg_odd_above x h0 n; gregory_arith
   lo_up n := by
     have := greg_even_up x h0 h1 n
-    rw [show 2 * (n + 1) = 2 * n + 2 by constructive_linarith]; gregory_arith
+    rw [show 2 * (n + 1) = 2 * n + 2 from rfl]; gregory_arith
   hi_down n := by
     have := greg_odd_down x h0 h1 n
-    rw [show 2 * (n + 1) + 1 = 2 * n + 3 by constructive_linarith]; gregory_arith
+    rw [show 2 * (n + 1) + 1 = 2 * n + 3 from rfl]; gregory_arith
   narrows ε hε := by
     let N := OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (2 * ε⁻¹)
-    have hN : 2 * ε⁻¹ ≤ (N : Rat) := OrderedFieldFacts.WholeNumbersUnbounded.le_wholeAbove _
-    have hεN : 2 ≤ ε * (N : Rat) := by
-      have h : ε * (2 * ε⁻¹) ≤ ε * (N : Rat) :=
+    have hN : 2 * ε⁻¹ ≤ (N : α) := OrderedFieldFacts.WholeNumbersUnbounded.le_wholeAbove _
+    have hεN : 2 ≤ ε * (N : α) := by
+      have h : ε * (2 * ε⁻¹) ≤ ε * (N : α) :=
         yield_product_monotone_in_one_input .weak .second hN (yield_weak_bound_from_strict_bound hε)
       have hm : ε * ε⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (OrderedFieldFacts.ne_of_gt hε)
       constructive_linarith
     refine ⟨N, ?_⟩
     have hg := gt_mul_le_one h0 h1 (2 * N)
     have he := greg_even_succ x N
-    have hc : ((2 * (2 * N) + 1 : Nat) : Rat) = 4 * (N : Rat) + 1 := by
-      rw [show 2 * (2 * N) + 1 = 4 * N + 1 by constructive_linarith, OrderedFieldFacts.natCast_add,
+    have hc : ((2 * (2 * N) + 1 : Nat) : α) = 4 * (N : α) + 1 := by
+      rw [show 2 * (2 * N) + 1 = 4 * N + 1 by rw [← Nat.mul_assoc], OrderedFieldFacts.natCast_add,
         OrderedFieldFacts.natCast_mul, Lean.Grind.Semiring.natCast_one, ← Lean.Grind.Semiring.ofNat_eq_natCast 4]
     rw [hc] at hg
-    have hn := OrderedFieldFacts.natCast_nonneg (α := Rat) (a := N)
+    have hn := OrderedFieldFacts.natCast_nonneg (α := α) (a := N)
     have hgt := gt_nonneg x h0 (2 * N)
-    have hpos : (0 : Rat) < 4 * (N : Rat) + 1 := by constructive_linarith
-    have h3 : 0 ≤ ε * (3 * (N : Rat) + 1) :=
+    have hpos : (0 : α) < 4 * (N : α) + 1 := by constructive_linarith
+    have h3 : 0 ≤ ε * (3 * (N : α) + 1) :=
       yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hε) (by constructive_linarith)
-    have hfin : 2 * gt x (2 * N) * (4 * (N : Rat) + 1) ≤ ε * (4 * (N : Rat) + 1) := by constructive_linarith
+    have hfin : 2 * gt x (2 * N) * (4 * (N : α) + 1) ≤ ε * (4 * (N : α) + 1) := by constructive_linarith
     have hle := OrderedFieldFacts.le_of_mul_le_mul_right hfin hpos
     show 2 * greg x (2 * N + 1) - 2 * greg x (2 * N) ≤ ε
     rw [he]; constructive_linarith
 
 /-- **cos of twice Gregory's sum** at 0 ≤ x ≤ 1/5 is (1 − x²)/(1 + x²): twice the arctan of x is the angle of
     (1 + ix)². -/
-theorem cos_doubleArctanBracket {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
+theorem cos_doubleArctanBracket {x : α} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
     cosOfNumber (doubleArctanBracket x h0 (by gregory_arith)) ≈ ofRat ((1 - x * x) * (1 + x * x)⁻¹) := by
   apply yield_equal_by_close_points_at_every_step
   intro k ε hε
@@ -852,7 +932,7 @@ theorem cos_doubleArctanBracket {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
   refine ⟨_, _, hp, ofRat_holds _ k, ?_, ?_⟩ <;> gregory_arith
 
 /-- **sin of twice Gregory's sum** at 0 ≤ x ≤ 1/5 is 2x/(1 + x²). -/
-theorem sin_doubleArctanBracket {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
+theorem sin_doubleArctanBracket {x : α} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
     sinOfNumber (doubleArctanBracket x h0 (by gregory_arith)) ≈ ofRat (2 * x * (1 + x * x)⁻¹) := by
   apply yield_equal_by_close_points_at_every_step
   intro k ε hε
@@ -866,5 +946,7 @@ theorem sin_doubleArctanBracket {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
   unfold wi at s1 s2
   rw [e] at hp
   refine ⟨_, _, hp, ofRat_holds _ k, ?_, ?_⟩ <;> gregory_arith
+
+end Generic
 
 end Moves.Limits.ArctanAngle

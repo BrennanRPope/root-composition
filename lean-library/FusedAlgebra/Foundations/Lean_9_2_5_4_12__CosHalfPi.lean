@@ -3,8 +3,7 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_12__cos-half-pi/
 
-  Brennan (Dec 13, 2026): "Let's prove that pi is the turning point of cos", then "Build it in that order".
-  Step 4 of 4. π is Machin's number from Gregory's sums (page 9.2.5.4.7); twice Gregory's sum at x is the angle of
+  The aim of pages 9.2.5.4.7 to 9.2.5.4.12: prove that π, built as a number, is where cos turns. Step 4 of 4. π is Machin's number from Gregory's sums (page 9.2.5.4.7); twice Gregory's sum at x is the angle of
   (1 + ix)² (page 9.2.5.4.11); angles add (pages 9.2.5.4.9 and 9.2.5.4.10).
 
   * `HasAngle X c s`: cos X = c and sin X = s. Angles add (`hasAngle_add`), turn back under −X (`hasAngle_neg`,
@@ -100,77 +99,112 @@ theorem hasAngle_neg {X : Bracket α} {c s : α} (hX : HasAngle X c s) : HasAngl
         constructive_ring] at this; exact this⟩
     refine equal_trans h1 (equal_trans (neg_congr hs) ((equal_ofRat_iff _ _).2 fun n => neg_holds (ofRat_holds s n)))
 
-end Generic
+variable [OrderedFieldFacts.WholeCeiling α]
 
-theorem fifth_nonneg : (0 : Rat) ≤ 1 / 5 := by decide +kernel
-theorem fifth_le : (1 : Rat) / 5 ≤ 1 / 5 := OrderedFieldFacts.le_refl
-theorem small_nonneg : (0 : Rat) ≤ 1 / 239 := by decide +kernel
-theorem small_le : (1 : Rat) / 239 ≤ 1 / 5 := by decide +kernel
+theorem fifth_nonneg : (0 : α) ≤ 1 / 5 := (one_div_succ_bounds 4).1
+theorem fifth_le : (1 : α) / 5 ≤ 1 / 5 := OrderedFieldFacts.le_refl
+theorem small_nonneg : (0 : α) ≤ 1 / 239 := (one_div_succ_bounds 238).1
+theorem small_le : (1 : α) / 239 ≤ 1 / 5 :=
+  OrderedFieldFacts.one_div_le_one_div (OrderedFieldFacts.ofNat_pos 4) (by constructive_linarith)
+
+/-- Reads an identity between fractions, checked on the fractions of page 9.2.5.7, in the field. -/
+private theorem angle_value {q r : Moves.Fraction} (h : q = r) : Moves.Fraction.cast (α := α) q = Moves.Fraction.cast r :=
+  congrArg _ h
+
+omit [OrderedFieldFacts.WholeCeiling α] in
+/-- An equation between number expressions, from the two comparisons. -/
+private theorem eq_of_le_ge {a b : α} (h1 : a ≤ b) (h2 : b ≤ a) : a = b := Std.IsPartialOrder.le_antisymm _ _ h1 h2
 
 /-- Twice Gregory's sum at 1/5, twice arctan (1/5): the angle of (5 + i)². -/
-def angleFifth : Bracket Rat := doubleArctanBracket (1 / 5) fifth_nonneg (by decide +kernel)
+def angleFifth : Bracket α := doubleArctanBracket (1 / 5) fifth_nonneg (one_div_succ_bounds 4).2
 /-- Twice Gregory's sum at 1/239, twice arctan (1/239): the angle of (239 + i)². -/
-def angleSmall : Bracket Rat := doubleArctanBracket (1 / 239) small_nonneg (by decide +kernel)
+def angleSmall : Bracket α := doubleArctanBracket (1 / 239) small_nonneg (one_div_succ_bounds 238).2
 
-theorem angleFifth_angle : HasAngle angleFifth (12 / 13) (5 / 13) :=
-  hasAngle_values ⟨cos_doubleArctanBracket fifth_nonneg fifth_le, sin_doubleArctanBracket fifth_nonneg fifth_le⟩
-    (by decide +kernel) (by decide +kernel)
+theorem angleFifth_angle : HasAngle (angleFifth (α := α)) (12 / 13) (5 / 13) := by
+  refine hasAngle_values ⟨cos_doubleArctanBracket fifth_nonneg fifth_le, sin_doubleArctanBracket fifth_nonneg fifth_le⟩
+    ?_ ?_
+  · have := angle_value (α := α) (q := (1 - 1 / 5 * (1 / 5)) * (1 + 1 / 5 * (1 / 5))⁻¹) (r := 12 / 13) (by decide +kernel)
+    simp only [Moves.Fraction.cast_mul, Moves.Fraction.cast_sub, Moves.Fraction.cast_add, Moves.Fraction.cast_inv,
+      Moves.Fraction.cast_div] at this
+    repeat rw [Moves.Fraction.cast_ofNat] at this
+    exact this
+  · have := angle_value (α := α) (q := 2 * (1 / 5) * (1 + 1 / 5 * (1 / 5))⁻¹) (r := 5 / 13) (by decide +kernel)
+    simp only [Moves.Fraction.cast_mul, Moves.Fraction.cast_sub, Moves.Fraction.cast_add, Moves.Fraction.cast_inv,
+      Moves.Fraction.cast_div] at this
+    repeat rw [Moves.Fraction.cast_ofNat] at this
+    exact this
 
-theorem angleSmall_angle : HasAngle angleSmall (28560 / 28561) (239 / 28561) :=
-  hasAngle_values ⟨cos_doubleArctanBracket small_nonneg small_le, sin_doubleArctanBracket small_nonneg small_le⟩
-    (by decide +kernel) (by decide +kernel)
+theorem angleSmall_angle : HasAngle (angleSmall (α := α)) (28560 / 28561) (239 / 28561) := by
+  refine hasAngle_values ⟨cos_doubleArctanBracket small_nonneg small_le, sin_doubleArctanBracket small_nonneg small_le⟩
+    ?_ ?_
+  · have := angle_value (α := α) (q := (1 - 1 / 239 * (1 / 239)) * (1 + 1 / 239 * (1 / 239))⁻¹) (r := 28560 / 28561)
+      (by decide +kernel)
+    simp only [Moves.Fraction.cast_mul, Moves.Fraction.cast_sub, Moves.Fraction.cast_add, Moves.Fraction.cast_inv,
+      Moves.Fraction.cast_div] at this
+    repeat rw [Moves.Fraction.cast_ofNat] at this
+    exact this
+  · have := angle_value (α := α) (q := 2 * (1 / 239) * (1 + 1 / 239 * (1 / 239))⁻¹) (r := 239 / 28561) (by decide +kernel)
+    simp only [Moves.Fraction.cast_mul, Moves.Fraction.cast_sub, Moves.Fraction.cast_add, Moves.Fraction.cast_inv,
+      Moves.Fraction.cast_div] at this
+    repeat rw [Moves.Fraction.cast_ofNat] at this
+    exact this
 
 /-- **Machin's angle**: four times the angle of (5 + i)², less the angle of (239 + i)². Its angle is (0, 1), the
     quarter turn: (5 + i)⁸ (239 − i)² = 28561² · i. -/
-def machinAngle : Bracket Rat := add (add (add angleFifth angleFifth) (add angleFifth angleFifth)) (neg angleSmall)
+def machinAngle : Bracket α := add (add (add angleFifth angleFifth) (add angleFifth angleFifth)) (neg angleSmall)
 
-theorem machinAngle_angle : HasAngle machinAngle 0 1 := by
-  have d := hasAngle_add angleFifth_angle angleFifth_angle
+theorem machinAngle_angle : HasAngle (machinAngle (α := α)) 0 1 := by
+  have d := hasAngle_add (angleFifth_angle (α := α)) angleFifth_angle
   have q := hasAngle_add d d
   have y := hasAngle_add q (hasAngle_neg angleSmall_angle)
-  exact hasAngle_values y (by decide +kernel) (by decide +kernel)
+  exact hasAngle_values y (eq_of_le_ge (by constructive_linarith) (by constructive_linarith))
+    (eq_of_le_ge (by constructive_linarith) (by constructive_linarith))
 
 /-- **π/2** as a number: half of π. -/
-def halfPi : Bracket Rat := scale (1 / 2) (pi (α := Rat))
+def halfPi : Bracket α := scale (1 / 2) pi
 
 /-- π/2 is Machin's angle: at every step half of π's lower cut, 8·G(1/5) − 2·G(1/239), is a point of both. -/
-theorem halfPi_equal_machinAngle : halfPi ≈ machinAngle := by
+theorem halfPi_equal_machinAngle : halfPi (α := α) ≈ machinAngle := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
-  have hp := scale_holds (1 / 2) (holds_lo (pi (α := Rat)) n)
-  have hA := holds_lo angleFifth n
-  have hB : angleSmall.Holds n (angleSmall.hi n) := ⟨angleSmall.lo_le_hi n, OrderedFieldFacts.le_refl⟩
+  have hp := scale_holds (1 / 2) (holds_lo (pi (α := α)) n)
+  have hA := holds_lo (angleFifth (α := α)) n
+  have hB : (angleSmall (α := α)).Holds n (angleSmall.hi n) := ⟨angleSmall.lo_le_hi n, OrderedFieldFacts.le_refl⟩
   have hY := add_holds (add_holds (add_holds hA hA) (add_holds hA hA)) (neg_holds hB)
   refine ⟨_, hp, ?_⟩
-  have e : (1 / 2 : Rat) * (pi (α := Rat)).lo n =
+  have e : (1 / 2 : α) * (pi (α := α)).lo n =
       angleFifth.lo n + angleFifth.lo n + (angleFifth.lo n + angleFifth.lo n) + -angleSmall.hi n := by
-    show (1 / 2 : Rat) * machinLo n = 2 * greg (1 / 5 : Rat) (2 * n) + 2 * greg (1 / 5 : Rat) (2 * n) +
-      (2 * greg (1 / 5 : Rat) (2 * n) + 2 * greg (1 / 5 : Rat) (2 * n)) + -(2 * greg (1 / 239 : Rat) (2 * n + 1))
+    show (1 / 2 : α) * machinLo n = 2 * greg (1 / 5 : α) (2 * n) + 2 * greg (1 / 5 : α) (2 * n) +
+      (2 * greg (1 / 5 : α) (2 * n) + 2 * greg (1 / 5 : α) (2 * n)) + -(2 * greg (1 / 239 : α) (2 * n + 1))
     unfold machinLo; constructive_linarith
   rw [e]; exact hY
 
 /-- **cos (π/2) = 0**: π, built from Gregory's sums, is where cos turns from positive to negative. -/
-theorem cos_halfPi_equal_zero : cosOfNumber halfPi ≈ ofRat (0 : Rat) :=
+theorem cos_halfPi_equal_zero : cosOfNumber (halfPi (α := α)) ≈ ofRat (0 : α) :=
   (hasAngle_congr (equal_symm halfPi_equal_machinAngle) machinAngle_angle).1
 
 /-- **sin (π/2) = 1**. -/
-theorem sin_halfPi_equal_one : sinOfNumber halfPi ≈ ofRat (1 : Rat) :=
+theorem sin_halfPi_equal_one : sinOfNumber (halfPi (α := α)) ≈ ofRat (1 : α) :=
   (hasAngle_congr (equal_symm halfPi_equal_machinAngle) machinAngle_angle).2
 
+omit [OrderedFieldFacts.WholeCeiling α] in
 /-- π is π/2 twice. -/
-theorem pi_equal_halfPi_add_halfPi : (pi (α := Rat)) ≈ add halfPi halfPi := by
+theorem pi_equal_halfPi_add_halfPi : (pi (α := α)) ≈ add halfPi halfPi := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
-  have hp := scale_holds (1 / 2) (holds_lo (pi (α := Rat)) n)
-  refine ⟨_, holds_lo (pi (α := Rat)) n, ?_⟩
+  have hp := scale_holds (1 / 2) (holds_lo (pi (α := α)) n)
+  refine ⟨_, holds_lo (pi (α := α)) n, ?_⟩
   have := add_holds hp hp
-  rw [show (1 / 2 : Rat) * (pi (α := Rat)).lo n + 1 / 2 * (pi (α := Rat)).lo n = (pi (α := Rat)).lo n by constructive_linarith] at this
+  rw [show (1 / 2 : α) * (pi (α := α)).lo n + 1 / 2 * (pi (α := α)).lo n = (pi (α := α)).lo n by constructive_linarith] at this
   exact this
 
 /-- **cos π = −1 and sin π = 0**: at π cos reaches its lowest value and turns back up. -/
-theorem cos_pi_equal_neg_one : cosOfNumber (pi (α := Rat)) ≈ ofRat (-1) ∧ sinOfNumber (pi (α := Rat)) ≈ ofRat (0 : Rat) := by
-  have h := hasAngle_add (hasAngle_congr (equal_symm halfPi_equal_machinAngle) machinAngle_angle)
+theorem cos_pi_equal_neg_one : cosOfNumber (pi (α := α)) ≈ ofRat (-1) ∧ sinOfNumber (pi (α := α)) ≈ ofRat (0 : α) := by
+  have h := hasAngle_add (hasAngle_congr (equal_symm halfPi_equal_machinAngle) (machinAngle_angle (α := α)))
     (hasAngle_congr (equal_symm halfPi_equal_machinAngle) machinAngle_angle)
-  exact hasAngle_congr (equal_symm pi_equal_halfPi_add_halfPi) (hasAngle_values h (by decide +kernel) (by decide +kernel))
+  exact hasAngle_congr (equal_symm pi_equal_halfPi_add_halfPi) (hasAngle_values h
+    (eq_of_le_ge (by constructive_linarith) (by constructive_linarith)) (eq_of_le_ge (by constructive_linarith) (by constructive_linarith)))
+
+end Generic
 
 end Moves.Limits.CosHalfPi

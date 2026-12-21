@@ -3,9 +3,8 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_13__euler-identity/
 
-  Brennan (Dec 13, 2026): "Build it" (Euler's identity next, after cos (π/2) = 0). His words on the call: Euler's
-  identity is "the most beautiful thing in math", and "a major milestone ... that it's all derivable from root
-  composition language".
+  Euler's identity is the next step after cos (π/2) = 0, and a milestone for the project: it follows from the
+  proof language alone, with no real numbers.
 
   The story in three steps:
   1. Page 9.2.5.4.8 split exp's series at i·t, term by term, into cos t's series plus i times sin t's
@@ -46,21 +45,21 @@ theorem exp_i_series_lands_in_cos_sin_of_number (X : Bracket α) {n : Nat} {s : 
   rw [expISum_parts]
   exact ⟨cosOfNumber_holds X hs hN, sinOfNumber_holds X hs hN⟩
 
-end Generic
-
 /-- **Euler's identity, e^(iπ) + 1 = 0**: for every tolerance ε > 0 there are a step n of π's bracket and a length
     N0 such that, for every fraction s inside π's step-n bracket and every N ≥ N0, the sum of the first N terms of
     exp's series at i·s is within ε of −1: its first part within ε of −1 and its second part within ε of 0. -/
-theorem exp_i_pi_add_one_equal_zero (ε : Rat) (hε : 0 < ε) :
-    ∃ n N0, ∀ s, (pi (α := Rat)).Holds n s → ∀ N, N0 ≤ N →
+theorem exp_i_pi_add_one_equal_zero [OrderedFieldFacts.WholeCeiling α] (ε : α) (hε : 0 < ε) :
+    ∃ n N0, ∀ s, (pi (α := α)).Holds n s → ∀ N, N0 ≤ N →
       (-ε ≤ (expISum s N).re + 1 ∧ (expISum s N).re + 1 ≤ ε) ∧
       (-ε ≤ (expISum s N).im ∧ (expISum s N).im ≤ ε) := by
-  obtain ⟨hc, hs⟩ := cos_pi_equal_neg_one
-  obtain ⟨n, hwc, hws⟩ := narrows_both (cosOfNumber (pi (α := Rat))) (sinOfNumber (pi (α := Rat))) ε hε
-  refine ⟨n, n + expStart (cutBound (pi (α := Rat))), fun s hsn N hN => ?_⟩
-  obtain ⟨⟨r1, r2⟩, ⟨i1, i2⟩⟩ := exp_i_series_lands_in_cos_sin_of_number (pi (α := Rat)) hsn hN
+  obtain ⟨hc, hs⟩ := cos_pi_equal_neg_one (α := α)
+  obtain ⟨n, hwc, hws⟩ := narrows_both (cosOfNumber (pi (α := α))) (sinOfNumber (pi (α := α))) ε hε
+  refine ⟨n, n + expStart (cutBound (pi (α := α))), fun s hsn N hN => ?_⟩
+  obtain ⟨⟨r1, r2⟩, ⟨i1, i2⟩⟩ := exp_i_series_lands_in_cos_sin_of_number (pi (α := α)) hsn hN
   obtain ⟨c1, c2⟩ := (equal_ofRat_iff _ _).mp hc n
   obtain ⟨s1, s2⟩ := (equal_ofRat_iff _ _).mp hs n
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> constructive_linarith
+
+end Generic
 
 end Moves.Limits.EulerIdentity

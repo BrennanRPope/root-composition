@@ -1,8 +1,8 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction: fractions without choice (tree 9.2.5.7)
 
-  Brennan, Dec 17, 2026: "I want everything in root composition to be constructive, and not reliant on choice. That
-  needs to be the new bar." Core Lean's fractions (`Rat`) keep every fraction in lowest terms, and the proofs inside
+  The project requires every proof to be constructive, without the axiom of choice (docs/CHOICE-FREE.md). Core
+  Lean's fractions (`Rat`) keep every fraction in lowest terms, and the proofs inside
   `Rat`'s own addition and multiplication lean on the greatest common divisor, whose lemmas reach `Classical.choice`
   (`Nat.gcd` is defined by well-founded recursion). So every page that adds or multiplies a core fraction reaches
   choice, however its own proof is written (docs/CHOICE-FREE.md, step 3).
@@ -564,6 +564,15 @@ instance : OrderedFieldFacts.WholeNumbersUnbounded Fraction where
   le_wholeAbove x := Fraction.ind (motive := fun x => x ≤ ((ceilNat x : Nat) : Fraction)) (fun p => by
     show p.num * 1 ≤ ((FractionPair.ceilPair p : Nat) : Int) * p.den
     rw [Int.mul_one]; exact (FractionPair.ceilPair_le_iff p _).1 (Nat.le_refl _)) x
+
+/-- The ceiling of a fraction is the least whole number at or above it. -/
+instance : OrderedFieldFacts.WholeCeiling Fraction where
+  wholeAbove_le x n := Fraction.ind (motive := fun x => x ≤ ((n : Nat) : Fraction) →
+      OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove x ≤ n) (fun p h => by
+    show FractionPair.ceilPair p ≤ n
+    have h' : p.num * 1 ≤ (n : Int) * p.den := h
+    rw [Int.mul_one] at h'
+    exact (FractionPair.ceilPair_le_iff p n).2 h') x
 
 /-! ## Fractions inside any ordered field
 
