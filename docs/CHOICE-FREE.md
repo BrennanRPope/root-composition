@@ -758,6 +758,11 @@ number on this page.
   numbers, and clears products and quotients by zero (the new `OrderedFieldFacts.div_zero`, from the field's
   convention that 0⁻¹ = 0), each followed by the provers again. With these the remaining `grind` steps across the
   library were retried; those still out of reach keep `grind` for now.
+- **Four steps that called core Lean's field and order lemmas** (257 → 251). Core Lean's `Field.inv_mul` and
+  `Field.of_mul_eq_zero` reach choice through `Classical.em`, and two ordered-ring facts reach it through its sign
+  lemmas: the holomorphic gluing page uses `OrderedFieldFacts.inv_mul_rev`, the conventions page
+  `OrderedFieldFacts.mul_ne_zero`, and the reflection-positivity page builds its two sign facts from
+  `OrderedFieldFacts.mul_pos` and `mul_nonneg` with the linear prover.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

@@ -32,10 +32,6 @@ CircleOp.HopfOne.only_one_two_four
 CircleOp.HopfOne.two_pow_dvd_of_mul_odd
 CircleOp.NewForce.every_rung_four_thirds
 CircleOp.NewForce.vector_over_tensor
-CircleOp.ReflectionPositivity.link_rp
-CircleOp.ReflectionPositivity.rewind_all_steps_iff
-CircleOp.ReflectionPositivity.rewind_denominator_ge_one
-CircleOp.ReflectionPositivity.rewind_pos
 CircleOp.RiemannRound9.good_parity
 CircleOp.RiemannRound9.gram_law_iff
 CircleOp.RiemannRound9.rosser_iff
@@ -50,7 +46,6 @@ CongruenceMonoids.congruence_monoid_product_eq_origin_moved_composition
 CongruenceMonoids.no_relabelling_between_low_and_high_dials
 CongruenceMonoids.no_relabelling_from_high_to_low_dial
 Conventions.fair_example
-Conventions.weight_prob_flip
 CounterexampleMap.explicit_abc_kills
 CounterexampleMap.flt_of_deep_arrows
 CounterexampleMap.frey_bad_primes
@@ -160,7 +155,6 @@ GroupsLie.f11_cyclic
 GroupsLie.f13_cyclic
 GroupsLie.f5_cyclic
 GroupsLie.f7_cyclic
-HoloGluingField.gluing
 InformationFull.qlogNeg_mul
 InformationFull.qlog_dual
 LeeYangCluster.beraha10_not_int
