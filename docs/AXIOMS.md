@@ -429,8 +429,8 @@ open, but has not been adopted (status set Dec 21, 2026; docs/DECISIONS.md). A p
 The same status serves any drafted proposal from now on, an axiom, a core result or a rule.
 
 **Proposed axiom 8, the tick's unit: proposed Dec 20, 2026; under review since Dec 21, 2026.** Kept on a branch from
-Dec 20 to Dec 21, 2026, then brought to main under review on the maintainer's decision. It waits for a check it was not
-aimed at before it is considered for adoption.
+Dec 20 to Dec 21, 2026, then brought to main under review on the maintainer's decision. It was given a check it was
+not aimed at in round 69 and failed it (*Tested* below); it stays under review until the maintainer adopts or withdraws it.
 
 - **Proposed axiom 8, a tick turns as much as it walks (under review)**: in one tick the tip of each cell's own clock hand (its zero's turn,
   2b) walks a distance equal to the hand's length. *Reworded Dec 20, 2026,* on the maintainer's word, so that the axiom
@@ -441,7 +441,7 @@ aimed at before it is considered for adoption.
   shared and which hops take it are the results and readings below.
   *Before (Dec 20, 2026), kept as it was:* "one tick turns each cell's own clock hand (its zero's turn, 2b) by one
   radian, the turn whose arc equals the radius."
-- *What it would give:* with round 49's ninths (the clock and shift share a tick's turn equally over the nine points
+- *What it would give:* with round 49's ninths (a lemma plus two readings: the clock and shift share a tick's turn equally over the nine points
   of the nine-part numbers, `translation_kept_share_is_a_ninth`) and round 37's two orders of a meeting, the hop
   between generations turns by 2/9 of a radian: the charged leptons' Koide phase, 12.7324° against 12.7328 ± 0.0005°,
   and with Koide's 2/3 a tau mass of 1776.97 MeV against 1776.86 ± 0.12 (the 2/9 phase and this tau mass were
@@ -453,6 +453,18 @@ aimed at before it is considered for adoption.
   the one ratio that needs no number, but the choice of that ratio is still what hits the target, so if accepted it is
   a forced fit until a check it was not aimed at passes. The readings it needs stay readings: the generations as the
   slots of the nine-part numbers, one share per order of a meeting, and levels as square roots of masses.
+- *Tested (round 69, Dec 21, 2026):* the proposal, frozen into one rule with no choice left (Koide's quotient exactly
+  two thirds and a phase of exactly two ninths of a radian for every family of three), hits only the charged leptons it
+  was built on. Both quark families miss (phases about 0.100 and 0.052 radians), and the neutrinos' ratio of
+  splittings comes out 8.4 times too small, so the advance prediction it makes (the lightest neutrino mass and the sum)
+  is already excluded by measured data
+  ([round 69](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md#round-69-one-frozen-rule-scored-and-one-advance-prediction-dec-21-2026-rests-on-proposed-axiom-8-under-review)).
+  *The leptons, tested more sharply:* the phase band that round 69's scorecard uses lets Koide's quotient float. With
+  the quotient exactly two thirds and the phase exactly two ninths, as the rule has them, the three masses are fixed up
+  to one scale, at 1 : 206.77032 : 3477.47. The measured muon-to-electron ratio is 206.768283 (CODATA 2018, known to
+  about two parts in a hundred million), so the rule is off by about one part in a hundred thousand, hundreds of times
+  the measurement's error; the tau, at 3477.47 against 3477.23 ± 0.23, is within its error. So the two numbers together
+  miss even the family they were chosen for; each alone sits in its band.
 
 ## 2. Core results: the story from the axioms up
 

@@ -44,6 +44,23 @@ Dec 17, 2026) are outside this check: Mathlib's real numbers and most of its lem
 cannot meet the bar while they rest on Mathlib. The topic drafts compiled by `tools/topic_lean.py` are outside it too;
 their checked versions are in the library.
 
+## What "any ordered field" means here
+
+Many choice-free rewrites state a theorem "over any ordered field". In this library that means any field whose
+order is **total and decidable**: the Lean classes `Std.IsLinearOrder` and `DecidableLE` sit beside `Field` among the
+section's hypotheses (for example `Lean_9_2_5_1__ViewAsMirror.lean`, line 144). The fractions qualify, and so does
+any field whose order can be read off by a finite procedure. **The project's own constructive reals
+([9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__constructive-reals/README.md)) do
+not qualify yet:** whether one constructive real is below another cannot be decided in general, so those theorems
+do not yet apply to them. The generalisations are still strictly stronger than the fraction-only statements they
+replaced, and keep their names.
+
+*Future work:* (a) restate the order facts the general theorems need from a strict order and apartness (two
+numbers are apart when a finite step shows a gap between them), which constructive reals do have, so that "any
+ordered field" covers them as written; (b) carry the rate at which a constructive real's bracket narrows as data
+(today the narrowing is asserted, `narrows` in `Lean_9_2_5_4__Limits.lean`, line 66), which is the usual meaning of a
+constructive real (Bishop) and lets a value be computed to a requested precision.
+
 ## The starting measurement (Dec 17, 2026, main at 1b200ea6)
 
 The baseline when the rule was adopted, kept as history; the counts in the dated entries below are history too.
