@@ -3399,6 +3399,26 @@ when a value and its log ruler are read against each other, is kept as a lead (d
 ruler, so a rule that says which quantities are read on which (a velocity-like quantity raw, a rapidity-like one on the
 log ruler) would remove round 64's knob if it came from the axioms rather than the targets.
 
+## Round 68: the whole jet between the two readings (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: round 67 found the gap between a turn of two ninths and its slope is the first term of a series. Could
+the whole series, the jet of correction terms between the raw value and the log ruler, summed, account for the gap
+between two ninths and the one-radian walk?
+
+**The tests, fixed before computing (committed on their own before any result below).** Known: round 67's numbers.
+The jet is fixed as the power series of the log ruler in the element, about the element 0:
+τ(a) = log(1 + i·a)/i = Σₙ (−1)ⁿ⁺¹ iⁿ⁻¹ aⁿ / n, summed to N terms. The question is settled by one closed form, not
+term by term: where the series converges it sums to τ, so the tests are about where it converges and what it gives.
+
+1. *J1, the identity.* Pass as a restatement if, at the tick's element (e^i − 1)/i, the partial sums converge to τ = 1:
+   then the whole jet is the identity between round 64's two readings, with no new number.
+2. *J2, a bridge from two ninths.* Apply the jet to the two-ninths quantity in the two ways it appears: the meeting's
+   element 1 + (2/9)i (round 59), and two ninths read as a real element. Pass if either sum has a turn part of one
+   radian.
+3. *J3, does the jet pick a reading?* The series converges only for elements of size below one. Pass if exactly one of
+   the two readings' elements (the tick's, the meeting's) falls outside, so that the jet alone could not carry it,
+   and say which.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
