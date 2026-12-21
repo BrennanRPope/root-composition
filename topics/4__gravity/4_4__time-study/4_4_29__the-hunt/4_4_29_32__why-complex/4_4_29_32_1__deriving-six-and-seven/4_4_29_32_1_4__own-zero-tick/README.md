@@ -3758,6 +3758,33 @@ the three space directions of core result 2.9) would close the gap between the w
 that a clock's rate is a stretch from the tick itself, rather than from page 4.4.29.18, would make mass as a level a
 result end to end.
 
+## Round 73: from a winding to a point source (Dec 21, 2026)
+
+The question: round 72 found a turn can hold a count, a winding round a loop. In three directions a winding round a
+loop wraps a line, not a point, yet round 70's charge is a point source. What in the theory makes a point count?
+
+**The candidates, fixed before computing.** (A) *A winding over a closed surface.* If the turn has a direction among
+the three space directions (core result 2.9: one complex dial gives three space directions), its value at each cell
+is a direction, a point on a sphere. Over a closed shell of cells round a point, the directions cover the sphere a
+whole number of times, a count that lives at a point (the degree, as of a hedgehog). (B) *The colour centre's count.*
+Round 65's count is the number of filled slots of one cell's filling, attached to that cell by construction.
+
+**The tests (committed on their own before any result below).** Known: the degree of a map from a sphere to a sphere
+is a whole number (Brouwer, Hopf), a hedgehog has degree one, and the 't Hooft–Polyakov monopole is a point source of
+this kind whose far field falls as the inverse square; the signed solid angle of a triangle has a closed form (Van
+Oosterom and Strackee, 1983).
+
+1. *P1, a whole count over every shell.* Over each cube shell of cells, split each face square into two triangles,
+   map their corners to the field's directions and add the signed solid angles. Pass if the total is a whole number of
+   full spheres, to within one part in a billion, for 2000 random fields on shells of half-width 1 to 4, one argument
+   for every shell.
+2. *P2, a point count.* For a hedgehog at the centre, pass if every shell round it gives one and a shell not round it
+   gives zero; for a hedgehog and an anti-hedgehog, pass if shells round both give zero and shells round one give its
+   own sign. Then the count sits at points and is the same on every surrounding shell, as round 70's flux is.
+3. *P3, the colour count.* Pass as a restatement if round 65's count is attached to one cell's filling with no loop
+   or surface needed.
+4. *P4, the inputs.* Mark each derived, a reading, or put in.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
