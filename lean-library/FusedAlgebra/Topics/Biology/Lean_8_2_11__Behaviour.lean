@@ -74,12 +74,7 @@ theorem hyperbolic_factor (k D : K) (h : 1 + k * D ≠ 0) : 1 / (1 + k * D) = 1 
 theorem herrnstein (r re : K) (hre : re ≠ 0) (h : r + re ≠ 0) :
     r / (r + re) = -circInv (r / re) := by
   unfold circInv
-  have i := Lean.Grind.Field.inv_mul_cancel hre
-  have j := Lean.Grind.Field.inv_mul_cancel h
-  have e : 1 + r * re⁻¹ = (r + re) * re⁻¹ := by constructive_arith
-  simp only [Lean.Grind.Field.div_eq_mul_inv]
-  rw [e, Lean.Grind.Field.inv_mul, Lean.Grind.Field.inv_inv]
-  constructive_arith
+  constructive_field
 
 end Field
 

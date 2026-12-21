@@ -20,6 +20,9 @@
     2. Bézout: the gcd as a sum of whole multiples.
     3. Coprime facts.
     4. The first n whole numbers have no repeats.
+    5. Dividing a bound; parity steps.
+    6. Signed whole numbers: the gcd of two integers.
+    7. Whole numbers that wrap round n: the ring on Fin n.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -478,5 +481,95 @@ theorem pow_dvd_pow_iff {a b : _root_.Int} {n : Nat} (hn : n ≠ 0) : a ^ n ∣ 
   exact WholeNumberFacts.pow_dvd_pow_iff hn
 
 end Int
+
+/-! ## 7. Whole numbers that wrap round n: the ring on Fin n
+
+The numbers 0, 1, …, n − 1 with adding and multiplying that wrap round n form a commutative ring. Core Lean gives
+`Fin n` this ring, but two of its proofs (a negative times a number, and the cast of a negative integer) go through
+`omega` and so reach choice. The ring below has the same adding, multiplying and casts, with those two facts proved
+from the ring rules themselves; it is given a higher priority, so a page that imports this file uses it. Standard
+terms: the integers modulo n, ℤ/nℤ. -/
+
+namespace FinRing
+variable {n : Nat} [NeZero n]
+
+/-- The negative of zero is zero, wrapping round n. -/
+theorem neg_zero : -(0 : Fin n) = 0 := by
+  have h := Lean.Grind.Fin.neg_add_cancel (0 : Fin n)
+  rwa [Lean.Grind.Fin.add_zero] at h
+
+/-- Negating twice gives the number back, wrapping round n. -/
+theorem neg_neg (a : Fin n) : - -a = a := by
+  calc - -a = - -a + (-a + a) := by rw [Lean.Grind.Fin.neg_add_cancel, Lean.Grind.Fin.add_zero]
+    _ = (- -a + -a) + a := (Lean.Grind.Fin.add_assoc _ _ _).symm
+    _ = a := by rw [Lean.Grind.Fin.neg_add_cancel, Lean.Grind.Fin.add_comm, Lean.Grind.Fin.add_zero]
+
+/-- A negative times a number is the negative of the product: (−a)·b + a·b = (−a + a)·b = 0. -/
+theorem neg_mul (a b : Fin n) : (-a) * b = -(a * b) := by
+  have hs : (-a) * b + a * b = 0 := by
+    rw [Lean.Grind.Fin.mul_comm (-a), Lean.Grind.Fin.mul_comm a, ← Lean.Grind.Fin.left_distrib,
+      Lean.Grind.Fin.neg_add_cancel, Lean.Grind.Fin.mul_comm, Lean.Grind.Fin.zero_mul]
+  calc (-a) * b = (-a) * b + (a * b + -(a * b)) := by
+        rw [Lean.Grind.Fin.add_comm (a * b), Lean.Grind.Fin.neg_add_cancel, Lean.Grind.Fin.add_zero]
+    _ = ((-a) * b + a * b) + -(a * b) := (Lean.Grind.Fin.add_assoc _ _ _).symm
+    _ = -(a * b) := by rw [hs, Lean.Grind.Fin.add_comm, Lean.Grind.Fin.add_zero]
+
+open Fin.IntCast in
+/-- The cast of −i is the negative of the cast of i, case by case on the signs of i and −i. -/
+theorem intCast_neg (i : Int) : Int.cast (R := Fin n) (-i) = - Int.cast (R := Fin n) i := by
+  show Fin.intCast (-i) = - Fin.intCast i
+  unfold Fin.intCast
+  rw [_root_.Int.natAbs_neg]
+  by_cases h1 : 0 ≤ i <;> by_cases h2 : 0 ≤ -i
+  · have h0 : i.natAbs = 0 := _root_.Int.natAbs_eq_zero.mpr (by constructive_linarith)
+    simp only [h1, h2, ↓reduceIte]; rw [h0]; exact neg_zero.symm
+  · simp only [h1, h2, ↓reduceIte]
+  · simp only [h1, h2, ↓reduceIte]; exact (neg_neg _).symm
+  · exact absurd (by constructive_linarith : (0 : _root_.Int) ≤ i) h1
+
+/-- Powers wrapping round n, by plain repeated multiplication: (aᵏ mod n). Core's power on `Fin n` takes the fast
+    square-and-multiply route, whose recursion reaches choice. -/
+def powWrap (a : Fin n) (k : Nat) : Fin n := ⟨a.val ^ k % n, Nat.mod_lt _ (Nat.pos_of_ne_zero (NeZero.ne n))⟩
+
+theorem powWrap_zero (a : Fin n) : powWrap a 0 = 1 := Fin.ext (by show a.val ^ 0 % n = 1 % n; rw [Nat.pow_zero])
+
+theorem powWrap_succ (a : Fin n) (k : Nat) : powWrap a (k + 1) = powWrap a k * a :=
+  Fin.ext (by show a.val ^ (k + 1) % n = (a.val ^ k % n * a.val) % n; rw [Nat.pow_succ, Nat.mod_mul_mod])
+
+open Fin.NatCast Fin.IntCast in
+/-- **Whole numbers that wrap round n form a commutative ring**, with no step reaching choice. Same adding,
+    multiplying and casts as core's ring on `Fin n`, powers by repeated multiplication; it takes precedence where this
+    file is imported. -/
+instance (priority := high) commRing (n : Nat) [NeZero n] : Lean.Grind.CommRing (Fin n) where
+  nsmul := ⟨fun k i => (k : Fin n) * i⟩
+  zsmul := ⟨fun k i => (k : Fin n) * i⟩
+  natCast := Fin.NatCast.instNatCast n
+  intCast := Fin.IntCast.instIntCast n
+  npow := ⟨powWrap⟩
+  add_assoc := Lean.Grind.Fin.add_assoc
+  add_comm := Lean.Grind.Fin.add_comm
+  add_zero := Lean.Grind.Fin.add_zero
+  neg_add_cancel := Lean.Grind.Fin.neg_add_cancel
+  mul_assoc := Lean.Grind.Fin.mul_assoc
+  mul_comm := Lean.Grind.Fin.mul_comm
+  mul_one := Lean.Grind.Fin.mul_one
+  left_distrib := Lean.Grind.Fin.left_distrib
+  zero_mul := Lean.Grind.Fin.zero_mul
+  one_mul a := by rw [Lean.Grind.Fin.mul_comm]; exact Lean.Grind.Fin.mul_one a
+  mul_zero a := by rw [Lean.Grind.Fin.mul_comm]; exact Lean.Grind.Fin.zero_mul a
+  right_distrib a b c := by
+    rw [Lean.Grind.Fin.mul_comm (a + b) c, Lean.Grind.Fin.left_distrib, Lean.Grind.Fin.mul_comm c a,
+      Lean.Grind.Fin.mul_comm c b]
+  pow_zero := powWrap_zero
+  pow_succ := powWrap_succ
+  ofNat_succ := Lean.Grind.Fin.ofNat_succ
+  sub_eq_add_neg := Lean.Grind.Fin.sub_eq_add_neg
+  intCast_neg := intCast_neg
+  neg_zsmul i a := by
+    change (((-i) : _root_.Int) : Fin n) * a = -((i : Fin n) * a)
+    rw [intCast_neg, neg_mul]
+  zsmul_natCast_eq_nsmul _ _ := rfl
+
+end FinRing
 
 end WholeNumberFacts

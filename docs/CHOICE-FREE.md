@@ -787,6 +787,17 @@ number on this page.
   `every_rung_four_thirds` assume a field of characteristic zero, as their pages' sections and the original
   statements over the reals already did. In characteristic 2 these identities hold only by a case split on whether
   2 = 0, which needs excluded middle; no use of them is in characteristic 2.
+- **Whole numbers that wrap round n, and thirty-nine more (153 → 114).** `WholeNumberFacts.FinRing.commRing` gives
+  `Fin n` its commutative ring with no step reaching choice: the same adding, multiplying and casts as core's ring,
+  with a negative times a number and the cast of a negative integer proved from the ring rules themselves, and powers
+  by repeated multiplication (core's fast power recursion reaches choice). It has a higher priority, so the
+  abstract-algebra, Lie-group and algebraic-joint pages that count in `Fin n` use it. A new field fact,
+  `OrderedFieldFacts.mul_inv_of_ne_zero` ((a·b)⁻¹ = a⁻¹·b⁻¹ for nonzero a and b, with no case split), clears the
+  two-port lens and the population and behaviour pages. Two statements now carry the hypothesis that makes them
+  constructive, and say less than before: `Ecology.tsallis_two` assumes both diversities are nonzero (they are at
+  least 1 in use), and `CellBiology.ci_hsa_field` assumes equality in the field can be decided (true of fractions,
+  not of the constructive reals), since "one of two factors is zero" needs that decision. No other theorem used
+  either.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.
