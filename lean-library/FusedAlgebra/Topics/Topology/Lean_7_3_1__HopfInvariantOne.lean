@@ -153,7 +153,7 @@ theorem only_one_two_four (n : Nat) (hn : 1 ≤ n) (h : 2 ^ n ∣ 3 ^ n - 1) :
       rcases Nat.lt_or_ge k 3 with h3 | h3
       · constructive_linarith
       · have := pow_ge k h3; constructive_linarith
-  have : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 := by omega
+  have : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 := by constructive_linarith_cases
   rcases this with rfl | rfl | rfl | rfl
   · exact Or.inl rfl
   · exact Or.inr (Or.inl rfl)
@@ -180,7 +180,7 @@ theorem commute_equation (n : Nat) (μ₂ μ₃ : Int)
     2 ^ n * (2 ^ n - 1) * μ₃ = 3 ^ n * (3 ^ n - 1) * μ₂ := by
   have hβ := congrArg Elt.β hc
   simp only [psi] at hβ
-  grind
+  constructive_arith
 
 /-- An odd integer: 2m + 1. -/
 def IsOdd (y : Int) : Prop := ∃ m, y = 2 * m + 1
@@ -211,14 +211,14 @@ theorem two_pow_dvd_of_mul_odd : ∀ (n : Nat) (x y : Int), IsOdd y → (2 : Int
         have hx' : x = 2 * (x / 2) + 1 := by omega
         rw [Int.pow_succ] at hc
         have : 2 * (2 * (x / 2) * m + x / 2 + m) + 1 = 2 * (2 ^ n * c) := by
-          rw [hx'] at hc; grind
+          rw [hx'] at hc; constructive_arith
         omega
     have hx' : x = 2 * (x / 2) := by omega
     have : (2 : Int) ^ n ∣ (x / 2) * (2 * m + 1) := by
       refine ⟨c, ?_⟩
       rw [Int.pow_succ] at hc
       have h2 : 2 * ((x / 2) * (2 * m + 1)) = 2 * (2 ^ n * c) := by
-        rw [hx'] at hc; grind
+        rw [hx'] at hc; constructive_arith
       constructive_linarith
     obtain ⟨d, hd⟩ := ih (x / 2) (2 * m + 1) ⟨m, rfl⟩ this
     exact ⟨d, by rw [hx', hd, Int.pow_succ]; constructive_ring⟩
@@ -297,7 +297,7 @@ theorem psi_compose (j k : Nat) : psiT j (mpow k) = mpow (j * k) := by
       simp only [psiT] at hp
       have hα : p = r := by
         have := congrArg Trunc.α hp; have := congrArg Trunc.α hm
-        simp_all; push_cast; grind
+        simp_all; push_cast; constructive_arith
       simp at this; subst hα; simp; constructive_linarith
 
 /-- CP² meets every hypothesis of Part 2 with n = 1, h = 1:

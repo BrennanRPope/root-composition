@@ -2917,16 +2917,16 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.DeepA
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.DeepArrows.mazur	
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.DeepArrows.ribet	
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.DeepArrows.wiles	
-FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.abc_lt_cube	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.disc_two_part	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.abc_lt_cube	propext
+FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.disc_two_part	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.explicit_abc_kills	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.fake_passes_mod	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.fake_passes_mod	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.flt_of_deep_arrows	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_bad_primes	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_c4_c6_disc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_c6	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_c4_c6_disc	propext
+FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_c6	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_j_denominator	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_j_identity	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_j_identity	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.g12_table	
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.g12_two	
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.germain_mod_11	propext, Classical.choice, Quot.sound
@@ -2937,10 +2937,10 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.no_no
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.odd_prime_coprime_256	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.six_two_ways	
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.sq_mod_five	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.squeeze	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.squeeze	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.two_exponent_not_multiple	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.wieferich_1093_3511	
-FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.znorm_mul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.znorm_mul	propext
 FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.chain4_corners	propext
 FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.incl_excl3	propext
 FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.nchain3_corners	
@@ -6494,8 +6494,8 @@ FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.tateRel_trans	pr
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.tate_glue	
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.boost_walls	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.cayley_weighted	propext
-FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.det_charpoly2	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.det_charpoly3	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.det_charpoly2	propext
+FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.det_charpoly3	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.det_one_sub_2	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.det_one_sub_3	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.det_top	propext
@@ -6503,7 +6503,7 @@ FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.dialU_sq	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.dial_det	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.dial_det_eigen	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.dial_discriminant	propext
-FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.dial_lens	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.dial_lens	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.dial_product	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.kcirc_lift	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.or_line	propext
@@ -6518,7 +6518,7 @@ FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.sylvester2	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.sylvester3	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.unitU_sq	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.unit_product	propext
-FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.wall_iff_eigen2	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.wall_iff_eigen2	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	LinearAlgebraCirc.M2.Dk_hom	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	LinearAlgebraCirc.M2.add_one_eq_one	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	LinearAlgebraCirc.M2.cayley_eq	propext
@@ -6620,56 +6620,56 @@ FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.tmul_comm	propext
 FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.tnorm_mul	propext
 FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.tnorm_one_theta	propext
 FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.twist_example	
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.anticomm	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.even_is_tmul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.anticomm	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.even_is_tmul	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.ext'	propext
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.lift_circ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.lift_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.mul_assoc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.theta_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.u_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.v_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.vector_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.blades_keep	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.e12_sq	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.lift_circ	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.lift_mul	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.mul_assoc	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.theta_sq	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.u_sq	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.v_sq	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.B4.vector_sq	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.blades_keep	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.e12_sq	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.ext'	propext
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.mul_assoc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.rev_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.rev_star	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.mul_assoc	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.rev_mul	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.rev_star	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.star_assoc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.star_comm_defect	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.star_lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.star_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.vector_comm_wedge	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.vector_corner	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.vector_dial_walls	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.circ_dial_null	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.circ_form_split	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.circ_lift_tconj	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.cmul_assoc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.cmul_comm	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.complex_no_zero_norm	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dial_discriminant	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dial_lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dial_sq	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.star_comm_defect	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.star_lift	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.star_zero	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.vector_comm_wedge	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.vector_corner	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.G4.vector_dial_walls	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.circ_dial_null	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.circ_form_split	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.circ_lift_tconj	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.cmul_assoc	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.cmul_comm	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.complex_no_zero_norm	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dial_discriminant	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dial_lift	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dial_sq	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.division_cases	
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.division_only	
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dual_circ	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dual_circ	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dual_nilpotent	
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.lift_tconj	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.mul_tconj	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.lift_tconj	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.mul_tconj	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.omega_projector	
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.omega_split	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.quaternion_no_zero_norm	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.omega_split	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.quaternion_no_zero_norm	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.sig_bott_8	
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.sig_examples	
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.sig_shift_11	
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.sphere_norm_identity	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.sphere_norm_identity	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.split_zero_divisor	
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.sq_eq_zero'	propext
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.tconj_chart_inverse	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.tconj_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.tconj_tconj	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.tconj_chart_inverse	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.tconj_mul	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.tconj_tconj	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.theta_idem	
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.wall_zero_divisor	
 FusedAlgebra.Topics.Lean_7_1_5_1_1__PropertiesLog	PropertiesLog.copy_not_contains	
@@ -7690,7 +7690,7 @@ FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs	CircleOp.Cube.layer_zero_lef
 FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs	CircleOp.Cube.lucas	propext, Quot.sound
 FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs	CircleOp.Cube.lucas_step	propext, Quot.sound
 FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs	CircleOp.Cube.prime_dvd_middle	propext, Quot.sound
-FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.commute_equation	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.commute_equation	propext
 FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.cp2_case	propext
 FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.hopf_invariant_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.le_of_dvd_two_pow_odd	propext, Classical.choice, Quot.sound
@@ -7703,7 +7703,7 @@ FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.oneMo
 FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.one_two_four_work	propext
 FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.only_one_two_four	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.pow_ge	propext
-FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.psi_compose	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.psi_compose	propext
 FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.three_pow_two_pow	propext
 FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.two_adic_split	propext
 FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne	CircleOp.HopfOne.two_pow_dvd_of_mul_odd	propext, Classical.choice, Quot.sound

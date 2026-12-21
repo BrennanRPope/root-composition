@@ -57,15 +57,15 @@ def c6 (E : Weier) : Int := -(E.b2 ^ 3) + 36 * E.b2 * E.b4 - 216 * E.b6
 theorem frey_c6 {A B a2 a4 : Int} (h2 : 4 * a2 = B - A - 1) (h4 : 16 * a4 = -(A * B)) :
     2 * c6 (freyModel a2 a4) = (A - B) * (A + 2 * B) * (2 * A + B) := by
   simp only [c6, Weier.b2, Weier.b4, Weier.b6, freyModel]
-  have hb2 : (1 : Int) ^ 2 + 4 * a2 = B - A := by grind
+  have hb2 : (1 : Int) ^ 2 + 4 * a2 = B - A := by constructive_arith
   rw [hb2]
-  grind
+  constructive_arith
 
 /-- A2. The polynomial identity behind j − 1728: 4c4³ − (2c6)² = 27(ABC)². -/
 theorem frey_j_identity (A B : Int) :
     4 * (A ^ 2 + A * B + B ^ 2) ^ 3 - ((A - B) * (A + 2 * B) * (2 * A + B)) ^ 2
       = 27 * (A * B * (A + B)) ^ 2 := by
-  grind
+  constructive_arith
 
 /-- A3. c4³ − c6² = 1728·Δ for the Frey model. -/
 theorem frey_c4_c6_disc {A B C a2 a4 : Int} (hC : A + B = C) (h2 : 4 * a2 = B - A - 1)
@@ -81,8 +81,8 @@ theorem frey_c4_c6_disc {A B C a2 a4 : Int} (hC : A + B = C) (h2 : 4 * a2 = B - 
   generalize (freyModel a2 a4).disc = D at *
   subst hc4
   have hsq : 4 * c ^ 2 = ((A - B) * (A + 2 * B) * (2 * A + B)) ^ 2 := by
-    rw [← hc6]; grind
-  grind
+    rw [← hc6]; constructive_arith
+  constructive_arith
 
 /-- A4. No prime dividing Δ divides c4³, so j = c4³/Δ is in lowest terms with denominator Δ:
     every bad prime is a pole of j (potentially multiplicative reduction, Tate's curve). -/
@@ -92,7 +92,7 @@ theorem frey_j_denominator {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd 
   have hs := frey_semistable hC hcop h2 h4 hq hd
   generalize (freyModel a2 a4).c4 = K at hs ⊢
   intro h
-  have e : K ^ 3 = K * (K * K) := by grind
+  have e : K ^ 3 = K * (K * K) := by constructive_arith
   rw [e] at h
   rcases euclid_int hq h with h1 | h1
   · exact hs h1
@@ -116,21 +116,21 @@ theorem frey_bad_primes {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (h
     constructor
     · intro _
       obtain ⟨m, rfl⟩ := hB
-      exact ⟨A * (16 * m) * C, by grind⟩
+      exact ⟨A * (16 * m) * C, by constructive_arith⟩
     · intro _
       obtain ⟨_, h4d⟩ := frey_at_two hC hA hB h2 h4
       obtain ⟨k, hk⟩ := h4d
-      exact ⟨2 * k, by rw [hk]; grind⟩
+      exact ⟨2 * k, by rw [hk]; constructive_arith⟩
   · have hc := odd_prime_coprime_256 hq hq2
     constructor
     · intro h
       have h' : (q : Int) ∣ (A * B * C) * (A * B * C) := by
-        rw [show (A * B * C) * (A * B * C) = (A * B * C) ^ 2 by grind, ← hD]
-        exact Int.dvd_trans h ⟨256, by grind⟩
+        rw [show (A * B * C) * (A * B * C) = (A * B * C) ^ 2 by constructive_arith, ← hD]
+        exact Int.dvd_trans h ⟨256, by constructive_arith⟩
       rcases euclid_int hq h' with h1 | h1 <;> exact h1
     · intro h
       have h' : (q : Int) ∣ 256 * (freyModel a2 a4).disc := by
-        rw [hD]; exact Int.dvd_trans h ⟨A * B * C, by grind⟩
+        rw [hD]; exact Int.dvd_trans h ⟨A * B * C, by constructive_arith⟩
       rw [← Int.natAbs_dvd_natAbs, Int.natAbs_mul] at h'
       simp only [Int.natAbs_natCast] at h'
       have := Nat.Coprime.dvd_of_dvd_mul_left hc h'
@@ -143,14 +143,14 @@ theorem frey_bad_primes {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (h
     2^(2pv − 8) as its 2-part. -/
 theorem disc_two_part (a m c : Int) {v p : Nat} (h8 : 8 ≤ 2 * p * v) :
     ((a * (2 ^ v * m) * c) ^ 2) ^ p = 256 * (2 ^ (2 * p * v - 8) * ((a * m * c) ^ 2) ^ p) := by
-  have e1 : (a * (2 ^ v * m) * c) ^ 2 = (2 ^ v) ^ 2 * (a * m * c) ^ 2 := by grind
+  have e1 : (a * (2 ^ v * m) * c) ^ 2 = (2 ^ v) ^ 2 * (a * m * c) ^ 2 := by constructive_arith
   have e2 : (((2 : Int) ^ v) ^ 2) ^ p = 2 ^ (2 * p * v) := by
-    rw [← Int.pow_mul, ← Int.pow_mul]; congr 1; grind
+    rw [← Int.pow_mul, ← Int.pow_mul]; congr 1; constructive_arith
   rw [e1, OrderedFieldFacts.mul_pow, e2]
   generalize 2 * p * v = M at h8 ⊢
-  obtain ⟨k, rfl⟩ : ∃ k, M = 8 + k := ⟨M - 8, by omega⟩
+  obtain ⟨k, rfl⟩ : ∃ k, M = 8 + k := ⟨M - 8, by constructive_linarith_cases⟩
   rw [Nat.add_sub_cancel_left, OrderedFieldFacts.pow_add]
-  grind
+  constructive_arith
 
 /-- C2. For a prime p ≥ 5 and v ≥ 1, p never divides 2pv − 8: the exponent of 2 in the
     minimal discriminant is never a multiple of p, so the mod-p representation stays ramified
@@ -158,17 +158,17 @@ theorem disc_two_part (a m c : Int) {v p : Nat} (h8 : 8 ≤ 2 * p * v) :
 theorem two_exponent_not_multiple {p v : Nat} (hp : IsPrime p) (h5 : 5 ≤ p) :
     ¬ (p : Int) ∣ 2 * (p : Int) * v - 8 := by
   intro h
-  have hpv : (p : Int) ∣ 2 * (p : Int) * v := ⟨2 * v, by grind⟩
+  have hpv : (p : Int) ∣ 2 * (p : Int) * v := ⟨2 * v, by constructive_arith⟩
   have h8 : (p : Int) ∣ 8 := by
     have := Int.dvd_sub hpv h
-    rwa [show 2 * (p : Int) * v - (2 * (p : Int) * v - 8) = 8 by omega] at this
+    rwa [show 2 * (p : Int) * v - (2 * (p : Int) * v - 8) = 8 by constructive_linarith_cases] at this
   have h8n : p ∣ 2 * (2 * 2) := by
     have : ((8 : Nat) : Int) = 8 := rfl
     rw [← this] at h8
     exact Int.natCast_dvd_natCast.mp h8
   rcases euclid hp h8n with h | h
-  · have := Nat.le_of_dvd (by decide) h; omega
-  · rcases euclid hp h with h | h <;> (have := Nat.le_of_dvd (by decide) h; omega)
+  · have := Nat.le_of_dvd (by decide) h; constructive_linarith_cases
+  · rcases euclid hp h with h | h <;> (have := Nat.le_of_dvd (by decide) h; constructive_linarith_cases)
 
 /-! ## D. The genus of X0(N) by the standard formula -/
 
@@ -234,7 +234,7 @@ theorem squeeze (H : DeepArrows) : ∀ p a b c, ¬ Counterexample p a b c := by
   have h2 := H.dim_eq_genus 2 (by decide)
   have h3 : g12 2 = 0 := g12_two.2.2.2.2
   rw [h3] at h2
-  omega
+  constructive_linarith_cases
 
 /-- E2. With FermatRoute, the four arrows give Fermat's Last Theorem for every n ≥ 3. -/
 theorem flt_of_deep_arrows (H : DeepArrows) : ∀ n, 3 ≤ n → FLT n :=
@@ -248,10 +248,10 @@ theorem flt_of_deep_arrows (H : DeepArrows) : ∀ n, 3 ≤ n → FLT n :=
 theorem fake_passes_mod (n : Int) (hn : n ≠ 0) {p : Nat} (hp : 1 ≤ p) :
     (-1 : Int) % 4 = 3 ∧ (32 : Int) ∣ 32 * n ∧ Int.gcd (-1) (32 * n) = 1 ∧
       (-1) * (32 * n) * (-1) ≠ 0 ∧ n ∣ (-1) ^ p + (32 * n) ^ p - (-1) ^ p := by
-  refine ⟨by decide, ⟨n, rfl⟩, by simp [Int.gcd], by omega, ?_⟩
-  have e : (-1 : Int) ^ p + (32 * n) ^ p - (-1) ^ p = (32 * n) ^ p := by omega
+  refine ⟨by decide, ⟨n, rfl⟩, by simp [Int.gcd], by constructive_linarith_cases, ?_⟩
+  have e : (-1 : Int) ^ p + (32 * n) ^ p - (-1) ^ p = (32 * n) ^ p := by constructive_linarith_cases
   rw [e]
-  exact Int.dvd_trans ⟨32, by grind⟩ (FermatRoute.dvd_self_pow (32 * n) hp)
+  exact Int.dvd_trans ⟨32, by constructive_arith⟩ (FermatRoute.dvd_self_pow (32 * n) hp)
 
 /-- F2a. Fifth powers mod 11 are only 0, 1, 10. -/
 theorem germain_residues :
@@ -285,8 +285,8 @@ theorem germain_mod_11 (x y z : Nat) (h : x ^ 5 + y ^ 5 = z ^ 5) : 11 ∣ x ∨ 
 /-- F3a. For a + b = c with a, b ≥ 1: abc < c³ (so rad of a Fermat triple is below c³). -/
 theorem abc_lt_cube {a b c : Nat} (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : a + b = c) :
     a * b * c < c * c * c := by
-  have h1 : a * b < c * c := Nat.mul_lt_mul_of_lt_of_le (by omega) (by omega) (by omega)
-  exact Nat.mul_lt_mul_of_lt_of_le h1 (Nat.le_refl c) (by omega)
+  have h1 : a * b < c * c := Nat.mul_lt_mul_of_lt_of_le (by constructive_linarith_cases) (by constructive_linarith_cases) (by constructive_linarith_cases)
+  exact Nat.mul_lt_mul_of_lt_of_le h1 (Nat.le_refl c) (by constructive_linarith_cases)
 
 /-- F3b. An explicit abc bound of the shape c^p < (abc)² applied to (a^p, b^p, c^p) leaves only
     p < 6. (abc itself is not proved, so this is a conditional route, not a proof.) -/
@@ -294,16 +294,16 @@ theorem explicit_abc_kills {a b c p : Nat} (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : a
     (habc : c ^ p < (a * b * c) ^ 2) : p < 6 := by
   have h3 := abc_lt_cube ha hb hc
   have hsq : (a * b * c) ^ 2 < c ^ 6 := by
-    have e1 : (a * b * c) ^ 2 = (a * b * c) * (a * b * c) := by grind
-    have e2 : c ^ 6 = (c * c * c) * (c * c * c) := by grind
+    have e1 : (a * b * c) ^ 2 = (a * b * c) * (a * b * c) := by constructive_arith
+    have e2 : c ^ 6 = (c * c * c) * (c * c * c) := by constructive_arith
     rw [e1, e2]
     exact Nat.mul_lt_mul_of_lt_of_le h3 (Nat.le_of_lt h3) (by
-      have : 1 ≤ c * c * c := Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
-      omega)
+      have : 1 ≤ c * c * c := Nat.mul_pos (Nat.mul_pos (by constructive_linarith_cases) (by constructive_linarith_cases)) (by constructive_linarith_cases)
+      constructive_linarith_cases)
   apply Classical.byContradiction
   intro hp
   have : c ^ 6 ≤ c ^ p := Nat.pow_le_pow_right (by omega) (by omega)
-  omega
+  constructive_linarith_cases
 
 /-- F4a. Squares mod 5 are 0, 1, 4. -/
 theorem sq_mod_five (x : Int) : (x * x) % 5 = 0 ∨ (x * x) % 5 = 1 ∨ (x * x) % 5 = 4 := by
@@ -320,7 +320,7 @@ theorem sq_mod_five (x : Int) : (x * x) % 5 = 0 ∨ (x * x) % 5 = 1 ∨ (x * x) 
     Z[ζ_p] from p = 23 on (class number of Q(ζ23) is 3, cited). -/
 theorem no_norm_two_three (x y : Int) : x ^ 2 + 5 * y ^ 2 ≠ 2 ∧ x ^ 2 + 5 * y ^ 2 ≠ 3 := by
   have key := sq_mod_five x
-  have e : x ^ 2 + 5 * y ^ 2 = x * x + 5 * (y * y) := by grind
+  have e : x ^ 2 + 5 * y ^ 2 = x * x + 5 * (y * y) := by constructive_arith
   rw [e]
   constructor <;> intro h <;> omega
 
@@ -331,7 +331,7 @@ def znorm (x : Int × Int) : Int := x.1 ^ 2 + 5 * x.2 ^ 2
 
 /-- F4c. The norm is multiplicative. -/
 theorem znorm_mul (x y : Int × Int) : znorm (zmul x y) = znorm x * znorm y := by
-  simp only [znorm, zmul]; grind
+  simp only [znorm, zmul]; constructive_arith
 
 /-- F4d. The two factorisations of 6. -/
 theorem six_two_ways : zmul (2, 0) (3, 0) = (6, 0) ∧ zmul (1, 1) (1, -1) = (6, 0) := by decide +kernel

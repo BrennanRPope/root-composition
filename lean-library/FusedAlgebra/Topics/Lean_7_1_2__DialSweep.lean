@@ -186,19 +186,19 @@ variable {K : Type} [Lean.Grind.Field K]
 /-- det(I + kA) = k²·p_A(−1/k) (2×2), for k ≠ 0. -/
 theorem det_charpoly2 (k : K) (hk : k ≠ 0) (x : M2 K) :
     M2.det (M2.add M2.one (M2.smul k x)) = k * k * charpoly2 x (-1 / k) := by
-  rw [M2.det_one_add_smul]; unfold charpoly2; grind
+  rw [M2.det_one_add_smul]; unfold charpoly2; constructive_arith
 
 /-- det(I + kA) = (−k)³·p_A(−1/k) (3×3), for k ≠ 0. -/
 theorem det_charpoly3 (k : K) (hk : k ≠ 0) (x : M3 K) :
     M3.det (M3.add M3.one (M3.smul k x)) = -(k * k * k) * charpoly3 x (-1 / k) := by
-  rw [M3.det_one_add_smul]; unfold charpoly3; grind
+  rw [M3.det_one_add_smul]; unfold charpoly3; constructive_arith
 
 /-- The matrix sits on the wall of weight k exactly when −1/k is an eigenvalue. -/
 theorem wall_iff_eigen2 (k : K) (hk : k ≠ 0) (x : M2 K) :
     M2.det (M2.add M2.one (M2.smul k x)) = 0 ↔ charpoly2 x (-1 / k) = 0 := by
   rw [det_charpoly2 k hk x]
   constructor
-  · intro h; grind
+  · intro h; constructive_arith
   · intro h; rw [h]; constructive_ring
 
 /-- The landscape lens law comes out of the dial matrix: off the wall 1 − q·ab ≠ 0,
@@ -207,7 +207,7 @@ theorem dial_lens (k q a b : K) (h : 1 - q * a * b ≠ 0) :
     M2.mul (M2.add M2.one (M2.smul a (dialU k q))) (M2.add M2.one (M2.smul b (dialU k q)))
       = M2.smul (1 - q * a * b)
           (M2.add M2.one (M2.smul ((a + b + k * a * b) / (1 - q * a * b)) (dialU k q))) := by
-  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, M2.one, dialU] <;> grind
+  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, M2.one, dialU] <;> constructive_arith
 
 /-- The weighted Cayley transform (I + kS)⁻¹(I − kS) is the Cayley transform of k·s. -/
 theorem cayley_weighted (k s : K) :

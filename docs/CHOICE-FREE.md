@@ -710,6 +710,10 @@ number on this page.
   fraction's numerator and denominator (the gain-and-lose page's rational-root step, the fraction dial's count on
   the sets-from-the-operation page) or rest on such a theorem (the numerical pages' gamma bounds). The built turns and the one-joint-zero page stay on core Lean's fractions for now: their proofs lean on
   its simplifier facts in ways the provers do not yet cover.
+- **Pages whose retries were too heavy at first** (420 → 368). Retried one page at a time: the Clifford page, the dial
+  sweep, the Hopf invariant one page and Fermat's counterexample map now use the choice-free provers. One Clifford
+  step, associativity of the multivector product, keeps `grind`: the choice-free provers run past the time limit on
+  it. The doubling, fair-field-equation and fuzzy Griffiths pages still run past it as a whole and wait.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.
