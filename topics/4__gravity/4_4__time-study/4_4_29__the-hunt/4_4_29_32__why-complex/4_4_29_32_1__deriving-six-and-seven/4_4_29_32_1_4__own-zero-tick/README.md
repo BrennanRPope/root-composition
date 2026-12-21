@@ -4584,6 +4584,35 @@ judge, and measure how the return time grows with the number of patterns. The ce
 choice would be settled by a boundary-fitted computation of the two cells' rates. Tension also makes the cells' size a
 balance of the count and the tension, which is the first time the theory gives a cell a size of its own.
 
+## Round 82: the muon's small gap (Dec 21, 2026)
+
+The question: with Koide's ratio at exactly two thirds and the phase at exactly two ninths of a radian (round 48 and
+proposed axiom 8), the muon comes out 206.77032 times the electron's mass, against a measured 206.76828: about ten
+parts in a million low, hundreds of times the measurement's error. The tau, 1776.985 MeV from the same rule, sits
+inside its measured error (1776.93 ± 0.09 MeV, Particle Data Group 2024). Is there a principled reason for the gap?
+
+**Known before computing.** Worked out before the spec, as the size of the target: the phase that fits the measured
+muon exactly is 0.2222220471, two ninths less 1.75 ten-millionths of a radian (eight parts in ten million), and with
+it the tau is 1776.969 MeV, also inside its error. So the tau can't tell the two phases apart, and the whole test
+rests on the muon. That Koide's relation holds for the measured (pole) masses and not for running masses is known in
+the literature (for example Xing and Zhang, 2006).
+
+**The tests (committed on their own before any result below).** A candidate counts only if it comes from a stated
+principle with no number chosen to fit, moves the predicted muon-to-electron ratio to within one part in a million of
+the measured one (a tenth of the gap), and keeps the tau inside its measured error. Likeliest first:
+
+1. *C1, which mass.* Read the masses as running masses at a common scale, from the measured ones by the one-loop
+   electric correction (the scale the tau's mass, and the Z's mass, 91.19 GeV), and ask how far that moves the
+   ratio and the phase.
+2. *C2, the electric self-energy.* Suppose the rule holds for masses without their electric self-energy. Each lepton's
+   self-energy at one loop differs from the next by a cut-off-free amount, three times the fine-structure constant
+   over two pi times the log of their mass ratio; compare that shift with the gap.
+3. *C3, the theory's own pieces.* The phase as read off the tick could differ from two ninths by a fixed small amount:
+   the turn read as an angle against its sine or tangent, or a tick's walk (one minus the cosine) against the angle
+   squared over two. Compare the smallest such difference with the needed 1.75 ten-millionths.
+4. *Bounds kept.* A candidate that moves the ratio by far more than the gap is kept as a bound: it shows the rule can't
+   be read that way.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
