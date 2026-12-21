@@ -3021,6 +3021,29 @@ reading the electron's tick as the meeting of its quark-shaped pieces is still r
 electron's tick shown to be the meeting of its coloured pieces, the two ninths would be the operation's own cross term
 on the tick's dial, with no reading left.
 
+## Round 62: two gears, a quarter-turn and a third-turn (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+
+The question, a working conjecture: today's hints come from two places, the quarter-turn dial (the walk that curls to
+one radian, the doubling side) and the thirds (the charges, the two ninths, three generations, the tripling side).
+Maybe a cell carries both, a gear that clicks a quarter turn and a gear that clicks a third, turning together. Does
+such a cell separate the hints into two mechanisms, and does it fix anything the theory does not yet set?
+
+**The tests, fixed before computing (committed on their own before any number below was worked out).**
+
+1. *Q1, the clicks.* A quarter-turn gear and a third-turn gear turning together reach exactly twelve positions, 30°
+   apart, each from exactly one pair of the two gears' positions (the two click counts, 4 and 3, share no factor).
+   Pass if proved.
+2. *Q2, the split.* A number belongs to a gear if it can be computed from that gear's pieces alone: the quarter gear
+   has i, the walk and the radian, and the eighth turn halfway to its click; the third gear has the thirds, the ninths
+   and the count of three. Pass if each of today's numbers (Koide's two thirds, the phase two ninths of a radian, the
+   charges) is a product of one piece from each gear or from one gear only, with nothing left over.
+3. *Q3, something new.* Pass if the two-gear cell alone sets something the theory does not yet set: the generations'
+   spacing, or which dial the tick is on.
+4. *Q4, the phase on the clock.* Pass if two ninths of a radian is a whole number of the twelve-click clock's 30°
+   clicks, or a simple fraction of one.
+
+The targets of Q2 are known; Q2 only sorts them.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
