@@ -4227,6 +4227,49 @@ energy the pattern releases goes into the wall's motion instead of into ringing.
 fully derived, and with it round 77's split would be decided by rest energy, toward the densest packing, under the
 levels assumption. A boundary-fitted computation of the two close-packed cells' lowest rates would settle T3 (ii).
 
+## Round 79: giving walls energy (Dec 21, 2026)
+
+The question: round 78 found that a wall stepped by hand takes none of the energy its box's pattern gives up, so the
+push on a wall, and with it the settling rule, still rested on a wall's own response. What would let a wall take up
+energy, and is it already in the theory's pieces? With it, does the moved-wall test pass, and does a free wall between
+two boxes find round 78's balance point by itself?
+
+**Where to look first (fixed first).** Three of the theory's pieces bear on it. (a) The neighbour pull already stores
+energy in each link, so the push can come from the link between the last cell and the wall: if the wall sits partway
+between cells, that link is shorter, its pull stronger in proportion, and the energy it stores changes as the wall
+moves; the push is that change. (b) A wall that moves needs inertia, and round 72 reads mass as a held level: a wall
+whose cell holds a level would have that level's rest energy as its inertia. (c) What makes the wall hold together is
+round 25's open question, and this round does not answer it. So the plan puts in exactly one number by hand, the wall's
+inertia M, and nothing else: the push comes from the pull, and the wall's motion from its inertia. If that works, the
+inertia is proposed as one single-purpose piece, under review, for the maintainer to adopt or not.
+
+**Known before computing.** A mirror that moves under a wave's pressure is the classic radiation-pressure piston,
+and with a heavy mirror the wave's action is kept (Ehrenfest's adiabatic invariant); the work done on the mirror is the
+energy the wave gives up. What is tested is whether the theory's tick, with the shortened link, does this on its cells.
+
+**Model.** Cells on a line with the neighbour pull (strength one half per unit link, the tick of rounds 20 to 25, run in
+small sub-steps of one twentieth of a tick so the wall's motion is smooth); a mirror wall at a position x between
+cells, its link to the last cell of length ℓ shortened in proportion (pull one half over ℓ); the wall feels the change
+in that link's stored energy as it moves. When the wall passes a cell, the cell joins or leaves its box with the value
+that keeps the link's energy unchanged. The wall's position may be any fraction: this is *adapted*, since the theory
+puts walls on whole cells.
+
+**The tests (committed on their own before any result below).**
+
+1. *W1, the energy goes into the wall.* A box of 40 cells holds its lowest pattern; its left wall is fixed, its right
+   wall free with nothing beyond it, inertia M = 10 000 times the pattern's energy. Let it run until the wall reaches
+   60 cells. Pass if all three hold: the total of field and wall energy is kept within half a percent; the field
+   energy times the box width is kept within 2 % (the count kept, round 78's argument); and the share of the count in
+   the lowest pattern stays at least 98 %.
+2. *W2, a free wall finds the balance.* Two boxes between fixed walls 121 cells apart share one free wall, each holding
+   its lowest pattern, with counts one to one (wall released at 50; balance at the middle, 60.5) and four to one
+   (released at 70; balance where the widths are two to one, 80.7). Pass if, over the run, the wall's time-averaged
+   position is within one cell of the balance in both cases. Its swing is reported, not tested: nothing in the tick
+   removes energy, so it is expected to swing about the balance, not stop.
+3. *What follows.* If W1 and W2 pass, the push and the balance point are derived from the pull, given the wall's
+   inertia, and round 78's cell-shape result (close packing over cubes, under the levels picture) rests on the push
+   instead of an assumed rule. Settling to rest is not tested; it would need a way for the swing's energy to leave.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
