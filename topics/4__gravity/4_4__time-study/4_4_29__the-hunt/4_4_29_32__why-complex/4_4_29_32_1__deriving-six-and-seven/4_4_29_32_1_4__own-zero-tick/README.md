@@ -3490,6 +3490,9 @@ cosmology and beta decay give only upper bounds. Pass window: when Σ is measure
 of the rule's value. Before that, the prediction must also be consistent with what is measured: if the rule's Σ falls
 below the smallest sum the measured splittings allow, the prediction is already excluded and stays recorded as a miss.
 
+*Computed from the rule before the measured splittings were looked up:* the rule's masses stand 1 : 206.77 : 3477.47, so
+its splitting ratio is r = 0.003535.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
