@@ -15,6 +15,7 @@
   (numbers) the order is forgotten, so the scalar composite is a lossy shadow of
   the free one.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace PathNames
 
@@ -27,7 +28,7 @@ def circ (k a b : R) : R := a + b + k * a * b
 
 /-- k = 1: the circle operation is associative in any ring. -/
 theorem circ_one_assoc (a b c : R) : circ 1 (circ 1 a b) c = circ 1 a (circ 1 b c) := by
-  unfold circ; grind
+  unfold circ; constructive_noncomm_ring
 
 /-- **The whole landscape of a chain.** Four steps composed: every ordered
     sub-chain (15 of them) appears exactly once, in its original order. -/
@@ -35,20 +36,20 @@ theorem chain4_landscape (a b c d : R) :
     circ 1 (circ 1 (circ 1 a b) c) d =
       (a + b + c + d) + (a*b + a*c + a*d + b*c + b*d + c*d)
       + (a*b*c + a*b*d + a*c*d + b*c*d) + a*b*c*d := by
-  unfold circ; grind
+  unfold circ; constructive_noncomm_ring
 
 /-- **The dial as dilation.** Three steps with dial k: a sub-chain of length m is
     weighted by k^(m−1). k = 0 keeps only the single steps (the plain sum). -/
 theorem chain3_dial (k a b c : R) :
     circ k (circ k a b) c =
       (a + b + c) + k * (a*b + a*c + b*c) + k * k * (a*b*c) := by
-  unfold circ; grind
+  unfold circ; constructive_noncomm_ring
 
 /-- **Order is kept, scaled by k.** Swapping two steps changes the composite by
     k times their commutator, so nothing about order is lost unless k = 0 or the
     steps commute. -/
 theorem circ_swap (k a b : R) : circ k a b - circ k b a = k * (a * b - b * a) := by
-  unfold circ; grind
+  unfold circ; constructive_noncomm_ring
 
 end
 

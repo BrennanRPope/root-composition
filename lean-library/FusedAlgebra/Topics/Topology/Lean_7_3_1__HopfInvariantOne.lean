@@ -121,7 +121,7 @@ theorem le_of_dvd_two_pow_odd {n e u : Nat} (h : 2 ^ n ∣ 2 ^ e * (2 * u + 1)) 
   obtain ⟨c, hc⟩ := h1
   rw [Nat.pow_succ, Nat.mul_assoc] at hc
   have := Nat.eq_of_mul_eq_mul_left (Nat.pow_pos (by decide : 0 < 2)) hc
-  omega
+  exact WholeNumberFacts.two_mul_add_one_ne_two_mul u c this
 
 /-- 2^k ≥ k + 3 once k ≥ 3. -/
 theorem pow_ge (k : Nat) (hk : 3 ≤ k) : k + 3 ≤ 2 ^ k := by
@@ -205,14 +205,14 @@ theorem two_pow_dvd_of_mul_odd : ∀ (n : Nat) (x y : Int), IsOdd y → (2 : Int
     obtain ⟨m, rfl⟩ := hy
     obtain ⟨c, hc⟩ := h
     have hx2 : x % 2 = 0 := by
-      rcases Int.emod_two_eq x with hx | hx
+      rcases WholeNumberFacts.Int.emod_two_eq x with hx | hx
       · exact hx
       · exfalso
         have hx' : x = 2 * (x / 2) + 1 := by constructive_linarith_cases
         rw [Int.pow_succ] at hc
         have : 2 * (2 * (x / 2) * m + x / 2 + m) + 1 = 2 * (2 ^ n * c) := by
           rw [hx'] at hc; constructive_arith
-        omega
+        exact WholeNumberFacts.Int.two_mul_add_one_ne_two_mul _ _ this
     have hx' : x = 2 * (x / 2) := by constructive_linarith_cases
     have : (2 : Int) ^ n ∣ (x / 2) * (2 * m + 1) := by
       refine ⟨c, ?_⟩

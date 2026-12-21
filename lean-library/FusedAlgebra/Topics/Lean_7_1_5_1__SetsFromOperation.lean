@@ -208,7 +208,7 @@ theorem ones_compose (n : Nat) : (List.replicate n (1 : Nat)).foldr circ 0 = 2 ^
 
 /-- **The undo at dial 1:** a ◯ x = c exactly when (1 + a)(1 + x) = 1 + c. -/
 theorem undo_iff (a x c : Nat) : a ◯ x = c ↔ (a + 1) * (x + 1) = c + 1 := by
-  rw [← circ_lift']; omega
+  rw [← circ_lift']; exact Nat.add_right_cancel_iff.symm
 
 /-- **The undo exists exactly when the groups come out even:** some x has a ◯ x = c iff 1 + a divides
 1 + c. -/

@@ -640,10 +640,10 @@ number on this page.
   of nonzero factors, and that falls back on field reasoning (d = 0 would force 1 = 0 or break a hypothesis);
   division that tries the ties first when the facts in order stall; and exponents worked out by evaluation
   (`d ^ (0 + 1)`). New supporting facts: `OrderedFieldFacts.ne_zero_of_mul_eq` and `eq_zero_of_eq_sub_mul`.
-  Left on the list: the support-count gap's dichotomy (`support_count_gap`) splits on whether an unbounded search
-  finds anything, which needs excluded middle; its two branches are proved separately and are choice-free. The
-  doubling map's bit-shift fact (`doubling_shift`) is stated with core Lean's `Nat.testBit`, whose bitwise
-  definition uses well-founded recursion.
+  Left on the list then: the support-count gap's dichotomy (`support_count_gap`) splits on whether an unbounded
+  search finds anything, which needs excluded middle; and the doubling map's bit-shift fact (`doubling_shift`) was
+  stated with core Lean's `Nat.testBit`, whose bitwise definition uses well-founded recursion. Both were restated on
+  Dec 21, 2026 (see below).
 - **The shapes branch, and a Gröbner step in the field prover** (2314 → 2170). The hypersphere, cube-simplex, several
   waves, rule breakers and shape directions pages moved to `Moves.Fraction` and the choice-free provers; the two
   toric chart pages (P² and P¹ × P¹) dropped `simp_all` and `classical` for case-by-case proofs that settle each
@@ -763,6 +763,30 @@ number on this page.
   lemmas: the holomorphic gluing page uses `OrderedFieldFacts.inv_mul_rev`, the conventions page
   `OrderedFieldFacts.mul_ne_zero`, and the reflection-positivity page builds its two sign facts from
   `OrderedFieldFacts.mul_pos` and `mul_nonneg` with the linear prover.
+- **The Fermat pages' whole-number steps** (251 → 226). `WholeNumberFacts` gained the facts those pages took from
+  core Lean: coprime powers (`Coprime.pow`, `Coprime.pow_right`), a positive number's gcd is positive, aⁿ ∣ bⁿ exactly
+  when a ∣ b for n ≠ 0 (whole and signed), and for a > 1 equal powers have equal exponents. Each keeps core's name
+  and arguments, and the Fermat and logic pages now use them.
+- **Two theorems restated, by the maintainer's decision** (226 → 224). `support_count_gap` claimed that every set built
+  over atoms is on one side of the count gap. That either-or asks whether an endless search finds anything, which
+  needs excluded middle, so it now states each side's consequence on its own: if supports stop, the count is at
+  most polynomial; if they keep occurring, it is exponential at the middle. This says less than before: that every
+  set falls on one side is no longer claimed, so "a half-exponential count belongs to no set" now holds for sets
+  whose supports are known to stop or known to keep occurring. No other theorem used the old either-or. The doubling
+  map's bit shift, `doubling_shift`, is now stated with the page's own `binaryDigit` (built by halving, one step at
+  a time) and 2·x in place of core Lean's `Nat.testBit` and x <<< 1; it says the same thing.
+- **Seventy-one more, page by page (224 → 153).** Ring identities that still used `grind` (path names, fresh look,
+  the Riemann counting pages, Hückel and Möbius counts, congruence monoids, the Tate operator) now go through the
+  constructive provers, with the noncommutative one for the path-name chains. Parity steps use two new whole-number
+  facts, `succ_mod_two_of_mod_two_eq_zero` and `succ_mod_two_of_mod_two_eq_one`, and `two_mul_add_one_ne_two_mul`
+  (an odd number is never even) for whole and signed numbers, in place of `omega`; this clears Hopf invariant one,
+  the dial-zero unique splitting and the XOR fold. Matches with a catch-all case now list their cases (the many-cell
+  dot product, the both-part of an alignment), and bounded integer searches read a finite table with `decide` (the
+  Beraha numbers on the Lee–Yang cluster page). Three statements now name the characteristic: the logistic fold
+  (`fold_eq`, `logistic_fold`, `logistic_iter_fold`) and the two new-force ratios `vector_over_tensor` and
+  `every_rung_four_thirds` assume a field of characteristic zero, as their pages' sections and the original
+  statements over the reals already did. In characteristic 2 these identities hold only by a case split on whether
+  2 = 0, which needs excluded middle; no use of them is in characteristic 2.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

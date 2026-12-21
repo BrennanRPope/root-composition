@@ -143,6 +143,18 @@ theorem Coprime.pow_left {m k : Nat} (n : Nat) (H1 : Coprime m k) : Coprime (m ^
   | zero => exact coprime_of_combination (x := 1) (y := 0) (by rw [Nat.pow_zero, Int.natCast_one]; constructive_ring)
   | succ n ih => rw [Nat.pow_succ]; exact Coprime.mul ih H1
 
+/-- Coprime to m, then coprime to every power of m. -/
+theorem Coprime.pow_right {k m : Nat} (n : Nat) (H : Coprime k m) : Coprime k (m ^ n) :=
+  Coprime.symm (Coprime.pow_left n (Coprime.symm H))
+
+/-- Coprime numbers have coprime powers. -/
+theorem Coprime.pow {k l : Nat} (m n : Nat) (H : Coprime k l) : Coprime (k ^ m) (l ^ n) :=
+  Coprime.pow_right n (Coprime.pow_left m H)
+
+/-- The gcd with a positive number is positive. -/
+theorem gcd_pos_of_pos_left {m : Nat} (n : Nat) (h : 0 < m) : 0 < gcd m n :=
+  Nat.pos_of_ne_zero fun e => Nat.ne_of_gt h (Nat.eq_zero_of_zero_dvd (e ▸ gcd_dvd_left m n))
+
 /-! ## 4. The first n whole numbers have no repeats -/
 
 /-- The list 0, 1, …, n − 1 has no repeats (core's `List.nodup_range` reaches choice). -/
@@ -181,6 +193,25 @@ theorem strong_induction {P : Nat → Prop} (h : ∀ n, (∀ m, m < n → P m) �
   have key : ∀ N m, m < N → P m := fun N => Nat.rec (fun m hm => absurd hm (Nat.not_lt_zero m))
     (fun _ ih m hm => h m fun k hk => ih k (Nat.lt_of_lt_of_le hk (Nat.le_of_lt_succ hm))) N
   key (n + 1) n (Nat.lt_succ_self n)
+
+/-- An odd whole number is never even: 2a + 1 ≠ 2b (compare remainders on division by 2). -/
+theorem two_mul_add_one_ne_two_mul (a b : Nat) : 2 * a + 1 ≠ 2 * b := by
+  intro h
+  have h1 : (1 + 2 * a) % 2 = (2 * b) % 2 := by rw [Nat.add_comm]; exact congrArg (· % 2) h
+  rw [Nat.add_mul_mod_self_left, Nat.mul_mod_right] at h1
+  exact absurd h1 (by decide)
+
+/-- One step flips the parity: an even n is followed by an odd n + 1. -/
+theorem succ_mod_two_of_mod_two_eq_zero {n : Nat} (h : n % 2 = 0) : (n + 1) % 2 = 1 := by
+  have hq := Nat.mod_add_div n 2
+  rw [h] at hq
+  rw [← hq, show 0 + 2 * (n / 2) + 1 = 1 + 2 * (n / 2) by constructive_arith, Nat.add_mul_mod_self_left]
+
+/-- One step flips the parity: an odd n is followed by an even n + 1. -/
+theorem succ_mod_two_of_mod_two_eq_one {n : Nat} (h : n % 2 = 1) : (n + 1) % 2 = 0 := by
+  have hq := Nat.mod_add_div n 2
+  rw [h] at hq
+  rw [← hq, show 1 + 2 * (n / 2) + 1 = 0 + 2 * (n / 2 + 1) by constructive_arith, Nat.add_mul_mod_self_left]
 
 /-! ## 6. Signed whole numbers: the gcd of two integers
 
@@ -231,6 +262,59 @@ theorem pow_gcd_pow (n m k : Nat) : gcd (n ^ k) (m ^ k) = gcd n m ^ k := by
       exact Nat.eq_of_mul_eq_mul_left hg (this.symm.trans (Nat.mul_one g).symm)
     have hc : Coprime (a ^ k) (b ^ k) := Coprime.symm (Coprime.pow_left k (Coprime.symm (Coprime.pow_left k hcop)))
     rw [ha, hb, Nat.mul_pow, Nat.mul_pow, gcd_mul_left, show gcd (a ^ k) (b ^ k) = 1 from hc, Nat.mul_one]
+
+/-- a ∣ b gives aⁿ ∣ bⁿ. -/
+theorem pow_dvd_pow_of_dvd {a b : Nat} (h : a ∣ b) : ∀ n, a ^ n ∣ b ^ n
+  | 0 => Nat.dvd_refl 1
+  | n + 1 => by rw [Nat.pow_succ, Nat.pow_succ]; exact Nat.mul_dvd_mul (pow_dvd_pow_of_dvd h n) h
+
+/-- For n ≠ 0, aⁿ ∣ bⁿ exactly when a ∣ b: divide both by their gcd, and the coprime parts' powers can only divide
+    when the first part is 1. -/
+theorem pow_dvd_pow_iff {a b n : Nat} (hn : n ≠ 0) : a ^ n ∣ b ^ n ↔ a ∣ b := by
+  constructor
+  · intro h
+    match Nat.eq_zero_or_pos (gcd a b) with
+    | .inl hg =>
+      have ha : a = 0 := Nat.eq_zero_of_zero_dvd (hg ▸ gcd_dvd_left a b)
+      have hb : b = 0 := Nat.eq_zero_of_zero_dvd (hg ▸ gcd_dvd_right a b)
+      rw [ha, hb]; exact Nat.dvd_refl 0
+    | .inr hg =>
+      obtain ⟨a', ha⟩ := gcd_dvd_left a b
+      obtain ⟨b', hb⟩ := gcd_dvd_right a b
+      generalize hgdef : gcd a b = g at ha hb hg
+      have hcop : gcd a' b' = 1 := by
+        have := gcd_mul_left g a' b'
+        rw [← ha, ← hb, hgdef] at this
+        exact Nat.eq_of_mul_eq_mul_left hg (this.symm.trans (Nat.mul_one g).symm)
+      have h' : a' ^ n ∣ b' ^ n := by
+        rw [ha, hb, Nat.mul_pow, Nat.mul_pow] at h
+        exact Nat.dvd_of_mul_dvd_mul_left (Nat.pow_pos hg) h
+      have hc : gcd (a' ^ n) (b' ^ n) = 1 := Coprime.pow n n hcop
+      have h1 : a' ^ n ∣ 1 := hc ▸ dvd_gcd (Nat.dvd_refl _) h'
+      obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hn
+      have ha1 : a' ∣ 1 := Nat.dvd_trans (by rw [hk, Nat.pow_succ]; exact Nat.dvd_mul_left a' _) h1
+      rw [ha, hb, Nat.dvd_one.mp ha1, Nat.mul_one]; exact Nat.dvd_mul_right g b'
+  · intro h; exact pow_dvd_pow_of_dvd h n
+
+/-- For a > 1, a larger exponent gives a larger power. -/
+theorem pow_lt_pow_right {a m n : Nat} (ha : 1 < a) (h : m < n) : a ^ m < a ^ n := by
+  induction n with
+  | zero => exact absurd h (Nat.not_lt_zero m)
+  | succ n ih =>
+    have hp : 0 < a ^ n := Nat.pow_pos (Nat.lt_trans Nat.zero_lt_one ha)
+    have h2 : a ^ n * 2 ≤ a ^ n * a := Nat.mul_le_mul_left (a ^ n) ha
+    rw [Nat.pow_succ]
+    match Nat.lt_or_eq_of_le (Nat.le_of_lt_succ h) with
+    | .inl h' => have := ih h'; constructive_linarith
+    | .inr h' => subst h'; constructive_linarith
+
+/-- For a > 1, equal powers have equal exponents. -/
+theorem pow_right_inj {a m n : Nat} (ha : 1 < a) : a ^ m = a ^ n ↔ m = n :=
+  ⟨fun h => match Nat.lt_trichotomy m n with
+    | .inl hl => absurd h (Nat.ne_of_lt (pow_lt_pow_right ha hl))
+    | .inr (.inl he) => he
+    | .inr (.inr hg) => absurd h (Nat.ne_of_gt (pow_lt_pow_right ha hg)),
+   fun h => h ▸ rfl⟩
 
 namespace Int
 
@@ -381,6 +465,17 @@ theorem emod_two_eq (x : _root_.Int) : x % 2 = 0 ∨ x % 2 = 1 := by
   have h0 := _root_.Int.emod_nonneg x (show (2 : _root_.Int) ≠ 0 by decide)
   have h1 := _root_.Int.emod_lt_of_pos x (show (0 : _root_.Int) < 2 by decide)
   constructive_arith
+
+/-- An odd integer is never even: 2a + 1 ≠ 2b (compare remainders on division by 2). -/
+theorem two_mul_add_one_ne_two_mul (a b : _root_.Int) : 2 * a + 1 ≠ 2 * b := by
+  intro h
+  have h1 : (1 + 2 * a) % 2 = (2 * b) % 2 := by rw [_root_.Int.add_comm]; exact congrArg (· % 2) h
+  rw [_root_.Int.add_mul_emod_self_left, _root_.Int.mul_emod_right] at h1
+  exact absurd h1 (by decide)
+
+theorem pow_dvd_pow_iff {a b : _root_.Int} {n : Nat} (hn : n ≠ 0) : a ^ n ∣ b ^ n ↔ a ∣ b := by
+  rw [← _root_.Int.natAbs_dvd_natAbs, ← _root_.Int.natAbs_dvd_natAbs, _root_.Int.natAbs_pow, _root_.Int.natAbs_pow]
+  exact WholeNumberFacts.pow_dvd_pow_iff hn
 
 end Int
 
