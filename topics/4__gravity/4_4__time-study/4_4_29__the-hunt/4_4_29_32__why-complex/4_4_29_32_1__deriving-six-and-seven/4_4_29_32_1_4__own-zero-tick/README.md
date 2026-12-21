@@ -3538,6 +3538,39 @@ at about nine twentieths and about a quarter of two ninths), and, for neutrinos,
 that gets those from something the families already carry (their charges, fillings or colour), fixed before
 comparing, would face the same scorecard.
 
+## Round 70: Coulomb's law from the centre's turn? (Dec 21, 2026)
+
+The question: with charge read as the colour centre's turn (round 66), can Coulomb's law, a force between two charges
+falling as the inverse square of their distance and proportional to the product of the charges, be derived from the
+theory's own pieces, or only placed in it?
+
+**What the repo already has.** Page 4.2.4 (Part N) found the inverse square is Gauss's law restated: a conserved flux
+through a growing box in three dimensions, with the three dimensions and the conservation put in. Page 4.2.4.1 found
+three dimensions is the one setting where its pictures agree, not a derivation of three. Page 4.4.29.18 found that
+clocks pulled only toward their neighbours settle, around a knot, into the steady state of the grid's neighbour
+average (the Laplace equation), whose slope falls as 1/r² on a three-dimensional grid, for gravity's clocks. The
+discrete fundamental theorem of calculus is proved (proof index P0385). Nothing on Coulomb's law itself.
+
+**The tests, fixed before computing (committed on their own before any result below).** Known: Coulomb's law, Gauss's
+law (1813), and that a neighbour-average steady state on a grid has a field falling as one over the distance to the
+power D − 1 in D dimensions (lattice Green's functions).
+
+1. *K1, the source is conserved.* Charge as the centre's turn read up the helix adds over disjoint fillings
+   (`helix_turn_adds_and_wraps_to_centre`), so a cell holding charge q is a source of fixed strength. Pass if that
+   result already gives it (no new piece).
+2. *K2, Gauss on the grid, exactly.* Spread the source by the neighbour pull of axiom 3 (each cell's value moves toward
+   its neighbours' average) on a three-dimensional cubic grid and let it settle. Pass if the net outward flux through
+   every cube shell around the source equals q exactly, from the discrete fundamental theorem of calculus along each
+   grid line, one argument for every shell size.
+3. *K3, the inverse square.* Pass if (a) the average outward field over the shell of half-width r is exactly
+   q / (6(2r + 1)²) for every r, and (b) along an axis the field's log-slope lies between −2.05 and −1.95 for r from
+   6 to 15 cells, on a grid of 81 cells a side.
+4. *K4, the dimension.* The same on a two-dimensional grid: pass as a bound if the slope is −1 there, so the power is
+   D − 1 and the dimension is an input.
+5. *K5, the inputs.* Mark each input to Coulomb's law derived, partly derived, chosen or measured: the charge as
+   source, its conservation, the neighbour pull, the steady state, superposition, three dimensions, the force on a
+   second charge as charge times field, and the coupling constant.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
