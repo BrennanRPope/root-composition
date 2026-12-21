@@ -90,3 +90,14 @@ whole = abs(ratio - round(ratio)) < 0.01 and round(ratio) != 4
 print("  G2: swing energy released 20 off over released 10 off: %.4f (smooth would be 4 for a spring) -> %s"
       % (ratio, "passes: whole steps" if whole else "FAILS: the swing comes in any size, no whole count, no colour"))
 print("  G3: recorded, not computed: the wall has a mass, put in by hand in round 79; a gluon has none -> FAILS")
+
+print("\n== Rerun after S1's miss, reported apart: the swing's reach, swing by swing ==")
+print("  (S1 to S3 averaged over a starting period estimated at %.0f ticks; the measured period, swing_freq.py, is"
+      " about 4400, so each window held about one and a half swings)" % out["S1"]["T0"])
+c = out["S1"]; t, x = c["t"], c["x"]
+win = max(1, int(200 / (100 * DT)))
+xs = np.convolve(x, np.ones(win) / win, mode="valid")
+m = xs.mean(); up = np.where((xs[:-1] < m) & (xs[1:] >= m))[0]
+reach = [xs[up[i]:up[i + 1]].max() - xs[up[i]:up[i + 1]].min() for i in range(len(up) - 1)]
+print("  S1 swing reach (high to low) for each whole swing: %s" % ", ".join("%.2f" % r for r in reach))
+print("  last two over first two, in energy (reach squared): %.4f" % (np.mean(np.square(reach[-2:])) / np.mean(np.square(reach[:2]))))
