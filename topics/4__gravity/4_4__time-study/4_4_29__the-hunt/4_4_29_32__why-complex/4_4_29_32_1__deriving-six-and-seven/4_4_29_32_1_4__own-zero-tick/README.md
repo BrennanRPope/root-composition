@@ -4894,6 +4894,31 @@ into the loop and partly along it, like a helix, with the split fixed by somethi
 real candidate; the needed split is about one eight-hundredth sideways. The cosmic-background coincidence is a
 separate, testable question about whether the gap varies over the year.
 
+## Round 87: can a helix set the loop speed? (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: round 86 found that the Thomas turn of something going round a loop tilts the phase the way the muon
+needs, but only at a loop speed of about 376 km/s, while light's own speed gives an infinite tilt. Could light that
+mostly runs along a helix, and goes only partly round, set that speed, with the helix's pitch fixed by the theory?
+
+**Which speed goes into the turn (fixed first).** The Thomas turn per loop is the area that the velocity's loop
+encloses on the saddle-shaped space of velocities. A helix's velocity traces a circle at a fixed speed along the axis.
+Boosting along the axis is a symmetry of that space, so the area is the same as for a plain circle seen from the frame
+that rides along the axis, where the speed round is the round part times γ of the along part. For light, whose total
+speed is light's, that speed round comes out at exactly light's, whatever the pitch. So the prediction is that the
+helix alone doesn't help light: the tilt stays infinite.
+
+**The tests (committed on their own before any result below).**
+
+1. *H1, light on a helix.* Compute the turn per loop directly, as an area on the space of velocities, for total speeds
+   approaching light's and pitches from shallow to steep. Pass ("the helix gives light a finite tilt") if it stays
+   finite as the total speed reaches light's at any fixed pitch.
+2. *H2, the theory's own helix.* The theory's helix is time's: a phase turning while moving forward in time. Its axis
+   is time, not a direction in space, so motion along it is not a velocity and leaves no Thomas turn; a turn round it
+   at light's speed gives an infinite one. Pass if either reading gives the needed change of minus 7.9 parts in ten
+   million with no number put in.
+3. *H3, recorded as a fit, not a test.* For a total speed below light's, the pitch that gives 376 km/s in the axial
+   frame, to show what would have to be chosen.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
