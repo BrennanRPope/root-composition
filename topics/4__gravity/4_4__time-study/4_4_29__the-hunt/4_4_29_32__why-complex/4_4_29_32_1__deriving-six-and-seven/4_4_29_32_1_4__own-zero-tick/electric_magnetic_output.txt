@@ -1,0 +1,16 @@
+== E1: whole-number levels at cells ==
+  faces with nonzero circulation: 0 of 648
+  sources at cells range from -472 to 444 over 180 different values: whatever the levels give, no unit forced
+  total of sources over the wrapped grid: 0
+
+== M1: random turns on links ==
+  every cube's six face turns add to whole turns: True
+  counts in cubes: -2: 3, -1: 46, +0: 116, +1: 50, +2: 1
+  total over the wrapped grid: 0
+
+== D1: the count in a box of cubes equals the face turns leaving it ==
+  50 random boxes: count inside equals boundary face turns in whole turns: True
+
+== Q1: which is whole by itself ==
+  magnetic counts: whole by construction (turns are defined up to whole turns)
+  electric sources: any amount; whole only if something else counts them, as round 65's filled slots do

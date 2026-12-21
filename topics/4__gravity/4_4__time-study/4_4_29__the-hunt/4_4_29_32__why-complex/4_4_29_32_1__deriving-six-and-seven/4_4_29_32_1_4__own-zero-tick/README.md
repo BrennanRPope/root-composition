@@ -3823,6 +3823,143 @@ direction of the source's pull minus the sink's before any result was taken. *Kn
 would make charge one count. Deriving that the turn points among the three space directions, from core result 2.9's
 own construction, would make the point count the theory's own.
 
+## Round 74: why one count is electric and the other magnetic (Dec 21, 2026)
+
+The question: round 70's charge is a source of a field, as an electric charge is; round 73's hedgehog count is a
+wrapping over a shell, as a magnetic monopole's is. What in the theory makes the two kinds, and are they one thing
+seen two ways?
+
+**The idea under test, fixed before computing.** Round 72 split a value's lift into a stretch, a plain level, and a
+turn, defined only up to whole turns. On a grid of cells there are two places a count can sit. (E) A level at each
+cell: its drops along the links have no circulation round any face, and what they send out of a cell can be any
+amount, a source at the cell, as an electric charge is. (M) A turn on each link: round each face the turns add to a
+face turn, read as its smallest turn; round each cube the six face turns add to a whole number of full turns, a count
+in the cube, as a magnetic monopole is. The two sit on the grid and on its dual (cells and cubes), the swap behind
+electric-magnetic duality on a lattice.
+
+**The tests (committed on their own before any result below).** Known: on a lattice, d∘d = 0 (a gradient has no
+curl, a curl has no divergence); compact lattice gauge theory finds monopoles as whole-number counts in cubes (DeGrand
+and Toussaint, 1980); Dirac's condition ties the two charges' sizes.
+
+1. *E1, a level makes electric sources.* With whole-number levels on a grid, pass if the drops round every face add
+   to zero exactly, and the amount sent out of a cell takes values that are not forced to any step.
+2. *M1, turns make magnetic counts.* With random turns on the links, pass if every cube's six face turns add to a
+   whole number of full turns, with nonzero counts occurring, and the counts over the whole of a closed (wrapped-round)
+   grid add to zero.
+3. *D1, the swap.* Pass if the cube counts of M1, read on the dual grid (one point per cube), are sources of the face
+   turns exactly as E1's cell sources are of the link drops: the count in any box of cubes equals the face turns
+   leaving the box, in whole turns.
+4. *Q1, which is whole by itself.* Pass as a reading if M1's counts are whole by construction while E1's sources are
+   whole only when something else makes them so, such as round 65's count of filled slots.
+
+**Result. The two kinds are the two places a count can sit on a grid: an electric charge is a source of a level's
+drops, sitting on a cell and taking whatever size the levels give; a magnetic charge is the turns' wrap round a cube,
+sitting on a point of the dual grid and always a whole number. Swapping the grid for its dual swaps the two, which is
+the lattice form of electric-magnetic duality; the theory supplies the level and the turn (round 72's split), and the
+rest is known lattice math.** With whole-number levels at the cells of a wrapped grid, the drops round every one of
+648 faces add to exactly zero, and what cells send out takes 180 different values from −472 to 444, with no unit
+forced (E1 passes, [electric_magnetic.py](electric_magnetic.py)). With random turns on the links, read each face's
+turn as its smallest turn, and the six faces of every cube add to a whole number of full turns: counts from −2 to +2
+appear, and they add to zero over the whole grid (M1 passes). The count in any box of cubes equals the face turns
+leaving it, in whole turns, for 50 random boxes: the cube counts are sources on the dual grid exactly as cells are on
+the grid (D1 passes). The magnetic counts are whole by construction, since a turn is only defined up to whole turns;
+an electric source is whole only when something else counts it, as round 65's filled slots do (Q1 passes as a
+reading).
+
+![Left: what each cell sends out from a level's drops, spread over many sizes; right: the face turns round each cube,
+always a whole number of turns, from minus two to plus two](figures/electric_magnetic.png)
+
+278. **A level's drops have no curl, and their sources can be any size.** No face circulates; cell sources take 180
+     values ([electric_magnetic_output.txt](electric_magnetic_output.txt)).
+     *Picture:* the blue spread.
+279. **Turns wrap cubes in whole numbers.** Every cube's face turns add to whole turns; the counts total zero.
+     *Picture:* the red bars on whole numbers.
+280. **The swap.** A box's count equals the face turns leaving it, as a cell's source equals the drops leaving it.
+
+**Correction to round 72's picture.** Round 72 put charge in the turn because the turn can hold a winding. This round
+places it more sharply: windings of the turn make the magnetic kind, on cubes; the electric charge is round 65's count
+of filled slots, a label on a cell, which sources a level's drops. Round 71's sign rule is unchanged (a held count
+repels its like); what changes is where the count comes from.
+
+**Known vs new.** That a gradient has no curl and a curl no divergence (d∘d = 0), and that compact lattice gauge theory
+has whole-number monopoles in cubes (DeGrand and Toussaint, 1980), are known. Ours is the placement: the stretch and
+the turn of the lift as the two fields, and the colour count as the electric charge.
+
+**Misses kept.** *Dirac's condition* (the product of an electric and a magnetic charge is a whole number of a set
+size) is not reached: nothing here ties the colour count's size to the turn's. *Why monopoles are not seen* is not
+addressed.
+
+**What it could become.** Deriving Dirac's condition from the two counts living on a grid and its dual would tie
+charge's size to the turn's, and with it the coupling constant's form.
+
+## Round 75: how energy is stored in matter (Dec 21, 2026)
+
+The question: where does a piece of matter keep its energy, in the theory's own terms? The maintainer's picture is a
+planetary system in a moving equilibrium: something going round and round, steady, never settling and never running
+down. Two candidates from the pieces so far: the stretched springs of the field round a held count (rounds 70 and
+71), and the steady turning of a cell's clock hand (axiom 2's own zero turning, with a mass slowing its clock, round
+72).
+
+**The tests (committed on their own before any result below).** Known: the electron's rest energy is 0.511 MeV, the
+fine-structure constant about 1/137.036, ħc = 197.327 MeV·fm; experiments find the electron smaller than about
+10⁻³ fm (10⁻¹⁸ m); the classical electron radius, 2.82 fm, is the size at which pure field energy would match the
+rest energy; a charge going round in a classical orbit radiates and spirals in, the problem Bohr's whole-number
+orbits answered; E = hf (Planck, Einstein) and the electron's Compton frequency.
+
+1. *W1, energy in the springs.* The settled field of one count on the grid has spring energy ½q²G(0, 0), finite
+   only because cells have a size. Read the unit charge as the electron's (coupling fixed by the measured
+   fine-structure constant) and ask how large a cell must be for this energy to be the whole rest energy. Pass if that
+   size is below the measured bound, 10⁻³ fm; fail otherwise.
+2. *W2, a moving equilibrium that cannot run down.* A turn going round a loop of n cells, one whole turn in all, is a
+   kept count (round 72). Pass if random nudges to every link's turn smaller than a fixed gap (half a turn less one
+   n-th of a turn) never change the count, and some larger nudges do: the circulation can only change by a whole
+   step, never leak away bit by bit, unlike a classical orbit.
+3. *W3, the link to E = mc².* Mark what ties a mass's held clock level (round 72) to its energy: derived, a reading,
+   or measured.
+
+**Result. In the theory's pieces, matter cannot keep its rest energy only in the springs of its field, and the
+moving-equilibrium picture survives where the classical planet does not: a circulation counted in whole turns can
+change only by a whole step, so it cannot leak away bit by bit. What ties the circulation's rate to the energy, and
+sets the size of the unit, is still put in.** The settled field of one count has spring energy ½q²G(0, 0), with
+G(0, 0) = 0.2527 on an endless grid, the known lattice value ([matter_energy.py](matter_energy.py)). Read with the
+electron's charge, that is 2.29 MeV·fm divided by the cell size, so the springs alone would hold the electron's
+0.511 MeV only with cells 4.47 fm across, near the classical electron radius (2.82 fm) and 4,500 times the measured
+bound on the electron's size. With cells at that bound the springs would hold 2,286 MeV. So field energy alone fails
+(W1 fails), the old classical electron problem, now seen on the theory's grid.
+
+The moving equilibrium was tested as a whole turn going round a loop of cells. The test as fixed nudged each step of
+the loop on its own, and failed: n steps nudged independently need not add to whole turns at all, so that test broke
+the loop rather than testing it (W2 fails as written). Rerun with the nudges put on the cells' turns, so the loop
+stays a loop, every count is a whole number, nudges smaller than half of (a half turn less one n-th of a turn) never
+change it, and larger nudges do, in about three trials of four. A kept circulation changes only by whole steps. That
+is the theory's form of what Bohr's whole-number orbits did for the atom: a classical charge going round radiates and
+spirals in, because its motion can shrink by any small amount; a circulation counted in whole turns has no small
+amount to lose.
+
+![Left, on a log scale: the cell size the springs would need, 4.47 fm, against the classical electron radius, the
+proton's radius and the measured bound on the electron's size; right: a whole turn round a loop of 12 cells under
+small nudges to the cells always stays one turn, under large nudges it can change](figures/matter_energy.png)
+
+281. **Field energy alone fails.** One electron's springs need cells 4.47 fm across to hold 0.511 MeV
+     ([matter_energy_output.txt](matter_energy_output.txt)).
+     *Picture:* the red bar far above the green one.
+282. **The circulation is kept.** Nudges to the cells' turns below the gap never change a whole turn round a loop.
+     *Picture:* the single green bar.
+
+**The readings, marked (W3).** *Mass as a held clock level:* round 72, resting on pages 4.4.29.18 and 4.4.29.25
+(energy slows clocks). *Rest energy as a steady turning:* the maintainer's moving-equilibrium picture, here a reading:
+the clock hand turns steadily (axiom 2's own zero; how far per tick is proposed axiom 8, under review). *Energy
+proportional to the turning rate (E = hf), and the size of its unit:* not derived; Planck's constant is measured, as
+the coupling is. *The whole-step protection:* derived (W2's rerun) for a kept circulation.
+
+**Misses kept.** *W1 fails:* field energy cannot be all of an electron's rest energy on a grid finer than its
+measured size. *W2 fails as written:* a design error, nudging steps instead of cells; the rerun is reported apart,
+not counted as the fixed test's pass. *No number for the energy:* nothing here sets how much energy one whole turn
+carries.
+
+**What it could become.** If the energy of a kept circulation came out as the turning rate times a unit the theory
+fixes, the moving-equilibrium picture would give E = hf, and with the clock's slowing, E = mc², from the same turn.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -4270,7 +4407,7 @@ fillings, and the free-and-bound reading of Koide's cone, with its miss.
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py); round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py), [figure_electric_magnetic.py](figure_electric_magnetic.py), [figure_matter_energy.py](figure_matter_energy.py); round 75's energy: [matter_energy.py](matter_energy.py) with its `_output.txt`; round 74's counts: [electric_magnetic.py](electric_magnetic.py) with its `_output.txt`; round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
