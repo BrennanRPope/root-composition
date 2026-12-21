@@ -802,10 +802,14 @@ number on this page.
   translation dilation, the conventions' worked example and the casts of the sets page now read on `Moves.Fraction`
   instead of core `Rat` (same statements, on the choice-free fractions). The fuzzy Griffiths pinning reads list
   membership by its cases instead of deciding it (deciding membership of an integer goes through an order package
-  that reaches choice). The grouping gap and sizes of the octonions, the Jordan identity, the sedenion facts, the
+  that reaches choice). The grouping gap and sizes of the octonions, the Jordan identity, the sedenion facts and the
   3×3 dial homomorphism are still open for a different reason: they hold in every
   commutative ring, but the constructive ring prover's normal forms outgrow memory on them, so they wait on a leaner
   prover.
+- **Two more pages onto choice-free fractions (99 → 71).** The one-joint-zero page (the fifth-power placement on
+  Gaussian fractions and the all-or-nothing map) and the smooth-turn round of the turns-built page now read on
+  `Moves.Fraction`; their statements are unchanged, on the choice-free fractions. The all-or-nothing map reads its two
+  values by the size of 0 and of 1 (`qn_zero`, `qn_one_ne`) instead of simplifying with core fraction lemmas.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.
