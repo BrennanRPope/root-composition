@@ -1,0 +1,54 @@
+box of 41 points a side
+== F1: flux through closed surfaces, and the slope ==
+  face-centred  box of half-width 2: flux 1.0000000000
+  face-centred  box of half-width 5: flux 1.0000000000
+  face-centred  box of half-width 9: flux 1.0000000000
+  face-centred  slope along (1, 1, 0), 4 to 10 steps: -2.034, -2.026, -2.029, -2.042, -2.068, -2.113 -> FAILS
+  body-centred  box of half-width 2: flux 1.0000000000
+  body-centred  box of half-width 5: flux 1.0000000000
+  body-centred  box of half-width 9: flux 1.0000000000
+  body-centred  slope along (1, 1, 1), 4 to 10 steps: -2.075, -2.077, -2.109, -2.176, -2.288, -2.457 -> FAILS
+
+== F2: the settled response along a direction ==
+  face-centred  positive: True, falling: True
+  body-centred  positive: True, falling: True
+
+== F3: magnetic counts in the face-centred grid's tetrahedra and octahedra ==
+  216 tetrahedra: every count whole: True; counts seen [-1, 0, 1, 2]
+  62 octahedra: every count whole: True; counts seen [-2, -1, 0, 1, 2]
+
+== F4: a hedgehog over the surface of a large face-centred octahedron ==
+  hedgehog inside: 1.000000; hedgehog outside (at x = 20): -0.000000
+
+== F5: which grid is rounder (information) ==
+  face-centred   404 sites at 5 steps: spread of distance x potential 6.98%
+  body-centred   362 sites at 5 steps: spread of distance x potential 7.43%
+  cubic          350 sites at 5 steps: spread of distance x potential 4.75%
+
+== Rerun after the miss: a box twice as wide, so the edge sits farther from the window ==
+box of 81 points a side
+== F1: flux through closed surfaces, and the slope ==
+  face-centred  box of half-width 2: flux 1.0000000000
+  face-centred  box of half-width 5: flux 1.0000000000
+  face-centred  box of half-width 9: flux 1.0000000000
+  face-centred  slope along (1, 1, 0), 4 to 10 steps: -2.031, -2.020, -2.014, -2.011, -2.010, -2.009 -> passes
+  body-centred  box of half-width 2: flux 1.0000000000
+  body-centred  box of half-width 5: flux 1.0000000000
+  body-centred  box of half-width 9: flux 1.0000000000
+  body-centred  slope along (1, 1, 1), 4 to 10 steps: -2.059, -2.039, -2.029, -2.026, -2.026, -2.031 -> passes
+
+== F2: the settled response along a direction ==
+  face-centred  positive: True, falling: True
+  body-centred  positive: True, falling: True
+
+== F3: magnetic counts in the face-centred grid's tetrahedra and octahedra ==
+  216 tetrahedra: every count whole: True; counts seen [-1, 0, 1, 2]
+  62 octahedra: every count whole: True; counts seen [-2, -1, 0, 1, 2]
+
+== F4: a hedgehog over the surface of a large face-centred octahedron ==
+  hedgehog inside: 1.000000; hedgehog outside (at x = 20): -0.000000
+
+== F5: which grid is rounder (information) ==
+  face-centred   404 sites at 5 steps: spread of distance x potential 3.05%
+  body-centred   362 sites at 5 steps: spread of distance x potential 3.41%
+  cubic          350 sites at 5 steps: spread of distance x potential 2.68%
