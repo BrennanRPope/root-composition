@@ -60,7 +60,7 @@ Each would be unblocked once one claim it uses is proved. Proving that one first
 - **C81** waits on **C80**: Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no shared clock forces loop turns) and to renaming cells; smoothness and second order hold far above the cell; 4D follows from complex values (C82); fairness to sliding points holds exactly at first order on any grid, and fully only as the grid refines.
 - **C131** waits on **C130**: Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying size and zero divisors) and 7 parts has none; the operation's unit shell closes into a sphere only in 1, 2, 4 and 8 parts, the Hopf reading loses a frame's own zero of turn, and lowering k loses no dimension: gaining and losing dimensions hold in form, not derived.
 
-## 3. Open pages: 273 pages with a named gap
+## 3. Open pages: 274 pages with a named gap
 
 Each page marked O on the [tree](TREE.md) says what is missing near its top. Anyone may pick one up.
 
@@ -313,7 +313,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 6: 40 open pages</summary>
+<details><summary>Branch 6: 41 open pages</summary>
 
 - [6.1.1](../topics/6__big-problems/6_1_1__riemann/README.md) The Riemann hypothesis through Root Composition Theory
 - [6.1.1.1](../topics/6__big-problems/6_1_1__riemann/6_1_1_1__elliptic-object/README.md) Is there an elliptic object for zeta? (Riemann, second look)
@@ -350,6 +350,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 - [6.2.9.3.1](../topics/6__big-problems/6_2_9__granularity-dial/6_2_9_3__particles-on-dial/6_2_9_3_1__with-momentum/README.md) With momentum: particles move only while the net is warm
 - [6.2.9.3.1.1](../topics/6__big-problems/6_2_9__granularity-dial/6_2_9_3__particles-on-dial/6_2_9_3_1__with-momentum/6_2_9_3_1_1__two-entries/README.md) Two entries from no time direction: one entry can't hold a pull, two force no loss
 - [6.3](../topics/6__big-problems/6_3__yang-mills-gap/README.md) The Yang–Mills mass gap through Root Composition Theory
+- [6.3.1](../topics/6__big-problems/6_3__yang-mills-gap/6_3_1__confinement-frontier/README.md) Yang–Mills and quark confinement: what is proved, what is seen, what is open (Dec 20, 2026)
 - [6.4.1](../topics/6__big-problems/6_4_1__three-body/README.md) Three bodies on the 3-sphere: which orbits keep it, and finding orbits as minimums
 - [6.4.2](../topics/6__big-problems/6_4_2__three-body-word-formula/README.md) From an orbit's word to its start
 - [6.4.3](../topics/6__big-problems/6_4_3__three-body-order/README.md) Three bodies, looked at fresh with our own order tools

@@ -660,6 +660,7 @@ Since Dec 2, 2026 the Riemann hypothesis is not a goal here: it is taken as give
 | Code | Page | Links |
 |---|---|---|
 | **6.3-O** | Yang–Mills mass gap: gap only in the circle class, = −Δ; four ways a gap closes; 4D Yang–Mills sits at the end of the coupling line; not a lead. | [folder](topics/6__big-problems/6_3__yang-mills-gap/) |
+| ↳ **6.3.1-O** | Yang–Mills and quark confinement, a literature review (Dec 20, 2026): confinement is proved only on a coarse lattice, in two dimensions and in simpler cousin theories; four-dimensional existence was largely settled in autumn 2026 by two AI-produced constructions at short distances, with the mass gap and confinement still open; lattice simulations and six decades of null free-quark searches support it. The theory's colour shift is the centre of SU(3), the object the nearest theorems are stated in, so a Wilson loop built from it is the first lead. | [folder](topics/6__big-problems/6_3__yang-mills-gap/6_3_1__confinement-frontier/) |
 
 ### 6.4 Three bodies
 

@@ -132,6 +132,12 @@ Our tools show where a gap comes from and the four ways one can close, and the "
 
 ---
 
+## Follow-up
+
+- [6.3.1](6_3_1__confinement-frontier/README.md) (Dec 20, 2026): a literature review of where the Yang–Mills
+  problem and quark confinement stand, including the autumn 2026 constructions of four-dimensional Yang–Mills, and which
+  of the known routes to confinement the theory could follow.
+
 ## What this does not do
 
 - No estimate that survives the continuum limit, which is the whole difficulty. Nothing here is a step toward a proof.
