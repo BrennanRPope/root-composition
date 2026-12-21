@@ -2969,6 +2969,28 @@ read through the Standard Model.*
 comparing, would turn the near-miss into a test: if that step gave the tangent, the up and down twist would be a
 derived Cabibbo angle; if it gave the walk, this round stands as a bound.
 
+## Round 61: the cross term on a curved dial (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+
+The question, a working conjecture: two ninths is one third times two thirds, a product, and the operation's cross
+term k·a·b is a product too. Is the leptons' phase that cross term, multiplication on a curved surface, read as an
+angle the way a curved surface turns a direction carried round a patch (its excess, curvature times area)? And is it
+the same quarter-turn dial on which the tick's walk curls to one radian (round 54)?
+
+**The rule, fixed before computing (committed on its own before any number below was worked out).** The target, two
+ninths of a radian and the leptons' band 0.2222212 to 0.2222380 rad, is known, and so is round 59's finding that the
+across part of the two quark shares' meeting on the quarter-turn dial is two ninths.
+
+1. *The dial.* The quarter-turn dial, k = i (i² = −1), because it is the dial the theory already gives a tick (round
+   54), not one chosen for this round. On it a ∘ b = a + b + i·a·b: the cross term is i·a·b, a·b across.
+2. *The shares.* a = 1/3 and b = 2/3 (round 57's one-slot and two-slot pieces).
+3. *Readings of the cross term as an angle.* C1, walked (axiom 8's proposal): the across part a·b turns the hand a·b
+   radians. C2, spherical excess: a right triangle with legs a and b radians on the sphere of curvature one (|k|² = 1)
+   turns a direction carried round it by its excess E, with tan(E/2) = tan(a/2)·tan(b/2). C3, a curved patch: a patch a
+   wide in longitude and b high in latitude from the equator, and the other way round; on curvature one the turn round
+   it equals its area, a·sin b or b·sin a.
+4. *Pass.* The angle lands in the leptons' band. A reading that passes only because it was picked after seeing the
+   numbers is a forced fit.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
