@@ -4359,6 +4359,15 @@ the field energy. The swing is measured as the wall's energy of motion averaged 
    starting periods. Pass ("the settling undoes itself") if the swing falls below one quarter of its start and later
    comes back above one half.
 
+4. *A second question, added before computing: is the swinging wall a gluon?* A gluon carries the colour force
+   between quarks; between two quarks pulled apart, the colour field forms a tube whose energy grows in step with the
+   distance, and gluons are massless and carry colour. Three checks, fixed now. *G1, a tube:* pass if the push on the
+   wall is the same, within a fifth, for every displacement from 10 to 40 cells off the balance (energy growing in step
+   with distance, as in a tube). *G2, colour:* colour here is the centre's turn by thirds (rounds 65 and 66), a whole
+   count; pass if the swing comes in whole steps: two releases, 10 and 20 cells off the balance, giving swing energies
+   in a whole-number ratio other than the smooth ratio of four. *G3, no mass:* a gluon has none, and round 79 gave the
+   wall a mass by hand, so G3 fails by construction; it is recorded, not computed.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
