@@ -4113,6 +4113,51 @@ not derived; deriving it, or finding that it reduces to P1 or P2, would turn thi
 result is also what one expects of the densest packing in any dimension, so E8 would be the eight-dimensional
 analogue; nothing here was computed there.
 
+## Round 78: deriving the settling rule (Dec 21, 2026)
+
+The question: round 26 moved shared walls to wherever the total rest rate of the enclosures on either side is least,
+and said so plainly: a rule of settling assumed on top, since the tick doesn't move walls (round 25). Round 77 then
+found two fair principles near a count pointing at different grids, and the settling rule was the nearest place to
+look for which one space follows. Can the rule be derived from the tick, and does the derived rule decide round 77's
+split?
+
+**The argument to be tested (fixed first).** A box held by mirror walls keeps its wave in a standing pattern. (a) If a
+wall moves slowly, the tick keeps the wave's count, its energy over its rate (the action, a whole-number quantity in the
+quantum reading), so the energy follows the rate: E = J·ω(a). (b) The push on a wall is then the energy given up per
+cell the wall moves, −dE/da, at fixed count. (c) A shared wall is still where the pushes from its two sides are equal,
+J_a·ω′(a) = J_b·ω′(b), which, with a + b fixed, is exactly where the total J_a·ω(a) + J_b·ω(b) stops changing; the
+balance is stable where the total is least, because ω is convex. So "least total rest rate" would be "pushes balance",
+with the count of each box kept, not a new rule. Not derived by this: that a wall moves when the pushes differ (a wall's
+own response, its inertia), and that it comes to rest instead of swinging about the balance point (nothing in the tick
+removes energy).
+
+**Known before computing.** (a) is the adiabatic invariant of a slowly changed oscillator (Ehrenfest 1916; a piston
+with a standing wave, Rayleigh), and (b) and (c) are radiation pressure on a mirror and the balance of two such
+pressures. What is tested is whether the theory's own tick, on whole cells, keeps the count as a wall steps one cell at
+a time.
+
+**The tests (committed on their own before any result below).**
+
+1. *T1, the count is kept.* On a line of cells with the neighbour pull (the tick of rounds 20 to 25) and mirror walls,
+   start a box of 40 cells in its lowest pattern and move one wall out one cell at a time to 60 cells, waiting M ticks
+   between steps. Pass if, for the slowest M tried (2000 ticks per step), the share of the count in the lowest pattern
+   stays at least 98 %, and energy times width, E·a, stays within 2 % of its start (E ∝ 1/a, the continuum form of
+   ω(a)). The same run with M = 1 (a sudden move) is reported for contrast, not as a test.
+2. *T2, balance is least total.* With the tick's own rate for a box of a cells, ω(a) = 2 sin(π / (2(a + 1))), and
+   counts J_a, J_b, a shared wall in a row of 2·60 cells: pass if the cell where the pushes change sign is the cell of
+   least total, for J_a = J_b (the middle) and for J_a = 4·J_b (where the continuum form puts a/b = 2, from
+   J_a/a² = J_b/b²).
+3. *T3, does the derived rule decide the cell shape?* The derived rule acts on enclosures whose walls can move; the
+   grid itself is not such an enclosure. Fixed now: it can speak to the grid only if each grid cell is itself an
+   enclosure holding one count in its lowest pattern (the levels picture of round 26, an assumption, labelled). Under
+   that assumption the energy per cell is the cell's rest energy (its lowest rate, round 26) plus the field energy of
+   one count on that grid (round 77), the second weighted by the measured fine-structure constant (one over 137.036,
+   unproven: read through quantum electrodynamics). (i) Pass "close packing over cubes" if the rest-energy gap between
+   the cube and the better close-packed cell is at least ten times the field-energy gap that favours cubes.
+   (ii) Pass "rhombic dodecahedron or truncated octahedron" if, with round 26's rates redone on finer grids and
+   extrapolated to the smooth limit, the gap between the two is at least three times the spread between two
+   extrapolation fits. Otherwise the derived rule does not choose between them, and the round says so.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
