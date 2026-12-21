@@ -12,6 +12,7 @@
   4. A unit change moves the order dial's swap constant not at all (q is unit-free), while it
      moves k: the contrast the audit draws between q and k.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -68,7 +69,7 @@ theorem qint_pow (q : R) (n : Nat) : 1 + (q - 1) * qint q n = q ^ n := by
   | succ n ih =>
     simp only [qint]
     have hp : q ^ (n + 1) = q ^ n * q := Lean.Grind.Semiring.pow_succ q n
-    grind
+    constructive_arith
 
 /-- [n]_q is the n-fold ◯[q − 1] power of 1: the q of counting is the trace dial k = q − 1. -/
 theorem qint_is_circ_power (q : R) (n : Nat) : powOne (q - 1) n = qint q n := by
@@ -78,14 +79,14 @@ theorem qint_is_circ_power (q : R) (n : Nat) : powOne (q - 1) n = qint q n := by
     simp only [powOne, qint, ih]
     have h := qint_pow q n
     unfold circK
-    grind
+    constructive_arith
 
 /-! ## 4. q is unit-free, k is not -/
 
 /-- If two moves obey y·x = q·x·y, rescaling them (by scalars α, β) keeps the same q. -/
 theorem swap_constant_unit_free (q x y α β : R) (h : y * x = q * (x * y)) :
     (β * y) * (α * x) = q * ((α * x) * (β * y)) := by
-  grind
+  constructive_arith
 
 /-- k is not: in units λ times bigger the fused law's dial changes from k to k·λ
 (the repo's units_change_weight, restated here next to the q statement it contrasts with).

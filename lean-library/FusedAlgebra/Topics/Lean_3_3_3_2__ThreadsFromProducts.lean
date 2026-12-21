@@ -104,8 +104,8 @@ theorem reading_forced (m₀ m₁ : R) (hred : ∀ x : R, x * x = 0 → x = 0)
   have h1 := hchance 1 0 0 0
   have h2 := hchance 0 0 1 0
   constructor
-  · grind
-  · apply hred; grind
+  · constructive_arith
+  · apply hred; constructive_arith
 
 /-- 4. B's own table before A is read (real case): ρ = Tᵀ T. Then tr(ρ²) = (tr ρ)² − 2 (det T)². -/
 theorem bloch_before (t₀₀ t₀₁ t₁₀ t₁₁ : R) :
@@ -137,6 +137,6 @@ theorem setting_free (c s t₀₀ t₀₁ t₁₀ t₁₁ : R) (h : c * c + s * 
       = t₀₀ * t₀₁ + t₁₀ * t₁₁ ∧
     (c * t₀₁ + s * t₁₁) * (c * t₀₁ + s * t₁₁) + (-s * t₀₁ + c * t₁₁) * (-s * t₀₁ + c * t₁₁)
       = t₀₁ * t₀₁ + t₁₁ * t₁₁ := by
-  refine ⟨?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_⟩ <;> constructive_arith
 
 end ThreadsFromProducts

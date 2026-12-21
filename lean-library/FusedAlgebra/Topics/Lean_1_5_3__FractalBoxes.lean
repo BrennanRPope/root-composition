@@ -28,6 +28,9 @@
   * no_affine_half_pow2     the plain affine case.
   * hyper_twice             2^N - 1 + 1 = 2^N (hyperspace count bookkeeping).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+
 
 namespace FractalBoxes
 
@@ -39,19 +42,19 @@ dimension d (any rational) the same layer count is the generalized binomial
 coefficient C(d,k). -/
 
 /-- layer k of a box of dimension d: generalized binomial coefficient C(d,k). -/
-def layer (d : Rat) : Nat → Rat
+def layer (d : Moves.Fraction) : Nat → Moves.Fraction
   | 0 => 1
   | k + 1 => layer d k * (d - k) / (k + 1)
 
 /-- sum of a list of rationals -/
-def sumR : List Rat → Rat := List.foldl (· + ·) 0
+def sumR : List Moves.Fraction → Moves.Fraction := List.foldl (· + ·) 0
 
 /-- layer k of two boxes joined (their product box): Σ_{i+j=k} C(d,i) C(e,j). -/
-def joinLayer (d e : Rat) (k : Nat) : Rat :=
+def joinLayer (d e : Moves.Fraction) (k : Nat) : Moves.Fraction :=
   sumR ((List.range (k + 1)).map (fun i => layer d i * layer e (k - i)))
 
 /-- layer k of three boxes joined. -/
-def join3Layer (d e f : Rat) (k : Nat) : Rat :=
+def join3Layer (d e f : Moves.Fraction) (k : Nat) : Moves.Fraction :=
   sumR ((List.range (k + 1)).map (fun i => layer d i * joinLayer e f (k - i)))
 
 /-- A whole-number box has the familiar Pascal layers (a check of the definition). -/
@@ -133,11 +136,11 @@ theorem code_lt (B : Nat) (hB : 2 ≤ B) : ∀ bs : List Bool, code B bs < B ^ b
   | b :: bs => by
     have ih := code_lt B hB bs
     have hpow : B ^ (bs.length + 1) = (B - 1) * B ^ bs.length + B ^ bs.length := by
-      obtain ⟨C, rfl⟩ : ∃ C, B = C + 1 := ⟨B - 1, by omega⟩
+      obtain ⟨C, rfl⟩ : ∃ C, B = C + 1 := ⟨B - 1, by constructive_linarith_cases⟩
       rw [Nat.add_sub_cancel, Nat.pow_succ, Nat.mul_comm _ (C + 1), Nat.add_mul, Nat.one_mul]
     simp only [code, List.length_cons]
     rw [hpow]
-    cases b <;> simp <;> omega
+    cases b <;> simp <;> constructive_linarith_cases
 
 theorem code_inj (B : Nat) (hB : 2 ≤ B) :
     ∀ bs cs : List Bool, bs.length = cs.length → code B bs = code B cs → bs = cs
@@ -146,15 +149,15 @@ theorem code_inj (B : Nat) (hB : 2 ≤ B) :
     simp only [List.length_cons, Nat.add_right_cancel_iff] at hl
     have lb := code_lt B hB bs
     have lc := code_lt B hB cs
-    have hpos : 1 ≤ B - 1 := by omega
+    have hpos : 1 ≤ B - 1 := by constructive_linarith_cases
     have hx : B ^ bs.length ≤ (B - 1) * B ^ bs.length :=
       Nat.le_mul_of_pos_left _ hpos
     simp only [code] at he
     rw [← hl] at he lc
     cases b <;> cases c <;> simp at he
     · rw [code_inj B hB bs cs hl he]
-    · omega
-    · omega
+    · constructive_linarith_cases
+    · constructive_linarith_cases
     · rw [code_inj B hB bs cs hl he]
 
 /-! ## 4. Iterating: a linear change of size twice is never the power set
@@ -166,28 +169,26 @@ twice is still at most linear, while the power set turns n into 2ⁿ. -/
 theorem succ_le_two_pow (n : Nat) : n + 1 ≤ 2 ^ n := by
   induction n with
   | zero => decide
-  | succ k ih => rw [Nat.pow_succ]; omega
+  | succ k ih => rw [Nat.pow_succ]; constructive_linarith_cases
 
 /-- exponential beats any linear rule somewhere: K·d + L < 2^d at d = 4(K+L+1). -/
 theorem exp_beats_linear (K L : Nat) : ∃ d, K * d + L < 2 ^ d := by
-  let M := K + L + 1
+  obtain ⟨M, hM⟩ : ∃ M, M = K + L + 1 := ⟨_, rfl⟩
   refine ⟨4 * M, ?_⟩
   have h1 : 2 * M + 1 ≤ 2 ^ (2 * M) := succ_le_two_pow _
   have h2 : 2 ^ (4 * M) = 2 ^ (2 * M) * 2 ^ (2 * M) := by
-    rw [← Nat.pow_add]; congr 1; omega
+    rw [← Nat.pow_add]; congr 1; constructive_linarith_cases
   have h3 : (2 * M + 1) * (2 * M + 1) ≤ 2 ^ (2 * M) * 2 ^ (2 * M) := Nat.mul_le_mul h1 h1
-  have hK : K * (4 * M) ≤ (M - 1) * (4 * M) := Nat.mul_le_mul_right _ (by omega)
-  have e1 : (2 * M + 1) * (2 * M + 1) = 4 * (M * M) + 4 * M + 1 := by
-    simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul]
-    rw [Nat.mul_mul_mul_comm]; omega
-  have e2 : (M - 1) * (4 * M) + M ≤ 4 * (M * M) := by
-    have : (M - 1) * (4 * M) = 4 * (M * M) - 4 * M := by
-      rw [Nat.sub_one_mul, Nat.mul_left_comm]
-    have : 4 * M ≤ 4 * (M * M) := by
-      have : 1 ≤ M := by omega
-      exact Nat.mul_le_mul_left _ (Nat.le_mul_of_pos_left _ this)
-    omega
-  omega
+  have hK : K * (4 * M) ≤ M * (4 * M) := Nat.mul_le_mul_right _ (by constructive_linarith_cases)
+  have e1 : (2 * M + 1) * (2 * M + 1) = 4 * (M * M) + 4 * M + 1 := by constructive_ring
+  have e2 : M * (4 * M) = 4 * (M * M) := by constructive_ring
+  rw [h2]
+  generalize 2 ^ (2 * M) * 2 ^ (2 * M) = B at h3 ⊢
+  generalize (2 * M + 1) * (2 * M + 1) = S at h3 e1
+  generalize K * (4 * M) = X at hK ⊢
+  generalize M * (4 * M) = Y at hK e2
+  generalize M * M = Q at e1 e2
+  constructive_linarith_cases
 
 /-- No operation whose effect on size is bounded by a linear rule A·d + B can,
 applied twice, give 2^d for every d. -/
@@ -198,9 +199,9 @@ theorem no_linear_half_pow2 (Φ : Nat → Nat) (A B : Nat) (hb : ∀ d, Φ d ≤
   have hb2 : Φ (Φ d) ≤ A * (A * d + B) + B :=
     Nat.le_trans (hb (Φ d)) (Nat.add_le_add_right (Nat.mul_le_mul_left _ (hb d)) _)
   have : A * (A * d + B) + B = A * A * d + (A * B + B) := by
-    rw [Nat.mul_add, Nat.mul_assoc]; omega
+    rw [Nat.mul_add, Nat.mul_assoc]; constructive_linarith_cases
   rw [h d] at hb2
-  omega
+  constructive_linarith_cases
 
 /-- The plainest case: no affine rule d ↦ c·d + e is a half of d ↦ 2^d. -/
 theorem no_affine_half_pow2 (c e : Nat) : ¬ ∀ d, c * (c * d + e) + e = 2 ^ d := by
@@ -213,16 +214,16 @@ theorem no_affine_half_pow2 (c e : Nat) : ¬ ∀ d, c * (c * d + e) + e = 2 ^ d 
     rcases Nat.eq_zero_or_pos c with hc | hc
     · subst hc; simp at h0; exact ⟨h0, rfl⟩
     · have : c * e + e ≥ 2 * e := by
-        have := Nat.mul_le_mul_right e hc; omega
+        have := Nat.mul_le_mul_right e hc; constructive_linarith_cases
       rcases Nat.eq_zero_or_pos e with he0 | he0
       · subst he0; simp at h0
-      · omega
+      · constructive_linarith_cases
   obtain ⟨rfl, rfl⟩ := he
   simp at h1
 
 /-- Hyperspace count: if a shape shows N separate points at some scale, its
 space of pieces shows 2^N − 1 (all nonempty subsets). Doing that twice: -/
 theorem hyper_twice (N : Nat) : 2 ^ N - 1 + 1 = 2 ^ N := by
-  have := Nat.one_le_two_pow (n := N); omega
+  have := Nat.one_le_two_pow (n := N); constructive_linarith_cases
 
 end FractalBoxes

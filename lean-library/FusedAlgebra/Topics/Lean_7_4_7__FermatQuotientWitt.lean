@@ -120,7 +120,7 @@ def wittProduct (p : Nat) (v w : WittVectorLengthTwo) : WittVectorLengthTwo :=
     x₀ multiplies by definition.) -/
 theorem ghost_one_of_product_eq_product_of_ghosts (p : Nat) (v w : WittVectorLengthTwo) :
     ghostOne p (wittProduct p v w) = ghostOne p v * ghostOne p w := by
-  unfold ghostOne wittProduct; rw [Nat.mul_pow]; grind
+  unfold ghostOne wittProduct; rw [Nat.mul_pow]; constructive_arith
 
 /-- **A Witt vector is fixed by its ghost components** (p ≥ 1), so the product above is the only one that multiplies
     ghosts. -/

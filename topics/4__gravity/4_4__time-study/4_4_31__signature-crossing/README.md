@@ -122,7 +122,7 @@ outgoing wave on the elliptic side (Ai + i·Bi-like).
 ## Assumptions
 
 - The chain is the pair rule of 0.1.9 with dials allowed to change per step; the chain itself is axiom 1's operation on the
-  two dials (docs/AXIOMS.md), with no further assumption.
+  two dials (docs/AXIOMS.md), with one extension: the dial may change from step to step.
 - Steps 4–6 use the centred dial k = 0. A chain with constant k reduces to it by the Möbius change of variable of 3.1.1
   (only κ = −Δ/4 is invariant), cited, not re-checked here. When k changes from step to step the change of variable changes
   too and does not cancel, so that case is not covered.
@@ -140,7 +140,7 @@ outgoing wave on the elliptic side (Ai + i·Bi-like).
 | det of a chain = product of generators, any dials | known (multiplicativity of the norm) |
 | Quadrants kept on the hyperbolic side; at most one more sign change; the state drawn toward the growing null direction | known (discrete Sturm non-oscillation) |
 | Slow dial slide = Airy equation in the small-step limit; π/4 at the crossing | known (Airy 1838; WKB connection formula: Jeffreys 1924, Wentzel, Kramers, Brillouin 1926; Maslov) |
-| de Sitter minisuperspace has one simple crossing at a = 1/H | known (Hartle–Hawking 1983; Vilenkin 1982–84) |
+| de Sitter minisuperspace has one simple crossing at R = 1/H | known (Hartle–Hawking 1983; Vilenkin 1982–84) |
 | The time study's signature test, answered: one chain across Δ = 0 is a turning point, finite throughout | ours (placement) |
 | The chain's offsets converge to −1/4 | known in the limit (forward Euler convergence); ours: the finite-step offsets, −0.218 at a = 0.01 and −0.244 at a = 0.0025 |
 

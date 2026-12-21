@@ -52,11 +52,11 @@ theorem cayley_circle (x y : R) :
 
 /-- With z·z' = 1 the pair factor has d = 1 and k = −(z + z'). -/
 theorem pair_factor (z z' w : R) (h : z * z' = 1) :
-    (1 - z * w) * (1 - z' * w) = 1 + (-(z + z')) * w + w * w := by grind
+    (1 - z * w) * (1 - z' * w) = 1 + (-(z + z')) * w + w * w := by constructive_arith
 
 /-- Its discriminant is (z − z')²: k² − 4 = (z − z')² when z·z' = 1. -/
 theorem pair_factor_disc (z z' : R) (h : z * z' = 1) :
-    (z + z') * (z + z') - 4 = (z - z') * (z - z') := by grind
+    (z + z') * (z + z') - 4 = (z - z') * (z - z') := by constructive_arith
 
 /-! ## 4. Chebyshev (Dickson) traces -/
 
@@ -71,17 +71,17 @@ def dickson (t : R) : Nat → R
 theorem dickson_pair (z z' : R) (h : z * z' = 1) (n : Nat) :
     dickson (z + z') n = z ^ n + z' ^ n ∧ dickson (z + z') (n + 1) = z ^ (n + 1) + z' ^ (n + 1) := by
   induction n with
-  | zero => simp only [dickson]; constructor <;> grind
+  | zero => simp only [dickson]; constructor <;> constructive_arith
   | succ n ih =>
     obtain ⟨h0, h1⟩ := ih
     refine ⟨h1, ?_⟩
     show dickson (z + z') (n + 2) = _
     simp only [dickson]; rw [h1, h0]
-    have e1 : z ^ (n + 2) = z ^ n * z * z := by grind
-    have e2 : z' ^ (n + 2) = z' ^ n * z' * z' := by grind
-    have e3 : z ^ (n + 1) = z ^ n * z := by grind
-    have e4 : z' ^ (n + 1) = z' ^ n * z' := by grind
-    rw [e1, e2, e3, e4]; grind
+    have e1 : z ^ (n + 2) = z ^ n * z * z := by constructive_arith
+    have e2 : z' ^ (n + 2) = z' ^ n * z' * z' := by constructive_arith
+    have e3 : z ^ (n + 1) = z ^ n * z := by constructive_arith
+    have e4 : z' ^ (n + 1) = z' ^ n * z' := by constructive_arith
+    rw [e1, e2, e3, e4]; constructive_arith
 
 /-- The Li term of one zero pair: 2 − zⁿ − z'ⁿ = 2 − Dₙ(z + z'). -/
 theorem li_term (z z' : R) (h : z * z' = 1) (n : Nat) :

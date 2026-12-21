@@ -15,6 +15,8 @@
     3. the linking count adds when two ribbons are spliced end to end (`lk_append`): it composes like the operation at
        k = 0, and no sync of the frames along the rope can change it.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace Yarn
 
 /-- An event along a flat-drawn ribbon: a curl of its centre line, or a full twist of the ribbon about it. -/
@@ -52,10 +54,10 @@ theorem lk_split (l : List Ev) : lk2 l = 2 * (tw l + wr l) := by
     cases e with
     | curl s =>
       show 2 * s + lk2 l = 2 * (tw l + (s + wr l))
-      omega
+      constructive_linarith_cases
     | twist s =>
       show 2 * s + lk2 l = 2 * ((s + tw l) + wr l)
-      omega
+      constructive_linarith_cases
 
 /-- 2. Swapping a curl for a full twist of the same sign leaves the linking count as it was. -/
 theorem curl_to_twist (s : Int) (l : List Ev) : lk2 (.curl s :: l) = lk2 (.twist s :: l) := rfl
@@ -65,18 +67,18 @@ theorem swap_moves_turn (s : Int) (l : List Ev) :
     tw (.twist s :: l) = tw (.curl s :: l) + s ∧ wr (.twist s :: l) + s = wr (.curl s :: l) := by
   constructor
   · show s + tw l = tw l + s
-    omega
+    constructive_linarith_cases
   · show wr l + s = s + wr l
-    omega
+    constructive_linarith_cases
 
 /-- 3. The linking count adds when ribbons are spliced end to end. -/
 theorem lk_append (l l' : List Ev) : lk2 (l ++ l') = lk2 l + lk2 l' := by
   induction l with
   | nil =>
     show lk2 l' = 0 + lk2 l'
-    omega
+    constructive_linarith_cases
   | cons e l ih =>
     show edgeX e + lk2 (l ++ l') = (edgeX e + lk2 l) + lk2 l'
-    omega
+    constructive_linarith_cases
 
 end Yarn

@@ -20,6 +20,7 @@
   LIBRARY NOTE: the local infix for circ was replaced by Base's scoped ◯ (`open scoped CircleOp`) in the 1.0 rename.
   Merged at Topics/Chemistry/Lean_8_1_2__ChemConservation; it now uses Base's ◯. One exact twin removed.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -29,46 +30,46 @@ open CircleOp
 open scoped CircleOp
 
 /-- Invariant mass squared of two parts with "cosine" c. -/
-def mass2 (m1 m2 c : Rat) : Rat := m1 * m1 + m2 * m2 + 2 * m1 * m2 * c
+def mass2 (m1 m2 c : Moves.Fraction) : Moves.Fraction := m1 * m1 + m2 * m2 + 2 * m1 * m2 * c
 
 /-- Lavoisier's border: c = 1 gives exactly (m₁ + m₂)². -/
-theorem lavoisier (m1 m2 : Rat) : mass2 m1 m2 1 = (m1 + m2) * (m1 + m2) := by
+theorem lavoisier (m1 m2 : Moves.Fraction) : mass2 m1 m2 1 = (m1 + m2) * (m1 + m2) := by
   unfold mass2; constructive_ring
 
 /-- The mass deficit squared is 2 m₁ m₂ (1 − c). -/
-theorem deficit (m1 m2 c : Rat) : (m1 + m2) * (m1 + m2) - mass2 m1 m2 c = 2 * m1 * m2 * (1 - c) := by
+theorem deficit (m1 m2 c : Moves.Fraction) : (m1 + m2) * (m1 + m2) - mass2 m1 m2 c = 2 * m1 * m2 * (1 - c) := by
   unfold mass2; constructive_ring
 
 /-- With a binding energy B, M = m₁ + m₂ − B: B(2(m₁+m₂) − B) = 2 m₁ m₂ (1 − c), exactly. -/
-theorem binding_exact (m1 m2 c B : Rat)
+theorem binding_exact (m1 m2 c B : Moves.Fraction)
     (h : (m1 + m2 - B) * (m1 + m2 - B) = mass2 m1 m2 c) :
     B * (2 * (m1 + m2) - B) = 2 * m1 * m2 * (1 - c) := by
   unfold mass2 at h; constructive_linarith
 
 /-- Bound (c < 1) means the whole weighs less than its parts, for positive masses. -/
-theorem bound_lighter (m1 m2 c : Rat) (h1 : 0 < m1) (h2 : 0 < m2) (hc : c < 1) :
+theorem bound_lighter (m1 m2 c : Moves.Fraction) (h1 : 0 < m1) (h2 : 0 < m2) (hc : c < 1) :
     mass2 m1 m2 c < (m1 + m2) * (m1 + m2) := by
   have hpos : 0 < 2 * m1 * m2 * (1 - c) :=
-    Rat.mul_pos (Rat.mul_pos (Rat.mul_pos (by decide) h1) h2) (by constructive_linarith)
+    OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos (by decide) h1) h2) (by constructive_linarith)
   have := deficit m1 m2 c
   constructive_linarith
 
 /-- Free pairs in motion (c > 1) weigh more than their rest masses. -/
-theorem free_heavier (m1 m2 c : Rat) (h1 : 0 < m1) (h2 : 0 < m2) (hc : 1 < c) :
+theorem free_heavier (m1 m2 c : Moves.Fraction) (h1 : 0 < m1) (h2 : 0 < m2) (hc : 1 < c) :
     (m1 + m2) * (m1 + m2) < mass2 m1 m2 c := by
   have hpos : 0 < 2 * m1 * m2 * (c - 1) :=
-    Rat.mul_pos (Rat.mul_pos (Rat.mul_pos (by decide) h1) h2) (by constructive_linarith)
+    OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos (by decide) h1) h2) (by constructive_linarith)
   have := deficit m1 m2 c
   constructive_linarith
 
 /-- The cosine law reads as the circle operation with dial k in the masses' squares: with
     a = m₁², b = m₂² and the corner taken through √(ab) = m₁m₂, the extra
     piece beyond plain addition is 2c·m₁m₂. At c = 1 it is the perfect square. -/
-theorem cosine_extra (m1 m2 c : Rat) : mass2 m1 m2 c - (m1 * m1 + m2 * m2) = 2 * c * (m1 * m2) := by
+theorem cosine_extra (m1 m2 c : Moves.Fraction) : mass2 m1 m2 c - (m1 * m1 + m2 * m2) = 2 * c * (m1 * m2) := by
   unfold mass2; constructive_ring
 
 /-- Small-angle form: if c = 1 − t/2 (t = θ²), the squared deficit is m₁m₂·t. -/
-theorem small_angle (m1 m2 t : Rat) :
+theorem small_angle (m1 m2 t : Moves.Fraction) :
     (m1 + m2) * (m1 + m2) - mass2 m1 m2 (1 - t / 2) = m1 * m2 * t := by
   unfold mass2; constructive_linarith
 

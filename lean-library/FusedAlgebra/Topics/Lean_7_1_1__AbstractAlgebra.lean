@@ -98,7 +98,7 @@ theorem shift_wall : (shiftIso (R := R)).toFun (-1) = 0 := by
 theorem circ_unit_iff (a : R) : (∃ b, circ a b = 0) ↔ (∃ c, (1 + a) * c = 1) := by
   constructor
   · rintro ⟨b, hb⟩; exact ⟨1 + b, by rw [← circ_lift, hb]; constructive_ring⟩
-  · rintro ⟨c, hc⟩; exact ⟨c - 1, by unfold circ; grind⟩
+  · rintro ⟨c, hc⟩; exact ⟨c - 1, by unfold circ; constructive_arith⟩
 
 /-- The same for the weighted law: a is a ◯[k]-unit exactly when 1 + k·a is invertible. -/
 theorem circK_unit_iff (k a : R) : (∃ b, circK k a b = 0) → (∃ c, (1 + k * a) * c = 1) := by
@@ -117,7 +117,7 @@ theorem int_circ_units (a : Int) : (∃ b, circ a b = 0) ↔ a = 0 ∨ a = -2 :=
     rw [Int.natAbs_mul] at h2
     have h3 : (1 + a).natAbs = 1 := Nat.eq_one_of_mul_eq_one_right h2
     have := Int.natAbs_eq (1 + a)
-    omega
+    constructive_linarith_cases
   · rintro (h | h)
     · exact ⟨1, by rw [h]; decide⟩
     · exact ⟨-1, by rw [h]; decide⟩
@@ -141,14 +141,14 @@ theorem field_unit (a : K) (h : 1 + a ≠ 0) : ∃ b, circ a b = 0 :=
 def scaleIso (k : K) (hk : k ≠ 0) : OpIso K K (circK k) 0 circ 0 where
   toFun x := k * x
   invFun y := y / k
-  left x := by grind
-  right y := by grind
+  left x := by constructive_arith
+  right y := by constructive_arith
   map_op a b := circK_scale k a b
   map_id := by constructive_ring
 
 /-- The scaling carries the weighted wall −1/k to the circle-operation wall −1. -/
 theorem scale_wall (k : K) (hk : k ≠ 0) : (scaleIso k hk).toFun (-1 / k) = -1 := by
-  show k * (-1 / k) = -1; grind
+  show k * (-1 / k) = -1; constructive_arith
 
 end Field
 
@@ -178,7 +178,7 @@ def geom (x : R) : Nat → R
 theorem geom_mul (x : R) (m : Nat) : (1 - x) * geom x m = 1 - x ^ m := by
   induction m with
   | zero => simp only [geom]; rw [Lean.Grind.Semiring.pow_zero]; constructive_ring
-  | succ m ih => simp only [geom]; rw [Lean.Grind.Semiring.pow_succ]; grind
+  | succ m ih => simp only [geom]; rw [Lean.Grind.Semiring.pow_succ]; constructive_arith
 
 /-- If kᵐ = 0, every a has a ◯[k]-inverse, namely −a·(1 − ka + (ka)² − …).
     This is why a nilpotent ideal sits inside the Jacobson radical. -/
@@ -189,7 +189,7 @@ theorem nilpotent_weight_inverse (k a : R) (m : Nat) (hk : k ^ m = 0) :
     rw [← OrderedFieldFacts.mul_pow]; congr 1; constructive_ring
   rw [h2, hk] at h1
   unfold circK
-  grind
+  constructive_arith
 
 /-- So with a nilpotent weight, (R, ◯[k]) is a commutative group. -/
 theorem nilpotent_weight_group (k : R) (m : Nat) (hk : k ^ m = 0) : CommGroupLaws (circK k) 0 :=

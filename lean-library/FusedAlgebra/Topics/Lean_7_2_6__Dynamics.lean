@@ -57,7 +57,7 @@ theorem mpow_mpow (x : R) (m n : Nat) : mpow (mpow x m) n = mpow x (m * n) := by
   have h2 := mpow_lift x m
   have h3 := mpow_lift x (m * n)
   rw [h2, ← pw_eq_pow, ← pw_eq_pow, ← pw_mul, pw_eq_pow, ← h3] at h1
-  grind
+  constructive_arith
 
 /-- Every dial square is circle-operation squaring in other units: k·(x ◯ₖ x) = (kx) ◯ (kx). -/
 theorem dial_square_units (k x : R) : k * circK k x x = msq (k * x) := circK_scale k x x
@@ -66,7 +66,7 @@ theorem dial_square_units (k x : R) : k * circK k x x = msq (k * x) := circK_sca
 theorem dial_power_units (k x : R) (n : Nat) : k * wpow k x n = mpow (k * x) n := by
   have h1 := wpow_lift k x n
   have h2 := mpow_lift (k * x) n
-  grind
+  constructive_arith
 
 /-- k = −2 (parity): the dial square is the logistic map at r = 2. -/
 theorem parity_logistic (x : R) : circK (-2) x x = 2 * x * (1 - x) := by unfold circK; constructive_ring
@@ -97,7 +97,7 @@ theorem periodic_iff (x : R) (n : Nat) : iter msq n x = x ↔ (1 + x) ^ (2 ^ n) 
   rw [← iter_msq_lift]
   constructor
   · intro h; rw [h]
-  · intro h; grind
+  · intro h; constructive_arith
 
 /-- Higher circle powers: the wall is fixed by x ↦ x^(◯(n+1)). -/
 theorem wall_fixed_mpow (n : Nat) : mpow (-1 : R) (n + 1) = -1 := by
@@ -124,7 +124,7 @@ theorem iter_jet_ruler (p : R × R) (n : Nat) :
       2 ^ (n + 1) * p.2 * (1 + msq (iter msqJet n p).1)
     rw [msq_lift, Semiring.pow_succ]
     have : (iter msqJet n p).2 * (1 + p.1) = 2 ^ n * p.2 * (1 + (iter msqJet n p).1) := ih
-    grind
+    constructive_arith
 
 /-- Flows: running y′ = 1 + y for time s then t is combining the two lifts' parts by the circle operation:
     (a ◯ (e₁ − 1)) ◯ (e₂ − 1) = a ◯ (e₁e₂ − 1), with eᵢ = e^(tᵢ). -/
@@ -143,7 +143,7 @@ theorem cheb_joukowski (u z zi : R) (hz : z * zi = 1) (hu : 2 * u = z + zi) (n :
     2 * cheb u n = z ^ n + zi ^ n ∧ 2 * cheb u (n + 1) = z ^ (n + 1) + zi ^ (n + 1) := by
   induction n with
   | zero => rw [Semiring.pow_zero, Semiring.pow_zero, Nat.zero_add, ← pw_eq_pow, ← pw_eq_pow]
-            show 2 * 1 = 1 + 1 ∧ 2 * u = 1 * z + 1 * zi; constructor <;> grind
+            show 2 * 1 = 1 + 1 ∧ 2 * u = 1 * z + 1 * zi; constructor <;> constructive_arith
   | succ n ih =>
     refine ⟨ih.2, ?_⟩
     show 2 * (2 * u * cheb u (n + 1) - cheb u n) = _
@@ -153,7 +153,7 @@ theorem cheb_joukowski (u z zi : R) (hz : z * zi = 1) (hu : 2 * u = z + zi) (n :
     have e4 : zi ^ (n + 1) = zi ^ n * zi := Semiring.pow_succ zi n
     rw [e1, e2]; rw [e3, e4] at ih
     have h1 := ih.1; have h2 := ih.2
-    grind
+    constructive_arith
 
 /-- The logistic map at r = 4, read in u = 1 − 2x, is T₂. -/
 theorem logistic_T2 (x : R) : 1 - 2 * (4 * x * (1 - x)) = cheb (1 - 2 * x) 2 := by
@@ -179,45 +179,45 @@ theorem fold_eq (w : K) (h : 1 + w ≠ 0) : fold w = -(w * w) / (4 * (1 + w)) :=
 
 /-- Since w ◯ ι(w) = 0, the sum and product of w and its inverse are negatives. -/
 theorem sum_is_neg_product (w : K) (h : 1 + w ≠ 0) : w + circInv w = -(w * circInv w) := by
-  have := circ_circInv w h; unfold circ at this; grind
+  have := circ_circInv w h; unfold circ at this; constructive_arith
 
 /-- The circle inverse undoes itself. -/
 theorem inv_inv (w : K) (h : 1 + w ≠ 0) : circInv (circInv w) = w := by
   unfold circInv
-  have : 1 + -w / (1 + w) = 1 / (1 + w) := by grind
-  rw [this]; grind
+  have : 1 + -w / (1 + w) = 1 / (1 + w) := by constructive_arith
+  rw [this]; constructive_arith
 
 /-- The fold is 2-to-1: w and ι(w) land on the same point. -/
 theorem fold_inv (w : K) (h : 1 + w ≠ 0) : fold (circInv w) = fold w := by
-  unfold fold; rw [inv_inv w h]; grind
+  unfold fold; rw [inv_inv w h]; constructive_arith
 
 /-- Squaring commutes with the inverse: ι(w) ◯ ι(w) = ι(w ◯ w). -/
 theorem msq_inv (w : K) (h : 1 + w ≠ 0) : msq (circInv w) = circInv (msq w) := by
-  unfold msq circ circInv; grind
+  unfold msq circ circInv; constructive_arith
 
 /-- The logistic map at r = 4 is circle-operation squaring folded: 4X(1 − X) = X(w ◯ w). -/
 theorem logistic_fold (w : K) (h : 1 + w ≠ 0) : 4 * fold w * (1 - fold w) = fold (msq w) := by
   have h2 : 1 + msq w ≠ 0 := by
     rw [msq_lift]; intro e
     have : (1 + w) * (1 + w) * ((1 + w)⁻¹ * (1 + w)⁻¹) = 0 := by rw [e]; constructive_ring
-    grind
+    constructive_arith
   rw [fold_eq w h, fold_eq (msq w) h2]
   unfold msq circ; grind
 
 /-- Joukowski in circle-operation terms: z + 1/z = 2 + (w + ι(w)) for z = 1 + w. -/
 theorem joukowski_circ (w : K) (h : 1 + w ≠ 0) :
     (1 + w) + 1 / (1 + w) = 2 + (w + circInv w) := by
-  unfold circInv; grind
+  unfold circInv; constructive_arith
 
 /-- The dial's wall −1/k is the superattracting fixed point of x ◯ₖ x. -/
 theorem dial_wall_superattracting (k h : K) (hk : k ≠ 0) :
     circK k (-1 / k + h) (-1 / k + h) = -1 / k + k * h * h := by
-  have e : k * (1 / k) = 1 := by grind
+  have e : k * (1 / k) = 1 := by constructive_arith
   unfold circK
   have : k * (-1 / k + h) * (-1 / k + h) = (1 / k) - 2 * h + k * h * h := by
-    have e2 : -1 / k = -(1 / k) := by grind
-    rw [e2]; grind
-  grind
+    have e2 : -1 / k = -(1 / k) := by constructive_arith
+    rw [e2]; constructive_arith
+  constructive_arith
 
 /-- The parabolic model flow x ↦ x/(1 − t·x/2) (the flow of x′ = x²/2, the first term of the
     rung flow's vector field) is a one-parameter group. -/
@@ -226,17 +226,17 @@ def pflow (t x : K) : K := x / (1 - t * x / 2)
 theorem pflow_add (s t x : K) (h1 : 1 - t * x / 2 ≠ 0) (h2 : 1 - (s + t) * x / 2 ≠ 0) :
     pflow s (pflow t x) = pflow (s + t) x := by
   unfold pflow
-  have h3 : 1 - s * (x / (1 - t * x / 2)) / 2 = (1 - (s + t) * x / 2) / (1 - t * x / 2) := by grind
-  rw [h3]; grind
+  have h3 : 1 - s * (x / (1 - t * x / 2)) / 2 = (1 - (s + t) * x / 2) / (1 - t * x / 2) := by constructive_arith
+  rw [h3]; constructive_arith
 
 /-- Its Abel ruler −2/x adds the time: −2/φₜ(x) = −2/x + t (Fatou's coordinate, exactly). -/
 theorem pflow_ruler (t x : K) (two : (2 : K) ≠ 0) (hx : x ≠ 0) (h1 : 1 - t * x / 2 ≠ 0) :
     -2 / pflow t x = -2 / x + t := by
   unfold pflow
-  have e : -2 / (x / (1 - t * x / 2)) = -2 * (1 - t * x / 2) / x := by grind
+  have e : -2 / (x / (1 - t * x / 2)) = -2 * (1 - t * x / 2) / x := by constructive_arith
   rw [e]
-  have e2 : (2 : K) * (1 / 2) = 1 := by grind
-  grind
+  have e2 : (2 : K) * (1 / 2) = 1 := by constructive_arith
+  constructive_arith
 
 end Field
 

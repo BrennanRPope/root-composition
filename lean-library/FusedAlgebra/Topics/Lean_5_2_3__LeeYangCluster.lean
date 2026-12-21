@@ -37,7 +37,7 @@ theorem beraha5_not_int (k : Int) : k * k ≠ k + 1 := by
   intro h
   have hm : k * (k - 1) = 1 := by rw [Int.mul_sub, h]; constructive_linarith
   have ⟨h1, h2⟩ := small_of_mul k (k - 1) 1 (by decide) hm
-  have : k = -1 ∨ k = 0 ∨ k = 1 := by simp at h1 h2; omega
+  have : k = -1 ∨ k = 0 ∨ k = 1 := by simp at h1 h2; constructive_linarith_cases
   rcases this with rfl | rfl | rfl <;> simp at h
 
 /-- n = 7: k = 1 + 2cos(2π/7) is a root of k³ − 2k² − k + 1, which has no integer root. -/
@@ -48,7 +48,7 @@ theorem beraha7_not_int (k : Int) : k * k * k - 2 * (k * k) - k + 1 ≠ 0 := by
       simp only [Int.mul_sub, Int.mul_add, Int.mul_one]; constructive_ring
     constructive_linarith
   have ⟨h1, h2⟩ := small_of_mul k _ 1 (by decide) hm
-  have : k = -1 ∨ k = 0 ∨ k = 1 := by simp at h1 h2; omega
+  have : k = -1 ∨ k = 0 ∨ k = 1 := by simp at h1 h2; constructive_linarith_cases
   rcases this with rfl | rfl | rfl <;> simp at h
 
 /-- n = 8: k = 1 + √2, k² = 2k + 1, has no integer solution. -/
@@ -56,7 +56,7 @@ theorem beraha8_not_int (k : Int) : k * k ≠ 2 * k + 1 := by
   intro h
   have hm : k * (k - 2) = 1 := by rw [Int.mul_sub, h]; constructive_linarith
   have ⟨h1, h2⟩ := small_of_mul k (k - 2) 1 (by decide) hm
-  have : k = -1 ∨ k = 0 ∨ k = 1 := by simp at h1 h2; omega
+  have : k = -1 ∨ k = 0 ∨ k = 1 := by simp at h1 h2; constructive_linarith_cases
   rcases this with rfl | rfl | rfl <;> simp at h
 
 /-- n = 9: k = 1 + 2cos(2π/9) is a root of k³ − 3k² + 3, which has no integer root. -/
@@ -75,7 +75,7 @@ theorem beraha10_not_int (k : Int) : k * k ≠ 3 * k - 1 := by
   intro h
   have hm : k * (3 - k) = 1 := by rw [Int.mul_sub, h]; constructive_linarith
   have ⟨h1, h2⟩ := small_of_mul k (3 - k) 1 (by decide) hm
-  have : k = -1 ∨ k = 0 ∨ k = 1 := by simp at h1 h2; omega
+  have : k = -1 ∨ k = 0 ∨ k = 1 := by simp at h1 h2; constructive_linarith_cases
   rcases this with rfl | rfl | rfl <;> simp at h
 
 /-- n = 12: k = 1 + √3, k² = 2k + 2, has no integer solution. -/

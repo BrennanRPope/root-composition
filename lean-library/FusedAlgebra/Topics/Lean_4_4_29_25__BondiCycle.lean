@@ -44,7 +44,7 @@ theorem cycle_closes_iff (r g : R) : (∀ E, cycle r g E = E) ↔ r * (1 + g) = 
   · intro h
     have h1 := h 1
     unfold cycle at h1
-    grind
+    constructive_arith
   · intro h E
     unfold cycle
     have e : r * E * (1 + g) = E * (r * (1 + g)) := by constructive_ring

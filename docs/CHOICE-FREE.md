@@ -44,6 +44,23 @@ Dec 17, 2026) are outside this check: Mathlib's real numbers and most of its lem
 cannot meet the bar while they rest on Mathlib. The topic drafts compiled by `tools/topic_lean.py` are outside it too;
 their checked versions are in the library.
 
+## What "any ordered field" means here
+
+Many choice-free rewrites state a theorem "over any ordered field". In this library that means any field whose
+order is **total and decidable**: the Lean classes `Std.IsLinearOrder` and `DecidableLE` sit beside `Field` among the
+section's hypotheses (for example `Lean_9_2_5_1__ViewAsMirror.lean`, line 144). The fractions qualify, and so does
+any field whose order can be read off by a finite procedure. **The project's own constructive reals
+([9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__constructive-reals/README.md)) do
+not qualify yet:** whether one constructive real is below another cannot be decided in general, so those theorems
+do not yet apply to them. The generalisations are still strictly stronger than the fraction-only statements they
+replaced, and keep their names.
+
+*Future work:* (a) restate the order facts the general theorems need from a strict order and apartness (two
+numbers are apart when a finite step shows a gap between them), which constructive reals do have, so that "any
+ordered field" covers them as written; (b) carry the rate at which a constructive real's bracket narrows as data
+(today the narrowing is asserted, `narrows` in `Lean_9_2_5_4__Limits.lean`, line 66), which is the usual meaning of a
+constructive real (Bishop) and lets a value be computed to a requested precision.
+
 ## The starting measurement (Dec 17, 2026, main at 1b200ea6)
 
 The baseline when the rule was adopted, kept as history; the counts in the dated entries below are history too.
@@ -575,6 +592,172 @@ number on this page.
   the last choice uses out of these pages; one identity that needs t·t⁻¹ = 1 inside a product is written out, and one
   case split on 0 < x uses the order's own decidable test. What is left of the limits on the list is the fractions'
   own instance of unbounded whole numbers and the ceiling fact behind it.
+- **Dec 21, 2026: the leaning helix and the pages on it (2894 → 2560).** The leaning-helix page (4.4.20.1: the
+  lean, the wall, spin, shape, the front, the zigzag, Doppler and the walker), the number-jobs page (0.4.4.1), the
+  mass reading (4.4.20.1), the speed ruler (4.1.5) and the vector part of the doubling page (0.4.4.2) now work on the
+  repo's own fractions (`Moves.Fraction`) instead of core Lean's, whose numerals already reach choice. The general
+  prover these pages leaned on (`grind`, `omega`) is replaced by choice-free tactics added to the ring prover's page
+  (page 9.2.5, `ConstructiveRing`):
+  - `constructive_field`: an equation in a field with letters in the denominators. Each inverse d⁻¹ whose d is known
+    to be nonzero is tied by d·d⁻¹ = 1; cofactors for the ties are worked out power by power, cofactors for the
+    equations in context by division on leading terms (clearing an inverse first where it blocks the division),
+    and the ring prover checks the result. Familiar names: `field_simp` then `ring`, `linear_combination`.
+  - `constructive_nonzero`: `a ≠ b` or `False` from a hypothesis `e ≠ f` whose equation follows linearly.
+  - `constructive_linarith_cases`: the linear prover after splitting `a ≠ b` into the two strict sides, `P ∨ Q`
+    into its cases, `P ∧ Q` into its parts, and a disjunction goal by deciding its first comparison.
+  - `constructive_arith`: these in turn, with `decide_closed` (a decision only on goals with no letters); the
+    stand-in for `grind` and `omega` on arithmetic goals.
+  Small supporting facts: `OrderedFieldFacts.lt_or_gt_of_ne`, the fractions' `Std.Associative` and
+  `Std.LawfulLeftIdentity` for addition (so core Lean's list sums work on them), decidable equality for the
+  leaning helix's value types, and an explicit decreasing measure where a recursion had relied on `omega`. The
+  doubling page's largest identities (the sedenions, the octonion sizes, the grouping gap and the Jordan identity)
+  still use `grind`, because the ring prover's normal forms outgrow memory there.
+- **Dial pages and the last trunk examples on `Moves.Fraction`** (2555 → 2481 declarations still reaching choice).
+  The dial audit, the dial survey (per-element odds, the k-rising products, the necklace counts), the dial wall and
+  the new-ties pages now state their fractions as `Moves.Fraction` and prove their arithmetic with the
+  choice-free provers; the two cached cuts of e and the slope examples among the move examples moved the same
+  way. Integer division by 2 and 3 uses core Lean's `Int.mul_ediv_add_emod` and the remainder bounds, which rest
+  on propositional extensionality only. The provers gained three things: division by a single fact when dividing
+  by all of them at once stalls, products of two linear forms multiplied out in the integer linear prover, and a
+  nonzero test for a product of two factors each known to be nonzero. New supporting fact:
+  `OrderedFieldFacts.natCast_inj` (casting whole numbers is one to one).
+- **The rest of the dial branch, and choice-free order instances for whole numbers** (2481 → 2314). The repetition,
+  size, growth, pendulum, negative-odds, corner-weight, fractional power set, support-count, power set, zoom, fractal,
+  order, chaos and entropy-knot pages now prove their arithmetic with the choice-free provers, on `Moves.Fraction`
+  where they had used core Lean's fractions. Three causes of choice turned up that reach well beyond these pages:
+  - Core Lean's order instances for `Nat` and `Int` (`Std.IsPreorder`, `Std.LawfulOrderLT`, `Lean.Grind.OrderedAdd`,
+    `Lean.Grind.OrderedRing`) are proved with `omega`, and its `BEq Int` comes from a linear-order package; all of
+    them reach choice. `OrderedFieldFacts` now gives the same classes from core's choice-free order lemmas, at a
+    higher priority, so `≤`, `<` and `==` on whole numbers no longer bring choice into a page that imports it.
+  - A definition by recursion on two arguments at once (`bose m (n + 1) + bose (m + 1) n`) is compiled to
+    well-founded recursion, which reaches choice; the bosonic count is now built row by row with plain recursion on
+    each argument. A match on two lists with a wildcard last case (`| _, _ => 1`) is compiled through a bit test
+    that reaches choice; spelling out the empty cases avoids it.
+  - The default `simp` set uses lemmas that reach choice (`Nat.right_eq_add`); a length step is now
+    `Nat.succ.inj`, and membership steps name `List.mem_cons_self` and `List.mem_cons_of_mem`.
+  The field prover gained: clearing the fractions in an equation from the context before dividing by it, a nonzero
+  test that clears a quotient's inner fractions (d·D = N with N free of them), that handles inverses and products
+  of nonzero factors, and that falls back on field reasoning (d = 0 would force 1 = 0 or break a hypothesis);
+  division that tries the ties first when the facts in order stall; and exponents worked out by evaluation
+  (`d ^ (0 + 1)`). New supporting facts: `OrderedFieldFacts.ne_zero_of_mul_eq` and `eq_zero_of_eq_sub_mul`.
+  Left on the list: the support-count gap's dichotomy (`support_count_gap`) splits on whether an unbounded search
+  finds anything, which needs excluded middle; its two branches are proved separately and are choice-free. The
+  doubling map's bit-shift fact (`doubling_shift`) is stated with core Lean's `Nat.testBit`, whose bitwise
+  definition uses well-founded recursion.
+- **The shapes branch, and a Gröbner step in the field prover** (2314 → 2170). The hypersphere, cube-simplex, several
+  waves, rule breakers and shape directions pages moved to `Moves.Fraction` and the choice-free provers; the two
+  toric chart pages (P² and P¹ × P¹) dropped `simp_all` and `classical` for case-by-case proofs that settle each
+  `if` from the facts. Causes found on the way: a match over an enumeration with a wildcard last case
+  (`| _, _, v => v`) compiles through a bit test that reaches choice, so the chart changes now list all nine cases;
+  a structure's derived decidable equality stalls the kernel on fractions, so the Eisenstein pairs decide equality
+  part by part. The field prover gained:
+  - a Gröbner completion of the facts with a record of how each new polynomial is made from them (Buchberger's
+    algorithm with whole-number coefficients, so a certificate reads s·(lhs − rhs) = Σ Kᵢ·(pᵢ − qᵢ) with s ≠ 0;
+    `eq_of_scaled_sub_eq` closes it). It finds x = y from x⁻¹ = y⁻¹, which dividing one leading term at a time
+    cannot;
+  - every hypothesis d ≠ 0 brings d's inverse in with its tie d·d⁻¹ = 1 (Rabinowitsch's trick), so t·v = 0 with
+    t ≠ 0 gives v = 0;
+  - `constructive_split_parts` takes apart `P ∧ Q` hypotheses and equations of pairs, and `constructive_arith`
+    compares pairs part by part;
+  - `constructive_ifs` settles each `if` the context decides, splits the rest and closes contradictory cases (the
+    stand-in for `split` then `simp_all` then `grind`).
+  New supporting facts: `OrderedFieldFacts.mul_left_cancel_of_ne_zero`.
+- **The quantum branch, and a prover for rings whose products need not commute** (2170 → 2003). The quantum pages
+  (why i, the checkerboard, e^(iπ), the averages and energy shifts of 3.1.8, reflection positivity, the action and
+  its cut independence, entanglement, the forced product and its algebraic joint, tunnelling) moved to the
+  choice-free provers. Most of their operators live in rings whose products need not commute (quaternions,
+  matrices), which the commutative ring prover cannot read. New:
+  - `constructive_noncomm_ring` reads both sides as sums of words (atoms in the order they are multiplied) with
+    whole-number coefficients, which commute with everything, and proves the two equal by reflection when the sums
+    cancel (`NExpr.eq_of_check`, with `natCast_central` and `intCast_central`). Familiar name: `noncomm_ring`.
+  - `constructive_noncomm` finds whole-number multiples of the equations in context that give the goal, reading each
+    word as one letter (`linear_combination` with constant coefficients), and checks the identity with the first.
+  The Gröbner step now divides out the common factor of its certificate, and a scaled certificate over the
+  integers closes by `eq_of_scaled_sub_eq_int`; conjunction goals split into their parts. The quantum-noise and
+  entropy-noise pages stay on core Lean's fractions for now: they share list sums with the information-theory page
+  (7.5.4) and its users, which move together.
+- **The relativity branch, and core Lean's sign lemmas swapped out** (2003 → 1647). Ten pages used core Lean's
+  `Ring.neg_mul` and `Ring.mul_neg`, which reach choice; they now use the fraction facts' own `neg_mul` and `mul_neg`
+  (2003 → 1962). Then 32 of the 36 relativity pages (frames, boosts, the Lorentz pages, general relativity, the
+  cell and wall pages, the fuzzy pages) moved to the choice-free provers. The nonzero test now keeps to the order
+  routes outside a field, so goals about whole numbers no longer try field lemmas. A few steps that need the
+  integer decision procedure's handling of absolute values and remainders keep it for now, so those theorems stay
+  on the list. Four pages stay on core Lean's fractions for now: relativity itself reads the thermodynamics page's
+  fractions, twisted boosts and the built turns are read by
+  pages in other branches (electromagnetism, the move bridges) that still use them, and the one-joint-zero page
+  needs facts about core fractions the provers do not yet read. General relativity's bridges page stays with the
+  information-theory family (7.5.4), which moves together.
+- **Most of the forces and fields branch, characteristic-zero numerals and symbolic powers** (1647 → 1565). The force
+  reach, flux tube, new force, Lee–Yang wall, cluster and spill, soliton rungs, dial potential and dark sector pages
+  moved to the choice-free provers. Two additions to them: the nonzero test knows that a positive numeral is not zero
+  in any ring of characteristic zero (`OrderedFieldFacts.charZero_ofNat_ne_zero`, from core Lean's `IsCharP`), and the
+  arithmetic prover, as a last try, opens powers with a symbolic exponent (aⁿ⁺¹ into aⁿ·a) and tries again, which
+  closes the inductive steps on matrix and product powers. Retried with these, more of the relativity pages' leftover
+  steps went through too. The thermodynamics and electromagnetism pages, the diamond lattice and the point processes
+  stay on core Lean's fractions for now: thermodynamics is read by the information-theory page (7.5.4) and the
+  chemistry pages, electromagnetism reads thermodynamics and twisted boosts, and the diamond lattice reads the
+  statistics page; they move with that family.
+- **Leftover `grind` and `omega` steps retried across the library** (1565 → 1355). With the symbolic-power and
+  characteristic-zero additions, every page that no longer uses core Lean's fractions had its remaining `grind` and
+  `omega` steps retried with the choice-free provers (code only; comments and strings left alone). Steps the provers
+  still cannot close keep their old tactic for now, and a few pages whose retries ran out of time or memory were left
+  as they were (doubling, the fair field equation, the dial sweep, Clifford's pages, the Hopf invariant one page,
+  Fermat's route and counterexample map, the fuzzy Griffiths page).
+- **The famous-problems branch** (1355 → 1310). The Yang–Mills gap and P versus NP pages moved to the choice-free
+  fractions and provers. The Fermat pages (the n = 3 and n = 4 cases and Frey's pieces) still read core Lean's
+  fractions through their numerators and denominators, so they keep them for now; their whole-number steps moved
+  to the choice-free provers, except the n = 3 descent step, whose retry ran out of time.
+- **Finance, most of chemistry, and the move examples** (1310 → 1247). The finance page, the chemistry pages on
+  quantum numbers, conservation, the periodic table, bonding, Gibbs energy and equilibrium, and the move examples page
+  moved to the choice-free fractions and provers. The chemistry pages on gases, rates, acids, electrochemistry,
+  organic chemistry, biochemistry and stoichiometry read the thermodynamics or information-theory pages and move
+  with that family; the consensus page reads the information-theory page too. The Lean wrappers page, which many
+  proof-language pages read, stays on core Lean's fractions for now.
+- **The information-theory family, together** (1247 → 493). Twenty-three pages that share definitions moved at once:
+  information theory (7.5.4) and the full information page, thermodynamics, statistics, measure and probability,
+  graph theory, game theory, consensus, the quantum-noise and entropy-noise pages, relativity, twisted boosts,
+  electromagnetism, the general-relativity bridges, the diamond lattice, the point processes, and the chemistry
+  pages on gases, rates, acids, electrochemistry, organic chemistry, biochemistry and stoichiometry. New:
+  `OrderedFieldFacts.div_lt_of_lt_mul` (a < b·c with c > 0 gives a / c < b). Steps that used core Lean's
+  simplifier facts about fractions now finish with the ring prover; casts of whole numbers go through
+  `OrderedFieldFacts.natCast_add`, `natCast_inj` and `natCast_pos`.
+- **Sets, logic, numerics, the formal logarithm and the jet solver** (493 → 420). The logic and sets page,
+  combinatorics, the numerical pages, differential geometry, Tate's formal logarithm and the jet solver moved to the
+  choice-free fractions and provers. A few theorems keep core Lean's fractions for now because their proofs read a
+  fraction's numerator and denominator (the gain-and-lose page's rational-root step, the fraction dial's count on
+  the sets-from-the-operation page) or rest on such a theorem (the numerical pages' gamma bounds). The built turns and the one-joint-zero page stay on core Lean's fractions for now: their proofs lean on
+  its simplifier facts in ways the provers do not yet cover.
+- **Pages whose retries were too heavy at first** (420 → 368). Retried one page at a time: the Clifford page, the dial
+  sweep, the Hopf invariant one page and Fermat's counterexample map now use the choice-free provers. One Clifford
+  step, associativity of the multivector product, keeps `grind`: the choice-free provers run past the time limit on
+  it. The doubling, fair-field-equation and fuzzy Griffiths pages still run past it as a whole and wait.
+- **Definitions that pulled many theorems in** (368 → 315). Core Lean's `List.getD` reaches choice through
+  `Nat.land` (its compiled lookup tests bits), so the combinatorics, elliptic counting, knot and partition pages
+  now look list entries up with the ring prover's structural `atomAt`. The knot page's state pairing spelled out
+  its catch-all case, which compiled through the same bit test. Equality of Eisenstein integers on the n = 3
+  Fermat page is decided part by part, and its contradiction steps use `Decidable.byContradiction`; the page's
+  remaining steps wait on gcd facts from `WholeNumberFacts`. Two single steps: the algebraic joint's wall step and
+  the fuzzy Griffiths membership `ones ∈ signs` no longer go through core Lean's whole-number order package.
+- **The gcd of signed whole numbers** (315 → 306). `WholeNumberFacts` gained a sixth section: core Lean's facts
+  about `Int.gcd` (it divides both, common divisors divide it, coprimality through products and powers, the gcd of
+  powers, of products with a common factor, and of the two numbers divided by their gcd, adding a multiple keeps
+  it) proved again from the whole-number ones, with core's names and arguments, so a page changes `Int.x` into
+  `WholeNumberFacts.Int.x`. Every one rests on propext and Quot.sound at most. Two whole-number facts came with them:
+  the gcd of k-th powers is the k-th power of the gcd, and a common factor comes out of the gcd. The Fermat pages
+  now use them; the n = 3 descent's remaining steps still lean on the integer decision procedure's handling of
+  remainders and are the next work there.
+- **Remainders and quotients by a number** (306 → 294). The linear prover with case splits,
+  `constructive_linarith_cases`, now handles `t % c` and `t / c` for a positive numeral c on whole and signed whole
+  numbers, the step `omega` was used for most often: when the plain try fails, it adds t % c + c·(t / c) = t,
+  0 ≤ t % c and t % c < c (core Lean's `Int.emod_add_mul_ediv`, `Int.emod_nonneg`, `Int.emod_lt_of_pos`,
+  `Nat.mod_add_div` and `Nat.mod_lt`, all free of choice), reads the remainder and the quotient as letters of their
+  own, and tries again. `constructive_remainders` runs that step alone. With it, the remaining `omega` steps across
+  the library were retried; those it still cannot close keep `omega` for now.
+- **Three more last tries in the arithmetic prover** (294 → 257). `constructive_arith` now also compares two sides
+  that are the same operation part by part (two quotients with the same denominator), reads casts of 0 and 1 as the
+  numbers, and clears products and quotients by zero (the new `OrderedFieldFacts.div_zero`, from the field's
+  convention that 0⁻¹ = 0), each followed by the provers again. With these the remaining `grind` steps across the
+  library were retried; those still out of reach keep `grind` for now.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

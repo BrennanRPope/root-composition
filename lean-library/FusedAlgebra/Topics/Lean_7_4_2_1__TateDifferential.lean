@@ -44,7 +44,7 @@ theorem two_mul_binomialTwo : ∀ d : Nat, 2 * binomialTwo d = (d : Int) * d - d
   | n + 1 => by
       have ih := two_mul_binomialTwo n
       simp only [binomialTwo, Int.natCast_add, Int.natCast_one]
-      grind
+      constructive_arith
 
 /-- `2·C(d + 1, 2) = d² + d`. -/
 theorem two_mul_binomialTwo_succ (d : Nat) : 2 * binomialTwo (d + 1) = (d : Int) * d + d := by
@@ -94,7 +94,7 @@ theorem euler_operator_on_coefficient (D : List Nat) (e : Int) :
   | cons d D ih =>
       have h := euler_operator_on_divisor_share d e
       simp only [xCoefficient, yCoefficient, List.map_cons, List.sum_cons] at ih ⊢
-      grind
+      constructive_arith
 
 /-- The positive divisors of n, as a list. -/
 def divisorList (n : Nat) : List Nat := (List.range (n + 1)).filter fun d => 0 < d && n % d == 0

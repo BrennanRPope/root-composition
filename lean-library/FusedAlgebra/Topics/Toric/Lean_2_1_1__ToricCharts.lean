@@ -72,7 +72,7 @@ theorem corner_scale {n : Nat} (t v : Fin n → K) (ht : ∀ i, t i ≠ 0) :
   have hti := ht i
   have key : t i * v i = 0 ↔ v i = 0 := by
     constructor
-    · intro h; grind
+    · intro h; constructive_arith
     · intro h; rw [h]; constructive_ring
   simp [corner, key]
 
@@ -94,8 +94,8 @@ theorem chart1_injective (b : Bool) (x y : K) (h : chart1 b x = chart1 b y) : x 
     simp only [chart1] at h
     by_cases hx : x = 0 <;> by_cases hy : y = 0 <;> simp [hx, hy] at h
     · rw [hx, hy]
-    · have : x = (x⁻¹)⁻¹ := by grind
-      rw [this, h]; grind
+    · have : x = (x⁻¹)⁻¹ := by constructive_arith
+      rw [this, h]; constructive_arith
 
 /-- The two charts cover P¹. -/
 theorem chart1_cover (p : P1 K) : ∃ b x, chart1 b x = p := by
@@ -112,8 +112,8 @@ theorem torus_in_both (x : K) (hx : x ≠ 0) (b : Bool) : InChart1 b (some x) :=
   | false => exact ⟨x, rfl⟩
   | true =>
     refine ⟨x⁻¹, ?_⟩
-    have h1 : x⁻¹ ≠ 0 := by grind
-    have h2 : (x⁻¹)⁻¹ = x := by grind
+    have h1 : x⁻¹ ≠ 0 := by constructive_arith
+    have h2 : (x⁻¹)⁻¹ = x := by constructive_arith
     simp [chart1, h1, h2]
 
 /-- The origin of chart c lies in chart c and in no other chart. -/
@@ -121,7 +121,7 @@ theorem origin_in_one_chart (c d : Bool) : InChart1 d (chart1 c (0 : K)) ↔ d =
   cases c <;> cases d <;> simp only [InChart1, chart1] <;> simp
   intro x hx h
   have : x * x⁻¹ = 1 := Field.mul_inv_cancel hx
-  rw [h] at this; grind
+  rw [h] at this; constructive_arith
 
 /-- The transition from chart c to chart d on P¹: invert when the chart changes. -/
 def trans1 (c d : Bool) (x : K) : K := if c = d then x else x⁻¹
@@ -130,8 +130,8 @@ theorem chart1_trans (c d : Bool) (x : K) (h : c ≠ d → x ≠ 0) :
     chart1 d (trans1 c d x) = chart1 c x := by
   cases c <;> cases d <;> simp [trans1, chart1]
   · have hx := h (by decide)
-    have h1 : x⁻¹ ≠ 0 := by grind
-    have h2 : (x⁻¹)⁻¹ = x := by grind
+    have h1 : x⁻¹ ≠ 0 := by constructive_arith
+    have h2 : (x⁻¹)⁻¹ = x := by constructive_arith
     simp [h1, h2]
   · have hx := h (by decide)
     simp [hx]
@@ -190,13 +190,11 @@ theorem chart2_trans (c d : Bool × Bool) (v : K × K)
     chart2 d (trans2 c d v) = chart2 c v := by
   simp [chart2, trans2, chart1_trans c.1 d.1 v.1 h1, chart1_trans c.2 d.2 v.2 h2]
 
-omit [DecidableEq K] in
 /-- The cocycle condition: c → d → e equals c → e, so the gluing is
 consistent on every triple overlap. -/
 theorem trans1_cocycle (c d e : Bool) (x : K) : trans1 d e (trans1 c d x) = trans1 c e x := by
-  cases c <;> cases d <;> cases e <;> simp [trans1] <;> grind
+  cases c <;> cases d <;> cases e <;> first | rfl | exact OrderedFieldFacts.inv_inv x
 
-omit [DecidableEq K] in
 theorem trans2_cocycle (c d e : Bool × Bool) (v : K × K) :
     trans2 d e (trans2 c d v) = trans2 c e v := by
   simp [trans2, trans1_cocycle]

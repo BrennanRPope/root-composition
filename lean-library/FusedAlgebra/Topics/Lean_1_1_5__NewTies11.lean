@@ -1,27 +1,31 @@
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 /-! Round 11 (DRAFT): small facts for README section 15.
     NOT BUILT this round: the Lean toolchain could not be installed in this session. These are written to be
     core-only like Lean_1_1_5__NewTies.lean and should be checked with `lean Round11.lean` before anyone relies on them.
     Built with Lean 4.37 (core only) in the repo on Nov 27: all five check, no proof changed. In the library as
     FusedAlgebra.Topics.Lean_1_1_5__NewTies11 (namespace CircleOp.NewTies11). -/
 
+
 namespace CircleOp.NewTies11
 
 /-- y-model: N(y) = (y+1)/19 and K(y) = (y+1)/10, so 19·N = 10·K (N is 10/19 times K). -/
-theorem ymodel_N_K (y n k : Int) (hn : 19 * n = y + 1) (hk : 10 * k = y + 1) : 19 * n = 10 * k := by omega
+theorem ymodel_N_K (y n k : Int) (hn : 19 * n = y + 1) (hk : 10 * k = y + 1) : 19 * n = 10 * k := by constructive_linarith_cases
 
 /-- 19 never divides 200^a. -/
 theorem pow200_mod19 (a : Nat) : 200 ^ a % 19 ≠ 0 := by
   induction a with
   | zero => decide
   | succ n ih =>
-    rw [Nat.pow_succ]
-    omega
+    rw [Nat.pow_succ, Nat.mul_mod]
+    have hr : 200 ^ n % 19 < 19 := Nat.mod_lt _ (by decide)
+    generalize 200 ^ n % 19 = r at ih hr ⊢
+    revert ih; revert hr; revert r; decide
 
 /-- The stretch is never exactly 1: λ^a = μ^b is impossible for a ≥ 1 (19-adic count). -/
 theorem rho_ne_one (a b : Nat) (ha : 1 ≤ a) : 19 ^ a * 20 ^ b ≠ 200 ^ a := by
   intro h
   have h1 : 19 ^ a * 20 ^ b % 19 = 0 := by
-    obtain ⟨n, rfl⟩ : ∃ n, a = n + 1 := ⟨a - 1, by omega⟩
+    obtain ⟨n, rfl⟩ : ∃ n, a = n + 1 := ⟨a - 1, by constructive_linarith_cases⟩
     rw [Nat.pow_succ, Nat.mul_assoc, Nat.mul_comm 19, ← Nat.mul_assoc]
     exact Nat.mul_mod_left _ _
   have h2 := pow200_mod19 a

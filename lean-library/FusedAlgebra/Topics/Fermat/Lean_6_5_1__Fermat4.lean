@@ -43,7 +43,7 @@ theorem sq_inj {a b : Nat} (h : a^2 = b^2) : a = b :=
 
 /-- Every square is 0 or 1 mod 4: 0 for an even number, 1 for an odd one. -/
 theorem sq_mod_four (n : Nat) : (n % 2 = 0 ∧ n^2 % 4 = 0) ∨ (n % 2 = 1 ∧ n^2 % 4 = 1) := by
-  obtain ⟨k, hk | hk⟩ : ∃ k, n = 2*k ∨ n = 2*k+1 := ⟨n/2, by omega⟩
+  obtain ⟨k, hk | hk⟩ : ∃ k, n = 2*k ∨ n = 2*k+1 := ⟨n/2, by constructive_linarith_cases⟩
   · left; subst hk
     have : (2*k)^2 = 4*(k*k) := by constructive_ring
     rw [this]; omega
@@ -90,7 +90,7 @@ theorem pyth_param {a b c : Nat} (h : a^2 + b^2 = c^2) (ha : a % 2 = 1) (hab : N
       rcases sq_mod_four c with ⟨_, h3⟩ | ⟨_, h3⟩ <;> omega
   have hac : a ≤ c := (Nat.pow_le_pow_iff_left (n := 2) (by decide)).1 (by constructive_linarith)
   obtain ⟨u, hu⟩ : ∃ u, c = a + 2*u := ⟨(c-a)/2, by omega⟩
-  obtain ⟨w, hw⟩ : ∃ w, b = 2*w := ⟨b/2, by omega⟩
+  obtain ⟨w, hw⟩ : ∃ w, b = 2*w := ⟨b/2, by constructive_linarith_cases⟩
   subst hu hw
   have huv : u * (a + u) = w^2 := by
     have : 4 * (u * (a+u)) = 4 * w^2 := by grind
@@ -138,7 +138,7 @@ theorem descent_step {x y z : Nat} (hx : x % 2 = 1) (hy : y ≠ 0) (hxy : Nat.Co
   obtain ⟨v, rfl⟩ : ∃ v, y = 2 * v := ⟨y/2, by constructive_linarith⟩
   have hv : m * (r * s) = v^2 := by
     have : 4 * (m * (r * s)) = 4 * v^2 := by grind
-    omega
+    constructive_linarith_cases
   have hmrs : Nat.Coprime m (r * s) := hmn.coprime_dvd_right (show r * s ∣ 2 * r * s from ⟨2, by constructive_ring⟩)
   obtain ⟨c, hc⟩ := sq_of_coprime_mul hmrs hv
   obtain ⟨e, he⟩ := sq_of_coprime_mul hmrs.symm (by rw [Nat.mul_comm]; exact hv)
@@ -147,11 +147,11 @@ theorem descent_step {x y z : Nat} (hx : x % 2 = 1) (hy : y ≠ 0) (hxy : Nat.Co
   have hr0 : r ≠ 0 := by
     intro h0; subst h0; apply hy
     have : v = 0 := sq_inj (by rw [← hv]; simp)
-    omega
+    constructive_linarith_cases
   have hs0 : s ≠ 0 := by
     intro h0; subst h0; apply hy
     have : v = 0 := sq_inj (by rw [← hv]; simp)
-    omega
+    constructive_linarith_cases
   refine ⟨a, b, c, ?_, ?_, ?_, ?_⟩
   · intro h0; subst h0; simp at ha; exact hr0 ha
   · intro h0; subst h0; simp at hb; exact hs0 hb
@@ -160,7 +160,7 @@ theorem descent_step {x y z : Nat} (hx : x % 2 = 1) (hy : y ≠ 0) (hxy : Nat.Co
       exact Nat.mul_pos (Nat.mul_pos (by decide) ‹0 < r›) ‹0 < s›)
     have c1 : c ≤ m := by rw [hc, Nat.pow_two]; exact Nat.le_mul_self c
     have c2 : m ≤ m^2 := by rw [Nat.pow_two]; exact Nat.le_mul_self m
-    omega
+    constructive_linarith_cases
   · rw [← hc, h5, ha, hb]; constructive_ring
 
 end Fermat4
@@ -203,11 +203,11 @@ theorem no_x4_y4_z2 (x y z : Nat) (hx : x ≠ 0) (hy : y ≠ 0) : x^4 + y^4 ≠ 
       rcases Nat.eq_zero_or_pos z' with h0 | h0
       · subst h0
         have : 0 < x'^4 := Nat.pow_pos (Nat.pos_of_ne_zero hx'0)
-        simp at heq; omega
+        simp at heq; constructive_linarith_cases
       · exact h0
     have hlt : z' < d^2 * z' := by
       have : 4 ≤ d^2 := by
-        rw [Nat.pow_two]; exact Nat.mul_le_mul (n₁ := 2) (m₁ := 2) (by omega) (by omega)
+        rw [Nat.pow_two]; exact Nat.mul_le_mul (n₁ := 2) (m₁ := 2) (by constructive_linarith_cases) (by constructive_linarith_cases)
       have := Nat.mul_le_mul_right z' this
       constructive_linarith
     exact ih z' hlt x' y' hx'0 hy'0 heq
@@ -231,7 +231,7 @@ theorem fourth_power_ne_mpow_four (q s : Rat) (hq : q ≠ 0) : q^4 ≠ mpow s 4 
       rw [Rat.intCast_natCast]; exact h0
     have := Rat.intCast_inj.1 h1
     have := t.den_nz
-    omega
+    constructive_linarith_cases
   have eq_q : q = (q.num : Rat) / (q.den : Rat) := by rw [← Rat.mkRat_eq_div, Rat.mkRat_self]
   have eq_r : r = (r.num : Rat) / (r.den : Rat) := by rw [← Rat.mkRat_eq_div, Rat.mkRat_self]
   have hB := den_ne q
@@ -239,7 +239,7 @@ theorem fourth_power_ne_mpow_four (q s : Rat) (hq : q ≠ 0) : q^4 ≠ mpow s 4 
   -- clear denominators in the rationals
   have hR : ((q.den : Rat) * r.den)^4 + ((q.num : Rat) * r.den)^4 = ((r.num : Rat) * q.den)^4 := by
     rw [eq_q, eq_r] at hlift
-    grind
+    constructive_arith
   have hA0 : q.num ≠ 0 := fun h0 => hq (Rat.num_eq_zero.1 h0)
   generalize q.num = A at hR hA0
   generalize q.den = B at hR hB
@@ -261,7 +261,7 @@ theorem fourth_power_ne_mpow_four (q s : Rat) (hq : q ≠ 0) : q^4 ≠ mpow s 4 
     simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_pow]
     have hA := h4 A
     have hC := h4 C
-    grind
+    constructive_arith
   have hB0 : B ≠ 0 := by intro h0; subst h0; exact hB (by simp)
   have hD0 : D ≠ 0 := by intro h0; subst h0; exact hD (by simp)
   have hA' : A.natAbs ≠ 0 := fun h0 => hA0 (Int.natAbs_eq_zero.1 h0)

@@ -158,12 +158,12 @@ variable {K : Type} [Lean.Grind.Field K]
 theorem eigen_threshold (s l : K) (h : 1 + l ≠ 0) : s ◯ l = 0 ↔ s = circInv l := by
   unfold circ circInv
   constructor
-  · intro e; grind
-  · intro e; rw [e]; grind
+  · intro e; constructive_arith
+  · intro e; rw [e]; constructive_arith
 
 /-- A site sitting at the wall −1/ω makes the binding polynomial forget the other site. -/
 theorem bind2_wall (ω a : K) (hω : ω ≠ 0) : bind2 ω a (-1 / ω) = 1 - 1 / ω := by
-  rw [bind2_is_circK, circK_wall ω a hω]; grind
+  rw [bind2_is_circK, circK_wall ω a hω]; constructive_arith
 
 end Field
 

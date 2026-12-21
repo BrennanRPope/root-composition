@@ -105,7 +105,7 @@ theorem off_wall_reads_back (k a a' w u : R) (hu : (1 + k * w) * u = 1)
     (h : circK k a w = circK k a' w) : a = a' := by
   have e : ∀ x, circK k x w = x * (1 + k * w) + w := by intro x; unfold circK; constructive_ring
   rw [e, e] at h
-  have h2 : a * (1 + k * w) = a' * (1 + k * w) := by grind
+  have h2 : a * (1 + k * w) = a' * (1 + k * w) := by constructive_arith
   calc a = a * ((1 + k * w) * u) := by rw [hu]; constructive_ring
     _ = (a * (1 + k * w)) * u := by constructive_ring
     _ = (a' * (1 + k * w)) * u := by rw [h2]
@@ -122,7 +122,7 @@ theorem erasure_only_at_wall (k a a' w : K) (hne : a ≠ a')
     (h : circK k a w = circK k a' w) : 1 + k * w = 0 := by
   by_cases hw : 1 + k * w = 0
   · exact hw
-  · exact absurd (off_wall_reads_back k a a' w (1 + k * w)⁻¹ (by grind) h) hne
+  · exact absurd (off_wall_reads_back k a a' w (1 + k * w)⁻¹ (by constructive_arith) h) hne
 
 end WallField
 

@@ -26,14 +26,14 @@ rings=[  # (inner radius, outer radius, colour, label, items as (text, is a head
  (7.9,9.5,'#5b6573','limits: where the theory stops',[(l['label'] + tag([l['id']]), False) for l in limits]),
 ]
 # Outside the rings, from AXIOMS.md sections 4 to 6 (kept here by hand: their entries are long and change rarely).
-outer=[('#e08a1e','unproven',['two stiffnesses (8, 1/4)','width cost (w² − 1)²','loose coil with\nno own spring','meetings group,\nmeetings lose nothing\n(flagged axioms\n7b, 7c)','the sizes ħ and G (C53)','masses slow\nclocks alike',"Newton's static pull\n(frame dragging)",'Riemann hypothesis,\ntreated as proved']),
-       ('#8a5cc2','open, asked',['frame sync gives\nEinstein, so Kerr\n(C80): core result?','Kerr from\na shift (C26)','sync form:\nrates or phases?','does sync settle\nexactly?','longer memory\n(x ≥ 3)?',"what puts the net\nat its critical point?",'what sets\na mass?',"what sets a\nbody's pull?",'where quark\ncolour comes from','derive axioms 7b, 7c;\na reading keeps\nits entry','append-only log (C25)']),
+outer=[('#e08a1e','unproven',['two stiffnesses (8, 1/4)','width cost (w² − 1)²','loose coil with\nno own spring','two named readings:\nensemble additivity,\nmeetings are\ncombined picks','the sizes ħ and G (C53)','masses slow\nclocks alike',"Newton's static pull\n(frame dragging)",'Riemann hypothesis,\ntreated as proved']),
+       ('#8a5cc2','open, asked',['frame sync gives\nEinstein, so Kerr\n(C80): core result?','Kerr from\na shift (C26)','sync form:\nrates or phases?','does sync settle\nexactly?','longer memory\n(x ≥ 3)?',"what puts the net\nat its critical point?",'what sets\na mass?',"what sets a\nbody's pull?",'where quark\ncolour comes from','derive the two\nnamed readings','append-only log (C25)']),
        ('#c94a4a','ruled out',['exponential clock\nand rulers (C79)','rate sync\nstretches (4.4.29.21)','slack curves\nspace (4.4.29.20)','clocks alone\nas gravity (γ = 0)','a shared clock\n(screens)','masses as squared\nturn counts (C89)','quark colour from\nrulers or grid (C83, C85)','quark binding from\ntwo coils (C92)','entanglement from\na shared start (C71)','long threads that\nsync (C73, C95)','plain spring net pulls','coils on links alone','sources from\nbare masses (4.4.29.27)','negative energy,\nread literally (C76)','the throat returns\nthe record (C77)'])]
 fig,ax=plt.subplots(figsize=(16,20.2)); ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-13.4,13.4); ax.set_ylim(-17.6,14.2)
 ax.add_patch(Circle((0,0),1.85,color='#1f2a36'))
 ax.text(0,1.3,'AXIOMS',ha='center',va='center',color='#9fe0c4',fontsize=9,weight='bold')
 ax.text(0,0.62,'a ∘ₖ b =\na + b + k·ab',ha='center',va='center',color='white',fontsize=11.5,weight='bold')
-ax.text(0,-0.78,'local frames, locality,\nagreement, records\nthat meet\n\nflagged readings:\norange',ha='center',va='center',color='#9fe0c4',fontsize=7.2)
+ax.text(0,-0.78,'local frames, locality,\nagreement, records\nthat meet\n\nnamed readings:\norange',ha='center',va='center',color='#9fe0c4',fontsize=7.2)
 for r0,r1,col,lab,items in rings:
     ax.add_patch(Wedge((0,0),r1,0,360,width=r1-r0,color=col,alpha=0.18))
     ax.add_patch(Circle((0,0),r1,fill=False,color=col,lw=1.5))

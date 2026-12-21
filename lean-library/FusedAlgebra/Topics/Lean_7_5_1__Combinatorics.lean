@@ -27,6 +27,7 @@
   ours is only the reading on the cube and the rung flow.
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_5_1__Combinatorics.lean; merged unchanged; no exact twins.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
 
@@ -46,7 +47,7 @@ theorem groups_length {α : Type} (l : List α) : (groups l).length = 2 ^ l.leng
   | nil => rfl
   | cons a l ih =>
     simp only [groups, List.length_append, List.length_map, ih, List.length_cons, Nat.pow_succ]
-    omega
+    constructive_linarith_cases
 
 section Semiring
 variable {R : Type} [Lean.Grind.CommSemiring R]
@@ -66,7 +67,7 @@ theorem painted_subsets (k : R) (n : Nat) :
 /-- The circle operation of a with itself n times, at a = 1: the lift of 2ⁿ − 1 nonempty subsets. -/
 theorem nonempty_subsets_lift (n : Nat) : 1 + foldCirc (List.replicate n (1 : R)) = 2 ^ n := by
   rw [foldCirc_replicate, mpow_lift]
-  have : (1 : R) + 1 = 2 := by grind
+  have : (1 : R) + 1 = 2 := by constructive_arith
   rw [this]
 
 end Semiring
@@ -74,7 +75,7 @@ end Semiring
 /-- On Int: 2ⁿ − 1 nonempty subsets. -/
 theorem nonempty_subsets (n : Nat) : foldCirc (List.replicate n (1 : Int)) = 2 ^ n - 1 := by
   have h := nonempty_subsets_lift (R := Int) n
-  omega
+  constructive_linarith_cases
 
 /-- k = −1: the signed corners cancel (inclusion–exclusion's engine). -/
 theorem alternating_corners (n : Nat) :
@@ -100,7 +101,7 @@ def wfold (k : R) : List R → R
 theorem wfold_lift (k : R) (l : List R) :
     1 + k * wfold k l = prodL (l.map (fun x => 1 + k * x)) := by
   induction l with
-  | nil => simp only [wfold, List.map, prodL]; grind
+  | nil => simp only [wfold, List.map, prodL]; constructive_arith
   | cons a l ih => simp only [wfold, List.map, prodL]; rw [← ih, circK_lift]
 
 theorem prodL_eq_zero_of_mem (l : List R) (a : R) (h : a ∈ l) (h0 : a = 0) :
@@ -110,8 +111,8 @@ theorem prodL_eq_zero_of_mem (l : List R) (a : R) (h : a ∈ l) (h0 : a = 0) :
   | cons b l ih =>
     simp only [prodL]
     rcases List.mem_cons.mp h with h1 | h1
-    · rw [← h1, h0]; grind
-    · rw [ih h1]; grind
+    · rw [← h1, h0]; constructive_arith
+    · rw [ih h1]; constructive_arith
 
 /-- **The wall swallows the fold.** If one entry sits on the wall (1 + k·a = 0),
     the lift of the whole fold is 0. -/
@@ -222,18 +223,18 @@ def expList (c : Nat → Nat) : Nat → List Nat
   | 0 => [1]
   | n + 1 =>
     let g := expList c n
-    g ++ [nsum ((List.range (n + 1)).map (fun j => layer n j * c (j + 1) * g.getD (n - j) 0))]
+    g ++ [nsum ((List.range (n + 1)).map (fun j => layer n j * c (j + 1) * Moves.ConstructiveRing.atomAt 0 g (n - j)))]
 
 /-- E(nonempty sets) = all set partitions: the Bell numbers (rung 2 of the flow on x). -/
 theorem bell_is_E_twice :
     expList (fun _ => 1) 9 = [1, 1, 2, 5, 15, 52, 203, 877, 4140, 21147] := by decide
 
-def bellF (n : Nat) : Nat := (expList (fun _ => 1) 9).getD n 0
+def bellF (n : Nat) : Nat := Moves.ConstructiveRing.atomAt 0 (expList (fun _ => 1) 9) n
 
 /-- E(Bell) = partitions of partitions (rung 3 of the flow on x). -/
 theorem rung_three : expList bellF 8 = [1, 1, 3, 12, 60, 358, 2471, 19302, 167894] := by decide
 
-def connF (n : Nat) : Nat := [0, 1, 1, 4, 38, 728, 26704, 1866256].getD n 0
+def connF (n : Nat) : Nat := Moves.ConstructiveRing.atomAt 0 [0, 1, 1, 4, 38, 728, 26704, 1866256] n
 
 /-- E(connected graphs) = all graphs: 2^C(n,2). -/
 theorem graphs_from_connected :
@@ -252,40 +253,40 @@ theorem arrangements :
 /-! # 6. Rung flow on x: the coefficients of Eᵗ(x) -/
 
 /-- Eᵗ(x) = x + a₂(t)x² + a₃(t)x³ + a₄(t)x⁴ + ⋯ -/
-def a2 (t : Rat) : Rat := t / 2
-def a3 (t : Rat) : Rat := (3 * t * t - t) / 12
-def a4 (t : Rat) : Rat := t * (2 * t - 1) * (3 * t - 1) / 48
+def a2 (t : Moves.Fraction) : Moves.Fraction := t / 2
+def a3 (t : Moves.Fraction) : Moves.Fraction := (3 * t * t - t) / 12
+def a4 (t : Moves.Fraction) : Moves.Fraction := t * (2 * t - 1) * (3 * t - 1) / 48
 
 /-- Group law, order 2: Eˢ ∘ Eᵗ = Eˢ⁺ᵗ. -/
-theorem flow_order2 (s t : Rat) : a2 t + a2 s = a2 (s + t) := by unfold a2; grind
+theorem flow_order2 (s t : Moves.Fraction) : a2 t + a2 s = a2 (s + t) := by unfold a2; constructive_arith
 
 /-- Group law, order 3: x³ coefficient of f(g(x)) is b₃ + 2a₂b₂ + a₃. -/
-theorem flow_order3 (s t : Rat) : a3 t + 2 * a2 s * a2 t + a3 s = a3 (s + t) := by
-  unfold a2 a3; grind
+theorem flow_order3 (s t : Moves.Fraction) : a3 t + 2 * a2 s * a2 t + a3 s = a3 (s + t) := by
+  unfold a2 a3; constructive_arith
 
 /-- Group law, order 4: x⁴ coefficient of f(g(x)) is b₄ + a₂(2b₃ + b₂²) + 3a₃b₂ + a₄. -/
-theorem flow_order4 (s t : Rat) :
+theorem flow_order4 (s t : Moves.Fraction) :
     a4 t + a2 s * (2 * a3 t + a2 t * a2 t) + 3 * a3 s * a2 t + a4 s = a4 (s + t) := by
-  unfold a2 a3 a4; grind
+  unfold a2 a3 a4; constructive_arith
 
 /-- t = 1 is e^x − 1: 1/2, 1/6, 1/24. -/
 theorem flow_at_one : a2 1 = 1 / 2 ∧ a3 1 = 1 / 6 ∧ a4 1 = 1 / 24 := by
-  unfold a2 a3 a4; refine ⟨?_, ?_, ?_⟩ <;> grind
+  unfold a2 a3 a4; refine ⟨?_, ?_, ?_⟩ <;> constructive_arith
 
 /-- t = 2 counts set partitions: 2!·a₂ = 2, 3!·a₃ = 5, 4!·a₄ = 15. -/
 theorem flow_at_two : 2 * a2 2 = 2 ∧ 6 * a3 2 = 5 ∧ 24 * a4 2 = 15 := by
-  unfold a2 a3 a4; refine ⟨?_, ?_, ?_⟩ <;> grind
+  unfold a2 a3 a4; refine ⟨?_, ?_, ?_⟩ <;> constructive_arith
 
 /-- t = 3 counts partitions of partitions: 2, 12, 60 (with the factorials). -/
 theorem flow_at_three : 2 * a2 3 = 3 ∧ 6 * a3 3 = 12 ∧ 24 * a4 3 = 60 := by
-  unfold a2 a3 a4; refine ⟨?_, ?_, ?_⟩ <;> grind
+  unfold a2 a3 a4; refine ⟨?_, ?_, ?_⟩ <;> constructive_arith
 
 /-- t = −1 is log(1 + x): signed cyclic orders −1, 2, −6. -/
 theorem flow_at_minus_one : 2 * a2 (-1) = -1 ∧ 6 * a3 (-1) = 2 ∧ 24 * a4 (-1) = -6 := by
-  unfold a2 a3 a4; refine ⟨?_, ?_, ?_⟩ <;> grind
+  unfold a2 a3 a4; refine ⟨?_, ?_, ?_⟩ <;> constructive_arith
 
 /-- The half rung has a zero x⁴ coefficient ... -/
-theorem half_rung_x4 : a4 (1 / 2) = 0 := by unfold a4; grind
+theorem half_rung_x4 : a4 (1 / 2) = 0 := by unfold a4; constructive_arith
 
 /-- ... and a quarter rung has a negative x³ coefficient: fractional rungs do not count. -/
 theorem quarter_rung_negative : a3 (1 / 4) < 0 := by unfold a3; decide +kernel

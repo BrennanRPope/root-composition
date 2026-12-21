@@ -57,6 +57,8 @@
   that records are linear in slopes (the reading axiom 7 leans on), and the general universal property of the tensor
   product beyond one complex value per cell (known algebra).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace ReadingsFromCore
 open Lean.Grind
 
@@ -77,12 +79,12 @@ theorem lift (k a b : R) (hk : ∀ x : R, k * x = x * k) :
   have e : k * a * (k * b) = k * (k * a * b) := by
     rw [Semiring.mul_assoc k a, ← Semiring.mul_assoc a k b, ← hk a]
   have e1 : (1 + k * a) * (1 + k * b) = 1 + k * b + k * a + k * a * (k * b) := by
-    rw [Semiring.right_distrib, Semiring.one_mul, Semiring.left_distrib, Semiring.mul_one]; grind
-  rw [e1, e, Semiring.left_distrib, Semiring.left_distrib]; grind
+    rw [Semiring.right_distrib, Semiring.one_mul, Semiring.left_distrib, Semiring.mul_one]; constructive_arith
+  rw [e1, e, Semiring.left_distrib, Semiring.left_distrib]; constructive_arith
 
 /-- Every slope m is the slope of a value: b = k⁻¹·(m − 1). -/
 theorem every_slope_a_step (k kinv m : R) (hinv : k * kinv = 1) : 1 + k * (kinv * (m - 1)) = m := by
-  rw [← Semiring.mul_assoc, hinv, Semiring.one_mul]; grind
+  rw [← Semiring.mul_assoc, hinv, Semiring.one_mul]; constructive_arith
 
 /-- 1a. Multiplying a cell's slope by m on the right is composing with the value k⁻¹·(m − 1). -/
 theorem right_mult_is_step (k kinv m a : R) (hk : ∀ x : R, k * x = x * k) (hinv : k * kinv = 1) :
@@ -99,16 +101,16 @@ theorem quarter_needs_value (k b : R) (hk : ∀ x : R, k * x = x * k)
     (h : ∀ a : R, 1 + k * circN k (circN k a b) b = -(1 + k * a)) :
     (1 + k * b) * (1 + k * b) = -1 := by
   have h0 := h 0
-  have z : circN k 0 b = b := by unfold circN; grind
+  have z : circN k 0 b = b := by unfold circN; constructive_arith
   rw [z, lift k b b hk] at h0
-  rw [h0]; grind
+  rw [h0]; constructive_arith
 
 /-- 1d. A rung closed under the operation (and under subtraction, with 1) holds its own dial:
     k = (1 ∘ 1) − 1 − 1. So the dial k = i (Feynman's path weight, C61) needs i among the values. -/
 theorem dial_on_rung (k : R) (S : R → Prop) (hsub : ∀ x y, S x → S y → S (x - y)) (h1 : S 1)
     (hcl : ∀ a b, S a → S b → S (circN k a b)) : S k := by
   have h2 := hsub _ _ (hsub _ _ (hcl 1 1 h1 h1) h1) h1
-  have e : circN k 1 1 - 1 - 1 = k := by unfold circN; grind
+  have e : circN k 1 1 - 1 - 1 = k := by unfold circN; constructive_arith
   rw [e] at h2; exact h2
 end Steps
 
@@ -124,31 +126,31 @@ theorem no_quarter_on_line (hreal : ∀ x y : R, x * x + y * y = 0 → x = 0) (h
   intro h
   apply h10
   apply hreal 1 u
-  rw [h]; grind
+  rw [h]; constructive_arith
 
 /-- 2b. A clock that ticks by one step and comes home after four ticks only stands still or flips. -/
 theorem no_four_clock (hreal : ∀ x y : R, x * x + y * y = 0 → x = 0)
     (hdom : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h10 : (1 : R) ≠ 0)
     (u : R) (h4 : (u * u) * (u * u) = 1) : u = 1 ∨ u = -1 := by
-  have f : (u * u - 1) * (u * u + 1) = 0 := by grind
+  have f : (u * u - 1) * (u * u + 1) = 0 := by constructive_arith
   rcases hdom _ _ f with h | h
-  · have g : (u - 1) * (u + 1) = 0 := by grind
+  · have g : (u - 1) * (u + 1) = 0 := by constructive_arith
     rcases hdom _ _ g with h' | h'
-    · left; grind
-    · right; grind
-  · exact absurd (by grind : u * u = -1) (no_quarter_on_line hreal h10 u)
+    · left; constructive_arith
+    · right; constructive_arith
+  · exact absurd (by constructive_arith : u * u = -1) (no_quarter_on_line hreal h10 u)
 
 /-- 2c. A clock that comes home after three ticks stands still. -/
 theorem no_three_clock (hreal4 : ∀ w x y z : R, w * w + x * x + y * y + z * z = 0 → w = 0)
     (hdom : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h10 : (1 : R) ≠ 0)
     (u : R) (h3 : u * u * u = 1) : u = 1 := by
-  have f : (u - 1) * (u * u + u + 1) = 0 := by grind
+  have f : (u - 1) * (u * u + u + 1) = 0 := by constructive_arith
   rcases hdom _ _ f with h | h
-  · grind
+  · constructive_arith
   · exfalso; apply h10
     apply hreal4 1 1 1 (2 * u + 1)
-    have : (2 * u + 1) * (2 * u + 1) = 4 * (u * u + u + 1) - 3 := by grind
-    rw [this, h]; grind
+    have : (2 * u + 1) * (2 * u + 1) = 4 * (u * u + u + 1) - 3 := by constructive_arith
+    rw [this, h]; constructive_arith
 
 /-- 2d. The no-go. On split pairs (multiplied place by place, a rung where every law of the operation holds),
     the quarter turn (x, y) ↦ (−y, x) is multiplication by no pair (p, q). -/
@@ -156,7 +158,7 @@ theorem split_turn_not_step (h10 : (1 : R) ≠ 0) :
     ¬ ∃ p q : R, ∀ x y : R, p * x = -y ∧ q * y = x := by
   intro ⟨p, q, h⟩
   have := (h 1 0).2
-  apply h10; rw [← this]; grind
+  apply h10; rw [← this]; constructive_arith
 end Line
 
 /-! ## 3. The plane turns: the complex rung at dial 1 (integer pairs) -/
@@ -177,7 +179,7 @@ theorem i_clock_four : cmul (cmul (0, 1) (0, 1)) (cmul (0, 1) (0, 1)) = (1, 0) :
 
 /-- 3c. Composing with the value i − 1 multiplies every slope 1 + z by i: the quarter turn is a step. -/
 theorem i_step_turns (x y : Int) : cadd (1, 0) (ccirc (x, y) (-1, 1)) = cmul (cadd (1, 0) (x, y)) (0, 1) := by
-  simp only [cadd, ccirc, cmul, Prod.mk.injEq]; constructor <;> omega
+  simp only [cadd, ccirc, cmul, Prod.mk.injEq]; constructor <;> constructive_linarith_cases
 
 /-- 3d. The quarter turn moves values along the operation but isn't one of its symmetries:
     i·(1 ∘ 1) ≠ (i·1) ∘ (i·1). -/
@@ -195,7 +197,7 @@ def circ (k a b : R) : R := a + b + k * a * b
 /-- 4a. Side by side, a value at A is (a, 0) and one at B is (0, b); the operation works place by place, so
     across the cells it is a ∘ 0 = a and 0 ∘ b = b: the pair (a, b), a plain sum, whatever the dial. -/
 theorem side_by_side_flat (k a b : R) : circ k a 0 = a ∧ circ k 0 b = b := by
-  unfold circ; constructor <;> grind
+  unfold circ; constructor <;> constructive_arith
 
 /-- 4b. The meeting's curved part Re(x·y) = x₁y₁ − x₂y₂ is no straight-line function of the side-by-side
     record (x₁, x₂, y₁, y₂), even allowing a constant. -/
@@ -207,7 +209,7 @@ theorem meeting_not_side_by_side (h10 : (1 : R) ≠ 0) :
   have b := h 1 0 0 0
   have c := h 0 0 1 0
   have d := h 1 0 1 0
-  apply h10; grind
+  apply h10; constructive_arith
 
 /-- 4c. The two meetings x·y and x·ȳ give back all four products xᵢ·yⱼ (twice each). -/
 theorem products_from_two_meetings (x1 x2 y1 y2 : R) :
@@ -215,12 +217,12 @@ theorem products_from_two_meetings (x1 x2 y1 y2 : R) :
     2 * (x2 * y2) = (x1 * y1 + x2 * y2) - (x1 * y1 - x2 * y2) ∧
     2 * (x1 * y2) = (x1 * y2 + x2 * y1) - (x2 * y1 - x1 * y2) ∧
     2 * (x2 * y1) = (x1 * y2 + x2 * y1) + (x2 * y1 - x1 * y2) := by
-  refine ⟨by grind, by grind, by grind, by grind⟩
+  refine ⟨by constructive_arith, by constructive_arith, by constructive_arith, by constructive_arith⟩
 
 /-- 4d. Turning B's clock the other way (y₂ ↦ −y₂) turns the meeting x·y into x·ȳ. -/
 theorem flip_swaps_meetings (x1 x2 y1 y2 : R) :
     (x1 * y1 - x2 * (-y2) = x1 * y1 + x2 * y2) ∧ (x1 * (-y2) + x2 * y1 = x2 * y1 - x1 * y2) := by
-  constructor <;> grind
+  constructor <;> constructive_arith
 
 /-- 4e. The one meeting x·y determines no product: (1)(1) and (i)(−i) both meet at 1, with x₁y₁ = 1 and 0. -/
 theorem one_meeting_misses (h10 : (1 : R) ≠ 0) :
@@ -228,13 +230,13 @@ theorem one_meeting_misses (h10 : (1 : R) ≠ 0) :
   intro ⟨f, h⟩
   have a := h 1 0 1 0
   have b := h 0 1 0 (-1)
-  have e1 : (1 : R) * 1 - 0 * 0 = 1 := by grind
-  have e2 : (1 : R) * 0 + 0 * 1 = 0 := by grind
-  have e3 : (0 : R) * 0 - 1 * (-1) = 1 := by grind
-  have e4 : (0 : R) * (-1) + 1 * 0 = 0 := by grind
+  have e1 : (1 : R) * 1 - 0 * 0 = 1 := by constructive_arith
+  have e2 : (1 : R) * 0 + 0 * 1 = 0 := by constructive_arith
+  have e3 : (0 : R) * 0 - 1 * (-1) = 1 := by constructive_arith
+  have e4 : (0 : R) * (-1) + 1 * 0 = 0 := by constructive_arith
   rw [e1, e2] at a; rw [e3, e4] at b
   have hh : (1 : R) * 1 = 0 * 0 := by rw [← a, b]
-  apply h10; grind
+  apply h10; constructive_arith
 
 /-- 4f. The four products obey no linear relation: the record can't be made smaller without losing a meeting. -/
 theorem products_independent (c11 c12 c21 c22 : R)
@@ -244,7 +246,7 @@ theorem products_independent (c11 c12 c21 c22 : R)
   have b := h 1 0 0 1
   have c := h 0 1 1 0
   have d := h 0 1 0 1
-  refine ⟨by grind, by grind, by grind, by grind⟩
+  refine ⟨by constructive_arith, by constructive_arith, by constructive_arith, by constructive_arith⟩
 end Pair
 
 /-! ## 5. The commutator: where order matters, what the gap is -/
@@ -254,7 +256,7 @@ variable {R : Type} [Ring R]
 
 /-- 5a. The operation's order gap is the ring's commutator times the dial. -/
 theorem circ_order_gap (k a b : R) : circN k a b - circN k b a = k * (a * b - b * a) := by
-  unfold circN; grind
+  unfold circN; constructive_arith
 end OrderGap
 
 section LineMaps
@@ -265,16 +267,16 @@ def lineMap (k a x : R) : R := (1 + k * a) * x + a
 
 /-- 5b. Every map of one dial fixes −1/k. -/
 theorem same_dial_fixed (k kinv a : R) (hinv : k * kinv = 1) : lineMap k a (-kinv) = -kinv := by
-  unfold lineMap; grind
+  unfold lineMap; constructive_arith
 
 /-- 5c. Maps of one dial commute: one dial never feels order. -/
 theorem same_dial_commute (k a b x : R) : lineMap k a (lineMap k b x) = lineMap k b (lineMap k a x) := by
-  unfold lineMap; grind
+  unfold lineMap; constructive_arith
 
 /-- 5d. Maps from dials k and j differ in order by a pure shift, (k − j)·a·b, the same for every x. -/
 theorem cross_dial_gap (k j a b x : R) :
     lineMap k a (lineMap j b x) - lineMap j b (lineMap k a x) = (k - j) * a * b := by
-  unfold lineMap; grind
+  unfold lineMap; constructive_arith
 end LineMaps
 
 section Stretches
@@ -304,24 +306,24 @@ theorem stretch_commutator_is_turn (a b d e f g : R) :
     msub (mmul (stretch a b d) (stretch e f g)) (mmul (stretch e f g) (stretch a b d))
       = msmul (b * (e - g) + f * (d - a)) mJ := by
   simp only [msub, mmul, stretch, msmul, mJ, M2.mk.injEq]
-  refine ⟨by grind, by grind, by grind, by grind⟩
+  refine ⟨by constructive_arith, by constructive_arith, by constructive_arith, by constructive_arith⟩
 
 /-- 5f. J is a quarter turn: J·J = −1. -/
 theorem J_sq : mmul (mJ : M2 R) mJ = msmul (-1) mone := by
   simp only [mmul, mJ, msmul, mone, M2.mk.injEq]
-  refine ⟨by grind, by grind, by grind, by grind⟩
+  refine ⟨by constructive_arith, by constructive_arith, by constructive_arith, by constructive_arith⟩
 
 /-- 5g. The operation's order gap between two stretch-valued cells is k·c·J. -/
 theorem circ_stretch_gap (k a b d e f g : R) :
     msub (mcirc k (stretch a b d) (stretch e f g)) (mcirc k (stretch e f g) (stretch a b d))
       = msmul (k * (b * (e - g) + f * (d - a))) mJ := by
   simp only [msub, mcirc, madd, mmul, stretch, msmul, mJ, M2.mk.injEq]
-  refine ⟨by grind, by grind, by grind, by grind⟩
+  refine ⟨by constructive_arith, by constructive_arith, by constructive_arith, by constructive_arith⟩
 
 /-- 5h. Every commutator has trace 0. -/
 theorem commutator_trace_zero (A B : M2 R) :
     (msub (mmul A B) (mmul B A)).p + (msub (mmul A B) (mmul B A)).s = 0 := by
-  simp only [msub, mmul]; grind
+  simp only [msub, mmul]; constructive_arith
 
 /-- 5i. So a commutator is never a nonzero multiple of 1 when 2 can be divided by. -/
 theorem no_scalar_commutator (A B : M2 R) (c h : R) (h2 : 2 * h = 1)
@@ -329,22 +331,22 @@ theorem no_scalar_commutator (A B : M2 R) (c h : R) (h2 : 2 * h = 1)
   have t := commutator_trace_zero A B
   rw [hc] at t
   simp only [msmul, mone] at t
-  have : c * 2 = 0 := by grind
-  calc c = c * (2 * h) := by rw [h2]; grind
-    _ = (c * 2) * h := by grind
-    _ = 0 := by rw [this]; grind
+  have : c * 2 = 0 := by constructive_arith
+  calc c = c * (2 * h) := by rw [h2]; constructive_arith
+    _ = (c * 2) * h := by constructive_arith
+    _ = 0 := by rw [this]; constructive_arith
 
 /-- 5j. The maps that commute with J are exactly a + b·J: the complex numbers. -/
 theorem commutes_with_J (A : M2 R) (h : mmul A mJ = mmul mJ A) : A.s = A.p ∧ A.r = -A.q := by
   simp only [mmul, mJ, M2.mk.injEq] at h
   obtain ⟨h1, _, _, h4⟩ := h
-  constructor <;> grind
+  constructor <;> constructive_arith
 
 /-- 5k. A mirror (one frame flipped) turns J into −J. -/
 theorem mirror_flips_turn :
     mmul (mmul (⟨1, 0, 0, -1⟩ : M2 R) mJ) ⟨1, 0, 0, -1⟩ = msmul (-1) mJ := by
   simp only [mmul, mJ, msmul, M2.mk.injEq]
-  refine ⟨by grind, by grind, by grind, by grind⟩
+  refine ⟨by constructive_arith, by constructive_arith, by constructive_arith, by constructive_arith⟩
 end Stretches
 
 end ReadingsFromCore

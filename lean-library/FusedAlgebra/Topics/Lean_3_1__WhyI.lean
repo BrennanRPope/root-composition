@@ -13,6 +13,8 @@
      steps; over Int the steps commute, the ordered matrix version is check P1), and a path's
      accumulated twist (sum of pairwise wedges) is its shoelace area (three steps; check P8).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace WhyI
 
 /-! ## 1. The twist -/
@@ -21,64 +23,64 @@ namespace WhyI
 def wedge (a c b d : Int) : Int := a * d - b * c
 
 theorem wedge_antisymm (a c b d : Int) : wedge a c b d = - wedge b d a c := by
-  unfold wedge; grind
+  unfold wedge; constructive_arith
 
 theorem wedge_self (a c : Int) : wedge a c a c = 0 := by
-  unfold wedge; grind
+  unfold wedge; constructive_arith
 
 /-- Circle-operation element a at dial k is the pair (k·a, a). Two dials twist by (k − k₂)·a·b. -/
 theorem dial_twist (k k₂ a b : Int) : wedge (k * a) a (k₂ * b) b = (k - k₂) * a * b := by
-  unfold wedge; grind
+  unfold wedge; constructive_arith
 
 theorem same_dial_no_twist (k a b : Int) : wedge (k * a) a (k * b) b = 0 := by
-  unfold wedge; grind
+  unfold wedge; constructive_arith
 
 /-! ## 2. The dial line in the half-plane: λ = 1 + k·s is closed under composition -/
 
 /-- Composing (λ₁, s₁) after (λ₂, s₂) gives (λ₁λ₂, λ₁s₂ + s₁). On the dial-k line it stays on the line. -/
 theorem dial_line_closed (k a b : Int) :
     (1 + k * a) * (1 + k * b) = 1 + k * ((1 + k * a) * b + a) := by
-  grind
+  constructive_arith
 
 /-- ... and the shift part of the composite is the circle operation. -/
 theorem dial_line_circ (k a b : Int) : (1 + k * a) * b + a = a + b + k * a * b := by
-  grind
+  constructive_arith
 
 /-! ## 3. Twist plus length gives a quarter turn J with J² = −1 -/
 
-def omega (u₁ u₂ v₁ v₂ : Int) : Int := u₁ * v₂ - u₂ * v₁
+def constructive_linarith_cases (u₁ u₂ v₁ v₂ : Int) : Int := u₁ * v₂ - u₂ * v₁
 def dot (u₁ u₂ v₁ v₂ : Int) : Int := u₁ * v₁ + u₂ * v₂
 /-- J(x, y) = (−y, x), written by components. -/
 def J₁ (_x y : Int) : Int := -y
 def J₂ (x _y : Int) : Int := x
 
 theorem J_sq_one (x y : Int) : J₁ (J₁ x y) (J₂ x y) = -x := by
-  unfold J₁ J₂; grind
+  unfold J₁ J₂; constructive_arith
 theorem J_sq_two (x y : Int) : J₂ (J₁ x y) (J₂ x y) = -y := by
-  unfold J₁ J₂; grind
+  unfold J₁ J₂; constructive_arith
 
 theorem J_keeps_length (x y : Int) : dot (J₁ x y) (J₂ x y) (J₁ x y) (J₂ x y) = dot x y x y := by
-  unfold dot J₁ J₂; grind
+  unfold dot J₁ J₂; constructive_arith
 
 /-- The compatible-triple relation ω(u, v) = g(Ju, v). -/
-theorem omega_eq_dot_J (u₁ u₂ v₁ v₂ : Int) : omega u₁ u₂ v₁ v₂ = dot (J₁ u₁ u₂) (J₂ u₁ u₂) v₁ v₂ := by
-  unfold omega dot J₁ J₂; grind
+theorem omega_eq_dot_J (u₁ u₂ v₁ v₂ : Int) : constructive_linarith_cases u₁ u₂ v₁ v₂ = dot (J₁ u₁ u₂) (J₂ u₁ u₂) v₁ v₂ := by
+  unfold constructive_linarith_cases dot J₁ J₂; constructive_arith
 
 /-- J is "positive" for the orientation: ω(u, Ju) = |u|² ≥ 0. -/
-theorem omega_u_Ju (x y : Int) : omega x y (J₁ x y) (J₂ x y) = x * x + y * y := by
-  unfold omega J₁ J₂; grind
+theorem omega_u_Ju (x y : Int) : constructive_linarith_cases x y (J₁ x y) (J₂ x y) = x * x + y * y := by
+  unfold constructive_linarith_cases J₁ J₂; constructive_arith
 
 /-! ## 4. A mirror flips the twist and turns J into −J -/
 
 /-- Mirror R(x, y) = (x, −y). -/
-theorem mirror_flips_omega (u₁ u₂ v₁ v₂ : Int) : omega u₁ (-u₂) v₁ (-v₂) = - omega u₁ u₂ v₁ v₂ := by
-  unfold omega; grind
+theorem mirror_flips_omega (u₁ u₂ v₁ v₂ : Int) : constructive_linarith_cases u₁ (-u₂) v₁ (-v₂) = - constructive_linarith_cases u₁ u₂ v₁ v₂ := by
+  unfold constructive_linarith_cases; constructive_arith
 
 /-- R J R = −J, by components: R(J(R(x, y))) = (−y, −x)·… = −J(x, y). -/
 theorem mirror_conj_J_one (x y : Int) : J₁ x (-y) = - J₁ x y := by
-  unfold J₁; grind
+  unfold J₁; constructive_arith
 theorem mirror_conj_J_two (x y : Int) : -(J₂ x (-y)) = - J₂ x y := by
-  unfold J₂; grind
+  unfold J₂; constructive_arith
 
 /-! ## 5. Stueckelberg: real symmetric observables have an antisymmetric order cost -/
 
@@ -89,36 +91,36 @@ def comm12 (p q r s t w : Int) : Int := (p * t + q * w) - (s * q + t * r)
 def comm21 (p q r s t w : Int) : Int := (q * s + r * t) - (t * p + w * q)
 
 theorem comm_diag_zero (p q r s t w : Int) : comm11 p q r s t w = 0 ∧ comm22 p q r s t w = 0 := by
-  unfold comm11 comm22; constructor <;> grind
+  unfold comm11 comm22; constructor <;> constructive_arith
 
 theorem comm_antisymm (p q r s t w : Int) : comm21 p q r s t w = - comm12 p q r s t w := by
-  unfold comm12 comm21; grind
+  unfold comm12 comm21; constructive_arith
 
 /-- So the commutator is c·J with c = comm12, and (c·J)² = −c²: the product of its two
     off-diagonal entries is −c², the determinant-side fact behind eigenvalues ±ic. -/
 theorem comm_square_negative (p q r s t w : Int) :
     comm12 p q r s t w * comm21 p q r s t w = -(comm12 p q r s t w * comm12 p q r s t w) := by
-  rw [comm_antisymm]; grind
+  rw [comm_antisymm]; constructive_arith
 
 /-! ## 6. Path integrals: whole-chain composition and the area a path sweeps -/
 
 theorem chain_two (k a b : Int) : 1 + k * (a + b + k * a * b) = (1 + k * a) * (1 + k * b) := by
-  grind
+  constructive_arith
 
 theorem chain_three (k a b c : Int) :
     1 + k * (c + (b + a + k * b * a) + k * c * (b + a + k * b * a))
       = (1 + k * c) * (1 + k * b) * (1 + k * a) := by
-  grind
+  constructive_arith
 
 /-- k = −1 is survival analysis: the chance of the event over two periods is 1 − (1 − h₁)(1 − h₂). -/
 theorem survival_two (h₁ h₂ : Int) : h₁ + h₂ + (-1) * h₁ * h₂ = 1 - (1 - h₁) * (1 - h₂) := by
-  grind
+  constructive_arith
 
 /-- Three steps v₁, v₂, v₃ from the origin: the sum of the pairwise twists equals the shoelace
     sum of the polygon 0, v₁, v₁+v₂, v₁+v₂+v₃ (twice its signed area). -/
 theorem levy_three (x₁ y₁ x₂ y₂ x₃ y₃ : Int) :
-    omega x₁ y₁ x₂ y₂ + omega x₁ y₁ x₃ y₃ + omega x₂ y₂ x₃ y₃
-      = omega x₁ y₁ (x₁ + x₂) (y₁ + y₂) + omega (x₁ + x₂) (y₁ + y₂) (x₁ + x₂ + x₃) (y₁ + y₂ + y₃) := by
-  unfold omega; grind
+    constructive_linarith_cases x₁ y₁ x₂ y₂ + constructive_linarith_cases x₁ y₁ x₃ y₃ + constructive_linarith_cases x₂ y₂ x₃ y₃
+      = constructive_linarith_cases x₁ y₁ (x₁ + x₂) (y₁ + y₂) + constructive_linarith_cases (x₁ + x₂) (y₁ + y₂) (x₁ + x₂ + x₃) (y₁ + y₂ + y₃) := by
+  unfold constructive_linarith_cases; constructive_arith
 
 end WhyI

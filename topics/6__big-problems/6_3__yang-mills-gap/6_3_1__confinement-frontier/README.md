@@ -23,8 +23,8 @@ nothing here is computed; every claim is a citation, listed under Sources.
 - **The other half of the Clay problem moved in autumn 2026.** Two AI-produced constructions of four-dimensional
   Yang–Mills appeared in October and November 2026. A review committee accepts the short-distance part. Neither
   claims a mass gap or confinement.
-- **The best lead for Root Composition is the colour centre.** Round 63's "colour shift" is the centre of SU(3) acting
-  on states, and its result (left alone exactly when the charge is whole) is a known fact of the Standard Model. The
+- **The best lead for Root Composition is the colour centre.** The colour centre (round 65 of 4.4.29.32.1.4: the
+  element by which clock-then-shift and shift-then-clock differ) is the centre of SU(3) acting on states, and its result (left alone exactly when the charge is whole) is a known fact of the Standard Model. The
   proved theorems that come closest to confinement are stated in exactly those centre terms. That gives the theory a
   concrete, finite target.
 
@@ -196,8 +196,10 @@ six-element group, and every Standard Model field obeys q = 3z₂ − 2z₃ (mod
 "Line operators in the Standard Model", JHEP 2017). In plain words: **a particle's charge, mod one, tells you its hour
 on the colour clock, and only the top hour has ever been seen alone.**
 
-So that test is a re-derivation of known structure from Root Composition's own slots. That is not a loss: it means the theory's
-colour shift is the *right* object, the same one the confinement theorems are stated in.
+So that test is a re-derivation of known structure from Root Composition's own slots. *Corrected by round 65:* the shift
+agrees with the centre only on single fillings; on a sum of the three one-slot fillings the shift leaves the state alone
+and the centre turns it by a third. The right object is the colour centre (`centre_turns_by_filled_count`), the same
+one the confinement theorems are stated in; the leads below use it.
 
 ## 6. Koide and confinement: almost nothing published ties them
 
@@ -223,7 +225,7 @@ colour shift is the *right* object, the same one the confinement theorems are st
 Ordered by how likely each is to work, most likely first. Each is judged on its own merits.
 
 1. **A Root Composition Wilson loop, with the centre as the only ingredient (lead worth following).** The theory
-   already has the colour shift, which is the Z₃ centre. The proved theorems that come nearest to confinement
+   already has the colour centre (round 65), which is the Z₃ centre. The proved theorems that come nearest to confinement
    (Fröhlich 1979; Chatterjee 2020) are stated in centre terms, and the Z₃ theory is finite, whole-number and
    choice-free territory, which is where the repo's Lean library works best. What it would take: define the cost of
    carrying a colour-shifted state around a closed path on the theory's own grid; show it shrinks with the enclosed
@@ -235,7 +237,7 @@ Ordered by how likely each is to work, most likely first. Each is judged on its 
    supply that, or do not, is useful either way.
 2. **Centre sheets as the mechanism (likely, pairs with lead 1).** The centre-vortex picture is the best-supported
    mechanism on the lattice and is purely geometric: surfaces carrying a third of a turn, piercing loops. If Root
-   Composition's composition of colour shifts produces sheet-like defects on its own (the turns-between, walls and grains rounds of 4.4.29.32.1.4 are the nearest neighbours), counting how often a random sheet pierces a loop gives the
+   Composition's composition of colour-centre turns produces sheet-like defects on its own (the turns-between, walls and grains rounds of 4.4.29.32.1.4 are the nearest neighbours), counting how often a random sheet pierces a loop gives the
    area law by a counting argument. New if derived; the counting itself is known.
 3. **Strong-coupling surface counting (proved, but narrow).** The area law at strong coupling is a theorem with a
    pure counting proof (minimal tilings of the loop). Root Composition could reprove it in its own language quickly
@@ -260,7 +262,7 @@ The quark mass readings are QCD-inferred. The potential figure is a schematic sh
 
 All of sections 2 to 6 are known physics and mathematics, with sources below. Section 5's match between round 63's first test
 and the Standard Model's charge–triality relation is a known fact, newly reached from the theory's slots. Section 7's
-leads are suggestions; a Root Composition derivation of the area law from the colour shift would be new if it came, and
+leads are suggestions; a Root Composition derivation of the area law from the colour centre would be new if it came, and
 the free-versus-bound reading of Koide's cone appears to be new (no published link between confinement and Koide was
 found).
 
@@ -305,6 +307,6 @@ found).
 
 - Lead 3 first (certain, quick): restate the strong-coupling area-law counting in Root Composition Language, as a
   bound on what counting alone gives.
-- Then lead 1: define the theory's own Wilson loop for the colour shift and test area against perimeter for
+- Then lead 1: define the theory's own Wilson loop for the colour centre and test area against perimeter for
   triality-moved and whole-charge states, with the Z₃ deconfinement result as the known way it can fail.
 - Before any further distance test of the bound reading, fix in the test which quark-mass definition it predicts.

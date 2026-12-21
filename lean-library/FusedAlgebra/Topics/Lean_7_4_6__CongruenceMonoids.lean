@@ -62,7 +62,7 @@ theorem origin_moved_composition_eq_dial_after_shift {a b c e : Int} (hb : b ≠
     (he : b * e = 1 - a) (x y : Int) :
     c + a * x + a * y + b * x * y - e = circK b (x - e) (y - e) := by
   apply Int.eq_of_mul_eq_mul_left hb
-  rw [circK_def]; grind
+  rw [circK_def]; constructive_arith
 
 /-- **The moved origin is the identity**: x ⋆ e = x on the integers. -/
 theorem moved_origin_is_identity {a b c e : Int} (hb : b ≠ 0) (hc : a * a = a + b * c) (he : b * e = 1 - a)

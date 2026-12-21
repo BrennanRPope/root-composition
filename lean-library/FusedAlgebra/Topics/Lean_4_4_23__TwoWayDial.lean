@@ -63,19 +63,19 @@ theorem duality (a k j : R) :
 
 /-- The undo really undoes: o ∘_c undo(o) = 0. -/
 theorem undo_cancel (c o oi : R) (h : (1 + c * o) * oi = 1) : circK c o (undoK o oi) = 0 := by
-  unfold circK undoK; grind
+  unfold circK undoK; constructive_arith
 
 /-- 2. One half of a write: n = (l ∘_c undo(o)) ∘_c r satisfies n ∘_c o = l ∘_c r. -/
 theorem write_relation (c l r o oi : R) (h : (1 + c * o) * oi = 1) :
     circK c (circK c (circK c l (undoK o oi)) r) o = circK c l r := by
-  unfold circK undoK; grind
+  unfold circK undoK; constructive_arith
 
 /-- 3. It reads back: if n ∘_c o = l ∘_c r and n's lift has an inverse ni, the old entry is
     (l ∘_c r) ∘_c undo(n). -/
 theorem reads_back (c l r n o ni : R) (h : (1 + c * n) * ni = 1)
     (hw : circK c n o = circK c l r) :
     o = circK c (circK c l r) (undoK n ni) := by
-  unfold circK at hw; unfold circK undoK; grind
+  unfold circK at hw; unfold circK undoK; constructive_arith
 
 /-- 4. No arrow: the write relation is symmetric in the new and the old entry, so the record
     read backward (nothing undone, nothing mirrored) obeys the same rule. -/
@@ -87,12 +87,12 @@ theorem time_symmetric (c l r n o : R) :
     dial k0 in both neighbours and in the old entry, the new dial is k0. -/
 theorem fixed_dial_stays (a k0 kn u : R) (h : (1 + a * k0) * u = 1)
     (hw : circK a kn k0 = circK a k0 k0) : kn = k0 := by
-  unfold circK at hw; grind
+  unfold circK at hw; constructive_arith
 
 /-- 5'. The same through the write itself: k0 ∘ undo(k0) ∘ k0 = k0 on any dial a. -/
 theorem fixed_dial_write (a k0 u : R) (h : (1 + a * k0) * u = 1) :
     circK a (circK a k0 (undoK k0 u)) k0 = k0 := by
-  unfold circK undoK; grind
+  unfold circK undoK; constructive_arith
 
 end Ring
 

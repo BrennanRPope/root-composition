@@ -65,6 +65,37 @@ theorem eq_of_sub_eq_mul_sub {l r p q : α} (c : α) (h : p = q) (hc : l + -r = 
 
 end Facts
 
+section RingFacts
+universe u
+variable {α : Type u} [Ring α]
+
+/-- In any ring (products need not commute): if p = q and l − r = p − q, then l = r. -/
+theorem eq_of_sub_eq_sub_ring {l r p q : α} (h : p = q) (hc : l + -r = p + -q) : l = r := by
+  apply OrderedFieldFacts.eq_of_sub_eq_zero
+  rw [hc, h, OrderedFieldFacts.add_neg_cancel]
+
+end RingFacts
+
+/-- The scaled closing step for whole numbers: if p = q and s·(l − r) = p − q with s ≠ 0, then l = r. -/
+theorem eq_of_scaled_sub_eq_int {l r p q : Int} (s : Int) (hs : s ≠ 0) (h : p = q) (hc : s * (l + -r) = p + -q) :
+    l = r := by
+  have h0 : s * (l + -r) = s * 0 := by rw [hc, h, Int.add_right_neg, Int.mul_zero]
+  have e := Int.eq_of_mul_eq_mul_left hs h0
+  rw [← Int.sub_eq_add_neg] at e
+  exact Int.eq_of_sub_eq_zero e
+
+section FieldFacts
+universe u
+variable {α : Type u} [Field α]
+
+/-- The same with a nonzero whole-number scale s on the left: if p = q and s·(l − r) = p − q with s ≠ 0, then l = r.
+    The Gröbner step's certificates come scaled this way (it never divides a coefficient). -/
+theorem eq_of_scaled_sub_eq {l r p q : α} (s : α) (hs : s ≠ 0) (h : p = q) (hc : s * (l + -r) = p + -q) : l = r := by
+  apply eq_of_sub_eq_mul_sub s⁻¹ h
+  rw [← hc, ← OrderedFieldFacts.mul_assoc, OrderedFieldFacts.inv_mul_cancel s hs, OrderedFieldFacts.one_mul]
+
+end FieldFacts
+
 /-! ## 1. Trees and what they mean -/
 
 /-- An expression in a commutative ring: numbered atoms, numerals, +, ×, −, minus and powers by a numeral. -/
@@ -491,6 +522,255 @@ end SemiringSound
 /-! ## 4. The tactic -/
 
 universe u in
+/-! ## 3c. Rings whose products need not commute: words in place of monomials
+
+  The same reading for any ring (quaternions, matrices, operators): a product is kept as a word, its atoms in the order
+  they are multiplied, and only whole-number coefficients move past atoms (they commute with everything). Two sides
+  are equal in every ring when their bags of words with coefficients cancel. Familiar name: `noncomm_ring`. -/
+
+/-- A word: atoms in the order they are multiplied. -/
+abbrev Word := List Nat
+
+/-- A word with a whole-number coefficient. -/
+abbrev NTerm := Int × Word
+
+/-- A sum of words with coefficients, each word at most once. -/
+abbrev NPoly := List NTerm
+
+/-- Multiply two words with coefficients: multiply the coefficients, put the words one after the other. -/
+def NTerm.mul : NTerm → NTerm → NTerm
+  | (c, w), (d, v) => (c * d, w ++ v)
+
+/-- Turn the sign of the coefficient over. -/
+def NTerm.flip : NTerm → NTerm
+  | (c, w) => (-c, w)
+
+/-- Put a word with its coefficient into the list, adding to the same word if it is there. -/
+def NPoly.insert (t : NTerm) : NPoly → NPoly
+  | [] => if t.1 = 0 then [] else [t]
+  | h :: p => if h.2 = t.2 then (if h.1 + t.1 = 0 then p else (h.1 + t.1, h.2) :: p) else h :: NPoly.insert t p
+
+/-- Add two lists. -/
+def NPoly.add : NPoly → NPoly → NPoly
+  | [], q => q
+  | t :: p, q => NPoly.insert t (NPoly.add p q)
+
+/-- Turn every sign over. -/
+def NPoly.neg (p : NPoly) : NPoly := p.map NTerm.flip
+
+/-- Multiply two lists, keeping the order of the factors. -/
+def NPoly.mul : NPoly → NPoly → NPoly
+  | [], _ => []
+  | t :: p, q => NPoly.add (q.map (NTerm.mul t)) (NPoly.mul p q)
+
+/-- The list for the numeral n. -/
+def NPoly.ofNat : Nat → NPoly
+  | 0 => []
+  | n + 1 => [(((n + 1 : Nat) : Int), [])]
+
+/-- p to the n. -/
+def NPoly.pow (p : NPoly) : Nat → NPoly
+  | 0 => [(1, [])]
+  | n + 1 => NPoly.mul (NPoly.pow p n) p
+
+/-- An expression in a ring whose products need not commute. -/
+inductive NExpr where
+  | atom : Nat → NExpr
+  | num : Nat → NExpr
+  | add : NExpr → NExpr → NExpr
+  | mul : NExpr → NExpr → NExpr
+  | neg : NExpr → NExpr
+  | sub : NExpr → NExpr → NExpr
+  | pow : NExpr → Nat → NExpr
+  deriving Inhabited
+
+/-- The normaliser: a tree to a list of words with coefficients. -/
+def NExpr.toPoly : NExpr → NPoly
+  | .atom i => [(1, [i])]
+  | .num n => NPoly.ofNat n
+  | .add a b => NPoly.add a.toPoly b.toPoly
+  | .mul a b => NPoly.mul a.toPoly b.toPoly
+  | .neg a => NPoly.neg a.toPoly
+  | .sub a b => NPoly.add a.toPoly (NPoly.neg b.toPoly)
+  | .pow a n => NPoly.pow a.toPoly n
+
+/-- The check: the left list with the right list's signs turned over cancels to nothing. -/
+def NExpr.check (a b : NExpr) : Bool := (NPoly.add a.toPoly (NPoly.neg b.toPoly)).isEmpty
+
+section NSound
+universe u
+variable {α : Type u} [Ring α]
+attribute [local instance] Semiring.natCast Ring.intCast
+
+/-- What a tree means, with atom i read as `ρ i`. -/
+def NExpr.denote (ρ : Nat → α) : NExpr → α
+  | .atom i => ρ i
+  | .num n => OfNat.ofNat n
+  | .add a b => a.denote ρ + b.denote ρ
+  | .mul a b => a.denote ρ * b.denote ρ
+  | .neg a => -a.denote ρ
+  | .sub a b => a.denote ρ - b.denote ρ
+  | .pow a n => a.denote ρ ^ n
+
+/-- What a word means: its atoms multiplied in order. -/
+def Word.denote (ρ : Nat → α) : Word → α
+  | [] => 1
+  | i :: w => ρ i * Word.denote ρ w
+
+theorem Word.denote_append (ρ : Nat → α) (w v : Word) :
+    Word.denote ρ (w ++ v) = Word.denote ρ w * Word.denote ρ v := by
+  induction w with
+  | nil => simp only [List.nil_append, Word.denote, Semiring.one_mul]
+  | cons i w ih => simp only [List.cons_append, Word.denote, ih, Semiring.mul_assoc]
+
+/-- Whole numbers commute with everything in a ring. -/
+theorem natCast_central (n : Nat) (x : α) : (n : α) * x = x * (n : α) := by
+  induction n with
+  | zero => rw [Semiring.natCast_zero, Semiring.zero_mul, Semiring.mul_zero]
+  | succ n ih =>
+    rw [Semiring.natCast_succ, Semiring.right_distrib, Semiring.left_distrib, ih, Semiring.one_mul, Semiring.mul_one]
+
+theorem intCast_central (c : Int) (x : α) : (c : α) * x = x * (c : α) := by
+  cases c with
+  | ofNat n =>
+    show (Int.cast ((n : Nat) : Int) : α) * x = x * Int.cast ((n : Nat) : Int)
+    rw [OrderedFieldFacts.intCast_natCast]; exact natCast_central (α := α) n x
+  | negSucc n =>
+    show (Int.cast (-(((n + 1 : Nat) : Int))) : α) * x = x * Int.cast (-(((n + 1 : Nat) : Int)))
+    rw [Ring.intCast_neg, OrderedFieldFacts.intCast_natCast, OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg,
+      natCast_central (α := α)]
+
+def NTerm.denote (ρ : Nat → α) : NTerm → α
+  | (c, w) => (c : α) * Word.denote ρ w
+
+def NPoly.denote (ρ : Nat → α) : NPoly → α
+  | [] => 0
+  | t :: p => NTerm.denote ρ t + NPoly.denote ρ p
+
+theorem NTerm.denote_flip (ρ : Nat → α) (t : NTerm) : NTerm.denote ρ t.flip = -NTerm.denote ρ t := by
+  obtain ⟨c, w⟩ := t
+  simp only [NTerm.flip, NTerm.denote]
+  rw [Ring.intCast_neg, OrderedFieldFacts.neg_mul]
+
+theorem NTerm.denote_mul (ρ : Nat → α) (t u : NTerm) :
+    NTerm.denote ρ (NTerm.mul t u) = NTerm.denote ρ t * NTerm.denote ρ u := by
+  obtain ⟨c, w⟩ := t
+  obtain ⟨d, v⟩ := u
+  simp only [NTerm.mul, NTerm.denote]
+  rw [OrderedFieldFacts.intCast_mul, Word.denote_append, Semiring.mul_assoc, Semiring.mul_assoc]
+  congr 1
+  rw [← Semiring.mul_assoc, ← Semiring.mul_assoc, intCast_central]
+
+theorem NTerm.denote_zero (ρ : Nat → α) (w : Word) : NTerm.denote ρ (0, w) = 0 := by
+  simp only [NTerm.denote]; rw [Ring.intCast_zero, Semiring.zero_mul]
+
+theorem NPoly.denote_insert (ρ : Nat → α) (t : NTerm) (p : NPoly) :
+    NPoly.denote ρ (NPoly.insert t p) = NTerm.denote ρ t + NPoly.denote ρ p := by
+  induction p with
+  | nil =>
+    obtain ⟨c, w⟩ := t
+    unfold NPoly.insert
+    split
+    · rename_i hc
+      simp only at hc; subst hc
+      simp only [NPoly.denote]; rw [NTerm.denote_zero, Semiring.add_zero]
+    · rfl
+  | cons h p ih =>
+    obtain ⟨c, w⟩ := t
+    obtain ⟨d, v⟩ := h
+    unfold NPoly.insert
+    split
+    · rename_i hw
+      simp only at hw; subst hw
+      have hsum : NTerm.denote ρ (d, v) + NTerm.denote ρ (c, v) = ((d + c : Int) : α) * Word.denote ρ v := by
+        simp only [NTerm.denote]; rw [OrderedFieldFacts.intCast_add, Semiring.right_distrib]
+      split
+      · rename_i hz
+        simp only at hz
+        rw [hz, Ring.intCast_zero, Semiring.zero_mul] at hsum
+        simp only [NPoly.denote]
+        rw [← Semiring.add_assoc, Semiring.add_comm (NTerm.denote ρ (c, v)), hsum, OrderedFieldFacts.zero_add]
+      · simp only [NPoly.denote]
+        rw [← Semiring.add_assoc, Semiring.add_comm (NTerm.denote ρ (c, v)), hsum]
+        rfl
+    · simp only [NPoly.denote, ih]
+      exact OrderedFieldFacts.add_left_comm _ _ _
+
+theorem NPoly.denote_add (ρ : Nat → α) (p q : NPoly) :
+    NPoly.denote ρ (NPoly.add p q) = NPoly.denote ρ p + NPoly.denote ρ q := by
+  induction p with
+  | nil => simp only [NPoly.add, NPoly.denote, OrderedFieldFacts.zero_add]
+  | cons t p ih => simp only [NPoly.add, NPoly.denote_insert, ih, NPoly.denote, Semiring.add_assoc]
+
+theorem NPoly.denote_neg (ρ : Nat → α) (p : NPoly) : NPoly.denote ρ (NPoly.neg p) = -NPoly.denote ρ p := by
+  induction p with
+  | nil =>
+    simp only [NPoly.neg, List.map, NPoly.denote]
+    exact (OrderedFieldFacts.eq_neg_of_add_eq_zero (Semiring.add_zero 0))
+  | cons t p ih =>
+    simp only [NPoly.neg, List.map, NPoly.denote] at ih ⊢
+    rw [NTerm.denote_flip, ih, OrderedFieldFacts.neg_add]
+
+theorem NPoly.denote_map_mul (ρ : Nat → α) (t : NTerm) (q : NPoly) :
+    NPoly.denote ρ (q.map (NTerm.mul t)) = NTerm.denote ρ t * NPoly.denote ρ q := by
+  induction q with
+  | nil => simp only [List.map, NPoly.denote, Semiring.mul_zero]
+  | cons u q ih => simp only [List.map, NPoly.denote, NTerm.denote_mul, ih, Semiring.left_distrib]
+
+theorem NPoly.denote_mul (ρ : Nat → α) (p q : NPoly) :
+    NPoly.denote ρ (NPoly.mul p q) = NPoly.denote ρ p * NPoly.denote ρ q := by
+  induction p with
+  | nil => simp only [NPoly.mul, NPoly.denote, Semiring.zero_mul]
+  | cons t p ih =>
+    simp only [NPoly.mul, NPoly.denote_add, NPoly.denote_map_mul, ih, NPoly.denote, Semiring.right_distrib]
+
+theorem NPoly.denote_one (ρ : Nat → α) : NPoly.denote ρ [(1, [])] = 1 := by
+  simp only [NPoly.denote, NTerm.denote, Word.denote, Semiring.add_zero, Semiring.mul_one]
+  exact Ring.intCast_one
+
+theorem NPoly.denote_ofNat (ρ : Nat → α) (n : Nat) : NPoly.denote ρ (NPoly.ofNat n) = OfNat.ofNat n := by
+  cases n with
+  | zero => exact (Semiring.ofNat_eq_natCast 0).trans Semiring.natCast_zero |>.symm
+  | succ n =>
+    simp only [NPoly.ofNat, NPoly.denote, NTerm.denote, Word.denote, Semiring.add_zero, Semiring.mul_one]
+    rw [OrderedFieldFacts.intCast_natCast]
+    exact (Semiring.ofNat_eq_natCast (n + 1)).symm
+
+theorem NPoly.denote_pow (ρ : Nat → α) (p : NPoly) (n : Nat) :
+    NPoly.denote ρ (NPoly.pow p n) = NPoly.denote ρ p ^ n := by
+  induction n with
+  | zero => rw [Semiring.pow_zero]; exact NPoly.denote_one ρ
+  | succ n ih => simp only [NPoly.pow, NPoly.denote_mul, ih, Semiring.pow_succ]
+
+theorem NExpr.denote_toPoly (ρ : Nat → α) (e : NExpr) : NPoly.denote ρ e.toPoly = e.denote ρ := by
+  induction e with
+  | atom i =>
+    simp only [NExpr.toPoly, NExpr.denote, NPoly.denote, NTerm.denote, Word.denote, Semiring.add_zero,
+      Semiring.mul_one]
+    rw [Ring.intCast_one, Semiring.one_mul]
+  | num n => exact NPoly.denote_ofNat ρ n
+  | add a b iha ihb => simp only [NExpr.toPoly, NExpr.denote, NPoly.denote_add, iha, ihb]
+  | mul a b iha ihb => simp only [NExpr.toPoly, NExpr.denote, NPoly.denote_mul, iha, ihb]
+  | neg a iha => simp only [NExpr.toPoly, NExpr.denote, NPoly.denote_neg, iha]
+  | sub a b iha ihb =>
+    simp only [NExpr.toPoly, NExpr.denote, NPoly.denote_add, NPoly.denote_neg, iha, ihb, Ring.sub_eq_add_neg]
+  | pow a n iha => simp only [NExpr.toPoly, NExpr.denote, NPoly.denote_pow, iha]
+
+/-- **Soundness**: when the check passes, the two trees mean the same thing in every ring. -/
+theorem NExpr.eq_of_check (ρ : Nat → α) (a b : NExpr) (h : NExpr.check a b = true) :
+    a.denote ρ = b.denote ρ := by
+  have hnil : NPoly.add a.toPoly (NPoly.neg b.toPoly) = [] := by
+    unfold NExpr.check at h
+    revert h
+    cases NPoly.add a.toPoly (NPoly.neg b.toPoly) with
+    | nil => intro _; rfl
+    | cons _ _ => intro h; exact Bool.noConfusion h
+  have e := congrArg (NPoly.denote ρ) hnil
+  rw [NPoly.denote_add, NPoly.denote_neg, NExpr.denote_toPoly, NExpr.denote_toPoly] at e
+  exact OrderedFieldFacts.eq_of_sub_eq_zero e
+
+end NSound
+
 /-- Atom i of a list, or `d` past its end. (Core's `List.getD` reaches choice through `Nat.land`.) -/
 def atomAt {α : Type u} (d : α) : List α → Nat → α
   | [], _ => d
@@ -515,7 +795,7 @@ partial def reify (α : Expr) (e : Expr) : StateT (Array Expr) MetaM (RExpr × E
     let (ra, ea) ← reify α (e.getArg! 2)
     return (.neg ra, mkApp (mkConst ``RExpr.neg) ea)
   if e.isAppOfArity ``HPow.hPow 6 && e.getArg! 0 == α then
-    if let some n := (← instantiateMVars (e.getArg! 5)).nat? then
+    if let some n ← Meta.evalNat (← instantiateMVars (e.getArg! 5)) |>.run then
       let (ra, ea) ← reify α (e.getArg! 4)
       return (.pow ra n, mkApp2 (mkConst ``RExpr.pow) ea (mkNatLit n))
   if e.isAppOfArity ``OfNat.ofNat 3 && e.getArg! 0 == α then
@@ -539,7 +819,7 @@ partial def reifyS (α : Expr) (e : Expr) : StateT (Array Expr) MetaM (SExpr × 
   if e.isAppOfArity ``HMul.hMul 6 && e.getArg! 0 == α && e.getArg! 1 == α then
     return ← bin ``SExpr.mul .mul (e.getArg! 4) (e.getArg! 5)
   if e.isAppOfArity ``HPow.hPow 6 && e.getArg! 0 == α then
-    if let some n := (← instantiateMVars (e.getArg! 5)).nat? then
+    if let some n ← Meta.evalNat (← instantiateMVars (e.getArg! 5)) |>.run then
       let (ra, ea) ← reifyS α (e.getArg! 4)
       return (.pow ra n, mkApp2 (mkConst ``SExpr.pow) ea (mkNatLit n))
   if e.isAppOfArity ``OfNat.ofNat 3 && e.getArg! 0 == α then
@@ -586,6 +866,58 @@ elab "constructive_ring" : tactic => withMainContext do
           mkAppN (mkConst ``SExpr.denote [u]) #[α, inst, ρ, eb]])
   unless ← isDefEq stmt ty do
     throwError "constructive_ring: could not match the goal with the trees read from it"
+  goal.assign pf
+
+/-- Read an expression of type `α` into a tree for a ring whose products need not commute. -/
+partial def reifyN (α : Expr) (e : Expr) : StateT (Array Expr) MetaM (NExpr × Expr) := do
+  let bin (c : Name) (k : NExpr → NExpr → NExpr) (a b : Expr) : StateT (Array Expr) MetaM (NExpr × Expr) := do
+    let (ra, ea) ← reifyN α a
+    let (rb, eb) ← reifyN α b
+    return (k ra rb, mkApp2 (mkConst c) ea eb)
+  if e.isAppOfArity ``HAdd.hAdd 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``NExpr.add .add (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``HMul.hMul 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``NExpr.mul .mul (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``HSub.hSub 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``NExpr.sub .sub (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``Neg.neg 3 && e.getArg! 0 == α then
+    let (ra, ea) ← reifyN α (e.getArg! 2)
+    return (.neg ra, mkApp (mkConst ``NExpr.neg) ea)
+  if e.isAppOfArity ``HPow.hPow 6 && e.getArg! 0 == α then
+    if let some n ← Meta.evalNat (← instantiateMVars (e.getArg! 5)) |>.run then
+      let (ra, ea) ← reifyN α (e.getArg! 4)
+      return (.pow ra n, mkApp2 (mkConst ``NExpr.pow) ea (mkNatLit n))
+  if e.isAppOfArity ``OfNat.ofNat 3 && e.getArg! 0 == α then
+    if let some n := (e.getArg! 1).rawNatLit? then
+      return (.num n, mkApp (mkConst ``NExpr.num) (mkNatLit n))
+  let atoms ← get
+  match ← atoms.findIdxM? (fun a => isDefEq a e) with
+  | some i => return (.atom i, mkApp (mkConst ``NExpr.atom) (mkNatLit i))
+  | none =>
+    set (atoms.push e)
+    return (.atom atoms.size, mkApp (mkConst ``NExpr.atom) (mkNatLit atoms.size))
+
+/-- **constructive_noncomm_ring**: close `lhs = rhs` that holds in every ring, products not assumed to commute
+    (quaternions, matrices, operators), with a proof that uses no choice. Hypotheses are not used. Familiar name:
+    `noncomm_ring`. -/
+elab "constructive_noncomm_ring" : tactic => withMainContext do
+  let goal ← getMainGoal
+  let ty := (← instantiateMVars (← goal.getType)).cleanupAnnotations
+  let some (α, lhs, rhs) := ty.eq? | throwError "constructive_noncomm_ring: the goal is not an equation: {ty}"
+  let u ← getDecLevel α
+  let inst ← synthInstance (mkApp (mkConst ``Lean.Grind.Ring [u]) α)
+  let (((ra, ea), (rb, eb)), atoms) ← (do return (← reifyN α lhs, ← reifyN α rhs)).run #[]
+  unless NExpr.check ra rb do
+    throwError "constructive_noncomm_ring: the two sides differ as sums of words in the atoms {atoms}"
+  let atomList ← mkListLit α atoms.toList
+  let ρ ← withLocalDeclD `i (mkConst ``Nat) fun i => do
+    mkLambdaFVars #[i] (mkAppN (mkConst ``atomAt [u]) #[α, lhs, atomList, i])
+  let hchk ← mkEqRefl (mkConst ``Bool.true)
+  let pf := mkAppN (mkConst ``NExpr.eq_of_check [u]) #[α, inst, ρ, ea, eb, hchk]
+  let stmt := mkAppN (mkConst ``Eq [u.succ]) #[α, mkAppN (mkConst ``NExpr.denote [u]) #[α, inst, ρ, ea],
+    mkAppN (mkConst ``NExpr.denote [u]) #[α, inst, ρ, eb]]
+  unless ← isDefEq stmt ty do
+    throwError "constructive_noncomm_ring: could not match the goal with the trees read from it"
   goal.assign pf
 
 /-! ## 5. Grouping, order and a unit: `constructive_ac`
@@ -884,7 +1216,24 @@ partial def linearize (e : Expr) : StateT LinState MetaM LinForm := do
   | (``HMul.hMul, #[_, _, _, _, a, b]) =>
     if let some c := a.int? then return (← linearize b).scale c
     if let some c := b.int? then return (← linearize a).scale c
-    linAtom e
+    -- a product of two sums: multiply out; each product of two atoms becomes one atom, written with the smaller
+    -- index first so the same monomial always reads the same (the ring prover checks the final sum anyway)
+    let la ← linearize a
+    let lb ← linearize b
+    if la.isConst then return lb.scale la.const
+    if lb.isConst then return la.scale lb.const
+    let mut acc := LinForm.const' (la.const * lb.const)
+    acc := acc.add ({ lb with const := 0 }.scale la.const)
+    acc := acc.add ({ la with const := 0 }.scale lb.const)
+    for i in [0:la.coeffs.size] do
+      for j in [0:lb.coeffs.size] do
+        let c := la.get i * lb.get j
+        if c = 0 then continue
+        let atoms := (← get).atoms
+        let (x, y) := if i ≤ j then (atoms[i]!, atoms[j]!) else (atoms[j]!, atoms[i]!)
+        let m ← linAtom (← mkAppM ``HMul.hMul #[x, y])
+        acc := acc.add (m.scale c)
+    return acc
   | (``Nat.cast, #[_, _, n]) =>
     if let some c := n.nat? then return LinForm.const' c
     match n.getAppFnArgs with
@@ -1367,7 +1716,7 @@ partial def reifyF (α : Expr) (e : Expr) : StateT (Array Expr) MetaM (FExpr × 
     let (ra, ea) ← reifyF α (e.getArg! 2)
     return (.neg ra, mkApp (mkConst ``FExpr.neg) ea)
   if e.isAppOfArity ``HPow.hPow 6 && e.getArg! 0 == α then
-    if let some n := (← instantiateMVars (e.getArg! 5)).nat? then
+    if let some n ← Meta.evalNat (← instantiateMVars (e.getArg! 5)) |>.run then
       let (ra, ea) ← reifyF α (e.getArg! 4)
       return (.pow ra n, mkApp2 (mkConst ``FExpr.pow) ea (mkNatLit n))
   if e.isAppOfArity ``HDiv.hDiv 6 && e.getArg! 0 == α && e.getArg! 1 == α then
@@ -1660,6 +2009,876 @@ elab_rules : tactic
     catch e =>
       s.restore
       try fieldLinarith g catch _ => throw e
+
+/-! ## 8. Equations with letters in the denominators: `constructive_field`
+
+The ring prover reads `d⁻¹` as one more atom. In a field that atom is tied to `d` by d·d⁻¹ = 1 whenever d ≠ 0, and
+an identity of fractions is an identity of polynomials once those ties are used. `constructive_field` turns every
+quotient into a product with an inverse, finds for each inverse whose denominator is known to be nonzero the tie
+d·u = 1 (u = d⁻¹), and looks for cofactors K with l − r = Σ K·(d·u − 1). Each cofactor is worked out from the
+powers of u (cⱼ = d·cⱼ₋₁ − aⱼ, no division needed), the whole is checked by the ring prover, and the ties close it
+with `eq_of_sub_eq_mul_sub`. No case splits, no choice. Picture: clearing denominators, one denominator at a time. -/
+
+namespace Field
+
+/-- The exponent of atom k in a monomial. -/
+def Mon.degIn : Mon → Nat → Nat
+  | [], _ => 0
+  | a :: _, 0 => a
+  | _ :: m, k + 1 => Mon.degIn m k
+
+/-- The monomial with atom k's exponent set to 0 (place by place). -/
+def Mon.zeroIn : Mon → Nat → Mon
+  | [], _ => []
+  | _ :: m, 0 => 0 :: m
+  | a :: m, k + 1 => a :: Mon.zeroIn m k
+
+/-- The monomial with atom k taken out, trailing zeros trimmed so it matches the ring prover's own monomials. -/
+def Mon.dropIn (m : Mon) (k : Nat) : Mon := ((Mon.zeroIn m k).reverse.dropWhile (· == 0)).reverse
+
+/-- The polynomial's highest power of atom k. -/
+def Poly.degIn (p : Poly) (k : Nat) : Nat := p.foldl (fun d t => max d (Mon.degIn t.2 k)) 0
+
+/-- The part of p that multiplies atom k to the j, with atom k taken out. -/
+def Poly.coeffIn (p : Poly) (k j : Nat) : Poly :=
+  p.foldl (fun acc t => if Mon.degIn t.2 k = j then Poly.add [(t.1, Mon.dropIn t.2 k)] acc else acc) []
+
+/-- Atom k to the j as a polynomial. -/
+def Poly.atomPow (k j : Nat) : Poly := Poly.pow [(1, Mon.atom k)] j
+
+/-- Cofactors (one list entry per tie, by tie number) with p = Σ K·(d·u − 1), or `none`. A tie is (k, d): u is
+    atom k and d its denominator's polynomial. -/
+partial def certify (p : Poly) : List (Nat × (Nat × Poly)) → Option (List (Nat × Poly))
+  | [] => if p.isEmpty then some [] else none
+  | (i, (k, d)) :: rest =>
+    let m := Poly.degIn p k
+    if m = 0 then certify p rest else
+    -- c₀ = −a₀, cⱼ = d·cⱼ₋₁ − aⱼ for j < m; then p = C·(d·u − 1) + (aₘ − d·cₘ₋₁)·u^m
+    let step := fun (cs : List Poly × Poly) (j : Nat) =>
+      let c := Poly.add (Poly.mul d cs.2) (Poly.neg (Poly.coeffIn p k j))
+      (cs.1 ++ [c], c)
+    let (cs, last) := (List.range m).foldl step ([], [])
+    let C := (List.range m).zip cs |>.foldl (fun acc (j, c) => Poly.add (Poly.mul c (Poly.atomPow k j)) acc) []
+    let R := Poly.add (Poly.coeffIn p k m) (Poly.neg (Poly.mul d last))
+    match certify R rest with
+    | none => none
+    | some ks => some ((i, C) :: ks.map (fun (i', K) => (i', Poly.mul K (Poly.atomPow k m))))
+
+/-- Total degree of a monomial. -/
+def Mon.deg (m : Mon) : Nat := m.foldl (· + ·) 0
+
+
+/-- Graded order: higher total degree first, then the larger exponent at the first place they differ. -/
+def Mon.gt (a b : Mon) : Bool :=
+  if (Mon.deg a) ≠ (Mon.deg b) then (Mon.deg a) > (Mon.deg b) else
+  let n := max a.length b.length
+  match (List.range n).find? (fun i => (Mon.degIn a i) ≠ (Mon.degIn b i)) with
+  | some i => (Mon.degIn a i) > (Mon.degIn b i)
+  | none => false
+
+/-- a divides b, exponent by exponent. -/
+def Mon.dvd (a b : Mon) : Bool := (List.range a.length).all (fun i => (Mon.degIn a i) ≤ (Mon.degIn b i))
+
+/-- b over a (when a divides b), trailing zeros trimmed. -/
+def Mon.quot (b a : Mon) : Mon :=
+  ((List.range b.length).map (fun i => (Mon.degIn b i) - (Mon.degIn a i))).reverse.dropWhile (· == 0) |>.reverse
+
+/-- The leading term of a polynomial in the graded order. -/
+def Poly.lead (p : Poly) : Option Term :=
+  p.foldl (fun acc t => match acc with | none => some t | some u => if Mon.gt t.2 u.2 then some t else some u) none
+
+/-- Divide p by the hypotheses' polynomials hs (each h with p = Σ Kᵢ·hᵢ wanted): repeatedly cancel the leading term
+    with a hypothesis whose leading term divides it. `none` when a leading term cannot be cancelled. -/
+def divideBy (hs : Array Poly) (lastFirst : Bool := false) : Nat → Poly → Array Poly → Option (Array Poly)
+  | 0, _, _ => none
+  | fuel + 1, p, ks =>
+    match Poly.lead p with
+    | none => some ks
+    | some (c, m) =>
+      let order := if lastFirst then (List.range hs.size).reverse else List.range hs.size
+      let pick := order.find? (fun i => match Poly.lead hs[i]! with
+        | some (lc, lm) => Mon.dvd lm m && decide (lc ≠ 0) && decide (c % lc = 0)
+        | none => false)
+      match pick with
+      | none => none
+      | some i =>
+        match Poly.lead hs[i]! with
+        | none => none
+        | some (lc, lm) =>
+          let q : Poly := [(c / lc, Mon.quot m lm)]
+          divideBy hs lastFirst fuel (Poly.add p (Poly.neg (Poly.mul q hs[i]!))) (ks.set! i (Poly.add ks[i]! q))
+
+/-- Divide, and when that fails clear one inverse first: with u = d⁻¹ of degree m in t, t = u^m·(t·d^m) − t·S·(d·u − 1)
+    where S = 1 + d·u + … + (d·u)^(m−1), and t·d^m has no lone u left to block the division. `ties` lists, for each
+    tie, its place among the facts, its atom and its denominator. -/
+partial def clearAndDivide (polys : Array Poly) (ties : List (Nat × Nat × Poly)) : Nat → Poly → Option (Array Poly)
+  | depth, t =>
+    let zero : Array Poly := polys.map (fun _ => [])
+    -- all facts at once; failing that, each fact alone (a greedy pick of the wrong fact can block the division)
+    let alone := (List.range polys.size).findSome? fun i =>
+      divideBy ((List.range polys.size).toArray.map fun j => if j = i then polys[j]! else []) false 400 t zero
+    match ((divideBy polys false 400 t zero).orElse (fun _ => divideBy polys true 400 t zero)).orElse
+        (fun _ => alone) with
+    | some ks => some ks
+    | none =>
+      if depth = 0 then none else
+      ties.findSome? fun (j, k, d) =>
+        let m := Poly.degIn t k
+        if m = 0 then none else
+        let dm := Poly.pow d m
+        match clearAndDivide polys ties (depth - 1) (Poly.mul t dm) with
+        | none => none
+        | some ks' =>
+          let um := Poly.atomPow k m
+          let x := Poly.mul d [(1, Mon.atom k)]
+          let S := (List.range m).foldl (fun acc i => Poly.add acc (Poly.pow x i)) []
+          let ks := ks'.map (Poly.mul um)
+          some (ks.set! j (Poly.add ks[j]! (Poly.neg (Poly.mul t S))))
+
+/-! ### Gröbner completion with cofactors
+
+When dividing by the facts one leading term at a time gets stuck, the facts may still imply the goal through a
+combination no single division finds (x⁻¹ = y⁻¹ gives x = y only through x·y·(y⁻¹ − x⁻¹) and the two ties). Buchberger's
+completion finds it: add the reduced S-polynomial of every pair of facts until every pair reduces to zero, keeping, for
+every new polynomial, how it is made from the facts. Whole-number coefficients throughout (no fractions are divided):
+a reduction step scales the polynomial by the divisor's leading coefficient, so the result reads s·P = Σ Kᵢ·fᵢ with s a
+nonzero whole number. Familiar names: Gröbner basis, Buchberger's algorithm, ideal membership. -/
+
+/-- The least common multiple of two monomials: the larger exponent place by place. -/
+def Mon.lcmM : Mon → Mon → Mon
+  | [], n => n
+  | m, [] => m
+  | a :: m, b :: n => max a b :: Mon.lcmM m n
+
+/-- Scale a polynomial by a whole number and a monomial. -/
+def Poly.scaleBy (c : Int) (m : Mon) (p : Poly) : Poly := Poly.mul [(c, m)] p
+
+/-- A polynomial with how it is made from the facts: g = Σ cofⱼ·fⱼ. -/
+abbrev Tracked := Poly × Array Poly
+
+/-- c·m·(a combination). -/
+def Tracked.scale (c : Int) (m : Mon) (t : Tracked) : Tracked :=
+  (Poly.scaleBy c m t.1, t.2.map (Poly.scaleBy c m))
+
+/-- The difference of two combinations. -/
+def Tracked.sub (a b : Tracked) : Tracked :=
+  (Poly.add a.1 (Poly.neg b.1), (List.range (max a.2.size b.2.size)).toArray.map fun j =>
+    Poly.add (match a.2[j]? with | some x => x | none => [])
+      (Poly.neg (match b.2[j]? with | some x => x | none => [])))
+
+/-- Reduce by the basis, top term first, keeping the record: returns (s, r) with s·(input) = r + (basis multiples),
+    the multiples folded into r's record. Stops when the leading term has no divisor in the basis. -/
+partial def topReduce (basis : Array Tracked) (fuel : Nat) (s : Int) (r : Tracked) : Int × Tracked :=
+  if fuel = 0 then (s, r) else
+  match Poly.lead r.1 with
+  | none => (s, r)
+  | some (c, m) =>
+    match basis.find? (fun g => match Poly.lead g.1 with
+        | some (_, lm) => Mon.dvd lm m
+        | none => false) with
+    | none => (s, r)
+    | some g =>
+      match Poly.lead g.1 with
+      | none => (s, r)
+      | some (lc, lm) =>
+        let q := Mon.quot m lm
+        topReduce basis (fuel - 1) (s * lc) (Tracked.sub (Tracked.scale lc [] r) (Tracked.scale c q g))
+
+/-- Buchberger's completion of the facts (each with its own record), with limits on size so the search ends. -/
+partial def complete (basis : Array Tracked) (pairs : List (Nat × Nat)) (fuel : Nat) : Array Tracked :=
+  if fuel = 0 || basis.size > 40 then basis else
+  match pairs with
+  | [] => basis
+  | (i, j) :: rest =>
+    match Poly.lead (basis[i]!).1, Poly.lead (basis[j]!).1 with
+    | some (ci, mi), some (cj, mj) =>
+      let l := Mon.lcmM mi mj
+      -- coprime leading monomials: the pair reduces to zero (Buchberger's first criterion)
+      if l == Mon.mul mi mj then complete basis rest (fuel - 1) else
+      let sp := Tracked.sub (Tracked.scale cj (Mon.quot l mi) basis[i]!) (Tracked.scale ci (Mon.quot l mj) basis[j]!)
+      let (_, r) := topReduce basis 200 1 sp
+      if r.1.isEmpty || r.1.length > 60 then complete basis rest (fuel - 1) else
+        let k := basis.size
+        complete (basis.push r) (rest ++ (List.range k).map (fun i => (i, k))) (fuel - 1)
+    | _, _ => complete basis rest (fuel - 1)
+
+/-- Express s·p as a combination of the facts, s a nonzero whole number, through their Gröbner completion. -/
+def groebnerCofactors (facts : Array Poly) (p : Poly) : Option (Int × Array Poly) :=
+  let n := facts.size
+  let unit (i : Nat) : Array Poly := (List.range n).toArray.map fun j => if j = i then [(1, [])] else []
+  let basis0 : Array Tracked := (List.range n).toArray.filterMap fun i =>
+    if (facts[i]!).isEmpty then none else some (facts[i]!, unit i)
+  let pairs := (List.range basis0.size).flatMap fun j => (List.range j).map fun i => (i, j)
+  let basis := complete basis0 pairs 300
+  let (s, r) := topReduce basis 400 1 (p, (List.range n).toArray.map fun _ => [])
+  if r.1.isEmpty && s ≠ 0 then
+    -- s·p − Σ Kⱼ·fⱼ = r = 0 means s·p = −(record of r); the record holds −Kⱼ
+    let ks := r.2.map Poly.neg
+    -- divide out the common factor of the scale and every coefficient
+    let g := ks.foldl (fun g K => K.foldl (fun g (c, _) => Nat.gcd g c.natAbs) g) s.natAbs
+    if g ≤ 1 then some (s, ks) else
+      some (s / (g : Int), ks.map (fun K => K.map (fun (c, m) => (c / (g : Int), m))))
+  else none
+
+end Field
+
+/-- Read a polynomial back as an expression of type `α`, atoms from the list. -/
+def polyToExpr (α : Expr) (atoms : Array Expr) (p : Poly) : MetaM Expr := do
+  let zero ← mkNumeral α 0
+  let mut acc := zero
+  let mut first := true
+  for (c, m) in p do
+    let mut t ← mkNumeral α c.natAbs
+    for (e, i) in m.zipIdx do
+      for _ in [0:e] do
+        t ← mkAppM ``HMul.hMul #[t, atoms[i]!]
+    if c < 0 then t ← mkAppM ``Neg.neg #[t]
+    acc ← if first then pure t else mkAppM ``HAdd.hAdd #[acc, t]
+    first := false
+  return acc
+
+/-- The field prover's name, declared here so that the nonzero test below can call it on smaller goals. -/
+syntax (name := constructiveField) "constructive_field" : tactic
+
+/-- Try to show `d ≠ 0` from the context: a hypothesis, a nonzero numeral, a product or inverse of nonzero
+    factors, a strict sign the linear prover finds, or field reasoning showing that d = 0 would make 1 = 0 or
+    contradict a hypothesis e ≠ 0. -/
+partial def proveNonzero (d : Expr) : TacticM (Option Expr) := do
+  let αT ← inferType d
+  let ty ← mkAppM ``Ne #[d, ← mkNumeral αT 0]
+  -- outside a field only the order routes apply (the others' lemmas need a field and would only log errors)
+  let inField ← try pure (← synthInstance? (mkApp (mkConst ``Lean.Grind.Field [← getDecLevel αT]) αT)).isSome
+    catch _ => pure false
+  let orderTries : List (TacticM Unit) := [
+    do evalTactic (← `(tactic| assumption)),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.ne_of_gt (by constructive_linarith))),
+    do evalTactic (← `(tactic| exact (OrderedFieldFacts.ne_of_gt (by constructive_linarith)).symm))]
+  let tries : List (TacticM Unit) := [
+    do evalTactic (← `(tactic| assumption)),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.ofNat_ne_zero _)),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.charZero_ofNat_ne_zero _)),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.mul_ne_zero (by assumption) (by assumption))),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.inv_ne_zero (by assumption))),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.mul_ne_zero (by assumption) (OrderedFieldFacts.inv_ne_zero (by assumption)))),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.mul_ne_zero (OrderedFieldFacts.inv_ne_zero (by assumption)) (by assumption))),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.ne_of_gt (by constructive_linarith))),
+    do evalTactic (← `(tactic| exact (OrderedFieldFacts.ne_of_gt (by constructive_linarith)).symm)),
+    -- a hypothesis e ≠ 0 with e = 0 following linearly from d = 0
+    do
+      let g ← getMainGoal
+      let hyps ← g.withContext do
+        let lctx ← getLCtx
+        return lctx.foldl (fun acc ld => if ld.isImplementationDetail then acc else acc.push ld.toExpr) #[]
+      let mut done := false
+      for h in hyps do
+        unless done do
+          let s ← saveState
+          try
+            let hT ← g.withContext (inferType h)
+            unless hT.isAppOfArity ``Ne 3 do throwError "no"
+            let hs ← g.withContext (Lean.PrettyPrinter.delab h)
+            evalTactic (← `(tactic| exact fun h0 => $(⟨hs⟩) (by constructive_linarith)))
+            if (← getGoals).isEmpty then done := true else s.restore
+          catch _ => s.restore
+      unless done do throwError "no hypothesis fits",
+    -- d equals a product of two factors each known nonzero (a hypothesis or a numeral)
+    do
+      let g ← getMainGoal
+      let hyps ← g.withContext do
+        let lctx ← getLCtx
+        let mut acc := #[]
+        for ld in lctx do
+          unless ld.isImplementationDetail do
+            if (← instantiateMVars ld.type).isAppOfArity ``Ne 3 then acc := acc.push ld.toExpr
+        return acc
+      let ds ← g.withContext (Lean.PrettyPrinter.delab d)
+      let αs ← g.withContext do Lean.PrettyPrinter.delab (← inferType d)
+      let mut done := false
+      for h1 in hyps do
+        for h2 in hyps do
+          unless done do
+            let s ← saveState
+            try
+              let a1 ← g.withContext do return (← inferType h1).appFn!.appArg!
+              let a2 ← g.withContext do return (← inferType h2).appFn!.appArg!
+              let s1 ← g.withContext (Lean.PrettyPrinter.delab h1)
+              let s2 ← g.withContext (Lean.PrettyPrinter.delab h2)
+              let e1 ← g.withContext (Lean.PrettyPrinter.delab a1)
+              let e2 ← g.withContext (Lean.PrettyPrinter.delab a2)
+              evalTactic (← `(tactic| exact fun h0 => OrderedFieldFacts.mul_ne_zero $(⟨s1⟩) $(⟨s2⟩)
+                (Eq.trans (by constructive_ring : ($(⟨e1⟩) : $αs) * $(⟨e2⟩) = $(⟨ds⟩)) h0)))
+              if (← getGoals).isEmpty then done := true else s.restore
+            catch _ => s.restore
+      unless done do throwError "no product fits",
+    -- clear d's inverses: d·D = N with D the product of their arguments (to the power they appear) and N free of
+    -- them; then N ≠ 0 gives d ≠ 0
+    do
+      let α ← inferType d
+      let ((rd, _), atoms0) ← (reify α d).run #[]
+      let mut p := rd.toPoly
+      let mut atoms := atoms0
+      let mut dens : Array (Expr × Nat) := #[]
+      let mut fuel := 6
+      let mut changed := true
+      while changed && fuel > 0 do
+        changed := false
+        fuel := fuel - 1
+        for k in [0:atoms.size] do
+          let a := atoms[k]!
+          if a.isAppOfArity ``Inv.inv 3 then
+            let m := Field.Poly.degIn p k
+            if m > 0 then
+              let x := a.appArg!
+              let ((rx, _), atoms') ← (reify α x).run atoms
+              atoms := atoms'
+              let dx := rx.toPoly
+              p := (List.range (m + 1)).foldl
+                (fun acc j => Poly.add acc (Poly.mul (Field.Poly.coeffIn p k j) (Poly.pow dx (m - j)))) []
+              dens := dens.push (x, m)
+              changed := true
+      if dens.isEmpty then throwError "no inverse to clear"
+      if p.isEmpty then throwError "cleared value is zero"
+      let N ← polyToExpr α atoms p
+      let mut D ← mkNumeral α 1
+      for (x, m) in dens do
+        for _ in [0:m] do D ← mkAppM ``HMul.hMul #[D, x]
+      let some hN ← proveNonzero N | throwError "cleared value not shown nonzero"
+      let eqTy ← mkEq (← mkAppM ``HMul.hMul #[d, D]) N
+      let mv ← mkFreshExprMVar eqTy
+      let gs ← Term.withoutErrToSorry (Tactic.run mv.mvarId! (evalTactic (← `(tactic| constructive_field))))
+      unless gs.isEmpty do throwError "clearing equation not proved"
+      let r ← mkAppM ``OrderedFieldFacts.ne_zero_of_mul_eq #[← instantiateMVars mv, hN]
+      (← getMainGoal).assign r
+      replaceMainGoal [],
+    -- d = 0 would force 1 = 0, or a hypothesis e ≠ 0 to fail, by field reasoning (equations, not order)
+    do
+      -- one level only: inside such a step, a second one would chase the same inverses forever
+      if (← getLCtx).any (fun ld => ld.userName == `nonzero_guard) then throwError "already inside"
+      let αT ← inferType d
+      if (← synthInstance? (mkApp (mkConst ``Lean.Grind.Field [← getDecLevel αT]) αT)).isNone then
+        throwError "not a field"
+      let αs ← Lean.PrettyPrinter.delab αT
+      let g := mkIdent `nonzero_guard
+      evalTactic (← `(tactic| exact fun $g => Lean.Grind.Field.zero_ne_one (show ((0 : $αs) = 1) by constructive_field))),
+    do
+      if (← getLCtx).any (fun ld => ld.userName == `nonzero_guard) then throwError "already inside"
+      let g ← getMainGoal
+      let hyps ← g.withContext do
+        let lctx ← getLCtx
+        let mut acc := #[]
+        for ld in lctx do
+          unless ld.isImplementationDetail do
+            if (← instantiateMVars ld.type).isAppOfArity ``Ne 3 then acc := acc.push ld.toExpr
+        return acc
+      let gd := mkIdent `nonzero_guard
+      let mut done := false
+      for h in hyps do
+        unless done do
+          let s ← saveState
+          try
+            let hs ← g.withContext (Lean.PrettyPrinter.delab h)
+            evalTactic (← `(tactic| exact fun $gd => $(⟨hs⟩) (by constructive_field)))
+            if (← getGoals).isEmpty then done := true else s.restore
+          catch _ => s.restore
+      unless done do throwError "no hypothesis fits by field reasoning"]
+  for t in (if inField then tries else orderTries) do
+    let mv ← mkFreshExprMVar ty
+    let s ← saveState
+    try
+      let gs ← Term.withoutErrToSorry (Tactic.run mv.mvarId! t)
+      let r ← instantiateMVars mv
+      if gs.isEmpty && !r.hasSorry && !r.hasExprMVar then return some r
+      s.restore
+    catch _ => s.restore
+  return none
+
+/-- Close `lhs = rhs` from cofactors: given facts `pᵢ = qᵢ` (proofs `hᵢ`) and polynomials Kᵢ with
+    lhs − rhs = Σ Kᵢ·(pᵢ − qᵢ) as polynomials, build Σ Kᵢ·pᵢ = Σ Kᵢ·qᵢ from the facts and let the ring prover check the
+    rest, then close with `eq_of_sub_eq_mul_sub`. -/
+def closeWithCofactors (goal : MVarId) (α lhs rhs : Expr) (atoms : Array Expr)
+    (facts : Array (Expr × Expr × Expr)) (ks : Array Poly) (scale : Nat := 1) : TacticM Unit := goal.withContext do
+  let one ← mkNumeral α 1
+  let addF ← mkAppOptM ``HAdd.hAdd #[some α, some α, some α, none]
+  let mut acc : Option (Expr × Expr × Expr) := none
+  for i in [0:facts.size] do
+    let K := ks[i]!
+    if K.isEmpty then continue
+    let (pE, qE, h) := facts[i]!
+    let Ke ← polyToExpr α atoms K
+    let mulK ← mkAppOptM ``HMul.hMul #[some α, some α, some α, none, some Ke]
+    let l ← mkAppM ``HMul.hMul #[Ke, pE]
+    let r ← mkAppM ``HMul.hMul #[Ke, qE]
+    let hT ← mkCongrArg mulK h
+    acc ← match acc with
+      | none => pure (some (l, r, hT))
+      | some (p, q, hp) => do
+        pure (some (← mkAppM ``HAdd.hAdd #[p, l], ← mkAppM ``HAdd.hAdd #[q, r], ← mkCongr (← mkCongrArg addF hp) hT))
+  let some (p, q, hpq) := acc | do
+    let gs ← Tactic.run goal (evalTactic (← `(tactic| constructive_ring)))
+    unless gs.isEmpty do throwError "constructive_field: the ring check did not close"
+    return
+  if scale != 1 && (← isDefEq α (mkConst ``Int)) then
+    let sE ← mkNumeral α scale
+    let hs ← mkDecideProof (← mkAppM ``Ne #[sE, ← mkNumeral α 0])
+    let hcTy ← mkEq (← mkAppM ``HMul.hMul #[sE, ← mkAppM ``HAdd.hAdd #[lhs, ← mkAppM ``Neg.neg #[rhs]]])
+      (← mkAppM ``HAdd.hAdd #[p, ← mkAppM ``Neg.neg #[q]])
+    let hc ← mkFreshExprMVar hcTy
+    let gs ← Tactic.run hc.mvarId! (evalTactic (← `(tactic| constructive_ring)))
+    unless gs.isEmpty do throwError "constructive_field: the scaled cofactor check did not close"
+    goal.assign (← mkAppM ``eq_of_scaled_sub_eq_int #[sE, hs, hpq, hc])
+    return
+  if scale != 1 then
+    -- s·(lhs − rhs) = Σ Kᵢ·(pᵢ − qᵢ) with s ≠ 0
+    let sE ← mkNumeral α scale
+    let some hs ← proveNonzero sE | throwError "constructive_field: the scale {scale} is not known to be nonzero"
+    let hcTy ← mkEq (← mkAppM ``HMul.hMul #[sE, ← mkAppM ``HAdd.hAdd #[lhs, ← mkAppM ``Neg.neg #[rhs]]])
+      (← mkAppM ``HAdd.hAdd #[p, ← mkAppM ``Neg.neg #[q]])
+    let hc ← mkFreshExprMVar hcTy
+    let gs ← Tactic.run hc.mvarId! (evalTactic (← `(tactic| constructive_ring)))
+    unless gs.isEmpty do throwError "constructive_field: the scaled cofactor check did not close"
+    goal.assign (← mkAppM ``eq_of_scaled_sub_eq #[sE, hs, hpq, hc])
+    return
+  let hcTy ← mkEq (← mkAppM ``HAdd.hAdd #[lhs, ← mkAppM ``Neg.neg #[rhs]])
+    (← mkAppM ``HMul.hMul #[one, ← mkAppM ``HAdd.hAdd #[p, ← mkAppM ``Neg.neg #[q]]])
+  let hc ← mkFreshExprMVar hcTy
+  let gs ← Tactic.run hc.mvarId! (evalTactic (← `(tactic| constructive_ring)))
+  unless gs.isEmpty do throwError "constructive_field: the cofactor check did not close"
+  goal.assign (← mkAppM ``eq_of_sub_eq_mul_sub #[one, hpq, hc])
+
+/-- **constructive_field**: close an equation in a commutative ring or field from the equations in context and, in a
+    field, from each inverse's tie d·d⁻¹ = 1 whenever its denominator d is known to be nonzero (a hypothesis `d ≠ 0`,
+    a nonzero numeral, or a strict sign from the comparisons in context). Quotients become products with inverses;
+    cofactors for the ties are worked out power by power (cⱼ = d·cⱼ₋₁ − aⱼ), cofactors for the equations in context by
+    dividing by their leading terms; the ring prover checks the result. No case splits, no choice. Familiar names:
+    `field_simp` then `ring`, and `linear_combination` with the cofactors found for you. -/
+elab_rules : tactic | `(tactic| constructive_field) => withMainContext do
+  let ty0 := (← instantiateMVars (← (← getMainGoal).getType)).cleanupAnnotations
+  let some (α0, _, _) := ty0.eq? | throwError "constructive_field: the goal is not an equation: {ty0}"
+  let isField ← try pure (← synthInstance? (mkApp (mkConst ``Lean.Grind.Field [← getDecLevel α0]) α0)).isSome
+    catch _ => pure false
+  if isField then
+    evalTactic (← `(tactic| try simp only [Lean.Grind.Field.div_eq_mul_inv, OrderedFieldFacts.inv_mul_rev,
+      OrderedFieldFacts.inv_inv, OrderedFieldFacts.inv_one, OrderedFieldFacts.zero_mul, OrderedFieldFacts.mul_zero,
+      OrderedFieldFacts.add_zero, OrderedFieldFacts.zero_add, OrderedFieldFacts.mul_one, OrderedFieldFacts.one_mul] at *))
+  if (← getGoals).isEmpty then return
+  withMainContext do
+  let goal ← getMainGoal
+  let ty := (← instantiateMVars (← goal.getType)).cleanupAnnotations
+  let some (α, lhs, rhs) := ty.eq? | throwError "constructive_field: the goal is not an equation: {ty}"
+  let (((ra, _), (rb, _)), atoms0) ← (do return (← reify α lhs, ← reify α rhs)).run #[]
+  let mut atoms := atoms0
+  -- equations in context, over the same numbers
+  let mut facts : Array (Expr × Expr × Expr) := #[]
+  let mut polys : Array Poly := #[]
+  for d in ← getLCtx do
+    if d.isImplementationDetail then continue
+    let t ← instantiateMVars d.type
+    if let some (β, p, q) := t.cleanupAnnotations.eq? then
+      if ← isDefEq β α then
+        let (((rp, _), (rq, _)), atoms') ← (do return (← reify α p, ← reify α q)).run atoms
+        atoms := atoms'
+        facts := facts.push (p, q, d.toExpr)
+        polys := polys.push (Poly.add rp.toPoly (Poly.neg rq.toPoly))
+  -- the inverse atoms and their ties d·u = 1 (also for inverses met in the equations above)
+  let mut ties : Array (Nat × Poly) := #[]   -- (tie's place in facts, atom k)
+  let mut tieInfo : Array (Nat × Poly) := #[]
+  if isField then
+    -- every hypothesis d ≠ 0 brings d's inverse in as a new letter with its tie (Rabinowitsch's trick)
+    for ld in ← getLCtx do
+      if ld.isImplementationDetail then continue
+      let t ← instantiateMVars ld.type
+      let t := t.cleanupAnnotations
+      let some (β, d, z) := (if t.isAppOfArity ``Ne 3 then some (t.getArg! 0, t.getArg! 1, t.getArg! 2)
+          else if t.isAppOfArity ``Not 1 then (t.getArg! 0).cleanupAnnotations.eq? else none) | continue
+      unless ← isDefEq β α do continue
+      unless ← (try isDefEq z (← mkNumeral α 0) catch _ => pure false) do continue
+      let inv ← try mkAppM ``Inv.inv #[d] catch _ => continue
+      let ((_, _), atoms') ← (reify α inv).run atoms
+      atoms := atoms'
+    let mut i := 0
+    while i < atoms.size do
+      let a := atoms[i]!
+      if a.isAppOfArity ``Inv.inv 3 then
+        let d := a.getArg! 2
+        if let some hne ← proveNonzero d then
+          let ((rd, _), atoms') ← (reify α d).run atoms
+          atoms := atoms'
+          let h ← mkAppM ``Lean.Grind.Field.mul_inv_cancel #[hne]
+          let du ← mkAppM ``HMul.hMul #[d, a]
+          facts := facts.push (du, ← mkNumeral α 1, h)
+          polys := polys.push (Poly.add (Poly.mul rd.toPoly [(1, Mon.atom i)]) (Poly.neg [(1, [])]))
+          ties := ties.push (facts.size - 1, [])
+          tieInfo := tieInfo.push (i, rd.toPoly)
+      i := i + 1
+  let P := Poly.add ra.toPoly (Poly.neg rb.toPoly)
+  -- 1. ties alone, power by power
+  let tieList := (List.range ties.size).zip tieInfo.toList
+  let viaTies := match Field.certify P tieList with
+    | some c => some c
+    | none => Field.certify P tieList.reverse
+  -- equations in context that carry inverses, cleared: (p − q)·D with D the product of the inverses' arguments,
+  -- written without them (only when the ties alone do not settle the goal)
+  if viaTies.isNone && !ties.isEmpty then
+    let nOrig := facts.size - ties.size
+    let lctx ← getLCtx
+    let mut bare := lctx
+    for d in lctx do
+      if d.isImplementationDetail then continue
+      if (← instantiateMVars d.type).cleanupAnnotations.isEq then bare := bare.erase d.fvarId
+    for fi in [0:nOrig] do
+      let mut p := polys[fi]!
+      let mut dens : Array (Expr × Nat) := #[]
+      for (k, dk) in tieInfo do
+        let m := Field.Poly.degIn p k
+        if m > 0 then
+          p := (List.range (m + 1)).foldl
+            (fun acc j => Poly.add acc (Poly.mul (Field.Poly.coeffIn p k j) (Poly.pow dk (m - j)))) []
+          dens := dens.push ((atoms[k]!).getArg! 2, m)
+      if dens.isEmpty then continue
+      if (tieInfo.any fun (k, _) => Field.Poly.degIn p k > 0) then continue
+      let s ← saveState
+      try
+        let (fp, fq, fh) := facts[fi]!
+        let F ← polyToExpr α atoms p
+        let mut D ← mkNumeral α 1
+        for (x, m) in dens do
+          for _ in [0:m] do D ← mkAppM ``HMul.hMul #[D, x]
+        let eqTy ← mkEq F (← mkAppM ``HMul.hMul #[← mkAppM ``HSub.hSub #[fp, fq], D])
+        let mv ← mkFreshExprMVarAt bare (← getLocalInstances) eqTy
+        let gs ← Term.withoutErrToSorry (Tactic.run mv.mvarId! (evalTactic (← `(tactic| constructive_field))))
+        unless gs.isEmpty do throwError "clearing not proved"
+        let hF ← mkAppM ``OrderedFieldFacts.eq_zero_of_eq_sub_mul #[← instantiateMVars mv, fh]
+        let ((rF, _), atoms') ← (reify α F).run atoms
+        atoms := atoms'
+        facts := facts.push (F, ← mkNumeral α 0, hF)
+        polys := polys.push rF.toPoly
+      catch _ => s.restore
+  let zeroKs : Array Poly := facts.map (fun _ => [])
+  let ks? : Option (Array Poly) := match viaTies with
+    | some c => some (c.foldl (fun ks (j, K) => ks.set! (ties[j]!).1 K) zeroKs)
+    | none =>
+      -- 2. divide by everything (equations in context and ties), clearing inverses first where that blocks it
+      Field.clearAndDivide polys ((List.range ties.size).map fun i => ((ties[i]!).1, (tieInfo[i]!).1, (tieInfo[i]!).2)) 3 P
+  match ks? with
+  | some ks => closeWithCofactors goal α lhs rhs atoms facts ks
+  | none =>
+    -- 3. the facts' Gröbner completion: s·(lhs − rhs) = Σ Kᵢ·(pᵢ − qᵢ)
+    let some (sc, ks) := Field.groebnerCofactors polys P
+      | throwError "constructive_field: no cofactors found from {facts.size} facts"
+    let ks := if sc < 0 then ks.map Poly.neg else ks
+    if sc.natAbs != 1 && !isField && !(← isDefEq α (mkConst ``Int)) then
+      throwError "constructive_field: the certificate needs a scale {sc.natAbs} outside a field"
+    closeWithCofactors goal α lhs rhs atoms facts ks sc.natAbs
+
+/-- **constructive_nonzero**: close `a ≠ b`, `¬ a = b` or `False` from a hypothesis `e ≠ f` whose equation follows
+    linearly from `a = b` (or from the context), or from strict comparisons. No choice. -/
+elab "constructive_nonzero" : tactic => withMainContext do
+  let g ← getMainGoal
+  -- `d ≠ 0`: the field prover's nonzero test first
+  let t0 := (← instantiateMVars (← g.getType)).cleanupAnnotations
+  if t0.isAppOfArity ``Ne 3 then
+    let rhs := t0.getArg! 2
+    let isZero ← try isDefEq rhs (← mkNumeral (← inferType rhs) 0) catch _ => pure false
+    if isZero then
+      if let some pf ← proveNonzero (t0.getArg! 1) then
+        g.assign pf
+        replaceMainGoal []
+        return
+  let t ← whnfR (← instantiateMVars (← g.getType))
+  unless t.isFalse do evalTactic (← `(tactic| intro h0))
+  withMainContext do
+  let hyps := (← getLCtx).foldl (fun acc ld => if ld.isImplementationDetail then acc else acc.push ld) #[]
+  for ld in hyps do
+    let hT ← whnfR (← instantiateMVars ld.type)
+    if hT.isAppOfArity ``Not 1 || ld.type.isAppOfArity ``Ne 3 then
+      let s ← saveState
+      let g ← getMainGoal
+      try
+        let gs ← Term.withoutErrToSorry (Tactic.run g (do
+          evalTactic (← `(tactic| apply $(mkIdent ld.userName)))
+          evalTactic (← `(tactic| first | constructive_linarith | constructive_field))))
+        if gs.isEmpty && !(← instantiateMVars (mkMVar g)).hasSorry then
+          replaceMainGoal []; return
+        s.restore
+      catch _ => s.restore
+  evalTactic (← `(tactic| constructive_linarith))
+
+/-- **constructive_linarith_cases**: the linear prover, after splitting a hypothesis `a ≠ b` into `a < b` or `b < a`
+    (the order decides it, so no choice) or a hypothesis `P ∨ Q` into its two cases; up to three such splits, one
+    after the other. -/
+partial def linarithCases (depth : Nat) : TacticM Unit := withMainContext do
+  -- hypotheses `P ∧ Q` taken apart first
+  for ld in (← getLCtx) do
+    if ld.isImplementationDetail then continue
+    if (← instantiateMVars ld.type).cleanupAnnotations.isAppOfArity ``And 2 then
+      let s ← saveState
+      try evalTactic (← `(tactic| rcases $(mkIdent ld.userName):ident with ⟨h_and, h_and⟩))
+      catch _ => s.restore
+  withMainContext do
+  let goalTy := (← instantiateMVars (← (← getMainGoal).getType)).cleanupAnnotations
+  -- a conjunction: each half on its own
+  if goalTy.isAppOfArity ``And 2 then
+    evalTactic (← `(tactic| constructor))
+    for g in ← getGoals do
+      setGoals [g]; linarithCases depth
+    return
+  -- a disjunction of decidable comparisons: decide the first, else go on with the rest
+  if goalTy.isAppOfArity ``Or 2 then
+    let s ← saveState
+    try
+      evalTactic (← `(tactic| first | (apply Or.inl; constructive_linarith) | (apply Or.inr; constructive_linarith)))
+      return
+    catch _ => s.restore
+    let s ← saveState
+    try
+      let pStx ← Term.exprToSyntax (goalTy.getArg! 0)
+      evalTactic (← `(tactic| by_cases h_dec : $pStx))
+      let gs ← getGoals
+      match gs with
+      | [g1, g2] =>
+        setGoals [g1]; evalTactic (← `(tactic| exact Or.inl h_dec))
+        setGoals [g2]; evalTactic (← `(tactic| apply Or.inr)); linarithCases depth
+        return
+      | _ => throwError "constructive_linarith_cases: unexpected cases"
+    catch _ => s.restore
+  let s ← saveState
+  try evalTactic (← `(tactic| constructive_linarith)); return
+  catch e =>
+    s.restore
+    -- casts of whole numbers pushed inward first
+    let s ← saveState
+    try evalTactic (← `(tactic| (push_cast at *; constructive_linarith))); return
+    catch _ => s.restore
+    if depth = 0 then throw e
+    let hyps := (← getLCtx).foldl (fun acc ld => if ld.isImplementationDetail then acc else acc.push ld) #[]
+    for ld in hyps do
+      let t := (← instantiateMVars ld.type).cleanupAnnotations
+      let isNe := t.isAppOfArity ``Ne 3 ||
+        (t.isAppOfArity ``Not 1 && (t.getArg! 0).cleanupAnnotations.isAppOfArity ``Eq 3)
+      let isOr := t.isAppOfArity ``Or 2
+      if isNe || isOr then
+        let s ← saveState
+        try
+          let h := mkIdent ld.userName
+          if isOr then evalTactic (← `(tactic| rcases $h:ident with h_or | h_or))
+          else evalTactic (← `(tactic| first
+            | (rcases Nat.lt_or_gt_of_ne $h with h_lt | h_lt)
+            | (rcases Int.lt_or_gt_of_ne $h with h_lt | h_lt)
+            | (rcases OrderedFieldFacts.lt_or_gt_of_ne $h with h_lt | h_lt)))
+          let gs ← getGoals
+          for g in gs do
+            setGoals [g]
+            -- forget the split hypothesis so it is not split again
+            linarithCases (depth - 1)
+          return
+        catch _ => s.restore
+    throw e
+
+/-- A positive whole-number literal `c` (as `OfNat.ofNat c` or a raw literal), if `e` is one. -/
+def numeralValue? (e : Expr) : Option Nat :=
+  if e.isAppOfArity ``OfNat.ofNat 3 then (e.getArg! 1).rawNatLit? else e.rawNatLit?
+
+/-- Remainders and quotients by a numeral: for each `t % c` or `t / c` in the goal or the context, with `c` a positive
+    numeral and `t` a whole or signed whole number, add `t % c + c * (t / c) = t`, `0 ≤ t % c` and `t % c < c`, then read the
+    remainder and the quotient as two more letters for the linear prover. (The step `omega` takes for them.) -/
+def addRemainderFacts : TacticM Unit := withMainContext do
+  let found ← IO.mkRef (#[] : Array (Expr × Expr × Bool))
+  let visit (e : Expr) : TacticM Unit := do
+    if e.isAppOfArity ``HMod.hMod 6 || e.isAppOfArity ``HDiv.hDiv 6 then
+      let α := e.getArg! 0
+      let t := e.getArg! 4
+      let c := e.getArg! 5
+      if let some n := numeralValue? c then
+        if n > 0 then
+          let isInt := α.isConstOf ``Int
+          if isInt || α.isConstOf ``Nat then
+            let arr ← found.get
+            unless arr.any (fun (t', c', _) => t' == t && c' == c) do found.set (arr.push (t, c, isInt))
+  let tys := (← getMainTarget) :: ((← getLCtx).decls.toList.filterMap id
+    |>.filter (fun d => !d.isImplementationDetail) |>.map (·.type))
+  for ty in tys do
+    Meta.forEachExpr (← instantiateMVars ty) visit
+  for (t, c, isInt) in ← found.get do
+    let tS ← Term.exprToSyntax t
+    let cS ← Term.exprToSyntax c
+    if isInt then
+      evalTactic (← `(tactic| have := _root_.Int.emod_add_mul_ediv $tS $cS))
+      evalTactic (← `(tactic| have := _root_.Int.emod_nonneg $tS (show ($cS : Int) ≠ 0 by decide)))
+      evalTactic (← `(tactic| have := _root_.Int.emod_lt_of_pos $tS (show (0 : Int) < $cS by decide)))
+    else
+      evalTactic (← `(tactic| have := _root_.Nat.mod_add_div $tS $cS))
+      evalTactic (← `(tactic| have := _root_.Nat.mod_lt $tS (show $cS > 0 by decide)))
+  -- then read each quotient and remainder as a letter of its own
+  for (t, c, _) in ← found.get do
+    let tS ← Term.exprToSyntax t
+    let cS ← Term.exprToSyntax c
+    try evalTactic (← `(tactic| generalize $tS / $cS = q at *)) catch _ => pure ()
+    try evalTactic (← `(tactic| generalize $tS % $cS = r at *)) catch _ => pure ()
+
+/-- **constructive_remainders**: the remainder facts of `addRemainderFacts`, as a step of its own. -/
+elab "constructive_remainders" : tactic => addRemainderFacts
+
+elab "constructive_linarith_cases" : tactic => do
+  let s ← saveState
+  try linarithCases 3
+  catch e =>
+    s.restore
+    let s' ← saveState
+    try
+      addRemainderFacts
+      linarithCases 3
+    catch _ => s'.restore; throw e
+
+/-- **decide_closed**: `decide +kernel`, only on a goal with no letters in it (a closed fact about numbers); on a goal
+    with letters it fails at once instead of making the kernel unfold it. -/
+elab "decide_closed" : tactic => withMainContext do
+  let t ← instantiateMVars (← (← getMainGoal).getType)
+  if t.hasFVar || t.hasMVar then throwError "decide_closed: the goal has letters in it"
+  evalTactic (← `(tactic| decide +kernel))
+
+/-- **constructive_noncomm**: close `lhs = rhs` in any ring from the equations in context, by a sum of whole-number
+    multiples of them (each word read as one letter); the identity is checked by `constructive_noncomm_ring`. No
+    choice. Familiar name: `linear_combination` (with constant coefficients), in a ring whose products need not
+    commute. -/
+elab "constructive_noncomm" : tactic => withMainContext do
+  let goal ← getMainGoal
+  let ty := (← instantiateMVars (← goal.getType)).cleanupAnnotations
+  let some (α, lhs, rhs) := ty.eq? | throwError "constructive_noncomm: the goal is not an equation: {ty}"
+  let u ← getDecLevel α
+  discard <| synthInstance (mkApp (mkConst ``Lean.Grind.Ring [u]) α)
+  -- the goal and the equations in context as sums of words
+  let (((ra, _), (rb, _)), atoms0) ← (do return (← reifyN α lhs, ← reifyN α rhs)).run #[]
+  let mut atoms := atoms0
+  let mut facts : Array (Expr × Expr × Expr) := #[]
+  let mut nps : Array NPoly := #[]
+  for d in ← getLCtx do
+    if d.isImplementationDetail then continue
+    let t ← instantiateMVars d.type
+    if let some (β, p, q) := t.cleanupAnnotations.eq? then
+      if ← isDefEq β α then
+        let (((rp, _), (rq, _)), atoms') ← (do return (← reifyN α p, ← reifyN α q)).run atoms
+        atoms := atoms'
+        facts := facts.push (p, q, d.toExpr)
+        nps := nps.push (NPoly.add rp.toPoly (NPoly.neg rq.toPoly))
+  let goalN := NPoly.add ra.toPoly (NPoly.neg rb.toPoly)
+  -- each nonempty word becomes one letter of a linear polynomial; the empty word stays the constant
+  let mut words : Array Word := #[]
+  let mut lin : Array Poly := #[]
+  for np in nps.push goalN do
+    let mut q : Poly := []
+    for (c, w) in np do
+      if w.isEmpty then q := Poly.add q [(c, [])]
+      else
+        let k := match words.findIdx? (· == w) with | some k => k | none => words.size
+        if k == words.size then words := words.push w
+        q := Poly.add q [(c, Mon.atom k)]
+    lin := lin.push q
+  let P := lin.back!
+  let some (sc, ks) := Field.groebnerCofactors (lin.pop) P
+    | throwError "constructive_noncomm: no whole-number combination of the equations in context gives the goal"
+  unless sc.natAbs == 1 do throwError "constructive_noncomm: the combination needs a scale {sc}"
+  let ks := if sc < 0 then ks.map Poly.neg else ks
+  unless ks.all (fun K => K.all (fun (_, m) => m.isEmpty)) do
+    throwError "constructive_noncomm: the combination is not by whole numbers alone"
+  -- Σ cᵢ·pᵢ = Σ cᵢ·qᵢ from the facts, then the ring identity
+  let addF ← mkAppOptM ``HAdd.hAdd #[some α, some α, some α, none]
+  let mut acc : Option (Expr × Expr × Expr) := none
+  for i in [0:facts.size] do
+    let K := ks[i]!
+    if K.isEmpty then continue
+    let (pE, qE, h) := facts[i]!
+    let Ke ← polyToExpr α atoms K
+    let mulK ← mkAppOptM ``HMul.hMul #[some α, some α, some α, none, some Ke]
+    let l ← mkAppM ``HMul.hMul #[Ke, pE]
+    let r ← mkAppM ``HMul.hMul #[Ke, qE]
+    let hT ← mkCongrArg mulK h
+    acc ← match acc with
+      | none => pure (some (l, r, hT))
+      | some (p, q, hp) => do
+        pure (some (← mkAppM ``HAdd.hAdd #[p, l], ← mkAppM ``HAdd.hAdd #[q, r], ← mkCongr (← mkCongrArg addF hp) hT))
+  let some (p, q, hpq) := acc | do
+    let gs ← Tactic.run goal (evalTactic (← `(tactic| constructive_noncomm_ring)))
+    unless gs.isEmpty do throwError "constructive_noncomm: the ring check did not close"
+  let hcTy ← mkEq (← mkAppM ``HAdd.hAdd #[lhs, ← mkAppM ``Neg.neg #[rhs]])
+    (← mkAppM ``HAdd.hAdd #[p, ← mkAppM ``Neg.neg #[q]])
+  let hc ← mkFreshExprMVar hcTy
+  let gs ← Tactic.run hc.mvarId! (evalTactic (← `(tactic| constructive_noncomm_ring)))
+  unless gs.isEmpty do throwError "constructive_noncomm: the combination check did not close"
+  goal.assign (← mkAppM ``eq_of_sub_eq_sub_ring #[hpq, hc])
+
+/-- **constructive_split_parts**: take apart every hypothesis `P ∧ Q` into its two parts, and every equation of pairs
+    `(a, b) = (c, d)` into `a = c` and `b = d`; fails when there is nothing to take apart. -/
+elab "constructive_split_parts" : tactic => do
+  let mut progress := false
+  for _ in [0:20] do
+    let found ← withMainContext do
+      for ld in ← getLCtx do
+        if ld.isImplementationDetail then continue
+        let t ← whnfR (← instantiateMVars ld.type)
+        if t.isAppOfArity ``And 2 then return some (ld.fvarId, true)
+        if let some (_, l, r) := t.eq? then
+          if l.isAppOfArity ``Prod.mk 4 && r.isAppOfArity ``Prod.mk 4 then return some (ld.fvarId, false)
+      return none
+    match found with
+    | none => break
+    | some (fv, isAnd) =>
+      progress := true
+      let g ← getMainGoal
+      if isAnd then
+        let subgoals ← g.cases fv
+        replaceMainGoal (subgoals.map (·.mvarId)).toList
+      else
+        let g' ← g.withContext do
+          let pf ← mkAppM ``Prod.mk.inj #[mkFVar fv]
+          let g2 ← g.assert `hpair (← inferType pf) pf
+          let (_, g3) ← g2.intro1P
+          g3.tryClear fv
+        replaceMainGoal [g']
+  unless progress do throwError "constructive_split_parts: nothing to take apart"
+
+/-- **constructive_arith**: the choice-free provers tried in turn on one goal: ring identity, linear comparison,
+    field identity (with the equations in context), a nonzero fact, the linear prover with case splits, a decision on
+    numbers, and for `↔` both directions; last, two sides that are the same operation are compared part by part,
+    powers with a symbolic exponent n + 1 are opened into aⁿ·a and casts of 0 and 1 read as numbers, and products and
+    quotients by zero are cleared, each followed by the provers again. The stand-in for `grind` and `omega` on
+    arithmetic goals, without choice. -/
+macro "constructive_arith" : tactic => `(tactic| first
+  | constructive_ring
+  | constructive_linarith
+  | constructive_field
+  | (dsimp only; constructive_field)
+  | constructive_noncomm_ring
+  | constructive_noncomm
+  | constructive_nonzero
+  | decide_closed
+  | (constructor <;> intro _ <;> constructive_linarith_cases)
+  | ((try constructive_split_parts) <;> (repeat' (first | exact True.intro | refine ⟨?_, ?_⟩)) <;> first
+      | rfl | constructive_ring | constructive_field | constructive_linarith_cases)
+  | (refine Prod.ext ?_ ?_ <;> dsimp only <;> (try constructive_split_parts) <;> first
+      | constructive_ring | constructive_field | constructive_linarith_cases)
+  | (constructive_split_parts; first | constructive_field | constructive_linarith_cases)
+  | constructive_linarith_cases
+  | (congr 1 <;> constructive_ring)
+  | ((simp only [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_zero, Lean.Grind.Semiring.natCast_zero,
+        Lean.Grind.Semiring.natCast_one] at *) <;> first
+      | constructive_ring | constructive_field | constructive_linarith | constructive_linarith_cases)
+  | ((simp only [OrderedFieldFacts.mul_zero, OrderedFieldFacts.zero_mul, OrderedFieldFacts.div_zero]) <;> first
+      | constructive_ring | constructive_field))
+
+/-- **constructive_ifs**: close a goal with `if … then … else …` in it: settle each condition the context decides
+    (a hypothesis, or a fact the provers find, such as x⁻¹ ≠ 0 from x ≠ 0), then compare the two sides part by part
+    (`Sum.inl (a, b) = Sum.inl (c, d)` becomes a = c and b = d); a condition nothing decides is split into its two
+    cases, and a case whose facts contradict each other is closed. The stand-in for `split` followed by `simp_all` and
+    `grind` on such goals, without choice. -/
+syntax "constructive_ifs" : tactic
+macro_rules
+  | `(tactic| constructive_ifs) => `(tactic| first
+    | rfl
+    | (exfalso; constructive_arith)
+    | (simp (disch := first | assumption | constructive_arith) only [if_pos, if_neg]
+       first | rfl | (congr 1 <;> (try congr 1) <;> constructive_arith))
+    | (congr 1 <;> (try congr 1) <;> constructive_arith)
+    | (split <;> constructive_ifs))
 
 /-! ## The tactic at work -/
 

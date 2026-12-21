@@ -6,8 +6,8 @@
   and the math result it reads, topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/ (core result 2.3,
   claim C115). Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`.
 
-  Brennan (Dec 17, 2026), on splitting core result 2.3: "Split it"; then: "Can we make sure we are depending on the
-  math side in the physics work?" This file is where the physics side depends on the math side in Lean: it imports
+  Core result 2.3 was split, and the physics work is meant to depend on the math side. This file is where the
+  physics side depends on the math side in Lean: it imports
   0.4.4.1 (`NumberJobs`) and uses its complex slice.
 
   What is proved here:
@@ -30,12 +30,12 @@ namespace LeaningHelix.Zigzag
 set_option linter.unusedSimpArgs false in
 /-- The speed along (a, b, c) done twice is a² + b² + c² (the split slices of the three speed flips, added; their
 cross terms cancel because the flips anticommute). -/
-theorem speed_twice (a b c : Rat) (x : Pair) : sp a b c (sp a b c x) = psc (a * a + b * b + c * c) x := by
+theorem speed_twice (a b c : Moves.Fraction) (x : Pair) : sp a b c (sp a b c x) = psc (a * a + b * b + c * c) x := by
   simp only [sp, psc, s1, s2, s3, flip, undo]; ext <;> simp <;> constructive_ring
 
 set_option linter.unusedSimpArgs false in
 /-- The speed along any direction and the mass turn anticommute: speed after mass is minus mass after speed. -/
-theorem speed_mass_anticommute (a b c : Rat) (x : Pair) : sp a b c (mt x) = psc (-1) (mt (sp a b c x)) := by
+theorem speed_mass_anticommute (a b c : Moves.Fraction) (x : Pair) : sp a b c (mt x) = psc (-1) (mt (sp a b c x)) := by
   simp only [sp, psc, mt, s1, s2, s3, flip, undo]; ext <;> simp <;> constructive_ring
 
 set_option linter.unusedSimpArgs false in
@@ -43,7 +43,7 @@ set_option linter.unusedSimpArgs false in
 along the three directions. Done twice it is a² + b² + c² − m²: ∂ₜ² = ∂ₓ² + ∂ᵧ² + ∂_z² − m², Klein–Gordon in full
 space with mass m. The −m² is the math result's complex slice (`NumberJobs.complex_in_join`: the mass turn done twice
 is −1, core result 2.3) read as a mass (claim C144). -/
-theorem space_wave (a b c m : Rat) (x : Pair) :
+theorem space_wave (a b c m : Moves.Fraction) (x : Pair) :
     let G : Pair → Pair := fun v => sp a b c v + psc m (mt v)
     G (G x) = psc (a * a + b * b + c * c - m * m) x := by
   intro G

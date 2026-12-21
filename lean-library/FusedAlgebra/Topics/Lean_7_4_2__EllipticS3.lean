@@ -59,7 +59,7 @@ theorem turning_no_wall (k q l : Rat) (h : k * k < 4 * q) : l * l - k * l + q �
 /-- turning (non-split) torus: u^(p+1) = 1, so v = u^p satisfies v·u = 1 and the circle operation of
     v − 1 and u − 1 is 0: Frobenius sends the point to its circle inverse (a_p = −1) -/
 theorem nonsplit_frob_is_inverse (u v : Int) (h : v * u = 1) : circ (v - 1) (u - 1) = 0 := by
-  unfold circ; grind
+  unfold circ; constructive_arith
 
 /-- split torus: u^p = u, Frobenius fixes the lift (a_p = +1) -/
 theorem split_frob_fixes (u v : Int) (h : v = u) : circ (v - 1) 0 = u - 1 := by

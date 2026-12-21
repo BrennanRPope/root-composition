@@ -31,6 +31,7 @@
   Ours: the placement on the landscape's "or" line and the AMH reading θ = 1 − Q.
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_5_2__GraphTheory.lean; four exact twins removed (see the LIBRARY comments).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_2_8__Statistics
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -46,102 +47,102 @@ set_option linter.unusedSectionVars false
 /-! # 1. Potts bonds: parallel combines by the circle operation, series multiplies transmissivity -/
 
 /-- Two parallel bonds join their ends with weight v₁ + v₂ + v₁v₂: one, the other, or both. -/
-theorem parallel_join (v₁ v₂ : Rat) : v₁ + v₂ + v₁ * v₂ = v₁ ◯ v₂ := rfl
+theorem parallel_join (v₁ v₂ : Moves.Fraction) : v₁ + v₂ + v₁ * v₂ = v₁ ◯ v₂ := rfl
 
 /-- Series pair through a middle vertex: "ends not joined" weighs Q + v₁ + v₂ (middle alone,
     or tied to one end), "ends joined" weighs v₁v₂. One bond of weight v with the factor
     Q + v₁ + v₂ gives the same two numbers. -/
-theorem series_local (Q v₁ v₂ : Rat) (h : Q + v₁ + v₂ ≠ 0) :
+theorem series_local (Q v₁ v₂ : Moves.Fraction) (h : Q + v₁ + v₂ ≠ 0) :
     (Q + v₁ + v₂) * 1 = Q + v₁ + v₂ ∧ (Q + v₁ + v₂) * (v₁ * v₂ / (Q + v₁ + v₂)) = v₁ * v₂ := by
   constructor
   · constructive_ring
-  · grind
+  · constructive_arith
 
-theorem add_div' (Q x S : Rat) (hS : S ≠ 0) : Q + x / S = (Q * S + x) / S := by grind
+theorem add_div' (Q x S : Moves.Fraction) (hS : S ≠ 0) : Q + x / S = (Q * S + x) / S := by constructive_arith
 
-theorem ddiv (x y z : Rat) (hz : z ≠ 0) (hy : y ≠ 0) : x / z / (y / z) = x / y := by grind
+theorem ddiv (x y z : Moves.Fraction) (hz : z ≠ 0) (hy : y ≠ 0) : x / z / (y / z) = x / y := by constructive_arith
 
-theorem cancel_left (Q W : Rat) (hQ : Q ≠ 0) (h : Q + W ≠ 0) :
-    Q * W / (Q * (Q + W)) = W / (Q + W) := by grind
+theorem cancel_left (Q W : Moves.Fraction) (hQ : Q ≠ 0) (h : Q + W ≠ 0) :
+    Q * W / (Q * (Q + W)) = W / (Q + W) := by constructive_arith
 
 /-- Transmissivity of a bond. -/
-def tr (Q v : Rat) : Rat := v / (Q + v)
+def tr (Q v : Moves.Fraction) : Moves.Fraction := v / (Q + v)
 
 /-- **Series multiplies transmissivity.** -/
-theorem series_tr (Q v₁ v₂ : Rat) (h1 : Q + v₁ ≠ 0) (h2 : Q + v₂ ≠ 0) (h : Q + v₁ + v₂ ≠ 0) :
+theorem series_tr (Q v₁ v₂ : Moves.Fraction) (h1 : Q + v₁ ≠ 0) (h2 : Q + v₂ ≠ 0) (h : Q + v₁ + v₂ ≠ 0) :
     tr Q (v₁ * v₂ / (Q + v₁ + v₂)) = tr Q v₁ * tr Q v₂ := by
   unfold tr
   rw [add_div' _ _ _ h]
   have e : Q * (Q + v₁ + v₂) + v₁ * v₂ = (Q + v₁) * (Q + v₂) := by constructive_ring
-  rw [e]; grind
+  rw [e]; constructive_arith
 
 /-- **Parallel is a landscape law.** With tᵢ = vᵢ/(Q + vᵢ), the joined bond v₁ ◯ v₂ has
     t = (t₁ + t₂ + (Q − 2)t₁t₂)/(1 − (1 − Q)t₁t₂) = F_{Q−2, 1−Q}(t₁, t₂). -/
-theorem parallel_tr (Q v₁ v₂ : Rat) (h1 : Q + v₁ ≠ 0) (h2 : Q + v₂ ≠ 0)
+theorem parallel_tr (Q v₁ v₂ : Moves.Fraction) (h1 : Q + v₁ ≠ 0) (h2 : Q + v₂ ≠ 0)
     (h : Q + (v₁ ◯ v₂) ≠ 0) (hQ : Q ≠ 0) :
     tr Q (v₁ ◯ v₂) = lens (Q - 2) (1 - Q) (tr Q v₁) (tr Q v₂) := by
   unfold tr lens
-  have hp : (Q + v₁) * (Q + v₂) ≠ 0 := by grind
+  have hp : (Q + v₁) * (Q + v₂) ≠ 0 := by constructive_arith
   have hn : v₁ / (Q + v₁) + v₂ / (Q + v₂) + (Q - 2) * (v₁ / (Q + v₁)) * (v₂ / (Q + v₂)) =
       Q * (v₁ ◯ v₂) / ((Q + v₁) * (Q + v₂)) := by
-    unfold circ; grind
+    unfold circ; constructive_arith
   have hd : 1 - (1 - Q) * (v₁ / (Q + v₁)) * (v₂ / (Q + v₂)) =
       Q * (Q + (v₁ ◯ v₂)) / ((Q + v₁) * (Q + v₂)) := by
     have e : (1 - Q) * (v₁ / (Q + v₁)) * (v₂ / (Q + v₂)) =
-        (1 - Q) * v₁ * v₂ / ((Q + v₁) * (Q + v₂)) := by grind
+        (1 - Q) * v₁ * v₂ / ((Q + v₁) * (Q + v₂)) := by constructive_arith
     rw [e]
-    unfold circ; grind
-  rw [hn, hd, ddiv _ _ _ hp (by grind)]
+    unfold circ; constructive_arith
+  rw [hn, hd, ddiv _ _ _ hp (by constructive_arith)]
   exact (cancel_left Q _ hQ h).symm
 
 -- LIBRARY: or_line (every Q lands on the line k + q = −1) was an exact twin of LogicSets.hamacher_line and is removed.
 
 /-- The lift of the parallel law is 1 + v: (1 + (Q − 1)t)/(1 − t) = 1 + v. -/
-theorem parallel_lift (Q v : Rat) (h : Q + v ≠ 0) (hQ : Q ≠ 0) :
+theorem parallel_lift (Q v : Moves.Fraction) (h : Q + v ≠ 0) (hQ : Q ≠ 0) :
     (1 + (Q - 1) * tr Q v) / (1 - tr Q v) = 1 + v := by
   unfold tr
-  have e : 1 - v / (Q + v) = Q / (Q + v) := by grind
-  rw [e]; grind
+  have e : 1 - v / (Q + v) = Q / (Q + v) := by constructive_arith
+  rw [e]; constructive_arith
 
 /-- Q = 1: percolation and reliability, the failure union a ◯₋₁ b. -/
-theorem q_one (a b : Rat) : lens (1 - 2) (1 - 1) a b = circK (-1) a b := by
-  unfold lens circK; grind
+theorem q_one (a b : Moves.Fraction) : lens (1 - 2) (1 - 1) a b = circK (-1) a b := by
+  unfold lens circK; constructive_arith
 
 /-- Q = 2: Ising, velocity addition (tanh addition). -/
-theorem q_two (a b : Rat) : lens (2 - 2) (1 - 2) a b = (a + b) / (1 + a * b) := by
-  unfold lens; grind
+theorem q_two (a b : Moves.Fraction) : lens (2 - 2) (1 - 2) a b = (a + b) / (1 + a * b) := by
+  unfold lens; constructive_arith
 
 /-- Q = 0: the spanning-forest end, the cusp k² = 4q of the landscape. -/
-theorem q_zero_cusp : ((0 : Rat) - 2) * (0 - 2) = 4 * (1 - 0) := by constructive_ring
+theorem q_zero_cusp : ((0 : Moves.Fraction) - 2) * (0 - 2) = 4 * (1 - 0) := by constructive_ring
 
 /-- **Potts parallel is AMH union**, with dependence θ = 1 − Q: the two bonds "fail"
     together like AMH-dependent events. -/
-theorem potts_is_amh (Q a b : Rat) (h : 1 - (1 - Q) * a * b ≠ 0) :
+theorem potts_is_amh (Q a b : Moves.Fraction) (h : 1 - (1 - Q) * a * b ≠ 0) :
     lens (Q - 2) (1 - Q) a b = 1 - amh (1 - Q) (1 - a) (1 - b) := by
   rw [StatFused.amh_union_is_lens (1 - Q) a b h]
   have e : (-(1 + (1 - Q))) = Q - 2 := by constructive_ring
   rw [e]
 
 /-- Wall 1: a perfect bond t = 1 swallows anything put in parallel with it. -/
-theorem perfect_bond_absorbs (Q a : Rat) (h : 1 - (1 - Q) * a * 1 ≠ 0) :
+theorem perfect_bond_absorbs (Q a : Moves.Fraction) (h : 1 - (1 - Q) * a * 1 ≠ 0) :
     lens (Q - 2) (1 - Q) a 1 = 1 := by
-  unfold lens at *; grind
+  unfold lens at *; constructive_arith
 
 /-- The proper-colouring bond v = −1 has t = −1/(Q − 1). -/
-theorem colouring_bond (Q : Rat) : tr Q (-1) = -1 / (Q - 1) := by
-  unfold tr; grind
+theorem colouring_bond (Q : Moves.Fraction) : tr Q (-1) = -1 / (Q - 1) := by
+  unfold tr; constructive_arith
 
 /-- Wall 2: that bond swallows anything in parallel (a forbidden pair stays forbidden). -/
-theorem colouring_wall_absorbs (Q a : Rat) (h : Q - 1 ≠ 0)
+theorem colouring_wall_absorbs (Q a : Moves.Fraction) (h : Q - 1 ≠ 0)
     (hd : 1 - (1 - Q) * a * (-1 / (Q - 1)) ≠ 0) :
     lens (Q - 2) (1 - Q) a (-1 / (Q - 1)) = -1 / (Q - 1) := by
   unfold lens at *
-  have e : 1 - (1 - Q) * a * (-1 / (Q - 1)) = 1 - a := by grind
+  have e : 1 - (1 - Q) * a * (-1 / (Q - 1)) = 1 - a := by constructive_arith
   rw [e] at hd ⊢
-  grind
+  constructive_arith
 
 /-- In weights, the colouring bond is the circle operation's own wall −1. -/
-theorem colouring_is_wall (v : Rat) : (-1) ◯ v = -1 := neg_one_absorbs v
+theorem colouring_is_wall (v : Moves.Fraction) : (-1) ◯ v = -1 := neg_one_absorbs v
 
 /-! # 2. Two-terminal reliability: the dial pair (×, ◯₋₁) -/
 
@@ -150,13 +151,13 @@ theorem colouring_is_wall (v : Rat) : (-1) ◯ v = -1 := neg_one_absorbs v
 -- LIBRARY: series_fails (a series pair fails by ◯₋₁) was an exact twin of InfoFused.gini_simpson and is removed.
 
 /-- In odds against, u = 1/p − 1, series is the plain circle operation. -/
-theorem series_odds (p₁ p₂ : Rat) (h1 : p₁ ≠ 0) (h2 : p₂ ≠ 0) :
+theorem series_odds (p₁ p₂ : Moves.Fraction) (h1 : p₁ ≠ 0) (h2 : p₂ ≠ 0) :
     1 / (p₁ * p₂) - 1 = (1 / p₁ - 1) ◯ (1 / p₂ - 1) := by
-  unfold circ; grind
+  unfold circ; constructive_arith
 
 /-- **The Wheatstone bridge** has no series or parallel pair; pivot on the middle bond:
     contracted, it is two parallel pairs in series; deleted, two series pairs in parallel. -/
-theorem wheatstone (p : Rat) :
+theorem wheatstone (p : Moves.Fraction) :
     p * (circK (-1) p p * circK (-1) p p) + (1 - p) * circK (-1) (p * p) (p * p) =
       2 * p ^ 2 + 2 * p ^ 3 - 5 * p ^ 4 + 2 * p ^ 5 := by
   unfold circK; constructive_ring
@@ -164,32 +165,32 @@ theorem wheatstone (p : Rat) :
 /-! # 3. The diamond lattice: the dial pair iterated -/
 
 /-- One diamond step: two series pairs in parallel. -/
-def diamond (p : Rat) : Rat := circK (-1) (p * p) (p * p)
+def diamond (p : Moves.Fraction) : Moves.Fraction := circK (-1) (p * p) (p * p)
 
-theorem diamond_poly (p : Rat) : diamond p = 2 * p ^ 2 - p ^ 4 := by
+theorem diamond_poly (p : Moves.Fraction) : diamond p = 2 * p ^ 2 - p ^ 4 := by
   unfold diamond circK; constructive_ring
 
 /-- **The golden fixed point.** If p² = 1 − p (p = (√5 − 1)/2), the diamond step fixes p. -/
-theorem golden_fixed (p : Rat) (h : p * p = 1 - p) : diamond p = p := by
+theorem golden_fixed (p : Moves.Fraction) (h : p * p = 1 - p) : diamond p = p := by
   unfold diamond circK
   have h4 : p * p * (p * p) = 2 - 3 * p := by rw [h]; constructive_linarith
   constructive_linarith
 
 /-- Slope there: 4p − 4p³ = 4 − 4p (≈ 1.528 > 1, so the fixed point repels). -/
-theorem golden_slope (p : Rat) (h : p * p = 1 - p) : 4 * p - 4 * (p * p * p) = 4 - 4 * p := by
+theorem golden_slope (p : Moves.Fraction) (h : p * p = 1 - p) : 4 * p - 4 * (p * p * p) = 4 - 4 * p := by
   have h3 : p * p * p = p - (1 - p) := by
     have : p * p * p = p * (p * p) := by constructive_ring
     rw [this, h]; constructive_linarith
   rw [h3]; constructive_ring
 
 /-- The Potts diamond step at Q colours. -/
-def diamondQ (Q t : Rat) : Rat := lens (Q - 2) (1 - Q) (t * t) (t * t)
+def diamondQ (Q t : Moves.Fraction) : Moves.Fraction := lens (Q - 2) (1 - Q) (t * t) (t * t)
 
-theorem diamondQ_one (t : Rat) : diamondQ 1 t = diamond t := by
-  unfold diamondQ diamond lens circK; grind
+theorem diamondQ_one (t : Moves.Fraction) : diamondQ 1 t = diamond t := by
+  unfold diamondQ diamond lens circK; constructive_arith
 
 /-- Ising (Q = 2): if t³ + t² + t = 1, the diamond step fixes t. -/
-theorem ising_fixed (t : Rat) (h : t * t * t + t * t + t = 1) : diamondQ 2 t = t := by
+theorem ising_fixed (t : Moves.Fraction) (h : t * t * t + t * t + t = 1) : diamondQ 2 t = t := by
   unfold diamondQ lens
   have h4 : t * t * (t * t) = 2 * t - 1 := by
     have e : t * t * (t * t) = t * (t * t * t) := by constructive_ring
@@ -199,11 +200,11 @@ theorem ising_fixed (t : Rat) (h : t * t * t + t * t + t = 1) : diamondQ 2 t = t
   have hd : 1 - (1 - 2) * (t * t) * (t * t) = 2 * t := by constructive_linarith
   rw [hd]
   have ht : t ≠ 0 := by intro h0; rw [h0] at h; constructive_linarith
-  grind
+  constructive_arith
 
 /-- Three colours: the diamond fixed point is exactly 1/2. -/
 theorem three_state_fixed : diamondQ 3 (1 / 2) = 1 / 2 := by
-  unfold diamondQ lens; grind
+  unfold diamondQ lens; constructive_arith
 
 /-! # 4. Products: the strong product is the Kronecker circle operation -/
 

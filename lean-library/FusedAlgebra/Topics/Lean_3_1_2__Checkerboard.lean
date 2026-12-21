@@ -12,6 +12,8 @@
   4. path counts: the number of N-step checkerboard paths with R turns ending at x
      matches the Feynman–Hibbs formula, for every x, R and end direction at N = 5.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace Checkerboard
 
 /-! ## 1. 2×2 integer matrices and the weighted circle operation -/
@@ -37,7 +39,7 @@ theorem circ_chain (k : Int) (x y : M2) :
     add one (smul k (circ k x y)) = mul (add one (smul k x)) (add one (smul k y)) := by
   cases x; cases y
   simp only [circ, add, smul, mul, one, M2.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_arith
 
 /-- Three steps: every non-empty ordered sub-chain once, weight k^(size − 1). -/
 theorem circ_three (k : Int) (x y z : M2) :
@@ -46,7 +48,7 @@ theorem circ_three (k : Int) (x y z : M2) :
         (add (smul k (add (add (mul x y) (mul x z)) (mul y z))) (smul (k * k) (mul (mul x y) z))) := by
   cases x; cases y; cases z
   simp only [circ, add, smul, mul, M2.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_arith
 
 /-! ## 2. The turn and the move do not commute -/
 

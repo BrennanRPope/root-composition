@@ -147,19 +147,19 @@ def diff (f : Nat → R) (k : Nat) : R := f (k + 1) - f k
 /-- Ordinary slope = height × circle-operation slope (the log-derivative rule f' = (1 + f)·r). -/
 theorem step_iff (f d : Nat → R) (k : Nat) :
     f (k + 1) = circ (f k) (d k) ↔ diff f k = (1 + f k) * d k := by
-  unfold diff circ; constructor <;> intro h <;> grind
+  unfold diff circ; constructor <;> intro h <;> constructive_arith
 
 /-- Leibniz's rule with the corner kept: the box f·g grows by two strips
     and one corner square. -/
 theorem leibniz_corner (f g : Nat → R) (k : Nat) :
     diff (fun j => f j * g j) k = diff f k * g k + f k * diff g k + diff f k * diff g k := by
-  unfold diff; grind
+  unfold diff; constructive_arith
 
 /-- The ordinary difference of f ◯ g: two lifted strips and the corner. -/
 theorem diff_circ (f g : Nat → R) (k : Nat) :
     diff (fun j => circ (f j) (g j)) k
       = diff f k * (1 + g k) + (1 + f k) * diff g k + diff f k * diff g k := by
-  unfold diff circ; grind
+  unfold diff circ; constructive_arith
 
 /-- An exponential's slope is a times itself, exactly. -/
 theorem diff_pow (a : R) (n : Nat) : diff (fun j => (1 + a) ^ j) n = a * (1 + a) ^ n := by
@@ -204,7 +204,7 @@ theorem ftc_mslope (f : Nat → K) (h : ∀ k, 1 + f k ≠ 0) (n : Nat) :
 
 /-- Time-scale inverse ⊖p = −p/(1 + h·p): exists exactly off the wall. -/
 theorem ts_inverse (h p : K) (hp : 1 + h * p ≠ 0) : circK h p (-p / (1 + h * p)) = 0 := by
-  unfold circK; grind
+  unfold circK; constructive_arith
 
 end Field
 
@@ -258,7 +258,7 @@ theorem pascal_sum (n : Nat) (x : Nat → Int) (m : Nat) :
 theorem newton (n : Nat) (f : Nat → Int) :
     f n = isum (fun k => (Cube.layer n k : Int) * dif k f 0) (n + 1) := by
   induction n generalizing f with
-  | zero => simp only [isum, Cube.layer_zero_right, dif]; omega
+  | zero => simp only [isum, Cube.layer_zero_right, dif]; constructive_linarith_cases
   | succ n ih =>
     have h1 := ih (fun i => f (i + 1))
     rw [h1]

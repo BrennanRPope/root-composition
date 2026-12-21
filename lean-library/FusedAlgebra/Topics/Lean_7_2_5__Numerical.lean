@@ -15,9 +15,10 @@
   * Goldschmidt's factors fold to −e^(2ⁿ);
   * a chain of circle operations is a chain of Horner (fma) steps, and Bernoulli: a^(◯n) ≥ n·a.
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_5__Numerical.lean; merged unchanged. Since Dec 17, 2026 (one proof per fact) this file imports
-  ComplexAnalysis and uses its corner_bound in place of its own circ_bound, and uses the shared Rat helpers
+  ComplexAnalysis and uses its corner_bound in place of its own circ_bound, and uses the shared Moves.Fraction helpers
   (Moves.Missing.sq_nonneg and Moves.Limits.Gamma.X_pow_nonneg) in place of its local copies.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
@@ -55,7 +56,7 @@ theorem relerr_mul3 (x y z d₁ d₂ d₃ : R) :
 
 /-- Higham's θₙ: the product of the factors (1 + δᵢ), minus 1, is the circle-operation fold. -/
 theorem theta_is_fold (ds : List R) : prodL (ds.map (fun d => 1 + d)) - 1 = foldCirc ds := by
-  have h := foldCirc_lift ds; grind
+  have h := foldCirc_lift ds; constructive_arith
 
 /-- A chain of rounded products: each step's error δ multiplies in. -/
 def chain : List R → R → R
@@ -152,7 +153,7 @@ theorem mpow_double (a : R) (n : Nat) : mpow a (2 * n) = mpow a n ◯ mpow a n :
 
 end Ring
 
-/-! ## 4. Quotients, conditioning and Sterbenz's window (fields, ordered Rat) -/
+/-! ## 4. Quotients, conditioning and Sterbenz's window (fields, ordered Moves.Fraction) -/
 
 section Field
 variable {K : Type} [Lean.Grind.Field K]
@@ -160,81 +161,81 @@ variable {K : Type} [Lean.Grind.Field K]
 /-- Divide two perturbed values: the relative errors mult-subtract (Fisher's rule). -/
 theorem relerr_div (x y d₁ d₂ : K) (hy : y ≠ 0) (h₂ : 1 + d₂ ≠ 0) :
     (x * (1 + d₁)) / (y * (1 + d₂)) = (x / y) * (1 + msub d₁ d₂) := by
-  unfold msub; grind
+  unfold msub; constructive_arith
 
 /-- The way back from the lift: a relative rounding η of 1 + a becomes η·(1 + a)/a in a. -/
 theorem lift_amplifier (a η : K) (ha : a ≠ 0) :
     ((1 + a) * (1 + η) - 1 - a) / a = η * ((1 + a) / a) := by
-  have : a / a = 1 := by grind
-  grind
+  have : a / a = 1 := by constructive_arith
+  constructive_arith
 
 /-- The inverse's exact sensitivity: only 1 + u near 0 (the wall) makes it large. -/
 theorem inverse_sensitivity (u h : K) (h1 : 1 + u ≠ 0) (h2 : 1 + u + h ≠ 0) :
     circInv (u + h) - circInv u = -h / ((1 + u) * (1 + u + h)) := by
-  unfold circInv; grind
+  unfold circInv; constructive_arith
 
 /-- The fused inverse undoes the lift's reciprocal: 1 + inv u = 1/(1 + u). -/
 theorem inverse_lift (u : K) (h : 1 + u ≠ 0) : (1 + circInv u) * (1 + u) = 1 := by
-  unfold circInv; grind
+  unfold circInv; constructive_arith
 
 end Field
 
 -- `sq_nonneg_rat`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem nonneg_of_mul_pos {x y : Rat} (hy : 0 < y) (h : 0 ≤ x * y) : 0 ≤ x := by
-  rcases (Rat.le_total : (0:Rat) ≤ x ∨ x ≤ 0) with hx | hx
+theorem nonneg_of_mul_pos {x y : Moves.Fraction} (hy : 0 < y) (h : 0 ≤ x * y) : 0 ≤ x := by
+  rcases (OrderedFieldFacts.le_total : (0:Moves.Fraction) ≤ x ∨ x ≤ 0) with hx | hx
   · exact hx
-  · rcases Rat.le_iff_lt_or_eq.mp hx with hlt | heq
-    · have : 0 < (-x) * y := Rat.mul_pos (by constructive_linarith) hy
+  · rcases OrderedFieldFacts.lt_or_eq_of_le hx with hlt | heq
+    · have : 0 < (-x) * y := OrderedFieldFacts.mul_pos (by constructive_linarith) hy
       constructive_linarith
     · constructive_linarith
 
 /-- Sterbenz's window, part 1: for 0 ≤ a ≤ 1 (lift in [1, 2]) the inverse b lies in [−2a, −a/2],
     so a + b is computed exactly in floating point. -/
-theorem sterbenz_window_pos {a b : Rat} (h0 : 0 ≤ a) (h1 : a ≤ 1) (hb : b * (1 + a) = -a) :
+theorem sterbenz_window_pos {a b : Moves.Fraction} (h0 : 0 ≤ a) (h1 : a ≤ 1) (hb : b * (1 + a) = -a) :
     -2 * a ≤ b ∧ 2 * b ≤ -a := by
-  have hp : (0:Rat) < 1 + a := by constructive_linarith
+  have hp : (0:Moves.Fraction) < 1 + a := by constructive_linarith
   constructor
   · have : 0 ≤ (b + 2 * a) * (1 + a) := by
       have e : (b + 2 * a) * (1 + a) = a + 2 * (a * a) := by constructive_linarith
-      rw [e]; have := Rat.mul_nonneg h0 h0; constructive_linarith
+      rw [e]; have := OrderedFieldFacts.mul_nonneg h0 h0; constructive_linarith
     have := nonneg_of_mul_pos hp this; constructive_linarith
   · have : 0 ≤ (-a - 2 * b) * (1 + a) := by
       have e : (-a - 2 * b) * (1 + a) = a * (1 - a) := by constructive_linarith
-      rw [e]; exact Rat.mul_nonneg h0 (by constructive_linarith)
+      rw [e]; exact OrderedFieldFacts.mul_nonneg h0 (by constructive_linarith)
     have := nonneg_of_mul_pos hp this; constructive_linarith
 
 /-- Sterbenz's window, part 2: for −1/2 ≤ a ≤ 0 (lift in [1/2, 1]) the inverse b lies in
     [−a/2, −2a]. -/
-theorem sterbenz_window_neg {a b : Rat} (h0 : a ≤ 0) (h1 : -1 ≤ 2 * a) (hb : b * (1 + a) = -a) :
+theorem sterbenz_window_neg {a b : Moves.Fraction} (h0 : a ≤ 0) (h1 : -1 ≤ 2 * a) (hb : b * (1 + a) = -a) :
     -a ≤ 2 * b ∧ b ≤ -2 * a := by
-  have hp : (0:Rat) < 1 + a := by constructive_linarith
+  have hp : (0:Moves.Fraction) < 1 + a := by constructive_linarith
   constructor
   · have : 0 ≤ (2 * b + a) * (1 + a) := by
       have e : (2 * b + a) * (1 + a) = (-a) * (1 - a) := by constructive_linarith
-      rw [e]; exact Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
+      rw [e]; exact OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith)
     have := nonneg_of_mul_pos hp this; constructive_linarith
   · have : 0 ≤ (-2 * a - b) * (1 + a) := by
       have e : (-2 * a - b) * (1 + a) = (-a) * (1 + 2 * a) := by constructive_linarith
-      rw [e]; exact Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
+      rw [e]; exact OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith)
     have := nonneg_of_mul_pos hp this; constructive_linarith
 
 /-! ## 5. Error bounds: θₙ stays inside ±((1+u)ⁿ − 1), and (1+u)ⁿ − 1 ≤ nu/(1 − nu) -/
 
 -- `circ_bound` (|a| ≤ u and |t| ≤ M give |a ◯ t| ≤ u ◯ M (the corner of the bounds bounds the corner)): same statement as `ComplexAnalysis.corner_bound`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem mpow_nonneg {u : Rat} (hu : 0 ≤ u) : ∀ n, 0 ≤ mpow u n
+theorem mpow_nonneg {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ n, 0 ≤ mpow u n
   | 0 => by simp only [mpow]; constructive_linarith
   | n + 1 => by
     simp only [mpow]; unfold circ
     have h := mpow_nonneg hu n
-    have := Rat.mul_nonneg h hu; constructive_linarith
+    have := OrderedFieldFacts.mul_nonneg h hu; constructive_linarith
 
 /-- Higham's Lemma 3.1 in circle-operation form: n step errors of size at most u fold to at most
     (1 + u)ⁿ − 1 = u^(◯n). -/
 theorem theta_bound {u : Rat} (hu : 0 ≤ u) : ∀ (ds : List Rat), (∀ d ∈ ds, -u ≤ d ∧ d ≤ u) →
     -(mpow u ds.length) ≤ foldCirc ds ∧ foldCirc ds ≤ mpow u ds.length
-  | [], _ => by simp only [foldCirc, List.length, mpow]; grind
+  | [], _ => by simp only [foldCirc, List.length, mpow]; constructive_arith
   | d :: ds, h => by
     have hd := h d (by simp)
     have ih := theta_bound hu ds (fun x hx => h x (by simp [hx]))
@@ -248,7 +249,7 @@ theorem theta_bound {u : Rat} (hu : 0 ≤ u) : ∀ (ds : List Rat), (∀ d ∈ d
 
 /-- (1 + u)ⁿ(1 − nu) ≤ 1 for u ≥ 0: the γₙ bound without division. -/
 theorem gamma_lift {u : Rat} (hu : 0 ≤ u) : ∀ n : Nat, (1 + u) ^ n * (1 - n * u) ≤ 1
-  | 0 => by rw [Rat.pow_zero]; grind
+  | 0 => by rw [Rat.pow_zero]; constructive_arith
   | n + 1 => by
     have ih := gamma_lift hu n
     have hp := Moves.Limits.Gamma.X_pow_nonneg (by constructive_linarith : (0:Rat) ≤ 1 + u) n
@@ -269,7 +270,7 @@ theorem gamma_bound {u : Rat} (hu : 0 ≤ u) (n : Nat) : mpow u n * (1 - n * u) 
 /-- Bernoulli: compounding never loses to simple interest, a^(◯n) ≥ n·a for a ≥ −1. The operation-power reading of
     Bernoulli's inequality, `FractionCore.bernoulli` (page 0.9), through a^(◯n) = (1 + a)ⁿ − 1 (one proof per fact,
     Dec 20, 2026). -/
-theorem bernoulli {a : Rat} (ha : -1 ≤ a) (n : Nat) : (n : Rat) * a ≤ mpow a n := by
+theorem bernoulli {a : Moves.Fraction} (ha : -1 ≤ a) (n : Nat) : (n : Moves.Fraction) * a ≤ mpow a n := by
   have h := FractionCore.bernoulli a ha n
   rw [mpow_eq]; constructive_linarith
 

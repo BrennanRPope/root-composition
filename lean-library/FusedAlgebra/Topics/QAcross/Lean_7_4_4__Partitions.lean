@@ -28,6 +28,7 @@
   Tate gluing q: η(τ) = q^(1/24) Π(1 − qⁿ), θ and the partition series all live on the Tate
   family, q = e^(2πiτ).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots
 
@@ -103,18 +104,18 @@ theorem partitions_to_50 : partGen 51 = partList := by decide +kernel
 theorem euler_inverse_30 : tmul 30 (eulerProd 30) (partGen 30) = one 30 := by decide +kernel
 
 /-- Ramanujan: p(5n+4) ≡ 0 mod 5, for p(4), p(9), …, p(49). -/
-theorem ramanujan_5 : ∀ n : Fin 10, partList.getD (5 * n.val + 4) 0 % 5 = 0 := by decide
+theorem ramanujan_5 : ∀ n : Fin 10, Moves.ConstructiveRing.atomAt 0 partList (5 * n.val + 4) % 5 = 0 := by decide
 
 /-- Ramanujan: p(7n+5) ≡ 0 mod 7, for p(5), p(12), …, p(47). -/
-theorem ramanujan_7 : ∀ n : Fin 7, partList.getD (7 * n.val + 5) 0 % 7 = 0 := by decide
+theorem ramanujan_7 : ∀ n : Fin 7, Moves.ConstructiveRing.atomAt 0 partList (7 * n.val + 5) % 7 = 0 := by decide
 
 /-- Ramanujan: p(11n+6) ≡ 0 mod 11, for p(6), p(17), p(28), p(39), p(50). -/
-theorem ramanujan_11 : ∀ n : Fin 5, partList.getD (11 * n.val + 6) 0 % 11 = 0 := by decide
+theorem ramanujan_11 : ∀ n : Fin 5, Moves.ConstructiveRing.atomAt 0 partList (11 * n.val + 6) % 11 = 0 := by decide
 
 /-- The congruences are special to 5, 7, 11: for the prime 13 the same pattern p(13n+r) ≡ 0
     already fails for every residue r by n ≤ 2 (13n + r ≤ 38). -/
 theorem no_ramanujan_13 :
-    ∀ r : Fin 13, ∃ n : Fin 3, partList.getD (13 * n.val + r.val) 0 % 13 ≠ 0 := by decide
+    ∀ r : Fin 13, ∃ n : Fin 3, Moves.ConstructiveRing.atomAt 0 partList (13 * n.val + r.val) % 13 ≠ 0 := by decide
 
 /-! ## Theta, the triple product and four squares -/
 

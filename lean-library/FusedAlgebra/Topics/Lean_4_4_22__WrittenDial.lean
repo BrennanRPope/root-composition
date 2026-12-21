@@ -66,7 +66,7 @@ theorem dial_mean (k1 a1 k2 a2 k3 : R) :
       k3 * ((1 + k2 * a2) * a1 + a2) = k1 * ((1 + k2 * a2) * a1) + k2 * a2) := by
   constructor
   · constructive_ring
-  · intro h; grind
+  · intro h; constructive_arith
 
 /-- 1'. The same on the maps themselves: the composite of the element a1 of dial k1 and
     the element a2 of dial k2 is the map with slope (1 + k2·a2)(1 + k1·a1) and intercept
@@ -114,8 +114,8 @@ theorem sandwich_mirror (a1 a2 b1 b2 o2 ai bi oi : R)
     (-(o2 * oi) = ai * (a1 * oi * b1) * -(b2 * bi) +
       (ai * (a1 * oi * b2 + (a1 * -(o2 * oi) + a2)) + -(a2 * ai))) := by
   constructor
-  · grind
-  · grind
+  · constructive_arith
+  · constructive_arith
 
 /-- 4'. The same on the maps themselves: undo(O) = undo(A) ∘ (A ∘ undo(O) ∘ B) ∘ undo(B). -/
 theorem sandwich_mirror_maps (A B O : R × R) (ai bi oi : R)

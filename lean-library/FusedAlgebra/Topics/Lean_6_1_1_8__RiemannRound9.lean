@@ -32,11 +32,11 @@ theorem rosser_iff (l S1 S2 : Int) : l + (S2 - S1) = l ↔ S2 = S1 := by omega
 
 /-- Two intervals, each with at least one zero, and two zeros in all: one each. -/
 theorem two_exact (a b : Nat) (ha : 1 ≤ a) (hb : 1 ≤ b) (h : a + b = 2) :
-    a = 1 ∧ b = 1 := by omega
+    a = 1 ∧ b = 1 := by constructive_linarith_cases
 
 /-- The same for three intervals: the counting step behind a "perfect rule". -/
 theorem three_exact (a b c : Nat) (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : 1 ≤ c)
-    (h : a + b + c = 3) : a = 1 ∧ b = 1 ∧ c = 1 := by omega
+    (h : a + b + c = 3) : a = 1 ∧ b = 1 ∧ c = 1 := by constructive_linarith_cases
 
 /-- Turing's squeeze: zeros found on the line ≤ all zeros, and all ≤ found, so equal. -/
 theorem turing_squeeze (on total : Nat) (h1 : on ≤ total) (h2 : total ≤ on) :
@@ -51,7 +51,7 @@ theorem fermi_factor (u : Int) : (1 + u) * (1 - u) = 1 - u * u := by constructiv
 /-- Determinant dial: roots a, b of 1 − x + d x² (a + b = 1, ab = d) give (1 − a)(1 − b) = d.
     Was: `curvature_roots`, then `quadratic_dial_roots` (the curvature dial, renamed the determinant dial on Dec 18, 2026). -/
 theorem determinant_dial_roots (a b d : Int) (h1 : a + b = 1) (h2 : a * b = d) :
-    (1 - a) * (1 - b) = d := by grind
+    (1 - a) * (1 - b) = d := by constructive_arith
 
 /-- Time reversal pairs each orbit with its reverse: the weight doubles (A = 2). -/
 theorem time_reversal_double (w : Int) : w + w = 2 * w := by constructive_linarith

@@ -76,7 +76,7 @@ theorem addPairs_energy (w : PairWorld S K) (n : Nat) (s : S) :
     w.energy (addPairs w n s) = w.energy s + n * w.pairEnergy := by
   induction n with
   | zero => simp [addPairs]
-  | succ n ih => simp only [addPairs]; rw [w.pair_energy, ih]; push_cast; grind
+  | succ n ih => simp only [addPairs]; rw [w.pair_energy, ih]; push_cast; constructive_arith
 
 /-- **A pair of the other sign leaves no cheapest state.** If a pair's rest energy is below zero, then from any state,
 adding pairs keeps the counts and lowers the energy past any bound: n pairs go below e for some n, whatever e is. -/
@@ -87,8 +87,8 @@ theorem negative_pair_runs_away (w : PairWorld S K) (hp : w.pairEnergy < 0) (s :
   have h1 : ((w.energy s - e + 1).toNat : Int) ≥ w.energy s - e + 1 := Int.self_le_toNat _
   have h2 : ((w.energy s - e + 1).toNat : Int) ≥ 0 := Int.natCast_nonneg _
   have h3 : ((w.energy s - e + 1).toNat : Int) * w.pairEnergy ≤ ((w.energy s - e + 1).toNat : Int) * (-1) :=
-    Int.mul_le_mul_of_nonneg_left (by omega) h2
-  omega
+    Int.mul_le_mul_of_nonneg_left (by constructive_linarith_cases) h2
+  constructive_linarith_cases
 
 /-- **One sign for pairs.** If every set of kept counts has a cheapest state, every pair that can be made freely has
 rest energy at least zero. -/
@@ -96,14 +96,14 @@ theorem pair_energy_nonneg (w : PairWorld S K) (h : HasCheapest w) (s : S) : 0 �
   obtain ⟨t, _, ht⟩ := h s
   have := ht (w.addPair t) (by rw [w.pair_keeps_count]; assumption)
   rw [w.pair_energy] at this
-  omega
+  constructive_linarith_cases
 
 /-- **One sign for each kind.** If the antiparticle has the same rest energy m as the particle (its mirror twin), a
 cheapest state for every set of kept counts forces m ≥ 0: no kind can carry negative mass. -/
 theorem mass_nonneg (w : PairWorld S K) (h : HasCheapest w) (s : S) (m : Int) (hm : w.pairEnergy = 2 * m) :
     0 ≤ m := by
   have := pair_energy_nonneg w h s
-  omega
+  constructive_linarith_cases
 
 /-- **Not enough on its own (kept miss).** The rule only bounds the sign: a world whose pairs cost 2 has a cheapest
 state in every sector (here, the states are pair numbers and the empty one is cheapest), so the rule allows every
@@ -114,13 +114,13 @@ def countingWorld (m : Nat) : PairWorld Nat Unit where
   addPair := fun n => n + 1
   pairEnergy := 2 * m
   pair_keeps_count := fun _ => rfl
-  pair_energy := fun n => by push_cast; grind
+  pair_energy := fun n => by push_cast; constructive_arith
 
 theorem countingWorld_hasCheapest (m : Nat) : HasCheapest (countingWorld m) := by
   intro s
   refine ⟨0, rfl, fun u _ => ?_⟩
   show ((0 : Nat) : Int) * (2 * (m : Int)) ≤ (u : Int) * (2 * (m : Int))
-  have : (0 : Int) ≤ (u : Int) * (2 * (m : Int)) := Int.mul_nonneg (Int.natCast_nonneg _) (by omega)
+  have : (0 : Int) ≤ (u : Int) * (2 * (m : Int)) := Int.mul_nonneg (Int.natCast_nonneg _) (by constructive_linarith_cases)
   simpa using this
 
 /-! ### Finite worlds: what finitely many states give, and what they don't -/
@@ -132,8 +132,8 @@ theorem natAbs_le_sum {α : Type} (f : α → Int) :
   | y :: l, x, h => by
     simp only [List.map_cons, List.sum_cons]
     rcases List.mem_cons.mp h with rfl | h
-    · omega
-    · have := natAbs_le_sum f l x h; omega
+    · constructive_linarith_cases
+    · have := natAbs_le_sum f l x h; constructive_linarith_cases
 
 /-- **Finitely many states have bounded energies.** With N states, every energy lies between −B and B, for B the sum
 of the energies' sizes. -/
@@ -151,12 +151,12 @@ theorem bounded_world_free_pairs (w : PairWorld S K) (B : Int) (hB : ∀ s, w.en
   have hs := hB s
   have hn := hB (addPairs w (2 * B + 1).toNat s)
   rw [addPairs_energy] at hn
-  have h2 : ((2 * B + 1).toNat : Int) = 2 * B + 1 := Int.toNat_of_nonneg (by omega)
+  have h2 : ((2 * B + 1).toNat : Int) = 2 * B + 1 := Int.toNat_of_nonneg (by constructive_linarith_cases)
   rw [h2] at hn
   refine Classical.byContradiction fun hp => ?_
-  rcases (by omega : 1 ≤ w.pairEnergy ∨ w.pairEnergy ≤ -1) with h | h
-  · have := Int.mul_le_mul_of_nonneg_left h (by omega : (0:Int) ≤ 2 * B + 1); omega
-  · have := Int.mul_le_mul_of_nonneg_left h (by omega : (0:Int) ≤ 2 * B + 1); omega
+  rcases (by constructive_linarith_cases : 1 ≤ w.pairEnergy ∨ w.pairEnergy ≤ -1) with h | h
+  · have := Int.mul_le_mul_of_nonneg_left h (by constructive_linarith_cases : (0:Int) ≤ 2 * B + 1); constructive_linarith_cases
+  · have := Int.mul_le_mul_of_nonneg_left h (by constructive_linarith_cases : (0:Int) ≤ 2 * B + 1); constructive_linarith_cases
 
 /-- **A finite world can't make pairs without limit unless they are free (kept miss).** With finitely many states, a
 pair move that works on every state forces the pair's rest energy to be zero. So in a finite world, making pairs must
@@ -173,8 +173,8 @@ theorem packed_world_has_cheapest (N : Nat) (p : Int) :
   by_cases hp : 0 ≤ p
   · exact ⟨0, Nat.zero_le _, fun k _ => by simpa using Int.mul_nonneg (Int.natCast_nonneg k) hp⟩
   · refine ⟨N, Nat.le_refl _, fun k hk => ?_⟩
-    have : (k : Int) ≤ N := by omega
-    exact Int.mul_le_mul_of_nonpos_right this (by omega : p ≤ 0)
+    have : (k : Int) ≤ N := by constructive_linarith_cases
+    exact Int.mul_le_mul_of_nonpos_right this (by constructive_linarith_cases : p ≤ 0)
 
 /-- **One floor for every size of world gives the sign back.** As the room N grows, the cheapest energy j·p (j ≤ N)
 stays above one bound B for every N exactly when the pair's rest energy p is at least zero. This is the finite form of
@@ -189,7 +189,7 @@ theorem uniform_floor_iff (p : Int) :
     have h2 : ((-B + 1).toNat : Int) ≥ -B + 1 := Int.self_le_toNat _
     have h3 : (((-B + 1).toNat : Nat) : Int) * p ≤ ((-B + 1).toNat : Int) * (-1) :=
       Int.mul_le_mul_of_nonneg_left hp (Int.natCast_nonneg _)
-    omega
+    constructive_linarith_cases
   · intro hp
     exact ⟨0, fun _ j _ => Int.mul_nonneg (Int.natCast_nonneg j) hp⟩
 

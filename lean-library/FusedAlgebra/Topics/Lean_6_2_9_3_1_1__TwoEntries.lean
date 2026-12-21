@@ -70,10 +70,10 @@ theorem one_entry_undoes {R : Type} (g : R → R)
 theorem one_entry_no_pull {R : Type} [CommRing R] (hdom : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (c : R)
     (h : ∀ a : R, (a - c * a) - c * (a - c * a) = a) : c = 0 ∨ c = 2 := by
   have h1 := h 1
-  have : c * (c - 2) = 0 := by grind
+  have : c * (c - 2) = 0 := by constructive_arith
   rcases hdom _ _ this with h | h
   · exact Or.inl h
-  · exact Or.inr (by grind)
+  · exact Or.inr (by constructive_arith)
 
 /-! ## B. Reading two entries: a pull with no time direction exists, and forces no loss -/
 def run2 {R : Type} (G : R → R → R) (b a : R) : Nat → R × R
@@ -111,9 +111,9 @@ theorem undoing_forces_no_loss {R : Type} [CommRing R] (hdom : ∀ x y : R, x * 
   have ha0 := h a 0
   have ha1 := h a 1
   unfold momentum at h00 h01 ha0 ha1
-  have e : (1 - μ) * F a = 0 := by grind
+  have e : (1 - μ) * F a = 0 := by constructive_arith
   rcases hdom _ _ e with h | h
-  · grind
+  · constructive_arith
   · exact absurd h ha
 end TwoEntries
 
@@ -129,7 +129,7 @@ theorem three_entry_conditions {R : Type} [CommRing R] (a b c : R)
   have h2 := h 0 1 0
   have h3 := h 1 0 0
   unfold step3 at h1 h2 h3
-  exact ⟨by grind, by grind, by grind⟩
+  exact ⟨by constructive_arith, by constructive_arith, by constructive_arith⟩
 
 /-- Such rules exist with any pull b (c = 1, a = −b), so no time direction alone doesn't stop at two entries. -/
 theorem three_entry_exists {R : Type} [CommRing R] (b : R) :
@@ -139,15 +139,15 @@ theorem three_entry_exists {R : Type} [CommRing R] (b : R) :
 /-- But each carries the motion s n = cⁿ, whatever its pull: it stays put (c = 1) or flips each tick (c = −1). -/
 theorem three_entry_ghost {R : Type} [CommRing R] (a b c : R) (hc : c * c = 1) (hab : a + c * b = 0) :
     c * c * c = step3 a b c (c * c) c 1 := by
-  unfold step3; grind
+  unfold step3; constructive_arith
 
 /-- The two-entry rule with pull w stays put only with no pull ... -/
 theorem verlet_still {R : Type} [CommRing R] (w : R) (h : momentum 1 (fun a => -(w * a)) 1 1 = 1) : w = 0 := by
-  unfold momentum at h; grind
+  unfold momentum at h; constructive_arith
 
 /-- ... and flips each tick only at w = 4, the edge of stability. -/
 theorem verlet_flip {R : Type} [CommRing R] (w : R) (h : momentum 1 (fun a => -(w * a)) (-1) 1 = 1) : w = 4 := by
-  unfold momentum at h; grind
+  unfold momentum at h; constructive_arith
 end TwoEntries.Three
 
 /-! ## D. (round 3) A steady clock with no pull: two entries and no loss, nothing else -/
@@ -160,11 +160,11 @@ theorem one_entry_not_steady (g : Int → Int) : ¬ ∀ r m : Int, g r = r + m :
 
 /-- A two-entry linear rule (newest x, older y) that keeps every steady clock is x + (x − y): the Verlet step. -/
 theorem steady_two_entry (a b : Int) (h : ∀ r m : Int, a * (r + m) + b * r = r + 2 * m) : a = 2 ∧ b = -1 := by
-  have h1 := h 0 1; have h2 := h 1 0; constructor <;> grind
+  have h1 := h 0 1; have h2 := h 1 0; constructor <;> constructive_arith
 
 /-- The momentum rule with no pull keeps every steady clock only with no loss, μ = 1. -/
 theorem steady_forces_no_loss (μ : Int) (h : ∀ r m : Int, momentum μ (fun _ => 0) (r + m) r = r + 2 * m) : μ = 1 := by
-  have h1 := h 0 1; simp only [momentum] at h1; grind
+  have h1 := h 0 1; simp only [momentum] at h1; constructive_arith
 
 /-- With no loss and no pull, every run is a steady clock: each step repeats the last change. -/
 theorem verlet_free_steady (a b : Int) : momentum 1 (fun _ => 0) a b - a = a - b := by
@@ -187,13 +187,13 @@ theorem three_steady_geometric (a b c : Int)
     (h : ∀ r m : Int, step3 a b c (r + 2 * m) (r + m) r = r + 3 * m) (n : Int) :
     step3 a b c (n * c * c) (n * c) n = n * c * c * c := by
   have h1 := h 0 1; have h2 := h 1 0; simp only [step3] at h1 h2 ⊢
-  have ea : a = c + 2 := by grind
-  have eb : b = -1 - 2 * c := by grind
+  have ea : a = c + 2 := by constructive_arith
+  have eb : b = -1 - 2 * c := by constructive_arith
   subst ea; subst eb; constructive_ring
 
 /-- That geometric run is a steady clock only if c = 1. -/
 theorem geometric_steady (c : Int) (h : c - 1 = c * c - c) : c = 1 := by
-  have e : (c - 1) * (c - 1) = 0 := by grind
+  have e : (c - 1) * (c - 1) = 0 := by constructive_arith
   rcases Int.mul_eq_zero.mp e with h | h <;> constructive_linarith
 
 /-- When c = 1 the rule also runs the squares 0, 1, 4, 9, …, which is no steady clock (its change grows by 2). -/
@@ -201,8 +201,8 @@ theorem three_steady_squares (a b : Int)
     (h : ∀ r m : Int, step3 a b 1 (r + 2 * m) (r + m) r = r + 3 * m) (k : Int) :
     step3 a b 1 ((k + 2) * (k + 2)) ((k + 1) * (k + 1)) (k * k) = (k + 3) * (k + 3) := by
   have h1 := h 0 1; have h2 := h 1 0; simp only [step3] at h1 h2 ⊢
-  have ea : a = 3 := by grind
-  have eb : b = -3 := by grind
+  have ea : a = 3 := by constructive_arith
+  have eb : b = -3 := by constructive_arith
   subst ea; subst eb; constructive_ring
 
 end TwoEntries.Steady
@@ -421,7 +421,7 @@ theorem three_entry_not_move {R : Type} [CommRing R] (a b c p q : R)
       = (p * (tick3 a b c v).1 + q * v.1, p * (tick3 a b c v).2.1 + q * v.2.1,
          p * (tick3 a b c v).2.2 + q * v.2.2)) : c = 0 := by
   have h1 := congrArg (fun w => w.2.1) (h (0, 0, 1))
-  simp only [tick3] at h1; grind
+  simp only [tick3] at h1; constructive_arith
 
 /-- A four-entry tick. -/
 def tick4 {R : Type} [CommRing R] (a b c d : R) (v : R × R × R × R) : R × R × R × R :=
@@ -437,7 +437,7 @@ theorem four_entry_not_move {R : Type} [CommRing R] (a b c d p q : R)
   have h2 := congrArg (fun w => w.2.1) (h (0, 0, 1, 0))
   have h3 := congrArg (fun w => w.2.2.1) (h (0, 0, 0, 1))
   simp only [tick4] at h1 h2 h3
-  constructor <;> grind
+  constructor <;> constructive_arith
 
 /-- The round-4 speed-up rule (3, −3, 1) is not a move of any plane. -/
 theorem speedup_not_move {R : Type} [CommRing R] (p q : R) (hne : (1 : R) ≠ 0)

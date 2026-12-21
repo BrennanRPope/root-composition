@@ -39,8 +39,8 @@ theorem vacuum_e2 (a b : R) (h : 2 * a = -b) : (diag3 a b b).e2 = 0 := by
   simp only [diag3, M3.e2]
   have h2 : a * b * 2 = -(b * b) := by
     have : (2 * a) * b = (-b) * b := by rw [h]
-    grind
-  grind
+    constructive_arith
+  constructive_arith
 
 /-- **A uniform ball:** every rate equal (v = H r), Q = 3H². With Q = 8πGρ this is
     Friedmann's equation H² = 8πGρ/3. -/

@@ -4,7 +4,7 @@
   Core Lean 4 only (no mathlib), no `sorry`. Written for Lean 4.37.
 
   LIBRARY NOTE: written here Nov 25 and compiled on the first try (20 theorems). Near
-  neighbours, not twins: InfoFused.survival is the same law over Rat with x ↦ 1 − x;
+  neighbours, not twins: InfoFused.survival is the same law over Moves.Fraction with x ↦ 1 − x;
   gf2_lift_de_morgan is the GF(2) lift itself. QDial.qnum_at_zero/at_one/at_neg_one give
   the dial values of q-integers; np_point/sharpP_point/parityP_point give them for a list
   of witnesses.
@@ -42,6 +42,7 @@
      (`minplus_distrib`).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -188,7 +189,7 @@ theorem modp_period (q : R) (p m : Nat) (hq : q ^ p = 1) :
   have h1 := QDial.qnum_lift q (m + p)
   have h2 := QDial.qnum_lift q m
   rw [OrderedFieldFacts.pow_add, hq] at h1
-  grind
+  constructive_arith
 
 end Witness
 
@@ -215,7 +216,7 @@ theorem sharpP_point (bs : List Bool) :
   induction bs with
   | nil => rfl
   | cons b l ih =>
-    cases b <;> simp only [List.map, foldW, countT, ih] <;> (unfold circK ind; simp; try omega)
+    cases b <;> simp only [List.map, foldW, countT, ih] <;> (unfold circK ind; simp; try constructive_linarith_cases)
 
 theorem parityP_point (bs : List Bool) :
     foldW (-2 : Int) (bs.map ind) = ind (parT bs) := by

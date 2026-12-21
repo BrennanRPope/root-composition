@@ -47,7 +47,7 @@ theorem hom_multiplies {A : Type} [Ring A] (f : A → J) (kA : A) (kJ : J)
   apply hcancel
   unfold circN at h
   rw [hadd, hadd, Semiring.mul_assoc kA a b, hs, Semiring.mul_assoc kJ (f a) (f b)] at h
-  grind
+  constructive_arith
 
 /-- 2. (R2) Let w be where a cell's wall lands, so k·w = −e with e = f(1). Then w absorbs every joint value exactly
     when e is the joint's 1. -/
@@ -58,19 +58,19 @@ theorem wall_absorbs_iff_unit (k w e : J) (hkw : k * w = -e) :
     have h1 := h 1
     unfold circN at h1
     rw [hkw, Semiring.mul_one] at h1
-    grind
+    constructive_arith
   · intro he x
     unfold circN
-    rw [hkw, he, Ring.neg_mul, Semiring.one_mul]
-    grind
+    rw [hkw, he, OrderedFieldFacts.neg_mul, Semiring.one_mul]
+    constructive_arith
 
 /-- 3. (R3) Two values compose the same either way round exactly when k·ab = k·ba. -/
 theorem order_free_iff (k a b : J) : circN k a b = circN k b a ↔ k * (a * b) = k * (b * a) := by
   unfold circN
   rw [Semiring.mul_assoc k a b, Semiring.mul_assoc k b a]
   constructor
-  · intro h; grind
-  · intro h; rw [h]; grind
+  · intro h; constructive_arith
+  · intro h; rw [h]; constructive_arith
 
 /-- 3a. Values that commute (two cells with no fact of order between them) compose the same either way round. -/
 theorem order_free_of_commute (k a b : J) (hc : a * b = b * a) : circN k a b = circN k b a := by
@@ -166,7 +166,7 @@ theorem commute_add (x y gb : J) (hx : x * gb = gb * x) (hy : y * gb = gb * y) :
 
 /-- 6b. ... to negatives. -/
 theorem commute_neg (x gb : J) (hx : x * gb = gb * x) : (-x) * gb = gb * (-x) := by
-  rw [Ring.neg_mul, Ring.mul_neg, hx]
+  rw [OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg, hx]
 
 /-- 6c. ... and to multiples by a number that commutes with everything. -/
 theorem commute_smul (c x gb : J) (hc : c * gb = gb * c) (hx : x * gb = gb * x) :

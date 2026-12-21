@@ -26,6 +26,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace ZoomDial
 
@@ -68,7 +69,7 @@ def wordPartial (x : R) : Nat → R
 theorem word_series (x : R) (n : Nat) : (1 - x) * wordPartial x n = 1 - x ^ n := by
   induction n with
   | zero => simp only [wordPartial]; constructive_ring
-  | succ n ih => simp only [wordPartial]; rw [OrderedFieldFacts.pow_add x n 1]; grind
+  | succ n ih => simp only [wordPartial]; rw [OrderedFieldFacts.pow_add x n 1]; constructive_arith
 
 /-- **At the wall every depth weighs 1:** if the pieces' weights add to 1, so do
     the words of every depth. -/
@@ -90,14 +91,14 @@ theorem wall_partial (n : Nat) : wordPartial (1 : Int) n = (n : Int) := by
     so x(1/2) = 1. (A: two at 1/4; B, C: three at 1/9; D: 9/100 and 49/100;
     E: four at 1/16.) -/
 theorem half_box_walls :
-    ((1/2 : Rat) * (1/2) = 1/4 ∧ sumL [(1/2 : Rat), 1/2] = 1) ∧
-    ((1/3 : Rat) * (1/3) = 1/9 ∧ sumL [(1/3 : Rat), 1/3, 1/3] = 1) ∧
-    ((3/10 : Rat) * (3/10) = 9/100 ∧ (7/10 : Rat) * (7/10) = 49/100 ∧ sumL [(3/10 : Rat), 7/10] = 1) ∧
-    ((1/4 : Rat) * (1/4) = 1/16 ∧ sumL [(1/4 : Rat), 1/4, 1/4, 1/4] = 1) := by
+    ((1/2 : Moves.Fraction) * (1/2) = 1/4 ∧ sumL [(1/2 : Moves.Fraction), 1/2] = 1) ∧
+    ((1/3 : Moves.Fraction) * (1/3) = 1/9 ∧ sumL [(1/3 : Moves.Fraction), 1/3, 1/3] = 1) ∧
+    ((3/10 : Moves.Fraction) * (3/10) = 9/100 ∧ (7/10 : Moves.Fraction) * (7/10) = 49/100 ∧ sumL [(3/10 : Moves.Fraction), 7/10] = 1) ∧
+    ((1/4 : Moves.Fraction) * (1/4) = 1/16 ∧ sumL [(1/4 : Moves.Fraction), 1/4, 1/4, 1/4] = 1) := by
   decide +kernel
 
 /-- Uneven set D at depth 3: the eight words still weigh exactly 1. -/
-theorem uneven_depth_three : sumL ((words [(3/10 : Rat), 7/10] 3).map prodL) = 1 := by
+theorem uneven_depth_three : sumL ((words [(3/10 : Moves.Fraction), 7/10] 3).map prodL) = 1 := by
   decide +kernel
 
 /-! ## A zoom is a twist -/
@@ -116,10 +117,10 @@ theorem zoom_compose (r₁ r₂ : R) (n : Nat) : (r₁ * r₂) ^ n = r₁ ^ n * 
   OrderedFieldFacts.mul_pow r₁ r₂ n
 
 /-- Zoom 1/2 in dimension β (whole β) weighs (1/2)^β, the size dial's 2^(−β). -/
-theorem halving_weight (β : Nat) : ((1 : Rat) / 2) ^ β * 2 ^ β = 1 := by
+theorem halving_weight (β : Nat) : ((1 : Moves.Fraction) / 2) ^ β * 2 ^ β = 1 := by
   induction β with
   | zero => decide +kernel
-  | succ b ih => rw [Rat.pow_succ, Rat.pow_succ]; constructive_linarith
+  | succ b ih => rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ]; constructive_linarith
 
 end Twist
 

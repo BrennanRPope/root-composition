@@ -22,6 +22,7 @@
   Merged unchanged at Topics/Chemistry/Lean_8_1_3__ChemPeriodic; it now uses Base's ◯. No exact twins:
   q_integer is wpow_lift at a = 1, and the Nat corner laws are Nat-only.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -91,7 +92,7 @@ theorem noble_gases : (List.range 7).map (fun i => nobleZ (i + 1)) = [2, 10, 18,
 theorem period_is_diagonal (k : Nat) : periodLen (2 * k + 1) = diagCap (2 * k + 2) := by
   unfold periodLen diagCap; rw [gnomons_fill]
   have h1 : (2 * k + 1) / 2 = k := by constructive_linarith
-  have h2 : (2 * k + 2 - 1) / 2 = k := by omega
+  have h2 : (2 * k + 2 - 1) / 2 = k := by constructive_linarith_cases
   rw [h1, h2]
 
 /-! ## The dial: q-integers -/
@@ -109,9 +110,9 @@ theorem q_integer (k : R) (n : Nat) : 1 + k * wpow k 1 n = (1 + k) ^ n := by
 end Dial
 
 /-- At k = 0 (q = 1) the weighted power of 1 is n itself: the ordinary shell. -/
-theorem q_integer_classical (n : Nat) : wpow (0 : Rat) 1 n = (n : Rat) := by
+theorem q_integer_classical (n : Nat) : wpow (0 : Moves.Fraction) 1 n = (n : Moves.Fraction) := by
   induction n with
-  | zero => simp only [wpow]; grind
+  | zero => simp only [wpow]; constructive_arith
   | succ n ih => simp only [wpow, circK, ih]; grind
 
 end ChemPeriodic
