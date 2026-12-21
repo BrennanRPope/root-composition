@@ -690,6 +690,12 @@ number on this page.
   fractions and provers. The Fermat pages (the n = 3 and n = 4 cases and Frey's pieces) still read core Lean's
   fractions through their numerators and denominators, so they keep them for now; their whole-number steps moved
   to the choice-free provers, except the n = 3 descent step, whose retry ran out of time.
+- **Finance, most of chemistry, and the move examples** (1310 → 1247). The finance page, the chemistry pages on
+  quantum numbers, conservation, the periodic table, bonding, Gibbs energy and equilibrium, and the move examples page
+  moved to the choice-free fractions and provers. The chemistry pages on gases, rates, acids, electrochemistry,
+  organic chemistry, biochemistry and stoichiometry read the thermodynamics or information-theory pages and move
+  with that family; the consensus page reads the information-theory page too. The Lean wrappers page, which many
+  proof-language pages read, stays on core Lean's fractions for now.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

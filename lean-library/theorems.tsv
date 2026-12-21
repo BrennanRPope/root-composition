@@ -2638,54 +2638,54 @@ FusedAlgebra.Topics.Chemistry.Lean_8_1_13__ChemBiochem	ChemBiochem.series_rate	p
 FusedAlgebra.Topics.Chemistry.Lean_8_1_13__ChemBiochem	ChemBiochem.yonetani_theorell	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum	ChemQuantum.cisd_drops_corner	propext
 FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum	ChemQuantum.cisd_drops_three	propext
-FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum	ChemQuantum.cisd_gap	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum	ChemQuantum.cisd_not_extensive	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum	ChemQuantum.cisd_gap	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum	ChemQuantum.cisd_not_extensive	propext, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum	ChemQuantum.clebsch_gordan_square	propext
 FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum	ChemQuantum.fragments_circ	propext
 FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum	ChemQuantum.spin_multiplicity	propext
 FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum	ChemQuantum.three_fragments	propext
-FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.binding_exact	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.bound_lighter	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.cosine_extra	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.deficit	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.free_heavier	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.binding_exact	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.bound_lighter	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.cosine_extra	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.deficit	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.free_heavier	propext, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.fugacity_circ	propext
-FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.lavoisier	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.lavoisier	propext, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.neutral_identity	propext
-FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.small_angle	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation	ChemConservation.small_angle	propext, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.diagCap_closed	propext
 FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.diagonals	
 FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.gnomon	propext
 FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.gnomons_fill	propext
 FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.noble_gases	
-FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.period_is_diagonal	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.period_is_diagonal	propext
 FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.periods	
 FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.q_integer	propext
 FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.q_integer_classical	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.shell_capacity	propext
 FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.shell_square	propext
 FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic	ChemPeriodic.two_spins	propext
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.allyl	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.band_edge	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.band_square	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.allyl	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.band_edge	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.band_square	propext, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.benzene_aromatic	
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.bonding_norm	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.butadiene	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.cassini	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.cassini_step	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.dial_ladder	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.bonding_norm	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.butadiene	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.cassini	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.cassini_step	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.dial_ladder	propext, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.f2_single	
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.gap_pair	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.gap_pair	propext, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.huckel_rule	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.huckel_unimodular	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.huckel_unimodular	propext, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.mobius_rule	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.n2_triple	
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.no_root_in_band	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.no_root_in_band	propext, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.o2_double	
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.overlap_border	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.overlap_opposite	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.overlap_orthogonal	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.split_asymmetry	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.overlap_border	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.overlap_opposite	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.overlap_orthogonal	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding	ChemBonding.split_asymmetry	propext, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_5__ChemStoichiometry	ChemStoichiometry.bromine_121	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_5__ChemStoichiometry	ChemStoichiometry.chlorine_961	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_5__ChemStoichiometry	ChemStoichiometry.eight_fragments	
@@ -2713,26 +2713,26 @@ FusedAlgebra.Topics.Chemistry.Lean_8_1_6__ChemGas	ChemGas.rk_denominator	propext
 FusedAlgebra.Topics.Chemistry.Lean_8_1_6__ChemGas	ChemGas.two_corrections	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_6__ChemGas	ChemGas.vdw_denominator	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_6__ChemGas	ChemGas.vdw_inverse_Z	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.K_excess	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.K_three	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.Z2_dial	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.covariance	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.covariance_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.exclusion_adds	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.gibbs_adds	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.K_excess	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.K_three	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.Z2_dial	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.covariance	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.covariance_pos	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.exclusion_adds	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.gibbs_adds	propext, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.haber_enthalpy	
 FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.haber_entropy	
-FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.independent_circ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.independent_factors	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.binding_dial	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.cooperative_no_real_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.diacid_gap	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.fold_is_mwc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.four_site_coeffs	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.haber_pressure	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.independent_double_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.two_site_disc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.two_site_square	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.independent_circ	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs	ChemGibbs.independent_factors	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.binding_dial	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.cooperative_no_real_zero	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.diacid_gap	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.fold_is_mwc	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.four_site_coeffs	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.haber_pressure	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.independent_double_zero	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.two_site_disc	propext, Quot.sound
+FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium	ChemEquilibrium.two_site_square	propext, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_9__ChemRates	ChemRates.arrhenius_steps	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_9__ChemRates	ChemRates.first_order_point	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Chemistry.Lean_8_1_9__ChemRates	ChemRates.half_order_wall	propext, Classical.choice, Quot.sound
@@ -7479,18 +7479,18 @@ FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.shan_map_w	prope
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.sm_compose	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.tsallis_engine	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.z_cascade	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.am_hm	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.average_factors	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.cheb	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.drag	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.drag_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.fisher	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.gordon	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.gsum_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.gsum_pole	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.lowest_rate_wins	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.mall_growth	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.power_mean	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.am_hm	propext, Quot.sound
+FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.average_factors	propext, Quot.sound
+FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.cheb	propext, Quot.sound
+FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.drag	propext, Quot.sound
+FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.drag_le	propext, Quot.sound
+FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.fisher	propext, Quot.sound
+FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.gordon	propext, Quot.sound
+FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.gsum_le	propext, Quot.sound
+FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.gsum_pole	propext, Quot.sound
+FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.lowest_rate_wins	propext, Quot.sound
+FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.mall_growth	propext, Quot.sound
+FusedAlgebra.Topics.Lean_8_4_1__Finance	FinanceCircle.power_mean	propext, Quot.sound
 FusedAlgebra.Topics.Lean_8_4_3__Rulecraft	CircleOp.Rulecraft.balance	propext
 FusedAlgebra.Topics.Lean_8_4_3__Rulecraft	CircleOp.Rulecraft.balance_le	propext
 FusedAlgebra.Topics.Lean_8_4_3__Rulecraft	CircleOp.Rulecraft.boundary	propext
