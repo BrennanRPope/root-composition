@@ -3540,6 +3540,8 @@ comparing, would face the same scorecard.
 
 ## Round 70: Coulomb's law from the centre's turn? (Dec 21, 2026)
 
+*The grid.* A cubic grid is used here because it is the easiest to compute on, not because the theory picks cubes; round 76 redoes this on close-packed cells.
+
 The question: with charge read as the colour centre's turn (round 66), can Coulomb's law, a force between two charges
 falling as the inverse square of their distance and proportional to the product of the charges, be derived from the
 theory's own pieces, or only placed in it?
@@ -3626,6 +3628,8 @@ times field from a meeting of two turns, and the sign rule from the turn's direc
 Coulomb's law the theory's own. The coupling constant would stay measured unless the theory fixes a scale.
 
 ## Round 71: why like charges repel and like masses attract (Dec 21, 2026)
+
+*The grid.* A cubic grid is used here because it is the easiest to compute on, not because the theory picks cubes; round 76 redoes this on close-packed cells.
 
 The question: round 70 got Coulomb's inverse square from the same neighbour pull that gives gravity's clocks their
 inverse square (page 4.4.29.18), yet like charges repel and like masses attract. Can the sign come from the theory's
@@ -3825,6 +3829,8 @@ own construction, would make the point count the theory's own.
 
 ## Round 74: why one count is electric and the other magnetic (Dec 21, 2026)
 
+*The grid.* A cubic grid is used here because it is the easiest to compute on, not because the theory picks cubes; round 76 redoes this on close-packed cells.
+
 The question: round 70's charge is a source of a field, as an electric charge is; round 73's hedgehog count is a
 wrapping over a shell, as a magnetic monopole's is. What in the theory makes the two kinds, and are they one thing
 seen two ways?
@@ -3959,6 +3965,34 @@ carries.
 
 **What it could become.** If the energy of a kept circulation came out as the turning rate times a unit the theory
 fixes, the moving-equilibrium picture would give E = hf, and with the clock's slowing, E = mc², from the same turn.
+
+## Round 76: the same rounds on close-packed cells (Dec 21, 2026)
+
+The question: rounds 70, 71, 73 and 74 used a cubic grid because it is the easiest to compute on, not because the
+theory picks cubes. Round 26 (above) found the plane prefers hexagons, and in space it was left between two cells close
+to a ball: the rhombic dodecahedron, the cell of the face-centred, densest sphere packing (each cell touching 12
+others, its dual cells tetrahedra and octahedra), and the truncated octahedron, the cell of the body-centred packing
+(8 nearest neighbours). Which results survive on those grids, what changes, and does any of it help choose between
+them? (The densest packing in eight dimensions, the E8 lattice, is the same kind of object one level up; it is named
+here only as that analogue.)
+
+**The tests (committed on their own before any result below).** Known: the inverse square at a distance holds on any
+regular grid (lattice Green's functions); the face-centred grid's dual cells are tetrahedra and octahedra.
+
+1. *F1, the inverse square.* With the neighbour pull to the 12 nearest neighbours (face-centred) and to the 8 nearest
+   (body-centred), pass if the flux through every closed surface round a count is the whole count exactly, and the
+   field's log-slope along the 110 direction (face-centred) and 111 direction (body-centred) is between −2.1 and −1.9
+   from 4 to 10 neighbour steps.
+2. *F2, the sign.* Pass if the settled response G(0, d) is positive and falls with distance on both grids, so round
+   71's sign rule holds unchanged.
+3. *F3, magnetic counts on the dual.* With random turns on the face-centred grid's links, pass if the face turns
+   (triangles) round every tetrahedron and every octahedron of the dual add to whole turns, with nonzero counts in
+   both kinds of cell.
+4. *F4, the point count.* Pass if a hedgehog's count over the triangulated surface of a large octahedron of
+   face-centred points is exactly one, and zero for one beside it.
+5. *F5, which grid is rounder.* Fixed now as information, not as a pass: at a distance of 5 neighbour steps, compare
+   the field's spread across directions on the two grids and on the cubic grid; the smaller spread is the rounder
+   grid. Whether roundness should decide is not claimed.
 
 ## What it means
 
