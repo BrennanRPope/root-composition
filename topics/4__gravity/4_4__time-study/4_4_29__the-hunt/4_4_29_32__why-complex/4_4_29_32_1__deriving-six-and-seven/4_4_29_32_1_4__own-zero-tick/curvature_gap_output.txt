@@ -1,0 +1,15 @@
+== The target ==
+  phase that fits the measured muon 0.2222220471: relative change -7.88e-07
+  needed: a saddle (negative curvature) of radius 460 dial units; a sphere only makes the angle larger
+
+== K1, the grid's own: a tick's walk ==
+  relative change +2.07e-03: wrong sign, 2626 times the needed size -> fails
+
+== K2, the cosmos ==
+  dial unit of a femtometre: relative change at most 1.7e-83
+  dial unit of a metre: relative change at most 1.7e-53
+  dial unit of a light year: relative change at most 1.5e-21
+  to reach the needed size the dial unit would have to be about 2e+23 metres (2e+07 light years) -> fails
+
+== K3, the lepton sphere ==
+  angle round the axis read flat 0.301376553376, read on the sphere 0.301376553376: change 0.0e+00 -> fails (no change at all)
