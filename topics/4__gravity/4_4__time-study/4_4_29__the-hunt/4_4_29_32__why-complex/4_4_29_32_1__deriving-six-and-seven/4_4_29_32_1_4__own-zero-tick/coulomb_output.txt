@@ -1,0 +1,26 @@
+== K2: Gauss on the grid (3D, 81 cells a side, solver status 0) ==
+  shell half-width  1: flux 1.0000000000; faces    54; average field 1.851852e-02 = 1/(6(2r+1)^2) = 1.851852e-02
+  shell half-width  2: flux 1.0000000000; faces   150; average field 6.666667e-03 = 1/(6(2r+1)^2) = 6.666667e-03
+  shell half-width  4: flux 1.0000000000; faces   486; average field 2.057613e-03 = 1/(6(2r+1)^2) = 2.057613e-03
+  shell half-width  8: flux 1.0000000000; faces  1734; average field 5.767013e-04 = 1/(6(2r+1)^2) = 5.767013e-04
+  shell half-width 15: flux 1.0000000000; faces  5766; average field 1.734305e-04 = 1/(6(2r+1)^2) = 1.734305e-04
+  shell half-width 30: flux 1.0000000000; faces 22326; average field 4.479083e-05 = 1/(6(2r+1)^2) = 4.479083e-05
+  every shell carries the whole charge: the discrete fundamental theorem of calculus along each grid line
+
+== K3: the field along an axis ==
+  r =  6 to  7: log-slope -2.051
+  r =  7 to  8: log-slope -2.036
+  r =  8 to  9: log-slope -2.027
+  r =  9 to 10: log-slope -2.020
+  r = 10 to 11: log-slope -2.015
+  r = 11 to 12: log-slope -2.010
+  r = 12 to 13: log-slope -2.005
+  r = 13 to 14: log-slope -2.000
+  r = 14 to 15: log-slope -1.994
+  r = 15 to 16: log-slope -1.987
+  K3(b) fails
+
+== K4: the same on a 2D grid ==
+  r =  6: log-slope -1.012 (power D - 1 = 1)
+  r = 10: log-slope -1.004 (power D - 1 = 1)
+  r = 15: log-slope -1.002 (power D - 1 = 1)
