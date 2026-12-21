@@ -3692,6 +3692,32 @@ offset to the same scale as a turn, which the theory does not yet have.
 **What it could become.** Deriving that a mass holds a value (its clock's offset) with nothing paying to hold it,
 from the tick or axiom 2's own zero, would make the sign rule a result.
 
+## Round 72: mass as a held level (Dec 21, 2026)
+
+The question: round 71's sign rule needs mass to hold a level (its clock's offset) and charge to hold a count (its
+kept turn). Round 71 read the first from page 4.4.29.18. Can it be derived, and what holds the level so nothing outside
+has to pay to keep it, the way a battery pays to hold a conductor's voltage?
+
+**The idea under test, fixed before computing.** A value's lift 1 + i·a has two parts on the log ruler (round 67): a
+turn and a stretch. The turn is counted up the helix (round 66), so round any closed loop of cells its steps add to a
+whole number of turns, which no small change can alter: a count. The stretch is a plain level, one value per cell, so
+round any closed loop its steps add to exactly zero: it can never hold a count. If charge sits in the turn (round 66)
+and mass in the stretch, the split forces charge to hold a count and mass a level.
+
+**The tests (committed on their own before any result below).** Known: a phase's winding number is a whole number
+and a single-valued function's change round a closed loop is zero (the discrete fundamental theorem of calculus,
+proof index P0385); the XY model's vortices behave as a two-dimensional Coulomb gas.
+
+1. *H1, what each part can hold.* On random fields over loops of cells, pass if the turn's steps (each read as its
+   smallest turn) always add to a whole number of turns and the stretch's steps always add to zero, one argument for
+   every loop.
+2. *H2, where mass sits.* Page 4.4.29.18 found clock rates multiply, the rate being the exponential of the offset, and
+   page 4.4.29.25 that energy slows clocks. Pass if the rate is then the stretch part of a lift (a positive multiplier
+   with no turn), so mass, read as what slows a clock, sits in the stretch.
+3. *H3, what pays.* With round 71's table, pass if the flux a held level sends out changes as two like levels
+   approach (so it is not a kept count and no store has to supply it), while a held count's flux stays fixed.
+4. *H4, the readings.* Mark what is derived, a reading, or still put in.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
