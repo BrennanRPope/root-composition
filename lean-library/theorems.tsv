@@ -352,11 +352,11 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__ViewAsMirror	Moves.Borrowed.view_as_refle
 FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer	Moves.Brouwer.brouwer	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer	Moves.Brouwer.pos_of_ne	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer	Moves.Brouwer.rim_inward	propext
-FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_size	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_stretch_dies	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_turns_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_walk	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_size	propext
+FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_stretch_dies	propext
+FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_turn	propext
+FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_turns_add	propext
+FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_walk	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen	Moves.Jensen.jensen	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen	Moves.Jensen.jensen_plain	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen	Moves.Jensen.jensen_square	propext

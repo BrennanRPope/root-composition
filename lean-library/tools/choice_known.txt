@@ -1988,12 +1988,6 @@ MolecularBiology.bind2_wall
 MolecularBiology.eigen_threshold
 MolecularBiology.zb_odd_ring_wall
 Monopole.oc_shell_closed
-Moves.Euler.climbC
-Moves.Euler.euler_size
-Moves.Euler.euler_stretch_dies
-Moves.Euler.euler_turn
-Moves.Euler.euler_turns_add
-Moves.Euler.euler_walk
 Moves.Examples.slope_one_zero_two
 Moves.Examples.slope_three_x_zero_one
 Moves.Examples.slope_two_x_zero_one

@@ -560,8 +560,11 @@ number on this page.
   over any ordered field with unbounded whole numbers. The turned slopes of 1/5, 5/12 and 1/239 are computed on the
   fractions and carried across; the order facts between the numbers are left to the linear prover, which now
   handles them at any size.
-- **Still to do in the proof language:** Euler's walk waits on the limits pages, which are still stated over the
-  fractions.
+- **Dec 21, 2026: Euler's walk (3191 → 3185).** The walk (1 + iθ/n)ⁿ of page 9.2.5.2, its stretch and its turn,
+  is stated over any ordered field; Bernoulli's inequality and the bound on powers below 1 were already generic, and
+  the page's `grind` steps are written out.
+- **Still to do in the proof language:** the later limits pages (Γ with a rate, Β, rows and columns, Watson's
+  error, Stirling's steps and constant) are still stated over core Lean's fractions.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
