@@ -3892,6 +3892,31 @@ addressed.
 **What it could become.** Deriving Dirac's condition from the two counts living on a grid and its dual would tie
 charge's size to the turn's, and with it the coupling constant's form.
 
+## Round 75: how energy is stored in matter (Dec 21, 2026)
+
+The question: where does a piece of matter keep its energy, in the theory's own terms? The maintainer's picture is a
+planetary system in a moving equilibrium: something going round and round, steady, never settling and never running
+down. Two candidates from the pieces so far: the stretched springs of the field round a held count (rounds 70 and
+71), and the steady turning of a cell's clock hand (axiom 2's own zero turning, with a mass slowing its clock, round
+72).
+
+**The tests (committed on their own before any result below).** Known: the electron's rest energy is 0.511 MeV, the
+fine-structure constant about 1/137.036, ħc = 197.327 MeV·fm; experiments find the electron smaller than about
+10⁻³ fm (10⁻¹⁸ m); the classical electron radius, 2.82 fm, is the size at which pure field energy would match the
+rest energy; a charge going round in a classical orbit radiates and spirals in, the problem Bohr's whole-number
+orbits answered; E = hf (Planck, Einstein) and the electron's Compton frequency.
+
+1. *W1, energy in the springs.* The settled field of one count on the grid has spring energy ½q²G(0, 0), finite
+   only because cells have a size. Read the unit charge as the electron's (coupling fixed by the measured
+   fine-structure constant) and ask how large a cell must be for this energy to be the whole rest energy. Pass if that
+   size is below the measured bound, 10⁻³ fm; fail otherwise.
+2. *W2, a moving equilibrium that cannot run down.* A turn going round a loop of n cells, one whole turn in all, is a
+   kept count (round 72). Pass if random nudges to every link's turn smaller than a fixed gap (half a turn less one
+   n-th of a turn) never change the count, and some larger nudges do: the circulation can only change by a whole
+   step, never leak away bit by bit, unlike a classical orbit.
+3. *W3, the link to E = mc².* Mark what ties a mass's held clock level (round 72) to its energy: derived, a reading,
+   or measured.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
