@@ -1,11 +1,17 @@
-t(x,y,z) = Re((xy)z) is unchanged by cycling the slots: True
-turns of the three slots keeping t: 28
-  of these, left alone by cycling the slots (A = B = C): 14
-  of these, also keeping e7 (colour): 8
-maps on the three slots' triplets that colour leaves alone: 18
-  that cycling the slots leaves alone too: 6
-  of these, symmetric (a mass map, Hermitian): 3
-  three masses [1, 2, 3] -> a = 2.0 , |b| = 0.57735 , back: [1.0, 2.0, 3.0]
-  three masses [0.000511, 0.10566, 1.77686] -> a = 0.627677 , |b| = 0.575393 , back: [0.000511, 0.10566, 1.77686]
-  read on square roots of the lepton masses: 2|b|/a = 1.4142 (sqrt 2 = 1.41421 is Koide's 2/3), phase = 107.267 degrees
-  so the form fits any three numbers: it constrains nothing until |b| / a and the phase are fixed
+== T1: the centre on each filling ==
+  filled []        j = 0  centre turn = 0 third-turns  charge =  0/3  whole, left alone
+  filled [0]       j = 1  centre turn = 1 third-turns  charge = -1/3  a fraction, turned
+  filled [1]       j = 1  centre turn = 1 third-turns  charge = -1/3  a fraction, turned
+  filled [2]       j = 1  centre turn = 1 third-turns  charge = -1/3  a fraction, turned
+  filled [0, 1]    j = 2  centre turn = 2 third-turns  charge = -2/3  a fraction, turned
+  filled [0, 2]    j = 2  centre turn = 2 third-turns  charge = -2/3  a fraction, turned
+  filled [1, 2]    j = 2  centre turn = 2 third-turns  charge = -2/3  a fraction, turned
+  filled [0, 1, 2] j = 3  centre turn = 0 third-turns  charge = -3/3  whole, left alone
+  T1 passes, T2 passes
+
+== T3: the shift against the centre on sums over colours ==
+  state: one filled slot, summed over the three colours
+  shift leaves it alone:  True
+  centre leaves it alone: False (it turns it by a third: True)
+  T3 fails: the shift leaves alone a state with a fraction of a charge; the centre does not
+  on single fillings the two agree only because three slots leave no room: a filling the shift keeps is empty or full

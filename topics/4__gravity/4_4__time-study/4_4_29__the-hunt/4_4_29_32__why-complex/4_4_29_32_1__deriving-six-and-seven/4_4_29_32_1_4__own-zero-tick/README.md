@@ -3131,7 +3131,8 @@ two thirds). Fully compounded, the walk ends at one radian, Q = 1.1418, far beyo
 one, so masses spread as widely as the quarks' sit above two thirds almost whatever the rule; the side was also known
 before the test. *Confinement is an outside assumption:* that a state colour moves cannot be read alone is put in, not
 derived from the axioms, and the project does not take quarks staying bound as given; later rounds do not build on
-this result as if it were. The rule is narrowed to free states with a reason the theory gives (P1), not after the fact, but the
+this result as if it were. Round 65 found the shift is not triality: on sums over the colours the centre, not the shift, is the
+right element; on single fillings the two agree. The rule is narrowed to free states with a reason the theory gives (P1), not after the fact, but the
 reason rests on that reading, so the narrowing is partly derived.
 
 **What it could become.** A reading of how much of a bound state's meeting compounds, fixed before comparing and the
@@ -3220,6 +3221,53 @@ of three slots (round 57) show the same pattern.
    alone by one and not the other.
 4. *The inputs.* List every input to T1 and T2 and mark each derived (proved here from the axioms), a reading, assumed,
    chosen or measured.
+
+**Result. Partly derived: the centre and its lock with charge follow from the clock and the shift, but the three
+slots, the adding of charge and the colour reading are put in, and round 63's shift rule is not triality.** The element
+that clock-then-shift and shift-then-clock differ by turns a filling with j slots filled by j third-turns: none for the
+empty and full fillings, a third for one filled slot, two thirds for two (`centre_turns_by_filled_count`,
+[triality.py](triality.py)). With round 57's charge of −j thirds, the centre leaves a filling alone exactly when its
+charge is whole. That is triality: the Standard Model's colour centre turning a state by its count of quarks, locked to
+its fractional charge, here built from round 44's clock and shift rather than from the colour group. But on a sum of
+the three one-slot fillings, a state with charge −1/3 spread over the colours, the shift leaves it alone and the centre
+turns it by a third: round 63 used the wrong element, and agreed with the centre on single fillings only because three
+slots leave a shift-kept filling no choice but empty or full.
+
+![Left: the eight fillings of three slots as triangles, coloured by the centre's turn: green and untouched for the
+empty and full fillings, orange turned a third for one slot, red two thirds for two. Right: the inputs, marked chosen,
+derived, reading, assumed or measured](figures/triality.png)
+
+252. **The centre's turn is the count.** For each of the eight fillings, the clock's turn less its turn on the filling
+    shifted back is filledCount f third-turns, counted mod 3 (`centre_turns_by_filled_count`).
+    *Picture:* the colour of each triangle follows its count of dots.
+253. **The lock.** With a third of the electron's charge per filled slot, the centre leaves alone exactly the
+    whole-charge fillings ([triality_output.txt](triality_output.txt)).
+    *Picture:* only the green triangles have whole charges.
+254. **The wrong element.** The shift leaves the colour sum of one-slot fillings alone; the centre does not.
+
+**The inputs, marked.**
+
+| Input | Where it comes from |
+|---|---|
+| Three slots | chosen: round 44's tripling ladder, built on the hunch that systems with three at the core reach known shapes |
+| Clock, shift, ZX = ωXZ | derived in Lean from that ladder's nine-part numbers (`clock_shift_third_turn`); the construction is known math (the clock and shift matrices) |
+| The centre turns j third-turns | derived (`centre_turns_by_filled_count`) |
+| A filling's turns multiply | reading: a filling as the meeting of its filled slots, with turns multiplying as lifts do |
+| The slots are colour | reading: round 45 read the same three slots as the three generations |
+| Charge adds over the slots | assumed (round 57) |
+| A third per slot | derived from the shift (`slot_charge_is_a_third`) |
+| The full filling is −1 | measured unit |
+
+**Misses kept.** *T3 fails:* round 63's rule, the shift, is not triality; its free-versus-bound result should be read
+with the centre in its place, which picks the same single fillings. *Known:* triality and its lock with fractional
+charge are textbook physics, and the three-slot pattern is the rishon and Furey readings' (round 57). What is ours is
+reaching the centre from the operation's own tripling ladder, in whole numbers in Lean, with no colour group put in.
+*Slots and readings put in:* nothing here says why there are three colour slots, or why they are colour.
+
+**What it could become.** The centre's turn fixes charge only up to whole units: −1/3 and +2/3 both turn by the same
+amount in thirds, which is how the Standard Model ties charge to colour too. If charge were defined as that turn, the
+adding of round 57 would follow from turns multiplying, and the remaining whole part would need one more piece. A
+derivation of why the tripling rung, rather than a doubling one, carries colour would make the slots derived too.
 
 ## What it means
 

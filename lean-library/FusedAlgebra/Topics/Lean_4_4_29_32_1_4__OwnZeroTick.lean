@@ -3942,6 +3942,32 @@ theorem shift_fixed_iff_whole_charge :
 
 end FreeAndBound
 
+/-! ## BC. Round 65: triality from the clock and the shift (Dec 21, 2026; on a branch)
+The centre of round 44's clock-and-shift group acting on the fillings of the three colour slots. -/
+
+section Triality
+
+/-- The shift undone: slot s takes what slot s + 1 held, so `unshiftFilling (shiftFilling f) = f`. -/
+def unshiftFilling (f : Bool × Bool × Bool) : Bool × Bool × Bool := (f.2.1, f.2.2, f.1)
+
+/-- The clock's turn on a filling, in third-turns: round 44's clock turns slot n by n third-turns
+(`clockZ` = diag(1, ω, ω²)), and the turns of a filling's filled slots multiply, so their counts add. -/
+def clockThirds (f : Bool × Bool × Bool) : Nat :=
+  (if f.2.1 then 1 else 0) + (if f.2.2 then 2 else 0)
+
+/-- **The centre turns a filling by its count of filled slots.** Plain words: clock-then-shift and shift-then-clock
+differ by a turn that is the same for every slot, a whole third-turn (`clock_shift_third_turn`); on a filling of the
+three colour slots this turn is as many third-turns as the filling has filled slots. That count, taken in thirds, is
+triality: the empty and full fillings are left alone, one filled slot is turned a third, two are turned two thirds.
+So the centre leaves a filling alone exactly when its charge, a third per filled slot, is whole. Formally: for each of
+the eight fillings, unshiftFilling undoes shiftFilling, and the clock's turn on the filling less its turn on the
+filling shifted back is filledCount f third-turns, counted mod 3. -/
+theorem centre_turns_by_filled_count :
+    slotFillings.all (fun f => unshiftFilling (shiftFilling f) == f &&
+      ((clockThirds f + 6 - clockThirds (unshiftFilling f)) % 3 == filledCount f % 3)) = true := by decide
+
+end Triality
+
 end OwnZeroTick
 
 namespace Moves.Limits
