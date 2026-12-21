@@ -484,6 +484,12 @@ variable {α : Type u} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.La
 
 attribute [local instance] decEqOfDecLE
 
+omit [DecidableLE α] in
+/-- `<` can be decided once `≤` can: a < b exactly when b ≤ a fails. -/
+@[instance_reducible] def decLtOfDecLE [DecidableLE α] : DecidableLT α := fun a b =>
+  if h : b ≤ a then isFalse fun hab => ((Std.LawfulOrderLT.lt_iff a b).mp hab).2 h
+  else isTrue (lt_of_not_le h)
+
 theorem inv_pos_of_pos {a : α} (h : 0 < a) : 0 < a⁻¹ :=
   lt_of_le_imp_false fun hn => by
     have h0 : a ≠ 0 := fun e => lt_irrefl (0 : α) (e ▸ h)
