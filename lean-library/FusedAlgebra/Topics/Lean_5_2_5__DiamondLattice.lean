@@ -279,7 +279,11 @@ theorem q_three_mirror : dmap 3 (-1 / 2) = 1 / 2 := by unfold dmap lens; constru
 theorem mirror_only_three (y : Moves.Fraction) (h : (y - 1) ^ 2 * (y + 1) = y + 1) :
     y = -1 ∨ y = 0 ∨ y = 2 := by
   have : (y + 1) * (y * (y - 2)) = 0 := by constructive_arith
-  grind
+  rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero this with h1 | h2
+  · left; constructive_linarith
+  · rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h2 with h3 | h4
+    · right; left; exact h3
+    · right; right; constructive_linarith
 
 /-- The circle-operation tie (called mult-add tie before 1.0): parallel joins bond weights by the circle operation, so the lift 1 + v multiplies. -/
 theorem parallel_weights (v w : Moves.Fraction) : 1 + (v ◯ w) = (1 + v) * (1 + w) := circ_lift v w

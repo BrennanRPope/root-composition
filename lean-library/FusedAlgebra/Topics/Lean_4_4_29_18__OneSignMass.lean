@@ -140,8 +140,11 @@ of the energies' sizes. -/
 theorem finite_energies_bounded (N : Nat) (e : Fin N → Int) :
     ∃ B : Int, ∀ i, e i ≤ B ∧ -B ≤ e i := by
   refine ⟨((List.finRange N).map (fun y => (e y).natAbs)).sum, fun i => ?_⟩
-  have := natAbs_le_sum e (List.finRange N) i (List.mem_finRange i)
-  omega
+  have h := Int.ofNat_le.mpr (natAbs_le_sum e (List.finRange N) i (List.mem_finRange i))
+  have h2 : e i ≤ (e i).natAbs := Int.le_natAbs
+  have h3 : -e i ≤ (-e i).natAbs := Int.le_natAbs
+  rw [Int.natAbs_neg] at h3
+  exact ⟨by constructive_linarith, by constructive_linarith⟩
 
 /-- **Bounded energies and pairs that can always be added: the pairs are free.** If every energy lies between −B and
 B and a pair can be added to every state, then 2B + 1 pairs would move the energy by more than 2B unless a pair costs
@@ -153,7 +156,7 @@ theorem bounded_world_free_pairs (w : PairWorld S K) (B : Int) (hB : ∀ s, w.en
   rw [addPairs_energy] at hn
   have h2 : ((2 * B + 1).toNat : Int) = 2 * B + 1 := Int.toNat_of_nonneg (by constructive_linarith_cases)
   rw [h2] at hn
-  refine Classical.byContradiction fun hp => ?_
+  refine Decidable.byContradiction fun hp => ?_
   rcases (by constructive_linarith_cases : 1 ≤ w.pairEnergy ∨ w.pairEnergy ≤ -1) with h | h
   · have := Int.mul_le_mul_of_nonneg_left h (by constructive_linarith_cases : (0:Int) ≤ 2 * B + 1); constructive_linarith_cases
   · have := Int.mul_le_mul_of_nonneg_left h (by constructive_linarith_cases : (0:Int) ≤ 2 * B + 1); constructive_linarith_cases
@@ -183,8 +186,8 @@ theorem uniform_floor_iff (p : Int) :
     (∃ B : Int, ∀ N j : Nat, j ≤ N → B ≤ j * p) ↔ 0 ≤ p := by
   constructor
   · intro ⟨B, h⟩
-    refine Classical.byContradiction fun hp => ?_
-    have hp : p ≤ -1 := by omega
+    refine Decidable.byContradiction fun hp => ?_
+    have hp : p ≤ -1 := by have := Int.not_le.mp hp; constructive_linarith_cases
     have h1 := h (-B + 1).toNat (-B + 1).toNat (Nat.le_refl _)
     have h2 : ((-B + 1).toNat : Int) ≥ -B + 1 := Int.self_le_toNat _
     have h3 : (((-B + 1).toNat : Nat) : Int) * p ≤ ((-B + 1).toNat : Int) * (-1) :=

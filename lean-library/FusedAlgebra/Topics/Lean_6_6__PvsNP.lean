@@ -179,7 +179,7 @@ theorem witness_fold (k : R) (bs : List Bool) :
   | cons b l ih =>
     cases b
     · simp only [List.map, foldW, countT, ind, ih]
-      unfold circK; simp only [ite_false, Bool.false_eq_true]; grind
+      unfold circK; simp only [ite_false, Bool.false_eq_true, Nat.zero_add]; constructive_ring
     · simp only [List.map, foldW, countT, ind, ih, ite_true]
       rw [Nat.add_comm, QDial.qnum_succ]; unfold circK; constructive_ring
 
@@ -272,8 +272,8 @@ theorem foldCirc_ones (n : Nat) : 1 + foldCirc (List.replicate n (1 : Nat)) = 2 
 
 /-! ## 5. Min-plus: the algebra of dynamic programming -/
 
-theorem minplus_distrib (a b c : Nat) : a + min b c = min (a + b) (a + c) := by omega
+theorem minplus_distrib (a b c : Nat) : a + min b c = min (a + b) (a + c) := (Nat.add_min_add_left a b c).symm
 
-theorem minplus_assoc (a b c : Nat) : min (min a b) c = min a (min b c) := by omega
+theorem minplus_assoc (a b c : Nat) : min (min a b) c = min a (min b c) := Nat.min_assoc a b c
 
 end PvsNP

@@ -120,9 +120,11 @@ variable {K : Type} [Field K]
 /-- 3c. In a field, a composition that merges two different records happens only at the wall. -/
 theorem erasure_only_at_wall (k a a' w : K) (hne : a ≠ a')
     (h : circK k a w = circK k a' w) : 1 + k * w = 0 := by
-  by_cases hw : 1 + k * w = 0
-  · exact hw
-  · exact absurd (off_wall_reads_back k a a' w (1 + k * w)⁻¹ (by constructive_arith) h) hne
+  have e : (a - a') * (1 + k * w) = 0 := by unfold circK at h; constructive_arith
+  have hd : a - a' ≠ 0 := fun h0 => hne (by constructive_arith)
+  calc 1 + k * w = (a - a')⁻¹ * ((a - a') * (1 + k * w)) := by
+        rw [← Lean.Grind.Semiring.mul_assoc, Lean.Grind.Field.inv_mul_cancel hd]; constructive_ring
+    _ = 0 := by rw [e]; constructive_ring
 
 end WallField
 

@@ -646,11 +646,11 @@ theorem cube_ne_zero {w : Int} (h : w ≠ 0) : w^3 ≠ 0 := fun e => h (eq_zero_
 theorem cop_of_cubes {x y z : Int} (heq : x^3 + y^3 + z^3 = 0) (hxy : Int.gcd x y = 1) :
     Int.gcd y z = 1 := by
   have h1 : ((Int.gcd y z : Int))^3 ∣ x^3 := by
-    have a := Int.pow_dvd_pow_iff (n := 3) (by decide) |>.2 (WholeNumberFacts.Int.gcd_dvd_left y z)
-    have b := Int.pow_dvd_pow_iff (n := 3) (by decide) |>.2 (WholeNumberFacts.Int.gcd_dvd_right y z)
+    have a := WholeNumberFacts.Int.pow_dvd_pow_iff (n := 3) (by decide) |>.2 (WholeNumberFacts.Int.gcd_dvd_left y z)
+    have b := WholeNumberFacts.Int.pow_dvd_pow_iff (n := 3) (by decide) |>.2 (WholeNumberFacts.Int.gcd_dvd_right y z)
     have : x^3 = -(y^3 + z^3) := by constructive_arith
     rw [this]; exact Int.dvd_neg.2 (Int.dvd_add a b)
-  have h2 := (Int.pow_dvd_pow_iff (by decide)).1 h1
+  have h2 := (WholeNumberFacts.Int.pow_dvd_pow_iff (by decide)).1 h1
   have : Int.gcd y z ∣ Int.gcd x y := WholeNumberFacts.Int.dvd_gcd h2 (WholeNumberFacts.Int.gcd_dvd_left y z)
   rw [hxy] at this
   exact Nat.dvd_one.1 this
@@ -944,7 +944,7 @@ theorem primitive_of_sol {x y z : Int} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠
     rwa [hx', hy', Int.mul_ediv_cancel_left _ hg0, Int.mul_ediv_cancel_left _ hg0] at this
   have hz3 : z^3 = (g : Int)^3 * (x'^3 + y'^3) := by rw [← h, hx', hy']; constructive_arith
   have hdz : (g : Int) ∣ z :=
-    (Int.pow_dvd_pow_iff (n := 3) (by decide)).1 ⟨x'^3 + y'^3, hz3⟩
+    (WholeNumberFacts.Int.pow_dvd_pow_iff (n := 3) (by decide)).1 ⟨x'^3 + y'^3, hz3⟩
   obtain ⟨z', hz'⟩ := hdz
   refine ⟨x', y', z', ?_, ?_, ?_, ?_, hcop⟩
   · intro e; apply hx; rw [hx', e]; constructive_arith
