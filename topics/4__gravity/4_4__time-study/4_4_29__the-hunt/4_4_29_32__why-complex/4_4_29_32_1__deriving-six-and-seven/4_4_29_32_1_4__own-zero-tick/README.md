@@ -3196,6 +3196,31 @@ reading, not a derivation.
 for example if a frame's pull were itself a fold of meetings at a finer grain; that is a claim about the grain, to be
 derived, not assumed. Not tested here, and not to be tuned: a reading of the lift's dropped staying part as an angle.
 
+## Round 65: is triality derived or put in? (Dec 21, 2026; on a branch)
+
+The question: rounds 57 and 63 found that the colour shift leaves a filling of the three colour slots alone exactly
+when its charge is whole. In the Standard Model that lock between colour and charge is triality: the centre of the
+colour group, three third-turns, turns a state by as many third-turns as it has quarks, and only states it leaves
+alone have whole charges. Does the theory give that from its own pieces, or was it put in?
+
+**The tests, fixed before computing (committed on their own before any result below).** Known: triality, the centre
+of SU(3), and that fractional charge goes with nonzero triality are textbook physics; the rishon and Furey readings
+of three slots (round 57) show the same pattern.
+
+1. *T1, the theory's own centre.* Round 44's clock Z and shift X meet up to a third-turn, ZX = ωXZ
+   (`clock_shift_third_turn`), so the element that clock-then-shift and shift-then-clock differ by is a whole
+   third-turn, the same for every slot: a centre of the clock-and-shift group. Act with it on a filling, reading a
+   filling as the meeting of its filled slots (each filled slot carries its clock turn, and turns of a meeting
+   multiply, as lifts do). Pass if, on each of the eight fillings, the centre turns a filling with j slots filled by j
+   third-turns, from Z and X alone.
+2. *T2, the lock.* With round 57's charge, −j thirds of the electron's (adding over the slots assumed there), pass if a
+   filling has a whole charge exactly when the centre of T1 leaves it alone, on all eight.
+3. *T3, the right element.* Round 63 used the shift, not the centre. Pass if the shift and the centre pick out the
+   same states on every state, including sums over colours; fail (a miss for round 63's rule) if some state is left
+   alone by one and not the other.
+4. *The inputs.* List every input to T1 and T2 and mark each derived (proved here from the axioms), a reading, assumed,
+   chosen or measured.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
