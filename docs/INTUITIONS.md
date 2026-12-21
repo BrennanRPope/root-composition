@@ -29,6 +29,15 @@ the idea was already in print, so that nobody reads a match with the literature 
   forget which); the undo takes off the last ray. A nested base address is the special case where the scale per level
   is fixed and only the digit varies; both are chains of affine steps, an offset and a scale.
 - *Open:* which finite step sets give fractal sets of addresses, and whether every place gets a path.
+- *Tested (Dec 21, 2026):* steps on one dial whose lift halves and quarter-turns: the 64 three-step paths reach only
+  4 places, since a place keeps only the total stretch and turn (the collapse of
+  [1.5.5](../topics/1__dials/1_5_5__fractals-through-the-operation/README.md)). Steps that carry a place and a stretch
+  separately reach all 64 squares of the board, one each, and the undo of the last step takes back its ray; such steps
+  are the operation itself on 2 × 2 matrices with a zero bottom row, for every dial k ≠ 0 (Lean:
+  `rowMatrix_circK_entries`, `rowMatrix_circK_affine`), which is the affine group of the line. A quarter-turn bend at
+  each level reaches the same 64 squares by other paths; an eighth-turn bend with half the area per level and two
+  places gives the twin dragon (all 16384 places at 14 levels distinct, checked exactly). Known: the affine group as
+  matrices, iterated function systems, and the twin dragon as the number system in base 1 − i (a complex base).
 - *Known:* quadtree and Z-order addresses, number systems in a complex base and iterated function systems all build
   places from chains of affine steps; the reading of the operation's fold as such an address is a reframing.
 

@@ -474,6 +474,39 @@ theorem eval_circK_fill (k : R) (h : CompositionHole R) (s : CompositionTree R) 
 
 end LevelsOnDials
 
+/-! ## 5b. Two-number steps: the operation on row matrices
+
+A step that carries a place and a shrink-and-turn separately is the operation itself on 2 × 2 matrices whose bottom row
+is zero. The matrix [[p, q], [0, 0]] has lift I + k·M = [[1 + k·p, k·q], [0, 1]], the matrix of the affine map
+x ↦ (1 + k·p)·x + k·q. Below, the matrix product is written out entry by entry, so nothing beyond the ring is used. -/
+
+section RowMatrices
+variable {R : Type} [CommRing R]
+
+/-- **The operation on row matrices, entry by entry.** For M = [[p, q], [0, 0]] and N = [[r, s], [0, 0]],
+    M + N + k·M·N is again a row matrix: its top row is (p ∘ₖ r, q + (1 + k·p)·s) and its bottom row stays zero.
+    Plain words: two steps that each carry a place and a stretch combine by the one operation, and the result is
+    again such a step.
+    Formal: the four entries of M + N + k·(M·N), with (M·N)ᵢⱼ = Mᵢ₁·N₁ⱼ + Mᵢ₂·N₂ⱼ. -/
+theorem rowMatrix_circK_entries (k p q r s : R) :
+    p + r + k * (p * r + q * 0) = circK k p r ∧
+    q + s + k * (p * s + q * 0) = q + (1 + k * p) * s ∧
+    (0 : R) + 0 + k * (0 * r + 0 * 0) = 0 ∧
+    (0 : R) + 0 + k * (0 * s + 0 * 0) = 0 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> (try unfold circK) <;> constructive_ring
+
+/-- **Two-number steps compose as affine maps.** Read a row matrix as the step (place b, stretch m) with
+    b = k·q and m = 1 + k·p. Then the operation on row matrices combines steps as (a, m)(b, n) = (a + m·b, m·n).
+    Plain words: the second step's place is stretched and turned by the first step before it is added, and the
+    stretches multiply; this is the board's address, one level at a time.
+    Formal: k·(q + (1 + k·p)·s) = k·q + (1 + k·p)·(k·s) and 1 + k·(p ∘ₖ r) = (1 + k·p)·(1 + k·r). -/
+theorem rowMatrix_circK_affine (k p q r s : R) :
+    k * (q + (1 + k * p) * s) = k * q + (1 + k * p) * (k * s) ∧
+    1 + k * circK k p r = (1 + k * p) * (1 + k * r) := by
+  refine ⟨?_, ?_⟩ <;> (try unfold circK) <;> constructive_ring
+
+end RowMatrices
+
 /-! ## 6. Small checks -/
 
 /-- A blind split is not unique: on dial 4, 2 ∘ 12 and 5 ∘ 5 are both 110. -/
