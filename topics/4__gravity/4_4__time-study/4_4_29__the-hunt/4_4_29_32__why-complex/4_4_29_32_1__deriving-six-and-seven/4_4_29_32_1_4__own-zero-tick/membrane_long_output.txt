@@ -1,0 +1,22 @@
+== Round 81, R1 to R3 larger and longer (wall width 2, strength 20, step 0.01, as membrane_rerun.py) ==
+  R1-200   200 cells, 2024000 ticks: 483 swings; last two over first two 0.973; lowest 0.869; after first below a quarter, highest never below; came back above a half 0 times -> passes: does not settle
+          energy error 4.6e-08 of the total, 9.5e-07 of the swing's energy -> kept  (1489 s)
+  R1-800   800 cells, 2024000 ticks: 115 swings; last two over first two 0.895; lowest 0.892; after first below a quarter, highest never below; came back above a half 0 times -> FAILS
+          energy error 9.2e-09 of the total, 2.1e-07 of the swing's energy -> kept  (2067 s)
+  R1-1600 1600 cells, 1619200 ticks:  45 swings; last two over first two 0.967; lowest 0.953; after first below a quarter, highest never below; came back above a half 0 times -> passes: does not settle
+          energy error 3.4e-09 of the total, 8.2e-08 of the swing's energy -> kept  (2245 s)
+  R2-200   200 cells, 2024000 ticks: 225 swings; last two over first two 0.273; lowest 0.001; after first below a quarter, highest 3.382; came back above a half 32 times -> FAILS
+          energy error 2.9e-05 of the total, 5.3e-04 of the swing's energy -> kept  (1500 s)
+  R2-400   400 cells, 2024000 ticks:  72 swings; last two over first two 0.005; lowest 0.001; after first below a quarter, highest 0.804; came back above a half 1 times -> FAILS
+          energy error 1.9e-05 of the total, 3.3e-04 of the swing's energy -> kept  (1696 s)
+  R2-800   800 cells, 2024000 ticks:  66 swings; last two over first two 0.043; lowest 0.019; after first below a quarter, highest 0.350; came back above a half 0 times -> passes: settles and stays settled
+          energy error 1.5e-05 of the total, 2.7e-04 of the swing's energy -> kept  (2089 s)
+  R2-1600 1600 cells, 2428800 ticks:  38 swings; last two over first two 0.522; lowest 0.518; after first below a quarter, highest never below; came back above a half 0 times -> FAILS
+          energy error 1.1e-05 of the total, 1.9e-04 of the swing's energy -> kept  (3198 s)
+  R2-3200 3200 cells, 2428800 ticks:  19 swings; last two over first two 0.901; lowest 0.856; after first below a quarter, highest never below; came back above a half 0 times -> FAILS
+          energy error 4.5e-06 of the total, 7.7e-05 of the swing's energy -> kept  (5542 s)
+  R3-40     40 cells, 1012000 ticks: 770 swings; last two over first two 1.789; lowest 0.001; after first below a quarter, highest 6.881; came back above a half 61 times -> passes: the settling undoes itself
+          energy error 6.6e-05 of the total, 2.7e-03 of the swing's energy -> kept  (639 s)
+  R3-80     80 cells, 1012000 ticks: 315 swings; last two over first two 0.509; lowest 0.011; after first below a quarter, highest 4.657; came back above a half 33 times -> passes: the settling undoes itself
+          energy error 5.1e-05 of the total, 3.2e-03 of the swing's energy -> kept  (660 s)
+  energy kept within one part in ten thousand, and under 1 % of the swing, in every run: True

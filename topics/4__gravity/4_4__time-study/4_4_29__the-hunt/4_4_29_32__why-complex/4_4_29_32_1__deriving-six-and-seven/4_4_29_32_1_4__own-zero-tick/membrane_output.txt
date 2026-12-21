@@ -1,0 +1,19 @@
+== Part 1: the smooth wall ==
+  wall held still, one box's lowest pattern, 20 000 ticks: share leaked into the empty box 4.89e-01; energy kept within 5.2e-08
+  R1: 23 swings; last two over first two 0.999; lowest 0.992; after first below a quarter, highest never below; energy kept within 1.7e-07 -> passes: does not settle
+  R2: 16 swings; last two over first two 0.097; lowest 0.013; after first below a quarter, highest 0.116; energy kept within 8.6e-05 -> passes: settles and stays settled
+  R3: 24 swings; last two over first two 0.321; lowest 0.007; after first below a quarter, highest 1.712; energy kept within 2.0e-04 -> passes: the settling undoes itself
+  the smooth wall itself: leak under 1 %: False; energy within one part in ten thousand in every run: False -> FAILS: the runs above are not results
+
+== Part 4: a lone ball of cells with a skin under tension (cubic grid) ==
+  tension 1e-04, one count: total energy at radius 4.0: 0.73738, 5.0: 0.61749, 6.0: 0.54086, 7.0: 0.48976, 8.0: 0.45713, 9.0: 0.43853, 10.0: 0.42973, 11.0: 0.42935, 12.0: 0.43588, 13.0: 0.44809, 14.0: 0.46563
+  least at radius 10.99 (smooth formula 10.77, off by 2.0%); rising on both sides: True -> passes: tension holds the cell at its own size
+
+== Part 5: ripples against the swing ==
+  swing 1.43e-03 per tick, slowest ripple 3.93e-01: the ripple is 275 times faster -> ripples can't take the swing's energy
+
+== Part 6: which packed cell does tension pick? ==
+  cube                  lowest value over a ball's 1.15450, area 6.0000: measure 1.90626
+  rhombic dodecahedron  lowest value over a ball's 1.05169, area 5.3454: measure 1.77810
+  truncated octahedron  lowest value over a ball's 1.05420, area 5.3147: measure 1.77610
+  best truncated octahedron, ahead of the rhombic dodecahedron by 0.00200; spread from the fits 0.00028; ratio 7.2 -> passes: decides

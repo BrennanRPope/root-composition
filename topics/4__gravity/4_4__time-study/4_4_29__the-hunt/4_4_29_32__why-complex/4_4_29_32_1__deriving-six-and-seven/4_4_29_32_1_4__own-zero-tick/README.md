@@ -2,9 +2,7 @@
 
 # Own-zero tick: does axiom 2 give axiom 6's tick part?
 
-> Brennan, Dec 4, 2026, 20:17 CT (quoted in the main chat): "I just reset my usage and only have 8 hours, so please do
-> your best to advance all projects". Earlier (Dec 3): "if we've identified something as central and not proven,
-> I think we can just keep working on it until we run into an answer."
+*Started Dec 4, 2026, under the project's practice of working on a central, unproven piece until it is settled.*
 
 **Adopted (Dec 5): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
 **Narrowed (Dec 18, 2026): the pull's straight-line part is proved (rounds 5 and 6); the
@@ -129,9 +127,9 @@ as a value with one zero. A frame's last two entries are a record. Does that clo
 
 ## Round 2: does anything already in hand make a pull linear?
 
-> Coordinator relay, Dec 5, 02:50: try to force it from rules already in hand, axiom 7's meetings, every record being a
-> value, or the light-speed wall, and see whether a cubic pull breaks any of them. At 02:51 Brennan swapped axiom 7 to
-> rest on four rules ("Swap it"), so meetings that group and lose nothing are now in hand.
+*The aim (Dec 5, 2026):* force it from rules already in hand, axiom 7's meetings, every record being a value, or the
+light-speed wall, and see whether a cubic pull breaks any of them. The same day axiom 7 was changed to rest on four
+rules, on the maintainer's decision, so meetings that group and lose nothing are now in hand.
 
 ![Three panels: a cubic pull staying inside the wall, a built pull riding it, a strength-2 pull blowing up](figures/pull_meeting.png)
 
@@ -160,9 +158,9 @@ strength 1, splits the bump into two that ride the wall exactly. Right: strength
 
 ## Round 3: can "a pull is a meeting" be derived?
 
-> Coordinator relay, Dec 5, after Brennan's "Both" to waiting on the clock flag: clear axiom 6's remaining flag
-> on the clock part from the operation and existing axioms, in Lean, and ask before any axiom change. The "two-part
-> value" part of that flag was already settled in round 1; what's left is the reading that a pull is a meeting.
+*The aim (Dec 5, 2026):* clear axiom 6's remaining flag on the clock part from the operation and existing axioms, in
+Lean, with any axiom change left to the maintainer. The "two-part value" part of that flag was already settled in round
+1; what's left is the reading that a pull is a meeting.
 
 12. **Built by the operation: yes, but that's the old axiom 7.** If every value a cell computes had to be built by the
     operation from what it reads, the pull would be a meeting at once (`built_linear`). That was axiom 7's floor before
@@ -186,9 +184,8 @@ linear in the differences, which is the same open question as "rates or phases?"
 
 ## Round 4: rates or phases?
 
-> Coordinator relay, Dec 5, 04:23: take AXIOMS.md's open "rates or phases?" next, under the standing rule to keep
-> working on what's central and unproven: show from the operation and axioms 1 to 3 that axiom 3's agreement is linear
-> in the differences, or that it can't be.
+*The aim (Dec 5, 2026):* take AXIOMS.md's open "rates or phases?" next, as central and unproven: show from the
+operation and axioms 1 to 3 that axiom 3's agreement is linear in the differences, or that it can't be.
 
 16. **Do the rules pick a form? No.** A sync that pulls each clock's rate toward its neighbours', linearly, keeps the
     frame's own zero, runs backwards exactly and favours neither neighbour (checks.py), as Kuramoto's sine sync of
@@ -213,10 +210,9 @@ reading itself: that is still round 3's independence result.
 
 ## Round 5: no signalling makes a pull linear (Dec 17, 2026)
 
-> Brennan, Dec 17, 2026: "Let's fix the physics models so they don't use axioms chosen so known physics comes out",
-> then "Keep pushing on all open threads". The physics ledger
-> ([PHYSICS-WITHOUT-TUNING.md](../../../../../../../docs/PHYSICS-WITHOUT-TUNING.md)) listed axiom 6's linearity as a
-> reading chosen to fit, with Gisin's no-signalling argument as the plain principle that could replace it.
+*The aim (Dec 17, 2026):* physics models should not use axioms chosen so that known physics comes out. The physics ledger
+([PHYSICS-WITHOUT-TUNING.md](../../../../../../../docs/PHYSICS-WITHOUT-TUNING.md)) listed axiom 6's linearity as a
+reading chosen to fit, with Gisin's no-signalling argument as the plain principle that could replace it.
 
 **Result. A pull that can't be used to send a signal is a straight line, proved in core Lean with whole numbers, and
 with no pull at rest it is linear. The cubic pull that rounds 2 and 3 couldn't rule out sends a signal. So no
@@ -247,8 +243,6 @@ one steering pair on the product in Lean would make axiom 6's linearity a conseq
 its flag be proposed for retirement, with the maintainer's approval.
 
 ## Round 6: steering built on two cells (Dec 17, 2026)
-
-> Brennan, Dec 17, 2026, to "Should the proof that could clear axiom 6's flag get started?": "Yes."
 
 **Result. Round 5's one assumption is now built. One shared record of two cells, read far away in two frames, leaves
 this cell in two collections with the same mix, and the displacements they carry are {c, c} and {c + 1, c − 1}. A
@@ -288,9 +282,6 @@ the build of a pull from meetings with the neighbours stays flagged with these t
 
 ## Round 7: the three reading rules (Dec 18, 2026)
 
-> Brennan, Dec 18, 2026, to "Should I start deriving the three reading rules that axiom 6's proof still assumes?":
-> "Start it"
-
 **Result. All three reading rules now follow from plainer starting points, in core Lean with whole numbers and no
 appeal to choice. The update after a far reading comes from records adding up and a far reading touching only the far
 cell. "Each member is pulled by its own reading" comes from totals adding over side picks (axiom 1b). And "the
@@ -328,14 +319,10 @@ rests on a plainer one: that a cell's mix, Σ v vᵀ, is everything here that a 
 touches only the far cell (locality on unlinked records, axiom 3a since Dec 18, 2026); and no signalling as a principle (used directly, not through
 C98, which leans on axiom 6, so nothing goes round in a circle). Those are smaller and single-purpose. The first could
 become a derivation from axiom 2's own zero (the mix as what a frame keeps), the second is the shape of a meeting of
-two, and the third is *nothing outruns the wall*. The three rules came off axiom 6's flag on Dec 18, 2026 (Brennan:
-"Take them off"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)),
+two, and the third is *nothing outruns the wall*. The three rules came off axiom 6's flag on Dec 18, 2026 (on the maintainer's decision; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)),
 so the flag now covers only why a pull is built from meetings with the neighbours.
 
 ## Round 8: why a pull is built from meetings with the neighbours (Dec 18, 2026)
-
-> Brennan, Dec 18, 2026, to "Should I start on why a pull is built from meetings, the last part of axiom 6's flag?":
-> "Start on it"
 
 **Result. The last flagged piece of axiom 6 follows from three principles that each do one job, in core Lean, whole
 numbers, free of choice. Locality says a cell's pull reads only itself and its two neighbours. Own zero (axiom 2) makes
@@ -377,9 +364,6 @@ record. On dial k the same argument would run on the lift, where a meeting is a 
 untested here.
 
 ## Round 9: no signal on the pair, built from a shared record (Dec 18, 2026)
-
-> Brennan, Dec 18, 2026, to "Should I build no signal on the pair first, or ask about axiom 6's flag now?": "Build
-> that step first"
 
 **Result. Round 8's one assumed principle is now built, the way round 6 built the single displacement. One shared
 record of the two neighbours and a far cell, with two far frames, gives a midpoint at every rest and in every
@@ -423,8 +407,7 @@ record. Round 8's three separate comparisons are gone (one proof per fact).
 **What it still rests on, and what it could become.** Locality (axiom 3a since Dec 18, 2026), axiom 2's own zero, and no signalling
 through one shared record: the same principle rounds 5 to 7 already rest on, now with no special version for the pair.
 The record's four joint values are two neighbours each one step up or down; larger steps are the whole-number a and b.
-On dial k it holds with readings counted in steps (round 12). **Axiom 6's flag came off** on this (Dec 18, 2026, Brennan: "Yes, it should come
-off"), and C121 now says the meeting reading follows once no far reading may signal
+On dial k it holds with readings counted in steps (round 12). **Axiom 6's flag came off** on this (Dec 18, 2026, on the maintainer's decision), and C121 now says the meeting reading follows once no far reading may signal
 ([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 ## Round 10: no signalling from locality (Dec 18, 2026)
@@ -509,14 +492,13 @@ into locality (Dec 18, 2026: "Read it into 3a"), so axiom 3a is now read on reco
 
 **What it still rests on, and what it could become.** Axiom 6's pull now rests on own zero (2b), locality (3a) read on
 the record, counting by members (1b), and one small piece: an empty slot reads nothing. That piece is plain to state
-and does one job, and since Brennan's "Read it into 3a" it is part of locality read on records. So no signalling is
+and does one job, and since the maintainer's decision to read it into 3a it is part of locality read on records. So no signalling is
 no longer a separate assumption: axiom 6 rests on 2b, 3a and 1b, and it moved to the core results as 2.11 on
-the word (Dec 18, 2026: "Merge it"). On dial k it holds with readings counted in steps (round 12).
+the maintainer's decision (Dec 18, 2026). On dial k it holds with readings counted in steps (round 12).
 
 ## Round 12: axiom 6 on every dial (Dec 18, 2026)
 
-> Brennan, Dec 18, 2026: "you just mentioned it hasn't been tested with the dial K, and I'm curious ... why
-> you mentioned that", then "Yeah, let's check it."
+*The aim (Dec 18, 2026):* the derivation had been tested on dial 0 only; check it on every dial k.
 
 **Result. The derivation holds on every dial, by one argument, as long as readings count the dial's own steps. On
 dial k the whole numbers are the multiples of a step g under the dial's operation, and those add their counts
@@ -749,7 +731,8 @@ The question: rounds 16 to 18 work on a line, where a cell has two neighbours. S
 2.9), so a cell has six. Does the floor still allow strength 1?
 
 **Result. No. In three directions the floor asks 0 ≤ 3n ≤ 1, so no whole-number pull passes, and axioms 3b and 3c
-together need a fraction strength of at most 1/3 per link (`three_dims_whole_no_pull`). That is the leapfrog stability
+together need a fraction strength of at most 1/3 per link (`three_dims_whole_no_pull`; proved for the
+checkerboard mode, and that it is the worst mode is the standard result, not proved here). That is the leapfrog stability
 bound (the CFL condition) in three directions. It also answers round 17: below that edge the floor leaves room for a
 mass, for example a pull of 1/4 per link with a kind spring of 1 (`dims_mass_window`, `three_dims_room_for_mass`).
 So round 16's strength 1 is a property of a line, the marginal edge of the window there, not a prediction.**
@@ -1100,7 +1083,7 @@ with enclosures every wall is shared, so each region is held by its neighbours. 
 and shapes by itself? And do small held shapes pack into larger ones, in levels, the way a snowflake's
 six-fold pattern repeats at larger scales ([intuitions, Dec 20, 2026](../../../../../../../docs/INTUITIONS.md))?
 
-**Result. The packing picks equal sizes and, on a plane, hexagons, with no new number; it does not yet pick a scale or
+**Result. Under an assumed settling rule, the packing picks equal sizes and, on a plane, hexagons, with no new number; it does not yet pick a scale or
 build levels. With walls shared, a wall settles where the total rest rate of its two neighbours is least, and for two
 boxes on a line that is the middle: 1/a + 1/b with a + b fixed is least at a = b (the two-variable mean inequality,
 already proved in the repo, `four_mul_le`). Among tiles that fill the plane at equal area, the hexagon is lightest:
@@ -1314,7 +1297,7 @@ whole turns are finite. Do the theory's pieces give the eight in some limit, and
 more continuously, be what supplies them ([intuitions, Dec 20, 2026](../../../../../../../docs/INTUITIONS.md))? The
 quarks stay a later layer; this round only asks what the pieces allow.
 
-**Result. Yes, with one ingredient the leptons also lack, and only with a finer grain. Counting exactly, with whole
+**Result. The count fits, as it must for any three-part complex value, with one ingredient the leptons also lack, and only with a finer grain. Counting exactly, with whole
 numbers ([gluons.py](gluons.py)): turns of space on a three-part value give 3 small turns; hops around a triangle of
 members, or different ticks alone, give 2; but any of these together with one tick difference between members (one
 member ticking ahead of another, a complex phase) give 8, all of colour's small turns. Whole turns of a three-part
@@ -1363,7 +1346,7 @@ chosen but "the smallest": allow denominators 2, 3, 4, 5 in turn and see which t
 not whole turns, as round 21 let the whole quaternions pick the sixth turn. Then check the picked turns against
 colour's eight and the three lepton masses.
 
-**Result. The grain picks itself, and it picks the tetrahedron again; it gives colour's eight but not the lepton
+**Result. Under the rule smallest denominator first, the grain picks the tetrahedron again; it gives colour's eight but not the lepton
 masses. With halves nothing new appears (the halves are already the whole quaternions). Four parts get new turns first
 with thirds, and the first of them, (1 + 2i + 2j)/3, multiplies exactly like the tetrahedron's dihedral turn of round
 29 (`third_grain_turn_is_dihedral`), so it never repeats. Two parts get no new turns before fifths
@@ -1482,7 +1465,8 @@ three slots are passed round in a circle (`triple_form_cycles`) and doesn't see 
 14 of them alone (round 32's symmetries), and 8 of those keep e7 (colour) ([triality.py](triality.py)). Each slot
 carries the same singlet and triplet, so there are three copies. Maps on the three triplets that colour leaves alone
 number 18; cycling leaves 6 of those alone, and 3 are mass maps. Such a map's three masses are always
-a(1 + r cos(δ + k·120°)), k = 0, 1, 2: Koide's form came out without being put in. But the map has three free
+a(1 + r cos(δ + k·120°)), k = 0, 1, 2: Koide's form, which is the general form of any three numbers, so it is no
+constraint by itself. The map has three free
 numbers, so any three masses fit, and the leptons' r = √2 and δ = 12.73° are not picked.**
 
 ![Left: the three slots of Re((xy)z), passed round with nothing changed, each carrying a singlet and a triplet. Middle:
@@ -1937,7 +1921,7 @@ stopping another; whether that also picks the 15° tables is open, and it is whe
 
 ## Round 42: harmonics (Dec 20, 2026)
 
-The question: the leptons' Koide phase, 12.73°, sits 2.27° below round 35's 15°. A hunch from the maintainer is that
+The question: the leptons' Koide phase, 12.73°, sits 2.27° below round 35's 15°. A working conjecture is that
 the gap looks like harmonics. A known lead points the same way: the phase is very close to 2/9 of a radian, noted in
 the Koide literature (Brannen 2006). Does the theory's own rhythm, its turns and the angles it has produced, give a
 harmonic that lands on 12.73°, or a 2/9 phase, with nothing chosen by hand?
@@ -2361,7 +2345,7 @@ open. A derivation of the ninth, for instance a radian shared equally among the 
 numbers, would turn 2/9 from a fit into a result and predict the tau's mass to 0.01%. If the down-type quarks' near
 one-step phase survives better quark masses, a single step per hop for them would be the next thing to explain.
 
-## Round 49: deriving the ninth (Dec 20, 2026)
+## Round 49: deriving the ninth (Dec 20, 2026; its one radian per tick rests on proposed axiom 8, under review)
 
 The question: round 48 read the leptons' phase as two steps of a ninth of a radian, with the two derived (a meeting's
 two orders) and the nine not. Can the ninth come from round 44's nine-part numbers, for instance as one radian shared
@@ -2441,7 +2425,8 @@ and the tau's mass](figures/radian_tick.png)
     (page 9.2.5.4.1; cos(2/3) to six places, round 47). That the series and the compounded product agree is standard
     and not proved here.
     *Picture:* the middle panel.
-203. **What it fixes.** With the ninths of round 49 (derived) and the two orders of round 37 (derived), the hop
+203. **What it fixes.** With the ninths of round 49 (a lemma, with the sharing read in) and the two orders of round 37 (derived up to the
+    reversal of one turn, a reading; see Forced fit), the hop
     between generations turns by 2/9 of a radian, the leptons' phase to within its measured band, and the tau's mass
     follows to within its error. The radian also gets one place in the theory, joining the turn to the log ruler that
     rounds 42 and 43 found the phase needs.
@@ -2472,9 +2457,10 @@ three rounds that point to it stay as a lead: the leptons' phase needs exactly o
 **The plain picture.** Round 50's proposal put a number in the axiom: one radian. Reworded, the axiom holds no
 number: in one tick the tip of a cell's hand walks as far as the hand is long. The tick is many small meetings at the
 quarter-turn, each nudging the tip across by a small share of the arm, the shares adding up to one arm. Where the hand
-ends up is one radian, so the radian comes out of the rule instead of being put in.
+ends up is one radian by the radian's definition (arc equal to radius): the rule restates the number without writing
+it.
 
-**Result. The radian falls out: 64 small meetings walking one arm's length point the hand in a direction whose
+**Result. The radian comes out as a limit: 64 small meetings walking one arm's length point the hand in a direction whose
 cosine is inside cos 1's bracket, 0.5403 to 0.5404, with the arm stretched by under 0.8%
 (`tangent_walk_lands_on_cos_one`, choice-free, whole numbers only), and finer meetings close in on one radian as a
 constructive real ([tick_walk.py](tick_walk.py)). Rounds 48 and 49 still follow: nine shares of the turn and a hop of
@@ -2509,7 +2495,7 @@ until a check the rule was not aimed at passes; rounds 20 to 23 and the quarks a
 and the leptons' phase, 2/9 of a radian, and the tau's mass would follow from it with rounds 37, 48 and 49.
 ## Round 52: the generations on a sphere (Dec 20, 2026)
 
-The question: a hunch from the maintainer is that the leptons live on the surface of a sphere. Read the three
+The question: a working conjecture is that the leptons live on the surface of a sphere. Read the three
 square-root masses as one arrow; dropping the overall scale puts it on a sphere, and Koide's 2/3 puts it on one circle
 of that sphere, 45° from the diagonal, with the phase as the position on the circle. Does the theory put the
 generations on that circle by itself, rather than through Koide?
@@ -2765,7 +2751,7 @@ family's moving and staying parts and be tested against these two ranges. That i
 the rule for how charge enters would have to be fixed from the theory before the comparison, with the two targets
 already known and said so.
 
-## Round 57: deriving the charges (Dec 20, 2026)
+## Round 57: the charges from three slots (Dec 20, 2026; adapted)
 
 The question: the quark families sit apart (round 55), so anything that places them has to tell up-type from
 down-type quarks; a quark's charge would. Can the theory derive the charges?
@@ -2788,8 +2774,8 @@ down-type quark's −1/3 and the up-type quark's +2/3, and quarks come in three 
    colourless state of charge 0, three coloured states of charge −1/3, three coloured of −2/3 (whose opposites have
    +2/3, the up-type quark's charge), and one colourless state of −1. Any other count or charge fails.
 
-**Result. The rules pass: the three colour slots give the known charges and colour counts, a known pattern derived
-here.** Of the eight fillings, one is empty (charge 0, colourless: the neutrino's charge), three fill one slot (−1/3,
+**Result. The rules pass: the three colour slots give the known charges and colour counts, a known pattern reproduced
+here with the slots, the adding of charge and the unit put in (adapted, not derived).** Of the eight fillings, one is empty (charge 0, colourless: the neutrino's charge), three fill one slot (−1/3,
 three colours: the down-type quark's), three fill two (−2/3, three colours: the opposite of the up-type quark's +2/3)
 and one is full (−1, colourless: the electron's) (`slot_fillings_by_size`, [charges.py](charges.py)). That the
 coloured states are exactly the ones with a fraction of a charge follows from the shift leaving only the empty and full
@@ -2819,7 +2805,7 @@ one full triangle (−1, electron, colourless)](figures/charges.png)
     derived number that tells them apart (round 58).
 
 **Misses kept.** *The targets were known.* The charges 2/3 and 1/3 and the colour counts were known before the rules
-were fixed, and the pattern is known physics, so this is a derivation of a known pattern, not a prediction.
+were fixed, and the pattern is known physics, so this reproduces a known pattern, not a prediction.
 *Readings and an assumption.* That a state is a filling of the colour slots, and that a filling of two slots is the
 anti-up-type quark rather than the up-type quark, are readings; that charge adds over the slots is assumed. *Not a
 generation:* no handedness, no weak charge, nothing about which generation or about mass.
@@ -3315,7 +3301,7 @@ does in the Standard Model. Built one slot at a time, each step a third of a tur
 counted up the helix instead of round the circle, a filling's turn is its number of filled slots in thirds: it adds
 outright, wraps round the circle to the centre's turn, and the full filling is exactly one whole turn
 (`helix_turn_adds_and_wraps_to_centre`, [charge_turn.py](charge_turn.py)). So the electron's charge is the turn's own
-unit, up to its sign, rather than a measured number.
+unit, up to its sign, under the smallest-turn choice, rather than a measured number.
 
 ![Left: the centre's turn round a circle at three places, each holding two charges a whole unit apart; right: a helix
 rising one third of a turn per filled slot, empty at 0, one slot at −1/3, two at −2/3, full at −1 one whole turn
@@ -3584,7 +3570,7 @@ power D − 1 in D dimensions (lattice Green's functions).
    source, its conservation, the neighbour pull, the steady state, superposition, three dimensions, the force on a
    second charge as charge times field, and the coupling constant.
 
-**Result. The inverse square falls out of the theory's own pieces once space is a three-dimensional grid: a conserved
+**Result. The inverse square is Gauss's law on the theory's grid once space is three-dimensional: a conserved
 charge spread by the neighbour pull settles into a field whose flux through every shell is the whole charge, exactly,
 so the field falls as one over the distance squared. The three directions come from core result 2.9, but laying the
 pull out on a grid of them is a reading; the coupling constant is measured, and the force on a second charge is a
@@ -3911,7 +3897,7 @@ charge's size to the turn's, and with it the coupling constant's form.
 
 ## Round 75: how energy is stored in matter (Dec 21, 2026)
 
-The question: where does a piece of matter keep its energy, in the theory's own terms? The maintainer's picture is a
+The question: where does a piece of matter keep its energy, in the theory's own terms? A working picture is a
 planetary system in a moving equilibrium: something going round and round, steady, never settling and never running
 down. Two candidates from the pieces so far: the stretched springs of the field round a held count (rounds 70 and
 71), and the steady turning of a cell's clock hand (axiom 2's own zero turning, with a mass slowing its clock, round
@@ -3964,7 +3950,7 @@ small nudges to the cells always stays one turn, under large nudges it can chang
      *Picture:* the single green bar.
 
 **The readings, marked (W3).** *Mass as a held clock level:* round 72, resting on pages 4.4.29.18 and 4.4.29.25
-(energy slows clocks). *Rest energy as a steady turning:* the maintainer's moving-equilibrium picture, here a reading:
+(energy slows clocks). *Rest energy as a steady turning:* the moving-equilibrium picture (docs/INTUITIONS.md), here a reading:
 the clock hand turns steadily (axiom 2's own zero; how far per tick is proposed axiom 8, under review). *Energy
 proportional to the turning rate (E = hf), and the size of its unit:* not derived; Planck's constant is measured, as
 the coupling is. *The whole-step protection:* derived (W2's rerun) for a kept circulation.
@@ -4239,7 +4225,7 @@ energy the pattern releases goes into the wall's motion instead of into ringing.
 fully derived, and with it round 77's split would be decided by rest energy, toward the densest packing, under the
 levels assumption. A boundary-fitted computation of the two close-packed cells' lowest rates would settle T3 (ii).
 
-## Round 79: giving walls energy (Dec 21, 2026)
+## Round 79: giving walls energy (Dec 21, 2026; rests on the proposed wall inertia, under review)
 
 The question: round 78 found that a wall stepped by hand takes none of the energy its box's pattern gives up, so the
 push on a wall, and with it the settling rule, still rested on a wall's own response. What would let a wall take up
@@ -4338,7 +4324,7 @@ than one pattern might settle by itself. The other is round 25's question, what 
 whether its inertia is a held level. With the push now following from the pull (checked numerically), round 78's cell-shape result rests on the proposed
 inertia and the levels picture, not on an assumed settling rule.
 
-## Round 80: why the wall never settles (Dec 21, 2026)
+## Round 80: why the wall never settles (Dec 21, 2026; rests on the proposed wall inertia, under review)
 
 The question: round 79's free wall swings about the balance point forever. Why doesn't it settle, and can it settle by
 itself on the theory's tick, with no friction put in?
@@ -4449,9 +4435,275 @@ of the wall and its boxes, like a drum skin's note, not a particle with a mass o
 **What it could become.** The settling question needs a wall model that keeps energy exactly at cell crossings: a
 wall that moves one whole cell at a time and pays for each step from its own energy of motion would do it, and the
 theory's whole cells suit it. With that, S1 to S3 can be rerun as fixed. The swing itself is the nearest thing here to
-the maintainer's hunch of a particle in the never-settling wall: a mode that rings at a fixed rate. In the bag model of
+the working conjecture of a particle in the never-settling wall: a mode that rings at a fixed rate. In the bag model of
 hadrons (MIT, 1974), quarks are held in a bag whose wall balances their pressure, as round 79's wall does, and the bag
 has breathing modes much like this swing. That is the closer analogue, and it would be the place to look next.
+
+## Round 81: membrane tension (Dec 21, 2026)
+
+The question: if space is made of densely packed cells, the walls between them may be membranes in their own right
+([intuitions, Dec 21, 2026](../../../../../../../docs/INTUITIONS.md)). A membrane has a tension, an energy for each
+bit of its area. Where would a tension come from in the theory, does it hold a lone cell together (round 25's open
+question), does it give round 80's swing somewhere to go, and which packed cell does it pick? Round 80 could not answer
+the settling question because its wall model lost and gained energy at cell crossings, so that is fixed first.
+
+**Known before computing.** A membrane whose energy is its area times a constant is the standard relativistic membrane
+(the Nambu–Goto form): its tension equals its mass per area times the square of light's speed, and its ripples run at
+light's speed. A closed membrane with tension σ round a pressure is the Laplace balance. In the MIT bag model of
+hadrons (Chodos, Jaffe, Johnson, Thorn and Weisskopf, 1974), quarks are held in a bag by a constant energy per volume
+(the bag constant), sometimes with a surface tension added. Among cells that fill space at equal volume, the truncated
+octahedron has less surface than the rhombic dodecahedron (Kelvin, 1887; areas per volume to the two thirds: cube 6,
+rhombic dodecahedron 5.345, truncated octahedron 5.315, ball 4.836).
+
+**The tests (committed on their own before any result below).**
+
+1. *A wall that keeps energy exactly.* Replace round 79's wall, which made cells join and leave, by a smooth one: the
+   wall at a position x pins the cells near it with a strong local pull, falling off over about one cell (a Gaussian
+   of width one cell, strength 20), so its energy changes smoothly as it moves and no cell ever joins or leaves. Its
+   mass is round 79's proposal. Pass if, in every run below, the total energy is kept within one part in ten thousand,
+   and if, with the wall held still, less than 1 % of one box's lowest pattern leaks into an empty box over 20 000
+   ticks. If either fails, nothing below that uses this wall is reported as a result.
+2. *Round 80's settling tests, rerun on the exact wall.* Two boxes 200 cells wide in all, wall mass 100 times the
+   field energy, released 20 cells from the balance, the boxes filled so that the balance is the middle. The swing is
+   measured swing by swing, as the square of its reach. *R1, one pattern a side:* pass ("does not settle") if the last
+   two swings of 20 are at least nine tenths of the first two. *R2, every pattern a side* (random phases, seed fixed):
+   pass ("settles") if the last two are below one quarter of the first two and, once below one quarter, the swing
+   never comes back above one half. *R3, every pattern, 40 cells, 40 swings:* pass ("the settling undoes itself") if
+   it falls below one quarter and later comes back above one half.
+3. *Where tension comes from.* An argument, not a computation: if a wall is made of cells that each hold a level
+   (round 72, mass as a held level), its energy is its number of cells times one rest energy, which is its area times a
+   constant: a tension, equal to its mass per area. This is round 79's proposed wall mass read per cell, not a second
+   new number. Recorded as resting on round 79's proposal, under review.
+4. *H, does tension hold a lone cell together?* A ball of cells holding one count in its lowest pattern, its skin with
+   tension σ. On the cubic grid, with the count's rate from the grid's lowest value for balls of radius 4 to 14 cells,
+   pass if the total, tension times area plus count times rate, has a least value at a finite radius, with the energy
+   rising on both sides (stable), and that radius is within a tenth of the smooth formula, the cube root of count
+   times π times light's speed over eight π times σ.
+5. *Ripples.* An argument with numbers, not a simulation: the swing hands energy only to patterns whose rates can keep
+   pace with it (round 80). Compare the swing's rate with the slowest ripple's on a wall 16 cells across, with ripples
+   at light's speed. Fixed: if the slowest ripple is more than ten times faster than the swing, ripples can't take the
+   swing's energy, and say so.
+6. *S, which packed cell does tension pick?* With tension, each cell settles at the volume where its content's energy
+   and its half of the shared walls balance, and its energy there goes as the cube root of (rate ratio squared times
+   area ratio), the rate ratios from round 78's extrapolation. Pass ("decides") if the best cell beats the next by at
+   least three times the spread that the extrapolation's two fits give this measure.
+
+**Result. Tension holds a lone cell together at a size of its own, and, among packed cells, picks the truncated
+octahedron, Kelvin's cell, by a small margin. Tension doesn't settle the swing; the waves in the boxes do, when there
+are enough of them. On a wall that keeps energy exactly and lets nothing through, a swing with one pattern a side never
+settles; with every pattern a side it trades energy back and forth in narrow boxes, and in boxes 800 cells wide it
+drained and stayed drained for the whole run, as round 80's argument predicts. The first time it seemed to settle, the
+energy was tunnelling through a wall that was too thin.**
+([membrane.py](membrane.py), [membrane_output.txt](membrane_output.txt), [membrane_rerun.py](membrane_rerun.py),
+[membrane_rerun_output.txt](membrane_rerun_output.txt).)
+
+- *The smooth wall, as fixed: fails.* It keeps energy well, but with the two boxes the same width, 49 % of one box's
+  pattern tunnelled through it into the empty box in 20 000 ticks. Two boxes of the same width have the same rate,
+  so even a tiny leak builds up. The settling runs on this wall (R2 seemed to settle, at a tenth of its start) are
+  therefore not results: the swing's energy was leaking between the boxes through the wall.
+- *Rerun after the miss, reported apart: a wall twice as wide (two cells).* It holds: 0.06 % leaks between boxes of
+  equal width, and nothing measurable between boxes of different widths. Every run keeps energy within five parts in a
+  hundred thousand.
+  - *R1, one pattern a side: passes.* The last two swings are 0.995 of the first two. The swing doesn't settle.
+  - *R2, every pattern a side: fails.* Over 12 swings the swing's energy goes down to 0.32 and up to 2.5 times its
+    start, and ends at 0.70. It trades energy both ways with the patterns and does not settle in the run.
+  - *R3, the small pair of boxes: passes.* The swing falls to 0.07 of its start and comes back to 1.86.
+- *Larger and longer runs, reported apart* ([membrane_long.py](membrane_long.py),
+  [membrane_long_output.txt](membrane_long_output.txt); run on a faster machine with the same wall and settings, energy
+  kept within seven parts in a hundred thousand of the total and under a third of a percent of the swing's own energy).
+  - *R1, one pattern a side:* with boxes 200 and 1600 cells wide the swing keeps 97 % over 483 and 45 swings; with 800
+    cells it keeps 89.5 % over 115 swings, just under the nine-tenths bar, a miss by the letter. A slow swing with one
+    pattern a side does not settle.
+  - *R2, every pattern a side:* with 200 cells the swing drains and comes back 32 times in 225 swings; with 400 it
+    drains to a two-hundredth, comes back once, then drains again; with 800 it drains to a twenty-fifth and stays below
+    a half for all 66 swings, the only run that passes as written. With 1600 and 3200 cells the run held only 38 and 19
+    swings, too few to say (it had fallen to a half and nine tenths).
+  - *R3, small boxes:* with 40 and 80 cells the swing drains and comes back 61 and 33 times.
+  - *Read together:* the more patterns the boxes hold, the longer the drained swing stays drained, from coming back
+    every few swings (40 cells) to not coming back in the run (800 cells). That is round 80's argument: a reversible
+    tick gives the energy back, but with many patterns the return takes longer than any run watched.
+  - *Not reproducible as written:* the every-pattern runs give different numbers from the same code on two machines
+    (R2 at 200 cells and R3 at 40 cells differ in detail, not in kind). The likely cause is the fill: it takes each
+    pattern from the eigenvector solver, whose choice of sign for each pattern can differ between machines, and with
+    random phases that changes the start. Fixing each pattern's sign before filling would make the runs repeatable.
+
+![The swing's energy, swing by swing, for every box width, on a logarithmic count of swings: level for one pattern a
+side; for every pattern a side, spiking and returning in 200-cell boxes and draining in 800-cell boxes; for small boxes,
+draining and returning many times](figures/membrane_long.png)
+- *Where tension comes from: argued, not computed.* A wall made of cells that each hold a level (round 72) has an
+  energy equal to its number of cells times one rest energy: a tension equal to its mass per area. This is round 79's
+  proposed wall mass, read per cell, not a second new number. Like round 79's mass, it rests on a proposal under
+  review.
+- *H, a lone cell held together: passes.* A ball of cells holding one count, with a skin of tension one ten-thousandth,
+  has its least energy at a radius of 11.0 cells, within 2 % of the smooth formula's 10.8, and the energy rises on both
+  sides, so the size is stable. A skin under tension holds a lone enclosure at a size set by the count and the tension:
+  round 25's question answered with one number, the tension, as round 25 said it would need.
+- *Ripples: can't take the swing's energy.* The slowest ripple on a wall 16 cells across runs 275 times faster than
+  the swing, so the swing can't hand energy to it.
+- *S, the packed cell: passes, the truncated octahedron.* With tension, each cell's energy goes as the cube root of its
+  rate ratio squared times its area. The measures come out 1.906 (cube), 1.778 (rhombic dodecahedron) and 1.776
+  (truncated octahedron). The truncated octahedron is ahead by 0.002, 7.2 times the spread of the fits. Its smaller
+  surface (Kelvin's result) outweighs the rhombic dodecahedron's slightly lower rate. This leans on round 78's long
+  extrapolation of the rates, so it is a lead, not a settled ranking.
+
+![Left: the swing's energy, swing by swing, on the thick wall: level for one pattern a side, swinging up and down for
+every pattern a side, falling and coming back for the small boxes. Middle: a lone ball's energy against radius, the sum
+of a falling count term and a rising skin term, least near 11 cells. Right: each packed cell's energy measure with
+tension, the truncated octahedron lowest by a hair, the cube far above](figures/membrane.png)
+
+294. **A skin under tension holds a lone cell at its own size.** The skin's energy grows with area and the count's falls
+     with radius, so the total has a stable least value, at a radius set by the count and the tension.
+     *Picture:* the middle panel's curve with its low point.
+295. **Tension's cell is Kelvin's.** At balance, a packed cell's energy goes as the cube root of rate squared times area;
+     the truncated octahedron is lowest, the rhombic dodecahedron close behind, the cube far above.
+     *Picture:* the right panel's red bar.
+296. **A slow swing settles only among many patterns.** With one pattern a side it never does. With every pattern a
+     side it trades energy both ways in narrow boxes and drains for good, for as long as the runs watched, in wide
+     ones. The apparent settling on the thin wall was a leak through the wall.
+     *Picture:* the larger runs' middle panel, the 800-cell line staying low.
+
+**Labels.** *Derived:* the lone cell's stable size, and the packed cell's ranking, from tension plus the pull's rates;
+that a slow swing settles only when its boxes hold many patterns (within the runs here). *Unproven:* the tension itself, which rests on
+round 79's proposed wall mass (under review) and on the wall's cells each holding a level (round 72's reading).
+*Adapted:* the smooth wall, a strong local pull standing in for a mirror, with sub-steps of one hundredth of a tick.
+Known: the relativistic membrane (Nambu–Goto), Laplace's balance, Kelvin's cell, the bag model; the bag model holds
+quarks with an energy per volume (the bag constant), and the balance here uses an energy per area instead.
+
+**Misses kept.** *The first smooth wall leaked,* and the settling it seemed to show was that leak. *R2 failed* in the 200-cell box here, and in the larger runs at 200 and 400 cells; it
+passed only at 800 cells, and 1600 and 3200 cells ran too few swings to judge. *R1 missed by the letter* at 800 cells
+(89.5 % against 90 %). *The every-pattern runs are not reproducible* across machines as written. *The first write-up
+said the swing never settles on an opaque wall;* that holds for one pattern a side only. *R2 also ran 12 swings, not 20:* the run length was fixed in ticks,
+and the swing is slower when the patterns hold more of the push. *The cell ranking rests on round 78's long
+extrapolation.* Round 79's wall swing is still a swing.
+
+**What it could become.** The settling question now has a sharper shape. A slow swing settles when its energy can go
+where it takes a long time to come back from: many patterns in wide boxes, and perhaps a wall that leaks a little
+between neighbours. The next runs would fix each pattern's sign so they repeat, run 1600 and 3200 cells long enough to
+judge, and measure how the return time grows with the number of patterns. The cell
+choice would be settled by a boundary-fitted computation of the two cells' rates. Tension also makes the cells' size a
+balance of the count and the tension, which is the first time the theory gives a cell a size of its own.
+
+## Round 82: the muon's small gap (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: with Koide's ratio at exactly two thirds and the phase at exactly two ninths of a radian (round 48 and
+proposed axiom 8), the muon comes out 206.77032 times the electron's mass, against a measured 206.76828: about ten
+parts in a million low, hundreds of times the measurement's error. The tau, 1776.985 MeV from the same rule, sits
+inside its measured error (1776.93 ± 0.09 MeV, Particle Data Group 2024). Is there a principled reason for the gap?
+
+**Known before computing.** Worked out before the spec, as the size of the target: the phase that fits the measured
+muon exactly is 0.2222220471, two ninths less 1.75 ten-millionths of a radian (eight parts in ten million), and with
+it the tau is 1776.969 MeV, also inside its error. So the tau can't tell the two phases apart, and the whole test
+rests on the muon. That Koide's relation holds for the measured (pole) masses and not for running masses is known in
+the literature (for example Xing and Zhang, 2006).
+
+**The tests (committed on their own before any result below).** A candidate counts only if it comes from a stated
+principle with no number chosen to fit, moves the predicted muon-to-electron ratio to within one part in a million of
+the measured one (a tenth of the gap), and keeps the tau inside its measured error. Likeliest first:
+
+1. *C1, which mass.* Read the masses as running masses at a common scale, from the measured ones by the one-loop
+   electric correction (the scale the tau's mass, and the Z's mass, 91.19 GeV), and ask how far that moves the
+   ratio and the phase.
+2. *C2, the electric self-energy.* Suppose the rule holds for masses without their electric self-energy. Each lepton's
+   self-energy at one loop differs from the next by a cut-off-free amount, three times the fine-structure constant
+   over two pi times the log of their mass ratio; compare that shift with the gap.
+3. *C3, the theory's own pieces.* The phase as read off the tick could differ from two ninths by a fixed small amount:
+   the turn read as an angle against its sine or tangent, or a tick's walk (one minus the cosine) against the angle
+   squared over two. Compare the smallest such difference with the needed 1.75 ten-millionths.
+4. *Bounds kept.* A candidate that moves the ratio by far more than the gap is kept as a bound: it shows the rule can't
+   be read that way.
+
+**Result. Nothing principled explains the muon's gap yet. Every candidate tried moves the muon-to-electron ratio by
+hundreds to thousands of times the gap, so each is kept as a bound on how the rule can be read, not as an
+explanation.** ([koide_gap.py](koide_gap.py), [koide_gap_output.txt](koide_gap_output.txt).)
+
+- *The target.* The rule gives 206.77032 for the muon over the electron, 9.8 parts per million above the measured
+  206.76828; the tau, 1776.985 MeV, is inside its error. Read off all three measured masses, Koide's ratio is
+  0.6666645 and the phase 0.2222248; the tau's error is what lets both sit near two thirds and two ninths.
+- *C1, running masses: fails, kept as a bound.* Read at the tau's mass or the Z's, the one-loop electric correction
+  moves the ratio by about 19 000 parts per million, two thousand times the gap, and takes Koide's ratio to 0.66782,
+  about five hundred times farther from two thirds than the measured masses are. If the rule is exact, it is about the measured
+  (pole) masses, as the literature already notes.
+- *C2, the electric self-energy: fails, kept as a bound.* The self-energy differs from electron to muon by about
+  18 600 parts per million, and from muon to tau by 9800. The rule can't hold for masses stripped of their electric
+  self-energy; it would be off by hundreds of times the gap. For scale only, not as a candidate: the fine-structure
+  constant over pi, squared, is 5.4 parts per million, the gap's size, so a two-loop-sized effect is where a fix would
+  have to sit. No principled two-loop term was tried here.
+- *C3, the theory's own readings of the phase: fails.* Reading the turn as its sine, tangent, chord, or a tick's walk
+  shifts the phase by 0.0005 to 0.004 radians; the gap needs a shift of 0.000000175, thousands of times smaller. No
+  reading the theory has now is small enough.
+
+297. **The rule is about the measured masses.** Running masses or masses without their electric self-energy put the
+     muon off by about two thousand times the gap, so if the two-thirds-and-two-ninths rule is exact at all, it is
+     exact for the measured masses.
+298. **The gap needs a shift of under a millionth of the phase.** Any explanation must move the phase by 1.75
+     ten-millionths of a radian, the size of the fine-structure constant over pi squared, and keep the tau inside its
+     error, which it then does.
+
+**Labels.** *Unproven:* the rule itself (Koide's two thirds and proposed axiom 8's two ninths, under review); the
+one-loop electric formulas, from quantum electrodynamics. No new piece is proposed, and axiom 8 is unchanged.
+
+**Misses kept.** All three candidates fail. The two-loop scale was noted, not tested, since no principled term was in
+hand; a coefficient chosen to close the gap would be a forced fit.
+
+**What it could become.** The gap points to an effect about the size of the fine-structure constant over pi, squared,
+acting on the phase. A principled two-loop electric correction to the masses' ratio, worked out in full and with no
+free number, is the one candidate left on this list; if it lands within a millionth and keeps the tau, the gap is
+explained. Otherwise the two ninths is close but not exact, and the rule would be marked a near miss.
+
+## Round 83: the muon's gap at second order (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: round 82 found the muon's ten-parts-per-million gap is the size of the fine-structure constant over pi,
+squared, which is the size of a second-order electric effect. Does the full second-order electric correction, worked
+out from a stated reading with no number chosen to fit, close the gap and keep the tau inside its error?
+
+**The reading (fixed first).** Round 82 found the rule fails for running masses at one common scale, by thousands of
+times the gap, and holds closely for the measured (pole) masses. The reading tested here sits between the two: the
+rule holds exactly for each lepton's running mass read at its own mass, in the electric theory where only the lighter
+leptons are active (the standard way a heavy particle's mass is quoted, the modified minimal-subtraction mass at its
+own scale). At first order the measured mass is that mass times one plus alpha over pi, the same factor for all three,
+so the ratios are untouched and the rule carries over to the measured masses, as round 82 found. At second order the
+factor differs between the leptons, in two ways that depend only on which lighter leptons exist: (a) the coupling in
+the first-order term is read at each lepton's own mass, so it has run up from the lighter leptons' loops; (b) each
+lighter lepton's loop adds a fixed second-order term, minus (71 over 96 plus pi squared over 12) times alpha over pi
+squared, reduced slightly for the lighter lepton's mass (Gray, Broadhurst, Grafe and Schilcher, 1990, written there
+for quarks and carried over with the electric charge factors). Terms common to all three leptons cancel in the ratios.
+
+**Known before computing.** The formulas are standard. Their size was estimated before the spec: each part is a few
+to twenty parts per million for the muon, and the two have opposite signs, so the sign of the sum was not known.
+
+**The test (committed on its own before any result below).** Pass if, with the rule's clean ratios turned into
+measured ones by these second-order factors, the muon-to-electron ratio is within one part in a million of the
+measured 206.7682830 and the tau is inside 1776.93 ± 0.09 MeV. Otherwise the reading fails, and the size and sign of
+what's left are recorded. No other reading is tried in this round.
+
+**Result. The second-order electric correction does not close the muon's gap: read this way, it moves the muon the
+wrong way and doubles the gap.** ([koide_second_order.py](koide_second_order.py),
+[koide_second_order_output.txt](koide_second_order_output.txt).)
+
+- *The two parts.* For the muon, the coupling read at its own mass adds 19.3 parts per million, and the electron's
+  loop takes away 8.4. For the tau they are 40.2 and 16.1. The electron has neither.
+- *The test: fails.* The muon-to-electron ratio comes out 206.77258, 20.8 parts per million above the measured value,
+  against the one part in a million needed; the clean rule alone was 9.8 above. The tau comes out 1777.028 MeV, just
+  outside its error of 0.09.
+- *What's left.* The needed shift is 9.8 parts per million downward; this reading gives 11.0 upward. The
+  lighter-lepton loop on its own, minus 8.4, has the right sign and nearly the right size, but taking it without the
+  running coupling would be choosing the part that fits, a forced fit, so it is recorded only as an observation.
+
+299. **The second-order electric correction, read at each lepton's own scale, doubles the muon's gap.** The coupling's
+     running pushes the muon up by more than the lighter lepton's loop pulls it down.
+
+**Labels.** *Unproven:* the rule (Koide's two thirds and proposed axiom 8's two ninths, under review); the
+second-order formulas, from quantum electrodynamics, carried over from the quark case with the charge factors.
+*Chosen:* the reading, each mass at its own scale, fixed before computing. Axiom 8 is unchanged.
+
+**Misses kept.** The one principled reading tried fails, the wrong way, and the tau slips just outside its error.
+The near-fit of the loop term alone is noted, not claimed.
+
+**What it could become.** Two things are left. The reading could be wrong: the rule may hold for the measured masses
+directly, with the gap a sign that two ninths is close but not exact, and then the right next step is a clean
+statement of how close, as a near miss. Or a principle could pick a reading in which the coupling does not run between
+the leptons (for example, all three read in one effective theory); that reading would have to be fixed in advance, and
+it would leave the loop term, which nearly fits. Either is a fresh test, not a repair of this one.
 
 ## What it means
 
@@ -4471,8 +4723,10 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 
 - **Tuned:** no number. Round 35 chose three readings knowing that a hop of size √2 was wanted: the hop between
   generations is both orders of two turns added (the symmetric, Jordan, product), each generation carries one
-  tetrahedral turn about its own axis, and the mass table is built from pair terms. Round 37 derived the first from
-  axiom 1's pair pick (`pair_term_is_both_orders`). Round 39 derived three different axes from the cycle between
+  tetrahedral turn about its own axis, and the mass table is built from pair terms. Round 37 derived the first's
+  symmetry in the two orders from axiom 1's pair pick (`pair_term_is_both_orders`), but not the reversal of one turn
+  that the hop uses: round 35 meets a with the reverse of b (ab̄ + b̄a, `tetrahedral_turns_meet_at_right_angles`), while
+  round 37's pair term meets a with b and gives a stay of 2a², not 2. That reversal is a fourth reading, still chosen. Round 39 derived three different axes from the cycle between
   generations taken as a whole turn, but those tables are the 30° kind (`cycle_orbit_trace_cube`); the 15° tables
   still need turns of mixed orientation, chosen; round 40 found the tetrahedron's mirrors don't pick them
   (`no_mirror_keeps_a_table`, `mixed_tables_have_no_symmetry`); and the mass table from pair terms remains a reading. Round 45 derived
@@ -4486,6 +4740,12 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - **Where it broke:** the quotient fits by construction; the phase, which nothing aimed at, comes out 15° against
   12.73°, so the electron is massless and the tau is 13.9 times the muon instead of 16.8. The flag stays until the
   two remaining readings (generations as the slots, one-step words) are derived, and the phase still misses.
+- **Rounds 47 to 51 (the radian tick; rests on proposed axiom 8, under review):** *tuned:* no number, but four choices
+  were made with the leptons' phase, two ninths of a radian, already known (round 42): the radian as the tick's unit
+  (one arm walked), the tick shared over nine points, one share per order of a meeting, and two shares per hop.
+  *Against:* the charged leptons' phase band. *Where it broke:* round 69 froze the chain into one rule and scored it on
+  data it was not built on: both quark families and the neutrinos' ratio of splittings miss, and with Koide's quotient
+  held at exactly two thirds the muon-to-electron ratio misses by about one part in a hundred thousand.
 - **Round 59 (rests on proposed axiom 8, under review):** *tuned:* no number; one reading, the electron's tick as the
   meeting of its two quark-shaped pieces (shares one third and two thirds), chosen knowing the target 2/9.
   *Against:* the charged leptons' phase band. *Where it broke:* not yet; the number lands in the band by
@@ -4903,7 +5163,7 @@ fillings, and the free-and-bound reading of Koide's cone, with its miss.
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py), [figure_electric_magnetic.py](figure_electric_magnetic.py), [figure_matter_energy.py](figure_matter_energy.py), [figure_packed_cells.py](figure_packed_cells.py), [figure_near_count.py](figure_near_count.py), [figure_settling.py](figure_settling.py), [figure_wall_energy.py](figure_wall_energy.py), [figure_settle.py](figure_settle.py); round 80's swing: [settle.py](settle.py) and [swing_freq.py](swing_freq.py) with their `_output.txt`; round 79's walls with energy: [wall_energy.py](wall_energy.py) with its `_output.txt`; round 78's settling rule: [settling.py](settling.py) with its `_output.txt`; round 77's test near a count: [near_count.py](near_count.py) with its `_output.txt`; round 76's packed grids: [packed_cells.py](packed_cells.py) with its `_output.txt`; round 75's energy: [matter_energy.py](matter_energy.py) with its `_output.txt`; round 74's counts: [electric_magnetic.py](electric_magnetic.py) with its `_output.txt`; round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py), [figure_electric_magnetic.py](figure_electric_magnetic.py), [figure_matter_energy.py](figure_matter_energy.py), [figure_packed_cells.py](figure_packed_cells.py), [figure_near_count.py](figure_near_count.py), [figure_settling.py](figure_settling.py), [figure_wall_energy.py](figure_wall_energy.py), [figure_settle.py](figure_settle.py), [figure_membrane.py](figure_membrane.py); round 82's muon gap: [koide_gap.py](koide_gap.py) with its `_output.txt`; round 83's second order: [koide_second_order.py](koide_second_order.py) with its `_output.txt`; round 81's membrane: [membrane.py](membrane.py) and [membrane_rerun.py](membrane_rerun.py) with their `_output.txt`; round 80's swing: [settle.py](settle.py) and [swing_freq.py](swing_freq.py) with their `_output.txt`; round 79's walls with energy: [wall_energy.py](wall_energy.py) with its `_output.txt`; round 78's settling rule: [settling.py](settling.py) with its `_output.txt`; round 77's test near a count: [near_count.py](near_count.py) with its `_output.txt`; round 76's packed grids: [packed_cells.py](packed_cells.py) with its `_output.txt`; round 75's energy: [matter_energy.py](matter_energy.py) with its `_output.txt`; round 74's counts: [electric_magnetic.py](electric_magnetic.py) with its `_output.txt`; round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

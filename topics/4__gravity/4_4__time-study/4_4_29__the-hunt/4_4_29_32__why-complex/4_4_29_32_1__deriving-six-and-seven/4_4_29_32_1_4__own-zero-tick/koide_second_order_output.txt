@@ -1,0 +1,10 @@
+== The second-order factors (pole over clean, minus one) ==
+  electron first order 0.002323; running coupling adds +0.00 per million; lighter-lepton loops add +0.00 per million
+  muon     first order 0.002323; running coupling adds +19.34 per million; lighter-lepton loops add -8.36 per million
+  tau      first order 0.002323; running coupling adds +40.16 per million; lighter-lepton loops add -16.05 per million
+
+== The test ==
+  clean rule: muon over electron 206.77032 (9.8 per million from measured); tau 1776.985 MeV
+  with second order: muon over electron 206.77258 (20.8 per million from measured, needed within 1); tau 1777.028 MeV (measured 1776.93 +- 0.09)
+  -> FAILS: the second-order shift is +11.0 per million against the -9.8 needed
+  the two parts separately: running coupling +19.3 per million, lighter-lepton loop -8.4 per million

@@ -1,0 +1,21 @@
+== The target ==
+  two ninths: muon over electron 206.77032 (measured 206.7682830, off by 9.8 parts per million); tau 1776.985 MeV (measured 1776.93 +- 0.09)
+  measured masses: Koide's ratio 0.6666645, phase 0.2222248 (two ninths 0.2222222)
+
+== C1: running masses at a common scale ==
+  at the tau's mass: muon over electron moves by 19166 parts per million (gap is 10); Koide's ratio 0.667824, phase 0.221135
+  at the Z's mass: muon over electron moves by 19441 parts per million (gap is 10); Koide's ratio 0.667840, phase 0.221120
+  -> fails: the move is hundreds to thousands of times the gap; kept as a bound (the rule, if exact, is about the measured masses)
+
+== C2: the electric self-energy ==
+  electron to muon: three alpha over two pi times the log of the mass ratio = 18577 parts per million
+  muon to tau: three alpha over two pi times the log of the mass ratio = 9834 parts per million
+  -> fails: hundreds of times the gap; the rule can't hold for masses without their self-energy
+  (for scale only, not a candidate: (alpha over pi) squared is 5.4 parts per million, the gap's order)
+
+== C3: the theory's own readings of the phase ==
+  sine of the turn           0.2203977435: differs from two ninths by -1.82e-03 (needed 1.75e-07, 10426 times larger)
+  tangent of the turn        0.2259539313: differs from two ninths by 3.73e-03 (needed 1.75e-07, 21324 times larger)
+  walk: arccos(1 - d^2/2)    0.2226820287: differs from two ninths by 4.60e-04 (needed 1.75e-07, 2627 times larger)
+  chord: 2 sin(d/2)          0.2217652570: differs from two ninths by -4.57e-04 (needed 1.75e-07, 2611 times larger)
+  -> fails: the smallest is thousands of times the needed shift
