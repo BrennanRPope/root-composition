@@ -5130,6 +5130,30 @@ rather than from the muon, that lands on 650 or 651. A count with a factor of 25
 for. Whatever fixes the gap this way, the tau comes out near 1776.97 MeV rather than the limit rule's 1776.985, a
 difference of 16 keV that a tau mass several times more precise than today's would test.
 
+## Round 91: what in the cell counts as a step? (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: round 90 found that no count the theory already names gives the number of small meetings in a tick.
+Can the cell itself set that number? Round 51's tick walks the tip of the hand one arm's length in n equal meetings.
+On the grid the smallest share of a length is one grid step, so the one statement behind every reading below is: n is
+the arm's length measured in the grid's own steps. What changes between readings is which length of the cell is the
+arm, or what counts as one step.
+
+**The method, fixed before computing.** Every reading judged reasonable is listed here, with its source; each is
+computed once and all are reported. A reading counts as fixed by the theory only if no number goes in by hand.
+- *A, the arm is the cell's radius.* n = the radius in grid steps from round 81's balance of a charge against a
+  membrane (round 84: the radius goes as the cube root of the count over the tension). Hand-set: the tension, which
+  rests on round 79's proposed wall mass, under review. Report n at round 81's tension of one ten-thousandth, and the
+  tension that any given n would need.
+- *B, the arm is the cell's width.* Twice A. Same hand-set tension.
+- *C, a step is one grid site of the cell.* n = the number of grid sites inside the balanced cell, about four thirds
+  of π times the radius cubed. Same hand-set tension.
+- *D, a step is one meeting with a neighbour.* n = the cell's neighbours on the packings earlier rounds used: 6 for
+  cubes, 12 for close-packed cells (round 76), 14 for the truncated octahedron (round 81's lead).
+- *E, a step is one part of the nine-part cell.* n = 9 (round 49). Already on round 90's list.
+- *F, the walk closes.* n is the smallest number of meetings for which some whole number of ticks brings the hand
+  back to a whole turn, so the tick would be a true clock.
+- *The bar.* Round 90's: the muon-to-electron ratio inside the measured error, and the tau inside its band.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
