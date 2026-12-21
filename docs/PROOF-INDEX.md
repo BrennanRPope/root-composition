@@ -6,7 +6,7 @@
 
 **Labels (Dec 15, 2026, Brennan: "take that same claim idea and put it on the proofs").** Each row is a proof of one claim, in the [data model](data-model/README.md). **Route**: *known*, the textbook proof; *reframing*, the proof runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is written in moves; *unsure*, only a literature search could say; *new* is given only after one. **Scope**: *general*, a whole family; *special case*, one case of a bigger theorem; *value*, one number or finite check. Labels were first set by reading each row's statement and Lean names (Dec 15, 2026), not by a literature search. Every word is defined in [terms.tsv](terms.tsv).
 
-**Counts.** 837 rows: 731 places in core Lean or on pages, 106 Mathlib ports; 127 rows written in moves; 88 results proved in more than one place. By route: 446 known, 377 reframing, 9 new, 5 unsure. By scope: 620 general, 166 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 838 rows: 732 places in core Lean or on pages, 106 Mathlib ports; 127 rows written in moves; 88 results proved in more than one place. By route: 446 known, 378 reframing, 9 new, 5 unsure. By scope: 621 general, 166 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -609,6 +609,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | P0837 | Complementary pieces of three slots meet to the whole with pair pick j(3 − j)/9 | With shares 3j and 3(3 − j) in ninths: along 9, across j(3 − j); lift (3 + ji)(3 + (3 − j)i) = (9 − j(3 − j)) + 9i | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `complementary_pieces_meet` |  |  |
 | P0838 | The pair picks of the splits of three slots are 0, 2, 2, 0 ninths | j(3 − j) for j = 0, 1, 2, 3 is 0, 2, 2, 0 | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `complementary_pair_picks` |  |  |
 | P0839 | A quarter-turn gear and a third-turn gear reach twelve places, each once | n ↦ (n mod 4, n mod 3) on 0, …, 11 hits each of the twelve pairs once; 3 − 4 = −1 twelfths | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `two_gears_reach_twelve`, `gear_clicks_differ_by_a_twelfth` |  |  |
+| P0840 | The colour shift leaves a filling alone exactly when its charge is whole | shiftFilling f = f iff filledCount f % 3 = 0, for the eight fillings of three slots | reframing | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `shift_fixed_iff_whole_charge` |  |  |
 
 ### 5 Fields
 
