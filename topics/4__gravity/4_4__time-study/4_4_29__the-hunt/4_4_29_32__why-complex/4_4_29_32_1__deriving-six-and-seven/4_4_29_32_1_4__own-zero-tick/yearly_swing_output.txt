@@ -1,0 +1,11 @@
+== The prediction ==
+  Earth's speed through the background over the year: 340.6 to 399.0 km/s
+  phase reduction: 6.454e-07 to 8.859e-07 (needed for the gap: 7.88e-07; at the Sun's mean speed 7.609e-07)
+  muon-to-electron ratio shift from the rule: 8.13 to 11.16 parts per million; swing through the year 3.03 ppm peak to peak
+  muonium hyperfine splitting, which goes as one over the muon's mass: swing 13.5 kHz peak to peak
+  fastest drift through the year: 116 Hz per day
+
+== Against published measurements ==
+  LAMPF (1999): 4463302765 +- 53 Hz; MuSEUM zero field (2021): 4463302000 +- 4000 Hz; difference 765 Hz
+  the predicted swing (13.5 kHz) is larger than both errors, but the two agree whatever the season only if they taken at different times of year; the sources read here don't give the data-taking dates
+  -> inconclusive from these two numbers alone
