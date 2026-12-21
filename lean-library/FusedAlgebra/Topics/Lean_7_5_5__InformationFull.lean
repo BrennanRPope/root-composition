@@ -18,6 +18,7 @@
   5. Any binary channel: the crossover sum a + b composes by the union rule.
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_5_5__InformationFull.lean; two exact twins of InfoFused removed (see the LIBRARY comments).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_5_4__InformationTheory
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -34,86 +35,86 @@ open scoped CircleOp
 /-! # 1. The q-logarithm and q-exponential -/
 
 /-- ln_q at whole-number weight k = m: (x^m − 1)/m. -/
-def qlogN (m : Nat) (x : Rat) : Rat := (x ^ m - 1) / m
+def qlogN (m : Nat) (x : Moves.Fraction) : Moves.Fraction := (x ^ m - 1) / m
 
 /-- The q-logarithm turns products into the dial with k = m. -/
-theorem qlogN_mul (m : Nat) (hm : m ≠ 0) (x y : Rat) :
-    qlogN m (x * y) = circK (m : Rat) (qlogN m x) (qlogN m y) := by
+theorem qlogN_mul (m : Nat) (hm : m ≠ 0) (x y : Moves.Fraction) :
+    qlogN m (x * y) = circK (m : Moves.Fraction) (qlogN m x) (qlogN m y) := by
   unfold qlogN circK
-  have h : (m : Rat) ≠ 0 := by
-    intro e; exact hm (by exact_mod_cast e)
-  rw [OrderedFieldFacts.mul_pow]; grind
+  have h : (m : Moves.Fraction) ≠ 0 := by
+    intro e; exact hm (OrderedFieldFacts.natCast_inj.mp (e.trans Lean.Grind.Semiring.natCast_zero.symm))
+  rw [OrderedFieldFacts.mul_pow]; constructive_arith
 
 /-- Its lift is the plain power: 1 + m·ln(x) = x^m. -/
-theorem qlogN_lift (m : Nat) (hm : m ≠ 0) (x : Rat) : 1 + (m : Rat) * qlogN m x = x ^ m := by
+theorem qlogN_lift (m : Nat) (hm : m ≠ 0) (x : Moves.Fraction) : 1 + (m : Moves.Fraction) * qlogN m x = x ^ m := by
   unfold qlogN
-  have h : (m : Rat) ≠ 0 := by
-    intro e; exact hm (by exact_mod_cast e)
-  grind
+  have h : (m : Moves.Fraction) ≠ 0 := by
+    intro e; exact hm (OrderedFieldFacts.natCast_inj.mp (e.trans Lean.Grind.Semiring.natCast_zero.symm))
+  constructive_arith
 
 theorem qlogN_one (m : Nat) : qlogN m 1 = 0 := by
   unfold qlogN; rw [OrderedFieldFacts.one_pow]; constructive_linarith
 
 /-- k = 1 (Tsallis q = 0): ln x = x − 1, the "count minus one". -/
-theorem qlogN_one_weight (x : Rat) : qlogN 1 x = x - 1 := by
+theorem qlogN_one_weight (x : Moves.Fraction) : qlogN 1 x = x - 1 := by
   unfold qlogN; grind
 
 /-- The q-exponential inverts it: if y^m = 1 + m·x then ln y = x. -/
-theorem qlog_of_root (m : Nat) (hm : m ≠ 0) (x y : Rat) (h : y ^ m = 1 + (m : Rat) * x) :
+theorem qlog_of_root (m : Nat) (hm : m ≠ 0) (x y : Moves.Fraction) (h : y ^ m = 1 + (m : Moves.Fraction) * x) :
     qlogN m y = x := by
   unfold qlogN
-  have h' : (m : Rat) ≠ 0 := by
-    intro e; exact hm (by exact_mod_cast e)
-  rw [h]; grind
+  have h' : (m : Moves.Fraction) ≠ 0 := by
+    intro e; exact hm (OrderedFieldFacts.natCast_inj.mp (e.trans Lean.Grind.Semiring.natCast_zero.symm))
+  rw [h]; constructive_arith
 
 /-- k = −1 (Tsallis q = 2): ln x = 1 − 1/x, and it obeys the union rule. -/
-theorem qlog_neg_one (x y : Rat) (hx : x ≠ 0) (hy : y ≠ 0) :
+theorem qlog_neg_one (x y : Moves.Fraction) (hx : x ≠ 0) (hy : y ≠ 0) :
     1 - 1 / (x * y) = circK (-1) (1 - 1 / x) (1 - 1 / y) := by
   unfold circK
-  have : x * y ≠ 0 := by grind
-  grind
+  have : x * y ≠ 0 := by constructive_arith
+  constructive_arith
 
 /-- The dual index 2 − q: weight −m, ln(x) = ((1/x)^m − 1)/(−m). -/
-def qlogNeg (m : Nat) (x : Rat) : Rat := (x⁻¹ ^ m - 1) / (-(m : Rat))
+def qlogNeg (m : Nat) (x : Moves.Fraction) : Moves.Fraction := (x⁻¹ ^ m - 1) / (-(m : Moves.Fraction))
 
 /-- Duality: ln_{2−q}(x) = −ln_q(1/x). -/
-theorem qlog_dual (m : Nat) (x : Rat) : qlogNeg m x = -(qlogN m x⁻¹) := by
+theorem qlog_dual (m : Nat) (x : Moves.Fraction) : qlogNeg m x = -(qlogN m x⁻¹) := by
   unfold qlogNeg qlogN; grind
 
 /-- The dual logarithm turns products into the dial with the opposite weight. -/
-theorem qlogNeg_mul (m : Nat) (hm : m ≠ 0) (x y : Rat) (hx : x ≠ 0) (hy : y ≠ 0) :
-    qlogNeg m (x * y) = circK (-(m : Rat)) (qlogNeg m x) (qlogNeg m y) := by
+theorem qlogNeg_mul (m : Nat) (hm : m ≠ 0) (x y : Moves.Fraction) (hx : x ≠ 0) (hy : y ≠ 0) :
+    qlogNeg m (x * y) = circK (-(m : Moves.Fraction)) (qlogNeg m x) (qlogNeg m y) := by
   rw [qlog_dual, qlog_dual, qlog_dual]
-  have e : (x * y)⁻¹ = x⁻¹ * y⁻¹ := by grind
+  have e : (x * y)⁻¹ = x⁻¹ * y⁻¹ := by constructive_arith
   rw [e, qlogN_mul m hm]
   unfold circK; constructive_ring
 
 /-- The q-exponential at weight 1/n: (1 + x/n)^n. -/
-def qexpN (n : Nat) (x : Rat) : Rat := (1 + x / n) ^ n
+def qexpN (n : Nat) (x : Moves.Fraction) : Moves.Fraction := (1 + x / n) ^ n
 
 /-- It turns the dial into multiplication: e(x)·e(y) = e(x ◯_{1/n} y). -/
-theorem qexpN_mul (n : Nat) (hn : n ≠ 0) (x y : Rat) :
-    qexpN n x * qexpN n y = qexpN n (circK (1 / (n : Rat)) x y) := by
+theorem qexpN_mul (n : Nat) (hn : n ≠ 0) (x y : Moves.Fraction) :
+    qexpN n x * qexpN n y = qexpN n (circK (1 / (n : Moves.Fraction)) x y) := by
   unfold qexpN
   rw [← OrderedFieldFacts.mul_pow]
   congr 1
-  have h : (n : Rat) ≠ 0 := by
-    intro e; exact hn (by exact_mod_cast e)
+  have h : (n : Moves.Fraction) ≠ 0 := by
+    intro e; exact hn (OrderedFieldFacts.natCast_inj.mp (e.trans Lean.Grind.Semiring.natCast_zero.symm))
   unfold circK; constructive_linarith
 
 /-- Compound interest: e_q(x) − 1 is n circle-operation steps of x/n (rung 2). -/
-theorem qexp_climb (n : Nat) (x : Rat) : qexpN n x - 1 = mpow (x / n) n := by
+theorem qexp_climb (n : Nat) (x : Moves.Fraction) : qexpN n x - 1 = mpow (x / n) n := by
   unfold qexpN; rw [mpow_eq]
 
 theorem qexpN_zero (n : Nat) : qexpN n 0 = 1 := by
   unfold qexpN
-  have : (1 : Rat) + 0 / n = 1 := by constructive_linarith
+  have : (1 : Moves.Fraction) + 0 / n = 1 := by constructive_linarith
   rw [this, OrderedFieldFacts.one_pow]
 
 /-! # 2. Tsallis entropy as an expectation: the weighted outer-log lemma -/
 
-theorem shan_map_w (s : Rat → Rat) (k : Rat) (hs : ∀ x y, s (x * y) = circK k (s x) (s y))
-    (x : Rat) (ys : List Rat) :
+theorem shan_map_w (s : Moves.Fraction → Moves.Fraction) (k : Moves.Fraction) (hs : ∀ x y, s (x * y) = circK k (s x) (s y))
+    (x : Moves.Fraction) (ys : List Moves.Fraction) :
     shan s (ys.map (fun y => x * y))
       = x * lsum ys * s x + x * shan s ys + k * (x * s x) * shan s ys := by
   induction ys with
@@ -124,8 +125,8 @@ theorem shan_map_w (s : Rat → Rat) (k : Rat) (hs : ∀ x y, s (x * y) = circK 
     of independent sources is
       (Σr)·S_A + (Σp)·S_B + k·S_A·S_B.
     k = 0 is the information page's outer-log lemma (Shannon); any k is Tsallis. -/
-theorem outer_shan_w (s : Rat → Rat) (k : Rat) (hs : ∀ x y, s (x * y) = circK k (s x) (s y))
-    (xs ys : List Rat) :
+theorem outer_shan_w (s : Moves.Fraction → Moves.Fraction) (k : Moves.Fraction) (hs : ∀ x y, s (x * y) = circK k (s x) (s y))
+    (xs ys : List Moves.Fraction) :
     shan s (outer xs ys) = lsum ys * shan s xs + lsum xs * shan s ys + k * shan s xs * shan s ys := by
   induction xs with
   | nil => simp only [outer, shan, lsum]; constructive_ring
@@ -134,8 +135,8 @@ theorem outer_shan_w (s : Rat → Rat) (k : Rat) (hs : ∀ x y, s (x * y) = circ
 
 /-- Tsallis' pseudo-additivity, proved as "expectation passes through the dial":
     S(A × B) = S(A) ◯ₖ S(B) for normalized independent sources. -/
-theorem tsallis_engine (s : Rat → Rat) (k : Rat) (hs : ∀ x y, s (x * y) = circK k (s x) (s y))
-    (xs ys : List Rat) (hx : lsum xs = 1) (hy : lsum ys = 1) :
+theorem tsallis_engine (s : Moves.Fraction → Moves.Fraction) (k : Moves.Fraction) (hs : ∀ x y, s (x * y) = circK k (s x) (s y))
+    (xs ys : List Moves.Fraction) (hx : lsum xs = 1) (hy : lsum ys = 1) :
     shan s (outer xs ys) = circK k (shan s xs) (shan s ys) := by
   rw [outer_shan_w s k hs, hx, hy]; unfold circK; constructive_ring
 
@@ -151,12 +152,12 @@ theorem tsallis_engine (s : Rat → Rat) (k : Rat) (hs : ∀ x y, s (x * y) = ci
     Vacuous for k ≠ 0 as stated (Dec 16, 2026 review): over fractions, 1 + k·E would turn + into ×, and the only
     such maps from fractions to fractions are 0 and 1, so E is constant; the Sharma–Mittal reading needs real
     numbers. At k = 0 it is the plain additive case. -/
-theorem sm_compose (E : Rat → Rat) (k : Rat) (hE : ∀ x y, E (x + y) = circK k (E x) (E y))
-    (RA RB RAB : Rat) (hR : RAB = RA + RB) : E RAB = circK k (E RA) (E RB) := by
+theorem sm_compose (E : Moves.Fraction → Moves.Fraction) (k : Moves.Fraction) (hE : ∀ x y, E (x + y) = circK k (E x) (E y))
+    (RA RB RAB : Moves.Fraction) (hR : RAB = RA + RB) : E RAB = circK k (E RA) (E RB) := by
   rw [hR, hE]
 
 /-- Flipping the weight: the dial at −k is the dial at k read on negatives. -/
-theorem flip_weight (k a b : Rat) : circK (-k) a b = -(circK k (-a) (-b)) := by
+theorem flip_weight (k a b : Moves.Fraction) : circK (-k) a b = -(circK k (-a) (-b)) := by
   unfold circK; constructive_ring
 
 /-! # 4. Binary trees: grafting is the circle operation -/
@@ -213,7 +214,7 @@ theorem full_inner (n : Nat) : inner (full n) = mpow 1 n := by
     simp only [full, inner, mpow]; rw [ih]; unfold circ; constructive_linarith
 
 /-- Kraft: weight 1/2 per level; every full binary tree has Kraft sum exactly 1. -/
-def kraft : BT → Rat
+def kraft : BT → Moves.Fraction
   | .leaf => 1
   | .node l r => (kraft l + kraft r) / 2
 
@@ -237,23 +238,23 @@ theorem dary_full (c : Nat) (n : Nat) : 1 + c * wpow c 1 n = (1 + c * 1) ^ n := 
 
 /-- Cascade of [[1−a, a], [b, 1−b]] and [[1−a₂, a₂], [b₂, 1−b₂]]:
     the new crossover sum is (a + b) ◯₋₁ (a₂ + b₂). -/
-theorem channel_cascade (a b a2 b2 : Rat) :
+theorem channel_cascade (a b a2 b2 : Moves.Fraction) :
     ((1 - a) * a2 + a * (1 - b2)) + (b * (1 - a2) + (1 - b) * b2)
       = circK (-1) (a + b) (a2 + b2) := by
   unfold circK; constructive_ring
 
 /-- The determinant 1 − s multiplies. -/
-theorem channel_det (a b a2 b2 : Rat) :
+theorem channel_det (a b a2 b2 : Moves.Fraction) :
     ((1 - a) * (1 - a2) + a * b2) * (b * a2 + (1 - b) * (1 - b2))
       - ((1 - a) * a2 + a * (1 - b2)) * (b * (1 - a2) + (1 - b) * b2)
       = (1 - a - b) * (1 - a2 - b2) := by constructive_ring
 
 /-- The binary symmetric channel (s = 2p): the union rule on 2p is the parity rule on p. -/
-theorem bsc_from_union (p q : Rat) : circK (-1) (2 * p) (2 * q) = 2 * circK (-2) p q := by
+theorem bsc_from_union (p q : Moves.Fraction) : circK (-1) (2 * p) (2 * q) = 2 * circK (-2) p q := by
   unfold circK; constructive_ring
 
 /-- The Z-channel (b = 0): its crossover composes by the union rule. -/
-theorem z_cascade (a a2 : Rat) : (1 - a) * a2 + a * (1 - 0) = circK (-1) a a2 := by
+theorem z_cascade (a a2 : Moves.Fraction) : (1 - a) * a2 + a * (1 - 0) = circK (-1) a a2 := by
   unfold circK; constructive_ring
 
 end InformationFull

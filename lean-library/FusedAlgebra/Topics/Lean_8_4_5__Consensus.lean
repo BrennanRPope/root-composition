@@ -6,7 +6,7 @@
 
   STATUS: core Lean 4 only (no mathlib), no `sorry`. Checked with Lean 4.24.0:
       lean ConsensusFused.lean
-  Uses core `Rat`, `grind` for ring arithmetic, `omega` for whole numbers and
+  Uses core `Moves.Fraction`, `constructive_arith` for ring arithmetic, `constructive_linarith_cases` for whole numbers and
   `decide +kernel` for exact rational checks.
 
   The circle operation (called weighted mult-add before 1.0):  a ◯[k] b = a + b + k·a·b.
@@ -19,6 +19,7 @@
 
   LIBRARY NOTE: in the shared library the circle operation, the circle operation with dial k and the weighted power (circK, wpow) come from FusedAlgebra.Lean_0_1__Base; the local copies were removed.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_5_4__InformationTheory
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -34,9 +35,9 @@ open CircleOp
 
 -- `mpow_lift` (The circle power climbs the cube): same statement as `InfoFused.climb`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem mpow_lift1 (a : Rat) (n : Nat) : 1 + wpow 1 a n = pw (1 + a) n := by
+theorem mpow_lift1 (a : Moves.Fraction) (n : Nat) : 1 + wpow 1 a n = pw (1 + a) n := by
   have h := InfoFused.climb 1 a n
-  simp only [Rat.one_mul] at h; exact h
+  simp only [OrderedFieldFacts.one_mul] at h; exact h
 
 /-! ## 1. Proof of work: depth is a circle power, 1/2 is the identity
 
@@ -45,13 +46,13 @@ theorem mpow_lift1 (a : Rat) (n : Nat) : 1 + wpow 1 a n = pw (1 + a) n := by
 -/
 
 /-- The step a = r − 1 written without division. -/
-theorem step_formula (q : Rat) (h : q ≠ 1) : (q / (1 - q) - 1) * (1 - q) = 2 * q - 1 := by
-  have h1 : (1 - q) ≠ 0 := by grind
-  have : q / (1 - q) * (1 - q) = q := Rat.div_mul_cancel h1
+theorem step_formula (q : Moves.Fraction) (h : q ≠ 1) : (q / (1 - q) - 1) * (1 - q) = 2 * q - 1 := by
+  have h1 : (1 - q) ≠ 0 := by constructive_arith
+  have : q / (1 - q) * (1 - q) = q := OrderedFieldFacts.div_mul_cancel h1
   constructive_linarith
 
 /-- At the 51% line the step is exactly the circle-operation identity. -/
-theorem half_is_identity : (1/2 : Rat) / (1 - 1/2) - 1 = 0 := by decide +kernel
+theorem half_is_identity : (1/2 : Moves.Fraction) / (1 - 1/2) - 1 = 0 := by decide +kernel
 
 /-- Powers of the identity do nothing: at q = 1/2 waiting more blocks buys no security. -/
 theorem depth_useless (n : Nat) : wpow 1 0 n = 0 := by
@@ -84,18 +85,18 @@ theorem one_quorum (n f : Nat) (h : 2 * f < n) : n - f > f := by constructive_li
   goes bad on the top two layers.
 -/
 
-def maj3 (p : Rat) : Rat := p^3 + 3 * p^2 * (1 - p)
+def maj3 (p : Moves.Fraction) : Moves.Fraction := p^3 + 3 * p^2 * (1 - p)
 
-theorem layers_sum (p : Rat) :
+theorem layers_sum (p : Moves.Fraction) :
     (1 - p)^3 + 3 * p * (1 - p)^2 + 3 * p^2 * (1 - p) + p^3 = 1 := by constructive_ring
-theorem maj3_closed (p : Rat) : maj3 p = 3 * p^2 - 2 * p^3 := by unfold maj3; constructive_ring
+theorem maj3_closed (p : Moves.Fraction) : maj3 p = 3 * p^2 - 2 * p^3 := by unfold maj3; constructive_ring
 theorem maj3_half : maj3 (1/2) = 1/2 := by decide +kernel
-theorem maj3_mirror (p : Rat) : maj3 (1 - p) = 1 - maj3 p := by unfold maj3; constructive_ring
+theorem maj3_mirror (p : Moves.Fraction) : maj3 (1 - p) = 1 - maj3 p := by unfold maj3; constructive_ring
 /-- The pull toward 0 below 1/2 and toward 1 above it. -/
-theorem maj3_drift (p : Rat) : maj3 p - p = -(p * (1 - p) * (1 - 2 * p)) := by unfold maj3; constructive_ring
-theorem maj3_shrinks (p : Rat) (h0 : 0 < p) (h1 : p < 1/2) : maj3 p < p := by
-  have hp : 0 < p * (1 - p) := Rat.mul_pos h0 (by constructive_linarith)
-  have hq : 0 < p * (1 - p) * (1 - 2 * p) := Rat.mul_pos hp (by constructive_linarith)
+theorem maj3_drift (p : Moves.Fraction) : maj3 p - p = -(p * (1 - p) * (1 - 2 * p)) := by unfold maj3; constructive_ring
+theorem maj3_shrinks (p : Moves.Fraction) (h0 : 0 < p) (h1 : p < 1/2) : maj3 p < p := by
+  have hp : 0 < p * (1 - p) := OrderedFieldFacts.mul_pos h0 (by constructive_linarith)
+  have hq : 0 < p * (1 - p) * (1 - 2 * p) := OrderedFieldFacts.mul_pos hp (by constructive_linarith)
   have := maj3_drift p
   constructive_linarith
 
@@ -107,21 +108,22 @@ theorem maj3_shrinks (p : Rat) (h0 : 0 < p) (h1 : p < 1/2) : maj3 p < p := by
   corner square s1·s2, never negative.
 -/
 
-theorem sybil_corner (s1 s2 : Rat) : (1 + s1) * (1 + s2) - (1 + (s1 + s2)) = s1 * s2 := by constructive_ring
-theorem sybil_gain (s1 s2 : Rat) (h1 : 0 ≤ s1) (h2 : 0 ≤ s2) :
+theorem sybil_corner (s1 s2 : Moves.Fraction) : (1 + s1) * (1 + s2) - (1 + (s1 + s2)) = s1 * s2 := by constructive_ring
+theorem sybil_gain (s1 s2 : Moves.Fraction) (h1 : 0 ≤ s1) (h2 : 0 ≤ s2) :
     1 + (s1 + s2) ≤ (1 + s1) * (1 + s2) := by
-  have := Rat.mul_nonneg h1 h2; constructive_linarith
+  have := OrderedFieldFacts.mul_nonneg h1 h2; constructive_linarith
 
 /-- An additive weight is split-proof: n equal accounts weigh what one does. -/
-theorem additive_split (f : Rat → Rat) (hf : ∀ a b, f (a + b) = f a + f b) (s : Rat) :
-    ∀ n : Nat, f ((n : Rat) * s) = (n : Rat) * f s := by
-  have h0 : f 0 = 0 := by have := hf 0 0; grind
+theorem additive_split (f : Moves.Fraction → Moves.Fraction) (hf : ∀ a b, f (a + b) = f a + f b) (s : Moves.Fraction) :
+    ∀ n : Nat, f ((n : Moves.Fraction) * s) = (n : Moves.Fraction) * f s := by
+  have h0 : f 0 = 0 := by have := hf 0 0; constructive_arith
   intro n
   induction n with
-  | zero => simp [h0]
+  | zero => rw [Lean.Grind.Semiring.natCast_zero, OrderedFieldFacts.zero_mul, OrderedFieldFacts.zero_mul, h0]
   | succ n ih =>
-    have : ((n + 1 : Nat) : Rat) * s = (n : Rat) * s + s := by push_cast; constructive_ring
-    rw [this, hf, ih]; push_cast; constructive_ring
+    have : ((n + 1 : Nat) : Moves.Fraction) * s = (n : Moves.Fraction) * s + s := by
+      rw [OrderedFieldFacts.natCast_add (α := Moves.Fraction), Lean.Grind.Semiring.natCast_one]; constructive_arith
+    rw [this, hf, ih, OrderedFieldFacts.natCast_add (α := Moves.Fraction), Lean.Grind.Semiring.natCast_one]; constructive_arith
 
 /-! ## 5. Candidate A fails: fusing stake with age
 
@@ -130,12 +132,12 @@ theorem additive_split (f : Rat → Rat) (hf : ∀ a b, f (a + b) = f a + f b) (
 -/
 
 /-- Coin age s·(1+t): the 20% attacker outweighs the 80% honest side. -/
-theorem coin_age_flip : (4/5 : Rat) * (1 + 1) < (1/5) * (1 + 10) := by decide +kernel
+theorem coin_age_flip : (4/5 : Moves.Fraction) * (1 + 1) < (1/5) * (1 + 10) := by decide +kernel
 /-- Fused exponent (1+s)^(1+t) − 1: the same flip, more strongly. -/
-theorem fused_age_flip : pw (1 + 4/5 : Rat) (1 + 1) - 1 < pw (1 + 1/5 : Rat) (1 + 10) - 1 := by
+theorem fused_age_flip : pw (1 + 4/5 : Moves.Fraction) (1 + 1) - 1 < pw (1 + 1/5 : Moves.Fraction) (1 + 10) - 1 := by
   decide +kernel
 /-- Plain stake keeps the honest majority. -/
-theorem linear_keeps : (1/5 : Rat) < 4/5 := by decide +kernel
+theorem linear_keeps : (1/5 : Moves.Fraction) < 4/5 := by decide +kernel
 
 /-! ## 6. Slashing and long-range attacks: k = −1 powers -/
 
@@ -147,23 +149,23 @@ theorem linear_keeps : (1/5 : Rat) < 4/5 := by decide +kernel
   a ◯ a.  Pietrzak's proof checks the two halves: (x^(2^m))^(2^n) = x^(2^(m+n)).
 -/
 
-def dbl : Nat → Rat → Rat
+def dbl : Nat → Moves.Fraction → Moves.Fraction
   | 0, a => a
   | n + 1, a => circ (dbl n a) (dbl n a)
 
-theorem dbl_lift (a : Rat) (n : Nat) : 1 + dbl n a = pw (1 + a) (2 ^ n) := by
+theorem dbl_lift (a : Moves.Fraction) (n : Nat) : 1 + dbl n a = pw (1 + a) (2 ^ n) := by
   induction n with
-  | zero => simp [dbl, pw]
+  | zero => simp [dbl, pw]; constructive_ring
   | succ n ih =>
     rw [dbl, circ_lift, ih, Nat.pow_succ, pw_mul]
-    simp [pw]
+    simp [pw] <;> constructive_ring
 
-theorem pietrzak_halves (x : Rat) (m n : Nat) : pw (pw x (2 ^ m)) (2 ^ n) = pw x (2 ^ (m + n)) := by
+theorem pietrzak_halves (x : Moves.Fraction) (m n : Nat) : pw (pw x (2 ^ m)) (2 ^ n) = pw x (2 ^ (m + n)) := by
   rw [Nat.pow_add, pw_mul]
 
 /-! ## 8. Energy, from published figures (TWh per year) -/
 
 /-- Ethereum before the Merge ~23 TWh, after ~0.0026 TWh (CCRI 2022): over 99.98% less. -/
-theorem merge_cut : (23 - 26/10000 : Rat) / 23 > 9998/10000 := by decide +kernel
+theorem merge_cut : (23 - 26/10000 : Moves.Fraction) / 23 > 9998/10000 := by decide +kernel
 
 end ConsensusFused

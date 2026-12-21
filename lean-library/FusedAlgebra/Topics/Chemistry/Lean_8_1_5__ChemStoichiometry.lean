@@ -20,6 +20,7 @@
   Merged at Topics/Chemistry/Lean_8_1_5__ChemStoichiometry; it now uses Base's ◯. Two exact twins removed
   (see the LIBRARY comments).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 
 namespace ChemStoichiometry
@@ -28,22 +29,22 @@ open CircleOp
 open scoped CircleOp
 
 /-- Two steps: overall loss is the k = −1 circle operation of the step losses. -/
-theorem loss_two (l1 l2 : Rat) : 1 - (1 - l1) * (1 - l2) = circK (-1) l1 l2 := by
+theorem loss_two (l1 l2 : Moves.Fraction) : 1 - (1 - l1) * (1 - l2) = circK (-1) l1 l2 := by
   rw [circK_either]
 
 /-- n equal steps: overall loss 1 − (1 − ℓ)^n is the k = −1 power. -/
-theorem loss_n (l : Rat) (n : Nat) : 1 - (1 - l) ^ n = wpow (-1) l n := by
+theorem loss_n (l : Moves.Fraction) (n : Nat) : 1 - (1 - l) ^ n = wpow (-1) l n := by
   rw [wpow_neg_one]
 
 -- LIBRARY: yield_lift (The lift: yields are 1 − loss and multiply) was an exact twin of InfoFused.survival and is removed.
 
 /-- Losses compose in any grouping (associativity of the fold). -/
-theorem loss_assoc (a b c : Rat) : circK (-1) (circK (-1) a b) c = circK (-1) a (circK (-1) b c) :=
+theorem loss_assoc (a b c : Moves.Fraction) : circK (-1) (circK (-1) a b) c = circK (-1) a (circK (-1) b c) :=
   circK_assoc (-1) a b c
 
 /-- Ten steps at 90%: (9/10)^10 overall, so 1 − (9/10)^10 is lost. -/
-theorem ten_steps : wpow (-1) (1/10 : Rat) 10 = 1 - (9/10) ^ 10 := by
-  rw [← loss_n]; grind
+theorem ten_steps : wpow (-1) (1/10 : Moves.Fraction) 10 = 1 - (9/10) ^ 10 := by
+  rw [← loss_n]; constructive_arith
 
 /-- Depth of a balanced coupling tree on 2^d fragments is d; a linear chain on n fragments has depth n − 1. -/
 def treeDepth (d : Nat) : Nat := d
@@ -52,14 +53,14 @@ def chainDepth (n : Nat) : Nat := n - 1
 theorem eight_fragments : treeDepth 3 = 3 ∧ chainDepth 8 = 7 := ⟨rfl, rfl⟩
 
 /-- A two-isotope atom's polynomial p + q x; two atoms multiply to p² + 2pq x + q² x². -/
-theorem two_atoms (p q x : Rat) : (p + q * x) * (p + q * x) = p * p + 2 * p * q * x + q * q * x * x := by
-  grind
+theorem two_atoms (p q x : Moves.Fraction) : (p + q * x) * (p + q * x) = p * p + 2 * p * q * x + q * q * x * x := by
+  constructive_arith
 
 /-- Chlorine at 3 : 1: Cl₂ is 9 : 6 : 1. -/
-theorem chlorine_961 (x : Rat) : (3 + x) * (3 + x) = 9 + 6 * x + x * x := by grind
+theorem chlorine_961 (x : Moves.Fraction) : (3 + x) * (3 + x) = 9 + 6 * x + x * x := by constructive_arith
 
 /-- Bromine at 1 : 1: Br₂ is 1 : 2 : 1. -/
-theorem bromine_121 (x : Rat) : (1 + x) * (1 + x) = 1 + 2 * x + x * x := by grind
+theorem bromine_121 (x : Moves.Fraction) : (1 + x) * (1 + x) = 1 + 2 * x + x * x := by constructive_arith
 
 -- LIBRARY: any_heavy (At least one heavy atom among n: 1 − (1 − p)^n, the k = −1 power of p) was an exact twin of loss_n, earlier in this file and is removed.
 
@@ -67,8 +68,8 @@ theorem bromine_121 (x : Rat) : (1 + x) * (1 + x) = 1 + 2 * x + x * x := by grin
 theorem mediant_between (a b c d : Nat) (h : a * d < c * b) :
     a * (b + d) < (a + c) * b ∧ (a + c) * d < c * (b + d) := by
   constructor
-  · rw [Nat.mul_add, Nat.add_mul]; omega
-  · rw [Nat.add_mul, Nat.mul_add]; omega
+  · rw [Nat.mul_add, Nat.add_mul]; constructive_linarith_cases
+  · rw [Nat.add_mul, Nat.mul_add]; constructive_linarith_cases
 
 /-- Fe₃O₄ = FeO + Fe₂O₃: Fe:O 3:4 from 1:1 and 2:3. -/
 theorem magnetite : (1 + 2, 1 + 3) = (3, 4) := rfl

@@ -696,6 +696,14 @@ number on this page.
   organic chemistry, biochemistry and stoichiometry read the thermodynamics or information-theory pages and move
   with that family; the consensus page reads the information-theory page too. The Lean wrappers page, which many
   proof-language pages read, stays on core Lean's fractions for now.
+- **The information-theory family, together** (1247 → 493). Twenty-three pages that share definitions moved at once:
+  information theory (7.5.4) and the full information page, thermodynamics, statistics, measure and probability,
+  graph theory, game theory, consensus, the quantum-noise and entropy-noise pages, relativity, twisted boosts,
+  electromagnetism, the general-relativity bridges, the diamond lattice, the point processes, and the chemistry
+  pages on gases, rates, acids, electrochemistry, organic chemistry, biochemistry and stoichiometry. New:
+  `OrderedFieldFacts.div_lt_of_lt_mul` (a < b·c with c > 0 gives a / c < b). Steps that used core Lean's
+  simplifier facts about fractions now finish with the ring prover; casts of whole numbers go through
+  `OrderedFieldFacts.natCast_add`, `natCast_inj` and `natCast_pos`.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.
