@@ -1,0 +1,15 @@
+== S: the running masses' ratio at a shared scale against the rule's 206.77032 ==
+  mu = 1e-03 MeV: coupling 1/137.04; running ratio 210.5362; rule off by -17887 per million
+  mu = 1e+00 MeV: coupling 1/136.89; running ratio 210.6313; rule off by -18331 per million
+  mu = 1e+03 MeV: coupling 1/134.95; running ratio 210.7859; rule off by -19050 per million
+  mu = 1e+06 MeV: coupling 1/130.68; running ratio 211.0324; rule off by -20196 per million
+  mu = 1e+09 MeV: coupling 1/126.28; running ratio 211.3159; rule off by -21511 per million
+  mu = 1e+12 MeV: coupling 1/121.88; running ratio 211.6398; rule off by -23008 per million
+  mu = 1e+15 MeV: coupling 1/117.48; running ratio 212.0134; rule off by -24730 per million
+  mu = 1e+18 MeV: coupling 1/113.08; running ratio 212.4490; rule off by -26730 per million
+  mu = 1e+21 MeV: coupling 1/108.69; running ratio 212.9636; rule off by -29082 per million
+  mu = 1e+22 MeV: coupling 1/107.22; running ratio 213.1565; rule off by -29960 per million
+  closest: mu = 1e-03 MeV, off by -17887 per million (needed within 1) -> FAILS: no shared scale works; kept as a bound
+
+== L: a length from the balance ==
+  round 81's radius, (count pi / (8 pi tension))^(1/3) grid cells, needs the tension in physical units; the theory fixes the wall mass only as a proposal with no value -> FAILS: no length without a number put in
