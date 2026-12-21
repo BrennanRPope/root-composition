@@ -42,6 +42,7 @@
   the result back. The statement is unchanged. No exact twins.
 -/
 import FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 namespace CounterexampleMap
 open CircleOp
@@ -165,7 +166,7 @@ theorem two_exponent_not_multiple {p v : Nat} (hp : IsPrime p) (h5 : 5 ≤ p) :
   have h8n : p ∣ 2 * (2 * 2) := by
     have : ((8 : Nat) : Int) = 8 := rfl
     rw [← this] at h8
-    exact Int.natCast_dvd_natCast.mp h8
+    exact Int.ofNat_dvd.mp h8
   rcases euclid hp h8n with h | h
   · have := Nat.le_of_dvd (by decide) h; constructive_linarith_cases
   · rcases euclid hp h with h | h <;> (have := Nat.le_of_dvd (by decide) h; constructive_linarith_cases)

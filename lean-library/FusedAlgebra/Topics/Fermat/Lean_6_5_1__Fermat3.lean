@@ -113,14 +113,14 @@ theorem sum_mod3 (x y z : Int) (h : x^3 + y^3 = z^3) : (3 : Int) ∣ x + y - z :
 /-! ## 2. Integer gcd tools and "a coprime product of cubes is made of cubes" -/
 
 theorem dvd_of_dvd_mul_cop {k m n : Int} (hc : Int.gcd k m = 1) (h : k ∣ m * n) : k ∣ n := by
-  have := (Int.dvd_mul_gcd_iff_dvd_mul (k := k) (n := n) (m := m)).2 (by rwa [Int.mul_comm])
+  have := (WholeNumberFacts.Int.dvd_mul_gcd_iff_dvd_mul (k := k) (n := n) (m := m)).2 (by rwa [Int.mul_comm])
   rwa [hc, Int.natCast_one, Int.mul_one] at this
 
 theorem cop_symm {a b : Int} (h : Int.gcd a b = 1) : Int.gcd b a = 1 := by
-  rwa [Int.gcd_comm]
+  rwa [WholeNumberFacts.Int.gcd_comm]
 
 theorem cop_of_dvd_left {a b d : Int} (h : Int.gcd a b = 1) (hd : d ∣ a) : Int.gcd d b = 1 := by
-  rw [Int.gcd_eq_one_iff] at h ⊢
+  rw [WholeNumberFacts.Int.gcd_eq_one_iff] at h ⊢
   exact fun c hc hb => h c (Int.dvd_trans hc hd) hb
 
 theorem cop_of_dvd_right {a b d : Int} (h : Int.gcd a b = 1) (hd : d ∣ b) : Int.gcd a d = 1 :=
@@ -128,7 +128,7 @@ theorem cop_of_dvd_right {a b d : Int} (h : Int.gcd a b = 1) (hd : d ∣ b) : In
 
 theorem cop_mul_right {a b c : Int} (h1 : Int.gcd a b = 1) (h2 : Int.gcd a c = 1) :
     Int.gcd a (b * c) = 1 := by
-  rw [Int.gcd_mul_right_right_of_gcd_eq_one h1, h2]
+  rw [WholeNumberFacts.Int.gcd_mul_right_right_of_gcd_eq_one h1, h2]
 
 theorem cop_mul_left {a b c : Int} (h1 : Int.gcd a c = 1) (h2 : Int.gcd b c = 1) :
     Int.gcd (a * b) c = 1 :=
@@ -136,19 +136,19 @@ theorem cop_mul_left {a b c : Int} (h1 : Int.gcd a c = 1) (h2 : Int.gcd b c = 1)
 
 theorem cop_of_pow {a b : Int} {n : Nat} (hn : n ≠ 0) (h : Int.gcd (a^n) (b^n) = 1) :
     Int.gcd a b = 1 := by
-  rw [Int.pow_gcd_pow] at h
+  rw [WholeNumberFacts.Int.pow_gcd_pow] at h
   rcases Nat.pow_eq_one.1 h with h | h
   · exact h
   · exact absurd h hn
 
 theorem cop_two_of_odd {a : Int} (h : a % 2 = 1) : Int.gcd 2 a = 1 := by
-  rw [Int.gcd_eq_one_iff]
+  rw [WholeNumberFacts.Int.gcd_eq_one_iff]
   intro c h2 ha
   have e : (1 : Int) = a - 2 * (a / 2) := by omega
   rw [e]; exact Int.dvd_sub ha (Int.dvd_mul_of_dvd_left h2)
 
 theorem cop_three {a : Int} (h : a % 3 ≠ 0) : Int.gcd 3 a = 1 := by
-  rw [Int.gcd_eq_one_iff]
+  rw [WholeNumberFacts.Int.gcd_eq_one_iff]
   intro c h3 ha
   have : a % 3 = 1 ∨ a % 3 = 2 := by omega
   rcases this with e | e
@@ -174,10 +174,10 @@ theorem three_dvd_of_cube {x : Int} (h : (3 : Int) ∣ x^3) : (3 : Int) ∣ x :=
 /-- If a coprime product a·b is a cube, then a is a cube. -/
 theorem cube_of_mul_cop {a b c : Int} (h : a * b = c^3) (hc : Int.gcd a b = 1) :
     ∃ d : Int, a = d^3 := by
-  have h1 : Int.gcd (a^3) (c^3) = (Int.gcd a c)^3 := Int.pow_gcd_pow
+  have h1 : Int.gcd (a^3) (c^3) = (Int.gcd a c)^3 := WholeNumberFacts.Int.pow_gcd_pow
   have h2 : Int.gcd (a^3) (c^3) = a.natAbs := by
     have e1 : a^3 = a * a^2 := by constructive_arith
-    rw [← h, e1, Int.gcd_mul_left, Int.gcd_pow_left_of_gcd_eq_one hc, Nat.mul_one]
+    rw [← h, e1, WholeNumberFacts.Int.gcd_mul_left, WholeNumberFacts.Int.gcd_pow_left_of_gcd_eq_one hc, Nat.mul_one]
   rw [h2] at h1
   have h3 : (a.natAbs : Int) = (Int.gcd a c : Int)^3 := by rw [h1, Int.natCast_pow]
   rcases Int.natAbs_eq a with e | e
@@ -515,7 +515,7 @@ theorem norm_one {n p q c : Int} (hn : 0 ≤ n) (h : p^2 + 3*q^2 = c^3)
     rw [this] at h2
     exact dvd_of_dvd_mul_cop hn2 (dvd_of_dvd_mul_cop hn2 h2)
   have hq2 : Int.gcd n (q^2) = 1 :=
-    cop_of_dvd_left (Int.pow_gcd_pow_of_gcd_eq_one (k := 2) (l := 2) hpq) hp2
+    cop_of_dvd_left (WholeNumberFacts.Int.pow_gcd_pow_of_gcd_eq_one (k := 2) (l := 2) hpq) hp2
   have h12 : n ∣ 12 := by
     rw [Int.mul_comm] at h3; exact dvd_of_dvd_mul_cop hq2 h3
   have h3' : n ∣ 3 := by
@@ -539,7 +539,7 @@ theorem norm_one {n p q c : Int} (hn : 0 ≤ n) (h : p^2 + 3*q^2 = c^3)
       exact ⟨3 * c'^3 - p'^2, by
         have : (3*p')^2 + 3*q^2 = (3*c')^3 := by rw [← hp', ← hc']; exact h
         constructive_arith⟩
-    have : (3 : Nat) ∣ Int.gcd p q := Int.dvd_gcd ⟨p', hp'⟩ hq
+    have : (3 : Nat) ∣ Int.gcd p q := WholeNumberFacts.Int.dvd_gcd ⟨p', hp'⟩ hq
     rw [hpq] at this
     exact absurd this (by decide)
 
@@ -646,12 +646,12 @@ theorem cube_ne_zero {w : Int} (h : w ≠ 0) : w^3 ≠ 0 := fun e => h (eq_zero_
 theorem cop_of_cubes {x y z : Int} (heq : x^3 + y^3 + z^3 = 0) (hxy : Int.gcd x y = 1) :
     Int.gcd y z = 1 := by
   have h1 : ((Int.gcd y z : Int))^3 ∣ x^3 := by
-    have a := Int.pow_dvd_pow_iff (n := 3) (by decide) |>.2 (Int.gcd_dvd_left y z)
-    have b := Int.pow_dvd_pow_iff (n := 3) (by decide) |>.2 (Int.gcd_dvd_right y z)
+    have a := Int.pow_dvd_pow_iff (n := 3) (by decide) |>.2 (WholeNumberFacts.Int.gcd_dvd_left y z)
+    have b := Int.pow_dvd_pow_iff (n := 3) (by decide) |>.2 (WholeNumberFacts.Int.gcd_dvd_right y z)
     have : x^3 = -(y^3 + z^3) := by constructive_arith
     rw [this]; exact Int.dvd_neg.2 (Int.dvd_add a b)
   have h2 := (Int.pow_dvd_pow_iff (by decide)).1 h1
-  have : Int.gcd y z ∣ Int.gcd x y := Int.dvd_gcd h2 (Int.gcd_dvd_left y z)
+  have : Int.gcd y z ∣ Int.gcd x y := WholeNumberFacts.Int.dvd_gcd h2 (WholeNumberFacts.Int.gcd_dvd_left y z)
   rw [hxy] at this
   exact Nat.dvd_one.1 this
 
@@ -673,7 +673,7 @@ theorem sol_rot {x y z : Int} (hs : Sol x y z) : Sol y z x := by
 theorem odd_of_cop_even {x z : Int} (h : Int.gcd x z = 1) (hz : z % 2 = 0) : x % 2 = 1 := by
   apply Decidable.byContradiction; intro hx
   have : (2 : Nat) ∣ Int.gcd x z :=
-    Int.dvd_gcd (Int.dvd_of_emod_eq_zero (by omega)) (Int.dvd_of_emod_eq_zero hz)
+    WholeNumberFacts.Int.dvd_gcd (Int.dvd_of_emod_eq_zero (by omega)) (Int.dvd_of_emod_eq_zero hz)
   rw [h] at this; exact absurd this (by decide)
 
 /-- Some entry of a primitive solution is even. -/
@@ -710,7 +710,7 @@ theorem par_ab {a b : Int} (h : (a^3 - 9*a*b^2 + (3*a^2*b - 3*b^3)) % 2 = 1) : (
 
 theorem cop_of_param {a b p q : Int} (hpq : Int.gcd p q = 1) (hp : p = a^3 - 9*a*b^2)
     (hq : q = 3*a^2*b - 3*b^3) : Int.gcd a b = 1 := by
-  rw [Int.gcd_eq_one_iff] at hpq ⊢
+  rw [WholeNumberFacts.Int.gcd_eq_one_iff] at hpq ⊢
   intro c ha hb
   apply hpq c
   · have : p = a * (a^2 - 9*b^2) := by rw [hp]; constructive_arith
@@ -738,7 +738,7 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
     grind
   have hz3 : z^3 = -(2 * p * (p^2 + 3*q^2)) := by grind
   have hpq : Int.gcd p q = 1 := by
-    rw [Int.gcd_eq_one_iff] at hxy ⊢
+    rw [WholeNumberFacts.Int.gcd_eq_one_iff] at hxy ⊢
     intro c hc1 hc2
     exact hxy c (by rw [hx]; exact Int.dvd_add hc1 hc2) (by rw [hy]; exact Int.dvd_sub hc1 hc2)
   have hpar : (p + q) % 2 = 1 := by omega
@@ -756,11 +756,11 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
     obtain ⟨r, hr⟩ := h3
     have hq3 : ¬ (3 : Int) ∣ q := by
       intro hq
-      have : (3 : Nat) ∣ Int.gcd p q := Int.dvd_gcd ⟨r, hr⟩ hq
+      have : (3 : Nat) ∣ Int.gcd p q := WholeNumberFacts.Int.dvd_gcd ⟨r, hr⟩ hq
       rw [hpq] at this; exact absurd this (by decide)
     have hsum' : 18 * r * (q^2 + 3*r^2) = (-z)^3 := by rw [← hsum, hr]; grind
     have hqr : Int.gcd q r = 1 := by
-      rw [Int.gcd_eq_one_iff] at hpq ⊢
+      rw [WholeNumberFacts.Int.gcd_eq_one_iff] at hpq ⊢
       intro c hc1 hc2
       exact hpq c (by rw [hr]; exact Int.dvd_mul_of_dvd_right hc2) hc1
     have hpar' : (q + r) % 2 = 1 := by omega
@@ -777,8 +777,8 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
         omega
       have cr : Int.gcd r (q^2 + 3*r^2) = 1 := by
         have : q^2 + 3*r^2 = q^2 + r * (3 * r) := by grind
-        rw [this, Int.gcd_add_mul_left_right]
-        exact Int.gcd_pow_right_of_gcd_eq_one (cop_symm hqr)
+        rw [this, WholeNumberFacts.Int.gcd_add_mul_left_right]
+        exact WholeNumberFacts.Int.gcd_pow_right_of_gcd_eq_one (cop_symm hqr)
       have : (18 : Int) * r = 2 * 3 * 3 * r := by grind
       rw [this]
       exact cop_mul_left (cop_mul_left (cop_mul_left c2 c3) c3) cr
@@ -794,13 +794,13 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
       rw [hw'] at h27; grind
     have o1 : (a - b) % 2 = 1 := by omega
     have o2 : (a + b) % 2 = 1 := by omega
-    have g1 : Int.gcd b (a - b) = 1 := by rw [Int.gcd_sub_self_right]; exact cop_symm hab
-    have g2 : Int.gcd b (a + b) = 1 := by rw [Int.gcd_add_self_right]; exact cop_symm hab
+    have g1 : Int.gcd b (a - b) = 1 := by rw [WholeNumberFacts.Int.gcd_sub_self_right]; exact cop_symm hab
+    have g2 : Int.gcd b (a + b) = 1 := by rw [WholeNumberFacts.Int.gcd_add_self_right]; exact cop_symm hab
     have c1 : Int.gcd (2 * b) (a - b) = 1 := cop_mul_left (cop_two_of_odd o1) g1
     have c2 : Int.gcd (2 * b) (a + b) = 1 := cop_mul_left (cop_two_of_odd o2) g2
     have c3 : Int.gcd (a - b) (a + b) = 1 := by
       have : a + b = (a - b) + 2 * b := by omega
-      rw [this, Int.gcd_self_add_right]; exact cop_symm c1
+      rw [this, WholeNumberFacts.Int.gcd_self_add_right]; exact cop_symm c1
     obtain ⟨⟨G, hG⟩, ⟨A, hA⟩, ⟨B, hB⟩⟩ := cube_of_mul3 hm c1 c2 c3
     refine ⟨B, -A, -G, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_⟩
     · intro e; rw [e] at hB; omega
@@ -810,7 +810,7 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
       rw [this] at hG; exact hb0 (by omega)
     · grind
     · have hBA : Int.gcd B A = 1 := cop_of_pow (n := 3) (by decide) (by rw [← hA, ← hB]; exact cop_symm c3)
-      rw [Int.gcd_eq_one_iff] at hBA ⊢
+      rw [WholeNumberFacts.Int.gcd_eq_one_iff] at hBA ⊢
       intro d h1 h2; exact hBA d h1 (Int.dvd_neg.1 h2)
     · apply measure_lt hx0 hy0
       have e1 : (B * -A * -G).natAbs ^ 3 = (2 * b * (a - b) * (a + b)).natAbs := by
@@ -845,10 +845,10 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
       have c2 := cop_two_of_odd hodd
       have cp : Int.gcd p (p^2 + 3*q^2) = 1 := by
         have : p^2 + 3*q^2 = 3*q^2 + p * p := by grind
-        rw [this, Int.gcd_add_mul_left_right]
+        rw [this, WholeNumberFacts.Int.gcd_add_mul_left_right]
         apply cop_mul_right
         · exact cop_symm (cop_three (fun e => h3 (Int.dvd_of_emod_eq_zero e)))
-        · exact Int.gcd_pow_right_of_gcd_eq_one hpq
+        · exact WholeNumberFacts.Int.gcd_pow_right_of_gcd_eq_one hpq
       exact cop_mul_left c2 cp
     obtain ⟨c, hc⟩ := cube_of_mul_cop' hsum hcop
     obtain ⟨w, hw⟩ := cube_of_mul_cop hsum hcop
@@ -865,15 +865,15 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
     have o2 : (a + 3 * b) % 2 = 1 := by omega
     have ga : Int.gcd a (3 * b) = 1 :=
       cop_mul_right (cop_symm (cop_three (fun e => ha3 (Int.dvd_of_emod_eq_zero e)))) hab
-    have g1 : Int.gcd a (a - 3 * b) = 1 := by rw [Int.gcd_self_sub_right]; exact ga
-    have g2 : Int.gcd a (a + 3 * b) = 1 := by rw [Int.gcd_self_add_right]; exact ga
+    have g1 : Int.gcd a (a - 3 * b) = 1 := by rw [WholeNumberFacts.Int.gcd_self_sub_right]; exact ga
+    have g2 : Int.gcd a (a + 3 * b) = 1 := by rw [WholeNumberFacts.Int.gcd_self_add_right]; exact ga
     have c1 : Int.gcd (2 * a) (a - 3 * b) = 1 := cop_mul_left (cop_two_of_odd o1) g1
     have c2 : Int.gcd (2 * a) (a + 3 * b) = 1 := cop_mul_left (cop_two_of_odd o2) g2
     have c3 : Int.gcd (a - 3 * b) (a + 3 * b) = 1 := by
       have : a + 3 * b = (a - 3 * b) + 2 * (3 * b) := by omega
-      rw [this, Int.gcd_self_add_right]
+      rw [this, WholeNumberFacts.Int.gcd_self_add_right]
       apply cop_mul_right (cop_symm (cop_two_of_odd o1))
-      rw [Int.gcd_sub_self_left]; exact ga
+      rw [WholeNumberFacts.Int.gcd_sub_self_left]; exact ga
     obtain ⟨⟨G, hG⟩, ⟨A, hA⟩, ⟨B, hB⟩⟩ := cube_of_mul3 hm c1 c2 c3
     refine ⟨A, B, -G, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_⟩
     · intro e; rw [e] at hA; omega
@@ -931,15 +931,15 @@ theorem no_sol : ∀ n : Nat, ∀ x y z : Int, (x * y * z).natAbs = n → ¬ Sol
 theorem primitive_of_sol {x y z : Int} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0)
     (h : x^3 + y^3 = z^3) :
     ∃ x' y' z' : Int, x' ≠ 0 ∧ y' ≠ 0 ∧ z' ≠ 0 ∧ x'^3 + y'^3 = z'^3 ∧ Int.gcd x' y' = 1 := by
-  have hg : 0 < Int.gcd x y := Int.gcd_pos_of_ne_zero_left y hx
+  have hg : 0 < Int.gcd x y := WholeNumberFacts.Int.gcd_pos_of_ne_zero_left y hx
   generalize hgd : Int.gcd x y = g at hg
-  have hdx : (g : Int) ∣ x := hgd ▸ Int.gcd_dvd_left x y
-  have hdy : (g : Int) ∣ y := hgd ▸ Int.gcd_dvd_right x y
+  have hdx : (g : Int) ∣ x := hgd ▸ WholeNumberFacts.Int.gcd_dvd_left x y
+  have hdy : (g : Int) ∣ y := hgd ▸ WholeNumberFacts.Int.gcd_dvd_right x y
   obtain ⟨x', hx'⟩ := hdx
   obtain ⟨y', hy'⟩ := hdy
   have hg0 : (g : Int) ≠ 0 := by constructive_linarith_cases
   have hcop : Int.gcd x' y' = 1 := by
-    have := Int.gcd_ediv_gcd_ediv_gcd (i := x) (j := y) (by constructive_linarith_cases)
+    have := WholeNumberFacts.Int.gcd_ediv_gcd_ediv_gcd (i := x) (j := y) (by constructive_linarith_cases)
     rw [hgd] at this
     rwa [hx', hy', Int.mul_ediv_cancel_left _ hg0, Int.mul_ediv_cancel_left _ hg0] at this
   have hz3 : z^3 = (g : Int)^3 * (x'^3 + y'^3) := by rw [← h, hx', hy']; constructive_arith
@@ -994,16 +994,16 @@ theorem gcd_factors {x y : Int} (h : Int.gcd x y = 1) :
     Int.gcd (x + y) (x^2 - x*y + y^2) = 1 ∨ Int.gcd (x + y) (x^2 - x*y + y^2) = 3 := by
   have e : x^2 - x*y + y^2 = (-3) * (x*y) + (x + y) * (x + y) := by constructive_arith
   have c1 : Int.gcd (x + y) x = 1 := by
-    have := Int.gcd_self_add_right x y
+    have := WholeNumberFacts.Int.gcd_self_add_right x y
     exact cop_symm (this.trans h)
   have c2 : Int.gcd (x + y) y = 1 := by
-    have := Int.gcd_add_self_right y x
+    have := WholeNumberFacts.Int.gcd_add_self_right y x
     exact cop_symm (this.trans (cop_symm h))
   have c3 : Int.gcd (x + y) (x * y) = 1 := cop_mul_right c1 c2
-  rw [e, Int.gcd_add_mul_left_right, Int.gcd_mul_left_right_of_gcd_eq_one c3]
-  have hd : Int.gcd (x + y) (-3) ∣ 3 := Int.gcd_dvd_natAbs_right _ _
+  rw [e, WholeNumberFacts.Int.gcd_add_mul_left_right, WholeNumberFacts.Int.gcd_mul_left_right_of_gcd_eq_one c3]
+  have hd : Int.gcd (x + y) (-3) ∣ 3 := WholeNumberFacts.Int.gcd_dvd_natAbs_right _ _
   have hle := Nat.le_of_dvd (by decide) hd
-  have : Int.gcd (x + y) (-3) ≠ 0 := Int.gcd_ne_zero_right (by decide)
+  have : Int.gcd (x + y) (-3) ≠ 0 := WholeNumberFacts.Int.gcd_ne_zero_right (by decide)
   have : Int.gcd (x + y) (-3) ≠ 2 := fun e => by rw [e] at hd; exact absurd hd (by decide)
   omega
 
@@ -1033,7 +1033,7 @@ theorem exactly_one_three {x y z : Int} (h : x^3 + y^3 = z^3) (hxy : Int.gcd x y
     exact cop_of_cubes heq' (cop_symm hxy)
   have no2 : ∀ a b : Int, Int.gcd a b = 1 → (3 : Int) ∣ a → (3 : Int) ∣ b → False := by
     intro a b hab ha hb
-    have : (3 : Nat) ∣ Int.gcd a b := Int.dvd_gcd ha hb
+    have : (3 : Nat) ∣ Int.gcd a b := WholeNumberFacts.Int.dvd_gcd ha hb
     rw [hab] at this; exact absurd this (by decide)
   have zn : (3 : Int) ∣ z → (3 : Int) ∣ -z := fun h => Int.dvd_neg.2 h
   rcases three_dvd_mul h3 with h1 | h1

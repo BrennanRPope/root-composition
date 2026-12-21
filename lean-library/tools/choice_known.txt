@@ -85,14 +85,7 @@ Fermat3.Eis.cube_of_cop
 Fermat3.Eis.div_rem
 Fermat3.Eis.even_cube_root
 Fermat3.case1
-Fermat3.cop_mul_left
-Fermat3.cop_mul_right
 Fermat3.cop_of_cubes
-Fermat3.cop_of_dvd_left
-Fermat3.cop_of_dvd_right
-Fermat3.cop_of_param
-Fermat3.cop_of_pow
-Fermat3.cop_symm
 Fermat3.cop_three
 Fermat3.cop_two_of_odd
 Fermat3.cube_mod2
@@ -103,7 +96,6 @@ Fermat3.cube_ne_two
 Fermat3.cube_of_mul3
 Fermat3.cube_of_mul_cop
 Fermat3.cube_of_mul_cop'
-Fermat3.dvd_of_dvd_mul_cop
 Fermat3.exactly_one_three
 Fermat3.flt3
 Fermat3.flt3_circ
@@ -121,7 +113,6 @@ Fermat3.primitive_of_sol
 Fermat3.sol_cop
 Fermat3.sol_even
 Fermat3.sol_rot
-Fermat3.sol_swap
 Fermat3.step
 Fermat3.sum_mod3
 Fermat3.three_dvd_mul

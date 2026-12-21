@@ -721,6 +721,14 @@ number on this page.
   Fermat page is decided part by part, and its contradiction steps use `Decidable.byContradiction`; the page's
   remaining steps wait on gcd facts from `WholeNumberFacts`. Two single steps: the algebraic joint's wall step and
   the fuzzy Griffiths membership `ones ∈ signs` no longer go through core Lean's whole-number order package.
+- **The gcd of signed whole numbers** (315 → 306). `WholeNumberFacts` gained a sixth section: core Lean's facts
+  about `Int.gcd` (it divides both, common divisors divide it, coprimality through products and powers, the gcd of
+  powers, of products with a common factor, and of the two numbers divided by their gcd, adding a multiple keeps
+  it) proved again from the whole-number ones, with core's names and arguments, so a page changes `Int.x` into
+  `WholeNumberFacts.Int.x`. Every one rests on propext and Quot.sound at most. Two whole-number facts came with them:
+  the gcd of k-th powers is the k-th power of the gcd, and a common factor comes out of the gcd. The Fermat pages
+  now use them; the n = 3 descent's remaining steps still lean on the integer decision procedure's handling of
+  remainders and are the next work there.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

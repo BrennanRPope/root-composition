@@ -26,6 +26,7 @@
   LIBRARY NOTE: copied from fermat/lean/FermatRoute.lean (Nov 25) as Topics/Fermat/Lean_6_5_1__FermatRoute.
 -/
 import FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat4
 import FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -57,7 +58,7 @@ theorem prime_dvd_of_dvd_pow {q : Nat} (hq : IsPrime q) {x : Int} :
 /-- Two nonzero Ints with no common prime factor are coprime. -/
 theorem gcd_one_of_no_prime {a c : Int} (ha : a ≠ 0)
     (H : ∀ q, IsPrime q → (q : Int) ∣ a → (q : Int) ∣ c → False) : Int.gcd a c = 1 := by
-  have hpos : 0 < Int.gcd a c := Int.gcd_pos_of_ne_zero_left c ha
+  have hpos : 0 < Int.gcd a c := WholeNumberFacts.Int.gcd_pos_of_ne_zero_left c ha
   by_cases h1 : Int.gcd a c = 1
   · exact h1
   · obtain ⟨q, hq, hqd⟩ := CircleOp.Cube.exists_prime_factor (Int.gcd a c) (by omega)
@@ -117,7 +118,7 @@ theorem frey_normalize_cop {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : In
   have hb0 : b ≠ 0 := fun e => habc (by rw [e]; simp)
   have hac : Int.gcd a c = 1 := cop_left ha0 hcop h hp1
   have hbc : Int.gcd b c = 1 :=
-    cop_left hb0 (by rw [Int.gcd_comm]; exact hcop) (by constructive_linarith) hp1
+    cop_left hb0 (by rw [WholeNumberFacts.Int.gcd_comm]; exact hcop) (by constructive_linarith) hp1
   have ha := int_pow_emod_two a hp1
   have hb := int_pow_emod_two b hp1
   have hc := int_pow_emod_two c hp1
@@ -143,7 +144,7 @@ theorem frey_normalize_cop {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : In
       normalize_core' hp h2 h1 (o2 := -c) (by rw [hnc]; constructive_linarith)
     refine ⟨a', b', c', e1, e2, e3, ?_, ?_⟩
     · rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]; constructive_ring
-    · rw [gcd_natAbs_congr e5 e6, Int.gcd_comm]; exact hcop
+    · rw [gcd_natAbs_congr e5 e6, WholeNumberFacts.Int.gcd_comm]; exact hcop
   · obtain ⟨a', b', c', e1, e2, e3, e4, e5, e6⟩ :=
       normalize_core' hp h1 h2 (o2 := -c) (by rw [hnc]; constructive_linarith)
     refine ⟨a', b', c', e1, e2, e3, ?_, ?_⟩
