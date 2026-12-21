@@ -2941,6 +2941,28 @@ the 2/9 would follow from the quarks' charges with no reading left, and round 49
 shown to be the same thing (the two-slot piece as the "two"). T1's three crossing spots, the ring's 120° places, are a
 separate lead: the generations' spacing from two charges turning opposite ways.
 
+## Round 60: quark mixing as the up and down twist (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+
+The question, a working conjecture (taken up from the parked leads): the up-type and down-type quarks turn in
+opposite directions, and round 59 found their meeting twists the arm by two ninths across. Is quark mixing, the
+Cabibbo angle in particular, that twist read at the smallest scale, a torsion?
+
+**The rule, fixed before comparing (committed on its own before any comparison below).** The target is known: the
+Particle Data Group's |V_us| = sin θ_C = 0.22431 ± 0.00085 (2024), an angle of about 13°; it is inferred from decay
+rates through the Standard Model, so the comparison is unproven. A reading passes if its sin θ lies within twice the
+quoted uncertainty, 0.22261 to 0.22601. The readings, all from round 59's meeting of up with reversed down (one
+along, two ninths across), with nothing chosen:
+
+1. *M1, walked:* the twist turns the hand two ninths of a radian (axiom 8's proposal), θ = 2/9 rad.
+2. *M2, one straight step:* tan θ = 2/9.
+3. *M3, the tip's height on an arm of one:* sin θ = 2/9.
+4. *M4, the hands' relative turn per tick:* up and down turning +2/3 and −1/3 per tick differ by one per tick; in
+   radians θ = 1 rad, in turns a whole turn, θ = 0.
+
+While these were written the readings' sines were worked out roughly in the head, and so was one reading not on the
+list, the tangent of two ninths of a radian, which lands near the target. It is left off because it was found by
+looking; it will be reported, not counted. No script had been run.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
