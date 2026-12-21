@@ -131,18 +131,18 @@ theorem machinAngle_angle : HasAngle machinAngle 0 1 := by
   exact hasAngle_values y (by decide +kernel) (by decide +kernel)
 
 /-- **π/2** as a number: half of π. -/
-def halfPi : Bracket Rat := scale (1 / 2) pi
+def halfPi : Bracket Rat := scale (1 / 2) (pi (α := Rat))
 
 /-- π/2 is Machin's angle: at every step half of π's lower cut, 8·G(1/5) − 2·G(1/239), is a point of both. -/
 theorem halfPi_equal_machinAngle : halfPi ≈ machinAngle := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
-  have hp := scale_holds (1 / 2) (holds_lo pi n)
+  have hp := scale_holds (1 / 2) (holds_lo (pi (α := Rat)) n)
   have hA := holds_lo angleFifth n
   have hB : angleSmall.Holds n (angleSmall.hi n) := ⟨angleSmall.lo_le_hi n, OrderedFieldFacts.le_refl⟩
   have hY := add_holds (add_holds (add_holds hA hA) (add_holds hA hA)) (neg_holds hB)
   refine ⟨_, hp, ?_⟩
-  have e : (1 / 2 : Rat) * pi.lo n =
+  have e : (1 / 2 : Rat) * (pi (α := Rat)).lo n =
       angleFifth.lo n + angleFifth.lo n + (angleFifth.lo n + angleFifth.lo n) + -angleSmall.hi n := by
     show (1 / 2 : Rat) * machinLo n = 2 * greg (1 / 5 : Rat) (2 * n) + 2 * greg (1 / 5 : Rat) (2 * n) +
       (2 * greg (1 / 5 : Rat) (2 * n) + 2 * greg (1 / 5 : Rat) (2 * n)) + -(2 * greg (1 / 239 : Rat) (2 * n + 1))
@@ -158,17 +158,17 @@ theorem sin_halfPi_equal_one : sinOfNumber halfPi ≈ ofRat (1 : Rat) :=
   (hasAngle_congr (equal_symm halfPi_equal_machinAngle) machinAngle_angle).2
 
 /-- π is π/2 twice. -/
-theorem pi_equal_halfPi_add_halfPi : pi ≈ add halfPi halfPi := by
+theorem pi_equal_halfPi_add_halfPi : (pi (α := Rat)) ≈ add halfPi halfPi := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
-  have hp := scale_holds (1 / 2) (holds_lo pi n)
-  refine ⟨_, holds_lo pi n, ?_⟩
+  have hp := scale_holds (1 / 2) (holds_lo (pi (α := Rat)) n)
+  refine ⟨_, holds_lo (pi (α := Rat)) n, ?_⟩
   have := add_holds hp hp
-  rw [show (1 / 2 : Rat) * pi.lo n + 1 / 2 * pi.lo n = pi.lo n by constructive_linarith] at this
+  rw [show (1 / 2 : Rat) * (pi (α := Rat)).lo n + 1 / 2 * (pi (α := Rat)).lo n = (pi (α := Rat)).lo n by constructive_linarith] at this
   exact this
 
 /-- **cos π = −1 and sin π = 0**: at π cos reaches its lowest value and turns back up. -/
-theorem cos_pi_equal_neg_one : cosOfNumber pi ≈ ofRat (-1) ∧ sinOfNumber pi ≈ ofRat (0 : Rat) := by
+theorem cos_pi_equal_neg_one : cosOfNumber (pi (α := Rat)) ≈ ofRat (-1) ∧ sinOfNumber (pi (α := Rat)) ≈ ofRat (0 : Rat) := by
   have h := hasAngle_add (hasAngle_congr (equal_symm halfPi_equal_machinAngle) machinAngle_angle)
     (hasAngle_congr (equal_symm halfPi_equal_machinAngle) machinAngle_angle)
   exact hasAngle_congr (equal_symm pi_equal_halfPi_add_halfPi) (hasAngle_values h (by decide +kernel) (by decide +kernel))

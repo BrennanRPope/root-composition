@@ -52,13 +52,13 @@ end Generic
     N0 such that, for every fraction s inside π's step-n bracket and every N ≥ N0, the sum of the first N terms of
     exp's series at i·s is within ε of −1: its first part within ε of −1 and its second part within ε of 0. -/
 theorem exp_i_pi_add_one_equal_zero (ε : Rat) (hε : 0 < ε) :
-    ∃ n N0, ∀ s, pi.Holds n s → ∀ N, N0 ≤ N →
+    ∃ n N0, ∀ s, (pi (α := Rat)).Holds n s → ∀ N, N0 ≤ N →
       (-ε ≤ (expISum s N).re + 1 ∧ (expISum s N).re + 1 ≤ ε) ∧
       (-ε ≤ (expISum s N).im ∧ (expISum s N).im ≤ ε) := by
   obtain ⟨hc, hs⟩ := cos_pi_equal_neg_one
-  obtain ⟨n, hwc, hws⟩ := narrows_both (cosOfNumber pi) (sinOfNumber pi) ε hε
-  refine ⟨n, n + expStart (cutBound pi), fun s hsn N hN => ?_⟩
-  obtain ⟨⟨r1, r2⟩, ⟨i1, i2⟩⟩ := exp_i_series_lands_in_cos_sin_of_number pi hsn hN
+  obtain ⟨n, hwc, hws⟩ := narrows_both (cosOfNumber (pi (α := Rat))) (sinOfNumber (pi (α := Rat))) ε hε
+  refine ⟨n, n + expStart (cutBound (pi (α := Rat))), fun s hsn N hN => ?_⟩
+  obtain ⟨⟨r1, r2⟩, ⟨i1, i2⟩⟩ := exp_i_series_lands_in_cos_sin_of_number (pi (α := Rat)) hsn hN
   obtain ⟨c1, c2⟩ := (equal_ofRat_iff _ _).mp hc n
   obtain ⟨s1, s2⟩ := (equal_ofRat_iff _ _).mp hs n
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> constructive_linarith

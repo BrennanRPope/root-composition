@@ -46,6 +46,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace PiCircle
 open CircleOp
@@ -354,35 +355,101 @@ end OrderedField
   Lower: 16·(even sum at 1/5) − 4·(odd sum at 1/239); upper: the other way round.
   With 44 and 45 terms the two ends agree to 61 digits. -/
 
-def machinLo (N : Nat) : Rat := 16 * greg (1 / 5) (2 * N) - 4 * greg (1 / 239) (2 * N + 1)
-def machinHi (N : Nat) : Rat := 16 * greg (1 / 5) (2 * N + 1) - 4 * greg (1 / 239) (2 * N)
+section MachinBrackets
+open Lean.Grind
 
-theorem machin_lo_le_hi (N : Nat) : machinLo N ≤ machinHi N := by
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+/-- The lower end of the Machin bracket after N rounds, in any ordered field. -/
+def machinLo (N : Nat) : α := 16 * greg (1 / 5) (2 * N) - 4 * greg (1 / 239) (2 * N + 1)
+/-- The upper end of the Machin bracket after N rounds, in any ordered field. -/
+def machinHi (N : Nat) : α := 16 * greg (1 / 5) (2 * N + 1) - 4 * greg (1 / 239) (2 * N)
+
+/-- One over a whole number above zero lies between 0 and 1: 0 ≤ 1/(k + 1) ≤ 1. -/
+theorem one_div_succ_bounds (k : Nat) : (0 : α) ≤ 1 / (OfNat.ofNat (k + 1) : α) ∧ 1 / (OfNat.ofNat (k + 1) : α) ≤ 1 := by
+  have hp : (0 : α) < OfNat.ofNat (k + 1) := OrderedFieldFacts.ofNat_pos k
+  have hne : (OfNat.ofNat (k + 1) : α) ≠ 0 := OrderedFieldFacts.ne_of_gt hp
+  have hi : (0 : α) ≤ (OfNat.ofNat (k + 1) : α)⁻¹ := OrderedFieldFacts.inv_nonneg_of_nonneg (OrderedFieldFacts.le_of_lt hp)
+  have e : (1 : α) / (OfNat.ofNat (k + 1) : α) = (OfNat.ofNat (k + 1) : α)⁻¹ := by
+    rw [Field.div_eq_mul_inv]; constructive_ring
+  have h1 : (1 : α) ≤ OfNat.ofNat (k + 1) := by
+    have := OrderedFieldFacts.ofNat_nonneg (α := α) k
+    have e2 : (OfNat.ofNat (k + 1) : α) = (OfNat.ofNat k : α) + 1 := by
+      exact Semiring.ofNat_succ k
+    constructive_linarith
+  rw [e]
+  refine ⟨hi, ?_⟩
+  have m : (OfNat.ofNat (k + 1) : α)⁻¹ * 1 ≤ (OfNat.ofNat (k + 1) : α)⁻¹ * OfNat.ofNat (k + 1) :=
+    OrderedFieldFacts.mul_le_mul_of_nonneg_left h1 hi
+  rw [Field.inv_mul_cancel hne, Lean.Grind.Semiring.mul_one] at m
+  exact m
+
+theorem machin_lo_le_hi (N : Nat) : machinLo (α := α) N ≤ machinHi N := by
   unfold machinLo machinHi
-  have a := greg_odd_above (1 / 5 : Rat) (by decide +kernel) N
-  have b := greg_odd_above (1 / 239 : Rat) (by decide +kernel) N
+  have a := greg_odd_above (1 / 5 : α) (one_div_succ_bounds 4).1 N
+  have b := greg_odd_above (1 / 239 : α) (one_div_succ_bounds 238).1 N
   constructive_linarith
 
 /-- the Machin intervals nest: the lower end climbs and the upper end falls with N -/
-theorem machin_nested (N : Nat) : machinLo N ≤ machinLo (N + 1) ∧ machinHi (N + 1) ≤ machinHi N := by
+theorem machin_nested (N : Nat) : machinLo (α := α) N ≤ machinLo (N + 1) ∧ machinHi (α := α) (N + 1) ≤ machinHi N := by
   unfold machinLo machinHi
-  have h5 : (0 : Rat) ≤ 1 / 5 := by decide +kernel
-  have h5' : (1 / 5 : Rat) ≤ 1 := by decide +kernel
-  have h2 : (0 : Rat) ≤ 1 / 239 := by decide +kernel
-  have h2' : (1 / 239 : Rat) ≤ 1 := by decide +kernel
-  have a := greg_even_up (1 / 5) h5 h5' N
-  have b := greg_odd_down (1 / 239) h2 h2' N
-  have c := greg_odd_down (1 / 5) h5 h5' N
-  have d := greg_even_up (1 / 239) h2 h2' N
-  rw [show 2 * (N + 1) = 2 * N + 2 by constructive_linarith, show 2 * N + 2 + 1 = 2 * N + 3 by constructive_linarith]
-  constructor <;> constructive_linarith
+  have h5 := one_div_succ_bounds (α := α) 4
+  have h2 := one_div_succ_bounds (α := α) 238
+  have a := greg_even_up (1 / 5 : α) h5.1 h5.2 N
+  have b := greg_odd_down (1 / 239 : α) h2.1 h2.2 N
+  have c := greg_odd_down (1 / 5 : α) h5.1 h5.2 N
+  have d := greg_even_up (1 / 239 : α) h2.1 h2.2 N
+  rw [show 2 * (N + 1) = 2 * N + 2 from rfl, show 2 * N + 2 + 1 = 2 * N + 3 from rfl]
+  exact ⟨by constructive_linarith, by constructive_linarith⟩
+
+end MachinBrackets
+
+/-! ### The same brackets as fractions
+
+The embedding of the fractions into any ordered field (page 9.2.5.7) carries Gregory's terms, his sums and both
+Machin ends across unchanged, so a check of the ends done by computation on fractions holds in every ordered field. -/
+
+section MachinCast
+open Lean.Grind Moves
+
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+theorem cast_gt (x : Fraction) (k : Nat) : Fraction.cast (α := α) (gt x k) = gt (Fraction.cast x) k := by
+  unfold gt
+  rw [Fraction.cast_div, Fraction.cast_pow]
+  congr 1
+  exact Fraction.cast_natCast (α := α) _
+
+theorem cast_greg (x : Fraction) : ∀ n : Nat, Fraction.cast (α := α) (greg x n) = greg (Fraction.cast x) n
+  | 0 => Fraction.cast_ofNat (α := α) 0
+  | n + 1 => by
+    show Fraction.cast (greg x n + (-1) ^ n * gt x n) = greg (Fraction.cast x) n + (-1) ^ n * gt (Fraction.cast x) n
+    rw [Fraction.cast_add, Fraction.cast_mul, Fraction.cast_pow, Fraction.cast_neg, cast_greg x n, cast_gt]
+    congr 3
+    exact congrArg Neg.neg (Fraction.cast_ofNat (α := α) 1)
+
+theorem cast_machinLo (N : Nat) : Fraction.cast (α := α) (machinLo N) = machinLo N := by
+  unfold machinLo
+  rw [Fraction.cast_sub, Fraction.cast_mul, Fraction.cast_mul, cast_greg, cast_greg, Fraction.cast_div,
+    Fraction.cast_div, Fraction.cast_ofNat, Fraction.cast_ofNat, Fraction.cast_ofNat, Fraction.cast_ofNat,
+    Fraction.cast_ofNat]
+
+theorem cast_machinHi (N : Nat) : Fraction.cast (α := α) (machinHi N) = machinHi N := by
+  unfold machinHi
+  rw [Fraction.cast_sub, Fraction.cast_mul, Fraction.cast_mul, cast_greg, cast_greg, Fraction.cast_div,
+    Fraction.cast_div, Fraction.cast_ofNat, Fraction.cast_ofNat, Fraction.cast_ofNat, Fraction.cast_ofNat,
+    Fraction.cast_ofNat]
+
+end MachinCast
 
 /-- 50 decimals: 3.14159265358979323846264338327950288419716939937510 < lo ≤ hi < …511
     These bound two fractions, machinLo 22 and machinHi 22; that they bracket π rests on the Gregory
     series and Machin's formula, which this file does not prove (said plainly after the Dec 8, 2026 review). -/
 theorem machin_50_digits :
-    (314159265358979323846264338327950288419716939937510 / 10 ^ 50 : Rat) < machinLo 22 ∧
-    machinHi 22 < (314159265358979323846264338327950288419716939937511 / 10 ^ 50 : Rat) := by
+    (314159265358979323846264338327950288419716939937510 / 10 ^ 50 : Moves.Fraction) < machinLo 22 ∧
+    machinHi 22 < (314159265358979323846264338327950288419716939937511 / 10 ^ 50 : Moves.Fraction) := by
   decide +kernel
 
 end PiCircle

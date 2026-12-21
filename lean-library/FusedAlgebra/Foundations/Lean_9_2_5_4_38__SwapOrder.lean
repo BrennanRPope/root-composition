@@ -663,8 +663,8 @@ end Generic
     the wedge 0 ≤ y ≤ x ≤ R give A(R)²/2; columns along each slope s give (1 − e^(−R²(1 + s²)))/(2(1 + s²)), which
     sits between (1 − e^(−R²))/2 and 1/2 times the angle height 1/(1 + s²), whose area to 1 is π/4. -/
 theorem bell_area_square_between :
-    scale (1 / 4) (mul (sub (ofRat (1 : Rat)) (exp (-(R * R)))) pi) ≤ mul (bellArea R hR) (bellArea R hR) ∧
-      mul (bellArea R hR) (bellArea R hR) ≤ scale (1 / 4) pi := by
+    scale (1 / 4) (mul (sub (ofRat (1 : Rat)) (exp (-(R * R)))) (pi (α := Rat))) ≤ mul (bellArea R hR) (bellArea R hR) ∧
+      mul (bellArea R hR) (bellArea R hR) ≤ scale (1 / 4) (pi (α := Rat)) := by
   have fub := equal_trans (equal_symm (area_under_bell_area_times_bell_equal_half_square R hR)) (wedge_rows_equal_columns R hR)
   have up := yield_area_monotone_in_curve_of_box_heights _ _ (wedge_col_le R hR)
   have dn := yield_area_monotone_in_curve_of_box_heights _ _ (wedge_col_ge R hR)
@@ -673,7 +673,7 @@ theorem bell_area_square_between :
   constructor
   · have l1 := scale_le_scale_of_nonneg h2 (le_trans (angle_box_area _ _).2 (le_trans dn fub.2))
     refine le_trans ?_ (le_trans l1 (scale_two_half _).1)
-    show scale (1 / 4) (mul (sub (ofRat (1 : Rat)) (exp (-(R * R)))) pi) ≤
+    show scale (1 / 4) (mul (sub (ofRat (1 : Rat)) (exp (-(R * R)))) (pi (α := Rat))) ≤
       scale 2 (mul (scale (1 / 2) (sub (ofRat (1 : Rat)) (exp (-(R * R))))) (angleArea 1 _))
     refine le_trans (mul_scale_left _ _ _).2 (le_trans (mul_congr (equal_symm q) (equal_refl _)).1 ?_)
     exact le_trans (scale_two_half _).2 (scale_le_scale_of_nonneg h2 (mul_scale_left _ _ _).2)

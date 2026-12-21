@@ -535,6 +535,14 @@ number on this page.
   The product rule for turn counts is proved on the whole numbers by hand: both sides agree modulo 8 and differ by
   less than 8. The worked checks run over the choice-free fractions (`Moves.Fraction`); core's `List.getD` and
   `List.countP_eq_zero` reach choice, so the page writes out its own small versions.
+- **Dec 21, 2026: π as a number, over any ordered field (3250 → 3236).** The choice-free fractions now sit inside
+  every ordered field (`Moves.Fraction.cast`, page 9.2.5.7): top over bottom, keeping sums, products, negatives,
+  inverses, powers and order (the canonical embedding, `Rat.cast` in Mathlib). Casting whole numbers keeps products
+  without choice (`OrderedFieldFacts.intCast_mul`; core's version reaches it). Machin's brackets (page 0.3.2), the
+  bound on their gap and π itself (page 9.2.5.4.7) are stated over any ordered field with unbounded whole numbers.
+  The digit checks are computed once on the fractions by `decide +kernel` and carried into the field by the
+  embedding, so π to four and to fifty places holds in every such field without choice. Pages that still work over
+  `Rat` name the field (`pi (α := Rat)`) until they move.
 - **Still to do in the proof language:** Euler's walk waits on the limits pages, which are still stated over the
   fractions.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.

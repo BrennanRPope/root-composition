@@ -565,6 +565,146 @@ instance : OrderedFieldFacts.WholeNumbersUnbounded Fraction where
     show p.num * 1 ≤ ((FractionPair.ceilPair p : Nat) : Int) * p.den
     rw [Int.mul_one]; exact (FractionPair.ceilPair_le_iff p _).1 (Nat.le_refl _)) x
 
+/-! ## Fractions inside any ordered field
+
+Every ordered field holds a copy of the fractions: the pair (top, bottom) goes to top · bottom⁻¹, and pairs that
+name the same fraction land on the same point. The map keeps sums, products, negatives, inverses, powers and order,
+so a fact about particular fractions checked here by computation (`decide +kernel`) holds of the same fractions in
+any ordered field. On the number line: the fraction points sit where they always sit, whatever the field.
+Standard terms: the canonical embedding of ℚ, `Rat.cast` in Mathlib. -/
+
+section Cast
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
+/-- The point a pair names in α: top times the inverse of the bottom. -/
+def castPair (p : FractionPair) : α := (p.num : α) * (p.den : α)⁻¹
+
+theorem den_cast_pos (p : FractionPair) : (0 : α) < (p.den : α) := by
+  have := OrderedFieldFacts.intCast_lt_intCast_of_lt (α := α) p.den_pos
+  rwa [Ring.intCast_zero] at this
+
+theorem den_cast_ne (p : FractionPair) : (p.den : α) ≠ 0 := OrderedFieldFacts.ne_of_gt (den_cast_pos p)
+
+private theorem mul_inv_self (p : FractionPair) : (p.den : α) * (p.den : α)⁻¹ = 1 :=
+  OrderedFieldFacts.mul_inv_cancel _ (den_cast_ne p)
+
+theorem castPair_same {p q : FractionPair} (h : FractionPair.Same p q) : castPair (α := α) p = castPair q := by
+  have e : (p.num : α) * (q.den : α) = (q.num : α) * (p.den : α) := by
+    rw [← OrderedFieldFacts.intCast_mul, ← OrderedFieldFacts.intCast_mul]; exact congrArg _ h
+  unfold castPair
+  calc (p.num : α) * (p.den : α)⁻¹ = (p.num : α) * ((q.den : α) * (q.den : α)⁻¹) * (p.den : α)⁻¹ := by
+        rw [mul_inv_self q, Semiring.mul_one]
+    _ = ((p.num : α) * (q.den : α)) * (q.den : α)⁻¹ * (p.den : α)⁻¹ := by constructive_ring
+    _ = ((q.num : α) * (p.den : α)) * (q.den : α)⁻¹ * (p.den : α)⁻¹ := by rw [e]
+    _ = (q.num : α) * (q.den : α)⁻¹ * ((p.den : α) * (p.den : α)⁻¹) := by constructive_ring
+    _ = (q.num : α) * (q.den : α)⁻¹ := by rw [mul_inv_self p, Semiring.mul_one]
+
+/-- **A fraction as a point of any ordered field** (the canonical embedding; `Rat.cast` in Mathlib). -/
+def cast (x : Fraction) : α := Quotient.lift castPair (fun _ _ h => castPair_same h) x
+
+theorem cast_mk (p : FractionPair) : cast (α := α) (mk p) = castPair p := rfl
+
+theorem cast_add (x y : Fraction) : cast (α := α) (x + y) = cast x + cast y := by
+  induction x using Fraction.ind; induction y using Fraction.ind; rename_i p q
+  show castPair (FractionPair.add p q) = castPair p + castPair q
+  unfold castPair FractionPair.add
+  simp only []
+  rw [OrderedFieldFacts.intCast_add, OrderedFieldFacts.intCast_mul, OrderedFieldFacts.intCast_mul,
+    OrderedFieldFacts.intCast_mul, OrderedFieldFacts.inv_mul_rev]
+  calc ((p.num : α) * (q.den : α) + (q.num : α) * (p.den : α)) * ((q.den : α)⁻¹ * (p.den : α)⁻¹)
+      = (p.num : α) * (p.den : α)⁻¹ * ((q.den : α) * (q.den : α)⁻¹)
+        + (q.num : α) * (q.den : α)⁻¹ * ((p.den : α) * (p.den : α)⁻¹) := by constructive_ring
+    _ = _ := by rw [mul_inv_self p, mul_inv_self q, Semiring.mul_one, Semiring.mul_one]
+
+theorem cast_mul (x y : Fraction) : cast (α := α) (x * y) = cast x * cast y := by
+  induction x using Fraction.ind; induction y using Fraction.ind; rename_i p q
+  show castPair (FractionPair.mul p q) = castPair p * castPair q
+  unfold castPair FractionPair.mul
+  simp only []
+  rw [OrderedFieldFacts.intCast_mul, OrderedFieldFacts.intCast_mul, OrderedFieldFacts.inv_mul_rev]
+  constructive_ring
+
+theorem cast_neg (x : Fraction) : cast (α := α) (-x) = -cast x := by
+  induction x using Fraction.ind; rename_i p
+  show castPair (FractionPair.neg p) = -castPair p
+  unfold castPair FractionPair.neg
+  simp only []
+  rw [Ring.intCast_neg, OrderedFieldFacts.neg_mul]
+
+theorem cast_sub (x y : Fraction) : cast (α := α) (x - y) = cast x - cast y := by
+  show cast (x + -y) = _
+  rw [cast_add, cast_neg, Ring.sub_eq_add_neg]
+
+private theorem neg_zero' : -(0 : α) = 0 := by
+  have := Ring.neg_add_cancel (0 : α); rwa [Semiring.add_zero] at this
+
+private theorem inv_neg' (a : α) : (-a)⁻¹ = -a⁻¹ := by
+  if h : a = 0 then rw [h, neg_zero', Field.inv_zero, neg_zero']
+  else
+    have hn : -a ≠ 0 := fun e => h (by rw [← OrderedFieldFacts.neg_neg a, e, neg_zero'])
+    exact OrderedFieldFacts.eq_of_mul_eq_one (a := -a) (OrderedFieldFacts.inv_mul_cancel _ hn)
+      (by rw [OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_neg,
+        OrderedFieldFacts.inv_mul_cancel _ h])
+
+theorem cast_inv (x : Fraction) : cast (α := α) x⁻¹ = (cast x)⁻¹ := by
+  induction x using Fraction.ind; rename_i p
+  show castPair (FractionPair.inv p) = (castPair p)⁻¹
+  unfold FractionPair.inv
+  by_cases hp : 0 < p.num
+  · simp only [hp, ↓reduceDIte]; unfold castPair; simp only []
+    rw [OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.inv_inv, CommSemiring.mul_comm]
+  · simp only [hp, ↓reduceDIte]
+    by_cases hn : p.num < 0
+    · simp only [hn, ↓reduceDIte]; unfold castPair; simp only []
+      rw [Ring.intCast_neg, Ring.intCast_neg, inv_neg', OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.inv_inv,
+        OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_neg, CommSemiring.mul_comm]
+    · simp only [hn, ↓reduceDIte]; unfold castPair; simp only []
+      have h0 : p.num = 0 := Int.le_antisymm (Int.not_lt.mp hp) (Int.not_lt.mp hn)
+      rw [h0, Ring.intCast_zero, Semiring.zero_mul, Semiring.zero_mul, Field.inv_zero]
+
+theorem cast_div (x y : Fraction) : cast (α := α) (x / y) = cast x / cast y := by
+  show cast (x * y⁻¹) = _
+  rw [cast_mul, cast_inv, Field.div_eq_mul_inv]
+
+theorem cast_natCast (n : Nat) : cast (α := α) (n : Fraction) = (n : α) := by
+  show castPair (FractionPair.ofInt n) = _
+  unfold castPair FractionPair.ofInt
+  simp only []
+  rw [OrderedFieldFacts.intCast_natCast, Ring.intCast_one, OrderedFieldFacts.inv_one, Semiring.mul_one]
+
+theorem cast_ofNat (n : Nat) : cast (α := α) (OfNat.ofNat n : Fraction) = (OfNat.ofNat n : α) := by
+  exact (cast_natCast (α := α) n).trans (Semiring.ofNat_eq_natCast (α := α) n).symm
+
+theorem cast_pow (x : Fraction) : ∀ n : Nat, cast (α := α) (x ^ n) = cast x ^ n
+  | 0 => (cast_ofNat (α := α) 1).trans (Semiring.pow_zero (cast x)).symm
+  | n + 1 => by
+    show cast (x ^ n * x) = _
+    rw [cast_mul, cast_pow x n, Semiring.pow_succ]
+
+/-- **The embedding keeps order**: x ≤ y among fractions gives the same in any ordered field. -/
+theorem cast_le {x y : Fraction} (h : x ≤ y) : cast (α := α) x ≤ cast y := by
+  induction x using Fraction.ind; induction y using Fraction.ind; rename_i p q
+  have hi : (p.num : α) * (q.den : α) ≤ (q.num : α) * (p.den : α) := by
+    rw [← OrderedFieldFacts.intCast_mul, ← OrderedFieldFacts.intCast_mul]
+    exact OrderedFieldFacts.intCast_le_intCast_of_le h
+  have hu : (0 : α) ≤ (p.den : α)⁻¹ * (q.den : α)⁻¹ :=
+    OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.inv_nonneg_of_nonneg (α := α) (OrderedFieldFacts.le_of_lt (den_cast_pos p)))
+      (OrderedFieldFacts.inv_nonneg_of_nonneg (α := α) (OrderedFieldFacts.le_of_lt (den_cast_pos q)))
+  have m := OrderedFieldFacts.mul_le_mul_of_nonneg_right (α := α) hi hu
+  show castPair p ≤ castPair q
+  unfold castPair
+  have e1 : (p.num : α) * (q.den : α) * ((p.den : α)⁻¹ * (q.den : α)⁻¹)
+      = (p.num : α) * (p.den : α)⁻¹ * ((q.den : α) * (q.den : α)⁻¹) := by constructive_ring
+  have e2 : (q.num : α) * (p.den : α) * ((p.den : α)⁻¹ * (q.den : α)⁻¹)
+      = (q.num : α) * (q.den : α)⁻¹ * ((p.den : α) * (p.den : α)⁻¹) := by constructive_ring
+  rw [e1, e2, mul_inv_self p, mul_inv_self q, Semiring.mul_one, Semiring.mul_one] at m
+  exact m
+
+end Cast
+
 /-! ## The linear-arithmetic prover at work on fractions (section 7 of page 9.2.5's prover) -/
 
 example (a b c : Fraction) (h1 : a ≤ b) (h2 : b < c) : a < c := by constructive_linarith

@@ -151,62 +151,62 @@ end Generic
 
 /-- **e^(iπ) = −1, checked to four places**: at both ends of π's four-place bracket (3.1415 ≤ π ≤ 3.1416), cos is
     within 0.0001 of −1, and sin is above 0 at the left end and below 0 at the right, so it passes through 0 inside
-    the bracket. A check at two fractions, not cos π = −1 itself. -/
+    the bracket. A check at two fractions, not cos π = −1 itself, computed on the fractions of page 9.2.5.7. -/
 theorem exp_i_pi_four_places :
-    ofRat (31415 / 10000 : Rat) ≤ pi ∧ pi ≤ ofRat (31416 / 10000 : Rat) ∧
-    ofRat (-10001 / 10000 : Rat) ≤ cos (31415 / 10000 : Rat) ∧ cos (31415 / 10000 : Rat) ≤ ofRat (-9999 / 10000 : Rat) ∧
-    ofRat (-10001 / 10000 : Rat) ≤ cos (31416 / 10000 : Rat) ∧ cos (31416 / 10000 : Rat) ≤ ofRat (-9999 / 10000 : Rat) ∧
-    ofRat (9 / 100000 : Rat) ≤ sin (31415 / 10000) ∧ sin (31416 / 10000) ≤ ofRat (-7 / 1000000 : Rat) := by
-  have hl : (0 : Rat) ≤ 31415 / 10000 := by decide +kernel
-  have hr : (0 : Rat) ≤ 31416 / 10000 := by decide +kernel
-  obtain ⟨p1, p2⟩ := pi_four_places
+    ofRat (31415 / 10000 : Moves.Fraction) ≤ pi ∧ pi ≤ ofRat (31416 / 10000 : Moves.Fraction) ∧
+    ofRat (-10001 / 10000 : Moves.Fraction) ≤ cos (31415 / 10000 : Moves.Fraction) ∧ cos (31415 / 10000 : Moves.Fraction) ≤ ofRat (-9999 / 10000 : Moves.Fraction) ∧
+    ofRat (-10001 / 10000 : Moves.Fraction) ≤ cos (31416 / 10000 : Moves.Fraction) ∧ cos (31416 / 10000 : Moves.Fraction) ≤ ofRat (-9999 / 10000 : Moves.Fraction) ∧
+    ofRat (9 / 100000 : Moves.Fraction) ≤ sin (31415 / 10000) ∧ sin (31416 / 10000) ≤ ofRat (-7 / 1000000 : Moves.Fraction) := by
+  have hl : (0 : Moves.Fraction) ≤ 31415 / 10000 := by decide +kernel
+  have hr : (0 : Moves.Fraction) ≤ 31416 / 10000 := by decide +kernel
+  obtain ⟨p1, p2⟩ := pi_four_places (α := Moves.Fraction)
   refine ⟨p1, p2, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (-10001 / 10000 : Rat) ≤ altSum (cosTerm (31415 / 10000 : Rat)) (2 * cosStart (31415 / 10000 : Rat) + 2 * 1) := by
+    have hs : (-10001 / 10000 : Moves.Fraction) ≤ altSum (cosTerm (31415 / 10000 : Moves.Fraction)) (2 * cosStart (31415 / 10000 : Moves.Fraction) + 2 * 1) := by
       decide +kernel
-    have := (cos (31415 / 10000 : Rat)).lo_le_hi_any 1 m
+    have := (cos (31415 / 10000 : Moves.Fraction)).lo_le_hi_any 1 m
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
     exact OrderedFieldFacts.le_trans hs this
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : altSum (cosTerm (31415 / 10000 : Rat)) (2 * cosStart (31415 / 10000 : Rat) + (2 * 1 + 1)) ≤ (-9999 / 10000 : Rat) := by
+    have hu : altSum (cosTerm (31415 / 10000 : Moves.Fraction)) (2 * cosStart (31415 / 10000 : Moves.Fraction) + (2 * 1 + 1)) ≤ (-9999 / 10000 : Moves.Fraction) := by
       decide +kernel
-    have := (cos (31415 / 10000 : Rat)).lo_le_hi_any m 1
+    have := (cos (31415 / 10000 : Moves.Fraction)).lo_le_hi_any m 1
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_hi] at this
     exact OrderedFieldFacts.le_trans this hu
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (-10001 / 10000 : Rat) ≤ altSum (cosTerm (31416 / 10000 : Rat)) (2 * cosStart (31416 / 10000 : Rat) + 2 * 1) := by
+    have hs : (-10001 / 10000 : Moves.Fraction) ≤ altSum (cosTerm (31416 / 10000 : Moves.Fraction)) (2 * cosStart (31416 / 10000 : Moves.Fraction) + 2 * 1) := by
       decide +kernel
-    have := (cos (31416 / 10000 : Rat)).lo_le_hi_any 1 m
+    have := (cos (31416 / 10000 : Moves.Fraction)).lo_le_hi_any 1 m
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
     exact OrderedFieldFacts.le_trans hs this
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : altSum (cosTerm (31416 / 10000 : Rat)) (2 * cosStart (31416 / 10000 : Rat) + (2 * 1 + 1)) ≤ (-9999 / 10000 : Rat) := by
+    have hu : altSum (cosTerm (31416 / 10000 : Moves.Fraction)) (2 * cosStart (31416 / 10000 : Moves.Fraction) + (2 * 1 + 1)) ≤ (-9999 / 10000 : Moves.Fraction) := by
       decide +kernel
-    have := (cos (31416 / 10000 : Rat)).lo_le_hi_any m 1
+    have := (cos (31416 / 10000 : Moves.Fraction)).lo_le_hi_any m 1
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_hi] at this
     exact OrderedFieldFacts.le_trans this hu
   · simp only [sin, hl, ↓reduceDIte]
     apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (9 / 100000 : Rat) ≤ altSum (sinTerm (31415 / 10000)) (2 * expStart (31415 / 10000 : Rat) + 2 * 1) := by
+    have hs : (9 / 100000 : Moves.Fraction) ≤ altSum (sinTerm (31415 / 10000)) (2 * expStart (31415 / 10000 : Moves.Fraction) + 2 * 1) := by
       decide +kernel
     have := (sinOfNonneg (31415 / 10000) hl).lo_le_hi_any 1 m
     have he : (sinOfNonneg (31415 / 10000) hl).lo 1 =
-        altSum (sinTerm (31415 / 10000)) (2 * expStart (31415 / 10000 : Rat) + 2 * 1) := ofAlternatingFrom_lo _ _ _ _ 1
+        altSum (sinTerm (31415 / 10000)) (2 * expStart (31415 / 10000 : Moves.Fraction) + 2 * 1) := ofAlternatingFrom_lo _ _ _ _ 1
     rw [he] at this
     exact OrderedFieldFacts.le_trans hs this
   · simp only [sin, hr, ↓reduceDIte]
     apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : altSum (sinTerm (31416 / 10000)) (2 * expStart (31416 / 10000 : Rat) + (2 * 1 + 1)) ≤ (-7 / 1000000 : Rat) := by
+    have hu : altSum (sinTerm (31416 / 10000)) (2 * expStart (31416 / 10000 : Moves.Fraction) + (2 * 1 + 1)) ≤ (-7 / 1000000 : Moves.Fraction) := by
       decide +kernel
     have := (sinOfNonneg (31416 / 10000) hr).lo_le_hi_any m 1
     have he : (sinOfNonneg (31416 / 10000) hr).hi 1 =
-        altSum (sinTerm (31416 / 10000)) (2 * expStart (31416 / 10000 : Rat) + (2 * 1 + 1)) := ofAlternatingFrom_hi _ _ _ _ 1
+        altSum (sinTerm (31416 / 10000)) (2 * expStart (31416 / 10000 : Moves.Fraction) + (2 * 1 + 1)) := ofAlternatingFrom_hi _ _ _ _ 1
     rw [he] at this
     exact OrderedFieldFacts.le_trans this hu
 

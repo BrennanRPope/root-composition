@@ -2157,11 +2157,6 @@ Moves.Limits.HalfSquare.mul_le_ceiling
 Moves.Limits.HalfSquare.rowSide
 Moves.Limits.HalfSquare.row_area_equal_bell_times_bell_area
 Moves.Limits.HalfSquare.yield_area_equal_by_antiderivative_of_rising_falling
-Moves.Limits.PiNumber.greg_even_succ
-Moves.Limits.PiNumber.gt_mul_le_one
-Moves.Limits.PiNumber.machin_gap
-Moves.Limits.PiNumber.machin_gap_mul_le
-Moves.Limits.QuarterTurn.exp_i_pi_four_places
 Moves.Limits.RootOfNumber.gamma_half_equal_sqrt_pi
 Moves.Limits.RootOfNumber.gamma_half_nonneg
 Moves.Limits.StirlingConstant.exp_of_twice_stirling_constant_equal_two_pi
@@ -2338,12 +2333,8 @@ Moves.Limits.WatsonError.smulHeights_height
 Moves.Limits.WatsonError.within_mul
 Moves.Limits.WatsonError.within_scale
 Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
-Moves.Limits.cos_changes_sign_beside_half_pi
 Moves.Limits.instWholeNumbersUnboundedRat
 Moves.Limits.le_ceil_toNat
-Moves.Limits.pi
-Moves.Limits.pi_fifty_places
-Moves.Limits.pi_four_places
 NeuroScience.T_mul
 NeuroScience.factor_A
 NeuroScience.factor_B
@@ -2457,11 +2448,6 @@ Patterns.step_num
 Patterns.wall_absorbs
 Physiology.hill_level_set
 Physiology.hill_velocity
-PiCircle.machinHi
-PiCircle.machinLo
-PiCircle.machin_50_digits
-PiCircle.machin_lo_le_hi
-PiCircle.machin_nested
 Population.bh_compose
 Population.bh_room
 PowersetDials.W
