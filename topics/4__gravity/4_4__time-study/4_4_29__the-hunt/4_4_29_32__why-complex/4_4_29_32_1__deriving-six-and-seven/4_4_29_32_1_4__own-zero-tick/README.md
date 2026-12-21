@@ -4440,6 +4440,55 @@ the maintainer's hunch of a particle in the never-settling wall: a mode that rin
 hadrons (MIT, 1974), quarks are held in a bag whose wall balances their pressure, as round 79's wall does, and the bag
 has breathing modes much like this swing. That is the closer analogue, and it would be the place to look next.
 
+## Round 81: membrane tension (Dec 21, 2026)
+
+The question: if space is made of densely packed cells, the walls between them may be membranes in their own right
+([intuitions, Dec 21, 2026](../../../../../../../docs/INTUITIONS.md)). A membrane has a tension, an energy for each
+bit of its area. Where would a tension come from in the theory, does it hold a lone cell together (round 25's open
+question), does it give round 80's swing somewhere to go, and which packed cell does it pick? Round 80 could not answer
+the settling question because its wall model lost and gained energy at cell crossings, so that is fixed first.
+
+**Known before computing.** A membrane whose energy is its area times a constant is the standard relativistic membrane
+(the Nambu–Goto form): its tension equals its mass per area times the square of light's speed, and its ripples run at
+light's speed. A closed membrane with tension σ round a pressure is the Laplace balance. In the MIT bag model of
+hadrons (Chodos, Jaffe, Johnson, Thorn and Weisskopf, 1974), quarks are held in a bag by a constant energy per volume
+(the bag constant), sometimes with a surface tension added. Among cells that fill space at equal volume, the truncated
+octahedron has less surface than the rhombic dodecahedron (Kelvin, 1887; areas per volume to the two thirds: cube 6,
+rhombic dodecahedron 5.345, truncated octahedron 5.315, ball 4.836).
+
+**The tests (committed on their own before any result below).**
+
+1. *A wall that keeps energy exactly.* Replace round 79's wall, which made cells join and leave, by a smooth one: the
+   wall at a position x pins the cells near it with a strong local pull, falling off over about one cell (a Gaussian
+   of width one cell, strength 20), so its energy changes smoothly as it moves and no cell ever joins or leaves. Its
+   mass is round 79's proposal. Pass if, in every run below, the total energy is kept within one part in ten thousand,
+   and if, with the wall held still, less than 1 % of one box's lowest pattern leaks into an empty box over 20 000
+   ticks. If either fails, nothing below that uses this wall is reported as a result.
+2. *Round 80's settling tests, rerun on the exact wall.* Two boxes 200 cells wide in all, wall mass 100 times the
+   field energy, released 20 cells from the balance, the boxes filled so that the balance is the middle. The swing is
+   measured swing by swing, as the square of its reach. *R1, one pattern a side:* pass ("does not settle") if the last
+   two swings of 20 are at least nine tenths of the first two. *R2, every pattern a side* (random phases, seed fixed):
+   pass ("settles") if the last two are below one quarter of the first two and, once below one quarter, the swing
+   never comes back above one half. *R3, every pattern, 40 cells, 40 swings:* pass ("the settling undoes itself") if
+   it falls below one quarter and later comes back above one half.
+3. *Where tension comes from.* An argument, not a computation: if a wall is made of cells that each hold a level
+   (round 72, mass as a held level), its energy is its number of cells times one rest energy, which is its area times a
+   constant: a tension, equal to its mass per area. This is round 79's proposed wall mass read per cell, not a second
+   new number. Recorded as resting on round 79's proposal, under review.
+4. *H, does tension hold a lone cell together?* A ball of cells holding one count in its lowest pattern, its skin with
+   tension σ. On the cubic grid, with the count's rate from the grid's lowest value for balls of radius 4 to 14 cells,
+   pass if the total, tension times area plus count times rate, has a least value at a finite radius, with the energy
+   rising on both sides (stable), and that radius is within a tenth of the smooth formula, the cube root of count
+   times π times light's speed over eight π times σ.
+5. *Ripples.* An argument with numbers, not a simulation: the swing hands energy only to patterns whose rates can keep
+   pace with it (round 80). Compare the swing's rate with the slowest ripple's on a wall 16 cells across, with ripples
+   at light's speed. Fixed: if the slowest ripple is more than ten times faster than the swing, ripples can't take the
+   swing's energy, and say so.
+6. *S, which packed cell does tension pick?* With tension, each cell settles at the volume where its content's energy
+   and its half of the shared walls balance, and its energy there goes as the cube root of (rate ratio squared times
+   area ratio), the rate ratios from round 78's extrapolation. Pass ("decides") if the best cell beats the next by at
+   least three times the spread that the extrapolation's two fits give this measure.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
