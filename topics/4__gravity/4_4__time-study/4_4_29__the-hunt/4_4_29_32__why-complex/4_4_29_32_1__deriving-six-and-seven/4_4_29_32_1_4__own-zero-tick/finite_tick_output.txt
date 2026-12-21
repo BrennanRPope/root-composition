@@ -1,0 +1,17 @@
+limit rule (n infinite): +9.832 ppm, tau 1776.985 MeV
+strict bar: within 0.0222 ppm; loose bar: within 1 ppm
+exact n 650.37; strict window 649.64 to 651.11; loose window 619.6 to 686.2
+83 distinct candidates from 14 counts
+nearest candidates (n, made as, ppm, tau MeV, strict?, loose?, tau ok?):
+    648  24 x 27     -0.0721   1776.969  False  True  True
+    624  8 x 78      -0.8486   1776.968  False  True  True
+    702  9 x 78      +1.3930   1776.971  False  False  True
+    729  27 x 27     +2.0066   1776.972  False  False  True
+    735  21 x 35     +2.1338   1776.972  False  False  True
+    576  24 x 24     -2.7028   1776.965  False  False  True
+    567  27 x 21     -3.1039   1776.964  False  False  True
+    560  16 x 35     -3.4294   1776.963  False  False  True
+candidates between 300 and 1300: 26, about 0.026 per unit of n
+expected by chance: strict 0.038, loose 1.73
+strict hits: none
+loose hits: [(624, '8 x 78'), (648, '24 x 27')]
