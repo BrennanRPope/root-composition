@@ -1,9 +1,9 @@
 /-
 # Stirling's constant from Wallis ratio bounds (page 9.2.5.4.43)
 
-Rung 4 of the Lee–Yang bound ladder (docs/LEE-YANG-BOUNDS.md), shared part. Brennan, Dec 15, 2026, on a call:
-"let's try both and see which one we like best at the end" (both routes to the constant, through Gamma and through
-Wallis). Each route ends by squeezing π between Wallis ratios; this page turns that squeeze into the constant.
+Rung 4 of the Lee–Yang bound ladder (docs/LEE-YANG-BOUNDS.md), shared part. Two routes to the constant are kept,
+one through Gamma and one through Wallis' sine areas. Each route ends by squeezing π between Wallis ratios; this
+page turns that squeeze into the constant.
 
 The Wallis ratio is w(n) = 16ⁿ·(n!)⁴ / (n·((2n)!)²). Log turns its products into sums, and the Stirling gaps
 d(n) = log n! − (n + ½)·log n + n of page 9.2.5.4.42 give exactly
@@ -44,29 +44,37 @@ theorem sixteen_pow : ∀ n : Nat, (16 : α) ^ n = 2 ^ (4 * n)
     constructive_ring
 
 end Generic
+section GenericNumber1
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 
 /-- Log of a whole power: log(x^m) = m·log x. -/
-theorem log_pow (x : Rat) (hx : 0 < x) : ∀ m : Nat, log (x ^ m) (pow_pos_of_pos hx m) ≈ scale (m : Rat) (log x hx)
+theorem log_pow (x : α) (hx : 0 < x) : ∀ m : Nat, log (x ^ m) (pow_pos_of_pos hx m) ≈ scale (m : α) (log x hx)
   | 0 => by
     rw [log_congr (y' := 1) (hy' := OrderedFieldFacts.zero_lt_one) (OrderedFieldFacts.pow_zero x)]
-    refine equal_trans (BracketConstructiveReals.BracketConstructiveReal.exact (log_one_equal_zero (α := Rat))) ?_
+    refine equal_trans (BracketConstructiveReals.BracketConstructiveReal.exact (log_one_equal_zero (α := α))) ?_
     apply equal_of_points; intro n
     exact ⟨0, 0, ofRat_holds 0 n, by
       have := holds_lo (log x hx) n
-      have h := scale_holds (0 : Rat) this
-      rwa [OrderedFieldFacts.zero_mul] at h, rfl⟩
+      have h := scale_holds (0 : α) this
+      simp only [Lean.Grind.Semiring.natCast_zero, OrderedFieldFacts.zero_mul] at h ⊢; exact h, rfl⟩
   | m + 1 => by
     rw [log_congr (y' := x ^ m * x) (hy' := OrderedFieldFacts.mul_pos (pow_pos_of_pos hx m) hx) (OrderedFieldFacts.pow_succ x m)]
     refine equal_trans (yield_log_of_product_equal_sum_of_logs (pow_pos_of_pos hx m) hx) ?_
     refine equal_trans (add_congr (log_pow x hx m) (equal_refl _)) ?_
-    have hm : (0 : Rat) ≤ (m : Rat) := OrderedFieldFacts.natCast_nonneg
-    have e : ((m + 1 : Nat) : Rat) = (m : Rat) + 1 := Lean.Grind.Semiring.natCast_succ m
+    have hm : (0 : α) ≤ (m : α) := OrderedFieldFacts.natCast_nonneg
+    have e : ((m + 1 : Nat) : α) = (m : α) + 1 := Lean.Grind.Semiring.natCast_succ m
     rw [e]
     bracket_ring
 
 /-! ## The Wallis ratio and the gaps -/
 
+end GenericNumber1
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
@@ -90,29 +98,36 @@ theorem two_centralBinomialRatio_pos (m : Nat) : (0 : α) < 2 * centralBinomialR
   OrderedFieldFacts.mul_pos (by constructive_linarith) (centralBinomialRatio_pos m)
 
 end Generic
+section GenericNumber2
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 
 /-- **Log of twice the Wallis ratio is four gaps less two gaps**: log(2·w(n)) = 4·d(n) − 2·d(2n), n = m + 1. -/
 theorem log_two_centralBinomialRatio (m : Nat) :
-    log (2 * centralBinomialRatio (m + 1)) (two_centralBinomialRatio_pos m) ≈ sub (scale 4 (gap m)) (scale 2 (gap (2 * m + 1))) := by
+    log (2 * centralBinomialRatio (α := α) (m + 1)) (two_centralBinomialRatio_pos m) ≈ sub (scale 4 (gap m)) (scale 2 (gap (2 * m + 1))) := by
   -- the atoms: log 2, log n, log n!, log (2n)!
-  have hn := nat_pos (α := Rat) m
-  have h2 : (0 : Rat) < 2 := by constructive_linarith
-  have hf := fact_cast_pos (α := Rat) (m + 1)
-  have hF := fact_cast_pos (α := Rat) (2 * (m + 1))
-  have h2n : (0 : Rat) < ((2 * m + 1 + 1 : Nat) : Rat) := nat_pos (2 * m + 1)
+  have hn := nat_pos (α := α) m
+  have h2 : (0 : α) < 2 := by constructive_linarith
+  have hf := fact_cast_pos (α := α) (m + 1)
+  have hF := fact_cast_pos (α := α) (2 * (m + 1))
+  have h2n : (0 : α) < ((2 * m + 1 + 1 : Nat) : α) := nat_pos (2 * m + 1)
   -- 2 w(n) = 2^(4n+1) · (n!)^4 · n⁻¹ · ((2n)!²)⁻¹
-  have h16 : (16 : Rat) = 2 ^ 4 := by constructive_ring
+  have h16 : (16 : α) = 2 ^ 4 := by constructive_ring
   have ew : 2 * centralBinomialRatio (m + 1) =
-      (2 : Rat) ^ (4 * (m + 1) + 1) * ((fact (m + 1) : Rat) ^ 4 *
-        (((m + 1 : Nat) : Rat)⁻¹ * ((fact (2 * (m + 1)) : Rat) ^ 2)⁻¹)) := by
+      (2 : α) ^ (4 * (m + 1) + 1) * ((fact (m + 1) : α) ^ 4 *
+        (((m + 1 : Nat) : α)⁻¹ * ((fact (2 * (m + 1)) : α) ^ 2)⁻¹)) := by
     unfold centralBinomialRatio
-    rw [sixteen_pow, show (2 : Rat) ^ (4 * (m + 1) + 1) = 2 ^ (4 * (m + 1)) * 2 from OrderedFieldFacts.pow_succ _ _]; constructive_linarith
+    rw [sixteen_pow, show (2 : α) ^ (4 * (m + 1) + 1) = 2 ^ (4 * (m + 1)) * 2 from OrderedFieldFacts.pow_succ _ _]; constructive_linarith
   have p1 := pow_pos_of_pos h2 (4 * (m + 1) + 1)
   have p2 := pow_pos_of_pos hf 4
-  have p3 : (0 : Rat) < ((m + 1 : Nat) : Rat)⁻¹ := OrderedFieldFacts.inv_pos.mpr hn
+  have p3 : (0 : α) < ((m + 1 : Nat) : α)⁻¹ := OrderedFieldFacts.inv_pos.mpr hn
   have p4 := pow_pos_of_pos hF 2
-  have p4' : (0 : Rat) < (((fact (2 * (m + 1)) : Rat) ^ 2)⁻¹) := OrderedFieldFacts.inv_pos.mpr p4
+  have p4' : (0 : α) < (((fact (2 * (m + 1)) : α) ^ 2)⁻¹) := OrderedFieldFacts.inv_pos.mpr p4
   rw [log_congr (hy' := OrderedFieldFacts.mul_pos p1 (OrderedFieldFacts.mul_pos p2 (OrderedFieldFacts.mul_pos p3 p4'))) ew]
   have L := equal_trans (yield_log_of_product_equal_sum_of_logs p1 (OrderedFieldFacts.mul_pos p2 (OrderedFieldFacts.mul_pos p3 p4')))
     (add_congr (log_pow 2 h2 _) (equal_trans (yield_log_of_product_equal_sum_of_logs p2 (OrderedFieldFacts.mul_pos p3 p4'))
@@ -120,57 +135,58 @@ theorem log_two_centralBinomialRatio (m : Nat) :
         (add_congr (BracketConstructiveReals.BracketConstructiveReal.exact (log_inv_equal_neg _ hn)) (equal_trans (BracketConstructiveReals.BracketConstructiveReal.exact (log_inv_equal_neg _ p4)) (neg_congr (log_pow _ hF 2))))))))
   refine equal_trans L ?_
   -- the gaps, with log 2n = log 2 + log n
-  have e2n : ((2 * m + 1 + 1 : Nat) : Rat) = 2 * ((m + 1 : Nat) : Rat) := by
+  have e2n : ((2 * m + 1 + 1 : Nat) : α) = 2 * ((m + 1 : Nat) : α) := by
     simp only [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, Lean.Grind.Semiring.natCast_one]
-    rw [show ((2 : Nat) : Rat) = 2 from (Lean.Grind.Semiring.ofNat_eq_natCast 2).symm]; constructive_ring
-  have l2n : log ((2 * m + 1 + 1 : Nat) : Rat) h2n ≈ add (log 2 h2) (log ((m + 1 : Nat) : Rat) hn) := by
+    rw [show ((2 : Nat) : α) = 2 from (Lean.Grind.Semiring.ofNat_eq_natCast 2).symm]; constructive_ring
+  have l2n : log ((2 * m + 1 + 1 : Nat) : α) h2n ≈ add (log 2 h2) (log ((m + 1 : Nat) : α) hn) := by
     rw [log_congr (hy' := OrderedFieldFacts.mul_pos h2 hn) e2n]; exact yield_log_of_product_equal_sum_of_logs h2 hn
-  have g1 : gap m = add (sub (log (fact (m + 1) : Rat) hf) (scale (((m + 1 : Nat) : Rat) + 1 / 2)
-      (log ((m + 1 : Nat) : Rat) hn))) (ofRat ((m + 1 : Nat) : Rat)) := rfl
-  have g2 : gap (2 * m + 1) ≈ add (sub (log (fact (2 * (m + 1)) : Rat) hF) (scale (((2 * m + 1 + 1 : Nat) : Rat) + 1 / 2)
-      (add (log 2 h2) (log ((m + 1 : Nat) : Rat) hn)))) (ofRat ((2 * m + 1 + 1 : Nat) : Rat)) := by
+  have g1 : gap m = add (sub (log (fact (m + 1) : α) hf) (scale (((m + 1 : Nat) : α) + 1 / 2)
+      (log ((m + 1 : Nat) : α) hn))) (ofRat ((m + 1 : Nat) : α)) := rfl
+  have g2 : gap (2 * m + 1) ≈ add (sub (log (fact (2 * (m + 1)) : α) hF) (scale (((2 * m + 1 + 1 : Nat) : α) + 1 / 2)
+      (add (log 2 h2) (log ((m + 1 : Nat) : α) hn)))) (ofRat ((2 * m + 1 + 1 : Nat) : α)) := by
     unfold gap gapAt
-    have c0 : (0 : Rat) ≤ ((2 * m + 1 + 1 : Nat) : Rat) + 1 / 2 := by constructive_linarith
-    rw [log_congr (y' := (fact (2 * (m + 1)) : Rat)) (hy' := hF) (by congr 2)]
+    have c0 : (0 : α) ≤ ((2 * m + 1 + 1 : Nat) : α) + 1 / 2 := by constructive_linarith
+    rw [log_congr (y' := (fact (2 * (m + 1)) : α)) (hy' := hF) (by congr 2)]
     exact add_congr (sub_congr (equal_refl _) (scale_congr_of_nonneg c0 l2n)) (equal_refl _)
-  have c4 : (0 : Rat) ≤ 4 := by constructive_linarith
-  have c2 : (0 : Rat) ≤ 2 := by constructive_linarith
+  have c4 : (0 : α) ≤ 4 := by constructive_linarith
+  have c2 : (0 : α) ≤ 2 := by constructive_linarith
   refine equal_symm (equal_trans (sub_congr (equal_refl _) (scale_congr_of_nonneg c2 g2)) ?_)
   rw [g1]
-  have ec : ((4 * (m + 1) + 1 : Nat) : Rat) = 4 * ((m + 1 : Nat) : Rat) + 1 := by
+  have ec : ((4 * (m + 1) + 1 : Nat) : α) = 4 * ((m + 1 : Nat) : α) + 1 := by
     simp only [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, Lean.Grind.Semiring.natCast_one]
-    rw [show ((4 : Nat) : Rat) = 4 from (Lean.Grind.Semiring.ofNat_eq_natCast 4).symm]
-  have ec2 : ((2 * m + 1 + 1 : Nat) : Rat) = 2 * ((m + 1 : Nat) : Rat) := e2n
+    rw [show ((4 : Nat) : α) = 4 from (Lean.Grind.Semiring.ofNat_eq_natCast 4).symm]
+  have ec2 : ((2 * m + 1 + 1 : Nat) : α) = 2 * ((m + 1 : Nat) : α) := e2n
   rw [ec, ec2]
-  have e4 : ((4 : Nat) : Rat) = 4 := (Lean.Grind.Semiring.ofNat_eq_natCast 4).symm
-  have e2 : ((2 : Nat) : Rat) = 2 := (Lean.Grind.Semiring.ofNat_eq_natCast 2).symm
+  have e4 : ((4 : Nat) : α) = 4 := (Lean.Grind.Semiring.ofNat_eq_natCast 4).symm
+  have e2 : ((2 : Nat) : α) = 2 := (Lean.Grind.Semiring.ofNat_eq_natCast 2).symm
   rw [e4, e2]
   bracket_ring
 
 /-! ## Twice the Wallis ratio is within 1/(3n) of 2C -/
 
 theorem log_two_centralBinomialRatio_le (m : Nat) :
-    log (2 * centralBinomialRatio (m + 1)) (two_centralBinomialRatio_pos m) ≤
-      add (scale 2 logFactorialConstant) (ofRat (4 * ceilStair m - 2 * floorStair (2 * m + 1))) := by
-  refine le_trans (log_two_centralBinomialRatio m).1 ?_
-  have a := scale_le_scale_of_nonneg (show (0 : Rat) ≤ 4 by constructive_linarith) (stirling_with_remainder m).2
-  have b := scale_le_scale_of_nonneg (show (0 : Rat) ≤ 2 by constructive_linarith) (stirling_with_remainder (2 * m + 1)).1
+    log (2 * centralBinomialRatio (α := α) (m + 1)) (two_centralBinomialRatio_pos m) ≤
+      add (scale 2 (logFactorialConstant (α := α))) (ofRat (4 * ceilStair m - 2 * floorStair (2 * m + 1))) := by
+  refine le_trans (log_two_centralBinomialRatio (α := α) m).1 ?_
+  have a := scale_le_scale_of_nonneg (show (0 : α) ≤ 4 by constructive_linarith) (stirling_with_remainder m).2
+  have b := scale_le_scale_of_nonneg (show (0 : α) ≤ 2 by constructive_linarith) (stirling_with_remainder (2 * m + 1)).1
   refine le_trans (sub_mono a b) (equal_of_points ?_).1
   intro n
   exact ⟨_, _, by holds_chain, by holds_chain, by constructive_linarith⟩
 
 theorem le_log_two_centralBinomialRatio (m : Nat) :
-    add (scale 2 logFactorialConstant) (ofRat (4 * floorStair m - 2 * ceilStair (2 * m + 1))) ≤
-      log (2 * centralBinomialRatio (m + 1)) (two_centralBinomialRatio_pos m) := by
-  refine le_trans ?_ (log_two_centralBinomialRatio m).2
-  have a := scale_le_scale_of_nonneg (show (0 : Rat) ≤ 4 by constructive_linarith) (stirling_with_remainder m).1
-  have b := scale_le_scale_of_nonneg (show (0 : Rat) ≤ 2 by constructive_linarith) (stirling_with_remainder (2 * m + 1)).2
+    add (scale 2 (logFactorialConstant (α := α))) (ofRat (4 * floorStair m - 2 * ceilStair (2 * m + 1))) ≤
+      log (2 * centralBinomialRatio (α := α) (m + 1)) (two_centralBinomialRatio_pos m) := by
+  refine le_trans ?_ (log_two_centralBinomialRatio (α := α) m).2
+  have a := scale_le_scale_of_nonneg (show (0 : α) ≤ 4 by constructive_linarith) (stirling_with_remainder m).1
+  have b := scale_le_scale_of_nonneg (show (0 : α) ≤ 2 by constructive_linarith) (stirling_with_remainder (2 * m + 1)).2
   refine le_trans (equal_of_points ?_).1 (sub_mono a b)
   intro n
   exact ⟨_, _, by holds_chain, by holds_chain, by constructive_linarith⟩
 
 /-! ## The Wallis ratio from the middle binomial share -/
 
+end GenericNumber2
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
@@ -325,54 +341,61 @@ theorem scale_ofRat_equal (c q : α) : scale c (ofRat q) ≈ ofRat (c * q) := by
 theorem scale_swap (c d : α) (X : Bracket α) : scale c (scale d X) ≈ scale d (scale c X) := by bracket_ring
 
 end Generic
+section GenericNumber3
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 /-- Any fraction a > 0 at most 2π has log a at most 2C (π is at most every Wallis ratio). -/
-theorem log_le_of_le_two_pi (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k) (hup : ∀ k, (pi (α := Rat)) ≤ ofRat (centralBinomialRatio (N k)))
-    {a : Rat} (ha : 0 < a) (h : ofRat a ≤ scale 2 (pi (α := Rat))) : log a ha ≤ scale 2 logFactorialConstant := by
+theorem log_le_of_le_two_pi (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k) (hup : ∀ k, (pi (α := α)) ≤ ofRat (centralBinomialRatio (N k)))
+    {a : α} (ha : 0 < a) (h : ofRat a ≤ scale 2 (pi (α := α))) : log a ha ≤ scale 2 logFactorialConstant := by
   apply le_of_le_add_small
   intro ε hε
   obtain ⟨k, hk⟩ := inv_succ_small ε hε
   obtain ⟨m, hm⟩ : ∃ m, N k = m + 1 := ⟨N k - 1, by have := hN k; constructive_linarith⟩
   have hw := hup k
   rw [hm] at hw
-  have c2 : (0 : Rat) ≤ 2 := by constructive_linarith
+  have c2 : (0 : α) ≤ 2 := by constructive_linarith
   have aw : a ≤ 2 * centralBinomialRatio (m + 1) :=
     le_of_ofRat_le_ofRat (le_trans h (le_trans (scale_le_scale_of_nonneg c2 hw) (scale_ofRat_equal 2 _).1))
   have L := log_mono ha aw
-  have S := stairs_small (α := Rat) k m (by rw [← hm]; exact hN k)
+  have S := stairs_small (α := α) k m (by rw [← hm]; exact hN k)
   refine le_trans L (le_trans (log_two_centralBinomialRatio_le m) (add_le_add (le_refl _) (ofRat_le_ofRat ?_)))
   exact OrderedFieldFacts.le_trans S.1 hk
 
 /-- 2C is at most log b for any fraction b at least 2π (each Wallis ratio is at most (1 + 1/(k + 1))·π). -/
 theorem le_log_of_two_pi_le (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k)
-    (hlo : ∀ k, ofRat (centralBinomialRatio (N k)) ≤ scale (1 + ((k : Rat) + 1)⁻¹) (pi (α := Rat)))
-    {b : Rat} (hb : 0 < b) (h : scale 2 (pi (α := Rat)) ≤ ofRat b) : scale 2 logFactorialConstant ≤ log b hb := by
+    (hlo : ∀ k, ofRat (centralBinomialRatio (N k)) ≤ scale (1 + ((k : α) + 1)⁻¹) (pi (α := α)))
+    {b : α} (hb : 0 < b) (h : scale 2 (pi (α := α)) ≤ ofRat b) : scale 2 logFactorialConstant ≤ log b hb := by
   apply le_of_le_add_small
   intro ε hε
   obtain ⟨k, hk⟩ := inv_succ_small (ε / 2) (by constructive_linarith)
   obtain ⟨m, hm⟩ : ∃ m, N k = m + 1 := ⟨N k - 1, by have := hN k; constructive_linarith⟩
   have hw := hlo k
   rw [hm] at hw
-  have hk0 : (0 : Rat) < (k : Rat) + 1 := by
-    have : (0 : Rat) ≤ (k : Rat) := OrderedFieldFacts.natCast_nonneg
+  have hk0 : (0 : α) < (k : α) + 1 := by
+    have : (0 : α) ≤ (k : α) := OrderedFieldFacts.natCast_nonneg
     constructive_linarith
-  have hd0 : (0 : Rat) < ((k : Rat) + 1)⁻¹ := OrderedFieldFacts.inv_pos.mpr hk0
-  generalize hδ : ((k : Rat) + 1)⁻¹ = δ at *
-  have c2 : (0 : Rat) ≤ 2 := by constructive_linarith
-  have cd : (0 : Rat) ≤ 1 + δ := by constructive_linarith
+  have hd0 : (0 : α) < ((k : α) + 1)⁻¹ := OrderedFieldFacts.inv_pos.mpr hk0
+  generalize hδ : ((k : α) + 1)⁻¹ = δ at *
+  have c2 : (0 : α) ≤ 2 := by constructive_linarith
+  have cd : (0 : α) ≤ 1 + δ := by constructive_linarith
   have hpos : 0 < (1 + δ) * b := OrderedFieldFacts.mul_pos (by constructive_linarith) hb
   -- 2w ≤ (1 + δ)·b
   have wb : 2 * centralBinomialRatio (m + 1) ≤ (1 + δ) * b := by
     refine le_of_ofRat_le_ofRat (le_trans (scale_ofRat_equal 2 _).2 (le_trans (scale_le_scale_of_nonneg c2 hw) ?_))
-    refine le_trans (scale_swap 2 (1 + δ) (pi (α := Rat))).1 (le_trans (scale_le_scale_of_nonneg cd h) (scale_ofRat_equal _ _).1)
+    refine le_trans (scale_swap 2 (1 + δ) (pi (α := α))).1 (le_trans (scale_le_scale_of_nonneg cd h) (scale_ofRat_equal _ _).1)
   have L1 := log_mono (two_centralBinomialRatio_pos m) wb
   have L2 := (yield_log_of_product_equal_sum_of_logs (x := 1 + δ) (y := b) (by constructive_linarith) hb).1
   have L3 := log_le_sub_one (1 + δ) (by constructive_linarith)
-  have S := stairs_small (α := Rat) k m (by rw [← hm]; exact hN k)
+  have S := stairs_small (α := α) k m (by rw [← hm]; exact hN k)
   rw [hδ] at S
-  have G := le_log_two_centralBinomialRatio m
+  have G := le_log_two_centralBinomialRatio (α := α) m
   -- 2C ≤ log(2w) + δ ≤ log b + 2δ
-  have A : scale 2 logFactorialConstant ≤ add (log (2 * centralBinomialRatio (m + 1)) (two_centralBinomialRatio_pos m)) (ofRat δ) := by
+  have A : scale 2 logFactorialConstant ≤ add (log (2 * centralBinomialRatio (α := α) (m + 1)) (two_centralBinomialRatio_pos m)) (ofRat δ) := by
     intro n; have g := G n; simp only [add, ofRat] at g ⊢; constructive_linarith
   have B := le_trans A (add_le_add (le_trans L1 (le_trans L2 (add_le_add L3 (le_refl _)))) (le_refl (ofRat δ)))
   refine le_trans B ?_
@@ -381,36 +404,38 @@ theorem le_log_of_two_pi_le (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k)
   simp only [add, ofRat]
   constructive_linarith
 
-theorem two_pi_hi_pos (i : Nat) : 0 < (scale 2 (pi (α := Rat))).hi i := by
-  have p := (pi_four_places (α := Rat)).1 i
+theorem two_pi_hi_pos (i : Nat) : 0 < (scale 2 (pi (α := α))).hi i := by
+  have p := (pi_four_places (α := α)).1 i
   rw [Moves.Limits.GammaStep.scale_hi (by constructive_linarith)]
   simp only [ofRat] at p
-  have h0 : (0 : Rat) < 31415 / 10000 := by
+  have h0 : (0 : α) < 31415 / 10000 := by
     rw [OrderedFieldFacts.div_def]
     exact OrderedFieldFacts.mul_pos (OrderedFieldFacts.ofNat_pos _) (OrderedFieldFacts.inv_pos.mpr (OrderedFieldFacts.ofNat_pos _))
   exact OrderedFieldFacts.mul_pos (by constructive_linarith) (OrderedFieldFacts.lt_of_lt_of_le h0 p)
 
+attribute [local instance] OrderedFieldFacts.decLtOfDecLE in
 /-- **Stirling's constant from Wallis ratio bounds**: if, along whole numbers n = N k ≥ k + 1, every Wallis ratio
     w(n) = 16ⁿ·(n!)⁴/(n·((2n)!)²) is at least π and at most (1 + 1/(k + 1))·π, then e^(2C) = 2π, that is,
     C = log √(2π). Both routes of rung 4 (through Gamma and through Wallis' sine areas) end here. -/
 theorem exp_of_twice_stirling_constant_equal_two_pi (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k)
-    (hup : ∀ k, (pi (α := Rat)) ≤ ofRat (centralBinomialRatio (N k)))
-    (hlo : ∀ k, ofRat (centralBinomialRatio (N k)) ≤ scale (1 + ((k : Rat) + 1)⁻¹) (pi (α := Rat))) :
-    expOfNumber (scale 2 logFactorialConstant) ≈ scale 2 (pi (α := Rat)) := by
-  have lower : ∀ i, ofRat ((scale 2 (pi (α := Rat))).lo i) ≤ expOfNumber (scale 2 logFactorialConstant) := by
+    (hup : ∀ k, (pi (α := α)) ≤ ofRat (centralBinomialRatio (N k)))
+    (hlo : ∀ k, ofRat (centralBinomialRatio (N k)) ≤ scale (1 + ((k : α) + 1)⁻¹) (pi (α := α))) :
+    expOfNumber (scale 2 logFactorialConstant) ≈ scale 2 (pi (α := α)) := by
+  have lower : ∀ i, ofRat ((scale 2 (pi (α := α))).lo i) ≤ expOfNumber (scale 2 logFactorialConstant) := by
     intro i
-    by_cases hp : 0 < (scale 2 (pi (α := Rat))).lo i
-    · have hle : ofRat ((scale 2 (pi (α := Rat))).lo i) ≤ scale 2 (pi (α := Rat)) := fun n => Bracket.lo_le_hi_any (scale 2 (pi (α := Rat))) i n
+    by_cases hp : 0 < (scale 2 (pi (α := α))).lo i
+    · have hle : ofRat ((scale 2 (pi (α := α))).lo i) ≤ scale 2 (pi (α := α)) := fun n => Bracket.lo_le_hi_any (scale 2 (pi (α := α))) i n
       have L := log_le_of_le_two_pi N hN hup hp hle
       exact le_trans (yield_exp_of_log_of_fraction_equal_same_fraction hp).2 (expOfNumber_mono L)
     · refine le_trans (fun _ => ?_) (expOfNumber_nonneg _)
       simp only [ofRat]; constructive_linarith
-  have upper : ∀ i, expOfNumber (scale 2 logFactorialConstant) ≤ ofRat ((scale 2 (pi (α := Rat))).hi i) := by
+  have upper : ∀ i, expOfNumber (scale 2 logFactorialConstant) ≤ ofRat ((scale 2 (pi (α := α))).hi i) := by
     intro i
-    have hp := two_pi_hi_pos i
-    have hle : scale 2 (pi (α := Rat)) ≤ ofRat ((scale 2 (pi (α := Rat))).hi i) := fun n => Bracket.lo_le_hi_any _ n i
+    have hp := two_pi_hi_pos (α := α) i
+    have hle : scale 2 (pi (α := α)) ≤ ofRat ((scale 2 (pi (α := α))).hi i) := fun n => Bracket.lo_le_hi_any _ n i
     have L := le_log_of_two_pi_le N hN hlo hp hle
     exact le_trans (expOfNumber_mono L) (yield_exp_of_log_of_fraction_equal_same_fraction hp).1
   exact ⟨fun n => upper n n, fun n => lower n n⟩
 
+end GenericNumber3
 end Moves.Limits.StirlingConstant

@@ -582,4 +582,12 @@ theorem WholeNumbersUnbounded.exists_nat_ge {α : Type u} [Semiring α] [LE α] 
     ∃ n : Nat, x ≤ (Nat.cast n : α) :=
   ⟨WholeNumbersUnbounded.wholeAbove x, WholeNumbersUnbounded.le_wholeAbove x⟩
 
+/-- **A whole-number ceiling**: the whole number `wholeAbove x` is the least at or above x, so x ≤ n gives
+    `wholeAbove x ≤ n`. The fractions have one, read off the pair by whole-number division (page 9.2.5.7); the
+    constructive reals have none, since a ceiling jumps. Standard terms: ceiling, `Nat.ceil` in Mathlib (a Galois
+    connection with the cast from the natural numbers). -/
+class WholeCeiling (α : Type u) [Semiring α] [LE α] [WholeNumbersUnbounded α] : Prop where
+  /-- x ≤ n gives that the whole number above x is at most n. -/
+  wholeAbove_le : ∀ (x : α) (n : Nat), x ≤ (Nat.cast n : α) → WholeNumbersUnbounded.wholeAbove x ≤ n
+
 end OrderedFieldFacts

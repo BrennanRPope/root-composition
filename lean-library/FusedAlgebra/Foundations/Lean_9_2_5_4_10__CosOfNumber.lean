@@ -55,6 +55,24 @@ theorem seriesAt_succ (c : Nat → α) (s : α) (N : Nat) :
 -- `NumberCurves.expSum_le_ceiling` and `NumberCurves.expSumCeiling_nonneg` (page 9.2.5.4.16), kept there (one proof
 -- per fact, Dec 18, 2026): every partial sum of exp M sits under the sum up to its start plus twice its start term.
 
+/-- **The series moves slowly, term by term**: for s, t in [−M, M] within d, the sums of the first N + 1 terms of cos
+    (or sin) at s and at t are within d times the first N terms of exp M. -/
+theorem series_succ_close_of_points_close {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1)
+    {s t M d : α} (hs : -M ≤ s ∧ s ≤ M) (ht : -M ≤ t ∧ t ≤ M) (hd : -d ≤ s - t ∧ s - t ≤ d) : ∀ N : Nat,
+    -(d * expSum M N) ≤ seriesAt c s (N + 1) - seriesAt c t (N + 1) ∧
+      seriesAt c s (N + 1) - seriesAt c t (N + 1) ≤ d * expSum M N
+  | 0 => by
+    show -(d * 0) ≤ (0 + c 0 * 1) - (0 + c 0 * 1) ∧ (0 + c 0 * 1) - (0 + c 0 * 1) ≤ d * 0
+    constructor <;> constructive_linarith
+  | N + 1 => by
+    have ih := series_succ_close_of_points_close hc hs ht hd N
+    rw [seriesAt_succ c s (N + 1), seriesAt_succ c t (N + 1)]
+    have hterm := sign_within (hc (N + 1)) (expTerm_succ_close hs ht hd N)
+    have e : c (N + 1) * expTerm s (N + 1) - c (N + 1) * expTerm t (N + 1) =
+      c (N + 1) * (expTerm s (N + 1) - expTerm t (N + 1)) := by constructive_linarith
+    simp only [expSum]
+    constructor <;> constructive_linarith
+
 /-- **The series moves slowly**: for s, t in [−M, M] within d, the partial sums of cos (or sin) are within
     d · `expSumCeiling M` (page 9.2.5.4.16). -/
 theorem series_close_of_points_close {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1)
@@ -65,27 +83,12 @@ theorem series_close_of_points_close {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c
   have hd0 : 0 ≤ d := by constructive_linarith
   have hB := NumberCurves.expSumCeiling_nonneg hM
   have hdB : 0 ≤ d * NumberCurves.expSumCeiling M := yield_product_keeps_sign_above_zero .weak hd0 hB
-  -- the sums after N + 1 terms differ by at most d · (the first N terms of exp M)
-  have key : ∀ N, -(d * expSum M N) ≤ seriesAt c s (N + 1) - seriesAt c t (N + 1) ∧
-      seriesAt c s (N + 1) - seriesAt c t (N + 1) ≤ d * expSum M N := by
-    intro N
-    induction N with
-    | zero =>
-      show -(d * 0) ≤ (0 + c 0 * 1) - (0 + c 0 * 1) ∧ (0 + c 0 * 1) - (0 + c 0 * 1) ≤ d * 0
-      constructor <;> constructive_linarith
-    | succ N ih =>
-      rw [seriesAt_succ c s (N + 1), seriesAt_succ c t (N + 1)]
-      have hterm := sign_within (hc (N + 1)) (expTerm_succ_close hs ht hd N)
-      have e : c (N + 1) * expTerm s (N + 1) - c (N + 1) * expTerm t (N + 1) =
-        c (N + 1) * (expTerm s (N + 1) - expTerm t (N + 1)) := by constructive_linarith
-      simp only [expSum]
-      constructor <;> constructive_linarith
   cases N with
   | zero =>
     show -(d * NumberCurves.expSumCeiling M) ≤ (0 : α) - 0 ∧ (0 : α) - 0 ≤ d * NumberCurves.expSumCeiling M
     constructor <;> constructive_linarith
   | succ N =>
-    have h1 := key N
+    have h1 := series_succ_close_of_points_close hc hs ht hd N
     have h2 : d * expSum M N ≤ d * NumberCurves.expSumCeiling M :=
       yield_product_monotone_in_one_input .weak .second (NumberCurves.expSum_le_ceiling hM N) hd0
     constructor <;> constructive_linarith

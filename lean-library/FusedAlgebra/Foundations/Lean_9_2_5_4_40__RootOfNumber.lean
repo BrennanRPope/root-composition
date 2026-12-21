@@ -3,7 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare
 /-!
 # The root of a number, and Γ(1/2) = √π (page 9.2.5.4.40)
 
-Brennan, Dec 14, 2026 ("I could have sworn we had a square root"; "Build it"). Page 24 built the q-th root of a
+Page 24 built the q-th root of a
 fraction (`rootNum`, √4 = 2) by halving. A number such as π is not a fraction, so its root could not be written, and
 page 39 had to state Γ(1/2) · Γ(1/2) ≈ π as a square. This page takes the q-th root of any number X ≥ 0:
 
@@ -281,21 +281,29 @@ theorem toInfinity_nonneg (A : OutwardAreas α) (h : ∀ j, ofRat (0 : α) ≤ A
     constructive_linarith)
 
 end Generic
+section GenericNumber1
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 /-- Γ(1/2) ≥ 0: twice an area of a curve at or above 0. -/
-theorem gamma_half_nonneg : ofRat (0 : Rat) ≤ gammaAtFraction 0 1 := fun n => by
-  have h := toInfinity_nonneg (fracOutward 0 1) bell_outward_nonneg n
-  have h' : (0 : Rat) ≤ (fracOutward 0 1).toInfinity.hi n := h
-  have hc : (0 : Rat) ≤ ((1 : Nat) : Rat) + 1 := by decide +kernel
-  show (0 : Rat) ≤ (scale (((1 : Nat) : Rat) + 1) (fracOutward 0 1).toInfinity).hi n
+theorem gamma_half_nonneg : ofRat (0 : α) ≤ gammaAtFraction 0 1 := fun n => by
+  have h := toInfinity_nonneg (fracOutward (α := α) 0 1) bell_outward_nonneg n
+  have h' : (0 : α) ≤ (fracOutward (α := α) 0 1).toInfinity.hi n := h
+  have hc : (0 : α) ≤ ((1 : Nat) : α) + 1 := by rw [Semiring.natCast_one]; constructive_linarith
+  show (0 : α) ≤ (scale (((1 : Nat) : α) + 1) (fracOutward (α := α) 0 1).toInfinity).hi n
   unfold scale
   simp only [dite_eq_left hc]
-  show (0 : Rat) ≤ (((1 : Nat) : Rat) + 1) * (fracOutward 0 1).toInfinity.hi n
+  show (0 : α) ≤ (((1 : Nat) : α) + 1) * (fracOutward (α := α) 0 1).toInfinity.hi n
   exact OrderedFieldFacts.mul_nonneg hc h'
 
 /-- **Γ(1/2) = √π.** Γ(1/2) ≥ 0 and its square is π (page 39), and √π is the only number ≥ 0 whose square is π. -/
-theorem gamma_half_equal_sqrt_pi : gammaAtFraction 0 1 ≈ rootOfNumber 1 (pi (α := Rat)) pi_nonneg :=
+theorem gamma_half_equal_sqrt_pi : gammaAtFraction 0 1 ≈ rootOfNumber 1 (pi (α := α)) pi_nonneg :=
   equal_rootOfNumber_of_pow gamma_half_nonneg 1 pi_nonneg
     (equal_trans (powNum_two _) gamma_half_squared_equal_pi)
 
+end GenericNumber1
 end Moves.Limits.RootOfNumber

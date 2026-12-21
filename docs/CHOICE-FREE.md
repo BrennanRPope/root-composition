@@ -543,8 +543,41 @@ number on this page.
   The digit checks are computed once on the fractions by `decide +kernel` and carried into the field by the
   embedding, so π to four and to fifty places holds in every such field without choice. Pages that still work over
   `Rat` name the field (`pi (α := Rat)`) until they move.
-- **Still to do in the proof language:** Euler's walk waits on the limits pages, which are still stated over the
-  fractions.
+- **Dec 21, 2026: the ring prover's coefficients, the arctangent walk, cos (π/2) = 0 and Euler's identity over any
+  ordered field (3236 → 3205).** `constructive_ring` used to keep a numeral as that many copies of 1, so the linear
+  prover built on it ran out of room on constants in the hundreds. Each monomial now carries a whole-number
+  coefficient that adds when like monomials meet (soundness from the choice-free casts of whole numbers), so large
+  constants cost no more than small ones. With it the arctangent walk (page 9.2.5.4.11), Machin's angle and
+  cos (π/2) = 0 (page 9.2.5.4.12) and Euler's identity (page 9.2.5.4.13) are stated over any ordered field with a
+  whole-number ceiling (`OrderedFieldFacts.WholeCeiling`: the whole number above x is the least one; the fractions
+  have one, read off the pair by whole-number division). The angle values of (5 + i)² and (239 + i)² are computed on
+  the fractions and carried across by the embedding. The term-by-term bound on how far the cos and sin series move
+  (`series_succ_close_of_points_close`) is now its own lemma, and the arctangent page's bound on the series uses it
+  with exp 1's partial sums under 3.
+- **Dec 21, 2026: the angle as an area, and area by substitution (3205 → 3191).** Gregory's sum as a number, the
+  area under 1/(1 + s²) as Gregory's sum (page 9.2.5.4.35), the move yield equal area by substitution itself, and
+  Machin's identity on areas with the angle area from 0 to 1 equal to a quarter of π (page 9.2.5.4.36) are stated
+  over any ordered field with unbounded whole numbers. The turned slopes of 1/5, 5/12 and 1/239 are computed on the
+  fractions and carried across; the order facts between the numbers are left to the linear prover, which now
+  handles them at any size.
+- **Dec 21, 2026: Euler's walk (3191 → 3185).** The walk (1 + iθ/n)ⁿ of page 9.2.5.2, its stretch and its turn,
+  is stated over any ordered field; Bernoulli's inequality and the bound on powers below 1 were already generic, and
+  the page's `grind` steps are written out.
+- **Dec 21, 2026: Γ(1/2)² = π, √π and Stirling's formula (3185 → 3089).** The half square, the swap of order, the
+  bell's area to infinity squared equal to a quarter of π (pages 9.2.5.4.37 to 39), the root of any number at least 0
+  (page 9.2.5.4.40), and Stirling's step, remainder and constant (pages 9.2.5.4.41 to 43) are stated over any ordered
+  field with unbounded whole numbers; the worked examples run on the fractions.
+- **Dec 21, 2026: the rest of the limits pages (3089 → 2894).** Γ at the half steps, Wallis' sine powers, Γ with a
+  rate, Β as a number, rows and columns on a rectangle, B(a, b)·Γ(a + b) = Γ(a)·Γ(b), Watson's lemma with its error
+  and the far ends' sums (pages 9.2.5.4.44 to 52) are stated over any ordered field with unbounded whole numbers. The
+  half-line curve of Watson's page carries its field as a parameter. `bracket_ring` now tries the linear prover both
+  ways (which reads division by a whole number as a fraction coefficient) before falling back to `grind`, which took
+  the last choice uses out of these pages; one identity that needs t·t⁻¹ = 1 inside a product is written out, and one
+  case split on 0 < x uses the order's own decidable test. What is left of the limits on the list is the fractions'
+  own instance of unbounded whole numbers and the ceiling fact behind it.
+- **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
+  (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
+  to `Moves.Fraction`.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

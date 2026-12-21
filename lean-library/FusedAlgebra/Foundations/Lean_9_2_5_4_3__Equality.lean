@@ -185,9 +185,10 @@ macro "holds_chain" : tactic => `(tactic| repeat (first
   | apply holds_lo))
 
 /-- An identity of numbers that is an identity of fractions at every step: both sides are walked
-    down to fractions at step n (`holds_chain`) and the fractions are matched by `constructive_ring` (no choice), or by `grind` where the ring prover can't. -/
+    down to fractions at step n (`holds_chain`) and the fractions are matched by `constructive_ring` (no choice), then by the linear prover both ways (no choice; it reads
+    division by a whole number as a fraction coefficient), and by `grind` only where neither can. -/
 macro "bracket_ring" : tactic =>
-  `(tactic| (apply equal_of_points; intro n; apply Exists.intro; apply Exists.intro; refine ⟨?ha, ?hb, ?hc⟩; (case ha => holds_chain); (case hb => holds_chain); (case hc => first | constructive_ring | grind)))
+  `(tactic| (apply equal_of_points; intro n; apply Exists.intro; apply Exists.intro; refine ⟨?ha, ?hb, ?hc⟩; (case ha => holds_chain); (case hb => holds_chain); (case hc => first | constructive_ring | (apply Std.IsPartialOrder.le_antisymm _ _ <;> constructive_linarith) | grind)))
 
 /-! ## Equal inputs give equal outputs -/
 

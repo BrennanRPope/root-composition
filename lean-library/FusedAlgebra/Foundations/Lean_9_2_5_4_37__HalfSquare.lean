@@ -4,7 +4,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_34__GammaStepOfNumber
 /-!
 # Half the square: the bell's area grows like half a square (page 9.2.5.4.37)
 
-Step 3 of Γ(1/2)² = π (Brennan, Dec 14, 2026: "Start Γ(1/2)² = π"; "Start it"). A(x) is the area under the bell
+Step 3 of Γ(1/2)² = π. A(x) is the area under the bell
 e^(−t²) from 0 to x. The square of side A(R) splits along its diagonal into two equal halves, and the lower half is
 the staircase of thin strips A(x)·(rise of A at x): so the area under A(x)·e^(−x²) from 0 to R is A(R)²/2
 (`area_under_bell_area_times_bell_equal_half_square`). The same strips, read along the ray y = x·s, give each row:
@@ -28,7 +28,7 @@ open Moves.Limits.GammaFractions Moves.Limits.GammaOfNumber Moves.Limits.GammaSt
 -- To move to OrderedFieldFacts
 -- Two order facts of core's `max` and `min` on a decidable linear order (`maxOfLe` and `minOfLe`, which `Rat`'s `max`
 -- and `min` are), proved without choice by splitting on the decidable comparison. Mathlib: `max_eq_right`, `lt_min`.
--- One proof per fact (Brennan, Dec 18, 2026): the other six this page once proved are kept where they were parked first:
+-- One proof per fact (Dec 18, 2026): the other six this page once proved are kept where they were parked first:
 -- `le_max_left`: same statement as `OrderedFieldFacts.le_max_left` (page 9.2.5.4.25), kept there.
 -- `le_max_right`: same statement as `OrderedFieldFacts.le_max_right` (page 9.2.5.4.25), kept there.
 -- `max_le`: same statement as `OrderedFieldFacts.max_le` (page 9.2.5.4.25), kept there.
@@ -135,24 +135,31 @@ theorem atPt_of {a b : α} {Φ : Heights a b} {x : α} (h : a ≤ x ∧ x ≤ b)
   unfold atPt; rw [dite_eq_left h]
 
 end Generic
+section GenericNumber1
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+set_option linter.unusedSectionVars false
 
-variable {a b : Rat}
 
-theorem floor_le_mul (R : RisingFalling a b) (m : Nat) {x y : Rat} (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b) :
+variable {a b : α}
+
+theorem floor_le_mul (R : RisingFalling a b) (m : Nat) {x y : α} (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b) :
     ofRat (R.floor m x y) ≤ mul (R.rising x hx) (R.falling y hy) := by
   unfold RisingFalling.floor; rw [loAt_of hx, loAt_of hy]
   exact le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => OrderedFieldFacts.le_max_right _ _)
     (fun _ => OrderedFieldFacts.le_max_right _ _) (RisingFalling.ofRat_max_lo_le _ (R.rising_nonneg x hx) m)
     (RisingFalling.ofRat_max_lo_le _ (R.falling_nonneg y hy) m))
 
-theorem mul_le_ceiling (R : RisingFalling a b) (m : Nat) {x y : Rat} (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b) :
+theorem mul_le_ceiling (R : RisingFalling a b) (m : Nat) {x y : α} (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b) :
     mul (R.rising y hy) (R.falling x hx) ≤ ofRat (R.ceiling m x y) := by
   unfold RisingFalling.ceiling; rw [hiAt_of hx, hiAt_of hy]
   exact le_trans (bracket_mul_le_mul_of_nonneg (R.rising_nonneg y hy) (R.falling_nonneg x hx)
     (RisingFalling.le_ofRat_hi _ m) (RisingFalling.le_ofRat_hi _ m)) (mul_ofRat _ _).1
 
 /-- **The rising-falling setting of yield area equal by antiderivative** (the move is on page 9.2.5.4.16; merged
-    Brennan, Dec 14, 2026: "As long as they're maintaining their single responsibility", "Just having different parameters"). Was: the move yield area of rising falling equal by antiderivative.
+    Dec 14, 2026: same action, different parameters, each setting keeping a single job). Was: the move yield area of rising falling equal by antiderivative.
 
     Layman's: if a rule Φ climbs across every short piece by at least the piece's width times the lowest height the
     curve could have there (rising part at the left end, falling part at the right end), and by at most the width
@@ -214,6 +221,7 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
 
 /-! ## The bell e^(−t²) and its area A(x) from 0 to x -/
 
+end GenericNumber1
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
@@ -234,34 +242,42 @@ theorem bell_falls {u v : α} (hu : 0 ≤ u) (h : u ≤ v) : exp (-(v * v)) ≤ 
   exp_neg_antitone (Moves.Missing.sq_nonneg u) (sq_le_sq_of hu h)
 
 end Generic
+section GenericNumber2
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+set_option linter.unusedSectionVars false
+
 
 /-- **The bell on [A, X]**, A ≥ 0: height 1 times the falling e^(−t²). -/
-def bellOn (A X : Rat) (hA : 0 ≤ A) (hAX : A ≤ X) : RisingFalling A X where
+def bellOn (A X : α) (hA : 0 ≤ A) (hAX : A ≤ X) : RisingFalling A X where
   le := hAX
-  rising _ _ := ofRat (1 : Rat)
+  rising _ _ := ofRat (1 : α)
   falling t _ := exp (-(t * t))
-  rising_nonneg _ _ := fun _ => by show (0 : Rat) ≤ 1; decide
+  rising_nonneg _ _ := fun _ => by show (0 : α) ≤ 1; constructive_linarith
   falling_nonneg t _ := bell_nonneg t
   rises _ _ _ _ _ := le_refl _
   falls _ _ hx _ hxy := bell_falls (OrderedFieldFacts.le_trans hA hx.1) hxy
 
 /-- **A(X)**: the area under the bell from 0 to X. -/
-def bellArea (X : Rat) (hX : 0 ≤ X) : Bracket Rat := (bellOn 0 X OrderedFieldFacts.le_refl hX).toBoxHeights.area
+def bellArea (X : α) (hX : 0 ≤ X) : Bracket α := (bellOn 0 X OrderedFieldFacts.le_refl hX).toBoxHeights.area
 
-theorem bellArea_congr {u v : Rat} (h : u = v) (hu : 0 ≤ u) (hv : 0 ≤ v) : bellArea u hu ≈ bellArea v hv := by
+theorem bellArea_congr {u v : α} (h : u = v) (hu : 0 ≤ u) (hv : 0 ≤ v) : bellArea u hu ≈ bellArea v hv := by
   subst h; exact equal_refl _
 
 /-- One box (from the corner boxes of a rising-falling curve): the bell's area on [u, v] is between (v − u)·e^(−v²) and (v − u)·e^(−u²). -/
-theorem bellOn_area_between {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
+theorem bellOn_area_between {u v : α} (hu : 0 ≤ u) (huv : u ≤ v) :
     scale (v - u) (exp (-(v * v))) ≤ (bellOn u v hu huv).toBoxHeights.area ∧
     (bellOn u v hu huv).toBoxHeights.area ≤ scale (v - u) (exp (-(u * u))) := by
   obtain ⟨l, r⟩ := rising_falling_area_between_corner_boxes (bellOn u v hu huv)
-  have e : ∀ X : Bracket Rat, mul (mul (ofRat (1 : Rat)) X) (ofRat (v - u)) ≈ scale (v - u) X := fun X =>
+  have e : ∀ X : Bracket α, mul (mul (ofRat (1 : α)) X) (ofRat (v - u)) ≈ scale (v - u) X := fun X =>
     yield_equal_by_shared_point_at_every_step _ _ fun n =>
       ⟨1 * X.lo n * (v - u), mul_holds (mul_holds (ofRat_holds 1 n) (holds_lo X n)) (ofRat_holds _ n), by
         rw [show 1 * X.lo n * (v - u) = (v - u) * X.lo n by constructive_linarith]; exact scale_holds _ (holds_lo X n)⟩
   exact ⟨le_trans (e _).2 l, le_trans r (e _).1⟩
 
+end GenericNumber2
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
@@ -272,14 +288,21 @@ theorem scale_zero_equal (X : Bracket α) : scale 0 X ≈ ofRat (0 : α) :=
     ⟨0 * X.lo n, scale_holds 0 (holds_lo X n), by rw [show (0 : α) * X.lo n = 0 by constructive_linarith]; exact ofRat_holds 0 n⟩
 
 end Generic
+section GenericNumber3
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+set_option linter.unusedSectionVars false
 
-theorem bellArea_zero : bellArea 0 OrderedFieldFacts.le_refl ≈ ofRat (0 : Rat) := by
-  obtain ⟨l, r⟩ := bellOn_area_between (u := 0) (v := 0) OrderedFieldFacts.le_refl OrderedFieldFacts.le_refl
-  rw [show (0 : Rat) - 0 = 0 by constructive_linarith] at l r
+
+theorem bellArea_zero : bellArea 0 OrderedFieldFacts.le_refl ≈ ofRat (0 : α) := by
+  obtain ⟨l, r⟩ := bellOn_area_between (u := (0 : α)) (v := 0) OrderedFieldFacts.le_refl OrderedFieldFacts.le_refl
+  rw [show (0 : α) - 0 = 0 by constructive_linarith] at l r
   exact ⟨le_trans r (scale_zero_equal _).1, le_trans (scale_zero_equal _).2 l⟩
 
 /-- **The rise of A**: A(v) − A(u) is between (v − u)·e^(−v²) and (v − u)·e^(−u²). -/
-theorem bellArea_rise {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
+theorem bellArea_rise {u v : α} (hu : 0 ≤ u) (huv : u ≤ v) :
     scale (v - u) (exp (-(v * v))) ≤ sub (bellArea v (OrderedFieldFacts.le_trans hu huv)) (bellArea u hu) ∧
     sub (bellArea v (OrderedFieldFacts.le_trans hu huv)) (bellArea u hu) ≤ scale (v - u) (exp (-(u * u))) := by
   have sp := yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights
@@ -289,16 +312,17 @@ theorem bellArea_rise {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
   obtain ⟨l, r⟩ := bellOn_area_between hu huv
   exact ⟨le_trans l e.1, le_trans e.2 r⟩
 
-theorem bellArea_nonneg {x : Rat} (hx : 0 ≤ x) : ofRat (0 : Rat) ≤ bellArea x hx := by
+theorem bellArea_nonneg {x : α} (hx : 0 ≤ x) : ofRat (0 : α) ≤ bellArea x hx := by
   have r := (bellArea_rise (u := 0) OrderedFieldFacts.le_refl hx).1
   have z := zero_le_scale (show 0 ≤ x - 0 by constructive_linarith) (bell_nonneg x)
   exact le_trans (le_trans z r) (sub_zero_right _ bellArea_zero).1
 
-theorem bellArea_mono {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) : bellArea u hu ≤ bellArea v (OrderedFieldFacts.le_trans hu huv) :=
+theorem bellArea_mono {u v : α} (hu : 0 ≤ u) (huv : u ≤ v) : bellArea u hu ≤ bellArea v (OrderedFieldFacts.le_trans hu huv) :=
   le_of_zero_le_sub (le_trans (zero_le_scale (by constructive_linarith) (bell_nonneg v)) (bellArea_rise hu huv).1)
 
 /-! ## Half the square -/
 
+end GenericNumber3
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
@@ -311,9 +335,16 @@ theorem mul_scale_left (c : α) (X Y : Bracket α) : mul (scale c X) Y ≈ scale
       exact scale_holds c (mul_holds (holds_lo Y n) (holds_lo X n))⟩
 
 end Generic
+section GenericNumber4
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+set_option linter.unusedSectionVars false
+
 
 /-- **A times the bell, from 0 to R**: rising A(x), falling e^(−x²). -/
-def bellAreaSide (R : Rat) (hR : 0 ≤ R) : RisingFalling 0 R where
+def bellAreaSide (R : α) (hR : 0 ≤ R) : RisingFalling 0 R where
   le := hR
   rising t ht := bellArea t ht.1
   falling t _ := exp (-(t * t))
@@ -324,9 +355,9 @@ def bellAreaSide (R : Rat) (hR : 0 ≤ R) : RisingFalling 0 R where
 
 /-- **Area under A(x)·e^(−x²) from 0 to R equals A(R)²/2**: the lower half of the square of side A(R), cut along
     its diagonal. -/
-theorem area_under_bell_area_times_bell_equal_half_square (R : Rat) (hR : 0 ≤ R) :
+theorem area_under_bell_area_times_bell_equal_half_square (R : α) (hR : 0 ≤ R) :
     (bellAreaSide R hR).toBoxHeights.area ≈ scale (1 / 2) (mul (bellArea R hR) (bellArea R hR)) := by
-  have hh : (0 : Rat) ≤ 1 / 2 := by decide +kernel
+  have hh : (0 : α) ≤ 1 / 2 := by constructive_linarith
   refine equal_trans (yield_area_equal_by_antiderivative_of_rising_falling (bellAreaSide R hR)
     (fun t ht => scale (1 / 2) (mul (bellArea t ht.1) (bellArea t ht.1))) ?_ ?_) ?_
   · intro x y hx hy hxy
@@ -348,11 +379,11 @@ theorem area_under_bell_area_times_bell_equal_half_square (R : Rat) (hR : 0 ≤ 
     have mono := bellArea_mono hx.1 hxy
     have Ax0 := bellArea_nonneg hx.1
     have Ay0 := bellArea_nonneg hy.1
-    have D0 : ofRat (0 : Rat) ≤ sub (bellArea y hy.1) (bellArea x hx.1) :=
+    have D0 : ofRat (0 : α) ≤ sub (bellArea y hy.1) (bellArea x hx.1) :=
       le_trans (zero_le_scale (by constructive_linarith) (bell_nonneg y)) rise.1
     have half : scale (1 / 2) (add (bellArea y hy.1) (bellArea x hx.1)) ≤ bellArea y hy.1 :=
       le_trans (scale_le_scale_of_nonneg hh (add_le_add (le_refl _) mono)) (half_add_self _).1
-    have S0 : ofRat (0 : Rat) ≤ scale (1 / 2) (add (bellArea y hy.1) (bellArea x hx.1)) :=
+    have S0 : ofRat (0 : α) ≤ scale (1 / 2) (add (bellArea y hy.1) (bellArea x hx.1)) :=
       zero_le_scale hh (add_nonneg Ay0 Ax0)
     refine le_trans (scale_sub _ _ _).2 (le_trans (scale_le_scale_of_nonneg hh (mul_sub_add _ _).2) ?_)
     refine le_trans (scale_mul_right _ _ _).1 (le_trans (bracket_mul_le_mul_of_nonneg D0 S0 rise.2 half) ?_)
@@ -362,10 +393,11 @@ theorem area_under_bell_area_times_bell_equal_half_square (R : Rat) (hR : 0 ≤ 
     refine equal_trans (scale_congr_of_nonneg hh (mul_congr bellArea_zero bellArea_zero)) ?_
     exact yield_equal_by_shared_point_at_every_step _ _ fun n =>
       ⟨1 / 2 * (0 * 0), scale_holds _ (mul_holds (ofRat_holds 0 n) (ofRat_holds 0 n)), by
-        rw [show (1 : Rat) / 2 * (0 * 0) = 0 by decide +kernel]; exact ofRat_holds 0 n⟩
+        rw [show (1 : α) / 2 * (0 * 0) = 0 by constructive_ring]; exact ofRat_holds 0 n⟩
 
 /-! ## Rows: the ray y = x·s -/
 
+end GenericNumber4
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
@@ -375,10 +407,17 @@ theorem row_nonneg (x s : α) : 0 ≤ x * x + (x * s) * (x * s) := by
   have := Moves.Missing.sq_nonneg x; have := Moves.Missing.sq_nonneg (x * s); constructive_linarith
 
 end Generic
+section GenericNumber5
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+set_option linter.unusedSectionVars false
+
 
 /-- **The row at x ≥ 0**: s ↦ x·e^(−(x² + (x s)²)) on [0, 1]. -/
-def rowSide (x : Rat) (hx : 0 ≤ x) : RisingFalling (0 : Rat) 1 where
-  le := by decide
+def rowSide (x : α) (hx : 0 ≤ x) : RisingFalling (0 : α) 1 where
+  le := by constructive_linarith
   rising _ _ := ofRat x
   falling s _ := exp (-(x * x + (x * s) * (x * s)))
   rising_nonneg _ _ := fun _ => hx
@@ -387,6 +426,7 @@ def rowSide (x : Rat) (hx : 0 ≤ x) : RisingFalling (0 : Rat) 1 where
   falls s t hs _ hst := exp_neg_antitone (row_nonneg x s)
     (by have := sq_le_sq_of (OrderedFieldFacts.mul_nonneg hx hs.1) (OrderedFieldFacts.mul_le_mul_of_nonneg_left hst hx); constructive_linarith)
 
+end GenericNumber5
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
@@ -408,10 +448,17 @@ theorem row_strip (x s t w : α) (hst : s ≤ t) :
       exact mul_holds (holds_lo _ n) (scale_holds _ (holds_lo _ n))⟩
 
 end Generic
+section GenericNumber6
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+set_option linter.unusedSectionVars false
+
 
 /-- **Each row**: the area under x·e^(−x²(1 + s²)) for s from 0 to 1 is e^(−x²)·A(x). The substitution y = x·s,
     done by the rise of A along the ray. -/
-theorem row_area_equal_bell_times_bell_area (x : Rat) (hx : 0 ≤ x) :
+theorem row_area_equal_bell_times_bell_area (x : α) (hx : 0 ≤ x) :
     (rowSide x hx).toBoxHeights.area ≈ mul (exp (-(x * x))) (bellArea x hx) := by
   have E0 := bell_nonneg x
   refine equal_trans (yield_area_equal_by_antiderivative_of_rising_falling (rowSide x hx)
@@ -435,4 +482,5 @@ theorem row_area_equal_bell_times_bell_area (x : Rat) (hx : 0 ≤ x) :
           rw [show (exp (-(x * x))).lo n * 0 = 0 by constructive_linarith]; exact ofRat_holds 0 n⟩
     · exact mul_congr (equal_refl _) (bellArea_congr (by constructive_linarith) _ _)
 
+end GenericNumber6
 end Moves.Limits.HalfSquare

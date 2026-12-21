@@ -3,9 +3,9 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant
 /-!
 # Rung 4 through Gamma: Γ at the half steps (page 9.2.5.4.44)
 
-Brennan, Dec 15, 2026: "Through Gamma", then "let's try both and see which one we like best at the end". This is the
-Gamma route to Stirling's constant, and the one that proves it; page 9.2.5.4.45 keeps Wallis' integrals as the source of
-the reciprocal rule (Brennan: "Let's keep them both as progenitors of their rules").
+Two routes to Stirling's constant were built, one through Gamma and one through Wallis' integrals. This is the
+Gamma route, and the one that proves it; page 9.2.5.4.45 keeps Wallis' integrals as the source of the reciprocal rule,
+so each route stays the origin of its own move.
 
 The picture. Take the bell e^(−u²) and weigh it by uᵐ: the area Mₘ under uᵐ e^(−u²) from 0 out to infinity is half
 of Γ((m + 1)/2) (page 9.2.5.4.21). Under the bell, uⁿ e^(−u²) (λ − u)² is never below 0, so its area is not either.
@@ -38,37 +38,44 @@ open Moves.Limits.GammaHalfSquare Moves.Limits.RootOfNumber Moves.Limits.Stirlin
 open Moves.Limits.StirlingRemainder Moves.Limits.GammaOfNumber Moves.Limits.BoxAreas Moves.Limits.NegativePowers
 open Moves.Limits.PowerOfNumber Moves.Limits.ExpOfLog Moves.Limits.StirlingStep Moves.Limits.AreaLog
 open CircleOp.E CircleOp.Cube Moves
+section GenericNumber1
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 /-- Out to the end 1 + j: 2λ · A(n+1) ≤ λ² · A(n) + A(n+2), where A(m) is the area under u^m e^(−u²). -/
-theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
+theorem midpoint_at_end (n : Nat) (l : α) (j : Nat) :
     scale (2 * l) (fracArea (n + 1) 1 j) ≤ add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j) := by
-  have hX := natEnd_nonneg (α := Rat) j
-  let c0 := fracCurve n 1 (1 + (j : Rat)) hX
-  let c1 := fracCurve (n + 1) 1 (1 + (j : Rat)) hX
-  let c2 := fracCurve (n + 2) 1 (1 + (j : Rat)) hX
+  have hX := natEnd_nonneg (α := α) j
+  let c0 := fracCurve n 1 (1 + (j : α)) hX
+  let c1 := fracCurve (n + 1) 1 (1 + (j : α)) hX
+  let c2 := fracCurve (n + 2) 1 (1 + (j : α)) hX
   let h := ((c0.scale (l * l)).add c2).add (c1.scale (-(2 * l)))
-  have hv : ∀ u (hu : 0 ≤ u ∧ u ≤ 1 + (j : Rat)), ofRat (0 : Rat) ≤ h.value u hu := by
+  have hv : ∀ u (hu : 0 ≤ u ∧ u ≤ 1 + (j : α)), ofRat (0 : α) ≤ h.value u hu := by
     intro u hu
-    let V := (expNegPowCurve 1 (1 + (j : Rat)) hX).value u hu
+    let V := (expNegPowCurve 1 (1 + (j : α)) hX).value u hu
     have hf : 0 ≤ u ^ n * ((l - u) * (l - u)) :=
       yield_product_keeps_sign_above_zero .weak (pow_between hu.1 hu.2 n).1 (Moves.Missing.sq_nonneg _)
-    have hV : ofRat (0 : Rat) ≤ V :=
+    have hV : ofRat (0 : α) ≤ V :=
       le_trans (exp_neg_between_zero_and_two_over _ (pow_between hu.1 hu.2 (1 + 1)).1).1
         (expNegPowCurve_value_equal_exp 1 _ hX u hu).2
     have eq : h.value u hu ≈ scale (u ^ n * ((l - u) * (l - u))) V :=
       yield_equal_by_shared_point_at_every_step _ _ fun k => by
         refine ⟨h.approx k u, h.value_holds u hu (Nat.le_refl k), ?_⟩
         have hp := scale_holds (u ^ n * ((l - u) * (l - u)))
-          ((expNegPowCurve 1 (1 + (j : Rat)) hX).value_holds u hu (Nat.le_refl k))
-        have e : h.approx k u = u ^ n * ((l - u) * (l - u)) * (expNegPowCurve 1 (1 + (j : Rat)) hX).approx k u := by
+          ((expNegPowCurve 1 (1 + (j : α)) hX).value_holds u hu (Nat.le_refl k))
+        have e : h.approx k u = u ^ n * ((l - u) * (l - u)) * (expNegPowCurve 1 (1 + (j : α)) hX).approx k u := by
           show l * l * (u ^ n * _) + u ^ (n + 1 + 1) * _ + -(2 * l) * (u ^ (n + 1) * _) = _
           rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ]
           generalize u ^ n = P
-          generalize (expNegPowCurve 1 (1 + (j : Rat)) hX).approx k u = E
+          generalize (expNegPowCurve 1 (1 + (j : α)) hX).approx k u = E
           constructive_linarith
         rw [e]; exact hp
     exact le_trans (zero_le_scale hf hV) eq.2
-  have h0 : ofRat (0 : Rat) ≤ h.area hX :=
+  have h0 : ofRat (0 : α) ≤ h.area hX :=
     le_trans (zeroCurve_area 0 _ hX).2
       (yield_area_monotone_in_curve (zeroCurve 0 _) h hX (fun u hu => le_trans (zeroCurve_value 0 _ u hu).1 (hv u hu)))
   have hA : h.area hX ≈ add (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j))
@@ -83,6 +90,7 @@ theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
     bracket_ring
   exact le_of_zero_le_sub (le_trans h0 (le_trans hA.1 hS.1))
 
+end GenericNumber1
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
@@ -116,6 +124,13 @@ theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas α) {c d : α} (hc : 
 theorem fracOutward_tail (m Q j : Nat) : (fracOutward (α := α) m Q).tail j = 2 * overOnePlus (gammaConst m) j := rfl
 
 end Generic
+section GenericNumber2
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 /-- **yield middle moment bound by completed square** (candidate move, query level).
 
@@ -129,7 +144,7 @@ end Generic
     Standard terms: the Cauchy–Schwarz inequality for moments (M_{n+1}² ≤ Mₙ·M_{n+2}, here for every λ, so no square
     root), the log-convexity of Γ; Mathlib `Real.convexOn_log_Gamma`, `inner_mul_le_norm_mul_norm`.
     Example: `pi_le_centralBinomialRatio` and `centralBinomialRatio_le`, with λ = κ at n = κ². -/
-theorem yield_middle_moment_bound_by_completed_square (n : Nat) {l : Rat} (hl : 0 ≤ l) :
+theorem yield_middle_moment_bound_by_completed_square (n : Nat) {l : α} (hl : 0 ≤ l) :
     scale (2 * l) (fracOutward (n + 1) 1).toInfinity ≤
       add (scale (l * l) (fracOutward n 1).toInfinity) (fracOutward (n + 2) 1).toInfinity := by
   have h2l : 0 ≤ 2 * l := by constructive_linarith
@@ -140,7 +155,7 @@ theorem yield_middle_moment_bound_by_completed_square (n : Nat) {l : Rat} (hl : 
   refine ⟨j, ?_⟩
   rw [fracOutward_tail, fracOutward_tail, fracOutward_tail]
   unfold overOnePlus at hj ⊢
-  generalize (1 + (j : Rat))⁻¹ = w at hj ⊢
+  generalize (1 + (j : α))⁻¹ = w at hj ⊢
   have : 2 * l * (2 * (gammaConst (n + 1) * w)) + l * l * (2 * (gammaConst n * w)) + 2 * (gammaConst (n + 2) * w) =
       2 * ((2 * l * gammaConst (n + 1) + l * l * gammaConst n + gammaConst (n + 2)) * w) := by constructive_linarith
   constructive_linarith
@@ -148,19 +163,20 @@ theorem yield_middle_moment_bound_by_completed_square (n : Nat) {l : Rat} (hl : 
 /-! ## The same bound on Γ at the half steps -/
 
 /-- 2λ · Γ((n + 2)/2) ≤ λ² · Γ((n + 1)/2) + Γ((n + 3)/2) for every fraction λ ≥ 0. -/
-theorem gamma_half_midpoint (n : Nat) {l : Rat} (hl : 0 ≤ l) :
+theorem gamma_half_midpoint (n : Nat) {l : α} (hl : 0 ≤ l) :
     scale (2 * l) (gammaAtFraction (n + 1) 1) ≤
       add (scale (l * l) (gammaAtFraction n 1)) (gammaAtFraction (n + 2) 1) := by
-  have h := scale_le_scale_of_nonneg (show (0 : Rat) ≤ ((1 : Nat) : Rat) + 1 by rw [Lean.Grind.Semiring.natCast_one]; constructive_linarith) (yield_middle_moment_bound_by_completed_square n hl)
+  have h := scale_le_scale_of_nonneg (show (0 : α) ≤ ((1 : Nat) : α) + 1 by rw [Lean.Grind.Semiring.natCast_one]; constructive_linarith) (yield_middle_moment_bound_by_completed_square n hl)
   unfold gammaAtFraction
-  have e1 : scale (2 * l) (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 1) 1).toInfinity) ≈
-      scale (((1 : Nat) : Rat) + 1) (scale (2 * l) (fracOutward (n + 1) 1).toInfinity) := by bracket_ring
-  have e2 : scale (((1 : Nat) : Rat) + 1)
+  have e1 : scale (2 * l) (scale (((1 : Nat) : α) + 1) (fracOutward (n + 1) 1).toInfinity) ≈
+      scale (((1 : Nat) : α) + 1) (scale (2 * l) (fracOutward (n + 1) 1).toInfinity) := by bracket_ring
+  have e2 : scale (((1 : Nat) : α) + 1)
       (add (scale (l * l) (fracOutward n 1).toInfinity) (fracOutward (n + 2) 1).toInfinity) ≈
-      add (scale (l * l) (scale (((1 : Nat) : Rat) + 1) (fracOutward n 1).toInfinity))
-        (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 2) 1).toInfinity) := by bracket_ring
+      add (scale (l * l) (scale (((1 : Nat) : α) + 1) (fracOutward n 1).toInfinity))
+        (scale (((1 : Nat) : α) + 1) (fracOutward (n + 2) 1).toInfinity) := by bracket_ring
   exact le_trans e1.1 (le_trans h e2.1)
 
+end GenericNumber2
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
@@ -229,15 +245,23 @@ theorem equal_scale_inv_scale {a : α} (ha : 0 < a) (X : Bracket α) : X ≈ sca
   exact scale_one_equal _
 
 end Generic
+section GenericNumber3
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
 
-theorem le_ofRat_of_scale_le {a b : Rat} {X : Bracket Rat} (ha : 0 < a) (h : scale a X ≤ ofRat b) :
+
+theorem le_ofRat_of_scale_le {a b : α} {X : Bracket α} (ha : 0 < a) (h : scale a X ≤ ofRat b) :
     X ≤ ofRat (a⁻¹ * b) :=
   le_trans (equal_scale_inv_scale ha X).1 (scale_le_ofRat (by have := OrderedFieldFacts.inv_pos.mpr ha; constructive_linarith) h)
 
-theorem ofRat_le_of_le_scale {a b : Rat} {X : Bracket Rat} (ha : 0 < a) (h : ofRat b ≤ scale a X) :
+theorem ofRat_le_of_le_scale {a b : α} {X : Bracket α} (ha : 0 < a) (h : ofRat b ≤ scale a X) :
     ofRat (a⁻¹ * b) ≤ X :=
   le_trans (ofRat_le_scale (by have := OrderedFieldFacts.inv_pos.mpr ha; constructive_linarith) h) (equal_scale_inv_scale ha X).2
 
+end GenericNumber3
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
@@ -252,51 +276,58 @@ theorem le_of_mul_eq_one_le {x w y : α} (hw : 0 ≤ w) (hx : x * w = 1) (h : 1 
 
 
 end Generic
+section GenericNumber4
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 /-- **π ≤ w(n)** when n = κ²: the bound at the middle of Γ(n), Γ(n + 1/2), Γ(n + 1) with λ = κ. -/
-theorem pi_le_centralBinomialRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N : Rat) + 1) :
-    (pi (α := Rat)) ≤ ofRat (centralBinomialRatio (N + 1)) := by
+theorem pi_le_centralBinomialRatio (N : Nat) {k : α} (hk : 0 ≤ k) (hsq : k * k = (N : α) + 1) :
+    (pi (α := α)) ≤ ofRat (centralBinomialRatio (N + 1)) := by
   have h2k : 0 ≤ 2 * k := by constructive_linarith
   have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
   have hkpos : 0 < k := OrderedFieldFacts.lt_of_le_imp_false fun hk0 => by
-    have : (0 : Rat) ≤ (N : Rat) := OrderedFieldFacts.natCast_nonneg
+    have : (0 : α) ≤ (N : α) := OrderedFieldFacts.natCast_nonneg
     have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hk0 hk
     constructive_linarith
   have Y := gamma_half_midpoint (2 * N + 1) hk
   rw [show 2 * N + 1 + 1 = 2 * (N + 1) by constructive_linarith, show 2 * N + 1 + 2 = 2 * (N + 1) + 1 by constructive_linarith] at Y
-  have L : scale (2 * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)) ≤
-      add (scale (k * k) (ofRat (fact N : Rat))) (ofRat (fact (N + 1) : Rat)) :=
+  have L : scale (2 * k) (scale (middleShare (N + 1) * (fact (N + 1) : α)) (gammaAtFraction 0 1)) ≤
+      add (scale (k * k) (ofRat (fact N : α))) (ofRat (fact (N + 1) : α)) :=
     le_trans (scale_congr_of_nonneg h2k (gamma_half_even (N + 1))).2
       (le_trans Y (add_le_add (scale_le_scale_of_nonneg hkk (gamma_half_odd N).1) (gamma_half_odd (N + 1)).1))
-  have e1 : scale (2 * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)) ≈
-      scale (2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat))) (gammaAtFraction 0 1) := scale_scale _ _ _
-  have e2 : add (scale (k * k) (ofRat (fact N : Rat))) (ofRat (fact (N + 1) : Rat)) ≈
-      ofRat (k * k * (fact N : Rat) + (fact (N + 1) : Rat)) := by bracket_ring
-  have hc := middleShare_pos (α := Rat) (N + 1)
-  have hF := fact_cast_pos (α := Rat) (N + 1)
-  have ha : 0 < 2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) :=
+  have e1 : scale (2 * k) (scale (middleShare (N + 1) * (fact (N + 1) : α)) (gammaAtFraction 0 1)) ≈
+      scale (2 * k * (middleShare (N + 1) * (fact (N + 1) : α))) (gammaAtFraction 0 1) := scale_scale _ _ _
+  have e2 : add (scale (k * k) (ofRat (fact N : α))) (ofRat (fact (N + 1) : α)) ≈
+      ofRat (k * k * (fact N : α) + (fact (N + 1) : α)) := by bracket_ring
+  have hc := middleShare_pos (α := α) (N + 1)
+  have hF := fact_cast_pos (α := α) (N + 1)
+  have ha : 0 < 2 * k * (middleShare (N + 1) * (fact (N + 1) : α)) :=
     OrderedFieldFacts.mul_pos (by constructive_linarith) (OrderedFieldFacts.mul_pos hc hF)
   have G := le_ofRat_of_scale_le ha (le_trans e1.2 (le_trans L e2.1))
-  generalize hr : (2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat)))⁻¹ *
-    (k * k * (fact N : Rat) + (fact (N + 1) : Rat)) = r at G
+  generalize hr : (2 * k * (middleShare (N + 1) * (fact (N + 1) : α)))⁻¹ *
+    (k * k * (fact N : α) + (fact (N + 1) : α)) = r at G
   have sq := bracket_mul_le_mul_of_nonneg gamma_half_nonneg gamma_half_nonneg G G
   refine le_trans (gamma_half_squared_equal_pi).2 (le_trans sq (le_trans (mul_ofRat_equal r r).1 (ofRat_le_ofRat ?_)))
   -- r · (k · middle share) = 1, so r² = 1/(n · middle share²) = w(n)
   have rk : (k * middleShare (N + 1)) * r = 1 := by
     rw [← hr]
-    have fs : (fact (N + 1) : Rat) = ((N : Rat) + 1) * (fact N : Rat) := by
+    have fs : (fact (N + 1) : α) = ((N : α) + 1) * (fact N : α) := by
       simp only [fact, OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, natCast_ofNat]
     rw [fs] at ha ⊢; rw [hsq]
-    generalize (fact N : Rat) = F at ha ⊢
-    generalize (middleShare (N + 1) : Rat) = c at ha ⊢
+    generalize (fact N : α) = F at ha ⊢
+    generalize (middleShare (N + 1) : α) = c at ha ⊢
     have i := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt ha)
-    generalize (2 * k * (c * (((N : Rat) + 1) * F)))⁻¹ = v at i ⊢
+    generalize (2 * k * (c * (((N : α) + 1) * F)))⁻¹ = v at i ⊢
     constructive_linarith
-  have W := centralBinomialRatio_mul_middle (α := Rat) (N + 1) (Nat.succ_pos N)
-  have one : ((N + 1 : Nat) : Rat) * middleShare (N + 1) * middleShare (N + 1) * (r * r) = 1 := by
-    have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; exact Lean.Grind.Semiring.natCast_succ N
+  have W := centralBinomialRatio_mul_middle (α := α) (N + 1) (Nat.succ_pos N)
+  have one : ((N + 1 : Nat) : α) * middleShare (N + 1) * middleShare (N + 1) * (r * r) = 1 := by
+    have cN : ((N + 1 : Nat) : α) = k * k := by rw [hsq]; exact Lean.Grind.Semiring.natCast_succ N
     rw [cN]
-    generalize (middleShare (N + 1) : Rat) = c at rk ⊢
+    generalize (middleShare (N + 1) : α) = c at rk ⊢
     have : k * k * c * c * (r * r) = (k * c * r) * (k * c * r) := by constructive_ring
     rw [this, rk]; constructive_ring
   rw [OrderedFieldFacts.eq_of_mul_eq_one ((OrderedFieldFacts.mul_comm _ _).trans one)
@@ -304,69 +335,69 @@ theorem pi_le_centralBinomialRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k *
 
 /-- **w(n) ≤ (1 + 1/κ) · π** when n = κ² and κ ≥ 1: the bound at the middle of Γ(n + 1/2), Γ(n + 1), Γ(n + 3/2)
     with λ = κ. -/
-theorem centralBinomialRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Rat) + 1) :
-    ofRat (centralBinomialRatio (N + 1)) ≤ scale (1 + k⁻¹) (pi (α := Rat)) := by
+theorem centralBinomialRatio_le (N : Nat) {k : α} (hk : 1 ≤ k) (hsq : k * k = (N : α) + 1) :
+    ofRat (centralBinomialRatio (N + 1)) ≤ scale (1 + k⁻¹) (pi (α := α)) := by
   have h2k : 0 ≤ 2 * k := by constructive_linarith
   have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
   have Y := gamma_half_midpoint (2 * (N + 1)) (show 0 ≤ k by constructive_linarith)
   rw [show 2 * (N + 1) + 2 = 2 * (N + 2) by constructive_linarith] at Y
-  have L : ofRat (2 * k * (fact (N + 1) : Rat)) ≤
-      add (scale (k * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)))
-        (scale (middleShare (N + 2) * (fact (N + 2) : Rat)) (gammaAtFraction 0 1)) :=
+  have L : ofRat (2 * k * (fact (N + 1) : α)) ≤
+      add (scale (k * k) (scale (middleShare (N + 1) * (fact (N + 1) : α)) (gammaAtFraction 0 1)))
+        (scale (middleShare (N + 2) * (fact (N + 2) : α)) (gammaAtFraction 0 1)) :=
     le_trans (ofRat_le_scale h2k (gamma_half_odd (N + 1)).2)
       (le_trans Y (add_le_add (scale_le_scale_of_nonneg hkk (gamma_half_even (N + 1)).1) (gamma_half_even (N + 2)).1))
-  have e : add (scale (k * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)))
-        (scale (middleShare (N + 2) * (fact (N + 2) : Rat)) (gammaAtFraction 0 1)) ≈
-      scale (k * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) + middleShare (N + 2) * (fact (N + 2) : Rat))
+  have e : add (scale (k * k) (scale (middleShare (N + 1) * (fact (N + 1) : α)) (gammaAtFraction 0 1)))
+        (scale (middleShare (N + 2) * (fact (N + 2) : α)) (gammaAtFraction 0 1)) ≈
+      scale (k * k * (middleShare (N + 1) * (fact (N + 1) : α)) + middleShare (N + 2) * (fact (N + 2) : α))
         (gammaAtFraction 0 1) := by bracket_ring
   -- the coefficient: (the middle share) · (N + 1)! · (2n + 1/2), n = N + 1
-  have m := middleShare_succ_mul (α := Rat) (N + 1)
-  have fs : (fact (N + 2) : Rat) = ((N : Rat) + 2) * (fact (N + 1) : Rat) := by
+  have m := middleShare_succ_mul (α := α) (N + 1)
+  have fs : (fact (N + 2) : α) = ((N : α) + 2) * (fact (N + 1) : α) := by
     simp only [fact, OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, natCast_ofNat]; constructive_ring
-  have hc := middleShare_pos (α := Rat) (N + 1)
-  have hF := fact_cast_pos (α := Rat) (N + 1)
-  have ea : k * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) + middleShare (N + 2) * (fact (N + 2) : Rat) =
-      middleShare (N + 1) * (fact (N + 1) : Rat) * (2 * ((N : Rat) + 1) + 1 / 2) := by
+  have hc := middleShare_pos (α := α) (N + 1)
+  have hF := fact_cast_pos (α := α) (N + 1)
+  have ea : k * k * (middleShare (N + 1) * (fact (N + 1) : α)) + middleShare (N + 2) * (fact (N + 2) : α) =
+      middleShare (N + 1) * (fact (N + 1) : α) * (2 * ((N : α) + 1) + 1 / 2) := by
     rw [fs, hsq]
-    have c2 : ((N + 1 : Nat) : Rat) = (N : Rat) + 1 := Lean.Grind.Semiring.natCast_succ N
+    have c2 : ((N + 1 : Nat) : α) = (N : α) + 1 := Lean.Grind.Semiring.natCast_succ N
     rw [c2] at m
-    generalize (fact (N + 1) : Rat) = F
-    generalize (middleShare (N + 2) : Rat) = c' at m ⊢
-    generalize (middleShare (N + 1) : Rat) = c at m ⊢
-    have m' : (2 * ((N : Rat) + 1) + 2) * c' * (F * (1 / 2)) = (2 * ((N : Rat) + 1) + 1) * c * (F * (1 / 2)) := by
+    generalize (fact (N + 1) : α) = F
+    generalize (middleShare (N + 2) : α) = c' at m ⊢
+    generalize (middleShare (N + 1) : α) = c at m ⊢
+    have m' : (2 * ((N : α) + 1) + 2) * c' * (F * (1 / 2)) = (2 * ((N : α) + 1) + 1) * c * (F * (1 / 2)) := by
       rw [m]
     constructive_linarith
   rw [ea] at e
-  generalize hP : middleShare (N + 1) * (fact (N + 1) : Rat) = P at e hc hF L
+  generalize hP : middleShare (N + 1) * (fact (N + 1) : α) = P at e hc hF L
   have hP0 : 0 < P := by rw [← hP]; exact OrderedFieldFacts.mul_pos hc hF
-  have hd : (0 : Rat) < 2 * ((N : Rat) + 1) + 1 / 2 := by have : (0 : Rat) ≤ (N : Rat) := OrderedFieldFacts.natCast_nonneg; constructive_linarith
-  have ha : 0 < P * (2 * ((N : Rat) + 1) + 1 / 2) := OrderedFieldFacts.mul_pos hP0 hd
+  have hd : (0 : α) < 2 * ((N : α) + 1) + 1 / 2 := by have : (0 : α) ≤ (N : α) := OrderedFieldFacts.natCast_nonneg; constructive_linarith
+  have ha : 0 < P * (2 * ((N : α) + 1) + 1 / 2) := OrderedFieldFacts.mul_pos hP0 hd
   have G := ofRat_le_of_le_scale ha (le_trans L e.1)
-  generalize hr : (P * (2 * ((N : Rat) + 1) + 1 / 2))⁻¹ * (2 * k * (fact (N + 1) : Rat)) = r at G
+  generalize hr : (P * (2 * ((N : α) + 1) + 1 / 2))⁻¹ * (2 * k * (fact (N + 1) : α)) = r at G
   have hr0 : 0 ≤ r := by
     rw [← hr]
     exact yield_product_keeps_sign_above_zero .weak (by have := OrderedFieldFacts.inv_pos.mpr ha; constructive_linarith)
       (yield_product_keeps_sign_above_zero .weak h2k (by constructive_linarith))
   have sq := le_trans (ofRat_mul_le hr0 hr0 G G) (gamma_half_squared_equal_pi).1
-  have ht : 0 ≤ 1 + k⁻¹ := by have := OrderedFieldFacts.inv_pos.mpr (show (0 : Rat) < k by constructive_linarith); constructive_linarith
+  have ht : 0 ≤ 1 + k⁻¹ := by have := OrderedFieldFacts.inv_pos.mpr (show (0 : α) < k by constructive_linarith); constructive_linarith
   refine le_trans (ofRat_le_ofRat ?_) (ofRat_le_scale ht sq)
   -- w(n) ≤ (1 + 1/κ) · r²: with n = κ², this is (2n + 1/2)² ≤ 4n(n + κ)
-  have W := centralBinomialRatio_mul_middle (α := Rat) (N + 1) (Nat.succ_pos N)
-  have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; exact Lean.Grind.Semiring.natCast_succ N
+  have W := centralBinomialRatio_mul_middle (α := α) (N + 1) (Nat.succ_pos N)
+  have cN : ((N + 1 : Nat) : α) = k * k := by rw [hsq]; exact Lean.Grind.Semiring.natCast_succ N
   rw [cN] at W
-  have hw0 : (0 : Rat) ≤ centralBinomialRatio (N + 1) := OrderedFieldFacts.le_of_lt (centralBinomialRatio_pos N)
+  have hw0 : (0 : α) ≤ centralBinomialRatio (N + 1) := OrderedFieldFacts.le_of_lt (centralBinomialRatio_pos N)
   refine le_of_mul_eq_one_le hw0 W ?_
   -- r · (P · (2n + 1/2)) = 2κ · (N + 1)!, and P = (the middle share) · (N + 1)!
-  have ri : r * (P * (2 * ((N : Rat) + 1) + 1 / 2)) = 2 * k * (fact (N + 1) : Rat) := by
+  have ri : r * (P * (2 * ((N : α) + 1) + 1 / 2)) = 2 * k * (fact (N + 1) : α) := by
     rw [← hr]
     have i := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt ha)
-    generalize (P * (2 * ((N : Rat) + 1) + 1 / 2))⁻¹ = v at i ⊢
-    exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (2 * k * (fact (N + 1) : Rat)) i (by constructive_ring)
+    generalize (P * (2 * ((N : α) + 1) + 1 / 2))⁻¹ = v at i ⊢
+    exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (2 * k * (fact (N + 1) : α)) i (by constructive_ring)
   have kk : k * k⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
   rw [← hP] at ri
   rw [← hsq] at ri
-  generalize (fact (N + 1) : Rat) = F at ri hF
-  generalize (middleShare (N + 1) : Rat) = c at ri hc W ⊢
+  generalize (fact (N + 1) : α) = F at ri hF
+  generalize (middleShare (N + 1) : α) = c at ri hc W ⊢
   generalize k⁻¹ = ki at kk ⊢
   -- r · c · (2κ² + 1/2) = 2κ, so (k c r)² · (1 + 1/κ) = 4κ²(κ² + κ)/(2κ² + 1/2)² ≥ 1
   have rc : r * c * (2 * (k * k) + 1 / 2) = 2 * k := by
@@ -387,10 +418,10 @@ theorem centralBinomialRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k 
   rw [goal]
   -- q · (2κ² + 1/2) = 2κ, so q² (κ² + κ) ≥ 1 ⇔ (2κ² + 1/2)² ≤ 4κ²(κ² + κ)
   have k2 : 1 ≤ k * k := by
-    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hk (show (0 : Rat) ≤ k by constructive_linarith)
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hk (show (0 : α) ≤ k by constructive_linarith)
     constructive_linarith
   have k3 : k * k ≤ k * k * k := by
-    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hk (show (0 : Rat) ≤ k * k by constructive_linarith)
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hk (show (0 : α) ≤ k * k by constructive_linarith)
     constructive_linarith
   have poly : (2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2) ≤ 4 * (k * k) * (k * k + k) := by
     have : 4 * (k * k) * (k * k + k) = 4 * (k * k) * (k * k) + 4 * (k * k * k) := by constructive_ring
@@ -418,12 +449,13 @@ theorem centralBinomialRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k 
 /-- **e^(2C) = 2π through Γ at the half steps**, so C = log √(2π): the squeeze on π at n = (k + 1)², handed to the
     shared end on page 9.2.5.4.43. -/
 theorem exp_of_twice_stirling_constant_equal_two_pi_through_half_gamma :
-    expOfNumber (scale 2 logFactorialConstant) ≈ scale 2 (pi (α := Rat)) := by
-  have cast : ∀ k : Nat, ((k : Rat) + 1) * ((k : Rat) + 1) = ((k * k + 2 * k : Nat) : Rat) + 1 := fun k => by
+    expOfNumber (scale 2 logFactorialConstant) ≈ scale 2 (pi (α := α)) := by
+  have cast : ∀ k : Nat, ((k : α) + 1) * ((k : α) + 1) = ((k * k + 2 * k : Nat) : α) + 1 := fun k => by
     simp only [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, natCast_ofNat]; constructive_ring
-  have hk1 : ∀ k : Nat, (1 : Rat) ≤ (k : Rat) + 1 := fun k => by have : (0 : Rat) ≤ (k : Rat) := OrderedFieldFacts.natCast_nonneg; constructive_linarith
+  have hk1 : ∀ k : Nat, (1 : α) ≤ (k : α) + 1 := fun k => by have : (0 : α) ≤ (k : α) := OrderedFieldFacts.natCast_nonneg; constructive_linarith
   refine exp_of_twice_stirling_constant_equal_two_pi (fun k => k * k + 2 * k + 1) (fun k => by constructive_linarith)
     (fun k => pi_le_centralBinomialRatio (k * k + 2 * k) (by have := hk1 k; constructive_linarith) (cast k))
     (fun k => centralBinomialRatio_le (k * k + 2 * k) (hk1 k) (cast k))
 
+end GenericNumber4
 end Moves.Limits.GammaHalfSteps

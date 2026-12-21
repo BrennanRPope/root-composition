@@ -5,27 +5,29 @@
   Companion: topics/9__reviews/9_2_5__proof-moves/README.md, section "Moves as programs", and docs/CHOICE-FREE.md.
   Core Lean 4 only.
 
-  Brennan, Dec 17, 2026: "I want everything in root composition to be constructive, and not reliant on choice.
-  That needs to be the new bar." Most of the library's ring arithmetic is done by `grind`, and every `grind` proof
+  The project requires every proof to be constructive, without the axiom of choice (docs/CHOICE-FREE.md). Most of
+  the library's ring arithmetic is done by `grind`, and every `grind` proof
   reaches `Classical.choice` twice over: it argues by contradiction, and its ring normaliser sorts monomials with a
   well-founded recursion (`Lean.Grind.CommRing.Mon.revlexWF`), and core Lean's `WellFounded.fix` reaches choice.
   This file is a ring prover that does neither. It reads both sides of an equation into trees (`RExpr`), turns each
-  tree into a list of signed monomials by plain structural recursion, and checks by evaluation that the difference
+  tree into a list of monomials with whole-number coefficients by plain structural recursion, and checks by evaluation that the difference
   cancels to nothing. Every step is proved sound from the fields of `Lean.Grind.CommRing` alone, so a proof by
   `constructive_ring` uses only `propext`.
 
-  The picture: write both sides out as sums of products of letters, each product with a plus or minus sign. Put
-  every product of the left side in a bag, and every product of the right side in with its sign turned over. A
-  product meeting its own opposite in the bag cancels with it. The equation holds when the bag ends up empty.
+  The picture: write both sides out as sums of products of letters, each product with a whole-number coefficient.
+  Put every product of the left side in a bag, and every product of the right side in with its sign turned over.
+  A product meeting the same product in the bag adds its coefficient to it, and leaves when the coefficients
+  cancel. The equation holds when the bag ends up empty.
 
   Credit: reflection is the standard technique behind Lean's `ring`, `grind` and `omega`, and behind the one-dial
   `circ_ac` that `constructive_ac` (section 5) replaced on Dec 18, 2026; nothing here is new as mathematics. The difference from `grind`'s normaliser is only that nothing is
-  sorted and no proof argues by contradiction. Numerals are kept as that many copies of 1, so the prover is meant for
-  identities with small constants (the library's ring laws); a large constant makes a long list.
+  sorted and no proof argues by contradiction. Each monomial carries a whole-number coefficient, so large constants
+  cost no more than small ones (until Dec 21, 2026 a numeral was kept as that many copies of 1, which made the linear
+  prover run out of room on constants in the hundreds).
 
   Sections:
     1. Trees and what they mean.
-    2. Signed monomials and lists of them, each operation proved sound.
+    2. Monomials with coefficients and lists of them, each operation proved sound.
     3. The normaliser and the check, proved sound.
     4. The tactic `constructive_ring`.
     5. Grouping, order and a unit: `constructive_ac`.
@@ -92,15 +94,15 @@ def RExpr.denote (ρ : Nat → α) : RExpr → α
 
 end Denote
 
-/-! ## 2. Signed monomials and lists of them -/
+/-! ## 2. Monomials with whole-number coefficients, and lists of them -/
 
 /-- A monomial: the exponent of atom 0, of atom 1, and so on (no trailing zeros arise). -/
 abbrev Mon := List Nat
 
-/-- A signed monomial: `true` for plus, `false` for minus. -/
-abbrev Term := Bool × Mon
+/-- A monomial with a whole-number coefficient (never zero in a normalised list). -/
+abbrev Term := Int × Mon
 
-/-- A sum of signed monomials. -/
+/-- A sum of monomials with coefficients, each monomial at most once. -/
 abbrev Poly := List Term
 
 /-- Multiply two monomials: add the exponents place by place. -/
@@ -114,28 +116,21 @@ def Mon.atom : Nat → Mon
   | 0 => [1]
   | i + 1 => 0 :: Mon.atom i
 
-/-- The sign of a product: plus when the signs agree. -/
-def sameSign : Bool → Bool → Bool
-  | true, true => true
-  | false, false => true
-  | true, false => false
-  | false, true => false
-
-/-- Multiply two signed monomials. -/
+/-- Multiply two monomials with coefficients: multiply the coefficients and the monomials. -/
 def Term.mul : Term → Term → Term
-  | (s, m), (r, n) => (sameSign s r, Mon.mul m n)
+  | (c, m), (d, n) => (c * d, Mon.mul m n)
 
-/-- Turn a sign over. -/
+/-- Turn the sign of the coefficient over. -/
 def Term.flip : Term → Term
-  | (true, m) => (false, m)
-  | (false, m) => (true, m)
+  | (c, m) => (-c, m)
 
-/-- Put a signed monomial into the bag: it cancels with its opposite if that is there, else it joins the bag. -/
+/-- Put a monomial with its coefficient into the list: it adds to the coefficient of the same monomial if that is
+    there (both leave when they cancel), else it joins the list; a zero coefficient is dropped. -/
 def Poly.insert (t : Term) : Poly → Poly
-  | [] => [t]
-  | h :: p => if h.2 = t.2 ∧ h.1 = !t.1 then p else h :: Poly.insert t p
+  | [] => if t.1 = 0 then [] else [t]
+  | h :: p => if h.2 = t.2 then (if h.1 + t.1 = 0 then p else (h.1 + t.1, h.2) :: p) else h :: Poly.insert t p
 
-/-- Add two bags: put every term of the first into the second. -/
+/-- Add two lists: put every term of the first into the second. -/
 def Poly.add : Poly → Poly → Poly
   | [], q => q
   | t :: p, q => Poly.insert t (Poly.add p q)
@@ -143,19 +138,19 @@ def Poly.add : Poly → Poly → Poly
 /-- Turn every sign over. -/
 def Poly.neg (p : Poly) : Poly := p.map Term.flip
 
-/-- Multiply two bags term by term. -/
+/-- Multiply two lists term by term. -/
 def Poly.mul : Poly → Poly → Poly
   | [], _ => []
   | t :: p, q => Poly.add (q.map (Term.mul t)) (Poly.mul p q)
 
-/-- The bag for the numeral n: n copies of +1. -/
+/-- The list for the numeral n: the empty monomial with coefficient n (no terms for 0). -/
 def Poly.ofNat : Nat → Poly
   | 0 => []
-  | n + 1 => Poly.insert (true, []) (Poly.ofNat n)
+  | n + 1 => [(((n + 1 : Nat) : Int), [])]
 
 /-- The bag for p to the n. -/
 def Poly.pow (p : Poly) : Nat → Poly
-  | 0 => [(true, [])]
+  | 0 => [(1, [])]
   | n + 1 => Poly.mul (Poly.pow p n) p
 
 section MonSound
@@ -192,41 +187,61 @@ end MonSound
 section Sound
 universe u
 variable {α : Type u} [CommRing α]
+attribute [local instance] Ring.intCast
 
 def Term.denote (ρ : Nat → α) : Term → α
-  | (true, m) => Mon.denote ρ 0 m
-  | (false, m) => -Mon.denote ρ 0 m
+  | (c, m) => (c : α) * Mon.denote ρ 0 m
 
 def Poly.denote (ρ : Nat → α) : Poly → α
   | [] => 0
   | t :: p => Term.denote ρ t + Poly.denote ρ p
 
 theorem Term.denote_flip (ρ : Nat → α) (t : Term) : Term.denote ρ t.flip = -Term.denote ρ t := by
-  obtain ⟨s, m⟩ := t
-  cases s <;> simp only [Term.flip, Term.denote, OrderedFieldFacts.neg_neg]
+  obtain ⟨c, m⟩ := t
+  simp only [Term.flip, Term.denote]
+  rw [Ring.intCast_neg, OrderedFieldFacts.neg_mul]
 
 theorem Term.denote_mul (ρ : Nat → α) (t u : Term) :
     Term.denote ρ (Term.mul t u) = Term.denote ρ t * Term.denote ρ u := by
-  obtain ⟨s, m⟩ := t
-  obtain ⟨r, n⟩ := u
-  cases s <;> cases r <;>
-    simp only [Term.mul, sameSign, Term.denote, Mon.denote_mul, OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_neg]
+  obtain ⟨c, m⟩ := t
+  obtain ⟨d, n⟩ := u
+  simp only [Term.mul, Term.denote, Mon.denote_mul]
+  rw [OrderedFieldFacts.intCast_mul, Semiring.mul_assoc, Semiring.mul_assoc,
+    OrderedFieldFacts.mul_left_comm (d : α) (Mon.denote ρ 0 m)]
+
+/-- A monomial with coefficient zero means zero. -/
+theorem Term.denote_zero (ρ : Nat → α) (m : Mon) : Term.denote ρ (0, m) = 0 := by
+  simp only [Term.denote]; rw [Ring.intCast_zero, Semiring.zero_mul]
 
 theorem Poly.denote_insert (ρ : Nat → α) (t : Term) (p : Poly) :
     Poly.denote ρ (Poly.insert t p) = Term.denote ρ t + Poly.denote ρ p := by
   induction p with
-  | nil => simp only [Poly.insert, Poly.denote]
-  | cons h p ih =>
+  | nil =>
+    obtain ⟨c, m⟩ := t
     unfold Poly.insert
     split
     · rename_i hc
-      obtain ⟨hm, hs⟩ := hc
-      have : Term.denote ρ h = -Term.denote ρ t := by
-        obtain ⟨s, m⟩ := h; obtain ⟨r, n⟩ := t
-        simp only at hm hs; subst hm; subst hs
-        cases r <;> simp only [Term.denote, Bool.not_false, Bool.not_true, OrderedFieldFacts.neg_neg]
-      simp only [Poly.denote]
-      rw [this, ← Semiring.add_assoc, OrderedFieldFacts.add_neg_cancel, OrderedFieldFacts.zero_add]
+      simp only at hc; subst hc
+      simp only [Poly.denote]; rw [Term.denote_zero, Semiring.add_zero]
+    · rfl
+  | cons h p ih =>
+    obtain ⟨c, m⟩ := t
+    obtain ⟨d, n⟩ := h
+    unfold Poly.insert
+    split
+    · rename_i hm
+      simp only at hm; subst hm
+      have hsum : Term.denote ρ (d, n) + Term.denote ρ (c, n) = ((d + c : Int) : α) * Mon.denote ρ 0 n := by
+        simp only [Term.denote]; rw [OrderedFieldFacts.intCast_add, Semiring.right_distrib]
+      split
+      · rename_i hz
+        simp only at hz
+        rw [hz, Ring.intCast_zero, Semiring.zero_mul] at hsum
+        simp only [Poly.denote]
+        rw [← Semiring.add_assoc, Semiring.add_comm (Term.denote ρ (c, n)), hsum, OrderedFieldFacts.zero_add]
+      · simp only [Poly.denote]
+        rw [← Semiring.add_assoc, Semiring.add_comm (Term.denote ρ (c, n)), hsum]
+        rfl
     · simp only [Poly.denote, ih]
       exact OrderedFieldFacts.add_left_comm _ _ _
 
@@ -258,16 +273,17 @@ theorem Poly.denote_mul (ρ : Nat → α) (p q : Poly) :
   | cons t p ih =>
     simp only [Poly.mul, Poly.denote_add, Poly.denote_map_mul, ih, Poly.denote, Semiring.right_distrib]
 
-theorem Poly.denote_one (ρ : Nat → α) : Poly.denote ρ [(true, [])] = 1 := by
-  simp only [Poly.denote, Term.denote, Mon.denote, Semiring.add_zero]
+theorem Poly.denote_one (ρ : Nat → α) : Poly.denote ρ [(1, [])] = 1 := by
+  simp only [Poly.denote, Term.denote, Mon.denote, Semiring.add_zero, Semiring.mul_one]
+  exact Ring.intCast_one
 
 theorem Poly.denote_ofNat (ρ : Nat → α) (n : Nat) : Poly.denote ρ (Poly.ofNat n) = OfNat.ofNat n := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    simp only [Poly.ofNat, Poly.denote_insert, ih]
-    rw [Semiring.ofNat_succ, Semiring.add_comm]
-    simp only [Term.denote, Mon.denote]
+  cases n with
+  | zero => exact (Semiring.ofNat_eq_natCast 0).trans Semiring.natCast_zero |>.symm
+  | succ n =>
+    simp only [Poly.ofNat, Poly.denote, Term.denote, Mon.denote, Semiring.add_zero, Semiring.mul_one]
+    rw [OrderedFieldFacts.intCast_natCast]
+    exact (Semiring.ofNat_eq_natCast (n + 1)).symm
 
 theorem Poly.denote_pow (ρ : Nat → α) (p : Poly) (n : Nat) :
     Poly.denote ρ (Poly.pow p n) = Poly.denote ρ p ^ n := by
@@ -279,9 +295,9 @@ end Sound
 
 /-! ## 3. The normaliser and the check -/
 
-/-- The normaliser: a tree to a bag of signed monomials. -/
+/-- The normaliser: a tree to a bag of monomials with coefficients. -/
 def RExpr.toPoly : RExpr → Poly
-  | .atom i => [(true, Mon.atom i)]
+  | .atom i => [(1, Mon.atom i)]
   | .num n => Poly.ofNat n
   | .add a b => Poly.add a.toPoly b.toPoly
   | .mul a b => Poly.mul a.toPoly b.toPoly
@@ -301,6 +317,7 @@ theorem RExpr.denote_toPoly (ρ : Nat → α) (e : RExpr) : Poly.denote ρ e.toP
   | atom i =>
     simp only [RExpr.toPoly, RExpr.denote, Poly.denote, Term.denote, Mon.denote_atom,
       Nat.zero_add, Semiring.add_zero]
+    rw [Ring.intCast_one, Semiring.one_mul]
   | num n => exact Poly.denote_ofNat ρ n
   | add a b iha ihb => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_add, iha, ihb]
   | mul a b iha ihb => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_mul, iha, ihb]

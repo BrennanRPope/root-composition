@@ -4,8 +4,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution
 /-!
 # Rung 4 through Wallis: sine powers over a quarter turn (page 9.2.5.4.45)
 
-Brennan, Dec 15, 2026: "maybe we should go on uh, through Wallis now", "let's try both and see which one we like
-best at the end", then "Let's keep them both as progenitors of their rules". This page is where the reciprocal rule
+Both routes to Stirling's constant were built and both are kept, each as the origin of its own move. This page is where the reciprocal rule
 comes from. Stirling's constant itself is proved once, through Gamma (page 9.2.5.4.44, with page 9.2.5.4.43), so this
 page stops at Wallis' integrals and does not prove the squeeze or the constant a second time.
 
@@ -358,18 +357,26 @@ theorem sinePowerArea_anti (m : Nat) : (sinePowerArea (m + 1) : Bracket α) ≤ 
       rw [this]; constructive_linarith)
 
 end Generic
+section GenericNumber1
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 /-- **I₀ = π/2**: a quarter turn of angle. -/
-theorem sinePowerArea_zero : sinePowerArea 0 ≈ scale (1 / 2) (pi (α := Rat)) := by
-  have e1 : sinePowerArea 0 ≈ areaUnder (fun x : Rat => 2 * angleRate x) 0 1 4 (by decide) (by decide) halfAngleRate_slope :=
+theorem sinePowerArea_zero : sinePowerArea 0 ≈ scale (1 / 2) (pi (α := α)) := by
+  have e1 : sinePowerArea 0 ≈ areaUnder (fun x : α => 2 * angleRate x) 0 1 4 (by (first | decide | constructive_ring | constructive_linarith)) (by (first | decide | constructive_ring | constructive_linarith)) halfAngleRate_slope :=
     area_congr_of_pointwise _ _ _ _ _ (fun x _ _ => by
       unfold sinePowerCurve halfAngleRate; rw [OrderedFieldFacts.pow_zero]; constructive_linarith)
-  have e2 := yield_equal_area_of_scaled_curve_and_scaled_area_of_fraction_curve 2 (show (0 : Rat) ≤ 1 by constructive_linarith)
-    (show (0 : Rat) ≤ 1 by constructive_linarith) (show (0 : Rat) ≤ 4 by decide) (angleRate_slope OrderedFieldFacts.le_refl) halfAngleRate_slope
-  have e3 := scale_congr_of_nonneg (show (0 : Rat) ≤ 2 by decide) angle_area_to_one_equal_quarter_pi
+  have e2 := yield_equal_area_of_scaled_curve_and_scaled_area_of_fraction_curve 2 (show (0 : α) ≤ 1 by constructive_linarith)
+    (show (0 : α) ≤ 1 by constructive_linarith) (show (0 : α) ≤ 4 by (first | decide | constructive_ring | constructive_linarith)) (angleRate_slope OrderedFieldFacts.le_refl) halfAngleRate_slope
+  have e3 := scale_congr_of_nonneg (show (0 : α) ≤ 2 by (first | decide | constructive_ring | constructive_linarith)) angle_area_to_one_equal_quarter_pi
   refine equal_trans e1 (equal_trans e2 (equal_trans e3 ?_))
   bracket_ring
 
+end GenericNumber1
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
@@ -533,20 +540,28 @@ theorem two_n_one_cast (n : Nat) : ((2 * n + 1 : Nat) : α) = 2 * (n : α) + 1 :
 
 
 end Generic
+section GenericNumber2
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 /-- **I_{2n} = cₙ · π/2.** -/
-theorem sinePowerArea_even : ∀ n : Nat, sinePowerArea (2 * n) ≈ scale (middleShare n * (1 / 2)) (pi (α := Rat))
+theorem sinePowerArea_even : ∀ n : Nat, sinePowerArea (2 * n) ≈ scale (middleShare n * (1 / 2)) (pi (α := α))
   | 0 => equal_trans sinePowerArea_zero (by simp only [middleShare]; bracket_ring)
   | n + 1 => by
-    have hn := OrderedFieldFacts.natCast_nonneg (α := Rat) (a := n)
+    have hn := OrderedFieldFacts.natCast_nonneg (α := α) (a := n)
     rw [show 2 * (n + 1) = 2 * n + 2 by constructive_linarith]
-    have st := sinePowerArea_step (α := Rat) (2 * n)
+    have st := sinePowerArea_step (α := α) (2 * n)
     rw [two_n_cast] at st
     refine equal_trans st (equal_trans (scale_congr_of_nonneg ?_ (sinePowerArea_even n)) ?_)
-    · have := OrderedFieldFacts.inv_pos.mpr (show (0 : Rat) < 2 * (n : Rat) + 2 by constructive_linarith)
+    · have := OrderedFieldFacts.inv_pos.mpr (show (0 : α) < 2 * (n : α) + 2 by constructive_linarith)
       exact OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos (by constructive_linarith) this)
     · simp only [middleShare]; bracket_ring
 
+end GenericNumber2
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]

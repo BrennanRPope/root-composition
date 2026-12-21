@@ -3,8 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma
 /-!
 # Watson's lemma with its error (page 9.2.5.4.51)
 
-Rung 7 of the bound ladder toward Lee–Yang (docs/LEE-YANG-BOUNDS.md). Brennan, Dec 17, 2026: "Keep pushing on all
-open threads".
+Rung 7 of the bound ladder toward Lee–Yang (docs/LEE-YANG-BOUNDS.md).
 
 A curve on t > 0 that stays within K·t^(λ+N−1)·e^(−xt) of the main height Σ_{n<N} aₙ·t^(λ+n−1)·e^(−xt) has an area
 out to infinity, and that area is within K·x^(−(λ+N))·Γ(λ+N) of Σ_{n<N} aₙ·x^(−(λ+n))·Γ(λ+n)
@@ -36,11 +35,18 @@ open Moves.Limits.BoxAreas Moves.Limits.GammaOfNumber Moves.Limits.GammaTForm Mo
 open Moves.Limits.NegativePowers Moves.Limits.AreaBySubstitution Moves.Limits.SwapOrder Moves.Limits.Integral
 open CircleOp.E Moves Moves.Limits.PowerOfNumber Moves.Limits.GammaStepOfNumber Moves.Limits.ExpOfLog
 
+section WatsonGeneric
+open Lean.Grind
+variable {𝔽 : Type} [Field 𝔽] [LE 𝔽] [LT 𝔽] [Std.IsLinearOrder 𝔽] [Std.LawfulOrderLT 𝔽] [OrderedRing 𝔽]
+  [DecidableLE 𝔽] [OrderedFieldFacts.WholeNumbersUnbounded 𝔽]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 /-- **Pieces held by shell bounds**: areas of any sign over every piece [x, y] with x > 0, joining like areas, each
     between minus and plus the dominating curve's piece. -/
-structure DominatedPieces (D : ShellBounds) where
-  piece : (x y : Rat) → 0 < x → x ≤ y → Bracket Rat
-  piece_join : ∀ {x y z : Rat} (hx : 0 < x) (hxy : x ≤ y) (hyz : y ≤ z),
+structure DominatedPieces (D : ShellBounds 𝔽) where
+  piece : (x y : 𝔽) → 0 < x → x ≤ y → Bracket 𝔽
+  piece_join : ∀ {x y z : 𝔽} (hx : 0 < x) (hxy : x ≤ y) (hyz : y ≤ z),
     piece x z hx (OrderedFieldFacts.le_trans hxy hyz) ≈ add (piece x y hx hxy) (piece y z (lt_le_trans hx hxy) hyz)
   above_neg : ∀ x y hx hxy, neg (D.piece x y hx hxy) ≤ piece x y hx hxy
   below : ∀ x y hx hxy, piece x y hx hxy ≤ D.piece x y hx hxy
@@ -58,9 +64,9 @@ end Generic
 
 namespace DominatedPieces
 
-variable {D : ShellBounds} (G : DominatedPieces D)
+variable {D : ShellBounds 𝔽} (G : DominatedPieces D)
 
-def step (j : Nat) : Bracket Rat := G.piece (D.inner j) (D.outer j) (D.inner_pos j) (D.inner_le_outer j)
+def step (j : Nat) : Bracket 𝔽 := G.piece (D.inner j) (D.outer j) (D.inner_pos j) (D.inner_le_outer j)
 
 theorem step_split (j d : Nat) :
     G.step (j + d) ≈ add (G.piece (D.inner (j + d)) (D.inner j) (D.inner_pos (j + d)) (D.inner_anti j d))
@@ -82,8 +88,8 @@ theorem step_settle (j m : Nat) (h : j ≤ m) :
   have O2 := le_trans (G.below _ _ (D.outer_pos j) (D.outer_mono j d)) O1
   have c1 := D.nearC_nonneg
   have c2 := D.farC_nonneg
-  have p1 : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak c1 (OrderedFieldFacts.le_of_lt (overNext_pos (j + d)))
-  have p2 : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak c2 (OrderedFieldFacts.le_of_lt (overNext_pos (j + d)))
+  have p1 : (0 : 𝔽) ≤ _ := yield_product_keeps_sign_above_zero .weak c1 (OrderedFieldFacts.le_of_lt (overNext_pos (j + d)))
+  have p2 : (0 : 𝔽) ≤ _ := yield_product_keeps_sign_above_zero .weak c2 (OrderedFieldFacts.le_of_lt (overNext_pos (j + d)))
   constructor
   · refine le_trans ?_ (add_le_add sp.2 (le_refl _))
     intro n
@@ -97,7 +103,7 @@ theorem step_settle (j m : Nat) (h : j ≤ m) :
     constructive_linarith
 
 /-- **The dominated area out to both ends**: steps j with the dominating curve's own tail. -/
-def outward : OutwardAreas where
+def outward : OutwardAreas 𝔽 where
   area := G.step
   tail j := (D.nearC + D.farC) * overNext j
   tail_nonneg := D.outward.tail_nonneg
@@ -120,7 +126,7 @@ end DominatedPieces
     Standard terms: comparison test for improper integrals (analysis); |∫f| ≤ ∫g when |f| ≤ g; Mathlib
     `MeasureTheory.norm_integral_le_of_norm_le`.
     Example: the remainder in Watson's lemma, held by K·t^(λ+N−1)·e^(−xt), which is how page 9.2.5.4.51 bounds it. -/
-theorem yield_area_to_infinity_within_dominating_area_to_infinity {D : ShellBounds} (G : DominatedPieces D) :
+theorem yield_area_to_infinity_within_dominating_area_to_infinity {D : ShellBounds 𝔽} (G : DominatedPieces D) :
     G.outward.toInfinity ≤ D.outward.toInfinity ∧ neg D.outward.toInfinity ≤ G.outward.toInfinity := by
   constructor
   · apply le_of_le_add_small
@@ -156,7 +162,7 @@ theorem yield_area_to_infinity_within_dominating_area_to_infinity {D : ShellBoun
 /-! ## Shells stretched by a ruler and scaled by a constant -/
 
 /-- M · q ≤ (M's first upper cut) · q, for M ≥ 0 and a fraction q ≥ 0. -/
-theorem mul_ofRat_le_first_cut {M : Bracket Rat} (hM : ofRat (0 : Rat) ≤ M) {q : Rat} (hq : 0 ≤ q) :
+theorem mul_ofRat_le_first_cut {M : Bracket 𝔽} (hM : ofRat (0 : 𝔽) ≤ M) {q : 𝔽} (hq : 0 ≤ q) :
     mul M (ofRat q) ≤ ofRat (M.hi 0 * q) :=
   le_of_equal_le (equal_refl _) (mul_ofRat_equal _ _)
     (bracket_mul_le_mul_of_nonneg hM (fun _ => by simp only [ofRat]; constructive_linarith) (fun n => lo_le_hi_any M n 0) (le_refl _))
@@ -164,7 +170,7 @@ theorem mul_ofRat_le_first_cut {M : Bracket Rat} (hM : ofRat (0 : Rat) ≤ M) {q
 namespace Stretch
 
 /-- A piece depends only on its two ends. -/
-theorem piece_ends (B : ShellBounds) {x x' y y' : Rat} (ex : x = x') (ey : y = y') (hx : 0 < x) (hxy : x ≤ y)
+theorem piece_ends (B : ShellBounds 𝔽) {x x' y y' : 𝔽} (ex : x = x') (ey : y = y') (hx : 0 < x) (hxy : x ≤ y)
     (hx' : 0 < x') (hxy' : x' ≤ y') : B.piece x y hx hxy ≈ B.piece x' y' hx' hxy' := by
   subst ex; subst ey; exact equal_refl _
 
@@ -182,8 +188,8 @@ theorem stretch_back {c : α} (hc : 0 < c) (x : α) : c * (x * c⁻¹) = x := by
 
 end Generic
 
-variable (B : ShellBounds) {c : Rat} (hc : 0 < c) (M : Bracket Rat) (hM : ofRat (0 : Rat) ≤ M)
-  (P : (x y : Rat) → 0 < x → x ≤ y → Bracket Rat)
+variable (B : ShellBounds 𝔽) {c : 𝔽} (hc : 0 < c) (M : Bracket 𝔽) (hM : ofRat (0 : 𝔽) ≤ M)
+  (P : (x y : 𝔽) → 0 < x → x ≤ y → Bracket 𝔽)
   (hP : ∀ x y hx hxy, P x y hx hxy ≈ mul M (B.piece (c * x) (c * y) (OrderedFieldFacts.mul_pos hc hx)
     (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxy (OrderedFieldFacts.le_of_lt hc))))
 
@@ -193,7 +199,7 @@ theorem stretch_inner_pos (j : Nat) : 0 < B.inner j * c⁻¹ := OrderedFieldFact
 
 include hc hP in
 /-- A stretched piece between stretched ends is M times the original piece. -/
-theorem stretch_piece {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) :
+theorem stretch_piece {x y : 𝔽} (hx : 0 < x) (hxy : x ≤ y) :
     P (x * c⁻¹) (y * c⁻¹) (OrderedFieldFacts.mul_pos hx (OrderedFieldFacts.inv_pos_of_pos hc)) (stretch_le hc x y hxy) ≈ mul M (B.piece x y hx hxy) :=
   equal_trans (hP _ _ _ _) (mul_congr (equal_refl _)
     (piece_ends B (stretch_back hc x) (stretch_back hc y) _ _ hx hxy))
@@ -201,7 +207,7 @@ theorem stretch_piece {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) :
 include hM hP in
 /-- **Shells stretched by a ruler c and scaled by M ≥ 0**: pieces P(x, y) = M · B(cx, cy), with ends B's ends over
     c and constants M's first upper cut times B's. -/
-def stretch : ShellBounds where
+def stretch : ShellBounds 𝔽 where
   piece := P
   piece_nonneg x y hx hxy := le_of_equal_le (equal_refl _) (equal_symm (hP x y hx hxy))
     (zero_le_mul hM (B.piece_nonneg _ _ _ _))
@@ -222,15 +228,15 @@ def stretch : ShellBounds where
   farC_nonneg := OrderedFieldFacts.mul_nonneg (hM 0) B.farC_nonneg
   near_shell k := by
     have E := stretch_piece B hc M P hP (B.inner_pos (k + 1)) (B.inner_succ_le k)
-    have d0 : (0 : Rat) ≤ overNext k - overNext (k + 1) := by
-      have := overNext_anti (𝕜 := Rat) (Nat.le_succ k); constructive_linarith
+    have d0 : (0 : 𝔽) ≤ overNext k - overNext (k + 1) := by
+      have := overNext_anti (𝕜 := 𝔽) (Nat.le_succ k); constructive_linarith
     refine le_of_equal_le (equal_symm E) (equal_refl _)
       (le_trans (mul_le_mul_left_of_nonneg hM (B.near_shell k)) (le_trans
         (mul_ofRat_le_first_cut hM (OrderedFieldFacts.mul_nonneg B.nearC_nonneg d0)) (fun _ => by simp only [ofRat]; constructive_linarith)))
   far_shell k := by
     have E := stretch_piece B hc M P hP (B.outer_pos k) (B.outer_le_succ k)
-    have d0 : (0 : Rat) ≤ overNext k - overNext (k + 1) := by
-      have := overNext_anti (𝕜 := Rat) (Nat.le_succ k); constructive_linarith
+    have d0 : (0 : 𝔽) ≤ overNext k - overNext (k + 1) := by
+      have := overNext_anti (𝕜 := 𝔽) (Nat.le_succ k); constructive_linarith
     refine le_of_equal_le (equal_symm E) (equal_refl _)
       (le_trans (mul_le_mul_left_of_nonneg hM (B.far_shell k)) (le_trans
         (mul_ofRat_le_first_cut hM (OrderedFieldFacts.mul_nonneg B.farC_nonneg d0)) (fun _ => by simp only [ofRat]; constructive_linarith)))
@@ -259,9 +265,9 @@ end Stretch
 
 section Linear
 
-variable {a b : Rat}
+variable {a b : 𝔽}
 
-theorem gridSum_add (f g : Rat → Rat → Rat) (n : Nat) :
+theorem gridSum_add (f g : 𝔽 → 𝔽 → 𝔽) (n : Nat) :
     gridSum a b (fun x y => f x y + g x y) n = gridSum a b f n + gridSum a b g n := by
   unfold gridSum; rw [← rsum_add]; apply rsum_congr; intro k _; dsimp only; constructive_ring
 
@@ -307,7 +313,7 @@ def negHeights (B : BoxHeights a b) : BoxHeights a b where
     constructive_linarith
 
 /-- **c ≥ 0 times box heights**: floors and ceilings scale by c. -/
-def scaleHeights (c : Rat) (hc : 0 ≤ c) (B : BoxHeights a b) : BoxHeights a b where
+def scaleHeights (c : 𝔽) (hc : 0 ≤ c) (B : BoxHeights a b) : BoxHeights a b where
   le := B.le
   height t ht := mul (ofRat c) (B.height t ht)
   floor m x y := c * B.floor m x y
@@ -354,13 +360,13 @@ theorem area_negHeights (B : BoxHeights a b) : (negHeights B).area ≈ neg B.are
   · intro k; have := g2 k; simp only [neg, ofRat] at this ⊢; constructive_linarith
 
 /-- **The box-height setting of yield equal area of scaled curve and scaled area**, for a fraction c ≥ 0. -/
-theorem area_scaleHeights (c : Rat) (hc : 0 ≤ c) (B : BoxHeights a b) :
+theorem area_scaleHeights (c : 𝔽) (hc : 0 ≤ c) (B : BoxHeights a b) :
     (scaleHeights c hc B).area ≈ mul (ofRat c) B.area := by
   apply BoxHeights.yield_equal_area_of_box_heights_by_squeeze
   intro n m
   have f1 := grid_floor_le_area_of B _ (fun x y h1 h2 h3 => B.floor_ok m x y h1 h2 h3) n
   have c1 := area_le_grid_ceiling_of B _ (fun x y h1 h2 h3 => B.ceiling_ok m x y h1 h2 h3) n
-  have h0 : ofRat (0 : Rat) ≤ ofRat c := fun _ => by simp only [ofRat]; constructive_linarith
+  have h0 : ofRat (0 : 𝔽) ≤ ofRat c := fun _ => by simp only [ofRat]; constructive_linarith
   show ofRat (gridSum a b (fun x y => c * _) n) ≤ _ ∧ _ ≤ ofRat (gridSum a b (fun x y => c * _) n)
   rw [gridSum_mul_left, gridSum_mul_left]
   exact ⟨le_of_equal_le (mul_ofRat_equal _ _) (equal_refl _) (mul_le_mul_left_of_nonneg h0 f1),
@@ -417,13 +423,13 @@ theorem absValue_nonneg (a : α) : 0 ≤ absValue a := by
 
 end Generic
 
-theorem within_scale {X Y : Bracket Rat} {t c : Rat} (hc : 0 ≤ c) (ht : 0 ≤ t) (h : Within X Y t) :
+theorem within_scale {X Y : Bracket 𝔽} {t c : 𝔽} (hc : 0 ≤ c) (ht : 0 ≤ t) (h : Within X Y t) :
     Within (mul (ofRat c) X) (mul (ofRat c) Y) (c * t) :=
   ⟨mul_le_add_of_le_add (fun _ => by simp only [ofRat]; constructive_linarith) ht h.1,
    mul_le_add_of_le_add (fun _ => by simp only [ofRat]; constructive_linarith) ht h.2⟩
 
 /-- **A signed multiple keeps within**: a·X and a·Y within absValue(a)·t. -/
-theorem within_mul {X Y : Bracket Rat} {t : Rat} (a : Rat) (ht : 0 ≤ t) (h : Within X Y t) :
+theorem within_mul {X Y : Bracket 𝔽} {t : 𝔽} (a : 𝔽) (ht : 0 ≤ t) (h : Within X Y t) :
     Within (mul (ofRat a) X) (mul (ofRat a) Y) (absValue a * t) := by
   by_cases ha : 0 ≤ a
   · rw [show absValue a = a from OrderedFieldFacts.max_eq_left (by constructive_linarith)]; exact within_scale ha ht h
@@ -437,22 +443,22 @@ end Within
 
 section Rate
 
-variable (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) {x : Rat} (hx : 0 < x)
+variable (S : Bracket 𝔽) (hS : ofRat (0 : 𝔽) ≤ S) {σ : 𝔽} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) {x : 𝔽} (hx : 0 < x)
 
 /-- Pieces of t^(s−1)·e^(−xt) over touching intervals add up. -/
-theorem gammaRatePiece_join {p q r : Rat} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
+theorem gammaRatePiece_join {p q r : 𝔽} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
     gammaRatePiece S hS hx hp (OrderedFieldFacts.le_trans hpq hqr) ≈
       add (gammaRatePiece S hS hx hp hpq) (gammaRatePiece S hS hx (lt_le_trans hp hpq) hqr) :=
   yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _ (fun _ _ _ => equal_refl _)
     (fun _ _ _ => equal_refl _)
 
 /-- k·x^(−s) is at least 0 for k ≥ 0. -/
-theorem rate_scale_nonneg {k : Rat} (hk : 0 ≤ k) : ofRat (0 : Rat) ≤ mul (ofRat k) (powOfNumber x hx (neg S)) :=
+theorem rate_scale_nonneg {k : 𝔽} (hk : 0 ≤ k) : ofRat (0 : 𝔽) ≤ mul (ofRat k) (powOfNumber x hx (neg S)) :=
   zero_le_mul (fun _ => by simp only [ofRat]; constructive_linarith) (expOfNumber_nonneg _)
 
 include hx in
 /-- k times a piece of t^(s−1)e^(−xt) is k·x^(−s) times the Γ piece over the stretched ends. -/
-theorem rate_piece_equal_scaled_gamma_piece (k : Rat) {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) (h1 : 0 < x * p)
+theorem rate_piece_equal_scaled_gamma_piece (k : 𝔽) {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) (h1 : 0 < x * p)
     (h2 : x * p ≤ x * q) :
     mul (ofRat k) (gammaRatePiece S hS hx hp hpq) ≈
       mul (mul (ofRat k) (powOfNumber x hx (neg S))) (gammaPiece S hS h1 h2) := by
@@ -465,13 +471,13 @@ theorem rate_piece_equal_scaled_gamma_piece (k : Rat) {p q : Rat} (hp : 0 < p) (
   exact equal_trans r (mul_congr (equal_refl _) (equal_trans (mul_congr N (equal_refl _)) (one_mul_equal _)))
 
 /-- **Rate shells**: k·t^(s−1)·e^(−xt) as Γ's shells stretched by the ruler x and scaled by k·x^(−s). -/
-def rateShells (k : Rat) (hk : 0 ≤ k) : ShellBounds :=
+def rateShells (k : 𝔽) (hk : 0 ≤ k) : ShellBounds 𝔽 :=
   Stretch.stretch (gammaShells S hS hσ0 hσ (le_wholeAbove S)) hx (mul (ofRat k) (powOfNumber x hx (neg S)))
     (rate_scale_nonneg S hx hk) (fun _ _ hp hpq => mul (ofRat k) (gammaRatePiece S hS hx hp hpq))
     (fun _ _ hp hpq => rate_piece_equal_scaled_gamma_piece S hS hx k hp hpq _ _)
 
 /-- **The rate shells out to infinity**: ∫₀^∞ k·t^(s−1)e^(−xt) dt = k·x^(−s)·Γ(s). -/
-theorem rateShells_toInfinity (k : Rat) (hk : 0 ≤ k) :
+theorem rateShells_toInfinity (k : 𝔽) (hk : 0 ≤ k) :
     (rateShells S hS hσ0 hσ hx k hk).outward.toInfinity ≈
       mul (mul (ofRat k) (powOfNumber x hx (neg S))) (gammaOfNumber S hσ0 hσ) :=
   Stretch.stretch_toInfinity _ hx _ _ _ _
@@ -480,22 +486,23 @@ end Rate
 
 /-! ## A curve on the half-line -/
 
+variable (𝔽) in
 /-- **A curve on the half-line t > 0**, given by its heights and by box heights on every piece [p, q], p > 0. -/
 structure HalfLineCurve where
-  height : (t : Rat) → 0 < t → Bracket Rat
-  box : ∀ {p q : Rat}, 0 < p → p ≤ q → BoxHeights p q
-  box_height : ∀ {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) (t : Rat) (ht : p ≤ t ∧ t ≤ q) (ht0 : 0 < t),
+  height : (t : 𝔽) → 0 < t → Bracket 𝔽
+  box : ∀ {p q : 𝔽}, 0 < p → p ≤ q → BoxHeights p q
+  box_height : ∀ {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) (t : 𝔽) (ht : p ≤ t ∧ t ≤ q) (ht0 : 0 < t),
     (box hp hpq).height t ht ≈ height t ht0
 
 namespace HalfLineCurve
 
-variable (F : HalfLineCurve)
+variable (F : HalfLineCurve 𝔽)
 
 /-- The area under the curve on [p, q]. -/
-def piece (p q : Rat) (hp : 0 < p) (hpq : p ≤ q) : Bracket Rat := (F.box hp hpq).area
+def piece (p q : 𝔽) (hp : 0 < p) (hpq : p ≤ q) : Bracket 𝔽 := (F.box hp hpq).area
 
 /-- Pieces over touching intervals add up. -/
-theorem piece_join {p q r : Rat} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
+theorem piece_join {p q r : 𝔽} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
     F.piece p r hp (OrderedFieldFacts.le_trans hpq hqr) ≈ add (F.piece p q hp hpq) (F.piece q r (lt_le_trans hp hpq) hqr) :=
   yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _
     (fun t ht ht1 => equal_trans (F.box_height _ _ t ht1 (lt_le_trans hp ht1.1))
@@ -509,20 +516,20 @@ end HalfLineCurve
 
 section Signed
 
-variable {p q : Rat}
+variable {p q : 𝔽}
 
 /-- **a times box heights, a of any sign**: scale by a when a ≥ 0, else the negative of scaling by −a. -/
-def smulHeights (a : Rat) (B : BoxHeights p q) : BoxHeights p q :=
+def smulHeights (a : 𝔽) (B : BoxHeights p q) : BoxHeights p q :=
   if h : 0 ≤ a then scaleHeights a h B else negHeights (scaleHeights (-a) (by constructive_linarith) B)
 
-theorem smulHeights_height (a : Rat) (B : BoxHeights p q) (t : Rat) (ht : p ≤ t ∧ t ≤ q) :
+theorem smulHeights_height (a : 𝔽) (B : BoxHeights p q) (t : 𝔽) (ht : p ≤ t ∧ t ≤ q) :
     (smulHeights a B).height t ht ≈ mul (ofRat a) (B.height t ht) := by
   unfold smulHeights
   split
   · exact equal_refl _
   · exact equal_symm (mul_ofRat_equal_neg_mul_neg a _)
 
-theorem smulHeights_area (a : Rat) (B : BoxHeights p q) : (smulHeights a B).area ≈ mul (ofRat a) B.area := by
+theorem smulHeights_area (a : 𝔽) (B : BoxHeights p q) : (smulHeights a B).area ≈ mul (ofRat a) B.area := by
   unfold smulHeights
   split
   · exact area_scaleHeights _ _ B
@@ -543,14 +550,14 @@ theorem add_add_swap_middle (A B C D : Bracket α) : add (add A B) (add C D) ≈
 end Generic
 
 /-- Sums of equal terms are equal. -/
-theorem bsum_congr {g g' : Nat → Bracket Rat} (h : ∀ n, g n ≈ g' n) : ∀ k, bsum g k ≈ bsum g' k
+theorem bsum_congr {g g' : Nat → Bracket 𝔽} (h : ∀ n, g n ≈ g' n) : ∀ k, bsum g k ≈ bsum g' k
   | 0 => equal_refl _
   | k + 1 => add_congr (bsum_congr h k) (h k)
 
 /-! ## The setting of the Laplace-transform expansion (Watson's lemma) -/
 
 /-- **The setting of the Laplace-transform expansion** (Watson's lemma; the old name was `WatsonSetting`): a starting power λ ≥ σ > 0, a rate x > 0, fraction coefficients a₀, a₁, ...,
-    a number of terms N and an error constant K ≥ 0, in any ordered field (used here with fractions, `Rat`). -/
+    a number of terms N and an error constant K ≥ 0, in any ordered field (used here with fractions, `𝔽`). -/
 structure LaplaceExpansionSetting (α : Type) [Lean.Grind.Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
     [Lean.Grind.OrderedRing α] [DecidableLE α] where
   L : Bracket α
@@ -584,50 +591,50 @@ theorem expo_ge (n : Nat) : ofRat W.σ ≤ W.expo n := fun m => by
 
 end Generic
 
-variable (W : LaplaceExpansionSetting Rat)
+variable (W : LaplaceExpansionSetting 𝔽)
 
-theorem expo_nonneg (n : Nat) : ofRat (0 : Rat) ≤ W.expo n := zero_le_of_above W.σ_pos (W.expo_ge n)
+theorem expo_nonneg (n : Nat) : ofRat (0 : 𝔽) ≤ W.expo n := zero_le_of_above W.σ_pos (W.expo_ge n)
 
 /-- The height t^(λ+n−1)·e^(−xt). -/
-def rateHeight (n : Nat) (t : Rat) (ht : 0 < t) : Bracket Rat := mul (powOfNumber t ht (W.expo n)) (rateFalling W.x t)
+def rateHeight (n : Nat) (t : 𝔽) (ht : 0 < t) : Bracket 𝔽 := mul (powOfNumber t ht (W.expo n)) (rateFalling W.x t)
 
 /-- Box heights of t^(λ+n−1)·e^(−xt) on [p, q]. -/
-def rateBox (n : Nat) {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) : BoxHeights p q :=
+def rateBox (n : Nat) {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) : BoxHeights p q :=
   (gammaRateShape (W.expo n) (W.expo_nonneg n) W.x_pos hp hpq).toBoxHeights
 
 /-- The area of t^(λ+n−1)·e^(−xt) on [p, q]. -/
-def ratePiece (n : Nat) {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) : Bracket Rat :=
+def ratePiece (n : Nat) {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) : Bracket 𝔽 :=
   gammaRatePiece (W.expo n) (W.expo_nonneg n) W.x_pos hp hpq
 
 /-- The main height Σ_{n<k} aₙ·t^(λ+n−1)·e^(−xt). -/
-def mainAt (t : Rat) (ht : 0 < t) (k : Nat) : Bracket Rat := bsum (fun n => mul (ofRat (W.a n)) (W.rateHeight n t ht)) k
+def mainAt (t : 𝔽) (ht : 0 < t) (k : Nat) : Bracket 𝔽 := bsum (fun n => mul (ofRat (W.a n)) (W.rateHeight n t ht)) k
 
 /-- The main area Σ_{n<k} aₙ·∫_p^q t^(λ+n−1)·e^(−xt) dt. -/
-def mainPiece {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) (k : Nat) : Bracket Rat :=
+def mainPiece {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) (k : Nat) : Bracket 𝔽 :=
   bsum (fun n => mul (ofRat (W.a n)) (W.ratePiece n hp hpq)) k
 
 /-- The error height K·t^(λ+N−1)·e^(−xt). -/
-def errorAt (t : Rat) (ht : 0 < t) : Bracket Rat := mul (ofRat W.K) (W.rateHeight W.N t ht)
+def errorAt (t : 𝔽) (ht : 0 < t) : Bracket 𝔽 := mul (ofRat W.K) (W.rateHeight W.N t ht)
 
 /-- Box heights of the main sum, built term by term. -/
-def mainHeights {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) : Nat → BoxHeights p q
+def mainHeights {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) : Nat → BoxHeights p q
   | 0 => scaleHeights 0 OrderedFieldFacts.le_refl (W.rateBox 0 hp hpq)
   | k + 1 => addHeights (mainHeights hp hpq k) (smulHeights (W.a k) (W.rateBox k hp hpq))
 
-theorem mainHeights_height {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) (t : Rat) (ht : p ≤ t ∧ t ≤ q) (ht0 : 0 < t) :
+theorem mainHeights_height {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) (t : 𝔽) (ht : p ≤ t ∧ t ≤ q) (ht0 : 0 < t) :
     ∀ k, (W.mainHeights hp hpq k).height t ht ≈ W.mainAt t ht0 k
   | 0 => zero_mul_equal _
   | k + 1 => add_congr (mainHeights_height hp hpq t ht ht0 k) (smulHeights_height _ _ t ht)
 
-theorem mainHeights_area {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) :
+theorem mainHeights_area {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) :
     ∀ k, (W.mainHeights hp hpq k).area ≈ W.mainPiece hp hpq k
   | 0 => equal_trans (area_scaleHeights _ _ _) (zero_mul_equal _)
   | k + 1 => equal_trans (area_addHeights _ _) (add_congr (mainHeights_area hp hpq k) (smulHeights_area _ _))
 
-theorem mainPiece_join {p q r : Rat} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
+theorem mainPiece_join {p q r : 𝔽} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
     ∀ k, W.mainPiece hp (OrderedFieldFacts.le_trans hpq hqr) k ≈
       add (W.mainPiece hp hpq k) (W.mainPiece (lt_le_trans hp hpq) hqr k)
-  | 0 => by show ofRat (0 : Rat) ≈ add (ofRat (0 : Rat)) (ofRat (0 : Rat)); bracket_ring
+  | 0 => by show ofRat (0 : 𝔽) ≈ add (ofRat (0 : 𝔽)) (ofRat (0 : 𝔽)); bracket_ring
   | k + 1 => by
     have I := mainPiece_join hp hpq hqr k
     have J := mul_congr (equal_refl (ofRat (W.a k))) (gammaRatePiece_join (W.expo k) (W.expo_nonneg k) W.x_pos hp hpq hqr)
@@ -636,11 +643,11 @@ theorem mainPiece_join {p q r : Rat} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r
     exact add_add_swap_middle _ _ _ _
 
 /-- Shells of t^(λ+n−1)·e^(−xt) (scaled by 1). -/
-def termShells (n : Nat) : ShellBounds :=
+def termShells (n : Nat) : ShellBounds 𝔽 :=
   rateShells (W.expo n) (W.expo_nonneg n) W.σ_pos (W.expo_ge n) W.x_pos 1 (by constructive_linarith)
 
 /-- Shells of the error curve K·t^(λ+N−1)·e^(−xt). -/
-def errorShells : ShellBounds :=
+def errorShells : ShellBounds 𝔽 :=
   rateShells (W.expo W.N) (W.expo_nonneg W.N) W.σ_pos (W.expo_ge W.N) W.x_pos W.K W.K_nonneg
 
 end LaplaceExpansionSetting
@@ -665,19 +672,19 @@ end Generic
 
 namespace LaplaceExpansionSetting
 
-variable (W : LaplaceExpansionSetting Rat)
+variable (W : LaplaceExpansionSetting 𝔽)
 
 /-- **Watson's hypothesis**: at every t > 0 the curve and the main height Σ aₙ·t^(λ+n−1)·e^(−xt) are within the
     error height K·t^(λ+N−1)·e^(−xt) of each other. -/
-def Hugs (F : HalfLineCurve) : Prop :=
+def Hugs (F : HalfLineCurve 𝔽) : Prop :=
   ∀ t (ht : 0 < t), F.height t ht ≤ add (W.mainAt t ht W.N) (W.errorAt t ht) ∧
     W.mainAt t ht W.N ≤ add (F.height t ht) (W.errorAt t ht)
 
-variable {W} {F : HalfLineCurve} (hF : W.Hugs F)
+variable {W} {F : HalfLineCurve 𝔽} (hF : W.Hugs F)
 
 include hF in
 /-- The area under the curve is at most the main area plus the error area. -/
-theorem piece_le_main_add_error {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) :
+theorem piece_le_main_add_error {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) :
     F.piece p q hp hpq ≤ add (W.mainPiece hp hpq W.N) (mul (ofRat W.K) (W.ratePiece W.N hp hpq)) :=
   le_of_equal_le (equal_refl _)
     (equal_trans (area_addHeights _ _) (add_congr (W.mainHeights_area hp hpq W.N) (area_scaleHeights _ _ _)))
@@ -689,7 +696,7 @@ theorem piece_le_main_add_error {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) :
 
 include hF in
 /-- The main area is at most the area under the curve plus the error area. -/
-theorem main_le_piece_add_error {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) :
+theorem main_le_piece_add_error {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) :
     W.mainPiece hp hpq W.N ≤ add (F.piece p q hp hpq) (mul (ofRat W.K) (W.ratePiece W.N hp hpq)) :=
   le_of_equal_le (W.mainHeights_area hp hpq W.N) (area_scaleHeights _ _ _ |> fun e =>
       equal_trans (area_addHeights _ _) (add_congr (equal_refl _) e))
@@ -717,10 +724,10 @@ end LaplaceExpansionSetting
 
 namespace LaplaceExpansionSetting
 
-variable (W : LaplaceExpansionSetting Rat)
+variable (W : LaplaceExpansionSetting 𝔽)
 
 /-- The constant in the main sum's tail: Σ_{n<k} absValue(aₙ)·(nearC + farC) of the n-th shells. -/
-def mainConst : Nat → Rat
+def mainConst : Nat → 𝔽
   | 0 => 0
   | k + 1 => mainConst k + absValue (W.a k) * ((W.termShells k).nearC + (W.termShells k).farC)
 
@@ -734,7 +741,7 @@ theorem mainConst_nonneg : ∀ k, 0 ≤ W.mainConst k
     simp only [mainConst]; constructive_linarith
 
 /-- The main sum of areas out to infinity, Σ_{n<k} aₙ · ∫₀^∞ t^(λ+n−1)e^(−xt) dt, over the shells. -/
-def mainToInfinity (k : Nat) : Bracket Rat :=
+def mainToInfinity (k : Nat) : Bracket 𝔽 :=
   bsum (fun n => mul (ofRat (W.a n)) (W.termShells n).outward.toInfinity) k
 
 /-- **The main area out to step j is within mainConst/(j+1) of its value out to infinity.** -/
@@ -742,7 +749,7 @@ theorem main_within (j : Nat) : ∀ k,
     Within (W.mainPiece (W.errorShells.inner_pos j) (W.errorShells.inner_le_outer j) k) (W.mainToInfinity k)
       (W.mainConst k * overNext j)
   | 0 => by
-    show Within (ofRat (0 : Rat)) (ofRat (0 : Rat)) (0 * overNext j)
+    show Within (ofRat (0 : 𝔽)) (ofRat (0 : 𝔽)) (0 * overNext j)
     exact ⟨fun _ => by simp only [add, ofRat]; constructive_linarith, fun _ => by simp only [add, ofRat]; constructive_linarith⟩
   | k + 1 => by
     have I := main_within j k
@@ -755,20 +762,20 @@ theorem main_within (j : Nat) : ∀ k,
     simp only [mainConst]; constructive_linarith
 
 /-- The constant of the whole tail: the main sum's and the error shells'. -/
-def tailConst : Rat := W.mainConst W.N + (W.errorShells.nearC + W.errorShells.farC)
+def tailConst : 𝔽 := W.mainConst W.N + (W.errorShells.nearC + W.errorShells.farC)
 
 theorem tailConst_nonneg : 0 ≤ W.tailConst := by
   have := W.mainConst_nonneg W.N; have := W.errorShells.nearC_nonneg; have := W.errorShells.farC_nonneg
   simp only [tailConst]; constructive_linarith
 
-variable {W} {F : HalfLineCurve} (hF : W.Hugs F)
+variable {W} {F : HalfLineCurve 𝔽} (hF : W.Hugs F)
 
 /-- The area under the curve out to step j: from the error shells' inner end to their outer end. -/
-def curveStep (j : Nat) : Bracket Rat :=
+def curveStep (j : Nat) : Bracket 𝔽 :=
   F.piece (W.errorShells.inner j) (W.errorShells.outer j) (W.errorShells.inner_pos j) (W.errorShells.inner_le_outer j)
 
 /-- The value the curve's areas settle on: the main sum out to infinity plus the remainder out to infinity. -/
-def settleValue : Bracket Rat := add (W.mainToInfinity W.N) (remainder hF).outward.toInfinity
+def settleValue : Bracket 𝔽 := add (W.mainToInfinity W.N) (remainder hF).outward.toInfinity
 
 /-- **Every step of the curve is within tailConst/(j+1) of the value it settles on.** -/
 theorem curve_within (j : Nat) :
@@ -783,7 +790,7 @@ theorem curve_within (j : Nat) :
   simp only [tailConst]; constructive_linarith
 
 /-- **The curve's areas out to both ends**, settling with tail 2·tailConst/(j+1). -/
-def curveOutward : OutwardAreas where
+def curveOutward : OutwardAreas 𝔽 where
   area := curveStep (W := W) (F := F)
   tail j := 2 * (W.tailConst * overNext j)
   tail_nonneg j := by
@@ -816,15 +823,15 @@ end Generic
 
 namespace LaplaceExpansionSetting
 
-variable (W : LaplaceExpansionSetting Rat)
+variable (W : LaplaceExpansionSetting 𝔽)
 
 /-- The main sum Σ_{n<N} aₙ · x^(−(λ+n)) · Γ(λ+n). -/
-def mainValue : Bracket Rat :=
+def mainValue : Bracket 𝔽 :=
   bsum (fun n => mul (ofRat (W.a n)) (mul (powOfNumber W.x W.x_pos (neg (W.expo n)))
     (gammaOfNumber (W.expo n) W.σ_pos (W.expo_ge n)))) W.N
 
 /-- The error K · x^(−(λ+N)) · Γ(λ+N). -/
-def errorValue : Bracket Rat :=
+def errorValue : Bracket 𝔽 :=
   mul (ofRat W.K) (mul (powOfNumber W.x W.x_pos (neg (W.expo W.N))) (gammaOfNumber (W.expo W.N) W.σ_pos (W.expo_ge W.N)))
 
 theorem mainToInfinity_equal : W.mainToInfinity W.N ≈ W.mainValue :=
@@ -837,7 +844,7 @@ theorem errorShells_toInfinity_equal : W.errorShells.outward.toInfinity ≈ W.er
 /-- **Watson's lemma with its error.** For a curve on t > 0 that stays within K·t^(λ+N−1)·e^(−xt) of
     Σ_{n<N} aₙ·t^(λ+n−1)·e^(−xt), its area out to infinity is a number, within K·x^(−(λ+N))·Γ(λ+N) of
     Σ_{n<N} aₙ·x^(−(λ+n))·Γ(λ+n). -/
-theorem yield_area_to_infinity_within_error_of_main_sum {F : HalfLineCurve} (hF : W.Hugs F) :
+theorem yield_area_to_infinity_within_error_of_main_sum {F : HalfLineCurve 𝔽} (hF : W.Hugs F) :
     WithinNumber (curveOutward hF).toInfinity W.mainValue W.errorValue := by
   have T := curve_toInfinity hF
   have R := yield_area_to_infinity_within_dominating_area_to_infinity (remainder hF)
@@ -848,5 +855,7 @@ theorem yield_area_to_infinity_within_error_of_main_sum {F : HalfLineCurve} (hF 
   · exact le_of_equal_le M (add_congr (equal_symm T) E) (le_add_add_of_neg_le R.2)
 
 end LaplaceExpansionSetting
+
+end WatsonGeneric
 
 end Moves.Limits.WatsonError
