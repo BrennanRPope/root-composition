@@ -836,7 +836,10 @@ quaternions) hold the unit h = (1 + i + j + k)/2, of size 1 (`sixth_turn_unit_si
 (`sixth_turn_unit_cube`): it turns by 60°. As a corner turn it keeps the floor for any parts
 (`quaternion_turn_keeps`, Euler's four-square identity), makes a clock at rest with period six
 (`sixth_turn_flips_in_three`), and does not freeze the parts, since h² is not a sign (`sixth_turn_square_not_sign`). So
-in three directions the theory's own whole numbers pick a turn size, not a tuned one. Miss kept: that turn's rest rate
+in three directions, once halves are admitted beside whole coordinates (the maximal order, Hurwitz's quaternions),
+there is one more turn size, and no number is tuned to get it. Admitting halves is a choice: with whole coordinates
+only there is no sixth turn, and no tetrahedral group in rounds 27 to 41, so every "nothing tuned" in rounds 21 to 41
+rests on it (Assumptions, section U). Miss kept: that turn's rest rate
 is a sixth of a turn per tick, a mass on the scale of the grid itself, far too heavy for any known particle.**
 
 ![Left: the turns whole numbers allow: none, a quarter and a half on two parts, plus a sixth and a third on four parts.
@@ -861,8 +864,8 @@ gap and still moves](figures/hurwitz_turn.png)
     numerically).
 
 **Misses kept.** *Scale:* the rest rate is π/3 per tick, a mass of order one in grid units, which on a grid as fine as
-the Planck length is the Planck mass, about 10²² times the electron's. So the turn the whole numbers pick explains
-that a mass can exist with nothing tuned, not why real masses are so small. *Construction:* the four-part walk in
+the Planck length is the Planck mass, about 10²² times the electron's. So the turn the whole quaternions with halves admitted
+hold explains that a mass can exist with nothing tuned beyond that choice, not why real masses are so small. *Construction:* the four-part walk in
 three directions (the shifts that move each part one cell per tick, Bialynicki-Birula's form) is not built here; only
 the turn at a place is. *Uniqueness:* the other whole-quaternion turns are a third (h²) and a half; a third of a turn
 gives the same kind of clock, so "a sixth" is the smallest, not the only one.
@@ -1152,7 +1155,8 @@ print gets the families, or a three-way pattern, from the turns of cells that th
 here from the theory's own pieces: do tetrahedra pack, are the theory's turns the tetrahedron's, and do held modes in
 tetrahedral cells fall into threes?
 
-**Result. Tetrahedra and their turns come out with nothing chosen; three families don't, yet. A cube splits by
+**Result. Tetrahedra and their turns come out once halves are admitted (round 21), with nothing else chosen; three
+families don't, yet. A cube splits by
 four linear inequalities into one regular tetrahedron and four corners of octahedra (`cube_splits`), so tetrahedra
 and octahedra fill space, two to one. The 24 whole quaternion turns of round 22 keep the tetrahedron's corners on
 corners (`whole_turns_keep_tetrahedron`), so as turns of space they are exactly the tetrahedron's 12 turns, A4, the
@@ -2021,8 +2025,11 @@ derived:* a cell clock that advances one radian per tick would make fractions of
 values that are not whole numbers or fractions (e^i), and nothing in the axioms sets it. *Lindemann's theorem* is
 cited, not proved here.
 
-**What it could become.** The phase's closeness to 2/9 of a radian is sharp (one part in fifty thousand) and stays
-unexplained here. What the theory would need is a clock that counts its turning in radians: in RCL terms, a tick that
+**What it could become.** The phase's closeness to 2/9 of a radian is sharp (two ninths lies inside the measured
+band, about one part in twenty-six thousand either side, read from pole masses with no running) and stays unexplained
+here. A sharper test was added later (round 69, and docs/AXIOMS.md under proposed axiom 8): with Koide's quotient
+exactly two thirds as well, the muon-to-electron ratio comes out 206.77032 against 206.768283 measured, so the two
+exact numbers together miss by about one part in a hundred thousand. What the theory would need is a clock that counts its turning in radians: in RCL terms, a tick that
 advances the log ruler by a whole amount rather than multiplying by a whole-number cell. Whether the constructive
 reals' exponential, which RCL already has, can serve as such a clock without leaving the whole-number core is the
 question this round leaves; it is a question about the axioms, not a test to run, so it waits for the maintainer.
@@ -3502,6 +3509,10 @@ rounds 59 to 68 was about the cross-term route, which this rule does not use. Sc
 ([frozen_rule.py](frozen_rule.py)):
 
 - *S1, charged leptons:* two ninths lies in the measured band, 0.222221 to 0.222238 radians. Built to hit.
+  *Added Dec 21, 2026, after an independent review:* that band lets Koide's quotient float. Held at exactly two
+  thirds, as the rule has it, the quotient and the phase fix the masses at 1 : 206.77032 : 3477.47, and the measured
+  muon-to-electron ratio is 206.768283 (CODATA 2018), so the rule misses the charged leptons too, by about one part in
+  a hundred thousand, hundreds of times the measurement's error.
 - *S2, quarks:* the down-type family's phase is 0.100 radians (band 0.099 to 0.102), the up-type's 0.052 (band
   0.051 to 0.052). Both miss two ninths by far.
 - *S3, neutrinos:* on the cone with phase two ninths, the masses stand 1 : 206.77 : 3477.47, the charged leptons'
@@ -4158,7 +4169,8 @@ a time.
    extrapolated to the smooth limit, the gap between the two is at least three times the spread between two
    extrapolation fits. Otherwise the derived rule does not choose between them, and the round says so.
 
-**Result. The settling rule is half derived. Its form follows from the tick: where the pushes on a shared wall
+**Result. Half of the settling rule is argued from the tick and checked numerically (not in Lean, so not yet
+derived). Its form follows from the tick: where the pushes on a shared wall
 balance is exactly where the total rest rate is least (T2 passes), and a held pattern does keep its count while its box
 grows. But the push itself needs the wall to take up the energy the pattern gives up, and on the theory's grid a wall
 moved by hand takes none: the energy goes into ringing at the grid's own scale instead (T1 fails as written). Under the
@@ -4208,8 +4220,8 @@ limit; the rhombic dodecahedron below the truncated octahedron, the cube far abo
      energy decides over field energy by about 180 times, and the cell is the rhombic dodecahedron (thin margin).
      *Picture:* the right panel's blue line ending lowest.
 
-**Labels.** *Derived:* the balance of pushes is the least total (from the tick's rates); the count kept in a large box
-(from the tick). *Unproven:* that a wall takes up the energy its contents release and moves when the pushes differ
+**Labels.** *Argued and checked numerically, not yet derived (no Lean):* the balance of pushes is the least total
+(from the tick's rates); the count kept in a large box (from the tick). *Unproven:* that a wall takes up the energy its contents release and moves when the pushes differ
 (the wall's own response); that grid cells are themselves enclosures each holding one count (the levels picture,
 round 26); the fine-structure constant's value, read through quantum electrodynamics. *Chosen:* the units of the
 comparison (same far field, same cell volume, from round 77). No Lean in this round: T2's one-line argument is the
@@ -4272,8 +4284,8 @@ puts walls on whole cells.
 
 **Result. With one number put in by hand, the wall's inertia, the push on a wall comes out of the neighbour pull:
 a free wall takes up exactly the energy its box gives up, the box keeps its count, and a wall shared by two boxes swings
-about round 78's balance point by itself. Both tests pass. The settling rule's balance is now derived from the pull,
-given that inertia; the wall still swings instead of settling, and what holds a wall together is still open.**
+about round 78's balance point by itself. Both tests pass. The settling rule's balance now follows from the pull, given that inertia
+(argued and checked numerically, not yet in Lean); the wall still swings instead of settling, and what holds a wall together is still open.**
 ([wall_energy.py](wall_energy.py), [wall_energy_output.txt](wall_energy_output.txt).)
 
 - *W1, the energy goes into the wall: passes.* The free wall moves from 40 to 60 cells in about 4300 ticks, ending at
@@ -4308,8 +4320,8 @@ energy as its inertia. That would need the wall's cell to hold a level, which is
 wall together), so it is not claimed here. The piece is a proposal for the maintainer to adopt or not; until then
 every use of it says "rests on the proposed wall inertia, under review".
 
-**Labels.** *Derived:* the push on a wall, as the change in its last link's stored energy (from the pull); that the
-count is kept and the released energy goes into the wall; that a free wall swings about the least total.
+**Labels.** *Argued and checked numerically, not yet derived (no Lean):* the push on a wall, as the change in its
+last link's stored energy (from the pull); that the count is kept and the released energy goes into the wall; that a free wall swings about the least total.
 *Adapted:* the wall at a fractional position, with its last link shortened in proportion, and the sub-steps of one
 twentieth of a tick, since the theory puts walls on whole cells and steps whole ticks. *Unproven:* the wall's inertia
 (put in by hand, proposed above). No Lean in this round: the results are numerical, and the one-line balance argument
@@ -4323,7 +4335,7 @@ the reason. *The fractional wall* is a step away from whole cells; a wall that m
 **What it could become.** Two pieces are left. One is a way for a swing's energy to leave: a wall that sheds its
 motion as waves into the boxes on either side would settle, and the tick already makes waves, so a wall coupled to more
 than one pattern might settle by itself. The other is round 25's question, what holds a wall, which would also say
-whether its inertia is a held level. With the push now derived, round 78's cell-shape result rests on the proposed
+whether its inertia is a held level. With the push now following from the pull (checked numerically), round 78's cell-shape result rests on the proposed
 inertia and the levels picture, not on an assumed settling rule.
 
 ## Round 80: why the wall never settles (Dec 21, 2026)
@@ -4423,7 +4435,8 @@ steadily, against a flat dashed line for a tube that pushes the same at every di
      size (no colour), and it has a mass.
      *Picture:* the right panel's rising line against the flat dashed one.
 
-**Labels.** *Derived:* the swing's fixed rate (from the pull, given the wall's mass); that the push grows with
+**Labels.** *Argued and checked numerically, not yet derived (no Lean):* the swing's fixed rate (from the pull, given
+the wall's mass); that the push grows with
 distance. *Unproven:* the wall's mass (round 79's proposal, under review); this round rests on it. *Adapted:* round
 79's fractional wall.
 
@@ -4529,7 +4542,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   patterns only.
 - Section T: whole numbers with a tick q times finer; a cubic grid in d directions; the isotropy comparison and the
   equal-sharing, dial-step and loop-count candidates are checked numerically or argued only.
-- Section U: quaternions with whole coordinates, doubled to hold the halves; the corner turn at a place only (the
+- Section U: quaternions with whole coordinates, doubled to hold the halves (admitting halves, the maximal order, is a
+  choice, not derived from axiom 1; every section below that uses doubled whole quaternions, and every "nothing tuned"
+  in rounds 21 to 41, rests on it); the corner turn at a place only (the
   three-direction walk's shifts are not built); the walk's dispersion is checked numerically only.
 - Section V: whole numbers; quaternions with doubled coordinates; the closure is a finite check over 24 × 24 pairs;
   the box is on a line at strength 1 with its two walls imposed as zeros (not derived), and the shape flipping every
@@ -4726,7 +4741,8 @@ magic time step and its multidimensional diagonal form); the grid's anisotropy a
 reading the edge as the theory's one singled-out strength and showing it leaves no mass, in core Lean. Known (round
 21): the integral quaternions and their 24 units (Hurwitz 1919), Euler's four-square identity, quantum walks for the
 Dirac equation in three dimensions (Bialynicki-Birula 1994). Ours: that the number system the problem picks supplies a
-whole-number corner turn of a sixth of a turn, giving a rest mass with nothing tuned, and the scale miss. Known (round
+corner turn of a sixth of a turn, giving a rest mass with nothing tuned once the problem's number system is taken to
+admit halves (the maximal order; with whole coordinates only there is none), and the scale miss. Known (round
 22): the 24 Hurwitz units form the binary tetrahedral group (standard); a field confined to a box of size L has a
 lowest frequency of order 1/L, so confinement gives mass (standing waves; the Compton relation, Compton 1923; the bag
 model of hadrons, Chodos, Jaffe, Johnson, Thorn and Weisskopf 1974); the seesaw mechanism (Minkowski 1977; Gell-Mann,
