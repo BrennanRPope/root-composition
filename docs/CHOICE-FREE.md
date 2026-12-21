@@ -604,6 +604,29 @@ number on this page.
   by all of them at once stalls, products of two linear forms multiplied out in the integer linear prover, and a
   nonzero test for a product of two factors each known to be nonzero. New supporting fact:
   `OrderedFieldFacts.natCast_inj` (casting whole numbers is one to one).
+- **The rest of the dial branch, and choice-free order instances for whole numbers** (2481 → 2314). The repetition,
+  size, growth, pendulum, negative-odds, corner-weight, fractional power set, support-count, power set, zoom, fractal,
+  order, chaos and entropy-knot pages now prove their arithmetic with the choice-free provers, on `Moves.Fraction`
+  where they had used core Lean's fractions. Three causes of choice turned up that reach well beyond these pages:
+  - Core Lean's order instances for `Nat` and `Int` (`Std.IsPreorder`, `Std.LawfulOrderLT`, `Lean.Grind.OrderedAdd`,
+    `Lean.Grind.OrderedRing`) are proved with `omega`, and its `BEq Int` comes from a linear-order package; all of
+    them reach choice. `OrderedFieldFacts` now gives the same classes from core's choice-free order lemmas, at a
+    higher priority, so `≤`, `<` and `==` on whole numbers no longer bring choice into a page that imports it.
+  - A definition by recursion on two arguments at once (`bose m (n + 1) + bose (m + 1) n`) is compiled to
+    well-founded recursion, which reaches choice; the bosonic count is now built row by row with plain recursion on
+    each argument. A match on two lists with a wildcard last case (`| _, _ => 1`) is compiled through a bit test
+    that reaches choice; spelling out the empty cases avoids it.
+  - The default `simp` set uses lemmas that reach choice (`Nat.right_eq_add`); a length step is now
+    `Nat.succ.inj`, and membership steps name `List.mem_cons_self` and `List.mem_cons_of_mem`.
+  The field prover gained: clearing the fractions in an equation from the context before dividing by it, a nonzero
+  test that clears a quotient's inner fractions (d·D = N with N free of them), that handles inverses and products
+  of nonzero factors, and that falls back on field reasoning (d = 0 would force 1 = 0 or break a hypothesis);
+  division that tries the ties first when the facts in order stall; and exponents worked out by evaluation
+  (`d ^ (0 + 1)`). New supporting facts: `OrderedFieldFacts.ne_zero_of_mul_eq` and `eq_zero_of_eq_sub_mul`.
+  Left on the list: the support-count gap's dichotomy (`support_count_gap`) splits on whether an unbounded search
+  finds anything, which needs excluded middle; its two branches are proved separately and are choice-free. The
+  doubling map's bit-shift fact (`doubling_shift`) is stated with core Lean's `Nat.testBit`, whose bitwise
+  definition uses well-founded recursion.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

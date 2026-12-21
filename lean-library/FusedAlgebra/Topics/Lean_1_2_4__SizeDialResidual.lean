@@ -73,8 +73,10 @@ theorem weight_one (t s : R) : circ (t * 1) (s * 1) = circ t s * 1 :=
 /-- **The half under a twist.** If (1 + k·h)² = 1 + k then k·(h ◯ₖ h) = k. -/
 theorem twisted_half (k h : R) (hh : (1 + k * h) * (1 + k * h) = 1 + k) :
     k * circK k h h = k := by
-  have l := circK_lift k h h
-  grind
+  have e := (circK_lift k h h).trans hh
+  calc k * circK k h h = (1 + k * circK k h h) - 1 := by constructive_ring
+    _ = (1 + k) - 1 := by rw [e]
+    _ = k := by constructive_ring
 
 /-- Dial 1/2 under weight w is the dial w/2: the uniform dial and the weight multiply. -/
 theorem stacked_dials (t w : R) : 1 + t * w = 1 + w * t := by constructive_ring
@@ -159,7 +161,7 @@ theorem at_most_m (x : R) (m : Nat) : (1 - x) * geo x m = 1 - x ^ (m + 1) := by
   | succ m ih =>
     simp only [geo]
     have e : x ^ (m + 1 + 1) = x ^ (m + 1) * x := Semiring.pow_succ x (m + 1)
-    rw [e]; grind
+    rw [e]; constructive_arith
 
 /-- m = 1 is the circle-operation factor. -/
 theorem at_most_one (x : R) : geo x 1 = 1 + x := by

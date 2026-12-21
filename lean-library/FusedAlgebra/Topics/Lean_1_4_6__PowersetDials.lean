@@ -44,6 +44,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace PowersetDials
 
@@ -77,8 +78,9 @@ def cell (t : R) : Bool → R
 
 /-- The weight of a subset: the product of the dials of its members. -/
 def W : List R → List Bool → R
+  | [], _ => 1
+  | _ :: _, [] => 1
   | t :: ts, b :: bs => cell t b * W ts bs
-  | _, _ => 1
 
 theorem sumL_map_append {α : Type} (f : α → R) (l m : List α) :
     sumL ((l ++ m).map f) = sumL (l.map f) + sumL (m.map f) := by
@@ -176,8 +178,9 @@ variable {R : Type} [Lean.Grind.CommSemiring R]
 
 /-- Element-wise "or" of two bit vectors: the union of two subsets. -/
 def orV : List Bool → List Bool → List Bool
+  | [], _ => []
+  | _ :: _, [] => []
   | a :: as, b :: bs => (a || b) :: orV as bs
-  | _, _ => []
 
 /-- Union convolution: every pair (A, B) of subsets, weighed W_t(A)·W_s(B),
     lands on A ∪ B. -/
@@ -284,7 +287,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- **The half dial.** If r·r = 2, then h = r − 1 (that is √2 − 1) has h ◯ h = 1. -/
 theorem half_dial (r : R) (hr : r * r = 2) : (r - 1) ◯ (r - 1) = 1 := by
-  unfold circ; grind
+  unfold circ; constructive_arith
 
 /-- W with every dial 1 weighs every subset 1. -/
 theorem W_replicate_one (n : Nat) (c : List Bool) : W (List.replicate n (1 : R)) c = 1 := by
@@ -312,38 +315,38 @@ def partner (t : K) : K := (1 - t) / (1 + t)
 
 /-- Partners combine by the circle operation to 1: (1 + t)(1 + partner t) = 2. -/
 theorem partner_spec (t : K) (h : 1 + t ≠ 0) : t ◯ partner t = 1 := by
-  unfold partner circ; grind
+  unfold partner circ; constructive_arith
 
 /-- Partnering is an involution. -/
 theorem partner_partner (t : K) (h : 1 + t ≠ 0) (h2 : (1 + 1 : K) ≠ 0) :
     partner (partner t) = t := by
   unfold partner
-  have e : 1 + (1 - t) / (1 + t) = (1 + 1) / (1 + t) := by grind
-  grind
+  have e : 1 + (1 - t) / (1 + t) = (1 + 1) / (1 + t) := by constructive_arith
+  constructive_arith
 
 /-- The corners swap: dial 0 (leave the element out) pairs with dial 1 (all of it). -/
-theorem partner_zero : partner (0 : K) = 1 := by unfold partner; grind
-theorem partner_one : partner (1 : K) = 0 := by unfold partner; grind
+theorem partner_zero : partner (0 : K) = 1 := by unfold partner; constructive_arith
+theorem partner_one : partner (1 : K) = 0 := by unfold partner; constructive_arith
 
 /-- The fixed points of partnering are exactly the half dials. -/
 theorem partner_fixed_iff (t : K) (h : 1 + t ≠ 0) : partner t = t ↔ t ◯ t = 1 := by
   unfold partner circ
   constructor
-  · intro e; grind
-  · intro e; grind
+  · intro e; constructive_arith
+  · intro e; constructive_arith
 
 /-- In probabilities (p = t/(1 + t)), the union half is p = 1 − r/2 = 1 − 1/√2:
     two independent copies, joined, give a fair coin, 1/2. -/
 theorem half_prob_union (r : K) (hr : r * r = 2) (h2 : (1 + 1 : K) ≠ 0) :
     circK (-1) (1 - r / 2) (1 - r / 2) = 1 / 2 := by
-  unfold circK; grind
+  unfold circK; constructive_arith
 
 /-! ## 4. Complement -/
 
 /-- Complement of one element: in becomes out. Weight t on "in" read from the
     other side is t times weight 1/t on "out". -/
 theorem cell_compl (t : K) (ht : t ≠ 0) (b : Bool) : cell t (!b) = t * cell t⁻¹ b := by
-  cases b <;> simp only [Bool.not_true, Bool.not_false, cell] <;> grind
+  cases b <;> simp only [Bool.not_true, Bool.not_false, cell] <;> constructive_arith
 
 /-- **Complement inverts every dial.** The family with dials t, read through
     A ↦ S ∖ A, is (∏ t) times the family with dials 1/t. -/
@@ -351,16 +354,15 @@ theorem W_compl (ts : List K) (c : List Bool) (h : ∀ t ∈ ts, t ≠ 0)
     (hc : c.length = ts.length) :
     W ts (c.map (fun b => !b)) = prodL ts * W (ts.map (fun t => t⁻¹)) c := by
   induction ts generalizing c with
-  | nil => cases c <;> simp [W, prodL] <;> constructive_ring
+  | nil => simp only [W, prodL, List.map]; constructive_ring
   | cons t ts ih =>
     cases c with
-    | nil => simp at hc
+    | nil => exact absurd hc (Ne.symm (Nat.succ_ne_zero _))
     | cons b c =>
       simp only [List.map, W, prodL]
-      have ht : t ≠ 0 := h t (by simp)
-      have hts : ∀ x ∈ ts, x ≠ 0 := fun x hx => h x (by simp [hx])
-      simp only [List.length_cons, Nat.add_right_cancel_iff] at hc
-      rw [ih c hts hc, cell_compl t ht b]; constructive_ring
+      have ht : t ≠ 0 := h t (List.mem_cons_self ..)
+      have hts : ∀ x ∈ ts, x ≠ 0 := fun x hx => h x (List.mem_cons_of_mem t hx)
+      rw [ih c hts (Nat.succ.inj hc), cell_compl t ht b]; constructive_ring
 
 /-- Complement swaps the two mergers: reciprocal dials combine by the circle operation under
     intersection exactly as dials combine by the circle operation under union.
@@ -368,25 +370,25 @@ theorem W_compl (ts : List K) (c : List Bool) (h : ∀ t ∈ ts, t ≠ 0)
 theorem compl_swaps_merge (t s : K) (ht : t ≠ 0) (hs : s ≠ 0) (h : 1 + t + s ≠ 0) :
     t⁻¹ ◯ s⁻¹ = (t * s / (1 + t + s))⁻¹ := by
   unfold circ
-  have hts : t * s ≠ 0 := by grind
-  grind
+  have hts : t * s ≠ 0 := by constructive_arith
+  constructive_arith
 
 /-- The intersection half is the reciprocal of the union half: √2 + 1 = 1/(√2 − 1). -/
 theorem halves_reciprocal (r : K) (hr : r * r = 2) : (r - 1) * (r + 1) = 1 := by
-  grind
+  constructive_arith
 
 /-- In probabilities the two halves are 1 − r/2 and r/2: mirror images about 1/2. -/
 theorem halves_mirror (r : K) : (1 - r / 2) + r / 2 = 1 := by constructive_ring
 
 /-- The intersection half: two independent copies, intersected, give 1/2. -/
 theorem half_prob_inter (r : K) (hr : r * r = 2) (h2 : (1 + 1 : K) ≠ 0) :
-    (r / 2) * (r / 2) = 1 / 2 := by grind
+    (r / 2) * (r / 2) = 1 / 2 := by constructive_arith
 
 end Field
 
 /-- **No single probability is a half both ways.** Joining two copies gives
     1/2 and intersecting two copies gives 1/2 cannot both hold. -/
-theorem no_half_both_ways (p : Rat) :
+theorem no_half_both_ways (p : Moves.Fraction) :
     ¬ (circK (-1) p p = 1 / 2 ∧ p * p = 1 / 2) := by
   intro ⟨h1, h2⟩
   unfold circK at h1
@@ -394,13 +396,13 @@ theorem no_half_both_ways (p : Rat) :
   rw [hp] at h2; constructive_linarith
 
 /-- **The only dial complement leaves alone is 1** (the full power set). -/
-theorem compl_fixed_dial (t : Rat) (hpos : 0 < t) (h : t⁻¹ = t) : t = 1 := by
+theorem compl_fixed_dial (t : Moves.Fraction) (hpos : 0 < t) (h : t⁻¹ = t) : t = 1 := by
   have ht : t ≠ 0 := by constructive_linarith
   have e : t * t = 1 := by
-    have : t * t⁻¹ = 1 := Rat.mul_inv_cancel t ht
+    have : t * t⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel t ht
     rw [h] at this; exact this
   have h1 : (t - 1) * (t + 1) = 0 := by constructive_linarith
-  rcases Rat.mul_eq_zero.mp h1 with h1 | h1 <;> constructive_linarith
+  rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h1 with h1 | h1 <;> constructive_linarith
 
 /-! ## 5. No half step by iteration -/
 
@@ -415,7 +417,7 @@ theorem no_iterate_half (f : Nat → Nat) (h0 : f 0 = 1) : ¬ (∀ n, f (f n) = 
   rw [a] at b; simp at b; constructive_linarith
 
 /-- The same over the rationals (real-valued masses): f 0 = 1 forces f 1 = 1. -/
-theorem no_iterate_half_rat (f : Rat → Rat) (h0 : f 0 = 1) :
+theorem no_iterate_half_rat (f : Moves.Fraction → Moves.Fraction) (h0 : f 0 = 1) :
     ¬ (f (f 0) = 1 ∧ f (f 1) = 2) := by
   intro ⟨a, b⟩
   rw [h0] at a; rw [a] at b; constructive_linarith
@@ -447,7 +449,7 @@ theorem fermi_dirac (x : R) (k : Nat) :
     rw [hp]; simp only [List.map, prodL]
     have e : x ^ (2 ^ (k + 1)) = x ^ (2 ^ k) * x ^ (2 ^ k) := by
       rw [Nat.pow_succ, Nat.mul_two, OrderedFieldFacts.pow_add]
-    rw [e]; grind
+    rw [e]; constructive_arith
 
 /-- **Rationals: the exponent of a prime runs over all of ℤ.** Weighing exponent e
     by x^|e|, the first 2m + 1 exponents sum to 1 + 2(x + ⋯ + x^m), and times (1 − x)
@@ -462,7 +464,7 @@ theorem rational_factor (x : R) (m : Nat) :
     rw [List.range_succ, List.map_append, sumL_append]
     simp only [List.map, sumL]
     have e : x ^ (m + 1 + 1) = x ^ (m + 1) * x := by rw [Semiring.pow_succ]
-    rw [e]; grind
+    rw [e]; constructive_arith
 
 /-- **Integers: ℕ is an exact half of ℤ∖{0}.** Pair n with −n, both carrying the
     same dial: the total is the square of the naturals' total, so the naturals
@@ -483,20 +485,20 @@ variable {K : Type} [Lean.Grind.Field K]
     dials that matter are tiny (large primes, Poisson points on the line), the
     naive half and the merging half agree. -/
 theorem tiny_half (x : K) (h2 : (2 : K) ≠ 0) : (x / 2) ◯ (x / 2) = x + x * x / 4 := by
-  unfold circ; grind
+  unfold circ; constructive_arith
 
 /-- Participation complement c ↦ 1 − c fixes exactly c = 1/2. -/
 theorem participation_fixed (c : K) (h2 : (2 : K) ≠ 0) : c = 1 - c ↔ c = 1 / 2 := by
   constructor
-  · intro e; grind
-  · intro e; grind
+  · intro e; constructive_arith
+  · intro e; constructive_arith
 
 /-- Exponents of merged pieces add, and complement of participation sends α to
     1 − α; the two halves α = 1/2 and 1 − α merge to the whole. -/
 theorem halves_merge_to_whole (α : K) (h : α = 1 / 2) (h2 : (2 : K) ≠ 0) : α + (1 - α) = 1 ∧ α = 1 - α := by
   constructor
   · constructive_ring
-  · rw [h]; grind
+  · rw [h]; constructive_arith
 
 end Tiny
 

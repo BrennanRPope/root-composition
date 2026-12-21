@@ -108,7 +108,7 @@ theorem companion_cube (k d : R) :
     (s11*n11 + s12*n21 = (k*k - d)*n11 - d*k) ∧ (s11*n12 + s12*n22 = (k*k - d)*n12) ∧
     (s21*n11 + s22*n21 = (k*k - d)*n21) ∧ (s21*n12 + s22*n22 = (k*k - d)*n22 - d*k) := by
   intro n11 n12 n21 n22 s11 s12 s21 s22
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> (simp only [n11, n12, n21, n22, s11, s12, s21, s22]; constructive_ring)
 
 /-- The size × pair candidate with one shared pair factor A is not an iterated two-input
     law: three inputs differ from iterating a + b + kA·ab by k²A²(A − 1)·abc. -/

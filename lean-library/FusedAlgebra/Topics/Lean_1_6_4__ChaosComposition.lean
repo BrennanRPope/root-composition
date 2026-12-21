@@ -97,9 +97,7 @@ def logistic4 (x : K) : K := 4 * x * (1 - x)
 
 /-- Squaring never reaches the wall from off it. -/
 theorem msq_ne_wall (w : K) (h : 1 + w ≠ 0) : 1 + msq w ≠ 0 := by
-  rw [Dynamics.msq_lift]; intro e
-  have : (1 + w) * (1 + w) * ((1 + w)⁻¹ * (1 + w)⁻¹) = 0 := by rw [e]; constructive_ring
-  grind
+  rw [Dynamics.msq_lift]; exact OrderedFieldFacts.mul_ne_zero h h
 
 theorem iter_msq_ne_wall (w : K) (h : 1 + w ≠ 0) (n : Nat) : 1 + iter msq n w ≠ 0 := by
   induction n with
@@ -162,6 +160,13 @@ theorem order_is_a_shift (p q : Int × Int) :
 /-- A 0/1 digit. -/
 def bit (b : Bool) : Nat := if b then 1 else 0
 
+/-- An odd number is never even: 2a + 1 ≠ 2b. -/
+private theorem odd_ne_even (a b : Nat) : 2 * a + 1 ≠ 2 * b := by
+  intro h
+  have h1 : (2 * a + 1) % 2 = 1 := by rw [Nat.add_comm, Nat.add_mul_mod_self_left]
+  have h2 : (2 * b) % 2 = 0 := Nat.mul_mod_right 2 b
+  rw [h] at h1; rw [h1] at h2; exact Nat.one_ne_zero h2
+
 /-- Run a word of the two branches x ↦ 2x + b (b = 0, 1), the first letter applied last.
     Their centres are 0 and −1, so they do not commute. -/
 def runB : List Bool → Nat → Nat
@@ -180,14 +185,20 @@ theorem runB_affine : ∀ (w : List Bool) (x : Nat), runB w x = 2 ^ w.length * x
     monoid is free), so there are 2ⁿ composites of length n: growth rate log 2. -/
 theorem runB_free : ∀ (w v : List Bool), w.length = v.length → runB w 0 = runB v 0 → w = v
   | [], [], _, _ => rfl
-  | [], _ :: _, h, _ => by simp at h
-  | _ :: _, [], h, _ => by simp at h
+  | [], _ :: _, h, _ => absurd h (Ne.symm (Nat.succ_ne_zero _))
+  | _ :: _, [], h, _ => absurd h (Nat.succ_ne_zero _)
   | b :: w, c :: v, h, e => by
     simp only [runB] at e
-    have hl : w.length = v.length := by simpa using h
-    have hb : b = c := by cases b <;> cases c <;> simp [bit] at e ⊢ <;> omega
+    have hl : w.length = v.length := Nat.succ.inj h
+    have hb : b = c := by
+      cases b <;> cases c <;> simp only [bit, ↓reduceIte, Bool.false_eq_true, Nat.add_zero] at e
+      · rfl
+      · exact absurd e.symm (odd_ne_even _ _)
+      · exact absurd e (odd_ne_even _ _)
+      · rfl
     subst hb
-    have : runB w 0 = runB v 0 := by cases b <;> simp [bit] at e <;> constructive_linarith
+    have : runB w 0 = runB v 0 := by
+      cases b <;> simp only [bit, ↓reduceIte, Bool.false_eq_true, Nat.add_zero] at e <;> constructive_linarith
     rw [runB_free w v hl this]
 
 /-- Two branches that share a centre: shifts x ↦ x + b (the k = 0 slice, centre at infinity). -/

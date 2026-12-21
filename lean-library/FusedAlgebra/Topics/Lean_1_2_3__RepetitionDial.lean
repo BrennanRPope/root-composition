@@ -35,6 +35,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace RepetitionDial
 
@@ -61,34 +62,34 @@ end Compose
 /-! ## 2. The coefficients are polynomials in k -/
 
 /-- Coefficient of xⁿ in (1 + kx)^(1/k): ∏_{j<n}(1 − jk)/n!. -/
-def cellCoeff (k : Rat) : Nat → Rat
+def cellCoeff (k : Moves.Fraction) : Nat → Moves.Fraction
   | 0 => 1
-  | n + 1 => cellCoeff k n * (1 - (n : Rat) * k) / ((n : Rat) + 1)
+  | n + 1 => cellCoeff k n * (1 - (n : Moves.Fraction) * k) / ((n : Moves.Fraction) + 1)
 
 /-- Generalised binomial coefficient C(a, n). -/
-def gbinom (a : Rat) : Nat → Rat
+def gbinom (a : Moves.Fraction) : Nat → Moves.Fraction
   | 0 => 1
-  | n + 1 => gbinom a n * (a - (n : Rat)) / ((n : Rat) + 1)
+  | n + 1 => gbinom a n * (a - (n : Moves.Fraction)) / ((n : Moves.Fraction) + 1)
 
-theorem natCast_succ_pos (n : Nat) : (0 : Rat) < (n : Rat) + 1 := by
-  have : (0 : Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
+theorem natCast_succ_pos (n : Nat) : (0 : Moves.Fraction) < (n : Moves.Fraction) + 1 := by
+  have : (0 : Moves.Fraction) ≤ (n : Moves.Fraction) := OrderedFieldFacts.natCast_nonneg
   constructive_linarith
 
 /-- **The binomial series is the cell polynomial.** For k ≠ 0,
     C(1/k, n)·kⁿ = ∏_{j<n}(1 − jk)/n!. -/
-theorem gbinom_cells (k : Rat) (hk : k ≠ 0) (n : Nat) :
+theorem gbinom_cells (k : Moves.Fraction) (hk : k ≠ 0) (n : Nat) :
     gbinom (1 / k) n * k ^ n = cellCoeff k n := by
   induction n with
-  | zero => simp [gbinom, cellCoeff]
+  | zero => simp only [gbinom, cellCoeff, OrderedFieldFacts.pow_zero]; constructive_ring
   | succ n ih =>
-    have hn : (n : Rat) + 1 ≠ 0 := by have := natCast_succ_pos n; constructive_linarith
+    have hn : (n : Moves.Fraction) + 1 ≠ 0 := by have := natCast_succ_pos n; constructive_linarith
     simp only [gbinom, cellCoeff]
-    rw [← ih, Rat.pow_succ]
-    grind
+    rw [← ih, OrderedFieldFacts.pow_succ]
+    constructive_arith
 
 /-- At k = 0 each step divides by n + 1: the coefficients are 1/n! (e^x). -/
 theorem cellCoeff_zero_succ (n : Nat) :
-    cellCoeff 0 (n + 1) = cellCoeff 0 n / ((n : Rat) + 1) := by
+    cellCoeff 0 (n + 1) = cellCoeff 0 n / ((n : Moves.Fraction) + 1) := by
   simp only [cellCoeff]; constructive_linarith
 
 /-- k = 1: one exclusive cell, so no element twice (coefficient of x² is 0). -/
@@ -99,27 +100,25 @@ theorem cellCoeff_neg_one (n : Nat) : cellCoeff (-1) n = 1 := by
   induction n with
   | zero => rfl
   | succ n ih =>
-    have hn : (n : Rat) + 1 ≠ 0 := by have := natCast_succ_pos n; constructive_linarith
+    have hn : (n : Moves.Fraction) + 1 ≠ 0 := by have := natCast_succ_pos n; constructive_linarith
     simp only [cellCoeff, ih]
-    grind
+    constructive_arith
 
 /-! ## 3. 1/k is the number of cells per element -/
 
 /-- **k = 1/m caps each element at m copies.** -/
 theorem cap_at_m (m : Nat) (hm : 0 < m) (n : Nat) (hn : m < n) :
-    cellCoeff (1 / (m : Rat)) n = 0 := by
+    cellCoeff (1 / (m : Moves.Fraction)) n = 0 := by
   induction n with
   | zero => constructive_linarith
   | succ n ih =>
     simp only [cellCoeff]
     by_cases h : m = n
     · subst h
-      have hm' : (m : Rat) ≠ 0 := by
-        have : (0 : Rat) < (m : Rat) := by exact_mod_cast hm
-        constructive_linarith
-      have : (1 : Rat) - (m : Rat) * (1 / (m : Rat)) = 0 := by grind
+      have hm' : (m : Moves.Fraction) ≠ 0 := OrderedFieldFacts.natCast_ne_zero (Nat.pos_iff_ne_zero.mp hm)
+      have : (1 : Moves.Fraction) - (m : Moves.Fraction) * (1 / (m : Moves.Fraction)) = 0 := by constructive_arith
       rw [this]; constructive_linarith
-    · have : m < n := by omega
+    · have : m < n := by constructive_linarith_cases
       rw [ih this]; constructive_linarith
 
 /-- Ways to put n copies in m exclusive cells (each cell at most one). -/
@@ -131,10 +130,15 @@ def excl : Nat → Nat → Nat
 
 /-- Ways to put n copies in m bosonic cells (each cell any number). -/
 def bose : Nat → Nat → Nat
-  | 0, 0 => 1
-  | 0, _ + 1 => 0
-  | _ + 1, 0 => 1
-  | m + 1, n + 1 => bose m (n + 1) + bose (m + 1) n
+  | 0 => fun
+    | 0 => 1
+    | _ + 1 => 0
+  | m + 1 => row (bose m)
+where
+  /-- One more cell, built row by row from the previous count (plain recursion on each argument in turn). -/
+  row (prev : Nat → Nat) : Nat → Nat
+    | 0 => 1
+    | n + 1 => prev (n + 1) + row prev n
 
 theorem excl_zero_right (m : Nat) : excl m 0 = 1 := by cases m <;> rfl
 
@@ -150,77 +154,74 @@ theorem excl_over (m n : Nat) (h : m < n) : excl m n = 0 := by
 /-- **Bosonic cells never cap:** any number of copies has a way in. -/
 theorem bose_pos (m n : Nat) : 0 < bose (m + 1) n := by
   induction n with
-  | zero => cases m <;> simp [bose]
-  | succ n ih => simp only [bose]; constructive_linarith
+  | zero => exact Nat.zero_lt_one
+  | succ n ih =>
+    show 0 < bose m (n + 1) + bose (m + 1) n
+    exact Nat.lt_of_lt_of_le ih (Nat.le_add_left _ _)
 
 /-- One bosonic cell: exactly one way for every n (that is 1/(1 − x)). -/
-theorem bose_zero_succ (n : Nat) : bose 0 (n + 1) = 0 := by simp [bose]
+theorem bose_zero_succ (n : Nat) : bose 0 (n + 1) = 0 := rfl
 
 theorem bose_one (n : Nat) : bose 1 n = 1 := by
   induction n with
-  | zero => simp [bose]
-  | succ n ih => simp [bose, ih]
+  | zero => rfl
+  | succ n ih => show bose 0 (n + 1) + bose 1 n = 1; rw [ih]; rfl
 
 /-- One exclusive cell: one way for 0 or 1 copy, none for 2 or more. -/
 theorem excl_one_two (n : Nat) : excl 1 (n + 2) = 0 := excl_over 1 (n + 2) (by constructive_linarith)
 
 /-- Absorption: (n + 1)·C(m, n + 1) = (m − n)·C(m, n). -/
 theorem excl_absorb (m n : Nat) :
-    ((n : Int) + 1) * (excl m (n + 1) : Int) = ((m : Int) - n) * (excl m n : Int) := by
+    ((n : Moves.Fraction) + 1) * (excl m (n + 1) : Moves.Fraction) =
+      ((m : Moves.Fraction) - n) * (excl m n : Moves.Fraction) := by
   induction m generalizing n with
   | zero =>
     cases n with
-    | zero => simp [excl]
-    | succ n => simp [excl]
+    | zero => simp only [excl, Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_succ, Lean.Grind.Semiring.natCast_zero, Lean.Grind.Semiring.natCast_one]; constructive_ring
+    | succ n => simp only [excl, Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_succ, Lean.Grind.Semiring.natCast_zero, Lean.Grind.Semiring.natCast_one]; constructive_ring
   | succ m ih =>
     cases n with
     | zero =>
       have h1 := ih 0
-      simp only [excl, excl_zero_right] at h1 ⊢
-      push_cast at h1 ⊢
-      constructive_linarith
+      simp only [excl, excl_zero_right, Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_succ, Lean.Grind.Semiring.natCast_zero, Lean.Grind.Semiring.natCast_one] at h1 ⊢
+      constructive_arith
     | succ n =>
       have h1 := ih (n + 1)
       have h2 := ih n
-      simp only [excl] at h1 h2 ⊢
-      push_cast at h1 h2 ⊢
-      grind
+      simp only [excl, Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_succ, Lean.Grind.Semiring.natCast_zero, Lean.Grind.Semiring.natCast_one] at h1 h2 ⊢
+      constructive_arith
 
 /-- **The k = 1/m coefficients are cell counts:** cellCoeff (1/m) n · mⁿ = C(m, n),
     the number of ways to fill n of m exclusive cells. -/
 theorem cells_exclusive (m : Nat) (hm : 0 < m) (n : Nat) :
-    cellCoeff (1 / (m : Rat)) n * (m : Rat) ^ n = (excl m n : Rat) := by
-  have hm' : (m : Rat) ≠ 0 := by
-    have : (0 : Rat) < (m : Rat) := by exact_mod_cast hm
-    constructive_linarith
+    cellCoeff (1 / (m : Moves.Fraction)) n * (m : Moves.Fraction) ^ n = (excl m n : Moves.Fraction) := by
+  have hm' : (m : Moves.Fraction) ≠ 0 := OrderedFieldFacts.natCast_ne_zero (Nat.pos_iff_ne_zero.mp hm)
   induction n with
-  | zero => simp [cellCoeff, excl_zero_right]
+  | zero => simp only [cellCoeff, excl_zero_right, OrderedFieldFacts.pow_zero, Lean.Grind.Semiring.natCast_one]; constructive_ring
   | succ n ih =>
-    have hn : (n : Rat) + 1 ≠ 0 := by have := natCast_succ_pos n; constructive_linarith
+    have hn : (n : Moves.Fraction) + 1 ≠ 0 := by have := natCast_succ_pos n; constructive_linarith
     have hab := excl_absorb m n
-    have habQ : ((n : Rat) + 1) * (excl m (n + 1) : Rat) = ((m : Rat) - n) * (excl m n : Rat) := by
-      have := congrArg (fun z : Int => (z : Rat)) hab
-      push_cast at this; exact this
+    have habQ := hab
     simp only [cellCoeff]
-    rw [Rat.pow_succ]
-    have hx : (excl m (n + 1) : Rat) = ((m : Rat) - n) * (excl m n : Rat) / ((n : Rat) + 1) := by
-      grind
+    rw [OrderedFieldFacts.pow_succ]
+    have hx : (excl m (n + 1) : Moves.Fraction) = ((m : Moves.Fraction) - n) * (excl m n : Moves.Fraction) / ((n : Moves.Fraction) + 1) := by
+      constructive_arith
     rw [hx, ← ih]
-    grind
+    constructive_arith
 
 /-- **k ≤ 0 never caps:** every coefficient is positive. -/
-theorem unlimited_when_nonpos (k : Rat) (hk : k ≤ 0) : ∀ n, 0 < cellCoeff k n := by
+theorem unlimited_when_nonpos (k : Moves.Fraction) (hk : k ≤ 0) : ∀ n, 0 < cellCoeff k n := by
   intro n
   induction n with
-  | zero => simp [cellCoeff]; decide
+  | zero => simp only [cellCoeff]; exact OrderedFieldFacts.zero_lt_one
   | succ n ih =>
     simp only [cellCoeff]
-    have h0 : (0 : Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
-    have hnk : 0 ≤ (n : Rat) * (-k) := Rat.mul_nonneg h0 (by constructive_linarith)
-    have hf : 0 < 1 - (n : Rat) * k := by constructive_linarith
-    have hinv : 0 < ((n : Rat) + 1)⁻¹ := Rat.inv_pos.mpr (natCast_succ_pos n)
-    have := Rat.mul_pos (Rat.mul_pos ih hf) hinv
-    rw [Rat.div_def]; exact this
+    have h0 : (0 : Moves.Fraction) ≤ (n : Moves.Fraction) := OrderedFieldFacts.natCast_nonneg
+    have hnk : 0 ≤ (n : Moves.Fraction) * (-k) := OrderedFieldFacts.mul_nonneg h0 (by constructive_linarith)
+    have hf : 0 < 1 - (n : Moves.Fraction) * k := by constructive_linarith
+    have hinv : 0 < ((n : Moves.Fraction) + 1)⁻¹ := OrderedFieldFacts.inv_pos.mpr (natCast_succ_pos n)
+    have := OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos ih hf) hinv
+    rw [OrderedFieldFacts.div_def]; exact this
 
 /-- **A positive k that is not 1/m gives a negative count:** at k = 2/3 the
     coefficient of x³ is −1/54. -/
@@ -235,12 +236,12 @@ variable {K : Type} [Lean.Grind.Field K]
     (k = 1) quiet the count, bosons (k = −1) bunch it, k = 0 is Poisson. -/
 theorem fluctuation (k x : K) (h : 1 + k * x ≠ 0) :
     (x / (1 + k * x)) * (1 - k * (x / (1 + k * x))) = x / ((1 + k * x) * (1 + k * x)) := by
-  grind
+  constructive_arith
 
 /-- **k from one measurement:** 1/n − 1/x = k. -/
 theorem inverse_gap (k x : K) (hx : x ≠ 0) (h : 1 + k * x ≠ 0) :
     (x / (1 + k * x))⁻¹ - x⁻¹ = k := by
-  grind
+  constructive_arith
 
 end Occupation
 
@@ -248,19 +249,19 @@ end Occupation
 
 /-- With w(1 + w) = 1/x² (u = 1/x) and n = 1/(w + 1/2), a constant gap
     1/n − 1/x = k means w + 1/2 − k = u, so −2kw + (1/2 − k)² = 0. -/
-theorem semion_one_density (k w : Rat) (h : (w + 1/2 - k) ^ 2 = w * (1 + w)) :
+theorem semion_one_density (k w : Moves.Fraction) (h : (w + 1/2 - k) ^ 2 = w * (1 + w)) :
     -2 * k * w + (1/2 - k) ^ 2 = 0 := by constructive_linarith
 
 /-- **No constant k for semions:** two different densities cannot share one gap k. -/
-theorem semion_no_constant_k (k w₁ w₂ : Rat) (hne : w₁ ≠ w₂)
+theorem semion_no_constant_k (k w₁ w₂ : Moves.Fraction) (hne : w₁ ≠ w₂)
     (h₁ : (w₁ + 1/2 - k) ^ 2 = w₁ * (1 + w₁)) (h₂ : (w₂ + 1/2 - k) ^ 2 = w₂ * (1 + w₂)) :
     False := by
   have e₁ := semion_one_density k w₁ h₁
   have e₂ := semion_one_density k w₂ h₂
   have hk : k * (w₁ - w₂) = 0 := by constructive_linarith
-  have hd : w₁ - w₂ ≠ 0 := by grind
+  have hd : w₁ - w₂ ≠ 0 := by constructive_arith
   have k0 : k = 0 := by
-    rcases Rat.mul_eq_zero.mp hk with h | h
+    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero hk with h | h
     · exact h
     · exact absurd h hd
   subst k0

@@ -96,7 +96,7 @@ theorem compounding_corner (B r d : Int) : (B + d) * (1 + r) - (B * (1 + r) + d)
 
 /-- A period's centre: if r·x* = −d then x* is fixed (the interest-only balance). -/
 theorem centre_fixed (r d x : Int) (h : r * x = -d) : app (r, d) x = x := by
-  simp only [app]; grind
+  simp only [app]; constructive_arith
 
 /-! ## 3. Order inside the formula costs grouping -/
 
@@ -261,9 +261,9 @@ theorem no_functor_half (h : Nat → Nat) (mono : ∀ n m, 1 ≤ n → n ≤ m �
   · rw [a0] at h1
     have : h 2 = 1 := by rw [h1] at h0; exact h0
     rw [this, a0] at h2; constructive_linarith
-  · have m := mono 1 (h 1) (Nat.le_refl 1) (by omega)
+  · have m := mono 1 (h 1) (Nat.le_refl 1) (by constructive_linarith_cases)
     rw [h1] at m
-    have : h 1 = 1 ∨ h 1 = 2 := by omega
+    have : h 1 = 1 ∨ h 1 = 2 := by constructive_linarith_cases
     rcases this with e | e
     · rw [e, e] at h1; constructive_linarith
     · rw [e] at h1; rw [h1, h1] at h2; constructive_linarith

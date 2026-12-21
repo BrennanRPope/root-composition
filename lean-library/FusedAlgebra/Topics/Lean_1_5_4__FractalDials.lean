@@ -39,6 +39,9 @@
                                  level and fit no c·bⁿ: no shape dial (all of which
                                  keep c·bⁿ) reaches the power set's growth.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+
 
 namespace FractalDials
 
@@ -50,14 +53,14 @@ roots of the zooms add to 1. We give each square root and check both facts. -/
 
 theorem half_dimension_certificates :
     -- A: two pieces at 1/4
-    ((1/2 : Rat) * (1/2) = 1/4 ∧ (1/2 : Rat) + 1/2 = 1) ∧
+    ((1/2 : Moves.Fraction) * (1/2) = 1/4 ∧ (1/2 : Moves.Fraction) + 1/2 = 1) ∧
     -- B and C: three pieces at 1/9 (placement differs, zooms do not)
-    ((1/3 : Rat) * (1/3) = 1/9 ∧ (1/3 : Rat) + 1/3 + 1/3 = 1) ∧
+    ((1/3 : Moves.Fraction) * (1/3) = 1/9 ∧ (1/3 : Moves.Fraction) + 1/3 + 1/3 = 1) ∧
     -- D: uneven pieces at 9/100 and 49/100
-    ((3/10 : Rat) * (3/10) = 9/100 ∧ (7/10 : Rat) * (7/10) = 49/100 ∧
-      (3/10 : Rat) + 7/10 = 1) ∧
+    ((3/10 : Moves.Fraction) * (3/10) = 9/100 ∧ (7/10 : Moves.Fraction) * (7/10) = 49/100 ∧
+      (3/10 : Moves.Fraction) + 7/10 = 1) ∧
     -- E: four pieces at 1/16
-    ((1/4 : Rat) * (1/4) = 1/16 ∧ (1/4 : Rat) + 1/4 + 1/4 + 1/4 = 1) := by
+    ((1/4 : Moves.Fraction) * (1/4) = 1/16 ∧ (1/4 : Moves.Fraction) + 1/4 + 1/4 + 1/4 = 1) := by
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> decide +kernel
 
 /-! ## 2. The circle operation multiplies sides; it has no zoom -/
@@ -67,10 +70,10 @@ def mulAdd (a b : Int) : Int := a + b + a * b
 
 /-- Writing sides as 1 + a, the circle operation is plain multiplication of sides. -/
 theorem mulAdd_shift (x y : Int) : mulAdd (x - 1) (y - 1) = x * y - 1 := by
-  simp only [mulAdd, Int.sub_mul, Int.mul_sub, Int.one_mul, Int.mul_one]; omega
+  simp only [mulAdd, Int.sub_mul, Int.mul_sub, Int.one_mul, Int.mul_one]; constructive_linarith_cases
 
 theorem mulAdd_identity (a : Int) : mulAdd a 0 = a ∧ mulAdd 0 a = a := by
-  simp only [mulAdd]; omega
+  simp only [mulAdd]; constructive_linarith_cases
 
 /-! ## 3. Lattice or not: the wobble dial
 
@@ -88,12 +91,12 @@ theorem two_pow_mod7 (n : Nat) : 2 ^ n % 7 = 1 ∨ 2 ^ n % 7 = 2 ∨ 2 ^ n % 7 =
 theorem uneven_not_lattice (p q : Nat) (hq : 0 < q) : 9 ^ p * 100 ^ q ≠ 49 ^ q * 100 ^ p := by
   intro h
   have h1 : (49 ^ q * 100 ^ p) % 7 = 0 := by
-    obtain ⟨r, rfl⟩ : ∃ r, q = r + 1 := ⟨q - 1, by omega⟩
+    obtain ⟨r, rfl⟩ : ∃ r, q = r + 1 := ⟨q - 1, by constructive_linarith_cases⟩
     rw [Nat.pow_succ, Nat.mul_mod, Nat.mul_mod (49 ^ r), Nat.mul_comm]; simp
   have h2 : (9 ^ p * 100 ^ q) % 7 = 2 ^ (p + q) % 7 := by
     rw [Nat.mul_mod, Nat.pow_mod, Nat.pow_mod 100, Nat.pow_add, Nat.mul_mod (2 ^ p)]
   rw [h, h1] at h2
-  rcases two_pow_mod7 (p + q) with h3 | h3 | h3 <;> omega
+  rcases two_pow_mod7 (p + q) with h3 | h3 | h3 <;> constructive_linarith_cases
 
 /-! ## 4. Weights are the per-element dial t
 
@@ -102,12 +105,12 @@ t = p/(1-p), so p = t/(1+t). Fair weights (t = 1) give the smallest collision
 sum p² + (1-p)², which is what keeps all Rényi dimensions D_q equal. -/
 
 theorem weights_odds :
-    ((3/10 : Rat) / (1 - 3/10) = 3/7 ∧ (3/7 : Rat) / (1 + 3/7) = 3/10) ∧
-    ((1/10 : Rat) / (1 - 1/10) = 1/9 ∧ (1/9 : Rat) / (1 + 1/9) = 1/10) ∧
-    ((1/2 : Rat) / (1 - 1/2) = 1 ∧ (1 : Rat) / (1 + 1) = 1/2) ∧
-    ((1/2 : Rat) * (1/2) + (1/2) * (1/2) = 1/2) ∧
-    ((3/10 : Rat) * (3/10) + (7/10) * (7/10) = 29/50) ∧
-    ((1/10 : Rat) * (1/10) + (9/10) * (9/10) = 41/50) := by
+    ((3/10 : Moves.Fraction) / (1 - 3/10) = 3/7 ∧ (3/7 : Moves.Fraction) / (1 + 3/7) = 3/10) ∧
+    ((1/10 : Moves.Fraction) / (1 - 1/10) = 1/9 ∧ (1/9 : Moves.Fraction) / (1 + 1/9) = 1/10) ∧
+    ((1/2 : Moves.Fraction) / (1 - 1/2) = 1 ∧ (1 : Moves.Fraction) / (1 + 1) = 1/2) ∧
+    ((1/2 : Moves.Fraction) * (1/2) + (1/2) * (1/2) = 1/2) ∧
+    ((3/10 : Moves.Fraction) * (3/10) + (7/10) * (7/10) = 29/50) ∧
+    ((1/10 : Moves.Fraction) * (1/10) + (9/10) * (9/10) = 41/50) := by
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, ?_⟩ <;> decide +kernel
 
 /-! ## 5. Joining keeps shapes self-similar; two binary half boxes make a tree -/
@@ -120,12 +123,12 @@ theorem four_corner_is_tree (m : Nat) : 2 ^ m * 2 ^ m = 2 ^ (2 * m) := by
   rw [← Nat.pow_add, Nat.two_mul]
 
 /-- sum of a list of rationals -/
-def sumR : List Rat → Rat := List.foldl (· + ·) 0
+def sumR : List Moves.Fraction → Moves.Fraction := List.foldl (· + ·) 0
 
 /-- binary 0.0111…1 (ones in places 2 to 40) plus one more step 2^-40 is 0.1:
     the two codes of a dyadic point are glued in the stick. -/
 theorem dyadic_glue :
-    sumR ((List.range 39).map (fun i => (1 : Rat) / 2 ^ (i + 2))) + 1 / 2 ^ 40 = 1 / 2 := by
+    sumR ((List.range 39).map (fun i => (1 : Moves.Fraction) / 2 ^ (i + 2))) + 1 / 2 ^ 40 = 1 / 2 := by
   decide +kernel
 
 /-! ## 6. Topology: a dial only once pieces touch
@@ -148,16 +151,16 @@ theorem gasket_vertices (m : Nat) : 2 * gasketVertices m = 3 ^ (m + 1) + 3 := by
   induction m with
   | zero => decide
   | succ m ih =>
-    have hp : 0 < 3 ^ m := Nat.pow_pos (by omega)
-    simp only [gasketVertices]; rw [Nat.pow_succ 3 (m + 1)]; rw [Nat.pow_succ] at ih ⊢; omega
+    have hp : 0 < 3 ^ m := Nat.pow_pos (by constructive_linarith_cases)
+    simp only [gasketVertices]; rw [Nat.pow_succ 3 (m + 1)]; rw [Nat.pow_succ] at ih ⊢; constructive_linarith_cases
 
 theorem gasket_touches (m : Nat) (hm : 0 < m) : gasketVertices m < 3 * 3 ^ m := by
   have h := gasket_vertices m
   have hp : 3 ≤ 3 ^ m := by
-    obtain ⟨r, rfl⟩ : ∃ r, m = r + 1 := ⟨m - 1, by omega⟩
-    have : 0 < 3 ^ r := Nat.pow_pos (by omega)
-    rw [Nat.pow_succ]; omega
-  rw [Nat.pow_succ] at h; omega
+    obtain ⟨r, rfl⟩ : ∃ r, m = r + 1 := ⟨m - 1, by constructive_linarith_cases⟩
+    have : 0 < 3 ^ r := Nat.pow_pos (by constructive_linarith_cases)
+    rw [Nat.pow_succ]; constructive_linarith_cases
+  rw [Nat.pow_succ] at h; constructive_linarith_cases
 
 /-! ## 7. The power set leaves every shape class -/
 
@@ -169,7 +172,7 @@ theorem powerset_not_selfsimilar : ¬ ∃ c b : Nat, ∀ n, 2 ^ (2 ^ n) = c * b 
   have h0 := h 0; have h1 := h 1; have h2 := h 2
   simp at h0 h1 h2
   subst h0
-  have hb : b = 2 := by omega
+  have hb : b = 2 := by constructive_linarith_cases
   subst hb; simp at h2
 
 end FractalDials

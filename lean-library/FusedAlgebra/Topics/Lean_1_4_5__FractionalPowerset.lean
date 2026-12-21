@@ -36,6 +36,7 @@
 -/
 
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace FractionalPowerset
 
@@ -49,11 +50,11 @@ theorem no_monotone_half_pow2 (f : Nat → Nat)
   generalize ha : f 0 = a at h0 hle
   have ha1 : a = 1 := by
     cases a with
-    | zero => omega
-    | succ k => omega
+    | zero => constructive_linarith_cases
+    | succ k => constructive_linarith_cases
   subst ha1
   rw [h0] at h1
-  omega
+  constructive_linarith_cases
 
 /-! ## 2. Square roots of a shift: only even jumps have one -/
 
@@ -65,26 +66,27 @@ theorem strictMono_add (f : Nat → Nat) (hs : ∀ n, f n < f (n + 1)) :
   | succ k ih =>
     have := hs (m + k)
     show f m + (k + 1) ≤ f (m + k + 1)
-    omega
+    constructive_linarith_cases
 
 theorem half_shift_even (f : Nat → Nat) (d : Nat)
     (hs : ∀ n, f n < f (n + 1)) (h : ∀ n, f (f n) = n + d) : d = 2 * f 0 := by
-  have ha : f (f 0) = d := by have := h 0; omega
+  have ha : f (f 0) = d := by have := h 0; constructive_linarith_cases
   have hd : f d = f 0 + d := by
     have := h (f 0)
     rw [ha] at this
     exact this
   have l1 := strictMono_add f hs 0 (f 0)
   simp only [Nat.zero_add] at l1
-  have hle : f 0 ≤ d := by omega
+  have hle : f 0 ≤ d := by constructive_linarith_cases
   have l2 := strictMono_add f hs (f 0) (d - f 0)
   rw [Nat.add_sub_of_le hle] at l2
-  omega
+  constructive_linarith_cases
 
 theorem no_half_shift_odd (f : Nat → Nat) (d : Nat) (hodd : d % 2 = 1)
     (hs : ∀ n, f n < f (n + 1)) (h : ∀ n, f (f n) = n + d) : False := by
   have := half_shift_even f d hs h
-  omega
+  rw [this, Nat.mul_mod_right] at hodd
+  exact Nat.zero_ne_one hodd
 
 /-! ## 3. Well-ordered sizes cannot carry a dyadic dial -/
 
@@ -93,9 +95,9 @@ theorem no_descending (s : Nat → Nat) (h : ∀ k, s (k + 1) < s k) : False := 
     intro k
     induction k with
     | zero => simp
-    | succ k ih => have := h k; omega
+    | succ k ih => have := h k; constructive_linarith_cases
   have := key (s 0 + 1)
-  omega
+  constructive_linarith_cases
 
 theorem no_descending_wf {α : Type} (lt : α → α → Prop) (wf : WellFounded lt)
     (s : Nat → α) (h : ∀ k, lt (s (k + 1)) (s k)) : False := by
@@ -121,7 +123,7 @@ theorem dial_inflationary (F : Nat → Nat → Nat)
       have h1 : F (k + 1) (F (k + 1) x) ≤ F (k + 1) x := mono (k + 1) _ _ hge
       have h2 := ih x
       rw [← half k x] at h2
-      omega
+      constructive_linarith_cases
 
 -- `no_dyadic_dial`: same statement as `Moves.ProofGolf.DyadicDial.no_dyadic_dial_nat`, kept there (one proof per fact, Dec 17, 2026).
 

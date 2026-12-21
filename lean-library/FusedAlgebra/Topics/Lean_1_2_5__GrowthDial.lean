@@ -3,10 +3,10 @@
   =====================
 
   Companion: topics/1__dials/1_2_5__growth-dial/README.md, checks.py and figures.py.
-  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. `grind` does the ring arithmetic.
+  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. `constructive_ring` does the ring arithmetic.
 
-  Brennan (Dec 1, 2026): look at exponential growth, and at dials that show different functions as
-  you turn them; zero, one, infinity and time on one dial. The growth curve at dial k is
+  The question this page takes up: exponential growth, and dials that show different functions as
+  they turn; zero, one, infinity and time on one dial. The growth curve at dial k is
   Z_k(t) = (1 + k·t)^(1/k): a line at k = 1, a polynomial of degree m at k = 1/m, e^t at k = 0, and a
   curve that blows up in finite time for k < 0. What is proved here, over any commutative ring
   (the wall statement over a field):
@@ -140,8 +140,8 @@ variable {K : Type} [Field K]
 /-- On the blow-up side the size is 1/(1 + k·t)^(m+1); at the wall no finite size exists. -/
 theorem no_size_at_wall (k w : K) (hw : k * w = -1) (m : Nat) (y : K) :
     (1 + k * w) ^ (m + 1) * y ≠ 1 := by
-  rw [size_zero_at_wall k w hw m]
-  grind
+  rw [size_zero_at_wall k w hw m, Semiring.zero_mul]
+  exact Field.zero_ne_one
 
 end Field
 

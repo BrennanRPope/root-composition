@@ -2,8 +2,8 @@
   FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap: the count gap for sets built over atoms (tree 1.4.5.1)
   =========================================================================================================
 
-  Brennan, Dec 14, 2026: "Check the gap", then "Prove the gap in Lean". Part of the fractional power set lead
-  (page 1.4.5): is there a half power set when the axiom of choice is dropped?
+  Part of the fractional power set lead (page 1.4.5): is there a half power set when the axiom of choice is
+  dropped? This page checks the count gap and proves it.
 
   **The picture.** Without choice, set theory has models built over atoms (permutation models): every element
   depends on finitely many atoms, its support. Read a set by asking: how many of its elements depend only on a given
@@ -16,8 +16,8 @@
   k = 2m atoms the count is at least 2^m = √2^k, because the m-sets inside 2m atoms are the middle layer of the
   2m-cube, and the middle layer at least doubles each time the cube gains two axes.
 
-  **Fields, not moves** (Brennan's rule, Dec 14, 2026: check whether a thing could be a field before making it a
-  move). A set built over atoms carries one field, `exactCount`: how many elements have least support exactly one
+  **Fields, not moves** (the project's rule, Dec 14, 2026: check whether a thing could be a field before making it
+  a move). A set built over atoms carries one field, `exactCount`: how many elements have least support exactly one
   given m-set of atoms (by symmetry this depends only on m). The count held by k atoms is read from that field with
   the cube's layers: Σ_m layer k m · exactCount m. No new move.
 
@@ -122,7 +122,7 @@ theorem heldBelow_mono (P : SupportProfile) (k : Nat) : ∀ n j, n ≤ j → P.h
   | n, j + 1, h => by
     by_cases hn : n = j + 1
     · subst hn; exact Nat.le_refl _
-    · have := heldBelow_mono P k n j (by omega)
+    · have := heldBelow_mono P k n j (by constructive_linarith_cases)
       show P.heldBelow k n ≤ P.heldBelow k j + layer k j * P.exactCount j
       exact Nat.le_trans this (Nat.le_add_right _ _)
 
@@ -217,7 +217,7 @@ theorem support_count_gap (P : SupportProfile) :
       intro m hm
       apply Classical.byContradiction
       intro hne
-      exact hd ⟨m, by constructive_linarith, by omega⟩
+      exact hd ⟨m, by constructive_linarith, by constructive_linarith_cases⟩
     obtain ⟨B, hB⟩ := bounded_up_to P.exactCount d
     exact ⟨d, B, held_polynomial_when_support_bounded P hzero hB⟩
 

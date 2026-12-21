@@ -124,7 +124,7 @@ theorem iter_jet_ruler (p : R × R) (n : Nat) :
       2 ^ (n + 1) * p.2 * (1 + msq (iter msqJet n p).1)
     rw [msq_lift, Semiring.pow_succ]
     have : (iter msqJet n p).2 * (1 + p.1) = 2 ^ n * p.2 * (1 + (iter msqJet n p).1) := ih
-    grind
+    constructive_arith
 
 /-- Flows: running y′ = 1 + y for time s then t is combining the two lifts' parts by the circle operation:
     (a ◯ (e₁ − 1)) ◯ (e₂ − 1) = a ◯ (e₁e₂ − 1), with eᵢ = e^(tᵢ). -/

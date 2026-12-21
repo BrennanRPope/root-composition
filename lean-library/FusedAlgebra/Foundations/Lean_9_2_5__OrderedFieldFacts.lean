@@ -22,12 +22,64 @@
   decidable (`DecidableLE`); the fractions and the whole numbers are. Nothing here is new as mathematics.
 
   Sections:
+    0. Choice-free order instances for core's whole numbers.
     1. Ring facts (from `Lean.Grind.Semiring` and `Lean.Grind.Ring`, so they hold when products need not commute;
        `mul_comm` and `mul_left_comm` from `Lean.Grind.CommSemiring`).
     2. Order facts in an ordered ring.
     3. Products, powers and whole-number casts in an ordered ring.
     4. Inverses and division in an ordered field.
 -/
+
+/-! ## 0. Choice-free order instances for core's whole numbers
+
+Core Lean's order instances for `Nat` and `Int` (`Std.IsPreorder`, `Std.LawfulOrderLT`, `Lean.Grind.OrderedAdd`,
+`Lean.Grind.OrderedRing`) and its `BEq Int` are proved with `omega` or built from a linear-order package, and both
+reach choice. These give the same classes from core's choice-free order lemmas, at a higher priority, so a page that
+imports this one compares, sorts and tests whole numbers without choice. Same classes, same meaning. -/
+
+instance (priority := high) natIsPreorderChoiceFree : Std.IsPreorder Nat where
+  le_refl := Nat.le_refl
+  le_trans _ _ _ := Nat.le_trans
+
+instance (priority := high) natIsLinearOrderChoiceFree : Std.IsLinearOrder Nat where
+  le_refl := Nat.le_refl
+  le_trans _ _ _ := Nat.le_trans
+  le_antisymm _ _ := Nat.le_antisymm
+  le_total := Nat.le_total
+
+instance (priority := high) natLawfulOrderLTChoiceFree : Std.LawfulOrderLT Nat where
+  lt_iff _ _ := Nat.lt_iff_le_and_not_ge
+
+instance (priority := high) natOrderedAddChoiceFree : Lean.Grind.OrderedAdd Nat where
+  add_le_left_iff c := ⟨fun h => Nat.add_le_add_right h c, Nat.le_of_add_le_add_right⟩
+
+instance (priority := high) natOrderedRingChoiceFree : Lean.Grind.OrderedRing Nat where
+  zero_lt_one := Nat.zero_lt_one
+  mul_lt_mul_of_pos_left h₁ h₂ := Nat.mul_lt_mul_of_pos_left h₁ h₂
+  mul_lt_mul_of_pos_right h₁ h₂ := Nat.mul_lt_mul_of_pos_right h₁ h₂
+
+instance (priority := high) intIsPreorderChoiceFree : Std.IsPreorder Int where
+  le_refl := Int.le_refl
+  le_trans _ _ _ := Int.le_trans
+
+instance (priority := high) intIsLinearOrderChoiceFree : Std.IsLinearOrder Int where
+  le_refl := Int.le_refl
+  le_trans _ _ _ := Int.le_trans
+  le_antisymm _ _ := Int.le_antisymm
+  le_total := Int.le_total
+
+instance (priority := high) intLawfulOrderLTChoiceFree : Std.LawfulOrderLT Int where
+  lt_iff _ _ := Int.lt_iff_le_and_not_ge
+
+instance (priority := high) intOrderedAddChoiceFree : Lean.Grind.OrderedAdd Int where
+  add_le_left_iff c := ⟨fun h => Int.add_le_add_right h c, Int.le_of_add_le_add_right⟩
+
+instance (priority := high) intOrderedRingChoiceFree : Lean.Grind.OrderedRing Int where
+  zero_lt_one := Int.zero_lt_one
+  mul_lt_mul_of_pos_left h₁ h₂ := Int.mul_lt_mul_of_pos_left h₁ h₂
+  mul_lt_mul_of_pos_right h₁ h₂ := Int.mul_lt_mul_of_pos_right h₁ h₂
+
+instance (priority := high) intBEqChoiceFree : BEq Int := instBEqOfDecidableEq
 
 namespace OrderedFieldFacts
 
@@ -446,6 +498,14 @@ theorem div_def (a b : α) : a / b = a * b⁻¹ := Field.div_eq_mul_inv a b
 
 theorem div_mul_cancel {a b : α} (h : b ≠ 0) : a / b * b = a := by
   rw [div_def, mul_assoc, inv_mul_cancel b h, mul_one]
+
+/-- A factor of a nonzero product is nonzero: if a·b = c and c ≠ 0 then a ≠ 0. -/
+theorem ne_zero_of_mul_eq {a b c : α} (h : a * b = c) (hc : c ≠ 0) : a ≠ 0 := fun h0 =>
+  hc (by rw [← h, h0, Semiring.zero_mul])
+
+/-- A cleared equation: if F = (a − b)·D and a = b, then F = 0. -/
+theorem eq_zero_of_eq_sub_mul {a b D F : α} (hF : F = (a - b) * D) (h : a = b) : F = 0 := by
+  rw [hF, h, Lean.Grind.Ring.sub_eq_add_neg, Semiring.add_comm, Lean.Grind.Ring.neg_add_cancel, Semiring.zero_mul]
 
 /-- A nonzero number has a nonzero inverse. -/
 theorem inv_ne_zero {a : α} (h : a ≠ 0) : a⁻¹ ≠ 0 := fun e =>

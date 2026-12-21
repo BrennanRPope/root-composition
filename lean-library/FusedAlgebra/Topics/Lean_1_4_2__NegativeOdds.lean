@@ -23,6 +23,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace CircleOp.NegativeOdds
 
@@ -47,49 +48,49 @@ def inter (t s : K) : K := 1 / circ (1 / t) (1 / s)
 /-- Union of independent events: odds compose by mult-add. -/
 theorem odds_union (p q : K) (hp : 1 - p ≠ 0) (hq : 1 - q ≠ 0) :
     odds (1 - (1 - p) * (1 - q)) = circ (odds p) (odds q) := by
-  unfold odds circ; grind
+  unfold odds circ; constructive_arith
 
 /-- The wall swallows every stack. -/
 theorem wall_absorbs (s : K) : circ (-1) s = -1 := by unfold circ; constructive_ring
 
 /-- The complement mirror fixes the wall. -/
-theorem mirror_fixes_wall : (1 : K) / (-1) = -1 := by grind
+theorem mirror_fixes_wall : (1 : K) / (-1) = -1 := by constructive_arith
 
 /-- The wall also swallows intersection (for any nonzero odds). -/
 theorem wall_absorbs_inter (s : K) (_hs : s ≠ 0) : inter (-1) s = -1 := by
-  unfold inter circ; grind
+  unfold inter circ; constructive_arith
 
 /-- The mirror is the complement. -/
 theorem prob_mirror (t : K) (h0 : t ≠ 0) (h1 : 1 + t ≠ 0) : prob (1 / t) = 1 - prob t := by
-  unfold prob; grind
+  unfold prob; constructive_arith
 
 /-! ## 2. Rewinds and the sign sector -/
 
 /-- Rewinding cancels. -/
 theorem rewind_cancels (t : K) (h : 1 + t ≠ 0) : circ t (rewind t) = 0 := by
-  unfold circ rewind; grind
+  unfold circ rewind; constructive_arith
 
 /-- The undo of odds t has chance −t. -/
 theorem prob_rewind (t : K) (h : 1 + t ≠ 0) : prob (rewind t) = -t := by
-  unfold prob rewind; grind
+  unfold prob rewind; constructive_arith
 
 /-- Rewind is its own undo. -/
 theorem rewind_rewind (t : K) (h : 1 + t ≠ 0) : rewind (rewind t) = t := by
-  unfold rewind; grind
+  unfold rewind; constructive_arith
 
 /-- Example: a −1/3 "chance" cancels a 1/4 chance (p + q − pq = 0). -/
-theorem anti_chance_example : (1/4 : Rat) + (-1/3) - (1/4) * (-1/3) = 0 := by constructive_linarith
+theorem anti_chance_example : (1/4 : Moves.Fraction) + (-1/3) - (1/4) * (-1/3) = 0 := by constructive_linarith
 
 /-- 200% twice is never: t = −2 is its own undo. -/
 theorem two_hundred_twice : circ (-2 : K) (-2) = 0 := by unfold circ; constructive_ring
 
 theorem prob_minus_two (h : (1 : K) + (-2) ≠ 0) : prob (-2 : K) = 2 := by
-  unfold prob; grind
+  unfold prob; constructive_arith
 
 /-- Two items past the wall give a positive lift (the sign bit cancels in pairs). -/
-theorem past_wall_pair (a b : Rat) (ha : a < -1) (hb : b < -1) : 0 < 1 + circ a b := by
+theorem past_wall_pair (a b : Moves.Fraction) (ha : a < -1) (hb : b < -1) : 0 < 1 + circ a b := by
   rw [circ_lift]
-  have h : 0 < (-(1 + a)) * (-(1 + b)) := Rat.mul_pos (by constructive_linarith) (by constructive_linarith)
+  have h : 0 < (-(1 + a)) * (-(1 + b)) := OrderedFieldFacts.mul_pos (by constructive_linarith) (by constructive_linarith)
   constructive_linarith
 
 /-! ## 3. Six maps, three special points -/
@@ -98,15 +99,15 @@ theorem past_wall_pair (a b : Rat) (ha : a < -1) (hb : b < -1) : 0 < 1 + circ a 
 def turn (t : K) : K := -1 / (1 + t)
 
 theorem rewind_mirror (t : K) (h0 : t ≠ 0) (h1 : 1 + t ≠ 0) : rewind (1 / t) = turn t := by
-  unfold rewind turn; grind
+  unfold rewind turn; constructive_arith
 
 /-- The turn has order 3. -/
 theorem turn_order_three (t : K) (h0 : t ≠ 0) (h1 : 1 + t ≠ 0) : turn (turn (turn t)) = t := by
-  unfold turn; grind
+  unfold turn; constructive_arith
 
 /-- The third involution t ↦ −1 − t sends p to 1/p. -/
 theorem prob_third (t : K) (h0 : t ≠ 0) (h1 : 1 + t ≠ 0) : prob (-1 - t) = 1 / prob t := by
-  unfold prob; grind
+  unfold prob; constructive_arith
 
 theorem third_involution (t : K) : -1 - (-1 - t) = t := by constructive_ring
 
@@ -116,14 +117,14 @@ theorem third_swaps : (-1 - (0 : K) = -1) ∧ (-1 - (-1 : K) = 0) := by construc
 /-- Rewind fixes never and the 200% point. -/
 theorem rewind_fixed : rewind (0 : K) = 0 ∧ ((1 : K) + (-2) ≠ 0 → rewind (-2 : K) = -2) := by
   constructor
-  · unfold rewind; grind
-  · intro h; unfold rewind; grind
+  · unfold rewind; constructive_arith
+  · intro h; unfold rewind; constructive_arith
 
 /-! ## 4. Sign of k is the direction of the clock -/
 
 /-- The flip t/(1 + t) (odds → chance, law k = 1 → law k = −1) is minus the rewind. -/
 theorem flip_is_minus_rewind (t : K) : prob t = -rewind t := by
-  unfold prob rewind; grind
+  unfold prob rewind; constructive_arith
 
 /-! ## 5. Doom and destiny: keep the count, and 0·∞ has an answer -/
 
@@ -138,10 +139,10 @@ theorem kept_comm (a b : Kept K) : Kept.mul a b = Kept.mul b a := by
   unfold Kept.mul; congr 1 <;> constructive_ring
 
 theorem kept_assoc (a b c : Kept K) : Kept.mul (Kept.mul a b) c = Kept.mul a (Kept.mul b c) := by
-  unfold Kept.mul; congr 1 <;> grind
+  unfold Kept.mul; congr 1 <;> constructive_arith
 
 /-- Doom times destiny is the plain multiplier 1: they cancel instead of giving 0·∞. -/
 theorem doom_destiny : Kept.mul (⟨1, 1⟩ : Kept K) ⟨1, -1⟩ = ⟨1, 0⟩ := by
-  unfold Kept.mul; congr 1 <;> grind
+  unfold Kept.mul; congr 1 <;> constructive_arith
 
 end CircleOp.NegativeOdds

@@ -46,7 +46,7 @@ theorem height_scales_fingerprint (a b s : Int) :
 
 /-- Normal form: if 10κ²·R = 12κ² − 9, then κ²(12 − 10R) = 9, so every fingerprint but 6/5 has an elliptic chart. -/
 theorem normal_form_inverse (κ2 R : Int) (h : 10 * κ2 * R = 12 * κ2 - 9) :
-    κ2 * (12 - 10 * R) = 9 := by grind
+    κ2 * (12 - 10 * R) = 9 := by constructive_arith
 
 /-- The wall in the slope chart is the only one: G' numerator 1 − 2m x + m x² = (1 − m x)² + m(1 − m)x²,
     a sum of squares (positive) for 0 ≤ m < 1 and 0 ≤ x ≤ 1. -/
