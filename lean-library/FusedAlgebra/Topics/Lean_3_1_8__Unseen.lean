@@ -13,6 +13,8 @@
   First compiled in the shared library on Nov 27, as FusedAlgebra.Topics.Lean_3_1_8__Unseen
   (namespace CircleOp.Unseen, the library's convention; no proof changed).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace CircleOp.Unseen
 open Lean.Grind
 
@@ -26,7 +28,7 @@ theorem comm_of_quarter (J Jt O : R) (hJ : J * J = -1) (hJt : Jt = -J)
   have e : J * (-J * O * J) = O * J := by
     rw [Ring.neg_mul, Ring.neg_mul, Ring.mul_neg, ← Semiring.mul_assoc, ← Semiring.mul_assoc, hJ,
       Ring.neg_mul, Ring.neg_mul, Semiring.one_mul]
-    grind
+    constructive_arith
   rw [e] at h; exact h
 
 /-- Conversely, if O commutes with J, the rotation c + sJ (c, s central, c² + s² = 1) leaves O fixed. -/
@@ -49,13 +51,13 @@ theorem invariant_of_comm (J O c s : R) (hJ : J * J = -1) (hc : ∀ x : R, c * x
       rw [a1, Semiring.mul_assoc, ← hc (J * O), ← Semiring.mul_assoc, hs c]
     rw [Ring.sub_eq_add_neg, Semiring.right_distrib, Semiring.right_distrib, Semiring.left_distrib,
       Semiring.left_distrib, Ring.neg_mul, Ring.neg_mul, Ring.neg_mul, a3, a4, a5, a6]
-    grind
+    constructive_arith
   have jo : J * O * J = -O := by
     rw [Semiring.mul_assoc, hOJ, ← Semiring.mul_assoc, hJ, Ring.neg_mul, Semiring.one_mul]
-  have z : O * J - J * O = 0 := by rw [hOJ]; grind
+  have z : O * J - J * O = 0 := by rw [hOJ]; constructive_arith
   rw [e1, z, jo, Semiring.mul_zero, Ring.mul_neg]
   have f : c * c * O + s * s * O = O := by
     rw [← Semiring.right_distrib, hcs, Semiring.one_mul]
-  grind
+  constructive_arith
 
 end CircleOp.Unseen

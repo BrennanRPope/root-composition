@@ -645,6 +645,20 @@ number on this page.
   - `constructive_ifs` settles each `if` the context decides, splits the rest and closes contradictory cases (the
     stand-in for `split` then `simp_all` then `grind`).
   New supporting facts: `OrderedFieldFacts.mul_left_cancel_of_ne_zero`.
+- **The quantum branch, and a prover for rings whose products need not commute** (2170 → 2003). The quantum pages
+  (why i, the checkerboard, e^(iπ), the averages and energy shifts of 3.1.8, reflection positivity, the action and
+  its cut independence, entanglement, the forced product and its algebraic joint, tunnelling) moved to the
+  choice-free provers. Most of their operators live in rings whose products need not commute (quaternions,
+  matrices), which the commutative ring prover cannot read. New:
+  - `constructive_noncomm_ring` reads both sides as sums of words (atoms in the order they are multiplied) with
+    whole-number coefficients, which commute with everything, and proves the two equal by reflection when the sums
+    cancel (`NExpr.eq_of_check`, with `natCast_central` and `intCast_central`). Familiar name: `noncomm_ring`.
+  - `constructive_noncomm` finds whole-number multiples of the equations in context that give the goal, reading each
+    word as one letter (`linear_combination` with constant coefficients), and checks the identity with the first.
+  The Gröbner step now divides out the common factor of its certificate, and a scaled certificate over the
+  integers closes by `eq_of_scaled_sub_eq_int`; conjunction goals split into their parts. The quantum-noise and
+  entropy-noise pages stay on core Lean's fractions for now: they share list sums with the information-theory page
+  (7.5.4) and its users, which move together.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

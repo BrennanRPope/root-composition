@@ -17,12 +17,14 @@
   First compiled in the shared library on Nov 27, as FusedAlgebra.Topics.Lean_3_1_8__Booking
   (namespace CircleOp.Booking, the library's convention; no proof changed).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace CircleOp.Booking
 open Lean.Grind
 
 variable {S HA HB HW OA OB OW : Type} [Ring OA] [Ring OB] [Ring OW]
 
-theorem sub_eq_iff (a b c d : OW) (h : a + b = c + d) : a - c = d - b := by grind
+theorem sub_eq_iff (a b c d : OW) (h : a + b = c + d) : a - c = d - b := by constructive_arith
 
 /-- The two bookings give the same joint generator, so the shifts of A and of B agree on W. -/
 theorem booking (shA : HA → S → HA) (shB : HB → S → HB) (joint : HA → HB → HW)
@@ -57,7 +59,7 @@ theorem shift_additive [Add S] (shA : HA → S → HA) (AA : HA → OA)
   have e := indepH (shA h c) h c'
   rw [shsh] at e
   have : AA (shA h (c + c')) - AA h
-      = (AA (shA h (c + c')) - AA (shA h c)) + (AA (shA h c) - AA h) := by grind
-  rw [this, e]; grind
+      = (AA (shA h (c + c')) - AA (shA h c)) + (AA (shA h c) - AA h) := by constructive_arith
+  rw [this, e]; constructive_arith
 
 end CircleOp.Booking

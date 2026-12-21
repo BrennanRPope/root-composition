@@ -17,6 +17,7 @@
   First compiled in the shared library on Nov 27, as FusedAlgebra.Topics.Lean_3_1_8__PlanckEinstein
   (namespace CircleOp.PlanckEinstein, the library's convention; no proof changed).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_3_1_8__EnergyShift
 namespace CircleOp.PlanckEinstein
 open Lean.Grind
@@ -46,7 +47,7 @@ theorem rate_sq_quadratic (Z J x : R) (hx : x * J = J * x) (hxZ : x * Z = Z * x)
   have h3 : x * J * (x * J) = x * x * (J * J) := by
     rw [Semiring.mul_assoc, ← Semiring.mul_assoc J x J, ← hx, Semiring.mul_assoc,
       ← Semiring.mul_assoc]
-  rw [h1, h2, h3, Semiring.left_distrib x]; grind
+  rw [h1, h2, h3, Semiring.left_distrib x]; constructive_arith
 
 -- `J_comm_anticomm`: same statement as `CircleOp.EnergyShift.J_comm_anticomm`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -79,8 +80,8 @@ theorem B_comm_H (J B H s m2 : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
       comm_mul J (s * s) (H * H) (comm_mul J s s sJ sJ) (CircleOp.EnergyShift.comm_sq J H hJH)
     rw [this]
   have h : B * (B * J + J * B) = (B * J + J * B) * B := by
-    have e1 : B * (B * J + J * B) = (B * B) * J + B * J * B := by grind
-    have e2 : (B * J + J * B) * B = B * J * B + J * (B * B) := by grind
+    have e1 : B * (B * J + J * B) = (B * B) * J + B * J * B := by constructive_arith
+    have e2 : (B * J + J * B) * B = B * J * B + J * (B * B) := by constructive_arith
     rw [e1, e2, hB, Ring.neg_mul, Ring.mul_neg, sq, CircleOp.EnergyShift.add_comm']
   rw [hBJ, Ring.mul_neg, Ring.neg_mul, Semiring.left_distrib, Semiring.right_distrib] at h
   have e1 : B * (s * H) = s * (B * H) := by rw [← Semiring.mul_assoc, ← sB, Semiring.mul_assoc]
@@ -106,8 +107,8 @@ theorem M_anticomm_J (J B H s : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
   have e : J * (B - s * (J * H)) + (B - s * (J * H)) * J
       = (B * J + J * B) - (J * (s * (J * H)) + s * (J * H) * J) := by
     rw [Ring.sub_eq_add_neg, Ring.sub_eq_add_neg, Semiring.left_distrib, Semiring.right_distrib,
-      Ring.mul_neg, Ring.neg_mul]; grind
-  rw [e, hBJ, a, b]; grind
+      Ring.mul_neg, Ring.neg_mul]; constructive_arith
+  rw [e, hBJ, a, b]; constructive_arith
 
 /-- M := B − sJ'H squares to −m²: the rest term is a second quarter turn (times m). -/
 theorem M_sq (J B H s m2 : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
@@ -119,7 +120,7 @@ theorem M_sq (J B H s m2 : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
   have hBH := B_comm_H J B H s m2 no2 canc sJ sB mJ hJ hBJ hB
   have hMJ := M_anticomm_J J B H s no2 canc sJ hJ hBJ
   generalize hM : B - s * (J * H) = M at hMJ ⊢
-  have hBdef : B = s * (J * H) + M := by rw [← hM]; grind
+  have hBdef : B = s * (J * H) + M := by rw [← hM]; constructive_arith
   have hMH : M * H = H * M := by
     rw [← hM, Ring.sub_eq_add_neg, Semiring.right_distrib, Semiring.left_distrib, Ring.neg_mul,
       Ring.mul_neg, hBH]
@@ -143,17 +144,17 @@ theorem M_sq (J B H s m2 : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
       _ = s * ((s * (J * H)) * (J * H)) := by rw [c]
       _ = s * (s * ((J * H) * (J * H))) := by rw [Semiring.mul_assoc s (J * H)]
       _ = -(s * s * (H * H)) := by rw [q, Ring.mul_neg, Ring.mul_neg, ← Semiring.mul_assoc]
-  have EJ : M * J = -(J * M) := by grind
+  have EJ : M * J = -(J * M) := by constructive_arith
   have cross : s * (J * H) * M + M * (s * (J * H)) = 0 := by
     have : M * (s * (J * H)) = -(s * (J * H) * M) := by
       rw [← Semiring.mul_assoc, ← sM, Semiring.mul_assoc s M, ← Semiring.mul_assoc M J H, EJ,
         Ring.neg_mul, Ring.mul_neg, Semiring.mul_assoc J M H, hMH, ← Semiring.mul_assoc J H M,
         ← Semiring.mul_assoc]
-    rw [this]; grind
+    rw [this]; constructive_arith
   have expand : B * B = s * (J * H) * (s * (J * H)) + (s * (J * H) * M + M * (s * (J * H))) + M * M := by
-    rw [hBdef, Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib]; grind
+    rw [hBdef, Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib]; constructive_arith
   rw [hB, K2, cross] at expand
-  grind
+  constructive_arith
 
 /-- Where the second quarter turn is excluded (M = 0), the rest term vanishes and
     B = s·J'H: the rate is s·(E − E₀), Planck–Einstein with ħ = 1/s. -/
@@ -165,7 +166,7 @@ theorem planck_einstein (J B H s m2 : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
   have h := M_sq J B H s m2 no2 canc sJ sB sH mJ hJ hBJ hB
   rw [h0, Semiring.mul_zero] at h
   constructor
-  · grind
+  · constructive_arith
   · exact CircleOp.EnergyShift.eq_of_sub _ _ h0
 
 end CircleOp.PlanckEinstein

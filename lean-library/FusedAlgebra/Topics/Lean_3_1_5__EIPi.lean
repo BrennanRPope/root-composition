@@ -93,7 +93,7 @@ theorem full_turn_lifts_to_one : G.lift (G.circ (G.circ q q) (G.circ q q)) = G.o
 
 /-- The lift turns The gaussian circle operation into Gaussian multiplication. -/
 theorem G_lift_hom (x y : G) : G.lift (G.circ x y) = G.mul (G.lift x) (G.lift y) := by
-  cases x; cases y; simp only [G.lift, G.circ, G.add, G.mul, G.one, G.mk.injEq]; grind
+  cases x; cases y; simp only [G.lift, G.circ, G.add, G.mul, G.one, G.mk.injEq]; constructive_arith
 
 /-! ## 4. Local tomography is the circle operation of parameter counts -/
 
@@ -152,13 +152,13 @@ theorem size_factor_pos (x y : Int) (hx : 2 ≤ x) (hy : 2 ≤ y) :
 zero only at n = 0 and n = 2, and negative from n = 3 on. -/
 theorem kind_factor_sign (n : Int) (hn : 0 ≤ n) :
     (0 < n * (2 - n) ↔ n = 1) ∧ (n * (2 - n) = 0 ↔ n = 0 ∨ n = 2) ∧ (n * (2 - n) < 0 ↔ 3 ≤ n) := by
-  rcases (show n = 0 ∨ n = 1 ∨ n = 2 ∨ 3 ≤ n by omega) with h | h | h | h
+  rcases (show n = 0 ∨ n = 1 ∨ n = 2 ∨ 3 ≤ n by constructive_linarith_cases) with h | h | h | h
   · subst h; decide
   · subst h; decide
   · subst h; decide
   · have p : 0 < n * (n - 2) := Int.mul_pos (by constructive_linarith) (by constructive_linarith)
     have e : n * (2 - n) = -(n * (n - 2)) := by constructive_ring
-    refine ⟨⟨fun h' => by constructive_linarith, fun h' => by constructive_linarith⟩, ⟨fun h' => by constructive_linarith, fun h' => by omega⟩,
+    refine ⟨⟨fun h' => by constructive_linarith, fun h' => by constructive_linarith⟩, ⟨fun h' => by constructive_linarith, fun h' => by constructive_linarith_cases⟩,
       ⟨fun _ => h, fun _ => by constructive_linarith⟩⟩
 
 /-- A positive factor keeps the sign of what it multiplies: positive, zero or negative. -/
@@ -180,8 +180,8 @@ theorem local_reading_exact_iff (n x y : Int) (hn : 0 ≤ n) (hx : 2 ≤ x) (hy 
     2 * twiceCount n (x * y) = twiceCount n x * twiceCount n y ↔ n = 0 ∨ n = 2 := by
   have g := local_reading_gap n x y
   have s := (positive_times_sign _ (n * (2 - n)) (size_factor_pos x y hx hy)).2.1
-  rw [← (kind_factor_sign n hn).2.1, ← s]
-  omega
+  rw [← (kind_factor_sign n hn).2.1, ← s, ← g]
+  constructive_arith
 
 /-- **Hiding a record: only n = 1, real values.** The pair holds more parameters than the products of its cells'
 reads fix, so something about the pair can't be read cell by cell. -/
@@ -189,8 +189,8 @@ theorem local_reading_hides_iff (n x y : Int) (hn : 0 ≤ n) (hx : 2 ≤ x) (hy 
     twiceCount n x * twiceCount n y < 2 * twiceCount n (x * y) ↔ n = 1 := by
   have g := local_reading_gap n x y
   have s := (positive_times_sign _ (n * (2 - n)) (size_factor_pos x y hx hy)).1
-  rw [← (kind_factor_sign n hn).1, ← s]
-  omega
+  rw [← (kind_factor_sign n hn).1, ← s, ← g]
+  constructive_arith
 
 /-- **Lacking room: every n from 3 on (quaternions are n = 4).** The products of the cells' reads outnumber the
 pair's parameters, so the pair can't keep them all. -/
@@ -198,8 +198,8 @@ theorem local_reading_lacks_room_iff (n x y : Int) (hn : 0 ≤ n) (hx : 2 ≤ x)
     2 * twiceCount n (x * y) < twiceCount n x * twiceCount n y ↔ 3 ≤ n := by
   have g := local_reading_gap n x y
   have s := (positive_times_sign _ (n * (2 - n)) (size_factor_pos x y hx hy)).2.2
-  rw [← (kind_factor_sign n hn).2.2, ← s]
-  omega
+  rw [← (kind_factor_sign n hn).2.2, ← s, ← g]
+  constructive_arith
 
 /-- Real values: once both cells have two or more states, the joint record has directions that
 no product of local reads sees (one for two rebits, `two_rebits`). -/
@@ -236,13 +236,13 @@ theorem local_reading_with_triples_iff (n₂ n₃ : Int) :
     have h22 := h 2 2
     have h23 := h 2 3
     unfold sixCount at h22 h23
-    have e1 : 4 * n₃ = n₂ * n₂ - 2 * n₂ := by grind
-    have e2 : n₂ * ((n₂ - 2) * (n₂ - 6)) = 0 := by grind
+    have e1 : 4 * n₃ = n₂ * n₂ - 2 * n₂ := by constructive_arith
+    have e2 : n₂ * ((n₂ - 2) * (n₂ - 6)) = 0 := by constructive_arith
     rcases Int.mul_eq_zero.mp e2 with z | z
-    · subst z; left; constructor <;> grind
+    · subst z; left; constructor <;> constructive_arith
     · rcases Int.mul_eq_zero.mp z with z | z
-      · right; left; constructor <;> grind
-      · right; right; constructor <;> grind
+      · right; left; constructor <;> constructive_arith
+      · right; right; constructor <;> constructive_arith
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) x y <;> unfold sixCount <;> constructive_ring
 
 /-- The record with entries for sets of three has the cube count: 6 + 3·6·(d² − d) + 6·(d − 1)(d − 2)·d = 6d³. -/
@@ -254,12 +254,12 @@ theorem triples_count_is_cube (d : Int) : sixCount 6 6 d = 6 * (d * d * d) := by
 systems of core result 2.3, `NumberJobs.move_complex`, `move_dual`, `move_split`). Read backwards, a value is its
 mirror; one that equals it has no second part, whatever the plane: complex (p = 0, q = −1), split or dual. -/
 theorem plane_mirror_fixed_iff (p : Int) (z : Int × Int) : CliffordW.tconj p z = z ↔ z.2 = 0 := by
-  rcases z with ⟨a, b⟩; simp only [CliffordW.tconj, Prod.mk.injEq]; constructor <;> intro h <;> grind
+  rcases z with ⟨a, b⟩; simp only [CliffordW.tconj, Prod.mk.injEq]; constructor <;> intro h <;> constructive_arith
 
 /-- The same for quaternions, with the math side's quaternion conjugation `NumberJobs.qc` (0.4.4.1): a quaternion
 that is its own mirror has one part. -/
 theorem quaternion_mirror_fixed_iff (q : NumberJobs.Q4) :
     NumberJobs.qc q = q ↔ q.2.1 = 0 ∧ q.2.2.1 = 0 ∧ q.2.2.2 = 0 := by
-  rcases q with ⟨a, b, c, d⟩; simp only [NumberJobs.qc, Prod.mk.injEq]; constructor <;> intro h <;> grind
+  rcases q with ⟨a, b, c, d⟩; simp only [NumberJobs.qc, Prod.mk.injEq]; constructor <;> intro h <;> constructive_arith
 
 end EIPi

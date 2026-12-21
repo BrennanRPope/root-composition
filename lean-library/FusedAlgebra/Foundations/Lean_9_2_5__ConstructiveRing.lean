@@ -65,6 +65,25 @@ theorem eq_of_sub_eq_mul_sub {l r p q : α} (c : α) (h : p = q) (hc : l + -r = 
 
 end Facts
 
+section RingFacts
+universe u
+variable {α : Type u} [Ring α]
+
+/-- In any ring (products need not commute): if p = q and l − r = p − q, then l = r. -/
+theorem eq_of_sub_eq_sub_ring {l r p q : α} (h : p = q) (hc : l + -r = p + -q) : l = r := by
+  apply OrderedFieldFacts.eq_of_sub_eq_zero
+  rw [hc, h, OrderedFieldFacts.add_neg_cancel]
+
+end RingFacts
+
+/-- The scaled closing step for whole numbers: if p = q and s·(l − r) = p − q with s ≠ 0, then l = r. -/
+theorem eq_of_scaled_sub_eq_int {l r p q : Int} (s : Int) (hs : s ≠ 0) (h : p = q) (hc : s * (l + -r) = p + -q) :
+    l = r := by
+  have h0 : s * (l + -r) = s * 0 := by rw [hc, h, Int.add_right_neg, Int.mul_zero]
+  have e := Int.eq_of_mul_eq_mul_left hs h0
+  rw [← Int.sub_eq_add_neg] at e
+  exact Int.eq_of_sub_eq_zero e
+
 section FieldFacts
 universe u
 variable {α : Type u} [Field α]
@@ -503,6 +522,255 @@ end SemiringSound
 /-! ## 4. The tactic -/
 
 universe u in
+/-! ## 3c. Rings whose products need not commute: words in place of monomials
+
+  The same reading for any ring (quaternions, matrices, operators): a product is kept as a word, its atoms in the order
+  they are multiplied, and only whole-number coefficients move past atoms (they commute with everything). Two sides
+  are equal in every ring when their bags of words with coefficients cancel. Familiar name: `noncomm_ring`. -/
+
+/-- A word: atoms in the order they are multiplied. -/
+abbrev Word := List Nat
+
+/-- A word with a whole-number coefficient. -/
+abbrev NTerm := Int × Word
+
+/-- A sum of words with coefficients, each word at most once. -/
+abbrev NPoly := List NTerm
+
+/-- Multiply two words with coefficients: multiply the coefficients, put the words one after the other. -/
+def NTerm.mul : NTerm → NTerm → NTerm
+  | (c, w), (d, v) => (c * d, w ++ v)
+
+/-- Turn the sign of the coefficient over. -/
+def NTerm.flip : NTerm → NTerm
+  | (c, w) => (-c, w)
+
+/-- Put a word with its coefficient into the list, adding to the same word if it is there. -/
+def NPoly.insert (t : NTerm) : NPoly → NPoly
+  | [] => if t.1 = 0 then [] else [t]
+  | h :: p => if h.2 = t.2 then (if h.1 + t.1 = 0 then p else (h.1 + t.1, h.2) :: p) else h :: NPoly.insert t p
+
+/-- Add two lists. -/
+def NPoly.add : NPoly → NPoly → NPoly
+  | [], q => q
+  | t :: p, q => NPoly.insert t (NPoly.add p q)
+
+/-- Turn every sign over. -/
+def NPoly.neg (p : NPoly) : NPoly := p.map NTerm.flip
+
+/-- Multiply two lists, keeping the order of the factors. -/
+def NPoly.mul : NPoly → NPoly → NPoly
+  | [], _ => []
+  | t :: p, q => NPoly.add (q.map (NTerm.mul t)) (NPoly.mul p q)
+
+/-- The list for the numeral n. -/
+def NPoly.ofNat : Nat → NPoly
+  | 0 => []
+  | n + 1 => [(((n + 1 : Nat) : Int), [])]
+
+/-- p to the n. -/
+def NPoly.pow (p : NPoly) : Nat → NPoly
+  | 0 => [(1, [])]
+  | n + 1 => NPoly.mul (NPoly.pow p n) p
+
+/-- An expression in a ring whose products need not commute. -/
+inductive NExpr where
+  | atom : Nat → NExpr
+  | num : Nat → NExpr
+  | add : NExpr → NExpr → NExpr
+  | mul : NExpr → NExpr → NExpr
+  | neg : NExpr → NExpr
+  | sub : NExpr → NExpr → NExpr
+  | pow : NExpr → Nat → NExpr
+  deriving Inhabited
+
+/-- The normaliser: a tree to a list of words with coefficients. -/
+def NExpr.toPoly : NExpr → NPoly
+  | .atom i => [(1, [i])]
+  | .num n => NPoly.ofNat n
+  | .add a b => NPoly.add a.toPoly b.toPoly
+  | .mul a b => NPoly.mul a.toPoly b.toPoly
+  | .neg a => NPoly.neg a.toPoly
+  | .sub a b => NPoly.add a.toPoly (NPoly.neg b.toPoly)
+  | .pow a n => NPoly.pow a.toPoly n
+
+/-- The check: the left list with the right list's signs turned over cancels to nothing. -/
+def NExpr.check (a b : NExpr) : Bool := (NPoly.add a.toPoly (NPoly.neg b.toPoly)).isEmpty
+
+section NSound
+universe u
+variable {α : Type u} [Ring α]
+attribute [local instance] Semiring.natCast Ring.intCast
+
+/-- What a tree means, with atom i read as `ρ i`. -/
+def NExpr.denote (ρ : Nat → α) : NExpr → α
+  | .atom i => ρ i
+  | .num n => OfNat.ofNat n
+  | .add a b => a.denote ρ + b.denote ρ
+  | .mul a b => a.denote ρ * b.denote ρ
+  | .neg a => -a.denote ρ
+  | .sub a b => a.denote ρ - b.denote ρ
+  | .pow a n => a.denote ρ ^ n
+
+/-- What a word means: its atoms multiplied in order. -/
+def Word.denote (ρ : Nat → α) : Word → α
+  | [] => 1
+  | i :: w => ρ i * Word.denote ρ w
+
+theorem Word.denote_append (ρ : Nat → α) (w v : Word) :
+    Word.denote ρ (w ++ v) = Word.denote ρ w * Word.denote ρ v := by
+  induction w with
+  | nil => simp only [List.nil_append, Word.denote, Semiring.one_mul]
+  | cons i w ih => simp only [List.cons_append, Word.denote, ih, Semiring.mul_assoc]
+
+/-- Whole numbers commute with everything in a ring. -/
+theorem natCast_central (n : Nat) (x : α) : (n : α) * x = x * (n : α) := by
+  induction n with
+  | zero => rw [Semiring.natCast_zero, Semiring.zero_mul, Semiring.mul_zero]
+  | succ n ih =>
+    rw [Semiring.natCast_succ, Semiring.right_distrib, Semiring.left_distrib, ih, Semiring.one_mul, Semiring.mul_one]
+
+theorem intCast_central (c : Int) (x : α) : (c : α) * x = x * (c : α) := by
+  cases c with
+  | ofNat n =>
+    show (Int.cast ((n : Nat) : Int) : α) * x = x * Int.cast ((n : Nat) : Int)
+    rw [OrderedFieldFacts.intCast_natCast]; exact natCast_central (α := α) n x
+  | negSucc n =>
+    show (Int.cast (-(((n + 1 : Nat) : Int))) : α) * x = x * Int.cast (-(((n + 1 : Nat) : Int)))
+    rw [Ring.intCast_neg, OrderedFieldFacts.intCast_natCast, OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg,
+      natCast_central (α := α)]
+
+def NTerm.denote (ρ : Nat → α) : NTerm → α
+  | (c, w) => (c : α) * Word.denote ρ w
+
+def NPoly.denote (ρ : Nat → α) : NPoly → α
+  | [] => 0
+  | t :: p => NTerm.denote ρ t + NPoly.denote ρ p
+
+theorem NTerm.denote_flip (ρ : Nat → α) (t : NTerm) : NTerm.denote ρ t.flip = -NTerm.denote ρ t := by
+  obtain ⟨c, w⟩ := t
+  simp only [NTerm.flip, NTerm.denote]
+  rw [Ring.intCast_neg, OrderedFieldFacts.neg_mul]
+
+theorem NTerm.denote_mul (ρ : Nat → α) (t u : NTerm) :
+    NTerm.denote ρ (NTerm.mul t u) = NTerm.denote ρ t * NTerm.denote ρ u := by
+  obtain ⟨c, w⟩ := t
+  obtain ⟨d, v⟩ := u
+  simp only [NTerm.mul, NTerm.denote]
+  rw [OrderedFieldFacts.intCast_mul, Word.denote_append, Semiring.mul_assoc, Semiring.mul_assoc]
+  congr 1
+  rw [← Semiring.mul_assoc, ← Semiring.mul_assoc, intCast_central]
+
+theorem NTerm.denote_zero (ρ : Nat → α) (w : Word) : NTerm.denote ρ (0, w) = 0 := by
+  simp only [NTerm.denote]; rw [Ring.intCast_zero, Semiring.zero_mul]
+
+theorem NPoly.denote_insert (ρ : Nat → α) (t : NTerm) (p : NPoly) :
+    NPoly.denote ρ (NPoly.insert t p) = NTerm.denote ρ t + NPoly.denote ρ p := by
+  induction p with
+  | nil =>
+    obtain ⟨c, w⟩ := t
+    unfold NPoly.insert
+    split
+    · rename_i hc
+      simp only at hc; subst hc
+      simp only [NPoly.denote]; rw [NTerm.denote_zero, Semiring.add_zero]
+    · rfl
+  | cons h p ih =>
+    obtain ⟨c, w⟩ := t
+    obtain ⟨d, v⟩ := h
+    unfold NPoly.insert
+    split
+    · rename_i hw
+      simp only at hw; subst hw
+      have hsum : NTerm.denote ρ (d, v) + NTerm.denote ρ (c, v) = ((d + c : Int) : α) * Word.denote ρ v := by
+        simp only [NTerm.denote]; rw [OrderedFieldFacts.intCast_add, Semiring.right_distrib]
+      split
+      · rename_i hz
+        simp only at hz
+        rw [hz, Ring.intCast_zero, Semiring.zero_mul] at hsum
+        simp only [NPoly.denote]
+        rw [← Semiring.add_assoc, Semiring.add_comm (NTerm.denote ρ (c, v)), hsum, OrderedFieldFacts.zero_add]
+      · simp only [NPoly.denote]
+        rw [← Semiring.add_assoc, Semiring.add_comm (NTerm.denote ρ (c, v)), hsum]
+        rfl
+    · simp only [NPoly.denote, ih]
+      exact OrderedFieldFacts.add_left_comm _ _ _
+
+theorem NPoly.denote_add (ρ : Nat → α) (p q : NPoly) :
+    NPoly.denote ρ (NPoly.add p q) = NPoly.denote ρ p + NPoly.denote ρ q := by
+  induction p with
+  | nil => simp only [NPoly.add, NPoly.denote, OrderedFieldFacts.zero_add]
+  | cons t p ih => simp only [NPoly.add, NPoly.denote_insert, ih, NPoly.denote, Semiring.add_assoc]
+
+theorem NPoly.denote_neg (ρ : Nat → α) (p : NPoly) : NPoly.denote ρ (NPoly.neg p) = -NPoly.denote ρ p := by
+  induction p with
+  | nil =>
+    simp only [NPoly.neg, List.map, NPoly.denote]
+    exact (OrderedFieldFacts.eq_neg_of_add_eq_zero (Semiring.add_zero 0))
+  | cons t p ih =>
+    simp only [NPoly.neg, List.map, NPoly.denote] at ih ⊢
+    rw [NTerm.denote_flip, ih, OrderedFieldFacts.neg_add]
+
+theorem NPoly.denote_map_mul (ρ : Nat → α) (t : NTerm) (q : NPoly) :
+    NPoly.denote ρ (q.map (NTerm.mul t)) = NTerm.denote ρ t * NPoly.denote ρ q := by
+  induction q with
+  | nil => simp only [List.map, NPoly.denote, Semiring.mul_zero]
+  | cons u q ih => simp only [List.map, NPoly.denote, NTerm.denote_mul, ih, Semiring.left_distrib]
+
+theorem NPoly.denote_mul (ρ : Nat → α) (p q : NPoly) :
+    NPoly.denote ρ (NPoly.mul p q) = NPoly.denote ρ p * NPoly.denote ρ q := by
+  induction p with
+  | nil => simp only [NPoly.mul, NPoly.denote, Semiring.zero_mul]
+  | cons t p ih =>
+    simp only [NPoly.mul, NPoly.denote_add, NPoly.denote_map_mul, ih, NPoly.denote, Semiring.right_distrib]
+
+theorem NPoly.denote_one (ρ : Nat → α) : NPoly.denote ρ [(1, [])] = 1 := by
+  simp only [NPoly.denote, NTerm.denote, Word.denote, Semiring.add_zero, Semiring.mul_one]
+  exact Ring.intCast_one
+
+theorem NPoly.denote_ofNat (ρ : Nat → α) (n : Nat) : NPoly.denote ρ (NPoly.ofNat n) = OfNat.ofNat n := by
+  cases n with
+  | zero => exact (Semiring.ofNat_eq_natCast 0).trans Semiring.natCast_zero |>.symm
+  | succ n =>
+    simp only [NPoly.ofNat, NPoly.denote, NTerm.denote, Word.denote, Semiring.add_zero, Semiring.mul_one]
+    rw [OrderedFieldFacts.intCast_natCast]
+    exact (Semiring.ofNat_eq_natCast (n + 1)).symm
+
+theorem NPoly.denote_pow (ρ : Nat → α) (p : NPoly) (n : Nat) :
+    NPoly.denote ρ (NPoly.pow p n) = NPoly.denote ρ p ^ n := by
+  induction n with
+  | zero => rw [Semiring.pow_zero]; exact NPoly.denote_one ρ
+  | succ n ih => simp only [NPoly.pow, NPoly.denote_mul, ih, Semiring.pow_succ]
+
+theorem NExpr.denote_toPoly (ρ : Nat → α) (e : NExpr) : NPoly.denote ρ e.toPoly = e.denote ρ := by
+  induction e with
+  | atom i =>
+    simp only [NExpr.toPoly, NExpr.denote, NPoly.denote, NTerm.denote, Word.denote, Semiring.add_zero,
+      Semiring.mul_one]
+    rw [Ring.intCast_one, Semiring.one_mul]
+  | num n => exact NPoly.denote_ofNat ρ n
+  | add a b iha ihb => simp only [NExpr.toPoly, NExpr.denote, NPoly.denote_add, iha, ihb]
+  | mul a b iha ihb => simp only [NExpr.toPoly, NExpr.denote, NPoly.denote_mul, iha, ihb]
+  | neg a iha => simp only [NExpr.toPoly, NExpr.denote, NPoly.denote_neg, iha]
+  | sub a b iha ihb =>
+    simp only [NExpr.toPoly, NExpr.denote, NPoly.denote_add, NPoly.denote_neg, iha, ihb, Ring.sub_eq_add_neg]
+  | pow a n iha => simp only [NExpr.toPoly, NExpr.denote, NPoly.denote_pow, iha]
+
+/-- **Soundness**: when the check passes, the two trees mean the same thing in every ring. -/
+theorem NExpr.eq_of_check (ρ : Nat → α) (a b : NExpr) (h : NExpr.check a b = true) :
+    a.denote ρ = b.denote ρ := by
+  have hnil : NPoly.add a.toPoly (NPoly.neg b.toPoly) = [] := by
+    unfold NExpr.check at h
+    revert h
+    cases NPoly.add a.toPoly (NPoly.neg b.toPoly) with
+    | nil => intro _; rfl
+    | cons _ _ => intro h; exact Bool.noConfusion h
+  have e := congrArg (NPoly.denote ρ) hnil
+  rw [NPoly.denote_add, NPoly.denote_neg, NExpr.denote_toPoly, NExpr.denote_toPoly] at e
+  exact OrderedFieldFacts.eq_of_sub_eq_zero e
+
+end NSound
+
 /-- Atom i of a list, or `d` past its end. (Core's `List.getD` reaches choice through `Nat.land`.) -/
 def atomAt {α : Type u} (d : α) : List α → Nat → α
   | [], _ => d
@@ -598,6 +866,58 @@ elab "constructive_ring" : tactic => withMainContext do
           mkAppN (mkConst ``SExpr.denote [u]) #[α, inst, ρ, eb]])
   unless ← isDefEq stmt ty do
     throwError "constructive_ring: could not match the goal with the trees read from it"
+  goal.assign pf
+
+/-- Read an expression of type `α` into a tree for a ring whose products need not commute. -/
+partial def reifyN (α : Expr) (e : Expr) : StateT (Array Expr) MetaM (NExpr × Expr) := do
+  let bin (c : Name) (k : NExpr → NExpr → NExpr) (a b : Expr) : StateT (Array Expr) MetaM (NExpr × Expr) := do
+    let (ra, ea) ← reifyN α a
+    let (rb, eb) ← reifyN α b
+    return (k ra rb, mkApp2 (mkConst c) ea eb)
+  if e.isAppOfArity ``HAdd.hAdd 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``NExpr.add .add (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``HMul.hMul 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``NExpr.mul .mul (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``HSub.hSub 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``NExpr.sub .sub (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``Neg.neg 3 && e.getArg! 0 == α then
+    let (ra, ea) ← reifyN α (e.getArg! 2)
+    return (.neg ra, mkApp (mkConst ``NExpr.neg) ea)
+  if e.isAppOfArity ``HPow.hPow 6 && e.getArg! 0 == α then
+    if let some n ← Meta.evalNat (← instantiateMVars (e.getArg! 5)) |>.run then
+      let (ra, ea) ← reifyN α (e.getArg! 4)
+      return (.pow ra n, mkApp2 (mkConst ``NExpr.pow) ea (mkNatLit n))
+  if e.isAppOfArity ``OfNat.ofNat 3 && e.getArg! 0 == α then
+    if let some n := (e.getArg! 1).rawNatLit? then
+      return (.num n, mkApp (mkConst ``NExpr.num) (mkNatLit n))
+  let atoms ← get
+  match ← atoms.findIdxM? (fun a => isDefEq a e) with
+  | some i => return (.atom i, mkApp (mkConst ``NExpr.atom) (mkNatLit i))
+  | none =>
+    set (atoms.push e)
+    return (.atom atoms.size, mkApp (mkConst ``NExpr.atom) (mkNatLit atoms.size))
+
+/-- **constructive_noncomm_ring**: close `lhs = rhs` that holds in every ring, products not assumed to commute
+    (quaternions, matrices, operators), with a proof that uses no choice. Hypotheses are not used. Familiar name:
+    `noncomm_ring`. -/
+elab "constructive_noncomm_ring" : tactic => withMainContext do
+  let goal ← getMainGoal
+  let ty := (← instantiateMVars (← goal.getType)).cleanupAnnotations
+  let some (α, lhs, rhs) := ty.eq? | throwError "constructive_noncomm_ring: the goal is not an equation: {ty}"
+  let u ← getDecLevel α
+  let inst ← synthInstance (mkApp (mkConst ``Lean.Grind.Ring [u]) α)
+  let (((ra, ea), (rb, eb)), atoms) ← (do return (← reifyN α lhs, ← reifyN α rhs)).run #[]
+  unless NExpr.check ra rb do
+    throwError "constructive_noncomm_ring: the two sides differ as sums of words in the atoms {atoms}"
+  let atomList ← mkListLit α atoms.toList
+  let ρ ← withLocalDeclD `i (mkConst ``Nat) fun i => do
+    mkLambdaFVars #[i] (mkAppN (mkConst ``atomAt [u]) #[α, lhs, atomList, i])
+  let hchk ← mkEqRefl (mkConst ``Bool.true)
+  let pf := mkAppN (mkConst ``NExpr.eq_of_check [u]) #[α, inst, ρ, ea, eb, hchk]
+  let stmt := mkAppN (mkConst ``Eq [u.succ]) #[α, mkAppN (mkConst ``NExpr.denote [u]) #[α, inst, ρ, ea],
+    mkAppN (mkConst ``NExpr.denote [u]) #[α, inst, ρ, eb]]
+  unless ← isDefEq stmt ty do
+    throwError "constructive_noncomm_ring: could not match the goal with the trees read from it"
   goal.assign pf
 
 /-! ## 5. Grouping, order and a unit: `constructive_ac`
@@ -1893,7 +2213,11 @@ def groebnerCofactors (facts : Array Poly) (p : Poly) : Option (Int × Array Pol
   let (s, r) := topReduce basis 400 1 (p, (List.range n).toArray.map fun _ => [])
   if r.1.isEmpty && s ≠ 0 then
     -- s·p − Σ Kⱼ·fⱼ = r = 0 means s·p = −(record of r); the record holds −Kⱼ
-    some (s, r.2.map Poly.neg)
+    let ks := r.2.map Poly.neg
+    -- divide out the common factor of the scale and every coefficient
+    let g := ks.foldl (fun g K => K.foldl (fun g (c, _) => Nat.gcd g c.natAbs) g) s.natAbs
+    if g ≤ 1 then some (s, ks) else
+      some (s / (g : Int), ks.map (fun K => K.map (fun (c, m) => (c / (g : Int), m))))
   else none
 
 end Field
@@ -2021,7 +2345,10 @@ partial def proveNonzero (d : Expr) : TacticM (Option Expr) := do
     do
       -- one level only: inside such a step, a second one would chase the same inverses forever
       if (← getLCtx).any (fun ld => ld.userName == `nonzero_guard) then throwError "already inside"
-      let αs ← Lean.PrettyPrinter.delab (← inferType d)
+      let αT ← inferType d
+      if (← synthInstance? (mkApp (mkConst ``Lean.Grind.Field [← getDecLevel αT]) αT)).isNone then
+        throwError "not a field"
+      let αs ← Lean.PrettyPrinter.delab αT
       let g := mkIdent `nonzero_guard
       evalTactic (← `(tactic| exact fun $g => Lean.Grind.Field.zero_ne_one (show ((0 : $αs) = 1) by constructive_field))),
     do
@@ -2080,6 +2407,16 @@ def closeWithCofactors (goal : MVarId) (α lhs rhs : Expr) (atoms : Array Expr)
   let some (p, q, hpq) := acc | do
     let gs ← Tactic.run goal (evalTactic (← `(tactic| constructive_ring)))
     unless gs.isEmpty do throwError "constructive_field: the ring check did not close"
+    return
+  if scale != 1 && (← isDefEq α (mkConst ``Int)) then
+    let sE ← mkNumeral α scale
+    let hs ← mkDecideProof (← mkAppM ``Ne #[sE, ← mkNumeral α 0])
+    let hcTy ← mkEq (← mkAppM ``HMul.hMul #[sE, ← mkAppM ``HAdd.hAdd #[lhs, ← mkAppM ``Neg.neg #[rhs]]])
+      (← mkAppM ``HAdd.hAdd #[p, ← mkAppM ``Neg.neg #[q]])
+    let hc ← mkFreshExprMVar hcTy
+    let gs ← Tactic.run hc.mvarId! (evalTactic (← `(tactic| constructive_ring)))
+    unless gs.isEmpty do throwError "constructive_field: the scaled cofactor check did not close"
+    goal.assign (← mkAppM ``eq_of_scaled_sub_eq_int #[sE, hs, hpq, hc])
     return
   if scale != 1 then
     -- s·(lhs − rhs) = Σ Kᵢ·(pᵢ − qᵢ) with s ≠ 0
@@ -2220,7 +2557,7 @@ elab_rules : tactic | `(tactic| constructive_field) => withMainContext do
     let some (sc, ks) := Field.groebnerCofactors polys P
       | throwError "constructive_field: no cofactors found from {facts.size} facts"
     let ks := if sc < 0 then ks.map Poly.neg else ks
-    if sc.natAbs != 1 && !isField then
+    if sc.natAbs != 1 && !isField && !(← isDefEq α (mkConst ``Int)) then
       throwError "constructive_field: the certificate needs a scale {sc.natAbs} outside a field"
     closeWithCofactors goal α lhs rhs atoms facts ks sc.natAbs
 
@@ -2337,6 +2674,76 @@ elab "decide_closed" : tactic => withMainContext do
   if t.hasFVar || t.hasMVar then throwError "decide_closed: the goal has letters in it"
   evalTactic (← `(tactic| decide +kernel))
 
+/-- **constructive_noncomm**: close `lhs = rhs` in any ring from the equations in context, by a sum of whole-number
+    multiples of them (each word read as one letter); the identity is checked by `constructive_noncomm_ring`. No
+    choice. Familiar name: `linear_combination` (with constant coefficients), in a ring whose products need not
+    commute. -/
+elab "constructive_noncomm" : tactic => withMainContext do
+  let goal ← getMainGoal
+  let ty := (← instantiateMVars (← goal.getType)).cleanupAnnotations
+  let some (α, lhs, rhs) := ty.eq? | throwError "constructive_noncomm: the goal is not an equation: {ty}"
+  let u ← getDecLevel α
+  discard <| synthInstance (mkApp (mkConst ``Lean.Grind.Ring [u]) α)
+  -- the goal and the equations in context as sums of words
+  let (((ra, _), (rb, _)), atoms0) ← (do return (← reifyN α lhs, ← reifyN α rhs)).run #[]
+  let mut atoms := atoms0
+  let mut facts : Array (Expr × Expr × Expr) := #[]
+  let mut nps : Array NPoly := #[]
+  for d in ← getLCtx do
+    if d.isImplementationDetail then continue
+    let t ← instantiateMVars d.type
+    if let some (β, p, q) := t.cleanupAnnotations.eq? then
+      if ← isDefEq β α then
+        let (((rp, _), (rq, _)), atoms') ← (do return (← reifyN α p, ← reifyN α q)).run atoms
+        atoms := atoms'
+        facts := facts.push (p, q, d.toExpr)
+        nps := nps.push (NPoly.add rp.toPoly (NPoly.neg rq.toPoly))
+  let goalN := NPoly.add ra.toPoly (NPoly.neg rb.toPoly)
+  -- each nonempty word becomes one letter of a linear polynomial; the empty word stays the constant
+  let mut words : Array Word := #[]
+  let mut lin : Array Poly := #[]
+  for np in nps.push goalN do
+    let mut q : Poly := []
+    for (c, w) in np do
+      if w.isEmpty then q := Poly.add q [(c, [])]
+      else
+        let k := match words.findIdx? (· == w) with | some k => k | none => words.size
+        if k == words.size then words := words.push w
+        q := Poly.add q [(c, Mon.atom k)]
+    lin := lin.push q
+  let P := lin.back!
+  let some (sc, ks) := Field.groebnerCofactors (lin.pop) P
+    | throwError "constructive_noncomm: no whole-number combination of the equations in context gives the goal"
+  unless sc.natAbs == 1 do throwError "constructive_noncomm: the combination needs a scale {sc}"
+  let ks := if sc < 0 then ks.map Poly.neg else ks
+  unless ks.all (fun K => K.all (fun (_, m) => m.isEmpty)) do
+    throwError "constructive_noncomm: the combination is not by whole numbers alone"
+  -- Σ cᵢ·pᵢ = Σ cᵢ·qᵢ from the facts, then the ring identity
+  let addF ← mkAppOptM ``HAdd.hAdd #[some α, some α, some α, none]
+  let mut acc : Option (Expr × Expr × Expr) := none
+  for i in [0:facts.size] do
+    let K := ks[i]!
+    if K.isEmpty then continue
+    let (pE, qE, h) := facts[i]!
+    let Ke ← polyToExpr α atoms K
+    let mulK ← mkAppOptM ``HMul.hMul #[some α, some α, some α, none, some Ke]
+    let l ← mkAppM ``HMul.hMul #[Ke, pE]
+    let r ← mkAppM ``HMul.hMul #[Ke, qE]
+    let hT ← mkCongrArg mulK h
+    acc ← match acc with
+      | none => pure (some (l, r, hT))
+      | some (p, q, hp) => do
+        pure (some (← mkAppM ``HAdd.hAdd #[p, l], ← mkAppM ``HAdd.hAdd #[q, r], ← mkCongr (← mkCongrArg addF hp) hT))
+  let some (p, q, hpq) := acc | do
+    let gs ← Tactic.run goal (evalTactic (← `(tactic| constructive_noncomm_ring)))
+    unless gs.isEmpty do throwError "constructive_noncomm: the ring check did not close"
+  let hcTy ← mkEq (← mkAppM ``HAdd.hAdd #[lhs, ← mkAppM ``Neg.neg #[rhs]])
+    (← mkAppM ``HAdd.hAdd #[p, ← mkAppM ``Neg.neg #[q]])
+  let hc ← mkFreshExprMVar hcTy
+  let gs ← Tactic.run hc.mvarId! (evalTactic (← `(tactic| constructive_noncomm_ring)))
+  unless gs.isEmpty do throwError "constructive_noncomm: the combination check did not close"
+  goal.assign (← mkAppM ``eq_of_sub_eq_sub_ring #[hpq, hc])
+
 /-- **constructive_split_parts**: take apart every hypothesis `P ∧ Q` into its two parts, and every equation of pairs
     `(a, b) = (c, d)` into `a = c` and `b = d`; fails when there is nothing to take apart. -/
 elab "constructive_split_parts" : tactic => do
@@ -2375,9 +2782,13 @@ macro "constructive_arith" : tactic => `(tactic| first
   | constructive_linarith
   | constructive_field
   | (dsimp only; constructive_field)
+  | constructive_noncomm_ring
+  | constructive_noncomm
   | constructive_nonzero
   | decide_closed
   | (constructor <;> intro _ <;> constructive_linarith_cases)
+  | ((try constructive_split_parts) <;> (repeat' (first | exact True.intro | refine ⟨?_, ?_⟩)) <;> first
+      | rfl | constructive_ring | constructive_field | constructive_linarith_cases)
   | (refine Prod.ext ?_ ?_ <;> dsimp only <;> (try constructive_split_parts) <;> first
       | constructive_ring | constructive_field | constructive_linarith_cases)
   | (constructive_split_parts; first | constructive_field | constructive_linarith_cases)

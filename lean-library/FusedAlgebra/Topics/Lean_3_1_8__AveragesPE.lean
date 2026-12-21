@@ -27,6 +27,8 @@
   First compiled in the shared library on Nov 27, as FusedAlgebra.Topics.Lean_3_1_8__AveragesPE
   (namespace CircleOp.AveragesPE, the library's convention; no proof changed).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace CircleOp.AveragesPE
 open Lean.Grind
 
@@ -37,7 +39,7 @@ variable {R : Type} [Ring R]
 theorem second_deriv (Y D : R) :
     (Y + D) * (Y + D) - ((Y + D) * Y + (Y + D) * Y) + Y * Y = (Y * D - D * Y) + D * D := by
   rw [Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib]
-  grind
+  constructive_arith
 
 /-- For any additive map tr with tr(xy) = tr(yx), tr([A, K]K) = 0. -/
 theorem trace_comm_zero {T : Type} [Ring T] (tr : R → T)
@@ -46,7 +48,7 @@ theorem trace_comm_zero {T : Type} [Ring T] (tr : R → T)
   rw [Ring.sub_eq_add_neg, Semiring.right_distrib, Ring.neg_mul, ← Ring.sub_eq_add_neg, hsub]
   have : tr (K * A * K) = tr (A * K * K) := by
     rw [Semiring.mul_assoc, hcyc, Semiring.mul_assoc]
-  rw [this]; grind
+  rw [this]; constructive_arith
 
 /-- If [A, K] = θK with tr(θK²) = θ'·tr(K²) and tr(K²) cancellable, then θ' = 0. -/
 theorem theta_zero {T : Type} [Ring T] (tr : R → T)
@@ -71,9 +73,9 @@ theorem scalar_line_expand (Z K φ h0 hx : R) (hφ : ∀ x : R, φ * x = x * φ)
     have a3 : φ * K * (φ * K) = φ * φ * (K * K) := by
       rw [Semiring.mul_assoc, ← Semiring.mul_assoc K φ K, ← hφ K, Semiring.mul_assoc,
         ← Semiring.mul_assoc]
-    rw [a1, a2, a3, Semiring.right_distrib]; grind
+    rw [a1, a2, a3, Semiring.right_distrib]; constructive_arith
   rw [e, h0'] at hx'
-  grind
+  constructive_arith
 
 /-- Two values p, q of φ: from 2p(ZK) + p²K² = a and 2q(ZK) + q²K² = b (p, q central),
     pq(p − q)·K² = qa − pb and 2pq(q − p)·ZK = q²a − p²b. So when pq(p − q) is an invertible
@@ -97,7 +99,7 @@ theorem scalar_line_solve (P K p q a b : R) (hp : ∀ x : R, p * x = x * p)
       rw [Ring.sub_eq_add_neg, Semiring.left_distrib, Ring.mul_neg, Semiring.right_distrib,
         Ring.neg_mul, ← Ring.sub_eq_add_neg]
     rw [← ha, ← hb, Semiring.left_distrib q, Semiring.left_distrib p, f1, f2, f3, f4, f5]
-    grind
+    constructive_arith
   · have g1 : q * q * ((p + p) * P) = p * q * q * P + p * q * q * P := by
       rw [← Semiring.mul_assoc (q * q), Semiring.left_distrib, ← hp (q * q), ← Semiring.mul_assoc,
         Semiring.right_distrib]
@@ -116,11 +118,11 @@ theorem scalar_line_solve (P K p q a b : R) (hp : ∀ x : R, p * x = x * p)
       rw [Semiring.right_distrib, this]
     rw [← ha, ← hb, Semiring.left_distrib (q * q), Semiring.left_distrib (p * p), g1, g2, g3, g4,
       g5]
-    grind
+    constructive_arith
 
 /-- Z = −(ZJ)J when J² = −1: if ZJ is a scalar, Z is a multiple of J. -/
 theorem Z_of_ZJ (Z J : R) (hJ : J * J = -1) : Z = -(Z * J * J) := by
-  rw [Semiring.mul_assoc, hJ, Ring.mul_neg, Semiring.mul_one]; grind
+  rw [Semiring.mul_assoc, hJ, Ring.mul_neg, Semiring.mul_one]; constructive_arith
 
 /-- Energy conservation, algebraic part: with [B, J] = 0, J² = −1, ψ central,
     B² = −h(H) and (B + ψJ)² = −h(H + c): 2ψ·JB = ψ² − (h(H + c) − h(H)). -/
@@ -136,9 +138,9 @@ theorem energy_identity (B J ψ hH hc : R) (hψ : ∀ x : R, ψ * x = x * ψ)
     have a3 : ψ * J * (ψ * J) = ψ * ψ * (J * J) := by
       rw [Semiring.mul_assoc, ← Semiring.mul_assoc J ψ J, ← hψ J, Semiring.mul_assoc,
         ← Semiring.mul_assoc]
-    rw [a1, a2, a3, Semiring.right_distrib]; grind
+    rw [a1, a2, a3, Semiring.right_distrib]; constructive_arith
   rw [e, hB, hJ, Ring.mul_neg, Semiring.mul_one] at hs
-  grind
+  constructive_arith
 
 /-- So J commutes with h(H + c) − h(H): it commutes with ψ² and with JB. -/
 theorem J_comm_diff (B J ψ hH hc : R) (hψ : ∀ x : R, ψ * x = x * ψ)
@@ -146,7 +148,7 @@ theorem J_comm_diff (B J ψ hH hc : R) (hψ : ∀ x : R, ψ * x = x * ψ)
     (hs : (B + ψ * J) * (B + ψ * J) = -hc) :
     J * (hc - hH) = (hc - hH) * J := by
   have e := energy_identity B J ψ hH hc hψ hBJ hJ hB hs
-  have d : hc - hH = ψ * ψ - (ψ + ψ) * (J * B) := by rw [e]; grind
+  have d : hc - hH = ψ * ψ - (ψ + ψ) * (J * B) := by rw [e]; constructive_arith
   have c1 : J * (ψ * ψ) = ψ * ψ * J := by
     rw [← Semiring.mul_assoc, ← hψ J, Semiring.mul_assoc, ← hψ J, ← Semiring.mul_assoc]
   have hc2 : ∀ x : R, (ψ + ψ) * x = x * (ψ + ψ) := by
@@ -163,22 +165,22 @@ theorem delta_additive {S : Type} [Ring S] (u Δ : S → S) (h : ∀ x y : S, u 
   have a := h 0 (y + y')
   have b := h 0 y
   have c := h y y'
-  have e : (0 : S) + (y + y') = 0 + y + y' := by grind
-  have e' : (0 : S) + y = y := by grind
+  have e : (0 : S) + (y + y') = 0 + y + y' := by constructive_arith
+  have e' : (0 : S) + y = y := by constructive_arith
   rw [e, h (0 + y) y', e'] at a
   rw [e'] at b
   rw [b] at a
-  grind
+  constructive_arith
 
 /-- …with Δ(0) = 0 and u(x) = u(0) + Δ(x): u is affine once Δ is linear (continuity, paper). -/
 theorem affine_of_shift {S : Type} [Ring S] (u Δ : S → S) (h : ∀ x y : S, u (x + y) = u x + Δ y)
     (x : S) : Δ 0 = 0 ∧ u x = u 0 + Δ x := by
   constructor
   · have a := h 0 0
-    have : (0 : S) + 0 = 0 := by grind
-    rw [this] at a; grind
+    have : (0 : S) + 0 = 0 := by constructive_arith
+    rw [this] at a; constructive_arith
   · have a := h 0 x
-    have : (0 : S) + x = x := by grind
+    have : (0 : S) + x = x := by constructive_arith
     rw [this] at a; exact a
 
 /-- Every Hamiltonian: two levels λ ≠ λ′ share the shift ψ. If X + ψ(c) = s(λ + c − E₀) and
@@ -187,12 +189,12 @@ theorem affine_of_shift {S : Type} [Ring S] (u Δ : S → S) (h : ∀ x y : S, u
 theorem same_sign {S : Type} [CommRing S] (X X' ψ0 ψ1 s s' l l' E0 : S)
     (a0 : X + ψ0 = s * (l + 0 - E0)) (a1 : X + ψ1 = s * (l + 1 - E0))
     (b0 : X' + ψ0 = s' * (l' + 0 - E0)) (b1 : X' + ψ1 = s' * (l' + 1 - E0)) : s = s' := by
-  grind
+  constructive_arith
 
 /-- …and then, with ψ(0) = 0, X = s(λ − E₀) and ψ(c) = sc. -/
 theorem shift_linear {S : Type} [CommRing S] (X ψ0 ψc c s l E0 : S) (hψ0 : ψ0 = 0)
     (a0 : X + ψ0 = s * (l + 0 - E0)) (ac : X + ψc = s * (l + c - E0)) :
     X = s * (l - E0) ∧ ψc = s * c := by
-  constructor <;> grind
+  constructor <;> constructive_arith
 
 end CircleOp.AveragesPE
