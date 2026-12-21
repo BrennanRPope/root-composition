@@ -7,5 +7,5 @@
 
 == Against published measurements ==
   LAMPF (1999): 4463302765 +- 53 Hz; MuSEUM zero field (2021): 4463302000 +- 4000 Hz; difference 765 Hz
-  the predicted swing (13.5 kHz) is larger than both errors, but the two agree whatever the season only if they taken at different times of year; the sources read here don't give the data-taking dates
+  the predicted swing (13.5 kHz) is larger than both errors, but two measurements can show it only if they were taken at different times of year; the sources read here don't give the data-taking dates
   -> inconclusive from these two numbers alone

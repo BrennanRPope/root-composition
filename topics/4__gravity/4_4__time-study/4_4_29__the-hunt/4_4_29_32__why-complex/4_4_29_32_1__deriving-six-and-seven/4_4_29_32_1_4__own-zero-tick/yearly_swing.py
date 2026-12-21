@@ -33,7 +33,7 @@ lampf, lampf_err = 4463.302765e6, 53.0
 museum, museum_err = 4463.302e6, 4e3
 print("  LAMPF (1999): %.0f +- %.0f Hz; MuSEUM zero field (2021): %.0f +- %.0f Hz; difference %.0f Hz"
       % (lampf, lampf_err, museum, museum_err, lampf - museum))
-print("  the predicted swing (%.1f kHz) is larger than both errors, but the two agree whatever the season only if they"
-      " taken at different times of year; the sources read here don't give the data-taking dates"
+print("  the predicted swing (%.1f kHz) is larger than both errors, but two measurements can show it only if they"
+      " were taken at different times of year; the sources read here don't give the data-taking dates"
       % (1e-3 * HFS * (r_hi - r_lo)))
 print("  -> inconclusive from these two numbers alone")
