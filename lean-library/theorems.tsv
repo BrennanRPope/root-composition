@@ -2126,6 +2126,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.add
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.addCommMonoidAddCommutative	
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.allPos_append	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.allPos_repeat	propext
+FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.eq_of_scaled_sub_eq	
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.eq_of_sub_eq_mul_sub	
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.extEnv_even	
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.extEnv_odd	
@@ -2225,6 +2226,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_inv
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_le_mul_of_nonneg_left	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_le_mul_of_nonneg_right	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_le_of_le_div	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_left_cancel_of_ne_zero	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_left_comm	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_lt_mul_of_pos_left	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_lt_mul_of_pos_right	
@@ -4135,116 +4137,116 @@ FusedAlgebra.Topics.Lean_1_8_1__EntropyKnots	CircleOp.EntropyKnots.jw_three	prop
 FusedAlgebra.Topics.Lean_1_8_1__EntropyKnots	CircleOp.EntropyKnots.jw_two	propext
 FusedAlgebra.Topics.Lean_1_8_1__EntropyKnots	CircleOp.EntropyKnots.markov3_det	propext
 FusedAlgebra.Topics.Lean_1_8_1__EntropyKnots	CircleOp.EntropyKnots.path_jones_wenzl	propext
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.circular_L_v	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.circular_L_v	propext, Quot.sound
 FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.deg_eq	propext
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.dirac_defect	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.energy_pull_closure	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.fock_on_sphere	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.gr_geodetic	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.gr_orbit_twice_gyro	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.gr_perihelion	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.gyro_split	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.dirac_defect	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.energy_pull_closure	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.fock_on_sphere	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.gr_geodetic	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.gr_orbit_twice_gyro	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.gr_perihelion	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.gyro_split	propext, Quot.sound
 FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.i_mul_j	
 FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.i_sq	
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.isco_two_v	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.isco_two_v	propext, Quot.sound
 FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.j_mul_i	
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.kepler_tilt	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.kp_square	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.ks_clock	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.nordstrom_geodetic	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.nordstrom_orbit_eq_gyro	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.nordstrom_perihelion	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.kepler_tilt	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.kp_square	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.ks_clock	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.nordstrom_geodetic	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.nordstrom_orbit_eq_gyro	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.nordstrom_perihelion	propext, Quot.sound
 FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.norm_mul	propext
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.one_plus_three_is_square	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.orbit_fractions_fuse	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.orbit_minus_gyro	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.orbit_split	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.photon_sphere_v	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.six_is_space_plus_square	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.six_is_two_one_three	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.sommerfeld_eq_thomas	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.tangent_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.turn_coef_all	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.turn_coef_pull_cross	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.turn_coef_pull_only	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.turn_coef_pull_space	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex	CubeSimplex.either_unit	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex	CubeSimplex.fold_cube	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex	CubeSimplex.fold_either	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex	CubeSimplex.fold_simplex	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.cycle_rule	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.cycle_two_breaks	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.diamond_rule	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.fourth_wave_forces	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.omega_cube_root	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.path_obeys	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.paw_obeys	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.star_obeys	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.tetrahedral_waves	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.third_wave	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.triangle_obeys	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.uniform_minus_two_obeys	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.uniform_rule	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.uniform_three_breaks	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.config_one_rule	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.config_one_weights	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.config_two_rule	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.config_two_weights	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.cross_ratio_affine	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.cross_ratio_inversion	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.cross_ratio_minus_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.excess_agree	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.excess_curves	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.one_plus_three_is_square	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.orbit_fractions_fuse	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.orbit_minus_gyro	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.orbit_split	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.photon_sphere_v	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.six_is_space_plus_square	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.six_is_two_one_three	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.sommerfeld_eq_thomas	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.tangent_sq	propext
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.turn_coef_all	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.turn_coef_pull_cross	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.turn_coef_pull_only	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.turn_coef_pull_space	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex	CubeSimplex.either_unit	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex	CubeSimplex.fold_cube	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex	CubeSimplex.fold_either	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex	CubeSimplex.fold_simplex	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.cycle_rule	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.cycle_two_breaks	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.diamond_rule	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.fourth_wave_forces	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.omega_cube_root	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.path_obeys	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.paw_obeys	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.star_obeys	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.tetrahedral_waves	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.third_wave	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.triangle_obeys	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.uniform_minus_two_obeys	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.uniform_rule	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers	RuleBreakers.uniform_three_breaks	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.config_one_rule	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.config_one_weights	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.config_two_rule	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.config_two_weights	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.cross_ratio_affine	propext
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.cross_ratio_inversion	propext
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.cross_ratio_minus_one	propext
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.excess_agree	propext
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.excess_curves	propext
 FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.excess_from_four	
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.excess_kdv	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.excess_points	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.free_iff_trivial	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.kdv_cross_ratio	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.excess_kdv	propext
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.excess_points	propext
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.free_iff_trivial	propext
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.kdv_cross_ratio	propext
 FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.kdv_excess_from_three	
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.kp_dispersion	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.kp_pair_weight	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.resonance_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.rule4_all_two	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.rule4_second_value	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.tau4_exclusion	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.tau4_free	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.tau4_splits	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.additive_at_five	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.additive_at_three	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.additive_at_two	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.cusp_psi3	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.fermat_three_a	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.fermat_three_b	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.glue_commutes	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.glue_descends	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.glue_twice	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.graph_weight_survives	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.kp_dispersion	propext
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.kp_pair_weight	propext
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.resonance_iff	propext
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.rule4_all_two	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.rule4_second_value	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.tau4_exclusion	propext
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.tau4_free	propext
+FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves	SeveralWaves.tau4_splits	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.additive_at_five	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.additive_at_three	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.additive_at_two	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.cusp_psi3	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.fermat_three_a	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.fermat_three_b	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.glue_commutes	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.glue_descends	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.glue_twice	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.graph_weight_survives	propext, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.jet_rank	propext
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ladder_forces_c3	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ladder_forces_c4	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ladder_jets_commute	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.lens_jets_at_minus	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.mult_at_three	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.mult_at_two	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.node_psi3	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.node_three_points	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.pair_weight_survives	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.path3_sum	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ladder_forces_c3	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ladder_forces_c4	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ladder_jets_commute	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.lens_jets_at_minus	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.mult_at_three	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.mult_at_two	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.node_psi3	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.node_three_points	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.pair_weight_survives	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.path3_sum	propext
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.periods_outnumber_curves	
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.pseries_five	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.pseries_three	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.pseries_five	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.pseries_three	propext
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.pseries_two	propext
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.qcount_is_weight	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ruler_den	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ruler_keeps_disc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ruler_num	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.rung_crossings	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.rung_disc_is_height	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.rung_leaves_plane	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.rung_rate_inverts	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.qcount_is_weight	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ruler_den	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ruler_keeps_disc	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ruler_num	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.rung_crossings	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.rung_disc_is_height	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.rung_leaves_plane	propext, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.rung_rate_inverts	propext, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.star_def	propext
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.weight_is_units	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.zoom_disc	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.weight_is_units	propext
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.zoom_disc	propext
 FusedAlgebra.Topics.Lean_2_2_8__ShapeDependencies	ShapeDependencies.addition_is_dial_zero	propext
 FusedAlgebra.Topics.Lean_2_2_8__ShapeDependencies	ShapeDependencies.circ_needs_add_and_mul	
 FusedAlgebra.Topics.Lean_2_2_8__ShapeDependencies	ShapeDependencies.cusp_collinear	propext
@@ -7714,34 +7716,34 @@ FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.val_of_mod_e
 FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.val_of_mod_ne	propext, Quot.sound
 FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.val_spec	propext, Quot.sound
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_cover	propext
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_injective	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_trans	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_wind	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_injective	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_trans	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_wind	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.fan_count	propext
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inChart_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inv_inv'	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inv_ne	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inv_pow'	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.origin_in_one_chart	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.pow_succ_eq_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.torus_in_all	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.trans01_circ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.trans02_circ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.trans_cocycle	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.trans_wind	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inChart_iff	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inv_inv'	
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inv_ne	
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inv_pow'	
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.origin_in_one_chart	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.pow_succ_eq_zero	
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.torus_in_all	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.trans01_circ	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.trans02_circ	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.trans_cocycle	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.trans_wind	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart1_cover	propext
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart1_injective	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart1_trans	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart1_injective	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart1_trans	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart2_cover	propext
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart2_injective	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart2_trans	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart2_injective	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart2_trans	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.corner_all_on	propext, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.corner_scale	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.corner_scale	propext, Quot.sound
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.fan_count	propext
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.fixed_point_in_one_chart	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.fixed_point_in_one_chart	propext, Quot.sound
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.inChart2_iff	propext
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.origin_in_one_chart	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.torus_in_all	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.torus_in_both	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.trans1_cocycle	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.trans2_cocycle	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.origin_in_one_chart	propext, Quot.sound
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.torus_in_all	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.torus_in_both	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.trans1_cocycle	
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.trans2_cocycle	propext

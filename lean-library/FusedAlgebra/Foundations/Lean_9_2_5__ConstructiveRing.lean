@@ -65,6 +65,18 @@ theorem eq_of_sub_eq_mul_sub {l r p q : α} (c : α) (h : p = q) (hc : l + -r = 
 
 end Facts
 
+section FieldFacts
+universe u
+variable {α : Type u} [Field α]
+
+/-- The same with a nonzero whole-number scale s on the left: if p = q and s·(l − r) = p − q with s ≠ 0, then l = r.
+    The Gröbner step's certificates come scaled this way (it never divides a coefficient). -/
+theorem eq_of_scaled_sub_eq {l r p q : α} (s : α) (hs : s ≠ 0) (h : p = q) (hc : s * (l + -r) = p + -q) : l = r := by
+  apply eq_of_sub_eq_mul_sub s⁻¹ h
+  rw [← hc, ← OrderedFieldFacts.mul_assoc, OrderedFieldFacts.inv_mul_cancel s hs, OrderedFieldFacts.one_mul]
+
+end FieldFacts
+
 /-! ## 1. Trees and what they mean -/
 
 /-- An expression in a commutative ring: numbered atoms, numerals, +, ×, −, minus and powers by a numeral. -/
@@ -1803,6 +1815,87 @@ partial def clearAndDivide (polys : Array Poly) (ties : List (Nat × Nat × Poly
           let ks := ks'.map (Poly.mul um)
           some (ks.set! j (Poly.add ks[j]! (Poly.neg (Poly.mul t S))))
 
+/-! ### Gröbner completion with cofactors
+
+When dividing by the facts one leading term at a time gets stuck, the facts may still imply the goal through a
+combination no single division finds (x⁻¹ = y⁻¹ gives x = y only through x·y·(y⁻¹ − x⁻¹) and the two ties). Buchberger's
+completion finds it: add the reduced S-polynomial of every pair of facts until every pair reduces to zero, keeping, for
+every new polynomial, how it is made from the facts. Whole-number coefficients throughout (no fractions are divided):
+a reduction step scales the polynomial by the divisor's leading coefficient, so the result reads s·P = Σ Kᵢ·fᵢ with s a
+nonzero whole number. Familiar names: Gröbner basis, Buchberger's algorithm, ideal membership. -/
+
+/-- The least common multiple of two monomials: the larger exponent place by place. -/
+def Mon.lcmM : Mon → Mon → Mon
+  | [], n => n
+  | m, [] => m
+  | a :: m, b :: n => max a b :: Mon.lcmM m n
+
+/-- Scale a polynomial by a whole number and a monomial. -/
+def Poly.scaleBy (c : Int) (m : Mon) (p : Poly) : Poly := Poly.mul [(c, m)] p
+
+/-- A polynomial with how it is made from the facts: g = Σ cofⱼ·fⱼ. -/
+abbrev Tracked := Poly × Array Poly
+
+/-- c·m·(a combination). -/
+def Tracked.scale (c : Int) (m : Mon) (t : Tracked) : Tracked :=
+  (Poly.scaleBy c m t.1, t.2.map (Poly.scaleBy c m))
+
+/-- The difference of two combinations. -/
+def Tracked.sub (a b : Tracked) : Tracked :=
+  (Poly.add a.1 (Poly.neg b.1), (List.range (max a.2.size b.2.size)).toArray.map fun j =>
+    Poly.add (match a.2[j]? with | some x => x | none => [])
+      (Poly.neg (match b.2[j]? with | some x => x | none => [])))
+
+/-- Reduce by the basis, top term first, keeping the record: returns (s, r) with s·(input) = r + (basis multiples),
+    the multiples folded into r's record. Stops when the leading term has no divisor in the basis. -/
+partial def topReduce (basis : Array Tracked) (fuel : Nat) (s : Int) (r : Tracked) : Int × Tracked :=
+  if fuel = 0 then (s, r) else
+  match Poly.lead r.1 with
+  | none => (s, r)
+  | some (c, m) =>
+    match basis.find? (fun g => match Poly.lead g.1 with
+        | some (_, lm) => Mon.dvd lm m
+        | none => false) with
+    | none => (s, r)
+    | some g =>
+      match Poly.lead g.1 with
+      | none => (s, r)
+      | some (lc, lm) =>
+        let q := Mon.quot m lm
+        topReduce basis (fuel - 1) (s * lc) (Tracked.sub (Tracked.scale lc [] r) (Tracked.scale c q g))
+
+/-- Buchberger's completion of the facts (each with its own record), with limits on size so the search ends. -/
+partial def complete (basis : Array Tracked) (pairs : List (Nat × Nat)) (fuel : Nat) : Array Tracked :=
+  if fuel = 0 || basis.size > 40 then basis else
+  match pairs with
+  | [] => basis
+  | (i, j) :: rest =>
+    match Poly.lead (basis[i]!).1, Poly.lead (basis[j]!).1 with
+    | some (ci, mi), some (cj, mj) =>
+      let l := Mon.lcmM mi mj
+      -- coprime leading monomials: the pair reduces to zero (Buchberger's first criterion)
+      if l == Mon.mul mi mj then complete basis rest (fuel - 1) else
+      let sp := Tracked.sub (Tracked.scale cj (Mon.quot l mi) basis[i]!) (Tracked.scale ci (Mon.quot l mj) basis[j]!)
+      let (_, r) := topReduce basis 200 1 sp
+      if r.1.isEmpty || r.1.length > 60 then complete basis rest (fuel - 1) else
+        let k := basis.size
+        complete (basis.push r) (rest ++ (List.range k).map (fun i => (i, k))) (fuel - 1)
+    | _, _ => complete basis rest (fuel - 1)
+
+/-- Express s·p as a combination of the facts, s a nonzero whole number, through their Gröbner completion. -/
+def groebnerCofactors (facts : Array Poly) (p : Poly) : Option (Int × Array Poly) :=
+  let n := facts.size
+  let unit (i : Nat) : Array Poly := (List.range n).toArray.map fun j => if j = i then [(1, [])] else []
+  let basis0 : Array Tracked := (List.range n).toArray.filterMap fun i =>
+    if (facts[i]!).isEmpty then none else some (facts[i]!, unit i)
+  let pairs := (List.range basis0.size).flatMap fun j => (List.range j).map fun i => (i, j)
+  let basis := complete basis0 pairs 300
+  let (s, r) := topReduce basis 400 1 (p, (List.range n).toArray.map fun _ => [])
+  if r.1.isEmpty && s ≠ 0 then
+    -- s·p − Σ Kⱼ·fⱼ = r = 0 means s·p = −(record of r); the record holds −Kⱼ
+    some (s, r.2.map Poly.neg)
+  else none
+
 end Field
 
 /-- Read a polynomial back as an expression of type `α`, atoms from the list. -/
@@ -1926,9 +2019,13 @@ partial def proveNonzero (d : Expr) : TacticM (Option Expr) := do
       replaceMainGoal [],
     -- d = 0 would force 1 = 0, or a hypothesis e ≠ 0 to fail, by field reasoning (equations, not order)
     do
+      -- one level only: inside such a step, a second one would chase the same inverses forever
+      if (← getLCtx).any (fun ld => ld.userName == `nonzero_guard) then throwError "already inside"
       let αs ← Lean.PrettyPrinter.delab (← inferType d)
-      evalTactic (← `(tactic| exact fun h0 => Lean.Grind.Field.zero_ne_one (show ((0 : $αs) = 1) by constructive_field))),
+      let g := mkIdent `nonzero_guard
+      evalTactic (← `(tactic| exact fun $g => Lean.Grind.Field.zero_ne_one (show ((0 : $αs) = 1) by constructive_field))),
     do
+      if (← getLCtx).any (fun ld => ld.userName == `nonzero_guard) then throwError "already inside"
       let g ← getMainGoal
       let hyps ← g.withContext do
         let lctx ← getLCtx
@@ -1937,13 +2034,14 @@ partial def proveNonzero (d : Expr) : TacticM (Option Expr) := do
           unless ld.isImplementationDetail do
             if (← instantiateMVars ld.type).isAppOfArity ``Ne 3 then acc := acc.push ld.toExpr
         return acc
+      let gd := mkIdent `nonzero_guard
       let mut done := false
       for h in hyps do
         unless done do
           let s ← saveState
           try
             let hs ← g.withContext (Lean.PrettyPrinter.delab h)
-            evalTactic (← `(tactic| exact fun h0 => $(⟨hs⟩) (by constructive_field)))
+            evalTactic (← `(tactic| exact fun $gd => $(⟨hs⟩) (by constructive_field)))
             if (← getGoals).isEmpty then done := true else s.restore
           catch _ => s.restore
       unless done do throwError "no hypothesis fits by field reasoning"]
@@ -1962,7 +2060,7 @@ partial def proveNonzero (d : Expr) : TacticM (Option Expr) := do
     lhs − rhs = Σ Kᵢ·(pᵢ − qᵢ) as polynomials, build Σ Kᵢ·pᵢ = Σ Kᵢ·qᵢ from the facts and let the ring prover check the
     rest, then close with `eq_of_sub_eq_mul_sub`. -/
 def closeWithCofactors (goal : MVarId) (α lhs rhs : Expr) (atoms : Array Expr)
-    (facts : Array (Expr × Expr × Expr)) (ks : Array Poly) : TacticM Unit := goal.withContext do
+    (facts : Array (Expr × Expr × Expr)) (ks : Array Poly) (scale : Nat := 1) : TacticM Unit := goal.withContext do
   let one ← mkNumeral α 1
   let addF ← mkAppOptM ``HAdd.hAdd #[some α, some α, some α, none]
   let mut acc : Option (Expr × Expr × Expr) := none
@@ -1982,6 +2080,17 @@ def closeWithCofactors (goal : MVarId) (α lhs rhs : Expr) (atoms : Array Expr)
   let some (p, q, hpq) := acc | do
     let gs ← Tactic.run goal (evalTactic (← `(tactic| constructive_ring)))
     unless gs.isEmpty do throwError "constructive_field: the ring check did not close"
+    return
+  if scale != 1 then
+    -- s·(lhs − rhs) = Σ Kᵢ·(pᵢ − qᵢ) with s ≠ 0
+    let sE ← mkNumeral α scale
+    let some hs ← proveNonzero sE | throwError "constructive_field: the scale {scale} is not known to be nonzero"
+    let hcTy ← mkEq (← mkAppM ``HMul.hMul #[sE, ← mkAppM ``HAdd.hAdd #[lhs, ← mkAppM ``Neg.neg #[rhs]]])
+      (← mkAppM ``HAdd.hAdd #[p, ← mkAppM ``Neg.neg #[q]])
+    let hc ← mkFreshExprMVar hcTy
+    let gs ← Tactic.run hc.mvarId! (evalTactic (← `(tactic| constructive_ring)))
+    unless gs.isEmpty do throwError "constructive_field: the scaled cofactor check did not close"
+    goal.assign (← mkAppM ``eq_of_scaled_sub_eq #[sE, hs, hpq, hc])
     return
   let hcTy ← mkEq (← mkAppM ``HAdd.hAdd #[lhs, ← mkAppM ``Neg.neg #[rhs]])
     (← mkAppM ``HMul.hMul #[one, ← mkAppM ``HAdd.hAdd #[p, ← mkAppM ``Neg.neg #[q]]])
@@ -2028,6 +2137,18 @@ elab_rules : tactic | `(tactic| constructive_field) => withMainContext do
   let mut ties : Array (Nat × Poly) := #[]   -- (tie's place in facts, atom k)
   let mut tieInfo : Array (Nat × Poly) := #[]
   if isField then
+    -- every hypothesis d ≠ 0 brings d's inverse in as a new letter with its tie (Rabinowitsch's trick)
+    for ld in ← getLCtx do
+      if ld.isImplementationDetail then continue
+      let t ← instantiateMVars ld.type
+      let t := t.cleanupAnnotations
+      let some (β, d, z) := (if t.isAppOfArity ``Ne 3 then some (t.getArg! 0, t.getArg! 1, t.getArg! 2)
+          else if t.isAppOfArity ``Not 1 then (t.getArg! 0).cleanupAnnotations.eq? else none) | continue
+      unless ← isDefEq β α do continue
+      unless ← (try isDefEq z (← mkNumeral α 0) catch _ => pure false) do continue
+      let inv ← try mkAppM ``Inv.inv #[d] catch _ => continue
+      let ((_, _), atoms') ← (reify α inv).run atoms
+      atoms := atoms'
     let mut i := 0
     while i < atoms.size do
       let a := atoms[i]!
@@ -2092,8 +2213,16 @@ elab_rules : tactic | `(tactic| constructive_field) => withMainContext do
     | none =>
       -- 2. divide by everything (equations in context and ties), clearing inverses first where that blocks it
       Field.clearAndDivide polys ((List.range ties.size).map fun i => ((ties[i]!).1, (tieInfo[i]!).1, (tieInfo[i]!).2)) 3 P
-  let some ks := ks? | throwError "constructive_field: no cofactors found from {facts.size} facts"
-  closeWithCofactors goal α lhs rhs atoms facts ks
+  match ks? with
+  | some ks => closeWithCofactors goal α lhs rhs atoms facts ks
+  | none =>
+    -- 3. the facts' Gröbner completion: s·(lhs − rhs) = Σ Kᵢ·(pᵢ − qᵢ)
+    let some (sc, ks) := Field.groebnerCofactors polys P
+      | throwError "constructive_field: no cofactors found from {facts.size} facts"
+    let ks := if sc < 0 then ks.map Poly.neg else ks
+    if sc.natAbs != 1 && !isField then
+      throwError "constructive_field: the certificate needs a scale {sc.natAbs} outside a field"
+    closeWithCofactors goal α lhs rhs atoms facts ks sc.natAbs
 
 /-- **constructive_nonzero**: close `a ≠ b`, `¬ a = b` or `False` from a hypothesis `e ≠ f` whose equation follows
     linearly from `a = b` (or from the context), or from strict comparisons. No choice. -/
@@ -2208,6 +2337,36 @@ elab "decide_closed" : tactic => withMainContext do
   if t.hasFVar || t.hasMVar then throwError "decide_closed: the goal has letters in it"
   evalTactic (← `(tactic| decide +kernel))
 
+/-- **constructive_split_parts**: take apart every hypothesis `P ∧ Q` into its two parts, and every equation of pairs
+    `(a, b) = (c, d)` into `a = c` and `b = d`; fails when there is nothing to take apart. -/
+elab "constructive_split_parts" : tactic => do
+  let mut progress := false
+  for _ in [0:20] do
+    let found ← withMainContext do
+      for ld in ← getLCtx do
+        if ld.isImplementationDetail then continue
+        let t ← whnfR (← instantiateMVars ld.type)
+        if t.isAppOfArity ``And 2 then return some (ld.fvarId, true)
+        if let some (_, l, r) := t.eq? then
+          if l.isAppOfArity ``Prod.mk 4 && r.isAppOfArity ``Prod.mk 4 then return some (ld.fvarId, false)
+      return none
+    match found with
+    | none => break
+    | some (fv, isAnd) =>
+      progress := true
+      let g ← getMainGoal
+      if isAnd then
+        let subgoals ← g.cases fv
+        replaceMainGoal (subgoals.map (·.mvarId)).toList
+      else
+        let g' ← g.withContext do
+          let pf ← mkAppM ``Prod.mk.inj #[mkFVar fv]
+          let g2 ← g.assert `hpair (← inferType pf) pf
+          let (_, g3) ← g2.intro1P
+          g3.tryClear fv
+        replaceMainGoal [g']
+  unless progress do throwError "constructive_split_parts: nothing to take apart"
+
 /-- **constructive_arith**: the choice-free provers tried in turn on one goal: ring identity, linear comparison,
     field identity (with the equations in context), a nonzero fact, the linear prover with case splits, a decision on
     numbers, and for `↔` both directions. The stand-in for `grind` and `omega` on arithmetic goals, without choice. -/
@@ -2219,7 +2378,25 @@ macro "constructive_arith" : tactic => `(tactic| first
   | constructive_nonzero
   | decide_closed
   | (constructor <;> intro _ <;> constructive_linarith_cases)
+  | (refine Prod.ext ?_ ?_ <;> dsimp only <;> (try constructive_split_parts) <;> first
+      | constructive_ring | constructive_field | constructive_linarith_cases)
+  | (constructive_split_parts; first | constructive_field | constructive_linarith_cases)
   | constructive_linarith_cases)
+
+/-- **constructive_ifs**: close a goal with `if … then … else …` in it: settle each condition the context decides
+    (a hypothesis, or a fact the provers find, such as x⁻¹ ≠ 0 from x ≠ 0), then compare the two sides part by part
+    (`Sum.inl (a, b) = Sum.inl (c, d)` becomes a = c and b = d); a condition nothing decides is split into its two
+    cases, and a case whose facts contradict each other is closed. The stand-in for `split` followed by `simp_all` and
+    `grind` on such goals, without choice. -/
+syntax "constructive_ifs" : tactic
+macro_rules
+  | `(tactic| constructive_ifs) => `(tactic| first
+    | rfl
+    | (exfalso; constructive_arith)
+    | (simp (disch := first | assumption | constructive_arith) only [if_pos, if_neg]
+       first | rfl | (congr 1 <;> (try congr 1) <;> constructive_arith))
+    | (congr 1 <;> (try congr 1) <;> constructive_arith)
+    | (split <;> constructive_ifs))
 
 /-! ## The tactic at work -/
 

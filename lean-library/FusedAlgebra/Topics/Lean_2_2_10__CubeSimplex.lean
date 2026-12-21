@@ -14,6 +14,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace CubeSimplex
 
@@ -21,12 +22,12 @@ open Lean.Grind
 open CircleOp
 
 /-- x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ, folded from the identity 0. -/
-def foldK (k : Rat) : List Rat → Rat
+def foldK (k : Moves.Fraction) : List Moves.Fraction → Moves.Fraction
   | [] => 0
   | x :: xs => circK k x (foldK k xs)
 
 /-- At k = 0 the fold is the plain sum, so its region in the corner is the simplex. -/
-theorem fold_simplex (xs : List Rat) : foldK 0 xs = sumL xs := by
+theorem fold_simplex (xs : List Moves.Fraction) : foldK 0 xs = sumL xs := by
   induction xs with
   | nil => rfl
   | cons x xs ih =>
@@ -34,20 +35,20 @@ theorem fold_simplex (xs : List Rat) : foldK 0 xs = sumL xs := by
     rw [circK_weight_zero, ih]
 
 /-- At k = −1, two numbers in [0, 1] compose to a number in [0, 1]. -/
-theorem either_unit (a b : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
+theorem either_unit (a b : Moves.Fraction) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
     0 ≤ circK (-1) a b ∧ circK (-1) a b ≤ 1 := by
-  have h1 := Rat.mul_nonneg (show (0 : Rat) ≤ 1 - a by constructive_linarith) (show (0 : Rat) ≤ 1 - b by constructive_linarith)
-  have h2 := Rat.mul_nonneg ha0 (show (0 : Rat) ≤ 1 - b by constructive_linarith)
+  have h1 := OrderedFieldFacts.mul_nonneg (show (0 : Moves.Fraction) ≤ 1 - a by constructive_linarith) (show (0 : Moves.Fraction) ≤ 1 - b by constructive_linarith)
+  have h2 := OrderedFieldFacts.mul_nonneg ha0 (show (0 : Moves.Fraction) ≤ 1 - b by constructive_linarith)
   unfold circK
   constructor <;> constructive_linarith
 
 /-- At k = −1 every point of the cube [0, 1]ⁿ folds to at most 1 (and at least 0): the region is the
     whole cube. -/
-theorem fold_cube (xs : List Rat) (h : ∀ x ∈ xs, 0 ≤ x ∧ x ≤ 1) :
+theorem fold_cube (xs : List Moves.Fraction) (h : ∀ x ∈ xs, 0 ≤ x ∧ x ≤ 1) :
     0 ≤ foldK (-1) xs ∧ foldK (-1) xs ≤ 1 := by
   induction xs with
   | nil =>
-    show (0 : Rat) ≤ 0 ∧ (0 : Rat) ≤ 1
+    show (0 : Moves.Fraction) ≤ 0 ∧ (0 : Moves.Fraction) ≤ 1
     constructor <;> constructive_linarith
   | cons x xs ih =>
     have hx := h x (by simp)
@@ -56,9 +57,9 @@ theorem fold_cube (xs : List Rat) (h : ∀ x ∈ xs, 0 ≤ x ∧ x ≤ 1) :
     exact either_unit x _ hx.1 hx.2 ht.1 ht.2
 
 /-- The k = −1 fold is "at least one of": 1 − the fold is the product of the 1 − xᵢ. -/
-theorem fold_either (xs : List Rat) : 1 - foldK (-1) xs = prodL (xs.map (fun x => 1 - x)) := by
+theorem fold_either (xs : List Moves.Fraction) : 1 - foldK (-1) xs = prodL (xs.map (fun x => 1 - x)) := by
   induction xs with
-  | nil => show (1 : Rat) - 0 = 1; constructive_ring
+  | nil => show (1 : Moves.Fraction) - 0 = 1; constructive_ring
   | cons x xs ih =>
     show 1 - circK (-1) x (foldK (-1) xs) = (1 - x) * prodL (xs.map (fun x => 1 - x))
     rw [← ih]

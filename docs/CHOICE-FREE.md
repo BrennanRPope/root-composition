@@ -627,6 +627,24 @@ number on this page.
   finds anything, which needs excluded middle; its two branches are proved separately and are choice-free. The
   doubling map's bit-shift fact (`doubling_shift`) is stated with core Lean's `Nat.testBit`, whose bitwise
   definition uses well-founded recursion.
+- **The shapes branch, and a Gröbner step in the field prover** (2314 → 2170). The hypersphere, cube-simplex, several
+  waves, rule breakers and shape directions pages moved to `Moves.Fraction` and the choice-free provers; the two
+  toric chart pages (P² and P¹ × P¹) dropped `simp_all` and `classical` for case-by-case proofs that settle each
+  `if` from the facts. Causes found on the way: a match over an enumeration with a wildcard last case
+  (`| _, _, v => v`) compiles through a bit test that reaches choice, so the chart changes now list all nine cases;
+  a structure's derived decidable equality stalls the kernel on fractions, so the Eisenstein pairs decide equality
+  part by part. The field prover gained:
+  - a Gröbner completion of the facts with a record of how each new polynomial is made from them (Buchberger's
+    algorithm with whole-number coefficients, so a certificate reads s·(lhs − rhs) = Σ Kᵢ·(pᵢ − qᵢ) with s ≠ 0;
+    `eq_of_scaled_sub_eq` closes it). It finds x = y from x⁻¹ = y⁻¹, which dividing one leading term at a time
+    cannot;
+  - every hypothesis d ≠ 0 brings d's inverse in with its tie d·d⁻¹ = 1 (Rabinowitsch's trick), so t·v = 0 with
+    t ≠ 0 gives v = 0;
+  - `constructive_split_parts` takes apart `P ∧ Q` hypotheses and equations of pairs, and `constructive_arith`
+    compares pairs part by part;
+  - `constructive_ifs` settles each `if` the context decides, splits the rest and closes contradictory cases (the
+    stand-in for `split` then `simp_all` then `grind`).
+  New supporting facts: `OrderedFieldFacts.mul_left_cancel_of_ne_zero`.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.
