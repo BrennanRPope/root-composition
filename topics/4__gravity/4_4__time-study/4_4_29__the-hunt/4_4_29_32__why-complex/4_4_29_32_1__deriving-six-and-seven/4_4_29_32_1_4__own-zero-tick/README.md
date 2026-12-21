@@ -4764,6 +4764,36 @@ tension at the electron's measured mass. If that gave a length, it would also gi
 has not yet set. On the muon's gap, this round and round 83 close off the two natural ways of reading the masses at a
 scale; what remains is that two ninths may be close but not exact.
 
+## Round 85: could curvature explain the muon's gap? (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: the hand that sets the phase may turn on a slightly curved surface rather than a flat one
+([intuitions](../../../../../../../docs/INTUITIONS.md)). An arc of exactly two ninths on a curved surface reads slightly
+differently as a flat angle, and the muon's gap needs a very small change. Does a curvature the theory already has give
+the right change?
+
+**The target (known from round 82).** The flat phase that fits the measured muon is two ninths less 1.75
+ten-millionths, a relative change of minus 7.9 parts in ten million; the tau then stays inside its error.
+
+**The geometry (fixed first).** The phase is an arc of length two ninths on the quarter-turn dial's circle, of radius
+one in the dial's own units. If that circle lies on a surface of curvature K (radius of curvature R, with K = 1 / R²
+for a sphere and −1 / R² for a saddle), the circle of radius one has circumference 2πR sin(1/R) on the sphere and
+2πR sinh(1/R) on the saddle, so the angle the arc takes up is larger on a sphere and smaller on a saddle, by about K / 6
+in relative terms. The needed change is a decrease, so only a saddle (negative curvature) can give it, and its size
+would have to be K = −6 × 7.9 parts in ten million, a radius of curvature of about 460 dial units.
+
+**The theory's curvatures (fixed before computing their effect).**
+
+1. *K1, the grid's own:* a tick's walk on whole cells reads an angle θ as the arccos of one minus θ squared over two
+   (round 82, C3).
+2. *K2, the cosmos:* space measured flat to within two parts in a thousand of the critical density (Planck, 2018), a
+   radius of curvature of at least about ten to the 26 metres, against any cell size the theory might set.
+3. *K3, the lepton sphere:* the square roots of the three masses lie on a sphere and on a cone round the all-equal
+   direction (Koide's two thirds); the phase is the angle round that axis.
+
+**The test (committed on its own before any result below).** A curvature passes if it comes from the theory with no
+number put in and moves the phase by minus 7.9 parts in ten million, within one part in ten million, and keeps the tau
+inside its error. Otherwise it is kept as a bound, with the curvature that would be needed.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
