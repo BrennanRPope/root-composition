@@ -1,0 +1,25 @@
+solver status 0; G(0,0) = 0.250488
+
+== R3: the table along an axis ==
+  G(0,d) for d = 1..12: 0.08382, 0.04065, 0.02530, 0.01805, 0.01386, 0.01112, 0.00919, 0.00774, 0.00662, 0.00573, 0.00500, 0.00439
+  positive: True; falling with distance: True
+
+== R1: counts held fixed (charge) ==
+  d =  1: like 0.33431, opposite 0.16667
+  d =  2: like 0.29113, opposite 0.20984
+  d =  4: like 0.26853, opposite 0.23244
+  d =  8: like 0.25823, opposite 0.24274
+  d = 12: like 0.25488, opposite 0.24609
+  like counts: energy falls as they part (repel); opposite: rises (attract): R1 passes
+
+== R2: values held fixed (a mass's clock offset) ==
+  d =  1: like 2.99125, opposite 6.00000
+  d =  2: like 3.43485, opposite 4.76550
+  d =  4: like 3.72394, opposite 4.30214
+  d =  8: like 3.87251, opposite 4.11956
+  d = 12: like 3.92340, opposite 4.06348
+  like values: energy rises as they part (attract); opposite: falls (repel): R2 passes
+
+  one table, two signs: with counts held, like sources share field and cost more together;
+  with values held, like sources need less drop between them and cost less together
+  closed forms: like counts 1 x (G00 + G0d), like values 1 / (G00 + G0d): one rises where the other falls
