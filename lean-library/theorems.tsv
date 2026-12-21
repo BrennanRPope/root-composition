@@ -2277,32 +2277,32 @@ FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.yield_slope_of_composition
 FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.collapseM_sound	propext, Classical.choice
 FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.regroupM_sound	propext, Classical.choice
 FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.swapM_sound	propext, Classical.choice
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.add_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.bend_double	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.bend_from_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.bend_relative	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.chain_bound	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.chain_bound'	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.chain_bound_below	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.chain_bound_by_links	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.chain_bound_by_links_below	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.chain_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.end_peaked_of_valley	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.falls_after	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.first_index_from	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.is_unimodal	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.mul_le_mul'	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.relative_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.rises_before	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.size2_cmul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.size_one_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.turn_cmul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.yield_bound_by_unimodal_maximum	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.add_le	
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.mul	
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.neg	
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.nonneg	
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.one	
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.zero	
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.bend_double	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.bend_from_turn	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.bend_relative	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.chain_bound	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.chain_bound'	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.chain_bound_below	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.chain_bound_by_links	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.chain_bound_by_links_below	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.chain_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.end_peaked_of_valley	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.falls_after	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.first_index_from	
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.is_unimodal	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.mul_le_mul'	
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.relative_turn	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.rises_before	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.size2_cmul	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.size_one_add	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.turn_cmul	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.yield_bound_by_unimodal_maximum	propext
 FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.scale_fst	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.scale_snd	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_climb	propext, Classical.choice, Quot.sound

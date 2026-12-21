@@ -499,6 +499,11 @@ number on this page.
   complex records gave way to page 7.2.2's. `inv_le_inv_of_le` moved from page 9.2.5.4.17 to `OrderedFieldFacts`
   (core's own `Lean.Grind.Ring.mul_neg` reaches choice; `OrderedFieldFacts.mul_neg` does not). 57 names came off the
   list.
+- **Dec 21, 2026: the proof language's shortcuts in any ordered field (3517 → 3473).** The chain bound and its
+  join form (with a size valued in any ordered field, not only the fractions), the bend, the one-hump test and
+  bound, and the split into turn and stretch are now stated over any ordered field and proved without choice. The
+  search for the first index where a test holds scans upward for a decidable test in place of splitting on whether
+  one exists.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
