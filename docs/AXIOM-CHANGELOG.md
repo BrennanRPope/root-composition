@@ -37,6 +37,8 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **Why:** rounds 42 to 49 of page 4.4.29.32.1.4 found that the charged leptons' Koide phase matches 2/9 of a radian,
   which no turn built from whole numbers or fractions can make, and that it follows from the clock and shift's equal
   ninths (round 49) and a meeting's two orders (round 37) once a tick turns a cell by one radian.
+- **Credit:** the 2/9 phase and the tau mass it gives were noticed earlier in Koide's formula (Koide 1982; Brannen
+  2006); the proposal would supply a reason, not the numbers.
 - **What it fixed:** would make the leptons' phase, 2/9 of a radian, and with Koide's 2/3 the tau's mass (1776.97 MeV
   against 1776.86 ± 0.12) follow from the axioms plus three named readings.
 - **What it broke or put at risk:** the first axiom that is not a count or a fraction (a limit, the operation

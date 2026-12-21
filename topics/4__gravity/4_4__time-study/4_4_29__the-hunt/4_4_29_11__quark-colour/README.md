@@ -4,7 +4,7 @@
 
 > Brennan, Dec 1, 2026, 18:56: "Yes, try a quark".
 
-**Result.** A quark held the way 4.4.29.10 holds an electron keeps its odd strand, and the odd strand always takes the middle of a row of three. But it does not keep one of three places: from each of the three starting places the quark settles into the same state, turned. So colour as three distinct states does not come out of this crowd. Two other misses come with it: the faithful uncharged odd strand falls apart, and the quark that does hold carries 5/6 of the electron's charge, not Bilson-Thompson's 2/3.
+**Result.** A quark held the way 4.4.29.10 holds an electron keeps its odd strand, and the odd strand always takes the middle of a row of three. But it does not keep one of three places: from each of the three starting places the quark settles into the same state, turned. So colour as three distinct states does not come out of this crowd. Two other misses come with it: the faithful uncharged odd strand falls apart, and the quark that does hold carries 5/6 of the electron's charge, not Bilson-Thompson's 2/3. *Superseded for charge (Dec 21, 2026):* the 5/6 belongs to this braided-strand model; the three colour slots of page 4.4.29.32.1.4 (round 57) give the known 1/3 and 2/3, so this page's charge count is kept as a dead end of this model.
 
 ![Held quark, coil widths, and the uncharged strand splitting](figures/qc1_quark_colour.png)
 

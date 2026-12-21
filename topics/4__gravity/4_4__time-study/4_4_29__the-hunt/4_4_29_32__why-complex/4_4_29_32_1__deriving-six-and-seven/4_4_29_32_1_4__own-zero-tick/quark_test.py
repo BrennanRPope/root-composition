@@ -1,54 +1,40 @@
-"""Round 55 (with the axiom 8 proposal, on a branch): the quark test, run as fixed in the README before computing.
-Masses from one published table at one common scale (Xing, Zhang and Zhou 2008, Table II, MS-bar, the row at the
-Z mass), all square roots positive. A family passes if 2/3 lies inside the range of Koide's quotient that the quoted
-uncertainties allow. The same table's row at the top mass is run as the scale-free check (Lean:
-cone_test_scale_free). Readings outside the test (a negative root, mixed families) are shown last and do not count."""
+"""Round 55: does Koide's two thirds hold for the quarks? A standalone test, fixed before computing (see the page).
+The rule tested: a family of three generations sits on Koide's cone, Q = 2/3, its square-root masses at 45 degrees to
+the diagonal, as the charged leptons do. Masses: the MS-bar Yukawa couplings at the Z mass from Particle Data Group
+2024 inputs (Antusch, Hinze and Saad 2025, Eq. 2.4); a mass is its Yukawa coupling times one common factor, which
+never moves a family on or off the cone (Lean: cone_test_scale_free), so the couplings are used as they are. All
+square roots positive. A family passes if 2/3 lies inside the range of Q the quoted uncertainties allow."""
 import math, itertools
 
-def Q(m, signs=(1, 1, 1)):
-    r = [s * math.sqrt(x) for s, x in zip(signs, m)]
-    return sum(m) / sum(r) ** 2
+def Q(m):
+    return sum(m) / sum(math.sqrt(x) for x in m) ** 2
 
 def angle(q):
     return math.degrees(math.acos(1 / math.sqrt(3 * q)))
 
-def q_range(central, lo, hi, signs=(1, 1, 1), steps=24):
-    vals = []
-    for t in itertools.product(*[[c - l + (l + h) * i / steps for i in range(steps + 1)] for c, l, h in zip(central, lo, hi)]):
-        if min(t) > 0:
-            vals.append(Q(t, signs))
+def q_range(central, err, steps=20):
+    vals = [Q(t) for t in itertools.product(*[[c - e + 2 * e * i / steps for i in range(steps + 1)] for c, e in zip(central, err)])]
     return min(vals), max(vals)
 
-# Xing, Zhang, Zhou, Phys. Rev. D 77 (2008) 113016, arXiv:0712.1419, Table II, MeV: (central, minus, plus)
-MZ = {"d": (2.90, 1.19, 1.24), "s": (55, 15, 16), "b": (2890, 90, 90),
-      "u": (1.27, 0.42, 0.50), "c": (619, 84, 84), "t": (171700, 3000, 3000)}
-MT = {"d": (2.76, 1.14, 1.19), "s": (52, 15, 15), "b": (2750, 90, 90),
-      "u": (1.22, 0.40, 0.48), "c": (590, 80, 80), "t": (162900, 2800, 2800)}
+# Antusch, Hinze, Saad, arXiv:2510.01312, Eq. (2.4): MS-bar Yukawa couplings at M_Z, PDG 2024 inputs (central, error)
+Y = {"u": (7.04e-6, 0.15e-6), "c": (3.56e-3, 0.06e-3), "t": (0.967, 0.004),
+     "d": (1.54e-5, 0.02e-5), "s": (3.06e-4, 0.04e-4), "b": (1.630e-2, 0.009e-2)}
 
-def family(tab, names):
-    return [tab[n][0] for n in names], [tab[n][1] for n in names], [tab[n][2] for n in names]
-
-print("== The test: one table, one common scale (the Z mass), all roots positive ==")
-results = {}
+print("== The test: one common scale (the Z mass), all roots positive ==")
 for fam, names in (("down-type d, s, b", "dsb"), ("up-type u, c, t", "uct")):
-    c, l, h = family(MZ, names)
-    q = Q(c); lo, hi = q_range(c, l, h)
-    ok = lo <= 2 / 3 <= hi
-    results[fam] = ok
-    print("  %-18s Q = %.4f (%.2f deg to the diagonal); range %.4f to %.4f -> %s" % (fam, q, angle(q), lo, hi, "PASS" if ok else "FAIL: 2/3 is outside"))
+    c = [Y[n][0] for n in names]; e = [Y[n][1] for n in names]
+    q = Q(c); lo, hi = q_range(c, e)
+    print("  %-18s Q = %.4f (%.2f deg to the diagonal); range %.4f to %.4f -> %s" % (
+        fam, q, angle(q), lo, hi, "PASS" if lo <= 2 / 3 <= hi else "FAIL: 2/3 is outside"))
 
-print("\n== Scale-free check: the same table at the top mass ==")
-for fam, names in (("down-type d, s, b", "dsb"), ("up-type u, c, t", "uct")):
-    c, _, _ = family(MT, names)
-    print("  %-18s Q = %.4f (at the Z mass %.4f)" % (fam, Q(c), Q(family(MZ, names)[0])))
+print("\n== The two families against each other ==")
+d = q_range([Y[n][0] for n in "dsb"], [Y[n][1] for n in "dsb"]); u = q_range([Y[n][0] for n in "uct"], [Y[n][1] for n in "uct"])
+print("  down-type %.4f to %.4f, up-type %.4f to %.4f: they do not overlap (gap %.4f)" % (d[0], d[1], u[0], u[1], u[0] - d[1]))
+print("  so no rule that gives both quark families the same shape can fit both")
 
 print("\n== The charged leptons, for comparison ==")
 lep = (0.51099895, 105.6583755, 1776.86)
 print("  Q = %.6f (%.3f deg)" % (Q(lep), angle(Q(lep))))
 
-print("\n== Not the test: readings with more chances (looking elsewhere) ==")
-for label, names, signs in (("-d, s, b", "dsb", (-1, 1, 1)), ("-u, c, t", "uct", (-1, 1, 1)),
-                            ("s, c, b", "scb", (1, 1, 1)), ("-s, c, b", "scb", (-1, 1, 1)), ("c, b, t", "cbt", (1, 1, 1))):
-    c, _, _ = family(MZ, names)
-    print("  %-9s Q = %.4f" % (label, Q(c, signs)))
-print("  none of these is the test; none lands on 2/3 at this scale either")
+print("\n== Earlier table, for the record ==")
+print("  Xing, Zhang and Zhou (2008), MS-bar masses at the Z mass: down-type 0.7456, up-type 0.8886; same verdict")

@@ -4,7 +4,7 @@ quotient Q for a family; a reading passes for a family if Q lies in round 55's r
 one reading passes for both families."""
 import math
 
-RANGE = {"down-type": (0.7158, 0.7805), "up-type": (0.8807, 0.8969)}
+RANGE = {"down-type": (0.7461, 0.7495), "up-type": (0.8866, 0.8887)}   # round 55
 GEN = (1.0, 206.768, 3477.2)            # any family on the 45-degree cone; only its shape matters below
 
 def Q(m):

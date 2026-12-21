@@ -36,6 +36,3 @@ print("  round 49: 2 hops x a ninth of a radian (the 3 x 3 torus share) = 2/9")
 print("  this round: (1/3) x (2/3) = 2/9, the pair pick of the electron's two quark-shaped pieces")
 print("  the same number from two different steps; neither is derived as the electron's own tick")
 
-print("\n== Noticed while checking round 58, not counted ==")
-print("  round 58's best rule had slope 1/3; 1/3 x (1 + 2/9) = 11/27 = %.4f lies in the 0.385 to 0.415 the quarks need" % (11 / 27))
-print("  found by looking, with both targets known: a coincidence to keep in mind, not a result")

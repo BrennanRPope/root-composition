@@ -4188,7 +4188,7 @@ FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.path3_sum	propex
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.periods_outnumber_curves	
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.pseries_five	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.pseries_three	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.pseries_two	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.pseries_two	propext
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.qcount_is_weight	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ruler_den	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ruler_keeps_disc	propext, Classical.choice, Quot.sound

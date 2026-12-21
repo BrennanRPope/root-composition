@@ -4,10 +4,3 @@
   S3 1 + (1 - |q|)     electron t = 1     down-type t = 5/3    (1.667)  up-type t = 4/3   (1.333)  fail
   S4 1 + (q - q_e)/3   electron t = 1     down-type t = 11/9   (1.222)  up-type t = 14/9  (1.556)  fail
   no rule passes
-
-== For the record, not counted: the shape against the charge ==
-  size of the charge |q|: electron 1 -> t = 1, down-type 1/3 -> 1.147..1.341, up-type 2/3 -> 1.642..1.691
-  not monotone in |q| (the largest charge has the smallest t), so no rule in the charge's size alone that rises or falls with it can pass
-  signed charge q: -1 -> 1, -1/3 -> about 1.24, +2/3 -> about 1.67: it rises with q
-  a straight line t = 1 + c (q - q_e) through the leptons needs c in 0.2205..0.5115 (down-type) and 0.3852..0.4146 (up-type)
-  both: c in 0.3852..0.4146; S4's c = 1/3 = 0.3333 is below it; c would be a chosen number (a forced fit) unless the theory gives it

@@ -11,10 +11,10 @@ from figure_save import save_small
 here = pathlib.Path(__file__).parent
 
 fig, ax = plt.subplots(figsize=(11, 3.8))
-ax.axvspan(46.97, 49.19, ymin=0.15, ymax=0.85, color="#e0a0a0", alpha=0.6)
-ax.axvspan(52.03, 52.44, ymin=0.15, ymax=0.85, color="#b04040", alpha=0.6)
-ax.text(48.08, 1.02, "down-type\nquarks", ha="center", fontsize=10, color="#b04040")
-ax.text(52.24, 1.02, "up-type\nquarks", ha="center", fontsize=10, color="#b04040")
+ax.axvspan(48.06, 48.17, ymin=0.15, ymax=0.85, color="#e0a0a0", alpha=0.6)
+ax.axvspan(52.18, 52.23, ymin=0.15, ymax=0.85, color="#b04040", alpha=0.6)
+ax.text(48.115, 1.02, "down-type\nquarks", ha="center", fontsize=10, color="#b04040")
+ax.text(52.205, 1.02, "up-type\nquarks", ha="center", fontsize=10, color="#b04040")
 for x, lab, ha, dx in ((45.0, "R1, R2, R3\n(and the leptons)\n45°", "left", 0.25), (57.2958, "R4\none radian\n57.30°", "right", -0.25)):
     ax.axvline(x, color="#2a6ab0", lw=3)
     ax.text(x + dx, -0.5, lab, ha=ha, fontsize=10, color="#2a6ab0")

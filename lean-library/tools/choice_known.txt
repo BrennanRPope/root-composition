@@ -3058,7 +3058,6 @@ ShapeDirections.pair_weight_survives
 ShapeDirections.path3_sum
 ShapeDirections.pseries_five
 ShapeDirections.pseries_three
-ShapeDirections.pseries_two
 ShapeDirections.psi3
 ShapeDirections.qcount_is_weight
 ShapeDirections.ruler_den

@@ -4189,7 +4189,7 @@ FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections,ShapeDirections.path3_sum,yes,ye
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections,ShapeDirections.periods_outnumber_curves,,,,
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections,ShapeDirections.pseries_five,yes,yes,yes,
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections,ShapeDirections.pseries_three,yes,yes,yes,
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections,ShapeDirections.pseries_two,yes,yes,yes,
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections,ShapeDirections.pseries_two,yes,,,
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections,ShapeDirections.qcount_is_weight,yes,yes,yes,
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections,ShapeDirections.ruler_den,yes,yes,yes,
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections,ShapeDirections.ruler_keeps_disc,yes,yes,yes,

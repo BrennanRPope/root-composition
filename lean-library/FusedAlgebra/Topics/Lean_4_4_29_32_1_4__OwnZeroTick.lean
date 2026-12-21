@@ -215,7 +215,7 @@
      is one radian per tick is the radian clock, still assumed.
   AT. Round 51 (a proposal, on a branch). A tick that turns as much as it walks: 64 small meetings at the
      quarter-turn, each moving the hand's tip across by 1/64 of the arm, walk exactly the arm's length and land on a
-     direction whose cosine is inside cos 1's bracket, 0.5403 to 0.5404, with the arm stretched by under 1.6%
+     direction whose cosine is inside cos 1's bracket, 0.5403 to 0.5404, with the arm stretched by under 0.8%
      (`tangent_walk_lands_on_cos_one`). The radian comes out of the rule rather than being put in.
   AU. Round 52. The generations on a sphere: with levels a + cₖ, the c's adding to zero, 3Σe² − 2(Σe)² =
      3(Σc² − 3a²) (`koide_cone_is_equal_parts`), so Koide's 2/3, the 45° cone round the diagonal, is exactly where the
@@ -248,6 +248,7 @@ import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 import FusedAlgebra.Topics.Lean_0_4_4_5__GainLose
 import FusedAlgebra.Topics.Lean_0_4_4_2__Doubling
 import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
+import FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections
 namespace OwnZeroTick
 
 /-! ## A–B. A tick that can't tell where the frame's zero, or its rest, sits -/
@@ -3686,7 +3687,7 @@ def tangentWalk (n : Int) : Nat → Int × Int
 /-- **Walking the arm's length lands on the radian.** Plain words: 64 small meetings, each moving the hand's tip
 across by 1/64 of the arm, walk exactly one arm's length in all; the hand then points in a direction whose cosine is
 between 0.5403 and 0.5404, the bracket of cos 1 (`Moves.Limits.cos_one_four_places`), and the arm has stretched by
-less than 1.6%. Finer meetings close in further; the radian is the turn they close in on, not a number put in.
+less than 0.8% (the squared length grows by under 1.6%). Finer meetings close in further; the radian is the turn they close in on, not a number put in.
 Formally: with (x, y) = (64 + i)⁶⁴ and r² = x² + y², x and y are positive, 0.5403² · r² ≤ x² ≤ 0.5404² · r², and
 64¹²⁸ ≤ r² ≤ 1.016 · 64¹²⁸. -/
 theorem tangent_walk_lands_on_cos_one :
@@ -3743,21 +3744,20 @@ section DerivingTheSplit
 compare with meeting 2x once. The two agree for every x when the dial is 0 and for no dial else: the second meeting
 picks up the pair-pick term k·x·x, the share that remembers the first. So a reading whose parts carry no order (the
 parts of one state, alternatives of which only one is there) can only be dial 0, adding. Formally: on the whole
-numbers, x ◯[k] x = 2x for every x (the two-fold power `wpow k x 2`) if and only if k = 0. -/
+numbers, x ◯[k] x = 2x for every x (the two-fold power `wpow k x 2`, which is 2x + k·x·x by page 2.2.7's
+`pseries_two`) if and only if k = 0. -/
 theorem chunk_free_iff_dial_zero (k : Int) : (∀ x : Int, CircleOp.wpow k x 2 = 2 * x) ↔ k = 0 := by
   constructor
   · intro H
     have h := H 1
-    have e : CircleOp.wpow k (1 : Int) 2 = 2 + k := by
-      show CircleOp.circK k (CircleOp.circK k (0 : Int) 1) 1 = 2 + k
-      unfold CircleOp.circK; constructive_ring
-    rw [e] at h
-    have h2 : (2 : Int) + k = 2 + 0 := by rw [h]; constructive_ring
+    rw [ShapeDirections.pseries_two] at h
+    have h2 : (2 : Int) + k = 2 + 0 := by
+      have e : 2 * (1 : Int) + k * 1 * 1 = 2 + k := by constructive_ring
+      rw [← e, h]; constructive_ring
     exact Int.add_left_cancel h2
   · intro hk x
     subst hk
-    show CircleOp.circK 0 (CircleOp.circK (0 : Int) 0 x) x = 2 * x
-    unfold CircleOp.circK; constructive_ring
+    rw [ShapeDirections.pseries_two]; constructive_ring
 
 /-- The walk on the parabolic turn, the dial-0 turn (ε² = 0): each step multiplies the hand (a + bε) by (n + ε),
 staying part n and moving part one, a step of 1/n of the arm across. -/

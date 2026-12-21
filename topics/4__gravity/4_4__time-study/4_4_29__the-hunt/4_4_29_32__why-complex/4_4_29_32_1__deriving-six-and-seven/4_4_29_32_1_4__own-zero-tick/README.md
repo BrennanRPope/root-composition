@@ -2417,7 +2417,7 @@ else changes: how the turn is shared and which hops take it are already in round
 
 **Result. Written as axiom 8 in docs/AXIOMS.md on the branch only, with a change-log entry marked proposed; main is
 unchanged. With round 49's ninths and round 37's two orders it would make the charged leptons' phase 2/9 of a radian
-and, with Koide's 2/3, the tau's mass 1776.97 MeV follow. It is the first axiom whose value is not a count or a
+and, with Koide's 2/3, the tau's mass 1776.97 MeV follow. The 2/9 phase and the tau mass it gives were noticed earlier in Koide's formula (Koide 1982; Brannen 2006); what is new here is a reason for them. It is the first axiom whose value is not a count or a
 fraction, and it was found while aiming at a target, so if accepted it carries a forced-fit flag until a check it
 was not aimed at passes.**
 
@@ -2464,13 +2464,13 @@ quarter-turn, each nudging the tip across by a small share of the arm, the share
 ends up is one radian, so the radian comes out of the rule instead of being put in.
 
 **Result. The radian falls out: 64 small meetings walking one arm's length point the hand in a direction whose
-cosine is inside cos 1's bracket, 0.5403 to 0.5404, with the arm stretched by under 1.6%
+cosine is inside cos 1's bracket, 0.5403 to 0.5404, with the arm stretched by under 0.8%
 (`tangent_walk_lands_on_cos_one`, choice-free, whole numbers only), and finer meetings close in on one radian as a
 constructive real ([tick_walk.py](tick_walk.py)). Rounds 48 and 49 still follow: nine shares of the turn and a hop of
 two give 2/9 of a radian in the limit, and inside the leptons' band from 270 meetings per tick on. On the forced-fit
 question, the rewording reframes rather than removes it: a walk of one arm is the one ratio that needs no number, and
 every other simple ratio misses, but choosing it is still what hits the target, so the proposal stays on the branch
-until a check it was not aimed at passes.**
+until a check it was not aimed at passes.** The 2/9 phase and the tau mass it gives were noticed earlier in Koide's formula (Koide 1982; Brannen 2006); what is new here is a reason for them.
 
 ![Left: in one tick the hand's tip walks one arm's length, in 8 and in 64 small steps; the hand ends near one radian.
 Middle: the turn after n small meetings closing in on one radian; the leptons' phase stays in its band from 270 on.
@@ -2480,7 +2480,7 @@ Right: other walk-to-arm ratios; only a walk of one arm gives the leptons' phase
     distance equal to the hand's length. No number is in it.
     *Picture:* the left panel.
 206. **The radian comes out.** n meetings, each the operation at the quarter-turn with size 1/n, put the hand at
-    (1 + i/n)ⁿ; the walked length is n × 1/n = one arm exactly. For n = 64 the direction's cosine is between 0.5403 and
+    (1 + i/n)ⁿ; the steps add to n × 1/n = one arm, while the arm itself stretches by under 0.8% at n = 64. For n = 64 the direction's cosine is between 0.5403 and
     0.5404 and the arm's size between 1 and 1.016 (`tangent_walk_lands_on_cos_one`). The turn is n·arctan(1/n),
     between 1 − 1/(3n²) and 1, so it closes in on one radian ([tick_walk_output.txt](tick_walk_output.txt)).
     *Picture:* the middle panel.
@@ -2594,7 +2594,7 @@ nothing else, and axiom 8 could be reworded as that principle.
 The question: round 53 found that one principle, moving as much as staying, gives the leptons' 2/3 when added and
 their 2/9 when compounded, and left which is which as a reading. Can the dials decide it?
 
-**Result. Yes, up to one reading that is axiom 1's own: the dial decides, not the reading. Two meetings of x land
+**Result. For the leptons, the dial decides, not the reading, up to one reading that is axiom 1's own; round 55 later found the rule fails for the quarks. Two meetings of x land
 where one meeting of 2x does, for every x, exactly on dial 0 (`chunk_free_iff_dial_zero`); on any other dial the
 second meeting picks up the pair-pick term k·x·x, the share that remembers the first. So the principle needs only one
 reading, a walk as long as the arm, and the dial does the rest: on the dial-0 turn the walk is the same straight line
@@ -2642,64 +2642,58 @@ or showed why quarks leave it (a guess: the weak force reads quarks as mixtures 
 generations are not plain alternatives), the rule would pass a check it was not aimed at, the test axiom 8 is waiting
 for. Axiom 8 could then be reworded as the one principle with no choice of reading left in it.
 
-## Round 55: testing the quarks (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+## Round 55: testing the quarks on Koide's cone (Dec 20, 2026; rerun with current masses Dec 21, 2026)
 
-The question: round 54's rule says every family of three generations, read as alternatives on dial 0, sits on the
-45° cone (Koide's 2/3). Round 54 checked the quarks with masses quoted at mixed scales, which mixes QCD's running into
-the check. Do the quarks sit on the cone when the check is made without that?
+The question: the charged leptons sit on Koide's cone, Q = 2/3, their square-root masses at 45° to the diagonal (round
+52). Does the rule "every family of three generations sits on Koide's cone" hold for the quarks?
 
-**The test, fixed before computing (committed on its own before any number below was worked out).**
+**The test, fixed before computing (committed on its own, Dec 20, before any number below was worked out).**
 
 1. *What the theory counts.* The theory has no count of its own for a quark's mass: every page that uses quark masses
-   takes them from outside (page 4.4.1 lists them as outside inputs). So the test cannot use the theory's own masses;
-   it uses the nearest thing that leaves out the scale at which masses are quoted.
+   takes them from outside (page 4.4.1 lists them as outside inputs). So the test uses the nearest thing that leaves
+   out the scale at which masses are quoted.
 2. *Why the scale can be left out.* The cone test reads only how the three square-root masses lean against the
-   diagonal, so multiplying all three masses of a family by one common number leaves it unchanged (to be proved in
-   Lean in this round). In the MS-bar scheme, moving the scale multiplies every quark mass by the same factor (the
-   mass's running does not depend on which quark it is, only on how many are active), so masses of one family taken
-   at one common scale give the same answer at every common scale. The test uses masses at one common scale, from a
-   single published table or from published ratios at a common scale. This leaves QCD's running out; it does not leave
-   out QCD's inference of the masses themselves, so the comparison stays unproven.
+   diagonal, so multiplying all three masses of a family by one common number leaves it unchanged
+   (`cone_test_scale_free`). In the MS-bar scheme, moving the scale multiplies every quark mass by the same factor (the
+   mass's running does not depend on which quark it is, only on how many are active), and a mass is its Yukawa coupling
+   times one common factor, so values of one family at one common scale give the same answer at every common scale.
+   This leaves QCD's running out; it does not leave out QCD's inference of the masses themselves, so the comparison
+   stays unproven.
 3. *The reading.* All three square roots positive, as for the charged leptons. Down-type family d, s, b; up-type
    family u, c, t.
 4. *Pass and fail.* A family passes if 2/3 lies inside the range of Koide's quotient that the quoted uncertainties
    allow; it fails if 2/3 lies outside that range.
 5. *Not the test.* Readings with a negative square root, or families that mix up- and down-type quarks (as in
-   published variants), give more chances to land near 2/3. They may be shown afterwards, marked as looking elsewhere,
-   and do not count as a pass.
-6. *What was already known before computing.* Round 54's mixed-scale figures (0.7313 and 0.8488) were already seen;
-   this test changes the scale reading, not the pass mark.
+   published variants), give more chances to land near 2/3; they do not count either way.
+6. *What was already known before computing.* An earlier check with masses quoted at mixed scales gave 0.7313 and
+   0.8488. The test was first run on Dec 20 with an older table (Xing, Zhang and Zhou 2008: 0.7456 and 0.8886) and rerun
+   on Dec 21 with current values, as below; the verdict is the same.
 
-**Result. Both quark families fail the test.** At one common scale (the Z mass, from one published table, Xing, Zhang
-and Zhou 2008), the down-type quarks give Q = 0.7456, between 0.7158 and 0.7805 within the quoted uncertainties, and
-the up-type quarks Q = 0.8886, between 0.8807 and 0.8969; 2/3 lies outside both ranges. Taken at the top mass instead,
-the same table gives 0.7461 and 0.8883, the same within rounding, as `cone_test_scale_free` says it must. So the
-mixed scales were not what kept the quarks off the cone in round 54: at one common scale they sit further off it, at
-48.0° and 52.2° to the diagonal against the rule's 45° ([quark_test.py](quark_test.py)).
+**Result. Both quark families fail, and they also miss each other.** With the MS-bar Yukawa couplings at the Z mass
+from Particle Data Group 2024 inputs (Antusch, Hinze and Saad 2025), the down-type quarks give Q = 0.7478, between
+0.7461 and 0.7495 within the quoted uncertainties, and the up-type quarks Q = 0.8876, between 0.8866 and 0.8887; 2/3
+lies outside both, at 48.1° and 52.2° to the diagonal against the cone's 45° ([quark_test.py](quark_test.py)). The two
+ranges do not overlap, so no rule that gives every quark family the same shape can fit both: whatever puts quarks
+where they sit has to tell up-type from down-type quarks.
 
 ![Koide's quotient with its uncertainty range for each family against the cone's 2/3: the charged leptons on it, the
-down-type quarks at 0.7456 and the up-type at 0.8886 at the Z mass, and the same two at the top mass, unchanged](figures/quark_test.png)
+down-type quarks at 0.7478 and the up-type quarks at 0.8876, apart from each other](figures/quark_test.png)
 
 221. **The scale drops out.** Multiplying a family's square-root masses by one number c multiplies Koide's test
-    quantity by c², so a family never moves on or off the cone with the scale (`cone_test_scale_free`). The table's two
-    rows agree: 0.7456 and 0.7461, 0.8886 and 0.8883 ([quark_test_output.txt](quark_test_output.txt)).
-222. **The test.** Down-type d, s, b: Q = 0.7456 (0.7158 to 0.7805), fails. Up-type u, c, t: Q = 0.8886
-    (0.8807 to 0.8969), fails.
+    quantity by c², so a family never moves on or off the cone with the scale (`cone_test_scale_free`).
+222. **The test.** Down-type d, s, b: Q = 0.7478 (0.7461 to 0.7495), fails. Up-type u, c, t: Q = 0.8876 (0.8866 to
+    0.8887), fails ([quark_test_output.txt](quark_test_output.txt)).
     *Picture:* the dark dots and shaded ranges against the dashed line.
-223. **Not the test.** With a negative root or a mixed family (−d, s, b; −u, c, t; s, c, b; −s, c, b; c, b, t) none
-    lands on 2/3 at this scale either; these gave more chances and do not count either way.
+223. **The families apart.** The two ranges are 0.137 apart in Q, so a shape shared by both families cannot fit both.
 
-**Misses kept.** *The rule fails its first check from outside.* As stated in round 54, that every family of three
-generations read as alternatives sits on the 45° cone, it is contradicted by both quark families, unless the quoted
-quark masses, which are inferred through QCD (unproven here), are far from what the theory's own count would give.
-The axiom 8 proposal was waiting for a check it was not aimed at; this one fails, so the proposal stays on the branch
-as it is.
+**Misses kept.** *The rule fails for the quarks*, with quark masses inferred through QCD (unproven here). Only the
+charged leptons are on the cone.
 
 **What it could become.** Two ways on, each with a cost. *Narrow the rule to free states:* a quark is never seen
 alone, so its mass may never be read as one part of a state of alternatives (a guess). Narrowing a rule just after it
 fails is the shape of a forced fit and would be flagged as one, unless the narrowing comes out of the theory on its
-own, for instance from a count of what confinement does to the reading. *Give the theory its own count of a quark's
-mass:* then the test could be made without QCD's inference at all; nothing in the repo does this yet.
+own. *Give the theory its own count of a quark's mass:* then the test could be made without QCD's inference at all,
+and, since the families sit apart, that count would need something that tells up-type from down-type quarks.
 
 ## Round 56: the theory's own count of a quark's mass (Dec 20, 2026; with the axiom 8 proposal, on a branch)
 
@@ -2722,21 +2716,21 @@ theory itself say a family of quarks should look like, and does that pass where 
    quarter-turn dial: the walk as long as the arm curls to one radian instead of 45°. No other reading is tried in
    this round.
 4. *Pass and fail.* A reading passes for a family if its Q lies inside round 55's range for that family (down-type
-   0.7158 to 0.7805, up-type 0.8807 to 0.8969). The theory's count passes only if one reading passes for both families.
+   0.7461 to 0.7495, up-type 0.8866 to 0.8887, after round 55's rerun). The theory's count passes only if one reading passes for both families.
 5. *What was known before computing.* Round 55's quotients for both families were known, and so were the angles they
-   give (48.0° and 52.2°). The readings above come from pieces already in the repo, not from those numbers.
+   give (48.0° and 52.2°; 48.1° and 52.2° after the rerun). The readings above come from pieces already in the repo, not from those numbers.
 
 **Result. The count fails: no reading passes for either family.** Colour read as alternatives (R1), summed over
 colour (R2) or as a process (R3) leaves each generation's masses scaled by one common factor or untouched, so the
 family stays on the 45° cone, Q = 2/3, below both quark ranges. Read inside a quark-antiquark pairing (R4), the walk
 curls to one radian, Q = 1.1418, above both ([quark_count.py](quark_count.py)). The sharper finding is structural:
-the down-type range (0.7158 to 0.7805) and the up-type range (0.8807 to 0.8969) do not overlap, and every reading the
+the down-type range (0.7461 to 0.7495) and the up-type range (0.8866 to 0.8887) do not overlap (round 55), and every reading the
 theory has treats up-type and down-type quarks alike, because the theory does not yet count a quark's charge. So no
 count of this kind can pass, however colour or pairing is read: the theory's own count of quark masses needs a piece
 that tells the two families apart.
 
 ![One axis, the angle of a family's square-root masses to the diagonal: the readings R1 to R3 at 45° with the leptons,
-R4 at one radian, 57.30°, and the down-type (47.0° to 49.2°) and up-type (52.0° to 52.4°) quark ranges between them,
+R4 at one radian, 57.30°, and the down-type (48.06° to 48.17°) and up-type (52.18° to 52.23°) quark ranges between them,
 apart from each other](figures/quark_count.png)
 
 224. **Colour leaves the cone alone.** Three colours as alternatives of each generation, or summed per generation,
@@ -2745,14 +2739,14 @@ apart from each other](figures/quark_count.png)
     ([quark_count_output.txt](quark_count_output.txt)).
 225. **Pairing curls the walk.** A quark read inside a pairing with an antiquark is a pair pick, so by round 54's rule
     its family's state compounds, and the walk of one arm ends at one radian: R4, Q = 1.1418.
-226. **The two families need different shapes.** The quarks need 47.0° to 49.2° (down-type) and 52.0° to 52.4°
+226. **The two families need different shapes.** The quarks need 48.06° to 48.17° (down-type) and 52.18° to 52.23°
     (up-type), between the two readings and apart from each other; a reading that treats the families alike can meet
     at most one, and these four meet neither.
     *Picture:* the two red bands sit between the blue lines and do not touch.
 
 **Misses kept.** *All four readings fail*, and the test was fixed before computing. *The families differ*, so the
 next piece has to tell them apart; the one thing the theory could use, a quark's charge, is not yet derived (page
-4.4.29.11.1 found a held quark carrying 5/6 of the electron's charge, not the 2/3 or 1/3 of the known up-type and
+4.4.29.11 found a held quark carrying 5/6 of the electron's charge, not the 2/3 or 1/3 of the known up-type and
 down-type quarks).
 
 **What it could become.** If the theory derived the quarks' charges, a count could read charge into the balance of a
@@ -2760,10 +2754,10 @@ family's moving and staying parts and be tested against these two ranges. That i
 the rule for how charge enters would have to be fixed from the theory before the comparison, with the two targets
 already known and said so.
 
-## Round 57: deriving the charges (Dec 20, 2026; with the axiom 8 proposal, on a branch)
+## Round 57: deriving the charges (Dec 20, 2026)
 
-The question: round 56 found that up-type and down-type quarks need different shapes, and that the theory has nothing
-yet to tell them apart; a quark's charge would. Can the theory derive the charges?
+The question: the quark families sit apart (round 55), so anything that places them has to tell up-type from
+down-type quarks; a quark's charge would. Can the theory derive the charges?
 
 **How charge enters, fixed before comparing (committed on its own before any comparison below).** The targets are
 already known and were known before these rules were written: the electron's charge is −1, the neutrino's 0, the
@@ -2771,28 +2765,30 @@ down-type quark's −1/3 and the up-type quark's +2/3, and quarks come in three 
 
 1. *The cell.* A state is a filling of round 44's three colour slots: each slot filled or empty (axiom 1a, a pick from
    a collection of three), eight fillings in all.
-2. *Charge adds over the slots.* Charge is a state's part-by-part total, so by round 54's rule it adds (dial 0): the
-   charge of a filling is the sum of its filled slots' charges.
+2. *Charge adds over the slots (assumed).* The charge of a filling is the sum of its filled slots' charges. This is an
+   assumption of this round, not derived here.
 3. *Every slot carries the same charge.* The clock and shift move any slot to any other (round 44's shift X cycles
    the three slots), so a quantity they keep is the same in every slot, as in round 49.
 4. *The unit.* The filling with all three slots filled is the electron, charge −1. This sets the unit (one measured
-   charge, as the mass scale is measured) and is the only input; nothing else is chosen.
+   charge, as the mass scale is measured).
 5. *Colour.* A filling is colourless when the shift leaves it unchanged, and coloured when the shift moves it; a
    coloured filling comes with the fillings the shift moves it to.
 6. *Pass and fail.* The rules pass if the fillings give exactly the known charges with the known colour counts: one
-   colourless state of charge 0, three coloured states of charge −1/3, three coloured of −2/3 (whose opposites, the
-   antiparticles, have +2/3, the up-type quark), and one colourless state of −1. Any other count or charge fails.
+   colourless state of charge 0, three coloured states of charge −1/3, three coloured of −2/3 (whose opposites have
+   +2/3, the up-type quark's charge), and one colourless state of −1. Any other count or charge fails.
 
-**Result. The rules pass: the three colour slots give one generation's charges and colour counts exactly.** Of the
-eight fillings, one is empty (charge 0, colourless: the neutrino), three fill one slot (−1/3, three colours: the
-down-type quark), three fill two (−2/3, three colours: the anti-up-type quark, so the up-type quark has +2/3) and one
-is full (−1, colourless: the electron) (`slot_fillings_by_size`, [charges.py](charges.py)). That each slot carries a
-third follows from the shift keeping the charge (`slot_charge_is_a_third`), and that the coloured states are exactly
-the ones with a fraction of a charge follows from the shift leaving only the empty and full fillings alone
-(`shift_fixes_iff_empty_or_full`, `coloured_fillings_come_in_threes`). The one input is the electron's charge as the
-unit. The pattern is known: it is the rishon model's (Harari and Shupe, 1979) and the number-operator reading of
-Furey (2015); what is ours is getting the third from the slots' symmetry (rounds 44 and 49) and the adding from
-round 54's rule, all in whole numbers in Lean.
+**Result. The rules pass: the three colour slots give the known charges and colour counts, a known pattern derived
+here.** Of the eight fillings, one is empty (charge 0, colourless: the neutrino's charge), three fill one slot (−1/3,
+three colours: the down-type quark's), three fill two (−2/3, three colours: the opposite of the up-type quark's +2/3)
+and one is full (−1, colourless: the electron's) (`slot_fillings_by_size`, [charges.py](charges.py)). That the
+coloured states are exactly the ones with a fraction of a charge follows from the shift leaving only the empty and full
+fillings alone (`shift_fixes_iff_empty_or_full`, `coloured_fillings_come_in_threes`); that each slot carries a third
+(`slot_charge_is_a_third`) is near-trivial once every slot carries the same charge and the three add to −1. The eight
+states are not one generation: they mix particles and antiparticles (the two-slot fillings are anti-up-type quarks)
+and carry no handedness or weak charge. The pattern is known: it is the rishon model's (Harari and Shupe, 1979) and
+Furey's number-operator reading (2015); what is ours is getting the third from the slots' symmetry (rounds 44 and 49)
+in whole numbers in Lean. It supersedes the braided-strand count on page 4.4.29.11, whose held quark carried 5/6 of
+the electron's charge.
 
 ![Four columns by how many of three colour slots are filled: one empty triangle (charge 0, neutrino, colourless),
 three triangles with one dot (−1/3, down-type quark, three colours), three with two dots (−2/3, anti-up-type quark),
@@ -2806,74 +2802,59 @@ one full triangle (−1, electron, colourless)](figures/charges.png)
     (`coloured_fillings_come_in_threes`).
     *Picture:* the single triangles at the ends, the stacks of three in the middle.
 229. **A third per slot.** A charge the shift keeps, totalling the electron's −1 over the three slots, is −1/3 in each
-    (`slot_charge_is_a_third`), so a filling with j filled carries −j/3 ([charges_output.txt](charges_output.txt)).
-230. **The families now differ.** Up-type and down-type quarks fill two slots and one, so round 56's count has a
-    derived number that tells them apart.
+    (`slot_charge_is_a_third`, near-trivial), so a filling with j filled carries −j/3
+    ([charges_output.txt](charges_output.txt)).
+230. **The families now differ.** Up-type and down-type quarks fill two slots and one, so a count of quark masses has a
+    derived number that tells them apart (round 58).
 
 **Misses kept.** *The targets were known.* The charges 2/3 and 1/3 and the colour counts were known before the rules
-were fixed; the rules use only pieces already in the theory, but the pattern is known physics, so this is a
-derivation of a known pattern, not a prediction. *Readings.* That a state is a filling of the colour slots, and that a
-filling of two slots is the antiparticle of the up-type quark rather than the particle, are readings. *Only one
-generation's charges:* the fillings say nothing yet about which generation, or about mass.
+were fixed, and the pattern is known physics, so this is a derivation of a known pattern, not a prediction.
+*Readings and an assumption.* That a state is a filling of the colour slots, and that a filling of two slots is the
+anti-up-type quark rather than the up-type quark, are readings; that charge adds over the slots is assumed. *Not a
+generation:* no handedness, no weak charge, nothing about which generation or about mass.
 
-**What it could become.** With charge derived, round 56's count can read the filled slots into the balance of a
-family's moving and staying parts. The two families need about 48° and 52°, and those targets are known, so the rule
-for how the filled slots enter would have to be fixed from the theory before the comparison.
+**What it could become.** If the adding were derived rather than assumed, the charges would rest on the slots alone. A
+count of quark masses can now read the filled slots into a family's shape; round 58 tries four such rules.
 
-## Round 58: the charges in the quark mass count (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+## Round 58: the charges in the quark mass count (Dec 21, 2026)
 
 The question: round 57 gave the quarks charges from three colour slots, so up-type and down-type quarks now differ
 in a derived number. Read into the family's shape, do the charges put each quark family where it sits, and keep the
 leptons on the cone?
 
 **The rules, fixed before comparing (committed on their own before any comparison below).** The shape is read as
-t = (moving part / staying part)² of a family's square-root masses, t = 1 on the 45° cone. Known before the rules
-were written: the leptons sit at t = 1; round 56's ranges are t = 1.147 to 1.341 (down-type) and 1.642 to 1.691
-(up-type). A filling with j of the three slots filled is itself an arrow in the slots, with staying part squared
-s = j²/3 and moving part squared m = j(3 − j)/3 (round 52's split applied to the slots); its charge is q = −j/3 (round
-57). The electron is j = 3, the down-type quark j = 1, and the up-type quark the opposite of j = 2 (q = +2/3, the
-same s and m). No number is chosen; these four rules are the only ones tried:
+t = (moving part / staying part)² of a family's square-root masses, t = 3Q − 1, t = 1 on the 45° cone. Known before the
+rules were written: the leptons sit at t = 1, and round 55's ranges. A filling with j of the three slots filled is
+itself an arrow in the slots, with staying part squared s = j²/3 and moving part squared m = j(3 − j)/3 (round 52's
+split applied to the slots); its charge is q = −j/3 (round 57). The electron is j = 3, the down-type quark j = 1, and
+the up-type quark the opposite of j = 2 (q = +2/3, the same s and m). No number is chosen; these four rules are the
+only ones tried:
 
 1. *S1, colour's moving part adds to the moving side, in the full cell's units:* t = 1 + m/3.
 2. *S2, colour's own balance adds:* t = 1 + m/s.
 3. *S3, the uncharged share of the cell adds to the moving side:* t = 1 + (1 − |q|).
 4. *S4, the charge's distance from the electron's adds, in the full cell's units:* t = 1 + (q − q_e)/3, q_e = −1.
 
-*Pass and fail.* A rule passes if it gives the leptons t = 1 and puts both quark families inside their ranges. Each
-rule gives the leptons t = 1 by construction (the electron's colour part has no moving part and its charge is q_e),
-so the test is on the quarks.
+*Pass and fail.* A rule passes if it gives the leptons t = 1 and puts both quark families inside round 55's ranges.
+Each rule gives the leptons t = 1 by construction, so the test is on the quarks.
 
-**Result. No rule passes, but the charges put the families in the right order.** Two rules land the down-type
-quarks in range (S1 and S4, t = 11/9) and none lands the up-type quarks, so the count fails
-([charge_count.py](charge_count.py)). What the charges do show, after the test and not counted: the families' shapes
-are not set by the size of the charge (the electron, with the largest charge, has the smallest shape), but they rise
-with the signed charge, −1, −1/3, +2/3, in order. A straight line through the leptons, t = 1 + c·(q + 1), fits both
-quark families for c between 0.385 and 0.415; the nearest rule with no chosen number, S4, has c = 1/3 and misses the
-up-type quarks. So the charge is the right variable and the slope is what is missing: a slope picked to fit would be a
-forced fit, and the theory would have to give it.
+**Result. No rule passes; none places either quark family.** With round 55's ranges, t = 1.2383 to 1.2485 (down-type)
+and 1.6598 to 1.6661 (up-type), the four rules give 11/9, 3, 5/3 and 11/9 for the down-type quarks and 11/9, 3/2, 4/3
+and 14/9 for the up-type quarks, all outside ([charge_count.py](charge_count.py)). This bounds these four rules only.
 
-![The family shape t against the derived charge: the leptons at charge −1 and t = 1, the down-type range at −1/3, the
-up-type range at +2/3; the four rules as blue markers, two inside the down-type range and none inside the up-type
-range; a grey band, a straight line through the leptons with slope 0.385 to 0.415, passing through both ranges, shown
-as what the theory would have to derive](figures/charge_count.png)
+![The family shape t against the charge: the leptons at charge −1 and t = 1, the down-type range at −1/3, the up-type
+range at +2/3; the four rules as blue markers, none inside either range](figures/charge_count.png)
 
 231. **The four rules.** S1: 11/9 and 11/9. S2: 3 and 3/2. S3: 5/3 and 4/3. S4: 11/9 and 14/9 (down-type and
-    up-type); the up-type range is 1.642 to 1.691, so all fail
+    up-type), against 1.2383 to 1.2485 and 1.6598 to 1.6661: all fail
     ([charge_count_output.txt](charge_count_output.txt)).
     *Picture:* the blue markers against the red ranges.
-232. **Not the size of the charge.** The electron (|q| = 1) sits at t = 1, below both quark families (|q| = 1/3 and
-    2/3), so no rule that only rises or only falls with the size of the charge can pass.
-233. **The signed charge orders them.** −1, −1/3, +2/3 go with t = 1, about 1.24, about 1.67; a line through the
-    leptons needs slope 0.385 to 0.415 for both quark families. S4's 1/3 is close and below.
-    *Picture:* the grey band.
 
-**Misses kept.** *All four rules fail*, fixed before comparing. *The line is not a result:* its slope is read off the
-targets, the down-type range is wide (it alone allows 0.22 to 0.51), and the up-type range alone fixes the slope, so
-the line says little beyond the order. *The masses compared with are round 55's,* inferred through QCD.
+**Misses kept.** *All four rules fail*, fixed before comparing. *The masses compared with are round 55's,* inferred
+through QCD.
 
-**What it could become.** A slope the theory gives, between 0.385 and 0.415, would put both quark families where they
-sit, with the leptons on the cone. The rules tried here give 1/3 at best. Finding where such a slope could come from,
-with the rule fixed before comparing and the range already known, is the next step if this line is followed.
+**What it could become.** A rule the theory gives for how the filled slots enter a family's shape, fixed before
+comparing, could be tested against these two ranges; the four tried here are ruled out.
 
 ## Round 59: do the quarks set the leptons' phase? (Dec 21, 2026; with the axiom 8 proposal, on a branch)
 
@@ -2928,8 +2909,6 @@ of a radian, 12.73°, in the leptons' band, while one straight step gives 12.53�
     *Picture:* the green arc against the dashed red line.
 236. **Opposing turns.** T2 (up against reversed down) is the same meeting and gives 2/9. T1 (crossing hands, +2/3 and
     −1/3 of a turn per tick) crosses at 0, 1/3 and 2/3 of a turn, the ring's three 120° places, not 2/9.
-237. **Noticed, not counted.** Round 58's best slope, 1/3, times (1 + 2/9) is 11/27 = 0.4074, inside the 0.385 to
-    0.415 the quarks need. Found by looking with both targets known; kept as a coincidence, not a result.
 
 **Misses kept.** *A new step:* nothing in the theory yet says the electron's tick is the meeting of its quark-shaped
 pieces, so the 2/9 here is read in, not derived: a forced fit. *Two routes to one number:* round 49's two ninth-steps
@@ -3197,17 +3176,16 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section AW (round 54, with the proposal, on a branch): whole numbers; that the generations are alternatives (axiom
   1b's side pick) is a reading; the quark masses are unproven (inferred through QCD, quoted at mixed scales); the
   angles and quotients in split.py are floating point.
-- Section AX (round 55, with the proposal, on a branch): whole numbers; the quark masses are one published table's
-  MS-bar values (Xing, Zhang and Zhou 2008), inferred through QCD, so the comparison is unproven; that MS-bar running
-  multiplies every quark mass by one common factor is taken from QCD, not derived here; quark_test.py is floating
-  point.
+- Section AX (round 55): whole numbers; the quark values are MS-bar Yukawa couplings at the Z mass from Particle
+  Data Group 2024 inputs (Antusch, Hinze and Saad 2025), inferred through QCD, so the comparison is unproven; that
+  MS-bar running multiplies every quark mass by one common factor is taken from QCD, not derived here; quark_test.py
+  is floating point.
 - Round 56 (with the proposal, on a branch; no new Lean): the four readings are the only ones tried; the quark ranges
   are round 55's, so the comparison stays unproven; quark_count.py is floating point.
-- Section AY (round 57, with the proposal, on a branch): whole numbers; a state as a filling of the three colour slots,
-  and two filled slots as the anti-up-type quark, are readings; the electron's charge is the one measured input.
-- Round 58 (with the proposal, on a branch; no new Lean): the four rules are the only ones tried; the ranges are
-  round 56's, from masses inferred through QCD; the straight line is read off the targets and not counted;
-  charge_count.py works in exact fractions.
+- Section AY (round 57): whole numbers; that charge adds over the slots is assumed; a state as a filling of the three
+  colour slots, and two filled slots as the anti-up-type quark, are readings; the electron's charge is the unit.
+- Round 58 (no new Lean): the four rules are the only ones tried; the ranges are round 55's, from masses inferred
+  through QCD; charge_count.py works in exact fractions.
 - Section AZ (round 59, with the proposal, on a branch): whole numbers; the electron's tick read as the meeting of its
   two quark-shaped pieces is a reading chosen with 2/9 known (forced fit); the walk reading is axiom 8's proposal;
   quark_phase.py works in exact fractions except the straight-step angle.
@@ -3411,14 +3389,13 @@ and the four-pairing comparison. Known (round 54): x ◯ x = 2x + kx² is the de
 is standard; the quark masses are the Particle Data Group's quoted values (2024). Ours: reading the split between
 adding and compounding as the dial, with the generations on dial 0 as side picks, and the quark check of that rule. Known (round 55): Koide's quotient is unchanged by a common factor (it is a ratio), and that quark masses
 miss 2/3 is widely noted in the literature on Koide's relation. Ours: the test fixed before
-computing as the outside check of round 54's rule, and its failure kept as a bound. Ours (round 56): the four
+computing, its failure for both families and the finding that the two families sit apart, kept as a bound. Ours (round 56): the four
 readings of colour and pairing fixed before computing, their failure, and the finding that the two quark families
 need different shapes, which a count blind to charge cannot give. Known (round 57): the charges
 0, −1/3, −2/3, −1 as one, two or three of three equal shares, with colour counts 1, 3, 3, 1, are the rishon model's
-(Harari and Shupe, 1979) and Furey's number-operator reading (2015). Ours: the third from the slots' symmetry and the
-adding from round 54's rule, in whole numbers in Lean. Ours (round 58): four rules reading the
-charges into the quark families' shapes, fixed before comparing, their failure, and the finding that the shapes rise
-with the signed charge, not its size. Known (round 59): 2/9 = (1/3)(2/3) is arithmetic.
+(Harari and Shupe, 1979) and Furey's number-operator reading (2015). Ours: the third from the slots' symmetry, in
+whole numbers in Lean, with the adding assumed. Ours (round 58): four rules reading the
+charges into the quark families' shapes, fixed before comparing, and their failure. Known (round 59): 2/9 = (1/3)(2/3) is arithmetic.
 Ours: the pair pick of the electron's two quark-shaped pieces as the leptons' phase (a forced fit), and the crossing
 of opposing charge turns at the ring's three places. Known (round 60): the Cabibbo angle and its value (Particle Data Group
 2024). Ours: the four twist readings fixed before comparing and their misses; not checked against the literature on
@@ -3432,6 +3409,8 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
 
 ## Sources
 
+- S. Antusch, K. Hinze and S. Saad, "Updated running quark and lepton parameters at various scales",
+  arXiv:2510.01312 (2025), Eq. (2.4) (round 55's quark values).
 - Particle Data Group, "Vud, Vus, the Cabibbo angle, and CKM unitarity", Review of Particle Physics (2024),
   |V_us| = 0.22431(85) (round 60's target).
 - Z.-z. Xing, H. Zhang and S. Zhou, "Updated values of running quark and lepton masses", Phys. Rev. D 77 (2008)
