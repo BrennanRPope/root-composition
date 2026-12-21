@@ -46,10 +46,11 @@ theorem sq_mod_four (n : Nat) : (n % 2 = 0 ∧ n^2 % 4 = 0) ∨ (n % 2 = 1 ∧ n
   obtain ⟨k, hk | hk⟩ : ∃ k, n = 2*k ∨ n = 2*k+1 := ⟨n/2, by constructive_linarith_cases⟩
   · left; subst hk
     have : (2*k)^2 = 4*(k*k) := by constructive_ring
-    rw [this]; omega
+    exact ⟨Nat.mul_mod_right 2 k, by rw [this]; exact Nat.mul_mod_right 4 _⟩
   · right; subst hk
     have : (2*k+1)^2 = 4*(k*k+k)+1 := by constructive_ring
-    rw [this]; omega
+    exact ⟨by rw [Nat.add_comm, Nat.add_mul_mod_self_left],
+      by rw [this, Nat.add_comm, Nat.add_mul_mod_self_left]⟩
 
 /-- A number divides its own square. -/
 theorem dvd_sq_self (n : Nat) : n ∣ n^2 := ⟨n, Nat.pow_two n⟩
@@ -59,23 +60,23 @@ theorem sq_of_coprime_mul {a b c : Nat} (hab : Nat.Coprime a b) (h : a * b = c^2
     ∃ k, a = k^2 := by
   rcases Nat.eq_zero_or_pos a with ha | ha
   · exact ⟨0, by simp [ha]⟩
-  obtain ⟨a', c', hco, ha', hc'⟩ := Nat.exists_coprime a c
-  have hg : 0 < Nat.gcd a c := Nat.gcd_pos_of_pos_left c ha
+  obtain ⟨a', c', hco, ha', hc'⟩ := WholeNumberFacts.exists_coprime a c
+  have hg : 0 < Nat.gcd a c := WholeNumberFacts.gcd_pos_of_pos_left c ha
   generalize Nat.gcd a c = g at ha' hc' hg
   subst ha' hc'
   have h1 : a' * b = c'^2 * g := by
     apply Nat.eq_of_mul_eq_mul_left hg
-    grind
-  have h2 : a' ∣ g := Nat.Coprime.dvd_of_dvd_mul_left (hco.pow_right 2) ⟨b, h1.symm⟩
+    rw [show g * (a' * b) = a' * g * b by constructive_ring, h]; constructive_ring
+  have h2 : a' ∣ g := WholeNumberFacts.Coprime.dvd_of_dvd_mul_left (WholeNumberFacts.Coprime.pow_right 2 hco) ⟨b, h1.symm⟩
   obtain ⟨t, rfl⟩ := h2
   have ha'pos : 0 < a' := Nat.pos_of_ne_zero (by intro h0; subst h0; simp at ha)
   have hb : b = c'^2 * t := by
     apply Nat.eq_of_mul_eq_mul_left ha'pos
-    grind
+    rw [h1]; constructive_ring
   have ht : t = 1 := by
     have d1 : t ∣ a' * (a' * t) := ⟨a' * a', by constructive_ring⟩
     have d2 : t ∣ b := ⟨c'^2, by rw [hb]; constructive_ring⟩
-    have := Nat.dvd_gcd d1 d2
+    have := WholeNumberFacts.dvd_gcd d1 d2
     rw [hab.gcd_eq_one] at this
     exact Nat.eq_one_of_dvd_one this
   subst ht
@@ -86,64 +87,85 @@ theorem sq_of_coprime_mul {a b c : Nat} (hab : Nat.Coprime a b) (h : a * b = c^2
 theorem pyth_param {a b c : Nat} (h : a^2 + b^2 = c^2) (ha : a % 2 = 1) (hab : Nat.Coprime a b) :
     ∃ m n, a + n^2 = m^2 ∧ c = m^2 + n^2 ∧ b = 2*m*n ∧ Nat.Coprime m n := by
   have hb : b % 2 = 0 ∧ c % 2 = 1 := by
-    rcases sq_mod_four a with ⟨_, h1⟩ | ⟨_, h1⟩ <;> rcases sq_mod_four b with ⟨_, h2⟩ | ⟨_, h2⟩ <;>
-      rcases sq_mod_four c with ⟨_, h3⟩ | ⟨_, h3⟩ <;> omega
+    have hm : (a^2 + b^2) % 4 = c^2 % 4 := by rw [h]
+    rw [Nat.add_mod] at hm
+    rcases sq_mod_four a with ⟨pa, h1⟩ | ⟨pa, h1⟩ <;> rcases sq_mod_four b with ⟨pb, h2⟩ | ⟨pb, h2⟩ <;>
+      rcases sq_mod_four c with ⟨pc, h3⟩ | ⟨pc, h3⟩ <;> rw [h1, h2, h3] at hm <;>
+      first | exact ⟨pb, pc⟩ | exact absurd hm (by decide) | (rw [pa] at ha; exact absurd ha (by decide))
   have hac : a ≤ c := (Nat.pow_le_pow_iff_left (n := 2) (by decide)).1 (by constructive_linarith)
-  obtain ⟨u, hu⟩ : ∃ u, c = a + 2*u := ⟨(c-a)/2, by omega⟩
+  obtain ⟨u, hu⟩ : ∃ u, c = a + 2*u := ⟨c/2 - a/2, by
+    have hle : a/2 ≤ c/2 := Nat.div_le_div_right hac
+    have e1 := Nat.sub_add_cancel hle
+    have e2 := Nat.mod_add_div c 2
+    have e3 := Nat.mod_add_div a 2
+    rw [hb.2] at e2; rw [ha] at e3
+    constructive_linarith⟩
   obtain ⟨w, hw⟩ : ∃ w, b = 2*w := ⟨b/2, by constructive_linarith_cases⟩
   subst hu hw
   have huv : u * (a + u) = w^2 := by
-    have : 4 * (u * (a+u)) = 4 * w^2 := by grind
+    have : 4 * (u * (a+u)) = 4 * w^2 := by
+      have h' := h
+      rw [show (a + 2*u)^2 = a^2 + 4 * (u * (a+u)) by constructive_ring,
+        show (2*w)^2 = 4 * w^2 by constructive_ring] at h'
+      exact (Nat.add_left_cancel h').symm
     constructive_linarith
   have hco : Nat.Coprime u (a+u) := by
     show Nat.gcd u (a+u) = 1
     have d1 : Nat.gcd u (a+u) ∣ a := by
-      have := Nat.dvd_sub (Nat.gcd_dvd_right u (a+u)) (Nat.gcd_dvd_left u (a+u))
+      have := Nat.dvd_sub (WholeNumberFacts.gcd_dvd_right u (a+u)) (WholeNumberFacts.gcd_dvd_left u (a+u))
       rwa [Nat.add_sub_cancel] at this
     have d2 : Nat.gcd u (a+u) ∣ (2*w)^2 := by
-      have e : (2*w)^2 = (u * (a+u)) * 4 := by grind
+      have e : (2*w)^2 = (u * (a+u)) * 4 := by rw [huv]; constructive_ring
       rw [e]
-      exact Nat.dvd_mul_right_of_dvd (Nat.dvd_mul_right_of_dvd (Nat.gcd_dvd_left _ _) _) _
-    have := Nat.dvd_gcd d1 d2
-    rw [(hab.pow_right 2).gcd_eq_one] at this
+      exact Nat.dvd_mul_right_of_dvd (Nat.dvd_mul_right_of_dvd (WholeNumberFacts.gcd_dvd_left _ _) _) _
+    have := WholeNumberFacts.dvd_gcd d1 d2
+    rw [(WholeNumberFacts.Coprime.pow_right 2 hab).gcd_eq_one] at this
     exact Nat.eq_one_of_dvd_one this
   obtain ⟨n, hn⟩ := sq_of_coprime_mul hco huv
-  obtain ⟨m, hm⟩ := sq_of_coprime_mul hco.symm (by rw [Nat.mul_comm]; exact huv)
+  obtain ⟨m, hm⟩ := sq_of_coprime_mul (WholeNumberFacts.Coprime.symm hco) (by rw [Nat.mul_comm]; exact huv)
   refine ⟨m, n, by constructive_linarith, by constructive_linarith, ?_, ?_⟩
   · have : w = m * n := sq_inj (by rw [← huv, hm, hn]; constructive_ring)
     rw [this]; constructive_ring
   · rw [hm, hn] at hco
-    exact (hco.symm.coprime_dvd_left (dvd_sq_self m)).coprime_dvd_right (dvd_sq_self n)
+    exact WholeNumberFacts.Coprime.coprime_dvd_right (dvd_sq_self n)
+      (WholeNumberFacts.Coprime.coprime_dvd_left (dvd_sq_self m) (WholeNumberFacts.Coprime.symm hco))
 
 /-- One step of Fermat's descent: a coprime solution of x⁴ + y⁴ = z² (x odd, y ≠ 0) yields a
     nonzero solution a⁴ + b⁴ = c² with c < z. -/
 theorem descent_step {x y z : Nat} (hx : x % 2 = 1) (hy : y ≠ 0) (hxy : Nat.Coprime x y)
     (h : x^4 + y^4 = z^2) : ∃ a b c, a ≠ 0 ∧ b ≠ 0 ∧ c < z ∧ a^4 + b^4 = c^2 := by
-  have hx2 : (x^2) % 2 = 1 := by rcases sq_mod_four x with ⟨_, _⟩ | ⟨_, _⟩ <;> omega
+  have hx2 : (x^2) % 2 = 1 := by
+    rcases sq_mod_four x with ⟨p, _⟩ | ⟨_, q⟩
+    · rw [p] at hx; exact absurd hx (by decide)
+    · rw [← Nat.mod_mod_of_dvd (x^2) (by decide : 2 ∣ 4), q]
   obtain ⟨m, n, h1, h2, h3, hmn⟩ :=
-    pyth_param (a := x^2) (b := y^2) (c := z) (by grind) hx2 (Nat.Coprime.pow 2 2 hxy)
+    pyth_param (a := x^2) (b := y^2) (c := z) (by rw [← h]; constructive_ring) hx2 (WholeNumberFacts.Coprime.pow 2 2 hxy)
   have hxn : Nat.Coprime x n := by
     show Nat.gcd x n = 1
     have d1 : Nat.gcd x n ∣ m^2 := by
       rw [← h1]
-      exact Nat.dvd_add (Nat.dvd_trans (Nat.gcd_dvd_left _ _) (dvd_sq_self x))
-        (Nat.dvd_trans (Nat.gcd_dvd_right _ _) (dvd_sq_self n))
-    have := Nat.dvd_gcd (Nat.gcd_dvd_right x n) d1
-    rw [(hmn.symm.pow_right 2).gcd_eq_one] at this
+      exact Nat.dvd_add (Nat.dvd_trans (WholeNumberFacts.gcd_dvd_left _ _) (dvd_sq_self x))
+        (Nat.dvd_trans (WholeNumberFacts.gcd_dvd_right _ _) (dvd_sq_self n))
+    have := WholeNumberFacts.dvd_gcd (WholeNumberFacts.gcd_dvd_right x n) d1
+    rw [(WholeNumberFacts.Coprime.pow_right 2 (WholeNumberFacts.Coprime.symm hmn)).gcd_eq_one] at this
     exact Nat.eq_one_of_dvd_one this
   obtain ⟨r, s, h4, h5, h6, hrs⟩ := pyth_param (a := x) (b := n) (c := m) h1 hx hxn
   subst h6
   have hy2 : y^2 = 4 * (m * (r * s)) := by rw [h3]; constructive_ring
-  have hyev : y % 2 = 0 := by rcases sq_mod_four y with ⟨_, _⟩ | ⟨_, _⟩ <;> omega
+  have hyev : y % 2 = 0 := by
+    rcases sq_mod_four y with ⟨p, _⟩ | ⟨_, q⟩
+    · exact p
+    · have h4 : y^2 % 4 = 0 := by rw [hy2]; exact Nat.mul_mod_right 4 _
+      rw [h4] at q; exact absurd q (by decide)
   obtain ⟨v, rfl⟩ : ∃ v, y = 2 * v := ⟨y/2, by constructive_linarith⟩
   have hv : m * (r * s) = v^2 := by
-    have : 4 * (m * (r * s)) = 4 * v^2 := by grind
+    have : 4 * (m * (r * s)) = 4 * v^2 := by rw [← hy2]; constructive_ring
     constructive_linarith_cases
-  have hmrs : Nat.Coprime m (r * s) := hmn.coprime_dvd_right (show r * s ∣ 2 * r * s from ⟨2, by constructive_ring⟩)
+  have hmrs : Nat.Coprime m (r * s) := WholeNumberFacts.Coprime.coprime_dvd_right (show r * s ∣ 2 * r * s from ⟨2, by constructive_ring⟩) hmn
   obtain ⟨c, hc⟩ := sq_of_coprime_mul hmrs hv
-  obtain ⟨e, he⟩ := sq_of_coprime_mul hmrs.symm (by rw [Nat.mul_comm]; exact hv)
+  obtain ⟨e, he⟩ := sq_of_coprime_mul (WholeNumberFacts.Coprime.symm hmrs) (by rw [Nat.mul_comm]; exact hv)
   obtain ⟨a, ha⟩ := sq_of_coprime_mul hrs he
-  obtain ⟨b, hb⟩ := sq_of_coprime_mul hrs.symm (by rw [Nat.mul_comm]; exact he)
+  obtain ⟨b, hb⟩ := sq_of_coprime_mul (WholeNumberFacts.Coprime.symm hrs) (by rw [Nat.mul_comm]; exact he)
   have hr0 : r ≠ 0 := by
     intro h0; subst h0; apply hy
     have : v = 0 := sq_inj (by rw [← hv]; simp)
@@ -174,36 +196,40 @@ theorem no_x4_y4_z2 (x y z : Nat) (hx : x ≠ 0) (hy : y ≠ 0) : x^4 + y^4 ≠ 
   intro h
   by_cases hco : Nat.Coprime x y
   · have hodd : x % 2 = 1 ∨ y % 2 = 1 := by
-      refine Classical.byContradiction fun hc => ?_
-      have h2 : 2 ∣ Nat.gcd x y :=
-        Nat.dvd_gcd (Nat.dvd_of_mod_eq_zero (by omega)) (Nat.dvd_of_mod_eq_zero (by omega))
-      rw [hco.gcd_eq_one] at h2
-      exact absurd (Nat.le_of_dvd (by decide) h2) (by decide)
+      rcases Nat.mod_two_eq_zero_or_one x with hx0 | hx1
+      · rcases Nat.mod_two_eq_zero_or_one y with hy0 | hy1
+        · exfalso
+          have h2 : 2 ∣ Nat.gcd x y :=
+            WholeNumberFacts.dvd_gcd (Nat.dvd_of_mod_eq_zero hx0) (Nat.dvd_of_mod_eq_zero hy0)
+          rw [hco.gcd_eq_one] at h2
+          exact absurd (Nat.le_of_dvd (by decide) h2) (by decide)
+        · exact Or.inr hy1
+      · exact Or.inl hx1
     rcases hodd with hx1 | hy1
     · obtain ⟨a, b, c, ha, hb, hc, habc⟩ := descent_step hx1 hy hco h
       exact ih c hc a b ha hb habc
-    · obtain ⟨a, b, c, ha, hb, hc, habc⟩ := descent_step hy1 hx hco.symm (by rw [← h]; constructive_ring)
+    · obtain ⟨a, b, c, ha, hb, hc, habc⟩ := descent_step hy1 hx (WholeNumberFacts.Coprime.symm hco) (by rw [← h]; constructive_ring)
       exact ih c hc a b ha hb habc
-  · obtain ⟨x', y', hco', hx', hy'⟩ := Nat.exists_coprime x y
+  · obtain ⟨x', y', hco', hx', hy'⟩ := WholeNumberFacts.exists_coprime x y
     have hd1 : Nat.gcd x y ≠ 1 := hco
     have hd0 : Nat.gcd x y ≠ 0 := by
-      intro h0; rw [h0] at hx'; exact hx (by simpa using hx')
+      intro h0; rw [h0] at hx'; exact hx (by rw [hx', Nat.mul_zero])
     generalize Nat.gcd x y = d at hx' hy' hd1 hd0
     subst hx' hy'
     have hdz : d^2 ∣ z :=
-      (Nat.pow_dvd_pow_iff (n := 2) (by decide)).1 ⟨x'^4 + y'^4, by rw [← h]; constructive_ring⟩
+      (WholeNumberFacts.pow_dvd_pow_iff (n := 2) (by decide)).1 ⟨x'^4 + y'^4, by rw [← h]; constructive_ring⟩
     obtain ⟨z', rfl⟩ := hdz
     have hd4 : 0 < d^4 := Nat.pow_pos (Nat.pos_of_ne_zero hd0)
-    have hx'0 : x' ≠ 0 := by intro h0; subst h0; simp at hx
-    have hy'0 : y' ≠ 0 := by intro h0; subst h0; simp at hy
+    have hx'0 : x' ≠ 0 := by intro h0; subst h0; exact hx (Nat.zero_mul d)
+    have hy'0 : y' ≠ 0 := by intro h0; subst h0; exact hy (Nat.zero_mul d)
     have heq : x'^4 + y'^4 = z'^2 := by
       apply Nat.eq_of_mul_eq_mul_left hd4
-      grind
+      rw [show d^4 * (x'^4 + y'^4) = (x' * d)^4 + (y' * d)^4 by constructive_ring, h]; constructive_ring
     have hz'0 : 0 < z' := by
       rcases Nat.eq_zero_or_pos z' with h0 | h0
       · subst h0
         have : 0 < x'^4 := Nat.pow_pos (Nat.pos_of_ne_zero hx'0)
-        simp at heq; constructive_linarith_cases
+        rw [Nat.zero_pow (by decide)] at heq; constructive_linarith_cases
       · exact h0
     have hlt : z' < d^2 * z' := by
       have : 4 ≤ d^2 := by

@@ -43,6 +43,7 @@
   LIBRARY NOTE: copied from statistics/lean/Statistics.lean (Nov 25) as Topics/Lean_7_2_8__Statistics.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Topics.Lean_0_3_1__E
@@ -370,9 +371,13 @@ theorem pw_neg_one_parity (x : Nat) : pw (-1 : Moves.Fraction) x = (if x % 2 = 0
   | succ n ih =>
     rw [pw, ih]
     by_cases h : n % 2 = 0
-    · have h' : ¬ (n + 1) % 2 = 0 := by omega
+    · have h' : ¬ (n + 1) % 2 = 0 := by
+        rw [WholeNumberFacts.succ_mod_two_of_mod_two_eq_zero h]; decide
       simp only [h, h', ↓reduceIte]; constructive_ring
-    · have h' : (n + 1) % 2 = 0 := by omega
+    · have h1 : n % 2 = 1 := match Nat.mod_two_eq_zero_or_one n with
+        | .inl h0 => absurd h0 h
+        | .inr h1 => h1
+      have h' : (n + 1) % 2 = 0 := WholeNumberFacts.succ_mod_two_of_mod_two_eq_one h1
       simp only [h, h', ↓reduceIte]; constructive_ring
 
 def pEven : NDist → Moves.Fraction

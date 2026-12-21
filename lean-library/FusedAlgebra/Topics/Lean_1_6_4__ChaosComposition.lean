@@ -19,6 +19,7 @@
   6. Doubling is dropping the leading binary digit: the shift on digit strings (the list `tail`).
 -/
 import FusedAlgebra.Topics.Lean_7_2_6__Dynamics
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Topics.Lean_1_6_1__OrderDial
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -105,7 +106,7 @@ theorem iter_msq_ne_wall (w : K) (h : 1 + w ≠ 0) (n : Nat) : 1 + iter msq n w 
   | succ n ih => exact msq_ne_wall _ ih
 
 /-- n steps of the logistic map at r = 4 are n steps of x ◯ x, folded. -/
-theorem logistic_iter_fold (w : K) (h : 1 + w ≠ 0) (n : Nat) :
+theorem logistic_iter_fold [IsCharP K 0] (w : K) (h : 1 + w ≠ 0) (n : Nat) :
     fold (iter msq n w) = iter logistic4 n (fold w) := by
   induction n with
   | zero => rfl
@@ -240,12 +241,47 @@ end Stretch
 
 /-! ## 6. Doubling is the shift on digit strings -/
 
+/-- Binary digit j of x (0 or 1), counted from the least significant: the last digit, and for j + 1 the digits of
+    x div 2. Read one halving at a time, so it is built by plain recursion; core Lean's `Nat.testBit` gives the same
+    digit but its lemmas reach choice through its bitwise definition. -/
+def binaryDigit : Nat → Nat → Nat
+  | x, 0 => x % 2
+  | x, j + 1 => binaryDigit (x / 2) j
+
+/-- Halving keeps the remainder by a power of two, one power down: (x mod 2^(M+1)) div 2 = (x div 2) mod 2^M. -/
+theorem mod_two_pow_succ_half (x M : Nat) : x % 2 ^ (M + 1) / 2 = x / 2 % 2 ^ M := by
+  have e2 : 2 ^ (M + 1) = 2 * 2 ^ M := by rw [Nat.pow_succ, Nat.mul_comm]
+  have hr : x % 2 ^ (M + 1) < 2 * 2 ^ M := e2 ▸ Nat.mod_lt x (Nat.pow_pos (by decide))
+  have hx : x = x % 2 ^ (M + 1) + 2 * (2 ^ M * (x / 2 ^ (M + 1))) := by
+    have h0 := (Nat.mod_add_div x (2 ^ (M + 1))).symm
+    have h1 : 2 ^ (M + 1) * (x / 2 ^ (M + 1)) = 2 * (2 ^ M * (x / 2 ^ (M + 1))) := by
+      rw [← Nat.mul_assoc, ← e2]
+    rw [h1] at h0; exact h0
+  have hhalf : x / 2 = x % 2 ^ (M + 1) / 2 + 2 ^ M * (x / 2 ^ (M + 1)) := by
+    conv => lhs; rw [hx]
+    exact Nat.add_mul_div_left _ _ (by decide)
+  rw [hhalf, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (WholeNumberFacts.div_lt_of_lt_mul hr)]
+
+/-- Below digit M, a number and its remainder by 2^M have the same binary digits. -/
+theorem binaryDigit_mod_two_pow : ∀ (j M x : Nat), j < M → binaryDigit (x % 2 ^ M) j = binaryDigit x j
+  | 0, M + 1, x, _ => by
+    show x % 2 ^ (M + 1) % 2 = x % 2
+    exact Nat.mod_mod_of_dvd x ⟨2 ^ M, by rw [Nat.pow_succ, Nat.mul_comm]⟩
+  | j + 1, M + 1, x, h => by
+    show binaryDigit (x % 2 ^ (M + 1) / 2) j = binaryDigit (x / 2) j
+    rw [mod_two_pow_succ_half]
+    exact binaryDigit_mod_two_pow j M (x / 2) (Nat.lt_of_succ_lt_succ h)
+
 /-- On N-digit binary fractions x/2ᴺ, doubling mod 1 moves every digit up one place: digit j + 1
     of D(x) is digit j of x (digits counted from the least significant). Read from the most
-    significant end, D drops the first digit: the list `tail`. -/
+    significant end, D drops the first digit: the list `tail`. Stated with `binaryDigit` and 2·x (until Dec 21, 2026
+    it used core Lean's `Nat.testBit` and the shift x <<< 1, which say the same). -/
 theorem doubling_shift (N j x : Nat) (hj : j + 1 < N) :
-    Nat.testBit ((x <<< 1) % 2 ^ N) (j + 1) = Nat.testBit x j := by
-  rw [Nat.testBit_mod_two_pow, Nat.testBit_shiftLeft]
-  simp [hj]
+    binaryDigit ((2 * x) % 2 ^ N) (j + 1) = binaryDigit x j :=
+  match N, hj with
+  | M + 1, hj => by
+    show binaryDigit ((2 * x) % 2 ^ (M + 1) / 2) j = binaryDigit x j
+    rw [mod_two_pow_succ_half, Nat.mul_div_cancel_left x (by decide)]
+    exact binaryDigit_mod_two_pow j M x (Nat.lt_of_succ_lt_succ hj)
 
 end CircleOp.ChaosComposition

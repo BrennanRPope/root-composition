@@ -28,6 +28,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 namespace AbstractAlgebra
 open CircleOp

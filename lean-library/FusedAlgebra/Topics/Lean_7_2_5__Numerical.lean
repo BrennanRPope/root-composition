@@ -233,7 +233,7 @@ theorem mpow_nonneg {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ n, 0 ≤ mpow u n
 
 /-- Higham's Lemma 3.1 in circle-operation form: n step errors of size at most u fold to at most
     (1 + u)ⁿ − 1 = u^(◯n). -/
-theorem theta_bound {u : Rat} (hu : 0 ≤ u) : ∀ (ds : List Rat), (∀ d ∈ ds, -u ≤ d ∧ d ≤ u) →
+theorem theta_bound {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ (ds : List Moves.Fraction), (∀ d ∈ ds, -u ≤ d ∧ d ≤ u) →
     -(mpow u ds.length) ≤ foldCirc ds ∧ foldCirc ds ≤ mpow u ds.length
   | [], _ => by simp only [foldCirc, List.length, mpow]; constructive_arith
   | d :: ds, h => by
@@ -248,22 +248,22 @@ theorem theta_bound {u : Rat} (hu : 0 ≤ u) : ∀ (ds : List Rat), (∀ d ∈ d
 -- `pow_nonneg_rat`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- (1 + u)ⁿ(1 − nu) ≤ 1 for u ≥ 0: the γₙ bound without division. -/
-theorem gamma_lift {u : Rat} (hu : 0 ≤ u) : ∀ n : Nat, (1 + u) ^ n * (1 - n * u) ≤ 1
-  | 0 => by rw [Rat.pow_zero]; constructive_arith
+theorem gamma_lift {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ n : Nat, (1 + u) ^ n * (1 - n * u) ≤ 1
+  | 0 => by rw [OrderedFieldFacts.pow_zero]; constructive_arith
   | n + 1 => by
     have ih := gamma_lift hu n
-    have hp := Moves.Limits.Gamma.X_pow_nonneg (by constructive_linarith : (0:Rat) ≤ 1 + u) n
-    rw [Rat.pow_succ]
-    have hsq := Rat.mul_nonneg hu hu
-    have step : (1 + u) * (1 - ((n + 1 : Nat) : Rat) * u) ≤ 1 - n * u := by
-      have hn : (0:Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
-      have := Rat.mul_nonneg (Rat.add_nonneg hn (by constructive_linarith : (0:Rat) ≤ 1)) hsq
-      push_cast; constructive_linarith
-    have := Rat.mul_le_mul_of_nonneg_left step hp
+    have hp := Moves.Limits.Gamma.X_pow_nonneg (by constructive_linarith : (0:Moves.Fraction) ≤ 1 + u) n
+    rw [OrderedFieldFacts.pow_succ]
+    have hsq := OrderedFieldFacts.mul_nonneg hu hu
+    have step : (1 + u) * (1 - ((n + 1 : Nat) : Moves.Fraction) * u) ≤ 1 - n * u := by
+      have hn : (0:Moves.Fraction) ≤ (n : Moves.Fraction) := OrderedFieldFacts.natCast_nonneg
+      have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.add_nonneg hn (by constructive_linarith : (0:Moves.Fraction) ≤ 1)) hsq
+      rw [OrderedFieldFacts.natCast_add, Lean.Grind.Semiring.natCast_one]; constructive_linarith
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left step hp
     constructive_linarith
 
 /-- γₙ: u^(◯n)·(1 − nu) ≤ nu, i.e. (1 + u)ⁿ − 1 ≤ nu/(1 − nu) whenever nu < 1. -/
-theorem gamma_bound {u : Rat} (hu : 0 ≤ u) (n : Nat) : mpow u n * (1 - n * u) ≤ n * u := by
+theorem gamma_bound {u : Moves.Fraction} (hu : 0 ≤ u) (n : Nat) : mpow u n * (1 - n * u) ≤ n * u := by
   have h := gamma_lift hu n
   rw [mpow_eq]; constructive_linarith
 

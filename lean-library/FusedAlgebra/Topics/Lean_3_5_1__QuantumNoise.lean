@@ -24,6 +24,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace QuantumNoise
 
@@ -46,7 +47,8 @@ theorem call_rule_gap (p q : Moves.Fraction) : circK (-1) p q - circK (-2) p q =
 
 /-- n stacked bit-flips: the chance of an odd number of flips P satisfies 1 − 2P = (1 − 2p)ⁿ. -/
 theorem stacked_bit_flips (p : Moves.Fraction) (n : Nat) : 1 - 2 * wpow (-2) p n = (1 - 2 * p) ^ n := by
-  have := wpow_lift (-2) p n; grind
+  have := wpow_lift (-2) p n
+  rw [show (1 - 2 * p) = 1 + (-2) * p by constructive_ring, ← this]; constructive_ring
 
 /-! ## 4. Pauli channels: the tetrahedron in the cube -/
 

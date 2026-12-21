@@ -79,7 +79,14 @@ def qlogNeg (m : Nat) (x : Moves.Fraction) : Moves.Fraction := (x⁻¹ ^ m - 1) 
 
 /-- Duality: ln_{2−q}(x) = −ln_q(1/x). -/
 theorem qlog_dual (m : Nat) (x : Moves.Fraction) : qlogNeg m x = -(qlogN m x⁻¹) := by
-  unfold qlogNeg qlogN; grind
+  unfold qlogNeg qlogN
+  by_cases hm : m = 0
+  · subst hm
+    have h0 : ((0 : Nat) : Moves.Fraction) = 0 := Lean.Grind.Semiring.natCast_zero
+    have hn : -(0 : Moves.Fraction) = 0 := by constructive_ring
+    rw [h0, hn]; simp only [OrderedFieldFacts.div_zero]; constructive_ring
+  · have h1 : (m : Moves.Fraction) ≠ 0 := OrderedFieldFacts.natCast_ne_zero hm
+    constructive_field
 
 /-- The dual logarithm turns products into the dial with the opposite weight. -/
 theorem qlogNeg_mul (m : Nat) (hm : m ≠ 0) (x y : Moves.Fraction) (hx : x ≠ 0) (hy : y ≠ 0) :

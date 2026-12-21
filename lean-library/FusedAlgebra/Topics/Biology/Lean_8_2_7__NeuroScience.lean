@@ -154,18 +154,19 @@ theorem twoport_lens (Zsi Zsj Zii Zjj Zij gi gj Ei Ej I1 J2 I J : K)
   have t1 : Zij / (Ej * Zsi) * (Zsi * I1) * (Zsj * J2) * (Ei * Ej) = Zij * Ei * Zsj * I1 * J2 := by
     have : Zij / (Ej * Zsi) * (Zsi * I1) * (Zsj * J2) * (Ei * Ej)
         = Zij * Ei * Zsj * I1 * J2 * ((Ej⁻¹ * Ej) * (Zsi⁻¹ * Zsi)) := by
-      rw [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_mul]; constructive_ring
+      rw [Lean.Grind.Field.div_eq_mul_inv, OrderedFieldFacts.mul_inv_of_ne_zero hEj hsi]; constructive_ring
     rw [this, iEj, isi]; constructive_ring
   have t2 : Zij / (Ei * Zsj) * (Zsi * I1) * (Zsj * J2) * (Ei * Ej) = Zij * Ej * Zsi * I1 * J2 := by
     have : Zij / (Ei * Zsj) * (Zsi * I1) * (Zsj * J2) * (Ei * Ej)
         = Zij * Ej * Zsi * I1 * J2 * ((Ei⁻¹ * Ei) * (Zsj⁻¹ * Zsj)) := by
-      rw [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_mul]; constructive_ring
+      rw [Lean.Grind.Field.div_eq_mul_inv, OrderedFieldFacts.mul_inv_of_ne_zero hEi hsj]; constructive_ring
     rw [this, iEi, isj]; constructive_ring
   have t3 : Zij ^ 2 / (Ei * Ej * Zsi * Zsj) * (Zsi * I1) * (Zsj * J2) * (Ei * Ej) = Zij ^ 2 * I1 * J2 := by
     have : Zij ^ 2 / (Ei * Ej * Zsi * Zsj) * (Zsi * I1) * (Zsj * J2) * (Ei * Ej)
         = Zij ^ 2 * I1 * J2 * ((Ei⁻¹ * Ei) * (Ej⁻¹ * Ej) * (Zsi⁻¹ * Zsi) * (Zsj⁻¹ * Zsj)) := by
-      rw [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_mul, Lean.Grind.Field.inv_mul,
-        Lean.Grind.Field.inv_mul]; constructive_ring
+      rw [Lean.Grind.Field.div_eq_mul_inv,
+        OrderedFieldFacts.mul_inv_of_ne_zero (OrderedFieldFacts.mul_ne_zero (OrderedFieldFacts.mul_ne_zero hEi hEj) hsi) hsj,
+        OrderedFieldFacts.mul_inv_of_ne_zero (OrderedFieldFacts.mul_ne_zero hEi hEj) hsi, OrderedFieldFacts.mul_inv_of_ne_zero hEi hEj]; constructive_ring
     rw [this, iEi, iEj, isi, isj]; constructive_ring
   have eN : (Zsi * I1 + Zsj * J2 + -(Zij / (Ej * Zsi) + Zij / (Ei * Zsj)) * (Zsi * I1) * (Zsj * J2))
       * (Ei * Ej) = Ei * Ej * (Zsi * I1 + Zsj * J2) - Zij * (Ei * Zsj + Ej * Zsi) * I1 * J2 := by
@@ -180,11 +181,9 @@ theorem twoport_lens (Zsi Zsj Zii Zjj Zij gi gj Ei Ej I1 J2 I J : K)
   generalize hn : Zsi * I1 + Zsj * J2 + -(Zij / (Ej * Zsi) + Zij / (Ei * Zsj)) * (Zsi * I1) * (Zsj * J2) = N at *
   generalize hd : 1 - Zij ^ 2 / (Ei * Ej * Zsi * Zsj) * (Zsi * I1) * (Zsj * J2) = Dn at *
   rw [Lean.Grind.Field.div_eq_mul_inv]
-  have : (Zsi * I + Zsj * J) * Dn * (Ei * Ej) = N * (Ei * Ej) := by grind
-  have hEE : Ei * Ej ≠ 0 := by
-    intro z
-    have : Ei⁻¹ * Ej⁻¹ * (Ei * Ej) = 1 := by grind
-    rw [z] at this; grind
+  have : (Zsi * I + Zsj * J) * Dn * (Ei * Ej) = N * (Ei * Ej) := by
+    rw [Lean.Grind.Semiring.mul_assoc, eD, eN]; exact c
+  have hEE : Ei * Ej ≠ 0 := OrderedFieldFacts.mul_ne_zero hEi hEj
   have iEE := Lean.Grind.Field.inv_mul_cancel hEE
   have h3 : (Zsi * I + Zsj * J) * Dn = N := by
     have e2 : (Zsi * I + Zsj * J) * Dn * ((Ei * Ej) * (Ei * Ej)⁻¹) = N * ((Ei * Ej) * (Ei * Ej)⁻¹) := by

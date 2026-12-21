@@ -1,4 +1,5 @@
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -496,11 +497,11 @@ theorem tick_channel_rat (t : Int) : (∃ r : Rat, r * r = (t : Rat) * r + -1) �
     have dvd1' : r.den ∣ r.num.natAbs * r.num.natAbs := by
       have := Int.natAbs_dvd_natAbs.2 dvd1
       simpa [Int.natAbs_mul] using this
-    have cop : Nat.Coprime r.den r.num.natAbs := Nat.Coprime.symm r.reduced
-    have d1 : r.den ∣ r.num.natAbs := Nat.Coprime.dvd_of_dvd_mul_right cop dvd1'
+    have cop : Nat.Coprime r.den r.num.natAbs := WholeNumberFacts.Coprime.symm r.reduced
+    have d1 : r.den ∣ r.num.natAbs := WholeNumberFacts.Coprime.dvd_of_dvd_mul_right cop dvd1'
     have d2 : r.den ∣ 1 := by
       have g : Nat.gcd r.den r.num.natAbs = 1 := cop
-      have : r.den ∣ Nat.gcd r.den r.num.natAbs := Nat.dvd_gcd (Nat.dvd_refl _) d1
+      have : r.den ∣ Nat.gcd r.den r.num.natAbs := WholeNumberFacts.dvd_gcd (Nat.dvd_refl _) d1
       rwa [g] at this
     have den1 : r.den = 1 := Nat.eq_one_of_dvd_one d2
     have hz : r.num * r.num = t * r.num + -1 := by
