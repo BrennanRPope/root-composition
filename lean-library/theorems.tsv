@@ -2380,7 +2380,9 @@ FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.e
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.mul	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.mul_dvd_of_dvd_of_dvd	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.mul_right	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.pow	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.pow_left	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.pow_right	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.symm	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Int.dvd_gcd	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Int.dvd_mul_gcd_iff_dvd_mul	propext, Quot.sound
@@ -2408,6 +2410,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Int.gcd_s
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Int.gcd_self_sub_right	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Int.gcd_sub_self_left	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Int.gcd_sub_self_right	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Int.pow_dvd_pow_iff	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Int.pow_gcd_pow	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Int.pow_gcd_pow_of_gcd_eq_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.bezout	propext, Quot.sound
@@ -2425,9 +2428,14 @@ FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.gcd_dvd_o
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.gcd_dvd_right	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.gcd_eq_of_common	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.gcd_mul_left	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.gcd_pos_of_pos_left	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.gcd_self	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.nodup_range	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.pow_dvd_pow_iff	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.pow_dvd_pow_of_dvd	propext
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.pow_gcd_pow	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.pow_lt_pow_right	propext
+FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.pow_right_inj	propext
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.strong_induction	
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.absorb	propext
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.fact_pos	propext
@@ -2835,7 +2843,7 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.zsmul_re
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.case1	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.cop_mul_left	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.cop_mul_right	propext, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.cop_of_cubes	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.cop_of_cubes	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.cop_of_dvd_left	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.cop_of_dvd_right	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.cop_of_param	propext, Quot.sound
@@ -2854,7 +2862,7 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.cube_of_mul_cop	propext, 
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.cube_of_mul_cop'	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.dvd_of_dvd_mul_cop	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.eq_zero_of_cube	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.exactly_one_three	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.exactly_one_three	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.flt3	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.flt3_circ	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.flt3_circ_iff	propext, Classical.choice, Quot.sound
@@ -2870,11 +2878,11 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.odd_norm	propext, Classic
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.odd_of_cop_even	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.par_ab	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.pow_emod_of	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.primitive_of_sol	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.primitive_of_sol	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.second_factor	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.sol_cop	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.sol_cop	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.sol_even	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.sol_rot	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.sol_rot	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.sol_swap	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.step	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.sum_cubes	propext
@@ -2891,31 +2899,31 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat4	Fermat4.sq_of_coprime_mul	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat4	fermat4	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat4	fourth_power_ne_mpow_four	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat4	no_x4_y4_z2	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute	FermatRoute.cop_left	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute	FermatRoute.cop_left	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute	FermatRoute.dvd_self_pow	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute	FermatRoute.flt_of_no_frey_curve	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute	FermatRoute.flt_of_prime_case	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute	FermatRoute.frey_normalize_cop	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute	FermatRoute.gcd_natAbs_congr	
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute	FermatRoute.gcd_one_of_no_prime	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute	FermatRoute.gcd_one_of_no_prime	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute	FermatRoute.normalize_core'	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute	FermatRoute.prime_dvd_of_dvd_pow	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute	FermatRoute.prime_dvd_of_dvd_pow	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.coprime_parity	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.coprime_reduction	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.euclid	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.euclid_int	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.coprime_reduction	propext, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.euclid	propext, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.euclid_int	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.exact_exponent_pth_power	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.factor_out	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.flt_circ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.flt_of_coprime	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.flt_of_coprime	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.flt_of_dvd	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.flt_reduction	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.flt_reduction_frey	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.four_or_odd_prime	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_a4_mod_q	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_a4_mod_q	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_at_two	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_c4	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_c4_not_dvd	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_c4_not_dvd	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_change_of_vars	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_disc	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_disc_pth_power	propext
@@ -2925,7 +2933,7 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_minimal_divisi
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_minimal_model	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_normalize	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_reduces_to_node	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_semistable	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_semistable	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.frey_two_torsion	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.genus_X0_2	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.int_pow_emod_two	propext
@@ -2936,12 +2944,12 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.node_chord_circ	pro
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.node_chord_identity	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.node_point	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.normalize_core	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.not_dvd_pow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.odd_prime_coprime_two	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.not_dvd_pow	propext, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.odd_prime_coprime_two	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.one_add_div_mul	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.pow_dvd_bound	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.pow_mod_two	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.prime_dvd_gcd_false	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.prime_dvd_gcd_false	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.prime_ne_two_odd	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.rat_div_pow	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.rat_mul_ne_zero	propext, Classical.choice, Quot.sound
@@ -2958,7 +2966,7 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.flt_o
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_bad_primes	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_c4_c6_disc	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_c6	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_j_denominator	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_j_denominator	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.frey_j_identity	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.g12_table	
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.g12_two	
@@ -2967,11 +2975,11 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.germa
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.irregular_37	
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.near_misses	
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.no_norm_two_three	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.odd_prime_coprime_256	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.odd_prime_coprime_256	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.six_two_ways	
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.sq_mod_five	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.squeeze	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.two_exponent_not_multiple	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.two_exponent_not_multiple	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.wieferich_1093_3511	
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.znorm_mul	propext
 FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.chain4_corners	propext
@@ -6786,11 +6794,11 @@ FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.absorb_defect	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.absorb_on_idem	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.and_keeps_idem	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.bits_closed_iff	propext
-FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.circ_definable	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.circ_definable	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.dial_table	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.dist_defect	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.dist_on_idem	propext
-FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.fexp_one_inj	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.fexp_one_inj	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.fold_or_trues	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.fold_xor_trues	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.hamS_bits	propext, Quot.sound
@@ -6810,13 +6818,13 @@ FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.or_keeps_idem	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.or_self	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.or_wall	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.order_iff	propext
-FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.sadd_definable	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.sadd_definable	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.succ_and_add	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.xor_from_or_and	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.xor_keeps_idem	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.xor_self	propext
 FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.xor_self_idem	propext
-FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.zero_definable	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_6__LogicSets	LogicSets.zero_definable	propext
 FusedAlgebra.Topics.Lean_7_2_11__FourierBridge	FourierBridge.cycle_mod13	
 FusedAlgebra.Topics.Lean_7_2_11__FourierBridge	FourierBridge.cycle_mod7	
 FusedAlgebra.Topics.Lean_7_2_11__FourierBridge	FourierBridge.lift_mod13	

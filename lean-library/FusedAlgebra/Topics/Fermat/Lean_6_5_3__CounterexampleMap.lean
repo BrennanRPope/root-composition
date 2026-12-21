@@ -103,7 +103,7 @@ theorem frey_j_denominator {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd 
 
 /-- An odd prime does not divide 256 (so it can be cancelled from 256·Δ). -/
 theorem odd_prime_coprime_256 {q : Nat} (hq : IsPrime q) (h2 : q ≠ 2) : Nat.Coprime q 256 :=
-  Nat.Coprime.pow_right 8 (odd_prime_coprime_two hq h2)
+  WholeNumberFacts.Coprime.pow_right 8 (odd_prime_coprime_two hq h2)
 
 /-- B1. With A odd and 32 ∣ B, a prime divides Δ exactly when it divides ABC. Because the
     curve is semistable (FreyPieces 3e), its conductor is the product of these primes,
@@ -134,7 +134,7 @@ theorem frey_bad_primes {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (h
         rw [hD]; exact Int.dvd_trans h ⟨A * B * C, by constructive_arith⟩
       rw [← Int.natAbs_dvd_natAbs, Int.natAbs_mul] at h'
       simp only [Int.natAbs_natCast] at h'
-      have := Nat.Coprime.dvd_of_dvd_mul_left hc h'
+      have := WholeNumberFacts.Coprime.dvd_of_dvd_mul_left hc h'
       rw [← Int.natAbs_dvd_natAbs]; simpa using this
 
 /-! ## C. The exponent of 2, and why 2 is the prime that stays in the level -/

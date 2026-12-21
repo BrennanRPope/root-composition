@@ -107,9 +107,9 @@ theorem flt_reduction_frey (h4 : FLT 4) (h3 : FLT 3) (hp : ∀ p, IsPrime p → 
 
 /-- 2a. Euclid's lemma on Nat: a prime dividing a product divides a factor. -/
 theorem euclid {p a b : Nat} (hp : IsPrime p) (h : p ∣ a * b) : p ∣ a ∨ p ∣ b := by
-  rcases hp.2 _ (Nat.gcd_dvd_left p a) with h1 | h1
-  · right; exact Nat.Coprime.dvd_of_dvd_mul_left h1 h
-  · left; rw [← h1]; exact Nat.gcd_dvd_right p a
+  rcases hp.2 _ (WholeNumberFacts.gcd_dvd_left p a) with h1 | h1
+  · right; exact WholeNumberFacts.Coprime.dvd_of_dvd_mul_left h1 h
+  · left; rw [← h1]; exact WholeNumberFacts.gcd_dvd_right p a
 
 /-- 2a. Euclid's lemma on Int (through natAbs). -/
 theorem euclid_int {p : Nat} {a b : Int} (hp : IsPrime p) (h : (p : Int) ∣ a * b) :
@@ -123,10 +123,10 @@ theorem euclid_int {p : Nat} {a b : Int} (hp : IsPrime p) (h : (p : Int) ∣ a *
 /-- An odd prime is coprime to 2 (so to every power of 2). -/
 theorem odd_prime_coprime_two {q : Nat} (hq : IsPrime q) (h2 : q ≠ 2) : Nat.Coprime q 2 := by
   have := prime_ne_two_odd hq h2
-  rcases hq.2 _ (Nat.gcd_dvd_left q 2) with h | h
+  rcases hq.2 _ (WholeNumberFacts.gcd_dvd_left q 2) with h | h
   · exact h
   · exfalso
-    have hd : q ∣ 2 := h ▸ Nat.gcd_dvd_right q 2
+    have hd : q ∣ 2 := h ▸ WholeNumberFacts.gcd_dvd_right q 2
     have h3 := Nat.le_of_dvd (by constructive_linarith_cases) hd
     have h4 := hq.1
     constructive_linarith_cases
@@ -138,19 +138,19 @@ theorem coprime_reduction {n x y z : Nat} (hn : 1 ≤ n) (hx : x ≠ 0) (hy : y 
     (h : x ^ n + y ^ n = z ^ n) :
     ∃ x' y' z', x' ≠ 0 ∧ y' ≠ 0 ∧ Nat.gcd x' y' = 1 ∧ x' ^ n + y' ^ n = z' ^ n
       ∧ x' ∣ x ∧ y' ∣ y := by
-  have hg : 0 < Nat.gcd x y := Nat.gcd_pos_of_pos_left y (Nat.pos_of_ne_zero hx)
+  have hg : 0 < Nat.gcd x y := WholeNumberFacts.gcd_pos_of_pos_left y (Nat.pos_of_ne_zero hx)
   generalize hgd : Nat.gcd x y = g at hg
-  obtain ⟨x', hx'⟩ : g ∣ x := hgd ▸ Nat.gcd_dvd_left x y
-  obtain ⟨y', hy'⟩ : g ∣ y := hgd ▸ Nat.gcd_dvd_right x y
+  obtain ⟨x', hx'⟩ : g ∣ x := hgd ▸ WholeNumberFacts.gcd_dvd_left x y
+  obtain ⟨y', hy'⟩ : g ∣ y := hgd ▸ WholeNumberFacts.gcd_dvd_right x y
   have hcop : Nat.gcd x' y' = 1 := by
-    have := Nat.gcd_mul_left g x' y'
+    have := WholeNumberFacts.gcd_mul_left g x' y'
     rw [← hx', ← hy', hgd] at this
     have h2 : g * 1 = g * Nat.gcd x' y' := by rw [Nat.mul_one]; exact this
     exact (Nat.eq_of_mul_eq_mul_left hg h2).symm
   have hsum : z ^ n = g ^ n * (x' ^ n + y' ^ n) := by
     rw [← h, hx', hy', Nat.mul_pow, Nat.mul_pow, Nat.mul_add]
   have hgz : g ∣ z := by
-    rw [← Nat.pow_dvd_pow_iff (show n ≠ 0 by constructive_linarith_cases), hsum]
+    rw [← WholeNumberFacts.pow_dvd_pow_iff (show n ≠ 0 by constructive_linarith_cases), hsum]
     exact Nat.dvd_mul_right _ _
   obtain ⟨z', hz'⟩ := hgz
   refine ⟨x', y', z', ?_, ?_, hcop, ?_, ⟨g, by rw [hx', Nat.mul_comm]⟩, ⟨g, by rw [hy', Nat.mul_comm]⟩⟩
@@ -188,7 +188,7 @@ theorem coprime_parity {n x y z : Nat} (hn : 1 ≤ n) (hc : Nat.gcd x y = 1)
   rw [Nat.add_mod, hx, hy, hz] at hm
   have hnot : ¬ (x % 2 = 0 ∧ y % 2 = 0) := by
     rintro ⟨h1, h2⟩
-    have : 2 ∣ Nat.gcd x y := Nat.dvd_gcd (Nat.dvd_of_mod_eq_zero h1) (Nat.dvd_of_mod_eq_zero h2)
+    have : 2 ∣ Nat.gcd x y := WholeNumberFacts.dvd_gcd (Nat.dvd_of_mod_eq_zero h1) (Nat.dvd_of_mod_eq_zero h2)
     rw [hc] at this; omega
   omega
 
@@ -251,7 +251,7 @@ theorem frey_normalize {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : Int}
     rintro ⟨h1, h2⟩
     have d1 : 2 ∣ a.natAbs := Int.natAbs_dvd_natAbs.mpr (Int.dvd_of_emod_eq_zero h1)
     have d2 : 2 ∣ b.natAbs := Int.natAbs_dvd_natAbs.mpr (Int.dvd_of_emod_eq_zero h2)
-    have : 2 ∣ Int.gcd a b := Nat.dvd_gcd d1 d2
+    have : 2 ∣ Int.gcd a b := WholeNumberFacts.dvd_gcd d1 d2
     rw [hcop] at this; omega
   have hm : (a ^ p + b ^ p) % 2 = c ^ p % 2 := by rw [h]
   rw [Int.add_emod, ha, hb, hc] at hm
@@ -385,7 +385,7 @@ theorem prime_dvd_gcd_false {q : Nat} (hq : IsPrime q) {A B : Int} (hcop : Int.g
     (hA : (q : Int) ∣ A) (hB : (q : Int) ∣ B) : False := by
   have d1 : q ∣ A.natAbs := by simpa using Int.natAbs_dvd_natAbs.mpr hA
   have d2 : q ∣ B.natAbs := by simpa using Int.natAbs_dvd_natAbs.mpr hB
-  have : q ∣ Int.gcd A B := Nat.dvd_gcd d1 d2
+  have : q ∣ Int.gcd A B := WholeNumberFacts.dvd_gcd d1 d2
   rw [hcop] at this
   have := Nat.le_of_dvd (by constructive_linarith_cases) this
   have := hq.1
@@ -450,8 +450,8 @@ theorem frey_a4_mod_q {A B a4 : Int} (h4 : 16 * a4 = -(A * B)) {q : Nat} (hq : I
     rw [h4]; exact Int.dvd_neg.mpr (Int.dvd_trans hA (Int.dvd_mul_right A B))
   rw [← Int.natAbs_dvd_natAbs, Int.natAbs_mul] at h16
   simp only [Int.natAbs_natCast] at h16
-  have hc : Nat.Coprime q 16 := Nat.Coprime.pow_right 4 (odd_prime_coprime_two hq h2)
-  have := Nat.Coprime.dvd_of_dvd_mul_left hc h16
+  have hc : Nat.Coprime q 16 := WholeNumberFacts.Coprime.pow_right 4 (odd_prime_coprime_two hq h2)
+  have := WholeNumberFacts.Coprime.dvd_of_dvd_mul_left hc h16
   rw [← Int.natAbs_dvd_natAbs]; simpa using this
 
 /-- 3f. Then mod q the model is the node family Y² + 1·XY = X³ + a2X². -/
@@ -618,13 +618,13 @@ theorem frey_disc_valuation {a b c Δ : Int} {p : Nat}
     have := congrArg Int.natAbs hP
     simpa [Int.natAbs_mul, Int.natAbs_pow] using this
   have hcop : ∀ f, Nat.Coprime (q ^ f) 256 := fun f =>
-    Nat.Coprime.pow f 8 (odd_prime_coprime_two hq h2)
+    WholeNumberFacts.Coprime.pow f 8 (odd_prime_coprime_two hq h2)
   have tr : ∀ f, (q : Int) ^ f ∣ Δ ↔ q ^ f ∣ ((a * b * c).natAbs ^ 2) ^ p := by
     intro f
     rw [← Int.natAbs_dvd_natAbs, Int.natAbs_pow, Int.natAbs_natCast, ← hN]
     constructor
     · intro h; exact Nat.dvd_trans h (Nat.dvd_mul_left _ _)
-    · intro h; exact Nat.Coprime.dvd_of_dvd_mul_left (hcop f) h
+    · intro h; exact WholeNumberFacts.Coprime.dvd_of_dvd_mul_left (hcop f) h
   have hM : (a * b * c).natAbs ^ 2 ≠ 0 := by
     have : (a * b * c).natAbs ≠ 0 := by simpa using habc
     exact Nat.pos_iff_ne_zero.mp (Nat.pow_pos (Nat.pos_of_ne_zero this))

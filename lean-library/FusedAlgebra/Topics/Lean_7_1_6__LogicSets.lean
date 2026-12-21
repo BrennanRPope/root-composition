@@ -26,6 +26,7 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_1_6__LogicSets.lean; merged unchanged; no exact twins.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -259,7 +260,7 @@ theorem fexp_one_inj (m n : Nat) : fexp 1 m = fexp 1 n ↔ m = n := by
     have hm := fexp_lift 1 m
     have hn := fexp_lift 1 n
     have : (1 + 1) ^ (m + 1) = (1 + 1) ^ (n + 1) := by constructive_linarith
-    have := (Nat.pow_right_inj (a := 2) (by decide)).mp this
+    have := (WholeNumberFacts.pow_right_inj (a := 2) (by decide)).mp this
     constructive_linarith
   · intro h; rw [h]
 

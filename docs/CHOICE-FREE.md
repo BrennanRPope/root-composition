@@ -763,6 +763,10 @@ number on this page.
   lemmas: the holomorphic gluing page uses `OrderedFieldFacts.inv_mul_rev`, the conventions page
   `OrderedFieldFacts.mul_ne_zero`, and the reflection-positivity page builds its two sign facts from
   `OrderedFieldFacts.mul_pos` and `mul_nonneg` with the linear prover.
+- **The Fermat pages' whole-number steps** (251 → 226). `WholeNumberFacts` gained the facts those pages took from
+  core Lean: coprime powers (`Coprime.pow`, `Coprime.pow_right`), a positive number's gcd is positive, aⁿ ∣ bⁿ exactly
+  when a ∣ b for n ≠ 0 (whole and signed), and for a > 1 equal powers have equal exponents. Each keeps core's name
+  and arguments, and the Fermat and logic pages now use them.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

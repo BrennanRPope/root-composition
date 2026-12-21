@@ -64,8 +64,8 @@ theorem gcd_one_of_no_prime {a c : Int} (ha : a ≠ 0)
   · obtain ⟨q, hq, hqd⟩ := CircleOp.Cube.exists_prime_factor (Int.gcd a c) (by constructive_linarith_cases)
     exfalso
     apply H q hq
-    · exact Int.ofNat_dvd_left.mpr (Nat.dvd_trans hqd (Nat.gcd_dvd_left _ _))
-    · exact Int.ofNat_dvd_left.mpr (Nat.dvd_trans hqd (Nat.gcd_dvd_right _ _))
+    · exact Int.ofNat_dvd_left.mpr (Nat.dvd_trans hqd (WholeNumberFacts.gcd_dvd_left _ _))
+    · exact Int.ofNat_dvd_left.mpr (Nat.dvd_trans hqd (WholeNumberFacts.gcd_dvd_right _ _))
 
 /-- x divides x^p for p ≥ 1. -/
 theorem dvd_self_pow (x : Int) {p : Nat} (hp : 1 ≤ p) : x ∣ x ^ p := by
@@ -83,7 +83,7 @@ theorem cop_left {p : Nat} {a b c : Int} (ha : a ≠ 0) (hcop : Int.gcd a b = 1)
     exact Int.dvd_sub (Int.dvd_trans hqc (dvd_self_pow c hp))
       (Int.dvd_trans hqa (dvd_self_pow a hp))
   have hqb := prime_dvd_of_dvd_pow hq hb
-  have : q ∣ Int.gcd a b := Nat.dvd_gcd (Int.ofNat_dvd_left.mp hqa) (Int.ofNat_dvd_left.mp hqb)
+  have : q ∣ Int.gcd a b := WholeNumberFacts.dvd_gcd (Int.ofNat_dvd_left.mp hqa) (Int.ofNat_dvd_left.mp hqb)
   rw [hcop] at this
   have := Nat.le_of_dvd (by decide) this
   have := hq.1; constructive_linarith
@@ -126,7 +126,7 @@ theorem frey_normalize_cop {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : In
     rintro ⟨h1, h2⟩
     have d1 : 2 ∣ a.natAbs := Int.natAbs_dvd_natAbs.mpr (Int.dvd_of_emod_eq_zero h1)
     have d2 : 2 ∣ b.natAbs := Int.natAbs_dvd_natAbs.mpr (Int.dvd_of_emod_eq_zero h2)
-    have : 2 ∣ Int.gcd a b := Nat.dvd_gcd d1 d2
+    have : 2 ∣ Int.gcd a b := WholeNumberFacts.dvd_gcd d1 d2
     rw [hcop] at this; omega
   have hm : (a ^ p + b ^ p) % 2 = c ^ p % 2 := by rw [h]
   rw [Int.add_emod, ha, hb, hc] at hm
