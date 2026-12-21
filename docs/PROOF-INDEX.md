@@ -6,7 +6,7 @@
 
 **Labels (Dec 15, 2026, Brennan: "take that same claim idea and put it on the proofs").** Each row is a proof of one claim, in the [data model](data-model/README.md). **Route**: *known*, the textbook proof; *reframing*, the proof runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is written in moves; *unsure*, only a literature search could say; *new* is given only after one. **Scope**: *general*, a whole family; *special case*, one case of a bigger theorem; *value*, one number or finite check. Labels were first set by reading each row's statement and Lean names (Dec 15, 2026), not by a literature search. Every word is defined in [terms.tsv](terms.tsv).
 
-**Counts.** 839 rows: 733 places in core Lean or on pages, 106 Mathlib ports; 127 rows written in moves; 88 results proved in more than one place. By route: 447 known, 378 reframing, 9 new, 5 unsure. By scope: 622 general, 166 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 840 rows: 734 places in core Lean or on pages, 106 Mathlib ports; 127 rows written in moves; 88 results proved in more than one place. By route: 447 known, 379 reframing, 9 new, 5 unsure. By scope: 623 general, 166 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -611,6 +611,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | P0839 | A quarter-turn gear and a third-turn gear reach twelve places, each once | n ↦ (n mod 4, n mod 3) on 0, …, 11 hits each of the twelve pairs once; 3 − 4 = −1 twelfths | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `two_gears_reach_twelve`, `gear_clicks_differ_by_a_twelfth` |  |  |
 | P0840 | The colour shift leaves a filling alone exactly when its charge is whole | shiftFilling f = f iff filledCount f % 3 = 0, for the eight fillings of three slots | reframing | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `shift_fixed_iff_whole_charge` |  |  |
 | P0841 | The centre of the clock-and-shift group turns a filling of three slots by its count of filled slots | clock turn of f less clock turn of f shifted back is filledCount f third-turns mod 3, for the eight fillings | known | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `centre_turns_by_filled_count` |  |  |
+| P0842 | The colour centre's turns add for disjoint fillings, and on the helix the full filling is one whole turn | centreThirds of a union of disjoint fillings is the sum mod 3; filledCount adds, wraps to centreThirds, and is 3 on the full filling | reframing | general | [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean) | `centre_turn_adds`, `helix_turn_adds_and_wraps_to_centre` |  |  |
 
 ### 5 Fields
 

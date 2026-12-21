@@ -3968,6 +3968,45 @@ theorem centre_turns_by_filled_count :
 
 end Triality
 
+/-! ## BD. Round 66: charge as the centre's turn (Dec 21, 2026; on a branch)
+Charge read as the colour centre's turn: on the circle it adds up to whole units; on the helix it adds outright. -/
+
+section ChargeAsTurn
+
+/-- The colour centre's turn on a filling, in thirds of a turn round the circle (round 65). -/
+def centreThirds (f : Bool × Bool × Bool) : Nat := (clockThirds f + 6 - clockThirds (unshiftFilling f)) % 3
+
+/-- Two fillings put together, slot by slot. -/
+def fillUnion (f g : Bool × Bool × Bool) : Bool × Bool × Bool := (f.1 || g.1, f.2.1 || g.2.1, f.2.2 || g.2.2)
+
+/-- Two fillings with no slot in common. -/
+def fillDisjoint (f g : Bool × Bool × Bool) : Bool := !(f.1 && g.1) && !(f.2.1 && g.2.1) && !(f.2.2 && g.2.2)
+
+/-- **The centre's turns add round the circle.** Plain words: put two fillings with no slot in common together, and
+the colour centre turns the result by the sum of their two turns, counted round the circle in thirds. So charge,
+read as minus that turn, adds over the slots up to whole units, from the clock and the shift alone, with no adding
+assumed. Formally: for every two disjoint fillings f and g of the three slots,
+centreThirds (fillUnion f g) = (centreThirds f + centreThirds g) mod 3. -/
+theorem centre_turn_adds :
+    slotFillings.all (fun f => slotFillings.all (fun g =>
+      !fillDisjoint f g || centreThirds (fillUnion f g) == (centreThirds f + centreThirds g) % 3)) = true := by
+  decide
+
+/-- **On the helix the turn adds outright, and the full filling is one whole turn.** Plain words: built one slot at
+a time, each step is one meeting of the centre with one slot, a third of a turn read as its smallest turn; counted up
+the helix instead of round the circle, a filling's turn is its number of filled slots in thirds. That count adds for
+fillings with no slot in common, wraps round the circle to the centre's turn, and the full filling is exactly three
+thirds, one whole turn: the electron's charge is the turn's own unit, up to its sign. Formally: for every filling f,
+centreThirds f = filledCount f mod 3; for disjoint f and g, filledCount (fillUnion f g) = filledCount f + filledCount
+g; and filledCount of the full filling is 3. -/
+theorem helix_turn_adds_and_wraps_to_centre :
+    slotFillings.all (fun f => centreThirds f == filledCount f % 3 && slotFillings.all (fun g =>
+      !fillDisjoint f g || filledCount (fillUnion f g) == filledCount f + filledCount g)) = true ∧
+    filledCount (true, true, true) = 3 := by
+  decide
+
+end ChargeAsTurn
+
 end OwnZeroTick
 
 namespace Moves.Limits
