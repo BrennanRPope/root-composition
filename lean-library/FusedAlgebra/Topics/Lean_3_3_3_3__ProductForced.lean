@@ -61,7 +61,7 @@ theorem wall_absorbs_iff_unit (k w e : J) (hkw : k * w = -e) :
     constructive_arith
   · intro he x
     unfold circN
-    rw [hkw, he, Ring.neg_mul, Semiring.one_mul]
+    rw [hkw, he, OrderedFieldFacts.neg_mul, Semiring.one_mul]
     constructive_arith
 
 /-- 3. (R3) Two values compose the same either way round exactly when k·ab = k·ba. -/
@@ -166,7 +166,7 @@ theorem commute_add (x y gb : J) (hx : x * gb = gb * x) (hy : y * gb = gb * y) :
 
 /-- 6b. ... to negatives. -/
 theorem commute_neg (x gb : J) (hx : x * gb = gb * x) : (-x) * gb = gb * (-x) := by
-  rw [Ring.neg_mul, Ring.mul_neg, hx]
+  rw [OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg, hx]
 
 /-- 6c. ... and to multiples by a number that commutes with everything. -/
 theorem commute_smul (c x gb : J) (hc : c * gb = gb * c) (hx : x * gb = gb * x) :

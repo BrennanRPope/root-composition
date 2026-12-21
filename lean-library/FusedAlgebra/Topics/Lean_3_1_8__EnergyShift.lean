@@ -46,7 +46,7 @@ theorem shift_square_coeffs (J B H : R) (hJ : J * J = -1) (hB : B * B = -(H * H)
     rw [this, h2, h3, Semiring.left_distrib]; constructive_arith
   rw [e1, hB, hBJ, hJ]
   rw [Semiring.left_distrib (H + c), Semiring.right_distrib, Semiring.right_distrib, ← hcH]
-  rw [Ring.mul_neg, Ring.mul_neg, Semiring.mul_one, Semiring.left_distrib]
+  rw [OrderedFieldFacts.mul_neg, OrderedFieldFacts.mul_neg, Semiring.mul_one, Semiring.left_distrib]
   constructive_arith
 
 /-- (A3) at the shifts c = 0, 1, −1 gives its three coefficient equations. -/
@@ -54,7 +54,7 @@ theorem sq_plus (B J : R) : (B + J) * (B + J) = B * B + (B * J + J * B) + J * J 
   rw [Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib]; constructive_arith
 theorem sq_minus (B J : R) : (B - J) * (B - J) = B * B - (B * J + J * B) + J * J := by
   rw [Ring.sub_eq_add_neg, Ring.sub_eq_add_neg, Semiring.left_distrib, Semiring.right_distrib,
-    Semiring.right_distrib, Ring.mul_neg, Ring.neg_mul, Ring.mul_neg, Ring.neg_mul]; constructive_arith
+    Semiring.right_distrib, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_mul]; constructive_arith
 theorem lin_a (q x a h : R) (hp : -q + x + a = -(q + (h + h) + 1))
     (hm : -q - x + a = -(q - (h + h) + 1)) : (a + 1) + (a + 1) = 0 := by constructive_arith
 theorem lin_x (q x a h : R) (hp : -q + x + a = -(q + (h + h) + 1))
@@ -84,7 +84,7 @@ theorem J_comm_anticomm (J B : R) (hJ : J * J = -1) :
 theorem J_comm_H (J B H : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
     (hJ : J * J = -1) (hBJ : B * J + J * B = -(H + H)) : J * H = H * J := by
   have h := J_comm_anticomm J B hJ
-  rw [hBJ, Ring.mul_neg, Ring.neg_mul, Semiring.left_distrib, Semiring.right_distrib] at h
+  rw [hBJ, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_mul, Semiring.left_distrib, Semiring.right_distrib] at h
   exact eq_of_sub _ _ (no2 _ (dbl_sub _ _ h))
 
 /-- Squares commute with what their roots commute with. -/
@@ -103,8 +103,8 @@ theorem A2_from_A3_A4 (J B H : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
   have h : B * (B * J + J * B) = (B * J + J * B) * B := by
     have e1 : B * (B * J + J * B) = (B * B) * J + B * J * B := by constructive_arith
     have e2 : (B * J + J * B) * B = B * J * B + J * (B * B) := by constructive_arith
-    rw [e1, e2, hB, Ring.mul_neg, Ring.neg_mul, comm_sq J H hJH, add_comm']
-  rw [hBJ, Ring.mul_neg, Ring.neg_mul, Semiring.left_distrib, Semiring.right_distrib] at h
+    rw [e1, e2, hB, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_mul, comm_sq J H hJH, add_comm']
+  rw [hBJ, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_mul, Semiring.left_distrib, Semiring.right_distrib] at h
   exact eq_of_sub _ _ (no2 _ (dbl_sub _ _ h))
 
 /-- Step (iv): E := B − JH anticommutes with J. -/
@@ -112,12 +112,12 @@ theorem E_anticomm_J (J B H : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
     (hJ : J * J = -1) (hBJ : B * J + J * B = -(H + H)) :
     J * (B - J * H) + (B - J * H) * J = 0 := by
   have hJH := J_comm_H J B H no2 hJ hBJ
-  have a : J * (J * H) = -H := by rw [← Semiring.mul_assoc, hJ, Ring.neg_mul, Semiring.one_mul]
+  have a : J * (J * H) = -H := by rw [← Semiring.mul_assoc, hJ, OrderedFieldFacts.neg_mul, Semiring.one_mul]
   have b : J * H * J = -H := by rw [Semiring.mul_assoc, ← hJH, ← Semiring.mul_assoc, hJ,
-    Ring.neg_mul, Semiring.one_mul]
+    OrderedFieldFacts.neg_mul, Semiring.one_mul]
   have e : J * (B - J * H) + (B - J * H) * J = (B * J + J * B) - (J * (J * H) + J * H * J) := by
     rw [Ring.sub_eq_add_neg, Ring.sub_eq_add_neg, Semiring.left_distrib, Semiring.right_distrib,
-      Ring.mul_neg, Ring.neg_mul]; constructive_arith
+      OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_mul]; constructive_arith
   rw [e, hBJ, a, b]; constructive_arith
 
 /-- Step (iv): E := B − JH commutes with H. -/
@@ -128,8 +128,8 @@ theorem E_comm_H (J B H : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
   have hBH := A2_from_A3_A4 J B H no2 hJ hB hBJ
   have : J * H * H = H * (J * H) := by
     rw [Semiring.mul_assoc, ← Semiring.mul_assoc H J H, ← hJH, Semiring.mul_assoc]
-  rw [Ring.sub_eq_add_neg, Semiring.right_distrib, Semiring.left_distrib, Ring.neg_mul,
-    Ring.mul_neg, this, hBH]
+  rw [Ring.sub_eq_add_neg, Semiring.right_distrib, Semiring.left_distrib, OrderedFieldFacts.neg_mul,
+    OrderedFieldFacts.mul_neg, this, hBH]
 
 /-- Step (iv): E := B − JH squares to 0. With E antisymmetric, tr(EᵀE) = 0 gives E = 0. -/
 theorem E_sq_zero (J B H : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
@@ -143,10 +143,10 @@ theorem E_sq_zero (J B H : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
   have hBdef : B = J * H + E := by rw [← hE]; constructive_arith
   have JHsq : J * H * (J * H) = -(H * H) := by
     rw [Semiring.mul_assoc, ← Semiring.mul_assoc H J H, ← hJH, Semiring.mul_assoc,
-      ← Semiring.mul_assoc J J, hJ, Ring.neg_mul, Semiring.one_mul]
+      ← Semiring.mul_assoc J J, hJ, OrderedFieldFacts.neg_mul, Semiring.one_mul]
   have EJ : E * J = -(J * E) := by constructive_arith
   have cross : J * H * E + E * (J * H) = 0 := by
-    rw [← Semiring.mul_assoc E J H, EJ, Ring.neg_mul, Semiring.mul_assoc J H E,
+    rw [← Semiring.mul_assoc E J H, EJ, OrderedFieldFacts.neg_mul, Semiring.mul_assoc J H E,
       Semiring.mul_assoc J E H, hEH.symm]
     constructive_arith
   have expand : B * B = J * H * (J * H) + (J * H * E + E * (J * H)) + E * E := by

@@ -512,7 +512,7 @@ theorem W_plus_nonneg (N : Nat) (T : List (Fin 4 × Nat)) (E : List (Nat × Nat)
     have := ih (fun t h => hT t (List.mem_cons_of_mem _ h)) (bumpAt m u j)
     have h1 : tsign 1 j = 1 := by simp [tsign]
     rw [h1]
-    omega
+    constructive_linarith_cases
 
 theorem W_minus_eq (N : Nat) (T : List (Fin 4 × Nat)) (E : List (Nat × Nat))
     (hT : ∀ t ∈ T, t.2 < N) (m : VExps) :

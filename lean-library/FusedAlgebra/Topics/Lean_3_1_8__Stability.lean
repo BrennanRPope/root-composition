@@ -30,7 +30,7 @@ variable {R : Type} [Ring R]
     λ-eigenspace of H. -/
 theorem shift_to_level (J H E lam : R) (hl : lam * J = J * lam) :
     (J * H + E) - lam * J = E + J * (H - lam) := by
-  rw [Ring.sub_eq_add_neg H lam, Semiring.left_distrib, Ring.mul_neg, hl]; constructive_arith
+  rw [Ring.sub_eq_add_neg H lam, Semiring.left_distrib, OrderedFieldFacts.mul_neg, hl]; constructive_arith
 
 /-- With E² = 0 the flow of E is t ↦ 1 + tE: it composes as a group in t, so it is the exponential
     of tE, and it grows linearly unless E = 0. -/
@@ -54,7 +54,7 @@ theorem transpose_turn (J a b : R) (hJ : J * J = -1) (ha : a * J = J * a) (hb : 
     rw [Semiring.mul_assoc, ← ha, ← Semiring.mul_assoc, hab]
   have e3 : b * J * (b * J) = -(b * b) := by
     rw [Semiring.mul_assoc, ← Semiring.mul_assoc J b J, ← hb, Semiring.mul_assoc,
-      ← Semiring.mul_assoc, hJ, Ring.mul_neg, Semiring.mul_one]
+      ← Semiring.mul_assoc, hJ, OrderedFieldFacts.mul_neg, Semiring.mul_one]
   have e4 : a * (b * J) = a * b * J := (Semiring.mul_assoc _ _ _).symm
   rw [e1, e2, e3, e4, Semiring.right_distrib (a * b) (a * b) J]
   constructive_arith
@@ -62,6 +62,6 @@ theorem transpose_turn (J a b : R) (hJ : J * J = -1) (ha : a * J = J * a) (hb : 
 /-- With Jᵀ = −J, the generator JH is antisymmetric: (JH)ᵀ = H Jᵀ = −HJ = −JH. -/
 theorem JH_antisymm (J H Jt : R) (hJt : Jt = -J) (hJH : J * H = H * J) :
     H * Jt = -(J * H) := by
-  rw [hJt, Ring.mul_neg, hJH]
+  rw [hJt, OrderedFieldFacts.mul_neg, hJH]
 
 end CircleOp.Stability

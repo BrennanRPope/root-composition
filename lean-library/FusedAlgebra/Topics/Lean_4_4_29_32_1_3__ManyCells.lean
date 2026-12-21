@@ -25,6 +25,8 @@
   Known vs new: this is the universal property of the tensor product of free modules (the 2^n products are its basis);
   textbook multilinear algebra. Ours: proving it here for axiom 7's records, with no library.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 
 namespace ManyCells
 open Lean.Grind
@@ -59,23 +61,23 @@ theorem prods_length : ∀ (n : Nat) (x : Cells R n), (prods n x).length = 2 ^ n
     simp only [prods, List.length_append, List.length_map, prods_length n x]; grind
 
 theorem dot_append : ∀ (w u w' u' : List R), w.length = u.length → dot (w ++ w') (u ++ u') = dot w u + dot w' u'
-  | [], [], _, _, _ => by simp [dot]; grind
+  | [], [], _, _, _ => by simp [dot]; constructive_arith
   | a :: as, b :: bs, w', u', h => by
     simp only [List.cons_append, dot]
-    rw [dot_append as bs w' u' (by simpa using h)]; grind
+    rw [dot_append as bs w' u' (by simpa using h)]; constructive_arith
   | [], _ :: _, _, _, h => by simp at h
   | _ :: _, [], _, _, h => by simp at h
 
 theorem dot_map (c : R) : ∀ (w u : List R), dot w (u.map (c * ·)) = c * dot w u
-  | [], _ => by simp [dot]; grind
-  | _ :: _, [] => by simp [dot]; grind
-  | a :: as, b :: bs => by simp only [List.map_cons, dot]; rw [dot_map c as bs]; grind
+  | [], _ => by simp [dot]; constructive_arith
+  | _ :: _, [] => by simp [dot]; constructive_arith
+  | a :: as, b :: bs => by simp only [List.map_cons, dot]; rw [dot_map c as bs]; constructive_arith
 
 /-- **Every adding reading of n cells is a fixed mix of the 2^n products.** So the record of all products keeps
     everything any such reading can tell, for any number of cells. -/
 theorem multi_is_mix : ∀ (n : Nat) (J : Cells R n → R), Multi n J →
     ∃ w : List R, w.length = 2 ^ n ∧ ∀ x, J x = dot w (prods n x)
-  | 0, J, _ => ⟨[J ()], rfl, fun x => by cases x; simp [prods, dot]; grind⟩
+  | 0, J, _ => ⟨[J ()], rfl, fun x => by cases x; simp [prods, dot]; constructive_arith⟩
   | n + 1, J, ⟨hadd, hscl, hrest⟩ => by
     obtain ⟨w0, l0, h0⟩ := multi_is_mix n (fun x => J (x, (1, 0))) (hrest (1, 0))
     obtain ⟨w1, l1, h1⟩ := multi_is_mix n (fun x => J (x, (0, 1))) (hrest (0, 1))
@@ -83,11 +85,11 @@ theorem multi_is_mix : ∀ (n : Nat) (J : Cells R n → R), Multi n J →
     intro ⟨x, c⟩
     have hc : J (x, c) = c.1 * J (x, (1, 0)) + c.2 * J (x, (0, 1)) := by
       have e : c = (c.1 * 1 + c.2 * 0, c.1 * 0 + c.2 * 1) := by
-        rcases c with ⟨p, q⟩; simp only [Prod.mk.injEq]; constructor <;> grind
+        rcases c with ⟨p, q⟩; simp only [Prod.mk.injEq]; constructor <;> constructive_arith
       rw [e, hadd x (c.1 * 1, c.1 * 0) (c.2 * 0, c.2 * 1), hscl x c.1 (1, 0), hscl x c.2 (0, 1)]
       simp only []
-      have e1 : (c.1 * 1 + c.2 * 0) = c.1 := by grind
-      have e2 : (c.1 * 0 + c.2 * 1) = c.2 := by grind
+      have e1 : (c.1 * 1 + c.2 * 0) = c.1 := by constructive_arith
+      have e2 : (c.1 * 0 + c.2 * 1) = c.2 := by constructive_arith
       rw [e1, e2]
     rw [hc, h0 x, h1 x]
     simp only [prods]
@@ -99,7 +101,7 @@ theorem mix_unique : ∀ (n : Nat) (w : List R), w.length = 2 ^ n → (∀ x, do
   | 0, w, hl, h => by
     match w, hl with
     | [a], _ =>
-      have := h (); simp [prods, dot] at this; intro b hb; simp at hb; rw [hb]; grind
+      have := h (); simp [prods, dot] at this; intro b hb; simp at hb; rw [hb]; constructive_arith
   | n + 1, w, hl, h => by
     have hl' : (w.take (2 ^ n)).length = 2 ^ n := by simp [hl]; grind
     have hd' : (w.drop (2 ^ n)).length = 2 ^ n := by simp [hl]; grind
@@ -110,9 +112,9 @@ theorem mix_unique : ∀ (n : Nat) (w : List R), w.length = 2 ^ n → (∀ x, do
       simp only [prods]
       rw [dot_append _ _ _ _ (by rw [hl', List.length_map, prods_length]), dot_map, dot_map]
     have z0 : ∀ x, dot (w.take (2 ^ n)) (prods n x) = 0 := by
-      intro x; have := split x (1, 0); have h' := h (x, (1, 0)); rw [h'] at this; simp only [] at this; grind
+      intro x; have := split x (1, 0); have h' := h (x, (1, 0)); rw [h'] at this; simp only [] at this; constructive_arith
     have z1 : ∀ x, dot (w.drop (2 ^ n)) (prods n x) = 0 := by
-      intro x; have := split x (0, 1); have h' := h (x, (0, 1)); rw [h'] at this; simp only [] at this; grind
+      intro x; have := split x (0, 1); have h' := h (x, (0, 1)); rw [h'] at this; simp only [] at this; constructive_arith
     intro a ha
     rw [← List.take_append_drop (2 ^ n) w, List.mem_append] at ha
     rcases ha with ha | ha
@@ -129,7 +131,7 @@ theorem prods_three (a b c : R × R) : prods 3 (row3 a b c) =
     [a.1 * b.1 * c.1, a.2 * b.1 * c.1, a.1 * b.2 * c.1, a.2 * b.2 * c.1,
      a.1 * b.1 * c.2, a.2 * b.1 * c.2, a.1 * b.2 * c.2, a.2 * b.2 * c.2] := by
   simp only [row3, prods, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.cons.injEq]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, trivial⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, trivial⟩ <;> constructive_arith
 
 /-- **Every reading of three cells that adds and scales in each cell is a fixed mix of the eight products.** -/
 theorem three_is_mix (J : Cells R 3 → R) (hJ : Multi 3 J) :
@@ -144,7 +146,7 @@ theorem three_flip (a b c : R × R) :
     prods 3 (row3 (-a.1, -a.2) b (-c.1, -c.2)) = prods 3 (row3 a b c) := by
   simp only [prods_three, List.cons.injEq]
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, trivial⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, trivial⟩,
-    ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, trivial⟩⟩ <;> grind
+    ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, trivial⟩⟩ <;> constructive_arith
 
 /-- So no adding reading of three cells can tell a row from the row with two cells flipped. -/
 theorem three_reading_flip (J : Cells R 3 → R) (hJ : Multi 3 J) (a b c : R × R) :

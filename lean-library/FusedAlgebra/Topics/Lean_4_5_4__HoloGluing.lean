@@ -3,14 +3,14 @@
   =====================================================================
 
   Written in the style of lean-library (core Lean 4.37, no mathlib, no `sorry`,
-  `grind` for the ring arithmetic), now in the library as
+  `constructive_arith` for the ring arithmetic), now in the library as
   FusedAlgebra/Topics/Lean_4_5_4__HoloGluing.lean.
 
   First compiled in the shared library on Nov 26, with names updated to 1.0
   (CircleOp.circK, called MultAdd.wAdd before 1.0).
 
   Everything here is stated with denominators cleared, so every proof is a
-  pure ring identity (the most robust thing `grind` does). The field forms
+  pure ring identity (the most robust thing `constructive_arith` does). The field forms
   with division are in Lean_4_5_4__HoloGluingField.lean.
 
   What is proved (for points on a line, in any commutative ring):
@@ -21,7 +21,7 @@
     odds_glue        the odds X = x/(1−x) glue by ∘₁
     height_flow      (U₁U₂ − 1) = (U₁ − 1) ∘₁ (U₂ − 1)   (U = e^t, t = shadow length)
     conformal        conformal factors ρ cancel from the cross-ratio
-    monogamy_glued   max(1,X)·max(1,Y) ≤ max(1, X ∘₁ Y) for X, Y ≥ 0 (on Rat)
+    monogamy_glued   max(1,X)·max(1,Y) ≤ max(1, X ∘₁ Y) for X, Y ≥ 0 (on Moves.Fraction)
 
   What is NOT in Lean (stated in the write-up as assumptions or as geometry):
     the Ryu–Takayanagi formula, and the hyperbolic-geometry fact that the
@@ -29,6 +29,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace HoloGluing
 
@@ -69,7 +70,7 @@ theorem complement_mul (x y : R) : 1 - circK (-1) x y = (1 - x) * (1 - y) := by
 
 /-- So a ∘₋₁ law follows from multiplying complements. -/
 theorem of_complement_mul (x y z : R) (h : 1 - z = (1 - x) * (1 - y)) : z = circK (-1) x y := by
-  unfold circK; grind
+  unfold circK; constructive_arith
 
 /-- The flip: if X·(1−x) = x and Y·(1−y) = y (odds), then the odds of x ∘₋₁ y is X ∘₁ Y.
     Stated with u = 1 − x, v = 1 − y and denominators cleared. -/
@@ -93,24 +94,24 @@ theorem conformal (w₁ w₂ w₃ w₄ r₁ r₂ r₃ r₄ : R) :
 
 end Ring
 
-/-! ## Monogamy for A next to B₁, B₂ (multiplicative form, on Rat)
+/-! ## Monogamy for A next to B₁, B₂ (multiplicative form, on Moves.Fraction)
 
   With RT, e^{3I/c} = max(1, X) where X is the odds (the two phases of the
   two-interval minimal surface). For B = B₁ ∪ B₂ glued, X₁₂ = X₁ ∘₁ X₂, and
   I₃ ≤ 0 becomes max(1,X₁)·max(1,X₂) ≤ max(1, X₁ ∘₁ X₂). -/
 
 /-- e^{3I/c} as a function of the odds: 1 (disconnected) or X (connected). -/
-def phase (X : Rat) : Rat := if X ≤ 1 then 1 else X
+def phase (X : Moves.Fraction) : Moves.Fraction := if X ≤ 1 then 1 else X
 
-theorem one_le_phase (X : Rat) : 1 ≤ phase X := by
+theorem one_le_phase (X : Moves.Fraction) : 1 ≤ phase X := by
   unfold phase; split <;> constructive_linarith
 
-theorem le_circK_one (X Y : Rat) (hX : 0 ≤ X) (hY : 0 ≤ Y) : X * Y ≤ circK 1 X Y := by
+theorem le_circK_one (X Y : Moves.Fraction) (hX : 0 ≤ X) (hY : 0 ≤ Y) : X * Y ≤ circK 1 X Y := by
   unfold circK; constructive_linarith
 
-theorem monogamy_glued (X Y : Rat) (hX : 0 ≤ X) (hY : 0 ≤ Y) :
+theorem monogamy_glued (X Y : Moves.Fraction) (hX : 0 ≤ X) (hY : 0 ≤ Y) :
     phase X * phase Y ≤ phase (circK 1 X Y) := by
-  have hXY := Rat.mul_nonneg hX hY
+  have hXY := OrderedFieldFacts.mul_nonneg hX hY
   unfold phase circK
   split <;> split <;> split <;> constructive_linarith
 

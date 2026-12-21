@@ -80,7 +80,7 @@ theorem shift_coeff (k : Scalars S R) (J B H : R) (β c : S) (hJ : J * J = -1)
   have e2 : (H + k.ι c) * (H + k.ι c) = H * H + k.ι (c + c) * H + k.ι c * k.ι c := by
     rw [Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib, ← hc H,
       k.map_add, Semiring.right_distrib]; constructive_arith
-  rw [e1, hB, hJ, e2, Ring.mul_neg, Semiring.mul_one] at hs
+  rw [e1, hB, hJ, e2, OrderedFieldFacts.mul_neg, Semiring.mul_one] at hs
   rw [map_sub, k.map_mul, k.map_mul]
   constructive_arith
 
@@ -94,7 +94,7 @@ theorem shift_nonzero (B H : R) (h0 : B * B = -(H * H))
       Semiring.mul_one, Semiring.one_mul, Semiring.mul_one]; constructive_arith
   have em : (H - 1) * (H - 1) = H * H - (H + H) + 1 := by
     rw [Ring.sub_eq_add_neg, Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib,
-      Ring.mul_neg, Ring.neg_mul, Ring.mul_neg, Semiring.mul_one, Semiring.one_mul,
+      OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg, Semiring.mul_one, Semiring.one_mul,
       Semiring.mul_one]; constructive_arith
   rw [ep] at hp; rw [em] at hm
   constructive_arith
@@ -109,7 +109,7 @@ theorem no_dynamics_without_phase (B H : R) (no2 : ∀ x : R, x + x = 0 → x = 
 
 /-- Rearranging a − cH = b − dH. -/
 theorem lin (a b c d H : R) (h : a - c * H = b - d * H) : (a - b) + (d - c) * H = 0 := by
-  rw [Ring.sub_eq_add_neg d, Semiring.right_distrib, Ring.neg_mul]
+  rw [Ring.sub_eq_add_neg d, Semiring.right_distrib, OrderedFieldFacts.neg_mul]
   rw [Ring.sub_eq_add_neg, Ring.sub_eq_add_neg b] at h
   constructive_arith
 
@@ -143,11 +143,11 @@ theorem sigma_from_shifts (k : Scalars S R) (J B H : R) (b1 b2 w : S)
   -- b₂·(e1) and b₁·(e2) have the same left side b₁b₂S.
   have m1 : k.ι b2 * (k.ι b1 * Sm)
       = k.ι (b2 * (b1 * b1 - 1 * 1)) - k.ι (b2 * (1 + 1)) * H := by
-    rw [e1, Ring.sub_eq_add_neg, Semiring.left_distrib, Ring.mul_neg, smul_smul, k.map_mul,
+    rw [e1, Ring.sub_eq_add_neg, Semiring.left_distrib, OrderedFieldFacts.mul_neg, smul_smul, k.map_mul,
       ← Ring.sub_eq_add_neg, ← k.map_mul]
   have m2 : k.ι b1 * (k.ι b2 * Sm)
       = k.ι (b1 * (b2 * b2 - (1 + 1) * (1 + 1))) - k.ι (b1 * ((1 + 1) + (1 + 1))) * H := by
-    rw [e2, Ring.sub_eq_add_neg, Semiring.left_distrib, Ring.mul_neg, smul_smul, k.map_mul,
+    rw [e2, Ring.sub_eq_add_neg, Semiring.left_distrib, OrderedFieldFacts.mul_neg, smul_smul, k.map_mul,
       ← Ring.sub_eq_add_neg, ← k.map_mul]
   have swap : k.ι b2 * (k.ι b1 * Sm) = k.ι b1 * (k.ι b2 * Sm) := by
     rw [smul_smul, smul_smul]; congr 2; constructive_arith
@@ -174,7 +174,7 @@ theorem sigma_from_shifts (k : Scalars S R) (J B H : R) (b1 b2 w : S)
     rw [e1]
     have : b1 * b1 - 1 * 1 = 0 := by constructive_arith
     rw [this, map_zero]; constructive_arith
-  rw [smul_smul, hsq, k.map_one, Semiring.one_mul, Ring.mul_neg, smul_smul] at e3
+  rw [smul_smul, hsq, k.map_one, Semiring.one_mul, OrderedFieldFacts.mul_neg, smul_smul] at e3
   rw [e3]; congr 3; constructive_arith
 
 /-- With J′ = σJ and σ² = 1, J′² = −1 and BJ′ + J′B = −2H: Eq. (coeffs) for J′. -/
@@ -188,7 +188,7 @@ theorem flipped_unit (k : Scalars S R) (J B H : R) (s : S) (hJ : J * J = -1)
   · have : B * (k.ι s * J) + (k.ι s * J) * B = k.ι s * (B * J + J * B) := by
       rw [← Semiring.mul_assoc, ← hs B, Semiring.mul_assoc, Semiring.mul_assoc,
         Semiring.left_distrib]
-    rw [this, hS, Ring.mul_neg, smul_smul]
+    rw [this, hS, OrderedFieldFacts.mul_neg, smul_smul]
     have : s * (s + s) = 1 + 1 := by constructive_arith
     rw [this, k.map_add, k.map_one, Semiring.right_distrib, Semiring.one_mul]
 

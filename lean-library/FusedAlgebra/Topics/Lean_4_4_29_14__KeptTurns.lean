@@ -18,6 +18,8 @@
        keeps the counts can lower its energy (`cheapest_cannot_decay`). The energies themselves (that the held
        electron is the cheapest with (3,3)) are floating-point results in checks.py (S2), not proved here.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 
 namespace KeptTurns
 
@@ -64,7 +66,7 @@ theorem twist_flip_changes_count (l : List Turns) : total (⟨1, 0⟩ :: l) ≠ 
   intro h
   have h2 := congrArg Turns.n2 h
   simp only [total, Turns.add] at h2
-  omega
+  constructive_linarith_cases
 
 /-- 3. The cheapest state with given counts has no way down that keeps them. -/
 theorem cheapest_cannot_decay {S : Type} (count : S → Turns) (E : S → Nat) (s : S)

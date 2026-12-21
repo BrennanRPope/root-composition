@@ -22,6 +22,7 @@
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 import FusedAlgebra.Topics.Lean_7_1_4__Clifford
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 namespace CircleOp.TwistCost
 open Lean.Grind
 
@@ -32,20 +33,20 @@ variable {R : Type} [Ring R]
 theorem lift_order_gap_sq (k a b : R) (hk : ∀ x : R, k * x = x * k) :
     (1 + k * a) * (1 + k * b) - (1 + k * b) * (1 + k * a) = k * k * (a * b - b * a) := by
   have e1 : (1 + k * a) * (1 + k * b) = 1 + k * b + k * a + k * a * (k * b) := by
-    rw [Semiring.right_distrib, Semiring.one_mul, Semiring.left_distrib, Semiring.mul_one]; grind
+    rw [Semiring.right_distrib, Semiring.one_mul, Semiring.left_distrib, Semiring.mul_one]; constructive_arith
   have e2 : (1 + k * b) * (1 + k * a) = 1 + k * a + k * b + k * b * (k * a) := by
-    rw [Semiring.right_distrib, Semiring.one_mul, Semiring.left_distrib, Semiring.mul_one]; grind
+    rw [Semiring.right_distrib, Semiring.one_mul, Semiring.left_distrib, Semiring.mul_one]; constructive_arith
   have m1 : k * a * (k * b) = k * k * (a * b) := by
     rw [Semiring.mul_assoc k a, ← Semiring.mul_assoc a k b, ← hk a]; simp only [Semiring.mul_assoc]
   have m2 : k * b * (k * a) = k * k * (b * a) := by
     rw [Semiring.mul_assoc k b, ← Semiring.mul_assoc b k a, ← hk b]; simp only [Semiring.mul_assoc]
-  rw [e1, e2, m1, m2, Ring.sub_eq_add_neg (a * b), Semiring.left_distrib, Ring.mul_neg]; grind
+  rw [e1, e2, m1, m2, Ring.sub_eq_add_neg (a * b), Semiring.left_distrib, OrderedFieldFacts.mul_neg]; constructive_arith
 
 /-- When the values commute, the order gap of two lifts is zero, so the twist cost has nothing to charge. -/
 theorem commuting_no_twist (k a b : R) (hk : ∀ x : R, k * x = x * k) (hab : a * b = b * a) :
     (1 + k * a) * (1 + k * b) - (1 + k * b) * (1 + k * a) = 0 := by
-  rw [lift_order_gap_sq k a b hk, hab, Ring.sub_eq_add_neg (b * a), Semiring.left_distrib, Ring.mul_neg]
-  grind
+  rw [lift_order_gap_sq k a b hk, hab, Ring.sub_eq_add_neg (b * a), Semiring.left_distrib, OrderedFieldFacts.mul_neg]
+  constructive_arith
 
 end General
 
@@ -93,19 +94,19 @@ theorem no_twist_shrinks (e2 l l' : Int) (he : 0 < e2) (hl : l' < l) : l' * e2 <
   the spacing shrinks the knot, and the balance and the no-twist collapse hold on every grid. -/
 
 /-- On a grid of spacing h, one link's stretch cost, (d/h)² over a cell of volume h³, is h·d². -/
-theorem stretch_cost_scales_with_grid_spacing (d h : Rat) (hh : h ≠ 0) :
+theorem stretch_cost_scales_with_grid_spacing (d h : Moves.Fraction) (hh : h ≠ 0) :
     (d / h) * (d / h) * (h * h * h) = h * (d * d) := by
-  grind
+  constructive_arith
 
 /-- On a grid of spacing h, one square's twist cost, (w/h²)² over a cell of volume h³, is w²/h. -/
-theorem twist_cost_scales_inverse_with_grid_spacing (w h : Rat) (hh : h ≠ 0) :
+theorem twist_cost_scales_inverse_with_grid_spacing (w h : Moves.Fraction) (hh : h ≠ 0) :
     (w / (h * h)) * (w / (h * h)) * (h * h * h) = w * w / h := by
-  grind
+  constructive_arith
 
 /-- So fixed lattice data read at spacing h costs h·S + T/h, and h times that is h²·S + T: Derrick's form with the
     grid spacing as the size (`derrick_balance`, `no_twist_shrinks` then hold on every grid). -/
-theorem grid_spacing_is_dilation (S T h : Rat) (hh : h ≠ 0) :
+theorem grid_spacing_is_dilation (S T h : Moves.Fraction) (hh : h ≠ 0) :
     h * (h * S + T / h) = h * h * S + T := by
-  grind
+  constructive_arith
 
 end CircleOp.TwistCost

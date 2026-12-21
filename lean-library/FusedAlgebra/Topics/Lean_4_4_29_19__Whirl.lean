@@ -91,7 +91,7 @@ theorem loop_conj (g0 g1 g2 g0i g1i g2i L1 L2 L3 : R) (h1 : g1i * g1 = 1) (h2 : 
   rw [c g1i g1 _ h1, c g2i g2 _ h2]
 
 theorem sign_flip_stays (g gi : R) (h : g * gi = 1) : g * (-1) * gi = -1 := by
-  rw [Ring.mul_neg, Semiring.mul_one, Ring.neg_mul, h]
+  rw [OrderedFieldFacts.mul_neg, Semiring.mul_one, OrderedFieldFacts.neg_mul, h]
 
 theorem held_half_turn (g0 g1 g2 g0i g1i g2i L1 L2 L3 : R) (h0 : g0 * g0i = 1) (h1 : g1i * g1 = 1)
     (h2 : g2i * g2 = 1) (hH : L1 * L2 * L3 = -1) :

@@ -2244,7 +2244,15 @@ syntax (name := constructiveField) "constructive_field" : tactic
     factors, a strict sign the linear prover finds, or field reasoning showing that d = 0 would make 1 = 0 or
     contradict a hypothesis e ≠ 0. -/
 partial def proveNonzero (d : Expr) : TacticM (Option Expr) := do
-  let ty ← mkAppM ``Ne #[d, ← mkNumeral (← inferType d) 0]
+  let αT ← inferType d
+  let ty ← mkAppM ``Ne #[d, ← mkNumeral αT 0]
+  -- outside a field only the order routes apply (the others' lemmas need a field and would only log errors)
+  let inField ← try pure (← synthInstance? (mkApp (mkConst ``Lean.Grind.Field [← getDecLevel αT]) αT)).isSome
+    catch _ => pure false
+  let orderTries : List (TacticM Unit) := [
+    do evalTactic (← `(tactic| assumption)),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.ne_of_gt (by constructive_linarith))),
+    do evalTactic (← `(tactic| exact (OrderedFieldFacts.ne_of_gt (by constructive_linarith)).symm))]
   let tries : List (TacticM Unit) := [
     do evalTactic (← `(tactic| assumption)),
     do evalTactic (← `(tactic| exact OrderedFieldFacts.ofNat_ne_zero _)),
@@ -2372,7 +2380,7 @@ partial def proveNonzero (d : Expr) : TacticM (Option Expr) := do
             if (← getGoals).isEmpty then done := true else s.restore
           catch _ => s.restore
       unless done do throwError "no hypothesis fits by field reasoning"]
-  for t in tries do
+  for t in (if inField then tries else orderTries) do
     let mv ← mkFreshExprMVar ty
     let s ← saveState
     try

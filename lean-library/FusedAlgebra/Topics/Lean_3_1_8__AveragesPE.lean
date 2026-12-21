@@ -45,7 +45,7 @@ theorem second_deriv (Y D : R) :
 theorem trace_comm_zero {T : Type} [Ring T] (tr : R → T)
     (hsub : ∀ x y : R, tr (x - y) = tr x - tr y) (hcyc : ∀ x y : R, tr (x * y) = tr (y * x))
     (A K : R) : tr ((A * K - K * A) * K) = 0 := by
-  rw [Ring.sub_eq_add_neg, Semiring.right_distrib, Ring.neg_mul, ← Ring.sub_eq_add_neg, hsub]
+  rw [Ring.sub_eq_add_neg, Semiring.right_distrib, OrderedFieldFacts.neg_mul, ← Ring.sub_eq_add_neg, hsub]
   have : tr (K * A * K) = tr (A * K * K) := by
     rw [Semiring.mul_assoc, hcyc, Semiring.mul_assoc]
   rw [this]; constructive_arith
@@ -96,8 +96,8 @@ theorem scalar_line_solve (P K p q a b : R) (hp : ∀ x : R, p * x = x * p)
     have f4 : p * (q * q * K) = p * q * q * K := by
       rw [← Semiring.mul_assoc, ← Semiring.mul_assoc]
     have f5 : p * q * (p - q) * K = p * q * p * K - p * q * q * K := by
-      rw [Ring.sub_eq_add_neg, Semiring.left_distrib, Ring.mul_neg, Semiring.right_distrib,
-        Ring.neg_mul, ← Ring.sub_eq_add_neg]
+      rw [Ring.sub_eq_add_neg, Semiring.left_distrib, OrderedFieldFacts.mul_neg, Semiring.right_distrib,
+        OrderedFieldFacts.neg_mul, ← Ring.sub_eq_add_neg]
     rw [← ha, ← hb, Semiring.left_distrib q, Semiring.left_distrib p, f1, f2, f3, f4, f5]
     constructive_arith
   · have g1 : q * q * ((p + p) * P) = p * q * q * P + p * q * q * P := by
@@ -113,8 +113,8 @@ theorem scalar_line_solve (P K p q a b : R) (hp : ∀ x : R, p * x = x * p)
     have g5 : (p * q * (q - p) + p * q * (q - p)) * P
         = (p * q * q * P - p * q * p * P) + (p * q * q * P - p * q * p * P) := by
       have : p * q * (q - p) * P = p * q * q * P - p * q * p * P := by
-        rw [Ring.sub_eq_add_neg, Semiring.left_distrib, Ring.mul_neg, Semiring.right_distrib,
-          Ring.neg_mul, ← Ring.sub_eq_add_neg]
+        rw [Ring.sub_eq_add_neg, Semiring.left_distrib, OrderedFieldFacts.mul_neg, Semiring.right_distrib,
+          OrderedFieldFacts.neg_mul, ← Ring.sub_eq_add_neg]
       rw [Semiring.right_distrib, this]
     rw [← ha, ← hb, Semiring.left_distrib (q * q), Semiring.left_distrib (p * p), g1, g2, g3, g4,
       g5]
@@ -122,7 +122,7 @@ theorem scalar_line_solve (P K p q a b : R) (hp : ∀ x : R, p * x = x * p)
 
 /-- Z = −(ZJ)J when J² = −1: if ZJ is a scalar, Z is a multiple of J. -/
 theorem Z_of_ZJ (Z J : R) (hJ : J * J = -1) : Z = -(Z * J * J) := by
-  rw [Semiring.mul_assoc, hJ, Ring.mul_neg, Semiring.mul_one]; constructive_arith
+  rw [Semiring.mul_assoc, hJ, OrderedFieldFacts.mul_neg, Semiring.mul_one]; constructive_arith
 
 /-- Energy conservation, algebraic part: with [B, J] = 0, J² = −1, ψ central,
     B² = −h(H) and (B + ψJ)² = −h(H + c): 2ψ·JB = ψ² − (h(H + c) − h(H)). -/
@@ -139,7 +139,7 @@ theorem energy_identity (B J ψ hH hc : R) (hψ : ∀ x : R, ψ * x = x * ψ)
       rw [Semiring.mul_assoc, ← Semiring.mul_assoc J ψ J, ← hψ J, Semiring.mul_assoc,
         ← Semiring.mul_assoc]
     rw [a1, a2, a3, Semiring.right_distrib]; constructive_arith
-  rw [e, hB, hJ, Ring.mul_neg, Semiring.mul_one] at hs
+  rw [e, hB, hJ, OrderedFieldFacts.mul_neg, Semiring.mul_one] at hs
   constructive_arith
 
 /-- So J commutes with h(H + c) − h(H): it commutes with ψ² and with JB. -/
@@ -156,8 +156,8 @@ theorem J_comm_diff (B J ψ hH hc : R) (hψ : ∀ x : R, ψ * x = x * ψ)
   have c2 : J * ((ψ + ψ) * (J * B)) = (ψ + ψ) * (J * B) * J := by
     rw [← Semiring.mul_assoc J, ← hc2 J, Semiring.mul_assoc, Semiring.mul_assoc (ψ + ψ) (J * B) J,
       Semiring.mul_assoc J B J, hBJ]
-  rw [d, Ring.sub_eq_add_neg, Semiring.left_distrib J, Semiring.right_distrib _ _ J, Ring.mul_neg,
-    Ring.neg_mul, c1, c2]
+  rw [d, Ring.sub_eq_add_neg, Semiring.left_distrib J, Semiring.right_distrib _ _ J, OrderedFieldFacts.mul_neg,
+    OrderedFieldFacts.neg_mul, c1, c2]
 
 /-- One plane: u(x + y) = u(x) + Δ(y) for all x, y makes Δ additive. -/
 theorem delta_additive {S : Type} [Ring S] (u Δ : S → S) (h : ∀ x y : S, u (x + y) = u x + Δ y)

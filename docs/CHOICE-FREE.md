@@ -659,6 +659,17 @@ number on this page.
   integers closes by `eq_of_scaled_sub_eq_int`; conjunction goals split into their parts. The quantum-noise and
   entropy-noise pages stay on core Lean's fractions for now: they share list sums with the information-theory page
   (7.5.4) and its users, which move together.
+- **The relativity branch, and core Lean's sign lemmas swapped out** (2003 → 1647). Ten pages used core Lean's
+  `Ring.neg_mul` and `Ring.mul_neg`, which reach choice; they now use the fraction facts' own `neg_mul` and `mul_neg`
+  (2003 → 1962). Then 32 of the 36 relativity pages (frames, boosts, the Lorentz pages, general relativity, the
+  cell and wall pages, the fuzzy pages) moved to the choice-free provers. The nonzero test now keeps to the order
+  routes outside a field, so goals about whole numbers no longer try field lemmas. A few steps that need the
+  integer decision procedure's handling of absolute values and remainders keep it for now, so those theorems stay
+  on the list. Four pages stay on core Lean's fractions for now: relativity itself reads the thermodynamics page's
+  fractions, twisted boosts and the built turns are read by
+  pages in other branches (electromagnetism, the move bridges) that still use them, and the one-joint-zero page
+  needs facts about core fractions the provers do not yet read. General relativity's bridges page stays with the
+  information-theory family (7.5.4), which moves together.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

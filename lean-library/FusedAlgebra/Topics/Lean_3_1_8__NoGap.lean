@@ -32,7 +32,7 @@ theorem gap_to_odd (P Q X w : R) (hXP : X * P = -(P * X)) (hXQ : X * Q = Q * X)
   have e1 : P * (X * w) = -(X * (P * w)) := by
     rw [← Semiring.mul_assoc, ← Semiring.mul_assoc]
     have : P * X = -(X * P) := by rw [hXP]; constructive_arith
-    rw [this, Ring.neg_mul]
+    rw [this, OrderedFieldFacts.neg_mul]
   rw [e1, hw, ← Semiring.mul_assoc, hXQ, Semiring.mul_assoc]
 
 /-- A term anticommuting with Q and commuting with P also sends W into W⁻. -/
@@ -41,13 +41,13 @@ theorem gap_to_odd' (P Q Y w : R) (hYQ : Y * Q = -(Q * Y)) (hYP : Y * P = P * Y)
   have e1 : Q * (Y * w) = -(Y * (Q * w)) := by
     rw [← Semiring.mul_assoc, ← Semiring.mul_assoc]
     have : Q * Y = -(Y * Q) := by rw [hYQ]; constructive_arith
-    rw [this, Ring.neg_mul]
+    rw [this, OrderedFieldFacts.neg_mul]
   have e2 : Y * (P * w) = P * (Y * w) := by
     rw [← Semiring.mul_assoc, hYP, Semiring.mul_assoc]
   rw [e1, ← hw, e2]; constructive_arith
 
 theorem cancel_turn (Q v : R) (hQ : Q * Q = -1) (h : Q * v = 0) : v = 0 := by
-  have : Q * (Q * v) = -v := by rw [← Semiring.mul_assoc, hQ, Ring.neg_mul, Semiring.one_mul]
+  have : Q * (Q * v) = -v := by rw [← Semiring.mul_assoc, hQ, OrderedFieldFacts.neg_mul, Semiring.one_mul]
   rw [h, Semiring.mul_zero] at this
   constructive_arith
 
@@ -81,10 +81,10 @@ theorem gap_zero (P Q X Y w : R) (no2 : ∀ x : R, x + x = 0 → x = 0) (hP : P 
   have c1 : X * (P * w) = P * (X * w) := by
     have : Y * (P * w) = P * (Y * w) := by
       rw [← Semiring.mul_assoc, hYP, Semiring.mul_assoc]
-    rw [this, yw, Ring.mul_neg] at ypw
+    rw [this, yw, OrderedFieldFacts.mul_neg] at ypw
     constructive_arith
   have c2 : X * (P * w) = -(P * (X * w)) := by
-    rw [← Semiring.mul_assoc, hXP, Ring.neg_mul, Semiring.mul_assoc]
+    rw [← Semiring.mul_assoc, hXP, OrderedFieldFacts.neg_mul, Semiring.mul_assoc]
   rw [c1] at c2
   exact cancel_turn P _ hP (two_zero no2 _ c2)
 

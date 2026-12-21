@@ -41,7 +41,7 @@ theorem helix_stiffness (G J k Rr L p d n D : R) (hD : D = 2 * Rr) (hL : L = 2 *
 
 theorem cubic_net_isotropic (k1 k2 : R) : (k1 + 2 * k2) - k2 = 2 * k2 ↔ k1 = k2 := by
   constructor
-  · intro h; grind
+  · intro h; constructive_arith
   · intro h; subst h; constructive_ring
 
 /-- 3(J·r̂)r̂ − J for J along z, as the z component, with z the third component of the unit direction r̂. -/

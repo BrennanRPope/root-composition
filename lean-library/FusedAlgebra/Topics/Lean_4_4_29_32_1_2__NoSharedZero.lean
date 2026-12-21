@@ -92,7 +92,7 @@ theorem conj_not_mult : ¬ ∃ t : Int × Int, ∀ v, conj v = gm v t := by
   have h1 := ht (1, 0)
   have h2 := ht (0, 1)
   simp only [conj, gm, Prod.mk.injEq] at h1 h2
-  omega
+  constructive_linarith_cases
 
 /-- v ↦ |v|²·v, a turn whose size depends on the value's size. -/
 def normscale (v : Int × Int) : Int × Int :=
@@ -109,7 +109,7 @@ theorem normscale_not_mult : ¬ ∃ t : Int × Int, ∀ v, normscale v = gm v t 
   have h1 := ht (1, 0)
   have h2 := ht (1, 1)
   simp only [normscale, gm, Prod.mk.injEq] at h1 h2
-  omega
+  constructive_linarith_cases
 
 /-- …and it does depend on where the zero sits once the zero may move by a size (here by 2). -/
 theorem normscale_moves_zero : normscale (gm (2, 0) (1, 0)) ≠ gm (2, 0) (normscale (1, 0)) := by decide

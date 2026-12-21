@@ -563,7 +563,7 @@ theorem cubic_pull_signals (w : Int) (hw : w ≠ 0) : ¬ NoSignal (fun d => w * 
   intro h
   have p := h [2, 0] [1, 1] (by simp) (by simp)
   simp at p
-  omega
+  constructive_linarith_cases
 
 /-- **A pull built by meetings sends no signal**, in each displacement (`built_linear` makes it a straight line). -/
 theorem built_noSignal (t : Built) (d2 : Int) : NoSignal (fun d1 => t.eval d1 d2) := by
@@ -617,7 +617,7 @@ theorem far_reading_keeps_mix (Φ : JointRecord2) (u u' : Int × Int) (c : Int)
   obtain ⟨x', y'⟩ := u'
   simp only [nearMix, JointRecord2.steer, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at h1 h2 h3 ⊢
   subst h1
-  refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only <;> grind
+  refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only <;> constructive_arith
 
 /-- The plain shared record [[1, 0], [0, 1]]. -/
 def sharedRecord : JointRecord2 := ⟨1, 0, 0, 1⟩
