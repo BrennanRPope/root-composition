@@ -1,0 +1,13 @@
+== The test: one common scale (the Z mass), all roots positive ==
+  down-type d, s, b  Q = 0.7478 (48.11 deg to the diagonal); range 0.7461 to 0.7495 -> FAIL: 2/3 is outside
+  up-type u, c, t    Q = 0.8876 (52.21 deg to the diagonal); range 0.8866 to 0.8887 -> FAIL: 2/3 is outside
+
+== The two families against each other ==
+  down-type 0.7461 to 0.7495, up-type 0.8866 to 0.8887: they do not overlap (gap 0.1371)
+  so no rule that gives both quark families the same shape can fit both
+
+== The charged leptons, for comparison ==
+  Q = 0.666661 (45.000 deg)
+
+== Earlier table, for the record ==
+  Xing, Zhang and Zhou (2008), MS-bar masses at the Z mass: down-type 0.7456, up-type 0.8886; same verdict

@@ -21,6 +21,9 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *How it came out:* the circle is where the moving and staying parts are equal (Lean); round 35's hop puts every phase
   on it, and with the 2/9 position the leptons sit where measured; the quark triplets sit off it (a check only).
 - *Known:* Koide's 2/3 as a 45° angle is known (Foot 1994); the equal-parts reading and the table comparison are ours.
+- *Round 55:* the quark test, fixed before computing, fails: at one common scale (MS-bar Yukawa couplings at the Z mass, Particle Data Group 2024 inputs) the down-type quarks give Q = 0.7478 and the up-type 0.8876, two thirds outside both uncertainty ranges, and the two ranges don't overlap; the scale drops out of the test (Lean).
+- *Round 57:* the charges come out: filling j of three colour slots, a third of the electron's charge per slot, gives 0, −1/3, −2/3, −1 with colour counts 1, 3, 3, 1 (eight states mixing particles and antiparticles, not a generation). Targets known in advance; the pattern is known (rishons, Furey); the adding is assumed. It gives up-type and down-type quarks a derived difference, two filled slots against one.
+- *Round 58:* the charges read into the quark count: four rules fixed before comparing all fail. Not counted, a working conjecture: the families' shapes rise with the signed charge (leptons −1, down-type −1/3, up-type +2/3), not its size. With the older quark table a straight line through the leptons, t = 1 + c·(q + 1), fit both quark families for c between 0.385 and 0.415; with round 55's current values the two families need c = 0.357 to 0.373 and 0.396 to 0.400, which no longer overlap, so the line fails too.
 
 ### Number systems with three at the core
 

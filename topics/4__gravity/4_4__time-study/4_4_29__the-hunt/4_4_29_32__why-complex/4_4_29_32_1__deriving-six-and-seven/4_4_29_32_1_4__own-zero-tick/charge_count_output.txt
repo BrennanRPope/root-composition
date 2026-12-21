@@ -1,0 +1,6 @@
+== The four rules ==
+  S1 1 + m/3           electron t = 1     down-type t = 11/9   (1.222)  up-type t = 11/9  (1.222)  fail
+  S2 1 + m/s           electron t = 1     down-type t = 3      (3.000)  up-type t = 3/2   (1.500)  fail
+  S3 1 + (1 - |q|)     electron t = 1     down-type t = 5/3    (1.667)  up-type t = 4/3   (1.333)  fail
+  S4 1 + (q - q_e)/3   electron t = 1     down-type t = 11/9   (1.222)  up-type t = 14/9  (1.556)  fail
+  no rule passes

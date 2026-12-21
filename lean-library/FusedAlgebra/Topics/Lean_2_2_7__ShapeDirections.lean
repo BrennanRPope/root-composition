@@ -243,7 +243,7 @@ theorem periods_outnumber_curves :
 /-! ## F. Whole numbers: the weight keeps its primes -/
 
 theorem pseries_two (k x : Int) : wpow k x 2 = 2 * x + k * x * x := by
-  rw [show wpow k x 2 = circK k (circK k 0 x) x from rfl]; unfold circK; grind
+  rw [show wpow k x 2 = circK k (circK k 0 x) x from rfl]; unfold circK; constructive_ring
 
 theorem pseries_three (k x : Int) : wpow k x 3 = 3 * x + 3 * k * x * x + k * k * x * x * x := by
   rw [show wpow k x 3 = circK k (circK k (circK k 0 x) x) x from rfl]; unfold circK; grind

@@ -2455,6 +2455,161 @@ proposal on the branch. *Nothing here puts the quarks on a circle.*
 balance, turned 2/9 of a radian along it. The balance has the same shape as the proposed tick rule, a tick turning as
 much as it walks; whether one principle, moving as much as staying, gives both is the question this round leaves.
 
+## Round 55: testing the quarks on Koide's cone (Dec 20, 2026; rerun with current masses Dec 21, 2026)
+
+The question: the charged leptons sit on Koide's cone, Q = 2/3, their square-root masses at 45° to the diagonal (round
+52). Does the rule "every family of three generations sits on Koide's cone" hold for the quarks?
+
+**The test, fixed before computing (committed on its own, Dec 20, before any number below was worked out).**
+
+1. *What the theory counts.* The theory has no count of its own for a quark's mass: every page that uses quark masses
+   takes them from outside (page 4.4.1 lists them as outside inputs). So the test uses the nearest thing that leaves
+   out the scale at which masses are quoted.
+2. *Why the scale can be left out.* The cone test reads only how the three square-root masses lean against the
+   diagonal, so multiplying all three masses of a family by one common number leaves it unchanged
+   (`cone_test_scale_free`). In the MS-bar scheme, moving the scale multiplies every quark mass by the same factor (the
+   mass's running does not depend on which quark it is, only on how many are active), and a mass is its Yukawa coupling
+   times one common factor, so values of one family at one common scale give the same answer at every common scale.
+   This leaves QCD's running out; it does not leave out QCD's inference of the masses themselves, so the comparison
+   stays unproven.
+3. *The reading.* All three square roots positive, as for the charged leptons. Down-type family d, s, b; up-type
+   family u, c, t.
+4. *Pass and fail.* A family passes if 2/3 lies inside the range of Koide's quotient that the quoted uncertainties
+   allow; it fails if 2/3 lies outside that range.
+5. *Not the test.* Readings with a negative square root, or families that mix up- and down-type quarks (as in
+   published variants), give more chances to land near 2/3; they do not count either way.
+6. *What was already known before computing.* An earlier check with masses quoted at mixed scales gave 0.7313 and
+   0.8488. The test was first run on Dec 20 with an older table (Xing, Zhang and Zhou 2008: 0.7456 and 0.8886) and rerun
+   on Dec 21 with current values, as below; the verdict is the same.
+
+**Result. Both quark families fail, and they also miss each other.** With the MS-bar Yukawa couplings at the Z mass
+from Particle Data Group 2024 inputs (Antusch, Hinze and Saad 2025), the down-type quarks give Q = 0.7478, between
+0.7461 and 0.7495 within the quoted uncertainties, and the up-type quarks Q = 0.8876, between 0.8866 and 0.8887; 2/3
+lies outside both, at 48.1° and 52.2° to the diagonal against the cone's 45° ([quark_test.py](quark_test.py)). The two
+ranges do not overlap, so no rule that gives every quark family the same shape can fit both: whatever puts quarks
+where they sit has to tell up-type from down-type quarks.
+
+![Koide's quotient with its uncertainty range for each family against the cone's 2/3: the charged leptons on it, the
+down-type quarks at 0.7478 and the up-type quarks at 0.8876, apart from each other](figures/quark_test.png)
+
+221. **The scale drops out.** Multiplying a family's square-root masses by one number c multiplies Koide's test
+    quantity by c², so a family never moves on or off the cone with the scale (`cone_test_scale_free`).
+222. **The test.** Down-type d, s, b: Q = 0.7478 (0.7461 to 0.7495), fails. Up-type u, c, t: Q = 0.8876 (0.8866 to
+    0.8887), fails ([quark_test_output.txt](quark_test_output.txt)).
+    *Picture:* the dark dots and shaded ranges against the dashed line.
+223. **The families apart.** The two ranges are 0.137 apart in Q, so a shape shared by both families cannot fit both.
+
+**Misses kept.** *The rule fails for the quarks*, with quark masses inferred through QCD (unproven here). Only the
+charged leptons are on the cone.
+
+**What it could become.** Two ways on, each with a cost. *Narrow the rule to free states:* a quark is never seen
+alone, so its mass may never be read as one part of a state of alternatives (a guess). Narrowing a rule just after it
+fails is the shape of a forced fit and would be flagged as one, unless the narrowing comes out of the theory on its
+own. *Give the theory its own count of a quark's mass:* then the test could be made without QCD's inference at all,
+and, since the families sit apart, that count would need something that tells up-type from down-type quarks.
+
+## Round 57: deriving the charges (Dec 20, 2026)
+
+The question: the quark families sit apart (round 55), so anything that places them has to tell up-type from
+down-type quarks; a quark's charge would. Can the theory derive the charges?
+
+**How charge enters, fixed before comparing (committed on its own before any comparison below).** The targets are
+already known and were known before these rules were written: the electron's charge is −1, the neutrino's 0, the
+down-type quark's −1/3 and the up-type quark's +2/3, and quarks come in three colours while leptons do not.
+
+1. *The cell.* A state is a filling of round 44's three colour slots: each slot filled or empty (axiom 1a, a pick from
+   a collection of three), eight fillings in all.
+2. *Charge adds over the slots (assumed).* The charge of a filling is the sum of its filled slots' charges. This is an
+   assumption of this round, not derived here.
+3. *Every slot carries the same charge.* The clock and shift move any slot to any other (round 44's shift X cycles
+   the three slots), so a quantity they keep is the same in every slot, as in round 49.
+4. *The unit.* The filling with all three slots filled is the electron, charge −1. This sets the unit (one measured
+   charge, as the mass scale is measured).
+5. *Colour.* A filling is colourless when the shift leaves it unchanged, and coloured when the shift moves it; a
+   coloured filling comes with the fillings the shift moves it to.
+6. *Pass and fail.* The rules pass if the fillings give exactly the known charges with the known colour counts: one
+   colourless state of charge 0, three coloured states of charge −1/3, three coloured of −2/3 (whose opposites have
+   +2/3, the up-type quark's charge), and one colourless state of −1. Any other count or charge fails.
+
+**Result. The rules pass: the three colour slots give the known charges and colour counts, a known pattern derived
+here.** Of the eight fillings, one is empty (charge 0, colourless: the neutrino's charge), three fill one slot (−1/3,
+three colours: the down-type quark's), three fill two (−2/3, three colours: the opposite of the up-type quark's +2/3)
+and one is full (−1, colourless: the electron's) (`slot_fillings_by_size`, [charges.py](charges.py)). That the
+coloured states are exactly the ones with a fraction of a charge follows from the shift leaving only the empty and full
+fillings alone (`shift_fixes_iff_empty_or_full`, `coloured_fillings_come_in_threes`); that each slot carries a third
+(`slot_charge_is_a_third`) is near-trivial once every slot carries the same charge and the three add to −1. The eight
+states are not one generation: they mix particles and antiparticles (the two-slot fillings are anti-up-type quarks)
+and carry no handedness or weak charge. The pattern is known: it is the rishon model's (Harari and Shupe, 1979) and
+Furey's number-operator reading (2015); what is ours is getting the third from the slots' symmetry (rounds 44 and 49)
+in whole numbers in Lean. It supersedes the braided-strand count on page 4.4.29.11, whose held quark carried 5/6 of
+the electron's charge.
+
+![Four columns by how many of three colour slots are filled: one empty triangle (charge 0, neutrino, colourless),
+three triangles with one dot (−1/3, down-type quark, three colours), three with two dots (−2/3, anti-up-type quark),
+one full triangle (−1, electron, colourless)](figures/charges.png)
+
+227. **One, three, three, one.** The fillings of three slots counted by how many are filled are 1, 3, 3, 1
+    (`slot_fillings_by_size`).
+    *Picture:* the four columns.
+228. **Colourless exactly when empty or full.** The shift leaves a filling alone only when it is empty or full
+    (`shift_fixes_iff_empty_or_full`); every other filling it moves round three distinct fillings with the same count
+    (`coloured_fillings_come_in_threes`).
+    *Picture:* the single triangles at the ends, the stacks of three in the middle.
+229. **A third per slot.** A charge the shift keeps, totalling the electron's −1 over the three slots, is −1/3 in each
+    (`slot_charge_is_a_third`, near-trivial), so a filling with j filled carries −j/3
+    ([charges_output.txt](charges_output.txt)).
+230. **The families now differ.** Up-type and down-type quarks fill two slots and one, so a count of quark masses has a
+    derived number that tells them apart (round 58).
+
+**Misses kept.** *The targets were known.* The charges 2/3 and 1/3 and the colour counts were known before the rules
+were fixed, and the pattern is known physics, so this is a derivation of a known pattern, not a prediction.
+*Readings and an assumption.* That a state is a filling of the colour slots, and that a filling of two slots is the
+anti-up-type quark rather than the up-type quark, are readings; that charge adds over the slots is assumed. *Not a
+generation:* no handedness, no weak charge, nothing about which generation or about mass.
+
+**What it could become.** If the adding were derived rather than assumed, the charges would rest on the slots alone. A
+count of quark masses can now read the filled slots into a family's shape; round 58 tries four such rules.
+
+## Round 58: the charges in the quark mass count (Dec 21, 2026)
+
+The question: round 57 gave the quarks charges from three colour slots, so up-type and down-type quarks now differ
+in a derived number. Read into the family's shape, do the charges put each quark family where it sits, and keep the
+leptons on the cone?
+
+**The rules, fixed before comparing (committed on their own before any comparison below).** The shape is read as
+t = (moving part / staying part)² of a family's square-root masses, t = 3Q − 1, t = 1 on the 45° cone. Known before the
+rules were written: the leptons sit at t = 1, and round 55's ranges. A filling with j of the three slots filled is
+itself an arrow in the slots, with staying part squared s = j²/3 and moving part squared m = j(3 − j)/3 (round 52's
+split applied to the slots); its charge is q = −j/3 (round 57). The electron is j = 3, the down-type quark j = 1, and
+the up-type quark the opposite of j = 2 (q = +2/3, the same s and m). No number is chosen; these four rules are the
+only ones tried:
+
+1. *S1, colour's moving part adds to the moving side, in the full cell's units:* t = 1 + m/3.
+2. *S2, colour's own balance adds:* t = 1 + m/s.
+3. *S3, the uncharged share of the cell adds to the moving side:* t = 1 + (1 − |q|).
+4. *S4, the charge's distance from the electron's adds, in the full cell's units:* t = 1 + (q − q_e)/3, q_e = −1.
+
+*Pass and fail.* A rule passes if it gives the leptons t = 1 and puts both quark families inside round 55's ranges.
+Each rule gives the leptons t = 1 by construction, so the test is on the quarks.
+
+**Result. No rule passes; none places either quark family.** With round 55's ranges, t = 1.2383 to 1.2485 (down-type)
+and 1.6598 to 1.6661 (up-type), the four rules give 11/9, 3, 5/3 and 11/9 for the down-type quarks and 11/9, 3/2, 4/3
+and 14/9 for the up-type quarks, all outside ([charge_count.py](charge_count.py)). This bounds these four rules only.
+
+![The family shape t against the charge: the leptons at charge −1 and t = 1, the down-type range at −1/3, the up-type
+range at +2/3; the four rules as blue markers, none inside either range](figures/charge_count.png)
+
+231. **The four rules.** S1: 11/9 and 11/9. S2: 3 and 3/2. S3: 5/3 and 4/3. S4: 11/9 and 14/9 (down-type and
+    up-type), against 1.2383 to 1.2485 and 1.6598 to 1.6661: all fail
+    ([charge_count_output.txt](charge_count_output.txt)).
+    *Picture:* the blue markers against the red ranges.
+
+**Misses kept.** *All four rules fail*, fixed before comparing. *The masses compared with are round 55's,* inferred
+through QCD.
+
+**What it could become.** A rule the theory gives for how the filled slots enter a family's shape, fixed before
+comparing, could be tested against these two ranges; the four tried here are ruled out.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -2647,6 +2802,16 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section AU (round 52): whole numbers for the cone identity; the levels read as square roots of masses (Koide's
   reading); the tables' angles and the triplets' places are floating point; quark masses (Particle Data Group 2022,
   inferred through QCD) a check only.
+- Section AW: whole numbers; two lemmas on when grouping a reading into steps matters, used on the axiom 8 proposal
+  branch; on main they stand alone.
+- Section AX (round 55): whole numbers; the quark values are MS-bar Yukawa couplings at the Z mass from Particle
+  Data Group 2024 inputs (Antusch, Hinze and Saad 2025), inferred through QCD, so the comparison is unproven; that
+  MS-bar running multiplies every quark mass by one common factor is taken from QCD, not derived here; quark_test.py
+  is floating point.
+- Section AY (round 57): whole numbers; that charge adds over the slots is assumed; a state as a filling of the three
+  colour slots, and two filled slots as the anti-up-type quark, are readings; the electron's charge is the unit.
+- Round 58 (no new Lean): the four rules are the only ones tried; the ranges are round 55's, from masses inferred
+  through QCD; charge_count.py works in exact fractions.
 
 ## Known vs new
 
@@ -2839,16 +3004,27 @@ orders of a meeting, and the exact-fraction search. Known (round 49): the regula
 Heisenberg group's translations, standard). Ours: sharing a tick's radian among the nine points and the comparison
 that only the nine points give the leptons' phase. Known (round 52): Koide's 2/3 as the 45° angle between the square-root-mass vector and
 (1, 1, 1) (Foot 1994). Ours: the equal-parts reading, the comparison of the theory's tables, and the core-Lean
-identity.
+identity. Known (section AW): x ◯ x = 2x + kx² is the definition, and on dual numbers (1 + ε/n)ⁿ = 1 + ε is standard.
+Known (round 55): Koide's quotient is unchanged by a common factor (it is a ratio), and that quark masses miss 2/3 is
+widely noted in the literature on Koide's relation. Ours: the test fixed before computing, its failure for both
+families and the finding that the two families sit apart, kept as a bound. Known (round 57): the charges 0, −1/3,
+−2/3, −1 as one, two or three of three equal shares, with colour counts 1, 3, 3, 1, are the rishon model's (Harari and
+Shupe, 1979) and Furey's number-operator reading (2015). Ours: the third from the slots' symmetry, in whole numbers in
+Lean, with the adding assumed. Ours (round 58): four rules reading the charges into the quark families' shapes, fixed
+before comparing, and their failure.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_sphere.py](figure_sphere.py); round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_sphere.py](figure_sphere.py), [figure_quark_test.py](figure_quark_test.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py); round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
 
+- S. Antusch, K. Hinze and S. Saad, "Updated running quark and lepton parameters at various scales",
+  arXiv:2510.01312 (2025), Eq. (2.4) (round 55's quark values).
+- Z.-z. Xing, H. Zhang and S. Zhou, "Updated values of running quark and lepton masses", Phys. Rev. D 77 (2008)
+  113016, arXiv:0712.1419 (round 55's first run).
 - L. Verlet, "Computer experiments on classical fluids", Phys. Rev. 159 (1967) 98.
 - J. S. Bell, "How to teach special relativity", Progress in Scientific Culture 1 (1976); reprinted in *Speakable and
   Unspeakable in Quantum Mechanics*, Cambridge (1987).
