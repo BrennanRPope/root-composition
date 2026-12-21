@@ -3269,6 +3269,30 @@ amount in thirds, which is how the Standard Model ties charge to colour too. If 
 adding of round 57 would follow from turns multiplying, and the remaining whole part would need one more piece. A
 derivation of why the tripling rung, rather than a doubling one, carries colour would make the slots derived too.
 
+## Round 66: charge as the centre's turn (Dec 21, 2026; on a branch)
+
+The question: round 57 assumed that charge adds over the filled slots, and round 65 found the colour centre turns a
+filling by its count of filled slots. Define charge as that turn instead. Does adding then follow, and what is the
+smallest extra piece that gives whole units, the difference between 0 and −1 or between −1/3 and +2/3?
+
+**The tests, fixed before computing (committed on their own before any result below).** Known: the charges 0, −1/3,
+−2/3 and −1, and that in the Standard Model colour fixes charge only up to whole units (the whole part comes from the
+weak and hypercharge pieces, which are not on this page).
+
+1. *Q1, charge on the circle.* Define a filling's charge, up to whole units, as minus its centre turn in thirds of a
+   turn (round 65's turn, from `clock_shift_third_turn`). Pass if, for every two fillings with no slot in common, the
+   centre turn of the two together is the sum of their turns, counted round the circle, from the clock and shift alone.
+2. *Q2, what the circle can't tell.* List the fillings the circle turn reads as the same though their charges differ.
+   Expected to fail at whole units; the test is to name the pairs.
+3. *Q3, the extra piece: read the turn on the helix.* Build a filling one slot at a time; each step is one meeting of
+   the centre with one slot, a third-turn (`clock_shift_third_turn`), read as its smallest turn, +1/3 rather than
+   −2/3, and the steps add up the helix (as winding numbers do, page 9.2.5) instead of wrapping round the circle.
+   Pass if (a) the helix count does not depend on the order the slots are filled, (b) it adds for fillings with no
+   slot in common, (c) round the circle it gives Q1's turn back, and (d) the full filling is exactly one whole turn,
+   so the electron's charge is the turn's own unit rather than a measured one, up to its sign.
+4. *The piece's standing.* Say whether Q3's helix reading is derived from the axioms, a reading the project already
+   uses, or a new rule, and state it as a single-purpose rule if it is one.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
