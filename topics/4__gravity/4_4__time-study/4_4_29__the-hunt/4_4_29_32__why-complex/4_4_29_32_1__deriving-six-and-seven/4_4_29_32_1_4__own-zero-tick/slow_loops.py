@@ -34,3 +34,10 @@ for name, v, kind in cands:
     print("  %-52s %10.3f km/s; turn per loop over the needed: %s -> %s"
           % (name, v, ("%.3g" % ratio) if math.isfinite(ratio) else "infinite", verdict))
 print("  theory's wall swing and settling: no speed fixed (the wall mass has no value) -> no match")
+print("\n== Late candidate, added after the speeds above were computed: the muon's own inner motion ==")
+print("  as the theory pictures a particle, its energy circulates at light's speed (round 86): infinite tilt -> no match")
+print("  its standing pattern in a held box (rounds 23 and 78) has parts moving both ways at light's speed and no net"
+      " circling below it -> no match")
+print("  its motion through space can be any speed, so it fixes nothing -> no match")
+print("  the same inner picture holds for the electron and the tau, so it would tilt all three alike, but nothing in it"
+      " runs at a fixed speed below light's")

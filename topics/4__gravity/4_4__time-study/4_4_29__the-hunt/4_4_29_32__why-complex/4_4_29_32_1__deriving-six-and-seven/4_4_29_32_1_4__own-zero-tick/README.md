@@ -4994,11 +4994,17 @@ that matches, the Sun's motion through the cosmic microwave background, is a str
 - *Motions the laboratory shares:* the Earth's spin and orbit give almost nothing; the Sun's orbit round the galaxy,
   230 km/s, gives 0.37 of the needed tilt. The Sun's 370 km/s through the cosmic background matches the speed but is a
   straight drift, and a straight drift leaves no Thomas turn.
+- *Late candidate, added after the speeds were computed (the maintainer's suggestion that it could be the muon
+  itself): the muon's own inner motion.* As the theory pictures a particle, its energy circulates at light's speed,
+  which gives an infinite tilt (round 86); its standing pattern in a held box has parts moving both ways at light's
+  speed and no net circling slower; and its motion through space can be any speed, so it fixes nothing. No match. The
+  same picture holds for the electron and the tau, so it would act on all three alike, but nothing in it runs at a
+  fixed speed below light's.
 - *Acting on all three leptons alike.* Only the shared motions would act on the electron, muon and tau alike. But
   the masses are measured in the laboratory's own frame, and a mass doesn't change with the frame's turning, so even a
   shared turn would need a reason to reach the phase, which none of these has.
 
-305. **No known motion supplies the muon's loop speed.** Every candidate, quarks included, is off by at least a factor
+305. **No known motion supplies the muon's loop speed.** Every candidate, quarks and the muon's own inner motion included, is off by at least a factor
      of about two and a half, most by orders of magnitude; the one speed match is a straight drift that leaves no turn.
 
 **Labels.** *Known:* each candidate's speed (atomic physics, quark spectroscopy, astronomy). *Unproven:* the reading of
