@@ -81,13 +81,14 @@ aggregate, this page). Nothing here adds a second operation.
 *Rebuild: `python3 figures.py` (also writes the 256-colour geometry.png, and core.png, panel 1 drawn large).*
 
 **The same operations in hyperpolar coordinates** (the pair that opens the [repo README](../../../README.md)). Write each
-number as a size times a pure turn, as on [page 2.3.1](../../2__shapes/2_3_1__polar-coordinates/README.md): then compose
-adds the arrows (turns add, logs of sizes add), the undo is the arrow back, the aggregate is a walk and decompose leaves a
+number as a size times a pure turn (hyperpolar coordinates, as on [page 2.3.1](../../2__shapes/2_3_1__polar-coordinates/README.md)),
+then read both parts on log rulers, the turn's amount and the log of the size; the logarithm is this second step, not
+the coordinates. On those rulers compose adds the arrows (turns' amounts add, logs of sizes add), the undo is the arrow back, the aggregate is a walk and decompose leaves a
 step out. The number system is a slice, and it only decides how a turn is read back as a value: tan (complex), tanh
 (split), the turn itself (dual), (e^(k·turn) − 1)/k on the own rule. The second figure draws the same compose in each
 slice's own plane, and the last panel in quaternion space, where the cross term makes order matter; the complex panel is the picture above. Sizes in the first figure are the complex slice's.
 
-![Compose, undo, aggregate and decompose as adding arrows of turn and log size, with each slice's read-back curve](hyperpolar.png)
+![Hyperpolar coordinates read on log rulers: compose, undo, aggregate and decompose as adding arrows of turn amount and log size, with each slice's read-back curve](hyperpolar.png)
 
 ![The same compose in the complex, split, dual and own-rule planes, and in quaternion space](slices.png)
 
