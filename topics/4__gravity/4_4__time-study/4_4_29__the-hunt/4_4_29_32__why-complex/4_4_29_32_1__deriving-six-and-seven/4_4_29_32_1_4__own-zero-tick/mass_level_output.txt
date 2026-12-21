@@ -1,0 +1,21 @@
+== H1: turn and stretch round closed loops ==
+  20000 loops: turn sums off a whole number of turns: 0; stretch sums off zero: 0
+  whole turns seen: -5: 1, -4: 9, -3: 132, -2: 971, -1: 4481, +0: 8866, +1: 4421, +2: 977, +3: 131, +4: 11
+  the turn can hold a count (a winding); the stretch never can: H1 passes
+
+== H2: where a clock's rate sits ==
+  rate 0.5: lift with turn 0 and stretch log -0.6931 (a level)
+  rate 0.9: lift with turn 0 and stretch log -0.1054 (a level)
+  rate 1.0: lift with turn 0 and stretch log 0.0000 (a level)
+  rate 1.1: lift with turn 0 and stretch log 0.0953 (a level)
+  rate 2.0: lift with turn 0 and stretch log 0.6931 (a level)
+  rates multiply (page 4.4.29.18), so a rate is a positive multiplier: the stretch part, no turn
+
+== H3: what pays to hold a level ==
+  d =  1: each like held level sends out flux 2.99125; each held count sends out 1 (fixed)
+  d =  2: each like held level sends out flux 3.43485; each held count sends out 1 (fixed)
+  d =  4: each like held level sends out flux 3.72394; each held count sends out 1 (fixed)
+  d =  8: each like held level sends out flux 3.87251; each held count sends out 1 (fixed)
+  d = 12: each like held level sends out flux 3.92340; each held count sends out 1 (fixed)
+  the held level's flux changes with distance: no kept count is drawn from anywhere,
+  and the stretch has no kept count to draw (H1), so nothing outside pays: H3 passes
