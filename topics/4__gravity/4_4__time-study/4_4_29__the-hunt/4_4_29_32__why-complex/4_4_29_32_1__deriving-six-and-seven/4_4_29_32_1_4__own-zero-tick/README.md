@@ -4036,6 +4036,42 @@ the grid's steps show: the field's spread across directions, the self-energy G(0
 Any of those, fixed before comparing, could test the theory's preference for close packing (round 26). The
 eight-dimensional densest packing, E8, is the analogue of the face-centred grid one level up; nothing here bears on it.
 
+## Round 77: a test near a count (Dec 21, 2026)
+
+The question: round 76 found that everything at a distance holds on the cubic, face-centred (rhombic dodecahedron)
+and body-centred (truncated octahedron) grids alike. The grid's steps can only show close to a count. Within a few
+cells of one count, how far does each grid's field depart from the smooth inverse square, and does any principle
+that does not mention a grid pick one of the three?
+
+**Fair comparison (fixed first).** The grid is unseen far away, so the three grids are compared at the same far field
+(the measured inverse square, one over four pi r) and the same cell volume (the same number of cells in a region).
+As a second reading, the same comparison at the same distance between neighbours. A grid is picked only if both
+readings pick it.
+
+**Known before computing.** The value of each grid's field at the count itself is known in print: Watson's integrals
+(1939; the cubic, face-centred and body-centred random walks). From them the self-energy ranking below can be worked
+out by hand, so test P2 is not blind; it is run to check the method and to record the answer. P1 has no value known
+to us in advance.
+
+**The tests (committed on their own before any result below).**
+
+1. *Check of the method.* The field of one count is solved on a periodic box (Fourier), and the box's constant and
+   its slow curvature are fitted far out and removed. Pass if the field at the count then matches Watson's value to
+   within one part in a thousand on all three grids; if not, nothing below is reported as a result.
+2. *P1, most even spread.* The departure at a site is the relative difference between its field and the smooth
+   inverse square. In three bands of distance from the count, 1 to 2, 2 to 3 and 3 to 4 cell widths (cell width = the
+   cube root of the cell volume), take the root-mean-square departure over the sites in the band. P1 picks a grid if
+   it has the smallest departure in all three bands, at least one and a half times smaller than the next grid in each
+   band, and the same holds with distance measured in neighbour steps. Otherwise P1 picks none.
+3. *P2, least energy for one count.* The energy held by one count is half its field at itself, in the fair units.
+   P2 picks the grid with the least energy if it is lower than the next by at least 2 % under both readings. Otherwise
+   P2 picks none.
+4. *P3, a measured fact near a count.* Usable only if some measured fact near a charge does not depend on a grid or
+   on another theory. Fixed now: none is known to us (the electron has no measured size; the proton's charge radius is
+   the proton's own structure, read through the standard model), so P3 is recorded as not testable.
+5. *The verdict.* A grid is chosen only if P1 and P2 pick the same grid. If they pick different grids, or either
+   picks none, no grid is chosen, and the round says so plainly.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
