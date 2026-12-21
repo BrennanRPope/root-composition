@@ -3453,6 +3453,43 @@ the theory said meetings beyond the edge must be read raw (no series reaches the
 that would be a rule that tells the two readings apart for a reason other than the targets; it would need a reason
 from the axioms for expanding about 0, and a check it was not aimed at.
 
+## Round 69: one frozen rule, scored, and one advance prediction (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: an independent review (Dec 21, 2026) advised freezing one complete rule from a family of particles to
+its phase, with no choice left, scoring it on data already measured, and only then committing an advance prediction.
+Rounds 64, 67 and 68 found the reading of the hand is still a choice; here one is fixed, the log reading, with every
+turn read up the helix (the repo's default way to count turns, chosen before this round, not for this target).
+
+**The frozen rule (written and committed before any number below was computed).**
+
+1. *Family.* Three generations of one kind of particle with one charge: the charged leptons; the neutrinos; the
+   down-type quarks; the up-type quarks.
+2. *Levels.* The positive square roots of the three masses, √m₁ ≤ √m₂ ≤ √m₃.
+3. *Shape.* A free family, one whose charge is whole (round 65: left alone by the colour centre), sits on Koide's
+   cone, Q = 2/3 (round 54, adding on dial 0). The rule says nothing about a bound family's shape.
+4. *Phase.* The phase δ of every family is the hop between generations read up the helix: a tick turns one radian
+   (proposed axiom 8), shared equally over the nine points of the nine-part numbers (round 49), so one share is one
+   ninth of a radian on the log ruler, where turns add; a hop takes one share per order of a meeting, two (round 37).
+   So δ = two ninths of a radian for every family. δ is read from the masses without a labelling choice by
+   cos 3δ = Πeₙ / (2 b^(3/2)), with eₙ = √mₙ minus their mean and b = Σeₙ²/6 (round 48's reading).
+5. *Scale.* One mass scale per family, set by data; the rule fixes ratios only.
+
+**The scorecard, on data already measured (not predictions; all were known before).**
+
+- S1 *Charged leptons:* δ inside the band from the measured masses. Built to hit; it counts for nothing.
+- S2 *Down-type and up-type quarks:* δ inside each family's band from the MS-bar Yukawa couplings at the Z mass
+  (round 55's table, its quoted errors). The rule gives two ninths for both.
+- S3 *Neutrinos:* with Q = 2/3 and δ = two ninths, the masses are fixed up to one scale, so the ratio of the measured
+  mass-squared splittings, r = Δm²₂₁ / Δm²₃₁ (normal ordering, the order the rule's pattern gives), is a number the
+  rule fixes. Pass if the rule's r lies inside the measured three-standard-deviation range from the NuFIT 6.0 global
+  fit (2024).
+
+**The advance prediction (committed before computing).** The lightest neutrino mass m₁ and the sum Σ of the three,
+with the scale set by Δm²₃₁ (NuFIT 6.0 central value). Neither is measured yet: oscillations give only splittings, and
+cosmology and beta decay give only upper bounds. Pass window: when Σ is measured, pass if it lies within ten per cent
+of the rule's value. Before that, the prediction must also be consistent with what is measured: if the rule's Σ falls
+below the smallest sum the measured splittings allow, the prediction is already excluded and stays recorded as a miss.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
