@@ -4827,6 +4827,34 @@ already in the theory and not chosen to fit, it would be a real candidate. Its s
 parts in a million, is the same order as the fine-structure constant over pi, squared (round 82); that is noted, not
 claimed.
 
+## Round 86: light going round a loop, and the phase (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: round 85 found that the muon's gap would need a slight saddle, the boost side of the theory's dial. The
+theory pictures a particle as trapped light or energy, always moving round a loop
+([intuitions](../../../../../../../docs/INTUITIONS.md)). Turning while moving fast mixes boosts and turns. Does that
+mixing leave a fixed tilt of the phase toward the boost side, with no number put in, and is it the sign and size the
+muon needs?
+
+**Known before computing.** Composing boosts in different directions leaves a turn as well (Wigner rotation). For a
+body going round a circle at speed v, its frame turns backward, against the motion, by 2π(γ − 1) per loop, where γ is
+one over the square root of one minus v squared over c squared (Thomas precession, 1926). The amount depends only on
+the speed, not on the loop's size. Velocities form a saddle-shaped space (the hyperbolic plane), and this turn is the
+area the velocity's loop encloses on it: the saddle of round 85, in another guise.
+
+**The reading (fixed first).** The phase is the angle the hand sweeps; if the hand rides on something going round a
+loop at speed v, the angle actually swept per loop is less than the flat angle by the Thomas turn, a relative change of
+minus (γ − 1). Koide's rule has one phase for all three leptons, so a change must be the same for all three; a
+lepton-by-lepton change has no place in the rule as written.
+
+**The tests (committed on their own before any result below).**
+
+1. *Sign.* Pass if the Thomas turn reduces the angle, as the muon needs (minus 7.9 parts in ten million).
+2. *Size, from the theory's own speeds.* The theory fixes two speeds: light's (the trapped light of its particle
+   picture) and rest. Pass if either gives a relative change within one part in ten million of minus 7.9 parts in ten
+   million. Otherwise record the speed that would be needed.
+3. *A tighter loop.* Pass if, at a fixed speed, a smaller loop changes the turn per loop (it shouldn't, if the known
+   formula holds); this tests the guess that the muon's tighter loop tilts it differently.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
