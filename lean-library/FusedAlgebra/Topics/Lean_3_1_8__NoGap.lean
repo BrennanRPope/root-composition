@@ -16,21 +16,23 @@
   First compiled in the shared library on Nov 27, as FusedAlgebra.Topics.Lean_3_1_8__NoGap
   (namespace CircleOp.NoGap, the library's convention; no proof changed).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace CircleOp.NoGap
 open Lean.Grind
 
 variable {R : Type} [Ring R]
 
 theorem two_zero (no2 : ∀ x : R, x + x = 0 → x = 0) (a : R) (h : a = -a) : a = 0 :=
-  no2 a (by grind)
+  no2 a (by constructive_arith)
 
 /-- A term anticommuting with P and commuting with Q sends W into W⁻. -/
 theorem gap_to_odd (P Q X w : R) (hXP : X * P = -(P * X)) (hXQ : X * Q = Q * X)
     (hw : P * w = Q * w) : P * (X * w) = -(Q * (X * w)) := by
   have e1 : P * (X * w) = -(X * (P * w)) := by
     rw [← Semiring.mul_assoc, ← Semiring.mul_assoc]
-    have : P * X = -(X * P) := by rw [hXP]; grind
-    rw [this, Ring.neg_mul]
+    have : P * X = -(X * P) := by rw [hXP]; constructive_arith
+    rw [this, OrderedFieldFacts.neg_mul]
   rw [e1, hw, ← Semiring.mul_assoc, hXQ, Semiring.mul_assoc]
 
 /-- A term anticommuting with Q and commuting with P also sends W into W⁻. -/
@@ -38,16 +40,16 @@ theorem gap_to_odd' (P Q Y w : R) (hYQ : Y * Q = -(Q * Y)) (hYP : Y * P = P * Y)
     (hw : P * w = Q * w) : P * (Y * w) = -(Q * (Y * w)) := by
   have e1 : Q * (Y * w) = -(Y * (Q * w)) := by
     rw [← Semiring.mul_assoc, ← Semiring.mul_assoc]
-    have : Q * Y = -(Y * Q) := by rw [hYQ]; grind
-    rw [this, Ring.neg_mul]
+    have : Q * Y = -(Y * Q) := by rw [hYQ]; constructive_arith
+    rw [this, OrderedFieldFacts.neg_mul]
   have e2 : Y * (P * w) = P * (Y * w) := by
     rw [← Semiring.mul_assoc, hYP, Semiring.mul_assoc]
-  rw [e1, ← hw, e2]; grind
+  rw [e1, ← hw, e2]; constructive_arith
 
 theorem cancel_turn (Q v : R) (hQ : Q * Q = -1) (h : Q * v = 0) : v = 0 := by
-  have : Q * (Q * v) = -v := by rw [← Semiring.mul_assoc, hQ, Ring.neg_mul, Semiring.one_mul]
+  have : Q * (Q * v) = -v := by rw [← Semiring.mul_assoc, hQ, OrderedFieldFacts.neg_mul, Semiring.one_mul]
   rw [h, Semiring.mul_zero] at this
-  grind
+  constructive_arith
 
 /-- The gap sum vanishes on W when it maps W into W. -/
 theorem gap_sum_zero (P Q X Y w : R) (no2 : ∀ x : R, x + x = 0 → x = 0) (hQ : Q * Q = -1)
@@ -56,7 +58,7 @@ theorem gap_sum_zero (P Q X Y w : R) (no2 : ∀ x : R, x + x = 0 → x = 0) (hQ 
   have a := gap_to_odd P Q X w hXP hXQ hw
   have b := gap_to_odd' P Q Y w hYQ hYP hw
   have odd : P * ((X + Y) * w) = -(Q * ((X + Y) * w)) := by
-    rw [Semiring.right_distrib, Semiring.left_distrib, Semiring.left_distrib, a, b]; grind
+    rw [Semiring.right_distrib, Semiring.left_distrib, Semiring.left_distrib, a, b]; constructive_arith
   rw [inW] at odd
   exact cancel_turn Q _ hQ (two_zero no2 _ odd)
 
@@ -72,17 +74,17 @@ theorem gap_zero (P Q X Y w : R) (no2 : ∀ x : R, x + x = 0 → x = 0) (hP : P 
     rw [e, ← Semiring.mul_assoc, ← Semiring.mul_assoc, hPQ]
   have s1 := gap_sum_zero P Q X Y (P * w) no2 hQ hXP hXQ hYQ hYP hPw (inW _ hPw)
   have yw : Y * w = -(X * w) := by
-    rw [Semiring.right_distrib] at s0; grind
+    rw [Semiring.right_distrib] at s0; constructive_arith
   have ypw : Y * (P * w) = -(X * (P * w)) := by
-    rw [Semiring.right_distrib] at s1; grind
+    rw [Semiring.right_distrib] at s1; constructive_arith
   -- X P w = −Y P w = −P Y w = P X w, while X P w = −P X w
   have c1 : X * (P * w) = P * (X * w) := by
     have : Y * (P * w) = P * (Y * w) := by
       rw [← Semiring.mul_assoc, hYP, Semiring.mul_assoc]
-    rw [this, yw, Ring.mul_neg] at ypw
-    grind
+    rw [this, yw, OrderedFieldFacts.mul_neg] at ypw
+    constructive_arith
   have c2 : X * (P * w) = -(P * (X * w)) := by
-    rw [← Semiring.mul_assoc, hXP, Ring.neg_mul, Semiring.mul_assoc]
+    rw [← Semiring.mul_assoc, hXP, OrderedFieldFacts.neg_mul, Semiring.mul_assoc]
   rw [c1] at c2
   exact cancel_turn P _ hP (two_zero no2 _ c2)
 

@@ -40,18 +40,18 @@ variable {K : Type} [Field K] [IsCharP K 0]
 /-- The confinement threshold: the pair-energy exponent vanishes (log) exactly at s = D/(D−1). -/
 theorem threshold_exponent_zero (D : K) (hD : D ≠ 1) :
     D - (D - 1) * (D / (D - 1)) = 0 := by
-  have h : D - 1 ≠ 0 := by intro h0; apply hD; grind
-  grind
+  have h : D - 1 ≠ 0 := by intro h0; apply hD; constructive_arith
+  constructive_arith
 
 /-- In three dimensions the threshold is s = 3/2. -/
-theorem threshold_3d : (3 : K) / (3 - 1) = 3 / 2 := by grind
+theorem threshold_3d : (3 : K) / (3 - 1) = 3 / 2 := by constructive_arith
 
 /-- Pagels–Tomboulis: field energy ∝ |E|^(2+4δ) gives |D|^s with s = (2+4δ)/(1+4δ); at δ = 1/4, s = 3/2. -/
-theorem pt_quarter : (2 + 4 * (1 / 4 : K)) / (1 + 4 * (1 / 4)) = 3 / 2 := by grind
+theorem pt_quarter : (2 + 4 * (1 / 4 : K)) / (1 + 4 * (1 / 4)) = 3 / 2 := by constructive_arith
 
 /-- The Pagels–Tomboulis map is s = 1 + 1/(1+4δ), so s → 1 as δ grows. -/
 theorem pt_map_form (δ : K) (h : 1 + 4 * δ ≠ 0) :
-    (2 + 4 * δ) / (1 + 4 * δ) = 1 + 1 / (1 + 4 * δ) := by grind
+    (2 + 4 * δ) / (1 + 4 * δ) = 1 + 1 / (1 + 4 * δ) := by constructive_arith
 
 end Field
 
@@ -63,7 +63,7 @@ theorem confines_below_threshold (D s : K) (hD : 1 < D) (hs : s < D / (D - 1)) :
     0 < D - (D - 1) * s := by
   have h : 0 < D - 1 := by constructive_linarith
   have hne : D - 1 ≠ 0 := by intro h0; constructive_linarith
-  have e : (D - 1) * (D / (D - 1)) = D := by grind
+  have e : (D - 1) * (D / (D - 1)) = D := by constructive_arith
   have h' : (D - 1) * s < (D - 1) * (D / (D - 1)) := OrderedRing.mul_lt_mul_of_pos_left hs h
   constructive_linarith
 

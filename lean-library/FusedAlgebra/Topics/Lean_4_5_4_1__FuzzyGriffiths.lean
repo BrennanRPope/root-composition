@@ -242,7 +242,8 @@ abbrev Config := Nat → List Int
 
 def ones : List Int := [1,1,1,1]
 
-theorem ones_mem_signs : ones ∈ signs := by decide
+theorem ones_mem_signs : ones ∈ signs := by
+  unfold signs; repeat (first | exact List.Mem.head _ | apply List.Mem.tail)
 
 /-- Put sign vector `s` at vertex `v`. -/
 def upd (g : Config) (v : Nat) (s : List Int) : Config := fun w => if w = v then s else g w
@@ -512,7 +513,7 @@ theorem W_plus_nonneg (N : Nat) (T : List (Fin 4 × Nat)) (E : List (Nat × Nat)
     have := ih (fun t h => hT t (List.mem_cons_of_mem _ h)) (bumpAt m u j)
     have h1 : tsign 1 j = 1 := by simp [tsign]
     rw [h1]
-    omega
+    constructive_linarith_cases
 
 theorem W_minus_eq (N : Nat) (T : List (Fin 4 × Nat)) (E : List (Nat × Nat))
     (hT : ∀ t ∈ T, t.2 < N) (m : VExps) :

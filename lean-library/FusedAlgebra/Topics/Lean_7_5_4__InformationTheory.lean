@@ -5,8 +5,8 @@
   Companion page: ../index.html.  Numbers: ../checks.py.  Pictures: ../figures.py.
 
   STATUS: written for core Lean 4 only (no mathlib), no `sorry`, in the same
-  style as the project's compiled files (core `Rat`, `grind` for ring
-  arithmetic, `Rat.mul_nonneg` / `Rat.mul_pos` for signs, `omega` for whole
+  style as the project's compiled files (core `Moves.Fraction`, `constructive_arith` for ring
+  arithmetic, `OrderedFieldFacts.mul_nonneg` / `OrderedFieldFacts.mul_pos` for signs, `constructive_linarith_cases` for whole
   numbers).  NOT YET COMPILED: Lean is not installed in the workspace where
   this was written.  Every ring identity in this file was checked
   symbolically with sympy and every list lemma numerically (see ../checks.py
@@ -33,6 +33,7 @@
 
   LIBRARY NOTE: copied from the finished information-theory file (Nov 25); the common kit now comes from FusedAlgebra.Lean_0_1__Base.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -47,63 +48,63 @@ open CircleOp
 
 
 /-- K2, climb: the circle power climbs the cube. -/
-theorem climb (k a : Rat) (n : Nat) : 1 + k * wpow k a n = pw (1 + k * a) n := by
+theorem climb (k a : Moves.Fraction) (n : Nat) : 1 + k * wpow k a n = pw (1 + k * a) n := by
   induction n with
   | zero => simp only [wpow, pw]; constructive_ring
   | succ n ih => rw [wpow, circK_lift, ih, pw]
 
 /-- K4, linearize: any map that turns products into sums turns ◯[k] into +
     in the coordinate 1 + k·a.  Taking L = log gives log(1 + k·a). -/
-theorem linearize {G : Type} [Add G] (L : Rat → G) (hL : ∀ x y, L (x * y) = L x + L y)
-    (k a b : Rat) : L (1 + k * circK k a b) = L (1 + k * a) + L (1 + k * b) := by
+theorem linearize {G : Type} [Add G] (L : Moves.Fraction → G) (hL : ∀ x y, L (x * y) = L x + L y)
+    (k a b : Moves.Fraction) : L (1 + k * circK k a b) = L (1 + k * a) + L (1 + k * b) := by
   rw [circK_lift, hL]
 
 /-! ### Sums over a product of two lists (the joint distribution) -/
 
-def lsum : List Rat → Rat
+def lsum : List Moves.Fraction → Moves.Fraction
   | [] => 0
   | x :: xs => x + lsum xs
 
 /-- All products xᵢ·yⱼ, row by row: the cells of the outer-product grid. -/
-def outer : List Rat → List Rat → List Rat
+def outer : List Moves.Fraction → List Moves.Fraction → List Moves.Fraction
   | [], _ => []
   | x :: xs, ys => ys.map (fun y => x * y) ++ outer xs ys
 
-theorem lsum_append (xs ys : List Rat) : lsum (xs ++ ys) = lsum xs + lsum ys := by
+theorem lsum_append (xs ys : List Moves.Fraction) : lsum (xs ++ ys) = lsum xs + lsum ys := by
   induction xs with
   | nil => simp only [List.nil_append, lsum]; constructive_ring
   | cons x xs ih => simp only [List.cons_append, lsum]; rw [ih]; constructive_ring
 
-theorem lsum_map (x : Rat) (ys : List Rat) : lsum (ys.map (fun y => x * y)) = x * lsum ys := by
+theorem lsum_map (x : Moves.Fraction) (ys : List Moves.Fraction) : lsum (ys.map (fun y => x * y)) = x * lsum ys := by
   induction ys with
   | nil => simp only [List.map_nil, lsum]; constructive_ring
   | cons y ys ih => simp only [List.map_cons, lsum]; rw [ih]; constructive_ring
 
 /-- K5, outer sum: the grid's total is the product of the two edges. -/
-theorem outer_sum (xs ys : List Rat) : lsum (outer xs ys) = lsum xs * lsum ys := by
+theorem outer_sum (xs ys : List Moves.Fraction) : lsum (outer xs ys) = lsum xs * lsum ys := by
   induction xs with
   | nil => simp only [outer, lsum]; constructive_ring
   | cons x xs ih => simp only [outer, lsum]; rw [lsum_append, lsum_map, ih]; constructive_ring
 
 /-- Σ x·L(x): Shannon's sum with L in place of log (it is −H when L = log). -/
-def shan (L : Rat → Rat) : List Rat → Rat
+def shan (L : Moves.Fraction → Moves.Fraction) : List Moves.Fraction → Moves.Fraction
   | [] => 0
   | x :: xs => x * L x + shan L xs
 
-theorem shan_append (L : Rat → Rat) (xs ys : List Rat) :
+theorem shan_append (L : Moves.Fraction → Moves.Fraction) (xs ys : List Moves.Fraction) :
     shan L (xs ++ ys) = shan L xs + shan L ys := by
   induction xs with
   | nil => simp only [List.nil_append, shan]; constructive_ring
   | cons x xs ih => simp only [List.cons_append, shan]; rw [ih]; constructive_ring
 
-theorem shan_map (L : Rat → Rat) (hL : ∀ x y, L (x * y) = L x + L y) (x : Rat) (ys : List Rat) :
+theorem shan_map (L : Moves.Fraction → Moves.Fraction) (hL : ∀ x y, L (x * y) = L x + L y) (x : Moves.Fraction) (ys : List Moves.Fraction) :
     shan L (ys.map (fun y => x * y)) = x * lsum ys * L x + x * shan L ys := by
   induction ys with
   | nil => simp only [List.map_nil, shan, lsum]; constructive_ring
   | cons y ys ih => simp only [List.map_cons, shan, lsum]; rw [ih, hL]; constructive_ring
 
 /-- K6, outer log. -/
-theorem outer_shan (L : Rat → Rat) (hL : ∀ x y, L (x * y) = L x + L y) (xs ys : List Rat) :
+theorem outer_shan (L : Moves.Fraction → Moves.Fraction) (hL : ∀ x y, L (x * y) = L x + L y) (xs ys : List Moves.Fraction) :
     shan L (outer xs ys) = lsum ys * shan L xs + lsum xs * shan L ys := by
   induction xs with
   | nil => simp only [outer, shan, lsum]; constructive_ring
@@ -113,36 +114,36 @@ theorem outer_shan (L : Rat → Rat) (hL : ∀ x y, L (x * y) = L x + L y) (xs y
 /-! ## 1. Failure chances: the k = −1 rule -/
 
 /-- Union rule for independent events: P(A or B) = p + q − pq = p ◯[−1] q. -/
-theorem union_rule (p q : Rat) : circK (-1) p q = 1 - (1 - p) * (1 - q) := by unfold circK; constructive_ring
+theorem union_rule (p q : Moves.Fraction) : circK (-1) p q = 1 - (1 - p) * (1 - q) := by unfold circK; constructive_ring
 
 /-- Survival multiplies (K1 at k = −1). -/
-theorem survival (p q : Rat) : 1 - circK (-1) p q = (1 - p) * (1 - q) := by
+theorem survival (p q : Moves.Fraction) : 1 - circK (-1) p q = (1 - p) * (1 - q) := by
   have h := circK_lift (-1) p q; constructive_linarith
 
 /-- The k = −1 rule is the circle operation read on the negatives (K3). -/
-theorem union_is_flipped_circ (p q : Rat) : circK (-1) p q = -(circ (-p) (-q)) := by
+theorem union_is_flipped_circ (p q : Moves.Fraction) : circK (-1) p q = -(circ (-p) (-q)) := by
   unfold circK circ; constructive_ring
 
 /-- Inclusion–exclusion for three independent events falls out of associativity:
     the signed corners of the circle-operation cube. -/
-theorem incl_excl3 (p q r : Rat) :
+theorem incl_excl3 (p q r : Moves.Fraction) :
     circK (-1) (circK (-1) p q) r = p + q + r - p*q - p*r - q*r + p*q*r := by
   unfold circK; constructive_ring
 
 /-- A series system of n parts, each failing with chance p, fails with chance 1 − (1 − p)ⁿ (K2). -/
-theorem series_system (p : Rat) (n : Nat) : wpow (-1) p n = 1 - pw (1 - p) n := by
+theorem series_system (p : Moves.Fraction) (n : Nat) : wpow (-1) p n = 1 - pw (1 - p) n := by
   have h := climb (-1) p n
-  have e : (1 : Rat) + -1 * p = 1 - p := by constructive_ring
+  have e : (1 : Moves.Fraction) + -1 * p = 1 - p := by constructive_ring
   rw [e] at h; constructive_linarith
 
 /-- Survival multiplies, so cumulative hazard −log(1 − p) adds (K4). -/
-theorem hazards_add (L : Rat → Rat) (hL : ∀ x y, L (x * y) = L x + L y) (p q : Rat) :
+theorem hazards_add (L : Moves.Fraction → Moves.Fraction) (hL : ∀ x y, L (x * y) = L x + L y) (p q : Moves.Fraction) :
     L (1 - circK (-1) p q) = L (1 - p) + L (1 - q) := by
   rw [survival, hL]
 
 /-- Adding an independent part never lowers the chance of a failure. -/
-theorem union_grows (p q : Rat) (hp : p ≤ 1) (hq : 0 ≤ q) : p ≤ circK (-1) p q := by
-  have h := Rat.mul_nonneg hq (show (0 : Rat) ≤ 1 - p by constructive_linarith)
+theorem union_grows (p q : Moves.Fraction) (hp : p ≤ 1) (hq : 0 ≤ q) : p ≤ circK (-1) p q := by
+  have h := OrderedFieldFacts.mul_nonneg hq (show (0 : Moves.Fraction) ≤ 1 - p by constructive_linarith)
   unfold circK; constructive_linarith
 
 /-! ## 2. Entropy -/
@@ -153,13 +154,13 @@ theorem union_grows (p q : Rat) (hp : p ≤ 1) (hq : 0 ≤ q) : p ≤ circK (-1)
     proved for any L with L(xy) = L(x) + L(y) and both distributions summing to 1.
     Vacuous as stated (Dec 8, 2026 review): x = 0 in hL gives L 0 = L 0 + L y, so L is 0 everywhere.
     A usable version asks L(xy) = L(x) + L(y) only for nonzero x and y; not yet restated (that needs a Lean build). -/
-theorem shannon_additive (L : Rat → Rat) (hL : ∀ x y, L (x * y) = L x + L y)
-    (ps rs : List Rat) (hp : lsum ps = 1) (hr : lsum rs = 1) :
+theorem shannon_additive (L : Moves.Fraction → Moves.Fraction) (hL : ∀ x y, L (x * y) = L x + L y)
+    (ps rs : List Moves.Fraction) (hp : lsum ps = 1) (hr : lsum rs = 1) :
     shan L (outer ps rs) = shan L ps + shan L rs := by
   rw [outer_shan L hL, hp, hr]; constructive_ring
 
 /-- The joint distribution of independent sources is a distribution (K5). -/
-theorem joint_sums_to_one (ps rs : List Rat) (hp : lsum ps = 1) (hr : lsum rs = 1) :
+theorem joint_sums_to_one (ps rs : List Moves.Fraction) (hp : lsum ps = 1) (hr : lsum rs = 1) :
     lsum (outer ps rs) = 1 := by
   rw [outer_sum, hp, hr]; constructive_ring
 
@@ -169,7 +170,7 @@ theorem joint_sums_to_one (ps rs : List Rat) (hp : lsum ps = 1) (hr : lsum rs = 
     With k = 1 − q, Tsallis entropy is S = (P − 1)/k where P is the power sum.
     Stated with the k cleared: if k·S_A = P − 1, k·S_B = R − 1 and
     k·S_AB = P·R − 1, then k·S_AB = k·(S_A ◯[k] S_B). -/
-theorem tsallis (k P R SA SB SAB : Rat) (hA : k * SA = P - 1) (hB : k * SB = R - 1)
+theorem tsallis (k P R SA SB SAB : Moves.Fraction) (hA : k * SA = P - 1) (hB : k * SB = R - 1)
     (hAB : k * SAB = P * R - 1) : k * SAB = k * circK k SA SB := by
   have h := circK_lift k SA SB
   rw [hA, hB] at h
@@ -177,27 +178,27 @@ theorem tsallis (k P R SA SB SAB : Rat) (hA : k * SA = P - 1) (hB : k * SB = R -
 
 /-- Rényi additivity: Rényi entropy is L(1 + k·S)/k, so it adds where Tsallis
     combines by the circle operation (K1 + K4).  Stated with the 1/k cleared. -/
-theorem renyi_additive (L : Rat → Rat) (hL : ∀ x y, L (x * y) = L x + L y)
-    (k SA SB : Rat) : L (1 + k * circK k SA SB) = L (1 + k * SA) + L (1 + k * SB) :=
+theorem renyi_additive (L : Moves.Fraction → Moves.Fraction) (hL : ∀ x y, L (x * y) = L x + L y)
+    (k SA SB : Moves.Fraction) : L (1 + k * circK k SA SB) = L (1 + k * SA) + L (1 + k * SB) :=
   linearize L hL k SA SB
 
 /-- Landmark q = 2 (k = −1): Gini–Simpson G = 1 − Σp² is the chance two draws differ.
     Collision sums multiply, so G composes by the union rule:
     "the pair differs" = "A differs or B differs". -/
-theorem gini_simpson (QA QB : Rat) : 1 - QA * QB = circK (-1) (1 - QA) (1 - QB) := by
+theorem gini_simpson (QA QB : Moves.Fraction) : 1 - QA * QB = circK (-1) (1 - QA) (1 - QB) := by
   unfold circK; constructive_ring
 
 -- `support_count` (Landmark q = 0 (k = 1)): same statement as `ThermoFused.partition_square`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Landmark q = 1 (k = 0): Shannon, plain addition. -/
-theorem shannon_weight (a b : Rat) : circK 0 a b = a + b := by unfold circK; constructive_ring
+theorem shannon_weight (a b : Moves.Fraction) : circK 0 a b = a + b := by unfold circK; constructive_ring
 
 /-- Rung 2: for N equally likely outcomes and k = 1 − q a whole number m,
     1 + k·S = Nᵐ, so k·S is the fused power (N − 1)^◯m (K2 with k = 1). -/
-theorem uniform_tsallis_is_fused_power (N : Rat) (m : Nat) : wpow 1 (N - 1) m = pw N m - 1 := by
+theorem uniform_tsallis_is_fused_power (N : Moves.Fraction) (m : Nat) : wpow 1 (N - 1) m = pw N m - 1 := by
   have h := climb 1 (N - 1) m
-  have e : (1 : Rat) + 1 * (N - 1) = N := by constructive_ring
-  have e2 : (1 : Rat) * wpow 1 (N - 1) m = wpow 1 (N - 1) m := by constructive_ring
+  have e : (1 : Moves.Fraction) + 1 * (N - 1) = N := by constructive_ring
+  have e2 : (1 : Moves.Fraction) * wpow 1 (N - 1) m = wpow 1 (N - 1) m := by constructive_ring
   rw [e, e2] at h; constructive_linarith
 
 /-! ## 3. Compression -/
@@ -205,8 +206,8 @@ theorem uniform_tsallis_is_fused_power (N : Rat) (m : Nat) : wpow 1 (N - 1) m = 
 -- `kraft_slack`: same statement as `InfoFused.gini_simpson`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The concatenated code still satisfies Kraft. -/
-theorem kraft_product (KA KB : Rat) (h0 : 0 ≤ KA) (hA : KA ≤ 1) (hB : KB ≤ 1) : KA * KB ≤ 1 := by
-  have h := Rat.mul_nonneg h0 (show (0 : Rat) ≤ 1 - KB by constructive_linarith)
+theorem kraft_product (KA KB : Moves.Fraction) (h0 : 0 ≤ KA) (hA : KA ≤ 1) (hB : KB ≤ 1) : KA * KB ≤ 1 := by
+  have h := OrderedFieldFacts.mul_nonneg h0 (show (0 : Moves.Fraction) ≤ 1 - KB by constructive_linarith)
   constructive_linarith
 
 -- `campbell` (Campbell's exponential cost): same statement as `ThermoFused.partition_square`, kept there (one proof per fact, Dec 17, 2026).
@@ -217,42 +218,42 @@ theorem kraft_product (KA KB : Rat) (h0 : 0 ≤ KA) (hA : KA ≤ 1) (hB : KB ≤
 
 /-- Binary symmetric channel cascade: the off-diagonal entry of the product of
     [[1−p, p],[p, 1−p]] and [[1−q, q],[q, 1−q]] is p ◯[−2] q. -/
-theorem bsc_cascade (p q : Rat) : (1 - p) * q + p * (1 - q) = circK (-2) p q := by
+theorem bsc_cascade (p q : Moves.Fraction) : (1 - p) * q + p * (1 - q) = circK (-2) p q := by
   unfold circK; constructive_ring
 
-theorem bsc_cascade_diag (p q : Rat) : (1 - p) * (1 - q) + p * q = 1 - circK (-2) p q := by
+theorem bsc_cascade_diag (p q : Moves.Fraction) : (1 - p) * (1 - q) + p * q = 1 - circK (-2) p q := by
   unfold circK; constructive_ring
 
 /-- Polarization 1 − 2p multiplies along a cascade (K1 at k = −2). -/
-theorem bsc_polarization (p q : Rat) : 1 - 2 * circK (-2) p q = (1 - 2 * p) * (1 - 2 * q) := by
+theorem bsc_polarization (p q : Moves.Fraction) : 1 - 2 * circK (-2) p q = (1 - 2 * p) * (1 - 2 * q) := by
   have h := circK_lift (-2) p q; constructive_linarith
 
 /-- Matsui's piling-up lemma: biases ε = 1/2 − p combine as 2·ε₁·ε₂. -/
-theorem piling_up (p q : Rat) : 1/2 - circK (-2) p q = 2 * (1/2 - p) * (1/2 - q) := by
+theorem piling_up (p q : Moves.Fraction) : 1/2 - circK (-2) p q = 2 * (1/2 - p) * (1/2 - q) := by
   unfold circK; constructive_linarith
 
 /-- n identical flips: 1 − 2·P(odd) = (1 − 2p)ⁿ (K2). -/
-theorem n_flips (p : Rat) (n : Nat) : 1 - 2 * wpow (-2) p n = pw (1 - 2 * p) n := by
+theorem n_flips (p : Moves.Fraction) (n : Nat) : 1 - 2 * wpow (-2) p n = pw (1 - 2 * p) n := by
   have h := climb (-2) p n
-  have e : (1 : Rat) + -2 * p = 1 - 2 * p := by constructive_ring
+  have e : (1 : Moves.Fraction) + -2 * p = 1 - 2 * p := by constructive_ring
   rw [e] at h; constructive_linarith
 
 /-- The q-ary symmetric channel.  An error moves a symbol to one of the other
     letters at random; a second error lands back on the right letter with chance
     c = 1/(alphabet − 1).  Right after two hops: both right, or wrong then sent
     back.  The error composes with weight k = −(1 + c). -/
-theorem qary_cascade (e1 e2 c : Rat) :
+theorem qary_cascade (e1 e2 c : Moves.Fraction) :
     1 - ((1 - e1) * (1 - e2) + c * e1 * e2) = circK (-(1 + c)) e1 e2 := by
   unfold circK; constructive_ring
 
 /-- c = 0, letters never cancel (huge alphabet, or erasures): the union rule. -/
-theorem ladder_never_cancel (e1 e2 : Rat) : circK (-(1 + 0)) e1 e2 = circK (-1) e1 e2 := by
+theorem ladder_never_cancel (e1 e2 : Moves.Fraction) : circK (-(1 + 0)) e1 e2 = circK (-1) e1 e2 := by
   unfold circK; constructive_ring
 /-- c = 1, two letters: a second circK_flip always undoes the first. -/
-theorem ladder_binary (e1 e2 : Rat) : circK (-(1 + 1)) e1 e2 = circK (-2) e1 e2 := by
+theorem ladder_binary (e1 e2 : Moves.Fraction) : circK (-(1 + 1)) e1 e2 = circK (-2) e1 e2 := by
   unfold circK; constructive_ring
 /-- c = 1/3, four letters: the depolarizing qubit channel's −4/3. -/
-theorem ladder_four (e1 e2 : Rat) : circK (-(1 + 1/3)) e1 e2 = circK (-4/3) e1 e2 := by
+theorem ladder_four (e1 e2 : Moves.Fraction) : circK (-(1 + 1/3)) e1 e2 = circK (-4/3) e1 e2 := by
   unfold circK; constructive_linarith
 
 -- `bec_capacity` (Binary erasure channel): same statement as `InfoFused.survival`, kept there (one proof per fact, Dec 17, 2026).
@@ -260,43 +261,43 @@ theorem ladder_four (e1 e2 : Rat) : circK (-(1 + 1/3)) e1 e2 = circK (-4/3) e1 e
 /-! ## 5. Data processing: a cascade is never better than its worst link -/
 
 /-- BEC: capacity of the cascade ≤ capacity of each link. -/
-theorem bec_dpi (C1 C2 : Rat) (h1 : 0 ≤ C1) (h2 : C2 ≤ 1) : C1 * C2 ≤ C1 := by
-  have h := Rat.mul_nonneg h1 (show (0 : Rat) ≤ 1 - C2 by constructive_linarith)
+theorem bec_dpi (C1 C2 : Moves.Fraction) (h1 : 0 ≤ C1) (h2 : C2 ≤ 1) : C1 * C2 ≤ C1 := by
+  have h := OrderedFieldFacts.mul_nonneg h1 (show (0 : Moves.Fraction) ≤ 1 - C2 by constructive_linarith)
   constructive_linarith
 
 /-- BSC (crossovers taken ≤ 1/2): the cascade's crossover is at least each link's. -/
-theorem bsc_dpi (p q : Rat) (hp : p ≤ 1/2) (hq : 0 ≤ q) : p ≤ circK (-2) p q := by
-  have h := Rat.mul_nonneg hq (show (0 : Rat) ≤ 1 - 2 * p by constructive_linarith)
+theorem bsc_dpi (p q : Moves.Fraction) (hp : p ≤ 1/2) (hq : 0 ≤ q) : p ≤ circK (-2) p q := by
+  have h := OrderedFieldFacts.mul_nonneg hq (show (0 : Moves.Fraction) ≤ 1 - 2 * p by constructive_linarith)
   unfold circK; constructive_linarith
 
 /-- …and still ≤ 1/2, so it stays on the side where capacity 1 − h(p) falls as p
     rises.  (That monotonicity is real analysis and is not checked here.) -/
-theorem bsc_stays_below_half (p q : Rat) (hp : p ≤ 1/2) (hq : q ≤ 1/2) :
+theorem bsc_stays_below_half (p q : Moves.Fraction) (hp : p ≤ 1/2) (hq : q ≤ 1/2) :
     circK (-2) p q ≤ 1/2 := by
-  have h := Rat.mul_nonneg (show (0 : Rat) ≤ 1/2 - p by constructive_linarith) (show (0 : Rat) ≤ 1/2 - q by constructive_linarith)
+  have h := OrderedFieldFacts.mul_nonneg (show (0 : Moves.Fraction) ≤ 1/2 - p by constructive_linarith) (show (0 : Moves.Fraction) ≤ 1/2 - q by constructive_linarith)
   have e := piling_up p q
   constructive_linarith
 
 /-- Strong data processing: the contraction coefficient (1 − 2p)² multiplies. -/
-theorem sdpi_multiplies (p q : Rat) :
+theorem sdpi_multiplies (p q : Moves.Fraction) :
     (1 - 2 * circK (-2) p q) * (1 - 2 * circK (-2) p q)
       = ((1 - 2 * p) * (1 - 2 * p)) * ((1 - 2 * q) * (1 - 2 * q)) := by
   rw [bsc_polarization]; constructive_ring
 
 /-- Parallel channels: distinguishable messages multiply, capacities add (Hartley). -/
-theorem parallel_capacity (C1 C2 : Nat) : pw (2 : Rat) (C1 + C2) = pw (2 : Rat) C1 * pw (2 : Rat) C2 := pw_add 2 C1 C2
+theorem parallel_capacity (C1 C2 : Nat) : pw (2 : Moves.Fraction) (C1 + C2) = pw (2 : Moves.Fraction) C1 * pw (2 : Moves.Fraction) C2 := pw_add 2 C1 C2
 
 /-! ## 6. Error-correcting codes -/
 
 /-- Parity of three noisy bits: the odd layers of the circle-operation cube (1·3·3·1). -/
-theorem parity3 (p : Rat) : wpow (-2) p 3 = 3 * p * (1 - p) * (1 - p) + p * p * p := by
+theorem parity3 (p : Moves.Fraction) : wpow (-2) p 3 = 3 * p * (1 - p) * (1 - p) + p * p * p := by
   rw [show wpow (-2) p 3 = circK (-2) (circK (-2) (circK (-2) 0 p) p) p from rfl]
   unfold circK; constructive_ring
 
 /-- Every corner of the cube {0,1}ⁿ: (1 + 1)ⁿ − 1 nonempty corners (K2 at k = 1, a = 1). -/
-theorem cube_corners (n : Nat) : wpow 1 1 n = pw (2 : Rat) n - 1 := by
+theorem cube_corners (n : Nat) : wpow 1 1 n = pw (2 : Moves.Fraction) n - 1 := by
   have h := uniform_tsallis_is_fused_power 2 n
-  have e : (2 : Rat) - 1 = 1 := by constructive_ring
+  have e : (2 : Moves.Fraction) - 1 = 1 := by constructive_ring
   rw [e] at h; exact h
 
 /-- Hamming codes are perfect: with n = m + r and n + 1 = 2ʳ, the 2ᵐ balls of
@@ -314,14 +315,14 @@ theorem hamming_perfect (r m : Nat) (h : m + r + 1 = 2 ^ r) :
 -/
 
 /-- Check node: −2·(p ◯[−2] q) = (−2p) ◯ (−2q), the plain circle operation. -/
-theorem check_node (p q : Rat) : -2 * circK (-2) p q = circ (-2 * p) (-2 * q) := by
+theorem check_node (p q : Moves.Fraction) : -2 * circK (-2) p q = circ (-2 * p) (-2 * q) := by
   unfold circK circ; constructive_ring
 
 -- `variable_node` (Variable node): same statement as `ThermoFused.partition_square`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Odds product in ρ coordinates (ρ = (o−1)/(o+1)), with denominators cleared:
     numerator and denominator of the velocity sum. -/
-theorem odds_to_velocity (o1 o2 : Rat) :
+theorem odds_to_velocity (o1 o2 : Moves.Fraction) :
     (o1 - 1) * (o2 + 1) + (o2 - 1) * (o1 + 1) = 2 * (o1 * o2 - 1) ∧
     (o1 + 1) * (o2 + 1) + (o1 - 1) * (o2 - 1) = 2 * (o1 * o2 + 1) := by
   constructor <;> constructive_ring
@@ -329,14 +330,14 @@ theorem odds_to_velocity (o1 o2 : Rat) :
 /-- Velocity addition lifts to the circle operation on both corners:
     (1 + ab) + (a + b) = (1 + a)(1 + b) and (1 + ab) − (a + b) = (1 − a)(1 − b),
     so (1 + v)/(1 − v), the odds, multiplies. -/
-theorem velocity_corners (a b : Rat) :
+theorem velocity_corners (a b : Moves.Fraction) :
     (1 + a * b) + (a + b) = (1 + a) * (1 + b) ∧ (1 + a * b) - (a + b) = (1 - a) * (1 - b) := by
   constructor <;> constructive_ring
 
 /-- Velocity addition is associative, written on (numerator, denominator) pairs. -/
-def vadd (x y : Rat × Rat) : Rat × Rat := (x.1 * y.2 + y.1 * x.2, x.2 * y.2 + x.1 * y.1)
+def vadd (x y : Moves.Fraction × Moves.Fraction) : Moves.Fraction × Moves.Fraction := (x.1 * y.2 + y.1 * x.2, x.2 * y.2 + x.1 * y.1)
 
-theorem vadd_assoc (x y z : Rat × Rat) : vadd (vadd x y) z = vadd x (vadd y z) := by
+theorem vadd_assoc (x y z : Moves.Fraction × Moves.Fraction) : vadd (vadd x y) z = vadd x (vadd y z) := by
   simp only [vadd, Prod.mk.injEq]; constructor <;> constructive_ring
 
 end InfoFused

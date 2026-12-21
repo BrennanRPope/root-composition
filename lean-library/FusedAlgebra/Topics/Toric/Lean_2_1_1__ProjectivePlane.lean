@@ -68,20 +68,19 @@ def chart : Cone → K × K → Point K
   | c2, (t, s) => if t = 0 then (if s = 0 then .inr none else .inr (some s⁻¹))
                   else .inl (s * t⁻¹, t⁻¹)
 
+theorem inv_inv' (x : K) : (x⁻¹)⁻¹ = x := OrderedFieldFacts.inv_inv x
 omit [DecidableEq K] in
-theorem inv_inv' (x : K) : (x⁻¹)⁻¹ = x := by grind
-omit [DecidableEq K] in
-theorem inv_ne (x : K) (h : x ≠ 0) : x⁻¹ ≠ 0 := by grind
+theorem inv_ne (x : K) (h : x ≠ 0) : x⁻¹ ≠ 0 := OrderedFieldFacts.inv_ne_zero h
 
 /-- Each chart is injective. -/
 theorem chart_injective (c : Cone) (v w : K × K) (h : chart c v = chart c w) : v = w := by
   rcases v with ⟨x, y⟩; rcases w with ⟨x', y'⟩
   cases c <;> simp only [chart] at h
   · simpa using h
-  · split at h <;> split at h <;> simp at h <;> grind
+  · split at h <;> split at h <;> simp at h <;> constructive_arith
   · split at h <;> split at h
     all_goals (try split at h) <;> (try split at h) <;> simp at h
-    all_goals grind
+    all_goals constructive_arith
 
 /-- The three charts cover P². -/
 theorem chart_cover (p : Point K) : ∃ c v, chart c v = p := by
@@ -102,7 +101,9 @@ def trans : Cone → Cone → K × K → K × K
   | c1, c2, (v, u) => (v * u⁻¹, u⁻¹)
   | c2, c0, (t, s) => (s * t⁻¹, t⁻¹)
   | c2, c1, (t, s) => (t * s⁻¹, s⁻¹)
-  | _, _, v => v
+  | c0, c0, v => v
+  | c1, c1, v => v
+  | c2, c2, v => v
 
 /-- Where chart c's point v also lies in chart d: the coordinate the
 transition divides by is nonzero. -/
@@ -113,29 +114,34 @@ def Dom : Cone → Cone → K × K → Prop
   | c1, c2, (_, u) => u ≠ 0
   | c2, c0, (t, _) => t ≠ 0
   | c2, c1, (_, s) => s ≠ 0
-  | _, _, _ => True
+  | c0, c0, _ => True
+  | c1, c1, _ => True
+  | c2, c2, _ => True
 
 theorem chart_trans (c d : Cone) (v : K × K) (h : Dom c d v) :
     chart d (trans c d v) = chart c v := by
   rcases v with ⟨x, y⟩
-  cases c <;> cases d <;> simp only [Dom, trans, chart] at h ⊢
-  all_goals (repeat' split) <;> simp_all <;> grind
+  cases c <;> cases d <;> dsimp only [Dom, trans, chart] at h ⊢
+  all_goals constructive_ifs
 
 /-- A point of chart c lies in chart d exactly on the transition's domain. -/
 theorem inChart_iff (c d : Cone) (v : K × K) : InChart d (chart c v) ↔ Dom c d v := by
   constructor
   · rintro ⟨⟨x', y'⟩, hw⟩
     rcases v with ⟨x, y⟩
-    cases c <;> cases d <;> simp only [Dom, chart] at hw ⊢
-    all_goals (repeat' split at hw) <;> simp_all <;> grind
+    cases c <;> cases d <;> dsimp only [Dom, chart] at hw ⊢
+    all_goals (repeat' split at hw)
+    all_goals first
+      | trivial
+      | (cases hw; done)
+      | (injection hw with hw <;> (try injection hw with hw) <;> (try constructive_split_parts) <;> constructive_arith)
+      | constructive_arith
   · intro h; exact ⟨_, chart_trans c d v h⟩
 
-omit [DecidableEq K] in
 /-- The cocycle condition, from injectivity: c → d → e equals c → e on the
 triple overlap. -/
 theorem trans_cocycle (c d e : Cone) (v : K × K) (hd : Dom c d v) (he : Dom c e v) :
     trans d e (trans c d v) = trans c e v := by
-  classical
   have hde : Dom d e (trans c d v) := by
     rw [← inChart_iff, chart_trans c d v hd, inChart_iff]; exact he
   apply chart_injective e
@@ -158,26 +164,32 @@ omit [DecidableEq K] in
 is (u, w) ↦ (u⁻, w ◯ u⁻): the circle inverse, then a circle operation. -/
 theorem trans01_circ (u w : K) (h : 1 + u ≠ 0) :
     trans c0 c1 (1 + u, 1 + w) = (1 + circInv u, 1 + circ w (circInv u)) := by
-  simp only [trans, circ, circInv, Prod.mk.injEq]; constructor <;> grind
+  simp only [trans, circ, circInv, Prod.mk.injEq]; constructor <;> constructive_arith
 
 omit [DecidableEq K] in
 theorem trans02_circ (u w : K) (h : 1 + w ≠ 0) :
     trans c0 c2 (1 + u, 1 + w) = (1 + circInv w, 1 + circ u (circInv w)) := by
-  simp only [trans, circ, circInv, Prod.mk.injEq]; constructor <;> grind
+  simp only [trans, circ, circInv, Prod.mk.injEq]; constructor <;> constructive_arith
 
 /-! Windings x ↦ xⁿ. -/
 
-omit [DecidableEq K] in
 theorem inv_pow' (x : K) (n : Nat) : (x⁻¹) ^ n = (x ^ n)⁻¹ := by
   induction n with
-  | zero => grind
-  | succ n ih => rw [Semiring.pow_succ, Semiring.pow_succ, ih]; grind
+  | zero => rw [Semiring.pow_zero, Semiring.pow_zero, OrderedFieldFacts.inv_one]
+  | succ n ih =>
+    rw [Semiring.pow_succ, Semiring.pow_succ, ih, OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.mul_comm]
 
-omit [DecidableEq K] in
 theorem pow_succ_eq_zero (x : K) (n : Nat) : x ^ (n + 1) = 0 ↔ x = 0 := by
   induction n with
-  | zero => grind
-  | succ n ih => rw [Semiring.pow_succ]; grind
+  | zero => rw [Semiring.pow_succ, Semiring.pow_zero, OrderedFieldFacts.one_mul]
+  | succ n ih =>
+    rw [Semiring.pow_succ]
+    constructor
+    · intro h
+      rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h | h
+      · exact ih.mp h
+      · exact h
+    · intro h; rw [h, Semiring.mul_zero]
 
 /-- The winding by n on chart coordinates. -/
 def pw (n : Nat) (v : K × K) : K × K := (v.1 ^ n, v.2 ^ n)
@@ -188,13 +200,12 @@ def wind (n : Nat) : Point K → Point K
   | .inr (some u) => .inr (some (u ^ n))
   | .inr none => .inr none
 
-omit [DecidableEq K] in
 /-- Windings commute with every chart change: monomial maps commute with
 x ↦ xⁿ. -/
 theorem trans_wind (c d : Cone) (n : Nat) (v : K × K) :
     trans c d (pw n v) = pw n (trans c d v) := by
   rcases v with ⟨x, y⟩
-  cases c <;> cases d <;> simp [trans, pw, inv_pow', OrderedFieldFacts.mul_pow]
+  cases c <;> cases d <;> simp only [trans, pw, inv_pow', OrderedFieldFacts.mul_pow]
 
 /-- So the winding is one well-defined map of P², read the same way in
 every chart. -/

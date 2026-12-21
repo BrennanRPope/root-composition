@@ -68,7 +68,7 @@ variable {K : Type} [Lean.Grind.Field K]
 theorem hyperbolic_factor (k D : K) (h : 1 + k * D ≠ 0) : 1 / (1 + k * D) = 1 + circInv (k * D) := by
   unfold circInv
   have i := Lean.Grind.Field.inv_mul_cancel h
-  simp only [Lean.Grind.Field.div_eq_mul_inv]; grind
+  simp only [Lean.Grind.Field.div_eq_mul_inv]; constructive_arith
 
 /-- Herrnstein's hyperbola r/(r + rₑ) is −inv(r/rₑ). -/
 theorem herrnstein (r re : K) (hre : re ≠ 0) (h : r + re ≠ 0) :
@@ -76,10 +76,10 @@ theorem herrnstein (r re : K) (hre : re ≠ 0) (h : r + re ≠ 0) :
   unfold circInv
   have i := Lean.Grind.Field.inv_mul_cancel hre
   have j := Lean.Grind.Field.inv_mul_cancel h
-  have e : 1 + r * re⁻¹ = (r + re) * re⁻¹ := by grind
+  have e : 1 + r * re⁻¹ = (r + re) * re⁻¹ := by constructive_arith
   simp only [Lean.Grind.Field.div_eq_mul_inv]
   rw [e, Lean.Grind.Field.inv_mul, Lean.Grind.Field.inv_inv]
-  grind
+  constructive_arith
 
 end Field
 

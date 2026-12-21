@@ -185,7 +185,7 @@ theorem turn_rule_contains_undo {n : Nat} (S : Fin n → Prop) (hS : ∀ a b, S 
   · rw [Fin.val_add, copies_val]
     by_cases h1 : n = 1
     · subst h1; simp
-    · have e : n - 1 - 1 + 1 = n - 1 := by omega
+    · have e : n - 1 - 1 + 1 = n - 1 := by constructive_linarith_cases
       rw [e, Nat.add_mod_mod]
       have : x.val + (n - 1) * x.val = n * x.val := by
         cases n with
@@ -212,12 +212,12 @@ theorem light_cone {α : Type} (F : α → α → α → α) (r0 r1 s0 s1 : Int 
   induction n using WholeNumberFacts.strong_induction with
   | _ n ih =>
     match n, ih with
-    | 0, _ => intro i hi; exact h0 i (by omega)
-    | 1, _ => intro i hi; exact h1 i (by omega)
+    | 0, _ => intro i hi; exact h0 i (by constructive_linarith_cases)
+    | 1, _ => intro i hi; exact h1 i (by constructive_linarith_cases)
     | m + 2, ih =>
       intro i hi
       simp only [run]
-      rw [ih (m + 1) (by constructive_linarith) (i - 1) (by omega), ih (m + 1) (by constructive_linarith) (i + 1) (by omega),
-        ih m (by constructive_linarith) i (by omega)]
+      rw [ih (m + 1) (by constructive_linarith) (i - 1) (by constructive_linarith_cases), ih (m + 1) (by constructive_linarith) (i + 1) (by constructive_linarith_cases),
+        ih m (by constructive_linarith) i (by constructive_linarith_cases)]
 
 end GrownHelix

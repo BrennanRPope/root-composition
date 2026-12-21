@@ -15,6 +15,42 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 21, 2026: proposed wall inertia listed under review; the two named readings named where they are used
+
+- **What changed:** the wall inertia proposed in round 79 of page 4.4.29.32.1.4 is listed in AXIOMS.md's "Under review"
+  section, beside proposed axiom 8, so every proposal under review is on one page; the round headings that use it
+  (79, 80) and the one that uses axiom 8's radian per tick (49) carry the under-review mark. Section 4's entry for the
+  old flagged axioms 6, 7b and 7c is retitled for the two named readings that replaced them, and claims C121 and C146
+  to C148 and the README now name those readings where the results rest on them. The README's axiom summary now
+  includes locality and the floor (3a, 3c), and it files the pull and the meeting under "partly derived". Wording only:
+  the axioms, the core results and the proposals' text are unchanged.
+- **Why:** an independent review (Dec 21, 2026) found the wall inertia unregistered, three headings unmarked, and the
+  named readings stated in section 1 only, so a reader of the README, the claims or section 4 could miss them.
+- **What it fixed:** the under-review status is applied the same way to both proposals, and the two assumptions behind
+  2.11 and 2.13 to 2.15 are visible wherever those results are cited.
+- **What it broke or put at risk:** none known yet.
+- **Pages and claims affected:** docs/AXIOMS.md (Under review; section 4), README.md, docs/axioms pictures,
+  docs/claims.csv (C121, C146 to C148), docs/supporting-claims.tsv (K609 to K611), page 4.4.29.32.1.4.
+- **Commit:** this push, Dec 21, 2026.
+
+## Dec 21, 2026: proposed axiom 8 (under review): its round 69 test and a sharper lepton test recorded
+
+- **What changed:** docs/AXIOMS.md now records, under proposed axiom 8, that the proposal failed the check it was not
+  aimed at (round 69 of page 4.4.29.32.1.4: both quark families and the neutrinos' ratio of splittings miss, so its
+  advance prediction is already excluded), and a sharper test on the charged leptons: with Koide's quotient exactly two
+  thirds and the phase exactly two ninths, the muon-to-electron mass ratio comes out 206.77032 against a measured
+  206.768283, about one part in a hundred thousand off. Round 49's ninths are labelled a lemma plus two readings. The
+  proposal's wording, its status (under review) and the axioms in section 1 are unchanged; whether it stays under
+  review or is withdrawn is the maintainer's decision.
+- **Why:** an independent review (Dec 21, 2026) found the axiom page still said the proposal was waiting for an
+  unaimed check after round 69 had run one, and that round 69's lepton band let the quotient float.
+- **What it fixed:** the axiom page matches what the rounds found; a reader weighing the proposal sees its tests.
+- **What it broke or put at risk:** none known yet. The lepton check uses pole masses with no running, as the page
+  does; a different mass definition would need its own check.
+- **Pages and claims affected:** docs/AXIOMS.md (proposed axiom 8); page 4.4.29.32.1.4, rounds 43 and 69; no claims
+  row (none rests on the proposal).
+- **Commit:** this push, Dec 21, 2026.
+
 ## Dec 21, 2026: new status "under review"; proposed axiom 8 brought to main under it
 
 - **What changed:** a new status, **under review**, defined once in AXIOMS.md (section "Under review: proposed axioms,

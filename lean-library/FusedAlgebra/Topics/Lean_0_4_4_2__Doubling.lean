@@ -7,8 +7,8 @@ import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
   Companion: topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md and checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`.
 
-  Brennan, Dec 8, 2026 (main chat): "Octonions should fit", then "Try the doubling"; later "Add both"
-  (biquaternions and vectors) and "Add the Jordan test".
+  The octonions should fit the operation; this page tries the doubling, then adds the biquaternions, vectors and
+  the Jordan test.
 
   A level is a set of values with sums, differences, a product, a conjugate, zero, one and scaling by
   fractions (any commutative ring R: fractions, whole numbers). The operation on a level is
@@ -377,8 +377,8 @@ theorem qt_jordan_not_grouped : jd (qt Int) (jd (qt Int) qi qi) qj ≠ jd (qt In
   decide
 
 /-- The same statements hold over fractions, the numbers the axioms use. -/
-theorem oc_alt_fractions (x y : ((Rat × Rat) × (Rat × Rat)) × ((Rat × Rat) × (Rat × Rat))) :
-    (oc Rat).mul ((oc Rat).mul x x) y = (oc Rat).mul x ((oc Rat).mul x y) := oc_alt_left x y
+theorem oc_alt_fractions (x y : ((Moves.Fraction × Moves.Fraction) × (Moves.Fraction × Moves.Fraction)) × ((Moves.Fraction × Moves.Fraction) × (Moves.Fraction × Moves.Fraction))) :
+    (oc Moves.Fraction).mul ((oc Moves.Fraction).mul x x) y = (oc Moves.Fraction).mul x ((oc Moves.Fraction).mul x y) := oc_alt_left x y
 
 end Doubling
 
@@ -394,37 +394,37 @@ theorem biquaternions_in_join (x : Pair) :
     spaceI (qi x) = qi (spaceI x) ∧ spaceI (qj x) = qj (spaceI x) ∧ spaceI (qk x) = qk (spaceI x) ∧
     spaceI (spaceI x) = psc (-1) x := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-  simp only [spaceI, qi, qj, qk, s1, s2, s3, psc, Z.flip, undo] <;> ext <;> simp <;> grind
+  simp only [spaceI, qi, qj, qk, s1, s2, s3, psc, Z.flip, undo] <;> ext <;> simp <;> constructive_arith
 
 /-- A bivector: a plane of turning, c1 qi + c2 qj + c3 qk. -/
-def bv (c1 c2 c3 : Rat) (x : Pair) : Pair := psc c1 (qi x) + psc c2 (qj x) + psc c3 (qk x)
+def bv (c1 c2 c3 : Moves.Fraction) (x : Pair) : Pair := psc c1 (qi x) + psc c2 (qj x) + psc c3 (qk x)
 
 /-- A vector times a vector: the dot product (a number) plus the wedge (a plane of turning). -/
-theorem vector_product (a1 a2 a3 b1 b2 b3 : Rat) (x : Pair) :
+theorem vector_product (a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) :
     sp a1 a2 a3 (sp b1 b2 b3 x) =
       psc (a1 * b1 + a2 * b2 + a3 * b3) x + psc (-1) (bv (a2 * b3 - a3 * b2) (a3 * b1 - a1 * b3) (a1 * b2 - a2 * b1) x) := by
-  simp only [sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, undo]; ext <;> simp <;> grind
+  simp only [sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, undo]; ext <;> simp <;> constructive_arith
 
 /-- The symmetric part is twice the dot product. -/
-theorem dot_part (a1 a2 a3 b1 b2 b3 : Rat) (x : Pair) :
+theorem dot_part (a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) :
     sp a1 a2 a3 (sp b1 b2 b3 x) + sp b1 b2 b3 (sp a1 a2 a3 x) = psc (2 * (a1 * b1 + a2 * b2 + a3 * b3)) x := by
-  simp only [sp, psc, s1, s2, s3, Z.flip, undo]; ext <;> simp <;> grind
+  simp only [sp, psc, s1, s2, s3, Z.flip, undo]; ext <;> simp <;> constructive_arith
 
 /-- Swapping the order flips the wedge: ab = ba − 2(a ∧ b). -/
-theorem wedge_part (a1 a2 a3 b1 b2 b3 : Rat) (x : Pair) :
+theorem wedge_part (a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) :
     sp a1 a2 a3 (sp b1 b2 b3 x) =
       sp b1 b2 b3 (sp a1 a2 a3 x) + psc (-2) (bv (a2 * b3 - a3 * b2) (a3 * b1 - a1 * b3) (a1 * b2 - a2 * b1) x) := by
-  simp only [sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, undo]; ext <;> simp <;> grind
+  simp only [sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, undo]; ext <;> simp <;> constructive_arith
 
 /-- The operation on two vectors: a ∘ₖ b acting on x. -/
-def vcirc (k a1 a2 a3 b1 b2 b3 : Rat) (x : Pair) : Pair :=
+def vcirc (k a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) : Pair :=
   sp a1 a2 a3 x + sp b1 b2 b3 x + psc k (sp a1 a2 a3 (sp b1 b2 b3 x))
 
 /-- The operation on vectors: a + b + k(a·b) − k(a ∧ b). -/
-theorem vector_circ (k a1 a2 a3 b1 b2 b3 : Rat) (x : Pair) :
+theorem vector_circ (k a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) :
     vcirc k a1 a2 a3 b1 b2 b3 x =
       sp a1 a2 a3 x + sp b1 b2 b3 x + psc (k * (a1 * b1 + a2 * b2 + a3 * b3)) x +
         psc (-k) (bv (a2 * b3 - a3 * b2) (a3 * b1 - a1 * b3) (a1 * b2 - a2 * b1) x) := by
-  simp only [vcirc, sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, undo]; ext <;> simp <;> grind
+  simp only [vcirc, sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, undo]; ext <;> simp <;> constructive_arith
 
 end NumberJobs

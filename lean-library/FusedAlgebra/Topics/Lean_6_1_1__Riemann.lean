@@ -99,16 +99,16 @@ variable {K : Type} [Lean.Grind.Field K]
 theorem localFactor_reciprocal (k d u : K) (hd : d ≠ 0)
     (h : 1 + k * u + d * u * u = 0) : 1 + k * (1 / (d * u)) + d * (1 / (d * u)) * (1 / (d * u)) = 0 := by
   have hu : u ≠ 0 := by
-    intro hu0; rw [hu0] at h; grind
+    intro hu0; rw [hu0] at h; constructive_arith
   have hdu : d * u ≠ 0 := by
-    intro h0; grind
+    intro h0; constructive_arith
   have key : (d * u * u) * (1 + k * (1 / (d * u)) + d * (1 / (d * u)) * (1 / (d * u)))
       = 1 + k * u + d * u * u := by
-    grind
+    constructive_arith
   rw [h] at key
   have hduu : d * u * u ≠ 0 := by
-    intro h0; grind
-  grind
+    intro h0; constructive_arith
+  constructive_arith
 
 end Field
 

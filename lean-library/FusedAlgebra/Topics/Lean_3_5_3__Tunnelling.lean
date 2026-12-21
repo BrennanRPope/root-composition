@@ -21,6 +21,8 @@
   9–10. rung_two_barrier, rung_two_mixer: 2P₂(1 + 2t) = 2 + 12(t + t²) and 2P₂(1 − 2s) = 2 − 12(s − s²)
      (with 2P₂(x) = 3x² − 1), the second rung's k = ±6 in polynomial form.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace Tunnelling
 
 /-- ∘ₖ on Int, written out so the file stands alone. -/
@@ -28,42 +30,42 @@ def circ (k a b : Int) : Int := a + b + k * a * b
 
 theorem mean_law_curvature (K t₁ t₂ : Int) :
     1 + (-2 * K) * circ (-2 * K) t₁ t₂ = (1 + (-2 * K) * t₁) * (1 + (-2 * K) * t₂) := by
-  simp only [circ]; grind
+  simp only [circ]; constructive_arith
 
 theorem piling_up (p₁ p₂ : Int) :
     p₁ * (1 - p₂) + p₂ * (1 - p₁) = circ (-2) p₁ p₂ := by
-  simp only [circ]; grind
+  simp only [circ]; constructive_arith
 
 theorem pair_identity (c₁ c₂ : Int) :
     (1 + c₁ * c₂) * (1 + c₁ * c₂) - (c₁ * c₁ - 1) * (c₂ * c₂ - 1) = (c₁ + c₂) * (c₁ + c₂) := by
-  grind
+  constructive_arith
 
 theorem sphere_paths (s₁ s₂ : Int) :
     (1 - s₁) * (1 - s₂) - s₁ * s₂ = 1 - s₁ - s₂ := by
-  grind
+  constructive_arith
 
 theorem hyperbolic_direct_wins (t₁ t₂ : Int) (h₁ : 0 ≤ t₁) (h₂ : 0 ≤ t₂) :
     0 < (1 + t₁) * (1 + t₂) - t₁ * t₂ := by
-  grind
+  constructive_arith
 
 theorem continuum_mean_unique (k c e : Int) (h₀ : k = c) (h₁ : 2 * e * k = c * k) :
     k * (k - 2 * e) = 0 := by
-  subst h₀; grind
+  subst h₀; constructive_arith
 
 theorem continuum_log_unique (k c e : Int) (h₀ : k = c) (h₁ : 2 * e * k = 2 * c * k) :
     k * (k - e) = 0 := by
-  subst h₀; grind
+  subst h₀; constructive_arith
 
 theorem rewind_identity (k a b : Int) :
     (a + b + k * a * b) - b = a * (1 + k * b) := by
-  grind
+  constructive_arith
 
 theorem rung_two_barrier (t : Int) :
     3 * (1 + 2 * t) * (1 + 2 * t) - 1 = 2 + 12 * (t + t * t) := by
-  grind
+  constructive_arith
 
 theorem rung_two_mixer (s : Int) :
     3 * (1 - 2 * s) * (1 - 2 * s) - 1 = 2 - 12 * (s - s * s) := by
-  grind
+  constructive_arith
 
 end Tunnelling

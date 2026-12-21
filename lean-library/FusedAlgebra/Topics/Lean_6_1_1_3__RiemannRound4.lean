@@ -88,7 +88,7 @@ theorem letter_order_gap (u v c z : R) :
 
 /-- A letter with c = 1 fixes z exactly when (1 − u)·z = 1: its centre is the Euler factor
     1/(1 − u), u = p^(−s). -/
-theorem letter_centre (u z : R) (h : (1 - u) * z = 1) : u * z + 1 = z := by grind
+theorem letter_centre (u z : R) (h : (1 - u) * z = 1) : u * z + 1 = z := by constructive_arith
 
 /-! ## 5. The link dial -/
 
@@ -105,7 +105,7 @@ theorem height_free_at_extremum (s f0 f2 : R) : s * (0 * 0) - f0 * f2 = -(f0 * f
 theorem height_is_degree (s n f0 f1 f2 : R) (h : s * n = n - 1) :
     n * (s * (f1 * f1) - f0 * f2) = (n - 1) * (f1 * f1) - n * (f0 * f2) := by
   have : n * (s * (f1 * f1)) = (s * n) * (f1 * f1) := by constructive_ring
-  grind
+  constructive_arith
 
 end Ring
 end CircleOp.RiemannRound4

@@ -29,6 +29,7 @@
   LIBRARY NOTE: copied from fermat/lean/FreyPieces.lean (Nov 25) as Topics/Fermat/Lean_6_5_1__FreyPieces.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_7_4_2__Elliptic
 import FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
@@ -55,7 +56,7 @@ theorem prime_ne_two_odd {p : Nat} (hp : IsPrime p) (h2 : p ≠ 2) : p % 2 = 1 :
   rcases Nat.mod_two_eq_zero_or_one p with h | h
   · exfalso
     rcases hp.2 2 (Nat.dvd_of_mod_eq_zero h) with h' | h'
-    · omega
+    · constructive_linarith_cases
     · exact h2 h'.symm
   · exact h
 
@@ -68,17 +69,17 @@ theorem four_or_odd_prime (n : Nat) (hn : 3 ≤ n) :
     refine ⟨p, hp, ?_, hpm⟩
     rintro rfl
     have := Nat.mod_eq_zero_of_dvd hpm
-    omega
+    constructive_linarith_cases
   rcases Nat.mod_two_eq_zero_or_one n with h | h
   · obtain ⟨m, rfl⟩ := Nat.dvd_of_mod_eq_zero h
     rcases Nat.mod_two_eq_zero_or_one m with h' | h'
     · left
       obtain ⟨k, rfl⟩ := Nat.dvd_of_mod_eq_zero h'
-      exact ⟨k, by omega⟩
+      exact ⟨k, by constructive_linarith_cases⟩
     · right
-      obtain ⟨p, hp, hp2, hpm⟩ := oddcase m (by omega) h'
+      obtain ⟨p, hp, hp2, hpm⟩ := oddcase m (by constructive_linarith_cases) h'
       exact ⟨p, hp, hp2, Nat.dvd_trans hpm (Nat.dvd_mul_left m 2)⟩
-  · right; exact oddcase n (by omega) h
+  · right; exact oddcase n (by constructive_linarith_cases) h
 
 /-- 1c. FLT 4 and FLT for every odd prime give FLT for every n ≥ 3. -/
 theorem flt_reduction (h4 : FLT 4) (hp : ∀ p, IsPrime p → p ≠ 2 → FLT p) :
@@ -94,10 +95,10 @@ theorem flt_reduction_frey (h4 : FLT 4) (h3 : FLT 3) (hp : ∀ p, IsPrime p → 
   apply flt_reduction h4
   intro p hpp hp2
   have h1 := hpp.1
-  rcases (show p = 3 ∨ p = 4 ∨ 5 ≤ p by omega) with h | h | h
+  rcases (show p = 3 ∨ p = 4 ∨ 5 ≤ p by constructive_linarith_cases) with h | h | h
   · subst h; exact h3
   · subst h
-    rcases hpp.2 2 ⟨2, rfl⟩ with h' | h' <;> omega
+    rcases hpp.2 2 ⟨2, rfl⟩ with h' | h' <;> constructive_linarith_cases
   · exact hp p hpp h
 
 /-! ## 2. Normalization -/
@@ -126,9 +127,9 @@ theorem odd_prime_coprime_two {q : Nat} (hq : IsPrime q) (h2 : q ≠ 2) : Nat.Co
   · exact h
   · exfalso
     have hd : q ∣ 2 := h ▸ Nat.gcd_dvd_right q 2
-    have h3 := Nat.le_of_dvd (by omega) hd
+    have h3 := Nat.le_of_dvd (by constructive_linarith_cases) hd
     have h4 := hq.1
-    omega
+    constructive_linarith_cases
 
 /-! ### 2b. Coprime reduction -/
 
@@ -149,7 +150,7 @@ theorem coprime_reduction {n x y z : Nat} (hn : 1 ≤ n) (hx : x ≠ 0) (hy : y 
   have hsum : z ^ n = g ^ n * (x' ^ n + y' ^ n) := by
     rw [← h, hx', hy', Nat.mul_pow, Nat.mul_pow, Nat.mul_add]
   have hgz : g ∣ z := by
-    rw [← Nat.pow_dvd_pow_iff (show n ≠ 0 by omega), hsum]
+    rw [← Nat.pow_dvd_pow_iff (show n ≠ 0 by constructive_linarith_cases), hsum]
     exact Nat.dvd_mul_right _ _
   obtain ⟨z', hz'⟩ := hgz
   refine ⟨x', y', z', ?_, ?_, hcop, ?_, ⟨g, by rw [hx', Nat.mul_comm]⟩, ⟨g, by rw [hy', Nat.mul_comm]⟩⟩
@@ -172,7 +173,7 @@ theorem flt_of_coprime {n : Nat} (hn : 1 ≤ n)
 theorem pow_mod_two {x n : Nat} (hn : 1 ≤ n) : x ^ n % 2 = x % 2 := by
   rw [Nat.pow_mod]
   rcases Nat.mod_two_eq_zero_or_one x with h | h <;> rw [h]
-  · rw [Nat.zero_pow (by omega)]
+  · rw [Nat.zero_pow (by constructive_linarith_cases)]
   · rw [Nat.one_pow]
 
 /-- 2c. In a coprime solution exactly one of x, y, z is even. -/
@@ -198,24 +199,24 @@ theorem neg_pow_odd (x : Int) (k : Nat) : (-x) ^ (2 * k + 1) = -(x ^ (2 * k + 1)
   induction k with
   | zero => simp [Int.pow_succ]
   | succ k ih =>
-    rw [show 2 * (k + 1) + 1 = (2 * k + 1) + 1 + 1 by omega, Int.pow_succ, Int.pow_succ, ih,
+    rw [show 2 * (k + 1) + 1 = (2 * k + 1) + 1 + 1 by constructive_linarith_cases, Int.pow_succ, Int.pow_succ, ih,
       Int.pow_succ x (2 * k + 1 + 1), Int.pow_succ x (2 * k + 1)]
-    grind
+    constructive_arith
 
 /-- (−x)^p = −x^p for odd p. -/
 theorem neg_pow_of_odd {p : Nat} (hp : p % 2 = 1) (x : Int) : (-x) ^ p = -(x ^ p) := by
-  obtain ⟨k, rfl⟩ : ∃ k, p = 2 * k + 1 := ⟨p / 2, by omega⟩
+  obtain ⟨k, rfl⟩ : ∃ k, p = 2 * k + 1 := ⟨p / 2, by constructive_linarith_cases⟩
   exact neg_pow_odd x k
 
 /-- Over Int, x^n % 2 = x % 2 for n ≥ 1. -/
 theorem int_pow_emod_two (x : Int) {n : Nat} (hn : 1 ≤ n) : x ^ n % 2 = x % 2 := by
   induction n with
-  | zero => omega
+  | zero => constructive_linarith_cases
   | succ n ih =>
     rcases Nat.eq_zero_or_pos n with h0 | h0
     · subst h0; simp [Int.pow_succ]
     · rw [Int.pow_succ, Int.mul_emod, ih h0]
-      rcases (show x % 2 = 0 ∨ x % 2 = 1 by omega) with h | h <;> rw [h] <;> decide
+      rcases (show x % 2 = 0 ∨ x % 2 = 1 by constructive_linarith_cases) with h | h <;> rw [h] <;> decide
 
 /-- From o1^p + e^p + o2^p = 0 with o1 odd, e even: re-sign to a' ≡ 3 mod 4, b' even. -/
 theorem normalize_core {p : Nat} (hp : p % 2 = 1) {o1 e o2 : Int}
@@ -224,25 +225,25 @@ theorem normalize_core {p : Nat} (hp : p % 2 = 1) {o1 e o2 : Int}
       ∧ (a' * b' * c').natAbs = (o1 * e * o2).natAbs := by
   rcases (show o1 % 4 = 3 ∨ o1 % 4 = 1 by omega) with h4 | h4
   · refine ⟨o1, e, -o2, ?_, h4, he, ?_⟩
-    · rw [neg_pow_of_odd hp]; omega
+    · rw [neg_pow_of_odd hp]; constructive_linarith_cases
     · simp [Int.natAbs_mul, Int.natAbs_neg]
   · refine ⟨-o1, -e, o2, ?_, by omega, by omega, ?_⟩
-    · rw [neg_pow_of_odd hp, neg_pow_of_odd hp]; omega
+    · rw [neg_pow_of_odd hp, neg_pow_of_odd hp]; constructive_linarith_cases
     · simp [Int.natAbs_mul, Int.natAbs_neg]
 
 /-- b even and p ≥ 5 give 32 ∣ b^p. -/
 theorem two_pow_dvd {p : Nat} (h5 : 5 ≤ p) {b : Int} (hb : b % 2 = 0) : (32 : Int) ∣ b ^ p := by
   obtain ⟨k, rfl⟩ : ∃ k, b = 2 * k := ⟨b / 2, by omega⟩
-  obtain ⟨m, rfl⟩ : ∃ m, p = 5 + m := ⟨p - 5, by omega⟩
+  obtain ⟨m, rfl⟩ : ∃ m, p = 5 + m := ⟨p - 5, by constructive_linarith_cases⟩
   rw [OrderedFieldFacts.mul_pow, OrderedFieldFacts.pow_add]
-  exact ⟨2 ^ m * k ^ (5 + m), by rw [show (2:Int) ^ 5 = 32 by decide]; grind⟩
+  exact ⟨2 ^ m * k ^ (5 + m), by rw [show (2:Int) ^ 5 = 32 by decide]; constructive_arith⟩
 
 /-- 2d. Frey normalization: a coprime Int solution for odd p ≥ 5 becomes one with a' ≡ 3 mod 4, b' even, 32 ∣ b'^p, same |abc|. -/
 theorem frey_normalize {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : Int}
     (hcop : Int.gcd a b = 1) (habc : a * b * c ≠ 0) (h : a ^ p + b ^ p = c ^ p) :
     ∃ a' b' c' : Int, a' ^ p + b' ^ p = c' ^ p ∧ a' % 4 = 3 ∧ b' % 2 = 0
       ∧ (a' * b' * c').natAbs = (a * b * c).natAbs ∧ a' * b' * c' ≠ 0 ∧ (32 : Int) ∣ b' ^ p := by
-  have hp1 : 1 ≤ p := by omega
+  have hp1 : 1 ≤ p := by constructive_linarith_cases
   have ha := int_pow_emod_two a hp1
   have hb := int_pow_emod_two b hp1
   have hc := int_pow_emod_two c hp1
@@ -264,16 +265,16 @@ theorem frey_normalize {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : Int}
     exact habc (Int.natAbs_eq_zero.mp h4.symm)
   rcases (show (a % 2 = 0 ∧ b % 2 = 1 ∧ c % 2 = 1) ∨ (a % 2 = 1 ∧ b % 2 = 0)
       ∨ (a % 2 = 1 ∧ b % 2 = 1 ∧ c % 2 = 0) by omega) with ⟨h1, h2, h3⟩ | ⟨h1, h2⟩ | ⟨h1, h2, h3⟩
-  · obtain ⟨a', b', c', e1, e2, e3, e4⟩ := normalize_core hp h2 h1 (o2 := -c) (by rw [hnc]; omega)
+  · obtain ⟨a', b', c', e1, e2, e3, e4⟩ := normalize_core hp h2 h1 (o2 := -c) (by rw [hnc]; constructive_linarith_cases)
     refine ⟨a', b', c', e1, e2, e3, ?_⟩
-    rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]; grind
-  · obtain ⟨a', b', c', e1, e2, e3, e4⟩ := normalize_core hp h1 h2 (o2 := -c) (by rw [hnc]; omega)
+    rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]; constructive_arith
+  · obtain ⟨a', b', c', e1, e2, e3, e4⟩ := normalize_core hp h1 h2 (o2 := -c) (by rw [hnc]; constructive_linarith_cases)
     refine ⟨a', b', c', e1, e2, e3, ?_⟩
     rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]
   · obtain ⟨a', b', c', e1, e2, e3, e4⟩ :=
       normalize_core hp h1 (show (-c) % 2 = 0 by omega) (o2 := b) (by rw [hnc]; omega)
     refine ⟨a', b', c', e1, e2, e3, ?_⟩
-    rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]; grind
+    rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]; constructive_arith
 
 /-! ## 3. The Frey curve y² = x(x − A)(x + B) -/
 
@@ -285,21 +286,21 @@ def freyRHS (A B x : Int) : Int := x * (x - A) * (x + B)
 /-- 3a. The 2-torsion points (0,0), (A,0), (−B,0) lie on E. -/
 theorem frey_two_torsion (A B : Int) :
     (0 : Int) * 0 = freyRHS A B 0 ∧ (0 : Int) * 0 = freyRHS A B A ∧ (0 : Int) * 0 = freyRHS A B (-B) := by
-  unfold freyRHS; refine ⟨?_, ?_, ?_⟩ <;> grind
+  unfold freyRHS; refine ⟨?_, ?_, ?_⟩ <;> constructive_arith
 
 /-! ### 3b. Discriminant -/
 
 /-- 3b. 16·(product of root differences)² = 16(ABC)² when A + B = C. -/
 theorem frey_disc_roots (A B C : Int) (hC : A + B = C) :
     16 * ((0 - A) * (A - (-B)) * (0 - (-B))) ^ 2 = 16 * (A * B * C) ^ 2 := by
-  subst hC; grind
+  subst hC; constructive_arith
 
 /-! ### 3c. Minimal model -/
 
 /-- 3c. The identity behind x = 4X, y = 8Y + 4X. -/
 theorem frey_change_of_vars (A B X Y : Int) :
     (8 * Y + 4 * X) ^ 2 - 4 * X * (4 * X - A) * (4 * X + B)
-      = 64 * (Y ^ 2 + X * Y - X ^ 3) - 16 * (B - A - 1) * X ^ 2 + 4 * (A * B) * X := by grind
+      = 64 * (Y ^ 2 + X * Y - X ^ 3) - 16 * (B - A - 1) * X ^ 2 + 4 * (A * B) * X := by constructive_arith
 
 /-- 3c. A ≡ 3 mod 4 and 16 ∣ B give 4 ∣ B − A − 1 and 16 ∣ AB. -/
 theorem frey_minimal_divisibility {A B : Int} (hA : A % 4 = 3) (hB : 16 ∣ B) :
@@ -320,7 +321,7 @@ theorem frey_minimal_model {A B : Int} (hA : A % 4 = 3) (hB : 16 ∣ B) :
   have h2 : 16 * a4of A B = -(A * B) := by
     unfold a4of
     obtain ⟨k, hk⟩ := hB
-    have : A * B = 16 * (A * k) := by rw [hk]; grind
+    have : A * B = 16 * (A * k) := by rw [hk]; constructive_arith
     rw [this]; generalize A * k = m; omega
   refine ⟨h1, h2, fun X Y => ?_⟩
   have key := frey_change_of_vars A B X Y
@@ -328,8 +329,8 @@ theorem frey_minimal_model {A B : Int} (hA : A % 4 = 3) (hB : 16 ∣ B) :
   generalize a2of A B = a2 at h1
   generalize a4of A B = a4 at h2
   constructor
-  · intro h; grind
-  · intro h; grind
+  · intro h; constructive_arith
+  · intro h; constructive_arith
 
 /-! ### 3d. Invariants of the minimal model -/
 
@@ -365,7 +366,7 @@ def freyModel (a2 a4 : Int) : Weier := ⟨1, a2, 0, a4, 0⟩
 theorem frey_c4 {A B a2 a4 : Int} (h2 : 4 * a2 = B - A - 1) (h4 : 16 * a4 = -(A * B)) :
     (freyModel a2 a4).c4 = A ^ 2 + A * B + B ^ 2 := by
   simp only [Weier.c4, Weier.b2, Weier.b4, freyModel]
-  grind
+  constructive_arith
 
 /-- 3d. 256·Δ of the Frey model is (ABC)². -/
 theorem frey_disc {A B C a2 a4 : Int} (hC : A + B = C) (h2 : 4 * a2 = B - A - 1)
@@ -373,9 +374,9 @@ theorem frey_disc {A B C a2 a4 : Int} (hC : A + B = C) (h2 : 4 * a2 = B - A - 1)
     256 * (freyModel a2 a4).disc = (A * B * C) ^ 2 := by
   subst hC
   simp only [Weier.disc, Weier.b2, Weier.b4, Weier.b6, Weier.b8, freyModel]
-  have hb2 : 1 ^ 2 + 4 * a2 = B - A := by grind
+  have hb2 : 1 ^ 2 + 4 * a2 = B - A := by constructive_arith
   rw [hb2]
-  grind
+  constructive_arith
 
 /-! ### 3e. Semistability: only nodes -/
 
@@ -386,9 +387,9 @@ theorem prime_dvd_gcd_false {q : Nat} (hq : IsPrime q) {A B : Int} (hcop : Int.g
   have d2 : q ∣ B.natAbs := by simpa using Int.natAbs_dvd_natAbs.mpr hB
   have : q ∣ Int.gcd A B := Nat.dvd_gcd d1 d2
   rw [hcop] at this
-  have := Nat.le_of_dvd (by omega) this
+  have := Nat.le_of_dvd (by constructive_linarith_cases) this
   have := hq.1
-  omega
+  constructive_linarith_cases
 
 /-- 3e. If gcd(A, B) = 1, a prime dividing ABC does not divide A² + AB + B². -/
 theorem frey_c4_not_dvd {A B C : Int} (hC : A + B = C) (hcop : Int.gcd A B = 1) {q : Nat}
@@ -397,19 +398,19 @@ theorem frey_c4_not_dvd {A B C : Int} (hC : A + B = C) (hcop : Int.gcd A B = 1) 
   rcases euclid_int hq hd with hab | hC'
   · rcases euclid_int hq hab with hA | hB
     · have : (q : Int) ∣ B * B := by
-        have e : B * B = (A ^ 2 + A * B + B ^ 2) - A * (A + B) := by grind
+        have e : B * B = (A ^ 2 + A * B + B ^ 2) - A * (A + B) := by constructive_arith
         rw [e]; exact Int.dvd_sub hc (Int.dvd_trans hA (Int.dvd_mul_right A _))
       rcases euclid_int hq this with h | h <;> exact prime_dvd_gcd_false hq hcop hA h
     · have : (q : Int) ∣ A * A := by
-        have e : A * A = (A ^ 2 + A * B + B ^ 2) - B * (A + B) := by grind
+        have e : A * A = (A ^ 2 + A * B + B ^ 2) - B * (A + B) := by constructive_arith
         rw [e]; exact Int.dvd_sub hc (Int.dvd_trans hB (Int.dvd_mul_right B _))
       rcases euclid_int hq this with h | h <;> exact prime_dvd_gcd_false hq hcop h hB
   · have : (q : Int) ∣ A * A := by
-      have e : A * A = (A ^ 2 + A * B + B ^ 2) - B * C := by subst hC; grind
+      have e : A * A = (A ^ 2 + A * B + B ^ 2) - B * C := by subst hC; constructive_arith
       rw [e]; exact Int.dvd_sub hc (Int.dvd_trans hC' (Int.dvd_mul_left B C))
     rcases euclid_int hq this with h | h <;>
     · have hB : (q : Int) ∣ B := by
-        have e : B = C - A := by omega
+        have e : B = C - A := by constructive_linarith_cases
         rw [e]; exact Int.dvd_sub hC' h
       exact prime_dvd_gcd_false hq hcop h hB
 
@@ -420,7 +421,7 @@ theorem frey_semistable {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd A B
   rw [frey_c4 h2 h4]
   apply frey_c4_not_dvd hC hcop hq
   have h256 : (q : Int) ∣ (A * B * C) * (A * B * C) := by
-    rw [show (A * B * C) * (A * B * C) = (A * B * C) ^ 2 by grind, ← frey_disc hC h2 h4]
+    rw [show (A * B * C) * (A * B * C) = (A * B * C) ^ 2 by constructive_arith, ← frey_disc hC h2 h4]
     exact Int.dvd_trans hd (Int.dvd_mul_left 256 _)
   rcases euclid_int hq h256 with h | h <;> exact h
 
@@ -431,14 +432,14 @@ theorem frey_at_two {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (hB : 
   obtain ⟨m, rfl⟩ := hB
   constructor
   · rw [frey_c4 h2 h4]
-    obtain ⟨k, rfl⟩ : ∃ k, A = 2 * k + 1 := ⟨A / 2, by omega⟩
+    obtain ⟨k, rfl⟩ : ∃ k, A = 2 * k + 1 := ⟨A / 2, by constructive_linarith_cases⟩
     have : (2 * k + 1) ^ 2 + (2 * k + 1) * (32 * m) + (32 * m) ^ 2
-        = 2 * (2 * k * k + 2 * k + 32 * k * m + 16 * m + 512 * m * m) + 1 := by grind
+        = 2 * (2 * k * k + 2 * k + 32 * k * m + 16 * m + 512 * m * m) + 1 := by constructive_arith
     rw [this]; omega
   · have hD := frey_disc hC h2 h4
-    have : (A * (32 * m) * C) ^ 2 = 1024 * (A * m * C) ^ 2 := by grind
+    have : (A * (32 * m) * C) ^ 2 = 1024 * (A * m * C) ^ 2 := by constructive_arith
     rw [this] at hD
-    exact ⟨(A * m * C) ^ 2, by omega⟩
+    exact ⟨(A * m * C) ^ 2, by constructive_linarith_cases⟩
 
 /-! ### 3f. Node shape and the circle-operation chord law -/
 
@@ -459,7 +460,7 @@ theorem frey_reduces_to_node {a2 a4 : Int} {q : Nat} (h : (q : Int) ∣ a4) (X Y
           (Y * Y + 1 * X * Y - (X * X * X + a2 * X * X)) := by
   unfold MEq
   rw [show Y * Y + X * Y - (X * X * X + a2 * X * X + a4 * X) - (Y * Y + 1 * X * Y - (X * X * X + a2 * X * X))
-      = a4 * (-X) by grind]
+      = a4 * (-X) by constructive_arith]
   exact Int.dvd_trans h (Int.dvd_mul_right a4 _)
 
 section Chord
@@ -477,7 +478,7 @@ theorem node_chord_identity (m1 m2 t1 t2 t3 : R) :
         (t2 * nodeX m1 m2 t2) (nodeX m1 m2 t3) (t3 * nodeX m1 m2 t3)
       = (t1 - t2) * (t2 - t3) * (t3 - t1) *
         ((t1 - m1) * (t2 - m1) * (t3 - m1) - (t1 - m2) * (t2 - m2) * (t3 - m2)) := by
-  unfold chordDet nodeX; grind
+  unfold chordDet nodeX; constructive_arith
 end Chord
 
 /-- 3f. The point (x, t·x), x = nodeX, lies on y² + a1xy = x³ + a2x² with a1 = −(m1+m2), a2 = −m1m2 (library node_param). -/
@@ -506,7 +507,7 @@ theorem node_chord_circ (m1 m2 t1 t2 t3 : Rat) (hm : m1 ≠ m2)
         (t2 * nodeX m1 m2 t2) (nodeX m1 m2 t3) (t3 * nodeX m1 m2 t3) = 0 ↔
       circ (circ ((m2 - m1) / (t1 - m2)) ((m2 - m1) / (t2 - m2))) ((m2 - m1) / (t3 - m2)) = 0 := by
   have key := node_chord_identity m1 m2 t1 t2 t3
-  have sub_ne : ∀ u v : Rat, u ≠ v → u - v ≠ 0 := fun u v h e => h (by grind)
+  have sub_ne : ∀ u v : Rat, u ≠ v → u - v ≠ 0 := fun u v h e => h (by constructive_arith)
   have e1 := sub_ne _ _ h1
   have e2 := sub_ne _ _ h2
   have e3 := sub_ne _ _ h3
@@ -519,7 +520,7 @@ theorem node_chord_circ (m1 m2 t1 t2 t3 : Rat) (hm : m1 ≠ m2)
     generalize 1 + (m2 - m1) / (t1 - m2) = u1 at f1 ⊢
     generalize 1 + (m2 - m1) / (t2 - m2) = u2 at f2 ⊢
     generalize 1 + (m2 - m1) / (t3 - m2) = u3 at f3 ⊢
-    grind
+    constructive_arith
   have hV : (t1 - t2) * (t2 - t3) * (t3 - t1) ≠ 0 :=
     rat_mul_ne_zero (rat_mul_ne_zero (sub_ne _ _ h12) (sub_ne _ _ h23)) (sub_ne _ _ h31)
   have hB : (t1 - m2) * (t2 - m2) * (t3 - m2) ≠ 0 := rat_mul_ne_zero (rat_mul_ne_zero e1 e2) e3
@@ -534,16 +535,16 @@ theorem node_chord_circ (m1 m2 t1 t2 t3 : Rat) (hm : m1 ≠ m2)
   · intro hD
     rw [hD] at key
     have : Pa - Pb = 0 := by
-      rcases Rat.mul_eq_zero.mp (show V * (Pa - Pb) = 0 by grind) with h | h
+      rcases Rat.mul_eq_zero.mp (show V * (Pa - Pb) = 0 by constructive_arith) with h | h
       · exact absurd h hV
       · exact h
-    have : S * Pb = 0 := by grind
+    have : S * Pb = 0 := by constructive_arith
     rcases Rat.mul_eq_zero.mp this with h | h
     · exact h
     · exact absurd h hB
   · intro hS
     rw [hS] at hlift
-    have : (m2 - m1) * D = 0 := by grind
+    have : (m2 - m1) * D = 0 := by constructive_arith
     rcases Rat.mul_eq_zero.mp this with h | h
     · exact absurd h hd
     · exact h
@@ -565,10 +566,10 @@ theorem factor_out {q : Nat} (hq : 2 ≤ q) : ∀ M, M ≠ 0 → ∃ k m, M = q 
     · obtain ⟨M', rfl⟩ := hd
       have hM' : M' ≠ 0 := by rintro rfl; simp at hM
       have hlt : M' < q * M' := by
-        have : 1 * M' < q * M' := Nat.mul_lt_mul_of_pos_right (by omega) (by omega)
-        omega
+        have : 1 * M' < q * M' := Nat.mul_lt_mul_of_pos_right (by constructive_linarith_cases) (by constructive_linarith_cases)
+        constructive_linarith_cases
       obtain ⟨k, m, hk, hm⟩ := ih M' hlt hM'
-      exact ⟨k + 1, m, by rw [hk, Nat.pow_succ]; grind, hm⟩
+      exact ⟨k + 1, m, by rw [hk, Nat.pow_succ]; constructive_arith, hm⟩
     · exact ⟨0, M, by simp, hd⟩
 
 /-- A prime not dividing m does not divide m^p. -/
@@ -580,7 +581,7 @@ theorem not_dvd_pow {q m : Nat} (hq : IsPrime q) (hm : ¬ q ∣ m) : ∀ p, ¬ q
     rw [Nat.pow_zero] at h
     have h3 := Nat.le_of_dvd (by decide) h
     have h4 := hq.1
-    omega
+    constructive_linarith_cases
   | succ p ih =>
     intro h
     rw [Nat.pow_succ] at h
@@ -592,9 +593,9 @@ theorem not_dvd_pow {q m : Nat} (hq : IsPrime q) (hm : ¬ q ∣ m) : ∀ p, ¬ q
 theorem pow_dvd_bound {q a b m : Nat} (hq : 2 ≤ q) (hm : ¬ q ∣ m) (h : q ^ a ∣ q ^ b * m) : a ≤ b := by
   apply Classical.byContradiction
   intro hab
-  have h1 : q ^ (b + 1) ∣ q ^ b * m := Nat.dvd_trans (Nat.pow_dvd_pow q (by omega)) h
+  have h1 : q ^ (b + 1) ∣ q ^ b * m := Nat.dvd_trans (Nat.pow_dvd_pow q (by constructive_linarith_cases)) h
   rw [Nat.pow_succ] at h1
-  exact hm (Nat.dvd_of_mul_dvd_mul_left (Nat.pow_pos (by omega)) h1)
+  exact hm (Nat.dvd_of_mul_dvd_mul_left (Nat.pow_pos (by constructive_linarith_cases)) h1)
 
 /-- The exact exponent of a prime in a p-th power is a multiple of p. -/
 theorem exact_exponent_pth_power {q M e : Nat} (p : Nat) (hq : IsPrime q) (hM : M ≠ 0)
@@ -605,7 +606,7 @@ theorem exact_exponent_pth_power {q M e : Nat} (p : Nat) (hq : IsPrime q) (hM : 
   have h1 := pow_dvd_bound hq.1 hmp he
   have h2 : ¬ e + 1 ≤ k * p := fun h =>
     he1 (Nat.dvd_trans (Nat.pow_dvd_pow q h) (Nat.dvd_mul_right _ _))
-  exact ⟨k, by rw [Nat.mul_comm]; omega⟩
+  exact ⟨k, by rw [Nat.mul_comm]; constructive_linarith_cases⟩
 
 /-- 3g bonus: for every odd prime q, the exact exponent of q in Δ is a multiple of p. -/
 theorem frey_disc_valuation {a b c Δ : Int} {p : Nat}
@@ -638,7 +639,7 @@ theorem rat_div_pow {x : Rat} (y : Rat) (hx : x ≠ 0) (n : Nat) : (y / x) ^ n *
   | succ n ih =>
     rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_succ]
     have h := Rat.div_mul_cancel (a := y) hx
-    have e : ∀ W w X : Rat, W * w * (X * x) = (W * X) * (w * x) := by intros; grind
+    have e : ∀ W w X : Rat, W * w * (X * x) = (W * X) * (w * x) := by intros; constructive_arith
     rw [e, ih, h]
 
 /-- 4. x^n + y^n = z^n exactly when (y/x)^n = mpow (z/x − 1) n: an n-th power equals a circle n-th power. -/
@@ -649,7 +650,7 @@ theorem flt_circ (x y z : Rat) (hx : x ≠ 0) (n : Nat) :
     induction n with
     | zero => simp
     | succ n ih => rw [Rat.pow_succ]; intro h; rcases Rat.mul_eq_zero.mp h with h | h <;> contradiction
-  have e1 : (1 + (z / x - 1)) = z / x := by grind
+  have e1 : (1 + (z / x - 1)) = z / x := by constructive_arith
   rw [e1]
   have hy := rat_div_pow y hx n
   have hz := rat_div_pow z hx n
@@ -657,11 +658,11 @@ theorem flt_circ (x y z : Rat) (hx : x ≠ 0) (n : Nat) :
   generalize (z / x) ^ n = v at hz ⊢
   constructor
   · intro h
-    have : (u - (v - 1)) * x ^ n = 0 := by grind
+    have : (u - (v - 1)) * x ^ n = 0 := by constructive_arith
     rcases Rat.mul_eq_zero.mp this with h | h
-    · grind
+    · constructive_arith
     · contradiction
-  · intro h; subst h; grind
+  · intro h; subst h; constructive_arith
 
 /-! ## 5. Level 2 target: X0(2) has genus 0 -/
 
@@ -682,7 +683,7 @@ theorem genus_X0_2 (g : Int)
     (hformula : 12 * g = 12 + (mu2 : Int) - 3 * nu2 - 4 * nu3 - 6 * nuInf) : g = 0 := by
   obtain ⟨h1, h2, h3, h4⟩ := level2_counts
   rw [h1, h2, h3, h4] at hformula
-  omega
+  constructive_linarith_cases
 
 
 end FreyPieces

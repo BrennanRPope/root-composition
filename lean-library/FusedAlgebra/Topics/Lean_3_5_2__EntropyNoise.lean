@@ -45,6 +45,7 @@
   that the octahedron is exactly the entanglement-breaking set, Baez's
   Rényi = free energy identity, and h(p) = ½ at p = 0.110.  All are in checks.py.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise
 import FusedAlgebra.Topics.Lean_7_5_4__InformationTheory
@@ -58,7 +59,7 @@ namespace EntropyNoise
 
 open CircleOp
 
-/-! ## Small order facts on Rat (core has no `nlinarith`) -/
+/-! ## Small order facts on Moves.Fraction (core has no `nlinarith`) -/
 
 -- `sq_nn`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -69,30 +70,30 @@ open CircleOp
 -- `mul_ne_zero'`: same statement as `FreyPieces.rat_mul_ne_zero`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- |a·b| ≤ u whenever |a| ≤ u and |b| ≤ 1, written without `abs`. -/
-theorem mul_bound (a b u : Rat) (h1 : a ≤ u) (h2 : -a ≤ u) (hb1 : b ≤ 1) (hb2 : -1 ≤ b) :
+theorem mul_bound (a b u : Moves.Fraction) (h1 : a ≤ u) (h2 : -a ≤ u) (hb1 : b ≤ 1) (hb2 : -1 ≤ b) :
     a * b ≤ u ∧ -(a * b) ≤ u := by
-  have hu : 0 ≤ u := by grind
-  rcases (@Rat.le_total 0 b) with hb | hb
-  · have e1 := Rat.mul_le_mul_of_nonneg_left h1 hb
-    have e2 := Rat.mul_le_mul_of_nonneg_left h2 hb
-    have e3 := Rat.mul_le_mul_of_nonneg_left hb1 hu
-    refine ⟨?_, ?_⟩ <;> grind
-  · have hb' : 0 ≤ -b := by grind
-    have e1 := Rat.mul_le_mul_of_nonneg_left h1 hb'
-    have e2 := Rat.mul_le_mul_of_nonneg_left h2 hb'
-    have e3 : -b ≤ 1 := by grind
-    have e4 := Rat.mul_le_mul_of_nonneg_left e3 hu
-    refine ⟨?_, ?_⟩ <;> grind
+  have hu : 0 ≤ u := by constructive_arith
+  rcases (OrderedFieldFacts.le_total (a := 0) (b := b)) with hb | hb
+  · have e1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left h1 hb
+    have e2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left h2 hb
+    have e3 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hb1 hu
+    refine ⟨?_, ?_⟩ <;> constructive_arith
+  · have hb' : 0 ≤ -b := by constructive_arith
+    have e1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left h1 hb'
+    have e2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left h2 hb'
+    have e3 : -b ≤ 1 := by constructive_arith
+    have e4 := OrderedFieldFacts.mul_le_mul_of_nonneg_left e3 hu
+    refine ⟨?_, ?_⟩ <;> constructive_arith
 
 /-! ## 1. The entropy weight -/
 
 /-- Certainty swallows everything, a ◯[k] 1 = 1 for every a, exactly when k = −1.
     The statistics page's "or" laws are the line k + q_L = −1 of lens laws; the
     Tsallis laws have no denominator (q_L = 0), so they meet it only here. -/
-theorem certainty_absorbs_iff (k : Rat) : (∀ a : Rat, circK k a 1 = 1) ↔ k = -1 := by
+theorem certainty_absorbs_iff (k : Moves.Fraction) : (∀ a : Moves.Fraction, circK k a 1 = 1) ↔ k = -1 := by
   constructor
-  · intro h; have := h 1; unfold circK at this; grind
-  · intro hk a; subst hk; unfold circK; grind
+  · intro h; have := h 1; unfold circK at this; constructive_arith
+  · intro hk a; subst hk; unfold circK; constructive_arith
 
 /- Tsallis' index q = 2 is that point: Gini–Simpson (linear entropy) follows the
    union rule, because its lift is the collision sum. Library: InfoFused.gini_simpson
@@ -108,7 +109,7 @@ theorem certainty_absorbs_iff (k : Rat) : (∀ a : Rat, circK k a 1 = 1) ↔ k =
    ThermoFused.carnot_series (was carnot_weight). -/
 
 /-- Raising every entry to a then to b is raising to a·b: escorts of escorts. -/
-theorem escort_powers (l : List Rat) (a b : Nat) :
+theorem escort_powers (l : List Moves.Fraction) (a b : Nat) :
     (l.map (fun x => x ^ a)).map (fun y => y ^ b) = l.map (fun x => x ^ (a * b)) := by
   rw [List.map_map]
   apply List.map_congr_left
@@ -116,32 +117,32 @@ theorem escort_powers (l : List Rat) (a b : Nat) :
   simp only [Function.comp]
   rw [← pw_eq_pow, ← pw_eq_pow, ← pw_eq_pow, pw_mul]
 
-theorem lsum_div (c : Rat) (l : List Rat) :
+theorem lsum_div (c : Moves.Fraction) (l : List Moves.Fraction) :
     InfoFused.lsum (l.map (fun y => y / c)) = InfoFused.lsum l / c := by
   induction l with
-  | nil => simp only [List.map_nil, InfoFused.lsum]; grind
+  | nil => simp only [List.map_nil, InfoFused.lsum]; constructive_arith
   | cons y ys ih =>
     simp only [List.map_cons, InfoFused.lsum]; rw [ih]
-    rw [Rat.div_def, Rat.div_def, Rat.div_def]; grind
+    rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.div_def]; constructive_arith
 
 /-- The escort of order n of a list of weights. -/
-def escort (n : Nat) (l : List Rat) : List Rat :=
+def escort (n : Nat) (l : List Moves.Fraction) : List Moves.Fraction :=
   l.map (fun x => x ^ n / InfoFused.lsum (l.map (fun y => y ^ n)))
 
-theorem div_pow' (x c : Rat) : ∀ n : Nat, (x / c) ^ n = x ^ n / c ^ n
-  | 0 => by simp only [Rat.pow_zero]; rw [Rat.div_def]; grind
+theorem div_pow' (x c : Moves.Fraction) : ∀ n : Nat, (x / c) ^ n = x ^ n / c ^ n
+  | 0 => by simp only [OrderedFieldFacts.pow_zero]; rw [OrderedFieldFacts.div_def]; constructive_arith
   | n + 1 => by
-    rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_succ, div_pow' x c n]
-    rw [Rat.div_def, Rat.div_def, Rat.div_def, Rat.inv_mul_rev]; grind
+    rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ, div_pow' x c n]
+    rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.inv_mul_rev]; constructive_arith
 
 -- `pow_ne_zero'` (Escort of an escort): same statement as `PrimeExponents.pow_ne`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem escort_escort (l : List Rat) (a b : Nat)
+theorem escort_escort (l : List Moves.Fraction) (a b : Nat)
     (ha : InfoFused.lsum (l.map (fun y => y ^ a)) ≠ 0) :
     escort b (escort a l) = escort (a * b) l := by
   unfold escort
   generalize hZ : InfoFused.lsum (l.map (fun y => y ^ a)) = Z at ha ⊢
-  have hpow : ∀ x : Rat, (x ^ a / Z) ^ b = x ^ (a * b) / Z ^ b := by
+  have hpow : ∀ x : Moves.Fraction, (x ^ a / Z) ^ b = x ^ (a * b) / Z ^ b := by
     intro x; rw [div_pow', ← pw_eq_pow, ← pw_eq_pow, ← pw_mul, pw_eq_pow]
   have hsum : InfoFused.lsum ((l.map (fun x => x ^ a / Z)).map (fun y => y ^ b))
       = InfoFused.lsum (l.map (fun x => x ^ (a * b))) / Z ^ b := by
@@ -158,34 +159,34 @@ theorem escort_escort (l : List Rat) (a b : Nat)
   generalize InfoFused.lsum (List.map (fun x => x ^ (a * b)) l) = S
   generalize x ^ (a * b) = X
   generalize Z ^ b = W at hZb
-  rw [Rat.div_def, Rat.div_def, Rat.div_def, Rat.div_def, Rat.inv_mul_rev, Rat.inv_inv]
-  calc X * W⁻¹ * (W * S⁻¹) = X * S⁻¹ * (W⁻¹ * W) := by grind
-    _ = X * S⁻¹ := by rw [Rat.inv_mul_cancel _ hZb]; grind
+  rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.inv_inv]
+  calc X * W⁻¹ * (W * S⁻¹) = X * S⁻¹ * (W⁻¹ * W) := by constructive_arith
+    _ = X * S⁻¹ := by rw [OrderedFieldFacts.inv_mul_cancel _ hZb]; constructive_arith
 
 /-! ## 2. The Pauli tetrahedron: three norms of λ -/
 
 open QuantumNoise
 
 /-- The squared length of a channel's point λ in the cube. -/
-def len2 (p : Pauli) : Rat := p.lx * p.lx + p.ly * p.ly + p.lz * p.lz
+def len2 (p : Pauli) : Moves.Fraction := p.lx * p.lx + p.ly * p.ly + p.lz * p.lz
 /-- The collision sum Σp², whose −log is the collision (Rényi-2) entropy. -/
-def coll (p : Pauli) : Rat := p.i * p.i + p.x * p.x + p.y * p.y + p.z * p.z
+def coll (p : Pauli) : Moves.Fraction := p.i * p.i + p.x * p.x + p.y * p.y + p.z * p.z
 
 /-- Parseval on the tetrahedron: Σp² = (1 + |λ|²)/4. -/
 theorem collision_parseval (p : Pauli) (h : p.i + p.x + p.y + p.z = 1) :
     coll p = (1 + len2 p) / 4 := by
-  simp only [coll, len2, Pauli.lx, Pauli.ly, Pauli.lz]; grind
+  simp only [coll, len2, Pauli.lx, Pauli.ly, Pauli.lz]; constructive_arith
 
 /-- The Choi state's linear entropy 1 − Σp² is (3 − |λ|²)/4: zero at the corners,
     largest (3/4) at the centre, constant on spheres about the centre. -/
 theorem linear_entropy_choi (p : Pauli) (h : p.i + p.x + p.y + p.z = 1) :
     1 - coll p = (3 - len2 p) / 4 := by
-  rw [collision_parseval p h]; grind
+  rw [collision_parseval p h]; constructive_arith
 
 /-- Σp² ≤ ½ (collision entropy at least one bit) exactly inside the midsphere. -/
 theorem midsphere_iff (p : Pauli) (h : p.i + p.x + p.y + p.z = 1) :
     coll p ≤ 1 / 2 ↔ len2 p ≤ 1 := by
-  rw [collision_parseval p h]; constructor <;> intro h' <;> grind
+  rw [collision_parseval p h]; constructor <;> intro h' <;> constructive_arith
 
 def corner : Pauli := ⟨1, 0, 0, 0⟩
 def centre : Pauli := ⟨1/4, 1/4, 1/4, 1/4⟩
@@ -202,34 +203,34 @@ theorem edge_midpoint : edgeMid.lx = 1 ∧ edgeMid.ly = 0 ∧ edgeMid.lz = 0 ∧
   simp only [edgeMid, Pauli.lx, Pauli.ly, Pauli.lz, coll, len2]; decide +kernel
 
 /-- Octahedron inside the ball: |x| + |y| + |z| ≤ 1 gives x² + y² + z² ≤ 1. -/
-theorem octahedron_in_ball (x y z u v w : Rat)
+theorem octahedron_in_ball (x y z u v w : Moves.Fraction)
     (hx : x ≤ u) (hx' : -x ≤ u) (hy : y ≤ v) (hy' : -y ≤ v) (hz : z ≤ w) (hz' : -z ≤ w)
     (h : u + v + w ≤ 1) : x * x + y * y + z * z ≤ 1 := by
-  have hu : u ≤ 1 := by grind
-  have hv : v ≤ 1 := by grind
-  have hw : w ≤ 1 := by grind
-  have a := (mul_bound x x u hx hx' (by grind) (by grind)).1
-  have b := (mul_bound y y v hy hy' (by grind) (by grind)).1
-  have c := (mul_bound z z w hz hz' (by grind) (by grind)).1
-  grind
+  have hu : u ≤ 1 := by constructive_arith
+  have hv : v ≤ 1 := by constructive_arith
+  have hw : w ≤ 1 := by constructive_arith
+  have a := (mul_bound x x u hx hx' (by constructive_arith) (by constructive_arith)).1
+  have b := (mul_bound y y v hy hy' (by constructive_arith) (by constructive_arith)).1
+  have c := (mul_bound z z w hz hz' (by constructive_arith) (by constructive_arith)).1
+  constructive_arith
 
 /-- Ball inside the cube. -/
-theorem ball_in_cube (x y z : Rat) (h : x * x + y * y + z * z ≤ 1) : x * x ≤ 1 := by
-  have := Moves.Missing.sq_nonneg y; have := Moves.Missing.sq_nonneg z; grind
+theorem ball_in_cube (x y z : Moves.Fraction) (h : x * x + y * y + z * z ≤ 1) : x * x ≤ 1 := by
+  have := Moves.Missing.sq_nonneg y; have := Moves.Missing.sq_nonneg z; constructive_arith
 
 /-- Composition multiplies coordinates (QuantumNoise.comp_lx …), and a coordinate
     of a real channel lies in [−1, 1].  So composing never leaves the ball … -/
-theorem compose_stays_in_ball (ax ay az bx b_y bz : Rat)
+theorem compose_stays_in_ball (ax ay az bx b_y bz : Moves.Fraction)
     (hx : bx * bx ≤ 1) (hy : b_y * b_y ≤ 1) (hz : bz * bz ≤ 1) :
     (ax * bx) * (ax * bx) + (ay * b_y) * (ay * b_y) + (az * bz) * (az * bz)
       ≤ ax * ax + ay * ay + az * az := by
-  have e1 := Rat.mul_le_mul_of_nonneg_left hx (Moves.Missing.sq_nonneg ax)
-  have e2 := Rat.mul_le_mul_of_nonneg_left hy (Moves.Missing.sq_nonneg ay)
-  have e3 := Rat.mul_le_mul_of_nonneg_left hz (Moves.Missing.sq_nonneg az)
-  grind
+  have e1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hx (Moves.Missing.sq_nonneg ax)
+  have e2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hy (Moves.Missing.sq_nonneg ay)
+  have e3 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hz (Moves.Missing.sq_nonneg az)
+  constructive_arith
 
 /-- … nor the octahedron … -/
-theorem compose_stays_in_octahedron (ax ay az bx b_y bz u v w : Rat)
+theorem compose_stays_in_octahedron (ax ay az bx b_y bz u v w : Moves.Fraction)
     (hx : ax ≤ u) (hx' : -ax ≤ u) (hy : ay ≤ v) (hy' : -ay ≤ v) (hz : az ≤ w) (hz' : -az ≤ w)
     (bx1 : bx ≤ 1) (bx2 : -1 ≤ bx) (by1 : b_y ≤ 1) (by2 : -1 ≤ b_y) (bz1 : bz ≤ 1) (bz2 : -1 ≤ bz) :
     (ax * bx ≤ u ∧ -(ax * bx) ≤ u) ∧ (ay * b_y ≤ v ∧ -(ay * b_y) ≤ v) ∧
@@ -243,10 +244,10 @@ theorem collision_series (p q : Pauli) (hp : p.i + p.x + p.y + p.z = 1) (hq : q.
     coll (p.comp q) = (1 + (p.lx * q.lx) * (p.lx * q.lx) + (p.ly * q.ly) * (p.ly * q.ly)
       + (p.lz * q.lz) * (p.lz * q.lz)) / 4 := by
   have ht : (p.comp q).i + (p.comp q).x + (p.comp q).y + (p.comp q).z = 1 := by
-    rw [comp_total, hp, hq]; grind
-  rw [collision_parseval _ ht]; unfold len2; rw [comp_lx, comp_ly, comp_lz]; grind
+    rw [comp_total, hp, hq]; constructive_arith
+  rw [collision_parseval _ ht]; unfold len2; rw [comp_lx, comp_ly, comp_lz]; constructive_arith
 
-theorem map_sq_outer (xs ys : List Rat) :
+theorem map_sq_outer (xs ys : List Moves.Fraction) :
     (InfoFused.outer xs ys).map (fun t => t * t)
       = InfoFused.outer (xs.map (fun t => t * t)) (ys.map (fun t => t * t)) := by
   induction xs with
@@ -254,7 +255,7 @@ theorem map_sq_outer (xs ys : List Rat) :
   | cons x xs ih =>
     simp only [InfoFused.outer, List.map_cons, List.map_append, ih, List.map_map]
     congr 1
-    apply List.map_congr_left; intro y _; simp only [Function.comp]; grind
+    apply List.map_congr_left; intro y _; simp only [Function.comp]; constructive_arith
 
 /-- Parallel (two qubits, independent faults): the 16 joint fault chances'
     collision sum is the product, so linear entropy composes by the union rule. -/
@@ -262,51 +263,51 @@ theorem collision_parallel (p q : Pauli) :
     InfoFused.lsum ((InfoFused.outer [p.i, p.x, p.y, p.z] [q.i, q.x, q.y, q.z]).map (fun t => t * t))
       = coll p * coll q := by
   rw [map_sq_outer, InfoFused.outer_sum]
-  simp only [List.map, InfoFused.lsum, coll]; grind
+  simp only [List.map, InfoFused.lsum, coll]; constructive_arith
 
 /- Linear entropy of a parallel pair follows the union rule:
    InfoFused.gini_simpson (coll p) (coll q) (was linear_entropy_parallel). -/
 
 /-- The depolarizing diagonal: total fault chance s spread evenly over X, Y, Z. -/
-def depol (s : Rat) : Pauli := ⟨1 - s, s / 3, s / 3, s / 3⟩
+def depol (s : Moves.Fraction) : Pauli := ⟨1 - s, s / 3, s / 3, s / 3⟩
 
-theorem depol_point (s : Rat) : (depol s).lx = 1 - 4/3 * s ∧ (depol s).ly = 1 - 4/3 * s ∧
+theorem depol_point (s : Moves.Fraction) : (depol s).lx = 1 - 4/3 * s ∧ (depol s).ly = 1 - 4/3 * s ∧
     (depol s).lz = 1 - 4/3 * s := by
-  simp only [depol, Pauli.lx, Pauli.ly, Pauli.lz]; refine ⟨?_, ?_, ?_⟩ <;> grind
+  simp only [depol, Pauli.lx, Pauli.ly, Pauli.lz]; refine ⟨?_, ?_, ?_⟩ <;> constructive_arith
 
 /-- Along the diagonal (λ, λ, λ) the octahedron's face is λ = 1/3 and the
     midsphere is λ² = 1/3, so the octahedron is strictly inside there. -/
-theorem diagonal_crossings : (1/3 : Rat) + 1/3 + 1/3 = 1 ∧ 3 * ((1/3 : Rat) * (1/3)) < 1 := by
+theorem diagonal_crossings : (1/3 : Moves.Fraction) + 1/3 + 1/3 = 1 ∧ 3 * ((1/3 : Moves.Fraction) * (1/3)) < 1 := by
   decide +kernel
 
 /-! ## 3. Stacking: what cancellation hides -/
 
 /-- One bit-flip channel's collision sum in the polarization λ = 1 − 2p. -/
-theorem bit_collision (p : Rat) : (1 - p) * (1 - p) + p * p = (1 + (1 - 2*p) * (1 - 2*p)) / 2 := by
-  grind
+theorem bit_collision (p : Moves.Fraction) : (1 - p) * (1 - p) + p * p = (1 + (1 - 2*p) * (1 - 2*p)) / 2 := by
+  constructive_arith
 
 /-- The n-fold fault pattern (a corner of the n-cube) has collision sum cⁿ, so its
     linear entropy climbs at weight −1: 1 − cⁿ = (1 − c)^{◯[−1] n}. -/
-theorem pattern_linear_entropy (c : Rat) (n : Nat) : 1 - c ^ n = wpow (-1) (1 - c) n := by
+theorem pattern_linear_entropy (c : Moves.Fraction) (n : Nat) : 1 - c ^ n = wpow (-1) (1 - c) n := by
   rw [wpow_neg_one]; grind
 
 /-- The net channel after n stacked flips is purer than its fault pattern:
     ((1 + x)/2)ⁿ ≤ (1 + xⁿ)/2 for x = λ² in [0, 1]. -/
-theorem cancellation_hides (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) :
+theorem cancellation_hides (x : Moves.Fraction) (h0 : 0 ≤ x) (h1 : x ≤ 1) :
     ∀ n : Nat, ((1 + x) / 2) ^ n ≤ (1 + x ^ n) / 2
-  | 0 => by simp only [Rat.pow_zero]; grind
+  | 0 => by simp only [OrderedFieldFacts.pow_zero]; constructive_arith
   | n + 1 => by
     have ih := cancellation_hides x h0 h1 n
-    rw [Rat.pow_succ, Rat.pow_succ]
-    have hc : 0 ≤ (1 + x) / 2 := by grind
-    have e := Rat.mul_le_mul_of_nonneg_right ih hc
+    rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ]
+    have hc : 0 ≤ (1 + x) / 2 := by constructive_arith
+    have e := OrderedFieldFacts.mul_le_mul_of_nonneg_right ih hc
     have hxn := Moves.Limits.Gamma.X_pow_nonneg h0 n
     have hxn1 := Moves.Limits.pow_le_one_of_le_one h0 h1 n
-    have key : 0 ≤ (1 - x) * (1 - x ^ n) := Rat.mul_nonneg (by grind) (by grind)
-    grind
+    have key : 0 ≤ (1 - x) * (1 - x ^ n) := OrderedFieldFacts.mul_nonneg (by constructive_arith) (by constructive_arith)
+    constructive_arith
 
 /-- At n = 2 the purity gap is a perfect square. -/
-theorem gap_two (l : Rat) : (1 + l^4) / 2 - ((1 + l^2) / 2)^2 = (1 - l^2)^2 / 4 := by grind
+theorem gap_two (l : Moves.Fraction) : (1 + l^4) / 2 - ((1 + l^2) / 2)^2 = (1 - l^2)^2 / 4 := by constructive_arith
 
 /-! ## 4. The 3-bit code: syndromes are body diagonals -/
 
@@ -321,72 +322,72 @@ theorem synd_diagonal : ∀ a b c d e f : Bool, synd a b c = synd d e f →
     (a = d ∧ b = e ∧ c = f) ∨ (a = !d ∧ b = !e ∧ c = !f) := by decide
 
 /-- No alarm: both ends of the main diagonal. Alarm: each of the three other diagonals. -/
-theorem syndromes_total (p : Rat) :
-    ((1 - p)^3 + p^3) + 3 * (p * (1 - p)^2 + p^2 * (1 - p)) = 1 := by grind
+theorem syndromes_total (p : Moves.Fraction) :
+    ((1 - p)^3 + p^3) + 3 * (p * (1 - p)^2 + p^2 * (1 - p)) = 1 := by constructive_arith
 
-theorem no_alarm_polar (p : Rat) : (1 - p)^3 + p^3 = (1 + 3 * (1 - 2*p)^2) / 4 := by grind
-theorem alarm_polar (p : Rat) : p * (1 - p)^2 + p^2 * (1 - p) = (1 - (1 - 2*p)^2) / 4 := by grind
+theorem no_alarm_polar (p : Moves.Fraction) : (1 - p)^3 + p^3 = (1 + 3 * (1 - 2*p)^2) / 4 := by constructive_arith
+theorem alarm_polar (p : Moves.Fraction) : p * (1 - p)^2 + p^2 * (1 - p) = (1 - (1 - 2*p)^2) / 4 := by constructive_arith
 
 /-- The vote picks the lighter end of each diagonal; the failures add up to the
     top two layers of the cube (QuantumNoise.maj3). -/
-theorem decoder_failure (p : Rat) : p^3 + 3 * (p^2 * (1 - p)) = maj3 p := by unfold maj3; grind
+theorem decoder_failure (p : Moves.Fraction) : p^3 + 3 * (p^2 * (1 - p)) = maj3 p := by unfold maj3; constructive_arith
 
 /-- After an alarm, the leftover doubt is exactly one fresh coin of chance p. -/
-theorem alarm_one_coin (p q : Rat) (hpq : p + q = 1) (hp : p ≠ 0) (hq : q ≠ 0) :
+theorem alarm_one_coin (p q : Moves.Fraction) (hpq : p + q = 1) (hp : p ≠ 0) (hq : q ≠ 0) :
     p * q * q / (p * q * q + p * p * q) = q := by
   have e : p * q * q + p * p * q = p * q := by
-    have : p * q * q + p * p * q = p * q * (q + p) := by grind
-    rw [this]; grind
+    have : p * q * q + p * p * q = p * q * (q + p) := by constructive_arith
+    rw [this]; constructive_arith
   rw [e]
-  have hpq0 : p * q ≠ 0 := FreyPieces.rat_mul_ne_zero hp hq
-  rw [Rat.div_def]
-  calc p * q * q * (p * q)⁻¹ = q * ((p * q) * (p * q)⁻¹) := by grind
-    _ = q := by rw [Rat.mul_inv_cancel _ hpq0]; grind
+  have hpq0 : p * q ≠ 0 := OrderedFieldFacts.mul_ne_zero hp hq
+  rw [OrderedFieldFacts.div_def]
+  calc p * q * q * (p * q)⁻¹ = q * ((p * q) * (p * q)⁻¹) := by constructive_arith
+    _ = q := by rw [OrderedFieldFacts.mul_inv_cancel _ hpq0]; constructive_arith
 
 /-- The chain rule on one diagonal, for any L with L(xy) = L(x) + L(y) (log is one):
     a·L(a) + b·L(b) = s·L(s) + [a·L(a/s) + b·L(b/s)] with s = a + b.
     Entropy of the faults = entropy of the syndrome + entropy left on the diagonal. -/
-theorem chain_rule_pair (L : Rat → Rat) (hL : ∀ x y, L (x * y) = L x + L y)
-    (a b : Rat) (hs : a + b ≠ 0) :
+theorem chain_rule_pair (L : Moves.Fraction → Moves.Fraction) (hL : ∀ x y, L (x * y) = L x + L y)
+    (a b : Moves.Fraction) (hs : a + b ≠ 0) :
     a * L a + b * L b = (a + b) * L (a + b) + (a * L (a / (a + b)) + b * L (b / (a + b))) := by
   have ea : a = (a + b) * (a / (a + b)) := by
-    rw [Rat.div_def]
-    calc a = a * ((a + b) * (a + b)⁻¹) := by rw [Rat.mul_inv_cancel _ hs]; grind
-      _ = (a + b) * (a * (a + b)⁻¹) := by grind
+    rw [OrderedFieldFacts.div_def]
+    calc a = a * ((a + b) * (a + b)⁻¹) := by rw [OrderedFieldFacts.mul_inv_cancel _ hs]; constructive_arith
+      _ = (a + b) * (a * (a + b)⁻¹) := by constructive_arith
   have eb : b = (a + b) * (b / (a + b)) := by
-    rw [Rat.div_def]
-    calc b = b * ((a + b) * (a + b)⁻¹) := by rw [Rat.mul_inv_cancel _ hs]; grind
-      _ = (a + b) * (b * (a + b)⁻¹) := by grind
+    rw [OrderedFieldFacts.div_def]
+    calc b = b * ((a + b) * (a + b)⁻¹) := by rw [OrderedFieldFacts.mul_inv_cancel _ hs]; constructive_arith
+      _ = (a + b) * (b * (a + b)⁻¹) := by constructive_arith
   have la : L a = L (a + b) + L (a / (a + b)) := by rw [← hL]; exact congrArg L ea
   have lb : L b = L (a + b) + L (b / (a + b)) := by rw [← hL]; exact congrArg L eb
-  rw [la, lb]; grind
+  rw [la, lb]; constructive_arith
 
 /-! ## 5. Nishimori: the polarization is tanh of the coupling -/
 
 /-- On the Nishimori line e^{−2K} = w = p/(1 − p).  Then tanh K = (1 − w)/(1 + w) = 1 − 2p. -/
-theorem nishimori_tanh (p : Rat) (hp : 1 - p ≠ 0) :
+theorem nishimori_tanh (p : Moves.Fraction) (hp : 1 - p ≠ 0) :
     (1 - p / (1 - p)) / (1 + p / (1 - p)) = 1 - 2 * p := by
   have e1 : 1 - p / (1 - p) = (1 - 2 * p) * (1 - p)⁻¹ := by
-    rw [Rat.div_def]
-    have : (1 - p) * (1 - p)⁻¹ = 1 := Rat.mul_inv_cancel _ hp
-    grind
+    rw [OrderedFieldFacts.div_def]
+    have : (1 - p) * (1 - p)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ hp
+    constructive_arith
   have e2 : 1 + p / (1 - p) = (1 - p)⁻¹ := by
-    rw [Rat.div_def]
-    have : (1 - p) * (1 - p)⁻¹ = 1 := Rat.mul_inv_cancel _ hp
-    grind
-  rw [e1, e2, Rat.div_def, Rat.inv_inv]
-  calc (1 - 2 * p) * (1 - p)⁻¹ * (1 - p) = (1 - 2 * p) * ((1 - p) * (1 - p)⁻¹) := by grind
-    _ = 1 - 2 * p := by rw [Rat.mul_inv_cancel _ hp]; grind
+    rw [OrderedFieldFacts.div_def]
+    have : (1 - p) * (1 - p)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ hp
+    constructive_arith
+  rw [e1, e2, OrderedFieldFacts.div_def, OrderedFieldFacts.inv_inv]
+  calc (1 - 2 * p) * (1 - p)⁻¹ * (1 - p) = (1 - 2 * p) * ((1 - p) * (1 - p)⁻¹) := by constructive_arith
+    _ = 1 - 2 * p := by rw [OrderedFieldFacts.mul_inv_cancel _ hp]; constructive_arith
 
 /-- The Kramers–Wannier lens M(t) = (1 − t)/(1 + t) sends λ = 1 − 2p to p/(1 − p). -/
-theorem kw_lens_polar (p : Rat) :
+theorem kw_lens_polar (p : Moves.Fraction) :
     (1 - (1 - 2 * p)) / (1 + (1 - 2 * p)) = p / (1 - p) := by
-  have a : 1 - (1 - 2 * p) = 2 * p := by grind
-  have b : 1 + (1 - 2 * p) = 2 * (1 - p) := by grind
-  rw [a, b, Rat.div_def, Rat.div_def, Rat.inv_mul_rev]
-  have : (2 : Rat) * 2⁻¹ = 1 := by decide +kernel
-  calc 2 * p * ((1 - p)⁻¹ * 2⁻¹) = (2 * 2⁻¹) * (p * (1 - p)⁻¹) := by grind
-    _ = p * (1 - p)⁻¹ := by rw [this]; grind
+  have a : 1 - (1 - 2 * p) = 2 * p := by constructive_arith
+  have b : 1 + (1 - 2 * p) = 2 * (1 - p) := by constructive_arith
+  rw [a, b, OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.inv_mul_rev]
+  have : (2 : Moves.Fraction) * 2⁻¹ = 1 := by decide +kernel
+  calc 2 * p * ((1 - p)⁻¹ * 2⁻¹) = (2 * 2⁻¹) * (p * (1 - p)⁻¹) := by constructive_arith
+    _ = p * (1 - p)⁻¹ := by rw [this]; constructive_arith
 
 /- Bonds in series (summing out a spin) multiply tanh K: the bit-flip law,
    InfoFused.bsc_polarization (was decimation). -/

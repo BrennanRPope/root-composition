@@ -80,7 +80,7 @@ theorem limitation_or_three (θ₁ θ₂ θ₃ : R) :
 theorem limitation_pow (x : R) (n : Nat) : 1 - (1 - x) ^ n = wpow (-1) x n := by
   have h := wpow_lift (-1 : R) x n
   have e : (1 : R) + -1 * x = 1 - x := by constructive_ring
-  rw [e] at h; grind
+  rw [e] at h; constructive_arith
 
 end Ring
 
@@ -94,14 +94,14 @@ theorem ordered_is_dial (Ka Kia Kb A B : K) (hKa : Ka ≠ 0) (hA : A ≠ 0) (hB 
     1 + Ka / A + Kb / B + Kia * Kb / (A * B) = 1 + circK (Kia / Ka) (Ka / A) (Kb / B) := by
   unfold circK
   have e : Kia * Kb / (A * B) = Kia / Ka * (Ka / A) * (Kb / B) := by
-    grind
+    constructive_arith
   rw [e]; constructive_ring
 
 /-- **The lines meet at the wall.** At u_A = −1/k the rate no longer depends on B:
     every double-reciprocal line passes through the point (−1/k, 1 − 1/k). -/
 theorem lines_meet_at_wall (k uB : K) (hk : k ≠ 0) :
     bisub k (-1 / k) uB = 1 - 1 / k := by
-  rw [bisub_is_circK, circK_comm', circK_wall k uB hk]; grind
+  rw [bisub_is_circK, circK_comm', circK_wall k uB hk]; constructive_arith
 
 /-- Only the wall does this: if two different B give the same rate at u_A, then
     1 + k·u_A = 0. -/
@@ -109,17 +109,17 @@ theorem meeting_point_unique (k uA uB uB' : K) (hne : uB ≠ uB')
     (h : bisub k uA uB = bisub k uA uB') : 1 + k * uA = 0 := by
   have s := bisub_shift k uA uB uB'
   rw [h] at s
-  have hd : uB - uB' ≠ 0 := by intro e; apply hne; grind
-  have : (uB - uB') * (1 + k * uA) = 0 := by grind
+  have hd : uB - uB' ≠ 0 := by intro e; apply hne; constructive_arith
+  have : (uB - uB') * (1 + k * uA) = 0 := by constructive_arith
   have hinv : (uB - uB')⁻¹ * (uB - uB') = 1 := Lean.Grind.Field.inv_mul_cancel hd
-  calc 1 + k * uA = (uB - uB')⁻¹ * ((uB - uB') * (1 + k * uA)) := by grind
+  calc 1 + k * uA = (uB - uB')⁻¹ * ((uB - uB') * (1 + k * uA)) := by constructive_arith
     _ = 0 := by rw [this]; constructive_ring
 
 /-! ## 4. Saturation -/
 
 /-- Saturation is the circle inverse lifted: 1/(1 + u) = 1 + inv(u). -/
 theorem saturation (u : K) (_h : 1 + u ≠ 0) : 1 / (1 + u) = 1 + circInv u := by
-  unfold circInv; grind
+  unfold circInv; constructive_arith
 
 /-- Michaelis–Menten: S/(K + S) = 1 + inv(K/S). -/
 theorem michaelis_menten (Km S : K) (hS : S ≠ 0) (h : Km + S ≠ 0) :
@@ -127,13 +127,13 @@ theorem michaelis_menten (Km S : K) (hS : S ≠ 0) (h : Km + S ≠ 0) :
   unfold circInv
   have h1 : 1 + Km / S ≠ 0 := by
     intro e; apply h
-    have : (1 + Km / S) * S = S + Km := by grind
-    grind
-  grind
+    have : (1 + Km / S) * S = S + Km := by constructive_arith
+    constructive_arith
+  constructive_arith
 
 /-- The free (unbound) fraction is minus the inverse: u/(1 + u) = −inv(u). -/
 theorem free_fraction (u : K) (_h : 1 + u ≠ 0) : u / (1 + u) = -circInv u := by
-  unfold circInv; grind
+  unfold circInv; constructive_arith
 
 end Field
 

@@ -1,8 +1,7 @@
 """Save a matplotlib figure as a 256-colour palette PNG: the repo's figure rule.
 
-Brennan, Dec 16, 2026: "put only the 256 color figures into the repo ... Whenever you're generating the
-figures". One copy of the saver for every figure script (Brennan, Dec 17, 2026: "anytime we see an
-inconsistency or an opportunity for centralization, I want to take it"). A figure script imports it with
+Only 256-colour figures go into the repo, saved that way when they are made (docs/DECISIONS.md, Dec 16, 2026).
+There is one copy of the saver for every figure script, so the rule lives in one place. A figure script imports it with
 
     import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
     from figure_save import save_small

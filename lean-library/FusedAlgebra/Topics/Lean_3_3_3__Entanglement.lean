@@ -58,7 +58,7 @@ theorem chsh_mix (l : List (Bool × Bool × Bool × Bool)) :
   | nil => simp
   | cons s t ih =>
     simp only [List.map_cons, List.sum_cons, List.length_cons]
-    rcases chshFixed_pm s with h | h <;> rw [h] <;> omega
+    rcases chshFixed_pm s with h | h <;> rw [h] <;> constructive_linarith_cases
 
 /-- Mermin's sum for three spots with fixed answers. -/
 def merminFixed (s : Bool × Bool × Bool × Bool × Bool × Bool) : Int :=
@@ -78,7 +78,7 @@ theorem mermin_mix (l : List (Bool × Bool × Bool × Bool × Bool × Bool)) :
   | nil => simp
   | cons s t ih =>
     simp only [List.map_cons, List.sum_cons, List.length_cons]
-    rcases merminFixed_pm s with h | h <;> rw [h] <;> omega
+    rcases merminFixed_pm s with h | h <;> rw [h] <;> constructive_linarith_cases
 
 section Ring
 variable {R : Type} [CommRing R]
@@ -93,7 +93,7 @@ theorem singlet_one_cell (h : (1 : R) ≠ 0) :
   rintro ⟨u₀, u₁, v₀, v₁, h00, h01, h10, h11⟩
   have hd := two_frames_det u₀ u₁ v₀ v₁
   rw [h00, h01, h10, h11] at hd
-  exact h (by grind)
+  exact h (by constructive_arith)
 
 /-- 4. A straight-line reading rule averages to the average frame: over the other side's two outcomes with
     weights w₁, w₂ and settled frames x₁, x₂, the reader's chance is c·(w₁ + w₂) + d·(w₁x₁ + w₂x₂). -/
@@ -170,7 +170,7 @@ theorem half_turn_never_more (a₁ a₂ a₃ c₁ c₂ c₃ b₁ b₂ b₃ d₁ 
       + ((b₁-d₁)*(b₁-d₁) + (b₂-d₂)*(b₂-d₂) + (b₃-d₃)*(b₃-d₃))
       = 2 * (b₁*b₁ + b₂*b₂ + b₃*b₃) + 2 * (d₁*d₁ + d₂*d₂ + d₃*d₃) := by constructive_ring
   rw [hb, hd] at hsum
-  grind
+  constructive_arith
 
 /-- 6c. The half turn reaches 2√2: with s = 1/√2 (2s² = 1), a = (1,0,0), c = (0,1,0), b = (s,s,0),
     d = (s,−s,0) are unit directions and S = 4s, so S² = 8. -/
@@ -178,7 +178,7 @@ theorem half_turn_reaches (s : R) (hs : 2 * (s * s) = 1) :
     s*s + s*s + 0*0 = 1 ∧
     (1*(s+s) + 0*(s+(-s)) + 0*(0+0) + (0*(s-s) + 1*(s-(-s)) + 0*(0-0))) = 4 * s ∧
     (4 * s) * (4 * s) = 8 := by
-  refine ⟨by grind, by constructive_ring, by grind⟩
+  refine ⟨by constructive_arith, by constructive_ring, by constructive_arith⟩
 
 /-- 6d. Joint chances (1 − x·y·e)/4 (here times 4) give the correlation −e: summing x·y·4P over the four
     answer pairs (+,+), (+,−), (−,+), (−,−) gives −4e. -/

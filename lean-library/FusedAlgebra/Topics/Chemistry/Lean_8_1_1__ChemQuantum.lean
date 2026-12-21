@@ -24,6 +24,7 @@
   Merged at Topics/Chemistry/Lean_8_1_1__ChemQuantum; it now uses Base's ◯.
   Four exact twins of Base removed (see the comment in the Ring section).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -61,30 +62,30 @@ theorem cisd_drops_three (a b c : R) :
 
 end Ring
 
-/-! ## The N-molecule CISD model (over Rat) -/
+/-! ## The N-molecule CISD model (over Moves.Fraction) -/
 
 /-- The CISD secular equation of N molecules: E(E − 2Δ) = N g². -/
-def secular (D g E N : Rat) : Prop := E * (E - 2 * D) = N * g * g
+def secular (D g E N : Moves.Fraction) : Prop := E * (E - 2 * D) = N * g * g
 
 /-- If e₁ solves the one-molecule problem, N·e₁ misses the N-molecule CISD
     equation by exactly N(N − 1)e₁², the pairs of molecules both excited. -/
-theorem cisd_gap (D g e N : Rat) (h1 : secular D g e 1) :
+theorem cisd_gap (D g e N : Moves.Fraction) (h1 : secular D g e 1) :
     (N * e) * (N * e - 2 * D) - N * g * g = N * (N - 1) * (e * e) := by
-  unfold secular at h1; grind
+  unfold secular at h1; constructive_arith
 
 /-- So N·e₁ solves N-molecule CISD only when N = 0, N = 1 or e₁ = 0:
     CISD is not size-extensive. -/
-theorem cisd_not_extensive (D g e N : Rat) (hN0 : N ≠ 0) (hN1 : N ≠ 1) (he : e ≠ 0)
+theorem cisd_not_extensive (D g e N : Moves.Fraction) (hN0 : N ≠ 0) (hN1 : N ≠ 1) (he : e ≠ 0)
     (h1 : secular D g e 1) : ¬ secular D g (N * e) N := by
   intro hN'
   unfold secular at hN'
   have hgap := cisd_gap D g e N h1
   have hz : N * (N - 1) * (e * e) = 0 := by constructive_linarith
-  rcases Rat.mul_eq_zero.mp hz with h | h
-  · rcases Rat.mul_eq_zero.mp h with h' | h'
+  rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero hz with h | h
+  · rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h' | h'
     · exact hN0 h'
     · exact hN1 (by constructive_linarith)
-  · rcases Rat.mul_eq_zero.mp h with h' | h' <;> exact he h'
+  · rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h' | h' <;> exact he h'
 
 /-! ## Spin coupling counts states by the circle operation -/
 

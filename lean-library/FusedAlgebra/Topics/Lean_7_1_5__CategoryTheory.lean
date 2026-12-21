@@ -384,13 +384,13 @@ def sphere : Nat → List Int
 theorem ev_top (t : Int) (n : Nat) : ev t (List.replicate n 0 ++ [1]) = t ^ n := by
   induction n with
   | zero => simp [ev]
-  | succ n ih => simp only [List.replicate_succ, List.cons_append, ev, ih]; grind
+  | succ n ih => simp only [List.replicate_succ, List.cons_append, ev, ih]; constructive_arith
 
 /-- Spheres sit at ±1: χ̃(Sⁿ) = (−1)ⁿ. -/
 theorem sphere_rchi (n : Nat) : ev (-1) (sphere n) - 1 = (-1) ^ n := by
   cases n with
   | zero => simp [sphere, ev]
-  | succ n => simp only [sphere, ev, ev_top]; grind
+  | succ n => simp only [sphere, ev, ev_top]; constructive_arith
 
 /-- **The circle is the wall**: χ̃(S¹ × Y) = −1 for every Y. -/
 theorem circle_wall (ys : List Int) : ev (-1) (pmul (sphere 1) ys) - 1 = -1 := by

@@ -38,7 +38,7 @@ variable {K : Type} [Field K] [IsCharP K 0]
 
 /-- Removing the drift: with λ = k/2 + μ, λ² − kλ + d = μ² − Δ/4, so the carrier mass is m² = Δ/4. -/
 theorem drift_removal (k d μ : K) :
-    (k / 2 + μ) ^ 2 - k * (k / 2 + μ) + d = μ ^ 2 - (k ^ 2 - 4 * d) / 4 := by grind
+    (k / 2 + μ) ^ 2 - k * (k / 2 + μ) + d = μ ^ 2 - (k ^ 2 - 4 * d) / 4 := by constructive_arith
 
 /-- Massless exactly on the border: a double exponent (no length scale) happens iff Δ = 0. -/
 theorem double_root_iff_border (k d : K) :
@@ -46,18 +46,18 @@ theorem double_root_iff_border (k d : K) :
   constructor
   · rintro ⟨r, h1, h2⟩
     subst h2
-    grind
+    constructive_arith
   · intro h
-    exact ⟨k / 2, by grind, by grind⟩
+    exact ⟨k / 2, by constructive_arith, by constructive_arith⟩
 
 /-- Curvature reading of the operation with k = 0, d = K is K itself. -/
-theorem curvature_reading_k0 (c : K) : -((0 : K) ^ 2 - 4 * c) / 4 = c := by grind
+theorem curvature_reading_k0 (c : K) : -((0 : K) ^ 2 - 4 * c) / 4 = c := by constructive_arith
 
 /-- Yukawa's effective dimension: 1 − r·(d ln F/dr) = 3 + m²r²/(1 + m r),
     for F = e^{−mr}(1 + m r)/r² (the logarithmic derivative written out). -/
 theorem yukawa_deff (m r : K) (hr : r ≠ 0) (h1 : 1 + m * r ≠ 0) :
     1 - r * (-m - 2 / r + m / (1 + m * r)) = 3 + m ^ 2 * r ^ 2 / (1 + m * r) := by
-  grind
+  constructive_arith
 
 end Field
 

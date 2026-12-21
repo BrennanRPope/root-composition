@@ -40,7 +40,7 @@ theorem wall_square (k q a : R) :
 
 /-- Two walls: when k² − 4q = m², the step size factors through the two walls, where it is 0. -/
 theorem walls_factor (k q a m : R) (h : k * k - 4 * q = m * m) :
-    4 * q * (1 + k * a + q * a * a) = (2 * q * a + k - m) * (2 * q * a + k + m) := by grind
+    4 * q * (1 + k * a + q * a * a) = (2 * q * a + k - m) * (2 * q * a + k + m) := by constructive_arith
 
 /-- The border (k = 2u, q = u²): n steps of x from 0 land at n·x / (1 − (n − 1)·u·x).
     Stated for a general t in place of n, cross-multiplied: the step takes the t-th point to the

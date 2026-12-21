@@ -132,7 +132,7 @@ end Young
 /-- The square case: x·y ≤ (x² + y²)/2. -/
 example (x y : Rat) (hx : 0 ≤ x) (hy : 0 ≤ y) : x ^ 1 * y ^ 1 ≤ (1 * x ^ 2 + 1 * y ^ 2) / 2 := by
   have := young x y hx hy 1 1 (by decide)
-  have h2 : ((1 : Nat) : Rat) + ((1 : Nat) : Rat) = 2 := by grind
+  have h2 : ((1 : Nat) : Rat) + ((1 : Nat) : Rat) = 2 := by constructive_arith
   rw [h2] at this; push_cast at this; exact this
 
 end Moves.ProofGolf.Young

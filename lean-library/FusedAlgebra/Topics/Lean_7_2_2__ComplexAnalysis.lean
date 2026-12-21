@@ -433,7 +433,7 @@ theorem size_nonneg (A B : Rat) (hA : 0 ≤ A) (hB : 0 ≤ B) : 0 ≤ A ◯ B :=
 theorem fold_bound : ∀ (l : List (Rat × Rat)), (∀ x ∈ l, -x.2 ≤ x.1 ∧ x.1 ≤ x.2) →
     -(foldCirc (l.map Prod.snd)) ≤ foldCirc (l.map Prod.fst) ∧
       foldCirc (l.map Prod.fst) ≤ foldCirc (l.map Prod.snd)
-  | [], _ => by simp only [List.map, foldCirc]; grind
+  | [], _ => by simp only [List.map, foldCirc]; constructive_arith
   | x :: l, h => by
     simp only [List.map, foldCirc]
     have hx := h x (List.Mem.head _)

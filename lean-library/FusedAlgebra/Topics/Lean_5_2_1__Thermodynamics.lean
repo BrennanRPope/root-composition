@@ -6,7 +6,7 @@
 
   STATUS: core Lean 4 only (no mathlib), no `sorry`, written for the shared
   library (`import FusedAlgebra.Lean_0_1__Base`, Lean 4.37.0-rc1) in the style of its
-  compiled topics (`Rat`, `grind`, `Rat.mul_nonneg`, `Rat.mul_pos`).
+  compiled topics (`Moves.Fraction`, `constructive_arith`, `OrderedFieldFacts.mul_nonneg`, `OrderedFieldFacts.mul_pos`).
   NOT YET COMPILED where it was written: Lean is not installed in that
   workspace.  Every ring identity here was also checked with sympy.
   To compile: copy to lean-library/FusedAlgebra/Topics/Lean_5_2_1__Thermodynamics.lean,
@@ -26,6 +26,7 @@
   (that a cascade is energy bookkeeping, that a spin sum is a partition
   function) are checked numerically in ../checks.py.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -39,18 +40,18 @@ open CircleOp
 -- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- All products xᵢ·yⱼ: the states of two independent systems side by side. -/
-def outer : List Rat → List Rat → List Rat
+def outer : List Moves.Fraction → List Moves.Fraction → List Moves.Fraction
   | [], _ => []
   | x :: xs, ys => ys.map (fun y => x * y) ++ outer xs ys
 
-theorem sumL_map_mul (x : Rat) (ys : List Rat) :
+theorem sumL_map_mul (x : Moves.Fraction) (ys : List Moves.Fraction) :
     sumL (ys.map (fun y => x * y)) = x * sumL ys := by
   induction ys with
   | nil => simp only [List.map_nil, sumL]; constructive_ring
   | cons y ys ih => simp only [List.map_cons, sumL]; rw [ih]; constructive_ring
 
 /-- A grid's total is its edges multiplied. -/
-theorem outer_sum (xs ys : List Rat) : sumL (outer xs ys) = sumL xs * sumL ys := by
+theorem outer_sum (xs ys : List Moves.Fraction) : sumL (outer xs ys) = sumL xs * sumL ys := by
   induction xs with
   | nil => simp only [outer, sumL]; constructive_ring
   | cons x xs ih => simp only [outer, sumL]; rw [sumL_append, sumL_map_mul, ih]; constructive_ring
@@ -58,7 +59,7 @@ theorem outer_sum (xs ys : List Rat) : sumL (outer xs ys) = sumL xs * sumL ys :=
 /-! ## 1. Partition functions: the corner is "both excited" -/
 
 /-- Independent systems: Z_AB = Z_A · Z_B, so Z − 1 composes by the circle operation. -/
-theorem partition_square (ZA ZB : Rat) : ZA * ZB - 1 = circ (ZA - 1) (ZB - 1) := by
+theorem partition_square (ZA ZB : Moves.Fraction) : ZA * ZB - 1 = circ (ZA - 1) (ZB - 1) := by
   unfold circ; constructive_ring
 
 -- `partition_multiplies`: same statement as `ThermoFused.outer_sum`, kept there (one proof per fact, Dec 17, 2026).
@@ -67,13 +68,13 @@ theorem partition_square (ZA ZB : Rat) : ZA * ZB - 1 = circ (ZA - 1) (ZB - 1) :=
     Then the joint partition function is 1 + (zA ◯ zB), where z is the sum of
     the excited weights: zA is "A excited, B in its ground state", zB the
     reverse, and the corner zA·zB is "both excited". -/
-theorem partition_excess (xs ys : List Rat) :
+theorem partition_excess (xs ys : List Moves.Fraction) :
     sumL (outer (1 :: xs) (1 :: ys)) = 1 + circ (sumL xs) (sumL ys) := by
   rw [outer_sum]; simp only [sumL]; rw [circ_lift]
 
 /-- Free energy (and any log) is the linear coordinate: it adds. -/
-theorem free_energy_adds {G : Type} [Add G] (L : Rat → G)
-    (hL : ∀ x y, L (x * y) = L x + L y) (zA zB : Rat) :
+theorem free_energy_adds {G : Type} [Add G] (L : Moves.Fraction → G)
+    (hL : ∀ x y, L (x * y) = L x + L y) (zA zB : Moves.Fraction) :
     L (1 + circ zA zB) = L (1 + zA) + L (1 + zB) := by
   rw [circ_lift, hL]
 
@@ -81,40 +82,40 @@ theorem free_energy_adds {G : Type} [Add G] (L : Rat → G)
 
 /-- As T → 0 every excess goes to 0, the identity, and the identity composes
     to the identity: a composite's entropy also goes to 0. -/
-theorem third_law_identity : circ (0 : Rat) 0 = 0 := circ_zero 0
+theorem third_law_identity : circ (0 : Moves.Fraction) 0 = 0 := circ_zero 0
 
 -- `residual_degeneracy` (Residual entropy): same statement as `ThermoFused.partition_square`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Pauling's ice: W = (3/2)^N, so W − 1 is the circle power (1/2)^(◯N). -/
-theorem pauling_ice (n : Nat) : 1 + mpow (1/2 : Rat) n = (3/2) ^ n := by
+theorem pauling_ice (n : Nat) : 1 + mpow (1/2 : Moves.Fraction) n = (3/2) ^ n := by
   rw [mpow_lift]
-  have e : (1 + 1/2 : Rat) = 3/2 := by constructive_linarith
+  have e : (1 + 1/2 : Moves.Fraction) = 3/2 := by constructive_linarith
   rw [e]
 
 /-- Landauer: n bits have 2^n states, 2^n − 1 = 1^(◯n). -/
-theorem landauer_states (n : Nat) : 1 + mpow (1 : Rat) n = 2 ^ n := by
+theorem landauer_states (n : Nat) : 1 + mpow (1 : Moves.Fraction) n = 2 ^ n := by
   rw [mpow_lift]
-  have e : (1 + 1 : Rat) = 2 := by constructive_ring
+  have e : (1 + 1 : Moves.Fraction) = 2 := by constructive_ring
   rw [e]
 
 /-- One cooling step that keeps T above 0 (ratio 1 + a > 0), followed by
     another, still keeps T above 0. -/
-theorem cooling_step_pos (a b : Rat) (ha : 0 < 1 + a) (hb : 0 < 1 + b) :
+theorem cooling_step_pos (a b : Moves.Fraction) (ha : 0 < 1 + a) (hb : 0 < 1 + b) :
     0 < 1 + circ a b := by
-  rw [circ_lift]; exact Rat.mul_pos ha hb
+  rw [circ_lift]; exact OrderedFieldFacts.mul_pos ha hb
 
 /-- Unattainability: any finite list of cooling steps, each short of the wall,
     stays short of it. T = 0 is the wall −1, and the circle operation only reaches the
     wall if some step is already on it. -/
-theorem unattainable (l : List Rat) (h : ∀ x ∈ l, 0 < 1 + x) : 0 < 1 + foldCirc l := by
+theorem unattainable (l : List Moves.Fraction) (h : ∀ x ∈ l, 0 < 1 + x) : 0 < 1 + foldCirc l := by
   induction l with
   | nil => simp only [foldCirc]; constructive_linarith
   | cons a l ih =>
     simp only [foldCirc]
     rw [circ_lift]
-    exact Rat.mul_pos (h a (by simp)) (ih (fun x hx => h x (by simp [hx])))
+    exact OrderedFieldFacts.mul_pos (h a (by simp)) (ih (fun x hx => h x (by simp [hx])))
 
-theorem never_the_wall (l : List Rat) (h : ∀ x ∈ l, 0 < 1 + x) : foldCirc l ≠ -1 := by
+theorem never_the_wall (l : List Moves.Fraction) (h : ∀ x ∈ l, 0 < 1 + x) : foldCirc l ≠ -1 := by
   intro heq
   have := unattainable l h
   rw [heq] at this
@@ -122,7 +123,7 @@ theorem never_the_wall (l : List Rat) (h : ∀ x ∈ l, 0 < 1 + x) : foldCirc l 
 
 /-- Equipartition: n quadratic degrees of freedom are n half-steps of T.
     If s·s = T/T₀ then 1 + (s − 1)^(◯2m) = (T/T₀)^m. -/
-theorem equipartition (s r : Rat) (hs : s * s = r) (m : Nat) :
+theorem equipartition (s r : Moves.Fraction) (hs : s * s = r) (m : Nat) :
     1 + mpow (s - 1) (2 * m) = r ^ m := by
   rw [mpow_lift]
   have e : (1 + (s - 1)) = s := by constructive_ring
@@ -136,135 +137,135 @@ theorem equipartition (s r : Rat) (hs : s * s = r) (m : Nat) :
 
 /-- Fermion grand partition function: each mode empty or full (Pauli), so
     Ξ = Π(1 + zᵢ) = 1 + (z₁ ◯ … ◯ zₙ). -/
-theorem fermion_lift (l : List Rat) : 1 + foldCirc l = prodL (l.map (fun x => 1 + x)) :=
+theorem fermion_lift (l : List Moves.Fraction) : 1 + foldCirc l = prodL (l.map (fun x => 1 + x)) :=
   foldCirc_lift l
 
 /-- …and that is the sum over every corner of the cube: every many-fermion
     state is one corner (one subset of occupied modes). -/
-theorem fermion_cube (l : List Rat) : 1 + foldCirc l = sumL ((groups l).map prodL) :=
+theorem fermion_cube (l : List Moves.Fraction) : 1 + foldCirc l = sumL ((groups l).map prodL) :=
   one_add_foldCirc_eq_corners l
 
 /-- A boson mode: Ξ_B = 1/(1 − z) = 1 + circInv(−z). The excess z/(1 − z)
     is the way back from a negative fermion. -/
-theorem boson_mode (z : Rat) (h : 1 + -z ≠ 0) : (1 + circInv (-z)) * (1 - z) = 1 := by
-  unfold circInv; grind
+theorem boson_mode (z : Moves.Fraction) (h : 1 + -z ≠ 0) : (1 + circInv (-z)) * (1 - z) = 1 := by
+  unfold circInv; constructive_arith
 
 /-- Boson–fermion duality, one mode: Ξ_B(z) · Ξ_F(−z) = 1. -/
-theorem boson_fermion_dual (z : Rat) (h : 1 + -z ≠ 0) :
+theorem boson_fermion_dual (z : Moves.Fraction) (h : 1 + -z ≠ 0) :
     circ (circInv (-z)) (-z) = 0 := circInv_circ (-z) h
 
 /-- Fermi function: with Boltzmann odds E = e^x the occupation is 1/(1 + E)
     and t = 1 − 2n = (E − 1)/(E + 1).  Adding energies multiplies odds, and
     then t composes by velocity addition: numerator… -/
-theorem fermi_velocity_num (E1 E2 : Rat) :
+theorem fermi_velocity_num (E1 E2 : Moves.Fraction) :
     (E1 - 1) * (E2 + 1) + (E1 + 1) * (E2 - 1) = 2 * (E1 * E2 - 1) := by constructive_ring
 
 /-- …and denominator: (t₁ + t₂)/(1 + t₁t₂) = (E₁E₂ − 1)/(E₁E₂ + 1). -/
-theorem fermi_velocity_den (E1 E2 : Rat) :
+theorem fermi_velocity_den (E1 E2 : Moves.Fraction) :
     (E1 + 1) * (E2 + 1) + (E1 - 1) * (E2 - 1) = 2 * (E1 * E2 + 1) := by constructive_ring
 
 /-- Velocity addition (the Fermi function, Ising bonds in parallel, boosts). -/
-def vel (u v : Rat) : Rat := (u + v) / (1 + u * v)
+def vel (u v : Moves.Fraction) : Moves.Fraction := (u + v) / (1 + u * v)
 
 /-- The two walls ±1 (n = 0 and n = 1, i.e. T = 0⁺ and T = 0⁻) absorb. -/
-theorem vel_wall_pos (v : Rat) (h : 1 + v ≠ 0) : vel 1 v = 1 := by
-  unfold vel; grind
+theorem vel_wall_pos (v : Moves.Fraction) (h : 1 + v ≠ 0) : vel 1 v = 1 := by
+  unfold vel; constructive_arith
 
-theorem vel_wall_neg (v : Rat) (h : 1 - v ≠ 0) : vel (-1) v = -1 := by
-  unfold vel; grind
+theorem vel_wall_neg (v : Moves.Fraction) (h : 1 - v ≠ 0) : vel (-1) v = -1 := by
+  unfold vel; constructive_arith
 
 /-- Infinite temperature (t = 0, n = 1/2) is the identity, not a wall. -/
-theorem vel_identity (v : Rat) : vel 0 v = v := by
-  unfold vel; grind
+theorem vel_identity (v : Moves.Fraction) : vel 0 v = v := by
+  unfold vel; constructive_arith
 
 /-! ## 4. Engines, fridges, heat pumps -/
 
 /-- Two engines in series, the second running on the first's waste heat:
     total work / heat in = η₁ ◯[−1] η₂ (the failure-union rule). -/
-theorem engine_cascade (Qh e1 e2 : Rat) :
+theorem engine_cascade (Qh e1 e2 : Moves.Fraction) :
     e1 * Qh + e2 * (Qh - e1 * Qh) = circK (-1) e1 e2 * Qh := by
   unfold circK; constructive_ring
 
 /-- Carnot: η(Th,Tc) = η(Th,Tm) ◯[−1] η(Tm,Tc); the lift 1 − η is Tc/Th. -/
-theorem carnot_series (h m c : Rat) (hm : m ≠ 0) :
+theorem carnot_series (h m c : Moves.Fraction) (hm : m ≠ 0) :
     1 - c / h = circK (-1) (1 - m / h) (1 - c / m) := by
-  unfold circK; grind
+  unfold circK; constructive_arith
 
 /-- The k = −1 wall is the perfect engine: one perfect stage makes all perfect. -/
-theorem perfect_stage (e : Rat) : circK (-1) 1 e = 1 := by
+theorem perfect_stage (e : Moves.Fraction) : circK (-1) 1 e = 1 := by
   unfold circK; constructive_ring
 
 /-- Two fridges in cascade (the second pumps the first's rejected heat):
     work per unit of cold heat u = W/Qc composes by the plain circle operation. -/
-theorem fridge_cascade (Qc u1 u2 : Rat) :
+theorem fridge_cascade (Qc u1 u2 : Moves.Fraction) :
     u1 * Qc + u2 * (Qc + u1 * Qc) = circ u1 u2 * Qc := by
   unfold circ; constructive_ring
 
 /-- Running an engine backwards is the circle inverse:
     u = η/(1 − η) = circInv(−η). -/
-theorem reverse_is_inverse (eta : Rat) :
+theorem reverse_is_inverse (eta : Moves.Fraction) :
     eta / (1 - eta) = circInv (-eta) := by
-  unfold circInv; grind
+  unfold circInv; constructive_arith
 
 /-- …so 1 + u is the reciprocal of the engine's lift 1 − η. -/
-theorem fridge_lift (eta : Rat) (h : 1 - eta ≠ 0) :
-    (1 + eta / (1 - eta)) * (1 - eta) = 1 := by grind
+theorem fridge_lift (eta : Moves.Fraction) (h : 1 - eta ≠ 0) :
+    (1 + eta / (1 - eta)) * (1 - eta) = 1 := by constructive_arith
 
 /-- Carnot fridge: 1 + u = Th/Tc. -/
-theorem carnot_fridge (h c : Rat) (hc : c ≠ 0) : 1 + (h - c) / c = h / c := by grind
+theorem carnot_fridge (h c : Moves.Fraction) (hc : c ≠ 0) : 1 + (h - c) / c = h / c := by constructive_arith
 
 /-- Curzon–Ahlborn (efficiency at maximum power): with s·s = Tc/Th,
     η_CA = 1 − s and η_C = 1 − s·s.  Two CA steps make one Carnot step:
     η_C = η_CA ◯[−1] η_CA.  CA is the half-step of the k = −1 climb. -/
-theorem curzon_ahlborn_half (s : Rat) : circK (-1) (1 - s) (1 - s) = 1 - s * s := by
+theorem curzon_ahlborn_half (s : Moves.Fraction) : circK (-1) (1 - s) (1 - s) = 1 - s * s := by
   unfold circK; constructive_ring
 
 -- `ratio_series`: same statement as `InfoFused.gini_simpson`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The second law composes: stages below their Carnot bounds (1 − ηᵢ ≥ rᵢ,
     rᵢ = T_out/T_in ≥ 0) make a cascade below the overall bound 1 − r₁r₂. -/
-theorem second_law_composes (e1 e2 r1 r2 : Rat) (h1 : 0 ≤ r1) (h2 : 0 ≤ r2)
+theorem second_law_composes (e1 e2 r1 r2 : Moves.Fraction) (h1 : 0 ≤ r1) (h2 : 0 ≤ r2)
     (b1 : r1 ≤ 1 - e1) (b2 : r2 ≤ 1 - e2) : circK (-1) e1 e2 ≤ 1 - r1 * r2 := by
-  have hA := Rat.mul_nonneg (show (0 : Rat) ≤ 1 - e1 - r1 by constructive_linarith) (show (0 : Rat) ≤ 1 - e2 by constructive_linarith)
-  have hB := Rat.mul_nonneg h1 (show (0 : Rat) ≤ 1 - e2 - r2 by constructive_linarith)
+  have hA := OrderedFieldFacts.mul_nonneg (show (0 : Moves.Fraction) ≤ 1 - e1 - r1 by constructive_linarith) (show (0 : Moves.Fraction) ≤ 1 - e2 by constructive_linarith)
+  have hB := OrderedFieldFacts.mul_nonneg h1 (show (0 : Moves.Fraction) ≤ 1 - e2 - r2 by constructive_linarith)
   unfold circK; constructive_linarith
 
 /-! ## 5. Tsallis: the q-sum is the circle operation with k = 1 − q -/
 
-theorem map_mul_map (f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * f v) (x : Rat)
-    (ys : List Rat) :
+theorem map_mul_map (f : Moves.Fraction → Moves.Fraction) (hf : ∀ u v, f (u * v) = f u * f v) (x : Moves.Fraction)
+    (ys : List Moves.Fraction) :
     (ys.map (fun y => x * y)).map f = (ys.map f).map (fun y => f x * y) := by
   induction ys with
   | nil => rfl
   | cons y ys ih => simp only [List.map_cons]; rw [hf, ih]
 
-theorem outer_map (f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * f v) (xs ys : List Rat) :
+theorem outer_map (f : Moves.Fraction → Moves.Fraction) (hf : ∀ u v, f (u * v) = f u * f v) (xs ys : List Moves.Fraction) :
     (outer xs ys).map f = outer (xs.map f) (ys.map f) := by
   induction xs with
   | nil => rfl
   | cons x xs ih => simp only [outer, List.map_cons, List.map_append]; rw [map_mul_map f hf, ih]
 
 /-- Power sums of independent sources multiply (f = x ↦ x^q is multiplicative). -/
-theorem power_sum_multiplies (f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * f v)
-    (xs ys : List Rat) :
+theorem power_sum_multiplies (f : Moves.Fraction → Moves.Fraction) (hf : ∀ u v, f (u * v) = f u * f v)
+    (xs ys : List Moves.Fraction) :
     sumL ((outer xs ys).map f) = sumL (xs.map f) * sumL (ys.map f) := by
   rw [outer_map f hf, outer_sum]
 
 /-- Tsallis pseudo-additivity: if 1 + k·S is the power sum for A, for B and for
     the pair (whose power sum is the product), then S_AB = S_A ◯[k] S_B. -/
-theorem tsallis_composes (k SA SB SAB PA PB : Rat) (hk : k ≠ 0)
+theorem tsallis_composes (k SA SB SAB PA PB : Moves.Fraction) (hk : k ≠ 0)
     (hA : 1 + k * SA = PA) (hB : 1 + k * SB = PB) (hAB : 1 + k * SAB = PA * PB) :
     SAB = circK k SA SB := by
   have := circK_lift k SA SB
-  have e : k * SAB = k * circK k SA SB := by grind
-  have e2 : SAB = (k * SAB) / k := by grind
-  rw [e2, e]; grind
+  have e : k * SAB = k * circK k SA SB := by constructive_arith
+  have e2 : SAB = (k * SAB) / k := by constructive_arith
+  rw [e2, e]; constructive_arith
 
 /-- The q-logarithm ln_q u = (u^k − 1)/k obeys ln_q(uv) = ln_q u ◯[k] ln_q v. -/
-theorem qlog_qsum (f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * f v) (k u v : Rat)
+theorem qlog_qsum (f : Moves.Fraction → Moves.Fraction) (hf : ∀ u v, f (u * v) = f u * f v) (k u v : Moves.Fraction)
     (hk : k ≠ 0) :
     (f (u * v) - 1) / k = circK k ((f u - 1) / k) ((f v - 1) / k) := by
-  rw [hf]; unfold circK; grind
+  rw [hf]; unfold circK; constructive_arith
 
 -- `renyi_adds` (Rényi entropy log(1 + k·S)/k adds): same statement as `InfoFused.linearize`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -272,135 +273,135 @@ theorem qlog_qsum (f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * f v) (k u v
 
 /-- Summing out the middle spin of two bonds (X = e^{2K}): the "agree" weight
     minus the "disagree" weight is (X₁ − 1)(X₂ − 1)… -/
-theorem decimation_num (X1 X2 : Rat) : (X1 * X2 + 1) - (X1 + X2) = (X1 - 1) * (X2 - 1) := by
+theorem decimation_num (X1 X2 : Moves.Fraction) : (X1 * X2 + 1) - (X1 + X2) = (X1 - 1) * (X2 - 1) := by
   constructive_ring
 
 /-- …and their sum is (X₁ + 1)(X₂ + 1), so tanh K' = tanh K₁ · tanh K₂. -/
-theorem decimation_den (X1 X2 : Rat) : (X1 * X2 + 1) + (X1 + X2) = (X1 + 1) * (X2 + 1) := by
+theorem decimation_den (X1 X2 : Moves.Fraction) : (X1 * X2 + 1) + (X1 + X2) = (X1 + 1) * (X2 + 1) := by
   constructive_ring
 
 -- `ising_series`: same statement as `InfoFused.bsc_polarization`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The lens of velocity addition, M(t) = (1 − t)/(1 + t). -/
-def lens (t : Rat) : Rat := (1 - t) / (1 + t)
+def lens (t : Moves.Fraction) : Moves.Fraction := (1 - t) / (1 + t)
 
 /-- The lens turns velocity addition (bonds in parallel) into multiplication
     (bonds in series): polynomial form. -/
-theorem lens_num (u v : Rat) : (1 + u * v) - (u + v) = (1 - u) * (1 - v) := by constructive_ring
-theorem lens_den (u v : Rat) : (1 + u * v) + (u + v) = (1 + u) * (1 + v) := by constructive_ring
+theorem lens_num (u v : Moves.Fraction) : (1 + u * v) - (u + v) = (1 - u) * (1 - v) := by constructive_ring
+theorem lens_den (u v : Moves.Fraction) : (1 + u * v) + (u + v) = (1 + u) * (1 + v) := by constructive_ring
 
-theorem lens_vel (u v : Rat) (hu : 1 + u ≠ 0) (hv : 1 + v ≠ 0) (huv : 1 + u * v ≠ 0) :
+theorem lens_vel (u v : Moves.Fraction) (hu : 1 + u ≠ 0) (hv : 1 + v ≠ 0) (huv : 1 + u * v ≠ 0) :
     lens (vel u v) = lens u * lens v := by
   unfold lens vel
-  have e1 : 1 - (u + v) / (1 + u * v) = (1 - u) * (1 - v) / (1 + u * v) := by grind
+  have e1 : 1 - (u + v) / (1 + u * v) = (1 - u) * (1 - v) / (1 + u * v) := by constructive_arith
   have e2 : 1 + (u + v) / (1 + u * v) = (1 + u) * (1 + v) / (1 + u * v) := by constructive_linarith
-  rw [e1, e2]; grind
+  rw [e1, e2]; constructive_arith
 
 /-- Kramers–Wannier duality t ↦ e^{−2K} = M(tanh K) is an involution. -/
-theorem lens_involution (t : Rat) (h : 1 + t ≠ 0) : lens (lens t) = t := by
+theorem lens_involution (t : Moves.Fraction) (h : 1 + t ≠ 0) : lens (lens t) = t := by
   unfold lens
-  have e1 : 1 - (1 - t) / (1 + t) = 2 * t / (1 + t) := by grind
+  have e1 : 1 - (1 - t) / (1 + t) = 2 * t / (1 + t) := by constructive_arith
   have e2 : 1 + (1 - t) / (1 + t) = 2 / (1 + t) := by constructive_linarith
-  rw [e1, e2]; grind
+  rw [e1, e2]; constructive_arith
 
 /-- The self-dual point (2D Ising critical point, tanh K_c = √2 − 1) is the
     fixed point of the lens: any t with t² + 2t − 1 = 0.
     Vacuous over ℚ (Dec 8, 2026 review): t² + 2t − 1 = 0 has no rational root (t = √2 − 1).
     The Mathlib copy, over a field, is the working statement. -/
-theorem lens_fixed_point (t : Rat) (h : 1 + t ≠ 0) (ht : t * t + 2 * t - 1 = 0) :
+theorem lens_fixed_point (t : Moves.Fraction) (h : 1 + t ≠ 0) (ht : t * t + 2 * t - 1 = 0) :
     lens t = t := by
-  unfold lens; grind
+  unfold lens; constructive_arith
 
 /-- A Doppler factor D² = (1 + β)/(1 − β) is the reciprocal of the lens, so
     temperature ratios of boosted blackbody light multiply as boosts add. -/
-theorem doppler_is_lens (bb : Rat) (h1 : 1 + bb ≠ 0) (h2 : 1 - bb ≠ 0) :
+theorem doppler_is_lens (bb : Moves.Fraction) (h1 : 1 + bb ≠ 0) (h2 : 1 - bb ≠ 0) :
     lens bb * ((1 + bb) / (1 - bb)) = 1 := by
-  unfold lens; grind
+  unfold lens; constructive_arith
 
 /-! ## 7. Gray plates and Stokes' pile: a law on the border parabola -/
 
 /-- Reflectance of two non-absorbing plates (Stokes 1862), equivalently
     1 − effective emissivity of two gray plates. -/
-def stokes (a b : Rat) : Rat := (a + b - 2 * a * b) / (1 - a * b)
+def stokes (a b : Moves.Fraction) : Moves.Fraction := (a + b - 2 * a * b) / (1 - a * b)
 
-theorem stokes_identity (a : Rat) : stokes a 0 = a := by
-  unfold stokes; grind
+theorem stokes_identity (a : Moves.Fraction) : stokes a 0 = a := by
+  unfold stokes; constructive_arith
 
 /-- A perfect mirror (R = 1) is the wall. -/
-theorem stokes_wall (b : Rat) (h : 1 - b ≠ 0) : stokes 1 b = 1 := by
-  unfold stokes; grind
+theorem stokes_wall (b : Moves.Fraction) (h : 1 - b ≠ 0) : stokes 1 b = 1 := by
+  unfold stokes; constructive_arith
 
 /-- The lens N(R) = R/(1 − R) = 1/ε − 1: polynomial pieces… -/
-theorem stokes_num (a b : Rat) : a * (1 - b) + b * (1 - a) = a + b - 2 * a * b := by constructive_ring
-theorem stokes_den (a b : Rat) : (1 - a * b) - (a + b - 2 * a * b) = (1 - a) * (1 - b) := by constructive_ring
+theorem stokes_num (a b : Moves.Fraction) : a * (1 - b) + b * (1 - a) = a + b - 2 * a * b := by constructive_ring
+theorem stokes_den (a b : Moves.Fraction) : (1 - a * b) - (a + b - 2 * a * b) = (1 - a) * (1 - b) := by constructive_ring
 
 /-- …so N turns the operation into plain addition (addition in disguise). -/
-theorem stokes_additive (a b : Rat) (ha : 1 - a ≠ 0) (hb : 1 - b ≠ 0) (hab : 1 - a * b ≠ 0) :
+theorem stokes_additive (a b : Moves.Fraction) (ha : 1 - a ≠ 0) (hb : 1 - b ≠ 0) (hab : 1 - a * b ≠ 0) :
     stokes a b / (1 - stokes a b) = a / (1 - a) + b / (1 - b) := by
   unfold stokes
-  have e : 1 - (a + b - 2 * a * b) / (1 - a * b) = (1 - a) * (1 - b) / (1 - a * b) := by grind
-  rw [e]; grind
+  have e : 1 - (a + b - 2 * a * b) / (1 - a * b) = (1 - a) * (1 - b) / (1 - a * b) := by constructive_arith
+  rw [e]; constructive_arith
 
 /-- The rate 1 + k·x + q·x² at (k, q) = (−2, 1) is (1 − x)²: one double wall. -/
-theorem stokes_double_wall (x : Rat) : 1 + (-2) * x + 1 * x * x = (1 - x) * (1 - x) := by constructive_ring
+theorem stokes_double_wall (x : Moves.Fraction) : 1 + (-2) * x + 1 * x * x = (1 - x) * (1 - x) := by constructive_ring
 
-theorem stokes_on_border : (-2 : Rat) * (-2) - 4 * 1 = 0 := by constructive_ring
+theorem stokes_on_border : (-2 : Moves.Fraction) * (-2) - 4 * 1 = 0 := by constructive_ring
 
 /-- n identical plates: Rₙ = nR/(1 + (n − 1)R) has N(Rₙ) = n·N(R), so n
     radiation shields cut the heat by 1/(n + 1), not exponentially. -/
-theorem shields (n r : Rat) (h1 : 1 - r ≠ 0) (h2 : 1 + (n - 1) * r ≠ 0) :
+theorem shields (n r : Moves.Fraction) (h1 : 1 - r ≠ 0) (h2 : 1 + (n - 1) * r ≠ 0) :
     (n * r / (1 + (n - 1) * r)) / (1 - n * r / (1 + (n - 1) * r)) = n * (r / (1 - r)) := by
-  have e : 1 - n * r / (1 + (n - 1) * r) = (1 - r) / (1 + (n - 1) * r) := by grind
-  rw [e]; grind
+  have e : 1 - n * r / (1 + (n - 1) * r) = (1 - r) / (1 + (n - 1) * r) := by constructive_arith
+  rw [e]; constructive_arith
 
 /-! ## 8. Lee–Yang: bonds are circle-operation squares with dial k -/
 
 /-- At infinite temperature (a = 1) a bond's Lee–Yang square is the plain
     circle-operation square. -/
-theorem bond_infinite_T (x y : Rat) : 1 + 1 * x + 1 * y + x * y = 1 + circ x y := by
+theorem bond_infinite_T (x y : Moves.Fraction) : 1 + 1 * x + 1 * y + x * y = 1 + circ x y := by
   unfold circ; constructive_ring
 
 /-- At zero temperature (a = 0) only the diagonal corners survive. -/
-theorem bond_zero_T (x y : Rat) : 1 + 0 * x + 0 * y + x * y = 1 + x * y := by constructive_ring
+theorem bond_zero_T (x y : Moves.Fraction) : 1 + 0 * x + 0 * y + x * y = 1 + x * y := by constructive_ring
 
 /-- Two spins, ferromagnetic (0 ≤ a < 1): Z = 1 + 2az + z² has no real zero. -/
-theorem two_spin_no_real_zero (a z : Rat) (h0 : 0 ≤ a) (h1 : a < 1) :
+theorem two_spin_no_real_zero (a z : Moves.Fraction) (h0 : 0 ≤ a) (h1 : a < 1) :
     0 < 1 + 2 * a * z + z * z := by
   have hs := Moves.Missing.sq_nonneg (z + a)
-  have hp := Rat.mul_pos (show (0 : Rat) < 1 - a by constructive_linarith) (show (0 : Rat) < 1 + a by constructive_linarith)
+  have hp := OrderedFieldFacts.mul_pos (show (0 : Moves.Fraction) < 1 - a by constructive_linarith) (show (0 : Moves.Fraction) < 1 + a by constructive_linarith)
   constructive_linarith
 
 /-- Three spins in a chain with bond weights a, b (a = e^{−2βJ}), summed state
     by state (z counts up-spins).  The middle coefficients are a ◯ b. -/
-def chain3 (a b z : Rat) : Rat :=
+def chain3 (a b z : Moves.Fraction) : Moves.Fraction :=
   1                                       -- no spin up
   + (a + a * b + b) * z                   -- {1}, {2}, {3}
   + (b + a + a * b) * (z * z)             -- {1,2}, {2,3}, {1,3}
   + z * z * z                             -- all up
 
-theorem chain3_circ (a b z : Rat) :
+theorem chain3_circ (a b z : Moves.Fraction) :
     chain3 a b z = 1 + circ a b * z + circ a b * (z * z) + z * z * z := by
   unfold chain3 circ; constructive_ring
 
 /-- It factors as (1 + z)(1 + (m − 1)z + z²) with m = a ◯ b. -/
-theorem chain3_factor (m z : Rat) :
+theorem chain3_factor (m z : Moves.Fraction) :
     1 + m * z + m * (z * z) + z * z * z = (1 + z) * (1 + (m - 1) * z + z * z) := by constructive_ring
 
 /-- Ferromagnetic bonds (0 ≤ a, b ≤ 1) give 0 ≤ a ◯ b ≤ 3, so the quadratic's
     discriminant (m − 1)² − 4 = (m − 3)(m + 1) ≤ 0: its zeros lie on the unit
     circle (the turning country), as Lee–Yang says. -/
-theorem chain3_ferro_bound (a b : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
+theorem chain3_ferro_bound (a b : Moves.Fraction) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
     0 ≤ circ a b ∧ circ a b ≤ 3 := by
-  have h1 := Rat.mul_nonneg ha0 hb0
-  have h2 := Rat.mul_nonneg (show (0 : Rat) ≤ 1 - a by constructive_linarith) (show (0 : Rat) ≤ 1 + b by constructive_linarith)
+  have h1 := OrderedFieldFacts.mul_nonneg ha0 hb0
+  have h2 := OrderedFieldFacts.mul_nonneg (show (0 : Moves.Fraction) ≤ 1 - a by constructive_linarith) (show (0 : Moves.Fraction) ≤ 1 + b by constructive_linarith)
   unfold circ
   constructor <;> constructive_linarith
 
-theorem chain3_disc (a b : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
+theorem chain3_disc (a b : Moves.Fraction) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
     (circ a b - 1) * (circ a b - 1) - 4 ≤ 0 := by
   obtain ⟨l, u⟩ := chain3_ferro_bound a b ha0 ha1 hb0 hb1
-  have h := Rat.mul_nonneg (show (0 : Rat) ≤ 3 - circ a b by constructive_linarith)
-    (show (0 : Rat) ≤ circ a b + 1 by constructive_linarith)
+  have h := OrderedFieldFacts.mul_nonneg (show (0 : Moves.Fraction) ≤ 3 - circ a b by constructive_linarith)
+    (show (0 : Moves.Fraction) ≤ circ a b + 1 by constructive_linarith)
   constructive_linarith
 
 /-! ## 9. Wick rotation is a change of units by i -/
@@ -409,21 +410,21 @@ theorem chain3_disc (a b : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) 
     numerator…
     The identity holds for every i, so it takes no hypothesis on i (the Dec 8, 2026 review found the old
     i·i = −1 hypothesis vacuous over ℚ; dropped Dec 17, 2026, as the Mathlib copy does). -/
-theorem wick_num (i k a b : Rat) :
+theorem wick_num (i k a b : Moves.Fraction) :
     i * a + i * b + k * (i * a) * (i * b) = i * (a + b + (i * k) * a * b) := by constructive_ring
 
 /-- …and denominator.  On the k = 0 axis thermal tanh addition (two walls)
     becomes quantum tan addition (a turn).
     Vacuous over ℚ (Dec 8, 2026 review): no rational i has i·i = −1. The Mathlib copy, over a
     commutative ring, is the working statement. -/
-theorem wick_den (i q a b : Rat) (hi : i * i = -1) :
-    1 - q * (i * a) * (i * b) = 1 - (-q) * a * b := by grind
+theorem wick_den (i q a b : Moves.Fraction) (hi : i * i = -1) :
+    1 - q * (i * a) * (i * b) = 1 - (-q) * a * b := by constructive_arith
 
 /-! ## 10. Fluctuation theorems and chemistry -/
 
 /-- Jarzynski: for independent processes the averages ⟨e^{−βW}⟩ multiply
     (weights times probabilities form a grid), so ⟨e^{−βW}⟩ − 1 combines by the circle operation. -/
-theorem jarzynski_composes (xs ys : List Rat) :
+theorem jarzynski_composes (xs ys : List Moves.Fraction) :
     sumL (outer xs ys) - 1 = circ (sumL xs - 1) (sumL ys - 1) := by
   rw [outer_sum]; unfold circ; constructive_ring
 

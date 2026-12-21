@@ -24,6 +24,8 @@
   First compiled in the shared library on Nov 27, as FusedAlgebra.Topics.Lean_3_1_8__Averages
   (namespace CircleOp.Averages, the library's convention; no proof changed).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace CircleOp.Averages
 open Lean.Grind
 
@@ -40,8 +42,8 @@ variable {S R : Type} [CommRing S] [Ring R]
 
 theorem map_zero (k : Scalars S R) : k.ι 0 = 0 := by
   have h := k.map_add 0 0
-  have : (0 : S) + 0 = 0 := by grind
-  rw [this] at h; grind
+  have : (0 : S) + 0 = 0 := by constructive_arith
+  rw [this] at h; constructive_arith
 
 theorem map_sub (k : Scalars S R) (a b : S) : k.ι (a - b) = k.ι a - k.ι b := by
   rw [Ring.sub_eq_add_neg, k.map_add, k.map_neg, ← Ring.sub_eq_add_neg]
@@ -74,13 +76,13 @@ theorem shift_coeff (k : Scalars S R) (J B H : R) (β c : S) (hJ : J * J = -1)
     have a3 : k.ι β * J * (k.ι β * J) = k.ι β * k.ι β * (J * J) := by
       rw [Semiring.mul_assoc, ← Semiring.mul_assoc J (k.ι β) J, ← hβ J, Semiring.mul_assoc,
         ← Semiring.mul_assoc]
-    rw [a1, a2, a3, Semiring.left_distrib (k.ι β)]; grind
+    rw [a1, a2, a3, Semiring.left_distrib (k.ι β)]; constructive_arith
   have e2 : (H + k.ι c) * (H + k.ι c) = H * H + k.ι (c + c) * H + k.ι c * k.ι c := by
     rw [Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib, ← hc H,
-      k.map_add, Semiring.right_distrib]; grind
-  rw [e1, hB, hJ, e2, Ring.mul_neg, Semiring.mul_one] at hs
+      k.map_add, Semiring.right_distrib]; constructive_arith
+  rw [e1, hB, hJ, e2, OrderedFieldFacts.mul_neg, Semiring.mul_one] at hs
   rw [map_sub, k.map_mul, k.map_mul]
-  grind
+  constructive_arith
 
 /-- If the shift adds nothing, B² = −H², B² = −(H + 1)² and B² = −(H − 1)² give 1 + 1 = 0. -/
 theorem shift_nonzero (B H : R) (h0 : B * B = -(H * H))
@@ -89,13 +91,13 @@ theorem shift_nonzero (B H : R) (h0 : B * B = -(H * H))
   rw [h0] at hp hm
   have ep : (H + 1) * (H + 1) = H * H + (H + H) + 1 := by
     rw [Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib,
-      Semiring.mul_one, Semiring.one_mul, Semiring.mul_one]; grind
+      Semiring.mul_one, Semiring.one_mul, Semiring.mul_one]; constructive_arith
   have em : (H - 1) * (H - 1) = H * H - (H + H) + 1 := by
     rw [Ring.sub_eq_add_neg, Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib,
-      Ring.mul_neg, Ring.neg_mul, Ring.mul_neg, Semiring.mul_one, Semiring.one_mul,
-      Semiring.mul_one]; grind
+      OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg, Semiring.mul_one, Semiring.one_mul,
+      Semiring.mul_one]; constructive_arith
   rw [ep] at hp; rw [em] at hm
-  grind
+  constructive_arith
 
 /-- So in a ring without 2-torsion where the shift adds nothing, 1 = 0: no dynamics satisfies
     (A1), (A3) and (A0′) when no antisymmetric matrix commutes with every observable. -/
@@ -107,9 +109,9 @@ theorem no_dynamics_without_phase (B H : R) (no2 : ∀ x : R, x + x = 0 → x = 
 
 /-- Rearranging a − cH = b − dH. -/
 theorem lin (a b c d H : R) (h : a - c * H = b - d * H) : (a - b) + (d - c) * H = 0 := by
-  rw [Ring.sub_eq_add_neg d, Semiring.right_distrib, Ring.neg_mul]
+  rw [Ring.sub_eq_add_neg d, Semiring.right_distrib, OrderedFieldFacts.neg_mul]
   rw [Ring.sub_eq_add_neg, Ring.sub_eq_add_neg b] at h
-  grind
+  constructive_arith
 
 /-- 1 and H are independent over the scalars. -/
 def Indep (k : Scalars S R) (H : R) : Prop :=
@@ -123,7 +125,7 @@ theorem beta_ne_zero (k : Scalars S R) (J B H : R) (hJ : J * J = -1) (hind : Ind
   have h := shift_coeff k J B H 0 1 hJ hB hs
   rw [map_zero, Semiring.zero_mul, map_sub, k.map_mul, k.map_mul, map_zero, Semiring.zero_mul,
     k.map_one, Semiring.one_mul] at h
-  have h' : k.ι 1 + k.ι (1 + 1) * H = 0 := by rw [k.map_one]; grind
+  have h' : k.ι 1 + k.ι (1 + 1) * H = 0 := by rw [k.map_one]; constructive_arith
   exact (hind 1 (1 + 1) h').1
 
 /-- The shifts c = 1 and c = 2 fix the sign. With b₁ = β(H, 1), b₂ = β(H, 2), 1 and H independent
@@ -141,14 +143,14 @@ theorem sigma_from_shifts (k : Scalars S R) (J B H : R) (b1 b2 w : S)
   -- b₂·(e1) and b₁·(e2) have the same left side b₁b₂S.
   have m1 : k.ι b2 * (k.ι b1 * Sm)
       = k.ι (b2 * (b1 * b1 - 1 * 1)) - k.ι (b2 * (1 + 1)) * H := by
-    rw [e1, Ring.sub_eq_add_neg, Semiring.left_distrib, Ring.mul_neg, smul_smul, k.map_mul,
+    rw [e1, Ring.sub_eq_add_neg, Semiring.left_distrib, OrderedFieldFacts.mul_neg, smul_smul, k.map_mul,
       ← Ring.sub_eq_add_neg, ← k.map_mul]
   have m2 : k.ι b1 * (k.ι b2 * Sm)
       = k.ι (b1 * (b2 * b2 - (1 + 1) * (1 + 1))) - k.ι (b1 * ((1 + 1) + (1 + 1))) * H := by
-    rw [e2, Ring.sub_eq_add_neg, Semiring.left_distrib, Ring.mul_neg, smul_smul, k.map_mul,
+    rw [e2, Ring.sub_eq_add_neg, Semiring.left_distrib, OrderedFieldFacts.mul_neg, smul_smul, k.map_mul,
       ← Ring.sub_eq_add_neg, ← k.map_mul]
   have swap : k.ι b2 * (k.ι b1 * Sm) = k.ι b1 * (k.ι b2 * Sm) := by
-    rw [smul_smul, smul_smul]; congr 2; grind
+    rw [smul_smul, smul_smul]; congr 2; constructive_arith
   rw [m1, m2] at swap
   -- So x + yH = 0 with x, y the scalars below.
   have hx : k.ι (b2 * (b1 * b1 - 1 * 1) - b1 * (b2 * b2 - (1 + 1) * (1 + 1)))
@@ -156,24 +158,24 @@ theorem sigma_from_shifts (k : Scalars S R) (J B H : R) (b1 b2 w : S)
     rw [map_sub, map_sub]; exact lin _ _ _ _ H swap
   have ⟨ix, iy⟩ := hind _ _ hx
   have hb2 : b2 = b1 + b1 := by
-    have : (b1 + b1 - b2) + (b1 + b1 - b2) = 0 := by grind
-    have := no2 _ this; grind
+    have : (b1 + b1 - b2) + (b1 + b1 - b2) = 0 := by constructive_arith
+    have := no2 _ this; constructive_arith
   have hsq : b1 * b1 = 1 := by
     rw [hb2] at ix
-    have z : b1 * (b1 * b1 - 1) = 0 := no2 _ (by grind)
-    have : w * (b1 * (b1 * b1 - 1)) = 0 := by rw [z]; grind
+    have z : b1 * (b1 * b1 - 1) = 0 := no2 _ (by constructive_arith)
+    have : w * (b1 * (b1 * b1 - 1)) = 0 := by rw [z]; constructive_arith
     have : b1 * b1 - 1 = 0 := by
-      have e : w * (b1 * (b1 * b1 - 1)) = (w * b1) * (b1 * b1 - 1) := by grind
-      rw [e, hinv] at this; grind
-    grind
+      have e : w * (b1 * (b1 * b1 - 1)) = (w * b1) * (b1 * b1 - 1) := by constructive_arith
+      rw [e, hinv] at this; constructive_arith
+    constructive_arith
   refine ⟨hb2, hsq, ?_⟩
   -- b₁S = (b₁² − 1) − 2H = −2H; multiply by b₁.
   have e3 : k.ι b1 * (k.ι b1 * Sm) = k.ι b1 * (-(k.ι (1 + 1) * H)) := by
     rw [e1]
-    have : b1 * b1 - 1 * 1 = 0 := by grind
-    rw [this, map_zero]; grind
-  rw [smul_smul, hsq, k.map_one, Semiring.one_mul, Ring.mul_neg, smul_smul] at e3
-  rw [e3]; congr 3; grind
+    have : b1 * b1 - 1 * 1 = 0 := by constructive_arith
+    rw [this, map_zero]; constructive_arith
+  rw [smul_smul, hsq, k.map_one, Semiring.one_mul, OrderedFieldFacts.mul_neg, smul_smul] at e3
+  rw [e3]; congr 3; constructive_arith
 
 /-- With J′ = σJ and σ² = 1, J′² = −1 and BJ′ + J′B = −2H: Eq. (coeffs) for J′. -/
 theorem flipped_unit (k : Scalars S R) (J B H : R) (s : S) (hJ : J * J = -1)
@@ -186,8 +188,8 @@ theorem flipped_unit (k : Scalars S R) (J B H : R) (s : S) (hJ : J * J = -1)
   · have : B * (k.ι s * J) + (k.ι s * J) * B = k.ι s * (B * J + J * B) := by
       rw [← Semiring.mul_assoc, ← hs B, Semiring.mul_assoc, Semiring.mul_assoc,
         Semiring.left_distrib]
-    rw [this, hS, Ring.mul_neg, smul_smul]
-    have : s * (s + s) = 1 + 1 := by grind
+    rw [this, hS, OrderedFieldFacts.mul_neg, smul_smul]
+    have : s * (s + s) = 1 + 1 := by constructive_arith
     rw [this, k.map_add, k.map_one, Semiring.right_distrib, Semiring.one_mul]
 
 end CircleOp.Averages

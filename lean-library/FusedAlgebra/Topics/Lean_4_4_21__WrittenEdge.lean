@@ -31,6 +31,7 @@
     - The causal-set results [W10 to W13] stay checked results.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace WrittenEdge
 

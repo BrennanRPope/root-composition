@@ -145,7 +145,7 @@ theorem shifted_det_hom (x y : M2 R) :
 /-- det(I + M) − 1 = m₁₁ ◯[w] m₂₂ whenever m₁₂·m₂₁ = (1 − w)·m₁₁·m₂₂. -/
 theorem coupling_sets_weight (w : R) (m : M2 R) (h : m.b * m.c = (1 - w) * m.a * m.d) :
     det (add one m) - 1 = CircleOp.circK w m.a m.d := by
-  simp only [det, add, one, CircleOp.circK]; grind
+  simp only [det, add, one, CircleOp.circK]; constructive_arith
 
 /-- No coupling (diagonal): the circle operation, weight 1. -/
 theorem diagonal_is_circ (p q : R) : det (add one ⟨p, 0, 0, q⟩) - 1 = CircleOp.circ p q := by
@@ -154,7 +154,7 @@ theorem diagonal_is_circ (p q : R) : det (add one ⟨p, 0, 0, q⟩) - 1 = Circle
 /-- Rank one (m₁₂m₂₁ = m₁₁m₂₂, determinant 0): plain addition, weight 0. -/
 theorem rank_one_is_add (m : M2 R) (h : m.b * m.c = m.a * m.d) :
     det (add one m) - 1 = m.a + m.d := by
-  simp only [det, add, one]; grind
+  simp only [det, add, one]; constructive_arith
 
 /-- Two by two, a matrix never commutes for free: order matters for matrix ◯. -/
 theorem circ_not_comm :
@@ -290,8 +290,8 @@ theorem M3.Dk_hom (k : K) (x y : M3 K) :
   · have h1 := M3.det_one_add_smul k (M3.circK k x y)
     rw [M3.wlift, M3.det_mul, M3.det_one_add_smul, M3.det_one_add_smul] at h1
     have h6 : k * M3.Dk k (M3.circK k x y) = k * CircleOp.circK k (M3.Dk k x) (M3.Dk k y) := by
-      unfold M3.Dk CircleOp.circK; grind
-    grind
+      unfold M3.Dk CircleOp.circK; constructive_arith
+    constructive_arith
 
 namespace M2
 
@@ -300,7 +300,7 @@ def inv (x : M2 K) : M2 K := ⟨x.d / det x, -x.b / det x, -x.c / det x, x.a / d
 
 theorem mul_inv (w : M2 K) (h : det w ≠ 0) : mul w (inv w) = one := by
   have hd : det w = w.a * w.d - w.b * w.c := rfl
-  apply M2.ext' <;> simp only [mul, inv, one] <;> grind
+  apply M2.ext' <;> simp only [mul, inv, one] <;> constructive_arith
 
 theorem add_one_eq_one {w : M2 K} (h : add one w = one) : w = zero := by
   have h1 := congrArg M2.a h
@@ -308,7 +308,7 @@ theorem add_one_eq_one {w : M2 K} (h : add one w = one) : w = zero := by
   have h3 := congrArg M2.c h
   have h4 := congrArg M2.d h
   simp only [add, one] at h1 h2 h3 h4
-  apply M2.ext' <;> simp only [zero] <;> grind
+  apply M2.ext' <;> simp only [zero] <;> constructive_arith
 
 /-- Off the wall (det(I + A) ≠ 0) every matrix has a circle inverse: (I + A)⁻¹ − I. -/
 theorem circ_inverse (x : M2 K) (h : det (add one x) ≠ 0) :
@@ -325,7 +325,7 @@ def msubM (x a : M2 K) : M2 K := mul (sub x a) (inv (add one a))
 theorem msub_undo_W (x w : M2 K) (h : det w ≠ 0) :
     circ (mul (sub x (sub w one)) (inv w)) (sub w one) = x := by
   have hd : det w = w.a * w.d - w.b * w.c := rfl
-  apply M2.ext' <;> simp only [circ, add, sub, mul, inv, one] <;> grind
+  apply M2.ext' <;> simp only [circ, add, sub, mul, inv, one] <;> constructive_arith
 
 /-- ⊟ undoes ◯: (X ⊟ A) ◯ A = X, off the wall. -/
 theorem msub_undo (x a : M2 K) (h : det (add one a) ≠ 0) : circ (msubM x a) a = x := by
@@ -353,7 +353,7 @@ theorem cayley_eq (s : K) :
   · simp only [cayley, mul, inv]
     rw [det_one_add_skew]
     simp only [add, sub, one, skew]
-    grind
+    constructive_arith
 
 /-- The Cayley transform is circle-operation subtraction of S from its transpose: I + (Sᵀ ⊟ S). -/
 theorem cayley_is_msub (s : K) (h : 1 + s * s ≠ 0) :
@@ -363,13 +363,13 @@ theorem cayley_is_msub (s : K) (h : 1 + s * s ≠ 0) :
   · simp only [msubM, mul, inv]
     rw [det_one_add_skew]
     simp only [add, sub, one, skew, transpose]
-    grind
+    constructive_arith
 
 /-- The Cayley point lies on the unit circle (the matrix is a rotation). -/
 theorem cayley_on_circle (s : K) (h : 1 + s * s ≠ 0) :
     ((1 - s * s) / (1 + s * s)) * ((1 - s * s) / (1 + s * s))
       + (2 * s / (1 + s * s)) * (2 * s / (1 + s * s)) = 1 := by
-  grind
+  constructive_arith
 
 /-- The same point, shifted by −1, satisfies the k = 1 rotation condition 2x + x² + y² = 0:
     it lies on the circle centred at the wall −1. -/
@@ -377,7 +377,7 @@ theorem cayley_on_wall_circle (s : K) (h : 1 + s * s ≠ 0) :
     2 * ((1 - s * s) / (1 + s * s) - 1)
       + ((1 - s * s) / (1 + s * s) - 1) * ((1 - s * s) / (1 + s * s) - 1)
       + (2 * s / (1 + s * s)) * (2 * s / (1 + s * s)) = 0 := by
-  grind
+  constructive_arith
 
 end M2
 
@@ -385,8 +385,8 @@ end M2
 theorem rotation_circle (k x y : K) (hk : k ≠ 0) :
     2 * x + k * (x * x + y * y) = 0 ↔ (x + 1 / k) * (x + 1 / k) + y * y = (1 / k) * (1 / k) := by
   constructor
-  · intro h; grind
-  · intro h; grind
+  · intro h; constructive_arith
+  · intro h; constructive_arith
 
 /-- The KdV two-soliton: with the Cauchy-type coupling m² = 4k₁k₂/(k₁ + k₂)²·E₁E₂,
     det(I + M) is Hirota's τ = 1 + E₁ + E₂ + ((k₁ − k₂)/(k₁ + k₂))²·E₁E₂. -/
@@ -394,7 +394,7 @@ theorem kdv_two_soliton (k1 k2 E1 E2 m : K) (hs : k1 + k2 ≠ 0)
     (hm : m * m = 4 * k1 * k2 / ((k1 + k2) * (k1 + k2)) * E1 * E2) :
     M2.det (M2.add M2.one ⟨E1, m, m, E2⟩)
       = 1 + E1 + E2 + ((k1 - k2) / (k1 + k2)) * ((k1 - k2) / (k1 + k2)) * E1 * E2 := by
-  simp only [M2.det, M2.add, M2.one]; grind
+  simp only [M2.det, M2.add, M2.one]; constructive_arith
 
 end Field
 

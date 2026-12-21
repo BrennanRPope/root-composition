@@ -24,6 +24,7 @@
      matter with α0² = 1/6, which gives PPN γ = 5/7.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace DialPotential
 open CircleOp
@@ -41,7 +42,7 @@ variable {R : Type} [CommRing R]
 /-- Rescaling: if k'·s = k, the dial k' on (s·a, s·b) is s times the dial k on (a, b). -/
 theorem dial_rescale (k k' s a b : R) (h : k' * s = k) :
     circK k' (s * a) (s * b) = s * circK k a b := by
-  unfold circK; rw [← h]; grind
+  unfold circK; rw [← h]; constructive_arith
 
 -- `dial_zero` (At weight zero the dial is plain addition): same statement as `ShapeDependencies.addition_is_dial_zero`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -53,75 +54,75 @@ theorem dial_rescale (k k' s a b : R) (h : k' * s = k) :
 def well (k0 k : R) : R := (circ k (-k) + k0 * k0) * (circ k (-k) + k0 * k0)
 
 theorem well_eq (k0 k : R) : well k0 k = (k0 * k0 - k * k) * (k0 * k0 - k * k) := by
-  unfold well circ; grind
+  unfold well circ; constructive_arith
 
 /-- The well is even: it respects the flip. -/
 theorem well_even (k0 k : R) : well k0 (-k) = well k0 k := by
-  unfold well circ; grind
+  unfold well circ; constructive_arith
 
 /-- Zero at both dips. -/
 theorem well_dips (k0 : R) : well k0 k0 = 0 ∧ well k0 (-k0) = 0 := by
-  unfold well circ; constructor <;> grind
+  unfold well circ; constructor <;> constructive_arith
 
 /-- The hump at the symmetric point k = 0 has height k0⁴. -/
 theorem well_hump (k0 : R) : well k0 0 = k0 * k0 * (k0 * k0) := by
-  unfold well circ; grind
+  unfold well circ; constructive_arith
 
 /-- Expansion at the dip: no linear term, curvature 8k0² (twice the h² coefficient 4k0²). -/
 theorem well_at_dip (k0 h : R) :
     well k0 (k0 + h) = 4 * k0 * k0 * (h * h) + 4 * k0 * (h * h * h) + h * h * h * h := by
-  unfold well circ; grind
+  unfold well circ; constructive_arith
 
 end Ring
 
 /-! ## 2. Potentials that respect the dial's rescaling -/
 
 /-- A potential that scales as V(s·k) = sⁿ V(k) is a single power: V(k) = V(1)·kⁿ. -/
-theorem scale_covariant_is_power (V : Rat → Rat) (n : Nat)
-    (h : ∀ s k : Rat, V (s * k) = s ^ n * V k) (k : Rat) : V k = V 1 * k ^ n := by
+theorem scale_covariant_is_power (V : Moves.Fraction → Moves.Fraction) (n : Nat)
+    (h : ∀ s k : Moves.Fraction, V (s * k) = s ^ n * V k) (k : Moves.Fraction) : V k = V 1 * k ^ n := by
   have := h k 1
-  rw [Rat.mul_one] at this
-  rw [this, Rat.mul_comm]
+  rw [OrderedFieldFacts.mul_one] at this
+  rw [this, OrderedFieldFacts.mul_comm]
 
-theorem well_one_one : well (1 : Rat) 1 = 0 := by unfold well circ; grind
-theorem well_one_two : well (1 : Rat) (2 * 1) = 9 := by unfold well circ; grind
+theorem well_one_one : well (1 : Moves.Fraction) 1 = 0 := by unfold well circ; constructive_arith
+theorem well_one_two : well (1 : Moves.Fraction) (2 * 1) = 9 := by unfold well circ; constructive_arith
 
 /-- The double well cannot respect the rescaling for any power n: a scale from outside sets k0. -/
-theorem well_breaks_scale (n : Nat) : ¬ (∀ s k : Rat, well 1 (s * k) = s ^ n * well 1 k) := by
+theorem well_breaks_scale (n : Nat) : ¬ (∀ s k : Moves.Fraction, well 1 (s * k) = s ^ n * well 1 k) := by
   intro h
   have h2 := h 2 1
-  rw [well_one_one, well_one_two, Rat.mul_zero] at h2
-  grind
+  rw [well_one_one, well_one_two, OrderedFieldFacts.mul_zero] at h2
+  constructive_arith
 
 /-! ## 3b. The usual Higgs normalisation -/
 
 /-- (λ/4)((v + x)² − v²)² = ½(2λv²)x² + λv x³ + (λ/4)x⁴: the mass squared is 2λv². -/
-theorem quartic_mass (lam v x : Rat) :
+theorem quartic_mass (lam v x : Moves.Fraction) :
     lam / 4 * (((v + x) * (v + x) - v * v) * ((v + x) * (v + x) - v * v))
       = 1 / 2 * (2 * lam * (v * v)) * (x * x) + lam * v * (x * x * x) + lam / 4 * (x * x * x * x) := by
-  grind
+  constructive_arith
 
 /-- Hump height = m²v²/8 with m² = 2λv². -/
-theorem hump_height (lam v : Rat) :
+theorem hump_height (lam v : Moves.Fraction) :
     lam / 4 * ((0 - v * v) * (0 - v * v)) = (2 * lam * (v * v)) * (v * v) / 8 := by
-  grind
+  constructive_arith
 
 /-! ## 4. The rolling dial: the exponential potential's fixed point -/
 
 /-- With x² = λ²/6 and y² = 1 − λ²/6 (L = λ²): Ω_φ = x² + y² = 1 and x² − y² = L/3 − 1, so w = L/3 − 1. -/
-theorem exp_fixed_point (L : Rat) :
+theorem exp_fixed_point (L : Moves.Fraction) :
     L / 6 + (1 - L / 6) = 1 ∧ L / 6 - (1 - L / 6) = L / 3 - 1 := by
-  constructor <;> grind
+  constructor <;> constructive_arith
 
 /-- Conformal slope n = 1 (λ² = 2/3): w = −7/9 at the fixed point. -/
-theorem w_conformal_one : (2 / 3 : Rat) / 3 - 1 = -7 / 9 := by grind
+theorem w_conformal_one : (2 / 3 : Moves.Fraction) / 3 - 1 = -7 / 9 := by constructive_arith
 
 /-- Conformal slope n = 2 (λ² = 8/3): w = −1/9 at the fixed point. -/
-theorem w_conformal_two : (8 / 3 : Rat) / 3 - 1 = -1 / 9 := by grind
+theorem w_conformal_two : (8 / 3 : Moves.Fraction) / 3 - 1 = -1 / 9 := by constructive_arith
 
 /-- The fixed point exists (y² ≥ 0) only for λ² ≤ 6. -/
-theorem exp_fixed_point_exists (L : Rat) (h : L ≤ 6) : 0 ≤ 1 - L / 6 := by
-  grind
+theorem exp_fixed_point_exists (L : Moves.Fraction) (h : L ≤ 6) : 0 ≤ 1 - L / 6 := by
+  constructive_arith
 
 /-! ## 5. Two guesses ruled out by the measured masses (units of 10 MeV) -/
 
@@ -139,9 +140,9 @@ theorem veltman_too_heavy : 4 * 12520 ^ 2 + 2 * 8037 ^ 2 + 9119 ^ 2 < 4 * 17257 
 
 /-- A conformal dial couples to matter with α0² = 1/6 (the same factor that gives slope √(2/3));
     then PPN γ = 1 − 2α0²/(1 + α0²) = 5/7, against Cassini's 1 ± 2.3·10⁻⁵. -/
-theorem conformal_gamma : (1 : Rat) - 2 * (1 / 6) / (1 + 1 / 6) = 5 / 7 := by grind
+theorem conformal_gamma : (1 : Moves.Fraction) - 2 * (1 / 6) / (1 + 1 / 6) = 5 / 7 := by constructive_arith
 
 /-- Slope and coupling are tied: for V ∝ kⁿ the slope is n·√(2/3), so λ² = (2/3)n² = 4n²·α0². -/
-theorem slope_coupling (n : Rat) : (2 / 3) * (n * n) = 4 * (n * n) * (1 / 6) := by grind
+theorem slope_coupling (n : Moves.Fraction) : (2 / 3) * (n * n) = 4 * (n * n) * (1 / 6) := by constructive_arith
 
 end DialPotential

@@ -182,4 +182,206 @@ theorem strong_induction {P : Nat → Prop} (h : ∀ n, (∀ m, m < n → P m) �
     (fun _ ih m hm => h m fun k hk => ih k (Nat.lt_of_lt_of_le hk (Nat.le_of_lt_succ hm))) N
   key (n + 1) n (Nat.lt_succ_self n)
 
+/-! ## 6. Signed whole numbers: the gcd of two integers
+
+`Int.gcd a b` is `Nat.gcd a.natAbs b.natAbs`, so each fact below is read off the whole-number ones above through
+`Int.ofNat_dvd_left` (n divides z as an integer exactly when n divides |z|). Core's proofs of these reach choice
+through `Nat.gcd.induction`. Each keeps core's name and arguments: a page changes `Int.x` into
+`WholeNumberFacts.Int.x`. -/
+
+/-- Two pairs with the same common divisors have the same gcd. -/
+theorem gcd_eq_of_common {a b c d : Nat} (h : ∀ e, (e ∣ a ∧ e ∣ b) ↔ (e ∣ c ∧ e ∣ d)) : gcd a b = gcd c d :=
+  Nat.dvd_antisymm
+    (dvd_gcd ((h _).mp (gcd_dvd a b)).1 ((h _).mp (gcd_dvd a b)).2)
+    (dvd_gcd ((h _).mpr (gcd_dvd c d)).1 ((h _).mpr (gcd_dvd c d)).2)
+
+/-- A number's gcd with itself is the number. -/
+theorem gcd_self (a : Nat) : gcd a a = a :=
+  Nat.dvd_antisymm (gcd_dvd_left a a) (dvd_gcd (Nat.dvd_refl a) (Nat.dvd_refl a))
+
+/-- A common factor comes out of the gcd: gcd(m·n, m·k) = m·gcd(n, k). -/
+theorem gcd_mul_left (m n k : Nat) : gcd (m * n) (m * k) = m * gcd n k := by
+  apply Nat.dvd_antisymm
+  · obtain ⟨x, y, hxy⟩ := bezout n k
+    have h1 : (gcd (m * n) (m * k) : _root_.Int) ∣ ((m * n : Nat) : _root_.Int) :=
+      _root_.Int.ofNat_dvd.mpr (gcd_dvd_left _ _)
+    have h2 : (gcd (m * n) (m * k) : _root_.Int) ∣ ((m * k : Nat) : _root_.Int) :=
+      _root_.Int.ofNat_dvd.mpr (gcd_dvd_right _ _)
+    have e : ((m * gcd n k : Nat) : _root_.Int) = ((m * n : Nat) : _root_.Int) * x + ((m * k : Nat) : _root_.Int) * y := by
+      rw [_root_.Int.natCast_mul, hxy, _root_.Int.natCast_mul, _root_.Int.natCast_mul]; constructive_ring
+    exact _root_.Int.ofNat_dvd.mp (by
+      rw [e]; exact _root_.Int.dvd_add (_root_.Int.dvd_trans h1 (_root_.Int.dvd_mul_right _ x))
+        (_root_.Int.dvd_trans h2 (_root_.Int.dvd_mul_right _ y)))
+  · exact dvd_gcd (Nat.mul_dvd_mul_left m (gcd_dvd_left n k)) (Nat.mul_dvd_mul_left m (gcd_dvd_right n k))
+
+/-- The gcd of k-th powers is the k-th power of the gcd. -/
+theorem pow_gcd_pow (n m k : Nat) : gcd (n ^ k) (m ^ k) = gcd n m ^ k := by
+  match Nat.eq_zero_or_pos (gcd n m) with
+  | .inl hg =>
+    have hn : n = 0 := Nat.eq_zero_of_zero_dvd (hg ▸ gcd_dvd_left n m)
+    have hm : m = 0 := Nat.eq_zero_of_zero_dvd (hg ▸ gcd_dvd_right n m)
+    subst hn; subst hm; rw [hg]; exact gcd_self _
+  | .inr hg =>
+    obtain ⟨a, ha⟩ := gcd_dvd_left n m
+    obtain ⟨b, hb⟩ := gcd_dvd_right n m
+    generalize hgdef : gcd n m = g at ha hb hg ⊢
+    have hcop : gcd a b = 1 := by
+      have := gcd_mul_left g a b
+      rw [← ha, ← hb, hgdef] at this
+      exact Nat.eq_of_mul_eq_mul_left hg (this.symm.trans (Nat.mul_one g).symm)
+    have hc : Coprime (a ^ k) (b ^ k) := Coprime.symm (Coprime.pow_left k (Coprime.symm (Coprime.pow_left k hcop)))
+    rw [ha, hb, Nat.mul_pow, Nat.mul_pow, gcd_mul_left, show gcd (a ^ k) (b ^ k) = 1 from hc, Nat.mul_one]
+
+namespace Int
+
+/-- Two pairs of integers with the same common divisors have the same gcd. -/
+theorem gcd_eq_of_common {a b c d : _root_.Int} (h : ∀ e : _root_.Int, (e ∣ a ∧ e ∣ b) ↔ (e ∣ c ∧ e ∣ d)) :
+    a.gcd b = c.gcd d := by
+  show gcd a.natAbs b.natAbs = gcd c.natAbs d.natAbs
+  apply WholeNumberFacts.gcd_eq_of_common
+  intro e
+  rw [← _root_.Int.ofNat_dvd_left, ← _root_.Int.ofNat_dvd_left, ← _root_.Int.ofNat_dvd_left,
+    ← _root_.Int.ofNat_dvd_left]
+  exact h e
+
+theorem gcd_dvd_natAbs_left (a b : _root_.Int) : a.gcd b ∣ a.natAbs := WholeNumberFacts.gcd_dvd_left _ _
+
+theorem gcd_dvd_natAbs_right (a b : _root_.Int) : a.gcd b ∣ b.natAbs := WholeNumberFacts.gcd_dvd_right _ _
+
+theorem gcd_dvd_left (a b : _root_.Int) : (a.gcd b : _root_.Int) ∣ a :=
+  _root_.Int.ofNat_dvd_left.mpr (gcd_dvd_natAbs_left a b)
+
+theorem gcd_dvd_right (a b : _root_.Int) : (a.gcd b : _root_.Int) ∣ b :=
+  _root_.Int.ofNat_dvd_left.mpr (gcd_dvd_natAbs_right a b)
+
+theorem dvd_gcd {a b : _root_.Int} {c : Nat} (ha : (c : _root_.Int) ∣ a) (hb : (c : _root_.Int) ∣ b) : c ∣ a.gcd b :=
+  WholeNumberFacts.dvd_gcd (_root_.Int.ofNat_dvd_left.mp ha) (_root_.Int.ofNat_dvd_left.mp hb)
+
+theorem gcd_comm (a b : _root_.Int) : a.gcd b = b.gcd a :=
+  gcd_eq_of_common fun _ => ⟨fun ⟨h1, h2⟩ => ⟨h2, h1⟩, fun ⟨h1, h2⟩ => ⟨h2, h1⟩⟩
+
+/-- An integer dividing both divides 1 exactly when the gcd is 1. -/
+theorem gcd_eq_one_iff {m n : _root_.Int} : m.gcd n = 1 ↔ ∀ c : _root_.Int, c ∣ m → c ∣ n → c ∣ 1 := by
+  constructor
+  · intro h c hm hn
+    have hd := dvd_gcd (_root_.Int.natAbs_dvd.mpr hm) (_root_.Int.natAbs_dvd.mpr hn)
+    rw [h] at hd
+    exact _root_.Int.natAbs_dvd_natAbs.mp (by rw [_root_.Int.natAbs_one]; exact hd)
+  · intro h
+    have h1 := h _ (gcd_dvd_left m n) (gcd_dvd_right m n)
+    exact Nat.dvd_one.mp (_root_.Int.ofNat_dvd_left.mp h1)
+
+theorem gcd_ne_zero_right {b a : _root_.Int} (hb : b ≠ 0) : a.gcd b ≠ 0 := fun h =>
+  hb (_root_.Int.natAbs_eq_zero.mp (Nat.eq_zero_of_zero_dvd (h ▸ gcd_dvd_natAbs_right a b)))
+
+theorem gcd_pos_of_ne_zero_left {a : _root_.Int} (b : _root_.Int) (ha : a ≠ 0) : 0 < a.gcd b :=
+  Nat.pos_of_ne_zero fun h => ha (_root_.Int.natAbs_eq_zero.mp (Nat.eq_zero_of_zero_dvd (h ▸ gcd_dvd_natAbs_left a b)))
+
+/-- Adding a multiple of the first number to the second keeps the gcd. -/
+theorem gcd_add_mul_left_right (m n k : _root_.Int) : m.gcd (n + m * k) = m.gcd n :=
+  gcd_eq_of_common fun e => ⟨fun ⟨h1, h2⟩ => ⟨h1, by
+      have := _root_.Int.dvd_sub h2 (_root_.Int.dvd_trans h1 (_root_.Int.dvd_mul_right m k))
+      rwa [show n + m * k - m * k = n by constructive_ring] at this⟩,
+    fun ⟨h1, h2⟩ => ⟨h1, _root_.Int.dvd_add h2 (_root_.Int.dvd_trans h1 (_root_.Int.dvd_mul_right m k))⟩⟩
+
+theorem gcd_self_add_right (m n : _root_.Int) : m.gcd (m + n) = m.gcd n := by
+  rw [show m + n = n + m * 1 by constructive_ring]; exact gcd_add_mul_left_right m n 1
+
+theorem gcd_add_self_right (m n : _root_.Int) : m.gcd (n + m) = m.gcd n := by
+  rw [show n + m = n + m * 1 by constructive_ring]; exact gcd_add_mul_left_right m n 1
+
+theorem gcd_sub_self_right (m n : _root_.Int) : m.gcd (n - m) = m.gcd n := by
+  rw [show n - m = n + m * (-1) by constructive_ring]; exact gcd_add_mul_left_right m n (-1)
+
+theorem gcd_self_sub_right (m n : _root_.Int) : m.gcd (m - n) = m.gcd n := by
+  have e : m.gcd (m - n) = m.gcd (-n) := by
+    rw [show m - n = -n + m * 1 by constructive_ring]; exact gcd_add_mul_left_right m (-n) 1
+  rw [e]
+  exact gcd_eq_of_common fun _ => ⟨fun ⟨h1, h2⟩ => ⟨h1, _root_.Int.dvd_neg.mp h2⟩,
+    fun ⟨h1, h2⟩ => ⟨h1, _root_.Int.dvd_neg.mpr h2⟩⟩
+
+theorem gcd_sub_self_left (m n : _root_.Int) : (n - m).gcd m = n.gcd m := by
+  rw [gcd_comm, gcd_sub_self_right, gcd_comm]
+
+/-- Coprime to m, an integer that divides m·k divides k. -/
+theorem dvd_of_dvd_mul_of_gcd_eq_one {e n m k : _root_.Int} (h : n.gcd m = 1) (hen : e ∣ n) (he : e ∣ m * k) :
+    e ∣ k := by
+  have hE_N : e.natAbs ∣ n.natAbs := _root_.Int.natAbs_dvd_natAbs.mpr hen
+  have hE_MK : e.natAbs ∣ m.natAbs * k.natAbs := by
+    rw [← _root_.Int.natAbs_mul]; exact _root_.Int.natAbs_dvd_natAbs.mpr he
+  have hcop : Coprime e.natAbs m.natAbs := Nat.dvd_one.mp (by
+    have := WholeNumberFacts.dvd_gcd (Nat.dvd_trans (WholeNumberFacts.gcd_dvd_left e.natAbs m.natAbs) hE_N)
+      (WholeNumberFacts.gcd_dvd_right e.natAbs m.natAbs)
+    exact (show gcd n.natAbs m.natAbs = 1 from h) ▸ this)
+  exact _root_.Int.natAbs_dvd_natAbs.mp (Coprime.dvd_of_dvd_mul_left hcop hE_MK)
+
+theorem gcd_mul_right_right_of_gcd_eq_one {n m k : _root_.Int} (h : n.gcd m = 1) : n.gcd (m * k) = n.gcd k :=
+  gcd_eq_of_common fun _ => ⟨fun ⟨h1, h2⟩ => ⟨h1, dvd_of_dvd_mul_of_gcd_eq_one h h1 h2⟩,
+    fun ⟨h1, h2⟩ => ⟨h1, _root_.Int.dvd_trans h2 (_root_.Int.dvd_mul_left m k)⟩⟩
+
+theorem gcd_mul_left_right_of_gcd_eq_one {n m k : _root_.Int} (h : n.gcd m = 1) : n.gcd (k * m) = n.gcd k := by
+  rw [_root_.Int.mul_comm]; exact gcd_mul_right_right_of_gcd_eq_one h
+
+theorem gcd_one_right (n : _root_.Int) : n.gcd 1 = 1 :=
+  Nat.dvd_one.mp (by have := gcd_dvd_natAbs_right n 1; rwa [_root_.Int.natAbs_one] at this)
+
+theorem gcd_pow_right_of_gcd_eq_one {n m : _root_.Int} {k : Nat} (h : n.gcd m = 1) : n.gcd (m ^ k) = 1 := by
+  induction k with
+  | zero => rw [_root_.Int.pow_zero]; exact gcd_one_right n
+  | succ k ih => rw [_root_.Int.pow_succ, gcd_mul_left_right_of_gcd_eq_one h]; exact ih
+
+theorem gcd_pow_left_of_gcd_eq_one {n m : _root_.Int} {k : Nat} (h : n.gcd m = 1) : (n ^ k).gcd m = 1 := by
+  rw [gcd_comm]; exact gcd_pow_right_of_gcd_eq_one (by rw [gcd_comm]; exact h)
+
+theorem pow_gcd_pow_of_gcd_eq_one {n m : _root_.Int} {k l : Nat} (h : n.gcd m = 1) : (n ^ k).gcd (m ^ l) = 1 :=
+  gcd_pow_right_of_gcd_eq_one (gcd_pow_left_of_gcd_eq_one h)
+
+/-- k divides n·gcd(k, m) exactly when it divides n·m (Bézout one way, the gcd dividing m the other). -/
+theorem dvd_mul_gcd_iff_dvd_mul {k n m : _root_.Int} : k ∣ n * (k.gcd m : _root_.Int) ↔ k ∣ n * m := by
+  constructor
+  · intro h; exact _root_.Int.dvd_trans h (_root_.Int.mul_dvd_mul_left n (gcd_dvd_right k m))
+  · intro h
+    obtain ⟨x, y, hxy⟩ := bezout k.natAbs m.natAbs
+    have hk : k ∣ (k.natAbs : _root_.Int) := _root_.Int.dvd_natAbs.mpr (_root_.Int.dvd_refl k)
+    have hm : n * m ∣ n * (m.natAbs : _root_.Int) :=
+      _root_.Int.mul_dvd_mul_left n (_root_.Int.dvd_natAbs.mpr (_root_.Int.dvd_refl m))
+    have e : n * (k.gcd m : _root_.Int) = (n * (k.natAbs : _root_.Int)) * x + (n * (m.natAbs : _root_.Int)) * y := by
+      rw [show (k.gcd m : _root_.Int) = (gcd k.natAbs m.natAbs : _root_.Int) from rfl, hxy]; constructive_ring
+    rw [e]
+    exact _root_.Int.dvd_add (_root_.Int.dvd_trans (_root_.Int.dvd_trans hk (_root_.Int.dvd_mul_left n _))
+        (_root_.Int.dvd_mul_right _ x))
+      (_root_.Int.dvd_trans (_root_.Int.dvd_trans h hm) (_root_.Int.dvd_mul_right _ y))
+
+theorem gcd_mul_left (m n k : _root_.Int) : (m * n).gcd (m * k) = m.natAbs * n.gcd k := by
+  show gcd (m * n).natAbs (m * k).natAbs = m.natAbs * gcd n.natAbs k.natAbs
+  rw [_root_.Int.natAbs_mul, _root_.Int.natAbs_mul]; exact WholeNumberFacts.gcd_mul_left _ _ _
+
+theorem pow_gcd_pow {n m : _root_.Int} {k : Nat} : (n ^ k).gcd (m ^ k) = n.gcd m ^ k := by
+  show gcd (n ^ k).natAbs (m ^ k).natAbs = gcd n.natAbs m.natAbs ^ k
+  rw [_root_.Int.natAbs_pow, _root_.Int.natAbs_pow]; exact WholeNumberFacts.pow_gcd_pow _ _ _
+
+/-- Dividing both by their gcd leaves a coprime pair. -/
+theorem gcd_ediv_gcd_ediv_gcd {i j : _root_.Int} (h : 0 < i.gcd j) :
+    (i / (i.gcd j : _root_.Int)).gcd (j / (i.gcd j : _root_.Int)) = 1 := by
+  apply gcd_eq_one_iff.mpr
+  intro c hi hj
+  have ei : i = (i / (i.gcd j : _root_.Int)) * (i.gcd j : _root_.Int) := (_root_.Int.ediv_mul_cancel (gcd_dvd_left i j)).symm
+  have ej : j = (j / (i.gcd j : _root_.Int)) * (i.gcd j : _root_.Int) := (_root_.Int.ediv_mul_cancel (gcd_dvd_right i j)).symm
+  have hci : c * (i.gcd j : _root_.Int) ∣ i := by
+    have := _root_.Int.mul_dvd_mul_right (i.gcd j : _root_.Int) hi; rwa [← ei] at this
+  have hcj : c * (i.gcd j : _root_.Int) ∣ j := by
+    have := _root_.Int.mul_dvd_mul_right (i.gcd j : _root_.Int) hj; rwa [← ej] at this
+  have hd := dvd_gcd (_root_.Int.natAbs_dvd.mpr hci) (_root_.Int.natAbs_dvd.mpr hcj)
+  rw [_root_.Int.natAbs_mul, _root_.Int.natAbs_natCast] at hd
+  have h1 : c.natAbs ∣ 1 := Nat.dvd_of_mul_dvd_mul_right h (by rw [Nat.one_mul]; exact hd)
+  exact _root_.Int.natAbs_dvd_natAbs.mp (by rw [_root_.Int.natAbs_one]; exact h1)
+
+/-- An integer leaves remainder 0 or 1 on division by 2. -/
+theorem emod_two_eq (x : _root_.Int) : x % 2 = 0 ∨ x % 2 = 1 := by
+  have h0 := _root_.Int.emod_nonneg x (show (2 : _root_.Int) ≠ 0 by decide)
+  have h1 := _root_.Int.emod_lt_of_pos x (show (0 : _root_.Int) < 2 by decide)
+  constructive_arith
+
+end Int
+
 end WholeNumberFacts

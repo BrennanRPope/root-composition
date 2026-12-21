@@ -89,10 +89,10 @@ theorem bbm_re (σ γ : R) : 0 * (2 * σ - 1) - 1 * (2 * γ) = -(2 * γ) := by c
 theorem bbm_im (σ γ : R) : 0 * (2 * γ) + 1 * (2 * σ - 1) = 2 * σ - 1 := by constructive_ring
 
 /-- On the critical line (σ + σ = 1) the imaginary part vanishes: E is real. -/
-theorem bbm_real_on_line (σ : R) (h : σ + σ = 1) : 2 * σ - 1 = 0 := by grind
+theorem bbm_real_on_line (σ : R) (h : σ + σ = 1) : 2 * σ - 1 = 0 := by constructive_arith
 
 /-- M(1/2, 2) = −1/8 is not whole: with 2t = 1, 8·M(t,2) = 4(t² − t) = −1. -/
-theorem witt_half (t : R) (h : 2 * t = 1) : 4 * (t * t - t) = -1 := by grind
+theorem witt_half (t : R) (h : 2 * t = 1) : 4 * (t * t - t) = -1 := by constructive_arith
 
 end Ring
 

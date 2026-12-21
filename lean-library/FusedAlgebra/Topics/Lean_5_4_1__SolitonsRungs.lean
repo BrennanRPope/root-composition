@@ -1,6 +1,6 @@
 /-
   Fused Hyperoperation Algebra: solitons on the rungs, and the gluing number q.
-  Core Lean 4 only (no mathlib), no `sorry`. Style follows the shared library (core `Int`, `grind`).
+  Core Lean 4 only (no mathlib), no `sorry`. Style follows the shared library (core `Int`, `constructive_arith`).
   LIBRARY NOTE: copied from solitons-rungs/lean/SolitonsRungs.lean (Nov 25) and compiled here for
   the first time, with no changes beyond this note: no sorry, standard axioms only. No theorem is an
   exact twin of a library theorem; tau2_scaled is Landscape's kdv_phase_shift (CircleOp.circK_scale)

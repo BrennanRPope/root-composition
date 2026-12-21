@@ -33,6 +33,8 @@
   still mass's source sitting in the time-time entry only. Reciprocity (the equation is the slope of one sync cost) replaces conservation as
   the input: Noether's second theorem in its linear form (known). Ours: the core-Lean, whole-number proof.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace FairFieldEquation
 
 /-- The sign of direction μ in the flat sync table: −1 for time (μ = 0), +1 for each space direction. -/
@@ -75,7 +77,7 @@ theorem fieldEq_slide (a b c d e : Int) (k ξ : Fin 4 → Int) (μ ν : Fin 4) :
       (a + b) * dot k k * slide k ξ μ ν + 2 * (b + c) * k μ * k ν * dot k ξ
         + 2 * (d + e) * eta μ ν * dot k k * dot k ξ := by
   obtain ⟨h0, h1, h2, h3⟩ := sgn_values
-  simp only [fieldEq, khk, kh, tr, dot, slide, sum4, h0, h1, h2, h3]; grind
+  simp only [fieldEq, khk, kh, tr, dot, slide, sum4, h0, h1, h2, h3]; constructive_arith
 
 /-- The unit list along direction i. -/
 def unit (i : Fin 4) : Fin 4 → Int := fun j => if j = i then 1 else 0
@@ -103,9 +105,9 @@ theorem fair_iff (a b c d e : Int) :
     rw [u1, u2, s12, e12, k1, k2] at p
     rw [u1, s22, e22, k2] at q
     rw [u1, s11, e11, k1] at r
-    omega
+    constructive_linarith_cases
   · rintro ⟨rfl, rfl, rfl⟩ k ξ μ ν
-    rw [fieldEq_slide]; grind
+    rw [fieldEq_slide]; constructive_arith
 
 /-- The divergence of a field equation: Σ_μ η_μ k_μ E_{μν}. A source that is conserved (energy and momentum kept)
 has none, so a field equation with one must have none for every ruler table. -/
@@ -116,11 +118,11 @@ theorem divergence_fair (a d : Int) (k : Fin 4 → Int) (h : Fin 4 → Fin 4 →
     divergence (fieldEq a (-a) a d (-d) k h) k ν = (a + d) * k ν * (dot k k * tr h - khk k h) := by
   obtain ⟨h0, h1, h2, h3⟩ := sgn_values
   rcases ν with ⟨n, hn⟩
-  have : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 := by omega
+  have : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 := by constructive_linarith_cases
   rcases this with rfl | rfl | rfl | rfl <;>
   · unfold divergence fieldEq eta khk kh tr dot sum4
     simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Fin.reduceFinMk, Fin.reduceEq, ite_true, ite_false, h0, h1, h2, h3]
-    grind
+    constructive_arith
 
 /-- **Fair and conserved: one equation up to scale.** A fair field equation has no divergence for every wave and
 every ruler table exactly when d = −a. With b = −a, c = a and e = −d already, that leaves only the overall scale a:
@@ -133,10 +135,10 @@ theorem conserved_iff (a d : Int) :
     rw [divergence_fair] at p
     have v : unit 1 1 * (dot (unit 1) (unit 1) * tr (fun i j => if i = 2 ∧ j = 2 then 1 else 0)
         - khk (unit 1) (fun i j => if i = 2 ∧ j = 2 then 1 else 0)) = 1 := by decide
-    have : (a + d) * 1 = 0 := by rw [← v]; grind
-    omega
+    have : (a + d) * 1 = 0 := by rw [← v]; constructive_arith
+    constructive_linarith_cases
   · rintro rfl k h ν
-    rw [divergence_fair]; grind
+    rw [divergence_fair]; constructive_arith
 
 /-- The linearised Einstein equation, the one fair and conserved field equation (scale a = 1). -/
 def einstein (k : Fin 4 → Int) (h : Fin 4 → Fin 4 → Int) (μ ν : Fin 4) : Int := fieldEq 1 (-1) 1 (-1) 1 k h μ ν
@@ -152,32 +154,32 @@ theorem trace_einstein (k : Fin 4 → Int) (h : Fin 4 → Fin 4 → Int) :
   obtain ⟨h0, h1, h2, h3⟩ := sgn_values
   unfold einstein fieldEq eta khk kh tr dot sum4
   simp only [Fin.isValue, ite_true, h0, h1, h2, h3]
-  grind
+  constructive_arith
 
 theorem time_einstein (k : Fin 4 → Int) (h : Fin 4 → Fin 4 → Int) (hk : k 0 = 0) :
     einstein k h 0 0 = dot k k * h 0 0 + (dot k k * tr h - khk k h) := by
   obtain ⟨h0, h1, h2, h3⟩ := sgn_values
   unfold einstein fieldEq eta
   simp only [Fin.isValue, ite_true, h0, hk]
-  grind
+  constructive_arith
 
 /-- The ruler table's flat-table length of a direction list, Σ_{μν} n_μ n_ν η_{μν}. -/
 theorem along_eta (n : Fin 4 → Int) : along n eta = dot n n := by
   obtain ⟨h0, h1, h2, h3⟩ := sgn_values
-  simp only [along, dot, eta, sum4, Fin.isValue, Fin.reduceEq, ite_true, ite_false, h0, h1, h2, h3]; grind
+  simp only [along, dot, eta, sum4, Fin.isValue, Fin.reduceEq, ite_true, ite_false, h0, h1, h2, h3]; constructive_arith
 
 /-- The field equation read along a direction n, as an identity with no conditions. -/
 theorem along_einstein_identity (k n : Fin 4 → Int) (h : Fin 4 → Fin 4 → Int) :
     along n (einstein k h) = dot k k * along n h - 2 * plain n k * plain n (kh k h)
       + plain n k * plain n k * tr h - along n eta * (dot k k * tr h - khk k h) := by
-  simp only [along, einstein, fieldEq, plain, sum4]; grind
+  simp only [along, einstein, fieldEq, plain, sum4]; constructive_arith
 
 theorem along_einstein (k n : Fin 4 → Int) (h : Fin 4 → Fin 4 → Int) (hn : n 0 = 0) (hperp : plain n k = 0) :
     along n (einstein k h) = dot k k * along n h - plain n n * (dot k k * tr h - khk k h) := by
   have hnn : dot n n = plain n n := by
     obtain ⟨h0, h1, h2, h3⟩ := sgn_values
-    simp only [dot, plain, sum4, h0, h1, h2, h3, hn]; grind
-  rw [along_einstein_identity, hperp, along_eta, hnn]; grind
+    simp only [dot, plain, sum4, h0, h1, h2, h3, hn]; constructive_arith
+  rw [along_einstein_identity, hperp, along_eta, hnn]; constructive_arith
 
 /-- **γ = 1 from fairness and conservation.** For a still mass (a source ρ in the time-time entry only) and any wave
 that doesn't change in time (k₀ = 0, k² ≠ 0), every ruler table h that solves the linearised Einstein equation
@@ -196,12 +198,12 @@ theorem gamma_one (k n : Fin 4 → Int) (h : Fin 4 → Fin 4 → Int) (ρ : Int)
   have zero : along n (einstein k h) = 0 := by
     simp only [along, sum4, hE, hn]; simp
   rw [zero] at enn
-  have X : dot k k * tr h - khk k h = dot k k * h 0 0 := by simp at e00; omega
+  have X : dot k k * tr h - khk k h = dot k k * h 0 0 := by simp at e00; constructive_linarith_cases
   rw [X] at enn
-  have : dot k k * (along n h - plain n n * h 0 0) = 0 := by grind
+  have : dot k k * (along n h - plain n n * h 0 0) = 0 := by constructive_arith
   rcases Int.mul_eq_zero.mp this with z | z
   · exact absurd z hk
-  · omega
+  · constructive_linarith_cases
 
 /-- **The solutions are there.** A still mass ρ = 2 and the wave along direction 1: the ruler table that slows the
 clock by 1 and stretches each ruler by 1 (the identity table) solves the linearised Einstein equation, so `gamma_one`
@@ -235,13 +237,13 @@ theorem pair_fieldEq (a b c d e : Int) (k : Fin 4 → Int) (h h' : Fin 4 → Fin
   simp only [pair, fieldEq, khkh, khk, kh, tr, dot, eta, sum4, Fin.isValue, Fin.reduceEq, ite_true, ite_false,
     h0, h1, h2, h3]
   rw [s01, s02, s03, s12, s13, s23]
-  grind
+  constructive_arith
 
 theorem pair_comm (h h' : Fin 4 → Fin 4 → Int) : pair h h' = pair h' h := by
-  simp only [pair, sum4]; grind
+  simp only [pair, sum4]; constructive_arith
 
 theorem khkh_comm (k : Fin 4 → Int) (h h' : Fin 4 → Fin 4 → Int) : khkh k h h' = khkh k h' h := by
-  simp only [khkh, sum4]; grind
+  simp only [khkh, sum4]; constructive_arith
 
 /-- **Reciprocity, exactly when two coefficients agree.** A field equation is reciprocal (what table h does along h'
 equals what h' does along h, for every wave and every pair of tables that read the same either way round) exactly
@@ -265,10 +267,10 @@ theorem reciprocal_iff (a b c d e : Int) :
     have v7 : tr t11 = 1 := by decide
     have v8 : tr t22 = 1 := by decide
     rw [v1, v2, v3, v4, v5, v6, v7, v8] at p
-    omega
+    constructive_linarith_cases
   · rintro rfl k h h' sh sh'
     rw [pair_fieldEq _ _ _ _ _ _ _ _ sh', pair_fieldEq _ _ _ _ _ _ _ _ sh, pair_comm h h', khkh_comm k h h']
-    grind
+    constructive_arith
 
 /-- **Fair and reciprocal: the linearised Einstein equation, with energy kept for free.** Fairness ties three
 coefficients and reciprocity one more, so b = −a, c = a, d = −a and e = a: the same one equation that fairness and
@@ -289,7 +291,7 @@ theorem source_kept (a : Int) (k : Fin 4 → Int) (h T : Fin 4 → Fin 4 → Int
   have q := divergence_fair a (-a) k h ν
   rw [Int.neg_neg] at q
   show divergence (fieldEq a (-a) a (-a) a k h) k ν = 0
-  rw [q]; grind
+  rw [q]; constructive_arith
 
 /-- **Why "lose nothing" can't be the route.** A fair field equation sends a slide to the same answer as no table
 at all, though the slide is not the zero table: fairness means the equation forgets slides, so the equation itself

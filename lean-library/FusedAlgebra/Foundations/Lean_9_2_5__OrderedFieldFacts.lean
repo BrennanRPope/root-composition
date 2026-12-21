@@ -22,12 +22,64 @@
   decidable (`DecidableLE`); the fractions and the whole numbers are. Nothing here is new as mathematics.
 
   Sections:
+    0. Choice-free order instances for core's whole numbers.
     1. Ring facts (from `Lean.Grind.Semiring` and `Lean.Grind.Ring`, so they hold when products need not commute;
        `mul_comm` and `mul_left_comm` from `Lean.Grind.CommSemiring`).
     2. Order facts in an ordered ring.
     3. Products, powers and whole-number casts in an ordered ring.
     4. Inverses and division in an ordered field.
 -/
+
+/-! ## 0. Choice-free order instances for core's whole numbers
+
+Core Lean's order instances for `Nat` and `Int` (`Std.IsPreorder`, `Std.LawfulOrderLT`, `Lean.Grind.OrderedAdd`,
+`Lean.Grind.OrderedRing`) and its `BEq Int` are proved with `omega` or built from a linear-order package, and both
+reach choice. These give the same classes from core's choice-free order lemmas, at a higher priority, so a page that
+imports this one compares, sorts and tests whole numbers without choice. Same classes, same meaning. -/
+
+instance (priority := high) natIsPreorderChoiceFree : Std.IsPreorder Nat where
+  le_refl := Nat.le_refl
+  le_trans _ _ _ := Nat.le_trans
+
+instance (priority := high) natIsLinearOrderChoiceFree : Std.IsLinearOrder Nat where
+  le_refl := Nat.le_refl
+  le_trans _ _ _ := Nat.le_trans
+  le_antisymm _ _ := Nat.le_antisymm
+  le_total := Nat.le_total
+
+instance (priority := high) natLawfulOrderLTChoiceFree : Std.LawfulOrderLT Nat where
+  lt_iff _ _ := Nat.lt_iff_le_and_not_ge
+
+instance (priority := high) natOrderedAddChoiceFree : Lean.Grind.OrderedAdd Nat where
+  add_le_left_iff c := ⟨fun h => Nat.add_le_add_right h c, Nat.le_of_add_le_add_right⟩
+
+instance (priority := high) natOrderedRingChoiceFree : Lean.Grind.OrderedRing Nat where
+  zero_lt_one := Nat.zero_lt_one
+  mul_lt_mul_of_pos_left h₁ h₂ := Nat.mul_lt_mul_of_pos_left h₁ h₂
+  mul_lt_mul_of_pos_right h₁ h₂ := Nat.mul_lt_mul_of_pos_right h₁ h₂
+
+instance (priority := high) intIsPreorderChoiceFree : Std.IsPreorder Int where
+  le_refl := Int.le_refl
+  le_trans _ _ _ := Int.le_trans
+
+instance (priority := high) intIsLinearOrderChoiceFree : Std.IsLinearOrder Int where
+  le_refl := Int.le_refl
+  le_trans _ _ _ := Int.le_trans
+  le_antisymm _ _ := Int.le_antisymm
+  le_total := Int.le_total
+
+instance (priority := high) intLawfulOrderLTChoiceFree : Std.LawfulOrderLT Int where
+  lt_iff _ _ := Int.lt_iff_le_and_not_ge
+
+instance (priority := high) intOrderedAddChoiceFree : Lean.Grind.OrderedAdd Int where
+  add_le_left_iff c := ⟨fun h => Int.add_le_add_right h c, Int.le_of_add_le_add_right⟩
+
+instance (priority := high) intOrderedRingChoiceFree : Lean.Grind.OrderedRing Int where
+  zero_lt_one := Int.zero_lt_one
+  mul_lt_mul_of_pos_left h₁ h₂ := Int.mul_lt_mul_of_pos_left h₁ h₂
+  mul_lt_mul_of_pos_right h₁ h₂ := Int.mul_lt_mul_of_pos_right h₁ h₂
+
+instance (priority := high) intBEqChoiceFree : BEq Int := instBEqOfDecidableEq
 
 namespace OrderedFieldFacts
 
@@ -82,6 +134,15 @@ theorem natCast_pow (a b : Nat) : (Nat.cast (a ^ b) : α) = (Nat.cast a : α) ^ 
   induction b with
   | zero => rw [Nat.pow_zero, Semiring.natCast_one, pow_zero]
   | succ b ih => rw [Nat.pow_succ, natCast_mul, ih, pow_succ]
+
+/-- In a semiring of characteristic zero a positive numeral is not zero (plain: counting up never comes back to
+    nothing). Formal: `IsCharP α 0` gives `ofNat x = 0 ↔ x % 0 = 0`, and `x % 0 = x`. Standard terms: characteristic
+    zero, `Nat.cast_ne_zero`. -/
+theorem charZero_ofNat_ne_zero [IsCharP α 0] (n : Nat) : (OfNat.ofNat (n + 1) : α) ≠ 0 := by
+  intro h
+  have := (IsCharP.ofNat_eq_zero_iff (α := α) 0 (n + 1)).mp h
+  rw [Nat.mod_zero] at this
+  exact Nat.succ_ne_zero n this
 
 end SemiringFacts
 
@@ -273,6 +334,12 @@ theorem lt_or_eq_of_le {a b : α} [Decidable (b ≤ a)] (h : a ≤ b) : a < b �
   if hb : b ≤ a then .inr (Std.IsPartialOrder.le_antisymm a b h hb)
   else .inl ((Std.LawfulOrderLT.lt_iff a b).mpr ⟨h, hb⟩)
 
+/-- Two different values: one is below the other, when `≤` can be decided. -/
+theorem lt_or_gt_of_ne {a b : α} [Decidable (a ≤ b)] (h : a ≠ b) : a < b ∨ b < a :=
+  if hab : a ≤ b then .inl ((Std.LawfulOrderLT.lt_iff a b).mpr
+    ⟨hab, fun hba => h (Std.IsPartialOrder.le_antisymm a b hab hba)⟩)
+  else .inr (lt_of_not_le hab)
+
 end LinearOrderFacts
 
 section OrderFacts
@@ -364,6 +431,11 @@ theorem natCast_lt_natCast {a b : Nat} : (Nat.cast a : α) < Nat.cast b ↔ a < 
   ⟨fun h => Nat.lt_of_not_le fun hn => lt_irrefl _ (lt_of_lt_of_le h (natCast_le_natCast_of_le hn)),
    natCast_lt_natCast_of_lt⟩
 
+/-- **Casting whole numbers is one to one**: (a : α) = (b : α) exactly when a = b. -/
+theorem natCast_inj {a b : Nat} : (Nat.cast a : α) = Nat.cast b ↔ a = b :=
+  ⟨fun h => Nat.le_antisymm (natCast_le_natCast.mp (by rw [h]; exact le_refl))
+     (natCast_le_natCast.mp (by rw [h]; exact le_refl)), fun h => by rw [h]⟩
+
 theorem natCast_pos {a : Nat} : 0 < (Nat.cast a : α) ↔ 0 < a := by
   rw [← Semiring.natCast_zero]; exact natCast_lt_natCast
 
@@ -433,8 +505,23 @@ theorem inv_mul_cancel (a : α) (h : a ≠ 0) : a⁻¹ * a = 1 := by rw [mul_com
 
 theorem div_def (a b : α) : a / b = a * b⁻¹ := Field.div_eq_mul_inv a b
 
+/-- Dividing by zero gives zero (the field's convention 0⁻¹ = 0). -/
+theorem div_zero (a : α) : a / 0 = 0 := by rw [div_def, Field.inv_zero, mul_zero]
+
 theorem div_mul_cancel {a b : α} (h : b ≠ 0) : a / b * b = a := by
   rw [div_def, mul_assoc, inv_mul_cancel b h, mul_one]
+
+/-- **Cancelling a nonzero factor**: a·x = a·y with a ≠ 0 gives x = y. -/
+theorem mul_left_cancel_of_ne_zero {a x y : α} (ha : a ≠ 0) (h : a * x = a * y) : x = y := by
+  rw [← one_mul x, ← one_mul y, ← inv_mul_cancel a ha, mul_assoc, mul_assoc, h]
+
+/-- A factor of a nonzero product is nonzero: if a·b = c and c ≠ 0 then a ≠ 0. -/
+theorem ne_zero_of_mul_eq {a b c : α} (h : a * b = c) (hc : c ≠ 0) : a ≠ 0 := fun h0 =>
+  hc (by rw [← h, h0, Semiring.zero_mul])
+
+/-- A cleared equation: if F = (a − b)·D and a = b, then F = 0. -/
+theorem eq_zero_of_eq_sub_mul {a b D F : α} (hF : F = (a - b) * D) (h : a = b) : F = 0 := by
+  rw [hF, h, Lean.Grind.Ring.sub_eq_add_neg, Semiring.add_comm, Lean.Grind.Ring.neg_add_cancel, Semiring.zero_mul]
 
 /-- A nonzero number has a nonzero inverse. -/
 theorem inv_ne_zero {a : α} (h : a ≠ 0) : a⁻¹ ≠ 0 := fun e =>
@@ -534,6 +621,11 @@ theorem mul_le_of_le_div {a b c : α} (hc : 0 < c) (h : a ≤ b / c) : a * c ≤
 /-- Dividing keeps a bound from above: if a ≤ b·c with c > 0, then a / c ≤ b. -/
 theorem div_le_of_le_mul {a b c : α} (hc : 0 < c) (h : a ≤ b * c) : a / c ≤ b := by
   have := mul_le_mul_of_nonneg_right h (le_of_lt (inv_pos_of_pos hc))
+  rwa [mul_assoc, mul_inv_cancel c (ne_of_gt hc), mul_one, ← div_def] at this
+
+/-- Dividing keeps a strict bound from above: if a < b·c with c > 0, then a / c < b. -/
+theorem div_lt_of_lt_mul {a b c : α} (hc : 0 < c) (h : a < b * c) : a / c < b := by
+  have := mul_lt_mul_of_pos_right h (inv_pos_of_pos hc)
   rwa [mul_assoc, mul_inv_cancel c (ne_of_gt hc), mul_one, ← div_def] at this
 
 theorem one_div_nonneg {a : α} (ha : 0 ≤ a) : 0 ≤ 1 / a := by

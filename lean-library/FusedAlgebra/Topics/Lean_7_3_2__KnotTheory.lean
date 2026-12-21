@@ -54,21 +54,21 @@ theorem tsum_comm (d : R) (S T : R × R) : tsum d S T = tsum d T S := by
   unfold tsum; congr 1 <;> constructive_ring
 
 theorem tsum_assoc (d : R) (S T U : R × R) : tsum d (tsum d S T) U = tsum d S (tsum d T U) := by
-  unfold tsum; congr 1 <;> grind
+  unfold tsum; congr 1 <;> constructive_arith
 
 /-- [0] is the identity of tangle addition. -/
 theorem tsum_zeroT (d : R) (S : R × R) : tsum d S zeroT = S := by
-  unfold tsum zeroT; cases S; congr 1 <;> grind
+  unfold tsum zeroT; cases S; congr 1 <;> constructive_arith
 
 /-- The lift law is connected sum: closing a sum gives the product of the closures. -/
 theorem closeD_tsum (d : R) (S T : R × R) : closeD d (tsum d S T) = closeD d S * closeD d T := by
-  unfold closeD tsum; grind
+  unfold closeD tsum; constructive_arith
 
 /-- The homogeneous form of the dial: the [∞]-part of a sum, times d, plus its [0]-part, is the
     product (f₁ + d g₁)(f₂ + d g₂): the weighted lift 1 + d·x with x = g/f, cleared of fractions. -/
 theorem tsum_lift (d : R) (S T : R × R) :
     (tsum d S T).1 + d * (tsum d S T).2 = (S.1 + d * S.2) * (T.1 + d * T.2) := by
-  unfold tsum; grind
+  unfold tsum; constructive_arith
 
 /-- The "circle-operation value" (called the "mult-add value" before 1.0) P − 1 of a closed diagram turns connected sum into ◯ exactly.
     (A relabelling: it is the lift of P(K # L) = P(K)·P(L).) -/
@@ -86,19 +86,19 @@ theorem closeD_wall (d : R) (S T : R × R) (h : closeD d S = 0) : closeD d (tsum
 
 /-- The second wall, x = ∞: adding [∞] leaves only [∞], carrying the closure ⟨D(S)⟩. -/
 theorem tsum_infT (d : R) (S : R × R) : tsum d S infT = (0, closeD d S) := by
-  unfold tsum infT closeD; congr 1 <;> grind
+  unfold tsum infT closeD; congr 1 <;> constructive_arith
 
 /-- Stacking is adding, turned a quarter: vsum = swap ∘ tsum ∘ swap. -/
 theorem vsum_eq_swap (d : R) (S T : R × R) : vsum d S T = swapT (tsum d (swapT S) (swapT T)) := by
-  unfold vsum tsum swapT; congr 1 <;> grind
+  unfold vsum tsum swapT; congr 1 <;> constructive_arith
 
 /-- So the numerator closure is the lift for stacking. -/
 theorem closeN_vsum (d : R) (S T : R × R) : closeN d (vsum d S T) = closeN d S * closeN d T := by
-  unfold closeN vsum; grind
+  unfold closeN vsum; constructive_arith
 
 /-- A loop on its own: [0] stacked on [0] is d·[0]. -/
 theorem stack_zero_zero (d : R) : vsum d (zeroT : R × R) zeroT = (d, 0) := by
-  unfold vsum zeroT; congr 1 <;> grind
+  unfold vsum zeroT; congr 1 <;> constructive_arith
 
 /-! ## 2. One crossing, n crossings: the q-dial (A·Ai = 1, Ai = A⁻¹) -/
 
@@ -114,12 +114,12 @@ def twist (A Ai : R) : Nat → R × R
 
 /-- In y = A²·x the dial weight d becomes d·A⁻² = q − 1. -/
 theorem weight_is_q_minus_one (A Ai : R) (h : A * Ai = 1) : loopv A Ai * (Ai * Ai) = tq Ai - 1 := by
-  unfold loopv tq; grind
+  unfold loopv tq; constructive_arith
 
 /-- Rescaling by A² turns the d-dial into the (q − 1)-dial. -/
 theorem y_scale (A Ai x y : R) (h : A * Ai = 1) :
     A * A * circK (loopv A Ai) x y = circK (tq Ai - 1) (A * A * x) (A * A * y) := by
-  unfold circK loopv tq; grind
+  unfold circK loopv tq; constructive_arith
 
 /-- n twists: [n] = Aⁿ·[0] + Aⁿ·A⁻²·[n]_q·[∞]. -/
 theorem twist_formula (A Ai : R) (h : A * Ai = 1) (n : Nat) :
@@ -128,11 +128,11 @@ theorem twist_formula (A Ai : R) (h : A * Ai = 1) (n : Nat) :
   | zero => show ((1 : R), (0 : R)) = _; rw [Semiring.pow_zero, QDial.qnum_zero]; congr 1; constructive_ring
   | succ n ih =>
     rw [twist, ih, QDial.qnum_succ, Semiring.pow_succ]
-    unfold tsum loopv tq; congr 1 <;> grind
+    unfold tsum loopv tq; congr 1 <;> constructive_arith
 
 /-- One crossing closed up is a kink: ⟨D(X)⟩ = −A⁻³. -/
 theorem kink (A Ai : R) (h : A * Ai = 1) : closeD (loopv A Ai) (A, Ai) = -(Ai * Ai * Ai) := by
-  unfold closeD loopv; grind
+  unfold closeD loopv; constructive_arith
 
 /-- Closing [n] gives n kinks: (−A⁻³)ⁿ. -/
 theorem twist_closeD (A Ai : R) (h : A * Ai = 1) (n : Nat) :
@@ -146,30 +146,30 @@ theorem twist_closeD (A Ai : R) (h : A * Ai = 1) (n : Nat) :
 theorem walls_merge (A Ai : R) (h : A * Ai = 1) : A = -(Ai * Ai * Ai) ↔ A * A * A * A = -1 := by
   constructor
   · intro e; have : A * A * A * A = A * A * A * (-(Ai * Ai * Ai)) := by rw [← e]
-    grind
+    constructive_arith
   · intro e; have : -(Ai * Ai * Ai) = -(Ai * Ai * Ai) * (-(A * A * A * A)) := by rw [e]; constructive_ring
-    grind
+    constructive_arith
 
 /-- Where the walls merge the loop value is 0 ... -/
 theorem loop_zero (A Ai : R) (h : A * Ai = 1) (e : A * A * A * A = -1) : loopv A Ai = 0 := by
   unfold loopv
   have : Ai * Ai = Ai * Ai * (-(A * A * A * A)) := by rw [e]; constructive_ring
-  grind
+  constructive_arith
 
 /-- ... and the tangle q is 1 (the counting point of the dial). -/
 theorem q_one (A Ai : R) (h : A * Ai = 1) (e : A * A * A * A = -1) : tq Ai = 1 := by
   unfold tq
   have : Ai * Ai * Ai * Ai = Ai * Ai * Ai * Ai * (-(A * A * A * A)) := by rw [e]; constructive_ring
-  grind
+  constructive_arith
 
 /-- Mirror image A ↦ A⁻¹ sends q to 1/q: q(A)·q(A⁻¹) = 1. -/
 theorem mirror_q (A Ai : R) (h : A * Ai = 1) : tq Ai * tq A = 1 := by
-  unfold tq; grind
+  unfold tq; constructive_arith
 
 /-- The Potts number of the loop: Q = d² = t + 2 + t⁻¹ with t = A⁻⁴. -/
 theorem potts_Q (A Ai : R) (h : A * Ai = 1) :
     loopv A Ai * loopv A Ai = Ai * Ai * Ai * Ai + 2 + A * A * A * A := by
-  unfold loopv; grind
+  unfold loopv; constructive_arith
 
 /-! ## 3. Torus knots: Alexander polynomials as q-numbers -/
 
@@ -189,7 +189,7 @@ theorem qnum_mul (t : R) (p n : Nat) :
 /-- T(2, n): (1 + t)·[n]_(−t) = 1 − (−t)ⁿ, so for odd n, Δ(T(2,n)) = [n]_(−t). -/
 theorem alexander_T2 (t : R) (n : Nat) : (1 + t) * QDial.qnum (-t) n = 1 - (-t) ^ n := by
   have := QDial.qnum_lift (-t) n
-  grind
+  constructive_arith
 
 -- LIBRARY: qnum_at_one (at q = 1 a q-number is n) was an exact twin of QDial.qnum_at_one and is removed.
 
@@ -203,42 +203,42 @@ variable {K : Type} [Field K]
 /-- In x = g/f, adding tangles is the circle operation with weight d. -/
 theorem ratio_dial (d : K) (S T : K × K) (hS : S.1 ≠ 0) (hT : T.1 ≠ 0) :
     (tsum d S T).2 / (tsum d S T).1 = circK d (S.2 / S.1) (T.2 / T.1) := by
-  unfold tsum circK; grind
+  unfold tsum circK; constructive_arith
 
 /-- The lift 1 + d·x is the closure, divided by the [0]-coefficient. -/
 theorem lift_is_closing (d : K) (T : K × K) (hT : T.1 ≠ 0) :
     1 + d * (T.2 / T.1) = closeD d T / T.1 := by
-  unfold closeD; grind
+  unfold closeD; constructive_arith
 
 /-- Stacking is the same dial in z = f/g. -/
 theorem stack_dial (d : K) (S T : K × K) (hS : S.2 ≠ 0) (hT : T.2 ≠ 0) :
     (vsum d S T).1 / (vsum d S T).2 = circK d (S.1 / S.2) (T.1 / T.2) := by
-  unfold vsum circK; grind
+  unfold vsum circK; constructive_arith
 
 /-- One crossing added: y ↦ q·y + 1, with y = A²·g/f. -/
 theorem twist_step_y (A Ai : K) (h : A * Ai = 1) (S : K × K) (hS : S.1 ≠ 0) :
     A * A * (tsum (loopv A Ai) S (A, Ai)).2 / (tsum (loopv A Ai) S (A, Ai)).1 =
       tq Ai * (A * A * S.2 / S.1) + 1 := by
-  have hA : A ≠ 0 := by intro e; rw [e] at h; grind
-  unfold tsum loopv tq; grind
+  have hA : A ≠ 0 := by intro e; rw [e] at h; constructive_arith
+  unfold tsum loopv tq; constructive_arith
 
 /-- One crossing stacked: 1/y ↦ q⁻¹·(1/y) + 1 (the same step at 1/q, seen through 1/y). -/
 theorem stack_step_y (A Ai : K) (h : A * Ai = 1) (S : K × K) (hS : S.2 ≠ 0) :
     (vsum (loopv A Ai) S (A, Ai)).1 / (A * A * (vsum (loopv A Ai) S (A, Ai)).2) =
       tq A * (S.1 / (A * A * S.2)) + 1 := by
-  have hA : A ≠ 0 := by intro e; rw [e] at h; grind
-  have hAi : Ai ≠ 0 := by intro e; rw [e] at h; grind
-  unfold vsum loopv tq; grind
+  have hA : A ≠ 0 := by intro e; rw [e] at h; constructive_arith
+  have hAi : Ai ≠ 0 := by intro e; rw [e] at h; constructive_arith
+  unfold vsum loopv tq; constructive_arith
 
 /-- The q-step is a rotation (|q| = 1) or scaling about its finite wall c = 1/(1 − q). -/
 theorem step_about_wall (q y : K) (hq : 1 - q ≠ 0) : q * y + 1 - 1 / (1 - q) = q * (y - 1 / (1 - q)) := by
-  grind
+  constructive_arith
 
 /-- So the twists sit on a circle around the wall: [n]_q = c − qⁿ·c. -/
 theorem twists_on_circle (q : K) (hq : 1 - q ≠ 0) (n : Nat) :
     QDial.qnum q n = 1 / (1 - q) - q ^ n * (1 / (1 - q)) := by
   have := QDial.qnum_lift q n
-  grind
+  constructive_arith
 
 /-- At a root of unity qᵐ = 1 the polygon closes: m twists return y to 0. -/
 theorem twists_close (q : K) (hq : 1 - q ≠ 0) (m : Nat) (hm : q ^ m = 1) : QDial.qnum q m = 0 := by
@@ -255,16 +255,16 @@ theorem conway_add (A Ai : K) (h : A * Ai = 1) (e : A * A * A * A = -1) (S T : K
     A * A * (tsum (loopv A Ai) S T).2 / (tsum (loopv A Ai) S T).1 =
       A * A * S.2 / S.1 + A * A * T.2 / T.1 := by
   have h0 := loop_zero A Ai h e
-  rw [h0]; unfold tsum; grind
+  rw [h0]; unfold tsum; constructive_arith
 
 /-- ... and 1/F is additive under stacking. -/
 theorem conway_stack (A Ai : K) (h : A * Ai = 1) (e : A * A * A * A = -1) (S T : K × K)
     (hS : S.2 ≠ 0) (hT : T.2 ≠ 0) :
     (vsum (loopv A Ai) S T).1 / (A * A * (vsum (loopv A Ai) S T).2) =
       S.1 / (A * A * S.2) + T.1 / (A * A * T.2) := by
-  have hA : A ≠ 0 := by intro e'; rw [e'] at h; grind
+  have hA : A ≠ 0 := by intro e'; rw [e'] at h; constructive_arith
   have h0 := loop_zero A Ai h e
-  rw [h0]; unfold vsum; grind
+  rw [h0]; unfold vsum; constructive_arith
 
 end Field
 
@@ -290,16 +290,16 @@ theorem rational_fractions :
 /-- Both steps keep the determinant p·s − q·r of any two fractions (they are in SL(2, ℤ)). -/
 theorem hstep_det (a : Int) (P Q : Int × Int) :
     (hstep a P).1 * (hstep a Q).2 - (hstep a P).2 * (hstep a Q).1 = P.1 * Q.2 - P.2 * Q.1 := by
-  unfold hstep; grind
+  unfold hstep; constructive_arith
 theorem vstep_det (a : Int) (P Q : Int × Int) :
     (vstep a P).1 * (vstep a Q).2 - (vstep a P).2 * (vstep a Q).1 = P.1 * Q.2 - P.2 * Q.1 := by
-  unfold vstep; grind
+  unfold vstep; constructive_arith
 
 /-- Twist forward, back: the steps are invertible. -/
 theorem hstep_inv (a : Int) (P : Int × Int) : hstep (-a) (hstep a P) = P := by
-  unfold hstep; cases P; congr 1 <;> grind
+  unfold hstep; cases P; congr 1 <;> constructive_arith
 theorem vstep_inv (a : Int) (P : Int × Int) : vstep (-a) (vstep a P) = P := by
-  unfold vstep; cases P; congr 1 <;> grind
+  unfold vstep; cases P; congr 1 <;> constructive_arith
 
 /-! ## 6. Laurent brackets: the tangle algebra reproduces the PD-code brackets of QAcross.Knots -/
 

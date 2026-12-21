@@ -25,44 +25,45 @@
        with ω a cube root of unity, checked in ℚ(ω). On the sphere these are the four axes of
        a regular tetrahedron, each vertex paired with its antipode.
   LIBRARY NOTE: first compiled in the shared library, after SeveralWaves. One change: the
-  seven symbolic grind proofs hit Lean's default recursion limit while normalizing the
+  seven symbolic constructive_arith proofs hit Lean's default recursion limit while normalizing the
   expanded rule4, so the file sets maxRecDepth 100000. No statement changed. No exact twins.
 -/
 import FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace RuleBreakers
 open SeveralWaves
 
--- LIBRARY: grind needs a deeper recursion limit to normalize the expanded rule4.
+-- LIBRARY: constructive_arith needs a deeper recursion limit to normalize the expanded rule4.
 set_option maxRecDepth 100000
 
 /-! ## A. Graph-shaped arrays (argument order: 01 02 03 12 13 23) -/
 
 /-- a path of three pairs obeys the rule for all weights -/
-theorem path_obeys (x y z : Rat) : rule4 x 1 1 y 1 z = 0 := by
+theorem path_obeys (x y z : Moves.Fraction) : rule4 x 1 1 y 1 z = 0 := by
   unfold rule4; constructive_ring
 
 /-- a star obeys the rule for all weights -/
-theorem star_obeys (x y z : Rat) : rule4 x y z 1 1 1 = 0 := by
+theorem star_obeys (x y z : Moves.Fraction) : rule4 x y z 1 1 1 = 0 := by
   unfold rule4; constructive_ring
 
 /-- a triangle with a lone fourth wave obeys the rule -/
-theorem triangle_obeys (x y z : Rat) : rule4 x y 1 z 1 1 = 0 := by
+theorem triangle_obeys (x y z : Moves.Fraction) : rule4 x y 1 z 1 1 = 0 := by
   unfold rule4; constructive_ring
 
 /-- a triangle with a pendant wave obeys the rule for all weights -/
-theorem paw_obeys (x y z w : Rat) : rule4 x y 1 z 1 w = 0 := by
+theorem paw_obeys (x y z w : Moves.Fraction) : rule4 x y 1 z 1 w = 0 := by
   unfold rule4; constructive_ring
 
 /-- the 4-cycle 0–1–2–3–0 with diagonals 1: the rule is the product of (w − 1)² over its pairs -/
-theorem cycle_rule (x y z w : Rat) :
+theorem cycle_rule (x y z w : Moves.Fraction) :
     rule4 x 1 w y 1 z = (x - 1) * (x - 1) * ((y - 1) * (y - 1)) * ((z - 1) * (z - 1))
       * ((w - 1) * (w - 1)) := by
   unfold rule4; constructive_ring
 
 /-- the 4-cycle with one diagonal, one weight k -/
-theorem diamond_rule (k : Rat) :
+theorem diamond_rule (k : Moves.Fraction) :
     rule4 k k k k k 1 = k * ((k - 1) * (k - 1) * (k - 1) * (k - 1)) * ((k - 1) * (k - 1) * (k - 1) * (k - 1)) := by
   unfold rule4; constructive_ring
 
@@ -73,7 +74,7 @@ theorem cycle_two_breaks : rule4 2 1 2 2 1 2 = 1 := by
 /-! ## B. One weight on every pair -/
 
 /-- every pair of four waves at weight k -/
-theorem uniform_rule (k : Rat) :
+theorem uniform_rule (k : Moves.Fraction) :
     rule4 k k k k k k = -(k * k * k) * ((k - 1) * (k - 1) * (k - 1) * (k - 1))
       * ((k - 1) * (k - 1) * (k - 1) * (k - 1)) * (k + 2) := by
   unfold rule4; constructive_ring
@@ -88,13 +89,13 @@ theorem uniform_minus_two_obeys : rule4 (-2) (-2) (-2) (-2) (-2) (-2) = 0 := by
 
 /-- with waves (0, ∞) and (1, 1/k), a third wave (t, t/k) has weight k to both exactly when
     t is a root of t² − (k + 1)t + 1 (numerator of the cross ratio minus k) -/
-theorem third_wave (k t : Rat) :
+theorem third_wave (k t : Moves.Fraction) :
     (1 - t) * (k - k * t) - k * ((k - t) * (1 - k * t)) = -(k * (k - 1)) * (t * t - (k + 1) * t + 1) := by
   constructive_ring
 
 /-- four waves need the pair of roots to be the cube roots of unity (t² + t + 1 = 0);
     against the quadratic that leaves (k + 2)·t = 0, so k = −2 -/
-theorem fourth_wave_forces (k t : Rat) :
+theorem fourth_wave_forces (k t : Moves.Fraction) :
     (t * t - (k + 1) * t + 1) - (t * t + t + 1) = -((k + 2) * t) := by
   constructive_ring
 
@@ -102,9 +103,14 @@ theorem fourth_wave_forces (k t : Rat) :
 
 /-- a + b·ω with ω a primitive cube root of unity -/
 structure Eis where
-  re : Rat
-  om : Rat
-  deriving DecidableEq
+  re : Moves.Fraction
+  om : Moves.Fraction
+
+/-- Equal exactly when both parts are equal; decided part by part, so the kernel can evaluate it. -/
+instance : DecidableEq Eis := fun a b =>
+  decidable_of_iff (a.re = b.re ∧ a.om = b.om)
+    ⟨fun ⟨h1, h2⟩ => by cases a; cases b; dsimp only at h1 h2; subst h1; subst h2; rfl,
+     fun h => by subst h; exact ⟨rfl, rfl⟩⟩
 
 namespace Eis
 def mul (x y : Eis) : Eis := ⟨x.re * y.re - x.om * y.om, x.re * y.om + x.om * y.re - x.om * y.om⟩

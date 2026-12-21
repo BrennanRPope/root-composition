@@ -19,6 +19,8 @@
   First compiled in the shared library on Nov 27, as FusedAlgebra.Topics.Lean_3_1_8__Stability
   (namespace CircleOp.Stability, the library's convention; no proof changed).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace CircleOp.Stability
 open Lean.Grind
 
@@ -28,7 +30,7 @@ variable {R : Type} [Ring R]
     λ-eigenspace of H. -/
 theorem shift_to_level (J H E lam : R) (hl : lam * J = J * lam) :
     (J * H + E) - lam * J = E + J * (H - lam) := by
-  rw [Ring.sub_eq_add_neg H lam, Semiring.left_distrib, Ring.mul_neg, hl]; grind
+  rw [Ring.sub_eq_add_neg H lam, Semiring.left_distrib, OrderedFieldFacts.mul_neg, hl]; constructive_arith
 
 /-- With E² = 0 the flow of E is t ↦ 1 + tE: it composes as a group in t, so it is the exponential
     of tE, and it grows linearly unless E = 0. -/
@@ -39,27 +41,27 @@ theorem nilpotent_flow (E s t : R) (hE : E * E = 0) (ht : t * E = E * t) :
       ← Semiring.mul_assoc]
   rw [Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib, this, hE]
   rw [Semiring.mul_one, Semiring.one_mul, Semiring.right_distrib]
-  have z : s * t * (0 : R) = 0 := by grind
-  rw [z]; grind
+  have z : s * t * (0 : R) = 0 := by constructive_arith
+  rw [z]; constructive_arith
 
 /-- If Jᵀ = a + bJ with central scalars, squaring (Jᵀ)² = −1 gives (a² − b² + 1) + 2ab·J = 0. -/
 theorem transpose_turn (J a b : R) (hJ : J * J = -1) (ha : a * J = J * a) (hb : b * J = J * b)
     (hab : a * b = b * a) :
     (a + b * J) * (a + b * J) + 1 = (a * a - b * b + 1) + (a * b + a * b) * J := by
   have e1 : (a + b * J) * (a + b * J) = a * a + a * (b * J) + b * J * a + b * J * (b * J) := by
-    rw [Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib]; grind
+    rw [Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib]; constructive_arith
   have e2 : b * J * a = a * b * J := by
     rw [Semiring.mul_assoc, ← ha, ← Semiring.mul_assoc, hab]
   have e3 : b * J * (b * J) = -(b * b) := by
     rw [Semiring.mul_assoc, ← Semiring.mul_assoc J b J, ← hb, Semiring.mul_assoc,
-      ← Semiring.mul_assoc, hJ, Ring.mul_neg, Semiring.mul_one]
+      ← Semiring.mul_assoc, hJ, OrderedFieldFacts.mul_neg, Semiring.mul_one]
   have e4 : a * (b * J) = a * b * J := (Semiring.mul_assoc _ _ _).symm
   rw [e1, e2, e3, e4, Semiring.right_distrib (a * b) (a * b) J]
-  grind
+  constructive_arith
 
 /-- With Jᵀ = −J, the generator JH is antisymmetric: (JH)ᵀ = H Jᵀ = −HJ = −JH. -/
 theorem JH_antisymm (J H Jt : R) (hJt : Jt = -J) (hJH : J * H = H * J) :
     H * Jt = -(J * H) := by
-  rw [hJt, Ring.mul_neg, hJH]
+  rw [hJt, OrderedFieldFacts.mul_neg, hJH]
 
 end CircleOp.Stability

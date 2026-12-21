@@ -33,6 +33,8 @@
   Not proved here: that every polynomial map is a sum of homogeneous pieces (true over the rationals, reals and complex
   numbers by collecting terms by degree; known), and the real-number limits behind "tear" (stated as the fixed jump).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace AlgebraicJoint
 
 open Lean.Grind
@@ -61,10 +63,10 @@ end M2
 open M2
 
 theorem det_mul (x y : M2) : det (mul x y) = det x * det y := by
-  cases x; cases y; simp only [det, mul]; grind
+  cases x; cases y; simp only [det, mul]; constructive_arith
 
 theorem smul_mul_smul (s t : Int) (x y : M2) : mul (smul s x) (smul t y) = smul (s * t) (mul x y) := by
-  cases x; cases y; simp only [smul, mul, M2.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  cases x; cases y; simp only [smul, mul, M2.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_arith
 
 /-- The tear map's second block: the cell times the sign of its determinant. -/
 def twist (x : M2) : M2 := smul (det x).sign x
@@ -83,12 +85,12 @@ theorem tear_number (t : Int) : tear (num t) = (num t, num t) := by
   by_cases h : t = 0
   · subst h; decide
   · have hs : (det (num t)).sign = 1 := by
-      have : det (num t) = t * t := by simp only [det, num]; grind
+      have : det (num t) = t * t := by simp only [det, num]; constructive_arith
       rw [this, Int.sign_mul]
       rcases Int.lt_or_gt_of_ne h with h' | h'
       · rw [Int.sign_eq_neg_one_of_neg h']; decide
       · rw [Int.sign_eq_one_of_pos h']; decide
-    rw [hs]; simp only [smul, num, M2.mk.injEq]; grind
+    rw [hs]; simp only [smul, num, M2.mk.injEq]; constructive_arith
 
 /-- No two values land on one copy. -/
 theorem tear_injective (x y : M2) (h : tear x = tear y) : x = y := congrArg Prod.fst h
@@ -96,15 +98,15 @@ theorem tear_injective (x y : M2) (h : tear x = tear y) : x = y := congrArg Prod
 /-- It scales with numbers: P(t·x) = t·P(x), block by block. -/
 theorem tear_scale (t : Int) (x : M2) : tear (smul t x) = (smul t (tear x).1, smul t (tear x).2) := by
   simp only [tear, twist, Prod.mk.injEq, true_and]
-  have hd : det (smul t x) = (t * t) * det x := by cases x; simp only [det, smul]; grind
+  have hd : det (smul t x) = (t * t) * det x := by cases x; simp only [det, smul]; constructive_arith
   rw [hd, Int.sign_mul, Int.sign_mul]
   by_cases h : t = 0
-  · subst h; cases x; simp only [smul, M2.mk.injEq]; grind
+  · subst h; cases x; simp only [smul, M2.mk.injEq]; constructive_arith
   · have : t.sign * t.sign = 1 := by
       rcases Int.lt_or_gt_of_ne h with h' | h'
       · rw [Int.sign_eq_neg_one_of_neg h']; decide
       · rw [Int.sign_eq_one_of_pos h']; decide
-    rw [this]; cases x; simp only [smul, M2.mk.injEq]; grind
+    rw [this]; cases x; simp only [smul, M2.mk.injEq]; constructive_arith
 
 /-- The wall (det = 0) goes to a wall: its twisted copy is 0. -/
 theorem tear_wall (x : M2) (h : det x = 0) : (tear x).2 = ⟨0, 0, 0, 0⟩ := by
@@ -125,12 +127,12 @@ while the copy of the wall slope diag(1, 0) is 0. -/
 theorem tear_jump (e : Int) (he : 0 < e) :
     (tear (diag 1 e)).2 = diag 1 e ∧ (tear (diag 1 (-e))).2 = diag (-1) e ∧ (tear (diag 1 0)).2 = diag 0 0 := by
   have h1 : (det (diag 1 e)).sign = 1 := by
-    simp only [det, diag]; rw [Int.sign_eq_one_of_pos]; omega
+    simp only [det, diag]; rw [Int.sign_eq_one_of_pos]; constructive_linarith_cases
   have h2 : (det (diag 1 (-e))).sign = -1 := by
-    simp only [det, diag]; rw [Int.sign_eq_neg_one_of_neg]; omega
+    simp only [det, diag]; rw [Int.sign_eq_neg_one_of_neg]; constructive_linarith_cases
   refine ⟨?_, ?_, ?_⟩
-  · simp only [tear, twist]; rw [h1]; simp only [smul, diag, M2.mk.injEq]; grind
-  · simp only [tear, twist]; rw [h2]; simp only [smul, diag, M2.mk.injEq]; grind
+  · simp only [tear, twist]; rw [h1]; simp only [smul, diag, M2.mk.injEq]; constructive_arith
+  · simp only [tear, twist]; rw [h2]; simp only [smul, diag, M2.mk.injEq]; constructive_arith
   · decide
 
 /-! ### B. The algebraic replacement: built by adding and multiplying -/
@@ -159,8 +161,8 @@ def S (two : J) (w : Nat → J) : Nat → Nat → J
 theorem S_sub (two : J) (u v : Nat → J) (E j : Nat) :
     S two (fun d => u d - v d) E j = S two u E j - S two v E j := by
   induction E with
-  | zero => simp only [S]; grind
-  | succ E ih => simp only [S]; rw [ih]; grind
+  | zero => simp only [S]; constructive_arith
+  | succ E ih => simp only [S]; rw [ih]; constructive_arith
 
 theorem S_zero_of (two : J) (w : Nat → J) (E j : Nat) (h : ∀ d, d ≤ E → w d = 0) : S two w E j = 0 := by
   induction E with
@@ -176,7 +178,7 @@ theorem S_shift (two : J) (w : Nat → J) (D E j : Nat) :
       = S two (fun d => (pw two d - pw two (D + 1)) * w d) E j := by
   induction E with
   | zero =>
-    simp only [S, Nat.mul_zero, pw]; grind
+    simp only [S, Nat.mul_zero, pw]; constructive_arith
   | succ E ih =>
     simp only [S]
     rw [← ih]
@@ -187,7 +189,7 @@ theorem S_shift (two : J) (w : Nat → J) (D E j : Nat) :
     have e3 : pw two (D + 1) * (S two w E j + pw two (j * (E + 1)) * w (E + 1))
         = pw two (D + 1) * S two w E j + pw two (j * (E + 1)) * pw two (D + 1) * w (E + 1) := by
       rw [Semiring.left_distrib, ← Semiring.mul_assoc, e2]
-    rw [e3]; grind
+    rw [e3]; constructive_arith
 
 /-- **The pieces vanish.** If Σ_{d ≤ D} (2^j)^d · w d = 0 for every j, and 2^a − 2^b cancels for a ≠ b, every w d is 0
 (a Vandermonde argument by doubling, with no binomials). -/
@@ -209,19 +211,19 @@ theorem pieces_vanish (two : J) (cancel : ∀ (a b : Nat) (x : J), a ≠ b → (
       rw [h (j + 1), h j, Semiring.mul_zero] at t
       have top : S two w' (D + 1) j = S two w' D j := by
         show S two w' D j + pw two (j * (D + 1)) * ((pw two (D + 1) - pw two (D + 1)) * w (D + 1)) = _
-        grind
-      rw [← top]; rw [← t]; grind
+        constructive_arith
+      rw [← top]; rw [← t]; constructive_arith
     have low : ∀ d, d ≤ D → w d = 0 := by
       intro d hd
-      exact cancel d (D + 1) (w d) (by omega) (ih w' hw' d hd)
+      exact cancel d (D + 1) (w d) (by constructive_linarith_cases) (ih w' hw' d hd)
     have hz := h 0
     simp only [S] at hz
     rw [S_zero_of two w D 0 low, Nat.zero_mul, pw, Semiring.one_mul] at hz
-    have hz' : w (D + 1) = 0 := by grind
+    have hz' : w (D + 1) = 0 := by constructive_arith
     intro d hd
     rcases Nat.lt_or_ge d (D + 1) with hl | hg
-    · exact low d (by omega)
-    · rw [show d = D + 1 by omega]; exact hz'
+    · exact low d (by constructive_linarith_cases)
+    · rw [show d = D + 1 by constructive_linarith_cases]; exact hz'
 end Pieces
 
 section Placement
@@ -249,14 +251,14 @@ theorem polynomial_is_linear_piece (P : A → J) (Q : Nat → A → J) (twoA : A
       induction E with
       | zero => simp only [S, piece, Nat.mul_zero, pw, Semiring.one_mul]
       | succ E ih =>
-        simp only [S]; rw [ih (by omega), piece, Nat.zero_mul, pw, Semiring.one_mul]
+        simp only [S]; rw [ih (by constructive_linarith_cases), piece, Nat.zero_mul, pw, Semiring.one_mul]
     exact this D (Nat.le_refl D)
   -- subtract 2^j · P x at degree one
   let e : Nat → J := fun d => if d = 1 then P x else 0
-  have e0 : e 0 = 0 := by show (if (0 : Nat) = 1 then P x else 0) = 0; split <;> first | omega | rfl
-  have e1 : e 1 = P x := by show (if (1 : Nat) = 1 then P x else 0) = P x; split <;> first | rfl | omega
+  have e0 : e 0 = 0 := by show (if (0 : Nat) = 1 then P x else 0) = 0; split <;> first | constructive_linarith_cases | rfl
+  have e1 : e 1 = P x := by show (if (1 : Nat) = 1 then P x else 0) = P x; split <;> first | rfl | constructive_linarith_cases
   have eS : ∀ n, e (n + 2) = 0 := fun n => by
-    show (if n + 2 = 1 then P x else 0) = 0; split <;> first | omega | rfl
+    show (if n + 2 = 1 then P x else 0) = 0; split <;> first | constructive_linarith_cases | rfl
   have se : ∀ j, S two e D j = pw two j * P x := by
     intro j
     have all : ∀ E, S two e (E + 1) j = pw two j * P x := by
@@ -264,18 +266,18 @@ theorem polynomial_is_linear_piece (P : A → J) (Q : Nat → A → J) (twoA : A
       induction E with
       | zero =>
         show pw two (j * 0) * e 0 + pw two (j * (0 + 1)) * e (0 + 1) = _
-        rw [e0, e1, Nat.zero_add, Nat.mul_one, Semiring.mul_zero]; grind
+        rw [e0, e1, Nat.zero_add, Nat.mul_one, Semiring.mul_zero]; constructive_arith
       | succ E ih =>
         show S two e (E + 1) j + pw two (j * (E + 1 + 1)) * e (E + 1 + 1) = _
-        rw [ih, eS E, Semiring.mul_zero]; grind
-    obtain ⟨D', rfl⟩ : ∃ D', D = D' + 1 := ⟨D - 1, by omega⟩
+        rw [ih, eS E, Semiring.mul_zero]; constructive_arith
+    obtain ⟨D', rfl⟩ : ∃ D', D = D' + 1 := ⟨D - 1, by constructive_linarith_cases⟩
     exact all D'
   have hc : ∀ j, S two (fun d => Q d x - e d) D j = 0 := by
     intro j
-    rw [S_sub, se, ← line, ← sum, scale]; grind
+    rw [S_sub, se, ← line, ← sum, scale]; constructive_arith
   have h1 := pieces_vanish two cancel D (fun d => Q d x - e d) hc 1 hD
   rw [e1] at h1
-  grind
+  constructive_arith
 
 /-- So when the first-degree piece adds, the placement adds. -/
 theorem polynomial_adds (P : A → J) (Q : Nat → A → J) (twoA : A) (two : J) (D : Nat) (hD : 1 ≤ D)
@@ -323,7 +325,7 @@ y = 0 (the old infinity) absorbs everything: two walls, swapped by the chart. -/
 theorem chart_swaps_walls {F : Type} [Field F] (m n : F) (hm : m ≠ 0) (hn : n ≠ 0) :
     (m * n)⁻¹ = m⁻¹ * n⁻¹ ∧ (∀ y : F, (0 : F) * y = 0) := by
   refine ⟨?_, fun y => Semiring.zero_mul y⟩
-  grind
+  constructive_arith
 
 /-! ## D. The append-only log (round 2)
 
@@ -355,15 +357,15 @@ def smul (t : R) (x : MR R) : MR R := ⟨t*x.a, t*x.b, t*x.c, t*x.d⟩
 def det (x : MR R) : R := x.a*x.d - x.b*x.c
 def num (t : R) : MR R := ⟨t, 0, 0, t⟩
 theorem det_mul (x y : MR R) : det (mul x y) = det x * det y := by
-  cases x; cases y; simp only [det, mul]; grind
+  cases x; cases y; simp only [det, mul]; constructive_arith
 theorem smul_mul_smul (s t : R) (x y : MR R) :
     mul (smul s x) (smul t y) = smul (s*t) (mul x y) := by
-  cases x; cases y; simp only [smul, mul, MR.mk.injEq]; refine ⟨?_,?_,?_,?_⟩ <;> grind
+  cases x; cases y; simp only [smul, mul, MR.mk.injEq]; refine ⟨?_,?_,?_,?_⟩ <;> constructive_arith
 end MR
 
 theorem pw_mul {R : Type} [CommRing R] (s t : R) : ∀ n, pw (s*t) n = pw s n * pw t n
-  | 0 => by simp only [pw]; grind
-  | n+1 => by simp only [pw]; rw [pw_mul s t n]; grind
+  | 0 => by simp only [pw]; constructive_arith
+  | n+1 => by simp only [pw]; rw [pw_mul s t n]; constructive_arith
 
 /-- The polynomial impostor: scale a cell by a power of its determinant. -/
 def detTwist {R : Type} [CommRing R] (n : Nat) (x : MR R) : MR R := MR.smul (pw x.det n) x
@@ -439,7 +441,7 @@ theorem OpTerm.toPoly_eval (ρ : Nat → R) : ∀ t : OpTerm R, t.toPoly.eval ρ
   | .num _ => rfl
   | .op k s t => by
       simp only [OpTerm.toPoly, PolyTerm.eval, OpTerm.eval, circ, toPoly_eval ρ s, toPoly_eval ρ t]
-      grind
+      constructive_arith
 
 /-- Every polynomial term is an operation term on dials 0 and 1 with the numbers 1 and −1:
 adding is dial 0, and a·b = ((a ∘₀ −1) ∘₁ (b ∘₀ −1)) ∘₀ 1. -/
@@ -454,10 +456,10 @@ theorem PolyTerm.toOp_eval (ρ : Nat → R) : ∀ p : PolyTerm R, p.toOp.eval ρ
   | .num _ => rfl
   | .add s t => by
       simp only [PolyTerm.toOp, OpTerm.eval, PolyTerm.eval, circ, toOp_eval ρ s, toOp_eval ρ t]
-      grind
+      constructive_arith
   | .mul s t => by
       simp only [PolyTerm.toOp, OpTerm.eval, PolyTerm.eval, circ, toOp_eval ρ s, toOp_eval ρ t]
-      grind
+      constructive_arith
 
 /-- Uses only dials 0 and 1. -/
 def OpTerm.dials : OpTerm R → List R
@@ -480,7 +482,13 @@ theorem PolyTerm.toOp_dials : ∀ p : PolyTerm R, ∀ k ∈ p.toOp.dials, k = 0 
       have hs := toOp_dials s k
       have ht := toOp_dials t k
       simp only [PolyTerm.toOp, OpTerm.dials, List.mem_cons, List.mem_append, List.append_nil] at hk
-      grind
+      rcases hk with h | h | (h | h) | h | h
+      · exact Or.inl h
+      · exact Or.inr h
+      · exact Or.inl h
+      · exact hs h
+      · exact Or.inl h
+      · exact ht h
 
 end Dials
 
@@ -502,7 +510,7 @@ theorem wall_absorbs_term (ρ : Nat → Int) (i : Nat) (hi : ρ i = -1) :
     ∀ t : OpTerm Int, oneDial t = true → occurs i t = true → t.eval ρ = -1
   | .var j, _, h => by
       simp only [occurs, beq_iff_eq] at h; subst h; exact hi
-  | .num _, _, h => by simp [occurs] at h
+  | .num _, _, h => by simp only [occurs] at h; cases h
   | .op k s t, h1, h2 => by
       simp only [oneDial, Bool.and_eq_true, beq_iff_eq] at h1
       obtain ⟨⟨hk, hs⟩, ht⟩ := h1
@@ -510,8 +518,8 @@ theorem wall_absorbs_term (ρ : Nat → Int) (i : Nat) (hi : ρ i = -1) :
       simp only [occurs, Bool.or_eq_true] at h2
       simp only [OpTerm.eval, circ]
       rcases h2 with h | h
-      · rw [wall_absorbs_term ρ i hi s hs h]; grind
-      · rw [wall_absorbs_term ρ i hi t ht h]; grind
+      · rw [wall_absorbs_term ρ i hi s hs h]; constructive_arith
+      · rw [wall_absorbs_term ρ i hi t ht h]; constructive_arith
 
 def env (a b : Int) : Nat → Int := fun i => if i = 0 then a else if i = 1 then b else 0
 
@@ -534,16 +542,16 @@ theorem one_dial_cannot_add :
   cases h0 : occurs 0 t with
   | true =>
       have := wall_absorbs_term (env (-1) 1) 0 (by simp [env]) t h1 h0
-      have := h (-1) 1; omega
+      have := h (-1) 1; constructive_linarith_cases
   | false =>
     cases h1' : occurs 1 t with
     | true =>
         have := wall_absorbs_term (env 1 (-1)) 1 (by simp [env]) t h1 h1'
-        have := h 1 (-1); omega
+        have := h 1 (-1); constructive_linarith_cases
     | false =>
         have e1 := eval_free 1 0 t h0 h1'
         have e0 := eval_free 0 0 t h0 h1'
-        have := h 1 0; have := h 0 0; omega
+        have := h 1 0; have := h 0 0; constructive_linarith_cases
 end OneDial
 
 /-! ## F. One dial plus a log, and equating two frames' dials (round 3b)
@@ -579,29 +587,29 @@ theorem power_translator {F : Type} [Field F] (k k' : F) (hk' : k' ≠ 0) (n : N
   have h : ∀ x, 1 + k' * T x = pw (1 + k*x) n := by
     intro x; simp only [T]
     rw [show k' * ((pw (1 + k*x) n - 1) / k') = pw (1 + k*x) n - 1 from by
-      rw [Field.div_eq_mul_inv]; grind]
-    grind
+      rw [Field.div_eq_mul_inv]; constructive_arith]
+    constructive_arith
   rw [h, h, h, ← pw_mul]
-  congr 1; grind
+  congr 1; constructive_arith
 
 /-- It sends the wall to the wall when n ≥ 1: the copy's slope is 0. -/
 theorem power_translator_wall {F : Type} [Field F] (k k' : F) (hk : k ≠ 0) (hk' : k' ≠ 0) (n : Nat) :
     1 + k' * ((pw (1 + k*(-1/k)) (n+1) - 1) / k') = 0 := by
-  have : 1 + k * (-1/k) = 0 := by rw [Field.div_eq_mul_inv]; grind
+  have : 1 + k * (-1/k) = 0 := by rw [Field.div_eq_mul_inv]; constructive_arith
   rw [this]; simp only [pw]
   rw [show k' * ((pw (0:F) n * 0 - 1) / k') = pw (0:F) n * 0 - 1 from by
-    rw [Field.div_eq_mul_inv]; grind]
-  grind
+    rw [Field.div_eq_mul_inv]; constructive_arith]
+  constructive_arith
 
 /-- The flat dial has no wall, so no onto map carries a curved dial onto it. -/
 theorem no_onto_flat {F : Type} [Field F] (k : F) (hk : k ≠ 0) (φ : F → F)
     (carry : ∀ a b, φ (a + b + k*a*b) = φ a + φ b) (onto : ∀ y, ∃ x, φ x = y) : False := by
   have hw : ∀ y, (-1/k) + y + k*(-1/k)*y = -1/k := by
-    intro y; rw [Field.div_eq_mul_inv]; grind
+    intro y; rw [Field.div_eq_mul_inv]; constructive_arith
   obtain ⟨x, hx⟩ := onto 1
   have := carry (-1/k) x
   rw [hw, hx] at this
-  grind
+  constructive_arith
 
 end LogFrames
 

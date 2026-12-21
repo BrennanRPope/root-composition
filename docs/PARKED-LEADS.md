@@ -111,17 +111,63 @@ Lee–Yang paper), and [Reality Check](REALITY-CHECK.md) as a tool for screening
 - **Lean:** [`Lean_6_3__YangMillsGap`](../lean-library/FusedAlgebra/Topics/Lean_6_3__YangMillsGap.lean).
 - **Back when:** the dark-energy question gives a fixed number: the theory's rules fix the dial's slope before any fit to data, and that slope then holds up against new survey data.
 
-## Near-misses as a comma (added Dec 21, 2026)
+## Near-misses as a comma (added Dec 21, 2026; statement corrected Dec 21, 2026)
 
-**Where it stands:** in equal temperament pure frequency ratios fail to close up by a small gap, a comma, because
-pitch is read on a log scale. The lead: the theory's near-misses (the charged leptons' phase against two ninths of a
-radian, the up-and-down twist 12.73° against the Cabibbo angle 12.96°) may be such gaps, left where a quantity's value
-and its log ruler are read against each other. Round 67 of
-[4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)
-found the value and log ruler are exactly round 64's two readings, and that the gap at two ninths, 0.21°, sits near the
-Cabibbo gap, but that was seen after the angle was known, so it is not evidence. **What brings it back:** a rule, fixed
-before comparing, saying which quantities are read raw and which on the log ruler, with a comma it predicts for a gap
-not yet looked at.
+**The idea:** relativity and equal temperament share one construction. Each dial is one group seen in charts: the
+raw element, which composes by the operation (on dial 1 it composes like redshift, (1 + z₁)(1 + z₂) = 1 + z), the slope
+(on dial 1 this is velocity, composing by (u + v)/(1 + uv)) and the log ruler τ = log(1 + k·a)/k, where composing is
+adding (rapidity; for pitch, cents). That half is exact, and it is the theory's own core picture (README, "The core
+picture"); it is known mathematics (the logarithm of a one-parameter group; rapidity, Varićak 1910 and Robb 1911).
+
+**Corrected statement of the lead.** A comma is not the gap between a quantity's value and its own log-ruler reading
+(that gap is a chart difference, like velocity minus rapidity, and carries no meaning in music either). A comma is the
+gap between **two steps on the same log ruler that have no common measure**, left when the pair is forced into one
+scale: twelve fifths against seven octaves (12·log 3 − 19·log 2, the Pythagorean comma). The lead is whether the
+theory's near-misses are such gaps between two of its own steps.
+
+**Where it stands:** round 67 of [4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md) tested the chart gap (the value against its log ruler, two
+ninths against tan of two ninths), so it did not test a comma. Tested as a comma, the theory does own such pairs (one
+radian against one turn, under proposed axiom 8; the hop of two ninths of a radian against the turn; doubling against
+tripling, which is music's own pair), but none closes cleanly: a turn is about 56.55 ninths of a radian, a miss of
+nearly half a step, close to the worst possible. Commas are also cheap to find after the fact: 311 hops against 11
+turns match the Cabibbo gap as well as round 67's number did. The idea depends on proposed axiom 8 (under review), so it
+cannot rescue it. It does remove one choice: amounts that add when steps chain (ticks, hops, shares, phases) belong on
+the log ruler, so reading the across part of a meeting as an arc (the cross-term route of rounds 59 and 61) is
+inconsistent with it. Independent review, Dec 21, 2026.
+
+**What brings it back:** one formula, derived before computing from what a family of particles carries, that gives each
+family its whole-number coefficients on a fixed pair of steps, scored against a target not yet looked at. Today no
+sharp, unaimed target exists: the one neutrino phase on the lattice below that fits is the phase Brannen published in
+2006, already seen. The test, written so it can be committed before computing:
+
+```
+TEST C1: phases on the radian-and-turn lattice        (commit this block before computing)
+
+Reading rule (no choice): every amount that adds when steps chain (ticks, hops, shares,
+  phases) is read on the log ruler. Koide's phase is the hop's amount on the log ruler.
+  No raw value is re-read as an arc.
+Steps: g1 = one ninth of a radian (proposed axiom 8, under review, with round 49);
+       g2 = one 24th of a turn (round 62's two gears, halved; round 45's 15 degrees).
+Rule:  phase(family) = h*g1 + c*g2, folded to 0..60 degrees by the ring's symmetries.
+       h = 2 for every family (round 37).
+       c = ONE formula in the family's charge, filling or colour, written here, with no
+           free number. (Missing today; C1 cannot run without it.)
+Shape: free families on Koide's cone (round 54); roots may be negative.
+Scorecard (known data, counts for nothing): charged leptons need c = 0; neutrino ratio of
+  splittings 0.0266 to 0.0327 (NuFIT 6.0, three standard deviations); quark phases 0.099
+  to 0.102 and 0.051 to 0.052 radians.
+Gate: the rule must pass the lepton and neutrino rows, and say in advance whether quarks
+  are in scope. A gate failure is a miss and ends C1.
+Advance outputs (scale from the large splitting): lightest mass, sum, ordering.
+Pass: ordering as predicted; when the sum is measured, within ten per cent.
+Miss: wrong ordering; sum outside the band; or any change to h, c, g1, g2 after this commit.
+Budget: one rule. A second rule is a new test with half the weight.
+```
+
+Without the formula for c, a hit is expected by chance (with the lattice's first 37 phases, the chance that at least
+one fits the neutrino ratio is about two in three), so a pass would carry no weight. Credit, if taken up: commas and regular temperaments (Zhu Zaiyu 1584;
+Barbour 1951; Milne, Sethares and Plamondon 2007), Størmer's arctangent relations (1896), and for a mechanism rather than
+an analogy, near-commensurability in dynamics (mode locking, KAM theory).
 
 ## Not marked parked: the maintainer's call
 

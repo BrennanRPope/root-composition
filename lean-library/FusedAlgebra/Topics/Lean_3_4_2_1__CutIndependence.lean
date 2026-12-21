@@ -4,7 +4,7 @@
   (../lean_identities_check.py), and the numbers behind them in ../checks.py.
 
   Companion: ../README.md. Written for core Lean 4 (no mathlib), no `sorry`, in the style of the
-  library's other topic files (`grind` for ring identities, `decide` for small integer facts).
+  library's other topic files (`constructive_arith` for ring identities, `decide` for small integer facts).
   The q-binomial theorem and the U_q(sl2) commutator are already in the library
   (FusedAlgebra.Topics.QAcross.Lean_7_4_4__QCounting: `q_binomial_theorem`, `uq_sl2_commutator`); they are not
   repeated here.
@@ -24,6 +24,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 namespace CutIndependence
@@ -43,16 +44,16 @@ theorem swap_assoc (b c d e : Int) :
 
 /-- Coefficient of x² in E(y·x) − q·E(x·y), with E(y·x) = E(y)K(x) + y E(x) = p·x² and
     E(x·y) = E(x)K(y) + x E(y) = x². -/
-def leftoverE (p q : Rat) : Rat := p * 1 - q * 1
+def leftoverE (p q : Moves.Fraction) : Moves.Fraction := p * 1 - q * 1
 
 /-- Coefficient of y² in F(y·x) − q·F(x·y), with F(y·x) = F(y)x + K⁻¹(y)F(x) = p·y² and
     F(x·y) = F(x)y + K⁻¹(x)F(y) = y². -/
-def leftoverF (p q : Rat) : Rat := p * 1 - q * 1
+def leftoverF (p q : Moves.Fraction) : Moves.Fraction := p * 1 - q * 1
 
-theorem leftoverE_zero_iff (p q : Rat) : leftoverE p q = 0 ↔ p = q := by
+theorem leftoverE_zero_iff (p q : Moves.Fraction) : leftoverE p q = 0 ↔ p = q := by
   unfold leftoverE; constructor <;> intro h <;> constructive_linarith
 
-theorem leftoverF_zero_iff (p q : Rat) : leftoverF p q = 0 ↔ p = q := by
+theorem leftoverF_zero_iff (p q : Moves.Fraction) : leftoverF p q = 0 ↔ p = q := by
   unfold leftoverF; constructor <;> intro h <;> constructive_linarith
 
 /-! ## 3. The dial's sequence and Cassini's identity -/
@@ -74,7 +75,7 @@ theorem cassini (k : Int) (n : Nat) : u k (n + 1) * u k (n + 1) - u k n * u k (n
   | succ n ih =>
     have h1 := u_step k n
     have h2 := u_step k (n + 1)
-    grind
+    constructive_arith
 
 /-! ## 4. Roots of unity with an integer [2]  (here u is run with k = [2] = q + 1/q) -/
 
@@ -114,6 +115,6 @@ theorem u_at_two (n : Nat) : u 2 n = n := by
 
 /-! ## 5. Where d − k²/4 changes sign -/
 
-theorem disc_factor (k : Rat) : 4 - k * k = (2 - k) * (2 + k) := by constructive_ring
+theorem disc_factor (k : Moves.Fraction) : 4 - k * k = (2 - k) * (2 + k) := by constructive_ring
 
 end CutIndependence

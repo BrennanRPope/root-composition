@@ -12,6 +12,8 @@
     3. one cheapest-shape cost over the net, a·dΦ² + b·dΨ² + c·dΦ·dΨ, is stationary when 2b·Ψ + c·Φ = 0; with the
        cross term c = −2b (what fairness to moving points sets) that is Ψ = Φ again (`cheapest_ratio`).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace SyncStretch
 open Lean.Grind
 
@@ -21,25 +23,25 @@ variable {R : Type} [CommRing R]
     clock's offset: b = 0. -/
 theorem shift_blind (a b : R) (h : ∀ φ c : R, a + b * (φ + c) = a + b * φ) : b = 0 := by
   have h1 := h 0 1
-  calc b = a + b * (0 + 1) - (a + b * 0) := by grind
-    _ = 0 := by rw [h1]; grind
+  calc b = a + b * (0 + 1) - (a + b * 0) := by constructive_arith
+    _ = 0 := by rw [h1]; constructive_arith
 
 /-- Frame sync's static ruler equation c·(Φ − Ψ) = 0, with the cost's number c not zero (it has an inverse w), forces the
     ruler part to equal the clock part. -/
 theorem frame_sync_gamma_one (c w Φ Ψ : R) (hc : w * c = 1) (h : c * (Φ - Ψ) = 0) : Φ = Ψ := by
-  calc Φ = Ψ + 1 * (Φ - Ψ) := by grind
+  calc Φ = Ψ + 1 * (Φ - Ψ) := by constructive_arith
     _ = Ψ + (w * c) * (Φ - Ψ) := by rw [hc]
-    _ = Ψ + w * (c * (Φ - Ψ)) := by grind
-    _ = Ψ := by rw [h]; grind
+    _ = Ψ + w * (c * (Φ - Ψ)) := by constructive_arith
+    _ = Ψ := by rw [h]; constructive_arith
 
 /-- The cheapest-shape cost's stationary point, 2b·Ψ + c·Φ = 0, with the cross term c = −2b and 2b invertible, has the
     cell size equal to the clock part. -/
 theorem cheapest_ratio (b c w Φ Ψ : R) (hc : c = -(b + b)) (hw : w * (b + b) = 1)
     (h : (b + b) * Ψ + c * Φ = 0) : Ψ = Φ := by
-  have h2 : (b + b) * (Ψ - Φ) = 0 := by rw [hc] at h; grind
-  calc Ψ = Φ + 1 * (Ψ - Φ) := by grind
+  have h2 : (b + b) * (Ψ - Φ) = 0 := by rw [hc] at h; constructive_arith
+  calc Ψ = Φ + 1 * (Ψ - Φ) := by constructive_arith
     _ = Φ + (w * (b + b)) * (Ψ - Φ) := by rw [hw]
-    _ = Φ + w * ((b + b) * (Ψ - Φ)) := by grind
-    _ = Φ := by rw [h2]; grind
+    _ = Φ + w * ((b + b) * (Ψ - Φ)) := by constructive_arith
+    _ = Φ := by rw [h2]; constructive_arith
 
 end SyncStretch

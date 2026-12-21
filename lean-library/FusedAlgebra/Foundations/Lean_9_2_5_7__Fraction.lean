@@ -442,6 +442,12 @@ def zpow (x : Fraction) : Int → Fraction
 
 instance : HPow Fraction Int Fraction := ⟨zpow⟩
 
+/-- Adding fractions groups any way and has 0 on the left: what core Lean's list sums ask for (`List.sum_append`). -/
+instance : Std.Associative (α := Fraction) (· + ·) := ⟨fun a b c => by constructive_ring⟩
+
+instance : Std.LawfulLeftIdentity (α := Fraction) (· + ·) 0 where
+  left_id a := by constructive_ring
+
 theorem zero_ne_one : (0 : Fraction) ≠ 1 := by
   intro h
   have h' : (0 : Int) * 1 = 1 * 1 := Quotient.exact h

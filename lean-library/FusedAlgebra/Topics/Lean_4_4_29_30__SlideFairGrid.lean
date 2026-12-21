@@ -35,6 +35,8 @@
   Regge calculus keeps it on a flat lattice, Roček and Williams 1981). The single-wave form is already
   `SpaceCurve.strain_flat`; this file is the grid form, which holds for every field on the grid, not one wave.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 namespace SlideFairGrid
 open Lean.Grind
 
@@ -55,7 +57,7 @@ theorem forwardDifference_sum3 (s : P → P) (a b c : P → R) :
       = sum3 (forwardDifference s a) (forwardDifference s b) (forwardDifference s c) := by
   funext y
   simp only [forwardDifference, sum3]
-  grind
+  constructive_arith
 
 /-- Forward differences along two steps that commute can be taken in either order. -/
 theorem forwardDifference_comm (s t : P → P) (hst : ∀ x, s (t x) = t (s x)) (f : P → R) :
@@ -63,7 +65,7 @@ theorem forwardDifference_comm (s t : P → P) (hst : ∀ x, s (t x) = t (s x)) 
   funext x
   simp only [forwardDifference]
   rw [hst x]
-  grind
+  constructive_arith
 
 /-- Three forward differences along commuting steps can be taken in reverse order. -/
 theorem forwardDifference_reverse3 (step : ι → P → P) (hc : ∀ i j x, step i (step j x) = step j (step i x))
@@ -100,6 +102,6 @@ theorem curvature_of_slide_eq_curvature (step : ι → P → P)
     forwardDifference_reverse3 step hc i n j (ξ m),
     forwardDifference_comm (step m) (step n) (hc m n) (ξ i),
     forwardDifference_comm (step n) (step m) (hc n m) (ξ j)]
-  grind
+  constructive_arith
 
 end SlideFairGrid

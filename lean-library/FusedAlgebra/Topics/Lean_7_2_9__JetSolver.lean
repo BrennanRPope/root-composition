@@ -3,7 +3,7 @@
   ====================
 
   Companion: topics/7__pure-math/7_2_9__jet-solver/README.md, jets.py and checks.py.
-  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. `grind` does the ring arithmetic.
+  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. `constructive_arith` does the ring arithmetic.
 
   Brennan (Dec 1, 2026): a usable algebra, with a geometric view, for solving differential
   equations, with the tools as simple as they can be.
@@ -28,6 +28,7 @@
   exact power rule D t^(j) = j t^(j−1), the inverse's sample pivots) and every numerical claim
   (the oscillator, the heat equation, the contest integrals). Those are checked in checks.py.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -80,20 +81,20 @@ def lawInv (k a : K) : K := -a / (1 + k * a)
 /-- The operation's inverse undoes the operation, everywhere off the wall 1 + k·a = 0. -/
 theorem law_inv_cancel (k a : K) (h : 1 + k * a ≠ 0) : circK k a (lawInv k a) = 0 := by
   unfold circK lawInv
-  grind
+  constructive_arith
 
 /-- The implicit (backward) step y(t) = y(t + k) − k·λ·y(t + k) has slope 1/(1 − kλ); that slope
     is the lift of the operation's inverse of −λ. -/
 theorem backward_is_law_inverse (k l : K) (h : 1 - k * l ≠ 0) :
     (1 + k * lawInv k (-l)) * (1 - k * l) = 1 := by
   unfold lawInv
-  grind
+  constructive_arith
 
 /-- The symmetric step (half forward, half back, written here with the half step k) is undone by
     running time backwards: m(λ)·m(−λ) = 1. -/
 theorem symmetric_reversed (k l : K) (h1 : 1 - k * l ≠ 0) (h2 : 1 + k * l ≠ 0) :
     ((1 + k * l) / (1 - k * l)) * ((1 + k * (-l)) / (1 - k * (-l))) = 1 := by
-  grind
+  constructive_arith
 
 end Field
 
@@ -109,47 +110,47 @@ divergent series at k = 0, which checks.py shows by numbers. -/
 section Stability
 
 /-- The step stays within the unit interval exactly when −2 ≤ kλ ≤ 0. -/
-theorem stable_iff (k l : Rat) : (-1 ≤ 1 + k * l ∧ 1 + k * l ≤ 1) ↔ (-2 ≤ k * l ∧ k * l ≤ 0) := by
+theorem stable_iff (k l : Moves.Fraction) : (-1 ≤ 1 + k * l ∧ 1 + k * l ≤ 1) ↔ (-2 ≤ k * l ∧ k * l ≤ 0) := by
   constructor <;> intro h <;> constructor <;> constructive_linarith
 
 /-- The interval is centred on the wall: the lift is within 1 of 0 exactly when kλ is within 1 of −1. -/
-theorem centred_on_wall (k l : Rat) :
+theorem centred_on_wall (k l : Moves.Fraction) :
     (-1 ≤ 1 + k * l ∧ 1 + k * l ≤ 1) ↔ (-1 ≤ k * l - (-1) ∧ k * l - (-1) ≤ 1) := by
   constructor <;> intro h <;> constructor <;> constructive_linarith
 
 /-- The heat equation's top wiggle (λ·h² = −4) lands on the wall at k = h²/4: one step erases it. -/
-theorem heat_top_wall (s l : Rat) (hl : l * s = -4) : 1 + (s / 4) * l = 0 := by
+theorem heat_top_wall (s l : Moves.Fraction) (hl : l * s = -4) : 1 + (s / 4) * l = 0 := by
   constructive_linarith
 
 /-- At k = h²/2 the top wiggle's lift is −1: it flips sign each step without shrinking. -/
-theorem heat_top_edge (s l : Rat) (hl : l * s = -4) : 1 + (s / 2) * l = -1 := by
+theorem heat_top_edge (s l : Moves.Fraction) (hl : l * s = -4) : 1 + (s / 2) * l = -1 := by
   constructive_linarith
 
 /-- Past k = h²/2 the top wiggle's lift is below −1, so the step blows up. -/
-theorem heat_top_blowup (s k l : Rat) (hs : 0 < s) (hl : l * s = -4) (hk : s / 2 < k) :
+theorem heat_top_blowup (s k l : Moves.Fraction) (hs : 0 < s) (hl : l * s = -4) (hk : s / 2 < k) :
     1 + k * l < -1 := by
   have hkl : k * (l * s) = k * (-4) := by rw [hl]
   by_cases hc : 1 + k * l < -1
   · exact hc
   · have hX : 0 ≤ 1 + k * l + 1 := by constructive_linarith
-    have hm := Rat.mul_nonneg hX (show (0 : Rat) ≤ s by constructive_linarith)
+    have hm := OrderedFieldFacts.mul_nonneg hX (show (0 : Moves.Fraction) ≤ s by constructive_linarith)
     constructive_linarith
 
 /-- Up to k = h²/4 the top wiggle's lift stays in [0, 1]: it decays without flipping. -/
-theorem heat_top_calm (s k l : Rat) (hs : 0 < s) (hl : l * s = -4) (hk0 : 0 ≤ k) (hk : k ≤ s / 4) :
+theorem heat_top_calm (s k l : Moves.Fraction) (hs : 0 < s) (hl : l * s = -4) (hk0 : 0 ≤ k) (hk : k ≤ s / 4) :
     0 ≤ 1 + k * l ∧ 1 + k * l ≤ 1 := by
   have hkl : k * (l * s) = k * (-4) := by rw [hl]
   constructor
   · by_cases hc : 0 ≤ 1 + k * l
     · exact hc
-    · have hm := OrderedRing.mul_lt_mul_of_pos_left (show (0 : Rat) < -(1 + k * l) by constructive_linarith) hs
+    · have hm := OrderedRing.mul_lt_mul_of_pos_left (show (0 : Moves.Fraction) < -(1 + k * l) by constructive_linarith) hs
       constructive_linarith
   · have hl0 : l ≤ 0 := by
       by_cases hc : l ≤ 0
       · exact hc
-      · have hm := Rat.mul_nonneg (show (0 : Rat) ≤ l by constructive_linarith) (show (0 : Rat) ≤ s by constructive_linarith)
+      · have hm := OrderedFieldFacts.mul_nonneg (show (0 : Moves.Fraction) ≤ l by constructive_linarith) (show (0 : Moves.Fraction) ≤ s by constructive_linarith)
         constructive_linarith
-    have hm := Rat.mul_nonneg hk0 (show (0 : Rat) ≤ -l by constructive_linarith)
+    have hm := OrderedFieldFacts.mul_nonneg hk0 (show (0 : Moves.Fraction) ≤ -l by constructive_linarith)
     constructive_linarith
 
 end Stability

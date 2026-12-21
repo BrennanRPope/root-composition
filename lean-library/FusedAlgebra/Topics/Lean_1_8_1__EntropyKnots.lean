@@ -17,6 +17,8 @@
   First compiled in the shared library on Nov 27, as FusedAlgebra.Topics.Lean_1_8_1__EntropyKnots
   (namespace CircleOp.EntropyKnots, the library's convention; no proof changed).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 
 namespace CircleOp.EntropyKnots
 
@@ -41,14 +43,14 @@ def cheb : Nat → Int → Int
   | n + 2, d => d * cheb (n + 1) d - cheb n d
 
 theorem indepPath_two (x : Int) : indepPath 2 x = 1 + 2 * x := by
-  simp only [indepPath]; grind
+  simp only [indepPath]; constructive_arith
 
 /-- Three letters in a row (two of them commute): independence polynomial 1 + 3x + x². -/
 theorem indepPath_three (x : Int) : indepPath 3 x = 1 + 3 * x + x * x := by
-  simp only [indepPath]; grind
+  simp only [indepPath]; constructive_arith
 
 theorem indepPath_four (x : Int) : indepPath 4 x = 1 + 4 * x + 3 * (x * x) := by
-  simp only [indepPath]; grind
+  simp only [indepPath]; constructive_arith
 
 private theorem pair (d x : Int) (m : Nat) :
     jw m d (-(x * d * d)) = d ^ (m + 1) * indepPath m x ∧
@@ -56,8 +58,8 @@ private theorem pair (d x : Int) (m : Nat) :
   induction m with
   | zero =>
     constructor
-    · simp only [jw, indepPath]; grind
-    · simp only [jw, indepPath]; grind
+    · simp only [jw, indepPath]; constructive_arith
+    · simp only [jw, indepPath]; constructive_arith
   | succ m ih =>
     obtain ⟨h0, h1⟩ := ih
     refine ⟨h1, ?_⟩
@@ -65,7 +67,7 @@ private theorem pair (d x : Int) (m : Nat) :
       d ^ (m + 1 + 2) * (indepPath (m + 1) x + x * indepPath m x)
     rw [h0, h1]
     simp only [Int.pow_succ]
-    grind
+    constructive_arith
 
 /-- **Trace monoid = Jones–Wenzl.** With u = −x·d², the Jones–Wenzl recursion is dᵐ⁺¹ times the
     path's independence polynomial: so μ(t) = I_m(−t) vanishes at t = 1/d² exactly where
@@ -81,39 +83,39 @@ private theorem cheb_pair (d : Int) (m : Nat) :
     obtain ⟨h0, h1⟩ := ih
     refine ⟨h1, ?_⟩
     show d * jw (m + 1) d 1 - 1 * jw m d 1 = d * cheb (m + 2) d - cheb (m + 1) d
-    rw [h0, h1]; grind
+    rw [h0, h1]; constructive_arith
 
 /-- At u = 1 the recursion is Chebyshev U_{m+1}(d/2), the Jones–Wenzl trace Δ_{m+1}(d). -/
 theorem jw_chebyshev (m : Nat) (d : Int) : jw m d 1 = cheb (m + 1) d := (cheb_pair d m).1
 
 /-- Path P₂: zero at d² = 2 (Beraha B₄ = 2). -/
 theorem jw_two (d : Int) : jw 2 d 1 = d * (d * d - 2) := by
-  simp only [jw]; grind
+  simp only [jw]; constructive_arith
 
 /-- Path P₃: zeros at d² − d − 1 = 0, d = φ (Beraha B₅ = φ²), the growth of "three maps, two
     sharing a centre". -/
 theorem jw_three (d : Int) : jw 3 d 1 = (d * d - d - 1) * (d * d + d - 1) := by
-  simp only [jw]; grind
+  simp only [jw]; constructive_arith
 
 /-- Path P₄: zeros at d = 1 and d² = 3 (Beraha B₆ = 3). -/
 theorem jw_four (d : Int) : jw 4 d 1 = d * (d * d - 1) * (d * d - 3) := by
-  simp only [jw]; grind
+  simp only [jw]; constructive_arith
 
 /-- **Graeffe step.** The Cartier–Foata polynomial of three affine maps with two sharing a centre,
     taken at t², is the period-3 kneading polynomial times its mirror: that trace monoid's growth
     is the square of the period-3 window's (φ² versus φ). -/
 theorem graeffe_period3 (t : Int) :
     (1 - t - t * t) * (1 + t - t * t) = indepPath 3 (-(t * t)) := by
-  rw [indepPath_three]; grind
+  rw [indepPath_three]; constructive_arith
 
 /-- The period-3 pattern's Markov matrix [[0,1],[1,1]]: det(I − tA) = 1 − t − t². -/
 theorem markov3_det (t : Int) : (1 - 0 * t) * (1 - 1 * t) - (0 - 1 * t) * (0 - 1 * t) = 1 - t - t * t := by
-  grind
+  constructive_arith
 
 /-- Positive 3-braids: Deligne's Möbius polynomial factors through the golden polynomial, so they
     grow like φ, the same rate as the period-3 window. -/
 theorem deligne_b3 (t : Int) : 1 - 2 * t + t * t * t = (1 - t) * (1 - t - t * t) := by
-  grind
+  constructive_arith
 
 /-- Maps on disjoint coordinates commute: f on the first coordinate, g on the last. -/
 theorem disjoint_commute {α β γ : Type} (f : α → α) (g : γ → γ) (p : α × β × γ) :

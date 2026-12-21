@@ -39,6 +39,8 @@
       (block matrix [[0, I], [−μI, X]] has determinant μ^N for any X); the 2×2 case is here.
     - That the universe is such a log: the identification itself stays a hypothesis.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
 
 namespace AppendOnly
 
@@ -63,8 +65,8 @@ theorem readBack_write (μ ν : R) (h : ν * μ = 1) (F : (ι → R) → ι → 
   funext i
   unfold readBack write
   have e : ν * (cur i - (cur i + μ * (cur i - prev i) + F cur i) + F cur i)
-      = -((ν * μ) * (cur i - prev i)) := by grind
-  rw [e, h]; grind
+      = -((ν * μ) * (cur i - prev i)) := by constructive_arith
+  rw [e, h]; constructive_arith
 
 /-- 1. And a write undoes a read-back. -/
 theorem write_readBack (μ ν : R) (h : μ * ν = 1) (F : (ι → R) → ι → R) (cur next : ι → R) :
@@ -72,22 +74,22 @@ theorem write_readBack (μ ν : R) (h : μ * ν = 1) (F : (ι → R) → ι → 
   funext i
   unfold readBack write
   have e : μ * (cur i - (cur i + ν * (cur i - next i + F cur i)))
-      = -((μ * ν) * (cur i - next i + F cur i)) := by grind
-  rw [e, h]; grind
+      = -((μ * ν) * (cur i - next i + F cur i)) := by constructive_arith
+  rw [e, h]; constructive_arith
 
 /-- 4. Time reversal: reading back is an axiom-5 write with memory dial ν and the pull scaled by ν. -/
 theorem readBack_is_write (ν : R) (F : (ι → R) → ι → R) (cur next : ι → R) :
     readBack ν F cur next = write ν (fun c i => ν * F c i) next cur := by
   funext i
   unfold readBack write
-  grind
+  constructive_arith
 
 /-- 3. The wall: with μ = 0 the write forgets the entry before. -/
 theorem wall_forgets (F : (ι → R) → ι → R) (prev prev' cur : ι → R) :
     write (0 : R) F prev cur = write 0 F prev' cur := by
   funext i
   unfold write
-  grind
+  constructive_arith
 
 /-- A run of axiom 5: entries at steps 0, 1, 2, … -/
 def Run (μ : R) (F : (ι → R) → ι → R) (L : Nat → ι → R) : Prop :=
@@ -114,7 +116,7 @@ theorem history_from_two (μ ν : R) (h : ν * μ = 1) (F : (ι → R) → ι �
     | zero => intro t ht; simp at ht; subst ht; exact ⟨h0, h1⟩
     | succ d ih =>
       intro t ht
-      have ⟨a, b⟩ := ih (t + 1) (by omega)
+      have ⟨a, b⟩ := ih (t + 1) (by constructive_linarith_cases)
       exact ⟨agree_back μ ν h F L M hL hM t a b, a⟩
   -- the future, walking up
   have fut : ∀ d, L (n + d) = M (n + d) ∧ L (n + d + 1) = M (n + d + 1) := by
@@ -123,12 +125,12 @@ theorem history_from_two (μ ν : R) (h : ν * μ = 1) (F : (ι → R) → ι �
     | zero => exact ⟨h0, h1⟩
     | succ d ih =>
       refine ⟨by simpa [Nat.add_assoc] using ih.2, ?_⟩
-      have e : n + (d + 1) + 1 = (n + d) + 2 := by omega
+      have e : n + (d + 1) + 1 = (n + d) + 2 := by constructive_linarith_cases
       rw [e, hL, hM, ih.1, ih.2]
   intro m
   by_cases hm : m ≤ n
-  · exact (past (n - m) m (by omega)).1
-  · have ⟨d, hd⟩ : ∃ d, m = n + d := ⟨m - n, by omega⟩
+  · exact (past (n - m) m (by constructive_linarith_cases)).1
+  · have ⟨d, hd⟩ : ∃ d, m = n + d := ⟨m - n, by constructive_linarith_cases⟩
     rw [hd]; exact (fut d).1
 
 end Writes
@@ -151,14 +153,14 @@ def M2.det (X : M2 R) : R := X.a * X.d - X.b * X.c
 def M2.one : M2 R := ⟨1, 0, 0, 1⟩
 
 theorem M2.det_mul (X Y : M2 R) : (X.mul Y).det = X.det * Y.det := by
-  unfold M2.mul M2.det; grind
+  unfold M2.mul M2.det; constructive_arith
 
 /-- One cell's step with straight-line pull s·cur: (prev, cur) ↦ (cur, −μ·prev + (1 + μ + s)·cur). -/
 def stepMat (μ s : R) : M2 R := ⟨0, 1, -μ, 1 + μ + s⟩
 
 /-- 5. A step squeezes the record by μ, whatever the pull's slope. -/
 theorem det_stepMat (μ s : R) : (stepMat μ s).det = μ := by
-  unfold stepMat M2.det; grind
+  unfold stepMat M2.det; constructive_arith
 
 /-- n steps, each with its own pull slope s t. -/
 def steps (μ : R) (s : Nat → R) : Nat → M2 R
@@ -168,8 +170,8 @@ def steps (μ : R) (s : Nat → R) : Nat → M2 R
 /-- 5. n steps squeeze by μ^n. -/
 theorem det_steps (μ : R) (s : Nat → R) (n : Nat) : (steps μ s n).det = μ ^ n := by
   induction n with
-  | zero => unfold steps M2.one M2.det; grind
-  | succ n ih => rw [steps, M2.det_mul, det_stepMat, ih]; grind
+  | zero => unfold steps M2.one M2.det; constructive_arith
+  | succ n ih => rw [steps, M2.det_mul, det_stepMat, ih]; constructive_arith
 
 end Volume
 

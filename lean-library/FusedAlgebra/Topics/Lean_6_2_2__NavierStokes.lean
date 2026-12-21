@@ -22,7 +22,7 @@ theorem burgers_corner_ok_iff (ν a1 a2 : Int) (hν : ν ≠ 0) :
   rw [burgers_corner_defect]
   constructor
   · intro h
-    have h2 : ν * (a1 * a2) = 0 := by grind
+    have h2 : ν * (a1 * a2) = 0 := by constructive_arith
     rcases Int.mul_eq_zero.mp h2 with h3 | h3
     · exact absurd h3 hν
     · exact Int.mul_eq_zero.mp h3

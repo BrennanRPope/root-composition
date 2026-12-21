@@ -258,11 +258,11 @@ theorem T_scale (k l a x : Int) : T k (l * a) (l * x) = l * T (k * l) a x := by
 
 /-- About the wall −1/k every translation is a pure dilation by 1 + ka. -/
 theorem T_dilation (k a y : Rat) (hk : k ≠ 0) :
-    (1 + k * a) * (y - 1 / k) + a + 1 / k = (1 + k * a) * y := by grind
+    (1 + k * a) * (y - 1 / k) + a + 1 / k = (1 + k * a) * y := by constructive_arith
 
 /-- At k = 0 a nonzero translation has no fixed point, so it is no dilation. -/
 theorem T_zero_no_fixed (a x : Int) (ha : a ≠ 0) : T 0 a x ≠ x := by
-  simp only [T]; grind
+  simp only [T]; constructive_arith
 
 /-! ## 6. The twisting corner on matrices -/
 
