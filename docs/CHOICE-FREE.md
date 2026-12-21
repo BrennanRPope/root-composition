@@ -798,6 +798,14 @@ number on this page.
   least 1 in use), and `CellBiology.ci_hsa_field` assumes equality in the field can be decided (true of fractions,
   not of the constructive reals), since "one of two factors is zero" needs that decision. No other theorem used
   either.
+- **Fifteen more (114 → 99).** The numerical-analysis and complex-analysis bounds, the elliptic turning, the
+  translation dilation, the conventions' worked example and the casts of the sets page now read on `Moves.Fraction`
+  instead of core `Rat` (same statements, on the choice-free fractions). The fuzzy Griffiths pinning reads list
+  membership by its cases instead of deciding it (deciding membership of an integer goes through an order package
+  that reaches choice). The grouping gap and sizes of the octonions, the Jordan identity, the sedenion facts, the
+  3×3 dial homomorphism are still open for a different reason: they hold in every
+  commutative ring, but the constructive ring prover's normal forms outgrow memory on them, so they wait on a leaner
+  prover.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

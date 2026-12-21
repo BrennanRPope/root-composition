@@ -28,6 +28,7 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_1_3__GroupsLie.lean; two exact twins of ShapeDirections removed (see the LIBRARY comments).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
@@ -258,7 +259,7 @@ theorem T_scale (k l a x : Int) : T k (l * a) (l * x) = l * T (k * l) a x := by
   simp only [T]; constructive_ring
 
 /-- About the wall −1/k every translation is a pure dilation by 1 + ka. -/
-theorem T_dilation (k a y : Rat) (hk : k ≠ 0) :
+theorem T_dilation (k a y : Moves.Fraction) (hk : k ≠ 0) :
     (1 + k * a) * (y - 1 / k) + a + 1 / k = (1 + k * a) * y := by constructive_arith
 
 /-- At k = 0 a nonzero translation has no fixed point, so it is no dilation. -/

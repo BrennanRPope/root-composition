@@ -1,10 +1,6 @@
 # Declarations that still reach Classical.choice: the to-do list of docs/CHOICE-FREE.md. It may only shrink.
 # Run python3 tools/choice_known.py after removing a use; never add a name (a rename swaps one).
 CliffordW.G4.star_assoc
-ComplexAnalysis.corner_bound
-ComplexAnalysis.fold_bound
-ComplexAnalysis.size_nonneg
-Conventions.fair_example
 CounterexampleMap.explicit_abc_kills
 CounterexampleMap.flt_of_deep_arrows
 CounterexampleMap.frey_bad_primes
@@ -14,7 +10,6 @@ Doubling.oc_sizes_multiply
 Doubling.se_dot_real
 Doubling.se_flexible
 Doubling.se_zero_divisor_imaginary
-EllipticS3.turning_no_wall
 FairFieldEquation.fair_reciprocal_iff
 FairFieldEquation.reciprocal_iff
 Fermat3.Eis.bezout
@@ -68,19 +63,11 @@ FreyPieces.pow_dvd_bound
 FreyPieces.rat_div_pow
 FreyPieces.rat_mul_ne_zero
 FreyPieces.two_pow_dvd
-FuzzyGriffiths.W_cons
-FuzzyGriffiths.W_minus_eq
-FuzzyGriffiths.W_plus_nonneg
-FuzzyGriffiths.pinned_terminals
 GainLose.tick_channel_rat
-GroupsLie.T_dilation
 LinearAlgebraCirc.M3.Dk_hom
 Monopole.oc_shell_closed
 Moves.Limits.instWholeNumbersUnboundedRat
 Moves.Limits.le_ceil_toNat
-Numerical.gamma_bound
-Numerical.gamma_lift
-Numerical.theta_bound
 OneJointZero.cancel2
 OneJointZero.crush
 OneJointZero.crush_idem
@@ -102,8 +89,6 @@ OneJointZero.qm_one
 OneJointZero.qn
 OneJointZero.qn_mul
 OneJointZero.qs
-SetsFromOperation.circK_intCast_rat
-SetsFromOperation.fraction_dial_is_count
 TurnsBuilt.Smooth.no_smooth_undo
 TurnsBuilt.Smooth.one_power_undo
 TurnsBuilt.Smooth.pwQ

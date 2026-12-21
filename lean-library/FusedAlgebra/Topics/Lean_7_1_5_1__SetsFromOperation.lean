@@ -16,6 +16,7 @@
        answer; on sets it is grouping the pointed pairs by a shared property, each group a copy of 1 + A.
 -/
 import FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace SetsFromOperation
@@ -270,16 +271,15 @@ theorem circK_natCast_int (k a b : Nat) :
 
 /-- **Integers to fractions keep the operation.** -/
 theorem circK_intCast_rat (k a b : Int) :
-    ((circK k a b : Int) : Rat) = circK (k : Rat) (a : Rat) (b : Rat) := by
-  simp only [circK, Rat.intCast_add, Rat.intCast_mul]
+    ((circK k a b : Int) : Moves.Fraction) = circK (k : Moves.Fraction) (a : Moves.Fraction) (b : Moves.Fraction) := by
+  simp only [circK, OrderedFieldFacts.intCast_add, OrderedFieldFacts.intCast_mul]
 
 /-- **A fractional dial is a count with a unit:** q·(a ◯[p/q] b) = q·a + q·b + p·a·b, the picks of A and of B each
     counted q times and the one-of-each picks in p kinds. -/
 theorem fraction_dial_is_count (p q a b : Nat) (hq : q ≠ 0) :
-    (q : Rat) * circK ((p : Rat) / q) a b = ((q * a + q * b + p * a * b : Nat) : Rat) := by
-  have hq' : (q : Rat) ≠ 0 := by
-    intro h; exact hq (by exact_mod_cast h)
-  simp only [circK, Rat.natCast_add, Rat.natCast_mul]
+    (q : Moves.Fraction) * circK ((p : Moves.Fraction) / q) a b = ((q * a + q * b + p * a * b : Nat) : Moves.Fraction) := by
+  have hq' : (q : Moves.Fraction) ≠ 0 := OrderedFieldFacts.natCast_ne_zero hq
+  simp only [circK, OrderedFieldFacts.natCast_add, OrderedFieldFacts.natCast_mul]
   constructive_arith
 
 end SetsFromOperation
