@@ -1,0 +1,26 @@
+== J1: the tick's element (e^i - 1)/i, size 0.9589 ==
+     1 terms: turn part 0.841471
+     2 terms: turn part 1.228293
+     4 terms: turn part 1.015352
+     8 terms: turn part 1.071047
+    16 terms: turn part 0.991180
+    32 terms: turn part 1.007544
+    64 terms: turn part 0.998996
+   128 terms: turn part 0.999973
+  closed form tau = 1.000000-0.000000i: the jet sums to one radian, the identity between the readings
+
+== J2: the two-ninths quantity ==
+  the meeting's element 1 + 2i/9, size 1.0244 (above one)
+     8 terms: 0.8609-0.3399i
+    32 terms: 0.8560-0.2388i
+   128 terms: 0.9874-0.3501i
+   256 terms: 0.4460+1.1977i
+   512 terms: 92.9068+348.5253i
+  1024 terms: 40628120.0997+7118316.0707i
+  partial sums grow without end; the closed form, by continuation, has turn part 0.909753, not one
+  two ninths as a real element: jet sums to 0.218669-0.024101i, turn part 0.218669 (= arctan of two ninths), not one
+
+== J3: which reading does the jet carry? ==
+  tick element size 0.9589 < 1: inside; meeting element size 1.0244 > 1: outside
+  the jet alone carries the tick but not the meeting; the meeting's log reading needs the closed form
+  (the edge is where 1 + i a can reach zero, the lift with no turn defined, at a = i)
