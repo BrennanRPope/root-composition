@@ -95,7 +95,7 @@ theorem flt3_circ_iff (x y z : Rat) (hx : x ≠ 0) :
 theorem cube_mod3 (x : Int) : (3 : Int) ∣ x^3 - x := by
   have e : x^3 - x = (x - 1) * x * (x + 1) := by constructive_arith
   rw [e]
-  have : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by omega
+  have : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by constructive_linarith_cases
   rcases this with h|h|h
   · exact Int.dvd_mul_of_dvd_left (Int.dvd_mul_of_dvd_right (Int.dvd_of_emod_eq_zero h))
   · exact Int.dvd_mul_of_dvd_left (Int.dvd_mul_of_dvd_left (Int.dvd_of_emod_eq_zero (by omega)))
@@ -144,31 +144,31 @@ theorem cop_of_pow {a b : Int} {n : Nat} (hn : n ≠ 0) (h : Int.gcd (a^n) (b^n)
 theorem cop_two_of_odd {a : Int} (h : a % 2 = 1) : Int.gcd 2 a = 1 := by
   rw [WholeNumberFacts.Int.gcd_eq_one_iff]
   intro c h2 ha
-  have e : (1 : Int) = a - 2 * (a / 2) := by omega
+  have e : (1 : Int) = a - 2 * (a / 2) := by constructive_linarith_cases
   rw [e]; exact Int.dvd_sub ha (Int.dvd_mul_of_dvd_left h2)
 
 theorem cop_three {a : Int} (h : a % 3 ≠ 0) : Int.gcd 3 a = 1 := by
   rw [WholeNumberFacts.Int.gcd_eq_one_iff]
   intro c h3 ha
-  have : a % 3 = 1 ∨ a % 3 = 2 := by omega
+  have : a % 3 = 1 ∨ a % 3 = 2 := by constructive_linarith_cases
   rcases this with e | e
-  · have e' : (1 : Int) = a - 3 * (a / 3) := by omega
+  · have e' : (1 : Int) = a - 3 * (a / 3) := by constructive_linarith_cases
     rw [e']; exact Int.dvd_sub ha (Int.dvd_mul_of_dvd_left h3)
-  · have e' : (1 : Int) = 3 - (a - 3 * (a / 3)) := by omega
+  · have e' : (1 : Int) = 3 - (a - 3 * (a / 3)) := by constructive_linarith_cases
     rw [e']; exact Int.dvd_sub h3 (Int.dvd_sub ha (Int.dvd_mul_of_dvd_left h3))
 
 theorem three_dvd_of_sq {x : Int} (h : (3 : Int) ∣ x^2) : (3 : Int) ∣ x := by
   have h' := Int.emod_eq_zero_of_dvd h
   rw [pow_emod_of] at h'
   apply Int.dvd_of_emod_eq_zero
-  have : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by omega
+  have : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by constructive_linarith_cases
   rcases this with e|e|e <;> rw [e] at h' ⊢ <;> revert h' <;> decide
 
 theorem three_dvd_of_cube {x : Int} (h : (3 : Int) ∣ x^3) : (3 : Int) ∣ x := by
   have h' := Int.emod_eq_zero_of_dvd h
   rw [pow_emod_of] at h'
   apply Int.dvd_of_emod_eq_zero
-  have : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by omega
+  have : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by constructive_linarith_cases
   rcases this with e|e|e <;> rw [e] at h' ⊢ <;> revert h' <;> decide
 
 /-- If a coprime product a·b is a cube, then a is a cube. -/
@@ -497,7 +497,7 @@ end Eis
 /-! ## 4. Euler's lemma: when p² + 3q² is a cube, p + q√−3 is a cube -/
 
 theorem odd_norm {p q : Int} (hpar : (p + q) % 2 = 1) : (p^2 + 3*q^2) % 2 = 1 := by
-  have hk : p + q = 2 * ((p + q) / 2) + 1 := by omega
+  have hk : p + q = 2 * ((p + q) / 2) + 1 := by constructive_linarith_cases
   generalize (p + q) / 2 = k at hk
   have e : p^2 + 3*q^2 = 2 * (2*k^2 + 2*k + q^2 - p*q) + 1 := by
     have : p = 2*k + 1 - q := by constructive_linarith_cases
@@ -601,7 +601,7 @@ theorem key_cube {p q c : Int} (h : p^2 + 3*q^2 = c^3) (hpq : Int.gcd p q = 1)
   obtain ⟨δ', hδ', hev⟩ := Eis.even_cube_root δ
   obtain ⟨x, y⟩ := δ'
   simp only at hev
-  have hy : y = 2 * (y / 2) := by omega
+  have hy : y = 2 * (y / 2) := by constructive_linarith_cases
   generalize y / 2 = k at hy
   subst hy
   rw [← hδ', Eis.cube_sqrt3] at hα
@@ -631,7 +631,7 @@ theorem cube_ne_two (x : Int) : x^3 ≠ 2 ∧ x^3 ≠ -2 := by
 
 theorem cube_mod2 (x : Int) : x^3 % 2 = x % 2 := by
   rw [pow_emod_of]
-  have : x % 2 = 0 ∨ x % 2 = 1 := by omega
+  have : x % 2 = 0 ∨ x % 2 = 1 := by constructive_linarith_cases
   rcases this with e|e <;> rw [e] <;> decide
 
 theorem eq_zero_of_cube {w : Int} (h : w^3 = 0) : w = 0 := by
@@ -673,7 +673,7 @@ theorem sol_rot {x y z : Int} (hs : Sol x y z) : Sol y z x := by
 theorem odd_of_cop_even {x z : Int} (h : Int.gcd x z = 1) (hz : z % 2 = 0) : x % 2 = 1 := by
   apply Decidable.byContradiction; intro hx
   have : (2 : Nat) ∣ Int.gcd x z :=
-    WholeNumberFacts.Int.dvd_gcd (Int.dvd_of_emod_eq_zero (by omega)) (Int.dvd_of_emod_eq_zero hz)
+    WholeNumberFacts.Int.dvd_gcd (Int.dvd_of_emod_eq_zero (by constructive_linarith_cases)) (Int.dvd_of_emod_eq_zero hz)
   rw [h] at this; exact absurd this (by decide)
 
 /-- Some entry of a primitive solution is even. -/
@@ -1011,8 +1011,8 @@ theorem gcd_factors {x y : Int} (h : Int.gcd x y = 1) :
 theorem three_dvd_mul {a b : Int} (h : (3 : Int) ∣ a * b) : (3 : Int) ∣ a ∨ (3 : Int) ∣ b := by
   have h' := Int.emod_eq_zero_of_dvd h
   rw [Int.mul_emod] at h'
-  have ha : a % 3 = 0 ∨ a % 3 = 1 ∨ a % 3 = 2 := by omega
-  have hb : b % 3 = 0 ∨ b % 3 = 1 ∨ b % 3 = 2 := by omega
+  have ha : a % 3 = 0 ∨ a % 3 = 1 ∨ a % 3 = 2 := by constructive_linarith_cases
+  have hb : b % 3 = 0 ∨ b % 3 = 1 ∨ b % 3 = 2 := by constructive_linarith_cases
   rcases ha with ea|ea|ea
   · exact Or.inl (Int.dvd_of_emod_eq_zero ea)
   all_goals rcases hb with eb|eb|eb

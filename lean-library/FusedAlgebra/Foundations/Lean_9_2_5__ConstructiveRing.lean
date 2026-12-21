@@ -2674,7 +2674,60 @@ partial def linarithCases (depth : Nat) : TacticM Unit := withMainContext do
         catch _ => s.restore
     throw e
 
-elab "constructive_linarith_cases" : tactic => linarithCases 3
+/-- A positive whole-number literal `c` (as `OfNat.ofNat c` or a raw literal), if `e` is one. -/
+def numeralValue? (e : Expr) : Option Nat :=
+  if e.isAppOfArity ``OfNat.ofNat 3 then (e.getArg! 1).rawNatLit? else e.rawNatLit?
+
+/-- Remainders and quotients by a numeral: for each `t % c` or `t / c` in the goal or the context, with `c` a positive
+    numeral and `t` a whole or signed whole number, add `t % c + c * (t / c) = t`, `0 ≤ t % c` and `t % c < c`, then read the
+    remainder and the quotient as two more letters for the linear prover. (The step `omega` takes for them.) -/
+def addRemainderFacts : TacticM Unit := withMainContext do
+  let found ← IO.mkRef (#[] : Array (Expr × Expr × Bool))
+  let visit (e : Expr) : TacticM Unit := do
+    if e.isAppOfArity ``HMod.hMod 6 || e.isAppOfArity ``HDiv.hDiv 6 then
+      let α := e.getArg! 0
+      let t := e.getArg! 4
+      let c := e.getArg! 5
+      if let some n := numeralValue? c then
+        if n > 0 then
+          let isInt := α.isConstOf ``Int
+          if isInt || α.isConstOf ``Nat then
+            let arr ← found.get
+            unless arr.any (fun (t', c', _) => t' == t && c' == c) do found.set (arr.push (t, c, isInt))
+  let tys := (← getMainTarget) :: ((← getLCtx).decls.toList.filterMap id
+    |>.filter (fun d => !d.isImplementationDetail) |>.map (·.type))
+  for ty in tys do
+    Meta.forEachExpr (← instantiateMVars ty) visit
+  for (t, c, isInt) in ← found.get do
+    let tS ← Term.exprToSyntax t
+    let cS ← Term.exprToSyntax c
+    if isInt then
+      evalTactic (← `(tactic| have := _root_.Int.emod_add_mul_ediv $tS $cS))
+      evalTactic (← `(tactic| have := _root_.Int.emod_nonneg $tS (show ($cS : Int) ≠ 0 by decide)))
+      evalTactic (← `(tactic| have := _root_.Int.emod_lt_of_pos $tS (show (0 : Int) < $cS by decide)))
+    else
+      evalTactic (← `(tactic| have := _root_.Nat.mod_add_div $tS $cS))
+      evalTactic (← `(tactic| have := _root_.Nat.mod_lt $tS (show $cS > 0 by decide)))
+  -- then read each quotient and remainder as a letter of its own
+  for (t, c, _) in ← found.get do
+    let tS ← Term.exprToSyntax t
+    let cS ← Term.exprToSyntax c
+    try evalTactic (← `(tactic| generalize $tS / $cS = q at *)) catch _ => pure ()
+    try evalTactic (← `(tactic| generalize $tS % $cS = r at *)) catch _ => pure ()
+
+/-- **constructive_remainders**: the remainder facts of `addRemainderFacts`, as a step of its own. -/
+elab "constructive_remainders" : tactic => addRemainderFacts
+
+elab "constructive_linarith_cases" : tactic => do
+  let s ← saveState
+  try linarithCases 3
+  catch e =>
+    s.restore
+    let s' ← saveState
+    try
+      addRemainderFacts
+      linarithCases 3
+    catch _ => s'.restore; throw e
 
 /-- **decide_closed**: `decide +kernel`, only on a goal with no letters in it (a closed fact about numbers); on a goal
     with letters it fails at once instead of making the kernel unfold it. -/

@@ -216,7 +216,7 @@ theorem int_pow_emod_two (x : Int) {n : Nat} (hn : 1 ≤ n) : x ^ n % 2 = x % 2 
     rcases Nat.eq_zero_or_pos n with h0 | h0
     · subst h0; simp [Int.pow_succ]
     · rw [Int.pow_succ, Int.mul_emod, ih h0]
-      rcases (show x % 2 = 0 ∨ x % 2 = 1 by omega) with h | h <;> rw [h] <;> decide
+      rcases (show x % 2 = 0 ∨ x % 2 = 1 by constructive_linarith_cases) with h | h <;> rw [h] <;> decide
 
 /-- From o1^p + e^p + o2^p = 0 with o1 odd, e even: re-sign to a' ≡ 3 mod 4, b' even. -/
 theorem normalize_core {p : Nat} (hp : p % 2 = 1) {o1 e o2 : Int}
@@ -432,7 +432,7 @@ theorem frey_at_two {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (hB : 
   obtain ⟨m, rfl⟩ := hB
   constructor
   · rw [frey_c4 h2 h4]
-    obtain ⟨k, rfl⟩ : ∃ k, A = 2 * k + 1 := ⟨A / 2, by omega⟩
+    obtain ⟨k, rfl⟩ : ∃ k, A = 2 * k + 1 := ⟨A / 2, by constructive_linarith_cases⟩
     have : (2 * k + 1) ^ 2 + (2 * k + 1) * (32 * m) + (32 * m) ^ 2
         = 2 * (2 * k * k + 2 * k + 32 * k * m + 16 * m + 512 * m * m) + 1 := by constructive_arith
     rw [this]; omega

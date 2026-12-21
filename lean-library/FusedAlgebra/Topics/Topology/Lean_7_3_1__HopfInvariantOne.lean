@@ -208,12 +208,12 @@ theorem two_pow_dvd_of_mul_odd : ∀ (n : Nat) (x y : Int), IsOdd y → (2 : Int
       rcases Int.emod_two_eq x with hx | hx
       · exact hx
       · exfalso
-        have hx' : x = 2 * (x / 2) + 1 := by omega
+        have hx' : x = 2 * (x / 2) + 1 := by constructive_linarith_cases
         rw [Int.pow_succ] at hc
         have : 2 * (2 * (x / 2) * m + x / 2 + m) + 1 = 2 * (2 ^ n * c) := by
           rw [hx'] at hc; constructive_arith
         omega
-    have hx' : x = 2 * (x / 2) := by omega
+    have hx' : x = 2 * (x / 2) := by constructive_linarith_cases
     have : (2 : Int) ^ n ∣ (x / 2) * (2 * m + 1) := by
       refine ⟨c, ?_⟩
       rw [Int.pow_succ] at hc

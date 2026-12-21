@@ -244,9 +244,9 @@ theorem golden_cassini (n : Nat) :
     has discriminant 5: the golden walls, at (k, q) = (±1, −1). -/
 theorem disc_square_or_ge_five (k q : Int) (hpos : 0 < k * k - 4 * q) (hsmall : k * k - 4 * q < 5) :
     ∃ s : Int, k * k - 4 * q = s * s := by
-  have h : k % 2 + 2 * (k / 2) = k := by omega
+  have h : k % 2 + 2 * (k / 2) = k := by constructive_linarith_cases
   generalize k / 2 = m at h
-  rcases (by omega : k % 2 = 0 ∨ k % 2 = 1) with hr | hr
+  rcases (by constructive_linarith_cases : k % 2 = 0 ∨ k % 2 = 1) with hr | hr
   · rw [hr] at h
     subst h
     have e : (0 + 2 * m) * (0 + 2 * m) - 4 * q = 4 * (m * m - q) := by constructive_ring
@@ -268,9 +268,9 @@ theorem disc_square_or_ge_five (k q : Int) (hpos : 0 < k * k - 4 * q) (hsmall : 
     fifth Lucas term P⁴ − 3P² + 1 is odd, so never 0. A five-cycle needs a golden trace. -/
 theorem no_integer_five_cycle (P : Int) : lucas P 1 5 ≠ 0 := by
   rw [lucas_five_golden]
-  have h : P % 2 + 2 * (P / 2) = P := by omega
+  have h : P % 2 + 2 * (P / 2) = P := by constructive_linarith_cases
   generalize P / 2 = m at h
-  rcases (by omega : P % 2 = 0 ∨ P % 2 = 1) with hr | hr
+  rcases (by constructive_linarith_cases : P % 2 = 0 ∨ P % 2 = 1) with hr | hr
   · rw [hr] at h
     subst h
     have e : ((0 + 2 * m) * (0 + 2 * m) - (0 + 2 * m) - 1) * ((0 + 2 * m) * (0 + 2 * m) + (0 + 2 * m) - 1)

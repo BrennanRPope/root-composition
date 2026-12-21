@@ -232,7 +232,7 @@ theorem ticks_deg (t : T1) : ∀ n, (t.ticks n).deg = t.deg ^ n
 
 theorem pow_eq_one' (a n : Nat) (hn : 1 ≤ n) (h : a ^ n = 1) : a = 1 := by
   rcases Nat.lt_or_ge a 2 with ha | ha
-  · rcases (by omega : a = 0 ∨ a = 1) with h0 | h1
+  · rcases (by constructive_linarith_cases : a = 0 ∨ a = 1) with h0 | h1
     · subst h0; rw [Nat.zero_pow (by constructive_linarith)] at h; constructive_linarith
     · exact h1
   · have : 2 ^ n ≤ a ^ n := Nat.pow_le_pow_left ha n
@@ -290,7 +290,7 @@ theorem cube_keeps (x y : Int) (h : x * x * x = y * y * y) : x = y := by
   have e : (x - y) * (x * x + x * y + y * y) = 0 := by grind
   rcases Int.mul_eq_zero.mp e with h1 | h1
   · constructive_linarith
-  · have := sq_add_pos x y h1; omega
+  · have := sq_add_pos x y h1; constructive_linarith_cases
 
 /-- The cube turn v ∘ (v ∘ v). -/
 def cubeT : T1 := .op .var (.op .var .var)

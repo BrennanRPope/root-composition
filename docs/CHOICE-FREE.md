@@ -729,6 +729,13 @@ number on this page.
   the gcd of k-th powers is the k-th power of the gcd, and a common factor comes out of the gcd. The Fermat pages
   now use them; the n = 3 descent's remaining steps still lean on the integer decision procedure's handling of
   remainders and are the next work there.
+- **Remainders and quotients by a number** (306 → 294). The linear prover with case splits,
+  `constructive_linarith_cases`, now handles `t % c` and `t / c` for a positive numeral c on whole and signed whole
+  numbers, the step `omega` was used for most often: when the plain try fails, it adds t % c + c·(t / c) = t,
+  0 ≤ t % c and t % c < c (core Lean's `Int.emod_add_mul_ediv`, `Int.emod_nonneg`, `Int.emod_lt_of_pos`,
+  `Nat.mod_add_div` and `Nat.mod_lt`, all free of choice), reads the remainder and the quotient as letters of their
+  own, and tries again. `constructive_remainders` runs that step alone. With it, the remaining `omega` steps across
+  the library were retried; those it still cannot close keep `omega` for now.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

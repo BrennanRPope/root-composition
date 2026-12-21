@@ -86,9 +86,6 @@ Fermat3.Eis.div_rem
 Fermat3.Eis.even_cube_root
 Fermat3.case1
 Fermat3.cop_of_cubes
-Fermat3.cop_three
-Fermat3.cop_two_of_odd
-Fermat3.cube_mod2
 Fermat3.cube_mod3
 Fermat3.cube_mod9
 Fermat3.cube_mod9_all
@@ -107,7 +104,6 @@ Fermat3.mpow_three_mod3
 Fermat3.no_sol
 Fermat3.norm_one
 Fermat3.odd_norm
-Fermat3.odd_of_cop_even
 Fermat3.par_ab
 Fermat3.primitive_of_sol
 Fermat3.sol_cop
@@ -115,9 +111,6 @@ Fermat3.sol_even
 Fermat3.sol_rot
 Fermat3.step
 Fermat3.sum_mod3
-Fermat3.three_dvd_mul
-Fermat3.three_dvd_of_cube
-Fermat3.three_dvd_of_sq
 Fermat4.descent_step
 Fermat4.pyth_param
 Fermat4.sq_mod_four
@@ -149,7 +142,6 @@ FreyPieces.frey_minimal_divisibility
 FreyPieces.frey_minimal_model
 FreyPieces.frey_normalize
 FreyPieces.frey_semistable
-FreyPieces.int_pow_emod_two
 FreyPieces.node_chord_circ
 FreyPieces.normalize_core
 FreyPieces.not_dvd_pow
@@ -236,7 +228,6 @@ OneJointZero.numbers_joint
 OneJointZero.numbers_joint_adds
 OneJointZero.p5
 OneJointZero.p5_mul
-OneJointZero.pair_not_one_zero
 OneJointZero.product_one_zero
 OneJointZero.qm
 OneJointZero.qm_assoc
@@ -255,7 +246,6 @@ PathNames.chain3_dial
 PathNames.chain4_landscape
 PathNames.circ_one_assoc
 PathNames.circ_swap
-Patterns.disc_square_or_ge_five
 Patterns.no_integer_five_cycle
 Population.bh_room
 PvsNP.minplus_assoc
@@ -288,8 +278,6 @@ TateDifferential.euler_operator_on_coefficient
 TateDifferential.euler_operator_on_divisor_share
 TateDifferential.tate_euler_operator_qn
 TurnsBuilt.Clock.cube_keeps
-TurnsBuilt.Clock.home_turn_is_mult
-TurnsBuilt.Clock.pow_eq_one'
 TurnsBuilt.Smooth.no_smooth_undo
 TurnsBuilt.Smooth.one_power_undo
 TurnsBuilt.Smooth.pwQ

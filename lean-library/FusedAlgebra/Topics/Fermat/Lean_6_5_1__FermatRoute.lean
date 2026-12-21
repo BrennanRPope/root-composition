@@ -61,7 +61,7 @@ theorem gcd_one_of_no_prime {a c : Int} (ha : a ≠ 0)
   have hpos : 0 < Int.gcd a c := WholeNumberFacts.Int.gcd_pos_of_ne_zero_left c ha
   by_cases h1 : Int.gcd a c = 1
   · exact h1
-  · obtain ⟨q, hq, hqd⟩ := CircleOp.Cube.exists_prime_factor (Int.gcd a c) (by omega)
+  · obtain ⟨q, hq, hqd⟩ := CircleOp.Cube.exists_prime_factor (Int.gcd a c) (by constructive_linarith_cases)
     exfalso
     apply H q hq
     · exact Int.ofNat_dvd_left.mpr (Nat.dvd_trans hqd (Nat.gcd_dvd_left _ _))

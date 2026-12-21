@@ -112,7 +112,7 @@ theorem pair_not_one_zero : ¬ ∀ c a b, pairJ (c * a) b = sm c (pairJ a b) := 
   intro h
   have := h 2 1 1
   simp only [pairJ, sm, Prod.mk.injEq] at this
-  omega
+  constructive_linarith_cases
 
 /-- The pair passes when each cell keeps its own zero in the joint: A's move scales A's entry only. -/
 theorem pair_two_zeros (c d a b : Int) :
