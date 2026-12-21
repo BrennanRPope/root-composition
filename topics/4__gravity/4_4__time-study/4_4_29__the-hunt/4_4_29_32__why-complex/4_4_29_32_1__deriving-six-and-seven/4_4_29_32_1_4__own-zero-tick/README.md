@@ -4622,7 +4622,7 @@ explanation.** ([koide_gap.py](koide_gap.py), [koide_gap_output.txt](koide_gap_o
   0.6666645 and the phase 0.2222248; the tau's error is what lets both sit near two thirds and two ninths.
 - *C1, running masses: fails, kept as a bound.* Read at the tau's mass or the Z's, the one-loop electric correction
   moves the ratio by about 19 000 parts per million, two thousand times the gap, and takes Koide's ratio to 0.66782,
-  off two thirds by fifteen times more than the measured masses are. If the rule is exact, it is about the measured
+  about five hundred times farther from two thirds than the measured masses are. If the rule is exact, it is about the measured
   (pole) masses, as the literature already notes.
 - *C2, the electric self-energy: fails, kept as a bound.* The self-energy differs from electron to muon by about
   18 600 parts per million, and from muon to tau by 9800. The rule can't hold for masses stripped of their electric
