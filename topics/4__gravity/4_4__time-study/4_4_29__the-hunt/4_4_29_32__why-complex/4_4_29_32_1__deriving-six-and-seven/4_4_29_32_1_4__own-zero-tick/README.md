@@ -2875,6 +2875,28 @@ the line says little beyond the order. *The masses compared with are round 55's,
 sit, with the leptons on the cone. The rules tried here give 1/3 at best. Finding where such a slope could come from,
 with the rule fixed before comparing and the range already known, is the next step if this line is followed.
 
+## Round 59: do the quarks set the leptons' phase? (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+
+The question, a working conjecture: the leptons' phase on Koide's ring is 2/9 of a radian (rounds 47 and 48), and the
+quarks carry thirds (round 57); 2/9 = (1/3)·(2/3), the product of the two quark charge sizes. Do the quark charges
+fix the leptons' phase?
+
+**The rule, fixed before comparing (committed on its own before any comparison below).** Known before writing it:
+the target 2/9 of a radian, the leptons' band 0.2222212 to 0.2222380 rad, and that 2/9 = (1/3)·(2/3). So the number
+will match by construction; what is tested is the step.
+
+1. *The pieces.* The electron is the full filling of the three colour slots (round 57), and the full cell splits into
+   a one-slot filling and the complementary two-slot filling, the down-type and anti-up-type shapes, charge shares 1/3
+   and 2/3.
+2. *The step.* The electron's tick is a process, so by round 54 it compounds on the quarter-turn dial. Read as the
+   meeting of its two complementary pieces on that dial, a ∘ b = a + b + i·a·b: the side picks give the whole charge,
+   a + b = 1, and the pair pick (axiom 1c) gives the moving part, a·b, across the arm. By the walk reading (axiom 8's
+   proposal, round 51) a tip that walks a·b of the arm turns the hand a·b radians.
+3. *Pass.* The phase lands in the leptons' band, and every step above is one the theory already has. *Fail:* the
+   phase misses the band, or a step is new; a new step read in with the target known is a forced fit and is flagged.
+4. *Also checked.* The single straight-step reading of the same meeting (arctan of the moving part), which round 54
+   rules out for a process, and the other ways to split the full cell (empty with full).
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
