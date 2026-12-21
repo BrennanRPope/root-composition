@@ -3,7 +3,7 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_36__area-by-substitution/
 
-  Brennan (Dec 14, 2026): "Start Γ(1/2)² = π", then "Start it". Step 2 of 5: the area under 1/(1 + s²) from 0 to 1
+  The route to Γ(1/2)² = π, step 2 of 5: the area under 1/(1 + s²) from 0 to 1
   is π/4.
 
   The picture: bend the s-line by a map g, so a short piece [u, u + w] lands on [g u, g(u + w)], about g'(u)·w long.
@@ -137,8 +137,11 @@ end AreaGeneric2
 -- `le_of_le_add_every_pos`: same statement as `Moves.Limits.ExpOfLog.le_of_le_add_every`, kept there (one proof per fact, Dec 17, 2026).
 
 section Substitution
-
-variable {f g g' h : Rat → Rat} {a b L Lh B G M : Rat}
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast
+variable {f g g' h : α → α} {a b L Lh B G M : α}
 
 /-- One step of the substitution: at step m the area of f over [g a, g b] is h's left sum up to C·w. -/
 theorem substitution_near (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L)
@@ -154,20 +157,20 @@ theorem substitution_near (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L)
         ofRat (leftSum h a b m + (B * M * (b - a) + L * G * (g b - g a) / 2) * boxWidth a b m) := by
   let w := boxWidth a b m
   let K := boxCount m
-  let v : Nat → Rat := fun j => g (boxPoint a b m j)
+  let v : Nat → α := fun j => g (boxPoint a b m j)
   have hw : 0 ≤ w := boxWidth_nonneg hab m
-  have hKw : w * (K : Rat) = b - a := boxWidth_mul_count a b m
+  have hKw : w * (K : α) = b - a := boxWidth_mul_count a b m
   have hin : ∀ j, j < K → a ≤ boxPoint a b m j ∧ boxPoint a b m j + w ≤ b := fun j hj => box_inside hab m hj
   have hstep : ∀ j, j < K → 0 ≤ v (j + 1) - v j ∧ v (j + 1) - v j ≤ G * w := by
     intro j hj
     obtain ⟨h1, h2⟩ := hin j hj
     have := hrise (boxPoint a b m j) (boxPoint a b m j + w) h1 (by constructive_linarith) h2
     simp only [v, boxPoint_succ]
-    simp only [show ∀ u z : Rat, u + z - u = z from fun u z => by constructive_linarith] at this
+    simp only [show ∀ u z : α, u + z - u = z from fun u z => by constructive_linarith] at this
     exact this
   have hv : ∀ j, j < K → v j ≤ v (j + 1) := fun j hj => by have := (hstep j hj).1; constructive_linarith
   have e0 : v 0 = g a := by
-    show g (a + ((0 : Nat) : Rat) * boxWidth a b m) = g a
+    show g (a + ((0 : Nat) : α) * boxWidth a b m) = g a
     rw [Lean.Grind.Semiring.natCast_zero, OrderedFieldFacts.zero_mul, OrderedFieldFacts.add_zero]
   have eK : v K = g b := by simp only [v, K, boxPoint_count]
   have h0K : v 0 ≤ v K := by rw [e0, eK]; exact hga
@@ -183,7 +186,7 @@ theorem substitution_near (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L)
     intro j hj
     obtain ⟨h1, h2⟩ := hin j hj
     have ht := htaylor (boxPoint a b m j) (boxPoint a b m j + w) h1 (by constructive_linarith) h2
-    simp only [show ∀ u z : Rat, u + z - u = z from fun u z => by constructive_linarith] at ht
+    simp only [show ∀ u z : α, u + z - u = z from fun u z => by constructive_linarith] at ht
     have hb := hbound (boxPoint a b m j) h1 (by constructive_linarith)
     have hhj := hh (boxPoint a b m j) h1 (by constructive_linarith)
     have e : f (v j) * (v (j + 1) - v j) - w * h (boxPoint a b m j) =
@@ -194,7 +197,7 @@ theorem substitution_near (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L)
   have du := rsum_le _ (fun _ => B * (M * w * w)) K (fun j hj => (hterm j hj).1)
   have dl := rsum_le (fun _ => -(B * (M * w * w))) _ K (fun j hj => (hterm j hj).2)
   rw [rsum_const] at du dl
-  have eKB : (K : Rat) * (B * (M * w * w)) = B * M * (b - a) * w := by rw [← hKw]; constructive_linarith
+  have eKB : (K : α) * (B * (M * w * w)) = B * M * (b - a) * w := by rw [← hKw]; constructive_linarith
   -- the error budget
   have herr : unevenErr L v K ≤ L * G * w / 2 * (v K - v 0) := by
     have hle := rsum_le (fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2)
@@ -206,7 +209,7 @@ theorem substitution_near (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L)
     rw [rsum_mul, rsum_telescope] at hle
     exact hle
   have hE0 : 0 ≤ unevenErr L v K := by
-    have := rsum_le (fun _ => (0 : Rat)) (fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2) K (by
+    have := rsum_le (fun _ => (0 : α)) (fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2) K (by
       intro j hj
       obtain ⟨d0, _⟩ := hstep j hj
       have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hL d0) d0
@@ -237,7 +240,8 @@ theorem substitution_near (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L)
 
     Settings: f and g fraction maps with the bounds above (this theorem); rising-times-falling heights with the map
     u ↦ u^q (`GammaTForm.yield_equal_area_by_substitution_of_rising_falling_power_map`, page 9.2.5.4.28), and Γ's
-    height there (`GammaTForm.yield_equal_area_by_substitution_of_gamma_height`). Merged Brennan, Dec 14, 2026: "As long as they're maintaining their single responsibility", "Just having different parameters".
+    height there (`GammaTForm.yield_equal_area_by_substitution_of_gamma_height`). Merged Dec 14, 2026: one move with
+    parameters, each setting keeping a single responsibility.
     Was (for the power-map setting): yield equal area by power substitution.
 
     Example: `angle_area_keeps_by_turning` (g a turn of the plane). -/
@@ -254,7 +258,7 @@ theorem yield_equal_area_by_substitution (hab : a ≤ b) (hga : g a ≤ g b) (hL
     have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hB hM) (show 0 ≤ b - a by constructive_linarith)
     have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hL hG) (show 0 ≤ g b - g a by constructive_linarith)
     constructive_linarith
-  have pick : ∀ (n : Nat) (ε : Rat), 0 < ε → ∃ m, n ≤ m ∧
+  have pick : ∀ (n : Nat) (ε : α), 0 < ε → ∃ m, n ≤ m ∧
       (B * M * (b - a) + L * G * (g b - g a) / 2) * boxWidth a b m ≤ ε := by
     intro n ε hε
     obtain ⟨m0, hm0⟩ := halving_to_zero (fun j => (B * M * (b - a) + L * G * (g b - g a) / 2) * boxWidth a b j)
@@ -444,19 +448,17 @@ theorem angleRate_turn_mul_turnedSlopeRate {c u : α} (hp : 0 < 1 - c * u) :
       ((1 - c * u) * (1 - c * u) * ((1 - c * u) * (1 - c * u))⁻¹) = (1 + u * u)⁻¹ * 1 * 1 := by rw [iX, iPP]
   constructive_linarith
 
-end Generic
-
 section Turn
 
-variable {c a b : Rat}
+variable {c a b : α}
 
 /-- **Turning keeps the angle area.** The area under 1/(1 + s²) over [turnedSlope c a, turnedSlope c b] equals the area over
     [a, b]: the turn adds the same angle to both ends, so the angle between them stays. A setting of
     yield equal area by substitution, with g the turn and f(g u)·g'(u) = 1/(1 + u²) exactly. -/
 theorem angle_area_keeps_by_turning (hc : 0 ≤ c) (ha : 0 ≤ a) (hab : a ≤ b) (hcb : c * b < 1) :
-    areaUnder angleRate (turnedSlope c a) (turnedSlope c b) 1 (turn_le hc hab hcb) (by decide)
+    areaUnder angleRate (turnedSlope c a) (turnedSlope c b) 1 (turn_le hc hab hcb) (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one)
         (angleRate_slope (turn_nonneg hc ha hab hcb)) ≈
-      areaUnder angleRate a b 1 hab (by decide) (angleRate_slope ha) := by
+      areaUnder angleRate a b 1 hab (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) (angleRate_slope ha) := by
   have hS : 0 ≤ turnStretch c b := by
     obtain ⟨i0, _⟩ := inv_room hc hcb (OrderedFieldFacts.le_refl (a := b))
     exact OrderedFieldFacts.mul_nonneg (by have := OrderedFieldFacts.mul_nonneg hc hc; constructive_linarith) (OrderedFieldFacts.mul_nonneg i0 i0)
@@ -464,8 +466,8 @@ theorem angle_area_keeps_by_turning (hc : 0 ≤ c) (ha : 0 ≤ a) (hab : a ≤ b
     obtain ⟨i0, _⟩ := inv_room hc hcb (OrderedFieldFacts.le_refl (a := b))
     exact OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hc (by have := OrderedFieldFacts.mul_nonneg hc hc; constructive_linarith))
       (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg i0 i0) i0)
-  refine yield_equal_area_by_substitution (g' := turnedSlopeRate c) (B := 1) hab (turn_le hc hab hcb) (by decide)
-    (by decide) (by decide) hS hM
+  refine yield_equal_area_by_substitution (g' := turnedSlopeRate c) (B := 1) hab (turn_le hc hab hcb) (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one)
+    (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) hS hM
     (fun x y _ hxy hy => turn_rise_bound hc hcb hxy hy)
     (fun x y _ hxy hy => turned_slope_second_order_bound hc hcb hxy hy)
     (fun u _ _ => by obtain ⟨p, q, _⟩ := inv_one_add_sq (turnedSlope c u); unfold angleRate; constructor <;> constructive_linarith)
@@ -476,83 +478,118 @@ end Turn
 /-! ## Machin's identity on areas, and the angle area from 0 to 1 is π/4 -/
 
 /-- The angle area from 0 to x. -/
-abbrev angleArea (x : Rat) (hx : 0 ≤ x) : Bracket Rat := areaUnder angleRate 0 x 1 hx (by decide) (angleRate_slope OrderedFieldFacts.le_refl)
+abbrev angleArea (x : α) (hx : 0 ≤ x) : Bracket α := areaUnder angleRate 0 x 1 hx (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) (angleRate_slope OrderedFieldFacts.le_refl)
 
-section BracketGeneric
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α]
-
+omit [OrderedFieldFacts.WholeNumbersUnbounded α] in
 theorem equal_sub_of_add_equal {X Y W : Bracket α} (h : add X Y ≈ W) : X ≈ sub W Y := by
   have h1 : sub W Y ≈ add (add X Y) (neg Y) := add_congr (equal_symm h) (equal_refl _)
   have h2 := add_assoc X Y (neg Y)
   have h3 : add X (add Y (neg Y)) ≈ add X (ofRat (0 : α)) := add_congr (equal_refl X) (sub_self Y)
   exact equal_symm (equal_trans h1 (equal_trans h2 (equal_trans h3 (add_zero X))))
 
-end BracketGeneric
+
 
 /-- Doubling by a turn: if turning by c carries [0, x] onto [x, y], the area to y is twice the area to x. -/
-theorem angle_area_doubles {c x y : Rat} (hc : 0 ≤ c) (hx : 0 ≤ x) (hxc : c * x < 1) (h0 : turnedSlope c 0 = x)
+theorem angle_area_doubles {c x y : α} (hc : 0 ≤ c) (hx : 0 ≤ x) (hxc : c * x < 1) (h0 : turnedSlope c 0 = x)
     (h1 : turnedSlope c x = y) (hxy : x ≤ y) :
     angleArea y (OrderedFieldFacts.le_trans hx hxy) ≈ add (angleArea x hx) (angleArea x hx) := by
   have t := angle_area_keeps_by_turning hc OrderedFieldFacts.le_refl hx hxc
-  rw [area_ends_congr h0 h1 _ hxy (by decide +kernel) _ (angleRate_slope hx)] at t
-  exact equal_trans (yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve hx hxy (by decide +kernel)
+  rw [area_ends_congr h0 h1 _ hxy (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) _ (angleRate_slope hx)] at t
+  exact equal_trans (yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve hx hxy (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one)
     (angleRate_slope OrderedFieldFacts.le_refl)) (add_congr (equal_refl _) t)
 
-theorem fifth_turn : turnedSlope (1 / 5 : Rat) 0 = 1 / 5 ∧ turnedSlope (1 / 5 : Rat) (1 / 5) = 5 / 12 := by
-  unfold turnedSlope; constructor <;> decide +kernel
+/-- Reads an identity between fractions, checked on the fractions of page 9.2.5.7, in the field. -/
+private theorem fraction_value {q r : Moves.Fraction} (h : q = r) : Moves.Fraction.cast (α := α) q = Moves.Fraction.cast r :=
+  congrArg _ h
 
-theorem twelfth_turn : turnedSlope (5 / 12 : Rat) 0 = 5 / 12 ∧ turnedSlope (5 / 12 : Rat) (5 / 12) = 120 / 119 := by
-  unfold turnedSlope; constructor <;> decide +kernel
+theorem fifth_turn : turnedSlope (1 / 5 : α) 0 = 1 / 5 ∧ turnedSlope (1 / 5 : α) (1 / 5) = 5 / 12 := by
+  unfold turnedSlope
+  constructor
+  · have := fraction_value (α := α) (q := (0 + 1 / 5) * (1 - 1 / 5 * 0)⁻¹) (r := 1 / 5) (by decide +kernel)
+    simp only [Moves.Fraction.cast_mul, Moves.Fraction.cast_sub, Moves.Fraction.cast_add, Moves.Fraction.cast_inv,
+      Moves.Fraction.cast_div] at this
+    repeat rw [Moves.Fraction.cast_ofNat] at this
+    exact this
+  · have := fraction_value (α := α) (q := (1 / 5 + 1 / 5) * (1 - 1 / 5 * (1 / 5))⁻¹) (r := 5 / 12) (by decide +kernel)
+    simp only [Moves.Fraction.cast_mul, Moves.Fraction.cast_sub, Moves.Fraction.cast_add, Moves.Fraction.cast_inv,
+      Moves.Fraction.cast_div] at this
+    repeat rw [Moves.Fraction.cast_ofNat] at this
+    exact this
 
-theorem eighth_turn : turnedSlope (1 : Rat) 0 = 1 ∧ turnedSlope (1 : Rat) (1 / 239) = 120 / 119 := by
-  unfold turnedSlope; constructor <;> decide +kernel
+theorem twelfth_turn : turnedSlope (5 / 12 : α) 0 = 5 / 12 ∧ turnedSlope (5 / 12 : α) (5 / 12) = 120 / 119 := by
+  unfold turnedSlope
+  constructor
+  · have := fraction_value (α := α) (q := (0 + 5 / 12) * (1 - 5 / 12 * 0)⁻¹) (r := 5 / 12) (by decide +kernel)
+    simp only [Moves.Fraction.cast_mul, Moves.Fraction.cast_sub, Moves.Fraction.cast_add, Moves.Fraction.cast_inv,
+      Moves.Fraction.cast_div] at this
+    repeat rw [Moves.Fraction.cast_ofNat] at this
+    exact this
+  · have := fraction_value (α := α) (q := (5 / 12 + 5 / 12) * (1 - 5 / 12 * (5 / 12))⁻¹) (r := 120 / 119) (by decide +kernel)
+    simp only [Moves.Fraction.cast_mul, Moves.Fraction.cast_sub, Moves.Fraction.cast_add, Moves.Fraction.cast_inv,
+      Moves.Fraction.cast_div] at this
+    repeat rw [Moves.Fraction.cast_ofNat] at this
+    exact this
+
+theorem eighth_turn : turnedSlope (1 : α) 0 = 1 ∧ turnedSlope (1 : α) (1 / 239) = 120 / 119 := by
+  unfold turnedSlope
+  constructor
+  · have := fraction_value (α := α) (q := (0 + 1) * (1 - 1 * 0)⁻¹) (r := 1) (by decide +kernel)
+    simp only [Moves.Fraction.cast_mul, Moves.Fraction.cast_sub, Moves.Fraction.cast_add, Moves.Fraction.cast_inv,
+      Moves.Fraction.cast_div] at this
+    repeat rw [Moves.Fraction.cast_ofNat] at this
+    exact this
+  · have := fraction_value (α := α) (q := (1 / 239 + 1) * (1 - 1 * (1 / 239))⁻¹) (r := 120 / 119) (by decide +kernel)
+    simp only [Moves.Fraction.cast_mul, Moves.Fraction.cast_sub, Moves.Fraction.cast_add, Moves.Fraction.cast_inv,
+      Moves.Fraction.cast_div] at this
+    repeat rw [Moves.Fraction.cast_ofNat] at this
+    exact this
 
 /-- **Machin's identity on areas**: A(1) + A(1/239) = 4·A(1/5), by three turns. -/
 theorem angle_area_machin :
-    add (angleArea 1 (by decide +kernel)) (angleArea (1 / 239) (by decide +kernel)) ≈
-      add (add (angleArea (1 / 5) (by decide +kernel)) (angleArea (1 / 5) (by decide +kernel)))
-        (add (angleArea (1 / 5) (by decide +kernel)) (angleArea (1 / 5) (by decide +kernel))) := by
-  have d1 := angle_area_doubles (c := 1 / 5) (x := 1 / 5) (y := 5 / 12) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    fifth_turn.1 fifth_turn.2 (by decide +kernel)
-  have d2 := angle_area_doubles (c := 5 / 12) (x := 5 / 12) (y := 120 / 119) (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) twelfth_turn.1 twelfth_turn.2 (by decide +kernel)
+    add (angleArea (1 : α) (by constructive_linarith)) (angleArea (1 / 239 : α) (by constructive_linarith)) ≈
+      add (add (angleArea (1 / 5 : α) (by constructive_linarith)) (angleArea (1 / 5 : α) (by constructive_linarith)))
+        (add (angleArea (1 / 5 : α) (by constructive_linarith)) (angleArea (1 / 5 : α) (by constructive_linarith))) := by
+  have d1 := angle_area_doubles (c := (1 / 5 : α)) (x := (1 / 5 : α)) (y := 5 / 12) (by constructive_linarith) (by constructive_linarith) (by constructive_linarith)
+    fifth_turn.1 fifth_turn.2 (by constructive_linarith)
+  have d2 := angle_area_doubles (c := (5 / 12 : α)) (x := 5 / 12) (y := 120 / 119) (by constructive_linarith) (by constructive_linarith)
+    (by constructive_linarith) twelfth_turn.1 twelfth_turn.2 (by constructive_linarith)
   -- the turn by 1 carries [0, 1/239] onto [1, 120/119]
-  have t := angle_area_keeps_by_turning (c := 1) (a := 0) (b := 1 / 239) (by decide +kernel) OrderedFieldFacts.le_refl (by decide +kernel)
-    (by decide +kernel)
-  rw [area_ends_congr eighth_turn.1 eighth_turn.2 _ (by decide +kernel) (by decide +kernel) _
-    (angleRate_slope (show (0 : Rat) ≤ 1 by decide))] at t
-  have s := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve (a := (0 : Rat)) (b := 1) (c := 120 / 119)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel) (angleRate_slope OrderedFieldFacts.le_refl)
-  have e1 : angleArea (120 / 119) (by decide +kernel) ≈ add (angleArea 1 (by decide +kernel)) (angleArea (1 / 239) (by decide +kernel)) :=
+  have t := angle_area_keeps_by_turning (c := (1 : α)) (a := 0) (b := 1 / 239) (by constructive_linarith) OrderedFieldFacts.le_refl (by constructive_linarith)
+    (by constructive_linarith)
+  rw [area_ends_congr eighth_turn.1 eighth_turn.2 _ (by constructive_linarith) (by constructive_linarith) _
+    (angleRate_slope (show (0 : α) ≤ 1 by constructive_linarith))] at t
+  have s := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve (a := (0 : α)) (b := 1) (c := 120 / 119)
+    (by constructive_linarith) (by constructive_linarith) (by constructive_linarith) (angleRate_slope OrderedFieldFacts.le_refl)
+  have e1 : angleArea (120 / 119 : α) (by constructive_linarith) ≈ add (angleArea (1 : α) (by constructive_linarith)) (angleArea (1 / 239 : α) (by constructive_linarith)) :=
     equal_trans s (add_congr (equal_refl _) t)
   exact equal_trans (equal_symm e1) (equal_trans d2 (add_congr d1 d1))
 
 /-- **The angle area from 0 to 1 is π/4.** Plain words: the area under 1/(1 + s²) from 0 to 1, the angle of the
     diagonal ray, is a quarter of π, with π the number built from Machin's brackets on page 9.2.5.4.7.
     Formal: areaUnder (1/(1 + s²)) 0 1 ≈ π/4 (Mathlib: `integral_one_div_one_add_sq`, `Real.arctan_one`). -/
-theorem angle_area_to_one_equal_quarter_pi : angleArea 1 (by decide +kernel) ≈ scale (1 / 4) (pi (α := Rat)) := by
-  have m := equal_sub_of_add_equal angle_area_machin
-  have g5 := area_under_angle_rate_equal_gregory_sum (x := 1 / 5) (by decide +kernel) (by decide +kernel)
-  have g239 := area_under_angle_rate_equal_gregory_sum (x := 1 / 239) (by decide +kernel) (by decide +kernel)
+theorem angle_area_to_one_equal_quarter_pi : angleArea (1 : α) (by constructive_linarith) ≈ scale (1 / 4) (pi (α := α)) := by
+  have m := equal_sub_of_add_equal (angle_area_machin (α := α))
+  have g5 := area_under_angle_rate_equal_gregory_sum (x := (1 / 5 : α)) (by constructive_linarith) (by constructive_linarith)
+  have g239 := area_under_angle_rate_equal_gregory_sum (x := (1 / 239 : α)) (by constructive_linarith) (by constructive_linarith)
   refine equal_trans m (equal_trans (add_congr (add_congr (add_congr g5 g5) (add_congr g5 g5)) (neg_congr g239)) ?_)
   apply yield_equal_by_shared_point_at_every_step
   intro n
-  refine ⟨4 * greg (1 / 5 : Rat) (2 * n) - greg (1 / 239 : Rat) (2 * n + 1), ?_, ?_⟩
-  · have l5 := holds_lo (gregory (1 / 5) (by decide +kernel) (by decide +kernel)) n
-    have h239 : (gregory (1 / 239) (by decide +kernel) (by decide +kernel)).Holds n (greg (1 / 239 : Rat) (2 * n + 1)) :=
-      ⟨(gregory (1 / 239) (by decide +kernel) (by decide +kernel)).lo_le_hi n, OrderedFieldFacts.le_refl⟩
+  refine ⟨4 * greg (1 / 5 : α) (2 * n) - greg (1 / 239 : α) (2 * n + 1), ?_, ?_⟩
+  · have l5 := holds_lo (gregory (1 / 5 : α) (by constructive_linarith) (by constructive_linarith)) n
+    have h239 : (gregory (1 / 239 : α) (by constructive_linarith) (by constructive_linarith)).Holds n (greg (1 / 239 : α) (2 * n + 1)) :=
+      ⟨(gregory (1 / 239 : α) (by constructive_linarith) (by constructive_linarith)).lo_le_hi n, OrderedFieldFacts.le_refl⟩
     have := sub_holds (add_holds (add_holds l5 l5) (add_holds l5 l5)) h239
     simp only [gregory] at this
-    rw [show 4 * greg (1 / 5 : Rat) (2 * n) - greg (1 / 239 : Rat) (2 * n + 1) =
-      greg (1 / 5 : Rat) (2 * n) + greg (1 / 5 : Rat) (2 * n) + (greg (1 / 5 : Rat) (2 * n) + greg (1 / 5 : Rat) (2 * n)) -
-        greg (1 / 239 : Rat) (2 * n + 1) by constructive_linarith]
+    rw [show 4 * greg (1 / 5 : α) (2 * n) - greg (1 / 239 : α) (2 * n + 1) =
+      greg (1 / 5 : α) (2 * n) + greg (1 / 5 : α) (2 * n) + (greg (1 / 5 : α) (2 * n) + greg (1 / 5 : α) (2 * n)) -
+        greg (1 / 239 : α) (2 * n + 1) by constructive_linarith]
     exact this
-  · have := scale_holds (1 / 4) (holds_lo (pi (α := Rat)) n)
+  · have := scale_holds (1 / 4) (holds_lo (pi (α := α)) n)
     simp only [pi, machinLo] at this
-    rw [show 4 * greg (1 / 5 : Rat) (2 * n) - greg (1 / 239 : Rat) (2 * n + 1) =
-      1 / 4 * (16 * greg (1 / 5 : Rat) (2 * n) - 4 * greg (1 / 239 : Rat) (2 * n + 1)) by constructive_linarith]
+    rw [show 4 * greg (1 / 5 : α) (2 * n) - greg (1 / 239 : α) (2 * n + 1) =
+      1 / 4 * (16 * greg (1 / 5 : α) (2 * n) - 4 * greg (1 / 239 : α) (2 * n + 1)) by constructive_linarith]
     exact this
+
+end Generic
 
 end Moves.Limits.AreaBySubstitution

@@ -554,6 +554,12 @@ number on this page.
   the fractions and carried across by the embedding. The term-by-term bound on how far the cos and sin series move
   (`series_succ_close_of_points_close`) is now its own lemma, and the arctangent page's bound on the series uses it
   with exp 1's partial sums under 3.
+- **Dec 21, 2026: the angle as an area, and area by substitution (3205 → 3191).** Gregory's sum as a number, the
+  area under 1/(1 + s²) as Gregory's sum (page 9.2.5.4.35), the move yield equal area by substitution itself, and
+  Machin's identity on areas with the angle area from 0 to 1 equal to a quarter of π (page 9.2.5.4.36) are stated
+  over any ordered field with unbounded whole numbers. The turned slopes of 1/5, 5/12 and 1/239 are computed on the
+  fractions and carried across; the order facts between the numbers are left to the linear prover, which now
+  handles them at any size.
 - **Still to do in the proof language:** Euler's walk waits on the limits pages, which are still stated over the
   fractions.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.

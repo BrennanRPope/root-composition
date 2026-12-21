@@ -594,7 +594,7 @@ example := Moves.Limits.GammaStepOfNumber.yield_area_by_parts_of_power_times_exp
 -- Example (setting: stretching the ruler by c): Γ's area on [ca, cb] is c^s times the area under t^(s−1)·e^(−ct) on [a, b].
 example := @Moves.Limits.GammaWithRate.gamma_piece_equal_scaled_rate_piece
 -- Example (setting: turning the slope by 1/5): the area under 1/(1 + s²) from 1/5 to 5/12 is the area from 0 to 1/5.
-example := Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning (c := 1 / 5) (a := 0) (b := 1 / 5)
+example := Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning (c := (1 / 5 : Moves.Fraction)) (a := 0) (b := 1 / 5)
   (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 -- move: yield equal iterated areas by swapping order | query | candidate | Moves.Limits.SwapOrder.yield_equal_iterated_areas_by_swapping_order, Moves.Limits.SwapOrder.wedge_rows_equal_columns

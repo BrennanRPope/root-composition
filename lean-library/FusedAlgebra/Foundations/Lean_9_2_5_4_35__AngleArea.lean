@@ -3,7 +3,7 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_35__angle-area/
 
-  Brennan (Dec 14, 2026): "Start Γ(1/2)² = π", then "Start it". Step 1 of 5 of the route: the volume under the bell
+  The route to Γ(1/2)² = π, step 1 of 5: the volume under the bell
   e^(−(x² + y²)) over a quarter of the floor, measured by a grid (Γ(1/2)²/4) and by wedges along the rays y = s·x
   (half the angle, π/4). This step makes the angle an area.
 
@@ -31,7 +31,7 @@ section Generic
 open Lean.Grind
 
 /-- **The angle rate** 1/(1 + s²): how fast the angle of 1 + is turns as s moves. In any field (Dec 18, 2026,
-    docs/CHOICE-FREE.md); the number pages use it at `Rat`. -/
+    docs/CHOICE-FREE.md). -/
 def angleRate {α : Type} [Field α] (s : α) : α := (1 + s * s)⁻¹
 
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
@@ -157,11 +157,17 @@ theorem geoAlt_slope {x : α} (hx1 : x ≤ 1) (n : Nat) :
 
 end Generic
 
+section GenericGreg
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast
+
 /-- **Gregory's sum climbs like Gregory's polynomial**: over [x, y] in [0, 1], the first n terms of Gregory's sum
     rise by the polynomial's height at x times y − x, give or take n²(y − x)². -/
-theorem greg_climbs_like_geoAlt {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) (n : Nat) :
-    greg y n - greg x n - geoAlt x n * (y - x) ≤ ((n : Rat) * (n : Rat)) * (y - x) * (y - x) ∧
-      -(((n : Rat) * (n : Rat)) * (y - x) * (y - x)) ≤ greg y n - greg x n - geoAlt x n * (y - x) := by
+theorem greg_climbs_like_geoAlt {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) (n : Nat) :
+    greg y n - greg x n - geoAlt x n * (y - x) ≤ ((n : α) * (n : α)) * (y - x) * (y - x) ∧
+      -(((n : α) * (n : α)) * (y - x) * (y - x)) ≤ greg y n - greg x n - geoAlt x n * (y - x) := by
   induction n with
   | zero =>
     simp only [greg, geoAlt]
@@ -172,27 +178,27 @@ theorem greg_climbs_like_geoAlt {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (hy :
     have hh : 0 ≤ y - x := by constructive_linarith
     have hhh : 0 ≤ (y - x) * (y - x) := yield_product_keeps_sign_above_zero .weak hh hh
     -- the new term's error d = gt y n − gt x n − x²ⁿ (y − x) is in [0, (y²ⁿ − x²ⁿ)(y − x)] ⊂ [0, (2n + 1)(y − x)²]
-    have hd2 : y ^ (2 * n) * (y - x) - x ^ (2 * n) * (y - x) ≤ (2 * (n : Rat) + 1) * ((y - x) * (y - x)) := by
+    have hd2 : y ^ (2 * n) * (y - x) - x ^ (2 * n) * (y - x) ≤ (2 * (n : α) + 1) * ((y - x) * (y - x)) := by
       have := yield_product_monotone_in_one_input .weak .first (show y ^ (2 * n) - x ^ (2 * n) ≤
-        (2 * (n : Rat) + 1) * (y - x) by
-          have := yield_product_monotone_in_one_input .weak .first (show ((2 * n : Nat) : Rat) ≤ 2 * (n : Rat) + 1 by
-            rw [Lean.Grind.Semiring.natCast_mul, show ((2 : Nat) : Rat) = 2 from rfl]; constructive_linarith) hh
+        (2 * (n : α) + 1) * (y - x) by
+          have := yield_product_monotone_in_one_input .weak .first (show ((2 * n : Nat) : α) ≤ 2 * (n : α) + 1 by
+            rw [Lean.Grind.Semiring.natCast_mul, show ((2 : Nat) : α) = 2 from (Semiring.ofNat_eq_natCast 2).symm]; constructive_linarith) hh
           simp only [ProductInput.withFactor, Strictness.bound] at this; constructive_linarith) hh
       simp only [ProductInput.withFactor, Strictness.bound] at this; constructive_linarith
-    obtain ⟨s1, s2⟩ := signed_within (D := (2 * (n : Rat) + 1) * ((y - x) * (y - x))) n
+    obtain ⟨s1, s2⟩ := signed_within (D := (2 * (n : α) + 1) * ((y - x) * (y - x))) n
       (d := gt y n - gt x n - x ^ (2 * n) * (y - x)) (by constructive_linarith) (by constructive_linarith)
     simp only [greg, geoAlt]
-    have e : (((n : Rat) + 1) * ((n : Rat) + 1)) * (y - x) * (y - x) =
-        ((n : Rat) * (n : Rat)) * (y - x) * (y - x) + (2 * (n : Rat) + 1) * ((y - x) * (y - x)) := by constructive_linarith
+    have e : (((n : α) + 1) * ((n : α) + 1)) * (y - x) * (y - x) =
+        ((n : α) * (n : α)) * (y - x) * (y - x) + (2 * (n : α) + 1) * ((y - x) * (y - x)) := by constructive_linarith
     have e2 : greg y n + (-1) ^ n * gt y n - (greg x n + (-1) ^ n * gt x n) -
         (geoAlt x n + (-1) ^ n * x ^ (2 * n)) * (y - x) = (greg y n - greg x n - geoAlt x n * (y - x)) +
-          ((-1 : Rat)) ^ n * (gt y n - gt x n - x ^ (2 * n) * (y - x)) := by constructive_linarith
+          ((-1 : α)) ^ n * (gt y n - gt x n - x ^ (2 * n) * (y - x)) := by constructive_linarith
     rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one, e2, e]
     constructor <;> constructive_linarith
 
 /-- **The area under Gregory's polynomial** from 0 to x (x ≤ 1) is Gregory's partial sum. -/
-theorem area_under_geoAlt {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) (n : Nat) :
-    areaUnder (fun s => geoAlt s n) 0 x ((n : Rat) * (n : Rat)) h0
+theorem area_under_geoAlt {x : α} (h0 : 0 ≤ x) (h1 : x ≤ 1) (n : Nat) :
+    areaUnder (fun s => geoAlt s n) 0 x ((n : α) * (n : α)) h0
       (yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.natCast_nonneg (a := n)) (OrderedFieldFacts.natCast_nonneg (a := n)))
       (geoAlt_slope h1 n) ≈ ofRat (greg x n) := by
   have h := yield_area_equal_by_antiderivative_of_fraction_curve h0
@@ -202,6 +208,8 @@ theorem area_under_geoAlt {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) (n : Nat) :
     (fun a b ha hab hb => greg_climbs_like_geoAlt ha hab (by constructive_linarith) n)
   rw [greg_zero] at h
   rwa [show greg x n - 0 = greg x n by constructive_linarith] at h
+
+end GenericGreg
 
 /-! ## The squeeze -/
 
@@ -245,23 +253,29 @@ theorem angleRate_le_geoAlt_odd {s : α} (m : Nat) : angleRate s ≤ geoAlt s (2
 
 end Generic
 
+section GenericNumber
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast
+
 /-! ## Gregory's sum as one number -/
 
 /-- **Gregory's sum as a number** (arctan x, for 0 ≤ x ≤ 1): even sums below, odd sums above. -/
-def gregory (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket Rat where
+def gregory (x : α) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket α where
   lo n := greg x (2 * n)
   hi n := greg x (2 * n + 1)
   lo_le_hi n := greg_odd_above x h0 n
   lo_up n := by
     have := greg_even_up x h0 h1 n
-    rw [show 2 * (n + 1) = 2 * n + 2 by constructive_linarith]; exact this
+    rw [show 2 * (n + 1) = 2 * n + 2 from rfl]; exact this
   hi_down n := by
     have := greg_odd_down x h0 h1 n
-    rw [show 2 * (n + 1) + 1 = 2 * n + 3 by constructive_linarith]; exact this
+    rw [show 2 * (n + 1) + 1 = 2 * n + 3 from rfl]; exact this
   narrows ε hε := by
-    let N := (ε⁻¹).ceil.toNat
-    have hN : ε⁻¹ ≤ (N : Rat) := le_ceil_toNat _
-    have hεN : 1 ≤ ε * (N : Rat) := by
+    let N := OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove ε⁻¹
+    have hN : ε⁻¹ ≤ (N : α) := OrderedFieldFacts.WholeNumbersUnbounded.le_wholeAbove _
+    have hεN : 1 ≤ ε * (N : α) := by
       have := yield_product_monotone_in_one_input .weak .second hN (yield_weak_bound_from_strict_bound hε)
       simp only [ProductInput.withFactor, Strictness.bound] at this
       have hm : ε * ε⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by constructive_linarith)
@@ -269,37 +283,39 @@ def gregory (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket Rat where
     refine ⟨N, ?_⟩
     have hg := gt_mul_le_one h0 h1 (2 * N)
     have he := greg_even_succ x N
-    have hc : ((2 * (2 * N) + 1 : Nat) : Rat) = 4 * (N : Rat) + 1 := by
-      rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_mul, Lean.Grind.Semiring.natCast_mul, show ((2 : Nat) : Rat) = 2 from rfl, Lean.Grind.Semiring.natCast_one]
+    have hc : ((2 * (2 * N) + 1 : Nat) : α) = 4 * (N : α) + 1 := by
+      rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_mul, Lean.Grind.Semiring.natCast_mul, show ((2 : Nat) : α) = 2 from (Semiring.ofNat_eq_natCast 2).symm, Lean.Grind.Semiring.natCast_one]
       constructive_linarith
     rw [hc] at hg
-    have hn := Rat.natCast_nonneg (a := N)
+    have hn := OrderedFieldFacts.natCast_nonneg (α := α) (a := N)
     have hgt := gt_nonneg x h0 (2 * N)
     apply OrderedFieldFacts.le_of_lt_imp_false
     intro h
     have hlt : ε < gt x (2 * N) := by constructive_linarith
-    have := yield_product_monotone_in_one_input .strict .first hlt (show (0 : Rat) < 4 * (N : Rat) + 1 by constructive_linarith)
-    have h3 : 0 ≤ ε * (3 * (N : Rat) + 1) := yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hε) (by constructive_linarith)
+    have := yield_product_monotone_in_one_input .strict .first hlt (show (0 : α) < 4 * (N : α) + 1 by constructive_linarith)
+    have h3 : 0 ≤ ε * (3 * (N : α) + 1) := yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hε) (by constructive_linarith)
     simp only [ProductInput.withFactor, Strictness.bound] at this
     constructive_linarith
 
 /-- **The angle as an area**: for 0 ≤ x ≤ 1, the area under 1/(1 + s²) from 0 to x is Gregory's sum at x,
     arctan x. The height is squeezed between Gregory's polynomials with an even and an odd number of terms, whose
     areas are Gregory's even and odd partial sums. Mathlib: `integral_one_div_one_add_sq`. -/
-theorem area_under_angle_rate_equal_gregory_sum {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) :
-    areaUnder angleRate 0 x 1 h0 (by decide) (angleRate_slope (OrderedFieldFacts.le_refl)) ≈ gregory x h0 h1 := by
-  have hnn : ∀ n : Nat, (0 : Rat) ≤ (n : Rat) * (n : Rat) := fun n =>
+theorem area_under_angle_rate_equal_gregory_sum {x : α} (h0 : 0 ≤ x) (h1 : x ≤ 1) :
+    areaUnder angleRate 0 x 1 h0 (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) (angleRate_slope (OrderedFieldFacts.le_refl)) ≈ gregory x h0 h1 := by
+  have hnn : ∀ n : Nat, (0 : α) ≤ (n : α) * (n : α) := fun n =>
     yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.natCast_nonneg (a := n)) (OrderedFieldFacts.natCast_nonneg (a := n))
   constructor
   · intro n
-    have hm := yield_area_monotone_in_curve_of_fraction_curves h0 (by decide) (hnn (2 * n + 1))
+    have hm := yield_area_monotone_in_curve_of_fraction_curves h0 (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) (hnn (2 * n + 1))
       (angleRate_slope (OrderedFieldFacts.le_refl)) (geoAlt_slope h1 (2 * n + 1)) (fun s _ _ => angleRate_le_geoAlt_odd n)
     have ha := (area_under_geoAlt h0 h1 (2 * n + 1)).1
     exact (le_trans hm ha) n
   · intro n
-    have hm := yield_area_monotone_in_curve_of_fraction_curves h0 (hnn (2 * n)) (by decide)
+    have hm := yield_area_monotone_in_curve_of_fraction_curves h0 (hnn (2 * n)) (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one)
       (geoAlt_slope h1 (2 * n)) (angleRate_slope (OrderedFieldFacts.le_refl)) (fun s _ _ => geoAlt_even_le n)
     have ha := (area_under_geoAlt h0 h1 (2 * n)).2
     exact (le_trans ha hm) n
+
+end GenericNumber
 
 end Moves.Limits.AngleArea

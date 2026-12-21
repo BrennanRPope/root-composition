@@ -668,7 +668,7 @@ theorem bell_area_square_between :
   have fub := equal_trans (equal_symm (area_under_bell_area_times_bell_equal_half_square R hR)) (wedge_rows_equal_columns R hR)
   have up := yield_area_monotone_in_curve_of_box_heights _ _ (wedge_col_le R hR)
   have dn := yield_area_monotone_in_curve_of_box_heights _ _ (wedge_col_ge R hR)
-  have q := angle_area_to_one_equal_quarter_pi
+  have q := angle_area_to_one_equal_quarter_pi (α := Rat)
   have h2 : (0 : Rat) ≤ 2 := by decide
   constructor
   · have l1 := scale_le_scale_of_nonneg h2 (le_trans (angle_box_area _ _).2 (le_trans dn fub.2))
