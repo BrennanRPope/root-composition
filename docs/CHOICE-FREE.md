@@ -686,6 +686,10 @@ number on this page.
   still cannot close keep their old tactic for now, and a few pages whose retries ran out of time or memory were left
   as they were (doubling, the fair field equation, the dial sweep, Clifford's pages, the Hopf invariant one page,
   Fermat's route and counterexample map, the fuzzy Griffiths page).
+- **The famous-problems branch** (1355 → 1310). The Yang–Mills gap and P versus NP pages moved to the choice-free
+  fractions and provers. The Fermat pages (the n = 3 and n = 4 cases and Frey's pieces) still read core Lean's
+  fractions through their numerators and denominators, so they keep them for now; their whole-number steps moved
+  to the choice-free provers, except the n = 3 descent step, whose retry ran out of time.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

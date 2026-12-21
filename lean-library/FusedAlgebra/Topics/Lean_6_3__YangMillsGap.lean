@@ -4,7 +4,7 @@
   Intended library path: FusedAlgebra/Topics/Lean_6_3__YangMillsGap.lean
 
   STATUS: first compiled in the shared library on Nov 26 2026, as FusedAlgebra.Topics.Lean_6_3__YangMillsGap.
-  Written in the style of the compiled Lean_5_2_3__LeeYang.lean (CommRing + grind, Rat.mul_nonneg).
+  Written in the style of the compiled Lean_5_2_3__LeeYang.lean (CommRing + constructive_arith, OrderedFieldFacts.mul_nonneg).
 
   What is stated (the analysis parts: circumference 2π/√(−Δ), Laplacian spectrum, zeros,
   transfer-matrix gaps, are numerical, in checks.py, and are not stated here):
@@ -21,6 +21,7 @@
      in any ring: the order gap is k² times the commutator (non-abelian links).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -40,7 +41,7 @@ theorem generator_square (k d x : R) :
 /-- 5a. At half a rung the rungs n and −1−n tie (twist t = 1/2, written with 2t = 1). -/
 theorem half_rung_tie (n t : R) (ht : 2 * t = 1) :
     (n + t) * (n + t) = ((-1 - n) + t) * ((-1 - n) + t) := by
-  grind
+  constructive_arith
 
 /-- 5b. The twisted gap between rung −1 and rung 0: (1 − t)² − t² = 1 − 2t. -/
 theorem twisted_gap (t : R) : (1 - t) * (1 - t) - t * t = 1 - 2 * t := by
@@ -59,22 +60,22 @@ variable {R : Type} [Lean.Grind.Ring R]
 -- `lift_order_gap` (7): same statement as `CircleOp.TwistCost.lift_order_gap_sq`, kept there (one proof per fact, Dec 17, 2026).
 end NonCommutative
 
--- `rat_sq_nonneg` (Squares are nonnegative over Rat (same proof as Moves.Missing.sq_nonneg)): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `rat_sq_nonneg` (Squares are nonnegative over Moves.Fraction (same proof as Moves.Missing.sq_nonneg)): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- 1'. Over the rationals: d > 0 and Δ < 0 force v(x) > 0 for every x (no wall, circle class). -/
-theorem circle_class_no_wall (k d x : Rat) (hd : 0 < d) (hD : k * k - 4 * d < 0) :
+theorem circle_class_no_wall (k d x : Moves.Fraction) (hd : 0 < d) (hD : k * k - 4 * d < 0) :
     0 < 1 + k * x + d * x * x := by
   have sq := Moves.Missing.sq_nonneg (2 * d * x + k)
   have key : 4 * d * (1 + k * x + d * x * x) = (2 * d * x + k) * (2 * d * x + k) - (k * k - 4 * d) := by
     constructive_ring
   have pos : 0 < 4 * d * (1 + k * x + d * x * x) := by constructive_linarith
-  rcases (@Rat.le_total (1 + k * x + d * x * x) 0) with hle | hge
+  rcases (OrderedFieldFacts.le_total (a := 1 + k * x + d * x * x) (b := 0)) with hle | hge
   · -- v ≤ 0 would make 4d·v ≤ 0
     have h4 : 0 ≤ 4 * d := by constructive_linarith
     have hn : 0 ≤ -(1 + k * x + d * x * x) := by constructive_linarith
-    have := Rat.mul_nonneg h4 hn
+    have := OrderedFieldFacts.mul_nonneg h4 hn
     constructive_linarith
-  · rcases (Rat.le_iff_lt_or_eq.mp hge) with hlt | heq
+  · rcases (OrderedFieldFacts.lt_or_eq_of_le hge) with hlt | heq
     · exact hlt
     · rw [← heq] at pos; constructive_linarith
 
@@ -85,7 +86,7 @@ theorem parity_dial_xor :
   unfold circK; decide
 
 /-- 6. Rung costs. SU(2): C₂(j) = j(j+1); C₂(1)/C₂(1/2) = 8/3. U(1): rung n costs n². -/
-theorem casimir_ratio : ((1 : Rat) * (1 + 1)) = (8 / 3) * ((1 / 2) * (1 / 2 + 1)) := by
+theorem casimir_ratio : ((1 : Moves.Fraction) * (1 + 1)) = (8 / 3) * ((1 / 2) * (1 / 2 + 1)) := by
   constructive_linarith
 
 theorem u1_rung_ratio : ((2 : Int) * 2) = 4 * (1 * 1) := by decide
