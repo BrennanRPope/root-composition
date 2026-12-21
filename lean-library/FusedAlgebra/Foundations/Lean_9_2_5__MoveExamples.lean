@@ -329,8 +329,8 @@ example : 0 ≤ Moves.ProofGolf.Alternating.altSum (fun _ => (1 : Rat)) 3 ∧ Mo
   Moves.ProofGolf.Alternating.yield_alternating_sum_between_zero_and_first_term 3 (fun _ => 1) (fun _ => by decide) (fun _ => Rat.le_refl)
 
 -- move: yield lower bound by reverse triangle | query | candidate | Moves.ProofGolf.ReverseTriangle.yield_lower_bound_by_reverse_triangle
-example : (3 - 1) * (3 - 1) ≤ size2 (Moves.Roots.cadd (3, 0) (-1, 0)) :=
-  Moves.ProofGolf.ReverseTriangle.yield_lower_bound_by_reverse_triangle (A := 3) (B := 1) (by decide) (by decide)
+example : ((3 : Rat) - 1) * (3 - 1) ≤ size2 (Moves.Roots.cadd ((3 : Rat), (0 : Rat)) (-1, 0)) :=
+  Moves.ProofGolf.ReverseTriangle.yield_lower_bound_by_reverse_triangle (A := (3 : Rat)) (B := (1 : Rat)) (by decide) (by decide)
     (by unfold size2; grind) (by unfold size2; grind)
 
 -- move: yield bound of limit by every bracket end | query | candidate | Moves.Limits.Bracket.yield_bound_of_limit_by_every_bracket_end, Moves.Limits.Bracket.yield_upper_bound_of_limit_by_every_lower_bracket_end, Moves.Limits.Bracket.yield_lower_bound_of_limit_by_every_upper_bracket_end

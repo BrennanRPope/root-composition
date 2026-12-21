@@ -2,16 +2,15 @@
   FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase: known proofs written in the moves (tree 9.2.5.2)
   ===============================================================================================
 
-  Brennan, Dec 10, 2026 (call): "any proof that's already geometrical, that's a nice geometrical proof, I think would
-  be a perfect showcase or an example on how this language works"; then "But I wanna show that it's robust ... not
-  only does it make ... porting geometric proofs in easy, it also is good for ... just standard proofs, like ... just
-  doing the job of proving things."
+  A proof that is already geometrical makes a good showcase of how the language works; the language should also be
+  robust, good for standard proofs as well as for porting geometric ones.
 
   So two parts. Part 1 ports proofs that already have a picture; part 2 takes standard proofs with no picture behind
   them. Each comes twice: as a chain of moves, and as a plain core-Lean proof, so the page can compare them honestly,
-  including where the moves do not help (Brennan, Dec 9: a longer proof may mean a missing move).
+  including where the moves do not help (a longer proof may mean a missing move).
 
-  Core Lean 4 only (no mathlib, no `sorry`).
+  Core Lean 4 only (no mathlib, no `sorry`). The plane proofs are stated over any ordered field and every proof
+  here is free of the axiom of choice.
 -/
 
 import FusedAlgebra.Lean_0_1__Base
@@ -25,6 +24,21 @@ namespace Moves.Showcase
 
 open CircleOp Lean.Grind Moves.Shortcuts Moves.Animate Moves.Missing Moves.Curves
 
+section Plane
+variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K] [DecidableLE K]
+
+omit [DecidableLE K] in
+/-- Four halves of x make two x (2 is not zero in an ordered field). -/
+private theorem four_mul_half (x : K) : 4 * (x / 2) = 2 * x := by
+  have h2 : (2 : K) ≠ 0 := fun h => by
+    have : (0 : K) < 2 := by constructive_linarith
+    rw [h] at this; exact OrderedFieldFacts.lt_irrefl _ this
+  rw [Field.div_eq_mul_inv]
+  calc 4 * (x * (2 : K)⁻¹) = 2 * x * (2 * (2 : K)⁻¹) := by constructive_ring
+    _ = 2 * x := by rw [Field.mul_inv_cancel h2]; constructive_ring
+
+end Plane
+
 /-! ## Part 1: proofs that already have a picture -/
 
 /-! ### 1. Odd numbers make squares: 1 + 3 + … + (2n − 1) = n²
@@ -37,7 +51,10 @@ open CircleOp Lean.Grind Moves.Shortcuts Moves.Animate Moves.Missing Moves.Curve
 theorem odd_squares (n : Nat) : stepSum (fun i => 2 * (i : Int) + 1) n = (n : Int) * n := by
   have layer : ∀ i < n, 2 * (i : Int) + 1 = (fun j : Nat => (j : Int) * j) (i + 1) - (fun j : Nat => (j : Int) * j) i := by
     intro i _; simp only [Int.natCast_add, Int.natCast_one]; constructive_ring
-  rw [stepSum_congr n layer]; exact (stepSum_telescope (fun j : Nat => (j : Int) * j) n).trans (by simp)
+  rw [stepSum_congr n layer]
+  exact (stepSum_telescope (fun j : Nat => (j : Int) * j) n).trans
+    (by show (n : Int) * n - ((0 : Nat) : Int) * ((0 : Nat) : Int) = (n : Int) * n
+        rw [Int.natCast_zero, Int.mul_zero, Int.sub_zero])
 
 -- `odd_squares_plain` (Plain proof): same statement as `Moves.Showcase.odd_squares`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -50,20 +67,23 @@ theorem odd_squares (n : Nat) : stepSum (fun i => 2 * (i : Int) + 1) n = (n : In
 
 /-- The four sides of the tilted shape, corners (a, 0), (a + b, a), (b, a + b), (0, b): each is the one before,
     turned a quarter turn. -/
-theorem tilted_sides (a b : Rat) :
+theorem tilted_sides {K : Type} [CommRing K] (a b : K) :
     cmul (0, 1) (b, a) = (-a, b) ∧ cmul (0, 1) (-a, b) = (-b, -a) ∧ cmul (0, 1) (-b, -a) = (a, -b) := by
   unfold cmul; simp only [Prod.mk.injEq]; refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> constructive_ring
 
 /-- Move chain: a quarter turn keeps size (split), so all four sides have the size of the first; the area left over
     by the four triangles, (a + b)² − 4·(ab/2), is that size². -/
-theorem pythagoras (a b : Rat) :
+theorem pythagoras {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
+    (a b : K) :
     size2 (cmul (0, 1) (b, a)) = size2 (b, a) ∧ (a + b) * (a + b) - 4 * (a * b / 2) = size2 (b, a) := by
   refine ⟨?_, ?_⟩
-  · rw [size2_cmul]; unfold size2; grind
-  · unfold size2; constructive_linarith
+  · rw [size2_cmul]; unfold size2; simp only; constructive_ring
+  · unfold size2; simp only; rw [four_mul_half]; constructive_ring
 
 /-- Plain proof: the area count alone. -/
-theorem pythagoras_plain (a b : Rat) : (a + b) * (a + b) - 4 * (a * b / 2) = a * a + b * b := by constructive_linarith
+theorem pythagoras_plain {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
+    (a b : K) : (a + b) * (a + b) - 4 * (a * b / 2) = a * a + b * b := by
+  rw [four_mul_half]; constructive_ring
 
 /-! ### 3. The fundamental theorem of algebra, by winding
 
@@ -84,7 +104,7 @@ theorem fta_chain {p : Int} {m : Nat} (F : Nat → Nat → Int) (hp : 0 < p) (N 
     (fine : ∀ j ≤ N, Fine p m (F j)) (leash : ∀ j < N, CloseWithinQuarterTurn p m (F j) (F (j + 1))) : n = 0 := by
   have h := equal_winding_numbers_across_frames F hp N fine leash
   rw [tiny, huge] at h
-  exact (Int.mul_eq_zero.mp h.symm).resolve_right (by constructive_linarith)
+  exact (Int.mul_eq_zero.mp h.symm).resolve_right (Int.ne_of_gt hp)
 
 /-- So for degree n ≠ 0 the frames cannot all be fine and leashed: somewhere a loop comes within a quarter-turn's
     reach of zero, which is where the root is. -/
@@ -135,7 +155,9 @@ theorem geometric (m : Int) (n : Nat) : (m - 1) * geo m n = m ^ n - 1 := by
   `relative_turn`), and sizes multiply (**split**). A first part squared is at most the whole size². -/
 
 /-- Move chain: split the size of z·conj(w), read its first part as the relative turn, bound the part by the whole (sq_le_of_add_sq_eq). -/
-theorem cauchy_schwarz (a b c d : Rat) : (a * c + b * d) * (a * c + b * d) ≤ (a * a + b * b) * (c * c + d * d) := by
+theorem cauchy_schwarz {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
+    [DecidableLE K]
+    (a b c d : K) : (a * c + b * d) * (a * c + b * d) ≤ (a * a + b * b) * (c * c + d * d) := by
   have h := fst_sq_le_size2 (cmul (a, b) (conj (c, d)))
   rw [size2_cmul, relative_turn] at h
   unfold size2 conj at h; simp only at h; constructive_linarith
@@ -150,7 +172,8 @@ theorem cauchy_schwarz (a b c d : Rat) : (a * c + b * d) * (a * c + b * d) ≤ (
   (`yield_discriminant_sign_of_quadratic_on_slopes_of_composition`). -/
 
 /-- Move: yield_discriminant_sign_of_quadratic, has-a-root setting, at the root a. -/
-theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := yield_discriminant_sign_of_quadratic_of_monic_root (x := a) (by constructive_ring)
+theorem am_gm {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
+    [DecidableLE K] (a b : K) : 4 * (a * b) ≤ (a + b) * (a + b) := yield_discriminant_sign_of_quadratic_of_monic_root (x := a) (by constructive_ring)
 
 -- `am_gm_plain`: same statement as `Moves.Showcase.am_gm`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -162,18 +185,28 @@ theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := yield_discrimin
 theorem even_of_sq_even {p : Nat} (h : (p * p) % 2 = 0) : p % 2 = 0 := by
   rcases Nat.mod_two_eq_zero_or_one p with h0 | h1
   · exact h0
-  · rw [Nat.mul_mod, h1] at h; simp at h
+  · rw [Nat.mul_mod, h1] at h; exact absurd h (by decide)
 
 -- `sqrt2_plain`: same statement as `Moves.Showcase.sqrt2`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Move: descent. If p² = 2q² with q > 0 then p = 2r, q² = 2r² and 0 < r < q: a smaller witness. -/
 theorem sqrt2 : ∀ q p : Nat, 0 < q → p * p ≠ 2 * (q * q) := by
   have := yield_property_holds_nowhere_by_descent_along_well_founded_order_of_positive_whole_numbers (P := fun q => ∃ p, p * p = 2 * (q * q)) (fun q hq ⟨p, h⟩ => by
-    obtain ⟨r, rfl⟩ : ∃ r, p = 2 * r := ⟨p / 2, by have := even_of_sq_even (p := p) (by omega); constructive_linarith⟩
-    have h2 : q * q = 2 * (r * r) := by grind
-    have hr : 0 < r := Nat.pos_of_ne_zero (by rintro rfl; have := Nat.mul_le_mul hq hq; simp at h2; omega)
+    have he : p % 2 = 0 := even_of_sq_even (p := p) (by rw [h, Nat.mul_mod_right])
+    obtain ⟨r, rfl⟩ : ∃ r, p = 2 * r := ⟨p / 2, by
+      have := Nat.div_add_mod p 2; rw [he, Nat.add_zero] at this; exact this.symm⟩
+    have h2 : q * q = 2 * (r * r) := by
+      apply Nat.eq_of_mul_eq_mul_left (show 0 < 2 by decide)
+      rw [← h]; constructive_ring
+    have hr : 0 < r := Nat.pos_of_ne_zero (fun hr0 => by
+      have hpos := Nat.mul_pos hq hq
+      rw [h2, hr0] at hpos; exact absurd hpos (by decide))
     have hrq : r < q := Nat.lt_of_not_le (fun h0 => by
-      have := Nat.mul_le_mul h0 h0; have := Nat.mul_le_mul hr hr; omega)
+      have h3 := Nat.mul_le_mul h0 h0
+      rw [h2] at h3
+      have h4 := Nat.mul_pos hr hr
+      have h5 : r * r + r * r ≤ r * r + 0 := by rw [Nat.add_zero, ← Nat.two_mul]; exact h3
+      exact Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le h4 (Nat.le_of_add_le_add_left h5)))
     exact ⟨r, hr, hrq, q, h2⟩)
   intro q p hq h; exact this q hq ⟨p, h⟩
 

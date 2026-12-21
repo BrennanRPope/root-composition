@@ -517,6 +517,12 @@ number on this page.
   over any ordered field; push's short-step bounds and the leash step (morph) are proved by hand from
   p = 2·(p / 2) + p % 2. The weak bound from a strict one on the whole numbers reaches choice through core's
   `Std.LawfulOrderLT Int`, so `Int.le_of_lt` is used there instead.
+- **Dec 21, 2026: the showcase, Gauss–Lucas and the reverse triangle (3393 → 3350).** Page 9.2.5.2's showcase
+  proofs in the plane (Pythagoras, Cauchy–Schwarz, two-number AM–GM) and its roots page (Gauss–Lucas, the size
+  leash of the fundamental theorem of algebra) are stated over any ordered field; √2's descent is proved over the
+  whole numbers by hand. A product is zero only when a factor is, by multiplying by an inverse once equality is
+  decided from the order. The reverse triangle bound (page 9.2.5.3.15) follows by one ring identity in place of
+  `grind`.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
