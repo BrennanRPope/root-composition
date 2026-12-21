@@ -5258,6 +5258,31 @@ largest tension and the smallest cell.
 finite-tick idea stands or falls with a small number for how light a wall is compared with the grid. If the theory
 comes to set particle masses in grid units, the same number would set the wall, and the muon would test it.
 
+## Round 93: can the theory make a small number by itself? (Dec 21, 2026; rests on proposed axiom 8 and the proposed wall mass, both under review)
+
+The question: round 92 found that every wall tension read from a single cell is of order one in grid units, while the
+finite-tick reading of the muon's gap needs a much lighter wall. Physics knows three ways to get a very small number
+out of pieces of order one without putting it in: an exponential of an action (tunnelling, where the chance falls as
+e to the minus the action), high powers of a ratio or count, and a near-cancellation (a leftover gap between two things
+that almost fit). Which of these does the theory have, and does any of its own instances give a wall tension that
+passes?
+
+**The method, fixed before computing.** Each mechanism gets a short list of instances taken from earlier rounds, with
+no other choices; each is computed once and all are reported. An instance gives a candidate tension σ in grid units.
+- *M1, tunnelling by whole turns.* A wall holds a whole number m of turns (charge as a kept turn, round 66); undoing
+  it costs an action of 2π per turn, so its weight is e^(−2πm). Instances: m = 1, 2, 3, 4.
+- *M2, powers of the theory's counts.* σ = 1/c^k for the fourteen counts c of round 90 and k = 1, 2, 3.
+- *M3, the tetrahedral gap.* The leftover turn δ when five regular tetrahedra meet round an edge, 2π − 5·arccos(1/3)
+  (round 29, never closing), as a fraction of a turn, δ/(2π), and its powers k = 1 to 4.
+- *Then.* For each σ, the step count from round 91's three size readings (radius (1/(8σ))^(1/3), width twice that,
+  grid sites π/(6σ)), scored against round 90's strict bar: the muon-to-electron ratio inside its measured error and
+  the tau inside its band.
+- *Chance.* The strict bar needs σ to about one part in a thousand (grid sites) or three in a thousand (radius,
+  width). Report the number of instances and readings and how many hits chance would give, taking the candidates as
+  spread evenly in the logarithm over the range they cover.
+- *What counts.* A hit counts as a lead only if chance would give well under one; even then the instance was chosen
+  from a list, so it would need a reason from the theory before it could be adopted.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
