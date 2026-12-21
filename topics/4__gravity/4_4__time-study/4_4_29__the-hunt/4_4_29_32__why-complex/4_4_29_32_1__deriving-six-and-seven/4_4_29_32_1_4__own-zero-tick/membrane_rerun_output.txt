@@ -1,0 +1,6 @@
+  wall held still at 100, one box's lowest pattern, 20 000 ticks: share leaked 5.56e-04; energy kept within 1.4e-08
+  wall held still at 90, one box's lowest pattern, 20 000 ticks: share leaked 1.36e-27; energy kept within 1.7e-08
+  R1: 23 swings; last two over first two 0.995; lowest 0.974; after first below a quarter, highest never below; energy kept within 4.2e-08 -> passes: does not settle
+  R2: 12 swings; last two over first two 0.704; lowest 0.319; after first below a quarter, highest never below; energy kept within 2.7e-05 -> FAILS
+  R3: 39 swings; last two over first two 0.086; lowest 0.074; after first below a quarter, highest 1.864; energy kept within 4.9e-05 -> passes: the settling undoes itself
+  energy within one part in ten thousand in every run: True

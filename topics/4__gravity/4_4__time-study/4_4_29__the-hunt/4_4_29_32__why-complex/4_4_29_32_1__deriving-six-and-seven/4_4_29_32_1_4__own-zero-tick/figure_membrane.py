@@ -1,5 +1,5 @@
-"""Round 81: membrane tension. Left: the swing's energy, swing by swing, on the exact wall: one pattern a side keeps
-it, many patterns a side drain it and keep it drained, a small pair of boxes drains it and gives it back. Middle: a
+"""Round 81: membrane tension. Left: the swing's energy, swing by swing, on the thick exact wall: one pattern a side keeps
+it; with many patterns a side it trades energy with them both ways and does not settle. Middle: a
 lone ball of cells with a skin under tension: the total energy has a least value at its own radius. Right: with
 tension, each packed cell's energy measure; the truncated octahedron is lowest, by a small margin, the cube far above."""
 import matplotlib
@@ -22,7 +22,7 @@ for k, (t, x, sw) in r["out"].items():
     a1.plot(np.arange(1, len(sw) + 1), sw / sw[:2].mean(), "o-", ms=3, color=col[k], label=lab[k])
 a1.axhline(0.25, color="#888888", ls=":", lw=0.8); a1.axhline(0.5, color="#888888", ls=":", lw=0.8)
 a1.set_xlabel("swing"); a1.set_ylabel("swing energy over the first two")
-a1.set_title("Settling needs many patterns"); a1.legend(fontsize=8)
+a1.set_title("The swing trades energy back and forth"); a1.legend(fontsize=8)
 # the lone ball, recomputed here cheaply from the saved output
 H = [l for l in open(here / "membrane_output.txt") if "total energy at radius" in l][0]
 pairs = [p.split(":") for p in H.split("radius ", 1)[1].strip().split(", ")]
