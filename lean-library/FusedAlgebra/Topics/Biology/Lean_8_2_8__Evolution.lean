@@ -64,8 +64,8 @@ theorem order_gap (aᵢ cᵢ aⱼ cⱼ x : R) :
 theorem path_consistent_iff (aᵢ cᵢ aⱼ cⱼ x : R) :
     addMut aⱼ cⱼ (addMut aᵢ cᵢ x) = addMut aᵢ cᵢ (addMut aⱼ cⱼ x) ↔ cⱼ * aᵢ = cᵢ * aⱼ := by
   constructor
-  · intro h; have g := order_gap aᵢ cᵢ aⱼ cⱼ x; grind
-  · intro h; have g := order_gap aᵢ cᵢ aⱼ cⱼ x; grind
+  · intro h; have g := order_gap aᵢ cᵢ aⱼ cⱼ x; constructive_arith
+  · intro h; have g := order_gap aᵢ cᵢ aⱼ cⱼ x; constructive_arith
 
 /-- With slopes proportional to effects, c = k·a, adding a mutation is the dial. -/
 theorem add_is_dial (k a x : R) : addMut a (k * a) x = circK k x a := by
@@ -113,13 +113,13 @@ theorem consistent_forces_dial (aᵢ cᵢ aⱼ cⱼ : K) (hi : aᵢ ≠ 0) (h : 
   have inv := Lean.Grind.Field.inv_mul_cancel hi
   have e : cⱼ = cⱼ * (aᵢ⁻¹ * aᵢ) := by rw [inv]; constructive_ring
   rw [e, Lean.Grind.Field.div_eq_mul_inv]
-  grind
+  constructive_arith
 
 /-- The wall: for k ≠ 0, the background x = −1/k makes every mutation neutral. -/
 theorem wall_at (k a : K) (hk : k ≠ 0) : circK k (-(1 / k)) a = -(1 / k) := by
   apply wall_neutral
   have inv := Lean.Grind.Field.mul_inv_cancel hk
-  rw [Lean.Grind.Field.div_eq_mul_inv]; grind
+  rw [Lean.Grind.Field.div_eq_mul_inv]; constructive_arith
 
 end Field
 

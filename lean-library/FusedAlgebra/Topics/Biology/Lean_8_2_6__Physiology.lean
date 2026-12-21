@@ -32,7 +32,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- In reduced variables Hill's hyperbola (1 + X)(1 + Y) = 1 + X₀ is X ◯ Y = X₀. -/
 theorem hill_level_set (X Y X₀ : R) (h : (1 + X) * (1 + Y) = 1 + X₀) : X ◯ Y = X₀ := by
-  unfold circ; grind
+  unfold circ; constructive_arith
 
 -- LIBRARY: hill_asymptote (The asymptote X = −1 (force −a): the circle operation's absorbing element) was an exact twin of CircleOp.neg_one_absorbs and is removed.
 
@@ -72,8 +72,8 @@ variable {K : Type} [Lean.Grind.Field K]
 theorem hill_velocity (X Y X₀ : K) (hX : 1 + X ≠ 0) (h : X ◯ Y = X₀) :
     Y = X₀ ◯ circInv X := by
   unfold circ circInv at *
-  have e : Y * (1 + X) = X₀ - X := by grind
-  grind
+  have e : Y * (1 + X) = X₀ - X := by constructive_arith
+  constructive_arith
 
 -- LIBRARY: extraction (Well-stirred extraction is minus the inverse: E = u/(1 + u)) was an exact twin of Metabolism.free_fraction and is removed.
 

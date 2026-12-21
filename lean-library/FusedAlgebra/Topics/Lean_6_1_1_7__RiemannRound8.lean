@@ -29,7 +29,7 @@ theorem cm_two (d : Int) : -2 * (2 - (-2)) * d = -8 * d := by constructive_ring
 /-- The 2×2 Calogero–Moser Lax matrix (x, x; −x, −x) squares to zero: nilpotent. -/
 theorem lax_two_nilpotent (x : Int) :
     x * x + x * (-x) = 0 ∧ x * x + x * (-x) = 0 ∧
-    (-x) * x + (-x) * (-x) = 0 ∧ (-x) * x + (-x) * (-x) = 0 := by grind
+    (-x) * x + (-x) * (-x) = 0 ∧ (-x) * x + (-x) * (-x) = 0 := by constructive_arith
 
 /-- Rewinding z² − a: the zeros meet when a + 2t = 0; with half-gap² a = d²/4 that is t = −d²/8. -/
 theorem pair_collision (a d t : Int) (h1 : 4 * a = d * d) (h2 : 8 * t = -(d * d)) :
@@ -52,7 +52,7 @@ theorem fermi_residue (p : Int) : (p + 1) * (p - 1) = p * p - 1 := by constructi
 /-- Möbius re-centring w = 1/(s − 1): |w + 1| = 1 ⇔ |s| = |s − 1| ⇔ 2 Re s = 1. -/
 theorem mobius_circle (x y : Int) :
     x * x + y * y = (x - 1) * (x - 1) + y * y ↔ 2 * x = 1 := by
-  constructor <;> intro h <;> grind
+  constructor <;> intro h <;> constructive_arith
 
 /-- Flat glide weight: the transverse map of a glide is −1, and |1 − (−1)| = 2. -/
 theorem glide_det : (1 : Int) - (-1) = 2 := by decide

@@ -166,7 +166,7 @@ theorem ising_eigen (u : R) (n : Nat) :
     Z = (1 + u)ⁿ + (1 − u)ⁿ. -/
 theorem ising_trace (u : R) (n : Nat) : 2 * (ising u n).1 = pw (1 + u) n + pw (1 - u) n := by
   obtain ⟨h1, h2⟩ := ising_eigen u n
-  grind
+  constructive_arith
 
 /-- ... and in circle-operation terms: Z = 2 + u^(◯n) + (−u)^(◯n). Only the even layers of the cube
     survive (a ring has an even number of domain walls). -/
@@ -177,7 +177,7 @@ theorem ising_circ (u : R) (n : Nat) : 2 * (ising u n).1 = 2 + mpow u n + mpow (
   have b := mpow_lift (-u) n
   have e : (1 : R) + -u = 1 - u := by constructive_ring
   rw [e] at b
-  grind
+  constructive_arith
 
 end Ring
 

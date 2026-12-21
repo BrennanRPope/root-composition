@@ -65,7 +65,7 @@ variable {K : Type} [Lean.Grind.Field K]
 
 /-- The logistic shortfall below the asymptote is −inv(x) = x/(1 + x). -/
 theorem logistic_shortfall (x : K) (_h : 1 + x ≠ 0) : 1 - 1 / (1 + x) = -circInv x := by
-  unfold circInv; grind
+  unfold circInv; constructive_arith
 
 end Field
 

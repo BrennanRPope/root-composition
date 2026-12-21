@@ -96,7 +96,7 @@ theorem eq_of_slope_eq {k a b : Nat} (hk : 0 < k) (h : 1 + k * a = 1 + k * b) : 
 theorem composition_of_nonzero_ge (k b c : Nat) (hb : b ≠ 0) (hc : c ≠ 0) : k + 2 ≤ circK k b c := by
   have h1 : k * 1 * 1 ≤ k * b * c :=
     Nat.mul_le_mul (Nat.mul_le_mul_left k (Nat.pos_of_ne_zero hb)) (Nat.pos_of_ne_zero hc)
-  rw [circK_def]; omega
+  rw [circK_def]; constructive_linarith_cases
 
 /-- **Every value from 1 to k + 1 is unsplittable on dial k.** -/
 theorem irreducible_of_lt {k v : Nat} (hv : v ≠ 0) (hlt : v < k + 2) : IsIrreducibleOnDial k v := by
@@ -213,14 +213,14 @@ theorem irreducible_is_prime_of_slopes_closed {k v : Nat} (hk : 0 < k) (hc : Slo
 theorem irreducible_is_prime_on_dial_zero {v : Nat} (hv : IsIrreducibleOnDial 0 v) : IsPrimeOnDial 0 v := by
   have hv1 : v = 1 := by
     rcases Nat.lt_or_ge v 2 with h | h
-    · have := hv.1; omega
-    · rcases hv.2 1 (v - 1) (by rw [circK_def]; omega) with h' | h' <;> constructive_linarith
+    · have := hv.1; constructive_linarith_cases
+    · rcases hv.2 1 (v - 1) (by rw [circK_def]; constructive_linarith_cases) with h' | h' <;> constructive_linarith
   subst hv1
   refine ⟨by constructive_linarith, fun x y ⟨c, h⟩ => ?_⟩
   rw [circK_def, circK_def] at h
   by_cases hx : x = 0
   · exact Or.inr ⟨y - 1, by rw [circK_def]; omega⟩
-  · exact Or.inl ⟨x - 1, by rw [circK_def]; omega⟩
+  · exact Or.inl ⟨x - 1, by rw [circK_def]; constructive_linarith_cases⟩
 
 /-- **Unique splitting on the dial, decided for every k at once**: every unsplittable value is prime on dial k
     exactly when k ≤ 2. Dials 0, 1, 2 split uniquely (0: plain adding; 1: the fundamental theorem of arithmetic on

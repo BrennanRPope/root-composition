@@ -53,14 +53,14 @@ theorem hex_p4 (a c : R) :
 /-- Second moments of the three directions (1, 0), (1/2, ±√3/2) are round, ×4 to clear halves. -/
 theorem hex_design2 (s x y : R) (h : s * s = 3) :
     4 * (x * x) + (x + s * y) * (x + s * y) + (x - s * y) * (x - s * y) = 6 * (x * x + y * y) := by
-  grind
+  constructive_arith
 
 /-- Fourth moments are round too, ×16. -/
 theorem hex_design4 (s x y : R) (h : s * s = 3) :
     16 * (x * x * x * x) + (x + s * y) * (x + s * y) * (x + s * y) * (x + s * y)
       + (x - s * y) * (x - s * y) * (x - s * y) * (x - s * y)
       = 18 * ((x * x + y * y) * (x * x + y * y)) := by
-  grind
+  constructive_arith
 
 /-- Sixth moments, ×64: along (1, 0) the sum is 66 ... -/
 theorem hex_six_along_x (s : R) :
@@ -72,7 +72,7 @@ theorem hex_six_along_x (s : R) :
 theorem hex_six_along_y (s : R) (h : s * s = 3) :
     64 * 0 + (0 + s) * (0 + s) * (0 + s) * (0 + s) * (0 + s) * (0 + s)
       + (0 - s) * (0 - s) * (0 - s) * (0 - s) * (0 - s) * (0 - s) = 54 := by
-  grind
+  constructive_arith
 
 /-! ## 4. Light on face power -/
 
@@ -80,7 +80,7 @@ theorem hex_six_along_y (s : R) (h : s * s = 3) :
     (2a + c)² − (s c)² = 2(2a² + 2ac − c²), a form of discriminant 2² + 4·2 = 12. -/
 theorem wick_hex (s a c : R) (h : s * s = 3) :
     (2 * a + c) * (2 * a + c) - (s * c) * (s * c) = 2 * (2 * (a * a) + 2 * a * c - c * c) := by
-  grind
+  constructive_arith
 
 theorem wick_disc (b a c : R) (hb : b = 2) (ha : a = 2) (hc : c = -1) : b * b - 4 * a * c = 12 := by
   subst hb; subst ha; subst hc; constructive_ring

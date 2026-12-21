@@ -235,20 +235,20 @@ variable {R : Type} [Lean.Grind.CommRing R]
 theorem loop_value_q (A Ai : R) (h : A * Ai = 1) :
     -(A * A) - Ai * Ai = -(Ai * Ai) * QDial.qnum (A * A * A * A) 2 := by
   show -(A * A) - Ai * Ai = -(Ai * Ai) * (1 + (A * A * A * A) * (1 + (A * A * A * A) * 0))
-  grind
+  constructive_arith
 
 /-- Reidemeister I: a kink multiplies the bracket by A·d + A⁻¹ = −A³. -/
 theorem reidemeister_one (A Ai : R) (h : A * Ai = 1) :
-    A * (-(A * A) - Ai * Ai) + Ai = -(A * A * A) := by grind
+    A * (-(A * A) - Ai * Ai) + Ai = -(A * A * A) := by constructive_arith
 
 /-- Reidemeister II: in the bracket of two crossings, the cup-cap term has coefficient
     A² + A·A⁻¹·d + A⁻² = 0, and the parallel term has coefficient A·A⁻¹ = 1. -/
 theorem reidemeister_two (A Ai : R) (h : A * Ai = 1) :
-    A * A + A * Ai * (-(A * A) - Ai * Ai) + Ai * Ai = 0 := by grind
+    A * A + A * Ai * (-(A * A) - Ai * Ai) + Ai * Ai = 0 := by constructive_arith
 
 /-- The writhe factor undoes the kink: (−A³)·(−A⁻³) = 1. -/
 theorem writhe_cancels (A Ai : R) (h : A * Ai = 1) :
-    (-(A * A * A)) * (-(Ai * Ai * Ai)) = 1 := by grind
+    (-(A * A * A)) * (-(Ai * Ai * Ai)) = 1 := by constructive_arith
 
 end Local
 

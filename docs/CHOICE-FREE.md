@@ -680,6 +680,12 @@ number on this page.
   stay on core Lean's fractions for now: thermodynamics is read by the information-theory page (7.5.4) and the
   chemistry pages, electromagnetism reads thermodynamics and twisted boosts, and the diamond lattice reads the
   statistics page; they move with that family.
+- **Leftover `grind` and `omega` steps retried across the library** (1565 → 1355). With the symbolic-power and
+  characteristic-zero additions, every page that no longer uses core Lean's fractions had its remaining `grind` and
+  `omega` steps retried with the choice-free provers (code only; comments and strings left alone). Steps the provers
+  still cannot close keep their old tactic for now, and a few pages whose retries ran out of time or memory were left
+  as they were (doubling, the fair field equation, the dial sweep, Clifford's pages, the Hopf invariant one page,
+  Fermat's route and counterexample map, the fuzzy Griffiths page).
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

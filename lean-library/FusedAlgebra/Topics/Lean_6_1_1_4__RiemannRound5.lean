@@ -33,32 +33,32 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-- With a = X^(−k), b = Y^(−k), k·l_k(XY) = 1 − ab and k·l_k(X) = 1 − a. The product law
     k·l(XY) = k·l(X) + k·l(Y) − (k·l(X))(k·l(Y)) is the circle operation at −k, cleared of k. -/
 theorem lk_product (a b : R) :
-    1 - a * b = (1 - a) + (1 - b) - (1 - a) * (1 - b) := by grind
+    1 - a * b = (1 - a) + (1 - b) - (1 - a) * (1 - b) := by constructive_arith
 
 /-- One prime factor of the prime cube: X = (1 − k u)^(−1/k), so X^(−k) = 1 − k u and
     k·l_k(X) = 1 − (1 − k u) = k u. The trace log returns u = p^(−s) exactly. -/
-theorem lk_factor (k u : R) : 1 - (1 - k * u) = k * u := by grind
+theorem lk_factor (k u : R) : 1 - (1 - k * u) = k * u := by constructive_arith
 
 /-- Third-order coefficients: the hypernatural log at height s has s²/4 + s/12, the trace log
     has (k² + 3k + 2)/6. At s = 1 + k (same bend) their gap, times 12, is k(k + 1). -/
 theorem bends_meet_twice (k : R) :
-    3 * ((1 + k) * (1 + k)) + (1 + k) - 2 * (k * k + 3 * k + 2) = k * (k + 1) := by grind
+    3 * ((1 + k) * (1 + k)) + (1 + k) - 2 * (k * k + 3 * k + 2) = k * (k + 1) := by constructive_arith
 
 /-! ## 2. Ratio r with order q -/
 
 /-- Two letters, once each: the two orderings weigh 1 + q, and the q-multinomial
     (q;q)₂/((q;q)₁(q;q)₁) is the same: (1 − q)(1 − q²) = ((1 − q)(1 − q))(1 + q). -/
-theorem qmulti_11 (q : R) : (1 - q) * (1 - q * q) = ((1 - q) * (1 - q)) * (1 + q) := by grind
+theorem qmulti_11 (q : R) : (1 - q) * (1 - q * q) = ((1 - q) * (1 - q)) * (1 + q) := by constructive_arith
 
 /-- Exponents (2, 1): the three orderings weigh 1 + q + q², and
     (q;q)₃ = (q;q)₂ · (q;q)₁ · (1 + q + q²). -/
 theorem qmulti_21 (q : R) :
     (1 - q) * (1 - q * q) * (1 - q * q * q)
-      = ((1 - q) * (1 - q * q)) * (1 - q) * (1 + q + q * q) := by grind
+      = ((1 - q) * (1 - q * q)) * (1 - q) * (1 + q + q * q) := by constructive_arith
 
 /-- Necklace step at N = 2: log of a trace cube at dial c has p^(−2s)-coefficient c²/2, and
     zeta(s)^c · zeta(2s)^M(c,2) supplies c/2 + M with 2M = c² − c. -/
-theorem necklace_two (c : R) : c + (c * c - c) = c * c := by grind
+theorem necklace_two (c : R) : c + (c * c - c) = c * c := by constructive_arith
 
 /-! ## 3. Light -/
 
@@ -67,7 +67,7 @@ theorem necklace_two (c : R) : c + (c * c - c) = c * c := by grind
 /-- Wick rotation turns the zero speed v into i·v. With i² = −1, (i v)(−i v) = v²:
     the same speed, at a right angle, so the zero leaves the line. -/
 theorem light_same_speed (i v : R) (h : i * i = -1) : (i * v) * ((-i) * v) = v * v := by
-  grind
+  constructive_arith
 
 /-! ## 4. Height s across the roundness kernels -/
 
@@ -75,12 +75,12 @@ theorem light_same_speed (i v : R) (h : i * i = -1) : (i * v) * ((-i) * v) = v *
     at x = a when b ≠ 0, so the critical height there is above 1. (Compare round 4's real pair: + 2c.) -/
 theorem pair_offline_detected (x a b : R) :
     (2 * (x - a)) * (2 * (x - a)) - ((x - a) * (x - a) + b * b) * 2
-      = 2 * ((x - a) * (x - a)) - 2 * (b * b) := by grind
+      = 2 * ((x - a) * (x - a)) - 2 * (b * b) := by constructive_arith
 
 /-- Two real zeros, a_i = 1/(x − r_i): f′/f = a₁ + a₂, f″/f = 2a₁a₂, so
     (1 − h*)(a₁ + a₂)² = a₁² + a₂², i.e. h* = 1 − 1/N_eff with N_eff = (a₁ + a₂)²/(a₁² + a₂²). -/
 theorem neff_two (a1 a2 : R) :
-    (a1 + a2) * (a1 + a2) - 2 * a1 * a2 = a1 * a1 + a2 * a2 := by grind
+    (a1 + a2) * (a1 + a2) - 2 * a1 * a2 = a1 * a1 + a2 * a2 := by constructive_arith
 
 end Ring
 end CircleOp.RiemannRound5

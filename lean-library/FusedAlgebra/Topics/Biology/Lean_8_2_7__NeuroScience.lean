@@ -50,7 +50,7 @@ theorem twoport (Zsi Zsj Zii Zjj Zij gi gj Ei Ej I1 J2 I J : R)
     (hJ : J * (1 + gj * Zjj) + gj * Zij * I = gj * Ej) :
     (Zsi * I + Zsj * J) * (Ei * Ej - Zij ^ 2 * I1 * J2)
       = Ei * Ej * (Zsi * I1 + Zsj * J2) - Zij * (Ei * Zsj + Ej * Zsi) * I1 * J2 := by
-  grind
+  constructive_arith
 
 /-- Bookkeeping for the divided two-port theorem: clearing the lens numerator. -/
 theorem clear_num (P Q x y EE r₁ r₂ : R) (t₁ : x * P * Q * EE = r₁) (t₂ : y * P * Q * EE = r₂) :
@@ -76,7 +76,7 @@ def lens (k q a b : K) : K := (a + b + k * a * b) / (1 - q * a * b)
 
 /-- With q = 0 the lens law is the dial: Hao et al.'s bilinear rule. -/
 theorem lens_dial (k a b : K) : lens k 0 a b = circK k a b := by
-  unfold lens circK; grind
+  unfold lens circK; constructive_arith
 
 /-- Steady-state voltage of one compartment (leak 1, reversal 1) with conductance g. -/
 def vss (g : K) : K := g / (1 + g)
@@ -85,26 +85,26 @@ def vss (g : K) : K := g / (1 + g)
 theorem one_compartment (g₁ g₂ : K) (h₁ : 1 + g₁ ≠ 0) (h₂ : 1 + g₂ ≠ 0)
     (h : 1 + (g₁ + g₂) ≠ 0) :
     vss (g₁ + g₂) = lens (-2) 1 (vss g₁) (vss g₂) := by
-  unfold vss lens; grind
+  unfold vss lens; constructive_arith
 
 /-- In odds v/(1 − v) the conductance comes back: inputs add, dial 0. -/
 theorem odds_vss (g : K) (h : 1 + g ≠ 0) : vss g / (1 - vss g) = g := by
-  unfold vss; grind
+  unfold vss; constructive_arith
 
 /-- **Reversal absorbs.** A synapse holding the compartment at its reversal potential makes
     every other input irrelevant: v = 1 is the lens law's wall. -/
 theorem reversal_absorbs (a : K) (h : 1 - a ≠ 0) : lens (-2) 1 a 1 = 1 := by
-  unfold lens; grind
+  unfold lens; constructive_arith
 
 /-- **Factorisation.** With k = −(A + B), q = AB: 1 − A·V = (1 − Aa)(1 − Ab)/(1 − ABab). -/
 theorem factor_A (A B a b : K) (h : 1 - A * B * a * b ≠ 0) :
     1 - A * lens (-(A + B)) (A * B) a b = (1 - A * a) * (1 - A * b) / (1 - A * B * a * b) := by
-  unfold lens; grind
+  unfold lens; constructive_arith
 
 /-- The same factorisation with A and B exchanged. -/
 theorem factor_B (A B a b : K) (h : 1 - A * B * a * b ≠ 0) :
     1 - B * lens (-(A + B)) (A * B) a b = (1 - B * a) * (1 - B * b) / (1 - A * B * a * b) := by
-  unfold lens; grind
+  unfold lens; constructive_arith
 
 /-- **Summation becomes multiplication.** In T(v) = (1 − Av)/(1 − Bv) the lens law is a product. -/
 theorem T_mul (A B a b : K) (h : 1 - A * B * a * b ≠ 0) (ha : 1 - B * a ≠ 0) (hb : 1 - B * b ≠ 0) :
@@ -115,23 +115,23 @@ theorem T_mul (A B a b : K) (h : 1 - A * B * a * b ≠ 0) (ha : 1 - B * a ≠ 0)
   have i2 := Lean.Grind.Field.inv_mul_cancel hb
   have hY : (1 - B * a) * (1 - B * b) ≠ 0 := by
     intro c
-    have : (1 - B * a)⁻¹ * (1 - B * b)⁻¹ * ((1 - B * a) * (1 - B * b)) = 1 := by grind
-    rw [c] at this; grind
+    have : (1 - B * a)⁻¹ * (1 - B * b)⁻¹ * ((1 - B * a) * (1 - B * b)) = 1 := by constructive_arith
+    rw [c] at this; constructive_arith
   have iY := Lean.Grind.Field.inv_mul_cancel hY
   have iD := Lean.Grind.Field.inv_mul_cancel h
   have e : (1 - B * a) * (1 - B * b) / (1 - A * B * a * b) ≠ 0 := by
     intro c
     have := div_mul_cancel' ((1 - B * a) * (1 - B * b)) _ h
-    rw [c] at this; grind
+    rw [c] at this; constructive_arith
   have iE := Lean.Grind.Field.inv_mul_cancel e
   simp only [Lean.Grind.Field.div_eq_mul_inv] at *
-  grind
+  constructive_arith
 
 /-- **Reversal at the soma absorbs, on any tree.** On the soma line (B = 1, reversal units)
     an input clamping the soma to its reversal fixes the response at 1. -/
 theorem soma_reversal_absorbs (A a : K) (h : 1 - A * a ≠ 0) :
     lens (-(A + 1)) (A * 1) a 1 = 1 := by
-  unfold lens; grind
+  unfold lens; constructive_arith
 
 /-- **The two-port theorem, divided form.** With nonzero reversals and transfer impedances,
     the soma voltage is exactly the lens law with the geometric constants k and q. -/
@@ -174,7 +174,7 @@ theorem twoport_lens (Zsi Zsj Zii Zjj Zij gi gj Ei Ej I1 J2 I J : K)
       = Ei * Ej - Zij ^ 2 * I1 * J2 := by
     rw [clear_den _ _ _ _ _ t3]
   have hDn : 1 - Zij ^ 2 / (Ei * Ej * Zsi * Zsj) * (Zsi * I1) * (Zsj * J2) ≠ 0 := by
-    intro z; rw [z] at eD; apply hD; grind
+    intro z; rw [z] at eD; apply hD; constructive_arith
   have iDn := Lean.Grind.Field.inv_mul_cancel hDn
   unfold lens
   generalize hn : Zsi * I1 + Zsj * J2 + -(Zij / (Ej * Zsi) + Zij / (Ei * Zsj)) * (Zsi * I1) * (Zsj * J2) = N at *
@@ -190,8 +190,8 @@ theorem twoport_lens (Zsi Zsj Zii Zjj Zij gi gj Ei Ej I1 J2 I J : K)
     have e2 : (Zsi * I + Zsj * J) * Dn * ((Ei * Ej) * (Ei * Ej)⁻¹) = N * ((Ei * Ej) * (Ei * Ej)⁻¹) := by
       generalize (Ei * Ej)⁻¹ = w
       rw [← Lean.Grind.Semiring.mul_assoc, this, Lean.Grind.Semiring.mul_assoc]
-    rw [Lean.Grind.Field.mul_inv_cancel hEE] at e2; grind
-  grind
+    rw [Lean.Grind.Field.mul_inv_cancel hEE] at e2; constructive_arith
+  constructive_arith
 
 end Field
 

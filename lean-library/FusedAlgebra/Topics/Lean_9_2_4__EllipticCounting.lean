@@ -43,7 +43,7 @@ theorem lucas_shift_one (P Q : R) (e a : Nat) :
     have h2 := lucas_succ_succ P Q (a + e)
     rw [show a + 1 + e = a + e + 1 by constructive_linarith, show a + e + 1 + 1 = a + e + 2 by constructive_linarith,
       show a + 1 + 1 = a + 2 by constructive_linarith, Lean.Grind.Semiring.pow_succ]
-    grind
+    constructive_arith
 
 /-- the general exchange identity: U(a+c)U(a+e) − U(a)U(a+e+c) = Q^a · U(c) · U(e) -/
 theorem lucas_exchange_pair (P Q : R) (a e c : Nat) :
@@ -63,7 +63,7 @@ theorem lucas_exchange_pair (P Q : R) (a e c : Nat) :
       show a + e + (c + 1 + 1) = (a + e + c) + 2 by constructive_linarith, lucas_succ_succ P Q (a + e + c),
       show c + 1 + 1 = c + 2 by constructive_linarith, lucas_succ_succ P Q c,
       show a + c + 1 = a + (c + 1) by constructive_linarith, show a + e + c + 1 = a + e + (c + 1) by constructive_linarith]
-    grind
+    constructive_arith
 
 theorem lucas_exchange (P Q : R) (a e c : Nat) :
     lucas P Q (a + c) * lucas P Q (a + e) - lucas P Q a * lucas P Q (a + e + c)
@@ -93,7 +93,7 @@ theorem lucas_eds (P Q : R) (f e : Nat) :
     show f + e + 2 + (f + 1) = 2 * f + e + 3 by constructive_linarith] at hC
   have hp : Q ^ (f + e + 1) = Q ^ f * Q ^ (e + 1) := by
     rw [show f + e + 1 = f + (e + 1) by constructive_linarith, OrderedFieldFacts.pow_add]
-  grind
+  constructive_arith
 
 /-- with Q = 1 the Lucas sequence satisfies the elliptic divisibility recurrence exactly -/
 theorem lucas_eds_unit (P : R) (f e : Nat) :
@@ -102,7 +102,7 @@ theorem lucas_eds_unit (P : R) (f e : Nat) :
         - lucas P 1 (f + 2) * lucas P 1 f * (lucas P 1 (f + e + 2) * lucas P 1 (f + e + 2)) := by
   have h := lucas_eds P 1 f e
   rw [OrderedFieldFacts.one_pow f] at h
-  grind
+  constructive_arith
 
 /-- the Somos-4 edge (n = 2): Q·U(m+4)U(m) = P²·U(m+3)U(m+1) − (P² − Q)·U(m+2)² -/
 theorem lucas_somos4 (P Q : R) (m : Nat) :
@@ -120,7 +120,7 @@ theorem lucas_somos4 (P Q : R) (m : Nat) :
       show 1 + e + 1 = e + 1 + 1 by constructive_linarith, show 1 + e + 2 = e + 1 + 2 by constructive_linarith,
       show (1 : Nat) + 1 = 2 by rfl, show (1 : Nat) + 2 = 3 by rfl, h2, h3, lucas_one,
       Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_zero] at h
-    grind
+    constructive_arith
 
 /-! ### 2. The family with a point of order 5, and its golden pinches -/
 
@@ -142,11 +142,11 @@ theorem tate5_disc (b : R) :
 theorem tate5_golden_pinch (φ : R) (h : φ * φ = φ + 1) :
     (5 * φ + 3) * (5 * φ + 3) - 11 * (5 * φ + 3) - 1 = 0 ∧
     (8 - 5 * φ) * (8 - 5 * φ) - 11 * (8 - 5 * φ) - 1 = 0 := by
-  constructor <;> grind
+  constructor <;> constructive_arith
 
 /-- and 5φ + 3 really is φ⁵ -/
 theorem golden_fifth_power (φ : R) (h : φ * φ = φ + 1) : φ ^ 5 = 5 * φ + 3 := by
-  simp only [Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_zero]; grind
+  simp only [Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_zero]; constructive_arith
 
 end Ring
 

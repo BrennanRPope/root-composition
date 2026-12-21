@@ -48,11 +48,11 @@ def step (k q a : R) (v : R × R) : R × R :=
 
 /-- The step's top entry is the operation's numerator: x + a·y + k·x·a (for y = 1, circK k x a). -/
 theorem step_num (k q a x y : R) : (step k q a (x, y)).1 = x + a * y + k * x * a := by
-  unfold step; grind
+  unfold step; constructive_arith
 
 /-- The step's bottom entry is the operation's denominator: y − q·x·a (for y = 1, 1 − q·x·a). -/
 theorem step_den (k q a x y : R) : (step k q a (x, y)).2 = y - q * x * a := by
-  unfold step; grind
+  unfold step; constructive_arith
 
 /-- With y = 1 the step is exactly the operation: numerator circK k x a, denominator 1 − q·x·a. -/
 theorem step_is_law (k q a x : R) :
@@ -109,7 +109,7 @@ theorem wall_absorbs (k q w x y : R) (hw : 1 + k * w + q * w * w = 0) :
   have h : (1 + k * w) * x + w * y - w * ((-(q * w)) * x + y) = (1 + k * w + q * w * w) * x := by
     constructive_ring
   rw [hw] at h
-  grind
+  constructive_arith
 
 /-- Associativity of the operation, read on the counting sequence, is Lucas's addition rule:
     U(m+n+1) = U(m+1)·U(n+1) − Q·U m·U n. Proved for the pair (n, n+1) together. -/
@@ -169,7 +169,7 @@ theorem multadd_den_one (a : R) (n : Nat) :
     lucas (2 + a) (1 + a) (n + 1) - (1 + a) * lucas (2 + a) (1 + a) n = 1 := by
   induction n with
   | zero => simp only [lucas]; constructive_ring
-  | succ n ih => rw [show n + 1 + 1 = n + 2 from rfl, lucas_succ_succ]; grind
+  | succ n ih => rw [show n + 1 + 1 = n + 2 from rfl, lucas_succ_succ]; constructive_arith
 
 /-- The circle operation's counting pair is ((1 + a)^(n+1) − 1, 1), via the Lucas formula. -/
 theorem multadd_iter (a : R) (n : Nat) :
@@ -198,7 +198,7 @@ theorem mirror_den (q a b : R) : 1 - q * (-a) * (-b) = 1 - q * a * b := by const
 /-- The golden walls: the Fibonacci law's wall polynomial is 1 − a − a², whose roots are
     1/φ and −φ (stated as: w is a wall exactly when w² + w = 1). -/
 theorem golden_walls (w : R) : 1 + (-1) * w + (-1) * w * w = 0 ↔ w * w + w = 1 := by
-  constructor <;> intro h <;> grind
+  constructor <;> intro h <;> constructive_arith
 
 end Ring
 

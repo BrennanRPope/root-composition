@@ -76,8 +76,8 @@ variable {K : Type} [Lean.Grind.Field K]
 /-- **The wall is "unlinked".** An interval at r = 1/2 makes the combined pair unlinked,
     whatever the other interval is. -/
 theorem haldane_unlinked (r : K) (h2 : (2 : K) ≠ 0) : circK (-2) r (1 / 2) = 1 / 2 := by
-  have hk : (-2 : K) ≠ 0 := by intro e; apply h2; grind
-  have e : (1 : K) / 2 = -1 / -2 := by grind
+  have hk : (-2 : K) ≠ 0 := by intro e; apply h2; constructive_arith
+  have e : (1 : K) / 2 = -1 / -2 := by constructive_arith
   rw [e, circK_wall (-2) r hk]
 
 /-- The lens law with dial k and denominator weight q. -/
@@ -87,13 +87,13 @@ def lens (k q a b : K) : K := (a + b + k * a * b) / (1 - q * a * b)
 theorem lens_unlinked (k q a : K) (h2 : (2 : K) ≠ 0) (hline : 2 * k + q = -4)
     (hd : 1 - q * a * (1 / 2) ≠ 0) : lens k q a (1 / 2) = 1 / 2 := by
   unfold lens
-  have hq : q = -4 - 2 * k := by grind
+  have hq : q = -4 - 2 * k := by constructive_arith
   subst hq
-  grind
+  constructive_arith
 
 /-- Haldane is the lens law at (−2, 0). -/
 theorem lens_haldane (a b : K) : lens (-2) 0 a b = circK (-2) a b := by
-  unfold lens circK; grind
+  unfold lens circK; constructive_arith
 
 /-- Kosambi's addition rule is the lens law at (0, −4). -/
 theorem lens_kosambi (a b : K) : lens 0 (-4) a b = (a + b) / (1 + 4 * a * b) := by
@@ -104,9 +104,9 @@ theorem lens_kosambi (a b : K) : lens 0 (-4) a b = (a + b) / (1 + 4 * a * b) := 
 theorem kosambi_lift (R₁ R₂ : K) (hd : 1 + R₁ * R₂ ≠ 0) :
     (1 + (R₁ + R₂) / (1 + R₁ * R₂)) * ((1 - R₁) * (1 - R₂)) =
       (1 - (R₁ + R₂) / (1 + R₁ * R₂)) * ((1 + R₁) * (1 + R₂)) := by
-  have e1 : 1 + (R₁ + R₂) / (1 + R₁ * R₂) = (1 + R₁) * (1 + R₂) / (1 + R₁ * R₂) := by grind
-  have e2 : 1 - (R₁ + R₂) / (1 + R₁ * R₂) = (1 - R₁) * (1 - R₂) / (1 + R₁ * R₂) := by grind
-  rw [e1, e2]; grind
+  have e1 : 1 + (R₁ + R₂) / (1 + R₁ * R₂) = (1 + R₁) * (1 + R₂) / (1 + R₁ * R₂) := by constructive_arith
+  have e2 : 1 - (R₁ + R₂) / (1 + R₁ * R₂) = (1 - R₁) * (1 - R₂) / (1 + R₁ * R₂) := by constructive_arith
+  rw [e1, e2]; constructive_arith
 
 end Field
 

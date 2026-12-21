@@ -46,7 +46,7 @@ theorem slope_discriminant (a1 a2 : Int) : a1 * a1 + 4 * a2 = (-a1) * (-a1) - 4 
 /-- the nodal curve's formal group: w = −1/y as a function of z is rational,
     w·(1 − a1 z − a2 z²) = z³ is the curve equation w = z³ + a1 z w + a2 z² w -/
 theorem nodal_w (a1 a2 z w : Int) (h : w * (1 - a1 * z - a2 * z * z) = z * z * z) :
-    w = z * z * z + a1 * z * w + a2 * z * z * w := by grind
+    w = z * z * z + a1 * z * w + a2 * z * z * w := by constructive_arith
 
 /-! ### 2. Smoothing the node: Tate's curve at q = 0 is the circle operation (called mult-add before 1.0) -/
 
@@ -111,7 +111,7 @@ theorem euler_factor_walls (α β T : Int) :
     1 - (α + β) * T + (α * β) * T * T = (1 - α * T) * (1 - β * T) := by constructive_ring
 
 /-- Hasse (a² < 4p) puts the point (k, q) = (−a, p) in the turning country: k² − 4q < 0 -/
-theorem hasse_turning (a p : Int) (h : a * a < 4 * p) : (-a) * (-a) - 4 * p < 0 := by grind
+theorem hasse_turning (a p : Int) (h : a * a < 4 * p) : (-a) * (-a) - 4 * p < 0 := by constructive_arith
 
 /-- units: scaling T by λ moves (k, q) to (λk, λ²q), the landscape's units action -/
 theorem euler_units (k q lam T : Int) :
@@ -131,9 +131,9 @@ theorem gap6_whole (s : Int) (h0 : s ≠ 0) (h1' : s ≠ 1) : gap6 s ≠ 0 := by
   have hq : 45 * s * s - 125 * s + 22 ≠ 0 := by
     intro h
     -- 45s² − 125s + 22 has no integer root: its roots are 0.189 and 2.589
-    rcases (show s ≤ 0 ∨ s = 1 ∨ s = 2 ∨ 3 ≤ s by omega) with hs | hs | hs | hs
+    rcases (show s ≤ 0 ∨ s = 1 ∨ s = 2 ∨ 3 ≤ s by constructive_linarith_cases) with hs | hs | hs | hs
     · have : 45 * s * s ≥ 0 := by
-        have := Int.mul_nonneg (show (0:Int) ≤ -s by constructive_linarith) (show (0:Int) ≤ -s by constructive_linarith); grind
+        have := Int.mul_nonneg (show (0:Int) ≤ -s by constructive_linarith) (show (0:Int) ≤ -s by constructive_linarith); constructive_arith
       constructive_linarith
     · subst hs; constructive_linarith
     · subst hs; constructive_linarith

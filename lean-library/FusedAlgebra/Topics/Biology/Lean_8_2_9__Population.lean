@@ -67,16 +67,16 @@ theorem bh_compose (R₁ m₁ R₂ m₂ x : K) (h₁ : 1 + m₁ * x ≠ 0)
   have i₁ := Lean.Grind.Field.inv_mul_cancel h₁
   have i := Lean.Grind.Field.inv_mul_cancel h
   have hd : 1 + m₂ * (R₁ * x / (1 + m₁ * x)) = (1 + (m₁ + R₁ * m₂) * x) / (1 + m₁ * x) := by
-    simp only [Lean.Grind.Field.div_eq_mul_inv]; grind
+    simp only [Lean.Grind.Field.div_eq_mul_inv]; constructive_arith
   rw [hd]
   have hne : (1 + (m₁ + R₁ * m₂) * x) / (1 + m₁ * x) ≠ 0 := by
     intro z
     have : (1 + (m₁ + R₁ * m₂) * x) / (1 + m₁ * x) * (1 + m₁ * x) = 1 + (m₁ + R₁ * m₂) * x := by
-      simp only [Lean.Grind.Field.div_eq_mul_inv]; grind
-    rw [z] at this; apply h; grind
+      simp only [Lean.Grind.Field.div_eq_mul_inv]; constructive_arith
+    rw [z] at this; apply h; constructive_arith
   have i₂ := Lean.Grind.Field.inv_mul_cancel hne
   simp only [Lean.Grind.Field.div_eq_mul_inv] at *
-  grind
+  constructive_arith
 
 /-- **Room shrinks by 1/R.** With K = (R − 1)/m, the room K/N − 1 after one step is (K/N − 1)/R. -/
 theorem bh_room (Rg m x : K) (hR : Rg ≠ 0) (hx : x ≠ 0) (hm : m ≠ 0) (h : 1 + m * x ≠ 0) :
@@ -87,7 +87,7 @@ theorem bh_room (Rg m x : K) (hR : Rg ≠ 0) (hx : x ≠ 0) (hm : m ≠ 0) (h : 
   have im := Lean.Grind.Field.inv_mul_cancel hm
   have i1 := Lean.Grind.Field.inv_mul_cancel h
   simp only [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_mul, Lean.Grind.Field.inv_inv]
-  grind
+  constructive_arith
 
 end Field
 

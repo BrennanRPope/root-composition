@@ -39,33 +39,33 @@ local infixl:65 " ◯ₒ " => opCirc
 
 /-! ## 1. The lift and the wall -/
 
-theorem op_lift (a b : R) : 1 + (a ◯ₒ b) = (1 + a) * (1 + b) := by unfold opCirc; grind
+theorem op_lift (a b : R) : 1 + (a ◯ₒ b) = (1 + a) * (1 + b) := by unfold opCirc; constructive_arith
 
-theorem op_assoc (a b c : R) : (a ◯ₒ b) ◯ₒ c = a ◯ₒ (b ◯ₒ c) := by unfold opCirc; grind
+theorem op_assoc (a b c : R) : (a ◯ₒ b) ◯ₒ c = a ◯ₒ (b ◯ₒ c) := by unfold opCirc; constructive_arith
 
-theorem op_zero (a : R) : a ◯ₒ 0 = a := by unfold opCirc; grind
+theorem op_zero (a : R) : a ◯ₒ 0 = a := by unfold opCirc; constructive_arith
 
-theorem zero_op (a : R) : 0 ◯ₒ a = a := by unfold opCirc; grind
+theorem zero_op (a : R) : 0 ◯ₒ a = a := by unfold opCirc; constructive_arith
 
 /-- −1 absorbs from the left… -/
-theorem wall_left (b : R) : (-1) ◯ₒ b = -1 := by unfold opCirc; grind
+theorem wall_left (b : R) : (-1) ◯ₒ b = -1 := by unfold opCirc; constructive_arith
 
 /-- …and from the right. -/
-theorem wall_right (a : R) : a ◯ₒ (-1) = -1 := by unfold opCirc; grind
+theorem wall_right (a : R) : a ◯ₒ (-1) = -1 := by unfold opCirc; constructive_arith
 
 /-- Nothing undoes the wall, unless the ring is the zero ring. -/
 theorem wall_no_quasi_inverse (b : R) (h : (-1) ◯ₒ b = 0) : (1 : R) = 0 := by
-  rw [wall_left] at h; grind
+  rw [wall_left] at h; constructive_arith
 
 /-! ## 2. Quasi-inverses -/
 
 /-- Perlis's quasi-regularity is invertibility of the lift. -/
 theorem perlis_iff (a b : R) : a ◯ₒ b = 0 ↔ (1 + a) * (1 + b) = 1 := by
   constructor
-  · intro h; rw [← op_lift, h]; grind
+  · intro h; rw [← op_lift, h]; constructive_arith
   · intro h
-    have e : a ◯ₒ b = (1 + a) * (1 + b) - 1 := by unfold opCirc; grind
-    rw [e, h]; grind
+    have e : a ◯ₒ b = (1 + a) * (1 + b) - 1 := by unfold opCirc; constructive_arith
+    rw [e, h]; constructive_arith
 
 /-- A left quasi-inverse and a right quasi-inverse are the same element. -/
 theorem quasi_inverse_unique (a b c : R) (hb : a ◯ₒ b = 0) (hc : c ◯ₒ a = 0) : b = c := by
@@ -74,11 +74,11 @@ theorem quasi_inverse_unique (a b c : R) (hb : a ◯ₒ b = 0) (hc : c ◯ₒ a 
 
 /-- An inverse of 1 + a gives a quasi-inverse c − 1. -/
 theorem qi_of_inverse (a c : R) (h : (1 + a) * c = 1) : a ◯ₒ (c - 1) = 0 := by
-  have e : a ◯ₒ (c - 1) = (1 + a) * c - 1 := by unfold opCirc; grind
-  rw [e, h]; grind
+  have e : a ◯ₒ (c - 1) = (1 + a) * c - 1 := by unfold opCirc; constructive_arith
+  rw [e, h]; constructive_arith
 
 /-- Jacobson's circle a + b − ab is the k = −1 dial of the circle operation. -/
-theorem jacobson_circle (a b : R) : a + b - a * b = -((-a) ◯ₒ (-b)) := by unfold opCirc; grind
+theorem jacobson_circle (a b : R) : a + b - a * b = -((-a) ◯ₒ (-b)) := by unfold opCirc; constructive_arith
 
 /-- Socks and shoes: the quasi-inverse of a ◯ₒ b is b' ◯ₒ a'. -/
 theorem qi_reverse (a a' b b' : R) (ha : a ◯ₒ a' = 0) (hb : b ◯ₒ b' = 0) :
@@ -95,8 +95,8 @@ theorem resolvent_identity (a a' b b' : R) (ha : a' ◯ₒ a = 0) (hb : b ◯ₒ
   have h1 : (1 + a') * (1 + a) = 1 := (perlis_iff a' a).mp ha
   have h2 : (1 + b) * (1 + b') = 1 := (perlis_iff b b').mp hb
   have e : (1 + a') * (b - a) * (1 + b')
-      = (1 + a') * ((1 + b) * (1 + b')) - ((1 + a') * (1 + a)) * (1 + b') := by grind
-  rw [e, h1, h2]; grind
+      = (1 + a') * ((1 + b) * (1 + b')) - ((1 + a') * (1 + a)) * (1 + b') := by constructive_arith
+  rw [e, h1, h2]; constructive_arith
 
 /-! ## 3. Neumann series -/
 
@@ -107,7 +107,7 @@ def rpow (x : R) : Nat → R
 
 theorem rpow_comm (x : R) (n : Nat) : x * rpow x n = rpow x n * x := by
   induction n with
-  | zero => simp only [rpow]; grind
+  | zero => simp only [rpow]; constructive_arith
   | succ n ih => simp only [rpow]; rw [← Lean.Grind.Semiring.mul_assoc, ih]
 
 /-- Partial Neumann sum s_n = (−a) + (−a)² + … + (−a)ⁿ. -/
@@ -118,62 +118,62 @@ def nsum (a : R) : Nat → R
 /-- Each partial sum misses by exactly the next term: a ◯ₒ s_n = −(−a)^{n+1}. -/
 theorem neumann_miss (a : R) (n : Nat) : a ◯ₒ nsum a n = -(rpow (-a) (n + 1)) := by
   induction n with
-  | zero => simp only [nsum, rpow]; unfold opCirc; grind
+  | zero => simp only [nsum, rpow]; unfold opCirc; constructive_arith
   | succ n ih =>
     have c := rpow_comm (-a) (n + 1)
     show a ◯ₒ (nsum a n + rpow (-a) (n + 1)) = -(rpow (-a) (n + 1) * (-a))
     have e1 : a ◯ₒ (nsum a n + rpow (-a) (n + 1))
-        = (a ◯ₒ nsum a n) + (rpow (-a) (n + 1) + a * rpow (-a) (n + 1)) := by unfold opCirc; grind
+        = (a ◯ₒ nsum a n) + (rpow (-a) (n + 1) + a * rpow (-a) (n + 1)) := by unfold opCirc; constructive_arith
     have e2 : -(rpow (-a) (n + 1)) + (rpow (-a) (n + 1) + a * rpow (-a) (n + 1))
-        = -((-a) * rpow (-a) (n + 1)) := by grind
+        = -((-a) * rpow (-a) (n + 1)) := by constructive_arith
     rw [e1, ih, e2, c]
 
 /-- The same from the other side: s_n ◯ₒ a = −(−a)^{n+1}. -/
 theorem neumann_miss_right (a : R) (n : Nat) : nsum a n ◯ₒ a = -(rpow (-a) (n + 1)) := by
   induction n with
-  | zero => simp only [nsum, rpow]; unfold opCirc; grind
+  | zero => simp only [nsum, rpow]; unfold opCirc; constructive_arith
   | succ n ih =>
     show (nsum a n + rpow (-a) (n + 1)) ◯ₒ a = -(rpow (-a) (n + 1) * (-a))
     have e1 : (nsum a n + rpow (-a) (n + 1)) ◯ₒ a
-        = (nsum a n ◯ₒ a) + (rpow (-a) (n + 1) + rpow (-a) (n + 1) * a) := by unfold opCirc; grind
-    rw [e1, ih]; grind
+        = (nsum a n ◯ₒ a) + (rpow (-a) (n + 1) + rpow (-a) (n + 1) * a) := by unfold opCirc; constructive_arith
+    rw [e1, ih]; constructive_arith
 
 theorem rpow_neg (a : R) (n : Nat) : rpow (-a) n = rpow (-1 : R) n * rpow a n := by
   induction n with
-  | zero => simp only [rpow]; grind
+  | zero => simp only [rpow]; constructive_arith
   | succ n ih =>
     simp only [rpow]; rw [ih]
     have c := rpow_comm (-1 : R) n
-    grind
+    constructive_arith
 
 /-- A nilpotent operator (aⁿ⁺¹ = 0) has the finite Neumann sum as its quasi-inverse. -/
 theorem nilpotent_quasi_inverse (a : R) (n : Nat) (h : rpow a (n + 1) = 0) :
     a ◯ₒ nsum a n = 0 ∧ nsum a n ◯ₒ a = 0 := by
-  have z : rpow (-a) (n + 1) = 0 := by rw [rpow_neg, h]; grind
+  have z : rpow (-a) (n + 1) = 0 := by rw [rpow_neg, h]; constructive_arith
   rw [neumann_miss, neumann_miss_right, z]; grind
 
 /-- Square zero: the quasi-inverse is −a. -/
 theorem square_zero_qi (a : R) (h : a * a = 0) : a ◯ₒ (-a) = 0 := by
-  have e : a ◯ₒ (-a) = -(a * a) := by unfold opCirc; grind
-  rw [e, h]; grind
+  have e : a ◯ₒ (-a) = -(a * a) := by unfold opCirc; constructive_arith
+  rw [e, h]; constructive_arith
 
 /-- Cube zero: the quasi-inverse is −a + a². -/
 theorem cube_zero_qi (a : R) (h : a * a * a = 0) : a ◯ₒ (-a + a * a) = 0 ∧ (-a + a * a) ◯ₒ a = 0 := by
-  have e1 : a ◯ₒ (-a + a * a) = a * a * a := by clear h; unfold opCirc; grind
-  have e2 : (-a + a * a) ◯ₒ a = a * a * a := by clear h; unfold opCirc; grind
+  have e1 : a ◯ₒ (-a + a * a) = a * a * a := by clear h; unfold opCirc; constructive_arith
+  have e2 : (-a + a * a) ◯ₒ a = a * a * a := by clear h; unfold opCirc; constructive_arith
   rw [e1, e2, h]; exact ⟨rfl, rfl⟩
 
 /-! ## 4. Commuting, conjugating, characters, the dial -/
 
 theorem op_comm_of_commute (a b : R) (h : a * b = b * a) : a ◯ₒ b = b ◯ₒ a := by
-  unfold opCirc; grind
+  unfold opCirc; constructive_arith
 
 /-- Changing basis (conjugating by an invertible u) respects the circle operation. -/
 theorem op_conj (u v a b : R) (h : v * u = 1) :
     (u * a * v) ◯ₒ (u * b * v) = u * (a ◯ₒ b) * v := by
   unfold opCirc
-  have e : u * a * v * (u * b * v) = u * a * (v * u) * b * v := by grind
-  rw [e, h]; grind
+  have e : u * a * v * (u * b * v) = u * a * (v * u) * b * v := by constructive_arith
+  rw [e, h]; constructive_arith
 
 /-- A character (additive, multiplicative map) carries ◯ₒ to ◯ₒ. -/
 theorem character_op {S : Type} [Lean.Grind.Ring S] (f : R → S)
@@ -184,8 +184,8 @@ theorem character_op {S : Type} [Lean.Grind.Ring S] (f : R → S)
 /-- The operator dial with a weight k that commutes with a: 1 + k(a ◯ₒ[k] b) = (1 + ka)(1 + kb). -/
 theorem op_dial_lift (k a b : R) (hk : a * k = k * a) :
     1 + k * (a + b + k * a * b) = (1 + k * a) * (1 + k * b) := by
-  have e : (1 + k * a) * (1 + k * b) = 1 + k * a + k * b + k * (a * k) * b := by grind
-  rw [e, hk]; grind
+  have e : (1 + k * a) * (1 + k * b) = 1 + k * a + k * b + k * (a * k) * b := by constructive_arith
+  rw [e, hk]; constructive_arith
 
 end Ring
 
@@ -269,13 +269,13 @@ theorem foldW_lift (k : R) (l : List R) :
 theorem gap_fold (l : List R) : foldW (-1) l = 1 - prodL (l.map (fun x => 1 - x)) := by
   have h := foldW_lift (-1) l
   have e : (fun x : R => 1 + -1 * x) = (fun x => 1 - x) := by funext x; constructive_ring
-  rw [e] at h; grind
+  rw [e] at h; constructive_arith
 
 /-- At k = 1 the same fold is the shifted Fredholm determinant det(I + K) − 1. -/
 theorem fredholm_fold (l : List R) : foldW 1 l = prodL (l.map (fun x => 1 + x)) - 1 := by
   have h := foldW_lift 1 l
   have e : (fun x : R => 1 + 1 * x) = (fun x => 1 + x) := by funext x; constructive_ring
-  rw [e] at h; grind
+  rw [e] at h; constructive_arith
 
 end Gap
 
