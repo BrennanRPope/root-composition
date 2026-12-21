@@ -370,6 +370,11 @@ theorem natCast_lt_natCast {a b : Nat} : (Nat.cast a : α) < Nat.cast b ↔ a < 
   ⟨fun h => Nat.lt_of_not_le fun hn => lt_irrefl _ (lt_of_lt_of_le h (natCast_le_natCast_of_le hn)),
    natCast_lt_natCast_of_lt⟩
 
+/-- **Casting whole numbers is one to one**: (a : α) = (b : α) exactly when a = b. -/
+theorem natCast_inj {a b : Nat} : (Nat.cast a : α) = Nat.cast b ↔ a = b :=
+  ⟨fun h => Nat.le_antisymm (natCast_le_natCast.mp (by rw [h]; exact le_refl))
+     (natCast_le_natCast.mp (by rw [h]; exact le_refl)), fun h => by rw [h]⟩
+
 theorem natCast_pos {a : Nat} : 0 < (Nat.cast a : α) ↔ 0 < a := by
   rw [← Semiring.natCast_zero]; exact natCast_lt_natCast
 

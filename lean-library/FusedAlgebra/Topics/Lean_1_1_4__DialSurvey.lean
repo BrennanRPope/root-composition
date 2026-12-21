@@ -29,6 +29,7 @@
      z = p^(−s) on every prime gives Z_k(s) = ∏_N ζ(Ns)^(M(k,N)/k): k = −1 is
      ζ(s)/ζ(2s), k = 1 is ζ(s) (exponents checked in `fermi_exponents`).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -45,39 +46,42 @@ theorem units_change_weight {R : Type} [CommSemiring R] (k l a b : R) :
   unfold circK; constructive_ring
 
 /-- With units 1/k the weight becomes 1: every nonzero k is the circle operation in its own units. -/
-theorem weight_to_one (k a b : Rat) (hk : k ≠ 0) :
+theorem weight_to_one (k a b : Moves.Fraction) (hk : k ≠ 0) :
     circK k (a / k) (b / k) = (1 / k) * circ a b := by
-  unfold circK circ; grind
+  unfold circK circ; constructive_arith
 
 /-! ## 2. Per-element dials are odds -/
 
 /-- Odds t ↦ probability t/(1+t); "in A or in B" (independent) has odds t ◯ s. -/
-theorem odds_union (t s : Rat) (ht : 1 + t ≠ 0) (hs : 1 + s ≠ 0) :
+theorem odds_union (t s : Moves.Fraction) (ht : 1 + t ≠ 0) (hs : 1 + s ≠ 0) :
     1 - circ t s / (1 + circ t s) = (1 - t / (1 + t)) * (1 - s / (1 + s)) := by
   have hl : 1 + circ t s = (1 + t) * (1 + s) := circ_lift t s
   have hm : circ t s = (1 + t) * (1 + s) - 1 := by rw [← hl]; constructive_ring
-  rw [hm]; grind
+  rw [hl, hm]; constructive_arith
 
 /-- The complement of a subset with odds t has odds 1/t. -/
-theorem odds_complement (t : Rat) (ht : t ≠ 0) (ht1 : 1 + t ≠ 0) :
+theorem odds_complement (t : Moves.Fraction) (ht : t ≠ 0) (ht1 : 1 + t ≠ 0) :
     1 - t / (1 + t) = (1 / t) / (1 + 1 / t) := by
-  grind
+  have h2 : 1 + 1 / t ≠ 0 := fun h0 => ht1 (by
+    have e : (1 + 1 / t) * t = 1 + t := by constructive_arith
+    rw [h0] at e; rw [← e]; constructive_ring)
+  constructive_arith
 
 -- `exponent_ruler` (The uniform dial 2^a − 1 is the exponent a read through the circle-operation ruler): same statement as `SimpleLaws.nonempty_subsets`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 3. k acting on per-element dials: how many copies an element may have -/
 
 /-- kRise k e = (1)(1 + k)(1 + 2k)…(1 + (e−1)k). -/
-def kRise (k : Rat) : Nat → Rat
+def kRise (k : Moves.Fraction) : Nat → Moves.Fraction
   | 0 => 1
-  | e + 1 => kRise k e * (1 + (e : Rat) * k)
+  | e + 1 => kRise k e * (1 + (e : Moves.Fraction) * k)
 
-theorem kRise_succ (k : Rat) (e : Nat) : kRise k (e + 1) = kRise k e * (1 + (e : Rat) * k) := rfl
+theorem kRise_succ (k : Moves.Fraction) (e : Nat) : kRise k (e + 1) = kRise k e * (1 + (e : Moves.Fraction) * k) := rfl
 
 /-- k = −1: an element may appear at most once (subsets). -/
 theorem kRise_fermi (e : Nat) : kRise (-1) (e + 2) = 0 := by
   induction e with
-  | zero => simp only [kRise]; grind
+  | zero => simp only [kRise]; constructive_arith
   | succ n ih => rw [kRise_succ, ih]; constructive_ring
 
 /-- k = 0: kRise is 1, so the coefficient is 1/e! (the exponential, Poisson). -/
@@ -94,46 +98,47 @@ def fct : Nat → Nat
 theorem fct_succ (n : Nat) : fct (n + 1) = (n + 1) * fct n := rfl
 
 /-- k = +1: kRise is e!, so every multiplicity has weight 1 (multisets). -/
-theorem kRise_bose (e : Nat) : kRise 1 e = (fct e : Rat) := by
+theorem kRise_bose (e : Nat) : kRise 1 e = (fct e : Moves.Fraction) := by
   induction e with
   | zero => rfl
   | succ n ih =>
     rw [kRise_succ, ih]; simp only [fct]
-    grind
+    rw [Lean.Grind.Semiring.natCast_mul, Lean.Grind.Semiring.natCast_succ]
+    constructive_arith
 
 /-- The falling product m(m−1)…(m−e+1) in Rat. -/
-def fall (m : Rat) : Nat → Rat
+def fall (m : Moves.Fraction) : Nat → Moves.Fraction
   | 0 => 1
-  | e + 1 => fall m e * (m - (e : Rat))
+  | e + 1 => fall m e * (m - (e : Moves.Fraction))
 
 /-- k = −1/m: m^e · kRise = m(m−1)…(m−e+1). -/
-theorem kRise_parafermi (m : Rat) (hm : m ≠ 0) (e : Nat) :
+theorem kRise_parafermi (m : Moves.Fraction) (hm : m ≠ 0) (e : Nat) :
     m ^ e * kRise (-1 / m) e = fall m e := by
   induction e with
-  | zero => simp only [kRise, fall, Rat.pow_zero]; constructive_ring
+  | zero => simp only [kRise, fall, OrderedFieldFacts.pow_zero]; constructive_ring
   | succ n ih =>
-    rw [kRise_succ, Rat.pow_succ]
+    rw [kRise_succ, OrderedFieldFacts.pow_succ]
     simp only [fall]
     rw [← ih]
-    have h : m * (1 + (n : Rat) * (-1 / m)) = m - n := by
-      rw [Rat.div_def]; have := Rat.mul_inv_cancel _ hm; grind
-    grind
+    have h : m * (1 + (n : Moves.Fraction) * (-1 / m)) = m - n := by
+      rw [OrderedFieldFacts.div_def]; have := OrderedFieldFacts.mul_inv_cancel _ hm; constructive_arith
+    constructive_arith
 
 /-- At m (a whole number) the falling product vanishes past e = m:
     with k = −1/m no element appears more than m times. -/
-theorem fall_vanish (m e : Nat) : fall (m : Rat) (m + 1 + e) = 0 := by
+theorem fall_vanish (m e : Nat) : fall (m : Moves.Fraction) (m + 1 + e) = 0 := by
   induction e with
   | zero =>
-    show fall (m : Rat) m * ((m : Rat) - (m : Rat)) = 0
+    show fall (m : Moves.Fraction) m * ((m : Moves.Fraction) - (m : Moves.Fraction)) = 0
     constructive_ring
   | succ n ih =>
-    show fall (m : Rat) (m + 1 + n) * ((m : Rat) - ((m + 1 + n : Nat) : Rat)) = 0
+    show fall (m : Moves.Fraction) (m + 1 + n) * ((m : Moves.Fraction) - ((m + 1 + n : Nat) : Moves.Fraction)) = 0
     rw [ih]; constructive_ring
 
 /-- At e = m it does not vanish: m copies are allowed. -/
-theorem fall_full (m : Nat) : fall (m : Rat) m = (fct m : Rat) := by
+theorem fall_full (m : Nat) : fall (m : Moves.Fraction) m = (fct m : Moves.Fraction) := by
   -- fall m j · (m − j)! = m!, for every j ≤ m, written with m = r + j
-  have key : ∀ j r : Nat, fall ((r + j : Nat) : Rat) j * (fct r : Rat) = (fct (r + j) : Rat) := by
+  have key : ∀ j r : Nat, fall ((r + j : Nat) : Moves.Fraction) j * (fct r : Moves.Fraction) = (fct (r + j) : Moves.Fraction) := by
     intro j
     induction j with
     | zero => intro r; simp only [fall, Nat.add_zero]; constructive_ring
@@ -143,32 +148,33 @@ theorem fall_full (m : Nat) : fall (m : Rat) m = (fct m : Rat) := by
       have e : r + 1 + n = r + (n + 1) := by constructive_linarith
       rw [e, fct_succ r] at h
       simp only [fall]
-      rw [Rat.natCast_mul] at h
-      have c1 : ((r + 1 : Nat) : Rat) = (r : Rat) + 1 := by rw [Rat.natCast_add]; simp
-      have c2 : ((r + (n + 1) : Nat) : Rat) = (r : Rat) + (n : Rat) + 1 := by
-        rw [Rat.natCast_add, Rat.natCast_add]; simp; constructive_ring
+      rw [OrderedFieldFacts.natCast_mul] at h
+      have c1 : ((r + 1 : Nat) : Moves.Fraction) = (r : Moves.Fraction) + 1 := Lean.Grind.Semiring.natCast_succ r
+      have c2 : ((r + (n + 1) : Nat) : Moves.Fraction) = (r : Moves.Fraction) + (n : Moves.Fraction) + 1 := by
+        rw [← Nat.add_assoc, Lean.Grind.Semiring.natCast_succ, Lean.Grind.Semiring.natCast_add]
       rw [c1] at h; rw [c2] at h ⊢
-      generalize fall ((r : Rat) + (n : Rat) + 1) n = F at h ⊢
-      generalize ((fct r : Nat) : Rat) = G at h ⊢
+      generalize fall ((r : Moves.Fraction) + (n : Moves.Fraction) + 1) n = F at h ⊢
+      generalize ((fct r : Nat) : Moves.Fraction) = G at h ⊢
       rw [← h]; constructive_ring
   have := key m 0
   simp only [fct, Nat.zero_add] at this
-  grind
+  rw [Lean.Grind.Semiring.natCast_one] at this
+  rw [← this]; constructive_ring
 
 /-! ## 4. Necklaces: the cyclotomic identity, low orders, for every k -/
 
 /-- Aperiodic necklaces of length 1, 2, 3 on k colours. -/
-def M1 (k : Rat) : Rat := k
-def M2 (k : Rat) : Rat := (k * k - k) / 2
-def M3 (k : Rat) : Rat := (k * k * k - k) / 3
+def M1 (k : Moves.Fraction) : Moves.Fraction := k
+def M2 (k : Moves.Fraction) : Moves.Fraction := (k * k - k) / 2
+def M3 (k : Moves.Fraction) : Moves.Fraction := (k * k * k - k) / 3
 
 /-- z² coefficient: (1 − z)^(−M1) gives M1(M1+1)/2, (1 − z²)^(−M2) gives M2;
     together k². Every two-letter word splits uniquely into Lyndon words. -/
-theorem cyclotomic_z2 (k : Rat) : M1 k * (M1 k + 1) / 2 + M2 k = k * k := by
+theorem cyclotomic_z2 (k : Moves.Fraction) : M1 k * (M1 k + 1) / 2 + M2 k = k * k := by
   unfold M1 M2; constructive_linarith
 
 /-- z³ coefficient: k(k+1)(k+2)/6 + k·M2 + M3 = k³. -/
-theorem cyclotomic_z3 (k : Rat) :
+theorem cyclotomic_z3 (k : Moves.Fraction) :
     M1 k * (M1 k + 1) * (M1 k + 2) / 6 + M1 k * M2 k + M3 k = k * k * k := by
   unfold M1 M2 M3; constructive_linarith
 
@@ -176,22 +182,28 @@ theorem cyclotomic_z3 (k : Rat) :
     k = +1: exponents 1, 0, 0: Z = ζ(s). -/
 theorem fermi_exponents :
     M1 (-1) / (-1) = 1 ∧ M2 (-1) / (-1) = -1 ∧ M3 (-1) / (-1) = 0 := by
-  unfold M1 M2 M3; refine ⟨?_, ?_, ?_⟩ <;> grind
+  unfold M1 M2 M3; refine ⟨?_, ?_, ?_⟩ <;> constructive_arith
 
 theorem bose_exponents : M1 1 = 1 ∧ M2 1 = 0 ∧ M3 1 = 0 := by
-  unfold M1 M2 M3; refine ⟨?_, ?_, ?_⟩ <;> grind
+  unfold M1 M2 M3; refine ⟨?_, ?_, ?_⟩ <;> constructive_arith
 
 /-- For whole k the necklace counts are whole: k² − k is even, k³ − k divisible by 3. -/
 theorem necklace_whole (k : Int) : 2 ∣ k * k - k ∧ 3 ∣ k * k * k - k := by
   constructor
-  · have hk : k = 2 * (k / 2) + k % 2 := by omega
-    have hr : k % 2 = 0 ∨ k % 2 = 1 := by omega
+  · have hk : k = 2 * (k / 2) + k % 2 := (Int.mul_ediv_add_emod k 2).symm
+    have hr : k % 2 = 0 ∨ k % 2 = 1 := by
+      have := Int.emod_nonneg k (by decide : (2 : Int) ≠ 0)
+      have := Int.emod_lt_of_pos k (by decide : (0 : Int) < 2)
+      constructive_linarith_cases
     generalize k / 2 = q at hk
     rcases hr with h | h <;> rw [h] at hk <;> subst hk
     · exact ⟨2 * q * q - q, by constructive_ring⟩
     · exact ⟨2 * q * q + q, by constructive_ring⟩
-  · have hk : k = 3 * (k / 3) + k % 3 := by omega
-    have hr : k % 3 = 0 ∨ k % 3 = 1 ∨ k % 3 = 2 := by omega
+  · have hk : k = 3 * (k / 3) + k % 3 := (Int.mul_ediv_add_emod k 3).symm
+    have hr : k % 3 = 0 ∨ k % 3 = 1 ∨ k % 3 = 2 := by
+      have := Int.emod_nonneg k (by decide : (3 : Int) ≠ 0)
+      have := Int.emod_lt_of_pos k (by decide : (0 : Int) < 3)
+      constructive_linarith_cases
     generalize k / 3 = q at hk
     rcases hr with h | h | h <;> rw [h] at hk <;> subst hk
     · exact ⟨9 * q * q * q - q, by constructive_ring⟩

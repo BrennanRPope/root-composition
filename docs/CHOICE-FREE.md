@@ -595,6 +595,15 @@ number on this page.
   leaning helix's value types, and an explicit decreasing measure where a recursion had relied on `omega`. The
   doubling page's largest identities (the sedenions, the octonion sizes, the grouping gap and the Jordan identity)
   still use `grind`, because the ring prover's normal forms outgrow memory there.
+- **Dial pages and the last trunk examples on `Moves.Fraction`** (2555 → 2481 declarations still reaching choice).
+  The dial audit, the dial survey (per-element odds, the k-rising products, the necklace counts), the dial wall and
+  the new-ties pages now state their fractions as `Moves.Fraction` and prove their arithmetic with the
+  choice-free provers; the two cached cuts of e and the slope examples among the move examples moved the same
+  way. Integer division by 2 and 3 uses core Lean's `Int.mul_ediv_add_emod` and the remainder bounds, which rest
+  on propositional extensionality only. The provers gained three things: division by a single fact when dividing
+  by all of them at once stalls, products of two linear forms multiplied out in the integer linear prover, and a
+  nonzero test for a product of two factors each known to be nonzero. New supporting fact:
+  `OrderedFieldFacts.natCast_inj` (casting whole numbers is one to one).
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

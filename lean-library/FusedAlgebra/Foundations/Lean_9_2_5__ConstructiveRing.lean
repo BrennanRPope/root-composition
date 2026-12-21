@@ -884,7 +884,24 @@ partial def linearize (e : Expr) : StateT LinState MetaM LinForm := do
   | (``HMul.hMul, #[_, _, _, _, a, b]) =>
     if let some c := a.int? then return (← linearize b).scale c
     if let some c := b.int? then return (← linearize a).scale c
-    linAtom e
+    -- a product of two sums: multiply out; each product of two atoms becomes one atom, written with the smaller
+    -- index first so the same monomial always reads the same (the ring prover checks the final sum anyway)
+    let la ← linearize a
+    let lb ← linearize b
+    if la.isConst then return lb.scale la.const
+    if lb.isConst then return la.scale lb.const
+    let mut acc := LinForm.const' (la.const * lb.const)
+    acc := acc.add ({ lb with const := 0 }.scale la.const)
+    acc := acc.add ({ la with const := 0 }.scale lb.const)
+    for i in [0:la.coeffs.size] do
+      for j in [0:lb.coeffs.size] do
+        let c := la.get i * lb.get j
+        if c = 0 then continue
+        let atoms := (← get).atoms
+        let (x, y) := if i ≤ j then (atoms[i]!, atoms[j]!) else (atoms[j]!, atoms[i]!)
+        let m ← linAtom (← mkAppM ``HMul.hMul #[x, y])
+        acc := acc.add (m.scale c)
+    return acc
   | (``Nat.cast, #[_, _, n]) =>
     if let some c := n.nat? then return LinForm.const' c
     match n.getAppFnArgs with
@@ -1764,7 +1781,10 @@ def divideBy (hs : Array Poly) : Nat → Poly → Array Poly → Option (Array P
 partial def clearAndDivide (polys : Array Poly) (ties : List (Nat × Nat × Poly)) : Nat → Poly → Option (Array Poly)
   | depth, t =>
     let zero : Array Poly := polys.map (fun _ => [])
-    match divideBy polys 400 t zero with
+    -- all facts at once; failing that, each fact alone (a greedy pick of the wrong fact can block the division)
+    let alone := (List.range polys.size).findSome? fun i =>
+      divideBy ((List.range polys.size).toArray.map fun j => if j = i then polys[j]! else []) 400 t zero
+    match (divideBy polys 400 t zero).orElse (fun _ => alone) with
     | some ks => some ks
     | none =>
       if depth = 0 then none else
@@ -1824,7 +1844,35 @@ def proveNonzero (d : Expr) : TacticM (Option Expr) := do
             evalTactic (← `(tactic| exact fun h0 => $(⟨hs⟩) (by constructive_linarith)))
             if (← getGoals).isEmpty then done := true else s.restore
           catch _ => s.restore
-      unless done do throwError "no hypothesis fits"]
+      unless done do throwError "no hypothesis fits",
+    -- d equals a product of two factors each known nonzero (a hypothesis or a numeral)
+    do
+      let g ← getMainGoal
+      let hyps ← g.withContext do
+        let lctx ← getLCtx
+        let mut acc := #[]
+        for ld in lctx do
+          unless ld.isImplementationDetail do
+            if (← instantiateMVars ld.type).isAppOfArity ``Ne 3 then acc := acc.push ld.toExpr
+        return acc
+      let ds ← g.withContext (Lean.PrettyPrinter.delab d)
+      let mut done := false
+      for h1 in hyps do
+        for h2 in hyps do
+          unless done do
+            let s ← saveState
+            try
+              let a1 ← g.withContext do return (← inferType h1).appFn!.appArg!
+              let a2 ← g.withContext do return (← inferType h2).appFn!.appArg!
+              let s1 ← g.withContext (Lean.PrettyPrinter.delab h1)
+              let s2 ← g.withContext (Lean.PrettyPrinter.delab h2)
+              let e1 ← g.withContext (Lean.PrettyPrinter.delab a1)
+              let e2 ← g.withContext (Lean.PrettyPrinter.delab a2)
+              evalTactic (← `(tactic| exact fun h0 => OrderedFieldFacts.mul_ne_zero $(⟨s1⟩) $(⟨s2⟩)
+                (Eq.trans (by constructive_ring : $(⟨e1⟩) * $(⟨e2⟩) = $(⟨ds⟩)) h0)))
+              if (← getGoals).isEmpty then done := true else s.restore
+            catch _ => s.restore
+      unless done do throwError "no product fits"]
   for t in tries do
     let mv ← mkFreshExprMVar ty
     let s ← saveState

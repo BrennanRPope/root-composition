@@ -1,6 +1,6 @@
 /-
   New ties, round 2: the union fractal. Core Lean 4.37 only (no mathlib), no `sorry`.
-  Self-contained (no imports), so it can sit in the shared library as FusedAlgebra/Topics/Lean_1_1_5__NewTies.lean.
+  Its only import is the choice-free provers' page, so it can sit in the shared library as FusedAlgebra/Topics/Lean_1_1_5__NewTies.lean.
 
   1. A union in a box of size M is a stretch about the point M (the box full).
   2. Stretches about one centre commute; about two centres they differ by (c₁ − c₂)(1 − s₁)(1 − s₂).
@@ -15,26 +15,28 @@
   (namespace CircleOp.NewTies, the library's convention; no proof changed).
   Rounds 5 to 10 mirrored into the library on Nov 27 the same way.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+
 namespace CircleOp.NewTies
 
 /-- A stretch about the centre c by the factor s: x ↦ c + s(x − c). -/
 def hom (c s x : Int) : Int := c + s * (x - c)
 
 /-- Every stretch fixes its centre. -/
-theorem hom_centre (c s : Int) : hom c s c = c := by simp only [hom]; grind
+theorem hom_centre (c s : Int) : hom c s c = c := by simp only [hom]; constructive_arith
 
 /-- 1. A union in a box of size M, scaled by M: M·(a + x − ax/M) = M·M + (M − a)(x − M),
     i.e. the stretch about M (the full box) by the factor 1 − a/M. -/
-theorem union_is_stretch (M a x : Int) : M * a + M * x - a * x = M * M + (M - a) * (x - M) := by grind
+theorem union_is_stretch (M a x : Int) : M * a + M * x - a * x = M * M + (M - a) * (x - M) := by constructive_arith
 
 /-- 2a. Stretches about one centre commute. -/
 theorem same_centre_commute (c s t x : Int) : hom c s (hom c t x) = hom c t (hom c s x) := by
-  simp only [hom]; grind
+  simp only [hom]; constructive_arith
 
 /-- 2b. The order gap between stretches about two centres. -/
 theorem order_gap (c₁ s₁ c₂ s₂ x : Int) :
     hom c₁ s₁ (hom c₂ s₂ x) - hom c₂ s₂ (hom c₁ s₁ x) = (c₁ - c₂) * ((1 - s₁) * (1 - s₂)) := by
-  simp only [hom]; grind
+  simp only [hom]; constructive_arith
 
 /-- 3. Two stretches with slopes ≠ 1 commute exactly when they share a centre. -/
 theorem commute_iff (c₁ s₁ c₂ s₂ : Int) (h₁ : s₁ ≠ 1) (h₂ : s₂ ≠ 1) :
@@ -45,10 +47,10 @@ theorem commute_iff (c₁ s₁ c₂ s₂ : Int) (h₁ : s₁ ≠ 1) (h₂ : s₂
     rw [h 0, Int.sub_self] at g
     have z : (c₁ - c₂) * ((1 - s₁) * (1 - s₂)) = 0 := g.symm
     rcases Int.mul_eq_zero.mp z with e | e
-    · grind
+    · constructive_arith
     · rcases Int.mul_eq_zero.mp e with e' | e'
-      · exact absurd (by grind) h₁
-      · exact absurd (by grind) h₂
+      · exact absurd (by constructive_arith) h₁
+      · exact absurd (by constructive_arith) h₂
   · intro e x; subst e; exact same_centre_commute c₁ s₁ s₂ x
 
 -- `lower_bound_key` (4): same statement as `CircleOp.NewTies.first_return_threshold`, kept there (one proof per fact, Dec 17, 2026).
@@ -58,7 +60,7 @@ theorem moran_special (ws : List Int) :
     1 + (ws.map (fun w => (1 - w) - 1)).sum = 1 - ws.sum := by
   induction ws with
   | nil => simp
-  | cons w ws ih => simp only [List.map_cons, List.sum_cons]; grind
+  | cons w ws ih => simp only [List.map_cons, List.sum_cons]; constructive_arith
 
 /-! ## 6. An exact count -/
 
@@ -82,11 +84,11 @@ theorem count_three : (words 3).eraseDups.length = 21 := by decide
 
 /-- The plane-law map x ↦ (x + a + kax)/(1 − dax) fixes w exactly when d·w² + k·w + 1 = 0 (cleared of the fraction). -/
 theorem fixes_wall (k d a w : Int) :
-    w * (1 - d * a * w) - (w + a + k * a * w) = -(a * (d * w * w + k * w + 1)) := by grind
+    w * (1 - d * a * w) - (w + a + k * a * w) = -(a * (d * w * w + k * w + 1)) := by constructive_arith
 
 /-- On the border 4d = k², the wall line d·w² + k·w + 1 = 0 becomes (k·w + 2)² = 0 (times 4): a double root,
     so the laws sharing the wall w form the tangent line to the border at k = −2/w. -/
-theorem wall_line_tangent (k w : Int) : k * k * w * w + 4 * (k * w) + 4 = (k * w + 2) * (k * w + 2) := by grind
+theorem wall_line_tangent (k w : Int) : k * k * w * w + 4 * (k * w) + 4 = (k * w + 2) * (k * w + 2) := by constructive_arith
 
 /-! ## 8. Off the tangent line: the two-law threshold -/
 
@@ -94,7 +96,7 @@ theorem wall_line_tangent (k w : Int) : k * k * w * w + 4 * (k * w) + 4 = (k * w
     x₁·x₂ = 1, which is the same as x₁/(1+x₁) + x₂/(1+x₂) = 1 (cleared of fractions). -/
 theorem two_law_threshold (x₁ x₂ : Int) :
     (1 + x₁) * (1 + x₂) = x₁ * (1 + x₂) + x₂ * (1 + x₁) ↔ x₁ * x₂ = 1 := by
-  constructor <;> intro h <;> grind
+  constructor <;> intro h <;> constructive_arith
 
 /-! ## 9. No accidental collisions: the two-prime ping-pong example -/
 
@@ -102,14 +104,14 @@ theorem two_law_threshold (x₁ x₂ : Int) :
     (5/18)^m (5/24)^n with whole numbers m, n; its 2-adic and 3-adic valuations are −m − 3n and −2m − n.
     Both vanish only for m = n = 0, so a law-1 block that is not the identity moves 2-adically or 3-adically. -/
 theorem valuations_separate (m n : Int) (h2 : -m - 3 * n = 0) (h3 : -2 * m - n = 0) : m = 0 ∧ n = 0 := by
-  omega
+  constructive_linarith_cases
 
 /-- XOR with an independent set of density a, in a box of size 1, is union in a box of size 1/2:
     a + x − 2ax (cleared of the fraction 1/2). -/
-theorem xor_is_half_box_union (a x : Int) : 2 * (a + x - 2 * a * x) = 2 * a + 2 * x - 4 * a * x := by grind
+theorem xor_is_half_box_union (a x : Int) : 2 * (a + x - 2 * a * x) = 2 * a + 2 * x - 4 * a * x := by constructive_arith
 
 /-- De Morgan for densities: intersecting with density a is complement ∘ union with density 1 − a ∘ complement. -/
-theorem and_from_or (a x : Int) : 1 - ((1 - a) + (1 - x) - (1 - a) * (1 - x)) = a * x := by grind
+theorem and_from_or (a x : Int) : 1 - ((1 - a) + (1 - x) - (1 - a) * (1 - x)) = a * x := by constructive_arith
 
 /-! ## 10. No accidental collisions for the original examples (round 6) -/
 
@@ -126,14 +128,14 @@ theorem even_Q_square_odd (Q : Nat) (h : Q % 2 = 0) : (Q + 1) * (Q + 1) % 2 = 1 
 
 /-- The last step of the 2-adic proof: every remainder lands at one 2-adic level s, and the ratio map shifts the
     level by 2β with β ≥ 1, so the two sides of a supposed collision can't both be at level s. -/
-theorem levels_differ (s β : Int) (hβ : 1 ≤ β) : s + 2 * β ≠ s := by omega
+theorem levels_differ (s β : Int) (hβ : 1 ≤ β) : s + 2 * β ≠ s := by constructive_linarith_cases
 
 /-- 5-adic step at walls ±3: an odd run of the letter c multiplies z₂ by 4^(−k) ≡ −1 (mod 5) ... -/
 theorem four_pow_odd_mod_five (j : Nat) : 4 ^ (2 * j + 1) % 5 = 4 := by
   induction j with
   | zero => decide
   | succ j ih =>
-    have : 2 * (j + 1) + 1 = (2 * j + 1) + 2 := by omega
+    have : 2 * (j + 1) + 1 = (2 * j + 1) + 2 := by constructive_linarith_cases
     rw [this, Nat.pow_add, Nat.mul_mod, ih]
 
 /-- ... and an even run multiplies it by 4^(−k) ≡ 1 (mod 5). -/
@@ -141,7 +143,7 @@ theorem four_pow_even_mod_five (j : Nat) : 4 ^ (2 * j) % 5 = 1 := by
   induction j with
   | zero => decide
   | succ j ih =>
-    have : 2 * (j + 1) = 2 * j + 2 := by omega
+    have : 2 * (j + 1) = 2 * j + 2 := by constructive_linarith_cases
     rw [this, Nat.pow_add, Nat.mul_mod, ih]
 
 /-- The real-number step at walls ±3: the ratios (3/4)^n, 5·(3/4)^n and (3/4)^n/5 all miss the window
@@ -163,7 +165,7 @@ theorem units_mod3 : 10 % 3 ≠ 0 ∧ 4 % 3 ≠ 0 ∧ 2 % 3 ≠ 0 := by decide
 /-- The modified example's class-2 and class-3 maps, 1 + (3i/10)(z − 1) and i + (3/10)(z − i), send every 3-adic
     integer z to 1 (resp. i) plus a multiple of 3, so to a 3-adic unit; class-1 maps multiply by (1+i)/4 or 3/10,
     keeping 3-adic integers. Then g′(1) has valuation 0, while λ₁^α λ₂^(−β) has valuation −β: -/
-theorem three_adic_levels_differ (β : Int) (hβ : 1 ≤ β) : (0 : Int) - β ≠ 0 := by omega
+theorem three_adic_levels_differ (β : Int) (hβ : 1 ≤ β) : (0 : Int) - β ≠ 0 := by constructive_linarith_cases
 
 /-- Upper bound for √2 used in every disc radius: (99/70)² > 2. -/
 theorem sqrt_two_upper : 99 * 99 > 2 * 70 * 70 := by decide
@@ -181,7 +183,7 @@ theorem rot45_no_invariant_line : (-2 : Int) * (-2) - 4 * 1 * 2 < 0 := by decide
     (1/p − 1)(1/q − 1) = 1 exactly when p + q = 1, i.e. at the root of the trace-monoid formula. Cleared of the
     denominators pq: -/
 theorem first_return_threshold (p q : Int) : (1 - p) * (1 - q) = p * q ↔ p + q = 1 := by
-  constructor <;> intro h <;> grind
+  constructor <;> intro h <;> constructive_arith
 
 
 /-! ### Round 8: a general no-collision test (README section 12) -/
@@ -189,25 +191,25 @@ theorem first_return_threshold (p q : Int) : (1 - p) * (1 - q) = p * q ↔ p + q
 /-- Lemma A′, invariance: with ε = a/b, the disc about c₁ of radius R is sent into itself by every map exactly at
     R(1 − ε) = D(1 + ε). Cleared of fractions: -/
 theorem lemmaA_invariant (a b D R : Int) : D * (b + a) + a * R = b * R ↔ R * (b - a) = D * (b + a) := by
-  constructor <;> intro h <;> grind
+  constructor <;> intro h <;> constructive_arith
 
 /-- Lemma A′, separation: the class pieces sit in discs of radius ε(R + D) = 2εD/(1 − ε) about their centres, so they
     are disjoint when 4εD/(1 − ε) < δ, which is ε(4D + δ) < δ. Cleared of fractions (ε = a/b): -/
 theorem lemmaA_key (a b D δ : Int) : 4 * a * D < δ * (b - a) ↔ a * (4 * D + δ) < b * δ := by
-  constructor <;> intro h <;> grind
+  constructor <;> intro h <;> constructive_arith
 
 /-- Test (B) for a class of two maps and one good prime, valuations (0, v) with v ≥ 1: every integer relation
     w₁·0 + w₂·v = 0 has w₂ = 0, so the relations are the multiples of (1, 0), one-signed. -/
 theorem two_maps_one_prime (w₁ w₂ v : Int) (hv : 1 ≤ v) (h : w₁ * 0 + w₂ * v = 0) : w₂ = 0 := by
-  have : w₂ * v = 0 := by grind
-  rcases Int.mul_eq_zero.mp this with h | h <;> omega
+  have : w₂ * v = 0 := by constructive_arith
+  rcases Int.mul_eq_zero.mp this with h | h <;> constructive_linarith_cases
 
 /-- Corollary P9's recipe: λ_j carries its own prime p_j (valuation ≥ 1) and the others' valuations there are 0, so a
     relation must vanish on the first k − 1 coordinates and is a multiple of the last unit vector, one-signed.
     The case k = 3: -/
 theorem diagonal_kernel (w₁ w₂ a b : Int) (ha : 1 ≤ a) (hb : 1 ≤ b) (h₁ : w₁ * a = 0) (h₂ : w₂ * b = 0) :
     w₁ = 0 ∧ w₂ = 0 := by
-  rcases Int.mul_eq_zero.mp h₁ with h | h <;> rcases Int.mul_eq_zero.mp h₂ with k | k <;> omega
+  rcases Int.mul_eq_zero.mp h₁ with h | h <;> rcases Int.mul_eq_zero.mp h₂ with k | k <;> constructive_linarith_cases
 
 /-- The good-prime step: a word whose outer map has centre c_j and a multiplier divisible by p sends a p-integral
     point to c_j + p·t, which differs from c_i by c_j − c_i mod p, a unit. -/
@@ -216,15 +218,15 @@ theorem good_prime_unit (cj ci p t : Int) : (cj - ci + p * t) % p = (cj - ci) % 
 
 /-- Centres 0, 1, …, N − 1 are pairwise distinct mod every prime p ≥ N. -/
 theorem centres_distinct_mod (a b p : Nat) (hab : a < b) (hbp : b < p) : (b - a) % p ≠ 0 := by
-  rw [Nat.mod_eq_of_lt (by omega)]; omega
+  rw [Nat.mod_eq_of_lt (by constructive_linarith_cases)]; constructive_linarith_cases
 
 /-- Density of the family: every residue class mod P has a member in every window of length P, so the fractions
     m/2ⁿ with m in a prescribed class come within P/2ⁿ of any target. -/
 theorem exists_near (T r P : Int) (hP : 0 < P) : ∃ m, m % P = r % P ∧ T ≤ m ∧ m < T + P := by
   refine ⟨T + (r - T) % P, ?_, ?_, ?_⟩
-  · rw [Int.add_emod, Int.emod_emod_of_dvd _ (Int.dvd_refl P), ← Int.add_emod]; congr 1; omega
-  · have := Int.emod_nonneg (r - T) (by omega : P ≠ 0); omega
-  · have := Int.emod_lt_of_pos (r - T) hP; omega
+  · rw [Int.add_emod, Int.emod_emod_of_dvd _ (Int.dvd_refl P), ← Int.add_emod]; congr 1; constructive_linarith_cases
+  · have := Int.emod_nonneg (r - T) (by constructive_linarith_cases : P ≠ 0); constructive_linarith_cases
+  · have := Int.emod_lt_of_pos (r - T) hP; constructive_linarith_cases
 
 /-- The example with two two-map classes (G4): every multiplier is below the Lemma A′ bound 1/9 for centres 0, 1, 2. -/
 theorem g4_small : 5 * 9 < 56 ∧ 15 * 9 < 196 ∧ 3 * 9 < 56 := by decide
@@ -238,23 +240,23 @@ theorem example_slopes : 19 * 1 * (20 * 10) = 1 * 1 * (200 * 19) := by decide
 
 /-- … and the same intercept: both send z to (18 + z)/200. Scaled by 38000:
     λ(1 + ν(z − 1)) ↦ 190(19 + (z − 1)) and μ(2 + κ(z − 2)) ↦ 190(20 + (z − 2)). -/
-theorem example_collision (z : Int) : 190 * (19 + (z - 1)) = 190 * (20 + (z - 2)) := by omega
+theorem example_collision (z : Int) : 190 * (19 + (z - 1)) = 190 * (20 + (z - 2)) := by constructive_linarith_cases
 
 /-- The break sits inside the separated region: every multiplier is below Lemma A′'s bound 1/9. -/
 theorem example_in_box : 19 * 9 < 200 ∧ 1 * 9 < 20 ∧ 1 * 9 < 19 ∧ 1 * 9 < 10 := by decide
 
 /-- Theorem P10's reduction terminates: replacing a factor of a word by a shorter one shortens the word. -/
-theorem replace_shortens (a b x y : Nat) (h : x < y) : a + x + b < a + y + b := by omega
+theorem replace_shortens (a b x y : Nat) (h : x < y) : a + x + b < a + y + b := by constructive_linarith_cases
 
 
 /-! ### Round 10: the exact size of a break (README section 14) -/
 
 /-- Every point of the collision surface collides. With κ = k/d, λ = μ(2d − k)/d and ν = k/(2d − k):
     the slopes agree, λν = μκ (cleared of fractions) … -/
-theorem surface_slopes (m d k : Int) : (m * (2 * d - k)) * k * d = m * k * (d * (2 * d - k)) := by grind
+theorem surface_slopes (m d k : Int) : (m * (2 * d - k)) * k * d = m * k * (d * (2 * d - k)) := by constructive_arith
 
 /-- … and the intercepts agree, λ(1 − ν) = 2μ(1 − κ), i.e. (2d − k)(2d − 2k)·d = 2(d − k)·d·(2d − k). -/
-theorem surface_intercept (d k : Int) : (2 * d - k) * (2 * d - 2 * k) * d = 2 * (d - k) * d * (2 * d - k) := by grind
+theorem surface_intercept (d k : Int) : (2 * d - k) * (2 * d - 2 * k) * d = 2 * (d - k) * d * (2 * d - k) := by constructive_arith
 
 /-- The 3-adic break: μ = 3/80, κ = 3/40, λ = 231/3200, ν = 3/77. Slopes: λν = μκ. -/
 theorem threeadic_slopes : 231 * 3 * (80 * 40) = 3 * 3 * (3200 * 77) := by decide
@@ -275,24 +277,24 @@ theorem threeadic_push : 40 * 40 < 77 * 37 := by decide
 
 /-- Hypothesis (II) holds whenever 0 < κ ≤ 1/3 (κ = k/d): (2d − k)(d − k) > d·d. -/
 theorem push_general (d k : Int) (hk : 0 < k) (hd : 3 * k ≤ d) : d * d < (2 * d - k) * (d - k) := by
-  have h1 : 0 ≤ d * (d - 3 * k) := Int.mul_nonneg (by omega) (by omega)
+  have h1 : 0 ≤ d * (d - 3 * k) := Int.mul_nonneg (by constructive_linarith_cases) (by constructive_linarith_cases)
   have h2 : 0 < k * k := Int.mul_pos hk hk
-  have e : (2 * d - k) * (d - k) = d * d + d * (d - 3 * k) + k * k := by grind
-  omega
+  have e : (2 * d - k) * (d - k) = d * d + d * (d - 3 * k) + k * k := by constructive_arith
+  constructive_linarith_cases
 
 /-- The p-adic step: if a·v = b·v with v ≥ 1 (the valuations of λ^a and μ^b at the shared prime are equal),
     then a = b. -/
 theorem equal_powers (a b v : Nat) (hv : 1 ≤ v) (h : a * v = b * v) : a = b :=
-  Nat.eq_of_mul_eq_mul_right (by omega) h
+  Nat.eq_of_mul_eq_mul_right (by constructive_linarith_cases) h
 
 /-- The push only grows with the power: x ≤ x^a for x ≥ 1 and a ≥ 1 (so ρ = (2 − κ)^a ≥ 2 − κ). -/
-theorem push_grows (x a : Nat) (ha : 1 ≤ a) : x ≤ x ^ a := Nat.le_self_pow (by omega) x
+theorem push_grows (x a : Nat) (ha : 1 ≤ a) : x ≤ x ^ a := Nat.le_self_pow (by constructive_linarith_cases) x
 
 /-- Pushing a zone clear: if ρ₀·lo > hi (the stretched zone starts beyond the target zone), the same holds for
     every larger stretch ρ ≥ ρ₀ (lo ≥ 0). -/
 theorem push_clear (r r0 lo hi : Int) (h0 : r0 ≤ r) (hlo : 0 ≤ lo) (h : hi < r0 * lo) : hi < r * lo := by
   have : r0 * lo ≤ r * lo := Int.mul_le_mul_of_nonneg_right h0 hlo
-  omega
+  constructive_linarith_cases
 
 /-- The original break has no shared odd prime (both numerators are 1), and the argument first fails at
     a = 13, b = 10: ρ = λ¹³/μ¹⁰ = 19¹³·20¹⁰/200¹³ lies in the window [9/19, 100/171] where ρ·(K-zone) can meet
