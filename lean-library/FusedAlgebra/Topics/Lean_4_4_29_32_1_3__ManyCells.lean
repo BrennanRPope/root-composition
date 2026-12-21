@@ -58,7 +58,7 @@ def dot : List R → List R → R
 theorem prods_length : ∀ (n : Nat) (x : Cells R n), (prods n x).length = 2 ^ n
   | 0, _ => rfl
   | n + 1, (x, c) => by
-    simp only [prods, List.length_append, List.length_map, prods_length n x]; grind
+    simp only [prods, List.length_append, List.length_map, prods_length n x]; constructive_arith
 
 theorem dot_append : ∀ (w u w' u' : List R), w.length = u.length → dot (w ++ w') (u ++ u') = dot w u + dot w' u'
   | [], [], _, _, _ => by simp [dot]; constructive_arith
@@ -81,7 +81,7 @@ theorem multi_is_mix : ∀ (n : Nat) (J : Cells R n → R), Multi n J →
   | n + 1, J, ⟨hadd, hscl, hrest⟩ => by
     obtain ⟨w0, l0, h0⟩ := multi_is_mix n (fun x => J (x, (1, 0))) (hrest (1, 0))
     obtain ⟨w1, l1, h1⟩ := multi_is_mix n (fun x => J (x, (0, 1))) (hrest (0, 1))
-    refine ⟨w0 ++ w1, by simp [l0, l1]; grind, ?_⟩
+    refine ⟨w0 ++ w1, by simp [l0, l1]; constructive_arith, ?_⟩
     intro ⟨x, c⟩
     have hc : J (x, c) = c.1 * J (x, (1, 0)) + c.2 * J (x, (0, 1)) := by
       have e : c = (c.1 * 1 + c.2 * 0, c.1 * 0 + c.2 * 1) := by
@@ -104,7 +104,7 @@ theorem mix_unique : ∀ (n : Nat) (w : List R), w.length = 2 ^ n → (∀ x, do
       have := h (); simp [prods, dot] at this; intro b hb; simp at hb; rw [hb]; constructive_arith
   | n + 1, w, hl, h => by
     have hl' : (w.take (2 ^ n)).length = 2 ^ n := by simp [hl]; grind
-    have hd' : (w.drop (2 ^ n)).length = 2 ^ n := by simp [hl]; grind
+    have hd' : (w.drop (2 ^ n)).length = 2 ^ n := by simp [hl]; constructive_arith
     have split : ∀ x c, dot w (prods (n + 1) (x, c))
         = c.1 * dot (w.take (2 ^ n)) (prods n x) + c.2 * dot (w.drop (2 ^ n)) (prods n x) := by
       intro x c

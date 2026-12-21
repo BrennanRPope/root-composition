@@ -670,6 +670,16 @@ number on this page.
   pages in other branches (electromagnetism, the move bridges) that still use them, and the one-joint-zero page
   needs facts about core fractions the provers do not yet read. General relativity's bridges page stays with the
   information-theory family (7.5.4), which moves together.
+- **Most of the forces and fields branch, characteristic-zero numerals and symbolic powers** (1647 → 1565). The force
+  reach, flux tube, new force, Lee–Yang wall, cluster and spill, soliton rungs, dial potential and dark sector pages
+  moved to the choice-free provers. Two additions to them: the nonzero test knows that a positive numeral is not zero
+  in any ring of characteristic zero (`OrderedFieldFacts.charZero_ofNat_ne_zero`, from core Lean's `IsCharP`), and the
+  arithmetic prover, as a last try, opens powers with a symbolic exponent (aⁿ⁺¹ into aⁿ·a) and tries again, which
+  closes the inductive steps on matrix and product powers. Retried with these, more of the relativity pages' leftover
+  steps went through too. The thermodynamics and electromagnetism pages, the diamond lattice and the point processes
+  stay on core Lean's fractions for now: thermodynamics is read by the information-theory page (7.5.4) and the
+  chemistry pages, electromagnetism reads thermodynamics and twisted boosts, and the diamond lattice reads the
+  statistics page; they move with that family.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

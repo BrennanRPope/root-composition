@@ -2256,6 +2256,7 @@ partial def proveNonzero (d : Expr) : TacticM (Option Expr) := do
   let tries : List (TacticM Unit) := [
     do evalTactic (← `(tactic| assumption)),
     do evalTactic (← `(tactic| exact OrderedFieldFacts.ofNat_ne_zero _)),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.charZero_ofNat_ne_zero _)),
     do evalTactic (← `(tactic| exact OrderedFieldFacts.mul_ne_zero (by assumption) (by assumption))),
     do evalTactic (← `(tactic| exact OrderedFieldFacts.inv_ne_zero (by assumption))),
     do evalTactic (← `(tactic| exact OrderedFieldFacts.mul_ne_zero (by assumption) (OrderedFieldFacts.inv_ne_zero (by assumption)))),
@@ -2784,7 +2785,8 @@ elab "constructive_split_parts" : tactic => do
 
 /-- **constructive_arith**: the choice-free provers tried in turn on one goal: ring identity, linear comparison,
     field identity (with the equations in context), a nonzero fact, the linear prover with case splits, a decision on
-    numbers, and for `↔` both directions. The stand-in for `grind` and `omega` on arithmetic goals, without choice. -/
+    numbers, and for `↔` both directions; last, powers with a symbolic exponent n + 1 are opened into aⁿ·a and the
+    provers tried again. The stand-in for `grind` and `omega` on arithmetic goals, without choice. -/
 macro "constructive_arith" : tactic => `(tactic| first
   | constructive_ring
   | constructive_linarith
@@ -2800,7 +2802,9 @@ macro "constructive_arith" : tactic => `(tactic| first
   | (refine Prod.ext ?_ ?_ <;> dsimp only <;> (try constructive_split_parts) <;> first
       | constructive_ring | constructive_field | constructive_linarith_cases)
   | (constructive_split_parts; first | constructive_field | constructive_linarith_cases)
-  | constructive_linarith_cases)
+  | constructive_linarith_cases
+  | ((simp only [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_zero] at *) <;> first
+      | constructive_ring | constructive_field | constructive_linarith | constructive_linarith_cases))
 
 /-- **constructive_ifs**: close a goal with `if … then … else …` in it: settle each condition the context decides
     (a hypothesis, or a fact the provers find, such as x⁻¹ ≠ 0 from x ≠ 0), then compare the two sides part by part

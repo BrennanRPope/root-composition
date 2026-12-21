@@ -84,7 +84,7 @@ theorem ringT_tr (k z : R) : tr (ringT k z) = 1 + k * z := by
   unfold ringT tr; rfl
 
 theorem ringT_det (k z : R) : det (ringT k z) = z * (k - 1) := by
-  unfold ringT det; grind
+  unfold ringT det; constructive_arith
 
 /-- Cayley–Hamilton for 2×2 matrices: x² = tr(x)·x − det(x)·I. -/
 theorem cayley_hamilton (x : Mat2 R) :
@@ -103,14 +103,14 @@ theorem odd_pow_of_tr_zero (x : Mat2 R) (h : tr x = 0) (m : Nat) :
     simp only [pow]
     simp only [pow] at ih
     rw [ih]
-    have hd : x.d = -x.a := by simp only [tr] at h; grind
-    apply Mat2.ext' <;> simp only [mul, smul, det] <;> rw [hd] <;> grind
+    have hd : x.d = -x.a := by simp only [tr] at h; constructive_arith
+    apply Mat2.ext' <;> simp only [mul, smul, det] <;> rw [hd] <;> constructive_arith
 
 /-- Odd powers of a traceless 2×2 matrix are traceless. -/
 theorem tr_odd_pow_zero (x : Mat2 R) (h : tr x = 0) (m : Nat) : tr (pow x (2 * m + 1)) = 0 := by
   rw [odd_pow_of_tr_zero x h m]
   simp only [tr, smul] at h ⊢
-  grind
+  constructive_arith
 
 /-- **The wall theorem for rings.** The dial gas on a ring of 2m + 1 sites, tr(Tⁿ), vanishes
     whenever 1 + k·z = 0, that is at z = −1/k, for every weight k. -/
@@ -128,8 +128,8 @@ theorem even_pow_of_tr_zero (x : Mat2 R) (h : tr x = 0) (m : Nat) :
     rw [e]
     simp only [pow]
     rw [ih]
-    have hd : x.d = -x.a := by simp only [tr] at h; grind
-    apply Mat2.ext' <;> simp only [mul, smul, one, det] <;> rw [hd] <;> grind
+    have hd : x.d = -x.a := by simp only [tr] at h; constructive_arith
+    apply Mat2.ext' <;> simp only [mul, smul, one, det] <;> rw [hd] <;> constructive_arith
 
 /-- On the wall an even ring is 2·(z(1 − k))^m, not zero (unless k = 1). -/
 theorem even_ring_on_wall (k z : R) (hw : 1 + k * z = 0) (m : Nat) :
@@ -212,7 +212,7 @@ theorem ring_family_zeta (k z c : R) :
 theorem ring_edges_vieta (k z z1 z2 : R) (hp : k ^ 2 * (z1 * z2) = 1)
     (hs : k ^ 2 * (z1 + z2) = 2 * k - 4) :
     k ^ 2 * z ^ 2 + (4 - 2 * k) * z + 1 = k ^ 2 * (z - z1) * (z - z2) := by
-  grind
+  constructive_arith
 
 /-! ## B. The Potts ring: the dial is k = Q − 1 -/
 
@@ -230,22 +230,22 @@ theorem ising_ring_transfer (v : R) (n : Nat) :
       (pow (⟨1 + v, 1, 1, 1 + v⟩ : Mat2 R) n).c = (pow (⟨1 + v, 1, 1, 1 + v⟩ : Mat2 R) n).b := by
     intro n
     induction n with
-    | zero => simp only [pow, one]; grind
+    | zero => simp only [pow, one]; constructive_arith
     | succ n ih =>
       obtain ⟨h1, h2, h3, h4⟩ := ih
       simp only [pow, mul]
       refine ⟨?_, ?_, ?_, ?_⟩
-      · rw [h4]; have : (2 + v) ^ (n + 1) = (2 + v) * (2 + v) ^ n := by grind
-        rw [this, ← h1]; grind
-      · rw [h4]; have : v ^ (n + 1) = v * v ^ n := by grind
-        rw [this, ← h2]; grind
+      · rw [h4]; have : (2 + v) ^ (n + 1) = (2 + v) * (2 + v) ^ n := by constructive_arith
+        rw [this, ← h1]; constructive_arith
+      · rw [h4]; have : v ^ (n + 1) = v * v ^ n := by constructive_arith
+        rw [this, ← h2]; constructive_arith
       · rw [h3, h4]; constructive_ring
       · rw [h3, h4]; constructive_ring
   obtain ⟨h1, h2, h3, _⟩ := key n
   simp only [tr, pottsRing]
   rw [h3]
   have : (2 : R) - 1 = 1 := by constructive_ring
-  rw [this]; grind
+  rw [this]; constructive_arith
 
 /-- **The Potts ring is the weighted lift of tⁿ.** With t = v/(Q + v) and k = Q − 1:
     Z = (Q + v)ⁿ·(1 + k·tⁿ). -/
@@ -258,7 +258,7 @@ theorem pottsRing_lift {K : Type} [Lean.Grind.Field K] (Q v t : K) (n : Nat)
   have hp : ∀ m : Nat, (t * (Q + v)) ^ m = t ^ m * (Q + v) ^ m := by
     intro m; induction m with
     | zero => constructive_ring
-    | succ m ih => grind
+    | succ m ih => constructive_arith
   rw [hp]; constructive_ring
 
 /-- Two separate rings together: their weights multiply, which in the lift is the circle
@@ -279,7 +279,7 @@ theorem cycle_chromatic (Q : R) (n : Nat) :
 /-- Colourings sit on the wall: v = −1 gives t·(Q + v) = v with t = −1/(Q − 1), i.e.
     1 + k·t = 0 for k = Q − 1. (Stated without division: (Q − 1)·t = −1 and t(Q − 1) = −1.) -/
 theorem colourings_on_wall (Q t : R) (h : (Q - 1) * t = -1) : t * (Q + (-1)) = -1 := by
-  grind
+  constructive_arith
 
 /-- q = 0 (the "or" point, k = −1) is a zero of every ring. -/
 theorem ring_zero_at_q0 (n : Nat) : pottsRing (0 : R) (-1) n = 0 := by
@@ -294,7 +294,7 @@ theorem ring_zero_at_q1 (n : Nat) : pottsRing (1 : R) (-1) (n + 1) = 0 := by
   have h1 : (1 : R) + -1 = 0 := by constructive_ring
   have h2 : (1 : R) - 1 = 0 := by constructive_ring
   rw [h1, h2]
-  have : (0 : R) ^ (n + 1) = 0 := by grind
+  have : (0 : R) ^ (n + 1) = 0 := by constructive_arith
   rw [this]; constructive_ring
 
 -- `one_pow'`: same statement as `CircleOp.one_pow'` on the base page, kept there (one proof per fact).
@@ -307,11 +307,11 @@ theorem ring_zero_at_q2_odd (m : Nat) : pottsRing (2 : R) (-1) (2 * m + 1) = 0 :
   rw [h1, h2]
   have : ((-1 : R)) ^ (2 * m + 1) = -1 := by
     induction m with
-    | zero => grind
+    | zero => constructive_arith
     | succ m ih =>
       have e : 2 * (m + 1) + 1 = (2 * m + 1) + 2 := by constructive_linarith
       rw [e]
-      have : ((-1 : R)) ^ (2 * m + 1 + 2) = (-1) ^ (2 * m + 1) * ((-1) * (-1)) := by grind
+      have : ((-1 : R)) ^ (2 * m + 1 + 2) = (-1) ^ (2 * m + 1) * ((-1) * (-1)) := by constructive_arith
       rw [this, ih]; constructive_ring
   have h1' : (1 : R) ^ (2 * m + 1) = 1 := OrderedFieldFacts.one_pow _
   rw [this, h1']; constructive_ring
@@ -323,11 +323,11 @@ theorem ring_at_q2_even (m : Nat) : pottsRing (2 : R) (-1) (2 * m) = 2 := by
   rw [h1, h2]
   have : ((-1 : R)) ^ (2 * m) = 1 := by
     induction m with
-    | zero => grind
+    | zero => constructive_arith
     | succ m ih =>
       have e : 2 * (m + 1) = 2 * m + 2 := by constructive_linarith
       rw [e]
-      have : ((-1 : R)) ^ (2 * m + 2) = (-1) ^ (2 * m) * ((-1) * (-1)) := by grind
+      have : ((-1 : R)) ^ (2 * m + 2) = (-1) ^ (2 * m) * ((-1) * (-1)) := by constructive_arith
       rw [this, ih]; constructive_ring
   have h1' : (1 : R) ^ (2 * m) = 1 := OrderedFieldFacts.one_pow _
   rw [this, h1']; constructive_ring
@@ -341,7 +341,7 @@ theorem ring_at_parity (n : Nat) : pottsRing (-1 : R) (-1) n = (-1) ^ n * (2 ^ n
   have hp : ∀ m : Nat, ((-1 : R) * 2) ^ m = (-1) ^ m * 2 ^ m := by
     intro m; induction m with
     | zero => constructive_ring
-    | succ m ih => grind
+    | succ m ih => constructive_arith
   rw [hp]; constructive_ring
 
 end Ring

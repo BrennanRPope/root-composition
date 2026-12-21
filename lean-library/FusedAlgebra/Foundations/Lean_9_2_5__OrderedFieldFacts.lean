@@ -135,6 +135,15 @@ theorem natCast_pow (a b : Nat) : (Nat.cast (a ^ b) : α) = (Nat.cast a : α) ^ 
   | zero => rw [Nat.pow_zero, Semiring.natCast_one, pow_zero]
   | succ b ih => rw [Nat.pow_succ, natCast_mul, ih, pow_succ]
 
+/-- In a semiring of characteristic zero a positive numeral is not zero (plain: counting up never comes back to
+    nothing). Formal: `IsCharP α 0` gives `ofNat x = 0 ↔ x % 0 = 0`, and `x % 0 = x`. Standard terms: characteristic
+    zero, `Nat.cast_ne_zero`. -/
+theorem charZero_ofNat_ne_zero [IsCharP α 0] (n : Nat) : (OfNat.ofNat (n + 1) : α) ≠ 0 := by
+  intro h
+  have := (IsCharP.ofNat_eq_zero_iff (α := α) 0 (n + 1)).mp h
+  rw [Nat.mod_zero] at this
+  exact Nat.succ_ne_zero n this
+
 end SemiringFacts
 
 section CommSemiringFacts

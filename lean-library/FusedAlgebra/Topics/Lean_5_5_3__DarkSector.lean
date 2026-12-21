@@ -8,6 +8,7 @@
   LIBRARY NOTE: the circle operation, the circle power and the fused exponent come from FusedAlgebra.Lean_0_1__Base and FusedAlgebra.Lean_0_2_1__Rungs; the local copies were removed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -34,7 +35,7 @@ theorem cube_is_mpow3 (z : Nat) : mpow z 3 = 3 * z + 3 * z ^ 2 + z ^ 3 := by
   have h := redshift_power z 3; rw [cube_layers] at h; constructive_linarith
 /-- Flat ΛCDM, exactly:  Ωm(1+z)³ + (1-Ωm) = 1 + Ωm·(z ◯ z ◯ z).
 The cosmological constant is the unit cube; matter is the weighted shell of the (1+z) cube around it. -/
-theorem lcdm_is_weighted_cube (Om z : Rat) :
+theorem lcdm_is_weighted_cube (Om z : Moves.Fraction) :
     Om * (1 + z) ^ 3 + (1 - Om) = 1 + Om * (3 * z + 3 * z ^ 2 + z ^ 3) := by constructive_ring
 
 /-! ## 3. Constant expansion rate = growth fractions that compose by the circle operation (rung 2)
@@ -89,11 +90,11 @@ theorem corner_le_quarter (a b : Int) : 4 * (a * b) ≤ (a + b) ^ 2 := by
 /-! ## 6. MOND's simple interpolation is the circle inverse (up to sign)
 The circle inverse of x is y = -x/(1+x):  x ◯ y = 0.  MOND's "simple" μ(x) = x/(1+x) is exactly -y.
 Stated without division: if x ◯ y = 0 then (1+x)(1+y) = 1 and (1+x)·(-y) = x. -/
-theorem minv_lift (x y : Int) (h : x + y + x * y = 0) : (1 + x) * (1 + y) = 1 := by grind
-theorem mu_is_neg_minv (x y : Int) (h : x + y + x * y = 0) : (1 + x) * (-y) = x := by grind
+theorem minv_lift (x y : Int) (h : x + y + x * y = 0) : (1 + x) * (1 + y) = 1 := by constructive_arith
+theorem mu_is_neg_minv (x y : Int) (h : x + y + x * y = 0) : (1 + x) * (-y) = x := by constructive_arith
 /-- Simple-MOND law  g_N = g·μ(g/a₀)  written without division is  g·g = g_N·g + g_N·a₀ :
 the square on the observed pull equals two rectangles, g_N by g and g_N by a₀. -/
-theorem simple_mond_square (g gN a0 : Int) (h : gN * (g + a0) = g * g) : g * g = gN * g + gN * a0 := by grind
+theorem simple_mond_square (g gN a0 : Int) (h : gN * (g + a0) = g * g) : g * g = gN * g + gN * a0 := by constructive_arith
 /-- Deep-MOND limit: the observed pull is the side of the square whose area is the rectangle g_N × a₀.
     Note (Dec 8, 2026 review): this is the hypothesis rewritten (g·g = g²), not a derivation of MOND; the
     MOND formulas here are typed in. -/

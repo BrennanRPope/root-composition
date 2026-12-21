@@ -171,7 +171,7 @@ def steps (μ : R) (s : Nat → R) : Nat → M2 R
 theorem det_steps (μ : R) (s : Nat → R) (n : Nat) : (steps μ s n).det = μ ^ n := by
   induction n with
   | zero => unfold steps M2.one M2.det; constructive_arith
-  | succ n ih => rw [steps, M2.det_mul, det_stepMat, ih]; grind
+  | succ n ih => rw [steps, M2.det_mul, det_stepMat, ih]; constructive_arith
 
 end Volume
 
