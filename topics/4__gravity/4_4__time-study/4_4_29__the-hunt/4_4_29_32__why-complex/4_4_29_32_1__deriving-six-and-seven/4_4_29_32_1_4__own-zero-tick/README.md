@@ -5196,6 +5196,32 @@ definite value, each size reading then predicts the step count with nothing chos
 Until then the gap can be read the other way round, as a measurement of the tension (about 8 × 10⁻⁴ if a step is a
 grid site), which counts only if something else in the theory lands on the same tension.
 
+## Round 92: can the theory set the wall tension? (Dec 21, 2026; rests on proposed axiom 8 and the proposed wall mass, both under review)
+
+The question: round 91 found that the tick's step count follows the cell's size, and the cell's size follows the wall
+tension, which rounds 81 and 84 set by hand. Round 81 reads the tension as round 79's wall mass per area: each wall
+cell holds a level, whose rest energy, divided by the area one cell covers, is the tension. Is there a rest energy for
+a wall cell that the theory already sets?
+
+**The method, fixed before computing.** Everything is in grid units: one grid step, one tick, light's speed one, an
+energy read as a rate in radians per tick. Every route judged reasonable is listed; each is computed once and all are
+reported. A route passes only if it sets the tension with no number put in by hand.
+- *T1, a wall cell is round 23's mirror.* The quarter-turn cell that reflects everything; its rest rate is a quarter
+  turn per tick.
+- *T2, a wall cell is round 21's sixth-turn cell.* The one extra whole turn in three directions; its rest rate is a
+  sixth of a turn per tick.
+- *T3, a wall's energy is one link of the pull.* Round 79's link energy at the pull's strength of one half, with a
+  stretch of one step across the wall.
+- *T4, a wall cell holds its own cell's lightest level.* Self-consistent: the wall's rest rate is the lowest rate of a
+  box as wide as the cell it bounds, so the tension depends on the cell's size, and the balance is solved for both
+  together.
+- *Then.* For each route that sets a tension, the cell's radius from round 81's balance with one count, and the step
+  count from round 91's three size readings (radius, width, grid sites), scored against round 90's bar (the
+  muon-to-electron ratio inside its measured error, the tau inside its band).
+- *Global check.* Say how the step count scales with the tension, and what size of tension a count of hundreds of
+  steps would need, stated before the routes are computed: radius and width go as one over the cube root of the
+  tension, grid sites as one over the tension, so any tension of order one gives a cell of order one grid step.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
