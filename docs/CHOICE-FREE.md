@@ -528,10 +528,15 @@ number on this page.
   rational pair of conjugate exponents, with each `grind` step replaced by one ring identity and the root step by a
   strict-power comparison. Jensen's inequality by a supporting line (page 9.2.5.2) followed over any ordered field
   (3336 → 3332).
-- **Still to do in the proof language:** Rouché's octant reader (page 9.2.5.2) splits on eight sign tests and
-  closes its 64 cases with `grind`; making it choice-free means stating the reader over a decidable order and
-  closing each case constructively. Brouwer and the zero-counting form of Rouché wait on it. Euler's walk waits on
-  the limits pages, which are still stated over the fractions.
+- **Dec 21, 2026: Rouché, its zero count and Brouwer (3332 → 3250).** The octant reader (page 9.2.5.2) is stated
+  over any ordered field, with `<` decided from `≤` (`OrderedFieldFacts.decLtOfDecLE`). Its 64 cases are replaced by
+  two lemmas: every point off the origin meets the exact condition of the octant it reads (`oct_spec`), and a point
+  meeting octant n's condition reads n (`oct_eq_of_inOct`); a turn by 45° then moves each condition to the next.
+  The product rule for turn counts is proved on the whole numbers by hand: both sides agree modulo 8 and differ by
+  less than 8. The worked checks run over the choice-free fractions (`Moves.Fraction`); core's `List.getD` and
+  `List.countP_eq_zero` reach choice, so the page writes out its own small versions.
+- **Still to do in the proof language:** Euler's walk waits on the limits pages, which are still stated over the
+  fractions.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

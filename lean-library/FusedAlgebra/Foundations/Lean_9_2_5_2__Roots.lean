@@ -43,15 +43,6 @@ section Roots
 variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K] [DecidableLE K]
 attribute [local instance] OrderedFieldFacts.decEqOfDecLE Semiring.natCast
 
-/-- A product is zero only when a factor is: if the first is not zero, multiply by its inverse. -/
-private theorem mul_eq_zero' {x y : K} (h : x * y = 0) : x = 0 ∨ y = 0 :=
-  match decEq x 0 with
-  | isTrue hx => .inl hx
-  | isFalse hx => .inr (by
-      calc y = x⁻¹ * x * y := by rw [Field.inv_mul_cancel hx]; constructive_ring
-        _ = x⁻¹ * (x * y) := by constructive_ring
-        _ = 0 := by rw [h]; constructive_ring)
-
 /-- From 0 = a − b, b = a. -/
 private theorem eq_of_zero_eq_sub {a b : K} (h : 0 = a - b) : b = a :=
   calc b = b + (a - b) := by rw [← h]; constructive_ring
@@ -73,8 +64,8 @@ theorem size2_eq_zero {z : K × K} (h : size2 z = 0) : z = (0, 0) := by
   have h1 := sq_nonneg z.1; have h2 := sq_nonneg z.2
   have a : z.1 * z.1 = 0 := Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) h1
   have b : z.2 * z.2 = 0 := Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) h2
-  have a' : z.1 = 0 := by rcases mul_eq_zero' a with h | h <;> exact h
-  have b' : z.2 = 0 := by rcases mul_eq_zero' b with h | h <;> exact h
+  have a' : z.1 = 0 := by rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero a with h | h <;> exact h
+  have b' : z.2 = 0 := by rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero b with h | h <;> exact h
   cases z; simp only at a' b'; rw [a', b']
 
 /-! ## 1. Gauss–Lucas -/
@@ -159,7 +150,7 @@ theorem root_of_P_eq_zero : ∀ (l : List (K × K)) (w : K × K), P l w = (0, 0)
   | r :: l, w, h => by
     simp only [P] at h
     have hs : size2 (csub w r) * size2 (P l w) = 0 := by rw [← size2_cmul, h]; unfold size2; simp only; constructive_ring
-    rcases mul_eq_zero' hs with h0 | h0
+    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero hs with h0 | h0
     · refine ⟨r, List.mem_cons_self .., ?_⟩
       have := size2_eq_zero h0; unfold csub at this; simp only [Prod.mk.injEq] at this
       apply Prod.ext
