@@ -1661,6 +1661,397 @@ elab_rules : tactic
       s.restore
       try fieldLinarith g catch _ => throw e
 
+/-! ## 8. Equations with letters in the denominators: `constructive_field`
+
+The ring prover reads `d⁻¹` as one more atom. In a field that atom is tied to `d` by d·d⁻¹ = 1 whenever d ≠ 0, and
+an identity of fractions is an identity of polynomials once those ties are used. `constructive_field` turns every
+quotient into a product with an inverse, finds for each inverse whose denominator is known to be nonzero the tie
+d·u = 1 (u = d⁻¹), and looks for cofactors K with l − r = Σ K·(d·u − 1). Each cofactor is worked out from the
+powers of u (cⱼ = d·cⱼ₋₁ − aⱼ, no division needed), the whole is checked by the ring prover, and the ties close it
+with `eq_of_sub_eq_mul_sub`. No case splits, no choice. Picture: clearing denominators, one denominator at a time. -/
+
+namespace Field
+
+/-- The exponent of atom k in a monomial. -/
+def Mon.degIn : Mon → Nat → Nat
+  | [], _ => 0
+  | a :: _, 0 => a
+  | _ :: m, k + 1 => Mon.degIn m k
+
+/-- The monomial with atom k's exponent set to 0 (place by place). -/
+def Mon.zeroIn : Mon → Nat → Mon
+  | [], _ => []
+  | _ :: m, 0 => 0 :: m
+  | a :: m, k + 1 => a :: Mon.zeroIn m k
+
+/-- The monomial with atom k taken out, trailing zeros trimmed so it matches the ring prover's own monomials. -/
+def Mon.dropIn (m : Mon) (k : Nat) : Mon := ((Mon.zeroIn m k).reverse.dropWhile (· == 0)).reverse
+
+/-- The polynomial's highest power of atom k. -/
+def Poly.degIn (p : Poly) (k : Nat) : Nat := p.foldl (fun d t => max d (Mon.degIn t.2 k)) 0
+
+/-- The part of p that multiplies atom k to the j, with atom k taken out. -/
+def Poly.coeffIn (p : Poly) (k j : Nat) : Poly :=
+  p.foldl (fun acc t => if Mon.degIn t.2 k = j then Poly.add [(t.1, Mon.dropIn t.2 k)] acc else acc) []
+
+/-- Atom k to the j as a polynomial. -/
+def Poly.atomPow (k j : Nat) : Poly := Poly.pow [(1, Mon.atom k)] j
+
+/-- Cofactors (one list entry per tie, by tie number) with p = Σ K·(d·u − 1), or `none`. A tie is (k, d): u is
+    atom k and d its denominator's polynomial. -/
+partial def certify (p : Poly) : List (Nat × (Nat × Poly)) → Option (List (Nat × Poly))
+  | [] => if p.isEmpty then some [] else none
+  | (i, (k, d)) :: rest =>
+    let m := Poly.degIn p k
+    if m = 0 then certify p rest else
+    -- c₀ = −a₀, cⱼ = d·cⱼ₋₁ − aⱼ for j < m; then p = C·(d·u − 1) + (aₘ − d·cₘ₋₁)·u^m
+    let step := fun (cs : List Poly × Poly) (j : Nat) =>
+      let c := Poly.add (Poly.mul d cs.2) (Poly.neg (Poly.coeffIn p k j))
+      (cs.1 ++ [c], c)
+    let (cs, last) := (List.range m).foldl step ([], [])
+    let C := (List.range m).zip cs |>.foldl (fun acc (j, c) => Poly.add (Poly.mul c (Poly.atomPow k j)) acc) []
+    let R := Poly.add (Poly.coeffIn p k m) (Poly.neg (Poly.mul d last))
+    match certify R rest with
+    | none => none
+    | some ks => some ((i, C) :: ks.map (fun (i', K) => (i', Poly.mul K (Poly.atomPow k m))))
+
+/-- Total degree of a monomial. -/
+def Mon.deg (m : Mon) : Nat := m.foldl (· + ·) 0
+
+
+/-- Graded order: higher total degree first, then the larger exponent at the first place they differ. -/
+def Mon.gt (a b : Mon) : Bool :=
+  if (Mon.deg a) ≠ (Mon.deg b) then (Mon.deg a) > (Mon.deg b) else
+  let n := max a.length b.length
+  match (List.range n).find? (fun i => (Mon.degIn a i) ≠ (Mon.degIn b i)) with
+  | some i => (Mon.degIn a i) > (Mon.degIn b i)
+  | none => false
+
+/-- a divides b, exponent by exponent. -/
+def Mon.dvd (a b : Mon) : Bool := (List.range a.length).all (fun i => (Mon.degIn a i) ≤ (Mon.degIn b i))
+
+/-- b over a (when a divides b), trailing zeros trimmed. -/
+def Mon.quot (b a : Mon) : Mon :=
+  ((List.range b.length).map (fun i => (Mon.degIn b i) - (Mon.degIn a i))).reverse.dropWhile (· == 0) |>.reverse
+
+/-- The leading term of a polynomial in the graded order. -/
+def Poly.lead (p : Poly) : Option Term :=
+  p.foldl (fun acc t => match acc with | none => some t | some u => if Mon.gt t.2 u.2 then some t else some u) none
+
+/-- Divide p by the hypotheses' polynomials hs (each h with p = Σ Kᵢ·hᵢ wanted): repeatedly cancel the leading term
+    with a hypothesis whose leading term divides it. `none` when a leading term cannot be cancelled. -/
+def divideBy (hs : Array Poly) : Nat → Poly → Array Poly → Option (Array Poly)
+  | 0, _, _ => none
+  | fuel + 1, p, ks =>
+    match Poly.lead p with
+    | none => some ks
+    | some (c, m) =>
+      let pick := (List.range hs.size).find? (fun i => match Poly.lead hs[i]! with
+        | some (lc, lm) => Mon.dvd lm m && decide (lc ≠ 0) && decide (c % lc = 0)
+        | none => false)
+      match pick with
+      | none => none
+      | some i =>
+        match Poly.lead hs[i]! with
+        | none => none
+        | some (lc, lm) =>
+          let q : Poly := [(c / lc, Mon.quot m lm)]
+          divideBy hs fuel (Poly.add p (Poly.neg (Poly.mul q hs[i]!))) (ks.set! i (Poly.add ks[i]! q))
+
+/-- Divide, and when that fails clear one inverse first: with u = d⁻¹ of degree m in t, t = u^m·(t·d^m) − t·S·(d·u − 1)
+    where S = 1 + d·u + … + (d·u)^(m−1), and t·d^m has no lone u left to block the division. `ties` lists, for each
+    tie, its place among the facts, its atom and its denominator. -/
+partial def clearAndDivide (polys : Array Poly) (ties : List (Nat × Nat × Poly)) : Nat → Poly → Option (Array Poly)
+  | depth, t =>
+    let zero : Array Poly := polys.map (fun _ => [])
+    match divideBy polys 400 t zero with
+    | some ks => some ks
+    | none =>
+      if depth = 0 then none else
+      ties.findSome? fun (j, k, d) =>
+        let m := Poly.degIn t k
+        if m = 0 then none else
+        let dm := Poly.pow d m
+        match clearAndDivide polys ties (depth - 1) (Poly.mul t dm) with
+        | none => none
+        | some ks' =>
+          let um := Poly.atomPow k m
+          let x := Poly.mul d [(1, Mon.atom k)]
+          let S := (List.range m).foldl (fun acc i => Poly.add acc (Poly.pow x i)) []
+          let ks := ks'.map (Poly.mul um)
+          some (ks.set! j (Poly.add ks[j]! (Poly.neg (Poly.mul t S))))
+
+end Field
+
+/-- Read a polynomial back as an expression of type `α`, atoms from the list. -/
+def polyToExpr (α : Expr) (atoms : Array Expr) (p : Poly) : MetaM Expr := do
+  let zero ← mkNumeral α 0
+  let mut acc := zero
+  let mut first := true
+  for (c, m) in p do
+    let mut t ← mkNumeral α c.natAbs
+    for (e, i) in m.zipIdx do
+      for _ in [0:e] do
+        t ← mkAppM ``HMul.hMul #[t, atoms[i]!]
+    if c < 0 then t ← mkAppM ``Neg.neg #[t]
+    acc ← if first then pure t else mkAppM ``HAdd.hAdd #[acc, t]
+    first := false
+  return acc
+
+/-- Try to show `d ≠ 0` from the context: a hypothesis, a nonzero numeral, or a strict sign the linear prover finds. -/
+def proveNonzero (d : Expr) : TacticM (Option Expr) := do
+  let ty ← mkAppM ``Ne #[d, ← mkNumeral (← inferType d) 0]
+  let tries : List (TacticM Unit) := [
+    do evalTactic (← `(tactic| assumption)),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.ofNat_ne_zero _)),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.mul_ne_zero (by assumption) (by assumption))),
+    do evalTactic (← `(tactic| exact OrderedFieldFacts.ne_of_gt (by constructive_linarith))),
+    do evalTactic (← `(tactic| exact (OrderedFieldFacts.ne_of_gt (by constructive_linarith)).symm)),
+    -- a hypothesis e ≠ 0 with e = 0 following linearly from d = 0
+    do
+      let g ← getMainGoal
+      let hyps ← g.withContext do
+        let lctx ← getLCtx
+        return lctx.foldl (fun acc ld => if ld.isImplementationDetail then acc else acc.push ld.toExpr) #[]
+      let mut done := false
+      for h in hyps do
+        unless done do
+          let s ← saveState
+          try
+            let hT ← g.withContext (inferType h)
+            unless hT.isAppOfArity ``Ne 3 do throwError "no"
+            let hs ← g.withContext (Lean.PrettyPrinter.delab h)
+            evalTactic (← `(tactic| exact fun h0 => $(⟨hs⟩) (by constructive_linarith)))
+            if (← getGoals).isEmpty then done := true else s.restore
+          catch _ => s.restore
+      unless done do throwError "no hypothesis fits"]
+  for t in tries do
+    let mv ← mkFreshExprMVar ty
+    let s ← saveState
+    try
+      let gs ← Term.withoutErrToSorry (Tactic.run mv.mvarId! t)
+      let r ← instantiateMVars mv
+      if gs.isEmpty && !r.hasSorry && !r.hasExprMVar then return some r
+      s.restore
+    catch _ => s.restore
+  return none
+
+/-- Close `lhs = rhs` from cofactors: given facts `pᵢ = qᵢ` (proofs `hᵢ`) and polynomials Kᵢ with
+    lhs − rhs = Σ Kᵢ·(pᵢ − qᵢ) as polynomials, build Σ Kᵢ·pᵢ = Σ Kᵢ·qᵢ from the facts and let the ring prover check the
+    rest, then close with `eq_of_sub_eq_mul_sub`. -/
+def closeWithCofactors (goal : MVarId) (α lhs rhs : Expr) (atoms : Array Expr)
+    (facts : Array (Expr × Expr × Expr)) (ks : Array Poly) : TacticM Unit := goal.withContext do
+  let one ← mkNumeral α 1
+  let addF ← mkAppOptM ``HAdd.hAdd #[some α, some α, some α, none]
+  let mut acc : Option (Expr × Expr × Expr) := none
+  for i in [0:facts.size] do
+    let K := ks[i]!
+    if K.isEmpty then continue
+    let (pE, qE, h) := facts[i]!
+    let Ke ← polyToExpr α atoms K
+    let mulK ← mkAppOptM ``HMul.hMul #[some α, some α, some α, none, some Ke]
+    let l ← mkAppM ``HMul.hMul #[Ke, pE]
+    let r ← mkAppM ``HMul.hMul #[Ke, qE]
+    let hT ← mkCongrArg mulK h
+    acc ← match acc with
+      | none => pure (some (l, r, hT))
+      | some (p, q, hp) => do
+        pure (some (← mkAppM ``HAdd.hAdd #[p, l], ← mkAppM ``HAdd.hAdd #[q, r], ← mkCongr (← mkCongrArg addF hp) hT))
+  let some (p, q, hpq) := acc | do
+    let gs ← Tactic.run goal (evalTactic (← `(tactic| constructive_ring)))
+    unless gs.isEmpty do throwError "constructive_field: the ring check did not close"
+    return
+  let hcTy ← mkEq (← mkAppM ``HAdd.hAdd #[lhs, ← mkAppM ``Neg.neg #[rhs]])
+    (← mkAppM ``HMul.hMul #[one, ← mkAppM ``HAdd.hAdd #[p, ← mkAppM ``Neg.neg #[q]]])
+  let hc ← mkFreshExprMVar hcTy
+  let gs ← Tactic.run hc.mvarId! (evalTactic (← `(tactic| constructive_ring)))
+  unless gs.isEmpty do throwError "constructive_field: the cofactor check did not close"
+  goal.assign (← mkAppM ``eq_of_sub_eq_mul_sub #[one, hpq, hc])
+
+/-- **constructive_field**: close an equation in a commutative ring or field from the equations in context and, in a
+    field, from each inverse's tie d·d⁻¹ = 1 whenever its denominator d is known to be nonzero (a hypothesis `d ≠ 0`,
+    a nonzero numeral, or a strict sign from the comparisons in context). Quotients become products with inverses;
+    cofactors for the ties are worked out power by power (cⱼ = d·cⱼ₋₁ − aⱼ), cofactors for the equations in context by
+    dividing by their leading terms; the ring prover checks the result. No case splits, no choice. Familiar names:
+    `field_simp` then `ring`, and `linear_combination` with the cofactors found for you. -/
+elab "constructive_field" : tactic => withMainContext do
+  let ty0 := (← instantiateMVars (← (← getMainGoal).getType)).cleanupAnnotations
+  let some (α0, _, _) := ty0.eq? | throwError "constructive_field: the goal is not an equation: {ty0}"
+  let isField ← try pure (← synthInstance? (mkApp (mkConst ``Lean.Grind.Field [← getDecLevel α0]) α0)).isSome
+    catch _ => pure false
+  if isField then
+    evalTactic (← `(tactic| try simp only [Lean.Grind.Field.div_eq_mul_inv, OrderedFieldFacts.inv_mul_rev,
+      OrderedFieldFacts.inv_inv, OrderedFieldFacts.inv_one, OrderedFieldFacts.zero_mul, OrderedFieldFacts.mul_zero,
+      OrderedFieldFacts.add_zero, OrderedFieldFacts.zero_add, OrderedFieldFacts.mul_one, OrderedFieldFacts.one_mul] at *))
+  if (← getGoals).isEmpty then return
+  withMainContext do
+  let goal ← getMainGoal
+  let ty := (← instantiateMVars (← goal.getType)).cleanupAnnotations
+  let some (α, lhs, rhs) := ty.eq? | throwError "constructive_field: the goal is not an equation: {ty}"
+  let (((ra, _), (rb, _)), atoms0) ← (do return (← reify α lhs, ← reify α rhs)).run #[]
+  let mut atoms := atoms0
+  -- equations in context, over the same numbers
+  let mut facts : Array (Expr × Expr × Expr) := #[]
+  let mut polys : Array Poly := #[]
+  for d in ← getLCtx do
+    if d.isImplementationDetail then continue
+    let t ← instantiateMVars d.type
+    if let some (β, p, q) := t.cleanupAnnotations.eq? then
+      if ← isDefEq β α then
+        let (((rp, _), (rq, _)), atoms') ← (do return (← reify α p, ← reify α q)).run atoms
+        atoms := atoms'
+        facts := facts.push (p, q, d.toExpr)
+        polys := polys.push (Poly.add rp.toPoly (Poly.neg rq.toPoly))
+  -- the inverse atoms and their ties d·u = 1 (also for inverses met in the equations above)
+  let mut ties : Array (Nat × Poly) := #[]   -- (tie's place in facts, atom k)
+  let mut tieInfo : Array (Nat × Poly) := #[]
+  if isField then
+    let mut i := 0
+    while i < atoms.size do
+      let a := atoms[i]!
+      if a.isAppOfArity ``Inv.inv 3 then
+        let d := a.getArg! 2
+        if let some hne ← proveNonzero d then
+          let ((rd, _), atoms') ← (reify α d).run atoms
+          atoms := atoms'
+          let h ← mkAppM ``Lean.Grind.Field.mul_inv_cancel #[hne]
+          let du ← mkAppM ``HMul.hMul #[d, a]
+          facts := facts.push (du, ← mkNumeral α 1, h)
+          polys := polys.push (Poly.add (Poly.mul rd.toPoly [(1, Mon.atom i)]) (Poly.neg [(1, [])]))
+          ties := ties.push (facts.size - 1, [])
+          tieInfo := tieInfo.push (i, rd.toPoly)
+      i := i + 1
+  let P := Poly.add ra.toPoly (Poly.neg rb.toPoly)
+  let zeroKs : Array Poly := facts.map (fun _ => [])
+  -- 1. ties alone, power by power
+  let tieList := (List.range ties.size).zip tieInfo.toList
+  let viaTies := match Field.certify P tieList with
+    | some c => some c
+    | none => Field.certify P tieList.reverse
+  let ks? : Option (Array Poly) := match viaTies with
+    | some c => some (c.foldl (fun ks (j, K) => ks.set! (ties[j]!).1 K) zeroKs)
+    | none =>
+      -- 2. divide by everything (equations in context and ties), clearing inverses first where that blocks it
+      Field.clearAndDivide polys ((List.range ties.size).map fun i => ((ties[i]!).1, (tieInfo[i]!).1, (tieInfo[i]!).2)) 3 P
+  let some ks := ks? | throwError "constructive_field: no cofactors found from {facts.size} facts"
+  closeWithCofactors goal α lhs rhs atoms facts ks
+
+/-- **constructive_nonzero**: close `a ≠ b`, `¬ a = b` or `False` from a hypothesis `e ≠ f` whose equation follows
+    linearly from `a = b` (or from the context), or from strict comparisons. No choice. -/
+elab "constructive_nonzero" : tactic => withMainContext do
+  let g ← getMainGoal
+  let t ← whnfR (← instantiateMVars (← g.getType))
+  unless t.isFalse do evalTactic (← `(tactic| intro h0))
+  withMainContext do
+  let hyps := (← getLCtx).foldl (fun acc ld => if ld.isImplementationDetail then acc else acc.push ld) #[]
+  for ld in hyps do
+    let hT ← whnfR (← instantiateMVars ld.type)
+    if hT.isAppOfArity ``Not 1 || ld.type.isAppOfArity ``Ne 3 then
+      let s ← saveState
+      let g ← getMainGoal
+      try
+        let gs ← Term.withoutErrToSorry (Tactic.run g (do
+          evalTactic (← `(tactic| apply $(mkIdent ld.userName)))
+          evalTactic (← `(tactic| first | constructive_linarith | constructive_field))))
+        if gs.isEmpty && !(← instantiateMVars (mkMVar g)).hasSorry then
+          replaceMainGoal []; return
+        s.restore
+      catch _ => s.restore
+  evalTactic (← `(tactic| constructive_linarith))
+
+/-- **constructive_linarith_cases**: the linear prover, after splitting a hypothesis `a ≠ b` into `a < b` or `b < a`
+    (the order decides it, so no choice) or a hypothesis `P ∨ Q` into its two cases; up to three such splits, one
+    after the other. -/
+partial def linarithCases (depth : Nat) : TacticM Unit := withMainContext do
+  -- hypotheses `P ∧ Q` taken apart first
+  for ld in (← getLCtx) do
+    if ld.isImplementationDetail then continue
+    if (← instantiateMVars ld.type).cleanupAnnotations.isAppOfArity ``And 2 then
+      let s ← saveState
+      try evalTactic (← `(tactic| rcases $(mkIdent ld.userName):ident with ⟨h_and, h_and⟩))
+      catch _ => s.restore
+  withMainContext do
+  let goalTy := (← instantiateMVars (← (← getMainGoal).getType)).cleanupAnnotations
+  -- a conjunction: each half on its own
+  if goalTy.isAppOfArity ``And 2 then
+    evalTactic (← `(tactic| constructor))
+    for g in ← getGoals do
+      setGoals [g]; linarithCases depth
+    return
+  -- a disjunction of decidable comparisons: decide the first, else go on with the rest
+  if goalTy.isAppOfArity ``Or 2 then
+    let s ← saveState
+    try
+      evalTactic (← `(tactic| first | (apply Or.inl; constructive_linarith) | (apply Or.inr; constructive_linarith)))
+      return
+    catch _ => s.restore
+    let s ← saveState
+    try
+      let pStx ← Term.exprToSyntax (goalTy.getArg! 0)
+      evalTactic (← `(tactic| by_cases h_dec : $pStx))
+      let gs ← getGoals
+      match gs with
+      | [g1, g2] =>
+        setGoals [g1]; evalTactic (← `(tactic| exact Or.inl h_dec))
+        setGoals [g2]; evalTactic (← `(tactic| apply Or.inr)); linarithCases depth
+        return
+      | _ => throwError "constructive_linarith_cases: unexpected cases"
+    catch _ => s.restore
+  let s ← saveState
+  try evalTactic (← `(tactic| constructive_linarith)); return
+  catch e =>
+    s.restore
+    -- casts of whole numbers pushed inward first
+    let s ← saveState
+    try evalTactic (← `(tactic| (push_cast at *; constructive_linarith))); return
+    catch _ => s.restore
+    if depth = 0 then throw e
+    let hyps := (← getLCtx).foldl (fun acc ld => if ld.isImplementationDetail then acc else acc.push ld) #[]
+    for ld in hyps do
+      let t := (← instantiateMVars ld.type).cleanupAnnotations
+      let isNe := t.isAppOfArity ``Ne 3 ||
+        (t.isAppOfArity ``Not 1 && (t.getArg! 0).cleanupAnnotations.isAppOfArity ``Eq 3)
+      let isOr := t.isAppOfArity ``Or 2
+      if isNe || isOr then
+        let s ← saveState
+        try
+          let h := mkIdent ld.userName
+          if isOr then evalTactic (← `(tactic| rcases $h:ident with h_or | h_or))
+          else evalTactic (← `(tactic| first
+            | (rcases Nat.lt_or_gt_of_ne $h with h_lt | h_lt)
+            | (rcases Int.lt_or_gt_of_ne $h with h_lt | h_lt)
+            | (rcases OrderedFieldFacts.lt_or_gt_of_ne $h with h_lt | h_lt)))
+          let gs ← getGoals
+          for g in gs do
+            setGoals [g]
+            -- forget the split hypothesis so it is not split again
+            linarithCases (depth - 1)
+          return
+        catch _ => s.restore
+    throw e
+
+elab "constructive_linarith_cases" : tactic => linarithCases 3
+
+/-- **decide_closed**: `decide +kernel`, only on a goal with no letters in it (a closed fact about numbers); on a goal
+    with letters it fails at once instead of making the kernel unfold it. -/
+elab "decide_closed" : tactic => withMainContext do
+  let t ← instantiateMVars (← (← getMainGoal).getType)
+  if t.hasFVar || t.hasMVar then throwError "decide_closed: the goal has letters in it"
+  evalTactic (← `(tactic| decide +kernel))
+
+/-- **constructive_arith**: the choice-free provers tried in turn on one goal: ring identity, linear comparison,
+    field identity (with the equations in context), a nonzero fact, the linear prover with case splits, a decision on
+    numbers, and for `↔` both directions. The stand-in for `grind` and `omega` on arithmetic goals, without choice. -/
+macro "constructive_arith" : tactic => `(tactic| first
+  | constructive_ring
+  | constructive_linarith
+  | constructive_field
+  | (dsimp only; constructive_field)
+  | constructive_nonzero
+  | decide_closed
+  | (constructor <;> intro _ <;> constructive_linarith_cases)
+  | constructive_linarith_cases)
+
 /-! ## The tactic at work -/
 
 section Examples

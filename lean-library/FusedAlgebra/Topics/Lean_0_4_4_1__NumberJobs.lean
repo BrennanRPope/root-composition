@@ -6,9 +6,8 @@
   figures.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. `constructive_ring` does the ring arithmetic without choice,
   `decide` the integer octonion witness.
 
-  Brennan (Dec 4, 2026, 15:25): "what would they all be good for?"; 15:27: picking the right number
-  system "needs to be one of the ... something that falls out of doing the work ... part of the main
-  workflow"; 15:30: "Number systems are extremely core."
+  The question behind this page: what is each number system good for? Picking the right number system is meant
+  to fall out of doing the work, as part of the main workflow, and the number systems are treated as core.
 
   What is proved here:
 
@@ -186,7 +185,7 @@ def z0 : Pair := ⟨0, 0⟩
 
 /-- A speed Z.flip squares to +1: the split unit is in the join. -/
 theorem split_in_join (x : Pair) : s1 (s1 x) = x := by
-  simp only [s1, undo]; ext <;> simp
+  simp only [s1, undo]; ext <;> simp <;> constructive_arith
 
 /-- The mass turn squares to −1: the complex unit is in the join. This is also finding 16's fact that the mass turn
 done twice is −1 (it was `LeaningHelix.Zigzag.space_mass_twice` there; one proof per fact, Dec 17, 2026). -/

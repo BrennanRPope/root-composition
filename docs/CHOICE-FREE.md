@@ -575,6 +575,26 @@ number on this page.
   the last choice uses out of these pages; one identity that needs t·t⁻¹ = 1 inside a product is written out, and one
   case split on 0 < x uses the order's own decidable test. What is left of the limits on the list is the fractions'
   own instance of unbounded whole numbers and the ceiling fact behind it.
+- **Dec 21, 2026: the leaning helix and the pages on it (2894 → 2560).** The leaning-helix page (4.4.20.1: the
+  lean, the wall, spin, shape, the front, the zigzag, Doppler and the walker), the number-jobs page (0.4.4.1), the
+  mass reading (4.4.20.1), the speed ruler (4.1.5) and the vector part of the doubling page (0.4.4.2) now work on the
+  repo's own fractions (`Moves.Fraction`) instead of core Lean's, whose numerals already reach choice. The general
+  prover these pages leaned on (`grind`, `omega`) is replaced by choice-free tactics added to the ring prover's page
+  (page 9.2.5, `ConstructiveRing`):
+  - `constructive_field`: an equation in a field with letters in the denominators. Each inverse d⁻¹ whose d is known
+    to be nonzero is tied by d·d⁻¹ = 1; cofactors for the ties are worked out power by power, cofactors for the
+    equations in context by division on leading terms (clearing an inverse first where it blocks the division),
+    and the ring prover checks the result. Familiar names: `field_simp` then `ring`, `linear_combination`.
+  - `constructive_nonzero`: `a ≠ b` or `False` from a hypothesis `e ≠ f` whose equation follows linearly.
+  - `constructive_linarith_cases`: the linear prover after splitting `a ≠ b` into the two strict sides, `P ∨ Q`
+    into its cases, `P ∧ Q` into its parts, and a disjunction goal by deciding its first comparison.
+  - `constructive_arith`: these in turn, with `decide_closed` (a decision only on goals with no letters); the
+    stand-in for `grind` and `omega` on arithmetic goals.
+  Small supporting facts: `OrderedFieldFacts.lt_or_gt_of_ne`, the fractions' `Std.Associative` and
+  `Std.LawfulLeftIdentity` for addition (so core Lean's list sums work on them), decidable equality for the
+  leaning helix's value types, and an explicit decreasing measure where a recursion had relied on `omega`. The
+  doubling page's largest identities (the sedenions, the octonion sizes, the grouping gap and the Jordan identity)
+  still use `grind`, because the ring prover's normal forms outgrow memory there.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

@@ -2013,7 +2013,9 @@ FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.cast_sub	propext,
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.den_cast_ne	propext
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.den_cast_pos	propext
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.ind	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.instAssociativeHAdd	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.instIsLinearOrder	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.instLawfulLeftIdentityHAddOfNat	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.instLawfulOrderLT	propext
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.instOrderedAdd	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.instOrderedRing	propext, Quot.sound
@@ -2214,6 +2216,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.lt_of_l
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.lt_of_lt_of_le	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.lt_of_not_le	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.lt_or_eq_of_le	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.lt_or_gt_of_ne	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_add	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_assoc	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_comm	
@@ -3336,9 +3339,9 @@ FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.tilted_u	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.unit_circle_is_hyperbola	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.Pl.ext	
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.Pl.ext_iff	
-FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.complex_in_join	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.dual_in_join	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.grassmann_in_join	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.complex_in_join	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.dual_in_join	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.grassmann_in_join	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.move_complex	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.move_dual	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.move_split	propext
@@ -3351,9 +3354,9 @@ FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.plane_comm	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.plane_lift	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.psize_four	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.psize_mul	propext
-FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.quaternions_in_join	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.space_i	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.split_in_join	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.quaternions_in_join	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.space_i	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.split_in_join	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.Unital.add_zero	
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.Unital.mul_one	
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.Unital.mul_zero	
@@ -3373,7 +3376,7 @@ FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.cx_comm	propext
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.cx_star_not_plain	propext
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.group_gap	propext
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.group_needs_commuting	propext
-FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.oc_alt_fractions	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.oc_alt_fractions	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.oc_alt_left	propext
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.oc_alt_right	propext
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.oc_circ_alt_left	propext
@@ -3401,11 +3404,11 @@ FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.se_zero_divisor_imaginary	pr
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.swap_gap	propext
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.unital_base	propext
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	Doubling.unital_dbl	propext
-FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.biquaternions_in_join	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.dot_part	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.vector_circ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.vector_product	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.wedge_part	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.biquaternions_in_join	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.dot_part	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.vector_circ	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.vector_product	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.wedge_part	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Biadd.add_left	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Biadd.add_right	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.add_mul	
@@ -4717,64 +4720,64 @@ FusedAlgebra.Topics.Lean_4_1_4__DerivativeRungs	DerivativeRungs.assoc_of_surj_ho
 FusedAlgebra.Topics.Lean_4_1_4__DerivativeRungs	DerivativeRungs.no_high_rung	propext
 FusedAlgebra.Topics.Lean_4_1_4__DerivativeRungs	DerivativeRungs.stretch_cocycle	propext
 FusedAlgebra.Topics.Lean_4_1_4__DerivativeRungs	DerivativeRungs.time_stretch	propext
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.below_chain	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.below_light_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.circle_no_light	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.clock_line	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.clock_on_line	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.clock_part_of_size	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.clock_rate	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.einstein	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.frame_change_is_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.galileo	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.galileo_no_light	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.interval_kept	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.lift_is_doppler_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.lift_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.light_iff_wall	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.light_stays_light	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.minus_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.mul_mirror	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.one_wall_family	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.plus_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.pmul_assoc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.pmul_comm	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.pmul_tick	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.rate_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.rate_sq_ray	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_chain_speed	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_clock	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_is_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_size	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_speed_sq_doppler	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_speed_sq_eq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_speed_sq_lt	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.reset_far_clocks	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.reverse_is_mirror	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ruler_is_operation	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.size_is_walls	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.size_one_of_no_time_direction	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.size_speed	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.speed_chain	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.speed_from_lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.speed_is_wall_speed	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.speed_of_element	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.speed_units	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turnOf_minus	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turnOf_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turnOf_plus	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turnOf_rate	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turnOf_size	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turnOf_speed	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turn_adds	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turn_is_turnOf	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turn_scales	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turn_undone	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turns_chain	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.undo_reverses	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.undo_speed	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.wall_absorbs	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.below_chain	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.below_light_iff	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.circle_no_light	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.clock_line	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.clock_on_line	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.clock_part_of_size	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.clock_rate	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.einstein	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.frame_change_is_turn	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.galileo	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.galileo_no_light	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.interval_kept	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.lift_is_doppler_sq	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.lift_mul	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.light_iff_wall	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.light_stays_light	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.minus_mul	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.mul_mirror	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.one_wall_family	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.plus_mul	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.pmul_assoc	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.pmul_comm	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.pmul_tick	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.rate_pos	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.rate_sq_ray	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_chain_speed	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_clock	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_is_turn	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_mul	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_size	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_speed_sq_doppler	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_speed_sq_eq	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ray_speed_sq_lt	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.reset_far_clocks	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.reverse_is_mirror	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.ruler_is_operation	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.size_is_walls	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.size_one_of_no_time_direction	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.size_speed	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.speed_chain	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.speed_from_lift	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.speed_is_wall_speed	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.speed_of_element	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.speed_units	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turnOf_minus	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turnOf_mul	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turnOf_plus	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turnOf_rate	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turnOf_size	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turnOf_speed	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turn_adds	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turn_is_turnOf	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turn_scales	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turn_undone	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turns_chain	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.undo_reverses	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.undo_speed	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.wall_absorbs	propext, Quot.sound
 FusedAlgebra.Topics.Lean_4_2_1__GeneralRelativity	GeneralRelativity.beta_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_2_1__GeneralRelativity	GeneralRelativity.boost_x_keeps_form	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_2_1__GeneralRelativity	GeneralRelativity.boost_y_keeps_form	propext, Classical.choice, Quot.sound
@@ -4909,195 +4912,195 @@ FusedAlgebra.Topics.Lean_4_2_4_4__SpinningRiver	CircleOp.SpinningRiver.tphi_bloc
 FusedAlgebra.Topics.Lean_4_2_4_4__SpinningRiver	CircleOp.SpinningRiver.two_pn_miss	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_2_4_4__SpinningRiver	CircleOp.SpinningRiver.two_velocity_spin_factor	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_2_4_4__SpinningRiver	CircleOp.SpinningRiver.velocity_addition	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.below_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.compose_is_operation	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.den_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.frac_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.light_iff_wall	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.lt_one_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.mag_nn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.mag_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.neg_one_lt_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.rate_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.rate_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.speed_eq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.speed_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.speed_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.sq_pos_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.cancel'	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.cone_and_edge	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.div_eq'	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.front_is_wall	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.lg_add	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.below_iff	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.compose_is_operation	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.den_pos	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.frac_mul	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.light_iff_wall	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.lt_one_iff	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.mag_nn	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.mag_sq	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.neg_one_lt_iff	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.rate_pos	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.rate_sq	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.speed_eq	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.speed_pos	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.speed_sq	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.sq_pos_iff	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.cancel'	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.cone_and_edge	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.div_eq'	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.front_is_wall	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.lg_add	propext
 FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.mass_stays_behind	propext
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.same_units	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.swap_fixes_only_wall	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.swap_is_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.zigzag_clock	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.zigzag_speed	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Shape.disc_inside	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Shape.edge_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Shape.mass_times_size	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Shape.twist_floor	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.boost_keeps	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.centre_writer_ignores_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.lift_sizes_multiply	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.light_keeps_along	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.light_moved_across	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.light_rim_always_loops	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.light_writer_stays_light	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.loops_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.moller_inside	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.moller_shift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.propeller_commutes	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.rest_any_axis	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.sq_pos'	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.turn_keeps	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.turning_share_is_clock	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.turns_stay_turns	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.wall_writer_centred	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.wheel_fails	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.coin_keeps	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.massless_light	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.speed_below	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.speed_rest	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.speed_top	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.step_keeps	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tick_square	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tot_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tot_congr	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tot_roll	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tot_roll_back	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tot_shift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tot_succ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.below_light_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.clock_stops_near_wall	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.forced_hyperbola	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.lean_hyperbola	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.light_iff_wall	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.past_wall	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.undo_flips	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.GQ.ext	
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.GQ.ext_iff	
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.M2.ext	
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.M2.ext_iff	
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.M3.ext	
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.M3.ext_iff	
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Pair.ext	
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Pair.ext_iff	
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a12	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a13	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a14	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a23	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a24	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a34	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.l1	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.l2	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.l3	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.l4	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.q1	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.q2	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.q3	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.q4	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.add_im	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.add_re	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.additive_is_scaling	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.always_turning_still	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.back_needs_roots	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.built_wave	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.built_works	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.channel_rule	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.channel_rule_any	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.channel_rule_left	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.circle_turn_fits	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.det_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.divide_growth	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.emb_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.emb_injective	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.emb_intertwines	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.emb_unit	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.every_way_forces	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.expand_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.flip_twice	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.flips_anticommute	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.flips_mirror	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.holds_standard	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.hyper_mass_no_gap	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.lin_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.log_mass_not_zigzag	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.loop_twice_spin	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.m_a	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.m_b	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.m_c	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.m_d	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_keeps_size	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_shell_plane	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_skew	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_turn_is_circle	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_turns_speed	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mul_im	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mul_re	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.no_fifth_root	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.no_turn_three	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.off1_psc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.off_twice	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.offset_size	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.offset_turns_back	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.one_im	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.one_plane_too_small	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.one_re	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.p_a	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.p_b	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.p_c	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.p_d	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.pair_add_p	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.pair_add_q	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.parity	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.plane_is_full	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_eq_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_neg_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_p	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_psc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_q	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.pythagorean_rule	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.quarter_flip	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.quarter_twice	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.real_turn_grows	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.s_a	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.s_b	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.s_c	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.s_d	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.same_tick_ratio	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.selfPow_hom	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.selfPow_lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.space_flip_twice	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.speed_is_flip	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.speed_one_every_way	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.speed_turns	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.spin_half	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.spin_kept	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.spin_turns_flips	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.sub_im	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.sub_re	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.two_flips_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.undo_is_inverse	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.whole_circle_turns	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.works_has_seed	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.works_sorted	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.zero_im	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.zero_re	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.circ_clock_fast	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.circ_speed_unbounded	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.hyper_clock_slow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.hyper_compose	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.hyper_speed_below_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.mass_shell	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.tilted_phase	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__MassReading	LeaningHelix.Zigzag.space_wave	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__MassReading	LeaningHelix.Zigzag.speed_mass_anticommute	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__MassReading	LeaningHelix.Zigzag.speed_twice	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.same_units	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.swap_fixes_only_wall	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.swap_is_neg	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.zigzag_clock	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.zigzag_speed	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Shape.disc_inside	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Shape.edge_iff	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Shape.mass_times_size	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Shape.twist_floor	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.boost_keeps	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.centre_writer_ignores_turn	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.lift_sizes_multiply	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.light_keeps_along	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.light_moved_across	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.light_rim_always_loops	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.light_writer_stays_light	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.loops_iff	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.moller_inside	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.moller_shift	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.propeller_commutes	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.rest_any_axis	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.sq_pos'	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.turn_keeps	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.turning_share_is_clock	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.turns_stay_turns	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.wall_writer_centred	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.wheel_fails	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.coin_keeps	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.massless_light	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.speed_below	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.speed_rest	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.speed_top	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.step_keeps	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tick_square	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tot_add	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tot_congr	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tot_roll	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tot_roll_back	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tot_shift	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Walker.tot_succ	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.below_light_iff	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.clock_stops_near_wall	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.forced_hyperbola	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.lean_hyperbola	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.light_iff_wall	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.past_wall	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.undo_flips	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.GQ.ext	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.GQ.ext_iff	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.M2.ext	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.M2.ext_iff	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.M3.ext	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.M3.ext_iff	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Pair.ext	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Pair.ext_iff	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a12	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a13	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a14	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a23	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a24	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a34	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.l1	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.l2	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.l3	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.l4	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.q1	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.q2	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.q3	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.q4	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.add_im	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.add_re	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.additive_is_scaling	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.always_turning_still	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.back_needs_roots	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.built_wave	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.built_works	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.channel_rule	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.channel_rule_any	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.channel_rule_left	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.circle_turn_fits	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.det_sq	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.divide_growth	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.emb_add	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.emb_injective	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.emb_intertwines	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.emb_unit	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.every_way_forces	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.expand_sq	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.flip_twice	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.flips_anticommute	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.flips_mirror	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.holds_standard	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.hyper_mass_no_gap	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.lin_zero	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.log_mass_not_zigzag	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.loop_twice_spin	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.m_a	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.m_b	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.m_c	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.m_d	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_keeps_size	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_shell_plane	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_skew	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_turn_is_circle	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_turns_speed	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mul_im	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mul_re	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.no_fifth_root	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.no_turn_three	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.off1_psc	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.off_twice	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.offset_size	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.offset_turns_back	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.one_im	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.one_plane_too_small	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.one_re	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.p_a	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.p_b	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.p_c	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.p_d	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.pair_add_p	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.pair_add_q	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.parity	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.plane_is_full	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_add	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_eq_zero	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_neg_neg	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_one	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_p	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_psc	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_q	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.pythagorean_rule	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.quarter_flip	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.quarter_twice	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.real_turn_grows	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.s_a	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.s_b	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.s_c	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.s_d	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.same_tick_ratio	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.selfPow_hom	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.selfPow_lift	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.space_flip_twice	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.speed_is_flip	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.speed_one_every_way	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.speed_turns	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.spin_half	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.spin_kept	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.spin_turns_flips	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.sub_im	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.sub_re	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.two_flips_turn	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.undo_is_inverse	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.whole_circle_turns	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.works_has_seed	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.works_sorted	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.zero_im	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.zero_re	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.circ_clock_fast	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.circ_speed_unbounded	propext
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.hyper_clock_slow	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.hyper_compose	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.hyper_speed_below_one	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.mass_shell	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.tilted_phase	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__MassReading	LeaningHelix.Zigzag.space_wave	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__MassReading	LeaningHelix.Zigzag.speed_mass_anticommute	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__MassReading	LeaningHelix.Zigzag.speed_twice	propext, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_20__GrownHelix	GrownHelix.copies_mem	
 FusedAlgebra.Topics.Lean_4_4_20__GrownHelix	GrownHelix.copies_val	propext
 FusedAlgebra.Topics.Lean_4_4_20__GrownHelix	GrownHelix.fold_append	propext

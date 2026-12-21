@@ -273,6 +273,12 @@ theorem lt_or_eq_of_le {a b : α} [Decidable (b ≤ a)] (h : a ≤ b) : a < b �
   if hb : b ≤ a then .inr (Std.IsPartialOrder.le_antisymm a b h hb)
   else .inl ((Std.LawfulOrderLT.lt_iff a b).mpr ⟨h, hb⟩)
 
+/-- Two different values: one is below the other, when `≤` can be decided. -/
+theorem lt_or_gt_of_ne {a b : α} [Decidable (a ≤ b)] (h : a ≠ b) : a < b ∨ b < a :=
+  if hab : a ≤ b then .inl ((Std.LawfulOrderLT.lt_iff a b).mpr
+    ⟨hab, fun hba => h (Std.IsPartialOrder.le_antisymm a b hab hba)⟩)
+  else .inr (lt_of_not_le hab)
+
 end LinearOrderFacts
 
 section OrderFacts
