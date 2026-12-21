@@ -255,7 +255,7 @@ end Generic
 
 /-- **π ≤ w(n)** when n = κ²: the bound at the middle of Γ(n), Γ(n + 1/2), Γ(n + 1) with λ = κ. -/
 theorem pi_le_centralBinomialRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N : Rat) + 1) :
-    pi ≤ ofRat (centralBinomialRatio (N + 1)) := by
+    (pi (α := Rat)) ≤ ofRat (centralBinomialRatio (N + 1)) := by
   have h2k : 0 ≤ 2 * k := by constructive_linarith
   have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
   have hkpos : 0 < k := OrderedFieldFacts.lt_of_le_imp_false fun hk0 => by
@@ -305,7 +305,7 @@ theorem pi_le_centralBinomialRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k *
 /-- **w(n) ≤ (1 + 1/κ) · π** when n = κ² and κ ≥ 1: the bound at the middle of Γ(n + 1/2), Γ(n + 1), Γ(n + 3/2)
     with λ = κ. -/
 theorem centralBinomialRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Rat) + 1) :
-    ofRat (centralBinomialRatio (N + 1)) ≤ scale (1 + k⁻¹) pi := by
+    ofRat (centralBinomialRatio (N + 1)) ≤ scale (1 + k⁻¹) (pi (α := Rat)) := by
   have h2k : 0 ≤ 2 * k := by constructive_linarith
   have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
   have Y := gamma_half_midpoint (2 * (N + 1)) (show 0 ≤ k by constructive_linarith)
@@ -418,7 +418,7 @@ theorem centralBinomialRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k 
 /-- **e^(2C) = 2π through Γ at the half steps**, so C = log √(2π): the squeeze on π at n = (k + 1)², handed to the
     shared end on page 9.2.5.4.43. -/
 theorem exp_of_twice_stirling_constant_equal_two_pi_through_half_gamma :
-    expOfNumber (scale 2 logFactorialConstant) ≈ scale 2 pi := by
+    expOfNumber (scale 2 logFactorialConstant) ≈ scale 2 (pi (α := Rat)) := by
   have cast : ∀ k : Nat, ((k : Rat) + 1) * ((k : Rat) + 1) = ((k * k + 2 * k : Nat) : Rat) + 1 := fun k => by
     simp only [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, natCast_ofNat]; constructive_ring
   have hk1 : ∀ k : Nat, (1 : Rat) ≤ (k : Rat) + 1 := fun k => by have : (0 : Rat) ≤ (k : Rat) := OrderedFieldFacts.natCast_nonneg; constructive_linarith

@@ -327,8 +327,8 @@ theorem scale_swap (c d : α) (X : Bracket α) : scale c (scale d X) ≈ scale d
 end Generic
 
 /-- Any fraction a > 0 at most 2π has log a at most 2C (π is at most every Wallis ratio). -/
-theorem log_le_of_le_two_pi (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k) (hup : ∀ k, pi ≤ ofRat (centralBinomialRatio (N k)))
-    {a : Rat} (ha : 0 < a) (h : ofRat a ≤ scale 2 pi) : log a ha ≤ scale 2 logFactorialConstant := by
+theorem log_le_of_le_two_pi (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k) (hup : ∀ k, (pi (α := Rat)) ≤ ofRat (centralBinomialRatio (N k)))
+    {a : Rat} (ha : 0 < a) (h : ofRat a ≤ scale 2 (pi (α := Rat))) : log a ha ≤ scale 2 logFactorialConstant := by
   apply le_of_le_add_small
   intro ε hε
   obtain ⟨k, hk⟩ := inv_succ_small ε hε
@@ -345,8 +345,8 @@ theorem log_le_of_le_two_pi (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k) (hup :
 
 /-- 2C is at most log b for any fraction b at least 2π (each Wallis ratio is at most (1 + 1/(k + 1))·π). -/
 theorem le_log_of_two_pi_le (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k)
-    (hlo : ∀ k, ofRat (centralBinomialRatio (N k)) ≤ scale (1 + ((k : Rat) + 1)⁻¹) pi)
-    {b : Rat} (hb : 0 < b) (h : scale 2 pi ≤ ofRat b) : scale 2 logFactorialConstant ≤ log b hb := by
+    (hlo : ∀ k, ofRat (centralBinomialRatio (N k)) ≤ scale (1 + ((k : Rat) + 1)⁻¹) (pi (α := Rat)))
+    {b : Rat} (hb : 0 < b) (h : scale 2 (pi (α := Rat)) ≤ ofRat b) : scale 2 logFactorialConstant ≤ log b hb := by
   apply le_of_le_add_small
   intro ε hε
   obtain ⟨k, hk⟩ := inv_succ_small (ε / 2) (by constructive_linarith)
@@ -364,7 +364,7 @@ theorem le_log_of_two_pi_le (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k)
   -- 2w ≤ (1 + δ)·b
   have wb : 2 * centralBinomialRatio (m + 1) ≤ (1 + δ) * b := by
     refine le_of_ofRat_le_ofRat (le_trans (scale_ofRat_equal 2 _).2 (le_trans (scale_le_scale_of_nonneg c2 hw) ?_))
-    refine le_trans (scale_swap 2 (1 + δ) pi).1 (le_trans (scale_le_scale_of_nonneg cd h) (scale_ofRat_equal _ _).1)
+    refine le_trans (scale_swap 2 (1 + δ) (pi (α := Rat))).1 (le_trans (scale_le_scale_of_nonneg cd h) (scale_ofRat_equal _ _).1)
   have L1 := log_mono (two_centralBinomialRatio_pos m) wb
   have L2 := (yield_log_of_product_equal_sum_of_logs (x := 1 + δ) (y := b) (by constructive_linarith) hb).1
   have L3 := log_le_sub_one (1 + δ) (by constructive_linarith)
@@ -381,8 +381,8 @@ theorem le_log_of_two_pi_le (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k)
   simp only [add, ofRat]
   constructive_linarith
 
-theorem two_pi_hi_pos (i : Nat) : 0 < (scale 2 pi).hi i := by
-  have p := pi_four_places.1 i
+theorem two_pi_hi_pos (i : Nat) : 0 < (scale 2 (pi (α := Rat))).hi i := by
+  have p := (pi_four_places (α := Rat)).1 i
   rw [Moves.Limits.GammaStep.scale_hi (by constructive_linarith)]
   simp only [ofRat] at p
   have h0 : (0 : Rat) < 31415 / 10000 := by
@@ -394,21 +394,21 @@ theorem two_pi_hi_pos (i : Nat) : 0 < (scale 2 pi).hi i := by
     w(n) = 16ⁿ·(n!)⁴/(n·((2n)!)²) is at least π and at most (1 + 1/(k + 1))·π, then e^(2C) = 2π, that is,
     C = log √(2π). Both routes of rung 4 (through Gamma and through Wallis' sine areas) end here. -/
 theorem exp_of_twice_stirling_constant_equal_two_pi (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k)
-    (hup : ∀ k, pi ≤ ofRat (centralBinomialRatio (N k)))
-    (hlo : ∀ k, ofRat (centralBinomialRatio (N k)) ≤ scale (1 + ((k : Rat) + 1)⁻¹) pi) :
-    expOfNumber (scale 2 logFactorialConstant) ≈ scale 2 pi := by
-  have lower : ∀ i, ofRat ((scale 2 pi).lo i) ≤ expOfNumber (scale 2 logFactorialConstant) := by
+    (hup : ∀ k, (pi (α := Rat)) ≤ ofRat (centralBinomialRatio (N k)))
+    (hlo : ∀ k, ofRat (centralBinomialRatio (N k)) ≤ scale (1 + ((k : Rat) + 1)⁻¹) (pi (α := Rat))) :
+    expOfNumber (scale 2 logFactorialConstant) ≈ scale 2 (pi (α := Rat)) := by
+  have lower : ∀ i, ofRat ((scale 2 (pi (α := Rat))).lo i) ≤ expOfNumber (scale 2 logFactorialConstant) := by
     intro i
-    by_cases hp : 0 < (scale 2 pi).lo i
-    · have hle : ofRat ((scale 2 pi).lo i) ≤ scale 2 pi := fun n => Bracket.lo_le_hi_any (scale 2 pi) i n
+    by_cases hp : 0 < (scale 2 (pi (α := Rat))).lo i
+    · have hle : ofRat ((scale 2 (pi (α := Rat))).lo i) ≤ scale 2 (pi (α := Rat)) := fun n => Bracket.lo_le_hi_any (scale 2 (pi (α := Rat))) i n
       have L := log_le_of_le_two_pi N hN hup hp hle
       exact le_trans (yield_exp_of_log_of_fraction_equal_same_fraction hp).2 (expOfNumber_mono L)
     · refine le_trans (fun _ => ?_) (expOfNumber_nonneg _)
       simp only [ofRat]; constructive_linarith
-  have upper : ∀ i, expOfNumber (scale 2 logFactorialConstant) ≤ ofRat ((scale 2 pi).hi i) := by
+  have upper : ∀ i, expOfNumber (scale 2 logFactorialConstant) ≤ ofRat ((scale 2 (pi (α := Rat))).hi i) := by
     intro i
     have hp := two_pi_hi_pos i
-    have hle : scale 2 pi ≤ ofRat ((scale 2 pi).hi i) := fun n => Bracket.lo_le_hi_any _ n i
+    have hle : scale 2 (pi (α := Rat)) ≤ ofRat ((scale 2 (pi (α := Rat))).hi i) := fun n => Bracket.lo_le_hi_any _ n i
     have L := le_log_of_two_pi_le N hN hlo hp hle
     exact le_trans (expOfNumber_mono L) (yield_exp_of_log_of_fraction_equal_same_fraction hp).1
   exact ⟨fun n => upper n n, fun n => lower n n⟩

@@ -789,7 +789,7 @@ camera or its helix while the proof is written.
 |---|---|---|---|---|---|---|---|
 | yield product monotone in one input | query | candidate | 131 | 307 | 0 | the operation alone | `example : (2 : Rat) * 5 ≤ 3 * 5 ∧ (5 : Rat) * 2 < 5 * 3 := ⟨yield_product_monotone_in_one_input .weak .first (by decide) (by decide), yield_product_monotone_in_one_input .strict .second (by decide) (by decide)⟩` |
 | yield product keeps sign above zero | query | candidate | 145 | 280 | 0 | the operation alone | `example : (0 : Rat) < 2 * 3 ∧ (0 : Rat) ≤ 2 ^ 5 := ⟨yield_product_keeps_sign_above_zero .strict (by decide) (by decide), yield_product_keeps_sign_above_zero_power .weak (by decide)⟩` |
-| yield weak bound from strict bound | query | candidate | 44 | 94 | 0 | the operation alone | `example : (2 : Rat) ≤ 3 := yield_weak_bound_from_strict_bound (by decide)` |
+| yield weak bound from strict bound | query | candidate | 43 | 92 | 0 | the operation alone | `example : (2 : Rat) ≤ 3 := yield_weak_bound_from_strict_bound (by decide)` |
 | yield inverse keeps sign above zero | query | candidate | 58 | 81 | 0 | the operation alone | `example : (0 : Rat) < 4⁻¹ := yield_inverse_keeps_sign_above_zero .strict (by decide)` |
 | yield equal by close points at every step | query | candidate | 71 | 74 | 0 | the operation alone | `example (x : Moves.Limits.Bracket Rat) : x ≈ x := Moves.Limits.Bracket.yield_equal_by_close_points_at_every_step x x fun n ε hε => ⟨x.lo n, x.lo n, Moves.Limits.Bracket.holds_lo x n, Moves.Limits.Bracket.holds_lo x n, by grind, by grind⟩` |
 | view as power with one factor split off | camera | candidate | 38 | 53 | 0 | the operation alone | `example (a : Rat) : a ^ 3 = a ^ 2 * a := view_as_power_with_one_factor_split_off a 2` |

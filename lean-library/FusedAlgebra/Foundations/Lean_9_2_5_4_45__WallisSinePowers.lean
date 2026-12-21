@@ -360,7 +360,7 @@ theorem sinePowerArea_anti (m : Nat) : (sinePowerArea (m + 1) : Bracket α) ≤ 
 end Generic
 
 /-- **I₀ = π/2**: a quarter turn of angle. -/
-theorem sinePowerArea_zero : sinePowerArea 0 ≈ scale (1 / 2) pi := by
+theorem sinePowerArea_zero : sinePowerArea 0 ≈ scale (1 / 2) (pi (α := Rat)) := by
   have e1 : sinePowerArea 0 ≈ areaUnder (fun x : Rat => 2 * angleRate x) 0 1 4 (by decide) (by decide) halfAngleRate_slope :=
     area_congr_of_pointwise _ _ _ _ _ (fun x _ _ => by
       unfold sinePowerCurve halfAngleRate; rw [OrderedFieldFacts.pow_zero]; constructive_linarith)
@@ -535,7 +535,7 @@ theorem two_n_one_cast (n : Nat) : ((2 * n + 1 : Nat) : α) = 2 * (n : α) + 1 :
 end Generic
 
 /-- **I_{2n} = cₙ · π/2.** -/
-theorem sinePowerArea_even : ∀ n : Nat, sinePowerArea (2 * n) ≈ scale (middleShare n * (1 / 2)) pi
+theorem sinePowerArea_even : ∀ n : Nat, sinePowerArea (2 * n) ≈ scale (middleShare n * (1 / 2)) (pi (α := Rat))
   | 0 => equal_trans sinePowerArea_zero (by simp only [middleShare]; bracket_ring)
   | n + 1 => by
     have hn := OrderedFieldFacts.natCast_nonneg (α := Rat) (a := n)

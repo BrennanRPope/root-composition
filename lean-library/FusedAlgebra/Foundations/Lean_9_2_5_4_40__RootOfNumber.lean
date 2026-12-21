@@ -294,7 +294,7 @@ theorem gamma_half_nonneg : ofRat (0 : Rat) ≤ gammaAtFraction 0 1 := fun n => 
   exact OrderedFieldFacts.mul_nonneg hc h'
 
 /-- **Γ(1/2) = √π.** Γ(1/2) ≥ 0 and its square is π (page 39), and √π is the only number ≥ 0 whose square is π. -/
-theorem gamma_half_equal_sqrt_pi : gammaAtFraction 0 1 ≈ rootOfNumber 1 pi pi_nonneg :=
+theorem gamma_half_equal_sqrt_pi : gammaAtFraction 0 1 ≈ rootOfNumber 1 (pi (α := Rat)) pi_nonneg :=
   equal_rootOfNumber_of_pow gamma_half_nonneg 1 pi_nonneg
     (equal_trans (powNum_two _) gamma_half_squared_equal_pi)
 

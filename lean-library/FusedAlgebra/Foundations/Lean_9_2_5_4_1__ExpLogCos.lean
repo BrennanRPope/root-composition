@@ -349,6 +349,7 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 /-- The k-th size of log(1 + x): x^(k+1)/(k + 1). -/
 def logTerm (x : α) (k : Nat) : α := x ^ (k + 1) * ((k : α) + 1)⁻¹
 
+omit [OrderedFieldFacts.WholeNumbersUnbounded α] in
 theorem pow_le_one_of_le_one {x : α} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ n : Nat, x ^ n ≤ 1
   | 0 => by rw [OrderedFieldFacts.pow_zero]; exact OrderedFieldFacts.le_refl
   | n + 1 => by

@@ -211,6 +211,17 @@ theorem intCast_mul_natCast (m : Int) : ∀ k : Nat, (Int.cast (m * (k : Int)) :
     rw [e, intCast_add, intCast_mul_natCast m k, Semiring.natCast_add, Semiring.natCast_one, Semiring.left_distrib,
       Semiring.mul_one]
 
+/-- **Casting whole numbers keeps products**: ((m · n : Int) : α) = (m : α) · (n : α), in any ring, without choice
+    (core's `Lean.Grind.Ring.intCast_mul` reaches the axiom of choice). -/
+theorem intCast_mul (m n : Int) : (Int.cast (m * n) : α) = Int.cast m * Int.cast n := by
+  cases n with
+  | ofNat k =>
+    show (Int.cast (m * ((k : Nat) : Int)) : α) = _ * Int.cast ((k : Nat) : Int)
+    rw [intCast_mul_natCast, intCast_natCast]
+  | negSucc k =>
+    show (Int.cast (m * -(((k + 1 : Nat) : Int))) : α) = _ * Int.cast (-(((k + 1 : Nat) : Int)))
+    rw [Int.mul_neg, Ring.intCast_neg, Ring.intCast_neg, intCast_mul_natCast, intCast_natCast, mul_neg]
+
 end RingFacts
 
 /-! ## 2. Order facts in a linear order (no arithmetic needed), then in an ordered ring -/

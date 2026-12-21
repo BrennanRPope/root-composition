@@ -532,7 +532,7 @@ theorem angle_area_machin :
 /-- **The angle area from 0 to 1 is π/4.** Plain words: the area under 1/(1 + s²) from 0 to 1, the angle of the
     diagonal ray, is a quarter of π, with π the number built from Machin's brackets on page 9.2.5.4.7.
     Formal: areaUnder (1/(1 + s²)) 0 1 ≈ π/4 (Mathlib: `integral_one_div_one_add_sq`, `Real.arctan_one`). -/
-theorem angle_area_to_one_equal_quarter_pi : angleArea 1 (by decide +kernel) ≈ scale (1 / 4) pi := by
+theorem angle_area_to_one_equal_quarter_pi : angleArea 1 (by decide +kernel) ≈ scale (1 / 4) (pi (α := Rat)) := by
   have m := equal_sub_of_add_equal angle_area_machin
   have g5 := area_under_angle_rate_equal_gregory_sum (x := 1 / 5) (by decide +kernel) (by decide +kernel)
   have g239 := area_under_angle_rate_equal_gregory_sum (x := 1 / 239) (by decide +kernel) (by decide +kernel)
@@ -549,7 +549,7 @@ theorem angle_area_to_one_equal_quarter_pi : angleArea 1 (by decide +kernel) ≈
       greg (1 / 5 : Rat) (2 * n) + greg (1 / 5 : Rat) (2 * n) + (greg (1 / 5 : Rat) (2 * n) + greg (1 / 5 : Rat) (2 * n)) -
         greg (1 / 239 : Rat) (2 * n + 1) by constructive_linarith]
     exact this
-  · have := scale_holds (1 / 4) (holds_lo pi n)
+  · have := scale_holds (1 / 4) (holds_lo (pi (α := Rat)) n)
     simp only [pi, machinLo] at this
     rw [show 4 * greg (1 / 5 : Rat) (2 * n) - greg (1 / 239 : Rat) (2 * n + 1) =
       1 / 4 * (16 * greg (1 / 5 : Rat) (2 * n) - 4 * greg (1 / 239 : Rat) (2 * n + 1)) by constructive_linarith]

@@ -214,13 +214,13 @@ theorem bell_tail_eq (j : Nat) : (fracOutward 0 1).tail j = 4 * (1 + (j : Rat))�
 
 /-! ## The error past each end shrinks like 1/(1 + j) -/
 
-theorem pi_nonneg : ofRat (0 : Rat) ≤ pi := le_trans (zero_le_ofRat (by decide +kernel)) pi_four_places.1
+theorem pi_nonneg : ofRat (0 : Rat) ≤ (pi (α := Rat)) := le_trans (zero_le_ofRat (by decide +kernel)) (pi_four_places (α := Rat)).1
 
-theorem pi_le_four : pi ≤ ofRat (4 : Rat) := le_trans pi_four_places.2 (ofRat_le_ofRat (by decide +kernel))
+theorem pi_le_four : (pi (α := Rat)) ≤ ofRat (4 : Rat) := le_trans (pi_four_places (α := Rat)).2 (ofRat_le_ofRat (by decide +kernel))
 
 /-- π/4 · e^(−R²) ≤ 2/(1 + R²). -/
 theorem quarter_exp_pi_le (R : Rat) :
-    scale (1 / 4) (mul (exp (-(R * R))) pi) ≤ ofRat (1 / 4 * (2 * (1 + R * R)⁻¹ * 4)) := by
+    scale (1 / 4) (mul (exp (-(R * R))) (pi (α := Rat))) ≤ ofRat (1 / 4 * (2 * (1 + R * R)⁻¹ * 4)) := by
   have e := exp_neg_between_zero_and_two_over (R * R) (Moves.Missing.sq_nonneg R)
   refine scale_le_ofRat (by decide +kernel) (le_trans (bracket_mul_le_mul_of_nonneg e.1 pi_nonneg e.2 pi_le_four) ?_)
   exact (mul_ofRat _ _).1
@@ -239,8 +239,8 @@ end Generic
 
 /-- π/4 ≤ A(1 + j)² + 2/(1 + j), and A(1 + j)² ≤ π/4. -/
 theorem bell_square_near_quarter_pi (j : Nat) :
-    scale (1 / 4) pi ≤ add (mul ((fracOutward 0 1).area j) ((fracOutward 0 1).area j)) (ofRat (2 * (1 + (j : Rat))⁻¹)) ∧
-      mul ((fracOutward 0 1).area j) ((fracOutward 0 1).area j) ≤ add (scale (1 / 4) pi) (ofRat (2 * (1 + (j : Rat))⁻¹)) := by
+    scale (1 / 4) (pi (α := Rat)) ≤ add (mul ((fracOutward 0 1).area j) ((fracOutward 0 1).area j)) (ofRat (2 * (1 + (j : Rat))⁻¹)) ∧
+      mul ((fracOutward 0 1).area j) ((fracOutward 0 1).area j) ≤ add (scale (1 / 4) (pi (α := Rat))) (ofRat (2 * (1 + (j : Rat))⁻¹)) := by
   have hj := Rat.natCast_nonneg (a := j)
   have st := bell_area_square_between (1 + (j : Rat)) (natEnd_nonneg j)
   have eq := mul_congr (fracArea_equal_bellArea j) (fracArea_equal_bellArea j)
@@ -252,8 +252,8 @@ theorem bell_square_near_quarter_pi (j : Nat) :
     have := OrderedFieldFacts.inv_pos_of_pos (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith); constructive_linarith
   constructor
   · -- π/4 = π/4·(1 − e^(−R²)) + π/4·e^(−R²)
-    have sp : scale (1 / 4) pi ≈ add (scale (1 / 4) (mul (sub (ofRat (1 : Rat)) (exp (-((1 + (j : Rat)) * (1 + (j : Rat)))))) pi))
-        (scale (1 / 4) (mul (exp (-((1 + (j : Rat)) * (1 + (j : Rat))))) pi)) :=
+    have sp : scale (1 / 4) (pi (α := Rat)) ≈ add (scale (1 / 4) (mul (sub (ofRat (1 : Rat)) (exp (-((1 + (j : Rat)) * (1 + (j : Rat)))))) (pi (α := Rat))))
+        (scale (1 / 4) (mul (exp (-((1 + (j : Rat)) * (1 + (j : Rat))))) (pi (α := Rat)))) :=
       equal_trans (equal_symm (mul_ofRat_equal_scale _ _)) (equal_trans (split_quarter _ _)
         (add_congr (mul_ofRat_equal_scale _ _) (mul_ofRat_equal_scale _ _)))
     exact le_trans sp.1 (add_le_add (le_trans st.1 eq.2)
@@ -264,7 +264,7 @@ theorem bell_square_near_quarter_pi (j : Nat) :
 
 /-- **The bell's area out to infinity, squared, is π/4**: (∫₀^∞ e^(−u²) du)² = π/4. -/
 theorem bell_area_to_infinity_squared_equal_quarter_pi :
-    mul (fracOutward 0 1).toInfinity (fracOutward 0 1).toInfinity ≈ scale (1 / 4) pi := by
+    mul (fracOutward 0 1).toInfinity (fracOutward 0 1).toInfinity ≈ scale (1 / 4) (pi (α := Rat)) := by
   refine yield_square_of_area_to_infinity_equal_by_shrinking_bound _ _ bellTop (fun j => 2 * (1 + (j : Rat))⁻¹)
     bell_outward_nonneg bell_outward_le_top (fun ε hε => ?_) bell_square_near_quarter_pi
   obtain ⟨j, hj⟩ := overOnePlus_small (1 + 2 * (2 * bellTop + 4)) ε hε
@@ -285,7 +285,7 @@ theorem bell_area_to_infinity_squared_equal_quarter_pi :
   constructive_linarith
 
 /-- **Γ(1/2)² = π**: Γ(1/2) = 2 · ∫₀^∞ e^(−u²) du (page 9.2.5.4.21, t = u²), and that area squared is π/4. -/
-theorem gamma_half_squared_equal_pi : mul (gammaAtFraction 0 1) (gammaAtFraction 0 1) ≈ pi := by
+theorem gamma_half_squared_equal_pi : mul (gammaAtFraction 0 1) (gammaAtFraction 0 1) ≈ (pi (α := Rat)) := by
   unfold gammaAtFraction
   have q := bell_area_to_infinity_squared_equal_quarter_pi
   have e : ∀ X : Bracket Rat, mul (mul (ofRat (2 : Rat)) X) (mul (ofRat (2 : Rat)) X) ≈ mul (ofRat (4 : Rat)) (mul X X) := fun X => by bracket_ring
