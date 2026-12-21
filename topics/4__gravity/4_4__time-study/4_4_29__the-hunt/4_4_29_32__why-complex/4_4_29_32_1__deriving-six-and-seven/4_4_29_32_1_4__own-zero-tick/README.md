@@ -4326,6 +4326,39 @@ than one pattern might settle by itself. The other is round 25's question, what 
 whether its inertia is a held level. With the push now derived, round 78's cell-shape result rests on the proposed
 inertia and the levels picture, not on an assumed settling rule.
 
+## Round 80: why the wall never settles (Dec 21, 2026)
+
+The question: round 79's free wall swings about the balance point forever. Why doesn't it settle, and can it settle by
+itself on the theory's tick, with no friction put in?
+
+**The argument to be tested (fixed first).** The tick is reversible: run backward, it retraces every step (the theory
+is append-only and deterministic), so nothing on the grid can simply lose energy. The wall can stop swinging only by
+handing its swing to the waves in its boxes, and only to waves that don't hand it back. Two things decide whether that
+happens. (a) A pattern takes energy from the swing only if its rate can keep pace with it: in round 79 each box held
+one pattern, and the wall moved far slower than any pattern's rate, so the count of each pattern was locked (round 78's
+argument) and the swing had nowhere to go. (b) Energy handed to a few patterns comes back, because a finite reversible
+system returns close to where it started; handed to many patterns, it takes so long to come back that the wall looks
+settled for any time one watches. So the prediction is: one pattern a side, no settling; many patterns a side,
+settling that holds for as long as one watches; few patterns, settling that undoes itself.
+
+**Known before computing.** A mirror in a field with many excited patterns feels a drag (radiation friction, the
+piston problem of statistical mechanics) and a slow wall in a field with one pattern feels none (the adiabatic
+invariant). A finite reversible system returns arbitrarily close to its start (Poincaré's recurrence). What is tested
+is whether the theory's tick, with round 79's wall, shows all three.
+
+**The tests (committed on their own before any result below).** Round 79's model: two boxes 200 cells wide in all, a
+free wall with inertia 100 times the total field energy, released 20 cells from the balance point, each box holding half
+the field energy. The swing is measured as the wall's energy of motion averaged over one starting swing period.
+
+1. *S1, one pattern a side.* Each box holds only its lowest pattern. Pass ("does not settle") if, after 20 starting
+   periods, the swing over the last two periods is at least nine tenths of the swing over the first two.
+2. *S2, many patterns a side.* The same, but each box's energy is spread evenly over all its patterns, with random
+   phases (seed fixed). Pass ("settles") if the swing over the last two of 20 periods is below one quarter of the first
+   two, and, once below one quarter, never rises back above one half.
+3. *S3, few patterns.* As S2, but the two boxes 40 cells wide in all (released 4 cells from the balance), run for 40
+   starting periods. Pass ("the settling undoes itself") if the swing falls below one quarter of its start and later
+   comes back above one half.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
