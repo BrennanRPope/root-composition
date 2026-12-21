@@ -1,0 +1,27 @@
+== cubic: 6 neighbours, cell volume 1, far coefficient 0.079577 ==
+  check of the method: field at the count 0.252731, Watson's value 0.252731, off by 1.47e-07 (relative) -> passes
+  largest misfit in the fitting window, as a share of the field at 30 steps: 4.48e-03
+  P1 in cell widths     bands 1-2, 2-3, 3-4: 5.0187% (26 sites), 2.6101% (66 sites), 1.1595% (158 sites)
+  P1 in neighbour steps bands 1-2, 2-3, 3-4: 5.0187% (26 sites), 2.6101% (66 sites), 1.1595% (158 sites)
+  departure at the nearest neighbours: 8.152%
+  P2 energy of one count: 0.12637 (same cell volume), 0.12637 (same neighbour distance); a smooth ball of one cell's volume would hold 0.07697
+== face-centred: 12 neighbours, cell volume 2, far coefficient 0.039789 ==
+  check of the method: field at the count 0.112055, Watson's value 0.112055, off by 1.17e-07 (relative) -> passes
+  largest misfit in the fitting window, as a share of the field at 30 steps: 2.15e-03
+  P1 in cell widths     bands 1-2, 2-3, 3-4: 1.7964% (42 sites), 0.6669% (92 sites), 0.3339% (114 sites)
+  P1 in neighbour steps bands 1-2, 2-3, 3-4: 1.7964% (42 sites), 0.6172% (134 sites), 0.2162% (192 sites)
+  departure at the nearest neighbours: 2.086%
+  P2 energy of one count: 0.14118 (same cell volume), 0.15847 (same neighbour distance); a smooth ball of one cell's volume would hold 0.07697
+== body-centred: 8 neighbours, cell volume 4, far coefficient 0.079577 ==
+  check of the method: field at the count 0.174151, Watson's value 0.174150, off by 3.79e-07 (relative) -> passes
+  largest misfit in the fitting window, as a share of the field at 30 steps: 8.45e-03
+  P1 in cell widths     bands 1-2, 2-3, 3-4: 5.8274% (26 sites), 1.8510% (86 sites), 0.7673% (170 sites)
+  P1 in neighbour steps bands 1-2, 2-3, 3-4: 4.3726% (50 sites), 1.6136% (86 sites), 0.7397% (194 sites)
+  departure at the nearest neighbours: 6.979%
+  P2 energy of one count: 0.13822 (same cell volume), 0.15082 (same neighbour distance); a smooth ball of one cell's volume would hold 0.07697
+
+== Verdict ==
+  P1 (most even spread) picks: face-centred
+  P2 (least energy for one count) picks: cubic
+  P3: not testable (no measured near-charge fact free of a grid and of other theories)
+  chosen: none
