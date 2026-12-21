@@ -510,6 +510,13 @@ number on this page.
   ordered field), deferred division (homogeneous coordinates), swizzle over any commutative ring, and the mirror move
   `view_as_reflected` over any field, with its swizzle and flip settings over any ordered field (where 2 is not
   zero). Off the wall now follows by multiplying by an inverse instead of splitting on which factor is zero.
+- **Dec 21, 2026: the proof language's camera and curve moves (3439 → 3393).** The reflective prover's three
+  moves (swap, regroup, collapse) are choice-free once their matches list every case: a match that ends in a
+  catch-all after overlapping patterns reached choice. Setting the stretch aside, what it keeps and drops (page
+  9.2.5's camera and query moves), the hull and Bézier bounds and halving search (page 9.2.5.1's curves) are stated
+  over any ordered field; push's short-step bounds and the leash step (morph) are proved by hand from
+  p = 2·(p / 2) + p % 2. The weak bound from a strict one on the whole numbers reaches choice through core's
+  `Std.LawfulOrderLT Int`, so `Int.le_of_lt` is used there instead.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

@@ -240,14 +240,14 @@ FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_compose	p
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_mul	propext
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_zero_at_wall	propext
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_zero_iff	propext
-FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.equal_winding_numbers_across_frames	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.leash_step	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.equal_winding_numbers_across_frames	propext
+FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.leash_step	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.morph_turn	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.mul_small	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.mul_small	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.shortStep_add_mul	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.shortStep_eq	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.slide_by_stretch	propext
-FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.slide_to_wall	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.slide_to_wall	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.stepSum_add	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.stepSum_congr	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.stepSum_telescope	propext
@@ -258,7 +258,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.unwrap_walk	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled_one_number	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled_uniform	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.decline_none	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.decline_some	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.fold_append	propext
@@ -293,20 +293,20 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.unnest_blocks	pro
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.unnest_fold	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.yield_zero_product_property_of_chain	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.zip_fold'	propext
-FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.bez2_lerp	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.bez2_weights	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.bez2_wsum	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.bez2_lerp	propext
+FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.bez2_weights	propext
+FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.bez2_wsum	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.crossAt_spec	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.mapv_id	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.push_step	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.push_step	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.stepSum_mul	propext
-FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_bound_by_hull	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_bound_by_hull_below	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_bound_by_hull_bezier	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_bound_by_hull_bezier_below	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_weighted_average_on_same_side_of_line	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_winding_number_of_loop_raised_to_power_equal_power_times_winding_number	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_zero_crossing_witness_by_halving	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_bound_by_hull	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_bound_by_hull_below	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_bound_by_hull_bezier	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_bound_by_hull_bezier_below	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_weighted_average_on_same_side_of_line	propext
+FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_winding_number_of_loop_raised_to_power_equal_power_times_winding_number	propext
+FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.yield_zero_crossing_witness_by_halving	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.arrow_lift	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.chain_three	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.comm_iff_same_dial	propext
@@ -362,7 +362,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen	Moves.Jensen.jensen_plain	propext,
 FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen	Moves.Jensen.jensen_square	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen	Moves.Jensen.yield_bound_by_line	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Missing	Moves.Missing.discriminate_eq	propext
-FusedAlgebra.Foundations.Lean_9_2_5_2__Missing	Moves.Missing.fst_sq_le_size2	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Missing	Moves.Missing.fst_sq_le_size2	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Missing	Moves.Missing.sq_le_of_add_sq_eq	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Missing	Moves.Missing.sq_nonneg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Missing	Moves.Missing.yield_discriminant_sign_of_quadratic	propext
@@ -450,9 +450,9 @@ FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.yield_zero_
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.am_gm	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.cauchy_schwarz	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.even_of_sq_even	propext
-FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.fta_chain	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.fta_huge	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.fta_root	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.fta_chain	propext
+FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.fta_huge	propext
+FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.fta_root	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.geo_is_climb	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.geometric	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.odd_squares	propext
@@ -2052,12 +2052,12 @@ FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.pos_of_same	p
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.same_refl	
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.same_symm	
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.same_trans	propext
-FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_drops_size	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_ray	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_sign_fst	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_sign_snd	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_zero_fst	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_zero_snd	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_drops_size	propext
+FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_ray	propext
+FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_sign_fst	propext
+FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_sign_snd	propext
+FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_zero_fst	propext
+FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_zero_snd	propext
 FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.right_composition_keeps_eq	propext
 FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.stretch_drops_eq	propext
 FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.test_after	
@@ -2274,9 +2274,9 @@ FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.yield_commutator_equal_tra
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.yield_composition_with_absorbing_element_equal_absorbing_element	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.yield_equal_numbers_by_equal_affine_maps	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.yield_slope_of_composition_equal_product_of_slopes	
-FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.collapseM_sound	propext, Classical.choice
-FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.regroupM_sound	propext, Classical.choice
-FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.swapM_sound	propext, Classical.choice
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.collapseM_sound	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.regroupM_sound	propext
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.swapM_sound	propext
 FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.add_le	
 FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.mul	
 FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.Size.neg	
@@ -2303,14 +2303,14 @@ FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.size2_cmul	propex
 FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.size_one_add	propext
 FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.turn_cmul	propext
 FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.yield_bound_by_unimodal_maximum	propext
-FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.scale_fst	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.scale_snd	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_climb	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_cmul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_side	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_size	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.scale_fst	
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.scale_snd	
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_climb	propext
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_cmul	propext
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_neg	propext
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_pos	propext
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_side	propext
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_size	propext
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.dvd_of_dvd_mul_left	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.dvd_of_dvd_mul_right	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.exists_combination	propext, Quot.sound

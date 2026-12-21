@@ -236,7 +236,7 @@ example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) :
   Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order_of_whole_numbers h n
 
 -- move: yield weighted average on same side of line | query | move | Moves.Curves.yield_weighted_average_on_same_side_of_line, Moves.Curves.yield_bound_by_hull, Moves.Curves.yield_bound_by_hull_below, Moves.Jensen.yield_bound_by_line, Moves.Curves.yield_bound_by_hull_bezier_below, Moves.Curves.yield_bound_by_hull_bezier, Moves.Roots.yield_bound_by_hull_step, def:bez2, def:mapv, def:LineSide.holds
-example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Curves.mapv (fun x => x * x) [(1, 3), (1, 7)]) :=
+example : 2 * Moves.Curves.wsum ([(1, 3), (1, 7)] : List (Rat × Rat)) + (-1) * Moves.Curves.wtot ([(1, 3), (1, 7)] : List (Rat × Rat)) ≤ Moves.Curves.wsum (Moves.Curves.mapv (fun x : Rat => x * x) ([(1, 3), (1, 7)] : List (Rat × Rat))) :=
   Moves.Curves.yield_weighted_average_on_same_side_of_line .above (fun x => x * x) 2 (-1) _ (by decide)
     (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); show 2 * q.2 + -1 ≤ q.2 * q.2; grind)
 
