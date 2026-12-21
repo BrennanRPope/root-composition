@@ -24,7 +24,7 @@ section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
   [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
 set_option linter.unusedSectionVars false
 
 /-- **e^(−t) on a piece [A, B]** with 0 ≤ A ≤ B: the curve of page 9.2.5.4.16 on [0, B], restricted. -/

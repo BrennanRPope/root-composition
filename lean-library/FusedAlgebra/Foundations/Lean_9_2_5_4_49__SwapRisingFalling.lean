@@ -3,8 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder
 /-!
 # Rows and columns of a rising-times-falling surface (page 9.2.5.4.49)
 
-Stage 6c, part 1, of rung 6 (Beta moments) on the bound ladder toward Lee–Yang (docs/LEE-YANG-BOUNDS.md). Brennan,
-Dec 17, 2026: "Keep pushing on all open threads".
+Stage 6c, part 1, of rung 6 (Beta moments) on the bound ladder toward Lee–Yang (docs/LEE-YANG-BOUNDS.md).
 
 A surface on a rectangle [a, b] × [c, d] whose height is a rising part times a falling part (rising and falling in
 both directions together) has the same area whether you add up its rows or its columns.
@@ -184,14 +183,20 @@ end RisingFallingSurface
 
 end SurfaceGeneric
 
-variable {a b c d : Rat}
-
 namespace RisingFallingSurface
+section NumberGeneric
+open Lean.Grind
+variable {𝔽 : Type} [Field 𝔽] [LE 𝔽] [LT 𝔽] [Std.IsLinearOrder 𝔽] [Std.LawfulOrderLT 𝔽] [OrderedRing 𝔽]
+  [DecidableLE 𝔽] [OrderedFieldFacts.WholeNumbersUnbounded 𝔽]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
+variable {a b c d : 𝔽}
 
 variable (S : RisingFallingSurface a b c d)
 
 /-- The line x = x₀ of the surface, a rising-times-falling curve on [c, d]. -/
-def lineAtX (x : Rat) (hx : a ≤ x ∧ x ≤ b) : RisingFalling c d where
+def lineAtX (x : 𝔽) (hx : a ≤ x ∧ x ≤ b) : RisingFalling c d where
   le := S.le_y
   rising y hy := S.rising x y hx hy
   falling y hy := S.falling x y hx hy
@@ -201,7 +206,7 @@ def lineAtX (x : Rat) (hx : a ≤ x ∧ x ≤ b) : RisingFalling c d where
   falls y y' hy hy' h := S.falls x y x y' hx hy hx hy' OrderedFieldFacts.le_refl h
 
 /-- The line y = y₀ of the surface, a rising-times-falling curve on [a, b]. -/
-def lineAtY (y : Rat) (hy : c ≤ y ∧ y ≤ d) : RisingFalling a b where
+def lineAtY (y : 𝔽) (hy : c ≤ y ∧ y ≤ d) : RisingFalling a b where
   le := S.le_x
   rising x hx := S.rising x y hx hy
   falling x hx := S.falling x y hx hy
@@ -210,7 +215,7 @@ def lineAtY (y : Rat) (hy : c ≤ y ∧ y ≤ d) : RisingFalling a b where
   rises x x' hx hx' h := S.rises x y x' y hx hy hx' hy h OrderedFieldFacts.le_refl
   falls x x' hx hx' h := S.falls x y x' y hx hy hx' hy h OrderedFieldFacts.le_refl
 
-theorem cell_floor_le {m : Nat} {x0 x1 y0 y1 x y : Rat} (hx0 : a ≤ x0) (hx1 : x1 ≤ b) (hy0 : c ≤ y0) (hy1 : y1 ≤ d)
+theorem cell_floor_le {m : Nat} {x0 x1 y0 y1 x y : 𝔽} (hx0 : a ≤ x0) (hx1 : x1 ≤ b) (hy0 : c ≤ y0) (hy1 : y1 ≤ d)
     (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d) (h0 : x0 ≤ x) (h1 : x ≤ x1) (k0 : y0 ≤ y) (k1 : y ≤ y1) :
     ofRat (S.cellFloor m x0 x1 y0 y1) ≤ S.height x y hx hy := by
   have p0 : a ≤ x0 ∧ x0 ≤ b := ⟨hx0, by constructive_linarith⟩
@@ -225,7 +230,7 @@ theorem cell_floor_le {m : Nat} {x0 x1 y0 y1 x y : Rat} (hx0 : a ≤ x0) (hx1 : 
   · exact Bracket.le_trans (RisingFalling.ofRat_max_lo_le _ (S.falling_nonneg x1 y1 p1 q1) m)
       (S.falls x y x1 y1 hx hy p1 q1 h1 k1)
 
-theorem le_cell_ceiling {m : Nat} {x0 x1 y0 y1 x y : Rat} (hx0 : a ≤ x0) (hx1 : x1 ≤ b) (hy0 : c ≤ y0) (hy1 : y1 ≤ d)
+theorem le_cell_ceiling {m : Nat} {x0 x1 y0 y1 x y : 𝔽} (hx0 : a ≤ x0) (hx1 : x1 ≤ b) (hy0 : c ≤ y0) (hy1 : y1 ≤ d)
     (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d) (h0 : x0 ≤ x) (h1 : x ≤ x1) (k0 : y0 ≤ y) (k1 : y ≤ y1) :
     S.height x y hx hy ≤ ofRat (S.cellCeiling m x0 x1 y0 y1) := by
   have p0 : a ≤ x0 ∧ x0 ≤ b := ⟨hx0, by constructive_linarith⟩
@@ -238,7 +243,7 @@ theorem le_cell_ceiling {m : Nat} {x0 x1 y0 y1 x y : Rat} (hx0 : a ≤ x0) (hx1 
     (Bracket.le_trans (S.falls x0 y0 x y p0 q0 hx hy h0 k0) (RisingFalling.le_ofRat_hi _ m))) (mul_ofRat _ _).1
 
 /-- A grid of cells added row by row: the nested grid sums are one double sum times the cell area. -/
-theorem nested_gridSum (H : Rat → Rat → Rat → Rat → Rat) (n g : Nat) :
+theorem nested_gridSum (H : 𝔽 → 𝔽 → 𝔽 → 𝔽 → 𝔽) (n g : Nat) :
     gridSum a b (fun x0 x1 => gridSum c d (H x0 x1) g) n =
       rsum (fun j => rsum (fun i => H (boxPoint a b n j) (boxPoint a b n (j + 1)) (boxPoint c d g i)
         (boxPoint c d g (i + 1))) (boxCount g)) (boxCount n) * (boxWidth c d g * boxWidth a b n) := by
@@ -249,20 +254,20 @@ theorem nested_gridSum (H : Rat → Rat → Rat → Rat → Rat) (n g : Nat) :
   rw [rsum_mul_right]; constructive_linarith
 
 /-- The rising part's lower cut at a point is below its upper cut at any point up and to the right. -/
-theorem rising_lo_le_hi {x y x' y' : Rat} (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d) (hx' : a ≤ x' ∧ x' ≤ b)
+theorem rising_lo_le_hi {x y x' y' : 𝔽} (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d) (hx' : a ≤ x' ∧ x' ≤ b)
     (hy' : c ≤ y' ∧ y' ≤ d) (h : x ≤ x') (k : y ≤ y') (p q : Nat) :
     loAt2 S.rising p x y ≤ hiAt2 S.rising q x' y' := by
   rw [loAt2_of hx hy, hiAt2_of hx' hy']; exact lo_le_hi_of_le (S.rises x y x' y' hx hy hx' hy' h k) p q
 
 /-- The falling part's lower cut at a point is below its upper cut at any point down and to the left. -/
-theorem falling_lo_le_hi {x y x' y' : Rat} (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d) (hx' : a ≤ x' ∧ x' ≤ b)
+theorem falling_lo_le_hi {x y x' y' : 𝔽} (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d) (hx' : a ≤ x' ∧ x' ≤ b)
     (hy' : c ≤ y' ∧ y' ≤ d) (h : x ≤ x') (k : y ≤ y') (p q : Nat) :
     loAt2 S.falling p x' y' ≤ hiAt2 S.falling q x y := by
   rw [loAt2_of hx' hy', hiAt2_of hx hy]; exact lo_le_hi_of_le (S.falls x y x' y' hx hy hx' hy' h k) p q
 
 /-- **The cell gaps add up small.** On grids with n and g halvings, at a precision where every grid point's cuts are
     within δ ≤ 1, the ceiling-minus-floor cell sum is at most 2αβ(N + M) + NMδ(α + β). -/
-theorem cell_sums_gap (p n g : Nat) {δ : Rat} (hδ1 : δ ≤ 1)
+theorem cell_sums_gap (p n g : Nat) {δ : 𝔽} (hδ1 : δ ≤ 1)
     (hw : ∀ i j, i ≤ boxCount g → j ≤ boxCount n →
       hiAt2 S.rising p (boxPoint a b n j) (boxPoint c d g i) - loAt2 S.rising p (boxPoint a b n j) (boxPoint c d g i) ≤ δ ∧
       hiAt2 S.falling p (boxPoint a b n j) (boxPoint c d g i) - loAt2 S.falling p (boxPoint a b n j) (boxPoint c d g i) ≤ δ) :
@@ -270,8 +275,8 @@ theorem cell_sums_gap (p n g : Nat) {δ : Rat} (hδ1 : δ ≤ 1)
         S.cellCeiling p (boxPoint a b n j) (boxPoint a b n (j + 1)) (boxPoint c d g i) (boxPoint c d g (i + 1)) -
         S.cellFloor p (boxPoint a b n j) (boxPoint a b n (j + 1)) (boxPoint c d g i) (boxPoint c d g (i + 1)))
         (boxCount g)) (boxCount n) ≤
-      2 * (hiAt2 S.rising 0 b d * (hiAt2 S.falling 0 a c + 1)) * ((boxCount g : Rat) + boxCount n) +
-        (boxCount g : Rat) * boxCount n * (δ * (hiAt2 S.rising 0 b d + (hiAt2 S.falling 0 a c + 1))) := by
+      2 * (hiAt2 S.rising 0 b d * (hiAt2 S.falling 0 a c + 1)) * ((boxCount g : 𝔽) + boxCount n) +
+        (boxCount g : 𝔽) * boxCount n * (δ * (hiAt2 S.rising 0 b d + (hiAt2 S.falling 0 a c + 1))) := by
   have hb : a ≤ b ∧ b ≤ b := ⟨S.le_x, OrderedFieldFacts.le_refl⟩
   have ha : a ≤ a ∧ a ≤ b := ⟨OrderedFieldFacts.le_refl, S.le_x⟩
   have hd : c ≤ d ∧ d ≤ d := ⟨S.le_y, OrderedFieldFacts.le_refl⟩
@@ -284,10 +289,10 @@ theorem cell_sums_gap (p n g : Nat) {δ : Rat} (hδ1 : δ ≤ 1)
   have yin : ∀ i, i ≤ boxCount g → c ≤ yp i ∧ yp i ≤ d := fun i hi => boxPoint_in S.le_y g hi
   let N := boxCount g
   let M := boxCount n
-  let A : Nat → Nat → Rat := fun i j => max (loAt2 S.rising p (xp j) (yp i)) 0
-  let A' : Nat → Nat → Rat := fun i j => hiAt2 S.rising p (xp j) (yp i)
-  let B : Nat → Nat → Rat := fun i j => max (loAt2 S.falling p (xp j) (yp i)) 0
-  let B' : Nat → Nat → Rat := fun i j => hiAt2 S.falling p (xp j) (yp i)
+  let A : Nat → Nat → 𝔽 := fun i j => max (loAt2 S.rising p (xp j) (yp i)) 0
+  let A' : Nat → Nat → 𝔽 := fun i j => hiAt2 S.rising p (xp j) (yp i)
+  let B : Nat → Nat → 𝔽 := fun i j => max (loAt2 S.falling p (xp j) (yp i)) 0
+  let B' : Nat → Nat → 𝔽 := fun i j => hiAt2 S.falling p (xp j) (yp i)
   have xm : ∀ j, j < M → xp j ≤ xp (j + 1) := fun j _ => boxPoint_mono S.le_x n (Nat.le_succ j)
   have ym : ∀ i, i < N → yp i ≤ yp (i + 1) := fun i _ => boxPoint_mono S.le_y g (Nat.le_succ i)
   exact grid_telescope A A' B B' N M hα hβ (δ := δ)
@@ -325,7 +330,7 @@ theorem cell_sums_gap (p n g : Nat) {δ : Rat} (hδ1 : δ ≤ 1)
 
 /-- **The cell sums close in.** On fine enough grids in both directions, at a fine enough precision, the ceiling sum
     over the cells is within ε of the floor sum. -/
-theorem cells_close (ε : Rat) (hε : 0 < ε) : ∃ G, ∀ n g, G ≤ n → G ≤ g → ∃ p,
+theorem cells_close (ε : 𝔽) (hε : 0 < ε) : ∃ G, ∀ n g, G ≤ n → G ≤ g → ∃ p,
     gridSum a b (fun x0 x1 => gridSum c d (S.cellCeiling p x0 x1) g) n -
       gridSum a b (fun x0 x1 => gridSum c d (S.cellFloor p x0 x1) g) n ≤ ε := by
   have hb : a ≤ b ∧ b ≤ b := ⟨S.le_x, OrderedFieldFacts.le_refl⟩
@@ -337,7 +342,7 @@ theorem cells_close (ε : Rat) (hε : 0 < ε) : ∃ G, ∀ n g, G ≤ n → G �
   let β := (S.falling a c ha hc).hi 0 + 1
   have hβe : β = (S.falling a c ha hc).hi 0 + 1 := rfl
   have hα : 0 ≤ α := S.rising_nonneg b d hb hd 0
-  have hβ : 0 ≤ β := by have : (0 : Rat) ≤ (S.falling a c ha hc).hi 0 := S.falling_nonneg a c ha hc 0
+  have hβ : 0 ≤ β := by have : (0 : 𝔽) ≤ (S.falling a c ha hc).hi 0 := S.falling_nonneg a c ha hc 0
                         constructive_linarith
   have hW : 0 ≤ (b - a) * (d - c) := by
     have := yield_product_monotone_in_one_input .weak .second (show 0 ≤ d - c by have := S.le_y; constructive_linarith)
@@ -365,7 +370,7 @@ theorem cells_close (ε : Rat) (hε : 0 < ε) : ∃ G, ∀ n g, G ≤ n → G �
     have : ε * D⁻¹ ≤ D * D⁻¹ := this
     have := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hD); show ε * D⁻¹ ≤ 1; constructive_linarith
   have hδK : δ * K ≤ ε / 2 := by
-    have := yield_product_monotone_in_one_input .weak .second (show (0 : Rat) ≤ 2 + 2 * ε by constructive_linarith) (OrderedFieldFacts.le_of_lt hδ)
+    have := yield_product_monotone_in_one_input .weak .second (show (0 : 𝔽) ≤ 2 + 2 * ε by constructive_linarith) (OrderedFieldFacts.le_of_lt hδ)
     simp only [ProductInput.withFactor, Strictness.bound] at this
     have : δ * 0 ≤ δ * (2 + 2 * ε) := this
     have hDD := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hD)
@@ -381,8 +386,8 @@ theorem cells_close (ε : Rat) (hε : 0 < ε) : ∃ G, ∀ n g, G ≤ n → G �
     have : α * 0 ≤ α * β := this
     constructive_linarith
   -- the grid widths
-  let gx : Nat → Rat := fun j => 2 * (α * β) * (d - c) * boxWidth a b j
-  let gy : Nat → Rat := fun j => 2 * (α * β) * (b - a) * boxWidth c d j
+  let gx : Nat → 𝔽 := fun j => 2 * (α * β) * (d - c) * boxWidth a b j
+  let gy : Nat → 𝔽 := fun j => 2 * (α * β) * (b - a) * boxWidth c d j
   have hgx : ∀ j, gx (j + 1) * 2 ≤ gx j := by intro j; simp only [gx, boxWidth]; constructive_linarith
   have hgy : ∀ j, gy (j + 1) * 2 ≤ gy j := by intro j; simp only [gy, boxWidth]; constructive_linarith
   have hgx0 : ∀ j, 0 ≤ gx j := fun j => by
@@ -439,19 +444,19 @@ theorem cells_close (ε : Rat) (hε : 0 < ε) : ∃ G, ∀ n g, G ≤ n → G �
   rw [hiAt2_of hb hd, hiAt2_of ha hc] at t
   have cy := boxWidth_mul_count c d g
   have cx := boxWidth_mul_count a b n
-  have key : (2 * (α * β) * ((boxCount g : Rat) + boxCount n) + (boxCount g : Rat) * boxCount n * (δ * (α + β))) *
+  have key : (2 * (α * β) * ((boxCount g : 𝔽) + boxCount n) + (boxCount g : 𝔽) * boxCount n * (δ * (α + β))) *
       (boxWidth c d g * boxWidth a b n) = gx n + gy g + δ * K := by
     simp only [gx, gy, K]
-    have u : (boxCount g : Rat) * boxWidth c d g = d - c := by rw [OrderedFieldFacts.mul_comm]; exact cy
-    have v : (boxCount n : Rat) * boxWidth a b n = b - a := by rw [OrderedFieldFacts.mul_comm]; exact cx
-    have k1 : 2 * (α * β) * boxWidth a b n * ((boxCount g : Rat) * boxWidth c d g) =
+    have u : (boxCount g : 𝔽) * boxWidth c d g = d - c := by rw [OrderedFieldFacts.mul_comm]; exact cy
+    have v : (boxCount n : 𝔽) * boxWidth a b n = b - a := by rw [OrderedFieldFacts.mul_comm]; exact cx
+    have k1 : 2 * (α * β) * boxWidth a b n * ((boxCount g : 𝔽) * boxWidth c d g) =
         2 * (α * β) * boxWidth a b n * (d - c) := by rw [u]
-    have k2 : 2 * (α * β) * boxWidth c d g * ((boxCount n : Rat) * boxWidth a b n) =
+    have k2 : 2 * (α * β) * boxWidth c d g * ((boxCount n : 𝔽) * boxWidth a b n) =
         2 * (α * β) * boxWidth c d g * (b - a) := by rw [v]
-    have k3 : δ * (α + β) * (((boxCount g : Rat) * boxWidth c d g) * ((boxCount n : Rat) * boxWidth a b n)) =
+    have k3 : δ * (α + β) * (((boxCount g : 𝔽) * boxWidth c d g) * ((boxCount n : 𝔽) * boxWidth a b n)) =
         δ * (α + β) * ((d - c) * (b - a)) := by rw [u, v]
     constructive_linarith
-  have t2 : (2 * (α * β) * ((boxCount g : Rat) + boxCount n) + (boxCount g : Rat) * boxCount n * (δ * (α + β))) *
+  have t2 : (2 * (α * β) * ((boxCount g : 𝔽) + boxCount n) + (boxCount g : 𝔽) * boxCount n * (δ * (α + β))) *
       (boxWidth c d g * boxWidth a b n) ≤ ε := by rw [key]; constructive_linarith
   have t3 := OrderedFieldFacts.le_trans t t2
   constructive_linarith
@@ -459,24 +464,24 @@ theorem cells_close (ε : Rat) (hε : 0 < ε) : ∃ G, ∀ n g, G ≤ n → G �
 /-! ## Rows and columns -/
 
 /-- A sum over cells in a column strip [x₀, x₁] is a floor for the row areas there. -/
-theorem row_floor (p ns : Nat) {x0 x1 : Rat} (h0 : a ≤ x0) (_h01 : x0 ≤ x1) (h1 : x1 ≤ b) :
+theorem row_floor (p ns : Nat) {x0 x1 : 𝔽} (h0 : a ≤ x0) (_h01 : x0 ≤ x1) (h1 : x1 ≤ b) :
     IsFloorOn (fun x hx => (S.lineAtX x hx).toBoxHeights.area) x0 x1 (gridSum c d (S.cellFloor p x0 x1) ns) :=
   fun t ht ht0 ht1 => grid_floor_le_area_of (S.lineAtX t ht).toBoxHeights (S.cellFloor p x0 x1)
     (fun _ _ k0 _ k1 _ hy hy0 hy1 => S.cell_floor_le h0 h1 k0 k1 ht hy ht0 ht1 hy0 hy1) ns
 
-theorem row_ceiling (p ns : Nat) {x0 x1 : Rat} (h0 : a ≤ x0) (_h01 : x0 ≤ x1) (h1 : x1 ≤ b) :
+theorem row_ceiling (p ns : Nat) {x0 x1 : 𝔽} (h0 : a ≤ x0) (_h01 : x0 ≤ x1) (h1 : x1 ≤ b) :
     IsCeilingOn (fun x hx => (S.lineAtX x hx).toBoxHeights.area) x0 x1 (gridSum c d (S.cellCeiling p x0 x1) ns) :=
   fun t ht ht0 ht1 => area_le_grid_ceiling_of (S.lineAtX t ht).toBoxHeights (S.cellCeiling p x0 x1)
     (fun _ _ k0 _ k1 _ hy hy0 hy1 => S.le_cell_ceiling h0 h1 k0 k1 ht hy ht0 ht1 hy0 hy1) ns
 
 /-- A sum over cells in a row strip [y₀, y₁] is a floor for the column areas there. -/
-theorem col_floor (p nx : Nat) {y0 y1 : Rat} (k0 : c ≤ y0) (_k01 : y0 ≤ y1) (k1 : y1 ≤ d) :
+theorem col_floor (p nx : Nat) {y0 y1 : 𝔽} (k0 : c ≤ y0) (_k01 : y0 ≤ y1) (k1 : y1 ≤ d) :
     IsFloorOn (fun y hy => (S.lineAtY y hy).toBoxHeights.area) y0 y1
       (gridSum a b (fun x0 x1 => S.cellFloor p x0 x1 y0 y1) nx) :=
   fun t ht ht0 ht1 => grid_floor_le_area_of (S.lineAtY t ht).toBoxHeights (fun x0 x1 => S.cellFloor p x0 x1 y0 y1)
     (fun _ _ h0 _ h1 _ hx hx0 hx1 => S.cell_floor_le h0 h1 k0 k1 hx ht hx0 hx1 ht0 ht1) nx
 
-theorem col_ceiling (p nx : Nat) {y0 y1 : Rat} (k0 : c ≤ y0) (_k01 : y0 ≤ y1) (k1 : y1 ≤ d) :
+theorem col_ceiling (p nx : Nat) {y0 y1 : 𝔽} (k0 : c ≤ y0) (_k01 : y0 ≤ y1) (k1 : y1 ≤ d) :
     IsCeilingOn (fun y hy => (S.lineAtY y hy).toBoxHeights.area) y0 y1
       (gridSum a b (fun x0 x1 => S.cellCeiling p x0 x1 y0 y1) nx) :=
   fun t ht ht0 ht1 => area_le_grid_ceiling_of (S.lineAtY t ht).toBoxHeights (fun x0 x1 => S.cellCeiling p x0 x1 y0 y1)
@@ -526,6 +531,7 @@ theorem row_areas_equiv_column_areas : S.rowAreas.area ≈ S.colAreas.area :=
       obtain ⟨p, hp⟩ := hG G G (Nat.le_refl _) (Nat.le_refl _)
       exact ⟨G, G, p, hp⟩)
 
+end NumberGeneric
 end RisingFallingSurface
 
 end Moves.Limits.SwapRisingFalling

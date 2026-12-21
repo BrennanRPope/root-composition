@@ -5,8 +5,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_48__BetaOfNumber
 /-!
 # B(a, b)·Γ(a + b) = Γ(a)·Γ(b) (page 9.2.5.4.50)
 
-Stage 6c, part 2, of rung 6 (Beta moments) on the bound ladder toward Lee–Yang (docs/LEE-YANG-BOUNDS.md). Brennan,
-Dec 17, 2026: "Keep pushing on all open threads".
+Stage 6c, part 2, of rung 6 (Beta moments) on the bound ladder toward Lee–Yang (docs/LEE-YANG-BOUNDS.md).
 
 Lay the surface t^(a+b−1)·w^(a−1)·e^(−t(1+w)) over a rectangle [x, X] × [y, Y] (`betaGammaSurface`: rising
 t^(a+b)·w^a, falling e^(−t)·e^(−tw)/(tw)). Rows and columns hold the same area (page 9.2.5.4.49).
@@ -38,11 +37,16 @@ open Moves.Limits.SwapRisingFalling CircleOp.E Moves
 /-! ## Pieces inside a number built from shells -/
 
 section Shells
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
 
-variable (B : ShellBounds)
+variable (B : ShellBounds α)
 
 /-- A piece inside a wider piece holds no more area: [x, X] inside [i, o]. -/
-theorem piece_le_wider {i x X o : Rat} (hi : 0 < i) (h1 : i ≤ x) (h2 : x ≤ X) (h3 : X ≤ o) :
+theorem piece_le_wider {i x X o : α} (hi : 0 < i) (h1 : i ≤ x) (h2 : x ≤ X) (h3 : X ≤ o) :
     B.piece x X (lt_le_trans hi h1) h2 ≤ B.piece i o hi (OrderedFieldFacts.le_trans h1 (OrderedFieldFacts.le_trans h2 h3)) := by
   have J1 := B.piece_join hi h1 (OrderedFieldFacts.le_trans h2 h3)
   have J2 := B.piece_join (lt_le_trans hi h1) h2 h3
@@ -57,7 +61,7 @@ theorem tail_anti {j m : Nat} (h : j ≤ m) : B.outward.tail m ≤ B.outward.tai
   exact OrderedFieldFacts.mul_le_mul_of_nonneg_left (overNext_anti h) (by have := B.nearC_nonneg; have := B.farC_nonneg; constructive_linarith)
 
 /-- **A piece is at most the whole area**, once the shells reach past both its ends. -/
-theorem piece_le_toInfinity {x X : Rat} (hx : 0 < x) (hxX : x ≤ X) (J : Nat)
+theorem piece_le_toInfinity {x X : α} (hx : 0 < x) (hxX : x ≤ X) (J : Nat)
     (hJ : ∀ m, J ≤ m → B.inner m ≤ x ∧ X ≤ B.outer m) : B.piece x X hx hxX ≤ B.outward.toInfinity := by
   apply le_of_le_add_small
   intro ε hε
@@ -68,7 +72,7 @@ theorem piece_le_toInfinity {x X : Rat} (hx : 0 < x) (hxX : x ≤ X) (J : Nat)
   have t := tail_anti B (Nat.le_max_right J J1)
   exact le_trans p (le_trans w (add_le_add (le_refl _) (ofRat_le_ofRat (OrderedFieldFacts.le_trans t hJ1))))
 
-theorem toInfinity_nonneg : ofRat (0 : Rat) ≤ B.outward.toInfinity := by
+theorem toInfinity_nonneg : ofRat (0 : α) ≤ B.outward.toInfinity := by
   apply le_of_le_add_small
   intro ε hε
   obtain ⟨j, hj⟩ := B.outward.tail_small ε hε
@@ -76,7 +80,7 @@ theorem toInfinity_nonneg : ofRat (0 : Rat) ≤ B.outward.toInfinity := by
   exact le_trans (B.piece_nonneg _ _ _ _) (le_trans w (add_le_add (le_refl _) (ofRat_le_ofRat hj)))
 
 /-- A fraction above every step: the whole area's first upper cut plus the first tail. -/
-def shellTop : Rat := B.outward.toInfinity.hi 0 + B.outward.tail 0
+def shellTop : α := B.outward.toInfinity.hi 0 + B.outward.tail 0
 
 theorem step_le_top (j : Nat) : B.step j ≤ ofRat (shellTop B) := by
   have w := (yield_area_to_end_within_tail_bound_of_area_to_infinity B.outward j).1
@@ -103,7 +107,7 @@ theorem mul_add_ofRat_add_ofRat (s1 s2 : Bracket α) (d1 d2 : α) :
 end Generic
 
 /-- **A product of two areas to infinity is at most C** when every product of their steps is. -/
-theorem mul_toInfinity_le (B1 B2 : ShellBounds) (C : Bracket Rat)
+theorem mul_toInfinity_le (B1 B2 : ShellBounds α) (C : Bracket α)
     (h : ∀ j k, mul (B1.step j) (B2.step k) ≤ C) : mul B1.outward.toInfinity B2.outward.toInfinity ≤ C := by
   apply le_of_le_add_small
   intro ε hε
@@ -157,35 +161,45 @@ end Shells
 /-! ## The shells reach past any two ends -/
 
 section Reach
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
 
 /-- The halving ends fall below any x > 0 and the unit ends rise past any X, from some step on. -/
-theorem ends_reach {x : Rat} (hx : 0 < x) (X : Rat) : ∃ J, ∀ m, J ≤ m → innerEnd m ≤ x ∧ X ≤ outerEnd m := by
+theorem ends_reach {x : α} (hx : 0 < x) (X : α) : ∃ J, ∀ m, J ≤ m → innerEnd m ≤ x ∧ X ≤ outerEnd m := by
   have hM : 0 < max X 1 := OrderedFieldFacts.lt_of_lt_of_le OrderedFieldFacts.zero_lt_one (OrderedFieldFacts.le_max_right X 1)
-  obtain ⟨J1, h1⟩ := overNext_small 1 (by decide) x hx
-  obtain ⟨J2, h2⟩ := overNext_small 1 (by decide) (max X 1)⁻¹ (OrderedFieldFacts.inv_pos_of_pos hM)
+  obtain ⟨J1, h1⟩ := overNext_small 1 (by (first | decide | constructive_ring | constructive_linarith)) x hx
+  obtain ⟨J2, h2⟩ := overNext_small 1 (by (first | decide | constructive_ring | constructive_linarith)) (max X 1)⁻¹ (OrderedFieldFacts.inv_pos_of_pos hM)
   refine ⟨max J1 J2, fun m hm => ⟨?_, ?_⟩⟩
   · have a := h1 m (Nat.le_trans (Nat.le_max_left J1 J2) hm)
-    have b : innerEnd (𝕜 := Rat) m ≤ overNext m :=
-      OrderedFieldFacts.inv_le_inv_of_le (by have : (0:Rat) ≤ (m : Rat) := OrderedFieldFacts.natCast_nonneg; constructive_linarith)
+    have b : innerEnd (𝕜 := α) m ≤ overNext m :=
+      OrderedFieldFacts.inv_le_inv_of_le (by have : (0:α) ≤ (m : α) := OrderedFieldFacts.natCast_nonneg; constructive_linarith)
         (succ_le_two_pow m)
     constructive_linarith
   · have a := h2 m (Nat.le_trans (Nat.le_max_right J1 J2) hm)
     have b := OrderedFieldFacts.inv_le_inv_of_le (overNext_pos m) (show overNext m ≤ (max X 1)⁻¹ by constructive_linarith)
     rw [OrderedFieldFacts.inv_inv] at b
-    have e : (overNext (𝕜 := Rat) m)⁻¹ = outerEnd m := by simp only [overNext, outerEnd]; rw [OrderedFieldFacts.inv_inv]
+    have e : (overNext (𝕜 := α) m)⁻¹ = outerEnd m := by simp only [overNext, outerEnd]; rw [OrderedFieldFacts.inv_inv]
     have mx := OrderedFieldFacts.le_max_left X 1
     constructive_linarith
 
 /-- The doubling ends rise at least as fast as the unit ends. -/
-theorem outerEnd_le_doublingEnd (j : Nat) : outerEnd (𝕜 := Rat) j ≤ doublingEnd j := succ_le_two_pow j
+theorem outerEnd_le_doublingEnd (j : Nat) : outerEnd (𝕜 := α) j ≤ doublingEnd j := succ_le_two_pow j
 
 end Reach
 
 /-! ## The surface t^(a+b)·w^a·e^(−t(1+w))/(tw) on a rectangle -/
 
 section Surface
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
 
-variable (A B : Bracket Rat) (hA : ofRat (0 : Rat) ≤ A) (hB : ofRat (0 : Rat) ≤ B)
+variable (A B : Bracket α) (hA : ofRat (0 : α) ≤ A) (hB : ofRat (0 : α) ≤ B)
 
 section Generic
 open Lean.Grind
@@ -208,11 +222,11 @@ theorem exp_neg_nonneg {t : α} (ht : 0 ≤ t) : ofRat (0 : α) ≤ exp (-t) := 
 end Generic
 
 
-theorem swapFalling_nonneg {t w : Rat} (ht : 0 < t) (hw : 0 < w) : ofRat (0 : Rat) ≤ swapFalling t w :=
+theorem swapFalling_nonneg {t w : α} (ht : 0 < t) (hw : 0 < w) : ofRat (0 : α) ≤ swapFalling t w :=
   zero_le_mul (zero_le_ofRat (yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos ht hw))))
     (zero_le_mul (exp_neg_nonneg (OrderedFieldFacts.le_of_lt ht)) (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos ht hw))))
 
-theorem swapFalling_falls {t w t' w' : Rat} (ht : 0 < t) (hw : 0 < w) (h1 : t ≤ t') (h2 : w ≤ w') :
+theorem swapFalling_falls {t w t' w' : α} (ht : 0 < t) (hw : 0 < w) (h1 : t ≤ t') (h2 : w ≤ w') :
     swapFalling t' w' ≤ swapFalling t w := by
   have tw : 0 < t * w := OrderedFieldFacts.mul_pos ht hw
   have le : t * w ≤ t' * w' := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_left h2 (OrderedFieldFacts.le_of_lt ht))
@@ -225,7 +239,7 @@ theorem swapFalling_falls {t w t' w' : Rat} (ht : 0 < t) (hw : 0 < w) (h1 : t �
       (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans tw le)))
       (exp_neg_antitone (OrderedFieldFacts.le_of_lt ht) h1) (exp_neg_antitone (OrderedFieldFacts.le_of_lt tw) le))
 
-variable {x X y Y : Rat} (hx : 0 < x) (hy : 0 < y) (hxX : x ≤ X) (hyY : y ≤ Y)
+variable {x X y Y : α} (hx : 0 < x) (hy : 0 < y) (hxX : x ≤ X) (hyY : y ≤ Y)
 
 /-- **The surface for Beta times Γ** on [x, X] × [y, Y]: rising t^(a+b)·w^a, falling e^(−t)·e^(−tw)/(tw). -/
 def betaGammaSurface : RisingFallingSurface x X y Y where
@@ -244,11 +258,16 @@ end Surface
 /-! ## Each row is Γ(b)'s height times a piece of Γ(a); each column Beta's height times a piece of Γ(a+b) -/
 
 section Lines
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
 
-variable (A B : Bracket Rat) (hA : ofRat (0 : Rat) ≤ A) (hB : ofRat (0 : Rat) ≤ B)
+variable (A B : Bracket α) (hA : ofRat (0 : α) ≤ A) (hB : ofRat (0 : α) ≤ B)
 
 /-- t^(a+b)·w^a·e^(−t)e^(−tw)/(tw) = (t^b·e^(−t)/t)·t·((tw)^a·e^(−tw)/(tw)). -/
-theorem row_height_identity {t w : Rat} (ht : 0 < t) (hw : 0 < w) (htw : 0 < t * w) :
+theorem row_height_identity {t w : α} (ht : 0 < t) (hw : 0 < w) (htw : 0 < t * w) :
     mul (mul (powOfNumber t ht (add A B)) (powOfNumber w hw A)) (swapFalling t w) ≈
       mul (mul (mul (powOfNumber t ht B) (fallingPart t)) (ofRat t))
         (mul (powOfNumber (t * w) htw A) (fallingPart (t * w))) := by
@@ -258,11 +277,15 @@ theorem row_height_identity {t w : Rat} (ht : 0 < t) (hw : 0 < w) (htw : 0 < t *
   refine equal_trans (mul_congr (mul_congr e1 (equal_refl _)) (equal_refl _)) ?_
   refine equal_trans ?_ (equal_symm (mul_congr (equal_refl _) (mul_congr e2 (equal_refl _))))
   unfold swapFalling fallingPart
-  bracket_ring
+  apply equal_of_points; intro n
+  refine ⟨_, _, by holds_chain, by holds_chain, ?_⟩
+  generalize t⁻¹ = u at i1 ⊢
+  refine Eq.trans (Lean.Grind.Semiring.mul_one _).symm ?_
+  rw [← i1]; constructive_ring
 
 /-- (c⁻¹)^s · c^s = 1. -/
-theorem inv_pow_mul_pow (S : Bracket Rat) {c : Rat} (hc : 0 < c) (hc' : 0 < c⁻¹) :
-    mul (powOfNumber c⁻¹ hc' S) (powOfNumber c hc S) ≈ ofRat (1 : Rat) := by
+theorem inv_pow_mul_pow (S : Bracket α) {c : α} (hc : 0 < c) (hc' : 0 < c⁻¹) :
+    mul (powOfNumber c⁻¹ hc' S) (powOfNumber c hc S) ≈ ofRat (1 : α) := by
   have e : powOfNumber c⁻¹ hc' S ≈ powOfNumber c hc (neg S) := by
     unfold powOfNumber
     refine expOfNumber_congr (equal_trans (mul_congr (equal_refl S) (BracketConstructiveReals.BracketConstructiveReal.exact (log_inv_equal_neg c hc))) ?_)
@@ -270,7 +293,7 @@ theorem inv_pow_mul_pow (S : Bracket Rat) {c : Rat} (hc : 0 < c) (hc' : 0 < c⁻
   exact equal_trans (mul_congr e (equal_refl _)) (pow_neg_mul_pow S hc)
 
 /-- t^(a+b)·w^a·e^(−t)e^(−tw)/(tw) = (w^a·(1+w)^(−(a+b))/w)·(1+w)·(((1+w)t)^(a+b)·e^(−(1+w)t)/((1+w)t)). -/
-theorem col_height_identity {t w : Rat} (ht : 0 < t) (hw : 0 < w) (hc : 0 < 1 + w) (hct : 0 < (1 + w) * t) :
+theorem col_height_identity {t w : α} (ht : 0 < t) (hw : 0 < w) (hc : 0 < 1 + w) (hct : 0 < (1 + w) * t) :
     mul (mul (powOfNumber t ht (add A B)) (powOfNumber w hw A)) (swapFalling t w) ≈
       mul (mul (mul (powOfNumber w hw A) (betaFalling (add A B) hw)) (ofRat (1 + w)))
         (mul (powOfNumber ((1 + w) * t) hct (add A B)) (fallingPart ((1 + w) * t))) := by
@@ -298,13 +321,13 @@ theorem col_height_identity {t w : Rat} (ht : 0 < t) (hw : 0 < w) (hc : 0 < 1 + 
   unfold swapFalling
   bracket_ring
 
-variable {x X y Y : Rat} (hx : 0 < x) (hy : 0 < y) (hxX : x ≤ X) (hyY : y ≤ Y)
+variable {x X y Y : α} (hx : 0 < x) (hy : 0 < y) (hxX : x ≤ X) (hyY : y ≤ Y)
 
-theorem gamma_height_nonneg {t : Rat} (ht : 0 < t) : ofRat (0 : Rat) ≤ mul (powOfNumber t ht B) (fallingPart t) :=
+theorem gamma_height_nonneg {t : α} (ht : 0 < t) : ofRat (0 : α) ≤ mul (powOfNumber t ht B) (fallingPart t) :=
   zero_le_mul (expOfNumber_nonneg _) (fallingPart_nonneg ht)
 
 /-- **A row's area**: the line at t holds Γ(b)'s height at t times Γ(a)'s piece from ty to tY. -/
-theorem row_area_equal (t : Rat) (ht : x ≤ t ∧ t ≤ X) :
+theorem row_area_equal (t : α) (ht : x ≤ t ∧ t ≤ X) :
     ((betaGammaSurface A B hA hB hx hy hxX hyY).lineAtX t ht).toBoxHeights.area ≈
       mul (mul (powOfNumber t (pos_of_ge hx ht.1) B) (fallingPart t))
         (gammaPiece A hA (OrderedFieldFacts.mul_pos (pos_of_ge hx ht.1) hy)
@@ -312,7 +335,7 @@ theorem row_area_equal (t : Rat) (ht : x ≤ t ∧ t ≤ X) :
   have t0 := pos_of_ge hx ht.1
   have ty := OrderedFieldFacts.mul_pos t0 hy
   have tyY := OrderedFieldFacts.mul_le_mul_of_nonneg_left hyY (OrderedFieldFacts.le_of_lt t0)
-  have hK : ofRat (0 : Rat) ≤ mul (mul (powOfNumber t t0 B) (fallingPart t)) (ofRat t) :=
+  have hK : ofRat (0 : α) ≤ mul (mul (powOfNumber t t0 B) (fallingPart t)) (ofRat t) :=
     zero_le_mul (gamma_height_nonneg B t0) (zero_le_ofRat (OrderedFieldFacts.le_of_lt t0))
   have H := BoxHeights.area_equal_of_same_heights ((betaGammaSurface A B hA hB hx hy hxX hyY).lineAtX t ht).toBoxHeights
     (scaledHeights _ hK (linearPullback t0 hyY (gammaShape A hA ty tyY)))
@@ -325,17 +348,17 @@ theorem row_area_equal (t : Rat) (ht : x ≤ t ∧ t ≤ X) :
   exact equal_trans (mul_ofRat_equal_scale t _) (equal_symm L)
 
 /-- **A column's area**: the line at w holds Beta's height at w times Γ(a+b)'s piece from (1+w)x to (1+w)X. -/
-theorem col_area_equal (w : Rat) (hw : y ≤ w ∧ w ≤ Y) :
+theorem col_area_equal (w : α) (hw : y ≤ w ∧ w ≤ Y) :
     ((betaGammaSurface A B hA hB hx hy hxX hyY).lineAtY w hw).toBoxHeights.area ≈
       mul (mul (powOfNumber w (pos_of_ge hy hw.1) A) (betaFalling (add A B) (pos_of_ge hy hw.1)))
-        (gammaPiece (add A B) (add_nonneg hA hB) (OrderedFieldFacts.mul_pos (show (0:Rat) < 1 + w by have := pos_of_ge hy hw.1; constructive_linarith) hx)
-          (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxX (show (0:Rat) ≤ 1 + w by have := pos_of_ge hy hw.1; constructive_linarith))) := by
+        (gammaPiece (add A B) (add_nonneg hA hB) (OrderedFieldFacts.mul_pos (show (0:α) < 1 + w by have := pos_of_ge hy hw.1; constructive_linarith) hx)
+          (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxX (show (0:α) ≤ 1 + w by have := pos_of_ge hy hw.1; constructive_linarith))) := by
   have w0 := pos_of_ge hy hw.1
-  have c0 : (0:Rat) < 1 + w := by constructive_linarith
+  have c0 : (0:α) < 1 + w := by constructive_linarith
   have cx := OrderedFieldFacts.mul_pos c0 hx
   have cxX := OrderedFieldFacts.mul_le_mul_of_nonneg_left hxX (OrderedFieldFacts.le_of_lt c0)
   have hAB := add_nonneg hA hB
-  have hK : ofRat (0 : Rat) ≤ mul (mul (powOfNumber w w0 A) (betaFalling (add A B) w0)) (ofRat (1 + w)) :=
+  have hK : ofRat (0 : α) ≤ mul (mul (powOfNumber w w0 A) (betaFalling (add A B) w0)) (ofRat (1 + w)) :=
     zero_le_mul (zero_le_mul (expOfNumber_nonneg _) (betaFalling_nonneg _ w0)) (zero_le_ofRat (OrderedFieldFacts.le_of_lt c0))
   have H := BoxHeights.area_equal_of_same_heights ((betaGammaSurface A B hA hB hx hy hxX hyY).lineAtY w hw).toBoxHeights
     (scaledHeights _ hK (linearPullback c0 hxX (gammaShape (add A B) hAB cx cxX)))
@@ -352,6 +375,11 @@ end Lines
 /-! ## Rows and columns between pieces and whole numbers -/
 
 section Bounds
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
 
 section Generic
 open Lean.Grind
@@ -366,18 +394,18 @@ theorem sum_pos {σa σb : α} (ha0 : 0 < σa) (hb0 : 0 < σb) : 0 < σa + σb :
 
 end Generic
 
-variable (A B : Bracket Rat) {σa σb : Rat} (ha0 : 0 < σa) (ha : ofRat σa ≤ A) (hb0 : 0 < σb) (hb : ofRat σb ≤ B)
+variable (A B : Bracket α) {σa σb : α} (ha0 : 0 < σa) (ha : ofRat σa ≤ A) (hb0 : 0 < σb) (hb : ofRat σb ≤ B)
 
 include ha0 ha in
 /-- Γ's piece on [u, v] is at most Γ. -/
-theorem gamma_piece_le_gamma {hS : ofRat (0 : Rat) ≤ A} {u v : Rat} (hu : 0 < u) (huv : u ≤ v) :
+theorem gamma_piece_le_gamma {hS : ofRat (0 : α) ≤ A} {u v : α} (hu : 0 < u) (huv : u ≤ v) :
     gammaPiece A hS hu huv ≤ gammaOfNumber A ha0 ha := by
   obtain ⟨J, hJ⟩ := ends_reach hu v
   exact piece_le_toInfinity (gammaShells A (zero_le_of_above ha0 ha) ha0 ha (le_wholeAbove A)) hu huv J hJ
 
 include ha0 ha hb0 hb in
 /-- Beta's piece on [u, v] is at most Beta. -/
-theorem beta_piece_le_beta {hS : ofRat (0 : Rat) ≤ A} {hC : ofRat (0 : Rat) ≤ add A B} {u v : Rat} (hu : 0 < u) (huv : u ≤ v) :
+theorem beta_piece_le_beta {hS : ofRat (0 : α) ≤ A} {hC : ofRat (0 : α) ≤ add A B} {u v : α} (hu : 0 < u) (huv : u ≤ v) :
     betaPiece A (add A B) hS hC hu huv ≤ betaOfNumber A B ha0 ha hb0 hb := by
   obtain ⟨J, hJ⟩ := ends_reach hu v
   exact piece_le_toInfinity (betaShells A B ha0 ha hb0 hb (le_wholeAbove A)) hu huv J
@@ -385,11 +413,11 @@ theorem beta_piece_le_beta {hS : ofRat (0 : Rat) ≤ A} {hC : ofRat (0 : Rat) �
 
 include ha0 ha in
 /-- Γ's pieces grow with their interval. -/
-theorem gamma_piece_le_wider {hS : ofRat (0 : Rat) ≤ A} {i u v o : Rat} (hi : 0 < i) (h1 : i ≤ u) (h2 : u ≤ v) (h3 : v ≤ o)
+theorem gamma_piece_le_wider {hS : ofRat (0 : α) ≤ A} {i u v o : α} (hi : 0 < i) (h1 : i ≤ u) (h2 : u ≤ v) (h3 : v ≤ o)
     (hu : 0 < u) : gammaPiece A hS hu h2 ≤ gammaPiece A hS hi (OrderedFieldFacts.le_trans h1 (OrderedFieldFacts.le_trans h2 h3)) :=
   piece_le_wider (gammaShells A hS ha0 ha (le_wholeAbove A)) hi h1 h2 h3
 
-variable {x X y Y : Rat} (hx : 0 < x) (hy : 0 < y) (hxX : x ≤ X) (hyY : y ≤ Y)
+variable {x X y Y : α} (hx : 0 < x) (hy : 0 < y) (hxX : x ≤ X) (hyY : y ≤ Y)
 
 include hb0 hb in
 /-- **Rows at most Γ(a)·(Γ(b)'s piece)**: each row is at most Γ(b)'s height times Γ(a). -/
@@ -398,7 +426,7 @@ theorem rows_le :
       mul (gammaOfNumber A ha0 ha) (gammaPiece B (zero_le_of_above hb0 hb) hx hxX) := by
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
-  have hG : ofRat (0 : Rat) ≤ gammaOfNumber A ha0 ha := toInfinity_nonneg _
+  have hG : ofRat (0 : α) ≤ gammaOfNumber A ha0 ha := toInfinity_nonneg _
   have M := yield_area_monotone_in_curve_of_box_heights
     (betaGammaSurface A B hA hB hx hy hxX hyY).rowAreas (scaledHeights _ hG (gammaShape B hB hx hxX)) (fun t ht => by
       have E := row_area_equal A B hA hB hx hy hxX hyY t ht
@@ -413,7 +441,7 @@ theorem rows_ge (hXy : 0 < X * y) (hle : X * y ≤ x * Y) :
       (betaGammaSurface A B (zero_le_of_above ha0 ha) (zero_le_of_above hb0 hb) hx hy hxX hyY).rowAreas.area := by
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
-  have hP : ofRat (0 : Rat) ≤ gammaPiece A hA hXy hle := rising_falling_area_nonneg _
+  have hP : ofRat (0 : α) ≤ gammaPiece A hA hXy hle := rising_falling_area_nonneg _
   have M := yield_area_monotone_in_curve_of_box_heights
     (scaledHeights _ hP (gammaShape B hB hx hxX)) (betaGammaSurface A B hA hB hx hy hxX hyY).rowAreas (fun t ht => by
       have t0 := pos_of_ge hx ht.1
@@ -434,7 +462,7 @@ theorem cols_le :
           hy hyY) := by
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
-  have hG : ofRat (0 : Rat) ≤ gammaOfNumber (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb) := toInfinity_nonneg _
+  have hG : ofRat (0 : α) ≤ gammaOfNumber (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb) := toInfinity_nonneg _
   have M := yield_area_monotone_in_curve_of_box_heights
     (betaGammaSurface A B hA hB hx hy hxX hyY).colAreas
     (scaledHeights _ hG (betaShape A (add A B) hA (add_nonneg hA hB) hy hyY)) (fun w hw => by
@@ -455,12 +483,12 @@ theorem cols_ge (hxY : 0 < x * (1 + Y)) (hle : x * (1 + Y) ≤ X) :
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
   have hAB := add_nonneg hA hB
-  have hP : ofRat (0 : Rat) ≤ gammaPiece (add A B) hAB hxY hle := rising_falling_area_nonneg _
+  have hP : ofRat (0 : α) ≤ gammaPiece (add A B) hAB hxY hle := rising_falling_area_nonneg _
   have M := yield_area_monotone_in_curve_of_box_heights
     (scaledHeights _ hP (betaShape A (add A B) hA hAB hy hyY)) (betaGammaSurface A B hA hB hx hy hxX hyY).colAreas
     (fun w hw => by
       have w0 := pos_of_ge hy hw.1
-      have c0 : (0:Rat) < 1 + w := by constructive_linarith
+      have c0 : (0:α) < 1 + w := by constructive_linarith
       have E := col_area_equal A B hA hB hx hy hxX hyY w hw
       have W := gamma_piece_le_wider (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb) (hS := hAB) (OrderedFieldFacts.mul_pos c0 hx)
         (show (1 + w) * x ≤ x * (1 + Y) by
@@ -476,8 +504,13 @@ end Bounds
 /-! ## Out to the whole quarter-plane -/
 
 section Assemble
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
 
-variable (A B : Bracket Rat) {σa σb : Rat} (ha0 : 0 < σa) (ha : ofRat σa ≤ A) (hb0 : 0 < σb) (hb : ofRat σb ≤ B)
+variable (A B : Bracket α) {σa σb : α} (ha0 : 0 < σa) (ha : ofRat σa ≤ A) (hb0 : 0 < σb) (hb : ofRat σb ≤ B)
 
 include hb0 hb in
 /-- Every Beta step times every Γ(a+b) step is at most Γ(a)·Γ(b): the columns of a rectangle that reaches the
@@ -487,10 +520,10 @@ theorem beta_step_mul_gamma_step_le (j k : Nat) :
       ((gammaShells (add A B) (zero_le_of_above (sum_pos ha0 hb0) (sum_above A B ha hb)) (sum_pos ha0 hb0)
         (sum_above A B ha hb) (le_wholeAbove (add A B))).step k) ≤
       mul (gammaOfNumber A ha0 ha) (gammaOfNumber B hb0 hb) := by
-  obtain ⟨Y, hYd⟩ : ∃ Y, Y = (doublingEnd j : Rat) := ⟨_, rfl⟩
+  obtain ⟨Y, hYd⟩ : ∃ Y, Y = (doublingEnd j : α) := ⟨_, rfl⟩
   obtain ⟨x, hxd⟩ : ∃ x, x = innerEnd k * (1 + Y)⁻¹ := ⟨_, rfl⟩
   have Y0 : 0 < Y := hYd ▸ doublingEnd_pos j
-  have c0 : (0:Rat) < 1 + Y := by constructive_linarith
+  have c0 : (0:α) < 1 + Y := by constructive_linarith
   have ic := OrderedFieldFacts.inv_pos_of_pos c0
   have i1 : (1 + Y) * (1 + Y)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
   have hx : 0 < x := hxd ▸ OrderedFieldFacts.mul_pos (innerEnd_pos k) ic
@@ -500,7 +533,7 @@ theorem beta_step_mul_gamma_step_le (j k : Nat) :
   have xle : x ≤ innerEnd k := by
     have := OrderedFieldFacts.mul_le_mul_of_nonneg_right (show 1 ≤ 1 + Y by constructive_linarith) (OrderedFieldFacts.le_of_lt hx); constructive_linarith
   have hxX : x ≤ outerEnd k := OrderedFieldFacts.le_trans xle (innerEnd_le_outerEnd k)
-  have hy := innerEnd_pos (𝕜 := Rat) j
+  have hy := innerEnd_pos (𝕜 := α) j
   have hyY : innerEnd j ≤ Y := hYd ▸ innerEnd_le_doublingEnd j
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
@@ -509,7 +542,7 @@ theorem beta_step_mul_gamma_step_le (j k : Nat) :
   have CG := cols_ge A B ha0 ha hb0 hb hx hy hxX hyY hxY hle
   have S := RisingFallingSurface.row_areas_equiv_column_areas (betaGammaSurface A B hA hB hx hy hxX hyY)
   have RL := rows_le A B ha0 ha hb0 hb hx hy hxX hyY
-  have hG : ofRat (0 : Rat) ≤ gammaOfNumber A ha0 ha := toInfinity_nonneg _
+  have hG : ofRat (0 : α) ≤ gammaOfNumber A ha0 ha := toInfinity_nonneg _
   have G := mul_le_mul_left_of_nonneg hG (gamma_piece_le_gamma B hb0 hb (hS := hB) hx hxX)
   have E := gammaPiece_ends (S := add A B) (hS := add_nonneg hA hB) ex rfl hxY hle (innerEnd_pos k)
     (innerEnd_le_outerEnd k)
@@ -524,34 +557,34 @@ theorem gamma_step_mul_gamma_step_le (j k : Nat) :
     mul ((gammaShells B (zero_le_of_above hb0 hb) hb0 hb (le_wholeAbove B)).step j)
       ((gammaShells A (zero_le_of_above ha0 ha) ha0 ha (le_wholeAbove A)).step k) ≤
       mul (gammaOfNumber (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb)) (betaOfNumber A B ha0 ha hb0 hb) := by
-  have hx := innerEnd_pos (𝕜 := Rat) j
-  have hxX := innerEnd_le_outerEnd (𝕜 := Rat) j
-  have X0 : (0 : Rat) < outerEnd (𝕜 := Rat) j := lt_le_trans hx hxX
-  obtain ⟨y, hyd⟩ : ∃ y, y = innerEnd (𝕜 := Rat) k * (outerEnd (𝕜 := Rat) j)⁻¹ := ⟨_, rfl⟩
-  obtain ⟨Y, hYd⟩ : ∃ Y, Y = outerEnd (𝕜 := Rat) k * (innerEnd (𝕜 := Rat) j)⁻¹ := ⟨_, rfl⟩
+  have hx := innerEnd_pos (𝕜 := α) j
+  have hxX := innerEnd_le_outerEnd (𝕜 := α) j
+  have X0 : (0 : α) < outerEnd (𝕜 := α) j := lt_le_trans hx hxX
+  obtain ⟨y, hyd⟩ : ∃ y, y = innerEnd (𝕜 := α) k * (outerEnd (𝕜 := α) j)⁻¹ := ⟨_, rfl⟩
+  obtain ⟨Y, hYd⟩ : ∃ Y, Y = outerEnd (𝕜 := α) k * (innerEnd (𝕜 := α) j)⁻¹ := ⟨_, rfl⟩
   have iX := OrderedFieldFacts.inv_pos_of_pos X0
   have ix := OrderedFieldFacts.inv_pos_of_pos hx
-  have i1 : outerEnd (𝕜 := Rat) j * (outerEnd (𝕜 := Rat) j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
-  have i2 : innerEnd (𝕜 := Rat) j * (innerEnd (𝕜 := Rat) j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
+  have i1 : outerEnd (𝕜 := α) j * (outerEnd (𝕜 := α) j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
+  have i2 : innerEnd (𝕜 := α) j * (innerEnd (𝕜 := α) j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
   have hy : 0 < y := hyd ▸ OrderedFieldFacts.mul_pos (innerEnd_pos k) iX
   have hyY : y ≤ Y := by
     have a := OrderedFieldFacts.mul_le_mul_of_nonneg_left (OrderedFieldFacts.inv_le_inv_of_le hx hxX) (OrderedFieldFacts.le_of_lt (innerEnd_pos k))
     have b := OrderedFieldFacts.mul_le_mul_of_nonneg_right (innerEnd_le_outerEnd k) (OrderedFieldFacts.le_of_lt ix)
     rw [hyd, hYd]; exact OrderedFieldFacts.le_trans a b
-  have e1 : outerEnd (𝕜 := Rat) j * y = innerEnd (𝕜 := Rat) k := by
-    rw [hyd, show outerEnd (𝕜 := Rat) j * (innerEnd (𝕜 := Rat) k * (outerEnd (𝕜 := Rat) j)⁻¹) = innerEnd (𝕜 := Rat) k * (outerEnd (𝕜 := Rat) j * (outerEnd (𝕜 := Rat) j)⁻¹) by
+  have e1 : outerEnd (𝕜 := α) j * y = innerEnd (𝕜 := α) k := by
+    rw [hyd, show outerEnd (𝕜 := α) j * (innerEnd (𝕜 := α) k * (outerEnd (𝕜 := α) j)⁻¹) = innerEnd (𝕜 := α) k * (outerEnd (𝕜 := α) j * (outerEnd (𝕜 := α) j)⁻¹) by
       constructive_ring, i1, OrderedFieldFacts.mul_one]
-  have e2 : innerEnd (𝕜 := Rat) j * Y = outerEnd (𝕜 := Rat) k := by
-    rw [hYd, show innerEnd (𝕜 := Rat) j * (outerEnd (𝕜 := Rat) k * (innerEnd (𝕜 := Rat) j)⁻¹) = outerEnd (𝕜 := Rat) k * (innerEnd (𝕜 := Rat) j * (innerEnd (𝕜 := Rat) j)⁻¹) by
+  have e2 : innerEnd (𝕜 := α) j * Y = outerEnd (𝕜 := α) k := by
+    rw [hYd, show innerEnd (𝕜 := α) j * (outerEnd (𝕜 := α) k * (innerEnd (𝕜 := α) j)⁻¹) = outerEnd (𝕜 := α) k * (innerEnd (𝕜 := α) j * (innerEnd (𝕜 := α) j)⁻¹) by
       constructive_ring, i2, OrderedFieldFacts.mul_one]
-  have hXy : 0 < outerEnd (𝕜 := Rat) j * y := OrderedFieldFacts.mul_pos X0 hy
-  have hle : outerEnd (𝕜 := Rat) j * y ≤ innerEnd (𝕜 := Rat) j * Y := by rw [e1, e2]; exact innerEnd_le_outerEnd k
+  have hXy : 0 < outerEnd (𝕜 := α) j * y := OrderedFieldFacts.mul_pos X0 hy
+  have hle : outerEnd (𝕜 := α) j * y ≤ innerEnd (𝕜 := α) j * Y := by rw [e1, e2]; exact innerEnd_le_outerEnd k
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
   have RG := rows_ge A B ha0 ha hb0 hb hx hy hxX hyY hXy hle
   have S := RisingFallingSurface.row_areas_equiv_column_areas (betaGammaSurface A B hA hB hx hy hxX hyY)
   have CL := cols_le A B ha0 ha hb0 hb hx hy hxX hyY
-  have hG : ofRat (0 : Rat) ≤ gammaOfNumber (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb) := toInfinity_nonneg _
+  have hG : ofRat (0 : α) ≤ gammaOfNumber (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb) := toInfinity_nonneg _
   have Bt := mul_le_mul_left_of_nonneg hG (beta_piece_le_beta A B ha0 ha hb0 hb
     (hS := hA) (hC := add_nonneg hA hB) hy hyY)
   have E := gammaPiece_ends (S := A) (hS := hA) e1 e2 hXy hle (innerEnd_pos k) (innerEnd_le_outerEnd k)

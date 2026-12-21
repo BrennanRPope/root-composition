@@ -567,8 +567,17 @@ number on this page.
   bell's area to infinity squared equal to a quarter of π (pages 9.2.5.4.37 to 39), the root of any number at least 0
   (page 9.2.5.4.40), and Stirling's step, remainder and constant (pages 9.2.5.4.41 to 43) are stated over any ordered
   field with unbounded whole numbers; the worked examples run on the fractions.
-- **Still to do in the proof language:** the later limits pages (Γ's half steps, Wallis' sine powers, Γ with a rate,
-  Β, rows and columns, Watson's error) are still stated over core Lean's fractions.
+- **Dec 21, 2026: the rest of the limits pages (3089 → 2894).** Γ at the half steps, Wallis' sine powers, Γ with a
+  rate, Β as a number, rows and columns on a rectangle, B(a, b)·Γ(a + b) = Γ(a)·Γ(b), Watson's lemma with its error
+  and the far ends' sums (pages 9.2.5.4.44 to 52) are stated over any ordered field with unbounded whole numbers. The
+  half-line curve of Watson's page carries its field as a parameter. `bracket_ring` now tries the linear prover both
+  ways (which reads division by a whole number as a fraction coefficient) before falling back to `grind`, which took
+  the last choice uses out of these pages; one identity that needs t·t⁻¹ = 1 inside a product is written out, and one
+  case split on 0 < x uses the order's own decidable test. What is left of the limits on the list is the fractions'
+  own instance of unbounded whole numbers and the ceiling fact behind it.
+- **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
+  (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
+  to `Moves.Fraction`.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

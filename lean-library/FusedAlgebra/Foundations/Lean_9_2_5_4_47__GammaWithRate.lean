@@ -33,13 +33,21 @@ open Moves.Limits.NumberCurves Moves.Limits.NumberCurveRules Moves.Limits.BoxAre
 open Moves.Limits.GammaFractions Moves.Limits.GammaOfNumber Moves.Limits.PowerOfNumber Moves.Limits.AreaLog
 open Moves.Limits.AreaBySubstitution Moves.Limits.NegativePowers Moves.Limits.SwapOrder Moves.Limits.ExpOfLog
 open CircleOp.E Moves
+section GenericNumber1
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 /-! ## Small pieces -/
 
-theorem gridSum_mul_left {a b : Rat} (c : Rat) (h : Rat → Rat → Rat) (n : Nat) :
+theorem gridSum_mul_left {a b : α} (c : α) (h : α → α → α) (n : Nat) :
     gridSum a b (fun x y => c * h x y) n = c * gridSum a b h n := by
   unfold gridSum; rw [← rsum_mul]; apply rsum_congr; intro k _; dsimp only; constructive_ring
 
+end GenericNumber1
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
@@ -58,9 +66,16 @@ theorem share_against {H ε : α} (hH : 0 ≤ H) (hε : 0 < ε) :
   constructive_linarith
 
 end Generic
+section GenericNumber2
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
+
 
 /-- K times x, x below Y plus t: K·x is below K·Y plus (K's first upper cut)·t. -/
-theorem mul_le_add_of_le_add {K X Y : Bracket Rat} {t : Rat} (hK : ofRat (0 : Rat) ≤ K) (ht : 0 ≤ t) (h : X ≤ add Y (ofRat t)) :
+theorem mul_le_add_of_le_add {K X Y : Bracket α} {t : α} (hK : ofRat (0 : α) ≤ K) (ht : 0 ≤ t) (h : X ≤ add Y (ofRat t)) :
     mul K X ≤ add (mul K Y) (ofRat (K.hi 0 * t)) :=
   le_trans (mul_le_mul_left_of_nonneg hK h) (le_trans (mul_add K Y (ofRat t)).1
     (add_le_add (le_refl _) (le_trans (bracket_mul_le_mul_of_nonneg hK (fun _ => ht)
@@ -68,11 +83,17 @@ theorem mul_le_add_of_le_add {K X Y : Bracket Rat} {t : Rat} (hK : ofRat (0 : Ra
 
 /-! ## A number comes out of an area -/
 
+end GenericNumber2
 section ScaledCurve
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
 
-variable {a b : Rat} (K : Bracket Rat) (hK : ofRat (0 : Rat) ≤ K) (R : RisingFalling a b)
+variable {a b : α} (K : Bracket α) (hK : ofRat (0 : α) ≤ K) (R : RisingFalling a b)
 
-theorem height_nonneg (t : Rat) (ht : a ≤ t ∧ t ≤ b) : ofRat (0 : Rat) ≤ R.height t ht :=
+theorem height_nonneg (t : α) (ht : a ≤ t ∧ t ≤ b) : ofRat (0 : α) ≤ R.height t ht :=
   zero_le_mul (R.rising_nonneg t ht) (R.falling_nonneg t ht)
 
 /-- **K times a rising-times-falling height**, with floors max(K's lower cut, 0) times R's floors and ceilings K's
@@ -166,8 +187,13 @@ theorem linear_in {α β c : 𝔽} (hc : 0 < c) {u : 𝔽} (hu : α ≤ u ∧ u 
 end LinearIn
 
 section LinearMap
+open Lean.Grind
+variable {𝔽 : Type} [Field 𝔽] [LE 𝔽] [LT 𝔽] [Std.IsLinearOrder 𝔽] [Std.LawfulOrderLT 𝔽] [OrderedRing 𝔽]
+  [DecidableLE 𝔽] [OrderedFieldFacts.WholeNumbersUnbounded 𝔽]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
 
-variable {α β c : Rat} (hc : 0 < c) (hαβ : α ≤ β) (T : RisingFalling (c * α) (c * β))
+variable {α β c : 𝔽} (hc : 0 < c) (hαβ : α ≤ β) (T : RisingFalling (c * α) (c * β))
 
 /-- **The height pulled back along t = c·u**: rising part R(cu), falling part F(cu), on [α, β]. -/
 def linearPullback : RisingFalling α β where
@@ -179,7 +205,7 @@ def linearPullback : RisingFalling α β where
   rises _ _ _ _ hxy := T.rises _ _ _ _ (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxy (OrderedFieldFacts.le_of_lt hc))
   falls _ _ _ _ hxy := T.falls _ _ _ _ (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxy (OrderedFieldFacts.le_of_lt hc))
 
-theorem boxPoint_scale (a b c : Rat) (n k : Nat) : boxPoint (c * a) (c * b) n k = c * boxPoint a b n k := by
+theorem boxPoint_scale (a b c : 𝔽) (n k : Nat) : boxPoint (c * a) (c * b) n k = c * boxPoint a b n k := by
   simp only [boxPoint]; rw [boxWidth_scale]; constructive_linarith
 
 /-- On the stretched grid every floor box is c times as wide and just as high. -/
@@ -233,8 +259,13 @@ end LinearMap
 /-! ## A number comes out of an area to infinity -/
 
 section Outward
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
 
-variable (K : Bracket Rat) (hK : ofRat (0 : Rat) ≤ K) (A : OutwardAreas) (B : Nat → Bracket Rat) (hB : ∀ j, B j ≈ mul K (A.area j))
+variable (K : Bracket α) (hK : ofRat (0 : α) ≤ K) (A : OutwardAreas α) (B : Nat → Bracket α) (hB : ∀ j, B j ≈ mul K (A.area j))
 
 include hK hB in
 theorem scaled_settle (j m : Nat) (h : j ≤ m) :
@@ -247,7 +278,7 @@ theorem scaled_settle (j m : Nat) (h : j ≤ m) :
       (mul_le_add_of_le_add hK t0 s.2)⟩
 
 /-- **K times outward areas**: areas B j equal to K times A's, with tails K's first upper cut times A's. -/
-def scaledOutward : OutwardAreas where
+def scaledOutward : OutwardAreas α where
   area := B
   tail j := K.hi 0 * A.tail j
   tail_nonneg j := OrderedFieldFacts.mul_nonneg (hK 0) (A.tail_nonneg j)
@@ -282,8 +313,13 @@ end Outward
 /-! ## Γ's height with a rate -/
 
 section Rate
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
 
-variable (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {c : Rat} (hc : 0 < c)
+variable (S : Bracket α) (hS : ofRat (0 : α) ≤ S) {c : α} (hc : 0 < c)
 
 section Generic
 open Lean.Grind
@@ -297,19 +333,19 @@ end Generic
 
 
 include hc in
-theorem rateFalling_nonneg {t : Rat} (ht : 0 < t) : ofRat (0 : Rat) ≤ rateFalling c t :=
+theorem rateFalling_nonneg {t : α} (ht : 0 < t) : ofRat (0 : α) ≤ rateFalling c t :=
   zero_le_mul (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt ht))
     (exp_neg_between_zero_and_two_over (c * t) (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt hc) (OrderedFieldFacts.le_of_lt ht))).1
 
 include hc in
-theorem rateFalling_falls {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) : rateFalling c y ≤ rateFalling c x :=
+theorem rateFalling_falls {x y : α} (hx : 0 < x) (hxy : x ≤ y) : rateFalling c y ≤ rateFalling c x :=
   bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (lt_le_trans hx hxy)))
     (exp_neg_between_zero_and_two_over (c * y) (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt hc) (OrderedFieldFacts.le_of_lt (lt_le_trans hx hxy)))).1
     (fun _ => OrderedFieldFacts.inv_le_inv_of_le hx hxy)
     (exp_neg_antitone (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt hc) (OrderedFieldFacts.le_of_lt hx)) (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxy (OrderedFieldFacts.le_of_lt hc)))
 
 /-- **Γ's height with a rate c**, t^(s−1)·e^(−ct) on [a, b], 0 < a: rising t^s times falling e^(−ct)/t. -/
-def gammaRateShape {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : RisingFalling a b where
+def gammaRateShape {a b : α} (ha : 0 < a) (hab : a ≤ b) : RisingFalling a b where
   le := hab
   rising t ht := powOfNumber t (pos_of_ge ha ht.1) S
   falling t _ := rateFalling c t
@@ -319,23 +355,23 @@ def gammaRateShape {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : RisingFalling a b 
   falls _ _ hx _ hxy := rateFalling_falls hc (pos_of_ge ha hx.1) hxy
 
 /-- The area under t^(s−1)·e^(−ct) on [a, b], 0 < a. -/
-def gammaRatePiece {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : Bracket Rat :=
+def gammaRatePiece {a b : α} (ha : 0 < a) (hab : a ≤ b) : Bracket α :=
   (gammaRateShape S hS hc ha hab).toBoxHeights.area
 
 /-- (cu)^s = c^s · u^s. Mathlib: `Real.mul_rpow`. -/
-theorem powOfNumber_mul_base {u : Rat} (hu : 0 < u) (h : 0 < c * u) :
+theorem powOfNumber_mul_base {u : α} (hu : 0 < u) (h : 0 < c * u) :
     powOfNumber (c * u) h S ≈ mul (powOfNumber c hc S) (powOfNumber u hu S) :=
   equal_trans (expOfNumber_congr (equal_trans (mul_congr (equal_refl S) (yield_log_of_product_equal_sum_of_logs hc hu))
     (mul_add _ _ _))) (expOfNumber_add_equal_mul _ _)
 
 /-- The constant that comes out: c^s / c. -/
-def rateConst : Bracket Rat := mul (powOfNumber c hc S) (ofRat c⁻¹)
+def rateConst : Bracket α := mul (powOfNumber c hc S) (ofRat c⁻¹)
 
-theorem rateConst_nonneg : ofRat (0 : Rat) ≤ rateConst S hc :=
+theorem rateConst_nonneg : ofRat (0 : α) ≤ rateConst S hc :=
   zero_le_mul (expOfNumber_nonneg _) (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hc))
 
 /-- Γ's height read at cu is c^s/c times the height with rate c at u. -/
-theorem gamma_height_at_scaled {u : Rat} (hu : 0 < u) (h : 0 < c * u) :
+theorem gamma_height_at_scaled {u : α} (hu : 0 < u) (h : 0 < c * u) :
     mul (powOfNumber (c * u) h S) (fallingPart (c * u)) ≈
       mul (rateConst S hc) (mul (powOfNumber u hu S) (rateFalling c u)) := by
   have ei : (c * u)⁻¹ = c⁻¹ * u⁻¹ := by
@@ -355,7 +391,7 @@ theorem gamma_height_at_scaled {u : Rat} (hu : 0 < u) (h : 0 < c * u) :
   exact mul_assoc _ _ _
 
 /-- **Γ's area with a rate on a piece**: ∫_{ca}^{cb} u^(s−1) e^(−u) du = c^s · ∫_a^b t^(s−1) e^(−ct) dt. -/
-theorem gamma_piece_equal_scaled_rate_piece {a b : Rat} (ha : 0 < a) (hab : a ≤ b) (h1 : 0 < c * a) (h2 : c * a ≤ c * b) :
+theorem gamma_piece_equal_scaled_rate_piece {a b : α} (ha : 0 < a) (hab : a ≤ b) (h1 : 0 < c * a) (h2 : c * a ≤ c * b) :
     gammaPiece S hS h1 h2 ≈ mul (powOfNumber c hc S) (gammaRatePiece S hS hc ha hab) := by
   have L := yield_equal_area_by_substitution_of_rising_falling_linear_map hc hab (gammaShape S hS h1 h2)
   have Hs : (linearPullback hc hab (gammaShape S hS h1 h2)).toBoxHeights.area ≈
@@ -382,15 +418,20 @@ end Rate
 /-! ## Γ with a rate as a number -/
 
 section Number
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
+set_option linter.unusedSectionVars false
 
-variable (S : Bracket Rat) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) {c : Rat} (hc : 0 < c)
+variable (S : Bracket α) {σ : α} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) {c : α} (hc : 0 < c)
 
-theorem gammaPiece_ends {S : Bracket Rat} {hS : ofRat (0 : Rat) ≤ S} {a a' b b' : Rat} (ea : a = a') (eb : b = b')
+theorem gammaPiece_ends {S : Bracket α} {hS : ofRat (0 : α) ≤ S} {a a' b b' : α} (ea : a = a') (eb : b = b')
     (h1 : 0 < a) (h2 : a ≤ b) (h1' : 0 < a') (h2' : a' ≤ b') : gammaPiece S hS h1 h2 ≈ gammaPiece S hS h1' h2' := by
   subst ea; subst eb; exact equal_refl _
 
 /-- c^(−s) · c^s = 1. -/
-theorem pow_neg_mul_pow : mul (powOfNumber c hc (neg S)) (powOfNumber c hc S) ≈ ofRat (1 : Rat) :=
+theorem pow_neg_mul_pow : mul (powOfNumber c hc (neg S)) (powOfNumber c hc S) ≈ ofRat (1 : α) :=
   equal_trans (equal_symm (powOfNumber_add_equal_mul c hc _ _))
     (equal_trans (powOfNumber_congr c hc (equal_trans (add_comm _ _) (sub_self S))) (powOfNumber_zero_equal_one c hc))
 
@@ -402,7 +443,7 @@ theorem inner_le_outer_rate (j : Nat) : innerEnd j * c⁻¹ ≤ outerEnd j * c�
   OrderedFieldFacts.mul_le_mul_of_nonneg_right (innerEnd_le_outerEnd j) (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos hc))
 
 /-- The area under t^(s−1)·e^(−ct) out to step j: from 2^(−(j+1))/c to (j + 1)/c. -/
-def gammaRateStep (j : Nat) : Bracket Rat :=
+def gammaRateStep (j : Nat) : Bracket α :=
   gammaRatePiece S (zero_le_of_above hσ0 hσ) hc (inner_rate_pos hc j) (inner_le_outer_rate hc j)
 
 include hσ in
@@ -424,7 +465,7 @@ theorem gammaRateStep_equal (j : Nat) :
   exact equal_trans (mul_congr (pow_neg_mul_pow S hc) (equal_refl _)) (one_mul_equal _)
 
 /-- **Γ with a rate c, for every number s > 0**: the area under t^(s−1)·e^(−ct) from 0 out to infinity. -/
-def gammaRateOfNumber : Bracket Rat :=
+def gammaRateOfNumber : Bracket α :=
   (scaledOutward (powOfNumber c hc (neg S)) (expOfNumber_nonneg _)
     (gammaOutward S (zero_le_of_above hσ0 hσ) hσ0 hσ (le_wholeAbove S)) (gammaRateStep S hσ0 hσ hc)
     (gammaRateStep_equal S hσ0 hσ hc)).toInfinity

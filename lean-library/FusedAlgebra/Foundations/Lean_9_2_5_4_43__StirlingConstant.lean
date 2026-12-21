@@ -413,6 +413,7 @@ theorem two_pi_hi_pos (i : Nat) : 0 < (scale 2 (pi (α := α))).hi i := by
     exact OrderedFieldFacts.mul_pos (OrderedFieldFacts.ofNat_pos _) (OrderedFieldFacts.inv_pos.mpr (OrderedFieldFacts.ofNat_pos _))
   exact OrderedFieldFacts.mul_pos (by constructive_linarith) (OrderedFieldFacts.lt_of_lt_of_le h0 p)
 
+attribute [local instance] OrderedFieldFacts.decLtOfDecLE in
 /-- **Stirling's constant from Wallis ratio bounds**: if, along whole numbers n = N k ≥ k + 1, every Wallis ratio
     w(n) = 16ⁿ·(n!)⁴/(n·((2n)!)²) is at least π and at most (1 + 1/(k + 1))·π, then e^(2C) = 2π, that is,
     C = log √(2π). Both routes of rung 4 (through Gamma and through Wallis' sine areas) end here. -/

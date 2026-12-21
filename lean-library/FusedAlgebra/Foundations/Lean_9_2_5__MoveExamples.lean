@@ -623,12 +623,12 @@ example := Moves.Limits.StirlingRemainder.gap_run_above (α := Moves.Fraction) 0
 
 -- move: yield middle moment bound by completed square | query | candidate | Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square
 -- Example (n = 0, λ = 1): 2·M₁ ≤ M₀ + M₂ for the bell's moments, the area under e^(−u²)·(1 − u)² never below 0.
-example := Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square 0 (l := 1) (by decide)
+example := Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square (α := Moves.Fraction) 0 (l := 1) (by decide +kernel)
 
 -- move: yield close antiderivative of reciprocal | query | candidate | Moves.Limits.WallisSinePowers.yield_close_antiderivative_of_reciprocal
 -- Example (setting: G(s) = 1 + s², whose rate is 2s): the reciprocal 1/(1 + s²) has rate −2s/(1 + s²)², the rule behind the
 -- half-angle walk of the quarter circle; here its use on the angle rate 2/(1 + s²).
-example := Moves.Limits.WallisSinePowers.close_halfAngleRate (α := Rat)
+example := Moves.Limits.WallisSinePowers.close_halfAngleRate (α := Moves.Fraction)
 
 -- move: yield power sum monotone in argument for nonnegative coefficients | query | candidate | Moves.Limits.SinhOverArgument.yield_power_sum_monotone_in_argument_for_nonnegative_coefficients
 -- Example (setting: coefficients (1 − (−1)^(k+1))/(k+1)!, the series of sinh z / z): the power sum rises with z,
@@ -638,7 +638,8 @@ example := @Moves.Limits.SinhOverArgument.odd_part_cross_le
 -- move: yield area to infinity within dominating area to infinity | query | candidate | Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
 -- Example (setting: the remainder of Watson's lemma, held by the error curve K·t^(λ+N−1)·e^(−xt)): its area out to
 -- infinity lies between minus and plus K·x^(−(λ+N))·Γ(λ+N), rung 7 of the Lee–Yang bound ladder.
-example (W : Moves.Limits.WatsonError.LaplaceExpansionSetting Rat) (F : Moves.Limits.WatsonError.HalfLineCurve) (hF : W.Hugs F) :=
+example (W : Moves.Limits.WatsonError.LaplaceExpansionSetting Moves.Fraction)
+    (F : Moves.Limits.WatsonError.HalfLineCurve Moves.Fraction) (hF : W.Hugs F) :=
   Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
     (Moves.Limits.WatsonError.LaplaceExpansionSetting.remainder hF)
 
