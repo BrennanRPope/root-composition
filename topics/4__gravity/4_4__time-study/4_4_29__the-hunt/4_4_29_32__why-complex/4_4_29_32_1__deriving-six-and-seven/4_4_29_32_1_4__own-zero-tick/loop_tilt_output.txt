@@ -1,0 +1,22 @@
+== The turn left per loop, over one loop's angle ==
+  v = 0.001     polygon 5.000002e-07, formula 2 pi (gamma - 1) / 2 pi = 5.000004e-07
+  v = 0.01      polygon 5.000375e-05, formula 2 pi (gamma - 1) / 2 pi = 5.000375e-05
+  v = 0.1       polygon 5.037815e-03, formula 2 pi (gamma - 1) / 2 pi = 5.037815e-03
+  v = 0.5       polygon 1.547005e-01, formula 2 pi (gamma - 1) / 2 pi = 1.547005e-01
+  v = 0.9       polygon 1.294157e+00, formula 2 pi (gamma - 1) / 2 pi = 1.294157e+00
+  v = 0.99      polygon 6.088809e+00, formula 2 pi (gamma - 1) / 2 pi = 6.088812e+00
+  v = 0.999999  polygon 7.032204e+02, formula 2 pi (gamma - 1) / 2 pi = 7.061070e+02
+  at light's speed gamma is infinite, so the turn per loop has no finite value
+
+== Test 1, sign ==
+  the turn is backward, against the loop's own sense, so it reduces the angle swept: the muon's sign -> passes
+
+== Test 2, size from the theory's own speeds ==
+  at rest: change 0 (needed -7.88e-07) -> fails
+  at light's speed: change without limit -> fails
+  the speed that would give the needed change: 1.2554e-03 of light's (376 km/s)
+
+== Test 3, a tighter loop ==
+  v = 0.1, loop radius 1: turn per loop 3.165352682e-02
+  v = 0.1, loop radius 0.01: turn per loop 3.165352682e-02
+  the same for both sizes -> fails: a tighter loop at the same speed tilts it the same
