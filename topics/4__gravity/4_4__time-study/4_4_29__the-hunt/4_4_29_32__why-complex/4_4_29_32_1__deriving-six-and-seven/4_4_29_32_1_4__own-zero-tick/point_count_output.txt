@@ -1,0 +1,11 @@
+== P1: random fields of directions ==
+  2000 fields, shells of half-width 1 to 4: largest distance from a whole number 1.3e-13
+  counts seen: -15: 1, -14: 2, -11: 6, -10: 8, -9: 10, -8: 16, -7: 25, -6: 37, -5: 66, -4: 71, -3: 121, -2: 176, -1: 274, +0: 349, +1: 280, +2: 173, +3: 129, +4: 92, +5: 54, +6: 36, +7: 27, +8: 13, +9: 18, +10: 7, +11: 4, +12: 3, +13: 1, +14: 1
+  P1 passes
+
+== P2: hedgehogs ==
+  one hedgehog in the cell at the centre: shells 1..4 give 1.000000, 1.000000, 1.000000, 1.000000
+  a shell away from it (centred 10 cells off): -0.000000
+  outward hedgehog at x = -4 and inward one at x = +4:
+    shell round both (half-width 7): 0.000000
+    shell round the hedgehog only: 1.000000;  round the anti-hedgehog only: -1.000000
