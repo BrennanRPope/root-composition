@@ -202,7 +202,7 @@ theorem ones_compose (n : Nat) : (List.replicate n (1 : Nat)).foldr circ 0 = 2 ^
   | succ n ih =>
     rw [List.replicate_succ, List.foldr_cons, ih, circ_def]
     have : 1 ≤ 2 ^ n := Nat.one_le_two_pow
-    rw [Nat.pow_succ]; omega
+    rw [Nat.pow_succ]; constructive_linarith_cases
 
 /-! ## 5. Division: undoing the operation is grouping by a shared property -/
 

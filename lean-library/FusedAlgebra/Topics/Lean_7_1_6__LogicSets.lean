@@ -25,6 +25,7 @@
        disguise (decidable, Skolem/Mostowski).
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_1_6__LogicSets.lean; merged unchanged; no exact twins.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -59,12 +60,12 @@ theorem idem_defect (k a b : R) (ha : a * a = a) (hb : b * b = b) :
 /-- At k = −1 (OR) idempotents stay idempotent. -/
 theorem or_keeps_idem (a b : R) (ha : a * a = a) (hb : b * b = b) :
     circK (-1) a b * circK (-1) a b = circK (-1) a b := by
-  have h := idem_defect (-1) a b ha hb; grind
+  have h := idem_defect (-1) a b ha hb; constructive_arith
 
 /-- At k = −2 (XOR) idempotents stay idempotent. -/
 theorem xor_keeps_idem (a b : R) (ha : a * a = a) (hb : b * b = b) :
     circK (-2) a b * circK (-2) a b = circK (-2) a b := by
-  have h := idem_defect (-2) a b ha hb; grind
+  have h := idem_defect (-2) a b ha hb; constructive_arith
 
 /-- AND (the product, the corner cell) keeps idempotents for free. -/
 theorem and_keeps_idem (a b : R) (ha : a * a = a) (hb : b * b = b) :
@@ -82,7 +83,7 @@ theorem dist_on_idem (k a b c : R) (ha : a * a = a) :
     a * circK k b c = circK k (a * b) (a * c) := by
   have h := dist_defect k a b c
   have : k * a * b * c * (1 - a) = k * b * c * (a - a * a) := by constructive_ring
-  rw [ha] at this; grind
+  rw [ha] at this; constructive_arith
 
 /-- The absorption defect: a ◯[−1] (ab) = a + ab(1 − a). -/
 theorem absorb_defect (a b : R) : circK (-1) a (a * b) = a + a * b * (1 - a) := by
@@ -140,7 +141,7 @@ end Ring
 /-- On the integers: 1 ◯[k] 1 is a truth value exactly at k = −1 and k = −2. -/
 theorem bits_closed_iff (k : Int) :
     (circK k (1:Int) 1 = 0 ∨ circK k (1:Int) 1 = 1) ↔ (k = -2 ∨ k = -1) := by
-  unfold circK; constructor <;> intro h <;> omega
+  unfold circK; constructor <;> intro h <;> constructive_linarith_cases
 
 /-- n trues folded with OR give 1: [n]_q at q = 0. -/
 theorem fold_or_trues (n : Nat) : wpow (-1 : Int) 1 (n + 1) = 1 := by
@@ -164,55 +165,55 @@ theorem fold_xor_trues (n : Nat) : wpow (-2 : Int) 1 n = (n % 2 : Nat) := by
 
 /-- XOR's wall sits at 1/2: a fair key bit hides any message bit (Shannon's one-time pad).
     This is the library's `circK_wall` at k = −2, read as a truth value. -/
-theorem one_time_pad (m : Rat) : circK (-2) m (1 / 2) = 1 / 2 := by
-  have h := circK_wall (-2 : Rat) m (by decide)
-  have e : (-1 : Rat) / (-2) = 1 / 2 := by grind
+theorem one_time_pad (m : Moves.Fraction) : circK (-2) m (1 / 2) = 1 / 2 := by
+  have h := circK_wall (-2 : Moves.Fraction) m (by decide)
+  have e : (-1 : Moves.Fraction) / (-2) = 1 / 2 := by constructive_arith
   rw [e] at h; exact h
 
 /-! ## 3. Fuzzy logic: Hamacher's family on the landscape -/
 
 /-- A landscape law F_{p,q}(a, b) = (a + b + p·ab)/(1 − q·ab). -/
-def lens (p q a b : Rat) : Rat := (a + b + p * a * b) / (1 - q * a * b)
+def lens (p q a b : Moves.Fraction) : Moves.Fraction := (a + b + p * a * b) / (1 - q * a * b)
 
 /-- Hamacher's t-conorm with parameter γ (Hamacher 1978). -/
-def hamS (γ a b : Rat) : Rat := (a + b + (γ - 2) * a * b) / (1 + (γ - 1) * a * b)
+def hamS (γ a b : Moves.Fraction) : Moves.Fraction := (a + b + (γ - 2) * a * b) / (1 + (γ - 1) * a * b)
 
 /-- Hamacher's t-norm with parameter γ. -/
-def hamT (γ a b : Rat) : Rat := a * b / (γ + (1 - γ) * (a + b - a * b))
+def hamT (γ a b : Moves.Fraction) : Moves.Fraction := a * b / (γ + (1 - γ) * (a + b - a * b))
 
 /-- Odds: x/(1 − x). -/
-def odds (x : Rat) : Rat := x / (1 - x)
+def odds (x : Moves.Fraction) : Moves.Fraction := x / (1 - x)
 
 /-- Every Hamacher t-conorm is a landscape law, at p = γ − 2, q = 1 − γ. -/
-theorem hamS_is_lens (γ a b : Rat) : hamS γ a b = lens (γ - 2) (1 - γ) a b := by
+theorem hamS_is_lens (γ a b : Moves.Fraction) : hamS γ a b = lens (γ - 2) (1 - γ) a b := by
   unfold hamS lens
   have : 1 + (γ - 1) * a * b = 1 - (1 - γ) * a * b := by constructive_ring
   rw [this]
 
 /-- And they all sit on the line p + q = −1. -/
-theorem hamacher_line (γ : Rat) : (γ - 2) + (1 - γ) = -1 := by constructive_ring
+theorem hamacher_line (γ : Moves.Fraction) : (γ - 2) + (1 - γ) = -1 := by constructive_ring
 
 /-- γ = 1 is the probabilistic sum, the dial at k = −1 (no bend). -/
-theorem ham_one (a b : Rat) : hamS 1 a b = circK (-1) a b := by
-  unfold hamS circK; grind
+theorem ham_one (a b : Moves.Fraction) : hamS 1 a b = circK (-1) a b := by
+  unfold hamS circK; constructive_arith
 
 /-- γ = 2 is the Einstein sum (a + b)/(1 + ab): relativity's point (0, −1). -/
-theorem ham_two (a b : Rat) : hamS 2 a b = lens 0 (-1) a b := by
+theorem ham_two (a b : Moves.Fraction) : hamS 2 a b = lens 0 (-1) a b := by
   unfold hamS lens; grind
 
 /-- γ = 0 sits at (−2, 1), on the border parabola p² = 4q (a double wall). -/
-theorem ham_zero_cusp : hamS 0 = lens (-2) 1 ∧ (-2 : Rat) * (-2) = 4 * 1 := by
+theorem ham_zero_cusp : hamS 0 = lens (-2) 1 ∧ (-2 : Moves.Fraction) * (-2) = 4 * 1 := by
   refine ⟨?_, by constructive_ring⟩
   funext a b; unfold hamS lens; grind
 
 /-- The miss of a Hamacher t-conorm does not depend on γ:
     1 − S_γ(a, b) = (1 − a)(1 − b)/(1 + (γ − 1)ab). -/
-theorem hamS_miss (γ a b : Rat) (h : 1 + (γ - 1) * a * b ≠ 0) :
+theorem hamS_miss (γ a b : Moves.Fraction) (h : 1 + (γ - 1) * a * b ≠ 0) :
     1 - hamS γ a b = (1 - a) * (1 - b) / (1 + (γ - 1) * a * b) := by
-  unfold hamS; grind
+  unfold hamS; constructive_arith
 
 /-- **Hamacher is the dial on odds.** odds(S_γ(a, b)) = odds a ◯[γ] odds b. -/
-theorem hamS_odds (γ a b : Rat) (ha : 1 - a ≠ 0) (hb : 1 - b ≠ 0)
+theorem hamS_odds (γ a b : Moves.Fraction) (ha : 1 - a ≠ 0) (hb : 1 - b ≠ 0)
     (h : 1 + (γ - 1) * a * b ≠ 0) :
     odds (hamS γ a b) = circK γ (odds a) (odds b) := by
   unfold odds
@@ -220,34 +221,34 @@ theorem hamS_odds (γ a b : Rat) (ha : 1 - a ≠ 0) (hb : 1 - b ≠ 0)
   have hab : (1 - a) * (1 - b) ≠ 0 := by
     intro e
     have : (1 - a) * (1 - b) / (1 - b) = 0 := by rw [e]; constructive_linarith
-    have : (1 - a) * (1 - b) / (1 - b) = 1 - a := by grind
-    grind
+    have : (1 - a) * (1 - b) / (1 - b) = 1 - a := by constructive_arith
+    constructive_arith
   have s1 : hamS γ a b / ((1 - a) * (1 - b) / (1 + (γ - 1) * a * b))
       = (a + b + (γ - 2) * a * b) / ((1 - a) * (1 - b)) := by
-    unfold hamS; grind
+    unfold hamS; constructive_arith
   have s2 : circK γ (a / (1 - a)) (b / (1 - b))
       = (a + b + (γ - 2) * a * b) / ((1 - a) * (1 - b)) := by
     unfold circK
-    have e1 : a / (1 - a) = a * (1 - b) / ((1 - a) * (1 - b)) := by grind
-    have e2 : b / (1 - b) = b * (1 - a) / ((1 - a) * (1 - b)) := by grind
-    rw [e1, e2]; grind
+    have e1 : a / (1 - a) = a * (1 - b) / ((1 - a) * (1 - b)) := by constructive_arith
+    have e2 : b / (1 - b) = b * (1 - a) / ((1 - a) * (1 - b)) := by constructive_arith
+    rw [e1, e2]; constructive_arith
   rw [s1, s2]
 
 /-- De Morgan: Hamacher's t-norm is the mirror of its t-conorm, T(a, b) = 1 − S(1 − a, 1 − b). -/
-theorem hamT_mirror (γ a b : Rat) (h : γ + (1 - γ) * (a + b - a * b) ≠ 0) :
+theorem hamT_mirror (γ a b : Moves.Fraction) (h : γ + (1 - γ) * (a + b - a * b) ≠ 0) :
     hamT γ a b = 1 - hamS γ (1 - a) (1 - b) := by
   unfold hamT hamS
   have e : 1 + (γ - 1) * (1 - a) * (1 - b) = γ + (1 - γ) * (a + b - a * b) := by constructive_ring
-  rw [e]; grind
+  rw [e]; constructive_arith
 
 /-- On truth values every Hamacher t-conorm with γ ≠ 0 is OR. -/
-theorem hamS_bits (γ : Rat) (hγ : γ ≠ 0) :
+theorem hamS_bits (γ : Moves.Fraction) (hγ : γ ≠ 0) :
     hamS γ 0 0 = 0 ∧ hamS γ 0 1 = 1 ∧ hamS γ 1 0 = 1 ∧ hamS γ 1 1 = 1 := by
   unfold hamS
-  refine ⟨by constructive_linarith, by grind, by grind, ?_⟩
-  have : (1 : Rat) + 1 + (γ - 2) * 1 * 1 = γ := by constructive_ring
-  have h2 : (1 : Rat) + (γ - 1) * 1 * 1 = γ := by constructive_ring
-  rw [this, h2]; grind
+  refine ⟨by constructive_linarith, by constructive_arith, by constructive_arith, ?_⟩
+  have : (1 : Moves.Fraction) + 1 + (γ - 2) * 1 * 1 = γ := by constructive_ring
+  have h2 : (1 : Moves.Fraction) + (γ - 1) * 1 * 1 = γ := by constructive_ring
+  rw [this, h2]; constructive_arith
 
 /-! ## 4. Logic of the rungs: the fused exponent carries arithmetic -/
 

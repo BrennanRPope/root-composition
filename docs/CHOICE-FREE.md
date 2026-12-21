@@ -704,6 +704,12 @@ number on this page.
   `OrderedFieldFacts.div_lt_of_lt_mul` (a < b·c with c > 0 gives a / c < b). Steps that used core Lean's
   simplifier facts about fractions now finish with the ring prover; casts of whole numbers go through
   `OrderedFieldFacts.natCast_add`, `natCast_inj` and `natCast_pos`.
+- **Sets, logic, numerics, the formal logarithm and the jet solver** (493 → 420). The logic and sets page,
+  combinatorics, the numerical pages, differential geometry, Tate's formal logarithm and the jet solver moved to the
+  choice-free fractions and provers. A few theorems keep core Lean's fractions for now because their proofs read a
+  fraction's numerator and denominator (the gain-and-lose page's rational-root step, the fraction dial's count on
+  the sets-from-the-operation page) or rest on such a theorem (the numerical pages' gamma bounds). The built turns and the one-joint-zero page stay on core Lean's fractions for now: their proofs lean on
+  its simplifier facts in ways the provers do not yet cover.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.
