@@ -3338,6 +3338,31 @@ in the Standard Model the electron's whole charge comes from the weak and hyperc
 **What it could become.** If the smallest-turn reading followed from the axioms (a meeting as one short step of the
 walk, as rounds 49 and 51 read the tick), charge would rest on the clock, the shift and the slots alone.
 
+## Round 67: value against log ruler, the relativity reading (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: in relativity speeds compose by (u + v)/(1 + uv), and read on the log ruler, rapidity, boosts just add;
+in music, equal temperament works because pitch is read on a log scale, and pure ratios miss each other by a small
+gap, a comma. Are round 64's two readings of the hand the same pair, a value read raw and the same thing read on the
+log ruler, on the quarter-turn dial? And is the gap between them a clean comma?
+
+**The tests, fixed before computing (committed on their own before any result below).** Known: one radian and two
+ninths of a radian (targets); round 64's numbers (the lift reading gives one radian for the tick and 0.910 radians for
+the meeting of one third and two thirds; the element reading gives two ninths for the meeting and 1 − cos 1 for the
+tick); the Cabibbo angle, 12.96°, near the leptons' 12.73°. On the quarter-turn dial an element a has the log ruler
+τ = log(1 + i·a)/i, so meetings add their τ, as rapidities do; its turn part is the lift's angle.
+
+1. *V1, the same pair?* Pass as a restatement if round 64's lift reading is the turn part of τ and its element reading
+   is the value a, for every element: then the relativity reading names round 64's two readings and adds no number.
+2. *V2, one object, both numbers.* Take the value of a hand turned by an angle θ as its slope, tan θ, the quarter-turn
+   dial's counterpart of velocity tanh φ (fixed now; the alternatives sin θ and 1 − cos θ are listed for the record,
+   not as passes). Pass if the value of the one-radian tick is two ninths, or the log reading of the two ninths
+   meeting is one radian.
+3. *V3, the comma.* For a turn of two ninths of a radian, take the gap between the turn and its slope, tan(2/9) − 2/9.
+   Pass as a clean comma if the gap is a simple fraction (numerator and denominator at most 12) of a turn or of a
+   radian, to one part in ten thousand of its size.
+4. *Not a test:* the Cabibbo angle and the Koide near-misses were seen before this round; any match with them is noted
+   as a lead, not counted.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
