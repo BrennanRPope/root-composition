@@ -17,6 +17,7 @@ SHORT = {
     '2.4': 'set product =\ncross term', '2.5': 'Fourier', '2.6': 'speeds; wall =\nlight speed',
     '2.7': 'log reads back,\nerases nothing', '2.8': 'space stretches\nwith clocks', '2.9': 'values are\ncomplex',
     '2.10': 'two cells:\ntensor product', '2.11': 'a pull is\na meeting', '2.12': 'the undo',
+    '2.13': 'a meeting is\nthe operation', '2.14': 'meetings\ngroup', '2.15': 'meetings lose\nnothing',
     'C01': 'identity,\ngrouping', 'C02': 'lift: slopes\nmultiply', 'C03': 'one curved\ndial', 'C04': 'the wall\nabsorbs',
     'C05': 'y = mx + b', 'C06': 'order gap\nacross dials', 'C88': 'order-free\nslice', 'C96': 'one wall',
     'C10': 'velocity\naddition', 'C114': 'wall =\nlight speed', 'C122': 'speed\nruler', 'C27': 'no arrow\nalone',

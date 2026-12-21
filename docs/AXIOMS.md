@@ -466,6 +466,17 @@ not aimed at in round 69 and failed it (*Tested* below); it stays under review u
   the measurement's error; the tau, at 3477.47 against 3477.23 ± 0.23, is within its error. So the two numbers together
   miss even the family they were chosen for; each alone sits in its band.
 
+**Proposed wall inertia: proposed Dec 21, 2026; under review since Dec 21, 2026.** Not an axiom candidate for section 1
+in its present form: a modelling piece proposed in [round 79 of 4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md#round-79-giving-walls-energy-dec-21-2026-rests-on-the-proposed-wall-inertia-under-review),
+listed here so that every proposal under review is on one page.
+
+- **Proposed wall inertia (under review):** a wall between cells has a mass of its own, so the push of the pull on its
+  last link moves it. One number per wall, put in by hand. *What it would give:* the push on a wall and the balance of
+  pushes follow from the pull (rounds 79 and 80, checked numerically, not in Lean). *What it puts at risk:* the number
+  is chosen, not derived; it may come from round 72's reading of mass as a held level, if a wall's cell can hold a level,
+  which is round 25's open question (what holds a wall together). Rounds 79 and 80, and round 78's cell-shape result
+  through them, rest on it.
+
 ## 2. Core results: the story from the axioms up
 
 Each numbered heading below is a **core result**: something many other results build on, or a piece of mathematics or
@@ -898,7 +909,7 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   (untested).
 - **Three space dimensions: now from complex values** (Dec 2). The operation adds none (4.2.4, C46); complex values give
   1 + 3 (0.4.4 G3; C47), and complex values follow from the axioms with core results 2.11 and 2.13 to 2.15, which were axioms 6 and 7 until Dec 18, 2026 (C82).
-- **Axioms 6, 7b and 7c, the flagged readings: a pull is a meeting; meetings group; meetings lose nothing** (since the
+- **The two named readings of section 1, where axioms 6, 7b and 7c stood: ensemble additivity (behind 2.11) and meetings are combined picks (behind 2.13 to 2.15)** (history: axioms 6, 7b and 7c were the flagged readings a pull is a meeting, meetings group and meetings lose nothing, since the
   Dec 15 split, section 1; axiom 6's flag came off Dec 18, 2026, round 10 below, and 7b and 7c moved to core results 2.14 and 2.15 the same day). Before Dec 15, axioms 6 and 7 were "turns are multiplications by values" and "cells combine
   as a product" (added flagged, Dec 2, replacing "values are complex"); rounds 6 and 7 below derived both from
   the readings that are now axioms 2b, 2c, 6 and 7a to 7c, and the history follows. *Might come from:* axiom 7 from the log having neighbours, not places, so a pair's

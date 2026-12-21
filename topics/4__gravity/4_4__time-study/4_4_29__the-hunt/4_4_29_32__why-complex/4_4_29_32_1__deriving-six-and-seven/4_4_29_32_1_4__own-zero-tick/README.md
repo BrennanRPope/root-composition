@@ -2,9 +2,7 @@
 
 # Own-zero tick: does axiom 2 give axiom 6's tick part?
 
-> Brennan, Dec 4, 2026, 20:17 CT (quoted in the main chat): "I just reset my usage and only have 8 hours, so please do
-> your best to advance all projects". Earlier (Dec 3): "if we've identified something as central and not proven,
-> I think we can just keep working on it until we run into an answer."
+*Started Dec 4, 2026, under the project's practice of working on a central, unproven piece until it is settled.*
 
 **Adopted (Dec 5): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
 **Narrowed (Dec 18, 2026): the pull's straight-line part is proved (rounds 5 and 6); the
@@ -129,9 +127,9 @@ as a value with one zero. A frame's last two entries are a record. Does that clo
 
 ## Round 2: does anything already in hand make a pull linear?
 
-> Coordinator relay, Dec 5, 02:50: try to force it from rules already in hand, axiom 7's meetings, every record being a
-> value, or the light-speed wall, and see whether a cubic pull breaks any of them. At 02:51 Brennan swapped axiom 7 to
-> rest on four rules ("Swap it"), so meetings that group and lose nothing are now in hand.
+*The aim (Dec 5, 2026):* force it from rules already in hand, axiom 7's meetings, every record being a value, or the
+light-speed wall, and see whether a cubic pull breaks any of them. The same day axiom 7 was changed to rest on four
+rules, on the maintainer's decision, so meetings that group and lose nothing are now in hand.
 
 ![Three panels: a cubic pull staying inside the wall, a built pull riding it, a strength-2 pull blowing up](figures/pull_meeting.png)
 
@@ -160,9 +158,9 @@ strength 1, splits the bump into two that ride the wall exactly. Right: strength
 
 ## Round 3: can "a pull is a meeting" be derived?
 
-> Coordinator relay, Dec 5, after Brennan's "Both" to waiting on the clock flag: clear axiom 6's remaining flag
-> on the clock part from the operation and existing axioms, in Lean, and ask before any axiom change. The "two-part
-> value" part of that flag was already settled in round 1; what's left is the reading that a pull is a meeting.
+*The aim (Dec 5, 2026):* clear axiom 6's remaining flag on the clock part from the operation and existing axioms, in
+Lean, with any axiom change left to the maintainer. The "two-part value" part of that flag was already settled in round
+1; what's left is the reading that a pull is a meeting.
 
 12. **Built by the operation: yes, but that's the old axiom 7.** If every value a cell computes had to be built by the
     operation from what it reads, the pull would be a meeting at once (`built_linear`). That was axiom 7's floor before
@@ -186,9 +184,8 @@ linear in the differences, which is the same open question as "rates or phases?"
 
 ## Round 4: rates or phases?
 
-> Coordinator relay, Dec 5, 04:23: take AXIOMS.md's open "rates or phases?" next, under the standing rule to keep
-> working on what's central and unproven: show from the operation and axioms 1 to 3 that axiom 3's agreement is linear
-> in the differences, or that it can't be.
+*The aim (Dec 5, 2026):* take AXIOMS.md's open "rates or phases?" next, as central and unproven: show from the
+operation and axioms 1 to 3 that axiom 3's agreement is linear in the differences, or that it can't be.
 
 16. **Do the rules pick a form? No.** A sync that pulls each clock's rate toward its neighbours', linearly, keeps the
     frame's own zero, runs backwards exactly and favours neither neighbour (checks.py), as Kuramoto's sine sync of
@@ -213,10 +210,9 @@ reading itself: that is still round 3's independence result.
 
 ## Round 5: no signalling makes a pull linear (Dec 17, 2026)
 
-> Brennan, Dec 17, 2026: "Let's fix the physics models so they don't use axioms chosen so known physics comes out",
-> then "Keep pushing on all open threads". The physics ledger
-> ([PHYSICS-WITHOUT-TUNING.md](../../../../../../../docs/PHYSICS-WITHOUT-TUNING.md)) listed axiom 6's linearity as a
-> reading chosen to fit, with Gisin's no-signalling argument as the plain principle that could replace it.
+*The aim (Dec 17, 2026):* physics models should not use axioms chosen so that known physics comes out. The physics ledger
+([PHYSICS-WITHOUT-TUNING.md](../../../../../../../docs/PHYSICS-WITHOUT-TUNING.md)) listed axiom 6's linearity as a
+reading chosen to fit, with Gisin's no-signalling argument as the plain principle that could replace it.
 
 **Result. A pull that can't be used to send a signal is a straight line, proved in core Lean with whole numbers, and
 with no pull at rest it is linear. The cubic pull that rounds 2 and 3 couldn't rule out sends a signal. So no
@@ -247,8 +243,6 @@ one steering pair on the product in Lean would make axiom 6's linearity a conseq
 its flag be proposed for retirement, with the maintainer's approval.
 
 ## Round 6: steering built on two cells (Dec 17, 2026)
-
-> Brennan, Dec 17, 2026, to "Should the proof that could clear axiom 6's flag get started?": "Yes."
 
 **Result. Round 5's one assumption is now built. One shared record of two cells, read far away in two frames, leaves
 this cell in two collections with the same mix, and the displacements they carry are {c, c} and {c + 1, c − 1}. A
@@ -288,9 +282,6 @@ the build of a pull from meetings with the neighbours stays flagged with these t
 
 ## Round 7: the three reading rules (Dec 18, 2026)
 
-> Brennan, Dec 18, 2026, to "Should I start deriving the three reading rules that axiom 6's proof still assumes?":
-> "Start it"
-
 **Result. All three reading rules now follow from plainer starting points, in core Lean with whole numbers and no
 appeal to choice. The update after a far reading comes from records adding up and a far reading touching only the far
 cell. "Each member is pulled by its own reading" comes from totals adding over side picks (axiom 1b). And "the
@@ -328,14 +319,10 @@ rests on a plainer one: that a cell's mix, Σ v vᵀ, is everything here that a 
 touches only the far cell (locality on unlinked records, axiom 3a since Dec 18, 2026); and no signalling as a principle (used directly, not through
 C98, which leans on axiom 6, so nothing goes round in a circle). Those are smaller and single-purpose. The first could
 become a derivation from axiom 2's own zero (the mix as what a frame keeps), the second is the shape of a meeting of
-two, and the third is *nothing outruns the wall*. The three rules came off axiom 6's flag on Dec 18, 2026 (Brennan:
-"Take them off"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)),
+two, and the third is *nothing outruns the wall*. The three rules came off axiom 6's flag on Dec 18, 2026 (on the maintainer's decision; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)),
 so the flag now covers only why a pull is built from meetings with the neighbours.
 
 ## Round 8: why a pull is built from meetings with the neighbours (Dec 18, 2026)
-
-> Brennan, Dec 18, 2026, to "Should I start on why a pull is built from meetings, the last part of axiom 6's flag?":
-> "Start on it"
 
 **Result. The last flagged piece of axiom 6 follows from three principles that each do one job, in core Lean, whole
 numbers, free of choice. Locality says a cell's pull reads only itself and its two neighbours. Own zero (axiom 2) makes
@@ -377,9 +364,6 @@ record. On dial k the same argument would run on the lift, where a meeting is a 
 untested here.
 
 ## Round 9: no signal on the pair, built from a shared record (Dec 18, 2026)
-
-> Brennan, Dec 18, 2026, to "Should I build no signal on the pair first, or ask about axiom 6's flag now?": "Build
-> that step first"
 
 **Result. Round 8's one assumed principle is now built, the way round 6 built the single displacement. One shared
 record of the two neighbours and a far cell, with two far frames, gives a midpoint at every rest and in every
@@ -423,8 +407,7 @@ record. Round 8's three separate comparisons are gone (one proof per fact).
 **What it still rests on, and what it could become.** Locality (axiom 3a since Dec 18, 2026), axiom 2's own zero, and no signalling
 through one shared record: the same principle rounds 5 to 7 already rest on, now with no special version for the pair.
 The record's four joint values are two neighbours each one step up or down; larger steps are the whole-number a and b.
-On dial k it holds with readings counted in steps (round 12). **Axiom 6's flag came off** on this (Dec 18, 2026, Brennan: "Yes, it should come
-off"), and C121 now says the meeting reading follows once no far reading may signal
+On dial k it holds with readings counted in steps (round 12). **Axiom 6's flag came off** on this (Dec 18, 2026, on the maintainer's decision), and C121 now says the meeting reading follows once no far reading may signal
 ([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 ## Round 10: no signalling from locality (Dec 18, 2026)
@@ -509,14 +492,13 @@ into locality (Dec 18, 2026: "Read it into 3a"), so axiom 3a is now read on reco
 
 **What it still rests on, and what it could become.** Axiom 6's pull now rests on own zero (2b), locality (3a) read on
 the record, counting by members (1b), and one small piece: an empty slot reads nothing. That piece is plain to state
-and does one job, and since Brennan's "Read it into 3a" it is part of locality read on records. So no signalling is
+and does one job, and since the maintainer's decision to read it into 3a it is part of locality read on records. So no signalling is
 no longer a separate assumption: axiom 6 rests on 2b, 3a and 1b, and it moved to the core results as 2.11 on
-the word (Dec 18, 2026: "Merge it"). On dial k it holds with readings counted in steps (round 12).
+the maintainer's decision (Dec 18, 2026). On dial k it holds with readings counted in steps (round 12).
 
 ## Round 12: axiom 6 on every dial (Dec 18, 2026)
 
-> Brennan, Dec 18, 2026: "you just mentioned it hasn't been tested with the dial K, and I'm curious ... why
-> you mentioned that", then "Yeah, let's check it."
+*The aim (Dec 18, 2026):* the derivation had been tested on dial 0 only; check it on every dial k.
 
 **Result. The derivation holds on every dial, by one argument, as long as readings count the dial's own steps. On
 dial k the whole numbers are the multiples of a step g under the dial's operation, and those add their counts
@@ -749,7 +731,8 @@ The question: rounds 16 to 18 work on a line, where a cell has two neighbours. S
 2.9), so a cell has six. Does the floor still allow strength 1?
 
 **Result. No. In three directions the floor asks 0 ≤ 3n ≤ 1, so no whole-number pull passes, and axioms 3b and 3c
-together need a fraction strength of at most 1/3 per link (`three_dims_whole_no_pull`). That is the leapfrog stability
+together need a fraction strength of at most 1/3 per link (`three_dims_whole_no_pull`; proved for the
+checkerboard mode, and that it is the worst mode is the standard result, not proved here). That is the leapfrog stability
 bound (the CFL condition) in three directions. It also answers round 17: below that edge the floor leaves room for a
 mass, for example a pull of 1/4 per link with a kind spring of 1 (`dims_mass_window`, `three_dims_room_for_mass`).
 So round 16's strength 1 is a property of a line, the marginal edge of the window there, not a prediction.**
@@ -1100,7 +1083,7 @@ with enclosures every wall is shared, so each region is held by its neighbours. 
 and shapes by itself? And do small held shapes pack into larger ones, in levels, the way a snowflake's
 six-fold pattern repeats at larger scales ([intuitions, Dec 20, 2026](../../../../../../../docs/INTUITIONS.md))?
 
-**Result. The packing picks equal sizes and, on a plane, hexagons, with no new number; it does not yet pick a scale or
+**Result. Under an assumed settling rule, the packing picks equal sizes and, on a plane, hexagons, with no new number; it does not yet pick a scale or
 build levels. With walls shared, a wall settles where the total rest rate of its two neighbours is least, and for two
 boxes on a line that is the middle: 1/a + 1/b with a + b fixed is least at a = b (the two-variable mean inequality,
 already proved in the repo, `four_mul_le`). Among tiles that fill the plane at equal area, the hexagon is lightest:
@@ -1314,7 +1297,7 @@ whole turns are finite. Do the theory's pieces give the eight in some limit, and
 more continuously, be what supplies them ([intuitions, Dec 20, 2026](../../../../../../../docs/INTUITIONS.md))? The
 quarks stay a later layer; this round only asks what the pieces allow.
 
-**Result. Yes, with one ingredient the leptons also lack, and only with a finer grain. Counting exactly, with whole
+**Result. The count fits, as it must for any three-part complex value, with one ingredient the leptons also lack, and only with a finer grain. Counting exactly, with whole
 numbers ([gluons.py](gluons.py)): turns of space on a three-part value give 3 small turns; hops around a triangle of
 members, or different ticks alone, give 2; but any of these together with one tick difference between members (one
 member ticking ahead of another, a complex phase) give 8, all of colour's small turns. Whole turns of a three-part
@@ -1363,7 +1346,7 @@ chosen but "the smallest": allow denominators 2, 3, 4, 5 in turn and see which t
 not whole turns, as round 21 let the whole quaternions pick the sixth turn. Then check the picked turns against
 colour's eight and the three lepton masses.
 
-**Result. The grain picks itself, and it picks the tetrahedron again; it gives colour's eight but not the lepton
+**Result. Under the rule smallest denominator first, the grain picks the tetrahedron again; it gives colour's eight but not the lepton
 masses. With halves nothing new appears (the halves are already the whole quaternions). Four parts get new turns first
 with thirds, and the first of them, (1 + 2i + 2j)/3, multiplies exactly like the tetrahedron's dihedral turn of round
 29 (`third_grain_turn_is_dihedral`), so it never repeats. Two parts get no new turns before fifths
@@ -1482,7 +1465,8 @@ three slots are passed round in a circle (`triple_form_cycles`) and doesn't see 
 14 of them alone (round 32's symmetries), and 8 of those keep e7 (colour) ([triality.py](triality.py)). Each slot
 carries the same singlet and triplet, so there are three copies. Maps on the three triplets that colour leaves alone
 number 18; cycling leaves 6 of those alone, and 3 are mass maps. Such a map's three masses are always
-a(1 + r cos(δ + k·120°)), k = 0, 1, 2: Koide's form came out without being put in. But the map has three free
+a(1 + r cos(δ + k·120°)), k = 0, 1, 2: Koide's form, which is the general form of any three numbers, so it is no
+constraint by itself. The map has three free
 numbers, so any three masses fit, and the leptons' r = √2 and δ = 12.73° are not picked.**
 
 ![Left: the three slots of Re((xy)z), passed round with nothing changed, each carrying a singlet and a triplet. Middle:
@@ -1937,7 +1921,7 @@ stopping another; whether that also picks the 15° tables is open, and it is whe
 
 ## Round 42: harmonics (Dec 20, 2026)
 
-The question: the leptons' Koide phase, 12.73°, sits 2.27° below round 35's 15°. A hunch from the maintainer is that
+The question: the leptons' Koide phase, 12.73°, sits 2.27° below round 35's 15°. A working conjecture is that
 the gap looks like harmonics. A known lead points the same way: the phase is very close to 2/9 of a radian, noted in
 the Koide literature (Brannen 2006). Does the theory's own rhythm, its turns and the angles it has produced, give a
 harmonic that lands on 12.73°, or a 2/9 phase, with nothing chosen by hand?
@@ -2361,7 +2345,7 @@ open. A derivation of the ninth, for instance a radian shared equally among the 
 numbers, would turn 2/9 from a fit into a result and predict the tau's mass to 0.01%. If the down-type quarks' near
 one-step phase survives better quark masses, a single step per hop for them would be the next thing to explain.
 
-## Round 49: deriving the ninth (Dec 20, 2026)
+## Round 49: deriving the ninth (Dec 20, 2026; its one radian per tick rests on proposed axiom 8, under review)
 
 The question: round 48 read the leptons' phase as two steps of a ninth of a radian, with the two derived (a meeting's
 two orders) and the nine not. Can the ninth come from round 44's nine-part numbers, for instance as one radian shared
@@ -2441,7 +2425,8 @@ and the tau's mass](figures/radian_tick.png)
     (page 9.2.5.4.1; cos(2/3) to six places, round 47). That the series and the compounded product agree is standard
     and not proved here.
     *Picture:* the middle panel.
-203. **What it fixes.** With the ninths of round 49 (derived) and the two orders of round 37 (derived), the hop
+203. **What it fixes.** With the ninths of round 49 (a lemma, with the sharing read in) and the two orders of round 37 (derived up to the
+    reversal of one turn, a reading; see Forced fit), the hop
     between generations turns by 2/9 of a radian, the leptons' phase to within its measured band, and the tau's mass
     follows to within its error. The radian also gets one place in the theory, joining the turn to the log ruler that
     rounds 42 and 43 found the phase needs.
@@ -2472,9 +2457,10 @@ three rounds that point to it stay as a lead: the leptons' phase needs exactly o
 **The plain picture.** Round 50's proposal put a number in the axiom: one radian. Reworded, the axiom holds no
 number: in one tick the tip of a cell's hand walks as far as the hand is long. The tick is many small meetings at the
 quarter-turn, each nudging the tip across by a small share of the arm, the shares adding up to one arm. Where the hand
-ends up is one radian, so the radian comes out of the rule instead of being put in.
+ends up is one radian by the radian's definition (arc equal to radius): the rule restates the number without writing
+it.
 
-**Result. The radian falls out: 64 small meetings walking one arm's length point the hand in a direction whose
+**Result. The radian comes out as a limit: 64 small meetings walking one arm's length point the hand in a direction whose
 cosine is inside cos 1's bracket, 0.5403 to 0.5404, with the arm stretched by under 0.8%
 (`tangent_walk_lands_on_cos_one`, choice-free, whole numbers only), and finer meetings close in on one radian as a
 constructive real ([tick_walk.py](tick_walk.py)). Rounds 48 and 49 still follow: nine shares of the turn and a hop of
@@ -2509,7 +2495,7 @@ until a check the rule was not aimed at passes; rounds 20 to 23 and the quarks a
 and the leptons' phase, 2/9 of a radian, and the tau's mass would follow from it with rounds 37, 48 and 49.
 ## Round 52: the generations on a sphere (Dec 20, 2026)
 
-The question: a hunch from the maintainer is that the leptons live on the surface of a sphere. Read the three
+The question: a working conjecture is that the leptons live on the surface of a sphere. Read the three
 square-root masses as one arrow; dropping the overall scale puts it on a sphere, and Koide's 2/3 puts it on one circle
 of that sphere, 45° from the diagonal, with the phase as the position on the circle. Does the theory put the
 generations on that circle by itself, rather than through Koide?
@@ -2765,7 +2751,7 @@ family's moving and staying parts and be tested against these two ranges. That i
 the rule for how charge enters would have to be fixed from the theory before the comparison, with the two targets
 already known and said so.
 
-## Round 57: deriving the charges (Dec 20, 2026)
+## Round 57: the charges from three slots (Dec 20, 2026; adapted)
 
 The question: the quark families sit apart (round 55), so anything that places them has to tell up-type from
 down-type quarks; a quark's charge would. Can the theory derive the charges?
@@ -2788,8 +2774,8 @@ down-type quark's −1/3 and the up-type quark's +2/3, and quarks come in three 
    colourless state of charge 0, three coloured states of charge −1/3, three coloured of −2/3 (whose opposites have
    +2/3, the up-type quark's charge), and one colourless state of −1. Any other count or charge fails.
 
-**Result. The rules pass: the three colour slots give the known charges and colour counts, a known pattern derived
-here.** Of the eight fillings, one is empty (charge 0, colourless: the neutrino's charge), three fill one slot (−1/3,
+**Result. The rules pass: the three colour slots give the known charges and colour counts, a known pattern reproduced
+here with the slots, the adding of charge and the unit put in (adapted, not derived).** Of the eight fillings, one is empty (charge 0, colourless: the neutrino's charge), three fill one slot (−1/3,
 three colours: the down-type quark's), three fill two (−2/3, three colours: the opposite of the up-type quark's +2/3)
 and one is full (−1, colourless: the electron's) (`slot_fillings_by_size`, [charges.py](charges.py)). That the
 coloured states are exactly the ones with a fraction of a charge follows from the shift leaving only the empty and full
@@ -2819,7 +2805,7 @@ one full triangle (−1, electron, colourless)](figures/charges.png)
     derived number that tells them apart (round 58).
 
 **Misses kept.** *The targets were known.* The charges 2/3 and 1/3 and the colour counts were known before the rules
-were fixed, and the pattern is known physics, so this is a derivation of a known pattern, not a prediction.
+were fixed, and the pattern is known physics, so this reproduces a known pattern, not a prediction.
 *Readings and an assumption.* That a state is a filling of the colour slots, and that a filling of two slots is the
 anti-up-type quark rather than the up-type quark, are readings; that charge adds over the slots is assumed. *Not a
 generation:* no handedness, no weak charge, nothing about which generation or about mass.
@@ -3315,7 +3301,7 @@ does in the Standard Model. Built one slot at a time, each step a third of a tur
 counted up the helix instead of round the circle, a filling's turn is its number of filled slots in thirds: it adds
 outright, wraps round the circle to the centre's turn, and the full filling is exactly one whole turn
 (`helix_turn_adds_and_wraps_to_centre`, [charge_turn.py](charge_turn.py)). So the electron's charge is the turn's own
-unit, up to its sign, rather than a measured number.
+unit, up to its sign, under the smallest-turn choice, rather than a measured number.
 
 ![Left: the centre's turn round a circle at three places, each holding two charges a whole unit apart; right: a helix
 rising one third of a turn per filled slot, empty at 0, one slot at −1/3, two at −2/3, full at −1 one whole turn
@@ -3584,7 +3570,7 @@ power D − 1 in D dimensions (lattice Green's functions).
    source, its conservation, the neighbour pull, the steady state, superposition, three dimensions, the force on a
    second charge as charge times field, and the coupling constant.
 
-**Result. The inverse square falls out of the theory's own pieces once space is a three-dimensional grid: a conserved
+**Result. The inverse square is Gauss's law on the theory's grid once space is three-dimensional: a conserved
 charge spread by the neighbour pull settles into a field whose flux through every shell is the whole charge, exactly,
 so the field falls as one over the distance squared. The three directions come from core result 2.9, but laying the
 pull out on a grid of them is a reading; the coupling constant is measured, and the force on a second charge is a
@@ -3911,7 +3897,7 @@ charge's size to the turn's, and with it the coupling constant's form.
 
 ## Round 75: how energy is stored in matter (Dec 21, 2026)
 
-The question: where does a piece of matter keep its energy, in the theory's own terms? The maintainer's picture is a
+The question: where does a piece of matter keep its energy, in the theory's own terms? A working picture is a
 planetary system in a moving equilibrium: something going round and round, steady, never settling and never running
 down. Two candidates from the pieces so far: the stretched springs of the field round a held count (rounds 70 and
 71), and the steady turning of a cell's clock hand (axiom 2's own zero turning, with a mass slowing its clock, round
@@ -3964,7 +3950,7 @@ small nudges to the cells always stays one turn, under large nudges it can chang
      *Picture:* the single green bar.
 
 **The readings, marked (W3).** *Mass as a held clock level:* round 72, resting on pages 4.4.29.18 and 4.4.29.25
-(energy slows clocks). *Rest energy as a steady turning:* the maintainer's moving-equilibrium picture, here a reading:
+(energy slows clocks). *Rest energy as a steady turning:* the moving-equilibrium picture (docs/INTUITIONS.md), here a reading:
 the clock hand turns steadily (axiom 2's own zero; how far per tick is proposed axiom 8, under review). *Energy
 proportional to the turning rate (E = hf), and the size of its unit:* not derived; Planck's constant is measured, as
 the coupling is. *The whole-step protection:* derived (W2's rerun) for a kept circulation.
@@ -4239,7 +4225,7 @@ energy the pattern releases goes into the wall's motion instead of into ringing.
 fully derived, and with it round 77's split would be decided by rest energy, toward the densest packing, under the
 levels assumption. A boundary-fitted computation of the two close-packed cells' lowest rates would settle T3 (ii).
 
-## Round 79: giving walls energy (Dec 21, 2026)
+## Round 79: giving walls energy (Dec 21, 2026; rests on the proposed wall inertia, under review)
 
 The question: round 78 found that a wall stepped by hand takes none of the energy its box's pattern gives up, so the
 push on a wall, and with it the settling rule, still rested on a wall's own response. What would let a wall take up
@@ -4338,7 +4324,7 @@ than one pattern might settle by itself. The other is round 25's question, what 
 whether its inertia is a held level. With the push now following from the pull (checked numerically), round 78's cell-shape result rests on the proposed
 inertia and the levels picture, not on an assumed settling rule.
 
-## Round 80: why the wall never settles (Dec 21, 2026)
+## Round 80: why the wall never settles (Dec 21, 2026; rests on the proposed wall inertia, under review)
 
 The question: round 79's free wall swings about the balance point forever. Why doesn't it settle, and can it settle by
 itself on the theory's tick, with no friction put in?
@@ -4449,7 +4435,7 @@ of the wall and its boxes, like a drum skin's note, not a particle with a mass o
 **What it could become.** The settling question needs a wall model that keeps energy exactly at cell crossings: a
 wall that moves one whole cell at a time and pays for each step from its own energy of motion would do it, and the
 theory's whole cells suit it. With that, S1 to S3 can be rerun as fixed. The swing itself is the nearest thing here to
-the maintainer's hunch of a particle in the never-settling wall: a mode that rings at a fixed rate. In the bag model of
+the working conjecture of a particle in the never-settling wall: a mode that rings at a fixed rate. In the bag model of
 hadrons (MIT, 1974), quarks are held in a bag whose wall balances their pressure, as round 79's wall does, and the bag
 has breathing modes much like this swing. That is the closer analogue, and it would be the place to look next.
 
@@ -4471,8 +4457,10 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 
 - **Tuned:** no number. Round 35 chose three readings knowing that a hop of size √2 was wanted: the hop between
   generations is both orders of two turns added (the symmetric, Jordan, product), each generation carries one
-  tetrahedral turn about its own axis, and the mass table is built from pair terms. Round 37 derived the first from
-  axiom 1's pair pick (`pair_term_is_both_orders`). Round 39 derived three different axes from the cycle between
+  tetrahedral turn about its own axis, and the mass table is built from pair terms. Round 37 derived the first's
+  symmetry in the two orders from axiom 1's pair pick (`pair_term_is_both_orders`), but not the reversal of one turn
+  that the hop uses: round 35 meets a with the reverse of b (ab̄ + b̄a, `tetrahedral_turns_meet_at_right_angles`), while
+  round 37's pair term meets a with b and gives a stay of 2a², not 2. That reversal is a fourth reading, still chosen. Round 39 derived three different axes from the cycle between
   generations taken as a whole turn, but those tables are the 30° kind (`cycle_orbit_trace_cube`); the 15° tables
   still need turns of mixed orientation, chosen; round 40 found the tetrahedron's mirrors don't pick them
   (`no_mirror_keeps_a_table`, `mixed_tables_have_no_symmetry`); and the mass table from pair terms remains a reading. Round 45 derived
@@ -4486,6 +4474,12 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - **Where it broke:** the quotient fits by construction; the phase, which nothing aimed at, comes out 15° against
   12.73°, so the electron is massless and the tau is 13.9 times the muon instead of 16.8. The flag stays until the
   two remaining readings (generations as the slots, one-step words) are derived, and the phase still misses.
+- **Rounds 47 to 51 (the radian tick; rests on proposed axiom 8, under review):** *tuned:* no number, but four choices
+  were made with the leptons' phase, two ninths of a radian, already known (round 42): the radian as the tick's unit
+  (one arm walked), the tick shared over nine points, one share per order of a meeting, and two shares per hop.
+  *Against:* the charged leptons' phase band. *Where it broke:* round 69 froze the chain into one rule and scored it on
+  data it was not built on: both quark families and the neutrinos' ratio of splittings miss, and with Koide's quotient
+  held at exactly two thirds the muon-to-electron ratio misses by about one part in a hundred thousand.
 - **Round 59 (rests on proposed axiom 8, under review):** *tuned:* no number; one reading, the electron's tick as the
   meeting of its two quark-shaped pieces (shares one third and two thirds), chosen knowing the target 2/9.
   *Against:* the charged leptons' phase band. *Where it broke:* not yet; the number lands in the band by
