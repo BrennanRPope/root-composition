@@ -241,6 +241,9 @@
      pick of j(3 − j)/9 across (`complementary_pieces_meet`), which is 2/9 for both quark splits and 0 for the empty
      and full one (`complementary_pair_picks`). Read as the electron's tick, that walks 2/9 of the arm; the reading is
      new, so it is flagged as a forced fit.
+  BA. Round 62 (with the axiom 8 proposal, on a branch). Two gears: a quarter-turn gear and a third-turn gear turning
+     together reach twelve positions, each from exactly one pair of gear positions (`two_gears_reach_twelve`), and
+     their clicks differ by one twelfth of a turn (`gear_clicks_differ_by_a_twelfth`).
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3899,6 +3902,27 @@ j = 0, 1, 2, 3 is 0, 2, 2, 0. -/
 theorem complementary_pair_picks : [0, 1, 2, 3].map (fun j : Nat => j * (3 - j)) = [0, 2, 2, 0] := by decide
 
 end QuarkPhase
+
+/-! ## BA. Round 62: two gears (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+A gear that clicks a quarter turn and a gear that clicks a third, turning together. -/
+
+section TwoGears
+
+/-- **Two gears reach twelve places.** Plain words: let one gear click a quarter of a turn and the other a third, and
+count n clicks of each; the pair of places (n mod 4, n mod 3) runs through all twelve pairs before it repeats, each
+once, because 4 and 3 share no factor. So the two gears together mark twelve places 30° apart. Formally: the map
+n ↦ (n mod 4, n mod 3) on 0, …, 11 hits each of the twelve pairs exactly once. -/
+theorem two_gears_reach_twelve :
+    ((List.range 4).flatMap fun a => (List.range 3).map fun b => (a, b)).all
+      (fun p => decide (((List.range 12).filter fun n => decide ((n % 4, n % 3) = p)).length = 1)) = true := by
+  decide
+
+/-- **The two clicks differ by a twelfth.** Plain words: a quarter turn less a third of a turn is minus a twelfth, so
+one click forward on the quarter gear and one back on the third gear moves by one twelfth of a turn, 30°: the two
+gears' clicks make the twelve-place clock's click. Formally, in twelfths of a turn: 3 − 4 = −1. -/
+theorem gear_clicks_differ_by_a_twelfth : (3 : Int) - 4 = -1 := by decide
+
+end TwoGears
 
 end OwnZeroTick
 
