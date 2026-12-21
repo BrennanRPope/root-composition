@@ -158,6 +158,35 @@ theorem Coprime.pow {k l : Nat} (m n : Nat) (H : Coprime k l) : Coprime (k ^ m) 
 theorem gcd_pos_of_pos_left {m : Nat} (n : Nat) (h : 0 < m) : 0 < gcd m n :=
   Nat.pos_of_ne_zero fun e => Nat.ne_of_gt h (Nat.eq_zero_of_zero_dvd (e ▸ gcd_dvd_left m n))
 
+/-- A divisor of a number coprime to n is itself coprime to n. -/
+theorem Coprime.coprime_dvd_left {m k n : Nat} (H1 : m ∣ k) (H2 : Coprime k n) : Coprime m n := by
+  have h : gcd m n ∣ gcd k n := dvd_gcd (Nat.dvd_trans (gcd_dvd_left m n) H1) (gcd_dvd_right m n)
+  rw [H2.gcd_eq_one] at h
+  exact Nat.eq_one_of_dvd_one h
+
+/-- A number coprime to k is coprime to every divisor of k. -/
+theorem Coprime.coprime_dvd_right {m k n : Nat} (H1 : n ∣ m) (H2 : Coprime k m) : Coprime k n :=
+  Coprime.symm (Coprime.coprime_dvd_left H1 (Coprime.symm H2))
+
+/-- Every pair of whole numbers is a coprime pair times their gcd. -/
+theorem exists_coprime (m n : Nat) : ∃ m' n', Coprime m' n' ∧ m = m' * gcd m n ∧ n = n' * gcd m n := by
+  rcases Nat.eq_zero_or_pos (gcd m n) with hg | hg
+  · have hm : m = 0 := Nat.eq_zero_of_zero_dvd (hg ▸ gcd_dvd_left m n)
+    have hn : n = 0 := Nat.eq_zero_of_zero_dvd (hg ▸ gcd_dvd_right m n)
+    exact ⟨1, 1, by decide, by rw [hg, hm], by rw [hg, hn]⟩
+  · refine ⟨m / gcd m n, n / gcd m n, ?_, (Nat.div_mul_cancel (gcd_dvd_left m n)).symm,
+      (Nat.div_mul_cancel (gcd_dvd_right m n)).symm⟩
+    show gcd (m / gcd m n) (n / gcd m n) = 1
+    have hm : gcd (m / gcd m n) (n / gcd m n) * gcd m n ∣ m := by
+      conv => rhs; rw [← Nat.div_mul_cancel (gcd_dvd_left m n)]
+      exact Nat.mul_dvd_mul_right (gcd_dvd_left _ _) _
+    have hn : gcd (m / gcd m n) (n / gcd m n) * gcd m n ∣ n := by
+      conv => rhs; rw [← Nat.div_mul_cancel (gcd_dvd_right m n)]
+      exact Nat.mul_dvd_mul_right (gcd_dvd_right _ _) _
+    have h1 : gcd (m / gcd m n) (n / gcd m n) * gcd m n ∣ 1 * gcd m n := by
+      rw [Nat.one_mul]; exact dvd_gcd hm hn
+    exact Nat.eq_one_of_dvd_one (Nat.dvd_of_mul_dvd_mul_right hg h1)
+
 /-! ## 4. The first n whole numbers have no repeats -/
 
 /-- The list 0, 1, …, n − 1 has no repeats (core's `List.nodup_range` reaches choice). -/
@@ -475,6 +504,41 @@ theorem two_mul_add_one_ne_two_mul (a b : _root_.Int) : 2 * a + 1 ≠ 2 * b := b
   have h1 : (1 + 2 * a) % 2 = (2 * b) % 2 := by rw [_root_.Int.add_comm]; exact congrArg (· % 2) h
   rw [_root_.Int.add_mul_emod_self_left, _root_.Int.mul_emod_right] at h1
   exact absurd h1 (by decide)
+
+/-- Reading a remainder from a written form: if a = r + m·k then a and r leave the same remainder on division by m. -/
+theorem emod_eq_of_eq_add_mul {a r m k : _root_.Int} (h : a = r + m * k) : a % m = r % m := by
+  rw [h, _root_.Int.add_mul_emod_self_left]
+
+/-- An integer leaves remainder 0, 1, 2 or 3 on division by 4 (the four values read from a table). -/
+theorem emod_four_cases (a : _root_.Int) : a % 4 = 0 ∨ a % 4 = 1 ∨ a % 4 = 2 ∨ a % 4 = 3 := by
+  have h0 := _root_.Int.emod_nonneg a (show (4 : _root_.Int) ≠ 0 by decide)
+  have h1 := _root_.Int.emod_lt_of_pos a (show (0 : _root_.Int) < 4 by decide)
+  have key : ∀ m : Nat, m < 4 →
+      ((m : _root_.Int) = 0 ∨ (m : _root_.Int) = 1 ∨ (m : _root_.Int) = 2 ∨ (m : _root_.Int) = 3) := by decide
+  have hn : (((a % 4).toNat : Nat) : _root_.Int) = a % 4 := _root_.Int.toNat_of_nonneg h0
+  have := key _ (_root_.Int.ofNat_lt.mp (by rw [hn]; exact h1))
+  rwa [hn] at this
+
+/-- An odd integer leaves remainder 1 or 3 on division by 4. -/
+theorem emod_four_of_odd {a : _root_.Int} (h : a % 2 = 1) : a % 4 = 3 ∨ a % 4 = 1 := by
+  have hq := _root_.Int.emod_add_mul_ediv a 4
+  rcases emod_four_cases a with r | r | r | r
+  · rw [emod_eq_of_eq_add_mul (show a = 0 + 2 * (2 * (a / 4)) by rw [r] at hq; constructive_linarith)] at h
+    exact absurd h (by decide)
+  · exact Or.inr r
+  · rw [emod_eq_of_eq_add_mul (show a = 0 + 2 * (1 + 2 * (a / 4)) by rw [r] at hq; constructive_linarith)] at h
+    exact absurd h (by decide)
+  · exact Or.inl r
+
+/-- If a leaves 1 on division by 4, then −a leaves 3. -/
+theorem neg_emod_four_of_emod_four_eq_one {a : _root_.Int} (h : a % 4 = 1) : (-a) % 4 = 3 := by
+  have hq := _root_.Int.emod_add_mul_ediv a 4
+  rw [emod_eq_of_eq_add_mul (show -a = 3 + 4 * (-(a / 4) - 1) by rw [h] at hq; constructive_linarith)]; rfl
+
+/-- If a is even, so is −a. -/
+theorem neg_emod_two_of_emod_two_eq_zero {a : _root_.Int} (h : a % 2 = 0) : (-a) % 2 = 0 := by
+  have hq := _root_.Int.emod_add_mul_ediv a 2
+  rw [emod_eq_of_eq_add_mul (show -a = 0 + 2 * (-(a / 2)) by rw [h] at hq; constructive_linarith)]; rfl
 
 theorem pow_dvd_pow_iff {a b : _root_.Int} {n : Nat} (hn : n ≠ 0) : a ^ n ∣ b ^ n ↔ a ∣ b := by
   rw [← _root_.Int.natAbs_dvd_natAbs, ← _root_.Int.natAbs_dvd_natAbs, _root_.Int.natAbs_pow, _root_.Int.natAbs_pow]

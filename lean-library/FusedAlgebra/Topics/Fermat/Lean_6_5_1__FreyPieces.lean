@@ -29,6 +29,7 @@
   LIBRARY NOTE: copied from fermat/lean/FreyPieces.lean (Nov 25) as Topics/Fermat/Lean_6_5_1__FreyPieces.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_7_4_2__Elliptic
 import FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs
@@ -189,8 +190,10 @@ theorem coprime_parity {n x y z : Nat} (hn : 1 ≤ n) (hc : Nat.gcd x y = 1)
   have hnot : ¬ (x % 2 = 0 ∧ y % 2 = 0) := by
     rintro ⟨h1, h2⟩
     have : 2 ∣ Nat.gcd x y := WholeNumberFacts.dvd_gcd (Nat.dvd_of_mod_eq_zero h1) (Nat.dvd_of_mod_eq_zero h2)
-    rw [hc] at this; omega
-  omega
+    rw [hc] at this; exact absurd (Nat.le_of_dvd (by decide) this) (by decide)
+  rcases Nat.mod_two_eq_zero_or_one x with a | a <;> rcases Nat.mod_two_eq_zero_or_one y with b | b <;>
+    rcases Nat.mod_two_eq_zero_or_one z with c | c <;> rw [a, b, c] at hm ⊢ <;>
+    first | decide | exact absurd hm (by decide) | exact absurd ⟨a, b⟩ hnot
 
 /-! ### 2d. Frey normalization over Int -/
 
@@ -223,17 +226,18 @@ theorem normalize_core {p : Nat} (hp : p % 2 = 1) {o1 e o2 : Int}
     (h1 : o1 % 2 = 1) (he : e % 2 = 0) (h : o1 ^ p + e ^ p + o2 ^ p = 0) :
     ∃ a' b' c' : Int, a' ^ p + b' ^ p = c' ^ p ∧ a' % 4 = 3 ∧ b' % 2 = 0
       ∧ (a' * b' * c').natAbs = (o1 * e * o2).natAbs := by
-  rcases (show o1 % 4 = 3 ∨ o1 % 4 = 1 by omega) with h4 | h4
+  rcases WholeNumberFacts.Int.emod_four_of_odd h1 with h4 | h4
   · refine ⟨o1, e, -o2, ?_, h4, he, ?_⟩
     · rw [neg_pow_of_odd hp]; constructive_linarith_cases
     · simp [Int.natAbs_mul, Int.natAbs_neg]
-  · refine ⟨-o1, -e, o2, ?_, by omega, by omega, ?_⟩
+  · refine ⟨-o1, -e, o2, ?_, WholeNumberFacts.Int.neg_emod_four_of_emod_four_eq_one h4,
+      WholeNumberFacts.Int.neg_emod_two_of_emod_two_eq_zero he, ?_⟩
     · rw [neg_pow_of_odd hp, neg_pow_of_odd hp]; constructive_linarith_cases
     · simp [Int.natAbs_mul, Int.natAbs_neg]
 
 /-- b even and p ≥ 5 give 32 ∣ b^p. -/
 theorem two_pow_dvd {p : Nat} (h5 : 5 ≤ p) {b : Int} (hb : b % 2 = 0) : (32 : Int) ∣ b ^ p := by
-  obtain ⟨k, rfl⟩ : ∃ k, b = 2 * k := ⟨b / 2, by omega⟩
+  obtain ⟨k, rfl⟩ : ∃ k, b = 2 * k := ⟨b / 2, by constructive_linarith_cases⟩
   obtain ⟨m, rfl⟩ : ∃ m, p = 5 + m := ⟨p - 5, by constructive_linarith_cases⟩
   rw [OrderedFieldFacts.mul_pow, OrderedFieldFacts.pow_add]
   exact ⟨2 ^ m * k ^ (5 + m), by rw [show (2:Int) ^ 5 = 32 by decide]; constructive_arith⟩
@@ -252,7 +256,7 @@ theorem frey_normalize {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : Int}
     have d1 : 2 ∣ a.natAbs := Int.natAbs_dvd_natAbs.mpr (Int.dvd_of_emod_eq_zero h1)
     have d2 : 2 ∣ b.natAbs := Int.natAbs_dvd_natAbs.mpr (Int.dvd_of_emod_eq_zero h2)
     have : 2 ∣ Int.gcd a b := WholeNumberFacts.dvd_gcd d1 d2
-    rw [hcop] at this; omega
+    rw [hcop] at this; exact absurd (Nat.le_of_dvd (by decide) this) (by decide)
   have hm : (a ^ p + b ^ p) % 2 = c ^ p % 2 := by rw [h]
   rw [Int.add_emod, ha, hb, hc] at hm
   have hnc := neg_pow_of_odd hp c
@@ -264,7 +268,10 @@ theorem frey_normalize {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : Int}
     rw [h0] at h4
     exact habc (Int.natAbs_eq_zero.mp h4.symm)
   rcases (show (a % 2 = 0 ∧ b % 2 = 1 ∧ c % 2 = 1) ∨ (a % 2 = 1 ∧ b % 2 = 0)
-      ∨ (a % 2 = 1 ∧ b % 2 = 1 ∧ c % 2 = 0) by omega) with ⟨h1, h2, h3⟩ | ⟨h1, h2⟩ | ⟨h1, h2, h3⟩
+      ∨ (a % 2 = 1 ∧ b % 2 = 1 ∧ c % 2 = 0) by
+        rcases WholeNumberFacts.Int.emod_two_eq a with x | x <;> rcases WholeNumberFacts.Int.emod_two_eq b with y | y <;>
+          rcases WholeNumberFacts.Int.emod_two_eq c with z | z <;> rw [x, y, z] at hm ⊢ <;>
+          first | decide | exact absurd hm (by decide) | exact absurd ⟨x, y⟩ hnot) with ⟨h1, h2, h3⟩ | ⟨h1, h2⟩ | ⟨h1, h2, h3⟩
   · obtain ⟨a', b', c', e1, e2, e3, e4⟩ := normalize_core hp h2 h1 (o2 := -c) (by rw [hnc]; constructive_linarith_cases)
     refine ⟨a', b', c', e1, e2, e3, ?_⟩
     rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]; constructive_arith
@@ -272,7 +279,7 @@ theorem frey_normalize {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : Int}
     refine ⟨a', b', c', e1, e2, e3, ?_⟩
     rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]
   · obtain ⟨a', b', c', e1, e2, e3, e4⟩ :=
-      normalize_core hp h1 (show (-c) % 2 = 0 by omega) (o2 := b) (by rw [hnc]; omega)
+      normalize_core hp h1 (WholeNumberFacts.Int.neg_emod_two_of_emod_two_eq_zero h3) (o2 := b) (by rw [hnc]; constructive_linarith_cases)
     refine ⟨a', b', c', e1, e2, e3, ?_⟩
     rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]; constructive_arith
 
@@ -305,7 +312,10 @@ theorem frey_change_of_vars (A B X Y : Int) :
 /-- 3c. A ≡ 3 mod 4 and 16 ∣ B give 4 ∣ B − A − 1 and 16 ∣ AB. -/
 theorem frey_minimal_divisibility {A B : Int} (hA : A % 4 = 3) (hB : 16 ∣ B) :
     4 ∣ B - A - 1 ∧ 16 ∣ A * B := by
-  exact ⟨by omega, Int.dvd_trans hB (Int.dvd_mul_left A B)⟩
+  obtain ⟨k, hk⟩ := hB
+  have hq := Int.emod_add_mul_ediv A 4
+  rw [hA] at hq
+  exact ⟨⟨4 * k - A / 4 - 1, by rw [hk]; constructive_linarith⟩, Int.dvd_trans ⟨k, hk⟩ (Int.dvd_mul_left A B)⟩
 
 /-- a2 = (B − A − 1)/4 of the minimal model. -/
 def a2of (A B : Int) : Int := (B - A - 1) / 4
@@ -317,12 +327,13 @@ theorem frey_minimal_model {A B : Int} (hA : A % 4 = 3) (hB : 16 ∣ B) :
     4 * a2of A B = B - A - 1 ∧ 16 * a4of A B = -(A * B) ∧
     ∀ X Y : Int, (8 * Y + 4 * X) ^ 2 = freyRHS A B (4 * X) ↔
       Y ^ 2 + X * Y = X ^ 3 + a2of A B * X ^ 2 + a4of A B * X := by
-  have h1 : 4 * a2of A B = B - A - 1 := by unfold a2of; omega
+  have h1 : 4 * a2of A B = B - A - 1 := by
+    unfold a2of; exact Int.mul_ediv_cancel' (frey_minimal_divisibility hA hB).1
   have h2 : 16 * a4of A B = -(A * B) := by
     unfold a4of
     obtain ⟨k, hk⟩ := hB
     have : A * B = 16 * (A * k) := by rw [hk]; constructive_arith
-    rw [this]; generalize A * k = m; omega
+    rw [this, Int.mul_ediv_cancel_left _ (by decide)]; constructive_ring
   refine ⟨h1, h2, fun X Y => ?_⟩
   have key := frey_change_of_vars A B X Y
   unfold freyRHS
@@ -435,7 +446,7 @@ theorem frey_at_two {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (hB : 
     obtain ⟨k, rfl⟩ : ∃ k, A = 2 * k + 1 := ⟨A / 2, by constructive_linarith_cases⟩
     have : (2 * k + 1) ^ 2 + (2 * k + 1) * (32 * m) + (32 * m) ^ 2
         = 2 * (2 * k * k + 2 * k + 32 * k * m + 16 * m + 512 * m * m) + 1 := by constructive_arith
-    rw [this]; omega
+    rw [this, Int.add_comm, Int.add_mul_emod_self_left]; rfl
   · have hD := frey_disc hC h2 h4
     have : (A * (32 * m) * C) ^ 2 = 1024 * (A * m * C) ^ 2 := by constructive_arith
     rw [this] at hD
@@ -492,22 +503,22 @@ theorem node_point (m1 m2 t : Int) :
   rw [e]; exact h
 
 /-- Nonzero times nonzero is nonzero in Rat. -/
-theorem rat_mul_ne_zero {a b : Rat} (ha : a ≠ 0) (hb : b ≠ 0) : a * b ≠ 0 := by
-  intro h; rcases Rat.mul_eq_zero.mp h with h | h <;> contradiction
+theorem rat_mul_ne_zero {a b : Moves.Fraction} (ha : a ≠ 0) (hb : b ≠ 0) : a * b ≠ 0 := by
+  intro h; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h | h <;> contradiction
 
 /-- (1 + d/b)·b = b + d for b ≠ 0. -/
-theorem one_add_div_mul {b d : Rat} (h : b ≠ 0) : (1 + d / b) * b = b + d := by
-  rw [Rat.add_mul, Rat.div_mul_cancel h, Rat.one_mul]
+theorem one_add_div_mul {b d : Moves.Fraction} (h : b ≠ 0) : (1 + d / b) * b = b + d := by
+  rw [OrderedFieldFacts.add_mul, OrderedFieldFacts.div_mul_cancel h, OrderedFieldFacts.one_mul]
 
 /-- 3f. Link: three points of the node are collinear exactly when s1 ◯ s2 ◯ s3 = 0, sᵢ = (m2 − m1)/(tᵢ − m2). -/
-theorem node_chord_circ (m1 m2 t1 t2 t3 : Rat) (hm : m1 ≠ m2)
+theorem node_chord_circ (m1 m2 t1 t2 t3 : Moves.Fraction) (hm : m1 ≠ m2)
     (h12 : t1 ≠ t2) (h23 : t2 ≠ t3) (h31 : t3 ≠ t1)
     (h1 : t1 ≠ m2) (h2 : t2 ≠ m2) (h3 : t3 ≠ m2) :
     chordDet (nodeX m1 m2 t1) (t1 * nodeX m1 m2 t1) (nodeX m1 m2 t2)
         (t2 * nodeX m1 m2 t2) (nodeX m1 m2 t3) (t3 * nodeX m1 m2 t3) = 0 ↔
       circ (circ ((m2 - m1) / (t1 - m2)) ((m2 - m1) / (t2 - m2))) ((m2 - m1) / (t3 - m2)) = 0 := by
   have key := node_chord_identity m1 m2 t1 t2 t3
-  have sub_ne : ∀ u v : Rat, u ≠ v → u - v ≠ 0 := fun u v h e => h (by constructive_arith)
+  have sub_ne : ∀ u v : Moves.Fraction, u ≠ v → u - v ≠ 0 := fun u v h e => h (by constructive_arith)
   have e1 := sub_ne _ _ h1
   have e2 := sub_ne _ _ h2
   have e3 := sub_ne _ _ h3
@@ -535,17 +546,17 @@ theorem node_chord_circ (m1 m2 t1 t2 t3 : Rat) (hm : m1 ≠ m2)
   · intro hD
     rw [hD] at key
     have : Pa - Pb = 0 := by
-      rcases Rat.mul_eq_zero.mp (show V * (Pa - Pb) = 0 by constructive_arith) with h | h
+      rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero (show V * (Pa - Pb) = 0 by constructive_arith) with h | h
       · exact absurd h hV
       · exact h
     have : S * Pb = 0 := by constructive_arith
-    rcases Rat.mul_eq_zero.mp this with h | h
+    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero this with h | h
     · exact h
     · exact absurd h hB
   · intro hS
     rw [hS] at hlift
     have : (m2 - m1) * D = 0 := by constructive_arith
-    rcases Rat.mul_eq_zero.mp this with h | h
+    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero this with h | h
     · exact absurd h hd
     · exact h
 
@@ -591,7 +602,7 @@ theorem not_dvd_pow {q m : Nat} (hq : IsPrime q) (hm : ¬ q ∣ m) : ∀ p, ¬ q
 
 /-- q^a ∣ q^b·m with q ∤ m forces a ≤ b. -/
 theorem pow_dvd_bound {q a b m : Nat} (hq : 2 ≤ q) (hm : ¬ q ∣ m) (h : q ^ a ∣ q ^ b * m) : a ≤ b := by
-  apply Classical.byContradiction
+  apply Decidable.byContradiction
   intro hab
   have h1 : q ^ (b + 1) ∣ q ^ b * m := Nat.dvd_trans (Nat.pow_dvd_pow q (by constructive_linarith_cases)) h
   rw [Nat.pow_succ] at h1
@@ -633,23 +644,23 @@ theorem frey_disc_valuation {a b c Δ : Int} {p : Nat}
 /-! ## 4. Circle-operation restatement -/
 
 /-- (y/x)^n · x^n = y^n for x ≠ 0. -/
-theorem rat_div_pow {x : Rat} (y : Rat) (hx : x ≠ 0) (n : Nat) : (y / x) ^ n * x ^ n = y ^ n := by
+theorem rat_div_pow {x : Moves.Fraction} (y : Moves.Fraction) (hx : x ≠ 0) (n : Nat) : (y / x) ^ n * x ^ n = y ^ n := by
   induction n with
-  | zero => simp
+  | zero => simp only [OrderedFieldFacts.pow_zero]; constructive_ring
   | succ n ih =>
-    rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_succ]
-    have h := Rat.div_mul_cancel (a := y) hx
-    have e : ∀ W w X : Rat, W * w * (X * x) = (W * X) * (w * x) := by intros; constructive_arith
+    rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ]
+    have h := OrderedFieldFacts.div_mul_cancel (a := y) hx
+    have e : ∀ W w X : Moves.Fraction, W * w * (X * x) = (W * X) * (w * x) := by intros; constructive_arith
     rw [e, ih, h]
 
 /-- 4. x^n + y^n = z^n exactly when (y/x)^n = mpow (z/x − 1) n: an n-th power equals a circle n-th power. -/
-theorem flt_circ (x y z : Rat) (hx : x ≠ 0) (n : Nat) :
+theorem flt_circ (x y z : Moves.Fraction) (hx : x ≠ 0) (n : Nat) :
     x ^ n + y ^ n = z ^ n ↔ (y / x) ^ n = mpow (z / x - 1) n := by
   rw [mpow_eq]
   have hxn : x ^ n ≠ 0 := by
     induction n with
-    | zero => simp
-    | succ n ih => rw [Rat.pow_succ]; intro h; rcases Rat.mul_eq_zero.mp h with h | h <;> contradiction
+    | zero => rw [OrderedFieldFacts.pow_zero]; exact fun h => Lean.Grind.Field.zero_ne_one h.symm
+    | succ n ih => rw [OrderedFieldFacts.pow_succ]; intro h; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h | h <;> contradiction
   have e1 : (1 + (z / x - 1)) = z / x := by constructive_arith
   rw [e1]
   have hy := rat_div_pow y hx n
@@ -659,7 +670,7 @@ theorem flt_circ (x y z : Rat) (hx : x ≠ 0) (n : Nat) :
   constructor
   · intro h
     have : (u - (v - 1)) * x ^ n = 0 := by constructive_arith
-    rcases Rat.mul_eq_zero.mp this with h | h
+    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero this with h | h
     · constructive_arith
     · contradiction
   · intro h; subst h; constructive_arith

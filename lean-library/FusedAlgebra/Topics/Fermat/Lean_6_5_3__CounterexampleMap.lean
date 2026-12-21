@@ -301,9 +301,9 @@ theorem explicit_abc_kills {a b c p : Nat} (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : a
     exact Nat.mul_lt_mul_of_lt_of_le h3 (Nat.le_of_lt h3) (by
       have : 1 ≤ c * c * c := Nat.mul_pos (Nat.mul_pos (by constructive_linarith_cases) (by constructive_linarith_cases)) (by constructive_linarith_cases)
       constructive_linarith_cases)
-  apply Classical.byContradiction
+  apply Decidable.byContradiction
   intro hp
-  have : c ^ 6 ≤ c ^ p := Nat.pow_le_pow_right (by omega) (by omega)
+  have : c ^ 6 ≤ c ^ p := Nat.pow_le_pow_right (by constructive_linarith_cases) (Nat.not_lt.mp hp)
   constructive_linarith_cases
 
 /-- F4a. Squares mod 5 are 0, 1, 4. -/

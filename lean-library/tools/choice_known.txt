@@ -1,9 +1,7 @@
 # Declarations that still reach Classical.choice: the to-do list of docs/CHOICE-FREE.md. It may only shrink.
 # Run python3 tools/choice_known.py after removing a use; never add a name (a rename swaps one).
 CliffordW.G4.star_assoc
-CounterexampleMap.explicit_abc_kills
 CounterexampleMap.flt_of_deep_arrows
-CounterexampleMap.frey_bad_primes
 Doubling.oc_circ_gap
 Doubling.oc_jordan
 Doubling.oc_sizes_multiply
@@ -40,34 +38,11 @@ Fermat3.par_ab
 Fermat3.sol_even
 Fermat3.step
 Fermat3.sum_mod3
-Fermat4.descent_step
-Fermat4.pyth_param
-Fermat4.sq_mod_four
-Fermat4.sq_of_coprime_mul
 FermatRoute.flt_of_no_frey_curve
 FermatRoute.flt_of_prime_case
-FermatRoute.frey_normalize_cop
-FermatRoute.normalize_core'
-FreyPieces.coprime_parity
-FreyPieces.exact_exponent_pth_power
-FreyPieces.flt_circ
-FreyPieces.frey_at_two
-FreyPieces.frey_disc_valuation
-FreyPieces.frey_minimal_divisibility
-FreyPieces.frey_minimal_model
-FreyPieces.frey_normalize
-FreyPieces.node_chord_circ
-FreyPieces.normalize_core
-FreyPieces.one_add_div_mul
-FreyPieces.pow_dvd_bound
-FreyPieces.rat_div_pow
-FreyPieces.rat_mul_ne_zero
-FreyPieces.two_pow_dvd
 GainLose.tick_channel_rat
 LinearAlgebraCirc.M3.Dk_hom
 Monopole.oc_shell_closed
 Moves.Limits.instWholeNumbersUnboundedRat
 Moves.Limits.le_ceil_toNat
-fermat4
 fourth_power_ne_mpow_four
-no_x4_y4_z2

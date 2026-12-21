@@ -810,6 +810,15 @@ number on this page.
   Gaussian fractions and the all-or-nothing map) and the smooth-turn round of the turns-built page now read on
   `Moves.Fraction`; their statements are unchanged, on the choice-free fractions. The all-or-nothing map reads its two
   values by the size of 0 and of 1 (`qn_zero`, `qn_one_ne`) instead of simplifying with core fraction lemmas.
+- **The Frey curve's pieces and the exponent-4 descent (71 → 46).** The parity and remainder steps of the Frey
+  normalization, the minimal model and the bad prime at 2 now go through small whole-number facts instead of `omega`:
+  `WholeNumberFacts.Int.emod_eq_of_eq_add_mul` (a = r + m·k leaves the remainder of r), `emod_four_cases`,
+  `emod_four_of_odd`, `neg_emod_four_of_emod_four_eq_one` and `neg_emod_two_of_emod_two_eq_zero`, shared by the Frey
+  page and the Fermat route (one proof each). The circle-operation restatement on that page reads on
+  `Moves.Fraction`. Fermat's descent for x⁴ + y⁴ = z² (`no_x4_y4_z2`, `fermat4`) is choice-free: squares mod 4 by
+  cases, the coprime split of a pair through a new `WholeNumberFacts.exists_coprime`, and coprimeness passed to
+  divisors through `Coprime.coprime_dvd_left` and `coprime_dvd_right`, in place of core's versions, which reach choice
+  through the gcd lemmas. The full route to Fermat's Last Theorem still waits on the exponent-3 descent.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.
