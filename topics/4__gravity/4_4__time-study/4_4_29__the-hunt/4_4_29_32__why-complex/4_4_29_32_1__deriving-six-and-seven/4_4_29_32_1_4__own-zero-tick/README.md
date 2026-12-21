@@ -3823,6 +3823,35 @@ direction of the source's pull minus the sink's before any result was taken. *Kn
 would make charge one count. Deriving that the turn points among the three space directions, from core result 2.9's
 own construction, would make the point count the theory's own.
 
+## Round 74: why one count is electric and the other magnetic (Dec 21, 2026)
+
+The question: round 70's charge is a source of a field, as an electric charge is; round 73's hedgehog count is a
+wrapping over a shell, as a magnetic monopole's is. What in the theory makes the two kinds, and are they one thing
+seen two ways?
+
+**The idea under test, fixed before computing.** Round 72 split a value's lift into a stretch, a plain level, and a
+turn, defined only up to whole turns. On a grid of cells there are two places a count can sit. (E) A level at each
+cell: its drops along the links have no circulation round any face, and what they send out of a cell can be any
+amount, a source at the cell, as an electric charge is. (M) A turn on each link: round each face the turns add to a
+face turn, read as its smallest turn; round each cube the six face turns add to a whole number of full turns, a count
+in the cube, as a magnetic monopole is. The two sit on the grid and on its dual (cells and cubes), the swap behind
+electric-magnetic duality on a lattice.
+
+**The tests (committed on their own before any result below).** Known: on a lattice, d∘d = 0 (a gradient has no
+curl, a curl has no divergence); compact lattice gauge theory finds monopoles as whole-number counts in cubes (DeGrand
+and Toussaint, 1980); Dirac's condition ties the two charges' sizes.
+
+1. *E1, a level makes electric sources.* With whole-number levels on a grid, pass if the drops round every face add
+   to zero exactly, and the amount sent out of a cell takes values that are not forced to any step.
+2. *M1, turns make magnetic counts.* With random turns on the links, pass if every cube's six face turns add to a
+   whole number of full turns, with nonzero counts occurring, and the counts over the whole of a closed (wrapped-round)
+   grid add to zero.
+3. *D1, the swap.* Pass if the cube counts of M1, read on the dual grid (one point per cube), are sources of the face
+   turns exactly as E1's cell sources are of the link drops: the count in any box of cubes equals the face turns
+   leaving the box, in whole turns.
+4. *Q1, which is whole by itself.* Pass as a reading if M1's counts are whole by construction while E1's sources are
+   whole only when something else makes them so, such as round 65's count of filled slots.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
