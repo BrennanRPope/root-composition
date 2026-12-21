@@ -235,7 +235,7 @@ theorem mpow_nonneg {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ n, 0 ≤ mpow u n
     (1 + u)ⁿ − 1 = u^(◯n). -/
 theorem theta_bound {u : Rat} (hu : 0 ≤ u) : ∀ (ds : List Rat), (∀ d ∈ ds, -u ≤ d ∧ d ≤ u) →
     -(mpow u ds.length) ≤ foldCirc ds ∧ foldCirc ds ≤ mpow u ds.length
-  | [], _ => by simp only [foldCirc, List.length, mpow]; grind
+  | [], _ => by simp only [foldCirc, List.length, mpow]; constructive_arith
   | d :: ds, h => by
     have hd := h d (by simp)
     have ih := theta_bound hu ds (fun x hx => h x (by simp [hx]))
@@ -249,7 +249,7 @@ theorem theta_bound {u : Rat} (hu : 0 ≤ u) : ∀ (ds : List Rat), (∀ d ∈ d
 
 /-- (1 + u)ⁿ(1 − nu) ≤ 1 for u ≥ 0: the γₙ bound without division. -/
 theorem gamma_lift {u : Rat} (hu : 0 ≤ u) : ∀ n : Nat, (1 + u) ^ n * (1 - n * u) ≤ 1
-  | 0 => by rw [Rat.pow_zero]; grind
+  | 0 => by rw [Rat.pow_zero]; constructive_arith
   | n + 1 => by
     have ih := gamma_lift hu n
     have hp := Moves.Limits.Gamma.X_pow_nonneg (by constructive_linarith : (0:Rat) ≤ 1 + u) n

@@ -78,7 +78,7 @@ theorem qnum_mpow (q : R) (n : Nat) : (q - 1) * qnum q n = mpow (q - 1) n := by
   have h2 := mpow_lift (q - 1) n
   have h3 : (1 : R) + (q - 1) = q := by constructive_ring
   rw [h3] at h2
-  grind
+  constructive_arith
 
 /-- One Tate step: multiplying the lift 1 + a by q is a circle-operation step by q − 1. -/
 theorem tate_glue_step (q a : R) : (1 + a) * q = 1 + circ a (q - 1) := by

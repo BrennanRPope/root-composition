@@ -505,6 +505,9 @@ theorem inv_mul_cancel (a : α) (h : a ≠ 0) : a⁻¹ * a = 1 := by rw [mul_com
 
 theorem div_def (a b : α) : a / b = a * b⁻¹ := Field.div_eq_mul_inv a b
 
+/-- Dividing by zero gives zero (the field's convention 0⁻¹ = 0). -/
+theorem div_zero (a : α) : a / 0 = 0 := by rw [div_def, Field.inv_zero, mul_zero]
+
 theorem div_mul_cancel {a b : α} (h : b ≠ 0) : a / b * b = a := by
   rw [div_def, mul_assoc, inv_mul_cancel b h, mul_one]
 

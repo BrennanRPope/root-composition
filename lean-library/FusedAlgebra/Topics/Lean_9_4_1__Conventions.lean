@@ -35,7 +35,7 @@ def prob (k x : K) : K := x / (1 + k * x)
 /-- 1 − kμ = 1/(1 + kx). -/
 theorem one_sub_prob (k x : K) (h : 1 + k * x ≠ 0) :
     1 - k * prob k x = (1 + k * x)⁻¹ := by
-  unfold prob; grind
+  unfold prob; constructive_arith
 
 /-- **The sign flip.** If weights x, y compose to circK k x y, their probabilities
     compose by the opposite dial: prob of the composite = circK (−k) of the probs. -/
@@ -46,13 +46,13 @@ theorem weight_prob_flip (k x y : K) (hx : 1 + k * x ≠ 0) (hy : 1 + k * y ≠ 
     rw [hxy]; intro h0
     rcases (Field.of_mul_eq_zero h0) with h | h <;> contradiction
   unfold prob circK at *
-  grind
+  constructive_arith
 
 /-- Flipping twice gets back: prob (−k) (prob k x) ... the inverse map is
     x = μ/(1 − kμ). -/
 theorem prob_inverse (k x : K) (h : 1 + k * x ≠ 0) :
     prob (-k) (prob k x) = x := by
-  unfold prob; grind
+  unfold prob; constructive_arith
 
 end Flip
 

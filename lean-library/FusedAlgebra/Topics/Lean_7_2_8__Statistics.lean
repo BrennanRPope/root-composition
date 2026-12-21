@@ -454,7 +454,7 @@ theorem bp_above (p q : Moves.Fraction) : ∀ n j, n < j → bp p q n j = 0
 /-- **Binomial = Pascal layers**: P(j heads of n) = C(n, j)·pʲ·qⁿ⁻ʲ. -/
 theorem bp_layers (p q : Moves.Fraction) : ∀ n j, j ≤ n →
     bp p q n j = (Cube.layer n j : Moves.Fraction) * pw p j * pw q (n - j)
-  | n, 0, _ => by rw [bp_zero_col, Cube.layer_zero_right]; simp only [pw, Nat.sub_zero]; grind
+  | n, 0, _ => by rw [bp_zero_col, Cube.layer_zero_right]; simp only [pw, Nat.sub_zero]; constructive_arith
   | 0, _ + 1, h => absurd h (by constructive_linarith)
   | n + 1, j + 1, h => by
     simp only [bp]
@@ -467,7 +467,7 @@ theorem bp_layers (p q : Moves.Fraction) : ∀ n j, j ≤ n →
     · have hn : j = n := by constructive_linarith
       subst hn
       rw [bp_above p q j (j + 1) (by constructive_linarith), Cube.layer_eq_zero j (j + 1) (by constructive_linarith)]
-      simp only [Nat.sub_self, pw]; grind
+      simp only [Nat.sub_self, pw]; constructive_arith
 
 
 /-! # 4. Moments and cumulants: Pascal rows, then the log coordinate -/
@@ -618,25 +618,25 @@ theorem convPow_mass (d : Dist) (hd : mass d = 1) (n : Nat) : mass (convPow d n)
 
 theorem convPow_mean (d : Dist) (hd : mass d = 1) (n : Nat) : m1 (convPow d n) = n * m1 d := by
   induction n with
-  | zero => simp only [convPow, point0, m1]; grind
+  | zero => simp only [convPow, point0, m1]; constructive_arith
   | succ n ih =>
     simp only [convPow]; rw [mean_add _ _ (convPow_mass d hd n) hd, ih, OrderedFieldFacts.natCast_add (α := Moves.Fraction), Lean.Grind.Semiring.natCast_one]; constructive_arith
 
 theorem convPow_k2 (d : Dist) (hd : mass d = 1) (n : Nat) : k2 (convPow d n) = n * k2 d := by
   induction n with
-  | zero => simp only [convPow, point0, k2, m2, m1]; grind
+  | zero => simp only [convPow, point0, k2, m2, m1]; constructive_arith
   | succ n ih =>
     simp only [convPow]; rw [var_add _ _ (convPow_mass d hd n) hd, ih, OrderedFieldFacts.natCast_add (α := Moves.Fraction), Lean.Grind.Semiring.natCast_one]; constructive_arith
 
 theorem convPow_k3 (d : Dist) (hd : mass d = 1) (n : Nat) : k3 (convPow d n) = n * k3 d := by
   induction n with
-  | zero => simp only [convPow, point0, k3, m3, m2, m1]; grind
+  | zero => simp only [convPow, point0, k3, m3, m2, m1]; constructive_arith
   | succ n ih =>
     simp only [convPow]; rw [k3_add _ _ (convPow_mass d hd n) hd, ih, OrderedFieldFacts.natCast_add (α := Moves.Fraction), Lean.Grind.Semiring.natCast_one]; constructive_arith
 
 theorem convPow_k4 (d : Dist) (hd : mass d = 1) (n : Nat) : k4 (convPow d n) = n * k4 d := by
   induction n with
-  | zero => simp only [convPow, point0, k4, m4, m3, m2, m1]; grind
+  | zero => simp only [convPow, point0, k4, m4, m3, m2, m1]; constructive_arith
   | succ n ih =>
     simp only [convPow]; rw [k4_add _ _ (convPow_mass d hd n) hd, ih, OrderedFieldFacts.natCast_add (α := Moves.Fraction), Lean.Grind.Semiring.natCast_one]; constructive_arith
 
@@ -669,7 +669,7 @@ theorem skewSq_scale (c : Moves.Fraction) (hc : c ≠ 0) (d : Dist) : skewSq (sc
   obtain ⟨h2, h3, _⟩ := scale_k c d
   unfold skewSq; rw [h2, h3]
   by_cases hk : k2 d = 0
-  · rw [hk]; grind
+  · rw [hk]; constructive_arith
   · have : c ^ 2 ≠ 0 := by constructive_arith
     constructive_arith
 
@@ -677,7 +677,7 @@ theorem kurt_scale (c : Moves.Fraction) (hc : c ≠ 0) (d : Dist) : kurt (scale 
   obtain ⟨h2, _, h4⟩ := scale_k c d
   unfold kurt; rw [h2, h4]
   by_cases hk : k2 d = 0
-  · rw [hk]; grind
+  · rw [hk]; constructive_arith
   · constructive_arith
 
 /-- **CLT, the exact part.** For a sum of n independent copies the shape numbers
@@ -824,7 +824,7 @@ theorem amh_independent (a b : Moves.Fraction) : lens (-(1 + 0)) 0 a b = circK (
 
 /-- θ = −1: walls at ±1, velocity addition, the same law as pooling opinions. -/
 theorem amh_velocity (a b : Moves.Fraction) : lens (-(1 + -1)) (-1) a b = (a + b) / (1 + a * b) := by
-  unfold lens; grind
+  unfold lens; constructive_arith
 
 /-- θ = 1: a double wall at certainty, the border parabola k² = 4q (the cusp). -/
 theorem amh_cusp : (-(1 + (1 : Moves.Fraction))) * (-(1 + 1)) = 4 * 1 := by constructive_ring

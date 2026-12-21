@@ -736,6 +736,11 @@ number on this page.
   `Nat.mod_add_div` and `Nat.mod_lt`, all free of choice), reads the remainder and the quotient as letters of their
   own, and tries again. `constructive_remainders` runs that step alone. With it, the remaining `omega` steps across
   the library were retried; those it still cannot close keep `omega` for now.
+- **Three more last tries in the arithmetic prover** (294 → 257). `constructive_arith` now also compares two sides
+  that are the same operation part by part (two quotients with the same denominator), reads casts of 0 and 1 as the
+  numbers, and clears products and quotients by zero (the new `OrderedFieldFacts.div_zero`, from the field's
+  convention that 0⁻¹ = 0), each followed by the provers again. With these the remaining `grind` steps across the
+  library were retried; those still out of reach keep `grind` for now.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

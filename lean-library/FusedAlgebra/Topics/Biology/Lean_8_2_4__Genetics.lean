@@ -97,7 +97,7 @@ theorem lens_haldane (a b : K) : lens (-2) 0 a b = circK (-2) a b := by
 
 /-- Kosambi's addition rule is the lens law at (0, −4). -/
 theorem lens_kosambi (a b : K) : lens 0 (-4) a b = (a + b) / (1 + 4 * a * b) := by
-  unfold lens; grind
+  unfold lens; constructive_arith
 
 /-- **Kosambi is plain ◯ after a change of variable.** With R = 2r and
     R₁₂ = (R₁ + R₂)/(1 + R₁R₂), the quantity 1 + w = (1 + R)/(1 − R) multiplies. -/

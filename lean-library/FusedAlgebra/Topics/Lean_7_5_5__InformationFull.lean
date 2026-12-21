@@ -57,7 +57,7 @@ theorem qlogN_one (m : Nat) : qlogN m 1 = 0 := by
 
 /-- k = 1 (Tsallis q = 0): ln x = x − 1, the "count minus one". -/
 theorem qlogN_one_weight (x : Moves.Fraction) : qlogN 1 x = x - 1 := by
-  unfold qlogN; grind
+  unfold qlogN; constructive_arith
 
 /-- The q-exponential inverts it: if y^m = 1 + m·x then ln y = x. -/
 theorem qlog_of_root (m : Nat) (hm : m ≠ 0) (x y : Moves.Fraction) (h : y ^ m = 1 + (m : Moves.Fraction) * x) :
