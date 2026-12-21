@@ -3625,6 +3625,32 @@ grid of cells, would turn the dimension from a reading into a result. Deriving t
 times field from a meeting of two turns, and the sign rule from the turn's direction, would make the rest of
 Coulomb's law the theory's own. The coupling constant would stay measured unless the theory fixes a scale.
 
+## Round 71: why like charges repel and like masses attract (Dec 21, 2026)
+
+The question: round 70 got Coulomb's inverse square from the same neighbour pull that gives gravity's clocks their
+inverse square (page 4.4.29.18), yet like charges repel and like masses attract. Can the sign come from the theory's
+own pieces rather than being put in?
+
+**The idea under test, fixed before computing.** The neighbour pull settles a field whose energy is the springs'
+energy, the sum over neighbouring cells of half the squared drop (page 4.4.29.18's floor: never below zero). A source
+can hold one of two things fixed: a *count* (the flux leaving the cell, fixed, as charge is a kept turn, round 66) or
+a *value* (the field's level in the cell, fixed, as a mass holds its clock's offset, page 4.4.29.18). Both cases are
+read from one table, the grid's settled response G(x, y) to a unit count at x read at y.
+
+**The tests (committed on their own before any result below).** Known: in physics, like charges repel and like
+masses attract; Thomson's theorem and the reciprocity of fixed-charge and fixed-potential energies are textbook
+electrostatics.
+
+1. *R1, counts.* Two cells holding counts q₁ and q₂ have energy ½(q₁² + q₂²)G(0, 0) + q₁q₂G(0, d) at distance d.
+   Pass if like counts have energy falling as d grows (they repel) and opposite counts rising (they attract), at every
+   d from 1 to 12 along an axis on a grid of 61 cells a side.
+2. *R2, values.* Two cells holding values v₁ and v₂, everything else settled, have energy ½ vᵀ(G₂)⁻¹v, with G₂ the two
+   cells' block of the table. Pass if like values have energy rising as d grows (they attract) and opposite values
+   falling (they repel), at the same distances.
+3. *R3, one reason.* Pass if both signs follow from one property of the table: G(0, d) positive and falling as d grows.
+4. *R4, the readings.* Mark which source holds which: charge a count (derived up to round 66's helix reading); mass a
+   value (page 4.4.29.18's reading). And say what the strength ratio, about 10⁴² for two electrons, would need.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
