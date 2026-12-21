@@ -4651,6 +4651,32 @@ acting on the phase. A principled two-loop electric correction to the masses' ra
 free number, is the one candidate left on this list; if it lands within a millionth and keeps the tau, the gap is
 explained. Otherwise the two ninths is close but not exact, and the rule would be marked a near miss.
 
+## Round 83: the muon's gap at second order (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: round 82 found the muon's ten-parts-per-million gap is the size of the fine-structure constant over pi,
+squared, which is the size of a second-order electric effect. Does the full second-order electric correction, worked
+out from a stated reading with no number chosen to fit, close the gap and keep the tau inside its error?
+
+**The reading (fixed first).** Round 82 found the rule fails for running masses at one common scale, by thousands of
+times the gap, and holds closely for the measured (pole) masses. The reading tested here sits between the two: the
+rule holds exactly for each lepton's running mass read at its own mass, in the electric theory where only the lighter
+leptons are active (the standard way a heavy particle's mass is quoted, the modified minimal-subtraction mass at its
+own scale). At first order the measured mass is that mass times one plus alpha over pi, the same factor for all three,
+so the ratios are untouched and the rule carries over to the measured masses, as round 82 found. At second order the
+factor differs between the leptons, in two ways that depend only on which lighter leptons exist: (a) the coupling in
+the first-order term is read at each lepton's own mass, so it has run up from the lighter leptons' loops; (b) each
+lighter lepton's loop adds a fixed second-order term, minus (71 over 96 plus pi squared over 12) times alpha over pi
+squared, reduced slightly for the lighter lepton's mass (Gray, Broadhurst, Grafe and Schilcher, 1990, written there
+for quarks and carried over with the electric charge factors). Terms common to all three leptons cancel in the ratios.
+
+**Known before computing.** The formulas are standard. Their size was estimated before the spec: each part is a few
+to twenty parts per million for the muon, and the two have opposite signs, so the sign of the sum was not known.
+
+**The test (committed on its own before any result below).** Pass if, with the rule's clean ratios turned into
+measured ones by these second-order factors, the muon-to-electron ratio is within one part in a million of the
+measured 206.7682830 and the tau is inside 1776.93 ± 0.09 MeV. Otherwise the reading fails, and the size and sign of
+what's left are recorded. No other reading is tried in this round.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
