@@ -4490,9 +4490,11 @@ rhombic dodecahedron 5.345, truncated octahedron 5.315, ball 4.836).
    least three times the spread that the extrapolation's two fits give this measure.
 
 **Result. Tension holds a lone cell together at a size of its own, and, among packed cells, picks the truncated
-octahedron, Kelvin's cell, by a small margin. It does not make the swing settle: on a wall that keeps energy exactly
-and lets nothing through, the swing trades energy back and forth with the waves in its boxes but never drains away.
-The one time it seemed to settle, the energy was tunnelling through a wall that was too thin.**
+octahedron, Kelvin's cell, by a small margin. Tension doesn't settle the swing; the waves in the boxes do, when there
+are enough of them. On a wall that keeps energy exactly and lets nothing through, a swing with one pattern a side never
+settles; with every pattern a side it trades energy back and forth in narrow boxes, and in boxes 800 cells wide it
+drained and stayed drained for the whole run, as round 80's argument predicts. The first time it seemed to settle, the
+energy was tunnelling through a wall that was too thin.**
 ([membrane.py](membrane.py), [membrane_output.txt](membrane_output.txt), [membrane_rerun.py](membrane_rerun.py),
 [membrane_rerun_output.txt](membrane_rerun_output.txt).)
 
@@ -4507,6 +4509,28 @@ The one time it seemed to settle, the energy was tunnelling through a wall that 
   - *R2, every pattern a side: fails.* Over 12 swings the swing's energy goes down to 0.32 and up to 2.5 times its
     start, and ends at 0.70. It trades energy both ways with the patterns and does not settle in the run.
   - *R3, the small pair of boxes: passes.* The swing falls to 0.07 of its start and comes back to 1.86.
+- *Larger and longer runs, reported apart* ([membrane_long.py](membrane_long.py),
+  [membrane_long_output.txt](membrane_long_output.txt); run on a faster machine with the same wall and settings, energy
+  kept within seven parts in a hundred thousand of the total and under a third of a percent of the swing's own energy).
+  - *R1, one pattern a side:* with boxes 200 and 1600 cells wide the swing keeps 97 % over 483 and 45 swings; with 800
+    cells it keeps 89.5 % over 115 swings, just under the nine-tenths bar, a miss by the letter. A slow swing with one
+    pattern a side does not settle.
+  - *R2, every pattern a side:* with 200 cells the swing drains and comes back 32 times in 225 swings; with 400 it
+    drains to a two-hundredth, comes back once, then drains again; with 800 it drains to a twenty-fifth and stays below
+    a half for all 66 swings, the only run that passes as written. With 1600 and 3200 cells the run held only 38 and 19
+    swings, too few to say (it had fallen to a half and nine tenths).
+  - *R3, small boxes:* with 40 and 80 cells the swing drains and comes back 61 and 33 times.
+  - *Read together:* the more patterns the boxes hold, the longer the drained swing stays drained, from coming back
+    every few swings (40 cells) to not coming back in the run (800 cells). That is round 80's argument: a reversible
+    tick gives the energy back, but with many patterns the return takes longer than any run watched.
+  - *Not reproducible as written:* the every-pattern runs give different numbers from the same code on two machines
+    (R2 at 200 cells and R3 at 40 cells differ in detail, not in kind). The likely cause is the fill: it takes each
+    pattern from the eigenvector solver, whose choice of sign for each pattern can differ between machines, and with
+    random phases that changes the start. Fixing each pattern's sign before filling would make the runs repeatable.
+
+![The swing's energy, swing by swing, for every box width, on a logarithmic count of swings: level for one pattern a
+side; for every pattern a side, spiking and returning in 200-cell boxes and draining in 800-cell boxes; for small boxes,
+draining and returning many times](figures/membrane_long.png)
 - *Where tension comes from: argued, not computed.* A wall made of cells that each hold a level (round 72) has an
   energy equal to its number of cells times one rest energy: a tension equal to its mass per area. This is round 79's
   proposed wall mass, read per cell, not a second new number. Like round 79's mass, it rests on a proposal under
@@ -4534,26 +4558,29 @@ tension, the truncated octahedron lowest by a hair, the cube far above](figures/
 295. **Tension's cell is Kelvin's.** At balance, a packed cell's energy goes as the cube root of rate squared times area;
      the truncated octahedron is lowest, the rhombic dodecahedron close behind, the cube far above.
      *Picture:* the right panel's red bar.
-296. **A slow swing doesn't settle, even among many patterns.** It trades energy both ways with them; the apparent
-     settling on the thin wall was a leak through the wall.
-     *Picture:* the left panel's dark red line, rising and falling.
+296. **A slow swing settles only among many patterns.** With one pattern a side it never does. With every pattern a
+     side it trades energy both ways in narrow boxes and drains for good, for as long as the runs watched, in wide
+     ones. The apparent settling on the thin wall was a leak through the wall.
+     *Picture:* the larger runs' middle panel, the 800-cell line staying low.
 
 **Labels.** *Derived:* the lone cell's stable size, and the packed cell's ranking, from tension plus the pull's rates;
-that the swing trades energy without settling (within the runs here). *Unproven:* the tension itself, which rests on
+that a slow swing settles only when its boxes hold many patterns (within the runs here). *Unproven:* the tension itself, which rests on
 round 79's proposed wall mass (under review) and on the wall's cells each holding a level (round 72's reading).
 *Adapted:* the smooth wall, a strong local pull standing in for a mirror, with sub-steps of one hundredth of a tick.
 Known: the relativistic membrane (Nambu–Goto), Laplace's balance, Kelvin's cell, the bag model; the bag model holds
 quarks with an energy per volume (the bag constant), and the balance here uses an energy per area instead.
 
-**Misses kept.** *The first smooth wall leaked,* and the settling it seemed to show was that leak. *R2 failed,* so
-many patterns did not drain the swing in the run. *R2 also ran 12 swings, not 20:* the run length was fixed in ticks,
+**Misses kept.** *The first smooth wall leaked,* and the settling it seemed to show was that leak. *R2 failed* in the 200-cell box here, and in the larger runs at 200 and 400 cells; it
+passed only at 800 cells, and 1600 and 3200 cells ran too few swings to judge. *R1 missed by the letter* at 800 cells
+(89.5 % against 90 %). *The every-pattern runs are not reproducible* across machines as written. *The first write-up
+said the swing never settles on an opaque wall;* that holds for one pattern a side only. *R2 also ran 12 swings, not 20:* the run length was fixed in ticks,
 and the swing is slower when the patterns hold more of the push. *The cell ranking rests on round 78's long
 extrapolation.* Round 79's wall swing is still a swing.
 
-**What it could become.** The settling question now has a sharper shape. A slow swing settles only if its energy can
-go where it can't come back from. A wall that leaks a little between its two boxes may be one such place: energy
-passed from cell to cell instead of bouncing inside one. Longer and wider runs (100 swings; boxes 400 and 800 cells
-wide) would show whether R2's trading ever turns into a drain, and are worth running on a faster machine. The cell
+**What it could become.** The settling question now has a sharper shape. A slow swing settles when its energy can go
+where it takes a long time to come back from: many patterns in wide boxes, and perhaps a wall that leaks a little
+between neighbours. The next runs would fix each pattern's sign so they repeat, run 1600 and 3200 cells long enough to
+judge, and measure how the return time grows with the number of patterns. The cell
 choice would be settled by a boundary-fitted computation of the two cells' rates. Tension also makes the cells' size a
 balance of the count and the tension, which is the first time the theory gives a cell a size of its own.
 
