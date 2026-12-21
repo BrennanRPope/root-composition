@@ -1,0 +1,12 @@
+== F1: one pattern a side, 200 cells, counts one to one, wall mass 100 times the field energy ==
+  released  5 cells off the balance (100.0): period 4388 ticks; spring estimate 4443
+  released 10 cells off the balance (100.0): period 4452 ticks; spring estimate 4443
+  released 15 cells off the balance (100.0): period 4384 ticks; spring estimate 4443
+  released 20 cells off the balance (100.0): period 4348 ticks; spring estimate 4443
+  periods differ by up to 2.4% -> passes: its own rate
+
+== F2: does the rate belong to the wall alone? ==
+  boxes twice as wide: period 8774 (spring estimate 8886), 1.97 times the 200-cell period
+  counts four to one (balance 133.3): period 4191 (spring estimate 4172), 0.94 times
+  wall mass four times larger (information): period 8845 (spring estimate 8887), 1.99 times
+  -> FAILS: the rate belongs to the wall and its boxes together (the push's slope over the wall's mass)

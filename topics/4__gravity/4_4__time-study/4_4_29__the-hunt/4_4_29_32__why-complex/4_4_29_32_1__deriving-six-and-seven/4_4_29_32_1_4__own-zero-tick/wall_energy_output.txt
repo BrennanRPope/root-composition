@@ -1,0 +1,10 @@
+== W1: one box, a free wall, inertia 10 000 times the pattern's energy ==
+  the wall went from 40 to 60.00 in 4313 ticks, ending at speed 0.0082 cells per tick (wave speed 0.707)
+  field energy 0.66780 of the start, wall's energy 0.33222 of the start; total kept within 0.002%
+  field energy x width 1.00170 of the start (within 0.17%); lowest pattern's share of the count 0.99996
+  -> passes
+
+== W2: two boxes sharing a free wall, fixed walls 121 cells apart ==
+  counts 1 and 1, released at 50: balance 60.50; time-averaged wall 60.50 over 2 whole swings (off by -0.00 cells); swing from 50.0 to 71.0; total energy kept within 0.010% -> passes
+  counts 4 and 1, released at 70: balance 80.67; time-averaged wall 79.75 over 2 whole swings (off by -0.92 cells); swing from 70.0 to 90.1; total energy kept within 0.011% -> passes
+  counts 4 and 1, released at 78: balance 80.67; time-averaged wall 80.61 over 2 whole swings (off by -0.06 cells); swing from 78.0 to 83.3; total energy kept within 0.000% -> information, not a test: a smaller swing, released nearer the balance

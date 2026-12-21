@@ -3540,6 +3540,8 @@ comparing, would face the same scorecard.
 
 ## Round 70: Coulomb's law from the centre's turn? (Dec 21, 2026)
 
+*The grid.* A cubic grid is used here because it is the easiest to compute on, not because the theory picks cubes; round 76 redoes this on close-packed cells.
+
 The question: with charge read as the colour centre's turn (round 66), can Coulomb's law, a force between two charges
 falling as the inverse square of their distance and proportional to the product of the charges, be derived from the
 theory's own pieces, or only placed in it?
@@ -3626,6 +3628,8 @@ times field from a meeting of two turns, and the sign rule from the turn's direc
 Coulomb's law the theory's own. The coupling constant would stay measured unless the theory fixes a scale.
 
 ## Round 71: why like charges repel and like masses attract (Dec 21, 2026)
+
+*The grid.* A cubic grid is used here because it is the easiest to compute on, not because the theory picks cubes; round 76 redoes this on close-packed cells.
 
 The question: round 70 got Coulomb's inverse square from the same neighbour pull that gives gravity's clocks their
 inverse square (page 4.4.29.18), yet like charges repel and like masses attract. Can the sign come from the theory's
@@ -3825,6 +3829,8 @@ own construction, would make the point count the theory's own.
 
 ## Round 74: why one count is electric and the other magnetic (Dec 21, 2026)
 
+*The grid.* A cubic grid is used here because it is the easiest to compute on, not because the theory picks cubes; round 76 redoes this on close-packed cells.
+
 The question: round 70's charge is a source of a field, as an electric charge is; round 73's hedgehog count is a
 wrapping over a shell, as a magnetic monopole's is. What in the theory makes the two kinds, and are they one thing
 seen two ways?
@@ -3959,6 +3965,480 @@ carries.
 
 **What it could become.** If the energy of a kept circulation came out as the turning rate times a unit the theory
 fixes, the moving-equilibrium picture would give E = hf, and with the clock's slowing, E = mc², from the same turn.
+
+## Round 76: the same rounds on close-packed cells (Dec 21, 2026)
+
+The question: rounds 70, 71, 73 and 74 used a cubic grid because it is the easiest to compute on, not because the
+theory picks cubes. Round 26 (above) found the plane prefers hexagons, and in space it was left between two cells close
+to a ball: the rhombic dodecahedron, the cell of the face-centred, densest sphere packing (each cell touching 12
+others, its dual cells tetrahedra and octahedra), and the truncated octahedron, the cell of the body-centred packing
+(8 nearest neighbours). Which results survive on those grids, what changes, and does any of it help choose between
+them? (The densest packing in eight dimensions, the E8 lattice, is the same kind of object one level up; it is named
+here only as that analogue.)
+
+**The tests (committed on their own before any result below).** Known: the inverse square at a distance holds on any
+regular grid (lattice Green's functions); the face-centred grid's dual cells are tetrahedra and octahedra.
+
+1. *F1, the inverse square.* With the neighbour pull to the 12 nearest neighbours (face-centred) and to the 8 nearest
+   (body-centred), pass if the flux through every closed surface round a count is the whole count exactly, and the
+   field's log-slope along the 110 direction (face-centred) and 111 direction (body-centred) is between −2.1 and −1.9
+   from 4 to 10 neighbour steps.
+2. *F2, the sign.* Pass if the settled response G(0, d) is positive and falls with distance on both grids, so round
+   71's sign rule holds unchanged.
+3. *F3, magnetic counts on the dual.* With random turns on the face-centred grid's links, pass if the face turns
+   (triangles) round every tetrahedron and every octahedron of the dual add to whole turns, with nonzero counts in
+   both kinds of cell.
+4. *F4, the point count.* Pass if a hedgehog's count over the triangulated surface of a large octahedron of
+   face-centred points is exactly one, and zero for one beside it.
+5. *F5, which grid is rounder.* Fixed now as information, not as a pass: at a distance of 5 neighbour steps, compare
+   the field's spread across directions on the two grids and on the cubic grid; the smaller spread is the rounder
+   grid. Whether roundness should decide is not claimed.
+
+**Result. Everything from rounds 70 to 74 survives on the close-packed cells, and on the face-centred grid the
+magnetic counts sit in tetrahedra and octahedra instead of cubes; nothing here chooses between the two packings.**
+([packed_cells.py](packed_cells.py), [packed_cells_output.txt](packed_cells_output.txt).)
+
+- *F1, the inverse square.* On both the face-centred grid (rhombic dodecahedron cells, 12 neighbours) and the
+  body-centred grid (truncated octahedron cells, 8 neighbours), the flux through every box round a count is the whole
+  count, 1.0000000000. The slope test, as fixed, failed in a box of 41 points a side: −2.03 at four steps, but −2.11
+  (face-centred) and −2.46 (body-centred) at ten, where the zero at the box's edge pulls the field down; the window
+  reached too close to the edge. Rerun in a box of 81 points a side, the slopes are −2.03 to −2.01 (face-centred) and
+  −2.06 to −2.03 (body-centred), inside the window. The first run stays recorded as a miss of the test's design.
+- *F2, the sign.* The settled response is positive and falls with distance on both grids, so round 71's rule holds:
+  held counts repel their like, held levels attract theirs.
+- *F3, magnetic counts on the dual.* With random turns on the face-centred grid's links, the face turns round every one
+  of 216 tetrahedra and 62 octahedra add to whole turns, from −1 to +2 in tetrahedra and −2 to +2 in octahedra.
+  Electric sources sit on the points (each owning a rhombic dodecahedron), magnetic counts in the tetrahedra and
+  octahedra between them: the swap of round 74, with the close-packed grid's own dual.
+- *F4, the point count.* A hedgehog counts exactly one over the triangulated surface of a large octahedron of
+  face-centred points, zero for one outside: round 73's argument never used the grid's shape.
+- *F5, roundness (information only).* At five neighbour steps the spread of distance times potential across
+  directions is 3.1 % (face-centred), 3.4 % (body-centred) and 2.7 % (cubic) in the larger box. The measure is not
+  clean (five steps is a different distance on each grid, and the box's edge still shows), and it does not decide
+  between the packings.
+
+![Left: the settled field of one count along a direction on the face-centred, body-centred and cubic grids, all
+falling parallel to one over r squared; right: on the face-centred grid, the face turns round tetrahedra and
+octahedra, every count a whole number](figures/packed_cells.png)
+
+283. **The inverse square on packed cells.** Flux the whole count on both grids; slopes −2.01 to −2.06 in the wider
+     box.
+     *Picture:* the three falling lines, parallel to the dashed one.
+284. **Magnetic counts in tetrahedra and octahedra.** Every dual cell of the face-centred grid holds a whole count.
+     *Picture:* the bars on whole numbers.
+
+**Misses kept.** *F1 failed as written* in the smaller box, from the box's edge; the wider box is a rerun, reported
+apart. *Nothing chooses a packing:* every result here holds on all three grids, so none of them is evidence for one
+cell shape over another. The cubic grid in rounds 70 to 74 was for convenience; the results do not depend on it.
+
+**What it could become.** A result that does depend on the cell shape would be one that differs near a count, where
+the grid's steps show: the field's spread across directions, the self-energy G(0, 0), or how a count's shell closes.
+Any of those, fixed before comparing, could test the theory's preference for close packing (round 26). The
+eight-dimensional densest packing, E8, is the analogue of the face-centred grid one level up; nothing here bears on it.
+
+## Round 77: a test near a count (Dec 21, 2026)
+
+The question: round 76 found that everything at a distance holds on the cubic, face-centred (rhombic dodecahedron)
+and body-centred (truncated octahedron) grids alike. The grid's steps can only show close to a count. Within a few
+cells of one count, how far does each grid's field depart from the smooth inverse square, and does any principle
+that does not mention a grid pick one of the three?
+
+**Fair comparison (fixed first).** The grid is unseen far away, so the three grids are compared at the same far field
+(the measured inverse square, one over four pi r) and the same cell volume (the same number of cells in a region).
+As a second reading, the same comparison at the same distance between neighbours. A grid is picked only if both
+readings pick it.
+
+**Known before computing.** The value of each grid's field at the count itself is known in print: Watson's integrals
+(1939; the cubic, face-centred and body-centred random walks). From them the self-energy ranking below can be worked
+out by hand, so test P2 is not blind; it is run to check the method and to record the answer. P1 has no value known
+to us in advance.
+
+**The tests (committed on their own before any result below).**
+
+1. *Check of the method.* The field of one count is solved on a periodic box (Fourier), and the box's constant and
+   its slow curvature are fitted far out and removed. Pass if the field at the count then matches Watson's value to
+   within one part in a thousand on all three grids; if not, nothing below is reported as a result.
+2. *P1, most even spread.* The departure at a site is the relative difference between its field and the smooth
+   inverse square. In three bands of distance from the count, 1 to 2, 2 to 3 and 3 to 4 cell widths (cell width = the
+   cube root of the cell volume), take the root-mean-square departure over the sites in the band. P1 picks a grid if
+   it has the smallest departure in all three bands, at least one and a half times smaller than the next grid in each
+   band, and the same holds with distance measured in neighbour steps. Otherwise P1 picks none.
+3. *P2, least energy for one count.* The energy held by one count is half its field at itself, in the fair units.
+   P2 picks the grid with the least energy if it is lower than the next by at least 2 % under both readings. Otherwise
+   P2 picks none.
+4. *P3, a measured fact near a count.* Usable only if some measured fact near a charge does not depend on a grid or
+   on another theory. Fixed now: none is known to us (the electron has no measured size; the proton's charge radius is
+   the proton's own structure, read through the standard model), so P3 is recorded as not testable.
+5. *The verdict.* A grid is chosen only if P1 and P2 pick the same grid. If they pick different grids, or either
+   picks none, no grid is chosen, and the round says so plainly.
+
+**Result. Near a count, the two principles pick different grids, so nothing chooses a cell shape yet: the
+face-centred grid (rhombic dodecahedra, the densest packing) gives the field closest to the smooth inverse square,
+while the cubic grid holds one count with the least energy.** ([near_count.py](near_count.py),
+[near_count_output.txt](near_count_output.txt).)
+
+- *Check of the method: passes.* The field at the count matches Watson's value on all three grids to within a few
+  parts in ten million.
+- *P1, most even spread: picks the face-centred grid.* The departure from the smooth inverse square, in the three
+  bands of 1 to 2, 2 to 3 and 3 to 4 cell widths, is 1.80 %, 0.67 % and 0.33 % on the face-centred grid, against
+  5.02 %, 2.61 % and 1.16 % on the cubic grid and 5.83 %, 1.85 % and 0.77 % on the body-centred grid. It is smallest by
+  at least 2.3 times in every band, and in neighbour steps too. At the nearest neighbours the departure is 2.1 %
+  (face-centred), 7.0 % (body-centred) and 8.2 % (cubic).
+- *P2, least energy for one count: picks the cubic grid.* In fair units the energy is 0.126 (cubic), 0.138
+  (body-centred) and 0.141 (face-centred) at the same cell volume, and 0.126, 0.151 and 0.158 at the same neighbour
+  distance. A smooth ball of one cell's volume would hold 0.077, less than any grid.
+- *P3: not testable,* as fixed.
+- *The verdict: no grid is chosen.* The roundest field and the cheapest count belong to different grids.
+
+![Left: the departure of each site's field from the smooth inverse square against distance from the count, for the
+cubic, face-centred and body-centred grids, the face-centred points lowest; right: the energy of one count on each
+grid, the cubic bar lowest, all above a dashed line for a smooth ball](figures/near_count.png)
+
+285. **The densest packing gives the roundest field near a count.** The face-centred grid departs least from the
+     smooth inverse square, by more than twice, from one to four cell widths.
+     *Picture:* the blue points below the grey and red ones.
+286. **Cubes hold one count with the least energy.** At the same far field, the cubic grid's count holds about 9 %
+     less energy than either close-packed grid.
+     *Picture:* the grey bar lowest.
+
+**Misses kept.** *The two principles disagree,* so this round does not pick a shape, and it does not support the
+close packing over cubes, or the other way round. *P2 was not blind:* its ranking follows from Watson's published
+values, and it is reported as a check, not as a find. *Energy may be the wrong question:* a smaller grid energy means
+the count spreads its field more, and the theory has no rule yet that says a grid should hold a count cheaply.
+
+**What it could become.** The two principles answer different questions: P1 asks how well a grid hides itself, P2 how
+cheaply it holds a count. A choice needs the theory to say which question space answers, from something it already
+has. Round 26's settling rule (walls move to lower the total rest rate) is the nearest candidate, but it was assumed,
+not derived; deriving it, or finding that it reduces to P1 or P2, would turn this round into a choice. The roundness
+result is also what one expects of the densest packing in any dimension, so E8 would be the eight-dimensional
+analogue; nothing here was computed there.
+
+## Round 78: deriving the settling rule (Dec 21, 2026)
+
+The question: round 26 moved shared walls to wherever the total rest rate of the enclosures on either side is least,
+and said so plainly: a rule of settling assumed on top, since the tick doesn't move walls (round 25). Round 77 then
+found two fair principles near a count pointing at different grids, and the settling rule was the nearest place to
+look for which one space follows. Can the rule be derived from the tick, and does the derived rule decide round 77's
+split?
+
+**The argument to be tested (fixed first).** A box held by mirror walls keeps its wave in a standing pattern. (a) If a
+wall moves slowly, the tick keeps the wave's count, its energy over its rate (the action, a whole-number quantity in the
+quantum reading), so the energy follows the rate: E = J·ω(a). (b) The push on a wall is then the energy given up per
+cell the wall moves, −dE/da, at fixed count. (c) A shared wall is still where the pushes from its two sides are equal,
+J_a·ω′(a) = J_b·ω′(b), which, with a + b fixed, is exactly where the total J_a·ω(a) + J_b·ω(b) stops changing; the
+balance is stable where the total is least, because ω is convex. So "least total rest rate" would be "pushes balance",
+with the count of each box kept, not a new rule. Not derived by this: that a wall moves when the pushes differ (a wall's
+own response, its inertia), and that it comes to rest instead of swinging about the balance point (nothing in the tick
+removes energy).
+
+**Known before computing.** (a) is the adiabatic invariant of a slowly changed oscillator (Ehrenfest 1916; a piston
+with a standing wave, Rayleigh), and (b) and (c) are radiation pressure on a mirror and the balance of two such
+pressures. What is tested is whether the theory's own tick, on whole cells, keeps the count as a wall steps one cell at
+a time.
+
+**The tests (committed on their own before any result below).**
+
+1. *T1, the count is kept.* On a line of cells with the neighbour pull (the tick of rounds 20 to 25) and mirror walls,
+   start a box of 40 cells in its lowest pattern and move one wall out one cell at a time to 60 cells, waiting M ticks
+   between steps. Pass if, for the slowest M tried (2000 ticks per step), the share of the count in the lowest pattern
+   stays at least 98 %, and energy times width, E·a, stays within 2 % of its start (E ∝ 1/a, the continuum form of
+   ω(a)). The same run with M = 1 (a sudden move) is reported for contrast, not as a test.
+2. *T2, balance is least total.* With the tick's own rate for a box of a cells, ω(a) = 2 sin(π / (2(a + 1))), and
+   counts J_a, J_b, a shared wall in a row of 2·60 cells: pass if the cell where the pushes change sign is the cell of
+   least total, for J_a = J_b (the middle) and for J_a = 4·J_b (where the continuum form puts a/b = 2, from
+   J_a/a² = J_b/b²).
+3. *T3, does the derived rule decide the cell shape?* The derived rule acts on enclosures whose walls can move; the
+   grid itself is not such an enclosure. Fixed now: it can speak to the grid only if each grid cell is itself an
+   enclosure holding one count in its lowest pattern (the levels picture of round 26, an assumption, labelled). Under
+   that assumption the energy per cell is the cell's rest energy (its lowest rate, round 26) plus the field energy of
+   one count on that grid (round 77), the second weighted by the measured fine-structure constant (one over 137.036,
+   unproven: read through quantum electrodynamics). (i) Pass "close packing over cubes" if the rest-energy gap between
+   the cube and the better close-packed cell is at least ten times the field-energy gap that favours cubes.
+   (ii) Pass "rhombic dodecahedron or truncated octahedron" if, with round 26's rates redone on finer grids and
+   extrapolated to the smooth limit, the gap between the two is at least three times the spread between two
+   extrapolation fits. Otherwise the derived rule does not choose between them, and the round says so.
+
+**Result. The settling rule is half derived. Its form follows from the tick: where the pushes on a shared wall
+balance is exactly where the total rest rate is least (T2 passes), and a held pattern does keep its count while its box
+grows. But the push itself needs the wall to take up the energy the pattern gives up, and on the theory's grid a wall
+moved by hand takes none: the energy goes into ringing at the grid's own scale instead (T1 fails as written). Under the
+levels assumption, the rule picks close packing over cubes by a wide margin, and the rhombic dodecahedron, the densest
+packing's cell, over the truncated octahedron by a thin one.** ([settling.py](settling.py),
+[settling_output.txt](settling_output.txt).)
+
+- *T1, the count is kept: fails as written.* Stepping a wall from 40 to 60 cells, the lowest pattern keeps 93 % of the
+  count at the slowest pace, but energy times width drifts by up to 67 %, far outside 2 %. Waiting longer between steps
+  does not help: 20, 200 and 2000 ticks per step give the same loss, because each one-cell step is sudden however long
+  the wait before it.
+- *Rerun after the miss, reported apart.* The test measured the total energy, and that was the wrong quantity. The
+  lowest pattern alone does what the argument says: its energy times width stays within 6 % in the 40-cell box and
+  within 1 % in a 400-cell box, with 99 % of the count kept. The total energy does not fall with the width at all (it
+  ends 9 to 12 % above its start). A wall stepped by hand does no work and takes no energy, so what the lowest pattern
+  gives up goes into short, grid-scale patterns. In a large box the count is kept, as the argument needs; what is
+  missing is somewhere for the released energy to go.
+- *T2, balance is least total: passes.* With equal counts the pushes balance and the total is least at the same cell,
+  the middle (60 and 60). With counts of four to one, both fall at 80 and 40, a ratio of exactly two, as the continuum
+  form gives. On whole cells the balance point and the least total coincide exactly.
+- *T3 (i), close packing over cubes: passes, under the levels assumption.* Per cell, in units of the reduced Planck
+  constant times light speed over the cell's width, the rest energies are 5.441 (cube), 5.193 (rhombic dodecahedron) and
+  5.200 (truncated octahedron). One count's field energy, weighted by the fine-structure constant, is about 0.012 to
+  0.013. The cube's rest-energy excess is 183 times the field-energy edge it has from round 77, so the rest energy
+  decides, and it favours the close-packed cells.
+- *T3 (ii), between the two close-packed cells: passes, thinly.* Extrapolated to the smooth limit, the rhombic
+  dodecahedron's lowest value is 1.0517 of a ball's and the truncated octahedron's 1.0542. The gap is 5.2 times the
+  spread between the two fits, so the rhombic dodecahedron is lighter, as the test was fixed. The extrapolation is long,
+  though: the finest grids sit near 1.01 to 1.03 and the limit is about 4 % beyond them, sixteen times the gap. The
+  values on every grid agree in order, but a computation that fits the faces exactly (finite elements) is needed before
+  this is counted as more than a lead.
+
+![Left: a wall stepped out from 40 to 60 cells and from 400 to 600; the lowest pattern's share and energy times width
+stay near one, closer in the large box, while the total energy rises instead of falling as one over the width. Middle:
+the total rate of two boxes sharing a wall against the wall's position, least at the middle for equal counts and at two
+to one for counts of four to one. Right: each cell's lowest value over a ball's on five grids, with fits to the smooth
+limit; the rhombic dodecahedron below the truncated octahedron, the cube far above](figures/settling.png)
+
+287. **Pushes balance where the total is least.** For two boxes sharing a wall, the cell where the pushes change sign
+     is the cell of least total rest rate, exactly, on whole cells; sizes go as the square root of the counts.
+     *Picture:* the dots at the bottoms of the middle panel's curves.
+288. **A moved wall keeps the count but not the energy.** In a large box the lowest pattern keeps its count and its
+     energy falls as one over the width, but a wall stepped by hand takes none of the released energy, which rings at
+     the grid's scale.
+     *Picture:* the left panel's blue and green dashed lines at one, the red lines above.
+289. **The lightest cell, under levels, is close-packed.** With grid cells as enclosures each holding one count, rest
+     energy decides over field energy by about 180 times, and the cell is the rhombic dodecahedron (thin margin).
+     *Picture:* the right panel's blue line ending lowest.
+
+**Labels.** *Derived:* the balance of pushes is the least total (from the tick's rates); the count kept in a large box
+(from the tick). *Unproven:* that a wall takes up the energy its contents release and moves when the pushes differ
+(the wall's own response); that grid cells are themselves enclosures each holding one count (the levels picture,
+round 26); the fine-structure constant's value, read through quantum electrodynamics. *Chosen:* the units of the
+comparison (same far field, same cell volume, from round 77). No Lean in this round: T2's one-line argument is the
+two-variable mean inequality already proved (`four_mul_le`, round 26), and T1 and T3 are numerical.
+
+**Misses kept.** *T1 measured the wrong quantity,* the total energy instead of the lowest pattern's; the rerun is
+reported apart. *The push is not derived:* the tick gives a wall nowhere to put energy, so the derivation stops at the
+step it set out to make. *Settling is not derived either:* with nothing removing energy, a wall that does move would
+swing about the balance point, not stop at it. *T3 (ii) rests on a long extrapolation.*
+
+**What it could become.** The one missing piece is a wall that can take up energy. Round 25 found walls can't hold
+themselves without a new number; the same new number, a wall's own inertia, would also be what lets it be pushed. The
+cleanest next step is to make a wall out of the tick itself, a cell whose own turn can move, and see whether the
+energy the pattern releases goes into the wall's motion instead of into ringing. That would make the settling rule
+fully derived, and with it round 77's split would be decided by rest energy, toward the densest packing, under the
+levels assumption. A boundary-fitted computation of the two close-packed cells' lowest rates would settle T3 (ii).
+
+## Round 79: giving walls energy (Dec 21, 2026)
+
+The question: round 78 found that a wall stepped by hand takes none of the energy its box's pattern gives up, so the
+push on a wall, and with it the settling rule, still rested on a wall's own response. What would let a wall take up
+energy, and is it already in the theory's pieces? With it, does the moved-wall test pass, and does a free wall between
+two boxes find round 78's balance point by itself?
+
+**Where to look first (fixed first).** Three of the theory's pieces bear on it. (a) The neighbour pull already stores
+energy in each link, so the push can come from the link between the last cell and the wall: if the wall sits partway
+between cells, that link is shorter, its pull stronger in proportion, and the energy it stores changes as the wall
+moves; the push is that change. (b) A wall that moves needs inertia, and round 72 reads mass as a held level: a wall
+whose cell holds a level would have that level's rest energy as its inertia. (c) What makes the wall hold together is
+round 25's open question, and this round does not answer it. So the plan puts in exactly one number by hand, the wall's
+inertia M, and nothing else: the push comes from the pull, and the wall's motion from its inertia. If that works, the
+inertia is proposed as one single-purpose piece, under review, for the maintainer to adopt or not.
+
+**Known before computing.** A mirror that moves under a wave's pressure is the classic radiation-pressure piston,
+and with a heavy mirror the wave's action is kept (Ehrenfest's adiabatic invariant); the work done on the mirror is the
+energy the wave gives up. What is tested is whether the theory's tick, with the shortened link, does this on its cells.
+
+**Model.** Cells on a line with the neighbour pull (strength one half per unit link, the tick of rounds 20 to 25, run in
+small sub-steps of one twentieth of a tick so the wall's motion is smooth); a mirror wall at a position x between
+cells, its link to the last cell of length ℓ shortened in proportion (pull one half over ℓ); the wall feels the change
+in that link's stored energy as it moves. When the wall passes a cell, the cell joins or leaves its box with the value
+that keeps the link's energy unchanged. The wall's position may be any fraction: this is *adapted*, since the theory
+puts walls on whole cells.
+
+**The tests (committed on their own before any result below).**
+
+1. *W1, the energy goes into the wall.* A box of 40 cells holds its lowest pattern; its left wall is fixed, its right
+   wall free with nothing beyond it, inertia M = 10 000 times the pattern's energy. Let it run until the wall reaches
+   60 cells. Pass if all three hold: the total of field and wall energy is kept within half a percent; the field
+   energy times the box width is kept within 2 % (the count kept, round 78's argument); and the share of the count in
+   the lowest pattern stays at least 98 %.
+2. *W2, a free wall finds the balance.* Two boxes between fixed walls 121 cells apart share one free wall, each holding
+   its lowest pattern, with counts one to one (wall released at 50; balance at the middle, 60.5) and four to one
+   (released at 70; balance where the widths are two to one, 80.7). Pass if, over the run, the wall's time-averaged
+   position is within one cell of the balance in both cases. Its swing is reported, not tested: nothing in the tick
+   removes energy, so it is expected to swing about the balance, not stop.
+3. *What follows.* If W1 and W2 pass, the push and the balance point are derived from the pull, given the wall's
+   inertia, and round 78's cell-shape result (close packing over cubes, under the levels picture) rests on the push
+   instead of an assumed rule. Settling to rest is not tested; it would need a way for the swing's energy to leave.
+
+**Result. With one number put in by hand, the wall's inertia, the push on a wall comes out of the neighbour pull:
+a free wall takes up exactly the energy its box gives up, the box keeps its count, and a wall shared by two boxes swings
+about round 78's balance point by itself. Both tests pass. The settling rule's balance is now derived from the pull,
+given that inertia; the wall still swings instead of settling, and what holds a wall together is still open.**
+([wall_energy.py](wall_energy.py), [wall_energy_output.txt](wall_energy_output.txt).)
+
+- *W1, the energy goes into the wall: passes.* The free wall moves from 40 to 60 cells in about 4300 ticks, ending at
+  0.008 cells a tick, about one ninetieth of the wave's speed. The field ends at 0.668 of its starting energy and the
+  wall holds 0.332; the total is kept within 0.002 %. Field energy times width is kept within 0.17 %, and 99.996 % of
+  the count stays in the lowest pattern. This is round 78's moved-wall test passing, now that the wall can take the
+  energy.
+- *W2, a free wall finds the balance: passes.* With counts one to one, released at 50, the wall swings between 50 and
+  71 and averages 60.50 over two whole swings, on the balance. With counts four to one, released at 70, it swings
+  between 70 and 90 and averages 79.75, 0.92 cells below the balance of 80.67: inside the one-cell bar, but close to
+  it. The swing is lopsided, because the push grows faster on the narrow side, so a wide swing spends longer on the
+  wide side. As information, not a test, a release at 78 gives a swing from 78 to 83 that averages 80.61, 0.06 cells
+  from the balance. Total energy is kept within 0.011 % in every run.
+- *The swing doesn't stop,* as expected: nothing in the tick removes energy, so the wall stays at full swing.
+
+![Left: as the free wall moves from 40 to 60 cells, the field's energy falls along 40 over the width and the wall's
+energy rises by the same amount, the total level. Right: a free wall between two boxes swinging about the dashed balance
+lines, the middle for equal counts and two to one in width for counts of four to one, with a smaller swing for a release
+near the balance](figures/wall_energy.png)
+
+290. **A wall with inertia takes the energy its box gives up.** The field's energy falls as one over the width, the
+     count is kept, and the wall's energy makes up the difference exactly.
+     *Picture:* the blue and red lines meeting at a level black total.
+291. **A free wall swings about the least total.** The push from the pull is enough; no settling rule is put in.
+     *Picture:* the swings centred on the dashed lines.
+
+**The proposed piece, under review.** *A wall carries inertia:* a wall between cells has a mass of its own, so the
+push of the pull on its last link moves it. That is all it says. It is put in by hand here, one number per wall, and
+the round shows what it buys: the push and the balance follow from the pull. It may come from a piece the theory
+already has: round 72 reads mass as a held level, so a wall whose cell holds a level would carry that level's rest
+energy as its inertia. That would need the wall's cell to hold a level, which is round 25's open question (what holds a
+wall together), so it is not claimed here. The piece is a proposal for the maintainer to adopt or not; until then
+every use of it says "rests on the proposed wall inertia, under review".
+
+**Labels.** *Derived:* the push on a wall, as the change in its last link's stored energy (from the pull); that the
+count is kept and the released energy goes into the wall; that a free wall swings about the least total.
+*Adapted:* the wall at a fractional position, with its last link shortened in proportion, and the sub-steps of one
+twentieth of a tick, since the theory puts walls on whole cells and steps whole ticks. *Unproven:* the wall's inertia
+(put in by hand, proposed above). No Lean in this round: the results are numerical, and the one-line balance argument
+is round 78's.
+
+**Misses kept.** *The wall swings and does not settle.* "Settling" in round 26 meant stopping at the balance, and that
+is still not derived. *W2's lopsided swing* came within a tenth of a cell of the one-cell bar; the small-swing run shows
+the reason. *The fractional wall* is a step away from whole cells; a wall that moves a whole cell at a time, as in round
+78, gives the energy to ringing instead.
+
+**What it could become.** Two pieces are left. One is a way for a swing's energy to leave: a wall that sheds its
+motion as waves into the boxes on either side would settle, and the tick already makes waves, so a wall coupled to more
+than one pattern might settle by itself. The other is round 25's question, what holds a wall, which would also say
+whether its inertia is a held level. With the push now derived, round 78's cell-shape result rests on the proposed
+inertia and the levels picture, not on an assumed settling rule.
+
+## Round 80: why the wall never settles (Dec 21, 2026)
+
+The question: round 79's free wall swings about the balance point forever. Why doesn't it settle, and can it settle by
+itself on the theory's tick, with no friction put in?
+
+**The argument to be tested (fixed first).** The tick is reversible: run backward, it retraces every step (the theory
+is append-only and deterministic), so nothing on the grid can simply lose energy. The wall can stop swinging only by
+handing its swing to the waves in its boxes, and only to waves that don't hand it back. Two things decide whether that
+happens. (a) A pattern takes energy from the swing only if its rate can keep pace with it: in round 79 each box held
+one pattern, and the wall moved far slower than any pattern's rate, so the count of each pattern was locked (round 78's
+argument) and the swing had nowhere to go. (b) Energy handed to a few patterns comes back, because a finite reversible
+system returns close to where it started; handed to many patterns, it takes so long to come back that the wall looks
+settled for any time one watches. So the prediction is: one pattern a side, no settling; many patterns a side,
+settling that holds for as long as one watches; few patterns, settling that undoes itself.
+
+**Known before computing.** A mirror in a field with many excited patterns feels a drag (radiation friction, the
+piston problem of statistical mechanics) and a slow wall in a field with one pattern feels none (the adiabatic
+invariant). A finite reversible system returns arbitrarily close to its start (Poincaré's recurrence). What is tested
+is whether the theory's tick, with round 79's wall, shows all three.
+
+**The tests (committed on their own before any result below).** Round 79's model: two boxes 200 cells wide in all, a
+free wall with inertia 100 times the total field energy, released 20 cells from the balance point, each box holding half
+the field energy. The swing is measured as the wall's energy of motion averaged over one starting swing period.
+
+1. *S1, one pattern a side.* Each box holds only its lowest pattern. Pass ("does not settle") if, after 20 starting
+   periods, the swing over the last two periods is at least nine tenths of the swing over the first two.
+2. *S2, many patterns a side.* The same, but each box's energy is spread evenly over all its patterns, with random
+   phases (seed fixed). Pass ("settles") if the swing over the last two of 20 periods is below one quarter of the first
+   two, and, once below one quarter, never rises back above one half.
+3. *S3, few patterns.* As S2, but the two boxes 40 cells wide in all (released 4 cells from the balance), run for 40
+   starting periods. Pass ("the settling undoes itself") if the swing falls below one quarter of its start and later
+   comes back above one half.
+
+4. *A second question, added before computing: is the swinging wall a gluon?* A gluon carries the colour force
+   between quarks; between two quarks pulled apart, the colour field forms a tube whose energy grows in step with the
+   distance, and gluons are massless and carry colour. Three checks, fixed now. *G1, a tube:* pass if the push on the
+   wall is the same, within a fifth, for every displacement from 10 to 40 cells off the balance (energy growing in step
+   with distance, as in a tube). *G2, colour:* colour here is the centre's turn by thirds (rounds 65 and 66), a whole
+   count; pass if the swing comes in whole steps: two releases, 10 and 20 cells off the balance, giving swing energies
+   in a whole-number ratio other than the smooth ratio of four. *G3, no mass:* a gluon has none, and round 79 gave the
+   wall a mass by hand, so G3 fails by construction; it is recorded, not computed.
+
+5. *A third question, added after S1 to S3 and G1 to G3 had run, before this one was computed: is the swing a
+   particle?* A pattern that rings at its own fixed rate whatever the kick, and can't leak, is what a particle is in
+   a field (a stable mode with its own frequency). *F1:* with one pattern a side (S1's setup), release the wall 5, 10,
+   15 and 20 cells off the balance; pass ("its own rate") if the swing period is the same within 5 % for all four.
+   *F2:* pass ("the rate is the wall's own") if the period also stays within 5 % when the boxes are twice as wide (400
+   cells) or the counts four to one; otherwise the rate belongs to the wall and its boxes together, set by the push and
+   the wall's mass. The measured rate is compared with the spring estimate, the square root of the push's slope over
+   the wall's mass.
+
+**Result. The swing is a ringing mode with a fixed rate, but not a gluon and not a particle of its own; and this model
+can't yet say whether the wall ever settles.** The wall swings at the same rate for every kick size, within 2.4 %,
+matching the spring estimate. That rate is set by the wall's mass and the push of its two boxes, not by the wall alone:
+it doubles when the boxes are twice as wide, and goes as the square root of the wall's mass. On settling, the tests ran
+into the model's own limits: the energy the model loses or gains when the wall crosses cells is larger than the
+swing's whole energy, so neither the slow loss in S1 nor the apparent settling in S2 and S3 can be read as a result.
+([settle.py](settle.py), [settle_output.txt](settle_output.txt), [swing_freq.py](swing_freq.py),
+[swing_freq_output.txt](swing_freq_output.txt).)
+
+- *S1, one pattern a side: fails as written.* The swing over the last two periods is 0.84 of the first two, below the
+  nine-tenths bar. Rerun, reported apart: the averaging window used a starting period of 6283 ticks, but the measured
+  period is about 4400, so each window held about one and a half swings. Swing by swing, the reach falls slowly, from
+  20.4 to about 18 cells, about one fifth of the swing's energy over 27 swings. The swing holds less than a tenth of
+  a percent of the total energy, though, and the model keeps the total only to 0.2 %. A loss that small is inside the
+  model's own bookkeeping error, so it is not a result. (The release was also nearer the true balance than intended,
+  about 10 cells off rather than 20, because each box was filled with half the energy at the release point, not at
+  the balance.)
+- *S2, many patterns a side: fails as written.* The swing ends at 0.24 of its start, but after falling to 0.06 it
+  rises back to 0.88. The model kept the total energy only to 11 %, far more than the swing holds, so the run says
+  nothing about settling.
+- *S3, few patterns: passes as written, but not trusted.* The swing falls to 0.04 of its start and comes back to 1.20,
+  which is the predicted return, but with the energy kept only to 9 % it can't count as evidence.
+- *G1, a tube: fails.* The push back toward the balance grows with the distance: 5.6 times larger at 40 cells off than
+  at 10. That is a spring, not a tube.
+- *G2, colour: fails.* Releasing twice as far off gives 4.13 times the swing energy, the smooth ratio for a spring, not
+  a whole-number step. The swing comes in any size, so it carries no count and no colour.
+- *G3, no mass: fails by construction.* The wall's mass was put in by hand in round 79.
+- *F1, its own rate: passes.* Released 5, 10, 15 and 20 cells off the balance, the wall swings with periods of 4388,
+  4452, 4384 and 4348 ticks, within 2.4 % of each other and of the spring estimate, 4443. The first run of this script
+  timed the pattern's fast shake instead of the swing and put the four-to-one balance in the wrong place; both were
+  fixed before any result was read, and the first output is not kept as a finding.
+- *F2, the wall's own rate: fails.* With boxes twice as wide the period is 1.97 times longer, with counts four to one
+  it is 0.94 times, and with a mass four times larger (information) 1.99 times. The rate belongs to the wall and its
+  boxes together: the square root of the push's slope over the wall's mass.
+
+![Left: the wall's position minus the balance against time for releases 5, 10, 15 and 20 cells off, all crossing zero
+together, the same rate whatever the kick. Right: the push on the wall against distance off the balance, rising
+steadily, against a flat dashed line for a tube that pushes the same at every distance](figures/settle.png)
+
+292. **The swing has a fixed rate, set by the wall and its boxes together.** Every kick swings at the same rate, the
+     square root of the push's slope over the wall's mass; it changes with the boxes' width and the wall's mass.
+     *Picture:* the four curves crossing zero together.
+293. **The swinging wall is not a gluon.** Its push grows with distance (a spring, not a tube), its swing comes in any
+     size (no colour), and it has a mass.
+     *Picture:* the right panel's rising line against the flat dashed one.
+
+**Labels.** *Derived:* the swing's fixed rate (from the pull, given the wall's mass); that the push grows with
+distance. *Unproven:* the wall's mass (round 79's proposal, under review); this round rests on it. *Adapted:* round
+79's fractional wall.
+
+**Misses kept.** *S1 and S2 measured the swing with the wrong period,* and S1 released the wall about 10 cells from the
+true balance, not 20. *The model can't answer the settling question,* because its energy errors at cell crossings
+(0.2 % with one pattern, 9 to 11 % with many) are larger than the swing's energy. *The first period measurement was
+broken* (it timed the fast shake). *Not a gluon,* on all three checks. *Not the wall's own rate:* the swing is a mode
+of the wall and its boxes, like a drum skin's note, not a particle with a mass of its own.
+
+**What it could become.** The settling question needs a wall model that keeps energy exactly at cell crossings: a
+wall that moves one whole cell at a time and pays for each step from its own energy of motion would do it, and the
+theory's whole cells suit it. With that, S1 to S3 can be rerun as fixed. The swing itself is the nearest thing here to
+the maintainer's hunch of a particle in the never-settling wall: a mode that rings at a fixed rate. In the bag model of
+hadrons (MIT, 1974), quarks are held in a bag whose wall balances their pressure, as round 79's wall does, and the bag
+has breathing modes much like this swing. That is the closer analogue, and it would be the place to look next.
 
 ## What it means
 
@@ -4407,7 +4887,7 @@ fillings, and the free-and-bound reading of Koide's cone, with its miss.
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py), [figure_electric_magnetic.py](figure_electric_magnetic.py), [figure_matter_energy.py](figure_matter_energy.py); round 75's energy: [matter_energy.py](matter_energy.py) with its `_output.txt`; round 74's counts: [electric_magnetic.py](electric_magnetic.py) with its `_output.txt`; round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py), [figure_electric_magnetic.py](figure_electric_magnetic.py), [figure_matter_energy.py](figure_matter_energy.py), [figure_packed_cells.py](figure_packed_cells.py), [figure_near_count.py](figure_near_count.py), [figure_settling.py](figure_settling.py), [figure_wall_energy.py](figure_wall_energy.py), [figure_settle.py](figure_settle.py); round 80's swing: [settle.py](settle.py) and [swing_freq.py](swing_freq.py) with their `_output.txt`; round 79's walls with energy: [wall_energy.py](wall_energy.py) with its `_output.txt`; round 78's settling rule: [settling.py](settling.py) with its `_output.txt`; round 77's test near a count: [near_count.py](near_count.py) with its `_output.txt`; round 76's packed grids: [packed_cells.py](packed_cells.py) with its `_output.txt`; round 75's energy: [matter_energy.py](matter_energy.py) with its `_output.txt`; round 74's counts: [electric_magnetic.py](electric_magnetic.py) with its `_output.txt`; round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
