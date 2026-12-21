@@ -52,8 +52,9 @@ def prods : (n : Nat) → Cells R n → List R
 
 /-- A fixed mix: weights times entries, added up. -/
 def dot : List R → List R → R
+  | [], _ => 0
+  | _ :: _, [] => 0
   | a :: as, b :: bs => a * b + dot as bs
-  | _, _ => 0
 
 theorem prods_length : ∀ (n : Nat) (x : Cells R n), (prods n x).length = 2 ^ n
   | 0, _ => rfl
@@ -65,8 +66,8 @@ theorem dot_append : ∀ (w u w' u' : List R), w.length = u.length → dot (w ++
   | a :: as, b :: bs, w', u', h => by
     simp only [List.cons_append, dot]
     rw [dot_append as bs w' u' (by simpa using h)]; constructive_arith
-  | [], _ :: _, _, _, h => by simp at h
-  | _ :: _, [], _, _, h => by simp at h
+  | [], _ :: _, _, _, h => nomatch h
+  | _ :: _, [], _, _, h => nomatch h
 
 theorem dot_map (c : R) : ∀ (w u : List R), dot w (u.map (c * ·)) = c * dot w u
   | [], _ => by simp [dot]; constructive_arith
@@ -103,7 +104,8 @@ theorem mix_unique : ∀ (n : Nat) (w : List R), w.length = 2 ^ n → (∀ x, do
     | [a], _ =>
       have := h (); simp [prods, dot] at this; intro b hb; simp at hb; rw [hb]; constructive_arith
   | n + 1, w, hl, h => by
-    have hl' : (w.take (2 ^ n)).length = 2 ^ n := by simp [hl]; grind
+    have hl' : (w.take (2 ^ n)).length = 2 ^ n := by
+      rw [List.length_take, hl]; exact Nat.min_eq_left (Nat.pow_le_pow_right (by decide) (Nat.le_succ n))
     have hd' : (w.drop (2 ^ n)).length = 2 ^ n := by simp [hl]; constructive_arith
     have split : ∀ x c, dot w (prods (n + 1) (x, c))
         = c.1 * dot (w.take (2 ^ n)) (prods n x) + c.2 * dot (w.drop (2 ^ n)) (prods n x) := by

@@ -194,6 +194,25 @@ theorem strong_induction {P : Nat → Prop} (h : ∀ n, (∀ m, m < n → P m) �
     (fun _ ih m hm => h m fun k hk => ih k (Nat.lt_of_lt_of_le hk (Nat.le_of_lt_succ hm))) N
   key (n + 1) n (Nat.lt_succ_self n)
 
+/-- An odd whole number is never even: 2a + 1 ≠ 2b (compare remainders on division by 2). -/
+theorem two_mul_add_one_ne_two_mul (a b : Nat) : 2 * a + 1 ≠ 2 * b := by
+  intro h
+  have h1 : (1 + 2 * a) % 2 = (2 * b) % 2 := by rw [Nat.add_comm]; exact congrArg (· % 2) h
+  rw [Nat.add_mul_mod_self_left, Nat.mul_mod_right] at h1
+  exact absurd h1 (by decide)
+
+/-- One step flips the parity: an even n is followed by an odd n + 1. -/
+theorem succ_mod_two_of_mod_two_eq_zero {n : Nat} (h : n % 2 = 0) : (n + 1) % 2 = 1 := by
+  have hq := Nat.mod_add_div n 2
+  rw [h] at hq
+  rw [← hq, show 0 + 2 * (n / 2) + 1 = 1 + 2 * (n / 2) by constructive_arith, Nat.add_mul_mod_self_left]
+
+/-- One step flips the parity: an odd n is followed by an even n + 1. -/
+theorem succ_mod_two_of_mod_two_eq_one {n : Nat} (h : n % 2 = 1) : (n + 1) % 2 = 0 := by
+  have hq := Nat.mod_add_div n 2
+  rw [h] at hq
+  rw [← hq, show 1 + 2 * (n / 2) + 1 = 0 + 2 * (n / 2 + 1) by constructive_arith, Nat.add_mul_mod_self_left]
+
 /-! ## 6. Signed whole numbers: the gcd of two integers
 
 `Int.gcd a b` is `Nat.gcd a.natAbs b.natAbs`, so each fact below is read off the whole-number ones above through
@@ -446,6 +465,13 @@ theorem emod_two_eq (x : _root_.Int) : x % 2 = 0 ∨ x % 2 = 1 := by
   have h0 := _root_.Int.emod_nonneg x (show (2 : _root_.Int) ≠ 0 by decide)
   have h1 := _root_.Int.emod_lt_of_pos x (show (0 : _root_.Int) < 2 by decide)
   constructive_arith
+
+/-- An odd integer is never even: 2a + 1 ≠ 2b (compare remainders on division by 2). -/
+theorem two_mul_add_one_ne_two_mul (a b : _root_.Int) : 2 * a + 1 ≠ 2 * b := by
+  intro h
+  have h1 : (1 + 2 * a) % 2 = (2 * b) % 2 := by rw [_root_.Int.add_comm]; exact congrArg (· % 2) h
+  rw [_root_.Int.add_mul_emod_self_left, _root_.Int.mul_emod_right] at h1
+  exact absurd h1 (by decide)
 
 theorem pow_dvd_pow_iff {a b : _root_.Int} {n : Nat} (hn : n ≠ 0) : a ^ n ∣ b ^ n ↔ a ∣ b := by
   rw [← _root_.Int.natAbs_dvd_natAbs, ← _root_.Int.natAbs_dvd_natAbs, _root_.Int.natAbs_pow, _root_.Int.natAbs_pow]

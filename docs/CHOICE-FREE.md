@@ -775,6 +775,18 @@ number on this page.
   whose supports are known to stop or known to keep occurring. No other theorem used the old either-or. The doubling
   map's bit shift, `doubling_shift`, is now stated with the page's own `binaryDigit` (built by halving, one step at
   a time) and 2·x in place of core Lean's `Nat.testBit` and x <<< 1; it says the same thing.
+- **Seventy-one more, page by page (224 → 153).** Ring identities that still used `grind` (path names, fresh look,
+  the Riemann counting pages, Hückel and Möbius counts, congruence monoids, the Tate operator) now go through the
+  constructive provers, with the noncommutative one for the path-name chains. Parity steps use two new whole-number
+  facts, `succ_mod_two_of_mod_two_eq_zero` and `succ_mod_two_of_mod_two_eq_one`, and `two_mul_add_one_ne_two_mul`
+  (an odd number is never even) for whole and signed numbers, in place of `omega`; this clears Hopf invariant one,
+  the dial-zero unique splitting and the XOR fold. Matches with a catch-all case now list their cases (the many-cell
+  dot product, the both-part of an alignment), and bounded integer searches read a finite table with `decide` (the
+  Beraha numbers on the Lee–Yang cluster page). Three statements now name the characteristic: the logistic fold
+  (`fold_eq`, `logistic_fold`, `logistic_iter_fold`) and the two new-force ratios `vector_over_tensor` and
+  `every_rung_four_thirds` assume a field of characteristic zero, as their pages' sections and the original
+  statements over the reals already did. In characteristic 2 these identities hold only by a case split on whether
+  2 = 0, which needs excluded middle; no use of them is in characteristic 2.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

@@ -27,8 +27,7 @@ theorem tower_leading_yukawa (q : K) (hq : q ≠ 1) :
 
 theorem dual_exponent_mond : (3 / 2 : K) / (3 / 2 - 1) = 3 := by constructive_arith
 theorem holder_pair : (1 : K) / (3 / 2) + 1 / 3 = 1 := by constructive_arith
-omit [IsCharP K 0] in
-theorem vector_over_tensor : (2 : K) / (1 / 2) = 4 := by grind
+theorem vector_over_tensor : (2 : K) / (1 / 2) = 4 := by constructive_arith
 theorem scalar_over_tensor : (3 / 2 : K) / (1 / 2) = 3 := by constructive_arith
 theorem like_charges_cancel : (1 / 2 : K) + 3 / 2 - 2 = 0 := by constructive_arith
 theorem opposite_charges_add : (1 / 2 : K) + 3 / 2 + 2 = 4 := by constructive_arith
@@ -94,9 +93,8 @@ statements over any field of characteristic 0, proved by constructive_arith in p
 section PartI
 variable {K : Type} [Field K] [IsCharP K 0]
 
-omit [IsCharP K 0] in
 /-- Each rung between static masses: 5D weight 2/3 over 4D weight 1/2 is 4/3. -/
-theorem every_rung_four_thirds : (2 / 3 : K) / (1 / 2) = 4 / 3 := by grind
+theorem every_rung_four_thirds : (2 / 3 : K) / (1 / 2) = 4 / 3 := by constructive_arith
 
 /-- The zero rung's 4/3 is gravity (1) plus the new force (1/3). -/
 theorem zero_rung_split : (1 : K) + 1 / 3 = 4 / 3 := by constructive_arith

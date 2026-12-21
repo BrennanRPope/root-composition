@@ -157,10 +157,8 @@ theorem fold_xor_trues (n : Nat) : wpow (-2 : Int) 1 n = (n % 2 : Nat) := by
   | succ n ih =>
     simp only [wpow] at *; rw [ih]; unfold circK
     rcases Nat.mod_two_eq_zero_or_one n with h | h
-    · have : (n + 1) % 2 = 1 := by omega
-      rw [h, this]; decide
-    · have : (n + 1) % 2 = 0 := by omega
-      rw [h, this]; decide
+    · rw [h, WholeNumberFacts.succ_mod_two_of_mod_two_eq_zero h]; decide
+    · rw [h, WholeNumberFacts.succ_mod_two_of_mod_two_eq_one h]; decide
 
 /-! ## 2. XOR's wall is the fair coin: the one-time pad -/
 
@@ -297,7 +295,7 @@ theorem zero_definable (y : Nat) : (∀ a, fexp a y = a) ↔ y = 0 := by
 
 /-- With 0 in hand the successor is shifted add with 0, and plain + is shifted add, shifted back. -/
 theorem succ_and_add (x y z : Nat) : sadd x 0 = x + 1 ∧ (x + y = z ↔ sadd x y = z + 1) := by
-  unfold sadd; constructor <;> omega
+  unfold sadd; exact ⟨rfl, Nat.add_right_cancel_iff.symm⟩
 
 /-- The circle operation alone is multiplication in disguise: the lift x ↦ x + 1 carries (Nat, ◯, 0)
     onto the positive numbers under ×, one-to-one. -/

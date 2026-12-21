@@ -54,7 +54,9 @@ def originMovedComposition (a b c x y : Nat) : Nat := c + a * x + a * y + b * x 
     (a + b·x)(a + b·y) = a + b·(x ⋆ y). At a = 1 this is the slopes-multiply move of page 9.2.5. -/
 theorem congruence_monoid_product_eq_origin_moved_composition {a b c : Nat} (hc : a * a = a + b * c) (x y : Nat) :
     (a + b * x) * (a + b * y) = a + b * originMovedComposition a b c x y := by
-  unfold originMovedComposition; grind
+  unfold originMovedComposition
+  rw [show (a + b * x) * (a + b * y) = a * a + b * (a * x + a * y + b * x * y) by constructive_ring, hc]
+  constructive_ring
 
 /-- **Moving the origin turns the rule into dial b exactly** (on the integers): with b·e = 1 − a,
     x ⋆ y − e = (x − e) ∘_b (y − e). The positions measured from e compose on dial b. -/
