@@ -2747,7 +2747,7 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.N_dvd	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.N_mul	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.N_nonneg	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.N_of_isUnit	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.N_pos	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.N_pos	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.N_zero	
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.add_im	
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.add_re	
@@ -2765,7 +2765,7 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.dvd_mul_left_of	prope
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.dvd_refl	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.dvd_sub	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.dvd_trans	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.eq_zero_of_N	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.eq_zero_of_N	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.even_cube_root	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.ext	
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.ext_iff	
@@ -2774,7 +2774,7 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.intCast_im
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.intCast_re	
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.isUnit_of_N	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.mul_conj	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.mul_eq_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.mul_eq_zero	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.mul_im	
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.mul_re	
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.natCast_im	
@@ -2828,7 +2828,7 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.flt3_circ_iff	propext, Cl
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.flt3_nat	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.gcd_factors	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.key_cube	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.measure_lt	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.measure_lt	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.mpow_three	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.mpow_three_mod3	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.no_sol	propext, Classical.choice, Quot.sound
@@ -5766,19 +5766,19 @@ FusedAlgebra.Topics.Lean_4_4_30__AppendOnly	AppendOnly.readBack_is_write	propext
 FusedAlgebra.Topics.Lean_4_4_30__AppendOnly	AppendOnly.readBack_write	propext, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_30__AppendOnly	AppendOnly.wall_forgets	propext, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_30__AppendOnly	AppendOnly.write_readBack	propext, Quot.sound
-FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.Q_cons	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.Q_nil	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.Q_zero_exps	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.Q_cons	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.Q_nil	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.Q_zero_exps	propext
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.W_cons	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.W_minus_eq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.W_nil	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.W_nil	propext
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.W_plus_nonneg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.alpha_eq_coords	propext
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.check_double_edge	
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.dot_eq_coord_sum	propext
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.foldl_add_map	propext
-FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.griffiths_first_inequality	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.griffiths_sum_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.griffiths_first_inequality	propext, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.griffiths_sum_nonneg	propext, Quot.sound
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.lsum_add	propext
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.lsum_congr	
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.lsum_map	propext
@@ -5789,7 +5789,7 @@ FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.moment_eq_moment
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.moment_nonneg_all_exponents	propext
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.mono_bump	propext
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.neg_two_pow	propext
-FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.ones_mem_signs	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.ones_mem_signs	
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.pin_dot	propext
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.pin_minus_is_flipped	propext
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.pin_plus_is_oddFrame	propext
@@ -5799,7 +5799,7 @@ FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.prodBelow_nonneg
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.prodBelow_one	propext
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.signs_quad	propext
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.sumConfigs_add	propext
-FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.sumConfigs_congr	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.sumConfigs_congr	
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.sumConfigs_mul_left	propext
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.sumConfigs_vprod	propext, Quot.sound
 FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.two_pow_nonneg	propext
@@ -7173,10 +7173,10 @@ FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.stack_dial	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.stack_step_y	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.stack_zero_zero	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.step_about_wall	propext
-FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tangle_cinquefoil	propext, Classical.choice
-FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tangle_figEight	propext, Classical.choice
-FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tangle_figEight_D	propext, Classical.choice
-FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tangle_trefoil	propext, Classical.choice
+FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tangle_cinquefoil	
+FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tangle_figEight	
+FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tangle_figEight_D	
+FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tangle_trefoil	
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_assoc	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_comm	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_infT	propext
@@ -7303,10 +7303,10 @@ FusedAlgebra.Topics.Lean_7_4_7__FermatQuotientWitt	FermatQuotientWitt.wieferich_
 FusedAlgebra.Topics.Lean_7_4_7__FermatQuotientWitt	FermatQuotientWitt.witt_carry_divisible_by_prime	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_4_7__FermatQuotientWitt	FermatQuotientWitt.witt_carry_not_divisible_at_four	propext
 FusedAlgebra.Topics.Lean_7_4_7__FermatQuotientWitt	FermatQuotientWitt.witt_vector_eq_of_ghosts_eq	propext
-FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.S2_rows_bell	propext, Classical.choice
+FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.S2_rows_bell	
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.alternating_corners	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.arrangements	
-FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.bell_is_E_twice	propext, Classical.choice
+FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.bell_is_E_twice	
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.compositions_cube	
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.cube_is_stirling	
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.cyc_row_sums	
@@ -7323,7 +7323,7 @@ FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.flow_order2	propext,
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.flow_order3	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.flow_order4	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.foldCirc_replicate	propext
-FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.graphs_from_connected	propext, Classical.choice
+FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.graphs_from_connected	
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.groups_length	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.half_rung_x4	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.kfold_lift	propext
@@ -7333,7 +7333,7 @@ FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.painted_subsets	prop
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.parity_corners	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.prodL_eq_zero_of_mem	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.quarter_rung_negative	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.rung_three	propext, Classical.choice
+FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.rung_three	
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.sign_balance	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.stirling_row4	
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.wall_entry_absorbs	propext, Quot.sound
@@ -7554,12 +7554,12 @@ FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.order_five_poi
 FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.order_five_points	
 FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.tate5_disc	propext
 FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.tate5_golden_pinch	propext
-FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.w37_eds	propext, Classical.choice
-FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.w37_odd_somos	propext, Classical.choice
+FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.w37_eds	
+FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.w37_odd_somos	
 FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.w37_point	
-FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.w37_seeds	propext, Classical.choice
-FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.w37_somos4	propext, Classical.choice
-FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.w37_strong_div	propext, Classical.choice
+FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.w37_seeds	
+FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.w37_somos4	
+FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting	EllipticCounting.w37_strong_div	
 FusedAlgebra.Topics.Lean_9_2_4__Patterns	Patterns.cassini	propext
 FusedAlgebra.Topics.Lean_9_2_4__Patterns	Patterns.cycle_of_lucas_zero	propext
 FusedAlgebra.Topics.Lean_9_2_4__Patterns	Patterns.disc_square_or_ge_five	propext, Classical.choice, Quot.sound
@@ -7607,24 +7607,24 @@ FusedAlgebra.Topics.Lean_9_4_1__PathNames	PathNames.chain4_landscape	propext, Cl
 FusedAlgebra.Topics.Lean_9_4_1__PathNames	PathNames.circ_one_assoc	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_9_4_1__PathNames	PathNames.circ_swap	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_9_4_1__PathNames	PathNames.scalar_shadow	propext
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.cinquefoilL_f	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.figEight_amphichiral	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.figEight_f	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.hopf_f	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.jones_at_neg_one	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.jones_at_one	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.kink_bracket	propext, Classical.choice
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.cinquefoilL_f	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.figEight_amphichiral	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.figEight_f	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.hopf_f	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.jones_at_neg_one	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.jones_at_one	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.kink_bracket	
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.loop_value_q	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.reidemeister_one	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.reidemeister_two	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.state_layers	
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.trefoilL_bracket	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.trefoilL_cube	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.trefoilL_f	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.trefoilR_f	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.trefoil_chiral	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.trefoil_mirror	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.unknot_f	propext, Classical.choice
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.trefoilL_bracket	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.trefoilL_cube	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.trefoilL_f	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.trefoilR_f	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.trefoil_chiral	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.trefoil_mirror	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.unknot_f	
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots	QKnots.writhe_cancels	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.eulerProd_30_explicit	
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.euler_inverse_30	
@@ -7632,12 +7632,12 @@ FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.euler_is_circ_30
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.four_squares_primes	
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.jacobi_four_squares_30	
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.lagrange_below_30	
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.no_ramanujan_13	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.no_ramanujan_13	propext, Quot.sound
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.partitions_to_50	
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.pentagonal_30	
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.ramanujan_11	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.ramanujan_5	propext, Classical.choice
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.ramanujan_7	propext, Classical.choice
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.ramanujan_11	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.ramanujan_5	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.ramanujan_7	
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions	QPartitions.triple_product_30	
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QCounting	QCounting.gauss_4_2	
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QCounting	QCounting.gauss_at_neg_one	

@@ -210,6 +210,11 @@ namespace Eis
 @[ext] theorem ext {x y : Eis} (h1 : x.re = y.re) (h2 : x.im = y.im) : x = y := by
   cases x; cases y; simp only at h1 h2; subst h1; subst h2; rfl
 
+/-- Equality of Eisenstein integers is decided part by part, without choice. -/
+instance decEq : DecidableEq Eis := fun x y =>
+  decidable_of_iff (x.re = y.re ∧ x.im = y.im)
+    ⟨fun ⟨h1, h2⟩ => ext h1 h2, fun h => h ▸ ⟨rfl, rfl⟩⟩
+
 instance : Add Eis := ⟨fun x y => ⟨x.re + y.re, x.im + y.im⟩⟩
 instance : Neg Eis := ⟨fun x => ⟨-x.re, -x.im⟩⟩
 instance : Sub Eis := ⟨fun x y => ⟨x.re - y.re, x.im - y.im⟩⟩
@@ -332,7 +337,7 @@ theorem eq_zero_of_N {x : Eis} (h : N x = 0) : x = 0 := by
   have h4 := four_N x
   have h1 := CircleOp.JetFields.sq_nonneg_int (2 * x.re - x.im)
   have him : x.im = 0 := by
-    apply Classical.byContradiction; intro hne
+    apply Decidable.byContradiction; intro hne
     have := sq_pos' hne
     constructive_linarith_cases
   have hre : x.re * x.re = 0 := by simp only [N, him] at h; constructive_arith
@@ -434,7 +439,7 @@ theorem div_rem (a b : Eis) (hb : b ≠ 0) : ∃ q r, a = q * b + r ∧ N r < N 
   have h4 : 4 * (N r * n) = S * S - S * T + T * T := by
     rw [hN, ← hS, ← hT]; simp only [N]; constructive_arith
   have hle : 4 * (N r * n) ≤ 3 * (n * n) := by constructive_arith
-  apply Classical.byContradiction; intro hcon
+  apply Decidable.byContradiction; intro hcon
   have : n * n ≤ N r * n := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
   constructive_linarith_cases
 
@@ -666,7 +671,7 @@ theorem sol_rot {x y z : Int} (hs : Sol x y z) : Sol y z x := by
   exact ⟨b, c, a, by constructive_arith, h⟩
 
 theorem odd_of_cop_even {x z : Int} (h : Int.gcd x z = 1) (hz : z % 2 = 0) : x % 2 = 1 := by
-  apply Classical.byContradiction; intro hx
+  apply Decidable.byContradiction; intro hx
   have : (2 : Nat) ∣ Int.gcd x z :=
     Int.dvd_gcd (Int.dvd_of_emod_eq_zero (by omega)) (Int.dvd_of_emod_eq_zero hz)
   rw [h] at this; exact absurd this (by decide)
@@ -684,7 +689,7 @@ theorem sol_even {x y z : Int} (hs : Sol x y z) : x % 2 = 0 ∨ y % 2 = 0 ∨ z 
 
 theorem measure_lt {x y z : Int} {N1 : Nat} (hx : x ≠ 0) (hy : y ≠ 0)
     (h : N1^3 < (z^3).natAbs) : N1 < (x * y * z).natAbs := by
-  apply Classical.byContradiction; intro hc
+  apply Decidable.byContradiction; intro hc
   have h1 : (x * y * z).natAbs ^ 3 ≤ N1^3 := Nat.pow_le_pow_left (by constructive_linarith_cases) 3
   have h2 : (x * y * z).natAbs ^ 3 = (x^3).natAbs * (y^3).natAbs * (z^3).natAbs := by
     rw [← Int.natAbs_pow, ← Int.natAbs_mul, ← Int.natAbs_mul]; congr 1; constructive_arith
@@ -696,7 +701,7 @@ theorem measure_lt {x y z : Int} {N1 : Nat} (hx : x ≠ 0) (hy : y ≠ 0)
 
 /-- (p + q) odd forces (a + b) odd in Euler's parametrization. -/
 theorem par_ab {a b : Int} (h : (a^3 - 9*a*b^2 + (3*a^2*b - 3*b^3)) % 2 = 1) : (a + b) % 2 = 1 := by
-  apply Classical.byContradiction; intro hc
+  apply Decidable.byContradiction; intro hc
   have hk : a = b + 2 * ((a - b) / 2) := by omega
   generalize (a - b) / 2 = k at hk
   have e : a^3 - 9*a*b^2 + (3*a^2*b - 3*b^3) = 2 * (-4*b^3 + 12*b*k^2 + 4*k^3) := by
@@ -894,7 +899,7 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
         omega
       · exfalso
         have hq0 : q = 0 := by
-          apply Classical.byContradiction; intro hq
+          apply Decidable.byContradiction; intro hq
           have := Eis.sq_pos' hq
           have := Eis.sq_pos' hp0
           grind

@@ -166,7 +166,7 @@ def w37List : List Int :=
   [0, 1, 1, -1, 1, 2, -1, -3, -5, 7, -4, -23, 29, 59, 129, -314, -65, 1529, -3689, -8209,
    -16264, 83313, 113689, -620297, 2382785, 7869898]
 
-def w37 (n : Nat) : Int := w37List.getD n 0
+def w37 (n : Nat) : Int := Moves.ConstructiveRing.atomAt 0 w37List n
 
 /-- the seeds are the curve's division polynomials at (0, 0): a = (0, 0, 1, −1, 0) -/
 theorem w37_seeds :

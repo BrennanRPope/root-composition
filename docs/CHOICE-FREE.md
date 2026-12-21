@@ -714,6 +714,13 @@ number on this page.
   sweep, the Hopf invariant one page and Fermat's counterexample map now use the choice-free provers. One Clifford
   step, associativity of the multivector product, keeps `grind`: the choice-free provers run past the time limit on
   it. The doubling, fair-field-equation and fuzzy Griffiths pages still run past it as a whole and wait.
+- **Definitions that pulled many theorems in** (368 → 315). Core Lean's `List.getD` reaches choice through
+  `Nat.land` (its compiled lookup tests bits), so the combinatorics, elliptic counting, knot and partition pages
+  now look list entries up with the ring prover's structural `atomAt`. The knot page's state pairing spelled out
+  its catch-all case, which compiled through the same bit test. Equality of Eisenstein integers on the n = 3
+  Fermat page is decided part by part, and its contradiction steps use `Decidable.byContradiction`; the page's
+  remaining steps wait on gcd facts from `WholeNumberFacts`. Two single steps: the algebraic joint's wall step and
+  the fuzzy Griffiths membership `ones ∈ signs` no longer go through core Lean's whole-number order package.
 - **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
   (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
   to `Moves.Fraction`.

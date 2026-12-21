@@ -510,7 +510,7 @@ theorem wall_absorbs_term (ρ : Nat → Int) (i : Nat) (hi : ρ i = -1) :
     ∀ t : OpTerm Int, oneDial t = true → occurs i t = true → t.eval ρ = -1
   | .var j, _, h => by
       simp only [occurs, beq_iff_eq] at h; subst h; exact hi
-  | .num _, _, h => by simp [occurs] at h
+  | .num _, _, h => by simp only [occurs] at h; cases h
   | .op k s t, h1, h2 => by
       simp only [oneDial, Bool.and_eq_true, beq_iff_eq] at h1
       obtain ⟨⟨hk, hs⟩, ht⟩ := h1

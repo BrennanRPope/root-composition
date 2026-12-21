@@ -223,18 +223,18 @@ def expList (c : Nat → Nat) : Nat → List Nat
   | 0 => [1]
   | n + 1 =>
     let g := expList c n
-    g ++ [nsum ((List.range (n + 1)).map (fun j => layer n j * c (j + 1) * g.getD (n - j) 0))]
+    g ++ [nsum ((List.range (n + 1)).map (fun j => layer n j * c (j + 1) * Moves.ConstructiveRing.atomAt 0 g (n - j)))]
 
 /-- E(nonempty sets) = all set partitions: the Bell numbers (rung 2 of the flow on x). -/
 theorem bell_is_E_twice :
     expList (fun _ => 1) 9 = [1, 1, 2, 5, 15, 52, 203, 877, 4140, 21147] := by decide
 
-def bellF (n : Nat) : Nat := (expList (fun _ => 1) 9).getD n 0
+def bellF (n : Nat) : Nat := Moves.ConstructiveRing.atomAt 0 (expList (fun _ => 1) 9) n
 
 /-- E(Bell) = partitions of partitions (rung 3 of the flow on x). -/
 theorem rung_three : expList bellF 8 = [1, 1, 3, 12, 60, 358, 2471, 19302, 167894] := by decide
 
-def connF (n : Nat) : Nat := [0, 1, 1, 4, 38, 728, 26704, 1866256].getD n 0
+def connF (n : Nat) : Nat := Moves.ConstructiveRing.atomAt 0 [0, 1, 1, 4, 38, 728, 26704, 1866256] n
 
 /-- E(connected graphs) = all graphs: 2^C(n,2). -/
 theorem graphs_from_connected :

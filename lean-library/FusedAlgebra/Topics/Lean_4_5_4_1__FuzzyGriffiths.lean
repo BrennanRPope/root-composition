@@ -242,7 +242,8 @@ abbrev Config := Nat → List Int
 
 def ones : List Int := [1,1,1,1]
 
-theorem ones_mem_signs : ones ∈ signs := by decide
+theorem ones_mem_signs : ones ∈ signs := by
+  unfold signs; repeat (first | exact List.Mem.head _ | apply List.Mem.tail)
 
 /-- Put sign vector `s` at vertex `v`. -/
 def upd (g : Config) (v : Nat) (s : List Int) : Config := fun w => if w = v then s else g w

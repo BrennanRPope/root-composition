@@ -22,6 +22,7 @@
   f = (−A³)^(−w)·⟨D⟩ (w = writhe, read off the oriented diagram) is returned as
   (lowest power, coefficients). The Jones polynomial is f with A = t^(−1/4).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial
@@ -71,8 +72,8 @@ def smooth : Crossing → Bool → List (Nat × Nat)
 
 /-- Merge the classes of p.1 and p.2 (comp sends each arc label to its class's name). -/
 def relabel (comp : List Nat) (p : Nat × Nat) : List Nat :=
-  if comp.getD p.1 0 == comp.getD p.2 0 then comp
-  else comp.map (fun c => if c == comp.getD p.2 0 then comp.getD p.1 0 else c)
+  if Moves.ConstructiveRing.atomAt 0 comp p.1 == Moves.ConstructiveRing.atomAt 0 comp p.2 then comp
+  else comp.map (fun c => if c == Moves.ConstructiveRing.atomAt 0 comp p.2 then Moves.ConstructiveRing.atomAt 0 comp p.1 else c)
 
 /-- Number of loops a smoothing makes: arc labels 1..m, joined by the pairs. -/
 def countLoops (m : Nat) (pairs : List (Nat × Nat)) : Nat :=
@@ -85,8 +86,10 @@ def allStates : Nat → List (List Bool)
   | n + 1 => (allStates n).map (fun s => false :: s) ++ (allStates n).map (fun s => true :: s)
 
 def statePairs : List Crossing → List Bool → List (Nat × Nat)
+  | [], [] => []
+  | [], _ :: _ => []
+  | _ :: _, [] => []
   | x :: xs, b :: bs => smooth x b ++ statePairs xs bs
-  | _, _ => []
 
 def numA (s : List Bool) : Nat := (s.filter (fun b => !b)).length
 def numB (s : List Bool) : Nat := (s.filter (fun b => b)).length
