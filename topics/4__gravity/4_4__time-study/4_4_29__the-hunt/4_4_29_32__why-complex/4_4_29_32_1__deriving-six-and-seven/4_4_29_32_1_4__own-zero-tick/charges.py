@@ -1,4 +1,4 @@
-"""Round 57 (with the axiom 8 proposal, on a branch): deriving the charges, run as fixed in the README before
+"""Round 57: deriving the charges, run as fixed in the README before
 comparing. A state fills some of three colour slots; charge adds over the filled slots, is the same in each slot, and
 the full cell is the electron's -1. The script lists the eight fillings, groups them by what the shift does, gives
 each its charge, and compares the groups with one generation's known charges and colour counts."""

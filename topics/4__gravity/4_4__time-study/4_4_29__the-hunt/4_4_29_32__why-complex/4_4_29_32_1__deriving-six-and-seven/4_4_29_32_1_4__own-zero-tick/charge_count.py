@@ -1,4 +1,4 @@
-"""Round 58 (with the axiom 8 proposal, on a branch): the charges in the quark mass count, run as fixed in the README
+"""Round 58: the charges in the quark mass count, run as fixed in the README
 before comparing. Each family's shape is t = (moving / staying)^2 of its square-root masses (t = 1 on the cone). Four
 rules S1 to S4 read the colour filling (j filled of three slots) or its charge into t; a rule passes if both quark
 families land in round 55's ranges (each rule keeps the leptons at t = 1). A bound on these four rules only."""
