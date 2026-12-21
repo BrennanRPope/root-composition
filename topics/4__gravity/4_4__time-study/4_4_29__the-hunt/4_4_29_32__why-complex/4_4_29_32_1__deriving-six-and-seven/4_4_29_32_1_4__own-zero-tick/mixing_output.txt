@@ -1,0 +1,13 @@
+== The readings against sin(theta_C) = 0.22431 +- 0.00085 (pass 0.22261 to 0.22601) ==
+  M1 walked: theta = 2/9 rad                         sin = 0.22040  angle 12.732 deg    -4.6 sigma  fail
+  M2 one straight step: tan theta = 2/9              sin = 0.21693  angle 12.529 deg    -8.7 sigma  fail
+  M3 tip height: sin theta = 2/9                     sin = 0.22222  angle 12.840 deg    -2.5 sigma  fail
+  M4 relative turn per tick, in radians: 1 rad       sin = 0.84147  angle 57.296 deg  +726.1 sigma  fail
+  M4 relative turn per tick, in turns: a whole turn  sin = 0.00000  angle  0.000 deg  -263.9 sigma  fail
+  no reading passes
+
+== Found by looking, not counted ==
+  tan(2/9 rad) = 0.22595, +1.9 sigma: inside the band, but this reading was not on the list fixed in advance
+
+== Scale of the miss ==
+  theta_C = 12.962 deg; two ninths of a radian = 12.732 deg; they differ by 0.230 deg
