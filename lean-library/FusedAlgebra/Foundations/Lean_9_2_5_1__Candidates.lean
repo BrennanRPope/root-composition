@@ -2,10 +2,9 @@
   FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates: the remaining borrowed operations, built as moves (tree 9.2.5.1)
   ===================================================================================================================
 
-  Brennan, Dec 10, 2026 (call): "I think we need to start working on the actual working on it." Page 9.2.5.1 listed
-  thirteen borrowed operations as candidates; GROUP BY and the cross product were built first
-  (`Lean_9_2_5_1__GroupByCross`). These are the other eleven, likeliest first, each named by a verb, then the three first marked "no gain", which he
-  kept ("as long as it's reversible, you can see where it comes from, it's the kind of move that can really help"):
+  Page 9.2.5.1 listed thirteen borrowed operations as candidates (Dec 10, 2026); GROUP BY and the cross product were built first
+  (`Lean_9_2_5_1__GroupByCross`). These are the other eleven, likeliest first, each named by a verb, then the three first marked "no gain", kept
+  because each is reversible and shows where it comes from:
 
   | borrowed from | move | kind |
   |---|---|---|
@@ -60,7 +59,7 @@ def foldLines (k : R) : List R → Aff R
   | a :: l => view_as_affine_map k a ⊚ foldLines k l
 
 /-- **fuse**: lifting a fold is folding the lifts (map then fold is one fold).
-    Not an RCL move: the move fuse was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_map`. -/
+    Not an RCL move: the move fuse was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.prod_map`. -/
 theorem fuse (k : R) : ∀ l : List R, view_as_affine_map k (chain k l) = foldLines k l
   | [] => by simp only [chain, foldLines]; exact view_as_affine_map_zero k
   | a :: l => by simp only [chain, foldLines]; rw [view_as_affine_map_compose, fuse k l]
@@ -71,10 +70,10 @@ theorem zip_fold (k : R) : ∀ l l' : List R, l.length = l'.length →
   | [], [], _ => by simp only [List.zipWith, chain]; rw [circK_zero]
   | a :: l, b :: l', h => by
     simp only [List.zipWith_cons_cons, chain]
-    rw [zip_fold k l l' (by simp only [List.length_cons] at h; constructive_linarith)]
+    rw [zip_fold k l l' (Nat.succ.inj h)]
     unfold circK; constructive_ring
-  | [], _ :: _, h => by simp at h
-  | _ :: _, [], h => by simp at h
+  | [], _ :: _, h => absurd h (Nat.succ_ne_zero _).symm
+  | _ :: _, [], h => absurd h (Nat.succ_ne_zero _)
 
 /-! ## guard (scan is in the veneer below) -/
 
@@ -82,7 +81,7 @@ theorem zip_fold (k : R) : ∀ l l' : List R, l.length = l'.length →
 def Guarded (k : R) (P : R → Prop) : Prop := P 0 ∧ ∀ a b, P a → P b → P (circK k a b)
 
 /-- **guard**: check the property once, on the links, and it holds for the whole fold.
-    Not an RCL move: the move guard was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Submonoid.list_prod_mem`. -/
+    Not an RCL move: the move guard was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `Submonoid.list_prod_mem`. -/
 theorem guard_fold {k : R} {P : R → Prop} (h : Guarded k P) : ∀ l : List R, (∀ a ∈ l, P a) → P (chain k l)
   | [], _ => h.1
   | a :: l, hl => h.2 a (chain k l) (hl a (by simp)) (guard_fold h l fun x hx => hl x (by simp [hx]))
@@ -91,7 +90,7 @@ theorem guard_fold {k : R} {P : R → Prop} (h : Guarded k P) : ∀ l : List R, 
 
 /-- **halve**: a half step h, with h ∘ h = a, climbs twice as fast as a: 2n half steps are n whole steps. The
     rational form of a fractional climb (slerp), with no roots or logarithms.
-    Not an RCL move: the move halve was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `pow_mul`. -/
+    Not an RCL move: the move halve was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `pow_mul`. -/
 theorem halve {k h a : R} (hh : circK k h h = a) : ∀ n, wpow k h (2 * n) = wpow k a n
   | 0 => rfl
   | n + 1 => by
@@ -115,14 +114,14 @@ def solveH (f : Aff R) (c : R) : R × R := (c - f.b, f.slope)
     (m = 0) the answer is the pair (0, 0), the point with no reading, instead of a case split or a junk value.
     Plain words: Solve a line without dividing: keep the answer as a pair and read it off only at the end, so a flat line needs no special case.
     Formal: solveH f c = (c − f.b, f.slope), a pair (numerator, denominator); applyH f (solveH f c) = (f.slope·c, f.slope), which reads as c whenever f.slope ≠ 0.
-    Was: defer (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: defer (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
 theorem view_as_homogeneous_coordinates_solve (f : Aff R) (c : R) : applyH f (solveH f c) = (f.slope * c, f.slope) := by
-  unfold applyH solveH; simp only [Prod.mk.injEq]; constructor <;> grind
+  unfold applyH solveH; simp only [Prod.mk.injEq]; constructor <;> first | trivial | constructive_ring
 
 /-- And deferred points go through composition with no division: do g, then f. -/
 theorem view_as_homogeneous_coordinates_compose (f g : Aff R) (x : R × R) : applyH (f ⊚ g) x = applyH f (applyH g x) := by
-  unfold applyH Aff.comp; simp only [Prod.mk.injEq]; constructor <;> grind
+  unfold applyH Aff.comp; simp only [Prod.mk.injEq]; constructor <;> first | trivial | constructive_ring
 
 end Ring
 
@@ -145,18 +144,33 @@ theorem yield_composition_with_absorbing_element_equal_absorbing_element_at_wall
 
 end Field
 
-/-! ## guards over the fractions; clamp; bracket -/
+/-! ## guards over a field; clamp; bracket -/
 
-/-- Off the wall (slope ≠ 0) is guarded: composition never lands on the wall. -/
-theorem guard_off_wall (k : Rat) : Guarded k (fun a => 1 + k * a ≠ 0) := by
-  refine ⟨by constructive_linarith, fun a b ha hb => ?_⟩
+section FieldGuard
+variable {K : Type} [Field K]
+
+/-- Off the wall (slope ≠ 0) is guarded: composition never lands on the wall. If the product of two nonzero
+    slopes were zero, multiplying by the first slope's inverse would make the second zero. -/
+theorem guard_off_wall (k : K) : Guarded k (fun a => 1 + k * a ≠ 0) := by
+  refine ⟨fun h => ?_, fun a b ha hb => ?_⟩
+  · have h' : (1 : K) + k * 0 = 1 := by constructive_ring
+    exact Field.zero_ne_one (h' ▸ h).symm
   show 1 + k * circK k a b ≠ 0
   rw [CircleOp.circK_lift]
   intro h0
-  rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> contradiction
+  apply hb
+  calc 1 + k * b = (1 + k * a)⁻¹ * (1 + k * a) * (1 + k * b) := by
+          rw [Field.inv_mul_cancel ha]; constructive_ring
+    _ = (1 + k * a)⁻¹ * ((1 + k * a) * (1 + k * b)) := by constructive_ring
+    _ = 0 := by rw [h0]; constructive_ring
+
+end FieldGuard
+
+section OrderedGuard
+variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K] [DecidableLE K]
 
 /-- A positive slope is guarded. -/
-theorem guard_pos_slope (k : Rat) : Guarded k (fun a => 0 < 1 + k * a) := by
+theorem guard_pos_slope (k : K) : Guarded k (fun a => 0 < 1 + k * a) := by
   refine ⟨by constructive_linarith, fun a b ha hb => ?_⟩
   show 0 < 1 + k * circK k a b
   rw [CircleOp.circK_lift]; exact yield_product_keeps_sign_above_zero .strict ha hb
@@ -167,8 +181,8 @@ theorem guard_pos_slope (k : Rat) : Guarded k (fun a => 0 < 1 + k * a) := by
 Mathlib: `unitInterval`.
     Standard terms: probabilistic sum, a t-conorm (fuzzy logic); P(A or B) for independent events (probability); screen blend mode 1 − (1 − a)(1 − b) (graphics); reliability of parallel parts (engineering).
     Was: yield chance range (naming pass, Dec 14, 2026: "All of them"). -/
-theorem yield_probabilistic_sum_stays_in_unit_interval : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
-  refine ⟨by grind, fun a b ⟨a0, a1⟩ ⟨b0, b1⟩ => ?_⟩
+theorem yield_probabilistic_sum_stays_in_unit_interval : Guarded (-1 : K) (fun a => 0 ≤ a ∧ a ≤ 1) := by
+  refine ⟨⟨by constructive_linarith, by constructive_linarith⟩, fun a b ⟨a0, a1⟩ ⟨b0, b1⟩ => ?_⟩
   have h1 : 0 ≤ (1 - a) * b := yield_product_keeps_sign_above_zero .weak (by constructive_linarith) b0
   have h2 : 0 ≤ (1 - a) * (1 - b) := yield_product_keeps_sign_above_zero .weak (by constructive_linarith) (by constructive_linarith)
   show 0 ≤ circK (-1) a b ∧ circK (-1) a b ≤ 1
@@ -181,7 +195,7 @@ theorem yield_probabilistic_sum_stays_in_unit_interval : Guarded (-1 : Rat) (fun
     Plain words: On a nonnegative dial, with nonnegative numbers, making either input bigger makes the composite bigger, so one row of ranges stands for a whole range of answers.
     Formal: for 0 ≤ k, 0 ≤ a₁ ≤ a₂ and 0 ≤ b₁ ≤ b₂: circK k a₁ b₁ ≤ circK k a₂ b₂.
   -/
-theorem yield_composition_monotone_in_both_inputs {k a₁ a₂ b₁ b₂ : Rat} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
+theorem yield_composition_monotone_in_both_inputs {k a₁ a₂ b₁ b₂ : K} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
     circK k a₁ b₁ ≤ circK k a₂ b₂ := by
   have s1 : a₁ * b₁ ≤ a₁ * b₂ := yield_product_monotone_in_one_input .weak .second h₂ ha
   have s2 : a₁ * b₂ ≤ a₂ * b₂ := yield_product_monotone_in_one_input .weak .first h₁ (by constructive_linarith)
@@ -190,11 +204,12 @@ theorem yield_composition_monotone_in_both_inputs {k a₁ a₂ b₁ b₂ : Rat} 
 
 -- `bracket`: same statement as `Moves.Borrowed.yield_composition_monotone_in_both_inputs`, kept there (one proof per fact, Dec 17, 2026).
 
-/-! ## Brennan's three: decline (NULL), unroll (lazy streams), swizzle
+end OrderedGuard
 
-Brennan, Dec 10, 2026 (call), on keeping the three marked "no gain": "as long as it's reversible, you can see where it
-comes from, it's the kind of move that can really help"; "Why would you write it longer? This is a known idea, and
-we could just ... have it be a nice function." -/
+/-! ## The three kept despite "no gain": decline (NULL), unroll (lazy streams), swizzle
+
+Each was first marked "no gain" because it does not shorten a proof. They are kept because each is reversible and
+shows where it comes from: a known idea is better as one named function than written out longer each time. -/
 
 section Decline
 variable {K : Type} [Field K] [DecidableEq K]
@@ -203,7 +218,7 @@ variable {K : Type} [Field K] [DecidableEq K]
 def solveOpt (f : Aff K) (c : K) : Option K := if f.slope = 0 then none else some ((c - f.b) / f.slope)
 
 /-- **decline**: an answer that comes back is a real answer...
-    Not an RCL move: the move decline was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Option` (core Lean). -/
+    Not an RCL move: the move decline was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `Option` (core Lean). -/
 theorem decline_some {f : Aff K} {c x : K} (h : solveOpt f c = some x) : f.apply x = c := by
   unfold solveOpt at h
   split at h
@@ -231,7 +246,7 @@ theorem unroll_stretch (k : R) (s : Nat → R) : ∀ n, 1 + k * unroll k s (n + 
   | n => by simp only [unroll]; exact CircleOp.circK_lift k _ _
 
 /-- Unroll m values, then n more: the same as m + n at once (the stream shifted by m for the rest).
-    Not an RCL move: the move unroll was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Function.iterate_add`. -/
+    Not an RCL move: the move unroll was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `Function.iterate_add`. -/
 theorem unroll_add (k : R) (s : Nat → R) (m : Nat) : ∀ n, unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n)
   | 0 => by simp only [Nat.add_zero, unroll]; rw [circK_zero]
   | n + 1 => by
@@ -245,21 +260,22 @@ theorem guard_unroll {k : R} {P : R → Prop} (h : Guarded k P) (s : Nat → R) 
 end Unroll
 
 section Swizzle
+variable {K : Type} [CommRing K]
 
 /-- Swap the two parts of a two-part number (v.yx). -/
-def swizzle (z : Rat × Rat) : Rat × Rat := (z.2, z.1)
+def swizzle (z : K × K) : K × K := (z.2, z.1)
 
 /-- **swizzle** is its own undo... -/
-theorem swizzle_twice (z : Rat × Rat) : swizzle (swizzle z) = z := rfl
+theorem swizzle_twice (z : K × K) : swizzle (swizzle z) = z := rfl
 
 /-- ... keeps the size ... -/
-theorem swizzle_size (z : Rat × Rat) : Moves.Shortcuts.size2 (swizzle z) = Moves.Shortcuts.size2 z := by
+theorem swizzle_size (z : K × K) : Moves.Shortcuts.size2 (swizzle z) = Moves.Shortcuts.size2 z := by
   unfold Moves.Shortcuts.size2 swizzle; simp only; constructive_ring
 
 /-- ... and goes through a product by mirroring the other factor: (zw).yx = z.yx · w̄. -/
-theorem swizzle_cmul (z w : Rat × Rat) :
+theorem swizzle_cmul (z w : K × K) :
     swizzle (Moves.Shortcuts.cmul z w) = Moves.Shortcuts.cmul (swizzle z) (Moves.Shortcuts.conj w) := by
-  unfold swizzle Moves.Shortcuts.cmul Moves.Shortcuts.conj; simp only [Prod.mk.injEq]; constructor <;> constructive_ring
+  unfold swizzle Moves.Shortcuts.cmul Moves.Shortcuts.conj; simp only [Prod.mk.injEq]; constructor <;> first | trivial | constructive_ring
 
 end Swizzle
 
@@ -273,9 +289,8 @@ end Moves.Borrowed
 
 /-! ## The functional veneer: map, filter, fold, zip, scan
 
-Brennan, Dec 10, 2026 (call): operations like JavaScript's map, each "literally just here's the name and then here's
-the thing it is in Lean ... a really a thin veneer over the core function". Monads are left out on purpose: "pretty
-hard to follow ... I want this language pretty usable by normal mortals". Each name below is one line over a core
+Operations like JavaScript's map, each a name and the core Lean function it stands for: a thin veneer over the core
+function. Monads are left out on purpose, so the language stays easy to follow. Each name below is one line over a core
 Lean list function, with one move that says what it does with the operation. -/
 
 namespace Moves.Veneer
@@ -300,14 +315,14 @@ abbrev zip (k : R) (l l' : List R) : List R := List.zipWith (circK k) l l'
 abbrev scan (k : R) (l : List R) : List R := List.scanl (circK k) 0 l
 
 /-- fold is the big composition `chain`.
-    Not an RCL move: the move fold was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod`, `List.foldr`. -/
+    Not an RCL move: the move fold was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.prod`, `List.foldr`. -/
 theorem fold_is_chain (k : R) : ∀ l : List R, fold k l = chain k l
   | [] => rfl
   | a :: l => by show circK k a (fold k l) = circK k a (chain k l); rw [fold_is_chain k l]
 
 /-- **map through a fold**: a map that carries composition on dial k to composition on dial k′, and 0 to 0, goes
     through the whole fold. The lift (to lines) and every camera move that keeps composition are of this kind.
-    Not an RCL move: the move map was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_list_prod`. -/
+    Not an RCL move: the move map was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `map_list_prod`. -/
 theorem map_fold {k k' : R} (f : R → R) (hf : ∀ a b, f (circK k a b) = circK k' (f a) (f b)) (h0 : f 0 = 0) :
     ∀ l : List R, f (fold k l) = fold k' (map f l)
   | [] => h0
@@ -317,7 +332,7 @@ theorem map_fold {k k' : R} (f : R → R) (hf : ∀ a b, f (circK k a b) = circK
 
 /-- **filter under a guard**: a guarded property holds for the fold of the items that pass a test, if every item
     that passes has it.
-    Not an RCL move: the move filter was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.filter`. -/
+    Not an RCL move: the move filter was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.filter`. -/
 theorem filter_guard {k : R} {P : R → Prop} (h : Guarded k P) (p : R → Bool) (l : List R)
     (hl : ∀ a ∈ l, p a = true → P a) : P (fold k (filter p l)) := by
   rw [fold_is_chain]
@@ -326,13 +341,13 @@ theorem filter_guard {k : R} {P : R → Prop} (h : Guarded k P) (p : R → Bool)
     exact hl a this.1 this.2
 
 /-- **zip** as a move: fold the zip, or fold each list and compose.
-    Not an RCL move: the move zip was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.zipWith`. -/
+    Not an RCL move: the move zip was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.zipWith`. -/
 theorem zip_fold' (k : R) (l l' : List R) (h : l.length = l'.length) :
     fold k (zip k l l') = circK k (fold k l) (fold k l') := by
   rw [fold_is_chain, fold_is_chain, fold_is_chain]; exact zip_fold k l l' h
 
 /-- **scan under a guard**: every running total has a guarded property, if every item has it.
-    Not an RCL move: the move scan was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.scanl`. -/
+    Not an RCL move: the move scan was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.scanl`. -/
 theorem scan_guard {k : R} {P : R → Prop} (h : Guarded k P) :
     ∀ (l : List R) (b : R), P b → (∀ a ∈ l, P a) → ∀ x ∈ List.scanl (circK k) b l, P x
   | [], b, hb, _, x, hx => by rw [List.scanl_nil, List.mem_singleton] at hx; rw [hx]; exact hb
@@ -347,7 +362,7 @@ theorem scan_guard' {k : R} {P : R → Prop} (h : Guarded k P) (l : List R) (hl 
 
 /-! ### unnest (LINQ's SelectMany)
 
-Brennan, Dec 10, 2026 (call), picking from the LINQ survey on 9.2.5.1: "I think select mini is good" (SelectMany).
+Picked from the LINQ survey on 9.2.5.1 (SelectMany).
 `unnest f l` is `List.flatMap f l`: turn every item into a list and run the lists together, as SQL's `UNNEST` opens a
 nested column into rows. The move is that a chain of chains is one chain: compose each block, then compose the
 results, or compose everything at once. Flatten after map, with no monad. -/
@@ -364,7 +379,7 @@ theorem unnest_blocks (k : R) : ∀ ls : List (List R), fold k ls.flatten = fold
 
 /-- **unnest**: a chain of chains is one chain. Folding the unnested list is folding each item's block, then folding
     the results; one statement for any number of blocks of any size.
-    Not an RCL move: the move unnest was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_flatten` (core Lean). -/
+    Not an RCL move: the move unnest was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.prod_flatten` (core Lean). -/
 theorem unnest_fold {α : Type} (k : R) (f : α → List R) (l : List α) :
     fold k (unnest f l) = fold k (map (fun x => fold k (f x)) l) := by
   show fold k (List.flatMap f l) = _
@@ -375,7 +390,7 @@ example (a b c d e : Int) : fold 2 (unnest id [[a, b], [c], [d, e]]) = fold 2 [f
 
 /-! ### probe (LINQ's Any) and cut (LINQ's Take, Skip, TakeWhile, SkipWhile)
 
-Brennan, Dec 10, 2026 (call), on the top three of the LINQ survey: "Yes. I'd like to do all of those."
+The top three of the LINQ survey on 9.2.5.1.
 
 **probe** asks a whole chain a yes-or-no question by asking its pieces. It works for any test that a composition
 passes exactly when one of its two pieces does and that 0 fails, the way a product is 0 exactly when a factor is.
@@ -406,7 +421,7 @@ theorem probe {k : R} {P : R → Prop} (hP : ∀ a b, P (circK k a b) ↔ P a �
     Plain words: A chain of numbers lands on the wall (slope 0) exactly when one of its pieces does.
     Formal: where products vanish only through a factor and 1 ≠ 0: 1 + k·fold k l = 0 ↔ ∃ a ∈ l, 1 + k·a = 0.
 Mathlib: `List.prod_eq_zero_iff`.
-    Was: is on wall (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: is on wall (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Standard terms: zero-product property, no zero divisors (algebra; Mathlib `mul_eq_zero`, `NoZeroDivisors`); absorbing element (computer science).
     Was: yield chain equals absorbing element iff some piece does (naming pass, Dec 14, 2026: "All of them").
 -/
@@ -426,7 +441,7 @@ theorem yield_zero_product_property_of_chain {k : R} (hz : ∀ x y : R, x * y = 
 -- `probe_wall`: same statement as `Moves.Veneer.yield_zero_product_property_of_chain`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **cut**: a chain is the chain of its first n pieces composed with the chain of the rest.
-    Not an RCL move: the move cut was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_append` (core Lean). -/
+    Not an RCL move: the move cut was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.prod_append` (core Lean). -/
 theorem cut (k : R) (n : Nat) (l : List R) :
     fold k l = circK k (fold k (l.take n)) (fold k (l.drop n)) := by
   rw [fold_is_chain, fold_is_chain, fold_is_chain, ← fold_append, List.take_append_drop]

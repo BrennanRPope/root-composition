@@ -49,12 +49,12 @@ theorem sq_nonneg (s : α) : 0 ≤ s * s := by
 theorem sq_le_of_add_sq_eq {x y S : α} (h : x * x + y * y = S) : x * x ≤ S := by
   have := sq_nonneg y; constructive_linarith
 
+/-- **fst_sq_le_size2** (was drop on a size): the first part squared is at most the size². -/
+theorem fst_sq_le_size2 (z : α × α) : z.1 * z.1 ≤ size2 z := sq_le_of_add_sq_eq (y := z.2) rfl
+
 end OrderedField
 
 -- `drop`: same statement as `Moves.Missing.sq_le_of_add_sq_eq`, kept there (one proof per fact, Dec 17, 2026).
-
-/-- **fst_sq_le_size2** (was drop on a size): the first part squared is at most the size². -/
-theorem fst_sq_le_size2 (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := sq_le_of_add_sq_eq (y := z.2) rfl
 
 -- `drop_size`: same statement as `Moves.Missing.fst_sq_le_size2`, kept there (one proof per fact, Dec 17, 2026).
 

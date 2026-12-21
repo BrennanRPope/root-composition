@@ -236,7 +236,7 @@ example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) :
   Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order_of_whole_numbers h n
 
 -- move: yield weighted average on same side of line | query | move | Moves.Curves.yield_weighted_average_on_same_side_of_line, Moves.Curves.yield_bound_by_hull, Moves.Curves.yield_bound_by_hull_below, Moves.Jensen.yield_bound_by_line, Moves.Curves.yield_bound_by_hull_bezier_below, Moves.Curves.yield_bound_by_hull_bezier, Moves.Roots.yield_bound_by_hull_step, def:bez2, def:mapv, def:LineSide.holds
-example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Curves.mapv (fun x => x * x) [(1, 3), (1, 7)]) :=
+example : 2 * Moves.Curves.wsum ([(1, 3), (1, 7)] : List (Rat × Rat)) + (-1) * Moves.Curves.wtot ([(1, 3), (1, 7)] : List (Rat × Rat)) ≤ Moves.Curves.wsum (Moves.Curves.mapv (fun x : Rat => x * x) ([(1, 3), (1, 7)] : List (Rat × Rat))) :=
   Moves.Curves.yield_weighted_average_on_same_side_of_line .above (fun x => x * x) 2 (-1) _ (by decide)
     (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); show 2 * q.2 + -1 ≤ q.2 * q.2; grind)
 
@@ -329,8 +329,8 @@ example : 0 ≤ Moves.ProofGolf.Alternating.altSum (fun _ => (1 : Rat)) 3 ∧ Mo
   Moves.ProofGolf.Alternating.yield_alternating_sum_between_zero_and_first_term 3 (fun _ => 1) (fun _ => by decide) (fun _ => Rat.le_refl)
 
 -- move: yield lower bound by reverse triangle | query | candidate | Moves.ProofGolf.ReverseTriangle.yield_lower_bound_by_reverse_triangle
-example : (3 - 1) * (3 - 1) ≤ size2 (Moves.Roots.cadd (3, 0) (-1, 0)) :=
-  Moves.ProofGolf.ReverseTriangle.yield_lower_bound_by_reverse_triangle (A := 3) (B := 1) (by decide) (by decide)
+example : ((3 : Rat) - 1) * (3 - 1) ≤ size2 (Moves.Roots.cadd ((3 : Rat), (0 : Rat)) (-1, 0)) :=
+  Moves.ProofGolf.ReverseTriangle.yield_lower_bound_by_reverse_triangle (A := (3 : Rat)) (B := (1 : Rat)) (by decide) (by decide)
     (by unfold size2; grind) (by unfold size2; grind)
 
 -- move: yield bound of limit by every bracket end | query | candidate | Moves.Limits.Bracket.yield_bound_of_limit_by_every_bracket_end, Moves.Limits.Bracket.yield_upper_bound_of_limit_by_every_lower_bracket_end, Moves.Limits.Bracket.yield_lower_bound_of_limit_by_every_upper_bracket_end

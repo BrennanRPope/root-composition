@@ -2,9 +2,8 @@
   FusedAlgebra.Foundations.Lean_9_2_5_1__Animate: slide, zoom, unwrap and morph, built as moves (tree 9.2.5.1)
   ============================================================================================================
 
-  Brennan, Dec 10, 2026 (call): "Yeah, let's build all 4", the top four of the Three.js round on page 9.2.5.1, and
-  on Morph: "I can see it being useful to have versions of Morph that are more continuous, and a version of Morph
-  that's more finite." This file builds the finite one; the continuous one needs real numbers (core Lean has none)
+  The top four of the Three.js round on page 9.2.5.1 (Dec 10, 2026). Morph is useful in two versions, a continuous
+  one and a finite one. This file builds the finite one; the continuous one needs real numbers (core Lean has none)
   and is written out on the page as the finite one plus fine sampling.
 
   | Three.js name | move | kind | what it says |
@@ -41,13 +40,12 @@ section Slide
 variable {R : Type} [CommSemiring R]
 
 /-- **slide**: a ∘ b is b moved by a, scaled by b's stretch 1 + k·b.
-    Not an RCL move: the move slide was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `compose_apply` rearranged. -/
+    Not an RCL move: the move slide was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `compose_apply` rearranged. -/
 theorem slide_by_stretch (k a b : R) : circK k a b = b + a * (1 + k * b) := by
   unfold circK; constructive_ring
 
-/-- **view as scaled** (candidate; was **zoom**, renamed on Brennan's review, Dec 12, 2026; made per direction on his
-    word, Dec 12, 2026: "putting in different directions of scaling. As parameters, maybe. Not just one value." ... "Yeah,
-    that seems right."). Values are vectors over any index type ι (any number of directions, as Mathlib writes `ι → R`),
+/-- **view as scaled** (candidate; was **zoom**, renamed in review, Dec 12, 2026, and made per direction the same day:
+    one scale for each direction, as parameters, not just one value). Values are vectors over any index type ι (any number of directions, as Mathlib writes `ι → R`),
     each part on its own dial; the scale is a vector s over the same ι, so a scale with the wrong number of directions
     doesn't type-check. Scaling part i by s i and its dial by 1/(s i) scales that part of the result by s i. One move, same action,
     different settings:
@@ -81,7 +79,9 @@ variable {K : Type} [Field K]
 theorem slide_to_wall (k a b : K) (hk : k ≠ 0) : circK k a b = b + (-(k * a)) * (-k⁻¹ - b) := by
   unfold circK
   have h : k * k⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hk
-  grind
+  calc a + b + k * a * b = b + a * 1 + k * a * b := by constructive_ring
+    _ = b + a * (k * k⁻¹) + k * a * b := by rw [h]
+    _ = b + (-(k * a)) * (-k⁻¹ - b) := by constructive_ring
 
 end SlideWall
 
@@ -104,7 +104,7 @@ theorem unwrap_step {p d : Int} (h1 : -(p / 2) ≤ d) (h2 : d < p - p / 2) : sho
 
 /-- **unwrap**: reading two climbs a, b only on the circle (a % p, b % p) and taking the short way round gives
     back the true climb b − a, whenever that climb is short.
-    Not an RCL move: the move unwrap was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `toIcoMod`. -/
+    Not an RCL move: the move unwrap was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `toIcoMod`. -/
 theorem unwrap {p a b : Int} (h1 : -(p / 2) ≤ b - a) (h2 : b - a < p - p / 2) :
     shortStep p (b % p - a % p) = b - a := by
   have e : b % p - a % p = (b - a) + p * (a / p - b / p) := by
@@ -151,7 +151,7 @@ def turnSum (p : Int) (n : Nat) (P : Nat → Int) : Int :=
 def Fine (p : Int) (n : Nat) (P : Nat → Int) : Prop := ∀ i < n, Small p (shortStep p (P ((i + 1) % n) - P (i % n)))
 
 /-- A short leash: each point of Q is less than a quarter turn from the same point of P.
-    Was: Leash (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: Leash (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
 -/
 def CloseWithinQuarterTurn (p : Int) (n : Nat) (P Q : Nat → Int) : Prop := ∀ i < n, Small p (shortStep p (Q i - P i))
 
@@ -160,10 +160,12 @@ instance (p : Int) (n : Nat) (P Q : Nat → Int) : Decidable (CloseWithinQuarter
 
 theorem mul_small {p M : Int} (hp : 0 < p) (h1 : -p < p * M) (h2 : p * M < p) : M = 0 := by
   rcases Int.lt_trichotomy M 0 with h | h | h
-  · have := Int.mul_le_mul_of_nonneg_left (show M ≤ -1 by constructive_linarith) (yield_weak_bound_from_strict_bound hp)
+  · have hM : M + 1 ≤ 0 := h
+    have := Int.mul_le_mul_of_nonneg_left (show M ≤ -1 by constructive_linarith) (Int.le_of_lt hp)
     rw [Int.mul_neg, Int.mul_one] at this; constructive_linarith
   · exact h
-  · have := Int.mul_le_mul_of_nonneg_left (show 1 ≤ M by constructive_linarith) (yield_weak_bound_from_strict_bound hp)
+  · have hM : 0 + 1 ≤ M := h
+    have := Int.mul_le_mul_of_nonneg_left (show 1 ≤ M by constructive_linarith) (Int.le_of_lt hp)
     rw [Int.mul_one] at this; constructive_linarith
 
 /-- One step of the leash: with all four short ways round less than a quarter turn, Q's step is P's step plus the
@@ -176,16 +178,24 @@ theorem leash_step {p P P' Q Q' : Int} (hp : 0 < p) (hs : Small p (shortStep p (
     rw [shortStep_eq, shortStep_eq, shortStep_eq, shortStep_eq, Int.mul_sub, Int.mul_sub, Int.mul_add]; constructive_linarith
   unfold Small at hs ht hr hr'
   generalize (P' - P + p / 2) / p + (Q' - P' + p / 2) / p - (Q' - Q + p / 2) / p - (Q - P + p / 2) / p = M at e
-  have := mul_small (M := M) hp (by omega) (by omega)
+  generalize shortStep p (Q' - Q) = s1 at e ht ⊢
+  generalize shortStep p (P' - P) = s2 at e hs ⊢
+  generalize shortStep p (Q' - P') = s3 at e hr' ⊢
+  generalize shortStep p (Q - P) = s4 at e hr ⊢
+  obtain ⟨hs1, hs2⟩ := hs
+  obtain ⟨ht1, ht2⟩ := ht
+  obtain ⟨hr1, hr2⟩ := hr
+  obtain ⟨hr'1, hr'2⟩ := hr'
+  have := mul_small (M := M) hp (by constructive_linarith) (by constructive_linarith)
   rw [this, Int.mul_zero] at e; constructive_linarith
 
 /-- **yield equal winding numbers by pointwise closeness within quarter turn** (was morph), one frame: blending a fine closed shape P to a fine closed shape Q, every point moving less than a
     quarter turn, keeps the turn sum.
     Plain words: Blend one closed shape into another; if no point moves too far, the number of times the shape winds round does not change.
     Formal: for fine closed point lists P, Q on a circle of p steps tied by `CloseWithinQuarterTurn p n P Q` (every point moves less than a quarter turn), turnSum p n Q = turnSum p n P.
-    Was: morph (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: morph (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Standard terms: winding number and its stability under small change (dog-on-a-leash lemma, mathematics); nonzero winding rule (graphics, SVG fill-rule); Nyquist encirclement count (control engineering); topological charge (physics).
-    Was: yield equal turn counts by pointwise closeness within quarter turn (naming pass, Dec 14, 2026: "All of them").
+    Was: yield equal turn counts by pointwise closeness within quarter turn (naming pass, Dec 14, 2026).
 -/
 theorem yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn {p : Int} {n : Nat} {P Q : Nat → Int} (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q)
     (hL : CloseWithinQuarterTurn p n P Q) : turnSum p n Q = turnSum p n P := by
@@ -198,7 +208,9 @@ theorem yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn {
     exact leash_step hp (hP i hi) (hQ i hi) (by simp only [hi']; exact hL i hi) (hL _ hm)
   unfold turnSum
   rw [stepSum_congr n step, stepSum_add, stepSum_telescope r n]
-  have : r n = r 0 := by simp [r, Nat.mod_self]
+  have : r n = r 0 := by
+    show shortStep p (Q (n % n) - P (n % n)) = shortStep p (Q (0 % n) - P (0 % n))
+    rw [Nat.mod_self, Nat.zero_mod]
   constructive_linarith
 
 /-- **morph** through keyframes: frames F 0, …, F N, each fine, each frame a short leash from the one before, keep

@@ -55,7 +55,8 @@ def denote (k : R) (ρ : Nat → R) : OpTerm → R
 /-- **swap** as a function: exchange the two sides of the top composition. -/
 def swapM : OpTerm → OpTerm
   | .op a b => .op b a
-  | e => e
+  | .var i => .var i
+  | .zero => .zero
 
 theorem swapM_sound (k : R) (ρ : Nat → R) (e : OpTerm) : denote k ρ (swapM e) = denote k ρ e := by
   cases e <;> simp only [swapM, denote]
@@ -64,7 +65,10 @@ theorem swapM_sound (k : R) (ρ : Nat → R) (e : OpTerm) : denote k ρ (swapM e
 /-- **regroup** as a function: (a ∘ b) ∘ c becomes a ∘ (b ∘ c) at the top. -/
 def regroupM : OpTerm → OpTerm
   | .op (.op a b) c => .op a (.op b c)
-  | e => e
+  | .op (.var i) c => .op (.var i) c
+  | .op .zero c => .op .zero c
+  | .var i => .var i
+  | .zero => .zero
 
 theorem regroupM_sound (k : R) (ρ : Nat → R) (e : OpTerm) : denote k ρ (regroupM e) = denote k ρ e := by
   match e with
@@ -74,8 +78,14 @@ theorem regroupM_sound (k : R) (ρ : Nat → R) (e : OpTerm) : denote k ρ (regr
 /-- **collapse** as a function: composing with 0 does nothing, so 0 ∘ a and a ∘ 0 become a. -/
 def collapseM : OpTerm → OpTerm
   | .op .zero a => a
-  | .op a .zero => a
-  | e => e
+  | .op (.var i) .zero => .var i
+  | .op (.op a b) .zero => .op a b
+  | .op (.var i) (.var j) => .op (.var i) (.var j)
+  | .op (.var i) (.op a b) => .op (.var i) (.op a b)
+  | .op (.op a b) (.var j) => .op (.op a b) (.var j)
+  | .op (.op a b) (.op c d) => .op (.op a b) (.op c d)
+  | .var i => .var i
+  | .zero => .zero
 
 theorem collapseM_sound (k : R) (ρ : Nat → R) (e : OpTerm) : denote k ρ (collapseM e) = denote k ρ e := by
   match e with

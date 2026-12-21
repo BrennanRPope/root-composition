@@ -499,6 +499,39 @@ number on this page.
   complex records gave way to page 7.2.2's. `inv_le_inv_of_le` moved from page 9.2.5.4.17 to `OrderedFieldFacts`
   (core's own `Lean.Grind.Ring.mul_neg` reaches choice; `OrderedFieldFacts.mul_neg` does not). 57 names came off the
   list.
+- **Dec 21, 2026: the proof language's shortcuts in any ordered field (3517 → 3473).** The chain bound and its
+  join form (with a size valued in any ordered field, not only the fractions), the bend, the one-hump test and
+  bound, and the split into turn and stretch are now stated over any ordered field and proved without choice. The
+  search for the first index where a test holds scans upward for a decidable test in place of splitting on whether
+  one exists.
+- **Dec 21, 2026: the borrowed moves (3473 → 3439).** Page 9.2.5.1's moves are choice-free: group by layers and
+  the cross product (their identities by `constructive_ring` in place of `grind`), the guards (off the wall and a
+  positive slope over any field and any ordered field; the probabilistic sum and monotone composition over any
+  ordered field), deferred division (homogeneous coordinates), swizzle over any commutative ring, and the mirror move
+  `view_as_reflected` over any field, with its swizzle and flip settings over any ordered field (where 2 is not
+  zero). Off the wall now follows by multiplying by an inverse instead of splitting on which factor is zero.
+- **Dec 21, 2026: the proof language's camera and curve moves (3439 → 3393).** The reflective prover's three
+  moves (swap, regroup, collapse) are choice-free once their matches list every case: a match that ends in a
+  catch-all after overlapping patterns reached choice. Setting the stretch aside, what it keeps and drops (page
+  9.2.5's camera and query moves), the hull and Bézier bounds and halving search (page 9.2.5.1's curves) are stated
+  over any ordered field; push's short-step bounds and the leash step (morph) are proved by hand from
+  p = 2·(p / 2) + p % 2. The weak bound from a strict one on the whole numbers reaches choice through core's
+  `Std.LawfulOrderLT Int`, so `Int.le_of_lt` is used there instead.
+- **Dec 21, 2026: the showcase, Gauss–Lucas and the reverse triangle (3393 → 3350).** Page 9.2.5.2's showcase
+  proofs in the plane (Pythagoras, Cauchy–Schwarz, two-number AM–GM) and its roots page (Gauss–Lucas, the size
+  leash of the fundamental theorem of algebra) are stated over any ordered field; √2's descent is proved over the
+  whole numbers by hand. A product is zero only when a factor is, by multiplying by an inverse once equality is
+  decided from the order. The reverse triangle bound (page 9.2.5.3.15) follows by one ring identity in place of
+  `grind`.
+- **Dec 21, 2026: AM–GM and Young's inequality (3350 → 3336).** Proof-golf pages 9.2.5.3.12 and 9.2.5.3.13 are
+  stated over any ordered field: the tangent-line move, AM–GM for n numbers and Young's inequality for every
+  rational pair of conjugate exponents, with each `grind` step replaced by one ring identity and the root step by a
+  strict-power comparison. Jensen's inequality by a supporting line (page 9.2.5.2) followed over any ordered field
+  (3336 → 3332).
+- **Still to do in the proof language:** Rouché's octant reader (page 9.2.5.2) splits on eight sign tests and
+  closes its 64 cases with `grind`; making it choice-free means stating the reader over a decidable order and
+  closing each case constructively. Brouwer and the zero-counting form of Rouché wait on it. Euler's walk waits on
+  the limits pages, which are still stated over the fractions.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

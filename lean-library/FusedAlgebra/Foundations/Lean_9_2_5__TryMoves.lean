@@ -2,10 +2,8 @@
   FusedAlgebra.Foundations.Lean_9_2_5__TryMoves: an ordered try-list of moves, and setting the stretch aside (tree 9.2.5)
   ======================================================================================================================
 
-  Brennan, Dec 10, 2026 (call): "in general, I'd like the things that are more likely to work at the top of the
-  list and then things that are less likely to work at the at the bottom of the list". And on the candidate move
-  from the Lee–Yang work (set a helix's stretch aside and keep only its turning, perspective to orthographic), he
-  asked whether we "should build that in as part of a tactic", and said yes to a tactic that tries it.
+  Moves are tried in order, the ones likelier to work first. The candidate move from the Lee–Yang work (set a
+  helix's stretch aside and keep only its turning, perspective to orthographic) is built in as a tactic that tries it.
 
   * **Setting the stretch aside** (candidate move, verb not yet chosen: compress, dolly, level and untaper are on
     the table). A point of the helix is r·u: a stretch r > 0 times a unit arrow u. Scaling by r never changes a
@@ -19,7 +17,8 @@
     `view_as_directions_by_removing_positive_scale_factors` to the front. Unfolding the operation and bare `grind` come last: they close more goals,
     but a proof they close is arithmetic, not a chain of moves.
 
-  Core Lean 4 only (no mathlib, no `sorry`).
+  Core Lean 4 only (no mathlib, no `sorry`); setting the stretch aside is stated over any ordered field and proved
+  without the axiom of choice.
 -/
 
 import FusedAlgebra.Lean_0_1__Base
@@ -40,55 +39,61 @@ set_option linter.unusedSectionVars false
 /-! ## 1. Setting the stretch aside -/
 
 section StretchAside
+variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K] [DecidableLE K]
 
 /-- A point at stretch r along the arrow u. -/
-def scale (r : Rat) (u : Rat × Rat) : Rat × Rat := (r * u.1, r * u.2)
+def scale (r : K) (u : K × K) : K × K := (r * u.1, r * u.2)
 
 /-- The n-th point of a helix with step z: z multiplied by itself n times (a power of z as an arrow pair). -/
-def cpow (z : Rat × Rat) : Nat → Rat × Rat
+def cpow (z : K × K) : Nat → K × K
   | 0 => (1, 0)
   | n + 1 => cmul (cpow z n) z
 
-@[simp] theorem scale_fst (r : Rat) (u : Rat × Rat) : (scale r u).1 = r * u.1 := rfl
-@[simp] theorem scale_snd (r : Rat) (u : Rat × Rat) : (scale r u).2 = r * u.2 := rfl
+@[simp] theorem scale_fst (r : K) (u : K × K) : (scale r u).1 = r * u.1 := rfl
+@[simp] theorem scale_snd (r : K) (u : K × K) : (scale r u).2 = r * u.2 := rfl
 
-/-- A positive stretch never changes a sign. -/
-theorem stretch_aside_pos {r x : Rat} (hr : 0 < r) : 0 < r * x ↔ 0 < x := by
+/-- A positive stretch never changes a sign. Backward: a positive times a positive is positive. Forward: if x were
+    at most 0, so would r·x be. -/
+theorem stretch_aside_pos {r x : K} (hr : 0 < r) : 0 < r * x ↔ 0 < x := by
   constructor
   · intro h
-    rcases Classical.em (0 < x) with hx | hx
-    · exact hx
-    · have : x ≤ 0 := by constructive_linarith
-      have := yield_product_monotone_in_one_input .weak .second this (by constructive_linarith : (0 : Rat) ≤ r); grind
+    exact OrderedFieldFacts.lt_of_le_imp_false fun hx => by
+      have h1 : r * x ≤ r * 0 := yield_product_monotone_in_one_input .weak .second hx (OrderedFieldFacts.le_of_lt hr)
+      have h2 : r * (0 : K) = 0 := by constructive_ring
+      constructive_linarith
   · intro h; exact yield_product_keeps_sign_above_zero .strict hr h
 
-theorem stretch_aside_neg {r x : Rat} (hr : 0 < r) : r * x < 0 ↔ x < 0 := by
-  have := stretch_aside_pos (x := -x) hr
+theorem stretch_aside_neg {r x : K} (hr : 0 < r) : r * x < 0 ↔ x < 0 := by
   constructor
-  · intro h; have : 0 < r * -x := by constructive_linarith
-    grind
-  · intro h; have : 0 < r * -x := (stretch_aside_pos hr).2 (by constructive_linarith)
+  · intro h
+    exact OrderedFieldFacts.lt_of_le_imp_false fun hx => by
+      have h1 : r * 0 ≤ r * x := yield_product_monotone_in_one_input .weak .second hx (OrderedFieldFacts.le_of_lt hr)
+      have h2 : r * (0 : K) = 0 := by constructive_ring
+      constructive_linarith
+  · intro h
+    have h1 : 0 < r * -x := (stretch_aside_pos hr).2 (by constructive_linarith)
+    have h2 : r * -x = -(r * x) := by constructive_ring
     constructive_linarith
 
 /-- Stretches multiply out of a product: (r·u)(ρ·v) = (r·ρ)·(u·v). -/
-theorem stretch_aside_cmul (r ρ : Rat) (u v : Rat × Rat) :
+theorem stretch_aside_cmul (r ρ : K) (u v : K × K) :
     cmul (scale r u) (scale ρ v) = scale (r * ρ) (cmul u v) := by
   unfold cmul scale; simp only [Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- **The helix, stretch set aside**: n steps of r·u are rⁿ times n steps of u. The turning is the climb of the
     arrow alone; the stretch is one factor rⁿ. -/
-theorem stretch_aside_climb (r : Rat) (u : Rat × Rat) : ∀ n, cpow (scale r u) n = scale (r ^ n) (cpow u n)
+theorem stretch_aside_climb (r : K) (u : K × K) : ∀ n, cpow (scale r u) n = scale (r ^ n) (cpow u n)
   | 0 => by unfold cpow scale; simp only [Prod.mk.injEq]; rw [Semiring.pow_zero]; constructor <;> constructive_ring
   | n + 1 => by
     rw [cpow, cpow, stretch_aside_climb r u n, stretch_aside_cmul, view_as_power_with_one_factor_split_off]
 
 /-- The turn of a point (which side of each axis it is on) is the turn of its arrow. -/
-theorem stretch_aside_side (r : Rat) (u : Rat × Rat) (hr : 0 < r) :
+theorem stretch_aside_side (r : K) (u : K × K) (hr : 0 < r) :
     (0 < (scale r u).1 ↔ 0 < u.1) ∧ (0 < (scale r u).2 ↔ 0 < u.2) :=
   ⟨stretch_aside_pos hr, stretch_aside_pos hr⟩
 
 /-- Squared sizes: the stretch comes out squared. -/
-theorem stretch_aside_size (r : Rat) (u : Rat × Rat) : size2 (scale r u) = r * r * size2 u := by
+theorem stretch_aside_size (r : K) (u : K × K) : size2 (scale r u) = r * r * size2 u := by
   unfold size2 scale; simp only; constructive_ring
 
 end StretchAside
@@ -98,7 +103,7 @@ end StretchAside
     unfolds `scale` itself, so the stretch stays one visible factor until a sign or a projection asks for it.
     Plain words: When a size factor is known to be positive, take it off and work with the directions alone.
     Formal: a tactic: removes factors r with `0 < r` in context from signs, products and climbs (`stretch_aside_pos`, `_neg`, `_cmul`), leaving a goal about the arrows.
-    Was: set the stretch aside (set_stretch_aside) (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: set the stretch aside (set_stretch_aside) (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
 macro "view_as_directions_by_removing_positive_scale_factors" : tactic =>
   `(tactic| simp (disch := first | assumption | (apply yield_product_keeps_sign_above_zero .strict <;> assumption)) only [stretch_aside_pos, stretch_aside_neg, stretch_aside_cmul,
@@ -112,8 +117,8 @@ macro "view_as_directions_by_removing_positive_scale_factors" : tactic =>
 macro "by_numbers" : tactic => `(tactic| (simp only [← view_as_affine_map_compose]; congr 1; constructive_ac))
 
 /-- The time budget for one try, in thousands of heartbeats (the unit of `maxHeartbeats`, whose default is 200000).
-    A try that uses it up stops, `try_moves` warns, and the next move runs (Brennan, Dec 10, 2026: a budget per move
-    is "just the responsible thing to do", and "it should give a warning, whenever it does that"). -/
+    A try that uses it up stops, `try_moves` warns, and the next move runs: a move that runs on forever is skipped, and
+    the skip is always reported. -/
 def moveBudget : Nat := 20000
 
 open Lean Meta Elab Tactic in
@@ -160,8 +165,8 @@ def runTryMoves (budget : Nat) : TacticM Unit := do
 open Lean Meta Elab Tactic in
 /-- **try_moves**: try every move in the register, most used first (`moveTable`, written by
     `tools/move_counts.py` from the use counts), and report which one closed the goal and its kind. Moves with no
-    uses yet are tried too, after the rest (Brennan, Dec 10, 2026: "even if it's 0 uses so far"). When a helix
-    point (`scale` or `cpow`) shows up, setting the stretch aside goes to the front, as he asked. Unfolding the
+    uses yet are tried too, after the rest. When a helix point (`scale` or `cpow`) shows up, setting the stretch aside
+    goes to the front. Unfolding the
     operation and bare `grind` come last: they close more goals than any one move, but a proof they close is
     arithmetic, not a chain of moves, and the report says so. Each try has a budget (`moveBudget`; write
     `try_moves n` for another, in thousands of heartbeats), so a move that would run on forever is skipped with a
