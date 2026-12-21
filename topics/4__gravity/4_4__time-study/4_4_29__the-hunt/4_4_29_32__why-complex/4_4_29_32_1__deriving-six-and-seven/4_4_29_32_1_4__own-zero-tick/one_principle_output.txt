@@ -1,0 +1,13 @@
+leptons: Q = 0.666661, phase band 0.2222212 to 0.2222380 rad
+
+== The four readings ==
+  generations' cone, by adding (straight parts)              angle to the diagonal 0.785398 rad -> Q = 0.666667       leptons: True
+  generations' cone, by compounding (arc along the sphere)   angle to the diagonal 1.000000 rad -> Q = 1.141840       leptons: False
+  tick, by adding (one straight step)                        turn per tick 0.785398 rad -> phase 10.0000 deg  leptons: False
+  tick, by compounding (many small meetings)                 turn per tick 1.000000 rad -> phase 12.7324 deg  leptons: True
+only 'cone by adding' and 'tick by compounding' match the leptons
+
+== What would decide adding from compounding ==
+  the generations' square-root masses are parts of one state, added side by side (Koide's sums): dial 0, adding
+  a tick is a process, meetings taken one after another: the operation compounded at a curved dial
+  so one principle, moving as much as staying, gives both if states add and processes compound (a reading)

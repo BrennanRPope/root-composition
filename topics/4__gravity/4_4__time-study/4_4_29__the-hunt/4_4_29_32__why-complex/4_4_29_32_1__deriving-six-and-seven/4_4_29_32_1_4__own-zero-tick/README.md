@@ -2408,6 +2408,98 @@ the phase 2/9 and the tau's mass, 1776.97 MeV against the measured 1776.86 ± 0.
 the phase could be reviewed. A test that the same rule passes elsewhere, such as a single share per hop for the
 down-type quarks with better masses, would show whether it is more than a fit.
 
+## Round 50: the radian tick, a proposed axiom (Dec 20, 2026; proposed axiom 8, under review)
+
+**The plain picture.** Every cell carries a clock hand (axiom 2b). The proposal is that one tick of time turns that
+hand by one radian: the turn whose arc along the circle is as long as the radius, about 57.3°. It is the same turn
+the operation gives when it is compounded, n small meetings of size i/n taken one after another, as n grows. Nothing
+else changes: how the turn is shared and which hops take it are already in rounds 37 and 49.
+
+**Result. Written as axiom 8 in docs/AXIOMS.md on the branch only, with a change-log entry marked proposed; main is
+unchanged. With round 49's ninths and round 37's two orders it would make the charged leptons' phase 2/9 of a radian
+and, with Koide's 2/3, the tau's mass 1776.97 MeV follow. The 2/9 phase and the tau mass it gives were noticed earlier in Koide's formula (Koide 1982; Brannen 2006); what is new here is a reason for them. It is the first axiom whose value is not a count or a
+fraction, and it was found while aiming at a target, so if accepted it carries a forced-fit flag until a check it
+was not aimed at passes.**
+
+![Left: one radian, the turn whose arc equals the radius; the proposed axiom turns a cell's hand by that much each
+tick. Middle: the same turn as the operation compounded, n meetings of size i/n, closing in on one radian as n grows.
+Right: what it would give with rounds 47 to 49: nine equal shares, a hop of two, the leptons' phase 2/9 of a radian
+and the tau's mass](figures/radian_tick.png)
+
+201. **The wording.** *Axiom 8, one radian per tick:* one tick turns each cell's own clock hand by one radian. It
+    sets only the size of a tick's turn (single-purpose).
+    *Picture:* the left panel.
+202. **Inside the proof language.** One radian is the limit of (1 + i/n)ⁿ, the operation compounded; the proof
+    language's exponential and cosine of a fraction are brackets of fractions, choice-free and free of real numbers
+    (page 9.2.5.4.1; cos(2/3) to six places, round 47). That the series and the compounded product agree is standard
+    and not proved here.
+    *Picture:* the middle panel.
+203. **What it fixes.** With the ninths of round 49 (derived) and the two orders of round 37 (derived), the hop
+    between generations turns by 2/9 of a radian, the leptons' phase to within its measured band, and the tau's mass
+    follows to within its error. The radian also gets one place in the theory, joining the turn to the log ruler that
+    rounds 42 and 43 found the phase needs.
+    *Picture:* the right panel.
+204. **What it puts at risk.** (1) It leaves the finite core: cells would carry cosines of fractions, reached as a
+    limit, where every other axiom rests on counts. (2) It was found while aiming at the leptons' phase, so it is a
+    forced fit until an unaimed check passes; the down-type quarks' phase near one share (round 48) is a candidate,
+    though their masses are inferred through QCD. (3) Three readings stay readings: the generations as the slots,
+    one share per order, and levels as square roots of masses. (4) Rounds 20 to 23 used turns per tick that are
+    whole fractions of a turn; whether a radian tick changes them is unchecked.
+
+**Misses kept.** Nothing is derived here that was not derived before; this round only writes the assumption down as
+an axiom, as asked, so that its cost can be seen.
+
+**Decision.** Kept on the branch (Dec 20, 2026), on the maintainer's word: it waits for an outside check, one it was
+not aimed at, before it is considered for main.
+
+**Under review (Dec 21, 2026).** On main under the status "under review" (docs/AXIOMS.md, section "Under review"),
+on the maintainer's decision: readable and testable in the open, not adopted, not counted among the axioms. Every
+round below that uses it says so in its heading.
+
+**What it could become.** If the maintainer accepts it, the phase and the tau's mass become consequences, and the
+page's forced-fit flag would move from the phase to this axiom until a check it was not aimed at passes. If not, the
+three rounds that point to it stay as a lead: the leptons' phase needs exactly one radian per tick shared nine ways.
+
+## Round 51: a tick that turns as much as it walks (Dec 20, 2026; proposed axiom 8, under review)
+
+**The plain picture.** Round 50's proposal put a number in the axiom: one radian. Reworded, the axiom holds no
+number: in one tick the tip of a cell's hand walks as far as the hand is long. The tick is many small meetings at the
+quarter-turn, each nudging the tip across by a small share of the arm, the shares adding up to one arm. Where the hand
+ends up is one radian, so the radian comes out of the rule instead of being put in.
+
+**Result. The radian falls out: 64 small meetings walking one arm's length point the hand in a direction whose
+cosine is inside cos 1's bracket, 0.5403 to 0.5404, with the arm stretched by under 0.8%
+(`tangent_walk_lands_on_cos_one`, choice-free, whole numbers only), and finer meetings close in on one radian as a
+constructive real ([tick_walk.py](tick_walk.py)). Rounds 48 and 49 still follow: nine shares of the turn and a hop of
+two give 2/9 of a radian in the limit, and inside the leptons' band from 270 meetings per tick on. On the forced-fit
+question, the rewording reframes rather than removes it: a walk of one arm is the one ratio that needs no number, and
+every other simple ratio misses, but choosing it is still what hits the target, so the proposal stays on the branch
+until a check it was not aimed at passes.** The 2/9 phase and the tau mass it gives were noticed earlier in Koide's formula (Koide 1982; Brannen 2006); what is new here is a reason for them.
+
+![Left: in one tick the hand's tip walks one arm's length, in 8 and in 64 small steps; the hand ends near one radian.
+Middle: the turn after n small meetings closing in on one radian; the leptons' phase stays in its band from 270 on.
+Right: other walk-to-arm ratios; only a walk of one arm gives the leptons' phase](figures/tick_walk.png)
+
+205. **The rewording.** *Axiom 8, a tick turns as much as it walks:* in one tick the tip of each cell's hand walks a
+    distance equal to the hand's length. No number is in it.
+    *Picture:* the left panel.
+206. **The radian comes out.** n meetings, each the operation at the quarter-turn with size 1/n, put the hand at
+    (1 + i/n)ⁿ; the steps add to n × 1/n = one arm, while the arm itself stretches by under 0.8% at n = 64. For n = 64 the direction's cosine is between 0.5403 and
+    0.5404 and the arm's size between 1 and 1.016 (`tangent_walk_lands_on_cos_one`). The turn is n·arctan(1/n),
+    between 1 − 1/(3n²) and 1, so it closes in on one radian ([tick_walk_output.txt](tick_walk_output.txt)).
+    *Picture:* the middle panel.
+207. **Rounds 48 and 49 still follow.** In the limit the phase is 2/9 of a radian; with a finite grain of n meetings
+    per tick it is (2/9)·n·arctan(1/n), inside the leptons' band from n = 270 on. A coarser tick would have shown.
+208. **The forced fit, honestly.** Walks of 1/3, 1/2, 2/3, 3/2, 2 and 3 arms give 4.24° to 38.20°; only one arm gives
+    12.73°. One arm is the ratio that needs no number, which counts in its favour, but it was still picked with the
+    leptons in view. The concern is reframed, not removed.
+    *Picture:* the right panel.
+
+**Misses kept.** *Still a limit:* the rule is finite, the turn it gives is a constructive real. *Still a forced fit*
+until a check the rule was not aimed at passes; rounds 20 to 23 and the quarks are the candidates named in round 50.
+
+**What it could become.** If a check it was not aimed at passes, the axiom would say only that a tick walks one arm,
+and the leptons' phase, 2/9 of a radian, and the tau's mass would follow from it with rounds 37, 48 and 49.
 ## Round 52: the generations on a sphere (Dec 20, 2026)
 
 The question: a hunch from the maintainer is that the leptons live on the surface of a sphere. Read the three
@@ -2449,11 +2541,110 @@ tables; round 35's hop is on the cone at every phase](figures/sphere.png)
 
 **Misses kept.** *Round 35's hop is still flagged:* its size √2 rests on readings chosen while aiming at Koide's 2/3
 (the page's forced-fit section), so the circle rests on them too. *The position needs the radian tick* of the
-proposal on the branch. *Nothing here puts the quarks on a circle.*
+proposal, under review. *Nothing here puts the quarks on a circle.*
 
 **What it could become.** The sphere gives the leptons one picture: their arrow on the circle where moving and staying
 balance, turned 2/9 of a radian along it. The balance has the same shape as the proposed tick rule, a tick turning as
 much as it walks; whether one principle, moving as much as staying, gives both is the question this round leaves.
+
+## Round 53: one principle, moving as much as staying (Dec 20, 2026; rests on proposed axiom 8, under review)
+
+The question: round 52 found that Koide's 2/3 is where the generations' moving part is as large as their staying
+part, and the proposed axiom 8 has a tick's hand walk as far as it is long. Is that one principle, moving as much as
+staying, and does it give both the leptons' 2/3 and their 2/9?
+
+**Result. One principle gives both, read two ways: by adding for the generations and by compounding for the tick.
+Moving as much as staying can be taken as one straight step (the moving part added to the staying part, the
+operation at dial 0) or as many small meetings compounded (the operation at a curved dial). Straight, it puts an arrow
+exactly an eighth of a turn from the staying direction (`straight_step_is_eighth_turn`); compounded, one radian
+(`tangent_walk_lands_on_cos_one`). Of the four pairings, two match the leptons and two miss
+([one_principle.py](one_principle.py)): the generations' cone by adding gives 45° and Koide's 2/3, and by compounding
+57.3° and 1.14; the tick by compounding gives one radian and the 2/9 phase, and by a single straight step 45° and a
+10.00° phase. What decides is a reading: the square-root masses are parts of one state, added side by side, while a
+tick is a process, meetings taken one after another. With that reading, one principle replaces two choices made
+with the leptons in view (round 35's hop size √2 and axiom 8's walk of one arm), but the reading itself is a third
+choice, so the fit narrows without going away.**
+
+![Two rows, the generations' cone and the tick; two columns, by adding (one straight step) and by compounding (many
+small meetings). The cone by adding (45°, Koide's 2/3) and the tick by compounding (one radian, phase 2/9) match the
+leptons; the other two miss](figures/one_principle.png)
+
+213. **Straight and compounded.** A single step across as long as the arm makes the moving and staying parts equal at
+    45° (`straight_step_is_eighth_turn`); the same length walked in many small meetings turns the hand by one radian
+    (`tangent_walk_lands_on_cos_one`, round 51).
+    *Picture:* the left and right columns.
+214. **Four pairings.** Cone by adding: 45°, Q = 2/3, matches. Cone by compounding: 57.3° to the diagonal,
+    Q = 1.14, misses. Tick by adding: 45° per tick, phase 10.00°, misses. Tick by compounding: one radian per tick,
+    phase 12.7324°, matches ([one_principle_output.txt](one_principle_output.txt)).
+215. **It gives round 35's hop.** On the cone by adding, the moving part's squared size 6|b|² equals the staying
+    part's 3a², so the hop is the stay over √2: round 35's hop of √2 beside a stay of 2, now from the principle rather
+    than chosen (`koide_cone_is_equal_parts`, `koide_iff_hop_size`).
+216. **What decides.** The generations' square-root masses add side by side in Koide's sums, a state's parts: dial 0.
+    A tick is meetings one after another, a process: the operation compounded. That a state adds and a process
+    compounds is a reading, not derived.
+
+**Quark check (a check only).** Not about quarks.
+
+**Misses kept.** *A third choice:* which pairing to use is a reading; the other two pairings miss, so the reading is
+what picks the leptons. *Still found with the leptons in view*, so the proposal stays on the branch until a check it
+was not aimed at passes.
+
+**What it could become.** If the theory showed why a state's parts add and a process compounds, which the operation
+already separates (dial 0 adds, a curved dial compounds), the two leptons' numbers would rest on one principle and
+nothing else, and axiom 8 could be reworded as that principle.
+
+## Round 54: deriving the split (Dec 20, 2026; its one-radian reading rests on proposed axiom 8, under review)
+
+The question: round 53 found that one principle, moving as much as staying, gives the leptons' 2/3 when added and
+their 2/9 when compounded, and left which is which as a reading. Can the dials decide it?
+
+**Result. For the leptons, the dial decides, not the reading, up to one reading that is axiom 1's own; round 55 later found the rule fails for the quarks. Two meetings of x land
+where one meeting of 2x does, for every x, exactly on dial 0 (`chunk_free_iff_dial_zero`); on any other dial the
+second meeting picks up the pair-pick term k·x·x, the share that remembers the first. So the principle needs only one
+reading, a walk as long as the arm, and the dial does the rest: on the dial-0 turn the walk is the same straight line
+at every grain and ends at exactly 45° (`parabolic_walk_slope`), Koide's 2/3; on the quarter-turn dial it curls and
+closes in on one radian (round 51), the 2/9 phase. What puts the generations on dial 0 is axiom 1b: a lepton is one
+generation or another, a side pick, with no one-from-each pick and no second meeting on the record of a first. What
+puts the tick on the quarter-turn dial is that a tick is a turn (axiom 2b) made of meetings one after another, each on
+the record of the last (core result 2.13). Applied to the four pairings, the rule keeps exactly the two that match the
+leptons ([split.py](split.py)). The outside check cuts against it: the rule says every family of three generations
+sits on the 45° cone, and with the quoted quark masses the down-type quarks sit at 47.53° and the up-type at 51.20°.**
+
+![Left, the dial-0 turn: the hand's tip walks the arm's length in 1, 4 and 16 steps and all three walks are one
+straight line to 45°. Middle, the quarter-turn dial: the same walks curl to 45°, 56.1° and 57.2°, closing in on one
+radian. Right, the angle of the square-root masses to the diagonal: charged leptons 45.00°, down-type quarks 47.53°,
+up-type quarks 51.20°, against the rule's 45°](figures/split.png)
+
+217. **Order carries nothing only on dial 0.** x ◯[k] x = 2x for every x if and only if k = 0
+    (`chunk_free_iff_dial_zero`); the difference is k·x·x, the pair pick (axiom 1c) of the second meeting with the
+    record of the first ([split_output.txt](split_output.txt), part 1).
+    *Picture:* on the left panel the three walks lie on top of each other; on the middle panel they part.
+218. **The walk on each dial.** On the dial-0 turn (ε² = 0) k steps of 1/n reach slope k/n exactly
+    (`parabolic_walk_slope`), so a walk of one arm ends at 45° at every grain. On the quarter-turn dial the same walk
+    turns n·arctan(1/n): 45°, 53.1°, 56.1°, 57.2° for n = 1, 2, 4, 16, closing in on one radian
+    (`tangent_walk_lands_on_cos_one`).
+    *Picture:* left and middle panels.
+219. **Which dial.** The generations' square-root masses are the parts of one state, and a lepton is one generation or
+    another: a side pick (axiom 1b), so their parts carry no order and, by item 217, add. A tick is a turn (2b) built of
+    meetings one after another, each acting on the record of the one before (2.13), so it compounds. The four
+    pairings: cone on dial 0, 45°, Q = 2/3, kept; cone on a curved dial, ruled out; tick on dial 0, ruled out; tick on
+    the quarter-turn dial, one radian, phase 12.7324°, kept ([split_output.txt](split_output.txt), part 3).
+220. **Outside check: the quarks.** The rule was not aimed at them and covers them as it covers the leptons. With the
+    quoted masses (inferred through QCD and quoted at different scales: d, s at 2 GeV, b at its own mass; u, c, t
+    likewise, t as a pole mass) Koide's quotient is 0.7313 for the down-type quarks and 0.8488 for the up-type,
+    47.53° and 51.20° to the diagonal, against the rule's 45°.
+    *Picture:* the right panel.
+
+**Misses kept.** *The quarks miss the cone.* Read at face value, that cuts against the rule. Two things keep it from
+settling the question either way: quark masses are not observed directly but inferred through QCD, so the comparison
+is unproven, and their quoted values change with the scale they are quoted at. *One reading is left:* that the
+generations are alternatives (one or another), not parts met one after another. It is axiom 1b's side pick, but
+reading the generations that way is still a reading.
+
+**What it could become.** If the theory's own count of a quark's mass, rather than QCD's, put the quarks on the cone,
+or showed why quarks leave it (a guess: the weak force reads quarks as mixtures of the generations, so for them the
+generations are not plain alternatives), the rule would pass a check it was not aimed at, the test axiom 8 is waiting
+for. Axiom 8 could then be reworded as the one principle with no choice of reading left in it.
 
 ## Round 55: testing the quarks on Koide's cone (Dec 20, 2026; rerun with current masses Dec 21, 2026)
 
@@ -2507,6 +2698,65 @@ alone, so its mass may never be read as one part of a state of alternatives (a g
 fails is the shape of a forced fit and would be flagged as one, unless the narrowing comes out of the theory on its
 own. *Give the theory its own count of a quark's mass:* then the test could be made without QCD's inference at all,
 and, since the families sit apart, that count would need something that tells up-type from down-type quarks.
+
+## Round 56: the theory's own count of a quark's mass (Dec 20, 2026; rests on proposed axiom 8, under review)
+
+The question: round 55 found both quark families off the 45° cone, with masses inferred through QCD. What does the
+theory itself say a family of quarks should look like, and does that pass where the rule failed?
+
+**The test, fixed before computing (committed on its own before any number below was worked out).**
+
+1. *What is counted.* Not a quark's mass in MeV: the overall size of a family's masses is measured, as for the
+   leptons. The count is the family's shape, Koide's quotient Q, which round 55 showed does not depend on the scale.
+2. *What the count may use.* Only pieces already in the theory, with no new number chosen: round 54's rule (a state's
+   parts add on dial 0, meetings one after another compound on the quarter-turn dial, one walk as long as the arm),
+   and the two things the theory has that set quarks apart from leptons: a quark carries colour, a triplet that the
+   clock and shift cycle (rounds 32 and 44), and a quark is never read alone but always with partners in a colourless
+   meeting, a quark and an antiquark (one of each, axiom 1c) or three quarks.
+3. *The readings, all listed now.* R1: colour as three alternatives of each generation, on dial 0. R2: the nine
+   (generation, colour) pairs as one state of alternatives, summed over colour for each generation. R3: colour as a
+   process, the colour cycling compounding in the tick, so it reaches the phase and not the state. R4: the quark read
+   inside a pairing with an antiquark (a pair pick, one of each), so the family's state is read compounded on the
+   quarter-turn dial: the walk as long as the arm curls to one radian instead of 45°. No other reading is tried in
+   this round.
+4. *Pass and fail.* A reading passes for a family if its Q lies inside round 55's range for that family (down-type
+   0.7461 to 0.7495, up-type 0.8866 to 0.8887, after round 55's rerun). The theory's count passes only if one reading passes for both families.
+5. *What was known before computing.* Round 55's quotients for both families were known, and so were the angles they
+   give (48.0° and 52.2°; 48.1° and 52.2° after the rerun). The readings above come from pieces already in the repo, not from those numbers.
+
+**Result. The count fails: no reading passes for either family.** Colour read as alternatives (R1), summed over
+colour (R2) or as a process (R3) leaves each generation's masses scaled by one common factor or untouched, so the
+family stays on the 45° cone, Q = 2/3, below both quark ranges. Read inside a quark-antiquark pairing (R4), the walk
+curls to one radian, Q = 1.1418, above both ([quark_count.py](quark_count.py)). The sharper finding is structural:
+the down-type range (0.7461 to 0.7495) and the up-type range (0.8866 to 0.8887) do not overlap (round 55), and every reading the
+theory has treats up-type and down-type quarks alike, because the theory does not yet count a quark's charge. So no
+count of this kind can pass, however colour or pairing is read: the theory's own count of quark masses needs a piece
+that tells the two families apart.
+
+![One axis, the angle of a family's square-root masses to the diagonal: the readings R1 to R3 at 45° with the leptons,
+R4 at one radian, 57.30°, and the down-type (48.06° to 48.17°) and up-type (52.18° to 52.23°) quark ranges between them,
+apart from each other](figures/quark_count.png)
+
+224. **Colour leaves the cone alone.** Three colours as alternatives of each generation, or summed per generation,
+    multiply every mass in the family by one number, which never moves a family on or off the cone (round 55's
+    `cone_test_scale_free`, here on the masses); colour as a process reaches only the phase. R1 to R3: Q = 2/3
+    ([quark_count_output.txt](quark_count_output.txt)).
+225. **Pairing curls the walk.** A quark read inside a pairing with an antiquark is a pair pick, so by round 54's rule
+    its family's state compounds, and the walk of one arm ends at one radian: R4, Q = 1.1418.
+226. **The two families need different shapes.** The quarks need 48.06° to 48.17° (down-type) and 52.18° to 52.23°
+    (up-type), between the two readings and apart from each other; a reading that treats the families alike can meet
+    at most one, and these four meet neither.
+    *Picture:* the two red bands sit between the blue lines and do not touch.
+
+**Misses kept.** *All four readings fail*, and the test was fixed before computing. *The families differ*, so the
+next piece has to tell them apart; the one thing the theory could use, a quark's charge, is not yet derived (page
+4.4.29.11 found a held quark carrying 5/6 of the electron's charge, not the 2/3 or 1/3 of the known up-type and
+down-type quarks).
+
+**What it could become.** If the theory derived the quarks' charges, a count could read charge into the balance of a
+family's moving and staying parts and be tested against these two ranges. That is where a fit is easiest to make, so
+the rule for how charge enters would have to be fixed from the theory before the comparison, with the two targets
+already known and said so.
 
 ## Round 57: deriving the charges (Dec 20, 2026)
 
@@ -2610,6 +2860,545 @@ through QCD.
 **What it could become.** A rule the theory gives for how the filled slots enter a family's shape, fixed before
 comparing, could be tested against these two ranges; the four tried here are ruled out.
 
+## Round 59: do the quarks set the leptons' phase? (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question, a working conjecture: the leptons' phase on Koide's ring is 2/9 of a radian (rounds 47 and 48), and the
+quarks carry thirds (round 57); 2/9 = (1/3)·(2/3), the product of the two quark charge sizes. Do the quark charges
+fix the leptons' phase?
+
+**The rule, fixed before comparing (committed on its own before any comparison below).** Known before writing it:
+the target 2/9 of a radian, the leptons' band 0.2222212 to 0.2222380 rad, and that 2/9 = (1/3)·(2/3). So the number
+will match by construction; what is tested is the step.
+
+1. *The pieces.* The electron is the full filling of the three colour slots (round 57), and the full cell splits into
+   a one-slot filling and the complementary two-slot filling, the down-type and anti-up-type shapes, charge shares 1/3
+   and 2/3.
+2. *The step.* The electron's tick is a process, so by round 54 it compounds on the quarter-turn dial. Read as the
+   meeting of its two complementary pieces on that dial, a ∘ b = a + b + i·a·b: the side picks give the whole charge,
+   a + b = 1, and the pair pick (axiom 1c) gives the moving part, a·b, across the arm. By the walk reading (axiom 8's
+   proposal, round 51) a tip that walks a·b of the arm turns the hand a·b radians.
+3. *Pass.* The phase lands in the leptons' band, and every step above is one the theory already has. *Fail:* the
+   phase misses the band, or a step is new; a new step read in with the target known is a forced fit and is flagged.
+4. *Also checked.* The single straight-step reading of the same meeting (arctan of the moving part), which round 54
+   rules out for a process, and the other ways to split the full cell (empty with full).
+5. *Added before comparing: up and down as opposing turns.* The up-type quark (+2/3) and the down-type quark (−1/3)
+   turn in opposite directions at rates set by their charges. *T1, crossing:* two hands start together and turn
+   +2/3 and −1/3 of a full turn per tick; where they cross, taken modulo a full turn, is compared with the band.
+   *T2, measured against each other:* the down-type turn reversed and met with the up-type turn on the quarter-turn
+   dial (along: the charges' difference; across: their sizes' product), read by the walk as in rule 2. The same pass
+   and fail apply; the pair of matter and antimatter is not tried. While writing these, simple arithmetic on the two
+   charges was seen (they differ by one; their sizes multiply to two ninths); the script had not been run.
+
+**Result. The quarks' thirds give the leptons' 2/9 exactly, but only through a step the theory does not have, so
+it is a forced fit.** The electron's full cell splits into a one-slot and a two-slot piece, shares 1/3 and 2/3; met on
+the quarter-turn dial they give the whole charge along and a pair pick of 2/9 across, the same for both ways round,
+and nothing for the empty-with-full split (`complementary_pieces_meet`, `complementary_pair_picks`). Walked, that
+turns the hand 2/9 of a radian, inside the leptons' band; taken as one straight step it turns 0.21867 rad, outside
+([quark_phase.py](quark_phase.py)). Read as opposing turns, up (+2/3) and down (−1/3) measured against each other give
+the same meeting (T2: along, their charges' difference, one; across, their sizes' product, 2/9), while two hands
+crossing as they turn (T1) cross every third of a turn, three spots 120° apart, and never at 2/9. Every step is in
+the theory except one: reading the electron's tick as the meeting of its two quark-shaped pieces. That reading was
+chosen with 2/9 in view, so the match is flagged as a forced fit (see Forced fit). It gives the same 2/9 as round 49's
+two ninth-steps by a different route; neither route is yet the electron's own tick.
+
+![Left, the electron's full cell of three colour slots split into a one-slot piece (share 1/3) and a two-slot piece
+(2/3). Right, their meeting on the quarter-turn dial: one along, 2/9 across; walked along the turn the hand turns 2/9
+of a radian, 12.73°, in the leptons' band, while one straight step gives 12.53°, outside](figures/quark_phase.png)
+
+234. **The pair pick of the split.** Shares j/3 and (3 − j)/3 meet to one along and j(3 − j)/9 across
+    (`complementary_pieces_meet`); for j = 0, 1, 2, 3 that is 0, 2/9, 2/9, 0 (`complementary_pair_picks`).
+    *Picture:* the left panel and the vertical side on the right.
+235. **Walked, not straight.** The walk reading gives 2/9 rad, in band; the straight step gives 0.21867 rad, out
+    ([quark_phase_output.txt](quark_phase_output.txt)), as round 54 says a process must be read.
+    *Picture:* the green arc against the dashed red line.
+236. **Opposing turns.** T2 (up against reversed down) is the same meeting and gives 2/9. T1 (crossing hands, +2/3 and
+    −1/3 of a turn per tick) crosses at 0, 1/3 and 2/3 of a turn, the ring's three 120° places, not 2/9.
+
+**Misses kept.** *A new step:* nothing in the theory yet says the electron's tick is the meeting of its quark-shaped
+pieces, so the 2/9 here is read in, not derived: a forced fit. *Two routes to one number:* round 49's two ninth-steps
+and this round's 1/3 × 2/3 both give 2/9; with thirds about, simple fractions near 2/9 are easy to find, so agreement
+alone carries little weight. *T1 misses.*
+
+**What it could become.** If the theory showed that a colourless state's tick is the meeting of its coloured pieces,
+the 2/9 would follow from the quarks' charges with no reading left, and round 49's two ninth-steps would need to be
+shown to be the same thing (the two-slot piece as the "two"). T1's three crossing spots, the ring's 120° places, are a
+separate lead: the generations' spacing from two charges turning opposite ways.
+
+## Round 60: quark mixing as the up and down twist (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question, a working conjecture (taken up from the parked leads): the up-type and down-type quarks turn in
+opposite directions, and round 59 found their meeting twists the arm by two ninths across. Is quark mixing, the
+Cabibbo angle in particular, that twist read at the smallest scale, a torsion?
+
+**The rule, fixed before comparing (committed on its own before any comparison below).** The target is known: the
+Particle Data Group's |V_us| = sin θ_C = 0.22431 ± 0.00085 (2024), an angle of about 13°; it is inferred from decay
+rates through the Standard Model, so the comparison is unproven. A reading passes if its sin θ lies within twice the
+quoted uncertainty, 0.22261 to 0.22601. The readings, all from round 59's meeting of up with reversed down (one
+along, two ninths across), with nothing chosen:
+
+1. *M1, walked:* the twist turns the hand two ninths of a radian (axiom 8's proposal), θ = 2/9 rad.
+2. *M2, one straight step:* tan θ = 2/9.
+3. *M3, the tip's height on an arm of one:* sin θ = 2/9.
+4. *M4, the hands' relative turn per tick:* up and down turning +2/3 and −1/3 per tick differ by one per tick; in
+   radians θ = 1 rad, in turns a whole turn, θ = 0.
+
+While these were written the readings' sines were worked out roughly in the head, and so was one reading not on the
+list, the tangent of two ninths of a radian, which lands near the target. It is left off because it was found by
+looking; it will be reported, not counted. No script had been run.
+
+**Result. The twist comes close to the Cabibbo angle but every reading fixed in advance misses.** The walked twist,
+two ninths of a radian, is 12.73° against the measured 12.96°: sin 0.22040 against 0.22431 ± 0.00085, 4.6
+uncertainties low. Read as one straight step it is further off (8.7 low); read as the tip's height, sin θ = 2/9, it is
+closest but still 2.5 low; the hands' relative turn per tick gives 0 or one radian, nowhere near
+([mixing.py](mixing.py)). The tangent of two ninths of a radian, 0.22595, lands inside the band (1.9 high), but it was
+not on the list and was found by looking, so it is reported and not counted. A quarter of a degree separates the
+leptons' phase from the Cabibbo angle; with the readings fixed, that is a miss, not a match.
+
+![Each reading's sine against the measured sine of the Cabibbo angle and its two-uncertainty band: the walked twist
+at 0.2204, one straight step at 0.2169 and the tip height at 0.2222, all below the band; the tangent of two ninths of a
+radian at 0.2260, inside it, in grey as found by looking](figures/mixing.png)
+
+238. **Four readings, all miss.** M1 0.22040 (−4.6), M2 0.21693 (−8.7), M3 0.22222 (−2.5), M4 0 or 0.84
+    ([mixing_output.txt](mixing_output.txt)).
+    *Picture:* the red dots left of the green band.
+239. **Close, not equal.** The leptons' phase (12.73°) and the Cabibbo angle (12.96°) differ by 0.23°, about 2%; the
+    measurement is precise enough to tell them apart.
+
+**Misses kept.** *All four readings miss.* *A reading found by looking passes* (the tangent), which is exactly the
+kind of match this round's rule was written to keep out; it stays uncounted. *Only one of the four mixing numbers*
+(three angles and a phase) was tried; the other two angles, about 2.4° and 0.2°, have no reading here. *The target is
+read through the Standard Model.*
+
+**What it could become.** A step in the theory that says which reading of a twist a mixing angle is, fixed before
+comparing, would turn the near-miss into a test: if that step gave the tangent, the up and down twist would be a
+derived Cabibbo angle; if it gave the walk, this round stands as a bound.
+
+## Round 61: the cross term on a curved dial (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question, a working conjecture: two ninths is one third times two thirds, a product, and the operation's cross
+term k·a·b is a product too. Is the leptons' phase that cross term, multiplication on a curved surface, read as an
+angle the way a curved surface turns a direction carried round a patch (its excess, curvature times area)? And is it
+the same quarter-turn dial on which the tick's walk curls to one radian (round 54)?
+
+**The rule, fixed before computing (committed on its own before any number below was worked out).** The target, two
+ninths of a radian and the leptons' band 0.2222212 to 0.2222380 rad, is known, and so is round 59's finding that the
+across part of the two quark shares' meeting on the quarter-turn dial is two ninths.
+
+1. *The dial.* The quarter-turn dial, k = i (i² = −1), because it is the dial the theory already gives a tick (round
+   54), not one chosen for this round. On it a ∘ b = a + b + i·a·b: the cross term is i·a·b, a·b across.
+2. *The shares.* a = 1/3 and b = 2/3 (round 57's one-slot and two-slot pieces).
+3. *Readings of the cross term as an angle.* C1, walked (axiom 8's proposal): the across part a·b turns the hand a·b
+   radians. C2, spherical excess: a right triangle with legs a and b radians on the sphere of curvature one (|k|² = 1)
+   turns a direction carried round it by its excess E, with tan(E/2) = tan(a/2)·tan(b/2). C3, a curved patch: a patch a
+   wide in longitude and b high in latitude from the equator, and the other way round; on curvature one the turn round
+   it equals its area, a·sin b or b·sin a.
+4. *Pass.* The angle lands in the leptons' band. A reading that passes only because it was picked after seeing the
+   numbers is a forced fit.
+
+**Result. Only the walked reading lands; read as a curved surface's excess, the cross term falls short. The two
+readings share the quarter-turn dial but not one convention (see the review note below).** On the quarter-turn dial the two quark shares meet one along and two ninths across
+([cross_term.py](cross_term.py)): the cross term is the product, the area of the one-third by two-thirds rectangle.
+Walked, it turns the hand two ninths of a radian, in the leptons' band (C1), on the same dial where round 54's walk
+curls to one radian, so one dial does both jobs. Read as a curved surface's turn, it misses: a spherical right
+triangle with those legs turns a direction by 6.667° (C2, about half, since the triangle is half the patch), and a
+curved patch of those sides by 11.810° or 12.498° (C3), all short of 12.732°. So the angle comes from the dial's own
+algebra, the cross term read by the walk, not from a sphere's excess; the walk reading and the electron's tick as the
+meeting of its two quark-shaped pieces remain round 59's forced fit.
+
+![Left, a square of side one split into one third and two thirds, the corner rectangle one third by two thirds, area
+two ninths, marked as the cross term. Right, the cross term read as an angle: walked, 12.732°, on the leptons' phase;
+a spherical right triangle's excess, 6.667°; a curved patch, 11.810° and 12.498°](figures/cross_term.png)
+
+240. **The cross term is an area.** a ∘ b = 1 + i·(2/9) on the quarter-turn dial: the product one third times two
+    thirds is the corner rectangle ([cross_term_output.txt](cross_term_output.txt)).
+    *Picture:* the left panel.
+241. **Same dial, not one convention.** The tick's walk to one radian (rounds 51 and 54) takes the hand to be the lift,
+    (1 + i/n)ⁿ; this round takes the hand to be the element, 1 + i·(2/9). Under the lift convention the same meeting is
+    (1 + i/3)(1 + 2i/3) = 7/9 + i, and each piece walking its share finely gives 1/3 + 2/3 = one radian, not two
+    ninths: the cross term is what curls the walk, not a separate angle. So "one dial does both jobs" does not hold as
+    first stated (independent review, Dec 21, 2026).
+242. **The curved-surface readings miss.** C2 0.11637 rad, C3 0.20612 and 0.21813 rad, against 0.22222.
+    *Picture:* the red bars short of the dashed line.
+
+**Misses kept.** *No curved-surface excess gives two ninths* with these legs; only the walk of the dial's cross term
+does, and that was known (round 59). *Same dial, still a forced fit:* the dial is the tick's own, not chosen here, but
+reading the electron's tick as the meeting of its quark-shaped pieces is still read in with the target known.
+
+**Review note (Dec 21, 2026).** An independent review found the arithmetic and Lean correct and the round run as
+fixed, but the claim that one dial does both jobs rests on two conventions for the hand (item 241); the agreement
+adds no weight beyond round 59; the curved-surface readings were bound to miss, since for small legs they are the
+cross term with curvature corrections or half of it. The review is kept with the project's notes.
+
+**What it could become.** If one convention for the hand gave both one radian and two ninths, the walk reading were
+derived (the axiom 8 proposal turned into a result) and the electron's tick shown to be the meeting of its coloured
+pieces, the two ninths would be the operation's own cross term
+on the tick's dial, with no reading left.
+
+## Round 62: two gears, a quarter-turn and a third-turn (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question, a working conjecture: today's hints come from two places, the quarter-turn dial (the walk that curls to
+one radian, the doubling side) and the thirds (the charges, the two ninths, three generations, the tripling side).
+Maybe a cell carries both, a gear that clicks a quarter turn and a gear that clicks a third, turning together. Does
+such a cell separate the hints into two mechanisms, and does it fix anything the theory does not yet set?
+
+**The tests, fixed before computing (committed on their own before any number below was worked out).**
+
+1. *Q1, the clicks.* A quarter-turn gear and a third-turn gear turning together reach exactly twelve positions, 30°
+   apart, each from exactly one pair of the two gears' positions (the two click counts, 4 and 3, share no factor).
+   Pass if proved.
+2. *Q2, the split.* A number belongs to a gear if it can be computed from that gear's pieces alone: the quarter gear
+   has i, the walk and the radian, and the eighth turn halfway to its click; the third gear has the thirds, the ninths
+   and the count of three. Pass if each of today's numbers (Koide's two thirds, the phase two ninths of a radian, the
+   charges) is a product of one piece from each gear or from one gear only, with nothing left over.
+3. *Q3, something new.* Pass if the two-gear cell alone sets something the theory does not yet set: the generations'
+   spacing, or which dial the tick is on.
+4. *Q4, the phase on the clock.* Pass if two ninths of a radian is a whole number of the twelve-click clock's 30°
+   clicks, or a simple fraction of one.
+
+The targets of Q2 are known; Q2 only sorts them.
+
+**Result. The two gears make a clean split but fix nothing new.** Together they reach twelve places 30° apart, each
+from exactly one pair of gear positions (`two_gears_reach_twelve`), the twelfth being the difference of their clicks
+(`gear_clicks_differ_by_a_twelfth`); Q1 passes. Today's numbers sort cleanly, one piece from each gear or from the
+third gear alone ([two_gears.py](two_gears.py)): Koide's two thirds is the quarter gear's 45° (half its click) with the
+third gear's three generations; the phase is the quarter gear's radian (the walk) times the third gear's one third ×
+two thirds; the charges and the generations' 120° are the third gear's alone; Q2 passes. But the cell sets nothing the
+theory did not already set: the 120° is the third gear's own click, and the quarter gear is the quarter-turn dial by
+construction, so it does not choose the tick's dial (Q3 fails). The phase is 0.4244 of a 30° click, not on the clock
+(Q4 fails); no click count can hold it, since a radian is not a rational part of a turn.
+
+![Left, the twelve places of the two gears, the quarter gear's clicks in blue and the third gear's in orange, with
+Koide's 45° and the leptons' 12.73° marked, neither on a click. Right, today's numbers sorted into a piece from each
+gear](figures/two_gears.png)
+
+243. **Twelve places.** n ↦ (n mod 4, n mod 3) hits each of the twelve pairs once (`two_gears_reach_twelve`); a
+    quarter less a third is minus a twelfth (`gear_clicks_differ_by_a_twelfth`).
+    *Picture:* the twelve dots.
+244. **The split.** Two thirds = the 45° (quarter gear) with the 3 (third gear); the phase = the radian (quarter gear)
+    × one third × two thirds (third gear) ([two_gears_output.txt](two_gears_output.txt)).
+    *Picture:* the table.
+245. **Nothing new.** The spacing and the dial are not set by the cell; the phase is not a click.
+
+**Misses kept.** *Q3 and Q4 fail.* *The split is a sorting, not a derivation:* it says where each factor would come
+from, not why a particle carries both gears. The radian and the one third × two thirds keep their readings (rounds 51
+and 59).
+
+**What it could become.** If a particle were shown to carry both gears, a quarter-turn part (the tick's dial, the
+walk) and a third-turn part (colour, generations), the two kinds of hint would have one source each, and the split
+here would be the reason the phase is a radian times two ninths.
+
+## Round 63: free and bound (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: the charged leptons sit on Koide's cone and the quarks do not (round 55). Quarks are never seen alone;
+leptons are. Can the theory say, from its own pieces, why a free family sits on the cone and a bound one does not,
+rather than narrowing the rule after it failed?
+
+**The tests, fixed before computing (committed on their own before any comparison below).** Known before writing
+them: leptons are seen alone and quarks are not; the quark families sit at Q = 0.7478 and 0.8876, both above two
+thirds; leptons have whole charges and quarks do not.
+
+1. *P1, which states can be read alone.* A state can be read alone when the colour shift leaves it as it is, so that
+   its reading does not depend on which colour it is in (a reading of confinement, not derived from the axioms). From
+   round 57's fillings, find which states those are, and whether they are exactly the ones with whole charges. Pass if
+   they are exactly the colourless, whole-charge fillings, the leptons' places, and no quark's.
+2. *P2, which side of the cone.* A family read alone is a state of alternatives on dial 0 and sits on the cone (round
+   54). A family that can only be read inside a meeting with partners (a pair pick, one of each) is read compounded on
+   the quarter-turn dial, where the walk curls past 45° toward one radian (round 56's R4). Pass if both quark families
+   sit on the far side of the cone, above two thirds, as this predicts.
+3. *P3, how far.* Read fully compounded, the walk ends at one radian, Q = 1.1418. Pass if both quark families' ranges
+   contain it. No partial reading is tried.
+
+A pass on P1 and P2 with a fail on P3 would turn the quarks' miss into a direction derived, a distance not.
+
+**Result. P1 and P2 pass, P3 fails: the theory says which states can be read alone and which side of the cone the
+others fall on, but not how far.** The colour shift leaves a filling as it is exactly when its charge is a whole number
+of the electron's, 0 or −1, the neutrino's and the electron's places; every place with a fraction of a charge, every
+quark place, is moved by colour (`shift_fixed_iff_whole_charge`, [free_bound.py](free_bound.py)). So, with the reading
+that only a state colour leaves alone can be read alone, the free states are exactly the whole-charge ones, which
+matches what is seen: leptons alone, quarks never. Read alone on dial 0, a free family sits on the cone; read inside a
+meeting, a bound family is read compounded and is pushed past it, and both quark families do sit on that side (Q above
+two thirds). Fully compounded, the walk ends at one radian, Q = 1.1418, far beyond both quark families (0.7478 and
+0.8876), and one reading cannot place two families that sit apart.
+
+![Koide's quotient along a line: the charged leptons at two thirds, marked free; the fully compounded reading at
+1.1418, marked bound; the down-type and up-type quarks between them, nearer the cone](figures/free_bound.png)
+
+246. **Free means whole charge.** shiftFilling f = f exactly when filledCount f is 0 or 3, a charge of 0 or −1
+    (`shift_fixed_iff_whole_charge`).
+    *Picture:* the green point is the free side.
+247. **The side.** Both quark families sit above two thirds, the side a compounded reading points to
+    ([free_bound_output.txt](free_bound_output.txt)).
+248. **The distance.** One radian gives 1.1418; the quarks sit at 0.7478 and 0.8876. Fails.
+    *Picture:* the red squares well short of the blue point.
+
+**Misses kept.** *P3 fails.* *P2 carries little weight:* a family with one mass far larger than the others has Q near
+one, so masses spread as widely as the quarks' sit above two thirds almost whatever the rule; the side was also known
+before the test. *Confinement is an outside assumption:* that a state colour moves cannot be read alone is put in, not
+derived from the axioms, and the project does not take quarks staying bound as given; later rounds do not build on
+this result as if it were. Round 65 found the shift is not triality: on sums over the colours the centre, not the shift, is the
+right element; on single fillings the two agree. The rule is narrowed to free states with a reason the theory gives (P1), not after the fact, but the
+reason rests on that reading, so the narrowing is partly derived.
+
+**What it could become.** A reading of how much of a bound state's meeting compounds, fixed before comparing and the
+same for both families except through something that tells them apart (their charges), could be tested against the
+two quark positions. Deriving that colour-moved states cannot be read alone would make P1 a result rather than a
+reading.
+
+## Round 64: one reading for both numbers? (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: an independent review of round 61 found that the tick's walk to one radian (round 51) reads the hand as
+the lift, 1 + k·a, compounded, while round 59's two ninths reads it as the element, a ∘ b, once. That choice is a knob.
+Can it be removed, either by one reading that gives both numbers (route A), or by a reason from the theory's own
+operations, compose against aggregate (route B)?
+
+**The tests, fixed before computing (committed on their own before any number below was worked out).** Known: the
+targets, one radian per tick and two ninths of a radian; under the lift, the meeting of one third and two thirds is
+(1 + i/3)(1 + 2i/3) = 7/9 + i (`complementary_pieces_meet`). In every test an angle is read the walked way, the length
+the hand's tip travels along the turn in arms (the way both numbers were read before).
+
+1. *A1, the lift everywhere.* The hand is the product of lifts; its angle is the turn of that product. Apply it to the
+   tick (one arm walked in fine meetings) and to the meeting of one third and two thirds, taken once and taken in fine
+   steps.
+2. *A2, the element everywhere.* The hand is the element a ∘ b (or the folded element of a walk); its angle is the
+   length of its part across, walked. Apply it to the same two.
+   *Route A passes* if one of A1, A2 gives both one radian and two ninths.
+3. *B, compose against aggregate, each quantity placed by what the theory already says it is.* A tick is one meeting
+   with the neighbours (core result 2.11, where a frame's tick is one of its pulls): a compose. The generations'
+   phase is a property of their state of alternatives, which adds on dial 0 (round 54): a compose with no cross term.
+   A run of many ticks is an aggregate. *Route B passes* if, so placed, the compose quantities give two ninths and the
+   aggregate gives one radian per tick, with no placement chosen for the purpose.
+
+**Result. Both routes fail: no single reading gives both numbers, and the theory's own placements point the other
+way, so the choice between the two readings stays a fit.** Read off the lift (A1), the tick's arm walked in finer and
+finer meetings turns 0.785, 0.927, 0.965, ... and closes in on one radian, but one third meeting two thirds turns the
+lift to 7/9 + i, an angle of 0.910 radians, not two ninths; walked finely, those same shares give one radian again.
+Under the lift, two ninths shows only as how much the staying part drops, from 1 to seven ninths, which is not an
+angle. Read off the element (A2), the meeting's part across is exactly two ninths, but the tick's part across levels
+off at 1 − cos 1 = 0.460, well short of one radian ([one_reading.py](one_reading.py)). Placed by what the theory
+already says each is (B), the tick is one meeting, whose lift 1 + i turns an eighth turn, and the generations' phase
+is a state of alternatives, which adds on dial 0 with no cross term at all. The assignment that would fit, the tick as
+an aggregate of many fine meetings and the phase as a single compose on the curved dial, is the opposite of both
+placements, so it would be chosen to fit.
+
+![Left: the tick's arm walked in more and more meetings, read off the lift (climbing to one radian) and off the
+element's part across (levelling at 0.46); right: one third meeting two thirds once, the lift at 0.910 radians, the
+element at two ninths](figures/one_reading.png)
+
+249. **The lift reading.** The tick reaches one radian; the meeting gives 0.910 radians, and two ninths only as the
+    drop in the staying part ([one_reading_output.txt](one_reading_output.txt)).
+    *Picture:* the blue curve meets the dashed line; the blue bar stands far above the dotted one.
+250. **The element reading.** The meeting gives two ninths exactly; the tick levels off at 1 − cos 1.
+    *Picture:* the orange bar sits on the dotted line; the orange curve stops near 0.46.
+251. **Compose against aggregate.** The tick placed as one meeting turns an eighth turn (`straight_step_is_eighth_turn`);
+    the phase placed as a state of alternatives has no cross term. Neither number comes out.
+
+**Misses kept.** *Route A fails both ways.* *Route B fails as placed:* the theory's pieces call a tick one meeting
+(core result 2.11) and a family's state of alternatives a sum (round 54); the fitting assignment reverses both. So
+the simple-or-compound choice behind round 59's two ninths is still a forced fit, and the one-dial result stays a
+reading, not a derivation.
+
+**What it could become.** Route B would revive if a tick could be shown to be many finer meetings rather than one,
+for example if a frame's pull were itself a fold of meetings at a finer grain; that is a claim about the grain, to be
+derived, not assumed. Not tested here, and not to be tuned: a reading of the lift's dropped staying part as an angle.
+
+## Round 65: is triality derived or put in? (Dec 21, 2026)
+
+The question: rounds 57 and 63 found that the colour shift leaves a filling of the three colour slots alone exactly
+when its charge is whole. In the Standard Model that lock between colour and charge is triality: the centre of the
+colour group, three third-turns, turns a state by as many third-turns as it has quarks, and only states it leaves
+alone have whole charges. Does the theory give that from its own pieces, or was it put in?
+
+**The tests, fixed before computing (committed on their own before any result below).** Known: triality, the centre
+of SU(3), and that fractional charge goes with nonzero triality are textbook physics; the rishon and Furey readings
+of three slots (round 57) show the same pattern.
+
+1. *T1, the theory's own centre.* Round 44's clock Z and shift X meet up to a third-turn, ZX = ωXZ
+   (`clock_shift_third_turn`), so the element that clock-then-shift and shift-then-clock differ by is a whole
+   third-turn, the same for every slot: a centre of the clock-and-shift group. Act with it on a filling, reading a
+   filling as the meeting of its filled slots (each filled slot carries its clock turn, and turns of a meeting
+   multiply, as lifts do). Pass if, on each of the eight fillings, the centre turns a filling with j slots filled by j
+   third-turns, from Z and X alone.
+2. *T2, the lock.* With round 57's charge, −j thirds of the electron's (adding over the slots assumed there), pass if a
+   filling has a whole charge exactly when the centre of T1 leaves it alone, on all eight.
+3. *T3, the right element.* Round 63 used the shift, not the centre. Pass if the shift and the centre pick out the
+   same states on every state, including sums over colours; fail (a miss for round 63's rule) if some state is left
+   alone by one and not the other.
+4. *The inputs.* List every input to T1 and T2 and mark each derived (proved here from the axioms), a reading, assumed,
+   chosen or measured.
+
+**Result. Partly derived: the centre and its lock with charge follow from the clock and the shift, but the three
+slots, the adding of charge and the colour reading are put in, and round 63's shift rule is not triality.** The element
+that clock-then-shift and shift-then-clock differ by turns a filling with j slots filled by j third-turns: none for the
+empty and full fillings, a third for one filled slot, two thirds for two (`centre_turns_by_filled_count`,
+[colour_centre.py](colour_centre.py)). With round 57's charge of −j thirds, the centre leaves a filling alone exactly when its
+charge is whole. That is triality: the Standard Model's colour centre turning a state by its count of quarks, locked to
+its fractional charge, here built from round 44's clock and shift rather than from the colour group. But on a sum of
+the three one-slot fillings, a state with charge −1/3 spread over the colours, the shift leaves it alone and the centre
+turns it by a third: round 63 used the wrong element, and agreed with the centre on single fillings only because three
+slots leave a shift-kept filling no choice but empty or full.
+
+![Left: the eight fillings of three slots as triangles, coloured by the centre's turn: green and untouched for the
+empty and full fillings, orange turned a third for one slot, red two thirds for two. Right: the inputs, marked chosen,
+derived, reading, assumed or measured](figures/colour_centre.png)
+
+252. **The centre's turn is the count.** For each of the eight fillings, the clock's turn less its turn on the filling
+    shifted back is filledCount f third-turns, counted mod 3 (`centre_turns_by_filled_count`).
+    *Picture:* the colour of each triangle follows its count of dots.
+253. **The lock.** With a third of the electron's charge per filled slot, the centre leaves alone exactly the
+    whole-charge fillings ([colour_centre_output.txt](colour_centre_output.txt)).
+    *Picture:* only the green triangles have whole charges.
+254. **The wrong element.** The shift leaves the colour sum of one-slot fillings alone; the centre does not.
+
+**The inputs, marked.**
+
+| Input | Where it comes from |
+|---|---|
+| Three slots | chosen: round 44's tripling ladder, built on the hunch that systems with three at the core reach known shapes |
+| Clock, shift, ZX = ωXZ | derived in Lean from that ladder's nine-part numbers (`clock_shift_third_turn`); the construction is known math (the clock and shift matrices) |
+| The centre turns j third-turns | derived (`centre_turns_by_filled_count`) |
+| A filling's turns multiply | reading: a filling as the meeting of its filled slots, with turns multiplying as lifts do |
+| The slots are colour | reading: round 45 read the same three slots as the three generations |
+| Charge adds over the slots | assumed (round 57) |
+| A third per slot | derived from the shift (`slot_charge_is_a_third`) |
+| The full filling is −1 | measured unit |
+
+**Misses kept.** *T3 fails:* round 63's rule, the shift, is not triality; its free-versus-bound result should be read
+with the centre in its place, which picks the same single fillings. *Known:* triality and its lock with fractional
+charge are textbook physics, and the three-slot pattern is the rishon and Furey readings' (round 57). What is ours is
+reaching the centre from the operation's own tripling ladder, in whole numbers in Lean, with no colour group put in.
+*Slots and readings put in:* nothing here says why there are three colour slots, or why they are colour.
+
+**What it could become.** The centre's turn fixes charge only up to whole units: −1/3 and +2/3 both turn by the same
+amount in thirds, which is how the Standard Model ties charge to colour too. If charge were defined as that turn, the
+adding of round 57 would follow from turns multiplying, and the remaining whole part would need one more piece. A
+derivation of why the tripling rung, rather than a doubling one, carries colour would make the slots derived too.
+
+## Round 66: charge as the centre's turn (Dec 21, 2026)
+
+The question: round 57 assumed that charge adds over the filled slots, and round 65 found the colour centre turns a
+filling by its count of filled slots. Define charge as that turn instead. Does adding then follow, and what is the
+smallest extra piece that gives whole units, the difference between 0 and −1 or between −1/3 and +2/3?
+
+**The tests, fixed before computing (committed on their own before any result below).** Known: the charges 0, −1/3,
+−2/3 and −1, and that in the Standard Model colour fixes charge only up to whole units (the whole part comes from the
+weak and hypercharge pieces, which are not on this page).
+
+1. *Q1, charge on the circle.* Define a filling's charge, up to whole units, as minus its centre turn in thirds of a
+   turn (round 65's turn, from `clock_shift_third_turn`). Pass if, for every two fillings with no slot in common, the
+   centre turn of the two together is the sum of their turns, counted round the circle, from the clock and shift alone.
+2. *Q2, what the circle can't tell.* List the fillings the circle turn reads as the same though their charges differ.
+   Expected to fail at whole units; the test is to name the pairs.
+3. *Q3, the extra piece: read the turn on the helix.* Build a filling one slot at a time; each step is one meeting of
+   the centre with one slot, a third-turn (`clock_shift_third_turn`), read as its smallest turn, +1/3 rather than
+   −2/3, and the steps add up the helix (as winding numbers do, page 9.2.5) instead of wrapping round the circle.
+   Pass if (a) the helix count does not depend on the order the slots are filled, (b) it adds for fillings with no
+   slot in common, (c) round the circle it gives Q1's turn back, and (d) the full filling is exactly one whole turn,
+   so the electron's charge is the turn's own unit rather than a measured one, up to its sign.
+4. *The piece's standing.* Say whether Q3's helix reading is derived from the axioms, a reading the project already
+   uses, or a new rule, and state it as a single-purpose rule if it is one.
+
+**Result. Charge as the centre's turn adds by itself round the circle, and read up the helix it gives whole units
+too, with the full filling exactly one whole turn; the one extra piece is the helix reading, which the project already
+uses for counting turns but which is not derived from the axioms.** Put two fillings with no slot in common together,
+and the colour centre turns the result by the sum of their turns, round the circle (`centre_turn_adds`): with charge
+read as minus that turn, adding over the slots follows from the clock and the shift, and round 57's assumption is not
+needed up to whole units. Round the circle the turn takes only three places, and each holds charges a whole unit apart:
+0 with −1 (the neutrino's and the electron's), −1/3 with +2/3 (the down-type and up-type quarks'), as colour alone
+does in the Standard Model. Built one slot at a time, each step a third of a turn read as its smallest turn, and
+counted up the helix instead of round the circle, a filling's turn is its number of filled slots in thirds: it adds
+outright, wraps round the circle to the centre's turn, and the full filling is exactly one whole turn
+(`helix_turn_adds_and_wraps_to_centre`, [charge_turn.py](charge_turn.py)). So the electron's charge is the turn's own
+unit, up to its sign, rather than a measured number.
+
+![Left: the centre's turn round a circle at three places, each holding two charges a whole unit apart; right: a helix
+rising one third of a turn per filled slot, empty at 0, one slot at −1/3, two at −2/3, full at −1 one whole turn
+up](figures/charge_turn.png)
+
+255. **Adding, round the circle.** For disjoint fillings, centreThirds (f together with g) is centreThirds f plus
+     centreThirds g, mod 3 (`centre_turn_adds`).
+     *Picture:* the three places on the circle.
+256. **What the circle can't tell.** Each place holds two charges a whole unit apart: 0 and −1, −1/3 and +2/3, −2/3
+     and +1/3 ([charge_turn_output.txt](charge_turn_output.txt)).
+257. **Adding, up the helix, and the unit.** One third per filled slot adds outright, wraps to the circle's turn, and
+     puts the full filling at one whole turn (`helix_turn_adds_and_wraps_to_centre`).
+     *Picture:* the helix's four points.
+
+**The extra piece.** *Read a turn built from meetings up the helix, each meeting by its smallest turn.* It is single
+purpose (it says how a turn is counted, nothing about charge), and it is how the project already counts turns
+(winding numbers, page 9.2.5; the time helix). It is not derived from the axioms here, so it stands as a reading.
+Proposed for review, not adopted.
+
+**Misses kept.** *The helix count is the filled-slot count:* up the helix the turn is exactly round 57's count, so the
+adding that was assumed is now a reading about how turns are counted, which the project already holds, not a new
+result about charge. *The smallest-turn choice sets the unit:* read each step as −2/3 of a turn instead of +1/3 and the
+full filling is two whole turns, so the unit rests on that choice. *The sign is a convention.* *Readings carried
+over:* the three slots, the colour reading, and the electron as the full filling (the rishon reading of round 57);
+in the Standard Model the electron's whole charge comes from the weak and hypercharge pieces, not from colour.
+
+**What it could become.** If the smallest-turn reading followed from the axioms (a meeting as one short step of the
+walk, as rounds 49 and 51 read the tick), charge would rest on the clock, the shift and the slots alone.
+
+## Round 67: value against log ruler, the relativity reading (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: in relativity speeds compose by (u + v)/(1 + uv), and read on the log ruler, rapidity, boosts just add;
+in music, equal temperament works because pitch is read on a log scale, and pure ratios miss each other by a small
+gap, a comma. Are round 64's two readings of the hand the same pair, a value read raw and the same thing read on the
+log ruler, on the quarter-turn dial? And is the gap between them a clean comma?
+
+**The tests, fixed before computing (committed on their own before any result below).** Known: one radian and two
+ninths of a radian (targets); round 64's numbers (the lift reading gives one radian for the tick and 0.910 radians for
+the meeting of one third and two thirds; the element reading gives two ninths for the meeting and 1 − cos 1 for the
+tick); the Cabibbo angle, 12.96°, near the leptons' 12.73°. On the quarter-turn dial an element a has the log ruler
+τ = log(1 + i·a)/i, so meetings add their τ, as rapidities do; its turn part is the lift's angle.
+
+1. *V1, the same pair?* Pass as a restatement if round 64's lift reading is the turn part of τ and its element reading
+   is the value a, for every element: then the relativity reading names round 64's two readings and adds no number.
+2. *V2, one object, both numbers.* Take the value of a hand turned by an angle θ as its slope, tan θ, the quarter-turn
+   dial's counterpart of velocity tanh φ (fixed now; the alternatives sin θ and 1 − cos θ are listed for the record,
+   not as passes). Pass if the value of the one-radian tick is two ninths, or the log reading of the two ninths
+   meeting is one radian.
+3. *V3, the comma.* For a turn of two ninths of a radian, take the gap between the turn and its slope, tan(2/9) − 2/9.
+   Pass as a clean comma if the gap is a simple fraction (numerator and denominator at most 12) of a turn or of a
+   radian, to one part in ten thousand of its size.
+4. *Not a test:* the Cabibbo angle and the Koide near-misses were seen before this round; any match with them is noted
+   as a lead, not counted.
+
+**Result. The relativity reading names round 64's two readings exactly, the value and its log ruler, but adds no
+number: no one object read both ways gives both one radian and two ninths, and the gap between a turn of two ninths and
+its slope is about a fifth of a degree, not a clean comma.** On the quarter-turn dial the log ruler of an element a,
+τ = log(1 + i·a)/i, adds over meetings as rapidities add over boosts, and its turn part is the lift's angle: the walk
+reading of round 64 is the log ruler, and the element reading is the raw value ([log_ruler.py](log_ruler.py)). So the
+picture is right, and it is the same knob: which number is read raw and which on the log ruler is still a choice. Read
+as a slope, the velocity-like value, the one-radian tick has value tan 1 = 1.557, not two ninths; read on the log
+ruler, the two-ninths meeting turns 0.910 radians, not one. A turn of two ninths and its slope differ by 0.0037
+radians, 0.21°, which is the first term of the slope's series (a cube over three), not a simple fraction.
+
+![The turn on the log ruler across against three readings of it as a value: slope (rising to 1.557 at one radian),
+sine and one minus cosine; none passes through two ninths at one radian; an inset shows the 0.21° gap between a turn of
+two ninths and its slope](figures/log_ruler.png)
+
+258. **The same pair.** The walk reading is the log ruler τ and the element reading is the value a, for every element
+     ([log_ruler_output.txt](log_ruler_output.txt)).
+     *Picture:* the green line (value equals log ruler) and the curves around it.
+259. **No one object gives both.** tan 1 = 1.557, sin 1 = 0.841, 1 − cos 1 = 0.460; the meeting's log reading is
+     0.910 radians.
+     *Picture:* the three dots on the one-radian line, all far from the dotted two ninths.
+260. **The gap is not a comma.** tan(2/9) − 2/9 = 0.0037 radians, about (2/9)³/3; no fraction with parts up to 12
+     comes close.
+     *Picture:* the red bar in the inset.
+
+**Misses kept.** *V1 is a restatement:* the relativity reading is round 64's two readings under their right names, a
+gain in understanding, not a new constraint. *V2 and V3 fail.*
+
+**Seen, not tested.** The slope gap at two ninths, 0.21°, is close to the gap between the leptons' 12.73° and the
+Cabibbo angle 12.96° (0.23°), and arcsine of tan(2/9) is 13.06°. Both were seen after the Cabibbo angle was known
+(round 60), so they count for nothing here; the idea that near-misses between pure ratios are a comma, a gap left
+when a value and its log ruler are read against each other, is kept as a lead (docs/PARKED-LEADS.md).
+
+**What it could become.** The useful part is the vocabulary: on every dial the element is the value and τ is the log
+ruler, so a rule that says which quantities are read on which (a velocity-like quantity raw, a rapidity-like one on the
+log ruler) would remove round 64's knob if it came from the axioms rather than the targets.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -2643,6 +3432,10 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - **Where it broke:** the quotient fits by construction; the phase, which nothing aimed at, comes out 15° against
   12.73°, so the electron is massless and the tau is 13.9 times the muon instead of 16.8. The flag stays until the
   two remaining readings (generations as the slots, one-step words) are derived, and the phase still misses.
+- **Round 59 (rests on proposed axiom 8, under review):** *tuned:* no number; one reading, the electron's tick as the
+  meeting of its two quark-shaped pieces (shares one third and two thirds), chosen knowing the target 2/9.
+  *Against:* the charged leptons' phase band. *Where it broke:* not yet; the number lands in the band by
+  construction, so the flag stays until that reading is derived.
 
 ## Assumptions
 
@@ -2799,19 +3592,42 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   result holds for any total); assumed, not derived: one radian of turn per tick for the whole nine-point cell (the
   radian clock of round 47), and one point's share per order of a meeting; the comparison of other sharings is exact
   fractions against round 48's band.
+- Round 50 (proposed axiom 8, under review): axiom 8 as proposed, one radian of turn per tick, assumed; that the exponential's
+  series and the compounded product (1 + i/n)ⁿ agree is standard and not proved here; no new Lean.
+- Section AT (round 51, proposed axiom 8, under review): whole numbers only, (64 + i)⁶⁴ computed exactly; the tick read as
+  many equal small meetings at the quarter-turn whose sizes add to one arm (the reworded axiom 8, assumed); the turn's
+  bounds n·arctan(1/n) ∈ [1 − 1/(3n²), 1] and the 270-meeting threshold are floating point; the forced-fit comparison
+  uses exact fractions.
 - Section AU (round 52): whole numbers for the cone identity; the levels read as square roots of masses (Koide's
   reading); the tables' angles and the triplets' places are floating point; quark masses (Particle Data Group 2022,
   inferred through QCD) a check only.
-- Section AW: whole numbers; two lemmas on when grouping a reading into steps matters, used on the axiom 8 proposal
-  branch; on main they stand alone.
+- Section AV (round 53, rests on proposed axiom 8, under review): whole numbers; the pairing of adding with the generations'
+  state and compounding with the tick is a reading, not derived; the four pairings' numbers are floating point.
+- Section AW (round 54, rests on proposed axiom 8, under review): whole numbers; that the generations are alternatives (axiom
+  1b's side pick) is a reading; the quark masses are unproven (inferred through QCD, quoted at mixed scales); the
+  angles and quotients in split.py are floating point.
 - Section AX (round 55): whole numbers; the quark values are MS-bar Yukawa couplings at the Z mass from Particle
   Data Group 2024 inputs (Antusch, Hinze and Saad 2025), inferred through QCD, so the comparison is unproven; that
   MS-bar running multiplies every quark mass by one common factor is taken from QCD, not derived here; quark_test.py
   is floating point.
+- Round 56 (rests on proposed axiom 8, under review; no new Lean): the four readings are the only ones tried; the quark ranges
+  are round 55's, so the comparison stays unproven; quark_count.py is floating point.
 - Section AY (round 57): whole numbers; that charge adds over the slots is assumed; a state as a filling of the three
   colour slots, and two filled slots as the anti-up-type quark, are readings; the electron's charge is the unit.
 - Round 58 (no new Lean): the four rules are the only ones tried; the ranges are round 55's, from masses inferred
   through QCD; charge_count.py works in exact fractions.
+- Section AZ (round 59, rests on proposed axiom 8, under review): whole numbers; the electron's tick read as the meeting of its
+  two quark-shaped pieces is a reading chosen with 2/9 known (forced fit); the walk reading is axiom 8's proposal;
+  quark_phase.py works in exact fractions except the straight-step angle.
+- Round 60 (rests on proposed axiom 8, under review; no new Lean): the target |V_us| is the Particle Data Group's 2024 value,
+  inferred through the Standard Model (unproven); the readings are the only ones counted; mixing.py is floating point.
+- Round 61 (rests on proposed axiom 8, under review; no new Lean): the quarter-turn dial is the tick's, from round 54; the walk
+  reading is axiom 8's proposal; the electron's tick as the meeting of its quark-shaped pieces is round 59's forced
+  fit; cross_term.py is floating point except the meeting.
+- Section BA (round 62, rests on proposed axiom 8, under review): whole numbers; the sorting in Q2 is a reading of known
+  numbers; two_gears.py is floating point for the phase.
+- Section BB (round 63, rests on proposed axiom 8, under review): whole numbers; that a state colour moves cannot be read alone
+  is a reading of confinement; the quark ranges are round 55's (unproven); free_bound.py is floating point.
 
 ## Known vs new
 
@@ -3002,29 +3818,45 @@ the literature). Known (round 48): Koide-type phases for the quark triplets have
 (not checked here); the rest is arithmetic. Ours: reading 2/9 as two steps of a ninth, with the two as round 37's two
 orders of a meeting, and the exact-fraction search. Known (round 49): the regular action of the clock and shift on Z₃ × Z₃ (the
 Heisenberg group's translations, standard). Ours: sharing a tick's radian among the nine points and the comparison
-that only the nine points give the leptons' phase. Known (round 52): Koide's 2/3 as the 45° angle between the square-root-mass vector and
+that only the nine points give the leptons' phase. Known (round 51): (1 + i/n)ⁿ → e^i and n·arctan(1/n) → 1
+(standard). Ours: the reading of a tick as a walk of one arm, and the exact whole-number check at n = 64. Known (round 52): Koide's 2/3 as the 45° angle between the square-root-mass vector and
 (1, 1, 1) (Foot 1994). Ours: the equal-parts reading, the comparison of the theory's tables, and the core-Lean
-identity. Known (section AW): x ◯ x = 2x + kx² is the definition, and on dual numbers (1 + ε/n)ⁿ = 1 + ε is standard.
-Known (round 55): Koide's quotient is unchanged by a common factor (it is a ratio), and that quark masses miss 2/3 is
-widely noted in the literature on Koide's relation. Ours: the test fixed before computing, its failure for both
-families and the finding that the two families sit apart, kept as a bound. Known (round 57): the charges 0, −1/3,
-−2/3, −1 as one, two or three of three equal shares, with colour counts 1, 3, 3, 1, are the rishon model's (Harari and
-Shupe, 1979) and Furey's number-operator reading (2015). Ours: the third from the slots' symmetry, in whole numbers in
-Lean, with the adding assumed. Ours (round 58): four rules reading the charges into the quark families' shapes, fixed
-before comparing, and their failure.
+identity. Known (round 53): elementary geometry. Ours: one principle read by adding and by compounding,
+and the four-pairing comparison. Known (round 54): x ◯ x = 2x + kx² is the definition, and on dual numbers (1 + ε/n)ⁿ = 1 + ε
+is standard; the quark masses are the Particle Data Group's quoted values (2024). Ours: reading the split between
+adding and compounding as the dial, with the generations on dial 0 as side picks, and the quark check of that rule. Known (round 55): Koide's quotient is unchanged by a common factor (it is a ratio), and that quark masses
+miss 2/3 is widely noted in the literature on Koide's relation. Ours: the test fixed before
+computing, its failure for both families and the finding that the two families sit apart, kept as a bound. Ours (round 56): the four
+readings of colour and pairing fixed before computing, their failure, and the finding that the two quark families
+need different shapes, which a count blind to charge cannot give. Known (round 57): the charges
+0, −1/3, −2/3, −1 as one, two or three of three equal shares, with colour counts 1, 3, 3, 1, are the rishon model's
+(Harari and Shupe, 1979) and Furey's number-operator reading (2015). Ours: the third from the slots' symmetry, in
+whole numbers in Lean, with the adding assumed. Ours (round 58): four rules reading the
+charges into the quark families' shapes, fixed before comparing, and their failure. Known (round 59): 2/9 = (1/3)(2/3) is arithmetic.
+Ours: the pair pick of the electron's two quark-shaped pieces as the leptons' phase (a forced fit), and the crossing
+of opposing charge turns at the ring's three places. Known (round 60): the Cabibbo angle and its value (Particle Data Group
+2024). Ours: the four twist readings fixed before comparing and their misses; not checked against the literature on
+links between Koide's phase and the Cabibbo angle. Known (round 61): the excess of a spherical triangle (Girard's
+theorem) and its half-angle form. Ours: reading the two quark shares' cross term on the tick's dial and comparing it
+with the curved-surface readings. Known (round 62): Z/4 × Z/3 ≅ Z/12 (the Chinese remainder
+theorem). Ours: sorting the generations' numbers into a quarter-turn and a third-turn piece. Known (round 63): only colour singlets are seen
+alone (confinement) and they carry whole charges. Ours: that the slots' shift picks out exactly the whole-charge
+fillings, and the free-and-bound reading of Koide's cone, with its miss.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_sphere.py](figure_sphere.py), [figure_quark_test.py](figure_quark_test.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py); round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py); round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
 
 - S. Antusch, K. Hinze and S. Saad, "Updated running quark and lepton parameters at various scales",
   arXiv:2510.01312 (2025), Eq. (2.4) (round 55's quark values).
+- Particle Data Group, "Vud, Vus, the Cabibbo angle, and CKM unitarity", Review of Particle Physics (2024),
+  |V_us| = 0.22431(85) (round 60's target).
 - Z.-z. Xing, H. Zhang and S. Zhou, "Updated values of running quark and lepton masses", Phys. Rev. D 77 (2008)
-  113016, arXiv:0712.1419 (round 55's first run).
+  113016, arXiv:0712.1419 (Table II; round 55's quark masses).
 - L. Verlet, "Computer experiments on classical fluids", Phys. Rev. 159 (1967) 98.
 - J. S. Bell, "How to teach special relativity", Progress in Scientific Culture 1 (1976); reprinted in *Speakable and
   Unspeakable in Quantum Mechanics*, Cambridge (1987).

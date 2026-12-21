@@ -1,0 +1,24 @@
+== The turn of n small meetings walking one arm's length ==
+  n =     1: turn 0.78539816 rad, between 1 - 1/(3n^2) = 0.66666667 and 1; arm stretched by 1.41421
+  n =     2: turn 0.92729522 rad, between 1 - 1/(3n^2) = 0.91666667 and 1; arm stretched by 1.25000
+  n =     4: turn 0.97991465 rad, between 1 - 1/(3n^2) = 0.97916667 and 1; arm stretched by 1.12891
+  n =     8: turn 0.99483996 rad, between 1 - 1/(3n^2) = 0.99479167 and 1; arm stretched by 1.06398
+  n =    16: turn 0.99870096 rad, between 1 - 1/(3n^2) = 0.99869792 and 1; arm stretched by 1.03168
+  n =    64: turn 0.99991863 rad, between 1 - 1/(3n^2) = 0.99991862 and 1; arm stretched by 1.00784
+  n =   256: turn 0.99999491 rad, between 1 - 1/(3n^2) = 0.99999491 and 1; arm stretched by 1.00196
+  n =  1024: turn 0.99999968 rad, between 1 - 1/(3n^2) = 0.99999968 and 1; arm stretched by 1.00049
+as n grows the turn closes in on 1 radian (n arctan(1/n) -> 1), the arm on its length
+
+== Rounds 48 and 49 with this rule ==
+in the limit: nine shares of the turn, a hop of two, phase 2/9 rad: in the band: True
+if a tick is a finite number n of meetings, the phase is (2/9) n arctan(1/n), in the band from n = 270 on
+
+== Other walk-to-arm ratios (fixed before computing) ==
+  walk = 1/3 arms: turn 1/3 rad, hop   4.2441 deg, in band: False
+  walk = 1/2 arms: turn 1/2 rad, hop   6.3662 deg, in band: False
+  walk = 2/3 arms: turn 2/3 rad, hop   8.4883 deg, in band: False
+  walk = 1   arms: turn 1 rad, hop  12.7324 deg, in band: True
+  walk = 3/2 arms: turn 3/2 rad, hop  19.0986 deg, in band: False
+  walk = 2   arms: turn 2 rad, hop  25.4648 deg, in band: False
+  walk = 3   arms: turn 3 rad, hop  38.1972 deg, in band: False
+only a walk of one arm, the one ratio that needs no number, gives the leptons' phase

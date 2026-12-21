@@ -1,0 +1,16 @@
+== The four readings ==
+  R1 colour as three alternatives of each generation, dial 0         Q = 0.6667   down-type fail, up-type fail
+  R2 nine (generation, colour) alternatives, summed over colour      Q = 0.6667   down-type fail, up-type fail
+  R3 colour as a process: it reaches the tick's phase, not the state Q = 0.6667   down-type fail, up-type fail
+  R4 read inside a quark-antiquark pairing: the walk curls to one radian Q = 1.1418   down-type fail, up-type fail
+  no reading passes for either family, so the count fails
+
+== Why no reading of these kinds can pass ==
+  down-type range 0.7461 to 0.7495, up-type 0.8866 to 0.8887: they do not overlap (gap 0.1371)
+  R1 to R4 treat up-type and down-type quarks alike (the theory does not yet count their charges),
+  so each gives both families one Q, and one Q cannot lie in both ranges
+
+== What the two families would need (for the record, not a fit) ==
+  down-type angle to the diagonal 48.06 to 48.17 deg; moving part over staying part, squared, 1.238 to 1.248
+  up-type   angle to the diagonal 52.18 to 52.23 deg; moving part over staying part, squared, 1.660 to 1.666
+  both lie between the state reading (45 deg) and the compounded reading (57.30 deg)

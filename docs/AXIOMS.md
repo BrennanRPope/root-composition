@@ -412,6 +412,48 @@ values together with the tick; that is now the core results above (C119, C121), 
   `order_gap`, `half_turn`, `full_turn_home`, and on actual quaternions `quat_half_turn`, `quat_full_turn`,
   `quat_order_matters`.
 
+## Under review: proposed axioms, not adopted
+
+**Under review** is a status for a drafted proposal that is on main so it can be read, built on and tested in the
+open, but has not been adopted (status set Dec 21, 2026; docs/DECISIONS.md). A proposal under review:
+
+- is not an axiom: it is not counted among the axioms in section 1, and the number of axioms is unchanged by it;
+- carries the words "under review" wherever it is stated or used;
+- holds up nothing adopted: no core result (section 2), no claim in docs/claims.csv, no README headline and no Reality
+  Check score rests on it;
+- passes its status on: a result that uses it is marked "rests on proposed axiom N, under review" in its page and its
+  doc comments, and stays at that status until the proposal is adopted or withdrawn;
+- leaves by the maintainer's word only: adopted (it moves into section 1, with a change-log entry) or withdrawn (it
+  moves to history, kept as it was, and the results that rest on it are marked so).
+
+The same status serves any drafted proposal from now on, an axiom, a core result or a rule.
+
+**Proposed axiom 8, the tick's unit: proposed Dec 20, 2026; under review since Dec 21, 2026.** Kept on a branch from
+Dec 20 to Dec 21, 2026, then brought to main under review on the maintainer's decision. It waits for a check it was not
+aimed at before it is considered for adoption.
+
+- **Proposed axiom 8, a tick turns as much as it walks (under review)**: in one tick the tip of each cell's own clock hand (its zero's turn,
+  2b) walks a distance equal to the hand's length. *Reworded Dec 20, 2026,* on the maintainer's word, so that the axiom
+  holds no number: the tick is many small meetings at the quarter-turn, each moving the tip across by a small share of
+  the arm, the shares adding to one arm. The turn they close in on is one radian, which comes out of the rule as a
+  constructive real (64 meetings already land inside cos 1's bracket, `OwnZeroTick.tangent_walk_lands_on_cos_one`,
+  choice-free) instead of being put in. *Single-purpose:* it sets only how far a tick turns a hand; how that turn is
+  shared and which hops take it are the results and readings below.
+  *Before (Dec 20, 2026), kept as it was:* "one tick turns each cell's own clock hand (its zero's turn, 2b) by one
+  radian, the turn whose arc equals the radius."
+- *What it would give:* with round 49's ninths (the clock and shift share a tick's turn equally over the nine points
+  of the nine-part numbers, `translation_kept_share_is_a_ninth`) and round 37's two orders of a meeting, the hop
+  between generations turns by 2/9 of a radian: the charged leptons' Koide phase, 12.7324° against 12.7328 ± 0.0005°,
+  and with Koide's 2/3 a tau mass of 1776.97 MeV against 1776.86 ± 0.12 (the 2/9 phase and this tau mass were
+  noticed earlier in Koide's formula, Koide 1982 and Brannen 2006; the proposal would give them a reason)
+  ([4.4.29.32.1.4, rounds 47 to 50](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)).
+- *What it puts at risk:* the rule itself is finite (small meetings whose shares add to one arm), but the turn it
+  gives is reached as a limit, a constructive real, where every other axiom's values are counts or fractions. It was
+  found while aiming at the leptons' phase; the rewording takes the number out of the axiom, and a walk of one arm is
+  the one ratio that needs no number, but the choice of that ratio is still what hits the target, so if accepted it is
+  a forced fit until a check it was not aimed at passes. The readings it needs stay readings: the generations as the
+  slots of the nine-part numbers, one share per order of a meeting, and levels as square roots of masses.
+
 ## 2. Core results: the story from the axioms up
 
 Each numbered heading below is a **core result**: something many other results build on, or a piece of mathematics or

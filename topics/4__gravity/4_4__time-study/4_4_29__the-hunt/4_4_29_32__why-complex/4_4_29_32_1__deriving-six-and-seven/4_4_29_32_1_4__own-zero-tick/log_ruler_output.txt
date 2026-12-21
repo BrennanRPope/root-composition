@@ -1,0 +1,19 @@
+== V1: are round 64's readings the value and the log ruler? ==
+  turn part of tau = angle of the lift, for every element tried: True
+  tau adds over meetings: tau(1/3 o 2/3) = 0.909753-0.236543i, tau(1/3) + tau(2/3) = 0.909753-0.236543i
+  so the lift (walk) reading is the log ruler and the element reading is the value, by definition: V1 passes as a restatement
+
+== V2: one object read both ways ==
+  tan (fixed)       value of the one-radian tick = 1.55741   (two ninths = 0.22222)
+  sin (record)      value of the one-radian tick = 0.84147   (two ninths = 0.22222)
+  1 - cos (record)  value of the one-radian tick = 0.45970   (two ninths = 0.22222)
+  log reading of the two-ninths meeting (the angle of its lift, 7/9 + i): 0.90975 rad
+  V2 fails: no reading sends one radian to two ninths or back
+
+== V3: the comma between a turn of two ninths and its slope ==
+  tan(2/9) = 0.225954, gap = 0.003732 rad = 0.2138 deg = 0.000594 of a turn
+  nearest simple fraction: 1/12 of a radian = 0.083333, off by 2133%
+  the gap is about t^3/3 = 0.003658 (the first term of tan's series), not a clean fraction: V3 fails
+
+== Not a test: seen before ==
+  arctan(2/9) = 12.5288 deg, 2/9 = 12.7324 deg, tan(2/9) as a sine: asin(tan(2/9)) = 13.0590 deg; Cabibbo 12.96 deg

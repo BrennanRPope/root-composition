@@ -1,0 +1,19 @@
+== P1: fillings the colour shift leaves alone ==
+  ... charge     0  left alone: can be read alone
+  ..# charge  -1/3  moved by colour
+  .#. charge  -1/3  moved by colour
+  .## charge  -2/3  moved by colour
+  #.. charge  -1/3  moved by colour
+  #.# charge  -2/3  moved by colour
+  ##. charge  -2/3  moved by colour
+  ### charge    -1  left alone: can be read alone
+  left alone exactly when the charge is whole (0 or -1): the neutrino's and the electron's places; every quark place is moved
+
+== P2: which side of the cone ==
+  down-type Q 0.7461 to 0.7495: above two thirds, the far side (pass)
+  up-type   Q 0.8866 to 0.8887: above two thirds, the far side (pass)
+
+== P3: how far ==
+  down-type compounded to one radian Q = 1.1418 against 0.7461 to 0.7495: fail
+  up-type   compounded to one radian Q = 1.1418 against 0.8866 to 0.8887: fail
+  the direction comes out; the distance does not, and one reading cannot place two families that sit apart

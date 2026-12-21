@@ -1,0 +1,31 @@
+== A1: the lift everywhere (angle = turn of the product of lifts) ==
+  tick, one arm in     1 meetings: 0.78540 rad
+  tick, one arm in     2 meetings: 0.92730 rad
+  tick, one arm in     3 meetings: 0.96525 rad
+  tick, one arm in    10 meetings: 0.99669 rad
+  tick, one arm in   100 meetings: 0.99997 rad
+  tick, one arm in 10000 meetings: 1.00000 rad
+  one third meets two thirds once: lift 0.7778 + 1.0000 i, angle 0.90975 rad (misses two ninths)
+  the same shares in fine meetings: angle 1.00000 rad, the tick again
+  two ninths shows only as the drop in the staying part, 1 - 0.7778 = 0.2222, not as an angle
+
+== A2: the element everywhere (angle = the element's part across, walked) ==
+  tick, one arm folded from     1 meetings: element 1.00000 + 0.00000 i, across 0.00000
+  tick, one arm folded from     2 meetings: element 1.00000 + 0.25000 i, across 0.25000
+  tick, one arm folded from     3 meetings: element 0.96296 + 0.33333 i, across 0.33333
+  tick, one arm folded from    10 meetings: element 0.88251 + 0.42921 i, across 0.42921
+  tick, one arm folded from   100 meetings: element 0.84567 + 0.45696 i, across 0.45696
+  tick, one arm folded from 10000 meetings: element 0.84151 + 0.45967 i, across 0.45967
+  limit: across = 1 - cos 1 = 0.45970 (misses one radian)
+  one third meets two thirds once: element 1.0000 + 0.2222 i, across 0.22222 (hits two ninths)
+
+== B: compose or aggregate, placed by what each is ==
+  the tick is one meeting (core result 2.11): one compose of one arm, lift 1 + i, angle 0.78540 rad = an eighth turn (misses one radian)
+    read as an element it has no part across: 0 (misses one radian)
+  the generations' phase is a state of alternatives, which adds on dial 0 (round 54): no cross term, 0 (misses two ninths)
+  a run of N ticks, the aggregate: N eighth turns under A1, so 0.78540 rad a tick (misses one radian)
+
+== Summary ==
+  A1 gives one radian and not two ninths; A2 gives two ninths and not one radian; route A fails
+  B, as placed, gives neither; the assignment that fits (tick as aggregate, phase as a curved compose)
+  is the opposite of what the theory's own pieces say each is: route B fails, and the knob stays a fit
