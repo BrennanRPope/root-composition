@@ -5071,6 +5071,29 @@ muonium hyperfine data taken across a year, would show a 13.5 kHz swing or rule 
 Lorentz violation with muons (storage-ring and muonium analyses) would very likely already exclude a speed-dependent
 muon mass of this size; reading those bounds for an isotropic, speed-squared term is the first thing to do next.
 
+## Round 90: a tick of finitely many steps (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: round 51 builds the radian tick from n small meetings at the quarter-turn and takes n to infinity; the
+turn per tick is n·arctan(1/n), short of one radian by about 1/(3n²). A brainstorm on the muon gap noticed that a
+finite n shortens the leptons' phase in the right direction, and that n near 650 would close the gap. Does any count
+the theory already sets give that n? This round tests the idea; it changes nothing in proposed axiom 8.
+
+**The test, fixed before computing.**
+- *The counts.* The theory's counts already named on this page: round 47's list (2, 3, 4, 6, 8, 9, 12, 24, 27) and
+  round 44's symmetry counts (16, 21, 35, 52, 78), fourteen in all. Nothing is added for this round.
+- *The candidates for n.* Each count on its own, and each product of two counts (a count times itself included),
+  following round 47, which combined two counts. n is the number of small meetings per radian.
+- *The rule.* The phase is (2/9)·n·arctan(1/n) radians, Koide's ratio stays two thirds, and the muon-to-electron ratio
+  is read off as in round 69.
+- *The bars.* Strict: the ratio inside the measured value's error, 206.7682830 ± 0.0000046 (about 0.02 parts per
+  million). Loose: within one part per million. The tau must stay inside its measured band, 1776.93 ± 0.09 MeV.
+- *Chance.* Report how many candidates would land in each bar by chance, from the spacing of the candidates near the
+  target.
+- *Known before computing.* The brainstorm already found that 648 = 24 × 27, which is on this list, lands about 0.07
+  parts per million away: it fails the strict bar and passes the loose one, so a loose pass by 648 counts for nothing
+  new. It also found a 2048-sided polygon close, which is not on this list. The idea passes only if a candidate meets
+  the strict bar; if none does, say what would have to be derived to fix n.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
