@@ -280,6 +280,6 @@ theorem fraction_dial_is_count (p q a b : Nat) (hq : q ≠ 0) :
   have hq' : (q : Rat) ≠ 0 := by
     intro h; exact hq (by exact_mod_cast h)
   simp only [circK, Rat.natCast_add, Rat.natCast_mul]
-  grind
+  constructive_arith
 
 end SetsFromOperation

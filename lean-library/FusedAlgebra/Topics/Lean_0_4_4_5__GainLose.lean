@@ -481,10 +481,10 @@ theorem tick_channel_rat (t : Int) : (∃ r : Rat, r * r = (t : Rat) * r + -1) �
         rw [h]; constructive_ring
       have e1 : ((r.num : Rat) / r.den) * ((r.num : Rat) / r.den) * ((r.den : Rat) * r.den)
           = (r.num : Rat) * r.num := by
-        rw [Rat.div_def]; grind
+        rw [Rat.div_def]; constructive_arith
       have e2 : (t : Rat) * ((r.num : Rat) / r.den) * ((r.den : Rat) * r.den)
           = (t : Rat) * r.num * r.den := by
-        rw [Rat.div_def]; grind
+        rw [Rat.div_def]; constructive_arith
       constructive_linarith
     have keyZ : r.num * r.num - t * r.num * (r.den : Int) + (r.den : Int) * r.den = 0 := by
       have : ((r.num * r.num - t * r.num * (r.den : Int) + (r.den : Int) * r.den : Int) : Rat) = 0 := by
@@ -492,7 +492,7 @@ theorem tick_channel_rat (t : Int) : (∃ r : Rat, r * r = (t : Rat) * r + -1) �
       exact_mod_cast this
     -- d ∣ n·n
     have dvd1 : (r.den : Int) ∣ r.num * r.num :=
-      ⟨t * r.num - r.den, by grind⟩
+      ⟨t * r.num - r.den, by constructive_arith⟩
     have dvd1' : r.den ∣ r.num.natAbs * r.num.natAbs := by
       have := Int.natAbs_dvd_natAbs.2 dvd1
       simpa [Int.natAbs_mul] using this
@@ -507,7 +507,7 @@ theorem tick_channel_rat (t : Int) : (∃ r : Rat, r * r = (t : Rat) * r + -1) �
       rw [den1] at keyZ; simp at keyZ; constructive_linarith
     exact (tick_channel_int t).1 ⟨r.num, hz⟩
   · intro h; rcases h with h | h
-    · exact ⟨1, by subst h; grind⟩
-    · exact ⟨-1, by subst h; grind⟩
+    · exact ⟨1, by subst h; constructive_arith⟩
+    · exact ⟨-1, by subst h; constructive_arith⟩
 
 end GainLose

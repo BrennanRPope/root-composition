@@ -93,7 +93,7 @@ theorem numbers_joint (J : Int → Int → Int × Int)
   intro a b
   rw [joint_from_zero (· * ·) (· * ·) 1 1 Int.mul_one Int.mul_one sm sm J hA hB a b]
   simp only [sm, Prod.mk.injEq]
-  constructor <;> grind
+  constructor <;> constructive_arith
 
 /-- So the joint of two number cells adds in each cell, with nothing assumed about how it is built. -/
 theorem numbers_joint_adds (J : Int → Int → Int × Int)
@@ -102,7 +102,7 @@ theorem numbers_joint_adds (J : Int → Int → Int × Int)
   rw [numbers_joint J hA hB (a + a'), numbers_joint J hA hB a, numbers_joint J hA hB a',
     numbers_joint J hA hB a (b + b'), numbers_joint J hA hB a b']
   simp only [sm, va, Prod.mk.injEq]
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> grind
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> constructive_arith
 
 /-! ## C. The side-by-side pair keeps two zeros -/
 def pairJ (a b : Int) : Int × Int := (a, b)
@@ -121,7 +121,7 @@ theorem pair_two_zeros (c d a b : Int) :
 theorem product_one_zero (c d a b : Int) :
     prodJ (c * a) b = sm c (prodJ a b) ∧ prodJ a (d * b) = sm d (prodJ a b) := by
   simp only [prodJ, sm, Prod.mk.injEq]
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> grind
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> constructive_arith
 
 /-! ## D. Complex cells: a placement that triples each turn -/
 def gm (x y : Int × Int) : Int × Int := (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
@@ -130,23 +130,23 @@ def cube (z : Int × Int) : Int × Int := gm z (gm z z)
 
 theorem cube_mul (z w : Int × Int) : cube (gm z w) = gm (cube z) (cube w) := by
   simp only [cube, gm, Prod.mk.injEq]
-  constructor <;> grind
+  constructor <;> constructive_arith
 
 theorem nrm_mul (z w : Int × Int) : nrm (gm z w) = nrm z * nrm w := by
   simp only [nrm, gm]
-  grind
+  constructive_arith
 
 /-- ρ(t) = t for every real t: N(t)·t = t³. -/
 theorem triple_keeps_reals (t : Int) : cube (t, 0) = sm (nrm (t, 0)) (t, 0) := by
   simp only [cube, gm, nrm, sm, Prod.mk.injEq]
-  constructor <;> grind
+  constructor <;> constructive_arith
 
 /-- ρ multiplies: if N(z)·ρ(z) = z³ and N(w)·ρ(w) = w³ then N(zw)·(ρ(z)ρ(w)) = (zw)³. -/
 theorem triple_mult (z w rz rw : Int × Int) (hz : cube z = sm (nrm z) rz) (hw : cube w = sm (nrm w) rw) :
     cube (gm z w) = sm (nrm (gm z w)) (gm rz rw) := by
   rw [cube_mul, hz, hw, nrm_mul]
   simp only [sm, gm, Prod.mk.injEq]
-  constructor <;> grind
+  constructor <;> constructive_arith
 
 /-- ρ(1) = 1, ρ(i) = −i, ρ(1+i) = −1+i, and −1+i ≠ 1 + (−i): the placement doesn't add. -/
 theorem triple_witness :
@@ -236,7 +236,7 @@ theorem bilinear_factors (J : Int × Int → Int × Int → Int)
     simp only [Int.mul_one, Int.mul_zero, Int.add_zero, Int.zero_add]
   rw [splitL, splitR, splitR]
   simp only [four]
-  grind
+  constructive_arith
 
 /-- The shared-turn product (both cells using one quarter turn) is a mix of the four. -/
 theorem shared_is_mix (a b : Int × Int) :
@@ -247,7 +247,7 @@ theorem shared_is_mix (a b : Int × Int) :
 theorem conj_is_mix (a b : Int × Int) :
     gm a (conj b) = ((four a b).1 + (four a b).2.2.2, (four a b).2.2.1 - (four a b).2.1) := by
   simp only [gm, conj, four, Prod.mk.injEq]
-  constructor <;> grind
+  constructor <;> constructive_arith
 
 /-- The shared-turn product can't tell (i, −i) from (1, 1). -/
 theorem shared_loses : gm (0, 1) (0, -1) = gm (1, 0) (1, 0) := by decide
@@ -259,7 +259,7 @@ theorem four_keeps_witnesses :
 
 /-- Correction (Dec 5): the four products don't keep the pair. Flipping both cells' signs gives the same record. -/
 theorem four_flip (a b : Int × Int) : four (-a.1, -a.2) (-b.1, -b.2) = four a b := by
-  simp only [four, Prod.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  simp only [four, Prod.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_arith
 
 /-- And no reading that scales in each cell can do better: every one gives both flipped cells the same value. -/
 theorem adding_flip (J : Int × Int → Int × Int → Int)
@@ -269,7 +269,7 @@ theorem adding_flip (J : Int × Int → Int × Int → Int)
   have h1 := sclL (-1) a (-b.1, -b.2)
   have h2 := sclR (-1) a b
   simp only [Int.neg_one_mul] at h1 h2
-  rw [h1, h2]; grind
+  rw [h1, h2]; constructive_arith
 end Records
 /-! ## G. Round 5: are the two readings forced?
 
@@ -350,11 +350,11 @@ end Zero
 /-- Conjugation multiplies, keeps information, keeps every real and every size: it passes every rule but grouping
 (`conj_not_idem`), and it sends i to −i. -/
 theorem conj_mult (z w : Int × Int) : conj (gm z w) = gm (conj z) (conj w) := by
-  simp only [conj, gm, Prod.mk.injEq]; constructor <;> grind
+  simp only [conj, gm, Prod.mk.injEq]; constructor <;> constructive_arith
 theorem conj_keeps (z w : Int × Int) (h : conj z = conj w) : z = w := by
-  simp only [conj, Prod.mk.injEq] at h; ext <;> grind
+  simp only [conj, Prod.mk.injEq] at h; ext <;> constructive_arith
 theorem conj_reals_sizes (t : Int) (z : Int × Int) : conj (t, 0) = (t, 0) ∧ nrm (conj z) = nrm z := by
-  simp only [conj, nrm, Prod.mk.injEq]; grind
+  simp only [conj, nrm, Prod.mk.injEq]; constructive_arith
 
 /-- Gaussian fractions: pairs of fractions, multiplied as complex numbers. -/
 def qm (z w : Rat × Rat) : Rat × Rat := (z.1 * w.1 - z.2 * w.2, z.1 * w.2 + z.2 * w.1)
@@ -364,17 +364,17 @@ def p5 (z : Rat × Rat) : Rat × Rat := qm z (qm (qm z z) (qm z z))
 /-- z ↦ z⁵/|z|⁴, written with fraction division (1/0 = 0 in Lean, so ρ(0) = 0). -/
 def fifth (z : Rat × Rat) : Rat × Rat := qs (1 / (qn z * qn z)) (p5 z)
 
-theorem qn_mul (z w : Rat × Rat) : qn (qm z w) = qn z * qn w := by simp only [qn, qm]; grind
+theorem qn_mul (z w : Rat × Rat) : qn (qm z w) = qn z * qn w := by simp only [qn, qm]; constructive_arith
 theorem p5_mul (z w : Rat × Rat) : p5 (qm z w) = qm (p5 z) (p5 w) := by
-  simp only [p5, qm, Prod.mk.injEq]; constructor <;> grind
+  simp only [p5, qm, Prod.mk.injEq]; constructor <;> constructive_arith
 /-- **The fifth-power placement z ↦ z⁵/|z|⁴ multiplies.** -/
 theorem fifth_mult (z w : Rat × Rat) : fifth (qm z w) = qm (fifth z) (fifth w) := by
   simp only [fifth, qn_mul, p5_mul]
   generalize qn z = a; generalize qn w = b; generalize p5 z = u; generalize p5 w = v
   simp only [qs, qm, Prod.mk.injEq]
   have hd : 1 / (a * b * (a * b)) = 1 / (a * a) * (1 / (b * b)) := by
-    simp only [Rat.div_def, Rat.one_mul]; rw [show a * b * (a * b) = (a * a) * (b * b) by grind, Rat.inv_mul_rev, Rat.mul_comm]
-  rw [hd]; constructor <;> grind
+    simp only [Rat.div_def, Rat.one_mul]; rw [show a * b * (a * b) = (a * a) * (b * b) by constructive_arith, Rat.inv_mul_rev, Rat.mul_comm]
+  rw [hd]; constructor <;> constructive_arith
 
 theorem cancel2 (n x : Rat) (h : n ≠ 0) : 1 / (n * n) * (n * n * x) = x := by
   have hnn : n * n ≠ 0 := by intro h0; rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> exact h h1
@@ -384,29 +384,29 @@ theorem cancel2 (n x : Rat) (h : n ≠ 0) : 1 / (n * n) * (n * n * x) = x := by
 theorem fifth_keeps_reals (t : Rat) : fifth (t, 0) = (t, 0) := by
   simp only [fifth, qs, p5, qm, qn, Prod.mk.injEq]
   by_cases ht : t = 0
-  · subst ht; constructor <;> grind
+  · subst ht; constructor <;> constructive_arith
   · have htt : t * t ≠ 0 := by intro h0; rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> exact ht h1
     have := cancel2 (t * t) t htt
-    constructor <;> grind
+    constructor <;> constructive_arith
 
 theorem fifth_keeps_sizes (z : Rat × Rat) : qn (fifth z) = qn z := by
   have hq : qn (fifth z) = 1 / (qn z * qn z) * (1 / (qn z * qn z)) * qn (p5 z) := by
-    simp only [fifth, qs, qn]; grind
+    simp only [fifth, qs, qn]; constructive_arith
   have hp : qn (p5 z) = qn z * qn z * (qn z * qn z) * qn z := by
-    simp only [p5, qn_mul]; grind
+    simp only [p5, qn_mul]; constructive_arith
   rw [hq, hp]
   generalize qn z = n
   by_cases hn : n = 0
-  · subst hn; grind
+  · subst hn; constructive_arith
   · have hnn : n * n ≠ 0 := by intro h0; rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> exact hn h1
-    rw [show n * n * (n * n) * n = n * n * (n * n * n) by grind, Rat.mul_assoc, cancel2 n _ hn, cancel2 n n hn]
+    rw [show n * n * (n * n) * n = n * n * (n * n * n) by constructive_arith, Rat.mul_assoc, cancel2 n _ hn, cancel2 n n hn]
 
 theorem fifth_fixes_i : fifth (0, 1) = (0, 1) := by
-  simp only [fifth, qs, p5, qm, qn, Prod.mk.injEq]; constructor <;> grind
+  simp only [fifth, qs, p5, qm, qn, Prod.mk.injEq]; constructor <;> constructive_arith
 
 /-- **And it fails grouping:** ρ(1+i) = −1−i but ρ(−1−i) = 1+i. -/
 theorem fifth_not_idem : fifth (1, 1) = (-1, -1) ∧ fifth (-1, -1) = (1, 1) := by
-  simp only [fifth, qs, p5, qm, qn, Prod.mk.injEq]; refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> grind
+  simp only [fifth, qs, p5, qm, qn, Prod.mk.injEq]; refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> constructive_arith
 
 /-- **Grouping without keeping information:** the size map t ↦ |t| on numbers multiplies, places twice as once, keeps
 every size, and forgets the sign. -/
@@ -421,7 +421,7 @@ once, and loses everything but whether a value is zero. -/
 def crush (z : Rat × Rat) : Rat × Rat := if qn z = 0 then (0, 0) else (1, 0)
 theorem crush_mult (z w : Rat × Rat) : crush (qm z w) = qm (crush z) (crush w) := by
   simp only [crush, qn_mul]
-  by_cases hz : qn z = 0 <;> by_cases hw : qn w = 0 <;> simp [hz, hw, qm, Rat.mul_eq_zero] <;> grind
+  by_cases hz : qn z = 0 <;> by_cases hw : qn w = 0 <;> simp [hz, hw, qm, Rat.mul_eq_zero] <;> constructive_arith
 theorem crush_idem (z : Rat × Rat) : crush (crush z) = crush z := by
   by_cases hz : qn z = 0
   · have : crush z = (0, 0) := by simp [crush, hz]
@@ -432,11 +432,11 @@ theorem crush_loses : crush (0, 1) = crush (1, 0) ∧ crush (1, 0) = (1, 0) ∧ 
   simp [crush, qn, Rat.add_zero, Rat.zero_add]
 
 theorem qm_assoc (a b c : Rat × Rat) : qm (qm a b) c = qm a (qm b c) := by
-  simp only [qm, Prod.mk.injEq]; constructor <;> grind
+  simp only [qm, Prod.mk.injEq]; constructor <;> constructive_arith
 theorem qm_comm (a b : Rat × Rat) : qm a b = qm b a := by
-  simp only [qm, Prod.mk.injEq]; constructor <;> grind
+  simp only [qm, Prod.mk.injEq]; constructor <;> constructive_arith
 theorem qm_one (a : Rat × Rat) : qm a (1, 0) = a := by
-  simp only [qm]; ext <;> grind
+  simp only [qm]; ext <;> constructive_arith
 
 /-- **Meetings group doesn't follow.** The joint J a b = ρ(a)·ρ(b) with the fifth-power placement passes the one-zero
 rules on Gaussian fractions, keeps reals, sizes and i, and fails grouping at (1+i, 1, 1). -/
@@ -449,7 +449,7 @@ theorem fifth_passes_but_not_grouping :
   refine ⟨split_rules qm (1, 0) qm_assoc qm_comm qm_one fifth fifth_mult h1, fun h => ?_⟩
   have := h (1, 1)
   rw [fifth_not_idem.1, fifth_not_idem.2] at this
-  simp only [Prod.mk.injEq] at this; grind
+  simp only [Prod.mk.injEq] at this; constructive_arith
 
 /-- **Meetings lose nothing doesn't follow.** The joint J a b = |a|·|b| passes the one-zero rules and groups, and loses
 the sign. -/

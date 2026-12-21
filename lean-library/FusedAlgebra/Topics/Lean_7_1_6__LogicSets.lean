@@ -199,12 +199,12 @@ theorem ham_one (a b : Moves.Fraction) : hamS 1 a b = circK (-1) a b := by
 
 /-- γ = 2 is the Einstein sum (a + b)/(1 + ab): relativity's point (0, −1). -/
 theorem ham_two (a b : Moves.Fraction) : hamS 2 a b = lens 0 (-1) a b := by
-  unfold hamS lens; grind
+  unfold hamS lens; constructive_arith
 
 /-- γ = 0 sits at (−2, 1), on the border parabola p² = 4q (a double wall). -/
 theorem ham_zero_cusp : hamS 0 = lens (-2) 1 ∧ (-2 : Moves.Fraction) * (-2) = 4 * 1 := by
   refine ⟨?_, by constructive_ring⟩
-  funext a b; unfold hamS lens; grind
+  funext a b; unfold hamS lens; constructive_arith
 
 /-- The miss of a Hamacher t-conorm does not depend on γ:
     1 − S_γ(a, b) = (1 − a)(1 − b)/(1 + (γ − 1)ab). -/

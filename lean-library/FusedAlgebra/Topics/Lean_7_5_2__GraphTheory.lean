@@ -110,7 +110,7 @@ theorem q_one (a b : Moves.Fraction) : lens (1 - 2) (1 - 1) a b = circK (-1) a b
 
 /-- Q = 2: Ising, velocity addition (tanh addition). -/
 theorem q_two (a b : Moves.Fraction) : lens (2 - 2) (1 - 2) a b = (a + b) / (1 + a * b) := by
-  unfold lens; grind
+  unfold lens; constructive_arith
 
 /-- Q = 0: the spanning-forest end, the cusp k² = 4q of the landscape. -/
 theorem q_zero_cusp : ((0 : Moves.Fraction) - 2) * (0 - 2) = 4 * (1 - 0) := by constructive_ring

@@ -2838,8 +2838,10 @@ elab "constructive_split_parts" : tactic => do
 
 /-- **constructive_arith**: the choice-free provers tried in turn on one goal: ring identity, linear comparison,
     field identity (with the equations in context), a nonzero fact, the linear prover with case splits, a decision on
-    numbers, and for `↔` both directions; last, powers with a symbolic exponent n + 1 are opened into aⁿ·a and the
-    provers tried again. The stand-in for `grind` and `omega` on arithmetic goals, without choice. -/
+    numbers, and for `↔` both directions; last, two sides that are the same operation are compared part by part,
+    powers with a symbolic exponent n + 1 are opened into aⁿ·a and casts of 0 and 1 read as numbers, and products and
+    quotients by zero are cleared, each followed by the provers again. The stand-in for `grind` and `omega` on
+    arithmetic goals, without choice. -/
 macro "constructive_arith" : tactic => `(tactic| first
   | constructive_ring
   | constructive_linarith
@@ -2856,8 +2858,12 @@ macro "constructive_arith" : tactic => `(tactic| first
       | constructive_ring | constructive_field | constructive_linarith_cases)
   | (constructive_split_parts; first | constructive_field | constructive_linarith_cases)
   | constructive_linarith_cases
-  | ((simp only [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_zero] at *) <;> first
-      | constructive_ring | constructive_field | constructive_linarith | constructive_linarith_cases))
+  | (congr 1 <;> constructive_ring)
+  | ((simp only [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_zero, Lean.Grind.Semiring.natCast_zero,
+        Lean.Grind.Semiring.natCast_one] at *) <;> first
+      | constructive_ring | constructive_field | constructive_linarith | constructive_linarith_cases)
+  | ((simp only [OrderedFieldFacts.mul_zero, OrderedFieldFacts.zero_mul, OrderedFieldFacts.div_zero]) <;> first
+      | constructive_ring | constructive_field))
 
 /-- **constructive_ifs**: close a goal with `if … then … else …` in it: settle each condition the context decides
     (a hypothesis, or a fact the provers find, such as x⁻¹ ≠ 0 from x ≠ 0), then compare the two sides part by part
