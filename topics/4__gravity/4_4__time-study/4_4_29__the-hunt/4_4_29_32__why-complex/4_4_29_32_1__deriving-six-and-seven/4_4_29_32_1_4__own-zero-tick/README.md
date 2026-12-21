@@ -2991,8 +2991,8 @@ across part of the two quark shares' meeting on the quarter-turn dial is two nin
 4. *Pass.* The angle lands in the leptons' band. A reading that passes only because it was picked after seeing the
    numbers is a forced fit.
 
-**Result. Yes, it is the same quarter-turn dial, but only the walked reading lands; read as a curved surface's
-excess, the cross term falls short.** On the quarter-turn dial the two quark shares meet one along and two ninths across
+**Result. Only the walked reading lands; read as a curved surface's excess, the cross term falls short. The two
+readings share the quarter-turn dial but not one convention (see the review note below).** On the quarter-turn dial the two quark shares meet one along and two ninths across
 ([cross_term.py](cross_term.py)): the cross term is the product, the area of the one-third by two-thirds rectangle.
 Walked, it turns the hand two ninths of a radian, in the leptons' band (C1), on the same dial where round 54's walk
 curls to one radian, so one dial does both jobs. Read as a curved surface's turn, it misses: a spherical right
@@ -3008,8 +3008,11 @@ a spherical right triangle's excess, 6.667°; a curved patch, 11.810° and 12.49
 240. **The cross term is an area.** a ∘ b = 1 + i·(2/9) on the quarter-turn dial: the product one third times two
     thirds is the corner rectangle ([cross_term_output.txt](cross_term_output.txt)).
     *Picture:* the left panel.
-241. **One dial, two jobs.** The same dial carries the tick's walk to one radian (round 54) and the quark shares'
-    cross term of two ninths; both go through the walk reading (axiom 8's proposal).
+241. **Same dial, not one convention.** The tick's walk to one radian (rounds 51 and 54) takes the hand to be the lift,
+    (1 + i/n)ⁿ; this round takes the hand to be the element, 1 + i·(2/9). Under the lift convention the same meeting is
+    (1 + i/3)(1 + 2i/3) = 7/9 + i, and each piece walking its share finely gives 1/3 + 2/3 = one radian, not two
+    ninths: the cross term is what curls the walk, not a separate angle. So "one dial does both jobs" does not hold as
+    first stated (independent review, Dec 21, 2026).
 242. **The curved-surface readings miss.** C2 0.11637 rad, C3 0.20612 and 0.21813 rad, against 0.22222.
     *Picture:* the red bars short of the dashed line.
 
@@ -3017,8 +3020,14 @@ a spherical right triangle's excess, 6.667°; a curved patch, 11.810° and 12.49
 does, and that was known (round 59). *Same dial, still a forced fit:* the dial is the tick's own, not chosen here, but
 reading the electron's tick as the meeting of its quark-shaped pieces is still read in with the target known.
 
-**What it could become.** If the walk reading were derived (the axiom 8 proposal turned into a result) and the
-electron's tick shown to be the meeting of its coloured pieces, the two ninths would be the operation's own cross term
+**Review note (Dec 21, 2026).** An independent review found the arithmetic and Lean correct and the round run as
+fixed, but the claim that one dial does both jobs rests on two conventions for the hand (item 241); the agreement
+adds no weight beyond round 59; the curved-surface readings were bound to miss, since for small legs they are the
+cross term with curvature corrections or half of it. The review is kept with the project's notes.
+
+**What it could become.** If one convention for the hand gave both one radian and two ninths, the walk reading were
+derived (the axiom 8 proposal turned into a result) and the electron's tick shown to be the meeting of its coloured
+pieces, the two ninths would be the operation's own cross term
 on the tick's dial, with no reading left.
 
 ## Round 62: two gears, a quarter-turn and a third-turn (Dec 21, 2026; with the axiom 8 proposal, on a branch)

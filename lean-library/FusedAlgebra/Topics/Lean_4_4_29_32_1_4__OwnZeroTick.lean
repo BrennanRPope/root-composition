@@ -244,6 +244,9 @@
   BA. Round 62 (with the axiom 8 proposal, on a branch). Two gears: a quarter-turn gear and a third-turn gear turning
      together reach twelve positions, each from exactly one pair of gear positions (`two_gears_reach_twelve`), and
      their clicks differ by one twelfth of a turn (`gear_clicks_differ_by_a_twelfth`).
+  BB. Round 63 (with the axiom 8 proposal, on a branch). Free and bound: a filling of the three colour slots is left
+     as it is by the colour shift exactly when its charge is a whole number of the electron's
+     (`shift_fixed_iff_whole_charge`): the states that can be read alone are the whole-charge ones.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3923,6 +3926,21 @@ gears' clicks make the twelve-place clock's click. Formally, in twelfths of a tu
 theorem gear_clicks_differ_by_a_twelfth : (3 : Int) - 4 = -1 := by decide
 
 end TwoGears
+
+/-! ## BB. Round 63: free and bound (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+Which fillings of the colour slots the colour shift leaves alone. -/
+
+section FreeAndBound
+
+/-- **Left alone by colour exactly when the charge is whole.** Plain words: the colour shift leaves a filling of the
+three slots as it is exactly when the number of filled slots is a multiple of three, that is, exactly when its charge,
+a third per filled slot, is a whole number of the electron's: 0 or −1. Those are the states whose reading does not
+depend on which colour they are in, the ones that can be read alone; every state with a fraction of a charge is moved
+by colour. Formally: for each of the eight fillings, shiftFilling f = f exactly when filledCount f % 3 = 0. -/
+theorem shift_fixed_iff_whole_charge :
+    slotFillings.all (fun f => decide (shiftFilling f = f) == (filledCount f % 3 == 0)) = true := by decide
+
+end FreeAndBound
 
 end OwnZeroTick
 

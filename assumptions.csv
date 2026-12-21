@@ -5525,6 +5525,7 @@ FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.secondDiff_nat,y
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.secondDiff_quadratic,yes,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.sedenion_doubles_each_unit,yes,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.shift_cubed,,,,
+FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.shift_fixed_iff_whole_charge,,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.shift_fixes_iff_empty_or_full,,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.sidePicks_member_by_member,yes,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.sixth_turn_cycles_axes,yes,,,
