@@ -4368,6 +4368,15 @@ the field energy. The swing is measured as the wall's energy of motion averaged 
    in a whole-number ratio other than the smooth ratio of four. *G3, no mass:* a gluon has none, and round 79 gave the
    wall a mass by hand, so G3 fails by construction; it is recorded, not computed.
 
+5. *A third question, added after S1 to S3 and G1 to G3 had run, before this one was computed: is the swing a
+   particle?* A pattern that rings at its own fixed rate whatever the kick, and can't leak, is what a particle is in
+   a field (a stable mode with its own frequency). *F1:* with one pattern a side (S1's setup), release the wall 5, 10,
+   15 and 20 cells off the balance; pass ("its own rate") if the swing period is the same within 5 % for all four.
+   *F2:* pass ("the rate is the wall's own") if the period also stays within 5 % when the boxes are twice as wide (400
+   cells) or the counts four to one; otherwise the rate belongs to the wall and its boxes together, set by the push and
+   the wall's mass. The measured rate is compared with the spring estimate, the square root of the push's slope over
+   the wall's mass.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record

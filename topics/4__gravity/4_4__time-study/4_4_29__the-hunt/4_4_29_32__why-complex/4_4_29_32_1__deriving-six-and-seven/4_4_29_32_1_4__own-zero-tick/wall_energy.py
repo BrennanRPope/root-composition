@@ -86,52 +86,58 @@ def run(line, M, P, stop, steps_max, every=200):
     return rows, P
 
 
-# W1
-line = Line(200, 40.0, left_on=True, right_on=False)
-w, vec = box_modes(line.nL, line.lL())
-line.u[1:line.nL + 1] = vec[:, 0]
-E0 = 0.5 * w[0] ** 2
-M = 10000 * E0
-rows, P = run(line, M, 0.0, lambda l: l.x >= 60, 10 ** 7)
-t, x, Ef, Kw = rows[-1]
-w, vec = box_modes(line.nL, line.lL())
-J = actions(line.u[1:line.nL + 1], line.p[1:line.nL + 1], w, vec)
-tot_dev = max(abs((r[2] + r[3]) / E0 - 1) for r in rows)
-Ex_dev = abs(Ef * x / (E0 * 40) - 1)
-share = J[0] / J.sum()
-print("== W1: one box, a free wall, inertia 10 000 times the pattern's energy ==")
-print("  the wall went from 40 to %.2f in %.0f ticks, ending at speed %.4f cells per tick (wave speed %.3f)"
-      % (x, t, P / M, math.sqrt(C2)))
-print("  field energy %.5f of the start, wall's energy %.5f of the start; total kept within %.3f%%"
-      % (Ef / E0, Kw / E0, 100 * tot_dev))
-print("  field energy x width %.5f of the start (within %.2f%%); lowest pattern's share of the count %.5f"
-      % (Ef * x / (E0 * 40), 100 * Ex_dev, share))
-print("  -> %s" % ("passes" if tot_dev <= 0.005 and Ex_dev <= 0.02 and share >= 0.98 else "FAILS"))
-w1_rows = rows
+def main():
+    global w1_rows, E0, w2_runs
+    # W1
+    line = Line(200, 40.0, left_on=True, right_on=False)
+    w, vec = box_modes(line.nL, line.lL())
+    line.u[1:line.nL + 1] = vec[:, 0]
+    E0 = 0.5 * w[0] ** 2
+    M = 10000 * E0
+    rows, P = run(line, M, 0.0, lambda l: l.x >= 60, 10 ** 7)
+    t, x, Ef, Kw = rows[-1]
+    w, vec = box_modes(line.nL, line.lL())
+    J = actions(line.u[1:line.nL + 1], line.p[1:line.nL + 1], w, vec)
+    tot_dev = max(abs((r[2] + r[3]) / E0 - 1) for r in rows)
+    Ex_dev = abs(Ef * x / (E0 * 40) - 1)
+    share = J[0] / J.sum()
+    print("== W1: one box, a free wall, inertia 10 000 times the pattern's energy ==")
+    print("  the wall went from 40 to %.2f in %.0f ticks, ending at speed %.4f cells per tick (wave speed %.3f)"
+          % (x, t, P / M, math.sqrt(C2)))
+    print("  field energy %.5f of the start, wall's energy %.5f of the start; total kept within %.3f%%"
+          % (Ef / E0, Kw / E0, 100 * tot_dev))
+    print("  field energy x width %.5f of the start (within %.2f%%); lowest pattern's share of the count %.5f"
+          % (Ef * x / (E0 * 40), 100 * Ex_dev, share))
+    print("  -> %s" % ("passes" if tot_dev <= 0.005 and Ex_dev <= 0.02 and share >= 0.98 else "FAILS"))
+    w1_rows = rows
 
-# W2
-print("\n== W2: two boxes sharing a free wall, fixed walls 121 cells apart ==")
-w2_runs = {}
-for (Ja, Jb), x0 in (((1, 1), 50.0), ((4, 1), 70.0), ((4, 1), 78.0)):
-    L = 121
-    line = Line(L, x0)
-    wa, va = box_modes(line.nL, line.lL()); wb, vb = box_modes(L - line.mR, line.lR())
-    # each box in its lowest pattern with count J: amplitude^2 = 2 J / w
-    line.u[1:line.nL + 1] = va[:, 0] * math.sqrt(2 * Ja / wa[0])
-    line.u[line.mR:L] = vb[::-1, 0] * math.sqrt(2 * Jb / wb[0])
-    E = Ja * wa[0] + Jb * wb[0]
-    M = 1000 * E
-    rows, P = run(line, M, 0.0, lambda l: False, 400000, every=100)
-    xs = np.array([r[1] for r in rows]); ts = np.array([r[0] for r in rows])
-    # balance: least total J_a w(a) + J_b w(L - a) with the smooth rate w = pi sqrt(C2) / width
-    bal = L * math.sqrt(Ja) / (math.sqrt(Ja) + math.sqrt(Jb))
-    tot = np.array([r[2] + r[3] for r in rows])
-    # average over whole swings: from the first to the last time the wall crosses its mean going up
-    mean0 = xs.mean(); up = np.where((xs[:-1] < mean0) & (xs[1:] >= mean0))[0]
-    avg = xs[up[0]:up[-1]].mean() if len(up) >= 2 else xs.mean()
-    w2_runs[(Ja, Jb, x0)] = (ts, xs, bal)
-    print("  counts %d and %d, released at %.0f: balance %.2f; time-averaged wall %.2f over %d whole swings "
-          "(off by %.2f cells); swing from %.1f to %.1f; total energy kept within %.3f%% -> %s"
-          % (Ja, Jb, x0, bal, avg, max(len(up) - 1, 0), avg - bal, xs.min(), xs.max(),
-             100 * np.abs(tot / tot[0] - 1).max(), ("passes" if abs(avg - bal) <= 1 else "FAILS") if x0 != 78.0
-             else "information, not a test: a smaller swing, released nearer the balance"))
+    # W2
+    print("\n== W2: two boxes sharing a free wall, fixed walls 121 cells apart ==")
+    w2_runs = {}
+    for (Ja, Jb), x0 in (((1, 1), 50.0), ((4, 1), 70.0), ((4, 1), 78.0)):
+        L = 121
+        line = Line(L, x0)
+        wa, va = box_modes(line.nL, line.lL()); wb, vb = box_modes(L - line.mR, line.lR())
+        # each box in its lowest pattern with count J: amplitude^2 = 2 J / w
+        line.u[1:line.nL + 1] = va[:, 0] * math.sqrt(2 * Ja / wa[0])
+        line.u[line.mR:L] = vb[::-1, 0] * math.sqrt(2 * Jb / wb[0])
+        E = Ja * wa[0] + Jb * wb[0]
+        M = 1000 * E
+        rows, P = run(line, M, 0.0, lambda l: False, 400000, every=100)
+        xs = np.array([r[1] for r in rows]); ts = np.array([r[0] for r in rows])
+        # balance: least total J_a w(a) + J_b w(L - a) with the smooth rate w = pi sqrt(C2) / width
+        bal = L * math.sqrt(Ja) / (math.sqrt(Ja) + math.sqrt(Jb))
+        tot = np.array([r[2] + r[3] for r in rows])
+        # average over whole swings: from the first to the last time the wall crosses its mean going up
+        mean0 = xs.mean(); up = np.where((xs[:-1] < mean0) & (xs[1:] >= mean0))[0]
+        avg = xs[up[0]:up[-1]].mean() if len(up) >= 2 else xs.mean()
+        w2_runs[(Ja, Jb, x0)] = (ts, xs, bal)
+        print("  counts %d and %d, released at %.0f: balance %.2f; time-averaged wall %.2f over %d whole swings "
+              "(off by %.2f cells); swing from %.1f to %.1f; total energy kept within %.3f%% -> %s"
+              % (Ja, Jb, x0, bal, avg, max(len(up) - 1, 0), avg - bal, xs.min(), xs.max(),
+                 100 * np.abs(tot / tot[0] - 1).max(), ("passes" if abs(avg - bal) <= 1 else "FAILS") if x0 != 78.0
+                 else "information, not a test: a smaller swing, released nearer the balance"))
+
+
+if __name__ == "__main__":
+    main()

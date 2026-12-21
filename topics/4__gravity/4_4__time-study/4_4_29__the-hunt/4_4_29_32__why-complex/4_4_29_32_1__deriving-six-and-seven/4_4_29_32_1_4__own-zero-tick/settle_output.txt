@@ -1,0 +1,16 @@
+== S1: one pattern a side, 200 cells, released 20 off the balance, 20 starting periods ==
+  starting period 6283 ticks; swing over the last two periods 0.8360 of the first two; energy kept within 0.213%
+  -> FAILS
+
+== S2: every pattern a side, 200 cells, same release, 20 starting periods ==
+  swing over the last two periods 0.2413 of the first two; lowest 0.0640, highest after the start 0.8806; energy kept within 11.149%
+  -> FAILS
+
+== S3: every pattern a side, 40 cells, released 4 off the balance, 40 starting periods ==
+  swing: lowest 0.0417 of its start, then highest 1.1951; last two periods 0.3496; energy kept within 8.734%
+  -> passes: the settling undoes itself
+
+== G1 to G3: is the swinging wall a gluon? ==
+  G1: push back toward the balance at 10, 20, 30, 40 cells off: 9.06e-05, 0.000193, 0.000322, 0.000503; largest over smallest 5.55 -> FAILS: the push grows with the distance, a spring, not a tube
+  G2: swing energy released 20 off over released 10 off: 4.1250 (smooth would be 4 for a spring) -> FAILS: the swing comes in any size, no whole count, no colour
+  G3: recorded, not computed: the wall has a mass, put in by hand in round 79; a gluon has none -> FAILS

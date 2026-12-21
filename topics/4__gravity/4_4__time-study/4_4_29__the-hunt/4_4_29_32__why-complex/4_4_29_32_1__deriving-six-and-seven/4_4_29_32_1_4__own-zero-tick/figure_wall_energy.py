@@ -11,7 +11,7 @@ import pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__fil
 from figure_save import save_small
 here = pathlib.Path(__file__).parent
 with contextlib.redirect_stdout(io.StringIO()):
-    g = runpy.run_path(str(here / "wall_energy.py"))
+    g = runpy.run_path(str(here / "wall_energy.py"), run_name="__main__")
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.4))
 r = np.array(g["w1_rows"]); E0 = g["E0"]
 a1.plot(r[:, 1], r[:, 2] / E0, color="#1f77b4", label="field energy")
