@@ -2896,6 +2896,13 @@ will match by construction; what is tested is the step.
    phase misses the band, or a step is new; a new step read in with the target known is a forced fit and is flagged.
 4. *Also checked.* The single straight-step reading of the same meeting (arctan of the moving part), which round 54
    rules out for a process, and the other ways to split the full cell (empty with full).
+5. *Added before comparing: up and down as opposing turns.* The up-type quark (+2/3) and the down-type quark (−1/3)
+   turn in opposite directions at rates set by their charges. *T1, crossing:* two hands start together and turn
+   +2/3 and −1/3 of a full turn per tick; where they cross, taken modulo a full turn, is compared with the band.
+   *T2, measured against each other:* the down-type turn reversed and met with the up-type turn on the quarter-turn
+   dial (along: the charges' difference; across: their sizes' product), read by the walk as in rule 2. The same pass
+   and fail apply; the pair of matter and antimatter is not tried. While writing these, simple arithmetic on the two
+   charges was seen (they differ by one; their sizes multiply to two ninths); the script had not been run.
 
 ## What it means
 
