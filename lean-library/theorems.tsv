@@ -470,19 +470,19 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonh
 FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.two_share_a_column	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.yield_collision_witness_pair	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_11__GolfHalting	Moves.ProofGolf.Halting.halting_by_diagonal	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.am_gm	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.mean_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.sum_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.yield_power_curve_above_tangent_line	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.am_gm_ne	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.le_of_pow_succ_le_pow_succ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.pow_lt_pow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.pow_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.prod_app	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.prod_replicate	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.sum_app	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.sum_replicate	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.young	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.am_gm	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.mean_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.sum_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.yield_power_curve_above_tangent_line	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.am_gm_ne	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.le_of_pow_succ_le_pow_succ	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.pow_lt_pow	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.pow_mul	
+FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.prod_app	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.prod_replicate	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.sum_app	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.sum_replicate	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung	Moves.ProofGolf.Young.young	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating	Moves.ProofGolf.Alternating.altSum_bracket	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating	Moves.ProofGolf.Alternating.altSum_cut	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating	Moves.ProofGolf.Alternating.neg_one_pow_mul_self	propext

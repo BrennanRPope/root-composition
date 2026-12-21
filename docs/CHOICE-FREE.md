@@ -523,6 +523,10 @@ number on this page.
   whole numbers by hand. A product is zero only when a factor is, by multiplying by an inverse once equality is
   decided from the order. The reverse triangle bound (page 9.2.5.3.15) follows by one ring identity in place of
   `grind`.
+- **Dec 21, 2026: AM–GM and Young's inequality (3350 → 3336).** Proof-golf pages 9.2.5.3.12 and 9.2.5.3.13 are
+  stated over any ordered field: the tangent-line move, AM–GM for n numbers and Young's inequality for every
+  rational pair of conjugate exponents, with each `grind` step replaced by one ring identity and the root step by a
+  strict-power comparison.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
