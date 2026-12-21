@@ -4705,6 +4705,33 @@ statement of how close, as a near miss. Or a principle could pick a reading in w
 the leptons (for example, all three read in one effective theory); that reading would have to be fixed in advance, and
 it would leave the loop term, which nearly fits. Either is a fresh test, not a repair of this one.
 
+## Round 84: a cell size from a balance, and one shared scale (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: the cell's size might come from a balance of forces ([intuitions](../../../../../../../docs/INTUITIONS.md)).
+Round 81 has one: a charge pushing out against a membrane's tension settles at a radius of its own. If that sets one
+natural length for every cell, the three leptons' masses could be read at that one shared scale. Does Koide's two
+thirds with a phase of exactly two ninths then match the measured muon-to-electron ratio, 206.76828?
+
+**The balance (fixed first).** Round 81's: total energy tension times area plus count times rate, least at a radius
+R = (count times π times light's speed over eight π times tension), to the one third. The tension rests on round 79's
+proposed wall mass, under review.
+
+**Known before computing.** At first order in the electric coupling, a running mass at scale μ is the measured mass
+times one minus alpha over pi times (one plus three quarters of the log of μ squared over the mass squared). In the
+ratio of two such masses at the same μ, the logs of μ cancel and leave the log of the two masses' ratio, so at first
+order the ratio at a shared scale doesn't depend on which scale is shared. Round 82 found the shift at two scales to be
+about 19 000 parts per million.
+
+**The tests (committed on their own before any result below).**
+
+1. *L, a length from the balance.* Pass if the balance gives a length in physical units with no number put in. The
+   radius above is in grid cells and depends on the tension; pass only if the theory fixes the tension in physical
+   units (the wall mass per area) without a fit.
+2. *S, one shared scale.* Run the masses to a shared scale μ (first order, with the coupling run by the leptons lighter
+   than μ), for μ from a thousandth of an MeV to the Planck energy, about 10 to the 22 MeV. Pass if, at any μ, the
+   rule's ratio (206.77032 for the clean masses) matches the running masses' ratio within one part in a million, with
+   the tau inside its error. If the global argument holds, no μ passes, and the shift is recorded as a bound.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
