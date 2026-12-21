@@ -526,7 +526,12 @@ number on this page.
 - **Dec 21, 2026: AM–GM and Young's inequality (3350 → 3336).** Proof-golf pages 9.2.5.3.12 and 9.2.5.3.13 are
   stated over any ordered field: the tangent-line move, AM–GM for n numbers and Young's inequality for every
   rational pair of conjugate exponents, with each `grind` step replaced by one ring identity and the root step by a
-  strict-power comparison.
+  strict-power comparison. Jensen's inequality by a supporting line (page 9.2.5.2) followed over any ordered field
+  (3336 → 3332).
+- **Still to do in the proof language:** Rouché's octant reader (page 9.2.5.2) splits on eight sign tests and
+  closes its 64 cases with `grind`; making it choice-free means stating the reader over a decidable order and
+  closing each case constructively. Brouwer and the zero-counting form of Rouché wait on it. Euler's walk waits on
+  the limits pages, which are still stated over the fractions.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

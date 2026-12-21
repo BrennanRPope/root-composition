@@ -2000,10 +2000,6 @@ Moves.Euler.euler_walk
 Moves.Examples.slope_one_zero_two
 Moves.Examples.slope_three_x_zero_one
 Moves.Examples.slope_two_x_zero_one
-Moves.Jensen.jensen
-Moves.Jensen.jensen_plain
-Moves.Jensen.jensen_square
-Moves.Jensen.yield_bound_by_line
 Moves.Limits.AngleArea.area_under_angle_rate_equal_gregory_sum
 Moves.Limits.AngleArea.area_under_geoAlt
 Moves.Limits.AngleArea.greg_climbs_like_geoAlt
