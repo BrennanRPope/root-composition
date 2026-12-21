@@ -3074,6 +3074,29 @@ and 59).
 walk) and a third-turn part (colour, generations), the two kinds of hint would have one source each, and the split
 here would be the reason the phase is a radian times two ninths.
 
+## Round 63: free and bound (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+
+The question: the charged leptons sit on Koide's cone and the quarks do not (round 55). Quarks are never seen alone;
+leptons are. Can the theory say, from its own pieces, why a free family sits on the cone and a bound one does not,
+rather than narrowing the rule after it failed?
+
+**The tests, fixed before computing (committed on their own before any comparison below).** Known before writing
+them: leptons are seen alone and quarks are not; the quark families sit at Q = 0.7478 and 0.8876, both above two
+thirds; leptons have whole charges and quarks do not.
+
+1. *P1, which states can be read alone.* A state can be read alone when the colour shift leaves it as it is, so that
+   its reading does not depend on which colour it is in (a reading of confinement, not derived from the axioms). From
+   round 57's fillings, find which states those are, and whether they are exactly the ones with whole charges. Pass if
+   they are exactly the colourless, whole-charge fillings, the leptons' places, and no quark's.
+2. *P2, which side of the cone.* A family read alone is a state of alternatives on dial 0 and sits on the cone (round
+   54). A family that can only be read inside a meeting with partners (a pair pick, one of each) is read compounded on
+   the quarter-turn dial, where the walk curls past 45° toward one radian (round 56's R4). Pass if both quark families
+   sit on the far side of the cone, above two thirds, as this predicts.
+3. *P3, how far.* Read fully compounded, the walk ends at one radian, Q = 1.1418. Pass if both quark families' ranges
+   contain it. No partial reading is tried.
+
+A pass on P1 and P2 with a fail on P3 would turn the quarks' miss into a direction derived, a distance not.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
