@@ -3399,6 +3399,430 @@ when a value and its log ruler are read against each other, is kept as a lead (d
 ruler, so a rule that says which quantities are read on which (a velocity-like quantity raw, a rapidity-like one on the
 log ruler) would remove round 64's knob if it came from the axioms rather than the targets.
 
+## Round 68: the whole jet between the two readings (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: round 67 found the gap between a turn of two ninths and its slope is the first term of a series. Could
+the whole series, the jet of correction terms between the raw value and the log ruler, summed, account for the gap
+between two ninths and the one-radian walk?
+
+**The tests, fixed before computing (committed on their own before any result below).** Known: round 67's numbers.
+The jet is fixed as the power series of the log ruler in the element, about the element 0:
+τ(a) = log(1 + i·a)/i = Σₙ (−1)ⁿ⁺¹ iⁿ⁻¹ aⁿ / n, summed to N terms. The question is settled by one closed form, not
+term by term: where the series converges it sums to τ, so the tests are about where it converges and what it gives.
+
+1. *J1, the identity.* Pass as a restatement if, at the tick's element (e^i − 1)/i, the partial sums converge to τ = 1:
+   then the whole jet is the identity between round 64's two readings, with no new number.
+2. *J2, a bridge from two ninths.* Apply the jet to the two-ninths quantity in the two ways it appears: the meeting's
+   element 1 + (2/9)i (round 59), and two ninths read as a real element. Pass if either sum has a turn part of one
+   radian.
+3. *J3, does the jet pick a reading?* The series converges only for elements of size below one. Pass if exactly one of
+   the two readings' elements (the tick's, the meeting's) falls outside, so that the jet alone could not carry it,
+   and say which.
+
+**Result. The whole jet, summed, is the identity between the two readings and adds no number: at the tick it sums to
+one radian, at two ninths it sums to arctan of two ninths, and neither becomes the other. One thing is new: the jet
+carries the tick but not the meeting, whose element sits just outside where the jet converges.** One closed form
+settles the whole series at once: wherever the jet converges it sums to the log ruler τ(a) = log(1 + i·a)/i. At the
+tick's element, of size 0.959, the partial sums swing round and close in on one radian (0.99997 at 128 terms): the
+jet is exactly the bridge from round 64's element reading to its walk reading, so summing it says nothing round 64 and
+round 67 did not. Two ninths read as an element sums to 0.2187 radians, arctan of two ninths, not one radian. The
+meeting's element 1 + (2/9)i has size 1.024, just past one, so its jet does not converge at all (the partial sums
+reach the tens of millions by 1024 terms); its log reading, 0.910 radians, exists only through the closed form
+([jet.py](jet.py)). The edge of convergence is the element i, where the lift 1 + i·a reaches zero and its turn is
+undefined.
+
+![Left: partial sums of the jet's turn part, closing in on one radian at the tick's element and settling at arctan of
+two ninths for two ninths; right: the plane of elements with the unit circle where the jet converges, the tick's
+element inside, the meeting's element just outside, and the edge point i](figures/jet.png)
+
+261. **The jet is the identity.** At the tick's element the jet sums to τ = 1 ([jet_output.txt](jet_output.txt)).
+     *Picture:* the blue sums settling on the dashed line.
+262. **No bridge from two ninths.** Two ninths as an element sums to 0.2187 radians; the meeting's jet diverges and its
+     closed form gives 0.910.
+     *Picture:* the orange sums on the dotted line.
+263. **Inside and outside.** The tick's element has size 0.959, inside the jet's circle; the meeting's has size 1.024,
+     outside.
+     *Picture:* the blue point inside the circle, the red one just outside.
+
+**Misses kept.** *J1 is a restatement* and *J2 fails.* *J3 passes, but weakly:* the jet's circle is a property of
+expanding about the element 0, not of the operation, and the meeting sits only 2.4% outside it; that it falls outside
+picks no reading and fixes no number.
+
+**What it could become.** The meeting's element sits outside the region where its log reading is a plain series. If
+the theory said meetings beyond the edge must be read raw (no series reaches them) while those inside may be walked,
+that would be a rule that tells the two readings apart for a reason other than the targets; it would need a reason
+from the axioms for expanding about 0, and a check it was not aimed at.
+
+## Round 69: one frozen rule, scored, and one advance prediction (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: an independent review (Dec 21, 2026) advised freezing one complete rule from a family of particles to
+its phase, with no choice left, scoring it on data already measured, and only then committing an advance prediction.
+Rounds 64, 67 and 68 found the reading of the hand is still a choice; here one is fixed, the log reading, with every
+turn read up the helix (the repo's default way to count turns, chosen before this round, not for this target).
+
+**The frozen rule (written and committed before any number below was computed).**
+
+1. *Family.* Three generations of one kind of particle with one charge: the charged leptons; the neutrinos; the
+   down-type quarks; the up-type quarks.
+2. *Levels.* The positive square roots of the three masses, √m₁ ≤ √m₂ ≤ √m₃.
+3. *Shape.* A free family, one whose charge is whole (round 65: left alone by the colour centre), sits on Koide's
+   cone, Q = 2/3 (round 54, adding on dial 0). The rule says nothing about a bound family's shape.
+4. *Phase.* The phase δ of every family is the hop between generations read up the helix: a tick turns one radian
+   (proposed axiom 8), shared equally over the nine points of the nine-part numbers (round 49), so one share is one
+   ninth of a radian on the log ruler, where turns add; a hop takes one share per order of a meeting, two (round 37).
+   So δ = two ninths of a radian for every family. δ is read from the masses without a labelling choice by
+   cos 3δ = Πeₙ / (2 b^(3/2)), with eₙ = √mₙ minus their mean and b = Σeₙ²/6 (round 48's reading).
+5. *Scale.* One mass scale per family, set by data; the rule fixes ratios only.
+
+**The scorecard, on data already measured (not predictions; all were known before).**
+
+- S1 *Charged leptons:* δ inside the band from the measured masses. Built to hit; it counts for nothing.
+- S2 *Down-type and up-type quarks:* δ inside each family's band from the MS-bar Yukawa couplings at the Z mass
+  (round 55's table, its quoted errors). The rule gives two ninths for both.
+- S3 *Neutrinos:* with Q = 2/3 and δ = two ninths, the masses are fixed up to one scale, so the ratio of the measured
+  mass-squared splittings, r = Δm²₂₁ / Δm²₃₁ (normal ordering, the order the rule's pattern gives), is a number the
+  rule fixes. Pass if the rule's r lies inside the measured three-standard-deviation range from the NuFIT 6.0 global
+  fit (2024).
+
+**The advance prediction (committed before computing).** The lightest neutrino mass m₁ and the sum Σ of the three,
+with the scale set by Δm²₃₁ (NuFIT 6.0 central value). Neither is measured yet: oscillations give only splittings, and
+cosmology and beta decay give only upper bounds. Pass window: when Σ is measured, pass if it lies within ten per cent
+of the rule's value. Before that, the prediction must also be consistent with what is measured: if the rule's Σ falls
+below the smallest sum the measured splittings allow, the prediction is already excluded and stays recorded as a miss.
+
+*Computed from the rule before the measured splittings were looked up:* the rule's masses stand 1 : 206.77 : 3477.47, so
+its splitting ratio is r = 0.003535.
+
+**Result. The frozen rule fails both tests it was not built for: the quark families' phases are far from two ninths,
+and the neutrinos' ratio of splittings is 8.4 times too small, so the advance prediction it makes is already excluded
+by measured data.** Read up the helix, the rule gives two ninths of a radian, not one radian: a tick's one radian is
+shared over nine points on the log ruler, where turns add, so a share is one ninth and a hop of two shares is two
+ninths. That is the chain of rounds 48 to 50 written with no choice left; the radian-against-two-ninths tension of
+rounds 59 to 68 was about the cross-term route, which this rule does not use. Scored on data already measured
+([frozen_rule.py](frozen_rule.py)):
+
+- *S1, charged leptons:* two ninths lies in the measured band, 0.222221 to 0.222238 radians. Built to hit.
+- *S2, quarks:* the down-type family's phase is 0.100 radians (band 0.099 to 0.102), the up-type's 0.052 (band
+  0.051 to 0.052). Both miss two ninths by far.
+- *S3, neutrinos:* on the cone with phase two ninths, the masses stand 1 : 206.77 : 3477.47, the charged leptons'
+  pattern, so the ratio of the solar to the atmospheric splitting is 0.0035 (recorded before the lookup). NuFIT 6.0
+  (2024, normal ordering, without the Super-Kamiokande atmospheric table) gives 0.0296, with a three-standard-deviation
+  range of about 0.0266 to 0.0327. Miss, by a factor of 8.4.
+
+The advance prediction, scaled by the atmospheric splitting: lightest mass 1.4 × 10⁻⁵ eV, the others 0.0030 and
+0.0503 eV, sum 0.0534 eV, in normal ordering. The measured splittings alone need a sum of at least 0.0590 eV in normal
+ordering, so the predicted sum is already excluded, before any measurement of the sum itself: the rule's solar
+splitting, 9.0 × 10⁻⁶ eV², is far below the measured 7.5 × 10⁻⁵. The one quantity the rule reaches that is not yet
+settled is the ordering, normal; with the rule failing S3 it carries no weight.
+
+![Left: each family's phase from its measured masses against the rule's two ninths: the charged leptons on the line,
+the down-type quarks at 0.100 and the up-type at 0.052 radians; right: on a log scale, the rule's neutrino splitting
+ratio, 0.0035, far left of the measured band near 0.03](figures/frozen_rule.png)
+
+264. **The rule hits only what it was built for.** Leptons on two ninths; quarks at 0.100 and 0.052 radians
+     ([frozen_rule_output.txt](frozen_rule_output.txt)).
+     *Picture:* the green bar on the dashed line, the red bars short of it.
+265. **Neutrinos miss.** The rule's splitting ratio, 0.0035, against the measured 0.0296.
+     *Picture:* the red dot far from the green band.
+266. **The prediction is already out.** The rule's sum, 0.0534 eV, is below the 0.0590 eV the measured splittings
+     need.
+
+**Misses kept.** *S2 and S3 fail, and the advance prediction is excluded.* This is the outcome the independent review
+warned could end the proposal in its present form: a complete rule with no choice left, the same for every family,
+fits only the family it was built on. *What was put in, not chosen here:* free families on the cone (round 54), the
+ninths (round 49) and two shares per hop (round 37); a different freeze would be a new rule and a new test, not a
+rescue of this one.
+
+**What it could become.** The scorecard says what a rule would need: a phase that differs by family (the quarks sit
+at about nine twentieths and about a quarter of two ninths), and, for neutrinos, a different shape or phase. A rule
+that gets those from something the families already carry (their charges, fillings or colour), fixed before
+comparing, would face the same scorecard.
+
+## Round 70: Coulomb's law from the centre's turn? (Dec 21, 2026)
+
+The question: with charge read as the colour centre's turn (round 66), can Coulomb's law, a force between two charges
+falling as the inverse square of their distance and proportional to the product of the charges, be derived from the
+theory's own pieces, or only placed in it?
+
+**What the repo already has.** Page 4.2.4 (Part N) found the inverse square is Gauss's law restated: a conserved flux
+through a growing box in three dimensions, with the three dimensions and the conservation put in. Page 4.2.4.1 found
+three dimensions is the one setting where its pictures agree, not a derivation of three. Page 4.4.29.18 found that
+clocks pulled only toward their neighbours settle, around a knot, into the steady state of the grid's neighbour
+average (the Laplace equation), whose slope falls as 1/r² on a three-dimensional grid, for gravity's clocks. The
+discrete fundamental theorem of calculus is proved (proof index P0385). Nothing on Coulomb's law itself.
+
+**The tests, fixed before computing (committed on their own before any result below).** Known: Coulomb's law, Gauss's
+law (1813), and that a neighbour-average steady state on a grid has a field falling as one over the distance to the
+power D − 1 in D dimensions (lattice Green's functions).
+
+1. *K1, the source is conserved.* Charge as the centre's turn read up the helix adds over disjoint fillings
+   (`helix_turn_adds_and_wraps_to_centre`), so a cell holding charge q is a source of fixed strength. Pass if that
+   result already gives it (no new piece).
+2. *K2, Gauss on the grid, exactly.* Spread the source by the neighbour pull of axiom 3 (each cell's value moves toward
+   its neighbours' average) on a three-dimensional cubic grid and let it settle. Pass if the net outward flux through
+   every cube shell around the source equals q exactly, from the discrete fundamental theorem of calculus along each
+   grid line, one argument for every shell size.
+3. *K3, the inverse square.* Pass if (a) the average outward field over the shell of half-width r is exactly
+   q / (6(2r + 1)²) for every r, and (b) along an axis the field's log-slope lies between −2.05 and −1.95 for r from
+   6 to 15 cells, on a grid of 81 cells a side.
+4. *K4, the dimension.* The same on a two-dimensional grid: pass as a bound if the slope is −1 there, so the power is
+   D − 1 and the dimension is an input.
+5. *K5, the inputs.* Mark each input to Coulomb's law derived, partly derived, chosen or measured: the charge as
+   source, its conservation, the neighbour pull, the steady state, superposition, three dimensions, the force on a
+   second charge as charge times field, and the coupling constant.
+
+**Result. The inverse square falls out of the theory's own pieces once space is a three-dimensional grid: a conserved
+charge spread by the neighbour pull settles into a field whose flux through every shell is the whole charge, exactly,
+so the field falls as one over the distance squared. The three directions come from core result 2.9, but laying the
+pull out on a grid of them is a reading; the coupling constant is measured, and the force on a second charge is a
+reading.** The charge as the centre's turn up the helix adds and is kept
+(`helix_turn_adds_and_wraps_to_centre`), so a charged cell is a source of fixed strength (K1 passes with no new
+piece). Spread by axiom 3's neighbour pull and left to settle, the flux through every cube shell around the charge is
+the charge, 1.0000000000 at every size tried ([coulomb.py](coulomb.py)): along each grid line the drops add up end to
+end (the discrete fundamental theorem of calculus, proof index P0385), so one argument holds for every shell. The
+shell of half-width r has 6(2r + 1)² faces, so the field averaged over it is exactly the charge over that count: one
+over the distance squared, up to the shell's shape (K2 and K3(a) pass). Along an axis the field's log-slope runs from
+−2.051 at six cells to −1.987 at fifteen, closing in on −2; the window fixed in advance began at −2.05, so K3(b) misses
+by 0.001 at six cells, where the grid's own steps still show. On a two-dimensional grid the same pieces give one over
+the distance (slope −1.002 at fifteen cells): the power is always one less than the dimension (K4).
+
+![Left: the settled field of one charge along an axis on log scales, falling as one over r squared on a 3D grid and
+one over r on a 2D grid; right: the flux through cube shells around the charge, the whole charge at every size, and
+the shell-averaged field falling as one over 6(2r + 1) squared](figures/coulomb.png)
+
+267. **Every shell carries the whole charge.** Flux 1.0000000000 through shells of half-width 1 to 30
+     ([coulomb_output.txt](coulomb_output.txt)).
+     *Picture:* the flat green line.
+268. **The inverse square.** The shell-averaged field is exactly q / (6(2r + 1)²); along an axis the slope closes in
+     on −2 (−2.051 at six cells, −1.987 at fifteen).
+     *Picture:* the blue points on the dashed line.
+269. **The dimension sets the power.** On a 2D grid the slope is −1.
+     *Picture:* the orange points.
+
+**The inputs, marked.**
+
+| Input | Where it comes from |
+|---|---|
+| Charge as a source | partly derived: the centre's turn (rounds 65, 66), with the three slots and the colour reading put in |
+| The charge is kept | derived up to the helix reading (round 66) |
+| Spreading by the neighbour pull | axiom 3 (neighbours pull; locality) |
+| The steady state | a reading: the field is the pull's settled state, as for the clocks of page 4.4.29.18 |
+| Superposition (fields add) | derived for a linear pull: the settled state of two sources is the sum |
+| Three dimensions | partly derived: core result 2.9 gives three space directions from one complex dial; that the pull spreads over a cubic grid of those three directions is a reading (page 4.2.4.1 found three is also the one setting where its pictures agree) |
+| Force on a second charge = its charge times the field | a reading, not derived here |
+| The coupling constant (the fine-structure constant, about 1/137) | measured |
+
+**Misses kept.** *K3(b) misses by 0.001 at the window's edge,* the grid's own correction near the source. *Known:* the
+inverse square from a conserved flux in three dimensions is Gauss's law, and the neighbour-average field is the
+lattice Green's function; page 4.2.4 already found the inverse square restated this way, and page 4.4.29.18 found the
+same 1/r² for gravity's clocks. What this round adds is that charge, now the centre's turn, is a conserved source by
+the theory's own count, so Coulomb's law and gravity's 1/r² come out of the same neighbour pull. *Same law for both
+forces:* the round gives no reason electric and gravitational pulls differ in strength or sign rule (like charges
+repel, like masses attract).
+
+**What it could become.** Deriving that the neighbour pull spreads over core result 2.9's three space directions, as a
+grid of cells, would turn the dimension from a reading into a result. Deriving the force as charge
+times field from a meeting of two turns, and the sign rule from the turn's direction, would make the rest of
+Coulomb's law the theory's own. The coupling constant would stay measured unless the theory fixes a scale.
+
+## Round 71: why like charges repel and like masses attract (Dec 21, 2026)
+
+The question: round 70 got Coulomb's inverse square from the same neighbour pull that gives gravity's clocks their
+inverse square (page 4.4.29.18), yet like charges repel and like masses attract. Can the sign come from the theory's
+own pieces rather than being put in?
+
+**The idea under test, fixed before computing.** The neighbour pull settles a field whose energy is the springs'
+energy, the sum over neighbouring cells of half the squared drop (page 4.4.29.18's floor: never below zero). A source
+can hold one of two things fixed: a *count* (the flux leaving the cell, fixed, as charge is a kept turn, round 66) or
+a *value* (the field's level in the cell, fixed, as a mass holds its clock's offset, page 4.4.29.18). Both cases are
+read from one table, the grid's settled response G(x, y) to a unit count at x read at y.
+
+**The tests (committed on their own before any result below).** Known: in physics, like charges repel and like
+masses attract; Thomson's theorem and the reciprocity of fixed-charge and fixed-potential energies are textbook
+electrostatics.
+
+1. *R1, counts.* Two cells holding counts q₁ and q₂ have energy ½(q₁² + q₂²)G(0, 0) + q₁q₂G(0, d) at distance d.
+   Pass if like counts have energy falling as d grows (they repel) and opposite counts rising (they attract), at every
+   d from 1 to 12 along an axis on a grid of 61 cells a side.
+2. *R2, values.* Two cells holding values v₁ and v₂, everything else settled, have energy ½ vᵀ(G₂)⁻¹v, with G₂ the two
+   cells' block of the table. Pass if like values have energy rising as d grows (they attract) and opposite values
+   falling (they repel), at the same distances.
+3. *R3, one reason.* Pass if both signs follow from one property of the table: G(0, d) positive and falling as d grows.
+4. *R4, the readings.* Mark which source holds which: charge a count (derived up to round 66's helix reading); mass a
+   value (page 4.4.29.18's reading). And say what the strength ratio, about 10⁴² for two electrons, would need.
+
+**Result. One neighbour pull gives both signs, and what decides is what a source holds fixed: a source that holds a
+count, as charge holds its kept turn, repels a like source; a source that holds a value, as a mass holds its clock's
+offset, attracts one. The sign comes from one property of the settled field, not from a choice made per force; but
+reading mass as a held value is still a reading.** From one settled table G of the 3D grid
+([like_sign.py](like_sign.py)): G(0, d) is positive and falls as d grows, 0.0838 at one cell to 0.0044 at twelve (R3
+passes). Two like counts cost G(0, 0) + G(0, d) together, which falls as they part: they repel; opposite counts
+attract (R1 passes at every distance). Two like values cost 1 / (G(0, 0) + G(0, d)), which rises as they part: they
+attract; opposite values repel (R2 passes). One expression rises where the other falls, so a single fact about the
+neighbour pull, that the settled response is positive and falls with distance, gives both signs at once.
+
+In words: two like counts must each send out their whole flux, and close together their fields pile up in the same
+springs, which costs more; two like values close together leave less drop between them to stretch the springs, which
+costs less.
+
+![Spring energy of the settled field against the distance between two sources: on the left, held counts, the like
+pair falling as it parts (repulsion) and the opposite pair rising (attraction); on the right, held values, the like
+pair rising (attraction) and the opposite pair falling (repulsion)](figures/like_sign.png)
+
+270. **One table.** G(0, d) is positive and falls with distance ([like_sign_output.txt](like_sign_output.txt)).
+271. **Counts repel their like.** Like counts cost G(0, 0) + G(0, d).
+     *Picture:* the red curve falling to the right.
+272. **Values attract their like.** Like values cost 1 / (G(0, 0) + G(0, d)).
+     *Picture:* the green curve rising to the right.
+
+**The readings, marked.** *Charge holds a count:* derived up to round 66's helix reading (the turn is kept). *Mass
+holds a value:* page 4.4.29.18's reading, that a mass slows its clock by a set offset; not derived. *Nothing pays to
+hold the value:* in ordinary electrostatics a conductor held at a fixed voltage by a battery feels the same force as
+one holding a fixed charge, because the battery does work; the held-value sign above holds only if no outside source
+keeps the value fixed. That a mass's clock offset is held with no such source is a further reading.
+
+**Known vs new.** That fixed-charge and fixed-potential energies have opposite responses (Thomson's theorem, the
+reciprocity of the capacitance and elastance tables) is textbook. Ours is the placement: charge as a kept turn and
+mass as a held clock offset, so the two signs come from one neighbour pull.
+
+**The strength ratio.** Two electrons repel about 4 × 10⁴² times more strongly than they attract by gravity. Nothing
+here sets either strength: the counts and values are in separate units, so the ratio needs a rule tying a mass's
+offset to the same scale as a turn, which the theory does not yet have.
+
+**What it could become.** Deriving that a mass holds a value (its clock's offset) with nothing paying to hold it,
+from the tick or axiom 2's own zero, would make the sign rule a result.
+
+## Round 72: mass as a held level (Dec 21, 2026)
+
+The question: round 71's sign rule needs mass to hold a level (its clock's offset) and charge to hold a count (its
+kept turn). Round 71 read the first from page 4.4.29.18. Can it be derived, and what holds the level so nothing outside
+has to pay to keep it, the way a battery pays to hold a conductor's voltage?
+
+**The idea under test, fixed before computing.** A value's lift 1 + i·a has two parts on the log ruler (round 67): a
+turn and a stretch. The turn is counted up the helix (round 66), so round any closed loop of cells its steps add to a
+whole number of turns, which no small change can alter: a count. The stretch is a plain level, one value per cell, so
+round any closed loop its steps add to exactly zero: it can never hold a count. If charge sits in the turn (round 66)
+and mass in the stretch, the split forces charge to hold a count and mass a level.
+
+**The tests (committed on their own before any result below).** Known: a phase's winding number is a whole number
+and a single-valued function's change round a closed loop is zero (the discrete fundamental theorem of calculus,
+proof index P0385); the XY model's vortices behave as a two-dimensional Coulomb gas.
+
+1. *H1, what each part can hold.* On random fields over loops of cells, pass if the turn's steps (each read as its
+   smallest turn) always add to a whole number of turns and the stretch's steps always add to zero, one argument for
+   every loop.
+2. *H2, where mass sits.* Page 4.4.29.18 found clock rates multiply, the rate being the exponential of the offset, and
+   page 4.4.29.25 that energy slows clocks. Pass if the rate is then the stretch part of a lift (a positive multiplier
+   with no turn), so mass, read as what slows a clock, sits in the stretch.
+3. *H3, what pays.* With round 71's table, pass if the flux a held level sends out changes as two like levels
+   approach (so it is not a kept count and no store has to supply it), while a held count's flux stays fixed.
+4. *H4, the readings.* Mark what is derived, a reading, or still put in.
+
+**Result. The split holds: the lift's turn can hold a count and its stretch never can, so once mass is read as a
+clock's rate, which is a stretch, it can only hold a level, and nothing outside has to pay to keep that level. What is
+derived is the split; that mass is a clock's rate is still page 4.4.29.18's reading.** Round 20000 random closed loops
+of cells, the turn's steps, each read as its smallest turn, always add to a whole number of turns (from −5 to +4 in the
+sample), and the stretch's steps always add to exactly zero ([mass_level.py](mass_level.py)): one argument covers
+every loop, since a single-valued level's drops cancel round any closed path (the discrete fundamental theorem of
+calculus, proof index P0385) while a turn is single-valued only up to whole turns. So a turn can carry a kept count
+and a stretch cannot (H1 passes). Clock rates multiply (page 4.4.29.18), so a rate is a positive multiplier, a lift
+with no turn: a pure stretch. Read with page 4.4.29.25's "energy slows clocks", mass sits in the stretch and can only
+hold a level (H2 passes, as a reading carried over). And the battery question: two like held levels send out less
+flux the closer they get (each a quarter less at one cell than alone), so no kept count is being supplied, and the
+stretch has none to supply; nothing outside pays to hold the level, so round 71's attraction stands (H3 passes).
+
+![Left: round 20000 random loops, the turn's sums land on whole numbers of turns, the stretch's always on zero; right:
+as two like sources approach, a held count's flux stays fixed while a held level's falls to three quarters at one
+cell](figures/mass_level.png)
+
+273. **The turn counts, the stretch levels.** Turn sums round loops are whole numbers of turns; stretch sums are zero
+     ([mass_level_output.txt](mass_level_output.txt)).
+     *Picture:* the red bars on whole numbers, the green bar on zero.
+274. **A rate is a stretch.** A clock's rate multiplies, so it is a lift with no turn.
+275. **Nothing pays.** A held level's flux falls as like sources approach; a held count's stays fixed.
+     *Picture:* the green curve dropping toward one cell.
+
+**The readings, marked.** *The split (turn counts, stretch levels):* derived, and known math (winding numbers and the
+discrete fundamental theorem of calculus). *Charge in the turn:* round 66 (partly derived). *Mass as what slows a
+clock, and a clock's rate as what multiplies:* pages 4.4.29.25 and 4.4.29.18, readings carried over, not derived
+here. *Nothing pays:* follows from the split.
+
+**Misses kept.** *A winding is a count round a loop, not a point source's flux.* In two dimensions a turn's winding
+round a point is exactly a Coulomb charge (the XY model's vortices are a two-dimensional Coulomb gas); in three
+dimensions a winding sits on a line, so how a turn's count becomes the point flux of round 70 is not shown here.
+*The flux a held level gives up as like masses approach* echoes binding energy lowering a bound system's mass, but it
+is not compared with anything here.
+
+**What it could become.** Showing that a kept turn in three dimensions sends out a point flux (for instance through
+the three space directions of core result 2.9) would close the gap between the winding and Coulomb's source. Deriving
+that a clock's rate is a stretch from the tick itself, rather than from page 4.4.29.18, would make mass as a level a
+result end to end.
+
+## Round 73: from a winding to a point source (Dec 21, 2026)
+
+The question: round 72 found a turn can hold a count, a winding round a loop. In three directions a winding round a
+loop wraps a line, not a point, yet round 70's charge is a point source. What in the theory makes a point count?
+
+**The candidates, fixed before computing.** (A) *A winding over a closed surface.* If the turn has a direction among
+the three space directions (core result 2.9: one complex dial gives three space directions), its value at each cell
+is a direction, a point on a sphere. Over a closed shell of cells round a point, the directions cover the sphere a
+whole number of times, a count that lives at a point (the degree, as of a hedgehog). (B) *The colour centre's count.*
+Round 65's count is the number of filled slots of one cell's filling, attached to that cell by construction.
+
+**The tests (committed on their own before any result below).** Known: the degree of a map from a sphere to a sphere
+is a whole number (Brouwer, Hopf), a hedgehog has degree one, and the 't Hooft–Polyakov monopole is a point source of
+this kind whose far field falls as the inverse square; the signed solid angle of a triangle has a closed form (Van
+Oosterom and Strackee, 1983).
+
+1. *P1, a whole count over every shell.* Over each cube shell of cells, split each face square into two triangles,
+   map their corners to the field's directions and add the signed solid angles. Pass if the total is a whole number of
+   full spheres, to within one part in a billion, for 2000 random fields on shells of half-width 1 to 4, one argument
+   for every shell.
+2. *P2, a point count.* For a hedgehog at the centre, pass if every shell round it gives one and a shell not round it
+   gives zero; for a hedgehog and an anti-hedgehog, pass if shells round both give zero and shells round one give its
+   own sign. Then the count sits at points and is the same on every surrounding shell, as round 70's flux is.
+3. *P3, the colour count.* Pass as a restatement if round 65's count is attached to one cell's filling with no loop
+   or surface needed.
+4. *P4, the inputs.* Mark each derived, a reading, or put in.
+
+**Result. A point count comes from the turn once the turn points in one of the three space directions: over any closed
+shell of cells the directions cover the sphere a whole number of times, and that count sits at a point and is the same
+on every shell round it, as round 70's flux is. That the turn points among the three directions is a reading of core
+result 2.9, not derived here.** Over 2000 random fields of directions on shells of half-width one to four, the signed
+solid angles always add to a whole number of full spheres, to within 1.3 × 10⁻¹³ ([point_count.py](point_count.py)):
+one argument covers every shell, since the triangles of a closed shell, carried to the sphere, can only wrap it a
+whole number of times (P1 passes). A hedgehog, directions pointing straight out from one cell, gives exactly one on
+every shell round it and zero on a shell elsewhere; a source and a sink four cells either side of the middle give +1
+round the source, −1 round the sink, and 0 round both (P2 passes). The count is attached to the point inside, not to
+the shell, so it behaves as round 70's point charge: kept, and seen the same from every distance. Round 65's colour
+count is attached to one cell's filling by construction, with no loop or surface needed (P3 passes as a restatement).
+
+![Left: a slice through a field of directions with a source on the left and a sink on the right, squares marking
+shells counted +1 round the source, −1 round the sink and 0 round both; right: the counts over 2000 random fields'
+shells, all whole numbers](figures/point_count.png)
+
+276. **A whole count over every shell.** The shell's solid angles always add to whole spheres
+     ([point_count_output.txt](point_count_output.txt)).
+     *Picture:* the bars on whole numbers.
+277. **The count sits at a point.** One hedgehog gives one on every shell round it; a source and a sink give +1, −1
+     and 0.
+     *Picture:* the three squares.
+
+**The inputs, marked.** *The count over a shell:* derived, and known math (the degree; Brouwer, Hopf). *A turn that
+points among three space directions:* a reading of core result 2.9 (one complex dial gives one time and three space
+directions); a plain complex turn has a winding only round loops. *Charge as this count:* a reading; the colour count
+of round 65 is the theory's other point count, and how the two meet is not shown.
+
+**Misses kept.** *The pair test was first written wrong:* a field made by adding the source's and the sink's
+directions has places where they cancel, and gave −0.44 round both, not a whole number; that was the construction,
+not the count (a direction field must be defined everywhere a shell passes), and the field was rewritten as the
+direction of the source's pull minus the sink's before any result was taken. *Known:* this is the hedgehog, the
+'t Hooft–Polyakov monopole's count; in physics it gives magnetic, not electric, point charges.
+
+**What it could become.** Tying the shell count to round 65's colour count, the same whole number from two places,
+would make charge one count. Deriving that the turn points among the three space directions, from core result 2.9's
+own construction, would make the point count the theory's own.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -3846,7 +4270,7 @@ fillings, and the free-and-bound reading of Koide's cone, with its miss.
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py); round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py); round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
