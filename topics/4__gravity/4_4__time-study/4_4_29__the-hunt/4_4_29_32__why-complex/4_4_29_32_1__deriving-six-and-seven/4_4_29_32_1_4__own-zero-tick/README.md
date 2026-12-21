@@ -2820,6 +2820,29 @@ generation's charges:* the fillings say nothing yet about which generation, or a
 family's moving and staying parts. The two families need about 48° and 52°, and those targets are known, so the rule
 for how the filled slots enter would have to be fixed from the theory before the comparison.
 
+## Round 58: the charges in the quark mass count (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+
+The question: round 57 gave the quarks charges from three colour slots, so up-type and down-type quarks now differ
+in a derived number. Read into the family's shape, do the charges put each quark family where it sits, and keep the
+leptons on the cone?
+
+**The rules, fixed before comparing (committed on their own before any comparison below).** The shape is read as
+t = (moving part / staying part)² of a family's square-root masses, t = 1 on the 45° cone. Known before the rules
+were written: the leptons sit at t = 1; round 56's ranges are t = 1.147 to 1.341 (down-type) and 1.642 to 1.691
+(up-type). A filling with j of the three slots filled is itself an arrow in the slots, with staying part squared
+s = j²/3 and moving part squared m = j(3 − j)/3 (round 52's split applied to the slots); its charge is q = −j/3 (round
+57). The electron is j = 3, the down-type quark j = 1, and the up-type quark the opposite of j = 2 (q = +2/3, the
+same s and m). No number is chosen; these four rules are the only ones tried:
+
+1. *S1, colour's moving part adds to the moving side, in the full cell's units:* t = 1 + m/3.
+2. *S2, colour's own balance adds:* t = 1 + m/s.
+3. *S3, the uncharged share of the cell adds to the moving side:* t = 1 + (1 − |q|).
+4. *S4, the charge's distance from the electron's adds, in the full cell's units:* t = 1 + (q − q_e)/3, q_e = −1.
+
+*Pass and fail.* A rule passes if it gives the leptons t = 1 and puts both quark families inside their ranges. Each
+rule gives the leptons t = 1 by construction (the electron's colour part has no moving part and its charge is q_e),
+so the test is on the quarks.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
