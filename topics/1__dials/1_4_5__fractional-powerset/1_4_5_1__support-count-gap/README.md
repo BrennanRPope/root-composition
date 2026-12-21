@@ -39,8 +39,12 @@ exactly one given m-set of atoms; by symmetry it depends only on m. Then
 - **Low side.** If no element needs more than d atoms, held(k) ≤ (d + 1) · B · (k + 1)^d.
 - **High side.** If some element needs exactly m atoms, held(2m) ≥ 2^m: its copies, one per m-set inside the 2m
   atoms, fill the middle layer of the 2m-cube, and that layer at least doubles each time the cube gains two axes.
-- **The gap** (`support_count_gap`): every set is on one side. A half-exponential count, faster than every
-  polynomial and slower than every exponential, belongs to no set.
+- **The gap** (`support_count_gap`): each side has its consequence, the low side when supports stop and the high
+  side when they keep occurring. A half-exponential count, faster than every polynomial and slower than every
+  exponential, fits neither side, so it belongs to no set whose supports are known to stop or known to keep
+  occurring. The theorem is proved without the axiom of choice, so it says less than an either-or: that every set
+  falls on one side asks whether an endless search finds anything, which needs excluded middle, and is not claimed.
+  (Until Dec 21, 2026 the theorem was stated as that either-or.)
 
 Examples in the file: the atoms (held(k) = k, low side) and the power set of the atoms (finite and cofinite sets,
 held(k) = 2^(k+1), high side).

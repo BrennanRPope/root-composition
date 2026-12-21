@@ -23,7 +23,6 @@ CellBiology.ci_hsa_field
 ChemBonding.huckel_rule
 ChemBonding.mobius_rule
 ChemPeriodic.q_integer_classical
-CircleOp.ChaosComposition.doubling_shift
 CircleOp.ChaosComposition.logistic_iter_fold
 CircleOp.HatPrimes.union_rule
 CircleOp.HopfOne.hopf_invariant_one
@@ -103,7 +102,6 @@ FermatRoute.flt_of_no_frey_curve
 FermatRoute.flt_of_prime_case
 FermatRoute.frey_normalize_cop
 FermatRoute.normalize_core'
-FractionalPowerset.SupportCountGap.support_count_gap
 FreshLook.conic_norm_mul
 FreshLook.mean_resistance_circ2
 FreshLook.pair_product_gap
