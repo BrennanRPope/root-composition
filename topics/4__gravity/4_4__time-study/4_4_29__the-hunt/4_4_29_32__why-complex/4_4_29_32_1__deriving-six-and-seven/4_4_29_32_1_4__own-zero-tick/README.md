@@ -3138,6 +3138,30 @@ same for both families except through something that tells them apart (their cha
 two quark positions. Deriving that colour-moved states cannot be read alone would make P1 a result rather than a
 reading.
 
+## Round 64: one reading for both numbers? (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+
+The question: an independent review of round 61 found that the tick's walk to one radian (round 51) reads the hand as
+the lift, 1 + k·a, compounded, while round 59's two ninths reads it as the element, a ∘ b, once. That choice is a knob.
+Can it be removed, either by one reading that gives both numbers (route A), or by a reason from the theory's own
+operations, compose against aggregate (route B)?
+
+**The tests, fixed before computing (committed on their own before any number below was worked out).** Known: the
+targets, one radian per tick and two ninths of a radian; under the lift, the meeting of one third and two thirds is
+(1 + i/3)(1 + 2i/3) = 7/9 + i (`complementary_pieces_meet`). In every test an angle is read the walked way, the length
+the hand's tip travels along the turn in arms (the way both numbers were read before).
+
+1. *A1, the lift everywhere.* The hand is the product of lifts; its angle is the turn of that product. Apply it to the
+   tick (one arm walked in fine meetings) and to the meeting of one third and two thirds, taken once and taken in fine
+   steps.
+2. *A2, the element everywhere.* The hand is the element a ∘ b (or the folded element of a walk); its angle is the
+   length of its part across, walked. Apply it to the same two.
+   *Route A passes* if one of A1, A2 gives both one radian and two ninths.
+3. *B, compose against aggregate, each quantity placed by what the theory already says it is.* A tick is one meeting
+   with the neighbours (core result 2.11, where a frame's tick is one of its pulls): a compose. The generations'
+   phase is a property of their state of alternatives, which adds on dial 0 (round 54): a compose with no cross term.
+   A run of many ticks is an aggregate. *Route B passes* if, so placed, the compose quantities give two ninths and the
+   aggregate gives one radian per tick, with no placement chosen for the purpose.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
