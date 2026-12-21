@@ -1,0 +1,21 @@
+== Splits of the full cell, met on the quarter-turn dial ==
+  0 with 3: shares 0 and 1 -> along 1, across 0    walk reading 0    rad (not in band)  straight step 0.00000 rad (not in band)
+  1 with 2: shares 1/3 and 2/3 -> along 1, across 2/9  walk reading 2/9  rad (in band)  straight step 0.21867 rad (not in band)
+  2 with 1: shares 2/3 and 1/3 -> along 1, across 2/9  walk reading 2/9  rad (in band)  straight step 0.21867 rad (not in band)
+  3 with 0: shares 1 and 0 -> along 1, across 0    walk reading 0    rad (not in band)  straight step 0.00000 rad (not in band)
+  leptons' band: 0.2222212 to 0.2222380 rad
+
+== Up and down as opposing turns ==
+  T1 crossings, as shares of a full turn: 0, 1/3, 2/3 -> 0.0000, 2.0944, 4.1888 rad from the start
+     they cross every 1/3 of a turn (the relative rate is one turn per tick): three spots 120 deg apart, none at 2/9 rad
+  T2 along 1 (their charges differ by one), across 2/9; walk reading 2/9 rad (in band)
+     T2 is the same meeting as the one-with-two split above: reversed, down's share is 1/3, up's is 2/3
+
+== Against round 49's ninths ==
+  round 49: 2 hops x a ninth of a radian (the 3 x 3 torus share) = 2/9
+  this round: (1/3) x (2/3) = 2/9, the pair pick of the electron's two quark-shaped pieces
+  the same number from two different steps; neither is derived as the electron's own tick
+
+== Noticed while checking round 58, not counted ==
+  round 58's best rule had slope 1/3; 1/3 x (1 + 2/9) = 11/27 = 0.4074 lies in the 0.385 to 0.415 the quarks need
+  found by looking, with both targets known: a coincidence to keep in mind, not a result

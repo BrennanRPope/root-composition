@@ -236,6 +236,11 @@
      when it is empty or full (`shift_fixes_iff_empty_or_full`), and moves each other filling round three distinct
      ones (`coloured_fillings_come_in_threes`); a charge the shift keeps, totalling −1 on the full cell, is −1/3 per
      slot (`slot_charge_is_a_third`). So charges 0, −1/3, −2/3, −1 come with no colour, three colours, three, none.
+  AZ. Round 59 (with the axiom 8 proposal, on a branch). Do the quarks set the leptons' phase? The full cell's two
+     complementary pieces, shares j/3 and (3 − j)/3, meet on the quarter-turn dial to the whole charge with a pair
+     pick of j(3 − j)/9 across (`complementary_pieces_meet`), which is 2/9 for both quark splits and 0 for the empty
+     and full one (`complementary_pair_picks`). Read as the electron's tick, that walks 2/9 of the arm; the reading is
+     new, so it is flagged as a forced fit.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -3864,6 +3869,36 @@ theorem slot_charge_is_a_third (q : Fin 3 → Int) (hshift : ∀ i : Fin 3, q (i
   | ⟨2, _⟩ => rw [show (⟨2, by decide⟩ : Fin 3) = 2 from rfl, h2, h0]
 
 end DerivingTheCharges
+
+/-! ## AZ. Round 59: do the quarks set the leptons' phase? (Dec 21, 2026; with the axiom 8 proposal, on a branch)
+The electron's full cell split into its two quark-shaped pieces, and the meeting of those pieces on the quarter-turn
+dial. -/
+
+section QuarkPhase
+
+/-- **Two complementary pieces meet to the whole, moved across by their pair pick.** Plain words: split the three
+colour slots into j filled and 3 − j filled, charge shares j/3 and (3 − j)/3. On the quarter-turn dial a meeting is
+a + b + i·a·b: the side picks add to the whole charge, one, and the pair pick a·b is the part moved across. Counted in
+ninths, the meeting is 9 along and j(3 − j) across; its lift, (3 + j·i)(3 + (3 − j)·i), is 9 − j(3 − j) along and
+9 across, the pair pick showing as the shortfall along. Formally: with a = 3j and b = 3(3 − j) (shares in ninths),
+(a + b, a·b/9) = (9, j(3 − j)) and (3·3 − j(3 − j), 3(3 − j) + 3j) = (9 − j(3 − j), 9). -/
+theorem complementary_pieces_meet (j : Int) :
+    (3 * j + 3 * (3 - j), j * (3 - j)) = (9, j * (3 - j)) ∧
+      (3 * 3 - j * (3 - j), 3 * (3 - j) + j * 3) = (9 - j * (3 - j), 9) := by
+  constructor
+  · have e : 3 * j + 3 * (3 - j) = 9 := by constructive_ring
+    rw [e]
+  · have e : 3 * (3 - j) + j * 3 = 9 := by constructive_ring
+    have e2 : (3 : Int) * 3 = 9 := by decide
+    rw [e, e2]
+
+/-- **The pair pick is two ninths for both quark splits.** Plain words: the full cell splits as empty with full, one
+with two, or two with one; the pair pick, in ninths, is 0, 2, 2, 0. Both quark-shaped splits give 2/9, the leptons'
+phase in radians if the electron's tick walks it; the empty-with-full split gives nothing. Formally: j(3 − j) for
+j = 0, 1, 2, 3 is 0, 2, 2, 0. -/
+theorem complementary_pair_picks : [0, 1, 2, 3].map (fun j : Nat => j * (3 - j)) = [0, 2, 2, 0] := by decide
+
+end QuarkPhase
 
 end OwnZeroTick
 
