@@ -1,0 +1,22 @@
+== W1: energy in the springs ==
+  grid 21 a side: G(0,0) = 0.246399
+  grid 41 a side: G(0,0) = 0.249418
+  grid 61 a side: G(0,0) = 0.250488
+  grid 81 a side: G(0,0) = 0.251035
+  extended to an endless grid: 0.25270 (the known lattice value is 0.25273)
+  spring energy of one electron charge = 2.286 MeV fm / a
+  cell size a for this to be the whole 0.511 MeV: 4.47 fm (classical electron radius 2.82 fm)
+  measured bound on the electron's size: 1e-3 fm: W1 FAILS by a factor of about 4474
+  with a cell at the bound, the springs would hold 2286 MeV, far above 0.511
+
+== W2: a whole turn round a loop under nudges ==
+  loop of  6 cells: nudges below the gap (0.667 of a half turn): count always 1: False; full-size nudges change it in 15390 of 20000
+  loop of 12 cells: nudges below the gap (0.833 of a half turn): count always 1: False; full-size nudges change it in 15166 of 20000
+  loop of 24 cells: nudges below the gap (0.917 of a half turn): count always 1: False; full-size nudges change it in 15604 of 20000
+  the circulation changes only by a whole step: W2 passes if every 'always 1' is True
+
+== W2 rerun, after the miss: nudge the cells' turns, not the steps ==
+  (the fixed test nudged each step on its own, which breaks the loop: n free steps need not add to whole turns)
+  loop of  6 cells: every count a whole number (worst 3.3e-16); nudges below the gap keep it 1: True; full-size nudges change it in 15610 of 20000
+  loop of 12 cells: every count a whole number (worst 6.7e-16); nudges below the gap keep it 1: True; full-size nudges change it in 15175 of 20000
+  loop of 24 cells: every count a whole number (worst 8.9e-16); nudges below the gap keep it 1: True; full-size nudges change it in 15683 of 20000
