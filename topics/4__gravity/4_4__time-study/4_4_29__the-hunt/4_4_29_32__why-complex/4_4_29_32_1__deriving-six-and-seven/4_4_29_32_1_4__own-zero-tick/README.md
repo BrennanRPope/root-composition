@@ -4951,6 +4951,34 @@ light's: something with mass going round, not light. A trapped pattern's own cen
 a pattern whose energy circulates at light's speed while its centre drifts round more slowly. That would need the drift
 speed fixed by the theory, as a ratio like one eight-hundredth, before it could be tested.
 
+## Round 88: is anything going round at the speed the muon needs? (Dec 21, 2026; rests on proposed axiom 8, under review)
+
+The question: rounds 86 and 87 found that a Thomas turn would close the muon's gap only for something going round at
+about 376 km/s, one eight-hundredth of light's speed, and light itself can't do it. Is anything slower, among
+particles that interact or among the theory's own moving parts, already going round at that speed, with its speed fixed
+by something other than this target? Quarks are one place to look
+([intuitions](../../../../../../../docs/INTUITIONS.md)).
+
+**What counts as a match (fixed first).** Round 82's test asks for the muon within one part in a million, a tenth of
+the gap, so the tilt must be within a tenth of its needed size, which puts the speed within 5 % of 376 km/s: 357 to
+395 km/s. A speed found by combining constants afterwards is a fit, not a match. A candidate must also say why it
+would turn the phase, and since Koide's rule has one phase for all three leptons, it must act on the electron, the
+muon and the tau alike.
+
+**The candidates (fixed before computing any speed), with the source of each speed.**
+
+1. *An electron bound in hydrogen, or in muonium* (where the muon's mass is measured): the fine-structure constant
+   times light's speed.
+2. *The muon's own recoil in muonium:* the electron's speed times the electron-to-muon mass ratio.
+3. *Quarks inside a proton:* light quarks move close to light's speed (the proton's mass is mostly their motion);
+   heavy quarks in charmonium and bottomonium, from the measured spread of their levels (v squared over c squared
+   about three tenths and one tenth).
+4. *The theory's own moving parts:* waves on the grid (light's speed), round 80's wall swing (set by the wall mass,
+   which has no value), round 81's settling (no speed).
+5. *Motions the laboratory shares:* the Earth's spin at the equator, its orbit round the Sun, the Sun's orbit round
+   the galaxy (about 230 km/s), and the Sun's motion through the cosmic microwave background (about 370 km/s, a
+   straight drift, not a loop; a straight drift leaves no Thomas turn).
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
