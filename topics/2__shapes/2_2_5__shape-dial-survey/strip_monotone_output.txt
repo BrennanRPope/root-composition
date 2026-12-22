@@ -6,3 +6,11 @@ SM2  hand bound on dM_a/da (base, near, far, total):
      p 1.18: -1.294  0.801  0.300  total -0.193
      p 1.2: -1.251  1.019  0.364  total 0.132
 SM4  largest dM_a/da on the grid: -1.371
+SM5  sign part smallest 0.0020 (>= 0); second part at most 0.170 of its hand bound; true -dln|phi|/da >= -0.165
+SM6  hand total first turns positive at p = 1.1923
+     no-sign far bound at p 1.1: 0.416, total -0.770
+     no-sign far bound at p 1.15: 0.484, total -0.319
+SM7  d/dp ln E[T^2p], d/dp ln E[T^3p] at r = pi:
+     p 1: 1.056  2.167
+     p 1.1: 1.239  2.444
+     p 1.2: 1.407  2.698

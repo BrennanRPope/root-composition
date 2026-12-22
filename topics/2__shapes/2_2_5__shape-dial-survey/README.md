@@ -2,7 +2,7 @@
 
 **Tree [2.2.5-O](../../../docs/TREE.md)** · open · 2 Shapes › 2.2 Shape knobs and shape dials
 
-> **Status of the Lee–Yang result on this page (N3), Dec 16, 2026:** computer-assisted and not refereed. The holding half rests on hand-derived bounds and certified interval arithmetic in Python (not in Lean or CI) for 1.1 ≤ p ≤ 50; in Lean the rule is a conditional theorem from named inputs for 1.1 ≤ p ≤ 8. Where the sections below say "proved" for a range of p, read it in that sense. The novelty check is the searches recorded here, not a specialist's.
+> **Status of the Lee–Yang result on this page (N3), Dec 16, 2026:** computer-assisted and not refereed. The holding half rests on hand-derived bounds and certified interval arithmetic in Python (not in Lean or CI) for 1.1 ≤ p ≤ 50; in Lean the rule is a conditional theorem from named inputs for 1.1 ≤ p ≤ 8. Where the sections below say "proved" for a range of p, read it in that sense. The novelty check is the searches recorded here, not a specialist's. **Dec 22, 2026:** for 1 < p ≤ 1.15 the rule holds for every a ≤ p by a paper proof (the edge a = p for p ≤ 6/5, then lowering a to 1, and Pólya's theorem for a ≤ 1), read by AI review only, not in Lean, not refereed and not claimed as new (section N3, "The rule for 1 < p ≤ 6/5" and the strip after it). With the computer-assisted parts, which overlap it from p = 1.1, the rule holds for every a ≤ p and 1 < p ≤ 50.
 
 > **Names:** some words or symbols on this page (⊕, fused, rung, wall, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
@@ -67,7 +67,7 @@ to 8, with explicit formulas in p, past a point that grows like p² (section N3,
 for 1.1 ≤ p ≤ 8, **the rule is now proved, computer-assisted, for every roundness from 1.1 to 8**, apart from a > p
 at the even roundness 4, 6 and 8 (sections N3, near zone, and N3, near zone to p = 8). **That even gap is now closed:
 at every even roundness the rule holds for every a, proved with no zero counting from Pólya's 1923 theorem and Laguerre's
-theorem** (section N3, even roundness from Pólya's end). **Dec 10: the rule is now shown, computer-assisted, for every p from 1.1 to 50** (not refereed; in Lean only the reasoning for p ≤ 8), by a certified comparison with one Gamma-function helix (section N3, "A proof up to p = 50"). As p grows, the comparison tends to a closed-form limit that fits with room, worked out by hand (section N3, "Every p at once"); joining that limit to p = 50 needs an explicit error bound. What's left is the holding side at non-even p past 50 and between 1 and 1.1. A candidate starting point for it now works the same way at every p: G is the imaginary part of one function F, and if F has no zeros on or below the real line, G's zeros are all real. That holds in every check from p = 1.2 to 20.5, with a margin that grows with p, but it isn't proved yet (section N3, a starting point at every p). The reasoning from the two certificates to the rule is proved in Lean (section N3, near zone in Lean). The other two are **Bell's 2√2 is a floor for
+theorem** (section N3, even roundness from Pólya's end). **Dec 10: the rule is now shown, computer-assisted, for every p from 1.1 to 50** (not refereed; in Lean only the reasoning for p ≤ 8), by a certified comparison with one Gamma-function helix (section N3, "A proof up to p = 50"). As p grows, the comparison tends to a closed-form limit that fits with room, worked out by hand (section N3, "Every p at once"); joining that limit to p = 50 needs an explicit error bound. What's left is the holding side at non-even p past 50; the stretch between 1 and 1.1 was closed on paper on Dec 22 (section N3, "The rule for 1 < p ≤ 6/5" and the strip after it). A candidate starting point for it now works the same way at every p: G is the imaginary part of one function F, and if F has no zeros on or below the real line, G's zeros are all real. That holds in every check from p = 1.2 to 20.5, with a margin that grows with p, but it isn't proved yet (section N3, a starting point at every p). The reasoning from the two certificates to the rule is proved in Lean (section N3, near zone in Lean). The other two are **Bell's 2√2 is a floor for
 every symmetric shape** (it follows from a known 1990 Banach-space theorem) and **Fermat for every rational roundness**
 (a short corollary of Fermat's last theorem). The elliptic thread's pendulum picture was then tested against the Lee–Yang work: the dial gas transition is exactly the pendulum's separatrix and the other two ideas hold in their simplest form, but all three are known physics and none reaches the open p-ball case (section N3, pendulum).
 
@@ -273,7 +273,7 @@ dial, and where it made sense the crossing of the first two. What came out:
 |---|---|---|
 | Roundness, crossed with shape | **N1** Bell's 2√2 is a floor for every symmetric shape, and a saddle where the dials cross | Follows from a known theorem (Gao–Lau 1990); the Bell reading wasn't found |
 | Roundness, rational settings | **N2** Fermat for every rational p: only p = 1, 2, ∞ have rational points to spare | Short corollary of Fermat's last theorem; not found stated |
-| Roundness | **N3** Lee–Yang holds iff a ≤ p (n ≤ 1 + p² for a uniform spin), always at even p | Not found in the searches recorded on this page (latest Dec 8); break argued on paper, holding proved for n ≤ p + 1, p = 2, p = 3 (computer-assisted) and p = 4 whole a; far zone proved for 1.1 ≤ p ≤ 8; **rule proved for every 1.1 ≤ p ≤ 8** (computer-assisted, reasoning in Lean), **and for every 8 ≤ p ≤ 50** (Dec 10, certified Gamma comparison, not in Lean); **every even p proved for every a** (Pólya 1923 + Laguerre, no counting); open: a ≤ p at non-even p > 50 and 1 < p < 1.1 |
+| Roundness | **N3** Lee–Yang holds iff a ≤ p (n ≤ 1 + p² for a uniform spin), always at even p | Not found in the searches recorded on this page (latest Dec 8); break argued on paper, holding proved for n ≤ p + 1, p = 2, p = 3 (computer-assisted) and p = 4 whole a; far zone proved for 1.1 ≤ p ≤ 8; **rule proved for every 1.1 ≤ p ≤ 8** (computer-assisted, reasoning in Lean), **and for every 8 ≤ p ≤ 50** (Dec 10, certified Gamma comparison, not in Lean); **every even p proved for every a** (Pólya 1923 + Laguerre, no counting); **1 < p ≤ 1.15 on paper for every a ≤ p** (Dec 22, not in Lean, not refereed); open: a ≤ p at non-even p > 50 |
 | Roundness | Volume sums E_{1/p}(2Γ(1 + 1/p)) | Immediate from the known volume formula: nothing new |
 | Roundness | Replicator at any p | The same law at every p (u = x^(1/p) is a change of variable, check N5): nothing new |
 | Shape (round ↔ triangle) | The turn fades from −1 to 0; ordering fraction falls 1/4 → 0.229 | Already in `simplex/` §7; no closed form for the ordering fraction |
@@ -875,8 +875,8 @@ identity carries the result down from a + 1 to a.
 
 **What it changes.** For 1.1 ≤ p ≤ 5 the per-p input `AlternatesBelow p` is now fully checked: near zone here, far zone
 above. With the breaking half proved earlier, the rule n ≤ 1 + p² is a theorem, computer-assisted, on that whole range,
-not only at p = 3 (at p = 4, a > 4 is still open between whole numbers). What remains open: p below 1.1, where the far takeover climbs because the kink margin shrinks like
-(p − 1)², and p above 5.
+not only at p = 3 (at p = 4, a > 4 is still open between whole numbers). What remained open: p below 1.1, where the far takeover climbs because the kink margin shrinks like
+(p − 1)², and p above 5. (Both were later closed for p ≤ 50: below 1.1 on paper on Dec 22, section N3, "The rule for 1 < p ≤ 6/5" and the strip after it; above 5 by the runs below.)
 
 **Verdict: worth following, up to a point.** It closes the rule on a whole interval of roundness, and the run takes only
 3½ minutes. Stretching it to p = 8 looks feasible, at roughly 60 zeros per step and a few times the work. Every p at
@@ -1715,7 +1715,7 @@ every p at once is still missing.**
   their worst direction. (b) Beyond S_far, explicit inequalities on the contour 0 → −5i → +∞ − 5i: the bend phase is
   bounded by sη²/(2p) on the vertical leg, the far leg by p·Γ(p)/(s·p·sin(5/p) − a + 1)^p and e^(−5s)(2^a − 1)/a, and
   beyond 30a, |m̂| ≥ Γ(a) e^(−1/2) (a² + s²)^(−a/2), from Re ψ(w) ≤ log|w| + 1/(2 Re w). **The run: all 180,146 boxes pass, in 84 slabs of width 0.5 covering 8 ≤ p ≤ 50 and p − 1 ≤ a ≤ p**, and the far bound takes over at S_far between 2p and 3.25p (8,247 processor seconds, about 35 minutes on 4 cores). Boxes are halved until their bound drops below 1, so the saved worst box bound sits just under 1 by design; the true ratio stays at or below about 0.72. Certified centre values agree with the exact moment series to 10 digits at four test points (p = 8, 13.3, 20 and 49.6).
-- *What's left.* (1) p between 1 and 1.1, which neither proof covers. (2) p past 50: the same certificate runs there
+- *What's left.* (1) p between 1 and 1.1, which neither proof covers (closed on paper on Dec 22: section N3, "The rule for 1 < p ≤ 6/5" and the strip after it). (2) p past 50: the same certificate runs there
   (cost grows like p), but every p at once needs the bound proved by hand. The large-p limit is now worked out (next
   block): |Φ̂/m̂ − 1| settles at most at 0.617; an explicit error bound from that limit is the open step. (3) None of the analysis is in Lean: the certificate is
   Python with Arb, and Phragmén–Lindelöf, the Gamma facts and the step from the half-plane to real zeros are cited.
@@ -2235,7 +2235,7 @@ against p; it crosses half a turn between p = 23 and 25.
   at a. (4) The formula itself crosses half a turn between p = 23 and 25 (K3). A refit of A alone still works at
   p = 25 (A = 250, 0.80 of the formula, 0.29 turn, K4), so a Kummer model isn't ruled out there; the formula is.
 - *Where this leaves Lee–Yang.* The route "slope-matched Kummer model, Lean-proved zero-free, plus the Lean Rouché"
-  would cover 1 < p ≤ 20 in one formula, including the stretch 1 < p < 1.1 that nothing else covers yet. The open
+  would cover 1 < p ≤ 20 in one formula, including the stretch 1 < p < 1.1 that nothing else covered then (closed on paper on Dec 22 by another route, section N3, "The rule for 1 < p ≤ 6/5" and the strip after it). The open
   step is proving the half-turn bound; here it is floating point only. Past p ≈ 23 the Gamma comparison (B11,
   certified for 8 ≤ p ≤ 50) is the better partner, because its straightening follows the weight's shape where it
   actually sits (about log p/p from t = 1), while the formula only matches the slope at t = 1.
@@ -2962,33 +2962,62 @@ certified interval check would close it, but neither is the global hand argument
 waits on it, so the stretch is held at this point. It would come back with a change of variable, or a different split
 of F into its two end waves, that turns the inequality into one monotone or convex quantity.
 
-*Coverage of the edge a = p.* Three proofs of the same statement, that G(s) = ∫₀¹ (1 − xᵖ)^a cos(sx) dx has only
-real zeros, together cover a = p for every 1 < p ≤ 50:
-- 1 < p ≤ 6/5: the paper proof above, at a = p only. It rests on the cited facts listed with it.
-- 1.1 ≤ p ≤ 8: the near-zone boxes and far-zone bounds ([`near_zone_p.py`](near_zone_p.py), with
-  [`far_bounds_p.py`](far_bounds_p.py)), for every 1 ≤ a ≤ p. They rest on interval arithmetic in Python and on
-  the joining argument proved in Lean (`LeeYangNearZone`) with the computer checks as named hypotheses; the far-zone
-  formulas are derived by hand, not in Lean.
-- 8 ≤ p ≤ 50: the ball-arithmetic certificate ([`gamma_rouche_cert.py`](gamma_rouche_cert.py)), for p − 1 ≤ a ≤ p.
-  It trusts Arb through python-flint and cites the Phragmén–Lindelöf principle and Stirling-type bounds.
-The overlap 1.1 ≤ p ≤ 6/5 is covered twice. The two circles are not needed. For 1 < p < 1.1 the strip 1 < a < p is
-covered by the next paragraph, and a ≤ 1 by Pólya's theorem, as before.
+*What covers what.* Each part below shows that G_a(s) = ∫₀¹ (1 − xᵖ)^a cos(sx) dx has only real zeros on its
+range; together they cover every 0 ≤ a ≤ p for every 1 < p ≤ 50:
+- Every p > 1, 0 ≤ a ≤ 1: Pólya's 1918 theorem (cited; the slope weight rises).
+- 1 < p ≤ 6/5, a = p: the paper proof above. It rests on the cited facts listed with it.
+- 1 < p ≤ 1.15, 1 ≤ a ≤ p: the strip in the next paragraph, on top of that edge proof.
+- 1.1 ≤ p ≤ 8, 0 ≤ a ≤ p: the near-zone boxes and far-zone bounds ([`near_zone_p.py`](near_zone_p.py), with
+  [`far_bounds_p.py`](far_bounds_p.py)). They rest on interval arithmetic in Python (floating point with worst-case
+  rounding added) and on the joining argument proved in Lean (`LeeYangNearZone`) with the computer checks as named
+  hypotheses; the far-zone formulas are derived by hand, not in Lean; Pólya and Krein are cited.
+- 8 ≤ p ≤ 50, p − 1 ≤ a ≤ p: the ball-arithmetic certificate ([`gamma_rouche_cert.py`](gamma_rouche_cert.py)), which
+  shows the slope transform has no zeros in the closed lower half-plane. It trusts Arb through python-flint and cites
+  the Phragmén–Lindelöf principle and Stirling-type bounds.
+- 8 < p ≤ 50, 0 ≤ a < p − 1: the step down in a (B8, section N3), (a + 1)p·G_a = s·G′_(a+1) + ((a + 1)p + 1)·G_(a+1),
+  one integration by parts. If G_(a+1) has only real zeros ±t, then s·G′/G = Σ 2s²/(s² − t²) never equals
+  −((a + 1)p + 1) off the real line, so G_a has only real zeros; unit steps from the top strip reach every a ≥ 0.
+The edges p = 1.1, 8, 50 and a = 1, p − 1, p are included, and 1.1 ≤ p ≤ 1.15 is covered twice, by the paper proof
+and by the boxes, so the two don't merely touch where the boxes run in floating point. The two circles are not needed.
 
-*The strip 1 ≤ a ≤ p for 1 < p ≤ 1.1: lowering a only helps (Dec 22, later; [`strip_monotone.py`](strip_monotone.py),
+*The strip 1 ≤ a ≤ p for 1 < p ≤ 1.15: lowering a only helps (Dec 22, later; [`strip_monotone.py`](strip_monotone.py),
 [output](strip_monotone_output.txt)).* With the weight (1 − xᵖ)^(a−1), the same two-end identity holds. With
-ε = a − 1, a zero needs M_a(w) = ε ln p + ln(Γ(a)/Γ(p)) + (p − a) ln r + ln|n_a| − ln|φ_a| + r sin η = 0, where n_a
-now averages (1 + iy)^δ·q^ε over Gamma(a) and φ_a averages w_F^ε over Gamma(p). This checks to 1e−21 at a computed
-zero. Instead of redoing the corner for each a, the proof follows M as a falls from p. Its derivative in a is
-ln p + ψ(a) − ln r plus how the two averages move. For r ≥ π the first part is at most ln 1.1 + ψ(1.1) − ln π
-= −1.473. Within an eighth turn below the line, the two averages move by at most 0.286 + 0.119. This is bounded by
-hand with the same tools as Step 5: Cauchy–Schwarz with Var ln(rT) = ψ′(a) ≤ π²/6, |ln(1 + iy)| ≤ √2·t, and Gamma
-moments, all worst at p = a = 1.1, r = π. So dM_a/da ≤ −1.068 < 0, and M_a ≥ M_p > 0 by the edge proof. Further
-below, Step 6 goes through unchanged, since ε ≤ δ and the three constant terms are not negative. Step 1 and the
-reduction hold for any weight on (0, 1). So G_a has only real zeros for every 1 ≤ a ≤ p and 1 < p ≤ 1.1: the gap in
-the rule below p = 1.1 is closed on paper, resting on the edge proof and the same cited facts. These hand bounds
-close up to about p = 1.18 and fail at 1.2 (kept). The true derivative stays below −1.37 at every point sampled up to
-p = 1.2. So with the near-zone proof from p = 1.1, the rule holds for every a ≤ p and 1 < p ≤ 8, and at the top
-strip up to 50: on paper below 1.1, computer-assisted above. It is not in Lean and not refereed.
+ε = a − 1 (the exponent the near-zone section calls b for the previous step), a zero needs M_a(w) = ε ln p
++ ln(Γ(a)/Γ(p)) + (p − a) ln r + ln|n_a| − ln|φ_a| + r sin η = 0, where n_a now averages (1 + iy)^δ·q^ε over
+Gamma(a) and φ_a averages w_F^ε over Gamma(p). This checks to 1e−21 at a computed zero (SM1). Instead of redoing the
+corner for each a, the proof follows M as a falls from p. Its derivative in a is ln p + ψ(a) − ln r plus how the two
+averages move. For r ≥ π the first part is at most ln p + ψ(p) − ln π, which is −1.473 at p = 1.1.
+
+Within an eighth turn below the line, the near average moves by at most 0.286 at p = 1.1. This is bounded by hand with
+the same tools as Step 5: Cauchy–Schwarz with Var ln(rT) = ψ′(a) ≤ π²/6, |ln(1 + iy)| ≤ √2·t, and Gamma moments.
+The far average's change splits in two, φ_a′ = E[ln w_F] + E[ln w_F·(w_F^ε − 1)]. The hand bound, 0.119 at p = 1.1,
+covers only the second part. The first is not small (the far average really moves by up to about 0.17 on the grid
+sampled, SM5), but its sign helps. For η ≤ π/4 and p ≤ 4/3 the angle of (iy)^p lies between pπ/2 and π, so
+w_F = 1 − (iy)^p has real part at least 1 and imaginary part at most 0. Then ln w_F and φ_a both lie in the quarter
+with real part ≥ 0 and imaginary part ≤ 0, so Re(E[ln w_F]·conj φ_a) ≥ 0: the first part only raises ln|φ_a|, which
+lowers M's derivative (SM5 checks this sign). A second way needs no sign: |φ_a′|/|φ_a| ≤ e^(επ/2)(E[T^p] + ε·E[T^(2p)])/cos(επ/2),
+0.416 at p = 1.1, which still leaves the total at −0.770 (SM6).
+
+Every piece grows with p and a and falls with r, so p = a, r = π is the worst case. At the near end δ, ε, the
+moments and the constants rise with p and a, and the floor under |n_a| falls. At the far end the moments rise with p
+because 3ψ(3p) − ψ(p) − 2 ln π is 1.056 at p = 1 and rises, and 4ψ(4p) − ψ(p) − 3 ln π starts at 2.167 (SM7). ψ(a)
+rises with a; ψ′(a) is largest at a = 1, which π²/6 already covers. So dM_a/da ≤ −1.068 at p = 1.1 and ≤ −0.584 at
+p = 1.15, both below 0, and M_a ≥ M_p > 0 by the edge proof. The hand total first turns positive at p = 1.1923 (SM6,
+kept). The true derivative stays below −1.37 at every point sampled up to p = 1.2 (SM4).
+
+Further below the line, Step 6 goes through unchanged. Its floor on |n_a| holds at every point, so averaging over
+Gamma(a) instead of Gamma(p) changes nothing, with exponent δ(1 + ε) ≤ 2δ. The three constant terms are not negative:
+ε ln p ≥ 0, Γ(a) ≥ Γ(p) because Γ falls on [1, 1.46], and (p − a) ln r ≥ 0. Step 1 and the reduction hold for any
+weight on (0, 1); the weight still fills (0, 1), so the growth condition holds and the boundary term of the integration
+by parts is 0. So G_a has only real zeros for every 1 ≤ a ≤ p and 1 < p ≤ 1.15, resting on the edge proof and the
+same cited facts. Stating it to 1.15, not 1.1, gives a real overlap with the near-zone boxes, which start at 1.1 and
+run in floating point with rounding bounds.
+
+*Status.* The rule holds for every a ≤ p and 1 < p ≤ 50: on paper below the overlap (1 < p ≤ 1.15), computer-assisted
+above it up to 50 (see "What covers what" above). The paper part was checked by an AI review, which asked for one real
+repair (the dropped far-end term, now handled by its sign; the bound −1.068 is unchanged) and four wording fixes, all
+made here. It is not in Lean and not refereed. It is not claimed as new: Kuttner's problem uses the same weight, and
+that literature has not been read in full.
 
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
