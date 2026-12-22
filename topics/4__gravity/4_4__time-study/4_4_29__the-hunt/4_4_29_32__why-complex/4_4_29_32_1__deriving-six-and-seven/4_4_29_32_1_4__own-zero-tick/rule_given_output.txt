@@ -1,0 +1,8 @@
+1. All three masses, Q and the phase free:
+   Q = 0.666664463 +- 0.000005081;  Q - two thirds = -2.203e-06 = -0.43 errors
+   phase = 0.222224762 +- 0.000006261;  phase - two ninths = +2.540e-06 = +0.41 errors
+2. Q exactly two thirds, electron and muon alone:
+   phase = 0.222222047098 +- 3.88e-10;  phase - two ninths = -1.7512e-07 = -452 errors (relative -7.881e-07)
+   tau predicted 1776.9690 MeV, measured 1776.93 +- 0.09: +0.43 errors
+3. Phase exactly two ninths, electron and muon alone:
+   Q - two thirds = -1.4213e-07; tau predicted 1776.9665 MeV
