@@ -216,7 +216,7 @@ theorem sure_atom (l : List Moves.Fraction) (h : lam (-1) l = 1) : prodL (l.map 
 
 theorem prodL_eq_zero (l : List Moves.Fraction) (h : prodL l = 0) : (0 : Moves.Fraction) ∈ l := by
   induction l with
-  | nil => simp only [prodL] at h; grind
+  | nil => simp only [prodL] at h; exact absurd h.symm Lean.Grind.Field.zero_ne_one
   | cons x l ih =>
     simp only [prodL] at h
     rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h0 | h0
@@ -359,10 +359,10 @@ theorem yor (xs ys : List Moves.Fraction) (h : xs.length = ys.length) :
   | nil =>
     cases ys with
     | nil => simp only [sexp, foldCirc, List.zipWith]; rw [zero_circ]
-    | cons _ _ => simp at h
+    | cons _ _ => nomatch h
   | cons x xs ih =>
     cases ys with
-    | nil => simp at h
+    | nil => nomatch h
     | cons y ys =>
       simp only [List.length_cons] at h
       simp only [sexp, foldCirc, List.zipWith] at ih ⊢

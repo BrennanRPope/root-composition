@@ -37,6 +37,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 namespace WholeNumberDial
 
@@ -169,7 +170,7 @@ theorem slopes_closed_under_divisors_iff (k : Nat) : SlopesClosedUnderDivisors k
       have hodd : d % 2 = 1 := by
         rcases Nat.mod_two_eq_zero_or_one d with h0 | h1
         · obtain ⟨t, rfl⟩ : ∃ t, d = 2 * t := ⟨d / 2, by constructive_linarith⟩
-          rw [Nat.mul_assoc] at he; omega
+          rw [Nat.mul_assoc, Nat.add_comm] at he; exact absurd he (WholeNumberFacts.two_mul_add_one_ne_two_mul _ _)
         · exact h1
       constructive_linarith
 
@@ -219,7 +220,9 @@ theorem irreducible_is_prime_on_dial_zero {v : Nat} (hv : IsIrreducibleOnDial 0 
   refine ⟨by constructive_linarith, fun x y ⟨c, h⟩ => ?_⟩
   rw [circK_def, circK_def] at h
   by_cases hx : x = 0
-  · exact Or.inr ⟨y - 1, by rw [circK_def]; omega⟩
+  · subst hx
+    have hy : 1 ≤ y := by constructive_linarith_cases
+    exact Or.inr ⟨y - 1, by rw [circK_def, Nat.add_sub_cancel' hy]; constructive_ring⟩
   · exact Or.inl ⟨x - 1, by rw [circK_def]; constructive_linarith_cases⟩
 
 /-- **Unique splitting on the dial, decided for every k at once**: every unsplittable value is prime on dial k

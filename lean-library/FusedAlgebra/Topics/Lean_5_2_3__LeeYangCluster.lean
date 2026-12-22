@@ -29,8 +29,11 @@ theorem small_of_mul (a b c : Int) (hc : c ≠ 0) (h : a * b = c) :
     -c.natAbs ≤ a ∧ a ≤ c.natAbs := by
   have hd : a.natAbs ∣ c.natAbs := Int.natAbs_dvd_natAbs.mpr ⟨b, h.symm⟩
   have hpos : 0 < c.natAbs := Int.natAbs_pos.mpr hc
-  have := Nat.le_of_dvd hpos hd
-  omega
+  have h1 : (a.natAbs : Int) ≤ c.natAbs := Int.ofNat_le.mpr (Nat.le_of_dvd hpos hd)
+  have h2 : a ≤ a.natAbs := Int.le_natAbs
+  have h3 : -a ≤ (-a).natAbs := Int.le_natAbs
+  rw [Int.natAbs_neg] at h3
+  exact ⟨by constructive_linarith, by constructive_linarith⟩
 
 /-- n = 5: k = golden ratio, k² = k + 1, has no integer solution. -/
 theorem beraha5_not_int (k : Int) : k * k ≠ k + 1 := by
@@ -67,8 +70,15 @@ theorem beraha9_not_int (k : Int) : k * k * k - 3 * (k * k) + 3 ≠ 0 := by
       simp only [Int.mul_sub]; constructive_ring
     constructive_linarith
   have ⟨h1, h2⟩ := small_of_mul k _ 3 (by decide) hm
-  have : k = -3 ∨ k = -2 ∨ k = -1 ∨ k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by simp at h1 h2; omega
-  rcases this with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp at h
+  simp at h1 h2
+  have key : ∀ n : Nat, n < 7 →
+      ((n : Int) - 3) * ((n : Int) - 3) * ((n : Int) - 3) - 3 * (((n : Int) - 3) * ((n : Int) - 3)) + 3 ≠ 0 := by
+    decide
+  have hn : (((k + 3).toNat : Nat) : Int) = k + 3 := Int.toNat_of_nonneg (by constructive_linarith)
+  have hlt : (k + 3).toNat < 7 := Int.ofNat_lt.mp (by rw [hn]; constructive_linarith)
+  have := key _ hlt
+  rw [hn, show k + 3 - 3 = k by constructive_ring] at this
+  exact this h
 
 /-- n = 10: k = 1 + golden ratio, k² = 3k − 1, has no integer solution. -/
 theorem beraha10_not_int (k : Int) : k * k ≠ 3 * k - 1 := by
@@ -83,8 +93,13 @@ theorem beraha12_not_int (k : Int) : k * k ≠ 2 * k + 2 := by
   intro h
   have hm : k * (k - 2) = 2 := by rw [Int.mul_sub, h]; constructive_linarith
   have ⟨h1, h2⟩ := small_of_mul k (k - 2) 2 (by decide) hm
-  have : k = -2 ∨ k = -1 ∨ k = 0 ∨ k = 1 ∨ k = 2 := by simp at h1 h2; omega
-  rcases this with rfl | rfl | rfl | rfl | rfl <;> simp at h
+  simp at h1 h2
+  have key : ∀ n : Nat, n < 5 → ((n : Int) - 2) * ((n : Int) - 2) ≠ 2 * ((n : Int) - 2) + 2 := by decide
+  have hn : (((k + 2).toNat : Nat) : Int) = k + 2 := Int.toNat_of_nonneg (by constructive_linarith)
+  have hlt : (k + 2).toNat < 5 := Int.ofNat_lt.mp (by rw [hn]; constructive_linarith)
+  have := key _ hlt
+  rw [hn, show k + 2 - 2 = k by constructive_ring] at this
+  exact this h
 
 /-- Units: rescaling the variable by λ turns weight λ·k into weight k. -/
 theorem circK_units {R : Type} [Lean.Grind.CommRing R] (lam k a b : R) :

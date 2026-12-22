@@ -28,7 +28,7 @@ fi
 lake build FusedAlgebra
 # The checks run on every build, changed or not, because they also read tools/*.txt and docs/*.tsv: standard axioms
 # and no sorry (writes build/theorems.tsv), every file reached, no real numbers in the proof language, the
-# choice-free ratchet, identical statements and move docs.
+# no-choice rule, identical statements and move docs.
 echo "== Check"
 LEAN_PATH="$PWD/build" lean Check.lean
 echo "All modules compiled."

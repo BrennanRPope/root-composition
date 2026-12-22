@@ -268,7 +268,7 @@ theorem G4.star_lift (k1 k2 : Int) (K x y : G4) :
 /-- Kept: associativity, for every multivector dial K. -/
 theorem G4.star_assoc (k1 k2 : Int) (K x y z : G4) :
     G4.star k1 k2 K (G4.star k1 k2 K x y) z = G4.star k1 k2 K x (G4.star k1 k2 K y z) := by
-  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.star] <;> grind
+  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.star] <;> constructive_ring
 
 theorem G4.star_zero (k1 k2 : Int) (K x : G4) : G4.star k1 k2 K x ⟨0, 0, 0, 0⟩ = x := by
   apply G4.ext' <;> simp only [G4.mul, G4.add, G4.star] <;> constructive_arith

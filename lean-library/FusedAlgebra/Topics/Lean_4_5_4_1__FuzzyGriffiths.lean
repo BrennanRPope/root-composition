@@ -497,7 +497,10 @@ theorem W_cons (N : Nat) (s : Int) (hs : s = 1 ∨ s = -1) (j : Fin 4) (u : Nat)
   rw [← sumConfigs_mul_left]
   apply sumConfigs_congr
   intro g hg
-  have hsm : s ∈ ([1, -1] : List Int) := by rcases hs with rfl | rfl <;> decide
+  have hsm : s ∈ ([1, -1] : List Int) := by
+    rcases hs with rfl | rfl
+    · exact List.Mem.head _
+    · exact List.Mem.tail _ (List.Mem.head _)
   simp only [tprod, vprod_bumpAt N _ g _ _ hu]
   rw [pin_dot s hsm j (g u) (hg u)]
   constructive_ring
@@ -526,7 +529,7 @@ theorem W_minus_eq (N : Nat) (T : List (Fin 4 × Nat)) (E : List (Nat × Nat))
     rw [W_cons N (-1) (Or.inr rfl) j u T E m hu, W_cons N 1 (Or.inl rfl) j u T E m hu,
       ih (fun t h => hT t (List.mem_cons_of_mem _ h))]
     by_cases hj : j = 3
-    · simp [tsign, count4, hj]; grind
+    · simp [tsign, count4, hj]; rw [Nat.add_comm 1, Int.pow_succ]; constructive_ring
     · simp [tsign, count4, hj]; constructive_ring
 
 /-- **T3 (pinned terminals).** With terminals pinned at v₁, v₂, v₃ and +v₄ the weighted sum is

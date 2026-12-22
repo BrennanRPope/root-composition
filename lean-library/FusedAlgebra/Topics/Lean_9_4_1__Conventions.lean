@@ -19,6 +19,7 @@
   quantities. It is Tsallis' additive duality q ↔ 2 − q.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Conventions
@@ -59,8 +60,8 @@ end Flip
     and two fair elements joined (weights 1 ◯ 1 = 3) have probability 3/4 =
     1/2 + 1/2 − 1/2·1/2, the "either" rule at k = −1. -/
 theorem fair_example :
-    prob (1 : Rat) 1 = 1/2 ∧ circK (1 : Rat) 1 1 = 3 ∧ prob (1 : Rat) 3 = 3/4 ∧
-    circK (-1 : Rat) (1/2) (1/2) = 3/4 := by
+    prob (1 : Moves.Fraction) 1 = 1/2 ∧ circK (1 : Moves.Fraction) 1 1 = 3 ∧ prob (1 : Moves.Fraction) 3 = 3/4 ∧
+    circK (-1 : Moves.Fraction) (1/2) (1/2) = 3/4 := by
   decide +kernel
 
 section Circle

@@ -224,6 +224,12 @@ def pair (h' E : Fin 4 → Fin 4 → Int) : Int := sum4 (fun μ => sum4 (fun ν 
 /-- A ruler table reads the same either way round. -/
 def Symm (h : Fin 4 → Fin 4 → Int) : Prop := ∀ μ ν, h μ ν = h ν μ
 
+/-- The table with a single 1 on the diagonal, at (i, i), reads the same either way round. -/
+theorem symm_diagonal_unit (i : Fin 4) : Symm (fun μ ν => if μ = i ∧ ν = i then (1 : Int) else 0) := by
+  intro μ ν
+  show (if μ = i ∧ ν = i then (1 : Int) else 0) = (if ν = i ∧ μ = i then 1 else 0)
+  by_cases h1 : μ = i <;> by_cases h2 : ν = i <;> simp only [h1, h2, and_self, and_true, and_false, ↓reduceIte]
+
 /-- The two wave-run tables paired: Σ_ν η_ν (k·h')_ν (k·h)_ν. -/
 def khkh (k : Fin 4 → Int) (h' h : Fin 4 → Fin 4 → Int) : Int := sum4 (fun ν => sgn ν * kh k h' ν * kh k h ν)
 
@@ -254,8 +260,8 @@ theorem reciprocal_iff (a b c d e : Int) :
   · intro H
     let t11 : Fin 4 → Fin 4 → Int := fun i j => if i = 1 ∧ j = 1 then 1 else 0
     let t22 : Fin 4 → Fin 4 → Int := fun i j => if i = 2 ∧ j = 2 then 1 else 0
-    have s11 : Symm t11 := by intro μ ν; simp only [t11]; grind
-    have s22 : Symm t22 := by intro μ ν; simp only [t22]; grind
+    have s11 : Symm t11 := symm_diagonal_unit 1
+    have s22 : Symm t22 := symm_diagonal_unit 2
     have p := H (unit 1) t22 t11 s22 s11
     rw [pair_fieldEq _ _ _ _ _ _ _ _ s11, pair_fieldEq _ _ _ _ _ _ _ _ s22] at p
     have v1 : pair t11 t22 = 0 := by decide
@@ -279,7 +285,12 @@ theorem fair_reciprocal_iff (a b c d e : Int) :
     ((∀ k ξ μ ν, fieldEq a b c d e k (slide k ξ) μ ν = 0) ∧
       (∀ k h h', Symm h → Symm h' → pair h' (fieldEq a b c d e k h) = pair h (fieldEq a b c d e k h'))) ↔
       b = -a ∧ c = a ∧ d = -a ∧ e = a := by
-  rw [fair_iff, reciprocal_iff]; omega
+  rw [fair_iff, reciprocal_iff]
+  constructor
+  · rintro ⟨⟨h1, h2, h3⟩, h4⟩
+    exact ⟨h1, h2, by constructive_linarith, by constructive_linarith⟩
+  · rintro ⟨h1, h2, h3, h4⟩
+    exact ⟨⟨h1, h2, by constructive_linarith⟩, by constructive_linarith⟩
 
 /-- **Energy and momentum kept, derived.** For the fair and reciprocal field equation, any source T it equals has
 no divergence, for every wave and every ruler table: the source keeps its energy and momentum because the equation
