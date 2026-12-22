@@ -2808,10 +2808,90 @@ meets the Kummer leash's range (shaded) with a little overlap.
   the 0.90 that sin η supplies (Jordan's inequality again). Further below, the far wave's e^(−|ps|/√2) wins outright
   over simple size bounds for n and φ. So, for 1 < p ≤ 1.2, F has no zero with Im s ≤ 0, and G has only real zeros:
   the theorem itself at those p, by one argument, with c_k > 0 no longer needed for the logic, only for the
-  picture. Status: proved on paper except one constant, the derivative bound, whose two norms are evaluated by
-  quadrature (ten times the room needed). Open: that constant by hand, and stretching both pointwise facts from 1.2
+  picture. Status: proved on paper; the derivative constant is now bounded by hand too, 0.478 against 0.900 (CF10).
+  Open: stretching both pointwise facts from 1.2
   to 1.33, where the hand-located size bound starts, so the circles can drop out (keeping the near end's A term
   reaches about 1.38 numerically).
+
+#### The rule for 1 < p ≤ 6/5, one proof from start to finish (Dec 22)
+
+This collects the argument above in one place so it can be checked without the numbered notes. Fix 1 < p ≤ 6/5,
+a = p and δ = p − 1, so 0 < δ ≤ 1/5.
+
+*Claim.* G(s) = ∫₀¹ (1 − xᵖ)^p cos(sx) dx has only real zeros.
+
+*Reduction.* Let X have density g(x) = p²x^(p−1)(1 − xᵖ)^δ on (0, 1) and F(w) = E[e^(iwX)]. One integration by
+parts gives s·G(s) = Im F(s) up to a positive constant, and by the Hermite–Biehler theorem in Levin's form it is
+enough that F has no zero with Im w ≤ 0. Since g is real, F(−w̄) is the conjugate of F(w), so it is enough to take
+Re w ≥ 0.
+
+*Step 1, the first half-turn.* Write w = u − iv with v ≥ 0. Then Im F(w) = E[e^(vX) sin(uX)] > 0 for 0 < u ≤ π,
+because 0 < uX < π, and F(−iv) = E[e^(vX)] > 0. So there is no zero with 0 ≤ Re w ≤ π.
+
+*Step 2, the two ends.* For Re w > 0, move the path [0, 1] onto the two vertical rays x = iy and x = 1 + iy (y ≥ 0).
+Cauchy's theorem allows this: the only singularities of g, where xᵖ = 1, other than x = 1 lie at angles 2πj/p,
+which are past π/2 for p < 4. Factor each end's weight around its leading power,
+g(iy) = p²(iy)^(p−1)·w_F(y)^δ and g(1 + iy) = p²(−ipy)^δ·w_N(y)^δ, with w_F(y) = 1 − (iy)^p and
+w_N(y) = (1 + iy)·((1 + iy)^p − 1)/(ipy). Using ∫₀^∞ y^(p−1) e^(−wy) dy = Γ(p) w^(−p), F becomes the sum of two
+terms whose sizes have ratio e^(−Im w)·p^δ·|n|/|φ|. Here n and φ are the averages of w_N^δ and w_F^δ over a
+Gamma(p) variable Y with rate w. If w = r·e^(−iη) with 0 ≤ η < π/2, turning the variable to Y = T·e^(iη) makes
+these honest averages over T ~ Gamma(p, rate r), of the two factors continued along the ray at angle η. So F(w) = 0
+needs
+
+  M(w) = δ ln p + ln|n| − ln|φ| + r sin η = 0.
+
+*Step 3, two facts about the factors.* For y on the ray at angle η ≤ π/4, write a = iy. The near factor's turn
+lies between 0 and p times that of 1 + a. Its stretch lies between (cos η)^p cos(3πδ/8) and (1 + |y|)^p, because
+w_N = (1 + a)·q with q the average over u ∈ [0, 1] of (1 + ua)^δ, each of length at least cos η, with turns in a
+range of width below 3πδ/4. The far factor 1 − (iy)^p has real part at least 1. On the real line (η = 0), with
+β = arctan t, the stretch bound improves to ln|w_N| ≥ ln(cos(δβ/2)/cos β) ≥ 0.
+
+*Step 4, the real line.* Let c = sin(πδ/2). For every t > 0:
+(i) Re w_N(t)^δ ≥ 1, and
+(ii) Re w_N(t)^δ − (1 + 2c·t^p + t^(2p))^(δ/2) + δc·t^p ≥ 0.
+(i) follows from e^x ≥ 1 + x, cos x ≥ 1 − x²/2 and −ln cos y ≤ (2/π)y² (for y ≤ π/4) once
+(1 − δ²/π)(1 − δ²p²π²/8) ≥ δp², which holds up to p = 1.3619. (ii) follows from the same three, Bernoulli's
+inequality and Jordan's inequality β ≤ (π/2)·sin β. They reduce it to H ≥ δ²K for an elementary K; K moves the
+wrong way as δ grows (for t ≥ 1 after dividing by t^δ), so its sign at δ = 1/5 decides it. Below t = 1, K's worst
+point is in closed form and leaves 1.2098 against 0.9941. Above t = 1, K comes down to a quadratic, with
+(2 − s)²(1 + s²) ≤ 4 − 2s on [0, 1], whose top is 1.2830 against 1.3906. Averaging (i) and (ii) over T, and using
+|φ| ≤ E|w_F|^δ and |n| ≥ Re n ≥ 1, gives
+
+  ln|n| − ln|φ| ≥ −δc·Γ(2p)/(Γ(p)·r^p).
+
+At r ≥ π this is more than −δ ln p, because c·Γ(2p)/(Γ(p)·π^p·ln p) ≤ 0.81 < 1 (with c ≤ πδ/2,
+ln p ≥ δ/p and Γ(2p)/Γ(p) ≤ Γ(12/5)/Γ(6/5)). So M > 0 on the real ray r ≥ π.
+
+*Step 5, just below the line (0 < η ≤ π/4).* Let g = ln n − ln φ, analytic there because |n| ≥ 0.7726 and
+|φ| ≥ 0.9511 (from Step 3's turns). Differentiating the average gives n′ = E[(p − rT)(W_N − 1)]/w, and the same for
+φ. Cauchy–Schwarz then gives |g′| ≤ (√p/r)(‖W_N − 1‖/|n| + ‖W_F − 1‖/|φ|). Bounding |W − 1| ≤ |ln W|·e^(|ln W|)
+with Step 3, and evaluating the Gamma moments E[T^k e^(cT)] at the worst corner (p = 6/5, r = π), gives
+|g′| ≤ 0.478. Along the arc from r to r·e^(−iη),
+
+  M(w) ≥ M(r) − rη·0.478 + r sin η ≥ M(r) + rη(2√2/π − 0.478) > 0,
+
+using sin η ≥ (2√2/π)η for η ≤ π/4 (Jordan's inequality on the eighth turn).
+
+*Step 6, deep below (π/4 ≤ η < π/2).* Here Re w ≥ π gives r ≥ π√2 and cos η ≥ π/r. Step 3's argument, with turns
+now in a range of width below πδ and the near factor's total turn below pπ, gives
+|n| ≥ 0.72·(π/r)^(2δ) and |φ| ≤ 1 + δΓ(2p)/(Γ(p)r^p) (Bernoulli), against the factor e^(−r sin η) ≤ e^(−r/√2).
+The log of the ratio rises in r for r > 0.57 and is positive at r = π√2. So M > 0.
+
+*Conclusion.* F has no zero with Im w ≤ 0, so G has only real zeros, for every 1 < p ≤ 6/5. ∎
+
+*What it cites rather than derives.* Each of these is classical, but none is derived in this repo yet:
+- the Hermite–Biehler theorem in Levin's form;
+- Cauchy's theorem, for turning the paths;
+- Euler's Gamma integral at a complex rate, ∫₀^∞ y^(p−1) e^(−wy) dy = Γ(p)w^(−p), and the numerical values of Γ at
+  6/5, 12/5, 18/5 and 24/5 used in the closing numbers;
+- that Γ(2p)/Γ(p) increases with p (from 2ψ(2p) > ψ(p));
+- the Cauchy–Schwarz inequality.
+
+The rest is derived on this page: the half-turn fact, the two-end split, and the turn and stretch facts. So are the
+elementary inequalities, each a line of calculus: e^x ≥ 1 + x, cos x ≥ 1 − x²/2, Bernoulli's inequality, Jordan's
+inequality, the chord bounds for tan and arctan, and |e^z − 1| ≤ |z|e^(|z|). The closing numbers are evaluated from
+closed forms, and the script prints them (`corner_floor.py`, CF8 to CF10). None of it is in Lean. An independent
+check of Steps 5 and 6 is still to come.
   ![The path pinned by boxes](figures/fig62-lee-yang-bent-ray-boxes.png)
 
   *Figure 62.* The steepest path at p = a = 2 and s = 2.41, the worst s, traced (solid) with the hand boxes at nine

@@ -81,12 +81,16 @@ CF10 no zero anywhere in the closed lower half-plane for 1 < p <= 1.2 (Dec 22): 
          minus the change of ln|n/phi| along the arc, at most |sigma| eta sup|g'|; and |g'| <= (sqrt p/|sigma|)
          (||W_N - 1||/|n| + ||W_F - 1||/|phi|) by writing n' = E[(p - |sigma|T)(W - 1)]/sigma and Cauchy-Schwarz, with
          |n| >= 0.72 and |phi| >= 0.80 from the turn of each factor. Printed: sup of that bound, about 0.09 against
-         2 sqrt 2/pi = 0.90 (the two norms evaluated by quadrature: numerical, with ten times the room needed).
+         2 sqrt 2/pi = 0.90 (the two norms evaluated by quadrature). By hand (paper): |e^z - 1| <= |z| e^|z|,
+         |ln W_N|/delta <= (1 + sqrt 2) p t + 0.444 (stretch between (cos eta)^p cos(3 pi delta/8) and (1 + t)^p, turn at
+         most p sqrt 2 t), |ln W_F|/delta <= 2 t^p, Bernoulli, and the Gamma moments E[T^k e^{cT}] give the norms 0.783
+         and 0.340 at the worst corner (p = 1.2, |sigma| = pi), with |n| >= 0.7726 and |phi| >= 0.9511 (the far factor's
+         real part is at least 1), so |g'| <= 0.478 < 0.900. Every piece grows with p and shrinks with |sigma|.
        eta >= pi/4: |n| >= 0.72 (pi/|sigma|)^(2 delta) (|1 + ua| >= cos eta >= pi/|sigma| on the ray) and
          |phi| <= 1 + delta Gamma(2p)/(Gamma(p)|sigma|^p) (Bernoulli), against e^{-|sigma|/sqrt 2}: the log of the
          ratio rises in |sigma| past 0.57 and is positive at pi sqrt 2 (paper; printed: the smallest margin).
      With CF7-CF9 this closes the corner for 1 < p <= 1.2: F has no zero with Im s <= 0, so G has only real zeros there,
-     up to the one numerical constant above. Not yet: that constant by hand, and p from 1.2 to 1.33.
+     on paper (the constant now by hand too). Not yet: p from 1.2 to 1.33.
 The floor is derived on paper to first order and checked numerically; it is PROVED (on paper) in the limit p -> 1 for
 every k (CF5); for p > 1 it rests on CF6's Q >= 0, which is checked, not proved, and on S's tiny tilt off the real
 axis, which CF6 ignores. Past p = 3, cos(pi p/2) turns positive and the correction lifts instead of lowering:
@@ -248,3 +252,7 @@ if __name__ == "__main__":
     print("CF10 sup |g'| bound over p <= 1.2, |sigma| >= pi, eta <= pi/4: %.4f (needs < %.4f)" % (sup, 2*mp.sqrt(2)/mp.pi))
     P = mp.mpf('1.2'); d = P - 1
     print("     eta >= pi/4 at p = 1.2: smallest margin over |sigma| >= pi sqrt 2: %.4f" % min(mp.mpf('0.72')*(mp.pi/s)**(2*d) - P**(-d)*mp.exp(-s/mp.sqrt(2))*(1 + d*mp.gamma(2*P)/(mp.gamma(P)*s**P)) for s in [mp.pi*mp.sqrt(2)*mp.mpf('1.05')**i for i in range(120)]))
+    lo = -(P*mp.log(mp.cos(mp.pi/4)) + mp.log(mp.cos(d*3*mp.pi/8))); Ac = (1 + mp.sqrt(2))*P; cc = 2*d*Ac; r = mp.pi
+    Mo = lambda k: (r/(r - cc))**P*mp.gamma(P + k)/(mp.gamma(P)*(r - cc)**k); Et = lambda q: mp.gamma(P + q)/(mp.gamma(P)*r**q)
+    nN = mp.sqrt(d**2*mp.exp(2*d*lo)*(Ac*Ac*Mo(2) + 2*Ac*lo*Mo(1) + lo*lo*Mo(0))); nF = mp.sqrt(d**2*4*(Et(2*P) + 2*d*Et(3*P))*mp.exp(d*mp.pi))
+    print("     by hand at p = 1.2, |sigma| = pi: norms %.3f and %.3f, |n| >= %.4f, |phi| >= %.4f, so |g'| <= %.3f" % (nN, nF, mp.exp(-d*lo)*mp.cos(d*P*3*mp.pi/4), mp.cos(d*mp.pi/2), mp.sqrt(P)/r*(nN/(mp.exp(-d*lo)*mp.cos(d*P*3*mp.pi/4)) + nF/mp.cos(d*mp.pi/2))))
