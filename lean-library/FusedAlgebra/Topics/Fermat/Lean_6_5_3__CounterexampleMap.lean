@@ -103,7 +103,7 @@ theorem frey_j_denominator {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd 
 
 /-- An odd prime does not divide 256 (so it can be cancelled from 256·Δ). -/
 theorem odd_prime_coprime_256 {q : Nat} (hq : IsPrime q) (h2 : q ≠ 2) : Nat.Coprime q 256 :=
-  Nat.Coprime.pow_right 8 (odd_prime_coprime_two hq h2)
+  WholeNumberFacts.Coprime.pow_right 8 (odd_prime_coprime_two hq h2)
 
 /-- B1. With A odd and 32 ∣ B, a prime divides Δ exactly when it divides ABC. Because the
     curve is semistable (FreyPieces 3e), its conductor is the product of these primes,
@@ -134,7 +134,7 @@ theorem frey_bad_primes {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (h
         rw [hD]; exact Int.dvd_trans h ⟨A * B * C, by constructive_arith⟩
       rw [← Int.natAbs_dvd_natAbs, Int.natAbs_mul] at h'
       simp only [Int.natAbs_natCast] at h'
-      have := Nat.Coprime.dvd_of_dvd_mul_left hc h'
+      have := WholeNumberFacts.Coprime.dvd_of_dvd_mul_left hc h'
       rw [← Int.natAbs_dvd_natAbs]; simpa using this
 
 /-! ## C. The exponent of 2, and why 2 is the prime that stays in the level -/
@@ -261,12 +261,12 @@ theorem germain_residues :
   -- LIBRARY: core Lean has no Decidable instance for this nested bounded ∀, so the table is
   -- checked as a Bool over List.range 11 and read back; the statement is unchanged.
   have hc : ((List.range 11).all fun r => (List.range 11).all fun s => (List.range 11).all fun t =>
-      ((r ^ 5 + s ^ 5) % 11 != t ^ 5 % 11) || r == 0 || s == 0 || t == 0) = true := by decide +kernel
+      decide ((r ^ 5 + s ^ 5) % 11 ≠ t ^ 5 % 11 ∨ r = 0 ∨ s = 0 ∨ t = 0)) = true := by decide +kernel
   intro r hr s hs t ht he
   simp only [List.all_eq_true, List.mem_range] at hc
-  have := hc r hr s hs t ht
-  simp only [Bool.or_eq_true, bne_iff_ne, ne_eq, beq_iff_eq] at this
-  omega
+  rcases of_decide_eq_true (hc r hr s hs t ht) with h | h
+  · exact absurd he h
+  · exact h
 
 /-- F2b. Sophie Germain's auxiliary prime for p = 5: x⁵ + y⁵ = z⁵ forces 11 ∣ x, y or z.
     This pushes divisibility around (it is how case I is proved) but can never contradict:
@@ -301,9 +301,9 @@ theorem explicit_abc_kills {a b c p : Nat} (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : a
     exact Nat.mul_lt_mul_of_lt_of_le h3 (Nat.le_of_lt h3) (by
       have : 1 ≤ c * c * c := Nat.mul_pos (Nat.mul_pos (by constructive_linarith_cases) (by constructive_linarith_cases)) (by constructive_linarith_cases)
       constructive_linarith_cases)
-  apply Classical.byContradiction
+  apply Decidable.byContradiction
   intro hp
-  have : c ^ 6 ≤ c ^ p := Nat.pow_le_pow_right (by omega) (by omega)
+  have : c ^ 6 ≤ c ^ p := Nat.pow_le_pow_right (by constructive_linarith_cases) (Nat.not_lt.mp hp)
   constructive_linarith_cases
 
 /-- F4a. Squares mod 5 are 0, 1, 4. -/
@@ -312,8 +312,13 @@ theorem sq_mod_five (x : Int) : (x * x) % 5 = 0 ∨ (x * x) % 5 = 1 ∨ (x * x) 
   have h0 : 0 ≤ x % 5 := Int.emod_nonneg x (by decide)
   have h1 : x % 5 < 5 := Int.emod_lt_of_pos x (by decide)
   generalize x % 5 = r at h0 h1 ⊢
-  have : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4 := by omega
-  rcases this with rfl | rfl | rfl | rfl | rfl <;> omega
+  have key : ∀ m : Nat, m < 5 →
+      ((m : Int) * (m : Int)) % 5 = 0 ∨ ((m : Int) * (m : Int)) % 5 = 1 ∨ ((m : Int) * (m : Int)) % 5 = 4 := by
+    decide
+  have hn : ((r.toNat : Nat) : Int) = r := Int.toNat_of_nonneg h0
+  have hlt : r.toNat < 5 := Int.ofNat_lt.mp (by rw [hn]; exact h1)
+  have := key _ hlt
+  rw [hn] at this; exact this
 
 /-- F4b. Lamé's gap (1847): in Z[√−5] nothing has norm x² + 5y² equal to 2 or 3, so 2 and 3
     are irreducible there, yet 6 = 2·3 has the second factorisation (1 + √−5)(1 − √−5).
@@ -323,7 +328,10 @@ theorem no_norm_two_three (x y : Int) : x ^ 2 + 5 * y ^ 2 ≠ 2 ∧ x ^ 2 + 5 * 
   have key := sq_mod_five x
   have e : x ^ 2 + 5 * y ^ 2 = x * x + 5 * (y * y) := by constructive_arith
   rw [e]
-  constructor <;> intro h <;> omega
+  have hm : ∀ c : Int, x * x + 5 * (y * y) = c → (x * x) % 5 = c % 5 := fun c hc => by
+    rw [← hc, Int.add_mul_emod_self_left]
+  constructor <;> intro h <;> have hc := hm _ h <;> rcases key with k | k | k <;> rw [k] at hc <;>
+    exact absurd hc (by decide)
 
 /-- Multiplication in Z[√−5] on pairs (a, b) = a + b√−5. -/
 def zmul (x y : Int × Int) : Int × Int := (x.1 * y.1 - 5 * x.2 * y.2, x.1 * y.2 + x.2 * y.1)

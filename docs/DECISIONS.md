@@ -97,7 +97,10 @@ within each group last. Changes to the axioms and core results have their own lo
   Mathlib; `#check_real_free` checks every build ([REAL-FREE.md](REAL-FREE.md)).
 - **No choice** (Dec 17, 2026). Everything in Root Composition is to be constructive; no new declaration may reach
   `Classical.choice`, and the to-do list only shrinks ([CHOICE-FREE.md](CHOICE-FREE.md)). The project's own reals are
-  called constructive reals (Dec 18, 2026).
+  called constructive reals (Dec 18, 2026). Since Dec 22, 2026 the rule is plain: the to-do list is empty, so no
+  declaration in the core library may reach choice and there is no list of exceptions. Reason: the last uses were
+  rewritten, and two unused declarations about core Lean's `Rat` were removed by the maintainer's decision; a list
+  that can only be empty adds nothing.
 - **Cached values** (Dec 12, 2026). A concrete value another proof needs is stated once as a `cached_` theorem
   ([CACHED-VALUES.md](CACHED-VALUES.md)).
 - **Linters** (Dec 17, 2026). Four extra checks run as warnings only ([LINTERS.md](LINTERS.md)); none becomes a build

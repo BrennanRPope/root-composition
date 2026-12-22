@@ -9,6 +9,104 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 21, 2026
+
+### A coordinate as a constructed path
+
+- *The hunch (untested):* a coordinate can be a constructed path, not only a place. The starting picture is a nested
+  board address (quadrant, then subquadrant, then square: a quadtree or Z-order address), carried over to polar form:
+  go down a ray, bend, walk on.
+- *Context:* page 0.1.9 already draws the aggregate as a walk of turns in the plane of pairs and keeps three records of
+  a composed value (bag, list, tree); see [0.1.9](../topics/0__trunk/0_1_9__aggregate/README.md#each-operation-beside-its-picture).
+  This hunch reads the same fold as an address *(guess: the aggregate seemed a natural fit for a fractal address in
+  polar form)*.
+- *What the operation says:* a ∘ₖ b = a + (1 + k·a)·b, so the running aggregate of a₁, …, aₙ is a chain of rays: ray
+  j is aⱼ with the lifts of the steps before it applied first, (1 + k·a₁)⋯(1 + k·aⱼ₋₁)·aⱼ, and the value is the sum
+  of the rays. Each step is stretched and turned by the path so far. Checked by exact computation on random rational
+  inputs, including quaternions, where the earlier lifts must stand on the left (on the right the identity fails);
+  not yet a Lean theorem. The lift of the whole path, 1 + k·(value), is the product of the step lifts.
+- *Reading:* the path is the record and the place is its endpoint; many paths share a place (the bag and list levels
+  forget which); the undo takes off the last ray. A nested base address is the special case where the scale per level
+  is fixed and only the digit varies; both are chains of affine steps, an offset and a scale.
+- *Open:* which finite step sets give fractal sets of addresses, and whether every place gets a path.
+- *Tested (Dec 21, 2026):* steps on one dial whose lift halves and quarter-turns: the 64 three-step paths reach only
+  4 places, since a place keeps only the total stretch and turn (the collapse of
+  [1.5.5](../topics/1__dials/1_5_5__fractals-through-the-operation/README.md)). Steps that carry a place and a stretch
+  separately reach all 64 squares of the board, one each, and the undo of the last step takes back its ray; such steps
+  are the operation itself on 2 × 2 matrices with a zero bottom row, for every dial k ≠ 0 (Lean:
+  `rowMatrix_circK_entries`, `rowMatrix_circK_affine`, and back, `rowMatrix_of_affineStep`, which needs k to have an
+  inverse): they are the affine maps x ↦ m·x + b of the line, and those whose stretch has an undo form the affine group. A quarter-turn bend at
+  each level reaches the same 64 squares by other paths; an eighth-turn bend with half the area per level and two
+  places gives the twin dragon (all 16384 places at 14 levels distinct, checked exactly). Known: the affine group as
+  matrices, iterated function systems, and the twin dragon as the number system in base 1 − i (a complex base).
+- *Known:* quadtree and Z-order addresses, number systems in a complex base and iterated function systems all build
+  places from chains of affine steps; the reading of the operation's fold as such an address is a reframing.
+
+### The aggregate as a word
+
+- *The conjecture:* the aggregate is almost the same thing as a word, and a topological idea (paths that can be
+  shrunk) could be derived from the operation.
+- *Context:* the list record of [0.1.9](../topics/0__trunk/0_1_9__aggregate/README.md) is the free monoid, and the
+  undo is core result 2.12; letting a step cancel against its undo is the move from monoid to group.
+- *Tried:* words in generators read forwards or backwards; a stack that cancels a letter against its undo
+  as it goes (`reduceWord`). Lean, choice-free: two words are equal up to removing or inserting a step next to its undo
+  exactly when they reduce to the same word (`cancelEquiv_iff_reduceWord_eq`), and when every generator has a
+  two-sided undo the aggregate does not change (`wordValue_eq_of_cancelEquiv`; on dial k, `chain` of the letters).
+  Generators with no undo (on the wall) can't be read backwards, so they stay out of the words.
+- *How it came out:* the normal form holds; drawn as a path, a step and its undo walk out and back to the same point.
+  Over commuting numbers the aggregate ignores order, so it forgets more than the word does: a b a⁻ b⁻ aggregates to 0 but is
+  already reduced. The word is the record; the aggregate is its value.
+- *Known:* reduced words as the normal form of the free group are standard; the reading of the operation's fold as a
+  word's value is a reframing.
+- *Next, tried:* loops on a finite complex (points, edges, filled triangles) as words of edges, with a second move that
+  removes a filled triangle's boundary. Lean, choice-free: the moves respect joining, every loop joined with its
+  reverse shrinks to nothing, and a flat rule (each filled triangle's boundary aggregates to zero) gives every class
+  one aggregate (`wordValue_eq_of_edgeHomotopic`). So the loop round a hollow triangle can't be shrunk
+  (`hollowLoop_not_shrinkable`), and shrinks once the triangle is filled. This is the edge-path group of the complex,
+  standard combinatorial topology. Not yet shown: that it matches the fundamental group of the space the complex
+  draws (that needs the space and continuous paths, or a finite stand-in for them), and the link to the winding-number
+  proofs.
+- *Which dials:* over commuting numbers the operation ignores order on every dial, so the aggregate sees a loop only up to reordering: enough
+  round one hole, blind to the loop a·b·a⁻·b⁻ round two holes, which it sends to zero whatever the values
+  (`wordValue_circK_commutatorLoop`) though that word is already reduced. Mixed dials (two-number steps, the affine
+  maps) still miss a commutator of commutators, since that group is solvable (known). The operation on 2 × 2
+  whole-number matrices keeps order: with lifts [[1, 2], [0, 1]] and [[1, 0], [2, 1]] the commutator loop gets a nonzero
+  value, so it can't be shrunk (`commutatorLoop_not_shrinkable`); this is still one dial, k = 1, on numbers that don't commute. Those two matrices generate a free group (known, the
+  ping-pong argument), so that setting loses no loop on the figure eight; that general fact is credited here, not
+  proved.
+
+### A family of topologies, one per dial setting
+
+- *The conjecture:* topology may come in a family, one kind at one setting of the dial and another kind at another.
+- *Context:* the loops work showed that which loops the aggregate can tell apart depends on whether the numbers
+  commute; knots were the next test.
+- *Tried:* colour each arc of a knot diagram; at a crossing the under-arc turns about the over-arc,
+  c = t·a + (1 − t)·b, which is the operation on the dial whose wall sits at b (`crossing_is_circK`). The trefoil's
+  condition is proved both ways (`trefoil_colouring_iff`: two colours exactly when t² − t + 1 = 0). Computed exactly
+  for the trefoil, figure eight, 5₁ and 5₂: two colours exist only at the zeros of the Alexander polynomial
+  (t² − t + 1, t² − 3t + 1, t⁴ − t³ + t² − t + 1, 2t² − 3t + 2); the unknot (polynomial 1) has none.
+- *How it came out:* for the knots whose polynomial is quadratic, the polynomial is the operation's own number system
+  ε² = kε − d with determinant dial d = 1 and trace dial k equal to the middle coefficient over the end one. The wall
+  k² = 4d sorts them as in [1.8.2](../topics/1__dials/1_8_2__entropy-topology/README.md), item 3: the trefoil
+  (k = 1) and 5₂ (k = 3/2) are elliptic, their settings turns on the unit circle; the figure eight (k = 3) is
+  hyperbolic, its settings two real stretches. 5₁'s settings are tenth roots of unity, on the circle. Misses: this
+  sees nothing of a knot with Alexander polynomial 1 (some nontrivial knots have it), and knots with equal
+  polynomials, such as the square and granny knots, are not told apart.
+- *Known:* colourings by affine maps and their link to the Alexander polynomial are classical, and for fibred knots of
+  genus one the polynomial is the characteristic polynomial of the monodromy, whose kind (periodic for the trefoil,
+  Anosov for the figure eight) matches the elliptic/hyperbolic split; the dial reading is a reframing.
+- *Longer knots (method and list fixed first):* every knot polynomial reads the same both ways, so it is t^n times a
+  polynomial P in the trace s = t + 1/t (Lean, one proof for every length: `palindromePoly_eq_trace`, with each side
+  read by the Lucas sequence of the trace, `pow_add_pow_eq_trace_lucas`). Each zero of P is one setting of the trace dial with d = 1. For every prime knot up to seven
+  crossings, counted exactly: settings with |s| < 2 are turns on the circle, |s| > 2 real stretches, and non-real s
+  neither. 5₁, 7₁, 7₃, 7₅ have only turns (two, three, two, two); 4₁ and 6₁ only stretches; 6₂ and 7₆ one of each;
+  6₃ and 7₇ have a pair of settings that are neither (s² − 3s + 3 and s² − 5s + 7 have no real zero). No setting
+  falls on the wall |s| = 2: the walls are the polynomial's values at t = 1 and t = −1 (`traceForm_two`,
+  `palindromePoly_neg_one`), which for a knot are ±1 and an odd number (known facts about knots). The settings are
+  computed exactly, not proved; the knot colourings and the Alexander polynomial are known math, and the dial reading
+  is what the operation adds. The pairs that are neither (6₃, 7₇) are recorded as a lead. The Conway knot (polynomial 1)
+  has no settings at all.
+
 ## Dec 20, 2026
 
 ### Leptons on the surface of a sphere

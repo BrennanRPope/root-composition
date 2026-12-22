@@ -150,7 +150,8 @@ theorem rpow_neg (a : R) (n : Nat) : rpow (-a) n = rpow (-1 : R) n * rpow a n :=
 theorem nilpotent_quasi_inverse (a : R) (n : Nat) (h : rpow a (n + 1) = 0) :
     a ◯ₒ nsum a n = 0 ∧ nsum a n ◯ₒ a = 0 := by
   have z : rpow (-a) (n + 1) = 0 := by rw [rpow_neg, h]; constructive_arith
-  rw [neumann_miss, neumann_miss_right, z]; grind
+  rw [neumann_miss, neumann_miss_right, z]
+  exact ⟨by constructive_noncomm_ring, by constructive_noncomm_ring⟩
 
 /-- Square zero: the quasi-inverse is −a. -/
 theorem square_zero_qi (a : R) (h : a * a = 0) : a ◯ₒ (-a) = 0 := by

@@ -54,6 +54,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
 import FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces
 import FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace EntropyNoise
 
@@ -289,7 +290,7 @@ theorem bit_collision (p : Moves.Fraction) : (1 - p) * (1 - p) + p * p = (1 + (1
 /-- The n-fold fault pattern (a corner of the n-cube) has collision sum cⁿ, so its
     linear entropy climbs at weight −1: 1 − cⁿ = (1 − c)^{◯[−1] n}. -/
 theorem pattern_linear_entropy (c : Moves.Fraction) (n : Nat) : 1 - c ^ n = wpow (-1) (1 - c) n := by
-  rw [wpow_neg_one]; grind
+  rw [wpow_neg_one, show (1 : Moves.Fraction) - (1 - c) = c by constructive_ring]
 
 /-- The net channel after n stacked flips is purer than its fault pattern:
     ((1 + x)/2)ⁿ ≤ (1 + xⁿ)/2 for x = λ² in [0, 1]. -/

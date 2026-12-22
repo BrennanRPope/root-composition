@@ -184,6 +184,41 @@ def Poly.pow (p : Poly) : Nat → Poly
   | 0 => [(1, [])]
   | n + 1 => Poly.mul (Poly.pow p n) p
 
+/-- Compare two monomials exponent by exponent (lexicographic order; a list ends where its exponents are all 0). The
+    order only makes the normaliser fast: soundness never uses it. -/
+def Mon.cmp : Mon → Mon → Ordering
+  | [], [] => .eq
+  | [], _ :: _ => .lt
+  | _ :: _, [] => .gt
+  | a :: m, b :: n => if a < b then .lt else if b < a then .gt else Mon.cmp m n
+
+/-- Merge one term `t`, followed by the rest `p` of its list, into the list `q`, both in order; `rest` merges `p` into
+    what is left of `q`. Structural on `q`, so no well-founded recursion (which would bring in choice). -/
+def Poly.mergeInto (t : Term) (p : Poly) (rest : Poly → Poly) : Poly → Poly
+  | [] => t :: p
+  | u :: q =>
+    match Mon.cmp t.2 u.2 with
+    | .lt => t :: rest (u :: q)
+    | .gt => u :: Poly.mergeInto t p rest q
+    | .eq => if t.1 + u.1 = 0 then rest q else (t.1 + u.1, t.2) :: rest q
+
+/-- Add two ordered lists by merging them in one pass (equal monomials add their coefficients, and leave when these
+    cancel). On ordered lists this is linear in their lengths, where `Poly.add` puts each term in one at a time. -/
+def Poly.merge : Poly → Poly → Poly
+  | [], q => q
+  | t :: p, q => Poly.mergeInto t p (Poly.merge p) q
+
+/-- Multiply two ordered lists: each term of the first times the second (still in order, since the order respects
+    products), merged into the rest. -/
+def Poly.mulM : Poly → Poly → Poly
+  | [], _ => []
+  | t :: p, q => Poly.merge (q.map (Term.mul t)) (Poly.mulM p q)
+
+/-- p to the n, by merging products. -/
+def Poly.powM (p : Poly) : Nat → Poly
+  | 0 => [(1, [])]
+  | n + 1 => Poly.mulM (Poly.powM p n) p
+
 section MonSound
 universe u
 variable {α : Type u} [CommSemiring α]
@@ -322,6 +357,74 @@ theorem Poly.denote_pow (ρ : Nat → α) (p : Poly) (n : Nat) :
   | zero => rw [Semiring.pow_zero]; exact Poly.denote_one ρ
   | succ n ih => simp only [Poly.pow, Poly.denote_mul, ih, Semiring.pow_succ]
 
+/-- Monomials that compare equal are equal. -/
+theorem Mon.eq_of_cmp_eq : ∀ {m n : Mon}, Mon.cmp m n = .eq → m = n
+  | [], [], _ => rfl
+  | [], _ :: _, h => Ordering.noConfusion h
+  | _ :: _, [], h => Ordering.noConfusion h
+  | a :: m, b :: n, h => by
+    unfold Mon.cmp at h
+    by_cases hab : a < b
+    · rw [if_pos hab] at h; exact Ordering.noConfusion h
+    · rw [if_neg hab] at h
+      by_cases hba : b < a
+      · rw [if_pos hba] at h; exact Ordering.noConfusion h
+      · rw [if_neg hba] at h
+        rw [Nat.le_antisymm (Nat.le_of_not_lt hba) (Nat.le_of_not_lt hab), Mon.eq_of_cmp_eq h]
+
+theorem Poly.denote_mergeInto (ρ : Nat → α) (t : Term) (p : Poly) (rest : Poly → Poly)
+    (hrest : ∀ q, Poly.denote ρ (rest q) = Poly.denote ρ p + Poly.denote ρ q) (q : Poly) :
+    Poly.denote ρ (Poly.mergeInto t p rest q) = Term.denote ρ t + (Poly.denote ρ p + Poly.denote ρ q) := by
+  obtain ⟨c, m⟩ := t
+  induction q with
+  | nil => simp only [Poly.mergeInto, Poly.denote, Semiring.add_zero]
+  | cons u q ih =>
+    obtain ⟨d, n⟩ := u
+    cases hc : Mon.cmp m n with
+    | lt => simp only [Poly.mergeInto, hc, Poly.denote, hrest]
+    | gt =>
+      simp only [Poly.mergeInto, hc, Poly.denote, ih]
+      rw [OrderedFieldFacts.add_left_comm (Term.denote ρ (d, n)),
+        OrderedFieldFacts.add_left_comm (Term.denote ρ (d, n))]
+    | eq =>
+      have hmn := Mon.eq_of_cmp_eq hc
+      subst hmn
+      have hsum : Term.denote ρ (c, m) + Term.denote ρ (d, m) = ((c + d : Int) : α) * Mon.denote ρ 0 m := by
+        simp only [Term.denote]; rw [OrderedFieldFacts.intCast_add, Semiring.right_distrib]
+      have hre : Term.denote ρ (c, m) + (Poly.denote ρ p + Poly.denote ρ (((d, m) : Term) :: q))
+          = Poly.denote ρ p + (((c + d : Int) : α) * Mon.denote ρ 0 m + Poly.denote ρ q) := by
+        simp only [Poly.denote]
+        rw [OrderedFieldFacts.add_left_comm (Term.denote ρ (c, m)), ← Semiring.add_assoc (Term.denote ρ (c, m)), hsum]
+      rw [hre]
+      simp only [Poly.mergeInto, hc]
+      split
+      · rename_i hz
+        rw [hz, Ring.intCast_zero, Semiring.zero_mul, OrderedFieldFacts.zero_add, ← hrest]
+      · simp only [Poly.denote, Term.denote, hrest]
+        exact OrderedFieldFacts.add_left_comm _ _ _
+
+theorem Poly.denote_merge (ρ : Nat → α) (p q : Poly) :
+    Poly.denote ρ (Poly.merge p q) = Poly.denote ρ p + Poly.denote ρ q := by
+  induction p generalizing q with
+  | nil => simp only [Poly.merge, Poly.denote, OrderedFieldFacts.zero_add]
+  | cons t p ih =>
+    simp only [Poly.merge]
+    rw [Poly.denote_mergeInto ρ t p (Poly.merge p) ih q]
+    simp only [Poly.denote, Semiring.add_assoc]
+
+theorem Poly.denote_mulM (ρ : Nat → α) (p q : Poly) :
+    Poly.denote ρ (Poly.mulM p q) = Poly.denote ρ p * Poly.denote ρ q := by
+  induction p with
+  | nil => simp only [Poly.mulM, Poly.denote, Semiring.zero_mul]
+  | cons t p ih =>
+    simp only [Poly.mulM, Poly.denote_merge, Poly.denote_map_mul, ih, Poly.denote, Semiring.right_distrib]
+
+theorem Poly.denote_powM (ρ : Nat → α) (p : Poly) (n : Nat) :
+    Poly.denote ρ (Poly.powM p n) = Poly.denote ρ p ^ n := by
+  induction n with
+  | zero => rw [Semiring.pow_zero]; exact Poly.denote_one ρ
+  | succ n ih => simp only [Poly.powM, Poly.denote_mulM, ih, Semiring.pow_succ]
+
 end Sound
 
 /-! ## 3. The normaliser and the check -/
@@ -330,14 +433,14 @@ end Sound
 def RExpr.toPoly : RExpr → Poly
   | .atom i => [(1, Mon.atom i)]
   | .num n => Poly.ofNat n
-  | .add a b => Poly.add a.toPoly b.toPoly
-  | .mul a b => Poly.mul a.toPoly b.toPoly
+  | .add a b => Poly.merge a.toPoly b.toPoly
+  | .mul a b => Poly.mulM a.toPoly b.toPoly
   | .neg a => Poly.neg a.toPoly
-  | .sub a b => Poly.add a.toPoly (Poly.neg b.toPoly)
-  | .pow a n => Poly.pow a.toPoly n
+  | .sub a b => Poly.merge a.toPoly (Poly.neg b.toPoly)
+  | .pow a n => Poly.powM a.toPoly n
 
 /-- The check: the left bag with the right bag's signs turned over cancels to nothing. -/
-def RExpr.check (a b : RExpr) : Bool := (Poly.add a.toPoly (Poly.neg b.toPoly)).isEmpty
+def RExpr.check (a b : RExpr) : Bool := (Poly.merge a.toPoly (Poly.neg b.toPoly)).isEmpty
 
 section Check
 universe u
@@ -350,24 +453,24 @@ theorem RExpr.denote_toPoly (ρ : Nat → α) (e : RExpr) : Poly.denote ρ e.toP
       Nat.zero_add, Semiring.add_zero]
     rw [Ring.intCast_one, Semiring.one_mul]
   | num n => exact Poly.denote_ofNat ρ n
-  | add a b iha ihb => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_add, iha, ihb]
-  | mul a b iha ihb => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_mul, iha, ihb]
+  | add a b iha ihb => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_merge, iha, ihb]
+  | mul a b iha ihb => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_mulM, iha, ihb]
   | neg a iha => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_neg, iha]
   | sub a b iha ihb =>
-    simp only [RExpr.toPoly, RExpr.denote, Poly.denote_add, Poly.denote_neg, iha, ihb, Ring.sub_eq_add_neg]
-  | pow a n iha => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_pow, iha]
+    simp only [RExpr.toPoly, RExpr.denote, Poly.denote_merge, Poly.denote_neg, iha, ihb, Ring.sub_eq_add_neg]
+  | pow a n iha => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_powM, iha]
 
 /-- **Soundness**: when the check passes, the two trees mean the same thing in every commutative ring. -/
 theorem RExpr.eq_of_check (ρ : Nat → α) (a b : RExpr) (h : RExpr.check a b = true) :
     a.denote ρ = b.denote ρ := by
-  have hnil : Poly.add a.toPoly (Poly.neg b.toPoly) = [] := by
+  have hnil : Poly.merge a.toPoly (Poly.neg b.toPoly) = [] := by
     unfold RExpr.check at h
     revert h
-    cases Poly.add a.toPoly (Poly.neg b.toPoly) with
+    cases Poly.merge a.toPoly (Poly.neg b.toPoly) with
     | nil => intro _; rfl
     | cons _ _ => intro h; exact Bool.noConfusion h
   have e := congrArg (Poly.denote ρ) hnil
-  rw [Poly.denote_add, Poly.denote_neg, RExpr.denote_toPoly, RExpr.denote_toPoly] at e
+  rw [Poly.denote_merge, Poly.denote_neg, RExpr.denote_toPoly, RExpr.denote_toPoly] at e
   exact OrderedFieldFacts.eq_of_sub_eq_zero e
 
 end Check
@@ -1175,6 +1278,23 @@ elab "constructive_ac" : tactic => withMainContext do
 theorem lin_contra {S k : Int} (h : 0 ≤ S) (e : S = k) (hk : decide (0 ≤ k) = false) : False :=
   of_decide_eq_false hk (e ▸ h)
 
+/-- Rounding a whole-number comparison: if 0 ≤ g·T + c with g > 0 and c = g·q + r, 0 ≤ r < g, then 0 ≤ T + q. Over the
+    whole numbers a fact whose coefficients share a factor g can drop the remainder of its constant; this is the step
+    that lets the search see that 2x + 1 = 2y has no whole-number answer. -/
+theorem lin_tighten {e T g c q r : Int} (hg : 0 < g) (he : e = g * T + c) (h : 0 ≤ e) (hc : c = g * q + r)
+    (_hr0 : 0 ≤ r) (hr : r < g) : 0 ≤ T + q := by
+  match Int.decLe 0 (T + q) with
+  | isTrue hp => exact hp
+  | isFalse hn =>
+    exfalso
+    have h1 : T + q + 1 ≤ 0 := Int.add_one_le_of_lt (Int.lt_of_not_ge hn)
+    have h2 : g * (T + q + 1) ≤ 0 := Int.mul_nonpos_of_nonneg_of_nonpos (Int.le_of_lt hg) h1
+    have h3 : e + g = g * (T + q + 1) + r := by rw [he, hc]; constructive_ring
+    have h4 : e + g ≤ r := by
+      rw [h3]; have := Int.add_le_add_right h2 r; rwa [Int.zero_add] at this
+    have h5 : g ≤ r := Int.le_trans (Int.le_add_of_nonneg_left h) h4
+    exact absurd (Int.lt_of_lt_of_le hr h5) (Int.lt_irrefl r)
+
 /-- A linear form over numbered atoms: coefficient per atom, and a constant. -/
 structure LinForm where
   coeffs : Array Int
@@ -1321,6 +1441,133 @@ partial def factsOf (h : Expr) (ty : Expr) : MetaM (Array (Expr × Expr)) := do
     | _ => return #[]
   | _ => return #[]
 
+/-- A fact `0 ≤ e` kept with its linear form and its proof, for the rounding search. -/
+structure TFact where
+  form : LinForm
+  e : Expr
+  pf : Expr
+
+/-- The floor of c / g for g > 0, and the remainder. -/
+def floorDivMod (c : Int) (g : Nat) : Int × Int :=
+  let q : Int := if c ≥ 0 then (c.toNat / g : Nat) else -(((-c).toNat + g - 1) / g : Nat)
+  (q, c - g * q)
+
+/-- The integer expression Σ cᵢ·atomᵢ for a list of coefficients over the atoms. -/
+def linExpr (atoms : Array Expr) (coeffs : Array Int) : MetaM Expr := do
+  let mut acc : Option Expr := none
+  for i in [0:coeffs.size] do
+    let c := coeffs[i]!
+    if c = 0 then continue
+    let t ← mkAppM ``HMul.hMul #[toExpr c, atoms[i]!]
+    match acc with
+    | some a => acc := some (← mkAppM ``HAdd.hAdd #[a, t])
+    | none => acc := some t
+  return acc.getD (toExpr (0 : Int))
+
+/-- Divide a fact's coefficients by their common factor g > 1 and round its constant down (`lin_tighten`). -/
+def tightenFact (atoms : Array Expr) (f : TFact) : TacticM TFact := do
+  let g := f.form.coeffs.foldl (fun acc c => Nat.gcd acc c.natAbs) 0
+  if g ≤ 1 then return f
+  let coeffs := f.form.coeffs.map (fun c => c / (g : Int))
+  let T ← linExpr atoms coeffs
+  let c := f.form.const
+  let (q, r) := floorDivMod c g
+  let gE : Expr := toExpr (g : Int)
+  let cE : Expr := toExpr c
+  let qE : Expr := toExpr q
+  let rE : Expr := toExpr r
+  let heTy ← mkEq f.e (← mkAppM ``HAdd.hAdd #[← mkAppM ``HMul.hMul #[gE, T], cE])
+  let he ← mkFreshExprMVar heTy
+  let rest ← Tactic.run he.mvarId! (evalTactic (← `(tactic|
+    ((try simp only [Int.natCast_add, Int.natCast_mul, Int.cast_ofNat_Int, Int.natCast_succ]); constructive_ring))))
+  unless rest.isEmpty do throwError "constructive_linarith: rounding step did not check"
+  let hg ← mkDecideProof (← mkAppM ``LT.lt #[toExpr (0 : Int), gE])
+  let hc ← mkDecideProof (← mkEq cE (← mkAppM ``HAdd.hAdd #[← mkAppM ``HMul.hMul #[gE, qE], rE]))
+  let hr0 ← mkDecideProof (← mkAppM ``LE.le #[toExpr (0 : Int), rE])
+  let hr ← mkDecideProof (← mkAppM ``LT.lt #[rE, gE])
+  let pf ← mkAppOptM ``lin_tighten #[f.e, T, gE, cE, qE, rE, hg, ← instantiateMVars he, f.pf, hc, hr0, hr]
+  let e ← mkAppM ``HAdd.hAdd #[T, qE]
+  return ⟨⟨coeffs, q⟩, e, pf⟩
+
+/-- How a fact of the rounding search was made: an input fact, a sum of two facts with whole multiples, or a fact
+divided by the common factor of its coefficients with its constant rounded down. -/
+inductive TDeriv where
+  | inp (i : Nat)
+  | lin (a : Nat) (p : TDeriv) (b : Nat) (q : TDeriv)
+  | tight (p : TDeriv)
+
+/-- A fact of the rounding search: its linear form and how it was made (no proof yet). -/
+structure SFact where
+  form : LinForm
+  d : TDeriv
+
+/-- Divide by the common factor of the coefficients and round the constant down (on forms only). -/
+def SFact.tighten (f : SFact) : SFact :=
+  let g := f.form.coeffs.foldl (fun acc c => Nat.gcd acc c.natAbs) 0
+  if g ≤ 1 then f else ⟨⟨f.form.coeffs.map (fun c => c / (g : Int)), (floorDivMod f.form.const g).1⟩, .tight f.d⟩
+
+/-- Fourier–Motzkin over the whole numbers with rounding after every step, on linear forms only; the facts record
+how they were made, and only the one that ends in a contradiction gets a proof (`buildTFact`). The next atom to
+eliminate has coefficient ±1 in an equality (a pair e ≥ 0, −e ≥ 0) when one does (the equality step of the omega
+test); otherwise it is the one making the fewest new facts. -/
+partial def tightSearchForms (forms : Array LinForm) (n : Nat) (fuel : Nat := 1500) : Option SFact := Id.run do
+  let mut cur : Array SFact := (List.range forms.size).toArray.map (fun i => SFact.tighten ⟨forms[i]!, .inp i⟩)
+  for f in cur do
+    if f.form.isConst && f.form.const < 0 then return some f
+  let mut left : List Nat := List.range n
+  for _ in List.range n do
+    let isEq (f : SFact) : Bool := cur.any (fun g =>
+      decide (g.form.const = -f.form.const) && (List.range n).all (fun i => decide (g.form.get i = -f.form.get i)))
+    let unitEq (j : Nat) : Bool := cur.any (fun f => decide ((f.form.get j).natAbs = 1) && isEq f)
+    let cost (j : Nat) : Nat :=
+      (cur.filter (fun f => f.form.get j > 0)).size * (cur.filter (fun f => f.form.get j < 0)).size
+    -- (written with Option's own functions rather than a `match`, which would share a matcher whose proofs use choice)
+    let pick (l : List Nat) : Option Nat :=
+      l.head?.map (fun j0 => l.tail.foldl (fun b k => if cost k < cost b then k else b) j0)
+    let jo : Option Nat := (pick (left.filter unitEq)).orElse (fun _ => pick left)
+    if jo.isNone then break
+    let j := jo.getD 0
+    left := left.filter (fun k => k != j)
+    let pos := cur.filter (fun f => f.form.get j > 0)
+    let neg := cur.filter (fun f => f.form.get j < 0)
+    let mut next := cur.filter (fun f => decide (f.form.get j = 0))
+    for p in pos do
+      for q in neg do
+        let a := (q.form.get j).natAbs
+        let b := (p.form.get j).natAbs
+        let g := Nat.gcd a b
+        let a := a / g
+        let b := b / g
+        let f := SFact.tighten ⟨(p.form.scale a).add (q.form.scale b), .lin a p.d b q.d⟩
+        if f.form.isConst && f.form.const < 0 then return some f
+        next := next.push f
+    if next.size > fuel then return none
+    cur := next
+  return none
+
+/-- The proof of a fact of the rounding search, built from the record of how it was made. -/
+partial def buildTFact (atoms : Array Expr) (facts : Array TFact) : TDeriv → TacticM TFact
+  | .inp i => match facts[i]? with
+    | some f => pure f
+    | none => throwError "constructive_linarith: rounding search lost an input fact"
+  | .tight d => do tightenFact atoms (← buildTFact atoms facts d)
+  | .lin a d1 b d2 => do
+    let p ← buildTFact atoms facts d1
+    let q ← buildTFact atoms facts d2
+    let ta ← mkAppM ``HMul.hMul #[toExpr (a : Int), p.e]
+    let tb ← mkAppM ``HMul.hMul #[toExpr (b : Int), q.e]
+    let pa ← mkExpectedTypeHint (← mkAppM ``Int.mul_nonneg #[← mkAppM ``Int.natCast_nonneg #[toExpr a], p.pf])
+      (← mkAppM ``LE.le #[toExpr (0 : Int), ta])
+    let pb ← mkExpectedTypeHint (← mkAppM ``Int.mul_nonneg #[← mkAppM ``Int.natCast_nonneg #[toExpr b], q.pf])
+      (← mkAppM ``LE.le #[toExpr (0 : Int), tb])
+    pure ⟨(p.form.scale a).add (q.form.scale b), ← mkAppM ``HAdd.hAdd #[ta, tb], ← mkAppM ``Int.add_nonneg #[pa, pb]⟩
+
+/-- Fourier–Motzkin over the whole numbers with rounding: search on the forms, then prove the one fact found. -/
+def tightSearch (atoms : Array Expr) (facts : Array TFact) : TacticM (Option TFact) := do
+  match tightSearchForms (facts.map (·.form)) atoms.size with
+  | none => return none
+  | some f => return some (← buildTFact atoms facts f.d)
+
 /-- Close the goal `False` from the integer comparisons in context, by a Fourier–Motzkin certificate checked with
 `constructive_ring`. -/
 def linarithCore (g : MVarId) : TacticM Unit := g.withContext do
@@ -1342,7 +1589,18 @@ def linarithCore (g : MVarId) : TacticM Unit := g.withContext do
   let inputs : Array LinFact := (List.range lin.size).toArray.map fun i =>
     ⟨lin[i]!, (List.range lin.size).toArray.map (fun j => if i = j then 1 else 0)⟩
   let some comb := fourierMotzkin inputs st.atoms.size
-    | throwError "constructive_linarith: no combination of the comparisons in context gives a contradiction"
+    | -- no plain combination: try again with rounding over the whole numbers
+      let tf : Array TFact := (List.range lin.size).toArray.map fun i => ⟨lin[i]!, facts[i]!.1, facts[i]!.2⟩
+      let some f ← tightSearch st.atoms tf
+        | throwError "constructive_linarith: no combination of the comparisons in context gives a contradiction"
+      let kE : Expr := toExpr f.form.const
+      let eqG ← mkFreshExprMVar (← mkEq f.e kE)
+      let rest ← Tactic.run eqG.mvarId! (evalTactic (← `(tactic|
+        ((try simp only [Int.natCast_add, Int.natCast_mul, Int.cast_ofNat_Int, Int.natCast_succ]); constructive_ring))))
+      unless rest.isEmpty do throwError "constructive_linarith: the rounded certificate did not check"
+      let hk ← mkEqRefl (mkConst ``Bool.false)
+      g.assign (← mkAppOptM ``lin_contra #[f.e, kE, f.pf, eqG, hk])
+      return
   -- build 0 ≤ S and S = k
   let mut sumE : Option Expr := none
   let mut sumPf : Option Expr := none
@@ -2612,7 +2870,12 @@ partial def linarithCases (depth : Nat) : TacticM Unit := withMainContext do
     if ld.isImplementationDetail then continue
     if (← instantiateMVars ld.type).cleanupAnnotations.isAppOfArity ``And 2 then
       let s ← saveState
-      try evalTactic (← `(tactic| rcases $(mkIdent ld.userName):ident with ⟨h_and, h_and⟩))
+      try
+        -- by the hypothesis itself, not its name: a shadowed name (`this✝`) would pick another hypothesis
+        let hS ← Term.exprToSyntax (mkFVar ld.fvarId)
+        evalTactic (← `(tactic| rcases $hS:term with ⟨h_and, h_and⟩))
+        let g ← getMainGoal
+        setGoals [← g.tryClear ld.fvarId]
       catch _ => s.restore
   withMainContext do
   let goalTy := (← instantiateMVars (← (← getMainGoal).getType)).cleanupAnnotations
@@ -2659,16 +2922,17 @@ partial def linarithCases (depth : Nat) : TacticM Unit := withMainContext do
       if isNe || isOr then
         let s ← saveState
         try
-          let h := mkIdent ld.userName
-          if isOr then evalTactic (← `(tactic| rcases $h:ident with h_or | h_or))
+          -- by the hypothesis itself, not its name: a shadowed name (`this✝`) would pick another hypothesis
+          let h ← Term.exprToSyntax (mkFVar ld.fvarId)
+          if isOr then evalTactic (← `(tactic| rcases $h:term with h_or | h_or))
           else evalTactic (← `(tactic| first
             | (rcases Nat.lt_or_gt_of_ne $h with h_lt | h_lt)
             | (rcases Int.lt_or_gt_of_ne $h with h_lt | h_lt)
             | (rcases OrderedFieldFacts.lt_or_gt_of_ne $h with h_lt | h_lt)))
           let gs ← getGoals
           for g in gs do
-            setGoals [g]
             -- forget the split hypothesis so it is not split again
+            setGoals [← g.tryClear ld.fvarId]
             linarithCases (depth - 1)
           return
         catch _ => s.restore

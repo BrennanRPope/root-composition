@@ -11,6 +11,7 @@
   4. Acids: equal off-diagonals give pair-product corner weights only at c = 0, 1 or −2.
   (The order gap a₁c₂ − a₂c₁ for reforms is already `OrderDial.order_gap`.)
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 namespace FreshLook
 
 /-- ∘ₖ on Int, written out so the file stands alone. -/
@@ -19,20 +20,20 @@ def circ (k a b : Int) : Int := a + b + k * a * b
 theorem phase_average_key (t₁ t₂ : Int) :
     (1 + circ 2 t₁ t₂) * (1 + circ 2 t₁ t₂) - 4 * t₁ * t₂ * (1 + t₁) * (1 + t₂)
       = (1 + t₁ + t₂) * (1 + t₁ + t₂) := by
-  simp only [circ]; grind
+  simp only [circ]; constructive_arith
 
 theorem mean_resistance_circ2 (t₁ t₂ : Int) :
     1 + 2 * circ 2 t₁ t₂ = (1 + 2 * t₁) * (1 + 2 * t₂) := by
-  simp only [circ]; grind
+  simp only [circ]; constructive_arith
 
 theorem conic_norm_mul (a x₁ y₁ x₂ y₂ : Int) :
     a * (x₁ * y₂ + y₁ * x₂) * (x₁ * y₂ + y₁ * x₂) + (y₁ * y₂ - a * x₁ * x₂) * (y₁ * y₂ - a * x₁ * x₂)
       = (a * x₁ * x₁ + y₁ * y₁) * (a * x₂ * x₂ + y₂ * y₂) := by
-  grind
+  constructive_arith
 
 theorem pair_product_gap (c : Int) :
     (1 - 3 * c * c + 2 * c * c * c) - (1 - c * c) * (1 - c * c) * (1 - c * c)
       = (c * c * c) * ((c - 1) * (c - 1)) * (c + 2) := by
-  grind
+  constructive_arith
 
 end FreshLook
