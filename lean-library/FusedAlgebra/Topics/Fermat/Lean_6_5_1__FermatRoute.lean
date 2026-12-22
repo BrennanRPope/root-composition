@@ -191,5 +191,49 @@ theorem flt_of_no_frey_curve (H : NoFreyCurve) : ∀ n, 3 ≤ n → FLT n := by
   obtain ⟨a', b', c', he, ha4, hb2, hg', hne, h32⟩ := frey_normalize_cop hodd h5 hg habc hI
   exact H p hp h5 a' b' c' hg' hne ha4 hb2 h32 he
 
+/-- **Signs don't matter for an odd power**: Fermat's statement for n over the whole numbers gives it over the integers,
+    in its even-handed form xⁿ + yⁿ + zⁿ ≠ 0.
+    Plain words: of three numbers that aren't zero, two share a sign; put those two on one side and take sizes.
+    Formal: for n odd, FLT n implies x ^ n + y ^ n + z ^ n ≠ 0 for nonzero x, y, z : ℤ.
+    Shape: turning the line over (x ↦ −x) turns the odd power curve onto itself. -/
+theorem flt_int_of_odd {n : Nat} (hn : n % 2 = 1) (H : FLT n) {x y z : Int} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
+    x ^ n + y ^ n + z ^ n ≠ 0 := by
+  -- the case where the first two share a sign, stated for any three numbers so it serves all three pairs
+  have pair : ∀ {u v w : Int}, u ≠ 0 → v ≠ 0 → (0 ≤ u ∧ 0 ≤ v ∨ u ≤ 0 ∧ v ≤ 0) → u ^ n + v ^ n + w ^ n ≠ 0 := by
+    intro u v w hu hv hs h
+    refine H u.natAbs v.natAbs w.natAbs (Int.natAbs_ne_zero.mpr hu) (Int.natAbs_ne_zero.mpr hv) ?_
+    have e : u ^ n + v ^ n = -(w ^ n) := OrderedFieldFacts.eq_neg_of_add_eq_zero h
+    have down : ∀ {t : Int}, t ≤ 0 → t ^ n ≤ 0 := fun {t} ht => by
+      have : 0 ≤ (-t) ^ n := Int.pow_nonneg (Int.neg_nonneg_of_nonpos ht)
+      rw [neg_pow_of_odd hn] at this
+      constructive_linarith
+    rw [← Int.natAbs_pow, ← Int.natAbs_pow, ← Int.natAbs_pow, ← Int.natAbs_neg (w ^ n), ← e]
+    rcases hs with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · exact (Int.natAbs_add_of_nonneg (Int.pow_nonneg h1) (Int.pow_nonneg h2)).symm
+    · exact (Int.natAbs_add_of_nonpos (down h1) (down h2)).symm
+  intro h
+  rcases Int.le_total 0 x with sx | sx <;> rcases Int.le_total 0 y with sy | sy <;> rcases Int.le_total 0 z with sz | sz
+  · exact pair hx hy (.inl ⟨sx, sy⟩) h
+  · exact pair hx hy (.inl ⟨sx, sy⟩) h
+  · exact pair (w := y) hx hz (.inl ⟨sx, sz⟩) (by rw [← h]; constructive_ring)
+  · exact pair (w := x) hy hz (.inr ⟨sy, sz⟩) (by rw [← h]; constructive_ring)
+  · exact pair (w := x) hy hz (.inl ⟨sy, sz⟩) (by rw [← h]; constructive_ring)
+  · exact pair (w := y) hx hz (.inr ⟨sx, sz⟩) (by rw [← h]; constructive_ring)
+  · exact pair hx hy (.inr ⟨sx, sy⟩) h
+  · exact pair hx hy (.inr ⟨sx, sy⟩) h
+
+/-- **Nothing is lost in the reduction**: Fermat's Last Theorem gives `NoFreyCurve` back, so the two say the same thing.
+    Plain words: the special triple the Frey curve is built from is one of the triples Fermat rules out.
+    Formal: (∀ n ≥ 3, FLT n) → NoFreyCurve; with `flt_of_no_frey_curve` this is an equivalence. It proves neither side.
+    First stated with Mathlib (`FermatRoute.noFreyCurve_of_flt` in lean-library-mathlib). -/
+theorem no_frey_curve_of_flt (H : ∀ n, 3 ≤ n → FLT n) : NoFreyCurve := by
+  intro p hp h5 a b c _ habc _ _ _ h
+  have hodd : p % 2 = 1 := prime_ne_two_odd hp (Nat.ne_of_gt (Nat.lt_of_lt_of_le (by decide) h5))
+  have ha : a ≠ 0 := fun e => habc (by rw [e, Int.zero_mul, Int.zero_mul])
+  have hb : b ≠ 0 := fun e => habc (by rw [e, Int.mul_zero, Int.zero_mul])
+  have hc : c ≠ 0 := fun e => habc (by rw [e, Int.mul_zero])
+  refine flt_int_of_odd hodd (H p (Nat.le_trans (by decide) h5)) ha hb (Int.neg_ne_zero.mpr hc) ?_
+  rw [neg_pow_of_odd hodd, h]; constructive_ring
+
 end FermatRoute
 

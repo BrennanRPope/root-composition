@@ -12,6 +12,13 @@ note in `../../8__applied/8_4_2__actuarial/` that the decrement-path identity wa
 The Lean file here is written for the Mathlib library and **builds clean** in CI's report-only Mathlib step (run
 45955736148, Nov 27, after three rounds of repair). 25 of 25 Python checks pass.
 
+**In the core library (Dec 22, 2026).** [Lean_0_2_6__DecrementPaths.lean](../../../lean-library/FusedAlgebra/Topics/Lean_0_2_6__DecrementPaths.lean) proves the three theorems for any finite list of causes with no real
+numbers and no integral built by limits. It uses two rules about curves: the rate of a product is each factor's rate times the
+rest, and the area under a rate is the rise. From those, the shares add to the same total on every path (`area_shares`), uniform
+timing splits each corner equally (`uniform_share`), and constant force splits in proportion to the forces
+(`constant_force_share`), since the survivors' curve is its own area up to a factor. It is stated for any ring of curves that has a
+rate and an area; the library does not yet build one such ring, which is future work.
+
 ## The question in plain words
 
 A policy can end several ways in a year: death, lapse, disability. Each cause j has an absolute rate qⱼ, the chance

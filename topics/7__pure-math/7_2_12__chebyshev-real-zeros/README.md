@@ -2,14 +2,31 @@
 
 **Tree [7.2.12-S](../../../docs/TREE.md)** · solid · 7 Pure-math branches › 7.2 Analysis and probability · names: [collisions](../../../docs/NAMING-COLLISIONS.md) · builds on [7.2.6](../7_2_6__dynamical-systems/README.md) (Chebyshev is zⁿ through Joukowski) and [0.1.1](../../0__trunk/0_1_1__axioms/README.md) (the lift: slopes multiply)
 
-Brennan, Dec 8, 2026 (math channel): "Let's work on [Chebyshev's]... the idea that you can go to the
-... to see the number of real zeros there. ... see if we can prove that with our framework." Earlier on the same call:
-the framework "is all about ... making it obvious if there is or if there isn't", and he wanted to work on "the shifts
-and the ways to compose it to get to the view."
+**What this is.** Chebyshev's polynomials seen from the operation: compose a turn with itself n times and look from the side.
+The page asks whether the number of real zeros can be read off that view, and answers it: all of them are real, and the circle
+shows where they are.
 
 Lean: [`Lean_7_2_12__ChebyshevView.lean`](Lean_7_2_12__ChebyshevView.lean) (18 theorems, built against Mathlib in CI,
 no `sorry`, standard axioms only). Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt),
 **9 of 9 pass**. Pictures: [`figures.py`](figures.py) → [`figures/`](figures/).
+
+**In the core library (Dec 22, 2026).** [Lean_7_2_12__ChebyshevFromTheCircle.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_2_12__ChebyshevFromTheCircle.lean) proves the page's results without Mathlib, without real numbers
+and without choice, and widens two of them.
+
+- **Composition:** T_m(T_n(u)) = T_nm(u) over any commutative ring. Turn an arrow on the circle n times and read its shadow,
+  then turn that n-fold turn m times.
+- **Real zeros and levels:** every solution of T_n(x) = c with −1 ≤ c ≤ 1 is real and lies between −1 and 1, looked for among
+  all complex numbers. Walk along the arrows T₀(x), T₁(x), T₂(x), …: each step turns them the same way, by the imaginary part of x
+  times a sum of squares that starts at 1. Meeting a level in the band would need the turning to undo itself.
+- **Where it holds:** any commutative ring with a notion of "not negative": every ordered field, and the constructive reals,
+  where a sign can't always be decided.
+
+![The arrows wind one way](figures/4-the-arrows-wind-one-way.png)
+
+[Lean_7_2_12__ZerosOnTheCircle.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_2_12__ZerosOnTheCircle.lean) lists the zeros from the circle: T_n(cos X) = cos(n·X) for every constructive real X, so T_n is zero at
+cos((2j + 1)π/(2n)) for every j. Still open in the core version: that the first n of these are n different numbers (`roots_count`). It
+needs the cosine to fall steadily from 0 to π on the constructive reals, which the library doesn't have yet; that is future work. The
+square root of a complex number and the side view (z + 1/z)/2 of every x are no longer needed for the result.
 
 ## The result first
 
@@ -75,7 +92,7 @@ w + 1/w = 2c. For −1 ≤ c ≤ 1, w is on the circle, so every z is too and ev
 the circle and only real z give real shadows.*
 
 `level_roots_real`: for −1 ≤ c ≤ 1, every solution of Tₙ(x) = c, among all complex numbers, is real and in [−1, 1].
-This is Brennan's "obvious if there is or if there isn't" in one line: look where w lands. For |c| > 1 at most two
+The answer can be read off in one look: see where w lands. For |c| > 1 at most two
 solutions are real (checked for n ≤ 12, not proved here; Mathlib's `one_lt_abs_eval_T_real` gives the reason on the
 real line: outside [−1, 1], |Tₙ| > 1).
 
@@ -125,6 +142,7 @@ real line: outside [−1, 1], |Tₙ| > 1).
 
 ## Files
 
+- [`figure_winding.py`](figure_winding.py): picture 4, needs only Pillow.
 - [`Lean_7_2_12__ChebyshevView.lean`](Lean_7_2_12__ChebyshevView.lean): the 18 theorems. Built in CI as the `ChebyshevView`
   library of [`lean-library-mathlib/`](../../../lean-library-mathlib/) and checked by its `Check.lean`.
 - [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): the 9 checks (exact fractions and whole-number

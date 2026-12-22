@@ -30,13 +30,11 @@ namespace Moves.Limits.SeriesProduct
 
 open Moves.Limits Moves.Limits.Bracket Moves.Limits.BracketConstructiveReals CircleOp.E
 
-section Generic
+section Sums
 open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+variable {α : Type} [CommRing α]
 
-/-! ## Finite sums: swap, match, single point -/
+/-! ## Finite sums: swap, match, single point (any commutative ring) -/
 
 theorem rsum_congr {f g : Nat → α} : ∀ m, (∀ k, k < m → f k = g k) → rsum f m = rsum g m
   | 0, _ => rfl
@@ -85,6 +83,14 @@ theorem rsum_stable (f : Nat → α) (L : Nat) (hz : ∀ k, L ≤ k → f k = 0)
     · simp only [rsum]; rw [rsum_stable f L hz M h', hz M h']; (first | constructive_ring | constructive_linarith)
 
 -- `rsum_ge_sum_le`: same statement as `CircleOp.E.rsum_le`, kept there (one proof per fact, Dec 17, 2026).
+
+end Sums
+
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 /-! ## Diagonals of a product of two series -/
 

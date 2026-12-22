@@ -6,6 +6,10 @@
 
 ![chain](lp1_chain.png)
 
+**In the core library (Dec 22, 2026).** [Lean_3_2_10__CoinRule.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_3_2_10__CoinRule.lean) proves the coin rule without Mathlib. The rule
+(a ∘ₖ b) − a = b holds exactly when the corner k·a·b of the operation's box is empty, so two uncertain parts force k = 0, and
+every Tsallis entropy with q ≠ 1 breaks it.
+
 ## How it's checked
 The repo's CI has a Mathlib job that compiles `CoinRule.lean` against the pinned Mathlib. That step is report-only.
 
