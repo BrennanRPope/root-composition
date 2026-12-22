@@ -30,61 +30,9 @@ namespace Moves.Limits.SeriesProduct
 
 open Moves.Limits Moves.Limits.Bracket Moves.Limits.BracketConstructiveReals CircleOp.E
 
-section Sums
-open Lean.Grind
-variable {α : Type} [CommRing α]
+/-! The finite-sum facts over any commutative ring (congruence, zeros, swap, scaling, differences, a single
+  live term, stopping) live with `rsum` itself, in `CircleOp.E` (page 0.3.1), so every page shares one copy. -/
 
-/-! ## Finite sums: swap, match, single point (any commutative ring) -/
-
-theorem rsum_congr {f g : Nat → α} : ∀ m, (∀ k, k < m → f k = g k) → rsum f m = rsum g m
-  | 0, _ => rfl
-  | m + 1, h => by simp only [rsum]; rw [rsum_congr m (fun k hk => h k (by constructive_linarith)), h m (by constructive_linarith)]
-
-theorem rsum_zero (m : Nat) : rsum (fun _ => (0 : α)) m = 0 := by
-  induction m with
-  | zero => rfl
-  | succ m ih => simp only [rsum, ih]; exact OrderedFieldFacts.add_zero _
-
-/-- Sums of sums can be taken in either order. -/
-theorem rsum_swap (F : Nat → Nat → α) (N : Nat) :
-    ∀ M, rsum (fun i => rsum (fun j => F i j) N) M = rsum (fun j => rsum (fun i => F i j) M) N
-  | 0 => by simp only [rsum]; rw [rsum_zero]
-  | M + 1 => by
-    simp only [rsum]; rw [rsum_swap F N M, ← rsum_add]
-
-theorem rsum_mul_right (c : α) (f : Nat → α) (m : Nat) : rsum (fun k => f k * c) m = rsum f m * c := by
-  have := rsum_mul c f m
-  rw [show (fun k => f k * c) = (fun k => c * f k) by funext k; (first | constructive_ring | constructive_linarith), this]; (first | constructive_ring | constructive_linarith)
-
-theorem rsum_sub (f g : Nat → α) : ∀ m, rsum (fun k => f k - g k) m = rsum f m - rsum g m
-  | 0 => by simp only [rsum]; constructive_ring
-  | m + 1 => by simp only [rsum]; rw [rsum_sub f g m]; (first | constructive_ring | constructive_linarith)
-
-/-- A sum with one live term: Σ_{s<M} [k = s]·c is c when k < M, else 0. -/
-theorem rsum_single (k : Nat) (c : α) : ∀ M, rsum (fun s => if k = s then c else 0) M = if k < M then c else 0
-  | 0 => by simp only [rsum]; rw [ite_eq_right (Nat.not_lt_zero k)]
-  | M + 1 => by
-    simp only [rsum]; rw [rsum_single k c M]
-    by_cases h : k = M
-    · subst h; rw [ite_eq_right (Nat.lt_irrefl k), ite_eq_left rfl, ite_eq_left (Nat.lt_succ_self k)]; constructive_ring
-    · by_cases h' : k < M
-      · rw [ite_eq_left h', ite_eq_right h, ite_eq_left (Nat.lt_succ_of_lt h')]; constructive_ring
-      · rw [ite_eq_right h', ite_eq_right h, ite_eq_right (fun e => (Nat.lt_or_eq_of_le (Nat.le_of_lt_succ e)).elim h' h)]
-        constructive_ring
-
-/-- Terms past L are zero, so summing further changes nothing. -/
-theorem rsum_stable (f : Nat → α) (L : Nat) (hz : ∀ k, L ≤ k → f k = 0) : ∀ M, L ≤ M → rsum f M = rsum f L
-  | 0, h => by have : L = 0 := by constructive_linarith
-               subst this; rfl
-  | M + 1, h => by
-    rcases Nat.lt_or_ge M L with h' | h'
-    · have : L = M + 1 := by constructive_linarith
-      subst this; rfl
-    · simp only [rsum]; rw [rsum_stable f L hz M h', hz M h']; (first | constructive_ring | constructive_linarith)
-
--- `rsum_ge_sum_le`: same statement as `CircleOp.E.rsum_le`, kept there (one proof per fact, Dec 17, 2026).
-
-end Sums
 
 section Generic
 open Lean.Grind

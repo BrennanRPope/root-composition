@@ -369,6 +369,7 @@ import FusedAlgebra.Topics.Lean_0_9_2__ContinuedFractions
 import FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges
 import FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe
 import FusedAlgebra.Topics.Lean_0_4_4_6__Tropical
+import FusedAlgebra.Topics.Lean_7_4_2__LongFormCubicCurve
 import FusedAlgebra.Topics.Lean_7_4_2_1__TateDifferential
 import FusedAlgebra.Topics.Lean_7_4_2_1__TateFormalLogarithm
 import FusedAlgebra.Topics.Lean_7_4_2_2__MultiplicativePeriodCurve

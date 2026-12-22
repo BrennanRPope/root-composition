@@ -59,23 +59,10 @@ variable {R : Type} [CommRing R]
 theorem ext {f g : FormalPowerSeries R} (h : ∀ n, f.coeff n = g.coeff n) : f = g := by
   cases f; cases g; congr; funext n; exact h n
 
-/-! ## 1. Finite sums over any commutative ring
+/-! ## 1. Finite sums
 
-  The staircase sums use `CircleOp.E.rsum` (Σ over k < m). The page 9.2.5.4.4 versions of the facts below are stated
-  for ordered fields; these hold in every commutative ring. -/
-
-/-- Terms that agree below m give the same sum below m. -/
-theorem sum_congr_below {f g : Nat → R} : ∀ m, (∀ k, k < m → f k = g k) → rsum f m = rsum g m
-  | 0, _ => rfl
-  | m + 1, h => by
-    show rsum f m + f m = rsum g m + g m
-    rw [sum_congr_below m (fun k hk => h k (Nat.lt_succ_of_lt hk)), h m (Nat.lt_succ_self m)]
-
-/-- A sum of zeros is zero. -/
-theorem sum_of_zeros (m : Nat) : rsum (fun _ => (0 : R)) m = 0 := by
-  induction m with
-  | zero => rfl
-  | succ m ih => show rsum (fun _ => (0 : R)) m + 0 = 0; rw [ih]; exact OrderedFieldFacts.add_zero 0
+  The staircase sums use `CircleOp.E.rsum` (Σ over k < m) and its facts over any commutative ring, `rsum_congr` and
+  `rsum_zero`, which live with it on page 0.3.1. -/
 
 /-! ## 2. The series operations -/
 
@@ -173,7 +160,7 @@ theorem coeff_mul_succ_peel_right (f g : FormalPowerSeries R) (n : Nat) :
     rsum (fun i => f.coeff i * g.coeff (n - i + 1)) (n + 1) + f.coeff (n + 1) * g.coeff 0
   rw [Nat.sub_self]
   congr 1
-  apply sum_congr_below
+  apply rsum_congr
   intro k hk
   rw [Nat.succ_sub (Nat.le_of_lt_succ hk)]
 
@@ -219,7 +206,7 @@ theorem zero_mul (f : FormalPowerSeries R) : 0 * f = 0 := by
   rw [coeff_mul, coeff_zero_series]
   have e : (fun i => (0 : FormalPowerSeries R).coeff i * f.coeff (n - i)) = (fun _ => (0 : R)) := by
     funext i; rw [coeff_zero_series]; exact Semiring.zero_mul _
-  rw [e]; exact sum_of_zeros _
+  rw [e]; exact rsum_zero _
 
 theorem mul_zero (f : FormalPowerSeries R) : f * 0 = 0 := by rw [mul_comm]; exact zero_mul f
 
@@ -407,7 +394,7 @@ theorem inverse_prefix_of_le (f : FormalPowerSeries R) (u : R) {n k : Nat} (h : 
 theorem coeff_mul_congr_right (f g h : FormalPowerSeries R) (k : Nat) (e : ∀ j, j ≤ k → g.coeff j = h.coeff j) :
     (f * g).coeff k = (f * h).coeff k := by
   rw [coeff_mul, coeff_mul]
-  apply sum_congr_below
+  apply rsum_congr
   intro i _
   rw [e (k - i) (Nat.sub_le k i)]
 
@@ -426,7 +413,7 @@ theorem coeff_mul_inverse_prefix (f : FormalPowerSeries R) (u : R) (hu : f.coeff
       have hS : (tail f * ⟨inverse_prefix f u (n + 1)⟩).coeff n
           = rsum (fun i => f.coeff (i + 1) * inverse_prefix f u n (n - i)) (n + 1) := by
         rw [coeff_mul]
-        apply sum_congr_below
+        apply rsum_congr
         intro i _
         show f.coeff (i + 1) * inverse_prefix f u (n + 1) (n - i) = f.coeff (i + 1) * inverse_prefix f u n (n - i)
         rw [inverse_prefix_succ_of_le f u (Nat.sub_le n i)]

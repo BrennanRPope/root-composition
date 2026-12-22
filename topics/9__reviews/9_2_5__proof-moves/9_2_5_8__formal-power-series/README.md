@@ -43,9 +43,8 @@ Peeling the last step instead gives (f·g)ₙ₊₁ = (f · tail g)ₙ + fₙ₊
 
 No new move. The object has one field, `coeff`. A peel or inverse move would be a copy of Mathlib's
 (`PowerSeries.eq_shift_mul_X_add_const`, `PowerSeries.invOfUnit`) with nothing of the operation's in it, so neither is
-added. The finite sums are `CircleOp.E.rsum` from page 0.3.1. Its ordered-field lemmas on page 9.2.5.4.4 (congruence,
-sums of zeros) could be restated over any commutative ring, as this page restates the two it needs, so that there is
-one copy of each. That consolidation is left for after the pending merge that also touches that file.
+added. The finite sums are `CircleOp.E.rsum` and its facts over any commutative ring (`rsum_congr`, `rsum_zero` and the
+others), which live together on page 0.3.1, so the series and the limit pages share one copy.
 
 ## Assumptions
 

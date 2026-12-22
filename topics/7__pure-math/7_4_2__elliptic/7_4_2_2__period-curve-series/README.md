@@ -52,7 +52,7 @@ proved coefficient by coefficient.
 | the coefficients | 12·a₆ = −(5s₃ + 7s₅); a₄, a₆ have no constant term; the q-coefficient of a₆ is −1 | `twelve_mul_a_six`, `coeff_zero_a_four`, `coeff_zero_a_six`, `coeff_one_a_six` |
 | the b's | b₂ = 1, b₄ = 2a₄, b₆ = 4a₆ | `curve_b₂`, `curve_b₄`, `curve_b₆` |
 | the c's | c₄ = E₄ = 1 + 240s₃ and c₆ = −E₆ = −(1 − 504s₅) | `curve_c₄`, `curve_c₆` |
-| the discriminant | 1728·Δ = E₄³ − E₆² | `curve_c_relation` (from `LongFormCubicCurve.c_relation`, every long-form cubic) |
+| the discriminant | 1728·Δ = E₄³ − E₆² | `curve_c_relation` (from `LongFormCubicCurve.c_relation`, every long-form cubic; the curve object is shared with the other elliptic pages in [`Lean_7_4_2__LongFormCubicCurve.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_7_4_2__LongFormCubicCurve.lean)) |
 | E₄ is invertible | its constant term is 1 | `weight_four_modular_series_has_inverse` |
 | Δ = q times a unit | Δ = q·u, u₀ = 1; q divides Δ, q² does not (when 1 ≠ 0) | `discriminant_equal_indeterminate_mul_invertible`, `indeterminate_divides_discriminant`, `indeterminate_squared_not_divides_discriminant` |
 | q = 0 is the nodal cubic | the curve at q = 0 is y² + xy = x³ | `curve_at_zero_period` |

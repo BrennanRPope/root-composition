@@ -69,8 +69,9 @@ def yShare (d : Nat) (e : Int) : Int :=
     (if e = -(d : Int) then -binomialTwo (d + 1) else 0) + (if e = 0 then (d : Int) else 0)
 
 /-- **One divisor: u·d/du of its share of X is its share of X + 2Y.** At every exponent e,
-    e·x(e) = x(e) + 2·y(e). -/
-theorem euler_operator_on_divisor_share (d : Nat) (e : Int) :
+    e·x(e) = x(e) + 2·y(e). The scaling derivative u·d/du is also called the Euler or theta operator (was
+    `euler_operator_on_divisor_share`). -/
+theorem scaling_derivative_on_divisor_share (d : Nat) (e : Int) :
     e * xShare d e = xShare d e + 2 * yShare d e := by
   have h1 := two_mul_binomialTwo d
   have h2 := two_mul_binomialTwo_succ d
@@ -102,24 +103,26 @@ def xCoefficient (D : List Nat) (e : Int) : Int := (D.map fun d => xShare d e).s
 def yCoefficient (D : List Nat) (e : Int) : Int := (D.map fun d => yShare d e).sum
 
 /-- **u·d/du X = X + 2Y at every power of q above the first.** The divisors play no part in the
-    proof, so the statement holds for every list D, and so for the divisors of every n. -/
-theorem euler_operator_on_coefficient (D : List Nat) (e : Int) :
+    proof, so the statement holds for every list D, and so for the divisors of every n. Was
+    `euler_operator_on_coefficient`. -/
+theorem scaling_derivative_on_coefficient (D : List Nat) (e : Int) :
     e * xCoefficient D e = xCoefficient D e + 2 * yCoefficient D e := by
   induction D with
   | nil => simp [xCoefficient, yCoefficient]
   | cons d D ih =>
-      have h := euler_operator_on_divisor_share d e
+      have h := scaling_derivative_on_divisor_share d e
       simp only [xCoefficient, yCoefficient, List.map_cons, List.sum_cons] at ih ⊢
       constructive_arith
 
 /-- The positive divisors of n, as a list. -/
 def divisorList (n : Nat) : List Nat := (List.range (n + 1)).filter fun d => 0 < d && n % d == 0
 
-/-- The qⁿ coefficients of Tate's X and Y (n ≥ 1) satisfy u·d/du X = X + 2Y. -/
-theorem tate_euler_operator_qn (n : Nat) (e : Int) :
+/-- The qⁿ coefficients of the multiplicative period curve's X and Y (the Tate curve's; n ≥ 1) satisfy
+    u·d/du X = X + 2Y. Was `tate_euler_operator_qn`. -/
+theorem scaling_derivative_on_period_curve_coefficient (n : Nat) (e : Int) :
     e * xCoefficient (divisorList n) e =
       xCoefficient (divisorList n) e + 2 * yCoefficient (divisorList n) e :=
-  euler_operator_on_coefficient (divisorList n) e
+  scaling_derivative_on_coefficient (divisorList n) e
 
 /-! ### 4. The q⁰ term: the nodal cubic
 

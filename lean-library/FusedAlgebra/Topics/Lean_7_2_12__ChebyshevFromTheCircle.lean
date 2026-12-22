@@ -311,7 +311,7 @@ theorem lucas_sq (u : R) : ∀ n : Nat, ∃ F G : R,
       show _ = rsum (fun j => ((n + 1 - j : Nat) : R) * _) n + ((n + 1 - n : Nat) : R) * _
       rw [Nat.add_sub_cancel_left, ← rsum_add, Semiring.natCast_one, Semiring.one_mul]
       congr 1
-      refine Moves.Limits.SeriesProduct.rsum_congr n fun j hj => ?_
+      refine CircleOp.E.rsum_congr n fun j hj => ?_
       rw [Nat.succ_sub (Nat.le_of_lt hj), Semiring.natCast_succ]; constructive_ring
     · rw [hG, ha]; rfl
     · rw [← ha, ← hb] at h2
