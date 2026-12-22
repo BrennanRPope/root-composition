@@ -507,6 +507,208 @@ theorem rowMatrix_circK_affine (k p q r s : R) :
 
 end RowMatrices
 
+/-! ## 5c. Words: a step next to its undo cancels
+
+A word is a list of letters; a letter is a generator read forwards or backwards (its undo). The aggregate of a word
+is the fold of its letters' values. A letter followed by its own undo can be removed without changing the aggregate,
+and removing such pairs until none is left gives one reduced word per class: the free group's normal form, reached
+here by a stack that cancels as it goes, with no choice made along the way. -/
+
+section Words
+variable {G : Type} [DecidableEq G]
+
+/-- **The letter undone**: a generator read the other way. -/
+def flipLetter (x : G × Bool) : G × Bool := (x.1, !x.2)
+
+theorem flipLetter_flipLetter (x : G × Bool) : flipLetter (flipLetter x) = x := by
+  cases x with | mk g b => cases b <;> rfl
+
+/-- A word is **reduced** when no letter stands next to its own undo. -/
+def ReducedWord : List (G × Bool) → Prop
+  | [] => True
+  | [_] => True
+  | x :: y :: t => y ≠ flipLetter x ∧ ReducedWord (y :: t)
+
+theorem ReducedWord.tail {x : G × Bool} {t : List (G × Bool)} (h : ReducedWord (x :: t)) : ReducedWord t := by
+  cases t with
+  | nil => trivial
+  | cons y r => exact h.2
+
+/-- **Push a letter on a reduced word**, cancelling it against its undo if that is what stands next to it. -/
+def pushLetter (x : G × Bool) : List (G × Bool) → List (G × Bool)
+  | [] => [x]
+  | y :: t => if y = flipLetter x then t else x :: y :: t
+
+/-- **Reduce a word**: push its letters from the right, cancelling as they meet. -/
+def reduceWord : List (G × Bool) → List (G × Bool)
+  | [] => []
+  | x :: w => pushLetter x (reduceWord w)
+
+theorem pushLetter_reduced (x : G × Bool) : ∀ {s : List (G × Bool)}, ReducedWord s → ReducedWord (pushLetter x s)
+  | [], _ => trivial
+  | y :: t, h => by
+    simp only [pushLetter]
+    split
+    · exact h.tail
+    · next hne => exact ⟨hne, h⟩
+
+/-- Every reduced word is reduced. -/
+theorem reduceWord_reduced : ∀ w : List (G × Bool), ReducedWord (reduceWord w)
+  | [] => trivial
+  | x :: w => pushLetter_reduced x (reduceWord_reduced w)
+
+/-- **A step and its undo cancel on a reduced word**: pushing the undo of x and then x gives the word back. -/
+theorem pushLetter_pushLetter_flip (x : G × Bool) :
+    ∀ {s : List (G × Bool)}, ReducedWord s → pushLetter x (pushLetter (flipLetter x) s) = s
+  | [], _ => by simp only [pushLetter, ↓reduceIte]
+  | y :: t, h => by
+    by_cases hy : y = x
+    · subst hy
+      have h1 : pushLetter (flipLetter y) (y :: t) = t := by
+        simp only [pushLetter, flipLetter_flipLetter, ↓reduceIte]
+      rw [h1]
+      cases t with
+      | nil => rfl
+      | cons z r =>
+        have hz : z ≠ flipLetter y := h.1
+        simp only [pushLetter, hz, ↓reduceIte]
+    · have h1 : pushLetter (flipLetter x) (y :: t) = flipLetter x :: y :: t := by
+        simp only [pushLetter, flipLetter_flipLetter, hy, ↓reduceIte]
+      rw [h1]
+      simp only [pushLetter, ↓reduceIte]
+
+/-- **Cancelling a step next to its undo leaves the reduced word unchanged**, wherever the pair stands. -/
+theorem reduceWord_cancel (x : G × Bool) (v : List (G × Bool)) :
+    ∀ u : List (G × Bool), reduceWord (u ++ x :: flipLetter x :: v) = reduceWord (u ++ v)
+  | [] => by
+    simp only [List.nil_append, reduceWord]
+    have := pushLetter_pushLetter_flip x (reduceWord_reduced v)
+    exact this
+  | a :: u => by simp only [List.cons_append, reduceWord]; rw [reduceWord_cancel x v u]
+
+/-- A reduced word is its own reduced form. -/
+theorem reduceWord_of_reduced : ∀ {w : List (G × Bool)}, ReducedWord w → reduceWord w = w
+  | [], _ => rfl
+  | [x], _ => rfl
+  | x :: y :: t, h => by
+    have ih := reduceWord_of_reduced (w := y :: t) h.2
+    simp only [reduceWord] at ih ⊢
+    rw [ih]
+    simp only [pushLetter, h.1, ↓reduceIte]
+
+/-- **Equal up to cancelling**: the smallest equivalence on words that removes or inserts a step next to its undo. -/
+inductive CancelEquiv : List (G × Bool) → List (G × Bool) → Prop
+  | refl (w) : CancelEquiv w w
+  | cancel (u v x) : CancelEquiv (u ++ x :: flipLetter x :: v) (u ++ v)
+  | symm {w w'} : CancelEquiv w w' → CancelEquiv w' w
+  | trans {w w' w''} : CancelEquiv w w' → CancelEquiv w' w'' → CancelEquiv w w''
+
+/-- **One reduced word per class** (the free group's normal form): words equal up to cancelling reduce alike. -/
+theorem reduceWord_eq_of_cancelEquiv {w w' : List (G × Bool)} (h : CancelEquiv w w') :
+    reduceWord w = reduceWord w' := by
+  induction h with
+  | refl => rfl
+  | cancel u v x => exact reduceWord_cancel x v u
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+/-- Cancelling inside a word survives putting a letter in front. -/
+theorem CancelEquiv.cons (x : G × Bool) {w w' : List (G × Bool)} (h : CancelEquiv w w') :
+    CancelEquiv (x :: w) (x :: w') := by
+  induction h with
+  | refl => exact .refl _
+  | cancel u v y => exact CancelEquiv.cancel (x :: u) v y
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+/-- Every word is equal up to cancelling to its reduced form. -/
+theorem cancelEquiv_reduceWord : ∀ w : List (G × Bool), CancelEquiv w (reduceWord w)
+  | [] => .refl _
+  | x :: w => by
+    refine (CancelEquiv.cons x (cancelEquiv_reduceWord w)).trans ?_
+    simp only [reduceWord]
+    generalize reduceWord w = s
+    cases s with
+    | nil => exact .refl _
+    | cons y t =>
+      simp only [pushLetter]
+      split
+      · next hy => subst hy; exact CancelEquiv.cancel [] t x
+      · exact .refl _
+
+/-- So two words are equal up to cancelling exactly when they reduce to the same word. -/
+theorem cancelEquiv_iff_reduceWord_eq (w w' : List (G × Bool)) :
+    CancelEquiv w w' ↔ reduceWord w = reduceWord w' :=
+  ⟨reduceWord_eq_of_cancelEquiv, fun h =>
+    (cancelEquiv_reduceWord w).trans (h ▸ (cancelEquiv_reduceWord w').symm)⟩
+
+section Aggregate
+variable {R : Type} (op : R → R → R) (e : R) (f : G → R) (undo : G → R)
+
+/-- **The value of a letter**: the generator's value, or its undo when read backwards. -/
+def letterValue (x : G × Bool) : R := if x.2 then f x.1 else undo x.1
+
+/-- **The aggregate of a word**: the fold of its letters' values. -/
+def wordValue (w : List (G × Bool)) : R := (w.map (letterValue f undo)).foldr op e
+
+variable (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hleft : ∀ a, op e a = a)
+  (hcancel : ∀ g, op (f g) (undo g) = e) (hcancel' : ∀ g, op (undo g) (f g) = e)
+include hassoc hleft hcancel hcancel'
+
+theorem letterValue_cancel (x : G × Bool) (a : R) :
+    op (letterValue f undo x) (op (letterValue f undo (flipLetter x)) a) = a := by
+  cases x with
+  | mk g b =>
+    cases b <;> simp only [letterValue, flipLetter, Bool.not_true, Bool.not_false, Bool.false_eq_true,
+      ↓reduceIte] <;> rw [← hassoc]
+    · rw [hcancel' g, hleft]
+    · rw [hcancel g, hleft]
+
+theorem wordValue_pushLetter (x : G × Bool) (s : List (G × Bool)) :
+    wordValue op e f undo (pushLetter x s) = op (letterValue f undo x) (wordValue op e f undo s) := by
+  cases s with
+  | nil => rfl
+  | cons y t =>
+    simp only [pushLetter]
+    split
+    · next hy =>
+      subst hy
+      simp only [wordValue, List.map_cons, List.foldr_cons]
+      rw [letterValue_cancel op e f undo hassoc hleft hcancel hcancel' x]
+    · rfl
+
+/-- **Shrinking a word never changes its aggregate.** -/
+theorem wordValue_reduceWord : ∀ w : List (G × Bool), wordValue op e f undo (reduceWord w) = wordValue op e f undo w
+  | [] => rfl
+  | x :: w => by
+    simp only [reduceWord]
+    rw [wordValue_pushLetter op e f undo hassoc hleft hcancel hcancel', wordValue_reduceWord w]
+    rfl
+
+/-- **A step next to its undo can be removed without changing the aggregate**, and so can any chain of such
+    removals and insertions. -/
+theorem wordValue_eq_of_cancelEquiv {w w' : List (G × Bool)} (h : CancelEquiv w w') :
+    wordValue op e f undo w = wordValue op e f undo w' := by
+  rw [← wordValue_reduceWord op e f undo hassoc hleft hcancel hcancel' w,
+    ← wordValue_reduceWord op e f undo hassoc hleft hcancel hcancel' w', reduceWord_eq_of_cancelEquiv h]
+
+end Aggregate
+
+/-- **On the operation itself**: on dial k, take generators that each have an undo (core result 2.12). Cancelling a
+    step next to its undo, or any chain of such removals and insertions, leaves the word's aggregate unchanged. -/
+theorem wordValue_circK_eq_of_cancelEquiv {R : Type} [CommRing R] (k : R) (f : G → R)
+    (hu : ∀ g, InvertibleOnDial k (f g)) {w w' : List (G × Bool)} (h : CancelEquiv w w') :
+    wordValue (circK k) 0 f (fun g => (hu g).inverse) w = wordValue (circK k) 0 f (fun g => (hu g).inverse) w' :=
+  wordValue_eq_of_cancelEquiv (circK k) 0 f (fun g => (hu g).inverse) (circK_assoc k) (zero_compose k)
+    (fun g => (hu g).comp_inverse) (fun g => by rw [circK_comm k]; exact (hu g).comp_inverse) h
+
+/-- On dial k the aggregate of a word is `chain` of its letters' values. -/
+theorem wordValue_circK_eq_chain {R : Type} [CommSemiring R] (k : R) (f undo : G → R) (w : List (G × Bool)) :
+    wordValue (circK k) 0 f undo w = chain k (w.map (letterValue f undo)) :=
+  foldr_circK_eq_chain k _
+
+end Words
+
 /-! ## 6. Small checks -/
 
 /-- A blind split is not unique: on dial 4, 2 ∘ 12 and 5 ∘ 5 are both 110. -/

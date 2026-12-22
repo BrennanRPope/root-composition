@@ -41,6 +41,23 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Known:* quadtree and Z-order addresses, number systems in a complex base and iterated function systems all build
   places from chains of affine steps; the reading of the operation's fold as such an address is a reframing.
 
+### The aggregate as a word
+
+- *The conjecture:* the aggregate is almost the same thing as a word, and a topological idea (paths that can be
+  shrunk) could be derived from the operation.
+- *Context:* the list record of [0.1.9](../topics/0__trunk/0_1_9__aggregate/README.md) is the free monoid, and the
+  undo is core result 2.12; letting a step cancel against its undo is the move from monoid to group.
+- *Tried (on a branch):* words in generators read forwards or backwards; a stack that cancels a letter against its undo
+  as it goes (`reduceWord`). Lean, choice-free: two words are equal up to removing or inserting a step next to its undo
+  exactly when they reduce to the same word (`cancelEquiv_iff_reduceWord_eq`), and when every generator has a
+  two-sided undo the aggregate does not change (`wordValue_eq_of_cancelEquiv`; on dial k, `chain` of the letters).
+  Generators with no undo (on the wall) can't be read backwards, so they stay out of the words.
+- *How it came out:* the normal form holds; drawn as a path, a step and its undo walk out and back to the same point.
+  On one dial the aggregate is commutative, so it forgets more than the word does: a b a⁻ b⁻ aggregates to 0 but is
+  already reduced. The word is the record; the aggregate is its value.
+- *Known:* reduced words as the normal form of the free group are standard; the reading of the operation's fold as a
+  word's value is a reframing. Not shown: the fundamental group, which needs paths in a space and deformations of them.
+
 ## Dec 20, 2026
 
 ### Leptons on the surface of a sphere
