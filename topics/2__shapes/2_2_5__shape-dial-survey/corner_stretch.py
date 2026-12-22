@@ -22,6 +22,11 @@ ST4  no split at t = 1 (Dec 22, later): t = 1 is only where the one-line bounds 
      Every piece falls as delta grows (for t > 1 the second piece is -(t^(2 delta) - 1)/(2 delta), which rises), so
      delta = 1/3 decides for every p <= 4/3. Printed: Phi at delta = 1/3 stays positive for t from 1e-4 to 1e4, smallest
      0.026 near t = 1.55. A hand proof of Phi >= 0 is the open step (numerical so far).
+ST5  a sharper stretch term: A(t) >= (1 - arctan(t)/t)/2 (from ln(1 + x) >= x/(1 + x) inside the average), so
+     A/sin^2 beta >= (1 - beta/t)(1 + t^2)/(2 t^2), which is 1/6 at t = 0 and 1/2 far out. With beta^2/sin^2 beta kept
+     exact, the one global inequality at delta = 1/3 has smallest value 0.151 near t = 0.92 (printed), six times the
+     room of ST4. Open: a hand proof. It mixes t^(2/3), (1 + t^2)^(1/6) and arctan t, and no single monotone or convex
+     quantity has been found; closing it needs either a few cells with monotone pieces or a certified interval check.
 mpmath, seconds; run by hand.
 """
 import mpmath as mp
@@ -60,3 +65,8 @@ if __name__ == "__main__":
     T = [mp.mpf(10)**(mp.mpf(e)/100) for e in range(-400, 401)]
     m = min((Phi(t), t) for t in T)
     print("ST4 at delta = 1/3: smallest Phi over t in [1e-4, 1e4]: %.4f at t = %.3f" % m)
+    def Phi2(t):
+        b = mp.atan(t); s2 = t*t/(1 + t*t); al = (1 - b/t)*(1 + t*t)/(2*t*t)
+        return a*t*s2**(d/2) + (1 - t**(2*d))/(2*d) + al*(1 - d*d*b*b*kap) - kap*b*b/s2
+    T = [mp.mpf(10)**(mp.mpf(e)/200) for e in range(-800, 801)]
+    print("ST5 at delta = 1/3: smallest value over t in [1e-4, 1e4]: %.4f at t = %.3f" % min((Phi2(t), t) for t in T))

@@ -2955,7 +2955,10 @@ from there (ST3), but the one-line bounds used up to 6/5 close it only to about 
 t = 1 is not a change of shape, only where those bounds switch. Keeping the secant power everywhere gives one formula
 for every t, Φ(t) = a·t·(t²/(1 + t²))^(δ/2) + (1 − t^(2δ))/(2δ) + (1 − δ²κπ²/4)/6 − κ(1 + t²)^(1/3), every piece of
 which falls as δ grows, so δ = 1/3 decides for every p ≤ 4/3. There Φ stays positive, smallest 0.026 near t = 1.55
-(ST4, numerical). A hand proof of that one inequality is what the all-hand stretch to 4/3 still needs.
+(ST4, numerical). A sharper stretch term, A(t) ≥ (1 − arctan(t)/t)/2, raises the smallest value to 0.151 near
+t = 0.92 (ST5). A hand proof of that one inequality is what the all-hand stretch to 4/3 still needs. It mixes t^(2/3),
+(1 + t²)^(1/6) and arctan t, and no single monotone or convex quantity has been found. Closing it needs either a few
+cells with monotone pieces or a certified interval check.
 
 *Coverage of the edge a = p.* Three proofs of the same statement, that G(s) = ∫₀¹ (1 − xᵖ)^a cos(sx) dx has only
 real zeros, together cover a = p for every 1 < p ≤ 50:

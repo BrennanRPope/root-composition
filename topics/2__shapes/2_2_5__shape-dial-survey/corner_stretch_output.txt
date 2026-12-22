@@ -4,3 +4,4 @@ ST1 delta 0.333: smallest K2/sin^2 beta on t <= 1: 0.1986, on t >= 1: 0.2228
 ST2 at delta = 1/3: cubic at u = 1: 0.0671, at u = 0: 0.6676; discriminant of its derivative: -0.0585
 ST3 t >= 1 at delta = 1/3: values at t = 1, 1.5, 2, 5: 0.223  0.367  0.621  3.838
 ST4 at delta = 1/3: smallest Phi over t in [1e-4, 1e4]: 0.0262 at t = 1.549
+ST5 at delta = 1/3: smallest value over t in [1e-4, 1e4]: 0.1511 at t = 0.923
