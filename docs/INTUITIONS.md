@@ -66,6 +66,14 @@ the idea was already in print, so that nobody reads a match with the literature 
   standard combinatorial topology. Not yet shown: that it matches the fundamental group of the space the complex
   draws (that needs the space and continuous paths, or a finite stand-in for them), and the link to the winding-number
   proofs.
+- *Which dials:* on one dial the operation ignores order, so the aggregate sees a loop only up to reordering: enough
+  round one hole, blind to the loop a·b·a⁻·b⁻ round two holes, which it sends to zero whatever the values
+  (`wordValue_circK_commutatorLoop`) though that word is already reduced. Mixed dials (two-number steps, the affine
+  maps) still miss a commutator of commutators, since that group is solvable (known). The operation on 2 × 2
+  whole-number matrices keeps order: with lifts [[1, 2], [0, 1]] and [[1, 0], [2, 1]] the commutator loop gets a nonzero
+  value, so it can't be shrunk (`commutatorLoop_not_shrinkable`). Those two matrices generate a free group (known, the
+  ping-pong argument), so that setting loses no loop on the figure eight; that general fact is credited here, not
+  proved.
 
 ## Dec 20, 2026
 

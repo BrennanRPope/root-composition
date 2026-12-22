@@ -877,6 +877,68 @@ theorem hollowLoop_shrinks_when_filled : EdgeHomotopic (fun _ : Unit => hollowLo
 example : IsEdgePath (V := Fin 3) (fun i => i) (fun i => i + 1) 0 0 hollowLoop := by
   simp only [hollowLoop, IsEdgePath, letterStart, letterFinish]; decide
 
+/-! ### Which dials tell loops apart
+
+With two holes (one point, two edge loops a and b, nothing filled: the figure eight) the loop a·b·a⁻·b⁻ is a reduced
+word, so it can't be shrunk; but any aggregate that ignores order gives it the value zero. On a single dial the
+operation ignores order, so one dial can tell loops round one hole apart and can't see a commutator. The operation on
+2 × 2 whole-number matrices keeps order, and the same loop gets a nonzero value there. -/
+
+/-- The commutator loop on the figure eight: a, then b, then a backwards, then b backwards. -/
+def commutatorLoop : List (Fin 2 × Bool) := [(0, true), (1, true), (0, false), (1, false)]
+
+/-- **One dial can't see the commutator**: on dial k, whatever values with undos the two loops get, the commutator
+    loop aggregates to 0, the value of the empty loop. -/
+theorem wordValue_circK_commutatorLoop {R : Type} [CommRing R] (k : R) (f undo : Fin 2 → R)
+    (hcancel : ∀ g, circK k (f g) (undo g) = 0) :
+    wordValue (circK k) 0 f undo commutatorLoop = 0 := by
+  rw [wordValue_circK_eq_chain]
+  have hp : (commutatorLoop.map (letterValue f undo)).Perm [f 0, undo 0, f 1, undo 1] := by
+    simp only [commutatorLoop, List.map_cons, List.map_nil, letterValue, ↓reduceIte, Bool.false_eq_true]
+    exact List.Perm.cons _ (List.Perm.trans (List.Perm.swap _ _ _) (List.Perm.cons _ (List.Perm.refl _)))
+  rw [Moves.LevelSets.chain_perm k hp]
+  simp only [chain]
+  rw [circK_zero, ← circK_assoc, ← circK_assoc, hcancel 0, zero_compose, hcancel 1]
+
+/-- **A word that is already reduced**: the commutator loop has no letter next to its own undo. -/
+theorem commutatorLoop_reduced : ReducedWord commutatorLoop := by
+  simp only [commutatorLoop, ReducedWord, flipLetter]; decide
+
+/-- A 2 × 2 whole-number matrix, read row by row. -/
+abbrev IntMatrix2 := Int × Int × Int × Int
+
+/-- **The operation on 2 × 2 whole-number matrices** at k = 1: X ∘ Y = X + Y + X·Y. -/
+def matrixCirc (x y : IntMatrix2) : IntMatrix2 :=
+  let (a, b, c, d) := x
+  let (p, q, r, s) := y
+  (a + p + (a * p + b * r), b + q + (a * q + b * s), c + r + (c * p + d * r), d + s + (c * q + d * s))
+
+theorem matrixCirc_assoc (x y z : IntMatrix2) : matrixCirc (matrixCirc x y) z = matrixCirc x (matrixCirc y z) := by
+  obtain ⟨a, b, c, d⟩ := x; obtain ⟨p, q, r, s⟩ := y; obtain ⟨t, u, v, w⟩ := z
+  simp only [matrixCirc, Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
+
+theorem zero_matrixCirc (x : IntMatrix2) : matrixCirc (0, 0, 0, 0) x = x := by
+  obtain ⟨p, q, r, s⟩ := x
+  simp only [matrixCirc, Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
+
+/-- The two steps: lifts [[1, 2], [0, 1]] and [[1, 0], [2, 1]] (each step is its lift minus the identity). -/
+def pingStep : Fin 2 → IntMatrix2 := fun g => if g = 0 then (0, 2, 0, 0) else (0, 0, 2, 0)
+
+/-- Their undos: lifts [[1, −2], [0, 1]] and [[1, 0], [−2, 1]]. -/
+def pingUndo : Fin 2 → IntMatrix2 := fun g => if g = 0 then (0, -2, 0, 0) else (0, 0, -2, 0)
+
+/-- **Matrices keep order**: with these two steps the commutator loop aggregates to a nonzero matrix (lift
+    [[21, −8], [8, −3]]), so the loop round two holes can't be shrunk, which one dial could not show. -/
+theorem commutatorLoop_not_shrinkable :
+    ¬ EdgeHomotopic (fun t : Empty => nomatch t) commutatorLoop [] := by
+  intro h
+  have := wordValue_eq_of_edgeHomotopic matrixCirc (0, 0, 0, 0) pingStep pingUndo matrixCirc_assoc zero_matrixCirc
+    (by decide) (by decide) (fun t => nomatch t) h
+  revert this
+  decide
+
 end EdgePaths
 
 /-! ## 6. Small checks -/
