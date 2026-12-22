@@ -34,3 +34,5 @@ CF9  at delta = 0.2: t <= 1 minimum 1.2098 vs 0.9941;  t >= 1 top 1.2830 vs a = 
      p 1.01: smallest (H - delta^2 K) and K, each over delta^2 t^2/(1 + t) or t^2/(1 + t): 0.0089  0.9253
      p 1.10: smallest (H - delta^2 K) and K, each over delta^2 t^2/(1 + t) or t^2/(1 + t): 0.1838  0.6931
      p 1.20: smallest (H - delta^2 K) and K, each over delta^2 t^2/(1 + t) or t^2/(1 + t): 0.3051  0.3957
+CF10 sup |g'| bound over p <= 1.2, |sigma| >= pi, eta <= pi/4: 0.0943 (needs < 0.9003)
+     eta >= pi/4 at p = 1.2: smallest margin over |sigma| >= pi sqrt 2: 0.0614
