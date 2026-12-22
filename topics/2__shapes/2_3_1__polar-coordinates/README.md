@@ -105,6 +105,7 @@ fill:
 
 - **One radius and one angle per axis** (log r₁, …, log rₙ; θ₁, …, θₙ). The radii fill all of space, or a
   cube once squeezed (section 4). This is the natural system for our operation, because ∘ₖ acts axis by axis.
+  With each axis's dial setting its size, these are the generalized polar coordinates of the [repo README](../../../README.md).
 - **Hyperspherical / Hopf coordinates** on the sphere |z₁|² + … + |zₙ|² = 1. The squared radii fill a
   **simplex** (check I1), and the angles ride on top.
 

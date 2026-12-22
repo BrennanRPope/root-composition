@@ -117,9 +117,9 @@ def huckelClosed (m : Nat) : Nat := 2 + 4 * m
 def mobiusClosed (m : Nat) : Nat := 4 * m
 
 theorem huckel_rule (m : Nat) : huckelClosed m % 4 = 2 := by
-  unfold huckelClosed; omega
+  unfold huckelClosed; rw [Nat.add_mul_mod_self_left]
 theorem mobius_rule (m : Nat) : mobiusClosed m % 4 = 0 := by
-  unfold mobiusClosed; omega
+  unfold mobiusClosed; exact Nat.mul_mod_right 4 m
 
 /-- Benzene: 6 = 4·1 + 2 is a Hückel closed shell. -/
 theorem benzene_aromatic : huckelClosed 1 = 6 := rfl

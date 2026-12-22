@@ -218,17 +218,6 @@ open Bracket
 
 /-! ## First use: e -/
 
-/-- Every fraction has a whole number at or above it (whole numbers unbounded), for core Lean's `Rat`. -/
-instance : OrderedFieldFacts.WholeNumbersUnbounded Rat where
-  wholeAbove x := x.ceil.toNat
-  le_wholeAbove x := by
-    have h1 := @Rat.le_ceil x
-    have h2 : (x.ceil : Int) ≤ (x.ceil.toNat : Int) := Int.self_le_toNat _
-    have h3 : ((x.ceil : Int) : Rat) ≤ ((x.ceil.toNat : Int) : Rat) := Rat.intCast_le_intCast.mpr h2
-    have h4 : (((x.ceil.toNat : Nat) : Int) : Rat) = ((x.ceil.toNat : Nat) : Rat) := Rat.intCast_natCast _
-    show x ≤ ((x.ceil.toNat : Nat) : Rat)
-    constructive_linarith
-
 section GenericE
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]

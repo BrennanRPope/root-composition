@@ -198,28 +198,42 @@ theorem bounded_up_to (f : Nat → Nat) : ∀ d, ∃ B, ∀ m, m ≤ d → f m �
     · obtain rfl : m = d + 1 := by constructive_linarith
       exact Nat.le_add_left _ _
 
-/-- **The count gap.** For every set built over atoms, read by its supports, one of two things holds:
-    its count held by k atoms is at most a polynomial in k, or for m as large as you like, 2m atoms hold at least
-    2^m elements (√2^k at k = 2m). Nothing grows steadily in between, so a count that is faster than every
-    polynomial and slower than every exponential (a half-exponential, what a half power set would need) belongs
-    to no set. One argument for every set; the only split is at a change in shape: supports bounded or not. -/
+/-- **The count gap.** For a set built over atoms, read by its supports, each side has its consequence. If no
+    element needs more than d atoms (supports stop), its count held by k atoms is at most a polynomial in k. If
+    elements needing more and more atoms keep occurring (supports never stop), then for m as large as you like,
+    2m atoms hold at least 2^m elements (√2^k at k = 2m). So a count that is faster than every polynomial and slower
+    than every exponential (a half-exponential, what a half power set would need) belongs to no set whose supports
+    are known to stop or known to keep occurring. Without choice this says less than an either-or: that every set
+    is on one side or the other asks whether an endless search finds anything, which needs excluded middle, so that
+    part is not claimed here (it was until Dec 21, 2026). -/
 theorem support_count_gap (P : SupportProfile) :
-    (∃ d B, ∀ k, P.held k ≤ (d + 1) * (B * (k + 1) ^ d)) ∨
-    (∀ N, ∃ m, N ≤ m ∧ 2 ^ m ≤ P.held (2 * m)) := by
-  by_cases h : ∀ N, ∃ m, N ≤ m ∧ 1 ≤ P.exactCount m
-  · right
-    intro N
-    obtain ⟨m, hNm, hm⟩ := h N
-    exact ⟨m, hNm, held_at_least_power_of_two_when_support_size_occurs P hm⟩
-  · left
-    obtain ⟨d, hd⟩ := Classical.not_forall.mp h
-    have hzero : ∀ m, d < m → P.exactCount m = 0 := by
-      intro m hm
-      apply Classical.byContradiction
-      intro hne
-      exact hd ⟨m, by constructive_linarith, by constructive_linarith_cases⟩
+    ((∃ d, ∀ m, d < m → P.exactCount m = 0) → ∃ d B, ∀ k, P.held k ≤ (d + 1) * (B * (k + 1) ^ d)) ∧
+    ((∀ N, ∃ m, N ≤ m ∧ 1 ≤ P.exactCount m) → ∀ N, ∃ m, N ≤ m ∧ 2 ^ m ≤ P.held (2 * m)) := by
+  constructor
+  · intro ⟨d, hzero⟩
     obtain ⟨B, hB⟩ := bounded_up_to P.exactCount d
     exact ⟨d, B, held_polynomial_when_support_bounded P hzero hB⟩
+  · intro h N
+    obtain ⟨m, hNm, hm⟩ := h N
+    exact ⟨m, hNm, held_at_least_power_of_two_when_support_size_occurs P hm⟩
+
+/-- **Nothing in between.** No set built over atoms has a count that beats every polynomial and yet, from some point
+    on, stays below 2^m at 2m atoms (√2^k at k = 2m): a half-exponential count, which a half power set would need,
+    is ruled out. This is the gap stated as a refusal, so it needs no excluded middle, where the either-or (each set
+    is on one side or the other) does. Why: below 2^m past N, no element needs exactly m atoms for any m ≥ N, so
+    supports stop at N, and then the count is at most a polynomial. -/
+theorem no_count_between_polynomial_and_exponential (P : SupportProfile)
+    (beats : ∀ d B, ∃ k, (d + 1) * (B * (k + 1) ^ d) < P.held k)
+    (below : ∃ N, ∀ m, N ≤ m → P.held (2 * m) < 2 ^ m) : False := by
+  obtain ⟨N, hN⟩ := below
+  have stops : ∀ m, N < m → P.exactCount m = 0 := fun m hm =>
+    match h : P.exactCount m with
+    | 0 => rfl
+    | n + 1 => absurd (held_at_least_power_of_two_when_support_size_occurs P (m := m) (h ▸ Nat.succ_le_succ n.zero_le))
+        (Nat.not_le_of_lt (hN m (Nat.le_of_lt hm)))
+  obtain ⟨d, B, hle⟩ := (support_count_gap P).1 ⟨N, stops⟩
+  obtain ⟨k, hk⟩ := beats d B
+  exact Nat.not_lt_of_le (hle k) hk
 
 /-- The basic Fraenkel model's atoms: one element per atom, support size 1. 2m atoms hold 2m of them. -/
 def atoms : SupportProfile where

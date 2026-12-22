@@ -1,0 +1,9 @@
+lowest rate squared over the ball's of the same volume, by grid steps from centre to reach
+                               12       16       20       24       30   smooth limit    area  energy measure
+  ball                    0.99697  0.99825  0.99886  0.99919  0.99948       0.99999  4.8360        1.6911
+  cube                    1.15306  1.15366  1.15396  1.15412  1.15425       1.15450  6.0000        1.9063
+  rhombic dodecahedron    1.04600  1.04845  1.04963  1.05028  1.05084       1.05184  5.3454        1.7782
+  truncated octahedron    1.04968  1.05160  1.05252  1.05302  1.05343       1.05419  5.3147        1.7761
+controls: ball 1, cube 1.15450
+the truncated octahedron is below the rhombic dodecahedron at every grid: True; in the limit by 0.0021
+on round 78's grids of whole cubes: 10: 1.7180 and 1.7327; 14: 1.7353 and 1.7453; 18: 1.7449 and 1.7523; 22: 1.7510 and 1.7567; 26: 1.7552 and 1.7597 (rhombic dodecahedron, truncated octahedron): the order there is the other way round

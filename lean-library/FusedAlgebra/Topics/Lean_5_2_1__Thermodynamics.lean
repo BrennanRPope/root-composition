@@ -30,6 +30,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField
+import FusedAlgebra.Topics.Lean_2_2_8__ShapeDependencies
 
 namespace ThermoFused
 
@@ -283,7 +285,7 @@ theorem decimation_den (X1 X2 : Moves.Fraction) : (X1 * X2 + 1) + (X1 + X2) = (X
 -- `ising_series`: same statement as `InfoFused.bsc_polarization`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The lens of velocity addition, M(t) = (1 − t)/(1 + t). -/
-def lens (t : Moves.Fraction) : Moves.Fraction := (1 - t) / (1 + t)
+def lens {K : Type} [Lean.Grind.Field K] (t : K) : K := (1 - t) / (1 + t)
 
 /-- The lens turns velocity addition (bonds in parallel) into multiplication
     (bonds in series): polynomial form. -/
@@ -305,12 +307,16 @@ theorem lens_involution (t : Moves.Fraction) (h : 1 + t ≠ 0) : lens (lens t) =
   rw [e1, e2]; constructive_arith
 
 /-- The self-dual point (2D Ising critical point, tanh K_c = √2 − 1) is the
-    fixed point of the lens: any t with t² + 2t − 1 = 0.
-    Vacuous over ℚ (Dec 8, 2026 review): t² + 2t − 1 = 0 has no rational root (t = √2 − 1).
-    The Mathlib copy, over a field, is the working statement. -/
-theorem lens_fixed_point (t : Moves.Fraction) (h : 1 + t ≠ 0) (ht : t * t + 2 * t - 1 = 0) :
+    fixed point of the lens: any t with t² + 2t − 1 = 0. Over any field, since no fraction solves it;
+    `lens_fixed_point_witness` is a point that does. -/
+theorem lens_fixed_point {K : Type} [Lean.Grind.Field K] (t : K) (h : 1 + t ≠ 0) (ht : t * t + 2 * t - 1 = 0) :
     lens t = t := by
   unfold lens; constructive_arith
+
+/-- **`lens_fixed_point` is not empty:** 16 among the whole numbers that wrap round 41 (16² + 2·16 = 1) is its own
+    lens image. -/
+theorem lens_fixed_point_witness : ∃ t : WrapAroundField.Wrap41, 1 + t ≠ 0 ∧ t * t + 2 * t - 1 = 0 ∧ lens t = t :=
+  ⟨16, by decide, by decide, lens_fixed_point 16 (by decide) (by decide)⟩
 
 /-- A Doppler factor D² = (1 + β)/(1 − β) is the reciprocal of the lens, so
     temperature ratios of boosted blackbody light multiply as boosts add. -/
@@ -414,11 +420,16 @@ theorem wick_num (i k a b : Moves.Fraction) :
     i * a + i * b + k * (i * a) * (i * b) = i * (a + b + (i * k) * a * b) := by constructive_ring
 
 /-- …and denominator.  On the k = 0 axis thermal tanh addition (two walls)
-    becomes quantum tan addition (a turn).
-    Vacuous over ℚ (Dec 8, 2026 review): no rational i has i·i = −1. The Mathlib copy, over a
-    commutative ring, is the working statement. -/
-theorem wick_den (i q a b : Moves.Fraction) (hi : i * i = -1) :
-    1 - q * (i * a) * (i * b) = 1 - (-q) * a * b := by constructive_arith
+    becomes quantum tan addition (a turn). Over any commutative ring, since no fraction i has i·i = −1;
+    `wick_den_witness` is a number that does. The same fact as `ShapeDependencies.turn_den`, proved there. -/
+theorem wick_den {R : Type} [Lean.Grind.CommRing R] (i q a b : R) (hi : i * i = -1) :
+    1 - q * (i * a) * (i * b) = 1 - (-q) * a * b := ShapeDependencies.turn_den i q a b hi
+
+/-- **`wick_den` is not empty:** 9 among the whole numbers that wrap round 41 has 9·9 = −1, and the identity holds
+    there for every q, a and b. -/
+theorem wick_den_witness : ∃ i : WrapAroundField.Wrap41,
+    i * i = -1 ∧ ∀ q a b, 1 - q * (i * a) * (i * b) = 1 - (-q) * a * b :=
+  ⟨9, by decide, fun q a b => wick_den 9 q a b (by decide)⟩
 
 /-! ## 10. Fluctuation theorems and chemistry -/
 

@@ -64,8 +64,8 @@ theorem gcd_one_of_no_prime {a c : Int} (ha : a ≠ 0)
   · obtain ⟨q, hq, hqd⟩ := CircleOp.Cube.exists_prime_factor (Int.gcd a c) (by constructive_linarith_cases)
     exfalso
     apply H q hq
-    · exact Int.ofNat_dvd_left.mpr (Nat.dvd_trans hqd (Nat.gcd_dvd_left _ _))
-    · exact Int.ofNat_dvd_left.mpr (Nat.dvd_trans hqd (Nat.gcd_dvd_right _ _))
+    · exact Int.ofNat_dvd_left.mpr (Nat.dvd_trans hqd (WholeNumberFacts.gcd_dvd_left _ _))
+    · exact Int.ofNat_dvd_left.mpr (Nat.dvd_trans hqd (WholeNumberFacts.gcd_dvd_right _ _))
 
 /-- x divides x^p for p ≥ 1. -/
 theorem dvd_self_pow (x : Int) {p : Nat} (hp : 1 ≤ p) : x ∣ x ^ p := by
@@ -83,7 +83,7 @@ theorem cop_left {p : Nat} {a b c : Int} (ha : a ≠ 0) (hcop : Int.gcd a b = 1)
     exact Int.dvd_sub (Int.dvd_trans hqc (dvd_self_pow c hp))
       (Int.dvd_trans hqa (dvd_self_pow a hp))
   have hqb := prime_dvd_of_dvd_pow hq hb
-  have : q ∣ Int.gcd a b := Nat.dvd_gcd (Int.ofNat_dvd_left.mp hqa) (Int.ofNat_dvd_left.mp hqb)
+  have : q ∣ Int.gcd a b := WholeNumberFacts.dvd_gcd (Int.ofNat_dvd_left.mp hqa) (Int.ofNat_dvd_left.mp hqb)
   rw [hcop] at this
   have := Nat.le_of_dvd (by decide) this
   have := hq.1; constructive_linarith
@@ -100,11 +100,12 @@ theorem normalize_core' {p : Nat} (hp : p % 2 = 1) {o1 e o2 : Int}
     ∃ a' b' c' : Int, a' ^ p + b' ^ p = c' ^ p ∧ a' % 4 = 3 ∧ b' % 2 = 0
       ∧ (a' * b' * c').natAbs = (o1 * e * o2).natAbs
       ∧ a'.natAbs = o1.natAbs ∧ b'.natAbs = e.natAbs := by
-  rcases (show o1 % 4 = 3 ∨ o1 % 4 = 1 by omega) with h4 | h4
+  rcases WholeNumberFacts.Int.emod_four_of_odd h1 with h4 | h4
   · refine ⟨o1, e, -o2, ?_, h4, he, ?_, rfl, rfl⟩
     · rw [neg_pow_of_odd hp]; constructive_linarith
     · simp [Int.natAbs_mul, Int.natAbs_neg]
-  · refine ⟨-o1, -e, o2, ?_, by omega, by omega, ?_, Int.natAbs_neg o1, Int.natAbs_neg e⟩
+  · refine ⟨-o1, -e, o2, ?_, WholeNumberFacts.Int.neg_emod_four_of_emod_four_eq_one h4,
+      WholeNumberFacts.Int.neg_emod_two_of_emod_two_eq_zero he, ?_, Int.natAbs_neg o1, Int.natAbs_neg e⟩
     · rw [neg_pow_of_odd hp, neg_pow_of_odd hp]; constructive_linarith
     · simp [Int.natAbs_mul, Int.natAbs_neg]
 
@@ -126,8 +127,8 @@ theorem frey_normalize_cop {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : In
     rintro ⟨h1, h2⟩
     have d1 : 2 ∣ a.natAbs := Int.natAbs_dvd_natAbs.mpr (Int.dvd_of_emod_eq_zero h1)
     have d2 : 2 ∣ b.natAbs := Int.natAbs_dvd_natAbs.mpr (Int.dvd_of_emod_eq_zero h2)
-    have : 2 ∣ Int.gcd a b := Nat.dvd_gcd d1 d2
-    rw [hcop] at this; omega
+    have : 2 ∣ Int.gcd a b := WholeNumberFacts.dvd_gcd d1 d2
+    rw [hcop] at this; exact absurd (Nat.le_of_dvd (by decide) this) (by decide)
   have hm : (a ^ p + b ^ p) % 2 = c ^ p % 2 := by rw [h]
   rw [Int.add_emod, ha, hb, hc] at hm
   have hnc := neg_pow_of_odd hp c
@@ -139,7 +140,10 @@ theorem frey_normalize_cop {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : In
     rw [h0] at h4
     exact habc (Int.natAbs_eq_zero.mp h4.symm)
   rcases (show (a % 2 = 0 ∧ b % 2 = 1 ∧ c % 2 = 1) ∨ (a % 2 = 1 ∧ b % 2 = 0)
-      ∨ (a % 2 = 1 ∧ b % 2 = 1 ∧ c % 2 = 0) by omega) with ⟨h1, h2, h3⟩ | ⟨h1, h2⟩ | ⟨h1, h2, h3⟩
+      ∨ (a % 2 = 1 ∧ b % 2 = 1 ∧ c % 2 = 0) by
+        rcases WholeNumberFacts.Int.emod_two_eq a with x | x <;> rcases WholeNumberFacts.Int.emod_two_eq b with y | y <;>
+          rcases WholeNumberFacts.Int.emod_two_eq c with z | z <;> rw [x, y, z] at hm ⊢ <;>
+          first | decide | exact absurd hm (by decide) | exact absurd ⟨x, y⟩ hnot) with ⟨h1, h2, h3⟩ | ⟨h1, h2⟩ | ⟨h1, h2, h3⟩
   · obtain ⟨a', b', c', e1, e2, e3, e4, e5, e6⟩ :=
       normalize_core' hp h2 h1 (o2 := -c) (by rw [hnc]; constructive_linarith)
     refine ⟨a', b', c', e1, e2, e3, ?_, ?_⟩
@@ -151,7 +155,7 @@ theorem frey_normalize_cop {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : In
     · rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]
     · rw [gcd_natAbs_congr e5 e6]; exact hcop
   · obtain ⟨a', b', c', e1, e2, e3, e4, e5, e6⟩ :=
-      normalize_core' hp h1 (show (-c) % 2 = 0 by omega) (o2 := b) (by rw [hnc]; constructive_linarith)
+      normalize_core' hp h1 (WholeNumberFacts.Int.neg_emod_two_of_emod_two_eq_zero h3) (o2 := b) (by rw [hnc]; constructive_linarith)
     refine ⟨a', b', c', e1, e2, e3, ?_, ?_⟩
     · rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]; constructive_ring
     · rw [gcd_natAbs_congr e5 (e6.trans (Int.natAbs_neg c))]; exact hac
@@ -179,7 +183,7 @@ theorem flt_of_no_frey_curve (H : NoFreyCurve) : ∀ n, 3 ≤ n → FLT n := by
     subst hz0
     rw [Nat.zero_pow (by constructive_linarith)] at hxyz
     have : x ^ p = 0 := by constructive_linarith
-    exact hx (Nat.pow_eq_zero.mp this).1
+    exact absurd this (Nat.pos_iff_ne_zero.mp (Nat.pow_pos (Nat.pos_of_ne_zero hx)))
   have habc : (x : Int) * (y : Int) * (z : Int) ≠ 0 := by
     have hx' : (x : Int) ≠ 0 := by exact_mod_cast hx
     have hy' : (y : Int) ≠ 0 := by exact_mod_cast hy

@@ -35,6 +35,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_2_8__Statistics
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField
 
 namespace GraphTheory
 open CircleOp
@@ -165,45 +166,60 @@ theorem wheatstone (p : Moves.Fraction) :
 /-! # 3. The diamond lattice: the dial pair iterated -/
 
 /-- One diamond step: two series pairs in parallel. -/
-def diamond (p : Moves.Fraction) : Moves.Fraction := circK (-1) (p * p) (p * p)
+def diamond {R : Type} [Lean.Grind.CommRing R] (p : R) : R := circK (-1) (p * p) (p * p)
 
-theorem diamond_poly (p : Moves.Fraction) : diamond p = 2 * p ^ 2 - p ^ 4 := by
+theorem diamond_poly {R : Type} [Lean.Grind.CommRing R] (p : R) : diamond p = 2 * p ^ 2 - p ^ 4 := by
   unfold diamond circK; constructive_ring
 
-/-- **The golden fixed point.** If p² = 1 − p (p = (√5 − 1)/2), the diamond step fixes p. -/
-theorem golden_fixed (p : Moves.Fraction) (h : p * p = 1 - p) : diamond p = p := by
+/-- **The golden fixed point.** If p² = 1 − p (p = (√5 − 1)/2), the diamond step fixes p. Over any commutative ring,
+    since no fraction has p² = 1 − p; `golden_point_witness` is a point that does. -/
+theorem golden_fixed {R : Type} [Lean.Grind.CommRing R] (p : R) (h : p * p = 1 - p) : diamond p = p := by
   unfold diamond circK
-  have h4 : p * p * (p * p) = 2 - 3 * p := by rw [h]; constructive_linarith
-  constructive_linarith
+  have h4 : p * p * (p * p) = 2 - 3 * p := by rw [h]; constructive_arith
+  constructive_arith
 
-/-- Slope there: 4p − 4p³ = 4 − 4p (≈ 1.528 > 1, so the fixed point repels). -/
-theorem golden_slope (p : Moves.Fraction) (h : p * p = 1 - p) : 4 * p - 4 * (p * p * p) = 4 - 4 * p := by
+/-- Slope there: 4p − 4p³ = 4 − 4p (≈ 1.528 > 1 at the golden ratio on the number line, so the fixed point repels). -/
+theorem golden_slope {R : Type} [Lean.Grind.CommRing R] (p : R) (h : p * p = 1 - p) : 4 * p - 4 * (p * p * p) = 4 - 4 * p := by
   have h3 : p * p * p = p - (1 - p) := by
     have : p * p * p = p * (p * p) := by constructive_ring
-    rw [this, h]; constructive_linarith
+    rw [this, h]; constructive_arith
   rw [h3]; constructive_ring
 
-/-- The Potts diamond step at Q colours. -/
-def diamondQ (Q t : Moves.Fraction) : Moves.Fraction := lens (Q - 2) (1 - Q) (t * t) (t * t)
+/-- **`golden_fixed` and `golden_slope` are not empty:** 6 among the whole numbers that wrap round 41 has 6² = 1 − 6;
+    the diamond step fixes it, with slope 4 − 4·6. -/
+theorem golden_point_witness : ∃ p : WrapAroundField.Wrap41,
+    p * p = 1 - p ∧ diamond p = p ∧ 4 * p - 4 * (p * p * p) = 4 - 4 * p :=
+  ⟨6, by decide, golden_fixed 6 (by decide), golden_slope 6 (by decide)⟩
 
-theorem diamondQ_one (t : Moves.Fraction) : diamondQ 1 t = diamond t := by
+/-- The Potts diamond step at Q colours. -/
+def diamondQ {K : Type} [Lean.Grind.Field K] (Q t : K) : K := lens (Q - 2) (1 - Q) (t * t) (t * t)
+
+theorem diamondQ_one {K : Type} [Lean.Grind.Field K] (t : K) : diamondQ 1 t = diamond t := by
   unfold diamondQ diamond lens circK; constructive_arith
 
-/-- Ising (Q = 2): if t³ + t² + t = 1, the diamond step fixes t. -/
-theorem ising_fixed (t : Moves.Fraction) (h : t * t * t + t * t + t = 1) : diamondQ 2 t = t := by
+/-- Ising (Q = 2): if t³ + t² + t = 1, the diamond step fixes t. Over any field, since no fraction solves the cubic;
+    `ising_fixed_witness` is a point that does. Where 2 = 0 the cubic's only solution is t = 1, and the step's own
+    denominator is 0 there, so 2 ≠ 0 is asked for. -/
+theorem ising_fixed {K : Type} [Lean.Grind.Field K] (t : K) (h2 : (2 : K) ≠ 0) (h : t * t * t + t * t + t = 1) : diamondQ 2 t = t := by
   unfold diamondQ lens
   have h4 : t * t * (t * t) = 2 * t - 1 := by
     have e : t * t * (t * t) = t * (t * t * t) := by constructive_ring
     rw [e]
-    have e2 : t * t * t = 1 - t * t - t := by constructive_linarith
-    rw [e2]; constructive_linarith
-  have hd : 1 - (1 - 2) * (t * t) * (t * t) = 2 * t := by constructive_linarith
+    have e2 : t * t * t = 1 - t * t - t := by constructive_arith
+    rw [e2]; constructive_arith
+  have hd : 1 - (1 - 2) * (t * t) * (t * t) = 2 * t := by constructive_arith
   rw [hd]
-  have ht : t ≠ 0 := by intro h0; rw [h0] at h; constructive_linarith
+  have ht : t ≠ 0 := by intro h0; rw [h0] at h; constructive_arith
   constructive_arith
 
+/-- **`ising_fixed` is not empty:** 13 among the whole numbers that wrap round 41 solves the cubic, and the diamond
+    step fixes it. -/
+theorem ising_fixed_witness : ∃ t : WrapAroundField.Wrap41,
+    (2 : WrapAroundField.Wrap41) ≠ 0 ∧ t * t * t + t * t + t = 1 ∧ diamondQ 2 t = t :=
+  ⟨13, by decide, by decide, ising_fixed 13 (by decide) (by decide)⟩
+
 /-- Three colours: the diamond fixed point is exactly 1/2. -/
-theorem three_state_fixed : diamondQ 3 (1 / 2) = 1 / 2 := by
+theorem three_state_fixed : diamondQ 3 (1 / 2) = (1 / 2 : Moves.Fraction) := by
   unfold diamondQ lens; constructive_arith
 
 /-! # 4. Products: the strong product is the Kronecker circle operation -/
