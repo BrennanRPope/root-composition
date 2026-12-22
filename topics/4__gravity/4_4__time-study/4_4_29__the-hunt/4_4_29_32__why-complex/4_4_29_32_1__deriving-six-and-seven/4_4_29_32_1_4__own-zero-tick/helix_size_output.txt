@@ -1,0 +1,70 @@
+0. pitch the electron and muon need (fixed by round 101, used only in step 4): 3.4812 deg = 0.060758 rad, window 3.4792 to 3.4831 deg; arm in ticks 1/tan = 16.439
+   joint test at the needed pitch: (4.2659562525303505e-09, 1776.9665095166686, 0.40566129631799114)
+
+1. A BALANCE
+   B1 axiom 8's principle, arc per tick = rise per tick: tan(alpha) = 1, alpha = 45 deg (round 101's A)
+   B2 kept quantity per tick, arc^2 + rise^2 = R^2 + 1 (rise one tick per radian):
+      derivative 2R vanishes only at R = 0; least value 1.0 at R = 0.0 (no turn at all)
+      axiom 3c's floor keeps the update's kept quantity from running away for any strength up to its bound;
+      it is kept, not stationary at one value, so it bounds the turn per tick (at most a half turn) and picks none
+   B3 a cell's own balance (round 81), balanced radii from round 92's four tension routes (wall_tension_output.txt):
+      mirror cell        sigma 1.5708: radius 0.430, pitch 66.7 deg
+      sixth-turn cell    sigma 1.0472: radius 0.492, pitch 63.8 deg
+      one link           sigma 0.5000: radius 0.630, pitch 57.8 deg
+      wall's own level   sigma 3.9374: radius 0.399, pitch 68.2 deg
+   in general, A R^p against B R^-q balances at R = (qB/(pA))^(1/(p+q)); ratio B/A each pair needs for R = 1/tan(needed):
+      p=2 q=1: B/A = 8.884e+03
+      p=2 q=2: B/A = 7.302e+04
+      p=3 q=1: B/A = 2.191e+05
+      p=3 q=2: B/A = 1.801e+06
+      p=2 q=3: B/A = 8.002e+05
+   the theory's ratios are of order one (round 92), so a balance gives an order-one pitch
+
+2. A FIT
+   F1 one radian per tick never closes (pi irrational); closest return in 100000 ticks misses by 6.03e-05 rad at 710 ticks
+   F2 rise per whole turn = 2 pi ticks = 6.283185, never a whole number of ticks
+   F3 a helix along a grid direction has tan = p/q; the axioms pick no p, q; the simplest, 1/1, is 45 deg
+      window for tan: 0.060799 to 0.060866; smallest fraction inside it: 9/148
+   F3 bound check tan = 1/16 (whole arm)           3.576 deg: muon ratio        -1.121 ppm (-5.1e+01 errors), tau  1776.964 MeV, passes False
+   F3 bound check tan = 1/17 (whole arm)           3.366 deg: muon ratio        +1.234 ppm (+5.7e+01 errors), tau  1776.969 MeV, passes False
+
+3. A LEFTOVER
+   L1 tetrahedral gap round an edge (round 101 D)    7.356 deg: muon ratio      -187.017 ppm (-8.6e+03 errors), tau  1776.615 MeV, passes False
+   L2 slots minus the phase (round 101 E)          2.268 deg: muon ratio        +8.063 ppm (+3.7e+02 errors), tau  1776.982 MeV, passes False
+   L3 finite tick leftover 1 - n arctan(1/n) = needed pitch at n = 2.2134 (not whole)
+   L3 n = 1                                       12.296 deg: muon ratio     -1540.489 ppm (-7.1e+04 errors), tau  1774.074 MeV, passes False
+   L3 n = 2                                        4.166 deg: muon ratio       -10.338 ppm (-4.7e+02 errors), tau  1776.947 MeV, passes False
+   L3 n = 3                                        1.991 deg: muon ratio        +8.781 ppm (+4.0e+02 errors), tau  1776.983 MeV, passes False
+   L3 n = 4                                        1.151 deg: muon ratio        +9.715 ppm (+4.5e+02 errors), tau  1776.985 MeV, passes False
+   L4 sixth of a turn minus one radian             2.704 deg: muon ratio        +6.254 ppm (+2.9e+02 errors), tau  1776.978 MeV, passes False  [after-look, not counted]
+   L5 icosahedral shell gap, arctan 2 - 60 deg     3.435 deg: muon ratio        +0.512 ppm (+2.4e+01 errors), tau  1776.967 MeV, passes False  [after-look, not counted]
+
+6. THE HUNCHES
+   H1 helix arm 2.0, rise 0.7 per radian: curvature 0.4454, torsion 0.1559, torsion/curvature 0.3500 = tan(pitch) 0.3500
+      light speed one fixes arc^2 + rise^2 per tick; the split (torsion against curvature) is the pitch itself;
+      the theory's only statement on the split is axiom 8's moving as much as staying: torsion = curvature, 45 deg
+      if the arm is a length in space: one radian per tick moves the tip R steps per tick, and light's speed one
+      needs R <= 1, so tan(pitch) = 1/R >= 1: a helix traced in space is never flatter than 45 deg
+      the needed arm, 16.44 steps, would move the tip at 16.44 times light's speed: it can't be in space
+   H2 triple helix read along one line at one height: x_k = O + R cos(theta + 2 pi k/3)
+      with R/O = sqrt 2 and theta = two ninths: [2.379438 0.04035  0.580212]  = the rule's square roots [2.379438 0.04035  0.580212]
+      so the rule is a triple helix with the cone's arm (round 53) read at height two ninths: a restatement
+      rigid triangle: strands with different pitches drift apart in height by (b1 - b2) per radian:
+         pitch difference 0.0: height drift after 0, 10, 100 radians [0.0, 0.0, 0.0]
+         pitch difference 0.001: height drift after 0, 10, 100 radians [0.0, 0.01, 0.1]
+      a triangle that keeps its shape (C66) needs one pitch for all three strands: one shared shrink follows
+      if the reading height moved with time, one radian per tick, the masses would cycle each tick:
+         tick 0: mass ratios to the lightest 206.77, 3477.47
+         tick 1: mass ratios to the lightest 14.27, 23.66
+         tick 2: mass ratios to the lightest 10.18, 284.16
+      so the reader must ride with the strands: two ninths is a fixed offset between reader and strand
+   H3 strands one step thick, one tick of rise per radian: neighbours along the axis 2 pi / N apart,
+   H3 touching, 2 strands                         71.439 deg: muon ratio   -846172.053 ppm (-3.9e+07 errors), tau   227.564 MeV, passes False
+   H3 touching, 3 strands                         61.480 deg: muon ratio   -662841.453 ppm (-3.0e+07 errors), tau   551.210 MeV, passes False
+   H4 rope and packing angles (known), strands as thick as the arm:
+   H4 single tight                                21.800 deg: muon ratio    -15659.211 ppm (-7.2e+05 errors), tau  1747.575 MeV, passes False
+   H4 single close-packed                         18.100 deg: muon ratio     -7370.113 ppm (-3.4e+05 errors), tau  1763.131 MeV, passes False
+   H4 double close-packed                         32.500 deg: muon ratio    -78292.936 ppm (-3.6e+06 errors), tau  1630.149 MeV, passes False
+   H4 double tight                                45.000 deg: muon ratio   -269158.252 ppm (-1.2e+07 errors), tau  1273.885 MeV, passes False
+   H4 double zero-twist                           39.400 deg: muon ratio   -165616.615 ppm (-7.6e+06 errors), tau  1466.834 MeV, passes False
+   H4 triple zero-twist                           42.800 deg: muon ratio   -225102.969 ppm (-1.0e+07 errors), tau  1355.880 MeV, passes False
