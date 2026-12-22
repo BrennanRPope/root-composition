@@ -80,7 +80,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *The conjecture:* topology may come in a family, one kind at one setting of the dial and another kind at another.
 - *Context:* the loops work showed that which loops the aggregate can tell apart depends on whether the numbers
   commute; knots were the next test.
-- *Tried (on a branch):* colour each arc of a knot diagram; at a crossing the under-arc turns about the over-arc,
+- *Tried:* colour each arc of a knot diagram; at a crossing the under-arc turns about the over-arc,
   c = t·a + (1 − t)·b, which is the operation on the dial whose wall sits at b (`crossing_is_circK`). The trefoil's
   condition is proved both ways (`trefoil_colouring_iff`: two colours exactly when t² − t + 1 = 0). Computed exactly
   for the trefoil, figure eight, 5₁ and 5₂: two colours exist only at the zeros of the Alexander polynomial
