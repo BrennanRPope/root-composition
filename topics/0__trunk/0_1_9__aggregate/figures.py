@@ -264,7 +264,7 @@ save_small(fig4, HERE / "core.png", dpi=100, bbox_inches="tight")
 
 # Figures 5 and 6 (generalized-polar.png, slices.png): the README's opening pair. Every two-part number system
 # x + y·ε with ε² = k·ε − d is one slice of one picture. Write a point as a size times a pure turn at every dial
-# (generalized polar coordinates; page 2.3.1's hyperspherical coordinates are the rotation case), then read both parts on log rulers, the turn's amount and the log of the size (a second
+# (generalized polar coordinates: the dial sets the size; ordinary polar coordinates are the complex plane's), then read both parts on log rulers, the turn's amount and the log of the size (a second
 # step, not part of the coordinates): multiplying adds the turns' amounts and the logs of the sizes, in every slice. The
 # slice only decides how a turn is read back as a value: tan (complex), tanh (split), the turn itself (dual), and
 # (e^(k·turn) − 1)/k on the project's own rule a + b + k·ab (d = 0). Figure 6 draws the same compose in each slice's

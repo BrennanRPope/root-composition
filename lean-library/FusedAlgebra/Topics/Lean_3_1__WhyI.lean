@@ -48,7 +48,9 @@ theorem dial_line_circ (k a b : Int) : (1 + k * a) * b + a = a + b + k * a * b :
 
 /-! ## 3. Twist plus length gives a quarter turn J with J² = −1 -/
 
-def constructive_linarith_cases (u₁ u₂ v₁ v₂ : Int) : Int := u₁ * v₂ - u₂ * v₁
+/-- The twist of two moves: the signed area ω(u, v) = u₁v₂ − u₂v₁ (the standard symplectic form on the plane, also the
+    2 × 2 determinant). Not core Lean's tactic of the same name. -/
+def omega (u₁ u₂ v₁ v₂ : Int) : Int := u₁ * v₂ - u₂ * v₁
 def dot (u₁ u₂ v₁ v₂ : Int) : Int := u₁ * v₁ + u₂ * v₂
 /-- J(x, y) = (−y, x), written by components. -/
 def J₁ (_x y : Int) : Int := -y
@@ -63,18 +65,18 @@ theorem J_keeps_length (x y : Int) : dot (J₁ x y) (J₂ x y) (J₁ x y) (J₂ 
   unfold dot J₁ J₂; constructive_arith
 
 /-- The compatible-triple relation ω(u, v) = g(Ju, v). -/
-theorem omega_eq_dot_J (u₁ u₂ v₁ v₂ : Int) : constructive_linarith_cases u₁ u₂ v₁ v₂ = dot (J₁ u₁ u₂) (J₂ u₁ u₂) v₁ v₂ := by
-  unfold constructive_linarith_cases dot J₁ J₂; constructive_arith
+theorem omega_eq_dot_J (u₁ u₂ v₁ v₂ : Int) : omega u₁ u₂ v₁ v₂ = dot (J₁ u₁ u₂) (J₂ u₁ u₂) v₁ v₂ := by
+  unfold omega dot J₁ J₂; constructive_arith
 
 /-- J is "positive" for the orientation: ω(u, Ju) = |u|² ≥ 0. -/
-theorem omega_u_Ju (x y : Int) : constructive_linarith_cases x y (J₁ x y) (J₂ x y) = x * x + y * y := by
-  unfold constructive_linarith_cases J₁ J₂; constructive_arith
+theorem omega_u_Ju (x y : Int) : omega x y (J₁ x y) (J₂ x y) = x * x + y * y := by
+  unfold omega J₁ J₂; constructive_arith
 
 /-! ## 4. A mirror flips the twist and turns J into −J -/
 
 /-- Mirror R(x, y) = (x, −y). -/
-theorem mirror_flips_omega (u₁ u₂ v₁ v₂ : Int) : constructive_linarith_cases u₁ (-u₂) v₁ (-v₂) = - constructive_linarith_cases u₁ u₂ v₁ v₂ := by
-  unfold constructive_linarith_cases; constructive_arith
+theorem mirror_flips_omega (u₁ u₂ v₁ v₂ : Int) : omega u₁ (-u₂) v₁ (-v₂) = - omega u₁ u₂ v₁ v₂ := by
+  unfold omega; constructive_arith
 
 /-- R J R = −J, by components: R(J(R(x, y))) = (−y, −x)·… = −J(x, y). -/
 theorem mirror_conj_J_one (x y : Int) : J₁ x (-y) = - J₁ x y := by
@@ -119,8 +121,8 @@ theorem survival_two (h₁ h₂ : Int) : h₁ + h₂ + (-1) * h₁ * h₂ = 1 - 
 /-- Three steps v₁, v₂, v₃ from the origin: the sum of the pairwise twists equals the shoelace
     sum of the polygon 0, v₁, v₁+v₂, v₁+v₂+v₃ (twice its signed area). -/
 theorem levy_three (x₁ y₁ x₂ y₂ x₃ y₃ : Int) :
-    constructive_linarith_cases x₁ y₁ x₂ y₂ + constructive_linarith_cases x₁ y₁ x₃ y₃ + constructive_linarith_cases x₂ y₂ x₃ y₃
-      = constructive_linarith_cases x₁ y₁ (x₁ + x₂) (y₁ + y₂) + constructive_linarith_cases (x₁ + x₂) (y₁ + y₂) (x₁ + x₂ + x₃) (y₁ + y₂ + y₃) := by
-  unfold constructive_linarith_cases; constructive_arith
+    omega x₁ y₁ x₂ y₂ + omega x₁ y₁ x₃ y₃ + omega x₂ y₂ x₃ y₃
+      = omega x₁ y₁ (x₁ + x₂) (y₁ + y₂) + omega (x₁ + x₂) (y₁ + y₂) (x₁ + x₂ + x₃) (y₁ + y₂ + y₃) := by
+  unfold omega; constructive_arith
 
 end WhyI

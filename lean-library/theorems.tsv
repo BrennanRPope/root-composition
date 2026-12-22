@@ -186,6 +186,7 @@ FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.reduceWord_of_reduced	pr
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.reduceWord_reduced	
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.rowMatrix_circK_affine	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.rowMatrix_circK_entries	propext
+FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.rowMatrix_of_affineStep	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.wordValue_circK_eq_chain	
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.wordValue_circK_eq_of_cancelEquiv	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.wordValue_eq_of_cancelEquiv	propext
@@ -2484,6 +2485,10 @@ FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.strong_in
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.succ_mod_two_of_mod_two_eq_one	propext
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.succ_mod_two_of_mod_two_eq_zero	propext
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.two_mul_add_one_ne_two_mul	propext
+FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField	WrapAroundField.inverse_inverse	propext
+FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField	WrapAroundField.inverse_zero	propext
+FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField	WrapAroundField.mul_inverse_cancel	propext
+FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField	WrapAroundField.wholePower_neg	propext
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.absorb	propext
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.fact_pos	propext
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_eq_zero	propext
@@ -4077,6 +4082,7 @@ FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCoun
 FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.layer_diagonal_grows_with_axis	propext
 FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.layer_grows_with_axis	propext
 FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.middle_layer_at_least_power_of_two	propext
+FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.no_count_between_polynomial_and_exponential	propext
 FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.one_le_pow_of_one_le	propext
 FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.pow_base_le	propext
 FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.pow_exponent_le	propext
@@ -6050,7 +6056,8 @@ FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.fridge_lift	propext, 
 FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.jarzynski_composes	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.landauer_states	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.lens_den	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.lens_fixed_point	propext, Quot.sound
+FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.lens_fixed_point	propext
+FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.lens_fixed_point_witness	propext
 FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.lens_involution	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.lens_num	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.lens_vel	propext, Quot.sound
@@ -6082,7 +6089,8 @@ FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.unattainable	propext,
 FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.vel_identity	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.vel_wall_neg	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.vel_wall_pos	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.wick_den	propext, Quot.sound
+FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.wick_den	propext
+FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.wick_den_witness	propext
 FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.wick_num	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.Mat2.ext'	
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.cayley_hamilton	propext
@@ -6185,7 +6193,7 @@ FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.colour_bond	propex
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.colour_wall_doubles	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.crit_colour	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.crs_cubic	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.dden_at_fixed	propext, Quot.sound
+FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.dden_at_fixed	propext
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.disc_square	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.dmap_even	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.dmap_fixed_param	propext, Quot.sound
@@ -6199,8 +6207,10 @@ FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.fold_point	propext
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.fold_value	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.fortyfive_fixed	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.fortyfive_slope	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.golden_slope	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.ising_slope	propext, Quot.sound
+FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.golden_slope	propext
+FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.golden_slope_witness	propext
+FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.ising_slope	propext
+FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.ising_slope_witness	propext
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.lift_dmap	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.lift_mul	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.lift_weight	propext, Quot.sound
@@ -6218,10 +6228,10 @@ FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.quot_helper	propex
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.quotient_rule	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.sixteen_fixed	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.sixteen_slope	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.slope_at_fixed	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.slope_helper	propext, Quot.sound
+FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.slope_at_fixed	propext
+FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.slope_helper	propext
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.slope_in_y	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.slope_num_at_fixed	propext, Quot.sound
+FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.slope_num_at_fixed	propext
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.three_fixed	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.three_slope	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice	DiamondLattice.wall_colour	propext, Quot.sound
@@ -7442,11 +7452,13 @@ FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.colouring_bond	propext, 
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.colouring_is_wall	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.colouring_wall_absorbs	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.ddiv	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.diamondQ_one	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.diamond_poly	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.golden_fixed	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.golden_slope	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.ising_fixed	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.diamondQ_one	propext
+FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.diamond_poly	propext
+FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.golden_fixed	propext
+FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.golden_point_witness	propext
+FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.golden_slope	propext
+FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.ising_fixed	propext
+FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.ising_fixed_witness	propext
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.join_adds	propext
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.p3_strong_p3	
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.parallel_join	propext, Quot.sound

@@ -505,6 +505,20 @@ theorem rowMatrix_circK_affine (k p q r s : R) :
     1 + k * circK k p r = (1 + k * p) * (1 + k * r) := by
   refine ⟨?_, ?_⟩ <;> (try unfold circK) <;> constructive_ring
 
+/-- **Every affine step is a row matrix** (the way back), on any dial k with an inverse k⁻¹. The step with place b and
+    stretch m is the row matrix with top row ((m − 1)·k⁻¹, b·k⁻¹): reading it back gives place b and stretch m. So the
+    operation on row matrices and the affine maps x ↦ m·x + b of the line are one thing, read two ways; the maps whose
+    stretch has an undo are the affine group.
+    Plain words: any place-and-stretch step can be written as a row matrix, and nothing is lost going there and back.
+    Formal: k·(b·k⁻¹) = b and 1 + k·((m − 1)·k⁻¹) = m, given k·k⁻¹ = 1. -/
+theorem rowMatrix_of_affineStep (k kInv b m : R) (hk : k * kInv = 1) :
+    k * (b * kInv) = b ∧ 1 + k * ((m - 1) * kInv) = m := by
+  refine ⟨?_, ?_⟩
+  · calc k * (b * kInv) = b * (k * kInv) := by constructive_ring
+      _ = b := by rw [hk]; constructive_ring
+  · calc 1 + k * ((m - 1) * kInv) = 1 + (m - 1) * (k * kInv) := by constructive_ring
+      _ = m := by rw [hk]; constructive_ring
+
 end RowMatrices
 
 /-! ## 5c. Words: a step next to its undo cancels

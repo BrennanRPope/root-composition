@@ -2,7 +2,7 @@
 
 **Tree [0.1.9-W](../../../docs/TREE.md)** · working · 0 Trunk: the operation › 0.1 Statement and axioms
 
-> **Names:** some words on this page (aggregate, norm, finalize, re, im) also mean something else in standard math,
+> **Names:** some words on this page (aggregate, norm, finalize, re, im, generalized polar coordinates) also mean something else in standard math,
 > physics or computing. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **What this is.** The operation a ∘ₖ b = a + b + k·ab run down a whole list, the way SQL's SUM runs + down a column,
@@ -81,10 +81,11 @@ aggregate, this page). Nothing here adds a second operation.
 *Rebuild: `python3 figures.py` (also writes the 256-colour geometry.png, and core.png, panel 1 drawn large).*
 
 **The same operations in generalized polar coordinates** (the pair that opens the [repo README](../../../README.md)). Write each
-number as a size times a pure turn at every dial (generalized polar coordinates; the hyperspherical coordinates of
-[page 2.3.1](../../2__shapes/2_3_1__polar-coordinates/README.md) are the rotation case, and the size-one values form a
-circle or sphere, a hyperbola or a pair of lines, depending on the dial),
-then read both parts on log rulers, the turn's amount and the log of the size; the logarithm is this second step, not
+number as a size times a pure turn at every dial (generalized polar coordinates: the dial sets the size, so the size-one values
+form a circle or sphere, a hyperbola or a pair of lines; ordinary polar coordinates are the complex plane's, and
+[page 2.3.1](../../2__shapes/2_3_1__polar-coordinates/README.md) has one size and one turn for each of many axes). Sizes and turns reach every number but 0 in
+the complex plane, and in the split and dual planes the part that holds 1: the quarter between the two light lines, and
+the half on 1's side of the line where the size is 0; on the own rule, the side of the wall that holds 0. Then read both parts on log rulers, the turn's amount and the log of the size; the logarithm is this second step, not
 the coordinates. On those rulers compose adds the arrows (turns' amounts add, logs of sizes add), the undo is the arrow back, the aggregate is a walk and decompose leaves a
 step out. The number system is a slice, and it only decides how a turn is read back as a value: tan (complex), tanh
 (split), the turn itself (dual), (e^(k·turn) − 1)/k on the own rule. The second figure draws the same compose in each

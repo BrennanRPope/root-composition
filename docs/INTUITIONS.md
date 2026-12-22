@@ -34,7 +34,8 @@ the idea was already in print, so that nobody reads a match with the literature 
   [1.5.5](../topics/1__dials/1_5_5__fractals-through-the-operation/README.md)). Steps that carry a place and a stretch
   separately reach all 64 squares of the board, one each, and the undo of the last step takes back its ray; such steps
   are the operation itself on 2 × 2 matrices with a zero bottom row, for every dial k ≠ 0 (Lean:
-  `rowMatrix_circK_entries`, `rowMatrix_circK_affine`), which is the affine group of the line. A quarter-turn bend at
+  `rowMatrix_circK_entries`, `rowMatrix_circK_affine`, and back, `rowMatrix_of_affineStep`, which needs k to have an
+  inverse): they are the affine maps x ↦ m·x + b of the line, and those whose stretch has an undo form the affine group. A quarter-turn bend at
   each level reaches the same 64 squares by other paths; an eighth-turn bend with half the area per level and two
   places gives the twin dragon (all 16384 places at 14 levels distinct, checked exactly). Known: the affine group as
   matrices, iterated function systems, and the twin dragon as the number system in base 1 − i (a complex base).
@@ -47,7 +48,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   shrunk) could be derived from the operation.
 - *Context:* the list record of [0.1.9](../topics/0__trunk/0_1_9__aggregate/README.md) is the free monoid, and the
   undo is core result 2.12; letting a step cancel against its undo is the move from monoid to group.
-- *Tried (on a branch):* words in generators read forwards or backwards; a stack that cancels a letter against its undo
+- *Tried:* words in generators read forwards or backwards; a stack that cancels a letter against its undo
   as it goes (`reduceWord`). Lean, choice-free: two words are equal up to removing or inserting a step next to its undo
   exactly when they reduce to the same word (`cancelEquiv_iff_reduceWord_eq`), and when every generator has a
   two-sided undo the aggregate does not change (`wordValue_eq_of_cancelEquiv`; on dial k, `chain` of the letters).
