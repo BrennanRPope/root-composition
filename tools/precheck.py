@@ -66,6 +66,7 @@ def main():
     ok &= run("Coverage map", [PY, "tools/law_coverage.py"] + flag)
     ok &= run("Proof-move use counts (9.2.5)", [PY, "tools/move_counts.py"] + flag)
     ok &= run("Proof index (PROOF-INDEX.md)", [PY, "tools/proof_index.py"] + flag)
+    ok &= run("Theorems that ask for a number that doesn't exist (report only)", [PY, "tools/empty_theorems.py"])
     ok &= run("Data model (docs/data-model)", [PY, "tools/data_model.py", "--check"])
     ok &= run("Cached values (CACHED-VALUES.md)", [PY, "tools/cached_values.py"] + flag)
     ok &= run("Hand-run checks' saved outputs (saved_outputs.tsv)", [PY, "tools/saved_outputs.py"] + flag)

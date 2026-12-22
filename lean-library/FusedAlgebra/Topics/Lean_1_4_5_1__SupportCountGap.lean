@@ -217,6 +217,24 @@ theorem support_count_gap (P : SupportProfile) :
     obtain ⟨m, hNm, hm⟩ := h N
     exact ⟨m, hNm, held_at_least_power_of_two_when_support_size_occurs P hm⟩
 
+/-- **Nothing in between.** No set built over atoms has a count that beats every polynomial and yet, from some point
+    on, stays below 2^m at 2m atoms (√2^k at k = 2m): a half-exponential count, which a half power set would need,
+    is ruled out. This is the gap stated as a refusal, so it needs no excluded middle, where the either-or (each set
+    is on one side or the other) does. Why: below 2^m past N, no element needs exactly m atoms for any m ≥ N, so
+    supports stop at N, and then the count is at most a polynomial. -/
+theorem no_count_between_polynomial_and_exponential (P : SupportProfile)
+    (beats : ∀ d B, ∃ k, (d + 1) * (B * (k + 1) ^ d) < P.held k)
+    (below : ∃ N, ∀ m, N ≤ m → P.held (2 * m) < 2 ^ m) : False := by
+  obtain ⟨N, hN⟩ := below
+  have stops : ∀ m, N < m → P.exactCount m = 0 := fun m hm =>
+    match h : P.exactCount m with
+    | 0 => rfl
+    | n + 1 => absurd (held_at_least_power_of_two_when_support_size_occurs P (m := m) (h ▸ Nat.succ_le_succ n.zero_le))
+        (Nat.not_le_of_lt (hN m (Nat.le_of_lt hm)))
+  obtain ⟨d, B, hle⟩ := (support_count_gap P).1 ⟨N, stops⟩
+  obtain ⟨k, hk⟩ := beats d B
+  exact Nat.not_lt_of_le (hle k) hk
+
 /-- The basic Fraenkel model's atoms: one element per atom, support size 1. 2m atoms hold 2m of them. -/
 def atoms : SupportProfile where
   exactCount := fun m => if m = 1 then 1 else 0

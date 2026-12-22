@@ -799,8 +799,8 @@ theorem pool_odds (p q : Moves.Fraction) (hp : p ≠ 1) (hq : q ≠ 1) (h : p * 
 /-- The Ali–Mikhail–Haq copula: P(both) for marginals u, v and dependence θ ∈ [−1, 1]. -/
 def amh (θ u v : Moves.Fraction) : Moves.Fraction := u * v / (1 - θ * (1 - u) * (1 - v))
 
-/-- The landscape's lens law at weight k and bend q. -/
-def lens (k q a b : Moves.Fraction) : Moves.Fraction := (a + b + k * a * b) / (1 - q * a * b)
+/-- The landscape's lens law at weight k and bend q, over any field. -/
+def lens {K : Type} [Lean.Grind.Field K] (k q a b : K) : K := (a + b + k * a * b) / (1 - q * a * b)
 
 /-- **Union under AMH dependence is a lens law** at k = −(1 + θ), q = θ:
     "neither happens" follows the AMH copula, so "at least one happens" is

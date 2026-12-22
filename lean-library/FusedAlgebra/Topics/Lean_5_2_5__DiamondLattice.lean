@@ -31,6 +31,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_2_8__Statistics
+import FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField
 
 namespace DiamondLattice
 open CircleOp
@@ -42,14 +43,17 @@ set_option linter.unusedSectionVars false
 
 /-! # 0. The map -/
 
-/-- One diamond step: series squares t, then the parallel landscape law F_{Q−2,1−Q}. -/
-def dmap (Q t : Moves.Fraction) : Moves.Fraction := lens (Q - 2) (1 - Q) (t * t) (t * t)
+-- The map and its slope are defined over any field, so that they can be read at points no fraction reaches.
+variable {K : Type} [Lean.Grind.Field K]
 
-def dnum (Q t : Moves.Fraction) : Moves.Fraction := 2 * t ^ 2 + (Q - 2) * t ^ 4
-def dden (Q t : Moves.Fraction) : Moves.Fraction := 1 + (Q - 1) * t ^ 4
+/-- One diamond step: series squares t, then the parallel landscape law F_{Q−2,1−Q}. -/
+def dmap (Q t : K) : K := lens (Q - 2) (1 - Q) (t * t) (t * t)
+
+def dnum (Q t : K) : K := 2 * t ^ 2 + (Q - 2) * t ^ 4
+def dden (Q t : K) : K := 1 + (Q - 1) * t ^ 4
 
 /-- The quotient-rule derivative of dnum/dden (checked against sympy in checks.py). -/
-def dder (Q t : Moves.Fraction) : Moves.Fraction := 4 * t * (1 - t ^ 2) * (1 + (Q - 1) * t ^ 2) / (dden Q t) ^ 2
+def dder (Q t : K) : K := 4 * t * (1 - t ^ 2) * (1 + (Q - 1) * t ^ 2) / (dden Q t) ^ 2
 
 theorem dmap_formula (Q t : Moves.Fraction) : dmap Q t = dnum Q t / dden Q t := by
   unfold dmap lens dnum dden
@@ -96,7 +100,7 @@ theorem colour_wall_doubles (Q : Moves.Fraction) (hQ : 1 - Q ≠ 0) (h : Q ≠ 0
 theorem quot_helper (x1 x2 y1 y2 D : Moves.Fraction) (hD : D ≠ 0) (h1 : y1 ≠ 0) (h2 : y2 ≠ 0) :
     x1 * x2 / D / (y1 * y2 / D) = x1 / y1 * (x2 / y2) := by constructive_arith
 
-theorem slope_helper (u w : Moves.Fraction) (hu : u ≠ 0) (hw : w ≠ 0) :
+theorem slope_helper (u w : K) (hu : u ≠ 0) (hw : w ≠ 0) :
     4 * w ^ 2 * u ^ 2 / (u ^ 2 * w) ^ 2 = 4 / u ^ 2 := by constructive_arith
 
 /-- The lift of the parallel law. -/
@@ -169,13 +173,13 @@ theorem crs_cubic (y : Moves.Fraction) :
   constructive_arith
 
 /-- At a nontrivial fixed point the denominator factors: D = (1 + t)²(1 − t). -/
-theorem dden_at_fixed (Q t : Moves.Fraction) (h : (Q - 1) * t ^ 3 + t ^ 2 + t - 1 = 0) :
+theorem dden_at_fixed (Q t : K) (h : (Q - 1) * t ^ 3 + t ^ 2 + t - 1 = 0) :
     dden Q t = (1 + t) ^ 2 * (1 - t) := by
   unfold dden
   have : (Q - 1) * t ^ 4 = t * ((Q - 1) * t ^ 3) := by constructive_arith
   rw [this, show (Q - 1) * t ^ 3 = 1 - t - t ^ 2 by constructive_arith]; constructive_arith
 
-theorem slope_num_at_fixed (Q t : Moves.Fraction) (h : (Q - 1) * t ^ 3 + t ^ 2 + t - 1 = 0) :
+theorem slope_num_at_fixed (Q t : K) (h : (Q - 1) * t ^ 3 + t ^ 2 + t - 1 = 0) :
     t * (4 * t * (1 - t ^ 2) * (1 + (Q - 1) * t ^ 2)) = t * (4 * (1 - t) ^ 2 * (1 + t) ^ 2) := by
   have e : t * (1 + (Q - 1) * t ^ 2) = 1 - t ^ 2 := by
     have : t * (1 + (Q - 1) * t ^ 2) = t + (Q - 1) * t ^ 3 := by constructive_arith
@@ -185,7 +189,7 @@ theorem slope_num_at_fixed (Q t : Moves.Fraction) (h : (Q - 1) * t ^ 3 + t ^ 2 +
   rw [this, e]; constructive_arith
 
 /-- **The slope at every nontrivial fixed point is 4/(1 + t)².** -/
-theorem slope_at_fixed (Q t : Moves.Fraction) (h : (Q - 1) * t ^ 3 + t ^ 2 + t - 1 = 0)
+theorem slope_at_fixed (Q t : K) (h : (Q - 1) * t ^ 3 + t ^ 2 + t - 1 = 0)
     (ht : t ≠ 0) (h1 : 1 + t ≠ 0) (h2 : 1 - t ≠ 0) : dder Q t = 4 / (1 + t) ^ 2 := by
   unfold dder
   have hn := slope_num_at_fixed Q t h
@@ -202,24 +206,39 @@ theorem slope_in_y (y : Moves.Fraction) (hy : y ≠ 0) (h1 : y + 1 ≠ 0) :
 
 /-! # 3. Closed forms: Q = (m−1)²(m+1) gives t* = 1/m -/
 
-theorem three_fixed : dmap 3 (1 / 2) = 1 / 2 := by unfold dmap lens; constructive_arith
-theorem three_slope : dder 3 (1 / 2) = 16 / 9 := by unfold dder dden; constructive_arith
-theorem sixteen_fixed : dmap 16 (1 / 3) = 1 / 3 := by unfold dmap lens; constructive_arith
-theorem sixteen_slope : dder 16 (1 / 3) = 9 / 4 := by unfold dder dden; constructive_arith
-theorem fortyfive_fixed : dmap 45 (1 / 4) = 1 / 4 := by unfold dmap lens; constructive_arith
-theorem fortyfive_slope : dder 45 (1 / 4) = 64 / 25 := by unfold dder dden; constructive_arith
+theorem three_fixed : dmap 3 (1 / 2) = (1 / 2 : Moves.Fraction) := by unfold dmap lens; constructive_arith
+theorem three_slope : dder 3 (1 / 2) = (16 / 9 : Moves.Fraction) := by unfold dder dden; constructive_arith
+theorem sixteen_fixed : dmap 16 (1 / 3) = (1 / 3 : Moves.Fraction) := by unfold dmap lens; constructive_arith
+theorem sixteen_slope : dder 16 (1 / 3) = (9 / 4 : Moves.Fraction) := by unfold dder dden; constructive_arith
+theorem fortyfive_fixed : dmap 45 (1 / 4) = (1 / 4 : Moves.Fraction) := by unfold dmap lens; constructive_arith
+theorem fortyfive_slope : dder 45 (1 / 4) = (64 / 25 : Moves.Fraction) := by unfold dder dden; constructive_arith
 
-/-- Percolation (Q = 1): at the golden point t² = 1 − t the slope is 4 − 4t. -/
-theorem golden_slope (t : Moves.Fraction) (h : t * t = 1 - t) (ht : t ≠ 0) (h1 : 1 + t ≠ 0) (h2 : 1 - t ≠ 0) :
+/-- Percolation (Q = 1): at the golden point t² = 1 − t the slope is 4 − 4t. Over any field, since no fraction has
+    t² = 1 − t; `golden_slope_witness` is a point that does. -/
+theorem golden_slope (t : K) (h : t * t = 1 - t) (ht : t ≠ 0) (h1 : 1 + t ≠ 0) (h2 : 1 - t ≠ 0) :
     dder 1 t = 4 - 4 * t := by
   rw [slope_at_fixed 1 t (by constructive_arith) ht h1 h2]
   have : (1 + t) ^ 2 * (4 - 4 * t) = 4 := by constructive_arith
   constructive_arith
 
-/-- Ising (Q = 2, tribonacci point t³ + t² + t = 1): slope 4/(1 + t)². -/
-theorem ising_slope (t : Moves.Fraction) (h : t ^ 3 + t ^ 2 + t = 1) (ht : t ≠ 0) (h1 : 1 + t ≠ 0)
+/-- **`golden_slope` is not empty:** 6 among the whole numbers that wrap round 41 (36 = 1 − 6) meets every hypothesis,
+    and the slope there is 4 − 4·6. -/
+theorem golden_slope_witness : ∃ t : WrapAroundField.Wrap41,
+    t * t = 1 - t ∧ t ≠ 0 ∧ 1 + t ≠ 0 ∧ 1 - t ≠ 0 ∧ dder 1 t = 4 - 4 * t :=
+  ⟨6, by decide, by decide, by decide, by decide,
+    golden_slope (6 : WrapAroundField.Wrap41) (by decide) (by decide) (by decide) (by decide)⟩
+
+/-- Ising (Q = 2, tribonacci point t³ + t² + t = 1): slope 4/(1 + t)². Over any field, since no fraction solves the
+    cubic; `ising_slope_witness` is a point that does. -/
+theorem ising_slope (t : K) (h : t ^ 3 + t ^ 2 + t = 1) (ht : t ≠ 0) (h1 : 1 + t ≠ 0)
     (h2 : 1 - t ≠ 0) : dder 2 t = 4 / (1 + t) ^ 2 :=
   slope_at_fixed 2 t (by constructive_arith) ht h1 h2
+
+/-- **`ising_slope` is not empty:** 13 among the whole numbers that wrap round 41 meets every hypothesis. -/
+theorem ising_slope_witness : ∃ t : WrapAroundField.Wrap41,
+    t ^ 3 + t ^ 2 + t = 1 ∧ t ≠ 0 ∧ 1 + t ≠ 0 ∧ 1 - t ≠ 0 ∧ dder 2 t = 4 / (1 + t) ^ 2 :=
+  ⟨13, by decide, by decide, by decide, by decide,
+    ising_slope (13 : WrapAroundField.Wrap41) (by decide) (by decide) (by decide) (by decide)⟩
 
 /-! # 4. The fold at 32/27 -/
 
@@ -230,8 +249,8 @@ theorem fold_identity (y : Moves.Fraction) :
 theorem fold_value : ((-1 / 3 : Moves.Fraction) - 1) ^ 2 * ((-1 / 3) + 1) = 32 / 27 := by constructive_arith
 
 /-- At Q = 32/27 the ferromagnetic point is t* = 3/5 (y = 5/3), slope 25/16. -/
-theorem fold_ferro_fixed : dmap (32 / 27) (3 / 5) = 3 / 5 := by unfold dmap lens; constructive_arith
-theorem fold_ferro_slope : dder (32 / 27) (3 / 5) = 25 / 16 := by unfold dder dden; constructive_arith
+theorem fold_ferro_fixed : dmap (32 / 27) (3 / 5) = (3 / 5 : Moves.Fraction) := by unfold dmap lens; constructive_arith
+theorem fold_ferro_slope : dder (32 / 27) (3 / 5) = (25 / 16 : Moves.Fraction) := by unfold dder dden; constructive_arith
 
 /-- At the fold the slope factor 2y/(y + 1) is −1: neutral. -/
 theorem fold_neutral : 2 * (-1 / 3 : Moves.Fraction) / ((-1 / 3) + 1) = -1 := by constructive_arith
@@ -273,7 +292,7 @@ theorem q_two_inversion (t : Moves.Fraction) (ht : t ≠ 0) (h : 1 + t ^ 4 ≠ 0
   rw [e1, e2]; constructive_arith
 
 /-- Q = 3: the colouring wall −1/2 is the mirror of the critical point 1/2, so it lands on it. -/
-theorem q_three_mirror : dmap 3 (-1 / 2) = 1 / 2 := by unfold dmap lens; constructive_arith
+theorem q_three_mirror : dmap 3 (-1 / 2) = (1 / 2 : Moves.Fraction) := by unfold dmap lens; constructive_arith
 
 /-- The colouring wall mirrors the critical point (1/(1−Q) = −1/y) only for y = 2, i.e. Q = 3. -/
 theorem mirror_only_three (y : Moves.Fraction) (h : (y - 1) ^ 2 * (y + 1) = y + 1) :
