@@ -4543,8 +4543,15 @@ draining and returning many times](figures/membrane_long.png)
 - *S, the packed cell: passes, the truncated octahedron.* With tension, each cell's energy goes as the cube root of its
   rate ratio squared times its area. The measures come out 1.906 (cube), 1.778 (rhombic dodecahedron) and 1.776
   (truncated octahedron). The truncated octahedron is ahead by 0.002, 7.2 times the spread of the fits. Its smaller
-  surface (Kelvin's result) outweighs the rhombic dodecahedron's slightly lower rate. This leans on round 78's long
-  extrapolation of the rates, so it is a lead, not a settled ranking.
+  surface (Kelvin's result) outweighs the rhombic dodecahedron's slightly lower rate. This leaned on round 78's long
+  extrapolation of the rates: on every grid of whole cubes used there the rhombic dodecahedron came out lower, and the
+  order turned only in the extrapolation.
+- *S checked again on a fitted grid (Dec 22, 2026): holds.* With the grid's last link cut to each face's true distance,
+  the truncated octahedron is lower at every grid, 1.7761 against 1.7782 in the limit, and the same method gives the
+  ball's and the cube's known rates to about one part in 100,000
+  ([packed_cell_rates.py](packed_cell_rates.py), [packed_cell_rates_output.txt](packed_cell_rates_output.txt)). So the
+  ranking stands among the three shapes tried, checked numerically and not proved. Packings that mix two cells were not
+  tried.
 
 ![Left: the swing's energy, swing by swing, on the thick wall: level for one pattern a side, swinging up and down for
 every pattern a side, falling and coming back for the small boxes. Middle: a lone ball's energy against radius, the sum
@@ -4554,7 +4561,7 @@ tension, the truncated octahedron lowest by a hair, the cube far above](figures/
 294. **A skin under tension holds a lone cell at its own size.** The skin's energy grows with area and the count's falls
      with radius, so the total has a stable least value, at a radius set by the count and the tension.
      *Picture:* the middle panel's curve with its low point.
-295. **Tension's cell is Kelvin's.** At balance, a packed cell's energy goes as the cube root of rate squared times area;
+295. **Tension's cell is Kelvin's, among the three shapes tried.** At balance, a packed cell's energy goes as the cube root of rate squared times area;
      the truncated octahedron is lowest, the rhombic dodecahedron close behind, the cube far above.
      *Picture:* the right panel's red bar.
 296. **A slow swing settles only among many patterns.** With one pattern a side it never does. With every pattern a
@@ -4562,7 +4569,7 @@ tension, the truncated octahedron lowest by a hair, the cube far above](figures/
      ones. The apparent settling on the thin wall was a leak through the wall.
      *Picture:* the larger runs' middle panel, the 800-cell line staying low.
 
-**Labels.** *Derived:* the lone cell's stable size, and the packed cell's ranking, from tension plus the pull's rates;
+**Labels.** *Checked numerically, not in Lean:* the lone cell's stable size, and the packed cell's ranking, from tension plus the pull's rates;
 that a slow swing settles only when its boxes hold many patterns (within the runs here). *Unproven:* the tension itself, which rests on
 round 79's proposed wall mass (under review) and on the wall's cells each holding a level (round 72's reading).
 *Adapted:* the smooth wall, a strong local pull standing in for a mirror, with sub-steps of one hundredth of a tick.
@@ -4573,8 +4580,8 @@ quarks with an energy per volume (the bag constant), and the balance here uses a
 passed only at 800 cells, and 1600 and 3200 cells ran too few swings to judge. *R1 missed by the letter* at 800 cells
 (89.5 % against 90 %). *The every-pattern runs are not reproducible* across machines as written. *The first write-up
 said the swing never settles on an opaque wall;* that holds for one pattern a side only. *R2 also ran 12 swings, not 20:* the run length was fixed in ticks,
-and the swing is slower when the patterns hold more of the push. *The cell ranking rests on round 78's long
-extrapolation.* Round 79's wall swing is still a swing.
+and the swing is slower when the patterns hold more of the push. *The cell ranking first rested on round 78's long
+extrapolation, whose own grids gave the other order;* the fitted grid settled it. Round 79's wall swing is still a swing.
 
 **What it could become.** The settling question now has a sharper shape. A slow swing settles when its energy can go
 where it takes a long time to come back from: many patterns in wide boxes, and perhaps a wall that leaks a little
@@ -4587,7 +4594,7 @@ balance of the count and the tension, which is the first time the theory gives a
 
 The question: with Koide's ratio at exactly two thirds and the phase at exactly two ninths of a radian (round 48 and
 proposed axiom 8), the muon comes out 206.77032 times the electron's mass, against a measured 206.76828: about ten
-parts in a million low, hundreds of times the measurement's error. The tau, 1776.985 MeV from the same rule, sits
+parts in a million high, hundreds of times the measurement's error. The tau, 1776.985 MeV from the same rule, sits
 inside its measured error (1776.93 ± 0.09 MeV, Particle Data Group 2024). Is there a principled reason for the gap?
 
 **Known before computing.** Worked out before the spec, as the size of the target: the phase that fits the measured
@@ -4619,6 +4626,10 @@ explanation.** ([koide_gap.py](koide_gap.py), [koide_gap_output.txt](koide_gap_o
 - *The target.* The rule gives 206.77032 for the muon over the electron, 9.8 parts per million above the measured
   206.76828; the tau, 1776.985 MeV, is inside its error. Read off all three measured masses, Koide's ratio is
   0.6666645 and the phase 0.2222248; the tau's error is what lets both sit near two thirds and two ninths.
+- *A choice made here.* The whole gap is put into the phase, with Koide's ratio held at exactly two thirds. It fits as
+  well to hold the phase at exactly two ninths and let the ratio fall short of two thirds by 1.4 ten-millionths; the tau
+  is then 1776.967 MeV instead of 1776.969, and today's error of 0.09 MeV can't tell the two apart. So the gap belongs
+  to the pair of numbers together, not to the phase alone.
 - *C1, running masses: fails, kept as a bound.* Read at the tau's mass or the Z's, the one-loop electric correction
   moves the ratio by about 19 000 parts per million, two thousand times the gap, and takes Koide's ratio to 0.66782,
   about five hundred times farther from two thirds than the measured masses are. If the rule is exact, it is about the measured
@@ -4635,9 +4646,10 @@ explanation.** ([koide_gap.py](koide_gap.py), [koide_gap_output.txt](koide_gap_o
 297. **The rule is about the measured masses.** Running masses or masses without their electric self-energy put the
      muon off by about two thousand times the gap, so if the two-thirds-and-two-ninths rule is exact at all, it is
      exact for the measured masses.
-298. **The gap needs a shift of under a millionth of the phase.** Any explanation must move the phase by 1.75
-     ten-millionths of a radian, the size of the fine-structure constant over pi squared, and keep the tau inside its
-     error, which it then does.
+298. **The gap needs a shift of under a millionth of the phase.** With the ratio held at two thirds, any explanation
+     must move the phase by 1.75 ten-millionths of a radian and keep the tau inside its error, which it then does. That
+     shift is about one thirtieth of the fine-structure constant over pi, squared; it is the mass ratio's gap, not the
+     phase's, that has the size of that square.
 
 **Labels.** *Unproven:* the rule itself (Koide's two thirds and proposed axiom 8's two ninths, under review); the
 one-loop electric formulas, from quantum electrodynamics. No new piece is proposed, and axiom 8 is unchanged.
@@ -4646,7 +4658,7 @@ one-loop electric formulas, from quantum electrodynamics. No new piece is propos
 hand; a coefficient chosen to close the gap would be a forced fit.
 
 **What it could become.** The gap points to an effect about the size of the fine-structure constant over pi, squared,
-acting on the phase. A principled two-loop electric correction to the masses' ratio, worked out in full and with no
+acting on the mass ratio. A principled two-loop electric correction to the masses' ratio, worked out in full and with no
 free number, is the one candidate left on this list; if it lands within a millionth and keeps the tau, the gap is
 explained. Otherwise the two ninths is close but not exact, and the rule would be marked a near miss.
 
@@ -5044,6 +5056,11 @@ year, and the sources don't give the dates, so the check is inconclusive.** ([ye
   11.2 parts per million below the rule's value: a swing of 3.0 parts per million. Muonium's ground-state hyperfine
   splitting goes as one over the muon's mass, so it would swing by 13.5 kHz peak to peak, drifting by up to 116 Hz a
   day.
+- *Which mass moves (added Dec 22, 2026).* The 13.5 kHz assumes that the electron's mass stays put and the muon's
+  moves. The rule fixes only ratios. If the leptons' shared scale is what stays put, a small change of the phase moves
+  the electron's mass about eleven times as much as the muon's, and the other way (a one-percent change of the phase
+  moves them by 11.4 and 1.0 percent; the tau by 0.06). Then the swing is mostly the electron's, which comparisons of
+  atomic clocks watch far more finely than parts per million, so the idea is very likely excluded already. Those bounds were not looked up here.
 - *The measurements.* LAMPF (Liu and others, 1999): 4 463 302 765 ± 53 Hz. MuSEUM at J-PARC, zero field (2021):
   4 463 302 000 ± 4000 Hz. They differ by 765 Hz, well inside MuSEUM's error. A 13.5 kHz swing is larger than both
   errors, so measurements taken half a year apart would see it. Whether these two were, and whether LAMPF's runs were
@@ -5066,7 +5083,8 @@ ninths, under review).
 **Misses kept.** The idea needs a preferred frame with speed-dependent masses, a much stronger assumption than any
 used so far, and the check against data is inconclusive because the data-taking dates weren't found.
 
-**What it could become.** The test is cheap and sharp: the run dates of LAMPF's and MuSEUM's measurements, or of any
+**What it could become.** Parked: it needs a preferred frame, and atomic clocks very likely exclude it (above). If it is
+taken up again, the test is cheap and sharp: the run dates of LAMPF's and MuSEUM's measurements, or of any
 muonium hyperfine data taken across a year, would show a 13.5 kHz swing or rule it out. Published searches for
 Lorentz violation with muons (storage-ring and muonium analyses) would very likely already exclude a speed-dependent
 muon mass of this size; reading those bounds for an isotropic, speed-squared term is the first thing to do next.
@@ -5128,7 +5146,8 @@ measurement errors; the other loose hit, 624, is what chance gives.
 theory can fix the count in advance: a derivation of how many meetings make up one tick, from the cell's own structure
 rather than from the muon, that lands on 650 or 651. A count with a factor of 25, 26 or 31 would be the thing to look
 for. Whatever fixes the gap this way, the tau comes out near 1776.97 MeV rather than the limit rule's 1776.985, a
-difference of 16 keV that a tau mass several times more precise than today's would test.
+difference of 16 keV. Today's error is 90 keV, so a tau mass about seventeen times more precise would be needed to see
+it at three errors, and it would test any fix of the phase, not the finite tick alone.
 
 ## Round 91: what in the cell counts as a step? (Dec 21, 2026; rests on proposed axiom 8, under review)
 
@@ -5254,8 +5273,9 @@ largest tension and the smallest cell.
 
 **What it could become.** The chain from the muon to the grid is now short and explicit: the muon's gap needs about
 650 meetings per tick (round 90); that count needs a cell hundreds of steps across or with hundreds of sites (round
-91); and that needs a wall tension well below one, which a single whole-turn cell can't give (this round). So the
-finite-tick idea stands or falls with a small number for how light a wall is compared with the grid. If the theory
+91); and that needs a wall tension well below one, which a single whole-turn cell can't give (this round). So, if
+the count is the cell's size and the wall's tension is its mass per area (both readings, not derived), the finite-tick
+idea needs a small number for how light a wall is compared with the grid. A count fixed some other way would not. If the theory
 comes to set particle masses in grid units, the same number would set the wall, and the muon would test it.
 
 ## What it means
