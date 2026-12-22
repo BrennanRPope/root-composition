@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1934" height="660" viewBox="0 0 1934 660" font-family="Helvetica, Arial, sans-serif">
 <rect width="1934" height="660" fill="#ffffff"/>
-<text x="20" y="28" font-size="18" font-weight="bold" fill="#222">Root Composition: 2 of 122 targets met (derived)</text>
+<text x="20" y="28" font-size="18" font-weight="bold" fill="#222">Root Composition: 2 of 122 targets met (derived), 2 choice-free</text>
 <text x="20" y="62.0" font-size="14" fill="#222">Progress, by label</text>
 <rect x="250" y="44" width="1664" height="26" rx="4" fill="#F2F2F2" stroke="#999"/>
 <rect x="250.0" y="44" width="27.3" height="26" fill="#0072B2"><title>Derived: 2 of 122</title></rect>
@@ -87,11 +87,11 @@
 <g><title>G31 (no answer): GW150914 sent out about three suns&#x27; worth of energy as gravitational waves in a fraction of a second.</title><rect x="1810" y="208" width="46" height="46" rx="6" fill="#F2F2F2" stroke="#888" stroke-width="1"/><text x="1833.0" y="236.0" font-size="13" text-anchor="middle" fill="#111">G31</text></g>
 <g><title>G32 (no answer): In the Bullet Cluster two clusters passed through each other and left their hot gas behind: the mass that bends light follows the galaxies, not the gas, which holds most of the visible mass.</title><rect x="1862" y="208" width="46" height="46" rx="6" fill="#F2F2F2" stroke="#888" stroke-width="1"/><text x="1885.0" y="236.0" font-size="13" text-anchor="middle" fill="#111">G32</text></g>
 <text x="20" y="288.0" font-size="14" fill="#222">Light, the speed limit and moving frames</text>
-<g><title>L1 (Derived): Light&#x27;s speed is the same whatever the motion of its source, and slower speeds do not simply add.</title><rect x="250" y="260" width="46" height="46" rx="6" fill="#0072B2" stroke="#111" stroke-width="3"/><text x="273.0" y="288.0" font-size="13" text-anchor="middle" fill="#ffffff">L1</text></g>
+<g><title>L1 (Derived): Light&#x27;s speed is the same whatever the motion of its source, and slower speeds do not simply add.</title><rect x="250" y="260" width="46" height="46" rx="6" fill="#0072B2" stroke="#111" stroke-width="3"/><text x="273.0" y="288.0" font-size="13" text-anchor="middle" fill="#ffffff">L1</text><circle cx="288" cy="268" r="3.5" fill="#ffffff"/></g>
 <g><title>L2 (Unproven): No experiment can tell a moving laboratory from one at rest.</title><rect x="302" y="260" width="46" height="46" rx="6" fill="#E69F00" stroke="#888" stroke-width="1"/><text x="325.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L2</text></g>
 <g><title>L3 (Partly derived): Space has three directions and time one, and boosts in different directions don&#x27;t commute.</title><rect x="354" y="260" width="46" height="46" rx="6" fill="#56B4E9" stroke="#888" stroke-width="1"/><text x="377.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L3</text></g>
 <g><title>L4 (Partly derived): Nothing outruns light, and causes come before their effects for every observer.</title><rect x="406" y="260" width="46" height="46" rx="6" fill="#56B4E9" stroke="#888" stroke-width="1"/><text x="429.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L4</text></g>
-<g><title>L5 (Derived): Moving clocks run slow.</title><rect x="458" y="260" width="46" height="46" rx="6" fill="#0072B2" stroke="#111" stroke-width="3"/><text x="481.0" y="288.0" font-size="13" text-anchor="middle" fill="#ffffff">L5</text></g>
+<g><title>L5 (Derived): Moving clocks run slow.</title><rect x="458" y="260" width="46" height="46" rx="6" fill="#0072B2" stroke="#111" stroke-width="3"/><text x="481.0" y="288.0" font-size="13" text-anchor="middle" fill="#ffffff">L5</text><circle cx="496" cy="268" r="3.5" fill="#ffffff"/></g>
 <g><title>L7 (Not yet): Mass lost against energy given off: when a silicon or sulfur nucleus gives off gamma rays after taking in a neutron, the mass it loses (weighed in a Penning trap) times c² matches the gamma rays&#x27; energy (measured by crystal diffraction).</title><rect x="510" y="260" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="533.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L7</text></g>
 <g><title>L8 (no answer): Light&#x27;s speed is the same in every direction, to 1 part in 10¹⁸.</title><rect x="562" y="260" width="46" height="46" rx="6" fill="#F2F2F2" stroke="#888" stroke-width="1"/><text x="585.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L8</text></g>
 <text x="20" y="340.0" font-size="14" fill="#222">Quantum behaviour</text>
@@ -155,5 +155,5 @@
 <rect x="1028.4" y="584" width="14" height="14" rx="3" fill="#D55E00" stroke="#888"/><text x="1048.4" y="596" font-size="13" fill="#222">Ruled out (0)</text>
 <rect x="1156.0" y="584" width="14" height="14" rx="3" fill="#D4D4D4" stroke="#888"/><text x="1176.0" y="596" font-size="13" fill="#222">Not yet (39)</text>
 <text x="20" y="624" font-size="12" fill="#555">Only Derived counts: a target fully proved in Lean from the theory's own starting points. Blues are the theory's own; warm colours come from outside.</text>
-<text x="20" y="644" font-size="12" fill="#555">Targets: github.com/BrennanRPope/reality-check</text>
+<text x="20" y="644" font-size="12" fill="#555">A dot marks a target met without the axiom of choice. Targets: github.com/BrennanRPope/reality-check</text>
 </svg>

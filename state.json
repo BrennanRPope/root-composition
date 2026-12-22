@@ -2,6 +2,7 @@
  "theory": "Root Composition",
  "met": 2,
  "total": 122,
+ "choice_free": 2,
  "whole_met": 2,
  "whole_total": 122,
  "domains": [
@@ -15,5 +16,5 @@
  ],
  "unifies": true,
  "theory_sha": "18dcb677d6c3da66391d49bc6ea2ea81828822f3",
- "targets_sha": "b8aa33fd4ba6c24428a8e335304e0278b4ab1866"
+ "targets_sha": "16813b6b103cbde200b0495261222861ab1da773"
 }
