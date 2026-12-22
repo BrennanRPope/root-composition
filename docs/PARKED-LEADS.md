@@ -169,6 +169,25 @@ one fits the neutrino ratio is about two in three), so a pass would carry no wei
 Barbour 1951; Milne, Sethares and Plamondon 2007), Størmer's arctangent relations (1896), and for a mechanism rather than
 an analogy, near-commensurability in dynamics (mode locking, KAM theory).
 
+## The arm of time's helix: the muon's gap (added Dec 22, 2026)
+
+**The idea:** the electron and muon masses miss the radian tick's rule (proposed axiom 8, under review) by 9.8 parts
+per million. A helix that every cell rides, read from a frame tilted by its pitch, shrinks the rule's cosine by the same
+amount for all three leptons and closes the gap if its pitch is 3.48 degrees: an arm of about 16.4 ticks per tick of
+rise, in the hand's own plane, shared by all three strands of the triple helix that the leptons' rule describes.
+
+**Where it stands:** rounds 100 to 102 of [4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md). A shared pitch gives one shrink and fits axiom 2;
+reading the pitch as each lepton's own level fails (three shrinks, and grid steps far above lepton size limits). Nothing
+in the theory sets the arm: balances give 45 degrees or steeper, no closure is forced and no simple fraction fits, and
+no leftover with a reason lands. Light's speed keeps a helix traced in space at 45 degrees or steeper, so the arm can't
+be a length in space. The nearest angle found, the gap on the twelve-around-one icosahedral shell (3.435 degrees),
+came after the target was known and misses by 24 measurement errors.
+
+**What brings it back:** either a principle that sets the arm for its own reason, derived before it is compared with
+3.48 degrees and predicting something besides the muon, or a tau mass measured to about 1 keV. Any pitch that closes the
+gap puts the tau at 1776.967 MeV, against 1776.969 MeV for the other small fix (a shift of the phase, round 98), so a
+tau mass at that precision tests this whole family of readings at once.
+
 ## Not marked parked: the maintainer's call
 
 These sit near the parked leads, but nothing on record parks them. They are listed so the question isn't lost; until
