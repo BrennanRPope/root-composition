@@ -33,6 +33,19 @@ CF6  toward every p (numerical): two one-line inequalities, |phi| <= E|w_F|^delt
      floor. Printed: Q / (delta^2/sigma^2) at real sigma = pi (2k + p - 1): positive from p = 1.01 to 1.6 for every k
      tried and growing with k; it fails at p = 2, where the triangle inequality throws away too much (kept miss). The
      corner only needs p up to 1.08, where the two circles take over.
+CF7  no zero ON the real line for 1 < p <= p(p - 1) = 1 (the golden ratio, 1.618), one argument for every s: at a real
+     zero CF3 forces ln|n| - ln|phi| = -(p - 1) ln p. Two pointwise facts, for every t > 0,
+       (i)  Re w_N(t)^delta >= 1,
+       (ii) H(t) = Re w_N(t)^delta - (1 + 2 c t^p + t^(2p))^(delta/2) + delta c t^p >= 0,  c = sin(pi delta/2),
+     averaged under the Gamma weight, give Re n >= 1 and Re n >= E|w_F|^delta - delta c E[Y^p], so
+       ln|n| - ln|phi| >= ln Re n - ln E|w_F|^delta >= -delta c E[Y^p] = -delta c Gamma(2p)/(Gamma(p) sigma^p),
+     which is above -(p - 1) ln p once sigma = ps exceeds sigma*(p) (about pi/2). Below that, s <= pi/p, the first
+     half-turn fact (proved by hand, Im F_g > 0 for ps <= pi) leaves no zero. (i) and (ii) are checked here on a grid
+     (t from 1e-6 to 1e8, 67 values of p), not yet proved by hand. Each has a named edge (kept misses): (i) fails past
+     the golden ratio, where delta * p > 1 lets w_N^delta turn past a right angle far out; (ii) fails past p = 5/3,
+     near t = 0, where its t^2 coefficient (2 - 3 delta)(delta + 2)(delta + 3)/(24 delta) (worked out by hand from the
+     small-t expansions) turns negative. With c_k > 0 (CF5) the
+     zeros leave the line upward at p = 1 and can never come back to it while p <= 1.618.
 The floor is derived on paper to first order and checked numerically; it is PROVED (on paper) in the limit p -> 1 for
 every k (CF5); for p > 1 it rests on CF6's Q >= 0, which is checked, not proved, and on S's tiny tilt off the real
 axis, which CF6 ignores. Past p = 3, cos(pi p/2) turns positive and the correction lifts instead of lowering:
@@ -88,6 +101,16 @@ def c_exact(k):
     sig = 2*mp.pi*k; return 1 + sig*mp.quad(lambda y: G0(y)*mp.exp(-sig*y), [0, 1/sig, 1, 10, mp.inf])
 
 
+def pointwise_facts(p):
+    """CF7: the smallest (Re w_N^delta - 1)/(delta min(t^2, 1)) and H/(delta^2 t^2/(1 + t)) over a log grid of t, and sigma*(p)."""
+    P = mp.mpf(p); d = P - 1; c = mp.sin(mp.pi*d/2); lo1 = lo2 = mp.inf
+    for e in range(-180, 241):
+        t_ = mp.mpf(10)**(mp.mpf(e)/30); r = mp.re(w_near(t_, P)**d)
+        lo1 = min(lo1, (r - 1)/(d*min(t_*t_, 1)))
+        lo2 = min(lo2, (r - (1 + 2*c*t_**P + t_**(2*P))**(d/2) + d*c*t_**P)/(d**2*t_**2/(1 + t_)))
+    return lo1, lo2, (c*mp.gamma(2*P)/(mp.gamma(P)*mp.log(P)))**(1/P)
+
+
 def q_margin(k, p):
     """CF6's Q at real sigma = pi(2k + p - 1), divided by delta^2/sigma^2."""
     P = mp.mpf(p); d = P - 1; sig = mp.pi*(2*k + P - 1)
@@ -117,3 +140,7 @@ if __name__ == "__main__":
     print("CF6  Q / (delta^2/sigma^2) (positive means the floor follows)")
     for k in (1, 2, 5, 10, 40):
         print("  k %2d  " % k + "  ".join("p %.3g: %.2f" % (p, q_margin(k, p)) for p in (1.01, 1.05, 1.1, 1.3, 1.6, 2.0)))
+    print("CF7  pointwise facts (i) and (ii), scaled (both must stay >= 0), and sigma*(p) (must stay below pi)")
+    rows = [(p,) + pointwise_facts(p) for p in [1.0001, 1.001, 1.005] + [1 + 0.01*i for i in range(1, 62)] + [1.615, 1.618]]
+    print("  smallest (i): %.4f   smallest (ii): %.4f   largest sigma*: %.3f" % (min(r[1] for r in rows), min(r[2] for r in rows), max(r[3] for r in rows)))
+    print("  past the golden ratio: " + "  ".join("p %.2f: (i) %.3g (ii) %.3g" % ((p,) + pointwise_facts(p)[:2]) for p in (1.7, 1.8, 2.0)))
