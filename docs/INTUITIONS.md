@@ -57,7 +57,15 @@ the idea was already in print, so that nobody reads a match with the literature 
   On one dial the aggregate is commutative, so it forgets more than the word does: a b a⁻ b⁻ aggregates to 0 but is
   already reduced. The word is the record; the aggregate is its value.
 - *Known:* reduced words as the normal form of the free group are standard; the reading of the operation's fold as a
-  word's value is a reframing. Not shown: the fundamental group, which needs paths in a space and deformations of them.
+  word's value is a reframing.
+- *Next, tried:* loops on a finite complex (points, edges, filled triangles) as words of edges, with a second move that
+  removes a filled triangle's boundary. Lean, choice-free: the moves respect joining, every loop joined with its
+  reverse shrinks to nothing, and a flat rule (each filled triangle's boundary aggregates to zero) gives every class
+  one aggregate (`wordValue_eq_of_edgeHomotopic`). So the loop round a hollow triangle can't be shrunk
+  (`hollowLoop_not_shrinkable`), and shrinks once the triangle is filled. This is the edge-path group of the complex,
+  standard combinatorial topology. Not yet shown: that it matches the fundamental group of the space the complex
+  draws (that needs the space and continuous paths, or a finite stand-in for them), and the link to the winding-number
+  proofs.
 
 ## Dec 20, 2026
 
