@@ -74,11 +74,9 @@ unprovable rather than trivially true; with two directions only, so does L3. Spe
 squared, as the kit asks since Dec 5, 2026. -/
 
 /-- The theory's numbers: the project's own fractions (`Moves.Fraction`, page 9.2.5.7), pairs of whole numbers built
-without choice, the numbers the library's theorems are about. An ordered field, so Reality Check takes it as is. -/
+without choice, the numbers the library's theorems are about. An ordered field whose order can be decided, so Reality
+Check's one number interface (`ConstructiveOrderedField`) takes it as is. -/
 def fractionScalars : Scalars := { S := Moves.Fraction }
-
-/-- A whole number as one of these fractions: what Reality Check's `ofInt` is here. -/
-def fractionOfInt (n : Int) : Moves.Fraction := @RealityCheck.ofInt fractionScalars n
 
 /-- A velocity, named by D ≥ 0: how much the change to the moving frame stretches the forward wall
 (`SpeedRuler.turnOf`); D = 0 is the wall itself, light (`SpeedRuler.clockRay`). -/
@@ -325,13 +323,7 @@ theorem l1 : Statement .L1 model := by
   · show speed (clockRay 2) * speed (clockRay 2) < speed (clockRay (2 * 2)) * speed (clockRay (2 * 2))
     rw [speed_ray_two, speed_ray_four]; decide +kernel
 
-theorem tol_nn : (0:Moves.Fraction) ≤ 5 * (1 * 1) / fractionOfInt (10^9) := by decide +kernel
-
-theorem near_of_eq {x y tol : Moves.Fraction} (e : x = y) (h : 0 ≤ tol) : @Near fractionScalars x y tol := by
-  subst e
-  have h0 : x - x ≤ tol := by
-    rw [show x - x = 0 by constructive_ring]; exact h
-  exact ⟨h0, h0⟩
+theorem tol_nn : (0:Moves.Fraction) ≤ 5 * (1 * 1) := by decide +kernel
 
 /-- On a line, a displacement with no space part has x = 0. -/
 theorem no_dist {d : Pt} (h : ptDist d * ptDist d = 0) : d.x = 0 := by
@@ -367,7 +359,7 @@ theorem l5 : Statement .L5 model := by
       constructive_arith
     have e : rate v.D * rate v.D * (1 * 1) =
         1 * 1 - speed (clockRay v.D) * speed (clockRay v.D) := by rw [rate_sq_ray v.D hD]; constructive_ring
-    exact near_of_eq e tol_nn
+    exact NearPart.of_eq (sc := fractionScalars) e tol_nn
   · intro v d hv hd
     have hD : v.D ≠ 0 := OrderedFieldFacts.ne_of_gt (below hv)
     have hx : d.x = 0 := no_dist hd
