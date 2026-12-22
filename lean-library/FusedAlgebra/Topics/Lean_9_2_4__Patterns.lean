@@ -29,6 +29,7 @@
   determinant vanishes, and the golden ratio appears only through the number 5.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Topics.Lean_0_4_2__EarlyScience
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -277,14 +278,14 @@ theorem no_integer_five_cycle (P : Int) : lucas P 1 5 ≠ 0 := by
         = 2 * (8 * (m * m * m * m) - 6 * (m * m)) + 1 := by constructive_ring
     rw [e]
     generalize 8 * (m * m * m * m) - 6 * (m * m) = t
-    omega
+    exact fun h => WholeNumberFacts.Int.two_mul_add_one_ne_two_mul t 0 (h.trans (Int.mul_zero 2).symm)
   · rw [hr] at h
     subst h
     have e : ((1 + 2 * m) * (1 + 2 * m) - (1 + 2 * m) - 1) * ((1 + 2 * m) * (1 + 2 * m) + (1 + 2 * m) - 1)
         = 2 * (8 * (m * m * m * m) + 16 * (m * m * m) + 6 * (m * m) - 2 * m - 1) + 1 := by constructive_ring
     rw [e]
     generalize 8 * (m * m * m * m) + 16 * (m * m * m) + 6 * (m * m) - 2 * m - 1 = t
-    omega
+    exact fun h => WholeNumberFacts.Int.two_mul_add_one_ne_two_mul t 0 (h.trans (Int.mul_zero 2).symm)
 
 /-! ## 6. Fibonacci inside the circle operation itself -/
 

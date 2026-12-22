@@ -144,15 +144,14 @@ elab "#check_real_free" : command => do
 #check_real_free
 
 /-
-  Choice-free ratchet (Brennan, Dec 17, 2026: "I want everything in root composition to be constructive, and not
-  reliant on choice. That needs to be the new bar."). Every declaration written in this library is followed through
-  everything it uses, directly or through the lemmas it calls, down to Lean's own core. A declaration that reaches
-  `Classical.choice` (through the axiom itself, excluded middle `Classical.em`, a proof by contradiction, `grind`,
-  `omega`, or a core lemma that uses one of these) must be on `tools/choice_known.txt`, the to-do list, which can
-  only shrink: a declaration not on it that reaches choice fails the build, and a name on it that no longer reaches
-  choice (or no longer exists) fails too, so the list stays current. `propext` and `Quot.sound` are allowed. Tactic
-  code is counted apart, as in the real-free check. The current list is written to build/choice-uses.txt and a count by page to build/choice-by-page.tsv. See
-  docs/CHOICE-FREE.md.
+  No choice (decided Dec 17, 2026: everything in Root Composition is constructive and does not rely on choice; a plain
+  rule since Dec 22, 2026, when the last declarations that reached choice were rewritten or removed). Every declaration
+  written in this library is followed through everything it uses, directly or through the lemmas it calls, down to
+  Lean's own core. A declaration that reaches `Classical.choice` (through the axiom itself, excluded middle
+  `Classical.em`, a proof by contradiction, `grind`, `omega`, or a core lemma that uses one of these) fails the build;
+  there is no list of exceptions. `propext` and `Quot.sound` are allowed. Tactic code is counted apart, as in the
+  real-free check. Any declarations found are written to build/choice-uses.txt and a count by page to
+  build/choice-by-page.tsv. See docs/CHOICE-FREE.md.
 -/
 elab "#check_choice_free" : command => do
   let env ← getEnv
@@ -169,7 +168,8 @@ elab "#check_choice_free" : command => do
     let mod := env.header.moduleNames[i]
     unless (`FusedAlgebra).isPrefixOf mod do continue
     for n in env.header.moduleData[i]!.constNames do
-      if n.isInternalDetail then continue
+      -- private helpers count too: their stored names hold a module prefix that reads as internal, so it is taken off
+      if ((privateToUserName? n).getD n).isInternalDetail then continue
       let some ci := env.find? n | continue
       let some _ ← liftCoreM (findDeclarationRanges? n) | continue
       if isMetaCode ci then tacticCode := tacticCode + 1; continue
@@ -206,18 +206,9 @@ elab "#check_choice_free" : command => do
   let pageRows := (byMod.toList.map fun (m, (u, t)) => s!"{m}\t{u}\t{t}").toArray.qsort (· < ·)
   IO.FS.writeFile "build/choice-by-page.tsv"
     ("module\tuses_choice\tdeclarations\n" ++ String.join (pageRows.toList.map (· ++ "\n")))
-  let knownList : List String :=
-    (← IO.FS.readFile "tools/choice_known.txt").splitOn "\n"
-      |>.map (fun l => String.ofList (l.toList.filter (fun c => !c.isWhitespace))) |>.filter (fun l => !l.isEmpty && !l.startsWith "#")
-  let known : Std.HashSet String := Std.HashSet.ofList knownList
-  let useSet : Std.HashSet String := Std.HashSet.ofList uses.toList
-  let newUses := uses.filter (fun n => !known.contains n)
-  let stale := knownList.filter (fun n => !useSet.contains n)
-  unless newUses.isEmpty do
-    throwError m!"{newUses.size} declarations reach Classical.choice and are not on tools/choice_known.txt (prove them without choice, see docs/CHOICE-FREE.md; the list may only shrink): {newUses.toList.take 50}"
-  unless stale.isEmpty do
-    throwError m!"tools/choice_known.txt lists {stale.length} names that no longer reach Classical.choice or no longer exist (take them off with python3 tools/choice_known.py from the repo root; after a rename, swap the name): {stale.take 50}"
-  logInfo m!"Choice: {uses.size} of {roots.size} declarations still reach Classical.choice, all on the known list; {roots.size - uses.size} are free of it ({tacticCode} pieces of tactic code counted apart)."
+  unless uses.isEmpty do
+    throwError m!"{uses.size} declarations reach Classical.choice (prove them without choice; see docs/CHOICE-FREE.md for what reaches it and the choice-free replacements): {uses.toList.take 50}"
+  logInfo m!"Choice: none of the {roots.size} declarations reaches Classical.choice ({tacticCode} pieces of tactic code counted apart)."
 
 #check_choice_free
 

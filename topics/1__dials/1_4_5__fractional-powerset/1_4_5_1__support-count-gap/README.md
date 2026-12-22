@@ -6,10 +6,10 @@
 
 A step on the choice-free half of the fractional power set lead ([1.4.5](../README.md)). Without the axiom of
 choice, read a set by how many of its elements depend only on a given k atoms. This page proves, in core Lean, that
-that count is either polynomial in k or keeps coming back to at least √2^k: nothing grows steadily in between. A
-half power set would need a count in between. Status: the counting layer is written
+no such count grows steadily between the two kinds: if it beats every polynomial in k, it can't stay below √2^k from some
+point on. A half power set would need a count in between. Status: the counting layer is proved
 ([Lean_1_4_5_1__SupportCountGap.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_1_4_5_1__SupportCountGap.lean)),
-waiting on a build on Brennan's Mac Studio. It does not yet rule out a half power set: see "What is still open".
+without the axiom of choice. It does not yet rule out a half power set: see "What is still open".
 
 ## The picture
 
@@ -39,8 +39,16 @@ exactly one given m-set of atoms; by symmetry it depends only on m. Then
 - **Low side.** If no element needs more than d atoms, held(k) ≤ (d + 1) · B · (k + 1)^d.
 - **High side.** If some element needs exactly m atoms, held(2m) ≥ 2^m: its copies, one per m-set inside the 2m
   atoms, fill the middle layer of the 2m-cube, and that layer at least doubles each time the cube gains two axes.
-- **The gap** (`support_count_gap`): every set is on one side. A half-exponential count, faster than every
-  polynomial and slower than every exponential, belongs to no set.
+- **The gap** (`support_count_gap`): each side has its consequence, the low side when supports stop and the high
+  side when they keep occurring. A half-exponential count, faster than every polynomial and slower than every
+  exponential, fits neither side, so it belongs to no set whose supports are known to stop or known to keep
+  occurring. The theorem is proved without the axiom of choice, so it says less than an either-or: that every set
+  falls on one side asks whether an endless search finds anything, which needs excluded middle, and is not claimed.
+  (Until Dec 21, 2026 the theorem was stated as that either-or.)
+- **Nothing in between** (`no_count_between_polynomial_and_exponential`, Dec 22, 2026): a count that beats every
+  polynomial and, from some point on, stays below 2^m at 2m atoms is a contradiction. The gap said as a refusal needs no
+  excluded middle: staying below 2^m past N leaves no element that needs exactly m atoms for any m ≥ N, so supports stop
+  at N, and then the count is at most a polynomial.
 
 Examples in the file: the atoms (held(k) = k, low side) and the power set of the atoms (finite and cofinite sets,
 held(k) = 2^(k+1), high side).

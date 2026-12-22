@@ -400,6 +400,27 @@ theorem num_eq_zero_of_mk_eq_zero {p : FractionPair} (h : mk p = 0) : p.num = 0 
   have h' : p.num * 1 = 0 * p.den := Quotient.exact h
   rw [Int.mul_one, Int.zero_mul] at h'; exact h'
 
+/-- Whole numbers sit in the fractions without two landing on one: a whole number is the fraction a/1, and a/1 = b/1
+only when a = b. -/
+theorem intCast_inj {a b : Int} (h : (a : Fraction) = (b : Fraction)) : a = b := by
+  have h' : a * 1 = b * 1 := Quotient.exact h
+  rwa [Int.mul_one, Int.mul_one] at h'
+
+/-- A fraction times its bottom is its top: (a/b)·b = a, for the pair a/b. -/
+theorem mk_mul_den (p : FractionPair) : mk p * (p.den : Fraction) = (p.num : Fraction) :=
+  Quotient.sound (show p.num * p.den * 1 = p.num * (p.den * 1) by
+    rw [Int.mul_one, Int.mul_one])
+
+/-- Every fraction is named by some pair (the pair it was built from). -/
+theorem exists_mk (x : Fraction) : ∃ p, mk p = x :=
+  ind (motive := fun x => ∃ p, mk p = x) (fun p => ⟨p, rfl⟩) x
+
+/-- A whole-number power, read as a fraction, is the power of the fraction. -/
+theorem intCast_pow (t : Int) : ∀ n : Nat, ((t ^ n : Int) : Fraction) = (t : Fraction) ^ n
+  | 0 => by rw [Int.pow_zero]; rfl
+  | n + 1 => by
+    rw [Int.pow_succ, OrderedFieldFacts.intCast_mul, intCast_pow t n]; rfl
+
 theorem mul_inv_cancel {x : Fraction} (hx : x ≠ 0) : x * x⁻¹ = 1 := by
   induction x using ind
   rename_i p
@@ -533,7 +554,7 @@ theorem nat_ceil_le_iff (n d j : Nat) : (n + d) / (d + 1) ≤ j ↔ n ≤ j * (d
 /-- The ceiling of a pair is at most j exactly when the pair is at most j: num ≤ j · den. -/
 theorem ceilPair_le_iff (p : FractionPair) (j : Nat) : ceilPair p ≤ j ↔ p.num ≤ (j : Int) * p.den := by
   have hD : ((p.den.toNat : Nat) : Int) = p.den := Int.toNat_of_nonneg (Int.le_of_lt p.den_pos)
-  have hjd : 0 ≤ (j : Int) * p.den := Int.mul_nonneg (Int.ofNat_zero_le j) (Int.le_of_lt p.den_pos)
+  have hjd : 0 ≤ (j : Int) * p.den := Int.mul_nonneg (Int.natCast_nonneg j) (Int.le_of_lt p.den_pos)
   unfold ceilPair
   generalize hn : p.num = m
   cases m with

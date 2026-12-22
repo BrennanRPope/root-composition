@@ -250,7 +250,9 @@ theorem twist_eq (q : Moves.Fraction) (u v : C) :
   unfold twist cosT sinT den
   generalize tX q u v = X at *
   generalize tY q u v = Y at *
-  ext <;> simp [C.smul, C.mul, C.conj, C.nsq] <;> grind
+  ext <;> simp only [C.smul, C.mul, C.conj, C.nsq] <;>
+    rw [show X * X + -Y * -Y = X * X + Y * Y by constructive_ring] <;>
+    simp only [OrderedFieldFacts.div_def] <;> constructive_ring
 
 /-- **Order swap**: u ⊕ v = twist(u, v) · (v ⊕ u). -/
 theorem order_swap (q : Moves.Fraction) (u v : C)

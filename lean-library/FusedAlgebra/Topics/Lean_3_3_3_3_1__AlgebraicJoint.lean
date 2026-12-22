@@ -34,6 +34,7 @@
   numbers by collecting terms by degree; known), and the real-number limits behind "tear" (stated as the fixed jump).
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 namespace AlgebraicJoint
 
@@ -504,33 +505,33 @@ def occurs (i : Nat) : OpTerm Int → Bool
 def oneDial : OpTerm Int → Bool
   | .var _ => true
   | .num _ => true
-  | .op k s t => k == 1 && oneDial s && oneDial t
+  | .op k s t => decide (k = 1) && oneDial s && oneDial t
 
 theorem wall_absorbs_term (ρ : Nat → Int) (i : Nat) (hi : ρ i = -1) :
     ∀ t : OpTerm Int, oneDial t = true → occurs i t = true → t.eval ρ = -1
   | .var j, _, h => by
-      simp only [occurs, beq_iff_eq] at h; subst h; exact hi
+      simp only [occurs] at h; have h' := Nat.eq_of_beq_eq_true h; subst h'; exact hi
   | .num _, _, h => by simp only [occurs] at h; cases h
   | .op k s t, h1, h2 => by
-      simp only [oneDial, Bool.and_eq_true, beq_iff_eq] at h1
+      simp only [oneDial, Bool.and_eq_true, decide_eq_true_eq] at h1
       obtain ⟨⟨hk, hs⟩, ht⟩ := h1
       subst hk
       simp only [occurs, Bool.or_eq_true] at h2
       simp only [OpTerm.eval, circ]
       rcases h2 with h | h
-      · rw [wall_absorbs_term ρ i hi s hs h]; constructive_arith
-      · rw [wall_absorbs_term ρ i hi t ht h]; constructive_arith
+      · rw [wall_absorbs_term ρ i hi s hs h]; constructive_ring
+      · rw [wall_absorbs_term ρ i hi t ht h]; constructive_ring
 
 def env (a b : Int) : Nat → Int := fun i => if i = 0 then a else if i = 1 then b else 0
 
 theorem eval_free (a b : Int) : ∀ t : OpTerm Int, occurs 0 t = false → occurs 1 t = false →
     t.eval (env a b) = t.eval (env 0 0)
   | .var j, h0, h1 => by
-      simp only [occurs, beq_eq_false_iff_ne, ne_eq] at h0 h1
+      simp only [occurs] at h0 h1
       simp only [OpTerm.eval, env]
-      have : j ≠ 0 := fun h => h0 h.symm
-      have : j ≠ 1 := fun h => h1 h.symm
-      simp [*]
+      have hj0 : j ≠ 0 := fun h => Nat.ne_of_beq_eq_false h0 h.symm
+      have hj1 : j ≠ 1 := fun h => Nat.ne_of_beq_eq_false h1 h.symm
+      simp only [hj0, hj1, ↓reduceIte]
   | .num _, _, _ => rfl
   | .op k s t, h0, h1 => by
       simp only [occurs, Bool.or_eq_false_iff] at h0 h1

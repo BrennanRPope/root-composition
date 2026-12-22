@@ -323,7 +323,8 @@ theorem align_snd (xs : List α) (ys : List β) : (align xs ys).filterMap snd = 
 /-- The `both` corner. -/
 def bothPart : These α β → Option (α × β)
   | both a b => some (a, b)
-  | _ => none
+  | this _ => none
+  | that _ => none
 
 /-- The ordinary zip is the corner cell of the alignment (the ab term). -/
 theorem align_zip (xs : List α) (ys : List β) : (align xs ys).filterMap bothPart = xs.zip ys := by

@@ -271,6 +271,11 @@ theorem orth_lift (k : R) (x : M3 R) :
       = add one (smul k (circK k (transpose x) x)) := by
   apply M3.ext' <;> simp only [transpose, circK, add, mul, smul, one] <;> constructive_ring
 
+/-- The 3×3 dial homomorphism for every weight k at once (any commutative ring): k = 0 is trace additivity, and
+    k ≠ 0 is det(I + kA) multiplicative. One identity of polynomials covers every k, so no case split is needed. -/
+theorem Dk_hom (k : R) (x y : M3 R) : Dk k (circK k x y) = CircleOp.circK k (Dk k x) (Dk k y) := by
+  simp only [Dk, tr, e2, det, circK, add, smul, mul, CircleOp.circK]; constructive_ring
+
 end M3
 
 end Ring
@@ -279,19 +284,6 @@ end Ring
 
 section Field
 variable {K : Type} [Lean.Grind.Field K]
-
-/-- The 3×3 dial homomorphism for every weight k: k = 0 is trace additivity, k ≠ 0 is
-    det(I + kA) multiplicative. -/
-theorem M3.Dk_hom (k : K) (x y : M3 K) :
-    M3.Dk k (M3.circK k x y) = CircleOp.circK k (M3.Dk k x) (M3.Dk k y) := by
-  by_cases hk : k = 0
-  · subst hk
-    simp only [M3.Dk, M3.tr, M3.circK, M3.add, M3.smul, M3.mul, CircleOp.circK]; constructive_ring
-  · have h1 := M3.det_one_add_smul k (M3.circK k x y)
-    rw [M3.wlift, M3.det_mul, M3.det_one_add_smul, M3.det_one_add_smul] at h1
-    have h6 : k * M3.Dk k (M3.circK k x y) = k * CircleOp.circK k (M3.Dk k x) (M3.Dk k y) := by
-      unfold M3.Dk CircleOp.circK; constructive_arith
-    constructive_arith
 
 namespace M2
 

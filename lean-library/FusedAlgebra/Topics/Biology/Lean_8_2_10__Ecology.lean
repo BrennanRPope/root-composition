@@ -68,10 +68,10 @@ theorem search_share (k x y s : K) (h : s * (1 + x + y + k * x * y) = 1)
   rw [this, ← Lean.Grind.Semiring.mul_assoc, h]
 
 /-- q = 2 diversity: ln₂(D) = 1 − 1/D. Hill numbers multiply, so these combine by dial −1. -/
-theorem tsallis_two (D₁ D₂ : K) :
+theorem tsallis_two (D₁ D₂ : K) (h₁ : D₁ ≠ 0) (h₂ : D₂ ≠ 0) :
     1 - 1 / (D₁ * D₂) = circK (-1) (1 - 1 / D₁) (1 - 1 / D₂) := by
   unfold circK
-  simp only [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_mul]
+  simp only [Lean.Grind.Field.div_eq_mul_inv, OrderedFieldFacts.mul_inv_of_ne_zero h₁ h₂]
   constructive_ring
 
 /-- For q = 2 the wall −1/k is 1: an entropy at the ceiling absorbs any other community. -/

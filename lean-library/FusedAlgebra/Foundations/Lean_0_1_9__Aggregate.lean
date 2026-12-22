@@ -474,6 +474,474 @@ theorem eval_circK_fill (k : R) (h : CompositionHole R) (s : CompositionTree R) 
 
 end LevelsOnDials
 
+/-! ## 5b. Two-number steps: the operation on row matrices
+
+A step that carries a place and a shrink-and-turn separately is the operation itself on 2 × 2 matrices whose bottom row
+is zero. The matrix [[p, q], [0, 0]] has lift I + k·M = [[1 + k·p, k·q], [0, 1]], the matrix of the affine map
+x ↦ (1 + k·p)·x + k·q. Below, the matrix product is written out entry by entry, so nothing beyond the ring is used. -/
+
+section RowMatrices
+variable {R : Type} [CommRing R]
+
+/-- **The operation on row matrices, entry by entry.** For M = [[p, q], [0, 0]] and N = [[r, s], [0, 0]],
+    M + N + k·M·N is again a row matrix: its top row is (p ∘ₖ r, q + (1 + k·p)·s) and its bottom row stays zero.
+    Plain words: two steps that each carry a place and a stretch combine by the one operation, and the result is
+    again such a step.
+    Formal: the four entries of M + N + k·(M·N), with (M·N)ᵢⱼ = Mᵢ₁·N₁ⱼ + Mᵢ₂·N₂ⱼ. -/
+theorem rowMatrix_circK_entries (k p q r s : R) :
+    p + r + k * (p * r + q * 0) = circK k p r ∧
+    q + s + k * (p * s + q * 0) = q + (1 + k * p) * s ∧
+    (0 : R) + 0 + k * (0 * r + 0 * 0) = 0 ∧
+    (0 : R) + 0 + k * (0 * s + 0 * 0) = 0 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> (try unfold circK) <;> constructive_ring
+
+/-- **Two-number steps compose as affine maps.** Read a row matrix as the step (place b, stretch m) with
+    b = k·q and m = 1 + k·p. Then the operation on row matrices combines steps as (a, m)(b, n) = (a + m·b, m·n).
+    Plain words: the second step's place is stretched and turned by the first step before it is added, and the
+    stretches multiply; this is the board's address, one level at a time.
+    Formal: k·(q + (1 + k·p)·s) = k·q + (1 + k·p)·(k·s) and 1 + k·(p ∘ₖ r) = (1 + k·p)·(1 + k·r). -/
+theorem rowMatrix_circK_affine (k p q r s : R) :
+    k * (q + (1 + k * p) * s) = k * q + (1 + k * p) * (k * s) ∧
+    1 + k * circK k p r = (1 + k * p) * (1 + k * r) := by
+  refine ⟨?_, ?_⟩ <;> (try unfold circK) <;> constructive_ring
+
+/-- **Every affine step is a row matrix** (the way back), on any dial k with an inverse k⁻¹. The step with place b and
+    stretch m is the row matrix with top row ((m − 1)·k⁻¹, b·k⁻¹): reading it back gives place b and stretch m. So the
+    operation on row matrices and the affine maps x ↦ m·x + b of the line are one thing, read two ways; the maps whose
+    stretch has an undo are the affine group.
+    Plain words: any place-and-stretch step can be written as a row matrix, and nothing is lost going there and back.
+    Formal: k·(b·k⁻¹) = b and 1 + k·((m − 1)·k⁻¹) = m, given k·k⁻¹ = 1. -/
+theorem rowMatrix_of_affineStep (k kInv b m : R) (hk : k * kInv = 1) :
+    k * (b * kInv) = b ∧ 1 + k * ((m - 1) * kInv) = m := by
+  refine ⟨?_, ?_⟩
+  · calc k * (b * kInv) = b * (k * kInv) := by constructive_ring
+      _ = b := by rw [hk]; constructive_ring
+  · calc 1 + k * ((m - 1) * kInv) = 1 + (m - 1) * (k * kInv) := by constructive_ring
+      _ = m := by rw [hk]; constructive_ring
+
+end RowMatrices
+
+/-! ## 5c. Words: a step next to its undo cancels
+
+A word is a list of letters; a letter is a generator read forwards or backwards (its undo). The aggregate of a word
+is the fold of its letters' values. A letter followed by its own undo can be removed without changing the aggregate,
+and removing such pairs until none is left gives one reduced word per class: the free group's normal form, reached
+here by a stack that cancels as it goes, with no choice made along the way. -/
+
+section Words
+variable {G : Type} [DecidableEq G]
+
+/-- **The letter undone**: a generator read the other way. -/
+def flipLetter (x : G × Bool) : G × Bool := (x.1, !x.2)
+
+theorem flipLetter_flipLetter (x : G × Bool) : flipLetter (flipLetter x) = x := by
+  cases x with | mk g b => cases b <;> rfl
+
+/-- A word is **reduced** when no letter stands next to its own undo. -/
+def ReducedWord : List (G × Bool) → Prop
+  | [] => True
+  | [_] => True
+  | x :: y :: t => y ≠ flipLetter x ∧ ReducedWord (y :: t)
+
+theorem ReducedWord.tail {x : G × Bool} {t : List (G × Bool)} (h : ReducedWord (x :: t)) : ReducedWord t := by
+  cases t with
+  | nil => trivial
+  | cons y r => exact h.2
+
+/-- **Push a letter on a reduced word**, cancelling it against its undo if that is what stands next to it. -/
+def pushLetter (x : G × Bool) : List (G × Bool) → List (G × Bool)
+  | [] => [x]
+  | y :: t => if y = flipLetter x then t else x :: y :: t
+
+/-- **Reduce a word**: push its letters from the right, cancelling as they meet. -/
+def reduceWord : List (G × Bool) → List (G × Bool)
+  | [] => []
+  | x :: w => pushLetter x (reduceWord w)
+
+theorem pushLetter_reduced (x : G × Bool) : ∀ {s : List (G × Bool)}, ReducedWord s → ReducedWord (pushLetter x s)
+  | [], _ => trivial
+  | y :: t, h => by
+    simp only [pushLetter]
+    split
+    · exact h.tail
+    · next hne => exact ⟨hne, h⟩
+
+/-- Every reduced word is reduced. -/
+theorem reduceWord_reduced : ∀ w : List (G × Bool), ReducedWord (reduceWord w)
+  | [] => trivial
+  | x :: w => pushLetter_reduced x (reduceWord_reduced w)
+
+/-- **A step and its undo cancel on a reduced word**: pushing the undo of x and then x gives the word back. -/
+theorem pushLetter_pushLetter_flip (x : G × Bool) :
+    ∀ {s : List (G × Bool)}, ReducedWord s → pushLetter x (pushLetter (flipLetter x) s) = s
+  | [], _ => by simp only [pushLetter, ↓reduceIte]
+  | y :: t, h => by
+    by_cases hy : y = x
+    · subst hy
+      have h1 : pushLetter (flipLetter y) (y :: t) = t := by
+        simp only [pushLetter, flipLetter_flipLetter, ↓reduceIte]
+      rw [h1]
+      cases t with
+      | nil => rfl
+      | cons z r =>
+        have hz : z ≠ flipLetter y := h.1
+        simp only [pushLetter, hz, ↓reduceIte]
+    · have h1 : pushLetter (flipLetter x) (y :: t) = flipLetter x :: y :: t := by
+        simp only [pushLetter, flipLetter_flipLetter, hy, ↓reduceIte]
+      rw [h1]
+      simp only [pushLetter, ↓reduceIte]
+
+/-- **Cancelling a step next to its undo leaves the reduced word unchanged**, wherever the pair stands. -/
+theorem reduceWord_cancel (x : G × Bool) (v : List (G × Bool)) :
+    ∀ u : List (G × Bool), reduceWord (u ++ x :: flipLetter x :: v) = reduceWord (u ++ v)
+  | [] => by
+    simp only [List.nil_append, reduceWord]
+    have := pushLetter_pushLetter_flip x (reduceWord_reduced v)
+    exact this
+  | a :: u => by simp only [List.cons_append, reduceWord]; rw [reduceWord_cancel x v u]
+
+/-- A reduced word is its own reduced form. -/
+theorem reduceWord_of_reduced : ∀ {w : List (G × Bool)}, ReducedWord w → reduceWord w = w
+  | [], _ => rfl
+  | [x], _ => rfl
+  | x :: y :: t, h => by
+    have ih := reduceWord_of_reduced (w := y :: t) h.2
+    simp only [reduceWord] at ih ⊢
+    rw [ih]
+    simp only [pushLetter, h.1, ↓reduceIte]
+
+/-- **Equal up to cancelling**: the smallest equivalence on words that removes or inserts a step next to its undo. -/
+inductive CancelEquiv : List (G × Bool) → List (G × Bool) → Prop
+  | refl (w) : CancelEquiv w w
+  | cancel (u v x) : CancelEquiv (u ++ x :: flipLetter x :: v) (u ++ v)
+  | symm {w w'} : CancelEquiv w w' → CancelEquiv w' w
+  | trans {w w' w''} : CancelEquiv w w' → CancelEquiv w' w'' → CancelEquiv w w''
+
+/-- **One reduced word per class** (the free group's normal form): words equal up to cancelling reduce alike. -/
+theorem reduceWord_eq_of_cancelEquiv {w w' : List (G × Bool)} (h : CancelEquiv w w') :
+    reduceWord w = reduceWord w' := by
+  induction h with
+  | refl => rfl
+  | cancel u v x => exact reduceWord_cancel x v u
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+/-- Cancelling inside a word survives putting a letter in front. -/
+theorem CancelEquiv.cons (x : G × Bool) {w w' : List (G × Bool)} (h : CancelEquiv w w') :
+    CancelEquiv (x :: w) (x :: w') := by
+  induction h with
+  | refl => exact .refl _
+  | cancel u v y => exact CancelEquiv.cancel (x :: u) v y
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+/-- Every word is equal up to cancelling to its reduced form. -/
+theorem cancelEquiv_reduceWord : ∀ w : List (G × Bool), CancelEquiv w (reduceWord w)
+  | [] => .refl _
+  | x :: w => by
+    refine (CancelEquiv.cons x (cancelEquiv_reduceWord w)).trans ?_
+    simp only [reduceWord]
+    generalize reduceWord w = s
+    cases s with
+    | nil => exact .refl _
+    | cons y t =>
+      simp only [pushLetter]
+      split
+      · next hy => subst hy; exact CancelEquiv.cancel [] t x
+      · exact .refl _
+
+/-- So two words are equal up to cancelling exactly when they reduce to the same word. -/
+theorem cancelEquiv_iff_reduceWord_eq (w w' : List (G × Bool)) :
+    CancelEquiv w w' ↔ reduceWord w = reduceWord w' :=
+  ⟨reduceWord_eq_of_cancelEquiv, fun h =>
+    (cancelEquiv_reduceWord w).trans (h ▸ (cancelEquiv_reduceWord w').symm)⟩
+
+section Aggregate
+variable {R : Type} (op : R → R → R) (e : R) (f : G → R) (undo : G → R)
+
+/-- **The value of a letter**: the generator's value, or its undo when read backwards. -/
+def letterValue (x : G × Bool) : R := if x.2 then f x.1 else undo x.1
+
+/-- **The aggregate of a word**: the fold of its letters' values. -/
+def wordValue (w : List (G × Bool)) : R := (w.map (letterValue f undo)).foldr op e
+
+variable (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hleft : ∀ a, op e a = a)
+  (hcancel : ∀ g, op (f g) (undo g) = e) (hcancel' : ∀ g, op (undo g) (f g) = e)
+include hassoc hleft hcancel hcancel'
+
+theorem letterValue_cancel (x : G × Bool) (a : R) :
+    op (letterValue f undo x) (op (letterValue f undo (flipLetter x)) a) = a := by
+  cases x with
+  | mk g b =>
+    cases b <;> simp only [letterValue, flipLetter, Bool.not_true, Bool.not_false, Bool.false_eq_true,
+      ↓reduceIte] <;> rw [← hassoc]
+    · rw [hcancel' g, hleft]
+    · rw [hcancel g, hleft]
+
+theorem wordValue_pushLetter (x : G × Bool) (s : List (G × Bool)) :
+    wordValue op e f undo (pushLetter x s) = op (letterValue f undo x) (wordValue op e f undo s) := by
+  cases s with
+  | nil => rfl
+  | cons y t =>
+    simp only [pushLetter]
+    split
+    · next hy =>
+      subst hy
+      simp only [wordValue, List.map_cons, List.foldr_cons]
+      rw [letterValue_cancel op e f undo hassoc hleft hcancel hcancel' x]
+    · rfl
+
+/-- **Shrinking a word never changes its aggregate.** -/
+theorem wordValue_reduceWord : ∀ w : List (G × Bool), wordValue op e f undo (reduceWord w) = wordValue op e f undo w
+  | [] => rfl
+  | x :: w => by
+    simp only [reduceWord]
+    rw [wordValue_pushLetter op e f undo hassoc hleft hcancel hcancel', wordValue_reduceWord w]
+    rfl
+
+/-- **A step next to its undo can be removed without changing the aggregate**, and so can any chain of such
+    removals and insertions. -/
+theorem wordValue_eq_of_cancelEquiv {w w' : List (G × Bool)} (h : CancelEquiv w w') :
+    wordValue op e f undo w = wordValue op e f undo w' := by
+  rw [← wordValue_reduceWord op e f undo hassoc hleft hcancel hcancel' w,
+    ← wordValue_reduceWord op e f undo hassoc hleft hcancel hcancel' w', reduceWord_eq_of_cancelEquiv h]
+
+end Aggregate
+
+/-- **On the operation itself**: on dial k, take generators that each have an undo (core result 2.12). Cancelling a
+    step next to its undo, or any chain of such removals and insertions, leaves the word's aggregate unchanged. -/
+theorem wordValue_circK_eq_of_cancelEquiv {R : Type} [CommRing R] (k : R) (f : G → R)
+    (hu : ∀ g, InvertibleOnDial k (f g)) {w w' : List (G × Bool)} (h : CancelEquiv w w') :
+    wordValue (circK k) 0 f (fun g => (hu g).inverse) w = wordValue (circK k) 0 f (fun g => (hu g).inverse) w' :=
+  wordValue_eq_of_cancelEquiv (circK k) 0 f (fun g => (hu g).inverse) (circK_assoc k) (zero_compose k)
+    (fun g => (hu g).comp_inverse) (fun g => by rw [circK_comm k]; exact (hu g).comp_inverse) h
+
+/-- On dial k the aggregate of a word is `chain` of its letters' values. -/
+theorem wordValue_circK_eq_chain {R : Type} [CommSemiring R] (k : R) (f undo : G → R) (w : List (G × Bool)) :
+    wordValue (circK k) 0 f undo w = chain k (w.map (letterValue f undo)) :=
+  foldr_circK_eq_chain k _
+
+end Words
+
+/-! ## 5d. Loops on a finite complex: the edge-path group, and the aggregate as a flat rule
+
+A finite complex here is points, edges between them and filled triangles. A loop is a word of edges (each read forwards
+or backwards) that comes back to where it started. Two moves shrink a loop: cancel an edge next to its own reverse
+(the cancelling step of 5c), and remove the three edges round a filled triangle. Loops equal up to these moves, with
+joining as the product, are the edge-path group, which is the fundamental group of the complex. The aggregate of a
+word under a rule that gives each edge a value with an undo, and gives the boundary of every filled triangle the
+value zero, is the same for every loop in a class. A loop with a nonzero aggregate therefore can't be shrunk. -/
+
+section EdgePaths
+variable {V E T : Type} [DecidableEq E]
+
+/-- Where a letter (an edge read forwards or backwards) starts. -/
+def letterStart (src tgt : E → V) (x : E × Bool) : V := if x.2 then src x.1 else tgt x.1
+
+/-- Where a letter ends. -/
+def letterFinish (src tgt : E → V) (x : E × Bool) : V := if x.2 then tgt x.1 else src x.1
+
+/-- **An edge path from u to v**: each letter starts where the last one finished. -/
+def IsEdgePath (src tgt : E → V) : V → V → List (E × Bool) → Prop
+  | u, v, [] => u = v
+  | u, v, x :: w => letterStart src tgt x = u ∧ IsEdgePath src tgt (letterFinish src tgt x) v w
+
+/-- **Equal up to the two moves**: cancel an edge next to its reverse, or remove the boundary of a filled triangle,
+    anywhere in the word, in either direction. -/
+inductive EdgeHomotopic (boundary : T → List (E × Bool)) : List (E × Bool) → List (E × Bool) → Prop
+  | refl (w) : EdgeHomotopic boundary w w
+  | cancel (u v x) : EdgeHomotopic boundary (u ++ x :: flipLetter x :: v) (u ++ v)
+  | triangle (u v t) : EdgeHomotopic boundary (u ++ boundary t ++ v) (u ++ v)
+  | symm {w w'} : EdgeHomotopic boundary w w' → EdgeHomotopic boundary w' w
+  | trans {w w' w''} : EdgeHomotopic boundary w w' → EdgeHomotopic boundary w' w'' → EdgeHomotopic boundary w w''
+
+variable {boundary : T → List (E × Bool)}
+
+/-- The cancelling step of 5c is one of the two moves. -/
+theorem EdgeHomotopic.of_cancelEquiv {w w' : List (E × Bool)} (h : CancelEquiv w w') : EdgeHomotopic boundary w w' := by
+  induction h with
+  | refl => exact .refl _
+  | cancel u v x => exact .cancel u v x
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+/-- The moves survive joining another word on the left. -/
+theorem EdgeHomotopic.append_left (a : List (E × Bool)) {w w' : List (E × Bool)} (h : EdgeHomotopic boundary w w') :
+    EdgeHomotopic boundary (a ++ w) (a ++ w') := by
+  induction h with
+  | refl => exact .refl _
+  | cancel u v x => simpa only [List.append_assoc] using EdgeHomotopic.cancel (a ++ u) v x
+  | triangle u v t => simpa only [List.append_assoc] using EdgeHomotopic.triangle (a ++ u) v t
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+/-- The moves survive joining another word on the right. -/
+theorem EdgeHomotopic.append_right (b : List (E × Bool)) {w w' : List (E × Bool)} (h : EdgeHomotopic boundary w w') :
+    EdgeHomotopic boundary (w ++ b) (w' ++ b) := by
+  induction h with
+  | refl => exact .refl _
+  | cancel u v x => simpa only [List.append_assoc, List.cons_append] using EdgeHomotopic.cancel u (v ++ b) x
+  | triangle u v t => simpa only [List.append_assoc] using EdgeHomotopic.triangle u (v ++ b) t
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+/-- **Joining is well defined on classes**: equal loops joined give equal loops. -/
+theorem EdgeHomotopic.append {w w' z z' : List (E × Bool)} (hw : EdgeHomotopic boundary w w')
+    (hz : EdgeHomotopic boundary z z') : EdgeHomotopic boundary (w ++ z) (w' ++ z') :=
+  (EdgeHomotopic.append_right z hw).trans (EdgeHomotopic.append_left w' hz)
+
+/-- **The way back**: a word read backwards, each letter flipped. -/
+def reverseWord (w : List (E × Bool)) : List (E × Bool) := (w.map flipLetter).reverse
+
+/-- **Every loop has an inverse class**: a word followed by itself backwards shrinks to the empty word. -/
+theorem EdgeHomotopic.append_reverseWord : ∀ w : List (E × Bool), EdgeHomotopic boundary (w ++ reverseWord w) []
+  | [] => .refl _
+  | x :: w => by
+    have hw : EdgeHomotopic boundary (w ++ reverseWord w) [] := EdgeHomotopic.append_reverseWord w
+    have e1 : x :: w ++ reverseWord (x :: w) = [x] ++ (w ++ reverseWord w) ++ [flipLetter x] := by
+      simp only [reverseWord, List.map_cons, List.reverse_cons, List.cons_append, List.nil_append,
+        List.append_assoc]
+    rw [e1]
+    have e2 := EdgeHomotopic.append_right [flipLetter x] (EdgeHomotopic.append_left [x] hw)
+    refine e2.trans ?_
+    simpa only [List.append_nil, List.nil_append, List.cons_append] using
+      (EdgeHomotopic.cancel (boundary := boundary) [] [] x)
+
+/-- Joining a word's reverse with the word also shrinks to the empty word. -/
+theorem EdgeHomotopic.reverseWord_append (w : List (E × Bool)) : EdgeHomotopic boundary (reverseWord w ++ w) [] := by
+  have h : EdgeHomotopic boundary (reverseWord w ++ reverseWord (reverseWord w)) [] :=
+    EdgeHomotopic.append_reverseWord (reverseWord w)
+  have hr : reverseWord (reverseWord w) = w := by
+    simp only [reverseWord, List.map_reverse, List.reverse_reverse, List.map_map]
+    have : (flipLetter ∘ flipLetter : E × Bool → E × Bool) = id := by
+      funext y; exact flipLetter_flipLetter y
+    rw [this, List.map_id]
+  rwa [hr] at h
+
+section FlatRule
+variable {R : Type} (op : R → R → R) (e : R) (f undo : E → R)
+  (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hleft : ∀ a, op e a = a)
+  (hcancel : ∀ g, op (f g) (undo g) = e) (hcancel' : ∀ g, op (undo g) (f g) = e)
+
+/-- The aggregate of two words run together is the aggregate of each, composed. -/
+theorem wordValue_append (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hleft : ∀ a, op e a = a)
+    (u v : List (E × Bool)) :
+    wordValue op e f undo (u ++ v) = op (wordValue op e f undo u) (wordValue op e f undo v) := by
+  simp only [wordValue, List.map_append]
+  exact foldr_append_of_assoc op e hassoc hleft _ _
+
+include hassoc hleft hcancel hcancel' in
+/-- **A flat rule gives every class one aggregate.** If every filled triangle's boundary aggregates to zero, the two
+    moves never change a word's aggregate; so a loop's aggregate depends only on its class in the edge-path group.
+    Plain words: give each edge a value with an undo; if going round each filled triangle adds up to nothing, then
+    shrinking a loop never changes what it adds up to.
+    Formal: (∀ t, wordValue (∂t) = e) → EdgeHomotopic w w' → wordValue w = wordValue w'. -/
+theorem wordValue_eq_of_edgeHomotopic (hflat : ∀ t, wordValue op e f undo (boundary t) = e)
+    {w w' : List (E × Bool)} (h : EdgeHomotopic boundary w w') :
+    wordValue op e f undo w = wordValue op e f undo w' := by
+  induction h with
+  | refl => rfl
+  | cancel u v x =>
+    exact wordValue_eq_of_cancelEquiv op e f undo hassoc hleft hcancel hcancel' (CancelEquiv.cancel u v x)
+  | triangle u v t =>
+    rw [wordValue_append op e f undo hassoc hleft, wordValue_append op e f undo hassoc hleft, hflat t, hassoc,
+      hleft, wordValue_append op e f undo hassoc hleft]
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+end FlatRule
+
+/-! A triangle whose inside is missing: three edges a → b → c → a with nothing filled. The loop round it can't be
+shrunk, since the rule "edge 0 counts one, the others nothing" (on dial 0, where the operation is +) is flat
+(there are no filled triangles) and gives the loop the value 1, while the empty loop has value 0. Filling the triangle
+in shrinks the loop to nothing in one move. -/
+
+/-- The loop once round the hollow triangle, as a word of its three edges. -/
+def hollowLoop : List (Fin 3 × Bool) := [(0, true), (1, true), (2, true)]
+
+/-- **A loop round a hole can't be shrunk**: on the hollow triangle (no filled triangles) the loop is not equal to the
+    empty loop up to the two moves. -/
+theorem hollowLoop_not_shrinkable : ¬ EdgeHomotopic (fun t : Empty => nomatch t) hollowLoop [] := by
+  intro h
+  have := wordValue_eq_of_edgeHomotopic (· + ·) (0 : Int) (fun g : Fin 3 => if g = 0 then 1 else 0)
+    (fun g => -(if g = 0 then 1 else 0)) (fun a b c => Int.add_assoc a b c) (fun a => Int.zero_add a)
+    (fun g => Int.add_right_neg _) (fun g => Int.add_left_neg _) (fun t => nomatch t) h
+  revert this
+  decide
+
+/-- **Filled in, the same loop shrinks**: with the triangle filled, the loop is its boundary and one move removes it. -/
+theorem hollowLoop_shrinks_when_filled : EdgeHomotopic (fun _ : Unit => hollowLoop) hollowLoop [] := by
+  simpa only [List.nil_append, List.append_nil] using EdgeHomotopic.triangle (boundary := fun _ : Unit => hollowLoop) [] [] ()
+
+/-- The loop round the triangle is an edge path from point 0 back to point 0, with edge i running from i to i + 1. -/
+example : IsEdgePath (V := Fin 3) (fun i => i) (fun i => i + 1) 0 0 hollowLoop := by
+  simp only [hollowLoop, IsEdgePath, letterStart, letterFinish]; decide
+
+/-! ### Which dials tell loops apart
+
+With two holes (one point, two edge loops a and b, nothing filled: the figure eight) the loop a·b·a⁻·b⁻ is a reduced
+word, so it can't be shrunk; but any aggregate that ignores order gives it the value zero. Over commuting numbers the
+operation ignores order on every dial, so it can tell loops round one hole apart and can't see a commutator. The same
+operation on 2 × 2 whole-number matrices (still one dial, k = 1, but numbers that don't commute) keeps order, and the
+same loop gets a nonzero value there. -/
+
+/-- The commutator loop on the figure eight: a, then b, then a backwards, then b backwards. -/
+def commutatorLoop : List (Fin 2 × Bool) := [(0, true), (1, true), (0, false), (1, false)]
+
+/-- **Commuting numbers can't see the commutator**: on any dial k over a commutative ring, whatever values with undos
+    the two loops get, the commutator loop aggregates to 0, the value of the empty loop. -/
+theorem wordValue_circK_commutatorLoop {R : Type} [CommRing R] (k : R) (f undo : Fin 2 → R)
+    (hcancel : ∀ g, circK k (f g) (undo g) = 0) :
+    wordValue (circK k) 0 f undo commutatorLoop = 0 := by
+  rw [wordValue_circK_eq_chain]
+  have hp : (commutatorLoop.map (letterValue f undo)).Perm [f 0, undo 0, f 1, undo 1] := by
+    simp only [commutatorLoop, List.map_cons, List.map_nil, letterValue, ↓reduceIte, Bool.false_eq_true]
+    exact List.Perm.cons _ (List.Perm.trans (List.Perm.swap _ _ _) (List.Perm.cons _ (List.Perm.refl _)))
+  rw [Moves.LevelSets.chain_perm k hp]
+  simp only [chain]
+  rw [circK_zero, ← circK_assoc, ← circK_assoc, hcancel 0, zero_compose, hcancel 1]
+
+/-- **A word that is already reduced**: the commutator loop has no letter next to its own undo. -/
+theorem commutatorLoop_reduced : ReducedWord commutatorLoop := by
+  simp only [commutatorLoop, ReducedWord, flipLetter]; decide
+
+/-- A 2 × 2 whole-number matrix, read row by row. -/
+abbrev IntMatrix2 := Int × Int × Int × Int
+
+/-- **The operation on 2 × 2 whole-number matrices** at k = 1: X ∘ Y = X + Y + X·Y. -/
+def matrixCirc (x y : IntMatrix2) : IntMatrix2 :=
+  let (a, b, c, d) := x
+  let (p, q, r, s) := y
+  (a + p + (a * p + b * r), b + q + (a * q + b * s), c + r + (c * p + d * r), d + s + (c * q + d * s))
+
+theorem matrixCirc_assoc (x y z : IntMatrix2) : matrixCirc (matrixCirc x y) z = matrixCirc x (matrixCirc y z) := by
+  obtain ⟨a, b, c, d⟩ := x; obtain ⟨p, q, r, s⟩ := y; obtain ⟨t, u, v, w⟩ := z
+  simp only [matrixCirc, Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
+
+theorem zero_matrixCirc (x : IntMatrix2) : matrixCirc (0, 0, 0, 0) x = x := by
+  obtain ⟨p, q, r, s⟩ := x
+  simp only [matrixCirc, Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
+
+/-- The two steps: lifts [[1, 2], [0, 1]] and [[1, 0], [2, 1]] (each step is its lift minus the identity). -/
+def pingStep : Fin 2 → IntMatrix2 := fun g => if g = 0 then (0, 2, 0, 0) else (0, 0, 2, 0)
+
+/-- Their undos: lifts [[1, −2], [0, 1]] and [[1, 0], [−2, 1]]. -/
+def pingUndo : Fin 2 → IntMatrix2 := fun g => if g = 0 then (0, -2, 0, 0) else (0, 0, -2, 0)
+
+/-- **Matrices keep order**: with these two steps the commutator loop aggregates to a nonzero matrix (lift
+    [[21, −8], [8, −3]]), so the loop round two holes can't be shrunk, which commuting numbers could not show. -/
+theorem commutatorLoop_not_shrinkable :
+    ¬ EdgeHomotopic (fun t : Empty => nomatch t) commutatorLoop [] := by
+  intro h
+  have := wordValue_eq_of_edgeHomotopic matrixCirc (0, 0, 0, 0) pingStep pingUndo matrixCirc_assoc zero_matrixCirc
+    (by decide) (by decide) (fun t => nomatch t) h
+  revert this
+  decide
+
+end EdgePaths
+
 /-! ## 6. Small checks -/
 
 /-- A blind split is not unique: on dial 4, 2 ∘ 12 and 5 ∘ 5 are both 110. -/

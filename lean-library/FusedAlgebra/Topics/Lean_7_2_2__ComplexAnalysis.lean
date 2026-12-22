@@ -17,12 +17,13 @@
        the fixed points of every translation are the walls; two walls → multiplication
        (Cayley for the tan law), one double wall → addition.
     5. Products: a circle-operation fold hits the wall iff one piece does (Int), and the fold of
-       the pieces is bounded by the fold of their sizes (Rat), the inequality behind
+       the pieces is bounded by the fold of their sizes (Moves.Fraction), the inequality behind
        Weierstrass's convergence test.
     6. Tate gluing (1 + a) ~ q(1 + a) respects the circle operation.
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_2__ComplexAnalysis.lean; merged unchanged; no exact twins.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ComplexAnalysis
@@ -414,23 +415,23 @@ theorem fold_wall_iff_int (l : List Int) : foldCirc l = -1 ↔ (-1 : Int) ∈ l 
   · exact fold_wall_of_mem l
 
 /-- The size bound for one corner: if |a| ≤ A and |b| ≤ B then |a ◯ b| ≤ A ◯ B. -/
-theorem corner_bound (a b A B : Rat) (ha1 : -A ≤ a) (ha2 : a ≤ A) (hb1 : -B ≤ b) (hb2 : b ≤ B) :
+theorem corner_bound (a b A B : Moves.Fraction) (ha1 : -A ≤ a) (ha2 : a ≤ A) (hb1 : -B ≤ b) (hb2 : b ≤ B) :
     -(A ◯ B) ≤ a ◯ b ∧ a ◯ b ≤ A ◯ B := by
-  have p1 : 0 ≤ (A - a) * (B + b) := Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
-  have p2 : 0 ≤ (A + a) * (B - b) := Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
-  have p3 : 0 ≤ (A - a) * (B - b) := Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
-  have p4 : 0 ≤ (A + a) * (B + b) := Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
+  have p1 : 0 ≤ (A - a) * (B + b) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith)
+  have p2 : 0 ≤ (A + a) * (B - b) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith)
+  have p3 : 0 ≤ (A - a) * (B - b) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith)
+  have p4 : 0 ≤ (A + a) * (B + b) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith)
   unfold circ
   constructor <;> constructive_linarith
 
 /-- Sizes are never negative under the circle operation of sizes. -/
-theorem size_nonneg (A B : Rat) (hA : 0 ≤ A) (hB : 0 ≤ B) : 0 ≤ A ◯ B := by
-  have := Rat.mul_nonneg hA hB
+theorem size_nonneg (A B : Moves.Fraction) (hA : 0 ≤ A) (hB : 0 ≤ B) : 0 ≤ A ◯ B := by
+  have := OrderedFieldFacts.mul_nonneg hA hB
   unfold circ; constructive_linarith
 
 /-- Weierstrass's bound: the fold of the pieces is bounded by the fold of their sizes,
     |(a₁ ◯ … ◯ aₙ)| ≤ |a₁| ◯ … ◯ |aₙ| = ∏(1 + |aᵢ|) − 1. -/
-theorem fold_bound : ∀ (l : List (Rat × Rat)), (∀ x ∈ l, -x.2 ≤ x.1 ∧ x.1 ≤ x.2) →
+theorem fold_bound : ∀ (l : List (Moves.Fraction × Moves.Fraction)), (∀ x ∈ l, -x.2 ≤ x.1 ∧ x.1 ≤ x.2) →
     -(foldCirc (l.map Prod.snd)) ≤ foldCirc (l.map Prod.fst) ∧
       foldCirc (l.map Prod.fst) ≤ foldCirc (l.map Prod.snd)
   | [], _ => by simp only [List.map, foldCirc]; constructive_arith

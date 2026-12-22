@@ -226,10 +226,11 @@ of, before it counts as a result.
 6. **Lean proofs: no `sorry`, standard axioms only** (propext, Classical.choice, Quot.sound). `lean-library/build.sh`
    checks this for the core library through `Check.lean`, and the CI workflow runs it on every push and pull request,
    along with the framework checks. The Mathlib build workflow checks the mathlib edition on GitHub.
-   **No new use of choice**: a new declaration in the core library may not reach
-   `Classical.choice`, directly or through what it uses (`by_contra`, `Classical.em`, `grind`, `omega` and core
-   lemmas about `Rat` all do today). `#check_choice_free` in `Check.lean` fails the build otherwise; older
-   declarations are on the to-do list `lean-library/tools/choice_known.txt`, which may only shrink. See
+   **No choice**: no declaration in the core library may reach `Classical.choice`, directly or through what it
+   uses (`by_contra`, `Classical.em`, `grind`, `omega` and core lemmas about `Rat` all do). `#check_choice_free` in
+   `Check.lean` fails the build otherwise, with no list of exceptions; use the repo's own provers
+   (`constructive_ring`, `constructive_linarith`, `constructive_field`) and fractions (`Moves.Fraction`). The Mathlib
+   edition and the topic files that import Mathlib sit outside the check. See
    [docs/CHOICE-FREE.md](docs/CHOICE-FREE.md).
 7. **A labeled picture for each result.** Label the axes, the curves and the key points, so the result can be seen and
    not only read. Keep the script that makes the figure next to it.
