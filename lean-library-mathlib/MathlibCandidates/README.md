@@ -10,6 +10,8 @@ axiom beyond Lean's three standard ones.
 
 ## The Tate curve (Nov 27, 2026)
 
+The series part of this file (the coefficients, b's, c's, 1728Δ = E₄³ − E₆², Δ = q × a unit, the curve at q = 0) is also proved in the core library, without Mathlib or the axiom of choice, on page [7.4.2.2](../../topics/7__pure-math/7_4_2__elliptic/7_4_2_2__period-curve-series/README.md) (Dec 22, 2026). The statements below that use minimal models, reduction or modular forms still need Mathlib.
+
 Added after the FLT tracking work ([`topics/6__big-problems/6_5_2__flt-tracking/`](../../topics/6__big-problems/6_5_2__flt-tracking/)):
 the Tate curve was the one lead there that Mathlib had no definitions for.
 

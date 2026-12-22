@@ -7,6 +7,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+import FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Lean_0_1_2__Cube
@@ -356,6 +357,7 @@ import FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe
 import FusedAlgebra.Topics.Lean_0_4_4_6__Tropical
 import FusedAlgebra.Topics.Lean_7_4_2_1__TateDifferential
 import FusedAlgebra.Topics.Lean_7_4_2_1__TateFormalLogarithm
+import FusedAlgebra.Topics.Lean_7_4_2_2__MultiplicativePeriodCurve
 import FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial
 import FusedAlgebra.Topics.Lean_7_4_6__CongruenceMonoids
 import FusedAlgebra.Topics.Lean_7_4_7__FermatQuotientWitt

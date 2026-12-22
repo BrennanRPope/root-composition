@@ -85,7 +85,7 @@ No new move. Step 1 uses the line's `slope` field (u is the slope of the element
 
 - Step 1's Lean proves the identity coefficient by coefficient, for each divisor and any list of divisors, and the node's term as an identity of numerators over (1 − u)³. Turning that into the statement about the full series is not yet in Lean.
 - The derivative of u/(1 − u)² is computed by the quotient rule written as an integer identity; the quotient rule itself is not proved here.
-- Step 2's Lean works with polynomials (the candidate field) and with formal series as coefficient lists (the helix lift); the two readings of the invariant derivative are not yet tied together in Lean.
+- Step 2's Lean works with polynomials (the candidate field) and with formal series, the library's one series object ([9.2.5.8](../../../9__reviews/9_2_5__proof-moves/9_2_5_8__formal-power-series/README.md)), for the helix lift; there the slope's reciprocal is a true inverse, (1 + k·q)·Σ(−k·q)ⁿ = 1 (`slope_times_reciprocal_slope`). The two readings of the invariant derivative are not yet tied together in Lean.
 - The checks are exact (sympy) up to q⁶ and numerical (40 digits) for the destination; check 4b is evidence for step 3, not a proof.
 
 ## Known vs new
