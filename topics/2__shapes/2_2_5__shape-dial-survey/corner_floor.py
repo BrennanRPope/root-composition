@@ -12,9 +12,31 @@ and the leading zero has p Re s = pi (2k + p - 1). So the lift is at least, in c
 CF1  the floor against the zeros, numerical: for k = 1, 2, 3, 5, 10, 20, 40 and p from 1.0001 to 2.5 the zero's
      Im S / h(p) sits above c(k, p) every time; the gap at p = 1 shrinks a little slower than 1/k^2 (a log k factor) and stays positive.
 CF2  the gap times k^2 at p = 1.0001, to show the next term's sign and size.
-The floor is derived on paper to first order and checked numerically; that it is a floor for every k and p (the
-remainder's sign) is NOT yet proved. Past p = 3, cos(pi p/2) turns positive and the correction lifts instead of lowering:
-a named change of shape, outside the corner. mpmath (20 digits); about two minutes; run by hand.
+CF3  exact identity (Dec 22, paper): rotating each end's path onto a ray, F = near + far with
+       near = N0(s) * n(s),  far = e^{-isp} Phi0(s) * phi(s),  |N0/Phi0| = p^(p-1),
+     where n = E[w_N(Y)^(p-1)] and phi = E[w_F(Y)^(p-1)] are averages over Y ~ Gamma(p, rate ps) of
+       w_N(y) = (1 + iy) ((1 + iy)^p - 1)/(i p y)   (the near end: p bent steps of iy, over their straight length),
+       w_F(y) = 1 - (iy)^p                          (the far end).
+     So at every zero, exactly,  Im S = h(p) + (ln|n(S)| - ln|phi(S)|)/p.  Checked at the computed zeros to 12 digits.
+CF4  the lift at p = 1 in closed form (paper): expanding CF3 to second order in delta = p - 1, the first-order parts of
+     the two ends are mirror images (w_N and w_F are conjugate at p = 1) and cancel, and
+       c_k = 1 + sigma int_0^inf G0(y) e^{-sigma y} dy,  sigma = 2 pi k,
+       G0(y) = atan(y)/y + ln(1 + y^2)/2 - 1 - (pi y/2 + y^2 ln y)/(1 + y^2).
+     Printed against CZ2's numerical-derivative values (they agree to every digit CZ2 gives).
+CF5  the floor at p = 1 for every k (paper proof): G0(y) + pi y/2 = A(y) + B(y) with
+       y A(y) = int_0^y ln|1 + it| dt >= 0   (the derivative of y A is ln|1 + iy|: an area under a positive curve),
+       B(y) = y^2 (pi y/2 - ln y)/(1 + y^2) > 0   (pi y/2 - ln y is smallest at y = 2/pi, where it is 1 + ln(pi/2)).
+     Since sigma int (pi y/2) e^{-sigma y} dy = pi/(2 sigma) = 1/(4k), c_k >= 1 - 1/(4k) > 0 for EVERY k, with the gap
+     sigma int (A + B) e^{-sigma y} dy. Printed: A + B on a log grid (a spot check of the proof, not part of it).
+CF6  toward every p (numerical): two one-line inequalities, |phi| <= E|w_F|^delta (the triangle inequality) and
+     |n| >= Re n, turn CF3 into Q = ln Re n - ln E|w_F|^delta + delta |cos(pi p/2)| E[Y^p] >= 0, which implies the
+     floor. Printed: Q / (delta^2/sigma^2) at real sigma = pi (2k + p - 1): positive from p = 1.01 to 1.6 for every k
+     tried and growing with k; it fails at p = 2, where the triangle inequality throws away too much (kept miss). The
+     corner only needs p up to 1.08, where the two circles take over.
+The floor is derived on paper to first order and checked numerically; it is PROVED (on paper) in the limit p -> 1 for
+every k (CF5); for p > 1 it rests on CF6's Q >= 0, which is checked, not proved, and on S's tiny tilt off the real
+axis, which CF6 ignores. Past p = 3, cos(pi p/2) turns positive and the correction lifts instead of lowering:
+a named change of shape, outside the corner. mpmath (20 digits); a few minutes; run by hand.
 """
 import mpmath as mp
 
@@ -44,6 +66,36 @@ def zero(k, p):
 def lift(k, p): return mp.im(zero(k, p))/h(p)
 
 
+def w_near(y, p):
+    """The near end's factor: p bent steps of iy (the aggregate ((1 + iy)^p - 1)) over their straight length p*iy, times 1 + iy."""
+    a = 1j*y; return (1 + a)*((1 + a)**p - 1)/(p*a)
+
+
+def w_far(y, p): return 1 - (1j*y)**p
+
+
+def gamma_average(g, p, sig):
+    """E[g(Y)] for Y ~ Gamma(p, rate sig) (sig may be complex: then it is the same integral, no longer an average)."""
+    r = 1/abs(sig)
+    return sig**p/mp.gamma(p)*mp.quad(lambda y: y**(p - 1)*g(y)*mp.exp(-sig*y), [0, r, 5*r, 1, 10, mp.inf])
+
+
+def G0(y): return mp.atan(y)/y + mp.log1p(y*y)/2 - 1 - (mp.pi*y/2 + y*y*mp.log(y))/(1 + y*y)
+
+
+def c_exact(k):
+    """The second-order lift c_k at p = 1, from CF4's closed form."""
+    sig = 2*mp.pi*k; return 1 + sig*mp.quad(lambda y: G0(y)*mp.exp(-sig*y), [0, 1/sig, 1, 10, mp.inf])
+
+
+def q_margin(k, p):
+    """CF6's Q at real sigma = pi(2k + p - 1), divided by delta^2/sigma^2."""
+    P = mp.mpf(p); d = P - 1; sig = mp.pi*(2*k + P - 1)
+    re_n = mp.re(gamma_average(lambda y: w_near(y, P)**d, P, sig)); far = gamma_average(lambda y: abs(w_far(y, P))**d, P, sig)
+    Q = mp.log(re_n) - mp.log(far) - d*mp.cos(mp.pi*P/2)*mp.gamma(2*P)/(mp.gamma(P)*sig**P)
+    return Q/(d**2/sig**2)
+
+
 if __name__ == "__main__":
     print("CF1  Im S / h(p) for the k-th zero, and the floor c(k, p) (zero / floor)")
     worst = mp.inf
@@ -54,3 +106,14 @@ if __name__ == "__main__":
         print("  k %2d  " % k + "  ".join(row))
     print("  smallest gap zero - floor: %.2e (positive: the floor holds at every point tried)" % worst)
     print("CF2  gap times k^2 at p = 1.0001: " + "  ".join("k=%d %.3f" % (k, (lift(k, 1.0001) - floor(k, 1.0001))*k**2) for k in K))
+    print("CF3  Im S against h(p) + (ln|n| - ln|phi|)/p at the computed zero")
+    for k, p in ((1, 1.05), (1, 1.5), (3, 1.2), (10, 1.1), (1, 2.0)):
+        P = mp.mpf(p); d = P - 1; S = zero(k, P); sig = P*S
+        n = gamma_average(lambda y: w_near(y, P)**d, P, sig); ph = gamma_average(lambda y: w_far(y, P)**d, P, sig)
+        print("  k %2d p %.4g  Im S %s  identity %s" % (k, p, mp.nstr(mp.im(S), 12), mp.nstr(h(P) + (mp.log(abs(n)) - mp.log(abs(ph)))/P, 12)))
+    print("CF4  c_k at p = 1 from the closed form (CZ2 gave 0.8270 0.9008 0.9300 0.9557 0.9767 0.9969)")
+    print("  " + "  ".join("k=%d %.6f" % (k, c_exact(k)) for k in (1, 2, 3, 5, 10, 80)))
+    print("CF5  A + B on a log grid of y from 1e-8 to 1e8 (must be >= 0): smallest %.3e" % min(G0(mp.mpf(10)**(e/50)) + mp.pi*mp.mpf(10)**(e/50)/2 for e in range(-400, 401)))
+    print("CF6  Q / (delta^2/sigma^2) (positive means the floor follows)")
+    for k in (1, 2, 5, 10, 40):
+        print("  k %2d  " % k + "  ".join("p %.3g: %.2f" % (p, q_margin(k, p)) for p in (1.01, 1.05, 1.1, 1.3, 1.6, 2.0)))
