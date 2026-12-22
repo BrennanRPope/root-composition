@@ -942,6 +942,48 @@ theorem commutatorLoop_not_shrinkable :
 
 end EdgePaths
 
+/-! ## 5e. Knot colourings: a crossing is a turn about the over-arc
+
+Colour each arc of a knot diagram by a value. At a crossing the arc coming out from under is the arc going in, turned
+by the stretch t about the over-arc's value b: c = t·a + (1 − t)·b. That is a two-number step (place (1 − t)·b,
+stretch t), and on the dial whose wall sits at b (k·b = −1) it is the operation itself. All arcs one colour always
+works and says nothing; two different colours need t to be a zero of the knot's Alexander polynomial (a known
+theorem). Here the trefoil's condition is proved both ways; the other knots are computed. -/
+
+section KnotColourings
+variable {R : Type} [CommRing R]
+
+/-- **A crossing is the operation**: on the dial k whose wall −1/k sits at the over-arc b (k·b = −1), composing the
+    under-arc a with the element (1 − t)·b turns a about b by the stretch t.
+    Plain words: crossing under an arc turns your colour about that arc's colour.
+    Formal: k·b = −1 → a ∘ₖ ((1 − t)·b) = t·a + (1 − t)·b. -/
+theorem crossing_is_circK (k a b t : R) (hk : k * b = -1) : circK k a ((1 - t) * b) = t * a + (1 - t) * b := by
+  unfold circK
+  calc a + (1 - t) * b + k * a * ((1 - t) * b) = a + (1 - t) * b + a * (1 - t) * (k * b) := by constructive_ring
+    _ = t * a + (1 - t) * b := by rw [hk]; constructive_ring
+
+/-- **The trefoil's condition, both ways**: its three arcs can be coloured with two of them 0 and 1 exactly when
+    t² − t + 1 = 0 (crossings: arc 1 = turn of arc 0 about arc 2, arc 2 = turn of arc 1 about arc 0, arc 0 = turn of
+    arc 2 about arc 1). Any colouring with two arcs whose difference has an undo can be moved and scaled to this one.
+    Formal: (∃ x, 1 = t·0 + (1 − t)·x ∧ x = t·1 + (1 − t)·0 ∧ 0 = t·x + (1 − t)·1) ↔ t² − t + 1 = 0. -/
+theorem trefoil_colouring_iff (t : R) :
+    (∃ x : R, 1 = t * 0 + (1 - t) * x ∧ x = t * 1 + (1 - t) * 0 ∧ 0 = t * x + (1 - t) * 1) ↔
+      t * t - t + 1 = 0 := by
+  constructor
+  · rintro ⟨x, h1, h2, -⟩
+    have hx : x = t := by rw [h2]; constructive_ring
+    subst hx
+    calc x * x - x + 1 = x * x - x + (x * 0 + (1 - x) * x) := by rw [← h1]
+      _ = 0 := by constructive_ring
+  · intro h
+    refine ⟨t, ?_, by constructive_ring, ?_⟩
+    · calc (1 : R) = (t * 0 + (1 - t) * t) + (t * t - t + 1) := by constructive_ring
+        _ = t * 0 + (1 - t) * t := by rw [h]; constructive_ring
+    · calc (0 : R) = t * t - t + 1 := h.symm
+        _ = t * t + (1 - t) * 1 := by constructive_ring
+
+end KnotColourings
+
 /-! ## 6. Small checks -/
 
 /-- A blind split is not unique: on dial 4, 2 ∘ 12 and 5 ∘ 5 are both 110. -/

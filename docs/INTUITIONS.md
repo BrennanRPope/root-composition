@@ -75,6 +75,27 @@ the idea was already in print, so that nobody reads a match with the literature 
   ping-pong argument), so that setting loses no loop on the figure eight; that general fact is credited here, not
   proved.
 
+### A family of topologies, one per dial setting
+
+- *The conjecture:* topology may come in a family, one kind at one setting of the dial and another kind at another.
+- *Context:* the loops work showed that which loops the aggregate can tell apart depends on whether the numbers
+  commute; knots were the next test.
+- *Tried (on a branch):* colour each arc of a knot diagram; at a crossing the under-arc turns about the over-arc,
+  c = t·a + (1 − t)·b, which is the operation on the dial whose wall sits at b (`crossing_is_circK`). The trefoil's
+  condition is proved both ways (`trefoil_colouring_iff`: two colours exactly when t² − t + 1 = 0). Computed exactly
+  for the trefoil, figure eight, 5₁ and 5₂: two colours exist only at the zeros of the Alexander polynomial
+  (t² − t + 1, t² − 3t + 1, t⁴ − t³ + t² − t + 1, 2t² − 3t + 2); the unknot (polynomial 1) has none.
+- *How it came out:* for the knots whose polynomial is quadratic, the polynomial is the operation's own number system
+  ε² = kε − d with determinant dial d = 1 and trace dial k equal to the middle coefficient over the end one. The wall
+  k² = 4d sorts them as in [1.8.2](../topics/1__dials/1_8_2__entropy-topology/README.md), item 3: the trefoil
+  (k = 1) and 5₂ (k = 3/2) are elliptic, their settings turns on the unit circle; the figure eight (k = 3) is
+  hyperbolic, its settings two real stretches. 5₁'s settings are tenth roots of unity, on the circle. Misses: this
+  sees nothing of a knot with Alexander polynomial 1 (some nontrivial knots have it), and knots with equal
+  polynomials, such as the square and granny knots, are not told apart.
+- *Known:* colourings by affine maps and their link to the Alexander polynomial are classical, and for fibred knots of
+  genus one the polynomial is the characteristic polynomial of the monodromy, whose kind (periodic for the trefoil,
+  Anosov for the figure eight) matches the elliptic/hyperbolic split; the dial reading is a reframing.
+
 ## Dec 20, 2026
 
 ### Leptons on the surface of a sphere
