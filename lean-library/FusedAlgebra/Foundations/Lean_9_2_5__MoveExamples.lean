@@ -178,7 +178,7 @@ example (p : List Int) (a : Int) :
 
 -- move: partition into level sets | query | candidate | Moves.LevelSets.partition_into_level_sets_patch_iff, def:Moves.LevelSets.partition_into_level_sets
 -- Example (setting: the 5 × 5 grid, key x² + y²): fixing the squared radius slices the grid into six circles.
-example : (Moves.LevelSets.partition_into_level_sets Moves.LevelSets.radiusSq Moves.LevelSets.radiusLevels).map
+example : (Moves.LevelSets.partition_into_level_sets Moves.LevelSets.radiusSq Moves.LevelSets.grid5).map
     (fun U => (Moves.LevelSets.grid5.filter U).length) = [1, 4, 4, 4, 8, 4] := by decide
 
 -- move: restrict to cover | camera | candidate | Moves.LevelSets.restrict_to_cover_keeps_values, def:Moves.LevelSets.restrict_to_cover
@@ -196,16 +196,16 @@ example : Moves.LevelSets.is_agreeing_on_overlaps
 -- move: glue pieces | camera | candidate | Moves.LevelSets.yield_glued_restriction_equal_original, def:Moves.LevelSets.glue_pieces
 -- Example: restrict the height x + y to the circles, glue it back, and read it at (1, 2): 3, the height itself.
 example : Moves.LevelSets.glue_pieces (Moves.LevelSets.restrict_to_cover
-    (Moves.LevelSets.partition_into_level_sets Moves.LevelSets.radiusSq Moves.LevelSets.radiusLevels)
+    (Moves.LevelSets.partition_into_level_sets Moves.LevelSets.radiusSq Moves.LevelSets.grid5)
     (fun q : Int × Int => q.1 + q.2)) 0 (1, 2) = 3 := by decide
 
--- move: yield glued pieces agree with every piece | query | candidate | Moves.LevelSets.yield_glued_pieces_agree_with_every_piece
+-- move: yield glued whole agrees with every piece | query | candidate | Moves.LevelSets.yield_glued_whole_agrees_with_every_piece
 -- Example: two pieces that agree on overlaps; the glued whole matches the second piece wherever it covers.
 example (ps : List (Moves.LevelSets.Piece Int Int)) (xs : List Int)
     (h : Moves.LevelSets.is_agreeing_on_overlaps ps xs = true) (x : Int) (hx : x ∈ xs)
     (p : Moves.LevelSets.Piece Int Int) (hp : p ∈ ps) (hpx : p.patch x = true) :
     Moves.LevelSets.glue_pieces ps 0 x = p.localSection x :=
-  Moves.LevelSets.yield_glued_pieces_agree_with_every_piece ps xs 0 h hx hp hpx
+  Moves.LevelSets.yield_glued_whole_agrees_with_every_piece ps xs 0 h hx hp hpx
 
 -- move: yield chain of whole equal chain of level set chains | query | candidate | Moves.LevelSets.yield_chain_of_whole_equal_chain_of_level_set_chains
 -- Example (setting: dial 1, the heights x + y on the grid, sliced into circles): total circle by circle.

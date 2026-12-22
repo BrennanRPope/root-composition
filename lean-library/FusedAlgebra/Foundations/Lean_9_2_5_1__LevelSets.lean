@@ -32,7 +32,7 @@
   | **restrict to cover** | give each patch the whole's values, kept on that patch | candidate move (shape-changing) |
   | **is agreeing on overlaps** | test: wherever two pieces both cover a point, their values match | candidate move (test) |
   | **glue pieces** | one whole from the pieces: at each point, the first covering piece's value | candidate move (shape-changing) |
-  | **yield glued pieces agree with every piece** | if the pieces agree on overlaps, the glued whole matches every piece | candidate move (fact) |
+  | **yield glued whole agrees with every piece** | if the pieces agree on overlaps, the glued whole matches every piece | candidate move (fact) |
   | **yield chain of whole equal chain of level set chains** | for slices: total of the whole = total of the slices' totals | candidate move (fact, uses the operation) |
 
   The way of slicing is the cover, a parameter: level sets of any key (`partition_into_level_sets`), overlapping patches
@@ -91,29 +91,62 @@ structure Piece (α β : Type) where
 
 variable {α β κ : Type}
 
-/-- **partition into level sets**: the slicing kind of cover, one patch for each listed value of a key.
-    Plain words: pick a measurement and some values of it; each value's patch is the points that measure exactly
-    that value. Fixing the radius gives circles, fixing the angle gives rays, fixing z gives flat layers, fixing
-    x mod p gives the residues mod p. No point is in two patches.
-    Formal: `partition_into_level_sets key levels = levels.map (fun c x => decide (key x = c))`, the level sets (fibers)
-    key⁻¹(c) for c in levels. It is a partition of the points exactly when the listed values are distinct and every
-    point's key is listed (then each point lies in one patch, `sliceMembers_perm`); with a value missing, the points
-    measuring it are left out, and with a value listed twice, its patch appears twice.
+/-- The distinct values of a list, each once (the last copy of each is kept, so the order is that of last sight).
+    Formal: a duplicate-free list with the same members (`mem_distinctValues`, `nodup_distinctValues`). -/
+def distinctValues [DecidableEq κ] : List κ → List κ
+  | [] => []
+  | c :: cs => if c ∈ distinctValues cs then distinctValues cs else c :: distinctValues cs
+
+/-- The distinct values hold exactly the list's values. -/
+theorem mem_distinctValues [DecidableEq κ] : ∀ (l : List κ) (c : κ), c ∈ distinctValues l ↔ c ∈ l
+  | [], _ => Iff.rfl
+  | d :: ds, c => by
+    have ih := mem_distinctValues ds
+    show c ∈ (if d ∈ distinctValues ds then distinctValues ds else d :: distinctValues ds) ↔ c ∈ d :: ds
+    by_cases hd : d ∈ distinctValues ds
+    · rw [ite_eq_left hd, ih c, List.mem_cons]
+      constructor
+      · intro h; exact Or.inr h
+      · intro h
+        rcases h with e | h
+        · rw [e]; exact (ih d).mp hd
+        · exact h
+    · rw [ite_eq_right hd, List.mem_cons, List.mem_cons, ih c]
+
+/-- The distinct values hold each value once. -/
+theorem nodup_distinctValues [DecidableEq κ] : ∀ l : List κ, (distinctValues l).Nodup
+  | [] => List.Pairwise.nil
+  | d :: ds => by
+    show (if d ∈ distinctValues ds then distinctValues ds else d :: distinctValues ds).Nodup
+    by_cases hd : d ∈ distinctValues ds
+    · rw [ite_eq_left hd]; exact nodup_distinctValues ds
+    · rw [ite_eq_right hd]; exact List.nodup_cons.mpr ⟨hd, nodup_distinctValues ds⟩
+
+/-- **partition into level sets**: the slicing kind of cover, one patch for each value a key takes on the points.
+    Plain words: pick a measurement; each value it takes on the points gives a patch, the points that measure
+    exactly that value. Fixing the radius gives circles, fixing the angle gives rays, fixing z gives flat layers,
+    fixing x mod p gives the residues mod p. Every point is in one patch, and no point in two.
+    Formal: `partition_into_level_sets key xs = (distinctValues (xs.map key)).map (fun c x => decide (key x = c))`,
+    the level sets (fibers) key⁻¹(c) for the distinct values c that the key takes on xs. The values come from the
+    points themselves, so it is always a partition of xs: the patches' members, run together, are the points, each
+    once (`partition_into_level_sets_holds_every_point_once`).
     Settings it covers: the fibers of any function; the equivalence classes of "same key" (x ~ y when key x = key y);
     the residue classes mod p (key x mod p); the regions of a Venn diagram (key x ↦ (A x, B x), page 7.1.5.1).
     Standard terms: level sets, fibers or preimages, a partition by values, equivalence classes (mathematics; Mathlib
     `Set.preimage`, `Finset.fiberwise`, `Setoid.classes`); a foliation (geometry); `GROUP BY key` (SQL); the shuffle by
     key (map-reduce); slicing a volume, small multiples (graphics).
-    Was: cover by level sets (renamed on review, Dec 22, 2026). -/
-def partition_into_level_sets [DecidableEq κ] (key : α → κ) (levels : List κ) : List (α → Bool) :=
-  levels.map (fun c x => decide (key x = c))
+    Was: cover by level sets, which took a list of values from the caller and was a partition only when those were
+    distinct and covered every point (renamed, with the values taken from the points, on review, Dec 22, 2026). -/
+def partition_into_level_sets [DecidableEq κ] (key : α → κ) (xs : List α) : List (α → Bool) :=
+  (distinctValues (xs.map key)).map (fun c x => decide (key x = c))
 
-/-- What the partition holds: each patch is the level set of one listed value. -/
-theorem partition_into_level_sets_patch_iff [DecidableEq κ] (key : α → κ) (levels : List κ) {U : α → Bool}
-    (hU : U ∈ partition_into_level_sets key levels) : ∃ c ∈ levels, ∀ x, U x = true ↔ key x = c := by
+/-- What the partition holds: each patch is the level set of the value at one of the points. -/
+theorem partition_into_level_sets_patch_iff [DecidableEq κ] (key : α → κ) (xs : List α) {U : α → Bool}
+    (hU : U ∈ partition_into_level_sets key xs) : ∃ y ∈ xs, ∀ x, U x = true ↔ key x = key y := by
   simp only [partition_into_level_sets, List.mem_map] at hU
   obtain ⟨c, hc, rfl⟩ := hU
-  exact ⟨c, hc, fun x => by simp⟩
+  obtain ⟨y, hy, rfl⟩ := List.mem_map.mp ((mem_distinctValues _ c).mp hc)
+  exact ⟨y, hy, fun x => by simp⟩
 
 /-- **restrict to cover**: give each patch of a cover the whole's values, kept on that patch.
     Plain words: cut the whole along the cover, so each piece knows only its own part.
@@ -163,7 +196,7 @@ theorem is_agreeing_on_overlaps_iff [DecidableEq β] (ps : List (Piece α β)) (
     Plain words: put the pieces back together; outside every piece, use the fallback value.
     Formal: `glue_pieces ps d x = (ps.find? (·.patch x)).elim d (·.localSection x)`.
     When the pieces agree on overlaps, which covering piece is read does not matter
-    (`yield_glued_pieces_agree_with_every_piece`).
+    (`yield_glued_whole_agrees_with_every_piece`).
     Standard terms: gluing compatible sections into a global section (sheaf theory); `COALESCE` over the pieces,
     `UNION ALL` (SQL); combine (split-apply-combine); reduce (map-reduce); stitching tiles (graphics); overlap-add
     (signal processing). -/
@@ -189,14 +222,15 @@ theorem yield_glued_restriction_equal_original (cover : List (α → Bool)) (f :
     have := h ⟨U, f⟩ (List.mem_map.mpr ⟨U, hU, rfl⟩)
     simp_all
 
-/-- **yield glued pieces agree with every piece**: if the pieces agree on overlaps at the listed points, the glued
+/-- **yield glued whole agrees with every piece**: if the pieces agree on overlaps at the listed points, the glued
     whole matches every piece on its own patch there.
     Plain words: when the seams match, the put-back whole says what each piece said.
     Formal: `is_agreeing_on_overlaps ps xs → x ∈ xs → p ∈ ps → p.patch x → glue_pieces ps d x = p.localSection x`.
     Standard terms: the gluing axiom of a sheaf (mathematics; Mathlib `TopCat.Sheaf.existsUnique_gluing`); a join that
     returns each group's own rows (SQL). Uniqueness, the locality axiom, is `yield_glued_restriction_equal_original`'s
-    partner: two wholes that match on every piece are equal on the covered points. -/
-theorem yield_glued_pieces_agree_with_every_piece [DecidableEq β] (ps : List (Piece α β)) (xs : List α) (d : β)
+    partner: two wholes that match on every piece are equal on the covered points.
+    Was: yield glued pieces agree with every piece (renamed on review, Dec 22, 2026: it is the whole that agrees). -/
+theorem yield_glued_whole_agrees_with_every_piece [DecidableEq β] (ps : List (Piece α β)) (xs : List α) (d : β)
     (hagree : is_agreeing_on_overlaps ps xs = true) {x : α} (hx : x ∈ xs) {p : Piece α β} (hp : p ∈ ps)
     (hpx : p.patch x = true) : glue_pieces ps d x = p.localSection x := by
   unfold glue_pieces
@@ -275,6 +309,13 @@ theorem sliceMembers_perm (key : α → κ) :
     show (xs.filter (fun x => decide (key x = c)) ++ sliceMembers key cs xs).Perm xs
     exact (List.Perm.append_left _ ih).trans (List.filter_append_perm _ xs)
 
+/-- **The partition holds every point once**: the members of the patches of `partition_into_level_sets key xs`, run
+    together, are the points of xs, each once. Shape: every point sits in exactly one slice. -/
+theorem partition_into_level_sets_holds_every_point_once (key : α → κ) (xs : List α) :
+    (sliceMembers key (distinctValues (xs.map key)) xs).Perm xs :=
+  sliceMembers_perm key _ xs (nodup_distinctValues _)
+    (fun x hx => (mem_distinctValues _ _).mpr (List.mem_map.mpr ⟨x, hx, rfl⟩))
+
 /-- The total over the slices run together is the total of the slices' totals. -/
 theorem chain_sliceMembers (k : R) (key : α → κ) (val : α → R) (xs : List α) :
     ∀ levels : List κ, chain k ((sliceMembers key levels xs).map val)
@@ -293,7 +334,7 @@ theorem chain_sliceMembers (k : R) (key : α → κ) (val : α → R) (xs : List
     slice (Cavalieri), on any dial of the operation.
     Formal: `levels.Nodup → (∀ x ∈ xs, key x ∈ levels) → chain k (xs.map val)
       = chain k (levels.map (fun c => chain k ((xs.filter (key · = c)).map val)))`, the slices being the patches of
-    `partition_into_level_sets key levels`.
+    `partition_into_level_sets key xs` when levels is `distinctValues (xs.map key)`.
     Standard terms: the fiberwise sum (mathematics; Mathlib `Finset.sum_fiberwise`, `Finset.prod_fiberwise`, for + and
     ×, not the operation); Cavalieri's principle and Fubini's theorem (the whole from its slices); `SUM` over
     `GROUP BY` then over the groups (SQL); reduce (map-reduce); combine (split-apply-combine). -/
@@ -325,15 +366,16 @@ def direction (p : Int × Int) : Int × Int :=
 def radiusLevels : List Int := [0, 1, 2, 4, 5, 8]
 
 /-- Polar slices, radius fixed: the six circles through the grid hold 1, 4, 4, 4, 8 and 4 points. -/
-example : (partition_into_level_sets radiusSq radiusLevels).map (fun U => (grid5.filter U).length) = [1, 4, 4, 4, 8, 4] := by
+example : (partition_into_level_sets radiusSq grid5).map (fun U => (grid5.filter U).length) = [1, 4, 4, 4, 8, 4] := by
   decide
 
 /-- Polar slices, angle fixed: the ray through (1, 1) holds (1, 1) and (2, 2). -/
-example : (partition_into_level_sets direction [(1, 1)]).map (fun U => grid5.filter U) = [[(1, 1), (2, 2)]] := by
+example : ((partition_into_level_sets direction grid5).filter (fun U => U (1, 1))).map (fun U => grid5.filter U)
+    = [[(1, 1), (2, 2)]] := by
   decide
 
 /-- Act on each slice, then glue: double the height x + y on every circle; the glued whole is the doubled height. -/
-example : (grid5.map (glue_pieces ((restrict_to_cover (partition_into_level_sets radiusSq radiusLevels)
+example : (grid5.map (glue_pieces ((restrict_to_cover (partition_into_level_sets radiusSq grid5)
       (fun p : Int × Int => p.1 + p.2)).map (fun pc => ⟨pc.patch, fun p => 2 * pc.localSection p⟩)) 0))
     = grid5.map (fun p => 2 * (p.1 + p.2)) := by
   decide

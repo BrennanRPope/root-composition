@@ -85,6 +85,6 @@ partition into level sets	known	1	Base 1 (restates the level set or fiber of a k
 restrict to cover	known	0	
 is agreeing on overlaps	known	0	
 glue pieces	known	1	Base 1 (restates sheaf gluing on a finite cover)
-yield glued pieces agree with every piece	known	0	
+yield glued whole agrees with every piece	known	0	
 yield chain of whole equal chain of level set chains	reframing	2	Base 2 (unifies fiberwise sums and products as one fact on any dial)
 yield area to infinity within dominating area to infinity	known	1	

@@ -479,11 +479,11 @@ core Lean 4, standard axioms only.
 | Name | Kind | What it does, in plain words |
 |---|---|---|
 | `Piece` (fields `patch`, `localSection`) | field | One piece: where it lives (a yes-or-no test per point) and what it says there. |
-| partition into level sets | candidate (query) | Given a key and a list of values, one patch per value: the points where the key takes that value. |
+| partition into level sets | candidate (query) | Given a key and the points, one patch per value the key takes on them: the points where the key takes that value. Always a partition (was cover by level sets, which took the values from the caller). |
 | restrict to cover | candidate (camera) | Cuts a function into one piece per patch. |
 | is agreeing on overlaps | candidate (query) | Tests, on a list of points, that any two pieces give the same value wherever both apply. |
 | glue pieces | candidate (camera) | Puts pieces back into one function: at each point, the first piece whose patch holds it. Proof: `yield_glued_restriction_equal_original` (cut then glue gives back the original on every covered point). |
-| yield glued pieces agree with every piece | candidate (query) | If the pieces agree on overlaps, the glued function matches each piece on its patch. |
+| yield glued whole agrees with every piece | candidate (query) | If the pieces agree on overlaps, the glued function matches each piece on its patch. |
 | yield chain of whole equal chain of level set chains | candidate (query) | The big composition of a list on dial k equals the composition of each slice's composition, for distinct levels that cover the keys. |
 
 **What was already there.** Fubini for areas (`yield equal iterated areas by swapping order`), splitting an area at a
@@ -523,7 +523,7 @@ totals by slices; conjugation (cut, act, put back) for the act-in-the-middle sha
 - Rounds 4 and 5 (splines; alternatives to Three.js) are surveys, and the gains are judgements, except hull, push and bisect, which are built: hull over the fractions (any weights at least zero; the Bézier form for the quadratic curve only), push over the whole numbers with angles read on a p-step circle and the quarter-turn condition on every pushed step as a hypothesis, bisect for samples at whole-number steps (the continuous intermediate value theorem is not proved; it needs real numbers). Degree elevation is a standard Bézier fact, not proved here. The names are from the libraries' documented APIs as known, not re-read line by line.
 - Round 6 (the sheaf pattern): the covers are finite lists of patches given as yes-or-no tests, not open sets of a
   topology; gluing takes the first piece that holds a point, so it is well defined without assuming agreement, and
-  agreement is a hypothesis only of `yield_glued_pieces_agree_with_every_piece`. The totals fact needs the levels
+  agreement is a hypothesis only of `yield_glued_whole_agrees_with_every_piece`. The totals fact needs the levels
   distinct and covering every key; it uses classical logic (`Classical.choice`) through list lemmas.
 - The three families were read from what they are known for (standard library functions, SQL clauses, shader
   built-ins); no one language's documentation was quoted.
