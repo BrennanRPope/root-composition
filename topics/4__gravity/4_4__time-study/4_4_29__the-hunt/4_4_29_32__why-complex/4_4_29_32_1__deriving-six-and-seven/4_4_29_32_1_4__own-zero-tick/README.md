@@ -5639,6 +5639,33 @@ thirds from a phase slightly under two ninths would need about 1 keV. And the ra
 derived, is where a small correction to two ninths would have to come from, since the operation's composition gives
 none of the right size.
 
+## Round 99: the radian tick itself (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 98 left the radian tick, proposed axiom 8, as the one input to two ninths not yet derived. Could
+the tick carry the small correction the muon needs, and can one radian per tick be derived at all?
+
+**The method, fixed before computing.** What the tick assumes, with the correction each assumption could give for a
+reason in the theory, its sign and what would set its size; only then a comparison, with all three masses jointly
+(the muon-to-electron and tau-to-electron ratios against their measured errors together), as in round 98's correction.
+- *T1, infinitely many meetings per tick.* A finite count shortens the turn (right sign). Closed by rounds 90, 91 and
+  97; not redone.
+- *T2, the quarter-turn dial.* Derived (round 54); no correction.
+- *T3, the cell and the lab share rulers.* A moving cell's rim, measured on its own rulers, is longer, so a walk of
+  one arm turns less (right sign); size set by a speed. That is round 86's mechanism (it needs about 376 km/s, which
+  nothing sets); not redone.
+- *T4, a sharp phase.* If the cell's phase jitters, the cosine in the mass rule averages to less than its sharp value,
+  which lowers the amplitude and so Koide's ratio (right sign, the ratio fix of round 98). Size set by the jitter; the
+  one jitter the theory has is the ground state of a link (round 94's pendulum, the pull's own strength, one).
+- *T5, moving exactly as much as staying.* Round 53 derives both two thirds (adding) and one radian (compounding) from
+  one principle, moving as much as staying. If the principle holds with a small slack ε, both inputs fall together:
+  the ratio by about 2ε/3 and the phase by ε (relative). The one reason the theory has for the principle is a balance
+  of moving and staying energy (equipartition, exact for a straight-line pull); on the pull's circle, 1 − cos, moving
+  falls slightly short of staying, by an amount set again by the link's ground state at strength one.
+- *The prior question.* Whether one radian per tick can be derived, and whether that derivation brings its own
+  correction: answered from T5.
+- *The joint test.* For T4 and T5 at the pull's own strength: the predicted muon and tau ratios, each in its measured
+  errors, and both together. For T5 with ε left free: the ε the electron and muon need and the tau it then gives.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
