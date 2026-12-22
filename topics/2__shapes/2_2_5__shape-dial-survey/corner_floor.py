@@ -63,7 +63,8 @@ CF9  (ii) PROVED for 1 < p <= 1.2 (Dec 22, paper). Writing |w_F|^2 = sec^2 beta 
        Bernoulli (1 + X)^(delta/2) <= 1 + delta X/2 and 1 - cos^(2 - delta) beta >= (1 - delta/2) sin^2 beta, gives
        H >= delta^2 K with K = a t^p sin^2 beta - sec^delta beta [sin^2 beta (t^(2 delta) - 1)/(2 delta) + beta^2 kappa],
        a = (sin(pi delta/2)/delta)(1 - delta/2), kappa = p^2/2 + delta/(2 pi). Every piece moves the wrong way as delta
-       grows (a falls, kappa and the powers rise), so K >= 0 for all delta <= 0.2 follows from delta = 0.2 alone, in two
+       grows (a falls, kappa and the powers rise; for t >= 1 this is after dividing by t^delta, since t^p itself rises there),
+       so K >= 0 for all delta <= 0.2 follows from delta = 0.2 alone, in two
        named stretches of the first step's turn beta:
        beta <= pi/4 (t <= 1): beta/sin beta <= pi/(2 sqrt 2), and a t^(1+delta) + (1 - t^(2 delta))/(2 delta) has one
          minimum, at t* = (a(1 + delta))^(-1/(1 - delta)); there it is 1.2098 against 2^(delta/2)(pi^2/8) kappa = 0.9941.
@@ -71,6 +72,21 @@ CF9  (ii) PROVED for 1 < p <= 1.2 (Dec 22, paper). Writing |w_F|^2 = sec^2 beta 
          (concave), and (2 - s)^2 (1 + s^2) <= 4 - 2s on [0, 1] (the difference is s(1 - s)^2 (2 - s)), with s = 1/t,
          leave a quadratic in s whose top, times 2^(delta/2), is 1.2830 against a = 1.3906.
      Printed: H - delta^2 K >= 0 and K >= 0 on the grid (spot checks), and the two numbers above.
+CF10 no zero anywhere in the closed lower half-plane for 1 < p <= 1.2 (Dec 22): zeros from far out ruled out.
+     The zero set is symmetric under s -> -conj(s), so take Re s >= 0 and write sigma = ps = |sigma| e^{-i eta}.
+     0 <= Re sigma <= pi: no zero, for every Im sigma (the half-turn fact: Im E[e^{i sigma X}] = E[e^{-(Im sigma) X} sin(X Re sigma)] > 0).
+     Re sigma >= pi: rotate each end's ray by eta, so n and phi are true Gamma(p, |sigma|) averages of the two factors
+       along the ray at angle eta; a zero then needs  M = (p - 1) ln p + ln|n| - ln|phi| + |sigma| sin eta = 0.
+       eta <= pi/4: M is the real-line quantity (positive, CF7-CF9) plus |sigma| sin eta >= (2 sqrt 2/pi)|sigma| eta,
+         minus the change of ln|n/phi| along the arc, at most |sigma| eta sup|g'|; and |g'| <= (sqrt p/|sigma|)
+         (||W_N - 1||/|n| + ||W_F - 1||/|phi|) by writing n' = E[(p - |sigma|T)(W - 1)]/sigma and Cauchy-Schwarz, with
+         |n| >= 0.72 and |phi| >= 0.80 from the turn of each factor. Printed: sup of that bound, about 0.09 against
+         2 sqrt 2/pi = 0.90 (the two norms evaluated by quadrature: numerical, with ten times the room needed).
+       eta >= pi/4: |n| >= 0.72 (pi/|sigma|)^(2 delta) (|1 + ua| >= cos eta >= pi/|sigma| on the ray) and
+         |phi| <= 1 + delta Gamma(2p)/(Gamma(p)|sigma|^p) (Bernoulli), against e^{-|sigma|/sqrt 2}: the log of the
+         ratio rises in |sigma| past 0.57 and is positive at pi sqrt 2 (paper; printed: the smallest margin).
+     With CF7-CF9 this closes the corner for 1 < p <= 1.2: F has no zero with Im s <= 0, so G has only real zeros there,
+     up to the one numerical constant above. Not yet: that constant by hand, and p from 1.2 to 1.33.
 The floor is derived on paper to first order and checked numerically; it is PROVED (on paper) in the limit p -> 1 for
 every k (CF5); for p > 1 it rests on CF6's Q >= 0, which is checked, not proved, and on S's tiny tilt off the real
 axis, which CF6 ignores. Past p = 3, cos(pi p/2) turns positive and the correction lifts instead of lowering:
@@ -171,6 +187,21 @@ def H_exact(t_, p):
     return mp.re(w_near(t_, P)**d) - (1 + 2*c*t_**P + t_**(2*P))**(d/2) + d*c*t_**P
 
 
+def W_ray(which, y, p):
+    """The factor^delta continued along a ray (turns add, no wrap): which = 'N' near, 'F' far."""
+    d = p - 1; a = 1j*y
+    if which == 'N':
+        return mp.exp(d*(mp.log(1 + a) + mp.log(((1 + a)**p - 1)/(p*a))))
+    return mp.exp(d*mp.log(1 - a**p))
+
+
+def ray_norm(which, p, r, eta):
+    """sqrt E|W(T e^{i eta}) - 1|^2 for T ~ Gamma(p, rate r) (CF10)."""
+    P = mp.mpf(p); e = mp.exp(1j*eta)
+    g = lambda x: x**(P - 1)*abs(W_ray(which, x*e, P) - 1)**2*mp.exp(-r*x)
+    return mp.sqrt(r**P/mp.gamma(P)*mp.quad(g, [0, 1/r, 5/r, 2, 10, mp.inf]))
+
+
 def q_margin(k, p):
     """CF6's Q at real sigma = pi(2k + p - 1), divided by delta^2/sigma^2."""
     P = mp.mpf(p); d = P - 1; sig = mp.pi*(2*k + P - 1)
@@ -213,3 +244,7 @@ if __name__ == "__main__":
     print("CF9  at delta = 0.2: t <= 1 minimum %.4f vs %.4f;  t >= 1 top %.4f vs a = %.4f" % (a0*ts_**(1 + d0) + (1 - ts_**(2*d0))/(2*d0), 2**(d0/2)*mp.pi**2/8*k0, 2**(d0/2)*(1 + (4*m0 - 1)**2/(8*m0)), a0))
     for p in (1.01, 1.1, 1.2):
         print("     p %.2f: smallest (H - delta^2 K) and K, each over delta^2 t^2/(1 + t) or t^2/(1 + t): %.4f  %.4f" % (p, min((H_exact(x, p) - (p - 1)**2*K_elem(x, p))/((p - 1)**2*x*x/(1 + x)) for x in T), min(K_elem(x, p)/(x*x/(1 + x)) for x in T)))
+    sup = max(mp.sqrt(p)/r*(ray_norm('N', p, r, e)/mp.mpf('0.72') + ray_norm('F', p, r, e)/mp.mpf('0.80')) for p in (1.01, 1.1, 1.2) for r in (mp.pi, 5, 10, 50) for e in (0, mp.pi/8, mp.pi/4))
+    print("CF10 sup |g'| bound over p <= 1.2, |sigma| >= pi, eta <= pi/4: %.4f (needs < %.4f)" % (sup, 2*mp.sqrt(2)/mp.pi))
+    P = mp.mpf('1.2'); d = P - 1
+    print("     eta >= pi/4 at p = 1.2: smallest margin over |sigma| >= pi sqrt 2: %.4f" % min(mp.mpf('0.72')*(mp.pi/s)**(2*d) - P**(-d)*mp.exp(-s/mp.sqrt(2))*(1 + d*mp.gamma(2*P)/(mp.gamma(P)*s**P)) for s in [mp.pi*mp.sqrt(2)*mp.mpf('1.05')**i for i in range(120)]))
