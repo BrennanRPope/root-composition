@@ -46,6 +46,18 @@ CF7  no zero ON the real line for 1 < p <= p(p - 1) = 1 (the golden ratio, 1.618
      near t = 0, where its t^2 coefficient (2 - 3 delta)(delta + 2)(delta + 3)/(24 delta) (worked out by hand from the
      small-t expansions) turns negative. With c_k > 0 (CF5) the
      zeros leave the line upward at p = 1 and can never come back to it while p <= 1.618.
+CF8  the two pointwise facts by hand (Dec 22, paper), in the angle beta = arctan t of the near end's first step:
+     (i) PROVED for 1 < p <= 1.3619. Two facts about the factor's turn and stretch: 0 <= arg w_N <= p beta (q averages
+       vectors whose turns lie in [0, delta beta]), and ln|w_N| >= ln(cos(delta beta/2)/cos beta) >= 0 (each such vector
+       is at least 1 long, so q is at least cos(delta beta/2) long along their bisector; and 1 + t^2 = sec^2 beta). With
+       e^x >= 1 + x, cos x >= 1 - x^2/2 and -ln cos y <= (2/pi) y^2 for y <= pi/4 (tan below its chord), (i) follows
+       when (1 - delta^2/pi)(1 - delta^2 p^2 pi^2/8) >= delta p^2, true up to p = 1.3619 (worst at beta = pi/2).
+     (ii) its leading part PROVED for every t: H / delta^2 -> H2(t) = A(t) + B(t) - arctan(t)^2/2 as p -> 1, and
+       B - beta^2/2 >= (1 + ln(pi/2) - pi^2/8) sin^2 beta = 0.218 sin^2 beta > 0, by Jordan's inequality
+       beta <= (pi/2) sin beta (the sine arc above its chord) and pi t/2 - ln t >= 1 + ln(pi/2). Its remainder: five
+       textbook inequalities (e^x >= 1 + x + x^2/2, cos x >= 1 - x^2/2, the Taylor bound e^x <= 1 + x + x^2/2 + x^3 e^x/6
+       for x >= 0, ln(A/B) >= 1 - B/A, and the two turn/stretch facts above) turn (ii) into one elementary inequality
+       G(t, p) >= 0 whose p -> 1 limit is H2; G holds on the grid up to p = 1.39 (printed), not yet proved by hand.
 The floor is derived on paper to first order and checked numerically; it is PROVED (on paper) in the limit p -> 1 for
 every k (CF5); for p > 1 it rests on CF6's Q >= 0, which is checked, not proved, and on S's tiny tilt off the real
 axis, which CF6 ignores. Past p = 3, cos(pi p/2) turns positive and the correction lifts instead of lowering:
@@ -111,6 +123,30 @@ def pointwise_facts(p):
     return lo1, lo2, (c*mp.gamma(2*P)/(mp.gamma(P)*mp.log(P)))**(1/P)
 
 
+def turn_stretch_ok(p):
+    """CF8: check 0 <= arg w_N <= p beta and ln|w_N| >= ln(cos(delta beta/2)/cos beta) on the log grid of t."""
+    P = mp.mpf(p); d = P - 1; ok = True
+    for e in range(-180, 241):
+        t_ = mp.mpf(10)**(mp.mpf(e)/30); w = w_near(t_, P); b = mp.atan(t_)
+        ok = ok and 0 <= mp.arg(w) <= P*b + 1e-20 and mp.log(abs(w)) >= mp.log(mp.cos(d*b/2)/mp.cos(b)) - 1e-20
+    return ok
+
+
+def H2(t_):
+    """The p -> 1 limit of H / delta^2 (CF8)."""
+    b = mp.atan(t_)
+    return b/t_ + mp.log1p(t_*t_)/2 - 1 + t_*t_*(mp.pi*t_/2 - mp.log(t_))/(1 + t_*t_) - b*b/2
+
+
+def G_elem(t_, p):
+    """CF8: the elementary lower bound for H after the five textbook inequalities."""
+    P = mp.mpf(p); d = P - 1; c = mp.sin(mp.pi*d/2); b = mp.atan(t_)
+    A = b/t_ + mp.log1p(t_*t_)/2 - 1; lnq = d*A - (d*b/2)*mp.tan(d*b/2)/2
+    g = lnq + c*t_**(P + 2)/(1 + t_*t_) - t_*t_*(t_**(2*d) - 1)/(2*(1 + t_*t_))
+    lam = (P/2)*mp.log1p(t_*t_); lN = max(0, mp.log1p(t_*t_)/2 + lnq); lF = mp.log1p(2*c*t_**P + t_**(2*P))/2
+    return d*g - (d*d/2)*((P*b)**2*(1 + d*lam + d*d*lam*lam/2) - lN**2 + lF**2 + (d/3)*lF**3*mp.exp(d*lF))
+
+
 def q_margin(k, p):
     """CF6's Q at real sigma = pi(2k + p - 1), divided by delta^2/sigma^2."""
     P = mp.mpf(p); d = P - 1; sig = mp.pi*(2*k + P - 1)
@@ -144,3 +180,8 @@ if __name__ == "__main__":
     rows = [(p,) + pointwise_facts(p) for p in [1.0001, 1.001, 1.005] + [1 + 0.01*i for i in range(1, 62)] + [1.615, 1.618]]
     print("  smallest (i): %.4f   smallest (ii): %.4f   largest sigma*: %.3f" % (min(r[1] for r in rows), min(r[2] for r in rows), max(r[3] for r in rows)))
     print("  past the golden ratio: " + "  ".join("p %.2f: (i) %.3g (ii) %.3g" % ((p,) + pointwise_facts(p)[:2]) for p in (1.7, 1.8, 2.0)))
+    print("CF8  (i): the turn and stretch facts hold on the grid: " + "  ".join("p %.2f %s" % (p, turn_stretch_ok(p)) for p in (1.01, 1.1, 1.3, 1.6)))
+    print("     (i) by hand up to p = %.4f" % (1 + mp.findroot(lambda d: (1 - d*d/mp.pi)*(1 - d*d*(1 + d)**2*mp.pi**2/8) - d*(1 + d)**2, 0.3)))
+    T = [mp.mpf(10)**(mp.mpf(e)/40) for e in range(-320, 321)]
+    print("     (ii) leading part: smallest (H2 - 0.218 sin^2 beta)/sin^2 beta on the grid %.4f" % min((H2(x) - (1 + mp.log(mp.pi/2) - mp.pi**2/8)*x*x/(1 + x*x))/(x*x/(1 + x*x)) for x in T))
+    print("     (ii) elementary bound G / (delta^2 t^2/(1 + t)), smallest over t: " + "  ".join("p %.4g: %.3f" % (p, min(G_elem(x, p)/((p - 1)**2*x*x/(1 + x)) for x in T)) for p in (1.001, 1.01, 1.05, 1.08, 1.2, 1.3, 1.4)))
