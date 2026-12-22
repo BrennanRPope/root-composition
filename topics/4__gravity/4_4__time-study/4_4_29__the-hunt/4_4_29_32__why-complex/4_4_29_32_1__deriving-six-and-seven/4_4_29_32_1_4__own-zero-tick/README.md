@@ -5588,28 +5588,31 @@ finely than the gap, so they can't change the comparison. Looked at; dropped as 
 Inputs: electron 0.51099895000(15) MeV, muon 105.6583755(23) MeV, tau 1776.93(9) MeV (CODATA 2022 and Particle Data
 Group); the lepton masses are read through quantum electrodynamics (muonium for the muon), labelled unproven here.
 
-**Result. With all three measured masses, the rule passes: Koide's ratio and the phase each sit within half an
-error of two thirds and two ninths. The muon's gap appears only when both are taken as exact, and then the electron and
-muon alone fix a phase 452 measurement errors from two ninths. The data can't say which of the two inputs is off: the
-tau's error moves the measured point along the one line the electron and muon allow, and either a ratio lower by
-1.4 parts in ten million or a phase lower by 7.9 parts in ten million lands on that line. The operation's own next term
-to two ninths is either nothing or about seventy thousand times too big, so it can't supply the correction without a
-new number.** ([rule_given.py](rule_given.py), [rule_given_output.txt](rule_given_output.txt).)
+**Result. The exact rule is ruled out by all three masses together, not only by the electron and muon. Each input
+on its own sits within half an error of two thirds and two ninths, but that is a projection: the tau's error runs
+along the one line the electron and muon allow, and the exact rule sits off that line by 452 measurement errors, so a
+free tau slides the measured point along the line and never reaches the rule. The data can't say which input is off:
+a ratio lower by 1.4 parts in ten million or a phase lower by 7.9 parts in ten million both land on the line. The
+operation's own next term to two ninths is either nothing or about seventy thousand times too big, so it can't supply
+the correction without a new number.** ([rule_given.py](rule_given.py), [rule_given_output.txt](rule_given_output.txt).)
 
 ![The plane of Koide's ratio minus two thirds against the phase minus two ninths, in millionths. The electron and
 muon allow only the dotted line; moving the tau's mass by up to two errors slides the measured point (blue) along that
-same line. The rule (star) sits at the origin, just off the line, as the close up shows: the square is the phase the
-electron and muon need with the ratio exact, the diamond the ratio they need with the phase exact](figures/rule_given.png)
+same line and never off it. The exact rule (star) sits at the origin, off the line, as the close up shows: the square
+is the phase the electron and muon need with the ratio exact, the diamond the ratio they need with the phase
+exact](figures/rule_given.png)
 
-332. **What the masses allow.** All three, both free: Q = 0.6666645 ± 0.0000051 (−0.43 errors from two thirds), phase
-     0.2222248 ± 0.0000063 (+0.41 errors from two ninths). Q exact: the phase from the electron and muon is
-     0.222222047 ± 0.0000000004, −452 errors from two ninths (relative −7.88 × 10⁻⁷), and the tau then comes out
-     1776.969 MeV (+0.43 errors). Phase exact: Q lower by 1.42 × 10⁻⁷, tau 1776.967 MeV.
+332. **What the masses allow.** All three, both free: Q = 0.6666645 ± 0.0000051 and phase 0.2222248 ± 0.0000063,
+     each within half an error of two thirds and two ninths taken alone, with the two errors almost perfectly
+     correlated along the electron-muon line. Q exact: the phase from the electron and muon is 0.222222047 ± 0.0000000004,
+     −452 errors from two ninths (relative −7.88 × 10⁻⁷). Phase exact: Q lower by 1.42 × 10⁻⁷. The exact rule gives two
+     different taus, 1776.985 MeV scaled to the electron and 1776.967 MeV scaled to the muon; their 17 keV split is the
+     muon's gap again.
      *Picture:* the whole figure.
-333. **Which input the data press on.** Neither on its own. The tau's error, about 36 times larger than the shift
-     either input needs, runs along the electron-muon line, so the tau can't tell the two fixes apart (their taus
-     differ by 2.5 keV) or tell either from the exact rule (16 to 19 keV) until its mass is known to about 5 keV, some
-     eighteen times better than today.
+333. **What a better tau mass could test.** Not the exact rule, which the electron and muon already rule out. The
+     corrected rule, either version, puts the tau near 1776.968 MeV (1776.969 with the phase lowered, 1776.967 with the
+     ratio lowered), against 1776.93 ± 0.09 measured. Testing that needs a tau mass to a few keV; telling the two
+     versions apart needs well under their 2.5 keV difference, about 1 keV, some ninety times better than today.
 334. **What the rule takes as given.**
      - *Q exactly two thirds:* derived, on the dial-0 reading: the generations' cone by adding gives an eighth of a
        turn and two thirds (rounds 45, 53, 54, with Lean). Rests on reading the generations as a side pick (axiom 1b).
@@ -5628,12 +5631,13 @@ electron and muon need with the ratio exact, the diamond the ratio they need wit
 known); the measured masses (read through quantum electrodynamics, unproven here). *Partly derived:* two thirds (dial
 0, with axiom 1b); two ninths (given the radian tick, proposed axiom 8, under review).
 
-**Misses kept.** No next term from the operation fits. The data can't choose between the two inputs.
+**Misses kept.** No next term from the operation fits. The data can't choose between the two inputs. A slip, corrected before this round went anywhere: the first write-up read the half-error agreement of each input alone as the rule passing with all three masses, and listed 1776.985 MeV as a live prediction of the exact rule; both were projections that ignored how the tau's error runs along the electron-muon line.
 
-**What it could become.** Two things are open. A tau mass measured to a few keV (today 90 keV) would decide between
-the exact rule, a ratio slightly under two thirds and a phase slightly under two ninths; the predictions are fixed now:
-1776.985, 1776.967 and 1776.969 MeV. And the radian tick, the one input not yet derived, is where a small correction
-to two ninths would have to come from, since the operation's composition gives none of the right size.
+**What it could become.** Two things are open. A tau mass measured to a few keV (today 90 keV) would test the
+corrected rule, which puts the tau near 1776.968 MeV whichever input is lowered; telling a ratio slightly under two
+thirds from a phase slightly under two ninths would need about 1 keV. And the radian tick, the one input not yet
+derived, is where a small correction to two ninths would have to come from, since the operation's composition gives
+none of the right size.
 
 ## What it means
 

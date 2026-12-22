@@ -54,6 +54,11 @@ def main():
     Qe = (1 + cc**2 / 2) / 3
     print("3. Phase exactly two ninths, electron and muon alone:")
     print(f"   Q - two thirds = {float(Qe - mpf(2)/3):+.4e}; tau predicted {float(ME * ratioQ(cc)[1]):.4f} MeV")
+    s0 = sorted(1 + sqrt(2) * cos(mpf(2) / 9 + 2 * pi * k / 3) for k in range(3))
+    print("4. The exact rule (two thirds and two ninths), scale from one lepton:")
+    print(f"   tau scaled to the electron {float(ME * (s0[2] / s0[0])**2):.4f} MeV; scaled to the muon {float(MMU * (s0[2] / s0[1])**2):.4f} MeV")
+    print("   the two differ by the muon's gap; a joint test of all three masses rules the exact rule out by the 452 errors of step 2,")
+    print("   since the tau's error runs along the electron-muon line and the exact rule sits off it")
     return dict(Q=Q, d=d, dQ=abs(dQ), dd=abs(dd), ph=ph, Qe=Qe)
 
 
@@ -80,7 +85,7 @@ def figure(v):
     ax.axhline(0, color="0.8", lw=0.8); ax.axvline(0, color="0.8", lw=0.8)
     ax.set_xlim(-8, 3); ax.set_xlabel("Koide's ratio minus two thirds (millionths)")
     ax.set_ylabel("phase minus two ninths (millionths of a radian)")
-    ax.set_title("The tau slides along the electron-muon line; the rule sits just off it")
+    ax.set_title("The tau slides along the electron-muon line; the exact rule sits off it")
     ins = ax.inset_axes([0.62, 0.62, 0.35, 0.33])
     ins.plot(gx, [ey[0] + slope * (g - ex[0]) for g in gx], ":", color="tab:green")
     ins.plot(0, 0, "*", ms=12, color="tab:red"); ins.plot(0, ey[1], "s", color="tab:green"); ins.plot(ex[0], 0, "D", color="tab:purple")
