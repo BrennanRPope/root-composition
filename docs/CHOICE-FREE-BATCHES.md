@@ -1,7 +1,8 @@
 # Choice-free numbers: the batch brief
 
 **What this is:** the shared instructions for the sessions that take the number pages (9.2.5.4.\*) off the choice
-to-do list in parallel, one batch of pages each (split on Dec 18, 2026). Status: in use. Parent:
+to-do list in parallel, one batch of pages each (split on Dec 18, 2026). Status: finished, kept as a record; the to-do list was emptied on
+Dec 22, 2026 and the check is now a plain rule. Parent:
 [CHOICE-FREE.md](CHOICE-FREE.md). Each session is told its batch letter and pages; everything else is here.
 
 ## Batches

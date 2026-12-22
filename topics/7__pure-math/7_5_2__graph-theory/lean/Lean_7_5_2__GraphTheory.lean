@@ -171,13 +171,17 @@ def diamond (p : Rat) : Rat := circK (-1) (p * p) (p * p)
 theorem diamond_poly (p : Rat) : diamond p = 2 * p ^ 2 - p ^ 4 := by
   unfold diamond circK; grind
 
-/-- **The golden fixed point.** If p² = 1 − p (p = (√5 − 1)/2), the diamond step fixes p. -/
+/-- **The golden fixed point.** If p² = 1 − p (p = (√5 − 1)/2), the diamond step fixes p.
+    Over ℚ nothing meets the hypothesis, so this draft says nothing; the library's copy, over any commutative ring with a witness, is
+    the working statement (Dec 22, 2026). -/
 theorem golden_fixed (p : Rat) (h : p * p = 1 - p) : diamond p = p := by
   unfold diamond circK
   have h4 : p * p * (p * p) = 2 - 3 * p := by rw [h]; grind
   grind
 
-/-- Slope there: 4p − 4p³ = 4 − 4p (≈ 1.528 > 1, so the fixed point repels). -/
+/-- Slope there: 4p − 4p³ = 4 − 4p (≈ 1.528 > 1, so the fixed point repels).
+    Over ℚ nothing meets the hypothesis, so this draft says nothing; the library's copy, over any commutative ring with a witness, is
+    the working statement (Dec 22, 2026). -/
 theorem golden_slope (p : Rat) (h : p * p = 1 - p) : 4 * p - 4 * (p * p * p) = 4 - 4 * p := by
   have h3 : p * p * p = p - (1 - p) := by
     have : p * p * p = p * (p * p) := by grind
@@ -190,7 +194,9 @@ def diamondQ (Q t : Rat) : Rat := lens (Q - 2) (1 - Q) (t * t) (t * t)
 theorem diamondQ_one (t : Rat) : diamondQ 1 t = diamond t := by
   unfold diamondQ diamond lens circK; grind
 
-/-- Ising (Q = 2): if t³ + t² + t = 1, the diamond step fixes t. -/
+/-- Ising (Q = 2): if t³ + t² + t = 1, the diamond step fixes t.
+    Over ℚ nothing meets the hypothesis, so this draft says nothing; the library's copy, over any field with a witness, is
+    the working statement (Dec 22, 2026). -/
 theorem ising_fixed (t : Rat) (h : t * t * t + t * t + t = 1) : diamondQ 2 t = t := by
   unfold diamondQ lens
   have h4 : t * t * (t * t) = 2 * t - 1 := by

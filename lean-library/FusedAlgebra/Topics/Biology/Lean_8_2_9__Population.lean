@@ -82,12 +82,7 @@ theorem bh_compose (R₁ m₁ R₂ m₂ x : K) (h₁ : 1 + m₁ * x ≠ 0)
 theorem bh_room (Rg m x : K) (hR : Rg ≠ 0) (hx : x ≠ 0) (hm : m ≠ 0) (h : 1 + m * x ≠ 0) :
     ((Rg - 1) / m) / bh Rg m x - 1 = (((Rg - 1) / m) / x - 1) / Rg := by
   unfold bh
-  have iR := Lean.Grind.Field.inv_mul_cancel hR
-  have ix := Lean.Grind.Field.inv_mul_cancel hx
-  have im := Lean.Grind.Field.inv_mul_cancel hm
-  have i1 := Lean.Grind.Field.inv_mul_cancel h
-  simp only [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_mul, Lean.Grind.Field.inv_inv]
-  constructive_arith
+  constructive_field
 
 end Field
 

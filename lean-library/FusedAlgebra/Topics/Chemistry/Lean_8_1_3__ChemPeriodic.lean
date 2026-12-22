@@ -113,6 +113,6 @@ end Dial
 theorem q_integer_classical (n : Nat) : wpow (0 : Moves.Fraction) 1 n = (n : Moves.Fraction) := by
   induction n with
   | zero => simp only [wpow]; constructive_arith
-  | succ n ih => simp only [wpow, circK, ih]; grind
+  | succ n ih => simp only [wpow, circK, ih, Lean.Grind.Semiring.natCast_succ]; constructive_ring
 
 end ChemPeriodic

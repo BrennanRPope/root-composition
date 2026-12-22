@@ -371,7 +371,8 @@ The question that started this line of work was about data structures. Chaos ans
 ## Assumptions
 
 - Lean results hold in any commutative ring (`dial_iter_units`, `quadratic_lift`, `iter_slope`, `stretchRun_*`) or any
-  field (`logistic_iter_fold`, which also assumes the start is off the wall, 1 + w ≠ 0). The affine order results use
+  field of characteristic zero (`logistic_iter_fold`, which also assumes the start is off the wall, 1 + w ≠ 0; the
+  characteristic is named so that 4 can be divided by without a case split). The affine order results use
   integer coefficients (OrderDial's `comp`). `runB_*` and `runT_*` work in ℕ, with the halving branches scaled up to
   x ↦ 2x + b.
 - The definition of entropy as growth of distinct branch composites matches topological entropy for expanding maps

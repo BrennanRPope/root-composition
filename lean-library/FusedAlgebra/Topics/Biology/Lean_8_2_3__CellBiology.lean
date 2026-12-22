@@ -85,14 +85,11 @@ theorem bliss_odds (a b : K) (ha : 1 - a ≠ 0) (hb : 1 - b ≠ 0) :
 
 /-- The Highest Single Agent reading of α = −1, over a field: on the additivity line one of
     the two drugs is at its own iso-effective dose. -/
-theorem ci_hsa_field (v₁ v₂ : K) (h : ci (-1) v₁ v₂ = 1) : v₁ = 1 ∨ v₂ = 1 := by
+theorem ci_hsa_field [DecidableEq K] (v₁ v₂ : K) (h : ci (-1) v₁ v₂ = 1) : v₁ = 1 ∨ v₂ = 1 := by
   have e : (1 - v₁) * (1 - v₂) = 0 := by have := ci_hsa v₁ v₂; rw [h] at this; constructive_arith
-  by_cases h1 : 1 - v₁ = 0
+  rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero e with h1 | h2
   · left; constructive_arith
-  · right
-    have : (1 - v₁)⁻¹ * ((1 - v₁) * (1 - v₂)) = 1 - v₂ := by
-      rw [← Lean.Grind.Semiring.mul_assoc, Lean.Grind.Field.inv_mul_cancel h1]; constructive_ring
-    rw [e] at this; constructive_arith
+  · right; constructive_arith
 
 /-- **The wall makes one drug irrelevant.** At v₂ = −1/α the index is −1/α whatever v₁ is.
     For α = −1 the wall is v₂ = 1: drug 2 alone already gives the effect. -/

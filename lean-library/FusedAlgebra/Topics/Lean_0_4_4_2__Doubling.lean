@@ -187,16 +187,10 @@ def tdbl {R V : Type} (L : Level R V) : Level R (V × V) where
 /-- The biquaternions: the quaternions with a central I. -/
 def bq (R : Type) [CommRing R] := tdbl (qt R)
 
-/-- Unfold a level to its parts and let the ring solver check each one. -/
-macro "parts" : tactic =>
-  `(tactic| (simp only [Doubling.cx, Doubling.qt, Doubling.oc, Doubling.se, Doubling.bq, Doubling.tdbl,
-      Doubling.dbl, Doubling.base, Doubling.circ, Prod.mk.injEq]
-             repeat' apply And.intro
-             all_goals grind))
-
-/-- `parts` with our own ring prover in place of `grind`, so the proof uses no choice. It handles every level up to
-    the octonions; the largest identities (the sedenions, the octonion sizes, the operation's grouping gap and the
-    Jordan identity on octonions) still use `parts`, because the prover's normal forms outgrow memory there. -/
+/-- Unfold a level to its parts and check each one with the repo's own ring prover (no choice). It handles every
+    level up to the sedenions; until Dec 22, 2026 the largest identities (the sedenions, the octonion sizes, the
+    operation's grouping gap and the Jordan identity on octonions) used `grind` instead, because the prover's normal
+    forms outgrew memory there before it kept its monomials in order. -/
 macro "cparts" : tactic =>
   `(tactic| (simp only [Doubling.cx, Doubling.qt, Doubling.oc, Doubling.se, Doubling.bq, Doubling.tdbl,
       Doubling.dbl, Doubling.base, Doubling.circ, Prod.mk.injEq]
@@ -260,7 +254,7 @@ set_option maxHeartbeats 4000000 in
 theorem oc_sizes_multiply (x y : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
     onorm ((oc R).mul x y) = onorm x * onorm y := by
   simp only [onorm, oc, qt, cx, dbl, base]
-  grind
+  constructive_ring
 
 /-- A sedenion with two octonion halves: e1 + e10, and e4. -/
 def sx := (oe1, oe2)
@@ -276,7 +270,7 @@ abbrev Sed (R : Type) := (((R × R) × (R × R)) × ((R × R) × (R × R))) ×
 
 set_option maxHeartbeats 8000000 in
 /-- Sedenions still group a value with itself: they are flexible, so powers are well defined. -/
-theorem se_flexible (x y : Sed R) : (se R).mul ((se R).mul x y) x = (se R).mul x ((se R).mul y x) := by parts
+theorem se_flexible (x y : Sed R) : (se R).mul ((se R).mul x y) x = (se R).mul x ((se R).mul y x) := by cparts
 
 /-- The dot product of two sedenions, part by part. -/
 def sdot (x y : Sed R) : R :=
@@ -289,7 +283,7 @@ set_option maxHeartbeats 8000000 in
 /-- ⟨v, Xv⟩ = (real part of X)·|v|²: the imaginary part of X only turns v. -/
 theorem se_dot_real (X v : Sed R) : sdot v ((se R).mul X v) = X.1.1.1.1 * sdot v v := by
   simp only [sdot, se, oc, qt, cx, dbl, base]
-  grind
+  constructive_ring
 
 /-- So if X times a nonzero v is zero, the real part of X is zero (over fractions |v|² is a sum of squares,
     zero only for v = 0): sedenion zero divisors are pure imaginary. -/
@@ -299,7 +293,7 @@ theorem se_zero_divisor_imaginary (X v : Sed R) (h : (se R).mul X v = (se R).zer
   rw [h] at e
   rw [← e]
   simp only [sdot, se, oc, qt, cx, dbl, base]
-  grind
+  constructive_ring
 
 /-- Through the lift, a zero divisor is two values off the wall whose operation lands on the wall −1/k:
     with k = 1, (−1 + e1 + e10) ∘ (−1 + e4 − e15) = −1. -/
@@ -319,7 +313,7 @@ theorem oc_lift (k : R) (x y : ((R × R) × (R × R)) × ((R × R) × (R × R)))
 theorem oc_circ_gap (k : R) (x y z : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
     (oc R).sub (circ (oc R) k (circ (oc R) k x y) z) (circ (oc R) k x (circ (oc R) k y z)) =
       (oc R).smul (k * k) ((oc R).sub ((oc R).mul ((oc R).mul x y) z) ((oc R).mul x ((oc R).mul y z))) := by
-  parts
+  cparts
 
 theorem oc_circ_alt_left (k : R) (x y : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
     circ (oc R) k (circ (oc R) k x x) y = circ (oc R) k x (circ (oc R) k x y) := by cparts
@@ -370,7 +364,7 @@ set_option maxHeartbeats 4000000 in
 /-- The Jordan identity for octonions: (x•y)•(x•x) = x•(y•(x•x)). -/
 theorem oc_jordan (x y : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
     jd (oc R) (jd (oc R) x y) (jd (oc R) x x) = jd (oc R) x (jd (oc R) y (jd (oc R) x x)) := by
-  simp only [jd]; parts
+  simp only [jd]; cparts
 
 /-- A Jordan product need not group, even for quaternions: (i•i)•j = −4j but i•(i•j) = 0. -/
 theorem qt_jordan_not_grouped : jd (qt Int) (jd (qt Int) qi qi) qj ≠ jd (qt Int) qi (jd (qt Int) qi qj) := by

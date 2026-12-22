@@ -43,6 +43,7 @@
   LIBRARY NOTE: copied from statistics/lean/Statistics.lean (Nov 25) as Topics/Lean_7_2_8__Statistics.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Topics.Lean_0_3_1__E
@@ -370,9 +371,13 @@ theorem pw_neg_one_parity (x : Nat) : pw (-1 : Moves.Fraction) x = (if x % 2 = 0
   | succ n ih =>
     rw [pw, ih]
     by_cases h : n % 2 = 0
-    · have h' : ¬ (n + 1) % 2 = 0 := by omega
+    · have h' : ¬ (n + 1) % 2 = 0 := by
+        rw [WholeNumberFacts.succ_mod_two_of_mod_two_eq_zero h]; decide
       simp only [h, h', ↓reduceIte]; constructive_ring
-    · have h' : (n + 1) % 2 = 0 := by omega
+    · have h1 : n % 2 = 1 := match Nat.mod_two_eq_zero_or_one n with
+        | .inl h0 => absurd h0 h
+        | .inr h1 => h1
+      have h' : (n + 1) % 2 = 0 := WholeNumberFacts.succ_mod_two_of_mod_two_eq_one h1
       simp only [h, h', ↓reduceIte]; constructive_ring
 
 def pEven : NDist → Moves.Fraction
@@ -794,8 +799,8 @@ theorem pool_odds (p q : Moves.Fraction) (hp : p ≠ 1) (hq : q ≠ 1) (h : p * 
 /-- The Ali–Mikhail–Haq copula: P(both) for marginals u, v and dependence θ ∈ [−1, 1]. -/
 def amh (θ u v : Moves.Fraction) : Moves.Fraction := u * v / (1 - θ * (1 - u) * (1 - v))
 
-/-- The landscape's lens law at weight k and bend q. -/
-def lens (k q a b : Moves.Fraction) : Moves.Fraction := (a + b + k * a * b) / (1 - q * a * b)
+/-- The landscape's lens law at weight k and bend q, over any field. -/
+def lens {K : Type} [Lean.Grind.Field K] (k q a b : K) : K := (a + b + k * a * b) / (1 - q * a * b)
 
 /-- **Union under AMH dependence is a lens law** at k = −(1 + θ), q = θ:
     "neither happens" follows the AMH copula, so "at least one happens" is
