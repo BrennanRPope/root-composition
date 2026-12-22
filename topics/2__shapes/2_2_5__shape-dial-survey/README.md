@@ -2945,6 +2945,18 @@ elementary inequalities, each a line of calculus: e^x ≥ 1 + x, cos x ≥ 1 −
 inequality, Jordan's inequality, the chord bounds for tan and arctan, and |e^z − 1| ≤ |z|e^(|z|). The closing numbers are evaluated from
 closed forms, and the script prints them (`corner_floor.py`, CF8 to CF10).
 
+*Toward p = 4/3 (Dec 22, later; [`corner_stretch.py`](corner_stretch.py), [output](corner_stretch_output.txt)).*
+Keeping the near end's stretch term, ln|q| ≥ δA(t) + ln cos(δβ/2) by Jensen's inequality on the average q, adds
+sec^δβ·A(t)·(1 − δ²β²κ) to K. Two sharper one-line facts then close the half t ≤ 1 for every p ≤ 4/3 (ST2):
+A(t) ≥ sin²β/6, and β²/sin²β ≤ (1 + t²)^(1/3), which is (sin x/x)³ ≥ cos x, whose derivative test is a weighted
+arithmetic–geometric mean inequality. At δ = 1/3 the reduced form is at least a cubic in t^(2/3) that falls on
+[0, 1] (its derivative has no real root) and ends at 0.067. The half t ≥ 1 keeps a margin of 0.22 at t = 1 and grows
+from there (ST3), but the one-line bounds used up to 6/5 close it only to about p = 1.22. A clean global bound for
+that half is not found yet; this is kept as a miss. For the rule itself nothing waits on it: the computer-assisted
+proof already covers 1.1 ≤ p ≤ 50, so with this proof for 1 < p ≤ 6/5 the edge a = p is covered for every
+1 < p ≤ 50 with no use of the two circles. Stretching to 4/3 matters only for an all-hand route, joining the hand
+size bound from about 1.33.
+
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
 Step 4 is checked numerically only (Gauss–Jacobi quadrature, y ≤ 400), except for whole-number p ≤ 6 and
@@ -3232,7 +3244,7 @@ rising-multiplier miss, the step down in a, what fractional a ran into, the heli
 - `gamma_hand_total.py`, `gamma_hand_total_output.txt`, `gamma_hand_total.json`: the steepest-path skeleton with the proved majorants, old and new switchable (`stretch='line', cut='old', taylor='max'` gives the old one); minutes, run by hand.
 - `gamma_true_distance.py`, `gamma_true_distance_output.txt`, `gamma_true_distance.json`: F/centre by quadrature, the disc and half-plane tests. Its `centre` is shared with `gamma_two_circles.py`.
 - `corner_zeros.py`, `corner_zeros_output.txt`: the zeros of F at the corner p = a = 1: the exact first-order slide (CZ1), the second-order lift c_k (CZ2), the zeros followed out to p = 1.5 (CZ3) and compared with the balance height (p − 1) ln p / p (CZ4); mpmath, about four minutes, run by hand. `figures_corner_zeros.py` → `figures/fig63-lee-yang-corner-zeros.png`.
-- `corner_floor.py`, `corner_floor_output.txt`: the closed-form floor c(k, p) = 1 + Γ(2p) cos(πp/2)/(Γ(p) ln p (π(2k + p − 1))^p) under the zeros' lift, checked against them for k up to 40 and p up to 2.5 (CF1, CF2), the exact identity (CF3), c_k in closed form (CF4), the p = 1 floor's two positive pieces (CF5) and the margin for p > 1 (CF6); mpmath, about a minute, run by hand. `figures_corner_floor.py` → `figures/fig64-lee-yang-corner-floor.png`; `figures_corner_floor_proof.py` → `figures/fig65-lee-yang-floor-proof.png`. CF7 checks the two pointwise facts behind no real zero for 1 < p ≤ 1.618, CF8 and CF9 their hand proofs ((i) for p ≤ 1.3618, (ii) for p ≤ 1.2), and CF10 the lower half-plane; `figures_corner_line_free.py` → `figures/fig66-lee-yang-line-free.png`.
+- `corner_floor.py`, `corner_floor_output.txt`: the closed-form floor c(k, p) = 1 + Γ(2p) cos(πp/2)/(Γ(p) ln p (π(2k + p − 1))^p) under the zeros' lift, checked against them for k up to 40 and p up to 2.5 (CF1, CF2), the exact identity (CF3), c_k in closed form (CF4), the p = 1 floor's two positive pieces (CF5) and the margin for p > 1 (CF6); mpmath, about a minute, run by hand. `figures_corner_floor.py` → `figures/fig64-lee-yang-corner-floor.png`; `figures_corner_floor_proof.py` → `figures/fig65-lee-yang-floor-proof.png`. CF7 checks the two pointwise facts behind no real zero for 1 < p ≤ 1.618, CF8 and CF9 their hand proofs ((i) for p ≤ 1.3618, (ii) for p ≤ 1.2), and CF10 the lower half-plane; `corner_stretch.py`, `corner_stretch_output.txt`: (ii) toward p = 4/3, the half t ≤ 1 proved there (ST2), the half t ≥ 1 checked (ST3); `figures_corner_line_free.py` → `figures/fig66-lee-yang-line-free.png`.
 - `gamma_two_circles.py`, `gamma_two_circles_output.txt`: the two circles around the Gamma centre (TC1) and the first wave near p = 1 where both lose their margin (TC2); mpmath, about four minutes on four cores, run by hand. `gamma_fine_checks.py`, `gamma_fine_checks_output.txt`: finer scans in s near the crossing and near p = 1.
 - `figures_stretch.py`: draws Figures 58 to 61 from the two JSON files.
 - `gamma_chain_exact.py`, `gamma_chain_exact_output.txt`: certified single-point bounds on the exact-average remainder, ball arithmetic; about two minutes on four cores, run by hand.
