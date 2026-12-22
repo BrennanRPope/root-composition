@@ -2957,8 +2957,10 @@ for every t, Φ(t) = a·t·(t²/(1 + t²))^(δ/2) + (1 − t^(2δ))/(2δ) + (1 �
 which falls as δ grows, so δ = 1/3 decides for every p ≤ 4/3. There Φ stays positive, smallest 0.026 near t = 1.55
 (ST4, numerical). A sharper stretch term, A(t) ≥ (1 − arctan(t)/t)/2, raises the smallest value to 0.151 near
 t = 0.92 (ST5). A hand proof of that one inequality is what the all-hand stretch to 4/3 still needs. It mixes t^(2/3),
-(1 + t²)^(1/6) and arctan t, and no single monotone or convex quantity has been found. Closing it needs either a few
-cells with monotone pieces or a certified interval check.
+(1 + t²)^(1/6) and arctan t, and no single monotone or convex quantity has been found. Cells with monotone pieces or a
+certified interval check would close it, but neither is the global hand argument wanted here, and nothing in the rule
+waits on it, so the stretch is held at this point. It would come back with a change of variable, or a different split
+of F into its two end waves, that turns the inequality into one monotone or convex quantity.
 
 *Coverage of the edge a = p.* Three proofs of the same statement, that G(s) = ∫₀¹ (1 − xᵖ)^a cos(sx) dx has only
 real zeros, together cover a = p for every 1 < p ≤ 50:
