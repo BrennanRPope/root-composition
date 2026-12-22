@@ -5319,6 +5319,34 @@ wall's action instead of taking 2π per turn, tunnelling would give a definite t
 would test it. The tetrahedral gap is the theory's own frustration number and could set a wall's lightness if a wall
 is where tetrahedra fail to close; that too needs a derivation of how many powers, not a list.
 
+## Round 94: the cost of undoing a wall (Dec 22, 2026; rests on proposed axiom 8 and the proposed wall mass, both under review)
+
+The question: round 93 found that tunnelling is the one way to a small number with a reason behind it, since walls
+hold whole turns (round 66) and undoing a whole turn is the kind of process whose weight falls as e to the minus an
+action. Round 93 took the action as 2π per turn by hand. Can the theory's own pieces give the action, and with it a
+wall tension, with nothing chosen?
+
+**Where this starts.** Three earlier pieces touch it. Page 4.4.29.14 (stability and decay) found that a held count
+escapes over an energy edge, with a half-life growing exponentially in the edge's height, but by thermal hopping, not
+tunnelling (a miss kept there). Page 4.4.29.35 (travelling wave) found that a whole-turn step travels intact as a kink
+only with a shared clock. The table of candidates on page 4.4.29 lists an instanton (tunnelling odds e^(−action)) as
+an idea, untested. None of them computes a tunnelling action from the theory's own kept quantity.
+
+**The method, fixed before computing.** A rough value for the first reading was looked at while choosing the model,
+before this was committed; nothing below was changed after that.
+- *The model.* One link between two cells, its phase difference φ. Axiom 3c's kept quantity, motion squared plus the
+  pull's strength s times the stretch squared, read on the circle where values live: the stretch squared of a turn φ
+  is the chord squared, 2(1 − cos φ), so the energy is φ̇² + 2s(1 − cos φ). Undoing one whole turn of a wall at that
+  link is φ slipping through a full turn; quantum weights in units where one radian per tick is the unit of action
+  (proposed axiom 8's radian tick). Nothing else goes in.
+- *The strengths.* s = 1, the pull's own strength (round 16: a wave rides the grid exactly), and s = 1/2, the
+  strength round 79's wall model used.
+- *Two readings of the tension.* (a) The tunnelling weight alone, e^(−S), with S the action of a full slip (as round
+  93 used e^(−2π)). (b) The level the slip makes: the energy split between holding and undoing the turn, the width of
+  the lowest band of this pendulum, computed exactly (no approximation), per cell of wall.
+- *Then.* For each tension, round 91's three step readings (radius, width, grid sites) against round 90's strict bar.
+  Report all twelve and the chance of a hit, as in round 93.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
