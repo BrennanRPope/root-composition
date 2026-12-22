@@ -1,0 +1,6 @@
+link ground state at strength 1.0: moving 0.233525, staying 0.250307, ratio 0.932954
+   length slack eps = 1 - sqrt(ratio) = 0.034105 (moving falls short of staying: True)
+   joint test: muon off by -3.428e+07 errors, tau off by -1.499e+04 errors (tau 427.58 MeV); passes: False
+exact principle (eps = 0): muon off by +451.7 errors, tau 1776.985 MeV (+0.61 errors)
+eps left free, fitted to the electron and muon: eps = 1.6780e-07; tau 1776.9670 MeV (+0.41 errors)
+   the link's own eps is 2.03e+05 times the eps the muon needs

@@ -5339,6 +5339,677 @@ wall's action instead of taking 2π per turn, tunnelling would give a definite t
 would test it. The tetrahedral gap is the theory's own frustration number and could set a wall's lightness if a wall
 is where tetrahedra fail to close; that too needs a derivation of how many powers, not a list.
 
+## Round 94: the cost of undoing a wall (Dec 22, 2026; rests on proposed axiom 8 and the proposed wall mass, both under review)
+
+The question: round 93 found that tunnelling is the one way to a small number with a reason behind it, since walls
+hold whole turns (round 66) and undoing a whole turn is the kind of process whose weight falls as e to the minus an
+action. Round 93 took the action as 2π per turn by hand. Can the theory's own pieces give the action, and with it a
+wall tension, with nothing chosen?
+
+**Where this starts.** Three earlier pieces touch it. Page 4.4.29.14 (stability and decay) found that a held count
+escapes over an energy edge, with a half-life growing exponentially in the edge's height, but by thermal hopping, not
+tunnelling (a miss kept there). Page 4.4.29.35 (travelling wave) found that a whole-turn step travels intact as a kink
+only with a shared clock. The table of candidates on page 4.4.29 lists an instanton (tunnelling odds e^(−action)) as
+an idea, untested. None of them computes a tunnelling action from the theory's own kept quantity.
+
+**The method, fixed before computing.** A rough value for the first reading was looked at while choosing the model,
+before this was committed; nothing below was changed after that.
+- *The model.* One link between two cells, its phase difference φ. Axiom 3c's kept quantity, motion squared plus the
+  pull's strength s times the stretch squared, read on the circle where values live: the stretch squared of a turn φ
+  is the chord squared, 2(1 − cos φ), so the energy is φ̇² + 2s(1 − cos φ). Undoing one whole turn of a wall at that
+  link is φ slipping through a full turn; quantum weights in units where one radian per tick is the unit of action
+  (proposed axiom 8's radian tick). Nothing else goes in.
+- *The strengths.* s = 1, the pull's own strength (round 16: a wave rides the grid exactly), and s = 1/2, the
+  strength round 79's wall model used.
+- *Two readings of the tension.* (a) The tunnelling weight alone, e^(−S), with S the action of a full slip (as round
+  93 used e^(−2π)). (b) The level the slip makes: the energy split between holding and undoing the turn, the width of
+  the lowest band of this pendulum, computed exactly (no approximation), per cell of wall.
+- *Then.* For each tension, round 91's three step readings (radius, width, grid sites) against round 90's strict bar.
+  Report all twelve and the chance of a hit, as in round 93.
+
+**Result. The theory's own kept quantity gives a definite cost for undoing a wall, and it is the right kind of small
+number, but not the right value. A whole-turn slip across one link has action 16 times the square root of the pull's
+strength: 16 at strength one, about 11.3 at one half. Its weight and the level it makes give tensions between about
+one ten-millionth and one ten-thousandth, inside the range the muon's three readings would need, with nothing chosen
+but the strength. None of the twelve combinations meets the strict bar, where about one in a hundred would by chance;
+the closest, the weight at strength one read as the cell's width, gives 207 meetings and misses by 87 parts per
+million.** ([wall_undo.py](wall_undo.py), [wall_undo_output.txt](wall_undo_output.txt).)
+
+![Left: the energy of one link as its phase goes through a whole turn, a hump at the half turn of height four times the
+strength, with the lowest level well below it, so undoing the turn is tunnelling. Right: the four tensions the slip
+gives (dashed), against meetings per tick for the three readings; all sit between the tensions the muon would need,
+none on them](figures/wall_undo.png)
+
+319. **The action of a slip.** With energy φ̇² + 2s(1 − cos φ), the action through a whole turn is
+     16√s (`wall_undo.py`, the integral of √(2mV) with m = 2). At strength one the lowest level, 0.48, sits far below
+     the hump, 4, so a slip is tunnelling, and its weight is e^(−16) ≈ 1.1 × 10⁻⁷; the exact lowest band width is
+     1.36 × 10⁻⁶ (about twelve times the weight, the usual prefactor). At one half: 1.2 × 10⁻⁵ and 8.5 × 10⁻⁵.
+     *Picture:* the left panel.
+320. **No hit.** Read as grid sites, every tension is too small (n from 6000 to 4.7 million, almost no shortening); read
+     as radius or width, too large (n from 11 to 207, far too much). The strict windows are a few thousandths of a
+     decade wide; four tensions give about 0.01 hits by chance, and there are none.
+     *Picture:* the right panel.
+321. **What the strength would have to be (looked at after the test, not counted).** Solving for the strength each
+     reading needs gives about 0.29 (band width, grid sites), 0.20 (weight, grid sites), 1.97 (band width, width) and
+     1.48 (weight, width). The one near a number the theory names is 1.97: strength 2 is where round 16's wave blows
+     up. At exactly 2 the band width read as the cell's width gives 688 meetings and misses by +1.0 part per million,
+     about forty-seven measurement errors. This was found by looking, so it is a pointer, not a result.
+
+**Labels.** *Known:* the phase slip and its instanton action in a pendulum or Josephson junction, and the band width
+of the Mathieu problem (standard quantum mechanics); round 81's balance. *Unproven:* that the slip's weight or level is
+the wall tension (this round's reading); one radian per tick as the unit of action (proposed axiom 8, under review); the
+wall mass and its reading as tension (rounds 79 and 81, under review).
+
+**Misses kept.** The test fails at both strengths it named. The near value at strength 2 was found after looking.
+
+**What it could become.** This is the first route in rounds 90 to 94 where the theory sets a small number of the right
+size with nothing put in but the pull's strength: the slip makes walls light by tunnelling, the way a Josephson
+junction's phase slips are rare. Two things would turn it into a test. First, a derivation of which link a wall's
+slip runs through and how the tension follows from it, so the reading isn't picked. Second, a reason the strength at a
+wall differs from the pull's own strength of one; strength 2, the edge where the wave stops riding the grid, is the
+candidate the after-look points to, and testing it fairly would need its reading fixed first.
+
+## Round 95: walls as passing meetings (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 94 found that a whole-turn slip across a link gives the right kind of small number, but its
+reading as a wall tension was picked, and its test failed at the two strengths named. Before any further test, can the
+reading be derived: which link slips, and how does the tension follow from the slip's cost? A working conjecture
+steers it ([intuitions, Dec 22, 2026](../../../../../../../docs/INTUITIONS.md)): walls may not be standing objects
+but passing meetings of cells, existing only in the tick when two cells meet. The plan, fixed first: work out what
+that reading says, using only the theory's pieces; test the strengths once if, and only if, it settles on one
+reading; otherwise stop and say what is missing. No muon number is used in this round.
+
+**What the reading says.**
+- *What keeps the turn between meetings.* Not the wall. Round 72 found the turn is counted round a loop of cells, a
+  whole number no small change can alter, while a single link's phase lives on a circle, where a whole turn and no turn
+  look the same. So the count is kept by the loop, and the wall is only where, in a given tick, the jump of a whole turn
+  shows. That agrees with round 25 (walls can't hold themselves) and round 80 (the wall is not a particle of its own).
+- *Which link slips.* The meeting is axiom 1's combined pick (core results 2.11 and 2.13), which takes the shorter way
+  round. A turn moves from one link to the next exactly when a link's phase difference crosses the half turn, the top of
+  round 94's hump. So the slipping link is fixed: the one at the half turn. The wall moves by hopping link to link.
+- *How often.* Every link meets once per tick (core result 2.11), so the rate is one meeting per link per tick, and the
+  chance a meeting slips is the tunnelling amplitude per tick, Δ, a quarter of round 94's band width W.
+- *What a slip costs.* Meetings lose nothing (core result 2.15), so a slip has no cost of its own: round 94's first
+  reading, the bare weight e^(−S) taken as an energy, is ruled out. What remains is the level the slips make. On a
+  link that can slip, the energy depends on the twist q held across it as (W/2)(1 − cos 2πq), matching to within two parts
+  in a million of W ([wall_meeting.py](wall_meeting.py), [wall_meeting_output.txt](wall_meeting_output.txt)).
+
+**Result. The reading settles three of the four choices but not the last, so no test was run. It fixes what keeps the
+turn (the loop's count), which link slips (the one at the half turn), and that the energy is the level the slips
+make, not their bare weight. It leaves open whether a wall is a link whose slips are blocked, costing W/2, or a link
+holding half a turn of twist, costing W: a factor of two, which round 91's readings turn into a quarter to a factor of
+two in the step count, far more than the bar allows. Round 91's choice of which size of cell counts the tick's meetings is also
+still open. The reading gives no reason for a strength other than the pull's own, one.**
+
+![The energy of a link against the twist it holds, at the pull's own strength, in units of the band width W: a cosine
+from nothing at no twist to W at half a turn; the two dashed lines mark the two wall energies the reading leaves open,
+W/2 for blocked slips and W for a held half twist](figures/wall_meeting.png)
+
+322. **The turn is kept by the loop, not the wall.** A wall is where the whole-turn jump shows in a given tick; it
+     moves by slips at the link whose phase difference crosses the half turn, one meeting per link per tick.
+323. **Meetings lose nothing, so the energy is the slips' level.** The bare weight is ruled out as an energy; the level
+     is (W/2)(1 − cos 2πq) for a held twist q.
+     *Picture:* the curve.
+324. **Two readings remain, a factor of two apart.** Blocked slips (W/2) or a held half twist (W). With round 91's three
+     size readings still open as well, there are six ways left, so by the plan no test was run.
+     *Picture:* the dashed lines.
+
+**What changes in rounds 79 and 81 (both under review).** Round 79's wall inertia, put in by hand, would not be a
+standing mass but the slow hopping of the jump from link to link, with amplitude Δ per tick; round 81's tension would
+keep its form, an energy per area, but its constant would be the slips' level instead of a hand-set number.
+
+**Labels.** *Known:* a slip band (E(q) = E₀ + (W/2)(1 − cos 2πq), tight binding), phase slips in a Josephson
+junction. *Unproven:* that a wall is a passing meeting (a working conjecture); the radian tick as the unit of action
+(proposed axiom 8, under review).
+
+**Misses kept.** The derivation stops one choice short, so the strengths were not tested, strength two included.
+
+**What it could become.** One question settles the wall's energy: between meetings, is a held turn on a link a block
+on slipping or a half twist? The helix lift (round 66) is where to look, since it says how a link's turn is counted
+when the combined pick chooses the shorter way. Once that and round 91's size reading are fixed, the test is one
+number against the muon's bar, at strength one, with nothing chosen.
+
+## Round 96: settling the wall's two open choices (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 95 left two choices before the wall's slip could be tested against the muon: whether a wall is a
+link whose slips are blocked (energy W/2) or a link holding half a turn of twist (energy W), and round 91's choice of
+which size of cell counts the tick's meetings (radius, width or grid sites), six readings in all. Can both be derived
+from the theory's pieces, with no muon number used? The plan, fixed first: argue each from earlier results; test once
+only if both settle.
+
+**The first choice: held half twist, not blocked slips.** The meeting is axiom 1's combined pick (core results 2.11
+and 2.13), which reads a link's turn the shorter way round, so on the helix lift (round 66) a link never holds more
+than half a turn, and a slip is not optional: when a link's twist passes the half turn, the pick reads it the other
+way. A blocked slip would need the pick to take the longer way, which the meeting results rule out, so it is not a
+state the theory has. What the theory has is a link at the edge, holding half a turn, the most a link can hold; that
+is the wall, at energy W per link (round 95's curve at q = 1/2). Caveat kept: this reads round 95's twist q as the
+helix lift's held turn, which is the natural reading but was not proved in Lean.
+
+**The second choice: the radius.** Round 51's tick walks the tip of the cell's hand one arm's length in n equal
+meetings, each one grid step, so n is a length in grid steps, not a count of sites (a volume): grid sites are ruled
+out. The hand of a clock runs from its centre to its rim, so the arm is the cell's radius, not its width: n is the
+balanced radius of round 81. Caveat kept: this rests on round 91's premise that the hand's length is the cell's size.
+
+**The one test.** At the pull's own strength, one, W = 1.36 × 10⁻⁶, the balanced radius is 45.2 grid steps, and the
+muon-to-electron ratio comes out 2024 parts per million low; the tau, 1773.7 MeV, is outside its band. This is a row
+of round 94's table (band width, radius, strength one), so its value was on the page before these choices were
+argued; the arguments above use no muon number, and they pick the row, not the other way round
+([wall_reading.py](wall_reading.py), [wall_reading_output.txt](wall_reading_output.txt)).
+
+**Result. Both choices settle, and the reading they settle on fails: a wall held at half a turn, counted by the
+cell's radius, gives 45 meetings per tick where about 650 are needed, so the slip at the pull's own strength makes
+walls too heavy by a factor of about three thousand in tension. The finite-tick reading of the muon's gap does not
+work through a one-link slip.**
+
+325. **A wall is a link held at half a turn.** The combined pick takes the shorter way, so a link holds at most half a
+     turn and slips can't be blocked; the wall's energy is W per link.
+326. **The tick counts the radius.** A walk of one arm in steps of one grid step is a length, and a clock's hand is a
+     radius.
+327. **The test fails.** 45 meetings per tick, −2024 parts per million; about 650 would be needed, which at this
+     reading needs a tension about 3000 times smaller.
+
+**Labels.** *Known:* tight-binding bands, the instanton action of a pendulum. *Unproven:* that round 95's twist is the
+helix lift's held turn; that the hand's length is the cell's radius (round 91's premise); walls as passing meetings (a
+working conjecture); proposed axiom 8, under review.
+
+**Misses kept.** The derived reading fails by a wide margin. Strength two was not tested: nothing in the derivation
+gives a reason for it.
+
+**What it could become.** The one-link slip is the thinnest wall there is. A wall spread over several links, as a
+whole-turn kink spreads (page 4.4.29.35), slips with a larger action, which is expected to grow with the kink's width (not yet computed),
+and so would be far lighter; that is the next place the needed factor of three thousand could come from, if the
+kink's width can be derived rather than chosen.
+
+## Round 97: how wide is a wall? (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 96 found a wall held across a single link far too heavy for the finite-tick reading of the muon's
+gap. A wall spread over several links might be lighter. What, in the theory, sets how far a whole turn spreads? The
+plan, fixed first: derive the width from the theory's pieces with no muon number used; test once only if the width
+comes out with nothing chosen; if it needs a new number, say what that number would mean and stop.
+
+**A correction to round 96 first.** The combined pick reads a link's turn the shorter way, so a link holds at most
+half a turn, and a whole turn on one link reads as none. The narrowest whole-turn wall is therefore two links, each at
+half a turn, not one. Round 96's choices (a held half turn, the radius) stand, but its wall energy per area doubles,
+which makes the wall heavier and its miss larger; it doesn't rescue the reading.
+
+**The width from the axioms alone.** With only the pull between neighbours (axiom 3c on the circle), a whole turn
+spread evenly over w links costs w · 2s(1 − cos(2π/w)): 8s at two links, 9s at three, then falling as 4π²s/w
+([wall_width.py](wall_width.py), [wall_width_output.txt](wall_width_output.txt)). Nothing pulls back, so the turn
+spreads as far as the loop round it allows. That is page 4.4.29.35's finding seen from the other side: under the
+axioms a whole-turn step breaks up and spreads instead of travelling as a kink.
+
+**What that does to the cell.** A turn spread round a whole cell costs energy falling as one over the cell's size, as
+the electric energy of a spread charge does (round 70), and so does the count's rate in round 81's balance. With both
+falling as one over the size and nothing growing, the balance has no least point: the cell has no size of its own,
+the meetings per tick grow without limit, the tick goes to its full radian, and the rule's gap is untouched.
+
+**What a width would need.** A wall of fixed width needs every clock pulled toward one shared zero, an energy
+h(1 − cos θ) per cell. With it the cheapest whole-turn ramp is about 2π√(s/h) links wide (checked for h from one
+tenth to one thousandth). That pull is exactly what axiom 2 gives up (each cell keeps its own clock), and page
+4.4.29.35 records its price: it screens gravity beyond about 1/√h cells. So the wall's width and gravity's screening
+length would be one number. That settles this route for walls the size of a particle: if one h does
+both jobs, a wall hundreds of grid steps wide would screen gravity beyond a few hundred grid steps, far below any
+particle's size, while gravity is observed to reach across the solar system and beyond. Keeping gravity's reach
+forces h so small that the wall is at least as wide as that reach.
+
+**Result. The width doesn't come out with nothing chosen, so no test was run. Under the axioms a whole turn spreads
+without limit: there is no thin wall, no surface tension, and no balanced cell size, so the finite tick goes to the
+limit and the gap stays. A wall of finite width needs a new number, a pull of every clock toward a shared zero, which
+axiom 2 rules out and which would also screen gravity at the same distance, so for walls the size of a particle it
+is ruled out by gravity's observed reach (if one number does both jobs).**
+
+![Left: the energy of a whole turn against the width it is spread over, with the pull alone; after two to three
+links it falls as one over the width, without end. Right: with a pull toward a shared zero of strength h, the energy
+has a least width near 2π times the root of s over h (dotted lines)](figures/wall_width.png)
+
+328. **The narrowest wall is two links.** A link holds at most half a turn under the combined pick.
+329. **With the pull alone, a turn spreads without limit.** Its energy falls as 4π²s over the width.
+     *Picture:* the left panel.
+330. **So the cell has no size.** Spread energy and the count's rate both fall as one over the size; the balance has
+     no minimum.
+331. **A width needs a shared zero.** Width about 2π√(s/h); the same h screens gravity beyond about 1/√h cells.
+     *Picture:* the right panel.
+
+**Labels.** *Known:* the sine-Gordon and Frenkel–Kontorova kink width, √(pull over pinning); spreading of a phase
+twist without pinning. *Unproven:* walls as passing meetings (a working conjecture); proposed axiom 8, under review.
+
+**Misses kept.** No test: the width needs a new number. Round 96's wall energy was undercounted by two.
+
+**What it could become.** The chase from round 90 ends at a clear fork. A pull toward a shared zero, at the cost of
+one of its axioms, is ruled out for walls the size of a particle, on the assumption that one h sets both the wall's
+width and gravity's screening (it would cut gravity off near the particle's size, against gravity observed across the
+solar system); it could still be looked at if the wall's pull and gravity's screening came from two different
+pieces. Otherwise the muon's gap has to come from somewhere other than a finite tick. Rounds 82 to
+89 and the brainstorm list the other places looked.
+
+## Round 98: what the rule takes as given (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: rounds 82 to 97 looked for something outside the lepton rule that could close the muon's gap. This round
+looks at the rule itself: Koide's ratio of two thirds with a phase of exactly two ninths. Which of the two do the
+measured masses press on, what does the rule take as given, and does the operation give a next term to two ninths of
+its own?
+
+**A side check first.** Muon-catalysed fusion (an established process, not the disputed "cold fusion" in metals) has
+new results: muonic deuterium molecules seen directly by x-ray spectroscopy (Science Advances, 2026) and fusion runs
+in a diamond cell at PSI (preprint). Both use the muon's mass as an input; neither measures it. Even a measurement
+from them would be far coarser than muonium's, which already fixes the muon-to-electron ratio about 360 times more
+finely than the gap, so they can't change the comparison. Looked at; dropped as a test.
+
+**The method, fixed before computing.**
+1. *What the masses allow.* With the general form √m ∝ 1 + c·cos(δ + 2πn/3), Koide's ratio Q = (1 + c²/2)/3, the three
+   measured masses fix Q and δ exactly; report both with their errors (the tau's dominates) and how far each sits from
+   two thirds and two ninths in its own errors. Then, taking Q as exactly two thirds, the phase the electron and muon
+   alone require, with its error, and the tau it then predicts.
+2. *What the rule takes as given.* For each of: Q exactly two thirds, the phase exactly two ninths, the masses being
+   pole masses, the same rule at every energy, say what the theory derives and what it only assumes, citing rounds.
+3. *A next term of the operation's own.* Whether composing the phase's two shares with the operation's cross term, on
+   any dial the theory sets, gives a correction of the size needed, with nothing chosen; if it needs a new number,
+   name it and stop. No scan of candidate numbers.
+Inputs: electron 0.51099895000(15) MeV, muon 105.6583755(23) MeV, tau 1776.93(9) MeV (CODATA 2022 and Particle Data
+Group); the lepton masses are read through quantum electrodynamics (muonium for the muon), labelled unproven here.
+
+**Result. The exact rule is ruled out by all three masses together, not only by the electron and muon. Each input
+on its own sits within half an error of two thirds and two ninths, but that is a projection: the tau's error runs
+along the one line the electron and muon allow, and the exact rule sits off that line by 452 measurement errors, so a
+free tau slides the measured point along the line and never reaches the rule. The data can't say which input is off:
+a ratio lower by 1.4 parts in ten million or a phase lower by 7.9 parts in ten million both land on the line. The
+operation's own next term to two ninths is either nothing or about seventy thousand times too big, so it can't supply
+the correction without a new number.** ([rule_given.py](rule_given.py), [rule_given_output.txt](rule_given_output.txt).)
+
+![The plane of Koide's ratio minus two thirds against the phase minus two ninths, in millionths. The electron and
+muon allow only the dotted line; moving the tau's mass by up to two errors slides the measured point (blue) along that
+same line and never off it. The exact rule (star) sits at the origin, off the line, as the close up shows: the square
+is the phase the electron and muon need with the ratio exact, the diamond the ratio they need with the phase
+exact](figures/rule_given.png)
+
+332. **What the masses allow.** All three, both free: Q = 0.6666645 ± 0.0000051 and phase 0.2222248 ± 0.0000063,
+     each within half an error of two thirds and two ninths taken alone, with the two errors almost perfectly
+     correlated along the electron-muon line. Q exact: the phase from the electron and muon is 0.222222047 ± 0.0000000004,
+     −452 errors from two ninths (relative −7.88 × 10⁻⁷). Phase exact: Q lower by 1.42 × 10⁻⁷. The exact rule gives two
+     different taus, 1776.985 MeV scaled to the electron and 1776.967 MeV scaled to the muon; their 17 keV split is the
+     muon's gap again.
+     *Picture:* the whole figure.
+333. **What a better tau mass could test.** Not the exact rule, which the electron and muon already rule out. The
+     corrected rule, either version, puts the tau near 1776.968 MeV (1776.969 with the phase lowered, 1776.967 with the
+     ratio lowered), against 1776.93 ± 0.09 measured. Testing that needs a tau mass to a few keV; telling the two
+     versions apart needs well under their 2.5 keV difference, about 1 keV, some ninety times better than today.
+334. **What the rule takes as given.**
+     - *Q exactly two thirds:* derived, on the dial-0 reading: the generations' cone by adding gives an eighth of a
+       turn and two thirds (rounds 45, 53, 54, with Lean). Rests on reading the generations as a side pick (axiom 1b).
+     - *Phase exactly two ninths:* derived given one radian per tick: the ninth from the clock-and-shift torus (round
+       49), the two from a meeting's two orders (round 48), the radian from the walk of one arm (round 51). The radian
+       tick itself is proposed axiom 8, under review, and round 51 records it as a forced fit reframed, not removed.
+     - *Pole masses:* assumed; round 82 found running masses no better.
+     - *The same rule at every energy:* assumed; round 84 found no shared scale that works.
+335. **The operation's own next term.** Composing the hop's two shares of a ninth with the operation gives
+     2/9 + k/81. On dial 0, where round 54 puts the generations, k = 0 and two ninths is exact; on a unit dial the
+     correction is about 0.012, some seventy thousand times the 1.75 × 10⁻⁷ needed. The needed size would be a dial of
+     about −1.4 × 10⁻⁵, a nearly flat dial the theory doesn't have; that is the new number, so the round stops there.
+     The tick's own next term, the finite walk, was rounds 90 to 97.
+
+**Labels.** *Known:* Koide's relation and its fit to the measured masses (Koide 1982; the near-exactness of Q is long
+known); the measured masses (read through quantum electrodynamics, unproven here). *Partly derived:* two thirds (dial
+0, with axiom 1b); two ninths (given the radian tick, proposed axiom 8, under review).
+
+**Misses kept.** No next term from the operation fits. The data can't choose between the two inputs. A slip, corrected before this round went anywhere: the first write-up read the half-error agreement of each input alone as the rule passing with all three masses, and listed 1776.985 MeV as a live prediction of the exact rule; both were projections that ignored how the tau's error runs along the electron-muon line.
+
+**What it could become.** Two things are open. A tau mass measured to a few keV (today 90 keV) would test the
+corrected rule, which puts the tau near 1776.968 MeV whichever input is lowered; telling a ratio slightly under two
+thirds from a phase slightly under two ninths would need about 1 keV. And the radian tick, the one input not yet
+derived, is where a small correction to two ninths would have to come from, since the operation's composition gives
+none of the right size.
+
+## Round 99: the radian tick itself (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 98 left the radian tick, proposed axiom 8, as the one input to two ninths not yet derived. Could
+the tick carry the small correction the muon needs, and can one radian per tick be derived at all?
+
+**The method, fixed before computing.** What the tick assumes, with the correction each assumption could give for a
+reason in the theory, its sign and what would set its size; only then a comparison, with all three masses jointly
+(the muon-to-electron and tau-to-electron ratios against their measured errors together), as in round 98's correction.
+- *T1, infinitely many meetings per tick.* A finite count shortens the turn (right sign). Closed by rounds 90, 91 and
+  97; not redone.
+- *T2, the quarter-turn dial.* Derived (round 54); no correction.
+- *T3, the cell and the lab share rulers.* A moving cell's rim, measured on its own rulers, is longer, so a walk of
+  one arm turns less (right sign); size set by a speed. That is round 86's mechanism (it needs about 376 km/s, which
+  nothing sets); not redone.
+- *T4, a sharp phase.* If the cell's phase jitters, the cosine in the mass rule averages to less than its sharp value,
+  which lowers the amplitude and so Koide's ratio (right sign, the ratio fix of round 98). Size set by the jitter; the
+  one jitter the theory has is the ground state of a link (round 94's pendulum, the pull's own strength, one).
+- *T5, moving exactly as much as staying.* Round 53 derives both two thirds (adding) and one radian (compounding) from
+  one principle, moving as much as staying. If the principle holds with a small slack ε, both inputs fall together:
+  the ratio by about 2ε/3 and the phase by ε (relative). The one reason the theory has for the principle is a balance
+  of moving and staying energy (equipartition, exact for a straight-line pull); on the pull's circle, 1 − cos, moving
+  falls slightly short of staying, by an amount set again by the link's ground state at strength one.
+- *The prior question.* Whether one radian per tick can be derived, and whether that derivation brings its own
+  correction: answered from T5.
+- *The joint test.* For T4 and T5 at the pull's own strength: the predicted muon and tau ratios, each in its measured
+  errors, and both together. For T5 with ε left free: the ε the electron and muon need and the tau it then gives.
+
+**Narrowed after the method was committed.** The tick has been looked at many times, so before computing, the
+round was narrowed to the one question earlier rounds left open: can one radian per tick be derived, and does the
+derivation bring its own correction? T4 (a phase jitter) is new but not about the derivation; it is recorded above
+and left for later, not computed.
+
+| Round | What it settled about the tick |
+|---|---|
+| 47 | A clock counting in radians reaches the leptons' phase; nothing in the theory sets its rate |
+| 49 | Given one radian per tick, the ninth follows from the clock-and-shift torus |
+| 50 | The radian tick written as proposed axiom 8 (under review) |
+| 51 | Reworded with no number: a tick walks one arm, which gives one radian; a forced fit reframed, not removed |
+| 53 | One principle, moving as much as staying, gives both two thirds (adding) and one radian (compounding) |
+| 54 | The dial decides which: dial 0 for the generations, the quarter-turn dial for the tick |
+| 64 | No single reading gives both numbers through one route |
+| 86 | Moving rulers (a Thomas turn) give the right sign; need about 376 km/s that nothing sets |
+| 90, 91, 97 | A finite number of meetings per tick: right sign, the count isn't set by the theory |
+
+Left open: why moving should equal staying at all. That is the one new question.
+
+**The derivation tried.** The theory's one reason for moving to equal staying is a balance of the two energies,
+equipartition, which holds exactly for a straight-line pull. The pull lives on a circle, 1 − cos, so in a link's
+ground state moving falls slightly short of staying. Reading the principle's slack that way (a reading, not proved)
+gives one number for both inputs together, with nothing chosen at the pull's own strength
+([tick_balance.py](tick_balance.py), [tick_balance_output.txt](tick_balance_output.txt)).
+
+**Result. One radian per tick can be read as a balance of moving and staying energy, and that reading brings its own
+correction with the right sign for both inputs at once, but about two hundred thousand times too big: at the pull's
+own strength moving falls short of staying by 6.7 parts in a hundred in energy, a slack of 3.4 parts in a hundred in
+length, where the muon needs 1.7 parts in ten million. All three masses together rule it out by a huge margin. Left
+free, the same one-number slack fits the electron and muon with 1.68 × 10⁻⁷ and puts the tau at 1776.967 MeV, but
+then the number is chosen.**
+
+![How far moving falls short of staying in a link's ground state, against the pull's strength, on log scales; at the
+pull's own strength, one, the slack is about three parts in a hundred, falling slowly as the pull stiffens, far above
+the dotted line the muon would need](figures/tick_balance.png)
+
+336. **The table.** Earlier rounds settled what the tick gives and that its rate, count and motion aren't set by the
+     theory; they left open why moving equals staying.
+337. **Equipartition as the reason.** A balance of moving and staying energy gives the principle exactly only for a
+     straight-line pull; on the circle, moving falls short, so a derivation this way can't give exactly one radian.
+338. **Its correction is far too big.** At strength one the length slack is 0.034, about 2 × 10⁵ times the 1.68 × 10⁻⁷
+     the electron and muon need; the joint test fails by millions of errors. A pull stiff enough to bring it down
+     would be a new number.
+     *Picture:* the whole figure.
+
+**Labels.** *Known:* equipartition and the virial theorem, and their failure for a pull that isn't a straight line
+(the pendulum). *Unproven:* reading the principle's slack as the energy balance of a link's ground state (a working
+reading); proposed axiom 8, under review.
+
+**Misses kept.** The derivation's correction misses by about 2 × 10⁵. The method listed a phase jitter (T4), which was
+set aside when the round was narrowed.
+
+**What it could become.** If one radian per tick can't come from an energy balance, the principle "moving as much as
+staying" stands as the axiom's own content, and the tick stays a proposal. What would still decide between the two
+small fixes is a tau mass near 1 keV (round 98). The phase jitter of T4 is the one untested idea left on the list.
+
+## Round 100: is the jitter the helix? (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 99 set aside one untested idea, a small jitter in the phase. A working conjecture answers the
+obvious objection, that a deterministic theory has nothing to jitter: the jitter might be the helix
+([intuitions, Dec 22, 2026](../../../../../../../docs/INTUITIONS.md)), since a helix seen from the side is a perfectly
+regular wobble. Does the theory's own helix give a wobble, and of what size?
+
+**Known before computing.** The trembling motion of the Dirac electron (Schrödinger 1930) has an amplitude of half the
+reduced Compton wavelength at twice the rest-energy frequency, and helical or spinning-particle models of the electron
+read it as a circling at light's speed (Barut and Zanghi 1984; Hestenes 1990). Round 87 tried a helix for light going
+round a loop, to set a Thomas turn; this round asks a different thing, whether a regular wobble of the phase itself
+shifts the mass rule.
+
+**The method, fixed before computing.**
+1. *What a meeting averages.* A meeting reads values (core result 2.13, records are values), so what is averaged over
+   a wobble is a value read linearly: the mass table's hop (round 45), whose three readings are the square roots of the
+   masses. The other choice, averaging the masses themselves, is listed for comparison, not used.
+2. *Which helix.* The one already in the theory: a value's lift carries a turn and a stretch per tick (rounds 66, 67
+   and 72), so its path is a helix whose radius is the arm and whose rise per radian is the stretch, the level.
+3. *Its size.* What the theory sets for the wobble's amplitude, from that helix, with nothing chosen. If nothing sets
+   it, stop there and say so; no fitting.
+4. *Only then,* if the amplitude is set, the comparison with all three masses jointly.
+
+**Result. A regular wobble does just one thing to the rule, and it is in the right direction: read the way a meeting
+reads, linearly, it weakens the cosine and leaves the phase alone, so it lowers Koide's ratio below two thirds, the
+ratio fix of round 98. A wobble of about a thousandth of a radian (9.2 × 10⁻⁴) would close the muon's gap with the
+phase exactly two ninths, and put the tau at 1776.967 MeV. But the theory's own helix gives no wobble when read along
+its axis, since the lift's turn is its own coordinate; read from a frame tilted by the helix's pitch, it wobbles by
+about a quarter of the tilt squared, so the gap would need a pitch of about 3.5 degrees, a rise of about six hundredths
+of an arm per radian. That rise is the held level, a mass in grid units, which the theory doesn't set (rounds 84, 92,
+93). So the round stops there; no comparison was run.** ([helix_wobble.py](helix_wobble.py),
+[helix_wobble_output.txt](helix_wobble_output.txt).)
+
+![Left: a hand turning evenly, read in a frame tilted from its axis, departs from the true turn twice a turn, by an
+amount that grows as the tilt squared; untilted, it doesn't depart at all. Right: the drop in Koide's ratio from a
+wobble against the wobble's size; the electron and muon need the drop at the dotted line, a wobble of about a
+thousandth of a radian](figures/helix_wobble.png)
+
+339. **What a wobble does.** Averaging the hop, or the square roots of the masses, over a wobble of size ε multiplies
+     the cosine's strength by J₀(ε), about 1 − ε²/4, and leaves the phase: Koide's ratio drops by about ε²/6. Averaging
+     the masses themselves would add a term not of Koide's form; meetings read values, so it isn't used.
+     *Picture:* the right panel.
+340. **The size it would need.** ε = 9.2 × 10⁻⁴ radian closes the gap with the phase exactly two ninths; the tau is
+     then 1776.967 MeV. This is fitted, not set.
+341. **The theory's helix and its tilt.** Read along its axis, the lift's helix wobbles not at all. A reader riding
+     the helix sees the hand in a frame tilted by the pitch angle α, and the wobble is α²/4 at twice the turning rate
+     (checked numerically). The gap would need α of about 0.061 radian.
+     *Picture:* the left panel.
+342. **Nothing sets the pitch.** The rise per radian is the held level, a mass in grid units, which is the same
+     missing number as rounds 92 and 93. Not fitted; the round stops.
+     *Correction (Dec 22, 2026):* read as each lepton's own level, the pitch would differ for the electron, muon and
+     tau, giving three different shrinks, while Koide's form needs one strength shared by all three. So this reading
+     can't give the fix at all; only a pitch shared by every cell, a pure angle, could. Round 101 takes that up.
+
+**Labels.** *Known:* the trembling motion of the Dirac electron (Schrödinger 1930) and helical models of it (Barut and
+Zanghi 1984; Hestenes 1990); averaging a cosine over a sine wobble gives J₀. *Unproven:* that the jitter is the helix
+(a working conjecture); that a meeting reads the hand in the frame riding the helix; proposed axiom 8, under review.
+
+**Misses kept.** The helix's pitch isn't set, so the wobble's size isn't either; no test was run. The wobble can only
+lower two thirds, never move the phase.
+
+**What it could become.** The conjecture has a clear shape now: the muon's gap would be the helix's pitch seen from the
+cell, about 3.5 degrees, and the tau would come out at 1776.967 MeV, the ratio fix rather than the phase fix. If the
+theory comes to set a particle's level in grid units (the number rounds 92 and 93 also lack), this becomes a test with
+nothing chosen. Because the wobble moves only the ratio, a tau mass known to about 1 keV would also tell this reading
+apart from the phase fix (1776.969 MeV).
+
+## Round 101: a small helix for time itself (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 100 found that a wobble lowers two thirds the right way, and read its size as the helix's pitch,
+a particle's held level in grid units. A working conjecture changes the picture
+([intuitions, Dec 22, 2026](../../../../../../../docs/INTUITIONS.md)): the helix is time's own, quite small, one helix
+every cell rides. Then its pitch is a pure angle, not a particle's mass. Does that change round 100's reading, and does
+the theory set the angle?
+
+**The method, fixed before computing.**
+1. *Shared or own.* Koide's form has one strength shared by all three leptons, so the fix needs one shrink for all
+   three. Check whether round 100's "pitch = held level" gives one shrink or three.
+2. *Size bound on the own-helix reading.* If the pitch were each lepton's own level at 0.061 per grid step, the grid
+   step would be 0.061 of that lepton's reduced Compton length; compare each with the measured upper limits on lepton
+   size (LEP form-factor limits, about 3 × 10⁻¹⁹ m).
+3. *Candidates for time's pitch as an angle, with their reasons, listed before any comparison.*
+   - *A, light's speed one.* A tick turns the hand one radian, moving its tip one arm; time rises one tick; with a
+     tick and a step equal (light's speed one) and the arm one step, the rise equals the arc: a pitch of 45°.
+   - *B, the cone.* Koide's eighth of a turn, 45°, the generations' own angle (rounds 53, 54); same angle as A.
+   - *C, the slots.* The 15° of the mass table (rounds 35, 45).
+   - *D, the tetrahedral gap.* About 7.36° (round 29), the theory's frustration angle.
+   - *E, the slots minus the phase.* 15° minus 12.73°, about 2.27° (round 42).
+   - *F, the grain.* A walk of n meetings rises about 1/(2n) per radian; n isn't set (rounds 90, 91, 97).
+   Only A and B have a reason as time's pitch; C to E are angles the theory has, with no reason given here to be a
+   pitch; F needs a count. All are scored, and reported with that caveat.
+4. *The joint test.* For each angle, the exact shrink of the cosine (the average of cos of the read-minus-true angle
+   over a turn, round 100's tilted reading), then the muon and tau ratios against their measured errors together;
+   strict bar as in round 90.
+
+**Result. Making the helix time's own fixes the reading but not the size. A pitch shared by every cell gives the
+same shrink to all three leptons, as Koide's form needs, and it fits axiom 2: cells share the helix's shape, not a
+zero, so no clock is pulled to a common reading and round 97's objection about gravity doesn't arise. Reading the pitch
+as each lepton's own level fails twice: it gives three different shrinks, and the grid step it implies would be 17 to
+84 000 times larger than the measured limits on lepton size. But no angle the theory has gives the pitch the electron
+and muon need, about 3.5 degrees: the two with a reason (light's speed one and the cone) give 45 degrees and miss by
+a quarter of the muon's mass; the closest of the others, the slots minus the phase at 2.27 degrees, leaves 8.1 of the
+gap's 9.8 parts per million.** ([time_helix.py](time_helix.py), [time_helix_output.txt](time_helix_output.txt).)
+
+![One minus the cosine's shrink against the pitch of time's helix, on log scales, with the shrink the electron and
+muon need as a dotted line at a pitch of about 3.5 degrees; the theory's angles (A and B at 45 degrees, C at 15,
+D at 7.36, E at 2.27) sit on either side, none on the line](figures/time_helix.png)
+
+343. **Own level: ruled out.** Three leptons, three levels, three shrinks, where Koide's form needs one. And at 0.061
+     per step, the grid step would be 2.4 × 10⁻¹⁴ m for the electron, 1.1 × 10⁻¹⁶ m for the muon and 6.8 × 10⁻¹⁸ m
+     for the tau, against size limits near 3 × 10⁻¹⁹ m (LEP): 84 000, 470 and 17 times too big. A bounding result.
+344. **Time's pitch: one shrink, consistent with axiom 2.** Averaged over a whole turn the shrink doesn't depend on
+     where on the helix a cell starts (checked at four starting points, equal to twelve places). Two cells read
+     together at different points would see a shrink that depends on their offset, but the mass table's hop is
+     within one cell, whose slots ride the same point, so that doesn't enter.
+345. **No angle of the theory's lands.** Light's speed one and the cone (45°): −269 000 parts per million. The slots
+     (15°): −3400. The tetrahedral gap (7.36°): −187. The slots minus the phase (2.27°): +8.1, leaving most of the gap.
+     None meets the bar; the grain needs a count the theory doesn't set.
+     *Picture:* the whole figure.
+
+**Labels.** *Known:* lepton size limits from LEP (form factors, 95% confidence: electron 2.8 × 10⁻¹⁹ m, muon
+2.4 × 10⁻¹⁹ m, tau 4.0 × 10⁻¹⁹ m; Bourilkov 2000, L3 2000, as tabulated in arXiv:2506.02450); reduced Compton
+lengths. *Unproven:* that time has a helix of its own that every cell rides (a working conjecture); proposed axiom 8,
+under review.
+
+**Misses kept.** No angle the theory has gives about 3.5 degrees. The two angles with a reason miss the most.
+
+**What it could become.** The idea now has a precise and testable form: time's helix has one pitch, the same for every
+cell, and the muon's gap says it is about 3.5 degrees, with the tau then at 1776.967 MeV. Nothing in the theory gives
+that angle yet; if a derivation of time's pitch arrives from elsewhere (light's speed is the obvious place, and it
+gives 45 degrees only if the hand's arm is one grid step), it can be checked against this number with nothing chosen.
+
+## Round 102: what could set the size of time's helix? (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 101 found that a helix every cell rides gives the one shared shrink Koide's form needs, and that
+none of the theory's angles gives the pitch the electron and muon would need. This round starts from the other end:
+what kind of thing could fix a helix's pitch at all, given that cells share the helix's shape and each keeps its own
+zero (axiom 2)? A pitch is the helix's rise per radian over its arm; with one tick of rise per radian (axiom 8) it is
+fixed by the arm alone, so the question is what sets the arm, a pure number.
+
+**The method, fixed before computing.** Three kinds of mechanism, each worked through from its reasons; no comparison
+with the pitch the leptons need until each kind is settled.
+1. *A balance.* Two costs already in the theory that pull the arm opposite ways.
+   - *B1, axiom 8's own principle,* a tick moves as much as it stays: arc per tick equal to rise per tick.
+   - *B2, the tick's kept quantity and its floor* (axiom 3c): is there an arm at which the kept quantity per tick is
+     stationary, and what does the floor allow?
+   - *B3, a cell's own balance* (round 81): tension against the count's rate gives a radius (count/(8σ))^(1/3);
+     the theory's tensions are of order one (round 92). Read the arm as that radius.
+   - *In general:* two costs A·R^p and B·R^(−q), with powers from the geometry (area 2, volume 3, rate −1 or −2), give
+     R = (qB/(pA))^(1/(p+q)). Report what ratio B/A each pair of powers would need, and whether the theory has it.
+2. *A fit.* Closures the axioms force.
+   - *F1, the turn closes:* does the hand return after a whole number of ticks?
+   - *F2, the rise lands on the grid* after a whole turn?
+   - *F3, the helix runs along a grid direction:* tan α = p/q for whole numbers; the axioms would have to pick p and q.
+     If they don't, give a bound instead: the smallest denominator whose fraction lies inside the joint test's window.
+     No scan of counts for a match (round 90).
+3. *A leftover.* The pitch as what remains when two exact things don't quite meet, with a reason for each.
+   - *L1, the tetrahedral gap* round an edge, 7.36° (round 29; scored in round 101).
+   - *L2, the slots minus the phase,* 2.27° (round 42; scored in round 101).
+   - *L3, the finite tick:* a tick of n meetings turns n·arctan(1/n), not one radian (round 90); the leftover per tick,
+     1 − n·arctan(1/n), as the pitch. The theory doesn't set n; report which n would be needed and whether it is whole.
+   - *Listed after the needed pitch was known (round 101), so scored but not counted as a test:* L4, a sixth of a turn
+     (round 26's hexagons) minus one radian, about 2.70°; L5, the gap between neighbours on the twelve-around-one
+     icosahedral shell, the angle between neighbouring vertices, arctan 2, minus the 60° that touching would need,
+     about 3.43°: the same frustration as L1, measured round a point instead of round an edge.
+4. *The joint test,* only for what a kind actually fixes: round 101's exact shrink for the tilt, then the muon and
+   tau ratios against their measured errors together; strict bar as in round 90.
+5. *If all three leave it free,* say what kind of statement would fix it, how it could be one plain principle, and
+   what else that principle would predict, so it isn't there only for the muon.
+6. *Added before computing, after two working conjectures (intuitions, Dec 22, 2026): the helix's shape is tied to
+   light's speed and torsion, and it may be a triple or a double helix* (the triple helix is page
+   [4.4.29.1](../../../4_4_29_1__triple-helix/README.md), claims C66 and C67).
+   - *H1, torsion against curvature.* For a helix, torsion over curvature is exactly the pitch's tangent, a pure
+     number. Light's speed fixes the hand's total speed along the strand and leaves the split between going round
+     (curvature) and going along (torsion) free. Ask what in the theory sets that split.
+   - *H2, is the triple helix the three generations?* Three strands a third of a turn apart, read at one height, have
+     the form of the leptons' rule: one shared cosine at three angles a third apart. Check whether they are the same
+     object; say what is new and what only restates rounds 38 onward. If they are, check whether a rigid triple helix
+     forces one shared pitch, and what the reading height (the phase) does as time runs.
+   - *H3, strands that touch.* More strands bring a new kind of reason for a size. Reading: strands one grid step
+     thick, rising one tick per radian with light's speed one; neighbouring strands one step apart along the axis
+     fix the tilt. Double and triple.
+   - *H4, the rope and packing angles (known),* listed with the reading they would match: they assume strands as thick
+     as the helix's arm, touching the axis. Single tight helix 21.8°, close-packed single 18.1°, close-packed double
+     32.5°, tight double 45° (Przybyl and Pierański 2001; Olsen and Bohr 2010), zero-twist double 39.4° and triple
+     42.8° (Bohr and Olsen 2011, the rope-laying angle). Pitch angles measured from the plane of turning, as ours.
+
+**Result. None of the three kinds sets the pitch, and the strands bring one new bound and one new reason. A balance
+built from the theory's own costs gives a steep helix: its only rule on the split between going round and going along,
+axiom 8's moving as much as staying, gives 45 degrees, and the cell balance of round 81 gives 58 to 68 degrees. The
+axioms force no closure, since one radian per tick never repeats. Of the leftovers with a reason, none lands: the
+finite tick would need a tick of 2.2 meetings, which isn't a whole number. The two strand hunches settle two things.
+First, torsion over curvature is the pitch itself, and light's speed bounds the arm: a helix traced in space under one
+radian per tick can never be flatter than 45 degrees. So the 3.5 degrees the electron and muon need can't be a helix in
+space; its arm, about 16.4 ticks, has to lie in the hand's own plane. Second, the leptons' rule is exactly three strands
+a third of a turn apart read at one height, so the triple helix and the three generations are one object. This restates
+rounds 38 onward, but it adds a reason for one shared pitch: a triangle that keeps its shape can't let its strands have
+different pitches. The rope and packing angles, double and triple, are all between 18 and 45 degrees and miss.**
+([helix_size.py](helix_size.py), [helix_size_output.txt](helix_size_output.txt).)
+
+![Left: one minus the cosine's shrink against the pitch of time's helix, with the pitch the electron and muon need as a
+dotted line at 3.48 degrees; the balances (green) and the strand and rope angles (purple) all sit far to the right, the
+leftovers (orange) fall on both sides, and two angles found after the target was known (grey) sit near it. Right: three
+strands a third of a turn apart, drawn as position against height; a line across at two ninths of a radian cuts them at
+the three square roots of the lepton masses](figures/helix_size.png)
+
+346. **The needed pitch, as a size.** 3.4812 degrees (window 3.4792 to 3.4831 at the strict bar), so with one tick of
+     rise per radian the arm is 16.44 ticks. The tau then comes out at 1776.967 MeV.
+347. **Balances give steep helices.** Axiom 8's principle sets torsion equal to curvature: 45 degrees. The kept quantity
+     per tick, arc squared plus rise squared, is least only with no turn at all; axiom 3c's floor bounds the turn per
+     tick (at most half a turn) and picks no value. Round 81's cell balance, with round 92's four tensions, gives radii
+     of 0.40 to 0.63 steps, pitches of 58 to 68 degrees. Two costs going as R^p and R^(−q) balance at the needed arm
+     only if one is 9 × 10³ to 2 × 10⁶ times the other, and the theory's ratios are of order one (round 92).
+     *Picture:* the green point, left.
+348. **No closure is forced.** One radian per tick never returns to its start (π is irrational; the closest return in
+     100 000 ticks misses by 6 × 10⁻⁵ radian, at 710 ticks), and a whole turn rises 2π ticks, never a whole number. A
+     helix along a grid direction has a rational tangent; the axioms pick none, and the simplest is 45 degrees. A bound:
+     no fraction with a denominator under 148 lies in the window (9/148 is the first), and a whole arm misses on both
+     sides (16 steps: −51 errors; 17 steps: +57).
+349. **No leftover with a reason lands.** The tetrahedral gap (7.36°) and the slots minus the phase (2.27°) miss as in
+     round 101. The finite tick's leftover, 1 − n·arctan(1/n), would need n = 2.21 meetings; two meetings give 4.17°
+     (−470 errors), three give 1.99° (+400).
+     *Picture:* the orange points, left.
+350. **After-looks, not counted.** A sixth of a turn minus one radian, 2.70°, misses by +290 errors. The gap on the
+     twelve-around-one icosahedral shell, arctan 2 minus 60°, is 3.435° and misses by +24 errors, the nearest yet; it
+     was listed with the target already known, so it counts as nothing until a reason picks it out from the theory.
+     *Picture:* the grey points, left.
+351. **Torsion and light's speed (H1).** Torsion over curvature equals rise over arm, the pitch's tangent (checked).
+     Light's speed fixes their sum of squares and leaves the split free; axiom 8 is the theory's only rule on it. If the
+     arm is a length in space, one radian per tick moves the tip one arm per tick, so light's speed one keeps the arm to
+     one step or less and the pitch at 45 degrees or more. The needed arm of 16.44 would move the tip at 16 times light's
+     speed. A bounding result: the helix that could close the gap lies in the hand's plane, not in space.
+352. **The triple helix is the generations (H2).** Three strands a third of a turn apart, arm √2 over the offset 1 (the
+     cone of round 53), read at height two ninths, sit exactly at the three square roots of the rule. If the reading
+     height ran with time, one radian per tick, the masses would change every tick (ratios 206.8 and 3477 at the
+     reading, 14.3 and 23.7 one tick later), so the reader must ride with the strands: two ninths is a fixed offset
+     between reader and strand, not a time. Strands with different pitches drift apart in height (by 0.1 after 100
+     radians for a pitch difference of a thousandth), which a triangle that keeps its shape (C66) can't allow. So one
+     shared pitch follows from the triple helix holding together, not only from Koide's form needing it.
+     *Picture:* the right panel.
+353. **Touching strands and ropes (H3, H4).** Strands one step thick, a third or half of 2π ticks apart along the axis,
+     touch at 61.5 degrees (three strands) or 71.4 (two). The rope and packing angles (single tight 21.8°, close-packed
+     18.1°; double close-packed 32.5°, tight 45°, zero-twist 39.4°; triple zero-twist 42.8°) assume strands as thick as
+     the arm and all miss by hundreds of thousands to tens of millions of errors.
+     *Picture:* the purple points, left.
+
+**Labels.** *Known:* π is irrational (Lambert 1761); a helix's torsion over curvature is its pitch's tangent; the
+icosahedral frustration of close packing (Frank 1952); close-packed and tight helices of ideal ropes (Przybyl and
+Pierański 2001; Olsen and Bohr 2010) and the zero-twist rope angles (Bohr and Olsen 2011), all peer reviewed. *Ours:*
+reading the leptons' rule as a triple helix read at one height (a restatement of rounds 38 onward, with C66's rigid
+triangle as a new reason for one pitch); the bound that a spatial helix under one radian per tick is never flatter than
+45 degrees. *Unproven:* that time has a helix every cell rides (a working conjecture); proposed axiom 8, under review.
+
+**Misses kept.** No balance, closure or leftover with a reason gives the pitch. The strand and rope angles miss by
+orders of magnitude. The nearest angle, the icosahedral shell's gap, came after the target and misses at the strict
+bar.
+
+**What it could become.** What's missing now has a precise shape: one pure number, the arm of time's helix in ticks,
+about 16.44, living in the hand's own plane, where light's speed doesn't limit it. A balance can't give it without a
+ratio of thousands, a closure can't give it as a whole or simple number, and a leftover would have to come from the
+theory's own geometry with a reason given in advance. A single plain principle of that last kind could read: *time's
+helix tilts by the angle by which the closest packing of cells around a point fails to close.* It would predict more
+than the muon: the same shrink, about two parts in ten million, on every reading averaged over a turn, and a tau mass of
+1776.967 MeV, which any pitch that closes the muon's gap also gives (the phase fix gives 1776.969), so a tau mass to
+about 1 keV tests the whole family. Before any such principle is drafted, the packing angle would need a reason from
+the axioms, not from its closeness to 3.48 degrees; as it stands it misses by 24 errors.
+
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -5797,7 +6468,7 @@ fillings, and the free-and-bound reading of Koide's cone, with its miss.
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py), [figure_electric_magnetic.py](figure_electric_magnetic.py), [figure_matter_energy.py](figure_matter_energy.py), [figure_packed_cells.py](figure_packed_cells.py), [figure_near_count.py](figure_near_count.py), [figure_settling.py](figure_settling.py), [figure_wall_energy.py](figure_wall_energy.py), [figure_settle.py](figure_settle.py), [figure_membrane.py](figure_membrane.py); round 82's muon gap: [koide_gap.py](koide_gap.py) with its `_output.txt`; round 83's second order: [koide_second_order.py](koide_second_order.py) with its `_output.txt`; round 84's shared scale: [shared_scale.py](shared_scale.py) with its `_output.txt`; round 85's curvature: [curvature_gap.py](curvature_gap.py) with its `_output.txt`; round 86's loop tilt: [loop_tilt.py](loop_tilt.py) with its `_output.txt`; round 87's helix: [helix_tilt.py](helix_tilt.py) with its `_output.txt`; round 88's slow loops: [slow_loops.py](slow_loops.py) with its `_output.txt`; round 89's yearly swing: [yearly_swing.py](yearly_swing.py) with its `_output.txt`; round 90's finite tick: [finite_tick.py](finite_tick.py) with its `_output.txt`; round 91's step readings: [step_count.py](step_count.py) with its `_output.txt`; round 92's wall tension: [wall_tension.py](wall_tension.py) with its `_output.txt`; round 93's small numbers: [small_number.py](small_number.py) with its `_output.txt`; round 81's membrane: [membrane.py](membrane.py) and [membrane_rerun.py](membrane_rerun.py) with their `_output.txt`; round 80's swing: [settle.py](settle.py) and [swing_freq.py](swing_freq.py) with their `_output.txt`; round 79's walls with energy: [wall_energy.py](wall_energy.py) with its `_output.txt`; round 78's settling rule: [settling.py](settling.py) with its `_output.txt`; round 77's test near a count: [near_count.py](near_count.py) with its `_output.txt`; round 76's packed grids: [packed_cells.py](packed_cells.py) with its `_output.txt`; round 75's energy: [matter_energy.py](matter_energy.py) with its `_output.txt`; round 74's counts: [electric_magnetic.py](electric_magnetic.py) with its `_output.txt`; round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py), [figure_electric_magnetic.py](figure_electric_magnetic.py), [figure_matter_energy.py](figure_matter_energy.py), [figure_packed_cells.py](figure_packed_cells.py), [figure_near_count.py](figure_near_count.py), [figure_settling.py](figure_settling.py), [figure_wall_energy.py](figure_wall_energy.py), [figure_settle.py](figure_settle.py), [figure_membrane.py](figure_membrane.py); round 82's muon gap: [koide_gap.py](koide_gap.py) with its `_output.txt`; round 83's second order: [koide_second_order.py](koide_second_order.py) with its `_output.txt`; round 84's shared scale: [shared_scale.py](shared_scale.py) with its `_output.txt`; round 85's curvature: [curvature_gap.py](curvature_gap.py) with its `_output.txt`; round 86's loop tilt: [loop_tilt.py](loop_tilt.py) with its `_output.txt`; round 87's helix: [helix_tilt.py](helix_tilt.py) with its `_output.txt`; round 88's slow loops: [slow_loops.py](slow_loops.py) with its `_output.txt`; round 89's yearly swing: [yearly_swing.py](yearly_swing.py) with its `_output.txt`; round 90's finite tick: [finite_tick.py](finite_tick.py) with its `_output.txt`; round 91's step readings: [step_count.py](step_count.py) with its `_output.txt`; round 92's wall tension: [wall_tension.py](wall_tension.py) with its `_output.txt`; round 93's small numbers: [small_number.py](small_number.py) with its `_output.txt`; round 94's wall slip: [wall_undo.py](wall_undo.py) with its `_output.txt`; round 95's passing walls: [wall_meeting.py](wall_meeting.py) with its `_output.txt`; round 96's one test: [wall_reading.py](wall_reading.py) with its `_output.txt`; round 97's wall width: [wall_width.py](wall_width.py) with its `_output.txt`; round 98's rule: [rule_given.py](rule_given.py) with its `_output.txt`; round 99's tick balance: [tick_balance.py](tick_balance.py) with its `_output.txt`; round 100's helix wobble: [helix_wobble.py](helix_wobble.py) with its `_output.txt`; round 101's time helix: [time_helix.py](time_helix.py) with its `_output.txt`; round 102's helix size: [helix_size.py](helix_size.py) with its `_output.txt`; round 81's membrane: [membrane.py](membrane.py) and [membrane_rerun.py](membrane_rerun.py) with their `_output.txt`; round 80's swing: [settle.py](settle.py) and [swing_freq.py](swing_freq.py) with their `_output.txt`; round 79's walls with energy: [wall_energy.py](wall_energy.py) with its `_output.txt`; round 78's settling rule: [settling.py](settling.py) with its `_output.txt`; round 77's test near a count: [near_count.py](near_count.py) with its `_output.txt`; round 76's packed grids: [packed_cells.py](packed_cells.py) with its `_output.txt`; round 75's energy: [matter_energy.py](matter_energy.py) with its `_output.txt`; round 74's counts: [electric_magnetic.py](electric_magnetic.py) with its `_output.txt`; round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

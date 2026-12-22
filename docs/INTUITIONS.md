@@ -75,6 +75,38 @@ the idea was already in print, so that nobody reads a match with the literature 
   ping-pong argument), so that setting loses no loop on the figure eight; that general fact is credited here, not
   proved.
 
+### A family of topologies, one per dial setting
+
+- *The conjecture:* topology may come in a family, one kind at one setting of the dial and another kind at another.
+- *Context:* the loops work showed that which loops the aggregate can tell apart depends on whether the numbers
+  commute; knots were the next test.
+- *Tried:* colour each arc of a knot diagram; at a crossing the under-arc turns about the over-arc,
+  c = t·a + (1 − t)·b, which is the operation on the dial whose wall sits at b (`crossing_is_circK`). The trefoil's
+  condition is proved both ways (`trefoil_colouring_iff`: two colours exactly when t² − t + 1 = 0). Computed exactly
+  for the trefoil, figure eight, 5₁ and 5₂: two colours exist only at the zeros of the Alexander polynomial
+  (t² − t + 1, t² − 3t + 1, t⁴ − t³ + t² − t + 1, 2t² − 3t + 2); the unknot (polynomial 1) has none.
+- *How it came out:* for the knots whose polynomial is quadratic, the polynomial is the operation's own number system
+  ε² = kε − d with determinant dial d = 1 and trace dial k equal to the middle coefficient over the end one. The wall
+  k² = 4d sorts them as in [1.8.2](../topics/1__dials/1_8_2__entropy-topology/README.md), item 3: the trefoil
+  (k = 1) and 5₂ (k = 3/2) are elliptic, their settings turns on the unit circle; the figure eight (k = 3) is
+  hyperbolic, its settings two real stretches. 5₁'s settings are tenth roots of unity, on the circle. Misses: this
+  sees nothing of a knot with Alexander polynomial 1 (some nontrivial knots have it), and knots with equal
+  polynomials, such as the square and granny knots, are not told apart.
+- *Known:* colourings by affine maps and their link to the Alexander polynomial are classical, and for fibred knots of
+  genus one the polynomial is the characteristic polynomial of the monodromy, whose kind (periodic for the trefoil,
+  Anosov for the figure eight) matches the elliptic/hyperbolic split; the dial reading is a reframing.
+- *Longer knots (method and list fixed first):* every knot polynomial reads the same both ways, so it is t^n times a
+  polynomial P in the trace s = t + 1/t (Lean, one proof for every length: `palindromePoly_eq_trace`, with each side
+  read by the Lucas sequence of the trace, `pow_add_pow_eq_trace_lucas`). Each zero of P is one setting of the trace dial with d = 1. For every prime knot up to seven
+  crossings, counted exactly: settings with |s| < 2 are turns on the circle, |s| > 2 real stretches, and non-real s
+  neither. 5₁, 7₁, 7₃, 7₅ have only turns (two, three, two, two); 4₁ and 6₁ only stretches; 6₂ and 7₆ one of each;
+  6₃ and 7₇ have a pair of settings that are neither (s² − 3s + 3 and s² − 5s + 7 have no real zero). No setting
+  falls on the wall |s| = 2: the walls are the polynomial's values at t = 1 and t = −1 (`traceForm_two`,
+  `palindromePoly_neg_one`), which for a knot are ±1 and an odd number (known facts about knots). The settings are
+  computed exactly, not proved; the knot colourings and the Alexander polynomial are known math, and the dial reading
+  is what the operation adds. The pairs that are neither (6₃, 7₇) are recorded as a lead. The Conway knot (polynomial 1)
+  has no settings at all.
+
 ## Dec 20, 2026
 
 ### Leptons on the surface of a sphere
@@ -130,6 +162,11 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Round 91, the step count from the cell:* every reading of a step that needs no hand-set number (neighbours, parts) gives far too few meetings, closure picks only one meeting per tick, and the readings by cell size can give any count because the size follows the wall tension, still set by hand; so the muon's gap, if the finite tick is right, is a statement about the wall tension in grid units.
 - *Round 92, setting the wall tension:* every tension read from a single wall cell (mirror, sixth turn, one link, or the cell's own lightest level) is of order one in grid units, giving cells about one step across; the finite-tick reading of the muon gap needs a wall at least six hundred times lighter, a small number the theory doesn't have yet.
 - *Round 93, small numbers from the theory itself:* tunnelling by whole turns, powers of the theory's counts and the tetrahedral gap all make numbers far below one, so the theory isn't short of small numbers; none of 43 instances gives the wall tension the muon would need (nearest: one over 35 squared, twelve measurement errors off). Tunnelling is the mechanism with a reason behind it, if a wall's action can be derived.
+- *Round 94, the cost of undoing a wall:* a whole-turn slip across one link, from axiom 3c's kept quantity, has action sixteen times the square root of the pull's strength, giving wall tensions of one ten-millionth to one ten-thousandth with nothing else chosen, the right kind of small number; none meets the muon's bar at the two strengths tested. Found after looking, not counted: at strength two, where round 16's wave blows up, one reading misses by only one part per million, about forty-seven measurement errors.
+- *Round 95, walls as passing meetings (a working conjecture, Dec 22, 2026):* walls may not be standing objects but meetings of cells that exist only in the tick when two cells meet. Context: rounds 25 and 80 (walls can't hold themselves and aren't particles of their own) and round 94's slips, which come and go. Tried: read through the meeting results, it fixes what keeps the turn (the loop's count), which link slips (the one at the half turn) and that the wall's energy is the level its slips make; it leaves a factor of two open (blocked slips or a held half twist), so no test was run yet. Slip bands are known physics (tight binding, Josephson phase slips); the reading of walls this way is ours. Round 96 settled both open choices (a wall is a link held at half a turn, and the tick counts the cell's radius); the reading they pick fails, 45 meetings per tick where about 650 are needed, so a one-link wall is too heavy and a wider wall is the next place to look. Round 97: under the axioms a whole turn spreads without limit, so there is no thin wall and no balanced cell size; a wall of fixed width needs a pull toward a shared zero, which axiom 2 gives up and which would screen gravity at the same distance, so, if one number does both jobs, particle-sized walls are ruled out by gravity's observed reach.
+- *Round 100, the jitter as the helix (a working conjecture, Dec 22, 2026):* a small jitter in the phase, which round 99 left untested, may be the theory's helix seen from the side, a regular wobble rather than noise, so a deterministic theory could still have one. Context: the helix lift (turn plus stretch per tick) is already in the theory; the trembling motion of the Dirac electron and helical models of it are known. Tried: a regular wobble, read as a meeting reads, lowers two thirds and leaves the phase (the right direction); about a thousandth of a radian would close the gap. The theory's helix wobbles only when read from a frame tilted by its pitch, and the pitch (a mass in grid units) isn't set, so no test yet.
+- *Round 101, a small helix for time (a working conjecture, Dec 22, 2026):* the helix is time's own and quite small, one helix every cell rides, so its pitch would be a pure angle shared by all particles, not any one particle's mass. Context: round 100 read the pitch as a particle's level, which nothing sets. A shared time would also explain why all three leptons see the same wobble. Tried: a shared pitch gives one shrink and fits axiom 2 (cells share the helix's shape, not a zero); a particle's own level fails (three shrinks, and grid steps far above lepton size limits); no angle the theory has gives the needed 3.5 degrees.
+- *Round 102, the helix's shape from light's speed and torsion, and two or three strands (working conjectures, Dec 22, 2026):* the shape of time's helix may be tied to light's speed and torsion, and the helix may be a triple helix (an earlier idea, page 4.4.29.1) or a double one. Context: round 101 left the helix's size unset. Tried: torsion over curvature is the pitch, and light's speed bounds a helix in space to 45 degrees or steeper, so the needed 3.5 degrees would have to lie in the hand's own plane; the leptons' rule is exactly a triple helix read at one height, and a rigid triple helix forces one shared pitch; touching strands and the known rope angles are all far too steep. Rope and packing angles are known; the readings are ours.
 - *Known:* Koide's 2/3 as a 45° angle is known (Foot 1994); the equal-parts reading and the table comparison are ours.
 
 ### Number systems with three at the core

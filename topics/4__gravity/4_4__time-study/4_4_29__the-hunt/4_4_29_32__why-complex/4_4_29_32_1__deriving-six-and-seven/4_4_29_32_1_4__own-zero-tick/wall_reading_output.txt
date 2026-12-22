@@ -1,0 +1,5 @@
+strength 1.0: wall energy W = 1.355118e-06 per link (tension, grid units)
+balanced radius = steps per tick n = 45.183
+muon-to-electron ratio minus measured: -2023.79 ppm (bar 0.0222); tau 1773.69 MeV
+passes: False
+note: this is row '(b) band width, radius, s = 1' of round 94's table, already computed there

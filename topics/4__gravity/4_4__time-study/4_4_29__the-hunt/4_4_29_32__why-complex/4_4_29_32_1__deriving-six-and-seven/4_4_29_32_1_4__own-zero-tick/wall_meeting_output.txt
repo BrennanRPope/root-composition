@@ -1,0 +1,3 @@
+strength 1.0: lowest band from 0.4838325328 to 0.4838338880, width W = 1.3551e-06
+  shape check: E(q) - E(0) against (W/2)(1 - cos 2 pi q), largest gap 2.37e-12
+  blocked slips cost W/2 = 6.7756e-07; a held half twist costs W = 1.3551e-06: two readings, a factor of two apart

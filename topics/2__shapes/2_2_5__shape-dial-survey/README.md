@@ -2649,6 +2649,18 @@ meets the Kummer leash's range (shaded) with a little overlap.
   has to take over, as planned. Its true margin there is small (0.06 at p = 1.3, 0.014 at p = 1.1), because the far
   end's wave, of size p^(1−p) next to the centre's 1, turns all the way round as s grows.
 
+  ![The path pinned by boxes](figures/fig62-lee-yang-bent-ray-boxes.png)
+
+  *Figure 62.* The steepest path at p = a = 2 and s = 2.41, the worst s, traced (solid) with the hand boxes at nine
+  values of σ on each leg. Dashed: the straight ray it would be with q = 0. With the bend bounded over each box, only
+  the boxes nearest the saddle are visibly wide; further out they shrink onto the path.
+
+- *Where this leaves Lee–Yang.* With the Kummer leash for 1 < p ≤ 4 and this chain for p ≥ 4, the two pieces
+  cover every p numerically, meeting at p = 4 (where the first complex corner reaches the strip). Both still need
+  their numerical steps made rigorous: here, the integrals of the explicit bounds (quadrature at sampled s) and
+  Re ū > 0 (checked, not proved). The Dec 10 work already turned the chain's integrals into finite sums (p ≥ 50)
+  and single formulas (p ≥ 300); doing the same around ū is the next step toward Lean.
+
   **Two circles, and the corner that beats them (Dec 17, later).** Since the far end's wave is what keeps the size
   bound from going lower, the next try moved it into the centre. Cut F exactly at its two ends (the split of
   [`ends_split.py`](ends_split.py)): F = Far + Near. Then F is not 0 if either of two circles keeps 0 out: the circle
@@ -2723,24 +2735,222 @@ meets the Kummer leash's range (shaded) with a little overlap.
 
   *Figure 64.* Dots: the lift Im S / h(p) of the k-th zero (k = 1, 2, 5, 20) against p, with a = p. Lines: the floor
   c(k, p) for the same k. Every dot sits above its line; the two meet as k grows, and both tend to 1.
-  ![The path pinned by boxes](figures/fig62-lee-yang-bent-ray-boxes.png)
 
-  *Figure 62.* The steepest path at p = a = 2 and s = 2.41, the worst s, traced (solid) with the hand boxes at nine
-  values of σ on each leg. Dashed: the straight ray it would be with q = 0. With the bend bounded over each box, only
-  the boxes nearest the saddle are visibly wide; further out they shrink onto the path.
+  **The floor proved at p = 1, for every wave at once (Dec 22).** Three steps ([`corner_floor.py`](corner_floor.py),
+  CF3 to CF6). First an exact identity: turning each end's path onto a ray writes each end wave as its leading term
+  times an average over a Gamma(p) weight, of w_N(y)^(p−1) at the near end and w_F(y)^(p−1) at the far end, with
+  w_N(y) = (1 + iy)·((1 + iy)^p − 1)/(ipy) and w_F(y) = 1 − (iy)^p. The leading terms differ in size by exactly
+  p^(p−1), so at every zero Im S = h(p) + (ln|n| − ln|φ|)/p, where n and φ are the two averages (CF3, checked at the
+  zeros to 12 digits). Second, at p = 1 the two factors are mirror images, 1 + iy and 1 − iy, so the first-order
+  parts cancel and the lift comes out in closed form:
+  c_k = 1 + σ∫₀^∞ G₀(y) e^(−σy) dy with σ = 2πk and G₀(y) = arctan(y)/y + ½ln(1 + y²) − 1 − (πy/2 + y² ln y)/(1 + y²).
+  It reproduces every value CZ2 got by numerical differentiation (0.827019 at k = 1). Third, the floor: G₀(y) + πy/2
+  splits into two pieces that are positive for every y. One is A(y), with y·A(y) the area under ln|1 + it| from 0
+  to y. The other is B(y) = y²(πy/2 − ln y)/(1 + y²), positive because πy/2 − ln y is never below 1 + ln(π/2). The
+  πy/2 averages to exactly 1/(4k), so c_k ≥ 1 − 1/(4k) for every k, with the gap σ∫(A + B)e^(−σy) dy. In
+  particular c_k ≥ 3/4 > 0 for every wave, which was the open step at the corner. For p > 1, two one-line
+  inequalities (|φ| at most the average of |w_F|^(p−1), and |n| at least its real part) turn the identity into a
+  single margin Q whose sign gives the floor. Q is positive from p = 1.01 to 1.6 at every k tried and grows with k
+  (CF6). It turns negative near p = 1.7, where the triangle inequality throws away the far end's phase (kept miss).
+  The corner only needs p up to 1.08, where the two circles take over. The constructed path reading: the near end's
+  factor ((1 + iy)^p − 1)/(ipy) is exactly a chain of p bent steps of iy (the aggregate of a = iy at dial k = 1) over
+  their straight length, and the piece A is the average log-stretch ln|1 + it| of those steps; it gave the picture of
+  the near end's sign, not a new tool, and it did not reach the far end, 1 − (iy)^p, or the remainder (kept miss).
+  What is proved: CF5 on paper, for every k, in the limit p → 1. What is not yet: Q ≥ 0 by hand for 1 < p ≤ 1.08
+  (moment bounds in closed form are the next step), the zero's small tilt off the real axis (CF6 uses real σ), one
+  zero per wave, and zeros from far out. Known vs new: the endpoint expansions are classical; the identity, the
+  closed form of c_k and the two-piece proof are worked out here, novelty unsure.
+  ![Why the floor holds](figures/fig65-lee-yang-floor-proof.png)
 
-- *Where this leaves Lee–Yang.* With the Kummer leash for 1 < p ≤ 4 and this chain for p ≥ 4, the two pieces
-  cover every p numerically, meeting at p = 4 (where the first complex corner reaches the strip). Both still need
-  their numerical steps made rigorous: here, the integrals of the explicit bounds (quadrature at sampled s) and
-  Re ū > 0 (checked, not proved). The Dec 10 work already turned the chain's integrals into finite sums (p ≥ 50)
-  and single formulas (p ≥ 300); doing the same around ū is the next step toward Lean.
+  *Figure 65.* Left: the two pieces A(y) and B(y) of the p = 1 floor proof, both positive for every y (log scales);
+  their average under the weight σe^(−σy) is how far c_k sits above 1 − 1/(4k). Right: the margin Q of the simple
+  bound for p > 1, scaled by δ²/σ², for k = 1, 5 and 40; positive across the corner (shaded) and out to about
+  p = 1.7, where it turns negative.
+
+  **No zero on the line for 1 < p ≤ 1.618: the corner closed, up to two pointwise inequalities (Dec 22, later).**
+  The floor asks where each zero sits. The corner only needs less: that no zero sits on the real line for p just
+  above 1, since c_k > 0 already sends every zero to the same side as p leaves 1, and a zero can't get back without
+  crossing the line. On the line the same identity is simpler: at a real zero, ln|n| − ln|φ| = −(p − 1) ln p exactly,
+  and there is no tilt to worry about. Two pointwise facts about the two ends' factors, for every t > 0 (CF7):
+  (i) Re w_N(t)^(p−1) ≥ 1, and (ii) H(t) = Re w_N(t)^(p−1) − (1 + 2c·t^p + t^(2p))^((p−1)/2) + (p − 1)c·t^p ≥ 0 with
+  c = sin(π(p − 1)/2). Averaged under the Gamma weight, they give ln|n| − ln|φ| ≥ −(p − 1)c·Γ(2p)/(Γ(p)σ^p), which
+  beats −(p − 1) ln p as soon as σ = ps passes a point σ*(p) near π/2 (at most 2.64). Below that, ps ≤ π, the first
+  half-turn fact (proved by hand above) already rules out zeros. So F has no real zero for any s, with one argument
+  for every s and every wave, from p = 1 up to the golden ratio 1.618; that reaches well past 1.08, where the two
+  circles take over. Both pointwise facts are checked on a grid (t from 10⁻⁶ to 10⁸, 67 values of p), not yet proved
+  by hand. Each has a named edge, kept as a miss: (i) fails past the golden ratio, where (p − 1)p > 1 lets the near
+  factor's power turn past a right angle far out; (ii) fails past p = 5/3 near t = 0, where its t² coefficient
+  (2 − 3δ)(δ + 2)(δ + 3)/(24δ), δ = p − 1, turns negative. Still open: (i) and (ii) by hand, and that no zero arrives
+  from far out (the identity gives Im S → h(p) > 0 far out, which needs its error bounded). With those, the corner is
+  closed, and the separate per-wave count is no longer needed. Known vs new: the half-turn fact and the endpoint
+  expansions are classical tools; this reduction to two pointwise inequalities is worked out here, novelty unsure.
+  ![The pointwise inequality behind the line](figures/fig66-lee-yang-line-free.png)
+
+  *Figure 66.* The pointwise function H(t), scaled by δ²t²/(1 + t), for p = 1.01, 1.08, 1.3 and 1.6 (solid, all
+  positive) and p = 1.7 (dashed), which dips below zero near t = 0, past p = 5/3.
+
+  **The two pointwise facts by hand (Dec 22, later; CF8).** Written in the angle β = arctan t of the near end's first
+  step, everything about the near factor is a turn and a stretch. Its turn lies between 0 and pβ, because q averages
+  steps whose turns lie between 0 and (p − 1)β. Its log-stretch is at least ln(cos((p − 1)β/2)/cos β), because each
+  step is at least 1 long and 1 + t² = sec²β. With three textbook inequalities that gives (i) by hand for every
+  1 < p ≤ 1.3618 (the condition (1 − δ²/π)(1 − δ²p²π²/8) ≥ δp², worst at β = π/2). For (ii), its leading part as
+  p → 1 is H₂(t) = A(t) + B(t) − arctan(t)²/2, and B − β²/2 ≥ (1 + ln(π/2) − π²/8)·sin²β = 0.218·sin²β by Jordan's
+  inequality β ≤ (π/2)·sin β (the sine arc lies above its chord): proved by hand for every t. Five textbook
+  inequalities turn the rest of (ii) into one elementary inequality G(t, p) ≥ 0 whose limit is H₂; it holds on the
+  grid up to p = 1.39, not yet by hand. So (i) is proved across the corner and well past it; (ii) is proved at
+  leading order, and its remainder is the one open step at the corner, besides zeros from far out.
+
+  **(ii) by hand too: the corner closed by hand up to p = 1.2, apart from zeros from far out (Dec 22, later; CF9).**
+  The same turn and stretch facts, plus Bernoulli's inequality and one concavity, give H ≥ δ²K for an elementary K.
+  Every piece of K moves the wrong way as p grows (for t ≥ 1 after dividing by t^(p−1), since t^p itself rises there),
+  so K ≥ 0 for every p ≤ 1.2 follows from p = 1.2 alone. That check
+  splits once, at the first step's eighth turn β = π/4 (t = 1), where the two ends of the step's turn need different
+  one-line bounds. Below it, K's worst point has a closed form and leaves 1.2098 against 0.9941. Above it, K comes down
+  to a quadratic whose top is 1.2830 against 1.3906. So, on paper, F has no real zero for 1 < p ≤ 1.2, for every s,
+  and that overlaps the two circles from 1.08 on. With c_k > 0, the zeros at the corner leave the line upward and
+  cannot come back. What is still open at the corner: that no zero arrives from far out, and the circles themselves,
+  which are numerical.
+
+  **No zero from far out: the whole closed lower half-plane, for 1 < p ≤ 1.2 (Dec 22, later; CF10).** The zeros are
+  symmetric under s → −s̄, so take Re s ≥ 0. Where Re(ps) ≤ π the half-turn fact already rules out zeros at every
+  height. Further out, turning each end's ray by the angle of ps makes the two averages honest Gamma averages again,
+  and a zero needs (p − 1) ln p + ln|n| − ln|φ| + |ps|·sin η = 0, with η the angle below the line. Within an eighth
+  turn of the line this is the real-line quantity (positive, by the corner proof) plus |ps| sin η, minus how much
+  ln|n/φ| can change along the arc; that change is at most |ps|·η times a derivative bound of about 0.09, against
+  the 0.90 that sin η supplies (Jordan's inequality again). Further below, the far wave's e^(−|ps|/√2) wins outright
+  over simple size bounds for n and φ. So, for 1 < p ≤ 1.2, F has no zero with Im s ≤ 0, and G has only real zeros:
+  the theorem itself at those p, by one argument, with c_k > 0 no longer needed for the logic, only for the
+  picture. Status: proved on paper; the derivative constant is now bounded by hand too, 0.478 against 0.900 (CF10).
+  Open: stretching both pointwise facts from 1.2
+  to 1.33, where the hand-located size bound starts, so the circles can drop out (keeping the near end's A term
+  reaches about 1.38 numerically).
+
+#### The rule for 1 < p ≤ 6/5, one proof from start to finish (Dec 22)
+
+This collects the argument above in one place so it can be checked without the numbered notes. Fix 1 < p ≤ 6/5,
+a = p and δ = p − 1, so 0 < δ ≤ 1/5.
+
+*Claim.* G(s) = ∫₀¹ (1 − xᵖ)^p cos(sx) dx has only real zeros.
+
+*Reduction.* Let X have density g(x) = p²x^(p−1)(1 − xᵖ)^δ on (0, 1) (it integrates to 1) and F(w) = E[e^(iwX)].
+One integration by parts gives s·G(s) = Im F(s) exactly on the real line, and s·G(s) = (F(s) − F(−s))/(2i) for
+every complex s. It is enough that F has no zero with Im w ≤ 0. F has exponential type and is bounded on the real
+line, and X fills (0, 1), so F's product formula is F(w) = C·e^(iw/2)·lim ∏(1 − w/w_k), with 1/2 the midpoint of
+X's range. If every zero w_k lies above the line, then for Im w < 0 each factor has |1 − w/w_k| > |1 − w̄/w_k|, and
+|e^(iw/2)| > |e^(iw̄/2)|. So |F(w)| > |F(w̄)| = |F(−w)|, and a zero of G off the real line, which would need
+|F(s)| = |F(−s)|, is impossible. G(0) > 0, so the factor s adds nothing. This is the Hermite–Biehler theorem in the
+form for functions of exponential type. Its growth condition, that F grows at least as fast downward as upward, is
+met here: the indicator is 1 downward and 0 upward. Since g is real, F(−w̄) is the conjugate of F(w), so it is
+enough to take Re w ≥ 0.
+
+*Step 1, the first half-turn.* Write w = u − iv with v ≥ 0. Then Im F(w) = E[e^(vX) sin(uX)] > 0 for 0 < u ≤ π,
+because 0 < uX < π, and F(−iv) = E[e^(vX)] > 0. So there is no zero with 0 ≤ Re w ≤ π.
+
+*Step 2, the two ends.* For Re w > 0, move the path [0, 1] onto the two vertical rays x = iy and x = 1 + iy (y ≥ 0).
+Cauchy's theorem allows this. For Im x > 0, xᵖ is never real and at least 1, because its angle lies in (0, pπ) and
+is 0 only on the real line, so 1 − xᵖ stays off the cut of its δ-power and g is one continued function on the
+upper half-plane (p < 2). The weight is integrable at both ends, and the far arcs vanish since Re w > 0. Factor each end's weight around its leading power,
+g(iy) = p²(iy)^(p−1)·w_F(y)^δ and g(1 + iy) = p²(−ipy)^δ·w_N(y)^δ, with w_F(y) = 1 − (iy)^p and
+w_N(y) = (1 + iy)·((1 + iy)^p − 1)/(ipy). Using ∫₀^∞ y^(p−1) e^(−wy) dy = Γ(p) w^(−p), F becomes the sum of two
+terms whose sizes have ratio e^(−Im w)·p^δ·|n|/|φ|. Here n and φ are the averages of w_N^δ and w_F^δ over a
+Gamma(p) variable Y with rate w. If w = r·e^(−iη) with 0 ≤ η < π/2, turning the variable to Y = T·e^(iη) makes
+these honest averages over T ~ Gamma(p, rate r), of the two factors continued along the ray at angle η. The turn
+is allowed: the far factor keeps real part at least 1 on the ray, and the near factor vanishes only at y = i, which
+needs η = π/2. Near η = π/2 the near factor's turn passes π, so its δ-power is the continued one, not the
+principal one. So F(w) = 0
+needs
+
+  M(w) = δ ln p + ln|n| − ln|φ| + r sin η = 0.
+
+*Step 3, two facts about the factors.* For y on the ray at angle η ≤ π/4, write a = iy. The near factor's turn
+lies between 0 and p times that of 1 + a. Its stretch lies between (cos η)^p cos(3πδ/8) and (1 + |y|)^p, because
+w_N = (1 + a)·q with q the average over u ∈ [0, 1] of (1 + ua)^δ, each of length at least cos η, with turns in a
+range of width below 3πδ/4. The far factor 1 − (iy)^p has real part at least 1. On the real line (η = 0), with
+β = arctan t, the stretch bound improves to ln|w_N| ≥ ln(cos(δβ/2)/cos β) ≥ 0.
+
+*Step 4, the real line.* Let c = sin(πδ/2). For every t > 0:
+(i) Re w_N(t)^δ ≥ 1, and
+(ii) Re w_N(t)^δ − (1 + 2c·t^p + t^(2p))^(δ/2) + δc·t^p ≥ 0.
+(i): the near factor's turn is at most pβ, so Re w_N^δ ≥ |w_N|^δ·cos(δpβ), with δpβ < π/2. By Step 3,
+e^x ≥ 1 + x, −ln cos β ≥ β²/2 (tan u ≥ u) and −ln cos y ≤ (2/π)y² for y ≤ π/4 (tan below its chord),
+|w_N|^δ ≥ 1 + (δβ²/2)(1 − δ²/π); and cos(δpβ) ≥ 1 − δ²p²β²/2. The product is at least 1 once
+(1 − δ²/π)(1 − δ²p²β²/2) ≥ δp², worst at β = π/2, which holds up to p = 1.3618.
+
+(ii): with κ = p²/2 + δ/(2π) and a = (c/δ)(1 − δ/2), three bounds:
+- Re w_N^δ ≥ sec^δβ·cos^δ(δβ/2)·cos(δpβ) ≥ sec^δβ·(1 − δ²β²κ);
+- |w_F|² = sec²β·(1 + X) with X = 2c·t^p·cos²β + sin²β·(t^(2δ) − 1) > −1, so Bernoulli gives
+  |w_F|^δ ≤ sec^δβ·(1 + δX/2);
+- 1 − cos^(2−δ)β ≥ (1 − δ/2)·sin²β (Bernoulli again).
+Together they give H ≥ δ²K with K = a·t^p·sin²β − sec^δβ·[sin²β·(t^(2δ) − 1)/(2δ) + β²κ]. K ≥ 0 is then checked
+in two reduced forms, split at the first step's eighth turn t = 1:
+- t ≤ 1: divide by sin²β and use sec^δβ ≤ 2^(δ/2) and β/sin β ≤ π/(2√2). It is enough that
+  a·t^(1+δ) + (1 − t^(2δ))/(2δ) ≥ 2^(δ/2)·(π²/8)·κ. The left side falls and the right side rises as δ grows, so
+  δ = 1/5 decides it. There the left side's one minimum, at t* = (a(1 + δ))^(−1/(1−δ)), is 1.2098, against 0.9941.
+- t ≥ 1: divide by t^δ, use (1 + 1/t²)^(δ/2) ≤ 2^(δ/2), t^(2δ) − 1 ≤ 2δ(t − 1), β ≤ (π/4)(2 − s) with s = 1/t
+  (arctan below its chord), and (2 − s)²(1 + s²) ≤ 4 − 2s on [0, 1] (the difference is s(1 − s)²(2 − s)). It is
+  enough that a ≥ 2^(δ/2)·(1 + (4m − 1)²/(8m)), m = κπ²/16. The left side falls with δ and the right side rises
+  (tested before the quadratic's top is taken). At δ = 1/5 it is 1.3906 against 1.2830.
+
+Averaging: let A = E|w_F|^δ and ε = δc·E[T^p] = δc·Γ(2p)/(Γ(p)·r^p). Averaging (i) gives Re n ≥ 1 and averaging
+(ii) gives A ≤ Re n + ε, so ln A − ln Re n ≤ ln(1 + ε/Re n) ≤ ε. Both facts are needed. With |φ| ≤ A and
+|n| ≥ Re n,
+
+  ln|n| − ln|φ| ≥ −δc·Γ(2p)/(Γ(p)·r^p).
+
+At r ≥ π this is more than −δ ln p, because c·Γ(2p)/(Γ(p)·π^p·ln p) ≤ 0.82 < 1 (with c ≤ πδ/2,
+ln p ≥ δ/p and Γ(2p)/Γ(p) ≤ Γ(12/5)/Γ(6/5); the true largest value is 0.581). So M > 0 on the real ray r ≥ π.
+
+*Step 5, just below the line (0 < η ≤ π/4).* Let Λ = ln n − ln φ, analytic there because |n| ≥ 0.7726 and
+|φ| ≥ 0.9511 (from Step 3's turns; the far factor's real part is at least 1). Write W_N = w_N^δ and W_F = w_F^δ.
+Differentiating the average gives n′ = E[(p − rT)(W_N − 1)]/w, since E[p − rT] = 0, and the same for φ.
+Cauchy–Schwarz with E(p − rT)² = p then gives |Λ′| ≤ (√p/r)(‖W_N − 1‖/|n| + ‖W_F − 1‖/|φ|), norms in mean square.
+- Near end: |W_N − 1| ≤ δ|ln w_N|·e^(δ|ln w_N|) and, by Step 3, |ln w_N| ≤ (1 + √2)p·t + 0.444. The Gamma moments
+  E[T^k e^(cT)], finite since c = 2δ(1 + √2)p ≤ 1.16 < π, give ‖W_N − 1‖ ≤ 0.783.
+- Far end: write the bound out, because |ln w_F| ≤ 2t^p alone inside an exponential would have an infinite
+  average. Instead, the exponential's size is the stretch itself: |w_F| ≤ 1 + t^p and the turn is at most π/2,
+  so e^(2δ|ln w_F|) ≤ (1 + t^p)^(2δ)·e^(δπ) ≤ (1 + 2δt^p)·e^(δπ). That gives
+  E|W_F − 1|² ≤ 4δ²·e^(δπ)·(E[T^(2p)] + 2δ·E[T^(3p)]), so ‖W_F − 1‖ ≤ 0.340.
+Every factor here grows with p and shrinks with r, so p = 6/5 and r = π is the worst corner, and |Λ′| ≤ 0.478.
+Along the arc from r to r·e^(−iη),
+
+  M(w) ≥ M(r) − rη·0.478 + r sin η ≥ M(r) + rη(2√2/π − 0.478) > 0,
+
+using sin η ≥ (2√2/π)η for η ≤ π/4 (Jordan's inequality on the eighth turn).
+
+*Step 6, deep below (π/4 ≤ η < π/2).* Here Re w ≥ π gives r ≥ π√2 and cos η ≥ π/r. Step 3's argument, with turns
+now in a range of width below πδ and the near factor's total turn below pπ, gives
+|n| ≥ 0.72·(π/r)^(2δ) and |φ| ≤ 1 + δΓ(2p)/(Γ(p)r^p) (Bernoulli), against the factor e^(−r sin η) ≤ e^(−r/√2).
+The log of the ratio rises in r for r > 0.57 and is positive at r = π√2. So M > 0.
+
+*Conclusion.* F has no zero with Im w ≤ 0, so G has only real zeros, for every 1 < p ≤ 6/5. ∎
+
+*Status.* This is a paper proof. It is not in Lean and has not been refereed. Two independent machine readings
+rederived every step and closing number and found no counterexample; the seven write-up repairs they asked for are
+made above. The numbers are evaluated from closed forms in floating point, not interval arithmetic. A literature
+search found no earlier statement covering this range, but it was not exhaustive. The same weight appears in
+Kuttner's problem (when its transform is never negative), whose literature was not read in full, so this is not
+claimed as new.
+
+*What it cites rather than derives.* Each of these is classical, but none is derived in this repo yet:
+- the product formula for functions of exponential type bounded on the real line, which gives the
+  Hermite–Biehler step in the reduction;
+- Cauchy's theorem, for turning the paths;
+- Euler's Gamma integral at a complex rate, ∫₀^∞ y^(p−1) e^(−wy) dy = Γ(p)w^(−p), and the numerical values of Γ at
+  6/5, 12/5, 18/5 and 24/5 used in the closing numbers;
+- that Γ(2p)/Γ(p) increases with p (from 2ψ(2p) > ψ(p));
+- the Cauchy–Schwarz inequality.
+
+The rest is derived on this page: the half-turn fact, the two-end split, and the turn and stretch facts. So are the
+elementary inequalities, each a line of calculus: e^x ≥ 1 + x, cos x ≥ 1 − x²/2, −ln cos β ≥ β²/2, Bernoulli's
+inequality, Jordan's inequality, the chord bounds for tan and arctan, and |e^z − 1| ≤ |z|e^(|z|). The closing numbers are evaluated from
+closed forms, and the script prints them (`corner_floor.py`, CF8 to CF10).
 
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
 Step 4 is checked numerically only (Gauss–Jacobi quadrature, y ≤ 400), except for whole-number p ≤ 6 and
 whole-number a ≤ p, where it is proved on paper from the Lean model energy plus three cited classical facts: Laguerre's
 form of Gauss–Lucas, Hurwitz's theorem, and de Branges's description of the Pólya class as limits of polynomials (with
-the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean. The disc bound for 8 ≤ p ≤ 50 (`gamma_rouche_cert.py`) is computer-assisted: ball arithmetic (Arb through python-flint), with certified integrals at box centres and Riemann upper sums for the bounds across each box, plus hand-derived far bounds; it trusts Arb and python-flint, and cites Phragmén–Lindelöf, the maximum principle, Stirling-type bounds for Gamma and ψ(u) < log u − 1/(2u). None of it is in Lean. The large-p limit ("Every p at once") uses Laplace's method, cited, for each fixed σ; its disc condition is checked in interval arithmetic plus hand bounds at the two ends; the absolute-value test along the saddle path is numerical (floating point) only. The one-ray bound ("Toward a hand proof", `gamma_ray.py`) is numerical too (floating-point quadrature on a 50-point grid of s), not interval arithmetic and not yet a paper proof. The chain form's curvature identity and A(1) = −δ are proved on paper (short computations) and checked numerically (`gamma_chain.py`); links 2 and 3 are proved on paper with cited classical bounds (Binet, DLMF 5.11.ii); link 1 is proved on paper for every q and s, with the middle stretch of its one-variable edge function closed by 2,080 cells in interval arithmetic (mpmath.iv), each bounded through monotonicities proved by hand (`gamma_onehump.py`); every pointwise bound in link 4 is proved on paper, but the joined total (`gamma_chain_total.py`) integrates those bounds by floating-point quadrature (mpmath near the saddle, a trapezoid rule further out) on a sampled grid of s, so the claim that the chain closes for p ≥ 8 is numerical. The version with no quadrature (`gamma_chain_closed.py`) replaces each integral by a finite sum of terms, each an upper bound by a monotonicity or a Gaussian moment, but it still evaluates them in floating point at sampled p and s, so its claim that the chain closes for p ≥ 50 is numerical too. The one-formula version (`gamma_chain_uniform.py`) replaces the grid by single elementary bounds (the window's turn and sinh ratio, the end of the flat stretch, the bend term), each proved in one step on paper and spot-checked numerically, but it too is evaluated in floating point at sampled p and s, so its claim that the chain closes for p ≥ 300 is numerical; the saddle-angle inequalities atan(s/a) ≤ T ≤ atan s are proved on paper. The Poisson identity behind the closed form (`gamma_poisson.py`) is proved on paper (a power series and Euler's Beta integral, exchanged under absolute convergence) and checked against the certified values; the Mellin–Barnes form cites the Cahen–Mellin integral; the closeness of the closed form, about 1.15/p, is numerical (ball-arithmetic values at 40 sampled s per p), not proved. The two-end split (`ends_split.py`) is a contour shift, proved on paper for 1 < p < 4 and checked by floating-point quadrature; the peak test, the dot test and the three centres (`small_s_centres.py`) are numerical only (floating point, finite stretches of s); the first half-turn fact is a one-line paper proof. The root-cause check (`centre_cause.py`) is numerical (floating-point root finding). The corner identity F_g(s) = F_g(ws) + J(s) is a contour rotation on paper (no singularity inside the triangle 0, 1, w for p > 2); its dot test (`rotate_split.py`) is numerical only. The bound |F_g(ws)| ≤ L(s) is a one-line paper proof; the region checks (`middle_region.py`) are numerical only. The far-stretch checks (`far_stretch.py`) are numerical only. The low-road checks (`low_road.py`) are numerical only: a traced path, a midpoint sum along it, sampled s. The chain around the exact average (`gamma_chain_mean.py`) is numerical too: its one-step bounds are one-line paper proofs checked pointwise, but their integrals are evaluated by floating-point quadrature at sampled s (60 points per p and shape, plus a fine scan near the worst s), and Re ū > 0 is checked, not proved; so the claim that the chain closes from p = 4 is numerical. The single-point certificates (`gamma_chain_exact.py`) are ball arithmetic (Arb through python-flint) and trust Arb; the contour shift and the zero mean of the first-order term are paper steps; they cover only the 16 listed points, not every s and p. The hand-proof skeleton's three steps (`hand_skeleton.py`) are one-line paper bounds; the numbers it prints are floating-point sums at sampled s, not a proof. The bell-curve comparison (`gamma_bell.py`) states B1 and B2 and tests them in floating point (B1 at 30 sampled s per p, B2 on a grid of 60 s per q with 4,000 points per leg); neither is proved yet; the closed form of the change of h along the line is a short paper computation; the far-out bounds are one-line paper proofs; B3 sums the majorants in floating point at 24 sampled s. The exact-steepest-path skeleton (`gamma_steep_path.py`) traces the path by RK4 in floating point (the path check, the drift of Im h and of Re h + σ²/2, stays under 10⁻¹⁰); the stretch bounds and B1 are tested along the traced path at 24 sampled s per p, not proved; the flat leg (at depth min(pπ/2, 2π) since Dec 16) uses the true weight; so its totals are numerical; the move of the flat leg to depth pπ/2 is a contour shift on paper (no singularity between the two depths, the first branch point of log(1 − e^(−u)) being at −2πi). The stretch lemmas (`gamma_stretch.py`, `gamma_stretch_check.py`, `gamma_stretch_lemmas.py`) are proved on paper (Fable, Dec 16, checked step by step by Claude; not reviewed by a person, not in Lean); the scripts only test them, along traced paths at 574 parameter sets and at 20,000 random points. The skeleton with the proved majorants (`gamma_hand_total.py`) is still computed, not certified: the path trace, |W| and Re W on it, the sums and the sampling of s are floating point, and the exact peak height is used unless stated. The corner's zeros (`corner_zeros.py`): the first-order slide along the line (CZ1) is proved on paper (the mirror x ↔ 1 − x and two elementary integrals, one giving Si) and checked by numerical differentiation; the second-order lift c_k (CZ2) is numerical differentiation in mpmath at sampled k, with no closed form yet; the balance height (CZ4) is the leading term of Watson's lemma at each end, cited, not proved here, and the comparison with it is numerical; the following of the zeros (CZ3) is mpmath root finding at sampled p and k; the uniform bound on the remainder and the absence of zeros arriving from far out are not done. The closed-form floor (`corner_floor.py`) is derived on paper to first order from the next term of each end's expansion (Watson's lemma, cited); that it stays a floor for every k and p is not proved; the comparison with the zeros is mpmath root finding at 20 digits at sampled k and p. The two-circle test (`gamma_two_circles.py`) is numerical only: mpmath quadrature at 20 digits of the two end pieces at sampled p and s; the end split is the contour shift of `ends_split.py`. The disc and half-plane tests (`gamma_true_distance.py`, `gamma_fine_checks.py`) are mpmath quadrature at 20 digits on sampled s; the half-plane finish by Phragmén–Lindelöf is a paper step whose growth conditions were not rechecked. The far-end check (`gamma_far_end.py`) is numerical only: mpmath quadrature at 20 digits on 45 sampled s per p and shape; the large-s share p^(1−p) is Watson's lemma, cited, not proved here. The bent-ray location (`gamma_bent_ray.py`) is proved on paper (the two path relations are exact, the bounds on log(1 − e^(−u)) are the disc of radius e^(−x) and, sharper, its exact range over each box by two derivative signs, the box monotonicities are one-line derivative signs, and the legs' outward and inward motion is a trap in ζ = 1/(e^u − 1) that rests on Fable's box lemma); none of it is in Lean; the sums over σ, the flat leg's sum, the constants E[g] and |m̂| and the sampling of s are floating point. The whole-number rebuild (`gamma_from_whole_numbers.py`) is proved on paper (the shift is one integration by parts, the far tail is chord ≤ arc and one Beta moment, Binet's sum is Robbins' step written as an area); the script checks it in mpmath at 30 digits at sampled a and s, comparing with mpmath's Beta and log Gamma only; not in Lean. The peak statement (`gamma_peak.py`) is proved on paper: the identity with Binet's function is a few lines of algebra; Binet's formula for complex z, the partial fractions of coth and Pólya's criterion are cited; the script only spot-checks each step (mpmath, 30 digits, sampled p, a and s). None of it is in Lean; Γ at complex points is not yet in the expression language. The steepest-crossing skeleton (`gamma_steep_centre.py`) uses two one-line paper bounds and a contour shift on paper; its integrals are floating-point sums on the path at 30 sampled s per p (edge a = p; a = p − ½ and p − 1 spot-checked at p = 4), not a proof. The average-of-the-phase centre (`gamma_mean_phase.py`) is an exact identity on paper (Φ̂/m̂ is the average of e^(isg) under the Gamma ratio's weight; E[g] from the Beta integral); its comparison with the true Φ̂ is floating point (a trapezoid sum on the real axis) at 30 sampled s ≤ 12 per p. The Kummer leash (`kummer_leash.py`) is numerical only: floating-point quadrature on Im w ≤ 400 (two grids agree to 4·10⁻⁷) and a ray method beyond, with the corner terms dropped as exponentially small; the slope-matched formula is derived by hand, and the half-turn bound is not proved. The monotone weight ratio (`kummer_disc.py`, D1) is proved on paper; the plain leash around p^(a−1) (D2) is numerical only. The middle-of-the-axis check (`kummer_window.py`) is numerical: the start bound (W1) uses exact Beta moments and the classical alternating Taylor bounds of the cosine, checked on a grid of Im w ≤ 14 at sampled (p, a); the far bound (W2) is the two-end split with floating-point Gauss–Laguerre quadrature on 8 ≤ Im w ≤ 10⁴, and the step past 10⁴ is argued from the leading end terms, not checked. Its zero-free partner and the Rouché step are the Lean theorems `mom_ne_zero` and `no_zero_of_rouche_slit`. The factorization c = p^(a−1)·m·K^(a−1) and the far-end expansion of K (`kummer_hand.py`, H1–H2) are proved on paper (a few lines of algebra) and checked numerically; the pointwise far bound (H3) is floating-point quadrature on 150 sampled Im w per (p, a) and uses the exact size of the 1 end of M, not yet a hand lower bound; the near reach (H4) is exact Beta moments at 60 digits on a grid of step 0.05; only a = p and a = p − ½ at eight values of p are sampled. The corner limit (`kummer_corner.py`, KC1–KC4) is a leading-order expansion done on paper (first order in p − 1 for log K, the antisymmetry of |M1| − |M0|), evaluated by floating-point quadrature at sampled Im w from 1 to 10⁹ and compared with the exact bound at p = 1.05, 1.01 and 1.002; the far-out behaviour at fixed p is sampled to Im w = 10⁸⁰; none of it is a proof yet, and the error terms are not bounded.
+the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean. The disc bound for 8 ≤ p ≤ 50 (`gamma_rouche_cert.py`) is computer-assisted: ball arithmetic (Arb through python-flint), with certified integrals at box centres and Riemann upper sums for the bounds across each box, plus hand-derived far bounds; it trusts Arb and python-flint, and cites Phragmén–Lindelöf, the maximum principle, Stirling-type bounds for Gamma and ψ(u) < log u − 1/(2u). None of it is in Lean. The large-p limit ("Every p at once") uses Laplace's method, cited, for each fixed σ; its disc condition is checked in interval arithmetic plus hand bounds at the two ends; the absolute-value test along the saddle path is numerical (floating point) only. The one-ray bound ("Toward a hand proof", `gamma_ray.py`) is numerical too (floating-point quadrature on a 50-point grid of s), not interval arithmetic and not yet a paper proof. The chain form's curvature identity and A(1) = −δ are proved on paper (short computations) and checked numerically (`gamma_chain.py`); links 2 and 3 are proved on paper with cited classical bounds (Binet, DLMF 5.11.ii); link 1 is proved on paper for every q and s, with the middle stretch of its one-variable edge function closed by 2,080 cells in interval arithmetic (mpmath.iv), each bounded through monotonicities proved by hand (`gamma_onehump.py`); every pointwise bound in link 4 is proved on paper, but the joined total (`gamma_chain_total.py`) integrates those bounds by floating-point quadrature (mpmath near the saddle, a trapezoid rule further out) on a sampled grid of s, so the claim that the chain closes for p ≥ 8 is numerical. The version with no quadrature (`gamma_chain_closed.py`) replaces each integral by a finite sum of terms, each an upper bound by a monotonicity or a Gaussian moment, but it still evaluates them in floating point at sampled p and s, so its claim that the chain closes for p ≥ 50 is numerical too. The one-formula version (`gamma_chain_uniform.py`) replaces the grid by single elementary bounds (the window's turn and sinh ratio, the end of the flat stretch, the bend term), each proved in one step on paper and spot-checked numerically, but it too is evaluated in floating point at sampled p and s, so its claim that the chain closes for p ≥ 300 is numerical; the saddle-angle inequalities atan(s/a) ≤ T ≤ atan s are proved on paper. The Poisson identity behind the closed form (`gamma_poisson.py`) is proved on paper (a power series and Euler's Beta integral, exchanged under absolute convergence) and checked against the certified values; the Mellin–Barnes form cites the Cahen–Mellin integral; the closeness of the closed form, about 1.15/p, is numerical (ball-arithmetic values at 40 sampled s per p), not proved. The two-end split (`ends_split.py`) is a contour shift, proved on paper for 1 < p < 4 and checked by floating-point quadrature; the peak test, the dot test and the three centres (`small_s_centres.py`) are numerical only (floating point, finite stretches of s); the first half-turn fact is a one-line paper proof. The root-cause check (`centre_cause.py`) is numerical (floating-point root finding). The corner identity F_g(s) = F_g(ws) + J(s) is a contour rotation on paper (no singularity inside the triangle 0, 1, w for p > 2); its dot test (`rotate_split.py`) is numerical only. The bound |F_g(ws)| ≤ L(s) is a one-line paper proof; the region checks (`middle_region.py`) are numerical only. The far-stretch checks (`far_stretch.py`) are numerical only. The low-road checks (`low_road.py`) are numerical only: a traced path, a midpoint sum along it, sampled s. The chain around the exact average (`gamma_chain_mean.py`) is numerical too: its one-step bounds are one-line paper proofs checked pointwise, but their integrals are evaluated by floating-point quadrature at sampled s (60 points per p and shape, plus a fine scan near the worst s), and Re ū > 0 is checked, not proved; so the claim that the chain closes from p = 4 is numerical. The single-point certificates (`gamma_chain_exact.py`) are ball arithmetic (Arb through python-flint) and trust Arb; the contour shift and the zero mean of the first-order term are paper steps; they cover only the 16 listed points, not every s and p. The hand-proof skeleton's three steps (`hand_skeleton.py`) are one-line paper bounds; the numbers it prints are floating-point sums at sampled s, not a proof. The bell-curve comparison (`gamma_bell.py`) states B1 and B2 and tests them in floating point (B1 at 30 sampled s per p, B2 on a grid of 60 s per q with 4,000 points per leg); neither is proved yet; the closed form of the change of h along the line is a short paper computation; the far-out bounds are one-line paper proofs; B3 sums the majorants in floating point at 24 sampled s. The exact-steepest-path skeleton (`gamma_steep_path.py`) traces the path by RK4 in floating point (the path check, the drift of Im h and of Re h + σ²/2, stays under 10⁻¹⁰); the stretch bounds and B1 are tested along the traced path at 24 sampled s per p, not proved; the flat leg (at depth min(pπ/2, 2π) since Dec 16) uses the true weight; so its totals are numerical; the move of the flat leg to depth pπ/2 is a contour shift on paper (no singularity between the two depths, the first branch point of log(1 − e^(−u)) being at −2πi). The stretch lemmas (`gamma_stretch.py`, `gamma_stretch_check.py`, `gamma_stretch_lemmas.py`) are proved on paper (Fable, Dec 16, checked step by step by Claude; not reviewed by a person, not in Lean); the scripts only test them, along traced paths at 574 parameter sets and at 20,000 random points. The skeleton with the proved majorants (`gamma_hand_total.py`) is still computed, not certified: the path trace, |W| and Re W on it, the sums and the sampling of s are floating point, and the exact peak height is used unless stated. The corner's zeros (`corner_zeros.py`): the first-order slide along the line (CZ1) is proved on paper (the mirror x ↔ 1 − x and two elementary integrals, one giving Si) and checked by numerical differentiation; the second-order lift c_k (CZ2) is numerical differentiation in mpmath at sampled k, with no closed form yet; the balance height (CZ4) is the leading term of Watson's lemma at each end, cited, not proved here, and the comparison with it is numerical; the following of the zeros (CZ3) is mpmath root finding at sampled p and k; the uniform bound on the remainder and the absence of zeros arriving from far out are not done. The closed-form floor (`corner_floor.py`) is derived on paper to first order from the next term of each end's expansion (Watson's lemma, cited); its p → 1 limit, c_k ≥ 1 − 1/(4k) for every k, is proved on paper (CF5: an exact identity from two contour rotations, a second-order expansion, and two pointwise inequalities); for p > 1 it rests on the margin Q ≥ 0 (CF6), checked numerically at real σ on sampled k and p, not proved, and the zero's small tilt off the real axis is not bounded; CF7's fact (i) is proved on paper for p ≤ 1.3618 (CF8) and (ii) for p ≤ 1.2 (CF9), with two closing numbers evaluated by hand from closed forms (the script prints them); between 1.2 and 1.618 both are checked on a grid only; CF10's half-plane step is on paper except its derivative constant, whose norms are quadratures; and the reduction from them to no real zero uses the first half-turn fact (proved above) and the exact identity; the comparison with the zeros is mpmath root finding at 20 digits at sampled k and p. The two-circle test (`gamma_two_circles.py`) is numerical only: mpmath quadrature at 20 digits of the two end pieces at sampled p and s; the end split is the contour shift of `ends_split.py`. The disc and half-plane tests (`gamma_true_distance.py`, `gamma_fine_checks.py`) are mpmath quadrature at 20 digits on sampled s; the half-plane finish by Phragmén–Lindelöf is a paper step whose growth conditions were not rechecked. The far-end check (`gamma_far_end.py`) is numerical only: mpmath quadrature at 20 digits on 45 sampled s per p and shape; the large-s share p^(1−p) is Watson's lemma, cited, not proved here. The bent-ray location (`gamma_bent_ray.py`) is proved on paper (the two path relations are exact, the bounds on log(1 − e^(−u)) are the disc of radius e^(−x) and, sharper, its exact range over each box by two derivative signs, the box monotonicities are one-line derivative signs, and the legs' outward and inward motion is a trap in ζ = 1/(e^u − 1) that rests on Fable's box lemma); none of it is in Lean; the sums over σ, the flat leg's sum, the constants E[g] and |m̂| and the sampling of s are floating point. The whole-number rebuild (`gamma_from_whole_numbers.py`) is proved on paper (the shift is one integration by parts, the far tail is chord ≤ arc and one Beta moment, Binet's sum is Robbins' step written as an area); the script checks it in mpmath at 30 digits at sampled a and s, comparing with mpmath's Beta and log Gamma only; not in Lean. The peak statement (`gamma_peak.py`) is proved on paper: the identity with Binet's function is a few lines of algebra; Binet's formula for complex z, the partial fractions of coth and Pólya's criterion are cited; the script only spot-checks each step (mpmath, 30 digits, sampled p, a and s). None of it is in Lean; Γ at complex points is not yet in the expression language. The steepest-crossing skeleton (`gamma_steep_centre.py`) uses two one-line paper bounds and a contour shift on paper; its integrals are floating-point sums on the path at 30 sampled s per p (edge a = p; a = p − ½ and p − 1 spot-checked at p = 4), not a proof. The average-of-the-phase centre (`gamma_mean_phase.py`) is an exact identity on paper (Φ̂/m̂ is the average of e^(isg) under the Gamma ratio's weight; E[g] from the Beta integral); its comparison with the true Φ̂ is floating point (a trapezoid sum on the real axis) at 30 sampled s ≤ 12 per p. The Kummer leash (`kummer_leash.py`) is numerical only: floating-point quadrature on Im w ≤ 400 (two grids agree to 4·10⁻⁷) and a ray method beyond, with the corner terms dropped as exponentially small; the slope-matched formula is derived by hand, and the half-turn bound is not proved. The monotone weight ratio (`kummer_disc.py`, D1) is proved on paper; the plain leash around p^(a−1) (D2) is numerical only. The middle-of-the-axis check (`kummer_window.py`) is numerical: the start bound (W1) uses exact Beta moments and the classical alternating Taylor bounds of the cosine, checked on a grid of Im w ≤ 14 at sampled (p, a); the far bound (W2) is the two-end split with floating-point Gauss–Laguerre quadrature on 8 ≤ Im w ≤ 10⁴, and the step past 10⁴ is argued from the leading end terms, not checked. Its zero-free partner and the Rouché step are the Lean theorems `mom_ne_zero` and `no_zero_of_rouche_slit`. The factorization c = p^(a−1)·m·K^(a−1) and the far-end expansion of K (`kummer_hand.py`, H1–H2) are proved on paper (a few lines of algebra) and checked numerically; the pointwise far bound (H3) is floating-point quadrature on 150 sampled Im w per (p, a) and uses the exact size of the 1 end of M, not yet a hand lower bound; the near reach (H4) is exact Beta moments at 60 digits on a grid of step 0.05; only a = p and a = p − ½ at eight values of p are sampled. The corner limit (`kummer_corner.py`, KC1–KC4) is a leading-order expansion done on paper (first order in p − 1 for log K, the antisymmetry of |M1| − |M0|), evaluated by floating-point quadrature at sampled Im w from 1 to 10⁹ and compared with the exact bound at p = 1.05, 1.01 and 1.002; the far-out behaviour at fixed p is sampled to Im w = 10⁸⁰; none of it is a proof yet, and the error terms are not bounded.
 
 **Known vs new.** Counting zeros by continuation and boundary winding is classical. Reducing this Lee–Yang cutoff to
 a one-way winding of V on the imaginary axis, and the pattern that the winding is slowest at the start, are ours as
@@ -3022,7 +3232,7 @@ rising-multiplier miss, the step down in a, what fractional a ran into, the heli
 - `gamma_hand_total.py`, `gamma_hand_total_output.txt`, `gamma_hand_total.json`: the steepest-path skeleton with the proved majorants, old and new switchable (`stretch='line', cut='old', taylor='max'` gives the old one); minutes, run by hand.
 - `gamma_true_distance.py`, `gamma_true_distance_output.txt`, `gamma_true_distance.json`: F/centre by quadrature, the disc and half-plane tests. Its `centre` is shared with `gamma_two_circles.py`.
 - `corner_zeros.py`, `corner_zeros_output.txt`: the zeros of F at the corner p = a = 1: the exact first-order slide (CZ1), the second-order lift c_k (CZ2), the zeros followed out to p = 1.5 (CZ3) and compared with the balance height (p − 1) ln p / p (CZ4); mpmath, about four minutes, run by hand. `figures_corner_zeros.py` → `figures/fig63-lee-yang-corner-zeros.png`.
-- `corner_floor.py`, `corner_floor_output.txt`: the closed-form floor c(k, p) = 1 + Γ(2p) cos(πp/2)/(Γ(p) ln p (π(2k + p − 1))^p) under the zeros' lift, checked against them for k up to 40 and p up to 2.5 (CF1, CF2); mpmath, about two minutes, run by hand. `figures_corner_floor.py` → `figures/fig64-lee-yang-corner-floor.png`.
+- `corner_floor.py`, `corner_floor_output.txt`: the closed-form floor c(k, p) = 1 + Γ(2p) cos(πp/2)/(Γ(p) ln p (π(2k + p − 1))^p) under the zeros' lift, checked against them for k up to 40 and p up to 2.5 (CF1, CF2), the exact identity (CF3), c_k in closed form (CF4), the p = 1 floor's two positive pieces (CF5) and the margin for p > 1 (CF6); mpmath, about a minute, run by hand. `figures_corner_floor.py` → `figures/fig64-lee-yang-corner-floor.png`; `figures_corner_floor_proof.py` → `figures/fig65-lee-yang-floor-proof.png`. CF7 checks the two pointwise facts behind no real zero for 1 < p ≤ 1.618, CF8 and CF9 their hand proofs ((i) for p ≤ 1.3618, (ii) for p ≤ 1.2), and CF10 the lower half-plane; `figures_corner_line_free.py` → `figures/fig66-lee-yang-line-free.png`.
 - `gamma_two_circles.py`, `gamma_two_circles_output.txt`: the two circles around the Gamma centre (TC1) and the first wave near p = 1 where both lose their margin (TC2); mpmath, about four minutes on four cores, run by hand. `gamma_fine_checks.py`, `gamma_fine_checks_output.txt`: finer scans in s near the crossing and near p = 1.
 - `figures_stretch.py`: draws Figures 58 to 61 from the two JSON files.
 - `gamma_chain_exact.py`, `gamma_chain_exact_output.txt`: certified single-point bounds on the exact-average remainder, ball arithmetic; about two minutes on four cores, run by hand.

@@ -54,6 +54,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 import FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets
+import FusedAlgebra.Topics.Lean_9_2_4__Patterns
 
 namespace CircleOp
 
@@ -941,6 +942,137 @@ theorem commutatorLoop_not_shrinkable :
   decide
 
 end EdgePaths
+
+/-! ## 5e. Knot colourings: a crossing is a turn about the over-arc
+
+Colour each arc of a knot diagram by a value. At a crossing the arc coming out from under is the arc going in, turned
+by the stretch t about the over-arc's value b: c = t·a + (1 − t)·b. That is a two-number step (place (1 − t)·b,
+stretch t), and on the dial whose wall sits at b (k·b = −1) it is the operation itself. All arcs one colour always
+works and says nothing; two different colours need t to be a zero of the knot's Alexander polynomial (a known
+theorem). Here the trefoil's condition is proved both ways; the other knots are computed. -/
+
+section KnotColourings
+variable {R : Type} [CommRing R]
+
+/-- **A crossing is the operation**: on the dial k whose wall −1/k sits at the over-arc b (k·b = −1), composing the
+    under-arc a with the element (1 − t)·b turns a about b by the stretch t.
+    Plain words: crossing under an arc turns your colour about that arc's colour.
+    Formal: k·b = −1 → a ∘ₖ ((1 − t)·b) = t·a + (1 − t)·b. -/
+theorem crossing_is_circK (k a b t : R) (hk : k * b = -1) : circK k a ((1 - t) * b) = t * a + (1 - t) * b := by
+  unfold circK
+  calc a + (1 - t) * b + k * a * ((1 - t) * b) = a + (1 - t) * b + a * (1 - t) * (k * b) := by constructive_ring
+    _ = t * a + (1 - t) * b := by rw [hk]; constructive_ring
+
+/-- **The trefoil's condition, both ways**: its three arcs can be coloured with two of them 0 and 1 exactly when
+    t² − t + 1 = 0 (crossings: arc 1 = turn of arc 0 about arc 2, arc 2 = turn of arc 1 about arc 0, arc 0 = turn of
+    arc 2 about arc 1). Any colouring with two arcs whose difference has an undo can be moved and scaled to this one.
+    Formal: (∃ x, 1 = t·0 + (1 − t)·x ∧ x = t·1 + (1 − t)·0 ∧ 0 = t·x + (1 − t)·1) ↔ t² − t + 1 = 0. -/
+theorem trefoil_colouring_iff (t : R) :
+    (∃ x : R, 1 = t * 0 + (1 - t) * x ∧ x = t * 1 + (1 - t) * 0 ∧ 0 = t * x + (1 - t) * 1) ↔
+      t * t - t + 1 = 0 := by
+  constructor
+  · rintro ⟨x, h1, h2, -⟩
+    have hx : x = t := by rw [h2]; constructive_ring
+    subst hx
+    calc x * x - x + 1 = x * x - x + (x * 0 + (1 - x) * x) := by rw [← h1]
+      _ = 0 := by constructive_ring
+  · intro h
+    refine ⟨t, ?_, by constructive_ring, ?_⟩
+    · calc (1 : R) = (t * 0 + (1 - t) * t) + (t * t - t + 1) := by constructive_ring
+        _ = t * 0 + (1 - t) * t := by rw [h]; constructive_ring
+    · calc (0 : R) = t * t - t + 1 := h.symm
+        _ = t * t + (1 - t) * 1 := by constructive_ring
+
+/-! A knot's polynomial reads the same forwards and backwards, so it is t^n times a polynomial in the trace
+s = t + u of the number t and its undo u (t·u = 1): the trace dial k = s with the determinant dial d = 1. Each zero s
+is one setting of the trace dial. One proof covers every length. The zeros of each knot's trace polynomial are
+computed, not proved. -/
+
+/-- **A turn and its undo, read on the trace**: tⁿ + uⁿ = 2·U(n+1) − s·U(n), where U is the Lucas sequence of the
+    trace s = t + u and the determinant t·u.
+    Plain words: n steps forward plus n steps back is a fixed recipe in the trace alone.
+    Geometric: on the circle t turns one way and u the other; tⁿ + uⁿ is twice the shadow of n turns on the axis, and
+    the shadow of n + 2 turns comes from the last two by the same rule that steps the trace dial.
+    Formal: tⁿ + uⁿ = 2·lucas (t + u) (t·u) (n + 1) − (t + u)·lucas (t + u) (t·u) n. -/
+theorem pow_add_pow_eq_trace_lucas (t u : R) :
+    ∀ n : Nat, t ^ n + u ^ n =
+      2 * Patterns.lucas (t + u) (t * u) (n + 1) - (t + u) * Patterns.lucas (t + u) (t * u) n := by
+  have two : ∀ n : Nat, (t ^ n + u ^ n = 2 * Patterns.lucas (t + u) (t * u) (n + 1) -
+      (t + u) * Patterns.lucas (t + u) (t * u) n) ∧ (t ^ (n + 1) + u ^ (n + 1) =
+      2 * Patterns.lucas (t + u) (t * u) (n + 2) - (t + u) * Patterns.lucas (t + u) (t * u) (n + 1)) := by
+    intro n
+    induction n with
+    | zero =>
+      simp only [Patterns.lucas, OrderedFieldFacts.pow_zero]
+      exact ⟨by constructive_ring, by constructive_ring⟩
+    | succ n ih =>
+      refine ⟨ih.2, ?_⟩
+      have hL3 : Patterns.lucas (t + u) (t * u) (n + 3) = (t + u) * Patterns.lucas (t + u) (t * u) (n + 2) -
+          t * u * Patterns.lucas (t + u) (t * u) (n + 1) := Patterns.lucas_succ_succ _ _ (n + 1)
+      have hL2 : Patterns.lucas (t + u) (t * u) (n + 2) = (t + u) * Patterns.lucas (t + u) (t * u) (n + 1) -
+          t * u * Patterns.lucas (t + u) (t * u) n := Patterns.lucas_succ_succ _ _ n
+      have e : t ^ (n + 2) + u ^ (n + 2) = (t + u) * (t ^ (n + 1) + u ^ (n + 1)) - t * u * (t ^ n + u ^ n) := by
+        simp only [OrderedFieldFacts.pow_succ]; constructive_ring
+      show t ^ (n + 2) + u ^ (n + 2) =
+        2 * Patterns.lucas (t + u) (t * u) (n + 3) - (t + u) * Patterns.lucas (t + u) (t * u) (n + 2)
+      rw [e, ih.1, ih.2, hL3, hL2]
+      constructive_ring
+  intro n; exact (two n).1
+
+/-- **The trace polynomial of the j-th side**: 2·U(j+1) − s·U(j) on the trace dial s with the determinant dial 1. -/
+def traceSide (s : R) (j : Nat) : R := 2 * Patterns.lucas s 1 (j + 1) - s * Patterns.lucas s 1 j
+
+/-- **A palindrome on the trace dial**: centre coefficient c 0 and side coefficients c 1, …, c m, each side read
+    by its trace polynomial. -/
+def traceForm (s : R) (c : Nat → R) : Nat → R
+  | 0 => c 0
+  | m + 1 => traceForm s c m + c (m + 1) * traceSide s (m + 1)
+
+/-- **A palindrome of degree 2n, first m side pairs**: c 0·tⁿ + Σⱼ c j·(t^(n+j) + t^(n−j)). -/
+def palindromePoly (t : R) (c : Nat → R) (n : Nat) : Nat → R
+  | 0 => c 0 * t ^ n
+  | m + 1 => palindromePoly t c n m + c (m + 1) * (t ^ (n + (m + 1)) + t ^ (n - (m + 1)))
+
+/-- **Every palindrome is a polynomial in the trace**, for every length: with t·u = 1 and m ≤ n,
+    the first m side pairs of a degree-2n palindrome are tⁿ times the trace form in s = t + u.
+    Plain words: a knot polynomial is a list of settings of one dial, the trace, with the determinant dial at 1.
+    Geometric: each pair t^(n+j) + t^(n−j) is the turn t^j and its undo u^j around the middle power, so the whole
+    polynomial is the middle power times shadows of turns, all read on the trace.
+    Formal: t·u = 1 → m ≤ n → palindromePoly t c n m = tⁿ·traceForm (t + u) c m. -/
+theorem palindromePoly_eq_trace (t u : R) (h : t * u = 1) (c : Nat → R) (n : Nat) :
+    ∀ m, m ≤ n → palindromePoly t c n m = t ^ n * traceForm (t + u) c m
+  | 0, _ => by simp only [palindromePoly, traceForm]; constructive_ring
+  | m + 1, hm => by
+    have ih := palindromePoly_eq_trace t u h c n m (Nat.le_of_succ_le hm)
+    obtain ⟨r, hr⟩ := Nat.exists_eq_add_of_le hm
+    have hside : traceSide (t + u) (m + 1) = t ^ (m + 1) + u ^ (m + 1) := by
+      rw [pow_add_pow_eq_trace_lucas t u (m + 1), h]; rfl
+    have hsub : n - (m + 1) = r := by rw [hr]; exact Nat.add_sub_cancel_left (m + 1) r
+    have hpow : t ^ n * u ^ (m + 1) = t ^ r := by
+      rw [hr, Nat.add_comm (m + 1) r, OrderedFieldFacts.pow_add, Semiring.mul_assoc,
+        ← OrderedFieldFacts.mul_pow, h, OrderedFieldFacts.one_pow, Semiring.mul_one]
+    have hpow2 : t ^ (n + (m + 1)) = t ^ n * t ^ (m + 1) := OrderedFieldFacts.pow_add t n (m + 1)
+    simp only [palindromePoly, traceForm]
+    rw [ih, hside, hsub, hpow2, ← hpow]
+    constructive_ring
+
+/-- **The wall at s = 2 is the value at t = 1**: the trace form at 2 is the palindrome at 1. A knot's polynomial is
+    ±1 at t = 1 (a known fact about knots), so no knot has a setting on this wall. -/
+theorem traceForm_two (c : Nat → R) (n : Nat) : traceForm 2 c n = palindromePoly 1 c n n := by
+  rw [palindromePoly_eq_trace 1 1 (by constructive_ring) c n n (Nat.le_refl n), OrderedFieldFacts.one_pow]
+  have : (1 : R) + 1 = 2 := by constructive_ring
+  rw [this]; constructive_ring
+
+/-- **The wall at s = −2 is the value at t = −1**: the palindrome at −1 is (−1)ⁿ times the trace form at −2. A knot's
+    polynomial at t = −1 is odd (its determinant, a known fact about knots), so no knot has a setting on this wall
+    either. -/
+theorem palindromePoly_neg_one (c : Nat → R) (n : Nat) :
+    palindromePoly (-1) c n n = (-1) ^ n * traceForm (-2) c n := by
+  rw [palindromePoly_eq_trace (-1) (-1) (by constructive_ring) c n n (Nat.le_refl n)]
+  have : (-1 : R) + -1 = -2 := by constructive_ring
+  rw [this]
+
+end KnotColourings
 
 /-! ## 6. Small checks -/
 
