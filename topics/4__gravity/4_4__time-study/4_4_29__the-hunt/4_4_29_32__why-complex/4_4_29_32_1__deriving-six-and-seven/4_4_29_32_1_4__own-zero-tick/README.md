@@ -5527,12 +5527,16 @@ the meetings per tick grow without limit, the tick goes to its full radian, and 
 h(1 − cos θ) per cell. With it the cheapest whole-turn ramp is about 2π√(s/h) links wide (checked for h from one
 tenth to one thousandth). That pull is exactly what axiom 2 gives up (each cell keeps its own clock), and page
 4.4.29.35 records its price: it screens gravity beyond about 1/√h cells. So the wall's width and gravity's screening
-length would be one number.
+length would be one number. That settles this route for walls the size of a particle: if one h does
+both jobs, a wall hundreds of grid steps wide would screen gravity beyond a few hundred grid steps, far below any
+particle's size, while gravity is observed to reach across the solar system and beyond. Keeping gravity's reach
+forces h so small that the wall is at least as wide as that reach.
 
 **Result. The width doesn't come out with nothing chosen, so no test was run. Under the axioms a whole turn spreads
 without limit: there is no thin wall, no surface tension, and no balanced cell size, so the finite tick goes to the
 limit and the gap stays. A wall of finite width needs a new number, a pull of every clock toward a shared zero, which
-axiom 2 rules out and which would also screen gravity at the same distance.**
+axiom 2 rules out and which would also screen gravity at the same distance, so for walls the size of a particle it
+is ruled out by gravity's observed reach (if one number does both jobs).**
 
 ![Left: the energy of a whole turn against the width it is spread over, with the pull alone; after two to three
 links it falls as one over the width, without end. Right: with a pull toward a shared zero of strength h, the energy
@@ -5551,9 +5555,11 @@ twist without pinning. *Unproven:* walls as passing meetings (a working conjectu
 
 **Misses kept.** No test: the width needs a new number. Round 96's wall energy was undercounted by two.
 
-**What it could become.** The chase from round 90 ends at a clear fork. Either the theory gains a pull toward a shared
-zero, at the cost of one of its axioms and with gravity screened at the wall's width (a prediction that could be
-checked against gravity's reach), or the muon's gap has to come from somewhere other than a finite tick. Rounds 82 to
+**What it could become.** The chase from round 90 ends at a clear fork. A pull toward a shared zero, at the cost of
+one of its axioms, is ruled out for walls the size of a particle, on the assumption that one h sets both the wall's
+width and gravity's screening (it would cut gravity off near the particle's size, against gravity observed across the
+solar system); it could still be looked at if the wall's pull and gravity's screening came from two different
+pieces. Otherwise the muon's gap has to come from somewhere other than a finite tick. Rounds 82 to
 89 and the brainstorm list the other places looked.
 
 ## What it means
