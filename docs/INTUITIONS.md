@@ -95,6 +95,14 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Known:* colourings by affine maps and their link to the Alexander polynomial are classical, and for fibred knots of
   genus one the polynomial is the characteristic polynomial of the monodromy, whose kind (periodic for the trefoil,
   Anosov for the figure eight) matches the elliptic/hyperbolic split; the dial reading is a reframing.
+- *Longer knots (method and list fixed first):* every knot polynomial reads the same both ways, so it is t^n times a
+  polynomial P in the trace s = t + 1/t (Lean, lengths two to six: `palindrome_two_trace`, `palindrome_four_trace`,
+  `palindrome_six_trace`). Each zero of P is one setting of the trace dial with d = 1. For every prime knot up to seven
+  crossings, counted exactly: settings with |s| < 2 are turns on the circle, |s| > 2 real stretches, and non-real s
+  neither. 5₁, 7₁, 7₃, 7₅ have only turns (two, three, two, two); 4₁ and 6₁ only stretches; 6₂ and 7₆ one of each;
+  6₃ and 7₇ have a pair of settings that are neither (s² − 3s + 3 and s² − 5s + 7 have no real zero). No setting
+  falls on the wall |s| = 2, since the polynomial is ±1 at t = 1 and odd at t = −1. The Conway knot (polynomial 1)
+  has no settings at all.
 
 ## Dec 20, 2026
 

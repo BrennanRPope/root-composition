@@ -982,6 +982,44 @@ theorem trefoil_colouring_iff (t : R) :
     · calc (0 : R) = t * t - t + 1 := h.symm
         _ = t * t + (1 - t) * 1 := by constructive_ring
 
+/-! A knot's polynomial reads the same forwards and backwards, so it is t^n times a polynomial in the trace
+s = t + u of the number t with its undo u (t·u = 1): the trace dial k = s with the determinant dial d = 1. Each zero s
+is one setting of the trace dial. Below, the rewriting for lengths two, four and six (every prime knot up to seven
+crossings); the zeros of each knot's trace polynomial are computed, not proved. -/
+
+/-- **Length two on the trace dial**: a·t² + b·t + a = t·(a·s + b), with s = t + u and t·u = 1.
+    Plain words: a two-term knot polynomial is one setting of the trace dial.
+    Formal: t·u = 1 → a·t² + b·t + a = t·(a·(t + u) + b). -/
+theorem palindrome_two_trace (a b t u : R) (h : t * u = 1) :
+    a * t ^ 2 + b * t + a = t * (a * (t + u) + b) := by
+  calc a * t ^ 2 + b * t + a = a * t ^ 2 + b * t + a * 1 := by constructive_ring
+    _ = a * t ^ 2 + b * t + a * (t * u) := by rw [h]
+    _ = t * (a * (t + u) + b) := by constructive_ring
+
+/-- **Length four on the trace dial**: a·t⁴ + b·t³ + c·t² + b·t + a = t²·(a·s² + b·s + (c − 2a)), s = t + u, t·u = 1. -/
+theorem palindrome_four_trace (a b c t u : R) (h : t * u = 1) :
+    a * t ^ 4 + b * t ^ 3 + c * t ^ 2 + b * t + a = t ^ 2 * (a * (t + u) ^ 2 + b * (t + u) + (c - 2 * a)) := by
+  calc a * t ^ 4 + b * t ^ 3 + c * t ^ 2 + b * t + a
+      = a * t ^ 4 + 2 * a * t ^ 2 * 1 + a * 1 ^ 2 + b * t ^ 3 + b * t * 1 + (c - 2 * a) * t ^ 2 := by
+        constructive_ring
+    _ = a * t ^ 4 + 2 * a * t ^ 2 * (t * u) + a * (t * u) ^ 2 + b * t ^ 3 + b * t * (t * u) +
+        (c - 2 * a) * t ^ 2 := by rw [h]
+    _ = t ^ 2 * (a * (t + u) ^ 2 + b * (t + u) + (c - 2 * a)) := by constructive_ring
+
+/-- **Length six on the trace dial**: a·t⁶ + b·t⁵ + c·t⁴ + e·t³ + c·t² + b·t + a
+    = t³·(a·s³ + b·s² + (c − 3a)·s + (e − 2b)), s = t + u, t·u = 1. -/
+theorem palindrome_six_trace (a b c e t u : R) (h : t * u = 1) :
+    a * t ^ 6 + b * t ^ 5 + c * t ^ 4 + e * t ^ 3 + c * t ^ 2 + b * t + a =
+      t ^ 3 * (a * (t + u) ^ 3 + b * (t + u) ^ 2 + (c - 3 * a) * (t + u) + (e - 2 * b)) := by
+  calc a * t ^ 6 + b * t ^ 5 + c * t ^ 4 + e * t ^ 3 + c * t ^ 2 + b * t + a
+      = a * t ^ 6 + 3 * a * t ^ 4 * 1 + 3 * a * t ^ 2 * 1 ^ 2 + a * 1 ^ 3 + b * t ^ 5 + 2 * b * t ^ 3 * 1 +
+        b * t * 1 ^ 2 + (c - 3 * a) * t ^ 4 + (c - 3 * a) * t ^ 2 * 1 + (e - 2 * b) * t ^ 3 := by
+        constructive_ring
+    _ = a * t ^ 6 + 3 * a * t ^ 4 * (t * u) + 3 * a * t ^ 2 * (t * u) ^ 2 + a * (t * u) ^ 3 + b * t ^ 5 +
+        2 * b * t ^ 3 * (t * u) + b * t * (t * u) ^ 2 + (c - 3 * a) * t ^ 4 + (c - 3 * a) * t ^ 2 * (t * u) +
+        (e - 2 * b) * t ^ 3 := by rw [h]
+    _ = t ^ 3 * (a * (t + u) ^ 3 + b * (t + u) ^ 2 + (c - 3 * a) * (t + u) + (e - 2 * b)) := by constructive_ring
+
 end KnotColourings
 
 /-! ## 6. Small checks -/

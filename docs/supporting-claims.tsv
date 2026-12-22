@@ -617,3 +617,4 @@ K615	A word aggregates by the operation, a step next to its undo cancels without
 K616	Loops on a finite complex, up to cancelling an edge against its reverse and removing a filled triangle, compose and undo as a group, and a flat rule gives each class one aggregate	1		
 K617	Over commuting numbers the aggregate gives every commutator loop the value zero, so it tells loops apart only round one hole; on 2 × 2 whole-number matrices it keeps order and separates the commutator loop round two holes	1		
 K618	A knot crossing is the operation turning the under-arc about the over-arc, and the trefoil can be coloured with two colours exactly at the zeros of t² − t + 1	1		
+K619	A knot polynomial that reads the same both ways is a polynomial in the trace t + u of a number and its undo, so a knot is a list of trace-dial settings with the determinant dial at 1	1		
