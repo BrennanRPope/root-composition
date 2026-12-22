@@ -5772,6 +5772,9 @@ thousandth of a radian](figures/helix_wobble.png)
      *Picture:* the left panel.
 342. **Nothing sets the pitch.** The rise per radian is the held level, a mass in grid units, which is the same
      missing number as rounds 92 and 93. Not fitted; the round stops.
+     *Correction (Dec 22, 2026):* read as each lepton's own level, the pitch would differ for the electron, muon and
+     tau, giving three different shrinks, while Koide's form needs one strength shared by all three. So this reading
+     can't give the fix at all; only a pitch shared by every cell, a pure angle, could. Round 101 takes that up.
 
 **Labels.** *Known:* the trembling motion of the Dirac electron (Schrödinger 1930) and helical models of it (Barut and
 Zanghi 1984; Hestenes 1990); averaging a cosine over a sine wobble gives J₀. *Unproven:* that the jitter is the helix
