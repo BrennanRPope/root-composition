@@ -21,7 +21,7 @@ by contradiction, the tactics `grind`, `simp`, `omega`) stay Lean's, because the
 ## How the names were picked
 
 By use, not by going back over the 39 moves dropped on Dec 12 (the plan agreed on review). A count of the Lean
-names called in the 51 proof-language files (Dec 13, 2026, comments left out) gave the list; the most-called maths
+names called in the 51 Root Composition Language files (Dec 13, 2026, comments left out) gave the list; the most-called maths
 facts were proposed with RCL names and reviewed one at a time, a plain picture first (Dec 13, 2026):
 
 | Move | Settings | Covers (with the setting for each) | Review decision |
@@ -41,10 +41,10 @@ Mathlib names.
 
 ## What changed in the proofs
 
-337 call sites in 31 proof-language files now use the six moves instead of Lean's names (the switch was mechanical:
+337 call sites in 31 Root Composition Language files now use the six moves instead of Lean's names (the switch was mechanical:
 the same proof, a new name for the step). A few spots needed one line saying which form the setting stands for, where
 Lean's rewriting can't see through a setting on its own. The live use counts are in the register on
-[9.2.5](../README.md). Lean's names stay in files outside the proof language, and `Int.mul_le_mul_of_nonneg_left` (two
+[9.2.5](../README.md). Lean's names stay in files outside Root Composition Language, and `Int.mul_le_mul_of_nonneg_left` (two
 uses, on whole numbers) stays Lean's.
 
 ## Assumptions

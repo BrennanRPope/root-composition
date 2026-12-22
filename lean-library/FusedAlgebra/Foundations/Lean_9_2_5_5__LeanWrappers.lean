@@ -8,7 +8,7 @@
 
   Brennan, Dec 13, 2026, 12:17 AM CT: "we got rid of a lot of the functions that were thin veneers, but I think we
   should consider wrapping some of the lean functions so our language is consistent". The names were chosen by use:
-  a count of the Lean names that the proof language's files call (Dec 13, 2026), then reviewed one at a time with
+  a count of the Lean names that Root Composition Language's files call (Dec 13, 2026), then reviewed one at a time with
   him, 12:21 to 12:29 AM CT. The six moves here cover the most-called Lean facts that a mathematician also names:
 
     yield product keeps sign above zero        Rat.mul_nonneg, Rat.mul_pos, Rat.pow_nonneg, Rat.pow_pos

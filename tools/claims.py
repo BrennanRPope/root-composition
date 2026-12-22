@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """The core claims table: check it, and write docs/CLAIMS.md and docs/headlines.csv from docs/claims.csv.
 
-docs/claims.csv is the source, one row per core claim (Brennan, Nov 30, 2026: "reviewability is king").
-It is a CSV so it opens straight in Excel ("so people can just pull them into their excel and look at
-them"); it is UTF-8 with a byte-order mark so Excel reads the symbols. docs/headlines.csv, the short list
+docs/claims.csv is the source, one row per core claim (since Nov 30, 2026), so that a reader can review the theory claim by claim.
+It is a CSV so it opens straight in Excel; it is UTF-8 with a byte-order mark so Excel reads the symbols. docs/headlines.csv, the short list
 of headline theorems, is generated from it, never edited by hand.
 Each row names the Lean theorems and the check scripts behind the claim, the tree page it lives on, and
 the claims it uses. This script fails if any of those links is broken:
@@ -18,10 +17,9 @@ the claims it uses. This script fails if any of those links is broken:
   "known" or "reframing" claim with no source;
 - a position (kind "position") without its "proved" and "promote" notes, or a claim that uses a position.
 
-The rows sit on a confidence ladder (Brennan, Nov 30, 2026), strongest first:
+The rows sit on a confidence ladder (Nov 30, 2026), strongest first:
 theorem (proved in Lean), checked result (checked by a script), position (a reading we stand behind
-but haven't proved through the operation; "a claim is a stronger statement than what we ended up with ...
-more of a position") and open (a conjecture or unsettled question). The rung is worked out from the
+but haven't proved through the operation, which says less than a claim) and open (a conjecture or unsettled question). The rung is worked out from the
 row: kind "position" makes a position, otherwise evidence proven, checked or hypothesis makes a
 theorem, a checked result or an open row. Each position says what is proved, what is only a reading,
 and what Lean link would move it up. No row may use a position, and only open rows may use open rows.
@@ -32,10 +30,10 @@ Apart from the rung, the write-up column says whether the human page is finished
 Each row also names its branch of the tree (the main branch 0 to 9, listed in docs/TREE.md with a folder
 under topics/), which must be its page's branch or one the page is also at, and may be marked as a
 headline (theorems only). CLAIMS.md opens with the headlines, then lists every row grouped by branch,
-strongest first, then ready write-ups before drafts (Brennan, Nov 30, 2026).
+strongest first, then ready write-ups before drafts.
 
-Each row also carries an importance score, 0 to 3, beside its rung (Brennan, Dec 1, 2026: "the rigor is
-one thing but the actual how important is this we didn't actually get to"). The written rule is
+Each row also carries an importance score, 0 to 3, beside its rung (Dec 1, 2026), since how sure a claim is
+and how much it matters are different questions. The written rule is
 docs/IMPORTANCE.md: a base score from the README's guiding principle (0 foundation, 1 restates, 2 unifies or
 marks a sharp edge, 3 explains something the operation wasn't built for), plus one step up, capped at 3, for a real
 lead on a famous problem, named in the "famous" column. Every score has a one-line reason, and a hinges note
@@ -333,18 +331,17 @@ def render(all_rows, tree, framework, branches):
         "each pointing to the exact Lean theorem or check script behind it and to the page where the work is told in "
         "full. It is kept small on purpose: the README's guiding principle is an idea, not a catalog, so a row goes "
         "here only if the theory rests on it or it marks where the operation stops. Everything else stays on its page. "
-        "Brennan asked for this on Nov 30, 2026: \"reviewability is king\".\n"
+        "The list is here so that the theory can be reviewed claim by claim.\n"
     )
     rank0 = {t: i for i, t in enumerate(TIERS)}
     core = [r for r in all_rows if r["importance"] == "3"]
     if core:
         out.append("## Core list: what matters most\n")
         out.append(
-            "Rigor says how sure we are; importance says how much a row matters (Brennan, Dec 1, 2026). Each row "
+            "Rigor says how sure we are; importance says how much a row matters. Each row "
             "carries a score from 0 to 3 under the written rule in [IMPORTANCE.md](IMPORTANCE.md): a base score from "
             "the guiding principle (a theory is a compression, so what counts is explaining something the operation wasn't "
-            "built for), plus one step up for a real lead on a famous problem, which Brennan added: \"if we found "
-            "something in a lead on a famous problem, it feels like that would be important.\" The score treats "
+            "built for), plus one step up for a real lead on a famous problem. The score treats "
             "the sentence as if it holds; the rung beside it says how sure we are. These are the rows at 3, grouped "
             "by the problem they bear on, strongest rung first. A bound counts as much as a result: knowing where "
             "the operation stops is part of the theory.\n")
@@ -378,8 +375,8 @@ def render(all_rows, tree, framework, branches):
         out.append("")
     out.append("## The ladder\n")
     out.append(
-        "Every row sits on one rung, strongest first, so a reader knows how much weight each can bear "
-        "(Brennan, Nov 30, 2026). The rung is worked out from the row's labels, never set by hand. A separate "
+        "Every row sits on one rung, strongest first, so a reader knows how much weight each can "
+        "bear. The rung is worked out from the row's labels, never set by hand. A separate "
         "write-up column says whether the page is ready or still a draft; that is about the prose, not the "
         "strength, since a Lean proof can be done while its page is rough.\n"
     )
@@ -396,7 +393,7 @@ def render(all_rows, tree, framework, branches):
     out.append("## The table\n")
     out.append(
         "Every row, grouped by branch of the tree, and within a branch sorted by strength (theorem, checked "
-        "result, position, open) and then by write-up (ready before draft), as Brennan asked on Nov 30, 2026, so "
+        "result, position, open) and then by write-up (ready before draft), so "
         "the table can grow branch by branch. Each row's full entry is further down; the Uses column keeps the "
         "links back to the operation, and the tree below draws them. The same rows, with every column, are "
         "[claims.csv](claims.csv), ready to open in Excel and sort.\n"
@@ -421,8 +418,7 @@ def render(all_rows, tree, framework, branches):
     forced = [r for r in all_rows if (r.get("forced-fit") or "").strip()]
     out.append("## Forced fits\n")
     out.append(
-        "A forced fit (Brennan, Dec 1, 2026: \"we're just trying to see how things fit, not trying to fit them... "
-        "Sometimes you just have to try to fit them and then see where it doesn't fit\") is a row where a parameter, a "
+        "A forced fit is tried to see where a model fits and where it breaks. It is a row where a parameter, a "
         "piece or a form was chosen to match a target instead of derived from the axioms. It keeps its rung, but it is "
         "labelled so it is never read as a derivation, and it can't be a headline. Each says what was tuned, against "
         "what, and where it broke. Pages carry the same flag on the [tree](TREE.md).\n"
@@ -497,8 +493,8 @@ def render(all_rows, tree, framework, branches):
         "theorem": "Proved in Lean. The statement is the authority; the sentence is its plain reading.",
         "checked result": "Checked by a script. Evidence, not proof: each holds on the cases the script tries.",
         "position": (
-            "Readings we stand behind but haven't proved through the operation. Brennan, Nov 30, 2026: a claim is \"a "
-            "stronger statement\" than these, \"more of a position\". Each says what is proved, what is only a "
+            "Readings we stand behind but haven't proved through the operation. A position says "
+            "less than a claim. Each says what is proved, what is only a "
             "reading, and what Lean link would move it up."
         ),
         "open": "Conjectures and unsettled questions. Their checks cover only pieces; none is a result yet.",

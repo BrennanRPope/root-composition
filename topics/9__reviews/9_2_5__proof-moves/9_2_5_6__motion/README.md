@@ -6,7 +6,7 @@
 
 Newton's first law, the same law in every steadily moving frame, and the second law with unit mass, proved as chains
 of the proof language's moves on every dial. Started Dec 14, 2026, working up toward Newton's laws; proofs already
-in the repo are redone in RCL in place of the old ones, so there are never two different ways to prove the same thing. Status: working, rungs 1 to 4 of the ladder
+in the repo are redone in the proof language in place of the old ones, so there are never two different ways to prove the same thing. Status: working, rungs 1 to 4 of the ladder
 below. Parent: [9.2.5 Proof moves](../README.md). Lean:
 [`Lean_9_2_5_6__Motion.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_6__Motion.lean), core Lean
 only, no `sorry`, no real numbers (it is one of the files the no-reals check covers, [docs/REAL-FREE.md](../../../../docs/REAL-FREE.md)).

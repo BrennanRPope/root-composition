@@ -40,9 +40,8 @@ each page. `python3 tools/tree.py` checks that the registry, the folders, the pa
 
 ### The forced-fit flag (F)
 
-Brennan, Dec 1, 2026: "we're just trying to see how things fit, not trying to fit them... Sometimes you just have to
-try to fit them and then see where it doesn't fit." So a forced fit is allowed, and it is labelled so it is never
-mistaken for a result. A page is a **forced fit** when a parameter, a piece or a form on it was chosen to match a target
+Trying a fit shows where a model holds and where it breaks (rule of Dec 1, 2026). So a forced fit is allowed, and it is
+labelled so it is never mistaken for a result. A page is a **forced fit** when a parameter, a piece or a form on it was chosen to match a target
 (tuned, fitted to data, set to match, or put in by hand to make the model work) instead of derived from the axioms. The
 flag sits beside the status mark, not in place of it: a page can be O and a forced fit. A flagged page
 

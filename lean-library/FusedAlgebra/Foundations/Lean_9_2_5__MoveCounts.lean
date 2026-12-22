@@ -3,7 +3,7 @@
   ========================================================================================
 
   Written by `tools/move_counts.py` from the register in `Lean_9_2_5__MoveExamples`; do not edit by hand. Each row is
-  a move's name, the tactic `try_moves` runs for it, and its use count across the proof language's files. Most used
+  a move's name, the tactic `try_moves` runs for it, and its use count across Root Composition Language's files. Most used
   first; ties keep the register's order (the measured order for the tactics, then the rest). Every move is listed,
   including candidates with no uses yet (Brennan, Dec 10, 2026: "I'd rather just have it on the in the tactic as a
   try now, even if it's 0 uses so far").
