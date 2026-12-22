@@ -1,0 +1,18 @@
+pull alone (no shared zero), whole turn spread over w links:
+   w =     2: energy    8.0000   (large-w form 4 pi^2 s / w =   19.7392)
+   w =     3: energy    9.0000   (large-w form 4 pi^2 s / w =   13.1595)
+   w =     4: energy    8.0000   (large-w form 4 pi^2 s / w =    9.8696)
+   w =     6: energy    6.0000   (large-w form 4 pi^2 s / w =    6.5797)
+   w =    10: energy    3.8197   (large-w form 4 pi^2 s / w =    3.9478)
+   w =    20: energy    1.9577   (large-w form 4 pi^2 s / w =    1.9739)
+   w =    50: energy    0.7885   (large-w form 4 pi^2 s / w =    0.7896)
+   w =   100: energy    0.3947   (large-w form 4 pi^2 s / w =    0.3948)
+   w =  1000: energy    0.0395   (large-w form 4 pi^2 s / w =    0.0395)
+   w = 1 is not a wall: the combined pick reads a whole turn on one link as none; a link holds at most half a turn
+   so the narrowest whole-turn wall is two links, each at half a turn (round 96's wall counted once per link)
+   with no shared zero the energy keeps falling as w grows: the turn spreads as far as the loop allows
+with a shared zero of strength h, the cheapest ramp width (straight-ramp estimate) against sqrt(s/h):
+   h =   1e+00: best width    2 links, sqrt(s/h) =    1.00, ratio 2.00 (2 pi = 6.28)
+   h =   1e-01: best width   19 links, sqrt(s/h) =    3.16, ratio 6.01 (2 pi = 6.28)
+   h =   1e-02: best width   63 links, sqrt(s/h) =   10.00, ratio 6.30 (2 pi = 6.28)
+   h =   1e-03: best width  199 links, sqrt(s/h) =   31.62, ratio 6.29 (2 pi = 6.28)
