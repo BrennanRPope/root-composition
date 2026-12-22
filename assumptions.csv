@@ -381,7 +381,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__InvariantDerivative,Moves.InvariantDeriva
 FusedAlgebra.Foundations.Lean_9_2_5_1__InvariantDerivative,Moves.InvariantDerivative.tiny_step_squared_equal_zero,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets,Moves.LevelSets.chain_perm,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets,Moves.LevelSets.chain_sliceMembers,yes,,,
-FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets,Moves.LevelSets.cover_by_level_sets_patch_iff,yes,,yes,
+FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets,Moves.LevelSets.partition_into_level_sets_patch_iff,yes,,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets,Moves.LevelSets.is_agreeing_on_overlaps_iff,yes,,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets,Moves.LevelSets.restrict_to_cover_keeps_values,yes,,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets,Moves.LevelSets.sliceMembers_drop_level,yes,,,

@@ -30,13 +30,25 @@
   bounds (1951). Reading each on the dial, with the wall as the universe, is ours. The statements were first proved with
   Mathlib (lean-library-mathlib/FusedAlgebra/Topics/SetsFromOperation.lean); the Mathlib name is given where it differs.
 
-  Moves used: yield composition iff cross term cancels overlap (candidate, page 9.2.5.1), yield composition with absorbing
-  element equal absorbing element. New fields: `AdditiveContent.size`, `AdditiveContent.measured`.
+  **The split, not a correction.** Every result about two sets starts from their three distinct pieces: what only A
+  has, what only B has, and what both share (`size_union_eq_pieces`). No point lies in two pieces, so their sizes just
+  add and nothing is counted twice. On a list of points the pieces are the level sets of the key x ↦ (A x, B x), and
+  the union's count is the total of the slices' counts (partition into level sets, yield chain of whole equal chain of level
+  set chains, page 9.2.5.1); for measured sets, which can't be listed point by point, the one rule does the same job.
+  The dial is then plain algebra on the pieces (`pieces_on_dial_iff`): the operation adds a and b, in which the shared
+  piece sits twice, and the dial is where the cross term k·a·b takes the second one away. (Brennan, Dec 22, 2026, on
+  the earlier move that started from the doubled count and corrected it: "I'd rather it be more of a more fundamental
+  kind of set operation there".)
+
+  Moves used: partition into level sets and yield chain of whole equal chain of level set chains (candidates, page 9.2.5.1),
+  yield composition with absorbing element equal absorbing element. New fields: `AdditiveContent.size`,
+  `AdditiveContent.measured`.
 -/
 import FusedAlgebra.Topics.Lean_7_1_5_1__SetsFromOperation
 import FusedAlgebra.Topics.Lean_7_5_1__Combinatorics
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
+import FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace SetsFromOperation
@@ -111,6 +123,32 @@ theorem size_union_eq_diff_add (hA : μ.measured A) (hB : μ.measured B) :
   · congr 1; funext x; show (A x || B x) = ((A x && !B x) || B x); cases A x <;> cases B x <;> rfl
   · intro x; show (A x && !B x) = true → B x = false; cases A x <;> cases B x <;> decide
 
+/-- **Cut B along A**: |B| = |B \ A| + |A ∩ B|, the shared part written as A ∩ B, as for A.
+    Shape: the edge of A cuts B into the part outside A and the part inside. -/
+theorem size_eq_diff_add_inter_right (hA : μ.measured A) (hB : μ.measured B) :
+    μ.size B = μ.size (B \ A) + μ.size (A ∩ B) := by
+  have hc : B ∩ A = A ∩ B := by funext x; exact Bool.and_comm _ _
+  rw [← hc]; exact μ.size_eq_diff_add_inter hB hA
+
+/-- **Split the union into its three distinct pieces**: |A ∪ B| = |A \ B| + |B \ A| + |A ∩ B|.
+    Plain words: what only A has, what only B has, and what both share. No point is in two pieces, so the sizes just
+    add, and nothing is counted twice.
+    Formal: the one rule (`size_union_of_disjoint`) on pairwise disjoint pieces; on a list of points they are the level
+    sets of the key x ↦ (A x, B x), with the outside (false, false) left out.
+    Standard terms: a partition into atoms, or a Venn diagram's regions (mathematics); `GROUP BY (a, b)` on two flags
+    (SQL); additive OR as the sum of disjoint cases (probability).
+    Shape: three regions of a Venn diagram, laid side by side. -/
+theorem size_union_eq_pieces (hA : μ.measured A) (hB : μ.measured B) :
+    μ.size (A ∪ B) = μ.size (A \ B) + μ.size (B \ A) + μ.size (A ∩ B) := by
+  rw [μ.size_union_eq_diff_add hA hB, μ.size_eq_diff_add_inter_right hA hB]; constructive_ring
+
+/-- **The symmetric difference is the two outer pieces**: |A △ B| = |A \ B| + |B \ A|.
+    Shape: the Venn diagram with its middle region left out. -/
+theorem size_symmDiff_eq_pieces (hA : μ.measured A) (hB : μ.measured B) :
+    μ.size (symmDiff A B) = μ.size (A \ B) + μ.size (B \ A) :=
+  μ.size_union_of_disjoint (μ.measured_diff hA hB) (μ.measured_diff hB hA) (by
+    intro x; show (A x && !B x) = true → (B x && !A x) = false; cases A x <;> cases B x <;> decide)
+
 /-- **Union plus overlap is the plain sum**: |A ∪ B| + |A ∩ B| = |A| + |B|, for any two sets.
     Plain words: add the two sizes and the shared part gets counted twice, once in the union and once more.
     Formal: inclusion–exclusion for two sets, with no subtraction, so it holds for whole numbers too.
@@ -123,11 +161,8 @@ theorem size_union_add_size_inter (hA : μ.measured A) (hB : μ.measured B) :
     Shape: the two parts that stick out, with the shared part missing from both. -/
 theorem size_symmDiff_add_two_mul_size_inter (hA : μ.measured A) (hB : μ.measured B) :
     μ.size (symmDiff A B) + 2 * μ.size (A ∩ B) = μ.size A + μ.size B := by
-  have hs : μ.size (symmDiff A B) = μ.size (A \ B) + μ.size (B \ A) :=
-    μ.size_union_of_disjoint (μ.measured_diff hA hB) (μ.measured_diff hB hA) (by
-      intro x; show (A x && !B x) = true → (B x && !A x) = false; cases A x <;> cases B x <;> decide)
-  have hc : B ∩ A = A ∩ B := by funext x; exact Bool.and_comm _ _
-  rw [hs, μ.size_eq_diff_add_inter hA hB, μ.size_eq_diff_add_inter hB hA, hc]; constructive_ring
+  rw [μ.size_symmDiff_eq_pieces hA hB, μ.size_eq_diff_add_inter hA hB, μ.size_eq_diff_add_inter_right hA hB]
+  constructive_ring
 
 /-- **A universe splits into a set and what is outside it**: |U| = |U \ A| + |A| when A lies inside U. -/
 theorem size_eq_outside_add (hU : μ.measured U) (hA : μ.measured A) (hAU : ∀ x, A x = true → U x = true) :
@@ -171,13 +206,40 @@ end Semiring
 section Ring
 variable {R : Type} [CommRing R] (μ : AdditiveContent Ω R) {A B C U : Ω → Bool} {k N : R}
 
+/-- **The dial from three pieces**: with a = x + s and b = y + s (x and y what only one side has, s what both share),
+    the pieces laid side by side, x + y + s, equal a ∘ₖ b exactly when s + k·a·b = 0.
+    Plain words: the operation adds a and b, and the shared piece sits in both of them; the dial is the one whose cross
+    term takes the second copy away, so each piece is left once.
+    Formal: a ∘ₖ b = (x + y + s) + (s + k·a·b), an identity in any commutative ring, read as an equivalence.
+    Shape: three regions side by side, and the rectangle k·a·b with the area of the middle one, taken away. -/
+theorem pieces_on_dial_iff {x y s : R} :
+    x + y + s = circK k (x + s) (y + s) ↔ s + k * (x + s) * (y + s) = 0 := by
+  have key : circK k (x + s) (y + s) = (x + y + s) + (s + k * (x + s) * (y + s)) := by
+    rw [circK_def]; constructive_ring
+  constructor
+  · intro h
+    calc s + k * (x + s) * (y + s) = circK k (x + s) (y + s) - (x + y + s) := by rw [key]; constructive_ring
+      _ = 0 := by rw [← h]; constructive_ring
+  · intro h; rw [key, h]; constructive_ring
+
+/-- **The outer pieces at twice the dial**: if s + k·a·b = 0, the two outer pieces x + y equal a ∘₂ₖ b.
+    Shape: the cross term, doubled, takes the middle region out of both a and b. -/
+theorem outer_pieces_on_double_dial {x y s : R} (h : s + k * (x + s) * (y + s) = 0) :
+    x + y = circK (2 * k) (x + s) (y + s) := by
+  calc x + y = (x + y) + 2 * (s + k * (x + s) * (y + s)) := by rw [h]; constructive_ring
+    _ = circK (2 * k) (x + s) (y + s) := by rw [circK_def]; constructive_ring
+
 /-- **Which dial a union sits on**: |A ∪ B| = |A| ∘ₖ |B| exactly when |A ∩ B| + k·|A|·|B| = 0.
-    Plain words: a union is the operation on the dial whose cross term takes away exactly what the two sets share.
-    Formal: an equivalence in any commutative ring; no division, so it also covers dial 0 and empty sets.
-    Shape: the overlap, counted twice in a + b, is cut out once by the rectangle k·a·b. -/
+    Plain words: split the two sets into what only A has, what only B has and what they share; the union is those
+    three pieces once each, and it is the operation on the dial whose cross term takes away exactly the shared piece
+    that a + b holds twice.
+    Formal: an equivalence in any commutative ring; no division, so it also covers dial 0 and empty sets. From the
+    split (`size_union_eq_pieces`) and the algebra on pieces (`pieces_on_dial_iff`).
+    Shape: three Venn regions side by side; the rectangle k·a·b has the area of the middle one. -/
 theorem size_union_on_dial_iff (hA : μ.measured A) (hB : μ.measured B) :
-    μ.size (A ∪ B) = circK k (μ.size A) (μ.size B) ↔ μ.size (A ∩ B) + k * μ.size A * μ.size B = 0 :=
-  yield_composition_iff_cross_term_cancels_overlap (μ.size_union_add_size_inter hA hB)
+    μ.size (A ∪ B) = circK k (μ.size A) (μ.size B) ↔ μ.size (A ∩ B) + k * μ.size A * μ.size B = 0 := by
+  rw [μ.size_union_eq_pieces hA hB, μ.size_eq_diff_add_inter hA hB, μ.size_eq_diff_add_inter_right hA hB]
+  exact pieces_on_dial_iff
 
 /-- Independence read on the dial: if N is the wall of dial k (slope 1 + k·N = 0) and the overlap is a·b/N, stated
     i·N = a·b, then the cross term cancels the overlap. Shape: the overlap has the same share of A as B has of the whole. -/
@@ -202,11 +264,11 @@ theorem measure_union_indep (hA : μ.measured A) (hB : μ.measured B) (hN : (vie
     term is taken away twice. -/
 theorem measure_symmDiff_indep (hA : μ.measured A) (hB : μ.measured B) (hN : (view_as_affine_map k N).slope = 0)
     (hind : μ.size (A ∩ B) * N = μ.size A * μ.size B) :
-    μ.size (symmDiff A B) = circK (2 * k) (μ.size A) (μ.size B) :=
-  (yield_composition_iff_cross_term_cancels_overlap (μ.size_symmDiff_add_two_mul_size_inter hA hB)).2 (by
-    calc 2 * μ.size (A ∩ B) + 2 * k * μ.size A * μ.size B
-        = 2 * (μ.size (A ∩ B) + k * μ.size A * μ.size B) := by constructive_ring
-      _ = 0 := by rw [overlap_cancels_of_independent hN hind]; constructive_ring)
+    μ.size (symmDiff A B) = circK (2 * k) (μ.size A) (μ.size B) := by
+  have h0 := overlap_cancels_of_independent (k := k) hN hind
+  rw [μ.size_eq_diff_add_inter hA hB, μ.size_eq_diff_add_inter_right hA hB] at h0
+  rw [μ.size_symmDiff_eq_pieces hA hB, μ.size_eq_diff_add_inter hA hB, μ.size_eq_diff_add_inter_right hA hB]
+  exact outer_pieces_on_double_dial h0
 
 /-- **The slope is the share left outside.** On the dial whose wall is the universe, the slope 1 + k·|A| is −k times
     the size of what lies outside A, with −k = 1/N. So composing two independent sets multiplies slopes because it
@@ -420,6 +482,18 @@ theorem slope_is_share {K : Type} [Field K] (l : List Ω) (A : Ω → Bool) (hN 
     (by rw [hU]; exact slope_at_universe hN)
   refine Eq.trans h ?_
   rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def]; constructive_ring
+
+/-- **The split, read as slices of a list.** On listed points the three pieces of a union are the level sets of the
+    key x ↦ (A x, B x), and the union's count is the total of the slices' counts: partition into level sets, then yield
+    chain of whole equal chain of level set chains at dial 0, where the operation is plain adding. Here the evens and
+    the multiples of three below 12: 4 only even, 2 only multiples of three, 2 both, 8 in the union. -/
+example :
+    Moves.Borrowed.chain (0 : Moves.Fraction) (((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0)).map (fun _ => 1)) =
+      Moves.Borrowed.chain 0 ([(true, false), (false, true), (true, true)].map (fun c => Moves.Borrowed.chain 0
+        ((((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0)).filter
+          (fun x => decide ((x % 2 == 0, x % 3 == 0) = c))).map (fun _ => 1)))) :=
+  Moves.LevelSets.yield_chain_of_whole_equal_chain_of_level_set_chains 0 (fun x => (x % 2 == 0, x % 3 == 0))
+    (fun _ => 1) _ _ (by decide +kernel) (by decide +kernel)
 
 /-! ## 6. Infinite sets: repeating patterns on the whole numbers -/
 

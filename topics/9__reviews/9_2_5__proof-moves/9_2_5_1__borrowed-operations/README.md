@@ -479,7 +479,7 @@ core Lean 4, standard axioms only.
 | Name | Kind | What it does, in plain words |
 |---|---|---|
 | `Piece` (fields `patch`, `localSection`) | field | One piece: where it lives (a yes-or-no test per point) and what it says there. |
-| cover by level sets | candidate (query) | Given a key and a list of values, one patch per value: the points where the key takes that value. |
+| partition into level sets | candidate (query) | Given a key and a list of values, one patch per value: the points where the key takes that value. |
 | restrict to cover | candidate (camera) | Cuts a function into one piece per patch. |
 | is agreeing on overlaps | candidate (query) | Tests, on a list of points, that any two pieces give the same value wherever both apply. |
 | glue pieces | candidate (camera) | Puts pieces back into one function: at each point, the first piece whose patch holds it. Proof: `yield_glued_restriction_equal_original` (cut then glue gives back the original on every covered point). |

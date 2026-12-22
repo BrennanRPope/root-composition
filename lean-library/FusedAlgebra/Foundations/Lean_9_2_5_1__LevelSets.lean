@@ -28,20 +28,20 @@
   |---|---|---|
   | `Piece.patch` (field) | which points this piece covers | field |
   | `Piece.localSection` (field) | the values this piece holds on its points | field |
-  | **cover by level sets** | the slicing kind: one patch per value of a key, no overlaps | candidate move (a cover) |
+  | **partition into level sets** | the slicing kind: one patch per value of a key, no overlaps | candidate move (a cover) |
   | **restrict to cover** | give each patch the whole's values, kept on that patch | candidate move (shape-changing) |
   | **is agreeing on overlaps** | test: wherever two pieces both cover a point, their values match | candidate move (test) |
   | **glue pieces** | one whole from the pieces: at each point, the first covering piece's value | candidate move (shape-changing) |
   | **yield glued pieces agree with every piece** | if the pieces agree on overlaps, the glued whole matches every piece | candidate move (fact) |
   | **yield chain of whole equal chain of level set chains** | for slices: total of the whole = total of the slices' totals | candidate move (fact, uses the operation) |
 
-  The way of slicing is the cover, a parameter: level sets of any key (`cover_by_level_sets`), overlapping patches
+  The way of slicing is the cover, a parameter: level sets of any key (`partition_into_level_sets`), overlapping patches
   (any list of tests), residues mod p (the key x mod p, as with elliptic curves mod p). Fields first (Brennan, Dec 14,
   2026): what a piece covers and what it holds are its two fields, read as `piece.patch` and `piece.localSection`;
   restricting and gluing change shape, so they are moves. The act step is Lean's own `List.map` over the pieces (the
   move map was dropped as a copy, Dec 12, 2026), so it is not a new move. The whole chain cover → restrict → act →
   glue is split-apply-combine; it is not yet a shortcut, since no proof uses it (shortcuts name chains that recur). A
-  grid of slices (4D as rows and columns of 2D slices) is a cover by level sets of a pair of keys, laid out in rows and
+  grid of slices (4D as rows and columns of 2D slices) is a partition into level sets of a pair of keys, laid out in rows and
   columns; the layout is a way of drawing, not a proof step, so it is not a move. Restricting and then gluing gives
   the whole back (`yield_glued_restriction_equal_original`), so glue undoes restrict.
 
@@ -91,22 +91,27 @@ structure Piece (α β : Type) where
 
 variable {α β κ : Type}
 
-/-- **cover by level sets**: the slicing kind of cover, one patch for each listed value of a key.
+/-- **partition into level sets**: the slicing kind of cover, one patch for each listed value of a key.
     Plain words: pick a measurement and some values of it; each value's patch is the points that measure exactly
     that value. Fixing the radius gives circles, fixing the angle gives rays, fixing z gives flat layers, fixing
-    x mod p gives the residues mod p. The patches never overlap.
-    Formal: `cover_by_level_sets key levels = levels.map (fun c x => decide (key x = c))`, the level sets (fibers)
-    key⁻¹(c) for c in levels.
-    Standard terms: level sets or fibers of a function, a partition by values (mathematics; Mathlib `Set.preimage`,
-    `Finset.fiberwise`); a foliation (geometry); `GROUP BY key` (SQL); the shuffle by key (map-reduce); slicing a volume,
-    small multiples (graphics). -/
-def cover_by_level_sets [DecidableEq κ] (key : α → κ) (levels : List κ) : List (α → Bool) :=
+    x mod p gives the residues mod p. No point is in two patches.
+    Formal: `partition_into_level_sets key levels = levels.map (fun c x => decide (key x = c))`, the level sets (fibers)
+    key⁻¹(c) for c in levels. It is a partition of the points exactly when the listed values are distinct and every
+    point's key is listed (then each point lies in one patch, `sliceMembers_perm`); with a value missing, the points
+    measuring it are left out, and with a value listed twice, its patch appears twice.
+    Settings it covers: the fibers of any function; the equivalence classes of "same key" (x ~ y when key x = key y);
+    the residue classes mod p (key x mod p); the regions of a Venn diagram (key x ↦ (A x, B x), page 7.1.5.1).
+    Standard terms: level sets, fibers or preimages, a partition by values, equivalence classes (mathematics; Mathlib
+    `Set.preimage`, `Finset.fiberwise`, `Setoid.classes`); a foliation (geometry); `GROUP BY key` (SQL); the shuffle by
+    key (map-reduce); slicing a volume, small multiples (graphics).
+    Was: cover by level sets (renamed on review, Dec 22, 2026). -/
+def partition_into_level_sets [DecidableEq κ] (key : α → κ) (levels : List κ) : List (α → Bool) :=
   levels.map (fun c x => decide (key x = c))
 
-/-- What the slicing cover holds: each patch is the level set of one listed value. -/
-theorem cover_by_level_sets_patch_iff [DecidableEq κ] (key : α → κ) (levels : List κ) {U : α → Bool}
-    (hU : U ∈ cover_by_level_sets key levels) : ∃ c ∈ levels, ∀ x, U x = true ↔ key x = c := by
-  simp only [cover_by_level_sets, List.mem_map] at hU
+/-- What the partition holds: each patch is the level set of one listed value. -/
+theorem partition_into_level_sets_patch_iff [DecidableEq κ] (key : α → κ) (levels : List κ) {U : α → Bool}
+    (hU : U ∈ partition_into_level_sets key levels) : ∃ c ∈ levels, ∀ x, U x = true ↔ key x = c := by
+  simp only [partition_into_level_sets, List.mem_map] at hU
   obtain ⟨c, hc, rfl⟩ := hU
   exact ⟨c, hc, fun x => by simp⟩
 
@@ -247,7 +252,7 @@ theorem sliceMembers_drop_level {key : α → κ} {c : κ} :
     · simp [hx, hd]
     · simp [hx]
 
-/-- The slices of a cover by level sets hold every point once, when every point's key is listed once. -/
+/-- The slices of a partition into level sets hold every point once, when every point's key is listed once. -/
 theorem sliceMembers_perm (key : α → κ) :
     ∀ (levels : List κ) (xs : List α), levels.Nodup → (∀ x ∈ xs, key x ∈ levels) →
       (sliceMembers key levels xs).Perm xs
@@ -288,7 +293,7 @@ theorem chain_sliceMembers (k : R) (key : α → κ) (val : α → R) (xs : List
     slice (Cavalieri), on any dial of the operation.
     Formal: `levels.Nodup → (∀ x ∈ xs, key x ∈ levels) → chain k (xs.map val)
       = chain k (levels.map (fun c => chain k ((xs.filter (key · = c)).map val)))`, the slices being the patches of
-    `cover_by_level_sets key levels`.
+    `partition_into_level_sets key levels`.
     Standard terms: the fiberwise sum (mathematics; Mathlib `Finset.sum_fiberwise`, `Finset.prod_fiberwise`, for + and
     ×, not the operation); Cavalieri's principle and Fubini's theorem (the whole from its slices); `SUM` over
     `GROUP BY` then over the groups (SQL); reduce (map-reduce); combine (split-apply-combine). -/
@@ -320,15 +325,15 @@ def direction (p : Int × Int) : Int × Int :=
 def radiusLevels : List Int := [0, 1, 2, 4, 5, 8]
 
 /-- Polar slices, radius fixed: the six circles through the grid hold 1, 4, 4, 4, 8 and 4 points. -/
-example : (cover_by_level_sets radiusSq radiusLevels).map (fun U => (grid5.filter U).length) = [1, 4, 4, 4, 8, 4] := by
+example : (partition_into_level_sets radiusSq radiusLevels).map (fun U => (grid5.filter U).length) = [1, 4, 4, 4, 8, 4] := by
   decide
 
 /-- Polar slices, angle fixed: the ray through (1, 1) holds (1, 1) and (2, 2). -/
-example : (cover_by_level_sets direction [(1, 1)]).map (fun U => grid5.filter U) = [[(1, 1), (2, 2)]] := by
+example : (partition_into_level_sets direction [(1, 1)]).map (fun U => grid5.filter U) = [[(1, 1), (2, 2)]] := by
   decide
 
 /-- Act on each slice, then glue: double the height x + y on every circle; the glued whole is the doubled height. -/
-example : (grid5.map (glue_pieces ((restrict_to_cover (cover_by_level_sets radiusSq radiusLevels)
+example : (grid5.map (glue_pieces ((restrict_to_cover (partition_into_level_sets radiusSq radiusLevels)
       (fun p : Int × Int => p.1 + p.2)).map (fun pc => ⟨pc.patch, fun p => 2 * pc.localSection p⟩)) 0))
     = grid5.map (fun p => 2 * (p.1 + p.2)) := by
   decide

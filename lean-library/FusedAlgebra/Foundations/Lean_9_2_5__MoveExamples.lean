@@ -176,9 +176,9 @@ example (p : List Int) (a : Int) :
       = (view_as_affine_map 1 a).slope * Moves.InvariantDerivative.polynomial_derivative p a :=
   Moves.InvariantDerivative.invariant_derivative_equal_slope_times_derivative 1 p a
 
--- move: cover by level sets | query | candidate | Moves.LevelSets.cover_by_level_sets_patch_iff, def:Moves.LevelSets.cover_by_level_sets
+-- move: partition into level sets | query | candidate | Moves.LevelSets.partition_into_level_sets_patch_iff, def:Moves.LevelSets.partition_into_level_sets
 -- Example (setting: the 5 × 5 grid, key x² + y²): fixing the squared radius slices the grid into six circles.
-example : (Moves.LevelSets.cover_by_level_sets Moves.LevelSets.radiusSq Moves.LevelSets.radiusLevels).map
+example : (Moves.LevelSets.partition_into_level_sets Moves.LevelSets.radiusSq Moves.LevelSets.radiusLevels).map
     (fun U => (Moves.LevelSets.grid5.filter U).length) = [1, 4, 4, 4, 8, 4] := by decide
 
 -- move: restrict to cover | camera | candidate | Moves.LevelSets.restrict_to_cover_keeps_values, def:Moves.LevelSets.restrict_to_cover
@@ -196,7 +196,7 @@ example : Moves.LevelSets.is_agreeing_on_overlaps
 -- move: glue pieces | camera | candidate | Moves.LevelSets.yield_glued_restriction_equal_original, def:Moves.LevelSets.glue_pieces
 -- Example: restrict the height x + y to the circles, glue it back, and read it at (1, 2): 3, the height itself.
 example : Moves.LevelSets.glue_pieces (Moves.LevelSets.restrict_to_cover
-    (Moves.LevelSets.cover_by_level_sets Moves.LevelSets.radiusSq Moves.LevelSets.radiusLevels)
+    (Moves.LevelSets.partition_into_level_sets Moves.LevelSets.radiusSq Moves.LevelSets.radiusLevels)
     (fun q : Int × Int => q.1 + q.2)) 0 (1, 2) = 3 := by decide
 
 -- move: yield glued pieces agree with every piece | query | candidate | Moves.LevelSets.yield_glued_pieces_agree_with_every_piece
@@ -643,10 +643,5 @@ example (W : Moves.Limits.WatsonError.LaplaceExpansionSetting Moves.Fraction)
     (F : Moves.Limits.WatsonError.HalfLineCurve Moves.Fraction) (hF : W.Hugs F) :=
   Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
     (Moves.Limits.WatsonError.LaplaceExpansionSetting.remainder hF)
-
--- move: yield composition iff cross term cancels overlap | query | candidate | Moves.Borrowed.yield_composition_iff_cross_term_cancels_overlap
--- Example: sets of 4 and 6 points sharing 2 cover 8, and 2 − (1/12)·4·6 = 0, so 8 = 4 ∘ 6 on the dial −1/12.
-example : (8 : Moves.Fraction) = CircleOp.circK (-1 / 12) 4 6 :=
-  (Moves.Borrowed.yield_composition_iff_cross_term_cancels_overlap (i := 2) (by decide +kernel)).2 (by decide +kernel)
 
 end Moves.Examples

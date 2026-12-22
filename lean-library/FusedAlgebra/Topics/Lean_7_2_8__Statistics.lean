@@ -205,20 +205,37 @@ theorem union_add_overlap (ws : List (α × Moves.Fraction)) (A B : α → Moves
     Ex ws (fun a => circK (-1) (A a) (B a)) + Ex ws (fun a => A a * B a) = Ex ws A + Ex ws B := by
   rw [union_general]; constructive_ring
 
+/-- **Either event splits into three distinct pieces**, pointwise: x ∘₋₁ y = x·(1 − y) + y·(1 − x) + x·y, that is
+    A only, B only, and both. For 0/1 indicators exactly one piece is 1 wherever either event holds, so nothing is
+    counted twice. Shape: the three regions of a Venn diagram. -/
+theorem or_pieces (x y : Moves.Fraction) : circK (-1) x y = x * (1 - y) + y * (1 - x) + x * y := by
+  unfold circK; constructive_ring
+
+/-- **The chance of either event is the chances of its three pieces added**:
+    P(A ∪ B) = P(A only) + P(B only) + P(both), by `or_pieces` and adding chances. -/
+theorem union_pieces (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fraction) :
+    Ex ws (fun a => circK (-1) (A a) (B a)) =
+      Ex ws (fun a => A a * (1 - B a)) + Ex ws (fun a => B a * (1 - A a)) + Ex ws (fun a => A a * B a) := by
+  rw [Ex_congr ws _ _ (fun a => or_pieces (A a) (B a)), Ex_add, Ex_add]
+
 /-- **Dependence is the weight.** If the overlap is `lift` times what independence
-    predicts, P(A ∩ B) = lift·P(A)·P(B), then P(A ∪ B) = P(A) ◯[k] P(B) with k = −lift. -/
+    predicts, P(A ∩ B) = lift·P(A)·P(B), then P(A ∪ B) = P(A) ◯[k] P(B) with k = −lift.
+    From the three pieces (`union_pieces`): P(A) = P(A only) + P(both), the same for B, and the dial −lift is the
+    one whose cross term takes away the second copy of P(both) that P(A) + P(B) holds. -/
 theorem union_lift (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fraction) (lift : Moves.Fraction)
     (h : Ex ws (fun a => A a * B a) = lift * Ex ws A * Ex ws B) :
-    Ex ws (fun a => circK (-1) (A a) (B a)) = circK (-lift) (Ex ws A) (Ex ws B) :=
-  (Moves.Borrowed.yield_composition_iff_cross_term_cancels_overlap (union_add_overlap ws A B)).2 (by
-    rw [h]; constructive_ring)
+    Ex ws (fun a => circK (-1) (A a) (B a)) = circK (-lift) (Ex ws A) (Ex ws B) := by
+  have eA : ∀ a, A a * (1 - B a) = A a - A a * B a := by intro a; constructive_ring
+  have eB : ∀ a, B a * (1 - A a) = B a - A a * B a := by intro a; constructive_ring
+  rw [union_pieces, Ex_congr ws _ _ eA, Ex_congr ws _ _ eB, Ex_sub, Ex_sub, h]
+  unfold circK; constructive_ring
 
 /-- Disjoint events (lift 0): k = 0, plain addition, Kolmogorov's axiom. -/
 theorem union_disjoint (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fraction)
     (h : Ex ws (fun a => A a * B a) = 0) :
-    Ex ws (fun a => circK (-1) (A a) (B a)) = circK 0 (Ex ws A) (Ex ws B) :=
-  (Moves.Borrowed.yield_composition_iff_cross_term_cancels_overlap (union_add_overlap ws A B)).2 (by
-    rw [h]; constructive_ring)
+    Ex ws (fun a => circK (-1) (A a) (B a)) = circK 0 (Ex ws A) (Ex ws B) := by
+  have hl := union_lift ws A B 0 (by rw [h]; constructive_ring)
+  exact hl.trans (by unfold circK; constructive_ring)
 
 /-- Exclusive or with dependence: k = −2·lift. -/
 theorem xor_lift (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fraction) (lift : Moves.Fraction)

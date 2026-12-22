@@ -104,29 +104,6 @@ end Semiring
 section Ring
 variable {R : Type} [CommRing R]
 
-/-- **yield composition iff cross term cancels overlap** (candidate, Dec 22, 2026).
-    Plain words: two things are put together and the part they share gets counted twice, so the plain sum is too big by
-    the overlap. The operation's cross term can take that part away again, and it does so on exactly the right dial.
-    Formal: if u + i = a + b, then u = a ∘ₖ b exactly when i + k·a·b = 0, in any commutative ring, for every k.
-    Shape: two overlapping sheets; the rectangle k·a·b is cut out of the plain sum where the overlap i lay.
-    Settings: a union of sets (i the shared part); a symmetric difference (i twice the shared part); a chance of either
-    event (page 7.2.8); three sets, with i the overlap of a union with the third (page 7.1.5.1).
-    Mathlib: `Finset.card_union_add_card_inter` and `MeasureTheory.measure_union_add_inter` give the hypothesis; the
-    dial is ours.
-    Standard terms: inclusion–exclusion for two sets (mathematics); lift, or observed over expected overlap (data
-    mining, with k = −lift for chances); additive OR against bitwise OR, a + b = (a | b) + (a & b) (computer science). -/
-theorem yield_composition_iff_cross_term_cancels_overlap {k a b u i : R} (h : u + i = a + b) :
-    u = circK k a b ↔ i + k * a * b = 0 := by
-  have key : i + k * a * b = circK k a b - u := by
-    have e : i = a + b - u := by rw [← h]; constructive_ring
-    rw [e]; unfold circK; constructive_ring
-  constructor
-  · intro hu; rw [key, ← hu]; constructive_ring
-  · intro h0
-    calc u = circK k a b - (circK k a b - u) := by constructive_ring
-      _ = circK k a b - 0 := by rw [← key, h0]
-      _ = circK k a b := by constructive_ring
-
 /-- A line acting on a point kept as a pair (p, w), read as p / w; no division happens. -/
 def applyH (f : Aff R) (x : R × R) : R × R := (f.slope * x.1 + f.b * x.2, x.2)
 

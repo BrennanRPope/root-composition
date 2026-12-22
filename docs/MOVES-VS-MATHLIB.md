@@ -194,7 +194,7 @@ built as a sheaf. Six candidates in `Lean_9_2_5_1__LevelSets.lean`, checked by n
 
 | Candidate | Nearest Lean or Mathlib (checked) | Mark | Proposal |
 |---|---|---|---|
-| cover by level sets | `Set.preimage f {c}`, `Finset.fiberwise`, `Finset.filter` | wrapper | keep as veneer: the name says what it is for, and it is the cover parameter of the pattern |
+| partition into level sets | `Set.preimage f {c}`, `Finset.fiberwise`, `Finset.filter` | wrapper | keep as veneer: the name says what it is for, and it is the cover parameter of the pattern |
 | restrict to cover | `TopCat.Presheaf` restriction maps (on open sets) | wrapper | keep as veneer: finite, no topology |
 | is agreeing on overlaps | `TopCat.Presheaf.IsCompatible` | wrapper | keep as veneer, same reason |
 | glue pieces | the glued section from `TopCat.Sheaf.existsUnique_gluing` | wrapper | keep as veneer, same reason |
