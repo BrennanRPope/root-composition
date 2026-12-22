@@ -484,7 +484,7 @@ core Lean 4, standard axioms only.
 | is agreeing on overlaps | candidate (query) | Tests, on a list of points, that any two pieces give the same value wherever both apply. |
 | glue pieces | candidate (camera) | Puts pieces back into one function: at each point, the first piece whose patch holds it. Proof: `yield_glued_restriction_equal_original` (cut then glue gives back the original on every covered point). |
 | yield glued whole agrees with every piece | candidate (query) | If the pieces agree on overlaps, the glued function matches each piece on its patch. |
-| yield chain of whole equal chain of level set chains | candidate (query) | The big composition of a list on dial k equals the composition of each slice's composition, for distinct levels that cover the keys. |
+| yield chain equal by levelwise composition | candidate (query) | The big composition of a list on dial k equals the composition of each slice's composition, for distinct levels that cover the keys. |
 
 **What was already there.** Fubini for areas (`yield equal iterated areas by swapping order`), splitting an area at a
 point, GROUP BY by layer (section above), and list flattening (`unnest`, dropped Dec 12 as a copy of

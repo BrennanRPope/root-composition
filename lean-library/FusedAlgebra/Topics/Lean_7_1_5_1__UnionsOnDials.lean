@@ -33,14 +33,14 @@
   **The split, not a correction.** Every result about two sets starts from their three distinct pieces: what only A
   has, what only B has, and what both share (`size_union_eq_pieces`). No point lies in two pieces, so their sizes just
   add and nothing is counted twice. On a list of points the pieces are the level sets of the key x ↦ (A x, B x), and
-  the union's count is the total of the slices' counts (partition into level sets, yield chain of whole equal chain of level
-  set chains, page 9.2.5.1); for measured sets, which can't be listed point by point, the one rule does the same job.
+  the union's count is the total of the slices' counts (partition into level sets, then the total over its slices, page
+  9.2.5.1); for measured sets, which can't be listed point by point, the one rule does the same job.
   The dial is then plain algebra on the pieces (`pieces_on_dial_iff`): the operation adds a and b, in which the shared
   piece sits twice, and the dial is where the cross term k·a·b takes the second one away. (Brennan, Dec 22, 2026, on
   the earlier move that started from the doubled count and corrected it: "I'd rather it be more of a more fundamental
   kind of set operation there".)
 
-  Moves used: partition into level sets and yield chain of whole equal chain of level set chains (candidates, page 9.2.5.1),
+  Moves used: partition into level sets and yield chain equal by levelwise composition (candidates, page 9.2.5.1),
   yield composition with absorbing element equal absorbing element. New fields: `AdditiveContent.size`,
   `AdditiveContent.measured`.
 -/
@@ -485,15 +485,20 @@ theorem slope_is_share {K : Type} [Field K] (l : List Ω) (A : Ω → Bool) (hN 
 
 /-- **The split, read as slices of a list.** On listed points the three pieces of a union are the level sets of the
     key x ↦ (A x, B x), and the union's count is the total of the slices' counts: partition into level sets, then yield
-    chain of whole equal chain of level set chains at dial 0, where the operation is plain adding. Here the evens and
-    the multiples of three below 12: 4 only even, 2 only multiples of three, 2 both, 8 in the union. -/
+    chain equal by partition into level sets at dial 0, where the operation is plain adding. Here the evens and the
+    multiples of three below 12: 4 only even, 2 only multiples of three, 2 both, 8 in the union. -/
 example :
     Moves.Borrowed.chain (0 : Moves.Fraction) (((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0)).map (fun _ => 1)) =
-      Moves.Borrowed.chain 0 ([(true, false), (false, true), (true, true)].map (fun c => Moves.Borrowed.chain 0
-        ((((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0)).filter
-          (fun x => decide ((x % 2 == 0, x % 3 == 0) = c))).map (fun _ => 1)))) :=
-  Moves.LevelSets.yield_chain_of_whole_equal_chain_of_level_set_chains 0 (fun x => (x % 2 == 0, x % 3 == 0))
-    (fun _ => 1) _ _ (by decide +kernel) (by decide +kernel)
+      Moves.Borrowed.chain 0 ((Moves.LevelSets.partition_into_level_sets (fun x => (x % 2 == 0, x % 3 == 0))
+        ((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0))).map (fun U => Moves.Borrowed.chain 0
+          ((((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0)).filter U).map (fun _ => 1)))) :=
+  Moves.LevelSets.yield_chain_equal_by_levelwise_composition 0 (fun x => (x % 2 == 0, x % 3 == 0)) (fun _ => 1) _
+
+/-- The same slices, counted: 4 only even, 2 both, 2 only multiples of three (the order the values are last seen). -/
+example : (Moves.LevelSets.partition_into_level_sets (fun x => (x % 2 == 0, x % 3 == 0))
+    ((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0))).map
+      (fun U => (((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0)).filter U).length) = [2, 2, 4] := by
+  decide
 
 /-! ## 6. Infinite sets: repeating patterns on the whole numbers -/
 

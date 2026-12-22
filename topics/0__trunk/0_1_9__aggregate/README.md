@@ -185,7 +185,7 @@ difference a ⊖ b (0.1.8) is the totals-only shortcut for decompose.
 
 - **First look: is there a fold already?** Yes, and in too many places. `Moves.Borrowed.chain` (with its lift
   `stretch_chain`, order-freedom `chain_perm`, split `fold_append` and the slice-by-slice total
-  `yield_chain_of_whole_equal_chain_of_level_set_chains`) is the dial-k aggregate. The same fold is also written as
+  `yield_chain_equal_by_levelwise_composition`) is the dial-k aggregate. The same fold is also written as
   `foldCirc` (the k = 1 case, in Base), `foldW` (three topic files), `wfold` and `fold` (two more). So this page does
   not define the dial-k aggregate again. Folding those copies onto `chain` is a cleanup flagged below.
 - **Miss: "s counts the steps".** One reading said s is the number of times an element is repeated, which would put

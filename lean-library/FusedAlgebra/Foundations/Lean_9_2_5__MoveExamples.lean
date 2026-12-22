@@ -207,13 +207,12 @@ example (ps : List (Moves.LevelSets.Piece Int Int)) (xs : List Int)
     Moves.LevelSets.glue_pieces ps 0 x = p.localSection x :=
   Moves.LevelSets.yield_glued_whole_agrees_with_every_piece ps xs 0 h hx hp hpx
 
--- move: yield chain of whole equal chain of level set chains | query | candidate | Moves.LevelSets.yield_chain_of_whole_equal_chain_of_level_set_chains
+-- move: yield chain equal by levelwise composition | query | candidate | Moves.LevelSets.yield_chain_equal_by_levelwise_composition
 -- Example (setting: dial 1, the heights x + y on the grid, sliced into circles): total circle by circle.
 example : chain (1 : Int) (Moves.LevelSets.grid5.map (fun p => p.1 + p.2))
-    = chain 1 (Moves.LevelSets.radiusLevels.map (fun c => chain 1 ((Moves.LevelSets.grid5.filter
-        (fun x => decide (Moves.LevelSets.radiusSq x = c))).map (fun p => p.1 + p.2)))) :=
-  Moves.LevelSets.yield_chain_of_whole_equal_chain_of_level_set_chains 1 Moves.LevelSets.radiusSq _
-    Moves.LevelSets.radiusLevels Moves.LevelSets.grid5 (by decide) (by decide)
+    = chain 1 ((Moves.LevelSets.partition_into_level_sets Moves.LevelSets.radiusSq Moves.LevelSets.grid5).map
+        (fun U => chain 1 ((Moves.LevelSets.grid5.filter U).map (fun p => p.1 + p.2)))) :=
+  Moves.LevelSets.yield_chain_equal_by_levelwise_composition 1 Moves.LevelSets.radiusSq _ Moves.LevelSets.grid5
 
 -- move: view as reflected | camera | candidate | Moves.Borrowed.view_as_reflected_keeps_mirror, Moves.Borrowed.view_as_reflected_twice, Moves.Borrowed.view_as_reflected_diagonal_is_swizzle, Moves.Borrowed.view_as_reflected_half_is_flip, Moves.Borrowed.view_as_reflected_floor, def:view_as_reflected, Moves.Borrowed.swizzle_twice, Moves.Borrowed.swizzle_size, Moves.Borrowed.swizzle_cmul, def:swizzle, Moves.ProofGolf.Cantor.view_as_mirror_about_half, Moves.ProofGolf.Cantor.view_as_mirror_about_half_moves
 example (a b d : Moves.Fraction) : Moves.Borrowed.view_as_reflected (Moves.Borrowed.tripleParts 0 0 1) 0 (Moves.Borrowed.tripleParts a b d) =

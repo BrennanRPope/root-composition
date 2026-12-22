@@ -199,7 +199,7 @@ built as a sheaf. Six candidates in `Lean_9_2_5_1__LevelSets.lean`, checked by n
 | is agreeing on overlaps | `TopCat.Presheaf.IsCompatible` | wrapper | keep as veneer, same reason |
 | glue pieces | the glued section from `TopCat.Sheaf.existsUnique_gluing` | wrapper | keep as veneer, same reason |
 | yield glued whole agrees with every piece | `TopCat.Sheaf.existsUnique_gluing` | wrapper | keep as veneer, same reason |
-| yield chain of whole equal chain of level set chains | `Finset.sum_fiberwise`, `Finset.prod_fiberwise` (for + and × only) | says more: the operation's big composition on any dial | keep |
+| yield chain equal by levelwise composition | `Finset.sum_fiberwise`, `Finset.prod_fiberwise` (for + and × only) | says more: the operation's big composition on any dial | keep |
 
 ### Renamed or merged since Dec 11 (already judged on Dec 11)
 

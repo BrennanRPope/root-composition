@@ -33,7 +33,7 @@
   | **is agreeing on overlaps** | test: wherever two pieces both cover a point, their values match | candidate move (test) |
   | **glue pieces** | one whole from the pieces: at each point, the first covering piece's value | candidate move (shape-changing) |
   | **yield glued whole agrees with every piece** | if the pieces agree on overlaps, the glued whole matches every piece | candidate move (fact) |
-  | **yield chain of whole equal chain of level set chains** | for slices: total of the whole = total of the slices' totals | candidate move (fact, uses the operation) |
+  | **yield chain equal by levelwise composition** | for slices: total of the whole = total of the slices' totals | candidate move (fact, uses the operation) |
 
   The way of slicing is the cover, a parameter: level sets of any key (`partition_into_level_sets`), overlapping patches
   (any list of tests), residues mod p (the key x mod p, as with elliptic curves mod p). Fields first (Brennan, Dec 14,
@@ -327,23 +327,36 @@ theorem chain_sliceMembers (k : R) (key : α → κ) (val : α → R) (xs : List
     simp only [List.flatMap_cons, List.map_append, List.map_cons, chain]
     rw [Moves.Borrowed.fold_append, ih]
 
-/-- **yield chain of whole equal chain of level set chains**: if every point's key is one of the listed values, each
-    listed once, the operation's big composition of a value over the whole list is the big composition of the
-    slices' own big compositions.
-    Plain words: total each slice, then total the slices, and you get the total of the whole. Add up a solid slice by
-    slice (Cavalieri), on any dial of the operation.
-    Formal: `levels.Nodup → (∀ x ∈ xs, key x ∈ levels) → chain k (xs.map val)
-      = chain k (levels.map (fun c => chain k ((xs.filter (key · = c)).map val)))`, the slices being the patches of
-    `partition_into_level_sets key xs` when levels is `distinctValues (xs.map key)`.
-    Standard terms: the fiberwise sum (mathematics; Mathlib `Finset.sum_fiberwise`, `Finset.prod_fiberwise`, for + and
-    ×, not the operation); Cavalieri's principle and Fubini's theorem (the whole from its slices); `SUM` over
-    `GROUP BY` then over the groups (SQL); reduce (map-reduce); combine (split-apply-combine). -/
-theorem yield_chain_of_whole_equal_chain_of_level_set_chains (k : R) (key : α → κ) (val : α → R)
+/-- The total over slices for any listed values: if every point's key is one of the listed values, each listed once,
+    the big composition over the whole list is the big composition of the slices' own big compositions. The move
+    below is this with the values the key takes on the points. -/
+theorem chain_of_slices_of_listed_levels (k : R) (key : α → κ) (val : α → R)
     (levels : List κ) (xs : List α) (hnd : levels.Nodup) (hcov : ∀ x ∈ xs, key x ∈ levels) :
     chain k (xs.map val)
       = chain k (levels.map (fun c => chain k ((xs.filter (fun x => decide (key x = c))).map val))) := by
   rw [← chain_sliceMembers k key val xs levels]
   exact (chain_perm k ((sliceMembers_perm key levels xs hnd hcov).map val)).symm
+
+/-- **yield chain equal by levelwise composition**: the operation's big composition of a value over a list of points
+    is the big composition, over the patches of `partition_into_level_sets key xs`, of each patch's own big
+    composition.
+    Plain words: total each group, then total the group totals, and you get the same answer as totaling everything at
+    once, on any dial of the operation. Picture: slice a solid and add the slices (Cavalieri).
+    Formal: `chain k (xs.map val) = chain k ((partition_into_level_sets key xs).map
+      (fun U => chain k ((xs.filter U).map val)))`, for any key, values and points; no condition, since the partition
+    takes its values from the points. "Levelwise" here means one level set of the key at a time; elsewhere in
+    mathematics it usually means one degree at a time, which is not meant.
+    Standard terms: the fiberwise sum (mathematics; Mathlib `Finset.sum_fiberwise`, `Finset.prod_fiberwise`, for + and
+    ×, not the operation), next to `SUM` with `GROUP BY`, then a `SUM` over the groups (SQL); Cavalieri's principle and
+    Fubini's theorem (the whole from its slices); reduce (map-reduce); combine (split-apply-combine).
+    Was: yield chain of whole equal chain of level set chains (renamed on review, Dec 22, 2026; it took a list of
+    values and two conditions on them, and now takes its slices from the partition). -/
+theorem yield_chain_equal_by_levelwise_composition (k : R) (key : α → κ) (val : α → R) (xs : List α) :
+    chain k (xs.map val)
+      = chain k ((partition_into_level_sets key xs).map (fun U => chain k ((xs.filter U).map val))) := by
+  rw [chain_of_slices_of_listed_levels k key val (distinctValues (xs.map key)) xs (nodup_distinctValues _)
+    (fun x hx => (mem_distinctValues _ _).mpr (List.mem_map.mpr ⟨x, hx, rfl⟩)), partition_into_level_sets, List.map_map]
+  rfl
 
 end Totals
 
@@ -361,9 +374,6 @@ def radiusSq (p : Int × Int) : Int := p.1 * p.1 + p.2 * p.2
 def direction (p : Int × Int) : Int × Int :=
   let g : Int := Int.ofNat (Int.gcd p.1 p.2)
   (p.1 / g, p.2 / g)
-
-/-- The squared radii met on the grid. -/
-def radiusLevels : List Int := [0, 1, 2, 4, 5, 8]
 
 /-- Polar slices, radius fixed: the six circles through the grid hold 1, 4, 4, 4, 8 and 4 points. -/
 example : (partition_into_level_sets radiusSq grid5).map (fun U => (grid5.filter U).length) = [1, 4, 4, 4, 8, 4] := by
@@ -388,8 +398,8 @@ example : is_agreeing_on_overlaps
 
 /-- Totals from slices: the big composition on dial 1 of the heights x + y over the grid, circle by circle. -/
 example : chain (1 : Int) (grid5.map (fun p => p.1 + p.2))
-    = chain 1 (radiusLevels.map (fun c => chain 1 ((grid5.filter (fun x => decide (radiusSq x = c))).map
+    = chain 1 ((partition_into_level_sets radiusSq grid5).map (fun U => chain 1 ((grid5.filter U).map
         (fun p => p.1 + p.2)))) :=
-  yield_chain_of_whole_equal_chain_of_level_set_chains 1 radiusSq _ radiusLevels grid5 (by decide) (by decide)
+  yield_chain_equal_by_levelwise_composition 1 radiusSq _ grid5
 
 end Moves.LevelSets

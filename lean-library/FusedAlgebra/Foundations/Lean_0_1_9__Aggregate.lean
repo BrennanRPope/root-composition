@@ -16,7 +16,7 @@
 
   On dial k alone this aggregate is already in the library as `Moves.Borrowed.chain` (with its lift `stretch_chain`,
   order-freedom `chain_perm`, splitting `Moves.Borrowed.fold_append` and the slice-by-slice total
-  `yield_chain_of_whole_equal_chain_of_level_set_chains`). This file does not define it again (one proof per fact).
+  `yield_chain_equal_by_levelwise_composition`). This file does not define it again (one proof per fact).
   What it adds is the second dial d, a ∘ b = (a + b + k·ab)/(1 − d·ab), and what changes there:
 
   1. **Carry a pair, divide once at the end.** Each element x becomes the pair (1, x), read as 1 + x·ε in the number
