@@ -1,0 +1,8 @@
+SM1  zero (6.4528852 + 0.097544446j): M_a = 1.7e-21
+SM2  hand bound on dM_a/da (base, near, far, total):
+     p 1.05: -1.594  0.116  0.049  total -1.429
+     p 1.1: -1.473  0.286  0.119  total -1.068
+     p 1.15: -1.359  0.556  0.219  total -0.584
+     p 1.18: -1.294  0.801  0.300  total -0.193
+     p 1.2: -1.251  1.019  0.364  total 0.132
+SM4  largest dM_a/da on the grid: -1.371

@@ -2966,8 +2966,24 @@ real zeros, together cover a = p for every 1 < p ≤ 50:
   formulas are derived by hand, not in Lean.
 - 8 ≤ p ≤ 50: the ball-arithmetic certificate ([`gamma_rouche_cert.py`](gamma_rouche_cert.py)), for p − 1 ≤ a ≤ p.
   It trusts Arb through python-flint and cites the Phragmén–Lindelöf principle and Stirling-type bounds.
-The overlap 1.1 ≤ p ≤ 6/5 is covered twice. The two circles are not needed. For 1 < p < 1.1 only a = p is covered
-this way. The strip 1 < a < p there is still open, because the step from a + 1 down to a needs a + 1 ≤ p.
+The overlap 1.1 ≤ p ≤ 6/5 is covered twice. The two circles are not needed. For 1 < p < 1.1 the strip 1 < a < p is
+covered by the next paragraph, and a ≤ 1 by Pólya's theorem, as before.
+
+*The strip 1 ≤ a ≤ p for 1 < p ≤ 1.1: lowering a only helps (Dec 22, later; [`strip_monotone.py`](strip_monotone.py),
+[output](strip_monotone_output.txt)).* With the weight (1 − xᵖ)^(a−1), the same two-end identity holds. With
+ε = a − 1, a zero needs M_a(w) = ε ln p + ln(Γ(a)/Γ(p)) + (p − a) ln r + ln|n_a| − ln|φ_a| + r sin η = 0, where n_a
+now averages (1 + iy)^δ·q^ε over Gamma(a) and φ_a averages w_F^ε over Gamma(p). This checks to 1e−21 at a computed
+zero. Instead of redoing the corner for each a, the proof follows M as a falls from p. Its derivative in a is
+ln p + ψ(a) − ln r plus how the two averages move. For r ≥ π the first part is at most ln 1.1 + ψ(1.1) − ln π
+= −1.473. Within an eighth turn below the line, the two averages move by at most 0.286 + 0.119. This is bounded by
+hand with the same tools as Step 5: Cauchy–Schwarz with Var ln(rT) = ψ′(a) ≤ π²/6, |ln(1 + iy)| ≤ √2·t, and Gamma
+moments, all worst at p = a = 1.1, r = π. So dM_a/da ≤ −1.068 < 0, and M_a ≥ M_p > 0 by the edge proof. Further
+below, Step 6 goes through unchanged, since ε ≤ δ and the three constant terms are not negative. Step 1 and the
+reduction hold for any weight on (0, 1). So G_a has only real zeros for every 1 ≤ a ≤ p and 1 < p ≤ 1.1: the gap in
+the rule below p = 1.1 is closed on paper, resting on the edge proof and the same cited facts. These hand bounds
+close up to about p = 1.18 and fail at 1.2 (kept). The true derivative stays below −1.37 at every point sampled up to
+p = 1.2. So with the near-zone proof from p = 1.1, the rule holds for every a ≤ p and 1 < p ≤ 8, and at the top
+strip up to 50: on paper below 1.1, computer-assisted above. It is not in Lean and not refereed.
 
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
@@ -3256,7 +3272,7 @@ rising-multiplier miss, the step down in a, what fractional a ran into, the heli
 - `gamma_hand_total.py`, `gamma_hand_total_output.txt`, `gamma_hand_total.json`: the steepest-path skeleton with the proved majorants, old and new switchable (`stretch='line', cut='old', taylor='max'` gives the old one); minutes, run by hand.
 - `gamma_true_distance.py`, `gamma_true_distance_output.txt`, `gamma_true_distance.json`: F/centre by quadrature, the disc and half-plane tests. Its `centre` is shared with `gamma_two_circles.py`.
 - `corner_zeros.py`, `corner_zeros_output.txt`: the zeros of F at the corner p = a = 1: the exact first-order slide (CZ1), the second-order lift c_k (CZ2), the zeros followed out to p = 1.5 (CZ3) and compared with the balance height (p − 1) ln p / p (CZ4); mpmath, about four minutes, run by hand. `figures_corner_zeros.py` → `figures/fig63-lee-yang-corner-zeros.png`.
-- `corner_floor.py`, `corner_floor_output.txt`: the closed-form floor c(k, p) = 1 + Γ(2p) cos(πp/2)/(Γ(p) ln p (π(2k + p − 1))^p) under the zeros' lift, checked against them for k up to 40 and p up to 2.5 (CF1, CF2), the exact identity (CF3), c_k in closed form (CF4), the p = 1 floor's two positive pieces (CF5) and the margin for p > 1 (CF6); mpmath, about a minute, run by hand. `figures_corner_floor.py` → `figures/fig64-lee-yang-corner-floor.png`; `figures_corner_floor_proof.py` → `figures/fig65-lee-yang-floor-proof.png`. CF7 checks the two pointwise facts behind no real zero for 1 < p ≤ 1.618, CF8 and CF9 their hand proofs ((i) for p ≤ 1.3618, (ii) for p ≤ 1.2), and CF10 the lower half-plane; `corner_stretch.py`, `corner_stretch_output.txt`: (ii) toward p = 4/3, the half t ≤ 1 proved there (ST2), the half t ≥ 1 checked (ST3); `figures_corner_line_free.py` → `figures/fig66-lee-yang-line-free.png`.
+- `corner_floor.py`, `corner_floor_output.txt`: the closed-form floor c(k, p) = 1 + Γ(2p) cos(πp/2)/(Γ(p) ln p (π(2k + p − 1))^p) under the zeros' lift, checked against them for k up to 40 and p up to 2.5 (CF1, CF2), the exact identity (CF3), c_k in closed form (CF4), the p = 1 floor's two positive pieces (CF5) and the margin for p > 1 (CF6); mpmath, about a minute, run by hand. `figures_corner_floor.py` → `figures/fig64-lee-yang-corner-floor.png`; `figures_corner_floor_proof.py` → `figures/fig65-lee-yang-floor-proof.png`. CF7 checks the two pointwise facts behind no real zero for 1 < p ≤ 1.618, CF8 and CF9 their hand proofs ((i) for p ≤ 1.3618, (ii) for p ≤ 1.2), and CF10 the lower half-plane; `corner_stretch.py`, `corner_stretch_output.txt`: (ii) toward p = 4/3, the half t ≤ 1 proved there (ST2), the half t ≥ 1 checked (ST3); `strip_monotone.py`, `strip_monotone_output.txt`: the strip 1 ≤ a ≤ p for p ≤ 1.1 by monotonicity in a (SM1 to SM4); `figures_corner_line_free.py` → `figures/fig66-lee-yang-line-free.png`.
 - `gamma_two_circles.py`, `gamma_two_circles_output.txt`: the two circles around the Gamma centre (TC1) and the first wave near p = 1 where both lose their margin (TC2); mpmath, about four minutes on four cores, run by hand. `gamma_fine_checks.py`, `gamma_fine_checks_output.txt`: finer scans in s near the crossing and near p = 1.
 - `figures_stretch.py`: draws Figures 58 to 61 from the two JSON files.
 - `gamma_chain_exact.py`, `gamma_chain_exact_output.txt`: certified single-point bounds on the exact-average remainder, ball arithmetic; about two minutes on four cores, run by hand.
