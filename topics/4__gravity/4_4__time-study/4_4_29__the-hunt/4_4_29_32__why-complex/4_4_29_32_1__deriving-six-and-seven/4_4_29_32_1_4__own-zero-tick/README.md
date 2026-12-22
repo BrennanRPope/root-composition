@@ -5562,6 +5562,32 @@ solar system); it could still be looked at if the wall's pull and gravity's scre
 pieces. Otherwise the muon's gap has to come from somewhere other than a finite tick. Rounds 82 to
 89 and the brainstorm list the other places looked.
 
+## Round 98: what the rule takes as given (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: rounds 82 to 97 looked for something outside the lepton rule that could close the muon's gap. This round
+looks at the rule itself: Koide's ratio of two thirds with a phase of exactly two ninths. Which of the two do the
+measured masses press on, what does the rule take as given, and does the operation give a next term to two ninths of
+its own?
+
+**A side check first.** Muon-catalysed fusion (an established process, not the disputed "cold fusion" in metals) has
+new results: muonic deuterium molecules seen directly by x-ray spectroscopy (Science Advances, 2026) and fusion runs
+in a diamond cell at PSI (preprint). Both use the muon's mass as an input; neither measures it. Even a measurement
+from them would be far coarser than muonium's, which already fixes the muon-to-electron ratio about 360 times more
+finely than the gap, so they can't change the comparison. Looked at; dropped as a test.
+
+**The method, fixed before computing.**
+1. *What the masses allow.* With the general form √m ∝ 1 + c·cos(δ + 2πn/3), Koide's ratio Q = (1 + c²/2)/3, the three
+   measured masses fix Q and δ exactly; report both with their errors (the tau's dominates) and how far each sits from
+   two thirds and two ninths in its own errors. Then, taking Q as exactly two thirds, the phase the electron and muon
+   alone require, with its error, and the tau it then predicts.
+2. *What the rule takes as given.* For each of: Q exactly two thirds, the phase exactly two ninths, the masses being
+   pole masses, the same rule at every energy, say what the theory derives and what it only assumes, citing rounds.
+3. *A next term of the operation's own.* Whether composing the phase's two shares with the operation's cross term, on
+   any dial the theory sets, gives a correction of the size needed, with nothing chosen; if it needs a new number,
+   name it and stop. No scan of candidate numbers.
+Inputs: electron 0.51099895000(15) MeV, muon 105.6583755(23) MeV, tau 1776.93(9) MeV (CODATA 2022 and Particle Data
+Group); the lepton masses are read through quantum electrodynamics (muonium for the muon), labelled unproven here.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
