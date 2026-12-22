@@ -2954,7 +2954,7 @@ arithmetic–geometric mean inequality. At δ = 1/3 the reduced form is at least
 from there (ST3), but the one-line bounds used up to 6/5 close it only to about p = 1.22 (kept miss). The split at
 t = 1 is not a change of shape, only where those bounds switch. Keeping the secant power everywhere gives one formula
 for every t, Φ(t) = a·t·(t²/(1 + t²))^(δ/2) + (1 − t^(2δ))/(2δ) + (1 − δ²κπ²/4)/6 − κ(1 + t²)^(1/3), every piece of
-which falls as δ grows, so δ = 1/3 decides for every p ≤ 4/3. There Φ stays positive, smallest 0.052 near t = 1.62
+which falls as δ grows, so δ = 1/3 decides for every p ≤ 4/3. There Φ stays positive, smallest 0.026 near t = 1.55
 (ST4, numerical). A hand proof of that one inequality is what the all-hand stretch to 4/3 still needs.
 
 *Coverage of the edge a = p.* Three proofs of the same statement, that G(s) = ∫₀¹ (1 − xᵖ)^a cos(sx) dx has only

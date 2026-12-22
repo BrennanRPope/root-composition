@@ -21,7 +21,7 @@ ST4  no split at t = 1 (Dec 22, later): t = 1 is only where the one-line bounds 
        Phi(t) = a t (t^2/(1 + t^2))^(delta/2) + (1 - t^(2 delta))/(2 delta) + (1 - delta^2 kappa pi^2/4)/6 - kappa (1 + t^2)^(1/3).
      Every piece falls as delta grows (for t > 1 the second piece is -(t^(2 delta) - 1)/(2 delta), which rises), so
      delta = 1/3 decides for every p <= 4/3. Printed: Phi at delta = 1/3 stays positive for t from 1e-4 to 1e4, smallest
-     0.052 near t = 1.62. A hand proof of Phi >= 0 is the open step (numerical so far).
+     0.026 near t = 1.55. A hand proof of Phi >= 0 is the open step (numerical so far).
 mpmath, seconds; run by hand.
 """
 import mpmath as mp
