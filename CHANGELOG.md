@@ -71,7 +71,7 @@ No theorem, definition or instance in the core Lean library reaches Lean's `Clas
 
 ### Future work
 
-- **Lee–Yang on the ℓp ball.** For p above 1 and up to 6/5 there is now a [written proof](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/2__shapes/2_2_5__shape-dial-survey/README.md). It is on paper, not in Lean, not refereed, and cites some classical facts. From 1.1 to 50 the rule stays computer-assisted. One proof for the whole range is the goal.
+- **Lee–Yang on the ℓp ball.** For p above 1 and up to 6/5 there is now a [written proof](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/2__shapes/2_2_5__shape-dial-survey/README.md) of one main case, the weight (1 − xᵖ)^p, where the page's two settings a and p are equal. It is on paper, not in Lean, not refereed, and cites some classical facts. Below 1.1 the cases with a between 1 and p are open. From 1.1 to 50 the rule stays computer-assisted. One proof for the whole range is the goal.
 - **Lepton masses.** A long series of [tests on the own-zero tick page](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md) looks for the muon's mass and has not derived it. The misses are kept.
 - **Under review, not adopted:** a proposed axiom 8 and a proposed wall inertia. No axiom, core result or claim rests on either, and the proposed axiom failed the first test it was not built for ([status and tests](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/docs/AXIOMS.md#under-review-proposed-axioms-not-adopted)).
 
