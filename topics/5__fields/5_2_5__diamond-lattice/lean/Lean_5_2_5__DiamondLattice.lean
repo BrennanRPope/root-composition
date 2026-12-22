@@ -207,14 +207,18 @@ theorem sixteen_slope : dder 16 (1 / 3) = 9 / 4 := by unfold dder dden; grind
 theorem fortyfive_fixed : dmap 45 (1 / 4) = 1 / 4 := by unfold dmap lens; grind
 theorem fortyfive_slope : dder 45 (1 / 4) = 64 / 25 := by unfold dder dden; grind
 
-/-- Percolation (Q = 1): at the golden point t² = 1 − t the slope is 4 − 4t. -/
+/-- Percolation (Q = 1): at the golden point t² = 1 − t the slope is 4 − 4t.
+    Over ℚ nothing meets the hypothesis, so this draft says nothing; the library's copy, over any field with a witness, is
+    the working statement (Dec 22, 2026). -/
 theorem golden_slope (t : Rat) (h : t * t = 1 - t) (ht : t ≠ 0) (h1 : 1 + t ≠ 0) (h2 : 1 - t ≠ 0) :
     dder 1 t = 4 - 4 * t := by
   rw [slope_at_fixed 1 t (by grind) ht h1 h2]
   have : (1 + t) ^ 2 * (4 - 4 * t) = 4 := by grind
   grind
 
-/-- Ising (Q = 2, tribonacci point t³ + t² + t = 1): slope 4/(1 + t)². -/
+/-- Ising (Q = 2, tribonacci point t³ + t² + t = 1): slope 4/(1 + t)².
+    Over ℚ nothing meets the hypothesis, so this draft says nothing; the library's copy, over any field with a witness, is
+    the working statement (Dec 22, 2026). -/
 theorem ising_slope (t : Rat) (h : t ^ 3 + t ^ 2 + t = 1) (ht : t ≠ 0) (h1 : 1 + t ≠ 0)
     (h2 : 1 - t ≠ 0) : dder 2 t = 4 / (1 + t) ^ 2 :=
   slope_at_fixed 2 t (by grind) ht h1 h2

@@ -168,7 +168,8 @@ elab "#check_choice_free" : command => do
     let mod := env.header.moduleNames[i]
     unless (`FusedAlgebra).isPrefixOf mod do continue
     for n in env.header.moduleData[i]!.constNames do
-      if n.isInternalDetail then continue
+      -- private helpers count too: their stored names hold a module prefix that reads as internal, so it is taken off
+      if ((privateToUserName? n).getD n).isInternalDetail then continue
       let some ci := env.find? n | continue
       let some _ ← liftCoreM (findDeclarationRanges? n) | continue
       if isMetaCode ci then tacticCode := tacticCode + 1; continue

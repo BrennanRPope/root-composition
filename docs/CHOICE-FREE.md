@@ -29,8 +29,10 @@ work and neither picks anything. So "constructive" here has its usual Lean meani
 
 `#check_choice_free` in `lean-library/Check.lean` runs in `lean-library/build.sh`, which CI runs on every push.
 
-- **Roots:** every declaration written in the core library (theorems, definitions, instances), as in the other
-  checks. Tactic code is counted apart, as in the real-free check.
+- **Roots:** every declaration written in the core library (theorems, definitions, instances), private helpers
+  included (since Dec 22, 2026; until then a private helper was covered only through a public declaration that uses
+  it). Unnamed `example`s leave nothing behind to check, and the Reality Check answer sheet
+  (`lean-library/RootCompositionRealityCheck.lean`) sits outside the library, so neither is a root. Tactic code is counted apart, as in the real-free check.
 - **Walk:** each declaration is followed through everything its statement and its proof use, down to Lean's core;
   indirect use counts.
 - **Fails on:** any declaration that reaches `Classical.choice`. There is no list of exceptions.
@@ -849,6 +851,17 @@ number on this page.
   them once the pages read on `Moves.Fraction`. With the list empty, `tools/choice_known.txt` and
   `tools/choice_known.py` were retired and the check became a plain rule: no declaration in the core library reaches
   choice.
+- **The count gap whole again, Dec 22, 2026.** What the either-or was used for, that no set has a half-exponential
+  count, is now proved without excluded middle as a refusal: `no_count_between_polynomial_and_exponential` (page
+  1.4.5.1) takes a count that beats every polynomial and stays below 2^m at 2m atoms from some point on, and reaches a
+  contradiction. The either-or itself is still not claimed.
+- **Theorems no fraction could meet, Dec 22, 2026.** Seven theorems asked for a fraction with a property no fraction has
+  (a square equal to −1; t² + 2t = 1; t² = 1 − t; t³ + t² + t = 1), so they were true and said nothing:
+  `ThermoFused.wick_den` and `lens_fixed_point`, `DiamondLattice.golden_slope` and `ising_slope`,
+  `GraphTheory.golden_fixed`, `golden_slope` and `ising_fixed`. They keep their names and now hold over any commutative
+  ring or field (`ising_fixed` also asks for 2 ≠ 0, true of the fractions). Each has a witness theorem beside it that
+  meets every hypothesis in the field of 41 elements (`WrapAroundField`, on page 9.2.5's wrap-round ring), so none
+  can go empty again without the build failing.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
