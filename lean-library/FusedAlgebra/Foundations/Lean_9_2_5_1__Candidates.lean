@@ -127,6 +127,40 @@ theorem yield_composition_iff_cross_term_cancels_overlap {k a b u i : R} (h : u 
       _ = circK k a b - 0 := by rw [← key, h0]
       _ = circK k a b := by constructive_ring
 
+/-- A total doesn't depend on the order it is added in. -/
+theorem sumL_perm {l l' : List R} (h : l.Perm l') : sumL l = sumL l' := by
+  induction h with
+  | nil => rfl
+  | cons x _ ih => show x + sumL _ = x + sumL _; rw [ih]
+  | swap x y l => show y + (x + sumL l) = x + (y + sumL l); constructive_ring
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+/-- **yield total zero by sign-reversing permutation** (candidate move, query level).
+
+    Interface: takes a list of points xs, a reshuffle σ of it and a value f with f(σx) = −f(x), in a commutative ring where
+    r + r = 0 forces r = 0; returns Σ f = 0.
+
+    Layman's: add up the values, then add them again after a reshuffle that turns each into its negative. The points are the
+    same, so the total is its own negative, and only zero is.
+
+    Formal: if σ permutes the points xs and f(σx) = −f(x), then Σ f = 0, in any commutative ring where r + r = 0 forces r = 0.
+    Shape: the reshuffle lays each point on a partner with the opposite value, and the pair cancels.
+    Standard terms: sign-reversing involution (combinatorics); an odd function over a symmetric range (calculus);
+    cancellation by symmetry (physics).
+    Example: the spin of a flow on a Klein bottle, page 6.2.6. -/
+theorem yield_total_zero_by_sign_reversing_permutation (double : ∀ r : R, r + r = 0 → r = 0) {α : Type} (xs : List α) (σ : α → α)
+    (hσ : (xs.map σ).Perm xs) (f : α → R) (h : ∀ x, f (σ x) = -f x) : sumL (xs.map f) = 0 := by
+  have e : sumL ((xs.map σ).map f) = -sumL (xs.map f) := by
+    clear hσ
+    induction xs with
+    | nil => show (0 : R) = -0; constructive_ring
+    | cons x xs ih => show f (σ x) + sumL ((xs.map σ).map f) = -(f x + sumL (xs.map f)); rw [h, ih]; constructive_ring
+  have s := sumL_perm (hσ.map f)
+  rw [e] at s
+  refine double _ ?_
+  calc sumL (xs.map f) + sumL (xs.map f) = sumL (xs.map f) + -sumL (xs.map f) := by rw [s]
+    _ = 0 := by constructive_ring
+
 /-- A line acting on a point kept as a pair (p, w), read as p / w; no division happens. -/
 def applyH (f : Aff R) (x : R × R) : R × R := (f.slope * x.1 + f.b * x.2, x.2)
 

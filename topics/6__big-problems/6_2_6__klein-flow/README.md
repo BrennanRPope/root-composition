@@ -14,6 +14,10 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 
 **Follow-up (Nov 27):** [periodic-box/](6_2_6_1__periodic-box/README.md) dials this setup to Clay's periodic box: the twist unfolds into the box one way, the height dial's wall does not move with the twist, and the twist lets 3D disturbances in faster by keeping period-doubled ones.
 
+**In the core library (Dec 22, 2026).** [Lean_6_2_6__KleinFlow.lean](../../../lean-library/FusedAlgebra/Topics/Lean_6_2_6__KleinFlow.lean) has this page's Lean and the periodic box's without Mathlib, over any
+commutative ring where doubling loses nothing. All of it comes from one minus sign: the glide reshuffles the grid and flips the
+spin, so the total spin equals its own negative.
+
 ## The plain result
 
 **Not a lead for the Navier–Stokes Millennium problem, and not a lead for quantum gravity.** Two-dimensional

@@ -261,6 +261,11 @@ def main():
         if stale:
             print("Move counts are out of date; run python3 tools/move_counts.py:", *map(str, stale), sep="\n  ")
             sys.exit(1)
+        page = REVIEW.read_text()
+        missing = [m["name"] for m in ranked if m["status"] == "candidate" and m["name"] not in page]
+        if missing:
+            print("Candidate moves missing from docs/MOVES-REVIEW.md; add a row for each:", *missing, sep="\n  ")
+            sys.exit(1)
         print(f"Move counts current: {len(ranked)} moves.")
         return
     OUT_LEAN.write_text(lean)

@@ -11,6 +11,10 @@ flow on both gluings), `classes.py` (which disturbances grow). Pictures: `fig_co
 `fig_joint.py` → `figures/`. Lean: `lean/KleinBox.lean` (5 theorems). DRAFT: everything is known work unless marked
 **ours**; the "ours" items are runs and readings, not theorems about Navier–Stokes.
 
+**In the core library (Dec 22, 2026).** [Lean_6_2_6__KleinFlow.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_2_6__KleinFlow.lean) proves the glide facts without Mathlib. The three tube
+checks become one theorem, `cross3_glideArrow`: flip two arrows, and the axis (a, b, c) of the turn between them becomes
+(−a, b, −c), for all arrows at once.
+
 ## The result in plain words
 
 **We can get from our working space to Clay's box, but only one way, and the twist is not the dial that matters.**

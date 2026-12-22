@@ -23,7 +23,7 @@
   **What replaced what.** The earlier proof (Mathlib, `Lean_7_2_12__ChebyshevView.lean` in the page's folder) wrote x as
   the side view (z + z⁻¹)/2 of a complex z, which takes a square root of a complex number, and sizes of complex numbers.
   This one never leaves whole-number combinations of a, b and squares. It holds over any commutative ring with a notion of
-  "not negative" (`NonnegPart`): every ordered field, and the constructive reals, where nobody can always decide a sign.
+  "not negative" (`Moves.Limits.NonnegPart`): every ordered field, and the constructive reals, where nobody can always decide a sign.
 
   Known: Chebyshev 1854; composition is textbook (Rivlin 1990); the turning count is the Christoffel–Darboux sum, used for
   real zeros in the theory of orthogonal polynomials and Sturm sequences. Ours: the pair-on-dials reading, the certificate
@@ -33,11 +33,12 @@ import FusedAlgebra.Topics.Lean_7_2_6__Dynamics
 import FusedAlgebra.Topics.Lean_9_2_4__Patterns
 import FusedAlgebra.Foundations.Lean_0_1_9__Aggregate
 import FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct
-import FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals
+import FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative
+import FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
 
 namespace ChebyshevCircle
 
-open CircleOp CircleOp.QuadraticPair CircleOp.E Lean.Grind Dynamics Patterns ComplexAnalysis
+open Moves.Limits CircleOp CircleOp.QuadraticPair CircleOp.E Lean.Grind Dynamics Patterns ComplexAnalysis
 
 attribute [local instance] Semiring.natCast Ring.intCast
 
@@ -193,136 +194,16 @@ theorem crossIm_lucas (x : Cx R) : ∀ n,
 
 end Ring
 
-/-! ## 3. A notion of "not negative" -/
-
-/-- **A notion of not negative on a commutative ring**: which numbers count as zero or more.
-    Plain words: sums, products and squares are never negative, and a number that is not negative either way is zero.
-    Formal: a cone P with P + P ⊆ P, P·P ⊆ P, all squares in P, P ∩ −P = {0}, on a ring where x² = 0 forces x = 0. It
-    need not decide, for a given x, whether x or −x is in P, so it fits the constructive reals.
-    Standard terms: a positive cone, a ring preordering (real algebra). -/
-structure NonnegPart (R : Type) [CommRing R] where
-  /-- **nonneg**: x counts as zero or more.
-      Plain words: x is not below zero.
-      Formal: membership in the cone P. -/
-  nonneg : R → Prop
-  add : ∀ {x y}, nonneg x → nonneg y → nonneg (x + y)
-  mul : ∀ {x y}, nonneg x → nonneg y → nonneg (x * y)
-  mul_self : ∀ x, nonneg (x * x)
-  eq_zero : ∀ {x}, nonneg x → nonneg (-x) → x = 0
-  eq_zero_of_mul_self : ∀ {x : R}, x * x = 0 → x = 0
-
-namespace NonnegPart
-variable {R : Type} [CommRing R] (P : NonnegPart R)
-
-theorem one : P.nonneg 1 := by have := P.mul_self 1; rwa [show (1 : R) * 1 = 1 from Semiring.one_mul 1] at this
-theorem zero : P.nonneg 0 := by have := P.mul_self 0; rwa [show (0 : R) * 0 = 0 from Semiring.zero_mul 0] at this
-theorem normSq (z : Cx R) : P.nonneg (Cx.normSq z) := P.add (P.mul_self _) (P.mul_self _)
-theorem two_mul {x : R} (h : P.nonneg x) : P.nonneg (2 * x) := by
-  have := P.add h h; rwa [show x + x = 2 * x by constructive_ring] at this
-theorem natCast : ∀ n : Nat, P.nonneg (n : R)
-  | 0 => by rw [Semiring.natCast_zero]; exact P.zero
-  | n + 1 => by rw [Semiring.natCast_succ]; exact P.add (natCast n) P.one
-theorem rsum {f : Nat → R} (h : ∀ j, P.nonneg (f j)) : ∀ n, P.nonneg (E.rsum f n)
-  | 0 => P.zero
-  | n + 1 => P.add (rsum h n) (h n)
-
-/-- If two numbers that are not negative add to zero, the first is zero. -/
-theorem eq_zero_of_add {x y : R} (hx : P.nonneg x) (hy : P.nonneg y) (h : x + y = 0) : x = 0 :=
-  P.eq_zero hx (by rwa [show -x = y by rw [show -x = y - (x + y) by constructive_ring, h]; constructive_ring])
-
-/-- Any linearly ordered field, with its own 0 ≤ x. -/
-def ofLinearOrder {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
-    [DecidableEq K] [DecidableLE K] : NonnegPart K where
-  nonneg x := 0 ≤ x
-  add := OrderedFieldFacts.add_nonneg
-  mul := OrderedFieldFacts.mul_nonneg
-  mul_self := Moves.Missing.sq_nonneg
-  eq_zero h1 h2 := Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) h1
-  eq_zero_of_mul_self h := (OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h).elim (fun h => h) (fun h => h)
-
-/-- Every positive number is two equal positive steps. -/
-private theorem exists_half {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
-    [OrderedRing α] [DecidableLE α] {x : α} (h : 0 < x) : ∃ e : α, 0 < e ∧ e + e = x := by
-  have two : (0 : α) < 2 := by constructive_linarith
-  refine ⟨x * (1 / 2), OrderedFieldFacts.mul_pos h (OrderedFieldFacts.one_div_pos two), ?_⟩
-  calc x * (1 / 2) + x * (1 / 2) = x * (2 * (1 / 2)) := by constructive_ring
-    _ = x := by rw [OrderedFieldFacts.mul_one_div_cancel (OrderedFieldFacts.ne_of_gt two)]; constructive_ring
-
-open Moves.Limits Moves.Limits.Bracket Moves.Limits.BracketConstructiveReals in
-/-- **The constructive reals**, with "no upper cut is below 0". Whether a given number is negative can't always be
-    decided, and nothing here asks. -/
-def ofConstructiveReals {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-    [DecidableLE α] : NonnegPart (BracketConstructiveReal α) where
-  nonneg a := ∃ x : Bracket α, BracketConstructiveReal.mk x = a ∧ ∀ n, 0 ≤ x.hi n
-  add := by
-    rintro _ _ ⟨x, rfl, hx⟩ ⟨y, rfl, hy⟩
-    exact ⟨Bracket.add x y, rfl, fun n => OrderedFieldFacts.add_nonneg (hx n) (hy n)⟩
-  mul := by
-    rintro _ _ ⟨x, rfl, hx⟩ ⟨y, rfl, hy⟩
-    refine ⟨Bracket.mul x y, rfl, fun n => ?_⟩
-    exact OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_nonneg (hx n) (hy n))
-      (mul_holds (x := x) (y := y) ⟨x.lo_le_hi n, OrderedFieldFacts.le_refl⟩ ⟨y.lo_le_hi n, OrderedFieldFacts.le_refl⟩).2
-  mul_self a := by
-    induction a using BracketConstructiveReal.ind with
-    | h x => exact ⟨Bracket.mul x x, rfl, fun n => OrderedFieldFacts.le_trans (Moves.Missing.sq_nonneg (x.lo n))
-        (mul_holds (holds_lo x n) (holds_lo x n)).2⟩
-  eq_zero := by
-    rintro _ ⟨x, rfl, hx⟩ ⟨y, hy, hy0⟩
-    refine BracketConstructiveReal.sound ((equal_ofRat_iff x 0).2 fun n => ⟨?_, hx n⟩)
-    have e : y ≈ Bracket.neg x := BracketConstructiveReal.exact hy
-    refine if h : x.lo n ≤ 0 then h else ?_
-    have h := OrderedFieldFacts.lt_of_not_le h
-    obtain ⟨e', he, h6⟩ := exists_half h
-    obtain ⟨m, hm⟩ := y.narrows e' he
-    obtain ⟨p, hp, hq⟩ := shared_point_of_equal e (n + m)
-    have h1 : y.lo m ≤ y.lo (n + m) := (holds_lo_later y (Nat.le_add_left m n)).1
-    have h2 : x.lo n ≤ x.lo (n + m) := (holds_lo_later x (Nat.le_add_right n m)).1
-    have h3 : p ≤ -x.lo (n + m) := hq.2
-    have h4 := hy0 m
-    have h5 := hp.1
-    constructive_linarith
-  eq_zero_of_mul_self := by
-    intro a
-    induction a using BracketConstructiveReal.ind with
-    | h x =>
-      intro h
-      have hold := (equal_ofRat_iff (Bracket.mul x x) 0).1 (BracketConstructiveReal.exact h)
-      -- a bracket that stays a distance l from 0 has squares that stay l² from 0, and the squares narrow onto 0
-      have far : ∀ n (l : α), 0 < l * l → (∀ p, x.Holds n p → l * l ≤ p * p) → False := by
-        intro n l hl hp
-        obtain ⟨e, he, h5⟩ := exists_half hl
-        obtain ⟨m, hm⟩ := (Bracket.mul x x).narrows e he
-        have h1 := hp _ (holds_lo_later x (Nat.le_add_right n m))
-        have h2 := mul_holds (holds_lo_later x (Nat.le_add_left m n)) (holds_lo_later x (Nat.le_add_left m n))
-        have h3 := (hold m).1
-        have h4 := h2.2
-        constructive_linarith
-      refine BracketConstructiveReal.sound ((equal_ofRat_iff x 0).2 fun n => ⟨?_, ?_⟩)
-      · refine if h : x.lo n ≤ 0 then h else ?_
-        have h := OrderedFieldFacts.lt_of_not_le h
-        exact (far n (x.lo n) (OrderedFieldFacts.mul_pos h h) fun p hp => by
-          have := OrderedFieldFacts.mul_nonneg (a := p - x.lo n) (b := p + x.lo n) (by have := hp.1; constructive_linarith)
-            (by have := hp.1; constructive_linarith)
-          rw [show (p - x.lo n) * (p + x.lo n) = p * p - x.lo n * x.lo n by constructive_ring] at this
-          constructive_linarith).elim
-      · refine if h : 0 ≤ x.hi n then h else ?_
-        have h := OrderedFieldFacts.lt_of_not_le h
-        have h' : 0 < -x.hi n := by constructive_linarith
-        exact (far n (-x.hi n) (OrderedFieldFacts.mul_pos h' h') fun p hp => by
-          have := OrderedFieldFacts.mul_nonneg (a := x.hi n - p) (b := -(p + x.hi n))
-            (by have := hp.2; constructive_linarith) (by have := hp.2; constructive_linarith)
-          rw [show (x.hi n - p) * -(p + x.hi n) = p * p - -x.hi n * -x.hi n by constructive_ring] at this
-          constructive_linarith).elim
-
-end NonnegPart
-
-/-! ## 4. Every solution of Tₙ(x) = c is real, for −1 ≤ c ≤ 1 -/
+/-! ## 3. Every solution of Tₙ(x) = c is real, for −1 ≤ c ≤ 1 -/
 
 section Zeros
 variable {R : Type} [CommRing R] (P : NonnegPart R)
 
+/-- |z|² is never negative. -/
+theorem normSq_nonneg (z : Cx R) : P.nonneg (Cx.normSq z) := P.add (P.mul_self _) (P.mul_self _)
+
 theorem chebEnergy_eq (x : Cx R) (n : Nat) : ∃ r, P.nonneg r ∧ chebEnergy x n = 1 + r :=
-  ⟨_, P.rsum (fun _ => P.two_mul (P.normSq _)) n, rfl⟩
+  ⟨_, P.rsum (fun _ => P.two_mul (normSq_nonneg P _)) n, rfl⟩
 
 theorem lucasEnergy_eq (x : Cx R) (m : Nat) :
     ∃ r, P.nonneg r ∧ Cx.normSq (lucas (2 * x) 1 (m + 1)) + lucasEnergy x m = 1 + r := by
@@ -330,7 +211,7 @@ theorem lucasEnergy_eq (x : Cx R) (m : Nat) :
   | 0 => exact ⟨0, P.zero, by show (1 * 1 + 0 * 0 : R) + 0 = 1 + 0; constructive_ring⟩
   | m + 1 =>
     refine ⟨Cx.normSq (lucas (2 * x) 1 (m + 1 + 1)) + (1 + rsum (fun j => 2 * Cx.normSq (lucas (2 * x) 1 (j + 1 + 1))) m),
-      P.add (P.normSq _) (P.add P.one (P.rsum (fun _ => P.two_mul (P.normSq _)) m)), ?_⟩
+      P.add (normSq_nonneg P _) (P.add P.one (P.rsum (fun _ => P.two_mul (normSq_nonneg P _)) m)), ?_⟩
     unfold lucasEnergy
     rw [rsum_shift, show Cx.normSq (lucas (2 * x) 1 (0 + 1)) = 1 by show (1 * 1 + 0 * 0 : R) = 1; constructive_ring]
     constructive_ring
@@ -376,7 +257,7 @@ theorem level_real (m : Nat) (x : Cx R) (c : R) (hc : P.nonneg (1 - c * c)) (hx 
   have re3 : r.re * q.re - r.im * q.im = c * c - 1 := congrArg Cx.re E3
   have im3 : r.re * q.im + r.im * q.re = 0 := congrArg Cx.im E3
   obtain ⟨s2, hs2⟩ : ∃ s2, s2 = Cx.normSq (⟨c, 0⟩ : Cx R) + r2 := ⟨_, rfl⟩
-  have hs2n : P.nonneg s2 := hs2 ▸ P.add (P.normSq _) h2
+  have hs2n : P.nonneg s2 := hs2 ▸ P.add (normSq_nonneg P _) h2
   have E2' : r.im * c = x.im * (1 + s2) := by rw [E2, hs2]; constructive_ring
   clear E2 E3 hr hq hx hs2 e1 e2
   revert E1 E2' re3 im3
@@ -408,7 +289,7 @@ theorem level_real (m : Nat) (x : Cx R) (c : R) (hc : P.nonneg (1 - c * c)) (hx 
     (P.eq_zero_of_add (P.mul_self (b * b)) (P.add (P.mul (P.mul_self (b * b)) t1) (P.add t2 t3))
       (by rw [← key]; constructive_ring)))
 
-/-! ## 5. … and lies between −1 and 1 -/
+/-! ## 4. … and lies between −1 and 1 -/
 
 /-- The room left on the floor, 1 − u², in terms of the counts: Uₙ² = n² − 4(1 − u²)·Σ_{j<n} (n − j)·Uⱼ². Its two parts,
     the running total and the step between neighbours, are proved together. -/

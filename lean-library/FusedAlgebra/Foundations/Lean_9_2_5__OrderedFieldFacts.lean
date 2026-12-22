@@ -667,8 +667,7 @@ end OrderedFieldFacts
     Standard terms: the Archimedean property of an ordered field (Mathlib `Archimedean`, stated there as
     0 < y → ∃ n, x ≤ n • y, and its lemma `exists_nat_ge`); with the witness as a function it is close to Mathlib's
     `FloorSemiring` (its `ceil`); in order theory, the whole numbers are cofinal (unbounded above) in α.
-    Named for what it says, not for a person (Brennan, Dec 18, 2026: "I want to avoid ego"; "it's just too much ego
-    in math right now"). Was: `Archimedean` (Dec 18, 2026). -/
+    Named for what it says, not for a person. Was: `Archimedean` (Dec 18, 2026). -/
 class WholeNumbersUnbounded (α : Type u) [Semiring α] [LE α] where
   /-- A whole number at or above x. -/
   wholeAbove : α → Nat

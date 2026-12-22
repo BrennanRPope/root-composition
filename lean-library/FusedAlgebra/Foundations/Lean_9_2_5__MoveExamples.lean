@@ -649,4 +649,11 @@ example (W : Moves.Limits.WatsonError.LaplaceExpansionSetting Moves.Fraction)
 example : (8 : Moves.Fraction) = CircleOp.circK (-1 / 12) 4 6 :=
   (Moves.Borrowed.yield_composition_iff_cross_term_cancels_overlap (i := 2) (by decide +kernel)).2 (by decide +kernel)
 
+-- move: yield total zero by sign-reversing permutation | query | candidate | Moves.Borrowed.yield_total_zero_by_sign_reversing_permutation
+-- Example: 1, 2, −1, −2 with x ↦ −x, which swaps the two halves of the list: the total is 0.
+example : CircleOp.sumL ([1, 2, -1, -2].map fun x : Moves.Fraction => x) = 0 :=
+  Moves.Borrowed.yield_total_zero_by_sign_reversing_permutation
+    (fun r h => by constructive_linarith) [1, 2, -1, -2] (fun x => -x)
+    (List.perm_append_comm (l₁ := [(-1 : Moves.Fraction), -2]) (l₂ := [1, 2])) (fun x => x) fun _ => rfl
+
 end Moves.Examples

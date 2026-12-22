@@ -41,15 +41,11 @@ theorem IsEnumeration.length_eq [DecidableEq α] {l m : List α} (hl : IsEnumera
     l.length = m.length :=
   (Moves.ProofGolf.Pigeonhole.perm_of_nodup_of_mem_iff hl.1 hm.1 fun a => ⟨fun _ => hm.2 a, fun _ => hl.2 a⟩).length_eq
 
-/-- Renaming points one to one keeps a list free of repeats. -/
-theorem nodup_map {f : α → β} (hf : ∀ a b, f a = f b → a = b) {l : List α} (h : l.Nodup) : (l.map f).Nodup :=
-  SetsFromOperation.nodup_map_of_inj hf h
-
 /-- **Add the point at infinity**: a line of points becomes a closed line. Shape: join the two ends in one new point. -/
 def withInfinity (l : List α) : List (Option α) := none :: l.map some
 
 theorem isEnumeration_withInfinity {l : List α} (h : IsEnumeration l) : IsEnumeration (withInfinity l) := by
-  refine ⟨List.nodup_cons.mpr ⟨fun hn => ?_, nodup_map (fun _ _ e => Option.some.inj e) h.1⟩, fun a => ?_⟩
+  refine ⟨List.nodup_cons.mpr ⟨fun hn => ?_, SetsFromOperation.nodup_map_of_inj (fun _ _ e => Option.some.inj e) h.1⟩, fun a => ?_⟩
   · obtain ⟨_, _, e⟩ := List.mem_map.mp hn; cases e
   · match a with
     | none => exact List.mem_cons_self
@@ -69,7 +65,7 @@ theorem isEnumeration_pairs {l : List α} {m : List β} (hl : IsEnumeration l) (
   | cons a l ih =>
     obtain ⟨ha, hl⟩ := List.nodup_cons.mp h
     show (m.map (fun v => (a, v)) ++ SetsFromOperation.pairs l m).Nodup
-    refine List.nodup_append.mpr ⟨nodup_map (fun _ _ e => congrArg Prod.snd e) hm.1, ih hl, fun x hx y hy e => ?_⟩
+    refine List.nodup_append.mpr ⟨SetsFromOperation.nodup_map_of_inj (fun _ _ e => congrArg Prod.snd e) hm.1, ih hl, fun x hx y hy e => ?_⟩
     obtain ⟨_, _, rfl⟩ := List.mem_map.mp hx
     obtain ⟨u, hu, hy⟩ := List.mem_flatMap.mp hy
     obtain ⟨_, _, rfl⟩ := List.mem_map.mp hy
@@ -110,8 +106,8 @@ theorem card_plane {l : List K} (h : IsEnumeration l) :
     IsEnumeration (planePoints l) ∧ (planePoints l).length = l.length ^ 2 + l.length + 1 := by
   have h1 := isEnumeration_pairs h h
   have h2 := isEnumeration_withInfinity h
-  refine ⟨⟨List.nodup_append.mpr ⟨nodup_map (fun _ _ e => Sum.inl.inj e) h1.1,
-    nodup_map (fun _ _ e => Sum.inr.inj e) h2.1, fun x hx y hy e => ?_⟩, fun p => ?_⟩, ?_⟩
+  refine ⟨⟨List.nodup_append.mpr ⟨SetsFromOperation.nodup_map_of_inj (fun _ _ e => Sum.inl.inj e) h1.1,
+    SetsFromOperation.nodup_map_of_inj (fun _ _ e => Sum.inr.inj e) h2.1, fun x hx y hy e => ?_⟩, fun p => ?_⟩, ?_⟩
   · obtain ⟨_, _, rfl⟩ := List.mem_map.mp hx
     obtain ⟨_, _, rfl⟩ := List.mem_map.mp hy
     cases e

@@ -436,6 +436,46 @@ theorem frey_semistable {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd A B
     exact Int.dvd_trans hd (Int.dvd_mul_left 256 _)
   rcases euclid_int hq h256 with h | h <;> exact h
 
+/-- 3e. **Δ and c4 of the Frey model share no factor**: semistability at every prime at once.
+    Shape: a cusp at a prime p would be p dividing both numbers, so one gcd says there is no cusp anywhere. -/
+theorem frey_coprime {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd A B = 1)
+    (h2 : 4 * a2 = B - A - 1) (h4 : 16 * a4 = -(A * B)) :
+    Int.gcd (freyModel a2 a4).disc (freyModel a2 a4).c4 = 1 := by
+  -- a gcd of 0 or at least 2 has a prime factor, and no prime divides both
+  have none : ∀ q : Nat, IsPrime q → ¬ q ∣ Int.gcd (freyModel a2 a4).disc (freyModel a2 a4).c4 := fun q hq hqg =>
+    have hqg : (q : Int) ∣ (Int.gcd (freyModel a2 a4).disc (freyModel a2 a4).c4 : Int) := by
+      obtain ⟨c, hc⟩ := hqg; exact ⟨(c : Int), by rw [hc]; exact Int.natCast_mul q c⟩
+    frey_semistable hC hcop h2 h4 hq (Int.dvd_trans hqg (WholeNumberFacts.Int.gcd_dvd_left _ _))
+      (Int.dvd_trans hqg (WholeNumberFacts.Int.gcd_dvd_right _ _))
+  match hg : Int.gcd (freyModel a2 a4).disc (freyModel a2 a4).c4 with
+  | 0 => exact absurd (hg ▸ Nat.dvd_zero 2) (none 2 ⟨Nat.le_refl 2, fun d hd => by
+      have hle := Nat.le_of_dvd (by constructive_linarith) hd
+      match d with
+      | 0 => exact absurd (Nat.eq_zero_of_zero_dvd hd) (by constructive_linarith)
+      | 1 => exact Or.inl rfl
+      | 2 => exact Or.inr rfl
+      | n + 3 => exact absurd hle (by constructive_linarith)⟩)
+  | 1 => rfl
+  | n + 2 =>
+    obtain ⟨p, hp, hd⟩ := Moves.ProofGolf.yield_prime_factor (N := n + 2) (Nat.le_add_left 2 n)
+    exact absurd (hg ▸ hd) (none p hp)
+
+/-- 3e. **Completing the square**: where 2 has an undo, t² + t = a has a solution exactly when 1 + 4a is a square. For the
+    Frey model's node, T² + T − a2 is the polynomial of the two tangent slopes, so this says when the node is split.
+    Shape: four t × (t + 1) rectangles around a unit square make the square of side 2t + 1. -/
+theorem exists_root_iff_exists_square {R : Type} [Lean.Grind.CommRing R] {half : R} (h : half * 2 = 1) (a : R) :
+    (∃ t, t * t + t = a) ↔ ∃ s, s * s = 1 + 4 * a := by
+  constructor
+  · rintro ⟨t, rfl⟩; exact ⟨2 * t + 1, by constructive_ring⟩
+  · rintro ⟨s, hs⟩
+    refine ⟨half * (s - 1), ?_⟩
+    calc half * (s - 1) * (half * (s - 1)) + half * (s - 1)
+        = half * half * (s * s) - half * (half * 2) * s + half * half + half * s - half := by constructive_ring
+      _ = half * half * (1 + 4 * a) - half * s + half * half + half * s - half * (half * 2) := by
+          rw [hs, h]; constructive_ring
+      _ = (half * 2) * (half * 2) * a := by constructive_ring
+      _ = a := by rw [h]; constructive_ring
+
 /-- 3e. At 2: A odd and 32 ∣ B make c4 odd and 4 ∣ Δ, so 2 is a bad prime with a node. -/
 theorem frey_at_two {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (hB : 32 ∣ B)
     (h2 : 4 * a2 = B - A - 1) (h4 : 16 * a4 = -(A * B)) :
