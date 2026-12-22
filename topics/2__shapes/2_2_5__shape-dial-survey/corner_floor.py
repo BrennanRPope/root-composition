@@ -58,6 +58,19 @@ CF8  the two pointwise facts by hand (Dec 22, paper), in the angle beta = arctan
        textbook inequalities (e^x >= 1 + x + x^2/2, cos x >= 1 - x^2/2, the Taylor bound e^x <= 1 + x + x^2/2 + x^3 e^x/6
        for x >= 0, ln(A/B) >= 1 - B/A, and the two turn/stretch facts above) turn (ii) into one elementary inequality
        G(t, p) >= 0 whose p -> 1 limit is H2; G holds on the grid up to p = 1.39 (printed), not yet proved by hand.
+CF9  (ii) PROVED for 1 < p <= 1.2 (Dec 22, paper). Writing |w_F|^2 = sec^2 beta (1 + X) with
+       X = 2c t^p cos^2 beta + sin^2 beta (t^(2 delta) - 1), and using CF8's turn and stretch facts, ln cos y >= -(2/pi) y^2,
+       Bernoulli (1 + X)^(delta/2) <= 1 + delta X/2 and 1 - cos^(2 - delta) beta >= (1 - delta/2) sin^2 beta, gives
+       H >= delta^2 K with K = a t^p sin^2 beta - sec^delta beta [sin^2 beta (t^(2 delta) - 1)/(2 delta) + beta^2 kappa],
+       a = (sin(pi delta/2)/delta)(1 - delta/2), kappa = p^2/2 + delta/(2 pi). Every piece moves the wrong way as delta
+       grows (a falls, kappa and the powers rise), so K >= 0 for all delta <= 0.2 follows from delta = 0.2 alone, in two
+       named stretches of the first step's turn beta:
+       beta <= pi/4 (t <= 1): beta/sin beta <= pi/(2 sqrt 2), and a t^(1+delta) + (1 - t^(2 delta))/(2 delta) has one
+         minimum, at t* = (a(1 + delta))^(-1/(1 - delta)); there it is 1.2098 against 2^(delta/2)(pi^2/8) kappa = 0.9941.
+       beta >= pi/4 (t >= 1): beta^2 <= (pi/2 - pi/(4t))^2 (arctan below its chord on [0, 1]), t^(2 delta) - 1 <= 2 delta (t - 1)
+         (concave), and (2 - s)^2 (1 + s^2) <= 4 - 2s on [0, 1] (the difference is s(1 - s)^2 (2 - s)), with s = 1/t,
+         leave a quadratic in s whose top, times 2^(delta/2), is 1.2830 against a = 1.3906.
+     Printed: H - delta^2 K >= 0 and K >= 0 on the grid (spot checks), and the two numbers above.
 The floor is derived on paper to first order and checked numerically; it is PROVED (on paper) in the limit p -> 1 for
 every k (CF5); for p > 1 it rests on CF6's Q >= 0, which is checked, not proved, and on S's tiny tilt off the real
 axis, which CF6 ignores. Past p = 3, cos(pi p/2) turns positive and the correction lifts instead of lowering:
@@ -147,6 +160,17 @@ def G_elem(t_, p):
     return d*g - (d*d/2)*((P*b)**2*(1 + d*lam + d*d*lam*lam/2) - lN**2 + lF**2 + (d/3)*lF**3*mp.exp(d*lF))
 
 
+def K_elem(t_, p):
+    """CF9: the elementary function with H >= delta^2 K."""
+    P = mp.mpf(p); d = P - 1; c = mp.sin(mp.pi*d/2); b = mp.atan(t_); s2 = t_*t_/(1 + t_*t_)
+    return (c/d)*(1 - d/2)*t_**P*s2 - mp.sqrt(1 + t_*t_)**d*(s2*(t_**(2*d) - 1)/(2*d) + b*b*(P*P/2 + d/(2*mp.pi)))
+
+
+def H_exact(t_, p):
+    P = mp.mpf(p); d = P - 1; c = mp.sin(mp.pi*d/2)
+    return mp.re(w_near(t_, P)**d) - (1 + 2*c*t_**P + t_**(2*P))**(d/2) + d*c*t_**P
+
+
 def q_margin(k, p):
     """CF6's Q at real sigma = pi(2k + p - 1), divided by delta^2/sigma^2."""
     P = mp.mpf(p); d = P - 1; sig = mp.pi*(2*k + P - 1)
@@ -185,3 +209,7 @@ if __name__ == "__main__":
     T = [mp.mpf(10)**(mp.mpf(e)/40) for e in range(-320, 321)]
     print("     (ii) leading part: smallest (H2 - 0.218 sin^2 beta)/sin^2 beta on the grid %.4f" % min((H2(x) - (1 + mp.log(mp.pi/2) - mp.pi**2/8)*x*x/(1 + x*x))/(x*x/(1 + x*x)) for x in T))
     print("     (ii) elementary bound G / (delta^2 t^2/(1 + t)), smallest over t: " + "  ".join("p %.4g: %.3f" % (p, min(G_elem(x, p)/((p - 1)**2*x*x/(1 + x)) for x in T)) for p in (1.001, 1.01, 1.05, 1.08, 1.2, 1.3, 1.4)))
+    d0 = mp.mpf('0.2'); a0 = (mp.sin(mp.pi*d0/2)/d0)*(1 - d0/2); k0 = (1 + d0)**2/2 + d0/(2*mp.pi); ts_ = (a0*(1 + d0))**(-1/(1 - d0)); m0 = mp.pi**2/16*k0
+    print("CF9  at delta = 0.2: t <= 1 minimum %.4f vs %.4f;  t >= 1 top %.4f vs a = %.4f" % (a0*ts_**(1 + d0) + (1 - ts_**(2*d0))/(2*d0), 2**(d0/2)*mp.pi**2/8*k0, 2**(d0/2)*(1 + (4*m0 - 1)**2/(8*m0)), a0))
+    for p in (1.01, 1.1, 1.2):
+        print("     p %.2f: smallest (H - delta^2 K) and K, each over delta^2 t^2/(1 + t) or t^2/(1 + t): %.4f  %.4f" % (p, min((H_exact(x, p) - (p - 1)**2*K_elem(x, p))/((p - 1)**2*x*x/(1 + x)) for x in T), min(K_elem(x, p)/(x*x/(1 + x)) for x in T)))
