@@ -1,5 +1,5 @@
 /-
-  FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves: a proof language made of the theory's own moves (tree 9.2.5)
+  FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves: Root Composition Language, made of the theory's own moves (tree 9.2.5)
   ===========================================================================================================
 
   Companion: topics/9__reviews/9_2_5__proof-moves/README.md. Core Lean 4 only (no mathlib, no `sorry`).

@@ -8,8 +8,9 @@
 
 ## What this is
 
-**Root Composition Language (RCL)** (working name, Dec 11, 2026; it may still change): a proof language in Lean whose steps are the operation's own moves,
-so a proof reads as a chain of compositions. The aim is a set of operations that applies to almost all proofs, at
+**Root Composition Language (RCL)** (working name, Dec 11, 2026; it may still change): a language written inside Lean, whose steps are the operation's own moves,
+so a proof reads as a chain of compositions. It has two parts, an expression language and a proof language
+([the three names](#the-three-names)). The aim is a set of operations that applies to almost all proofs, at
 least in a hybrid way. Names
 say what a move does: `is_` for a yes-or-no test, `yield_` for a move that changes no shape and hands back a proved
 fact, and a plain verb for a move that changes the shape. Each move has a level, a use count and a place on the try
@@ -21,6 +22,48 @@ to rewrite, check the [proof index](../../../docs/PROOF-INDEX.md): every known t
 it is in moves yet, and which are proved twice. Status: working; the
 Lean is in `lean-library/FusedAlgebra/Foundations/Lean_9_2_5*`, and the parent branch is
 [9 Tools, maps, reviews](../../../INDEX.md).
+
+## The three names
+
+*Dec 21, 2026.* One name used to cover both what is built and what is proved. Now each has its own.
+
+```
+Lean                                          the host language
+└─ Root Composition Language (RCL)            the whole
+   ├─ Root Composition expression language    what you build
+   └─ Root Composition proof language         what you show
+```
+
+**One rule sorts everything: what does it hand back?**
+
+- **An object: the expression language.** The operation and its dials, undo, cutting into slices and gluing back, lines
+  and other structures with their fields, a statement still to be tested, and everything built from these, such as
+  constructive reals, integrals and Gamma.
+- **A proved fact: the proof language.** The moves that end in a proved equation, bound or answer, the lemmas under
+  them, and the tactics, whose job is to produce such facts.
+
+| Name | Hands back | Part |
+|---|---|---|
+| `circK`, `view_as_affine_map` | a number, a line | expression language |
+| `restrict_to_cover`, `glue_pieces` | the pieces, the whole again | expression language |
+| `Aff.slope` (a field) | a number | expression language |
+| `view_as_affine_map_compose`, `view_as_scaled` | a proved equation | proof language |
+| `yield_bound_by_unimodal_maximum` | a proved bound | proof language |
+| `try_moves` (a tactic) | a finished proof | proof language |
+
+Lean marks the same line itself: a `def` or a structure builds, a `theorem` shows.
+
+- **Short forms.** "RCL" and "the language" mean the whole; the two parts are always spelled out.
+- **Moves can use both.** The rule sorts Lean names, not rows of the move list. *Glue pieces*, for example, has a
+  function that puts the pieces back (expression language) and a theorem that nothing was lost (proof language). So the
+  move set and its versions belong to the whole.
+- **Not the camera and query split.** [That one](#two-kinds-of-move-camera-and-query-draft) says what a move does to the
+  view. `view_as_affine_map` and `view_as_scaled` both change the view; the first hands back a line, the second a proved
+  equation.
+- **Why these words.** All three are standard: a *host language* is the one an embedded language lives in, an
+  *expression language* is a small language for things to be evaluated (Common Expression Language), and Isabelle's Isar
+  calls itself a *proof language*. "Object language" and "metalanguage" were set aside: in Lean's own usage the object
+  language holds definitions and theorems alike, and the metalanguage is only the tactic code.
 
 *Dec 9, 2026.* The work turned to a proof language, built in Lean, in which every step is, where possible, a step of
 the theory itself. Proofs may come out longer, but they share one language, one set of methods and one set of
@@ -762,7 +805,7 @@ the tactics try first; each move also has an example, so people see the expected
 line per move and one example Lean checks. [`tools/move_counts.py`](../../../tools/move_counts.py) counts uses and
 writes this table and the order `try_moves` follows; CI fails if either is stale. Every move is on the try-list,
 candidates with no uses included, since use shows itself only over time; new moves sit low and climb as
-they get used. **Call sites** are a word count of the move's Lean names across the proof language's files, comments and
+they get used. **Call sites** are a word count of the move's Lean names across Root Composition Language's files, comments and
 declarations left out; **real proofs** are the theorems and lemmas among them (examples, definitions and tactics left
 out). Both are counted on every build, and the same numbers go into the Uses column of
 [docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md) (Dec 12, 2026: the usage counts go on the

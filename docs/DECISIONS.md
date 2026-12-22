@@ -72,7 +72,7 @@ within each group last. Changes to the axioms and core results have their own lo
   different dial settings, so it gets one name with the dial as a qualifier; three nouns suggested three operations, and
   "boost" read as a Lorentz boost where the chain composes no frames (4.4.31). See NAMING-COLLISIONS.md.
 
-## Proofs and the proof language
+## Proofs and Root Composition Language
 
 - **Prove in Lean as soon as a statement is exact; write the rule-it-out test first** (Dec 1, 2026).
 - **Core Lean 4 only** in the core library, unless a file says otherwise.
@@ -82,12 +82,17 @@ within each group last. Changes to the axioms and core results have their own lo
   general moves with parameters are preferred to near-duplicates. Each public move and field has a plain-words and a
   formal doc comment (Dec 13, 2026). Before adding a move, check whether it could be a field (Dec 13, 2026). A move
   that only renames a Mathlib lemma is kept only when its name fits the language and reads better.
+- **Expression language and proof language** (Dec 21, 2026). Root Composition Language is the name of the whole. What
+  hands back an object is its expression language, what hands back a proved fact is its proof language, and Lean is the
+  host language. Defined once, on [page 9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md#the-three-names); other
+  pages link there. The abbreviation RCL is for the whole only. Reason: one name was covering both, so a sentence
+  about proofs could silently mean the numbers and curves too.
 - **Candidate moves** (Dec 11, 2026). One-off proof tricks are recorded as candidates with a use count and promoted
   only once a real proof uses them. Reason: promotions are hard to reverse, so the move set is kept clean.
 - **Proof index** (Dec 11, 2026). [PROOF-INDEX.md](PROOF-INDEX.md) lists every known theorem the repo proves, so none is
   proved twice. Duplicates are marked, and none is deleted without the maintainer's approval.
-- **One proof per fact** (Dec 14, 2026). Where a proof already exists, an RCL proof replaces it rather than sitting
-  beside it.
+- **One proof per fact** (Dec 14, 2026). Where a proof already exists, a proof in the proof language replaces it rather
+  than sitting beside it.
 - **Global proofs preferred** (Dec 10, 2026). One argument for a whole range; split into regions only where a nameable
   change in shape occurs, never at arbitrary number ranges.
 - **Geometric proofs preferred** (Dec 13, 2026). Every step shows both the equation and what it does to the shape.
