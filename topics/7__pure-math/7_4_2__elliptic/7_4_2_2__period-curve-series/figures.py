@@ -3,6 +3,8 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 here = os.path.dirname(os.path.abspath(__file__))
 fig, axes = plt.subplots(1, 2, figsize=(10, 4.4))
@@ -39,7 +41,5 @@ for sp in ["top", "right"]:
 fig.tight_layout()
 os.makedirs(os.path.join(here, "figures"), exist_ok=True)
 out = os.path.join(here, "figures", "twelve-pyramid-stacks.png")
-fig.savefig(out, dpi=110)
-from PIL import Image
-Image.open(out).convert("RGB").quantize(256).save(out, optimize=True)
+save_small(fig, out, dpi=110)
 print("wrote", out)
