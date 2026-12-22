@@ -16,6 +16,7 @@
   First compiled in the shared library on Nov 27, as FusedAlgebra.Topics.Lean_7_4_3__HatPrimes
   (namespace CircleOp.HatPrimes, the library's convention; no proof changed).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 namespace CircleOp.HatPrimes
 
 /-- One supertile step on hat counts (H, T, P, F). -/
@@ -64,6 +65,6 @@ theorem period_7 : basis.map (iter 4 (stepMod 7)) = basis := by decide +kernel
 theorem period_13 : basis.map (iter 14 (stepMod 13)) = basis := by decide +kernel
 
 /-- The union rule (k = −1 in a + b + k·ab) is the complement of a product. -/
-theorem union_rule (a b : Int) : a + b + (-1) * (a * b) = 1 - (1 - a) * (1 - b) := by grind
+theorem union_rule (a b : Int) : a + b + (-1) * (a * b) = 1 - (1 - a) * (1 - b) := by constructive_arith
 
 end CircleOp.HatPrimes

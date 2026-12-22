@@ -60,6 +60,7 @@
      `count_loses_at_absorbing`). Choice-free.
 -/
 import FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace OneJointZero
 
@@ -357,39 +358,39 @@ theorem conj_reals_sizes (t : Int) (z : Int × Int) : conj (t, 0) = (t, 0) ∧ n
   simp only [conj, nrm, Prod.mk.injEq]; constructive_arith
 
 /-- Gaussian fractions: pairs of fractions, multiplied as complex numbers. -/
-def qm (z w : Rat × Rat) : Rat × Rat := (z.1 * w.1 - z.2 * w.2, z.1 * w.2 + z.2 * w.1)
-def qn (z : Rat × Rat) : Rat := z.1 * z.1 + z.2 * z.2
-def qs (t : Rat) (z : Rat × Rat) : Rat × Rat := (t * z.1, t * z.2)
-def p5 (z : Rat × Rat) : Rat × Rat := qm z (qm (qm z z) (qm z z))
+def qm (z w : Moves.Fraction × Moves.Fraction) : Moves.Fraction × Moves.Fraction := (z.1 * w.1 - z.2 * w.2, z.1 * w.2 + z.2 * w.1)
+def qn (z : Moves.Fraction × Moves.Fraction) : Moves.Fraction := z.1 * z.1 + z.2 * z.2
+def qs (t : Moves.Fraction) (z : Moves.Fraction × Moves.Fraction) : Moves.Fraction × Moves.Fraction := (t * z.1, t * z.2)
+def p5 (z : Moves.Fraction × Moves.Fraction) : Moves.Fraction × Moves.Fraction := qm z (qm (qm z z) (qm z z))
 /-- z ↦ z⁵/|z|⁴, written with fraction division (1/0 = 0 in Lean, so ρ(0) = 0). -/
-def fifth (z : Rat × Rat) : Rat × Rat := qs (1 / (qn z * qn z)) (p5 z)
+def fifth (z : Moves.Fraction × Moves.Fraction) : Moves.Fraction × Moves.Fraction := qs (1 / (qn z * qn z)) (p5 z)
 
-theorem qn_mul (z w : Rat × Rat) : qn (qm z w) = qn z * qn w := by simp only [qn, qm]; constructive_arith
-theorem p5_mul (z w : Rat × Rat) : p5 (qm z w) = qm (p5 z) (p5 w) := by
+theorem qn_mul (z w : Moves.Fraction × Moves.Fraction) : qn (qm z w) = qn z * qn w := by simp only [qn, qm]; constructive_arith
+theorem p5_mul (z w : Moves.Fraction × Moves.Fraction) : p5 (qm z w) = qm (p5 z) (p5 w) := by
   simp only [p5, qm, Prod.mk.injEq]; constructor <;> constructive_arith
 /-- **The fifth-power placement z ↦ z⁵/|z|⁴ multiplies.** -/
-theorem fifth_mult (z w : Rat × Rat) : fifth (qm z w) = qm (fifth z) (fifth w) := by
+theorem fifth_mult (z w : Moves.Fraction × Moves.Fraction) : fifth (qm z w) = qm (fifth z) (fifth w) := by
   simp only [fifth, qn_mul, p5_mul]
   generalize qn z = a; generalize qn w = b; generalize p5 z = u; generalize p5 w = v
   simp only [qs, qm, Prod.mk.injEq]
   have hd : 1 / (a * b * (a * b)) = 1 / (a * a) * (1 / (b * b)) := by
-    simp only [Rat.div_def, Rat.one_mul]; rw [show a * b * (a * b) = (a * a) * (b * b) by constructive_arith, Rat.inv_mul_rev, Rat.mul_comm]
+    simp only [OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul]; rw [show a * b * (a * b) = (a * a) * (b * b) by constructive_arith, OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.mul_comm]
   rw [hd]; constructor <;> constructive_arith
 
-theorem cancel2 (n x : Rat) (h : n ≠ 0) : 1 / (n * n) * (n * n * x) = x := by
-  have hnn : n * n ≠ 0 := by intro h0; rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> exact h h1
-  rw [← Rat.mul_assoc, Rat.div_def, Rat.one_mul, Rat.inv_mul_cancel _ hnn, Rat.one_mul]
+theorem cancel2 (n x : Moves.Fraction) (h : n ≠ 0) : 1 / (n * n) * (n * n * x) = x := by
+  have hnn : n * n ≠ 0 := by intro h0; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h0 with h1 | h1 <;> exact h h1
+  rw [← OrderedFieldFacts.mul_assoc, OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul, OrderedFieldFacts.inv_mul_cancel _ hnn, OrderedFieldFacts.one_mul]
 
 /-- It keeps every real fraction, every size, and i itself (i⁵ = i), so sync can't rule it out. -/
-theorem fifth_keeps_reals (t : Rat) : fifth (t, 0) = (t, 0) := by
+theorem fifth_keeps_reals (t : Moves.Fraction) : fifth (t, 0) = (t, 0) := by
   simp only [fifth, qs, p5, qm, qn, Prod.mk.injEq]
   by_cases ht : t = 0
   · subst ht; constructor <;> constructive_arith
-  · have htt : t * t ≠ 0 := by intro h0; rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> exact ht h1
+  · have htt : t * t ≠ 0 := by intro h0; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h0 with h1 | h1 <;> exact ht h1
     have := cancel2 (t * t) t htt
     constructor <;> constructive_arith
 
-theorem fifth_keeps_sizes (z : Rat × Rat) : qn (fifth z) = qn z := by
+theorem fifth_keeps_sizes (z : Moves.Fraction × Moves.Fraction) : qn (fifth z) = qn z := by
   have hq : qn (fifth z) = 1 / (qn z * qn z) * (1 / (qn z * qn z)) * qn (p5 z) := by
     simp only [fifth, qs, qn]; constructive_arith
   have hp : qn (p5 z) = qn z * qn z * (qn z * qn z) * qn z := by
@@ -398,8 +399,8 @@ theorem fifth_keeps_sizes (z : Rat × Rat) : qn (fifth z) = qn z := by
   generalize qn z = n
   by_cases hn : n = 0
   · subst hn; constructive_arith
-  · have hnn : n * n ≠ 0 := by intro h0; rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> exact hn h1
-    rw [show n * n * (n * n) * n = n * n * (n * n * n) by constructive_arith, Rat.mul_assoc, cancel2 n _ hn, cancel2 n n hn]
+  · have hnn : n * n ≠ 0 := by intro h0; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h0 with h1 | h1 <;> exact hn h1
+    rw [show n * n * (n * n) * n = n * n * (n * n * n) by constructive_arith, OrderedFieldFacts.mul_assoc, cancel2 n _ hn, cancel2 n n hn]
 
 theorem fifth_fixes_i : fifth (0, 1) = (0, 1) := by
   simp only [fifth, qs, p5, qm, qn, Prod.mk.injEq]; constructor <;> constructive_arith
@@ -418,24 +419,41 @@ theorem absr_loses : absr 1 = 1 ∧ absr (-1) = absr 1 ∧ (-1 : Int) ≠ 1 := b
 
 /-- On Gaussian fractions, the all-or-nothing map (zero to zero, everything else to 1) multiplies and places twice as
 once, and loses everything but whether a value is zero. -/
-def crush (z : Rat × Rat) : Rat × Rat := if qn z = 0 then (0, 0) else (1, 0)
-theorem crush_mult (z w : Rat × Rat) : crush (qm z w) = qm (crush z) (crush w) := by
+def crush (z : Moves.Fraction × Moves.Fraction) : Moves.Fraction × Moves.Fraction := if qn z = 0 then (0, 0) else (1, 0)
+theorem crush_mult (z w : Moves.Fraction × Moves.Fraction) : crush (qm z w) = qm (crush z) (crush w) := by
   simp only [crush, qn_mul]
-  by_cases hz : qn z = 0 <;> by_cases hw : qn w = 0 <;> simp [hz, hw, qm, Rat.mul_eq_zero] <;> constructive_arith
-theorem crush_idem (z : Rat × Rat) : crush (crush z) = crush z := by
   by_cases hz : qn z = 0
-  · have : crush z = (0, 0) := by simp [crush, hz]
-    rw [this]; simp [crush, qn, Rat.add_zero]
-  · have : crush z = (1, 0) := by simp [crush, hz]
-    rw [this]; simp [crush, qn, Rat.add_zero]
-theorem crush_loses : crush (0, 1) = crush (1, 0) ∧ crush (1, 0) = (1, 0) ∧ ((0, 1) : Rat × Rat) ≠ (1, 0) := by
-  simp [crush, qn, Rat.add_zero, Rat.zero_add]
+  · have h0 : qn z * qn w = 0 := by rw [hz]; constructive_ring
+    simp only [h0, ↓reduceIte]; simp only [hz, ↓reduceIte, qm, Prod.mk.injEq]; constructor <;> constructive_ring
+  · by_cases hw : qn w = 0
+    · have h0 : qn z * qn w = 0 := by rw [hw]; constructive_ring
+      simp only [h0, ↓reduceIte]; simp only [hz, hw, ↓reduceIte, qm, Prod.mk.injEq]; constructor <;> constructive_ring
+    · have h0 : ¬ qn z * qn w = 0 := OrderedFieldFacts.mul_ne_zero hz hw
+      simp only [h0, ↓reduceIte]; simp only [hz, hw, ↓reduceIte, qm, Prod.mk.injEq]; constructor <;> constructive_ring
+/-- The size of 0 is 0 and the size of 1 is not 0: the two values `crush` takes. -/
+theorem qn_zero : qn ((0 : Moves.Fraction), (0 : Moves.Fraction)) = 0 := by simp only [qn]; constructive_ring
+theorem qn_one_ne : ¬ qn ((1 : Moves.Fraction), (0 : Moves.Fraction)) = 0 := by
+  simp only [qn]; rw [show (1 : Moves.Fraction) * 1 + 0 * 0 = 1 by constructive_ring]
+  exact fun h => Lean.Grind.Field.zero_ne_one h.symm
+theorem crush_idem (z : Moves.Fraction × Moves.Fraction) : crush (crush z) = crush z := by
+  by_cases hz : qn z = 0
+  · have : crush z = (0, 0) := by simp only [crush, hz, ↓reduceIte]
+    rw [this]; simp only [crush, qn_zero, ↓reduceIte]
+  · have : crush z = (1, 0) := by simp only [crush, hz, ↓reduceIte]
+    rw [this]; simp only [crush, qn_one_ne, ↓reduceIte]
+theorem crush_loses : crush (0, 1) = crush (1, 0) ∧ crush (1, 0) = (1, 0) ∧ ((0, 1) : Moves.Fraction × Moves.Fraction) ≠ (1, 0) := by
+  have h01 : ¬ qn ((0 : Moves.Fraction), (1 : Moves.Fraction)) = 0 := by
+    simp only [qn]; rw [show (0 : Moves.Fraction) * 0 + 1 * 1 = 1 by constructive_ring]
+    exact fun h => Lean.Grind.Field.zero_ne_one h.symm
+  refine ⟨?_, ?_, fun h => Lean.Grind.Field.zero_ne_one (congrArg Prod.fst h)⟩
+  · simp only [crush, h01, qn_one_ne, ↓reduceIte]
+  · simp only [crush, qn_one_ne, ↓reduceIte]
 
-theorem qm_assoc (a b c : Rat × Rat) : qm (qm a b) c = qm a (qm b c) := by
+theorem qm_assoc (a b c : Moves.Fraction × Moves.Fraction) : qm (qm a b) c = qm a (qm b c) := by
   simp only [qm, Prod.mk.injEq]; constructor <;> constructive_arith
-theorem qm_comm (a b : Rat × Rat) : qm a b = qm b a := by
+theorem qm_comm (a b : Moves.Fraction × Moves.Fraction) : qm a b = qm b a := by
   simp only [qm, Prod.mk.injEq]; constructor <;> constructive_arith
-theorem qm_one (a : Rat × Rat) : qm a (1, 0) = a := by
+theorem qm_one (a : Moves.Fraction × Moves.Fraction) : qm a (1, 0) = a := by
   simp only [qm]; ext <;> constructive_arith
 
 /-- **Meetings group doesn't follow.** The joint J a b = ρ(a)·ρ(b) with the fifth-power placement passes the one-zero

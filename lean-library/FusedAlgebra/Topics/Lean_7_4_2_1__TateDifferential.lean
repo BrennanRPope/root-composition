@@ -74,8 +74,24 @@ theorem euler_operator_on_divisor_share (d : Nat) (e : Int) :
     e * xShare d e = xShare d e + 2 * yShare d e := by
   have h1 := two_mul_binomialTwo d
   have h2 := two_mul_binomialTwo_succ d
+  -- the three exponents d, −d and 0, one at a time
+  have k1 : e * (if e = (d : Int) then (d : Int) else 0)
+      = (if e = (d : Int) then (d : Int) else 0) + 2 * (if e = (d : Int) then binomialTwo d else 0) := by
+    by_cases h : e = (d : Int)
+    · subst h; simp only [↓reduceIte]; constructive_linarith
+    · simp only [h, ↓reduceIte]; constructive_ring
+  have k2 : e * (if e = -(d : Int) then (d : Int) else 0)
+      = (if e = -(d : Int) then (d : Int) else 0) + 2 * (if e = -(d : Int) then -binomialTwo (d + 1) else 0) := by
+    by_cases h : e = -(d : Int)
+    · subst h; simp only [↓reduceIte]; constructive_linarith
+    · simp only [h, ↓reduceIte]; constructive_ring
+  have k3 : e * (if e = 0 then -2 * (d : Int) else 0)
+      = (if e = 0 then -2 * (d : Int) else 0) + 2 * (if e = 0 then (d : Int) else 0) := by
+    by_cases h : e = 0
+    · subst h; simp only [↓reduceIte]; constructive_ring
+    · simp only [h, ↓reduceIte]; constructive_ring
   unfold xShare yShare
-  grind
+  constructive_linarith
 
 /-! ### 3. A whole qⁿ coefficient -/
 

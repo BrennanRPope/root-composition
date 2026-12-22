@@ -31,6 +31,7 @@
      d ≥ 2 is flat at the wall, so its undo's slope there is unbounded. Away from the wall the cube's undo is smooth.
 -/
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 open Lean.Grind
 namespace TurnsBuilt
@@ -306,80 +307,80 @@ end TurnsBuilt.Clock
 /-! ## E. (round 5) Smooth both ways, the wall included: on rationals, a power turn C·s^d with d ≥ 2 has no undo with
     a bounded slope at the wall s = 0 (v = −1); with d = 1 the undo y ↦ y / C has slope 1 / C. -/
 namespace TurnsBuilt.Smooth
-def pwQ (x : Rat) : Nat → Rat
+def pwQ (x : Moves.Fraction) : Nat → Moves.Fraction
   | 0 => 1
   | n + 1 => pwQ x n * x
 
-theorem pwQ_nonneg (s : Rat) (h0 : 0 ≤ s) : ∀ d, 0 ≤ pwQ s d
-  | 0 => by show (0 : Rat) ≤ 1; constructive_linarith
-  | d + 1 => by show 0 ≤ pwQ s d * s; exact Rat.mul_nonneg (pwQ_nonneg s h0 d) h0
+theorem pwQ_nonneg (s : Moves.Fraction) (h0 : 0 ≤ s) : ∀ d, 0 ≤ pwQ s d
+  | 0 => by show (0 : Moves.Fraction) ≤ 1; constructive_linarith
+  | d + 1 => by show 0 ≤ pwQ s d * s; exact OrderedFieldFacts.mul_nonneg (pwQ_nonneg s h0 d) h0
 
-theorem pwQ_le_sq (s : Rat) (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ d, 2 ≤ d → pwQ s d ≤ s * s
+theorem pwQ_le_sq (s : Moves.Fraction) (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ d, 2 ≤ d → pwQ s d ≤ s * s
   | 0, h => by constructive_linarith
   | 1, h => by constructive_linarith
   | 2, _ => by show 1 * s * s ≤ s * s; constructive_linarith
   | d + 3, _ => by
       have ih := pwQ_le_sq s h0 h1 (d + 2) (by constructive_linarith)
-      have m := Rat.mul_le_mul_of_nonneg_left h1 (pwQ_nonneg s h0 (d + 2))
+      have m := OrderedFieldFacts.mul_le_mul_of_nonneg_left h1 (pwQ_nonneg s h0 (d + 2))
       show pwQ s (d + 2) * s ≤ s * s
       constructive_linarith
 
 /-- Near the wall (slope 0) a power turn C·s^d with d ≥ 2 climbs so slowly that its undo is steeper than any bound N:
     some s > 0 has N · (C·s^d) < s. -/
-theorem steep_at_wall (C N : Rat) (hC : 0 < C) (hN : 0 ≤ N) (d : Nat) (hd : 2 ≤ d) :
-    ∃ s : Rat, 0 < s ∧ N * (C * pwQ s d) < s := by
-  have hu : 0 ≤ N * C := Rat.mul_nonneg hN (by constructive_linarith)
+theorem steep_at_wall (C N : Moves.Fraction) (hC : 0 < C) (hN : 0 ≤ N) (d : Nat) (hd : 2 ≤ d) :
+    ∃ s : Moves.Fraction, 0 < s ∧ N * (C * pwQ s d) < s := by
+  have hu : 0 ≤ N * C := OrderedFieldFacts.mul_nonneg hN (by constructive_linarith)
   have hpos : 0 < N * C + 1 := by constructive_linarith
-  refine ⟨(N * C + 1)⁻¹, Rat.inv_pos.mpr hpos, ?_⟩
+  refine ⟨(N * C + 1)⁻¹, OrderedFieldFacts.inv_pos.mpr hpos, ?_⟩
   generalize hs : (N * C + 1)⁻¹ = s
-  have hs0 : 0 < s := hs ▸ Rat.inv_pos.mpr hpos
-  have hsu : s * (N * C + 1) = 1 := by rw [← hs]; exact Rat.inv_mul_cancel _ (by constructive_linarith)
-  have hsnc : 0 ≤ s * (N * C) := Rat.mul_nonneg (by constructive_linarith) hu
+  have hs0 : 0 < s := hs ▸ OrderedFieldFacts.inv_pos.mpr hpos
+  have hsu : s * (N * C + 1) = 1 := by rw [← hs]; exact OrderedFieldFacts.inv_mul_cancel _ (by constructive_linarith)
+  have hsnc : 0 ≤ s * (N * C) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) hu
   have hs1 : s ≤ 1 := by constructive_linarith
   have hq := pwQ_le_sq s (by constructive_linarith) hs1 d hd
-  have m := Rat.mul_le_mul_of_nonneg_left hq hu
-  have sq : 0 < s * s := Rat.mul_pos hs0 hs0
+  have m := OrderedFieldFacts.mul_le_mul_of_nonneg_left hq hu
+  have sq : 0 < s * s := OrderedFieldFacts.mul_pos hs0 hs0
   have e : N * (C * pwQ s d) = (N * C) * pwQ s d := by constructive_ring
   have e2 : (N * C) * (s * s) = s - s * s := by constructive_arith
   constructive_linarith
 
 /-- With d = 1 the undo y ↦ y / C has the fixed slope 1 / C everywhere, the wall included. -/
-theorem one_power_undo (C : Rat) (hC : C ≠ 0) (s : Rat) : (C * s) * C⁻¹ = s := by
-  rw [Rat.mul_comm C s, Rat.mul_assoc, Rat.mul_inv_cancel C hC, Rat.mul_one]
+theorem one_power_undo (C : Moves.Fraction) (hC : C ≠ 0) (s : Moves.Fraction) : (C * s) * C⁻¹ = s := by
+  rw [OrderedFieldFacts.mul_comm C s, OrderedFieldFacts.mul_assoc, OrderedFieldFacts.mul_inv_cancel C hC, OrderedFieldFacts.mul_one]
 
-theorem pwQ_pos (s : Rat) (h0 : 0 < s) : ∀ d, 0 < pwQ s d
-  | 0 => by show (0 : Rat) < 1; constructive_linarith
-  | d + 1 => by show 0 < pwQ s d * s; exact Rat.mul_pos (pwQ_pos s h0 d) h0
+theorem pwQ_pos (s : Moves.Fraction) (h0 : 0 < s) : ∀ d, 0 < pwQ s d
+  | 0 => by show (0 : Moves.Fraction) < 1; constructive_linarith
+  | d + 1 => by show 0 < pwQ s d * s; exact OrderedFieldFacts.mul_pos (pwQ_pos s h0 d) h0
 
 /-- So no undo of C·s^d (d ≥ 2) has a bounded slope at the wall: whatever bound N and however near the wall (δ),
     some small s breaks it. A smooth undo would have one (its slope there), so the turn has no smooth undo. -/
-theorem no_smooth_undo (C N δ : Rat) (hC : 0 < C) (hN : 0 ≤ N) (hδ : 0 < δ) (d : Nat) (hd : 2 ≤ d)
-    (g : Rat → Rat) (undo : ∀ s, 0 < s → g (C * pwQ s d) = s)
+theorem no_smooth_undo (C N δ : Moves.Fraction) (hC : 0 < C) (hN : 0 ≤ N) (hδ : 0 < δ) (d : Nat) (hd : 2 ≤ d)
+    (g : Moves.Fraction → Moves.Fraction) (undo : ∀ s, 0 < s → g (C * pwQ s d) = s)
     (slope : ∀ y, 0 < y → y ≤ δ → g y ≤ N * y) : False := by
-  have hu : 0 ≤ N * C := Rat.mul_nonneg hN (by constructive_linarith)
-  have hcd : 0 < C * δ⁻¹ := Rat.mul_pos hC (Rat.inv_pos.mpr hδ)
+  have hu : 0 ≤ N * C := OrderedFieldFacts.mul_nonneg hN (by constructive_linarith)
+  have hcd : 0 < C * δ⁻¹ := OrderedFieldFacts.mul_pos hC (OrderedFieldFacts.inv_pos.mpr hδ)
   have hpos : 0 < N * C + C * δ⁻¹ + 1 := by constructive_linarith
   generalize hs : (N * C + C * δ⁻¹ + 1)⁻¹ = s
-  have hs0 : 0 < s := hs ▸ Rat.inv_pos.mpr hpos
-  have hsu : s * (N * C + C * δ⁻¹ + 1) = 1 := by rw [← hs]; exact Rat.inv_mul_cancel _ (by constructive_linarith)
-  have hsnc : 0 ≤ s * (N * C) := Rat.mul_nonneg (by constructive_linarith) hu
-  have hscd : 0 ≤ s * (C * δ⁻¹) := Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
+  have hs0 : 0 < s := hs ▸ OrderedFieldFacts.inv_pos.mpr hpos
+  have hsu : s * (N * C + C * δ⁻¹ + 1) = 1 := by rw [← hs]; exact OrderedFieldFacts.inv_mul_cancel _ (by constructive_linarith)
+  have hsnc : 0 ≤ s * (N * C) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) hu
+  have hscd : 0 ≤ s * (C * δ⁻¹) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith)
   have hs1 : s ≤ 1 := by constructive_linarith
   have hq := pwQ_le_sq s (by constructive_linarith) hs1 d hd
-  have hss : s * s ≤ s * 1 := Rat.mul_le_mul_of_nonneg_left hs1 (by constructive_linarith)
-  have hcq : C * pwQ s d ≤ C * s := Rat.mul_le_mul_of_nonneg_left (by constructive_linarith) (by constructive_linarith)
+  have hss : s * s ≤ s * 1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hs1 (by constructive_linarith)
+  have hcq : C * pwQ s d ≤ C * s := OrderedFieldFacts.mul_le_mul_of_nonneg_left (by constructive_linarith) (by constructive_linarith)
   have hcs1 : s * (C * δ⁻¹) ≤ 1 := by constructive_linarith
-  have hcsδ : s * (C * δ⁻¹) * δ ≤ 1 * δ := Rat.mul_le_mul_of_nonneg_right hcs1 (by constructive_linarith)
+  have hcsδ : s * (C * δ⁻¹) * δ ≤ 1 * δ := OrderedFieldFacts.mul_le_mul_of_nonneg_right hcs1 (by constructive_linarith)
   have ed : s * (C * δ⁻¹) * δ = C * s := by
-    rw [Rat.mul_assoc, Rat.mul_assoc, Rat.inv_mul_cancel δ (by constructive_linarith)]; constructive_ring
-  have hy0 : 0 < C * pwQ s d := Rat.mul_pos hC (pwQ_pos s hs0 d)
+    rw [OrderedFieldFacts.mul_assoc, OrderedFieldFacts.mul_assoc, OrderedFieldFacts.inv_mul_cancel δ (by constructive_linarith)]; constructive_ring
+  have hy0 : 0 < C * pwQ s d := OrderedFieldFacts.mul_pos hC (pwQ_pos s hs0 d)
   have b := slope (C * pwQ s d) hy0 (by constructive_linarith)
   rw [undo s hs0] at b
-  have m := Rat.mul_le_mul_of_nonneg_left hq hu
-  have sq : 0 < s * s := Rat.mul_pos hs0 hs0
+  have m := OrderedFieldFacts.mul_le_mul_of_nonneg_left hq hu
+  have sq : 0 < s * s := OrderedFieldFacts.mul_pos hs0 hs0
   have e : N * (C * pwQ s d) = (N * C) * pwQ s d := by constructive_ring
   have e2 : (N * C) * (s * s) = s * (N * C) * s := by constructive_ring
   have hsl : s * (N * C) ≤ 1 - s := by constructive_linarith
-  have m2 : s * (N * C) * s ≤ (1 - s) * s := Rat.mul_le_mul_of_nonneg_right hsl (by constructive_linarith)
+  have m2 : s * (N * C) * s ≤ (1 - s) * s := OrderedFieldFacts.mul_le_mul_of_nonneg_right hsl (by constructive_linarith)
   constructive_linarith
 end TurnsBuilt.Smooth

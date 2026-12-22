@@ -8,3 +8,29 @@ CF1  Im S / h(p) for the k-th zero, and the floor c(k, p) (zero / floor)
   k 40  1: 0.9939/0.9938  1.02: 0.9943/0.9942  1.05: 0.9949/0.9948  1.08: 0.9955/0.9953  1.1: 0.9958/0.9957  1.2: 0.9971/0.9970  1.5: 0.9991/0.9990  2: 0.9999/0.9999  2.5: 1.0001/1.0000
   smallest gap zero - floor: 7.60e-05 (positive: the floor holds at every point tried)
 CF2  gap times k^2 at p = 1.0001: k=1 0.077  k=2 0.103  k=3 0.120  k=5 0.143  k=10 0.175  k=20 0.208  k=40 0.243
+CF3  Im S against h(p) + (ln|n| - ln|phi|)/p at the computed zero
+  k  1 p 1.05  Im S 0.00193897345917  identity 0.00193897345917
+  k  1 p 1.5  Im S 0.121461473507  identity 0.121461473507
+  k  3 p 1.2  Im S 0.0288082402285  identity 0.0288082402285
+  k 10 p 1.1  Im S 0.00850594464971  identity 0.00850594464971
+  k  1 p 2  Im S 0.333136165079  identity 0.333136165079
+CF4  c_k at p = 1 from the closed form (CZ2 gave 0.8270 0.9008 0.9300 0.9557 0.9767 0.9969)
+  k=1 0.827019  k=2 0.900811  k=3 0.930010  k=5 0.955704  k=10 0.976748  k=80 0.996918
+CF5  A + B on a log grid of y from 1e-8 to 1e8 (must be >= 0): smallest 1.859e-15
+CF6  Q / (delta^2/sigma^2) (positive means the floor follows)
+  k  1  p 1.01: 2.19  p 1.05: 2.23  p 1.1: 2.24  p 1.3: 2.00  p 1.6: 0.68  p 2: -2.86
+  k  2  p 1.01: 3.11  p 1.05: 3.07  p 1.1: 2.98  p 1.3: 2.33  p 1.6: 0.60  p 2: -2.95
+  k  5  p 1.01: 4.58  p 1.05: 4.36  p 1.1: 4.06  p 1.3: 2.74  p 1.6: 0.56  p 2: -2.99
+  k 10  p 1.01: 5.80  p 1.05: 5.37  p 1.1: 4.85  p 1.3: 2.97  p 1.6: 0.55  p 2: -3.00
+  k 40  p 1.01: 8.30  p 1.05: 7.30  p 1.1: 6.22  p 1.3: 3.25  p 1.6: 0.54  p 2: -3.00
+CF7  pointwise facts (i) and (ii), scaled (both must stay >= 0), and sigma*(p) (must stay below pi)
+  smallest (i): 0.0410   smallest (ii): 0.0932   largest sigma*: 2.641
+  past the golden ratio: p 1.70: (i) -9.59e+08 (ii) -0.0711  p 1.80: (i) -1.65e+11 (ii) -0.327  p 2.00: (i) -5e+15 (ii) -5e+07
+CF8  (i): the turn and stretch facts hold on the grid: p 1.01 True  p 1.10 True  p 1.30 True  p 1.60 True
+     (i) by hand up to p = 1.3619
+     (ii) leading part: smallest (H2 - 0.218 sin^2 beta)/sin^2 beta on the grid 0.8869
+     (ii) elementary bound G / (delta^2 t^2/(1 + t)), smallest over t: p 1.001: 1.214  p 1.01: 1.196  p 1.05: 1.108  p 1.08: 1.034  p 1.2: 0.684  p 1.3: 0.347  p 1.4: -0.026
+CF9  at delta = 0.2: t <= 1 minimum 1.2098 vs 0.9941;  t >= 1 top 1.2830 vs a = 1.3906
+     p 1.01: smallest (H - delta^2 K) and K, each over delta^2 t^2/(1 + t) or t^2/(1 + t): 0.0089  0.9253
+     p 1.10: smallest (H - delta^2 K) and K, each over delta^2 t^2/(1 + t) or t^2/(1 + t): 0.1838  0.6931
+     p 1.20: smallest (H - delta^2 K) and K, each over delta^2 t^2/(1 + t) or t^2/(1 + t): 0.3051  0.3957

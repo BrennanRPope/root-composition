@@ -547,6 +547,12 @@ theorem eq_div_of_mul_eq {a b c : α} (hc : c ≠ 0) (h : a * c = b) : a = b / c
 theorem div_eq_of_eq_mul {a b c : α} (hb : b ≠ 0) (h : a = c * b) : a / b = c := by
   rw [h, div_def, mul_assoc, mul_inv_cancel b hb, mul_one]
 
+/-- The inverse of a product of nonzero numbers is the product of the inverses, (a·b)⁻¹ = a⁻¹·b⁻¹. With both factors
+    known nonzero no case split is needed, so this holds in every field, without deciding equality. -/
+theorem mul_inv_of_ne_zero {a b : α} (ha : a ≠ 0) (hb : b ≠ 0) : (a * b)⁻¹ = a⁻¹ * b⁻¹ :=
+  eq_of_mul_eq_one (a := a * b) (inv_mul_cancel _ (mul_ne_zero ha hb))
+    (by rw [mul_comm a b, ← mul_assoc, mul_assoc a⁻¹, inv_mul_cancel b hb, mul_one, inv_mul_cancel a ha])
+
 /-- A nonzero number times its reciprocal is one: a·(1/a) = 1. -/
 theorem mul_one_div_cancel {a : α} (h : a ≠ 0) : a * (1 / a) = 1 := by
   rw [div_def, one_mul, mul_inv_cancel a h]

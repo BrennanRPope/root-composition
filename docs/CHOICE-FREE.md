@@ -1,10 +1,11 @@
 # No choice in Root Composition (constructive proofs)
 
 **What this is.** The rule that the library's definitions and proofs do not rest on `Classical.choice`, the check
-that holds every new declaration to it on every build, and the plan for taking choice out of the older ones. Status:
-the check is on (a ratchet: the count can only go down); the older declarations are a to-do list. Parent: the
-library's checks in [lean-library/Check.lean](../lean-library/Check.lean), beside [REAL-FREE.md](REAL-FREE.md); the
-to-do list is [lean-library/tools/choice_known.txt](../lean-library/tools/choice_known.txt). First case: the numbers
+that holds every declaration to it on every build, and the record of how choice was taken out of the older ones.
+Status: done for the core library. Since Dec 22, 2026 no declaration in it reaches `Classical.choice`, and the check
+is a plain rule with no list of exceptions (until then it was a ratchet over a to-do list that could only shrink).
+Parent: the library's checks in [lean-library/Check.lean](../lean-library/Check.lean), beside
+[REAL-FREE.md](REAL-FREE.md). First case: the numbers
 of page [9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__constructive-reals/README.md),
 constructive reals (called computable reals until Dec 18, 2026, when they were renamed once they could be built on fractions free of choice).
 
@@ -28,16 +29,18 @@ work and neither picks anything. So "constructive" here has its usual Lean meani
 
 `#check_choice_free` in `lean-library/Check.lean` runs in `lean-library/build.sh`, which CI runs on every push.
 
-- **Roots:** every declaration written in the core library (theorems, definitions, instances), as in the other
-  checks. Tactic code is counted apart, as in the real-free check.
+- **Roots:** every declaration written in the core library (theorems, definitions, instances), private helpers
+  included (since Dec 22, 2026; until then a private helper was covered only through a public declaration that uses
+  it). Unnamed `example`s leave nothing behind to check, and the Reality Check answer sheet
+  (`lean-library/RootCompositionRealityCheck.lean`) sits outside the library, so neither is a root. Tactic code is counted apart, as in the real-free check.
 - **Walk:** each declaration is followed through everything its statement and its proof use, down to Lean's core;
   indirect use counts.
-- **Fails on:** a declaration that reaches `Classical.choice` and is not on `tools/choice_known.txt`; and a listed
-  name that no longer reaches choice or no longer exists. So no new use can come in, and the list only shrinks.
-- **Writes:** `build/choice-uses.txt` (every declaration that still reaches choice) and `build/choice-by-page.tsv`
-  (the count by page).
-- **After removing a use:** `python3 tools/choice_known.py` takes the freed names off the list; it never adds one.
-  After renaming a listed declaration, swap the name in the list by hand.
+- **Fails on:** any declaration that reaches `Classical.choice`. There is no list of exceptions.
+- **Writes:** `build/choice-uses.txt` (the declarations that reach choice, empty when the build passes) and
+  `build/choice-by-page.tsv` (the count by page).
+- **When it fails:** the usual causes and their replacements are in the sections below: `grind` and `omega` give way
+  to `constructive_ring`, `constructive_linarith(_cases)` and `constructive_field`; core `Rat` to `Moves.Fraction`;
+  `by_contra` and `Classical.em` to `Decidable.byContradiction` on a decidable statement.
 
 The Mathlib builds (`lean-library-mathlib/` and the topic files that import Mathlib, 57 files with 413 theorems on
 Dec 17, 2026) are outside this check: Mathlib's real numbers and most of its lemmas are classical, so those files
@@ -90,7 +93,7 @@ number on this page.
 
 ## The plan, fundamental first (the order rule)
 
-1. **The ratchet** (on): no new use, count reported every build.
+1. **The ratchet** (on Dec 17 to 22, 2026): no new use, count reported every build; a plain rule once the list was empty.
 2. **Sets and foundations** (branch 0.1 and 7.1.5): define fused addition and multiplication and the circle
    inverse by construction instead of by `Classical.choose`, then the set pages. Small, and it removes the only
    noncomputable definitions.
@@ -640,10 +643,10 @@ number on this page.
   of nonzero factors, and that falls back on field reasoning (d = 0 would force 1 = 0 or break a hypothesis);
   division that tries the ties first when the facts in order stall; and exponents worked out by evaluation
   (`d ^ (0 + 1)`). New supporting facts: `OrderedFieldFacts.ne_zero_of_mul_eq` and `eq_zero_of_eq_sub_mul`.
-  Left on the list: the support-count gap's dichotomy (`support_count_gap`) splits on whether an unbounded search
-  finds anything, which needs excluded middle; its two branches are proved separately and are choice-free. The
-  doubling map's bit-shift fact (`doubling_shift`) is stated with core Lean's `Nat.testBit`, whose bitwise
-  definition uses well-founded recursion.
+  Left on the list then: the support-count gap's dichotomy (`support_count_gap`) splits on whether an unbounded
+  search finds anything, which needs excluded middle; and the doubling map's bit-shift fact (`doubling_shift`) was
+  stated with core Lean's `Nat.testBit`, whose bitwise definition uses well-founded recursion. Both were restated on
+  Dec 21, 2026 (see below).
 - **The shapes branch, and a Gröbner step in the field prover** (2314 → 2170). The hypersphere, cube-simplex, several
   waves, rule breakers and shape directions pages moved to `Moves.Fraction` and the choice-free provers; the two
   toric chart pages (P² and P¹ × P¹) dropped `simp_all` and `classical` for case-by-case proofs that settle each
@@ -763,15 +766,108 @@ number on this page.
   lemmas: the holomorphic gluing page uses `OrderedFieldFacts.inv_mul_rev`, the conventions page
   `OrderedFieldFacts.mul_ne_zero`, and the reflection-positivity page builds its two sign facts from
   `OrderedFieldFacts.mul_pos` and `mul_nonneg` with the linear prover.
-- **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
-  (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
-  to `Moves.Fraction`.
+- **The Fermat pages' whole-number steps** (251 → 226). `WholeNumberFacts` gained the facts those pages took from
+  core Lean: coprime powers (`Coprime.pow`, `Coprime.pow_right`), a positive number's gcd is positive, aⁿ ∣ bⁿ exactly
+  when a ∣ b for n ≠ 0 (whole and signed), and for a > 1 equal powers have equal exponents. Each keeps core's name
+  and arguments, and the Fermat and logic pages now use them.
+- **Two theorems restated, by the maintainer's decision** (226 → 224). `support_count_gap` claimed that every set built
+  over atoms is on one side of the count gap. That either-or asks whether an endless search finds anything, which
+  needs excluded middle, so it now states each side's consequence on its own: if supports stop, the count is at
+  most polynomial; if they keep occurring, it is exponential at the middle. This says less than before: that every
+  set falls on one side is no longer claimed, so "a half-exponential count belongs to no set" now holds for sets
+  whose supports are known to stop or known to keep occurring. No other theorem used the old either-or. The doubling
+  map's bit shift, `doubling_shift`, is now stated with the page's own `binaryDigit` (built by halving, one step at
+  a time) and 2·x in place of core Lean's `Nat.testBit` and x <<< 1; it says the same thing.
+- **Seventy-one more, page by page (224 → 153).** Ring identities that still used `grind` (path names, fresh look,
+  the Riemann counting pages, Hückel and Möbius counts, congruence monoids, the Tate operator) now go through the
+  constructive provers, with the noncommutative one for the path-name chains. Parity steps use two new whole-number
+  facts, `succ_mod_two_of_mod_two_eq_zero` and `succ_mod_two_of_mod_two_eq_one`, and `two_mul_add_one_ne_two_mul`
+  (an odd number is never even) for whole and signed numbers, in place of `omega`; this clears Hopf invariant one,
+  the dial-zero unique splitting and the XOR fold. Matches with a catch-all case now list their cases (the many-cell
+  dot product, the both-part of an alignment), and bounded integer searches read a finite table with `decide` (the
+  Beraha numbers on the Lee–Yang cluster page). Three statements now name the characteristic: the logistic fold
+  (`fold_eq`, `logistic_fold`, `logistic_iter_fold`) and the two new-force ratios `vector_over_tensor` and
+  `every_rung_four_thirds` assume a field of characteristic zero, as their pages' sections and the original
+  statements over the reals already did. In characteristic 2 these identities hold only by a case split on whether
+  2 = 0, which needs excluded middle; no use of them is in characteristic 2.
+- **Whole numbers that wrap round n, and thirty-nine more (153 → 114).** `WholeNumberFacts.FinRing.commRing` gives
+  `Fin n` its commutative ring with no step reaching choice: the same adding, multiplying and casts as core's ring,
+  with a negative times a number and the cast of a negative integer proved from the ring rules themselves, and powers
+  by repeated multiplication (core's fast power recursion reaches choice). It has a higher priority, so the
+  abstract-algebra, Lie-group and algebraic-joint pages that count in `Fin n` use it. A new field fact,
+  `OrderedFieldFacts.mul_inv_of_ne_zero` ((a·b)⁻¹ = a⁻¹·b⁻¹ for nonzero a and b, with no case split), clears the
+  two-port lens and the population and behaviour pages. Two statements now carry the hypothesis that makes them
+  constructive, and say less than before: `Ecology.tsallis_two` assumes both diversities are nonzero (they are at
+  least 1 in use), and `CellBiology.ci_hsa_field` assumes equality in the field can be decided (true of fractions,
+  not of the constructive reals), since "one of two factors is zero" needs that decision. No other theorem used
+  either.
+- **Fifteen more (114 → 99).** The numerical-analysis and complex-analysis bounds, the elliptic turning, the
+  translation dilation, the conventions' worked example and the casts of the sets page now read on `Moves.Fraction`
+  instead of core `Rat` (same statements, on the choice-free fractions). The fuzzy Griffiths pinning reads list
+  membership by its cases instead of deciding it (deciding membership of an integer goes through an order package
+  that reaches choice). The grouping gap and sizes of the octonions, the Jordan identity, the sedenion facts and the
+  3×3 dial homomorphism are still open for a different reason: they hold in every
+  commutative ring, but the constructive ring prover's normal forms outgrow memory on them, so they wait on a leaner
+  prover.
+- **Two more pages onto choice-free fractions (99 → 71).** The one-joint-zero page (the fifth-power placement on
+  Gaussian fractions and the all-or-nothing map) and the smooth-turn round of the turns-built page now read on
+  `Moves.Fraction`; their statements are unchanged, on the choice-free fractions. The all-or-nothing map reads its two
+  values by the size of 0 and of 1 (`qn_zero`, `qn_one_ne`) instead of simplifying with core fraction lemmas.
+- **The Frey curve's pieces and the exponent-4 descent (71 → 46).** The parity and remainder steps of the Frey
+  normalization, the minimal model and the bad prime at 2 now go through small whole-number facts instead of `omega`:
+  `WholeNumberFacts.Int.emod_eq_of_eq_add_mul` (a = r + m·k leaves the remainder of r), `emod_four_cases`,
+  `emod_four_of_odd`, `neg_emod_four_of_emod_four_eq_one` and `neg_emod_two_of_emod_two_eq_zero`, shared by the Frey
+  page and the Fermat route (one proof each). The circle-operation restatement on that page reads on
+  `Moves.Fraction`. Fermat's descent for x⁴ + y⁴ = z² (`no_x4_y4_z2`, `fermat4`) is choice-free: squares mod 4 by
+  cases, the coprime split of a pair through a new `WholeNumberFacts.exists_coprime`, and coprimeness passed to
+  divisors through `Coprime.coprime_dvd_left` and `coprime_dvd_right`, in place of core's versions, which reach choice
+  through the gcd lemmas. The full route to Fermat's Last Theorem still waits on the exponent-3 descent.
+- **Fermat for cubes, the octonions and sedenions, and the last fraction pages (46 → 2).** Three changes to the
+  provers and the fractions carried the rest:
+  - The linear prover (`constructive_linarith`) now rounds over the whole numbers: when no plain combination of the
+    facts gives a contradiction, it divides each fact by the common factor of its coefficients and rounds the constant
+    down (`lin_tighten`), eliminating first a letter with coefficient ±1 in an equation (the equality step of the omega
+    test). The search runs on the linear forms alone and only the facts the final contradiction uses get proofs. This
+    settles the parity and odd/even steps `omega` used to take (x + y even when both are odd, p + q even against p + q
+    odd). Its case splits now name a hypothesis by itself rather than by its name, so a shadowed `this` is split
+    correctly.
+  - The ring prover (`constructive_ring`) keeps each list of monomials in order and adds two lists by merging them in
+    one pass (`Poly.merge`, structural recursion, no sorting step and no well-founded recursion); the order only makes
+    it fast, and soundness never uses it. Degen's eight-square identity (`oc_sizes_multiply`) now checks in seconds,
+    and the sedenion facts, the octonion grouping gap and Jordan identity, the 3×3 dial homomorphism (now for every
+    commutative ring and every k at once, with no case split on k = 0) and the Clifford grouping go through it.
+  - The fractions gained `intCast_inj`, `mk_mul_den` (a/b times b is a), `exists_mk` and `intCast_pow`, so a page that
+    read a fraction's top and bottom works with any pair that names it and divides by the gcd itself when it needs
+    lowest terms (`WholeNumberFacts.Int.gcd_ediv_gcd_ediv_gcd`). Fermat's theorem for cubes in its circle-operation
+    form, the fourth-power form and the tick's fraction channels read on `Moves.Fraction`.
+
+  Fermat's theorem for cubes (`Fermat3.flt3`, with Euler's descent and the Eisenstein integers built from scratch) is
+  now constructive, and with it the route pages that rest on it (`FermatRoute.flt_of_prime_case`,
+  `CounterexampleMap.flt_of_deep_arrows`). Residues mod 9 are read by a whole-number witness below 9
+  (`emod_natCast_witness`) and a check of the nine cases.
+- **The last two (2 → 0), Dec 22, 2026.** Two declarations about core Lean's own fractions, the instance of unbounded
+  whole numbers for `Rat` (`instWholeNumbersUnboundedRat`) and `le_ceil_toNat`, which used only that instance, were
+  removed by the maintainer's decision: nothing in the library, the topic files, the Mathlib edition or the docs used
+  them once the pages read on `Moves.Fraction`. With the list empty, `tools/choice_known.txt` and
+  `tools/choice_known.py` were retired and the check became a plain rule: no declaration in the core library reaches
+  choice.
+- **The count gap whole again, Dec 22, 2026.** What the either-or was used for, that no set has a half-exponential
+  count, is now proved without excluded middle as a refusal: `no_count_between_polynomial_and_exponential` (page
+  1.4.5.1) takes a count that beats every polynomial and stays below 2^m at 2m atoms from some point on, and reaches a
+  contradiction. The either-or itself is still not claimed.
+- **Theorems no fraction could meet, Dec 22, 2026.** Seven theorems asked for a fraction with a property no fraction has
+  (a square equal to −1; t² + 2t = 1; t² = 1 − t; t³ + t² + t = 1), so they were true and said nothing:
+  `ThermoFused.wick_den` and `lens_fixed_point`, `DiamondLattice.golden_slope` and `ising_slope`,
+  `GraphTheory.golden_fixed`, `golden_slope` and `ising_fixed`. They keep their names and now hold over any commutative
+  ring or field (`ising_fixed` also asks for 2 ≠ 0, true of the fractions). Each has a witness theorem beside it that
+  meets every hypothesis in the field of 41 elements (`WrapAroundField`, on page 9.2.5's wrap-round ring), so none
+  can go empty again without the build failing.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
 
 The check sees what Lean records as used (`getUsedConstants` of each declaration's type and value). A name that
-only appears in a comment is not a dependency. Counting by declaration, not by line, is what the to-do list tracks.
+only appears in a comment is not a dependency. Counting by declaration, not by line, is what the to-do list tracked while it existed.
 
 ## Known vs new
 

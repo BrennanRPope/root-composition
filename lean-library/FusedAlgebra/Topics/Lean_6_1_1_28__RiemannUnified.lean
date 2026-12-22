@@ -22,7 +22,9 @@ theorem antiderivative_offline (total real N : Nat) (ht : 2 * N ≤ total) (hr :
     (hle : real ≤ total) : N - 1 ≤ total - real := by constructive_linarith
 
 /-- The control sequence 1/(k+1) is strictly log-convex: k(k+2) < (k+1)², so every Turán test fails. -/
-theorem turan_control (k : Nat) : k * (k + 2) < (k + 1) * (k + 1) := by grind
+theorem turan_control (k : Nat) : k * (k + 2) < (k + 1) * (k + 1) := by
+  have : (k + 1) * (k + 1) = k * (k + 2) + 1 := by constructive_ring
+  rw [this]; exact Nat.lt_succ_self _
 
 /-- Two spins near a zero of G: Z ≈ G² − J·G′². At the zero, Z = −J·G′², negative for J > 0
 (two real zeros split off) and positive for J < 0 (none). -/
@@ -35,11 +37,13 @@ theorem two_spin_antiferro (J g : Int) (hJ : J < 0) (hg : 0 < g * g) : 0 < -J * 
   Int.mul_pos (by constructive_linarith) hg
 
 /-- Two-level bath: k′ = −(1 + E) with E = e^{β(Δ−μ−ΩJ)}; half filling (E = 1) is exactly k′ = −2. -/
-theorem half_filling (E : Int) : -(1 + E) = -2 ↔ E = 1 := by omega
+theorem half_filling (E : Int) : -(1 + E) = -2 ↔ E = 1 := by
+  constructor <;> intro h <;> constructive_linarith
 
 /-- Three-level symmetric bath with weights (w, 1−2w, w), w = m/N with 0 < 2m < N:
 the factor 1 − 2w + 2w·cosh is a Pólya universal factor iff (N − 2m) ≤ 2m, i.e. w ≥ 1/4. -/
 theorem three_level_threshold (m N : Int) :
-    (N - 2 * m ≤ 2 * m) ↔ N ≤ 4 * m := by omega
+    (N - 2 * m ≤ 2 * m) ↔ N ≤ 4 * m := by
+  constructor <;> intro h <;> constructive_linarith
 
 end CircleOp.RiemannUnified
