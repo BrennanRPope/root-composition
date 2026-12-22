@@ -5786,6 +5786,34 @@ theory comes to set a particle's level in grid units (the number rounds 92 and 9
 nothing chosen. Because the wobble moves only the ratio, a tau mass known to about 1 keV would also tell this reading
 apart from the phase fix (1776.969 MeV).
 
+## Round 101: a small helix for time itself (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 100 found that a wobble lowers two thirds the right way, and read its size as the helix's pitch,
+a particle's held level in grid units. A working conjecture changes the picture
+([intuitions, Dec 22, 2026](../../../../../../../docs/INTUITIONS.md)): the helix is time's own, quite small, one helix
+every cell rides. Then its pitch is a pure angle, not a particle's mass. Does that change round 100's reading, and does
+the theory set the angle?
+
+**The method, fixed before computing.**
+1. *Shared or own.* Koide's form has one strength shared by all three leptons, so the fix needs one shrink for all
+   three. Check whether round 100's "pitch = held level" gives one shrink or three.
+2. *Size bound on the own-helix reading.* If the pitch were each lepton's own level at 0.061 per grid step, the grid
+   step would be 0.061 of that lepton's reduced Compton length; compare each with the measured upper limits on lepton
+   size (LEP form-factor limits, about 3 × 10⁻¹⁹ m).
+3. *Candidates for time's pitch as an angle, with their reasons, listed before any comparison.*
+   - *A, light's speed one.* A tick turns the hand one radian, moving its tip one arm; time rises one tick; with a
+     tick and a step equal (light's speed one) and the arm one step, the rise equals the arc: a pitch of 45°.
+   - *B, the cone.* Koide's eighth of a turn, 45°, the generations' own angle (rounds 53, 54); same angle as A.
+   - *C, the slots.* The 15° of the mass table (rounds 35, 45).
+   - *D, the tetrahedral gap.* About 7.36° (round 29), the theory's frustration angle.
+   - *E, the slots minus the phase.* 15° minus 12.73°, about 2.27° (round 42).
+   - *F, the grain.* A walk of n meetings rises about 1/(2n) per radian; n isn't set (rounds 90, 91, 97).
+   Only A and B have a reason as time's pitch; C to E are angles the theory has, with no reason given here to be a
+   pitch; F needs a count. All are scored, and reported with that caveat.
+4. *The joint test.* For each angle, the exact shrink of the cosine (the average of cos of the read-minus-true angle
+   over a turn, round 100's tilted reading), then the muon and tau ratios against their measured errors together;
+   strict bar as in round 90.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
