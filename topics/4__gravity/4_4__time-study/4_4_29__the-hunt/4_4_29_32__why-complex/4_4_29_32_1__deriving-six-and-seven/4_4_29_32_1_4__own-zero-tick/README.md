@@ -5874,6 +5874,44 @@ cell, and the muon's gap says it is about 3.5 degrees, with the tau then at 1776
 that angle yet; if a derivation of time's pitch arrives from elsewhere (light's speed is the obvious place, and it
 gives 45 degrees only if the hand's arm is one grid step), it can be checked against this number with nothing chosen.
 
+## Round 102: what could set the size of time's helix? (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 101 found that a helix every cell rides gives the one shared shrink Koide's form needs, and that
+none of the theory's angles gives the pitch the electron and muon would need. This round starts from the other end:
+what kind of thing could fix a helix's pitch at all, given that cells share the helix's shape and each keeps its own
+zero (axiom 2)? A pitch is the helix's rise per radian over its arm; with one tick of rise per radian (axiom 8) it is
+fixed by the arm alone, so the question is what sets the arm, a pure number.
+
+**The method, fixed before computing.** Three kinds of mechanism, each worked through from its reasons; no comparison
+with the pitch the leptons need until each kind is settled.
+1. *A balance.* Two costs already in the theory that pull the arm opposite ways.
+   - *B1, axiom 8's own principle,* a tick moves as much as it stays: arc per tick equal to rise per tick.
+   - *B2, the tick's kept quantity and its floor* (axiom 3c): is there an arm at which the kept quantity per tick is
+     stationary, and what does the floor allow?
+   - *B3, a cell's own balance* (round 81): tension against the count's rate gives a radius (count/(8σ))^(1/3);
+     the theory's tensions are of order one (round 92). Read the arm as that radius.
+   - *In general:* two costs A·R^p and B·R^(−q), with powers from the geometry (area 2, volume 3, rate −1 or −2), give
+     R = (qB/(pA))^(1/(p+q)). Report what ratio B/A each pair of powers would need, and whether the theory has it.
+2. *A fit.* Closures the axioms force.
+   - *F1, the turn closes:* does the hand return after a whole number of ticks?
+   - *F2, the rise lands on the grid* after a whole turn?
+   - *F3, the helix runs along a grid direction:* tan α = p/q for whole numbers; the axioms would have to pick p and q.
+     If they don't, give a bound instead: the smallest denominator whose fraction lies inside the joint test's window.
+     No scan of counts for a match (round 90).
+3. *A leftover.* The pitch as what remains when two exact things don't quite meet, with a reason for each.
+   - *L1, the tetrahedral gap* round an edge, 7.36° (round 29; scored in round 101).
+   - *L2, the slots minus the phase,* 2.27° (round 42; scored in round 101).
+   - *L3, the finite tick:* a tick of n meetings turns n·arctan(1/n), not one radian (round 90); the leftover per tick,
+     1 − n·arctan(1/n), as the pitch. The theory doesn't set n; report which n would be needed and whether it is whole.
+   - *Listed after the needed pitch was known (round 101), so scored but not counted as a test:* L4, a sixth of a turn
+     (round 26's hexagons) minus one radian, about 2.70°; L5, the gap between neighbours on the twelve-around-one
+     icosahedral shell, the angle between neighbouring vertices, arctan 2, minus the 60° that touching would need,
+     about 3.43°: the same frustration as L1, measured round a point instead of round an edge.
+4. *The joint test,* only for what a kind actually fixes: round 101's exact shrink for the tilt, then the muon and
+   tau ratios against their measured errors together; strict bar as in round 90.
+5. *If all three leave it free,* say what kind of statement would fix it, how it could be one plain principle, and
+   what else that principle would predict, so it isn't there only for the muon.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
