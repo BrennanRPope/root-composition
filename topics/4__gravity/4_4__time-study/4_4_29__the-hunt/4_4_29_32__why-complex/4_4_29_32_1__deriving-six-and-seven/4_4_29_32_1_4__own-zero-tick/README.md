@@ -5278,6 +5278,248 @@ the count is the cell's size and the wall's tension is its mass per area (both r
 idea needs a small number for how light a wall is compared with the grid. A count fixed some other way would not. If the theory
 comes to set particle masses in grid units, the same number would set the wall, and the muon would test it.
 
+## Round 93: can the theory make a small number by itself? (Dec 21, 2026; rests on proposed axiom 8 and the proposed wall mass, both under review)
+
+The question: round 92 found that every wall tension read from a single cell is of order one in grid units, while the
+finite-tick reading of the muon's gap needs a much lighter wall. Physics knows three ways to get a very small number
+out of pieces of order one without putting it in: an exponential of an action (tunnelling, where the chance falls as
+e to the minus the action), high powers of a ratio or count, and a near-cancellation (a leftover gap between two things
+that almost fit). Which of these does the theory have, and does any of its own instances give a wall tension that
+passes?
+
+**The method, fixed before computing.** Each mechanism gets a short list of instances taken from earlier rounds, with
+no other choices; each is computed once and all are reported. An instance gives a candidate tension σ in grid units.
+- *M1, tunnelling by whole turns.* A wall holds a whole number m of turns (charge as a kept turn, round 66); undoing
+  it costs an action of 2π per turn, so its weight is e^(−2πm). Instances: m = 1, 2, 3, 4.
+- *M2, powers of the theory's counts.* σ = 1/c^k for the fourteen counts c of round 90 and k = 1, 2, 3.
+- *M3, the tetrahedral gap.* The leftover turn δ when five regular tetrahedra meet round an edge, 2π − 5·arccos(1/3)
+  (round 29, never closing), as a fraction of a turn, δ/(2π), and its powers k = 1 to 4.
+- *Then.* For each σ, the step count from round 91's three size readings (radius (1/(8σ))^(1/3), width twice that,
+  grid sites π/(6σ)), scored against round 90's strict bar: the muon-to-electron ratio inside its measured error and
+  the tau inside its band.
+- *Chance.* The strict bar needs σ to about one part in a thousand (grid sites) or three in a thousand (radius,
+  width). Report the number of instances and readings and how many hits chance would give, taking the candidates as
+  spread evenly in the logarithm over the range they cover.
+- *What counts.* A hit counts as a lead only if chance would give well under one; even then the instance was chosen
+  from a list, so it would need a reason from the theory before it could be adopted.
+
+**Result. The theory can make very small numbers by itself, all three ways, but none of its instances gives the
+tension the muon would need: no candidate meets the strict bar, where about three in a hundred would by chance. The
+closest is one over 35 squared, read as grid sites: it gives 641 meetings per tick and closes 97 parts in a hundred of
+the gap, but leaves 0.28 parts per million, about twelve measurement errors. Tunnelling through three whole turns,
+read as the cell's width, gives 535 meetings and closes about half.** ([small_number.py](small_number.py),
+[small_number_output.txt](small_number_output.txt).)
+
+![The 43 candidate tensions on a log scale, by mechanism (tunnelling by whole turns, one over a count to a power, the
+tetrahedral gap and its powers), with the three tensions the muon would need as vertical lines and round 92's
+one-cell tensions shaded at the right; the candidates spread over ten decades, and none sits on a
+line](figures/small_number.png)
+
+316. **The theory has small numbers.** Tunnelling by whole turns gives e^(−2π) ≈ 1.9 × 10⁻³ down to
+     e^(−8π) ≈ 1.2 × 10⁻¹¹; powers of its counts reach 2 × 10⁻⁶; the tetrahedral gap, 0.020 of a turn, reaches
+     1.7 × 10⁻⁷ at its fourth power. So round 92's "order one" is a fact about single cells, not about the theory.
+     *Picture:* the points.
+317. **None lands on the muon's tension.** The strict windows are three tenths of a percent wide (radius, width) and
+     one tenth (grid sites); 43 candidates spread over 10.6 decades give 0.03 hits by chance, and there are none. The
+     near misses: 1/35² as grid sites, −0.28 parts per million; e^(−6π) as width, −4.7; 1/12³ as grid sites, +4.8.
+     *Picture:* the lines.
+318. **A near miss, not a lead.** 1/35² is one of 42 powers of counts, and 35 is round 44's symmetry count for the
+     quaternion determinant, which has no known tie to walls. Its 0.28 parts per million is twelve times the
+     measurement error, so it fails the bar that was set; it is recorded so it isn't found again as new.
+
+**Labels.** *Known:* tunnelling weights e^(−action); the tetrahedral gap (a classic of geometric frustration);
+the counts' sources (rounds 44 and 47). *Unproven:* that a wall's weight is any of these; the wall mass and its reading
+as tension (rounds 79 and 81, under review); the rule (proposed axiom 8, under review).
+
+**Misses kept.** No strict hit. The nearest needs a count chosen from a list and still misses by twelve errors.
+
+**What it could become.** Of the three mechanisms, tunnelling is the one with a reason behind it: walls hold whole
+turns (round 66), and undoing a whole turn is the kind of process whose weight is e^(−action). If the theory derives a
+wall's action instead of taking 2π per turn, tunnelling would give a definite tension with nothing chosen, and the muon
+would test it. The tetrahedral gap is the theory's own frustration number and could set a wall's lightness if a wall
+is where tetrahedra fail to close; that too needs a derivation of how many powers, not a list.
+
+## Round 94: the cost of undoing a wall (Dec 22, 2026; rests on proposed axiom 8 and the proposed wall mass, both under review)
+
+The question: round 93 found that tunnelling is the one way to a small number with a reason behind it, since walls
+hold whole turns (round 66) and undoing a whole turn is the kind of process whose weight falls as e to the minus an
+action. Round 93 took the action as 2π per turn by hand. Can the theory's own pieces give the action, and with it a
+wall tension, with nothing chosen?
+
+**Where this starts.** Three earlier pieces touch it. Page 4.4.29.14 (stability and decay) found that a held count
+escapes over an energy edge, with a half-life growing exponentially in the edge's height, but by thermal hopping, not
+tunnelling (a miss kept there). Page 4.4.29.35 (travelling wave) found that a whole-turn step travels intact as a kink
+only with a shared clock. The table of candidates on page 4.4.29 lists an instanton (tunnelling odds e^(−action)) as
+an idea, untested. None of them computes a tunnelling action from the theory's own kept quantity.
+
+**The method, fixed before computing.** A rough value for the first reading was looked at while choosing the model,
+before this was committed; nothing below was changed after that.
+- *The model.* One link between two cells, its phase difference φ. Axiom 3c's kept quantity, motion squared plus the
+  pull's strength s times the stretch squared, read on the circle where values live: the stretch squared of a turn φ
+  is the chord squared, 2(1 − cos φ), so the energy is φ̇² + 2s(1 − cos φ). Undoing one whole turn of a wall at that
+  link is φ slipping through a full turn; quantum weights in units where one radian per tick is the unit of action
+  (proposed axiom 8's radian tick). Nothing else goes in.
+- *The strengths.* s = 1, the pull's own strength (round 16: a wave rides the grid exactly), and s = 1/2, the
+  strength round 79's wall model used.
+- *Two readings of the tension.* (a) The tunnelling weight alone, e^(−S), with S the action of a full slip (as round
+  93 used e^(−2π)). (b) The level the slip makes: the energy split between holding and undoing the turn, the width of
+  the lowest band of this pendulum, computed exactly (no approximation), per cell of wall.
+- *Then.* For each tension, round 91's three step readings (radius, width, grid sites) against round 90's strict bar.
+  Report all twelve and the chance of a hit, as in round 93.
+
+**Result. The theory's own kept quantity gives a definite cost for undoing a wall, and it is the right kind of small
+number, but not the right value. A whole-turn slip across one link has action 16 times the square root of the pull's
+strength: 16 at strength one, about 11.3 at one half. Its weight and the level it makes give tensions between about
+one ten-millionth and one ten-thousandth, inside the range the muon's three readings would need, with nothing chosen
+but the strength. None of the twelve combinations meets the strict bar, where about one in a hundred would by chance;
+the closest, the weight at strength one read as the cell's width, gives 207 meetings and misses by 87 parts per
+million.** ([wall_undo.py](wall_undo.py), [wall_undo_output.txt](wall_undo_output.txt).)
+
+![Left: the energy of one link as its phase goes through a whole turn, a hump at the half turn of height four times the
+strength, with the lowest level well below it, so undoing the turn is tunnelling. Right: the four tensions the slip
+gives (dashed), against meetings per tick for the three readings; all sit between the tensions the muon would need,
+none on them](figures/wall_undo.png)
+
+319. **The action of a slip.** With energy φ̇² + 2s(1 − cos φ), the action through a whole turn is
+     16√s (`wall_undo.py`, the integral of √(2mV) with m = 2). At strength one the lowest level, 0.48, sits far below
+     the hump, 4, so a slip is tunnelling, and its weight is e^(−16) ≈ 1.1 × 10⁻⁷; the exact lowest band width is
+     1.36 × 10⁻⁶ (about twelve times the weight, the usual prefactor). At one half: 1.2 × 10⁻⁵ and 8.5 × 10⁻⁵.
+     *Picture:* the left panel.
+320. **No hit.** Read as grid sites, every tension is too small (n from 6000 to 4.7 million, almost no shortening); read
+     as radius or width, too large (n from 11 to 207, far too much). The strict windows are a few thousandths of a
+     decade wide; four tensions give about 0.01 hits by chance, and there are none.
+     *Picture:* the right panel.
+321. **What the strength would have to be (looked at after the test, not counted).** Solving for the strength each
+     reading needs gives about 0.29 (band width, grid sites), 0.20 (weight, grid sites), 1.97 (band width, width) and
+     1.48 (weight, width). The one near a number the theory names is 1.97: strength 2 is where round 16's wave blows
+     up. At exactly 2 the band width read as the cell's width gives 688 meetings and misses by +1.0 part per million,
+     about forty-seven measurement errors. This was found by looking, so it is a pointer, not a result.
+
+**Labels.** *Known:* the phase slip and its instanton action in a pendulum or Josephson junction, and the band width
+of the Mathieu problem (standard quantum mechanics); round 81's balance. *Unproven:* that the slip's weight or level is
+the wall tension (this round's reading); one radian per tick as the unit of action (proposed axiom 8, under review); the
+wall mass and its reading as tension (rounds 79 and 81, under review).
+
+**Misses kept.** The test fails at both strengths it named. The near value at strength 2 was found after looking.
+
+**What it could become.** This is the first route in rounds 90 to 94 where the theory sets a small number of the right
+size with nothing put in but the pull's strength: the slip makes walls light by tunnelling, the way a Josephson
+junction's phase slips are rare. Two things would turn it into a test. First, a derivation of which link a wall's
+slip runs through and how the tension follows from it, so the reading isn't picked. Second, a reason the strength at a
+wall differs from the pull's own strength of one; strength 2, the edge where the wave stops riding the grid, is the
+candidate the after-look points to, and testing it fairly would need its reading fixed first.
+
+## Round 95: walls as passing meetings (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 94 found that a whole-turn slip across a link gives the right kind of small number, but its
+reading as a wall tension was picked, and its test failed at the two strengths named. Before any further test, can the
+reading be derived: which link slips, and how does the tension follow from the slip's cost? A working conjecture
+steers it ([intuitions, Dec 22, 2026](../../../../../../../docs/INTUITIONS.md)): walls may not be standing objects
+but passing meetings of cells, existing only in the tick when two cells meet. The plan, fixed first: work out what
+that reading says, using only the theory's pieces; test the strengths once if, and only if, it settles on one
+reading; otherwise stop and say what is missing. No muon number is used in this round.
+
+**What the reading says.**
+- *What keeps the turn between meetings.* Not the wall. Round 72 found the turn is counted round a loop of cells, a
+  whole number no small change can alter, while a single link's phase lives on a circle, where a whole turn and no turn
+  look the same. So the count is kept by the loop, and the wall is only where, in a given tick, the jump of a whole turn
+  shows. That agrees with round 25 (walls can't hold themselves) and round 80 (the wall is not a particle of its own).
+- *Which link slips.* The meeting is axiom 1's combined pick (core results 2.11 and 2.13), which takes the shorter way
+  round. A turn moves from one link to the next exactly when a link's phase difference crosses the half turn, the top of
+  round 94's hump. So the slipping link is fixed: the one at the half turn. The wall moves by hopping link to link.
+- *How often.* Every link meets once per tick (core result 2.11), so the rate is one meeting per link per tick, and the
+  chance a meeting slips is the tunnelling amplitude per tick, Δ, a quarter of round 94's band width W.
+- *What a slip costs.* Meetings lose nothing (core result 2.15), so a slip has no cost of its own: round 94's first
+  reading, the bare weight e^(−S) taken as an energy, is ruled out. What remains is the level the slips make. On a
+  link that can slip, the energy depends on the twist q held across it as (W/2)(1 − cos 2πq), matching to within two parts
+  in a million of W ([wall_meeting.py](wall_meeting.py), [wall_meeting_output.txt](wall_meeting_output.txt)).
+
+**Result. The reading settles three of the four choices but not the last, so no test was run. It fixes what keeps the
+turn (the loop's count), which link slips (the one at the half turn), and that the energy is the level the slips
+make, not their bare weight. It leaves open whether a wall is a link whose slips are blocked, costing W/2, or a link
+holding half a turn of twist, costing W: a factor of two, which round 91's readings turn into a quarter to a factor of
+two in the step count, far more than the bar allows. Round 91's choice of which size of cell counts the tick's meetings is also
+still open. The reading gives no reason for a strength other than the pull's own, one.**
+
+![The energy of a link against the twist it holds, at the pull's own strength, in units of the band width W: a cosine
+from nothing at no twist to W at half a turn; the two dashed lines mark the two wall energies the reading leaves open,
+W/2 for blocked slips and W for a held half twist](figures/wall_meeting.png)
+
+322. **The turn is kept by the loop, not the wall.** A wall is where the whole-turn jump shows in a given tick; it
+     moves by slips at the link whose phase difference crosses the half turn, one meeting per link per tick.
+323. **Meetings lose nothing, so the energy is the slips' level.** The bare weight is ruled out as an energy; the level
+     is (W/2)(1 − cos 2πq) for a held twist q.
+     *Picture:* the curve.
+324. **Two readings remain, a factor of two apart.** Blocked slips (W/2) or a held half twist (W). With round 91's three
+     size readings still open as well, there are six ways left, so by the plan no test was run.
+     *Picture:* the dashed lines.
+
+**What changes in rounds 79 and 81 (both under review).** Round 79's wall inertia, put in by hand, would not be a
+standing mass but the slow hopping of the jump from link to link, with amplitude Δ per tick; round 81's tension would
+keep its form, an energy per area, but its constant would be the slips' level instead of a hand-set number.
+
+**Labels.** *Known:* a slip band (E(q) = E₀ + (W/2)(1 − cos 2πq), tight binding), phase slips in a Josephson
+junction. *Unproven:* that a wall is a passing meeting (a working conjecture); the radian tick as the unit of action
+(proposed axiom 8, under review).
+
+**Misses kept.** The derivation stops one choice short, so the strengths were not tested, strength two included.
+
+**What it could become.** One question settles the wall's energy: between meetings, is a held turn on a link a block
+on slipping or a half twist? The helix lift (round 66) is where to look, since it says how a link's turn is counted
+when the combined pick chooses the shorter way. Once that and round 91's size reading are fixed, the test is one
+number against the muon's bar, at strength one, with nothing chosen.
+
+## Round 96: settling the wall's two open choices (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 95 left two choices before the wall's slip could be tested against the muon: whether a wall is a
+link whose slips are blocked (energy W/2) or a link holding half a turn of twist (energy W), and round 91's choice of
+which size of cell counts the tick's meetings (radius, width or grid sites), six readings in all. Can both be derived
+from the theory's pieces, with no muon number used? The plan, fixed first: argue each from earlier results; test once
+only if both settle.
+
+**The first choice: held half twist, not blocked slips.** The meeting is axiom 1's combined pick (core results 2.11
+and 2.13), which reads a link's turn the shorter way round, so on the helix lift (round 66) a link never holds more
+than half a turn, and a slip is not optional: when a link's twist passes the half turn, the pick reads it the other
+way. A blocked slip would need the pick to take the longer way, which the meeting results rule out, so it is not a
+state the theory has. What the theory has is a link at the edge, holding half a turn, the most a link can hold; that
+is the wall, at energy W per link (round 95's curve at q = 1/2). Caveat kept: this reads round 95's twist q as the
+helix lift's held turn, which is the natural reading but was not proved in Lean.
+
+**The second choice: the radius.** Round 51's tick walks the tip of the cell's hand one arm's length in n equal
+meetings, each one grid step, so n is a length in grid steps, not a count of sites (a volume): grid sites are ruled
+out. The hand of a clock runs from its centre to its rim, so the arm is the cell's radius, not its width: n is the
+balanced radius of round 81. Caveat kept: this rests on round 91's premise that the hand's length is the cell's size.
+
+**The one test.** At the pull's own strength, one, W = 1.36 × 10⁻⁶, the balanced radius is 45.2 grid steps, and the
+muon-to-electron ratio comes out 2024 parts per million low; the tau, 1773.7 MeV, is outside its band. This is a row
+of round 94's table (band width, radius, strength one), so its value was on the page before these choices were
+argued; the arguments above use no muon number, and they pick the row, not the other way round
+([wall_reading.py](wall_reading.py), [wall_reading_output.txt](wall_reading_output.txt)).
+
+**Result. Both choices settle, and the reading they settle on fails: a wall held at half a turn, counted by the
+cell's radius, gives 45 meetings per tick where about 650 are needed, so the slip at the pull's own strength makes
+walls too heavy by a factor of about three thousand in tension. The finite-tick reading of the muon's gap does not
+work through a one-link slip.**
+
+325. **A wall is a link held at half a turn.** The combined pick takes the shorter way, so a link holds at most half a
+     turn and slips can't be blocked; the wall's energy is W per link.
+326. **The tick counts the radius.** A walk of one arm in steps of one grid step is a length, and a clock's hand is a
+     radius.
+327. **The test fails.** 45 meetings per tick, −2024 parts per million; about 650 would be needed, which at this
+     reading needs a tension about 3000 times smaller.
+
+**Labels.** *Known:* tight-binding bands, the instanton action of a pendulum. *Unproven:* that round 95's twist is the
+helix lift's held turn; that the hand's length is the cell's radius (round 91's premise); walls as passing meetings (a
+working conjecture); proposed axiom 8, under review.
+
+**Misses kept.** The derived reading fails by a wide margin. Strength two was not tested: nothing in the derivation
+gives a reason for it.
+
+**What it could become.** The one-link slip is the thinnest wall there is. A wall spread over several links, as a
+whole-turn kink spreads (page 4.4.29.35), slips with a larger action, which is expected to grow with the kink's width (not yet computed),
+and so would be far lighter; that is the next place the needed factor of three thousand could come from, if the
+kink's width can be derived rather than chosen.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -5736,7 +5978,7 @@ fillings, and the free-and-bound reading of Koide's cone, with its miss.
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py), [figure_electric_magnetic.py](figure_electric_magnetic.py), [figure_matter_energy.py](figure_matter_energy.py), [figure_packed_cells.py](figure_packed_cells.py), [figure_near_count.py](figure_near_count.py), [figure_settling.py](figure_settling.py), [figure_wall_energy.py](figure_wall_energy.py), [figure_settle.py](figure_settle.py), [figure_membrane.py](figure_membrane.py); round 82's muon gap: [koide_gap.py](koide_gap.py) with its `_output.txt`; round 83's second order: [koide_second_order.py](koide_second_order.py) with its `_output.txt`; round 84's shared scale: [shared_scale.py](shared_scale.py) with its `_output.txt`; round 85's curvature: [curvature_gap.py](curvature_gap.py) with its `_output.txt`; round 86's loop tilt: [loop_tilt.py](loop_tilt.py) with its `_output.txt`; round 87's helix: [helix_tilt.py](helix_tilt.py) with its `_output.txt`; round 88's slow loops: [slow_loops.py](slow_loops.py) with its `_output.txt`; round 89's yearly swing: [yearly_swing.py](yearly_swing.py) with its `_output.txt`; round 90's finite tick: [finite_tick.py](finite_tick.py) with its `_output.txt`; round 91's step readings: [step_count.py](step_count.py) with its `_output.txt`; round 92's wall tension: [wall_tension.py](wall_tension.py) with its `_output.txt`; round 81's membrane: [membrane.py](membrane.py) and [membrane_rerun.py](membrane_rerun.py) with their `_output.txt`; round 80's swing: [settle.py](settle.py) and [swing_freq.py](swing_freq.py) with their `_output.txt`; round 79's walls with energy: [wall_energy.py](wall_energy.py) with its `_output.txt`; round 78's settling rule: [settling.py](settling.py) with its `_output.txt`; round 77's test near a count: [near_count.py](near_count.py) with its `_output.txt`; round 76's packed grids: [packed_cells.py](packed_cells.py) with its `_output.txt`; round 75's energy: [matter_energy.py](matter_energy.py) with its `_output.txt`; round 74's counts: [electric_magnetic.py](electric_magnetic.py) with its `_output.txt`; round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py), [figure_edge.py](figure_edge.py), [figure_hurwitz.py](figure_hurwitz.py), [figure_small.py](figure_small.py), [figure_walls.py](figure_walls.py), [figure_shapes.py](figure_shapes.py), [figure_selfwalls.py](figure_selfwalls.py), [figure_packing.py](figure_packing.py), [figure_tetra.py](figure_tetra.py), [figure_turnbetween.py](figure_turnbetween.py), [figure_gap.py](figure_gap.py), [figure_gluons.py](figure_gluons.py), [figure_grains.py](figure_grains.py), [figure_octonions.py](figure_octonions.py), [figure_triality.py](figure_triality.py), [figure_generation_ring.py](figure_generation_ring.py), [figure_right_angle.py](figure_right_angle.py), [figure_sedenions.py](figure_sedenions.py), [figure_both_orders.py](figure_both_orders.py), [figure_zero_views.py](figure_zero_views.py), [figure_turns_cycle.py](figure_turns_cycle.py), [figure_mirror.py](figure_mirror.py), [figure_tick_generations.py](figure_tick_generations.py), [figure_harmonics.py](figure_harmonics.py), [figure_helix_phase.py](figure_helix_phase.py), [figure_tripling.py](figure_tripling.py), [figure_slots.py](figure_slots.py), [figure_weights.py](figure_weights.py), [figure_radian_clock.py](figure_radian_clock.py), [figure_ninth.py](figure_ninth.py), [figure_derive_ninth.py](figure_derive_ninth.py), [figure_radian_tick.py](figure_radian_tick.py), [figure_tick_walk.py](figure_tick_walk.py), [figure_sphere.py](figure_sphere.py), [figure_one_principle.py](figure_one_principle.py), [figure_split.py](figure_split.py), [figure_quark_test.py](figure_quark_test.py), [figure_quark_count.py](figure_quark_count.py), [figure_charges.py](figure_charges.py), [figure_charge_count.py](figure_charge_count.py), [figure_quark_phase.py](figure_quark_phase.py), [figure_mixing.py](figure_mixing.py), [figure_cross_term.py](figure_cross_term.py), [figure_two_gears.py](figure_two_gears.py), [figure_free_bound.py](figure_free_bound.py), [figure_one_reading.py](figure_one_reading.py), [figure_colour_centre.py](figure_colour_centre.py), [figure_charge_turn.py](figure_charge_turn.py), [figure_log_ruler.py](figure_log_ruler.py), [figure_jet.py](figure_jet.py), [figure_frozen_rule.py](figure_frozen_rule.py), [figure_coulomb.py](figure_coulomb.py), [figure_like_sign.py](figure_like_sign.py), [figure_mass_level.py](figure_mass_level.py), [figure_point_count.py](figure_point_count.py), [figure_electric_magnetic.py](figure_electric_magnetic.py), [figure_matter_energy.py](figure_matter_energy.py), [figure_packed_cells.py](figure_packed_cells.py), [figure_near_count.py](figure_near_count.py), [figure_settling.py](figure_settling.py), [figure_wall_energy.py](figure_wall_energy.py), [figure_settle.py](figure_settle.py), [figure_membrane.py](figure_membrane.py); round 82's muon gap: [koide_gap.py](koide_gap.py) with its `_output.txt`; round 83's second order: [koide_second_order.py](koide_second_order.py) with its `_output.txt`; round 84's shared scale: [shared_scale.py](shared_scale.py) with its `_output.txt`; round 85's curvature: [curvature_gap.py](curvature_gap.py) with its `_output.txt`; round 86's loop tilt: [loop_tilt.py](loop_tilt.py) with its `_output.txt`; round 87's helix: [helix_tilt.py](helix_tilt.py) with its `_output.txt`; round 88's slow loops: [slow_loops.py](slow_loops.py) with its `_output.txt`; round 89's yearly swing: [yearly_swing.py](yearly_swing.py) with its `_output.txt`; round 90's finite tick: [finite_tick.py](finite_tick.py) with its `_output.txt`; round 91's step readings: [step_count.py](step_count.py) with its `_output.txt`; round 92's wall tension: [wall_tension.py](wall_tension.py) with its `_output.txt`; round 93's small numbers: [small_number.py](small_number.py) with its `_output.txt`; round 94's wall slip: [wall_undo.py](wall_undo.py) with its `_output.txt`; round 95's passing walls: [wall_meeting.py](wall_meeting.py) with its `_output.txt`; round 96's one test: [wall_reading.py](wall_reading.py) with its `_output.txt`; round 81's membrane: [membrane.py](membrane.py) and [membrane_rerun.py](membrane_rerun.py) with their `_output.txt`; round 80's swing: [settle.py](settle.py) and [swing_freq.py](swing_freq.py) with their `_output.txt`; round 79's walls with energy: [wall_energy.py](wall_energy.py) with its `_output.txt`; round 78's settling rule: [settling.py](settling.py) with its `_output.txt`; round 77's test near a count: [near_count.py](near_count.py) with its `_output.txt`; round 76's packed grids: [packed_cells.py](packed_cells.py) with its `_output.txt`; round 75's energy: [matter_energy.py](matter_energy.py) with its `_output.txt`; round 74's counts: [electric_magnetic.py](electric_magnetic.py) with its `_output.txt`; round 73's count: [point_count.py](point_count.py) with its `_output.txt`; round 72's split: [mass_level.py](mass_level.py) with its `_output.txt`; round 71's signs: [like_sign.py](like_sign.py) with its `_output.txt`; round 70's field: [coulomb.py](coulomb.py) with its `_output.txt`; round 69's rule: [frozen_rule.py](frozen_rule.py) with its `_output.txt`; round 68's jet: [jet.py](jet.py) with its `_output.txt`; round 67's rulers: [log_ruler.py](log_ruler.py) with its `_output.txt`; round 66's charge: [charge_turn.py](charge_turn.py) with its `_output.txt`; round 65's centre: [colour_centre.py](colour_centre.py) with its `_output.txt`; round 64's readings: [one_reading.py](one_reading.py) with its `_output.txt`; round 63's free and bound: [free_bound.py](free_bound.py) with its `_output.txt`; round 62's gears: [two_gears.py](two_gears.py) with its `_output.txt`; round 61's cross term: [cross_term.py](cross_term.py) with its `_output.txt`; round 60's mixing: [mixing.py](mixing.py) with its `_output.txt`; round 59's phase: [quark_phase.py](quark_phase.py) with its `_output.txt`; round 58's count: [charge_count.py](charge_count.py) with its `_output.txt`; round 57's charges: [charges.py](charges.py) with its `_output.txt`; round 56's count: [quark_count.py](quark_count.py) with its `_output.txt`; round 55's test: [quark_test.py](quark_test.py) with its `_output.txt`; round 54's split: [split.py](split.py) with its `_output.txt`; round 53's principle: [one_principle.py](one_principle.py) with its `_output.txt`; round 52's sphere: [sphere.py](sphere.py) with its `_output.txt`; round 51's walk: [tick_walk.py](tick_walk.py) with its `_output.txt`; round 49's sharing: [derive_ninth.py](derive_ninth.py) with its `_output.txt`; round 48's steps: [ninth.py](ninth.py) with its `_output.txt`; round 47's clock: [radian_clock.py](radian_clock.py) with its `_output.txt`; round 46's weights: [weights.py](weights.py) with its `_output.txt`; round 45's tables: [slots.py](slots.py) with its `_output.txt`; round 44's ladder: [tripling.py](tripling.py) with its `_output.txt`; round 43's search: [helix_phase.py](helix_phase.py) with its `_output.txt`; round 42's search: [harmonics.py](harmonics.py) with its `_output.txt`; round 41's tables: [tick_generations.py](tick_generations.py) with its `_output.txt`; round 40's counts: [mirror.py](mirror.py) with its `_output.txt`; round 39's tables: [turns_cycle.py](turns_cycle.py) with its `_output.txt`; round 38's checks: [zero_views.py](zero_views.py) with its `_output.txt`; round 36's counts: [sedenions.py](sedenions.py) with its `_output.txt`; round 35's tables: [right_angle.py](right_angle.py) with its `_output.txt`; round 34's ring: [generation_ring.py](generation_ring.py) with its `_output.txt`; round 33's counts: [triality.py](triality.py) with its `_output.txt`; round 32's counts: [octonions.py](octonions.py) with its `_output.txt`; round 31's grains: [grains.py](grains.py) with its `_output.txt`; round 30's count: [gluons.py](gluons.py) with its `_output.txt`; round 29's phases: [gap_phase.py](gap_phase.py) with its `_output.txt`; round 28's fit: [koide_form.py](koide_form.py) with its `_output.txt`; round 27's levels: [tetra_levels.py](tetra_levels.py) with its `_output.txt`; round 26's run: [tiles.py](tiles.py) with its `_output.txt`; round 25's estimate: [balance.py](balance.py) with its `_output.txt`; round 24's numerical runs: [shapes.py](shapes.py), [turnwave.py](turnwave.py), [moving.py](moving.py), each with its `_output.txt`. Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
