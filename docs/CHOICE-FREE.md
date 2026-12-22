@@ -1,10 +1,11 @@
 # No choice in Root Composition (constructive proofs)
 
 **What this is.** The rule that the library's definitions and proofs do not rest on `Classical.choice`, the check
-that holds every new declaration to it on every build, and the plan for taking choice out of the older ones. Status:
-the check is on (a ratchet: the count can only go down); the older declarations are a to-do list. Parent: the
-library's checks in [lean-library/Check.lean](../lean-library/Check.lean), beside [REAL-FREE.md](REAL-FREE.md); the
-to-do list is [lean-library/tools/choice_known.txt](../lean-library/tools/choice_known.txt). First case: the numbers
+that holds every declaration to it on every build, and the record of how choice was taken out of the older ones.
+Status: done for the core library. Since Dec 22, 2026 no declaration in it reaches `Classical.choice`, and the check
+is a plain rule with no list of exceptions (until then it was a ratchet over a to-do list that could only shrink).
+Parent: the library's checks in [lean-library/Check.lean](../lean-library/Check.lean), beside
+[REAL-FREE.md](REAL-FREE.md). First case: the numbers
 of page [9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__constructive-reals/README.md),
 constructive reals (called computable reals until Dec 18, 2026, when they were renamed once they could be built on fractions free of choice).
 
@@ -32,12 +33,12 @@ work and neither picks anything. So "constructive" here has its usual Lean meani
   checks. Tactic code is counted apart, as in the real-free check.
 - **Walk:** each declaration is followed through everything its statement and its proof use, down to Lean's core;
   indirect use counts.
-- **Fails on:** a declaration that reaches `Classical.choice` and is not on `tools/choice_known.txt`; and a listed
-  name that no longer reaches choice or no longer exists. So no new use can come in, and the list only shrinks.
-- **Writes:** `build/choice-uses.txt` (every declaration that still reaches choice) and `build/choice-by-page.tsv`
-  (the count by page).
-- **After removing a use:** `python3 tools/choice_known.py` takes the freed names off the list; it never adds one.
-  After renaming a listed declaration, swap the name in the list by hand.
+- **Fails on:** any declaration that reaches `Classical.choice`. There is no list of exceptions.
+- **Writes:** `build/choice-uses.txt` (the declarations that reach choice, empty when the build passes) and
+  `build/choice-by-page.tsv` (the count by page).
+- **When it fails:** the usual causes and their replacements are in the sections below: `grind` and `omega` give way
+  to `constructive_ring`, `constructive_linarith(_cases)` and `constructive_field`; core `Rat` to `Moves.Fraction`;
+  `by_contra` and `Classical.em` to `Decidable.byContradiction` on a decidable statement.
 
 The Mathlib builds (`lean-library-mathlib/` and the topic files that import Mathlib, 57 files with 413 theorems on
 Dec 17, 2026) are outside this check: Mathlib's real numbers and most of its lemmas are classical, so those files
@@ -90,7 +91,7 @@ number on this page.
 
 ## The plan, fundamental first (the order rule)
 
-1. **The ratchet** (on): no new use, count reported every build.
+1. **The ratchet** (on Dec 17 to 22, 2026): no new use, count reported every build; a plain rule once the list was empty.
 2. **Sets and foundations** (branch 0.1 and 7.1.5): define fused addition and multiplication and the circle
    inverse by construction instead of by `Classical.choose`, then the set pages. Small, and it removes the only
    noncomputable definitions.
@@ -842,16 +843,18 @@ number on this page.
   now constructive, and with it the route pages that rest on it (`FermatRoute.flt_of_prime_case`,
   `CounterexampleMap.flt_of_deep_arrows`). Residues mod 9 are read by a whole-number witness below 9
   (`emod_natCast_witness`) and a check of the nine cases.
-- **Still to do in the proof language:** two declarations about core Lean's own fractions, the instance of unbounded
-  whole numbers for `Rat` (`instWholeNumbersUnboundedRat`) and `le_ceil_toNat`, which uses only that instance.
-  Nothing else in the library uses either one now that the pages read on `Moves.Fraction`; whether to remove them is
-  the maintainer's decision.
+- **The last two (2 → 0), Dec 22, 2026.** Two declarations about core Lean's own fractions, the instance of unbounded
+  whole numbers for `Rat` (`instWholeNumbersUnboundedRat`) and `le_ceil_toNat`, which used only that instance, were
+  removed by the maintainer's decision: nothing in the library, the topic files, the Mathlib edition or the docs used
+  them once the pages read on `Moves.Fraction`. With the list empty, `tools/choice_known.txt` and
+  `tools/choice_known.py` were retired and the check became a plain rule: no declaration in the core library reaches
+  choice.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
 
 The check sees what Lean records as used (`getUsedConstants` of each declaration's type and value). A name that
-only appears in a comment is not a dependency. Counting by declaration, not by line, is what the to-do list tracks.
+only appears in a comment is not a dependency. Counting by declaration, not by line, is what the to-do list tracked while it existed.
 
 ## Known vs new
 

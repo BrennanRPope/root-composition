@@ -162,7 +162,7 @@ The core is standard mathematics, and the repo uses its names: the affine group 
 ## How the work is checked
 
 - **Proofs:** every theorem in the [Lean library](lean-library/README.md) is checked by computer, with no gaps (`sorry`) and only Lean's standard axioms ([ASSUMPTIONS.md](ASSUMPTIONS.md)).
-- **Finite and constructive:** every build checks that the proof language reaches no real-number type ([docs/REAL-FREE.md](docs/REAL-FREE.md)) and that no new proof relies on the axiom of choice; the list of older proofs that still do may only shrink ([docs/CHOICE-FREE.md](docs/CHOICE-FREE.md)). π, e and the factorial's growth formula are built this way, from fractions.
+- **Finite and constructive:** every build checks that the proof language reaches no real-number type ([docs/REAL-FREE.md](docs/REAL-FREE.md)) and that no proof in the core library relies on the axiom of choice ([docs/CHOICE-FREE.md](docs/CHOICE-FREE.md)). π, e and the factorial's growth formula are built this way, from fractions.
 - **Checks:** each page's scripts test its claims numerically or symbolically and save their output. A passing check is evidence, not proof.
 - **Labels:** every claim says whether it is known (with its source) or new, and anything chosen to match a target is labelled a fit, with where it broke. [docs/CLAIMS.md](docs/CLAIMS.md) lists the claims the theory stands on, strongest first.
 - **Against reality:** the [Reality Check](docs/REALITY-CHECK.md) badge above counts only targets derived from the axioms in Lean; a met target can be a consistency check rather than proof that the theory produces the result, and the page says which.

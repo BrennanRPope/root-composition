@@ -1,4 +1,0 @@
-# Declarations that still reach Classical.choice: the to-do list of docs/CHOICE-FREE.md. It may only shrink.
-# Run python3 tools/choice_known.py after removing a use; never add a name (a rename swaps one).
-Moves.Limits.instWholeNumbersUnboundedRat
-Moves.Limits.le_ceil_toNat

@@ -801,7 +801,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.half_step	propex
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.halving_pow	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.halving_to_zero	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.inv_nonneg_of_pos	
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.le_ceil_toNat	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.logTerm_nonneg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.logTerm_small	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.logTerm_step	propext

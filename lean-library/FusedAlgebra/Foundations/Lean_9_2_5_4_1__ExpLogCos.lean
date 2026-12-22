@@ -69,11 +69,6 @@ theorem antitone_of_step (a : Nat → α) (hdec : ∀ i, a (i + 1) ≤ a i) {n m
 
 end Generic
 
-
-/-- Every fraction is at most the whole number its ceiling gives (whole numbers unbounded, for core Lean's `Rat`, proved
-    once on page 9.2.5.4). -/
-theorem le_ceil_toNat (x : Rat) : x ≤ (x.ceil.toNat : Rat) := OrderedFieldFacts.WholeNumbersUnbounded.le_wholeAbove x
-
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
