@@ -1,0 +1,12 @@
+1. linear reading (meetings read values): strength x J0(eps), phase unchanged
+   eps the electron and muon need: 9.2345e-04 rad; Q - two thirds = -1.4213e-07; tau 1776.9665 MeV (+0.41 errors)
+   (this is round 98's ratio fix; the amplitude is fitted here, not set by the theory)
+   for comparison, averaging the masses instead adds a term c^2 (1 - J0(2 eps)) cos(2 phi) / 2: not of Koide's form
+2. the theory's helix read along its own axis: wobble 0 (the lift's turn is its coordinate)
+3. read in a frame tilted by alpha (the helix's own pitch angle, for a reader riding the helix):
+   alpha = 0.01 rad: largest wobble 2.5000e-05 rad (alpha^2/4 = 2.5000e-05)
+   alpha = 0.03 rad: largest wobble 2.2503e-04 rad (alpha^2/4 = 2.2500e-04)
+   alpha = 0.06 rad: largest wobble 9.0054e-04 rad (alpha^2/4 = 9.0000e-04)
+   alpha = 0.10 rad: largest wobble 2.5042e-03 rad (alpha^2/4 = 2.5000e-03)
+   tilt that would give the needed eps: about 0.0608 rad (3.48 degrees);
+   for the lift's helix that is a rise of about tan(alpha) arm per radian, the held level, which the theory doesn't set in grid units
