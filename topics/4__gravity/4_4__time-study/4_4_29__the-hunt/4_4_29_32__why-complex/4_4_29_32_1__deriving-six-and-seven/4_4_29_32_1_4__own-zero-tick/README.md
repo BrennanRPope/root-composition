@@ -5722,6 +5722,29 @@ set aside when the round was narrowed.
 staying" stands as the axiom's own content, and the tick stays a proposal. What would still decide between the two
 small fixes is a tau mass near 1 keV (round 98). The phase jitter of T4 is the one untested idea left on the list.
 
+## Round 100: is the jitter the helix? (Dec 22, 2026; rests on proposed axiom 8, under review)
+
+The question: round 99 set aside one untested idea, a small jitter in the phase. A working conjecture answers the
+obvious objection, that a deterministic theory has nothing to jitter: the jitter might be the helix
+([intuitions, Dec 22, 2026](../../../../../../../docs/INTUITIONS.md)), since a helix seen from the side is a perfectly
+regular wobble. Does the theory's own helix give a wobble, and of what size?
+
+**Known before computing.** The trembling motion of the Dirac electron (Schrödinger 1930) has an amplitude of half the
+reduced Compton wavelength at twice the rest-energy frequency, and helical or spinning-particle models of the electron
+read it as a circling at light's speed (Barut and Zanghi 1984; Hestenes 1990). Round 87 tried a helix for light going
+round a loop, to set a Thomas turn; this round asks a different thing, whether a regular wobble of the phase itself
+shifts the mass rule.
+
+**The method, fixed before computing.**
+1. *What a meeting averages.* A meeting reads values (core result 2.13, records are values), so what is averaged over
+   a wobble is a value read linearly: the mass table's hop (round 45), whose three readings are the square roots of the
+   masses. The other choice, averaging the masses themselves, is listed for comparison, not used.
+2. *Which helix.* The one already in the theory: a value's lift carries a turn and a stretch per tick (rounds 66, 67
+   and 72), so its path is a helix whose radius is the arm and whose rise per radian is the stretch, the level.
+3. *Its size.* What the theory sets for the wobble's amplitude, from that helix, with nothing chosen. If nothing sets
+   it, stop there and say so; no fitting.
+4. *Only then,* if the amplitude is set, the comparison with all three masses jointly.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
