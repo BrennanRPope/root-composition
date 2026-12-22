@@ -63,7 +63,7 @@ name (`SpeedRuler.ruler_is_operation`), and the clock rate 2D/(D² + 1) is one o
 (`SpeedRuler.size_one_of_no_time_direction`). A boost acts on a step's reading by that turn (`ptBoost`).
 
 Displacements, influences and histories come from the log (Dec 5, 2026). A displacement between two events of the
-log is so many rows (ticks) and so many cells, kept in rationals so it can be scaled; its time is the rows, its
+log is so many rows (ticks) and so many cells, kept in fractions so it can be scaled; its time is the rows, its
 distance the cells, c = 1 cell per row. One event influences another when a change at the first, in a log written by
 a local rule (each cell's next entry from its two neighbours' latest entries and its own entry one row back,
 `GrownHelix.run`), changes the second. A history is such a log. Since Dec 6, 2026 a boost acts on a displacement,
@@ -73,49 +73,56 @@ checked, not in Lean), so L2, which needs boosted histories and a rule for which
 unprovable rather than trivially true; with two directions only, so does L3. Speeds and distances are handed over
 squared, as the kit asks since Dec 5, 2026. -/
 
+/-- The theory's numbers: the project's own fractions (`Moves.Fraction`, page 9.2.5.7), pairs of whole numbers built
+without choice, the numbers the library's theorems are about. An ordered field, so Reality Check takes it as is. -/
+def fractionScalars : Scalars := { S := Moves.Fraction }
+
+/-- A whole number as one of these fractions: what Reality Check's `ofInt` is here. -/
+def fractionOfInt (n : Int) : Moves.Fraction := @RealityCheck.ofInt fractionScalars n
+
 /-- A velocity, named by D ≥ 0: how much the change to the moving frame stretches the forward wall
 (`SpeedRuler.turnOf`); D = 0 is the wall itself, light (`SpeedRuler.clockRay`). -/
 structure Vel where
-  D : Rat
+  D : Moves.Fraction
   nonneg : 0 ≤ D
 
-/-- A displacement between two events of the log: rows (ticks) and cells, in rationals so it can be scaled. -/
+/-- A displacement between two events of the log: rows (ticks) and cells, in fractions so it can be scaled. -/
 structure Pt where
-  t : Rat
-  x : Rat
+  t : Moves.Fraction
+  x : Moves.Fraction
 
-def ptTime (d : Pt) : Rat := d.t
-def ptDist (d : Pt) : Rat := LeaningHelix.Doppler.mag d.x
-def ptInterval (d : Pt) : Rat := -(d.t * d.t) + d.x * d.x
+def ptTime (d : Pt) : Moves.Fraction := d.t
+def ptDist (d : Pt) : Moves.Fraction := LeaningHelix.Doppler.mag d.x
+def ptInterval (d : Pt) : Moves.Fraction := -(d.t * d.t) + d.x * d.x
 
 /-- One event influences another `n` rows later and `i` cells along: in some log written by a local rule, a change
 at one cell of the first two rows changes that later cell. -/
 def logInfluences (d : Pt) : Prop :=
-  ∃ (n : Nat) (i : Int), d = ⟨((n : Int) : Rat), (i : Rat)⟩ ∧
+  ∃ (n : Nat) (i : Int), d = ⟨((n : Int) : Moves.Fraction), (i : Moves.Fraction)⟩ ∧
     ∃ (α : Type) (F : α → α → α → α) (r0 r1 s0 s1 : Int → α),
       (∀ c, c ≠ 0 → r0 c = s0 c) ∧ (∀ c, c ≠ 0 → r1 c = s1 c) ∧
       GrownHelix.run F r0 r1 n i ≠ GrownHelix.run F s0 s1 n i
 
 /-- A history: a log of numbers written by a local rule from its first two rows. -/
 structure LogRun where
-  F : Rat → Rat → Rat → Rat
-  r0 : Int → Rat
-  r1 : Int → Rat
+  F : Moves.Fraction → Moves.Fraction → Moves.Fraction → Moves.Fraction
+  r0 : Int → Moves.Fraction
+  r1 : Int → Moves.Fraction
 
 /-- The change to the frame moving with D, on a step's reading (clock ticks, ruler cells): the plane's turn. -/
-def ptBoost (D : Rat) (d : Pt) : Pt :=
+def ptBoost (D : Moves.Fraction) (d : Pt) : Pt :=
   ⟨(NumberJobs.pmul 0 1 ⟨d.t, d.x⟩ (SpeedRuler.turnOf 1 D)).x, (NumberJobs.pmul 0 1 ⟨d.t, d.x⟩ (SpeedRuler.turnOf 1 D)).y⟩
 
 def ptAdd (a b : Pt) : Pt := ⟨a.t + b.t, a.x + b.x⟩
-def ptScale (r : Rat) (d : Pt) : Pt := ⟨r * d.t, r * d.x⟩
+def ptScale (r : Moves.Fraction) (d : Pt) : Pt := ⟨r * d.t, r * d.x⟩
 
 /-- `year` is the length of a year in the theory's unit of time; the theory fixes none, so it is 1 as a unit only
 and no goal here leans on it. -/
-def consts : Constants ratScalars := { c := 1, hbar := 1, kB := 1, year := 1 }
+def consts : Constants fractionScalars := { c := 1, hbar := 1, kB := 1, year := 1 }
 
-def kin : Kinematics ratScalars where
+def kin : Kinematics fractionScalars where
   Vel := Vel
-  add u v := ⟨u.D * v.D, Rat.mul_nonneg u.nonneg v.nonneg⟩
+  add u v := ⟨u.D * v.D, OrderedFieldFacts.mul_nonneg u.nonneg v.nonneg⟩
   speedSq v := SpeedRuler.speed (SpeedRuler.clockRay v.D) * SpeedRuler.speed (SpeedRuler.clockRay v.D)
   clockRate v := SpeedRuler.rate v.D
   Disp := Pt
@@ -143,43 +150,43 @@ the pull is one meeting with the two neighbours (`meeting_tick_writes`). No fini
 erasing heat are handed over (the list is empty), so T2 and T3 stay unprovable. -/
 
 /-- The undo of `a` on dial `k`: the element whose slope is the reciprocal of a's. -/
-def undoK (k a : Rat) : Rat := -a / (1 + k * a)
+def undoK (k a : Moves.Fraction) : Moves.Fraction := -a / (1 + k * a)
 
-theorem undoK_undoes (k a : Rat) (h : 1 + k * a ≠ 0) : CircleOp.circK k a (undoK k a) = 0 := by
-  unfold CircleOp.circK undoK; grind
+theorem undoK_undoes (k a : Moves.Fraction) (h : 1 + k * a ≠ 0) : CircleOp.circK k a (undoK k a) = 0 := by
+  unfold CircleOp.circK undoK; constructive_arith
 
-theorem undoK_lift (k a : Rat) (h : 1 + k * a ≠ 0) : (1 + k * undoK k a) * (1 + k * a) = 1 := by
-  unfold undoK; grind
+theorem undoK_lift (k a : Moves.Fraction) (h : 1 + k * a ≠ 0) : (1 + k * undoK k a) * (1 + k * a) = 1 := by
+  unfold undoK; constructive_arith
 
-theorem undoK_off (k a : Rat) (h : 1 + k * a ≠ 0) : 1 + k * undoK k a ≠ 0 := by
+theorem undoK_off (k a : Moves.Fraction) (h : 1 + k * a ≠ 0) : 1 + k * undoK k a ≠ 0 := by
   have := undoK_lift k a h
-  intro z; rw [z, Rat.zero_mul] at this; grind
+  intro z; rw [z, OrderedFieldFacts.zero_mul] at this; exact Moves.Fraction.zero_ne_one this
 
-theorem circK_off (k a b : Rat) (ha : 1 + k * a ≠ 0) (hb : 1 + k * b ≠ 0) : 1 + k * CircleOp.circK k a b ≠ 0 := by
+theorem circK_off (k a b : Moves.Fraction) (ha : 1 + k * a ≠ 0) (hb : 1 + k * b ≠ 0) : 1 + k * CircleOp.circK k a b ≠ 0 := by
   rw [CircleOp.circK_lift]
-  intro z; rcases Rat.mul_eq_zero.mp z with z | z
+  intro z; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero z with z | z
   · exact ha z
   · exact hb z
 
 /-- One cell's tick: next = now ∘ now ∘ pull ∘ undo(before), which is now ∘ step ∘ pull with step = now ∘ undo(before). -/
-def tickNext (k now before w : Rat) : Rat :=
+def tickNext (k now before w : Moves.Fraction) : Moves.Fraction :=
   CircleOp.circK k (CircleOp.circK k (CircleOp.circK k now now) w) (undoK k before)
 
 /-- The tick in the library's undo-free form: next ∘ before = (now ∘ now) ∘ pull. -/
-theorem tickNext_writes (k now before w : Rat) (h : 1 + k * before ≠ 0) :
+theorem tickNext_writes (k now before w : Moves.Fraction) (h : 1 + k * before ≠ 0) :
     GrownHelix.writes k (tickNext k now before w) before (CircleOp.circK k now now) w := by
   unfold GrownHelix.writes tickNext
   rw [CircleOp.circK_assoc, CircleOp.circK_comm k (undoK k before) before, undoK_undoes k before h,
     CircleOp.circK_zero]
 
 /-- Off the wall stays off the wall: the slopes multiply. -/
-theorem tickNext_off (k now before w : Rat) (hn : 1 + k * now ≠ 0) (hb : 1 + k * before ≠ 0)
+theorem tickNext_off (k now before w : Moves.Fraction) (hn : 1 + k * now ≠ 0) (hb : 1 + k * before ≠ 0)
     (hw : 1 + k * w ≠ 0) : 1 + k * tickNext k now before w ≠ 0 :=
   circK_off k _ _ (circK_off k _ _ (circK_off k _ _ hn hn) hw) (undoK_off k before hb)
 
 /-- The tick is its own mirror (`GrownHelix.writes_mirror`): run from the new entry it gives back the old one
 (`GrownHelix.writes_prev_unique`), whatever the pull. -/
-theorem tickNext_back (k now before w : Rat) (hn : 1 + k * now ≠ 0) (hb : 1 + k * before ≠ 0)
+theorem tickNext_back (k now before w : Moves.Fraction) (hn : 1 + k * now ≠ 0) (hb : 1 + k * before ≠ 0)
     (hw : 1 + k * w ≠ 0) : tickNext k now (tickNext k now before w) w = before := by
   have hx := tickNext_off k now before w hn hb hw
   have w1 := tickNext_writes k now before w hb
@@ -190,7 +197,7 @@ theorem tickNext_back (k now before w : Rat) (hn : 1 + k * now ≠ 0) (hb : 1 + 
 
 /-- With the pull one meeting with the two neighbours, (left ∘ undo now) ∘ (right ∘ undo now), the tick is the
 operation's self-writing rule next ∘ before = left ∘ right (C28). -/
-theorem meeting_tick_writes (k now before l r : Rat) (hn : 1 + k * now ≠ 0) (hb : 1 + k * before ≠ 0) :
+theorem meeting_tick_writes (k now before l r : Moves.Fraction) (hn : 1 + k * now ≠ 0) (hb : 1 + k * before ≠ 0) :
     GrownHelix.writes k
       (tickNext k now before (CircleOp.circK k (CircleOp.circK k l (undoK k now)) (CircleOp.circK k r (undoK k now))))
       before l r := by
@@ -203,16 +210,16 @@ theorem meeting_tick_writes (k now before l r : Rat) (hn : 1 + k * now ≠ 0) (h
       (CircleOp.circK k (CircleOp.circK k l (undoK k now)) (CircleOp.circK k r (undoK k now)))
       = CircleOp.circK k (CircleOp.circK k l r)
           (CircleOp.circK k (CircleOp.circK k now (undoK k now)) (CircleOp.circK k now (undoK k now))) := by
-    unfold CircleOp.circK; grind
+    unfold CircleOp.circK; constructive_ring
   rw [e, u, CircleOp.circK_zero, CircleOp.circK_zero]
 
 /-- A closed system: two consecutive rows of the log on dial `k`, every entry off the wall, and the pull each cell
 feels, read off the current row and staying off the wall. -/
 structure LogState where
-  k : Rat
-  pull : (Int → Rat) → Int → Rat
-  prev : Int → Rat
-  cur : Int → Rat
+  k : Moves.Fraction
+  pull : (Int → Moves.Fraction) → Int → Moves.Fraction
+  prev : Int → Moves.Fraction
+  cur : Int → Moves.Fraction
   pullOff : ∀ c, (∀ i, 1 + k * c i ≠ 0) → ∀ i, 1 + k * pull c i ≠ 0
   prevOff : ∀ i, 1 + k * prev i ≠ 0
   curOff : ∀ i, 1 + k * cur i ≠ 0
@@ -241,7 +248,7 @@ def logBack (s : LogState) : LogState where
   prevOff := fun i => tickNext_off s.k _ _ _ (s.prevOff i) (s.curOff i) (s.pullOff s.prev s.prevOff i)
   curOff := s.prevOff
 
-def thermo : Thermo ratScalars where
+def thermo : Thermo fractionScalars where
   Micro := LogState
   step := logStep
   micros := []
@@ -249,26 +256,30 @@ def thermo : Thermo ratScalars where
   startCell := 0
   eraseHeat _ := 0
 
-def model : Model := { consts := some consts, kin := some kin, thermo := some thermo }
+def model : Model := { sc := fractionScalars, consts := some consts, kin := some kin, thermo := some thermo }
 
 /-! ## L1 and L5 through the speed ruler (Dec 6, 2026) -/
 
 open SpeedRuler in
 theorem below {v : Vel} (h : kin.speedSq v < consts.c * consts.c) : 0 < v.D := by
   have h1 : v.D ≠ 0 := (ray_speed_sq_lt v.D).mp h
-  have := v.nonneg
-  grind
+  rcases OrderedFieldFacts.lt_or_eq_of_le v.nonneg with h2 | h2
+  · exact h2
+  · exact absurd h2.symm h1
 
 open SpeedRuler in
-theorem below_of {D : Rat} (h : 0 < D) : speed (clockRay D) * speed (clockRay D) < 1 * 1 :=
-  (ray_speed_sq_lt D).mpr (by grind)
+theorem below_of {D : Moves.Fraction} (h : 0 < D) : speed (clockRay D) * speed (clockRay D) < 1 * 1 :=
+  (ray_speed_sq_lt D).mpr (OrderedFieldFacts.ne_of_gt h)
 
 open SpeedRuler in
 /-- Chaining two rays leaves a clock part. -/
-theorem chain_clock (D E : Rat) : (NumberJobs.pmul 0 1 (clockRay D) (clockRay E)).x ≠ 0 := by
+theorem chain_clock (D E : Moves.Fraction) : (NumberJobs.pmul 0 1 (clockRay D) (clockRay E)).x ≠ 0 := by
   rw [ray_mul]
-  have := ray_clock (D * E)
-  simp only; grind
+  show 2 * (clockRay (D * E)).x ≠ 0
+  intro h0
+  rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h0 with h1 | h1
+  · exact absurd h1 (by decide +kernel)
+  · exact ray_clock (D * E) h1
 
 open SpeedRuler in
 /-- The kit's way of composing, multiplying the stretches, is chaining the two turns. -/
@@ -279,10 +290,10 @@ theorem add_is_chain (u v : Vel) :
   rw [ray_chain_speed]
 
 open SpeedRuler in
-theorem speed_ray_two : speed (clockRay 2) = 3 / 5 := by unfold speed clockRay; simp only; grind
+theorem speed_ray_two : speed (clockRay 2) = 3 / 5 := by decide +kernel
 
 open SpeedRuler in
-theorem speed_ray_four : speed (clockRay (2 * 2)) = 15 / 17 := by unfold speed clockRay; simp only; grind
+theorem speed_ray_four : speed (clockRay (2 * 2)) = 15 / 17 := by decide +kernel
 
 open SpeedRuler in
 /-- L1 (as restated Dec 5, 2026, on squared speeds), through the speed ruler: light is the ray on the wall
@@ -291,44 +302,48 @@ light), sizes multiply (so slow chained with slow is slow), and two turns by D =
 (3/5 and 3/5 make 15/17). -/
 theorem l1 : Statement .L1 model := by
   show Goals.L1 consts kin
-  refine ⟨show (0:Rat) < 1 by grind, ⟨⟨0, by grind⟩, ?_⟩, ⟨⟨2, by grind⟩, ?_⟩, ?_, ?_,
-    ⟨⟨2, by grind⟩, ⟨2, by grind⟩, ?_, ?_, ?_, ?_⟩⟩
+  refine ⟨show (0:Moves.Fraction) < 1 by decide +kernel, ⟨⟨0, by decide +kernel⟩, ?_⟩, ⟨⟨2, by decide +kernel⟩, ?_⟩, ?_, ?_,
+    ⟨⟨2, by decide +kernel⟩, ⟨2, by decide +kernel⟩, ?_, ?_, ?_, ?_⟩⟩
   · exact (ray_speed_sq_eq 0).mpr rfl
-  · refine ⟨?_, below_of (by grind)⟩
-    show (0:Rat) < speed (clockRay 2) * speed (clockRay 2)
-    rw [speed_ray_two]; grind
+  · refine ⟨?_, below_of (by decide +kernel)⟩
+    show (0:Moves.Fraction) < speed (clockRay 2) * speed (clockRay 2)
+    rw [speed_ray_two]; decide +kernel
   · intro u v _ hv
     show kin.speedSq (kin.add u v) = 1 * 1
     rw [add_is_chain u v, pmul_comm 0 1 (clockRay u.D) (clockRay v.D)]
-    exact light_stays_light 1 1 (by grind) (clockRay v.D) (clockRay u.D) (ray_clock v.D) (chain_clock v.D u.D) hv
+    exact light_stays_light 1 1 (by decide +kernel) (clockRay v.D) (clockRay u.D) (ray_clock v.D) (chain_clock v.D u.D) hv
   · intro u v hu hv
     show kin.speedSq (kin.add u v) < 1 * 1
     rw [add_is_chain u v]
-    exact (below_light_iff 1 1 (by grind) _ (chain_clock u.D v.D)).mpr
-      (below_chain 1 _ _ ((below_light_iff 1 1 (by grind) _ (ray_clock u.D)).mp hu)
-        ((below_light_iff 1 1 (by grind) _ (ray_clock v.D)).mp hv))
-  · exact below_of (by grind)
-  · exact below_of (by grind)
+    exact (below_light_iff 1 1 (by decide +kernel) _ (chain_clock u.D v.D)).mpr
+      (below_chain 1 _ _ ((below_light_iff 1 1 (by decide +kernel) _ (ray_clock u.D)).mp hu)
+        ((below_light_iff 1 1 (by decide +kernel) _ (ray_clock v.D)).mp hv))
+  · exact below_of (by decide +kernel)
+  · exact below_of (by decide +kernel)
   · show speed (clockRay 2) * speed (clockRay 2) < speed (clockRay (2 * 2)) * speed (clockRay (2 * 2))
-    rw [speed_ray_two, speed_ray_four]; grind
+    rw [speed_ray_two, speed_ray_four]; decide +kernel
   · show speed (clockRay 2) * speed (clockRay 2) < speed (clockRay (2 * 2)) * speed (clockRay (2 * 2))
-    rw [speed_ray_two, speed_ray_four]; grind
+    rw [speed_ray_two, speed_ray_four]; decide +kernel
 
-theorem tol_nn : (0:Rat) ≤ 5 * (1 * 1) / ratOfInt (10^9) := ratLe _ _ (by decide +kernel)
+theorem tol_nn : (0:Moves.Fraction) ≤ 5 * (1 * 1) / fractionOfInt (10^9) := by decide +kernel
 
-theorem near_of_eq {x y tol : Rat} (e : x = y) (h : 0 ≤ tol) : @Near ratScalars x y tol := by
+theorem near_of_eq {x y tol : Moves.Fraction} (e : x = y) (h : 0 ≤ tol) : @Near fractionScalars x y tol := by
   subst e
-  exact ⟨show x - x ≤ tol by grind, show x - x ≤ tol by grind⟩
+  have h0 : x - x ≤ tol := by
+    rw [show x - x = 0 by constructive_ring]; exact h
+  exact ⟨h0, h0⟩
 
 /-- On a line, a displacement with no space part has x = 0. -/
 theorem no_dist {d : Pt} (h : ptDist d * ptDist d = 0) : d.x = 0 := by
   have h0 : ptDist d = 0 := by
-    rcases Rat.mul_eq_zero.mp h with h | h <;> exact h
+    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h | h <;> exact h
   unfold ptDist LeaningHelix.Doppler.mag at h0
-  split at h0 <;> grind
+  split at h0
+  · constructive_arith
+  · exact h0
 
 open SpeedRuler in
-theorem speed_ray_75 : speed (clockRay (7 / 5)) = 12 / 37 := by unfold speed clockRay; simp only; grind
+theorem speed_ray_75 : speed (clockRay (7 / 5)) = 12 / 37 := by decide +kernel
 
 open SpeedRuler in
 /-- L5 (as restated Dec 5, 2026), through the speed ruler: the turn by D = 7/5 moves at 12/37 of light speed
@@ -337,34 +352,36 @@ open SpeedRuler in
 clock's tick, read from the moving frame, lasts 1/rate as long (`SpeedRuler.clock_line`). -/
 theorem l5 : Statement .L5 model := by
   show Goals.L5 consts kin
-  refine ⟨show (0:Rat) < 1 by grind, ⟨⟨7 / 5, by grind⟩, ?_, ?_⟩, ?_, ?_, ?_⟩
-  · show (1024:Rat) * (1 * 1) ≤ 10000 * (speed (clockRay (7 / 5)) * speed (clockRay (7 / 5)))
-    rw [speed_ray_75]; grind
-  · show (10000:Rat) * (speed (clockRay (7 / 5)) * speed (clockRay (7 / 5))) ≤ 1225 * (1 * 1)
-    rw [speed_ray_75]; grind
+  refine ⟨show (0:Moves.Fraction) < 1 by decide +kernel, ⟨⟨7 / 5, by decide +kernel⟩, ?_, ?_⟩, ?_, ?_, ?_⟩
+  · show (1024:Moves.Fraction) * (1 * 1) ≤ 10000 * (speed (clockRay (7 / 5)) * speed (clockRay (7 / 5)))
+    rw [speed_ray_75]; decide +kernel
+  · show (10000:Moves.Fraction) * (speed (clockRay (7 / 5)) * speed (clockRay (7 / 5))) ≤ 1225 * (1 * 1)
+    rw [speed_ray_75]; decide +kernel
   · intro v hv
     exact rate_pos v.D (below hv)
   · intro v _ h2
     have hD : v.D ≠ 0 := by
       apply (ray_speed_sq_lt v.D).mp
-      have h3 : (10000:Rat) * (speed (clockRay v.D) * speed (clockRay v.D)) ≤ 1225 * (1 * 1) := h2
-      grind
+      have h3 : (10000:Moves.Fraction) * (speed (clockRay v.D) * speed (clockRay v.D)) ≤ 1225 * (1 * 1) := h2
+      generalize speed (clockRay v.D) * speed (clockRay v.D) = s at h3 ⊢
+      constructive_arith
     have e : rate v.D * rate v.D * (1 * 1) =
-        1 * 1 - speed (clockRay v.D) * speed (clockRay v.D) := by rw [rate_sq_ray v.D hD]; grind
+        1 * 1 - speed (clockRay v.D) * speed (clockRay v.D) := by rw [rate_sq_ray v.D hD]; constructive_ring
     exact near_of_eq e tol_nn
   · intro v d hv hd
-    have hD := below hv
+    have hD : v.D ≠ 0 := OrderedFieldFacts.ne_of_gt (below hv)
     have hx : d.x = 0 := no_dist hd
     show (NumberJobs.pmul 0 1 ⟨d.t, d.x⟩ (turnOf 1 v.D)).x * rate v.D = d.t
-    rw [hx, clock_line, ← turnOf_rate 1 v.D (by grind)]
+    rw [hx, clock_line, ← turnOf_rate 1 v.D hD]
     have hne : (turnOf 1 v.D).x ≠ 0 := by
-      have hp : v.D * v.D + 1 ≠ 0 := by have := Moves.Missing.sq_nonneg v.D; grind
+      have hp : v.D * v.D + 1 ≠ 0 := by have := Moves.Missing.sq_nonneg v.D; constructive_arith
       unfold turnOf; simp only; intro h0
-      have : (v.D * v.D + 1) / (2 * v.D) * (2 * v.D) = v.D * v.D + 1 := Rat.div_mul_cancel (by grind)
-      rw [h0] at this; grind
+      have : (v.D * v.D + 1) / (2 * v.D) * (2 * v.D) = v.D * v.D + 1 :=
+        OrderedFieldFacts.div_mul_cancel (by constructive_arith)
+      rw [h0] at this; constructive_arith
     simp only
     generalize (turnOf 1 v.D).x = a at *
-    grind
+    constructive_arith
 
 /-! L4 (Dec 5, 2026). Reality Check restated the goal to ask also for an influence that travels exactly at c.
 Counted from the log's first row, the sheet's example covers one cell in two rows, so that clause is not shown and
@@ -377,17 +394,17 @@ def movingLog : LogState where
   pull := fun _ _ => 0
   prev := fun _ => 0
   cur := fun _ => 1
-  pullOff := fun _ _ _ => by grind
-  prevOff := fun _ => by grind
-  curOff := fun _ => by grind
+  pullOff := fun _ _ _ => show (1:Moves.Fraction) + 0 * 0 ≠ 0 by decide +kernel
+  prevOff := fun _ => show (1:Moves.Fraction) + 0 * 0 ≠ 0 by decide +kernel
+  curOff := fun _ => show (1:Moves.Fraction) + 0 * 1 ≠ 0 by decide +kernel
 
 /-- Its tick moves the current row into the row before, so the state changes (Reality Check's T4 asks for a step
 that does something, since Dec 5, 2026). -/
 theorem movingLog_moves : logStep movingLog ≠ movingLog := by
   intro e
   have h := congrFun (congrArg LogState.prev e) 0
-  have : (1 : Rat) = 0 := h
-  grind
+  have : (1 : Moves.Fraction) = 0 := h
+  exact Moves.Fraction.zero_ne_one this.symm
 
 /-! T4 (Dec 12, 2026). Reality Check tightened T4 on Dec 6, 2026 to ask also that an ordered start (every listed state
 of one coarse cell) spreads among cells before it is undone. This sheet hands over no list of states or cells, so

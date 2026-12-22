@@ -104,7 +104,7 @@ theorem iter_msq_ne_wall (w : K) (h : 1 + w ≠ 0) (n : Nat) : 1 + iter msq n w 
   | succ n ih => exact msq_ne_wall _ ih
 
 /-- n steps of the logistic map at r = 4 are n steps of x ◯ x, folded. -/
-theorem logistic_iter_fold (w : K) (h : 1 + w ≠ 0) (n : Nat) :
+theorem logistic_iter_fold [IsCharP K 0] (w : K) (h : 1 + w ≠ 0) (n : Nat) :
     fold (iter msq n w) = iter logistic4 n (fold w) := by
   induction n with
   | zero => rfl

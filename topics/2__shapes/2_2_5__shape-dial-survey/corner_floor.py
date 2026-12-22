@@ -12,9 +12,56 @@ and the leading zero has p Re s = pi (2k + p - 1). So the lift is at least, in c
 CF1  the floor against the zeros, numerical: for k = 1, 2, 3, 5, 10, 20, 40 and p from 1.0001 to 2.5 the zero's
      Im S / h(p) sits above c(k, p) every time; the gap at p = 1 shrinks a little slower than 1/k^2 (a log k factor) and stays positive.
 CF2  the gap times k^2 at p = 1.0001, to show the next term's sign and size.
-The floor is derived on paper to first order and checked numerically; that it is a floor for every k and p (the
-remainder's sign) is NOT yet proved. Past p = 3, cos(pi p/2) turns positive and the correction lifts instead of lowering:
-a named change of shape, outside the corner. mpmath (20 digits); about two minutes; run by hand.
+CF3  exact identity (Dec 22, paper): rotating each end's path onto a ray, F = near + far with
+       near = N0(s) * n(s),  far = e^{-isp} Phi0(s) * phi(s),  |N0/Phi0| = p^(p-1),
+     where n = E[w_N(Y)^(p-1)] and phi = E[w_F(Y)^(p-1)] are averages over Y ~ Gamma(p, rate ps) of
+       w_N(y) = (1 + iy) ((1 + iy)^p - 1)/(i p y)   (the near end: p bent steps of iy, over their straight length),
+       w_F(y) = 1 - (iy)^p                          (the far end).
+     So at every zero, exactly,  Im S = h(p) + (ln|n(S)| - ln|phi(S)|)/p.  Checked at the computed zeros to 12 digits.
+CF4  the lift at p = 1 in closed form (paper): expanding CF3 to second order in delta = p - 1, the first-order parts of
+     the two ends are mirror images (w_N and w_F are conjugate at p = 1) and cancel, and
+       c_k = 1 + sigma int_0^inf G0(y) e^{-sigma y} dy,  sigma = 2 pi k,
+       G0(y) = atan(y)/y + ln(1 + y^2)/2 - 1 - (pi y/2 + y^2 ln y)/(1 + y^2).
+     Printed against CZ2's numerical-derivative values (they agree to every digit CZ2 gives).
+CF5  the floor at p = 1 for every k (paper proof): G0(y) + pi y/2 = A(y) + B(y) with
+       y A(y) = int_0^y ln|1 + it| dt >= 0   (the derivative of y A is ln|1 + iy|: an area under a positive curve),
+       B(y) = y^2 (pi y/2 - ln y)/(1 + y^2) > 0   (pi y/2 - ln y is smallest at y = 2/pi, where it is 1 + ln(pi/2)).
+     Since sigma int (pi y/2) e^{-sigma y} dy = pi/(2 sigma) = 1/(4k), c_k >= 1 - 1/(4k) > 0 for EVERY k, with the gap
+     sigma int (A + B) e^{-sigma y} dy. Printed: A + B on a log grid (a spot check of the proof, not part of it).
+CF6  toward every p (numerical): two one-line inequalities, |phi| <= E|w_F|^delta (the triangle inequality) and
+     |n| >= Re n, turn CF3 into Q = ln Re n - ln E|w_F|^delta + delta |cos(pi p/2)| E[Y^p] >= 0, which implies the
+     floor. Printed: Q / (delta^2/sigma^2) at real sigma = pi (2k + p - 1): positive from p = 1.01 to 1.6 for every k
+     tried and growing with k; it fails at p = 2, where the triangle inequality throws away too much (kept miss). The
+     corner only needs p up to 1.08, where the two circles take over.
+CF7  no zero ON the real line for 1 < p <= p(p - 1) = 1 (the golden ratio, 1.618), one argument for every s: at a real
+     zero CF3 forces ln|n| - ln|phi| = -(p - 1) ln p. Two pointwise facts, for every t > 0,
+       (i)  Re w_N(t)^delta >= 1,
+       (ii) H(t) = Re w_N(t)^delta - (1 + 2 c t^p + t^(2p))^(delta/2) + delta c t^p >= 0,  c = sin(pi delta/2),
+     averaged under the Gamma weight, give Re n >= 1 and Re n >= E|w_F|^delta - delta c E[Y^p], so
+       ln|n| - ln|phi| >= ln Re n - ln E|w_F|^delta >= -delta c E[Y^p] = -delta c Gamma(2p)/(Gamma(p) sigma^p),
+     which is above -(p - 1) ln p once sigma = ps exceeds sigma*(p) (about pi/2). Below that, s <= pi/p, the first
+     half-turn fact (proved by hand, Im F_g > 0 for ps <= pi) leaves no zero. (i) and (ii) are checked here on a grid
+     (t from 1e-6 to 1e8, 67 values of p), not yet proved by hand. Each has a named edge (kept misses): (i) fails past
+     the golden ratio, where delta * p > 1 lets w_N^delta turn past a right angle far out; (ii) fails past p = 5/3,
+     near t = 0, where its t^2 coefficient (2 - 3 delta)(delta + 2)(delta + 3)/(24 delta) (worked out by hand from the
+     small-t expansions) turns negative. With c_k > 0 (CF5) the
+     zeros leave the line upward at p = 1 and can never come back to it while p <= 1.618.
+CF8  the two pointwise facts by hand (Dec 22, paper), in the angle beta = arctan t of the near end's first step:
+     (i) PROVED for 1 < p <= 1.3619. Two facts about the factor's turn and stretch: 0 <= arg w_N <= p beta (q averages
+       vectors whose turns lie in [0, delta beta]), and ln|w_N| >= ln(cos(delta beta/2)/cos beta) >= 0 (each such vector
+       is at least 1 long, so q is at least cos(delta beta/2) long along their bisector; and 1 + t^2 = sec^2 beta). With
+       e^x >= 1 + x, cos x >= 1 - x^2/2 and -ln cos y <= (2/pi) y^2 for y <= pi/4 (tan below its chord), (i) follows
+       when (1 - delta^2/pi)(1 - delta^2 p^2 pi^2/8) >= delta p^2, true up to p = 1.3619 (worst at beta = pi/2).
+     (ii) its leading part PROVED for every t: H / delta^2 -> H2(t) = A(t) + B(t) - arctan(t)^2/2 as p -> 1, and
+       B - beta^2/2 >= (1 + ln(pi/2) - pi^2/8) sin^2 beta = 0.218 sin^2 beta > 0, by Jordan's inequality
+       beta <= (pi/2) sin beta (the sine arc above its chord) and pi t/2 - ln t >= 1 + ln(pi/2). Its remainder: five
+       textbook inequalities (e^x >= 1 + x + x^2/2, cos x >= 1 - x^2/2, the Taylor bound e^x <= 1 + x + x^2/2 + x^3 e^x/6
+       for x >= 0, ln(A/B) >= 1 - B/A, and the two turn/stretch facts above) turn (ii) into one elementary inequality
+       G(t, p) >= 0 whose p -> 1 limit is H2; G holds on the grid up to p = 1.39 (printed), not yet proved by hand.
+The floor is derived on paper to first order and checked numerically; it is PROVED (on paper) in the limit p -> 1 for
+every k (CF5); for p > 1 it rests on CF6's Q >= 0, which is checked, not proved, and on S's tiny tilt off the real
+axis, which CF6 ignores. Past p = 3, cos(pi p/2) turns positive and the correction lifts instead of lowering:
+a named change of shape, outside the corner. mpmath (20 digits); a few minutes; run by hand.
 """
 import mpmath as mp
 
@@ -44,6 +91,70 @@ def zero(k, p):
 def lift(k, p): return mp.im(zero(k, p))/h(p)
 
 
+def w_near(y, p):
+    """The near end's factor: p bent steps of iy (the aggregate ((1 + iy)^p - 1)) over their straight length p*iy, times 1 + iy."""
+    a = 1j*y; return (1 + a)*((1 + a)**p - 1)/(p*a)
+
+
+def w_far(y, p): return 1 - (1j*y)**p
+
+
+def gamma_average(g, p, sig):
+    """E[g(Y)] for Y ~ Gamma(p, rate sig) (sig may be complex: then it is the same integral, no longer an average)."""
+    r = 1/abs(sig)
+    return sig**p/mp.gamma(p)*mp.quad(lambda y: y**(p - 1)*g(y)*mp.exp(-sig*y), [0, r, 5*r, 1, 10, mp.inf])
+
+
+def G0(y): return mp.atan(y)/y + mp.log1p(y*y)/2 - 1 - (mp.pi*y/2 + y*y*mp.log(y))/(1 + y*y)
+
+
+def c_exact(k):
+    """The second-order lift c_k at p = 1, from CF4's closed form."""
+    sig = 2*mp.pi*k; return 1 + sig*mp.quad(lambda y: G0(y)*mp.exp(-sig*y), [0, 1/sig, 1, 10, mp.inf])
+
+
+def pointwise_facts(p):
+    """CF7: the smallest (Re w_N^delta - 1)/(delta min(t^2, 1)) and H/(delta^2 t^2/(1 + t)) over a log grid of t, and sigma*(p)."""
+    P = mp.mpf(p); d = P - 1; c = mp.sin(mp.pi*d/2); lo1 = lo2 = mp.inf
+    for e in range(-180, 241):
+        t_ = mp.mpf(10)**(mp.mpf(e)/30); r = mp.re(w_near(t_, P)**d)
+        lo1 = min(lo1, (r - 1)/(d*min(t_*t_, 1)))
+        lo2 = min(lo2, (r - (1 + 2*c*t_**P + t_**(2*P))**(d/2) + d*c*t_**P)/(d**2*t_**2/(1 + t_)))
+    return lo1, lo2, (c*mp.gamma(2*P)/(mp.gamma(P)*mp.log(P)))**(1/P)
+
+
+def turn_stretch_ok(p):
+    """CF8: check 0 <= arg w_N <= p beta and ln|w_N| >= ln(cos(delta beta/2)/cos beta) on the log grid of t."""
+    P = mp.mpf(p); d = P - 1; ok = True
+    for e in range(-180, 241):
+        t_ = mp.mpf(10)**(mp.mpf(e)/30); w = w_near(t_, P); b = mp.atan(t_)
+        ok = ok and 0 <= mp.arg(w) <= P*b + 1e-20 and mp.log(abs(w)) >= mp.log(mp.cos(d*b/2)/mp.cos(b)) - 1e-20
+    return ok
+
+
+def H2(t_):
+    """The p -> 1 limit of H / delta^2 (CF8)."""
+    b = mp.atan(t_)
+    return b/t_ + mp.log1p(t_*t_)/2 - 1 + t_*t_*(mp.pi*t_/2 - mp.log(t_))/(1 + t_*t_) - b*b/2
+
+
+def G_elem(t_, p):
+    """CF8: the elementary lower bound for H after the five textbook inequalities."""
+    P = mp.mpf(p); d = P - 1; c = mp.sin(mp.pi*d/2); b = mp.atan(t_)
+    A = b/t_ + mp.log1p(t_*t_)/2 - 1; lnq = d*A - (d*b/2)*mp.tan(d*b/2)/2
+    g = lnq + c*t_**(P + 2)/(1 + t_*t_) - t_*t_*(t_**(2*d) - 1)/(2*(1 + t_*t_))
+    lam = (P/2)*mp.log1p(t_*t_); lN = max(0, mp.log1p(t_*t_)/2 + lnq); lF = mp.log1p(2*c*t_**P + t_**(2*P))/2
+    return d*g - (d*d/2)*((P*b)**2*(1 + d*lam + d*d*lam*lam/2) - lN**2 + lF**2 + (d/3)*lF**3*mp.exp(d*lF))
+
+
+def q_margin(k, p):
+    """CF6's Q at real sigma = pi(2k + p - 1), divided by delta^2/sigma^2."""
+    P = mp.mpf(p); d = P - 1; sig = mp.pi*(2*k + P - 1)
+    re_n = mp.re(gamma_average(lambda y: w_near(y, P)**d, P, sig)); far = gamma_average(lambda y: abs(w_far(y, P))**d, P, sig)
+    Q = mp.log(re_n) - mp.log(far) - d*mp.cos(mp.pi*P/2)*mp.gamma(2*P)/(mp.gamma(P)*sig**P)
+    return Q/(d**2/sig**2)
+
+
 if __name__ == "__main__":
     print("CF1  Im S / h(p) for the k-th zero, and the floor c(k, p) (zero / floor)")
     worst = mp.inf
@@ -54,3 +165,23 @@ if __name__ == "__main__":
         print("  k %2d  " % k + "  ".join(row))
     print("  smallest gap zero - floor: %.2e (positive: the floor holds at every point tried)" % worst)
     print("CF2  gap times k^2 at p = 1.0001: " + "  ".join("k=%d %.3f" % (k, (lift(k, 1.0001) - floor(k, 1.0001))*k**2) for k in K))
+    print("CF3  Im S against h(p) + (ln|n| - ln|phi|)/p at the computed zero")
+    for k, p in ((1, 1.05), (1, 1.5), (3, 1.2), (10, 1.1), (1, 2.0)):
+        P = mp.mpf(p); d = P - 1; S = zero(k, P); sig = P*S
+        n = gamma_average(lambda y: w_near(y, P)**d, P, sig); ph = gamma_average(lambda y: w_far(y, P)**d, P, sig)
+        print("  k %2d p %.4g  Im S %s  identity %s" % (k, p, mp.nstr(mp.im(S), 12), mp.nstr(h(P) + (mp.log(abs(n)) - mp.log(abs(ph)))/P, 12)))
+    print("CF4  c_k at p = 1 from the closed form (CZ2 gave 0.8270 0.9008 0.9300 0.9557 0.9767 0.9969)")
+    print("  " + "  ".join("k=%d %.6f" % (k, c_exact(k)) for k in (1, 2, 3, 5, 10, 80)))
+    print("CF5  A + B on a log grid of y from 1e-8 to 1e8 (must be >= 0): smallest %.3e" % min(G0(mp.mpf(10)**(e/50)) + mp.pi*mp.mpf(10)**(e/50)/2 for e in range(-400, 401)))
+    print("CF6  Q / (delta^2/sigma^2) (positive means the floor follows)")
+    for k in (1, 2, 5, 10, 40):
+        print("  k %2d  " % k + "  ".join("p %.3g: %.2f" % (p, q_margin(k, p)) for p in (1.01, 1.05, 1.1, 1.3, 1.6, 2.0)))
+    print("CF7  pointwise facts (i) and (ii), scaled (both must stay >= 0), and sigma*(p) (must stay below pi)")
+    rows = [(p,) + pointwise_facts(p) for p in [1.0001, 1.001, 1.005] + [1 + 0.01*i for i in range(1, 62)] + [1.615, 1.618]]
+    print("  smallest (i): %.4f   smallest (ii): %.4f   largest sigma*: %.3f" % (min(r[1] for r in rows), min(r[2] for r in rows), max(r[3] for r in rows)))
+    print("  past the golden ratio: " + "  ".join("p %.2f: (i) %.3g (ii) %.3g" % ((p,) + pointwise_facts(p)[:2]) for p in (1.7, 1.8, 2.0)))
+    print("CF8  (i): the turn and stretch facts hold on the grid: " + "  ".join("p %.2f %s" % (p, turn_stretch_ok(p)) for p in (1.01, 1.1, 1.3, 1.6)))
+    print("     (i) by hand up to p = %.4f" % (1 + mp.findroot(lambda d: (1 - d*d/mp.pi)*(1 - d*d*(1 + d)**2*mp.pi**2/8) - d*(1 + d)**2, 0.3)))
+    T = [mp.mpf(10)**(mp.mpf(e)/40) for e in range(-320, 321)]
+    print("     (ii) leading part: smallest (H2 - 0.218 sin^2 beta)/sin^2 beta on the grid %.4f" % min((H2(x) - (1 + mp.log(mp.pi/2) - mp.pi**2/8)*x*x/(1 + x*x))/(x*x/(1 + x*x)) for x in T))
+    print("     (ii) elementary bound G / (delta^2 t^2/(1 + t)), smallest over t: " + "  ".join("p %.4g: %.3f" % (p, min(G_elem(x, p)/((p - 1)**2*x*x/(1 + x)) for x in T)) for p in (1.001, 1.01, 1.05, 1.08, 1.2, 1.3, 1.4)))

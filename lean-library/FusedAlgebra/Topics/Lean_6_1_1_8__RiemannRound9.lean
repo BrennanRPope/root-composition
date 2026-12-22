@@ -18,7 +18,8 @@ theorem gram_interval_count (m S1 S2 : Int) :
     (m + 1 + 1 + S2) - (m + 1 + S1) = 1 + (S2 - S1) := by constructive_linarith
 
 /-- Gram's law holds in an interval exactly when S does not jump across it. -/
-theorem gram_law_iff (S1 S2 : Int) : 1 + (S2 - S1) = 1 ↔ S2 = S1 := by omega
+theorem gram_law_iff (S1 S2 : Int) : 1 + (S2 - S1) = 1 ↔ S2 = S1 := by
+  constructor <;> intro h <;> constructive_linarith
 
 /-- An empty Gram interval means S falls by one across it. -/
 theorem empty_interval (S1 S2 : Int) (h : 1 + (S2 - S1) = 0) : S2 = S1 - 1 := by constructive_linarith
@@ -28,7 +29,8 @@ theorem rosser_block (m l S1 S2 : Int) :
     (m + l + 1 + S2) - (m + 1 + S1) = l + (S2 - S1) := by constructive_linarith
 
 /-- Rosser's rule holds in a block exactly when S takes the same value at its two ends. -/
-theorem rosser_iff (l S1 S2 : Int) : l + (S2 - S1) = l ↔ S2 = S1 := by omega
+theorem rosser_iff (l S1 S2 : Int) : l + (S2 - S1) = l ↔ S2 = S1 := by
+  constructor <;> intro h <;> constructive_linarith
 
 /-- Two intervals, each with at least one zero, and two zeros in all: one each. -/
 theorem two_exact (a b : Nat) (ha : 1 ≤ a) (hb : 1 ≤ b) (h : a + b = 2) :
@@ -43,7 +45,7 @@ theorem turing_squeeze (on total : Nat) (h1 : on ≤ total) (h2 : total ≤ on) 
     on = total := by constructive_linarith
 
 /-- A good Gram point (S even) stays good when S moves by two. -/
-theorem good_parity (S : Int) (h : S % 2 = 0) : (S + 2) % 2 = 0 := by omega
+theorem good_parity (S : Int) (h : S % 2 = 0) : (S + 2) % 2 = 0 := by rw [Int.add_emod_right]; exact h
 
 /-- The Fermi primon gas (k = −1): (1 + u)(1 − u) = 1 − u², i.e. ζ(s)/ζ(2s). -/
 theorem fermi_factor (u : Int) : (1 + u) * (1 - u) = 1 - u * u := by constructive_ring

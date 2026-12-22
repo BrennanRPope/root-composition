@@ -192,7 +192,9 @@ theorem cone_fixed' (u T X : Moves.Fraction) (h : T + X = 0) : (T + u * X) + (X 
 /-- The landscape law (a + b + k·ab)/(1 − q·ab) at k = 0, q = −1/c² is velocity addition. -/
 theorem landscape_point (c a b : Moves.Fraction) :
     (a + b + 0 * a * b) / (1 - (-(1 / (c * c))) * a * b) = (a + b) / (1 + a * b / (c * c)) := by
-  grind
+  rw [show (a + b + 0 * a * b) = a + b by constructive_ring,
+    show 1 - (-(1 / (c * c))) * a * b = 1 + a * b / (c * c) by
+      simp only [OrderedFieldFacts.div_def]; constructive_ring]
 
 /-- Its walls 1 + k·a + q·a² = (1 − a/c)(1 + a/c): the light cone. -/
 theorem landscape_walls (c a : Moves.Fraction) (hc : c ≠ 0) :

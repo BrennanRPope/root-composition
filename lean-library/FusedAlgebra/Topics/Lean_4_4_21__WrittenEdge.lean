@@ -85,8 +85,21 @@ theorem ownMirror_iff (a b g : Int) (hg : g = 1 ∨ g = -1) :
     ownMirror a b g ↔ (g = -1 ∧ b = a) ∨ (g = 1 ∧ b = -a) := by
   unfold ownMirror recip3 poly3 neg3
   rcases hg with rfl | rfl <;>
-    simp only [Prod.mk.injEq, and_true, true_and, Int.mul_one, Int.mul_neg] <;>
-    constructor <;> intro h <;> omega
+    simp only [Prod.mk.injEq, and_true, true_and, Int.mul_one, Int.mul_neg]
+  · constructor
+    · rintro (⟨h1, _⟩ | ⟨_, _, h3⟩)
+      · exact Or.inr h1
+      · exact absurd h3 (by decide)
+    · rintro (⟨h1, _⟩ | h2)
+      · exact absurd h1 (by decide)
+      · exact Or.inl ⟨h2, by constructive_linarith⟩
+  · constructor
+    · rintro (⟨h1, _⟩ | ⟨_, _, h3⟩)
+      · exact Or.inl (by constructive_linarith)
+      · exact absurd h3 (by decide)
+    · rintro (h1 | ⟨h1, _⟩)
+      · exact Or.inl ⟨by constructive_linarith, by constructive_linarith⟩
+      · exact absurd h1 (by decide)
 
 /-- Narayana's rule c(t+1) = c(t) + c(t−2), polynomial x³ − x² − 1, is not its own mirror. -/
 theorem narayana_not_mirror : ¬ ownMirror 1 0 1 := by decide

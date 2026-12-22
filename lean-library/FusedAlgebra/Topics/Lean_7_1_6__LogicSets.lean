@@ -26,6 +26,7 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_1_6__LogicSets.lean; merged unchanged; no exact twins.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -156,10 +157,8 @@ theorem fold_xor_trues (n : Nat) : wpow (-2 : Int) 1 n = (n % 2 : Nat) := by
   | succ n ih =>
     simp only [wpow] at *; rw [ih]; unfold circK
     rcases Nat.mod_two_eq_zero_or_one n with h | h
-    · have : (n + 1) % 2 = 1 := by omega
-      rw [h, this]; decide
-    · have : (n + 1) % 2 = 0 := by omega
-      rw [h, this]; decide
+    · rw [h, WholeNumberFacts.succ_mod_two_of_mod_two_eq_zero h]; decide
+    · rw [h, WholeNumberFacts.succ_mod_two_of_mod_two_eq_one h]; decide
 
 /-! ## 2. XOR's wall is the fair coin: the one-time pad -/
 
@@ -259,7 +258,7 @@ theorem fexp_one_inj (m n : Nat) : fexp 1 m = fexp 1 n ↔ m = n := by
     have hm := fexp_lift 1 m
     have hn := fexp_lift 1 n
     have : (1 + 1) ^ (m + 1) = (1 + 1) ^ (n + 1) := by constructive_linarith
-    have := (Nat.pow_right_inj (a := 2) (by decide)).mp this
+    have := (WholeNumberFacts.pow_right_inj (a := 2) (by decide)).mp this
     constructive_linarith
   · intro h; rw [h]
 
@@ -296,7 +295,7 @@ theorem zero_definable (y : Nat) : (∀ a, fexp a y = a) ↔ y = 0 := by
 
 /-- With 0 in hand the successor is shifted add with 0, and plain + is shifted add, shifted back. -/
 theorem succ_and_add (x y z : Nat) : sadd x 0 = x + 1 ∧ (x + y = z ↔ sadd x y = z + 1) := by
-  unfold sadd; constructor <;> omega
+  unfold sadd; exact ⟨rfl, Nat.add_right_cancel_iff.symm⟩
 
 /-- The circle operation alone is multiplication in disguise: the lift x ↦ x + 1 carries (Nat, ◯, 0)
     onto the positive numbers under ×, one-to-one. -/
