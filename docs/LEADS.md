@@ -51,7 +51,7 @@ What is parked, and why:
 
 Every parked lead, with all its pages, Lean files and claims, where it stood and what brings it back, is kept in one
 place: [PARKED-LEADS.md](PARKED-LEADS.md). It also lists the nearby leads that nothing on record parks, for the maintainer to
-decide. The older math explorations he shelved the same day are kept in its last section.
+decide. The older math explorations shelved the same day are kept in its last section.
 
 Still going: the dark-energy question (the entry "The dial as a rolling dark-energy field" below), the Lee–Yang result
 read for magnets (part of the Lee–Yang paper), and [Reality Check](REALITY-CHECK.md) as a tool for screening theories.

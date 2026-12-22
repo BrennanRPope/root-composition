@@ -1,12 +1,12 @@
 # Parked leads
 
 **What this is:** the one place that keeps every physics lead the maintainer parked on Dec 16, 2026, so none is lost or
-forgotten. A second section at the end keeps the older math explorations he shelved the same day. Each entry says where the lead stood when it was parked, links every page, Lean file and claim behind it,
+forgotten. A second section at the end keeps the older math explorations shelved the same day. Each entry says where the lead stood when it was parked, links every page, Lean file and claim behind it,
 and says what brings it back. Parked means kept, not dropped: every page stays as written, its checks and Lean still
 run, and nothing was moved or deleted. Linked from the [parked section of the leads list](LEADS.md#parked-physics-leads-dec-16-2026).
 
-His words: "Park them" (Dec 16, 2026), on the plan drawn from the Dec 8 to Dec 16 reviews; then
-the same morning, "I don't want to lose them. I don't want to forget them."
+Parked on Dec 16, 2026, by the maintainer's decision, on the plan drawn from the Dec 8 to Dec 16 reviews. The page exists
+so that a parked lead is easy to find and pick up again.
 
 **Why they were parked:** none of them yet makes a prediction someone could test. Many rest on knobs tuned by hand,
 rebuild a known result, or found no route. The negative results behind them are kept exactly as they are, because they
@@ -50,7 +50,7 @@ Lee–Yang paper), and [Reality Check](REALITY-CHECK.md) as a tool for screening
   colour, spin from the whirl, the clock net's critical point, masses, travelling waves, smoke rings, knots and
   particles on the granularity dial. Each rests on knobs tuned by hand, and every knob-free version shrinks away or
   freezes (C75, C99). The best knot, the Hopf knot in a smooth soup (4.4.29.37), holds one size only with a twist cost
-  whose strength is a free knob; on Dec 16 Brennan said "Not yet" to making that cost an axiom, so it stays a flagged
+  whose strength is a free knob; on Dec 16 the maintainer decided not to make that cost an axiom yet, so it stays a flagged
   knob. The gravity models of the clock net (4.4.29.16 to 4.4.29.31, apart from 4.4.29.29) are not parked.
 - **The knock-out:** [0.8](../topics/0__trunk/0_8__knock-out/README.md) (which axioms freeze the particles).
 - **Ribbons, coils and tangles:** [4.4.29.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_3__braided-ribbons/README.md), [4.4.29.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_4__crowd-of-coils/README.md), [4.4.29.5](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_5__gravity-from-energy/README.md), [4.4.29.6](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_6__tangles-in-3d/README.md), [4.4.29.7](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_7__particle-list/README.md), [4.4.29.8](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_8__stretchy-rope/README.md), [4.4.29.9](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_9__solitons-and-tangles/README.md), [4.4.29.10](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_10__held-electron/README.md).
@@ -193,8 +193,8 @@ the maintainer decides, they stay where they are in the [leads list](LEADS.md#th
 
 ## Shelved older explorations (Dec 16, 2026)
 
-**What this is:** older math explorations the maintainer took off his active list on Dec 16, 2026, kept here so they aren't
-forgotten. His words that day: "keep those off my active list, but I don't want to forget them." They are
+**What this is:** older math explorations taken off the active list on Dec 16, 2026, kept here so they aren't
+forgotten. They are
 shelved with the maintainer's approval, not parked behind the dark-energy question. Each entry says where it stood, as its own page or the
 tree marks it, links its pages and Lean files, and says what brings it back; where nothing on record says, it comes back
 with the maintainer's approval. Nothing was moved or deleted.

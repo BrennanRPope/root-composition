@@ -1,9 +1,9 @@
 # Physics without tuned axioms: what each model could rest on
 
 **What this is.** A ledger of the physics models, the piece each one was tuned with so that known physics comes out,
-and the plain principle that could replace that piece, with what it would take. Started Dec 17, 2026, on Brennan's
-word: "Let's fix the physics models so they don't use axioms chosen so known physics comes out", and, for how to
-report, "I would rather hear constructive criticism. What something is now is not the same as what it could be."
+and the plain principle that could replace that piece, with what it would take. Started Dec 17, 2026, by the
+maintainer's decision, so that no physics model rests on an axiom chosen to make known physics come out. Each gap is
+reported as what the model could become and what that would take.
 Status: working; nothing here changes an axiom. Parent: [AXIOMS.md](AXIOMS.md) (section 2, section 4, Limits);
 the parked physics leads are in [PARKED-LEADS.md](PARKED-LEADS.md).
 
@@ -80,8 +80,8 @@ hold up; the second step shows what it gives and what it doesn't.
 
 ## Second step: what local reading gives back of axioms 7b and 7c
 
-**The journey.** The first step proved the gap's sign for four kinds. Brennan's "Keep pushing" (Dec 17) set the next
-question: if local reading stood in for axioms 7b and 7c, now core results 2.14 and 2.15, which of their consequences would come back? The
+**The journey.** The first step proved the gap's sign for four kinds. The next question (Dec 17) was
+this: if local reading stood in for axioms 7b and 7c, now core results 2.14 and 2.15, which of their consequences would come back? The
 plan was a Lean route from local reading to C120's product result. Reading the Lean behind C120 first changed the
 plan: the product part of C120 (every reading that adds in each cell is a mix of the 2^n products,
 `ManyCells.multi_is_mix`) uses neither 7b nor 7c. What 7b and 7c do is narrower: with 2b and 7a they make a cell's
@@ -117,8 +117,8 @@ share one turning sense; C82's shared quarter turn is the closest thing the repo
 ## Third step: where the count of a record comes from
 
 **The journey.** Both steps so far took one thing as given: a d-state cell's record has d + n·d(d − 1)/2 parts, the
-count of a self-adjoint d-by-d value with n fraction parts per entry. Brennan's "Not yet" (Dec 17) on adding
-*nothing hidden* as an axiom set this step: try to get that count from the operation first. Read slowly, the count
+count of a self-adjoint d-by-d value with n fraction parts per entry. The maintainer's decision (Dec 17) not to
+add *nothing hidden* as an axiom yet set this step: try to get that count from the operation first. Read slowly, the count
 makes three separate claims:
 
 1. **Pairs only.** A record has one entry for each state and one for each pair of states, and none for sets of three
@@ -292,7 +292,7 @@ rule 2, so "an empty slot reads nothing" was left; the maintainer read it into l
 cell's unlinked values are not an input, `unlinked_far_values_read_nothing`), so no signalling is no longer a separate
 assumption.
 
-**Every dial (Dec 18, 2026, round 12; Brennan: "Yeah, let's check it").** On dial k the whole numbers are the
+**Every dial (Dec 18, 2026, round 12).** On dial k the whole numbers are the
 multiples of a step under a + b + k·a·b, and they add their counts for every k (`OwnZeroTick.dialMultiple_meet`), so
 the whole derivation moves over unchanged to values counted in steps, by one argument (`pull_is_meeting_on`). Miss
 kept: if totals add the dial's values instead, the dial-k meeting's pair-pick term k·d₁·d₂ is the cross term and
@@ -302,8 +302,8 @@ count in steps, since dial-k values along a step are evenly spaced only when k·
 
 ## Standing on the math side: number systems
 
-> Brennan, Dec 17, 2026: "Is there a name for number systems analysis in physics? Can we make sure we are depending on
-> the math side in the physics work?"
+The question (Dec 17, 2026): is there a standard name for the analysis of number systems in physics, and does the physics
+work here rest on the math side?
 
 **Names in the literature.** Which number system a physical theory's values live in has three standard names, each for
 one part of the question:
@@ -337,9 +337,8 @@ axiom 1's three parts) and the separate physics reading *Number systems in physi
 
 ## One job each: every physics axiom and named assumption
 
-> Brennan, Dec 17, 2026: "Just like with the math side of things, I'd like to make sure the axioms are single
-> responsibility, simple, and composable", then "I think if there are multiple assumptions holding up one axiom, that
-> is a code smell".
+The rule (Dec 17, 2026, [decisions](DECISIONS.md)): physics axioms are single-purpose, simple and composable, like the
+math axioms, and several assumptions holding up one axiom are a sign that it should be split or derived.
 
 **The picture.** Each box on the left should do one job. Where an older name did several (a bracket), it is now
 listed as its parts. Each result on the right shows how many pieces hold it up; more than one is a sign that the result
@@ -428,4 +427,4 @@ shows that swap would lose 7b's job, so it is withdrawn. In its place, two small
    consequence (no n ≥ 3). No change to what 7c says.
 
 7b stays as it is, flagged, with this page's note on what it would take. Plain tallies (n = 0) still pass both halves,
-so ruling them out still goes through axiom 6's tick (C113, C121). Nothing here changes an axiom until Brennan says so.
+so ruling them out still goes through axiom 6's tick (C113, C121). Nothing here changes an axiom without the maintainer's approval.
