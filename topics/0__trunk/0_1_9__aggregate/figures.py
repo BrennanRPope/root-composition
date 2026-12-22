@@ -4,7 +4,7 @@
 - record-ladder.png: bag, list, tree, what each record lets you take out;
 - geometry.png: compose, undo, aggregate and decompose, each as turns of a point beside its equation;
 - core.png: panel 1 of geometry.png drawn large;
-- hyperpolar.png: the operations as adding arrows of turn and log size, with each slice's read-back (opens the README);
+- generalized-polar.png: generalized polar coordinates read on log rulers, the operations as adding arrows of turn amount and log size, with each slice's read-back (opens the README);
 - slices.png: the same compose in the complex, split, dual and own-rule planes, and in quaternion space;
 - grids.png: the same compose in Cartesian coordinates, as what composing with a does to a whole square grid.
 
@@ -262,9 +262,10 @@ ax.set_title("Compose = multiply the points: the log rulers add, the answer is t
 fig4.tight_layout()
 save_small(fig4, HERE / "core.png", dpi=100, bbox_inches="tight")
 
-# Figures 5 and 6 (hyperpolar.png, slices.png): the README's opening pair. Every two-part number system
-# x + y·ε with ε² = k·ε − d is one slice of one picture. Write a point as a size times a pure turn (hyperpolar or
-# log-polar coordinates, page 2.3.1): multiplying adds the turns and adds the logs of the sizes, in every slice. The
+# Figures 5 and 6 (generalized-polar.png, slices.png): the README's opening pair. Every two-part number system
+# x + y·ε with ε² = k·ε − d is one slice of one picture. Write a point as a size times a pure turn at every dial
+# (generalized polar coordinates; page 2.3.1's hyperspherical coordinates are the rotation case), then read both parts on log rulers, the turn's amount and the log of the size (a second
+# step, not part of the coordinates): multiplying adds the turns' amounts and the logs of the sizes, in every slice. The
 # slice only decides how a turn is read back as a value: tan (complex), tanh (split), the turn itself (dual), and
 # (e^(k·turn) − 1)/k on the project's own rule a + b + k·ab (d = 0). Figure 6 draws the same compose in each slice's
 # own plane, with its equation; the complex panel is the old core picture.
@@ -277,7 +278,7 @@ SLICES = [  # name, k, d, read a turn back as a value, colour
 al, be = 0.4, 0.5          # the two turns; each slice reads them as its own values a and b
 
 fig5, (axh, axw, axr) = plt.subplots(1, 3, figsize=(19, 5.8), gridspec_kw=dict(width_ratios=[1.1, 1, 1]))
-# Left: the hyperpolar plane. Horizontal: the turn. Vertical: the log of the size. Sizes drawn are the complex
+# Left: generalized polar coordinates read on log rulers. Horizontal: the turn's amount. Vertical: the log of the size. Sizes drawn are the complex
 # slice's, log √(1 + x²); in every slice the logs of the sizes add the same way.
 def lsize(x):
     return 0.5 * math.log(1 + x * x)
@@ -351,7 +352,7 @@ axr.set_xlabel("log ruler τ"); axr.set_ylabel("value")
 axr.legend(loc="upper left", fontsize=10, frameon=False)
 axr.set_title("Each slice reads the log ruler back as a value", fontsize=12, loc="left")
 fig5.tight_layout()
-save_small(fig5, HERE / "hyperpolar.png", dpi=100, bbox_inches="tight")
+save_small(fig5, HERE / "generalized-polar.png", dpi=100, bbox_inches="tight")
 
 # Figure 6: the same compose drawn in each slice's own plane, with the curve that holds the size.
 fig6 = plt.figure(figsize=(22.5, 4.9))

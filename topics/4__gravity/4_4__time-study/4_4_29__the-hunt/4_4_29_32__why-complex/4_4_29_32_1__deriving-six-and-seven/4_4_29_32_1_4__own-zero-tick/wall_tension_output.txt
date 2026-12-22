@@ -1,0 +1,19 @@
+strict bar: within 0.0222 ppm; tau within 0.09 MeV
+T1 mirror cell, quarter turn per tick: tension 1.5708, balanced radius 0.430 grid steps
+    radius n =    0.430: ratio      -965060.7 ppm, tau    113.76 MeV, passes False  (under one meeting per tick)
+    width  n =    0.860: ratio      -882173.7 ppm, tau    282.30 MeV, passes False  (under one meeting per tick)
+    sites  n =    0.333: ratio      -975771.0 ppm, tau     88.72 MeV, passes False  (under one meeting per tick)
+T2 sixth-turn cell, sixth of a turn per tick: tension 1.0472, balanced radius 0.492 grid steps
+    radius n =    0.492: ratio      -956666.6 ppm, tau    132.43 MeV, passes False  (under one meeting per tick)
+    width  n =    0.985: ratio      -848524.2 ppm, tau    345.54 MeV, passes False  (under one meeting per tick)
+    sites  n =    0.500: ratio      -955553.7 ppm, tau    134.86 MeV, passes False  (under one meeting per tick)
+T3 one link of the pull, strength one half, stretch one: tension 0.5000, balanced radius 0.630 grid steps
+    radius n =    0.630: ratio      -933711.6 ppm, tau    180.88 MeV, passes False  (under one meeting per tick)
+    width  n =    1.260: ratio      -765110.0 ppm, tau    496.81 MeV, passes False
+    sites  n =    1.047: ratio      -830472.9 ppm, tau    378.83 MeV, passes False
+T4 wall holds its own cell's lightest level: tension 3.9374, balanced radius 0.399 grid steps
+    radius n =    0.399: ratio      -968814.5 ppm, tau    105.17 MeV, passes False  (under one meeting per tick)
+    width  n =    0.798: ratio      -897631.7 ppm, tau    252.60 MeV, passes False  (under one meeting per tick)
+    sites  n =    0.266: ratio      -981668.9 ppm, tau     74.03 MeV, passes False  (under one meeting per tick)
+needed for the measured ratio (round 91): radius 4.5e-10, width 3.6e-09, sites 8.05e-04
+smallest tension any route sets: 0.500; the largest needed (sites) is 621 times smaller

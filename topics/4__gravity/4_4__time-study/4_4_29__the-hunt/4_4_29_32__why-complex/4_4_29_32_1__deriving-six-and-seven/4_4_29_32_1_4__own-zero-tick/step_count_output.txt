@@ -1,0 +1,13 @@
+strict bar: within 0.0222 ppm of the measured ratio, tau within 0.09 MeV
+reading, n, ratio minus measured (ppm), tau (MeV), passes?, number put in by hand?
+  A radius, smooth, tension 1e-4             10.77   -34773.408   1720.543  False  tension
+  A radius, on the grid, tension 1e-4        10.99   -33447.038   1722.697  False  tension
+  B width, tension 1e-4                      21.98    -8536.234   1763.126  False  tension
+  C sites, tension 1e-4                    5560.09       +9.698   1776.985  False  tension
+  D neighbours, cubes                         6.00  -105161.573   1606.030  False  none
+  D neighbours, close-packed                 12.00   -28181.290   1731.247  False  none
+  D neighbours, truncated octahedron         14.00   -20834.279   1743.173  False  none
+  E parts of the nine-part cell               9.00   -49190.610   1697.122  False  none
+tension each would need for n = 650.37: A 4.544e-10, B 3.635e-09, C 8.051e-04 (round 81 used 1e-4, by hand)
+F closure: n from 1 to 1000 whose walk returns to direction zero within 400 meetings: [1]
+  (known: arctan(1/n) is a whole fraction of a turn only for n = 1, from unique factorization of the Gaussian integers; n = 1 closes after 8 meetings, at 45 degrees each)

@@ -9,6 +9,29 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 21, 2026
+
+### A coordinate as a constructed path
+
+- *The hunch (untested):* a coordinate can be a constructed path, not only a place. The starting picture is a nested
+  board address (quadrant, then subquadrant, then square: a quadtree or Z-order address), carried over to polar form:
+  go down a ray, bend, walk on.
+- *Context:* page 0.1.9 already draws the aggregate as a walk of turns in the plane of pairs and keeps three records of
+  a composed value (bag, list, tree); see [0.1.9](../topics/0__trunk/0_1_9__aggregate/README.md#each-operation-beside-its-picture).
+  This hunch reads the same fold as an address *(guess: the aggregate seemed a natural fit for a fractal address in
+  polar form)*.
+- *What the operation says:* a ∘ₖ b = a + (1 + k·a)·b, so the running aggregate of a₁, …, aₙ is a chain of rays: ray
+  j is aⱼ with the lifts of the steps before it applied first, (1 + k·a₁)⋯(1 + k·aⱼ₋₁)·aⱼ, and the value is the sum
+  of the rays. Each step is stretched and turned by the path so far. Checked by exact computation on random rational
+  inputs, including quaternions, where the earlier lifts must stand on the left (on the right the identity fails);
+  not yet a Lean theorem. The lift of the whole path, 1 + k·(value), is the product of the step lifts.
+- *Reading:* the path is the record and the place is its endpoint; many paths share a place (the bag and list levels
+  forget which); the undo takes off the last ray. A nested base address is the special case where the scale per level
+  is fixed and only the digit varies; both are chains of affine steps, an offset and a scale.
+- *Open:* which finite step sets give fractal sets of addresses, and whether every place gets a path.
+- *Known:* quadtree and Z-order addresses, number systems in a complex base and iterated function systems all build
+  places from chains of affine steps; the reading of the operation's fold as such an address is a reframing.
+
 ## Dec 20, 2026
 
 ### Leptons on the surface of a sphere
@@ -61,6 +84,8 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Round 88, something slower going round (the maintainer's thought that particles such as quarks might be moving below light's speed):* quarks move far too fast; the bound electron 34 times too much; the galaxy's orbit, the nearest loop, about a third of the needed tilt; the cosmic-background speed matches but is a straight drift with no turn; the muon's own inner motion (a late candidate, the maintainer's suggestion) circulates at light's speed. No known motion supplies the speed.
 - *Round 89, a yearly swing (the maintainer's thought that the lab's motion as the Earth goes round the Sun might show):* if the muon's gap came from the lab's drift through the cosmic background, the muon-to-electron ratio would swing by about three parts in a million through the year, 13.5 kHz in muonium's hyperfine splitting; this needs a preferred frame that relativity rules out, and the published values read so far can't test it without their run dates.
 - *Round 90, a finite tick (the maintainer's sense that keeping the tick finite makes sense; first raised in a brainstorm on the muon's gap):* a tick of n small meetings turns a little less than a radian, which moves the muon's ratio the right way, and about 650 meetings would close the gap; none of the theory's counts or their products lands within the measurement error (648 = 24 × 27 misses by about three errors), so the idea needs a count derived in advance. Not known math as a reading; n·arctan(1/n) itself is standard.
+- *Round 91, the step count from the cell:* every reading of a step that needs no hand-set number (neighbours, parts) gives far too few meetings, closure picks only one meeting per tick, and the readings by cell size can give any count because the size follows the wall tension, still set by hand; so the muon's gap, if the finite tick is right, is a statement about the wall tension in grid units.
+- *Round 92, setting the wall tension:* every tension read from a single wall cell (mirror, sixth turn, one link, or the cell's own lightest level) is of order one in grid units, giving cells about one step across; the finite-tick reading of the muon gap needs a wall at least six hundred times lighter, a small number the theory doesn't have yet.
 - *Known:* Koide's 2/3 as a 45° angle is known (Foot 1994); the equal-parts reading and the table comparison are ours.
 
 ### Number systems with three at the core
