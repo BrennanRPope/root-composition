@@ -4,7 +4,7 @@
 
 ## What this is
 
-exp, log and cos built as numbers in the Root Composition Language, out of brackets of fractions (page
+exp, log and cos built as numbers in the Root Composition expression language, out of brackets of fractions (page
 [9.2.5.4](../README.md)). Started Dec 12, 2026. Status: working. Parent:
 [9.2.5.4 Limits](../README.md). Lean:
 [`Lean_9_2_5_4_1__ExpLogCos.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_1__ExpLogCos.lean),

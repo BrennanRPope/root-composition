@@ -3,7 +3,7 @@
   ==================================================================================================
 
   The SQL-type operators and the graphics-type operators do different jobs: one is about the data in the shapes,
-  the other about moving the shapes around. The proof language writes the split in (Dec 10, 2026).
+  the other about moving the shapes around. Root Composition Language writes the split in (Dec 10, 2026).
 
   * A **query move** asks the data a question and leaves the shape alone: it reads a number (an intercept, a slope,
     an order gap) or answers yes or no (is unimodal, do two lines commute), or bounds a value (yield bound by unimodal maximum, join).

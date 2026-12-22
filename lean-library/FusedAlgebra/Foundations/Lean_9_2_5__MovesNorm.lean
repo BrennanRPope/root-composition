@@ -1,5 +1,5 @@
 /-
-  FusedAlgebra.Foundations.Lean_9_2_5__MovesNorm: the one written form of the proof language (tree 9.2.5)
+  FusedAlgebra.Foundations.Lean_9_2_5__MovesNorm: the one written form of the expression language (tree 9.2.5)
   ======================================================================================================
 
   Companion: topics/9__reviews/9_2_5__proof-moves/README.md. Core Lean 4 only (no mathlib).
@@ -17,5 +17,5 @@
 -/
 import Lean
 
-/-- Rewrites to the proof language's one written form (page 9.2.5). -/
+/-- Rewrites to the expression language's one written form (page 9.2.5). -/
 register_simp_attr moves_norm

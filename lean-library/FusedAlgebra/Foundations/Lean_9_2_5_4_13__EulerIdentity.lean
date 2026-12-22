@@ -3,8 +3,8 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_13__euler-identity/
 
-  Euler's identity is the next step after cos (π/2) = 0, and a milestone for the project: it follows from the
-  proof language alone, with no real numbers.
+  Euler's identity is the next step after cos (π/2) = 0, and a milestone for the project: it follows from
+  Root Composition Language alone, with no real numbers.
 
   The story in three steps:
   1. Page 9.2.5.4.8 split exp's series at i·t, term by term, into cos t's series plus i times sin t's

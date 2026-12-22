@@ -1,7 +1,7 @@
 """Lee-Yang l^p: the Gamma facts the traditional proof uses, rebuilt from whole-number steps (Dec 16, 2026).
 
 Brennan, Dec 16, 2026 (10:33-10:34 AM CT call): derive every Gamma fact from the repo's whole-number work rather than
-cite it ("maybe things are known, that aren't really known"), in Root Composition Language; mark the rest as assumptions.
+cite it ("maybe things are known, that aren't really known"), in the proof language; mark the rest as assumptions.
 mpmath is used only to compare with the textbook values; nothing below uses a Gamma function to build anything.
 
 1. The centre B(1+is, a), no Gamma at all. Two moves:
