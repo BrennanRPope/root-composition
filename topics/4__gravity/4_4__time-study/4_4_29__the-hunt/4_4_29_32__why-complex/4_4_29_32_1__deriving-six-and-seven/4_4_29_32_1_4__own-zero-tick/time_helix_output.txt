@@ -1,0 +1,23 @@
+1. own-helix reading: pitch 0.061 per grid step of each lepton's reduced Compton length
+   electron: grid step 2.35e-14 m, size limit 2.8e-19 m, ratio 8.4e+04
+   muon    : grid step 1.14e-16 m, size limit 2.4e-19 m, ratio 4.7e+02
+   tau     : grid step 6.75e-18 m, size limit 4.0e-19 m, ratio 1.7e+01
+   three different grid steps, and each far above the measured size limits
+2. shared pitch, own starting points: the shrink over a whole turn doesn't depend on the start
+   offset 0.0 rad: shrink at a 3.5 degree tilt = 0.999999786219
+   offset 0.7 rad: shrink at a 3.5 degree tilt = 0.999999786219
+   offset 2.1 rad: shrink at a 3.5 degree tilt = 0.999999786219
+   offset 4.0 rad: shrink at a 3.5 degree tilt = 0.999999786219
+   a pair of cells read together at different points of the turn:
+   offset 0.00 rad between them: pair shrink 1.000000000000
+   offset 0.50 rad between them: pair shrink 0.999999803450
+   offset 1.00 rad between them: pair shrink 0.999999394509
+   offset 1.57 rad between them: pair shrink 0.999999144875
+3. candidates (strict bar: muon ratio within 0.0218 ppm and tau within 0.09 MeV)
+   A light's speed one       45.000 deg: shrink 0.99259956, muon ratio  -269158.252 ppm (-1.24e+07 errors), tau  1273.885 MeV (-5589.4), passes False
+   B the cone                45.000 deg: shrink 0.99259956, muon ratio  -269158.252 ppm (-1.24e+07 errors), tau  1273.885 MeV (-5589.4), passes False
+   C the slots               15.000 deg: shrink 0.99992489, muon ratio    -3444.929 ppm (-1.58e+05 errors), tau  1770.499 MeV (-71.5), passes False
+   D the tetrahedral gap      7.356 deg: shrink 0.99999573, muon ratio     -187.017 ppm (-8.59e+03 errors), tau  1776.615 MeV (-3.5), passes False
+   E slots minus the phase    2.268 deg: shrink 0.99999996, muon ratio       +8.063 ppm (+3.70e+02 errors), tau  1776.982 MeV (+0.6), passes False
+   F, the grain, needs a count n the theory doesn't set: not scored
+   tilt the electron and muon need: 3.48 degrees (round 100)
