@@ -1,0 +1,26 @@
+strength s = 1.0: barrier 4.000, small-swing rate 1.000, lowest level 0.4838
+   full-slip action S = 16.0000 (16 sqrt(s) = 16.0000); e^(-S) = 1.1254e-07
+   exact lowest band width = 1.3551e-06
+   (a) e^(-S)      tension 1.1254e-07  radius n =       103.56  ratio    -377.7967 ppm  passes False
+   (a) e^(-S)      tension 1.1254e-07  width  n =       207.13  ratio     -87.0989 ppm  passes False
+   (a) e^(-S)      tension 1.1254e-07  sites  n =   4652756.59  ratio      +9.8321 ppm  passes False
+   (b) band width  tension 1.3551e-06  radius n =        45.18  ratio   -2023.7894 ppm  passes False
+   (b) band width  tension 1.3551e-06  width  n =        90.37  ratio    -499.2298 ppm  passes False
+   (b) band width  tension 1.3551e-06  sites  n =    386386.19  ratio      +9.8321 ppm  passes False
+strength s = 0.5: barrier 2.000, small-swing rate 0.707, lowest level 0.3371
+   full-slip action S = 11.3137 (16 sqrt(s) = 11.3137); e^(-S) = 1.2204e-05
+   exact lowest band width = 8.5069e-05
+   (a) e^(-S)      tension 1.2204e-05  radius n =        21.72  ratio   -8743.0462 ppm  passes False
+   (a) e^(-S)      tension 1.2204e-05  width  n =        43.43  ratio   -2190.6101 ppm  passes False
+   (a) e^(-S)      tension 1.2204e-05  sites  n =     42902.22  ratio      +9.8299 ppm  passes False
+   (b) band width  tension 8.5069e-05  radius n =        11.37  ratio  -31313.1262 ppm  passes False
+   (b) band width  tension 8.5069e-05  width  n =        22.74  ratio   -7980.0467 ppm  passes False
+   (b) band width  tension 8.5069e-05  sites  n =      6155.02  ratio      +9.7224 ppm  passes False
+strict hits: none
+after the test, not counted: strength each reading would need
+   sites  band width needs s = 0.2909; weight needs s = 0.1983
+   width  band width needs s = 1.9681; weight needs s = 1.4751
+   radius band width needs s = 2.3779; weight needs s = 1.8078
+   strength 2, band width 3.0715e-09, radius n =       343.97, ratio -25.3174 ppm
+   strength 2, band width 3.0715e-09, width  n =       687.94, ratio +1.0446 ppm
+   strength 2, band width 3.0715e-09, sites  n = 170470588.61, ratio +9.8321 ppm
