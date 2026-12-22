@@ -15,6 +15,13 @@ ST2  t <= 1, PROVED for every delta <= 1/3 (paper): two sharper one-line facts,
 ST3  t >= 1: K2/sin^2 beta has its smallest value 0.223 at t = 1 and rises (printed; 0.195 after the sharper beta bound), but the one-line bounds used for
      p <= 6/5 (2^(delta/2) for the secant power, the chord for arctan) close only to about p = 1.22; a clean global hand
      bound for this half is not found yet (kept miss).
+ST4  no split at t = 1 (Dec 22, later): t = 1 is only where the one-line bounds switched, not a change of shape. Keeping
+     sec^delta beta everywhere and using A/sin^2 beta >= 1/6, beta^2/sin^2 beta <= (1 + t^2)^(1/3) and beta <= pi/2 in the
+     small delta^2 term, K2/(sin^2 beta sec^delta beta) >= Phi(t), one formula for every t > 0:
+       Phi(t) = a t (t^2/(1 + t^2))^(delta/2) + (1 - t^(2 delta))/(2 delta) + (1 - delta^2 kappa pi^2/4)/6 - kappa (1 + t^2)^(1/3).
+     Every piece falls as delta grows (for t > 1 the second piece is -(t^(2 delta) - 1)/(2 delta), which rises), so
+     delta = 1/3 decides for every p <= 4/3. Printed: Phi at delta = 1/3 stays positive for t from 1e-4 to 1e4, smallest
+     0.052 near t = 1.62. A hand proof of Phi >= 0 is the open step (numerical so far).
 mpmath, seconds; run by hand.
 """
 import mpmath as mp
@@ -48,3 +55,8 @@ if __name__ == "__main__":
     d, p, a, kap = parts(mp.mpf(1)/3); C = d*d*kap/6 + kap/(2*mp.sqrt(2))
     print("ST2 at delta = 1/3: cubic at u = 1: %.4f, at u = 0: %.4f; discriminant of its derivative: %.4f" % (cubic_at_one_third(1), cubic_at_one_third(0), (2*a)**2 - 4*(3*C)*(1/(2*d))))
     print("ST3 t >= 1 at delta = 1/3: values at t = 1, 1.5, 2, 5: " + "  ".join("%.3f" % K2_over_s2(mp.mpf(x), d) for x in (1, 1.5, 2, 5)))
+    def Phi(t):
+        return a*t*(t*t/(1 + t*t))**(d/2) + (1 - t**(2*d))/(2*d) + (1 - d*d*kap*mp.pi**2/4)/6 - kap*(1 + t*t)**(mp.mpf(1)/3)
+    T = [mp.mpf(10)**(mp.mpf(e)/100) for e in range(-400, 401)]
+    m = min((Phi(t), t) for t in T)
+    print("ST4 at delta = 1/3: smallest Phi over t in [1e-4, 1e4]: %.4f at t = %.3f" % m)

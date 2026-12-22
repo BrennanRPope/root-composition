@@ -2951,11 +2951,23 @@ sec^δβ·A(t)·(1 − δ²β²κ) to K. Two sharper one-line facts then close t
 A(t) ≥ sin²β/6, and β²/sin²β ≤ (1 + t²)^(1/3), which is (sin x/x)³ ≥ cos x, whose derivative test is a weighted
 arithmetic–geometric mean inequality. At δ = 1/3 the reduced form is at least a cubic in t^(2/3) that falls on
 [0, 1] (its derivative has no real root) and ends at 0.067. The half t ≥ 1 keeps a margin of 0.22 at t = 1 and grows
-from there (ST3), but the one-line bounds used up to 6/5 close it only to about p = 1.22. A clean global bound for
-that half is not found yet; this is kept as a miss. For the rule itself nothing waits on it: the computer-assisted
-proof already covers 1.1 ≤ p ≤ 50, so with this proof for 1 < p ≤ 6/5 the edge a = p is covered for every
-1 < p ≤ 50 with no use of the two circles. Stretching to 4/3 matters only for an all-hand route, joining the hand
-size bound from about 1.33.
+from there (ST3), but the one-line bounds used up to 6/5 close it only to about p = 1.22 (kept miss). The split at
+t = 1 is not a change of shape, only where those bounds switch. Keeping the secant power everywhere gives one formula
+for every t, Φ(t) = a·t·(t²/(1 + t²))^(δ/2) + (1 − t^(2δ))/(2δ) + (1 − δ²κπ²/4)/6 − κ(1 + t²)^(1/3), every piece of
+which falls as δ grows, so δ = 1/3 decides for every p ≤ 4/3. There Φ stays positive, smallest 0.052 near t = 1.62
+(ST4, numerical). A hand proof of that one inequality is what the all-hand stretch to 4/3 still needs.
+
+*Coverage of the edge a = p.* Three proofs of the same statement, that G(s) = ∫₀¹ (1 − xᵖ)^a cos(sx) dx has only
+real zeros, together cover a = p for every 1 < p ≤ 50:
+- 1 < p ≤ 6/5: the paper proof above, at a = p only. It rests on the cited facts listed with it.
+- 1.1 ≤ p ≤ 8: the near-zone boxes and far-zone bounds ([`near_zone_p.py`](near_zone_p.py), with
+  [`far_bounds_p.py`](far_bounds_p.py)), for every 1 ≤ a ≤ p. They rest on interval arithmetic in Python and on
+  the joining argument proved in Lean (`LeeYangNearZone`) with the computer checks as named hypotheses; the far-zone
+  formulas are derived by hand, not in Lean.
+- 8 ≤ p ≤ 50: the ball-arithmetic certificate ([`gamma_rouche_cert.py`](gamma_rouche_cert.py)), for p − 1 ≤ a ≤ p.
+  It trusts Arb through python-flint and cites the Phragmén–Lindelöf principle and Stirling-type bounds.
+The overlap 1.1 ≤ p ≤ 6/5 is covered twice. The two circles are not needed. For 1 < p < 1.1 only a = p is covered
+this way. The strip 1 < a < p there is still open, because the step from a + 1 down to a needs a + 1 ≤ p.
 
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
