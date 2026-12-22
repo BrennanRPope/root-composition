@@ -15,6 +15,25 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 22, 2026: the three union corollaries of 2.4 proved in the core library, without Mathlib or choice
+
+- **What changed:** three corollaries under core result 2.4 (unions inside a universe are negative dials; every union is
+  the operation at its overlap dial; measured infinite sets unite at the universe's dial) now point to proofs in the core
+  library, `Lean_7_1_5_1__UnionsOnDials.lean`. All three come from one rule, that a size adds over sets sharing no point
+  (`AdditiveContent`); counting finite lists is proved to be such a size. The sentence that one dial chains three sets only
+  when the triple overlap is k²abc now has a proof (`size_union_three_on_dial_iff`); it had a counterexample and an
+  expansion before. The table of pieces drops its two Mathlib rows. No axiom and no core result changed, and no version.
+- **Why:** the corollaries rested only on the Mathlib copy, which uses choice, while the bar for the theory is
+  constructive proofs in the core library.
+- **What it fixed:** nothing in heading 2.4 but one kept bound rests on Mathlib (`op_infinite`, infinite cardinals, a
+  statement about choice). The measured corollary no longer needs measure theory, limits or real numbers.
+- **What it broke or put at risk:** the statements are not letter for letter the old ones. Sets are yes-or-no tests
+  (every point can be asked), finite sets are counted along a list, and the measured form asks for finite additivity only,
+  so it covers more sizes than a measure but says nothing about infinitely many pieces at once.
+- **Pages and claims affected:** docs/AXIOMS.md (section 1's note on negative dials, 2.4, the pieces table); page 7.1.5.1;
+  proof index; no claims row (the three have no claim id).
+- **Commit:** this push, Dec 22, 2026.
+
 ## Dec 21, 2026: proposed wall inertia listed under review; the two named readings named where they are used
 
 - **What changed:** the wall inertia proposed in round 79 of page 4.4.29.32.1.4 is listed in AXIOMS.md's "Under review"

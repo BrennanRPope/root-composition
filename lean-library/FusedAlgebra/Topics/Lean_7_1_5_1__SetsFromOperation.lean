@@ -3,8 +3,8 @@
   ================================
 
   Core Lean 4.37 only (no mathlib), no `sorry`. Builds on 7.1.5 (`These`, `TheseK`, `Iso`,
-  `allThese`). The Mathlib half (unions inside a universe, the miss, infinite sizes, the tensor
-  product's size) is lean-library-mathlib/FusedAlgebra/Topics/SetsFromOperation.lean.
+  `allThese`). Unions and the two misses are in the companion file Lean_7_1_5_1__UnionsOnDials.lean; infinite sizes
+  counted and the tensor product's size stay in lean-library-mathlib/FusedAlgebra/Topics/SetsFromOperation.lean.
 
     1. Tagged picks: every value of A ◯ₖ B listed from lists of K, A and B, with length a ◯[k] b,
        complete, and with no repeats when the inputs have none: the count of a finite set.

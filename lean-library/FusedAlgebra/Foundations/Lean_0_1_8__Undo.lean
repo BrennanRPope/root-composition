@@ -50,6 +50,7 @@
   carried as a field, with the whole-number difference in the same closed form.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace CircleOp
@@ -194,6 +195,22 @@ def InvertibleOnDial.ofSlopeInverse (k a c : R) (hc : (1 + k * a) * c = 1) : Inv
     have e : circK k a (-(a * c)) = a - a * ((1 + k * a) * c) := by unfold circK; constructive_ring
     rw [e, hc]; constructive_ring⟩
 
+/-- **An undo exists exactly when the slope has a reciprocal** (Mathlib map: `wayBack_iff_isUnit`).
+    Plain words: you can get back from a on dial k exactly when its line isn't squashed flat.
+    Formal: (∃ b, a ∘ₖ b = 0) ↔ 1 + k·a is a unit, in any commutative ring.
+    Shape: a line has a mirror image across y = x that is a line of the same ring exactly when its slope can be
+    turned upside down there. -/
+theorem exists_undo_iff_slope_unit (k a : R) : (∃ b, circK k a b = 0) ↔ ∃ c, (1 + k * a) * c = 1 :=
+  ⟨fun ⟨b, hb⟩ => ⟨1 + k * b, InvertibleOnDial.slope_mul_slope_inverse ⟨b, hb⟩⟩,
+    fun ⟨c, hc⟩ => ⟨_, (InvertibleOnDial.ofSlopeInverse k a c hc).comp_inverse⟩⟩
+
+/-- **An element with an undo on every dial**: one that never meets a wall.
+    Plain words: whichever dial you turn to, there is a way back from it.
+    Formal: ∀ k, ∃ b, a ∘ₖ b = 0, that is, 1 + k·a is a unit for every k (`exists_undo_iff_slope_unit`).
+    Standard terms: an element of the Jacobson radical of a commutative ring (algebra); the match with Mathlib's own
+    definition is `mem_jacobson_iff_wayBack` on page 9.1.4, outside the core library. -/
+def UndoableOnEveryDial (a : R) : Prop := ∀ k, ∃ b, circK k a b = 0
+
 end Ring
 
 /-! ## 3. Fields: every value off the wall has its undo, −a/(1 + k·a) -/
@@ -218,6 +235,25 @@ theorem differenceOnDial_ofSlopeNeZero_eq_div (k a b : K) (h : 1 + k * b ≠ 0) 
   have e : circK k a (-(b * (1 + k * b)⁻¹)) = (a - b) * (1 + k * b)⁻¹ + a * (1 - (1 + k * b) * (1 + k * b)⁻¹) := by
     unfold circK; constructive_ring
   rw [e, Field.mul_inv_cancel h, Field.div_eq_mul_inv]; constructive_ring
+
+/-- **Every nonzero number of a field meets a wall**: on the dial −1/a its line is flat and there is no way back. -/
+theorem no_undo_on_own_wall {a : K} (ha : a ≠ 0) : ¬ ∃ b, circK (-a⁻¹) a b = 0 := fun ⟨b, hb⟩ =>
+  not_invertibleOnDial_at_wall (by
+    calc 1 + -a⁻¹ * a = 1 - a * a⁻¹ := by constructive_ring
+      _ = 0 := by rw [Field.mul_inv_cancel ha]; constructive_ring) Field.zero_ne_one ⟨b, hb⟩
+
+/-- **In a field only 0 has an undo on every dial** (Mathlib map: `wayBack_every_dial_field`).
+    Plain words: every other number has one dial it can't come back from.
+    Formal: the Jacobson radical of a field is zero. To stay constructive it asks that a number that can't be nonzero is
+    0 (`stable`), which holds wherever equality can be decided, the fractions included.
+    Shape: turn the dial from line to line; the line of a ≠ 0 lies flat at k = −1/a, the line of 0 is y = x on every dial. -/
+theorem undoableOnEveryDial_iff_eq_zero (stable : ∀ a : K, ¬ a ≠ 0 → a = 0) (a : K) :
+    UndoableOnEveryDial a ↔ a = 0 :=
+  ⟨fun h => stable a fun ha => no_undo_on_own_wall ha (h _), fun h k => ⟨0, by rw [h, circK_zero]⟩⟩
+
+/-- On the fractions, with nothing left to assume. -/
+example (a : Moves.Fraction) : UndoableOnEveryDial a ↔ a = 0 :=
+  undoableOnEveryDial_iff_eq_zero (fun _ => Decidable.of_not_not) a
 
 /-- The dial-1 circle inverse of page 0.1 is the undo on dial 1. -/
 theorem circInv_eq_inverse_on_dial_one (u : K) (h : 1 + 1 * u ≠ 0) :

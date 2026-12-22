@@ -64,6 +64,13 @@ turn cancels a's, and their product lies on the flat axis, slope 0. The picture 
    whole-number answer exactly when b ≤ a and 1 + k·b divides a − b, the answer is unique, and it is the same
    closed form (a − b)/(1 + k·b), with no fractions.
 
+5. **Which elements have an undo on every dial** (Dec 22, 2026). On any commutative ring, a has an undo on dial k
+   exactly when its slope 1 + k·a is a unit (`exists_undo_iff_slope_unit`). An element with an undo on every dial never
+   meets a wall (`UndoableOnEveryDial`). In a field only 0 is like that: any other a lies flat on its own dial, −1/a
+   (`no_undo_on_own_wall`, `undoableOnEveryDial_iff_eq_zero`). In ring theory these elements form the Jacobson radical;
+   the match with Mathlib's definition is on [page 9.1.4](../../9__reviews/9_1_4__mathlib-map/README.md) and needs
+   Mathlib to state.
+
 ## Composing is deterministic, decomposing needs one choice
 
 This is the part that was hard in the theory's earliest form, and it splits cleanly in two.

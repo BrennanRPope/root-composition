@@ -4,6 +4,12 @@ Run: python3 figures.py   (writes figures/*.png)
 Every count drawn here is the count a Lean theorem proves (see the README).
 """
 import itertools
+import pathlib
+import sys
+from fractions import Fraction as Fr
+sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents
+                         if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -87,7 +93,7 @@ def fig_finite():
     tidy(ax, "3. Power sets: one corner left out")
     ax.set_xlim(-0.6, 3.6); ax.set_ylim(-2.6, 3.4)
     fig.tight_layout()
-    fig.savefig("figures/sf1_finite.png", dpi=130)
+    save_small(fig, "figures/sf1_finite.png", dpi=130)
 
 
 def fig_universe():
@@ -130,7 +136,7 @@ def fig_universe():
     tidy(ax, "5. Where it stops: free overlap")
     ax.set_xlim(-0.5, 6); ax.set_ylim(-3, 2.6)
     fig.tight_layout()
-    fig.savefig("figures/sf2_universe.png", dpi=130)
+    save_small(fig, "figures/sf2_universe.png", dpi=130)
 
 
 def fig_division_infinite():
@@ -191,7 +197,7 @@ def fig_division_infinite():
     tidy(ax, "8. Infinite sets: the dial disappears")
     ax.set_xlim(-0.5, n + 0.5); ax.set_ylim(-3, n + 0.6)
     fig.tight_layout()
-    fig.savefig("figures/sf3_division_infinite.png", dpi=130)
+    save_small(fig, "figures/sf3_division_infinite.png", dpi=130)
 
 
 def op(k, a, b):
@@ -199,7 +205,6 @@ def op(k, a, b):
 
 
 def fig_overlap_measure():
-    from fractions import Fraction as Fr
     fig, axs = plt.subplots(1, 3, figsize=(14, 4.8), gridspec_kw={"width_ratios": [1.5, 1, 1.1]})
     # 10. the overlap dial: |A| = 4, |B| = 6 in a universe of 8, overlap 2, 3 or 4
     ax = axs[0]
@@ -256,7 +261,59 @@ def fig_overlap_measure():
     ax.set_ylim(-.45, 1.05)
     tidy(ax, "12. Infinite sets: measure them and the dial returns")
     fig.tight_layout()
-    fig.savefig("figures/sf4_overlap_measure.png", dpi=130)
+    save_small(fig, "figures/sf4_overlap_measure.png", dpi=130)
+
+
+def fig_one_rule():
+    fig, axs = plt.subplots(1, 3, figsize=(15, 5.2), gridspec_kw={"width_ratios": [1, 1.35, 1]})
+    # 13. the overlap is counted twice, the cross term takes it away once
+    ax = axs[0]
+    ax.add_patch(Rectangle((0, 1), 4, 3, fc=BLUE, alpha=.55, ec=BLUE, lw=1.5))
+    ax.add_patch(Rectangle((2.6, 0), 4, 3, fc=ORANGE, alpha=.55, ec=ORANGE, lw=1.5))
+    ax.add_patch(Rectangle((2.6, 1), 1.4, 2, fc=GREEN, ec="white", lw=1.5))
+    ax.text(1.3, 2.5, "A", ha="center", va="center", fontsize=15)
+    ax.text(5.3, 1.5, "B", ha="center", va="center", fontsize=15)
+    ax.text(3.3, 2, "shared", ha="center", va="center", fontsize=9, color="white")
+    ax.text(3.3, -.7, "a + b counts the green part twice", ha="center", fontsize=10)
+    ax.text(3.3, -1.5, "union = a + b + k·a·b exactly when", ha="center", fontsize=10)
+    ax.text(3.3, -2.2, "shared + k·a·b = 0", ha="center", fontsize=11, color=GREEN)
+    ax.set_xlim(-.3, 6.9)
+    ax.set_ylim(-2.7, 4.4)
+    tidy(ax, "13. One rule: which dial a union sits on")
+    # 14. infinite sets with a finite handle: evens and threes, period six
+    ax = axs[1]
+    for n in range(18):
+        x, y = n % 6, 4 - 1.5 * (n // 6)
+        two, three = n % 2 == 0, n % 3 == 0
+        c = GREEN if two and three else BLUE if two else ORANGE if three else "#eeeeee"
+        cell(ax, x, y, c)
+        ax.text(x + .5, y + .5, str(n), ha="center", va="center", fontsize=10,
+                color="white" if two or three else "#555555")
+    for r in range(3):
+        ax.text(6.25, 4.5 - 1.5 * r, "4 of 6", va="center", fontsize=10)
+    ax.text(3, .35, "and so on forever", ha="center", fontsize=9, color="#555555")
+    ax.text(3.4, -.7, "evens (3 per window) and multiples of three (2); both in green (1)", ha="center", fontsize=9.5)
+    ax.text(3.4, -1.5, f"3 ∘ 2 = {op(Fr(-1, 6), 3, 2)} on the dial −1/6", ha="center", fontsize=11, color=RED)
+    ax.set_xlim(-1, 8)
+    ax.set_ylim(-2, 5.4)
+    tidy(ax, "14. Infinite sets, sized by one window")
+    # 15. three sets: the centre decides
+    ax = axs[2]
+    from matplotlib.patches import Circle
+    for (x, y), c, t, (tx, ty) in (((-.6, .35), BLUE, "A", (-1.15, .7)), ((.6, .35), ORANGE, "B", (1.15, .7)),
+                                   ((0, -.65), GREY, "C", (0, -1.25))):
+        ax.add_patch(Circle((x, y), 1, fc=c, alpha=.5, ec=c, lw=1.5))
+        ax.text(tx, ty, t, ha="center", va="center", fontsize=15)
+    ax.plot(0, 0, "o", ms=24, color=GREEN)
+    ax.text(0, 0, "?", ha="center", va="center", color="white", fontsize=13)
+    ax.text(0, -2.1, "every pair on dial k is not enough:", ha="center", fontsize=10)
+    ax.text(0, -2.5, "one dial chains all three exactly when", ha="center", fontsize=10)
+    ax.text(0, -2.95, "the centre has size k²·a·b·c", ha="center", fontsize=11, color=GREEN)
+    ax.set_xlim(-2, 2)
+    ax.set_ylim(-3.2, 1.6)
+    tidy(ax, "15. Three sets: the centre decides")
+    fig.tight_layout()
+    save_small(fig, "figures/sf5_one_rule.png", dpi=130)
 
 
 if __name__ == "__main__":
@@ -264,4 +321,6 @@ if __name__ == "__main__":
     fig_universe()
     fig_division_infinite()
     fig_overlap_measure()
-    print("wrote figures/sf1_finite.png, sf2_universe.png, sf3_division_infinite.png, sf4_overlap_measure.png")
+    fig_one_rule()
+    print("wrote figures/sf1_finite.png, sf2_universe.png, sf3_division_infinite.png, sf4_overlap_measure.png, "
+          "sf5_one_rule.png")

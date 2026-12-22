@@ -548,7 +548,7 @@ On the fused hyperoperation ladder, rung n is commutative exactly at n = 1, 2, a
 At k = 1 the operation is Mathlib's PreQuasiregular multiplication, and an element of a commutative ring is in its Jacobson radical exactly when it has a way back at every dial.
 
 - **Page:** [9.1.4-S](../topics/9__reviews/9_1_4__mathlib-map/README.md) Mathlib map: what Mathlib already has that is ours (write-up ready)
-- **Lean:** [`circK_one_eq_quasiregular_mul`](../topics/9__reviews/9_1_4__mathlib-map/MathlibMap/CircleOperation.lean) (Mathlib), [`mem_jacobson_iff_wayBack`](../topics/9__reviews/9_1_4__mathlib-map/MathlibMap/Jacobson.lean) (Mathlib)
+- **Lean:** [`circK_one_eq_quasiregular_mul`](../topics/9__reviews/9_1_4__mathlib-map/MathlibMap/CircleOperation.lean) (Mathlib), [`mem_jacobson_iff_wayBack`](../topics/9__reviews/9_1_4__mathlib-map/MathlibMap/Jacobson.lean) (Mathlib), `CircleOp.exists_undo_iff_slope_unit`, `CircleOp.undoableOnEveryDial_iff_eq_zero`
 - **Importance 1 (restates):** Base 1: the Jacobson radical through quasiregularity, known ring theory in the operation's notation.
 - **Uses:** C01, C04
 - **Sources and notes:** The Jacobson radical by quasiregularity is textbook ring theory; the Lean link to Mathlib is ours
@@ -1206,7 +1206,7 @@ Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs 
 - **Lean:** `SetsFromOperation.nonempty_subsets`, `SetsFromOperation.ones_compose`, `Combinatorics.nonempty_subsets_lift`
 - **Importance 2 (unifies):** Base 2 (unifies): the power set, set theory's other building move after the product, composes by the operation's own cross term, at the same dial as the product. *Hinges on:* Would rise if Cantor's theorem (no set maps onto its power set) came out of the operation; not attempted.
 - **Uses:** C117, C02
-- **Sources and notes:** Known: the power set of a disjoint union is the product of the power sets (2^(a+b) = 2^a·2^b). Ours: the nonempty counts read as the operation at dial 1, first seen on 7.5.1 (Combinatorics.nonempty_subsets, Nov 25) and tied to set products on 7.1.5.1; the Mathlib build proves the cardinal form for any sizes (SetsFromOperation.card_pow_sum). Core result since Dec 4, 2026.
+- **Sources and notes:** Known: the power set of a disjoint union is the product of the power sets (2^(a+b) = 2^a·2^b). Ours: the nonempty counts read as the operation at dial 1, first seen on 7.5.1 (Combinatorics.nonempty_subsets, Nov 25) and tied to set products on 7.1.5.1; the subset count itself, that sub-lists of two lists put together number the product, is SetsFromOperation.card_pow_sum, in the core library since Dec 22, 2026. Core result since Dec 4, 2026.
 
 ### C145 · theorem · reframing
 

@@ -221,6 +221,14 @@ def groups {α : Type} : List α → List (List α)
   | [] => [[]]
   | a :: l => groups l ++ (groups l).map (fun g => a :: g)
 
+/-- Renaming the axes renames the corners: the sub-lists of a mapped list are the mapped sub-lists. -/
+theorem groups_map {α β : Type} (f : α → β) (l : List α) :
+    groups (l.map f) = (groups l).map (List.map f) := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    simp only [List.map, groups, ih, List.map_append, List.map_map]; rfl
+
 theorem sumL_append (l m : List R) : sumL (l ++ m) = sumL l + sumL m := by
   induction l with
   | nil => simp only [List.nil_append, sumL]; constructive_ring

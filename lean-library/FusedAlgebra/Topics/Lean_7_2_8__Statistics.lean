@@ -48,6 +48,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 
 open CircleOp
 
@@ -134,13 +135,6 @@ theorem inclusion_exclusion (l : List Moves.Fraction) :
     1 - unionL l = sumL ((groups (l.map (fun x => -x))).map prodL) := by
   rw [union_neg_foldCirc, ← one_add_foldCirc_eq_corners]; constructive_ring
 
-theorem groups_map {α β : Type} (f : α → β) (l : List α) :
-    groups (l.map f) = (groups l).map (List.map f) := by
-  induction l with
-  | nil => rfl
-  | cons a l ih =>
-    simp only [List.map, groups, ih, List.map_append, List.map_map]; rfl
-
 theorem incl_excl_two (p q : Moves.Fraction) : unionL [p, q] = p + q - p * q := by
   simp only [unionL]; unfold circK; constructive_ring
 
@@ -206,18 +200,25 @@ theorem union_general (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fra
     intro a; unfold circK; constructive_ring
   rw [Ex_congr ws _ _ h, Ex_sub, Ex_add]
 
+/-- The same with nothing taken away: union plus overlap is the plain sum. -/
+theorem union_add_overlap (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fraction) :
+    Ex ws (fun a => circK (-1) (A a) (B a)) + Ex ws (fun a => A a * B a) = Ex ws A + Ex ws B := by
+  rw [union_general]; constructive_ring
+
 /-- **Dependence is the weight.** If the overlap is `lift` times what independence
     predicts, P(A ∩ B) = lift·P(A)·P(B), then P(A ∪ B) = P(A) ◯[k] P(B) with k = −lift. -/
 theorem union_lift (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fraction) (lift : Moves.Fraction)
     (h : Ex ws (fun a => A a * B a) = lift * Ex ws A * Ex ws B) :
-    Ex ws (fun a => circK (-1) (A a) (B a)) = circK (-lift) (Ex ws A) (Ex ws B) := by
-  rw [union_general, h]; unfold circK; constructive_ring
+    Ex ws (fun a => circK (-1) (A a) (B a)) = circK (-lift) (Ex ws A) (Ex ws B) :=
+  (Moves.Borrowed.yield_composition_iff_cross_term_cancels_overlap (union_add_overlap ws A B)).2 (by
+    rw [h]; constructive_ring)
 
 /-- Disjoint events (lift 0): k = 0, plain addition, Kolmogorov's axiom. -/
 theorem union_disjoint (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fraction)
     (h : Ex ws (fun a => A a * B a) = 0) :
-    Ex ws (fun a => circK (-1) (A a) (B a)) = circK 0 (Ex ws A) (Ex ws B) := by
-  rw [union_general, h]; unfold circK; constructive_ring
+    Ex ws (fun a => circK (-1) (A a) (B a)) = circK 0 (Ex ws A) (Ex ws B) :=
+  (Moves.Borrowed.yield_composition_iff_cross_term_cancels_overlap (union_add_overlap ws A B)).2 (by
+    rw [h]; constructive_ring)
 
 /-- Exclusive or with dependence: k = −2·lift. -/
 theorem xor_lift (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fraction) (lift : Moves.Fraction)

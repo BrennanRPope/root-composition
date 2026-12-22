@@ -644,4 +644,9 @@ example (W : Moves.Limits.WatsonError.LaplaceExpansionSetting Moves.Fraction)
   Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
     (Moves.Limits.WatsonError.LaplaceExpansionSetting.remainder hF)
 
+-- move: yield composition iff cross term cancels overlap | query | candidate | Moves.Borrowed.yield_composition_iff_cross_term_cancels_overlap
+-- Example: sets of 4 and 6 points sharing 2 cover 8, and 2 − (1/12)·4·6 = 0, so 8 = 4 ∘ 6 on the dial −1/12.
+example : (8 : Moves.Fraction) = CircleOp.circK (-1 / 12) 4 6 :=
+  (Moves.Borrowed.yield_composition_iff_cross_term_cancels_overlap (i := 2) (by decide +kernel)).2 (by decide +kernel)
+
 end Moves.Examples

@@ -618,3 +618,7 @@ K616	Loops on a finite complex, up to cancelling an edge against its reverse and
 K617	Over commuting numbers the aggregate gives every commutator loop the value zero, so it tells loops apart only round one hole; on 2 × 2 whole-number matrices it keeps order and separates the commutator loop round two holes	1		
 K618	A knot crossing is the operation turning the under-arc about the over-arc, and the trefoil can be coloured with two colours exactly at the zeros of t² − t + 1	1		
 K619	A knot polynomial that reads the same both ways is a polynomial in the trace t + u of a number and its undo, so a knot is a list of trace-dial settings with the determinant dial at 1	1		
+K620	Every union sits on a dial, the one whose cross term takes away exactly the shared part	1		
+K621	Independent sets, finite or infinite, unite on the dial whose wall is the whole universe	1		
+K622	One dial chains three sets exactly when the part all three share has size k²abc	1		
+K623	In box coordinates the operation, axis by axis, is plain multiplication	1		
