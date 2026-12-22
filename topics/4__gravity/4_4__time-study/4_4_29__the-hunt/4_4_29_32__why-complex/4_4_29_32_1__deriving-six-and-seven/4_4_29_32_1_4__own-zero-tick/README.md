@@ -2015,7 +2015,7 @@ here. A sharper test was added later (round 69, and docs/AXIOMS.md under propose
 exactly two thirds as well, the muon-to-electron ratio comes out 206.77032 against 206.768283 measured, so the two
 exact numbers together miss by about one part in a hundred thousand. What the theory would need is a clock that counts its turning in radians: in RCL terms, a tick that
 advances the log ruler by a whole amount rather than multiplying by a whole-number cell. Whether the constructive
-reals' exponential, which RCL already has, can serve as such a clock without leaving the whole-number core is the
+reals' exponential, which the expression language already has, can serve as such a clock without leaving the whole-number core is the
 question this round leaves; it is a question about the axioms, not a test to run, so it waits for the maintainer.
 
 ## Round 44: a tripling ladder (Dec 20, 2026)
@@ -2239,17 +2239,17 @@ the ratio has to come from a rhythm counted in radians, as rounds 42 and 43 foun
 
 The question: rounds 42, 43 and 46 found that the leptons' phase, 12.73°, matches 2/9 of a radian, which no turn,
 helix step or weighting built from whole numbers and fractions can give. Each pointed to a clock that counts its
-turning in radians. The proof language already has an exponential and a cosine, built as brackets of fractions. Can a
-tick counted that way give the leptons' phase, and does it stay inside the proof language?
+turning in radians. The expression language already has an exponential and a cosine, built as brackets of fractions. Can a
+tick counted that way give the leptons' phase, and does it stay inside Root Composition Language?
 
-**Result. Yes, it can reach the phase, and it stays inside the proof language, but nothing in the theory sets its
+**Result. Yes, it can reach the phase, and it stays inside Root Composition Language, but nothing in the theory sets its
 rate. Three generations meeting round a ring (round 34) read the hop b three times: the product of their levels is
 a³ + b³ + b̄³ − 3a·b·b̄ (`ring_reads_hop_three_times`), so Koide's phase is the hop's own angle, a third of the turn
 picked up going once round the ring. A clock that counts in radians makes that angle a number τ of radians per hop.
 A list fixed before computing, the rates n/d with n and d among the theory's counts (2, 3, 4, 6, 8, 9, 12, 24, 27),
 gives 19 rates below 60°; exactly one, 2/9 of a radian (also 6/27), lands in the leptons' 0.001°-wide band, where
 about 0.0005 would by chance ([radian_clock.py](radian_clock.py)). The turn round the ring is then 2/3 of a radian,
-and the proof language's own cosine puts cos(2/3) between 0.785887 and 0.785888, inside the band 0.785858 to
+and the expression language's own cosine puts cos(2/3) between 0.785887 and 0.785888, inside the band 0.785858 to
 0.785889 the measured masses give (`cos_two_thirds_six_places`, no choice). With Koide's 2/3 and scaled to the muon,
 a 2/9 tick predicts the tau at 1776.97 MeV against the measured 1776.86 ± 0.12. Miss kept: the theory does not say
 why the tick is 2/9 of a radian rather than 1/4 or 1/6, so adopting it would be a forced fit.**
@@ -2266,7 +2266,7 @@ only 2/9 lands in it. Right: the tau mass a 2/9 tick predicts, against the measu
     *Picture:* the left and second panels.
 188. **Whole-number hops can't give it.** For a hop that is a whole or fraction cell, arg b is an angle whose cosine
     is a root of a whole-number equation, and 2/9 of a radian is not such an angle (Lindemann, rounds 42 and 43).
-189. **A radian clock can.** A hop turned by e^(iτ), τ a fraction of a radian, has phase τ. The proof language has
+189. **A radian clock can.** A hop turned by e^(iτ), τ a fraction of a radian, has phase τ. The expression language has
     cos and sin of a fraction as brackets of fractions (page 9.2.5.4.1), so the clock is constructive and free of
     real numbers; its cell values are constructive reals rather than fractions.
 190. **The rates the theory's counts give.** n/d radians for n, d in 1, 2, 3, 4, 6, 8, 9, 12, 24, 27: 19 rates below
@@ -2420,8 +2420,8 @@ and the tau's mass](figures/radian_tick.png)
 201. **The wording.** *Axiom 8, one radian per tick:* one tick turns each cell's own clock hand by one radian. It
     sets only the size of a tick's turn (single-purpose).
     *Picture:* the left panel.
-202. **Inside the proof language.** One radian is the limit of (1 + i/n)ⁿ, the operation compounded; the proof
-    language's exponential and cosine of a fraction are brackets of fractions, choice-free and free of real numbers
+202. **Inside Root Composition Language.** One radian is the limit of (1 + i/n)ⁿ, the operation compounded; the expression language's
+    exponential and cosine of a fraction are brackets of fractions, choice-free and free of real numbers
     (page 9.2.5.4.1; cos(2/3) to six places, round 47). That the series and the compounded product agree is standard
     and not proved here.
     *Picture:* the middle panel.
@@ -6202,7 +6202,7 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   the leptons need and the 605-weight search are floating point, the search's list and angles fixed before computing;
   the leptons' band from the tau's Particle Data Group error; Lindemann's theorem cited.
 - Section AQ (round 47): whole numbers and Eisenstein numbers for the ring identity; cos(2/3) as a bracket of
-  fractions from the proof language's alternating series (page 9.2.5.4.1), choice-free; the reading of the levels as
+  fractions from the expression language's alternating series (page 9.2.5.4.1), choice-free; the reading of the levels as
   square roots of masses (Koide's reading); the leptons' band in cos 3φ and the 19-rate search are floating point,
   the list of counts fixed before computing; the tau prediction uses Koide's 2/3 and the muon's mass as inputs.
 - Section AR (round 48): the band in exact fractions, widened outward to seven places from the measured masses; the
@@ -6434,8 +6434,8 @@ table as a function of the clock and shift weights, the sum-of-squares identity 
 pre-fixed search over the theory's own weights with its chance rate. Known (round 47): the factorization
 x³ + y³ + z³ − 3xyz over the cube roots of one (standard); the leptons' phase close to 2/9 of a radian and its tau
 prediction (Brannen 2006). Ours: reading the phase as the hop's angle on the theory's ring of generations, the
-pre-fixed search over tick rates from the theory's counts with its chance rate, the proof-language bracket for
-cos(2/3), and the observation that the turn round the ring equals Koide's quotient in radians (not checked against
+pre-fixed search over tick rates from the theory's counts with its chance rate, the expression language's bracket
+for cos(2/3), and the observation that the turn round the ring equals Koide's quotient in radians (not checked against
 the literature). Known (round 48): Koide-type phases for the quark triplets have been fitted in the literature
 (not checked here); the rest is arithmetic. Ours: reading 2/9 as two steps of a ninth, with the two as round 37's two
 orders of a meeting, and the exact-fraction search. Known (round 49): the regular action of the clock and shift on Z₃ × Z₃ (the

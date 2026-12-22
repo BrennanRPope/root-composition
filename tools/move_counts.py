@@ -6,8 +6,8 @@ Brennan, Dec 10, 2026 (call): a use count, "how many times we've depended on a p
 people understand the common syntax that is expected".
 
 Reads the register of moves in lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveExamples.lean (one comment
-line per move, then one checked example) and counts, for each move, how often its Lean names appear across the
-proof language's files: every .lean file that sits in a `Moves` namespace, opens one, or names a move as `Moves.…`.
+line per move, then one checked example) and counts, for each move, how often its Lean names appear across
+Root Composition Language's files: every .lean file that sits in a `Moves` namespace, opens one, or names a move as `Moves.…`.
 Comments, a name's own declaration, tactic definitions and the register itself are left out; a bare name counts
 only where its namespace is open. Names marked `def:` are listed but
 not counted, since a definition shows up in every statement about it. The count is a word count, a rough measure of
@@ -193,7 +193,7 @@ def build():
   ========================================================================================
 
   Written by `tools/move_counts.py` from the register in `Lean_9_2_5__MoveExamples`; do not edit by hand. Each row is
-  a move's name, the tactic `try_moves` runs for it, and its use count across the proof language's files. Most used
+  a move's name, the tactic `try_moves` runs for it, and its use count across Root Composition Language's files. Most used
   first; ties keep the register's order (the measured order for the tactics, then the rest). Every move is listed,
   including candidates with no uses yet (Brennan, Dec 10, 2026: "I'd rather just have it on the in the tactic as a
   try now, even if it's 0 uses so far").

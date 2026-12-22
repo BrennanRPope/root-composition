@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""The claims map and the open-task list, drawn from docs/claims.csv (Brennan, Dec 1, 2026).
+"""The claims map and the open-task list, drawn from docs/claims.csv.
 
 Borrowed from the Lean blueprints of the PFR project and Tao's Equational Theories Project, where a
 dependency graph coloured by status tells a newcomer what is ready to work on, and from PFR's
-"outstanding tasks" list, which Tao called "very useful in coordinating the project". Brennan asked for
-both, with the other Polymath patterns, on Dec 1, 2026 ("i want to do all of those six patterns").
+"outstanding tasks" list, which Tao called "very useful in coordinating the project". Both
+were added on Dec 1, 2026, with the other Polymath patterns.
 
 Each claim is a box; an arrow runs from a claim to each claim that uses it, so the operation sits at the top
 and everything hangs below it. The colour is the claim's state:

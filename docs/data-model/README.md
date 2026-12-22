@@ -62,7 +62,9 @@ Axioms, fields and terms stand on their own in 0.1.0: no column links them to th
   question "is this only showing that we can multiply really well?" gets its answer: a known route with scope value
   or special case, for a claim of importance 1, reaches nothing outside its page.
 - **Lean theorem.** A theorem of the Lean library and the axioms it rests on.
-- **Move and field.** The parts of Root Composition Language. Each carries a novelty and an importance (0 to 3, the
+- **Move and field.** What Root Composition Language is made of. Fields belong to its expression
+  language; a move's Lean names sort by what they hand back
+  ([the three names](../../topics/9__reviews/9_2_5__proof-moves/README.md#the-three-names)). Each carries a novelty and an importance (0 to 3, the
   same scale as claims, [IMPORTANCE.md](../IMPORTANCE.md)), with a reason opening "Base N" for 2 and above.
 - **Axiom.** The axioms in force, read from AXIOMS.md section 1, flagged or not. Core claims named in a heading of
   AXIOMS.md section 2 carry `core_result`, the section that names them.

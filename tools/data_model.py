@@ -10,7 +10,7 @@ files stay the single source of truth; this script only reads them:
     lean-library/theorems.tsv  Lean theorems
     the move register          moves (lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveExamples.lean),
                                labelled in docs/move-labels.tsv
-    docs/fields.tsv            fields of the proof language's structures
+    docs/fields.tsv            fields of the expression language's structures
     docs/AXIOMS.md             axioms (the only list of them) and the core results (section 2)
     docs/TREE.tsv              pages
     docs/terms.tsv             the data dictionary

@@ -203,7 +203,7 @@
   AQ. Round 47. A clock that counts in radians: three generations meeting round a ring read the hop b three times,
      since the product of their levels a + bω^k + b̄ω^(2k) is a³ + b³ + b̄³ − 3abb̄ (`ring_reads_hop_three_times`), so
      Koide's phase is a third of the turn round the ring, the hop's own angle. A radian clock makes that angle a
-     number of radians per tick; at 2/9 the turn round the ring is 2/3 of a radian, and the proof language's cosine
+     number of radians per tick; at 2/9 the turn round the ring is 2/3 of a radian, and the expression language's cosine
      gives cos(2/3) to six places inside the leptons' band (`Moves.Limits.cos_two_thirds_six_places`, after the
      namespace). Miss kept: nothing in the theory sets the tick at 2/9 of a radian.
   AR. Round 48. Turns of one ninth of a radian: of 50 unit steps 1/N and hop counts h from the theory's counts, only
@@ -4013,7 +4013,7 @@ namespace Moves.Limits
 open Bracket Moves.ProofGolf.Alternating
 
 /-- **The radian clock's turn round the ring, to six places.** Plain words: a tick of 2/9 of a radian per hop turns the
-ring of three by 2/3 of a radian, and the proof language's own cosine, a bracket of fractions, puts cos(2/3) between
+ring of three by 2/3 of a radian, and the expression language's own cosine, a bracket of fractions, puts cos(2/3) between
 0.785887 and 0.785888, inside the band 0.785858 to 0.785889 that the charged leptons' measured masses give for
 cos 3φ (round 47 of page 4.4.29.32.1.4). Formally: 0.785887 ≤ cos(2/3) ≤ 0.785888. -/
 theorem cos_two_thirds_six_places : ofRat (785887 / 1000000 : Fraction) ≤ cos (2 / 3 : Fraction) ∧

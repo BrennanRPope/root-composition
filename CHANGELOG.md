@@ -8,6 +8,7 @@ A version changes only when VERSION is bumped, not with each commit. Every new D
 
 | Version | Released | DOI | What changed |
 |---|---|---|---|
+| [v0.13.0](#v0130) | Dec 22, 2026 | (Zenodo DOI to be added) | Headline: the core library is proved without the axiom of choice, and the build fails on any use of it. Also fewer axioms: the old axioms 6 and 7 are now core results 2.11 and 2.13 to 2.15, resting on two named readings, and axiom 3 is split into locality, a pull and a floor (the floor is new). Constructive reals and complex numbers on them; the undo (2.12); the aggregate; the names expression language and proof language. Lean library 7,896 theorems in 353 modules. |
 | [v0.12.0](#v0120) | Dec 15, 2026 | (Zenodo DOI to be added) | Headline: local frames as four single-purpose parts. Axiom 2 is split into points and neighbours (finitely many, 2a), own zero (2b) and own motion (2c), with agreement (3) worded on updates; results now name the part they rest on, and two results that took a continuum of points as given (C80, C110) read as limits. Also every build checks that Root Composition Language reaches no real numbers, and move set 2.4. Lean library 6,721 theorems in 317 modules. |
 | [v0.11.0](#v0110) | Dec 14, 2026 | [10.5281/zenodo.25212433](https://doi.org/10.5281/zenodo.25212433) | Headline: axiom 1 rests on counting. The operation is split into three single-purpose parts on finite counts (collections, combining, kinds of pairing), with a ∘ₖ b = a + b + k·ab counted out of them and the bridge to integers and fractions built in core Lean. Also Γ at every fraction and every number, Γ(1/2)² = π and Γ(1/2) = √π, log as the area under 1/x, move review round 2 and a naming pass to standard terms (rules 2.2 and 2.3), and the count gap for sets that grow like half a power set. Lean library 6,717 theorems in 317 modules. |
 | [v0.10.0](#v0100) | Dec 13, 2026 | [10.5281/zenodo.25159077](https://doi.org/10.5281/zenodo.25159077) | Headline: Euler's identity in Root Composition Language. The proof language (RCL) is named and built: is_/yield_/view as moves, a proof index of every known proof in the repo with duplicates marked, proof golf from Fermat to the halting problem, move set 2.0 after checking every move against Lean and Mathlib, and every move reviewed by Brennan. Numbers as shrinking brackets of fractions give e, exp, log, cos, sin, π and i, then cos (π/2) = 0 and e^(iπ) + 1 = 0, all in core Lean. Axioms 6 and 7 read over fractions; the number recipe; Lee–Yang proved for 1.1 ≤ p ≤ 50 (computer-assisted). Lean library 5,915 theorems in 292 modules. |
@@ -29,6 +30,50 @@ Brennan asked for no overclaims (Dec 15 to 16, 2026: "I just wanna make sure we'
 - **v0.10.0, proof golf:** the Rouché and Brouwer entries are discrete (sampled) versions of Rouché's theorem and Brouwer's theorem in the plane, and the golf line counts set top-level proofs that cite moves against self-contained ones, so they are not like-for-like.
 - **v0.12.0, no real numbers:** the check is that Root Composition Language uses no real-number type (no Mathlib ℝ or ℂ, no Float). Limits are built as nested intervals of fractions, so real numbers appear only as those brackets.
 - **Citation text:** "over 4,000 theorems" is replaced by "several thousand statements, most of them short identities".
+
+## v0.13.0
+
+Thirteenth release (Dec 22, 2026). A minor version because the axioms changed, each change logged one by one, with what it fixed and what it put at risk, in the [axiom change log](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/docs/AXIOM-CHANGELOG.md).
+
+### Headline: the core library is proved without the axiom of choice
+
+No theorem, definition or instance in the core Lean library reaches Lean's `Classical.choice`, the axiom that lets a proof say "one of these exists, take it" or "it can't fail, so it holds" without showing which or how. Every build follows each declaration down to Lean's own core and fails if any reaches it, with no list of exceptions ([how it was done, and the rule](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/docs/CHOICE-FREE.md)). At this release that covers 7,896 theorems in 353 modules, most of them short identities; the per-theorem list is in [ASSUMPTIONS.md](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/ASSUMPTIONS.md). Constructive mathematics is a long tradition (Brouwer, Bishop) with libraries of its own (CoRN in Coq); what is added here is this library, held to that standard by its own build.
+
+- **Its own fractions and provers.** Core Lean's fractions and its automatic provers `grind` and `omega` bring choice in. The library now has [fractions as pairs of whole numbers compared by cross-multiplying](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/9__reviews/9_2_5__proof-moves/9_2_5_7__fractions/README.md), and provers for ring identities, linear inequalities and field identities whose soundness is proved once, without choice.
+- **Constructive reals, and complex numbers on them.** A number is a run of shrinking brackets of fractions, with equal runs [glued into one number](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__constructive-reals/README.md). [Complex numbers](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_54__complex-from-constructive-reals/README.md) are pairs of them, and are exactly the maps of the plane that keep a quarter turn.
+- **Known theorems, now constructive.** Euler's identity, Γ(1/2) = √π, [Stirling's formula with Robbins' remainder](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_42__stirling-remainder/README.md) and [its constant](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_43__stirling-constant/README.md), and Fermat's Last Theorem for cubes and fourth powers. The theorems are known; the choice-free route on fractions is this project's.
+
+### Fewer axioms
+
+- **Four axioms became core results.** The old axiom 6 (a pull is a meeting) is now core result 2.11, and the three parts of axiom 7 (records are values, meetings group, meetings lose nothing) are 2.13 to 2.15 ([axioms and core results](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/docs/AXIOMS.md)). Two named readings stay as assumptions where those axioms stood: that a meeting is the operation's own combined pick, and that a tick adds member by member over a far frame's readings.
+- **Axiom 3 is split into three single-purpose parts:** locality (3a), a pull between neighbours (3b) and a floor (3c). The floor is new and not derived. It replaces the assumed direction of the pull, and it bounds the pull's strength without picking it.
+- **Values are complex (2.9)** no longer leans on a list of candidate number systems or a numerical check for the steps now proved in Lean. That each cell has a quarter turn, and that neighbours share it exactly, is still argued on the page and not derived.
+
+### Two things built from the one operation
+
+- **[The undo](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/0__trunk/0_1_8__undo/README.md) (core result 2.12):** an element that can be undone has exactly one undo, on every dial. Removing a known part has one answer, and the wall has no undo.
+- **[The aggregate](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/0__trunk/0_1_9__aggregate/README.md) (page 0.1.9):** the operation run down a whole list. The same page draws the core picture that now opens the README: a size times a turn at every dial, called generalized polar coordinates.
+
+### Also new
+
+- **Names for the language.** Root Composition Language has two parts: the *expression language*, whose operations and fields hand back an object, and the *proof language*, whose moves hand back a proved fact. Lean is the host language.
+- **[Tropical numbers](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/0__trunk/0_4_4__operation-at-levels/0_4_4_6__tropical/README.md):** read with min and plus, the operation is min(A, B, K + A + B), and it has no wall.
+- **Splitting on whole numbers:** parts that split no further are unique on dials 0, 1 and 2 and fail from dial 3 up ([7.4.5](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/7__pure-math/7_4_5__whole-number-dial/README.md)).
+- **A data kit** is attached to each release from this one on: claims, proofs, theorems, moves, fields, axioms, pages and terms as JSON and CSV, with loaders for Python and R.
+- **[Project decisions](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/docs/DECISIONS.md)** and [parked leads](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/docs/PARKED-LEADS.md) each have a page of their own.
+
+### What this release does not claim
+
+- **The choice check covers the core library only.** The separate [Mathlib edition](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/lean-library-mathlib/README.md) and the topic files that import Mathlib still use choice, and topic drafts outside the library are not checked.
+- **"Any ordered field" does not yet include the constructive reals.** Those theorems ask for an order that can be decided, which the fractions have and constructive reals do not. Restating them is future work.
+- **Lean checks the mathematics, not the physics.** Where a page reads a result as physics, that reading is an assumption and is labelled. The axioms fix no particle mass, and they do not unify quantum mechanics and gravity. On [Reality Check](https://github.com/BrennanRPope/reality-check) the theory meets 2 of 122 targets, light's speed limit and slow moving clocks, both proved without choice.
+- **Nothing here has been refereed.**
+
+### Future work
+
+- **Lee–Yang on the ℓp ball.** For p above 1 and up to 6/5 there is now a [written proof](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/2__shapes/2_2_5__shape-dial-survey/README.md) of one main case, the weight (1 − xᵖ)^p, where the page's two settings a and p are equal. It is on paper, not in Lean, not refereed, and cites some classical facts. Below 1.1 the cases with a between 1 and p are open. From 1.1 to 50 the rule stays computer-assisted. One proof for the whole range is the goal.
+- **Lepton masses.** A long series of [tests on the own-zero tick page](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md) looks for the muon's mass and has not derived it. The misses are kept.
+- **Under review, not adopted:** a proposed axiom 8 and a proposed wall inertia. No axiom, core result or claim rests on either, and the proposed axiom failed the first test it was not built for ([status and tests](https://github.com/BrennanRPope/root-composition/blob/v0.13.0/docs/AXIOMS.md#under-review-proposed-axioms-not-adopted)).
 
 ## v0.12.0
 

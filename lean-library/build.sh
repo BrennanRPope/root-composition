@@ -27,7 +27,7 @@ fi
 # lakefile.toml and print as warnings only; see docs/LINTERS.md.
 lake build FusedAlgebra
 # The checks run on every build, changed or not, because they also read tools/*.txt and docs/*.tsv: standard axioms
-# and no sorry (writes build/theorems.tsv), every file reached, no real numbers in the proof language, the
+# and no sorry (writes build/theorems.tsv), every file reached, no real numbers in Root Composition Language, the
 # no-choice rule, identical statements and move docs.
 echo "== Check"
 LEAN_PATH="$PWD/build" lean Check.lean
