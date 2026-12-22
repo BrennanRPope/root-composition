@@ -1,0 +1,57 @@
+tetrahedral gap: 0.12839 rad, 0.02043 of a turn
+43 distinct candidate tensions
+  M1 e^(-2pi*1)        sigma 1.867e-03  closest: sites  n =      280.38, ratio -43.0673 ppm
+  M1 e^(-2pi*2)        sigma 3.487e-06  closest: sites  n =   150142.64, ratio +9.8319 ppm
+  M1 e^(-2pi*3)        sigma 6.512e-09  closest: width  n =      535.49, ratio -4.6710 ppm
+  M1 e^(-2pi*4)        sigma 1.216e-11  closest: radius n =     2174.24, ratio +8.9524 ppm
+  M2 1/2^1             sigma 5.000e-01  closest: width  n =        1.26, ratio -765110.0299 ppm
+  M2 1/3^1             sigma 3.333e-01  closest: sites  n =        1.57, ratio -666286.0475 ppm
+  M2 1/4^1             sigma 2.500e-01  closest: sites  n =        2.09, ratio -514918.6495 ppm
+  M2 1/6^1             sigma 1.667e-01  closest: sites  n =        3.14, ratio -308606.4965 ppm
+  M2 1/8^1             sigma 1.250e-01  closest: sites  n =        4.19, ratio -196943.6142 ppm
+  M2 1/9^1             sigma 1.111e-01  closest: sites  n =        4.71, ratio -161398.6060 ppm
+  M2 1/12^1            sigma 8.333e-02  closest: sites  n =        6.28, ratio -96663.4324 ppm
+  M2 1/24^1            sigma 4.167e-02  closest: sites  n =       12.57, ratio -25751.6960 ppm
+  M2 1/27^1            sigma 3.704e-02  closest: sites  n =       14.14, ratio -20438.7371 ppm
+  M2 1/16^1            sigma 6.250e-02  closest: sites  n =        8.38, ratio -56408.5675 ppm
+  M2 1/21^1            sigma 4.762e-02  closest: sites  n =       11.00, ratio -33414.0873 ppm
+  M2 1/35^1            sigma 2.857e-02  closest: sites  n =       18.33, ratio -12245.1390 ppm
+  M2 1/52^1            sigma 1.923e-02  closest: sites  n =       27.23, ratio -5573.7525 ppm
+  M2 1/78^1            sigma 1.282e-02  closest: sites  n =       40.84, ratio -2478.2903 ppm
+  M2 1/6^2             sigma 2.778e-02  closest: sites  n =       18.85, ratio -11580.3533 ppm
+  M2 1/8^2             sigma 1.562e-02  closest: sites  n =       33.51, ratio -3682.1333 ppm
+  M2 1/9^2             sigma 1.235e-02  closest: sites  n =       42.41, ratio -2297.7511 ppm
+  M2 1/12^2            sigma 6.944e-03  closest: sites  n =       75.40, ratio -721.2769 ppm
+  M2 1/24^2            sigma 1.736e-03  closest: sites  n =      301.59, ratio -35.8887 ppm
+  M2 1/27^2            sigma 1.372e-03  closest: sites  n =      381.70, ratio -18.7116 ppm
+  M2 1/16^2            sigma 3.906e-03  closest: sites  n =      134.04, ratio -221.5931 ppm
+  M2 1/21^2            sigma 2.268e-03  closest: sites  n =      230.91, ratio -68.1634 ppm
+  M2 1/35^2            sigma 8.163e-04  closest: sites  n =      641.41, ratio -0.2767 ppm
+  M2 1/52^2            sigma 3.698e-04  closest: sites  n =     1415.81, ratio +7.7574 ppm
+  M2 1/78^2            sigma 1.644e-04  closest: sites  n =     3185.57, ratio +9.4223 ppm
+  M2 1/6^3             sigma 4.630e-03  closest: sites  n =      113.10, ratio -315.2169 ppm
+  M2 1/8^3             sigma 1.953e-03  closest: sites  n =      268.08, ratio -48.0327 ppm
+  M2 1/12^3            sigma 5.787e-04  closest: sites  n =      904.78, ratio +4.7519 ppm
+  M2 1/24^3            sigma 7.234e-05  closest: sites  n =     7238.23, ratio +9.7528 ppm
+  M2 1/27^3            sigma 5.081e-05  closest: sites  n =    10305.99, ratio +9.7930 ppm
+  M2 1/16^3            sigma 2.441e-04  closest: sites  n =     2144.66, ratio +8.9279 ppm
+  M2 1/21^3            sigma 1.080e-04  closest: sites  n =     4849.05, ratio +9.6553 ppm
+  M2 1/35^3            sigma 2.332e-05  closest: sites  n =    22449.30, ratio +9.8239 ppm
+  M2 1/52^3            sigma 7.112e-06  closest: sites  n =    73622.18, ratio +9.8314 ppm
+  M2 1/78^3            sigma 2.107e-06  closest: sites  n =   248474.85, ratio +9.8321 ppm
+  M3 (gap/turn)^1      sigma 2.043e-02  closest: sites  n =       25.62, ratio -6290.2437 ppm
+  M3 (gap/turn)^2      sigma 4.175e-04  closest: sites  n =     1254.03, ratio +7.1876 ppm
+  M3 (gap/turn)^3      sigma 8.532e-06  closest: sites  n =    61370.93, ratio +9.8310 ppm
+  M3 (gap/turn)^4      sigma 1.743e-07  closest: sites  n =  3003429.06, ratio +9.8321 ppm
+strict window for radius: tension 4.528422e-10 to 4.559233e-10 (width 0.00294 in log10)
+strict window for width: tension 3.622738e-09 to 3.647386e-09 (width 0.00294 in log10)
+strict window for sites: tension 8.041633e-04 to 8.059830e-04 (width 0.00098 in log10)
+candidates spread over 10.61 decades; hits expected by chance: 0.028
+nearest six (instance, reading, tension, n, ppm):
+  M2 1/35^2            sites  8.1633e-04     641.41 -0.2767
+  M1 e^(-2pi*3)        width  6.5124e-09     535.49 -4.6710
+  M2 1/12^3            sites  5.7870e-04     904.78 +4.7519
+  M3 (gap/turn)^2      sites  4.1753e-04    1254.03 +7.1876
+  M2 1/52^2            sites  3.6982e-04    1415.81 +7.7574
+  M2 1/16^3            sites  2.4414e-04    2144.66 +8.9279
+strict hits: none

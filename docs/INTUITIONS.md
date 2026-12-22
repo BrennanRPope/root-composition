@@ -54,10 +54,26 @@ the idea was already in print, so that nobody reads a match with the literature 
   two-sided undo the aggregate does not change (`wordValue_eq_of_cancelEquiv`; on dial k, `chain` of the letters).
   Generators with no undo (on the wall) can't be read backwards, so they stay out of the words.
 - *How it came out:* the normal form holds; drawn as a path, a step and its undo walk out and back to the same point.
-  On one dial the aggregate is commutative, so it forgets more than the word does: a b a⁻ b⁻ aggregates to 0 but is
+  Over commuting numbers the aggregate ignores order, so it forgets more than the word does: a b a⁻ b⁻ aggregates to 0 but is
   already reduced. The word is the record; the aggregate is its value.
 - *Known:* reduced words as the normal form of the free group are standard; the reading of the operation's fold as a
-  word's value is a reframing. Not shown: the fundamental group, which needs paths in a space and deformations of them.
+  word's value is a reframing.
+- *Next, tried:* loops on a finite complex (points, edges, filled triangles) as words of edges, with a second move that
+  removes a filled triangle's boundary. Lean, choice-free: the moves respect joining, every loop joined with its
+  reverse shrinks to nothing, and a flat rule (each filled triangle's boundary aggregates to zero) gives every class
+  one aggregate (`wordValue_eq_of_edgeHomotopic`). So the loop round a hollow triangle can't be shrunk
+  (`hollowLoop_not_shrinkable`), and shrinks once the triangle is filled. This is the edge-path group of the complex,
+  standard combinatorial topology. Not yet shown: that it matches the fundamental group of the space the complex
+  draws (that needs the space and continuous paths, or a finite stand-in for them), and the link to the winding-number
+  proofs.
+- *Which dials:* over commuting numbers the operation ignores order on every dial, so the aggregate sees a loop only up to reordering: enough
+  round one hole, blind to the loop a·b·a⁻·b⁻ round two holes, which it sends to zero whatever the values
+  (`wordValue_circK_commutatorLoop`) though that word is already reduced. Mixed dials (two-number steps, the affine
+  maps) still miss a commutator of commutators, since that group is solvable (known). The operation on 2 × 2
+  whole-number matrices keeps order: with lifts [[1, 2], [0, 1]] and [[1, 0], [2, 1]] the commutator loop gets a nonzero
+  value, so it can't be shrunk (`commutatorLoop_not_shrinkable`); this is still one dial, k = 1, on numbers that don't commute. Those two matrices generate a free group (known, the
+  ping-pong argument), so that setting loses no loop on the figure eight; that general fact is credited here, not
+  proved.
 
 ## Dec 20, 2026
 
@@ -113,6 +129,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Round 90, a finite tick (the maintainer's sense that keeping the tick finite makes sense; first raised in a brainstorm on the muon's gap):* a tick of n small meetings turns a little less than a radian, which moves the muon's ratio the right way, and about 650 meetings would close the gap; none of the theory's counts or their products lands within the measurement error (648 = 24 × 27 misses by about three errors), so the idea needs a count derived in advance. Not known math as a reading; n·arctan(1/n) itself is standard.
 - *Round 91, the step count from the cell:* every reading of a step that needs no hand-set number (neighbours, parts) gives far too few meetings, closure picks only one meeting per tick, and the readings by cell size can give any count because the size follows the wall tension, still set by hand; so the muon's gap, if the finite tick is right, is a statement about the wall tension in grid units.
 - *Round 92, setting the wall tension:* every tension read from a single wall cell (mirror, sixth turn, one link, or the cell's own lightest level) is of order one in grid units, giving cells about one step across; the finite-tick reading of the muon gap needs a wall at least six hundred times lighter, a small number the theory doesn't have yet.
+- *Round 93, small numbers from the theory itself:* tunnelling by whole turns, powers of the theory's counts and the tetrahedral gap all make numbers far below one, so the theory isn't short of small numbers; none of 43 instances gives the wall tension the muon would need (nearest: one over 35 squared, twelve measurement errors off). Tunnelling is the mechanism with a reason behind it, if a wall's action can be derived.
 - *Known:* Koide's 2/3 as a 45° angle is known (Foot 1994); the equal-parts reading and the table comparison are ours.
 
 ### Number systems with three at the core
