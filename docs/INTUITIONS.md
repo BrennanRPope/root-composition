@@ -54,7 +54,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   two-sided undo the aggregate does not change (`wordValue_eq_of_cancelEquiv`; on dial k, `chain` of the letters).
   Generators with no undo (on the wall) can't be read backwards, so they stay out of the words.
 - *How it came out:* the normal form holds; drawn as a path, a step and its undo walk out and back to the same point.
-  On one dial the aggregate is commutative, so it forgets more than the word does: a b a⁻ b⁻ aggregates to 0 but is
+  Over commuting numbers the aggregate ignores order, so it forgets more than the word does: a b a⁻ b⁻ aggregates to 0 but is
   already reduced. The word is the record; the aggregate is its value.
 - *Known:* reduced words as the normal form of the free group are standard; the reading of the operation's fold as a
   word's value is a reframing.
@@ -66,12 +66,12 @@ the idea was already in print, so that nobody reads a match with the literature 
   standard combinatorial topology. Not yet shown: that it matches the fundamental group of the space the complex
   draws (that needs the space and continuous paths, or a finite stand-in for them), and the link to the winding-number
   proofs.
-- *Which dials:* on one dial the operation ignores order, so the aggregate sees a loop only up to reordering: enough
+- *Which dials:* over commuting numbers the operation ignores order on every dial, so the aggregate sees a loop only up to reordering: enough
   round one hole, blind to the loop a·b·a⁻·b⁻ round two holes, which it sends to zero whatever the values
   (`wordValue_circK_commutatorLoop`) though that word is already reduced. Mixed dials (two-number steps, the affine
   maps) still miss a commutator of commutators, since that group is solvable (known). The operation on 2 × 2
   whole-number matrices keeps order: with lifts [[1, 2], [0, 1]] and [[1, 0], [2, 1]] the commutator loop gets a nonzero
-  value, so it can't be shrunk (`commutatorLoop_not_shrinkable`). Those two matrices generate a free group (known, the
+  value, so it can't be shrunk (`commutatorLoop_not_shrinkable`); this is still one dial, k = 1, on numbers that don't commute. Those two matrices generate a free group (known, the
   ping-pong argument), so that setting loses no loop on the figure eight; that general fact is credited here, not
   proved.
 

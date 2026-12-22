@@ -880,15 +880,16 @@ example : IsEdgePath (V := Fin 3) (fun i => i) (fun i => i + 1) 0 0 hollowLoop :
 /-! ### Which dials tell loops apart
 
 With two holes (one point, two edge loops a and b, nothing filled: the figure eight) the loop a·b·a⁻·b⁻ is a reduced
-word, so it can't be shrunk; but any aggregate that ignores order gives it the value zero. On a single dial the
-operation ignores order, so one dial can tell loops round one hole apart and can't see a commutator. The operation on
-2 × 2 whole-number matrices keeps order, and the same loop gets a nonzero value there. -/
+word, so it can't be shrunk; but any aggregate that ignores order gives it the value zero. Over commuting numbers the
+operation ignores order on every dial, so it can tell loops round one hole apart and can't see a commutator. The same
+operation on 2 × 2 whole-number matrices (still one dial, k = 1, but numbers that don't commute) keeps order, and the
+same loop gets a nonzero value there. -/
 
 /-- The commutator loop on the figure eight: a, then b, then a backwards, then b backwards. -/
 def commutatorLoop : List (Fin 2 × Bool) := [(0, true), (1, true), (0, false), (1, false)]
 
-/-- **One dial can't see the commutator**: on dial k, whatever values with undos the two loops get, the commutator
-    loop aggregates to 0, the value of the empty loop. -/
+/-- **Commuting numbers can't see the commutator**: on any dial k over a commutative ring, whatever values with undos
+    the two loops get, the commutator loop aggregates to 0, the value of the empty loop. -/
 theorem wordValue_circK_commutatorLoop {R : Type} [CommRing R] (k : R) (f undo : Fin 2 → R)
     (hcancel : ∀ g, circK k (f g) (undo g) = 0) :
     wordValue (circK k) 0 f undo commutatorLoop = 0 := by
@@ -930,7 +931,7 @@ def pingStep : Fin 2 → IntMatrix2 := fun g => if g = 0 then (0, 2, 0, 0) else 
 def pingUndo : Fin 2 → IntMatrix2 := fun g => if g = 0 then (0, -2, 0, 0) else (0, 0, -2, 0)
 
 /-- **Matrices keep order**: with these two steps the commutator loop aggregates to a nonzero matrix (lift
-    [[21, −8], [8, −3]]), so the loop round two holes can't be shrunk, which one dial could not show. -/
+    [[21, −8], [8, −3]]), so the loop round two holes can't be shrunk, which commuting numbers could not show. -/
 theorem commutatorLoop_not_shrinkable :
     ¬ EdgeHomotopic (fun t : Empty => nomatch t) commutatorLoop [] := by
   intro h
