@@ -5911,6 +5911,23 @@ with the pitch the leptons need until each kind is settled.
    tau ratios against their measured errors together; strict bar as in round 90.
 5. *If all three leave it free,* say what kind of statement would fix it, how it could be one plain principle, and
    what else that principle would predict, so it isn't there only for the muon.
+6. *Added before computing, after two working conjectures (intuitions, Dec 22, 2026): the helix's shape is tied to
+   light's speed and torsion, and it may be a triple or a double helix* (the triple helix is page
+   [4.4.29.1](../../../../4_4_29_1__triple-helix/README.md), claims C66 and C67).
+   - *H1, torsion against curvature.* For a helix, torsion over curvature is exactly the pitch's tangent, a pure
+     number. Light's speed fixes the hand's total speed along the strand and leaves the split between going round
+     (curvature) and going along (torsion) free. Ask what in the theory sets that split.
+   - *H2, is the triple helix the three generations?* Three strands a third of a turn apart, read at one height, have
+     the form of the leptons' rule: one shared cosine at three angles a third apart. Check whether they are the same
+     object; say what is new and what only restates rounds 38 onward. If they are, check whether a rigid triple helix
+     forces one shared pitch, and what the reading height (the phase) does as time runs.
+   - *H3, strands that touch.* More strands bring a new kind of reason for a size. Reading: strands one grid step
+     thick, rising one tick per radian with light's speed one; neighbouring strands one step apart along the axis
+     fix the tilt. Double and triple.
+   - *H4, the rope and packing angles (known),* listed with the reading they would match: they assume strands as thick
+     as the helix's arm, touching the axis. Single tight helix 21.8°, close-packed single 18.1°, close-packed double
+     32.5°, tight double 45° (Przybyl and Pierański 2001; Olsen and Bohr 2010), zero-twist double 39.4° and triple
+     42.8° (Bohr and Olsen 2011, the rope-laying angle). Pitch angles measured from the plane of turning, as ours.
 
 ## What it means
 
