@@ -53,7 +53,7 @@ axiom	A starting assumption, taken as true without proof. Listed only in docs/AX
 flagged	An axiom that is a reading or a patch, not yet derived.	axioms.flagged			0.1.0
 Lean theorem	A theorem or lemma in the Lean library, by its full name, with the axioms it rests on.	lean_theorems		lemma (a Lean keyword; same thing here)	0.1.0
 uses	How often something is used: for a move, call sites in Lean proofs and the real proofs that make them; for a Lean theorem, mentions of its short name in other Lean code; for a field, Lean files besides its own that name its structure. Worked out when the kit is built, never stored by hand.	moves.uses; lean_theorems.uses; fields.uses	use count		0.1.0
-move	A named step of Root Composition Language: a camera (changes how we look) or a query (asks and hands back a proved fact). Listed in the move register.	moves		move in a game	0.1.0
+move	A named step of Root Composition Language: a camera (changes how we look) or a query (asks and hands back a proved fact). Its Lean names sort one by one: expression language if they hand back an object, proof language if they hand back a proved fact. Listed in the move register.	moves		move in a game	0.1.0
 move status	Where a move stands: move (promoted), candidate (used, not yet promoted), shortcut (a common chain of moves) or tactic.	moves.status			0.1.0
 candidate	A move in the register that is not yet promoted; promoted once a real proof uses it, never at zero uses.	moves.status			0.1.0
 shortcut	A common chain of moves kept under one name.	moves.status			0.1.0
@@ -73,7 +73,10 @@ dial	The number k in a ∘ₖ b.	(the whole model)			0.1.0
 lift	The map a ↦ 1 + k·a, which turns the operation into multiplication.	(the whole model)			0.1.0
 derived	Proved in Lean from the axioms (Reality Check's fit label).	(Reality Check labels)			0.1.0
 unproven	Leaned on without proof here: another theory's result, data processed through another theory, or our own unproved guess.	(Reality Check labels)	borrowed (Dec 3, 2026)		0.1.0
-RCL	Root Composition Language: proofs written as chains of moves.	moves; fields	the proof language		0.1.0
+RCL	Root Composition Language, the whole: the expression language and the proof language together, written inside Lean. Defined on page 9.2.5, The three names.	moves; fields	proofs written as chains of moves (before Dec 21, 2026)	RCL, the x86 instruction (rotate through carry left)	0.1.0
+expression language	Root Composition expression language: the part of Root Composition Language that hands back an object, such as a composition, a line, a slice, a constructive real or a field's value.	fields; moves	Root Composition Language (before Dec 21, 2026)	an expression language in software (Common Expression Language), evaluated by a program	0.1.0
+proof language	Root Composition proof language: the part of Root Composition Language that hands back a proved fact, with the tactics that produce one.	moves; lean_theorems		the whole of Root Composition Language (its loose meaning before Dec 21, 2026); Isar, Isabelle's proof language	0.1.0
+host language	Lean, the language that Root Composition Language is written inside.	lean_theorems			0.1.0
 moves version	The version of the move set a proof was written under, from docs/moves-versions.tsv; separate from the repo's release version and the schema version.	proofs.moves_version	rules version		0.1.0
 schema version	The version of this data model (docs/data-model/root-composition.schema.json), separate from the repo's release version.	schema_version			0.1.0
 whole numbers unbounded	An ordered field in which every element has a whole number at or above it, the field saying which (Lean OrderedFieldFacts.WholeNumbersUnbounded, page 9.2.5); also called the Archimedean property, named for what it says (Brennan, Dec 18, 2026). Brackets such as e narrow in any such field.	lean theorems	Archimedean (Dec 18, 2026)	Mathlib Archimedean (x ≤ n • y for y > 0, the same in an ordered field); the Archimedean property of an absolute value	0.1.0

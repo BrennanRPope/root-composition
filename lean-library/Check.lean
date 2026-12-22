@@ -61,7 +61,7 @@ elab "#check_every_file_reached" : command => do
   real number dependencies in root composition language", and "I want to make that something that happens all the
   time for every single build").
 
-  Every declaration in the proof language's files (tree 9.2.5 and its pages, and 0.7 for the line `Aff` and its
+  Every declaration in the language's files (tree 9.2.5 and its pages, and 0.7 for the line `Aff` and its
   `slope` field) is followed through everything it uses, directly or through the lemmas it calls, down to Lean's own
   core. The check fails if any of them reaches a real-number or floating-point type (a name part `Real`, `NNReal`,
   `ENNReal`, `EReal`, `Complex`, `Float` or `Float32`) or anything outside Lean's core and this library (which is
@@ -83,7 +83,7 @@ elab "#check_real_free" : command => do
   let isBad (n : Name) : Bool :=
     n.components.any (fun c => banned.contains c.toString) ||
       (match modOf n with | some m => !okModule m | none => false)
-  -- the proof language's own declarations
+  -- Root Composition Language's own declarations
   -- Tactic code (the automation that writes proofs, like try_moves) runs inside Lean's own elaborator, whose
   -- machinery uses Float for timing; it is code about proofs, not mathematics, so it is counted apart, not checked.
   let metaPrefixes : List Name := [`Lean.Expr, `Lean.Syntax, `Lean.TSyntax, `Lean.Meta, `Lean.Elab, `Lean.Core,
@@ -139,7 +139,7 @@ elab "#check_real_free" : command => do
     throwError m!"Root Composition Language reaches real numbers (fix it, or list it in tools/real_free_known.txt as a to-do):\n{"\n".intercalate newBad.toList}"
   unless stale.isEmpty do
     throwError m!"tools/real_free_known.txt lists names that no longer reach real numbers (take them off): {stale}"
-  logInfo m!"No real numbers: {count} proof-language declarations checked down to Lean's core ({tacticCode} pieces of tactic code counted apart); {known.length} on the known list."
+  logInfo m!"No real numbers: {count} Root Composition Language declarations checked down to Lean's core ({tacticCode} pieces of tactic code counted apart); {known.length} on the known list."
 
 #check_real_free
 

@@ -12,7 +12,7 @@ Four linters were recommended for the core library after a survey of what it cou
 |---|---|---|---|
 | Identical statements: groups of theorems whose statements are exactly the same | `#check_identical_statements` in Check.lean; full list in `lean-library/build/identical-statements.tsv` | One proof per fact; no two ways to prove the same thing (Dec 14) | 136 groups, 322 theorems |
 | Proof tidiness: a proof step that never runs, a decidability input the statement never uses, a namespace repeated in a name | Core Lean's extra linters `linter.extra.unreachableTactic`, `unusedDecidableInType`, `dupNamespace`, switched on in lean-library/lakefile.toml | Elegance (Dec 9); unique, precise names (Dec 11) | 34, 13 and 1 |
-| Unused inputs: a theorem or definition that takes an argument it never uses | Batteries' `unusedArguments`, run by `tools/batteries_lint.sh` after the build | Clean move interfaces: name, inputs, return value (Dec 11) | 26 (3 in the proof language) |
+| Unused inputs: a theorem or definition that takes an argument it never uses | Batteries' `unusedArguments`, run by `tools/batteries_lint.sh` after the build | Clean move interfaces: name, inputs, return value (Dec 11) | 26 (3 in Root Composition Language) |
 | Move and field docs: each move in [move-labels.tsv](move-labels.tsv) and each field in [fields.tsv](fields.tsv) has a doc comment with a plain-words part ("Plain words:", "In plain words:" or "Layman's:") and a formal part ("Formal:" or "Formally:"); a field passes on its own doc comment or its structure's | `#check_move_docs` in Check.lean | A layman's and a formal explanation for every move (Dec 11) | 0 moves; 11 fields |
 | Empty theorems: a theorem that asks for a fraction or whole number with a stated one-variable equation that none satisfies (t² = 1 − t, say), so it is true and says nothing | `tools/empty_theorems.py`, run by `tools/precheck.py`; not yet a CI step | A result must say something; honest claims | added Dec 22, 2026: 7 found, all fixed |
 
@@ -36,7 +36,7 @@ No standard linter checks names for precision or collisions; the repo's own name
 
 ## No real numbers, no Mathlib
 
-The Lean linters are part of core Lean. Batteries needs only core Lean (no Mathlib, no real numbers), and the library never imports it: `batteries_lint.sh` builds it into `lean-library/build/batteries` and imports it only from a throwaway lint file, so the [no-real-numbers check](REAL-FREE.md) on the proof language is unaffected. If Batteries has no release for the pinned Lean version yet, the script says so and skips.
+The Lean linters are part of core Lean. Batteries needs only core Lean (no Mathlib, no real numbers), and the library never imports it: `batteries_lint.sh` builds it into `lean-library/build/batteries` and imports it only from a throwaway lint file, so the [no-real-numbers check](REAL-FREE.md) on Root Composition Language is unaffected. If Batteries has no release for the pinned Lean version yet, the script says so and skips.
 
 ## Running them
 

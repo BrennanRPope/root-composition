@@ -1,13 +1,13 @@
 # The bounds the Lee–Yang hand proofs need
 
 **What this is.** A short list of the size bounds that the two Lee–Yang hand proofs lean on, each in plain words with
-the known inequality it most likely rests on, and whether it is in moves (Root Composition Language) yet. It is the
-map for bound proof golf: build these as moves first, then write Lee–Yang itself in the language. Status: working
+the known inequality it most likely rests on, and whether it is in moves (the proof language) yet. It is the
+map for bound proof golf: build these as moves first, then write Lee–Yang itself in the proof language. Status: working
 list, Dec 12, 2026, refreshed Dec 15, 2026 (the ladder below). Parents: [proof golf (9.2.5.3)](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/README.md)
 and the Lee–Yang work on the
 [shape-dial survey (2.2.5, section N3)](../topics/2__shapes/2_2_5__shape-dial-survey/README.md).
 
-*Aim (Dec 11, 2026).* Prove the bound in Root Composition Language, building it up from proved pieces. If something
+*Aim (Dec 11, 2026).* Prove the bound in the proof language, building it up from proved pieces. If something
 keeps the language from expressing a step, that is worth knowing too. The ordinary-math proof is the reference; anything the language can't say is a gap in the language,
 listed at the end.
 

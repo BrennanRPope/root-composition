@@ -11,7 +11,7 @@
       -- move: <name in words> | <camera, query, both or rule> | <move, shortcut, tactic or candidate> | <Lean names>
 
   followed by one example that Lean checks. `tools/move_counts.py` reads the register, counts how often each move's
-  Lean names are used across the proof language's files, writes the counts and examples into page 9.2.5, and writes
+  Lean names are used across Root Composition Language's files, writes the counts and examples into page 9.2.5, and writes
   `Lean_9_2_5__MoveCounts.lean`, the order `try_moves` follows. A name marked `def:` is counted but not tried.
   Every move is tried, including candidates with no uses yet (Brennan: "I'd rather just have it on the in the
   tactic as a try now, even if it's 0 uses so far"). Add a move here and it joins the list.

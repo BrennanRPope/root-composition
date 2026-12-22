@@ -113,7 +113,7 @@
     "field": {
       "type": "object",
       "additionalProperties": false,
-      "description": "A field of a structure in Root Composition Language (docs/fields.tsv).",
+      "description": "A field of a structure in the Root Composition expression language (docs/fields.tsv).",
       "required": ["name", "structure", "file", "novelty", "importance", "importance_why", "meaning"],
       "properties": {
         "name": {"type": "string", "pattern": "^[A-Za-z]\\w*\\.[A-Za-z_]\\w*$"},

@@ -37,7 +37,7 @@ REGISTER = os.path.join(ROOT, "lean-library", "FusedAlgebra", "Foundations", "Le
 BRANCHES = {
     "0": "0 Trunk", "1": "1 Dials", "2": "2 Shapes", "3": "3 Quantum", "4": "4 Gravity",
     "5": "5 Fields", "6": "6 Big problems", "7": "7 Pure math", "8": "8 Applied",
-    "9": "9 Reviews and the proof language", "M": "Mathlib builds (lean-library-mathlib)",
+    "9": "9 Reviews and Root Composition Language", "M": "Mathlib builds (lean-library-mathlib)",
 }
 
 

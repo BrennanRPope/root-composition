@@ -1,4 +1,4 @@
-"""Picture for 9.2.5.1, operations borrowed for the proof language. Run: python3 figures.py (needs matplotlib).
+"""Picture for 9.2.5.1, operations borrowed for Root Composition Language. Run: python3 figures.py (needs matplotlib).
 
 borrowed.png: three columns, one per source (functional languages, SQL, shader languages). Each box is one
 operation, with the proof move or Root Composition step it lines up with underneath. Colour says where it stands:
