@@ -23,7 +23,7 @@
   * `step`, `no_sol`    : Euler's infinite descent on |xyz| for x³ + y³ + z³ = 0.
 
   The circle-operation angle (called mult-add angle before 1.0) (a ◯ b = a + b + ab, mpow s n = (1 + s)ⁿ − 1, from FusedAlgebra.Lean_0_1__Base):
-  * `flt3_circ_iff` : over ℚ, with x ≠ 0, x³ + y³ = z³ iff (y/x)³ = mpow (z/x − 1) 3.
+  * `flt3_circ_iff` : over the fractions (`Moves.Fraction`), with x ≠ 0, x³ + y³ = z³ iff (y/x)³ = mpow (z/x − 1) 3.
   * `flt3_circ`     : so for nonzero integers, (y/x)³ is never the circle-operation cube of z/x − 1.
   * `mpow_three`       : mpow s 3 = s³ + 3(s + s²): the middle layers of the cube
                          (Pascal 1, 3, 3, 1) carry the factor 3,
@@ -37,8 +37,8 @@
   (a − 3b) + (a + 3b) − 2a = 0: a smaller solution. If p = 3r the same happens with
   18r(q² + 3r²), giving 2b, a − b, a + b. The descent measure |xyz| drops each time.
 
-  Only Lean's standard axioms are used (propext, Classical.choice, Quot.sound); the
-  `#print axioms` lines at the end check this.
+  The proof is constructive: only propext and Quot.sound are used, no Classical.choice (the library's
+  choice-free check covers every declaration here); the `#print axioms` lines at the end show this.
 
   LIBRARY NOTE: copied from fermat/lean/Fermat3.lean (Nov 25) as Topics/Fermat/Lean_6_5_1__Fermat3.
 -/
@@ -46,6 +46,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 open CircleOp
 
 namespace Fermat3
@@ -58,12 +59,24 @@ theorem pow_emod_of (x m : Int) (n : Nat) : x^n % m = ((x % m)^n) % m := by
   | succ n ih =>
     rw [Int.pow_succ, Int.pow_succ, Int.mul_emod, ih, Int.mul_emod ((x % m)^n), Int.emod_emod]
 
+/-- The remainder of x by a positive whole number m is a whole number below m. -/
+theorem emod_natCast_witness (x : Int) (m : Nat) (hm : 0 < m) : ∃ n : Nat, n < m ∧ x % (m : Int) = n := by
+  have hm' : (0 : Int) < m := Int.ofNat_lt.mpr hm
+  have h1 := Int.emod_nonneg x (Int.ne_of_gt hm')
+  have h2 := Int.emod_lt_of_pos x hm'
+  have e := Int.toNat_of_nonneg h1
+  refine ⟨(x % (m : Int)).toNat, Int.ofNat_lt.mp ?_, e.symm⟩
+  rw [e]; exact h2
+
 /-- A cube of a number prime to 3 is 1 or 8 mod 9. -/
 theorem cube_mod9 (x : Int) (h : ¬ (3 : Int) ∣ x) : x^3 % 9 = 1 ∨ x^3 % 9 = 8 := by
   have h3 : x % 3 ≠ 0 := fun e => h (Int.dvd_of_emod_eq_zero e)
-  have : x % 9 = 1 ∨ x % 9 = 2 ∨ x % 9 = 4 ∨ x % 9 = 5 ∨ x % 9 = 7 ∨ x % 9 = 8 := by omega
-  rw [pow_emod_of]
-  rcases this with e|e|e|e|e|e <;> rw [e] <;> decide
+  obtain ⟨n, hn, e⟩ := emod_natCast_witness x 9 (by decide)
+  have e : x % 9 = n := e
+  have key : ∀ n : Nat, n < 9 → (n : Int) % 3 ≠ 0 → ((n : Int)^3 % 9 = 1 ∨ (n : Int)^3 % 9 = 8) := by decide
+  rw [← Int.emod_emod_of_dvd x (by decide : (3 : Int) ∣ 9), e] at h3
+  rw [pow_emod_of, e]
+  exact key n hn h3
 
 /-- **First case**: if 3 does not divide xyz, then x³ + y³ ≠ z³. -/
 theorem case1 (x y z : Int) (h : ¬ (3 : Int) ∣ x * y * z) : x^3 + y^3 ≠ z^3 := by
@@ -77,14 +90,17 @@ theorem case1 (x y z : Int) (h : ¬ (3 : Int) ∣ x * y * z) : x^3 + y^3 ≠ z^3
   generalize x^3 = X at *
   generalize y^3 = Y at *
   generalize z^3 = Z at *
-  omega
+  have s := Int.add_emod X Y 9
+  rw [e] at s
+  rcases a with a|a <;> rcases b with b|b <;> rcases c with c|c <;> rw [a, b, c] at s <;> exact absurd s (by decide)
 
 /-- The circle-operation cube: mpow s 3 = s³ + 3(s + s²); the middle layers carry the 3. -/
 theorem mpow_three (s : Int) : mpow s 3 = s^3 + 3*(s + s^2) := by
   rw [mpow_eq]; constructive_arith
 
-/-- Over ℚ with x ≠ 0: x³ + y³ = z³ iff (y/x)³ is the circle-operation cube of z/x − 1. -/
-theorem flt3_circ_iff (x y z : Rat) (hx : x ≠ 0) :
+/-- Over the fractions (the repo's own `Moves.Fraction`, pairs of whole numbers) with x ≠ 0: x³ + y³ = z³ iff
+(y/x)³ is the circle-operation cube of z/x − 1. -/
+theorem flt3_circ_iff (x y z : Moves.Fraction) (hx : x ≠ 0) :
     x^3 + y^3 = z^3 ↔ (y/x)^3 = mpow (z/x - 1) 3 := by
   rw [mpow_eq]
   constructor
@@ -98,8 +114,8 @@ theorem cube_mod3 (x : Int) : (3 : Int) ∣ x^3 - x := by
   have : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by constructive_linarith_cases
   rcases this with h|h|h
   · exact Int.dvd_mul_of_dvd_left (Int.dvd_mul_of_dvd_right (Int.dvd_of_emod_eq_zero h))
-  · exact Int.dvd_mul_of_dvd_left (Int.dvd_mul_of_dvd_left (Int.dvd_of_emod_eq_zero (by omega)))
-  · exact Int.dvd_mul_of_dvd_right (Int.dvd_of_emod_eq_zero (by omega))
+  · exact Int.dvd_mul_of_dvd_left (Int.dvd_mul_of_dvd_left (Int.dvd_of_emod_eq_zero (by constructive_linarith_cases)))
+  · exact Int.dvd_mul_of_dvd_right (Int.dvd_of_emod_eq_zero (by constructive_linarith_cases))
 
 /-- Every solution of x³ + y³ = z³ has x + y ≡ z (mod 3). -/
 theorem sum_mod3 (x y z : Int) (h : x^3 + y^3 = z^3) : (3 : Int) ∣ x + y - z := by
@@ -182,7 +198,7 @@ theorem cube_of_mul_cop {a b c : Int} (h : a * b = c^3) (hc : Int.gcd a b = 1) :
   have h3 : (a.natAbs : Int) = (Int.gcd a c : Int)^3 := by rw [h1, Int.natCast_pow]
   rcases Int.natAbs_eq a with e | e
   · rw [h3] at e; exact ⟨_, e⟩
-  · rw [h3] at e; exact ⟨-(Int.gcd a c : Int), by rw [e]; grind⟩
+  · rw [h3] at e; exact ⟨-(Int.gcd a c : Int), e.trans (by constructive_ring)⟩
 
 theorem cube_of_mul_cop' {a b c : Int} (h : a * b = c^3) (hc : Int.gcd a b = 1) :
     ∃ d : Int, b = d^3 :=
@@ -429,8 +445,8 @@ theorem div_rem (a b : Eis) (hb : b ≠ 0) : ∃ q r, a = q * b + r ∧ N r < N 
   generalize hT : 2 * (w.im - n * k2) = T
   have hS1 : -n ≤ S := by constructive_arith
   have hS2 : S < n := by constructive_arith
-  have hT1 : -n ≤ T := by grind
-  have hT2 : T < n := by grind
+  have hT1 : -n ≤ T := by constructive_arith
+  have hT2 : T < n := by constructive_arith
   have p1 : 0 ≤ (n - S) * (n + S) := Int.mul_nonneg (by constructive_linarith_cases) (by constructive_linarith_cases)
   have p2 : 0 ≤ (n - T) * (n + T) := Int.mul_nonneg (by constructive_linarith_cases) (by constructive_linarith_cases)
   have p3 : 0 ≤ (n - S) * (n - T) := Int.mul_nonneg (by constructive_linarith_cases) (by constructive_linarith_cases)
@@ -440,14 +456,14 @@ theorem div_rem (a b : Eis) (hb : b ≠ 0) : ∃ q r, a = q * b + r ∧ N r < N 
     rw [hN, ← hS, ← hT]; simp only [N]; constructive_arith
   have hle : 4 * (N r * n) ≤ 3 * (n * n) := by constructive_arith
   apply Decidable.byContradiction; intro hcon
-  have : n * n ≤ N r * n := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
+  have : n * n ≤ N r * n := Int.mul_le_mul_of_nonneg_right (Int.not_lt.mp hcon) (Int.le_of_lt hn)
   constructive_linarith_cases
 
 /-- Bezout: every pair has a common divisor that is a combination of the two. -/
 theorem bezout_aux (k : Nat) : ∀ a b : Eis, (N b).toNat < k →
     ∃ g s t : Eis, g ∣ a ∧ g ∣ b ∧ g = s * a + t * b := by
   induction k with
-  | zero => intro a b h; constructive_linarith_cases
+  | zero => intro a b h; exact absurd h (Nat.not_lt_zero _)
   | succ k ih =>
     intro a b hk
     by_cases hb : b = 0
@@ -455,7 +471,11 @@ theorem bezout_aux (k : Nat) : ∀ a b : Eis, (N b).toNat < k →
       exact ⟨a, 1, 0, dvd_refl a, ⟨0, by constructive_arith⟩, by constructive_arith⟩
     · obtain ⟨q, r, hqr, hr⟩ := div_rem a b hb
       have h0 := N_nonneg r
-      obtain ⟨g, s, t, hgb, hgr, hg⟩ := ih b r (by omega)
+      have hb0 : 0 < N b := Int.lt_of_le_of_lt h0 hr
+      have e1 := Int.toNat_of_nonneg h0
+      have e2 := Int.toNat_of_nonneg (Int.le_of_lt hb0)
+      have hlt : (N r).toNat < (N b).toNat := Int.ofNat_lt.mp (by rw [e1, e2]; exact hr)
+      obtain ⟨g, s, t, hgb, hgr, hg⟩ := ih b r (Nat.lt_of_lt_of_le hlt (Nat.le_of_lt_succ hk))
       refine ⟨g, t, s - t * q, ?_, hgb, by rw [hg, hqr]; constructive_arith⟩
       rw [hqr]; exact dvd_add (dvd_mul_left_of q hgb) hgr
 
@@ -484,7 +504,11 @@ theorem cube_of_cop {α β γ : Eis} (hcop : Cop α β) (h : α * β = γ^3) :
   obtain ⟨γ', hγ'⟩ := hgc
   have hα' : α = α * (A * g + B * β)^3 := by rw [hAB]; constructive_arith
   have he : α = g^3 * (α * A^3 + γ'^3 * (3*A^2*g^2*B + 3*A*g*B^2*β + B^3*β^2)) := by
-    grind
+    have e1 : α * (A * g + B * β)^3
+        = α * A^3 * g^3 + (α * β) * (3*A^2*g^2*B + 3*A*g*B^2*β + B^3*β^2) := by constructive_ring
+    calc α = α * (A * g + B * β)^3 := hα'
+      _ = α * A^3 * g^3 + (α * β) * (3*A^2*g^2*B + 3*A*g*B^2*β + B^3*β^2) := e1
+      _ = _ := by rw [h, hγ']; constructive_ring
   generalize (α * A^3 + γ'^3 * (3*A^2*g^2*B + 3*A*g*B^2*β + B^3*β^2)) = e at he
   generalize (s^3*α^2 + 3*s^2*α*t*γ + 3*s*t^2*γ^2 + t^3*β) = m at hg3
   have h0 : α * (1 - m * e) = 0 := by constructive_arith
@@ -502,7 +526,7 @@ theorem odd_norm {p q : Int} (hpar : (p + q) % 2 = 1) : (p^2 + 3*q^2) % 2 = 1 :=
   have e : p^2 + 3*q^2 = 2 * (2*k^2 + 2*k + q^2 - p*q) + 1 := by
     have : p = 2*k + 1 - q := by constructive_linarith_cases
     subst this; constructive_arith
-  rw [e]; omega
+  rw [e]; constructive_linarith_cases
 
 /-- The integer heart of the coprimality of p + q√−3 and p − q√−3. -/
 theorem norm_one {n p q c : Int} (hn : 0 ≤ n) (h : p^2 + 3*q^2 = c^3)
@@ -566,7 +590,7 @@ theorem even_cube_root (δ : Eis) : ∃ δ' : Eis, δ'^3 = δ^3 ∧ δ'.im % 2 =
   · refine ⟨⟨-y, x - y⟩, ?_, h2⟩
     have e : (⟨-y, x - y⟩ : Eis) = ⟨0, 1⟩ * ⟨x, y⟩ := by ext <;> simp
     rw [e, hw]
-  · refine ⟨⟨y - x, -x⟩, ?_, by simp only; omega⟩
+  · refine ⟨⟨y - x, -x⟩, ?_, by simp only; constructive_linarith_cases⟩
     have e : (⟨y - x, -x⟩ : Eis) = ⟨0, 1⟩ * (⟨0, 1⟩ * ⟨x, y⟩) := by ext <;> simp <;> constructive_linarith_cases
     rw [e, hw, hw]
 
@@ -614,15 +638,17 @@ theorem key_cube {p q c : Int} (h : p^2 + 3*q^2 = c^3) (hpq : Int.gcd p q = 1)
     simp at hpre hpim
   · exact ⟨x - k, k, by constructive_linarith_cases, by constructive_linarith_cases⟩
   · exact ⟨-(x - k), -k, by constructive_arith, by constructive_arith⟩
-  all_goals omega
+  -- the other four units give p + q even, against (p + q) odd
+  all_goals (exfalso; clear hP hQ h hcop hprod; constructive_linarith_cases)
 
 /-! ## 5. Euler's descent for the second case -/
 
 theorem cube_mod9_all (x : Int) : x^3 % 9 = 0 ∨ x^3 % 9 = 1 ∨ x^3 % 9 = 8 := by
   rw [pow_emod_of]
-  have : x % 9 = 0 ∨ x % 9 = 1 ∨ x % 9 = 2 ∨ x % 9 = 3 ∨ x % 9 = 4 ∨ x % 9 = 5 ∨
-    x % 9 = 6 ∨ x % 9 = 7 ∨ x % 9 = 8 := by omega
-  rcases this with e|e|e|e|e|e|e|e|e <;> rw [e] <;> decide
+  obtain ⟨n, hn, e⟩ := emod_natCast_witness x 9 (by decide)
+  have e : x % 9 = n := e
+  have key : ∀ n : Nat, n < 9 → ((n : Int)^3 % 9 = 0 ∨ (n : Int)^3 % 9 = 1 ∨ (n : Int)^3 % 9 = 8) := by decide
+  rw [e]; exact key n hn
 
 /-- 2 and −2 are not cubes (cubes mod 9 are 0, 1, 8). -/
 theorem cube_ne_two (x : Int) : x^3 ≠ 2 ∧ x^3 ≠ -2 := by
@@ -685,7 +711,18 @@ theorem sol_even {x y z : Int} (hs : Sol x y z) : x % 2 = 0 ∨ y % 2 = 0 ∨ z 
   generalize x^3 = X at *
   generalize y^3 = Y at *
   generalize z^3 = Z at *
-  omega
+  have hx := WholeNumberFacts.Int.emod_two_eq x
+  have hy := WholeNumberFacts.Int.emod_two_eq y
+  have hz := WholeNumberFacts.Int.emod_two_eq z
+  rcases hx with hx|hx
+  · exact Or.inl hx
+  rcases hy with hy|hy
+  · exact Or.inr (Or.inl hy)
+  rcases hz with hz|hz
+  · exact Or.inr (Or.inr hz)
+  have s := Int.add_emod (X + Y) Z 2
+  rw [heq, Int.add_emod X Y 2, a, b, c, hx, hy, hz] at s
+  exact absurd s (by decide)
 
 theorem measure_lt {x y z : Int} {N1 : Nat} (hx : x ≠ 0) (hy : y ≠ 0)
     (h : N1^3 < (z^3).natAbs) : N1 < (x * y * z).natAbs := by
@@ -702,11 +739,11 @@ theorem measure_lt {x y z : Int} {N1 : Nat} (hx : x ≠ 0) (hy : y ≠ 0)
 /-- (p + q) odd forces (a + b) odd in Euler's parametrization. -/
 theorem par_ab {a b : Int} (h : (a^3 - 9*a*b^2 + (3*a^2*b - 3*b^3)) % 2 = 1) : (a + b) % 2 = 1 := by
   apply Decidable.byContradiction; intro hc
-  have hk : a = b + 2 * ((a - b) / 2) := by omega
+  have hk : a = b + 2 * ((a - b) / 2) := by constructive_linarith_cases
   generalize (a - b) / 2 = k at hk
   have e : a^3 - 9*a*b^2 + (3*a^2*b - 3*b^3) = 2 * (-4*b^3 + 12*b*k^2 + 4*k^3) := by
     subst hk; constructive_arith
-  rw [e] at h; omega
+  rw [e] at h; constructive_linarith_cases
 
 theorem cop_of_param {a b p q : Int} (hpq : Int.gcd p q = 1) (hp : p = a^3 - 9*a*b^2)
     (hq : q = 3*a^2*b - 3*b^3) : Int.gcd a b = 1 := by
@@ -727,30 +764,31 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
   have hxz' : Int.gcd x z = 1 := cop_symm hxz
   have hxo := odd_of_cop_even hxz' hz
   have hyo := odd_of_cop_even hyz hz
-  have hpx : x + y = 2 * ((x + y) / 2) := by omega
-  have hqx : x - y = 2 * ((x - y) / 2) := by omega
+  have hpx : x + y = 2 * ((x + y) / 2) := by constructive_linarith_cases
+  have hqx : x - y = 2 * ((x - y) / 2) := by constructive_linarith_cases
   generalize (x + y) / 2 = p at hpx
   generalize (x - y) / 2 = q at hqx
-  have hx : x = p + q := by omega
-  have hy : y = p - q := by omega
+  have hx : x = p + q := by constructive_linarith_cases
+  have hy : y = p - q := by constructive_linarith_cases
   have hsum : 2 * p * (p^2 + 3*q^2) = (-z)^3 := by
-    have : x^3 + y^3 = 2 * p * (p^2 + 3*q^2) := by rw [hx, hy]; grind
-    grind
-  have hz3 : z^3 = -(2 * p * (p^2 + 3*q^2)) := by grind
+    have : x^3 + y^3 = 2 * p * (p^2 + 3*q^2) := by rw [hx, hy]; constructive_arith
+    constructive_arith
+  have hz3 : z^3 = -(2 * p * (p^2 + 3*q^2)) := by constructive_arith
   have hpq : Int.gcd p q = 1 := by
     rw [WholeNumberFacts.Int.gcd_eq_one_iff] at hxy ⊢
     intro c hc1 hc2
     exact hxy c (by rw [hx]; exact Int.dvd_add hc1 hc2) (by rw [hy]; exact Int.dvd_sub hc1 hc2)
-  have hpar : (p + q) % 2 = 1 := by omega
+  have hpar : (p + q) % 2 = 1 := by constructive_linarith_cases
   have hp0 : p ≠ 0 := by
     intro e; subst e
-    have : (-z)^3 = 0 := by rw [← hsum]; grind
-    exact hz0 (by have := eq_zero_of_cube this; omega)
+    have : (-z)^3 = 0 := by rw [← hsum]; constructive_arith
+    exact hz0 (by have := eq_zero_of_cube this; constructive_linarith_cases)
   have hodd := odd_norm hpar
   have hN1 : 1 ≤ p^2 + 3*q^2 := by
     have := Eis.sq_pos' hp0
     have := CircleOp.JetFields.sq_nonneg_int q
-    grind
+    have e : p^2 + 3*q^2 = p*p + 3*(q*q) := by constructive_ring
+    rw [e]; constructive_linarith
   by_cases h3 : (3 : Int) ∣ p
   · -- Case B: 3 ∣ p
     obtain ⟨r, hr⟩ := h3
@@ -758,12 +796,13 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
       intro hq
       have : (3 : Nat) ∣ Int.gcd p q := WholeNumberFacts.Int.dvd_gcd ⟨r, hr⟩ hq
       rw [hpq] at this; exact absurd this (by decide)
-    have hsum' : 18 * r * (q^2 + 3*r^2) = (-z)^3 := by rw [← hsum, hr]; grind
+    have hsum' : 18 * r * (q^2 + 3*r^2) = (-z)^3 := by rw [← hsum, hr]; constructive_arith
     have hqr : Int.gcd q r = 1 := by
       rw [WholeNumberFacts.Int.gcd_eq_one_iff] at hpq ⊢
       intro c hc1 hc2
       exact hpq c (by rw [hr]; exact Int.dvd_mul_of_dvd_right hc2) hc1
-    have hpar' : (q + r) % 2 = 1 := by omega
+    have hpar' : (q + r) % 2 = 1 := by
+      rw [show q + r = (p + q) + 2 * (-r) by rw [hr]; constructive_ring, Int.add_mul_emod_self_left]; exact hpar
     have hr0 : r ≠ 0 := by intro e; apply hp0; rw [hr, e]; rfl
     have hodd' := odd_norm hpar'
     have hcop : Int.gcd (18 * r) (q^2 + 3*r^2) = 1 := by
@@ -772,14 +811,12 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
         apply cop_three
         have : ¬ (3 : Int) ∣ q^2 := fun h => hq3 (three_dvd_of_sq h)
         have : q^2 % 3 ≠ 0 := fun e => this (Int.dvd_of_emod_eq_zero e)
-        generalize q^2 = Q at *
-        generalize r^2 = R at *
-        omega
+        rw [Int.add_mul_emod_self_left]; exact this
       have cr : Int.gcd r (q^2 + 3*r^2) = 1 := by
-        have : q^2 + 3*r^2 = q^2 + r * (3 * r) := by grind
+        have : q^2 + 3*r^2 = q^2 + r * (3 * r) := by constructive_ring
         rw [this, WholeNumberFacts.Int.gcd_add_mul_left_right]
         exact WholeNumberFacts.Int.gcd_pow_right_of_gcd_eq_one (cop_symm hqr)
-      have : (18 : Int) * r = 2 * 3 * 3 * r := by grind
+      have : (18 : Int) * r = 2 * 3 * 3 * r := by constructive_ring
       rw [this]
       exact cop_mul_left (cop_mul_left (cop_mul_left c2 c3) c3) cr
     obtain ⟨c, hc⟩ := cube_of_mul_cop' hsum' hcop
@@ -787,40 +824,45 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
     obtain ⟨a, b, hqa, hrb⟩ := key_cube hc hqr hpar'
     have hab := cop_of_param hqr hqa hrb
     have habpar : (a + b) % 2 = 1 := par_ab (by rw [← hqa, ← hrb]; exact hpar')
-    have hb0 : b ≠ 0 := by intro e; apply hr0; rw [hrb, e]; grind
-    have h27 : w^3 = 27 * (2 * b * (a - b) * (a + b)) := by rw [← hw, hrb]; grind
-    obtain ⟨w', hw'⟩ := three_dvd_of_cube ⟨9 * (2 * b * (a - b) * (a + b)), by rw [h27]; grind⟩
+    have hb0 : b ≠ 0 := by intro e; apply hr0; rw [hrb, e]; constructive_ring
+    have h27 : w^3 = 27 * (2 * b * (a - b) * (a + b)) := by rw [← hw, hrb]; constructive_ring
+    obtain ⟨w', hw'⟩ := three_dvd_of_cube ⟨9 * (2 * b * (a - b) * (a + b)), by rw [h27]; constructive_ring⟩
     have hm : 2 * b * (a - b) * (a + b) = w'^3 := by
-      rw [hw'] at h27; grind
-    have o1 : (a - b) % 2 = 1 := by omega
-    have o2 : (a + b) % 2 = 1 := by omega
+      rw [hw'] at h27
+      have e27 : 27 * (2 * b * (a - b) * (a + b)) = 27 * w'^3 := by rw [← h27]; constructive_ring
+      exact Int.eq_of_mul_eq_mul_left (by decide) e27
+    have o1 : (a - b) % 2 = 1 := by
+      rw [show a - b = (a + b) + 2 * (-b) by constructive_ring, Int.add_mul_emod_self_left]; exact habpar
+    have o2 : (a + b) % 2 = 1 := habpar
     have g1 : Int.gcd b (a - b) = 1 := by rw [WholeNumberFacts.Int.gcd_sub_self_right]; exact cop_symm hab
     have g2 : Int.gcd b (a + b) = 1 := by rw [WholeNumberFacts.Int.gcd_add_self_right]; exact cop_symm hab
     have c1 : Int.gcd (2 * b) (a - b) = 1 := cop_mul_left (cop_two_of_odd o1) g1
     have c2 : Int.gcd (2 * b) (a + b) = 1 := cop_mul_left (cop_two_of_odd o2) g2
     have c3 : Int.gcd (a - b) (a + b) = 1 := by
-      have : a + b = (a - b) + 2 * b := by omega
+      have : a + b = (a - b) + 2 * b := by constructive_ring
       rw [this, WholeNumberFacts.Int.gcd_self_add_right]; exact cop_symm c1
     obtain ⟨⟨G, hG⟩, ⟨A, hA⟩, ⟨B, hB⟩⟩ := cube_of_mul3 hm c1 c2 c3
     refine ⟨B, -A, -G, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_⟩
-    · intro e; rw [e] at hB; omega
-    · intro e; have : A = 0 := by omega
-      rw [this] at hA; omega
-    · intro e; have : G = 0 := by omega
-      rw [this] at hG; exact hb0 (by omega)
-    · grind
+    · intro e; rw [e] at hB; rw [hB] at o2; exact absurd o2 (by decide)
+    · intro e; have : A = 0 := Int.neg_eq_zero.mp e
+      rw [this] at hA; rw [hA] at o1; exact absurd o1 (by decide)
+    · intro e; have : G = 0 := Int.neg_eq_zero.mp e
+      rw [this] at hG
+      exact hb0 ((Int.mul_eq_zero.1 (hG.trans (by decide))).resolve_left (by decide))
+    · have e : B^3 + (-A)^3 + (-G)^3 = B^3 - A^3 - G^3 := by constructive_ring
+      rw [e, ← hA, ← hB, ← hG]; constructive_ring
     · have hBA : Int.gcd B A = 1 := cop_of_pow (n := 3) (by decide) (by rw [← hA, ← hB]; exact cop_symm c3)
       rw [WholeNumberFacts.Int.gcd_eq_one_iff] at hBA ⊢
       intro d h1 h2; exact hBA d h1 (Int.dvd_neg.1 h2)
     · apply measure_lt hx0 hy0
       have e1 : (B * -A * -G).natAbs ^ 3 = (2 * b * (a - b) * (a + b)).natAbs := by
-        rw [← Int.natAbs_pow]; congr 1; rw [hG, hA, hB]; grind
+        rw [← Int.natAbs_pow]; congr 1; rw [hG, hA, hB]; constructive_ring
       have e2 : (z^3).natAbs = (18 * r).natAbs * (q^2 + 3*r^2).natAbs := by
         rw [← Int.natAbs_mul]
-        have : z^3 = -(18 * r * (q^2 + 3*r^2)) := by grind
+        have : z^3 = -(18 * r * (q^2 + 3*r^2)) := by rw [hsum']; constructive_ring
         rw [this, Int.natAbs_neg]
       have e3 : (18 * r).natAbs = 27 * (2 * b * (a - b) * (a + b)).natAbs := by
-        have : 18 * r = 27 * (2 * b * (a - b) * (a + b)) := by rw [hrb]; grind
+        have : 18 * r = 27 * (2 * b * (a - b) * (a + b)) := by rw [hrb]; constructive_ring
         rw [this, Int.natAbs_mul]; rfl
       have hm0 : 0 < (2 * b * (a - b) * (a + b)).natAbs := by
         apply Int.natAbs_pos.2
@@ -828,23 +870,26 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
         rcases Int.mul_eq_zero.1 e with e | e
         · rcases Int.mul_eq_zero.1 e with e | e
           · rcases Int.mul_eq_zero.1 e with e | e
-            · omega
+            · exact absurd e (by decide)
             · exact hb0 e
-          · omega
-        · omega
+          · rw [e] at o1; exact absurd o1 (by decide)
+        · rw [e] at o2; exact absurd o2 (by decide)
       have hQ : 1 ≤ (q^2 + 3*r^2).natAbs := by
         have := CircleOp.JetFields.sq_nonneg_int q
         have := Eis.sq_pos' hr0
-        have : 1 ≤ q^2 + 3*r^2 := by grind
-        omega
+        have h1 : 1 ≤ q^2 + 3*r^2 := by
+          have e : q^2 + 3*r^2 = q*q + 3*(r*r) := by constructive_ring
+          rw [e]; constructive_linarith
+        have e := Int.natAbs_of_nonneg (Int.le_trans (by decide) h1)
+        exact Int.ofNat_le.mp (by rw [e]; exact h1)
       rw [e1, e2, e3]
       have := Nat.le_mul_of_pos_right (27 * (2 * b * (a - b) * (a + b)).natAbs) hQ
-      omega
+      constructive_linarith
   · -- Case A: 3 ∤ p
     have hcop : Int.gcd (2 * p) (p^2 + 3*q^2) = 1 := by
       have c2 := cop_two_of_odd hodd
       have cp : Int.gcd p (p^2 + 3*q^2) = 1 := by
-        have : p^2 + 3*q^2 = 3*q^2 + p * p := by grind
+        have : p^2 + 3*q^2 = 3*q^2 + p * p := by constructive_ring
         rw [this, WholeNumberFacts.Int.gcd_add_mul_left_right]
         apply cop_mul_right
         · exact cop_symm (cop_three (fun e => h3 (Int.dvd_of_emod_eq_zero e)))
@@ -857,12 +902,14 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
     have habpar : (a + b) % 2 = 1 := par_ab (by rw [← hpa, ← hqb]; exact hpar)
     have ha3 : ¬ (3 : Int) ∣ a := by
       intro h; apply h3
-      have : p = a * (a^2 - 9*b^2) := by rw [hpa]; grind
+      have : p = a * (a^2 - 9*b^2) := by rw [hpa]; constructive_ring
       rw [this]; exact Int.dvd_mul_of_dvd_left h
-    have ha0 : a ≠ 0 := by intro e; apply hp0; rw [hpa, e]; grind
-    have hm : 2 * a * (a - 3 * b) * (a + 3 * b) = w^3 := by rw [← hw, hpa]; grind
-    have o1 : (a - 3 * b) % 2 = 1 := by omega
-    have o2 : (a + 3 * b) % 2 = 1 := by omega
+    have ha0 : a ≠ 0 := by intro e; apply hp0; rw [hpa, e]; constructive_ring
+    have hm : 2 * a * (a - 3 * b) * (a + 3 * b) = w^3 := by rw [← hw, hpa]; constructive_ring
+    have o1 : (a - 3 * b) % 2 = 1 := by
+      rw [show a - 3 * b = (a + b) + 2 * (-(2 * b)) by constructive_ring, Int.add_mul_emod_self_left]; exact habpar
+    have o2 : (a + 3 * b) % 2 = 1 := by
+      rw [show a + 3 * b = (a + b) + 2 * b by constructive_ring, Int.add_mul_emod_self_left]; exact habpar
     have ga : Int.gcd a (3 * b) = 1 :=
       cop_mul_right (cop_symm (cop_three (fun e => ha3 (Int.dvd_of_emod_eq_zero e)))) hab
     have g1 : Int.gcd a (a - 3 * b) = 1 := by rw [WholeNumberFacts.Int.gcd_self_sub_right]; exact ga
@@ -870,45 +917,56 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
     have c1 : Int.gcd (2 * a) (a - 3 * b) = 1 := cop_mul_left (cop_two_of_odd o1) g1
     have c2 : Int.gcd (2 * a) (a + 3 * b) = 1 := cop_mul_left (cop_two_of_odd o2) g2
     have c3 : Int.gcd (a - 3 * b) (a + 3 * b) = 1 := by
-      have : a + 3 * b = (a - 3 * b) + 2 * (3 * b) := by omega
+      have : a + 3 * b = (a - 3 * b) + 2 * (3 * b) := by constructive_ring
       rw [this, WholeNumberFacts.Int.gcd_self_add_right]
       apply cop_mul_right (cop_symm (cop_two_of_odd o1))
       rw [WholeNumberFacts.Int.gcd_sub_self_left]; exact ga
     obtain ⟨⟨G, hG⟩, ⟨A, hA⟩, ⟨B, hB⟩⟩ := cube_of_mul3 hm c1 c2 c3
     refine ⟨A, B, -G, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_⟩
-    · intro e; rw [e] at hA; omega
-    · intro e; rw [e] at hB; omega
-    · intro e; have : G = 0 := by omega
-      rw [this] at hG; exact ha0 (by omega)
-    · grind
+    · intro e; rw [e] at hA; rw [hA] at o1; exact absurd o1 (by decide)
+    · intro e; rw [e] at hB; rw [hB] at o2; exact absurd o2 (by decide)
+    · intro e; have : G = 0 := Int.neg_eq_zero.mp e
+      rw [this] at hG
+      exact ha0 ((Int.mul_eq_zero.1 (hG.trans (by decide))).resolve_left (by decide))
+    · have e : A^3 + B^3 + (-G)^3 = A^3 + B^3 - G^3 := by constructive_ring
+      rw [e, ← hA, ← hB, ← hG]; constructive_ring
     · exact cop_of_pow (n := 3) (by decide) (by rw [← hA, ← hB]; exact c3)
     · apply measure_lt hx0 hy0
       have e1 : (A * B * -G).natAbs ^ 3 = (2 * p).natAbs := by
         rw [← Int.natAbs_pow]
         have : (A * B * -G)^3 = -(2 * p) := by
-          have : (A * B * -G)^3 = -(A^3 * B^3 * G^3) := by grind
-          rw [this, ← hA, ← hB, ← hG, hpa]; grind
+          have : (A * B * -G)^3 = -(A^3 * B^3 * G^3) := by constructive_ring
+          rw [this, ← hA, ← hB, ← hG, hpa]; constructive_ring
         rw [this, Int.natAbs_neg]
       have e2 : (z^3).natAbs = (2 * p).natAbs * (p^2 + 3*q^2).natAbs := by
         rw [← Int.natAbs_mul, hz3, Int.natAbs_neg]
-      have hp2 : 0 < (2 * p).natAbs := Int.natAbs_pos.2 (by omega)
+      have hp2 : 0 < (2 * p).natAbs := Int.natAbs_pos.2 (fun e => hp0 ((Int.mul_eq_zero.1 e).resolve_left (by decide)))
       rw [e1, e2]
       by_cases hbig : 2 ≤ p^2 + 3*q^2
-      · have : 2 ≤ (p^2 + 3*q^2).natAbs := by omega
+      · have : 2 ≤ (p^2 + 3*q^2).natAbs := by
+          have e := Int.natAbs_of_nonneg (Int.le_trans (by decide) hbig)
+          exact Int.ofNat_le.mp (by rw [e]; exact hbig)
         have := Nat.mul_le_mul_left (2 * p).natAbs this
-        omega
+        constructive_linarith
       · exfalso
         have hq0 : q = 0 := by
           apply Decidable.byContradiction; intro hq
           have := Eis.sq_pos' hq
           have := Eis.sq_pos' hp0
-          grind
+          have e : p^2 + 3*q^2 = p*p + 3*(q*q) := by constructive_ring
+          rw [e] at hbig
+          have := Int.not_le.mp hbig
+          constructive_linarith
         subst hq0
-        have hp1 : p * p ≤ 1 := by grind
+        have hp1 : p * p ≤ 1 := by
+          have e : p^2 + 3*0^2 = p*p := by constructive_ring
+          rw [e] at hbig
+          have := Int.not_le.mp hbig
+          constructive_linarith
         rcases Eis.small_of_sq_le_one hp1 with e | e | e
-        · subst e; exact (cube_ne_two z).1 (by grind)
+        · subst e; exact (cube_ne_two z).1 (by rw [hz3]; constructive_ring)
         · exact hp0 e
-        · subst e; exact (cube_ne_two z).2 (by grind)
+        · subst e; exact (cube_ne_two z).2 (by rw [hz3]; constructive_ring)
 
 /-- No primitive solution exists (infinite descent on |xyz|). -/
 theorem no_sol : ∀ n : Nat, ∀ x y z : Int, (x * y * z).natAbs = n → ¬ Sol x y z := by
@@ -975,11 +1033,14 @@ theorem flt3_nat (x y z : Nat) (hx : x ≠ 0) (hy : y ≠ 0) : x^3 + y^3 ≠ z^3
 
 /-- In the circle-operation picture: for integers x, y, z ≠ 0, (y/x)³ is never the circle-operation cube of z/x − 1. -/
 theorem flt3_circ (x y z : Int) (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
-    ((y : Rat) / x)^3 ≠ mpow ((z : Rat) / x - 1) 3 := by
+    ((y : Moves.Fraction) / x)^3 ≠ mpow ((z : Moves.Fraction) / x - 1) 3 := by
   intro h
-  have hx' : (x : Rat) ≠ 0 := by exact_mod_cast hx
-  have := (flt3_circ_iff (x : Rat) y z hx').2 h
-  exact flt3 x y z hx hy hz (by exact_mod_cast this)
+  have hx' : (x : Moves.Fraction) ≠ 0 := fun e => hx (Moves.Fraction.intCast_inj (b := 0) e)
+  have h3 := (flt3_circ_iff (x : Moves.Fraction) y z hx').2 h
+  apply flt3 x y z hx hy hz
+  apply Moves.Fraction.intCast_inj
+  rw [OrderedFieldFacts.intCast_add, Moves.Fraction.intCast_pow, Moves.Fraction.intCast_pow, Moves.Fraction.intCast_pow]
+  exact h3
 
 /-! ## Supporting lemmas -/
 
@@ -1005,7 +1066,7 @@ theorem gcd_factors {x y : Int} (h : Int.gcd x y = 1) :
   have hle := Nat.le_of_dvd (by decide) hd
   have : Int.gcd (x + y) (-3) ≠ 0 := WholeNumberFacts.Int.gcd_ne_zero_right (by decide)
   have : Int.gcd (x + y) (-3) ≠ 2 := fun e => by rw [e] at hd; exact absurd hd (by decide)
-  omega
+  constructive_linarith_cases
 
 
 theorem three_dvd_mul {a b : Int} (h : (3 : Int) ∣ a * b) : (3 : Int) ∣ a ∨ (3 : Int) ∣ b := by
@@ -1052,5 +1113,5 @@ theorem mpow_three_mod3 (s : Int) : (3 : Int) ∣ mpow s 3 - s := by
 
 end Fermat3
 
-/-! ## Axiom check: only propext, Classical.choice, Quot.sound may appear. -/
+/-! ## Axiom check: only propext and Quot.sound appear (no Classical.choice). -/
 

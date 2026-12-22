@@ -819,9 +819,33 @@ number on this page.
   cases, the coprime split of a pair through a new `WholeNumberFacts.exists_coprime`, and coprimeness passed to
   divisors through `Coprime.coprime_dvd_left` and `coprime_dvd_right`, in place of core's versions, which reach choice
   through the gcd lemmas. The full route to Fermat's Last Theorem still waits on the exponent-3 descent.
-- **Still to do in the proof language:** none of the limits pages; the fractions' instance of unbounded whole numbers
-  (`instWholeNumbersUnboundedRat`, `le_ceil_toNat`) stays until the pages that still pin core Lean's fractions move
-  to `Moves.Fraction`.
+- **Fermat for cubes, the octonions and sedenions, and the last fraction pages (46 → 2).** Three changes to the
+  provers and the fractions carried the rest:
+  - The linear prover (`constructive_linarith`) now rounds over the whole numbers: when no plain combination of the
+    facts gives a contradiction, it divides each fact by the common factor of its coefficients and rounds the constant
+    down (`lin_tighten`), eliminating first a letter with coefficient ±1 in an equation (the equality step of the omega
+    test). The search runs on the linear forms alone and only the facts the final contradiction uses get proofs. This
+    settles the parity and odd/even steps `omega` used to take (x + y even when both are odd, p + q even against p + q
+    odd). Its case splits now name a hypothesis by itself rather than by its name, so a shadowed `this` is split
+    correctly.
+  - The ring prover (`constructive_ring`) keeps each list of monomials in order and adds two lists by merging them in
+    one pass (`Poly.merge`, structural recursion, no sorting step and no well-founded recursion); the order only makes
+    it fast, and soundness never uses it. Degen's eight-square identity (`oc_sizes_multiply`) now checks in seconds,
+    and the sedenion facts, the octonion grouping gap and Jordan identity, the 3×3 dial homomorphism (now for every
+    commutative ring and every k at once, with no case split on k = 0) and the Clifford grouping go through it.
+  - The fractions gained `intCast_inj`, `mk_mul_den` (a/b times b is a), `exists_mk` and `intCast_pow`, so a page that
+    read a fraction's top and bottom works with any pair that names it and divides by the gcd itself when it needs
+    lowest terms (`WholeNumberFacts.Int.gcd_ediv_gcd_ediv_gcd`). Fermat's theorem for cubes in its circle-operation
+    form, the fourth-power form and the tick's fraction channels read on `Moves.Fraction`.
+
+  Fermat's theorem for cubes (`Fermat3.flt3`, with Euler's descent and the Eisenstein integers built from scratch) is
+  now constructive, and with it the route pages that rest on it (`FermatRoute.flt_of_prime_case`,
+  `CounterexampleMap.flt_of_deep_arrows`). Residues mod 9 are read by a whole-number witness below 9
+  (`emod_natCast_witness`) and a check of the nine cases.
+- **Still to do in the proof language:** two declarations about core Lean's own fractions, the instance of unbounded
+  whole numbers for `Rat` (`instWholeNumbersUnboundedRat`) and `le_ceil_toNat`, which uses only that instance.
+  Nothing else in the library uses either one now that the pages read on `Moves.Fraction`; whether to remove them is
+  the maintainer's decision.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

@@ -7,8 +7,8 @@
   * `no_x4_y4_z2` : if x and y are nonzero naturals, x⁴ + y⁴ is never a perfect square.
   * `fermat4`     : so x⁴ + y⁴ = z⁴ has no solution in nonzero naturals (z⁴ is the square of z²).
   * `fourth_power_ne_mpow_four` : the same fact said with the circle operation (called mult-add before 1.0). Since 1 + s^(◯4) = (1 + s)⁴,
-    "q⁴ is the circle 4th power of s" means 1 + q⁴ = (1 + s)⁴. No nonzero rational q and
-    rational s do this, i.e. no nonzero rational fourth power is a circle fourth power.
+    "q⁴ is the circle 4th power of s" means 1 + q⁴ = (1 + s)⁴. No nonzero fraction q and
+    fraction s do this, i.e. no nonzero fractional fourth power is a circle fourth power.
 
   The route is Fermat's own infinite descent, by strong induction on z:
 
@@ -31,6 +31,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 open CircleOp
 
@@ -245,36 +246,32 @@ theorem fermat4 (x y z : Nat) (hx : x ≠ 0) (hy : y ≠ 0) : x^4 + y^4 ≠ z^4 
 
 
 
-/-- Circle-operation form of FLT(4): for rationals q ≠ 0 and s, q⁴ is never the circle 4th power
-    s^(◯4) = (1 + s)⁴ − 1. -/
-theorem fourth_power_ne_mpow_four (q s : Rat) (hq : q ≠ 0) : q^4 ≠ mpow s 4 := by
+/-- Circle-operation form of FLT(4): for fractions q ≠ 0 and s, q⁴ is never the circle 4th power
+    s^(◯4) = (1 + s)⁴ − 1. (Fractions here are the repo's own `Moves.Fraction`, pairs of whole numbers.) -/
+theorem fourth_power_ne_mpow_four (q s : Moves.Fraction) (hq : q ≠ 0) : q^4 ≠ mpow s 4 := by
   intro h
   have hlift : 1 + q^4 = (1 + s)^4 := by rw [h]; exact mpow_lift s 4
   generalize 1 + s = r at hlift
-  have den_ne (t : Rat) : (t.den : Rat) ≠ 0 := by
-    intro h0
-    have h1 : ((t.den : Int) : Rat) = ((0 : Int) : Rat) := by
-      rw [Rat.intCast_natCast]; exact h0
-    have := Rat.intCast_inj.1 h1
-    have := t.den_nz
-    constructive_linarith_cases
-  have eq_q : q = (q.num : Rat) / (q.den : Rat) := by rw [← Rat.mkRat_eq_div, Rat.mkRat_self]
-  have eq_r : r = (r.num : Rat) / (r.den : Rat) := by rw [← Rat.mkRat_eq_div, Rat.mkRat_self]
-  have hB := den_ne q
-  have hD := den_ne r
-  -- clear denominators in the rationals
-  have hR : ((q.den : Rat) * r.den)^4 + ((q.num : Rat) * r.den)^4 = ((r.num : Rat) * q.den)^4 := by
-    rw [eq_q, eq_r] at hlift
-    constructive_arith
-  have hA0 : q.num ≠ 0 := fun h0 => hq (Rat.num_eq_zero.1 h0)
-  generalize q.num = A at hR hA0
-  generalize q.den = B at hR hB
-  generalize r.num = C at hR
-  generalize r.den = D at hR hD
+  -- write q = A/B and r = C/D with B, D > 0
+  obtain ⟨⟨A, B, hB⟩, rfl⟩ := Moves.Fraction.exists_mk q
+  obtain ⟨⟨C, D, hD⟩, rfl⟩ := Moves.Fraction.exists_mk r
+  have hq' := Moves.Fraction.mk_mul_den ⟨A, B, hB⟩
+  have hr' := Moves.Fraction.mk_mul_den ⟨C, D, hD⟩
+  simp only at hq' hr'
+  -- clear denominators
+  have hR : ((B : Moves.Fraction) * D)^4 + ((A : Moves.Fraction) * D)^4 = ((C : Moves.Fraction) * B)^4 := by
+    rw [← hq', ← hr']
+    calc _ = ((B : Moves.Fraction) * D)^4 * (1 + (Moves.Fraction.mk ⟨A, B, hB⟩)^4) := by constructive_ring
+      _ = ((B : Moves.Fraction) * D)^4 * (Moves.Fraction.mk ⟨C, D, hD⟩)^4 := by rw [hlift]
+      _ = _ := by constructive_ring
+  have hA0 : A ≠ 0 := by
+    intro e; apply hq; subst e
+    exact Moves.Fraction.mk_eq_mk.mpr (show (0 : Int) * 1 = 0 * B by constructive_ring)
   -- move to the integers
-  have hI : ((B : Int) * D)^4 + (A * D)^4 = (C * B)^4 := by
-    apply Rat.intCast_inj.1
-    simp only [Rat.intCast_add, Rat.intCast_mul, Rat.intCast_pow, Rat.intCast_natCast]
+  have hI : (B * D)^4 + (A * D)^4 = (C * B)^4 := by
+    apply Moves.Fraction.intCast_inj
+    rw [OrderedFieldFacts.intCast_add, Moves.Fraction.intCast_pow, Moves.Fraction.intCast_pow, Moves.Fraction.intCast_pow,
+      OrderedFieldFacts.intCast_mul, OrderedFieldFacts.intCast_mul, OrderedFieldFacts.intCast_mul]
     exact hR
   -- and to the naturals, through absolute values
   have h4 (t : Int) : (t.natAbs : Int)^4 = t^4 := by
@@ -282,16 +279,13 @@ theorem fourth_power_ne_mpow_four (q s : Rat) (hq : q ≠ 0) : q^4 ≠ mpow s 4 
     calc (t.natAbs : Int)^4 = ((t.natAbs : Int)^2)^2 := by constructive_ring
       _ = (t^2)^2 := by rw [this]
       _ = t^4 := by constructive_ring
-  have hN : (B * D)^4 + (A.natAbs * D)^4 = (C.natAbs * B)^4 := by
+  have hN : ((B * D).natAbs)^4 + ((A * D).natAbs)^4 = ((C * B).natAbs)^4 := by
     apply Int.ofNat_inj.1
-    simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_pow]
-    have hA := h4 A
-    have hC := h4 C
-    constructive_arith
-  have hB0 : B ≠ 0 := by intro h0; subst h0; exact hB (by simp)
-  have hD0 : D ≠ 0 := by intro h0; subst h0; exact hD (by simp)
-  have hA' : A.natAbs ≠ 0 := fun h0 => hA0 (Int.natAbs_eq_zero.1 h0)
-  exact fermat4 (B * D) (A.natAbs * D) (C.natAbs * B)
-    (Nat.mul_ne_zero hB0 hD0) (Nat.mul_ne_zero hA' hD0) hN
+    simp only [Int.natCast_add, Int.natCast_pow]
+    rw [h4, h4, h4]; exact hI
+  have hBD : (B * D).natAbs ≠ 0 := fun e => Int.ne_of_gt (Int.mul_pos hB hD) (Int.natAbs_eq_zero.1 e)
+  have hAD : (A * D).natAbs ≠ 0 := fun e =>
+    ((Int.mul_eq_zero.1 (Int.natAbs_eq_zero.1 e)).elim hA0 (Int.ne_of_gt hD))
+  exact fermat4 _ _ _ hBD hAD hN
 
 

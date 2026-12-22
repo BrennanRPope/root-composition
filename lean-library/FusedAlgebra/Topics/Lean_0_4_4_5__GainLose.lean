@@ -2,6 +2,7 @@ import FusedAlgebra.Topics.Lean_0_9__FractionCore
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 /-
   0.4.4.5 Gain and lose: one knob that builds and breaks number shapes
@@ -465,50 +466,62 @@ theorem tick_channel_int (t : Int) : (∃ r : Int, r * r = t * r + -1) ↔ t = 2
     · exact ⟨1, by subst h; constructive_ring⟩
     · exact ⟨-1, by subst h; constructive_ring⟩
 
-/-- Over fractions too: a whole-number tick has a fraction reading iff t = 2 or t = −2. -/
-theorem tick_channel_rat (t : Int) : (∃ r : Rat, r * r = (t : Rat) * r + -1) ↔ t = 2 ∨ t = -2 := by
+/-- Over fractions too: a whole-number tick has a fraction reading iff t = 2 or t = −2. (Fractions are the repo's own
+`Moves.Fraction`, pairs of whole numbers; lowest terms are taken by dividing by the gcd, no choice needed.) -/
+theorem tick_channel_rat (t : Int) :
+    (∃ r : Moves.Fraction, r * r = (t : Moves.Fraction) * r + -1) ↔ t = 2 ∨ t = -2 := by
   constructor
   · intro ⟨r, h⟩
-    -- r = n / d in lowest terms; n² − t·n·d + d² = 0, so d ∣ n² and n ∣ d², hence d = 1 and r is whole.
-    have hd : (r.den : Rat) ≠ 0 := by
-      have := r.den_pos; exact_mod_cast Nat.ne_of_gt this
-    have hr : r = (r.num : Rat) / (r.den : Rat) := by
-      have := Rat.divInt_eq_div r.num r.den
-      rw [Rat.num_divInt_den] at this; exact this
-    have key : (r.num : Rat) * r.num - (t : Rat) * r.num * r.den + (r.den : Rat) * r.den = 0 := by
-      rw [hr] at h
-      have : ((r.num : Rat) / r.den) * ((r.num : Rat) / r.den) * ((r.den : Rat) * r.den)
-          = (t : Rat) * ((r.num : Rat) / r.den) * ((r.den : Rat) * r.den) - (r.den : Rat) * r.den := by
-        rw [h]; constructive_ring
-      have e1 : ((r.num : Rat) / r.den) * ((r.num : Rat) / r.den) * ((r.den : Rat) * r.den)
-          = (r.num : Rat) * r.num := by
-        rw [Rat.div_def]; constructive_arith
-      have e2 : (t : Rat) * ((r.num : Rat) / r.den) * ((r.den : Rat) * r.den)
-          = (t : Rat) * r.num * r.den := by
-        rw [Rat.div_def]; constructive_arith
+    -- r = n / d; n² + d² = t·n·d; divide n and d by their gcd g, then d' ∣ n'² and gcd(d', n') = 1 give d' = 1.
+    obtain ⟨⟨n, d, hd⟩, rfl⟩ := Moves.Fraction.exists_mk r
+    have hnd := Moves.Fraction.mk_mul_den ⟨n, d, hd⟩
+    simp only at hnd
+    have keyF : ((n * n + d * d : Int) : Moves.Fraction) = ((t * n * d : Int) : Moves.Fraction) := by
+      rw [OrderedFieldFacts.intCast_add, OrderedFieldFacts.intCast_mul, OrderedFieldFacts.intCast_mul,
+        OrderedFieldFacts.intCast_mul, OrderedFieldFacts.intCast_mul, ← hnd]
+      calc _ = Moves.Fraction.mk ⟨n, d, hd⟩ * Moves.Fraction.mk ⟨n, d, hd⟩ * ((d : Moves.Fraction) * d)
+            + (d : Moves.Fraction) * d := by constructive_ring
+        _ = ((t : Moves.Fraction) * Moves.Fraction.mk ⟨n, d, hd⟩ + -1) * ((d : Moves.Fraction) * d)
+            + (d : Moves.Fraction) * d := by rw [h]
+        _ = _ := by constructive_ring
+    have key : n * n + d * d = t * n * d := Moves.Fraction.intCast_inj keyF
+    have hd0 : d ≠ 0 := Int.ne_of_gt hd
+    have hg0 : n.gcd d ≠ 0 := WholeNumberFacts.Int.gcd_ne_zero_right hd0
+    have hgpos : 0 < n.gcd d := Nat.pos_of_ne_zero hg0
+    have hgI : (0 : Int) < (n.gcd d : Int) := Int.ofNat_lt.mpr hgpos
+    generalize hg : ((n.gcd d : Nat) : Int) = g at hgI
+    have en : g * (n / g) = n := by rw [← hg]; exact Int.mul_ediv_cancel' (WholeNumberFacts.Int.gcd_dvd_left n d)
+    have ed : g * (d / g) = d := by rw [← hg]; exact Int.mul_ediv_cancel' (WholeNumberFacts.Int.gcd_dvd_right n d)
+    have cop : (n / g).gcd (d / g) = 1 := by rw [← hg]; exact WholeNumberFacts.Int.gcd_ediv_gcd_ediv_gcd hgpos
+    generalize n / g = n' at en cop
+    generalize d / g = d' at ed cop
+    -- the reduced pair satisfies the same equation
+    have key' : n' * n' + d' * d' = t * n' * d' := by
+      have e : g * g * (n' * n' + d' * d' - t * n' * d') = 0 := by
+        have : g * g * (n' * n' + d' * d' - t * n' * d') = n * n + d * d - t * n * d := by
+          rw [← en, ← ed]; constructive_ring
+        rw [this, key]; constructive_ring
+      have hgg : g * g ≠ 0 := Int.ne_of_gt (Int.mul_pos hgI hgI)
+      have := (Int.mul_eq_zero.1 e).resolve_left hgg
       constructive_linarith
-    have keyZ : r.num * r.num - t * r.num * (r.den : Int) + (r.den : Int) * r.den = 0 := by
-      have : ((r.num * r.num - t * r.num * (r.den : Int) + (r.den : Int) * r.den : Int) : Rat) = 0 := by
-        push_cast; exact key
-      exact_mod_cast this
-    -- d ∣ n·n
-    have dvd1 : (r.den : Int) ∣ r.num * r.num :=
-      ⟨t * r.num - r.den, by constructive_arith⟩
-    have dvd1' : r.den ∣ r.num.natAbs * r.num.natAbs := by
-      have := Int.natAbs_dvd_natAbs.2 dvd1
-      simpa [Int.natAbs_mul] using this
-    have cop : Nat.Coprime r.den r.num.natAbs := WholeNumberFacts.Coprime.symm r.reduced
-    have d1 : r.den ∣ r.num.natAbs := WholeNumberFacts.Coprime.dvd_of_dvd_mul_right cop dvd1'
-    have d2 : r.den ∣ 1 := by
-      have g : Nat.gcd r.den r.num.natAbs = 1 := cop
-      have : r.den ∣ Nat.gcd r.den r.num.natAbs := WholeNumberFacts.dvd_gcd (Nat.dvd_refl _) d1
-      rwa [g] at this
-    have den1 : r.den = 1 := Nat.eq_one_of_dvd_one d2
-    have hz : r.num * r.num = t * r.num + -1 := by
-      rw [den1] at keyZ; simp at keyZ; constructive_linarith
-    exact (tick_channel_int t).1 ⟨r.num, hz⟩
+    -- d' divides n'², so d' divides n', so d' divides gcd(d', n') = 1
+    have dvd1 : d' ∣ n' * n' := ⟨t * n' - d', by
+      have : n' * n' = t * n' * d' - d' * d' := by constructive_linarith
+      rw [this]; constructive_ring⟩
+    have cop' : d'.gcd n' = 1 := by rw [WholeNumberFacts.Int.gcd_comm]; exact cop
+    have dvd2 : d' ∣ n' := WholeNumberFacts.Int.dvd_of_dvd_mul_of_gcd_eq_one cop' (Int.dvd_refl d') dvd1
+    have dvd3 : d' ∣ 1 := WholeNumberFacts.Int.gcd_eq_one_iff.mp cop' d' (Int.dvd_refl d') dvd2
+    have hd' : 0 ≤ d' := by
+      apply Decidable.byContradiction; intro hneg
+      have : g * d' ≤ 0 := Int.mul_nonpos_of_nonneg_of_nonpos (Int.le_of_lt hgI)
+        (Int.le_of_lt (Int.lt_of_not_ge hneg))
+      rw [ed] at this
+      exact absurd (Int.lt_of_lt_of_le hd this) (Int.lt_irrefl 0)
+    have d1 : d' = 1 := Int.eq_one_of_dvd_one hd' dvd3
+    subst d1
+    exact (tick_channel_int t).1 ⟨n', by constructive_linarith⟩
   · intro h; rcases h with h | h
-    · exact ⟨1, by subst h; constructive_arith⟩
-    · exact ⟨-1, by subst h; constructive_arith⟩
+    · exact ⟨1, by subst h; decide⟩
+    · exact ⟨-1, by subst h; decide⟩
 
 end GainLose
