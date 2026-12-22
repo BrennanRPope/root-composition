@@ -47,11 +47,11 @@ CF7  no zero ON the real line for 1 < p <= p(p - 1) = 1 (the golden ratio, 1.618
      small-t expansions) turns negative. With c_k > 0 (CF5) the
      zeros leave the line upward at p = 1 and can never come back to it while p <= 1.618.
 CF8  the two pointwise facts by hand (Dec 22, paper), in the angle beta = arctan t of the near end's first step:
-     (i) PROVED for 1 < p <= 1.3619. Two facts about the factor's turn and stretch: 0 <= arg w_N <= p beta (q averages
+     (i) PROVED for 1 < p <= 1.3618. Two facts about the factor's turn and stretch: 0 <= arg w_N <= p beta (q averages
        vectors whose turns lie in [0, delta beta]), and ln|w_N| >= ln(cos(delta beta/2)/cos beta) >= 0 (each such vector
        is at least 1 long, so q is at least cos(delta beta/2) long along their bisector; and 1 + t^2 = sec^2 beta). With
        e^x >= 1 + x, cos x >= 1 - x^2/2 and -ln cos y <= (2/pi) y^2 for y <= pi/4 (tan below its chord), (i) follows
-       when (1 - delta^2/pi)(1 - delta^2 p^2 pi^2/8) >= delta p^2, true up to p = 1.3619 (worst at beta = pi/2).
+       when (1 - delta^2/pi)(1 - delta^2 p^2 pi^2/8) >= delta p^2, true up to p = 1.3618 (worst at beta = pi/2).
      (ii) its leading part PROVED for every t: H / delta^2 -> H2(t) = A(t) + B(t) - arctan(t)^2/2 as p -> 1, and
        B - beta^2/2 >= (1 + ln(pi/2) - pi^2/8) sin^2 beta = 0.218 sin^2 beta > 0, by Jordan's inequality
        beta <= (pi/2) sin beta (the sine arc above its chord) and pi t/2 - ln t >= 1 + ln(pi/2). Its remainder: five
@@ -78,14 +78,16 @@ CF10 no zero anywhere in the closed lower half-plane for 1 < p <= 1.2 (Dec 22): 
      Re sigma >= pi: rotate each end's ray by eta, so n and phi are true Gamma(p, |sigma|) averages of the two factors
        along the ray at angle eta; a zero then needs  M = (p - 1) ln p + ln|n| - ln|phi| + |sigma| sin eta = 0.
        eta <= pi/4: M is the real-line quantity (positive, CF7-CF9) plus |sigma| sin eta >= (2 sqrt 2/pi)|sigma| eta,
-         minus the change of ln|n/phi| along the arc, at most |sigma| eta sup|g'|; and |g'| <= (sqrt p/|sigma|)
+         minus the change of ln|n/phi| along the arc, at most |sigma| eta sup|Lambda'|; and |Lambda'| <= (sqrt p/|sigma|)
          (||W_N - 1||/|n| + ||W_F - 1||/|phi|) by writing n' = E[(p - |sigma|T)(W - 1)]/sigma and Cauchy-Schwarz, with
          |n| >= 0.72 and |phi| >= 0.80 from the turn of each factor. Printed: sup of that bound, about 0.09 against
          2 sqrt 2/pi = 0.90 (the two norms evaluated by quadrature). By hand (paper): |e^z - 1| <= |z| e^|z|,
          |ln W_N|/delta <= (1 + sqrt 2) p t + 0.444 (stretch between (cos eta)^p cos(3 pi delta/8) and (1 + t)^p, turn at
-         most p sqrt 2 t), |ln W_F|/delta <= 2 t^p, Bernoulli, and the Gamma moments E[T^k e^{cT}] give the norms 0.783
+         most p sqrt 2 t); at the far end the exponential's size is the stretch itself, e^(2 delta |ln w_F|) <=
+         (1 + t^p)^(2 delta) e^(delta pi) <= (1 + 2 delta t^p) e^(delta pi) (|ln w_F| <= 2 t^p alone inside the exponential would
+         have an infinite average); Bernoulli and the Gamma moments E[T^k e^{cT}] then give the norms 0.783
          and 0.340 at the worst corner (p = 1.2, |sigma| = pi), with |n| >= 0.7726 and |phi| >= 0.9511 (the far factor's
-         real part is at least 1), so |g'| <= 0.478 < 0.900. Every piece grows with p and shrinks with |sigma|.
+         real part is at least 1), so |Lambda'| <= 0.478 < 0.900. Every piece grows with p and shrinks with |sigma|.
        eta >= pi/4: |n| >= 0.72 (pi/|sigma|)^(2 delta) (|1 + ua| >= cos eta >= pi/|sigma| on the ray) and
          |phi| <= 1 + delta Gamma(2p)/(Gamma(p)|sigma|^p) (Bernoulli), against e^{-|sigma|/sqrt 2}: the log of the
          ratio rises in |sigma| past 0.57 and is positive at pi sqrt 2 (paper; printed: the smallest margin).
@@ -240,7 +242,7 @@ if __name__ == "__main__":
     print("  smallest (i): %.4f   smallest (ii): %.4f   largest sigma*: %.3f" % (min(r[1] for r in rows), min(r[2] for r in rows), max(r[3] for r in rows)))
     print("  past the golden ratio: " + "  ".join("p %.2f: (i) %.3g (ii) %.3g" % ((p,) + pointwise_facts(p)[:2]) for p in (1.7, 1.8, 2.0)))
     print("CF8  (i): the turn and stretch facts hold on the grid: " + "  ".join("p %.2f %s" % (p, turn_stretch_ok(p)) for p in (1.01, 1.1, 1.3, 1.6)))
-    print("     (i) by hand up to p = %.4f" % (1 + mp.findroot(lambda d: (1 - d*d/mp.pi)*(1 - d*d*(1 + d)**2*mp.pi**2/8) - d*(1 + d)**2, 0.3)))
+    print("     (i) by hand up to p = %.5f" % (1 + mp.findroot(lambda d: (1 - d*d/mp.pi)*(1 - d*d*(1 + d)**2*mp.pi**2/8) - d*(1 + d)**2, 0.3)))
     T = [mp.mpf(10)**(mp.mpf(e)/40) for e in range(-320, 321)]
     print("     (ii) leading part: smallest (H2 - 0.218 sin^2 beta)/sin^2 beta on the grid %.4f" % min((H2(x) - (1 + mp.log(mp.pi/2) - mp.pi**2/8)*x*x/(1 + x*x))/(x*x/(1 + x*x)) for x in T))
     print("     (ii) elementary bound G / (delta^2 t^2/(1 + t)), smallest over t: " + "  ".join("p %.4g: %.3f" % (p, min(G_elem(x, p)/((p - 1)**2*x*x/(1 + x)) for x in T)) for p in (1.001, 1.01, 1.05, 1.08, 1.2, 1.3, 1.4)))
@@ -249,10 +251,10 @@ if __name__ == "__main__":
     for p in (1.01, 1.1, 1.2):
         print("     p %.2f: smallest (H - delta^2 K) and K, each over delta^2 t^2/(1 + t) or t^2/(1 + t): %.4f  %.4f" % (p, min((H_exact(x, p) - (p - 1)**2*K_elem(x, p))/((p - 1)**2*x*x/(1 + x)) for x in T), min(K_elem(x, p)/(x*x/(1 + x)) for x in T)))
     sup = max(mp.sqrt(p)/r*(ray_norm('N', p, r, e)/mp.mpf('0.72') + ray_norm('F', p, r, e)/mp.mpf('0.80')) for p in (1.01, 1.1, 1.2) for r in (mp.pi, 5, 10, 50) for e in (0, mp.pi/8, mp.pi/4))
-    print("CF10 sup |g'| bound over p <= 1.2, |sigma| >= pi, eta <= pi/4: %.4f (needs < %.4f)" % (sup, 2*mp.sqrt(2)/mp.pi))
+    print("CF10 sup |Lambda'| bound over p <= 1.2, |sigma| >= pi, eta <= pi/4: %.4f (needs < %.4f)" % (sup, 2*mp.sqrt(2)/mp.pi))
     P = mp.mpf('1.2'); d = P - 1
     print("     eta >= pi/4 at p = 1.2: smallest margin over |sigma| >= pi sqrt 2: %.4f" % min(mp.mpf('0.72')*(mp.pi/s)**(2*d) - P**(-d)*mp.exp(-s/mp.sqrt(2))*(1 + d*mp.gamma(2*P)/(mp.gamma(P)*s**P)) for s in [mp.pi*mp.sqrt(2)*mp.mpf('1.05')**i for i in range(120)]))
     lo = -(P*mp.log(mp.cos(mp.pi/4)) + mp.log(mp.cos(d*3*mp.pi/8))); Ac = (1 + mp.sqrt(2))*P; cc = 2*d*Ac; r = mp.pi
     Mo = lambda k: (r/(r - cc))**P*mp.gamma(P + k)/(mp.gamma(P)*(r - cc)**k); Et = lambda q: mp.gamma(P + q)/(mp.gamma(P)*r**q)
     nN = mp.sqrt(d**2*mp.exp(2*d*lo)*(Ac*Ac*Mo(2) + 2*Ac*lo*Mo(1) + lo*lo*Mo(0))); nF = mp.sqrt(d**2*4*(Et(2*P) + 2*d*Et(3*P))*mp.exp(d*mp.pi))
-    print("     by hand at p = 1.2, |sigma| = pi: norms %.3f and %.3f, |n| >= %.4f, |phi| >= %.4f, so |g'| <= %.3f" % (nN, nF, mp.exp(-d*lo)*mp.cos(d*P*3*mp.pi/4), mp.cos(d*mp.pi/2), mp.sqrt(P)/r*(nN/(mp.exp(-d*lo)*mp.cos(d*P*3*mp.pi/4)) + nF/mp.cos(d*mp.pi/2))))
+    print("     by hand at p = 1.2, |sigma| = pi: norms %.3f and %.3f, |n| >= %.4f, |phi| >= %.4f, so |Lambda'| <= %.3f" % (nN, nF, mp.exp(-d*lo)*mp.cos(d*P*3*mp.pi/4), mp.cos(d*mp.pi/2), mp.sqrt(P)/r*(nN/(mp.exp(-d*lo)*mp.cos(d*P*3*mp.pi/4)) + nF/mp.cos(d*mp.pi/2))))
