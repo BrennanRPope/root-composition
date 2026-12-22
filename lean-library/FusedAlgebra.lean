@@ -190,6 +190,7 @@ import FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting
 import FusedAlgebra.Topics.Lean_0_3_2__Pi
 import FusedAlgebra.Topics.Lean_7_2_1__Calculus
 import FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra
+import FusedAlgebra.Topics.Lean_7_1_1__SquareRootOfMinusOne
 import FusedAlgebra.Topics.Lean_7_2_8__Statistics
 import FusedAlgebra.Topics.Lean_6_2_3__NSContinuum
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
@@ -198,6 +199,7 @@ import FusedAlgebra.Topics.Lean_4_2_4_4__SpinningRiver
 import FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse
 import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
 import FusedAlgebra.Topics.Lean_7_1_2__DialSweep
+import FusedAlgebra.Topics.Lean_7_1_2__SquareTables
 import FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots
@@ -208,8 +210,12 @@ import FusedAlgebra.Topics.Lean_6_2_2__NavierStokes
 import FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise
 import FusedAlgebra.Topics.Lean_8_4_3__Rulecraft
 import FusedAlgebra.Topics.Lean_2_1_1__CubeCorners
+import FusedAlgebra.Topics.Lean_1_3_3__TwoBaseLetters
+import FusedAlgebra.Topics.Lean_1_3_3__SlopeWords
+import FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle
 import FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts
 import FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane
+import FusedAlgebra.Topics.Toric.Lean_2_1_1__PointCounts
 import FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs
 import FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson
 import FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne
