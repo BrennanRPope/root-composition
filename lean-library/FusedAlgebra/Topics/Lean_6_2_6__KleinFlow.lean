@@ -40,9 +40,9 @@ theorem sum_comp_eq_zero_of_odd (double : ∀ r : R, r + r = 0 → r = 0) {α : 
     sumL (xs.map fun x => F (f x)) = 0 := by
   -- the sign-reversing recipe of yield chain zero by undoing permutation, on dial 0
   rw [← Moves.LevelSets.chain_zero_eq_sumL]
-  exact Moves.LevelSets.yield_chain_zero_by_undoing_permutation 0
-    (fun r hr => double r (by rwa [circK_weight_zero] at hr)) xs σ hσ (fun x => F (f x))
-    (fun x => by show circK 0 (F (f x)) (F (f (σ x))) = 0; rw [circK_weight_zero, h, hF]; constructive_ring)
+  exact Moves.LevelSets.yield_chain_zero_by_undoing_permutation 0 xs σ hσ (fun x => F (f x))
+    (fun x _ => by show circK 0 (F (f x)) (F (f (σ x))) = 0; rw [circK_weight_zero, h, hF]; constructive_ring)
+    (fun hr => double _ (by rwa [circK_weight_zero] at hr))
 
 /-- **A sweeping flow (U, V) survives the flip of y exactly when V = 0**: one steady sweep on the Klein bottle, against two
     on a torus. -/

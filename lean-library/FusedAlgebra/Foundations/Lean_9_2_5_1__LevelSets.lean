@@ -282,40 +282,44 @@ theorem chain_map_zero (k : R) {α : Type} (xs : List α) : chain k (xs.map fun 
 /-- **yield chain zero by undoing permutation** (candidate move, query level; a flow move).
 
     Plain words: compose the values, then compose them again after a reshuffle that turns each into its undo. The
-    points are the same, so the total composed with itself is nothing; when the only number whose composite with itself
-    is nothing is zero, the total is zero.
+    points are the same, so the total composed with itself is nothing; when the total composed with itself being
+    nothing forces the total to be zero, the total is zero.
 
-    Formal: if σ permutes the points xs and f(x) ∘ₖ f(σx) = 0 for every x, then chain k (f over xs) = 0, on any dial k,
-    in a commutative semiring where r ∘ₖ r = 0 forces r = 0. With T the chain: reordering gives
-    T ∘ₖ T = chain of (f(x) ∘ₖ f(σx)) = 0, so T·(2 + k·T) = 0. The hypothesis on r is needed: one point, σ the
+    Formal: if σ permutes the points xs and f(x) ∘ₖ f(σx) = 0 for every x in xs, then T = chain k (f over xs) = 0, on
+    any dial k, in a commutative semiring, given that T ∘ₖ T = 0 forces T = 0. Reordering gives
+    T ∘ₖ T = chain of (f(x) ∘ₖ f(σx)) = 0, and T ∘ₖ T = T·(2 + k·T). The condition on T is needed: one point, σ the
     identity, value −1 on dial 2 gives (−1) ∘₂ (−1) = 0 with T = −1.
 
     A flow move: freedom of order (`chain_perm`), the pairing of two chains (`chain_map_compose`), the chain of zeros
-    (`chain_map_zero`), then the hypothesis on r.
+    (`chain_map_zero`), then the condition on T.
 
     Shape: the reshuffle lays each point on a partner holding its undo, and each pair composes to nothing.
 
-    Settings: dial 0, where the undo is the negative and r + r = 0 forcing r = 0 is the hypothesis (a sign-reversing
-    permutation, the recipe below). In an ordered field with 1 + k·T above zero, 2 + k·T is above zero too, so
-    T·(2 + k·T) = 0 forces T = 0; that is a statement about T, not about every r, so it is not a setting of this
-    move's hypothesis as written.
+    Settings of the condition on T: dial 0, in a ring where r + r = 0 forces r = 0; any dial in an ordered field, when
+    every slope 1 + k·f(x) is above zero (`chain_self_compose_zero_forces_zero_of_slopes_pos`: the chain's slope
+    1 + k·T is their product, so 2 + k·T is above zero too).
 
     Familiar terms: a sign-reversing involution (combinatorics); an odd function over a symmetric range (calculus);
-    cancellation by symmetry (physics). Mathlib: `Finset.sum_involution`.
+    cancellation by symmetry (physics); paired inverses in a group (algebra). Mathlib: `Finset.sum_involution`,
+    `Finset.prod_involution`.
 
     Recipes (special cases kept here, not as moves of their own):
     - A sign-reversing permutation: dial 0, f(σx) = −f(x), in a commutative ring where r + r = 0 forces r = 0; the sum
       is the chain on dial 0 (`chain_zero_eq_sumL`). Used for the spin of a flow on a Klein bottle, page 6.2.6
-      (`sum_comp_eq_zero_of_odd`). Was the move yield total zero by sign-reversing permutation. -/
-theorem yield_chain_zero_by_undoing_permutation (k : R) (undo : ∀ r : R, circK k r r = 0 → r = 0) {α : Type}
-    (xs : List α) (σ : α → α) (hσ : (xs.map σ).Perm xs) (f : α → R) (h : ∀ x, circK k (f x) (f (σ x)) = 0) :
+      (`sum_comp_eq_zero_of_odd`). Was the move yield total zero by sign-reversing permutation.
+    - Undo pairs on any dial with slopes above zero: the condition on T from
+      `chain_self_compose_zero_forces_zero_of_slopes_pos`. On dial 1, 1 and −1/2 undo each other (slopes 2 and 1/2),
+      so their chain is 0. -/
+theorem yield_chain_zero_by_undoing_permutation (k : R) {α : Type} (xs : List α) (σ : α → α)
+    (hσ : (xs.map σ).Perm xs) (f : α → R) (h : ∀ x ∈ xs, circK k (f x) (f (σ x)) = 0)
+    (undo : circK k (chain k (xs.map f)) (chain k (xs.map f)) = 0 → chain k (xs.map f) = 0) :
     chain k (xs.map f) = 0 := by
   apply undo
   have e : chain k (xs.map f) = chain k (xs.map fun x => f (σ x)) := by
     rw [show (xs.map fun x => f (σ x)) = (xs.map σ).map f by rw [List.map_map]; rfl]
     exact (chain_perm k (hσ.map f)).symm
   conv => lhs; arg 3; rw [e]
-  rw [chain_map_compose, show (fun x => circK k (f x) (f (σ x))) = (fun _ => (0 : R)) from funext h, chain_map_zero]
+  rw [chain_map_compose, List.map_congr_left h, chain_map_zero]
 
 /-- A sum is the chain on dial 0. -/
 theorem chain_zero_eq_sumL : ∀ l : List R, chain 0 l = sumL l
@@ -421,6 +425,35 @@ theorem yield_chain_equal_by_levelwise_composition (k : R) (key : α → κ) (va
   rfl
 
 end Totals
+
+section TotalsOrdered
+variable {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K]
+  [Lean.Grind.OrderedRing K] [DecidableLE K]
+attribute [local instance] OrderedFieldFacts.decEqOfDecLE
+
+/-- The slope of a chain is the product of its links' slopes, so it is above zero when each of theirs is. -/
+theorem chain_slope_pos (k : K) : ∀ l : List K, (∀ x ∈ l, 0 < 1 + k * x) → 0 < 1 + k * chain k l
+  | [], _ => by show (0 : K) < 1 + k * 0; constructive_linarith
+  | a :: l, h => by
+    have ha := h a (List.mem_cons_self ..)
+    have hl := chain_slope_pos k l (fun x hx => h x (List.mem_cons_of_mem a hx))
+    have e : 1 + k * circK k a (chain k l) = (1 + k * a) * (1 + k * chain k l) := by unfold circK; constructive_ring
+    show 0 < 1 + k * circK k a (chain k l)
+    rw [e]; exact yield_product_keeps_sign_above_zero .strict ha hl
+
+/-- **The condition on the total, from slopes above zero**: if 1 + k·x is above zero for every x in l, then the
+    chain T of l composed with itself is nothing only when T = 0. T ∘ₖ T = T·(2 + k·T), and 2 + k·T = 1 + (1 + k·T) is
+    above zero (`chain_slope_pos`). The ordered setting of yield chain zero by undoing permutation. -/
+theorem chain_self_compose_zero_forces_zero_of_slopes_pos (k : K) (l : List K) (h : ∀ x ∈ l, 0 < 1 + k * x) :
+    circK k (chain k l) (chain k l) = 0 → chain k l = 0 := by
+  intro hT
+  have p := chain_slope_pos k l h
+  have e : chain k l * (2 + k * chain k l) = 0 := by rw [← hT]; unfold circK; constructive_ring
+  rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero e with z | z
+  · exact z
+  · exact absurd z (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
+
+end TotalsOrdered
 
 /-! ## Examples: a 5 × 5 grid of whole-number points, sliced into circles and rays, and glued back -/
 

@@ -656,13 +656,26 @@ example (W : Moves.Limits.WatsonError.LaplaceExpansionSetting Moves.Fraction)
   Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
     (Moves.Limits.WatsonError.LaplaceExpansionSetting.remainder hF)
 
--- move: yield chain zero by undoing permutation | query | candidate | Moves.LevelSets.yield_chain_zero_by_undoing_permutation
+-- move: yield chain zero by undoing permutation | query | candidate | Moves.LevelSets.yield_chain_zero_by_undoing_permutation, Moves.LevelSets.chain_self_compose_zero_forces_zero_of_slopes_pos
 -- Example (recipe, a sign-reversing permutation on dial 0): 1, 2, −1, −2 with x ↦ −x, which swaps the two halves of
 -- the list: the total is 0.
 example : chain 0 ([1, 2, -1, -2].map fun x : Moves.Fraction => x) = 0 :=
-  Moves.LevelSets.yield_chain_zero_by_undoing_permutation 0
-    (fun r h => by rw [CircleOp.circK_weight_zero] at h; constructive_linarith) [1, 2, -1, -2] (fun x => -x)
+  Moves.LevelSets.yield_chain_zero_by_undoing_permutation 0 [1, 2, -1, -2] (fun x => -x)
     (List.perm_append_comm (l₁ := [(-1 : Moves.Fraction), -2]) (l₂ := [1, 2])) (fun x => x)
-    fun x => by rw [CircleOp.circK_weight_zero]; constructive_ring
+    (fun x _ => by rw [CircleOp.circK_weight_zero]; constructive_ring)
+    (fun h => by rw [CircleOp.circK_weight_zero] at h; constructive_linarith)
+-- Example (recipe, undo pairs on dial 1 with slopes above zero): 1 and −1/2 undo each other, 1 − 1/2 − 1/2 = 0,
+-- with slopes 2 and 1/2; the reshuffle x ↦ 1/2 − x swaps them, so their chain is 0.
+example : chain 1 ([1, -1 / 2].map fun x : Moves.Fraction => x) = 0 :=
+  Moves.LevelSets.yield_chain_zero_by_undoing_permutation 1 [1, -1 / 2] (fun x => 1 / 2 - x)
+    (by decide +kernel) (fun x => x)
+    (fun x hx => by
+      rcases List.mem_cons.mp hx with rfl | hx
+      · decide +kernel
+      · rw [List.mem_singleton.mp hx]; decide +kernel)
+    (Moves.LevelSets.chain_self_compose_zero_forces_zero_of_slopes_pos 1 _ (fun x hx => by
+      rcases List.mem_cons.mp hx with rfl | hx
+      · decide +kernel
+      · rw [List.mem_singleton.mp hx]; decide +kernel))
 
 end Moves.Examples
