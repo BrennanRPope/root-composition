@@ -1,0 +1,172 @@
+# Area and volume as layers of a composition
+
+**Tree [9.2.5.9.1-W](../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.9 The core · Lean: `Lean_9_2_5_9_1__LayerRecord.lean`
+
+> **Names:** some words on this page (layer, face, box, length, step, turn) also mean something else in standard math,
+> physics or computing. [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
+
+## What this is
+
+A small core for area, resting on the operation. It says where area comes from, gives an object that keeps length, area
+and volume side by side, and proposes three moves on it. Status: working; built and checked, with no `sorry`, no axiom of
+choice and no real numbers. The moves are candidates, and every name here is provisional. Parent: [9.2.5.9 The
+core](../README.md). Lean:
+[`Lean_9_2_5_9_1__LayerRecord.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_9_1__LayerRecord.lean).
+
+## The answer
+
+**Area is made by composing.** One step has length and nothing else. Compose two steps in different directions and the
+operation's cross term, k·a·b, is the rectangle between them. Compose three and k²·a·b·c is the box. In general a chain of
+n steps holds nothing for more than n directions, and for n directions it holds k^(n−1) times the product of its sides. One
+formula covers every dimension.
+
+![One step has only length; two composed steps make a rectangle; three make a box](figures/grow.png)
+
+**What this shows, and what it assumes.** The product of two numbers is already in the operation's definition,
+a ∘ₖ b = a + b + k·a·b, so "2 times 3 is 6" is put in, not derived. What is derived is *where* it lands: no step carries an
+area, every area in a chain comes from a pair of steps, and its size, its sign and its dependence on order all follow from
+composing. Keeping two directions apart is a choice of numbers to compose (words that remember their order), not a new
+operation.
+
+## What you can build: the record of a chain of steps
+
+A step is so much of each direction. Give the operation a product that keeps directions apart, so that across-then-up and
+up-then-across go in different places, and run it along the steps. The result is a **layer record**, read by words of
+directions:
+
+| Read it at | Lean | Holds | When you compose a, then b |
+|---|---|---|---|
+| one direction i | `length i` | how far the chain goes along i | lengths add |
+| two, i then j | `face i j` | the rectangles "some i, later some j" | faces add, plus k·(length i of a)·(length j of b) |
+| three, h, i, j | `box h i j` | the boxes "some h, later i, later j" | boxes add, plus k·(a length by a face, and a face by a length) |
+| any word | `entry` | the layer of that many directions | every way to cut the word between a and b |
+
+Nothing is subtracted to isolate the area: the lengths, faces and volume all stay, each in its place.
+
+### Which record to carry, and what each one remembers
+
+| Record | Remembers | Forgets |
+|---|---|---|
+| **a number, dial fixed** | the product of the slopes 1 + k·a, and nothing else (`chain_eq_iff_product_of_slopes_eq`, for a dial with an inverse) | which layer anything was in: on dial 1, a 1 by 1 square and a bare length of 3 both total 3 |
+| **a number, dial left open** | every layer: the coefficient of qⁿ is the sum of all products of n + 1 sides (`coeff_chain_open_dial_equal_esymm`) | the order of the sides (`esymm_perm`), and which direction each side was |
+| **lengths and signed area** | where the chain ends, and the area it turned through | anything the two regions share: the corner each slanted step cuts, and all volume |
+| **the layer record** (proposed) | every layer, every direction, and the order | a step of nothing (`chainOfSteps_zero_step`), and the order of two neighbouring steps along one line (`steps_commute_iff`); whether that is all is not proved here |
+
+The core should carry the layer record. The other three are readings of it: use one direction and it is the open dial's
+list (`iteratedSum_one_direction`); subtract opposite faces and it is the signed area.
+
+## What is true of it: three moves
+
+| Working name | Move | Says | In calculus |
+|---|---|---|---|
+| **grow** | yield layer of chain of steps equal dial power times iterated sum | each layer is made by composing: pick one step per direction, in order, multiply, add up | area as a sum of boxes |
+| **fill** | yield opposite faces and step corners equal product of lengths | the region under a walk, the region beside it and the small corners fill the rectangle | integration by parts |
+| **turn** | yield commutator of records equal cross product of lengths | swap the order and what is left is the signed area between | the area round a loop |
+
+![Left, a staircase splits its rectangle into the region under it and the region beside it. Right, two displacements taken in either order span a parallelogram](figures/fill-and-turn.png)
+
+| Step | Equation | Shape |
+|---|---|---|
+| compose | face(a ∘ₖ b) = face a + face b + k·aᵢ·bⱼ | put b's picture at the end of a's; one new rectangle opens, a's width by b's height |
+| fill | faceᵢⱼ + faceⱼᵢ + k·Σ vᵢvⱼ = k·lengthᵢ·lengthⱼ | the walk cuts its rectangle in two; a slanted step also cuts a small corner |
+| turn | faceᵢⱼ(a ∘ₖ b) − faceᵢⱼ(b ∘ₖ a) = k·(aᵢbⱼ − bᵢaⱼ) | the two orders are the two ways round a parallelogram |
+
+Regroup, carry and collapse still do the walking. Cutting a chain anywhere is `chainOfSteps_append`. Fill is carry with one
+named relation, "these pieces fill the rectangle". Collapse gives the lengths, and its closed-loop reading removes the
+starting corner from the area round a loop. Carry was stated for one dial's chain; it never used any property of the
+operation, so it now has a form for any two operations (`CompatibleRelation.fold`), and the chain's own statement is unchanged.
+
+## Area calculations as readings of the record
+
+- **Under a curve.** Walk through the points of the curve. The face "up, then across" is height so far times the next bit
+  of width, added up: the left sum (`face_chainThroughCorners`).
+- **By parts.** Fill, on corners: the two left sums and the small corners make the whole rectangle
+  (`areas_beside_chainThroughCorners_fill_rectangle`).
+- **Round a loop.** For a closed walk with any number of corners, one face less the other is the sum of the corners' cross
+  products, twice the area enclosed (`twiceSignedArea_of_closed_chain_equal_successive_cross_products`). Pages
+  [3.1](../../../../3__quantum/3_1__why-i/README.md) and [3.4.2](../../../../3__quantum/3_4_2__quantum-action/README.md)
+  expand the case of three steps, a triangle and a quadrilateral by hand; those are its smallest settings.
+
+## One area proof, before and after
+
+*The area under y = x from 0 to 1 is one half* ([page 9.2.5.4.14](../../9_2_5_4__limits/9_2_5_4_14__integral/README.md)).
+Before, it guessed the antiderivative x²/2 and checked by algebra how well it fits each box:
+
+```lean
+have h := yield_area_equal_by_antiderivative_of_fraction_curve … (fun x => x * x / 2) (M := 1 / 2) …
+  -- then 12 lines of algebra comparing x²/2 with x·(y − x) on a box
+```
+
+After, the picture is the proof. A staircase of equal steps has as much under it as beside it, and with the small squares on
+the diagonal they fill the square:
+
+```lean
+theorem two_leftSum_x_add_boxWidth (n : Nat) : 2 * leftSum (fun x : α => x) 0 1 n + boxWidth 0 1 n = 1
+```
+
+![A unit square with 4, 8 and 16 steps up the diagonal: equal regions under and beside, and squares on the diagonal that shrink away](figures/half-square.png)
+
+So the left sum is known exactly at every step, not only bounded, and the width halves away. The theorem's name and
+statement are unchanged. It isn't shorter: the final proof drops from 18 lines to 10, but the filling lemma takes about 20,
+most of it matching the integral page's way of writing its boxes.
+
+## What didn't work, or didn't get better
+
+- **Adding moves of the plane leaves no area.** Plain shifts of a plane commute exactly, so the order of two of them leaves
+  nothing. The area needs a place of its own to go, which is what the record's second layer is.
+- **The commutator of affine maps is not enough on its own.** Read a step (x, y) as the affine map with slope 1 + k·x and
+  intercept y. For two steps the commutator leaves exactly the record's number (`affine_commutator_eq_record_commutator`).
+  For a longer walk it doesn't: round a unit square on dial 1 the four slopes multiply to 0, so the total is not even a
+  shift, while the record still holds the area. Affine maps mix the higher layers into one intercept.
+- **One new rectangle as dial 1 less dial 0.** a ∘₁ b − a ∘₀ b = a·b is true, but it throws away the lengths, and it is the
+  definition read back.
+- **Splitting an area at a point** is `chainOfSteps_append`, but the integral page's version is already a few short lines on
+  plain sums, and moving it would add a starting height to carry. By hand only; left as it is.
+- **Most of an area proof is still estimates.** This core gives exact statements at each step. The limit moves still do the
+  rest, and nothing here shortens them.
+
+**Between the two leads, the cross term is the starting point and the commutator is a consequence.** Turn follows from the
+compose rule in one line; the compose rule can't be recovered from the commutator, which sees only the difference of two
+opposite faces and never the two themselves.
+
+## Assumptions
+
+- Grow and fill ask for a commutative semiring: adding and multiplying, no subtraction and no order. Turn and the readings
+  through corners ask for a commutative ring.
+- A record holds nothing for the empty word (a field of the structure).
+- `chain_eq_iff_product_of_slopes_eq` asks for a dial with an inverse.
+- Read "area" for a face only when the steps' directions are at right angles, or as a signed area in the coordinates given.
+- Nothing on this page is checked only numerically. The comparison with intrinsic volumes below is by hand.
+
+## Known vs new
+
+- **Known: all the mathematics.** The layer record is an *iterated-sums signature*, the discrete form of a *path signature*;
+  that joining walks composes records is Chen's property, and fill is the quasi-shuffle relation in degree two (summation by
+  parts). Turn is the commutator of the Heisenberg group, and the loop reading is the shoelace formula. The open dial's
+  coefficients are the elementary symmetric polynomials. That a smooth path's signature determines it up to retracing is a
+  theorem of Hambly and Lyons; it is about paths, and is not used or proved here.
+- **Known, and checked by hand only: boxes and thickening.** For a box, layer n of the open dial is its n-th *intrinsic
+  volume*: all lengths, all faces, then the volume. The slope 1 + k·(chain) is a *Steiner formula* for a box thickened by a
+  box: with r = 1/k, rⁿ·∏(1 + k·aᵢ) = ∏(r + aᵢ). Thickening by a ball instead brings in the volumes of balls, so curved
+  edges would need π as a number of this library. That is a lead, not a result.
+- **Ours:** reading these as one composition on any dial, with the dial's power marking the dimension; the statement of what
+  each record forgets; and this arrangement as three moves next to regroup, carry and collapse. An arrangement of known
+  mathematics, not new mathematics.
+
+## Next steps
+
+- **The area under x² from the volume layer.** Three equal regions of a cube, one for each direction that comes last, would
+  give one third the way two halves of a square give one half here.
+- **Substitution and swapping the order of two areas**, as facts about a record under a change of directions.
+- **Closed walks on a grid**, where the enclosed area is a sum of unit squares: the discrete Green's theorem.
+
+## Sources
+
+- K.-T. Chen, "Integration of paths, geometric invariants and a generalized Baker–Hausdorff formula", *Annals of
+  Mathematics* 65 (1957), 163–178 (from memory).
+- J. Diehl, K. Ebrahimi-Fard and N. Tapia, "Time-warping invariants of multidimensional time series", *Acta Applicandae
+  Mathematicae* 170 (2020): the iterated-sums signature, its quasi-shuffle relation and Chen property.
+  https://arxiv.org/abs/1906.05823
+- B. Hambly and T. Lyons, "Uniqueness for the signature of a path of bounded variation and the reduced path group", *Annals
+  of Mathematics* 171 (2010). https://arxiv.org/abs/math/0507536
+- D. Klain and G.-C. Rota, *Introduction to Geometric Probability* (1997), for intrinsic volumes (from memory).

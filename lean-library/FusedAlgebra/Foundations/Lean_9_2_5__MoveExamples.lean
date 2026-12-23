@@ -23,6 +23,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5__TryMoves
@@ -699,5 +700,23 @@ example : chain 1 ([1, -1 / 2].map fun x : Moves.Fraction => x) = 0 :=
       rcases List.mem_cons.mp hx with rfl | hx
       · decide +kernel
       · rw [List.mem_singleton.mp hx]; decide +kernel))
+
+-- move: yield layer of chain of steps equal dial power times iterated sum | query | candidate | Moves.Layers.yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, def:Moves.Layers.iteratedSum
+example (k : Int) (u v : Bool → Int) : (Moves.Layers.chainOfSteps k [u, v]).face false true = k * (u false * v true) := by
+  refine (Moves.Layers.yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum k [u, v] false [true]).trans ?_
+  show k ^ (0 + 1) * ((0 + v false * 0) + u false * (0 + v true * 1)) = _
+  rw [Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_zero]; constructive_ring
+
+-- move: yield opposite faces and step corners equal product of lengths | query | candidate | Moves.Layers.yield_opposite_faces_and_step_corners_equal_product_of_lengths, def:Moves.Layers.fillsRectangle
+example (k : Int) (l : List (Bool → Int)) : (Moves.Layers.chainOfSteps k l).face false true
+    + (Moves.Layers.chainOfSteps k l).face true false + k * chain 0 (l.map fun v => v false * v true)
+    = k * ((Moves.Layers.chainOfSteps k l).length false * (Moves.Layers.chainOfSteps k l).length true) :=
+  Moves.Layers.yield_opposite_faces_and_step_corners_equal_product_of_lengths k l false true
+
+-- move: yield commutator of records equal cross product of lengths | query | candidate | Moves.Layers.yield_commutator_of_records_equal_cross_product_of_lengths, def:Moves.Layers.LayerRecord
+example (k : Int) (a b : Moves.Layers.LayerRecord Int Bool) :
+    (Moves.Layers.LayerRecord.compose k a b).face false true - (Moves.Layers.LayerRecord.compose k b a).face false true
+      = k * cross (a.length false, a.length true) (b.length false, b.length true) :=
+  Moves.Layers.yield_commutator_of_records_equal_cross_product_of_lengths k a b false true
 
 end Moves.Examples

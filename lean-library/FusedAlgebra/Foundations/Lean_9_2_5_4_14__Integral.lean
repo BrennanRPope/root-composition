@@ -23,6 +23,7 @@
 
 import FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord
 
 namespace Moves.Limits.Integral
 
@@ -225,7 +226,7 @@ theorem leftSum_holds {f : α → α} {a b L : α} (hab : a ≤ b) (hL : 0 ≤ L
     Familiar name: the fundamental theorem of calculus (second part, Newton and Leibniz); the discrete form by the
     operation is `ftc` on page 7.2.1. Mathlib: `intervalIntegral.integral_eq_sub_of_hasDerivAt`.
 
-    Example: `area_under_x_from_zero_to_one` (F = x²/2). -/
+    Example: `area_under_sq_from_zero_to_one` (F = x³/3). -/
 theorem yield_area_equal_by_antiderivative_of_fraction_curve {f : α → α} {a b L : α} (hab : a ≤ b) (hL : 0 ≤ L)
     (hf : SlopeBound f a b L) (F : α → α) {M : α} (hM : 0 ≤ M)
     (hF : ∀ x y, a ≤ x → x ≤ y → y ≤ b →
@@ -295,27 +296,44 @@ theorem slope_sq_zero_one : SlopeBound (fun x : α => x * x) 0 1 2 := by
   show y * y - x * x ≤ 2 * (y - x) ∧ x * x - y * y ≤ 2 * (y - x)
   constructor <;> constructive_linarith
 
+/-- **A staircase up the diagonal fills the unit square**: the boxes under it, as many beside it, and one small square per
+    step. So twice the left sum of the curve x, plus one box width, is 1, exactly, at every step n. Read off
+    `Layers.areas_beside_chainThroughCorners_fill_rectangle` (page 9.2.5.9.1). -/
+theorem two_leftSum_x_add_boxWidth (n : Nat) :
+    2 * leftSum (fun x : α => x) 0 1 n + boxWidth (0 : α) 1 n = 1 := by
+  have hc := boxWidth_mul_count (0 : α) 1 n
+  have f := Layers.areas_beside_chainThroughCorners_fill_rectangle
+    (fun t (_ : Unit) => (t : α) * boxWidth (0 : α) 1 n) () () (boxCount n)
+  have under : ∀ k, k < boxCount n → ((k : α) * boxWidth (0 : α) 1 n - ((0 : Nat) : α) * boxWidth 0 1 n)
+      * (((k + 1 : Nat) : α) * boxWidth 0 1 n - (k : α) * boxWidth 0 1 n) = boxWidth 0 1 n * boxPoint 0 1 n k := fun k _ => by
+    rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one, Semiring.natCast_zero]; unfold boxPoint; constructive_ring
+  have corner : ∀ k, k < boxCount n → (((k + 1 : Nat) : α) * boxWidth (0 : α) 1 n - (k : α) * boxWidth 0 1 n)
+      * (((k + 1 : Nat) : α) * boxWidth 0 1 n - (k : α) * boxWidth 0 1 n) = boxWidth 0 1 n * boxWidth 0 1 n := fun k _ => by
+    rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one]; constructive_ring
+  rw [rsum_congr _ under, rsum_congr _ corner, rsum_const, Semiring.natCast_zero] at f
+  have s : leftSum (fun x : α => x) 0 1 n = rsum (fun k => boxWidth (0 : α) 1 n * boxPoint 0 1 n k) (boxCount n) := rfl
+  rw [← s] at f
+  generalize leftSum (fun x : α => x) 0 1 n = s at f ⊢
+  generalize boxWidth (0 : α) 1 n = w at hc f ⊢
+  generalize ((boxCount n : Nat) : α) = N at hc f ⊢
+  calc 2 * s + w = s + s + N * (w * w) + w * (1 - w * N) := by constructive_ring
+    _ = (w * N) * (w * N) + w * (1 - w * N) := by rw [f]; constructive_ring
+    _ = 1 := by rw [hc]; constructive_ring
+
 end Generic
 
-/-- **The area under x from 0 to 1 is 1/2.** -/
+/-- **The area under x from 0 to 1 is 1/2.** The staircase's boxes are half of the square, less half a box width, and the
+    width halves away. No antiderivative is guessed. -/
 theorem area_under_x_from_zero_to_one :
     areaUnder (fun x : Fraction => x) 0 1 1 (by decide +kernel) (by decide +kernel) slope_x_zero_one ≈ ofRat (1 / 2 : Fraction) := by
-  have h := yield_area_equal_by_antiderivative_of_fraction_curve (by decide +kernel) (by decide +kernel) (slope_x_zero_one (α := Fraction)) (fun x => x * x / 2)
-    (M := 1 / 2) (by decide +kernel) (by
-      intro x y _ hxy _
-      have hd : (0 : Fraction) ≤ y - x := by constructive_linarith
-      have d : y * y / 2 - x * x / 2 - x * (y - x) - 1 / 2 * (y - x) * (y - x) = (1 - 2 * 2⁻¹) * (x * x - x * y) := by
-        simp only [OrderedFieldFacts.div_def]; constructive_ring
-      rw [OrderedFieldFacts.mul_inv_cancel (2 : Fraction) (by decide +kernel)] at d
-      have z : (1 - 1 : Fraction) * (x * x - x * y) = 0 := by constructive_ring
-      have hA : (0 : Fraction) ≤ 1 / 2 * (y - x) * (y - x) :=
-        yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak (by decide +kernel) hd) hd
-      show y * y / 2 - x * x / 2 - x * (y - x) ≤ 1 / 2 * (y - x) * (y - x) ∧
-        -(1 / 2 * (y - x) * (y - x)) ≤ y * y / 2 - x * x / 2 - x * (y - x)
-      constructor <;> constructive_linarith)
-  exact equal_trans h (by
-    have : (fun x : Fraction => x * x / 2) 1 - (fun x : Fraction => x * x / 2) 0 = 1 / 2 := by decide +kernel
-    rw [this]; exact equal_refl _)
+  apply yield_equal_by_close_points_at_every_step
+  intro n ε hε
+  obtain ⟨m, hm⟩ := halving_to_zero (boxWidth (0 : Fraction) 1) (fun j => by simp only [boxWidth]; constructive_linarith) ε hε
+  have hw := boxWidth_anti (a := (0 : Fraction)) (b := 1) (by decide +kernel) (show m ≤ n + m from Nat.le_add_left m n)
+  have h0 := boxWidth_nonneg (a := (0 : Fraction)) (b := 1) (by decide +kernel) (n + m)
+  have f := two_leftSum_x_add_boxWidth (α := Fraction) (n + m)
+  exact ⟨leftSum (fun x : Fraction => x) 0 1 (n + m), 1 / 2, leftSum_holds _ _ _ (Nat.le_add_right n m), ofRat_holds _ _,
+    by constructive_linarith, by constructive_linarith⟩
 
 /-- **The area under x² from 0 to 1 is 1/3.** -/
 theorem area_under_sq_from_zero_to_one :

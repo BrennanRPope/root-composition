@@ -80,6 +80,15 @@ def ofTest (P : A → Prop) (identity : ¬ P e) (composition : ∀ a a', P (op a
   identity := iff_false_intro identity
   composition h h' := by rw [composition, h, h']
 
+/-- **The walk along a list, for any two operations**: a relation that composing keeps, true of every pair of links, is
+    true of the two totals. Carry, below, is this on a chain; the record of a chain of steps (page 9.2.5.9.1) composes by
+    an operation that sees order, so it reads this form. Known: Mathlib `List.rel_foldr`. -/
+theorem fold (C : CompatibleRelation op e op' e') {α : Type} (f : α → A) (g : α → B) :
+    ∀ xs : List α, (∀ x ∈ xs, C.rel (f x) (g x)) → C.rel ((xs.map f).foldr op e) ((xs.map g).foldr op' e')
+  | [], _ => C.identity
+  | x :: xs, h => C.composition (h x (List.mem_cons_self ..))
+      (fold C f g xs fun y hy => h y (List.mem_cons_of_mem x hy))
+
 end CompatibleRelation
 
 section Chain
@@ -91,7 +100,7 @@ variable {R : Type} [CommSemiring R]
     Formal: for a relation C kept by ∘ₖ on one side and any operation op' on the other (`CompatibleRelation`), if
     C.rel (f x) (g x) for every x in xs, then C.rel (chain k of f over xs) (the fold of op' over g). No property of
     either operation is used, not even that brackets don't matter.
-    A flow move: one step along the list calls `CompatibleRelation.composition` once.
+    A flow move: `CompatibleRelation.fold`, the walk along a list for any two operations, read on a chain.
     Shape: two chains drawn side by side, link under link; a rung joins each pair, so a rung joins the two totals.
     Settings of the relation:
     - a map through a chain (`map_chain`): the affine map of a chain is the composition of its links' affine maps
@@ -105,11 +114,9 @@ variable {R : Type} [CommSemiring R]
     of sums and products term by term (analysis); pushing a function or a filter through an aggregate (SQL).
     Mathlib: `List.rel_foldr`; with a map, `map_list_prod`; with a property, `Submonoid.list_prod_mem`. -/
 theorem yield_chain_relation_by_stepwise_relation {k : R} {S : Type} {op' : S → S → S} {e' : S}
-    (C : CompatibleRelation (circK k) 0 op' e') {α : Type} (f : α → R) (g : α → S) :
-    ∀ xs : List α, (∀ x ∈ xs, C.rel (f x) (g x)) → C.rel (chain k (xs.map f)) ((xs.map g).foldr op' e')
-  | [], _ => C.identity
-  | x :: xs, h => C.composition (h x (List.mem_cons_self ..))
-      (yield_chain_relation_by_stepwise_relation C f g xs fun y hy => h y (List.mem_cons_of_mem x hy))
+    (C : CompatibleRelation (circK k) 0 op' e') {α : Type} (f : α → R) (g : α → S) (xs : List α)
+    (h : ∀ x ∈ xs, C.rel (f x) (g x)) : C.rel (chain k (xs.map f)) ((xs.map g).foldr op' e') :=
+  C.fold f g xs h
 
 /-- **A map goes through a chain**: the map setting of yield chain relation by stepwise relation. If f turns ∘ₖ into
     op' and 0 into e', the image of a chain is the fold of the images. -/

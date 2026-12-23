@@ -12,7 +12,7 @@ measure of dependence, not a parse of every proof.
 The register is sorted into four lists by docs/move-labels.tsv, whose last three columns this script reads and checks:
   list       core (a fact about an expression you can build), recipe (a core move with its settings filled in),
              theorem (a named fact people look up) or tool (a general step that is not about the operation)
-  about      what the move is about; for a core move, the expression: composition, chain, limit or pieces
+  about      what the move is about; for a core move, the expression: composition, chain, layers, limit or pieces
   recipe of  for a recipe, the core move it comes from
 
 Writes:
@@ -45,7 +45,7 @@ LISTS = [
     ("theorem", "Named theorems and views", "Facts people look up by name, built with the language."),
     ("tool", "General tools", "Steps any proof may need. They are not about the operation, so they sit outside the core."),
 ]
-ABOUT = ["composition", "chain", "limit", "pieces"]  # what a core move can be about, in the page's order
+ABOUT = ["composition", "chain", "layers", "limit", "pieces"]  # what a core move can be about, in the page's order
 TACTICS = {"constructive_ac": "constructive_ac", "view_as_composition_normal_form": "(view_as_composition_normal_form <;> first | constructive_ac | grind)"}
 
 

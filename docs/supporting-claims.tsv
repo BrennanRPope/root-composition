@@ -637,3 +637,6 @@ K635	Formal power series over a commutative ring form a commutative ring, with i
 K636	Twelve divides 5d³ + 7d⁵	1		
 K637	Cutting, reordering and nesting a composition of many numbers leaves the total unchanged	1		
 K638	A relation kept by one step holds along a whole list	1		
+K639	A product of n steps fills an n-dimensional box (iterated sums)	1		
+K640	Summation by parts	1		
+K641	Elementary symmetric polynomials generate ∏(1 + q·aᵢ)	1		

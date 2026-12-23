@@ -30,7 +30,7 @@ is within M·(b − a)·w of it, which shrinks to nothing. So the area is F(b) �
 | Halving moves the sum a little | `leftSum_succ_close` | the left sum at 2ⁿ⁺¹ boxes is within L(b − a)w/4 of the one at 2ⁿ boxes |
 | Later sums stay inside | `leftSum_holds` | every left sum from step n on lies inside the area's step-n bracket |
 | **yield area equal by antiderivative** (candidate move) | `yield_area_equal_by_antiderivative_of_fraction_curve` | if \|F y − F x − f x·(y − x)\| ≤ M(y − x)² on [a, b], the area under f is F(b) − F(a) |
-| Area under x from 0 to 1 | `area_under_x_from_zero_to_one` | equals 1/2 (F = x²/2) |
+| Area under x from 0 to 1 | `area_under_x_from_zero_to_one` | equals 1/2 (a staircase up the diagonal fills half the square, `two_leftSum_x_add_boxWidth`; no antiderivative, [page 9.2.5.9.1](../../9_2_5_9__core/9_2_5_9_1__area/README.md)) |
 | Area under x² from 0 to 1 | `area_under_sq_from_zero_to_one` | equals 1/3 (F = x³/3) |
 
 One argument for every curve with a slope bound, no case split. The boxes always halve, so the error bars shrink by

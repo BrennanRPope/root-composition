@@ -28,6 +28,7 @@ the chain itself in [`Lean_0_1__Base.lean`](../../../../lean-library/FusedAlgebr
 | **pieces** | a list cut by a yes-or-no test or a key, and glued back | `partition_into_level_sets`, `restrict_to_cover`, `glue_pieces` | `Piece.patch`, `Piece.localSection` |
 | **limit** | two runs of fractions closing on one number | `Bracket` | `lo`, `hi`, `narrows` |
 | **limit reached outward** | a run of numbers with a shrinking bound on what is left | `OutwardAreas` | `area`, `tail`, `settle` |
+| **layer record** | a ∘ₖ b with directions kept apart, along a chain of steps | `LayerRecord`, `chainOfSteps` ([9.2.5.9.1](9_2_5_9_1__area/README.md)) | `entry`, read as `length`, `face`, `box` |
 | **compatible relation** | a pairing that composing keeps | `CompatibleRelation` | `rel`, `identity`, `composition` |
 
 **One word for an aggregate: chain.** A sum, a running product, a power and the chance of any of several events are one
@@ -101,6 +102,12 @@ theorem yield_chain_bound_by_stepwise_bound … :=
 The statement, the name and every proof that calls it are unchanged. The two winding-number proofs (pages
 [9.2.5.1](../9_2_5_1__borrowed-operations/README.md) and [9.2.5.2](../9_2_5_2__showcase/README.md)) shortened the same way:
 each redid the closed-loop argument by hand, and now each calls it.
+
+## Area and volume
+
+[Page 9.2.5.9.1](9_2_5_9_1__area/README.md) builds area from the operation: the cross term of two composed steps is a
+rectangle, and a chain of n steps makes the n-dimensional box. Its record of a chain keeps length, area and volume side by
+side, with three candidate moves on it: grow, fill and turn.
 
 ## What didn't fit, or didn't get better
 
