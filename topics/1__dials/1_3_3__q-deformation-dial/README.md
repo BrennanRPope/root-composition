@@ -18,6 +18,12 @@ k^(m−1) as the weight-k quasi-shuffle and left this as its next test.
 
 ---
 
+**In the core library (Dec 22, 2026).** Two files hold this page's Lean without Mathlib, over any commutative ring where
+no division is needed. [Lean_1_3_3__TwoBaseLetters.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_3__TwoBaseLetters.lean) has the letter product (sections on the letters), the step-by-step state of n equal steps
+as a pair, the two bases P and Q, and the tangent line of a held base; `letter_mul` covers `q_letter_product` and the letters
+on pairs with one proof. [Lean_1_3_3__SlopeWords.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_3__SlopeWords.lean) has the word patterns of the slope proof: a word is a walk, its dual the same walk seen in the
+diagonal mirror. The two Mathlib files beside this page are the earlier versions.
+
 ## 1. Their q is our k
 
 ![Fig 1](fig1-q-is-k.png)
@@ -365,8 +371,8 @@ finite. This reading is an explanation, not a proof: sections 7 and 8 are the pr
 
 **The 1/2, three ways.** The same number appears as the Euler–Maclaurin coefficient B₁ = −1/2, as ζ(0) = −1/2, and as
 section 7's area ∫₀^∞ g with g(x) = 1/(4 sinh²(x/2)) − 1/x². These are one fact: the Mellin transform of g is
-Γ(s)ζ(s − 1) on 0 < Re s < 2 (Q8), and the area is its value at s = 1. This is classical. It is the link Brennan asked
-to take to the Riemann work, and on its own it says nothing new about the zeros.
+Γ(s)ζ(s − 1) on 0 < Re s < 2 (Q8), and the area is its value at s = 1. This is classical. It is a link to the
+Riemann work, and on its own it says nothing new about the zeros.
 
 **Checks (11/11).**
 

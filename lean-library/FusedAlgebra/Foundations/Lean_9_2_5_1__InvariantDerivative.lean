@@ -16,7 +16,7 @@
 
   On dial 1 with u = 1 + a (the slope), it is u·d/du, the Euler (theta) operator that step 1 of Tate's uniformisation
   used: the Tate curve's invariant differential pulls back to du/u = da/(1 + a)
-  (`TateDifferential.tate_euler_operator_qn`, page 7.4.2.1).
+  (`TateDifferential.scaling_derivative_on_period_curve_coefficient`, page 7.4.2.1).
 
   Candidate field (Brennan, Dec 14, 2026: "first check to see whether it could be done as a field"). It is not a new
   stored part: it is read off the existing field `Aff.slope` and the dual number's `tangent` field, and is written so

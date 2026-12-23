@@ -26,7 +26,7 @@ namespace Moves.Limits.PowerOfNumber
 
 set_option linter.unusedSectionVars false
 
-open Moves.Limits Moves.Limits.Bracket Moves.Limits.SeriesProduct Moves.Limits.CosOfNumber
+open Moves.Limits Moves.Limits.Bracket Moves.Limits.SeriesProduct Moves.Limits.CosOfNumber CircleOp.E
 
 section Generic
 open Lean.Grind

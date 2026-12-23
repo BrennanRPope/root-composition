@@ -153,4 +153,83 @@ theorem bz_b1_sixteen : (102 : K) - 38 * 16 / 3 = -302 / 3 := by constructive_ar
 theorem bz_alpha_sixteen (c : K) : -4 * c * (1 / 3) / (-302 / 3 : K) = 4 * c / 302 := by constructive_arith
 end PartJK
 
+/-! ### Parts H, N, O, P and R: one hold for every shape
+
+Each of the write-up's holds is a pull and a push that are both powers of 1/R: U = −A·xᵐ + B·xⁿ with x = 1/R and m < n. Read on
+a log ruler, where a step is a change of scale, the slope of a power is the power times its exponent, so all of the
+write-up's rest points, curvatures and leftovers are one statement (`two_power_hold`). The holds it covers:
+
+| hold | A, m | push, n | leftover, curvature |
+|---|---|---|---|
+| the circle (part H) | 6C/R*³ at m = 1 | 6 | −5, 30 (times C) |
+| the sphere with vacuum energy (part N) | 2, 4 | 9 | −10/9, 40 |
+| the wound sphere (parts O, P) | 2/a, 4 | 6 | |
+| the 10-sphere with vacuum energy, with flux (part R) | 90, 12 | 24, 30 | |
+-/
+
+section TwoPowers
+variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
+
+/-- **A pull and a push with different powers hold any shape at one size, stably.** For U = −A·xᵐ + B·xⁿ, divide by xᵐ and
+    write y = x^(n−m). On a log ruler the slope is −m·A + n·B·y and the curvature −m²·A + n²·B·y. At rest (slope 0):
+    n·(leftover) = −(n − m)·A, curvature = m·(n − m)·A, and the curvature is above 0, a minimum.
+    Plain words: the steeper push wins up close, the gentler pull wins far away, and in between is one resting size.
+    Shape: the push's line crosses the pull's from below, once. -/
+theorem two_power_hold {m n A B y : K} (hm : 0 < m) (hmn : m < n) (hA : 0 < A) (rest : -(m * A) + n * (B * y) = 0) :
+    n * (-A + B * y) = -((n - m) * A) ∧ -(m * m * A) + n * n * (B * y) = m * (n - m) * A ∧
+      0 < -(m * m * A) + n * n * (B * y) := by
+  have r : n * (B * y) = m * A := by
+    calc n * (B * y) = -(m * A) + n * (B * y) + m * A := by constructive_ring
+      _ = m * A := by rw [rest]; constructive_ring
+  have c : -(m * m * A) + n * n * (B * y) = m * (n - m) * A := by
+    calc _ = -(m * m * A) + n * (n * (B * y)) := by constructive_ring
+      _ = _ := by rw [r]; constructive_ring
+  refine ⟨?_, c, ?_⟩
+  · calc n * (-A + B * y) = n * (B * y) - n * A := by constructive_ring
+      _ = _ := by rw [r]; constructive_ring
+  · rw [c]
+    exact OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos hm (by constructive_linarith)) hA
+
+/-- The sphere's hold −2/ρ⁴ + K/ρ⁹ (part N): it rests where 9·K/ρ⁵ = 8, with leftover −10/9 and curvature 40. -/
+example [DecidableLE K] (y : K) (rest : -(4 * 2) + 9 * (1 * y) = 0) :
+    9 * (-2 + 1 * y) = -10 ∧ -(4 * 4 * 2) + 9 * 9 * (1 * y) = 40 := by
+  obtain ⟨a, b, _⟩ := two_power_hold (m := 4) (n := 9) (A := 2) (B := 1) (y := y) (by constructive_linarith)
+    (by constructive_linarith) (by constructive_linarith) rest
+  constructor <;> constructive_linarith
+
+end TwoPowers
+
+/-! ### Parts O to R: the wound sphere's arrows and its weak angle -/
+
+section Wound
+variable {R : Type} [CommRing R]
+
+/-- **The weak angle of the wound sphere depends only on the size u = 8ρ²/W.** The sphere's lifted arrows average
+    2ρ²/3 + W/12 and the electric arrow W/4 more, so with ρ² = u·W/8 the two averages are (u + 1) and (u + 4) times W/12:
+    sin²θ = (u + 1)/(u + 4). Stated times 24, with e = W/24 and ρ² = 3u·e; the winding W cancels.
+    Shape: two sticks laid end to end with a common part, compared by length. -/
+theorem weak_angle_of_size (u e : R) :
+    24 * e * (u + 1) = 8 * (3 * u * e) + 24 * e ∧ 24 * e * (u + 4) = 8 * (3 * u * e) + 24 * e + 3 * (24 * e) := by
+  constructor <;> constructive_ring
+
+/-- **At the winding's own rest the angle is 7/19 for every winding.** The hold −2/(aρ⁴) + W/(8aρ⁶) rests where 64ρ² = 6W, that
+    is u = 3/4, and there (u + 1)·19 = (u + 4)·7. The round 3-sphere is u = 2, with (u + 1)·2 = u + 4 (sin² = 1/2); 3/8 is
+    u = 4/5. -/
+theorem weak_angle_at_rest (u : R) (hu : 4 * u = 3) : 4 * ((u + 1) * 19) = 4 * ((u + 4) * 7) := by
+  calc 4 * ((u + 1) * 19) = 4 * ((u + 4) * 7) + 12 * (4 * u) - 36 := by constructive_ring
+    _ = _ := by rw [hu]; constructive_ring
+
+end Wound
+
+/-- **A square is 0 or 1 more than a multiple of 4, so two squares never add to 3 more than one.** The write-up's case N = 3 (part P)
+    is the first: two square circles can't reach it, three equal circles or a hexagonal pair can. -/
+theorem two_squares_ne_three_mod_four (a b : Nat) : (a * a + b * b) % 4 ≠ 3 := by
+  have sq : ∀ a : Nat, a * a % 4 = 0 ∨ a * a % 4 = 1 := by
+    intro a
+    rw [Nat.mul_mod]
+    have : ∀ r, r < 4 → r * r % 4 = 0 ∨ r * r % 4 = 1 := by decide
+    exact this _ (Nat.mod_lt _ (by decide))
+  rw [Nat.add_mod]
+  rcases sq a with h | h <;> rcases sq b with h' | h' <;> rw [h, h'] <;> decide
+
 end CircleOp.NewForce

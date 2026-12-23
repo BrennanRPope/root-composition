@@ -15,11 +15,12 @@
   Known mathematics throughout: Ward (1948), Somos (1989), Tate normal form, Mazur (1977).
   LIBRARY NOTE: first compiled in the shared library, after Patterns. Changes: lucas_shift_one's
   step case states the two recurrence steps as hypotheses for grind; lucas_eds_unit uses
-  OrderedFieldFacts.one_pow; disc gets a `;` after `let b8 := …`, since the next line's leading minus was
-  being read as part of b8; order_five_point's last conjunct read w3 * (w3 * w3 * w3), which is
+  OrderedFieldFacts.one_pow; the discriminant now comes from the shared long-form cubic
+  object (page 7.4.2; its own copy of the formula, `disc`, was dropped Dec 22, 2026); order_five_point's last conjunct read w3 * (w3 * w3 * w3), which is
   false (it is −2); it now reads w3 * w3 * w3, the W3³ its docstring names. No exact twins.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Topics.Lean_7_4_2__LongFormCubicCurve
 import FusedAlgebra.Topics.Lean_9_2_4__Patterns
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -124,22 +125,17 @@ theorem lucas_somos4 (P Q : R) (m : Nat) :
 
 /-! ### 2. The family with a point of order 5, and its golden pinches -/
 
-/-- the standard b-invariants and discriminant of y² + a1 xy + a3 y = x³ + a2 x² + a4 x + a6 -/
-def disc (a1 a2 a3 a4 a6 : R) : R :=
-  let b2 := a1 * a1 + 4 * a2
-  let b4 := 2 * a4 + a1 * a3
-  let b6 := a3 * a3 + 4 * a6
-  let b8 := a1 * a1 * a6 + 4 * a2 * a6 - a1 * a3 * a4 + a2 * a3 * a3 - a4 * a4;
-  -(b2 * b2 * b8) - 8 * (b4 * b4 * b4) - 27 * (b6 * b6) + 9 * b2 * b4 * b6
-
-/-- Tate normal form with a point of order 5: y² + (1−b)xy − by = x³ − bx².
-    Its discriminant is b⁵(b² − 11b − 1), so it pinches only at b = 0 and b² = 11b + 1. -/
-theorem tate5_disc (b : R) :
-    disc (1 - b) (-b) (-b) 0 0 = b * b * b * b * b * (b * b - 11 * b - 1) := by
-  simp only [disc]; constructive_ring
+/-- **The order-five normal form** y² + (1−b)xy − by = x³ − bx², a cubic with a point of order 5 (also called the
+    Tate normal form). Its discriminant, from the shared long-form cubic object (page 7.4.2), is b⁵(b² − 11b − 1),
+    so it pinches only at b = 0 and b² = 11b + 1. -/
+theorem discriminant_of_order_five_normal_form (b : R) :
+    (⟨1 - b, -b, -b, 0, 0⟩ : LongFormCubicCurve R).discriminant = b * b * b * b * b * (b * b - 11 * b - 1) := by
+  unfold LongFormCubicCurve.discriminant LongFormCubicCurve.b₂ LongFormCubicCurve.b₄ LongFormCubicCurve.b₆
+    LongFormCubicCurve.b₈
+  dsimp only; constructive_ring
 
 /-- the pinch points b² − 11b − 1 = 0 are φ⁵ = 5φ + 3 and −φ⁻⁵ = 8 − 5φ, for any φ with φ² = φ + 1 -/
-theorem tate5_golden_pinch (φ : R) (h : φ * φ = φ + 1) :
+theorem golden_pinch_of_order_five_normal_form (φ : R) (h : φ * φ = φ + 1) :
     (5 * φ + 3) * (5 * φ + 3) - 11 * (5 * φ + 3) - 1 = 0 ∧
     (8 - 5 * φ) * (8 - 5 * φ) - 11 * (8 - 5 * φ) - 1 = 0 := by
   constructor <;> constructive_arith

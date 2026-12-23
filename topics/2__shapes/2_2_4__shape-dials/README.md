@@ -20,6 +20,12 @@ compiles in the Mathlib CI with no proof changed, imported in the Mathlib map, n
 Section 8 (the 120-cell: "Let's see if we can find anything interesting at 120 cells"): `cell120.py` → **9 of 9 pass**;
 `cell120_figures.py` → `figures/fig20` … `fig22`; `lean/Cell120.lean` (6 theorems, compiled in the Mathlib map as `MathlibMap/Cell120.lean`).
 
+**In the core library (Dec 22, 2026).** The Lean for this page now also stands without Mathlib and without real numbers.
+[Lean_2_2_4__ShapeDials.lean](../../../lean-library/FusedAlgebra/Topics/Lean_2_2_4__ShapeDials.lean) has the face-power dial (the polytope is exactly what all the shapes share, and shape 2 is a ball), the common winner behind
+depth, the dodecahedron's corner, and holes and twists. The corner reads as the operation's undo: cos θ·(1 + cos α) = cos α
+says cos α ∘₁ (−cos θ) = 0. [Lean_2_2_4__CompoundingLimit.lean](../../../lean-library/FusedAlgebra/Topics/Lean_2_2_4__CompoundingLimit.lean) replaces the limit (1 + y/a)^(βa) → e^(βy) by bounds that name the error: with x = n·s,
+e^x·(1 − n·s²) ≤ (1 + s)ⁿ ≤ e^x for every whole n and −1 ≤ s ≤ 1.
+
 ## The short answer
 
 **One dial reaches every shape we use, together with tools the model already has; nothing new is needed.**
@@ -215,7 +221,7 @@ the truncated tetrahedron. Those are the shapes at depth ½.*
 
 **The same slider on the face side (H1).** Read from the faces instead, the shape is the intersection of the corner
 shapes' face sets, each pushed out by a ratio: truncated cube = cube ∩ (scaled octahedron). So depth is equally a
-pair of similarity ratios (the r dial's kind of number) with intersection, which Brennan named a core technique.
+pair of similarity ratios (the r dial's kind of number) with intersection, one of the project's core techniques.
 Both readings use only what the model has.
 
 ![Two readings](figures/fig11-depth-two-readings.png)
@@ -298,8 +304,8 @@ they tidy the dial list rather than open a lead.
 
 ## 7. Topological shapes: one ball, then holes and twists
 
-Brennan: "I wonder if we can start adding common topological shapes as well?" … "I think all of these shapes are just
-one type of shape" … "And a hole is another one". Both are the standard view in topology, and the checks bear them out.
+This section asks whether the common topological shapes fit the same model, starting from the idea that all the shapes so
+far are one type of shape and a hole makes another. That is the standard view in topology, and the checks bear it out.
 Checks: `topo_checks.py` → `topo_checks_output.txt`, **9 of 9 pass** (3 s). Pictures: `topo_figures.py` →
 `figures/fig15` … `fig19`. Lean: `lean/TopologyShapes.lean` (7 theorems).
 
