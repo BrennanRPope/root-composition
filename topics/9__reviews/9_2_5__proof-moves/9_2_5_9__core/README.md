@@ -29,6 +29,7 @@ the chain itself in [`Lean_0_1__Base.lean`](../../../../lean-library/FusedAlgebr
 | **limit** | two runs of fractions closing on one number | `Bracket` | `lo`, `hi`, `narrows` |
 | **limit reached outward** | a run of numbers with a shrinking bound on what is left | `OutwardAreas` | `area`, `tail`, `settle` |
 | **layer record** | a ∘ₖ b with directions kept apart, along a chain of steps | `LayerRecord`, `chainOfSteps` ([9.2.5.9.1](9_2_5_9_1__area/README.md)) | `entry`, read as `length`, `face`, `box` |
+| **placed record** | a layer record with the place its walk starts from | `PlacedRecord` ([9.2.5.9.1.2](9_2_5_9_1__area/9_2_5_9_1_2__recomposition/README.md)) | `start`, `record`, read as `stop`, `fromZero` |
 | **compatible relation** | a pairing that composing keeps | `CompatibleRelation` | `rel`, `identity`, `composition` |
 
 **One word for an aggregate: chain.** A sum, a running product, a power and the chance of any of several events are one
@@ -109,7 +110,9 @@ each redid the closed-loop argument by hand, and now each calls it.
 rectangle, and a chain of n steps makes the n-dimensional box. Its record of a chain keeps length, area and volume side by
 side, with three candidate moves on it: grow, fill and turn. [Page
 9.2.5.9.1.1](9_2_5_9_1__area/9_2_5_9_1_1__curved-edges/README.md) takes it to curves: one bound for all the corners, one
-record for the whole curve, and joining curves composes their records.
+record for the whole curve, and joining curves composes their records. [Page
+9.2.5.9.1.2](9_2_5_9_1__area/9_2_5_9_1_2__recomposition/README.md) reads integrals on it: the steps recompose from a start, and
+whatever the record left out is what an integral leaves open.
 
 ## What didn't fit, or didn't get better
 

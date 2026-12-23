@@ -156,6 +156,8 @@ opposite faces and never the two themselves.
 
 - [9.2.5.9.1.1 Area under a curved edge](9_2_5_9_1_1__curved-edges/README.md): one bound for all the corners, one record for a
   curve, and the area proofs that read them.
+- [9.2.5.9.1.2 Integrals as recomposed steps](9_2_5_9_1_2__recomposition/README.md): what the steps settle on their own, where the
+  start is kept, and the shape of whatever was not recorded.
 
 ## Next steps
 

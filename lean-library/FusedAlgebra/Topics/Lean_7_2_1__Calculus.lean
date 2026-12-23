@@ -37,6 +37,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_0_3_1__E
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace CircleOp.Calculus
 
@@ -69,13 +70,20 @@ theorem mint_lift (d : Nat → R) (n : Nat) : 1 + mint d n = liftProd d n := by
 /-- Fundamental theorem, part 1: the last step of the integral is the integrand. -/
 theorem ftc_step (d : Nat → R) (n : Nat) : mint d (n + 1) = circ (mint d n) (d n) := rfl
 
+/-- The integral is the chain of its steps on dial 1. -/
+theorem mint_eq_chain (d : Nat → R) : ∀ n, mint d n = chain 1 ((List.range n).map d)
+  | 0 => rfl
+  | n + 1 => by
+    rw [List.range_succ, List.map_append, Moves.Borrowed.fold_append, mint, mint_eq_chain d n, ← circK_one]
+    exact congrArg _ (circK_zero 1 (d n)).symm
+
 /-- Fundamental theorem, part 2: a path whose circle-operation steps are d ends at
-    its start ◯ the integral of d. -/
+    its start ◯ the integral of d. Collapse (page 9.2.5.9) on dial 1. -/
 theorem ftc (f d : Nat → R) (h : ∀ k, f (k + 1) = circ (f k) (d k)) (n : Nat) :
     f n = circ (f 0) (mint d n) := by
-  induction n with
-  | zero => simp only [mint]; rw [circ_zero]
-  | succ n ih => rw [h n, ih, mint, circ_assoc]
+  rw [mint_eq_chain, ← circK_one, circK_comm]
+  exact (Moves.yield_end_equal_start_composed_with_chain_of_steps 1 d f n fun i _ => by
+    rw [circK_comm, circK_one, ← h]).symm
 
 /-- The same in box form: the end box is the start box times every step. -/
 theorem ftc_box (f d : Nat → R) (h : ∀ k, f (k + 1) = circ (f k) (d k)) (n : Nat) :

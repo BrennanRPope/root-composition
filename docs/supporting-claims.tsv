@@ -642,3 +642,6 @@ K640	Summation by parts	1
 K641	Elementary symmetric polynomials generate ∏(1 + q·aᵢ)	1		
 K642	A Riemann sum of a curve of bounded variation is within mesh times total variation of its integral	1		
 K643	A curve of bounded speed has one record of iterated integrals, and joining curves composes the records (path signature)	1		
+K644	The walks with given steps are one walk from 0 composed with a start, on any dial (constant of integration)	1		
+K645	Records that agree up to layer n differ by a record that is zero up to layer n (kernel of the truncated signature)	1		
+K646	Discrete Poincaré lemma on a grid, on any dial	1		

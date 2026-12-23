@@ -77,7 +77,7 @@ window is already worked out.
 | **how fast the area grows** | compose with a short window: growth = height climbed so far × width, and a remainder at most (speed × width)² | `growth_of_face_over_window` |
 | total rise, arc length, highest point | need a move: they use sizes without sign, and a record adds signed steps | not in the record |
 | the area from a formula for its antiderivative | needs the corner bound: the formula is compared with the curve step by step | `yield_area_equal_by_antiderivative_of_fraction_curve` |
-| the starting point, the time taken | neither: a record holds steps, not places or times | keep them beside it |
+| the starting point, the time taken | neither: a record holds steps, not places or times | keep the start beside it, as `PlacedRecord` does on [9.2.5.9.1.2](../9_2_5_9_1_2__recomposition/README.md); the time likewise |
 
 The slope *at a point* is not a field either. A record holds totals, so a window gives its average slope, and the point's
 slope is what short windows close in on.
