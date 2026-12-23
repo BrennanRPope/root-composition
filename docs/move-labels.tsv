@@ -86,3 +86,6 @@ yield chain equal by levelwise composition	reframing	2	Base 2 (unifies fiberwise
 yield area to infinity within dominating area to infinity	known	1	
 yield chain zero by undoing permutation	known	1	
 yield chain bound by stepwise bound	known	1	Base 1 (restates the comparison of sums and of products as one bound on every dial)
+yield chain equal by regrouped composition	reframing	2	Base 2 (reordering, nesting, cutting and grouping of any chain on any dial are one fact)
+yield chain relation by stepwise relation	reframing	2	Base 2 (every property, map, test and bound that passes along a chain is one fact)
+yield end equal start composed with chain of steps	reframing	2	Base 2 (telescoping sums and products and closed loops are one fact on any dial)

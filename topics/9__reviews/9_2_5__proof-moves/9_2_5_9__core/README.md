@@ -1,0 +1,150 @@
+# The core: three moves on a chain, resting on what you can build
+
+**Tree [9.2.5.9-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · Lean: `Lean_9_2_5_9__ChainMoves.lean`
+
+> **Names:** some words on this page (chain, carry, collapse, regroup) also mean something else in standard math, physics or
+> computing. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
+
+## What this is
+
+The small center of Root Composition Language: a list of the expressions you can build, and the few moves that say what
+is true of them. The rule is that **the proof language rests on the expression language**: a core move is a fact about
+an expression you can build, and everything else is a recipe, a named theorem or a general tool. Status: working; built
+and checked, with no `sorry`, no axiom of choice and no real numbers. The three chain moves are candidates, and their
+names are the maintainer's to settle. Parent: [9.2.5 Proof moves](../README.md). Lean:
+[`Lean_9_2_5_9__ChainMoves.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_9__ChainMoves.lean), with
+the chain itself in [`Lean_0_1__Base.lean`](../../../../lean-library/FusedAlgebra/Lean_0_1__Base.lean).
+
+![Below, the expression language: composition, undo, affine map, pieces, limit, and the chain built from compositions. Above, resting on the chain: regroup, carry and collapse](figures/core.png)
+
+## The expression language: what you can build
+
+| Expression | In a formula | Lean | Its fields and parts |
+|---|---|---|---|
+| **composition** | a ∘ₖ b = a + b + k·a·b | `circK k a b` | the dial k |
+| **chain** | x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ, and 0 for the empty list | `chain k l` | the dial k, the list of links |
+| **undo** | the b with a ∘ₖ b = 0 | `InvertibleOnDial k a` | `inverse` |
+| **affine map** | y = (1 + k·a)·x + a | `view_as_affine_map k a` | `Aff.slope`, `Aff.b` (the intercept) |
+| **pieces** | a list cut by a yes-or-no test or a key, and glued back | `partition_into_level_sets`, `restrict_to_cover`, `glue_pieces` | `Piece.patch`, `Piece.localSection` |
+| **limit** | two runs of fractions closing on one number | `Bracket` | `lo`, `hi`, `narrows` |
+| **limit reached outward** | a run of numbers with a shrinking bound on what is left | `OutwardAreas` | `area`, `tail`, `settle` |
+| **compatible relation** | a pairing that composing keeps | `CompatibleRelation` | `rel`, `identity`, `composition` |
+
+**One word for an aggregate: chain.** A sum, a running product, a power and the chance of any of several events are one
+expression, read on different dials. The older names stay where proofs use them, and each has a one-line bridge to
+the chain:
+
+| Older name | Is the chain | Bridge |
+|---|---|---|
+| `sumL`, `rsum` (plain sums) | on dial 0 | `chain_zero_eq_sumL`, `chain_zero_range_eq_rsum` |
+| `foldCirc` | on dial 1 | `chain_one_eq_foldCirc` |
+| `wpow k a n` (a power) | of n copies of a | `chain_replicate_eq_wpow` |
+| `unroll` (the first n of a stream) | of the first n values | `chain_range_eq_unroll` |
+| `foldW`, `dfold`, `mall` and other copies in topic files | on the same dial | the section "Copies of the chain" in `Lean_9_2_5__MovesBridges.lean` |
+
+## The proof language: what is true of a chain
+
+| Working name | Move | Says | SQL picture |
+|---|---|---|---|
+| **regroup** | yield chain equal by regrouped composition | cut, reorder or nest the chain any way you like: the total is the same | `GROUP BY`, then total the subtotals |
+| **carry** | yield chain relation by stepwise relation | true of every link and kept by one composition: true of the whole chain | push a function or a test through `SUM` |
+| **collapse** | yield end equal start composed with chain of steps | steps from place to place compose to one step, from the first place to the last | `SUM(x − LAG(x))` is last minus first |
+
+All three hold on every dial. Carry is the walk along the list, and it uses no property of the operation at all, not even
+that brackets don't matter. Regroup is a flow: it reorders, then calls carry with the relation "is the total of this
+list". Collapse needs no undo, because the steps are given and not worked out by taking places apart. Its **closed-loop
+reading** (`chain_eq_of_closed_loop`) says that a correction which ends where it began changes nothing round a loop.
+
+The other core moves are about the expressions beside the chain: one composition and its affine map, a limit, and pieces.
+[Page 9.2.5](../README.md#every-move-its-use-count-and-an-example-generated) lists them, and sorts every move into four lists:
+
+1. **The core language:** a fact about an expression you can build.
+2. **Recipes:** a core move with its settings filled in, kept under its own name because proofs call it.
+3. **Named theorems and views:** substitution, by parts, the log of a product. People look these up by name.
+4. **General tools:** steps any proof may need that are not about an expression, such as the pigeonhole step (yield
+   collision witness pair) and descent.
+
+The sorting lives in [docs/move-labels.tsv](../../../../docs/move-labels.tsv), and `tools/move_counts.py` checks it.
+
+## One proof, before and after
+
+*Yield chain bound by stepwise bound* says that if every step is at most its limit, the chain of the steps is at most the
+chain of the limits. Before, it walked the list itself, and called a second fact that walked the list again:
+
+```lean
+theorem yield_chain_bound_by_stepwise_bound (k : R) : ∀ l : List (R × R), … → …
+  | [], _ => by
+    rw [show chain k (([] : List (R × R)).map Prod.snd) - chain k (([] : List (R × R)).map Prod.fst) = 0 by
+      show (0 : R) - 0 = 0; constructive_ring]
+    exact P.zero
+  | p :: l, h => by
+    have ⟨hp, hp1, _⟩ := h p (List.mem_cons_self ..)
+    have hl := fun q (hq : q ∈ l) => h q (List.mem_cons_of_mem p hq)
+    have ih := yield_chain_bound_by_stepwise_bound k l hl
+    have hc := chain_slope_nonneg P k (l.map Prod.snd) (fun y hy => by
+      obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hy; exact (hl q hq).2.2)
+    exact yield_composition_monotone_in_both_inputs P hp1 hc hp ih
+```
+
+After, the relation is named once, with the reason one composition keeps it, and the proof is one call of carry:
+
+```lean
+def boundOnDial (k : R) : CompatibleRelation (circK k) 0 (circK k) 0 where
+  rel a a' := P.nonneg (a' - a) ∧ P.nonneg (1 + k * a) ∧ P.nonneg (1 + k * a')
+  identity := …      -- 0 is at most 0, and its slope is 1
+  composition h h' := …      -- yield composition monotone in both inputs, and slopes multiply
+
+theorem yield_chain_bound_by_stepwise_bound … :=
+  (yield_chain_relation_by_stepwise_relation (boundOnDial P k) Prod.fst Prod.snd l h).1
+```
+
+The statement, the name and every proof that calls it are unchanged. The two winding-number proofs (pages
+[9.2.5.1](../9_2_5_1__borrowed-operations/README.md) and [9.2.5.2](../9_2_5_2__showcase/README.md)) shortened the same way:
+each redid the closed-loop argument by hand, and now each calls it.
+
+## What didn't fit, or didn't get better
+
+- **Plain sums keep their own word in long proofs.** Moving the many `rsum` lines onto `chain` would add a rewrite to each
+  and make them longer. The facts under `rsum` (adding, scaling, telescoping) read the core instead.
+- **Area monotone in curve** is carry in idea, but its proof reads worse once the sum is rewritten as a chain first, so its
+  steps stay as they were.
+- **The weighted average and the alternating sum** run along their own kinds of list (pairs of weights and values; signs
+  that flip), and **the affine map of a power** is a two-line induction already. Each could become a chain with a relation of
+  its own; none would be shorter today.
+- **Most of an area proof is estimates**, not chain steps. The core gives such a proof its skeleton and shortens little else.
+
+**The recipes read their core move**, checked on the compiled proofs by a warning in the library check
+(`#check_recipes`), with two exceptions: the affine map of a power, above, and the probabilistic sum, which is a setting handed
+to carry (the property "stays in [0, 1]") rather than a call of it.
+
+## Assumptions
+
+- `CompatibleRelation` asks for two operations with starting values and nothing more. Carry uses only the definition of
+  a chain.
+- Regroup and collapse assume a commutative semiring in the sense of core Lean's `Lean.Grind.CommSemiring`: adding and
+  multiplying, no subtraction, no order.
+- The closed-loop reading assumes in addition that the first place has an undo, given as a hypothesis.
+- Nothing on this page is checked only numerically.
+
+## Known vs new
+
+- **Known:** all three moves. Regroup is generalized associativity and commutativity (Mathlib `List.prod_flatten`,
+  `List.Perm.prod_eq`). Carry is induction along a list with a compatible relation, the fundamental lemma of logical
+  relations in computer science (Mathlib `List.rel_foldr`). Collapse is the telescoping sum or product (Mathlib
+  `Finset.sum_range_sub`, `Finset.prod_range_div`), and the closed-loop reading is the statement that an exact term sums to
+  zero round a closed loop.
+- **Ours:** stating them once for the operation on any dial, naming the relation as an object with fields, and building the
+  rest of the language on them. This is an arrangement of known mathematics, not new mathematics.
+
+## Next steps
+
+- **Limits.** `OutwardAreas` is a run of numbers with a shrinking error bound, and no curve appears in it, so it could be
+  named as the limit it is, with the area out to infinity as a recipe.
+- **Word order.** "Yield area equal by antiderivative" and "yield equal area by substitution" put the same words in two
+  orders. One sweep could settle one order, and use lower and upper everywhere.
+- **Camera or query.** That column of the register is typed by hand and disagrees with the name's prefix in places. It could
+  be worked out from the prefix.
+- **Copies of the chain.** The copies in topic files are bridged. Replacing them with `chain` itself would remove a small
+  definition from each file.
+- **The data model.** The four lists could become columns of the moves table in
+  [docs/data-model](../../../../docs/data-model/README.md).

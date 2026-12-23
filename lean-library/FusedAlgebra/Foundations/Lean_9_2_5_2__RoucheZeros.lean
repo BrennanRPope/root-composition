@@ -192,9 +192,8 @@ theorem yield_winding_number_of_product_equal_sum_of_winding_numbers {n : Nat} {
     have ej := oct_mul (ha _ hj) (hb _ hj)
     have ek := oct_mul (ha _ hk) (hb _ hk)
     exact step_of_sum_mod_eight ej ek (fa i hi) (fb i hi)
-  unfold turnSum
-  rw [CircleOp.E.rsum_congr n step, CircleOp.E.rsum_add, CircleOp.E.rsum_add, CircleOp.E.rsum_telescope (fun i => E (i % n))]
-  simp only [Nat.mod_self, Nat.zero_mod, Int.sub_self, Int.add_zero]
+  exact (CircleOp.E.rsum_eq_of_closed_loop _ _ (fun i => E (i % n)) n step (by simp only [Nat.mod_self, Nat.zero_mod])).trans
+    (CircleOp.E.rsum_add _ _ n)
 
 /-! ## The argument principle for a polynomial given by its roots -/
 

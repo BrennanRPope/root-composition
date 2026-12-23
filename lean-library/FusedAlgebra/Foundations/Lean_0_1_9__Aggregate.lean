@@ -14,7 +14,7 @@
   the list can be split anywhere, each part totalled on its own, and the part totals combined: the answer is the same
   (map-reduce, GROUP BY then a total of the groups).
 
-  On dial k alone this aggregate is already in the library as `Moves.Borrowed.chain` (with its lift `stretch_chain`,
+  On dial k alone this aggregate is already in the library as `chain` (with its lift `stretch_chain`,
   order-freedom `chain_perm`, splitting `Moves.Borrowed.fold_append` and the slice-by-slice total
   `yield_chain_equal_by_levelwise_composition`). This file does not define it again (one proof per fact).
   What it adds is the second dial d, a ∘ b = (a + b + k·ab)/(1 − d·ab), and what changes there:
@@ -75,7 +75,7 @@ variable {R : Type} [CommSemiring R]
     subtract-on-evict in a sliding window (stream processing). -/
 theorem differenceOnDial_chain_cons {k a : R} (ha : InvertibleOnDial k a) (l : List R) :
     differenceOnDial k (chain k (a :: l)) ha = chain k l :=
-  (eq_differenceOnDial_of_comp_eq ha (by simp only [chain]; rw [circK_comm])).symm
+  (eq_differenceOnDial_of_comp_eq ha (circK_comm k _ _)).symm
 
 end DialK
 
@@ -195,57 +195,47 @@ variable {R : Type} [CommRing R]
     Formal: aggregateState k d [x₁, …, xₙ] = ∏ᵢ (1 + xᵢ·ε) in R[ε]/(ε² − k·ε + d).
     Standard terms: fold, reduce (computer science); the state of an aggregate function after its transition steps
     (SQL); the product of Möbius transformations fixing the same point (geometry). -/
-def aggregateState (k d : R) : List R → QuadraticPair R
-  | [] => one
-  | x :: l => mulOnDials k d (ofValue x) (aggregateState k d l)
+def aggregateState (k d : R) (l : List R) : QuadraticPair R := (l.map ofValue).foldr (mulOnDials k d) one
+
+theorem aggregateState_cons (k d x : R) (l : List R) :
+    aggregateState k d (x :: l) = mulOnDials k d (ofValue x) (aggregateState k d l) := rfl
 
 /-- **The state splits anywhere**: the state of a list run together is the product of the two states.
     Standard terms: the combine step (SQL `COMBINEFUNC`); merge of partial aggregates (map-reduce). -/
-theorem aggregateState_append (k d : R) :
-    ∀ l l' : List R, aggregateState k d (l ++ l') = mulOnDials k d (aggregateState k d l) (aggregateState k d l')
-  | [], l' => by simp only [List.nil_append, aggregateState]; rw [one_mulOnDials]
-  | x :: l, l' => by
-    simp only [List.cons_append, aggregateState]
-    rw [aggregateState_append k d l l', mulOnDials_assoc]
+theorem aggregateState_append (k d : R) (l l' : List R) :
+    aggregateState k d (l ++ l') = mulOnDials k d (aggregateState k d l) (aggregateState k d l') := by
+  rw [aggregateState, List.map_append]
+  exact foldr_append_of_assoc (mulOnDials k d) one (mulOnDials_assoc k d) (one_mulOnDials k d) _ _
 
 /-- **The state ignores order**: any reshuffle of the list gives the same state. -/
 theorem aggregateState_perm (k d : R) {l l' : List R} (h : l.Perm l') :
-    aggregateState k d l = aggregateState k d l' := by
-  induction h with
-  | nil => rfl
-  | cons x _ ih => simp only [aggregateState]; rw [ih]
-  | swap x y l =>
-    simp only [aggregateState]
-    rw [← mulOnDials_assoc, ← mulOnDials_assoc, mulOnDials_comm k d (ofValue y) (ofValue x)]
-  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+    aggregateState k d l = aggregateState k d l' :=
+  foldr_eq_of_perm (mulOnDials k d) one (mulOnDials_assoc k d) (mulOnDials_comm k d) (h.map ofValue)
 
 /-- **Two elements give the plane law, before its one division**: numerator a ∘ₖ b, denominator 1 − d·ab. -/
 theorem aggregateState_pair (k d a b : R) :
-    aggregateState k d [a, b] = ⟨1 - d * a * b, circK k a b⟩ :=
-  QuadraticPair.ext (by simp only [aggregateState, mulOnDials, ofValue, one]; constructive_ring)
-    (by simp only [aggregateState, mulOnDials, ofValue, one, circK]; constructive_ring)
+    aggregateState k d [a, b] = ⟨1 - d * a * b, circK k a b⟩ := by
+  rw [aggregateState_cons, aggregateState_cons, mulOnDials_comm k d (ofValue b)]
+  exact (congrArg (mulOnDials k d (ofValue a)) (one_mulOnDials k d (ofValue b))).trans (mulOnDials_ofValue k d a b)
 
 /-- **On d = 0 the aggregate needs no final division**: the plain part stays 1 and the ε part is the dial-k
-    aggregate `chain`.
+    aggregate `chain`. The pair (1, r) goes with the total r, and yield chain relation by stepwise relation (page
+    9.2.5.9) carries that along the list.
     Plain words: with no second dial, the running total is the answer at every step.
     Formal: aggregateState k 0 l = (1, chain k l).
     Standard terms: a distributive aggregate (SQL, data-cube literature: SUM, COUNT, MIN, MAX), against an algebraic
     one with a fixed-size state and a final step (AVG). -/
-theorem aggregateState_det_zero (k : R) : ∀ l : List R, aggregateState k 0 l = ⟨1, chain k l⟩
-  | [] => QuadraticPair.ext rfl rfl
-  | x :: l => by
-    simp only [aggregateState]
-    rw [aggregateState_det_zero k l]
-    exact QuadraticPair.ext (by simp only [mulOnDials, ofValue]; constructive_ring)
-      (by simp only [mulOnDials, ofValue, chain, circK]; constructive_ring)
+theorem aggregateState_det_zero (k : R) (l : List R) : aggregateState k 0 l = ⟨1, chain k l⟩ :=
+  (Moves.map_chain (op' := mulOnDials k 0) (e' := one) ofValue rfl (fun a b => by
+    rw [mulOnDials_ofValue]; exact QuadraticPair.ext (by simp only [ofValue]; constructive_ring) rfl) l).symm
 
 /-- **The state's norm is the product of the elements' generators**: N(state) = ∏ (1 + k·xᵢ + d·xᵢ²). -/
 theorem normOnDials_aggregateState (k d : R) :
     ∀ l : List R, normOnDials k d (aggregateState k d l) = prodL (l.map (fun x => 1 + k * x + d * x * x))
-  | [] => by simp only [aggregateState, List.map, prodL, normOnDials, one]; constructive_ring
+  | [] => by simp only [aggregateState, List.map, List.foldr, prodL, normOnDials, one]; constructive_ring
   | x :: l => by
-    simp only [aggregateState, List.map, prodL]
-    rw [normOnDials_mulOnDials, normOnDials_ofValue, normOnDials_aggregateState k d l]
+    rw [aggregateState_cons, normOnDials_mulOnDials, normOnDials_ofValue, normOnDials_aggregateState k d l]
+    simp only [List.map, prodL]
 
 end Aggregate
 
@@ -393,21 +383,8 @@ end CompositionHole
 section Levels
 variable {R : Type} (op : R → R → R) (e : R)
 
-/-- Folding two lists run together, for an operation that groups and has e as its identity on the left. -/
-theorem foldr_append_of_assoc (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hleft : ∀ a, op e a = a) :
-    ∀ l l' : List R, (l ++ l').foldr op e = op (l.foldr op e) (l'.foldr op e)
-  | [], l' => by simp only [List.nil_append, List.foldr_nil]; rw [hleft]
-  | a :: l, l' => by
-    simp only [List.cons_append, List.foldr_cons]; rw [foldr_append_of_assoc hassoc hleft l l', hassoc]
-
-/-- Folding an operation that groups and ignores order gives the same value for any reordering of the list. -/
-theorem foldr_eq_of_perm (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hcomm : ∀ a b, op a b = op b a)
-    {l l' : List R} (h : l.Perm l') : l.foldr op e = l'.foldr op e := by
-  induction h with
-  | nil => rfl
-  | cons x _ ih => simp only [List.foldr_cons]; rw [ih]
-  | swap x y l => simp only [List.foldr_cons]; rw [← hassoc, ← hassoc, hcomm y x]
-  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+-- `foldr_append_of_assoc` and `foldr_eq_of_perm` (a fold can be cut anywhere, and ignores order) are in the base file,
+-- where the chain, the plain circle fold and the two-dial state below all read them.
 
 /-- **List level falls out**: once the operation groups (with an identity), composing the tree is folding its parts in
     order; the brackets no longer matter.
@@ -460,9 +437,7 @@ section LevelsOnDials
 variable {R : Type} [CommSemiring R]
 
 /-- `chain` is the fold of the operation with 0 at the start. -/
-theorem foldr_circK_eq_chain (k : R) : ∀ l : List R, l.foldr (circK k) 0 = chain k l
-  | [] => rfl
-  | a :: l => by simp only [List.foldr_cons, chain]; rw [foldr_circK_eq_chain k l]
+theorem foldr_circK_eq_chain (k : R) (l : List R) : l.foldr (circK k) 0 = chain k l := rfl
 
 /-- On the operation itself the bag level holds on every dial: composing any record is `chain` of its parts. -/
 theorem eval_circK_eq_chain (k : R) (t : CompositionTree R) : t.eval (circK k) = chain k t.leaves := by
@@ -899,7 +874,7 @@ theorem wordValue_circK_commutatorLoop {R : Type} [CommRing R] (k : R) (f undo :
     simp only [commutatorLoop, List.map_cons, List.map_nil, letterValue, ↓reduceIte, Bool.false_eq_true]
     exact List.Perm.cons _ (List.Perm.trans (List.Perm.swap _ _ _) (List.Perm.cons _ (List.Perm.refl _)))
   rw [Moves.LevelSets.chain_perm k hp]
-  simp only [chain]
+  simp only [chain_cons, chain_nil]
   rw [circK_zero, ← circK_assoc, ← circK_assoc, hcancel 0, zero_compose, hcancel 1]
 
 /-- **A word that is already reduced**: the commutator loop has no letter next to its own undo. -/

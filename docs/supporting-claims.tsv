@@ -635,3 +635,5 @@ K633	No Frey curve when Fermat's equation has no solutions	1
 K634	A circle bundle's weak angle depends only on size over winding	1		
 K635	Formal power series over a commutative ring form a commutative ring, with inverses when the constant term has one	1		
 K636	Twelve divides 5d³ + 7d⁵	1		
+K637	Cutting, reordering and nesting a composition of many numbers leaves the total unchanged	1		
+K638	A relation kept by one step holds along a whole list	1		

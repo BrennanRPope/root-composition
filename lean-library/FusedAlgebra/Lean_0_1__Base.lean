@@ -174,7 +174,53 @@ theorem wpow_one (a : R) (n : Nat) : wpow 1 a n = mpow a n := by
   | zero => rfl
   | succ n ih => rw [wpow, mpow, ih, circK_one]
 
-/-! ### Lists: x₁ ◯ x₂ ◯ … ◯ xₙ -/
+/-! ### Folds: the two facts every chain reads
+
+  A fold runs an operation along a list. For any operation that groups, a fold can be cut anywhere; when the operation
+  also ignores order, the fold ignores the order of the list. Both are proved once here, for any operation, and read
+  by the chain on every dial (page 9.2.5.9), by `foldCirc` below and by the two-dial state (page 0.1.9). -/
+
+section Folds
+variable {R : Type} (op : R → R → R) (e : R)
+
+/-- Folding two lists run together, for an operation that groups and has e as its identity on the left. -/
+theorem foldr_append_of_assoc (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hleft : ∀ a, op e a = a) :
+    ∀ l l' : List R, (l ++ l').foldr op e = op (l.foldr op e) (l'.foldr op e)
+  | [], l' => by simp only [List.nil_append, List.foldr_nil]; rw [hleft]
+  | a :: l, l' => by
+    simp only [List.cons_append, List.foldr_cons]; rw [foldr_append_of_assoc hassoc hleft l l', hassoc]
+
+/-- Folding an operation that groups and ignores order gives the same value for any reordering of the list. -/
+theorem foldr_eq_of_perm (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hcomm : ∀ a b, op a b = op b a)
+    {l l' : List R} (h : l.Perm l') : l.foldr op e = l'.foldr op e := by
+  induction h with
+  | nil => rfl
+  | cons x _ ih => simp only [List.foldr_cons]; rw [ih]
+  | swap x y l => simp only [List.foldr_cons]; rw [← hassoc, ← hassoc, hcomm y x]
+  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+
+end Folds
+
+/-! ### Chains: x₁ ◯[k] x₂ ◯[k] … ◯[k] xₙ -/
+
+/-- **chain**: the operation run along a list, on any dial.
+    Plain words: compose everything in the list, one after another, and keep the total; an empty list totals 0.
+    Formal: chain k [x₁, …, xₙ] = x₁ ∘ₖ (x₂ ∘ₖ (… ∘ₖ (xₙ ∘ₖ 0))), Lean's own `List.foldr` of the operation, starting
+    from its identity 0.
+    This is the one word for an aggregate in Root Composition Language. Its settings have names of their own, each
+    with a one-line bridge: a sum is the chain on dial 0 (`chain_zero_eq_sumL`; over 0, …, m − 1,
+    `CircleOp.E.chain_zero_range_eq_rsum`), the plain circle fold is dial 1 (`chain_one_eq_foldCirc`), a power is n
+    copies of one element (`chain_replicate_eq_wpow`), and 1 plus the chain on dial 1 is a product of 1 + x
+    (`Moves.Borrowed.stretch_chain`).
+    Standard terms: fold, reduce (computer science); an aggregate such as `SUM` over a column (SQL); a finite product
+    in a monoid (algebra; Mathlib `List.prod` on `Weighted k`); composing a stack of transforms (graphics); stages in
+    series (engineering). -/
+def chain (k : R) (l : List R) : R := l.foldr (circK k) 0
+
+theorem chain_nil (k : R) : chain k [] = 0 := rfl
+
+/-- One more link at the front is one more composition. -/
+theorem chain_cons (k a : R) (l : List R) : chain k (a :: l) = circK k a (chain k l) := rfl
 
 /-- The circle operation of a list. -/
 def foldCirc : List R → R
@@ -191,14 +237,28 @@ def sumL : List R → R
   | [] => 0
   | a :: l => a + sumL l
 
+/-! One word for every aggregate: each older name is `chain` with a setting. -/
+
+/-- A sum is the chain on dial 0. -/
+theorem chain_zero_eq_sumL : ∀ l : List R, chain 0 l = sumL l
+  | [] => rfl
+  | a :: l => by rw [chain_cons, circK_weight_zero, chain_zero_eq_sumL l]; rfl
+
+/-- The circle operation of a list is the chain on dial 1. -/
+theorem chain_one_eq_foldCirc : ∀ l : List R, chain 1 l = foldCirc l
+  | [] => rfl
+  | a :: l => by rw [chain_cons, circK_one, chain_one_eq_foldCirc l]; rfl
+
+/-- A power is the chain of n copies. -/
+theorem chain_replicate_eq_wpow (k a : R) : ∀ n : Nat, chain k (List.replicate n a) = wpow k a n
+  | 0 => rfl
+  | n + 1 => by rw [List.replicate_succ, chain_cons, chain_replicate_eq_wpow k a n, circK_comm]; rfl
+
 /-- The whole is the first part ◯ the second part. -/
 theorem foldCirc_append (S T : List R) :
     foldCirc (S ++ T) = circ (foldCirc S) (foldCirc T) := by
-  induction S with
-  | nil => simp only [List.nil_append, foldCirc]; rw [zero_circ]
-  | cons a S ih =>
-    simp only [List.cons_append, foldCirc]
-    rw [ih, circ_assoc]
+  simp only [← chain_one_eq_foldCirc, ← circK_one]
+  exact foldr_append_of_assoc (circK 1) 0 (circK_assoc 1) (fun a => (circK_comm 1 0 a).trans (circK_zero 1 a)) S T
 
 /-- The list lift: 1 + (x₁ ◯ … ◯ xₙ) = (1 + x₁)⋯(1 + xₙ). -/
 theorem foldCirc_lift (l : List R) : 1 + foldCirc l = prodL (l.map (fun x => 1 + x)) := by
@@ -208,13 +268,8 @@ theorem foldCirc_lift (l : List R) : 1 + foldCirc l = prodL (l.map (fun x => 1 +
 
 /-- Order never matters: any reshuffle gives the same total. -/
 theorem foldCirc_perm {l l' : List R} (h : List.Perm l l') : foldCirc l = foldCirc l' := by
-  induction h with
-  | nil => rfl
-  | cons x _ ih => simp only [foldCirc]; rw [ih]
-  | swap x y l =>
-    simp only [foldCirc]
-    unfold circ; constructive_ring
-  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+  rw [← chain_one_eq_foldCirc, ← chain_one_eq_foldCirc]
+  exact foldr_eq_of_perm (circK 1) 0 (circK_assoc 1) (circK_comm 1) h
 
 /-- All sub-lists: the corners of the cube. -/
 def groups {α : Type} : List α → List (List α)
@@ -230,9 +285,8 @@ theorem groups_map {α β : Type} (f : α → β) (l : List α) :
     simp only [List.map, groups, ih, List.map_append, List.map_map]; rfl
 
 theorem sumL_append (l m : List R) : sumL (l ++ m) = sumL l + sumL m := by
-  induction l with
-  | nil => simp only [List.nil_append, sumL]; constructive_ring
-  | cons a l ih => simp only [List.cons_append, sumL]; rw [ih]; constructive_ring
+  simp only [← chain_zero_eq_sumL, ← circK_weight_zero]
+  exact foldr_append_of_assoc (circK 0) 0 (circK_assoc 0) (fun a => (circK_comm 0 0 a).trans (circK_zero 0 a)) l m
 
 theorem sumL_map_cons (a : R) (gs : List (List R)) :
     sumL ((gs.map (fun g => a :: g)).map prodL) = a * sumL (gs.map prodL) := by

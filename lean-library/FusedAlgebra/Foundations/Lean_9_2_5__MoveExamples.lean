@@ -22,6 +22,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5__TryMoves
@@ -90,6 +91,27 @@ namespace Moves.Examples
 
 open CircleOp SlopeIntercept Lean.Grind Moves Moves.Shortcuts Moves.Borrowed Moves.TryMoves Moves.CameraQuery
   Moves.Veneer Moves.Animate
+
+-- The three moves on a chain (page 9.2.5.9, the core).
+
+-- move: yield chain relation by stepwise relation | query | candidate | Moves.yield_chain_relation_by_stepwise_relation, Moves.map_chain, def:CompatibleRelation
+-- Example (setting: the property "even", kept by composing on dial 2): a chain of even numbers is even.
+example (l : List Int) (h : ∀ a ∈ l, a % 2 = 0) : chain 2 l % 2 = 0 := by
+  have c := yield_chain_relation_by_stepwise_relation (k := 2) (.ofProperty (fun a : Int => a % 2 = 0) rfl
+    fun a b ha hb => by
+      show (a + b + 2 * a * b) % 2 = 0
+      rw [Int.mul_assoc, Int.add_mul_emod_self_left, Int.add_emod, ha, hb]; rfl) (fun a => a) (fun _ => ()) l h
+  rwa [List.map_id'] at c
+
+-- move: yield chain equal by regrouped composition | query | candidate | Moves.yield_chain_equal_by_regrouped_composition, Moves.LevelSets.chain_perm, Moves.Borrowed.fold_append, Moves.LevelSets.chain_map_compose
+-- Example (dial 2): total [1, 2] and [3], then compose the totals; the order inside the list does not matter.
+example : chain (2 : Int) [3, 1, 2] = chain 2 [chain 2 [1, 2], chain 2 [3]] :=
+  yield_chain_equal_by_regrouped_composition 2 (blocks := [[1, 2], [3]]) (by decide)
+
+-- move: yield end equal start composed with chain of steps | query | candidate | Moves.yield_end_equal_start_composed_with_chain_of_steps, Moves.chain_eq_of_closed_loop, CircleOp.E.rsum_telescope, CircleOp.E.rsum_eq_of_closed_loop
+-- Example (dial 1, growth): from 1 to 3 to 7 by steps of 1, since 1 ∘₁ 1 = 3 and 1 ∘₁ 3 = 7.
+example : circK (1 : Int) (chain 1 ((List.range 2).map fun _ => 1)) 1 = 7 :=
+  yield_end_equal_start_composed_with_chain_of_steps (1 : Int) (fun _ => 1) (fun i => [1, 3, 7].getD i 0) 2 (by decide)
 
 -- The tactics, in the measured order (page 9.2.5, Try-list).
 

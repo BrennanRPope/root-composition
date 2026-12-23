@@ -488,9 +488,9 @@ theorem slope_is_share {K : Type} [Field K] (l : List Ω) (A : Ω → Bool) (hN 
     chain equal by partition into level sets at dial 0, where the operation is plain adding. Here the evens and the
     multiples of three below 12: 4 only even, 2 only multiples of three, 2 both, 8 in the union. -/
 example :
-    Moves.Borrowed.chain (0 : Moves.Fraction) (((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0)).map (fun _ => 1)) =
-      Moves.Borrowed.chain 0 ((Moves.LevelSets.partition_into_level_sets (fun x => (x % 2 == 0, x % 3 == 0))
-        ((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0))).map (fun U => Moves.Borrowed.chain 0
+    CircleOp.chain (0 : Moves.Fraction) (((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0)).map (fun _ => 1)) =
+      CircleOp.chain 0 ((Moves.LevelSets.partition_into_level_sets (fun x => (x % 2 == 0, x % 3 == 0))
+        ((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0))).map (fun U => CircleOp.chain 0
           ((((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0)).filter U).map (fun _ => 1)))) :=
   Moves.LevelSets.yield_chain_equal_by_levelwise_composition 0 (fun x => (x % 2 == 0, x % 3 == 0)) (fun _ => 1) _
 

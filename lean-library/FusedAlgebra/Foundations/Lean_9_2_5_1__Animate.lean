@@ -182,19 +182,10 @@ theorem leash_step {p P P' Q Q' : Int} (hp : 0 < p) (hs : Small p (shortStep p (
 -/
 theorem yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn {p : Int} {n : Nat} {P Q : Nat → Int} (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q)
     (hL : CloseWithinQuarterTurn p n P Q) : turnSum p n Q = turnSum p n P := by
-  let r : Nat → Int := fun j => shortStep p (Q (j % n) - P (j % n))
-  have step : ∀ i < n, shortStep p (Q ((i + 1) % n) - Q (i % n)) =
-      shortStep p (P ((i + 1) % n) - P (i % n)) + (r (i + 1) - r i) := by
-    intro i hi
-    have hm : (i + 1) % n < n := Nat.mod_lt _ (by constructive_linarith)
-    have hi' : i % n = i := Nat.mod_eq_of_lt hi
-    exact leash_step hp (hP i hi) (hQ i hi) (by simp only [hi']; exact hL i hi) (hL _ hm)
-  unfold turnSum
-  rw [CircleOp.E.rsum_congr n step, CircleOp.E.rsum_add, CircleOp.E.rsum_telescope r n]
-  have : r n = r 0 := by
-    show shortStep p (Q (n % n) - P (n % n)) = shortStep p (Q (0 % n) - P (0 % n))
-    rw [Nat.mod_self, Nat.zero_mod]
-  constructive_linarith
+  exact CircleOp.E.rsum_eq_of_closed_loop _ _ (fun j => shortStep p (Q (j % n) - P (j % n))) n
+    (fun i hi => leash_step hp (hP i hi) (hQ i hi) (by rw [Nat.mod_eq_of_lt hi]; exact hL i hi)
+      (hL _ (Nat.mod_lt _ (Nat.zero_lt_of_lt hi))))
+    (by simp only [Nat.mod_self, Nat.zero_mod])
 
 /-- **morph** through keyframes: frames F 0, …, F N, each fine, each frame a short leash from the one before, keep
     the turn sum from the first frame to the last. -/

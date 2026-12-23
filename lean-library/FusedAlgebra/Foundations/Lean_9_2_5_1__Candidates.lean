@@ -46,46 +46,44 @@ variable {R : Type} [CommSemiring R]
 
 /-! ## fold, fuse, zip -/
 
-theorem zero_compose (k a : R) : circK k 0 a = a := by unfold circK; constructive_ring
-
-/-- **fold**: the big composition of two joined lists is the composition of their big compositions. -/
-theorem fold_append (k : R) : ∀ l l' : List R, chain k (l ++ l') = circK k (chain k l) (chain k l')
-  | [], l' => by simp only [List.nil_append, chain]; rw [zero_compose]
-  | a :: l, l' => by
-    simp only [List.cons_append, chain]; rw [fold_append k l l', circK_assoc]
+-- `zero_compose` and `fold_append` (cut a chain anywhere) are on page 9.2.5.9's file, below the core moves that use them.
 
 /-- The lines of a list, composed in order. -/
-def foldLines (k : R) : List R → Aff R
-  | [] => Aff.id
-  | a :: l => view_as_affine_map k a ⊚ foldLines k l
+def foldLines (k : R) (l : List R) : Aff R := (l.map (view_as_affine_map k)).foldr (· ⊚ ·) Aff.id
 
-/-- **fuse**: lifting a fold is folding the lifts (map then fold is one fold).
+/-- **fuse**: the affine map of a chain is its links' affine maps, composed. The map setting of yield chain relation by
+    stepwise relation (page 9.2.5.9), for `view_as_affine_map`.
     Not an RCL move: the move fuse was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.prod_map`. -/
-theorem fuse (k : R) : ∀ l : List R, view_as_affine_map k (chain k l) = foldLines k l
-  | [] => by simp only [chain, foldLines]; exact view_as_affine_map_zero k
-  | a :: l => by simp only [chain, foldLines]; rw [view_as_affine_map_compose, fuse k l]
+theorem fuse (k : R) (l : List R) : view_as_affine_map k (chain k l) = foldLines k l :=
+  map_chain (view_as_affine_map k) (view_as_affine_map_zero k) (view_as_affine_map_compose k) l
 
-/-- **zip**: fold two lists of the same length zipped point by point, or fold each and compose: the same. -/
-theorem zip_fold (k : R) : ∀ l l' : List R, l.length = l'.length →
-    chain k (List.zipWith (circK k) l l') = circK k (chain k l) (chain k l')
-  | [], [], _ => by simp only [List.zipWith, chain]; rw [circK_zero]
-  | a :: l, b :: l', h => by
-    simp only [List.zipWith_cons_cons, chain]
-    rw [zip_fold k l l' (Nat.succ.inj h)]
-    unfold circK; constructive_ring
-  | [], _ :: _, h => absurd h (Nat.succ_ne_zero _).symm
-  | _ :: _, [], h => absurd h (Nat.succ_ne_zero _)
+/-- **zip**: fold two lists of the same length zipped point by point, or fold each and compose: the same. The
+    blocks-of-two setting of yield chain equal by regrouped composition (`LevelSets.chain_map_compose`), for two
+    lists. -/
+theorem zip_fold (k : R) (l l' : List R) (h : l.length = l'.length) :
+    chain k (List.zipWith (circK k) l l') = circK k (chain k l) (chain k l') := by
+  have c := (LevelSets.chain_map_compose k (l.zip l') Prod.fst Prod.snd).symm
+  rwa [List.map_fst_zip (Nat.le_of_eq h), List.map_snd_zip (Nat.le_of_eq h.symm), List.map_zip_eq_zipWith] at c
 
 /-! ## guard (scan is in the veneer below) -/
 
 /-- A property that composition never breaks, and that 0 (the empty fold) has. -/
 def Guarded (k : R) (P : R → Prop) : Prop := P 0 ∧ ∀ a b, P a → P b → P (circK k a b)
 
-/-- **guard**: check the property once, on the links, and it holds for the whole fold.
+/-- **guard**: check the property once, on the links, and it holds for the whole fold. The kept-property setting of
+    yield chain relation by stepwise relation (page 9.2.5.9).
     Not an RCL move: the move guard was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `Submonoid.list_prod_mem`. -/
-theorem guard_fold {k : R} {P : R → Prop} (h : Guarded k P) : ∀ l : List R, (∀ a ∈ l, P a) → P (chain k l)
-  | [], _ => h.1
-  | a :: l, hl => h.2 a (chain k l) (hl a (by simp)) (guard_fold h l fun x hx => hl x (by simp [hx]))
+theorem guard_fold {k : R} {P : R → Prop} (h : Guarded k P) (l : List R) (hl : ∀ a ∈ l, P a) : P (chain k l) := by
+  have c := yield_chain_relation_by_stepwise_relation (.ofProperty P h.1 h.2) (fun a => a) (fun _ => ()) l hl
+  rwa [List.map_id'] at c
+
+/-- **One statement behind the slope guards**: a property of slopes that 1 has and that multiplying keeps is kept by
+    composition on every dial, because composing multiplies slopes. Settings: a slope off zero (`guard_off_wall`),
+    above zero (`guard_pos_slope`), not negative (`chain_slope_nonneg`). -/
+theorem guard_slope (k : R) (S : R → Prop) (one : S 1) (mul : ∀ x y, S x → S y → S (x * y)) :
+    Guarded k (fun a => S (1 + k * a)) :=
+  ⟨show S (1 + k * 0) by rwa [Semiring.mul_zero, Semiring.add_zero],
+    fun a b ha hb => show S (1 + k * circK k a b) by rw [circK_lift]; exact mul _ _ ha hb⟩
 
 /-! ## halve -/
 
@@ -152,18 +150,11 @@ variable {K : Type} [Field K]
 
 /-- Off the wall (slope ≠ 0) is guarded: composition never lands on the wall. If the product of two nonzero
     slopes were zero, multiplying by the first slope's inverse would make the second zero. -/
-theorem guard_off_wall (k : K) : Guarded k (fun a => 1 + k * a ≠ 0) := by
-  refine ⟨fun h => ?_, fun a b ha hb => ?_⟩
-  · have h' : (1 : K) + k * 0 = 1 := by constructive_ring
-    exact Field.zero_ne_one (h' ▸ h).symm
-  show 1 + k * circK k a b ≠ 0
-  rw [CircleOp.circK_lift]
-  intro h0
-  apply hb
-  calc 1 + k * b = (1 + k * a)⁻¹ * (1 + k * a) * (1 + k * b) := by
-          rw [Field.inv_mul_cancel ha]; constructive_ring
-    _ = (1 + k * a)⁻¹ * ((1 + k * a) * (1 + k * b)) := by constructive_ring
-    _ = 0 := by rw [h0]; constructive_ring
+theorem guard_off_wall (k : K) : Guarded k (fun a => 1 + k * a ≠ 0) :=
+  guard_slope k (· ≠ 0) Field.zero_ne_one.symm fun x y hx hy h0 => hy <| by
+    calc y = x⁻¹ * x * y := by rw [Field.inv_mul_cancel hx]; constructive_ring
+      _ = x⁻¹ * (x * y) := by constructive_ring
+      _ = 0 := by rw [h0]; constructive_ring
 
 end FieldGuard
 
@@ -171,10 +162,8 @@ section OrderedGuard
 variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K] [DecidableLE K]
 
 /-- A positive slope is guarded. -/
-theorem guard_pos_slope (k : K) : Guarded k (fun a => 0 < 1 + k * a) := by
-  refine ⟨by constructive_linarith, fun a b ha hb => ?_⟩
-  show 0 < 1 + k * circK k a b
-  rw [CircleOp.circK_lift]; exact yield_product_keeps_sign_above_zero .strict ha hb
+theorem guard_pos_slope (k : K) : Guarded k (fun a => 0 < 1 + k * a) :=
+  guard_slope k (0 < ·) OrderedFieldFacts.zero_lt_one fun _ _ => yield_product_keeps_sign_above_zero .strict
 
 /-- **yield_probabilistic_sum_stays_in_unit_interval** (was clamp; guard on dial −1): chances stay in [0, 1]; a ∘ b = a + b − ab is the chance of either.
     Plain words: On dial −1, combining two chances gives another chance, so the answer stays between 0 and 1.
@@ -226,15 +215,19 @@ theorem yield_composition_monotone_in_both_inputs {k a₁ a₂ b₁ b₂ : R} (h
 
 /-- The slope of a chain is the product of its links' slopes, so it is not negative when none of theirs is:
     1 + k·xᵢ not negative for every link gives 1 + k·(chain k l) not negative. -/
-theorem chain_slope_nonneg (k : R) : ∀ l : List R, (∀ x ∈ l, P.nonneg (1 + k * x)) → P.nonneg (1 + k * chain k l)
-  | [], _ => by
-    rw [show (1 : R) + k * chain k [] = 1 by show (1 : R) + k * 0 = 1; constructive_ring]; exact P.one
-  | a :: l, h => by
-    have ha := h a (List.mem_cons_self ..)
-    have hl := chain_slope_nonneg k l (fun x hx => h x (List.mem_cons_of_mem a hx))
-    have e : 1 + k * chain k (a :: l) = (1 + k * a) * (1 + k * chain k l) := by
-      show 1 + k * circK k a (chain k l) = _; unfold circK; constructive_ring
-    rw [e]; exact P.mul ha hl
+theorem chain_slope_nonneg (k : R) (l : List R) (h : ∀ x ∈ l, P.nonneg (1 + k * x)) : P.nonneg (1 + k * chain k l) :=
+  guard_fold (guard_slope k P.nonneg P.one fun _ _ => P.mul) l h
+
+/-- **Bounded on dial k**: a goes with a' when a is at most a' and neither slope is negative. Composition keeps it, by
+    yield composition monotone in both inputs, so yield chain relation by stepwise relation carries it along a chain. -/
+def boundOnDial (k : R) : CompatibleRelation (circK k) 0 (circK k) 0 where
+  rel a a' := P.nonneg (a' - a) ∧ P.nonneg (1 + k * a) ∧ P.nonneg (1 + k * a')
+  identity := by
+    rw [show (0 : R) - 0 = 0 by constructive_ring, show (1 : R) + k * 0 = 1 by constructive_ring]
+    exact ⟨P.zero, P.one, P.one⟩
+  composition h h' :=
+    ⟨yield_composition_monotone_in_both_inputs P h.2.1 h'.2.2 h.1 h'.1,
+      by rw [circK_lift]; exact P.mul h.2.1 h'.2.1, by rw [circK_lift]; exact P.mul h.2.2 h'.2.2⟩
 
 /-- **yield chain bound by stepwise bound** (candidate move, query level; a flow move).
     Plain words: if every step is at most its limit, the chain of the steps is at most the chain of the limits, on any
@@ -242,8 +235,8 @@ theorem chain_slope_nonneg (k : R) : ∀ l : List R, (∀ x ∈ l, P.nonneg (1 +
     Formal: on a commutative ring with a notion of not negative P (`NonnegPart`), for a list of pairs (xᵢ, yᵢ) with
     yᵢ − xᵢ, 1 + k·xᵢ and 1 + k·yᵢ not negative: chain k [y₁, …, yₙ] − chain k [x₁, …, xₙ] is not negative. The dial k
     is a parameter; k = 0 is plain adding.
-    A flow move: one induction along the list, calling yield composition monotone in both inputs at each step (the
-    running chain replaced by its bound, then the step by its limit) and `chain_slope_nonneg` for the limits' chain.
+    A flow move: yield chain relation by stepwise relation (page 9.2.5.9) with the relation `boundOnDial`, which calls
+    yield composition monotone in both inputs once per step. The walk along the list is not repeated here.
     Shape: each step is a line with a stretch that is not negative, and such a line keeps order.
     Settings: fractions and any ordered field (P := `NonnegPart.ofLinearOrder`); the constructive reals and bracket
     numbers (P := `NonnegPart.ofConstructiveReals`, with `NonnegPart.le_iff_nonneg` reading a bracket inequality).
@@ -270,20 +263,10 @@ theorem chain_slope_nonneg (k : R) : ∀ l : List R, (∀ x ∈ l, P.nonneg (1 +
       `gap_run_below`). Was the move yield bound across many steps by telescoping step bounds.
     Was: yield bound across many steps by telescoping step bounds (made general over the dial on review, Dec 22, 2026,
     and over any notion of not negative, so fractions and bracket numbers share one proof). -/
-theorem yield_chain_bound_by_stepwise_bound (k : R) : ∀ l : List (R × R),
-    (∀ p ∈ l, P.nonneg (p.2 - p.1) ∧ P.nonneg (1 + k * p.1) ∧ P.nonneg (1 + k * p.2)) →
-    P.nonneg (chain k (l.map Prod.snd) - chain k (l.map Prod.fst))
-  | [], _ => by
-    rw [show chain k (([] : List (R × R)).map Prod.snd) - chain k (([] : List (R × R)).map Prod.fst) = 0 by
-      show (0 : R) - 0 = 0; constructive_ring]
-    exact P.zero
-  | p :: l, h => by
-    have ⟨hp, hp1, _⟩ := h p (List.mem_cons_self ..)
-    have hl := fun q (hq : q ∈ l) => h q (List.mem_cons_of_mem p hq)
-    have ih := yield_chain_bound_by_stepwise_bound k l hl
-    have hc := chain_slope_nonneg P k (l.map Prod.snd) (fun y hy => by
-      obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hy; exact (hl q hq).2.2)
-    exact yield_composition_monotone_in_both_inputs P hp1 hc hp ih
+theorem yield_chain_bound_by_stepwise_bound (k : R) (l : List (R × R))
+    (h : ∀ p ∈ l, P.nonneg (p.2 - p.1) ∧ P.nonneg (1 + k * p.1) ∧ P.nonneg (1 + k * p.2)) :
+    P.nonneg (chain k (l.map Prod.snd) - chain k (l.map Prod.fst)) :=
+  (yield_chain_relation_by_stepwise_relation (boundOnDial P k) Prod.fst Prod.snd l h).1
 
 /-- **yield limit of composition equal composition of limits** (candidate move, query level; a flow move).
     Plain words: if a is close to A and b is close to B, then a composed with b is close to A composed with B, on any
@@ -358,21 +341,29 @@ def unroll (k : R) (s : Nat → R) : Nat → R
   | 0 => 0
   | n + 1 => circK k (unroll k s n) (s n)
 
+/-- The first n values of a stream, composed, are the chain of those values. -/
+theorem chain_range_eq_unroll (k : R) (s : Nat → R) : ∀ n, chain k ((List.range n).map s) = unroll k s n
+  | 0 => rfl
+  | n + 1 => by
+    rw [List.range_succ, List.map_append, fold_append, chain_range_eq_unroll k s n]
+    exact congrArg (circK k _) (circK_zero k (s n))
+
 /-- **unroll**: any prefix's slope is the product of its slopes, with no limit taken. -/
 theorem unroll_stretch (k : R) (s : Nat → R) : ∀ n, 1 + k * unroll k s (n + 1) = (1 + k * unroll k s n) * (1 + k * s n)
   | n => by simp only [unroll]; exact CircleOp.circK_lift k _ _
 
 /-- Unroll m values, then n more: the same as m + n at once (the stream shifted by m for the rest).
     Not an RCL move: the move unroll was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `Function.iterate_add`. -/
-theorem unroll_add (k : R) (s : Nat → R) (m : Nat) : ∀ n, unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n)
-  | 0 => by simp only [Nat.add_zero, unroll]; rw [circK_zero]
-  | n + 1 => by
-    rw [← Nat.add_assoc, unroll, unroll_add k s m n, unroll, circK_assoc]
+theorem unroll_add (k : R) (s : Nat → R) (m n : Nat) :
+    unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n) := by
+  rw [← chain_range_eq_unroll, List.range_add, List.map_append, fold_append, List.map_map, chain_range_eq_unroll]
+  exact congrArg (circK k _) (chain_range_eq_unroll k (fun i => s (m + i)) n)
 
 /-- A guard holds at every depth of the stream. -/
-theorem guard_unroll {k : R} {P : R → Prop} (h : Guarded k P) (s : Nat → R) (hs : ∀ i, P (s i)) : ∀ n, P (unroll k s n)
-  | 0 => h.1
-  | n + 1 => h.2 _ _ (guard_unroll h s hs n) (hs n)
+theorem guard_unroll {k : R} {P : R → Prop} (h : Guarded k P) (s : Nat → R) (hs : ∀ i, P (s i)) (n : Nat) :
+    P (unroll k s n) := by
+  rw [← chain_range_eq_unroll]
+  exact guard_fold h _ fun a ha => by obtain ⟨i, _, rfl⟩ := List.mem_map.mp ha; exact hs i
 
 end Unroll
 
@@ -422,8 +413,8 @@ abbrev map {α β : Type} (f : α → β) (l : List α) : List β := List.map f 
 /-- **filter** is `List.filter`: keep the items that pass the test. -/
 abbrev filter {α : Type} (p : α → Bool) (l : List α) : List α := List.filter p l
 
-/-- **fold** is `List.foldr` with the operation: compose every item, starting from 0. -/
-abbrev fold (k : R) (l : List R) : R := List.foldr (circK k) 0 l
+/-- **fold** is `chain` under its programming name: compose every item, starting from 0. New text says chain. -/
+abbrev fold (k : R) (l : List R) : R := chain k l
 
 /-- **zip** is `List.zipWith` with the operation: compose two lists item by item. -/
 abbrev zip (k : R) (l l' : List R) : List R := List.zipWith (circK k) l l'
@@ -433,19 +424,13 @@ abbrev scan (k : R) (l : List R) : List R := List.scanl (circK k) 0 l
 
 /-- fold is the big composition `chain`.
     Not an RCL move: the move fold was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.prod`, `List.foldr`. -/
-theorem fold_is_chain (k : R) : ∀ l : List R, fold k l = chain k l
-  | [] => rfl
-  | a :: l => by show circK k a (fold k l) = circK k a (chain k l); rw [fold_is_chain k l]
+theorem fold_is_chain (k : R) (l : List R) : fold k l = chain k l := rfl
 
 /-- **map through a fold**: a map that carries composition on dial k to composition on dial k′, and 0 to 0, goes
     through the whole fold. The lift (to lines) and every camera move that keeps composition are of this kind.
     Not an RCL move: the move map was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `map_list_prod`. -/
-theorem map_fold {k k' : R} (f : R → R) (hf : ∀ a b, f (circK k a b) = circK k' (f a) (f b)) (h0 : f 0 = 0) :
-    ∀ l : List R, f (fold k l) = fold k' (map f l)
-  | [] => h0
-  | a :: l => by
-    show f (circK k a (fold k l)) = circK k' (f a) (fold k' (map f l))
-    rw [hf, map_fold f hf h0 l]
+theorem map_fold {k k' : R} (f : R → R) (hf : ∀ a b, f (circK k a b) = circK k' (f a) (f b)) (h0 : f 0 = 0)
+    (l : List R) : f (fold k l) = fold k' (map f l) := map_chain f h0 hf l
 
 /-- **filter under a guard**: a guarded property holds for the fold of the items that pass a test, if every item
     that passes has it.
@@ -488,11 +473,8 @@ results, or compose everything at once. Flatten after map, with no monad. -/
 abbrev unnest {α β : Type} (f : α → List β) (l : List α) : List β := List.flatMap f l
 
 /-- **unnest a list of blocks**: folding the blocks run together is folding each block, then folding the results. -/
-theorem unnest_blocks (k : R) : ∀ ls : List (List R), fold k ls.flatten = fold k (map (fold k) ls)
-  | [] => rfl
-  | l :: ls => by
-    rw [List.flatten_cons, fold_is_chain, fold_append, ← fold_is_chain, ← fold_is_chain, unnest_blocks k ls]
-    rfl
+theorem unnest_blocks (k : R) (ls : List (List R)) : fold k ls.flatten = fold k (map (fold k) ls) :=
+  yield_chain_equal_by_regrouped_composition k (.refl _)
 
 /-- **unnest**: a chain of chains is one chain. Folding the unnested list is folding each item's block, then folding
     the results; one statement for any number of blocks of any size.
@@ -516,22 +498,21 @@ Being on the wall −1/k is such a test, because the slope of a chain is the pro
 **cut** splits a chain at any point and glues it back: the chain is the chain of the first part composed with the
 chain of the rest. `cut_while` cuts where a test first fails, such as the rising part of a one-peak list. -/
 
+/-- An "or" run along a list says that some item passes. -/
+theorem foldr_or_iff {α : Type} (P : α → Prop) : ∀ l : List α, (l.map P).foldr Or False ↔ ∃ a ∈ l, P a
+  | [] => ⟨False.elim, fun ⟨_, h, _⟩ => absurd h List.not_mem_nil⟩
+  | a :: l => (or_congr Iff.rfl (foldr_or_iff P l)).trans
+      ⟨fun h => h.elim (fun h => ⟨a, List.mem_cons_self, h⟩) fun ⟨b, hb, h⟩ => ⟨b, List.mem_cons_of_mem a hb, h⟩,
+        fun ⟨_, hb, h⟩ => (List.mem_cons.mp hb).elim (fun e => .inl (e ▸ h)) fun hb => .inr ⟨_, hb, h⟩⟩
+
 /-- **probe**: a test that a composition passes exactly when one piece does, and that 0 fails, holds for a chain
-    exactly when it holds for some piece. -/
-theorem probe {k : R} {P : R → Prop} (hP : ∀ a b, P (circK k a b) ↔ P a ∨ P b) (h0 : ¬ P 0) :
-    ∀ l : List R, P (fold k l) ↔ ∃ a ∈ l, P a
-  | [] => by simp only [List.not_mem_nil, false_and, exists_false, iff_false]; exact h0
-  | a :: l => by
-    show P (circK k a (fold k l)) ↔ _
-    rw [hP, probe hP h0 l]
-    constructor
-    · rintro (h | ⟨b, hb, h⟩)
-      · exact ⟨a, List.mem_cons_self, h⟩
-      · exact ⟨b, List.mem_cons_of_mem a hb, h⟩
-    · rintro ⟨b, hb, h⟩
-      rcases List.mem_cons.mp hb with rfl | hb
-      · exact Or.inl h
-      · exact Or.inr ⟨b, hb, h⟩
+    exactly when it holds for some piece. The yes-or-no-test setting of yield chain relation by stepwise relation
+    (page 9.2.5.9). -/
+theorem probe {k : R} {P : R → Prop} (hP : ∀ a b, P (circK k a b) ↔ P a ∨ P b) (h0 : ¬ P 0) (l : List R) :
+    P (fold k l) ↔ ∃ a ∈ l, P a := by
+  have c := yield_chain_relation_by_stepwise_relation (.ofTest P h0 hP) (fun a => a) P l fun _ _ => Iff.rfl
+  rw [List.map_id'] at c
+  exact Iff.trans c (foldr_or_iff P l)
 
 /-- **yield_zero_product_property_of_chain** (was probe the wall): a chain lands on the wall −1/k (its slope 1 + k·x is 0) exactly when some piece does. Needs
     values where a product is 0 only when a factor is (whole numbers, fractions), and 1 ≠ 0.

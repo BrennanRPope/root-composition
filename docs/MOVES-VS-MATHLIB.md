@@ -43,7 +43,7 @@ does it), and `yield_part_bound` → `sq_le_of_add_sq_eq`, `yield_part_bound_siz
 `yield_root_of_zero` → `root_of_P_eq_zero`, `yield_link_factor` → `link_stretch_dvd_chain_stretch`, `yield_off_seam` →
 `not_dvd_of_dvd_succ`, `yield_lone_step_witness` → `exists_modEq_one_zero_of_coprime`, `yield_fills` →
 `perm_of_nodup_subset_of_length_le`, `yield_bases_ordered_like_powers` → `le_of_pow_succ_le_pow_succ`,
-`yield_bound_by_join` → `chain_bound_by_links` (and `_below`), `is_undo` → `circK_eq_zero_iff_lift_comp_eq_id`. Seven
+`yield_bound_by_join` → `chain_bound_by_links` (and `_below`), `is_undo` → `circK_eq_zero_iff_view_as_affine_map_comp_eq_id`. Seven
 proofs written in moves changed, so no step calls a dropped move: pigeonhole and Euler's theorem (now core Lean's
 `List.Nodup.length_le_of_subset`), and the Chinese remainder theorem, infinitely many primes, Young's inequality,
 Gauss–Lucas and Cauchy–Schwarz in the plane (now the renamed ordinary lemmas). Lemmas with plain math names

@@ -41,6 +41,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -123,30 +124,31 @@ theorem mul_le_mul' {a a' b b' : K} (ha : 0 ≤ a) (hb : 0 ≤ b) (h1 : a ≤ a'
   have s2 := yield_product_monotone_in_one_input .weak .first h1 hb'
   exact OrderedFieldFacts.le_trans s1 s2
 
-/-- The sizes of a chain's links, joined at k = 1, are never negative. -/
-theorem chain_nonneg (N : Size R K) : ∀ l : List R, 0 ≤ chain (1 : K) (l.map N.n)
-  | [] => OrderedFieldFacts.le_refl
-  | a :: l => by
-    simp only [List.map_cons, chain]; unfold circK
-    have h1 := N.nonneg a; have h2 := chain_nonneg N l
-    have : 0 ≤ N.n a * chain (1 : K) (l.map N.n) := yield_product_keeps_sign_above_zero .weak h1 h2
-    simp only [Semiring.one_mul]; constructive_linarith
+/-- **A size bound on a link**: x goes with e when the size of x is at most e. Composing on dial 1 on both sides keeps
+    it, since |x + y + xy| ≤ |x| + |y| + |x|·|y|, so yield chain relation by stepwise relation (page 9.2.5.9) carries it
+    along a chain. -/
+def sizeAtMostLink (N : Size R K) : CompatibleRelation (circK (1 : R)) 0 (circK (1 : K)) 0 where
+  rel x e := N.n x ≤ e
+  identity := by rw [N.zero]; exact OrderedFieldFacts.le_refl
+  composition {x d y e} hx hy := by
+    unfold circK
+    have e1 := N.add_le (x + y) (1 * x * y)
+    have e2 := N.add_le x y
+    have e3 : N.n (1 * x * y) = N.n x * N.n y := by rw [Semiring.one_mul, N.mul]
+    have hm := mul_le_mul' (N.nonneg x) (N.nonneg y) hx hy
+    rw [e3] at e1
+    simp only [Semiring.one_mul] at e1 ⊢
+    constructive_linarith
 
 /-- **Chain bound, from above**: the size of a chain at k = 1 is at most its links' sizes joined at k = 1. -/
-theorem chain_bound (N : Size R K) : ∀ l : List R, N.n (chain 1 l) ≤ chain (1 : K) (l.map N.n)
-  | [] => by simp only [chain, List.map_nil]; rw [N.zero]; exact OrderedFieldFacts.le_refl
-  | a :: l => by
-    simp only [chain, List.map_cons]; unfold circK
-    have ih := chain_bound N l
-    have e1 := N.add_le (a + chain 1 l) (1 * a * chain 1 l)
-    have e2 := N.add_le a (chain 1 l)
-    have e3 := N.mul (1 * a) (chain 1 l)
-    have e4 := N.mul 1 a
-    rw [N.one] at e4; rw [e4] at e3
-    have hm : N.n a * N.n (chain 1 l) ≤ N.n a * chain (1 : K) (l.map N.n) :=
-      yield_product_monotone_in_one_input .weak .second ih (N.nonneg a)
-    simp only [Semiring.one_mul] at e1 e3 ⊢
-    constructive_linarith
+theorem chain_bound (N : Size R K) (l : List R) : N.n (chain 1 l) ≤ chain (1 : K) (l.map N.n) := by
+  have c := yield_chain_relation_by_stepwise_relation (sizeAtMostLink N) (fun a => a) N.n l
+    fun _ _ => OrderedFieldFacts.le_refl
+  rwa [List.map_id'] at c
+
+/-- The sizes of a chain's links, joined at k = 1, are never negative: they are at least the chain's own size. -/
+theorem chain_nonneg (N : Size R K) (l : List R) : 0 ≤ chain (1 : K) (l.map N.n) :=
+  OrderedFieldFacts.le_trans (N.nonneg (chain 1 l)) (chain_bound N l)
 
 /-- The same, stated for an error F with 1 + F a product of 1 + xᵢ. -/
 theorem chain_bound' (N : Size R K) (F : R) (l : List R)
@@ -163,28 +165,28 @@ theorem size_one_add (N : Size R K) (x : R) : 1 - N.n x ≤ N.n (1 + x) := by
   have e : 1 + x + -x = 1 := by constructive_ring
   rw [e, N.one, N.neg] at h; constructive_linarith
 
-/-- **Chain bound, from below**: if every link has size at most 1, then
-    n(1 + chain) ≥ 1 − (the links' sizes joined at k = −1), and that lower bound is never negative. -/
-theorem chain_bound_below (N : Size R K) : ∀ l : List R, (∀ x ∈ l, N.n x ≤ 1) →
-    0 ≤ 1 - chain (-1 : K) (l.map N.n) ∧ 1 - chain (-1 : K) (l.map N.n) ≤ N.n (1 + chain 1 l)
-  | [], _ => by
-    simp only [chain, List.map_nil]; rw [show (1 : R) + 0 = 1 by constructive_ring, N.one]
+/-- **A size bound on 1 + a link, from below**: x goes with e when 1 − e is not negative and is at most the size of
+    1 + x. Composing keeps it, on dial 1 for the links and dial −1 for the bounds, because both 1 + x and 1 − e
+    multiply. -/
+def sizeOfLiftAtLeast (N : Size R K) : CompatibleRelation (circK (1 : R)) 0 (circK (-1 : K)) 0 where
+  rel x e := 0 ≤ 1 - e ∧ 1 - e ≤ N.n (1 + x)
+  identity := by
+    rw [show (1 : R) + 0 = 1 by constructive_ring, N.one]
     have := OrderedFieldFacts.zero_lt_one (α := K)
     constructor <;> constructive_linarith
-  | a :: l, hl => by
-    have ha : N.n a ≤ 1 := hl a (List.mem_cons_self ..)
-    have ⟨h0, ih⟩ := chain_bound_below N l (fun x hx => hl x (List.mem_cons_of_mem a hx))
-    simp only [chain, List.map_cons]
-    have sR := CircleOp.circK_lift (-1 : K) (N.n a) (chain (-1) (l.map N.n))
-    have sL := CircleOp.circK_lift (1 : R) a (chain 1 l)
-    simp only [Semiring.one_mul] at sL
-    have e : N.n (1 + circK 1 a (chain 1 l)) = N.n (1 + a) * N.n (1 + chain 1 l) := by rw [sL, N.mul]
-    have hlow := size_one_add N a
-    have hp := mul_le_mul' (show 0 ≤ 1 - N.n a by constructive_linarith) h0 hlow ih
-    have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ 1 - N.n a by constructive_linarith) h0
-    have sR' : 1 - circK (-1) (N.n a) (chain (-1) (l.map N.n)) = (1 - N.n a) * (1 - chain (-1) (l.map N.n)) := by
-      unfold circK; constructive_ring
-    rw [sR', e]; exact ⟨hnn, hp⟩
+  composition {x d y e} hx hy := by
+    have lift : N.n (1 + circK 1 x y) = N.n (1 + x) * N.n (1 + y) := by
+      rw [show (1 : R) + circK 1 x y = (1 + x) * (1 + y) by unfold circK; constructive_ring, N.mul]
+    rw [lift, show 1 - circK (-1 : K) d e = (1 - d) * (1 - e) by unfold circK; constructive_ring]
+    exact ⟨yield_product_keeps_sign_above_zero .weak hx.1 hy.1, mul_le_mul' hx.1 hy.1 hx.2 hy.2⟩
+
+/-- **Chain bound, from below**: if every link has size at most 1, then
+    n(1 + chain) ≥ 1 − (the links' sizes joined at k = −1), and that lower bound is never negative. -/
+theorem chain_bound_below (N : Size R K) (l : List R) (hl : ∀ x ∈ l, N.n x ≤ 1) :
+    0 ≤ 1 - chain (-1 : K) (l.map N.n) ∧ 1 - chain (-1 : K) (l.map N.n) ≤ N.n (1 + chain 1 l) := by
+  have c := yield_chain_relation_by_stepwise_relation (sizeOfLiftAtLeast N) (fun a => a) N.n l
+    fun x hx => ⟨by have := hl x hx; constructive_linarith, size_one_add N x⟩
+  rwa [List.map_id'] at c
 
 end ChainBound
 
@@ -202,52 +204,20 @@ variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrd
     at k = 1.
     Not an RCL move: the move yield bound by join was dropped in the Dec 12, 2026 move review as a copy. Mathlib:
     `Finset.prod_le_prod`. -/
-theorem chain_bound_by_links (N : Size R K) : ∀ l : List (R × K), (∀ p ∈ l, N.n p.1 ≤ p.2) →
-    0 ≤ chain (1 : K) (l.map Prod.snd) ∧ N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : K) (l.map Prod.snd)
-  | [], _ => by
-    simp only [chain, List.map_nil]; rw [N.zero]; exact ⟨OrderedFieldFacts.le_refl, OrderedFieldFacts.le_refl⟩
-  | p :: l, hl => by
-    have hp : N.n p.1 ≤ p.2 := hl p (List.mem_cons_self ..)
-    have ⟨h0, ih⟩ := chain_bound_by_links N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
-    simp only [chain, List.map_cons]; unfold circK
-    have hn := N.nonneg p.1
-    have e1 := N.add_le (p.1 + chain 1 (l.map Prod.fst)) (1 * p.1 * chain 1 (l.map Prod.fst))
-    have e2 := N.add_le p.1 (chain 1 (l.map Prod.fst))
-    have e3 := N.mul (1 * p.1) (chain 1 (l.map Prod.fst))
-    have e4 := N.mul 1 p.1
-    rw [N.one] at e4; rw [e4] at e3
-    have hm := mul_le_mul' hn (N.nonneg _) hp ih
-    have hnn : 0 ≤ p.2 * chain (1 : K) (l.map Prod.snd) :=
-      yield_product_keeps_sign_above_zero .weak (show 0 ≤ p.2 by constructive_linarith) h0
-    simp only [Semiring.one_mul] at e1 e3 ⊢
-    constructor <;> constructive_linarith
+theorem chain_bound_by_links (N : Size R K) (l : List (R × K)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2) :
+    0 ≤ chain (1 : K) (l.map Prod.snd) ∧ N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : K) (l.map Prod.snd) :=
+  have c := yield_chain_relation_by_stepwise_relation (sizeAtMostLink N) Prod.fst Prod.snd l hl
+  ⟨OrderedFieldFacts.le_trans (N.nonneg _) c, c⟩
 
 -- `join_above`: same statement as `Moves.Shortcuts.chain_bound_by_links`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **chain_bound_by_links_below** (from below): if every bound is at most 1, the size of 1 + chain is at least 1 − (the bounds joined
     at k = −1), and that lower bound is never negative. -/
-theorem chain_bound_by_links_below (N : Size R K) : ∀ l : List (R × K), (∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) →
+theorem chain_bound_by_links_below (N : Size R K) (l : List (R × K)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) :
     0 ≤ 1 - chain (-1 : K) (l.map Prod.snd) ∧
-      1 - chain (-1 : K) (l.map Prod.snd) ≤ N.n (1 + chain 1 (l.map Prod.fst))
-  | [], _ => by
-    simp only [chain, List.map_nil]; rw [show (1 : R) + 0 = 1 by constructive_ring, N.one]
-    have := OrderedFieldFacts.zero_lt_one (α := K)
-    constructor <;> constructive_linarith
-  | p :: l, hl => by
-    have ⟨hp, hp1⟩ := hl p (List.mem_cons_self ..)
-    have ⟨h0, ih⟩ := chain_bound_by_links_below N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
-    simp only [chain, List.map_cons]
-    have sR := CircleOp.circK_lift (-1 : K) p.2 (chain (-1) (l.map Prod.snd))
-    have sL := CircleOp.circK_lift (1 : R) p.1 (chain 1 (l.map Prod.fst))
-    simp only [Semiring.one_mul] at sL
-    have e : N.n (1 + circK 1 p.1 (chain 1 (l.map Prod.fst)))
-        = N.n (1 + p.1) * N.n (1 + chain 1 (l.map Prod.fst)) := by rw [sL, N.mul]
-    have hlow := size_one_add N p.1
-    have hm := mul_le_mul' (show 0 ≤ 1 - p.2 by constructive_linarith) h0 (show 1 - p.2 ≤ N.n (1 + p.1) by constructive_linarith) ih
-    have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ 1 - p.2 by constructive_linarith) h0
-    have sR' : 1 - circK (-1) p.2 (chain (-1) (l.map Prod.snd)) = (1 - p.2) * (1 - chain (-1) (l.map Prod.snd)) := by
-      unfold circK; constructive_ring
-    rw [sR', e]; exact ⟨hnn, hm⟩
+      1 - chain (-1 : K) (l.map Prod.snd) ≤ N.n (1 + chain 1 (l.map Prod.fst)) :=
+  yield_chain_relation_by_stepwise_relation (sizeOfLiftAtLeast N) Prod.fst Prod.snd l fun p hp => by
+    have := hl p hp; have := size_one_add N p.1; constructor <;> constructive_linarith
 
 -- `join_below`: same statement as `Moves.Shortcuts.chain_bound_by_links_below`, kept there (one proof per fact, Dec 17, 2026).
 

@@ -213,13 +213,12 @@ theorem rsum_geometric (x : α) (m : Nat) : (1 - x) * rsum (fun k => x ^ k) m = 
 
 /-- A sum over 0, …, m − 1 is the chain on dial 0 (plain adding) of the same values, so the moves on chains read
     sums. -/
-theorem chain_zero_range_eq_rsum (f : Nat → α) : ∀ m, Moves.Borrowed.chain 0 ((List.range m).map f) = rsum f m
+theorem chain_zero_range_eq_rsum (f : Nat → α) : ∀ m, chain 0 ((List.range m).map f) = rsum f m
   | 0 => rfl
   | m + 1 => by
-    rw [List.range_succ, List.map_append, Moves.Borrowed.fold_append, chain_zero_range_eq_rsum f m]
-    simp only [List.map_cons, List.map_nil, Moves.Borrowed.chain]
-    show circK 0 (rsum f m) (circK 0 (f m) 0) = rsum f m + f m
-    unfold circK; constructive_ring
+    rw [List.range_succ, List.map_append, Moves.Borrowed.fold_append, chain_zero_range_eq_rsum f m, List.map_singleton,
+      chain_cons, chain_nil, circK_zero, circK_weight_zero]
+    rfl
 
 /-- **Termwise bounds add up, for any notion of not negative**: if g k − f k is not negative for every k < m, so is
     Σ g − Σ f. This is yield chain bound by stepwise bound at dial 0, read on sums (`chain_zero_range_eq_rsum`); the
@@ -232,21 +231,20 @@ theorem _root_.Moves.Limits.NonnegPart.rsum_le (P : Moves.Limits.NonnegPart α) 
     (fun p hp => by
       obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hp
       exact ⟨h k (List.mem_range.mp hk), one _, one _⟩)
-  have e1 : ((List.range m).map (fun k => (f k, g k))).map Prod.fst = (List.range m).map f := by rw [List.map_map]; rfl
-  have e2 : ((List.range m).map (fun k => (f k, g k))).map Prod.snd = (List.range m).map g := by rw [List.map_map]; rfl
-  rwa [e1, e2, chain_zero_range_eq_rsum, chain_zero_range_eq_rsum] at b
+  rw [List.map_map, List.map_map] at b
+  rw [← chain_zero_range_eq_rsum, ← chain_zero_range_eq_rsum]; exact b
 
-theorem rsum_add (f g : Nat → α) : ∀ m, rsum (fun k => f k + g k) m = rsum f m + rsum g m
-  | 0 => by show (0 : α) = 0 + 0; constructive_ring
-  | m + 1 => by
-    show rsum (fun k => f k + g k) m + (f m + g m) = rsum f m + f m + (rsum g m + g m)
-    rw [rsum_add f g m]; constructive_ring
+/-- Two sums over the same places add up place by place: `Moves.LevelSets.chain_map_compose` on dial 0. -/
+theorem rsum_add (f g : Nat → α) (m : Nat) : rsum (fun k => f k + g k) m = rsum f m + rsum g m := by
+  have c := Moves.LevelSets.chain_map_compose (0 : α) (List.range m) f g
+  simp only [circK_weight_zero, chain_zero_range_eq_rsum] at c; exact c.symm
 
-theorem rsum_mul (c : α) (f : Nat → α) : ∀ m, rsum (fun k => c * f k) m = c * rsum f m
-  | 0 => by show (0 : α) = c * 0; constructive_ring
-  | m + 1 => by
-    show rsum (fun k => c * f k) m + c * f m = c * (rsum f m + f m)
-    rw [rsum_mul c f m]; constructive_ring
+/-- A common factor comes out of a sum: scaling goes through a chain on dial 0 (`Moves.map_chain`). -/
+theorem rsum_mul (c : α) (f : Nat → α) (m : Nat) : rsum (fun k => c * f k) m = c * rsum f m := by
+  have e := Moves.map_chain (k := 0) (op' := circK 0) (e' := 0) (fun a => c * a) (Semiring.mul_zero c)
+    (fun a b => by rw [circK_weight_zero, circK_weight_zero]; constructive_ring) ((List.range m).map f)
+  rw [List.map_map, chain_zero_range_eq_rsum] at e
+  exact (e.trans (chain_zero_range_eq_rsum _ m)).symm
 
 theorem rsum_shift (f : Nat → α) : ∀ m, rsum f (m + 1) = f 0 + rsum (fun k => f (k + 1)) m
   | 0 => by show (0 : α) + f 0 = f 0 + 0; constructive_ring
@@ -261,10 +259,8 @@ theorem rsum_congr {f g : Nat → α} : ∀ m, (∀ k, k < m → f k = g k) → 
   | 0, _ => rfl
   | m + 1, h => by simp only [rsum]; rw [rsum_congr m (fun k hk => h k (by constructive_linarith)), h m (by constructive_linarith)]
 
-theorem rsum_zero (m : Nat) : rsum (fun _ => (0 : α)) m = 0 := by
-  induction m with
-  | zero => rfl
-  | succ m ih => simp only [rsum, ih]; exact OrderedFieldFacts.add_zero _
+theorem rsum_zero (m : Nat) : rsum (fun _ => (0 : α)) m = 0 :=
+  (chain_zero_range_eq_rsum _ m).symm.trans (Moves.LevelSets.chain_map_zero 0 (List.range m))
 
 /-- Sums of sums can be taken in either order. -/
 theorem rsum_swap (F : Nat → Nat → α) (N : Nat) :
@@ -283,12 +279,23 @@ theorem rsum_sub (f g : Nat → α) : ∀ m, rsum (fun k => f k - g k) m = rsum 
 
 /-- **Telescope**: the steps of g add up to g's whole rise. Formal: Σ_{k < m} (g (k+1) − g k) = g m − g 0. Plain
     words: walking a staircase step by step climbs exactly from its first stair to its last. Shape: the inner stairs
-    cancel in pairs, leaving the two ends. The one proof of this fact; `ftc_add` on page 7.2.1 reads it, and the
-    winding counts on page 9.2.5.1 use it on whole numbers. Standard terms: telescoping sum; discrete fundamental
+    cancel in pairs, leaving the two ends. The dial-0 setting of yield end equal start composed with chain of steps
+    (page 9.2.5.9); `ftc_add` on page 7.2.1 reads it, and the winding counts on page 9.2.5.1 use it on whole numbers. Standard terms: telescoping sum; discrete fundamental
     theorem of calculus. -/
-theorem rsum_telescope (g : Nat → α) : ∀ m, rsum (fun k => g (k + 1) - g k) m = g m - g 0
-  | 0 => by simp only [rsum]; constructive_ring
-  | m + 1 => by simp only [rsum]; rw [rsum_telescope g m]; constructive_ring
+theorem rsum_telescope (g : Nat → α) (m : Nat) : rsum (fun k => g (k + 1) - g k) m = g m - g 0 := by
+  have c := Moves.yield_end_equal_start_composed_with_chain_of_steps (0 : α) (fun k => g (k + 1) - g k) g m
+    fun i _ => by rw [circK_weight_zero]; constructive_ring
+  rw [chain_zero_range_eq_rsum, circK_weight_zero] at c; rw [← c]; constructive_ring
+
+/-- **A correction that comes back to its start adds nothing round a loop**, on sums: if each step t i is s i plus the
+    change in r, and r ends where it began, the two sums agree. The dial-0 setting of `Moves.chain_eq_of_closed_loop`
+    (page 9.2.5.9). Used for winding numbers (pages 9.2.5.1 and 9.2.5.2). -/
+theorem rsum_eq_of_closed_loop (s t r : Nat → α) (m : Nat) (step : ∀ i, i < m → t i = s i + (r (i + 1) - r i))
+    (closed : r m = r 0) : rsum t m = rsum s m := by
+  have c := Moves.chain_eq_of_closed_loop (0 : α) s t (fun i => r (i + 1) - r i) r m
+    (fun i hi => by rw [circK_weight_zero]; exact step i hi) (fun i _ => by rw [circK_weight_zero]; constructive_ring)
+    closed (u := -r 0) (by rw [circK_weight_zero]; constructive_ring)
+  rwa [chain_zero_range_eq_rsum, chain_zero_range_eq_rsum] at c
 
 /-- **Rises bounded step by step bound the whole rise**, for any notion of not negative: if every rise of y is at
     least the matching rise of x, then y's whole rise over 0, …, m is at least x's. A reading of `NonnegPart.rsum_le`

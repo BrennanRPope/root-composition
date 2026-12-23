@@ -251,33 +251,8 @@ theorem yield_glued_whole_agrees_with_every_piece [DecidableEq β] (ps : List (P
 section Totals
 variable {R : Type} [CommSemiring R]
 
-/-- The big composition does not see order: any reshuffle has the same total (dial k).
-    Dial 1 is `CircleOp.foldCirc_perm`; this is the same fact on every dial. Mathlib: `List.Perm.prod_eq`. -/
-theorem chain_perm (k : R) {l l' : List R} (h : l.Perm l') : chain k l = chain k l' := by
-  induction h with
-  | nil => rfl
-  | cons x _ ih => simp only [chain]; rw [ih]
-  | swap x y l => simp only [chain]; rw [← circK_assoc, ← circK_assoc, circK_comm k y x]
-  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
-
-/-- Composing two chains over the same points is the chain of the pointwise composites:
-    (chain of f) ∘ₖ (chain of g) = chain of (f ∘ₖ g). The operation is commutative and associative, so the terms can be
-    regrouped in pairs. -/
-theorem chain_map_compose (k : R) {α : Type} (xs : List α) (f g : α → R) :
-    circK k (chain k (xs.map f)) (chain k (xs.map g)) = chain k (xs.map fun x => circK k (f x) (g x)) := by
-  induction xs with
-  | nil => show circK k 0 0 = 0; exact circK_zero k 0
-  | cons x xs ih =>
-    show circK k (circK k (f x) (chain k (xs.map f))) (circK k (g x) (chain k (xs.map g))) =
-      circK k (circK k (f x) (g x)) (chain k (xs.map fun x => circK k (f x) (g x)))
-    rw [← ih, ← circK_assoc, ← circK_assoc, circK_assoc k (f x) (chain k (xs.map f)) (g x),
-      circK_comm k (chain k (xs.map f)) (g x), ← circK_assoc]
-
-/-- The chain of a list of zeros is zero. -/
-theorem chain_map_zero (k : R) {α : Type} (xs : List α) : chain k (xs.map fun _ => (0 : R)) = 0 := by
-  induction xs with
-  | nil => rfl
-  | cons x xs ih => show circK k 0 (chain k (xs.map fun _ => (0 : R))) = 0; rw [ih]; exact circK_zero k 0
+-- `chain_perm` (order), `chain_map_compose` (two chains in pairs) and `chain_map_zero` are on page 9.2.5.9's file, with the
+-- core move yield chain equal by regrouped composition.
 
 /-- **yield chain zero by undoing permutation** (candidate move, query level; a flow move).
 
@@ -321,10 +296,9 @@ theorem yield_chain_zero_by_undoing_permutation (k : R) {α : Type} (xs : List �
   conv => lhs; arg 3; rw [e]
   rw [chain_map_compose, List.map_congr_left h, chain_map_zero]
 
-/-- A sum is the chain on dial 0. -/
-theorem chain_zero_eq_sumL : ∀ l : List R, chain 0 l = sumL l
-  | [] => rfl
-  | a :: l => by show circK 0 a (chain 0 l) = a + sumL l; rw [circK_weight_zero, chain_zero_eq_sumL l]
+-- `chain_zero_eq_sumL` (a sum is the chain on dial 0) is `CircleOp.chain_zero_eq_sumL`, beside `chain` in the base file;
+-- its name here still works.
+export CircleOp (chain_zero_eq_sumL)
 
 -- `chain_append` (The total of two lists run together is the composition of their totals (dial k)): same statement as `Moves.Borrowed.fold_append`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -382,16 +356,14 @@ theorem partition_into_level_sets_holds_every_point_once (key : α → κ) (xs :
   sliceMembers_perm key _ xs (nodup_distinctValues _)
     (fun x hx => (mem_distinctValues _ _).mpr (List.mem_map.mpr ⟨x, hx, rfl⟩))
 
-/-- The total over the slices run together is the total of the slices' totals. -/
-theorem chain_sliceMembers (k : R) (key : α → κ) (val : α → R) (xs : List α) :
-    ∀ levels : List κ, chain k ((sliceMembers key levels xs).map val)
-      = chain k (levels.map (fun c => chain k ((xs.filter (fun x => decide (key x = c))).map val)))
-  | [] => rfl
-  | c :: cs => by
-    have ih := chain_sliceMembers k key val xs cs
-    simp only [sliceMembers] at ih ⊢
-    simp only [List.flatMap_cons, List.map_append, List.map_cons, chain]
-    rw [Moves.Borrowed.fold_append, ih]
+/-- The total over the slices run together is the total of the slices' totals: yield chain equal by regrouped
+    composition with one block per slice. -/
+theorem chain_sliceMembers (k : R) (key : α → κ) (val : α → R) (xs : List α) (levels : List κ) :
+    chain k ((sliceMembers key levels xs).map val)
+      = chain k (levels.map (fun c => chain k ((xs.filter (fun x => decide (key x = c))).map val))) := by
+  rw [sliceMembers, List.map_flatMap, List.flatMap_def,
+    yield_chain_equal_by_regrouped_composition k (.refl _), List.map_map]
+  rfl
 
 /-- The total over slices for any listed values: if every point's key is one of the listed values, each listed once,
     the big composition over the whole list is the big composition of the slices' own big compositions. The move
@@ -432,14 +404,8 @@ variable {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K] [St
 attribute [local instance] OrderedFieldFacts.decEqOfDecLE
 
 /-- The slope of a chain is the product of its links' slopes, so it is above zero when each of theirs is. -/
-theorem chain_slope_pos (k : K) : ∀ l : List K, (∀ x ∈ l, 0 < 1 + k * x) → 0 < 1 + k * chain k l
-  | [], _ => by show (0 : K) < 1 + k * 0; constructive_linarith
-  | a :: l, h => by
-    have ha := h a (List.mem_cons_self ..)
-    have hl := chain_slope_pos k l (fun x hx => h x (List.mem_cons_of_mem a hx))
-    have e : 1 + k * circK k a (chain k l) = (1 + k * a) * (1 + k * chain k l) := by unfold circK; constructive_ring
-    show 0 < 1 + k * circK k a (chain k l)
-    rw [e]; exact yield_product_keeps_sign_above_zero .strict ha hl
+theorem chain_slope_pos (k : K) (l : List K) (h : ∀ x ∈ l, 0 < 1 + k * x) : 0 < 1 + k * chain k l :=
+  guard_fold (guard_pos_slope k) l h
 
 /-- **The condition on the total, from slopes above zero**: if 1 + k·x is above zero for every x in l, then the
     chain T of l composed with itself is nothing only when T = 0. T ∘ₖ T = T·(2 + k·T), and 2 + k·T = 1 + (1 + k·T) is

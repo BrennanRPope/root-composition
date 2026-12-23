@@ -24,11 +24,12 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Borrowed
 
-open CircleOp SlopeIntercept Lean.Grind
+open CircleOp SlopeIntercept Lean.Grind Moves
 
 set_option linter.unusedSectionVars false
 
@@ -36,11 +37,6 @@ set_option linter.unusedSectionVars false
 
 section GroupBy
 variable {R : Type} [CommSemiring R]
-
-/-- The big composition (a fold): a₁ ∘ a₂ ∘ … ∘ aₙ on dial k, with the empty chain 0. -/
-def chain (k : R) : List R → R
-  | [] => 0
-  | a :: l => circK k a (chain k l)
 
 /-- The elementary symmetric function eⱼ: the sum of the products of the j-element sub-lists. -/
 def esymm : List R → Nat → R
@@ -53,13 +49,11 @@ def layers (k : R) (l : List R) : Nat → R
   | 0 => 0
   | n + 1 => layers k l n + k ^ n * esymm l (n + 1)
 
-/-- Fold–map fusion: the slope of a chain is the product of the slopes of its elements. -/
+/-- The slope of a chain is the product of the slopes of its elements: the map setting of yield chain relation by
+    stepwise relation (page 9.2.5.9), for the map a ↦ 1 + k·a, which turns composing into multiplying. -/
 theorem stretch_chain (k : R) (l : List R) :
-    1 + k * chain k l = (l.map (fun a => 1 + k * a)).foldr (· * ·) 1 := by
-  induction l with
-  | nil => simp only [chain, List.map_nil, List.foldr_nil]; constructive_ring
-  | cons a l ih =>
-    simp only [chain, List.map_cons, List.foldr_cons]; rw [← ih, circK_lift]
+    1 + k * chain k l = (l.map (fun a => 1 + k * a)).foldr (· * ·) 1 :=
+  map_chain (fun a => 1 + k * a) (by constructive_ring) (circK_lift k) l
 
 /-- No sub-list is longer than the list. -/
 theorem esymm_of_lt : ∀ (l : List R) (j : Nat), l.length < j → esymm l j = 0
@@ -109,7 +103,7 @@ theorem yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials (k : 
   induction l with
   | nil => rfl
   | cons a l ih =>
-    simp only [chain, List.length_cons]
+    simp only [chain_cons, List.length_cons]
     rw [layers_cons, layers_stable k l l.length (Nat.le_refl _), ← ih]; unfold circK; constructive_ring
 
 /-- Three elements: `dial_three` as one instance of GROUP BY. -/
@@ -119,7 +113,7 @@ theorem groupBy_three (k a b c : R) :
 
 /-- The layers in a fixed order are the chain in that order (one bracketing of three). -/
 theorem chain_three (k a b c : R) : chain k [a, b, c] = circK k a (circK k b c) := by
-  simp only [chain]; unfold circK; constructive_ring
+  simp only [chain_cons, chain_nil]; unfold circK; constructive_ring
 
 end GroupBy
 

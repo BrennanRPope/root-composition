@@ -183,11 +183,12 @@ difference a ⊖ b (0.1.8) is the totals-only shortcut for decompose.
 
 ## How we got here (the journey, misses kept)
 
-- **First look: is there a fold already?** Yes, and in too many places. `Moves.Borrowed.chain` (with its lift
+- **First look: is there a fold already?** Yes, and in too many places. `chain` (with its lift
   `stretch_chain`, order-freedom `chain_perm`, split `fold_append` and the slice-by-slice total
   `yield_chain_equal_by_levelwise_composition`) is the dial-k aggregate. The same fold is also written as
   `foldCirc` (the k = 1 case, in Base), `foldW` (three topic files), `wfold` and `fold` (two more). So this page does
-  not define the dial-k aggregate again. Folding those copies onto `chain` is a cleanup flagged below.
+  not define the dial-k aggregate again. Since Dec 23, 2026 `chain` is defined once, in Base (`CircleOp.chain`), and every
+  copy has a one-line bridge to it ([9.2.5.9](../../9__reviews/9_2_5__proof-moves/9_2_5_9__core/README.md)).
 - **Miss: "s counts the steps".** One reading said s is the number of times an element is repeated, which would put
   it in the aggregate. The dial audit ([1.1.3](../../1__dials/1_1_3__dial-audit/README.md)) shows the rung-s law has
   a cubic generator, so s changes the pair law itself: s is per law. The repetition count is a different thing, one
@@ -233,9 +234,10 @@ On any commutative ring (fields only for the final division), choice-free:
   aggregate and the undo need no new axiom: both are built from ∘.
 - **README.md and the About box**: "built on one operation, a ∘ₖ b = a + b + k·ab" stays true either way. If d joins
   axiom 1, the formula shown would become the two-dial one; the wording "one operation" stays.
-- **Duplicates**: `foldr_eq_of_perm` here is the general fact behind `chain_perm`, `aggregateState_perm` and
-  `foldCirc_perm`; moving the levels section below Base would let all three become its cases.
-- **Duplicates**: the copies of the fold named above become `chain`, or the k = 1 case of it, once he says yes.
+- **Duplicates, settled Dec 23, 2026**: `foldr_eq_of_perm` and `foldr_append_of_assoc` moved to Base, and `chain_perm`,
+  `aggregateState_perm`, `foldCirc_perm` and the matching append facts are now their cases.
+- **Duplicates**: the copies of the fold in topic files are bridged to `chain` (section "Copies of the chain" of
+  `Lean_9_2_5__MovesBridges.lean`). Replacing them with `chain` itself is the maintainer's decision.
   The older pairwise number-plane product (Topics/Lean_0_4_2__NumberPlane.lean, `mre`, `mu`, `norm_mul`; whole
   numbers only and not choice-free) is the two-element case of `mulOnDials`.
 
