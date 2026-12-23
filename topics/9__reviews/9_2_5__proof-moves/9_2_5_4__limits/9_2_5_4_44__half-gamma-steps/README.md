@@ -9,7 +9,7 @@ beside a Wallis route, to see which reads better at the end. This page pins π b
 Γ at the half steps; [9.2.5.4.43](../9_2_5_4_43__stirling-constant/README.md) turns the pin into the constant. One new
 candidate move, **yield middle moment bound by completed square**. Both routes were built and both were kept, each as the source of its own rules, so this page proves
 the constant and [9.2.5.4.45](../9_2_5_4_45__wallis-sine-powers/README.md) keeps Wallis' integrals as the source of
-the reciprocal rule. Status: working. Parent:
+the reciprocal rule's recipe. Status: working. Parent:
 [9.2.5.4 Limits](../README.md); the ladder is on [docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md). Lean:
 [`Lean_9_2_5_4_44__GammaHalfSteps.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_44__GammaHalfSteps.lean), core Lean only, no `sorry`.
 

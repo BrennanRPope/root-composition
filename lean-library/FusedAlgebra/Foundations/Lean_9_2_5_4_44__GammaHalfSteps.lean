@@ -4,7 +4,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant
 # Rung 4 through Gamma: Γ at the half steps (page 9.2.5.4.44)
 
 Two routes to Stirling's constant were built, one through Gamma and one through Wallis' integrals. This is the
-Gamma route, and the one that proves it; page 9.2.5.4.45 keeps Wallis' integrals as the source of the reciprocal rule,
+Gamma route, and the one that proves it; page 9.2.5.4.45 keeps Wallis' integrals as the source of the reciprocal rule's recipe,
 so each route stays the origin of its own move.
 
 The picture. Take the bell e^(−u²) and weigh it by uᵐ: the area Mₘ under uᵐ e^(−u²) from 0 out to infinity is half

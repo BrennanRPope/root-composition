@@ -4,8 +4,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution
 /-!
 # Rung 4 through Wallis: sine powers over a quarter turn (page 9.2.5.4.45)
 
-Both routes to Stirling's constant were built and both are kept, each as the origin of its own move. This page is where the reciprocal rule
-comes from. Stirling's constant itself is proved once, through Gamma (page 9.2.5.4.44, with page 9.2.5.4.43), so this
+Both routes to Stirling's constant were built and both are kept, each as the origin of its own rules. This page is where
+the reciprocal rule's recipe comes from (1/u read along a rising curve, a setting of the chain rule move). Stirling's constant itself is proved once, through Gamma (page 9.2.5.4.44, with page 9.2.5.4.43), so this
 page stops at Wallis' integrals and does not prove the squeeze or the constant a second time.
 
 The picture. Walk the quarter circle by the slope s of the half-angle ray, s from 0 to 1. The point on the circle is
@@ -165,62 +165,6 @@ theorem halfAngleSine_rises : RisesOn (halfAngleSine : α → α) 0 1 := by
 
 /-! ## Their rates, to second order -/
 
-/-- **yield close antiderivative of reciprocal** (candidate move, query level): the reciprocal rule.
-    Plain words: if G grows at rate g and never drops below 1, then 1/G grows at rate −g/G².
-    Formal: from CloseAntiderivative G g on [a, b], 1 ≤ G, |G| ≤ BG, |g| ≤ Bg and a slope bound L for G, returns
-    CloseAntiderivative (1/G) (−g · (1/G)²). The error is (1/G(x))²·(1/G(y)) · (−G(x)·E_G + g(x)(y − x)(G(y) − G(x))),
-    E_G the error for G, so at most (BG·M_G + Bg·L)(y − x)².
-    Standard terms: the reciprocal rule, the quotient rule (calculus); Mathlib `HasDerivAt.inv`. -/
-theorem yield_close_antiderivative_of_reciprocal {G g : α → α} {a b BG Bg L : α}
-    (hG : CloseAntiderivative G g a b) (h1 : ∀ t, a ≤ t → t ≤ b → 1 ≤ G t) (hBG : BoundedBy G a b BG)
-    (hBg : BoundedBy g a b Bg) (hL : SlopeBound G a b L) (hBG0 : 0 ≤ BG) (hBg0 : 0 ≤ Bg) (hL0 : 0 ≤ L) :
-    CloseAntiderivative (fun t => (G t)⁻¹) (fun t => -(g t * ((G t)⁻¹ * (G t)⁻¹))) a b := by
-  obtain ⟨M, hM, hG⟩ := hG
-  refine ⟨BG * M + Bg * L, ?_, fun x y hx hxy hy => ?_⟩
-  · have : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak hBG0 hM
-    have : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak hBg0 hL0
-    constructive_linarith
-  have hd : 0 ≤ y - x := by constructive_linarith
-  have gx1 := h1 x hx (by constructive_linarith)
-  have gy1 := h1 y (by constructive_linarith) hy
-  have px : (G x)⁻¹ * G x = 1 := OrderedFieldFacts.inv_mul_cancel _ (by constructive_linarith)
-  have py : (G y)⁻¹ * G y = 1 := OrderedFieldFacts.inv_mul_cancel _ (by constructive_linarith)
-  have ppos : 0 < (G x)⁻¹ := OrderedFieldFacts.inv_pos.mpr (by constructive_linarith)
-  have qpos : 0 < (G y)⁻¹ := OrderedFieldFacts.inv_pos.mpr (by constructive_linarith)
-  have ple : (G x)⁻¹ ≤ 1 := by
-    have : _ ≤ _ := yield_product_monotone_in_one_input .weak .second gx1 (OrderedFieldFacts.le_of_lt ppos)
-    simp only [ProductInput.withFactor] at this; constructive_linarith
-  have qle : (G y)⁻¹ ≤ 1 := by
-    have : _ ≤ _ := yield_product_monotone_in_one_input .weak .second gy1 (OrderedFieldFacts.le_of_lt qpos)
-    simp only [ProductInput.withFactor] at this; constructive_linarith
-  have eG := hG x y hx hxy hy
-  -- the numerator
-  have n1 := mul_within (hBG x hx (by constructive_linarith)) (v := G y - G x - g x * (y - x)) (V := M * (y - x) * (y - x))
-    ⟨by constructive_linarith, by constructive_linarith⟩
-  have sG := hL x y hx hxy hy
-  have n2 := mul_within (hBg x hx (by constructive_linarith)) (v := G y - G x) (V := L * (y - x)) ⟨by constructive_linarith, by constructive_linarith⟩
-  have q1 : _ ≤ _ := yield_product_monotone_in_one_input .weak .first n2.1 hd
-  have q2 : _ ≤ _ := yield_product_monotone_in_one_input .weak .first n2.2 hd
-  simp only [ProductInput.withFactor] at q1 q2
-  -- the factor (1/G x)²(1/G y) lies in [0, 1]
-  have cpp : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt ppos) (OrderedFieldFacts.le_of_lt ppos)
-  have c1 : _ ≤ _ := yield_product_monotone_in_one_input .weak .first ple (OrderedFieldFacts.le_of_lt ppos)
-  simp only [ProductInput.withFactor] at c1
-  have cq : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak cpp (OrderedFieldFacts.le_of_lt qpos)
-  have c2 : _ ≤ _ := yield_product_monotone_in_one_input .weak .first qle cpp
-  simp only [ProductInput.withFactor] at c2
-  have w := unit_mul_within (c := (G x)⁻¹ * (G x)⁻¹ * (G y)⁻¹)
-    (v := -(G x) * (G y - G x - g x * (y - x)) + g x * (y - x) * (G y - G x))
-    (V := (BG * M + Bg * L) * (y - x) * (y - x)) ⟨cq, by constructive_linarith⟩ (by constructor <;> constructive_linarith)
-  show (G y)⁻¹ - (G x)⁻¹ - -(g x * ((G x)⁻¹ * (G x)⁻¹)) * (y - x) ≤ _ ∧
-    _ ≤ (G y)⁻¹ - (G x)⁻¹ - -(g x * ((G x)⁻¹ * (G x)⁻¹)) * (y - x)
-  generalize (G x)⁻¹ = p at px ppos w ⊢
-  generalize (G y)⁻¹ = q at py qpos w ⊢
-  have split : p * p * q * (-(G x) * (G y - G x - g x * (y - x)) + g x * (y - x) * (G y - G x)) =
-      -p * (p * G x) * (q * G y) + q * (p * G x) * (p * G x) + p * p * g x * (y - x) * (q * G y) := by constructive_linarith
-  rw [px, py] at split
-  constructor <;> constructive_linarith
-
 /-- 1 + s² grows at rate 2s, exactly to second order: the error is (y − x)². -/
 theorem close_one_add_sq (a b : α) : CloseAntiderivative (fun t => 1 + t * t) (fun t => 2 * t) a b :=
   ⟨1, by constructive_linarith, fun x y _ _ _ => by
@@ -233,19 +177,32 @@ theorem close_one_add_sq (a b : α) : CloseAntiderivative (fun t => 1 + t * t) (
 /-- **The rate's rate**: 2/(1 + s²) changes at the rate −sin · rate. -/
 theorem close_halfAngleRate :
     CloseAntiderivative (halfAngleRate : α → α) (fun t => -(halfAngleSine t * halfAngleRate t)) 0 1 := by
-  have r := yield_close_antiderivative_of_reciprocal (close_one_add_sq (0 : α) 1) (BG := 2) (Bg := 2) (L := 2)
-    (fun t ht _ => by have := Moves.Missing.sq_nonneg t; constructive_linarith)
+  -- the reciprocal rule, a recipe of the chain rule move: outer curve 1/u on [1, 2], inner curve 1 + s², rising
+  have r := yield_close_antiderivative_along_rising_curve (close_reciprocal (A := (1 : α)) (B := 2) (by constructive_linarith))
+    (close_one_add_sq (0 : α) 1) (Bf := 1) (G := 2)
+    (fun x y hx hxy hy => by
+      have : _ ≤ _ := yield_product_monotone_in_one_input .weak .first hxy hx
+      have : _ ≤ _ := yield_product_monotone_in_one_input .weak .second hxy (show (0 : α) ≤ y by constructive_linarith)
+      simp only [ProductInput.withFactor] at *; constructive_linarith)
     (fun t ht ht1 => by
       have : _ ≤ _ := yield_product_monotone_in_one_input .weak .first ht1 ht
       have := Moves.Missing.sq_nonneg t; simp only [ProductInput.withFactor] at *; constructor <;> constructive_linarith)
-    (fun t ht ht1 => by constructor <;> constructive_linarith)
     (fun x y hx hxy hy => by
       have m1 : _ ≤ _ := yield_product_monotone_in_one_input .weak .first (show x + y ≤ 2 by constructive_linarith) (show (0 : α) ≤ y - x by constructive_linarith)
       have m0 : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak (show (0 : α) ≤ y - x by constructive_linarith) (show (0 : α) ≤ x + y by constructive_linarith)
       simp only [ProductInput.withFactor] at m1
       have : 1 + y * y - (1 + x * x) = (y - x) * (x + y) := by constructive_linarith
       constructor <;> constructive_linarith)
-    (by constructive_linarith) (by constructive_linarith) (by constructive_linarith)
+    (fun u hu hu2 => by
+      have pp : 0 < u⁻¹ := OrderedFieldFacts.inv_pos.mpr (by constructive_linarith)
+      have pu : u⁻¹ * u = 1 := OrderedFieldFacts.inv_mul_cancel _ (by constructive_linarith)
+      have ple : u⁻¹ ≤ 1 := by
+        have : _ ≤ _ := yield_product_monotone_in_one_input .weak .second hu (OrderedFieldFacts.le_of_lt pp)
+        simp only [ProductInput.withFactor] at this; constructive_linarith
+      have a0 : (0 : α) ≤ u⁻¹ * u⁻¹ := yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt pp) (OrderedFieldFacts.le_of_lt pp)
+      have a1 : _ ≤ _ := yield_product_monotone_in_one_input .weak .first ple (OrderedFieldFacts.le_of_lt pp)
+      simp only [ProductInput.withFactor] at a1; constructor <;> constructive_linarith)
+    (by constructive_linarith) (by constructive_linarith)
   have s := close_scale 2 (by constructive_linarith) r
   refine close_congr (close_same_rise s (fun t => by unfold halfAngleRate angleRate; rfl)) (fun t _ _ => ?_)
   unfold halfAngleSine halfAngleRate angleRate; constructive_linarith

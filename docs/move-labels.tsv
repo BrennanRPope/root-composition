@@ -77,7 +77,6 @@ yield equal iterated areas by swapping order	known	1
 yield limit of squares equal square of limit	known	1	
 yield square of area to infinity equal by shrinking bound	known	1	
 yield middle moment bound by completed square	known	1	
-yield close antiderivative of reciprocal	known	1	
 partition into level sets	known	1	Base 1 (restates the level set or fiber of a key as a cover; the slicing kind is the key)
 restrict to cover	known	0	
 is agreeing on overlaps	known	0	

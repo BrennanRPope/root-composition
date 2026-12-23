@@ -75,7 +75,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules` | 28 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves` | 25 | 4 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity` | 22 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma` | 35 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma` | 36 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules` | 19 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos` | 34 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_20__ChainRule` | 12 | 0 |
@@ -106,7 +106,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder` | 18 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant` | 23 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps` | 16 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers` | 37 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers` | 36 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument` | 7 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate` | 24 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_48__BetaOfNumber` | 14 | 0 |

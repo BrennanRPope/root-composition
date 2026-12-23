@@ -215,6 +215,47 @@ theorem close_pow {X : α} (hX : 0 ≤ X) :
     refine close_congr p (fun t _ _ => ?_)
     simp only [OrderedFieldFacts.pow_succ, OrderedFieldFacts.natCast_add, Semiring.natCast_one]; constructive_ring
 
+/-- 1/u falls like −1/u², to second order, wherever u ≥ 1: 1/y − 1/x + (y − x)/x² = (y − x)²/(x²·y), and
+    1/(x²·y) ≤ 1, so the error is at most (y − x)². The helper behind the reciprocal rule's recipe (yield close
+    antiderivative along rising curve with the outer curve 1/u). -/
+theorem close_reciprocal {A B : α} (hA : 1 ≤ A) :
+    CloseAntiderivative (fun u => u⁻¹) (fun u => -(u⁻¹ * u⁻¹)) A B :=
+  ⟨1, by constructive_linarith, fun x y hx hxy _ => by
+    have x1 : 1 ≤ x := by constructive_linarith
+    have y1 : 1 ≤ y := by constructive_linarith
+    have px : x⁻¹ * x = 1 := OrderedFieldFacts.inv_mul_cancel _ (by constructive_linarith)
+    have py : y⁻¹ * y = 1 := OrderedFieldFacts.inv_mul_cancel _ (by constructive_linarith)
+    have ppos : 0 < x⁻¹ := OrderedFieldFacts.inv_pos.mpr (by constructive_linarith)
+    have qpos : 0 < y⁻¹ := OrderedFieldFacts.inv_pos.mpr (by constructive_linarith)
+    have ple : x⁻¹ ≤ 1 := by
+      have : _ ≤ _ := yield_product_monotone_in_one_input .weak .second x1 (OrderedFieldFacts.le_of_lt ppos)
+      simp only [ProductInput.withFactor] at this; constructive_linarith
+    have qle : y⁻¹ ≤ 1 := by
+      have : _ ≤ _ := yield_product_monotone_in_one_input .weak .second y1 (OrderedFieldFacts.le_of_lt qpos)
+      simp only [ProductInput.withFactor] at this; constructive_linarith
+    show y⁻¹ - x⁻¹ - -(x⁻¹ * x⁻¹) * (y - x) ≤ 1 * (y - x) * (y - x) ∧
+      -(1 * (y - x) * (y - x)) ≤ y⁻¹ - x⁻¹ - -(x⁻¹ * x⁻¹) * (y - x)
+    generalize x⁻¹ = p at px ppos ple ⊢
+    generalize y⁻¹ = q at py qpos qle ⊢
+    -- the error is c·(y − x)² with c = p²q in [0, 1]
+    have e : q - p - -(p * p) * (y - x) = p * p * q * ((y - x) * (y - x)) := by
+      have l : q - p - -(p * p) * (y - x) = p * p * y - p * (p * x) - p + q := by constructive_ring
+      have r : p * p * q * ((y - x) * (y - x)) = p * p * y * (q * y) - 2 * p * (p * x) * (q * y) + q * (p * x) * (p * x) := by
+        constructive_ring
+      rw [l, r, px, py]; constructive_ring
+    have d := Moves.Missing.sq_nonneg (y - x)
+    have c0 : (0 : α) ≤ p * p * q :=
+      yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt ppos) (OrderedFieldFacts.le_of_lt ppos)) (OrderedFieldFacts.le_of_lt qpos)
+    have c1 : p * p * q ≤ 1 := by
+      have a1 : _ ≤ _ := yield_product_monotone_in_one_input .weak .first ple (OrderedFieldFacts.le_of_lt ppos)
+      have a0 : (0 : α) ≤ p * p := yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt ppos) (OrderedFieldFacts.le_of_lt ppos)
+      have a2 : _ ≤ _ := yield_product_monotone_in_one_input .weak .first qle a0
+      simp only [ProductInput.withFactor] at a1 a2; constructive_linarith
+    have lo : (0 : α) ≤ p * p * q * ((y - x) * (y - x)) := yield_product_keeps_sign_above_zero .weak c0 d
+    have hi : _ ≤ _ := yield_product_monotone_in_one_input .weak .first c1 d
+    simp only [ProductInput.withFactor] at hi
+    rw [e]; constructor <;> constructive_linarith⟩
+
 /-! ## The partial sums of e^(−t) on [0, X] -/
 
 theorem expSum_zero_between : ∀ L, 0 ≤ expSum (0 : α) L ∧ expSum (0 : α) L ≤ 1

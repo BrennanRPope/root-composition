@@ -49,7 +49,13 @@ theorem slopeBound_comp {f g : α → α} {a b A B Lf Lg : α} (hf : SlopeBound 
     here means the root composition a ∘ₖ b.
     Formal: F(g y) − F(g x) − f(g x) g'(x)(y − x) = E_F(g x, g y) + f(g x) · E_g(x, y), with
     |E_F| ≤ M_F (g y − g x)² ≤ M_F G² (y − x)² and |f(g x) E_g| ≤ Bf M_g (y − x)². Familiar names: the chain rule;
-    integration by substitution. Mathlib: `HasDerivAt.comp`, `intervalIntegral.integral_comp_mul_deriv`. -/
+    integration by substitution. Mathlib: `HasDerivAt.comp`, `intervalIntegral.integral_comp_mul_deriv`.
+    Recipes (special cases kept here, not as moves of their own):
+    - The reciprocal rule: outer curve F(u) = 1/u with rate f(u) = −1/u² on [1, B] (`close_reciprocal`, error at most
+      (y − x)², and |f| ≤ 1 there), inner curve g rising with 1 ≤ g ≤ B. Then 1/g grows at rate −g'/g². The inner
+      curve has to be rising, because this move asks it. Familiar terms: the reciprocal rule, the quotient rule
+      (with a product); Mathlib `HasDerivAt.inv`. Used for the half-angle rate 2/(1 + s²) on page 9.2.5.4.45
+      (`close_halfAngleRate`, g = 1 + s² on [0, 1]). Was the move yield close antiderivative of reciprocal. -/
 theorem yield_close_antiderivative_along_rising_curve {F f g g' : α → α} {a b A B Bf G : α}
     (hF : CloseAntiderivative F f A B) (hg : CloseAntiderivative g g' a b)
     (hr : RisesOn g a b) (hm : MapsInto g a b A B) (hG : SlopeBound g a b G) (hBf : BoundedBy f A B Bf)

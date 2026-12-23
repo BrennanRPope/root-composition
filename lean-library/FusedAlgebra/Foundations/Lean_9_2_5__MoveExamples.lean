@@ -513,6 +513,9 @@ example (Q : Nat) (X : Moves.Fraction) (hX : 0 ≤ X) (L : Nat) :
       constructor <;> constructive_arith)
     (Moves.Limits.Gamma.powSlope_nonneg hX (Q + 1))
     (Moves.Limits.Gamma.negSumBound_nonneg (Moves.Limits.Gamma.X_pow_nonneg hX (Q + 1)))
+-- Example (recipe, the reciprocal rule: outer curve 1/u, inner curve 1 + s², rising on [0, 1]): 2/(1 + s²) has rate
+-- −2s·2/(1 + s²)², the rule behind the half-angle walk of the quarter circle.
+example := Moves.Limits.WallisSinePowers.close_halfAngleRate (α := Moves.Fraction)
 
 -- move: yield area equal scaled area by scaled antiderivative rises | query | candidate | Moves.Limits.GammaSameFraction.yield_area_equal_scaled_area_by_scaled_antiderivative_rises
 -- (used on page 9.2.5.4.23 for u = v^k: area out to Y for kp/kq is 1/k of the area out to Y^k for p/q)
@@ -637,11 +640,6 @@ example := Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi (α := Moves
 -- move: yield middle moment bound by completed square | query | candidate | Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square
 -- Example (n = 0, λ = 1): 2·M₁ ≤ M₀ + M₂ for the bell's moments, the area under e^(−u²)·(1 − u)² never below 0.
 example := Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square (α := Moves.Fraction) 0 (l := 1) (by decide +kernel)
-
--- move: yield close antiderivative of reciprocal | query | candidate | Moves.Limits.WallisSinePowers.yield_close_antiderivative_of_reciprocal
--- Example (setting: G(s) = 1 + s², whose rate is 2s): the reciprocal 1/(1 + s²) has rate −2s/(1 + s²)², the rule behind the
--- half-angle walk of the quarter circle; here its use on the angle rate 2/(1 + s²).
-example := Moves.Limits.WallisSinePowers.close_halfAngleRate (α := Moves.Fraction)
 
 -- move: yield area to infinity within dominating area to infinity | query | candidate | Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
 -- Example (setting: the remainder of Watson's lemma, held by the error curve K·t^(λ+N−1)·e^(−xt)): its area out to

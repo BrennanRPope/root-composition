@@ -132,8 +132,8 @@ the facts about e are stated about the number itself.
   shared end: Wallis ratios pinning π give e^(2C) = 2π) and [9.2.5.4.44](9_2_5_4_44__half-gamma-steps/README.md):
   candidate move yield middle moment bound by completed square; the bell's moments, Γ at the half steps, and the squeeze
   at n = κ² pin π (rung 4 of the Lee–Yang bound ladder).
-- **Wallis' integrals, done Dec 15, 2026** on [9.2.5.4.45](9_2_5_4_45__wallis-sine-powers/README.md): candidate move
-  yield close antiderivative of reciprocal; the quarter circle walked by the half-angle slope gives the sine power areas as
+- **Wallis' integrals, done Dec 15, 2026** on [9.2.5.4.45](9_2_5_4_45__wallis-sine-powers/README.md): the reciprocal
+  rule as a recipe of the chain rule move; the quarter circle walked by the half-angle slope gives the sine power areas as
   fraction curve areas, with I₀ = π/2, I₁ = 1 and the reduction. Kept beside the Gamma route as the source of its move;
   both routes are kept, each as the source of its own rules.
 - **sinh(z)/z rises, done Dec 17, 2026** on [9.2.5.4.46](9_2_5_4_46__sinh-over-argument/README.md): candidate move
