@@ -6,12 +6,11 @@ Brennan, Dec 10, 2026 (call): a use count, "how many times we've depended on a p
 people understand the common syntax that is expected".
 
 Reads the register of moves in lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveExamples.lean (one comment
-line per move, then one checked example) and counts, for each move, how often its Lean names appear across
-Root Composition Language's files: every .lean file that sits in a `Moves` namespace, opens one, or names a move as `Moves.…`.
-Comments, a name's own declaration, tactic definitions and the register itself are left out; a bare name counts
-only where its namespace is open. Names marked `def:` are listed but
-not counted, since a definition shows up in every statement about it. The count is a word count, a rough measure of
-dependence, not a parse of every proof.
+line per move, then one checked example) and counts, for each move, how often a proof depends on it: every call of its
+Lean names in the library's .lean files, however the call is written (bare where the file can see the namespace, through a
+full or shortened path, or through an object). Comments, strings, a name's own declaration, tactic definitions and the
+register itself are left out. Names marked `def:` are listed but not counted, since a definition shows up in every
+statement about it. The count reads the text, so it is a close measure of dependence, not a parse of every proof.
 
 Writes:
   lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveCounts.lean   the order try_moves follows (most used first;
@@ -69,16 +68,16 @@ HEADER = re.compile(r"^(@\[[^\]]*\]\s*)?(private\s+|protected\s+|noncomputable\s
 
 
 def sources():
-    """Each file that touches the moves, as (namespaces it sits in, names it opens, text without comments)."""
+    """Every file of the library, as (namespaces it sits in, names it opens, text without comments and strings). A move
+    counts wherever a proof calls it, so every file is read, not only the ones that open the moves."""
     out = []
     for f in sorted(LIB.rglob("*.lean")):
         if f in (REGISTER, OUT_LEAN):
             continue
         t = f.read_text()
-        if re.search(r"^namespace Moves\b|^open [^\n]*\bMoves\b|\bMoves\.", t, re.M):
-            spaces = set(re.findall(r"^namespace (\S+)", t, re.M))
-            opens = {w for ln in re.findall(r"^open ([^\n]*)", t, re.M) for w in ln.replace(" in", "").split()}
-            out.append((spaces, opens, strip_comments(t)))
+        spaces = set(re.findall(r"^namespace (\S+)", t, re.M))
+        opens = {w for ln in re.findall(r"^\s*open (?:scoped )?([^\n]*)", t, re.M) for w in ln.replace(" in", "").split()}
+        out.append((spaces, opens, re.sub(r'"(?:[^"\\]|\\.)*"', '""', strip_comments(t))))
     return out
 
 
@@ -91,32 +90,58 @@ def sees(space, spaces, opens):
     return any(o == space or space.endswith("." + o) for o in opens)
 
 
-def count(name, texts):
-    """Uses of a move's Lean name: bare where the file can see its namespace, qualified anywhere. Uses inside the
-    name's own declaration, and inside tactic definitions (macro, elab), are left out. Returns the number of call
-    sites and the real proofs that make them: the theorems and lemmas (not examples, definitions or tactics), as
-    (file number, short name)."""
-    short = name.split(".")[-1]
-    space = ".".join(name.split(".")[:-1])
-    bare = re.compile(r"(?<![\w.'])" + re.escape(short) + r"(?![\w'])")
-    qual = re.compile(r"(?<![\w.'])" + re.escape(name) + r"(?![\w'])") if space else None
-    n, proofs = 0, set()
-    for fi, (spaces, opens, t) in enumerate(texts):
-        see = sees(space, spaces, opens)
+TOKEN = re.compile(r"(?<![\w.'])[^\W\d][\w']*(?:\.[^\W\d][\w']*)*|(?<=\))\.[^\W\d][\w']*")
+_index = {}
+
+
+def index(texts):
+    """One pass over the files: for each last name part, every place it is called, as (file number, the prefix it was
+    called through, the declaration around it, that declaration's kind); and how often each short name is declared.
+    Calls inside tactic definitions (macro, elab) are left out."""
+    key = id(texts)
+    if key in _index:
+        return _index[key]
+    calls, declared = {}, {}
+    for fi, (_, _, t) in enumerate(texts):
         current, kind = "", ""
         for ln in t.splitlines():
             h = HEADER.match(ln)
             if h:
-                kw, nm = h.group(3), h.group(4)
-                current = "<tactic>" if kw in ("macro", "elab", "syntax", "macro_rules") else nm.split(".")[-1]
-                kind = kw
-                if kw in ("macro", "elab", "syntax", "macro_rules"):
-                    continue
-            if current == "<tactic>" or current == short:
+                kind, nm = h.group(3), h.group(4)
+                current = "<tactic>" if kind in ("macro", "elab", "syntax", "macro_rules") else nm.split(".")[-1]
+                if current and current != "<tactic>" and kind != "example":
+                    declared[current] = declared.get(current, 0) + 1
+            if current == "<tactic>":
                 continue
-            k = len(bare.findall(ln)) if see else len(qual.findall(ln))
-            n += k
-            if k and kind in ("theorem", "lemma"):
+            for tok in TOKEN.findall(ln):
+                prefix, _, short = tok.rpartition(".")
+                calls.setdefault(short, []).append((fi, prefix if "." in tok else None, current, kind))
+    _index[key] = calls, declared
+    return _index[key]
+
+
+def count(name, texts):
+    """Uses of a move's Lean name, however the call is written: bare, where the file can see its namespace; through its
+    full path or the end of it (`GammaTForm.yield_…` for `Moves.Limits.GammaTForm.yield_…`); or through an object, as
+    `B.yield_…`, when only one declaration in the library has that short name, so nothing else can be meant. Uses inside
+    the name's own declaration are left out. Returns the number of call sites and the real proofs that make them: the
+    theorems and lemmas (not examples, definitions or tactics), as (file number, short name)."""
+    calls, declared = index(texts)
+    space, _, short = name.rpartition(".")
+    n, proofs = 0, set()
+    for fi, prefix, current, kind in calls.get(short, []):
+        spaces, opens, _ = texts[fi]
+        if current == short:
+            continue
+        if prefix is None:
+            hit = sees(space, spaces, opens)
+        elif prefix and (prefix == space or space.endswith("." + prefix)):
+            hit = True
+        else:  # called through an object
+            hit = declared.get(short, 0) == 1
+        if hit:
+            n += 1
+            if kind in ("theorem", "lemma"):
                 proofs.add((fi, current))
     return n, proofs
 
