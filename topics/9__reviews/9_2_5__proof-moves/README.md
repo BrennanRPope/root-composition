@@ -522,6 +522,13 @@ single responsibility principle. Each move does one
 job. A move that does two jobs is split into two; a move that repeats another's work calls it instead. First case:
 yield fills is now built on yield fits (fills is fits plus the size check the other way), and both names stay.
 
+**Work or flow (rule, Dec 22, 2026).** Single responsibility reads two ways, and every move is one of them. A
+work move does one thing itself. A flow move does no work of its own: it only calls other moves and library facts in
+order, like a coordinator, and never redoes what a lower step already proves. A flow move's doc comment says it is one
+and names the steps it calls. First case: yield bound across many steps by telescoping step bounds, which adds up its
+step bounds with `telescope_le` or `le_telescope` and folds the staircase with `rsum_telescope`, with no induction of
+its own.
+
 **Same action, open parameters (rule, Dec 11, 2026).** A move should be useful, with a name that makes sense and
 parameters that are a little more open. It keeps a single responsibility, but the same action on a different object
 may be one move, and that is preferred. So one move may take the object or the setting as

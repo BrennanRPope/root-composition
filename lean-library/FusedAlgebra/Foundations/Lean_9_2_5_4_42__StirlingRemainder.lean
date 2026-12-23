@@ -57,7 +57,7 @@ def _root_.Moves.LineSide.boundsStep : LineSide → Bracket α → Bracket α �
   | .above, X, Y, q => X ≤ add Y (ofRat q)
   | .below, X, Y, q => add Y (ofRat q) ≤ X
 
-/-- **yield bound across many steps by telescoping step bounds** (candidate move, query level).
+/-- **yield bound across many steps by telescoping step bounds** (candidate move, query level; a flow move).
 
     Layman's: if every step down a chain of numbers is at most (or at least) the drop of a staircase u, then any
     run of steps is at most (or at least) the drop of the staircase over that run: the steps in between cancel in
@@ -67,30 +67,29 @@ def _root_.Moves.LineSide.boundsStep : LineSide → Bracket α → Bracket α �
     D (j + 1) + (u j − u (j + 1)) on that side, then for every j and m, D j is bounded by D (j + m) + (u j − u (j + m))
     on that side. `.above`: D j ≤ D (j + m) + (u j − u (j + m)); `.below`: D (j + m) + (u j − u (j + m)) ≤ D j.
 
+    A flow move: it does no work of its own. It reads each step bound as a bound on one rise of D, adds the bounds up
+    with `telescope_le` (`.above`) or `le_telescope` (`.below`), and folds the staircase's steps with `rsum_telescope`.
+
     Standard terms: telescoping sum (a sum of differences collapses to its ends); Mathlib `Finset.sum_range_sub`
     with `Finset.sum_le_sum`; in computer science, a difference of prefix sums. -/
 theorem yield_bound_across_many_steps_by_telescoping_step_bounds (side : LineSide) (D : Nat → Bracket α)
     (u : Nat → α) (h : ∀ j, side.boundsStep (D j) (D (j + 1)) (u j - u (j + 1))) :
     ∀ j m, side.boundsStep (D j) (D (j + m)) (u j - u (j + m)) := by
   intro j m
-  induction m with
-  | zero =>
-    cases side
-    · intro n; have := (D j).lo_le_hi n; simp only [add, ofRat, Nat.add_zero]; constructive_linarith
-    · intro n; have := (D j).lo_le_hi n; simp only [add, ofRat, Nat.add_zero]; constructive_linarith
-  | succ m ih =>
-    have hs := h (j + m)
-    cases side
-    · have h3 : add (D (j + m)) (ofRat (u j - u (j + m))) ≤
-          add (add (D (j + m + 1)) (ofRat (u (j + m) - u (j + m + 1)))) (ofRat (u j - u (j + m))) :=
-        add_le_add hs (le_refl _)
-      have h4 := le_trans ih h3
-      intro n; have := h4 n; simp only [add, ofRat, ← Nat.add_assoc] at this ⊢; constructive_linarith
-    · have h3 : add (add (D (j + m + 1)) (ofRat (u (j + m) - u (j + m + 1)))) (ofRat (u j - u (j + m))) ≤
-          add (D (j + m)) (ofRat (u j - u (j + m))) :=
-        add_le_add hs (le_refl _)
-      have h4 := le_trans h3 ih
-      intro n; have := h4 n; simp only [add, ofRat, ← Nat.add_assoc] at this ⊢; constructive_linarith
+  have total := Moves.Limits.Integral.rsum_telescope (fun k => u (j + k)) m
+  cases side
+  · have t := Moves.Limits.HalfSquare.telescope_le (fun k => D (j + k)) (fun k => u (j + (k + 1)) - u (j + k)) m
+      (fun k _ n => by
+        have := h (j + k) n
+        simp only [add, ofRat, sub, neg, ← Nat.add_assoc] at this ⊢; constructive_linarith)
+    intro n; have := t n; rw [total] at this
+    simp only [add, ofRat, sub, neg, Nat.add_zero] at this ⊢; constructive_linarith
+  · have t := Moves.Limits.HalfSquare.le_telescope (fun k => D (j + k)) (fun k => u (j + (k + 1)) - u (j + k)) m
+      (fun k _ n => by
+        have := h (j + k) n
+        simp only [add, ofRat, sub, neg, ← Nat.add_assoc] at this ⊢; constructive_linarith)
+    intro n; have := t n; rw [total] at this
+    simp only [add, ofRat, sub, neg, Nat.add_zero] at this ⊢; constructive_linarith
 
 end Generic
 section GenericNumber2
