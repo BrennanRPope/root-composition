@@ -14,6 +14,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals
 import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart
+import FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity
 
 namespace Moves.Limits
 
@@ -130,6 +131,40 @@ theorem le_iff_nonneg {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder 
     have h0 : ofRat (0 : α) ≤ z := fun n => hz0 n
     have t := le_trans h0 e.1
     intro n; have := t n; change (0 : α) ≤ y.hi n + -x.lo n at this; constructive_linarith
+
+section BracketSizes
+open Moves.Limits.Bracket Moves.Limits.BracketConstructiveReals
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+
+/-- A half among the constructive reals: ofQ (1/2) + ofQ (1/2) = 1. -/
+theorem half_add_half : BracketConstructiveReal.ofQ (1 / 2 : α) + BracketConstructiveReal.ofQ (1 / 2) = 1 := by
+  rw [← BracketConstructiveReal.ofQ_add]
+  have two : (0 : α) < 2 := by constructive_linarith
+  have c := OrderedFieldFacts.mul_one_div_cancel (OrderedFieldFacts.ne_of_gt two)
+  rw [show (1 / 2 : α) + 1 / 2 = 2 * (1 / 2) by constructive_ring, c]; rfl
+
+/-- Two bracket numbers within c of each other, read among the constructive reals: |X − Z| ≤ c. -/
+theorem sizeAtMost_of_le_add {X Z : Bracket α} {c : α} (h1 : X ≤ Bracket.add Z (ofRat c)) (h2 : Z ≤ Bracket.add X (ofRat c)) :
+    (ofConstructiveReals (α := α)).sizeAtMost (BracketConstructiveReal.mk X - BracketConstructiveReal.mk Z)
+      (BracketConstructiveReal.ofQ c) := by
+  have a := (le_iff_nonneg _ _).1 h1
+  have b := (le_iff_nonneg _ _).1 h2
+  rw [← BracketConstructiveReal.mk_add, show BracketConstructiveReal.mk (ofRat c) = BracketConstructiveReal.ofQ c from rfl] at a b
+  exact ⟨(congrArg _ (by constructive_ring)).mp a, (congrArg _ (by constructive_ring)).mp b⟩
+
+/-- Bracket numbers whose difference has size under every ε > 0 are equal. -/
+theorem equal_of_sizeAtMost_small [OrderedFieldFacts.WholeNumbersUnbounded α] {X Z : Bracket α}
+    (h : ∀ ε : α, 0 < ε → (ofConstructiveReals (α := α)).sizeAtMost
+      (BracketConstructiveReal.mk X - BracketConstructiveReal.mk Z) (BracketConstructiveReal.ofQ ε)) : X ≈ Z := by
+  constructor
+  · refine ToInfinity.le_of_le_add_small fun ε hε => (le_iff_nonneg _ _).2 ?_
+    rw [← BracketConstructiveReal.mk_add, show BracketConstructiveReal.mk (ofRat ε) = BracketConstructiveReal.ofQ ε from rfl]
+    exact (congrArg _ (by constructive_ring)).mp (h ε hε).1
+  · refine ToInfinity.le_of_le_add_small fun ε hε => (le_iff_nonneg _ _).2 ?_
+    rw [← BracketConstructiveReal.mk_add, show BracketConstructiveReal.mk (ofRat ε) = BracketConstructiveReal.ofQ ε from rfl]
+    exact (congrArg _ (by constructive_ring)).mp (h ε hε).2
+
+end BracketSizes
 
 end NonnegPart
 

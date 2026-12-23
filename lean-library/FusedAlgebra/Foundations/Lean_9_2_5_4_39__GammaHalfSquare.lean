@@ -1,4 +1,5 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder
+import FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative
 
 /-!
 # Γ(1/2)² = π (page 9.2.5.4.39)
@@ -9,10 +10,9 @@ pinned the square of the bell's area out to R between (1 − e^(−R²))·π/4 a
 like 1/R, the areas out to each end close in on the area to infinity, and so its square is π/4. Doubling gives
 `gamma_half_squared_equal_pi`: Γ(1/2) · Γ(1/2) ≈ π.
 
-The new candidate move `yield_limit_of_squares_equal_square_of_limit` says the limit of the squares is the square of
-the limit. Chained with yield area to infinity equal by shrinking bound it gives the candidate
-`yield_square_of_area_to_infinity_equal_by_shrinking_bound`: when the squares of the areas out to each end close in
-on Y, the square of the area to infinity is Y.
+The square of a limit is the square recipe of the move yield limit of composition equal composition of limits
+(dial 1, both families shifted down by 1). The shortcut `yield_square_of_area_to_infinity_equal_by_shrinking_bound`
+uses it: when the squares of the areas out to each end close in on Y, the square of the area to infinity is Y.
 
 Known math: Γ(1/2) = √π, the Gaussian integral ∫₀^∞ e^(−x²) dx = √π/2. Mathlib: `Real.Gamma_one_half_eq`,
 `integral_gaussian`, `Filter.Tendsto.mul`. Ours: on brackets of fractions in core Lean, with no square root and no
@@ -35,11 +35,6 @@ open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
   [DecidableLE α]
 
-/-- (X + t)² = X² + t·(2X + t). -/
-theorem sq_add_ofRat (X : Bracket α) (t : α) :
-    mul (add X (ofRat t)) (add X (ofRat t)) ≈ add (mul X X) (mul (ofRat t) (add (add X X) (ofRat t))) := by
-  bracket_ring
-
 end Generic
 section GenericNumber1
 open Lean.Grind
@@ -49,19 +44,6 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 set_option linter.unusedSectionVars false
 
 
-
-/-- t·(2X + t) ≤ t·(2M + t) when 0 ≤ t and X ≤ M. -/
-theorem sq_gap_le {X : Bracket α} {t M : α} (ht : 0 ≤ t) (hX : X ≤ ofRat M) :
-    mul (ofRat t) (add (add X X) (ofRat t)) ≤ ofRat (t * (2 * M + t)) := by
-  have h : add (add X X) (ofRat t) ≤ ofRat (2 * M + t) := fun n => by
-    have := hX n; simp only [add, ofRat] at this ⊢; constructive_linarith
-  exact le_trans (mul_le_mul_left_of_nonneg (zero_le_ofRat ht) h) (mul_ofRat _ _).1
-
-/-- (X + t)² ≤ X² + t·(2M + t) for 0 ≤ X ≤ M and 0 ≤ t. -/
-theorem sq_le_of_le_add {X Y : Bracket α} {t M : α} (hX0 : ofRat (0 : α) ≤ X) (ht : 0 ≤ t) (hY : Y ≤ ofRat M)
-    (h : X ≤ add Y (ofRat t)) : mul X X ≤ add (mul Y Y) (ofRat (t * (2 * M + t))) :=
-  le_trans (bracket_mul_le_mul_of_nonneg hX0 hX0 h h)
-    (le_trans (sq_add_ofRat Y t).1 (add_le_add (le_refl _) (sq_gap_le ht hY)))
 
 /-! ## The square of a limit -/
 
@@ -75,27 +57,6 @@ open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
   [DecidableLE α]
 
-/-- A tail t small enough keeps t·(2M + t) under any ε > 0. -/
-theorem small_square_tail (M ε : α) (m0 : 0 ≤ M) (hε : 0 < ε) :
-    ∃ δ : α, 0 < δ ∧ ∀ t : α, 0 ≤ t → t ≤ δ → t * (2 * M + t) ≤ ε := by
-  have c0 : (0 : α) < 2 * M + 1 + ε := by constructive_linarith
-  refine ⟨ε / (2 * M + 1 + ε), ?_, fun t t0 ht => ?_⟩
-  · rw [OrderedFieldFacts.div_def]; exact OrderedFieldFacts.mul_pos hε (OrderedFieldFacts.inv_pos.mpr c0)
-  · have hd : ε / (2 * M + 1 + ε) * (2 * M + 1 + ε) = ε := OrderedFieldFacts.div_mul_cancel (by constructive_linarith)
-    have hsplit : ε / (2 * M + 1 + ε) * (2 * M + 1 + ε)
-        = ε / (2 * M + 1 + ε) * (2 * M + 1) + ε / (2 * M + 1 + ε) * ε := OrderedFieldFacts.mul_add _ _ _
-    have dpos : 0 ≤ ε / (2 * M + 1 + ε) := OrderedFieldFacts.le_trans t0 ht
-    have de : 0 ≤ ε / (2 * M + 1 + ε) * ε := OrderedFieldFacts.mul_nonneg dpos (OrderedFieldFacts.le_of_lt hε)
-    have d1 : ε / (2 * M + 1 + ε) ≤ 1 := by
-      rcases (OrderedFieldFacts.le_total : ε / (2 * M + 1 + ε) ≤ 1 ∨ 1 ≤ ε / (2 * M + 1 + ε)) with h | h
-      · exact h
-      · have := OrderedFieldFacts.mul_le_mul_of_nonneg_right h (OrderedFieldFacts.le_of_lt c0)
-        constructive_linarith
-    have e1 : t * (2 * M + t) ≤ t * (2 * M + 1) := OrderedFieldFacts.mul_le_mul_of_nonneg_left (by constructive_linarith) t0
-    have e2 : t * (2 * M + 1) ≤ ε / (2 * M + 1 + ε) * (2 * M + 1) :=
-      OrderedFieldFacts.mul_le_mul_of_nonneg_right ht (by constructive_linarith)
-    constructive_linarith
-
 end Generic
 section GenericNumber2
 open Lean.Grind
@@ -104,24 +65,6 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
 set_option linter.unusedSectionVars false
 
-
-/-- **The squares of outward areas**: when every area out to an end sits between 0 and M, their squares are outward
-    areas too, with the tail t grown to t·(2M + t) (the gap between two squares, (X + t)² − X² ≤ t·(2M + t)). -/
-def _root_.Moves.Limits.ToInfinity.OutwardAreas.squares (A : OutwardAreas α) (M : α) (h0 : ∀ j, ofRat (0 : α) ≤ A.area j)
-    (hM : ∀ j, A.area j ≤ ofRat M) : OutwardAreas α where
-  area j := mul (A.area j) (A.area j)
-  tail j := A.tail j * (2 * M + A.tail j)
-  tail_nonneg j := by
-    have t0 := A.tail_nonneg j
-    have m0 := bound_nonneg_of_between h0 hM
-    exact OrderedFieldFacts.mul_nonneg t0 (by constructive_linarith)
-  tail_small ε hε := by
-    obtain ⟨δ, hδ, hsq⟩ := small_square_tail M ε (bound_nonneg_of_between h0 hM) hε
-    obtain ⟨j, hj⟩ := A.tail_small δ hδ
-    exact ⟨j, hsq _ (A.tail_nonneg j) hj⟩
-  settle j m hjm :=
-    ⟨sq_le_of_le_add (h0 j) (A.tail_nonneg j) (hM m) (A.settle j m hjm).1,
-      sq_le_of_le_add (h0 m) (A.tail_nonneg j) (hM j) (A.settle j m hjm).2⟩
 
 end GenericNumber2
 section Generic
@@ -149,65 +92,80 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 set_option linter.unusedSectionVars false
 
 
-/-- **yield limit of squares equal square of limit** (candidate move, query level; split out of yield square of area
-    to infinity equal by shrinking bound, Dec 14, 2026, so each move does one job, under the
-    single-responsibility rule for moves).
+/-! ## The square move: the square recipe of the limit of a composition -/
 
-    Interface: takes outward areas A and a bound M with 0 ≤ A.area j ≤ M for every j; returns
-    (A.squares M).toInfinity ≈ A.toInfinity · A.toInfinity.
-
-    Layman's: if the areas out to farther and farther ends settle on a number, their squares settle on that number's
-    square. Squaring moves a value that is off by t by at most t·(2M + t), which still shrinks to nothing.
-
-    Formal: for A : OutwardAreas α and M : ℚ with ofRat (0 : α) ≤ A.area j ≤ ofRat M for every j,
-    lim (A.area j)² ≈ (lim A.area j)², the limit taken out to infinity (`toInfinity`).
-
-    Familiar terms: the limit of a square is the square of the limit; a product of limits.
-    Standard terms: continuity of multiplication (analysis; Mathlib `Filter.Tendsto.pow`, `Filter.Tendsto.mul`, on the
-    real numbers); error propagation through a square (physics, engineering: δ(x²) ≈ 2x·δx); numerical stability of
-    squaring a converged value (computer science). -/
-theorem yield_limit_of_squares_equal_square_of_limit (A : OutwardAreas α) (M : α) (h0 : ∀ j, ofRat (0 : α) ≤ A.area j)
-    (hM : ∀ j, A.area j ≤ ofRat M) : (A.squares M h0 hM).toInfinity ≈ mul A.toInfinity A.toInfinity := by
-  have T := toInfinity_between h0 hM
-  refine yield_area_to_infinity_equal_by_shrinking_bound (A.squares M h0 hM) (mul A.toInfinity A.toInfinity)
-    (fun j => A.tail j * (2 * M + A.tail j)) (fun ε hε => ?_) (fun j => ?_)
-  · obtain ⟨j, hj⟩ := (A.squares M h0 hM).tail_small (ε / 2) (by constructive_linarith)
-    refine ⟨j, ?_⟩
-    show A.tail j * (2 * M + A.tail j) + A.tail j * (2 * M + A.tail j) ≤ ε
-    have hj' : A.tail j * (2 * M + A.tail j) ≤ ε / 2 := hj
-    have e : ε / 2 + ε / 2 = ε := by constructive_linarith
-    constructive_linarith
-  · exact ⟨sq_le_of_le_add (h0 j) (A.tail_nonneg j) T.2 (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).1,
-      sq_le_of_le_add T.1 (A.tail_nonneg j) (hM j) (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).2⟩
-
-/-! ## The square move, now a chain of two moves -/
-
-/-- **yield square of area to infinity equal by shrinking bound** (shortcut, query level; kept as a
-    shortcut, Dec 15, 2026). A named chain of two single-job moves: **yield limit of squares equal square of limit**, then **yield area to infinity
-    equal by shrinking bound** on the squares).
+open BracketConstructiveReals in
+/-- **yield square of area to infinity equal by shrinking bound** (shortcut, query level; kept as a shortcut,
+    Dec 15, 2026). A named chain: the square recipe of **yield limit of composition equal composition of limits**
+    (dial 1, both families shifted down by 1, read among the constructive reals), then the two closenesses added and
+    shrunk.
 
     Layman's: if the areas out to farther and farther ends stay between 0 and M, and their squares close in on Y,
     then the square of the whole area out to infinity is Y.
 
     Formal: for A : OutwardAreas, Y : Bracket, M : ℚ and b : ℕ → ℚ, with 0 ≤ A.area j ≤ M for every j,
-    Y ≤ (A.area j)² + b j and (A.area j)² ≤ Y + b j for every j, and b j + tail j·(2M + tail j) as small as you like,
-    A.toInfinity² ≈ Y.
+    Y ≤ (A.area j)² + b j and (A.area j)² ≤ Y + b j for every j, and b j + 2·(M + 2)·tail j as small as you like,
+    A.toInfinity² ≈ Y. The square of the area out to j is within 2·(M + 2)·tail j of the square of the area to
+    infinity: with a = area j − 1 and L = A.toInfinity − 1, both of size at most M + 1,
+    a ∘₁ a − L ∘₁ L = area j² − A.toInfinity², and the move's error is t + t + (M + 1)·t + (M + 1)·t.
 
     Familiar terms: the limit of a square is the square of the limit, then the limit found by a shrinking bound.
-    Kept apart from yield area to infinity equal by shrinking bound (9.2.5.4.17), Dec 14, 2026: it did two jobs
-    (squares a limit and finds the limit); the first job is now its own move and this name stays as the shortcut.
-    Mathlib: `Filter.Tendsto.mul`, `Filter.Tendsto.pow`. -/
+    Was: a chain through yield limit of squares equal square of limit, which is now the square recipe of yield limit of
+    composition equal composition of limits (review, Dec 23, 2026). Mathlib: `Filter.Tendsto.mul`,
+    `Filter.Tendsto.pow`. -/
 theorem yield_square_of_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas α) (Y : Bracket α) (M : α)
     (b : Nat → α) (h0 : ∀ j, ofRat (0 : α) ≤ A.area j) (hM : ∀ j, A.area j ≤ ofRat M)
-    (hsmall : ∀ ε : α, 0 < ε → ∃ j, b j + A.tail j * (2 * M + A.tail j) ≤ ε)
+    (hsmall : ∀ ε : α, 0 < ε → ∃ j, b j + 2 * (M + 2) * A.tail j ≤ ε)
     (hY : ∀ j, Y ≤ add (mul (A.area j) (A.area j)) (ofRat (b j)) ∧ mul (A.area j) (A.area j) ≤ add Y (ofRat (b j))) :
-    mul A.toInfinity A.toInfinity ≈ Y :=
-  equal_trans (equal_symm (yield_limit_of_squares_equal_square_of_limit A M h0 hM))
-    (yield_area_to_infinity_equal_by_shrinking_bound (A.squares M h0 hM) Y b
-      (fun ε hε => by
-        obtain ⟨j, hj⟩ := hsmall ε hε
-        exact ⟨j, by show A.tail j * (2 * M + A.tail j) + b j ≤ ε; constructive_linarith⟩)
-      (fun j => ⟨(hY j).2, (hY j).1⟩))
+    mul A.toInfinity A.toInfinity ≈ Y := by
+  have T := toInfinity_between h0 hM
+  have m0 : (0 : α) ≤ M := bound_nonneg_of_between h0 hM
+  have two : (NonnegPart.ofConstructiveReals (α := α)).nonneg ((1 : BracketConstructiveReal α) + 1) :=
+    NonnegPart.ofConstructiveReals.add NonnegPart.ofConstructiveReals.one NonnegPart.ofConstructiveReals.one
+  have hM0 : (NonnegPart.ofConstructiveReals (α := α)).nonneg (BracketConstructiveReal.ofQ M) := by
+    have := (NonnegPart.le_iff_nonneg (ofRat (0 : α)) (ofRat M)).1 (ofRat_le_ofRat m0)
+    change (NonnegPart.ofConstructiveReals (α := α)).nonneg (BracketConstructiveReal.ofQ M - BracketConstructiveReal.ofQ 0) at this
+    rw [show BracketConstructiveReal.ofQ (0 : α) = 0 from rfl] at this
+    exact (congrArg _ (by constructive_ring)).mp this
+  -- a number between 0 and M, shifted down by 1, has size at most M + 1
+  have shift : ∀ X : Bracket α, ofRat (0 : α) ≤ X → X ≤ ofRat M →
+      (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost (BracketConstructiveReal.mk X - 1) (BracketConstructiveReal.ofQ M + 1) :=
+    fun X hX0 hXM => by
+      have a := (NonnegPart.le_iff_nonneg _ _).1 hX0
+      have c := (NonnegPart.le_iff_nonneg _ _).1 hXM
+      change (NonnegPart.ofConstructiveReals (α := α)).nonneg (BracketConstructiveReal.mk X - BracketConstructiveReal.ofQ 0) at a
+      change (NonnegPart.ofConstructiveReals (α := α)).nonneg (BracketConstructiveReal.ofQ M - BracketConstructiveReal.mk X) at c
+      rw [show BracketConstructiveReal.ofQ (0 : α) = 0 from rfl] at a
+      exact ⟨(congrArg _ (by constructive_ring)).mp (NonnegPart.ofConstructiveReals.add c two),
+        (congrArg _ (by constructive_ring)).mp (NonnegPart.ofConstructiveReals.add a hM0)⟩
+  have hk : (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost (1 : BracketConstructiveReal α) 1 :=
+    ⟨by rw [show (1 : BracketConstructiveReal α) - 1 = 0 by constructive_ring]; exact NonnegPart.ofConstructiveReals.zero, two⟩
+  -- out to each end, the square of the whole area is within b j + 2·(M + 2)·tail j of Y
+  have close : ∀ j, (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost
+      (BracketConstructiveReal.mk (mul A.toInfinity A.toInfinity) - BracketConstructiveReal.mk Y)
+      (BracketConstructiveReal.ofQ (b j + 2 * (M + 2) * A.tail j)) := fun j => by
+    have W := yield_area_to_end_within_tail_bound_of_area_to_infinity A j
+    have ha := NonnegPart.sizeAtMost_of_le_add W.1 W.2
+    have ha' : (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost
+        ((BracketConstructiveReal.mk (A.area j) - 1) - (BracketConstructiveReal.mk A.toInfinity - 1))
+        (BracketConstructiveReal.ofQ (A.tail j)) :=
+      (congrArg (fun x => (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost x _) (by constructive_ring)).mp ha
+    have r := Moves.Borrowed.yield_limit_of_composition_equal_composition_of_limits NonnegPart.ofConstructiveReals
+      NonnegPart.half_add_half hk ha' ha' (shift _ (h0 j) (hM j)) (shift _ T.1 T.2)
+    have hy := NonnegPart.sizeAtMost_of_le_add (hY j).2 (hY j).1
+    have s := NonnegPart.ofConstructiveReals.sizeAtMost_add (NonnegPart.ofConstructiveReals.sizeAtMost_neg r) hy
+    rw [BracketConstructiveReal.ofQ_add, BracketConstructiveReal.ofQ_mul, BracketConstructiveReal.ofQ_mul,
+      BracketConstructiveReal.ofQ_add, show BracketConstructiveReal.ofQ (2 : α) = 2 from rfl]
+    change (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost
+      (BracketConstructiveReal.mk A.toInfinity * BracketConstructiveReal.mk A.toInfinity - BracketConstructiveReal.mk Y) _
+    change (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost
+      (_ + (BracketConstructiveReal.mk (A.area j) * BracketConstructiveReal.mk (A.area j) - BracketConstructiveReal.mk Y)) _ at s
+    unfold CircleOp.circK at s
+    refine NonnegPart.ofConstructiveReals.sizeAtMost_congr ?_ ?_ s <;> constructive_ring
+  refine NonnegPart.equal_of_sizeAtMost_small fun ε hε => ?_
+  obtain ⟨j, hj⟩ := hsmall ε hε
+  exact NonnegPart.ofConstructiveReals.sizeAtMost_mono (close j)
+    ((NonnegPart.le_iff_nonneg (ofRat (b j + 2 * (M + 2) * A.tail j)) (ofRat ε)).1 (ofRat_le_ofRat hj))
 
 /-! ## The bell out to each end is Γ(1/2)'s area -/
 
@@ -307,11 +265,10 @@ theorem bell_area_to_infinity_squared_equal_quarter_pi :
   rw [bell_tail_eq]
   have bt := bellTop_nonneg (α := α)
   simp only [overOnePlus] at hj
-  show 2 * (1 + (j : α))⁻¹ + 4 * (1 + (j : α))⁻¹ * (2 * bellTop + 4 * (1 + (j : α))⁻¹) ≤ ε
+  show 2 * (1 + (j : α))⁻¹ + 2 * (bellTop + 2) * (4 * (1 + (j : α))⁻¹) ≤ ε
   generalize (1 + (j : α))⁻¹ = x at ip i1 hj ⊢
   generalize bellTop (α := α) = B at bt hj ⊢
-  have key : 4 * x * (2 * B + 4 * x) ≤ 4 * x * (2 * B + 4) :=
-    mul_le_mul_of_nonneg (by constructive_linarith) OrderedFieldFacts.le_refl (by constructive_linarith) (by constructive_linarith)
+  have key : 2 * (B + 2) * (4 * x) = 4 * x * (2 * B + 4) := by constructive_ring
   have id : 2 * x + 4 * x * (2 * B + 4) = 2 * ((1 + 2 * (2 * B + 4)) * x) := by constructive_linarith
   constructive_linarith
 

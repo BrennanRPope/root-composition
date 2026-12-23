@@ -74,9 +74,9 @@ yield successive cross product sum at most twice end product	known	1
 yield area by parts	known	1	
 yield equal area by substitution	known	1	
 yield equal iterated areas by swapping order	known	1	
-yield limit of squares equal square of limit	known	1	
+yield limit of composition equal composition of limits	known	1	
 yield square of area to infinity equal by shrinking bound	known	1	
-yield middle moment bound by completed square	known	1	
+yield cross moment bound by completed square	known	1	
 partition into level sets	known	1	Base 1 (restates the level set or fiber of a key as a cover; the slicing kind is the key)
 restrict to cover	known	0	
 is agreeing on overlaps	known	0	
@@ -84,5 +84,5 @@ glue pieces	known	1	Base 1 (restates sheaf gluing on a finite cover)
 yield glued whole agrees with every piece	known	0	
 yield chain equal by levelwise composition	reframing	2	Base 2 (unifies fiberwise sums and products as one fact on any dial)
 yield area to infinity within dominating area to infinity	known	1	
-yield total zero by sign-reversing permutation	known	0	
+yield chain zero by undoing permutation	known	1	
 yield chain bound by stepwise bound	known	1	Base 1 (restates the comparison of sums and of products as one bound on every dial)

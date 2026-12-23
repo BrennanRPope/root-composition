@@ -63,6 +63,57 @@ def ofLinearOrder {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.
   eq_zero h1 h2 := Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) h1
   eq_zero_of_mul_self h := (OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h).elim (fun h => h) (fun h => h)
 
+/-! ### Sizes: two-sided bounds -/
+
+/-- **x has size at most e**: −e ≤ x ≤ e, read as e − x and e + x both not negative.
+    Plain words: x lies within e of zero, on either side.
+    Formal: P.nonneg (e − x) ∧ P.nonneg (e + x). It never asks whether x itself is negative.
+    Standard terms: |x| ≤ e (an absolute-value bound); a two-sided error bound (numerical analysis). -/
+def sizeAtMost (x e : R) : Prop := P.nonneg (e - x) ∧ P.nonneg (e + x)
+
+/-- With a half h (h + h = 1), twice a number not negative makes the number not negative: h itself is h² + h². -/
+theorem nonneg_of_two {h : R} (hh : h + h = 1) {x : R} (hx : P.nonneg (x + x)) : P.nonneg x := by
+  have hpos : P.nonneg h := by
+    have := P.add (P.mul_self h) (P.mul_self h)
+    rwa [show h * h + h * h = h * (h + h) by constructive_ring, hh, show h * 1 = h by constructive_ring] at this
+  have := P.mul hpos hx
+  rwa [show h * (x + x) = (h + h) * x by constructive_ring, hh, show (1 : R) * x = x by constructive_ring] at this
+
+/-- A size bound read through equal numbers and equal bounds. -/
+theorem sizeAtMost_congr {x x' e e' : R} (hx : x = x') (he : e = e') (h : P.sizeAtMost x e) : P.sizeAtMost x' e' :=
+  hx ▸ he ▸ h
+
+/-- Sizes add: |x + y| ≤ e + f. -/
+theorem sizeAtMost_add {x y e f : R} (hx : P.sizeAtMost x e) (hy : P.sizeAtMost y f) : P.sizeAtMost (x + y) (e + f) :=
+  ⟨by have := P.add hx.1 hy.1; rwa [show e - x + (f - y) = e + f - (x + y) by constructive_ring] at this,
+   by have := P.add hx.2 hy.2; rwa [show e + x + (f + y) = e + f + (x + y) by constructive_ring] at this⟩
+
+/-- A size bound holds for the opposite number too: |−x| ≤ e. -/
+theorem sizeAtMost_neg {x e : R} (hx : P.sizeAtMost x e) : P.sizeAtMost (-x) e :=
+  ⟨by rw [show e - -x = e + x by constructive_ring]; exact hx.2,
+   by rw [show e + -x = e - x by constructive_ring]; exact hx.1⟩
+
+/-- A size bound can be raised: |x| ≤ e and e ≤ f give |x| ≤ f. -/
+theorem sizeAtMost_mono {x e f : R} (hx : P.sizeAtMost x e) (hf : P.nonneg (f - e)) : P.sizeAtMost x f :=
+  ⟨by have := P.add hf hx.1; rwa [show f - e + (e - x) = f - x by constructive_ring] at this,
+   by have := P.add hf hx.2; rwa [show f - e + (e + x) = f + x by constructive_ring] at this⟩
+
+/-- **A product of two bounded numbers is bounded by the product of the bounds**, whatever their signs: |u| ≤ s and
+    |v| ≤ t give |u·v| ≤ s·t. Plain words: a box with sides at most s and t has area at most s·t. Formal: from
+    2(st − uv) = (s − u)(t + v) + (s + u)(t − v) and 2(st + uv) = (s + u)(t + v) + (s − u)(t − v), every factor not
+    negative, so no case split on signs; a half h (h + h = 1) takes the 2 away. Shape: the s-by-t box around the
+    corner (u, v), cut into four corner pieces. Standard terms: |uv| = |u|·|v| ≤ s·t (Mathlib `abs_mul`,
+    `mul_le_mul`); interval multiplication (computer science). -/
+theorem sizeAtMost_mul {h : R} (hh : h + h = 1) {u v s t : R} (hu : P.sizeAtMost u s) (hv : P.sizeAtMost v t) :
+    P.sizeAtMost (u * v) (s * t) := by
+  constructor
+  · apply P.nonneg_of_two hh
+    have := P.add (P.mul hu.1 hv.2) (P.mul hu.2 hv.1)
+    rwa [show (s - u) * (t + v) + (s + u) * (t - v) = s * t - u * v + (s * t - u * v) by constructive_ring] at this
+  · apply P.nonneg_of_two hh
+    have := P.add (P.mul hu.2 hv.2) (P.mul hu.1 hv.1)
+    rwa [show (s + u) * (t + v) + (s - u) * (t - v) = s * t + u * v + (s * t + u * v) by constructive_ring] at this
+
 end NonnegPart
 
 end Moves.Limits

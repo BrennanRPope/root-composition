@@ -122,6 +122,9 @@ theorem mk_sub (x y : Bracket α) : mk x - mk y = mk (sub x y) := rfl
 theorem ofQ_add (a b : α) : ofQ (a + b) = ofQ a + ofQ b :=
   sound ⟨fun n => by show a + b ≤ a + b; constructive_linarith, fun n => by show a + b ≤ a + b; constructive_linarith⟩
 
+/-- A fraction's product, glued: ofQ (a·b) = ofQ a · ofQ b. -/
+theorem ofQ_mul (a b : α) : ofQ (a * b) = ofQ a * ofQ b := sound (equal_symm (mul_ofRat_equal a b))
+
 /-- A fraction's difference, glued: ofQ (a − b) = ofQ a − ofQ b. -/
 theorem ofQ_sub (a b : α) : ofQ (a - b) = ofQ a - ofQ b :=
   sound ⟨fun n => by show a - b ≤ a + -b; constructive_linarith, fun n => by show a + -b ≤ a - b; constructive_linarith⟩

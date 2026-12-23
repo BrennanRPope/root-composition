@@ -130,7 +130,7 @@ the facts about e are stated about the number itself.
   for every n ≥ 1, C the number the gaps settle on (rung 3 of the Lee–Yang bound ladder).
 - **C = log √(2π) through Gamma, done Dec 15, 2026** on [9.2.5.4.43](9_2_5_4_43__stirling-constant/README.md) (the
   shared end: Wallis ratios pinning π give e^(2C) = 2π) and [9.2.5.4.44](9_2_5_4_44__half-gamma-steps/README.md):
-  candidate move yield middle moment bound by completed square; the bell's moments, Γ at the half steps, and the squeeze
+  candidate move yield cross moment bound by completed square (bell recipe); the bell's moments, Γ at the half steps, and the squeeze
   at n = κ² pin π (rung 4 of the Lee–Yang bound ladder).
 - **Wallis' integrals, done Dec 15, 2026** on [9.2.5.4.45](9_2_5_4_45__wallis-sine-powers/README.md): the reciprocal
   rule as a recipe of the chain rule move; the quarter circle walked by the half-angle slope gives the sine power areas as

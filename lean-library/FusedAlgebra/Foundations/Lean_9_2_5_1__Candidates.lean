@@ -105,40 +105,6 @@ end Semiring
 section Ring
 variable {R : Type} [CommRing R]
 
-/-- A total doesn't depend on the order it is added in. -/
-theorem sumL_perm {l l' : List R} (h : l.Perm l') : sumL l = sumL l' := by
-  induction h with
-  | nil => rfl
-  | cons x _ ih => show x + sumL _ = x + sumL _; rw [ih]
-  | swap x y l => show y + (x + sumL l) = x + (y + sumL l); constructive_ring
-  | trans _ _ ih1 ih2 => exact ih1.trans ih2
-
-/-- **yield total zero by sign-reversing permutation** (candidate move, query level).
-
-    Interface: takes a list of points xs, a reshuffle σ of it and a value f with f(σx) = −f(x), in a commutative ring where
-    r + r = 0 forces r = 0; returns Σ f = 0.
-
-    Layman's: add up the values, then add them again after a reshuffle that turns each into its negative. The points are the
-    same, so the total is its own negative, and only zero is.
-
-    Formal: if σ permutes the points xs and f(σx) = −f(x), then Σ f = 0, in any commutative ring where r + r = 0 forces r = 0.
-    Shape: the reshuffle lays each point on a partner with the opposite value, and the pair cancels.
-    Standard terms: sign-reversing involution (combinatorics); an odd function over a symmetric range (calculus);
-    cancellation by symmetry (physics).
-    Example: the spin of a flow on a Klein bottle, page 6.2.6. -/
-theorem yield_total_zero_by_sign_reversing_permutation (double : ∀ r : R, r + r = 0 → r = 0) {α : Type} (xs : List α) (σ : α → α)
-    (hσ : (xs.map σ).Perm xs) (f : α → R) (h : ∀ x, f (σ x) = -f x) : sumL (xs.map f) = 0 := by
-  have e : sumL ((xs.map σ).map f) = -sumL (xs.map f) := by
-    clear hσ
-    induction xs with
-    | nil => show (0 : R) = -0; constructive_ring
-    | cons x xs ih => show f (σ x) + sumL ((xs.map σ).map f) = -(f x + sumL (xs.map f)); rw [h, ih]; constructive_ring
-  have s := sumL_perm (hσ.map f)
-  rw [e] at s
-  refine double _ ?_
-  calc sumL (xs.map f) + sumL (xs.map f) = sumL (xs.map f) + -sumL (xs.map f) := by rw [s]
-    _ = 0 := by constructive_ring
-
 /-- A line acting on a point kept as a pair (p, w), read as p / w; no division happens. -/
 def applyH (f : Aff R) (x : R × R) : R × R := (f.slope * x.1 + f.b * x.2, x.2)
 
@@ -318,6 +284,42 @@ theorem yield_chain_bound_by_stepwise_bound (k : R) : ∀ l : List (R × R),
     have hc := chain_slope_nonneg P k (l.map Prod.snd) (fun y hy => by
       obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hy; exact (hl q hq).2.2)
     exact yield_composition_monotone_in_both_inputs P hp1 hc hp ih
+
+/-- **yield limit of composition equal composition of limits** (candidate move, query level; a flow move).
+    Plain words: if a is close to A and b is close to B, then a composed with b is close to A composed with B, on any
+    dial, with an error you can write down. Read along a family whose errors shrink to nothing, the composites settle
+    on the composition of the limits.
+    Formal: on a commutative ring with a notion of not negative P and a half h (h + h = 1), with |k| ≤ K,
+    |a − A| ≤ s, |b − B| ≤ t, |a| ≤ M and |B| ≤ N (`NonnegPart.sizeAtMost`):
+    |a ∘ₖ b − A ∘ₖ B| ≤ s + t + K·(M·t + N·s), from
+    a ∘ₖ b − A ∘ₖ B = (a − A) + (b − B) + k·(a·(b − B) + B·(a − A)). The dial k is a parameter.
+    A flow move: it adds the two shifts (`sizeAtMost_add`) and bounds the cross term with the signed product bound
+    (`sizeAtMost_mul`), with no order fact of its own.
+    Shape: the composite is the sum plus the dial times the box a·b; moving a box's corner by (s, t) changes its area by
+    at most the two thin strips M·t and N·s.
+    Settings: fractions (P := `NonnegPart.ofLinearOrder`, h := 1/2); the constructive reals and bracket numbers
+    (P := `NonnegPart.ofConstructiveReals`, h := ofQ (1/2)).
+    Familiar terms: at k = 0, the limit of a sum is the sum of the limits (error s + t); at k = 1, the limit of a
+    product through the lift A·B = 1 + (A − 1) ∘₁ (B − 1); the limit of a square with B = A.
+    Standard terms: continuity of addition and multiplication (analysis; Mathlib `Filter.Tendsto.add`,
+    `Filter.Tendsto.mul`); error propagation through a sum and a product (physics, engineering: δ(ab) ≈ a·δb + b·δa);
+    interval arithmetic (computer science).
+    Recipes (special cases kept here, not as moves of their own):
+    - A product of limits: shift both families down by 1 (|(a − 1) − (A − 1)| ≤ s, same error), compose on dial 1
+      with K = 1, and read (a − 1) ∘₁ (b − 1) = a·b − 1: |a·b − A·B| ≤ s + t + (M·t + N·s), M and N the sizes of
+      a − 1 and B − 1.
+    - A square of a limit: the product with b = a. Used for the bell's area squared, page 9.2.5.4.39
+      (`yield_square_of_area_to_infinity_equal_by_shrinking_bound`). Was the move yield limit of squares equal square
+      of limit. -/
+theorem yield_limit_of_composition_equal_composition_of_limits {h : R} (hh : h + h = 1) {k K a b A B s t M N : R}
+    (hk : P.sizeAtMost k K) (ha : P.sizeAtMost (a - A) s) (hb : P.sizeAtMost (b - B) t)
+    (haM : P.sizeAtMost a M) (hBN : P.sizeAtMost B N) :
+    P.sizeAtMost (circK k a b - circK k A B) (s + t + K * (M * t + N * s)) := by
+  have e : circK k a b - circK k A B = (a - A) + (b - B) + k * (a * (b - B) + B * (a - A)) := by
+    unfold circK; constructive_ring
+  rw [e]
+  exact P.sizeAtMost_add (P.sizeAtMost_add ha hb)
+    (P.sizeAtMost_mul hh hk (P.sizeAtMost_add (P.sizeAtMost_mul hh haM hb) (P.sizeAtMost_mul hh hBN ha)))
 
 end ConeOrder
 

@@ -260,6 +260,68 @@ theorem chain_perm (k : R) {l l' : List R} (h : l.Perm l') : chain k l = chain k
   | swap x y l => simp only [chain]; rw [← circK_assoc, ← circK_assoc, circK_comm k y x]
   | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
+/-- Composing two chains over the same points is the chain of the pointwise composites:
+    (chain of f) ∘ₖ (chain of g) = chain of (f ∘ₖ g). The operation is commutative and associative, so the terms can be
+    regrouped in pairs. -/
+theorem chain_map_compose (k : R) {α : Type} (xs : List α) (f g : α → R) :
+    circK k (chain k (xs.map f)) (chain k (xs.map g)) = chain k (xs.map fun x => circK k (f x) (g x)) := by
+  induction xs with
+  | nil => show circK k 0 0 = 0; exact circK_zero k 0
+  | cons x xs ih =>
+    show circK k (circK k (f x) (chain k (xs.map f))) (circK k (g x) (chain k (xs.map g))) =
+      circK k (circK k (f x) (g x)) (chain k (xs.map fun x => circK k (f x) (g x)))
+    rw [← ih, ← circK_assoc, ← circK_assoc, circK_assoc k (f x) (chain k (xs.map f)) (g x),
+      circK_comm k (chain k (xs.map f)) (g x), ← circK_assoc]
+
+/-- The chain of a list of zeros is zero. -/
+theorem chain_map_zero (k : R) {α : Type} (xs : List α) : chain k (xs.map fun _ => (0 : R)) = 0 := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => show circK k 0 (chain k (xs.map fun _ => (0 : R))) = 0; rw [ih]; exact circK_zero k 0
+
+/-- **yield chain zero by undoing permutation** (candidate move, query level; a flow move).
+
+    Plain words: compose the values, then compose them again after a reshuffle that turns each into its undo. The
+    points are the same, so the total composed with itself is nothing; when the only number whose composite with itself
+    is nothing is zero, the total is zero.
+
+    Formal: if σ permutes the points xs and f(x) ∘ₖ f(σx) = 0 for every x, then chain k (f over xs) = 0, on any dial k,
+    in a commutative semiring where r ∘ₖ r = 0 forces r = 0. With T the chain: reordering gives
+    T ∘ₖ T = chain of (f(x) ∘ₖ f(σx)) = 0, so T·(2 + k·T) = 0. The hypothesis on r is needed: one point, σ the
+    identity, value −1 on dial 2 gives (−1) ∘₂ (−1) = 0 with T = −1.
+
+    A flow move: freedom of order (`chain_perm`), the pairing of two chains (`chain_map_compose`), the chain of zeros
+    (`chain_map_zero`), then the hypothesis on r.
+
+    Shape: the reshuffle lays each point on a partner holding its undo, and each pair composes to nothing.
+
+    Settings: dial 0, where the undo is the negative and r + r = 0 forcing r = 0 is the hypothesis (a sign-reversing
+    permutation, the recipe below). In an ordered field with 1 + k·T above zero, 2 + k·T is above zero too, so
+    T·(2 + k·T) = 0 forces T = 0; that is a statement about T, not about every r, so it is not a setting of this
+    move's hypothesis as written.
+
+    Familiar terms: a sign-reversing involution (combinatorics); an odd function over a symmetric range (calculus);
+    cancellation by symmetry (physics). Mathlib: `Finset.sum_involution`.
+
+    Recipes (special cases kept here, not as moves of their own):
+    - A sign-reversing permutation: dial 0, f(σx) = −f(x), in a commutative ring where r + r = 0 forces r = 0; the sum
+      is the chain on dial 0 (`chain_zero_eq_sumL`). Used for the spin of a flow on a Klein bottle, page 6.2.6
+      (`sum_comp_eq_zero_of_odd`). Was the move yield total zero by sign-reversing permutation. -/
+theorem yield_chain_zero_by_undoing_permutation (k : R) (undo : ∀ r : R, circK k r r = 0 → r = 0) {α : Type}
+    (xs : List α) (σ : α → α) (hσ : (xs.map σ).Perm xs) (f : α → R) (h : ∀ x, circK k (f x) (f (σ x)) = 0) :
+    chain k (xs.map f) = 0 := by
+  apply undo
+  have e : chain k (xs.map f) = chain k (xs.map fun x => f (σ x)) := by
+    rw [show (xs.map fun x => f (σ x)) = (xs.map σ).map f by rw [List.map_map]; rfl]
+    exact (chain_perm k (hσ.map f)).symm
+  conv => lhs; arg 3; rw [e]
+  rw [chain_map_compose, show (fun x => circK k (f x) (f (σ x))) = (fun _ => (0 : R)) from funext h, chain_map_zero]
+
+/-- A sum is the chain on dial 0. -/
+theorem chain_zero_eq_sumL : ∀ l : List R, chain 0 l = sumL l
+  | [] => rfl
+  | a :: l => by show circK 0 a (chain 0 l) = a + sumL l; rw [circK_weight_zero, chain_zero_eq_sumL l]
+
 -- `chain_append` (The total of two lists run together is the composition of their totals (dial k)): same statement as `Moves.Borrowed.fold_append`, kept there (one proof per fact, Dec 17, 2026).
 
 variable [DecidableEq κ]

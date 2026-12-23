@@ -627,19 +627,26 @@ example := Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning (c := (1 
 -- Example (setting: the wedge 0 ≤ y ≤ x ≤ 1): added by rows it equals added by columns along the rays y = x·s.
 example := Moves.Limits.SwapOrder.wedge_rows_equal_columns (α := Moves.Fraction) 1 (by decide)
 
--- move: yield limit of squares equal square of limit | query | candidate | Moves.Limits.GammaHalfSquare.yield_limit_of_squares_equal_square_of_limit, def:Moves.Limits.ToInfinity.OutwardAreas.squares
--- Example (setting: the bell e^(−u²) out to each end, every area between 0 and its top): the squares of its areas
--- settle on the square of its area out to infinity.
-example := Moves.Limits.GammaHalfSquare.yield_limit_of_squares_equal_square_of_limit _ _
-  (Moves.Limits.GammaHalfSquare.bell_outward_nonneg (α := Moves.Fraction)) Moves.Limits.GammaHalfSquare.bell_outward_le_top
+-- move: yield limit of composition equal composition of limits | query | candidate | Moves.Borrowed.yield_limit_of_composition_equal_composition_of_limits
+-- Example (setting: fractions, dial 1): a within one hundredth of 1 and b within one hundredth of 2 (|a| ≤ 2, |2| ≤ 2)
+-- give a ∘₁ b within 1/100 + 1/100 + 1·(2·(1/100) + 2·(1/100)), six hundredths, of 1 ∘₁ 2 = 5.
+example (a b : Moves.Fraction) (ha : Moves.Limits.NonnegPart.ofLinearOrder.sizeAtMost (a - 1) (1 / 100))
+    (hb : Moves.Limits.NonnegPart.ofLinearOrder.sizeAtMost (b - 2) (1 / 100))
+    (haM : Moves.Limits.NonnegPart.ofLinearOrder.sizeAtMost a 2) :
+    Moves.Limits.NonnegPart.ofLinearOrder.sizeAtMost (circK 1 a b - circK 1 1 2)
+      (1 / 100 + 1 / 100 + 1 * (2 * (1 / 100) + 2 * (1 / 100))) :=
+  yield_limit_of_composition_equal_composition_of_limits Moves.Limits.NonnegPart.ofLinearOrder (h := (1 / 2 : Moves.Fraction))
+    (by decide +kernel) (by show (0 : Moves.Fraction) ≤ 1 - 1 ∧ (0 : Moves.Fraction) ≤ 1 + 1; decide +kernel) ha hb haM
+    (by show (0 : Moves.Fraction) ≤ 2 - 2 ∧ (0 : Moves.Fraction) ≤ 2 + 2; decide +kernel)
 
 -- move: yield square of area to infinity equal by shrinking bound | query | shortcut | Moves.Limits.GammaHalfSquare.yield_square_of_area_to_infinity_equal_by_shrinking_bound, Moves.Limits.GammaHalfSquare.bell_area_to_infinity_squared_equal_quarter_pi, Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
 -- Example (setting: the bell e^(−u²)): its area out to infinity, squared, is π/4, so Γ(1/2)² = π.
 example := Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi (α := Moves.Fraction)
 
--- move: yield middle moment bound by completed square | query | candidate | Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square
--- Example (n = 0, λ = 1): 2·M₁ ≤ M₀ + M₂ for the bell's moments, the area under e^(−u²)·(1 − u)² never below 0.
-example := Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square (α := Moves.Fraction) 0 (l := 1) (by decide +kernel)
+-- move: yield cross moment bound by completed square | query | candidate | Moves.Limits.GammaHalfSteps.yield_cross_moment_bound_by_completed_square
+-- Example (recipe, the bell: f = 1, g = u, weight e^(−u²), λ = 1, out to the end 1): 2·A₁ ≤ A₀ + A₂, the area under
+-- e^(−u²)·(1 − u)² never below 0.
+example := Moves.Limits.GammaHalfSteps.midpoint_at_end (α := Moves.Fraction) 0 1 0
 
 -- move: yield area to infinity within dominating area to infinity | query | candidate | Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
 -- Example (setting: the remainder of Watson's lemma, held by the error curve K·t^(λ+N−1)·e^(−xt)): its area out to
@@ -649,11 +656,13 @@ example (W : Moves.Limits.WatsonError.LaplaceExpansionSetting Moves.Fraction)
   Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
     (Moves.Limits.WatsonError.LaplaceExpansionSetting.remainder hF)
 
--- move: yield total zero by sign-reversing permutation | query | candidate | Moves.Borrowed.yield_total_zero_by_sign_reversing_permutation
--- Example: 1, 2, −1, −2 with x ↦ −x, which swaps the two halves of the list: the total is 0.
-example : CircleOp.sumL ([1, 2, -1, -2].map fun x : Moves.Fraction => x) = 0 :=
-  Moves.Borrowed.yield_total_zero_by_sign_reversing_permutation
-    (fun r h => by constructive_linarith) [1, 2, -1, -2] (fun x => -x)
-    (List.perm_append_comm (l₁ := [(-1 : Moves.Fraction), -2]) (l₂ := [1, 2])) (fun x => x) fun _ => rfl
+-- move: yield chain zero by undoing permutation | query | candidate | Moves.LevelSets.yield_chain_zero_by_undoing_permutation
+-- Example (recipe, a sign-reversing permutation on dial 0): 1, 2, −1, −2 with x ↦ −x, which swaps the two halves of
+-- the list: the total is 0.
+example : chain 0 ([1, 2, -1, -2].map fun x : Moves.Fraction => x) = 0 :=
+  Moves.LevelSets.yield_chain_zero_by_undoing_permutation 0
+    (fun r h => by rw [CircleOp.circK_weight_zero] at h; constructive_linarith) [1, 2, -1, -2] (fun x => -x)
+    (List.perm_append_comm (l₁ := [(-1 : Moves.Fraction), -2]) (l₂ := [1, 2])) (fun x => x)
+    fun x => by rw [CircleOp.circK_weight_zero]; constructive_ring
 
 end Moves.Examples

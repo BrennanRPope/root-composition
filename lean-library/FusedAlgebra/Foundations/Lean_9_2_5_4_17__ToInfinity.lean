@@ -144,6 +144,22 @@ theorem le_of_le_add_small {x y : Bracket α} (h : ∀ ε : α, 0 < ε → x ≤
   simp only [add, ofRat] at h2
   constructive_linarith
 
+/-- **Carrying an order out to the limit**: if L₁ is within s j of a j from above, a j ≤ b j, b j is within t j of L₂
+    from below, and s j + t j gets as small as you like, then L₁ ≤ L₂. Plain words: an order that holds at every end
+    holds out at infinity, once the two leftovers shrink. The one step that carries a bound out to infinity; the
+    comparison test (page 9.2.5.4.51) and the moment bounds (page 9.2.5.4.44) call it. -/
+theorem le_of_le_at_ends_within_tails {L₁ L₂ : Bracket α} (a b : Nat → Bracket α) (s t : Nat → α)
+    (h1 : ∀ j, L₁ ≤ add (a j) (ofRat (s j))) (hab : ∀ j, a j ≤ b j) (h2 : ∀ j, b j ≤ add L₂ (ofRat (t j)))
+    (hsmall : ∀ ε : α, 0 < ε → ∃ j, s j + t j ≤ ε) : L₁ ≤ L₂ := by
+  apply le_of_le_add_small
+  intro ε hε
+  obtain ⟨j, hj⟩ := hsmall ε hε
+  refine le_trans (h1 j) (le_trans (add_le_add (le_trans (hab j) (h2 j)) (le_refl (ofRat (s j)))) ?_)
+  intro n
+  have e := L₂.lo_le_hi n
+  show L₂.lo n + t j + s j ≤ L₂.hi n + ε
+  constructive_linarith
+
 /-- **yield area to end within tail bound of area to infinity** (candidate move, query level).
 
     Layman's: the area out to any end is within that end's leftover of the whole area out to infinity. Use it to

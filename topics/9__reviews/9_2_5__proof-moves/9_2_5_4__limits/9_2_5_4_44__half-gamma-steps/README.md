@@ -6,8 +6,10 @@
 
 Rung 4 of the bound ladder toward Lee–Yang, through Gamma: C = log √(2π). This route was built on Dec 15, 2026,
 beside a Wallis route, to see which reads better at the end. This page pins π between Wallis ratios from
-Γ at the half steps; [9.2.5.4.43](../9_2_5_4_43__stirling-constant/README.md) turns the pin into the constant. One new
-candidate move, **yield middle moment bound by completed square**. Both routes were built and both were kept, each as the source of its own rules, so this page proves
+Γ at the half steps; [9.2.5.4.43](../9_2_5_4_43__stirling-constant/README.md) turns the pin into the constant. One
+candidate move, **yield cross moment bound by completed square** (any two curves and a weight at or above 0; this
+page's bell moments are its recipe, and the page first built them as the move yield middle moment bound by completed
+square, made general on review, Dec 23, 2026). Both routes were built and both were kept, each as the source of its own rules, so this page proves
 the constant and [9.2.5.4.45](../9_2_5_4_45__wallis-sine-powers/README.md) keeps Wallis' integrals as the source of
 the reciprocal rule's recipe. Status: working. Parent:
 [9.2.5.4 Limits](../README.md); the ladder is on [docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md). Lean:
@@ -33,7 +35,8 @@ the reciprocal rule's recipe. Status: working. Parent:
 |---|---|---|
 | The square, out to an end | `midpoint_at_end` | 2λ·A(n + 1) ≤ λ²·A(n) + A(n + 2) for the areas out to 1 + j |
 | Out to infinity | `le_to_infinity_of_le_at_ends`, `fracOutward_tail` | a bound at every end, with shrinking tails, holds for the areas out to infinity |
-| The move | `yield_middle_moment_bound_by_completed_square` (candidate) | 2λ·Mₙ₊₁ ≤ λ²·Mₙ + Mₙ₊₂ for every fraction λ ≥ 0 |
+| The move | `yield_cross_moment_bound_by_completed_square` (candidate) | 2λ·∫f·g·W ≤ λ²·∫f²·W + ∫g²·W for curves f, g, a weight W ≥ 0 and every fraction λ |
+| The bell's recipe | `midpoint_at_end`, then `le_to_infinity_of_le_at_ends` in `gamma_half_midpoint` | f = 1, g = u, W = uⁿ·e^(−u²): 2λ·Mₙ₊₁ ≤ λ²·Mₙ + Mₙ₊₂ for every fraction λ ≥ 0 |
 | In Γ's terms | `gamma_half_midpoint`, `gamma_half_at_one`, `frac_half` | the same bound on Γ at half steps; Γ(1) = 1 |
 | Closed forms | `gamma_half_odd`, `gamma_half_even` | Γ(N + 1) = N!, Γ(n + ½) = cₙ·n!·Γ(1/2); cₙ is page 43's `middleShare` |
 | The squeeze | `pi_le_centralBinomialRatio`, `centralBinomialRatio_le` | at κ² = N + 1: π ≤ w(N + 1) ≤ (1 + 1/κ)·π |

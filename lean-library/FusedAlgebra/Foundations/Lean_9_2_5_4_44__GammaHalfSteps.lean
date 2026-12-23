@@ -13,7 +13,8 @@ Opened up, that area is λ²·Mₙ − 2λ·M_{n+1} + M_{n+2}:
 
     2λ · M_{n+1} ≤ λ² · Mₙ + M_{n+2}      for every fraction λ ≥ 0,
 
-the middle moment is bounded by a completed square (candidate move). Together with the half step
+the bell's recipe of the candidate move yield cross moment bound by completed square (any two curves f, g and a
+weight at or above 0; here f = 1, g = u, weight uⁿ e^(−u²)). Together with the half step
 Γ(s + 1) = s·Γ(s) (page 9.2.5.4.22), Γ(1) = 1 and Γ(1/2)² = π (page 9.2.5.4.39), every Γ at a half step is a
 fraction times 1 or a fraction times Γ(1/2):
 
@@ -46,49 +47,81 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 set_option linter.unusedSectionVars false
 
 
-/-- Out to the end 1 + j: 2λ · A(n+1) ≤ λ² · A(n) + A(n+2), where A(m) is the area under u^m e^(−u²). -/
+/-- Scaling keeps equal numbers equal, for a scale of either sign: c·x ≈ c·y once x ≈ y. -/
+theorem scale_congr (c : α) {x y : Bracket α} (h : x ≈ y) : scale c x ≈ scale c y :=
+  equal_trans (equal_symm (mul_ofRat_equal_scale c x)) (equal_trans (mul_congr (equal_refl _) h) (mul_ofRat_equal_scale c y))
+
+/-- **yield cross moment bound by completed square** (candidate move, query level; a flow move).
+
+    Plain words: weigh two curves f and g by a weight w that is never below 0. Then w·(λf − g)² is never below 0, so
+    its area is not either; opened up, twice λ times the cross moment is at most λ² times f's moment plus g's moment.
+
+    Formal: on [a, b], for fraction curves f and g, a weight W(t) ≥ 0 (a number at each t) and number curves with
+    heights f²·W, f·g·W and g²·W: 2λ·∫f·g·W ≤ λ²·∫f²·W + ∫g²·W, for every fraction λ of either sign (a negative λ
+    gives the matching lower bound). This is the form with a free λ; the usual product form
+    (∫f·g·W)² ≤ ∫f²·W · ∫g²·W follows by choosing λ, which this move does not do.
+
+    A flow move: the square that is never negative (`sq_nonneg`), the area of a curve at or above 0
+    (`yield_area_monotone_in_curve` against the zero curve), and linearity of the area
+    (`yield_equal_area_of_sum_and_sum_of_areas`, `yield_equal_area_of_scaled_curve_and_scaled_area`). Carrying the
+    bound out to infinity is a separate step (`le_to_infinity_of_le_at_ends`).
+
+    Shape: the area under a square, weighted, is never below the floor; the cross term is the overlap of the two
+    curves, and completing the square trades it for the two curves' own areas.
+
+    Familiar terms: the Cauchy–Schwarz inequality for a weighted inner product; the cross moment and the covariance
+    bound (statistics); the log-convexity of Gamma (Bohr–Mollerup). Standard terms: Mathlib `inner_mul_le_norm_mul_norm`,
+    `integral_mul_le_Lp_mul_Lq`, `Real.convexOn_log_Gamma`.
+
+    Recipes (special cases kept here, not as moves of their own):
+    - The bell's moments: f = 1, g = u, W = uⁿ·e^(−u²) gives 2λ·M_{n+1} ≤ λ²·Mₙ + M_{n+2} out to each end
+      (`midpoint_at_end`), carried out to infinity by `le_to_infinity_of_le_at_ends` for λ ≥ 0 (`gamma_half_midpoint`,
+      both squeezes on π, page 9.2.5.4.44). Was the move yield middle moment bound by completed square. -/
+theorem yield_cross_moment_bound_by_completed_square {a b : α} (hab : a ≤ b) (f g : α → α)
+    (W : ∀ t, a ≤ t ∧ t ≤ b → Bracket α) (hW : ∀ t ht, ofRat (0 : α) ≤ W t ht)
+    (cff cfg cgg : NumberCurve a b)
+    (hff : ∀ t ht, cff.value t ht ≈ scale (f t * f t) (W t ht))
+    (hfg : ∀ t ht, cfg.value t ht ≈ scale (f t * g t) (W t ht))
+    (hgg : ∀ t ht, cgg.value t ht ≈ scale (g t * g t) (W t ht)) (l : α) :
+    scale (2 * l) (cfg.area hab) ≤ add (scale (l * l) (cff.area hab)) (cgg.area hab) := by
+  let h := ((cff.scale (l * l)).add cgg).add (cfg.scale (-(2 * l)))
+  have hv : ∀ t (ht : a ≤ t ∧ t ≤ b), ofRat (0 : α) ≤ h.value t ht := by
+    intro t ht
+    have e1 : h.value t ht ≈
+        add (add (scale (l * l) (cff.value t ht)) (cgg.value t ht)) (scale (-(2 * l)) (cfg.value t ht)) :=
+      value_equal_of_holds _ t ht _ (fun n => ⟨n, fun _ hm => add_holds (add_holds
+        (scale_holds _ (cff.value_holds t ht hm)) (cgg.value_holds t ht hm)) (scale_holds _ (cfg.value_holds t ht hm))⟩)
+    have e2 := add_congr (add_congr (scale_congr (l * l) (hff t ht)) (hgg t ht)) (scale_congr (-(2 * l)) (hfg t ht))
+    have e3 : add (add (scale (l * l) (scale (f t * f t) (W t ht))) (scale (g t * g t) (W t ht)))
+        (scale (-(2 * l)) (scale (f t * g t) (W t ht))) ≈
+        scale ((l * f t - g t) * (l * f t - g t)) (W t ht) := by bracket_ring
+    exact le_trans (zero_le_scale (Moves.Missing.sq_nonneg _) (hW t ht)) (equal_trans e1 (equal_trans e2 e3)).2
+  have h0 : ofRat (0 : α) ≤ h.area hab :=
+    le_trans (zeroCurve_area a b hab).2
+      (yield_area_monotone_in_curve (zeroCurve a b) h hab (fun t ht => le_trans (zeroCurve_value a b t ht).1 (hv t ht)))
+  have hA : h.area hab ≈ add (add (scale (l * l) (cff.area hab)) (cgg.area hab)) (scale (-(2 * l)) (cfg.area hab)) :=
+    equal_trans (yield_equal_area_of_sum_and_sum_of_areas _ _ hab)
+      (add_congr (equal_trans (yield_equal_area_of_sum_and_sum_of_areas _ _ hab)
+        (add_congr (yield_equal_area_of_scaled_curve_and_scaled_area _ _ hab) (equal_refl _)))
+        (yield_equal_area_of_scaled_curve_and_scaled_area _ _ hab))
+  have hS : add (add (scale (l * l) (cff.area hab)) (cgg.area hab)) (scale (-(2 * l)) (cfg.area hab)) ≈
+      sub (add (scale (l * l) (cff.area hab)) (cgg.area hab)) (scale (2 * l) (cfg.area hab)) := by
+    bracket_ring
+  exact le_of_zero_le_sub (le_trans h0 (le_trans hA.1 hS.1))
+
+/-- Out to the end 1 + j: 2λ · A(n+1) ≤ λ² · A(n) + A(n+2), where A(m) is the area under u^m e^(−u²): the bell's
+    recipe of yield cross moment bound by completed square (f = 1, g = u, W = uⁿ·e^(−u²)). -/
 theorem midpoint_at_end (n : Nat) (l : α) (j : Nat) :
     scale (2 * l) (fracArea (n + 1) 1 j) ≤ add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j) := by
   have hX := natEnd_nonneg (α := α) j
-  let c0 := fracCurve n 1 (1 + (j : α)) hX
-  let c1 := fracCurve (n + 1) 1 (1 + (j : α)) hX
-  let c2 := fracCurve (n + 2) 1 (1 + (j : α)) hX
-  let h := ((c0.scale (l * l)).add c2).add (c1.scale (-(2 * l)))
-  have hv : ∀ u (hu : 0 ≤ u ∧ u ≤ 1 + (j : α)), ofRat (0 : α) ≤ h.value u hu := by
-    intro u hu
-    let V := (expNegPowCurve 1 (1 + (j : α)) hX).value u hu
-    have hf : 0 ≤ u ^ n * ((l - u) * (l - u)) :=
-      yield_product_keeps_sign_above_zero .weak (pow_between hu.1 hu.2 n).1 (Moves.Missing.sq_nonneg _)
-    have hV : ofRat (0 : α) ≤ V :=
-      le_trans (exp_neg_between_zero_and_two_over _ (pow_between hu.1 hu.2 (1 + 1)).1).1
-        (expNegPowCurve_value_equal_exp 1 _ hX u hu).2
-    have eq : h.value u hu ≈ scale (u ^ n * ((l - u) * (l - u))) V :=
-      yield_equal_by_shared_point_at_every_step _ _ fun k => by
-        refine ⟨h.approx k u, h.value_holds u hu (Nat.le_refl k), ?_⟩
-        have hp := scale_holds (u ^ n * ((l - u) * (l - u)))
-          ((expNegPowCurve 1 (1 + (j : α)) hX).value_holds u hu (Nat.le_refl k))
-        have e : h.approx k u = u ^ n * ((l - u) * (l - u)) * (expNegPowCurve 1 (1 + (j : α)) hX).approx k u := by
-          show l * l * (u ^ n * _) + u ^ (n + 1 + 1) * _ + -(2 * l) * (u ^ (n + 1) * _) = _
-          rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ]
-          generalize u ^ n = P
-          generalize (expNegPowCurve 1 (1 + (j : α)) hX).approx k u = E
-          constructive_linarith
-        rw [e]; exact hp
-    exact le_trans (zero_le_scale hf hV) eq.2
-  have h0 : ofRat (0 : α) ≤ h.area hX :=
-    le_trans (zeroCurve_area 0 _ hX).2
-      (yield_area_monotone_in_curve (zeroCurve 0 _) h hX (fun u hu => le_trans (zeroCurve_value 0 _ u hu).1 (hv u hu)))
-  have hA : h.area hX ≈ add (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j))
-      (scale (-(2 * l)) (fracArea (n + 1) 1 j)) :=
-    equal_trans (yield_equal_area_of_sum_and_sum_of_areas _ _ hX)
-      (add_congr (equal_trans (yield_equal_area_of_sum_and_sum_of_areas _ _ hX)
-        (add_congr (yield_equal_area_of_scaled_curve_and_scaled_area _ _ hX) (equal_refl _)))
-        (yield_equal_area_of_scaled_curve_and_scaled_area _ _ hX))
-  have hS : add (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j))
-      (scale (-(2 * l)) (fracArea (n + 1) 1 j)) ≈
-      sub (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j)) (scale (2 * l) (fracArea (n + 1) 1 j)) := by
-    bracket_ring
-  exact le_of_zero_le_sub (le_trans h0 (le_trans hA.1 hS.1))
+  refine yield_cross_moment_bound_by_completed_square hX (fun _ => 1) (fun u => u)
+    (fun u _ => scale (u ^ n) (exp (-(u ^ (1 + 1))))) (fun u hu => zero_le_scale (pow_between hu.1 hu.2 n).1
+      (exp_neg_between_zero_and_two_over _ (pow_between hu.1 hu.2 (1 + 1)).1).1)
+    (fracCurve n 1 (1 + (j : α)) hX) (fracCurve (n + 1) 1 (1 + (j : α)) hX) (fracCurve (n + 2) 1 (1 + (j : α)) hX)
+    (fun u hu => equal_trans (fracCurve_value n 1 _ hX u hu) (by bracket_ring))
+    (fun u hu => equal_trans (fracCurve_value (n + 1) 1 _ hX u hu) (by rw [OrderedFieldFacts.pow_succ]; bracket_ring))
+    (fun u hu => equal_trans (fracCurve_value (n + 2) 1 _ hX u hu)
+      (by rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ]; bracket_ring)) l
 
 end GenericNumber1
 section Generic
@@ -103,22 +136,21 @@ theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas α) {c d : α} (hc : 
     (h : ∀ j, scale c (B.area j) ≤ add (scale d (A.area j)) (C.area j))
     (hsmall : ∀ ε, 0 < ε → ∃ j, c * B.tail j + d * A.tail j + C.tail j ≤ ε) :
     scale c B.toInfinity ≤ add (scale d A.toInfinity) C.toInfinity := by
-  apply le_of_le_add_small
-  intro ε hε
-  obtain ⟨j, hj⟩ := hsmall ε hε
-  have s1 := scale_le_scale_of_nonneg hc (yield_area_to_end_within_tail_bound_of_area_to_infinity B j).2
-  have e1 : scale c (add (B.area j) (ofRat (B.tail j))) ≈ add (scale c (B.area j)) (ofRat (c * B.tail j)) := by
-    bracket_ring
-  have s2 := add_le_add (h j) (le_refl (ofRat (c * B.tail j)))
-  have s3 := add_le_add (add_le_add (scale_le_scale_of_nonneg hd (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).1)
-    (yield_area_to_end_within_tail_bound_of_area_to_infinity C j).1) (le_refl (ofRat (c * B.tail j)))
-  have e2 : add (add (scale d (add A.toInfinity (ofRat (A.tail j)))) (add C.toInfinity (ofRat (C.tail j))))
-      (ofRat (c * B.tail j)) ≈
-      add (add (scale d A.toInfinity) C.toInfinity) (ofRat (c * B.tail j + d * A.tail j + C.tail j)) := by
-    bracket_ring
-  exact le_trans s1 (le_trans e1.1 (le_trans s2 (le_trans s3 (le_trans e2.1
-    (add_le_add (le_refl _) (ofRat_le_ofRat hj))))))
-
+  -- the order at every end, carried out to infinity by the one shared step
+  refine le_of_le_at_ends_within_tails (fun j => scale c (B.area j)) (fun j => add (scale d (A.area j)) (C.area j))
+    (fun j => c * B.tail j) (fun j => d * A.tail j + C.tail j) (fun j => ?_) h (fun j => ?_) (fun ε hε => ?_)
+  · have s1 := scale_le_scale_of_nonneg hc (yield_area_to_end_within_tail_bound_of_area_to_infinity B j).2
+    have e1 : scale c (add (B.area j) (ofRat (B.tail j))) ≈ add (scale c (B.area j)) (ofRat (c * B.tail j)) := by
+      bracket_ring
+    exact le_trans s1 e1.1
+  · have s3 := add_le_add (scale_le_scale_of_nonneg hd (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).1)
+      (yield_area_to_end_within_tail_bound_of_area_to_infinity C j).1
+    have e2 : add (scale d (add A.toInfinity (ofRat (A.tail j)))) (add C.toInfinity (ofRat (C.tail j))) ≈
+        add (add (scale d A.toInfinity) C.toInfinity) (ofRat (d * A.tail j + C.tail j)) := by
+      bracket_ring
+    exact le_trans s3 e2.1
+  · obtain ⟨j, hj⟩ := hsmall ε hε
+    exact ⟨j, by constructive_linarith⟩
 
 /-- The tail of the area under u^m e^(−u²) past 1 + j. -/
 theorem fracOutward_tail (m Q j : Nat) : (fracOutward (α := α) m Q).tail j = 2 * overOnePlus (gammaConst m) j := rfl
@@ -132,41 +164,28 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 set_option linter.unusedSectionVars false
 
 
-/-- **yield middle moment bound by completed square** (candidate move, query level).
-
-    Plain words: the area under uⁿ e^(−u²) · (λ − u)² is never below 0, since the curve isn't; opened up, it says the
-    middle area is at most an average of its two neighbours.
-
-    Formal: for every n and every fraction λ ≥ 0, with Mₘ = ∫₀^∞ uᵐ e^(−u²) du (`fracOutward m 1`),
-    2λ · M_{n+1} ≤ λ² · Mₙ + M_{n+2}. At each end 1 + j it is the area of a curve at or above 0
-    (`midpoint_at_end`); the tails close it (`le_to_infinity_of_le_at_ends`).
-
-    Standard terms: the Cauchy–Schwarz inequality for moments (M_{n+1}² ≤ Mₙ·M_{n+2}, here for every λ, so no square
-    root), the log-convexity of Γ; Mathlib `Real.convexOn_log_Gamma`, `inner_mul_le_norm_mul_norm`.
-    Example: `pi_le_centralBinomialRatio` and `centralBinomialRatio_le`, with λ = κ at n = κ². -/
-theorem yield_middle_moment_bound_by_completed_square (n : Nat) {l : α} (hl : 0 ≤ l) :
-    scale (2 * l) (fracOutward (n + 1) 1).toInfinity ≤
-      add (scale (l * l) (fracOutward n 1).toInfinity) (fracOutward (n + 2) 1).toInfinity := by
-  have h2l : 0 ≤ 2 * l := by constructive_linarith
-  have hll : 0 ≤ l * l := Moves.Missing.sq_nonneg l
-  refine le_to_infinity_of_le_at_ends _ _ _ h2l hll (fun j => midpoint_at_end n l j) ?_
-  intro ε hε
-  obtain ⟨j, hj⟩ := overOnePlus_small (2 * l * gammaConst (n + 1) + l * l * gammaConst n + gammaConst (n + 2)) ε hε
-  refine ⟨j, ?_⟩
-  rw [fracOutward_tail, fracOutward_tail, fracOutward_tail]
-  unfold overOnePlus at hj ⊢
-  generalize (1 + (j : α))⁻¹ = w at hj ⊢
-  have : 2 * l * (2 * (gammaConst (n + 1) * w)) + l * l * (2 * (gammaConst n * w)) + 2 * (gammaConst (n + 2) * w) =
-      2 * ((2 * l * gammaConst (n + 1) + l * l * gammaConst n + gammaConst (n + 2)) * w) := by constructive_linarith
-  constructive_linarith
-
 /-! ## The same bound on Γ at the half steps -/
 
 /-- 2λ · Γ((n + 2)/2) ≤ λ² · Γ((n + 1)/2) + Γ((n + 3)/2) for every fraction λ ≥ 0. -/
 theorem gamma_half_midpoint (n : Nat) {l : α} (hl : 0 ≤ l) :
     scale (2 * l) (gammaAtFraction (n + 1) 1) ≤
       add (scale (l * l) (gammaAtFraction n 1)) (gammaAtFraction (n + 2) 1) := by
-  have h := scale_le_scale_of_nonneg (show (0 : α) ≤ ((1 : Nat) : α) + 1 by rw [Lean.Grind.Semiring.natCast_one]; constructive_linarith) (yield_middle_moment_bound_by_completed_square n hl)
+  -- the bell's recipe of yield cross moment bound by completed square, carried out to infinity
+  have h2l : 0 ≤ 2 * l := by constructive_linarith
+  have hll : 0 ≤ l * l := Moves.Missing.sq_nonneg l
+  have M : scale (2 * l) (fracOutward (n + 1) 1).toInfinity ≤
+      add (scale (l * l) (fracOutward n 1).toInfinity) (fracOutward (n + 2) 1).toInfinity := by
+    refine le_to_infinity_of_le_at_ends _ _ _ h2l hll (fun j => midpoint_at_end n l j) ?_
+    intro ε hε
+    obtain ⟨j, hj⟩ := overOnePlus_small (2 * l * gammaConst (n + 1) + l * l * gammaConst n + gammaConst (n + 2)) ε hε
+    refine ⟨j, ?_⟩
+    rw [fracOutward_tail, fracOutward_tail, fracOutward_tail]
+    unfold overOnePlus at hj ⊢
+    generalize (1 + (j : α))⁻¹ = w at hj ⊢
+    have : 2 * l * (2 * (gammaConst (n + 1) * w)) + l * l * (2 * (gammaConst n * w)) + 2 * (gammaConst (n + 2) * w) =
+        2 * ((2 * l * gammaConst (n + 1) + l * l * gammaConst n + gammaConst (n + 2)) * w) := by constructive_linarith
+    constructive_linarith
+  have h := scale_le_scale_of_nonneg (show (0 : α) ≤ ((1 : Nat) : α) + 1 by rw [Lean.Grind.Semiring.natCast_one]; constructive_linarith) M
   unfold gammaAtFraction
   have e1 : scale (2 * l) (scale (((1 : Nat) : α) + 1) (fracOutward (n + 1) 1).toInfinity) ≈
       scale (((1 : Nat) : α) + 1) (scale (2 * l) (fracOutward (n + 1) 1).toInfinity) := by bracket_ring

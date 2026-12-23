@@ -125,39 +125,29 @@ end DominatedPieces
     the areas of G out to each end settle on a number T with −∫D ≤ T ≤ ∫D.
     Standard terms: comparison test for improper integrals (analysis); |∫f| ≤ ∫g when |f| ≤ g; Mathlib
     `MeasureTheory.norm_integral_le_of_norm_le`.
+    A flow move: each side is the pieces' own bound at every end (`step_le_dominating`, `neg_dominating_le_step`),
+    carried out to infinity by the one shared step `le_of_le_at_ends_within_tails` (page 9.2.5.4.17).
     Example: the remainder in Watson's lemma, held by K·t^(λ+N−1)·e^(−xt), which is how page 9.2.5.4.51 bounds it. -/
 theorem yield_area_to_infinity_within_dominating_area_to_infinity {D : ShellBounds 𝔽} (G : DominatedPieces D) :
     G.outward.toInfinity ≤ D.outward.toInfinity ∧ neg D.outward.toInfinity ≤ G.outward.toInfinity := by
+  -- a flow: each side is the order at every end (the pieces' own bound) carried out to infinity
+  have hsmall : ∀ ε : 𝔽, 0 < ε → ∃ j, D.outward.tail j + D.outward.tail j ≤ ε := fun ε hε => by
+    obtain ⟨j, hj⟩ := D.outward.tail_small (ε / 2) (by constructive_linarith)
+    refine ⟨j, ?_⟩
+    generalize D.outward.tail j = T at hj ⊢
+    have e : ε / 2 + ε / 2 = ε := by constructive_linarith
+    constructive_linarith
   constructor
-  · apply le_of_le_add_small
-    intro ε hε
-    obtain ⟨j, hj⟩ := D.outward.tail_small (ε / 2) (by constructive_linarith)
-    have g1 := (yield_area_to_end_within_tail_bound_of_area_to_infinity G.outward j).2
-    have d1 := (yield_area_to_end_within_tail_bound_of_area_to_infinity D.outward j).1
-    have ch := le_trans g1 (add_le_add (le_trans (G.step_le_dominating j) d1) (le_refl (ofRat (G.outward.tail j))))
-    have t0 := D.outward.tail_nonneg j
-    refine le_trans ch ?_
-    intro n
-    have e := (D.outward.toInfinity).lo_le_hi n
-    simp only [add, ofRat] at e ⊢
-    change (D.nearC + D.farC) * overNext j ≤ ε / 2 at hj
-    change 0 ≤ (D.nearC + D.farC) * overNext j at t0
-    change _ + (D.nearC + D.farC) * overNext j + (D.nearC + D.farC) * overNext j ≤ _
-    constructive_linarith
-  · apply le_of_le_add_small
-    intro ε hε
-    obtain ⟨j, hj⟩ := D.outward.tail_small (ε / 2) (by constructive_linarith)
-    have g1 := (yield_area_to_end_within_tail_bound_of_area_to_infinity G.outward j).1
-    have d1 := (yield_area_to_end_within_tail_bound_of_area_to_infinity D.outward j).1
-    have ch := le_trans (neg_le_neg d1) (le_trans (G.neg_dominating_le_step j) g1)
-    have t0 := D.outward.tail_nonneg j
-    intro n
-    have c := ch n
-    simp only [add, ofRat, neg] at c ⊢
-    change (D.nearC + D.farC) * overNext j ≤ ε / 2 at hj
-    change 0 ≤ (D.nearC + D.farC) * overNext j at t0
-    change -(_ + (D.nearC + D.farC) * overNext j) ≤ _ + (D.nearC + D.farC) * overNext j at c
-    constructive_linarith
+  · exact le_of_le_at_ends_within_tails G.step D.step D.outward.tail D.outward.tail
+      (fun j => (yield_area_to_end_within_tail_bound_of_area_to_infinity G.outward j).2) G.step_le_dominating
+      (fun j => (yield_area_to_end_within_tail_bound_of_area_to_infinity D.outward j).1) hsmall
+  · exact le_of_le_at_ends_within_tails (fun j => neg (D.step j)) G.step D.outward.tail D.outward.tail
+      (fun j n => by
+        have := (yield_area_to_end_within_tail_bound_of_area_to_infinity D.outward j).1 n
+        change (D.step j).lo n ≤ D.outward.toInfinity.hi n + D.outward.tail j at this
+        show -(D.outward.toInfinity.hi n) ≤ -((D.step j).lo n) + D.outward.tail j
+        constructive_linarith)
+      G.neg_dominating_le_step (fun j => (yield_area_to_end_within_tail_bound_of_area_to_infinity G.outward j).1) hsmall
 
 /-! ## Shells stretched by a ruler and scaled by a constant -/
 
