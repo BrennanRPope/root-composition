@@ -127,8 +127,11 @@ theorem tiny_step_commutes_with_composition (k a b : R) :
     simp only [DualNumber.compose, DualNumber.add, DualNumber.mul, DualNumber.const, circK] <;> constructive_ring
 
 /-- **invariant derivative** (candidate field, 0 uses outside page 7.4.2.1 when added, Dec 15, 2026).
-    Plain words: how fast a polynomial changes when its input is composed with a tiny step, the derivative the
-    operation itself sees.
+    Plain words: the ordinary derivative, scaled by the operation's slope 1 + k·a at that point; on dial 0 it is
+    just the ordinary derivative. It is how fast a polynomial changes when its input is composed with a tiny step,
+    the derivative the operation itself sees. "Invariant" means that composing the input with a fixed number b first
+    leaves it unchanged: the rate of f(· ∘ₖ b) at a is the rate of f at a ∘ₖ b (the operation commutes, so composing
+    on the left or the right is the same; `invariant_derivative_commutes_with_composition`).
     Formal: on dial k, D_k f(a) is the tangent of f(a ∘ₖ ε) with ε·ε = 0; it equals (1 + k·a)·f'(a), the slope of a's
     line times the ordinary derivative (`invariant_derivative_equal_slope_times_derivative`), and it commutes with
     composing by any b (`invariant_derivative_commutes_with_composition`).
