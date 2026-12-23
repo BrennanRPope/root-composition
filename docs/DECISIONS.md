@@ -87,6 +87,12 @@ within each group last. Changes to the axioms and core results have their own lo
   host language. Defined once, on [page 9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md#the-three-names); other
   pages link there. The abbreviation RCL is for the whole only. Reason: one name was covering both, so a sentence
   about proofs could silently mean the numbers and curves too.
+- **The proof language rests on the expression language** (Dec 23, 2026). A core move is a fact about an expression
+  that can be built, such as a composition, a chain, a limit or a cover by pieces. Every other entry of the move list is
+  a recipe (a core move with its settings filled in), a named theorem or a general tool, and
+  [move-labels.tsv](move-labels.tsv) says which. The core is on
+  [page 9.2.5.9](../topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/README.md). Reason: one list holding all four kinds
+  read as a collection of parts, and a reader could not see which few moves the rest are built from.
 - **Candidate moves** (Dec 11, 2026). One-off proof tricks are recorded as candidates with a use count and promoted
   only once a real proof uses them. Reason: promotions are hard to reverse, so the move set is kept clean.
 - **Proof index** (Dec 11, 2026). [PROOF-INDEX.md](PROOF-INDEX.md) lists every known theorem the repo proves, so none is

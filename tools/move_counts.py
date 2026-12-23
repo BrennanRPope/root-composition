@@ -1,30 +1,32 @@
 #!/usr/bin/env python3
 """Use counts for the proof moves (page 9.2.5), kept current on every build.
 
-Brennan, Dec 10, 2026 (call): a use count, "how many times we've depended on a particular step in a proof", that
-"will drive in the try this in our tactics basically what we recommend", and an example for every move "so that
-people understand the common syntax that is expected".
-
 Reads the register of moves in lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveExamples.lean (one comment
-line per move, then one checked example) and counts, for each move, how often a proof depends on it: every call of its
-Lean names in the library's .lean files, however the call is written (bare where the file can see the namespace, through a
-full or shortened path, or through an object). Comments, strings, a name's own declaration, tactic definitions and the
-register itself are left out. Names marked `def:` are listed but not counted, since a definition shows up in every
-statement about it. The count reads the text, so it is a close measure of dependence, not a parse of every proof.
+line per move, then one checked example, so the expected syntax is on show) and counts, for each move, how often a
+proof depends on it: every call of its Lean names in the library's .lean files, however the call is written (bare
+where the file can see the namespace, through a full or shortened path, or through an object). Comments, strings, a
+name's own declaration, tactic definitions and the register itself are left out. Names marked `def:` are listed but
+not counted, since a definition shows up in every statement about it. The count reads the text, so it is a close
+measure of dependence, not a parse of every proof.
+
+The register is sorted into four lists by docs/move-labels.tsv, whose last three columns this script reads and checks:
+  list       core (a fact about an expression you can build), recipe (a core move with its settings filled in),
+             theorem (a named fact people look up) or tool (a general step that is not about the operation)
+  about      what the move is about; for a core move, the expression: composition, chain, limit or pieces
+  recipe of  for a recipe, the core move it comes from
 
 Writes:
   lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveCounts.lean   the order try_moves follows (most used first;
                                                                       ties keep the register's order)
-  the block between the moves markers in topics/9__reviews/9_2_5__proof-moves/README.md, with each move's level
-  (0 when it is built on no other move, else one more than the highest move it is built on; read off the Lean text,
-  Brennan, Dec 10, 2026: "there should be some way to know whether something's a higher level or a lower level")
+  the block between the moves markers in topics/9__reviews/9_2_5__proof-moves/README.md, one table per list, with each
+  move's level (0 when it is built on no other move, else one more than the highest move it is built on; read off the
+  Lean text)
   the Uses cell of every row in the first two tables of docs/MOVES-REVIEW.md (Promoted, Candidates)
 Real proofs are the theorems and lemmas that call a move (examples, definitions and tactics left out); call sites
-count every mention. Brennan, Dec 12, 2026 (call): "let's add the usage counts to the index, but having it be
-automatically added would be really important."
+count every mention.
 --check exits 1 if any of them is out of date (CI runs it).
 """
-import re, sys
+import csv, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,6 +36,16 @@ OUT_LEAN = LIB / "Foundations" / "Lean_9_2_5__MoveCounts.lean"
 PAGE = ROOT / "topics" / "9__reviews" / "9_2_5__proof-moves" / "README.md"
 REVIEW = ROOT / "docs" / "MOVES-REVIEW.md"
 BEGIN, END = "<!-- moves:begin (written by tools/move_counts.py) -->", "<!-- moves:end -->"
+LABELS = ROOT / "docs" / "move-labels.tsv"
+LISTS = [
+    ("core", "The core language",
+     "Each one is a fact about an expression you can build, grouped by the expression. "
+     "[Page 9.2.5.9](9_2_5_9__core/README.md) shows the expressions underneath."),
+    ("recipe", "Recipes", "A core move with its settings filled in, kept under its own name because proofs call it."),
+    ("theorem", "Named theorems and views", "Facts people look up by name, built with the language."),
+    ("tool", "General tools", "Steps any proof may need. They are not about the operation, so they sit outside the core."),
+]
+ABOUT = ["composition", "chain", "limit", "pieces"]  # what a core move can be about, in the page's order
 TACTICS = {"constructive_ac": "constructive_ac", "view_as_composition_normal_form": "(view_as_composition_normal_form <;> first | constructive_ac | grind)"}
 
 
@@ -55,6 +67,28 @@ def register():
                           counted=[n for n in names if not n.startswith("def:")],
                           defs=[n[4:] for n in names if n.startswith("def:")],
                           example=" ".join(ex)))
+    return moves
+
+
+def labels(moves):
+    """Each move's list, subject and (for a recipe) core move, from docs/move-labels.tsv; stops on a gap or a slip."""
+    with open(LABELS, encoding="utf-8", newline="") as f:
+        rows = {r["move"]: r for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)}
+    bad, core = [], {n for n, r in rows.items() if r["list"] == "core"}
+    for m in moves:
+        r = rows.get(m["name"])
+        if r is None:
+            bad.append(f"no row for '{m['name']}'")
+            continue
+        m["list"], m["about"], m["recipe_of"] = r["list"], r["about"], r["recipe of"] or ""
+        if m["list"] not in {k for k, _, _ in LISTS}:
+            bad.append(f"'{m['name']}': list must be core, recipe, theorem or tool")
+        if m["list"] == "core" and m["about"] not in ABOUT:
+            bad.append(f"'{m['name']}': a core move is about one of {', '.join(ABOUT)}")
+        if (m["list"] == "recipe") != bool(m["recipe_of"]) or (m["recipe_of"] and m["recipe_of"] not in core):
+            bad.append(f"'{m['name']}': a recipe, and only a recipe, names the core move it comes from")
+    if bad:
+        raise SystemExit("docs/move-labels.tsv:\n  " + "\n  ".join(bad))
     return moves
 
 
@@ -203,7 +237,7 @@ def try_string(mv):
 
 
 def build():
-    moves = register()
+    moves = labels(register())
     texts = sources()
     for i, mv in enumerate(moves):
         counted = [count(n, texts) for n in mv["counted"]]
@@ -220,8 +254,7 @@ def build():
   Written by `tools/move_counts.py` from the register in `Lean_9_2_5__MoveExamples`; do not edit by hand. Each row is
   a move's name, the tactic `try_moves` runs for it, and its use count across Root Composition Language's files. Most used
   first; ties keep the register's order (the measured order for the tactics, then the rest). Every move is listed,
-  including candidates with no uses yet (Brennan, Dec 10, 2026: "I'd rather just have it on the in the tactic as a
-  try now, even if it's 0 uses so far").
+  including candidates with no uses yet, so a new move can be found by trying it.
 -/
 
 namespace Moves.TryMoves
@@ -232,18 +265,33 @@ def moveTable : List (String × String × Nat) := [
 
 end Moves.TryMoves
 '''
-    table = ["| Move | Kind | Status | Real proofs | Call sites | Level | Built on | Example (the expected syntax) |",
-             "|---|---|---|---|---|---|---|---|"]
-    for m in ranked:
-        ex = m["example"].replace("|", "\\|")
-        on = ", ".join(m["built_on"]) or "the operation alone"
-        table.append(f'| {m["name"]} | {m["kind"]} | {m["status"]} | {len(m["proofs"])} | {m["uses"]} | {m["level"]} | {on} | `{ex}` |')
-    block = BEGIN + "\n\n" + "\n".join(table) + "\n\n" + END
+    block = BEGIN + "\n\n" + "\n\n".join(tables(ranked)) + "\n\n" + END
     page = PAGE.read_text()
     if BEGIN not in page:
         raise SystemExit(f"{PAGE}: no moves block; add the two marker lines first")
     new_page = re.sub(re.escape(BEGIN) + r".*?" + re.escape(END), lambda _: block, page, flags=re.S)
     return lean, new_page, ranked, review_text(ranked)
+
+
+def tables(ranked):
+    """The register as four tables, one per list; the core one is ordered by what the moves are about."""
+    out = []
+    for key, title, says in LISTS:
+        some = [m for m in ranked if m["list"] == key]
+        first = "Recipe of" if key == "recipe" else "About"
+        if key == "core":
+            some.sort(key=lambda m: ABOUT.index(m["about"]))
+        else:
+            some.sort(key=lambda m: m["recipe_of"] or m["about"])
+        rows = [f"| {first} | Move | Kind | Status | Real proofs | Call sites | Level | Built on | Example (the expected syntax) |",
+                "|---|---|---|---|---|---|---|---|---|"]
+        for m in some:
+            ex = m["example"].replace("|", "\\|")
+            on = ", ".join(m["built_on"]) or "the operation alone"
+            rows.append(f'| {m["recipe_of"] or m["about"]} | {m["name"]} | {m["kind"]} | {m["status"]} | {len(m["proofs"])} '
+                        f'| {m["uses"]} | {m["level"]} | {on} | `{ex}` |')
+        out.append(f"### {title}\n\n{says}\n\n" + "\n".join(rows))
+    return out
 
 
 def uses_cell(m):

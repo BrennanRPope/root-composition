@@ -288,3 +288,47 @@ elab "#check_move_docs" : command => do
     logWarning m!"{missingMoves} of {moves.length} moves and {missing.size - missingMoves} of {fields.length} fields lack a plain-words or a formal part in their doc comment: {missing}"
 
 #check_move_docs
+
+/-
+  Recipes read their core move. docs/move-labels.tsv sorts the moves into four lists, and a recipe names the core move
+  it comes from. For each recipe this follows everything its Lean theorems use, directly or through the lemmas they
+  call, and says whether the core move is among it. Warning only: a recipe may keep its own proof where the core would
+  make it longer (page 9.2.5.9, "What didn't fit"). See docs/LINTERS.md.
+-/
+elab "#check_recipes" : command => do
+  let env ← getEnv
+  let rows := ((← IO.FS.readFile "../docs/move-labels.tsv").splitOn "\n").drop 1 |>.filterMap fun l =>
+    match l.splitOn "\t" with
+    | [m, _, _, _, "recipe", _, core] => some (m, core.trimAscii.toString)
+    | _ => none
+  let underscored (m : String) : String := (m.replace " " "_").replace "-" "_"
+  let mut library : Array Name := #[]
+  for h : i in [0:env.header.moduleNames.size] do
+    if (`FusedAlgebra).isPrefixOf env.header.moduleNames[i] then
+      library := library ++ env.header.moduleData[i]!.constNames.filter (!·.isInternalDetail)
+  let named (m : String) : Array Name := library.filter fun n =>
+    match n with | .str _ s => s.startsWith (underscored m) | _ => false
+  let inLibrary : NameSet := library.foldl (·.insert ·) {}
+  let mut own : Array String := #[]
+  for (m, core) in rows do
+    let goals := named core
+    let mut seen : NameSet := {}
+    let mut todo := (named m).toList
+    let mut found := false
+    while !found && !todo.isEmpty do
+      let n := todo.head!
+      todo := todo.tail!
+      if seen.contains n then continue
+      seen := seen.insert n
+      if goals.contains n then found := true; break
+      let some ci := env.find? n | continue
+      for c in ci.getUsedConstantsAsSet.toList do
+        -- internal helper lemmas are followed too, so a proof split into parts still counts
+        if (inLibrary.contains c || c.isInternalDetail) && !seen.contains c then todo := c :: todo
+    unless found do own := own.push s!"{m} (recipe of {core})"
+  if own.isEmpty then
+    logInfo m!"Every recipe's proof reads its core move ({rows.length} recipes)."
+  else
+    logWarning m!"{own.size} of {rows.length} recipes have a proof of their own instead of reading their core move: {own}"
+
+#check_recipes
