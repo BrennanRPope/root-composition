@@ -173,7 +173,7 @@ open LayerRecord
 
 /-- **step**: a straight step, `v i` of each direction i. It has length and nothing in any higher layer. -/
 def step (v : ι → R) : LayerRecord R ι where
-  entry | [i] => v i | _ => 0
+  entry | [] => 0 | [i] => v i | _ :: _ :: _ => 0
   empty := rfl
 
 /-- **chainOfSteps**: the record of a list of steps, composed in order. -/
@@ -250,7 +250,8 @@ theorem layer_zero_of_fewer_steps (k : R) (l : List (ι → R)) (w : List ι) (h
 /-- The product of the sides: what step t has of letter t. -/
 def productOfSides : List (ι → R) → List ι → R
   | v :: l, i :: w => v i * productOfSides l w
-  | _, _ => 1
+  | [], _ => 1
+  | _ :: _, [] => 1
 
 theorem iteratedSum_of_length_eq : ∀ (l : List (ι → R)) (w : List ι), l.length = w.length →
     iteratedSum l w = productOfSides l w

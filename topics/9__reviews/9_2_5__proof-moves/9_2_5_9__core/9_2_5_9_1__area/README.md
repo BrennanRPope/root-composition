@@ -148,7 +148,7 @@ opposite faces and never the two themselves.
 - **Known, and checked by hand only: boxes and thickening.** For a box, layer n of the open dial is its n-th *intrinsic
   volume*: all lengths, all faces, then the volume. The slope 1 + k·(chain) is a *Steiner formula* for a box thickened by a
   box: with r = 1/k, rⁿ·∏(1 + k·aᵢ) = ∏(r + aᵢ). Thickening by a ball instead brings in the volumes of balls, so curved
-  edges would need π as a number of this library. That is a lead, not a result.
+  edges would bring in π, which the library holds only as a limit. That is a lead, not a result.
 - **Ours:** reading these as one composition on any dial, with the dial's power marking the dimension; the statement of what
   each record forgets; and this arrangement as three moves next to regroup, carry and collapse. An arrangement of known
   mathematics, not new mathematics.
