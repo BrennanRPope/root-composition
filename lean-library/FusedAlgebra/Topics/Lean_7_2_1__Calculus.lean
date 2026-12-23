@@ -36,6 +36,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Topics.Lean_0_3_1__E
 
 namespace CircleOp.Calculus
 
@@ -166,16 +167,10 @@ theorem diff_pow (a : R) (n : Nat) : diff (fun j => (1 + a) ^ j) n = a * (1 + a)
   show (1 + a) ^ (n + 1) - (1 + a) ^ n = a * (1 + a) ^ n
   rw [Semiring.pow_succ]; constructive_ring
 
-/-- Sum of the first n values. -/
-def sumTo (g : Nat → R) : Nat → R
-  | 0 => 0
-  | n + 1 => sumTo g n + g n
-
-/-- The additive fundamental theorem: differences telescope. -/
-theorem ftc_add (f : Nat → R) (n : Nat) : sumTo (diff f) n = f n - f 0 := by
-  induction n with
-  | zero => simp only [sumTo]; constructive_ring
-  | succ n ih => rw [sumTo, ih]; unfold diff; constructive_ring
+/-- The additive fundamental theorem: differences telescope, Σ_{k < n} Δf(k) = f(n) − f(0). Read from the one
+    proof of the telescope, `CircleOp.E.rsum_telescope`, with the sum `CircleOp.E.rsum`. -/
+theorem ftc_add (f : Nat → R) (n : Nat) : E.rsum (diff f) n = f n - f 0 :=
+  E.rsum_telescope f n
 
 /-- Stepping the input by the circle operation moves it by h·(1 + x): the gap of
     Jackson's q-derivative with q = 1 + h, read in lifted coordinates. -/

@@ -27,6 +27,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Topics.Lean_0_3_1__E
 
 namespace Moves.Animate
 
@@ -111,30 +112,12 @@ theorem unwrap {p a b : Int} (h1 : -(p / 2) ≤ b - a) (h2 : b - a < p - p / 2) 
     rw [Int.emod_def, Int.emod_def, Int.mul_sub]; constructive_linarith
   rw [e, shortStep_add_mul]; exact unwrap_step h1 h2
 
-/-- A running sum of the first n terms. -/
-def stepSum (f : Nat → Int) : Nat → Int
-  | 0 => 0
-  | n + 1 => stepSum f n + f n
-
-theorem stepSum_congr {f g : Nat → Int} : ∀ n, (∀ i < n, f i = g i) → stepSum f n = stepSum g n
-  | 0, _ => rfl
-  | n + 1, h => by
-    simp only [stepSum]; rw [stepSum_congr n (fun i hi => h i (by constructive_linarith)), h n (by constructive_linarith)]
-
-theorem stepSum_add (f g : Nat → Int) : ∀ n, stepSum (fun i => f i + g i) n = stepSum f n + stepSum g n
-  | 0 => rfl
-  | n + 1 => by simp only [stepSum]; rw [stepSum_add f g n]; constructive_linarith
-
-theorem stepSum_telescope (f : Nat → Int) : ∀ n, stepSum (fun i => f (i + 1) - f i) n = f n - f 0
-  | 0 => by simp [stepSum]
-  | n + 1 => by simp only [stepSum]; rw [stepSum_telescope f n]; constructive_linarith
-
 /-- **unwrap** along a walk: the wrapped readings of a walk of short steps give back how far it climbed. -/
 theorem unwrap_walk {p : Int} (c : Nat → Int) (m : Nat)
     (h : ∀ i < m, -(p / 2) ≤ c (i + 1) - c i ∧ c (i + 1) - c i < p - p / 2) :
-    stepSum (fun i => shortStep p (c (i + 1) % p - c i % p)) m = c m - c 0 := by
-  rw [stepSum_congr m (g := fun i => c (i + 1) - c i) (fun i hi => unwrap (h i hi).1 (h i hi).2)]
-  exact stepSum_telescope c m
+    CircleOp.E.rsum (fun i => shortStep p (c (i + 1) % p - c i % p)) m = c m - c 0 := by
+  rw [CircleOp.E.rsum_congr m (g := fun i => c (i + 1) - c i) (fun i hi => unwrap (h i hi).1 (h i hi).2)]
+  exact CircleOp.E.rsum_telescope c m
 
 /-! ## morph, finite form (Three.js `KeyframeTrack`, `AnimationAction.crossFadeTo`) -/
 
@@ -145,7 +128,7 @@ instance (p x : Int) : Decidable (Small p x) := inferInstanceAs (Decidable (_ �
 
 /-- The turn sum of a closed shape of n readings: the short way round from each point to the next, closing back. -/
 def turnSum (p : Int) (n : Nat) (P : Nat → Int) : Int :=
-  stepSum (fun i => shortStep p (P ((i + 1) % n) - P (i % n))) n
+  CircleOp.E.rsum (fun i => shortStep p (P ((i + 1) % n) - P (i % n))) n
 
 /-- A fine shape: each step to the next point is less than a quarter turn. -/
 def Fine (p : Int) (n : Nat) (P : Nat → Int) : Prop := ∀ i < n, Small p (shortStep p (P ((i + 1) % n) - P (i % n)))
@@ -207,7 +190,7 @@ theorem yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn {
     have hi' : i % n = i := Nat.mod_eq_of_lt hi
     exact leash_step hp (hP i hi) (hQ i hi) (by simp only [hi']; exact hL i hi) (hL _ hm)
   unfold turnSum
-  rw [stepSum_congr n step, stepSum_add, stepSum_telescope r n]
+  rw [CircleOp.E.rsum_congr n step, CircleOp.E.rsum_add, CircleOp.E.rsum_telescope r n]
   have : r n = r 0 := by
     show shortStep p (Q (n % n) - P (n % n)) = shortStep p (Q (0 % n) - P (0 % n))
     rw [Nat.mod_self, Nat.zero_mod]
@@ -228,15 +211,15 @@ theorem turnSum_whole (p : Int) (n : Nat) (P : Nat → Int) : p ∣ turnSum p n 
   have h1 : ∀ i < n, shortStep p (P ((i + 1) % n) - P (i % n)) =
       (P ((i + 1) % n) - P (i % n)) + (-(p * q i)) := by
     intro i _; rw [shortStep_eq]; simp only [q]; constructive_linarith
-  have h2 : stepSum (fun i => P ((i + 1) % n) - P (i % n)) n = 0 := by
-    have := stepSum_telescope (fun j => P (j % n)) n
+  have h2 : CircleOp.E.rsum (fun i => P ((i + 1) % n) - P (i % n)) n = 0 := by
+    have := CircleOp.E.rsum_telescope (fun j => P (j % n)) n
     simp only [Nat.mod_self, Nat.zero_mod, Int.sub_self] at this; exact this
   unfold turnSum
-  rw [stepSum_congr n h1, stepSum_add, h2, Int.zero_add]
-  have neg : ∀ m, stepSum (fun i => -(p * q i)) m = p * (-(stepSum q m)) := by
+  rw [CircleOp.E.rsum_congr n h1, CircleOp.E.rsum_add, h2, Int.zero_add]
+  have neg : ∀ m, CircleOp.E.rsum (fun i => -(p * q i)) m = p * (-(CircleOp.E.rsum q m)) := by
     intro m; induction m with
-    | zero => simp [stepSum]
-    | succ m ih => simp only [stepSum]; rw [ih, Int.neg_add, Int.mul_add]; simp [Int.mul_neg]
+    | zero => simp [CircleOp.E.rsum]
+    | succ m ih => simp only [CircleOp.E.rsum]; rw [ih, Int.neg_add, Int.mul_add]; simp [Int.mul_neg]
   rw [neg]; exact Int.dvd_mul_right p _
 
 /-- Turning every point by the same amount c keeps the turn sum exactly, however far it turns. -/

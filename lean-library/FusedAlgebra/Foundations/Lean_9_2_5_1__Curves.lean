@@ -181,9 +181,6 @@ end Hull
 
 /-! ### push: a loop pushed through z ↦ zᵐ turns m times as often -/
 
-theorem stepSum_mul (m : Int) (f : Nat → Int) : ∀ n, stepSum (fun i => m * f i) n = m * stepSum f n
-  | 0 => (Int.mul_zero m).symm
-  | n + 1 => by simp only [stepSum]; rw [stepSum_mul m f n, Int.mul_add]
 
 /-- A step under a quarter turn is a short step: −p/2 ≤ t < p − p/2. Write p = 2h + r with r = 0 or 1; each
     bound fails only if 2h is both below and above the same number. -/
@@ -230,8 +227,8 @@ theorem yield_winding_number_of_loop_raised_to_power_equal_power_times_winding_n
     (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) :
     turnSum p n (fun i => m * P i) = m * turnSum p n P := by
   unfold turnSum
-  rw [← stepSum_mul]
-  exact stepSum_congr n (fun i hi => push_step (h i hi))
+  rw [← CircleOp.E.rsum_mul]
+  exact CircleOp.E.rsum_congr n (fun i hi => push_step (h i hi))
 
 /-- A loop of 12 points once round a circle of 64 (turn sum 64, one whole turn), pushed through z ↦ z², goes round
     twice (turn sum 128). -/

@@ -55,6 +55,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
+import FusedAlgebra.Topics.Lean_0_3_1__E
 
 namespace CircleOp.JetFields
 
@@ -525,58 +526,37 @@ theorem minor_is_divergence (u v : Nat → Nat → R) (i j : Nat) :
     minor u v i j = d1 (fun i j => u i j * d2 v i j) i j - d2 (fun i j => u i j * d1 v i j) i j := by
   simp only [minor, d1, d2]; constructive_ring
 
-/-- Finite sum f 0 + ⋯ + f (n−1). -/
-def sumTo (f : Nat → R) : Nat → R
-  | 0 => 0
-  | n + 1 => sumTo f n + f n
-
-theorem sumTo_sub (f g : Nat → R) (n : Nat) :
-    sumTo (fun k => f k - g k) n = sumTo f n - sumTo g n := by
-  induction n with
-  | zero => simp only [sumTo]; constructive_ring
-  | succ n ih => simp only [sumTo]; rw [ih]; constructive_ring
-
-theorem sumTo_telescope (G : Nat → R) (n : Nat) :
-    sumTo (fun k => G (k + 1) - G k) n = G n - G 0 := by
-  induction n with
-  | zero => simp only [sumTo]; constructive_ring
-  | succ n ih => simp only [sumTo]; rw [ih]; constructive_ring
-
-theorem sumTo_congr (f g : Nat → R) (n : Nat) (h : ∀ k, f k = g k) : sumTo f n = sumTo g n := by
-  have : f = g := funext h
-  rw [this]
-
 /-- **The minor sums to zero over a periodic box**: the grid version of
     "∫ (layer 2 of ∇u) = 0" for a 2D map of the torus. -/
 theorem box_minor_zero (u v : Nat → Nat → R) (n : Nat)
     (pu1 : ∀ i j, u (i + n) j = u i j) (pu2 : ∀ i j, u i (j + n) = u i j)
     (pv1 : ∀ i j, v (i + n) j = v i j) (pv2 : ∀ i j, v i (j + n) = v i j) :
-    sumTo (fun i => sumTo (fun j => minor u v i j) n) n = 0 := by
+    E.rsum (fun i => E.rsum (fun j => minor u v i j) n) n = 0 := by
   let g : Nat → Nat → R := fun i j => u i j * d2 v i j
   let g' : Nat → Nat → R := fun i j => u i j * d1 v i j
-  have inner : ∀ i, sumTo (fun j => minor u v i j) n
-      = (sumTo (fun j => g (i + 1) j) n - sumTo (fun j => g i j) n) - (g' i n - g' i 0) := by
+  have inner : ∀ i, E.rsum (fun j => minor u v i j) n
+      = (E.rsum (fun j => g (i + 1) j) n - E.rsum (fun j => g i j) n) - (g' i n - g' i 0) := by
     intro i
-    have e1 : sumTo (fun j => minor u v i j) n
-        = sumTo (fun j => d1 g i j - d2 g' i j) n :=
-      sumTo_congr _ _ n (fun j => minor_is_divergence u v i j)
-    rw [e1, sumTo_sub]
-    have e2 : sumTo (fun j => d1 g i j) n = sumTo (fun j => g (i + 1) j) n - sumTo (fun j => g i j) n := by
-      simp only [d1]; rw [sumTo_sub]
-    have e3 : sumTo (fun j => d2 g' i j) n = g' i n - g' i 0 := by
-      simp only [d2]; rw [sumTo_telescope (fun j => g' i j)]
+    have e1 : E.rsum (fun j => minor u v i j) n
+        = E.rsum (fun j => d1 g i j - d2 g' i j) n :=
+      E.rsum_congr n (fun j _ => minor_is_divergence u v i j)
+    rw [e1, E.rsum_sub]
+    have e2 : E.rsum (fun j => d1 g i j) n = E.rsum (fun j => g (i + 1) j) n - E.rsum (fun j => g i j) n := by
+      simp only [d1]; rw [E.rsum_sub]
+    have e3 : E.rsum (fun j => d2 g' i j) n = g' i n - g' i 0 := by
+      simp only [d2]; rw [E.rsum_telescope (fun j => g' i j)]
     rw [e2, e3]
   have wrapj : ∀ i, g' i n - g' i 0 = 0 := by
     intro i
     have h1 := pu2 i 0; have h2 := pv2 (i + 1) 0; have h3 := pv2 i 0
     simp only [Nat.zero_add] at h1 h2 h3
     simp only [g', d1]; rw [h1, h2, h3]; constructive_ring
-  have e4 : sumTo (fun i => sumTo (fun j => minor u v i j) n) n
-      = sumTo (fun i => sumTo (fun j => g (i + 1) j) n - sumTo (fun j => g i j) n) n := by
-    apply sumTo_congr; intro i; rw [inner i, wrapj i]; constructive_ring
-  rw [e4, sumTo_telescope (fun i => sumTo (fun j => g i j) n)]
-  have wrapi : sumTo (fun j => g n j) n = sumTo (fun j => g 0 j) n := by
-    apply sumTo_congr; intro j
+  have e4 : E.rsum (fun i => E.rsum (fun j => minor u v i j) n) n
+      = E.rsum (fun i => E.rsum (fun j => g (i + 1) j) n - E.rsum (fun j => g i j) n) n := by
+    apply E.rsum_congr; intro i _; rw [inner i, wrapj i]; constructive_ring
+  rw [e4, E.rsum_telescope (fun i => E.rsum (fun j => g i j) n)]
+  have wrapi : E.rsum (fun j => g n j) n = E.rsum (fun j => g 0 j) n := by
+    apply E.rsum_congr; intro j _
     have h1 := pu1 0 j; have h2 := pv1 0 (j + 1); have h3 := pv1 0 j
     simp only [Nat.zero_add] at h1 h2 h3
     simp only [g, d2]; rw [h1, h2, h3]

@@ -481,7 +481,7 @@ theorem rising_falling_telescope {T : Type} [Lean.Grind.Field T] [LE T] [LT T] [
     rw [OrderedFieldFacts.natCast_add, Lean.Grind.Semiring.natCast_one]
     constructive_linarith
   have hs := CircleOp.E.rsum_le _ _ N step
-  rw [Integral.rsum_telescope g N] at hs
+  rw [CircleOp.E.rsum_telescope g N] at hs
   have t5' : β * A N ≤ β * α := OrderedFieldFacts.mul_le_mul_of_nonneg_left (hAle N (Nat.le_refl N)) hβ
   have t6' : α * B 0 ≤ α * β := OrderedFieldFacts.mul_le_mul_of_nonneg_left
     (OrderedFieldFacts.le_trans (hBB' 0 (by constructive_linarith)) (hBle 0 (by constructive_linarith))) hα

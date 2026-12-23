@@ -48,11 +48,11 @@ end Plane
   steps. -/
 
 /-- Move chain: each layer is the step from i² to (i + 1)², so the layers add up to the climb, n². -/
-theorem odd_squares (n : Nat) : stepSum (fun i => 2 * (i : Int) + 1) n = (n : Int) * n := by
+theorem odd_squares (n : Nat) : CircleOp.E.rsum (fun i => 2 * (i : Int) + 1) n = (n : Int) * n := by
   have layer : ∀ i < n, 2 * (i : Int) + 1 = (fun j : Nat => (j : Int) * j) (i + 1) - (fun j : Nat => (j : Int) * j) i := by
     intro i _; simp only [Int.natCast_add, Int.natCast_one]; constructive_ring
-  rw [stepSum_congr n layer]
-  exact (stepSum_telescope (fun j : Nat => (j : Int) * j) n).trans
+  rw [CircleOp.E.rsum_congr n layer]
+  exact (CircleOp.E.rsum_telescope (fun j : Nat => (j : Int) * j) n).trans
     (by show (n : Int) * n - ((0 : Nat) : Int) * ((0 : Nat) : Int) = (n : Int) * n
         rw [Int.natCast_zero, Int.mul_zero, Int.sub_zero])
 

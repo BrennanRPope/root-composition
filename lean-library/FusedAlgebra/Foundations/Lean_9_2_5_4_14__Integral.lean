@@ -96,20 +96,6 @@ theorem rsum_const (c : α) : ∀ m, rsum (fun _ => c) m = (m : α) * c
 
 end Generic
 
-section Telescope
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
-
-/-- **Telescope**: the steps of g add up to g's whole rise. Formal: Σ_{k < m} (g (k+1) − g k) = g m − g 0. The same
-    fact as `ftc_add` on page 7.2.1 and `stepSum_telescope` on page 9.2.5.1, stated for `rsum` on fractions. -/
-theorem rsum_telescope (g : Nat → α) : ∀ m, rsum (fun k => g (k + 1) - g k) m = g m - g 0
-  | 0 => by simp only [rsum]; (first | constructive_ring | constructive_linarith)
-  | m + 1 => by simp only [rsum]; rw [rsum_telescope g m]; (first | constructive_ring | constructive_linarith)
-
-end Telescope
-
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]

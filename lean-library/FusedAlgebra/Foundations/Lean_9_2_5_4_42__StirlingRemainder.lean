@@ -76,7 +76,7 @@ theorem yield_bound_across_many_steps_by_telescoping_step_bounds (side : LineSid
     (u : Nat → α) (h : ∀ j, side.boundsStep (D j) (D (j + 1)) (u j - u (j + 1))) :
     ∀ j m, side.boundsStep (D j) (D (j + m)) (u j - u (j + m)) := by
   intro j m
-  have total := Moves.Limits.Integral.rsum_telescope (fun k => u (j + k)) m
+  have total := CircleOp.E.rsum_telescope (fun k => u (j + k)) m
   cases side
   · have t := Moves.Limits.HalfSquare.telescope_le (fun k => D (j + k)) (fun k => u (j + (k + 1)) - u (j + k)) m
       (fun k _ n => by

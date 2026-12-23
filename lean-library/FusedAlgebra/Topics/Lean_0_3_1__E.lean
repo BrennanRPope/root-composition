@@ -266,6 +266,15 @@ theorem rsum_sub (f g : Nat → α) : ∀ m, rsum (fun k => f k - g k) m = rsum 
   | 0 => by simp only [rsum]; constructive_ring
   | m + 1 => by simp only [rsum]; rw [rsum_sub f g m]; (first | constructive_ring | constructive_linarith)
 
+/-- **Telescope**: the steps of g add up to g's whole rise. Formal: Σ_{k < m} (g (k+1) − g k) = g m − g 0. Plain
+    words: walking a staircase step by step climbs exactly from its first stair to its last. Shape: the inner stairs
+    cancel in pairs, leaving the two ends. The one proof of this fact; `ftc_add` on page 7.2.1 reads it, and the
+    winding counts on page 9.2.5.1 use it on whole numbers. Standard terms: telescoping sum; discrete fundamental
+    theorem of calculus. -/
+theorem rsum_telescope (g : Nat → α) : ∀ m, rsum (fun k => g (k + 1) - g k) m = g m - g 0
+  | 0 => by simp only [rsum]; constructive_ring
+  | m + 1 => by simp only [rsum]; rw [rsum_telescope g m]; constructive_ring
+
 /-- A sum with one live term: Σ_{s<M} [k = s]·c is c when k < M, else 0. -/
 theorem rsum_single (k : Nat) (c : α) : ∀ M, rsum (fun s => if k = s then c else 0) M = if k < M then c else 0
   | 0 => by simp only [rsum]; rw [ite_eq_right (Nat.not_lt_zero k)]
