@@ -6,8 +6,8 @@ fundamental pieces they depend on.
 
 The gap d(n) = log n! − (n + ½)·log n + n falls from n to n + 1 by exactly (n + ½)·log(1 + 1/n) − 1 (log turns
 times into plus), and Robbins' step (page 9.2.5.4.41) pins that fall between 1/(12n + 1) − 1/(12n + 13) and
-1/(12n) − 1/(12(n + 1)). Adding the falls up (the candidate move **yield bound across many steps by telescoping
-step bounds**) shows the gaps settle on one number C, and for every n ≥ 1:
+1/(12n) − 1/(12(n + 1)). Adding the falls up (the move **yield chain bound by stepwise bound** at dial 0, read
+on the constructive reals) shows the gaps settle on one number C, and for every n ≥ 1:
 
     C + 1/(12n + 1) ≤ log n! − (n + ½)·log n + n ≤ C + 1/(12n).
 
@@ -15,6 +15,7 @@ That C = log √(2π) is the next rung. Core Lean only, no real-number type.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep
 import FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber
+import FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative
 
 namespace Moves.Limits.StirlingRemainder
 
@@ -44,54 +45,7 @@ set_option linter.unusedSectionVars false
 theorem log_congr {y y' : α} {hy : 0 < y} {hy' : 0 < y'} (e : y = y') : log y hy = log y' hy' := by
   subst e; rfl
 
-/-! ## The telescoping move -/
-
 end GenericNumber1
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
-
-/-- `side.boundsStep X Y q`: with `.above`, X is at most Y + q; with `.below`, Y + q is at most X. -/
-def _root_.Moves.LineSide.boundsStep : LineSide → Bracket α → Bracket α → α → Prop
-  | .above, X, Y, q => X ≤ add Y (ofRat q)
-  | .below, X, Y, q => add Y (ofRat q) ≤ X
-
-/-- **yield bound across many steps by telescoping step bounds** (candidate move, query level; a flow move).
-
-    Layman's: if every step down a chain of numbers is at most (or at least) the drop of a staircase u, then any
-    run of steps is at most (or at least) the drop of the staircase over that run: the steps in between cancel in
-    pairs, like a telescope folding shut.
-
-    Formal: for numbers D : ℕ → Bracket, fractions u : ℕ → ℚ and a side, if for every j, D j is bounded by
-    D (j + 1) + (u j − u (j + 1)) on that side, then for every j and m, D j is bounded by D (j + m) + (u j − u (j + m))
-    on that side. `.above`: D j ≤ D (j + m) + (u j − u (j + m)); `.below`: D (j + m) + (u j − u (j + m)) ≤ D j.
-
-    A flow move: it does no work of its own. It reads each step bound as a bound on one rise of D, adds the bounds up
-    with `telescope_le` (`.above`) or `le_telescope` (`.below`), and folds the staircase's steps with `rsum_telescope`.
-
-    Standard terms: telescoping sum (a sum of differences collapses to its ends); Mathlib `Finset.sum_range_sub`
-    with `Finset.sum_le_sum`; in computer science, a difference of prefix sums. -/
-theorem yield_bound_across_many_steps_by_telescoping_step_bounds (side : LineSide) (D : Nat → Bracket α)
-    (u : Nat → α) (h : ∀ j, side.boundsStep (D j) (D (j + 1)) (u j - u (j + 1))) :
-    ∀ j m, side.boundsStep (D j) (D (j + m)) (u j - u (j + m)) := by
-  intro j m
-  have total := CircleOp.E.rsum_telescope (fun k => u (j + k)) m
-  cases side
-  · have t := Moves.Limits.HalfSquare.telescope_le (fun k => D (j + k)) (fun k => u (j + (k + 1)) - u (j + k)) m
-      (fun k _ n => by
-        have := h (j + k) n
-        simp only [add, ofRat, sub, neg, ← Nat.add_assoc] at this ⊢; constructive_linarith)
-    intro n; have := t n; rw [total] at this
-    simp only [add, ofRat, sub, neg, Nat.add_zero] at this ⊢; constructive_linarith
-  · have t := Moves.Limits.HalfSquare.le_telescope (fun k => D (j + k)) (fun k => u (j + (k + 1)) - u (j + k)) m
-      (fun k _ n => by
-        have := h (j + k) n
-        simp only [add, ofRat, sub, neg, ← Nat.add_assoc] at this ⊢; constructive_linarith)
-    intro n; have := t n; rw [total] at this
-    simp only [add, ofRat, sub, neg, Nat.add_zero] at this ⊢; constructive_linarith
-
-end Generic
 section GenericNumber2
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
@@ -276,20 +230,46 @@ theorem fall_between (j : Nat) :
     constructive_linarith
 
 /-- One step: the gap falls by at most the ceiling staircase's drop. -/
-theorem gap_step_above (j : Nat) : LineSide.above.boundsStep (gap (α := α) j) (gap (j + 1)) (ceilStair j - ceilStair (j + 1)) :=
+theorem gap_step_above (j : Nat) : gap (α := α) j ≤ add (gap (j + 1)) (ofRat (ceilStair j - ceilStair (j + 1))) :=
   le_of_equal_le (equal_symm (gap_fall j)) (equal_refl _) (add_le_add (le_refl _) (fall_between j).2)
 
 /-- One step: the gap falls by at least the floor staircase's drop. -/
-theorem gap_step_below (j : Nat) : LineSide.below.boundsStep (gap (α := α) j) (gap (j + 1)) (floorStair j - floorStair (j + 1)) :=
+theorem gap_step_below (j : Nat) : add (gap (j + 1)) (ofRat (floorStair j - floorStair (j + 1))) ≤ gap (α := α) j :=
   le_of_equal_le (equal_refl _) (equal_symm (gap_fall j)) (add_le_add (le_refl _) (fall_between j).1)
 
 /-- Over any run of steps: d(n) ≤ d(n + m) + (1/(12n) − 1/(12(n + m))). -/
-theorem gap_run_above (j m : Nat) : gap (α := α) j ≤ add (gap (j + m)) (ofRat (ceilStair j - ceilStair (j + m))) :=
-  yield_bound_across_many_steps_by_telescoping_step_bounds .above gap ceilStair gap_step_above j m
+theorem gap_run_above (j m : Nat) : gap (α := α) j ≤ add (gap (j + m)) (ofRat (ceilStair j - ceilStair (j + m))) := by
+  -- yield chain bound by stepwise bound at dial 0, on the constructive reals: the gap's falls against the staircase's
+  refine (NonnegPart.le_iff_nonneg _ _).2 ?_
+  have r := NonnegPart.rise_le_of_step_le NonnegPart.ofConstructiveReals
+    (fun k => -BracketConstructiveReals.BracketConstructiveReal.mk (gap (α := α) (j + k))) (fun k => -BracketConstructiveReals.BracketConstructiveReal.ofQ (ceilStair (α := α) (j + k))) m
+    (fun k _ => by
+      have h := (NonnegPart.le_iff_nonneg _ _).1 (gap_step_above (α := α) (j + k))
+      rw [← BracketConstructiveReals.BracketConstructiveReal.mk_add, show BracketConstructiveReals.BracketConstructiveReal.mk (ofRat _) = BracketConstructiveReals.BracketConstructiveReal.ofQ _ from rfl,
+        BracketConstructiveReals.BracketConstructiveReal.ofQ_sub] at h
+      simp only [Nat.add_assoc] at h ⊢
+      exact (congrArg _ (by constructive_ring)).mp h)
+  rw [← BracketConstructiveReals.BracketConstructiveReal.mk_add, show BracketConstructiveReals.BracketConstructiveReal.mk (ofRat _) = BracketConstructiveReals.BracketConstructiveReal.ofQ _ from rfl,
+    BracketConstructiveReals.BracketConstructiveReal.ofQ_sub]
+  simp only [Nat.add_zero] at r
+  exact (congrArg _ (by constructive_ring)).mp r
 
 /-- Over any run of steps: d(n + m) + (1/(12n + 1) − 1/(12(n + m) + 1)) ≤ d(n). -/
-theorem gap_run_below (j m : Nat) : add (gap (j + m)) (ofRat (floorStair j - floorStair (j + m))) ≤ gap (α := α) j :=
-  yield_bound_across_many_steps_by_telescoping_step_bounds .below gap floorStair gap_step_below j m
+theorem gap_run_below (j m : Nat) : add (gap (j + m)) (ofRat (floorStair j - floorStair (j + m))) ≤ gap (α := α) j := by
+  -- yield chain bound by stepwise bound at dial 0, on the constructive reals: the staircase's falls against the gap's
+  refine (NonnegPart.le_iff_nonneg _ _).2 ?_
+  have r := NonnegPart.rise_le_of_step_le NonnegPart.ofConstructiveReals
+    (fun k => -BracketConstructiveReals.BracketConstructiveReal.ofQ (floorStair (α := α) (j + k))) (fun k => -BracketConstructiveReals.BracketConstructiveReal.mk (gap (α := α) (j + k))) m
+    (fun k _ => by
+      have h := (NonnegPart.le_iff_nonneg _ _).1 (gap_step_below (α := α) (j + k))
+      rw [← BracketConstructiveReals.BracketConstructiveReal.mk_add, show BracketConstructiveReals.BracketConstructiveReal.mk (ofRat _) = BracketConstructiveReals.BracketConstructiveReal.ofQ _ from rfl,
+        BracketConstructiveReals.BracketConstructiveReal.ofQ_sub] at h
+      simp only [Nat.add_assoc] at h ⊢
+      exact (congrArg _ (by constructive_ring)).mp h)
+  rw [← BracketConstructiveReals.BracketConstructiveReal.mk_add, show BracketConstructiveReals.BracketConstructiveReal.mk (ofRat _) = BracketConstructiveReals.BracketConstructiveReal.ofQ _ from rfl,
+    BracketConstructiveReals.BracketConstructiveReal.ofQ_sub]
+  simp only [Nat.add_zero] at r
+  exact (congrArg _ (by constructive_ring)).mp r
 
 /-! ## The number the gaps settle on -/
 

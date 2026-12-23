@@ -13,6 +13,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals
 import FusedAlgebra.Topics.Lean_0_3_1__E
+import FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart
 
 namespace Moves.Limits
 
@@ -20,49 +21,13 @@ open Lean.Grind CircleOp
 
 attribute [local instance] Semiring.natCast Ring.intCast
 
-/-- **A notion of not negative on a commutative ring**: which numbers count as zero or more.
-    Plain words: sums, products and squares are never negative, and a number that is not negative either way is zero.
-    Formal: a cone P with P + P ⊆ P, P·P ⊆ P, all squares in P, P ∩ −P = {0}, on a ring where x² = 0 forces x = 0. It
-    need not decide, for a given x, whether x or −x is in P, so it fits the constructive reals.
-    Standard terms: a positive cone, a ring preordering (real algebra). -/
-structure NonnegPart (R : Type) [CommRing R] where
-  /-- **nonneg**: x counts as zero or more.
-      Plain words: x is not below zero.
-      Formal: membership in the cone P. -/
-  nonneg : R → Prop
-  add : ∀ {x y}, nonneg x → nonneg y → nonneg (x + y)
-  mul : ∀ {x y}, nonneg x → nonneg y → nonneg (x * y)
-  mul_self : ∀ x, nonneg (x * x)
-  eq_zero : ∀ {x}, nonneg x → nonneg (-x) → x = 0
-  eq_zero_of_mul_self : ∀ {x : R}, x * x = 0 → x = 0
-
 namespace NonnegPart
 variable {R : Type} [CommRing R] (P : NonnegPart R)
 
-theorem one : P.nonneg 1 := by have := P.mul_self 1; rwa [show (1 : R) * 1 = 1 from Semiring.one_mul 1] at this
-theorem zero : P.nonneg 0 := by have := P.mul_self 0; rwa [show (0 : R) * 0 = 0 from Semiring.zero_mul 0] at this
-theorem two_mul {x : R} (h : P.nonneg x) : P.nonneg (2 * x) := by
-  have := P.add h h; rwa [show x + x = 2 * x by constructive_ring] at this
-theorem natCast : ∀ n : Nat, P.nonneg (n : R)
-  | 0 => by rw [Semiring.natCast_zero]; exact P.zero
-  | n + 1 => by rw [Semiring.natCast_succ]; exact P.add (natCast n) P.one
-theorem rsum {f : Nat → R} (h : ∀ j, P.nonneg (f j)) : ∀ n, P.nonneg (E.rsum f n)
-  | 0 => P.zero
-  | n + 1 => P.add (rsum h n) (h n)
-
-/-- If two numbers that are not negative add to zero, the first is zero. -/
-theorem eq_zero_of_add {x y : R} (hx : P.nonneg x) (hy : P.nonneg y) (h : x + y = 0) : x = 0 :=
-  P.eq_zero hx (by rwa [show -x = y by rw [show -x = y - (x + y) by constructive_ring, h]; constructive_ring])
-
-/-- Any linearly ordered field, with its own 0 ≤ x. -/
-def ofLinearOrder {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
-    [DecidableEq K] [DecidableLE K] : NonnegPart K where
-  nonneg x := 0 ≤ x
-  add := OrderedFieldFacts.add_nonneg
-  mul := OrderedFieldFacts.mul_nonneg
-  mul_self := Moves.Missing.sq_nonneg
-  eq_zero h1 h2 := Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) h1
-  eq_zero_of_mul_self h := (OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h).elim (fun h => h) (fun h => h)
+/-- A sum of terms that are not negative is not negative: `NonnegPart.rsum_le` against the zero terms. -/
+theorem rsum {f : Nat → R} (h : ∀ j, P.nonneg (f j)) (n : Nat) : P.nonneg (E.rsum f n) := by
+  have b := P.rsum_le (fun _ => 0) f n (fun k _ => by rw [show f k - 0 = f k by constructive_ring]; exact h k)
+  rwa [E.rsum_zero, show E.rsum f n - 0 = E.rsum f n by constructive_ring] at b
 
 /-- Every positive number is two equal positive steps. -/
 private theorem exists_half {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
@@ -137,6 +102,34 @@ def ofConstructiveReals {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrde
             (by have := hp.2; constructive_linarith) (by have := hp.2; constructive_linarith)
           rw [show (x.hi n - p) * -(p + x.hi n) = p * p - -x.hi n * -x.hi n by constructive_ring] at this
           constructive_linarith).elim
+
+open Moves.Limits.BracketConstructiveReals in
+/-- A sum of fractions, glued: Σ ofQ (g k) = ofQ (Σ g k). -/
+theorem ofQ_rsum {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+    [DecidableLE α] (g : Nat → α) : ∀ N, E.rsum (fun k => BracketConstructiveReal.ofQ (g k)) N = BracketConstructiveReal.ofQ (E.rsum g N)
+  | 0 => rfl
+  | N + 1 => by
+    show E.rsum _ N + _ = BracketConstructiveReal.ofQ (E.rsum g N + g N)
+    rw [ofQ_rsum g N, BracketConstructiveReal.ofQ_add]
+
+open Moves.Limits.Bracket Moves.Limits.BracketConstructiveReals in
+/-- **A bracket inequality, read as not negative**: x ≤ y between bracket numbers says exactly that y − x is not
+    negative among the constructive reals. Plain words: "x is at most y" and "y take away x is not below zero" are the
+    same statement. Formal: x ≤ y ↔ (ofConstructiveReals).nonneg (mk y − mk x). Shape: every cut of x sits at or below
+    the matching cut of y, so the bracket for y − x never has its top below 0. This lets a move stated over any notion
+    of not negative work on bracket numbers. -/
+theorem le_iff_nonneg {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+    [DecidableLE α] (x y : Bracket α) :
+    x ≤ y ↔ (ofConstructiveReals (α := α)).nonneg (BracketConstructiveReal.mk y - BracketConstructiveReal.mk x) := by
+  constructor
+  · intro h
+    exact ⟨sub y x, (BracketConstructiveReal.mk_sub y x).symm, fun n => by
+      have := h n; show 0 ≤ y.hi n + -x.lo n; constructive_linarith⟩
+  · rintro ⟨z, hz, hz0⟩
+    have e : z ≈ sub y x := BracketConstructiveReal.exact (hz.trans (BracketConstructiveReal.mk_sub y x))
+    have h0 : ofRat (0 : α) ≤ z := fun n => hz0 n
+    have t := le_trans h0 e.1
+    intro n; have := t n; change (0 : α) ≤ y.hi n + -x.lo n at this; constructive_linarith
 
 end NonnegPart
 

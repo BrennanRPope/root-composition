@@ -1,5 +1,6 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution
 import FusedAlgebra.Foundations.Lean_9_2_5_4_34__GammaStepOfNumber
+import FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative
 
 /-!
 # Half the square: the bell's area grows like half a square (page 9.2.5.4.37)
@@ -101,23 +102,28 @@ theorem sub_zero_right (X : Bracket α) {Z : Bracket α} (hZ : Z ≈ ofRat (0 : 
 
 /-! ## Telescoping sums of rises -/
 
-/-- Box sums under every rise add up under the whole rise. -/
-theorem telescope_le (F : Nat → Bracket α) (g : Nat → α) :
-    ∀ N, (∀ k, k < N → ofRat (g k) ≤ sub (F (k + 1)) (F k)) → ofRat (rsum g N) ≤ sub (F N) (F 0)
-  | 0, _ => by simp only [rsum]; exact (sub_self (F 0)).2
-  | N + 1, h => by
-    simp only [rsum]
-    refine le_trans (add_ofRat _ _).2 (le_trans (add_le_add (telescope_le F g N fun k hk => h k (by constructive_linarith))
-      (h N (by constructive_linarith))) (add_sub_sub _ _ _).1)
+/-- Box sums under every rise add up under the whole rise: termwise bounds add up (`NonnegPart.rsum_le`, the dial-0
+    reading of yield chain bound by stepwise bound) on the constructive reals, with the rises folded by
+    `rsum_telescope`. -/
+theorem telescope_le (F : Nat → Bracket α) (g : Nat → α) (N : Nat)
+    (h : ∀ k, k < N → ofRat (g k) ≤ sub (F (k + 1)) (F k)) : ofRat (rsum g N) ≤ sub (F N) (F 0) := by
+  refine (NonnegPart.le_iff_nonneg _ _).2 ?_
+  have b := NonnegPart.ofConstructiveReals.rsum_le (fun k => BracketConstructiveReals.BracketConstructiveReal.ofQ (g k))
+    (fun k => BracketConstructiveReals.BracketConstructiveReal.mk (F (k + 1)) - BracketConstructiveReals.BracketConstructiveReal.mk (F k)) N
+    (fun k hk => (NonnegPart.le_iff_nonneg _ _).1 (h k hk))
+  rw [rsum_telescope (fun k => BracketConstructiveReals.BracketConstructiveReal.mk (F k)), NonnegPart.ofQ_rsum] at b
+  exact b
 
-/-- Box sums over every rise add up over the whole rise. -/
-theorem le_telescope (F : Nat → Bracket α) (g : Nat → α) :
-    ∀ N, (∀ k, k < N → sub (F (k + 1)) (F k) ≤ ofRat (g k)) → sub (F N) (F 0) ≤ ofRat (rsum g N)
-  | 0, _ => by simp only [rsum]; exact (sub_self (F 0)).1
-  | N + 1, h => by
-    simp only [rsum]
-    exact le_trans (add_sub_sub _ _ _).2 (le_trans (add_le_add (le_telescope F g N fun k hk => h k (by constructive_linarith))
-      (h N (by constructive_linarith))) (add_ofRat _ _).1)
+/-- Box sums over every rise add up over the whole rise: the same reading, the other way round. -/
+theorem le_telescope (F : Nat → Bracket α) (g : Nat → α) (N : Nat)
+    (h : ∀ k, k < N → sub (F (k + 1)) (F k) ≤ ofRat (g k)) : sub (F N) (F 0) ≤ ofRat (rsum g N) := by
+  refine (NonnegPart.le_iff_nonneg _ _).2 ?_
+  have b := NonnegPart.ofConstructiveReals.rsum_le
+    (fun k => BracketConstructiveReals.BracketConstructiveReal.mk (F (k + 1)) - BracketConstructiveReals.BracketConstructiveReal.mk (F k))
+    (fun k => BracketConstructiveReals.BracketConstructiveReal.ofQ (g k)) N
+    (fun k hk => (NonnegPart.le_iff_nonneg _ _).1 (h k hk))
+  rw [rsum_telescope (fun k => BracketConstructiveReals.BracketConstructiveReal.mk (F k)), NonnegPart.ofQ_rsum] at b
+  exact b
 
 end Generic
 

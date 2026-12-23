@@ -33,6 +33,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart
 
 namespace Moves.Borrowed
 
@@ -224,52 +225,69 @@ theorem yield_probabilistic_sum_stays_in_unit_interval : Guarded (-1 : K) (fun a
 
 -- `guard_chance`: same statement as `Moves.Borrowed.yield_probabilistic_sum_stays_in_unit_interval`, kept there (one proof per fact, Dec 17, 2026).
 
+-- `bracket`: same statement as `Moves.Borrowed.yield_composition_monotone_in_both_inputs`, kept there (one proof per fact, Dec 17, 2026).
+
+end OrderedGuard
+
+section ConeOrder
+open Moves.Limits
+variable {R : Type} [CommRing R] (P : NonnegPart R)
+
 /-- **yield_composition_monotone_in_both_inputs** (was bracket): composition keeps order wherever the slopes it uses are
     not negative, so a row [a₁, a₂] composed with a row [b₁, b₂] lands in [a₁ ∘ b₁, a₂ ∘ b₂]: one row stands for a whole
     range.
     Plain words: making either input bigger makes the composite bigger, as long as the operation's slope 1 + k·x is not
     negative at the inputs it multiplies by. On a nonnegative dial with nonnegative numbers that always holds.
-    Formal: for a₁ ≤ a₂, b₁ ≤ b₂, 0 ≤ 1 + k·a₁ and 0 ≤ 1 + k·b₂: circK k a₁ b₁ ≤ circK k a₂ b₂, on every dial k, with
-    no split on the sign of k, from a₂ ∘ b₂ − a₁ ∘ b₁ = (a₂ − a₁)(1 + k·b₂) + (b₂ − b₁)(1 + k·a₁).
+    Formal: on a commutative ring with a notion of not negative P (`NonnegPart`; x ≤ y reads P.nonneg (y − x)): if
+    a₂ − a₁, b₂ − b₁, 1 + k·a₁ and 1 + k·b₂ are not negative, so is circK k a₂ b₂ − circK k a₁ b₁, on every dial k,
+    with no split on the sign of k, from a₂ ∘ b₂ − a₁ ∘ b₁ = (a₂ − a₁)(1 + k·b₂) + (b₂ − b₁)(1 + k·a₁). It needs only
+    that sums and products of numbers that are not negative are not negative, so it never asks whether a number is
+    negative.
     Shape: a ∘ b is the line of a applied to b, with slope 1 + k·a; a line whose stretch is not negative keeps order.
-    Settings: 0 ≤ k with nonnegative inputs (the first form of this move, both slopes at least 1); a chance on dial −1
-    (inputs at most 1); the bound for a chain of steps (yield chain bound by stepwise bound) calls it once per step. -/
-theorem yield_composition_monotone_in_both_inputs {k a₁ a₂ b₁ b₂ : K} (ha : 0 ≤ 1 + k * a₁) (hb : 0 ≤ 1 + k * b₂)
-    (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) : circK k a₁ b₁ ≤ circK k a₂ b₂ := by
-  have s1 : 0 ≤ (a₂ - a₁) * (1 + k * b₂) :=
-    yield_product_keeps_sign_above_zero .weak (by constructive_linarith) hb
-  have s2 : 0 ≤ (b₂ - b₁) * (1 + k * a₁) :=
-    yield_product_keeps_sign_above_zero .weak (by constructive_linarith) ha
+    The gap between the two composites is two strips: the rise in a stretched by b₂'s slope, and the rise in b
+    stretched by a₁'s slope.
+    Settings: fractions and any ordered field, with P := `NonnegPart.ofLinearOrder` (P.nonneg x is 0 ≤ x); the
+    constructive reals and bracket numbers, with P := `NonnegPart.ofConstructiveReals`. Dial 0 ≤ k with nonnegative
+    inputs (the first form of this move, both slopes at least 1); a chance on dial −1 (inputs at most 1); the bound for
+    a chain of steps (yield chain bound by stepwise bound) calls it once per step.
+    Standard terms: monotonicity of an operation in each argument; interval arithmetic (the row as an interval). -/
+theorem yield_composition_monotone_in_both_inputs {k a₁ a₂ b₁ b₂ : R} (ha : P.nonneg (1 + k * a₁))
+    (hb : P.nonneg (1 + k * b₂)) (h₁ : P.nonneg (a₂ - a₁)) (h₂ : P.nonneg (b₂ - b₁)) :
+    P.nonneg (circK k a₂ b₂ - circK k a₁ b₁) := by
   have e : circK k a₂ b₂ - circK k a₁ b₁ = (a₂ - a₁) * (1 + k * b₂) + (b₂ - b₁) * (1 + k * a₁) := by
     unfold circK; constructive_ring
-  constructive_linarith
+  rw [e]; exact P.add (P.mul h₁ hb) (P.mul h₂ ha)
 
 /-- The slope of a chain is the product of its links' slopes, so it is not negative when none of theirs is:
-    0 ≤ 1 + k·xᵢ for every link gives 0 ≤ 1 + k·(chain k l). -/
-theorem chain_slope_nonneg (k : K) : ∀ l : List K, (∀ x ∈ l, 0 ≤ 1 + k * x) → 0 ≤ 1 + k * chain k l
-  | [], _ => by show (0 : K) ≤ 1 + k * 0; constructive_linarith
+    1 + k·xᵢ not negative for every link gives 1 + k·(chain k l) not negative. -/
+theorem chain_slope_nonneg (k : R) : ∀ l : List R, (∀ x ∈ l, P.nonneg (1 + k * x)) → P.nonneg (1 + k * chain k l)
+  | [], _ => by
+    rw [show (1 : R) + k * chain k [] = 1 by show (1 : R) + k * 0 = 1; constructive_ring]; exact P.one
   | a :: l, h => by
     have ha := h a (List.mem_cons_self ..)
     have hl := chain_slope_nonneg k l (fun x hx => h x (List.mem_cons_of_mem a hx))
-    have e : 1 + k * circK k a (chain k l) = (1 + k * a) * (1 + k * chain k l) := by unfold circK; constructive_ring
-    show 0 ≤ 1 + k * circK k a (chain k l)
-    rw [e]; exact yield_product_keeps_sign_above_zero .weak ha hl
+    have e : 1 + k * chain k (a :: l) = (1 + k * a) * (1 + k * chain k l) := by
+      show 1 + k * circK k a (chain k l) = _; unfold circK; constructive_ring
+    rw [e]; exact P.mul ha hl
 
 /-- **yield chain bound by stepwise bound** (candidate move, query level; a flow move).
     Plain words: if every step is at most its limit, the chain of the steps is at most the chain of the limits, on any
     dial, as long as no step or limit makes the operation's slope negative.
-    Formal: for a list of pairs (xᵢ, yᵢ) with xᵢ ≤ yᵢ, 0 ≤ 1 + k·xᵢ and 0 ≤ 1 + k·yᵢ:
-    chain k [x₁, …, xₙ] ≤ chain k [y₁, …, yₙ]. The dial k is a parameter; k = 0 is plain adding.
+    Formal: on a commutative ring with a notion of not negative P (`NonnegPart`), for a list of pairs (xᵢ, yᵢ) with
+    yᵢ − xᵢ, 1 + k·xᵢ and 1 + k·yᵢ not negative: chain k [y₁, …, yₙ] − chain k [x₁, …, xₙ] is not negative. The dial k
+    is a parameter; k = 0 is plain adding.
     A flow move: one induction along the list, calling yield composition monotone in both inputs at each step (the
     running chain replaced by its bound, then the step by its limit) and `chain_slope_nonneg` for the limits' chain.
     Shape: each step is a line with a stretch that is not negative, and such a line keeps order.
+    Settings: fractions and any ordered field (P := `NonnegPart.ofLinearOrder`); the constructive reals and bracket
+    numbers (P := `NonnegPart.ofConstructiveReals`, with `NonnegPart.le_iff_nonneg` reading a bracket inequality).
     Familiar terms: at k = 0, a telescoping sum of step bounds (the sum of the steps is at most the sum of their
     bounds); at k = 1, compounding growth (up to 10 percent, then up to 20 percent, is at most 32 percent in all);
     at k = −1, chances of either event (each at most its bound, the chance of any at most the bound's).
     Standard terms: comparison of sums (`Finset.sum_le_sum`) and of products (`Finset.prod_le_prod`) in Mathlib;
     compound growth bounds (finance).
-    On sums: the dial-0 form for a sum over 0, …, m − 1 is `CircleOp.E.rsum_le`, which reads this move through
-    `chain_zero_range_eq_rsum`.
+    On sums: the dial-0 form for a sum over 0, …, m − 1 is `NonnegPart.rsum_le`, which reads this move through
+    `chain_zero_range_eq_rsum`; on fractions it is `CircleOp.E.rsum_le`.
     Recipes (special cases kept here, not as moves of their own):
     - A sum under a geometric series: dial 0, step limits c·rᵏ with 0 ≤ r < 1, then the geometric total
       (`CircleOp.E.rsum_geometric`): the first m terms plus the tail c·rᵐ/(1 − r) are at most c/(1 − r). Familiar
@@ -280,24 +298,28 @@ theorem chain_slope_nonneg (k : K) : ∀ l : List K, (∀ x ∈ l, 0 ≤ 1 + k *
       terms: a power series with nonnegative coefficients, an absolutely monotone function. Used for sinh z / z,
       page 9.2.5.4.46 (`odd_part_cross_le`). Was the move yield power sum monotone in argument for nonnegative
       coefficients.
-    Was: yield bound across many steps by telescoping step bounds (made general over the dial on review, Dec 22, 2026).
-    That move's bracket-number form keeps its own name for now: bracket numbers are not an ordered field, so it is not
-    a setting of this one (page 9.2.5.4.42). -/
-theorem yield_chain_bound_by_stepwise_bound (k : K) : ∀ l : List (K × K),
-    (∀ p ∈ l, p.1 ≤ p.2 ∧ 0 ≤ 1 + k * p.1 ∧ 0 ≤ 1 + k * p.2) → chain k (l.map Prod.fst) ≤ chain k (l.map Prod.snd)
-  | [], _ => OrderedFieldFacts.le_refl
+    - A run of steps under a staircase, on bracket numbers: dial 0 on the constructive reals, steps the falls of a
+      number D, limits the falls of a staircase u; the two sums fold with `CircleOp.E.rsum_telescope` to
+      D j − D (j + m) and u j − u (j + m). Used for the Stirling gap, page 9.2.5.4.42 (`gap_run_above`,
+      `gap_run_below`). Was the move yield bound across many steps by telescoping step bounds.
+    Was: yield bound across many steps by telescoping step bounds (made general over the dial on review, Dec 22, 2026,
+    and over any notion of not negative, so fractions and bracket numbers share one proof). -/
+theorem yield_chain_bound_by_stepwise_bound (k : R) : ∀ l : List (R × R),
+    (∀ p ∈ l, P.nonneg (p.2 - p.1) ∧ P.nonneg (1 + k * p.1) ∧ P.nonneg (1 + k * p.2)) →
+    P.nonneg (chain k (l.map Prod.snd) - chain k (l.map Prod.fst))
+  | [], _ => by
+    rw [show chain k (([] : List (R × R)).map Prod.snd) - chain k (([] : List (R × R)).map Prod.fst) = 0 by
+      show (0 : R) - 0 = 0; constructive_ring]
+    exact P.zero
   | p :: l, h => by
     have ⟨hp, hp1, _⟩ := h p (List.mem_cons_self ..)
     have hl := fun q (hq : q ∈ l) => h q (List.mem_cons_of_mem p hq)
     have ih := yield_chain_bound_by_stepwise_bound k l hl
-    have hc := chain_slope_nonneg k (l.map Prod.snd) (fun y hy => by
+    have hc := chain_slope_nonneg P k (l.map Prod.snd) (fun y hy => by
       obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hy; exact (hl q hq).2.2)
-    show circK k p.1 (chain k (l.map Prod.fst)) ≤ circK k p.2 (chain k (l.map Prod.snd))
-    exact yield_composition_monotone_in_both_inputs hp1 hc hp ih
+    exact yield_composition_monotone_in_both_inputs P hp1 hc hp ih
 
--- `bracket`: same statement as `Moves.Borrowed.yield_composition_monotone_in_both_inputs`, kept there (one proof per fact, Dec 17, 2026).
-
-end OrderedGuard
+end ConeOrder
 
 /-! ## The three kept despite "no gain": decline (NULL), unroll (lazy streams), swizzle
 

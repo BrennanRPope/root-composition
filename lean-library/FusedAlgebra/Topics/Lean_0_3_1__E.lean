@@ -221,6 +221,21 @@ theorem chain_zero_range_eq_rsum (f : Nat → α) : ∀ m, Moves.Borrowed.chain 
     show circK 0 (rsum f m) (circK 0 (f m) 0) = rsum f m + f m
     unfold circK; constructive_ring
 
+/-- **Termwise bounds add up, for any notion of not negative**: if g k − f k is not negative for every k < m, so is
+    Σ g − Σ f. This is yield chain bound by stepwise bound at dial 0, read on sums (`chain_zero_range_eq_rsum`); the
+    dial-0 slopes are all 1. Settings: fractions (`rsum_le`), the constructive reals and bracket numbers. -/
+theorem _root_.Moves.Limits.NonnegPart.rsum_le (P : Moves.Limits.NonnegPart α) (f g : Nat → α) (m : Nat)
+    (h : ∀ k, k < m → P.nonneg (g k - f k)) : P.nonneg (rsum g m - rsum f m) := by
+  have one : ∀ x : α, P.nonneg (1 + 0 * x) := fun x => by
+    rw [show (1 : α) + 0 * x = 1 by constructive_ring]; exact P.one
+  have b := Moves.Borrowed.yield_chain_bound_by_stepwise_bound P (0 : α) ((List.range m).map (fun k => (f k, g k)))
+    (fun p hp => by
+      obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hp
+      exact ⟨h k (List.mem_range.mp hk), one _, one _⟩)
+  have e1 : ((List.range m).map (fun k => (f k, g k))).map Prod.fst = (List.range m).map f := by rw [List.map_map]; rfl
+  have e2 : ((List.range m).map (fun k => (f k, g k))).map Prod.snd = (List.range m).map g := by rw [List.map_map]; rfl
+  rwa [e1, e2, chain_zero_range_eq_rsum, chain_zero_range_eq_rsum] at b
+
 theorem rsum_add (f g : Nat → α) : ∀ m, rsum (fun k => f k + g k) m = rsum f m + rsum g m
   | 0 => by show (0 : α) = 0 + 0; constructive_ring
   | m + 1 => by
@@ -274,6 +289,15 @@ theorem rsum_sub (f g : Nat → α) : ∀ m, rsum (fun k => f k - g k) m = rsum 
 theorem rsum_telescope (g : Nat → α) : ∀ m, rsum (fun k => g (k + 1) - g k) m = g m - g 0
   | 0 => by simp only [rsum]; constructive_ring
   | m + 1 => by simp only [rsum]; rw [rsum_telescope g m]; constructive_ring
+
+/-- **Rises bounded step by step bound the whole rise**, for any notion of not negative: if every rise of y is at
+    least the matching rise of x, then y's whole rise over 0, …, m is at least x's. A reading of `NonnegPart.rsum_le`
+    with the two sums folded by `rsum_telescope`; a helper, not a move. Used for the Stirling gap on bracket numbers
+    (page 9.2.5.4.42). -/
+theorem _root_.Moves.Limits.NonnegPart.rise_le_of_step_le (P : Moves.Limits.NonnegPart α) (x y : Nat → α) (m : Nat)
+    (h : ∀ k, k < m → P.nonneg ((y (k + 1) - y k) - (x (k + 1) - x k))) : P.nonneg ((y m - y 0) - (x m - x 0)) := by
+  have b := P.rsum_le (fun k => x (k + 1) - x k) (fun k => y (k + 1) - y k) m h
+  rwa [rsum_telescope, rsum_telescope] at b
 
 /-- A sum with one live term: Σ_{s<M} [k = s]·c is c when k < M, else 0. -/
 theorem rsum_single (k : Nat) (c : α) : ∀ M, rsum (fun s => if k = s then c else 0) M = if k < M then c else 0
@@ -339,25 +363,18 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
 
 attribute [local instance] OrderedFieldFacts.decEqOfDecLE
 
-/-- Termwise bounds add up: if f k ≤ g k for every k < m, the sum of f is at most the sum of g. This is yield chain bound
-    by stepwise bound at dial 0, read on sums (`chain_zero_range_eq_rsum`); the dial-0 slopes are all 1. -/
+/-- Termwise bounds add up: if f k ≤ g k for every k < m, the sum of f is at most the sum of g. The fraction setting
+    of `NonnegPart.rsum_le` (P := `NonnegPart.ofLinearOrder`). -/
 theorem rsum_le (f g : Nat → α) (m : Nat) (h : ∀ k, k < m → f k ≤ g k) : rsum f m ≤ rsum g m := by
-  have b := Moves.Borrowed.yield_chain_bound_by_stepwise_bound (0 : α) ((List.range m).map (fun k => (f k, g k)))
-    (fun p hp => by
-      obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hp
-      exact ⟨h k (List.mem_range.mp hk), by constructive_linarith, by constructive_linarith⟩)
-  have e1 : ((List.range m).map (fun k => (f k, g k))).map Prod.fst = (List.range m).map f := by rw [List.map_map]; rfl
-  have e2 : ((List.range m).map (fun k => (f k, g k))).map Prod.snd = (List.range m).map g := by rw [List.map_map]; rfl
-  rw [e1, e2, chain_zero_range_eq_rsum, chain_zero_range_eq_rsum] at b
-  exact b
+  have b := Moves.Limits.NonnegPart.rsum_le Moves.Limits.NonnegPart.ofLinearOrder f g m
+    (fun k hk => show (0 : α) ≤ g k - f k by have := h k hk; constructive_linarith)
+  have b : (0 : α) ≤ rsum g m - rsum f m := b
+  constructive_linarith
 
-theorem rsum_nonneg (f : Nat → α) : ∀ m, (∀ k, k < m → 0 ≤ f k) → 0 ≤ rsum f m
-  | 0, _ => OrderedFieldFacts.le_refl
-  | m + 1, h => by
-    show 0 ≤ rsum f m + f m
-    have := rsum_nonneg f m (fun k hk => h k (by constructive_linarith))
-    have := h m (by constructive_linarith)
-    constructive_linarith
+/-- A sum of terms at or above 0 is at or above 0: `rsum_le` against the zero terms. -/
+theorem rsum_nonneg (f : Nat → α) (m : Nat) (h : ∀ k, k < m → 0 ≤ f k) : 0 ≤ rsum f m := by
+  have b := rsum_le (fun _ => 0) f m h
+  rwa [rsum_zero] at b
 
 /-- More nonnegative terms, bigger sum. -/
 theorem rsum_mono (f : Nat → α) (hf : ∀ k, 0 ≤ f k) {m m' : Nat} (h : m ≤ m') :

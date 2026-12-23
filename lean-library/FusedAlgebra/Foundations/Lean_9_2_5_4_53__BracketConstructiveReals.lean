@@ -118,6 +118,14 @@ theorem mk_neg (x : Bracket α) : -mk x = mk (neg x) := rfl
 theorem mk_mul (x y : Bracket α) : mk x * mk y = mk (mul x y) := rfl
 theorem mk_sub (x y : Bracket α) : mk x - mk y = mk (sub x y) := rfl
 
+/-- A fraction's sum, glued: ofQ (a + b) = ofQ a + ofQ b. -/
+theorem ofQ_add (a b : α) : ofQ (a + b) = ofQ a + ofQ b :=
+  sound ⟨fun n => by show a + b ≤ a + b; constructive_linarith, fun n => by show a + b ≤ a + b; constructive_linarith⟩
+
+/-- A fraction's difference, glued: ofQ (a − b) = ofQ a − ofQ b. -/
+theorem ofQ_sub (a b : α) : ofQ (a - b) = ofQ a - ofQ b :=
+  sound ⟨fun n => by show a - b ≤ a + -b; constructive_linarith, fun n => by show a + -b ≤ a - b; constructive_linarith⟩
+
 /-- Glue both sides of an identity of brackets: reduce a constructive-real equation to `≈` of brackets. -/
 macro "bracket_constructive_real_ring" : tactic => `(tactic| (apply sound; bracket_ring))
 

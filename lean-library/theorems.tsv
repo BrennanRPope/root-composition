@@ -737,7 +737,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves	Moves.Limits.NumberCurves
 FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves	Moves.Limits.NumberCurves.NumberCurve.value_holds	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves	Moves.Limits.NumberCurves.area_under_exp_neg_from_zero	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves	Moves.Limits.NumberCurves.errBar_half	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves	Moves.Limits.NumberCurves.expNegAntiderivative_close	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves	Moves.Limits.NumberCurves.expNegAntiderivative_close	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves	Moves.Limits.NumberCurves.expNegAntiderivative_ends_hold	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves	Moves.Limits.NumberCurves.expNegCurve_value_equal_exp	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves	Moves.Limits.NumberCurves.expSumCeiling_nonneg	propext
@@ -778,7 +778,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.X_pow_nonneg	
 FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.area_under_power_times_exp_neg	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.close_add	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.close_congr	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.close_expSum_neg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.close_expSum_neg	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.close_id	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.close_neg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.close_pow	propext, Quot.sound
@@ -1414,7 +1414,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.bel
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.exp_split	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.floor_le_mul	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.half_add_self	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.le_telescope	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.le_telescope	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.lt_min	
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.max_eq_right	
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.mul_le_ceiling	propext
@@ -1428,7 +1428,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.sca
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.scale_zero_equal	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.sq_le_sq_of	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.sub_zero_right	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.telescope_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.telescope_le	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.yield_area_equal_by_antiderivative_of_rising_falling	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.RisingFallingPrecision.ceiling_anti	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.RisingFallingPrecision.floor_mono	propext
@@ -1601,7 +1601,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.Stirlin
 FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.log_congr	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.nat_pos	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.stirling_with_remainder	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.yield_bound_across_many_steps_by_telescoping_step_bounds	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.centralBinomialRatio_mul_middle	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.centralBinomialRatio_pos	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.exp_of_twice_stirling_constant_equal_two_pi	propext, Quot.sound
@@ -1890,19 +1889,23 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.
 FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.neg_add_cancel	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.neg_zsmul	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.ofNat_succ	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.ofQ_add	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.ofQ_sub	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.sound	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.zero_mul	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.add	
-FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.eq_zero	
-FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.eq_zero_of_add	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.eq_zero_of_mul_self	
-FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.mul	
-FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.mul_self	
-FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.natCast	
-FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.one	
-FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.rsum	
-FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.two_mul	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.zero	
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart	Moves.Limits.NonnegPart.add	
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart	Moves.Limits.NonnegPart.eq_zero	
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart	Moves.Limits.NonnegPart.eq_zero_of_add	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart	Moves.Limits.NonnegPart.eq_zero_of_mul_self	
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart	Moves.Limits.NonnegPart.mul	
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart	Moves.Limits.NonnegPart.mul_self	
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart	Moves.Limits.NonnegPart.natCast	
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart	Moves.Limits.NonnegPart.one	
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart	Moves.Limits.NonnegPart.two_mul	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart	Moves.Limits.NonnegPart.zero	
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.le_iff_nonneg	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.ofQ_rsum	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative	Moves.Limits.NonnegPart.rsum	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.ConstructiveComplex.I_mul_I	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.ConstructiveComplex.exists_mul_eq_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals	Moves.Limits.ComplexFromConstructiveReals.commutes_with_quarter_turn_iff_turn_stretch	propext
@@ -3395,7 +3398,7 @@ FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_le	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_mono	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_mul	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_mul_right	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_nonneg	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_nonneg	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_shift	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_single	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_stable	propext
@@ -3420,6 +3423,8 @@ FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.u_step	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_ge	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_le	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_nonneg	
+FusedAlgebra.Topics.Lean_0_3_1__E	Moves.Limits.NonnegPart.rise_le_of_step_le	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	Moves.Limits.NonnegPart.rsum_le	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.G.ext'	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.G.ext'_iff	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cast_greg	propext, Quot.sound
@@ -7187,7 +7192,7 @@ FusedAlgebra.Topics.Lean_7_2_11__FourierBridge	FourierBridge.wave_op	propext
 FusedAlgebra.Topics.Lean_7_2_11__FourierBridge	FourierBridge.wave_pow	propext
 FusedAlgebra.Topics.Lean_7_2_11__FourierBridge	FourierBridge.wave_zero	propext
 FusedAlgebra.Topics.Lean_7_2_11__FourierBridge	FourierBridge.weight_kept	propext
-FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.chebEnergy_eq	propext
+FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.chebEnergy_eq	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.cheb_cheb	propext
 FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.cheb_lucas_step	propext
 FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.cheb_sq_add	propext
@@ -7195,9 +7200,9 @@ FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.crossIm_
 FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.crossIm_lucas	propext
 FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.crossIm_mul_sub	propext
 FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.crossIm_step	propext
-FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.level_between	propext
-FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.level_real	propext
-FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.lucasEnergy_eq	propext
+FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.level_between	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.level_real	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.lucasEnergy_eq	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.lucas_cheb	propext
 FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.lucas_sq	propext
 FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.normOnDials_powOnDials_shadow	propext
@@ -7206,7 +7211,7 @@ FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.normSq_n
 FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.powOnDials_add	propext
 FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.powOnDials_mul	propext
 FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.powOnDials_unit	propext
-FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.zeros_real_inside	propext
+FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle	ChebyshevCircle.zeros_real_inside	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle	ChebyshevCircle.arrow_add	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle	ChebyshevCircle.arrow_congr	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle	ChebyshevCircle.arrow_times	propext, Quot.sound

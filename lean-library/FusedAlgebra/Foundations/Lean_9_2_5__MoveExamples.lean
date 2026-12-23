@@ -167,20 +167,31 @@ example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
 example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.slope * c, f.slope) := view_as_homogeneous_coordinates_solve f c
 
 -- move: yield composition monotone in both inputs | query | candidate | Moves.Borrowed.yield_composition_monotone_in_both_inputs
--- Setting: a nonnegative dial with nonnegative inputs, where both slopes are at least 1.
+-- Setting: fractions (P := ofLinearOrder, "not negative" is 0 ≤ x) on a nonnegative dial with nonnegative inputs,
+-- where both slopes are at least 1.
 example (k a₁ a₂ b₁ b₂ : Moves.Fraction) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
-    circK k a₁ b₁ ≤ circK k a₂ b₂ :=
-  yield_composition_monotone_in_both_inputs
-    (by have : 0 ≤ k * a₁ := yield_product_keeps_sign_above_zero .weak hk ha; constructive_linarith)
-    (by have : 0 ≤ k * b₂ := yield_product_keeps_sign_above_zero .weak hk (show 0 ≤ b₂ by constructive_linarith)
+    circK k a₁ b₁ ≤ circK k a₂ b₂ := by
+  have m : (0 : Moves.Fraction) ≤ circK k a₂ b₂ - circK k a₁ b₁ :=
+    yield_composition_monotone_in_both_inputs Moves.Limits.NonnegPart.ofLinearOrder
+      (show (0 : Moves.Fraction) ≤ 1 + k * a₁ by
+        have : 0 ≤ k * a₁ := yield_product_keeps_sign_above_zero .weak hk ha; constructive_linarith)
+      (show (0 : Moves.Fraction) ≤ 1 + k * b₂ by
+        have : 0 ≤ k * b₂ := yield_product_keeps_sign_above_zero .weak hk (show 0 ≤ b₂ by constructive_linarith)
         constructive_linarith)
-    h₁ h₂
+      (show (0 : Moves.Fraction) ≤ a₂ - a₁ by constructive_linarith) (show (0 : Moves.Fraction) ≤ b₂ - b₁ by constructive_linarith)
+  constructive_linarith
 
 -- move: yield chain bound by stepwise bound | query | candidate | Moves.Borrowed.yield_chain_bound_by_stepwise_bound, Moves.Borrowed.chain_slope_nonneg
--- Example (setting: dial 1, compounding): up to one tenth, then up to one fifth, is at most 0.32 in all.
-example : chain (1 : Moves.Fraction) ([((1 : Moves.Fraction) / 20, (1 : Moves.Fraction) / 10), (1 / 10, 1 / 5)].map Prod.fst)
-    ≤ chain 1 ([((1 : Moves.Fraction) / 20, (1 : Moves.Fraction) / 10), (1 / 10, 1 / 5)].map Prod.snd) :=
-  yield_chain_bound_by_stepwise_bound 1 _ (by decide +kernel)
+-- Example (setting: fractions, dial 1, compounding): up to one tenth, then up to one fifth, is at most 0.32 in all.
+example : (0 : Moves.Fraction) ≤ chain 1 ([((1 : Moves.Fraction) / 20, (1 : Moves.Fraction) / 10), (1 / 10, 1 / 5)].map Prod.snd)
+    - chain 1 ([((1 : Moves.Fraction) / 20, (1 : Moves.Fraction) / 10), (1 / 10, 1 / 5)].map Prod.fst) :=
+  yield_chain_bound_by_stepwise_bound Moves.Limits.NonnegPart.ofLinearOrder 1 _ (by
+    intro p hp
+    show (0 : Moves.Fraction) ≤ p.2 - p.1 ∧ (0 : Moves.Fraction) ≤ 1 + 1 * p.1 ∧ (0 : Moves.Fraction) ≤ 1 + 1 * p.2
+    revert p hp; decide +kernel)
+-- Example (setting: bracket numbers, dial 0, the Stirling gaps d(n) = log n! − (n + ½)·log n + n against the ceiling
+-- staircase 1/(12n)): over any run of steps, d(n) ≤ d(n + m) + (1/(12n) − 1/(12(n + m))); here n = 1, m = 3.
+example := Moves.Limits.StirlingRemainder.gap_run_above (α := Moves.Fraction) 0 3
 
 -- move: invariant derivative | query | candidate | Moves.InvariantDerivative.invariant_derivative_equal_slope_times_derivative, Moves.InvariantDerivative.invariant_derivative_commutes_with_composition, def:invariant_derivative
 example (p : List Int) (a : Int) :
@@ -622,11 +633,6 @@ example := Moves.Limits.GammaHalfSquare.yield_limit_of_squares_equal_square_of_l
 -- move: yield square of area to infinity equal by shrinking bound | query | shortcut | Moves.Limits.GammaHalfSquare.yield_square_of_area_to_infinity_equal_by_shrinking_bound, Moves.Limits.GammaHalfSquare.bell_area_to_infinity_squared_equal_quarter_pi, Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
 -- Example (setting: the bell e^(−u²)): its area out to infinity, squared, is π/4, so Γ(1/2)² = π.
 example := Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi (α := Moves.Fraction)
-
--- move: yield bound across many steps by telescoping step bounds | query | candidate | Moves.Limits.StirlingRemainder.yield_bound_across_many_steps_by_telescoping_step_bounds, def:Moves.LineSide.boundsStep
--- Example (setting: the Stirling gaps d(n) = log n! − (n + ½)·log n + n, above side, ceiling staircase 1/(12n)):
--- over any run of steps, d(n) ≤ d(n + m) + (1/(12n) − 1/(12(n + m))); here n = 1, m = 3.
-example := Moves.Limits.StirlingRemainder.gap_run_above (α := Moves.Fraction) 0 3
 
 -- move: yield middle moment bound by completed square | query | candidate | Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square
 -- Example (n = 0, λ = 1): 2·M₁ ≤ M₀ + M₂ for the bell's moments, the area under e^(−u²)·(1 − u)² never below 0.

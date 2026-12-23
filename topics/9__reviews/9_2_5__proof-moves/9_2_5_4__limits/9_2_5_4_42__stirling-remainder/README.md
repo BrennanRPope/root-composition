@@ -7,8 +7,9 @@
 Rung 3 of the bound ladder toward Lee–Yang (plan of Dec 15, 2026: build the bound moves, and first whatever they
 depend on, working from the most fundamental up). Robbins' step ([9.2.5.4.41](../9_2_5_4_41__stirling-step/README.md)) added up over every step: the
 gap d(n) = log n! − (n + ½)·log n + n settles on one number C, and for every n ≥ 1,
-C + 1/(12n + 1) ≤ d(n) ≤ C + 1/(12n). One new candidate move, **yield bound across many steps by telescoping step
-bounds**. Status: working. Parent: [9.2.5.4 Limits](../README.md); the ladder is on
+C + 1/(12n + 1) ≤ d(n) ≤ C + 1/(12n). The falls are added up by **yield chain bound by stepwise bound** at dial 0
+(this page's runs are a recipe in its doc comment; the page first built them as a move of their own, yield bound
+across many steps by telescoping step bounds, which the general move replaced on review, Dec 23, 2026). Status: working. Parent: [9.2.5.4 Limits](../README.md); the ladder is on
 [docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md). Lean:
 [`Lean_9_2_5_4_42__StirlingRemainder.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_42__StirlingRemainder.lean), core Lean only, no `sorry`.
 
@@ -22,7 +23,7 @@ bounds**. Status: working. Parent: [9.2.5.4 Limits](../README.md); the ladder is
   1/(12n) − 1/(12(n + 1)); its floor 1/(3(2n + 1)²) is over the floor staircase's drop 1/(12n + 1) − 1/(12n + 13),
   because 36(2n + 1)² ≤ (12n + 1)(12n + 13) is just 23 ≤ 24n.
 - **The steps telescope.** Add up any run of falls and the staircases' inside steps cancel in pairs: the total fall
-  from n to n + m stays between the two staircases' drops over that run (right panel). That is the new move.
+  from n to n + m stays between the two staircases' drops over that run (right panel). That is yield chain bound by stepwise bound at dial 0, read on the constructive reals.
 - **So the gaps settle.** Past gap n every later gap stays within 1/(12n) of it, so they close in on one number C;
   the ceiling run puts d(n) at most C + 1/(12n), the floor run at least C + 1/(12n + 1) (left panel).
 
@@ -30,11 +31,10 @@ bounds**. Status: working. Parent: [9.2.5.4 Limits](../README.md); the ladder is
 
 | Piece | Lean | What it is |
 |---|---|---|
-| The move | `yield_bound_across_many_steps_by_telescoping_step_bounds` (candidate) | if every step of a chain of numbers is bounded (above or below) by a staircase's drop, every run of steps is bounded by the drop over that run |
 | The fall | `gapAt_fall`, `gap_fall` | gap(N) = gap(N + 1) + ((N + ½)·log((N + 1)/N) − 1), from the product rule of log |
 | The fall's bounds | `fall_between`, `floor_drop_le` | floor drop ≤ fall ≤ ceiling drop, for every n ≥ 1 |
 | Steps proved elsewhere, cited here since Dec 18, 2026 | `ToInfinity.inv_le_inv_of_le` ([9.2.5.4.17](../9_2_5_4_17__to-infinity/README.md)), core's `Lean.Grind.Semiring.natCast_succ` | 0 < p ≤ q gives 1/q ≤ 1/p, so the staircase drops 1/(12n) fall as n grows; the whole number k + 1 is the field's k + 1. Picture: a rectangle of area 1 gets lower as it gets wider; one more step along the counting line lands one unit further on the number line |
-| Runs | `gap_run_above`, `gap_run_below` | the move applied to the gaps |
+| Runs | `gap_run_above`, `gap_run_below` | if every fall is bounded (above or below) by a staircase's drop, every run of falls is bounded by the drop over that run: yield chain bound by stepwise bound at dial 0 on the constructive reals, through `NonnegPart.le_iff_nonneg` (a bracket inequality read as "not negative") and `NonnegPart.rise_le_of_step_le` (the two sums folded by `rsum_telescope`) |
 | Stirling's constant | `logFactorialConstant` | the number the gaps settle on |
 | **Stirling with remainder** | `stirling_with_remainder` | C + 1/(12n + 1) ≤ log n! − (n + ½)·log n + n ≤ C + 1/(12n), every n ≥ 1 |
 
