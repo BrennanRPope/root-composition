@@ -107,7 +107,9 @@ each redid the closed-loop argument by hand, and now each calls it.
 
 [Page 9.2.5.9.1](9_2_5_9_1__area/README.md) builds area from the operation: the cross term of two composed steps is a
 rectangle, and a chain of n steps makes the n-dimensional box. Its record of a chain keeps length, area and volume side by
-side, with three candidate moves on it: grow, fill and turn.
+side, with three candidate moves on it: grow, fill and turn. [Page
+9.2.5.9.1.1](9_2_5_9_1__area/9_2_5_9_1_1__curved-edges/README.md) takes it to curves: one bound for all the corners, one
+record for the whole curve, and joining curves composes their records.
 
 ## What didn't fit, or didn't get better
 

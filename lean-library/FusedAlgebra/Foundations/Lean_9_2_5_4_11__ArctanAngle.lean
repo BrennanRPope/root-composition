@@ -396,18 +396,11 @@ theorem step_algebra {a b p q cb sb cd sd η κ : α} (hp : -4 ≤ p ∧ p ≤ 4
   rw [e1, e2]
   constructor <;> constructor <;> gregory_arith
 
-/-- **Adding up the steps**: if each of L steps moves f by at most e, the whole walk moves it by at most L·e. -/
-theorem telescope {f : Nat → α} {e : α} : ∀ L : Nat,
-    (∀ j, j < L → -e ≤ f (j + 1) - f j ∧ f (j + 1) - f j ≤ e) →
-      -((L : α) * e) ≤ f L - f 0 ∧ f L - f 0 ≤ (L : α) * e
-  | 0 => by intro _; rw [Semiring.natCast_zero]; constructor <;> gregory_arith
-  | L + 1 => by
-    intro h
-    have ih := telescope L (fun j hj => h j (by constructive_linarith))
-    have hl := h L (by constructive_linarith)
-    have hc : ((L + 1 : Nat) : α) = (L : α) + 1 := Semiring.natCast_succ L
-    rw [hc]
-    constructor <;> gregory_arith
+/-- **Adding up the steps**: if each of L steps moves f by at most e, the whole walk moves it by at most L·e. The even
+    setting of the total-rise bound (page 9.2.5.9.1.1) on the steps of f. -/
+theorem telescope {f : Nat → α} {e : α} (L : Nat) (h : ∀ j, j < L → -e ≤ f (j + 1) - f j ∧ f (j + 1) - f j ≤ e) :
+    -((L : α) * e) ≤ f L - f 0 ∧ f L - f 0 ≤ (L : α) * e := by
+  rw [← rsum_telescope f L]; exact Moves.Layers.rsum_within_even_rise h
 
 /-- At angle 0 the cosine series is 1 and the sine series is 0, from two terms on. -/
 theorem series_at_zero_eq (j : Nat) : seriesAt cw (0 : α) (j + 2) = 1 ∧ seriesAt sw (0 : α) (j + 2) = 0 := by

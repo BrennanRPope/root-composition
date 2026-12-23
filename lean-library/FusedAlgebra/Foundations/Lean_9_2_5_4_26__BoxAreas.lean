@@ -214,14 +214,7 @@ theorem yield_lower_box_sum_at_most_upper_box_sum (H : Heights a b) {L U : List 
 
 -- `rsum_front`: same statement as `CircleOp.E.rsum_shift`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem boxPoint_succ (a b : α) (n i : Nat) : boxPoint a b n (i + 1) = boxPoint a b n i + boxWidth a b n := by
-  simp only [boxPoint]; rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one]; constructive_ring
-
-theorem boxPoint_zero (a b : α) (n : Nat) : boxPoint a b n 0 = a := by
-  simp only [boxPoint]; rw [Semiring.natCast_zero]; constructive_ring
-
-theorem boxPoint_count (a b : α) (n : Nat) : boxPoint a b n (boxCount n) = b := by
-  have := boxWidth_mul_count a b n; simp only [boxPoint]; constructive_linarith
+-- `boxPoint_succ`, `boxPoint_zero` and `boxPoint_count` (the grid's steps and ends) are on page 9.2.5.4.14, under these names.
 
 theorem boxPoint_mono {a b : α} (hab : a ≤ b) (n : Nat) {i j : Nat} (h : i ≤ j) : boxPoint a b n i ≤ boxPoint a b n j := by
   have hw := boxWidth_nonneg hab n

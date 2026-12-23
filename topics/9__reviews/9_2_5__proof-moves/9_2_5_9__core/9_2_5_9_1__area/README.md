@@ -120,10 +120,9 @@ most of it matching the integral page's way of writing its boxes.
   shift, while the record still holds the area. Affine maps mix the higher layers into one intercept.
 - **One new rectangle as dial 1 less dial 0.** a ∘₁ b − a ∘₀ b = a·b is true, but it throws away the lengths, and it is the
   definition read back.
-- **Splitting an area at a point** is `chainOfSteps_append`, but the integral page's version is already a few short lines on
-  plain sums, and moving it would add a starting height to carry. By hand only; left as it is.
-- **Most of an area proof is still estimates.** This core gives exact statements at each step. The limit moves still do the
-  rest, and nothing here shortens them.
+- **Exact statements at each step are not yet areas under curves.** The corners still have to vanish. That is
+  [9.2.5.9.1.1 Area under a curved edge](9_2_5_9_1_1__curved-edges/README.md), which bounds them all at once and builds one
+  record for the whole curve.
 
 **Between the two leads, the cross term is the starting point and the commutator is a consequence.** Turn follows from the
 compose rule in one line; the compose rule can't be recovered from the commutator, which sees only the difference of two
@@ -152,6 +151,11 @@ opposite faces and never the two themselves.
 - **Ours:** reading these as one composition on any dial, with the dial's power marking the dimension; the statement of what
   each record forgets; and this arrangement as three moves next to regroup, carry and collapse. An arrangement of known
   mathematics, not new mathematics.
+
+## Pages under this one
+
+- [9.2.5.9.1.1 Area under a curved edge](9_2_5_9_1_1__curved-edges/README.md): one bound for all the corners, one record for a
+  curve, and the area proofs that read them.
 
 ## Next steps
 

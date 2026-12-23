@@ -194,29 +194,19 @@ theorem substitution_near (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L)
       simp only [v, boxPoint_succ]; rw [hhj]; constructive_linarith
     rw [e]
     exact (fun hm => ⟨hm.2, hm.1⟩) (mul_within hb ⟨by constructive_linarith, by constructive_linarith⟩)
-  have du := rsum_le _ (fun _ => B * (M * w * w)) K (fun j hj => (hterm j hj).1)
-  have dl := rsum_le (fun _ => -(B * (M * w * w))) _ K (fun j hj => (hterm j hj).2)
-  rw [rsum_const] at du dl
+  have d := Moves.Layers.rsum_within_even_rise fun j hj => ⟨(hterm j hj).2, (hterm j hj).1⟩
   have eKB : (K : α) * (B * (M * w * w)) = B * M * (b - a) * w := by rw [← hKw]; constructive_linarith
-  -- the error budget
-  have herr : unevenErr L v K ≤ L * G * w / 2 * (v K - v 0) := by
-    have hle := rsum_le (fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2)
-      (fun j => L * G * w / 2 * (v (j + 1) - v j)) K (by
-        intro j hj
-        obtain ⟨d0, d1⟩ := hstep j hj
-        have := OrderedFieldFacts.mul_le_mul_of_nonneg_left (OrderedFieldFacts.mul_le_mul_of_nonneg_right d1 d0) hL
-        constructive_linarith)
-    rw [rsum_mul, rsum_telescope] at hle
-    exact hle
-  have hE0 : 0 ≤ unevenErr L v K := by
-    have := rsum_le (fun _ => (0 : α)) (fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2) K (by
-      intro j hj
-      obtain ⟨d0, _⟩ := hstep j hj
-      have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hL d0) d0
-      constructive_linarith)
-    rw [rsum_const] at this; unfold unevenErr; constructive_linarith
+  -- the error budget: every corner fits in one column, G·w wide and L/2·(rise) tall
+  have herr := Moves.Layers.yield_corner_sum_within_widest_step_times_total_rise (c := fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2)
+    (x := v) (V := fun j => L / 2 * v j) (w := G * w) (m := K) (fun j hj => (hstep j hj).2)
+    (fun j hj => OrderedFieldFacts.mul_le_mul_of_nonneg_left (hv j hj) (by constructive_linarith))
+    (fun j hj => by
+      have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hL (hstep j hj).1) (hstep j hj).1
+      constructor <;> constructive_linarith)
+  change _ ∧ unevenErr L v K ≤ _ at herr
+  replace herr := herr.2
   rw [e0, eK] at herr
-  have hS := hdiff
+  rw [← hdiff] at d
   constructor
   · refine le_trans (ofRat_le_ofRat ?_) s1
     constructive_linarith

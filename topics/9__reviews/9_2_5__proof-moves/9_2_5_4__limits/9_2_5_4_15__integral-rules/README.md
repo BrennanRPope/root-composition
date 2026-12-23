@@ -15,17 +15,15 @@ core Lean only, no `sorry`.
 Adding, scaling and order are immediate: the left sum of f + g is the left sum of f plus that of g, so at every
 step one fraction sits inside both brackets.
 
-Splitting at b needs one idea. The left sums on [a, b] and on [b, c] use different box widths, so their edges don't
-line up. Cut [a, c] into 2ʲ equal boxes instead: one of its edges, b', is within a box of b, and at b' the boxes on
-the left plus the boxes on the right are all of them. Cutting every box of an even grid into smaller ones moves its
-sum by at most L × length × width, so every even grid is near the left sums; and moving an end of an interval by d
-moves its left sums by at most d times a fixed size (the curve's height stays within some B on [a, c], since its
-slope is bounded). Letting j grow, the split holds exactly. One argument for every b, no case split.
+Splitting at b is composition. The area under a curve is a field of the curve's record
+([9.2.5.9.1.1](../../9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_1__curved-edges/README.md)), and the record from a to c is the
+record from a to b composed with the record from b to c. Composing makes one rectangle, the rise up to b by the width after
+b, and that is the floor the second area stands on. One argument for every b, no case split and no estimate.
 
-Until Dec 18, 2026 the split used that a, b and c are fractions, so both lengths are whole numbers of 1/D for one D,
-and one grid has an edge exactly at b (`exists_common_grid`, on core's `Rat`). The grid edge near b replaced it (the
-unused grid fact was deleted on review, Dec 18, 2026), so the whole page holds in any ordered field with whole numbers above every element (our fractions of
-page 9.2.5.7, or core's `Rat`) and is proved without `Classical.choice` (docs/CHOICE-FREE.md).
+Until Dec 23, 2026 the split had an estimate of its own: a fine even grid with an edge near b, and bounds for cutting its
+boxes smaller and for moving an end. Those lemmas are still in the file, marked in the table; nothing uses them now. The page
+holds in any ordered field with whole numbers above every element (our fractions of page 9.2.5.7, or core's `Rat`) and is
+proved without `Classical.choice` (docs/CHOICE-FREE.md).
 
 ## What is proved
 
@@ -36,10 +34,10 @@ page 9.2.5.7, or core's `Rat`) and is proved without `Classical.choice` (docs/CH
 | **yield area monotone in curve** (candidate) | `yield_area_monotone_in_curve_of_fraction_curves` | f ≤ g on [a, b] gives area under f ≤ area under g |
 | **yield equal area and sum of areas split at point** (candidate) | `yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve` | area from a to c = area from a to b + area from b to c |
 | The slope bound doesn't matter | `area_independent_of_slope_bound` | two slope bounds give the same area |
-| Finer boxes move a sum a little | `boxSum_refine_close` | cutting each of K boxes of width w into J moves the sum by at most L·K·w² |
-| Any even grid is near the left sums | `leftSum_near_boxSum` | K boxes of width w filling [a, b] are within L(b − a)(width at step n + w) of the left sum |
-| Moving the ends moves the sums a little | `leftSum_move_ends` | ends moved by at most d move the left sums by at most d·(2B + 3L(length)) |
-| A grid edge near any point | `exists_grid_edge_near` | some edge of the 2ʲ boxes on [a, c] is at most b and within one box of it |
+| Finer boxes move a sum a little (no longer used) | `boxSum_refine_close` | cutting each of K boxes of width w into J moves the sum by at most L·K·w² |
+| Any even grid is near the left sums (no longer used) | `leftSum_near_boxSum` | K boxes of width w filling [a, b] are within L(b − a)(width at step n + w) of the left sum |
+| Moving the ends moves the sums a little (no longer used) | `leftSum_move_ends` | ends moved by at most d move the left sums by at most d·(2B + 3L(length)) |
+| A grid edge near any point (no longer used) | `exists_grid_edge_near` | some edge of the 2ʲ boxes on [a, c] is at most b and within one box of it |
 
 ## What is still open (the next three steps)
 
@@ -58,8 +56,7 @@ page 9.2.5.7, or core's `Rat`) and is proved without `Classical.choice` (docs/CH
 - **Known:** the Riemann integral is linear, keeps order and adds over adjacent intervals. Mathlib:
   `intervalIntegral.integral_add`, `intervalIntegral.integral_const_mul`, `intervalIntegral.integral_mono_on`,
   `intervalIntegral.integral_add_adjacent_intervals`.
-- **Reframed (ours):** the route on brackets in core Lean, and the split proved through one even grid with an edge
-  near b, so no refinement of arbitrary partitions is needed. Not new math.
+- **Reframed (ours):** the route on brackets in core Lean, and the split read off the composition of two records. Not new math.
 
 ## Files
 

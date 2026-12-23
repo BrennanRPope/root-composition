@@ -9,6 +9,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Lean_0_1_2__Cube

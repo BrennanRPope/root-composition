@@ -719,4 +719,16 @@ example (k : Int) (a b : Moves.Layers.LayerRecord Int Bool) :
       = k * cross (a.length false, a.length true) (b.length false, b.length true) :=
   Moves.Layers.yield_commutator_of_records_equal_cross_product_of_lengths k a b false true
 
+-- move: yield corner sum within widest step times total rise | query | candidate | Moves.Layers.yield_corner_sum_within_widest_step_times_total_rise, def:Moves.Layers.IsTotalRise
+-- Stairs up the line y = 2x with no step wider than 1: the corners fit in a box 1 wide and as tall as the line's rise.
+example (c x : Nat → Rat) (m : Nat) (hx : ∀ t, t < m → x (t + 1) - x t ≤ 1) (up : ∀ t, t < m → 2 * x t ≤ 2 * x (t + 1))
+    (hc : ∀ t, t < m → -((x (t + 1) - x t) * (2 * x (t + 1) - 2 * x t)) ≤ c t ∧ c t ≤ (x (t + 1) - x t) * (2 * x (t + 1) - 2 * x t)) :
+    -(1 * (2 * x m - 2 * x 0)) ≤ CircleOp.E.rsum c m ∧ CircleOp.E.rsum c m ≤ 1 * (2 * x m - 2 * x 0) :=
+  Moves.Layers.yield_corner_sum_within_widest_step_times_total_rise (V := fun t => 2 * x t) hx up hc
+
+-- move: yield record equal composition of records split at point | query | candidate | Moves.Layers.Curve.yield_record_equal_composition_of_records_split_at_point, def:Moves.Layers.Curve.record
+example (C : Moves.Layers.Curve Bool (0 : Moves.Fraction) 2) (h1 : (0 : Moves.Fraction) ≤ 1) (h2 : (1 : Moves.Fraction) ≤ 2) :
+    C.record = Moves.Layers.LayerRecord.compose 1 (C.part OrderedFieldFacts.le_refl h1 h2).record (C.part h1 h2 OrderedFieldFacts.le_refl).record :=
+  Moves.Layers.Curve.yield_record_equal_composition_of_records_split_at_point C h1 h2
+
 end Moves.Examples

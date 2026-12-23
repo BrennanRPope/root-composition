@@ -309,39 +309,7 @@ theorem inv_sub_rate_between {a b x : 𝕜} (ha : 0 < a) (hax : a ≤ x) (hxb : 
 /-! ## Left sums against a rise -/
 
 
-/-- If F rises like f to second order, the left sum of f over 2ᵐ boxes is within M (b − a) w of F's whole rise. -/
-theorem leftSum_near_rise {F f : 𝕜 → 𝕜} {a b : 𝕜} (hab : a ≤ b) {M : 𝕜}
-    (hF : ∀ x y, a ≤ x → x ≤ y → y ≤ b →
-      F y - F x - f x * (y - x) ≤ M * (y - x) * (y - x) ∧ -(M * (y - x) * (y - x)) ≤ F y - F x - f x * (y - x))
-    (m : Nat) :
-    F b - F a - leftSum f a b m ≤ M * (b - a) * boxWidth a b m ∧
-      -(M * (b - a) * boxWidth a b m) ≤ F b - F a - leftSum f a b m := by
-  have hw := boxWidth_nonneg hab m
-  have hc := boxWidth_mul_count a b m
-  have hrise : F b - F a = rsum (fun k => F (boxPoint a b m (k + 1)) - F (boxPoint a b m k)) (boxCount m) := by
-    rw [rsum_telescope (fun k => F (boxPoint a b m k))]
-    show F b - F a = F (boxPoint a b m (boxCount m)) - F (boxPoint a b m 0)
-    rw [BoxAreas.boxPoint_count, BoxAreas.boxPoint_zero]
-  have hgap : F b - F a - leftSum f a b m = rsum (fun k => F (boxPoint a b m k + boxWidth a b m) -
-      F (boxPoint a b m k) - f (boxPoint a b m k) * boxWidth a b m) (boxCount m) := by
-    rw [hrise]; unfold leftSum; rw [← rsum_sub]
-    apply rsum_congr; intro k _; rw [BoxAreas.boxPoint_succ]; constructive_ring
-  have hterm : ∀ k, k < boxCount m →
-      F (boxPoint a b m k + boxWidth a b m) - F (boxPoint a b m k) - f (boxPoint a b m k) * boxWidth a b m ≤
-        M * boxWidth a b m * boxWidth a b m ∧
-      -(M * boxWidth a b m * boxWidth a b m) ≤
-        F (boxPoint a b m k + boxWidth a b m) - F (boxPoint a b m k) - f (boxPoint a b m k) * boxWidth a b m := by
-    intro k hk
-    obtain ⟨h1, h2⟩ := box_inside hab m hk
-    have := hF (boxPoint a b m k) (boxPoint a b m k + boxWidth a b m) h1 (by constructive_linarith) h2
-    simp only [show ∀ u v : 𝕜, u + v - u = v from fun u v => by constructive_ring] at this
-    exact this
-  have u := rsum_le _ (fun _ => M * boxWidth a b m * boxWidth a b m) _ (fun k hk => (hterm k hk).1)
-  have l := rsum_le (fun _ => -(M * boxWidth a b m * boxWidth a b m)) _ _ (fun k hk => (hterm k hk).2)
-  rw [rsum_const] at u l
-  have e : (boxCount m : 𝕜) * (M * boxWidth a b m * boxWidth a b m) = M * (b - a) * boxWidth a b m := by
-    rw [← hc]; constructive_ring
-  rw [hgap]; constructor <;> constructive_linarith
+-- `leftSum_near_rise` (the left sum against a rise) is on page 9.2.5.4.14, under this name.
 
 /-- 1/x has slope at most 1/a² on [a, b], for a > 0. -/
 theorem slope_inv {a b : 𝕜} (ha : 0 < a) : SlopeBound (fun x => x⁻¹) a b (a⁻¹ * a⁻¹) := fun x y hx hxy _ => by

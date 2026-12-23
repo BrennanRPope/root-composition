@@ -652,7 +652,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle	Moves.Limits.ArctanAngle.s
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle	Moves.Limits.ArctanAngle.sin_doubleArctanBracket	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle	Moves.Limits.ArctanAngle.sin_two_terms	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle	Moves.Limits.ArctanAngle.step_algebra	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle	Moves.Limits.ArctanAngle.telescope	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle	Moves.Limits.ArctanAngle.telescope	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle	Moves.Limits.ArctanAngle.trig_step	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle	Moves.Limits.ArctanAngle.turn_close	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle	Moves.Limits.ArctanAngle.turn_unit	propext
@@ -685,6 +685,10 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.small
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.small_nonneg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity	Moves.Limits.EulerIdentity.exp_i_pi_add_one_equal_zero	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity	Moves.Limits.EulerIdentity.exp_i_series_lands_in_cos_sin_of_number	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.AreaLog.leftSum_near_rise	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.BoxAreas.boxPoint_count	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.BoxAreas.boxPoint_succ	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.BoxAreas.boxPoint_zero	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.area_under_sq_from_zero_to_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.area_under_x_from_zero_to_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.boxWidth_anti	propext
@@ -1017,11 +1021,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas	Moves.Limits.BoxAreas.RisingF
 FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas	Moves.Limits.BoxAreas.RisingFalling.ofRat_max_lo_le	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas	Moves.Limits.BoxAreas.RisingFalling.rises	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas	Moves.Limits.BoxAreas.RisingFalling.rising_nonneg	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas	Moves.Limits.BoxAreas.boxPoint_count	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas	Moves.Limits.BoxAreas.boxPoint_in	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas	Moves.Limits.BoxAreas.boxPoint_mono	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas	Moves.Limits.BoxAreas.boxPoint_succ	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas	Moves.Limits.BoxAreas.boxPoint_zero	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas	Moves.Limits.BoxAreas.bracket_mul_le_mul_of_nonneg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas	Moves.Limits.BoxAreas.eventually_all	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas	Moves.Limits.BoxAreas.flatOne_area_equal_one	propext, Quot.sound
@@ -1132,7 +1133,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.close_zOf
 FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.inv_slope_nonneg	
 FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.inv_sub_rate_between	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.inv_succ_facts	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.leftSum_near_rise	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.leftSum_reciprocal_scale	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.log_holds_atSum	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.log_rise_scale	propext, Quot.sound
@@ -2198,6 +2198,74 @@ FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.sub_e
 FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.tail_constant	Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.tail_mul	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.zero_mul	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.ClosesOn.add	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.ClosesOn.areaUnder	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.ClosesOn.const	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.ClosesOn.cutSum	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.ClosesOn.eq_of_near	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.ClosesOn.mul	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.ClosesOn.unique	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.area_of_product_of_heights_eq_two_boxes	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.area_under_equal_face	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.corners_within	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.growth_of_face_over_window	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.lastStep_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.le	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.length_record	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.opposite_faces_of_curve_fill_rectangle	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.reach_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.record_closes	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.record_closes_even	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.record_entry_within	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.record_of_window_equal_undo_composed_with_record	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.size_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.speed_nonneg	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.spread_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.stairs_entry	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.stairs_fill	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.steady	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.walkSum_stopAt_close	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.walkSum_two_cuts_close	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.walkSum_within_size	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.Curve.yield_record_equal_composition_of_records_split_at_point	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.IsCut.inside	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.IsCut.join	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.IsCut.narrow	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.IsCut.rises	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.IsCut.start	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.IsCut.stop	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.IsCut.stopAt	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.IsCut.widen	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.boxPoint_isCut	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.clamp_inside	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.clamp_of_between	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.clamp_of_ge	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.clamp_of_le	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.compose_rest	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.compose_undo	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.cutSum_congr_right	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.cutSum_congr_shorter	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.cutSum_step	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.entry_chainThroughCorners	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.joinCuts_left	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.joinCuts_right	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.overlap_either_way	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.undoUpTo_length	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.undoUpTo_succ	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.undo_compose	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord	Moves.Layers.walkSum_congr	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges	Moves.Layers.IsTotalRise.of_falling	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges	Moves.Layers.IsTotalRise.of_rising	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges	Moves.Layers.IsTotalRise.of_steepness	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges	Moves.Layers.IsTotalRise.rises	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges	Moves.Layers.IsTotalRise.sub	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges	Moves.Layers.areas_beside_curve_fill_rectangle_within	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges	Moves.Layers.corner_in_box	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges	Moves.Layers.face_of_jump_depends_on_cut	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges	Moves.Layers.growth_near_sum_of_heights_times_widths	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges	Moves.Layers.rsum_within_even_rise	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges	Moves.Layers.rsum_within_total_rise	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges	Moves.Layers.yield_corner_sum_within_widest_step_times_total_rise	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord	Moves.Layers.LayerRecord.box_compose	propext
 FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord	Moves.Layers.LayerRecord.compose_assoc	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord	Moves.Layers.LayerRecord.empty	

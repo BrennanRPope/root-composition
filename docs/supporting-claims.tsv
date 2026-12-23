@@ -640,3 +640,5 @@ K638	A relation kept by one step holds along a whole list	1
 K639	A product of n steps fills an n-dimensional box (iterated sums)	1		
 K640	Summation by parts	1		
 K641	Elementary symmetric polynomials generate ∏(1 + q·aᵢ)	1		
+K642	A Riemann sum of a curve of bounded variation is within mesh times total variation of its integral	1		
+K643	A curve of bounded speed has one record of iterated integrals, and joining curves composes the records (path signature)	1		

@@ -7,13 +7,13 @@
   and split at any point.
 
   Add, scale and order are one line each: the left sum of f + g is the left sum of f plus that of g, so one fraction
-  sits inside both brackets at every step. Splitting is the one with a picture. The left sums on [a, b] and [b, c]
-  use different box widths, so they don't line up. Cut [a, c] into 2ʲ equal boxes instead: one of its edges, b', is
-  within a box of b, and at b' the boxes on the left plus the boxes on the right are all of them. Cutting every box
-  of any even grid into smaller ones moves its sum by at most L·(length)·(width) (`boxSum_refine_close`), so every
-  even grid is near the left sums (`leftSum_near_boxSum`); and moving an end of an interval by d moves its left sums
-  by at most d times a fixed size (`leftSum_move_ends`), so the left sums at b' are near those at b. One argument
-  for every b; no case split.
+  sits inside both brackets at every step. Splitting is read off the curve's record (page 9.2.5.9.1.1): the area is a
+  field of the record, the record from a to c is the record from a to b composed with the record from b to c, and the one
+  rectangle that composing makes is what the second area gains by starting at height f b instead of f a.
+
+  Until Dec 23, 2026 the split had its own estimate: a fine even grid with an edge near b, a bound for cutting its boxes
+  smaller (`boxSum_refine_close`, `leftSum_near_boxSum`) and one for moving an end (`leftSum_move_ends`). Those lemmas are
+  still here, true and proved, but nothing uses them any more.
 
   Since Dec 18, 2026 everything here holds in any ordered field with whole numbers above every element (the
   fractions of page 9.2.5.7, or core's `Rat`), proved without choice. Until then the split used that a, b and c are
@@ -24,11 +24,11 @@
   in core Lean. Core Lean only, no `sorry`.
 -/
 
-import FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord
 
 namespace Moves.Limits.IntegralRules
 
-open Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral CircleOp.E Moves.Limits.SeriesProduct Moves
+open Moves.Limits.BracketConstructiveReals Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral CircleOp.E Moves.Limits.SeriesProduct Moves
 
 section Generic
 open Lean.Grind
@@ -475,9 +475,9 @@ theorem exists_grid_edge_near {a b c : α} (hab : a ≤ b) (hbc : b ≤ c) (j : 
     (Brennan's move review, Dec 14, 2026).
 
     Plain words: the area from a to c is the area from a to b plus the area from b to c, for any b in between.
-    Picture: cut [a, c] into 2ʲ equal boxes; an edge b' sits within one box of b. The boxes left of b' and right of
-    b' add up to all of them, every even grid is near the left sums, and moving the end b to b' moves the left sums
-    by at most a fixed multiple of the box width. Both widths shrink, so the two sides meet.
+    Picture: walk the graph to b and then on to c. Composing the two records makes one new rectangle, the rise up to b
+    by the width after b, and that is exactly the floor the second area stands on. A recipe of
+    `Layers.Curve.yield_record_equal_composition_of_records_split_at_point` with the graph of f as the curve.
 
     Formal: for a ≤ b ≤ c and f with slope bound L on [a, c],
     areaUnder f a c ≈ areaUnder f a b + areaUnder f b c.
@@ -490,95 +490,33 @@ theorem yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve {f : 
     areaUnder f a c L (OrderedFieldFacts.le_trans hab hbc) hL hf ≈
       add (areaUnder f a b L hab hL (slopeBound_left hf hbc)) (areaUnder f b c L hbc hL (slopeBound_right hf hab)) := by
   have hac : a ≤ c := OrderedFieldFacts.le_trans hab hbc
-  obtain ⟨B, hB0, hB⟩ := exists_size_bound hac hL hf
-  have hE : (0 : α) ≤ L * (c - a) := yield_product_keeps_sign_above_zero .weak hL (by constructive_linarith)
-  apply yield_equal_by_close_points_at_every_step
-  intro n ε hε
-  -- the left sums' step
-  obtain ⟨m0, hm0⟩ := halving_to_zero (fun j => L * (c - a) * boxWidth a c j)
-    (fun j => by simp only [boxWidth]; constructive_linarith) (ε / 6) (by constructive_linarith)
-  -- the grid that has an edge near b
-  obtain ⟨j0, hj0⟩ := halving_to_zero (fun j => (9 * (L * (c - a)) + 4 * B) * boxWidth a c j)
-    (fun j => by simp only [boxWidth]; constructive_linarith) (ε / 2) (by constructive_linarith)
-  have hw := boxWidth_nonneg hac j0
-  obtain ⟨k, hkc, hk1, hk2⟩ := exists_grid_edge_near hab hbc j0
-  -- b' = a + k·w, and the 2ʲ boxes split there into k and 2ʲ − k
-  have hab' : a ≤ a + (k : α) * boxWidth a c j0 := by
-    have : 0 ≤ (k : α) * boxWidth a c j0 :=
-      yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.natCast_nonneg (a := k)) hw
-    constructive_linarith
-  have hb'c : a + (k : α) * boxWidth a c j0 ≤ c := OrderedFieldFacts.le_trans hk1 hbc
-  have hcw := boxWidth_mul_count a c j0
-  have hall : ((boxCount j0 : Nat) : α) * boxWidth a c j0 = c - a := by
-    rw [show ((boxCount j0 : Nat) : α) * boxWidth a c j0 = boxWidth a c j0 * (boxCount j0 : α) by constructive_ring, hcw]
-  have hrest : ((boxCount j0 - k : Nat) : α) * boxWidth a c j0 = c - (a + (k : α) * boxWidth a c j0) := by
-    have hsum : ((boxCount j0 - k : Nat) : α) + (k : α) = (boxCount j0 : α) := by
-      rw [← OrderedFieldFacts.natCast_add, Nat.sub_add_cancel hkc]
-    have : ((boxCount j0 - k : Nat) : α) = (boxCount j0 : α) - (k : α) := by constructive_linarith
-    rw [this, show ((boxCount j0 : α) - (k : α)) * boxWidth a c j0 =
-      (boxCount j0 : α) * boxWidth a c j0 - (k : α) * boxWidth a c j0 by constructive_ring, hall]
-    constructive_ring
-  have hsplit : boxSum f a (boxWidth a c j0) (boxCount j0) = boxSum f a (boxWidth a c j0) k +
-      boxSum f (a + (k : α) * boxWidth a c j0) (boxWidth a c j0) (boxCount j0 - k) := by
-    rw [← boxSum_append, Nat.add_sub_cancel' hkc]
-  let N := n + m0
-  -- (1) the whole: the left sum at N is near the 2ʲ boxes
-  have n1 := leftSum_near_boxSum hac hL hf hw (boxCount j0) hall N
-  -- (2) the left part, on [a, b']
-  have n2 := leftSum_near_boxSum hab' hL (slopeBound_left hf hb'c) hw k (by constructive_ring) N
-  -- (3) the right part, on [b', c]
-  have n3 := leftSum_near_boxSum hb'c hL (slopeBound_right hf hab') hw (boxCount j0 - k) hrest N
-  -- (4), (5) moving b' to b
-  have mv1 := leftSum_move_ends (f := f) hL hf hB hw hab' hab OrderedFieldFacts.le_refl hb'c
-    OrderedFieldFacts.le_refl hbc ⟨by constructive_linarith, by constructive_linarith⟩
-    ⟨by constructive_linarith, by constructive_linarith⟩ N
-  have mv2 := leftSum_move_ends (f := f) hL hf hB hw hb'c hbc hab' OrderedFieldFacts.le_refl hab
-    OrderedFieldFacts.le_refl ⟨by constructive_linarith, by constructive_linarith⟩
-    ⟨by constructive_linarith, by constructive_linarith⟩ N
-  -- every error is at most L·(c − a)·(W + w), W the width at step N on [a, c]
-  have wl := boxWidth_le_of_shorter (a := a) hb'c N
-  have wr := boxWidth_le_of_later_start (c := c) hab' N
-  have hW := boxWidth_nonneg hac N
-  have hWl := boxWidth_nonneg hab' N
-  have hWr := boxWidth_nonneg hb'c N
-  have x1 : L * (a + (k : α) * boxWidth a c j0 - a) ≤ L * (c - a) :=
-    yield_product_monotone_in_one_input .weak .second (by constructive_linarith) hL
-  have x2 : L * (a + (k : α) * boxWidth a c j0 - a) * (boxWidth a (a + (k : α) * boxWidth a c j0) N + boxWidth a c j0) ≤
-      L * (c - a) * (boxWidth a (a + (k : α) * boxWidth a c j0) N + boxWidth a c j0) :=
-    yield_product_monotone_in_one_input .weak .first x1 (by constructive_linarith)
-  have x3 : L * (c - a) * (boxWidth a (a + (k : α) * boxWidth a c j0) N + boxWidth a c j0) ≤
-      L * (c - a) * (boxWidth a c N + boxWidth a c j0) :=
-    yield_product_monotone_in_one_input .weak .second (by constructive_linarith) hE
-  have y1 : L * (c - (a + (k : α) * boxWidth a c j0)) ≤ L * (c - a) :=
-    yield_product_monotone_in_one_input .weak .second (by constructive_linarith) hL
-  have y2 : L * (c - (a + (k : α) * boxWidth a c j0)) * (boxWidth (a + (k : α) * boxWidth a c j0) c N + boxWidth a c j0) ≤
-      L * (c - a) * (boxWidth (a + (k : α) * boxWidth a c j0) c N + boxWidth a c j0) :=
-    yield_product_monotone_in_one_input .weak .first y1 (by constructive_linarith)
-  have y3 : L * (c - a) * (boxWidth (a + (k : α) * boxWidth a c j0) c N + boxWidth a c j0) ≤
-      L * (c - a) * (boxWidth a c N + boxWidth a c j0) :=
-    yield_product_monotone_in_one_input .weak .second (by constructive_linarith) hE
-  have anti := boxWidth_anti hac (show m0 ≤ N from Nat.le_add_left m0 n)
-  have ma : L * (c - a) * boxWidth a c N ≤ L * (c - a) * boxWidth a c m0 :=
-    yield_product_monotone_in_one_input .weak .second anti hE
-  have e1 : boxWidth a c j0 * (2 * B + 3 * (L * (c - a))) + boxWidth a c j0 * (2 * B + 3 * (L * (c - a))) +
-      3 * (L * (c - a) * (boxWidth a c N + boxWidth a c j0)) =
-      (9 * (L * (c - a)) + 4 * B) * boxWidth a c j0 + 3 * (L * (c - a) * boxWidth a c N) := by constructive_ring
-  refine ⟨leftSum f a c N, leftSum f a b N + leftSum f b c N,
-    leftSum_holds hac hL hf (Nat.le_add_right n m0),
-    add_holds (leftSum_holds hab hL _ (Nat.le_add_right n m0)) (leftSum_holds hbc hL _ (Nat.le_add_right n m0)), ?_⟩
-  rw [hsplit] at n1
-  clear hB hw hkc hk1 hk2 hcw hall hrest hsplit wl wr hW hWl hWr x1 y1 anti hab' hb'c hE hB0 hε
-  -- the error terms as plain unknowns, so the last sum is linear in a few of them
-  generalize L * (a + (k : α) * boxWidth a c j0 - a) * (boxWidth a (a + (k : α) * boxWidth a c j0) N + boxWidth a c j0) = A at n2 x2
-  generalize L * (c - a) * (boxWidth a (a + (k : α) * boxWidth a c j0) N + boxWidth a c j0) = A' at x2 x3
-  generalize L * (c - (a + (k : α) * boxWidth a c j0)) * (boxWidth (a + (k : α) * boxWidth a c j0) c N + boxWidth a c j0) = C at n3 y2
-  generalize L * (c - a) * (boxWidth (a + (k : α) * boxWidth a c j0) c N + boxWidth a c j0) = C' at y2 y3
-  generalize L * (c - a) * (boxWidth a c N + boxWidth a c j0) = D at n1 x3 y3 e1
-  generalize boxWidth a c j0 * (2 * B + 3 * (L * (c - a))) = M at mv1 mv2 e1
-  generalize (9 * (L * (c - a)) + 4 * B) * boxWidth a c j0 = G at e1 hj0
-  generalize L * (c - a) * boxWidth a c N = H at e1 ma
-  generalize L * (c - a) * boxWidth a c m0 = H0 at ma hm0
-  constructor <;> constructive_linarith
+  let C := Layers.Curve.graph f hac hL hf
+  have area := fun {a' b' : α} (h1 : a ≤ a') (h2 : a' ≤ b') (h3 : b' ≤ c) (hf' : SlopeBound f a' b' L) =>
+    (C.part h1 h2 h3).area_under_equal_face (x := false) (fun _ => rfl) true hL hf'
+  apply BracketConstructiveReal.exact
+  rw [← BracketConstructiveReal.mk_add]
+  have whole := C.area_under_equal_face (x := false) (fun _ => rfl) true hL hf
+  have left := area OrderedFieldFacts.le_refl hab hbc (slopeBound_left hf hbc)
+  have right := area hab hbc OrderedFieldFacts.le_refl (slopeBound_right hf hab)
+  have start : BracketConstructiveReal.ofQ (f a * (c - a))
+      + BracketConstructiveReal.ofQ (f b - f a) * BracketConstructiveReal.ofQ (c - b)
+      = BracketConstructiveReal.ofQ (f a * (b - a)) + BracketConstructiveReal.ofQ (f b * (c - b)) := by
+    rw [← BracketConstructiveReal.ofQ_mul, ← BracketConstructiveReal.ofQ_add,
+      ← BracketConstructiveReal.ofQ_add]
+    exact congrArg _ (by constructive_ring)
+  rw [Layers.Curve.yield_record_equal_composition_of_records_split_at_point C hab hbc, Layers.LayerRecord.face_compose,
+    Layers.Curve.length_record, Layers.Curve.length_record] at whole
+  refine whole.trans (Eq.trans ?_ (congr (congrArg HAdd.hAdd left.symm) right.symm))
+  generalize (C.part OrderedFieldFacts.le_refl hab hbc).record.face true false = F1
+  generalize (C.part hab hbc OrderedFieldFacts.le_refl).record.face true false = F2
+  show BracketConstructiveReal.ofQ (f a * (c - a)) + (F1 + F2 + 1 * (BracketConstructiveReal.ofQ (f b - f a)
+      * BracketConstructiveReal.ofQ (c - b)))
+    = BracketConstructiveReal.ofQ (f a * (b - a)) + F1 + (BracketConstructiveReal.ofQ (f b * (c - b)) + F2)
+  generalize BracketConstructiveReal.ofQ (f a * (c - a)) = W, BracketConstructiveReal.ofQ (f b - f a) = U,
+    BracketConstructiveReal.ofQ (c - b) = V, BracketConstructiveReal.ofQ (f a * (b - a)) = X,
+    BracketConstructiveReal.ofQ (f b * (c - b)) = Y at start ⊢
+  calc W + (F1 + F2 + 1 * (U * V)) = (W + U * V) + (F1 + F2) := by constructive_ring
+    _ = X + F1 + (Y + F2) := by rw [start]; constructive_ring
 
 end Generic
 

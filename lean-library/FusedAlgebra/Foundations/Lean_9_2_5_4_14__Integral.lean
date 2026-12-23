@@ -23,7 +23,7 @@
 
 import FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
-import FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges
 
 namespace Moves.Limits.Integral
 
@@ -76,6 +76,17 @@ theorem boxWidth_anti {a b : α} (hab : a ≤ b) {n m : Nat} (h : n ≤ m) : box
 
 /-- **Left edge of box k at step n.** Plain words: start at a and step k box widths. Formal: a + k (b − a)/2ⁿ. -/
 def boxPoint (a b : α) (n k : Nat) : α := a + (k : α) * boxWidth a b n
+
+/-! The grid steps by one box width, from a to b. -/
+
+theorem _root_.Moves.Limits.BoxAreas.boxPoint_succ (a b : α) (n i : Nat) : boxPoint a b n (i + 1) = boxPoint a b n i + boxWidth a b n := by
+  simp only [boxPoint]; rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one]; constructive_ring
+
+theorem _root_.Moves.Limits.BoxAreas.boxPoint_zero (a b : α) (n : Nat) : boxPoint a b n 0 = a := by
+  simp only [boxPoint]; rw [Semiring.natCast_zero]; constructive_ring
+
+theorem _root_.Moves.Limits.BoxAreas.boxPoint_count (a b : α) (n : Nat) : boxPoint a b n (boxCount n) = b := by
+  have := boxWidth_mul_count a b n; simp only [boxPoint]; constructive_linarith
 
 /-- **Left sum at step n.** Plain words: add up width times height at each box's left edge.
     Formal: Σ_{k < 2ⁿ} w · f (a + k w), w = (b − a)/2ⁿ (a Riemann sum). -/
@@ -145,31 +156,21 @@ theorem leftSum_succ_close {f : α → α} {a b L : α} (hab : a ≤ b) (hf : Sl
     leftSum f a b (n + 1) - leftSum f a b n ≤ L * (b - a) * boxWidth a b n / 4 ∧
     leftSum f a b n - leftSum f a b (n + 1) ≤ L * (b - a) * boxWidth a b n / 4 := by
   have hw := boxWidth_nonneg hab n
-  have hc := boxWidth_mul_count a b n
   have hd : leftSum f a b (n + 1) - leftSum f a b n =
       rsum (fun k => (boxWidth a b n) / 2 * (f (boxPoint a b n k + (boxWidth a b n) / 2) - f (boxPoint a b n k))) (boxCount n) := by
     rw [leftSum_succ]; unfold leftSum; rw [← rsum_sub]
     apply rsum_congr; intro k _; (first | constructive_ring | constructive_linarith)
-  have hterm : ∀ k, k < boxCount n →
-      (boxWidth a b n) / 2 * (f (boxPoint a b n k + (boxWidth a b n) / 2) - f (boxPoint a b n k)) ≤ L * ((boxWidth a b n) / 2) * ((boxWidth a b n) / 2) ∧
-      -(L * ((boxWidth a b n) / 2) * ((boxWidth a b n) / 2)) ≤ (boxWidth a b n) / 2 * (f (boxPoint a b n k + (boxWidth a b n) / 2) - f (boxPoint a b n k)) := by
-    intro k hk
-    obtain ⟨h1, h2⟩ := box_inside hab n hk
-    have hw2 : (0 : α) ≤ (boxWidth a b n) / 2 := by (first | constructive_ring | constructive_linarith)
-    obtain ⟨s1, s2⟩ := hf (boxPoint a b n k) (boxPoint a b n k + (boxWidth a b n) / 2) h1 (by (first | constructive_ring | constructive_linarith)) (by (first | constructive_ring | constructive_linarith))
-    have m1 : (boxWidth a b n) / 2 * (f (boxPoint a b n k + (boxWidth a b n) / 2) - f (boxPoint a b n k)) ≤
-        (boxWidth a b n) / 2 * (L * (boxPoint a b n k + (boxWidth a b n) / 2 - boxPoint a b n k)) :=
-      yield_product_monotone_in_one_input .weak .second s1 hw2
-    have m2 : (boxWidth a b n) / 2 * (f (boxPoint a b n k) - f (boxPoint a b n k + (boxWidth a b n) / 2)) ≤
-        (boxWidth a b n) / 2 * (L * (boxPoint a b n k + (boxWidth a b n) / 2 - boxPoint a b n k)) :=
-      yield_product_monotone_in_one_input .weak .second s2 hw2
-    constructor <;> (first | constructive_ring | constructive_linarith)
-  have u := rsum_le _ (fun _ => L * ((boxWidth a b n) / 2) * ((boxWidth a b n) / 2)) (boxCount n) (fun k hk => (hterm k hk).1)
-  have l := rsum_le (fun _ => -(L * ((boxWidth a b n) / 2) * ((boxWidth a b n) / 2))) _ (boxCount n) (fun k hk => (hterm k hk).2)
-  rw [rsum_const] at u l
-  have e : (boxCount n : α) * (L * ((boxWidth a b n) / 2) * ((boxWidth a b n) / 2)) = L * (b - a) * (boxWidth a b n) / 4 := by
-    rw [← hc]; (first | constructive_ring | constructive_linarith)
-  constructor <;> (first | constructive_ring | constructive_linarith)
+  have r := Moves.Layers.rsum_within_total_rise
+    (c := fun k => (boxWidth a b n) / 2 * (f (boxPoint a b n k + (boxWidth a b n) / 2) - f (boxPoint a b n k)))
+    (V := fun k => L * boxWidth a b n / 4 * boxPoint a b n k) (m := boxCount n) fun k hk => by
+      obtain ⟨h1, h2⟩ := box_inside hab n hk
+      have s := hf (boxPoint a b n k) (boxPoint a b n k + (boxWidth a b n) / 2) h1 (by constructive_linarith) (by constructive_linarith)
+      have c := Moves.Layers.corner_in_box (show 0 ≤ boxWidth a b n / 2 by constructive_linarith)
+        (show -(L * (boxWidth a b n / 2)) ≤ _ ∧ _ ≤ L * (boxWidth a b n / 2) from ⟨by constructive_linarith, by constructive_linarith⟩ :
+          -(L * (boxWidth a b n / 2)) ≤ f (boxPoint a b n k + (boxWidth a b n) / 2) - f (boxPoint a b n k) ∧ _)
+      rw [BoxAreas.boxPoint_succ]; constructor <;> constructive_linarith
+  rw [BoxAreas.boxPoint_count, BoxAreas.boxPoint_zero, ← hd] at r
+  constructor <;> constructive_linarith
 
 /-- **Error bar at step n.** Plain words: how far the true area can be from the left sum, since the curve drifts at
     most L times a box width inside a box. Formal: L (b − a) w/2, w the box width. -/
@@ -213,6 +214,24 @@ theorem leftSum_holds {f : α → α} {a b L : α} (hab : a ≤ b) (hL : 0 ≤ L
   constructor <;> constructive_linarith
 
 
+/-- If F rises like f to second order, the left sum of f over 2ᵐ boxes is within M (b − a) w of F's whole rise. The
+    corners slid into one column (page 9.2.5.9.1.1, `rsum_within_total_rise`): each box's miss is at most M·w times its
+    width. -/
+theorem _root_.Moves.Limits.AreaLog.leftSum_near_rise {F f : α → α} {a b : α} (hab : a ≤ b) {M : α}
+    (hF : ∀ x y, a ≤ x → x ≤ y → y ≤ b →
+      F y - F x - f x * (y - x) ≤ M * (y - x) * (y - x) ∧ -(M * (y - x) * (y - x)) ≤ F y - F x - f x * (y - x))
+    (m : Nat) :
+    F b - F a - leftSum f a b m ≤ M * (b - a) * boxWidth a b m ∧
+      -(M * (b - a) * boxWidth a b m) ≤ F b - F a - leftSum f a b m := by
+  have hw := boxWidth_nonneg hab m
+  have r := Moves.Layers.rsum_within_total_rise (c := fun k => F (boxPoint a b m (k + 1)) - F (boxPoint a b m k) - boxWidth a b m * f (boxPoint a b m k))
+    (V := fun k => M * boxWidth a b m * boxPoint a b m k) (m := boxCount m) fun k hk => by
+      have i := box_inside hab m hk
+      have h := hF _ _ i.1 (show boxPoint a b m k ≤ boxPoint a b m k + boxWidth a b m by constructive_linarith) i.2
+      rw [BoxAreas.boxPoint_succ]; constructor <;> constructive_linarith
+  rw [rsum_sub, rsum_telescope (fun k => F (boxPoint a b m k)), BoxAreas.boxPoint_count, BoxAreas.boxPoint_zero] at r
+  unfold leftSum; constructor <;> constructive_linarith
+
 /-- **The fraction-curve setting of yield area equal by antiderivative** (one antiderivative F for one fraction curve;
     the move itself, for curves whose heights are numbers, is `NumberCurves.yield_area_equal_by_antiderivative`)
     (Brennan's move review, Dec 14, 2026: "Merge them").
@@ -238,44 +257,10 @@ theorem yield_area_equal_by_antiderivative_of_fraction_curve {f : α → α} {a 
     intro j; simp only [boxWidth]; (first | constructive_ring | constructive_linarith)
   obtain ⟨m0, hm0⟩ := halving_to_zero (fun j => M * (b - a) * boxWidth a b j) hhalf ε hε
   refine ⟨leftSum f a b (n + m0), F b - F a, leftSum_holds hab hL hf (by constructive_linarith), ofRat_holds _ _, ?_⟩
-  -- the gap between the left sum and F's rise, box by box
-  have hw := boxWidth_nonneg hab (n + m0)
-  have hc := boxWidth_mul_count a b (n + m0)
-  have hwm := boxWidth_anti hab (show m0 ≤ n + m0 by constructive_linarith)
-  have hrise : F b - F a = rsum (fun k => F (boxPoint a b (n + m0) (k + 1)) - F (boxPoint a b (n + m0) k))
-      (boxCount (n + m0)) := by
-    have hcb : (boxCount (n + m0) : α) * boxWidth a b (n + m0) = b - a := by
-      rw [← hc]; constructive_ring
-    rw [rsum_telescope (fun k => F (boxPoint a b (n + m0) k))]
-    simp only [boxPoint]
-    rw [hcb, Semiring.natCast_zero, show a + (b - a) = b by constructive_ring,
-      show a + 0 * boxWidth a b (n + m0) = a by constructive_ring]
-  have hgap : F b - F a - leftSum f a b (n + m0) = rsum (fun k => F (boxPoint a b (n + m0) k + boxWidth a b (n + m0)) -
-      F (boxPoint a b (n + m0) k) - f (boxPoint a b (n + m0) k) * boxWidth a b (n + m0)) (boxCount (n + m0)) := by
-    rw [hrise]; unfold leftSum; rw [← rsum_sub]
-    apply rsum_congr; intro k _; simp only [boxPoint]
-    rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one, show a + ((k : α) + 1) * boxWidth a b (n + m0) =
-      a + (k : α) * boxWidth a b (n + m0) + boxWidth a b (n + m0) by constructive_ring]
-    constructive_ring
-  have hterm : ∀ k, k < boxCount (n + m0) →
-      F (boxPoint a b (n + m0) k + boxWidth a b (n + m0)) - F (boxPoint a b (n + m0) k) -
-        f (boxPoint a b (n + m0) k) * boxWidth a b (n + m0) ≤ M * boxWidth a b (n + m0) * boxWidth a b (n + m0) ∧
-      -(M * boxWidth a b (n + m0) * boxWidth a b (n + m0)) ≤ F (boxPoint a b (n + m0) k + boxWidth a b (n + m0)) -
-        F (boxPoint a b (n + m0) k) - f (boxPoint a b (n + m0) k) * boxWidth a b (n + m0) := by
-    intro k hk
-    obtain ⟨h1, h2⟩ := box_inside hab (n + m0) hk
-    have := hF (boxPoint a b (n + m0) k) (boxPoint a b (n + m0) k + boxWidth a b (n + m0)) h1 (by (first | constructive_ring | constructive_linarith)) h2
-    simp only [show ∀ u v : α, u + v - u = v from fun u v => by (first | constructive_ring | constructive_linarith)] at this
-    exact this
-  have u := rsum_le _ (fun _ => M * boxWidth a b (n + m0) * boxWidth a b (n + m0)) _ (fun k hk => (hterm k hk).1)
-  have l := rsum_le (fun _ => -(M * boxWidth a b (n + m0) * boxWidth a b (n + m0))) _ _ (fun k hk => (hterm k hk).2)
-  rw [rsum_const] at u l
-  have e : (boxCount (n + m0) : α) * (M * boxWidth a b (n + m0) * boxWidth a b (n + m0)) =
-      M * (b - a) * boxWidth a b (n + m0) := by rw [← hc]; (first | constructive_ring | constructive_linarith)
-  have hMba : 0 ≤ M * (b - a) := yield_product_keeps_sign_above_zero .weak hM (show (0 : α) ≤ b - a by (first | constructive_ring | constructive_linarith))
-  have hmono : M * (b - a) * boxWidth a b (n + m0) ≤ M * (b - a) * boxWidth a b m0 :=
-    yield_product_monotone_in_one_input .weak .second hwm hMba
-  constructor <;> (first | constructive_ring | constructive_linarith)
+  have near := AreaLog.leftSum_near_rise hab hF (n + m0)
+  have hmono := OrderedFieldFacts.mul_le_mul_of_nonneg_left (boxWidth_anti hab (Nat.le_add_left m0 n))
+    (OrderedFieldFacts.mul_nonneg hM (show 0 ≤ b - a by constructive_linarith))
+  constructor <;> constructive_linarith
 
 /-! ## First checks -/
 
