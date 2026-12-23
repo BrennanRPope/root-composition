@@ -31,7 +31,7 @@ move, **yield partial sum at most geometric series by termwise bound**. Status: 
 
 | Piece | Lean | What it is |
 |---|---|---|
-| The move | `yield_partial_sum_at_most_geometric_series_by_termwise_bound` (candidate) | t k ≤ c·rᵏ with r < 1 gives ∑_{k<m} t k + c·rᵐ/(1 − r) ≤ c/(1 − r) for every m |
+| The recipe (was the move `yield_partial_sum_at_most_geometric_series_by_termwise_bound`) | yield chain bound by stepwise bound at dial 0 (`rsum_le`) with step limits c·rᵏ, then the geometric total `rsum_geometric`: | t k ≤ c·rᵏ with r < 1 gives ∑_{k<m} t k + c·rᵐ/(1 − r) ≤ c/(1 − r) for every m |
 | Floor and ceiling | `log_between_two_terms_and_geometric_cap` | for every fraction y ≥ 1: 2z + 2z³/3 ≤ log y ≤ 2z + (2z³/3)/(1 − z²) |
 | The Stirling step | `stirling_step` | for every n ≥ 1: 2z(1 + z²/3) ≤ log(1 + 1/n) ≤ 2z(1 + 1/(12n) − 1/(12(n + 1))), z = 1/(2n + 1) |
 | Helpers | `atSum_le_cap`, `tail_ge_two_terms`, `atSum_mono`, `zOf_step`, `step_pos` | the series under its cap, the geometric tail above two terms, z at y = 1 + 1/n |

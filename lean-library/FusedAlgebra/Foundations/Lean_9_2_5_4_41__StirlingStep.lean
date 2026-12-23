@@ -51,36 +51,6 @@ open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
-/-- **yield partial sum at most geometric series by termwise bound** (candidate move, query level).
-
-    Interface: takes terms t, a scale c and a ratio r with 0 ≤ r < 1, and t k ≤ c·rᵏ for every k; returns, for
-    every m, (t 0 + ⋯ + t (m − 1)) + c·rᵐ/(1 − r) ≤ c/(1 − r).
-
-    Layman's: if each term is at most the matching term of a geometric series, the sum of the first m terms, plus
-    what the geometric series still has to add after them, is at most the whole geometric series.
-
-    Formal: for t : ℕ → ℚ and c, r : ℚ with 0 ≤ r < 1 and t k ≤ c·rᵏ for all k,
-    ∑_{k<m} t k + c·rᵐ·(1 − r)⁻¹ ≤ c·(1 − r)⁻¹ for all m.
-
-    Familiar terms: the comparison test with a geometric series; a geometric majorant.
-    Standard terms: comparison test (analysis); geometric series bound (Mathlib `geom_sum_Ico_le_of_lt_one` with
-    `Finset.sum_le_sum`); a geometric error bound on a truncated series (numerical analysis, engineering). -/
-theorem yield_partial_sum_at_most_geometric_series_by_termwise_bound (t : Nat → α) (c r : α) (hr1 : r < 1)
-    (ht : ∀ k, t k ≤ c * r ^ k) : ∀ m, rsum t m + c * r ^ m * (1 - r)⁻¹ ≤ c * (1 - r)⁻¹
-  | 0 => by
-    show 0 + c * r ^ 0 * (1 - r)⁻¹ ≤ c * (1 - r)⁻¹
-    rw [OrderedFieldFacts.pow_zero]; exact OrderedFieldFacts.le_of_eq (by constructive_ring)
-  | m + 1 => by
-    have ih := yield_partial_sum_at_most_geometric_series_by_termwise_bound t c r hr1 ht m
-    have hw : (1 - r) * (1 - r)⁻¹ = 1 :=
-      OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
-    have e : c * r ^ m + c * r ^ (m + 1) * (1 - r)⁻¹ = c * r ^ m * (1 - r)⁻¹ := by
-      rw [OrderedFieldFacts.pow_succ]
-      exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (-(c * r ^ m)) hw (by constructive_ring)
-    have := ht m
-    simp only [rsum]
-    constructive_linarith
-
 end Generic
 section GenericNumber1
 open Lean.Grind
@@ -143,8 +113,24 @@ theorem atSum_le_cap {z : α} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
   cases m with
   | zero => show (0 : α) ≤ _; exact OrderedFieldFacts.add_nonneg (by constructive_linarith) (OrderedFieldFacts.mul_nonneg hc hw)
   | succ m =>
-    have g := yield_partial_sum_at_most_geometric_series_by_termwise_bound (fun k => atTerm z (k + 1))
-      (2 * z * (z * z) * 3⁻¹) (z * z) hz1 (atTerm_succ_le hz) m
+    -- The recipe for a sum under a geometric series: yield chain bound by stepwise bound at dial 0 (`rsum_le`), step
+    -- limits c·rᵏ, then the geometric total (`rsum_geometric`), which leaves the tail c·rᵐ/(1 − r).
+    have hw1 : (1 - z * z) * (1 - z * z)⁻¹ = 1 :=
+      OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
+    have hcmp := rsum_le (fun k => atTerm z (k + 1)) (fun k => 2 * z * (z * z) * 3⁻¹ * (z * z) ^ k) m
+      (fun k _ => atTerm_succ_le hz k)
+    have hgeo : rsum (fun k => (z * z) ^ k) m = (1 - (z * z) ^ m) * (1 - z * z)⁻¹ := by
+      calc rsum (fun k => (z * z) ^ k) m
+          = rsum (fun k => (z * z) ^ k) m * ((1 - z * z) * (1 - z * z)⁻¹) := by rw [hw1]; constructive_ring
+        _ = ((1 - z * z) * rsum (fun k => (z * z) ^ k) m) * (1 - z * z)⁻¹ := by constructive_ring
+        _ = (1 - (z * z) ^ m) * (1 - z * z)⁻¹ := by rw [rsum_geometric]
+    have g : rsum (fun k => atTerm z (k + 1)) m + 2 * z * (z * z) * 3⁻¹ * (z * z) ^ m * (1 - z * z)⁻¹
+        ≤ 2 * z * (z * z) * 3⁻¹ * (1 - z * z)⁻¹ := by
+      rw [rsum_mul (2 * z * (z * z) * 3⁻¹) (fun k => (z * z) ^ k) m, hgeo] at hcmp
+      have e : 2 * z * (z * z) * 3⁻¹ * ((1 - (z * z) ^ m) * (1 - z * z)⁻¹)
+          + 2 * z * (z * z) * 3⁻¹ * (z * z) ^ m * (1 - z * z)⁻¹ = 2 * z * (z * z) * 3⁻¹ * (1 - z * z)⁻¹ := by
+        constructive_ring
+      constructive_linarith
     have hrest : 0 ≤ 2 * z * (z * z) * 3⁻¹ * (z * z) ^ m * (1 - z * z)⁻¹ :=
       OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hc (OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg z))) hw
     have shift : ∀ m, atSum z (m + 1) = atTerm z 0 + rsum (fun k => atTerm z (k + 1)) m := fun m => by

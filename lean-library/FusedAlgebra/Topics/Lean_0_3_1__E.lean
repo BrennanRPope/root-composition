@@ -43,6 +43,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 
 namespace CircleOp.E
 
@@ -200,6 +201,26 @@ def rsum (f : Nat → α) : Nat → α
   | 0 => 0
   | m + 1 => rsum f m + f m
 
+/-- **The geometric total**: (1 − x)·(1 + x + ⋯ + x^(m−1)) = 1 − x^m. Plain words: a run of powers, times one minus
+    the ratio, folds to one minus the next power. Shape: each power x^k cut by (1 − x) leaves x^k − x^(k+1), and the
+    pieces telescope. The one proof of this fact (`geom_mul` on page 7.1.1 reads it). -/
+theorem rsum_geometric (x : α) (m : Nat) : (1 - x) * rsum (fun k => x ^ k) m = 1 - x ^ m := by
+  induction m with
+  | zero => show (1 - x) * 0 = 1 - x ^ 0; rw [Lean.Grind.Semiring.pow_zero]; constructive_ring
+  | succ m ih =>
+    show (1 - x) * (rsum (fun k => x ^ k) m + x ^ m) = 1 - x ^ (m + 1)
+    rw [Lean.Grind.Semiring.pow_succ]; constructive_arith
+
+/-- A sum over 0, …, m − 1 is the chain on dial 0 (plain adding) of the same values, so the moves on chains read
+    sums. -/
+theorem chain_zero_range_eq_rsum (f : Nat → α) : ∀ m, Moves.Borrowed.chain 0 ((List.range m).map f) = rsum f m
+  | 0 => rfl
+  | m + 1 => by
+    rw [List.range_succ, List.map_append, Moves.Borrowed.fold_append, chain_zero_range_eq_rsum f m]
+    simp only [List.map_cons, List.map_nil, Moves.Borrowed.chain]
+    show circK 0 (rsum f m) (circK 0 (f m) 0) = rsum f m + f m
+    unfold circK; constructive_ring
+
 theorem rsum_add (f g : Nat → α) : ∀ m, rsum (fun k => f k + g k) m = rsum f m + rsum g m
   | 0 => by show (0 : α) = 0 + 0; constructive_ring
   | m + 1 => by
@@ -309,13 +330,17 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
 
 attribute [local instance] OrderedFieldFacts.decEqOfDecLE
 
-theorem rsum_le (f g : Nat → α) : ∀ m, (∀ k, k < m → f k ≤ g k) → rsum f m ≤ rsum g m
-  | 0, _ => OrderedFieldFacts.le_refl
-  | m + 1, h => by
-    show rsum f m + f m ≤ rsum g m + g m
-    have := rsum_le f g m (fun k hk => h k (by constructive_linarith))
-    have := h m (by constructive_linarith)
-    constructive_linarith
+/-- Termwise bounds add up: if f k ≤ g k for every k < m, the sum of f is at most the sum of g. This is yield chain bound
+    by stepwise bound at dial 0, read on sums (`chain_zero_range_eq_rsum`); the dial-0 slopes are all 1. -/
+theorem rsum_le (f g : Nat → α) (m : Nat) (h : ∀ k, k < m → f k ≤ g k) : rsum f m ≤ rsum g m := by
+  have b := Moves.Borrowed.yield_chain_bound_by_stepwise_bound (0 : α) ((List.range m).map (fun k => (f k, g k)))
+    (fun p hp => by
+      obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hp
+      exact ⟨h k (List.mem_range.mp hk), by constructive_linarith, by constructive_linarith⟩)
+  have e1 : ((List.range m).map (fun k => (f k, g k))).map Prod.fst = (List.range m).map f := by rw [List.map_map]; rfl
+  have e2 : ((List.range m).map (fun k => (f k, g k))).map Prod.snd = (List.range m).map g := by rw [List.map_map]; rfl
+  rw [e1, e2, chain_zero_range_eq_rsum, chain_zero_range_eq_rsum] at b
+  exact b
 
 theorem rsum_nonneg (f : Nat → α) : ∀ m, (∀ k, k < m → 0 ≤ f k) → 0 ≤ rsum f m
   | 0, _ => OrderedFieldFacts.le_refl

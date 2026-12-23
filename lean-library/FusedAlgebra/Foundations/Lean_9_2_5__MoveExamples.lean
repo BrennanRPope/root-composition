@@ -167,8 +167,20 @@ example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
 example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.slope * c, f.slope) := view_as_homogeneous_coordinates_solve f c
 
 -- move: yield composition monotone in both inputs | query | candidate | Moves.Borrowed.yield_composition_monotone_in_both_inputs
+-- Setting: a nonnegative dial with nonnegative inputs, where both slopes are at least 1.
 example (k a₁ a₂ b₁ b₂ : Moves.Fraction) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
-    circK k a₁ b₁ ≤ circK k a₂ b₂ := yield_composition_monotone_in_both_inputs hk ha hb h₁ h₂
+    circK k a₁ b₁ ≤ circK k a₂ b₂ :=
+  yield_composition_monotone_in_both_inputs
+    (by have : 0 ≤ k * a₁ := yield_product_keeps_sign_above_zero .weak hk ha; constructive_linarith)
+    (by have : 0 ≤ k * b₂ := yield_product_keeps_sign_above_zero .weak hk (show 0 ≤ b₂ by constructive_linarith)
+        constructive_linarith)
+    h₁ h₂
+
+-- move: yield chain bound by stepwise bound | query | candidate | Moves.Borrowed.yield_chain_bound_by_stepwise_bound, Moves.Borrowed.chain_slope_nonneg
+-- Example (setting: dial 1, compounding): up to one tenth, then up to one fifth, is at most 0.32 in all.
+example : chain (1 : Moves.Fraction) ([((1 : Moves.Fraction) / 20, (1 : Moves.Fraction) / 10), (1 / 10, 1 / 5)].map Prod.fst)
+    ≤ chain 1 ([((1 : Moves.Fraction) / 20, (1 : Moves.Fraction) / 10), (1 / 10, 1 / 5)].map Prod.snd) :=
+  yield_chain_bound_by_stepwise_bound 1 _ (by decide +kernel)
 
 -- move: invariant derivative | query | candidate | Moves.InvariantDerivative.invariant_derivative_equal_slope_times_derivative, Moves.InvariantDerivative.invariant_derivative_commutes_with_composition, def:invariant_derivative
 example (p : List Int) (a : Int) :
@@ -611,11 +623,6 @@ example := Moves.Limits.GammaHalfSquare.yield_limit_of_squares_equal_square_of_l
 -- Example (setting: the bell e^(−u²)): its area out to infinity, squared, is π/4, so Γ(1/2)² = π.
 example := Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi (α := Moves.Fraction)
 
--- move: yield partial sum at most geometric series by termwise bound | query | candidate | Moves.Limits.StirlingStep.yield_partial_sum_at_most_geometric_series_by_termwise_bound
--- Example (setting: log's atanh series past its first term, each 1/(2k + 1) rounded up to 1/3): Robbins' Stirling step,
--- (n + ½)·log(1 + 1/n) − 1 between 1/(3(2n + 1)²) and 1/(12n) − 1/(12(n + 1)), here at n = 1.
-example := Moves.Limits.StirlingStep.stirling_step (α := Moves.Fraction) 1 (by decide)
-
 -- move: yield bound across many steps by telescoping step bounds | query | candidate | Moves.Limits.StirlingRemainder.yield_bound_across_many_steps_by_telescoping_step_bounds, def:Moves.LineSide.boundsStep
 -- Example (setting: the Stirling gaps d(n) = log n! − (n + ½)·log n + n, above side, ceiling staircase 1/(12n)):
 -- over any run of steps, d(n) ≤ d(n + m) + (1/(12n) − 1/(12(n + m))); here n = 1, m = 3.
@@ -629,11 +636,6 @@ example := Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_sq
 -- Example (setting: G(s) = 1 + s², whose rate is 2s): the reciprocal 1/(1 + s²) has rate −2s/(1 + s²)², the rule behind the
 -- half-angle walk of the quarter circle; here its use on the angle rate 2/(1 + s²).
 example := Moves.Limits.WallisSinePowers.close_halfAngleRate (α := Moves.Fraction)
-
--- move: yield power sum monotone in argument for nonnegative coefficients | query | candidate | Moves.Limits.SinhOverArgument.yield_power_sum_monotone_in_argument_for_nonnegative_coefficients
--- Example (setting: coefficients (1 − (−1)^(k+1))/(k+1)!, the series of sinh z / z): the power sum rises with z,
--- which is rung 5 of the Lee–Yang bound ladder, y · sinh x ≤ x · sinh y.
-example := @Moves.Limits.SinhOverArgument.odd_part_cross_le
 
 -- move: yield area to infinity within dominating area to infinity | query | candidate | Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
 -- Example (setting: the remainder of Watson's lemma, held by the error curve K·t^(λ+N−1)·e^(−xt)): its area out to

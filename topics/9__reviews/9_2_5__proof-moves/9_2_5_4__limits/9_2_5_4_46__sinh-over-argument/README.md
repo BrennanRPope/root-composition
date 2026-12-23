@@ -28,7 +28,7 @@ core Lean only, no `sorry`, no real-number type.
 
 | Piece | Lean | What it is |
 |---|---|---|
-| The move | `yield_power_sum_monotone_in_argument_for_nonnegative_coefficients` (candidate) | a k ≥ 0 and 0 ≤ x ≤ y ⇒ Σ a k·xᵏ ≤ Σ a k·yᵏ, every partial sum |
+| The recipe (was the move `yield_power_sum_monotone_in_argument_for_nonnegative_coefficients`) | yield chain bound by stepwise bound at dial 0 (`rsum_le`), steps a_k·xᵏ under limits a_k·yᵏ: | a k ≥ 0 and 0 ≤ x ≤ y ⇒ Σ a k·xᵏ ≤ Σ a k·yᵏ, every partial sum |
 | Odd coefficients | `oddCoeff`, `oddCoeff_nonneg` | (1 − (−1)ʲ)/j!, which is at or above 0 |
 | The odd part | `expTerm_sub_neg`, `expSum_sub_neg` | expSum z (N + 1) − expSum (−z) (N + 1) = z · Σ_{k<N} oddCoeff (k + 1)·zᵏ |
 | Partial sums | `odd_part_cross_le` | y · (odd part at x) ≤ x · (odd part at y) |

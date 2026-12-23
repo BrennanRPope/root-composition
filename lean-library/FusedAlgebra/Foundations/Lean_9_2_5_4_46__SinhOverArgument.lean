@@ -7,9 +7,10 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle
 of what you have walked over rises too. In series form, sinh z / z = 1 + z²/3! + z⁴/5! + …: every coefficient
 is at or above 0, so every term grows with z, and so does the sum.
 
-**Moves.** One candidate move does the work, `yield_power_sum_monotone_in_argument_for_nonnegative_coefficients`
-(a power sum with coefficients at or above 0 rises with its argument on z ≥ 0). The rest is bookkeeping that the
-library already has: the odd part of exp's series is z times a power sum with coefficients at or above 0
+**Moves.** One candidate move does the work, yield chain bound by stepwise bound, at dial 0 on sums (`rsum_le`):
+a power sum with coefficients at or above 0 rises with its argument on z ≥ 0, because each step a_k·xᵏ is at most
+a_k·yᵏ (`yield_product_monotone_in_one_input` with `pow_between`). The rest is bookkeeping that the library already
+has: the odd part of exp's series is z times a power sum with coefficients at or above 0
 (`expTerm_mul`, `expTerm_neg`), partial sums sit inside the exp brackets (`expSum_holds_in_exp`), and two brackets
 compare once some point of one sits under some point of the other at every step (`le_of_points`).
 
@@ -27,18 +28,6 @@ open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
   [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
-
-/-- **yield power sum monotone in argument for nonnegative coefficients** (candidate move).
-
-    Layman's: a sum a₀ + a₁z + a₂z² + … whose coefficients are all at or above 0 can only grow as z grows
-    (for z at or above 0): each term is a coefficient times a power, and every power grows.
-    Formal: for `a k ≥ 0` and `0 ≤ x ≤ y`, `Σ_{k<N} a k · xᵏ ≤ Σ_{k<N} a k · yᵏ` for every N.
-    Standard terms: absolutely monotone function (Bernstein); power series with nonnegative coefficients.
-    Example: the series of sinh z / z, which is how page 9.2.5.4.46 shows it rises. -/
-theorem yield_power_sum_monotone_in_argument_for_nonnegative_coefficients (a : Nat → α)
-    (ha : ∀ k, 0 ≤ a k) {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (N : Nat) :
-    rsum (fun k => a k * x ^ k) N ≤ rsum (fun k => a k * y ^ k) N :=
-  rsum_le _ _ N fun k _ => yield_product_monotone_in_one_input .weak .second (pow_between hx hxy k).2 (ha k)
 
 /-- The odd coefficients of exp: (1 − (−1)ʲ)/j!, which is 2/j! for odd j and 0 for even j. -/
 def oddCoeff (j : Nat) : α := (1 - (-1) ^ j) * expTerm (1 : α) j
@@ -70,8 +59,11 @@ theorem expSum_sub_neg (z : α) (N : Nat) :
 theorem odd_part_cross_le {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (N : Nat) :
     y * (expSum x (N + 1) - expSum (-x) (N + 1)) ≤ x * (expSum y (N + 1) - expSum (-y) (N + 1)) := by
   rw [expSum_sub_neg, expSum_sub_neg]
-  have hm := yield_power_sum_monotone_in_argument_for_nonnegative_coefficients (fun k => oddCoeff (k + 1))
-    (fun k => oddCoeff_nonneg (k + 1)) hx hxy N
+  -- The recipe for a power sum with coefficients at or above 0: yield chain bound by stepwise bound at dial 0
+  -- (`rsum_le`), each step a_k·xᵏ under its limit a_k·yᵏ.
+  have hm : rsum (fun k => oddCoeff (k + 1) * x ^ k) N ≤ rsum (fun k => oddCoeff (k + 1) * y ^ k) N :=
+    rsum_le _ _ N fun k _ =>
+      yield_product_monotone_in_one_input .weak .second (pow_between hx hxy k).2 (oddCoeff_nonneg (k + 1))
   have hxy0 : 0 ≤ x * y := yield_product_keeps_sign_above_zero .weak hx (OrderedFieldFacts.le_trans hx hxy)
   have := yield_product_monotone_in_one_input .weak .second hm hxy0
   simp only [ProductInput.withFactor] at this

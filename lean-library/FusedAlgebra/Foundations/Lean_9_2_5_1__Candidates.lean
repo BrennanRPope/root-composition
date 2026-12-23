@@ -224,17 +224,76 @@ theorem yield_probabilistic_sum_stays_in_unit_interval : Guarded (-1 : K) (fun a
 
 -- `guard_chance`: same statement as `Moves.Borrowed.yield_probabilistic_sum_stays_in_unit_interval`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- **yield_composition_monotone_in_both_inputs** (was bracket): on a dial k ≥ 0, with values ≥ 0, composition keeps order, so a row [a₁, a₂] composed with a row
-    [b₁, b₂] lands in [a₁ ∘ b₁, a₂ ∘ b₂]: one row stands for a whole range.
-    Plain words: On a nonnegative dial, with nonnegative numbers, making either input bigger makes the composite bigger, so one row of ranges stands for a whole range of answers.
-    Formal: for 0 ≤ k, 0 ≤ a₁ ≤ a₂ and 0 ≤ b₁ ≤ b₂: circK k a₁ b₁ ≤ circK k a₂ b₂.
-  -/
-theorem yield_composition_monotone_in_both_inputs {k a₁ a₂ b₁ b₂ : K} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
-    circK k a₁ b₁ ≤ circK k a₂ b₂ := by
-  have s1 : a₁ * b₁ ≤ a₁ * b₂ := yield_product_monotone_in_one_input .weak .second h₂ ha
-  have s2 : a₁ * b₂ ≤ a₂ * b₂ := yield_product_monotone_in_one_input .weak .first h₁ (by constructive_linarith)
-  have s3 : k * (a₁ * b₁) ≤ k * (a₂ * b₂) := yield_product_monotone_in_one_input .weak .second (by constructive_linarith) hk
-  unfold circK; constructive_linarith
+/-- **yield_composition_monotone_in_both_inputs** (was bracket): composition keeps order wherever the slopes it uses are
+    not negative, so a row [a₁, a₂] composed with a row [b₁, b₂] lands in [a₁ ∘ b₁, a₂ ∘ b₂]: one row stands for a whole
+    range.
+    Plain words: making either input bigger makes the composite bigger, as long as the operation's slope 1 + k·x is not
+    negative at the inputs it multiplies by. On a nonnegative dial with nonnegative numbers that always holds.
+    Formal: for a₁ ≤ a₂, b₁ ≤ b₂, 0 ≤ 1 + k·a₁ and 0 ≤ 1 + k·b₂: circK k a₁ b₁ ≤ circK k a₂ b₂, on every dial k, with
+    no split on the sign of k, from a₂ ∘ b₂ − a₁ ∘ b₁ = (a₂ − a₁)(1 + k·b₂) + (b₂ − b₁)(1 + k·a₁).
+    Shape: a ∘ b is the line of a applied to b, with slope 1 + k·a; a line whose stretch is not negative keeps order.
+    Settings: 0 ≤ k with nonnegative inputs (the first form of this move, both slopes at least 1); a chance on dial −1
+    (inputs at most 1); the bound for a chain of steps (yield chain bound by stepwise bound) calls it once per step. -/
+theorem yield_composition_monotone_in_both_inputs {k a₁ a₂ b₁ b₂ : K} (ha : 0 ≤ 1 + k * a₁) (hb : 0 ≤ 1 + k * b₂)
+    (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) : circK k a₁ b₁ ≤ circK k a₂ b₂ := by
+  have s1 : 0 ≤ (a₂ - a₁) * (1 + k * b₂) :=
+    yield_product_keeps_sign_above_zero .weak (by constructive_linarith) hb
+  have s2 : 0 ≤ (b₂ - b₁) * (1 + k * a₁) :=
+    yield_product_keeps_sign_above_zero .weak (by constructive_linarith) ha
+  have e : circK k a₂ b₂ - circK k a₁ b₁ = (a₂ - a₁) * (1 + k * b₂) + (b₂ - b₁) * (1 + k * a₁) := by
+    unfold circK; constructive_ring
+  constructive_linarith
+
+/-- The slope of a chain is the product of its links' slopes, so it is not negative when none of theirs is:
+    0 ≤ 1 + k·xᵢ for every link gives 0 ≤ 1 + k·(chain k l). -/
+theorem chain_slope_nonneg (k : K) : ∀ l : List K, (∀ x ∈ l, 0 ≤ 1 + k * x) → 0 ≤ 1 + k * chain k l
+  | [], _ => by show (0 : K) ≤ 1 + k * 0; constructive_linarith
+  | a :: l, h => by
+    have ha := h a (List.mem_cons_self ..)
+    have hl := chain_slope_nonneg k l (fun x hx => h x (List.mem_cons_of_mem a hx))
+    have e : 1 + k * circK k a (chain k l) = (1 + k * a) * (1 + k * chain k l) := by unfold circK; constructive_ring
+    show 0 ≤ 1 + k * circK k a (chain k l)
+    rw [e]; exact yield_product_keeps_sign_above_zero .weak ha hl
+
+/-- **yield chain bound by stepwise bound** (candidate move, query level; a flow move).
+    Plain words: if every step is at most its limit, the chain of the steps is at most the chain of the limits, on any
+    dial, as long as no step or limit makes the operation's slope negative.
+    Formal: for a list of pairs (xᵢ, yᵢ) with xᵢ ≤ yᵢ, 0 ≤ 1 + k·xᵢ and 0 ≤ 1 + k·yᵢ:
+    chain k [x₁, …, xₙ] ≤ chain k [y₁, …, yₙ]. The dial k is a parameter; k = 0 is plain adding.
+    A flow move: one induction along the list, calling yield composition monotone in both inputs at each step (the
+    running chain replaced by its bound, then the step by its limit) and `chain_slope_nonneg` for the limits' chain.
+    Shape: each step is a line with a stretch that is not negative, and such a line keeps order.
+    Familiar terms: at k = 0, a telescoping sum of step bounds (the sum of the steps is at most the sum of their
+    bounds); at k = 1, compounding growth (up to 10 percent, then up to 20 percent, is at most 32 percent in all);
+    at k = −1, chances of either event (each at most its bound, the chance of any at most the bound's).
+    Standard terms: comparison of sums (`Finset.sum_le_sum`) and of products (`Finset.prod_le_prod`) in Mathlib;
+    compound growth bounds (finance).
+    On sums: the dial-0 form for a sum over 0, …, m − 1 is `CircleOp.E.rsum_le`, which reads this move through
+    `chain_zero_range_eq_rsum`.
+    Recipes (special cases kept here, not as moves of their own):
+    - A sum under a geometric series: dial 0, step limits c·rᵏ with 0 ≤ r < 1, then the geometric total
+      (`CircleOp.E.rsum_geometric`): the first m terms plus the tail c·rᵐ/(1 − r) are at most c/(1 − r). Familiar
+      terms: the comparison test with a geometric series, a geometric majorant. Used for the Stirling step,
+      page 9.2.5.4.41 (`atSum_le_cap`). Was the move yield partial sum at most geometric series by termwise bound.
+    - A power sum with coefficients at or above 0 rises with its argument: dial 0, steps a_k·xᵏ, limits a_k·yᵏ, for
+      every a_k ≥ 0 and 0 ≤ x ≤ y, each step from yield product monotone in one input with `pow_between`. Familiar
+      terms: a power series with nonnegative coefficients, an absolutely monotone function. Used for sinh z / z,
+      page 9.2.5.4.46 (`odd_part_cross_le`). Was the move yield power sum monotone in argument for nonnegative
+      coefficients.
+    Was: yield bound across many steps by telescoping step bounds (made general over the dial on review, Dec 22, 2026).
+    That move's bracket-number form keeps its own name for now: bracket numbers are not an ordered field, so it is not
+    a setting of this one (page 9.2.5.4.42). -/
+theorem yield_chain_bound_by_stepwise_bound (k : K) : ∀ l : List (K × K),
+    (∀ p ∈ l, p.1 ≤ p.2 ∧ 0 ≤ 1 + k * p.1 ∧ 0 ≤ 1 + k * p.2) → chain k (l.map Prod.fst) ≤ chain k (l.map Prod.snd)
+  | [], _ => OrderedFieldFacts.le_refl
+  | p :: l, h => by
+    have ⟨hp, hp1, _⟩ := h p (List.mem_cons_self ..)
+    have hl := fun q (hq : q ∈ l) => h q (List.mem_cons_of_mem p hq)
+    have ih := yield_chain_bound_by_stepwise_bound k l hl
+    have hc := chain_slope_nonneg k (l.map Prod.snd) (fun y hy => by
+      obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hy; exact (hl q hq).2.2)
+    show circK k p.1 (chain k (l.map Prod.fst)) ≤ circK k p.2 (chain k (l.map Prod.snd))
+    exact yield_composition_monotone_in_both_inputs hp1 hc hp ih
 
 -- `bracket`: same statement as `Moves.Borrowed.yield_composition_monotone_in_both_inputs`, kept there (one proof per fact, Dec 17, 2026).
 

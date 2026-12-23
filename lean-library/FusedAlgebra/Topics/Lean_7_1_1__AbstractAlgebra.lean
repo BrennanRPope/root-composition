@@ -29,6 +29,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
+import FusedAlgebra.Topics.Lean_0_3_1__E
 
 namespace AbstractAlgebra
 open CircleOp
@@ -172,14 +173,10 @@ section Radical
 variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- The geometric sum 1 + x + … + x^(m−1). -/
-def geom (x : R) : Nat → R
-  | 0 => 0
-  | m + 1 => geom x m + x ^ m
+def geom (x : R) (m : Nat) : R := CircleOp.E.rsum (fun k => x ^ k) m
 
-theorem geom_mul (x : R) (m : Nat) : (1 - x) * geom x m = 1 - x ^ m := by
-  induction m with
-  | zero => simp only [geom]; rw [Lean.Grind.Semiring.pow_zero]; constructive_ring
-  | succ m ih => simp only [geom]; rw [Lean.Grind.Semiring.pow_succ]; constructive_arith
+/-- The geometric total, read from its one proof (`CircleOp.E.rsum_geometric`). -/
+theorem geom_mul (x : R) (m : Nat) : (1 - x) * geom x m = 1 - x ^ m := CircleOp.E.rsum_geometric x m
 
 /-- If kᵐ = 0, every a has a ◯[k]-inverse, namely −a·(1 − ka + (ka)² − …).
     This is why a nilpotent ideal sits inside the Jacobson radical. -/
