@@ -436,12 +436,9 @@ end Levels
 section LevelsOnDials
 variable {R : Type} [CommSemiring R]
 
-/-- The aggregate of a chain is the fold of the operation with 0 at the start. -/
-theorem foldr_circK_eq_aggregate (k : R) (l : List R) : l.foldr (circK k) 0 = (chain k l).aggregate := rfl
-
 /-- On the operation itself the bag level holds on every dial: composing any record is the aggregate of its parts. -/
-theorem eval_circK_eq_aggregate (k : R) (t : CompositionTree R) : t.eval (circK k) = (chain k t.leaves).aggregate := by
-  rw [eval_eq_foldr_leaves (circK k) 0 (circK_assoc k) (zero_compose k) (circK_zero k) t, foldr_circK_eq_aggregate]
+theorem eval_circK_eq_aggregate (k : R) (t : CompositionTree R) : t.eval (circK k) = (chain k t.leaves).aggregate :=
+  eval_eq_foldr_leaves (circK k) 0 (circK_assoc k) (zero_compose k) (circK_zero k) t
 
 /-- And any branch comes out on every dial: the record's value is its rest composed with the branch. -/
 theorem eval_circK_fill (k : R) (h : CompositionHole R) (s : CompositionTree R) :
@@ -694,8 +691,7 @@ theorem wordValue_circK_eq_of_cancelEquiv {R : Type} [CommRing R] (k : R) (f : G
 
 /-- On dial k the aggregate of a word is the aggregate of the chain of its letters' values. -/
 theorem wordValue_circK_eq_aggregate {R : Type} [CommSemiring R] (k : R) (f undo : G → R) (w : List (G × Bool)) :
-    wordValue (circK k) 0 f undo w = (chain k (w.map (letterValue f undo))).aggregate :=
-  foldr_circK_eq_aggregate k _
+    wordValue (circK k) 0 f undo w = (chain k (w.map (letterValue f undo))).aggregate := rfl
 
 end Words
 

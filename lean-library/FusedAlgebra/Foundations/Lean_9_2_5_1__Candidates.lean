@@ -82,7 +82,8 @@ theorem guard_fold {k : R} {P : R → Prop} (h : Guarded k P) (l : List R) (hl :
     Plain words: if something is true of slopes and multiplying keeps it true, composing keeps it true too, because
     composing multiplies slopes.
     Formal: S 1, and S x and S y giving S (x·y), give: "S holds of the slope 1 + k·a" is kept by ∘ₖ, on every dial k.
-    Settings: a slope off zero (`guard_off_wall`), above zero (`guard_pos_slope`), not negative (`aggregate_slope_nonneg`).
+    Settings: a slope off zero (`guard_off_wall`), above zero (`guard_pos_slope`), not negative (S is `P.nonneg`).
+    With `guard_fold` each one holds of a whole chain's aggregate.
     Standard terms: the preimage of a submonoid under a monoid homomorphism is a submonoid (algebra; Mathlib
     `Submonoid.comap`).
     Was: guard_slope (renamed on review, Dec 23, 2026). -/
@@ -218,11 +219,6 @@ theorem yield_composition_monotone_in_both_inputs {k a₁ a₂ b₁ b₂ : R} (h
   have e : circK k a₂ b₂ - circK k a₁ b₁ = (a₂ - a₁) * (1 + k * b₂) + (b₂ - b₁) * (1 + k * a₁) := by
     unfold circK; constructive_ring
   rw [e]; exact P.add (P.mul h₁ hb) (P.mul h₂ ha)
-
-/-- The slope of an aggregate is the product of its links' slopes, so it is not negative when none of theirs is:
-    1 + k·xᵢ not negative for every link gives 1 + k·(the aggregate) not negative. -/
-theorem aggregate_slope_nonneg (k : R) (l : List R) (h : ∀ x ∈ l, P.nonneg (1 + k * x)) : P.nonneg (1 + k * (chain k l).aggregate) :=
-  guard_fold (yield_slope_property_preserved_by_composition k P.nonneg P.one fun _ _ => P.mul) l h
 
 /-- **boundWithNonnegativeSlope**: a goes with a' when a is at most a' and neither slope is negative. Composition keeps it, by
     yield composition monotone in both inputs, so yield aggregate relation by stepwise relation carries it along a chain.
@@ -428,10 +424,6 @@ abbrev zip (k : R) (l l' : List R) : List R := List.zipWith (circK k) l l'
 /-- **scan** is `List.scanl` with the operation: the running aggregates, 0 first (winding as accumulated turning). -/
 abbrev scan (k : R) (l : List R) : List R := List.scanl (circK k) 0 l
 
-/-- fold is the aggregate of the chain.
-    Not an RCL move: the move fold was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.prod`, `List.foldr`. -/
-theorem fold_is_aggregate (k : R) (l : List R) : fold k l = (chain k l).aggregate := rfl
-
 /-- **map through a fold**: a map that carries composition on dial k to composition on dial k′, and 0 to 0, goes
     through the whole fold. The lift (to lines) and every camera move that keeps composition are of this kind.
     Not an RCL move: the move map was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `map_list_prod`. -/
@@ -442,17 +434,13 @@ theorem map_fold {k k' : R} (f : R → R) (hf : ∀ a b, f (circK k a b) = circK
     that passes has it.
     Not an RCL move: the move filter was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.filter`. -/
 theorem filter_guard {k : R} {P : R → Prop} (h : Guarded k P) (p : R → Bool) (l : List R)
-    (hl : ∀ a ∈ l, p a = true → P a) : P (fold k (filter p l)) := by
-  rw [fold_is_aggregate]
-  exact guard_fold h _ fun a ha => by
-    have := List.mem_filter.mp ha
-    exact hl a this.1 this.2
+    (hl : ∀ a ∈ l, p a = true → P a) : P (fold k (filter p l)) :=
+  guard_fold h (filter p l) fun a ha => hl a (List.mem_filter.mp ha).1 (List.mem_filter.mp ha).2
 
 /-- **zip** as a move: fold the zip, or fold each list and compose.
     Not an RCL move: the move zip was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.zipWith`. -/
 theorem zip_fold' (k : R) (l l' : List R) (h : l.length = l'.length) :
-    fold k (zip k l l') = circK k (fold k l) (fold k l') := by
-  rw [fold_is_aggregate, fold_is_aggregate, fold_is_aggregate]; exact zip_fold k l l' h
+    fold k (zip k l l') = circK k (fold k l) (fold k l') := zip_fold k l l' h
 
 /-- **scan under a guard**: every running aggregate has a guarded property, if every item has it.
     Not an RCL move: the move scan was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.scanl`. -/
@@ -549,13 +537,15 @@ theorem yield_zero_product_property_of_aggregate {k : R} (hz : ∀ x y : R, x * 
     Not an RCL move: the move cut was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.prod_append` (core Lean). -/
 theorem cut (k : R) (n : Nat) (l : List R) :
     fold k l = circK k (fold k (l.take n)) (fold k (l.drop n)) := by
-  rw [fold_is_aggregate, fold_is_aggregate, fold_is_aggregate, ← fold_append, List.take_append_drop]
+  show _ = circK k (chain k (l.take n)).aggregate (chain k (l.drop n)).aggregate
+  rw [← fold_append, List.take_append_drop]
 
 /-- **cut where a test first fails** (TakeWhile and SkipWhile): the aggregate of the pieces up to the first
     one that fails, composed with the aggregate from there on. -/
 theorem cut_while (k : R) (p : R → Bool) (l : List R) :
     fold k l = circK k (fold k (l.takeWhile p)) (fold k (l.dropWhile p)) := by
-  rw [fold_is_aggregate, fold_is_aggregate, fold_is_aggregate, ← fold_append, List.takeWhile_append_dropWhile]
+  show _ = circK k (chain k (l.takeWhile p)).aggregate (chain k (l.dropWhile p)).aggregate
+  rw [← fold_append, List.takeWhile_append_dropWhile]
 
 example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
   (yield_zero_product_property_of_aggregate (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩

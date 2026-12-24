@@ -204,7 +204,7 @@ example (k a₁ a₂ b₁ b₂ : Moves.Fraction) (hk : 0 ≤ k) (ha : 0 ≤ a₁
       (show (0 : Moves.Fraction) ≤ a₂ - a₁ by constructive_linarith) (show (0 : Moves.Fraction) ≤ b₂ - b₁ by constructive_linarith)
   constructive_linarith
 
--- move: yield aggregate bound by stepwise bound | query | candidate | Moves.Borrowed.yield_aggregate_bound_by_stepwise_bound, Moves.Borrowed.aggregate_slope_nonneg
+-- move: yield aggregate bound by stepwise bound | query | candidate | Moves.Borrowed.yield_aggregate_bound_by_stepwise_bound
 -- Example (setting: fractions, dial 1, compounding): up to one tenth, then up to one fifth, is at most 0.32 in all.
 example : (0 : Moves.Fraction) ≤ (chain 1 ([((1 : Moves.Fraction) / 20, (1 : Moves.Fraction) / 10), (1 / 10, 1 / 5)].map Prod.snd)).aggregate
     - (chain 1 ([((1 : Moves.Fraction) / 20, (1 : Moves.Fraction) / 10), (1 / 10, 1 / 5)].map Prod.fst)).aggregate :=

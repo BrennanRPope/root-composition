@@ -226,7 +226,6 @@ FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.eval_fill_of_assoc	prope
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.eval_fill_of_comm	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.finalize_aggregateState_pair	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.flipLetter_flipLetter	
-FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.foldr_circK_eq_aggregate	
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.hollowLoop_not_shrinkable	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.hollowLoop_shrinks_when_filled	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.letterValue_cancel	propext
@@ -340,7 +339,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled_one_
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled_uniform	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.aggregate_range_eq_unroll	propext
-FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.aggregate_slope_nonneg	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.decline_none	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.decline_some	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.fuse	propext, Quot.sound
@@ -367,7 +365,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.zip_fold	propex
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.cut	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.cut_while	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.filter_guard	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.fold_is_aggregate	
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.foldr_or_iff	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.map_fold	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.probe	propext, Quot.sound
