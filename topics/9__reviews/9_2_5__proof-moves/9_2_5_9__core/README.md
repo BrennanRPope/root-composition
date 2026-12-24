@@ -15,14 +15,14 @@ names are the maintainer's to settle. Parent: [9.2.5 Proof moves](../README.md).
 [`Lean_9_2_5_9__ChainMoves.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_9__ChainMoves.lean), with
 the chain itself in [`Lean_0_1__Base.lean`](../../../../lean-library/FusedAlgebra/Lean_0_1__Base.lean).
 
-![Below, the expression language: composition, undo, affine map, pieces, limit, and the chain built from compositions. Above, resting on the chain: regroup, carry and collapse](figures/core.png)
+![Below, the expression language: composition, undo, affine map, pieces, limit, and a chain of links with its aggregate read off it. Above, resting on the chain: regroup, carry and collapse](figures/core.png)
 
 ## The expression language: what you can build
 
 | Expression | In a formula | Lean | Its fields and parts |
 |---|---|---|---|
 | **composition** | a ∘ₖ b = a + b + k·a·b | `circK k a b` | the dial k |
-| **chain** | x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ, and 0 for the empty list | `chain k l` | the dial k, the list of links |
+| **chain** | x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ, each link still there | `chain k l` | `operation`, `identity`, `links`, read as `aggregate` |
 | **undo** | the b with a ∘ₖ b = 0 | `InvertibleOnDial k a` | `inverse` |
 | **affine map** | y = (1 + k·a)·x + a | `view_as_affine_map k a` | `Aff.slope`, `Aff.b` (the intercept) |
 | **pieces** | a list cut by a yes-or-no test or a key, and glued back | `partition_into_level_sets`, `restrict_to_cover`, `glue_pieces` | `Piece.patch`, `Piece.localSection` |
@@ -30,13 +30,37 @@ the chain itself in [`Lean_0_1__Base.lean`](../../../../lean-library/FusedAlgebr
 | **limit reached outward** | a run of numbers with a shrinking bound on what is left | `OutwardAreas` | `area`, `tail`, `settle` |
 | **layer record** | a ∘ₖ b with directions kept apart, along a chain of steps | `LayerRecord`, `chainOfSteps` ([9.2.5.9.1](9_2_5_9_1__area/README.md)) | `entry`, read as `length`, `face`, `box` |
 | **placed record** | a layer record with the place its walk starts from | `PlacedRecord` ([9.2.5.9.1.2](9_2_5_9_1__area/9_2_5_9_1_2__recomposition/README.md)) | `start`, `record`, read as `stop`, `fromZero` |
-| **compatible relation** | a pairing that composing keeps | `CompatibleRelation` | `rel`, `identity`, `composition` |
+| **compatible relation** | a pairing that composing keeps | `CompositionCompatibleRelation` | `rel`, `identity`, `composition` |
 
-**One word for an aggregate: chain.** A sum, a running product, a power and the chance of any of several events are one
-expression, read on different dials. The older names stay where proofs use them, and each has a one-line bridge to
-the chain:
+**A chain is not its aggregate.** Three words, one meaning each:
 
-| Older name | Is the chain | Bridge |
+- A **chain** is links composed in order, x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ, with each link still there.
+- The **aggregate** is the one number you get by composing them all.
+- A **sum** is the aggregate on dial 0.
+
+On dial 4 the chain 2, 12 and the chain 5, 5 have the same aggregate, 110, and they are different chains: the aggregate has
+forgotten the links. So a chain is an object with fields, and the aggregate is read off it the way a slope is read off an
+affine map:
+
+```lean
+structure Chain (A : Type) where
+  operation : A → A → A
+  identity : A
+  links : List A
+
+def Chain.aggregate {A : Type} (c : Chain A) : A := c.links.foldr c.operation c.identity
+
+abbrev chain (k : R) (l : List R) : Chain R := ⟨circK k, 0, l⟩
+```
+
+The operation is a field too, so the same two words cover every place the language composes a list: numbers on a dial,
+affine maps, the pairs that carry two dials ([0.1.9](../../../0__trunk/0_1_9__aggregate/README.md)) and layer records
+([9.2.5.9.1](9_2_5_9_1__area/README.md)).
+
+A sum, a running product, a power and the chance of any of several events are all aggregates, on different dials. The older
+names stay where proofs use them, and each has a one-line bridge:
+
+| Older name | Is the aggregate | Bridge |
 |---|---|---|
 | `sumL`, `rsum` (plain sums) | on dial 0 | `chain_zero_eq_sumL`, `chain_zero_range_eq_rsum` |
 | `foldCirc` | on dial 1 | `chain_one_eq_foldCirc` |
@@ -44,18 +68,22 @@ the chain:
 | `unroll` (the first n of a stream) | of the first n values | `chain_range_eq_unroll` |
 | `foldW`, `dfold`, `mall` and other copies in topic files | on the same dial | the section "Copies of the chain" in `Lean_9_2_5__MovesBridges.lean` |
 
+**The step that missed.** The first version put the operation and its identity in the chain's type and kept only the links
+as a field. It read well and failed in use: on dial 0, a proof that rewrites 0 to something else also rewrote the type of
+the chain, and Lean refused it. With the operation and the identity as fields, the same proofs go through.
+
 ## The proof language: what is true of a chain
 
 | Working name | Move | Says | SQL picture |
 |---|---|---|---|
-| **regroup** | yield chain equal by regrouped composition | cut, reorder or nest the chain any way you like: the total is the same | `GROUP BY`, then total the subtotals |
-| **carry** | yield chain relation by stepwise relation | true of every link and kept by one composition: true of the whole chain | push a function or a test through `SUM` |
+| **regroup** | yield chain equal by regrouped composition | cut, reorder or nest the chain any way you like: the aggregate is the same | `GROUP BY`, then aggregate the group results |
+| **carry** | yield chain relation by stepwise relation | true of every link and kept by one composition: true of the aggregate | push a function or a test through an aggregate |
 | **collapse** | yield end equal start composed with chain of steps | steps from place to place compose to one step, from the first place to the last | `SUM(x − LAG(x))` is last minus first |
 
 All three hold on every dial. Carry is the walk along the list, and it uses no property of the operation at all, not even
-that brackets don't matter. Regroup is a flow: it reorders, then calls carry with the relation "is the total of this
-list". Collapse needs no undo, because the steps are given and not worked out by taking places apart. Its **closed-loop
-reading** (`chain_eq_of_closed_loop`) says that a correction which ends where it began changes nothing round a loop.
+that brackets don't matter. Regroup is a flow: it reorders, then calls carry with the relation "is the aggregate of
+this list" (`aggregateOfList`). Collapse needs no undo, because the steps are given and not worked out by taking places apart. Its **closed-loop
+reading** (`yield_chain_equal_by_closed_loop_of_corrections`) says that a correction which ends where it began changes nothing round a loop.
 
 The other core moves are about the expressions beside the chain: one composition and its affine map, a limit, and pieces.
 [Page 9.2.5](../README.md#every-move-its-use-count-and-an-example-generated) lists them, and sorts every move into four lists:
@@ -70,8 +98,8 @@ The sorting lives in [docs/move-labels.tsv](../../../../docs/move-labels.tsv), a
 
 ## One proof, before and after
 
-*Yield chain bound by stepwise bound* says that if every step is at most its limit, the chain of the steps is at most the
-chain of the limits. Before, it walked the list itself, and called a second fact that walked the list again:
+*Yield chain bound by stepwise bound* says that if every step is at most its limit, the steps compose to at most what
+the limits compose to. Before, it walked the list itself, and called a second fact that walked the list again:
 
 ```lean
 theorem yield_chain_bound_by_stepwise_bound (k : R) : ∀ l : List (R × R), … → …
@@ -91,16 +119,17 @@ theorem yield_chain_bound_by_stepwise_bound (k : R) : ∀ l : List (R × R), …
 After, the relation is named once, with the reason one composition keeps it, and the proof is one call of carry:
 
 ```lean
-def boundOnDial (k : R) : CompatibleRelation (circK k) 0 (circK k) 0 where
+def boundWithNonnegativeSlope (k : R) : CompositionCompatibleRelation (circK k) 0 (circK k) 0 where
   rel a a' := P.nonneg (a' - a) ∧ P.nonneg (1 + k * a) ∧ P.nonneg (1 + k * a')
   identity := …      -- 0 is at most 0, and its slope is 1
   composition h h' := …      -- yield composition monotone in both inputs, and slopes multiply
 
 theorem yield_chain_bound_by_stepwise_bound … :=
-  (yield_chain_relation_by_stepwise_relation (boundOnDial P k) Prod.fst Prod.snd l h).1
+  (yield_chain_relation_by_stepwise_relation (boundWithNonnegativeSlope P k) Prod.fst Prod.snd l h).1
 ```
 
-The statement, the name and every proof that calls it are unchanged. The two winding-number proofs (pages
+The first listing is the proof as it stood, when `chain` still named the number; the statement now says `aggregate`. What it
+proves, its name and every proof that calls it are unchanged. The two winding-number proofs (pages
 [9.2.5.1](../9_2_5_1__borrowed-operations/README.md) and [9.2.5.2](../9_2_5_2__showcase/README.md)) shortened the same way:
 each redid the closed-loop argument by hand, and now each calls it.
 
@@ -116,9 +145,9 @@ whatever the record left out is what an integral leaves open.
 
 ## What didn't fit, or didn't get better
 
-- **Plain sums keep their own word in long proofs.** Moving the many `rsum` lines onto `chain` would add a rewrite to each
+- **Plain sums keep their own word in long proofs.** Moving the many `rsum` lines onto the aggregate would add a rewrite to each
   and make them longer. The facts under `rsum` (adding, scaling, telescoping) read the core instead.
-- **Area monotone in curve** is carry in idea, but its proof reads worse once the sum is rewritten as a chain first, so its
+- **Area monotone in curve** is carry in idea, but its proof reads worse once the sum is rewritten as an aggregate first, so its
   steps stay as they were.
 - **The weighted average and the alternating sum** run along their own kinds of list (pairs of weights and values; signs
   that flip), and **the affine map of a power** is a two-line induction already. Each could become a chain with a relation of
@@ -131,8 +160,8 @@ to carry (the property "stays in [0, 1]") rather than a call of it.
 
 ## Assumptions
 
-- `CompatibleRelation` asks for two operations with starting values and nothing more. Carry uses only the definition of
-  a chain.
+- `CompositionCompatibleRelation` asks for two operations with starting values and nothing more. Carry uses only the definition of
+  the aggregate.
 - Regroup and collapse assume a commutative semiring in the sense of core Lean's `Lean.Grind.CommSemiring`: adding and
   multiplying, no subtraction, no order.
 - The closed-loop reading assumes in addition that the first place has an undo, given as a hypothesis.
@@ -150,13 +179,17 @@ to carry (the property "stays in [0, 1]") rather than a call of it.
 
 ## Next steps
 
+- **Names that still say chain.** Several moves and helper facts say chain in their names where the statement is about the
+  aggregate, *yield chain equal by regrouped composition* among them. Renaming them is the maintainer's to settle.
+- **Two walks that could be one.** `CompositionCompatibleRelation.fold` walks any two chains, and carry is the same walk with a
+  chain on dial k on one side. Now that both sides are chains, carry could be stated for any two and the other retired.
 - **Limits.** `OutwardAreas` is a run of numbers with a shrinking error bound, and no curve appears in it, so it could be
   named as the limit it is, with the area out to infinity as a recipe.
 - **Word order.** "Yield area equal by antiderivative" and "yield equal area by substitution" put the same words in two
   orders. One sweep could settle one order, and use lower and upper everywhere.
 - **Camera or query.** That column of the register is typed by hand and disagrees with the name's prefix in places. It could
   be worked out from the prefix.
-- **Copies of the chain.** The copies in topic files are bridged. Replacing them with `chain` itself would remove a small
+- **Copies of the chain.** The copies in topic files are bridged. Replacing them with the aggregate itself would remove a small
   definition from each file.
 - **The data model.** The four lists could become columns of the moves table in
   [docs/data-model](../../../../docs/data-model/README.md).

@@ -93,6 +93,10 @@ within each group last. Changes to the axioms and core results have their own lo
   [move-labels.tsv](move-labels.tsv) says which. The core is on
   [page 9.2.5.9](../topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/README.md). Reason: one list holding all four kinds
   read as a collection of parts, and a reader could not see which few moves the rest are built from.
+- **A chain is not its aggregate** (Dec 24, 2026). A chain is links composed in order, each link still there. Its
+  aggregate is the one result of composing them, and a sum is the aggregate on dial 0. In Lean the chain is a structure
+  with fields `operation`, `identity` and `links`, and `aggregate` is read off it. Reason: one word had covered both, and
+  many different chains have the same aggregate, so a statement about one is not a statement about the other.
 - **Candidate moves** (Dec 11, 2026). One-off proof tricks are recorded as candidates with a use count and promoted
   only once a real proof uses them. Reason: promotions are hard to reverse, so the move set is kept clean.
 - **Proof index** (Dec 11, 2026). [PROOF-INDEX.md](PROOF-INDEX.md) lists every known theorem the repo proves, so none is

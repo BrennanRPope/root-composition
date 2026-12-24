@@ -82,7 +82,7 @@ window is already worked out.
 The slope *at a point* is not a field either. A record holds totals, so a window gives its average slope, and the point's
 slope is what short windows close in on.
 
-**Does composing areas need new expression language?** No: the corner total and every layer are the dial-0 chain (the
+**Does composing areas need new expression language?** No: the corner total and every layer are the dial-0 aggregate (the
 aggregate) of products the record already makes.
 
 ### What the record needs

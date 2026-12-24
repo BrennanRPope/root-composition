@@ -71,7 +71,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | optimiser rewrites | equal queries: reassociate and reorder joins | **regroup**, **swap**, **collapse**, `constructive_ac` | have |
 | recursive query | join a row with itself n times | **climb**, **flatten** | have |
 | GROUP BY | split rows into groups by a key, then add up each group | the expansion by layers: a ∘ b ∘ c = a + b + c + k·(ab + bc + ca) + k²·abc, grouped by how many elements each product uses | yes: the open three-way expansion `dial_three` |
-| window SUM | a running total in order | same as scan | yes |
+| window SUM | a running aggregate in order | same as scan | yes |
 | CHECK constraint | a rule every row must keep | a property closed under compose: off the wall (slope ≠ 0), slope > 0, a chance in [0, 1] | yes: one closure theorem in place of a check in each proof |
 | interval rows | one row stands for a whole range of values | "for all p" as finitely many rows plus one symbolic step (the hybrid plan from the call) | maybe: needs exact interval arithmetic over fractions |
 | UNION / EXCEPT | set union and difference | the cube and inclusion–exclusion ([0.1.2](../../../0__trunk/0_1_2__boolean-lattice/README.md)); dial −1 is the chance of a union | have |
@@ -117,7 +117,7 @@ Brennan, Dec 10, 2026, on these two: "Try those two in Lean". Both work. The fil
 [`Lean_9_2_5_1__GroupByCross.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__GroupByCross.lean),
 core Lean, no `sorry`.
 
-**GROUP BY.** `chain k l` is the big composition a₁ ∘ … ∘ aₙ (a fold), `esymm l j` is the sum of the products of
+**GROUP BY.** `(chain k l).aggregate` is the one number a₁ ∘ … ∘ aₙ, `esymm l j` is the sum of the products of
 the j-element sub-lists, and `layers k l n` is e₁ + k·e₂ + … + k^(n−1)·eₙ.
 
 - `yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials`: every chain, of any length, is its layers. One theorem in place of one per length.
@@ -508,7 +508,7 @@ point, GROUP BY by layer (section above), and list flattening (`unnest`, dropped
 **Standard names.** Level set, fiber, preimage (mathematics); foliation and cross-section (geometry);
 `WHERE`, `GROUP BY`, `UNION` (SQL); split-apply-combine and map-reduce (computing); small multiples (graphics);
 restriction, gluing, sheaf (Leray 1946, Cartan, Grothendieck); Cavalieri's principle and Fubini's theorem for
-totals by slices; conjugation (cut, act, put back) for the act-in-the-middle shape.
+aggregates by slices; conjugation (cut, act, put back) for the act-in-the-middle shape.
 
 ## Assumptions
 
@@ -523,7 +523,7 @@ totals by slices; conjugation (cut, act, put back) for the act-in-the-middle sha
 - Rounds 4 and 5 (splines; alternatives to Three.js) are surveys, and the gains are judgements, except hull, push and bisect, which are built: hull over the fractions (any weights at least zero; the Bézier form for the quadratic curve only), push over the whole numbers with angles read on a p-step circle and the quarter-turn condition on every pushed step as a hypothesis, bisect for samples at whole-number steps (the continuous intermediate value theorem is not proved; it needs real numbers). Degree elevation is a standard Bézier fact, not proved here. The names are from the libraries' documented APIs as known, not re-read line by line.
 - Round 6 (the sheaf pattern): the covers are finite lists of patches given as yes-or-no tests, not open sets of a
   topology; gluing takes the first piece that holds a point, so it is well defined without assuming agreement, and
-  agreement is a hypothesis only of `yield_glued_whole_agrees_with_every_piece`. The totals fact needs the levels
+  agreement is a hypothesis only of `yield_glued_whole_agrees_with_every_piece`. The aggregate fact needs the levels
   distinct and covering every key; it uses classical logic (`Classical.choice`) through list lemmas.
 - The three families were read from what they are known for (standard library functions, SQL clauses, shader
   built-ins); no one language's documentation was quoted.
@@ -539,8 +539,8 @@ totals by slices; conjugation (cut, act, put back) for the act-in-the-middle sha
 - **Known (rounds 4 and 5).** The convex hull property, degree elevation, the hodograph and de Casteljau's algorithm are standard (Farin, Curves and Surfaces for CAGD); positivity by Bernstein coefficients is a known certificate in verified computation. The argument principle, the intermediate value theorem, Rouché's theorem, Minkowski sums and stereographic projection are textbook. That a quadratic Bézier's control polygon is "two lines" bounding the curve is known; the maintainer's call picture is that fact.
 - **Known (built from rounds 4 and 5).** Hull is the convex hull property of Bernstein weights; push is the winding number of zᵐ∘γ being m times that of γ, in a discrete form; bisect is the discrete intermediate value theorem and binary search. Proving them in core Lean and naming them as moves is ours.
 - **Known (round 6).** Restriction and gluing are the sheaf axioms (Leray 1946; Cartan; Grothendieck), on finite
-  covers here; level sets and fibers are textbook; totals by slices are Cavalieri's principle and Fubini's theorem,
-  and in finite form Mathlib's `Finset.sum_fiberwise`. Split-apply-combine is Wickham (2011). Stating the totals fact
+  covers here; level sets and fibers are textbook; aggregates by slices are Cavalieri's principle and Fubini's theorem,
+  and in finite form Mathlib's `Finset.sum_fiberwise`. Split-apply-combine is Wickham (2011). Stating the aggregate fact
   for the big composition on any dial k (sums at k = 0, products after the lift) is a reframing.
 - **Reframing.** Lining each of them up with a move of the operation, and asking which would shorten proofs here.
 - **Tried in Lean, also known.** ∏(1 + k·aᵢ) = Σ kʲ·eⱼ is the generating function of the elementary symmetric

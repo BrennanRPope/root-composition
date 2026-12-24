@@ -47,15 +47,15 @@ aggregate, this page). Nothing here adds a second operation.
    runs over; the per-group numbers are what it returns; how to group (the GROUP BY key) and, when q ≠ 1, the order
    are the aggregate's own structure, not dials.
 
-2. **The aggregate (panel 2).** On dial k alone the aggregate is already in the library as `chain`: fold ∘ₖ down the
-   list. The second dial d brings a division, (a + b + k·ab)/(1 − d·ab). Done step by step that division can hit
+2. **The aggregate (panel 2).** On dial k alone the aggregate is already in the library, `(chain k l).aggregate`: fold ∘ₖ
+   down the list. The second dial d brings a division, (a + b + k·ab)/(1 − d·ab). Done step by step that division can hit
    zero partway. The fix is the one SQL uses for AVG: carry a small state and divide only at the end. Here the state
    is a pair. Each element x enters as 1 + x·ε in the number system with ε² = k·ε − d (the one the two dials pick),
    the pairs are multiplied, and the value is the second number over the first, once.
-   - Multiplying pairs groups any way and ignores order, so the list can be split anywhere, each part totalled on
-     its own and the totals combined (map-reduce; the GROUP BY rollup).
+   - Multiplying pairs groups any way and ignores order, so the list can be split anywhere, each part composed on
+     its own and the results composed (map-reduce; the GROUP BY rollup).
    - On d = 0 the first number stays 1 the whole way: the running value is the answer and there is no division
-     (`chain`, exactly). In SQL's words the aggregate is distributive on d = 0 and algebraic on d ≠ 0.
+     (`(chain k l).aggregate`, exactly). In SQL's words the aggregate is distributive on d = 0 and algebraic on d ≠ 0.
    - The pair's norm re² + k·re·im + d·im² is the product of each element's generator 1 + k·x + d·x².
 
 3. **A pole on the way (panel 3).** On (k, d) = (0, 1) the operation is the tangent addition rule and the pair is a
@@ -71,7 +71,7 @@ aggregate, this page). Nothing here adds a second operation.
    merged dial either: they are one definition with a slot at each grain, as a WHERE and a HAVING can share an
    expression and still hold different values.
 
-5. **The undo slides the window.** Taking the first element back out of a dial-k total is one composition with its
+5. **The undo slides the window.** Taking the first element back out of a dial-k aggregate is one composition with its
    undo (`differenceOnDial_chain_cons`): SQL's moving-aggregate step for window functions.
 
 ## Each operation beside its picture
@@ -145,8 +145,8 @@ order and grouping are choices.
   tree carries order and brackets the value doesn't depend on, and those are what limited him: the bag is the
   lighter record that frees them.
 - **The undo is a shortcut, not the method.** With the record, what is left is always the fold of what is left.
-  The undo only saves that refold when you keep totals alone, and it needs the part removed to be off the wall
-  (`chain_rest_eq_differenceOnDial`). At the wall the total forgets the rest entirely, yet the bag still has it
+  The undo only saves that refold when you keep aggregates alone, and it needs the part removed to be off the wall
+  (`chain_rest_eq_differenceOnDial`). At the wall the aggregate forgets the rest entirely, yet the bag still has it
   (checks 20, 21).
 - **This is the aggregate's grain.** The aggregate reads exactly its record: a bag on every (k, d) law
   (`aggregateState_perm`, `aggregateState_of_perm_append`), a list once the order matters (SQL's ordered-set
@@ -173,22 +173,23 @@ The grid is then a set of theorems, one for each law the dials make true:
 | list | ∘ groups | fold the parts in order; brackets drop out | before ∘ branch ∘ after: an end comes off with one undo on its side, a middle part is fixed by its neighbours | `eval_eq_foldr_leaves`, `eval_fill_of_assoc` |
 | bag | ∘ also ignores order | the same for any reordering of the parts | value = rest ∘ branch, for any branch anywhere | `eval_eq_of_perm_leaves`, `eval_fill_of_comm` |
 
-On the operation a ∘ₖ b itself, on every dial, the bag level holds: composing any record is `chain` of its parts
+On the operation a ∘ₖ b itself, on every dial, the bag level holds: composing any record is the aggregate of its parts
 (`eval_circK_eq_chain`), and any branch comes out with the rest composed back on (`eval_circK_fill`). These are proved
 for any operation with an identity, so the same lines serve the two-dial pairs and, once the operation is written over
-numbers that don't commute, the list level. The undo stays a separate thing: it works on totals, not records.
+numbers that don't commute, the list level. The undo stays a separate thing: it works on aggregates, not records.
 
 The pair is the smallest record (two leaves), so the pair grain is not a separate row: ∘ is compose on it, and the
-difference a ⊖ b (0.1.8) is the totals-only shortcut for decompose.
+difference a ⊖ b (0.1.8) is the aggregates-only shortcut for decompose.
 
 ## How we got here (the journey, misses kept)
 
-- **First look: is there a fold already?** Yes, and in too many places. `chain` (with its lift
-  `stretch_chain`, order-freedom `chain_perm`, split `fold_append` and the slice-by-slice total
+- **First look: is there a fold already?** Yes, and in too many places. `(chain k l).aggregate` (with its lift
+  `stretch_chain`, order-freedom `chain_perm`, split `fold_append` and the slice-by-slice aggregate
   `yield_chain_equal_by_levelwise_composition`) is the dial-k aggregate. The same fold is also written as
   `foldCirc` (the k = 1 case, in Base), `foldW` (three topic files), `wfold` and `fold` (two more). So this page does
-  not define the dial-k aggregate again. Since Dec 23, 2026 `chain` is defined once, in Base (`CircleOp.chain`), and every
-  copy has a one-line bridge to it ([9.2.5.9](../../9__reviews/9_2_5__proof-moves/9_2_5_9__core/README.md)).
+  not define the dial-k aggregate again. Since Dec 23, 2026 the chain is defined once, in Base (`CircleOp.chain`), and every
+  copy has a one-line bridge to its aggregate. Since Dec 24, 2026 the two-dial state and the record of a walk are
+  aggregates of chains by definition too, so the word has one meaning on this page and there ([9.2.5.9](../../9__reviews/9_2_5__proof-moves/9_2_5_9__core/README.md)).
 - **Miss: "s counts the steps".** One reading said s is the number of times an element is repeated, which would put
   it in the aggregate. The dial audit ([1.1.3](../../1__dials/1_1_3__dial-audit/README.md)) shows the rung-s law has
   a cubic generator, so s changes the pair law itself: s is per law. The repetition count is a different thing, one
@@ -205,7 +206,7 @@ difference a ⊖ b (0.1.8) is the totals-only shortcut for decompose.
 - **Cleanup taken on the way.** `chain_perm`, `fold_append`, `stretch_chain` and `zero_compose` used `grind` and so
   reached choice; they are now proved with `constructive_ring` and the base laws, and come off the choice list.
 - **The two-dial step.** Carrying (re, im) and dividing once turned the pairwise rule into a product, so every law
-  of the dial-k aggregate (split anywhere, any order) holds on both dials, and the d = 0 slice is `chain` exactly.
+  of the dial-k aggregate (split anywhere, any order) holds on both dials, and the d = 0 slice is `(chain k l).aggregate` exactly.
   7425 orderings and groupings in the checks agree with the pairwise fold wherever the pairwise fold has a value.
 
 ## What the Lean file proves
@@ -216,7 +217,7 @@ On any commutative ring (fields only for the final division), choice-free:
 - `QuadraticPair.mulOnDials_ofValue`, `aggregateState_pair`, `finalize_aggregateState_pair`: two elements give the
   plane law's numerator 1 − d·ab and denominator a ∘ₖ b, and the plane law after the one division.
 - `aggregateState_append`, `aggregateState_perm`: the state splits anywhere and ignores order.
-- `aggregateState_det_zero`: on d = 0 the state is (1, chain k l).
+- `aggregateState_det_zero`: on d = 0 the state is (1, (chain k l).aggregate).
 - `QuadraticPair.normOnDials_mulOnDials`, `normOnDials_ofValue`, `normOnDials_aggregateState`: norms multiply, an
   element's norm is the generator, the state's norm is the product of generators.
 - `differenceOnDial_chain_cons`: the undo slides the window.
@@ -225,7 +226,7 @@ On any commutative ring (fields only for the final division), choice-free:
   on the tree, and the list and bag levels as what they become when the operation groups and ignores order.
 - `chain_of_perm_append`, `chain_rest_eq_of_perm_append`, `chain_rest_eq_differenceOnDial`,
   `aggregateState_of_perm_append`: the bag of parts is the record; any part comes out, the rest is fixed, and the undo
-  reads it off the total when the part removed has one.
+  reads it off the aggregate when the part removed has one.
 
 ## What it would change if adopted (nothing changed yet)
 
@@ -236,8 +237,8 @@ On any commutative ring (fields only for the final division), choice-free:
   axiom 1, the formula shown would become the two-dial one; the wording "one operation" stays.
 - **Duplicates, settled Dec 23, 2026**: `foldr_eq_of_perm` and `foldr_append_of_assoc` moved to Base, and `chain_perm`,
   `aggregateState_perm`, `foldCirc_perm` and the matching append facts are now their cases.
-- **Duplicates**: the copies of the fold in topic files are bridged to `chain` (section "Copies of the chain" of
-  `Lean_9_2_5__MovesBridges.lean`). Replacing them with `chain` itself is the maintainer's decision.
+- **Duplicates**: the copies of the fold in topic files are bridged to a chain's aggregate (section "Copies of the chain" of
+  `Lean_9_2_5__MovesBridges.lean`). Replacing them with the aggregate itself is the maintainer's decision.
   The older pairwise number-plane product (Topics/Lean_0_4_2__NumberPlane.lean, `mre`, `mu`, `norm_mul`; whole
   numbers only and not choice-free) is the two-element case of `mulOnDials`.
 

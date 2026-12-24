@@ -47,7 +47,7 @@ Nothing is subtracted to isolate the area: the lengths, faces and volume all sta
 
 | Record | Remembers | Forgets |
 |---|---|---|
-| **a number, dial fixed** | the product of the slopes 1 + k·a, and nothing else (`chain_eq_iff_product_of_slopes_eq`, for a dial with an inverse) | which layer anything was in: on dial 1, a 1 by 1 square and a bare length of 3 both total 3 |
+| **a number, dial fixed** | the product of the slopes 1 + k·a, and nothing else (`chain_eq_iff_product_of_slopes_eq`, for a dial with an inverse) | which layer anything was in: on dial 1, a 1 by 1 square and a bare length of 3 both have aggregate 3 |
 | **a number, dial left open** | every layer: the coefficient of qⁿ is the sum of all products of n + 1 sides (`coeff_chain_open_dial_equal_esymm`) | the order of the sides (`esymm_perm`), and which direction each side was |
 | **lengths and signed area** | where the chain ends, and the area it turned through | anything the two regions share: the corner each slanted step cuts, and all volume |
 | **the layer record** (proposed) | every layer, every direction, and the order | a step of nothing (`chainOfSteps_zero_step`), and the order of two neighbouring steps along one line (`steps_commute_iff`); whether that is all is not proved here |
@@ -74,7 +74,7 @@ list (`iteratedSum_one_direction`); subtract opposite faces and it is the signed
 Regroup, carry and collapse still do the walking. Cutting a chain anywhere is `chainOfSteps_append`. Fill is carry with one
 named relation, "these pieces fill the rectangle". Collapse gives the lengths, and its closed-loop reading removes the
 starting corner from the area round a loop. Carry was stated for one dial's chain; it never used any property of the
-operation, so it now has a form for any two operations (`CompatibleRelation.fold`), and the chain's own statement is unchanged.
+operation, so it now has a form for any two operations (`CompositionCompatibleRelation.fold`), and the chain's own statement is unchanged.
 
 ## Area calculations as readings of the record
 
@@ -116,7 +116,7 @@ most of it matching the integral page's way of writing its boxes.
   nothing. The area needs a place of its own to go, which is what the record's second layer is.
 - **The commutator of affine maps is not enough on its own.** Read a step (x, y) as the affine map with slope 1 + k·x and
   intercept y. For two steps the commutator leaves exactly the record's number (`affine_commutator_eq_record_commutator`).
-  For a longer walk it doesn't: round a unit square on dial 1 the four slopes multiply to 0, so the total is not even a
+  For a longer walk it doesn't: round a unit square on dial 1 the four slopes multiply to 0, so the aggregate is not even a
   shift, while the record still holds the area. Affine maps mix the higher layers into one intercept.
 - **One new rectangle as dial 1 less dial 0.** a ∘₁ b − a ∘₀ b = a·b is true, but it throws away the lengths, and it is the
   definition read back.
@@ -145,7 +145,7 @@ opposite faces and never the two themselves.
   coefficients are the elementary symmetric polynomials. That a smooth path's signature determines it up to retracing is a
   theorem of Hambly and Lyons; it is about paths, and is not used or proved here.
 - **Known, and checked by hand only: boxes and thickening.** For a box, layer n of the open dial is its n-th *intrinsic
-  volume*: all lengths, all faces, then the volume. The slope 1 + k·(chain) is a *Steiner formula* for a box thickened by a
+  volume*: all lengths, all faces, then the volume. The slope 1 + k·(aggregate) is a *Steiner formula* for a box thickened by a
   box: with r = 1/k, rⁿ·∏(1 + k·aᵢ) = ∏(r + aᵢ). Thickening by a ball instead brings in the volumes of balls, so curved
   edges would bring in π, which the library holds only as a limit. That is a lead, not a result.
 - **Ours:** reading these as one composition on any dial, with the dial's power marking the dimension; the statement of what

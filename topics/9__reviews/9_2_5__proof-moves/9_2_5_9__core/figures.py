@@ -41,14 +41,14 @@ say(0, 94, "What you show rests on what you build", 17, weight="bold")
 say(0, 88.6, "PROOF LANGUAGE  three moves on a chain, any dial", 10.5, GREY)
 W, G, Y, H = 32, 2, 51, 35
 for i, (name, color, face, what) in enumerate([
-        ("Regroup", GREEN, "#e8f5ee", "Cut, reorder or nest the\nchain any way you like:\nthe total is the same."),
-        ("Carry", AMBER, "#fdf3e0", "True of every link and\nkept by one composition:\ntrue of the whole chain."),
+        ("Regroup", GREEN, "#e8f5ee", "Cut, reorder or nest the\nchain any way you like:\nsame aggregate."),
+        ("Carry", AMBER, "#fdf3e0", "True of every link and\nkept by one composition:\ntrue of the aggregate."),
         ("Collapse", PURPLE, "#f3eafa", "Steps from place to place\ncompose to one step, from\nthe first place to the last.")]):
     x = i * (W + G)
     box(x, Y, W, H, color, face)
     say(x + 2.2, Y + H - 4, name, 14, color, weight="bold")
     say(x + 2.2, Y + 6.2, what, 10.3, linespacing=1.45)
-# regroup: three rings round six links, and the totals they close to
+# regroup: three rings round six links, and the aggregates they close to
 for (a, n), full in zip([(3.6, 3), (15.6, 1), (20.8, 2)], [True, False, True]):
     ax.add_patch(FancyBboxPatch((a - 0.1, 72.6), 3.7 * n + 0.6, 5, boxstyle="round,pad=0,rounding_size=2.2", fc="none", ec=GREEN, lw=1.4, ls="--"))
     for j in range(n):
@@ -57,7 +57,7 @@ for (a, n), full in zip([(3.6, 3), (15.6, 1), (20.8, 2)], [True, False, True]):
     arrow((mid, 72.2), (mid, 67.8), GREEN)
     dot(mid, 66.2, GREEN, full)
 line([9.35, 24.7], [66.2, 66.2], GREEN)
-# carry: two chains, a rung at every link, so a rung at the totals
+# carry: two chains, a rung at every link, so a rung at the aggregates
 for j in range(4):
     x = 38.5 + 5.4 * j
     dot(x, 74.6, AMBER); dot(x, 66.6, AMBER, False)
@@ -83,10 +83,15 @@ box(0, B, 100, 45, BLUE, "#e9f1fb")
 say(2.2, 43, "EXPRESSION LANGUAGE  what you can build", 10.5, BLUE)
 # the chain, centre stage
 for j in range(6):
-    dot(33 + 6.8 * j, 36.5, BLUE, r=1.7)
-line([33, 67], [36.5, 36.5], BLUE, lw=2)
-say(50, 31.6, "chain", 14, BLUE, ha="center", weight="bold")
-say(50, 28.4, "x₁ ∘ x₂ ∘ … ∘ xₙ, the one word for a sum, a product, a power", 10, ha="center")
+    dot(14 + 6 * j, 36.8, BLUE, r=1.7)
+line([14, 44], [36.8, 36.8], BLUE, lw=2)
+say(29, 31.9, "chain", 14, BLUE, ha="center", weight="bold")
+say(29, 28.5, "links composed in order, each still there", 10, ha="center")
+arrow((49, 36.8), (68, 36.8), BLUE)
+say(58.5, 39.1, "compose them all", 9, GREY, ha="center")
+dot(77, 36.8, BLUE, r=2.7)
+say(77, 31.9, "aggregate", 14, BLUE, ha="center", weight="bold")
+say(77, 28.5, "the one number; on dial 0, the sum", 10, ha="center")
 line([2.2, 97.8], [25.4, 25.4], "#b9cfe8", lw=1)
 COLS = [12, 31, 50, 69, 88]
 for x, name, what in zip(COLS, ["composition", "undo", "affine map", "pieces", "limit"],
