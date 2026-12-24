@@ -648,3 +648,5 @@ K646	Discrete Poincaré lemma on a grid, on any dial	1
 K647	A curve with jumps has one record once each crossing is given, and its area doesn't depend on the crossing (signature with path functions)	1		
 K648	A length times an entry is the sum of the entries with that letter inserted (shuffle relation with one letter)	1		
 K649	Records join as vectors only on dial 0; two lengths and a face join as the Heisenberg group on every dial	1		
+K650	The product of any two entries of a layer record is the sum over interleavings, with weight k on dial k and 0 for a curve (quasi-shuffle and shuffle identities)	1		
+K651	Two chains of steps have the same layer record exactly when their nonzero steps differ by swaps of neighbours along one line	1		

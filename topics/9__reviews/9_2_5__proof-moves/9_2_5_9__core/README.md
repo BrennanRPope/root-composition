@@ -142,7 +142,8 @@ side, with three candidate moves on it: grow, fill and turn. [Page
 record for the whole curve, and joining curves composes their records. [Page
 9.2.5.9.1.2](9_2_5_9_1__area/9_2_5_9_1_2__recomposition/README.md) reads integrals on it: the steps recompose from a start, and
 whatever the record left out is what an integral leaves open. [Page
-9.2.5.9.1.3](9_2_5_9_1__area/9_2_5_9_1_3__jumps/README.md) lets a curve jump: the crossing is one more link.
+9.2.5.9.1.3](9_2_5_9_1__area/9_2_5_9_1_3__jumps/README.md) lets a curve jump: the crossing is one more link. [Page
+9.2.5.9.1.4](9_2_5_9_1__area/9_2_5_9_1_4__signature/README.md) multiplies any two entries, and says what a layer record loses.
 
 ## What didn't fit, or didn't get better
 
