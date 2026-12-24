@@ -112,6 +112,11 @@ above. The wall is the one place the operation loses information, like a dot pro
   the same closed form as the fractional one.
 - New: nothing claimed as new mathematics.
 
+## A view where negatives are undos
+
+[0.1.8.1](0_1_8_1__sign-symmetric-composition/README.md) reads the operation on a second ruler, where −x is the undo of x and gains and
+losses mirror each other. It changes nothing here.
+
 ## Duplicates and what is left
 
 The proof index ([docs/PROOF-INDEX.md](../../../docs/PROOF-INDEX.md)) now groups the older copies with this one and

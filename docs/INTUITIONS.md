@@ -9,6 +9,20 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 24, 2026
+
+### A negative that sweeps by its size
+
+- *The conjecture:* use the absolute value for the sweep and keep the sign, so that negatives mirror positives; it may be more
+  symmetric and more useful.
+- *Context:* working through undos and the wall at −1 on dial 1, where stepping back by 4 is not the same as undoing a step of 4.
+- *Tried:* the size put straight into the formula (mirrors, doesn't group); the first sign wins (groups, but order matters and nothing
+  is undone); a negative as an undo (all four rules hold).
+- *How it came out:* the third is the only rule that groups, takes either order, mirrors and leaves gains alone. It is the operation
+  relabelled, so a second view and not a new operation; it is better for gains and losses and can't go past the wall
+  ([0.1.8.1](../topics/0__trunk/0_1_8__undo/0_1_8_1__sign-symmetric-composition/README.md)).
+- *Known:* yes. On dial −1 it is the certainty-factor rule of MYCIN and EMYCIN.
+
 ## Dec 21, 2026
 
 ### A coordinate as a constructed path

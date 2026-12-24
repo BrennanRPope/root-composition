@@ -26,6 +26,7 @@ Folder: [topics/0__trunk/](topics/0__trunk/).
 | **0.1.6-S** | Osgood inverse | [folder](topics/0__trunk/0_1_6__osgood-inverse/) · [page](topics/0__trunk/0_1_6__osgood-inverse/page/index.html) |
 | **0.1.7-S** | Fields of jets | [folder](topics/0__trunk/0_1_7__jet-fields/) · [page](topics/0__trunk/0_1_7__jet-fields/page/index.html) |
 | **0.1.8-W** | The undo: the way back carried as a field | [folder](topics/0__trunk/0_1_8__undo/) |
+| **0.1.8.1-W** | The operation with mirrored negatives (Dec 24): measure a change against its smaller end and doubling is +1, halving −1. It is today's operation relabelled, a negative is an undo, and it is the only rule that groups, takes either order, mirrors and leaves gains alone. On dial −1 it is the certainty-factor rule of expert systems. It gives up everything past the wall and the whole numbers. A view, no axiom changed; known math. | [folder](topics/0__trunk/0_1_8__undo/0_1_8_1__sign-symmetric-composition/) |
 | **0.1.9-W** | The aggregate: the operation run down a list on both dials (carry a pair, divide once), and the grain of each dial | [folder](topics/0__trunk/0_1_9__aggregate/) |
 
 ### 0.2 The rungs (hyperoperation ladder)
