@@ -12,8 +12,8 @@ namespace Moves.TryMoves
 
 /-- (move, the tactic tried for it, uses), most used first. -/
 def moveTable : List (String × String × Nat) := [
-  ("yield product monotone in one input [query]", "first | (apply Moves.yield_product_monotone_in_one_input <;> first | assumption | grind) | (rw [Moves.yield_product_monotone_in_one_input] <;> grind)", 296),
-  ("yield product keeps sign above zero [query]", "first | (apply Moves.yield_product_keeps_sign_above_zero <;> first | assumption | grind) | (rw [Moves.yield_product_keeps_sign_above_zero] <;> grind) | (apply Moves.yield_product_keeps_sign_above_zero_power <;> first | assumption | grind) | (rw [Moves.yield_product_keeps_sign_above_zero_power] <;> grind)", 272),
+  ("yield product monotone in one input [query]", "first | (apply Moves.yield_product_monotone_in_one_input <;> first | assumption | grind) | (rw [Moves.yield_product_monotone_in_one_input] <;> grind)", 297),
+  ("yield product keeps sign above zero [query]", "first | (apply Moves.yield_product_keeps_sign_above_zero <;> first | assumption | grind) | (rw [Moves.yield_product_keeps_sign_above_zero] <;> grind) | (apply Moves.yield_product_keeps_sign_above_zero_power <;> first | assumption | grind) | (rw [Moves.yield_product_keeps_sign_above_zero_power] <;> grind)", 281),
   ("yield weak bound from strict bound [query]", "first | (apply Moves.yield_weak_bound_from_strict_bound <;> first | assumption | grind) | (rw [Moves.yield_weak_bound_from_strict_bound] <;> grind)", 92),
   ("yield inverse keeps sign above zero [query]", "first | (apply Moves.yield_inverse_keeps_sign_above_zero <;> first | assumption | grind) | (rw [Moves.yield_inverse_keeps_sign_above_zero] <;> grind)", 81),
   ("yield equal by close points at every step [query]", "first | (apply Moves.Limits.Bracket.yield_equal_by_close_points_at_every_step <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_equal_by_close_points_at_every_step] <;> grind) | (apply Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step] <;> grind)", 75),

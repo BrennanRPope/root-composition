@@ -659,3 +659,6 @@ K657	Two chains of steps, some undone, have the same layer aggregates exactly wh
 K658	When every step is taken in two strides, the outer two of three steps, the middle one undone, change places without a trace only if two of the steps are equal or all three lie along one line through the start	1		
 K659	A curve that never stops and turns gently has an entry of its layer aggregates visibly above zero, at a word of equal pairs, so its layer aggregates are not those of rest	1		
 K660	Two curves that never stop and turn gently, with the same layer aggregates, go to the same places in the same order, as closely as wanted, each seen from its own start	1		
+K661	The order every inertial observer agrees on is causal order (relativity of simultaneity)	1	Base 1 (restates a known result in the operation's language)	
+K662	Causality implies the Lorentz group	1	Base 1 (restates a known result in the operation's language)	
+K663	Additive maps of the rationals are linear (Cauchy)	1	Base 1 (restates a known result in the operation's language)	
