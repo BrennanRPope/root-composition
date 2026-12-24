@@ -111,7 +111,7 @@ The sorting lives in [docs/move-labels.tsv](../../../../docs/move-labels.tsv), a
 ## One proof, before and after
 
 *Yield aggregate bound by stepwise bound* says that if every step is at most its limit, the steps compose to at most what
-the limits compose to. Before, it walked the list itself, and called a second fact that walked the list again:
+the limits compose to. Before, it walked the list itself, and called a second fact (`aggregate_slope_nonneg`, since removed) that walked the list again:
 
 ```lean
 theorem yield_aggregate_bound_by_stepwise_bound (k : R) : ∀ l : List (R × R), … → …
