@@ -27,6 +27,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5__MovesNorm
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_0_1_8__Undo
+import FusedAlgebra.Foundations.Lean_0_1_8_1__SignSymmetricComposition
 import FusedAlgebra.Foundations.Lean_0_1_9__Aggregate
 import FusedAlgebra.Foundations.Lean_9_2_5_6__Motion
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
