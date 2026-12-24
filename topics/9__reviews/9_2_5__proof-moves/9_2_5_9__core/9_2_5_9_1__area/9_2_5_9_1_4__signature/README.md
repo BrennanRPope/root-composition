@@ -107,7 +107,8 @@ place of its total loses nothing, not even a step of nothing (`links_fullStructu
 ### What the curve case would take
 
 For a curve, the known answer is that the signature loses the speed and any stretch that is walked and then walked back, and
-nothing else (Chen for smooth paths; Hambly and Lyons for paths of finite length). It is not proved here. The proof above doesn't
+nothing else (Chen for smooth paths; Hambly and Lyons for paths of finite length). It is not proved here; page
+[9.2.5.9.1.7](../9_2_5_9_1_7__steady-curves/README.md) takes it up for curves that never stop. The proof above doesn't
 carry over as it stands: a straight piece of a curve acts with the slope e^(−c·v), and that is never 0, so there is no wall to
 hit. Three steps lead there, easiest first:
 
@@ -161,7 +162,7 @@ Proposals only; nothing is deleted.
 | with plain directions only, exactly the order along a line is lost as well | **a short consequence of known algebra**, by the argument in section 3 (derivatives in a free algebra, after Fox and Magnus). The exact statement was not found in print in two searches; the case where every step has 1 along a fixed direction, such as a clock, is Lemma B.8 of Toth, Bonnier and Oberhauser. Ours: the Lean proof, and its picture of the wall |
 | signatures of paths in Lean | no finished version found in a search in December 2026; an open issue of the mathfinlib project plans one on Mathlib |
 
-**Is there a lead?** Yes: the curve case in constructive form. A second one, steps that may be undone, is settled on page
+**Is there a lead?** Yes: the curve case in constructive form, begun on page [9.2.5.9.1.7](../9_2_5_9_1_7__steady-curves/README.md). A second one, steps that may be undone, is settled on page
 [9.2.5.9.1.6](../9_2_5_9_1_6__undone-steps/README.md). The dial on its own is not one, and the main statement above is not new mathematics.
 
 ## Next steps
@@ -170,7 +171,8 @@ Proposals only; nothing is deleted.
   thing: if the tips of three steps a, b, c lie on one straight line, a, undo b, c has the same record as c, undo b, a. That, a step
   against its own undo and a step of nothing are everything, proved in Lean. [`checks.py`](checks.py) is the first search, on short
   chains in the plane.
-- The curve with a rising direction, then the curve of straight pieces, as above.
+- The curve with a rising direction, then the curve of straight pieces, as above. Both are covered by hand on page
+  [9.2.5.9.1.7](../9_2_5_9_1_7__steady-curves/README.md), by one argument; in Lean so far, that a curve that never stops is not read as rest.
 - "Visibly different" steps, so that question 3 covers constructive reals.
 - The two replacements proposed above.
 

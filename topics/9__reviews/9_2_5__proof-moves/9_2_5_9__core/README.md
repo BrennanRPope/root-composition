@@ -147,7 +147,7 @@ whatever the record left out is what an integral leaves open. [Page
 9.2.5.9.1.5](9_2_5_9_1__area/9_2_5_9_1_5__full-structure/README.md) keeps every piece a chain builds, so that the aggregate and the
 record are both sums over the same pieces. [Page
 9.2.5.9.1.6](9_2_5_9_1__area/9_2_5_9_1_6__undone-steps/README.md) lets steps be undone, and finds the one further thing a layer record
-then loses.
+then loses. [Page 9.2.5.9.1.7](9_2_5_9_1__area/9_2_5_9_1_7__steady-curves/README.md) asks the same for curves.
 
 ## What didn't fit, or didn't get better
 

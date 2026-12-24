@@ -135,8 +135,9 @@ points and lines instead of to lengths.
   trades tile a surface with six-sided tiles, a, undo b, c, undo a, b, undo c, and two different lines share at most one point, so
   neighbouring tiles share at most one edge.
 - **Lines alone.** State and prove in Lean that two sets of steps with the same lines through them have the same chains with equal records.
-- **Curves.** A straight piece of a curve acts as e^v and not as 1 + v, and it has no wall. The heights still exist; what takes the
-  place of w is open.
+- **Curves** (taken up on page [9.2.5.9.1.7](../9_2_5_9_1_7__steady-curves/README.md)). A straight piece of a curve acts as e^v and not as 1 + v, so
+  finitely many heights are not enough there. The trade is lost as soon as steps are taken in two strides, and turning straight back takes the
+  place of w.
 - **"Visibly different" points**, so that constructive reals are covered.
 
 ## Sources
