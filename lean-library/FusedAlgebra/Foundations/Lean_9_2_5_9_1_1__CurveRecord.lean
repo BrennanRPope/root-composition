@@ -87,14 +87,99 @@ theorem walkSum_congr {P Q : Nat → ι → R} : ∀ (w : List ι) (m : Nat), (�
     exact rsum_congr m fun s hs => by
       rw [walkSum_congr w s fun t ht => h t (Nat.le_trans ht (Nat.le_of_lt hs)), h s (Nat.le_of_lt hs), h (s + 1) hs]
 
+/-- Where a walk stands doesn't matter to its running sums. -/
+theorem walkSum_shift (P : Nat → ι → R) (s : ι → R) : ∀ (w : List ι) (m : Nat), walkSum (fun t i => P t i + s i) w m = walkSum P w m
+  | [], _ => rfl
+  | j :: w, m => rsum_congr m fun t _ => by
+      rw [walkSum_shift P s w t]; show _ * (P (t + 1) j + s j - (P t j + s j)) = _; constructive_ring
+
+/-! ### Putting one letter into a word -/
+
+/-- **insertedSum f j w**: put the letter j into the word w at every place, one place at a time, and add up what f holds.
+    Plain words: for the word "up, across" and the letter "back": back up across, up back across, up across back.
+    Formal: insertedSum f j [] = f [j] and insertedSum f j (i :: w) = f (j :: i :: w) + insertedSum (f ∘ (i :: ·)) j w.
+    Standard terms: the shuffle product with a single letter. -/
+def insertedSum (f : List ι → R) (j : ι) : List ι → R
+  | [] => f [j]
+  | i :: w => f (j :: i :: w) + insertedSum (fun u => f (i :: u)) j w
+
+/-- A letter put into a word with i at the end goes in before that i, or after it. -/
+theorem insertedSum_append (j i : ι) : ∀ (f : List ι → R) (w : List ι),
+    insertedSum f j (w ++ [i]) = insertedSum (fun u => f (u ++ [i])) j w + f (w ++ [i, j])
+  | _, [] => rfl
+  | f, h :: w => by
+    show f (j :: h :: (w ++ [i])) + insertedSum (fun u => f (h :: u)) j (w ++ [i])
+      = (f (j :: h :: (w ++ [i])) + insertedSum (fun u => f (h :: (u ++ [i]))) j w) + f (h :: (w ++ [i, j]))
+    rw [insertedSum_append j i (fun u => f (h :: u)) w]; constructive_ring
+
+/-- Read every word backwards and nothing changes. -/
+theorem insertedSum_reverse (j : ι) : ∀ (w : List ι) (f : List ι → R),
+    insertedSum (fun u => f u.reverse) j w = insertedSum f j w.reverse
+  | [], _ => rfl
+  | i :: w, f => by
+    rw [List.reverse_cons, insertedSum_append]
+    show f ((j :: i :: w).reverse) + insertedSum (fun u => f (i :: u).reverse) j w = _
+    simp only [List.reverse_cons]
+    rw [insertedSum_reverse j w (fun u => f (u ++ [i])), List.append_assoc]
+    show f (w.reverse ++ [i, j]) + _ = _; constructive_ring
+
+/-- Putting a letter in and adding along a walk may be done in either order. -/
+theorem insertedSum_rsum (j : ι) (c : Nat → R) (m : Nat) : ∀ (w : List ι) (F : Nat → List ι → R),
+    insertedSum (fun u => rsum (fun s => F s u * c s) m) j w = rsum (fun s => insertedSum (F s) j w * c s) m
+  | [], _ => rfl
+  | i :: w, F => by
+    show rsum _ m + insertedSum (fun u => rsum (fun s => F s (i :: u) * c s) m) j w = _
+    rw [insertedSum_rsum j c m w (fun s u => F s (i :: u)), ← rsum_add]
+    exact rsum_congr m fun s _ => by
+      show _ = (F s (j :: i :: w) + insertedSum (fun u => F s (i :: u)) j w) * c s; constructive_ring
+
+/-- What the corners of a stepped walk add when j is put into the word w. -/
+def insertCorners (P : Nat → ι → R) (j : ι) : List ι → Nat → R
+  | [], _ => 0
+  | i :: w, m => rsum (fun s => (insertCorners P j w s + walkSum P w s * (P (s + 1) j - P s j)) * (P (s + 1) i - P s i)) m
+
+/-- **A walk's sum times its length in j puts j into the word at every place, and adds the corners** where j and a letter
+    move in one step. Summation by parts, once for each letter. Standard terms: the quasi-shuffle relation with one letter. -/
+theorem walkSum_mul_length (P : Nat → ι → R) (j : ι) : ∀ (w : List ι) (m : Nat),
+    walkSum P w m * (P m j - P 0 j) = insertedSum (fun u => walkSum P u m) j w + insertCorners P j w m
+  | [], m => by
+    show 1 * (P m j - P 0 j) = rsum (fun s => 1 * (P (s + 1) j - P s j)) m + 0
+    rw [rsum_mul, rsum_telescope (fun s => P s j)]; constructive_ring
+  | i :: w, m => by
+    have e : insertedSum (fun u => walkSum P u m) j (i :: w)
+        = rsum (fun s => walkSum P (i :: w) s * (P (s + 1) j - P s j)) m
+          + rsum (fun s => insertedSum (fun u => walkSum P u s) j w * (P (s + 1) i - P s i)) m := by
+      rw [← insertedSum_rsum j (fun s => P (s + 1) i - P s i) m w (fun s u => walkSum P u s)]; rfl
+    rw [e]
+    show _ = _ + rsum (fun s => (insertCorners P j w s + walkSum P w s * (P (s + 1) j - P s j)) * (P (s + 1) i - P s i)) m
+    have t := rsum_telescope (fun s => walkSum P (i :: w) s * (P s j - P 0 j)) m
+    have z : walkSum P (i :: w) 0 = 0 := rfl
+    rw [z] at t
+    have t' : walkSum P (i :: w) m * (P m j - P 0 j)
+        = rsum (fun k => walkSum P (i :: w) (k + 1) * (P (k + 1) j - P 0 j) - walkSum P (i :: w) k * (P k j - P 0 j)) m := by
+      rw [t]; constructive_ring
+    rw [t', ← rsum_add, ← rsum_add]
+    refine rsum_congr m fun s _ => ?_
+    have ih := walkSum_mul_length P j w s
+    have up : walkSum P (i :: w) (s + 1) = walkSum P (i :: w) s + walkSum P w s * (P (s + 1) i - P s i) := rfl
+    rw [up]
+    calc _ = walkSum P (i :: w) s * (P (s + 1) j - P s j) + (walkSum P w s * (P s j - P 0 j)) * (P (s + 1) i - P s i)
+          + walkSum P w s * (P (s + 1) j - P s j) * (P (s + 1) i - P s i) := by constructive_ring
+      _ = _ := by rw [ih]; constructive_ring
+
 /-! ### Undo -/
 
-theorem cutSum_congr_right {b b' : List ι → R} : ∀ (a : List ι → R) (w : List ι), (∀ u, u.length ≤ w.length → b u = b' u) →
-    cutSum a b w = cutSum a b' w
-  | a, [], h => by simp only [cutSum]; rw [h [] (Nat.le_refl _)]
-  | a, i :: w, h => by
-    simp only [cutSum]
-    rw [h (i :: w) (Nat.le_refl _), cutSum_congr_right (fun u => a (i :: u)) w fun u hu => h u (Nat.le_succ_of_le hu)]
+/-- Two cut sums agree when their products agree at every cut of the word. -/
+theorem cutSum_congr_cuts {b b' : List ι → R} : ∀ (w : List ι) (a a' : List ι → R),
+    (∀ u v, u ++ v = w → a u * b v = a' u * b' v) → cutSum a b w = cutSum a' b' w
+  | [], _, _, h => h [] [] rfl
+  | i :: w, a, a', h => by
+    show a [] * b (i :: w) + cutSum (fun u => a (i :: u)) b w = a' [] * b' (i :: w) + cutSum (fun u => a' (i :: u)) b' w
+    rw [h [] (i :: w) rfl, cutSum_congr_cuts w (fun u => a (i :: u)) (fun u => a' (i :: u)) fun u v e => h (i :: u) v (congrArg (i :: ·) e)]
+
+theorem cutSum_congr_right {b b' : List ι → R} (a : List ι → R) (w : List ι) (h : ∀ u, u.length ≤ w.length → b u = b' u) :
+    cutSum a b w = cutSum a b' w :=
+  cutSum_congr_cuts w a a fun u v e => by rw [h v (by rw [← e, List.length_append]; exact Nat.le_add_left _ _)]
 
 /-- Because a record holds nothing for the empty word, composing after it looks only at strictly shorter words. -/
 theorem cutSum_congr_shorter (a : LayerRecord R ι) {b b' : List ι → R} (w : List ι) (h : ∀ u, u.length < w.length → b u = b' u) :
@@ -481,6 +566,18 @@ theorem cutSum {A B : List ι → BracketConstructiveReal α} : ∀ {SA SB : Lis
   | nil => intro hA hB; exact (hA []).mul (hB [])
   | cons i w ih => intro hA hB; exact ((hA []).mul (hB (i :: w))).add (ih (fun u => hA (i :: u)) hB)
 
+/-- Composing passes to the limit: chain finite records whose entries close in, and the composite's entries close in on
+    the composite. -/
+theorem compose {A B : LayerRecord (BracketConstructiveReal α) ι} {SA SB : Nat → LayerRecord α ι}
+    (hA : ∀ w, ClosesOn (A.entry w) fun n => (SA n).entry w) (hB : ∀ w, ClosesOn (B.entry w) fun n => (SB n).entry w) (w : List ι) :
+    ClosesOn ((LayerRecord.compose 1 A B).entry w) fun n => (LayerRecord.compose 1 (SA n) (SB n)).entry w :=
+  ((hA w).add (hB w)).add ((ClosesOn.const 1).mul (ClosesOn.cutSum w hA hB))
+
+theorem insertedSum (j : ι) : ∀ (w : List ι) {A : List ι → BracketConstructiveReal α} {SA : List ι → Nat → α},
+    (∀ u, ClosesOn (A u) (SA u)) → ClosesOn (Layers.insertedSum A j w) (fun n => Layers.insertedSum (fun u => SA u n) j w)
+  | [], _, _, h => h [j]
+  | i :: w, _, _, h => (h (j :: i :: w)).add (insertedSum j w fun u => h (i :: u))
+
 end ClosesOn
 
 /-- The even grid is a cut. -/
@@ -624,8 +721,7 @@ theorem yield_record_equal_composition_of_records_split_at_point {a b c : α} (C
   have pA := fun n => (boxPoint_isCut hab n).widen (narrower OrderedFieldFacts.le_refl hab hbc n)
   have pB := fun n => (boxPoint_isCut hbc n).widen (narrower hab hbc OrderedFieldFacts.le_refl n)
   have whole := C.record_closes (fun n => (pA n).join (pB n)) w
-  have parts := ((A.record_closes_even w).add (B.record_closes_even w)).add
-    ((ClosesOn.const 1).mul (ClosesOn.cutSum w A.record_closes_even B.record_closes_even))
+  have parts := ClosesOn.compose A.record_closes_even B.record_closes_even w
   have e : ∀ n, (C.stairs (joinCuts (boxPoint a b n) (boxCount n) (boxPoint b c n)) (boxCount n + boxCount n)).entry w
       = (compose 1 (A.stairs (boxPoint a b n) (boxCount n)) (B.stairs (boxPoint b c n) (boxCount n))).entry w := fun n => by
     have j : boxPoint a b n (boxCount n) = boxPoint b c n 0 := by rw [boxPoint_count, boxPoint_zero]
@@ -697,13 +793,97 @@ theorem stairs_fill (p : Nat → α) (i j : ι) (m : Nat) :
   show _ = (C.corners p m i - C.corners p 0 i) * (C.corners p m j - C.corners p 0 j)
   rw [← f]; constructive_ring
 
+/-- How much corner a cut with steps of width 1 can add when a letter is put into a word. -/
+def cornerSize : List ι → α
+  | [] => 0
+  | _ :: w => (cornerSize w + C.size w * C.speed) * C.reach
+
+theorem cornerSize_nonneg : ∀ w : List ι, 0 ≤ C.cornerSize w
+  | [] => OrderedFieldFacts.le_refl
+  | _ :: w => OrderedFieldFacts.mul_nonneg (by
+      have := cornerSize_nonneg w; have := OrderedFieldFacts.mul_nonneg (C.size_nonneg w) C.speed_nonneg; constructive_linarith) C.reach_nonneg
+
+/-- **All the corners that putting a letter in makes, in one bound.** The column again: each letter's corners are at most the widest step times the total rise. -/
+theorem insertCorners_within {p : Nat → α} {m : Nat} {u δ : α} (h : IsCut p m a u δ) (hu : u ≤ b) (hδ : 0 ≤ δ) (j : ι) :
+    ∀ (w : List ι) (s : Nat), s ≤ m →
+      -(C.cornerSize w * δ) ≤ insertCorners (C.corners p) j w s ∧ insertCorners (C.corners p) j w s ≤ C.cornerSize w * δ
+  | [], s, _ => by show -(0 * δ) ≤ (0 : α) ∧ (0 : α) ≤ 0 * δ; constructor <;> constructive_linarith
+  | i :: w, s, hs => by
+    let K := (C.cornerSize w + C.size w * C.speed) * δ
+    have hK : 0 ≤ K := OrderedFieldFacts.mul_nonneg (by
+      have := C.cornerSize_nonneg w; have := OrderedFieldFacts.mul_nonneg (C.size_nonneg w) C.speed_nonneg; constructive_linarith) hδ
+    have r := rsum_within_total_rise
+      (c := fun t => (insertCorners (C.corners p) j w t + walkSum (C.corners p) w t * (C.place j (p (t + 1)) - C.place j (p t)))
+        * (C.place i (p (t + 1)) - C.place i (p t)))
+      (V := fun t => K * C.speed * p t) (m := s) fun t ht => by
+        have hm : t < m := Nat.lt_of_lt_of_le ht hs
+        have k := fun i => C.steady i (p t) (p (t + 1)) (h.inside t (Nat.le_of_lt hm)).1 (h.rises t hm)
+          (OrderedFieldFacts.le_trans (h.inside (t + 1) hm).2 hu)
+        have ih := insertCorners_within h hu hδ j w t (Nat.le_of_lt hm)
+        have q := Limits.SeriesProduct.mul_within (C.walkSum_within_size h hu w t (Nat.le_of_lt hm))
+          (v := C.place j (p (t + 1)) - C.place j (p t)) (V := C.speed * (p (t + 1) - p t))
+          ⟨by have := (k j).2; constructive_linarith, (k j).1⟩
+        have d := OrderedFieldFacts.mul_le_mul_of_nonneg_left (h.narrow t hm)
+          (OrderedFieldFacts.mul_nonneg (C.size_nonneg w) C.speed_nonneg)
+        have g := Limits.SeriesProduct.mul_within
+          (u := insertCorners (C.corners p) j w t + walkSum (C.corners p) w t * (C.place j (p (t + 1)) - C.place j (p t))) (U := K)
+          (v := C.place i (p (t + 1)) - C.place i (p t)) (V := C.speed * (p (t + 1) - p t))
+          (by show -((C.cornerSize w + C.size w * C.speed) * δ) ≤ _ ∧ _ ≤ (C.cornerSize w + C.size w * C.speed) * δ
+              constructor <;> constructive_linarith)
+          ⟨by have := (k i).2; constructive_linarith, (k i).1⟩
+        constructor <;> (try dsimp only at *) <;> constructive_linarith
+    have e := OrderedFieldFacts.mul_le_mul_of_nonneg_left (show p s - p 0 ≤ b - a by
+      have := (h.inside s hs).2; rw [h.start]; constructive_linarith) (OrderedFieldFacts.mul_nonneg hK C.speed_nonneg)
+    have z : C.cornerSize (i :: w) * δ = K * C.speed * (b - a) := by
+      show (C.cornerSize w + C.size w * C.speed) * (C.speed * (b - a)) * δ = (C.cornerSize w + C.size w * C.speed) * δ * C.speed * (b - a)
+      constructive_ring
+    rw [z]
+    show _ ≤ rsum (fun t => (insertCorners (C.corners p) j w t + walkSum (C.corners p) w t * (C.place j (p (t + 1)) - C.place j (p t)))
+        * (C.place i (p (t + 1)) - C.place i (p t))) s ∧ rsum (fun t => (insertCorners (C.corners p) j w t
+        + walkSum (C.corners p) w t * (C.place j (p (t + 1)) - C.place j (p t))) * (C.place i (p (t + 1)) - C.place i (p t))) s ≤ _
+    constructor <;> (try dsimp only at *) <;> constructive_linarith
+
+/-- **A length times an entry puts the letter into the word at every place.**
+    Plain words: multiply how far a curve goes in direction j by any area or volume it holds. The product is the sum of the
+    next layer's entries with j put in first, or between, or last. For stairs there were corners left over, where j and
+    another direction move in one step; for a curve they are gone.
+    Formal: length j · entry w = Σ entry (w with j inserted), over all places, for w not empty, on constructive reals.
+    Settings: one letter, two faces fill a rectangle (`opposite_faces_of_curve_fill_rectangle`); all letters alike, powers
+    (`natCast_mul_entry_of_one_direction`, page 9.2.5.9.1.3).
+    Standard terms: the shuffle relation with a single letter (Chen, Ree); integration by parts. -/
+theorem length_mul_entry_eq_insertedSum (j i : ι) (w : List ι) :
+    C.record.length j * C.record.entry (i :: w) = insertedSum C.record.entry j (i :: w) := by
+  let v := (i :: w).reverse
+  refine ClosesOn.eq_of_near C.le (C.cornerSize_nonneg v)
+    (by rw [length_record]; exact (ClosesOn.const _).mul (C.record_closes_even (i :: w)))
+    (ClosesOn.insertedSum j (i :: w) C.record_closes_even) fun n => ?_
+  have c := C.insertCorners_within (boxPoint_isCut C.le n) OrderedFieldFacts.le_refl (boxWidth_nonneg C.le n) j v (boxCount n) (Nat.le_refl _)
+  have f := walkSum_mul_length (C.corners (boxPoint a b n)) j v (boxCount n)
+  have st : ∀ u : List ι, u ≠ [] → (C.stairs (boxPoint a b n) (boxCount n)).entry u = walkSum (C.corners (boxPoint a b n)) u.reverse (boxCount n) := by
+    intro u hu
+    match u with
+    | [] => exact absurd rfl hu
+    | i :: u => exact C.stairs_entry _ _ i u
+  have ins : ∀ (w : List ι) (f g : List ι → α), (∀ u, u ≠ [] → f u = g u) → insertedSum f j w = insertedSum g j w := by
+    intro w
+    induction w with
+    | nil => intro f g h; exact h [j] (List.cons_ne_nil _ _)
+    | cons i w ih =>
+      intro f g h
+      show f _ + _ = g _ + _
+      rw [h _ (List.cons_ne_nil _ _), ih _ _ fun u _ => h (i :: u) (List.cons_ne_nil _ _)]
+  rw [ins (i :: w) _ _ st, st _ (List.cons_ne_nil _ _), insertedSum_reverse j (i :: w) (fun u => walkSum (C.corners (boxPoint a b n)) u (boxCount n))]
+  unfold corners at f c ⊢
+  rw [boxPoint_count, boxPoint_zero] at f
+  constructor <;> constructive_linarith
+
 /-- **The two faces of a curve fill its rectangle, with nothing left over** (fill, read on a curve).
 
     Plain words: a curve cuts its rectangle into the part on one side and the part on the other, and nothing else. For
     stairs there were corners left over; for a curve they are gone. So either area gives the other: area by parts.
 
-    Formal: for a curve and directions i, j, face i j + face j i = length i · length j on constructive reals: fill on
-    the stairs, with the corners bounded by one column.
+    Formal: for a curve and directions i, j, face i j + face j i = length i · length j on constructive reals: the letter i
+    put into the one-letter word j (`length_mul_entry_eq_insertedSum`).
 
     Recipes: i = j says an area under a curve against itself is half the square of its length; two curves u and v as
     directions give integration by parts.
@@ -711,16 +891,8 @@ theorem stairs_fill (p : Nat → α) (i j : ι) (m : Nat) :
     Standard terms: the shuffle relation in degree two (a stepped walk keeps the quasi-shuffle relation, with its extra
     corner term); integration by parts (analysis). -/
 theorem opposite_faces_of_curve_fill_rectangle (i j : ι) :
-    C.record.face i j + C.record.face j i = C.record.length i * C.record.length j := by
-  have K : 0 ≤ C.speed * C.reach := OrderedFieldFacts.mul_nonneg C.speed_nonneg C.reach_nonneg
-  refine ClosesOn.eq_of_near C.le K ((C.record_closes_even [i, j]).add (C.record_closes_even [j, i]))
-    (by rw [length_record, length_record]; exact (ClosesOn.const _).mul (ClosesOn.const _)) fun n => ?_
-  have f := C.stairs_fill (boxPoint a b n) i j (boxCount n)
-  have c := C.corners_within (boxPoint_isCut C.le n) OrderedFieldFacts.le_refl (boxWidth_nonneg C.le n) i j (boxCount n) (Nat.le_refl _)
-  rw [boxPoint_count, boxPoint_zero] at f
-  show _ ≤ (C.stairs (boxPoint a b n) (boxCount n)).face i j + (C.stairs (boxPoint a b n) (boxCount n)).face j i - _ ∧
-    (C.stairs (boxPoint a b n) (boxCount n)).face i j + (C.stairs (boxPoint a b n) (boxCount n)).face j i - _ ≤ _
-  constructor <;> constructive_linarith
+    C.record.face i j + C.record.face j i = C.record.length i * C.record.length j :=
+  (C.length_mul_entry_eq_insertedSum i j []).symm
 
 /-- The left sums close in on the area under a fraction curve. -/
 theorem _root_.Moves.Layers.ClosesOn.areaUnder {f : α → α} {L : α} (hab : a ≤ b) (hL : 0 ≤ L) (hf : SlopeBound f a b L) :

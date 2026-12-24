@@ -91,7 +91,8 @@ aggregate) of products the record already makes.
 is enough for the area under it, since a corner is small when *one* of its two directions takes small steps. But the record
 also holds the curve's height against itself, and there a jump never becomes small: a jump taken in one go has face 0
 against itself, and the same jump in two equal halves v has face k·v² (`face_of_jump_depends_on_cut`). Any top speed rules
-jumps out.
+jumps out. A jump comes back in as a link of its own, crossed while the clock stands still: page
+[9.2.5.9.1.3](../9_2_5_9_1_3__jumps/README.md).
 
 Heights that are only closing brackets, like e^(−t), don't fit `Curve` yet. Those pages keep their floor and ceiling boxes.
 
@@ -158,7 +159,8 @@ Proposals only; nothing is deleted or renamed.
 
 - Let a `Curve` take bracket numbers as places, so that e^(−t) and the Gamma pages can read their areas off a record.
 - State the balance point, and the slope at a point as what windows close in on.
-- Substitution as a fact about a record: walking the same path at another speed leaves the record alone.
+- Substitution as a reading of the record. That walking the same path at another speed leaves the record alone is now proved
+  (`Curve.record_eq_of_same_path`, page [9.2.5.9.1.3](../9_2_5_9_1_3__jumps/README.md)); the substitution move doesn't read it yet.
 
 ## Sources
 

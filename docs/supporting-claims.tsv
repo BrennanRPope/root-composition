@@ -645,3 +645,6 @@ K643	A curve of bounded speed has one record of iterated integrals, and joining 
 K644	The walks with given steps are one walk from 0 composed with a start, on any dial (constant of integration)	1		
 K645	Records that agree up to layer n differ by a record that is zero up to layer n (kernel of the truncated signature)	1		
 K646	Discrete Poincaré lemma on a grid, on any dial	1		
+K647	A curve with jumps has one record once each crossing is given, and its area doesn't depend on the crossing (signature with path functions)	1		
+K648	A length times an entry is the sum of the entries with that letter inserted (shuffle relation with one letter)	1		
+K649	Records join as vectors only on dial 0; two lengths and a face join as the Heisenberg group on every dial	1		

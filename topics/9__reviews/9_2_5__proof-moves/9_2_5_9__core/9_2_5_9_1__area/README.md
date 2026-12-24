@@ -1,6 +1,6 @@
 # Area and volume as layers of a composition
 
-**Tree [9.2.5.9.1-W](../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.9 The core · Lean: `Lean_9_2_5_9_1__LayerRecord.lean`
+**Tree [9.2.5.9.1-W](../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.9 The core · Lean: `Lean_9_2_5_9_1__LayerRecord.lean`, `Lean_9_2_5_9_1__Vectors.lean`
 
 > **Names:** some words on this page (layer, face, box, length, step, turn) also mean something else in standard math,
 > physics or computing. [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
@@ -54,6 +54,35 @@ Nothing is subtracted to isolate the area: the lengths, faces and volume all sta
 
 The core should carry the layer record. The other three are readings of it: use one direction and it is the open dial's
 list (`iteratedSum_one_direction`); subtract opposite faces and it is the signed area.
+
+## How a record relates to a vector
+
+**The lengths are a vector. The whole record is one only on dial 0.** Lean:
+[`Lean_9_2_5_9_1__Vectors.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_9_1__Vectors.lean).
+
+| A vector space says | Lengths, any dial | The whole record |
+|---|---|---|
+| joining is adding | yes (`length_compose`) | only on dial 0 (`entry_compose_dial_zero`); elsewhere a cross term comes in |
+| order doesn't matter | yes | only on dial 0 (`compose_comm_iff_dial_eq_zero`) |
+| everything has an undo | yes | yes, on every dial (`compose_undo`). A number at the wall has no undo; a record is never at a wall, since it holds 0 for the empty word |
+| c·(u + v) = c·u + c·v | yes | yes, with stretching for scaling: lengths times c, areas times c², volumes times c³ (`stretch_compose`) |
+| (c + d)·u = c·u + d·u | yes | no: a step twice as long is not the step taken twice (`face_of_jump_depends_on_cut`). It holds along a straight curve (`Curve.record_segment_add`, page [9.2.5.9.1.3](9_2_5_9_1_3__jumps/README.md)) |
+
+On dial 0 a chain of steps keeps no areas at all, so there the record *is* its lengths. Every dial k with an undo is dial 1 in other
+units (`timesDial_compose`).
+
+**Forget the history and the vector is what is left.** Taking lengths turns joining into adding, every vector is the lengths of some
+step, and what is forgotten is exactly the closed loops, the records whose lengths are all 0.
+
+**Two directions and one area are the Heisenberg group.** Put two lengths and the face between them in an upper triangular 3 by 3
+matrix. Joining walks multiplies the matrices, on every dial (`upperTriangular_compose`). The full record goes on through every
+layer.
+
+**Point plus arrow holds for lengths, and changes for records.** Between two places there is exactly one vector. There are many
+records, and any two of them are one closed loop apart (`stop_eq_iff_differ_by_closed_loop`).
+
+All of this is known: records with an undo form a group of series in letters that don't commute, stretching is its *dilation* (as in
+a Carnot group), and the vectors are that group with its loops divided out.
 
 ## What is true of it: three moves
 
@@ -158,6 +187,8 @@ opposite faces and never the two themselves.
   curve, and the area proofs that read them.
 - [9.2.5.9.1.2 Integrals as recomposed steps](9_2_5_9_1_2__recomposition/README.md): what the steps settle on their own, where the
   start is kept, and the shape of whatever was not recorded.
+- [9.2.5.9.1.3 Curves with jumps](9_2_5_9_1_3__jumps/README.md): a jump is crossed while the clock stands still, and the crossing
+  is one link of the chain of records.
 
 ## Next steps
 
