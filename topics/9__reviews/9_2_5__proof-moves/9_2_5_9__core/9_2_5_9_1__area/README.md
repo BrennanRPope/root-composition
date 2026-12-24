@@ -198,8 +198,8 @@ opposite faces and never the two themselves.
   own piece, with the layer record and the aggregate as sums over them.
 - [9.2.5.9.1.6 What a layer record forgets when steps can be undone](9_2_5_9_1_6__undone-steps/README.md): beyond a step meeting its
   own undo, one rule about three tips on a line, and nothing else.
-- [9.2.5.9.1.7 A curve that never stops is never read as rest](9_2_5_9_1_7__steady-curves/README.md): the rule about three tips is lost once steps are
-  taken in two strides, and a curve that never stops or turns straight back loses only its clock.
+- [9.2.5.9.1.7 A curve that never stops is never read as rest](9_2_5_9_1_7__steady-curves/README.md): for a curve, the record can tell which of
+  two steps swapped around an undone one came first, and a curve that never stops or turns straight back loses only its clock.
 
 ## Next steps
 

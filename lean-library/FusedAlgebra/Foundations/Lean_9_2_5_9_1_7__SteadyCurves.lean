@@ -6,8 +6,9 @@
   Page 9.2.5.9.1.6 found what the record of a chain forgets when steps can be undone: steps of nothing, a step against its
   own undo, and the trade along a line. This file takes two steps from there towards curves.
 
-  1. **The trade needs a step in one piece.** Take every step in two strides instead of one, and the trade is gone: it holds
-     only when two of the three steps are the same, or all three lie along one line through the start
+  1. **A trade goes unseen only for steps in one piece.** A trade swaps the outer two of three steps, the middle one undone. Take
+     every step in two strides instead of one, and the record can tell which of the two came first: it stays the same only when
+     two of the three steps are the same, or all three lie along one line through the start
      (`yield_equal_records_of_trade_in_two_strides_iff`).
   2. **A curve that never stops and turns gently leaves a mark.** Some entry of its record is visibly above zero, at a word
      whose letters come in equal pairs (`Curve.yield_positive_entry_of_steady_curve`). So such a curve is never read as rest, and it has not
@@ -37,7 +38,7 @@ open Moves.Limits.BracketConstructiveReals LayerRecord
 
 set_option linter.unusedSectionVars false
 
-/-! ## 1. The trade needs a step in one piece -/
+/-! ## 1. A trade goes unseen only for steps in one piece -/
 
 section Strides
 variable {R ι : Type} [CommRing R]
@@ -86,7 +87,7 @@ theorem same_or_differ (dirs : List ι) (hd : ∀ i, i ∈ dirs) (u v : ι → R
   · exact .inl (funext fun i => h i (hd i))
   · exact .inr ⟨i, h⟩
 
-/-- **The trade does not survive a second stride.**
+/-- **In two strides, the record can tell which of the two swapped steps came first.**
     Plain words: walk three steps, each in two strides, the middle one undone. The outer two can change places without a trace
     only for a plain reason: two of the three steps are the same, or all three run along one line through the start. A line
     that misses the start, which was enough for steps in one piece, is not enough any more.

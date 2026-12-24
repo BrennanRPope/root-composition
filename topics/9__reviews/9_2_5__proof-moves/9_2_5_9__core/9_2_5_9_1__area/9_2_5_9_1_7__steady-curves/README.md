@@ -7,9 +7,17 @@
 
 ## What this is
 
-Page [9.2.5.9.1.6](../9_2_5_9_1_6__undone-steps/README.md) found what a record forgets about a chain of steps that can be undone: steps of
-nothing, a step against its own undo, and the *trade* along a line. This page asks the same of a curve. **A curve that never stops
-and never turns straight back loses only its clock:** how fast it was walked. The trade does not survive.
+Think of a chain of steps as an event log that only grows: nothing in it is overwritten, and an undo is one more entry. The *record* is what
+is left when the log is replayed and only the totals are kept (page [9.2.5.9.1.5](../9_2_5_9_1_5__full-structure/README.md) keeps every piece). So two
+different logs can replay to one record, and the question is which ones do.
+
+For steps in one piece, page [9.2.5.9.1.6](../9_2_5_9_1_6__undone-steps/README.md) has the answer: logs that differ by steps of nothing, by a step
+against its own undo, and by *trades*. A trade swaps two steps around an undone one: "a, undo b, c" becomes "c, undo b, a". When the tips of the three
+steps share a straight line, both logs replay to the same record, so the record can't tell whether a or c came first.
+
+This page asks the same of a curve. **A curve that never stops and never turns straight back loses only its clock:** how fast it was walked. **And
+for a curve, the two logs of a trade replay to different records, so the record can tell which step came first,** unless all three steps run along
+one line through the start, or two of them are the same.
 
 Status: working. The first two results below are proved in Lean, with no `sorry`, no axiom of choice and no real numbers. The third, that the
 record pins such a curve down completely, is proved by hand. The answer itself has long been known; the route is what may be new. The names are
@@ -18,18 +26,18 @@ provisional and nothing here is in the move register. Parent: [9.2.5.9.1 Area an
 
 | Result | Status |
 |---|---|
-| 1. The trade is lost as soon as each step is taken in two strides | **Lean**, `yield_equal_records_of_trade_in_two_strides_iff` |
+| 1. Once each step is taken in two strides, the record can tell which of the two swapped steps came first, with the same two exceptions | **Lean**, `yield_equal_records_of_trade_in_two_strides_iff` |
 | 2. A curve that never stops and turns gently has an entry visibly above zero | **Lean**, `Curve.yield_positive_entry_of_steady_curve` |
 | 3. Two such curves with the same record are the same curve, up to clock and starting point; corners are allowed, short of straight back | **by hand**, numbers checked |
 
 ## 1. What becomes of the trade
 
-![Left, two walks round the same three steps enclose two kinds of area that cancel. Right, tips of steps cut into one, two, four and endlessly many strides: a straight line, then ever more bent parabolas](figures/the-trade-is-lost.png)
+![Left, two walks round the same three steps enclose two kinds of area that cancel. Right, tips of steps cut into one, two, four and endlessly many strides: a straight line, then ever more bent parabolas](figures/the-trade-shows.png)
 
 **The trade sweeps nothing on balance.** Changing "a, undo b, c" into "c, undo b, a" moves the walk across a six-sided patch. Its area, counted
 with sign, is twice the triangle of the three tips, so it is zero exactly when the tips share a line.
 
-**But that is only the first layer that could show it.** Cut a step v into n strides of v/n, and its tip gains a second layer:
+**But that is only the first layer that could show the swap.** Cut a step v into n strides of v/n, and its tip gains a second layer:
 
 | Equation | Shape |
 |---|---|
@@ -41,8 +49,8 @@ places only when two of the three steps are the same, or all three run along one
 difference is the fourth, where it is t(t − 1)·qᵢ²·(bⱼqᵢ − bᵢqⱼ) (`trade_in_two_strides_fourth_layer`): zero at the two meeting points t = 0 and t = 1,
 and when q runs along b. For three strides and for a curve the same was checked on examples.
 
-So the trade belongs to steps in one piece. For a curve, only lines through the start are left, and there trading is just walking further
-along the same line, or back.
+So a trade goes unseen only when each step is taken in one piece. For a curve it shows in the record, apart from the two exceptions. Along one
+line through the start, swapping only changes the order of walking on and back along that line.
 
 ## 2. The needle
 
@@ -70,7 +78,7 @@ back from anywhere above −1. Only a corner straight back lands on −1 itself 
 came. This takes the place of the wall of page [9.2.5.9.1.4](../9_2_5_9_1_4__signature/README.md), where a step had slope 0, and of the step w of
 page 9.2.5.9.1.6.
 
-![Left, a loop and a stretch walked and walked back, both ending where they start. Right, the log of the loop's reading rises along strength times length; the other stays at 0](figures/loop-or-back.png)
+![Left, a loop and a stretch walked and walked back, both ending where they start. Right, the logarithm of the loop's reading rises along strength times length; the other stays at 0](figures/loop-or-back.png)
 
 A loop shows the difference. It ends where it started, so every length in its record is 0, and so is the total of the first equal pairs.
 Its reading still rises.
@@ -131,8 +139,8 @@ start; what is left never turns straight back. So two such walks have one record
 1. **The heights did not carry over.** Page 9.2.5.9.1.6 lowers a chain through finitely many heights. A curve's straight piece acts as e^v, which is
    not a ratio of polynomials, so the space of its suffixes has no finite set of heights to go down.
 2. **Layer by layer went nowhere quickly.** The trade in two strides leaves layers one to three untouched once the tips share a line. Only the fourth shows it, and by
-   hand the third looked like a proof that the trade survives.
-3. **Asking when the swap fails gave the parabola,** and with it the picture: the trade needs steps in one piece.
+   hand the third looked like a proof that a curve's record can't show a trade either.
+3. **Asking when the swap fails gave the parabola,** and with it the picture: a trade goes unseen only for steps in one piece.
 4. **For curves, growth took the place of zero.** Instead of a reading that hits 0, take one that must grow. The known tool is the development of a path
    into hyperbolic space. The size and needle are its simplest coordinates, and the proof shrank to one inequality.
 5. **Speed 1 was not needed.** Written with differences, the turning bound covers changes of speed as well, which let the Lean proof stay on fractions.
@@ -163,7 +171,7 @@ start; what is left never turns straight back. So two such walks have one record
 | straight pieces: the merged walk is the unique shortest one | **known** (the piecewise linear loop group, as in the 2025 paper on surfaces below) |
 | moves of curves that sweep no area, and their agreement with walking back | **known** as thin homotopy |
 | the development into hyperbolic space, and its growth at the rate of the length | **known** (Hambly and Lyons) |
-| the trade is lost at the second stride, and the parabola of tips | **not found in print**, in a short search. It is a small computation |
+| the record shows a trade from the second stride on, and the parabola of tips | **not found in print**, in a short search. It is a small computation |
 | result 2 on fractions, with a gain that does not depend on the cut, constructive and in Lean | **ours**: the route and the formal proof, not the fact. No finished formal proof about records of curves was found |
 | result 3 by the length as a clock | the statement is **known**; this short constructive proof was **not found in print**, in a short search. Treat it as possibly new, not as new |
 

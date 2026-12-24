@@ -29,7 +29,7 @@ def bare(ax):
     for s in ax.spines.values(): s.set_visible(False)
 
 
-# 1. The trade sweeps nothing on balance, and is lost at the second stride
+# 1. The trade sweeps nothing on balance, and shows in the record from the second stride on
 fig, (l, r) = plt.subplots(1, 2, figsize=(12, 5.2))
 a, b, c = (1.8, .68), (.6, 1.4), (-.4, 2.0)
 plus = lambda p, q, s=1: (p[0] + s * q[0], p[1] + s * q[1])
@@ -59,7 +59,7 @@ for n, col, lab in ((1, INK, "1 stride"), (2, GREEN, "2 strides"), (4, BLUE, "4 
 for x, t in ((0, "b"), (1, "c"), (2, "a")): r.text(x, -.16, t, ha="center", va="center", fontsize=14, fontweight="bold")
 r.set_xlim(-.1, 2.75); r.set_ylim(-.3, 2.15); bare(r); r.set_ylabel("second layer of the step", fontsize=11, color=GREY)
 r.set_title("Cut each step finer and the tips leave their line:\nno straight line meets a bent one three times", fontsize=13, loc="left")
-save(fig, "the-trade-is-lost.png")
+save(fig, "the-trade-shows.png")
 
 # 2. The needle follows a gentle turn, and gets stuck only at straight back
 fig, (l, r) = plt.subplots(1, 2, figsize=(12, 4.8), gridspec_kw=dict(width_ratios=(1.15, 1)))
@@ -101,7 +101,7 @@ l.set_aspect("equal"); l.set_xlim(-.9, 3.2); bare(l); l.set_title("Both end wher
 lams = [.25 * i for i in range(25)]                                     # past 6, rounding pushes the red walk off its wall
 r.plot(lams, [4 * x for x in lams], color=PALE, lw=5, label="strength times length"); r.plot(lams, [needle(long_loop, 4, x, 8000)[-1][1] for x in lams], color=BLUE, lw=2.8, label="the loop")
 r.plot(lams, [needle(out_and_back, 4, x, 8000)[-1][1] for x in lams], color=RED, lw=2.8, label="walked and walked back")
-r.set_xlabel("strength of the reading", fontsize=11); r.set_ylabel("log of the reading", fontsize=11); r.legend(frameon=False, fontsize=11)
+r.set_xlabel("strength of the reading", fontsize=11); r.set_ylabel("logarithm of the reading", fontsize=11); r.legend(frameon=False, fontsize=11)
 for s in ("top", "right"): r.spines[s].set_visible(False)
 r.set_title("One reading grows with the length,\nthe other stays at rest", fontsize=13, loc="left")
 save(fig, "loop-or-back.png")
