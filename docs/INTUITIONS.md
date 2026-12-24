@@ -11,6 +11,31 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 24, 2026
 
+### The universe as a distributed system
+
+- *The conjecture (not a result):* the universe is a distributed system in the literal sense: many places, each with its own clock
+  and its own log, that agree only by passing signals.
+- *Context:* the append-only log of steps on page
+  [9.2.5.9.1.5](../topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_5__full-structure/README.md), and an
+  earlier form of the same thought under [Dec 1](#dec-1-2026): causal consistency, distributed clocks that tend to agree, and gravity
+  as their sync.
+- *Where it already stands in the project:* own clocks with no shared zero (axiom 2b), updates that read only their neighbours (3a)
+  and neighbours that pull toward agreement (3b), all on [AXIOMS.md](AXIOMS.md). Those are assumptions the conjecture reads together,
+  not evidence for it.
+- *Known, and a piece of history:* computing took this picture from relativity in the first place. Lamport's 1978 paper on ordering
+  events in a distributed system grew out of a note by Johnson and Thomas on keeping copies of a database in step. He saw in it what
+  special relativity says: events have no order that everyone shares, only a partial one, in which one event comes before another when
+  it could have affected it. There is one twist. Relativity counts the signals that *could* be sent; Lamport counts only the messages
+  that *were* sent. So reading the universe as a distributed system carries an idea from physics back to where it came from. The order
+  itself and its consistent cuts are on [4.4.24](../topics/4__gravity/4_4__time-study/4_4_24__down-set-growth/README.md), step 2.
+- *What it could mean here (conjecture):* no single master order; one log for each place, ordered against the others only where signals
+  reach.
+- *Tried:* nothing yet under this name. *A test it suggests:* swap two log entries too far apart to signal; nothing that can be measured
+  should change.
+- *Sources:* L. Lamport, "Time, Clocks, and the Ordering of Events in a Distributed System", *Comm. ACM* 21 (1978) 558–565, and his
+  notes on it on his [publications page](https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system);
+  P. Johnson and R. Thomas, "The Maintenance of Duplicate Databases" (cited through Lamport's notes, not read).
+
 ### A negative that sweeps by its size
 
 - *The conjecture:* use the absolute value for the sweep and keep the sign, so that negatives mirror positives; it may be more

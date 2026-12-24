@@ -148,8 +148,11 @@ well-studied mathematics:
   Meyer and Sorkin 1987). So lattice → order → geometry.
 - **The distributed-systems reading is known too.** In a distributed computation the "happened before" order (Lamport
   1978) has down-sets called **consistent cuts**: the global states an observer could see without a global clock. They
-  form exactly this lattice (Mattern 1989). Brennan's "distributed system with causal consistency rather than a global
-  clock" is this picture, already worked out in computing.
+  form exactly this lattice (Mattern 1989). A distributed system with causal consistency instead of a global clock is
+  this picture, already worked out in computing. Computing had it from physics: Lamport credits special relativity, where
+  events have only a partial order, with the difference that relativity counts the signals that could be sent and he
+  counts only the messages that were. The history, and the conjecture that reads the universe this way, are in
+  [INTUITIONS.md](../../../../docs/INTUITIONS.md#the-universe-as-a-distributed-system).
 
 **What repeats earlier work.** Three things on this page were already in the repo under other names:
 
