@@ -200,7 +200,8 @@ opposite faces and never the two themselves.
 - [9.2.5.9.1.6 What layer aggregates forget when steps can be undone](9_2_5_9_1_6__undone-steps/README.md): beyond a step meeting its
   own undo, one rule about three tips on a line, and nothing else.
 - [9.2.5.9.1.7 A curve that never stops is never read as rest](9_2_5_9_1_7__steady-curves/README.md): for a curve, the layer aggregates can tell which of
-  two steps swapped around an undone one came first, and a curve that never stops or turns straight back loses only its clock.
+  two steps swapped around an undone one came first, and a curve that never stops and turns gently loses only its clock and its starting point
+  (all in Lean; with corners short of straight back, by hand).
 
 ## Next steps
 

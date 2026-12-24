@@ -2556,6 +2556,181 @@ FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.withLeadingO
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.withLeadingOne_step	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.withLeadingOne_undo	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.yield_equal_layer_aggregates_with_undos_iff_common_unwinding	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.L_pos	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.R_pos	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.c'_pos	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.c_pos	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.enough	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.exact	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.exact'	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.g_pos	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.gets_nowhere	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.hL	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.hR	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.hR'	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.hc	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.hc'	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.hg	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.hγ	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.j_pos	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.q_le	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.q_pos	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.strong	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Choices.γ_pos	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Curve.Steady.follows	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Curve.Steady.paced	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Curve.Steady.stops_follow	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Curve.entries_near	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Curve.far_within	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Curve.readings_near	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Curve.room	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Curve.same_reach	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Curve.step_within	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.EveryFineEnough.and	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.EveryFineEnough.mono	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FadesAfter.add	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FadesAfter.bend	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FadesAfter.bends	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FadesAfter.congr	Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FadesAfter.mul	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FadesAfter.mul_place	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FadesAfter.polynomial	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FadesAfter.power	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FadesAfter.shift	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FadesAfter.succ	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FadesAfter.zero	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FineFor.extra	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FineFor.narrow	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FineFor.seconds	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FineFor.small	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FineFor.under	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.FineFor.width	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Fits.above	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Fits.below	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Fits.close	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Fits.fine	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Fits.rest	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Fits.second	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Fits.seconds	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Fits.strength	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Fits.strong	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.at_end	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.at_least	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.at_most	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.even	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.growth_le	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.invariant	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.keeps_up	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.lam_le_mu	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.mu_le	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.never_stops	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.one_step	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.ready	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.rest	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.slight	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.turn_pos	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.turns_gently	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Paced.uneven_nonneg	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.credit_le	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.credit_nonneg	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.extra	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.far_end	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.fits	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.head	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.length_le	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.narrow	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.paced	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.pairing_ge	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.pairing_le	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.pos	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.second_nonneg	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.seconds	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.sizes	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.tail	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.turning	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.under	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Ready.width_nonneg	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.RoomToGrow.carry_within	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.RoomToGrow.far_layers_within	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.RoomToGrow.first_layer_within	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.RoomToGrow.gets_nowhere	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Within.of_stronger	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Within.pow	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Written.each	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Written.nonneg	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Written.paced	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Written.precise	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Written.total	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.Written.turning	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.bendWeight_falls	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.bendWeight_far	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.bendWeight_le_middle	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.bendWeight_middle_pos	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.bends_at_middle	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.bothSides_bend_middle	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.bothSides_bend_succ	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.boxWidth_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.boxWidth_pos	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.boxWidth_scale	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.carry_add	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.carry_congr	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.carry_eq_layers	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.carry_eq_sums	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.carry_thereAndBack	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.carry_turns	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.carry_undone	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.carry_within_growth	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.choices_exist	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.dot_comm	Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.dot_neg_left	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.dot_scale	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.dot_speed	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.dot_square_three	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.dot_step_left	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.dot_within	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.dot_zero	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.fineFor_eventually	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.fine_power	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.fine_width	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.firstPast_mono	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.firstPast_spec	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.first_layer	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.growth_add	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.growth_alike	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.growth_ge_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.growth_ge_sum	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.growth_le_of_sum_le	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.growth_le_power	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.growth_mono	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.growth_rest_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.harmonic_le	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.inverse_of_pos	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.layers_near	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.lengths_agree	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.match_by_length	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.matched_sums	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.natCast_two_mul	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.needle_eq_layers	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.pairedTotal_near	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.pairing_carry_within	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.pairing_four_points	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.pairing_step	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.pairing_undo	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.pick_each	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.power_le_four	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.power_le_power_of_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.pull_within	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.root_from_below	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.rsum_backwards	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.rsum_front	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.rsum_le_const	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.rsum_stepOf	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.rsum_thereAndBack	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.thereAndBack_cases	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.there_and_back_bounded	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.value_at_middle_within	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.weighed_bend	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve	Moves.Layers.yield_curves_follow_each_other_of_equal_layer_aggregates	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SteadyCurves	Moves.Layers.Curve.Steady.never_stops	
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SteadyCurves	Moves.Layers.Curve.Steady.reachIn_pos	
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SteadyCurves	Moves.Layers.Curve.Steady.slowest_pos	

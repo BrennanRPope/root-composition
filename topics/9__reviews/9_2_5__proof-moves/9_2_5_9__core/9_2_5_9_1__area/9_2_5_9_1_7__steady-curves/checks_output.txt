@@ -15,4 +15,10 @@ PASS a loop is not walked back: it ends where it started and still reads its len
 PASS chain of 40 steps: reading 2.887e+05, turning 1.998
 PASS chain of 160 steps: reading 1.778e+06, turning 2.000
 PASS chain of 640 steps: reading 3.113e+06, turning 2.000
-ok (17 pass)
+PASS exact: the reading of there and back is the pairing of the two readings, at strengths of either sign
+PASS the first layer is half the square of how far a walk got, less half the squares of its steps
+PASS four points: two needles that both pair small with a third pair small with each other
+PASS exact: a polynomial with 2n coefficients is settled at 0 by the n places on either side, with shares at most 1
+PASS there and back along one curve by two clocks reads as rest at every strength: largest gap 6.0e-07
+PASS there and back along two different curves grows with the strength, and stays within 1 below 0: 0.999, -0.107, 0.721, 83.7, 2.2e+04, 6.62e+06
+ok (23 pass)

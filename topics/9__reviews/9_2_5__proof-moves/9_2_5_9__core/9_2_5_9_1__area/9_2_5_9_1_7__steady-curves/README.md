@@ -1,8 +1,8 @@
 # A curve that never stops is never read as rest
 
-**Tree [9.2.5.9.1.7-W](../../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.9 The core › 9.2.5.9.1 Area · Lean: `Lean_9_2_5_9_1_7__SteadyCurves.lean`
+**Tree [9.2.5.9.1.7-W](../../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.9 The core › 9.2.5.9.1 Area · Lean: `Lean_9_2_5_9_1_7__SteadyCurves.lean`, `Lean_9_2_5_9_1_7__SameCurve.lean`
 
-> **Names:** some words on this page (aggregate, reading, trade, needle, strength, steady, wall) also mean something else in standard
+> **Names:** some words on this page (aggregate, reading, trade, needle, strength, steady, wall, follows, pairing) also mean something else in standard
 > math, physics or computing. [NAMING-COLLISIONS.md](../../../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 ## What this is
@@ -23,16 +23,17 @@ For a curve they can. **A curve that never stops and never turns straight back l
 trade then have different totals, so the totals show which step came first,** unless all three steps run along one line through the start, or two of them are
 the same.
 
-Status: working. The first two results below are proved in Lean, with no `sorry`, no axiom of choice and no real numbers. The third, that the
-layer aggregates pin such a curve down completely, is proved by hand. The answer itself has long been known; the route is what may be new. The names are
+Status: working. All three results below are proved in Lean, with no `sorry`, no axiom of choice and no real numbers; the third for curves without
+corners, and by hand with corners. That layer aggregates pin down such a curve has long been known; the route is what may be new. The names are
 provisional and nothing here is in the move register. Parent: [9.2.5.9.1 Area and volume as layers of a composition](../README.md). Lean:
-[`Lean_9_2_5_9_1_7__SteadyCurves.lean`](../../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_9_1_7__SteadyCurves.lean).
+[`Lean_9_2_5_9_1_7__SteadyCurves.lean`](../../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_9_1_7__SteadyCurves.lean) (results 1 and 2) and
+[`Lean_9_2_5_9_1_7__SameCurve.lean`](../../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_9_1_7__SameCurve.lean) (result 3).
 
 | Result | Status |
 |---|---|
 | 1. Once each step is taken in two strides, the layer aggregates can tell which of the two swapped steps came first, with the same two exceptions | **Lean**, `yield_equal_layer_aggregates_of_trade_in_two_strides_iff` |
 | 2. A curve that never stops and turns gently has an entry visibly above zero | **Lean**, `Curve.yield_positive_entry_of_steady_curve` |
-| 3. Two such curves with the same layer aggregates are the same curve, up to clock and starting point; corners are allowed, short of straight back | **by hand**, numbers checked |
+| 3. Two such curves with the same layer aggregates go to the same places in the same order: only the clock and the starting point can differ | **Lean**, `yield_curves_follow_each_other_of_equal_layer_aggregates`; with corners short of straight back, **by hand**, numbers checked |
 
 ## 1. What becomes of the trade
 
@@ -110,7 +111,48 @@ The proof runs on a cut of the curve, in fractions only:
 
 It is one argument for the whole curve, and it hands back the word, not only the news that one exists.
 
-## 3. The layer aggregates pin the curve down (by hand)
+## 3. Same layer aggregates, same curve
+
+![Left, two curves from one start, walked along the first and back along the second. Right, the reading of that walk against the square of the strength: flat at 1 when both are one curve walked by two clocks; for two different curves it dips below 1 on the left and shoots up on the right](figures/there-and-back.png)
+
+**Two curves that never stop and turn gently, with the same layer aggregates, go to the same places in the same order.** Only the clock and the starting
+point can differ (`yield_curves_follow_each_other_of_equal_layer_aggregates`). In Lean, *follows* (`Curve.Follows`) means: for every ε there is a rising
+match of times, starts matched, that keeps the two places within ε, each place seen from its own start. The theorem says that each curve follows the other.
+
+**The idea.** Pick a stop on each curve, equally far along. Walk the rest of the first curve, then back along the rest of the second. If the curves are one,
+this walk undoes itself and reads as rest. The proof goes the other way: it shows that the reading of this *there and back* stays bounded at every
+strength, and that such a walk gets nowhere. So the two stops are at one place.
+
+| Step | Equation | Shape |
+|---|---|---|
+| a steady walk of length ℓ at strength L reads between e^(L·ℓ), over a fixed number, and e^(L·ℓ) | q = y + L·(Z·v)/\|v\| becomes exactly q·(1 + L·\|v\|) in a step, and a turn costs it at most a factor 1 + ζ | the size and the pull together stretch like a straight walk |
+| there and back is a pairing of two readings | y·y′ − w·Z·Z′, with w = L² | how far apart two points of hyperbolic space are |
+| both whole curves have one reading, so there and back stays under a fixed number | (1 − a·b) ≤ 2(1 − a·c) + 2(1 − b·c), by the square of a + b − 2c | two places on the way to one far place, equally far along, are close together |
+| below w = 0 a reading turns instead of growing | y² + \|w\|·Z² grows only in second order | a turn of a sphere, not a stretch |
+| a series in w that stays bounded on both sides of 0 is constant | its first coefficient is at most a share log(n)/n of the bound, for every n | a polynomial with 2n coefficients can't hide its value at 0 from n places on either side |
+| the first coefficient is ½·\|how far the walk got\|² | y = 1 + w·Σ(pairs) + … | the first layer of equal pairs |
+
+The fifth step is where both signs are needed: cos √w stays bounded to the right of 0 and is not constant. The layers past the first 2n add little up to
+a strength in step with n, so a polynomial does for the series. Everything happens on one fine cut, in fractions, by one argument for the whole curve.
+
+| Step | Lean |
+|---|---|
+| the reading keeps up with the length | `Paced.keeps_up`, `Paced.growth_le`, `carry_within_growth` |
+| there and back is a pairing | `carry_thereAndBack` |
+| four points | `pairing_four_points`, `Ready.pairing_le` |
+| equal totals give equal lengths, and the stops are matched by length | `Ready.length_le`, `match_by_length` |
+| below 0 a reading turns | `carry_turns` |
+| no hiding at 0 | `value_at_middle_within` |
+| there and back gets nowhere | `RoomToGrow.gets_nowhere` |
+| curves with the same layer aggregates have readings that close in on each other | `Curve.readings_near` |
+| for every stop of a fine cut, then for every moment | `Curve.Steady.stops_follow`, `Curve.Steady.follows` |
+
+**What corners would take in Lean.** Only the first step uses that the curve turns gently. At a corner the pull can point back for a while, so the bound
+has to start from a pull of −1 + c instead of 0, and lose a factor there. The other steps never look at the turning.
+
+## 4. The same with corners (by hand)
+
+This is an older route to result 3. It is longer, and it covers corners, which the Lean proof does not.
 
 Take curves walked at speed 1, made of finitely many stretches that turn gently, joined at corners that are not straight back: at each corner the
 old and new directions have u·u′ ≥ −1 + 2c with c > 0. Straight pieces are the case K = 0.
@@ -148,6 +190,8 @@ start; what is left never turns straight back. So two such walks have the same l
 4. **For curves, growth took the place of zero.** Instead of a reading that hits 0, take one that must grow. The known tool is the development of a path
    into hyperbolic space. The size and needle are its simplest coordinates, and the proof shrank to one inequality.
 5. **Speed 1 was not needed.** Written with differences, the turning bound covers changes of speed as well, which let the Lean proof stay on fractions.
+6. **The first proof of result 3 was the wrong one to build.** It reads a clock off the curve and then rebuilds the direction at every moment, which needs
+   approximation by polynomials. Asking instead why there and back should be rest left one number to show zero, and strengths on both sides of 0 did it.
 
 ## What is checked
 
@@ -157,14 +201,18 @@ start; what is left never turns straight back. So two such walks have the same l
   many (never holds), over 324 triples.
 - Floating point: the lag of the needle, the clock's error, the cost of a corner (the factor (1 + cos)/2), a walk out and back, and a loop.
 - The gain of a chain cut into 40, 160 and 640 steps, which does not shrink.
+- For result 3: exact, on fractions, the pairing of there and back and the shares at 0; in floating point, the first layer, the four points, and there and back
+  along one curve by two clocks and along two different curves.
 
 ## Assumptions
 
 - Result 1: a field where equality can be decided, in which 4 is not 0, and finitely many directions.
 - Result 2: an ordered field whose order can be decided and whose whole numbers have no upper bound (the fractions), curves with fraction places at fraction
   times, as on page [9.2.5.9.1.1](../9_2_5_9_1_1__curved-edges/README.md), and bounds that are given: top speed, slowest speed, turning.
-- Result 3, by hand: constructive reals; the corners and the bounds are given. Nothing else has to be decided.
-- By hand only: result 3, and the area of the six-sided patch in the limit of small steps.
+- Result 3, in Lean: the assumptions of result 2, for both curves, and that each takes some time. The conclusion holds in the directions in which the curves
+  are steady. That two curves which follow each other are one curve by two clocks is the usual reading, and is not stated in Lean.
+- Result 3 with corners, by hand: constructive reals; the corners and the bounds are given. Nothing else has to be decided.
+- By hand only: result 3 with corners, and the area of the six-sided patch in the limit of small steps.
 
 ## Known vs new
 
@@ -177,16 +225,19 @@ start; what is left never turns straight back. So two such walks have the same l
 | the development into hyperbolic space, and its growth at the rate of the length | **known** (Hambly and Lyons) |
 | the layer aggregates show a trade from the second stride on, and the parabola of tips | **not found in print**, in a short search. It is a small computation |
 | result 2 on fractions, with a gain that does not depend on the cut, constructive and in Lean | **ours**: the route and the formal proof, not the fact. No finished formal proof about signatures of curves was found |
-| result 3 by the length as a clock | the statement is **known**; this short constructive proof was **not found in print**, in a short search. Treat it as possibly new, not as new |
+| result 3 | the statement is **known**. The proof in Lean, on fractions and with no choice, is **ours**; no finished formal proof of it was found |
+| the route of result 3: there and back bounded at strengths on both sides of 0, so it gets nowhere | **not found in print**, in a short search. Its parts are known: the hyperbolic development, the four-point condition, central differences, and that a series of slow growth bounded on a line is constant (Phragmén and Lindelöf, Liouville). Treat it as possibly new, not as new |
+| result 3 by the length as a clock | **not found in print** either, in a short search; possibly new |
 
-**Is there a lead?** Yes, a modest one: result 3 in Lean would give a constructive proof, checked by computer, that layer aggregates pin down a curve. The mathematics
-is settled by others, so its worth is in the proof and the picture, not in a new fact.
+**Is there a lead?** Yes, a modest one. Result 3 is a constructive proof, checked by computer, that layer aggregates pin down a curve. The fact is
+settled by others, so its worth is in the proof and the picture. The proof only uses finitely many readings, so it should give what the known proofs by
+contradiction don't: how close two curves must be when finitely many of their totals agree up to an error.
 
 ## Next steps
 
-- **Result 3 in Lean.** Three parts are missing: the reading with one marked letter as a sum over the layer aggregates, the clock's bound on a cut (the exact
-  equation above, in differences), and approximation by polynomials on fractions. The first two are close to what is here; the third is new to the library.
-- **Corners in result 2.** The hand proof covers them. The Lean proof needs the pull tracked as a share of the size from below −1 + c upwards.
+- **How many totals settle how much.** Read off the Lean proof how many layers, and how exactly, fix a curve to within ε. The proof already runs on one cut
+  and finitely many strengths.
+- **Corners, in results 2 and 3.** The hand proof covers them. The Lean proof needs the pull tracked as a share of the size from below −1 + c upwards.
 - **Any curve with a top speed.** Whether a curve ever stops can't be decided in general. The likely form has an error: layer aggregates that agree closely in many
   layers come from curves that agree closely once what is walked back is cut away.
 

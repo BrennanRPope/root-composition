@@ -658,3 +658,4 @@ K656	The sign-symmetric extension of the operation from numbers at least 0 is un
 K657	Two chains of steps, some undone, have the same layer aggregates exactly when one chain folds down to both by dropping steps of nothing, cancelling a step against its undo, and trading the outer two of three steps whose tips are collinear	1		
 K658	When every step is taken in two strides, the outer two of three steps, the middle one undone, change places without a trace only if two of the steps are equal or all three lie along one line through the start	1		
 K659	A curve that never stops and turns gently has an entry of its layer aggregates visibly above zero, at a word of equal pairs, so its layer aggregates are not those of rest	1		
+K660	Two curves that never stop and turn gently, with the same layer aggregates, go to the same places in the same order, as closely as wanted, each seen from its own start	1		

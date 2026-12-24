@@ -1,5 +1,5 @@
 """Page 9.2.5.9.1.7: the needle of a curve, for checks.py and figures.py. Plain Python, floating point (Runge-Kutta)."""
-from math import cos, sin, pi
+from math import cos, sin, pi, cosh, sinh, sqrt
 
 
 def needle(u, T, lam, n=20000, back=False):
@@ -27,3 +27,26 @@ def out_and_back(t): return bend(t) if t < 2 else tuple(-c for c in bend(4 - t))
 def corner(deg):
     a = deg * pi / 180
     return lambda t: (1.0, 0.0) if t < 1 else (cos(a), sin(a))
+
+
+def there_and_back(u, v, w, n=3000):
+    """The size of the reading of a walk along u and back along v, at squared strength w of either sign. u and v give (step x, step y)
+    for i = 0 .. n-1; every step is a straight piece, taken exactly."""
+    y, a, b = 1.0, 0.0, 0.0
+    for dx, dy in [u(i) for i in range(n)] + [tuple(-c for c in v(i)) for i in range(n - 1, -1, -1)]:
+        d = sqrt(dx*dx + dy*dy); r = sqrt(abs(w))
+        if d == 0: continue
+        c, s = (cosh(r*d), sinh(r*d)/r) if w > 0 else (cos(r*d), sin(r*d)/r) if w < 0 else (1.0, d)
+        ex, ey = dx/d, dy/d; p = a*ex + b*ey
+        y, p2 = c*y + w*s*p, c*p + s*y
+        a, b = a + (p2 - p)*ex, b + (p2 - p)*ey
+    return y
+
+
+def by_clock(u, T, clock, n=3000):
+    """The steps of the walk with direction u and speed 1, read off at the times clock(0) = 0, ..., clock(1) = T."""
+    m = 20000; P = [(0.0, 0.0)]
+    for i in range(m): c = u((i + .5)*T/m); P.append((P[-1][0] + c[0]*T/m, P[-1][1] + c[1]*T/m))
+    def at(t): x = min(max(t/T, 0), 1)*m; i = min(int(x), m - 1); f = x - i; return tuple(P[i][k] + f*(P[i+1][k] - P[i][k]) for k in (0, 1))
+    S = [at(clock(i/n)) for i in range(n + 1)]
+    return lambda i: (S[i+1][0] - S[i][0], S[i+1][1] - S[i][1])
