@@ -64,7 +64,7 @@ def swaps(n):
     return sum(ex), len(ex)
 for n in (1, 2, 3, 0):
     s, t = swaps(n)
-    check(f"exact: tips on one line off the start, {n or 'endlessly many'} stride(s)", s == (t if n == 1 else 0), f"{s} of {t} swaps keep the record")
+    check(f"exact: tips on one line off the start, {n or 'endlessly many'} stride(s)", s == (t if n == 1 else 0), f"{s} of {t} swaps keep the layer record")
 
 kap = 1.5
 T = 4.0

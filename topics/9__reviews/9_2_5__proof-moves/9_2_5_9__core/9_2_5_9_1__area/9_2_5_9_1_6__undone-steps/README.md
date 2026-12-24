@@ -136,7 +136,7 @@ points and lines instead of to lengths.
   neighbouring tiles share at most one edge.
 - **Lines alone.** State and prove in Lean that two sets of steps with the same lines through them have the same chains with equal records.
 - **Curves** (taken up on page [9.2.5.9.1.7](../9_2_5_9_1_7__steady-curves/README.md)). A straight piece of a curve acts as e^v and not as 1 + v, so
-  finitely many heights are not enough there. Once steps are taken in two strides, the record can tell which of the two
+  finitely many heights are not enough there. Once steps are taken in two strides, the layer record can tell which of the two
   swapped steps came first, and turning straight back takes the
   place of w.
 - **"Visibly different" points**, so that constructive reals are covered.
