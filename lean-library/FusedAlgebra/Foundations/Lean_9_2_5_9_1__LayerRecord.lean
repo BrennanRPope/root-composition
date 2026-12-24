@@ -77,6 +77,11 @@ theorem cutSum_of_zero_after (b : List ι → R) : ∀ (a : List ι → R) (w : 
     simp only [cutSum]; rw [cutSum_of_zero_after b (fun u => a (i :: u)) w fun j u => h i (j :: u), h i []]
     constructive_ring
 
+/-- Nothing composed at the back makes nothing. -/
+theorem cutSum_zero_right : ∀ (a : List ι → R) (w : List ι), cutSum a (fun _ => 0) w = 0
+  | a, [] => by simp only [cutSum]; constructive_ring
+  | a, i :: w => by simp only [cutSum]; rw [cutSum_zero_right]; constructive_ring
+
 /-! ## 2. The record, its fields, and composing two of them -/
 
 /-- **LayerRecord**: everything a walk has made, layer by layer.
@@ -430,8 +435,8 @@ variable {R ι : Type} [CommRing R]
 
 /-- **twiceSignedArea**: one region less the other, counted with a sign.
     Formal: face i j − face j i.
-    Plain words: twice the area between a walk and the straight line from its start to its end; for a closed walk, twice
-    the area it goes round, positive when the turn from i to j comes first.
+    Plain words: on dial 1, twice the area between a walk and the straight line from its start to its end; for a closed walk, twice
+    the area it goes round, positive when the turn from i to j comes first. On dial k, k times that.
     Standard terms: twice the Lévy area; the shoelace sum (geometry). -/
 def LayerRecord.twiceSignedArea (a : LayerRecord R ι) (i j : ι) : R := a.face i j - a.face j i
 
@@ -469,19 +474,16 @@ theorem chainThroughCorners_succ (k : R) (P : Nat → ι → R) (m : Nat) :
   congr 1
   apply LayerRecord.ext; funext w
   show (step _).entry w + 0 + k * cutSum _ (fun _ => 0) w = _
-  have z : cutSum (step fun i => P (m + 1) i - P m i).entry (fun _ => 0) w = 0 := by
-    match w with
-    | [] => show (0 : R) * 0 = 0; constructive_ring
-    | i :: w =>
-      have c := cutSum_of_zero_after (fun _ => 0) (fun x => (step fun i => P (m + 1) i - P m i).entry (i :: x)) w fun _ _ => rfl
-      show (0 : R) * 0 + cutSum _ _ w = 0; rw [c]; constructive_ring
-  rw [z]; constructive_ring
+  rw [cutSum_zero_right]; constructive_ring
 
-theorem length_chainThroughCorners (k : R) (P : Nat → ι → R) (i : ι) : ∀ m, (chainThroughCorners k P m).length i = P m i - P 0 i
-  | 0 => by show (0 : R) = _; constructive_ring
-  | m + 1 => by
-    rw [chainThroughCorners_succ, length_compose, length_chainThroughCorners k P i m]
-    show _ + (P (m + 1) i - P m i) = _; constructive_ring
+/-- **How far a walk goes is its last place less its first.** Carry takes the lengths of the steps to a plain sum, and collapse
+    adds that sum up. -/
+theorem length_chainThroughCorners (k : R) (P : Nat → ι → R) (i : ι) (m : Nat) : (chainThroughCorners k P m).length i = P m i - P 0 i := by
+  have c := (CompositionCompatibleRelation.ofMap (fun a : LayerRecord R ι => a.length i) (op := compose k) (e := rest) (op' := circK 0) (e' := 0) rfl
+    fun a b => (length_compose k a b i).trans (circK_weight_zero _ _).symm).fold (fun t => step fun i => P (t + 1) i - P t i)
+      (fun t => P (t + 1) i - P t i) (List.range m) fun _ _ => rfl
+  rw [← rsum_telescope (fun t => P t i) m, ← chain_zero_range_eq_rsum]
+  unfold chainThroughCorners chainOfSteps; rw [List.map_map]; exact c
 
 /-- **A face of a walk is an area under a curve**: height so far times the next bit of width, added up. -/
 theorem face_chainThroughCorners (k : R) (P : Nat → ι → R) (i j : ι) : ∀ m,
@@ -535,9 +537,11 @@ example : (chainOfSteps 1 [side 0 2, side 1 3, side 2 5]).box 0 1 2 = 30 := by d
 example : (chain (1 : Int) [1, 1]).aggregate = (chain 1 [3, 0]).aggregate ∧ esymm [(1 : Int), 1] 2 ≠ esymm [(3 : Int), 0] 2 := by decide
 
 -- A miss that marks a bound: round a unit square the record holds the area, 1 (twice it is 2), while the same four steps as
--- affine maps, slope 1 + x and intercept y, do not compose to a shift at all: their slopes multiply to 0.
+-- affine maps, slope 1 + x and intercept y, do not compose to a shift at all. Out by x and back by −x, the slopes multiply to
+-- (1 + x)(1 − x) = 1 − x², which is 1 only for x = 0: here 0, and −3 for x = 2.
 example : (chainOfSteps 1 [side 0 1, side 1 1, side 0 (-1), side 1 (-1)]).twiceSignedArea 0 1 = 2 := by decide
 example : (Aff.comp ⟨2, 0⟩ (Aff.comp ⟨1, 1⟩ (Aff.comp ⟨0, 0⟩ (⟨1, -1⟩ : Aff Int)))).slope = 0 := by decide
+example : (Aff.comp ⟨3, 0⟩ (Aff.comp ⟨1, 2⟩ (Aff.comp ⟨-1, 0⟩ (⟨1, -2⟩ : Aff Int)))).slope = -3 := by decide
 
 end Examples
 

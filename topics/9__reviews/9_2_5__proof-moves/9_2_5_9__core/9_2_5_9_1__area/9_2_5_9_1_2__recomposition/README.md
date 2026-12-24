@@ -87,7 +87,7 @@ no error. So an area is a *place in a new direction*, and the "plus C" is where 
 - over a window, the area grows by height × width, and a remainder of at most (speed × width)²
   (`Curve.area_from_zero_grows_by_height_over_window`), so the slope closes on the height;
 - two curves that climb like the same height, up to the square of the step, differ only by their start
-  (`climbs_equal_of_same_slope`). Both climbs are the one area, so nothing new is estimated.
+  (`climbs_equal_of_same_slope`). One staircase under the height stands close to both climbs, so nothing is asked of the height itself.
 
 ## What was not recorded
 
@@ -126,7 +126,6 @@ It now reads collapse, with its name and statement unchanged.
 - Known steps, joining and the grid ask for a commutative semiring; slope and area, layers and loops for a commutative ring.
 - `start_eq_of_place_eq` and `closes_round_cell` ask for an undo as data.
 - The curve statements ask for a top speed and for places that are fractions at fraction times.
-  `climbs_equal_of_same_slope` also asks for a height with a slope bound.
 - Loops of any size are shown for the area layer. Which numbers a walk can reach in higher layers is not shown: there, C is a
   record, not yet a walk.
 - By hand only: the gap between two starts, and the hole count under Next steps. Nothing is checked only numerically.

@@ -51,9 +51,10 @@ no estimate in it. A cut of one walk is a cut of the other, with the same steps,
 ## What the crossing changes, and what it doesn't
 
 **The area under the curve doesn't care.** The crossing has no width. So the area across a jump is the area before plus the area
-after (`area_across_jump`). More generally, change the crossing at every jump at once: every entry in which the clock moves between
+after (`area_across_jump` for records, `Curve.area_joinThrough` for a curve whose clock stands still in the crossing). More generally, change the crossing at every jump at once: every entry in which the clock moves between
 any two heights stays as it was (`agreeWhereMoves_of_links`). That is carry (page [9.2.5.9](../../README.md)) along the chain of links, so
-it holds for any number of jumps in one argument.
+it holds for any number of jumps in one argument. The Lean file works one step function through: height 1 for 2 units of time, a jump
+to 5, then 3 units more, with area 1·2 + 5·3 = 17.
 
 **One height, one crossing.** If a single height jumps, go straight up, or overshoot and come back: every layer comes out the same
 (`Curve.record_eq_of_moves_only_in`). For a jump of v the layers are v, v²/2, v³/6 and so on, since each length multiplies the entry

@@ -49,7 +49,8 @@ With fill (page 9.2.5.9.1), the regions under and beside the curve fill its rect
 ## A curve builds one record
 
 Compose the steps of a cut and you have a layer record. **Any two cuts of one curve, with no step wider than δ, give records
-that agree to within a fixed multiple of δ, in every layer at once** (`walkSum_two_cuts_close`). That is the one place where
+that agree to within a multiple of δ, in every layer** (`walkSum_two_cuts_close`). The multiple is fixed for each entry: it grows with
+the layer and the curve's speed, and doesn't depend on the cuts. That is the one place where
 corners are handled, by one induction on the layer. So finer cuts close in on a single record of constructive reals,
 `Curve.record`.
 

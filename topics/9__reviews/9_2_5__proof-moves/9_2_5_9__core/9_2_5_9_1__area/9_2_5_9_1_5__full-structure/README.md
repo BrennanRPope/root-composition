@@ -99,8 +99,9 @@ keeps only lengths. So where two pieces land in one entry, the other entries sti
 
 ![The walk 2 right, 3 up, 5 right. The entry for right holds both 2 and 5; every other entry holds one piece](figures/folding.png)
 
-**The structure is itself a layer record**, that of a walk in which every step has a direction of its own
-(`entry_of_own_directions_counts_pieces`). The layer record of the actual walk folds together the axes that share a direction.
+**The structure is itself a layer record**, that of a walk in which every step has a direction of its own. Name each step by its
+place in the chain, and each entry is 1 for a piece and 0 otherwise. If two steps share a name, the entry counts how many pieces have
+those sides (`entry_of_own_directions_counts_pieces`). The layer record of the actual walk folds together the axes that share a direction.
 
 ## A curve
 

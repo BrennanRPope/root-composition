@@ -446,20 +446,29 @@ end Curve
 
 /-- **Same slopes, and only the start is left.** Plain words: if F and G both climb like f, up to a square of the step, they
     climb by the same amount: they differ by where they started.
-    Formal: with |F y − F x − f x·(y − x)| ≤ M·(y − x)² and the same for G on [a, b], F b − F a = G b − G a. Both climbs are
-    the one area under f (`yield_area_equal_by_antiderivative_of_fraction_curve`), so nothing is estimated here.
+    Formal: with |F y − F x − f x·(y − x)| ≤ M·(y − x)² and the same for G on [a, b], F b − F a = G b − G a. Nothing is asked of f.
+    Shape: one staircase under f stands close to both climbs (`leftSum_near_rise`), and finer stairs leave no room between them.
     Standard terms: two antiderivatives differ by a constant. -/
-theorem climbs_equal_of_same_slope {f F G : α → α} {a b L M : α} (hab : a ≤ b) (hL : 0 ≤ L) (hf : SlopeBound f a b L) (hM : 0 ≤ M)
+theorem climbs_equal_of_same_slope {f F G : α → α} {a b M : α} (hab : a ≤ b)
     (hF : ∀ x y, a ≤ x → x ≤ y → y ≤ b →
       F y - F x - f x * (y - x) ≤ M * (y - x) * (y - x) ∧ -(M * (y - x) * (y - x)) ≤ F y - F x - f x * (y - x))
     (hG : ∀ x y, a ≤ x → x ≤ y → y ≤ b →
       G y - G x - f x * (y - x) ≤ M * (y - x) * (y - x) ∧ -(M * (y - x) * (y - x)) ≤ G y - G x - f x * (y - x)) :
     F b - F a = G b - G a := by
-  have e := equal_trans (equal_symm (yield_area_equal_by_antiderivative_of_fraction_curve hab hL hf F hM hF))
-    (yield_area_equal_by_antiderivative_of_fraction_curve hab hL hf G hM hG)
-  have l : F b - F a ≤ G b - G a := e.1 0
-  have u : G b - G a ≤ F b - F a := e.2 0
-  exact Std.le_antisymm l u
+  have room : ∀ {A B : α}, (∀ n, A - B ≤ 2 * (M * (b - a)) * boxWidth a b n) → A ≤ B := fun {A B} h => by
+    rcases OrderedFieldFacts.le_total (a := A) (b := B) with c | c
+    · exact c
+    by_cases d : A ≤ B
+    · exact d
+    have pos : 0 < (A - B) / 2 := by have := OrderedFieldFacts.lt_of_not_le d; constructive_linarith
+    obtain ⟨n, hn⟩ := halving_to_zero (fun j => 2 * (M * (b - a)) * boxWidth a b j)
+      (fun j => by simp only [boxWidth]; (first | constructive_ring | constructive_linarith)) _ pos
+    have := h n
+    constructive_linarith
+  have near := AreaLog.leftSum_near_rise hab hF
+  have near' := AreaLog.leftSum_near_rise hab hG
+  exact Std.le_antisymm (room fun n => by have := (near n).1; have := (near' n).2; constructive_linarith)
+    (room fun n => by have := (near n).2; have := (near' n).1; constructive_linarith)
 
 end Shrink
 

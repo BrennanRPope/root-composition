@@ -36,7 +36,8 @@ has a zero power, only mix the rows of the table; that remark is by hand.
 
 On page 9.2.5.9.1 the two regions beside a walk, with the corner each step cuts, fill its rectangle. That is one length times
 another. **The same holds for any two entries: their product is the sum of the entries at every way of interleaving the two
-words.** A way of interleaving is a way across a rectangle, one word along each side.
+words**, once products of directions are letters too, so that a corner has an entry to land in. For any chain that is
+`iteratedSum_mul`. A way of interleaving is a way across a rectangle, one word along each side.
 
 ![The five ways across a rectangle two wide and one high; three go side by side, two use a diagonal](figures/ways-across.png)
 
@@ -44,7 +45,7 @@ A diagonal is a corner: two letters land on the same step. The dial sets what a 
 
 | Walk | Weight of a diagonal | Lean |
 |---|---|---|
-| a chain of steps on dial k | k | `yield_product_of_layers_equal_sum_over_interleavings` |
+| a chain of steps on dial k | k | `yield_product_of_layers_equal_sum_over_interleavings`, for steps whose merged letters hold products |
 | a curve | 0: only the ways without a diagonal | `Curve.yield_product_of_layers_of_curve_equal_sum_over_interleavings` |
 
 **One argument covers every layer.** "This record multiplies by interleaving" is a property that composing keeps
@@ -80,6 +81,18 @@ which can be divided out. A step off the line would leave the biggest box behind
 before it turns, and the step there is v₀. Take it off both chains, and go on.
 
 ![Two walks with the same layer record, read backwards from 1: each step multiplies, and the step with slope 0 brings both to 0](figures/found-at-the-wall.png)
+
+**The same thing in standard algebra.** Write a step v as 1 + v in the free algebra on the directions, where letters don't
+commute. A chain is then a product, and the claim is that two such products are equal only when neighbouring proportional factors
+have traded places. It follows quickly from known tools (by hand):
+
+1. Read each step v as the slope 1 − c(v), with c(v₀) = 1, and take the derivative twisted by that slope: D(v) = v ⊗ 1 and
+   D(a·b) = D(a)·b + slope(a)·D(b). For (1 + v₀)·Q it is v₀ ⊗ Q, since the first slope is 0.
+2. For the other product it is a sum of uₛ ⊗ (the factors after uₛ), up to the first step with slope 0. Those later factors have
+   different degrees, so they are independent.
+3. So every one of those uₛ is along v₀, and the last of them is v₀. Move it to the front, cancel, and go on.
+
+This is the proof above with the walk down the chain done in one stroke. It could replace it, if the library had the free algebra.
 
 A single number is stuck at the wall, 1 + k·a = 0. Here the wall is what makes the step visible.
 
@@ -145,14 +158,20 @@ Proposals only; nothing is deleted.
 | the filling rule for curves | **known**: the shuffle identity (Ree; Chen) |
 | one weight from steps (k) to curves (0) in one proof, constructive, with no choice and no real numbers | **ours**: the route, not the mathematics |
 | a record with products of directions as letters pins down a chain up to steps of nothing | **known**: Diehl, Ebrahimi-Fard and Tapia, Theorem 3.15 of the semiring paper; not proved here |
-| with plain directions only, exactly the order along a line is lost as well | **not found in print** in a short search; close to unique factorisation in a free algebra (Cohn), from which it may follow. The proof by the wall is ours |
+| with plain directions only, exactly the order along a line is lost as well | **a short consequence of known algebra**, by the argument in section 3 (derivatives in a free algebra, after Fox and Magnus). The exact statement was not found in print in two searches; the case where every step has 1 along a fixed direction, such as a clock, is Lemma B.8 of Toth, Bonnier and Oberhauser. Ours: the Lean proof, and its picture of the wall |
 | signatures of paths in Lean | no finished version found in a search in December 2026; an open issue of the mathfinlib project plans one on Mathlib |
 
-**Is there a lead?** Yes, a modest one: the wall as a tool for reading a chain back, and the curve case in constructive form.
-The dial on its own is not one.
+**Is there a lead?** Yes, two: steps that may be undone (first under Next steps), and the curve case in constructive form. The dial on
+its own is not one, and the main statement above is not new mathematics.
 
 ## Next steps
 
+- **Steps that may be undone.** Let a chain hold undone steps too. Then its record loses more than the order along a line, and what more
+  it loses has a simple shape: **if the tips of three steps a, b, c lie on one straight line, then a, undo b, c has the same record as
+  c, undo b, a.** For slopes X = Y + s·d and Z = Y + t·d, X·Y⁻¹·Z = Y + (s + t)·d + s·t·d·Y⁻¹·d, the same either way round (by
+  hand). The order along a line is the case where the middle step is nothing. Is that everything the record loses? In every chain of up
+  to four steps, done or undone, from eight chosen steps in the plane, and of up to five from five steps, it is
+  ([`checks.py`](checks.py)). A proof, or a counterexample, is the question. Whether it is in print is not known.
 - The curve with a rising direction, then the curve of straight pieces, as above.
 - "Visibly different" steps, so that question 3 covers constructive reals.
 - The two replacements proposed above.
@@ -173,6 +192,9 @@ The arXiv papers were consulted online in December 2026 for the points named her
   the American Mathematical Society* 89 (1958) (from memory).
 - B. Hambly and T. Lyons, "Uniqueness for the signature of a path of bounded variation and the reduced path group", *Annals of
   Mathematics* 171 (2010). https://arxiv.org/abs/math/0507536
-- P. M. Cohn, *Free Rings and Their Relations* (from memory).
+- C. Toth, P. Bonnier and H. Oberhauser, "Seq2Tens: An efficient representation of sequences by low-rank tensor projections" (2020).
+  https://arxiv.org/abs/2006.07027 (Lemma B.8).
+- R. H. Fox, "Free differential calculus I", *Annals of Mathematics* 57 (1953) (from memory).
+- P. M. Cohn, *Free Rings and Their Relations* (from memory), for unique factorisation in a free algebra, a second way to the statement.
 - mathfinlib, "Signatures of paths", issue 538 (opened November 2026).
   https://github.com/formal-applied-math/formal-mathfin/issues/538

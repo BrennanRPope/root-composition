@@ -66,7 +66,7 @@ nothing about the steps. The layer record is its sums (page [9.2.5.9.1.5](9_2_5_
 | A vector space says | Lengths, any dial | The whole record |
 |---|---|---|
 | joining is adding | yes (`length_compose`) | only on dial 0 (`entry_compose_dial_zero`); elsewhere a cross term comes in |
-| order doesn't matter | yes | only on dial 0 (`compose_comm_iff_dial_eq_zero`) |
+| order doesn't matter | yes | with two directions or more, only on dial 0 (`compose_comm_iff_dial_eq_zero`) |
 | everything has an undo | yes | yes, on every dial (`compose_undo`). A number at the wall has no undo; a record is never at a wall, since it holds 0 for the empty word |
 | c·(u + v) = c·u + c·v | yes | yes, with stretching for scaling: lengths times c, areas times c², volumes times c³ (`stretch_compose`) |
 | (c + d)·u = c·u + d·u | yes | no: a step twice as long is not the step taken twice (`face_of_jump_depends_on_cut`). It holds along a straight curve (`Curve.record_segment_add`, page [9.2.5.9.1.3](9_2_5_9_1_3__jumps/README.md)) |
@@ -115,7 +115,7 @@ operation, so it now has a form for any two operations (`CompositionCompatibleRe
 - **By parts.** Fill, on corners: the two left sums and the small corners make the whole rectangle
   (`areas_beside_chainThroughCorners_fill_rectangle`).
 - **Round a loop.** For a closed walk with any number of corners, one face less the other is the sum of the corners' cross
-  products, twice the area enclosed (`twiceSignedArea_of_closed_chain_equal_successive_cross_products`). Pages
+  products times k: k times twice the area enclosed (`twiceSignedArea_of_closed_chain_equal_successive_cross_products`). Pages
   [3.1](../../../../3__quantum/3_1__why-i/README.md) and [3.4.2](../../../../3__quantum/3_4_2__quantum-action/README.md)
   expand the case of three steps, a triangle and a quadrilateral by hand; those are its smallest settings.
 
@@ -148,8 +148,8 @@ most of it matching the integral page's way of writing its boxes.
   nothing. The area needs a place of its own to go, which is what the record's second layer is.
 - **The commutator of affine maps is not enough on its own.** Read a step (x, y) as the affine map with slope 1 + k·x and
   intercept y. For two steps the commutator leaves exactly the record's number (`affine_commutator_eq_record_commutator`).
-  For a longer walk it doesn't: round a unit square on dial 1 the four slopes multiply to 0, so the aggregate is not even a
-  shift, while the record still holds the area. Affine maps mix the higher layers into one intercept.
+  For a longer walk it doesn't: going out by x and later back by −x multiplies the slopes by (1 + k·x)·(1 − k·x) = 1 − k²·x², which
+  is not 1, so round a square the aggregate is not even a shift, while the record still holds the area. Affine maps mix the higher layers into one intercept.
 - **One new rectangle as dial 1 less dial 0.** a ∘₁ b − a ∘₀ b = a·b is true, but it throws away the lengths, and it is the
   definition read back.
 - **Exact statements at each step are not yet areas under curves.** The corners still have to vanish. That is
@@ -164,7 +164,7 @@ opposite faces and never the two themselves.
 
 - Grow and fill ask for a commutative semiring: adding and multiplying, no subtraction and no order. Turn and the readings
   through corners ask for a commutative ring.
-- A record holds nothing for the empty word (a field of the structure).
+- A record holds nothing for the empty word (a field of the structure). Undoing a record subtracts, so it asks for a commutative ring.
 - `chain_eq_iff_product_of_slopes_eq` asks for a dial with an inverse.
 - Read "area" for a face only when the steps' directions are at right angles, or as a signed area in the coordinates given.
 - Nothing on this page is checked only numerically. The comparison with intrinsic volumes below is by hand.

@@ -105,7 +105,7 @@ example (l : List Int) (h : ∀ a ∈ l, a % 2 = 0) : (chain 2 l).aggregate % 2 
   rwa [List.map_id'] at c
 
 -- move: yield chain equal by regrouped composition | query | candidate | Moves.yield_chain_equal_by_regrouped_composition, Moves.LevelSets.chain_perm, Moves.Borrowed.fold_append, Moves.LevelSets.chain_map_compose
--- Example (dial 2): total [1, 2] and [3], then compose the totals; the order inside the list does not matter.
+-- Example (dial 2): compose [1, 2] and [3], then compose the two aggregates; the order inside the list does not matter.
 example : (chain (2 : Int) [3, 1, 2]).aggregate = (chain 2 [(chain 2 [1, 2]).aggregate, (chain 2 [3]).aggregate]).aggregate :=
   yield_chain_equal_by_regrouped_composition 2 (blocks := [[1, 2], [3]]) (by decide)
 
@@ -713,7 +713,7 @@ example (k : Int) (l : List (Bool → Int)) : (Moves.Layers.chainOfSteps k l).fa
     = k * ((Moves.Layers.chainOfSteps k l).length false * (Moves.Layers.chainOfSteps k l).length true) :=
   Moves.Layers.yield_opposite_faces_and_step_corners_equal_product_of_lengths k l false true
 
--- move: yield commutator of records equal cross product of lengths | query | candidate | Moves.Layers.yield_commutator_of_records_equal_cross_product_of_lengths, def:Moves.Layers.LayerRecord
+-- move: yield commutator of records equal cross product of lengths | query | candidate | Moves.Layers.yield_commutator_of_records_equal_cross_product_of_lengths, def:Moves.Layers.LayerRecord.twiceSignedArea
 example (k : Int) (a b : Moves.Layers.LayerRecord Int Bool) :
     (Moves.Layers.LayerRecord.compose k a b).face false true - (Moves.Layers.LayerRecord.compose k b a).face false true
       = k * cross (a.length false, a.length true) (b.length false, b.length true) :=

@@ -19,8 +19,10 @@
 
   Known mathematics: with products of directions as letters, the iterated-sums signature determines a series up to steps of
   nothing (Diehl, Ebrahimi-Fard and Tapia, 2020, Theorem 3.15, over semirings with cancellation). Here the letters are the
-  plain directions only, so the order along a line is lost, and the statement says so. That form was not found in print;
-  it is close to unique factorisation in a free algebra (Cohn).
+  plain directions only, so the order along a line is lost, and the statement says so. It is a short consequence of known
+  algebra: a chain is a product of elements 1 + v of a free algebra, and a derivative twisted by the slopes (Fox, Magnus)
+  finds the first factor, as the page shows. The exact statement was not found in print; the case where every step has 1
+  along a fixed direction is Lemma B.8 of Toth, Bonnier and Oberhauser (arXiv 2006.07027).
 -/
 
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1_4__FillEveryLayer

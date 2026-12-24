@@ -190,11 +190,6 @@ theorem cutSum_congr_shorter (a : LayerRecord R ι) {b b' : List ι → R} (w : 
     simp only [cutSum]
     rw [a.empty, cutSum_congr_right (fun u => a.entry (i :: u)) w fun u hu => h u (Nat.lt_succ_of_le hu)]; constructive_ring
 
-/-- Nothing composed at the back makes nothing. -/
-theorem cutSum_zero_right : ∀ (a : List ι → R) (w : List ι), cutSum a (fun _ => 0) w = 0
-  | a, [] => by simp only [cutSum]; constructive_ring
-  | a, i :: w => by simp only [cutSum]; rw [cutSum_zero_right]; constructive_ring
-
 theorem compose_rest (k : R) (a : LayerRecord R ι) : compose k a rest = a := by
   apply LayerRecord.ext; funext w
   show a.entry w + 0 + k * cutSum a.entry (fun _ => 0) w = a.entry w

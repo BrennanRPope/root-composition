@@ -355,10 +355,8 @@ section Records
 variable {A R ι : Type} [CommSemiring R]
 open LayerRecord
 
-/-- Nothing at the back makes nothing. (`cutSum_zero_right`, page 9.2.5.9.1.1, without asking for subtraction.) -/
-theorem cutSum_nothing_after : ∀ (a : List ι → R) (w : List ι), cutSum a (fun _ => 0) w = 0
-  | a, [] => by simp only [cutSum]; constructive_ring
-  | a, i :: w => by simp only [cutSum]; rw [cutSum_nothing_after]; constructive_ring
+/-- Nothing at the back makes nothing: another name for `cutSum_zero_right`, which no longer asks for subtraction. -/
+theorem cutSum_nothing_after (a : List ι → R) (w : List ι) : cutSum a (fun _ => 0) w = 0 := cutSum_zero_right a w
 
 /-- Records add entry by entry. -/
 instance : AddCommMonoid (LayerRecord R ι) where
@@ -488,7 +486,8 @@ theorem aggregate_eq_sum_over_dimensions (k : R) (l : List R) :
 
 /-- **Give every step a direction of its own and the record counts pieces**: on dial 1 the entry at a word is how many pieces
     have exactly those sides. So the full structure is a layer record too: that of the walk in which no two steps share
-    a direction. The layer record of the walk itself folds directions together. -/
+    a direction. Here a step's direction is its name in the list, so for that walk the names have to be different (each step's
+    place in the chain will do), and then every entry is 0 or 1. Steps with one name share a direction, and are counted. The layer record of the walk itself folds directions together. -/
 theorem entry_of_own_directions_counts_pieces [DecidableEq A] (l w : List A) :
     (chainOfSteps (1 : Nat) (l.map fun a i => if i = a then 1 else 0)).entry w = ((fullStructure l).filter fun p => decide (p.sides = w)).length := by
   have e : ∀ l w : List A, w.length = l.length → productOfSides (l.map fun a i => if i = a then (1 : Nat) else 0) w = if l = w then 1 else 0 := fun l => by

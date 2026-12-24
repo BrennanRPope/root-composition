@@ -18,8 +18,10 @@
     collapse       yield end equal start composed with chain of steps       steps that lead from place to place compose
                                                                             to one step from the first place to the last
 
-  Every other fact about a chain's aggregate in the library is one of these with its settings filled in (a recipe), so the walk
-  along the list is done here and nowhere else.
+  Most other facts about a chain's aggregate in the library are one of these with its settings filled in (a recipe). A few keep a
+  walk along the list of their own: the bridges to the older sums, the layers of a record (grow), and walks through corners.
+  Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups, it would cover
+  records too.
 
   Known mathematics, all of it: regroup is `List.prod_flatten` with `List.Perm.prod_eq`, carry is `List.rel_foldr` (a
   logical relation, or a submonoid of a product), collapse is the telescoping sum (`Finset.sum_range_sub`). What is

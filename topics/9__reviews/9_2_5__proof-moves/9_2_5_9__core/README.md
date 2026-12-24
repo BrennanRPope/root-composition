@@ -160,7 +160,9 @@ record are both sums over the same pieces.
 
 **The recipes read their core move**, checked on the compiled proofs by a warning in the library check
 (`#check_recipes`), with two exceptions: the affine map of a power, above, and the probabilistic sum, which is a setting handed
-to carry (the property "stays in [0, 1]") rather than a call of it.
+to carry (the property "stays in [0, 1]") rather than a call of it. The check says that the core move is used somewhere under the
+recipe, not that nothing else is: several area recipes, the corner bound and *yield area equal by antiderivative* among them,
+reach two or all three chain moves and add an estimate.
 
 ## Assumptions
 
@@ -187,6 +189,11 @@ to carry (the property "stays in [0, 1]") rather than a call of it.
   aggregate, *yield chain equal by regrouped composition* among them. Renaming them is the maintainer's to settle.
 - **Two walks that could be one.** `CompositionCompatibleRelation.fold` walks any two chains, and carry is the same walk with a
   chain on dial k on one side. Now that both sides are chains, carry could be stated for any two and the other retired.
+- **Collapse for records.** Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups,
+  as the walk behind carry already is, it would also give a walk's record from its running records, and retire a few separate walks.
+- **Cancelling in place of an undo.** The closed-loop reading asks its first place for an undo. It needs only that composing with that
+  place can be cancelled, so whole numbers would do: on dial 2, 1 has no undo there, and its slope 3 can still be cancelled. The same
+  goes for `chain_eq_iff_product_of_slopes_eq` (page 9.2.5.9.1) and `IsRecomposition.start_eq_of_place_eq` (page 9.2.5.9.1.2).
 - **Limits.** `OutwardAreas` is a run of numbers with a shrinking error bound, and no curve appears in it, so it could be
   named as the limit it is, with the area out to infinity as a recipe.
 - **Word order.** "Yield area equal by antiderivative" and "yield equal area by substitution" put the same words in two

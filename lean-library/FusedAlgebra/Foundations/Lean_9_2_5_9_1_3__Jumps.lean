@@ -404,6 +404,59 @@ theorem unfilled_between_curves {a b c d : α} (A : Curve ι a b) (B : Curve ι 
     (compose 1 (compose 1 A.record x) B.record).unfilled 1 i j = x.unfilled 1 i j := by
   rw [unfilled_compose, unfilled_compose, A.unfilled_record, B.unfilled_record]; constructive_ring
 
+/-- **The area under a curve with a jump is the area before the jump plus the area after it**, down to the axis.
+    Plain words: the clock x stands still while the jump is crossed, so the crossing adds no area, whichever way it goes.
+    Formal: for A, a crossing X with `X.StandsStill x`, and B, the face i x from zero of `A.joinThrough X B` is the sum of those of A
+    and B. `area_across_jump`, with its hypotheses read off the crossing. Standard terms: additivity of the integral, for a function with
+    a jump. -/
+theorem Curve.area_joinThrough {a c d e b' : α} (A : Curve ι a c) (X : Curve ι d e) (B : Curve ι c b') (enter : ∀ i, X.place i d = A.place i c)
+    (leave : ∀ i, B.place i c = X.place i e) {x : ι} (still : X.StandsStill x) (i : ι) :
+    ((A.joinThrough X B enter leave).placed.fromZero 1).face i x
+      = (A.placed.fromZero 1).face i x + (B.placed.fromZero 1).face i x := by
+  have starts : (A.joinThrough X B enter leave).placed = ⟨A.placed.start, compose 1 (compose 1 A.record X.record) B.record⟩ := by
+    rw [← Curve.record_joinThrough A X B enter leave]
+    refine congrArg (PlacedRecord.mk · _) (funext fun i => congrArg BracketConstructiveReal.ofQ ?_)
+    show (if a ≤ c + (e - d) then (if a ≤ c then A.place i a else _) else _) = A.place i a
+    rw [ite_eq_left (by have := A.le; have := X.le; constructive_linarith), ite_eq_left A.le]
+  rw [starts]
+  refine area_across_jump 1 _ _ A.record X.record B.record i x (X.entry_zero_of_standsStill still [x] (List.mem_singleton.mpr rfl))
+    (X.entry_zero_of_standsStill still [i, x] (List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl))) fun i => ?_
+  rw [Curve.length_record, Curve.length_record, leave i, enter i]
+  simp only [BracketConstructiveReal.ofQ_sub]; constructive_ring
+
+/-- Where the height stands still, the area is a rectangle: height times width. -/
+theorem Curve.area_of_level_curve {a b : α} (C : Curve ι a b) (x : ι) {i : ι} (level : C.StandsStill i) :
+    (C.placed.fromZero 1).face i x = BracketConstructiveReal.ofQ (C.place i a * (C.place x b - C.place x a)) := by
+  rw [PlacedRecord.face_fromZero, BracketConstructiveReal.ofQ_mul]
+  show C.record.face i x + 1 * (BracketConstructiveReal.ofQ (C.place i a) * C.record.length x) = _
+  rw [Curve.length_record, show C.record.face i x = 0 from C.entry_zero_of_standsStill level [i, x] List.mem_cons_self]; constructive_ring
+
+-- A step function, worked: height 1 for 2 units of time, a jump to 5, then height 5 for 3 units. The clock is `false`, the height
+-- `true`. The area is 1·2 + 5·3 = 17, and the crossing, straight up while the clock stands still, adds nothing.
+example : ∃ (A : Curve Bool (0 : α) (0 + 2)) (X : Curve Bool (0 : α) (0 + 1)) (B : Curve Bool (0 + 2 : α) (0 + 2 + 3))
+    (enter : ∀ i, X.place i 0 = A.place i (0 + 2)) (leave : ∀ i, B.place i (0 + 2) = X.place i (0 + 1)),
+    ((A.joinThrough X B enter leave).placed.fromZero 1).face true false = BracketConstructiveReal.ofQ 17 := by
+  have n0 : (0 : α) ≤ 1 := OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one
+  let A : Curve Bool (0 : α) (0 + 2) := Curve.segment (fun i => if i then 1 else 0) (fun i => if i then 0 else 1) 0 (L := 1) (T := 2) n0
+    (fun i => by cases i <;> constructor <;> simp <;> constructive_linarith) (by constructive_linarith)
+  let X : Curve Bool (0 : α) (0 + 1) := Curve.segment (fun i => if i then 1 else 2) (fun i => if i then 4 else 0) 0 (L := 4) (T := 1) (by constructive_linarith)
+    (fun i => by cases i <;> constructor <;> simp <;> constructive_linarith) n0
+  let B : Curve Bool (0 + 2 : α) (0 + 2 + 3) := Curve.segment (fun i => if i then 5 else 2) (fun i => if i then 0 else 1) (0 + 2) (L := 1) (T := 3) n0
+    (fun i => by cases i <;> constructor <;> simp <;> constructive_linarith) (by constructive_linarith)
+  refine ⟨A, X, B, ?_, ?_, ?_⟩
+  · intro i; cases i
+    · show (2 : α) + 0 * (0 - 0) = 0 + 1 * (0 + 2 - 0); constructive_ring
+    · show (1 : α) + 4 * (0 - 0) = 1 + 0 * (0 + 2 - 0); constructive_ring
+  · intro i; cases i
+    · show (2 : α) + 1 * (0 + 2 - (0 + 2)) = 2 + 0 * (0 + 1 - 0); constructive_ring
+    · show (5 : α) + 0 * (0 + 2 - (0 + 2)) = 1 + 4 * (0 + 1 - 0); constructive_ring
+  · rw [Curve.area_joinThrough A X B _ _ (x := false) (fun t _ _ => by show (2 : α) + 0 * _ = 2 + 0 * _; constructive_ring) true,
+      A.area_of_level_curve false (fun t _ _ => by show (1 : α) + 0 * _ = 1 + 0 * _; constructive_ring),
+      B.area_of_level_curve false (fun t _ _ => by show (5 : α) + 0 * _ = 5 + 0 * _; constructive_ring), ← BracketConstructiveReal.ofQ_add]
+    refine congrArg _ ?_
+    show (1 + 0 * (0 - 0)) * ((0 : α) + 1 * (0 + 2 - 0) - (0 + 1 * (0 - 0))) + (5 + 0 * (0 + 2 - (0 + 2))) * (2 + 1 * (0 + 2 + 3 - (0 + 2)) - (2 + 1 * (0 + 2 - (0 + 2)))) = 17
+    constructive_ring
+
 end Uncovered
 
 section Examples
