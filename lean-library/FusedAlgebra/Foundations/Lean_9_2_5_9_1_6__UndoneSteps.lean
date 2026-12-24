@@ -705,24 +705,26 @@ theorem reading_append_congr (m : List (SignedStep R ι)) {l l' : List (SignedSt
   | nil => exact h
   | cons s m ih => obtain ⟨s, v⟩ := s; cases s <;> (show reading (_ :: (m ++ l)) = reading (_ :: (m ++ l')); simp only [reading]; rw [ih])
 
+/-- **A chain that unwinds to both**, made of the steps of the two and no others: the second, its undo, and the first. -/
+theorem unwinds_to_both_of_reading_eq (dirs : List ι) (hd : ∀ i, i ∈ dirs) {l l' : List (SignedStep R ι)} (h : reading l = reading l') :
+    UnwindsTo (l' ++ (undoneChain l' ++ l)) l ∧ UnwindsTo (l' ++ (undoneChain l' ++ l)) l' := by
+  have own : undoneChain (undoneChain l') = l' := by
+    unfold undoneChain; rw [List.map_reverse, List.reverse_reverse, List.map_map]
+    exact (List.map_congr_left fun s _ => by
+      show (!(!s.1), s.2) = id s
+      rw [Bool.not_not]; rfl).trans (List.map_id _)
+  refine ⟨?_, ?_⟩
+  · have u := undoneChain_append_unwinds (undoneChain l') l
+    rw [own] at u; exact u
+  · have z := undoneChain_append_unwinds l' []
+    rw [List.append_nil] at z
+    have u := UnwindsTo.append_left l' (unwinds_to_nothing_of_reading_unit dirs hd _ ((reading_append_congr (undoneChain l') h).trans z.reading_eq))
+    rw [List.append_nil] at u; exact u
+
 /-- Two chains read the same exactly when one chain unwinds to both. -/
 theorem reading_eq_iff_common_unwinding (dirs : List ι) (hd : ∀ i, i ∈ dirs) (l l' : List (SignedStep R ι)) :
-    reading l = reading l' ↔ ∃ m, UnwindsTo m l ∧ UnwindsTo m l' := by
-  constructor
-  · intro h
-    have own : undoneChain (undoneChain l') = l' := by
-      unfold undoneChain; rw [List.map_reverse, List.reverse_reverse, List.map_map]
-      exact (List.map_congr_left fun s _ => by
-        show (!(!s.1), s.2) = id s
-        rw [Bool.not_not]; rfl).trans (List.map_id _)
-    refine ⟨l' ++ (undoneChain l' ++ l), ?_, ?_⟩
-    · have u := undoneChain_append_unwinds (undoneChain l') l
-      rw [own] at u; exact u
-    · have z := undoneChain_append_unwinds l' []
-      rw [List.append_nil] at z
-      have u := UnwindsTo.append_left l' (unwinds_to_nothing_of_reading_unit dirs hd _ ((reading_append_congr (undoneChain l') h).trans z.reading_eq))
-      rw [List.append_nil] at u; exact u
-  · rintro ⟨m, h, h'⟩; exact h.reading_eq.symm.trans h'.reading_eq
+    reading l = reading l' ↔ ∃ m, UnwindsTo m l ∧ UnwindsTo m l' :=
+  ⟨fun h => ⟨_, unwinds_to_both_of_reading_eq dirs hd h⟩, fun ⟨_, h, h'⟩ => h.reading_eq.symm.trans h'.reading_eq⟩
 
 end Lower
 
