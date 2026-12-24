@@ -1,16 +1,16 @@
 /-
-# A curve builds one record (9.2.5.9.1.1)
+# A curve builds one set of layer aggregates (9.2.5.9.1.1)
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_1__curved-edges/
 
-  A walk of straight steps composes to a layer record: lengths, faces, boxes and so on (page 9.2.5.9.1). Here a curve
-  gets one too. Cut the curve anywhere, compose the steps, and the record barely depends on the cut: two cuts whose steps
+  A walk of straight steps composes to its layer aggregates: lengths, faces, boxes and so on (page 9.2.5.9.1). Here a
+  curve gets them too. Cut the curve anywhere, compose the steps, and the layer aggregates barely depend on the cut: two cuts whose steps
   are at most δ wide give entries within a fixed multiple of δ (`walkSum_two_cuts_close`). That is where the corners are
-  handled, once, for every layer. So finer cuts close in on one record of constructive reals, `Curve.record`, and
+  handled, once, for every layer. So finer cuts close in on one set of constructive reals, `Curve.layerAggregates`, and
   length, face and box are read off it as fields.
 
-  Composing curves composes their records (`Curve.yield_record_equal_composition_of_records_split_at_point`), with no new
-  estimate: cut each part, join the cuts, and the finite records compose.
+  Composing curves composes their layer aggregates (`Curve.yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point`), with no new
+  estimate: cut each part, join the cuts, and the finite layer aggregates compose.
 
   Known math: the signature of a path of bounded speed, its shuffle relation in degree two and its composition rule
   (Chen). Ours: the route by comparing two cuts directly, the values as constructive reals over any ordered field, in
@@ -26,11 +26,11 @@ end Moves.Limits.BoxAreas
 namespace Moves.Layers
 
 open CircleOp CircleOp.E Lean.Grind Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.BoxAreas
-open Moves.Limits.BracketConstructiveReals LayerRecord
+open Moves.Limits.BracketConstructiveReals LayerAggregates
 
 set_option linter.unusedSectionVars false
 
-/-! ## 1. Reading a walk's record one letter at a time -/
+/-! ## 1. Reading a walk's layer aggregates one letter at a time -/
 
 section Finite
 variable {R ι : Type} [CommRing R]
@@ -52,23 +52,23 @@ def walkSum (P : Nat → ι → R) : List ι → Nat → R
   | [], _ => 1
   | j :: w, m => rsum (fun s => walkSum P w s * (P (s + 1) j - P s j)) m
 
-/-- **Every layer of a walk's record is an area under the layer before it**: the entry at a word ending in j adds up the
+/-- **Every layer of a walk's aggregates is an area under the layer before it**: the entry at a word ending in j adds up the
     entry without j, so far, times the next step along j. -/
-theorem entry_chainThroughCorners (P : Nat → ι → R) (j : ι) : ∀ (w : List ι) (m : Nat),
-    (chainThroughCorners 1 P m).entry (w.reverse ++ [j]) = walkSum P (j :: w) m
+theorem entry_layerAggregatesThroughCorners (P : Nat → ι → R) (j : ι) : ∀ (w : List ι) (m : Nat),
+    (layerAggregatesThroughCorners 1 P m).entry (w.reverse ++ [j]) = walkSum P (j :: w) m
   | w, 0 => by
     show (0 : R) = 0; rfl
   | w, m + 1 => by
-    have ih := entry_chainThroughCorners P j w m
-    rw [chainThroughCorners_succ]
-    show (chainThroughCorners 1 P m).entry (w.reverse ++ [j]) + (step fun i => P (m + 1) i - P m i).entry (w.reverse ++ [j])
-      + 1 * cutSum (chainThroughCorners 1 P m).entry (step fun i => P (m + 1) i - P m i).entry (w.reverse ++ [j]) = _
+    have ih := entry_layerAggregatesThroughCorners P j w m
+    rw [layerAggregatesThroughCorners_succ]
+    show (layerAggregatesThroughCorners 1 P m).entry (w.reverse ++ [j]) + (step fun i => P (m + 1) i - P m i).entry (w.reverse ++ [j])
+      + 1 * cutSum (layerAggregatesThroughCorners 1 P m).entry (step fun i => P (m + 1) i - P m i).entry (w.reverse ++ [j]) = _
     rw [cutSum_step, ih]
     show _ = walkSum P (j :: w) m + walkSum P w m * (P (m + 1) j - P m j)
     match w with
     | [] =>
-      show walkSum P [j] m + (P (m + 1) j - P m j) + 1 * ((chainThroughCorners 1 P m).entry [] * (P (m + 1) j - P m j)) = walkSum P [j] m + 1 * (P (m + 1) j - P m j)
-      rw [LayerRecord.empty]; constructive_ring
+      show walkSum P [j] m + (P (m + 1) j - P m j) + 1 * ((layerAggregatesThroughCorners 1 P m).entry [] * (P (m + 1) j - P m j)) = walkSum P [j] m + 1 * (P (m + 1) j - P m j)
+      rw [LayerAggregates.empty]; constructive_ring
     | i :: u =>
       have z : (step fun i => P (m + 1) i - P m i).entry ((i :: u).reverse ++ [j]) = 0 := by
         rw [List.reverse_cons]
@@ -76,7 +76,7 @@ theorem entry_chainThroughCorners (P : Nat → ι → R) (j : ι) : ∀ (w : Lis
         | [] => rfl
         | [_] => rfl
         | _ :: _ :: _ => rfl
-      have e := entry_chainThroughCorners P i u m
+      have e := entry_layerAggregatesThroughCorners P i u m
       rw [z, List.reverse_cons, e]; constructive_ring
 
 /-- A walk's running sums only look at the corners reached so far. -/
@@ -181,8 +181,8 @@ theorem cutSum_congr_right {b b' : List ι → R} (a : List ι → R) (w : List 
     cutSum a b w = cutSum a b' w :=
   cutSum_congr_cuts w a a fun u v e => by rw [h v (by rw [← e, List.length_append]; exact Nat.le_add_left _ _)]
 
-/-- Because a record holds nothing for the empty word, composing after it looks only at strictly shorter words. -/
-theorem cutSum_congr_shorter (a : LayerRecord R ι) {b b' : List ι → R} (w : List ι) (h : ∀ u, u.length < w.length → b u = b' u) :
+/-- Because layer aggregates hold nothing for the empty word, composing after it looks only at strictly shorter words. -/
+theorem cutSum_congr_shorter (a : LayerAggregates R ι) {b b' : List ι → R} (w : List ι) (h : ∀ u, u.length < w.length → b u = b' u) :
     cutSum a.entry b w = cutSum a.entry b' w := by
   match w with
   | [] => simp only [cutSum]; rw [a.empty]; constructive_ring
@@ -190,37 +190,37 @@ theorem cutSum_congr_shorter (a : LayerRecord R ι) {b b' : List ι → R} (w : 
     simp only [cutSum]
     rw [a.empty, cutSum_congr_right (fun u => a.entry (i :: u)) w fun u hu => h u (Nat.lt_succ_of_le hu)]; constructive_ring
 
-theorem compose_rest (k : R) (a : LayerRecord R ι) : compose k a rest = a := by
-  apply LayerRecord.ext; funext w
+theorem compose_rest (k : R) (a : LayerAggregates R ι) : compose k a rest = a := by
+  apply LayerAggregates.ext; funext w
   show a.entry w + 0 + k * cutSum a.entry (fun _ => 0) w = a.entry w
   rw [cutSum_zero_right]; constructive_ring
 
 /-- The undo, worked out for words of up to n letters. -/
-def undoUpTo (k : R) (a : LayerRecord R ι) : Nat → List ι → R
+def undoUpTo (k : R) (a : LayerAggregates R ι) : Nat → List ι → R
   | 0, _ => 0
   | n + 1, w => -a.entry w - k * cutSum a.entry (undoUpTo k a n) w
 
-theorem undoUpTo_succ (k : R) (a : LayerRecord R ι) : ∀ (n : Nat) (w : List ι), w.length ≤ n → undoUpTo k a (n + 1) w = undoUpTo k a n w
+theorem undoUpTo_succ (k : R) (a : LayerAggregates R ι) : ∀ (n : Nat) (w : List ι), w.length ≤ n → undoUpTo k a (n + 1) w = undoUpTo k a n w
   | 0, [], _ => by simp only [undoUpTo, cutSum]; rw [a.empty]; constructive_ring
   | n + 1, w, h => by
     show -a.entry w - k * cutSum a.entry (undoUpTo k a (n + 1)) w = -a.entry w - k * cutSum a.entry (undoUpTo k a n) w
     rw [cutSum_congr_shorter a w fun u hu => undoUpTo_succ k a n u (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hu h))]
 
-theorem undoUpTo_length (k : R) (a : LayerRecord R ι) (w : List ι) : ∀ d, undoUpTo k a (w.length + d) w = undoUpTo k a w.length w
+theorem undoUpTo_length (k : R) (a : LayerAggregates R ι) (w : List ι) : ∀ d, undoUpTo k a (w.length + d) w = undoUpTo k a w.length w
   | 0 => rfl
   | d + 1 => (undoUpTo_succ k a (w.length + d) w (Nat.le_add_right _ _)).trans (undoUpTo_length k a w d)
 
-/-- **undo**: the record that takes a record back to rest.
-    Plain words: walk out, then compose with this, and every length, area and volume is gone. Every record has one, on
-    every dial: unlike a single number, a record has no slope that could be 0.
+/-- **undo**: the layer aggregates that take a walk's back to rest.
+    Plain words: walk out, then compose with this, and every length, area and volume is gone. Every set of layer aggregates has an
+    undo, on every dial: unlike a single number, it has no slope that could be 0.
     Formal: the entries solve undo w = −a w − k·(the cut sum of a with undo), one layer at a time, since only shorter words
     enter. Standard terms: the inverse in the group of signatures (rough paths); for a walk, the walk run backwards. -/
-def LayerRecord.undo (k : R) (a : LayerRecord R ι) : LayerRecord R ι where
+def LayerAggregates.undo (k : R) (a : LayerAggregates R ι) : LayerAggregates R ι where
   entry w := undoUpTo k a w.length w
   empty := rfl
 
-theorem compose_undo (k : R) (a : LayerRecord R ι) : compose k a (a.undo k) = rest := by
-  apply LayerRecord.ext; funext w
+theorem compose_undo (k : R) (a : LayerAggregates R ι) : compose k a (a.undo k) = rest := by
+  apply LayerAggregates.ext; funext w
   show a.entry w + undoUpTo k a w.length w + k * cutSum a.entry (fun u => undoUpTo k a u.length u) w = 0
   have c : cutSum a.entry (fun u => undoUpTo k a u.length u) w = cutSum a.entry (undoUpTo k a w.length) w :=
     cutSum_congr_shorter a w fun u hu => by
@@ -230,7 +230,7 @@ theorem compose_undo (k : R) (a : LayerRecord R ι) : compose k a (a.undo k) = r
   show a.entry w + (-a.entry w - k * cutSum a.entry (undoUpTo k a w.length) w) + k * cutSum a.entry (undoUpTo k a w.length) w = 0
   constructive_ring
 
-theorem undo_compose (k : R) (a : LayerRecord R ι) : compose k (a.undo k) a = rest := by
+theorem undo_compose (k : R) (a : LayerAggregates R ι) : compose k (a.undo k) a = rest := by
   rw [← compose_rest k (compose k (a.undo k) a), ← compose_undo k (a.undo k), compose_assoc, ← compose_assoc k a,
     compose_undo, rest_compose]
 
@@ -516,7 +516,7 @@ end Curve
 /-! ## 3. Numbers that a sequence of cuts closes in on -/
 
 /-- **ClosesOn**: the number x is what the fractions S 0, S 1, … close in on. Formal: some bracket of x holds S n at every
-    step n. Such numbers add, multiply and are unique, so an identity between finite records passes to the limit as it
+    step n. Such numbers add, multiply and are unique, so an identity between finite layer aggregates passes to the limit as it
     stands. -/
 def ClosesOn (x : BracketConstructiveReal α) (S : Nat → α) : Prop :=
   ∃ X : Bracket α, BracketConstructiveReal.mk X = x ∧ ∀ n, X.Holds n (S n)
@@ -561,11 +561,11 @@ theorem cutSum {A B : List ι → BracketConstructiveReal α} : ∀ {SA SB : Lis
   | nil => intro hA hB; exact (hA []).mul (hB [])
   | cons i w ih => intro hA hB; exact ((hA []).mul (hB (i :: w))).add (ih (fun u => hA (i :: u)) hB)
 
-/-- Composing passes to the limit: chain finite records whose entries close in, and the composite's entries close in on
+/-- Composing passes to the limit: chain finite layer aggregates whose entries close in, and the composite's entries close in on
     the composite. -/
-theorem compose {A B : LayerRecord (BracketConstructiveReal α) ι} {SA SB : Nat → LayerRecord α ι}
+theorem compose {A B : LayerAggregates (BracketConstructiveReal α) ι} {SA SB : Nat → LayerAggregates α ι}
     (hA : ∀ w, ClosesOn (A.entry w) fun n => (SA n).entry w) (hB : ∀ w, ClosesOn (B.entry w) fun n => (SB n).entry w) (w : List ι) :
-    ClosesOn ((LayerRecord.compose 1 A B).entry w) fun n => (LayerRecord.compose 1 (SA n) (SB n)).entry w :=
+    ClosesOn ((LayerAggregates.compose 1 A B).entry w) fun n => (LayerAggregates.compose 1 (SA n) (SB n)).entry w :=
   ((hA w).add (hB w)).add ((ClosesOn.const 1).mul (ClosesOn.cutSum w hA hB))
 
 theorem insertedSum (j : ι) : ∀ (w : List ι) {A : List ι → BracketConstructiveReal α} {SA : List ι → Nat → α},
@@ -582,13 +582,13 @@ theorem boxPoint_isCut {a b : α} (hab : a ≤ b) (n : Nat) : IsCut (boxPoint a 
   rises t _ := by have := boxWidth_nonneg hab n; rw [boxPoint_succ]; constructive_linarith
   narrow t _ := by rw [boxPoint_succ]; constructive_linarith
 
-/-! ## 4. The record of a curve -/
+/-! ## 4. The layer aggregates of a curve -/
 
 namespace Curve
 variable {a b : α} (C : Curve ι a b)
 
-/-- The record of the stairs that a cut makes along the curve. -/
-def stairs (p : Nat → α) (m : Nat) : LayerRecord α ι := chainThroughCorners 1 (C.corners p) m
+/-- The layer aggregates of the stairs that a cut makes along the curve. -/
+def stairs (p : Nat → α) (m : Nat) : LayerAggregates α ι := layerAggregatesThroughCorners 1 (C.corners p) m
 
 theorem stairs_entry (p : Nat → α) (m : Nat) (i : ι) (w : List ι) :
     (C.stairs p m).entry (i :: w) = walkSum (C.corners p) (i :: w).reverse m := by
@@ -597,9 +597,9 @@ theorem stairs_entry (p : Nat → α) (m : Nat) (i : ι) (w : List ι) :
   | [] => rw [h] at e; exact absurd e (List.cons_ne_nil i w).symm
   | j :: u =>
     rw [h, List.reverse_cons] at e
-    rw [← e]; exact entry_chainThroughCorners (C.corners p) j u m
+    rw [← e]; exact entry_layerAggregatesThroughCorners (C.corners p) j u m
 
-/-- One entry of the curve's record, as a bracket: the entry of the even stairs, give or take twice what another cut could
+/-- One entry of the curve's layer aggregates, as a bracket: the entry of the even stairs, give or take twice what another cut could
     change. -/
 def entryBracket (w : List ι) : Bracket α where
   lo n := walkSum (C.corners (boxPoint a b n)) w (boxCount n) - 2 * (C.spread w * boxWidth a b n)
@@ -620,24 +620,25 @@ def entryBracket (w : List ι) : Bracket α where
       (fun j => by simp only [boxWidth]; constructive_linarith) ε hε
     exact ⟨n, by constructive_linarith⟩
 
-/-- **record**: everything a curve makes, layer by layer.
-    Plain words: cut the curve into finer and finer steps and compose them. What the record closes in on is the curve's
+/-- **layerAggregates**: everything a curve makes, totalled layer by layer.
+    Plain words: cut the curve into finer and finer steps and compose them. What their layer aggregates close in on is the curve's
     own: how far it went in each direction, the areas it swept, the volumes, and so on, all worked out once and read off
     as `length`, `face` and `box`.
-    Formal: the layer record of constructive reals whose entry at a word is the limit of the entries of the stairs;
-    `record_closes` says every sequence of cuts with shrinking steps gives it.
-    Standard terms: the signature of a path (rough paths, topology); iterated integrals. -/
-def record : LayerRecord (BracketConstructiveReal α) ι where
+    Formal: the layer aggregates of constructive reals whose entry at a word is the limit of the entries of the stairs;
+    `layerAggregates_closes` says every sequence of cuts with shrinking steps gives it.
+    Standard terms: the signature of a path (rough paths, topology); iterated integrals.
+    Was: Curve.record (renamed Dec 24, 2026, with LayerAggregates). -/
+def layerAggregates : LayerAggregates (BracketConstructiveReal α) ι where
   entry | [] => 0 | i :: w => BracketConstructiveReal.mk (C.entryBracket (i :: w).reverse)
   empty := rfl
 
 /-- **Any cuts will do**: along any cuts whose steps at stage n are at most the even box width, the entries of the stairs
-    close in on the entries of the record. -/
-theorem record_closes {p : Nat → Nat → α} {m : Nat → Nat} (h : ∀ n, IsCut (p n) (m n) a b (boxWidth a b n)) :
-    ∀ w : List ι, ClosesOn (C.record.entry w) (fun n => (C.stairs (p n) (m n)).entry w)
+    close in on the entries of the layer aggregates. -/
+theorem layerAggregates_closes {p : Nat → Nat → α} {m : Nat → Nat} (h : ∀ n, IsCut (p n) (m n) a b (boxWidth a b n)) :
+    ∀ w : List ι, ClosesOn (C.layerAggregates.entry w) (fun n => (C.stairs (p n) (m n)).entry w)
   | [] => by
     show ClosesOn (BracketConstructiveReal.ofQ (0 : α)) _
-    simp only [LayerRecord.empty]; exact ClosesOn.const 0
+    simp only [LayerAggregates.empty]; exact ClosesOn.const 0
   | i :: w => ⟨C.entryBracket (i :: w).reverse, rfl, fun n => by
     dsimp only; rw [stairs_entry]
     have c := C.walkSum_two_cuts_close (boxWidth_nonneg C.le n) (i :: w).reverse b OrderedFieldFacts.le_refl _ _ _ _
@@ -647,11 +648,11 @@ theorem record_closes {p : Nat → Nat → α} {m : Nat → Nat} (h : ∀ n, IsC
       _ ≤ walkSum (C.corners (boxPoint a b n)) (i :: w).reverse (boxCount n) + 2 * (C.spread (i :: w).reverse * boxWidth a b n)
     constructor <;> constructive_linarith⟩
 
-theorem record_closes_even (w : List ι) :
-    ClosesOn (C.record.entry w) (fun n => (C.stairs (boxPoint a b n) (boxCount n)).entry w) :=
-  C.record_closes (boxPoint_isCut C.le) w
+theorem layerAggregates_closes_even (w : List ι) :
+    ClosesOn (C.layerAggregates.entry w) (fun n => (C.stairs (boxPoint a b n) (boxCount n)).entry w) :=
+  C.layerAggregates_closes (boxPoint_isCut C.le) w
 
-/-! ## 5. Composing curves composes their records -/
+/-! ## 5. Composing curves composes their layer aggregates -/
 
 /-- A stretch of the curve, from a' to b'. -/
 def part {a' b' : α} (h : a ≤ a') (h' : a' ≤ b') (h'' : b' ≤ b) : Curve ι a' b' where
@@ -688,26 +689,27 @@ theorem IsCut.join {p q : Nat → α} {m n : Nat} {a b c δ : α} (hp : IsCut p 
 
 namespace Curve
 
-/-- **yield record equal composition of records split at point** (candidate move, query level).
+/-- **yield layer aggregates equal composition of layer aggregates split at point** (candidate move, query level).
 
-    Plain words: walk a curve from a to c and stop at b on the way. The record of the whole is the record up to b composed
-    with the record from b on: lengths add, areas add plus one rectangle, volumes add plus two slabs. Nothing has to be
+    Plain words: walk a curve from a to c and stop at b on the way. The layer aggregates of the whole are those up to b composed
+    with those from b on: lengths add, areas add plus one rectangle, volumes add plus two slabs. Nothing has to be
     estimated.
 
-    Formal: for a curve on [a, c] and a ≤ b ≤ c, record = record of [a, b] ∘₁ record of [b, c], in every layer. A flow
-    step: join a cut of each part (`IsCut.join`), compose the finite records (`chainOfSteps_append`), and pass to the
+    Formal: for a curve on [a, c] and a ≤ b ≤ c, those of [a, c] = those of [a, b] ∘₁ those of [b, c], in every layer. A flow
+    step: join a cut of each part (`IsCut.join`), compose the finite layer aggregates (`layerAggregatesOfSteps_append`), and pass to the
     limit (`ClosesOn`).
 
     Recipes: length, face and box of the whole by `length_compose`, `face_compose` and `box_compose`; the area under a
     curve split at a point is the face read here.
 
     Standard terms: the multiplicative property of the signature of a path (topology, rough paths); additivity of an
-    integral over adjacent intervals (analysis); a fold over a concatenation (computer science). -/
-theorem yield_record_equal_composition_of_records_split_at_point {a b c : α} (C : Curve ι a c) (hab : a ≤ b) (hbc : b ≤ c) :
-    C.record = compose 1 (C.part OrderedFieldFacts.le_refl hab hbc).record (C.part hab hbc OrderedFieldFacts.le_refl).record := by
+    integral over adjacent intervals (analysis); a fold over a concatenation (computer science).
+    Was: yield record equal composition of records split at point (renamed Dec 24, 2026, with LayerAggregates). -/
+theorem yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point {a b c : α} (C : Curve ι a c) (hab : a ≤ b) (hbc : b ≤ c) :
+    C.layerAggregates = compose 1 (C.part OrderedFieldFacts.le_refl hab hbc).layerAggregates (C.part hab hbc OrderedFieldFacts.le_refl).layerAggregates := by
   let A := C.part OrderedFieldFacts.le_refl hab hbc
   let B := C.part hab hbc OrderedFieldFacts.le_refl
-  apply LayerRecord.ext; funext w
+  apply LayerAggregates.ext; funext w
   have narrower : ∀ {a' b' : α} (_ : a ≤ a') (_ : a' ≤ b') (_ : b' ≤ c) (n : Nat), boxWidth a' b' n ≤ boxWidth a c n := by
     intro a' b' h1 h2 h3 n
     induction n with
@@ -715,13 +717,13 @@ theorem yield_record_equal_composition_of_records_split_at_point {a b c : α} (C
     | succ n ih => simp only [boxWidth]; constructive_linarith
   have pA := fun n => (boxPoint_isCut hab n).widen (narrower OrderedFieldFacts.le_refl hab hbc n)
   have pB := fun n => (boxPoint_isCut hbc n).widen (narrower hab hbc OrderedFieldFacts.le_refl n)
-  have whole := C.record_closes (fun n => (pA n).join (pB n)) w
-  have parts := ClosesOn.compose A.record_closes_even B.record_closes_even w
+  have whole := C.layerAggregates_closes (fun n => (pA n).join (pB n)) w
+  have parts := ClosesOn.compose A.layerAggregates_closes_even B.layerAggregates_closes_even w
   have e : ∀ n, (C.stairs (joinCuts (boxPoint a b n) (boxCount n) (boxPoint b c n)) (boxCount n + boxCount n)).entry w
       = (compose 1 (A.stairs (boxPoint a b n) (boxCount n)) (B.stairs (boxPoint b c n) (boxCount n))).entry w := fun n => by
     have j : boxPoint a b n (boxCount n) = boxPoint b c n 0 := by rw [boxPoint_count, boxPoint_zero]
-    unfold stairs chainThroughCorners
-    rw [List.range_add, List.map_append, chainOfSteps_append, List.map_map]
+    unfold stairs layerAggregatesThroughCorners
+    rw [List.range_add, List.map_append, layerAggregatesOfSteps_append, List.map_map]
     have l : (List.range (boxCount n)).map (fun t i => C.corners (joinCuts (boxPoint a b n) (boxCount n) (boxPoint b c n)) (t + 1) i
         - C.corners (joinCuts (boxPoint a b n) (boxCount n) (boxPoint b c n)) t i)
         = (List.range (boxCount n)).map (fun t i => A.corners (boxPoint a b n) (t + 1) i - A.corners (boxPoint a b n) t i) :=
@@ -735,21 +737,21 @@ theorem yield_record_equal_composition_of_records_split_at_point {a b c : α} (C
         show (fun i => C.corners _ (boxCount n + t + 1) i - C.corners _ (boxCount n + t) i) = _
         unfold corners; rw [Nat.add_assoc, joinCuts_right j, joinCuts_right j]; rfl
     rw [l, r]
-  have whole' : ClosesOn (C.record.entry w) (fun n => (compose 1 (A.stairs (boxPoint a b n) (boxCount n)) (B.stairs (boxPoint b c n) (boxCount n))).entry w) := by
+  have whole' : ClosesOn (C.layerAggregates.entry w) (fun n => (compose 1 (A.stairs (boxPoint a b n) (boxCount n)) (B.stairs (boxPoint b c n) (boxCount n))).entry w) := by
     have f := funext e; rw [f] at whole; exact whole
   exact whole'.unique parts
 
-/-! ## 6. What reads off the record -/
+/-! ## 6. What reads off the layer aggregates -/
 
 section Reading
 variable {a b : α} (C : Curve ι a b)
 
 /-- **length is a field**: how far the curve went, exactly, with no limit needed. -/
-theorem length_record (i : ι) : C.record.length i = BracketConstructiveReal.ofQ (C.place i b - C.place i a) := by
-  refine (C.record_closes_even [i]).unique ?_
+theorem length_layerAggregates (i : ι) : C.layerAggregates.length i = BracketConstructiveReal.ofQ (C.place i b - C.place i a) := by
+  refine (C.layerAggregates_closes_even [i]).unique ?_
   have e : (fun n => (C.stairs (boxPoint a b n) (boxCount n)).entry [i]) = fun _ => C.place i b - C.place i a := funext fun n => by
     show (C.stairs (boxPoint a b n) (boxCount n)).length i = _
-    unfold stairs; rw [length_chainThroughCorners]; unfold corners; rw [boxPoint_count, boxPoint_zero]
+    unfold stairs; rw [length_layerAggregatesThroughCorners]; unfold corners; rw [boxPoint_count, boxPoint_zero]
   rw [e]; exact ClosesOn.const _
 
 /-- **All the corners along a curve, in any two directions, fit in one column**: the corner bound (page 9.2.5.9.1.1) with
@@ -783,8 +785,8 @@ theorem stairs_fill (p : Nat → α) (i j : ι) (m : Nat) :
     (C.stairs p m).face i j + (C.stairs p m).face j i
       + rsum (fun t => (C.corners p (t + 1) i - C.corners p t i) * (C.corners p (t + 1) j - C.corners p t j)) m
       = (C.place i (p m) - C.place i (p 0)) * (C.place j (p m) - C.place j (p 0)) := by
-  have f := areas_beside_chainThroughCorners_fill_rectangle (C.corners p) i j m
-  unfold stairs; rw [face_chainThroughCorners, face_chainThroughCorners]
+  have f := areas_beside_layerAggregatesThroughCorners_fill_rectangle (C.corners p) i j m
+  unfold stairs; rw [face_layerAggregatesThroughCorners, face_layerAggregatesThroughCorners]
   show _ = (C.corners p m i - C.corners p 0 i) * (C.corners p m j - C.corners p 0 j)
   rw [← f]; constructive_ring
 
@@ -847,11 +849,11 @@ theorem insertCorners_within {p : Nat → α} {m : Nat} {u δ : α} (h : IsCut p
     (`natCast_mul_entry_of_one_direction`, page 9.2.5.9.1.3).
     Standard terms: the shuffle relation with a single letter (Chen, Ree); integration by parts. -/
 theorem length_mul_entry_eq_insertedSum (j i : ι) (w : List ι) :
-    C.record.length j * C.record.entry (i :: w) = insertedSum C.record.entry j (i :: w) := by
+    C.layerAggregates.length j * C.layerAggregates.entry (i :: w) = insertedSum C.layerAggregates.entry j (i :: w) := by
   let v := (i :: w).reverse
   refine ClosesOn.eq_of_near C.le (C.cornerSize_nonneg v)
-    (by rw [length_record]; exact (ClosesOn.const _).mul (C.record_closes_even (i :: w)))
-    (ClosesOn.insertedSum j (i :: w) C.record_closes_even) fun n => ?_
+    (by rw [length_layerAggregates]; exact (ClosesOn.const _).mul (C.layerAggregates_closes_even (i :: w)))
+    (ClosesOn.insertedSum j (i :: w) C.layerAggregates_closes_even) fun n => ?_
   have c := C.insertCorners_within (boxPoint_isCut C.le n) OrderedFieldFacts.le_refl (boxWidth_nonneg C.le n) j v (boxCount n) (Nat.le_refl _)
   have f := walkSum_mul_length (C.corners (boxPoint a b n)) j v (boxCount n)
   have st : ∀ u : List ι, u ≠ [] → (C.stairs (boxPoint a b n) (boxCount n)).entry u = walkSum (C.corners (boxPoint a b n)) u.reverse (boxCount n) := by
@@ -886,7 +888,7 @@ theorem length_mul_entry_eq_insertedSum (j i : ι) (w : List ι) :
     Standard terms: the shuffle relation in degree two (a stepped walk keeps the quasi-shuffle relation, with its extra
     corner term); integration by parts (analysis). -/
 theorem opposite_faces_of_curve_fill_rectangle (i j : ι) :
-    C.record.face i j + C.record.face j i = C.record.length i * C.record.length j :=
+    C.layerAggregates.face i j + C.layerAggregates.face j i = C.layerAggregates.length i * C.layerAggregates.length j :=
   (C.length_mul_entry_eq_insertedSum i j []).symm
 
 /-- The left sums close in on the area under a fraction curve. -/
@@ -901,18 +903,18 @@ include hx
     the width, plus the face from i to x. -/
 theorem area_under_equal_face (i : ι) {L : α} (hL : 0 ≤ L) (hf : SlopeBound (C.place i) a b L) :
     BracketConstructiveReal.mk (areaUnder (C.place i) a b L C.le hL hf)
-      = BracketConstructiveReal.ofQ (C.place i a * (b - a)) + C.record.face i x := by
+      = BracketConstructiveReal.ofQ (C.place i a * (b - a)) + C.layerAggregates.face i x := by
   refine (ClosesOn.areaUnder C.le hL hf).unique ?_
   have e : (fun n => leftSum (C.place i) a b n) = fun n => C.place i a * (b - a) + (C.stairs (boxPoint a b n) (boxCount n)).entry [i, x] := funext fun n => by
     show _ = _ + (C.stairs (boxPoint a b n) (boxCount n)).face i x
-    unfold stairs; rw [face_chainThroughCorners]
+    unfold stairs; rw [face_layerAggregatesThroughCorners]
     have w : rsum (fun k => boxPoint a b n (k + 1) - boxPoint a b n k) (boxCount n) = b - a := by
       rw [rsum_telescope, boxPoint_count, boxPoint_zero]
     rw [← w, ← rsum_mul, show ∀ s : α, 1 * s = s from fun s => by constructive_ring, ← rsum_add]
     unfold leftSum
     exact rsum_congr _ fun k _ => by
       unfold corners; rw [hx, hx, boxPoint_succ, boxPoint_zero]; constructive_ring
-  rw [e]; exact (ClosesOn.const _).add (C.record_closes_even [i, x])
+  rw [e]; exact (ClosesOn.const _).add (C.layerAggregates_closes_even [i, x])
 
 /-- **The area under a product of two heights is two boxes** (fill at every moment, times the width).
 
@@ -928,11 +930,11 @@ theorem area_under_equal_face (i : ι) {L : α} (hL : 0 ≤ L) (hf : SlopeBound 
 theorem area_of_product_of_heights_eq_two_boxes (i j : ι) {L : α} (hL : 0 ≤ L)
     (hf : SlopeBound (fun t => (C.place i t - C.place i a) * (C.place j t - C.place j a)) a b L) :
     BracketConstructiveReal.mk (areaUnder (fun t => (C.place i t - C.place i a) * (C.place j t - C.place j a)) a b L C.le hL hf)
-      = C.record.box i j x + C.record.box j i x := by
+      = C.layerAggregates.box i j x + C.layerAggregates.box j i x := by
   have K : 0 ≤ C.speed * C.reach := OrderedFieldFacts.mul_nonneg C.speed_nonneg C.reach_nonneg
   have hba : 0 ≤ b - a := by have := C.le; constructive_linarith
   refine ClosesOn.eq_of_near C.le (OrderedFieldFacts.mul_nonneg K hba) (ClosesOn.areaUnder C.le hL hf)
-    ((C.record_closes_even [i, j, x]).add (C.record_closes_even [j, i, x])) fun n => ?_
+    ((C.layerAggregates_closes_even [i, j, x]).add (C.layerAggregates_closes_even [j, i, x])) fun n => ?_
   let p := boxPoint a b n
   have hw := boxWidth_nonneg C.le n
   have bx : ∀ i j, (C.stairs p (boxCount n)).entry [i, j, x] = rsum (fun s => (C.stairs p s).face i j * boxWidth a b n) (boxCount n) := fun i j => by
@@ -962,50 +964,50 @@ theorem area_of_product_of_heights_eq_two_boxes (i j : ι) {L : α} (hL : 0 ≤ 
 
 end Reading
 
-/-! ## 7. Any window, read off the running records -/
+/-! ## 7. Any window, read off the running layer aggregates -/
 
-/-- **The record of a window is the undo of the record up to its start, composed with the record up to its end.** Plain
-    words: keep the running records and every stretch of the curve is already worked out. The length up over the length
+/-- **The layer aggregates of a window are the undo of those up to its start, composed with those up to its end.** Plain
+    words: keep the running layer aggregates and every stretch of the curve is already worked out. The length up over the length
     across is its average slope, the face over the length across its average height. -/
-theorem record_of_window_equal_undo_composed_with_record {a b s t : α} (C : Curve ι a b) (h1 : a ≤ s) (h2 : s ≤ t) (h3 : t ≤ b) :
-    (C.part h1 h2 h3).record
-      = compose 1 ((C.part OrderedFieldFacts.le_refl h1 (OrderedFieldFacts.le_trans h2 h3)).record.undo 1)
-          (C.part OrderedFieldFacts.le_refl (OrderedFieldFacts.le_trans h1 h2) h3).record := by
-  have e := yield_record_equal_composition_of_records_split_at_point (C.part OrderedFieldFacts.le_refl (OrderedFieldFacts.le_trans h1 h2) h3) h1 h2
+theorem layerAggregates_of_window_equal_undo_composed_with_layerAggregates {a b s t : α} (C : Curve ι a b) (h1 : a ≤ s) (h2 : s ≤ t) (h3 : t ≤ b) :
+    (C.part h1 h2 h3).layerAggregates
+      = compose 1 ((C.part OrderedFieldFacts.le_refl h1 (OrderedFieldFacts.le_trans h2 h3)).layerAggregates.undo 1)
+          (C.part OrderedFieldFacts.le_refl (OrderedFieldFacts.le_trans h1 h2) h3).layerAggregates := by
+  have e := yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point (C.part OrderedFieldFacts.le_refl (OrderedFieldFacts.le_trans h1 h2) h3) h1 h2
   rw [e, ← compose_assoc]
-  show _ = compose 1 (compose 1 (LayerRecord.undo 1 (C.part OrderedFieldFacts.le_refl h1 (OrderedFieldFacts.le_trans h2 h3)).record)
-    (C.part OrderedFieldFacts.le_refl h1 (OrderedFieldFacts.le_trans h2 h3)).record) (C.part h1 h2 h3).record
+  show _ = compose 1 (compose 1 (LayerAggregates.undo 1 (C.part OrderedFieldFacts.le_refl h1 (OrderedFieldFacts.le_trans h2 h3)).layerAggregates)
+    (C.part OrderedFieldFacts.le_refl h1 (OrderedFieldFacts.le_trans h2 h3)).layerAggregates) (C.part h1 h2 h3).layerAggregates
   rw [undo_compose, rest_compose]
 
-/-- Every entry of the record is at most one factor of speed times time for each letter, so a short window's face is
+/-- Every entry of the layer aggregates is at most one factor of speed times time for each letter, so a short window's face is
     smaller than its width squared, and its box smaller than its width cubed. -/
-theorem record_entry_within {a b : α} (C : Curve ι a b) (i : ι) (w : List ι) :
-    ∃ X : Bracket α, BracketConstructiveReal.mk X = C.record.entry (i :: w) ∧
+theorem layerAggregates_entry_within {a b : α} (C : Curve ι a b) (i : ι) (w : List ι) :
+    ∃ X : Bracket α, BracketConstructiveReal.mk X = C.layerAggregates.entry (i :: w) ∧
       ofRat (-(C.size (i :: w).reverse)) ≤ X ∧ X ≤ ofRat (C.size (i :: w).reverse) := by
   have h : ∀ n, _ := fun n => C.walkSum_within_size (boxPoint_isCut C.le n) OrderedFieldFacts.le_refl (i :: w).reverse (boxCount n) (Nat.le_refl _)
-  obtain ⟨X, e, hX⟩ := C.record_closes_even (i :: w)
+  obtain ⟨X, e, hX⟩ := C.layerAggregates_closes_even (i :: w)
   refine ⟨X, e, fun n => ?_, fun n => ?_⟩ <;> have hn := hX n <;> dsimp only at hn <;> rw [stairs_entry] at hn
   · exact OrderedFieldFacts.le_trans (h n).1 hn.2
   · exact OrderedFieldFacts.le_trans hn.1 (h n).2
 
-/-- **How fast an area grows** (the first half of the fundamental theorem of calculus, read off the record): over a window
+/-- **How fast an area grows** (the first half of the fundamental theorem of calculus, read off the layer aggregates): over a window
     from s to t, the face from i to j grows by the height reached at s times the window's length in j, plus the window's own
     face, which is at most (speed·(t − s))². So growth over width closes on the height. -/
 theorem growth_of_face_over_window {a b s t : α} (C : Curve ι a b) (h1 : a ≤ s) (h2 : s ≤ t) (h3 : t ≤ b) (i j : ι) :
-    ∃ E : Bracket α, (C.part OrderedFieldFacts.le_refl (OrderedFieldFacts.le_trans h1 h2) h3).record.face i j
-        = (C.part OrderedFieldFacts.le_refl h1 (OrderedFieldFacts.le_trans h2 h3)).record.face i j
+    ∃ E : Bracket α, (C.part OrderedFieldFacts.le_refl (OrderedFieldFacts.le_trans h1 h2) h3).layerAggregates.face i j
+        = (C.part OrderedFieldFacts.le_refl h1 (OrderedFieldFacts.le_trans h2 h3)).layerAggregates.face i j
           + BracketConstructiveReal.ofQ ((C.place i s - C.place i a) * (C.place j t - C.place j s)) + BracketConstructiveReal.mk E ∧
       ofRat (-((C.speed * (t - s)) * (C.speed * (t - s)))) ≤ E ∧ E ≤ ofRat ((C.speed * (t - s)) * (C.speed * (t - s))) := by
-  obtain ⟨E, e, l, u⟩ := (C.part h1 h2 h3).record_entry_within i [j]
+  obtain ⟨E, e, l, u⟩ := (C.part h1 h2 h3).layerAggregates_entry_within i [j]
   have z : (C.part h1 h2 h3).size [i, j].reverse = (C.speed * (t - s)) * (C.speed * (t - s)) := by
     show 1 * (C.speed * (t - s)) * (C.speed * (t - s)) = _; constructive_ring
   rw [z] at l u
   refine ⟨E, ?_, l, u⟩
-  rw [yield_record_equal_composition_of_records_split_at_point (C.part OrderedFieldFacts.le_refl (OrderedFieldFacts.le_trans h1 h2) h3) h1 h2,
-    face_compose, e, length_record, length_record, BracketConstructiveReal.ofQ_mul]
-  show (C.part OrderedFieldFacts.le_refl h1 (OrderedFieldFacts.le_trans h2 h3)).record.face i j + (C.part h1 h2 h3).record.face i j
+  rw [yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point (C.part OrderedFieldFacts.le_refl (OrderedFieldFacts.le_trans h1 h2) h3) h1 h2,
+    face_compose, e, length_layerAggregates, length_layerAggregates, BracketConstructiveReal.ofQ_mul]
+  show (C.part OrderedFieldFacts.le_refl h1 (OrderedFieldFacts.le_trans h2 h3)).layerAggregates.face i j + (C.part h1 h2 h3).layerAggregates.face i j
     + 1 * (BracketConstructiveReal.ofQ (C.place i s - C.place i a) * BracketConstructiveReal.ofQ (C.place j t - C.place j s))
-    = _ + _ + (C.part h1 h2 h3).record.face i j
+    = _ + _ + (C.part h1 h2 h3).layerAggregates.face i j
   constructive_ring
 
 /-- **The graph of a height f over [a, b]**, as a curve in two directions: `true` is up, at height f t, and `false` is

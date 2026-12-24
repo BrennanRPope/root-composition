@@ -147,7 +147,7 @@ save_small(fig, os.path.join(here, "figures", "over-time.png"), dpi=130, bbox_in
 
 # 4. Folding: 2 right, 3 up, 5 right
 fig, ax = canvas(11.6, 6.4, 116, 64)
-say(ax, 1, 61.4, "The layer record folds axes that share a direction", 17, weight="bold")
+say(ax, 1, 61.4, "The layer aggregates fold axes that share a direction", 17, weight="bold")
 say(ax, 1, 57, "The walk goes 2 right, 3 up, 5 right. Each piece goes to the entry named by its sides' directions, and each entry adds up its pieces.", 11, GREY)
 u = 2.5
 arrow(ax, (4, 24), (4 + 2 * u, 24), BLUE, 3); arrow(ax, (4 + 2 * u, 24), (4 + 2 * u, 24 + 3 * u), AMBER, 3); arrow(ax, (4 + 2 * u, 24 + 3 * u), (4 + 7 * u, 24 + 3 * u), GREEN, 3)
@@ -155,7 +155,7 @@ say(ax, 4 + u, 21.5, "2", 12, BLUE, ha="center"); say(ax, 10.6, 28, "3", 12, AMB
 say(ax, 4, 16.5, "the walk", 11, GREY)
 rows = [("right", [("2", BLUE), ("5", GREEN)], "7"), ("up", [("3", AMBER)], "3"), ("right, up", [("2·3", AMBER)], "6"), ("up, right", [("3·5", GREEN)], "15"),
         ("right, right", [("2·5", GREEN)], "10"), ("right, up, right", [("2·3·5", GREEN)], "30")]
-say(ax, 36, 51, "entry of the layer record", 12, weight="bold"); say(ax, 66, 51, "pieces folded into it", 12, weight="bold"); say(ax, 96, 51, "sum, dial 1", 12, weight="bold")
+say(ax, 36, 51, "order of directions", 12, weight="bold"); say(ax, 66, 51, "pieces folded into it", 12, weight="bold"); say(ax, 96, 51, "sum, dial 1", 12, weight="bold")
 for r, (name, pieces, total) in enumerate(rows):
     y = 45 - 6.6 * r
     say(ax, 36, y, name, 12)

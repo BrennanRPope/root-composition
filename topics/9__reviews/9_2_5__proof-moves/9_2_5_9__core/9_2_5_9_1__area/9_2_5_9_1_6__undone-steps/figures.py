@@ -1,4 +1,4 @@
-"""Page 9.2.5.9.1.6: what a layer record forgets when steps can be undone.
+"""Page 9.2.5.9.1.6: what layer aggregates forget when steps can be undone.
 Run: python3 figures.py (writes figures/, 256 colours). Every chain and height drawn is worked out here first, on fractions."""
 import os
 from fractions import Fraction as Q
@@ -46,7 +46,7 @@ for ax, order, title in [(axs[1], [(a, 1, BLUE, "a"), (b, -1, AMBER, "undo b"), 
     ax.plot(float(x), float(y), "o", color=INK, ms=6, zorder=6)
     ax.set_title(title, fontsize=16, weight="bold", color=INK); ax.set_xlim(-1.4, 4.4); ax.set_ylim(-2.4, 2.4)
 for ax in axs: ax.set_aspect("equal"); ax.axis("off")
-fig.text(0.68, 0.03, "different walks, the same record (dashed: undone)", ha="center", fontsize=13, color=GREEN)
+fig.text(0.68, 0.03, "different walks, the same layer aggregates (dashed: undone)", ha="center", fontsize=13, color=GREEN)
 save(fig, "the-trade.png")
 
 # 2. A closed chain coming undone, row by row
@@ -75,7 +75,7 @@ for r, row in enumerate(rows):
         arrow(ax, (cx - dx / 1, y0 - dy / 1), (cx + dx, y0 + dy), colour[v], 3, m < 0, size=15)
     if not row: ax.text(4.5 * W, y0 + 0.2, "nothing left", fontsize=15, ha="center", va="center", color=INK, weight="bold")
 ax.set_xlim(-1.1, 10 * W + 1.4); ax.set_ylim(-(len(rows) - 1) * H - 0.4, 0.85); ax.set_aspect("equal"); ax.axis("off")
-ax.set_title("ten steps with the record of standing still (dashed: undone)", fontsize=16, color=INK, weight="bold", pad=10)
+ax.set_title("ten steps with the layer aggregates of standing still (dashed: undone)", fontsize=16, color=INK, weight="bold", pad=10)
 save(fig, "coming-undone.png")
 
 # 3. Heights over the floor, and the line through w

@@ -1,13 +1,14 @@
 /-
-  FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord: area and volume as layers of a composition (tree 9.2.5.9.1)
+  FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerAggregates: area and volume as layers of a composition (tree 9.2.5.9.1)
   ================================================================================================================
 
   Companion: topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_1__area/README.md. Core Lean 4 only (no mathlib,
   no `sorry`, no real numbers, no choice).
 
-  **What is built.** A walk is a list of steps, each step so much of every direction. Its *record* is the operation
+  **What is built.** A walk is a list of steps, each step so much of every direction. Its *layer aggregates* are the totals
+  that come from running the operation
   a ∘ₖ b = a + b + k·a·b run along the walk, with a product that keeps directions apart: going right and then up is not
-  going up and then right. A record is read in layers, by words of directions:
+  going up and then right. There is one total for each word of directions:
 
     word      field     what it holds
     i         length    how far the walk goes in direction i
@@ -22,9 +23,9 @@
                                                                                     composing makes the higher layers
     fill           yield opposite faces and step corners equal product of lengths   the two regions either side of a walk
                                                                                     fill its rectangle
-    turn           yield commutator of records equal cross product of lengths       what order leaves behind is signed area
+    turn           yield commutator of layer aggregates equal cross product of lengths       what order leaves behind is signed area
 
-  Known mathematics: records of this kind are iterated-sums signatures (the discrete form of a path signature), `fill` is
+  Known mathematics: layer aggregates are iterated-sums signatures (the discrete form of a path signature), `fill` is
   the quasi-shuffle relation in degree two (summation by parts), `turn` is the Heisenberg commutator, and the closed walk
   is the shoelace formula. What is ours is reading them as one composition on any dial, next to the chain moves.
 -/
@@ -41,7 +42,7 @@ set_option linter.unusedSectionVars false
 
 /-! ## 1. The product that keeps directions apart -/
 
-section Record
+section LayerAggregatesOfAWalk
 variable {R ι : Type} [CommSemiring R]
 
 /-- The product of two readings of words: cut the word in two in every way, read the front by `a` and the back by `b`,
@@ -82,53 +83,56 @@ theorem cutSum_zero_right : ∀ (a : List ι → R) (w : List ι), cutSum a (fun
   | a, [] => by simp only [cutSum]; constructive_ring
   | a, i :: w => by simp only [cutSum]; rw [cutSum_zero_right]; constructive_ring
 
-/-! ## 2. The record, its fields, and composing two of them -/
+/-! ## 2. The layer aggregates, their fields, and composing two of them -/
 
-/-- **LayerRecord**: everything a walk has made, layer by layer.
+/-- **LayerAggregates**: the totals of what a walk has made, one for each order of directions.
     Plain words: how far the walk went in every direction, the rectangles it made from pairs of directions, the boxes it
-    made from triples, and so on, each kept in its own place and none merged into another.
+    made from triples, and so on, added up within each order of directions and never across two. Order between directions
+    counts: across then up is not up then across. The pieces themselves are the full structure (page 9.2.5.9.1.5).
     Formal: a function on words of directions that is 0 at the empty word.
     Standard terms: a (discrete) path signature, an iterated-sums signature without its leading 1 (analysis); a series in
-    letters that don't commute (algebra); a truncated one is a point of a nilpotent group (geometry). -/
+    letters that don't commute (algebra); a truncated one is a point of a nilpotent group (geometry); a `GROUP BY` the order
+    of directions, then `SUM` (SQL).
+    Was: LayerRecord (renamed Dec 24, 2026: a record is a frozen snapshot of the structure, page 9.2.5.9.1.5; these are its totals). -/
 @[ext]
-structure LayerRecord (R ι : Type) [CommSemiring R] where
-  /-- **entry**: what the record holds for a word of directions.
+structure LayerAggregates (R ι : Type) [CommSemiring R] where
+  /-- **entry**: what the layer aggregates hold for a word of directions.
       Plain words: one place per ordered choice of directions, holding what the walk made in that order.
       Formal: a function on words, List ι → R; `length`, `face` and `box` read it at one, two and three letters. -/
   entry : List ι → R
   /-- Nothing is held for the empty word. -/
   empty : entry [] = 0
 
-namespace LayerRecord
+namespace LayerAggregates
 
 /-- **length**: how far the walk goes in direction i.
     Plain words: end less start, along i. Formal: the entry at the one-letter word i; it adds under composing.
     Standard terms: displacement; level one of the signature. -/
-def length (a : LayerRecord R ι) (i : ι) : R := a.entry [i]
+def length (a : LayerAggregates R ι) (i : ι) : R := a.entry [i]
 
 /-- **face**: the area of the rectangles made by some of direction i and, later on, some of direction j.
     Plain words: going right and later up leaves the region above and left of the walk; going up and later right leaves
     the region under it.
     Formal: the entry at the two-letter word i j; composing adds k·(length i of the first)·(length j of the second).
     Standard terms: a double iterated sum; level two of the signature. -/
-def face (a : LayerRecord R ι) (i j : ι) : R := a.entry [i, j]
+def face (a : LayerAggregates R ι) (i j : ι) : R := a.entry [i, j]
 
 /-- **box**: the volume of the boxes made by some of h, later some of i, later some of j.
     Plain words: a face swept along a third direction.
     Formal: the entry at the three-letter word h i j; composing adds k·(a length by a face, and a face by a length).
     Standard terms: a triple iterated sum; level three of the signature. -/
-def box (a : LayerRecord R ι) (h i j : ι) : R := a.entry [h, i, j]
+def box (a : LayerAggregates R ι) (h i j : ι) : R := a.entry [h, i, j]
 
-/-- The record of not moving. -/
-def rest : LayerRecord R ι := ⟨fun _ => 0, rfl⟩
+/-- The layer aggregates of not moving. -/
+def rest : LayerAggregates R ι := ⟨fun _ => 0, rfl⟩
 
-/-- **The operation on records**: a ∘ₖ b = a + b + k·(a·b), with the product that keeps directions apart. -/
-def compose (k : R) (a b : LayerRecord R ι) : LayerRecord R ι where
+/-- **The operation on layer aggregates**: a ∘ₖ b = a + b + k·(a·b), with the product that keeps directions apart. -/
+def compose (k : R) (a b : LayerAggregates R ι) : LayerAggregates R ι where
   entry w := a.entry w + b.entry w + k * cutSum a.entry b.entry w
   empty := by simp only [cutSum]; rw [a.empty, b.empty]; constructive_ring
 
-theorem compose_assoc (k : R) (a b c : LayerRecord R ι) : compose k (compose k a b) c = compose k a (compose k b c) := by
-  apply LayerRecord.ext; funext w
+theorem compose_assoc (k : R) (a b c : LayerAggregates R ι) : compose k (compose k a b) c = compose k a (compose k b c) := by
+  apply LayerAggregates.ext; funext w
   show (a.entry w + b.entry w + k * cutSum a.entry b.entry w) + c.entry w
       + k * cutSum (fun u => a.entry u + b.entry u + k * cutSum a.entry b.entry u) c.entry w
     = a.entry w + (b.entry w + c.entry w + k * cutSum b.entry c.entry w)
@@ -144,51 +148,53 @@ theorem compose_assoc (k : R) (a b c : LayerRecord R ι) : compose k (compose k 
     cutSum_assoc]
   constructive_ring
 
-theorem rest_compose (k : R) (a : LayerRecord R ι) : compose k rest a = a := by
-  apply LayerRecord.ext; funext w
+theorem rest_compose (k : R) (a : LayerAggregates R ι) : compose k rest a = a := by
+  apply LayerAggregates.ext; funext w
   show 0 + a.entry w + k * cutSum (fun _ => 0) a.entry w = a.entry w
   rw [cutSum_of_zero_after a.entry (fun _ => 0) w fun _ _ => rfl]; constructive_ring
 
 /-- Lengths add. -/
-theorem length_compose (k : R) (a b : LayerRecord R ι) (i : ι) :
+theorem length_compose (k : R) (a b : LayerAggregates R ι) (i : ι) :
     (compose k a b).length i = a.length i + b.length i := by
   show a.entry [i] + b.entry [i] + k * (a.entry [] * b.entry [i] + a.entry [i] * b.entry []) = _
   rw [a.empty, b.empty]; unfold length; constructive_ring
 
 /-- **Faces add, and composing makes one new rectangle**: the first walk's length in i by the second's in j. -/
-theorem face_compose (k : R) (a b : LayerRecord R ι) (i j : ι) :
+theorem face_compose (k : R) (a b : LayerAggregates R ι) (i j : ι) :
     (compose k a b).face i j = a.face i j + b.face i j + k * (a.length i * b.length j) := by
   show a.entry [i, j] + b.entry [i, j]
     + k * (a.entry [] * b.entry [i, j] + (a.entry [i] * b.entry [j] + a.entry [i, j] * b.entry [])) = _
   rw [a.empty, b.empty]; unfold length face; constructive_ring
 
 /-- **Boxes add, and composing makes two new slabs**: a length by a face, and a face by a length. -/
-theorem box_compose (k : R) (a b : LayerRecord R ι) (h i j : ι) :
+theorem box_compose (k : R) (a b : LayerAggregates R ι) (h i j : ι) :
     (compose k a b).box h i j
       = a.box h i j + b.box h i j + k * (a.length h * b.face i j + a.face h i * b.length j) := by
   show a.entry [h, i, j] + b.entry [h, i, j] + k * (a.entry [] * b.entry [h, i, j]
     + (a.entry [h] * b.entry [i, j] + (a.entry [h, i] * b.entry [j] + a.entry [h, i, j] * b.entry []))) = _
   rw [a.empty, b.empty]; unfold length face box; constructive_ring
 
-end LayerRecord
+end LayerAggregates
 
-open LayerRecord
+open LayerAggregates
 
 /-! ## 3. Steps and walks -/
 
 /-- **step**: a straight step, `v i` of each direction i. It has length and nothing in any higher layer. -/
-def step (v : ι → R) : LayerRecord R ι where
+def step (v : ι → R) : LayerAggregates R ι where
   entry | [] => 0 | [i] => v i | _ :: _ :: _ => 0
   empty := rfl
 
-/-- **chainOfSteps**: the record of a list of steps, composed in order: the aggregate of the chain of their records. -/
-def chainOfSteps (k : R) (l : List (ι → R)) : LayerRecord R ι := (Chain.mk (compose k) rest (l.map step)).aggregate
+/-- **layerAggregatesOfSteps**: the layer aggregates of a list of steps, composed in order: the aggregate of
+    the chain whose links are the single steps' layer aggregates.
+    Was: chainOfSteps (renamed Dec 24, 2026: a chain keeps its links, and this is an aggregate). -/
+def layerAggregatesOfSteps (k : R) (l : List (ι → R)) : LayerAggregates R ι := (Chain.mk (compose k) rest (l.map step)).aggregate
 
-theorem chainOfSteps_cons (k : R) (v : ι → R) (l : List (ι → R)) : chainOfSteps k (v :: l) = compose k (step v) (chainOfSteps k l) := rfl
+theorem layerAggregatesOfSteps_cons (k : R) (v : ι → R) (l : List (ι → R)) : layerAggregatesOfSteps k (v :: l) = compose k (step v) (layerAggregatesOfSteps k l) := rfl
 
-/-- Joining two walks composes their records: cut a walk anywhere. -/
-theorem chainOfSteps_append (k : R) (l l' : List (ι → R)) : chainOfSteps k (l ++ l') = compose k (chainOfSteps k l) (chainOfSteps k l') := by
-  unfold chainOfSteps; rw [List.map_append]
+/-- Joining two walks composes their layer aggregates: cut a walk anywhere. -/
+theorem layerAggregatesOfSteps_append (k : R) (l l' : List (ι → R)) : layerAggregatesOfSteps k (l ++ l') = compose k (layerAggregatesOfSteps k l) (layerAggregatesOfSteps k l') := by
+  unfold layerAggregatesOfSteps; rw [List.map_append]
   exact foldr_append_of_assoc (compose k) rest (compose_assoc k) (rest_compose k) _ _
 
 /-- The iterated sum of a list of steps at a word: choose one step for each letter, in order, multiply what they have of
@@ -202,30 +208,30 @@ def iteratedSum : List (ι → R) → List ι → R
 /-! ## 4. Grow: where area and volume come from -/
 
 /-- **yield layer of chain of steps equal dial power times iterated sum** (working name: grow; where area comes from).
-    Plain words: a step has length and nothing else. Every rectangle and every box in the record was made by composing:
+    Plain words: a step has length and nothing else. Every rectangle and every box in the layer aggregates was made by composing:
     pick one step for each direction of the word, in order, multiply, and add over all the picks. Each time two pieces are
     composed the dial k comes in once, so the power of k counts how many times: 0 for lengths, 1 for areas, 2 for volumes.
-    Formal: for steps v₁, …, vₙ, the entry of their composed record at a word i₁…iₘ with m ≥ 1 is
+    Formal: for steps v₁, …, vₙ, the entry of their layer aggregates at a word i₁…iₘ with m ≥ 1 is
     k^(m − 1) · Σ_{t₁ < … < tₘ} v_{t₁}(i₁) ⋯ v_{tₘ}(iₘ).
     Shape: for two directions, one rectangle for every pair of steps, the earlier step along i and the later along j.
     Settings: more directions than steps, nothing (`layer_zero_of_fewer_steps`); as many, the one box whose sides are the
     steps (`layer_equal_product_of_sides`, with `face_of_two_steps` and `box_of_three_steps`); one direction, the
     elementary symmetric polynomials (`iteratedSum_one_direction`); two directions through corners, a left sum
-    (`face_chainThroughCorners`).
+    (`face_layerAggregatesThroughCorners`).
     Standard terms: the iterated-sums signature (time series); the discrete form of Chen's iterated integrals (topology,
     rough paths); a `JOIN` of a table with itself on earlier < later, then `SUM` of the products (SQL).
     Mathlib: none found; with one direction, `Finset.prod_one_add`. -/
 theorem yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum (k : R) : ∀ (l : List (ι → R)) (i : ι) (w : List ι),
-    (chainOfSteps k l).entry (i :: w) = k ^ w.length * iteratedSum l (i :: w)
+    (layerAggregatesOfSteps k l).entry (i :: w) = k ^ w.length * iteratedSum l (i :: w)
   | [], i, w => by show (0 : R) = _ * 0; constructive_ring
   | v :: l, i, w => by
-    have c := cutSum_of_zero_after (chainOfSteps k l).entry (fun u => (step v).entry (i :: u)) w fun _ _ => rfl
-    show (step v).entry (i :: w) + (chainOfSteps k l).entry (i :: w)
-      + k * ((step v).entry [] * (chainOfSteps k l).entry (i :: w) + cutSum (fun u => (step v).entry (i :: u)) (chainOfSteps k l).entry w) = _
+    have c := cutSum_of_zero_after (layerAggregatesOfSteps k l).entry (fun u => (step v).entry (i :: u)) w fun _ _ => rfl
+    show (step v).entry (i :: w) + (layerAggregatesOfSteps k l).entry (i :: w)
+      + k * ((step v).entry [] * (layerAggregatesOfSteps k l).entry (i :: w) + cutSum (fun u => (step v).entry (i :: u)) (layerAggregatesOfSteps k l).entry w) = _
     rw [c, yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum k l i w]
     cases w with
     | nil =>
-      rw [(chainOfSteps k l).empty]
+      rw [(layerAggregatesOfSteps k l).empty]
       show v i + _ + k * (0 * _ + v i * 0) = k ^ 0 * (iteratedSum l [i] + v i * iteratedSum l [])
       rw [show iteratedSum l [] = (1 : R) by cases l <;> rfl, List.length_nil, Semiring.pow_zero]
       constructive_ring
@@ -247,9 +253,9 @@ theorem iteratedSum_of_lt : ∀ (l : List (ι → R)) (w : List ι), l.length < 
 /-- **No layer comes before its steps**: a walk of n steps holds nothing for more than n directions. One step has no
     area, two have no volume. -/
 theorem layer_zero_of_fewer_steps (k : R) (l : List (ι → R)) (w : List ι) (h : l.length < w.length) :
-    (chainOfSteps k l).entry w = 0 := by
+    (layerAggregatesOfSteps k l).entry w = 0 := by
   cases w with
-  | nil => exact (chainOfSteps k l).empty
+  | nil => exact (layerAggregatesOfSteps k l).empty
   | cons i w => rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, iteratedSum_of_lt l _ h]; constructive_ring
 
 /-- The product of the sides: what step t has of letter t. -/
@@ -272,21 +278,21 @@ theorem iteratedSum_of_length_eq : ∀ (l : List (ι → R)) (w : List ι), l.le
 /-- **The n-th step completes the n-dimensional box**: a walk of n + 1 steps holds, for n + 1 directions, k^n times the
     product of its sides. Two steps make a rectangle, three a box, in every dimension at once. -/
 theorem layer_equal_product_of_sides (k : R) (v : ι → R) (l : List (ι → R)) (i : ι) (w : List ι)
-    (h : l.length = w.length) : (chainOfSteps k (v :: l)).entry (i :: w) = k ^ w.length * (v i * productOfSides l w) := by
+    (h : l.length = w.length) : (layerAggregatesOfSteps k (v :: l)).entry (i :: w) = k ^ w.length * (v i * productOfSides l w) := by
   rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, iteratedSum_of_length_eq _ _ (congrArg (· + 1) h)]; rfl
 
 /-- One step has no area. -/
 theorem face_step (v : ι → R) (i j : ι) : (step v).face i j = 0 := rfl
 
 /-- Two steps make a rectangle. -/
-theorem face_of_two_steps (k : R) (u v : ι → R) (i j : ι) : (chainOfSteps k [u, v]).face i j = k * (u i * v j) := by
+theorem face_of_two_steps (k : R) (u v : ι → R) (i j : ι) : (layerAggregatesOfSteps k [u, v]).face i j = k * (u i * v j) := by
   have h := layer_equal_product_of_sides k u [v] i [j] rfl
   refine h.trans ?_
   show k ^ (0 + 1) * (u i * (v j * 1)) = _; rw [Semiring.pow_succ, Semiring.pow_zero]; constructive_ring
 
 /-- Three steps make a box. -/
 theorem box_of_three_steps (k : R) (u v x : ι → R) (h i j : ι) :
-    (chainOfSteps k [u, v, x]).box h i j = k * k * (u h * v i * x j) := by
+    (layerAggregatesOfSteps k [u, v, x]).box h i j = k * k * (u h * v i * x j) := by
   have e := layer_equal_product_of_sides k u [v, x] h [i, j] rfl
   refine e.trans ?_
   show k ^ (0 + 1 + 1) * (u h * (v i * (x j * 1))) = _
@@ -295,7 +301,7 @@ theorem box_of_three_steps (k : R) (u v x : ι → R) (h i j : ι) :
 /-! ## 5. Fill: the two regions either side of a walk -/
 
 /-- "The two opposite faces, with the corner each step cuts, fill the rectangle": a relation that composing keeps. The
-    left side is a record, the right side the running sum of the steps' own corners. -/
+    left side is a walk's layer aggregates, the right side the running sum of the steps' own corners. -/
 def fillsRectangle (k : R) (i j : ι) : CompositionCompatibleRelation (compose (ι := ι) k) rest (circK (0 : R)) 0 where
   rel a d := a.face i j + a.face j i + k * d = k * (a.length i * a.length j)
   identity := by show (0 : R) + 0 + k * 0 = k * (0 * 0); constructive_ring
@@ -313,32 +319,32 @@ def fillsRectangle (k : R) (i j : ι) : CompositionCompatibleRelation (compose (
     `fillsRectangle`.
     Settings: steps along one direction at a time, no corners; steps with as much of i as of j, two equal halves
     (`face_eq_of_equal_directions`); through corners, summation by parts
-    (`areas_beside_chainThroughCorners_fill_rectangle`).
+    (`areas_beside_layerAggregatesThroughCorners_fill_rectangle`).
     Standard terms: summation by parts (analysis); the quasi-shuffle relation in degree two (algebra); integration by parts
     in the limit. Mathlib: `Finset.sum_range_by_parts`. -/
 theorem yield_opposite_faces_and_step_corners_equal_product_of_lengths (k : R) (l : List (ι → R)) (i j : ι) :
-    (chainOfSteps k l).face i j + (chainOfSteps k l).face j i + k * (chain 0 (l.map fun v => v i * v j)).aggregate
-      = k * ((chainOfSteps k l).length i * (chainOfSteps k l).length j) :=
+    (layerAggregatesOfSteps k l).face i j + (layerAggregatesOfSteps k l).face j i + k * (chain 0 (l.map fun v => v i * v j)).aggregate
+      = k * ((layerAggregatesOfSteps k l).length i * (layerAggregatesOfSteps k l).length j) :=
   (fillsRectangle k i j).fold step (fun v => v i * v j) l fun v _ => by
     show (0 : R) + 0 + k * (v i * v j) = k * (v i * v j); constructive_ring
 
 /-- When every step has as much of i as of j, trading the two directions changes nothing, so the two regions are the
     same size: the diagonal cuts the rectangle in half. -/
 theorem face_eq_of_equal_directions (k : R) (l : List (ι → R)) (i j : ι) (h : ∀ v ∈ l, v i = v j) :
-    (chainOfSteps k l).face i j = (chainOfSteps k l).face j i :=
+    (layerAggregatesOfSteps k l).face i j = (layerAggregatesOfSteps k l).face j i :=
   ((CompositionCompatibleRelation.ofProperty (op := compose (ι := ι) k) (e := rest)
       (fun a => a.length i = a.length j ∧ a.face i j = a.face j i) ⟨rfl, rfl⟩ fun a b ha hb =>
       ⟨by rw [length_compose, length_compose, ha.1, hb.1], by rw [face_compose, face_compose, ha.1, hb.1, ha.2, hb.2]⟩).fold
     step (fun _ => ()) l fun v hv => ⟨h v hv, rfl⟩).2
 
-/-! ## 6. What a record forgets -/
+/-! ## 6. What layer aggregates forget -/
 
-/-- A record forgets a step of nothing. -/
-theorem chainOfSteps_zero_step (k : R) (l : List (ι → R)) : chainOfSteps k ((fun _ => 0) :: l) = chainOfSteps k l := by
-  rw [chainOfSteps_cons, show step (fun _ : ι => (0 : R)) = rest from LayerRecord.ext (funext fun w => by
+/-- Layer aggregates forget a step of nothing. -/
+theorem layerAggregatesOfSteps_zero_step (k : R) (l : List (ι → R)) : layerAggregatesOfSteps k ((fun _ => 0) :: l) = layerAggregatesOfSteps k l := by
+  rw [layerAggregatesOfSteps_cons, show step (fun _ : ι => (0 : R)) = rest from LayerAggregates.ext (funext fun w => by
     match w with | [] => rfl | [_] => rfl | _ :: _ :: _ => rfl), rest_compose]
 
-/-- A record forgets the order of two steps along one line, next to each other, and keeps every other order: two steps
+/-- Layer aggregates forget the order of two steps along one line, next to each other, and keep every other order: two steps
     commute exactly when every rectangle they make is the same either way round. -/
 theorem steps_commute_iff (k : R) (u v : ι → R) :
     compose k (step u) (step v) = compose k (step v) (step u) ↔ ∀ i j, k * (u i * v j) = k * (v i * u j) := by
@@ -350,7 +356,7 @@ theorem steps_commute_iff (k : R) (u v : ι → R) :
       _ = 0 + 0 + k * (v i * u j) := e
       _ = _ := by constructive_ring
   · intro h
-    apply LayerRecord.ext; funext w
+    apply LayerAggregates.ext; funext w
     match w with
     | [] => rfl
     | [i] =>
@@ -379,9 +385,9 @@ theorem iteratedSum_one_direction : ∀ (l : List R) (n : Nat),
     show iteratedSum (l.map fun a (_ : Unit) => a) (List.replicate (n + 1) ()) + a * iteratedSum _ (List.replicate n ()) = _
     rw [h1, h2]; rfl
 
-end Record
+end LayerAggregatesOfAWalk
 
-open LayerRecord
+open LayerAggregates
 
 /-! ## 7. Leave the dial open, and what fixing it loses -/
 
@@ -438,75 +444,77 @@ variable {R ι : Type} [CommRing R]
     Plain words: on dial 1, twice the area between a walk and the straight line from its start to its end; for a closed walk, twice
     the area it goes round, positive when the turn from i to j comes first. On dial k, k times that.
     Standard terms: twice the Lévy area; the shoelace sum (geometry). -/
-def LayerRecord.twiceSignedArea (a : LayerRecord R ι) (i j : ι) : R := a.face i j - a.face j i
+def LayerAggregates.twiceSignedArea (a : LayerAggregates R ι) (i j : ι) : R := a.face i j - a.face j i
 
-/-- **yield commutator of records equal cross product of lengths** (working name: turn).
+/-- **yield commutator of layer aggregates equal cross product of lengths** (working name: turn).
     Plain words: do two walks in either order and you end at the same place, but the rectangles differ. What the order
     leaves behind is the signed area of the parallelogram the two displacements span.
     Formal: face i j of a ∘ₖ b less face i j of b ∘ₖ a is k·(aᵢ·bⱼ − bᵢ·aⱼ), with aᵢ, bᵢ the lengths.
     Settings: two steps, where it is the same number the commutator of affine maps leaves
-    (`affine_commutator_eq_record_commutator`); a closed chain, the sum of the corners' cross products
+    (`affine_commutator_eq_layerAggregates_commutator`); a closed chain, the sum of the corners' cross products
     (`twiceSignedArea_of_closed_chain_equal_successive_cross_products`).
     Standard terms: the commutator in the Heisenberg group (algebra, quantum mechanics); a determinant or wedge product
-    (geometry); the Lévy area (probability). Mathlib: `commutatorElement`, `Matrix.det_fin_two`. -/
-theorem yield_commutator_of_records_equal_cross_product_of_lengths (k : R) (a b : LayerRecord R ι) (i j : ι) :
+    (geometry); the Lévy area (probability). Mathlib: `commutatorElement`, `Matrix.det_fin_two`.
+    Was: yield commutator of records equal cross product of lengths (renamed Dec 24, 2026, with LayerAggregates). -/
+theorem yield_commutator_of_layer_aggregates_equal_cross_product_of_lengths (k : R) (a b : LayerAggregates R ι) (i j : ι) :
     (compose k a b).face i j - (compose k b a).face i j
       = k * cross (a.length i, a.length j) (b.length i, b.length j) := by
   rw [face_compose, face_compose]; unfold cross; constructive_ring
 
 /-- The affine map of a step: slope 1 + k·x from one direction, intercept y from the other. On two such maps the commutator
-    of affine maps and the commutator of records leave the same number. -/
-theorem affine_commutator_eq_record_commutator (k : R) (u v : ι → R) (i j : ι) :
+    of affine maps and the commutator of layer aggregates leave the same number. -/
+theorem affine_commutator_eq_layerAggregates_commutator (k : R) (u v : ι → R) (i j : ι) :
     cross (arrow ⟨1 + k * u i, u j⟩) (arrow ⟨1 + k * v i, v j⟩)
       = (compose k (step u) (step v)).face i j - (compose k (step v) (step u)).face i j := by
-  rw [yield_commutator_of_records_equal_cross_product_of_lengths]
+  rw [yield_commutator_of_layer_aggregates_equal_cross_product_of_lengths]
   show (1 + k * u i - 1) * v j - (1 + k * v i - 1) * u j = k * (u i * v j - v i * u j); constructive_ring
 
 /-! ## 9. Walks through corners: area under a curve, and round a loop -/
 
-/-- The walk through the corners P 0, P 1, …, P m. -/
-def chainThroughCorners (k : R) (P : Nat → ι → R) (m : Nat) : LayerRecord R ι :=
-  chainOfSteps k ((List.range m).map fun t i => P (t + 1) i - P t i)
+/-- **layerAggregatesThroughCorners**: the layer aggregates of the walk through the corners P 0, P 1, …, P m.
+    Was: chainThroughCorners (renamed Dec 24, 2026, with LayerAggregates). -/
+def layerAggregatesThroughCorners (k : R) (P : Nat → ι → R) (m : Nat) : LayerAggregates R ι :=
+  layerAggregatesOfSteps k ((List.range m).map fun t i => P (t + 1) i - P t i)
 
-theorem chainThroughCorners_succ (k : R) (P : Nat → ι → R) (m : Nat) :
-    chainThroughCorners k P (m + 1) = compose k (chainThroughCorners k P m) (step fun i => P (m + 1) i - P m i) := by
-  unfold chainThroughCorners; rw [List.range_succ, List.map_append, chainOfSteps_append]
+theorem layerAggregatesThroughCorners_succ (k : R) (P : Nat → ι → R) (m : Nat) :
+    layerAggregatesThroughCorners k P (m + 1) = compose k (layerAggregatesThroughCorners k P m) (step fun i => P (m + 1) i - P m i) := by
+  unfold layerAggregatesThroughCorners; rw [List.range_succ, List.map_append, layerAggregatesOfSteps_append]
   congr 1
-  apply LayerRecord.ext; funext w
+  apply LayerAggregates.ext; funext w
   show (step _).entry w + 0 + k * cutSum _ (fun _ => 0) w = _
   rw [cutSum_zero_right]; constructive_ring
 
 /-- **How far a walk goes is its last place less its first.** Carry takes the lengths of the steps to a plain sum, and collapse
     adds that sum up. -/
-theorem length_chainThroughCorners (k : R) (P : Nat → ι → R) (i : ι) (m : Nat) : (chainThroughCorners k P m).length i = P m i - P 0 i := by
-  have c := (CompositionCompatibleRelation.ofMap (fun a : LayerRecord R ι => a.length i) (op := compose k) (e := rest) (op' := circK 0) (e' := 0) rfl
+theorem length_layerAggregatesThroughCorners (k : R) (P : Nat → ι → R) (i : ι) (m : Nat) : (layerAggregatesThroughCorners k P m).length i = P m i - P 0 i := by
+  have c := (CompositionCompatibleRelation.ofMap (fun a : LayerAggregates R ι => a.length i) (op := compose k) (e := rest) (op' := circK 0) (e' := 0) rfl
     fun a b => (length_compose k a b i).trans (circK_weight_zero _ _).symm).fold (fun t => step fun i => P (t + 1) i - P t i)
       (fun t => P (t + 1) i - P t i) (List.range m) fun _ _ => rfl
   rw [← rsum_telescope (fun t => P t i) m, ← chain_zero_range_eq_rsum]
-  unfold chainThroughCorners chainOfSteps; rw [List.map_map]; exact c
+  unfold layerAggregatesThroughCorners layerAggregatesOfSteps; rw [List.map_map]; exact c
 
 /-- **A face of a walk is an area under a curve**: height so far times the next bit of width, added up. -/
-theorem face_chainThroughCorners (k : R) (P : Nat → ι → R) (i j : ι) : ∀ m,
-    (chainThroughCorners k P m).face i j = k * rsum (fun t => (P t i - P 0 i) * (P (t + 1) j - P t j)) m
+theorem face_layerAggregatesThroughCorners (k : R) (P : Nat → ι → R) (i j : ι) : ∀ m,
+    (layerAggregatesThroughCorners k P m).face i j = k * rsum (fun t => (P t i - P 0 i) * (P (t + 1) j - P t j)) m
   | 0 => by show (0 : R) = k * 0; constructive_ring
   | m + 1 => by
-    rw [chainThroughCorners_succ, face_compose, face_chainThroughCorners k P i j m, length_chainThroughCorners]
+    rw [layerAggregatesThroughCorners_succ, face_compose, face_layerAggregatesThroughCorners k P i j m, length_layerAggregatesThroughCorners]
     show _ + 0 + k * ((P m i - P 0 i) * (P (m + 1) j - P m j))
       = k * (rsum (fun t => (P t i - P 0 i) * (P (t + 1) j - P t j)) m + (P m i - P 0 i) * (P (m + 1) j - P m j))
     constructive_ring
 
 /-- **The two areas beside a walk fill its rectangle**, up to the corner each step cuts (summation by parts): fill, read
     on corners. -/
-theorem areas_beside_chainThroughCorners_fill_rectangle (P : Nat → ι → R) (i j : ι) (m : Nat) :
+theorem areas_beside_layerAggregatesThroughCorners_fill_rectangle (P : Nat → ι → R) (i j : ι) (m : Nat) :
     rsum (fun t => (P t i - P 0 i) * (P (t + 1) j - P t j)) m + rsum (fun t => (P t j - P 0 j) * (P (t + 1) i - P t i)) m
       + rsum (fun t => (P (t + 1) i - P t i) * (P (t + 1) j - P t j)) m = (P m i - P 0 i) * (P m j - P 0 j) := by
-  have f : (chainThroughCorners 1 P m).face i j + (chainThroughCorners 1 P m).face j i
+  have f : (layerAggregatesThroughCorners 1 P m).face i j + (layerAggregatesThroughCorners 1 P m).face j i
       + 1 * rsum (fun t => (P (t + 1) i - P t i) * (P (t + 1) j - P t j)) m
-      = 1 * ((chainThroughCorners 1 P m).length i * (chainThroughCorners 1 P m).length j) := by
+      = 1 * ((layerAggregatesThroughCorners 1 P m).length i * (layerAggregatesThroughCorners 1 P m).length j) := by
     have f := yield_opposite_faces_and_step_corners_equal_product_of_lengths (1 : R)
       ((List.range m).map fun t i => P (t + 1) i - P t i) i j
     rw [← chain_zero_range_eq_rsum]; rw [List.map_map] at f; exact f
-  rw [face_chainThroughCorners, face_chainThroughCorners, length_chainThroughCorners, length_chainThroughCorners] at f
+  rw [face_layerAggregatesThroughCorners, face_layerAggregatesThroughCorners, length_layerAggregatesThroughCorners, length_layerAggregatesThroughCorners] at f
   calc _ = _ := by constructive_ring
     _ = _ := f
     _ = _ := by constructive_ring
@@ -514,9 +522,9 @@ theorem areas_beside_chainThroughCorners_fill_rectangle (P : Nat → ι → R) (
 /-- **Round a closed walk, the signed area is the sum of the corners' cross products** (the shoelace formula), for any
     number of corners. The closed-loop reading of collapse removes the dependence on where the walk starts. -/
 theorem twiceSignedArea_of_closed_chain_equal_successive_cross_products (k : R) (P : Nat → ι → R) (i j : ι) (m : Nat) (closed : P m = P 0) :
-    (chainThroughCorners k P m).twiceSignedArea i j = k * rsum (fun t => cross (P t i, P t j) (P (t + 1) i, P (t + 1) j)) m := by
+    (layerAggregatesThroughCorners k P m).twiceSignedArea i j = k * rsum (fun t => cross (P t i, P t j) (P (t + 1) i, P (t + 1) j)) m := by
   unfold twiceSignedArea
-  rw [face_chainThroughCorners, face_chainThroughCorners,
+  rw [face_layerAggregatesThroughCorners, face_layerAggregatesThroughCorners,
     ← rsum_eq_of_closed_loop (fun t => cross (P t i, P t j) (P (t + 1) i, P (t + 1) j))
       (fun t => (P t i - P 0 i) * (P (t + 1) j - P t j) - (P t j - P 0 j) * (P (t + 1) i - P t i))
       (fun t => P 0 j * P t i - P 0 i * P t j) m (fun t _ => by unfold cross; constructive_ring) (by rw [closed]), rsum_sub]
@@ -529,17 +537,17 @@ section Examples
 -- One step has no area; two make a rectangle; three make a box (dial 1; directions 0, 1, 2; sides 2, 3, 5).
 def side (d : Nat) (x : Int) : Nat → Int := fun i => if i = d then x else 0
 
-example : (chainOfSteps 1 [side 0 2]).face 0 1 = 0 := by decide
-example : (chainOfSteps 1 [side 0 2, side 1 3]).face 0 1 = 6 ∧ (chainOfSteps 1 [side 0 2, side 1 3]).face 1 0 = 0 := by decide
-example : (chainOfSteps 1 [side 0 2, side 1 3, side 2 5]).box 0 1 2 = 30 := by decide
+example : (layerAggregatesOfSteps 1 [side 0 2]).face 0 1 = 0 := by decide
+example : (layerAggregatesOfSteps 1 [side 0 2, side 1 3]).face 0 1 = 6 ∧ (layerAggregatesOfSteps 1 [side 0 2, side 1 3]).face 1 0 = 0 := by decide
+example : (layerAggregatesOfSteps 1 [side 0 2, side 1 3, side 2 5]).box 0 1 2 = 30 := by decide
 
 -- Fixing the dial merges the layers: on dial 1 a 1 by 1 square and a bare length 3 both total 3; their layers differ.
 example : (chain (1 : Int) [1, 1]).aggregate = (chain 1 [3, 0]).aggregate ∧ esymm [(1 : Int), 1] 2 ≠ esymm [(3 : Int), 0] 2 := by decide
 
--- A miss that marks a bound: round a unit square the record holds the area, 1 (twice it is 2), while the same four steps as
+-- A miss that marks a bound: round a unit square the layer aggregates hold the area, 1 (twice it is 2), while the same four steps as
 -- affine maps, slope 1 + x and intercept y, do not compose to a shift at all. Out by x and back by −x, the slopes multiply to
 -- (1 + x)(1 − x) = 1 − x², which is 1 only for x = 0: here 0, and −3 for x = 2.
-example : (chainOfSteps 1 [side 0 1, side 1 1, side 0 (-1), side 1 (-1)]).twiceSignedArea 0 1 = 2 := by decide
+example : (layerAggregatesOfSteps 1 [side 0 1, side 1 1, side 0 (-1), side 1 (-1)]).twiceSignedArea 0 1 = 2 := by decide
 example : (Aff.comp ⟨2, 0⟩ (Aff.comp ⟨1, 1⟩ (Aff.comp ⟨0, 0⟩ (⟨1, -1⟩ : Aff Int)))).slope = 0 := by decide
 example : (Aff.comp ⟨3, 0⟩ (Aff.comp ⟨1, 2⟩ (Aff.comp ⟨-1, 0⟩ (⟨1, -2⟩ : Aff Int)))).slope = -3 := by decide
 

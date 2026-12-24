@@ -1,12 +1,12 @@
 /-
-# What a layer record forgets when steps can be undone (9.2.5.9.1.6)
+# What layer aggregates forget when steps can be undone (9.2.5.9.1.6)
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_6__undone-steps/
 
-  A chain may now hold undone steps next to steps taken. Three things change nothing in its record: a step of nothing, a
+  A chain may now hold undone steps next to steps taken. Three things change nothing in its layer aggregates: a step of nothing, a
   step met by its own undo, and the *trade*: when the tips of three steps a, b, c lie on one straight line, "a, undo b, c"
   is "c, undo b, a". This file proves that nothing else is forgotten
-  (`yield_equal_records_with_undos_iff_common_unwinding`), and that a chain whose record is rest comes undone by those three
+  (`yield_equal_layer_aggregates_with_undos_iff_common_unwinding`), and that a chain whose layer aggregates are rest comes undone by those three
   alone (`unwinds_to_nothing_of_reading_unit`): no new step is ever brought in, only steps of nothing.
 
   How the proof goes: it lowers the walk one height at a time. Walk the chain from its last step and call a point new when it
@@ -27,7 +27,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_9_1_4__WhatTheLayersPinDown
 
 namespace Moves.Layers
 
-open CircleOp CircleOp.E Lean.Grind LayerRecord
+open CircleOp CircleOp.E Lean.Grind LayerAggregates
 
 set_option linter.unusedSectionVars false
 
@@ -124,7 +124,7 @@ def unitReading : List ι → R
   | [] => 1
   | _ :: _ => 0
 
-/-- **reading**: the record of a chain with undone steps on dial 1, with its leading 1.
+/-- **reading**: the layer aggregates of a chain with undone steps on dial 1, with its leading 1.
     Formal: the product of the 1 + v and (1 + v)⁻¹ in series of words. For steps taken only, the iterated sums. -/
 def reading : List (SignedStep R ι) → List ι → R
   | [] => unitReading
@@ -719,27 +719,28 @@ theorem reading_eq_iff_common_unwinding (dirs : List ι) (hd : ∀ i, i ∈ dirs
 
 end Lower
 
-/-! ## 6. The layer record, on any dial with an inverse -/
+/-! ## 6. The layer aggregates, on any dial with an inverse -/
 
-section OnTheRecord
+section OnTheLayerAggregates
 variable {R ι : Type}
 
-/-- **chainOfSignedSteps**: the layer record of a chain with undone steps, on dial k.
-    Plain words: compose the records in order, using the undo of a step's record wherever the step is undone.
-    Formal: the aggregate over compose k of `step v` for a step taken and `(step v).undo k` for a step undone. -/
-def chainOfSignedSteps [CommRing R] (k : R) (l : List (SignedStep R ι)) : LayerRecord R ι :=
+/-- **layerAggregatesOfSignedSteps**: the layer aggregates of a chain with undone steps, on dial k.
+    Plain words: compose the layer aggregates in order, using the undo of a step's layer aggregates wherever the step is undone.
+    Formal: the aggregate over compose k of `step v` for a step taken and `(step v).undo k` for a step undone.
+    Was: chainOfSignedSteps (renamed Dec 24, 2026, with LayerAggregates). -/
+def layerAggregatesOfSignedSteps [CommRing R] (k : R) (l : List (SignedStep R ι)) : LayerAggregates R ι :=
   (Chain.mk (compose k) rest (l.map fun s => cond s.1 ((step s.2).undo k) (step s.2))).aggregate
 
-/-- With nothing undone it is the record of page 9.2.5.9.1. -/
-theorem chainOfSignedSteps_taken [CommRing R] (k : R) (l : List (ι → R)) : chainOfSignedSteps k (l.map fun v => (false, v)) = chainOfSteps k l := by
-  unfold chainOfSignedSteps chainOfSteps; rw [List.map_map]; rfl
+/-- With nothing undone these are the layer aggregates of page 9.2.5.9.1. -/
+theorem layerAggregatesOfSignedSteps_taken [CommRing R] (k : R) (l : List (ι → R)) : layerAggregatesOfSignedSteps k (l.map fun v => (false, v)) = layerAggregatesOfSteps k l := by
+  unfold layerAggregatesOfSignedSteps layerAggregatesOfSteps; rw [List.map_map]; rfl
 
-/-- A record on dial k as a reading: k times each entry, with 1 at the empty word. -/
-def withLeadingOne [CommRing R] (k : R) (a : LayerRecord R ι) : List ι → R
+/-- Layer aggregates on dial k as a reading: k times each entry, with 1 at the empty word. -/
+def withLeadingOne [CommRing R] (k : R) (a : LayerAggregates R ι) : List ι → R
   | [] => 1
   | i :: w => k * a.entry (i :: w)
 
-theorem withLeadingOne_step [CommRing R] (k : R) (v : ι → R) (a : LayerRecord R ι) :
+theorem withLeadingOne_step [CommRing R] (k : R) (v : ι → R) (a : LayerAggregates R ι) :
     withLeadingOne k (compose k (step v) a) = takeInFront (fun i => k * v i) (withLeadingOne k a) := by
   funext w
   match w with
@@ -755,30 +756,31 @@ theorem withLeadingOne_step [CommRing R] (k : R) (v : ι → R) (a : LayerRecord
       show k * (0 + a.entry (i :: j :: w) + k * (0 * a.entry (i :: j :: w) + v i * a.entry (j :: w))) = k * a.entry (i :: j :: w) + k * v i * (k * a.entry (j :: w))
       constructive_ring
 
-theorem withLeadingOne_undo [CommRing R] (k : R) (v : ι → R) (a : LayerRecord R ι) :
+theorem withLeadingOne_undo [CommRing R] (k : R) (v : ι → R) (a : LayerAggregates R ι) :
     withLeadingOne k (compose k ((step v).undo k) a) = undoInFront (fun i => k * v i) (withLeadingOne k a) :=
   takeInFront_injective (by rw [take_undo, ← withLeadingOne_step, ← compose_assoc, compose_undo, rest_compose])
 
 theorem withLeadingOne_chain [CommRing R] (k : R) : ∀ l : List (SignedStep R ι),
-    withLeadingOne k (chainOfSignedSteps k l) = reading (l.map fun s => (s.1, fun i => k * s.2 i))
+    withLeadingOne k (layerAggregatesOfSignedSteps k l) = reading (l.map fun s => (s.1, fun i => k * s.2 i))
   | [] => funext fun w => match w with | [] => rfl | _ :: _ => by show k * 0 = 0; constructive_ring
   | (false, v) :: l => by
-    show withLeadingOne k (compose k (step v) (chainOfSignedSteps k l)) = _
+    show withLeadingOne k (compose k (step v) (layerAggregatesOfSignedSteps k l)) = _
     rw [withLeadingOne_step, withLeadingOne_chain k l]; rfl
   | (true, v) :: l => by
-    show withLeadingOne k (compose k ((step v).undo k) (chainOfSignedSteps k l)) = _
+    show withLeadingOne k (compose k ((step v).undo k) (layerAggregatesOfSignedSteps k l)) = _
     rw [withLeadingOne_undo, withLeadingOne_chain k l]; rfl
 
-/-- **What a layer record forgets when steps can be undone** (working name: common unwinding).
-    Plain words: two chains with steps taken and undone leave the same record exactly when one chain folds down to both, by leaving out
+/-- **What layer aggregates forget when steps can be undone** (working name: common unwinding).
+    Plain words: two chains with steps taken and undone leave the same layer aggregates exactly when one chain folds down to both, by leaving out
     steps of nothing, cancelling a step against its own undo, and trading the outer two of three steps on one line.
-    Formal: on a dial k with an inverse, over a field with decidable equality and finitely many directions, the records are equal if and
+    Formal: on a dial k with an inverse, over a field with decidable equality and finitely many directions, the layer aggregates are equal if and
     only if some chain `UnwindsTo` both.
     Settings: against the empty chain, the chain itself unwinds to nothing (`unwinds_to_nothing_of_reading_unit`); for steps taken only,
-    `yield_equal_layer_records_iff_reordered_along_lines`, which says more, since no undone step is needed on the way.
-    Standard terms: a presentation of the group generated by the 1 + k·v; injectivity of the discrete signature. -/
-theorem yield_equal_records_with_undos_iff_common_unwinding [Field R] [DecidableEq R] (dirs : List ι) (hd : ∀ i, i ∈ dirs) {k u : R} (hu : u * k = 1)
-    (l l' : List (SignedStep R ι)) : chainOfSignedSteps k l = chainOfSignedSteps k l' ↔ ∃ m, UnwindsTo m l ∧ UnwindsTo m l' := by
+    `yield_equal_layer_aggregates_iff_reordered_along_lines`, which says more, since no undone step is needed on the way.
+    Standard terms: a presentation of the group generated by the 1 + k·v; injectivity of the discrete signature.
+    Was: yield equal records with undos iff common unwinding (renamed Dec 24, 2026, with LayerAggregates). -/
+theorem yield_equal_layer_aggregates_with_undos_iff_common_unwinding [Field R] [DecidableEq R] (dirs : List ι) (hd : ∀ i, i ∈ dirs) {k u : R} (hu : u * k = 1)
+    (l l' : List (SignedStep R ι)) : layerAggregatesOfSignedSteps k l = layerAggregatesOfSignedSteps k l' ↔ ∃ m, UnwindsTo m l ∧ UnwindsTo m l' := by
   have back : ∀ l : List (SignedStep R ι), (l.map fun s => (s.1, fun i => k * s.2 i)).map (fun s => (s.1, fun i => u * s.2 i)) = l := fun l => by
     rw [List.map_map]
     refine (List.map_congr_left fun s _ => ?_).trans (List.map_id l)
@@ -798,15 +800,15 @@ theorem yield_equal_records_with_undos_iff_common_unwinding [Field R] [Decidable
   · rintro ⟨m, h1, h2⟩
     have e := (h1.map_scale k).reading_eq.symm.trans (h2.map_scale k).reading_eq
     rw [← withLeadingOne_chain, ← withLeadingOne_chain] at e
-    apply LayerRecord.ext; funext w
+    apply LayerAggregates.ext; funext w
     match w with
-    | [] => rw [LayerRecord.empty, LayerRecord.empty]
+    | [] => rw [LayerAggregates.empty, LayerAggregates.empty]
     | i :: w =>
-      have q : k * (chainOfSignedSteps k l).entry (i :: w) = k * (chainOfSignedSteps k l').entry (i :: w) := congrFun e (i :: w)
-      calc _ = u * k * (chainOfSignedSteps k l).entry (i :: w) := by rw [hu]; constructive_ring
-        _ = u * (k * (chainOfSignedSteps k l).entry (i :: w)) := by constructive_ring
-        _ = u * k * (chainOfSignedSteps k l').entry (i :: w) := by rw [q]; constructive_ring
+      have q : k * (layerAggregatesOfSignedSteps k l).entry (i :: w) = k * (layerAggregatesOfSignedSteps k l').entry (i :: w) := congrFun e (i :: w)
+      calc _ = u * k * (layerAggregatesOfSignedSteps k l).entry (i :: w) := by rw [hu]; constructive_ring
+        _ = u * (k * (layerAggregatesOfSignedSteps k l).entry (i :: w)) := by constructive_ring
+        _ = u * k * (layerAggregatesOfSignedSteps k l').entry (i :: w) := by rw [q]; constructive_ring
         _ = _ := by rw [hu]; constructive_ring
 
-end OnTheRecord
+end OnTheLayerAggregates
 end Moves.Layers

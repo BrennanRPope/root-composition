@@ -2,7 +2,7 @@
 
 **Tree [9.2.5.9.1.7-W](../../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.9 The core › 9.2.5.9.1 Area · Lean: `Lean_9_2_5_9_1_7__SteadyCurves.lean`
 
-> **Names:** some words on this page (record, reading, trade, needle, strength, steady, wall) also mean something else in standard
+> **Names:** some words on this page (aggregate, reading, trade, needle, strength, steady, wall) also mean something else in standard
 > math, physics or computing. [NAMING-COLLISIONS.md](../../../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 ## What this is
@@ -12,7 +12,7 @@ Think of a chain of steps as an event log that only grows: nothing in it is over
 entries, replayed in order, builds a structure, and two structures are the same only when the same entries were chosen in the same order
 (`fullStructure_injective`, whatever the entries are, undone steps included). So the full structure forgets nothing.
 
-The **layer record** is the totals read off that structure, one for each order of directions. The totals can forget: two different logs can have the
+The **layer aggregates** are the totals read off that structure, one for each order of directions. The totals can forget: two different logs can have the
 same ones. This page and page [9.2.5.9.1.6](../9_2_5_9_1_6__undone-steps/README.md) ask which logs those are.
 
 For steps in one piece, page 9.2.5.9.1.6 has the answer: logs that differ by steps of nothing, by a step against its own undo, and by *trades*. A trade
@@ -24,15 +24,15 @@ trade then have different totals, so the totals show which step came first,** un
 the same.
 
 Status: working. The first two results below are proved in Lean, with no `sorry`, no axiom of choice and no real numbers. The third, that the
-layer record pins such a curve down completely, is proved by hand. The answer itself has long been known; the route is what may be new. The names are
+layer aggregates pin such a curve down completely, is proved by hand. The answer itself has long been known; the route is what may be new. The names are
 provisional and nothing here is in the move register. Parent: [9.2.5.9.1 Area and volume as layers of a composition](../README.md). Lean:
 [`Lean_9_2_5_9_1_7__SteadyCurves.lean`](../../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_9_1_7__SteadyCurves.lean).
 
 | Result | Status |
 |---|---|
-| 1. Once each step is taken in two strides, the layer record can tell which of the two swapped steps came first, with the same two exceptions | **Lean**, `yield_equal_records_of_trade_in_two_strides_iff` |
+| 1. Once each step is taken in two strides, the layer aggregates can tell which of the two swapped steps came first, with the same two exceptions | **Lean**, `yield_equal_layer_aggregates_of_trade_in_two_strides_iff` |
 | 2. A curve that never stops and turns gently has an entry visibly above zero | **Lean**, `Curve.yield_positive_entry_of_steady_curve` |
-| 3. Two such curves with the same layer record are the same curve, up to clock and starting point; corners are allowed, short of straight back | **by hand**, numbers checked |
+| 3. Two such curves with the same layer aggregates are the same curve, up to clock and starting point; corners are allowed, short of straight back | **by hand**, numbers checked |
 
 ## 1. What becomes of the trade
 
@@ -53,14 +53,14 @@ places only when two of the three steps are the same, or all three run along one
 difference is the fourth, where it is t(t − 1)·qᵢ²·(bⱼqᵢ − bᵢqⱼ) (`trade_in_two_strides_fourth_layer`): zero at the two meeting points t = 0 and t = 1,
 and when q runs along b. For three strides and for a curve the same was checked on examples.
 
-So a trade goes unseen only when each step is taken in one piece. For a curve it shows in the layer record, apart from the two exceptions. Along one
+So a trade goes unseen only when each step is taken in one piece. For a curve it shows in the layer aggregates, apart from the two exceptions. Along one
 line through the start, swapping only changes the order of walking on and back along that line.
 
 ## 2. The needle
 
 ![Left, a curve with needles that follow its direction, closer at strength 12 than at strength 2. Right, the pull after corners of 60, 120 and 170 degrees climbs back to 1, and after a corner straight back it stays at minus 1](figures/the-needle.png)
 
-Read the layer record at a strength L. A reading is a size y and a needle Y, starting at y = 1 and Y = 0. A short step v changes both:
+Read the layer aggregates at a strength L. A reading is a size y and a needle Y, starting at y = 1 and Y = 0. A short step v changes both:
 
 | Equation | Shape |
 |---|---|
@@ -84,7 +84,7 @@ page 9.2.5.9.1.6.
 
 ![Left, a loop and a stretch walked and walked back, both ending where they start. Right, the logarithm of the loop's reading rises along strength times length; the other stays at 0](figures/loop-or-back.png)
 
-A loop shows the difference. It ends where it started, so every length in its layer record is 0, and so is the total of the first equal pairs.
+A loop shows the difference. It ends where it started, so every length in its layer aggregates is 0, and so is the total of the first equal pairs.
 Its reading still rises.
 
 ### What Lean proves
@@ -94,8 +94,8 @@ A curve on fractions, with a top speed, is *steady* (`Curve.Steady`) when
 - **it never stops:** over any short enough time h it moves by at least a set speed times h;
 - **it turns gently:** two neighbouring stretches of time h differ, as steps, by at most a set number times h².
 
-These are differences, not derivatives, so nothing has to be differentiable and nothing has to be decided. **Then some entry of its layer record is
-visibly above zero** (`Curve.yield_positive_entry_of_steady_curve`), so its layer record is not that of rest (`Curve.record_ne_rest_of_steady`).
+These are differences, not derivatives, so nothing has to be differentiable and nothing has to be decided. **Then some entry of its layer aggregates is
+visibly above zero** (`Curve.yield_positive_entry_of_steady_curve`), so its layer aggregates are not that of rest (`Curve.layerAggregates_ne_rest_of_steady`).
 The graph of any height with a bounded bend is steady (`Curve.graphSteady`).
 
 The proof runs on a cut of the curve, in fractions only:
@@ -110,7 +110,7 @@ The proof runs on a cut of the curve, in fractions only:
 
 It is one argument for the whole curve, and it hands back the word, not only the news that one exists.
 
-## 3. The layer record pins the curve down (by hand)
+## 3. The layer aggregates pin the curve down (by hand)
 
 Take curves walked at speed 1, made of finitely many stretches that turn gently, joined at corners that are not straight back: at each corner the
 old and new directions have u·u′ ≥ −1 + 2c with c > 0. Straight pieces are the case K = 0.
@@ -120,7 +120,7 @@ gives e ≤ C/L + C′·e^(−L·t), t being the time since the corner. So L tim
 
   e^(L·T − M) ≤ y ≤ e^(L·T).
 
-Two curves with one layer record have the same y at every L, so the same length T.
+Two curves with the same layer aggregates have the same y at every L, so the same length T.
 
 **The length is a clock.** Read the first part of the walk at strength L from the start (needle z, size y) and the rest at strength L + s from the end
 (needle z′, size y′). Let W(t) be the two readings multiplied together at time t, W = y·y′·(1 + z·z′). Then, exactly,
@@ -131,19 +131,19 @@ Both needles point along the walk, except just after the start or a corner for t
 once. So the last term is small, and W(t) = W(T)·e^(s(T − t)) up to a factor that goes to 1 as L grows. The numbers bear this out, with an error
 that falls faster than 1/L.
 
-**So every moment is on record.** The total of W(t)·u(t) over the walk is a sum over entries of the layer record, with one letter marked. Divide by W(T) and let
-L grow: the layer record fixes the total of e^(s(T − t))·u(t) for s = 0, 1, 2, …. These are the powers of e^(T − t), and polynomials come as close
-as wanted to any steady function (Bernstein's polynomials, constructive). So the layer record fixes u at every time off the corners. ∎
+**So every moment can be read off.** The total of W(t)·u(t) over the walk is a sum over entries of the layer aggregates, with one letter marked. Divide by W(T) and let
+L grow: the layer aggregates fix the total of e^(s(T − t))·u(t) for s = 0, 1, 2, …. These are the powers of e^(T − t), and polynomials come as close
+as wanted to any steady function (Bernstein's polynomials, constructive). So the layer aggregates fix u at every time off the corners. ∎
 
 **For straight pieces with fraction coordinates** this settles the whole question. Leave out steps of nothing and join neighbours along one line through the
-start; what is left never turns straight back. So two such walks have one layer record exactly when the same walk is left of both.
+start; what is left never turns straight back. So two such walks have the same layer aggregates exactly when the same walk is left of both.
 
 ## How it was found
 
 1. **The heights did not carry over.** Page 9.2.5.9.1.6 lowers a chain through finitely many heights. A curve's straight piece acts as e^v, which is
    not a ratio of polynomials, so the space of its suffixes has no finite set of heights to go down.
 2. **Layer by layer went nowhere quickly.** The trade in two strides leaves layers one to three untouched once the tips share a line. Only the fourth shows it, and by
-   hand the third looked like a proof that a curve's layer record can't show a trade either.
+   hand the third looked like a proof that a curve's layer aggregates can't show a trade either.
 3. **Asking when the swap fails gave the parabola,** and with it the picture: a trade goes unseen only for steps in one piece.
 4. **For curves, growth took the place of zero.** Instead of a reading that hits 0, take one that must grow. The known tool is the development of a path
    into hyperbolic space. The size and needle are its simplest coordinates, and the proof shrank to one inequality.
@@ -170,24 +170,24 @@ start; what is left never turns straight back. So two such walks have one layer 
 
 | Here | Status |
 |---|---|
-| a layer record determines a curve up to its clock and stretches walked back | **known**: Chen for piecewise smooth curves that don't double back, Hambly and Lyons for every curve of finite length, and a shorter proof in 2026. That a curve with a continuous direction must show within a known layer is also Hambly and Lyons |
-| reading a curve back from its layer record | **known** for smooth curves and for straight pieces (Lyons and Xu, two papers) |
+| layer aggregates determine a curve up to its clock and stretches walked back | **known**: Chen for piecewise smooth curves that don't double back, Hambly and Lyons for every curve of finite length, and a shorter proof in 2026. That a curve with a continuous direction must show within a known layer is also Hambly and Lyons |
+| reading a curve back from its layer aggregates | **known** for smooth curves and for straight pieces (Lyons and Xu, two papers) |
 | straight pieces: the merged walk is the unique shortest one | **known** (the piecewise linear loop group, as in the 2025 paper on surfaces below) |
 | moves of curves that sweep no area, and their agreement with walking back | **known** as thin homotopy |
 | the development into hyperbolic space, and its growth at the rate of the length | **known** (Hambly and Lyons) |
-| the layer record shows a trade from the second stride on, and the parabola of tips | **not found in print**, in a short search. It is a small computation |
+| the layer aggregates show a trade from the second stride on, and the parabola of tips | **not found in print**, in a short search. It is a small computation |
 | result 2 on fractions, with a gain that does not depend on the cut, constructive and in Lean | **ours**: the route and the formal proof, not the fact. No finished formal proof about signatures of curves was found |
 | result 3 by the length as a clock | the statement is **known**; this short constructive proof was **not found in print**, in a short search. Treat it as possibly new, not as new |
 
-**Is there a lead?** Yes, a modest one: result 3 in Lean would give a constructive proof, checked by computer, that a layer record pins down a curve. The mathematics
+**Is there a lead?** Yes, a modest one: result 3 in Lean would give a constructive proof, checked by computer, that layer aggregates pin down a curve. The mathematics
 is settled by others, so its worth is in the proof and the picture, not in a new fact.
 
 ## Next steps
 
-- **Result 3 in Lean.** Three parts are missing: the reading with one marked letter as a sum over the layer record, the clock's bound on a cut (the exact
+- **Result 3 in Lean.** Three parts are missing: the reading with one marked letter as a sum over the layer aggregates, the clock's bound on a cut (the exact
   equation above, in differences), and approximation by polynomials on fractions. The first two are close to what is here; the third is new to the library.
 - **Corners in result 2.** The hand proof covers them. The Lean proof needs the pull tracked as a share of the size from below −1 + c upwards.
-- **Any curve with a top speed.** Whether a curve ever stops can't be decided in general. The likely form has an error: layer records that agree closely in many
+- **Any curve with a top speed.** Whether a curve ever stops can't be decided in general. The likely form has an error: layer aggregates that agree closely in many
   layers come from curves that agree closely once what is walked back is cut away.
 
 ## Sources

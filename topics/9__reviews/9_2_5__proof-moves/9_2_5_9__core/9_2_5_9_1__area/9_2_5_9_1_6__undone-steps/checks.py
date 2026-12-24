@@ -1,4 +1,4 @@
-"""Page 9.2.5.9.1.6: what a layer record forgets when steps can be undone.
+"""Page 9.2.5.9.1.6: what layer aggregates forget when steps can be undone.
 Run through tools/run_checks.py. Exact arithmetic throughout: whole numbers mod a prime, or fractions."""
 import itertools, random
 from fractions import Fraction as Q
@@ -48,7 +48,7 @@ for _ in range(400):
 check("random chains do not read as nothing", hits <= 2, f"{hits} of 400")
 
 
-# 2. Every short chain: group by record, then join by trades and cancellations that never lengthen
+# 2. Every short chain: group by layer aggregates, then join by trades and cancellations that never lengthen
 def every_chain(p, d, L):
     V = [v for v in itertools.product(range(p), repeat=d) if any(v)]; m = len(V); n = 2 * m; T = 2 * L; VA = np.array(V)   # letter i, its undo i + m
     words = []
@@ -104,6 +104,6 @@ def every_chain(p, d, L):
 
 for p, d, L in [(2, 2, 6), (2, 3, 3), (3, 2, 4), (3, 3, 2), (5, 2, 3), (7, 2, 2)]:
     total, records, classes = every_chain(p, d, L)
-    check(f"mod {p}, {d} directions, every chain of up to {L} steps: trades and cancellations explain every equal record", records == classes,
-          f"{total} chains, {records} records")
+    check(f"mod {p}, {d} directions, every chain of up to {L} steps: trades and cancellations explain every equal set of layer aggregates", records == classes,
+          f"{total} chains, {records} sets of layer aggregates")
 print(f"{passed} checks passed")

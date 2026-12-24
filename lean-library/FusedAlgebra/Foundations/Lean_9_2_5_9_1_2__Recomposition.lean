@@ -10,26 +10,26 @@
 
     1. on any dial, the walks with given steps are C ∘ₖ (the walk from 0), one for each start C (`isRecomposition_iff`);
        a step at the wall forgets the start, and a place at the wall hides the step;
-    2. the start is a step from zero: composed in front of a record it turns areas above the start into areas down to
-       the axis, and kept beside the record it says which walks may be joined (`PlacedRecord`);
+    2. the start is a step from zero: composed in front of the layer aggregates it turns areas above the start into areas down to
+       the axis, and kept beside them it says which walks may be joined (`PlacedAggregates`);
     3. slope and area are one composition read two ways, exactly, step by step (`climbs_by_height_iff_equal_area`);
-    4. a direction, a layer or an order that was not recorded is free, and the freedom has a shape: one number for each
+    4. a direction, a layer or an order that was not kept is free, and the freedom has a shape: one number for each
        unseen step, a closed loop, a cross product;
     5. steps in two directions recompose to a height exactly when the two ways round every cell agree;
     6. as steps shrink, the same statements hold with a remainder of (speed × width)².
 
-  No new move: collapse (page 9.2.5.9), composition of records (9.2.5.9.1) and the area by antiderivative (9.2.5.4.14).
+  No new move: collapse (page 9.2.5.9), composition of layer aggregates (9.2.5.9.1) and the area by antiderivative (9.2.5.4.14).
   Known mathematics: telescoping and the discrete fundamental theorem, the constant of integration, the discrete
   Poincaré lemma, the kernel of the truncated signature. Ours: one statement on any dial, wall included, and the
-  constant of integration read at every layer of one record.
+  constant of integration read at every layer at once.
 -/
 
-import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveAggregates
 import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 
 namespace Moves.Layers
 
-open CircleOp CircleOp.E Lean.Grind LayerRecord
+open CircleOp CircleOp.E Lean.Grind LayerAggregates
 
 set_option linter.unusedSectionVars false
 
@@ -111,65 +111,66 @@ end Ring
 section Placed
 variable {R ι : Type} [CommSemiring R]
 
-/-- **PlacedRecord**: a record together with the place its walk starts from.
-    Plain words: a record knows how far you went and what area you made, not where you were standing. Keep the start
+/-- **PlacedAggregates**: a walk's layer aggregates together with the place it starts from.
+    Plain words: layer aggregates know how far you went and what area you made, not where you were standing. Keep the start
     beside it and every place on the walk is settled.
-    Formal: a place `start : ι → R` and a layer record. Standard terms: an arrow of an action groupoid; a definite
-    integral with its lower value. -/
+    Formal: a place `start : ι → R` and layer aggregates. Standard terms: an arrow of an action groupoid; a definite
+    integral with its lower value.
+    Was: PlacedRecord, with the field record (renamed Dec 24, 2026, with LayerAggregates). -/
 @[ext]
-structure PlacedRecord (R ι : Type) [CommSemiring R] where
+structure PlacedAggregates (R ι : Type) [CommSemiring R] where
   /-- **start**: the place the walk begins, in each direction.
-      Plain words: the "plus C", one number for each direction. Formal: ι → R, not worked out from the record.
+      Plain words: the "plus C", one number for each direction. Formal: ι → R, not worked out from the layer aggregates.
       Standard terms: initial value; constant of integration. -/
   start : ι → R
-  /-- **record**: what the walk's steps make, layer by layer. -/
-  record : LayerRecord R ι
+  /-- **layerAggregates**: what the walk's steps make, layer by layer. -/
+  layerAggregates : LayerAggregates R ι
 
-namespace PlacedRecord
+namespace PlacedAggregates
 
 /-- **stop**: where the walk ends, the start plus how far it went. -/
-def stop (a : PlacedRecord R ι) : ι → R := fun i => a.start i + a.record.length i
+def stop (a : PlacedAggregates R ι) : ι → R := fun i => a.start i + a.layerAggregates.length i
 
 /-- **fromZero**: the start taken as one more step, the first, from zero. Every field is then measured down to the axis. -/
-def fromZero (k : R) (a : PlacedRecord R ι) : LayerRecord R ι := compose k (step a.start) a.record
+def fromZero (k : R) (a : PlacedAggregates R ι) : LayerAggregates R ι := compose k (step a.start) a.layerAggregates
 
 /-- **join**: one walk after another. It asks one thing: the second starts where the first stops. The second start is then
     already known, so only the first is kept. -/
-def join (k : R) (a b : PlacedRecord R ι) (_meets : b.start = a.stop) : PlacedRecord R ι := ⟨a.start, compose k a.record b.record⟩
+def join (k : R) (a b : PlacedAggregates R ι) (_meets : b.start = a.stop) : PlacedAggregates R ι := ⟨a.start, compose k a.layerAggregates b.layerAggregates⟩
 
 /-- Lengths from zero are places. -/
-theorem length_fromZero (k : R) (a : PlacedRecord R ι) (i : ι) : (a.fromZero k).length i = a.stop i := length_compose k _ _ i
+theorem length_fromZero (k : R) (a : PlacedAggregates R ι) (i : ι) : (a.fromZero k).length i = a.stop i := length_compose k _ _ i
 
 /-- **Areas from zero reach down to the axis**: the area above the start, and the rectangle under it, start height times
     length across. -/
-theorem face_fromZero (k : R) (a : PlacedRecord R ι) (i j : ι) :
-    (a.fromZero k).face i j = a.record.face i j + k * (a.start i * a.record.length j) := by
+theorem face_fromZero (k : R) (a : PlacedAggregates R ι) (i j : ι) :
+    (a.fromZero k).face i j = a.layerAggregates.face i j + k * (a.start i * a.layerAggregates.length j) := by
   unfold fromZero; rw [face_compose, face_step, AddCommMonoid.zero_add]; rfl
 
-theorem stop_join (k : R) (a b : PlacedRecord R ι) (meets : b.start = a.stop) : (a.join k b meets).stop = b.stop := funext fun i => by
-  show a.start i + (compose k a.record b.record).length i = b.start i + b.record.length i
+theorem stop_join (k : R) (a b : PlacedAggregates R ι) (meets : b.start = a.stop) : (a.join k b meets).stop = b.stop := funext fun i => by
+  show a.start i + (compose k a.layerAggregates b.layerAggregates).length i = b.start i + b.layerAggregates.length i
   rw [length_compose, meets]; unfold stop; constructive_ring
 
-theorem join_assoc (k : R) (a b c : PlacedRecord R ι) (h : b.start = a.stop) (h' : c.start = b.stop) :
+theorem join_assoc (k : R) (a b c : PlacedAggregates R ι) (h : b.start = a.stop) (h' : c.start = b.stop) :
     (a.join k b h).join k c (h'.trans (stop_join k a b h).symm) = a.join k (b.join k c h') h :=
-  PlacedRecord.ext rfl (compose_assoc k _ _ _)
+  PlacedAggregates.ext rfl (compose_assoc k _ _ _)
 
-/-- **Joining composes the first walk from zero with the second walk's record**: the second start is not composed in
+/-- **Joining composes the first walk from zero with the second walk's layer aggregates**: the second start is not composed in
     again. -/
-theorem fromZero_join (k : R) (a b : PlacedRecord R ι) (meets : b.start = a.stop) :
-    (a.join k b meets).fromZero k = compose k (a.fromZero k) b.record := (compose_assoc k _ _ _).symm
+theorem fromZero_join (k : R) (a b : PlacedAggregates R ι) (meets : b.start = a.stop) :
+    (a.join k b meets).fromZero k = compose k (a.fromZero k) b.layerAggregates := (compose_assoc k _ _ _).symm
 
 /-- Composing both walks from zero counts the second start twice: the end overshoots by exactly that start. -/
-theorem length_compose_fromZero (k : R) (a b : PlacedRecord R ι) (meets : b.start = a.stop) (i : ι) :
+theorem length_compose_fromZero (k : R) (a b : PlacedAggregates R ι) (meets : b.start = a.stop) (i : ι) :
     (compose k (a.fromZero k) (b.fromZero k)).length i = (a.join k b meets).stop i + b.start i := by
   rw [length_compose, length_fromZero, length_fromZero, stop_join, meets, AddCommMonoid.add_comm]
 
-end PlacedRecord
+end PlacedAggregates
 
 /-- **Once composed in, the start can't be read back.** With one direction, starting at u and stepping v leaves the same
-    record as starting at v and stepping u. So the start is kept beside the record, not inside it. -/
+    layer aggregates as starting at v and stepping u. So the start is kept beside them, not inside them. -/
 theorem fromZero_forgets_start (k u v : R) :
-    (PlacedRecord.mk (fun _ : Unit => u) (step fun _ => v)).fromZero k = (PlacedRecord.mk (fun _ : Unit => v) (step fun _ => u)).fromZero k :=
+    (PlacedAggregates.mk (fun _ : Unit => u) (step fun _ => v)).fromZero k = (PlacedAggregates.mk (fun _ : Unit => v) (step fun _ => u)).fromZero k :=
   (steps_commute_iff k (fun _ => u) (fun _ => v)).mpr fun _ _ => by constructive_ring
 
 end Placed
@@ -179,13 +180,13 @@ end Placed
 section Link
 variable {R ι : Type} [CommRing R]
 
-/-- The placed record of the walk through the corners P 0, …, P m. -/
-def placedThroughCorners (k : R) (P : Nat → ι → R) (m : Nat) : PlacedRecord R ι := ⟨P 0, chainThroughCorners k P m⟩
+/-- The placed layer aggregates of the walk through the corners P 0, …, P m. -/
+def placedThroughCorners (k : R) (P : Nat → ι → R) (m : Nat) : PlacedAggregates R ι := ⟨P 0, layerAggregatesThroughCorners k P m⟩
 
-/-- **History known**: the start and the record give back every place. -/
+/-- **History known**: the start and the layer aggregates give back every place. -/
 theorem stop_placedThroughCorners (k : R) (P : Nat → ι → R) (m : Nat) : (placedThroughCorners k P m).stop = P m := funext fun i => by
-  show P 0 i + (chainThroughCorners k P m).length i = P m i
-  rw [length_chainThroughCorners]; constructive_ring
+  show P 0 i + (layerAggregatesThroughCorners k P m).length i = P m i
+  rw [length_layerAggregatesThroughCorners]; constructive_ring
 
 /-- **One more step adds one rectangle, from the axis up to the walk**: the step across times the height there. The slope of
     the area is the height, exactly, with no limit. -/
@@ -195,8 +196,8 @@ theorem area_from_zero_grows_by_height (k : R) (P : Nat → ι → R) (i x : ι)
   have s := congrFun (stop_placedThroughCorners k P m) i
   have j : (placedThroughCorners k P (m + 1)).fromZero k
       = compose k ((placedThroughCorners k P m).fromZero k) (step fun i => P (m + 1) i - P m i) := by
-    unfold placedThroughCorners PlacedRecord.fromZero; rw [chainThroughCorners_succ, compose_assoc]
-  rw [j, face_compose, face_step, PlacedRecord.length_fromZero, s, AddCommMonoid.add_zero]; rfl
+    unfold placedThroughCorners PlacedAggregates.fromZero; rw [layerAggregatesThroughCorners_succ, compose_assoc]
+  rw [j, face_compose, face_step, PlacedAggregates.length_fromZero, s, AddCommMonoid.add_zero]; rfl
 
 /-- **Slope and area are one composition read two ways** (the finite fundamental theorem, both halves in one statement).
     Plain words: let direction y climb, at every step, by the height in direction i times the step along x. Then its climb is
@@ -214,7 +215,7 @@ theorem climbs_by_height_iff_equal_area (k : R) (P : Nat → ι → R) (i x y : 
     induction n with
     | zero =>
       intro _
-      rw [PlacedRecord.face_fromZero]
+      rw [PlacedAggregates.face_fromZero]
       show P 0 y - P 0 y = 0 + k * (P 0 i * 0); constructive_ring
     | succ n ih =>
       intro hn
@@ -225,7 +226,7 @@ theorem climbs_by_height_iff_equal_area (k : R) (P : Nat → ι → R) (i x y : 
     calc P (t + 1) y - P t y = (P (t + 1) y - P 0 y) - (P t y - P 0 y) := by constructive_ring
       _ = _ := by rw [a]; constructive_ring
 
-/-! ## 4. What was not recorded -/
+/-! ## 4. What was not kept -/
 
 /-- **addDirection**: a walk given one more direction, `none`, with its own start and steps. -/
 def addDirection (P : Nat → ι → R) (C : R) (s : Nat → R) : Nat → Option ι → R
@@ -237,20 +238,20 @@ theorem cutSum_map {κ : Type} (e : ι → κ) (a b : List κ → R) : ∀ w : L
   | [] => rfl
   | i :: w => congrArg (a [] * b (e i :: w.map e) + ·) (cutSum_map e (fun u => a (e i :: u)) b w)
 
-/-- **A direction nobody recorded is free, step by step.** Plain words: give the walk any new direction at all, any start,
-    any steps. Every length, area and volume of the old directions stays as it was, so the old record can't tell which it
+/-- **A direction nobody kept is free, step by step.** Plain words: give the walk any new direction at all, any start,
+    any steps. Every length, area and volume of the old directions stays as it was, so the old aggregates can't tell which it
     was: one unknown for the start and one for each step.
     Formal: entries at words in the old letters do not change. With a rule for the steps, such as "climb by the height"
     (`area_as_new_direction`), only the start is left. -/
 theorem entry_addDirection (k : R) (P : Nat → ι → R) (C : R) (s : Nat → R) : ∀ (m : Nat) (w : List ι),
-    (chainThroughCorners k (addDirection P C s) m).entry (w.map some) = (chainThroughCorners k P m).entry w
+    (layerAggregatesThroughCorners k (addDirection P C s) m).entry (w.map some) = (layerAggregatesThroughCorners k P m).entry w
   | 0, _ => rfl
   | m + 1, w => by
     have ih := funext fun u => entry_addDirection k P C s m u
     have st : (fun u : List ι => (step fun i => addDirection P C s (m + 1) i - addDirection P C s m i).entry (u.map some))
         = (step fun i => P (m + 1) i - P m i).entry := funext fun u => by
       match u with | [] => rfl | [_] => rfl | _ :: _ :: _ => rfl
-    rw [chainThroughCorners_succ, chainThroughCorners_succ]
+    rw [layerAggregatesThroughCorners_succ, layerAggregatesThroughCorners_succ]
     show _ + (step _).entry (w.map some) + k * cutSum _ _ (w.map some) = _ + _ + k * cutSum _ _ w
     rw [← cutSum_map, ih, st, congrFun ih w, congrFun st w]
 
@@ -261,7 +262,7 @@ theorem area_as_new_direction (k : R) (P : Nat → ι → R) (i x : ι) (C : R) 
   let s := fun t => k * (P t i * (P (t + 1) x - P t x))
   induction m with
   | zero =>
-    rw [PlacedRecord.face_fromZero]
+    rw [PlacedAggregates.face_fromZero]
     show C + 0 = C + (0 + k * (P 0 i * 0)); constructive_ring
   | succ m ih =>
     have ih' : C + rsum s m = _ := ih
@@ -269,12 +270,12 @@ theorem area_as_new_direction (k : R) (P : Nat → ι → R) (i x : ι) (C : R) 
     show C + (rsum s m + s m) = _
     rw [← AddCommMonoid.add_assoc, ih', AddCommMonoid.add_assoc]
 
-/-- **Plus C, at every layer.** Plain words: suppose two walks agree in every layer you recorded, up to layer n. Then one is
+/-- **Plus C, at every layer.** Plain words: suppose two walks agree in every layer you kept, up to layer n. Then one is
     the other composed with something that has nothing in those layers. For n = 1, same lengths, the something is a closed
     loop: it goes nowhere, and it can hold area.
     Formal: a and b agree on words of at most n letters exactly when b = a ∘ₖ z with z zero on them. -/
-theorem agree_up_to_layer_iff (k : R) (a b : LayerRecord R ι) (n : Nat) :
-    (∀ w, w.length ≤ n → a.entry w = b.entry w) ↔ ∃ z : LayerRecord R ι, (∀ w, w.length ≤ n → z.entry w = 0) ∧ b = compose k a z := by
+theorem agree_up_to_layer_iff (k : R) (a b : LayerAggregates R ι) (n : Nat) :
+    (∀ w, w.length ≤ n → a.entry w = b.entry w) ↔ ∃ z : LayerAggregates R ι, (∀ w, w.length ≤ n → z.entry w = 0) ∧ b = compose k a z := by
   constructor
   · intro h
     refine ⟨compose k (a.undo k) b, fun w hw => ?_, by rw [← compose_assoc, compose_undo, rest_compose]⟩
@@ -286,8 +287,8 @@ theorem agree_up_to_layer_iff (k : R) (a b : LayerRecord R ι) (n : Nat) :
     show _ = a.entry w + z.entry w + k * cutSum a.entry z.entry w
     rw [c, cutSum_zero_right, hz w hw]; constructive_ring
 
-/-- **The first layer not recorded is known up to a plain sum**: there z only adds, on any dial, with no cross term. -/
-theorem first_unrecorded_layer (k : R) (a z : LayerRecord R ι) (n : Nat) (hz : ∀ w, w.length ≤ n → z.entry w = 0)
+/-- **The first layer not kept is known up to a plain sum**: there z only adds, on any dial, with no cross term. -/
+theorem first_layer_not_kept (k : R) (a z : LayerAggregates R ι) (n : Nat) (hz : ∀ w, w.length ≤ n → z.entry w = 0)
     (w : List ι) (hw : w.length = n + 1) : (compose k a z).entry w = a.entry w + z.entry w := by
   have c := cutSum_congr_shorter a w fun u hu => hz u (Nat.le_of_lt_succ (Nat.lt_of_lt_of_eq hu hw))
   show a.entry w + z.entry w + k * cutSum a.entry z.entry w = _
@@ -301,25 +302,25 @@ def along (i : ι) (c : R) : ι → R := fun m => if m = i then c else 0
 /-- Round a rectangle, c by 1, and back to where it began. -/
 def rectangleLoop (i j : ι) (c : R) : List (ι → R) := [along i c, along j 1, along i (-c), along j (-1)]
 
-/-- **Every area is possible when only lengths were recorded.** Put a loop on the end of a walk: it stops at the same place,
+/-- **Every area is possible when only lengths were kept.** Put a loop on the end of a walk: it stops at the same place,
     and its area in i, j has changed by k·c, for any c you like. -/
 theorem lengths_leave_area_free (k : R) (l : List (ι → R)) {i j : ι} (hij : i ≠ j) (c : R) :
-    (∀ n, (chainOfSteps k (l ++ rectangleLoop i j c)).length n = (chainOfSteps k l).length n) ∧
-      (chainOfSteps k (l ++ rectangleLoop i j c)).face i j = (chainOfSteps k l).face i j + k * c := by
+    (∀ n, (layerAggregatesOfSteps k (l ++ rectangleLoop i j c)).length n = (layerAggregatesOfSteps k l).length n) ∧
+      (layerAggregatesOfSteps k (l ++ rectangleLoop i j c)).face i j = (layerAggregatesOfSteps k l).face i j + k * c := by
   have neg : ∀ (i n : ι) (c : R), along i (-c) n = -along i c n := fun i n c => by
     unfold along; by_cases h : n = i
     · rw [ite_eq_left h, ite_eq_left h]
     · rw [ite_eq_right h, ite_eq_right h]; constructive_ring
   have on : ∀ (i : ι) (c : R), along i c i = c := fun i c => ite_eq_left rfl
   have off : ∀ {i j : ι} (c : R), j ≠ i → along i c j = 0 := fun c h => ite_eq_right h
-  have len : ∀ n, (chainOfSteps k (rectangleLoop i j c)).length n = 0 := fun n => by
-    simp only [rectangleLoop, chainOfSteps_cons, length_compose]
+  have len : ∀ n, (layerAggregatesOfSteps k (rectangleLoop i j c)).length n = 0 := fun n => by
+    simp only [rectangleLoop, layerAggregatesOfSteps_cons, length_compose]
     show along i c n + (along j 1 n + (along i (-c) n + (along j (-1) n + 0))) = 0
     rw [neg, neg]; constructive_ring
-  refine ⟨fun n => by rw [chainOfSteps_append, length_compose, len, AddCommMonoid.add_zero], ?_⟩
-  rw [chainOfSteps_append, face_compose, len]
-  have f : (chainOfSteps k (rectangleLoop i j c)).face i j = k * c := by
-    simp only [rectangleLoop, chainOfSteps_cons, face_compose, length_compose, face_step]
+  refine ⟨fun n => by rw [layerAggregatesOfSteps_append, length_compose, len, AddCommMonoid.add_zero], ?_⟩
+  rw [layerAggregatesOfSteps_append, face_compose, len]
+  have f : (layerAggregatesOfSteps k (rectangleLoop i j c)).face i j = k * c := by
+    simp only [rectangleLoop, layerAggregatesOfSteps_cons, face_compose, length_compose, face_step]
     show 0 + (0 + (0 + (0 + 0 + k * (along j (-1) i * 0)) + k * (along i (-c) i * (along j (-1) j + 0)))
       + k * (along j 1 i * (along i (-c) j + (along j (-1) j + 0)))) + k * (along i c i * (along j 1 j + (along i (-c) j + (along j (-1) j + 0)))) = k * c
     simp only [on]
@@ -331,10 +332,10 @@ omit [DecidableEq ι] in
     moves by k times the cross product of the two. So the order is a second unknown, unless every pair of steps lies along
     one line. Read off turn (page 9.2.5.9.1). -/
 theorem swap_neighbouring_steps (k : R) (l l' : List (ι → R)) (u v : ι → R) (i j : ι) :
-    (chainOfSteps k (l ++ u :: v :: l')).length i = (chainOfSteps k (l ++ v :: u :: l')).length i ∧
-      (chainOfSteps k (l ++ u :: v :: l')).face i j - (chainOfSteps k (l ++ v :: u :: l')).face i j = k * Moves.Borrowed.cross (u i, u j) (v i, v j) := by
-  have t := yield_commutator_of_records_equal_cross_product_of_lengths k (step u) (step v) i j
-  simp only [chainOfSteps_append, chainOfSteps_cons, face_compose, length_compose] at t ⊢
+    (layerAggregatesOfSteps k (l ++ u :: v :: l')).length i = (layerAggregatesOfSteps k (l ++ v :: u :: l')).length i ∧
+      (layerAggregatesOfSteps k (l ++ u :: v :: l')).face i j - (layerAggregatesOfSteps k (l ++ v :: u :: l')).face i j = k * Moves.Borrowed.cross (u i, u j) (v i, v j) := by
+  have t := yield_commutator_of_layer_aggregates_equal_cross_product_of_lengths k (step u) (step v) i j
+  simp only [layerAggregatesOfSteps_append, layerAggregatesOfSteps_cons, face_compose, length_compose] at t ⊢
   refine ⟨by constructive_ring, ?_⟩
   refine Eq.trans ?_ t
   constructive_ring
@@ -405,24 +406,24 @@ attribute [local instance] Semiring.natCast Ring.intCast
 namespace Curve
 variable {a b : α} (C : Curve ι a b)
 
-/-- A curve's record with the curve's own start beside it. -/
-def placed : PlacedRecord (BracketConstructiveReal α) ι := ⟨fun i => BracketConstructiveReal.ofQ (C.place i a), C.record⟩
+/-- A curve's layer aggregates with the curve's own start beside it. -/
+def placed : PlacedAggregates (BracketConstructiveReal α) ι := ⟨fun i => BracketConstructiveReal.ofQ (C.place i a), C.layerAggregates⟩
 
-/-- **History known, on a curve**: the start and the record give back the end, exactly. Read on the stretch from a to t it
+/-- **History known, on a curve**: the start and the layer aggregates give back the end, exactly. Read on the stretch from a to t it
     gives back every place. -/
 theorem stop_placed (i : ι) : C.placed.stop i = BracketConstructiveReal.ofQ (C.place i b) := by
-  show BracketConstructiveReal.ofQ (C.place i a) + C.record.length i = _
-  rw [length_record, ← BracketConstructiveReal.ofQ_add]
+  show BracketConstructiveReal.ofQ (C.place i a) + C.layerAggregates.length i = _
+  rw [length_layerAggregates, ← BracketConstructiveReal.ofQ_add]
   exact congrArg _ (by constructive_ring)
 
-/-- **The area under a curve is one field of the record composed from zero**: the start height is no longer a separate
+/-- **The area under a curve is one field of the layer aggregates composed from zero**: the start height is no longer a separate
     term. -/
 theorem area_under_equal_face_from_zero {x : ι} (hx : ∀ t, C.place x t = t) (i : ι) {L : α} (hL : 0 ≤ L)
     (hf : SlopeBound (C.place i) a b L) :
     BracketConstructiveReal.mk (areaUnder (C.place i) a b L C.le hL hf) = (C.placed.fromZero 1).face i x := by
-  rw [area_under_equal_face C hx i hL hf, PlacedRecord.face_fromZero]
-  show _ = C.record.face i x + 1 * (BracketConstructiveReal.ofQ (C.place i a) * C.record.length x)
-  rw [length_record, hx, hx, BracketConstructiveReal.ofQ_mul]; constructive_ring
+  rw [area_under_equal_face C hx i hL hf, PlacedAggregates.face_fromZero]
+  show _ = C.layerAggregates.face i x + 1 * (BracketConstructiveReal.ofQ (C.place i a) * C.layerAggregates.length x)
+  rw [length_layerAggregates, hx, hx, BracketConstructiveReal.ofQ_mul]; constructive_ring
 
 /-- **The slope of the area closes on the height.** Over a window from s to t, the area from zero grows by the height at s
     times the step along j, and a remainder of at most (speed × width)². The finite statement
@@ -434,10 +435,10 @@ theorem area_from_zero_grows_by_height_over_window {s t : α} (h1 : a ≤ s) (h2
       ofRat (-((C.speed * (t - s)) * (C.speed * (t - s)))) ≤ E ∧ E ≤ ofRat ((C.speed * (t - s)) * (C.speed * (t - s))) := by
   obtain ⟨E, e, l, u⟩ := C.growth_of_face_over_window h1 h2 h3 i j
   refine ⟨E, ?_, l, u⟩
-  rw [PlacedRecord.face_fromZero, PlacedRecord.face_fromZero]
-  show (C.part _ _ _).record.face i j + 1 * (BracketConstructiveReal.ofQ (C.place i a) * (C.part _ _ _).record.length j)
-    = (C.part _ _ _).record.face i j + 1 * (BracketConstructiveReal.ofQ (C.place i a) * (C.part _ _ _).record.length j) + _ + _
-  rw [e, length_record, length_record]
+  rw [PlacedAggregates.face_fromZero, PlacedAggregates.face_fromZero]
+  show (C.part _ _ _).layerAggregates.face i j + 1 * (BracketConstructiveReal.ofQ (C.place i a) * (C.part _ _ _).layerAggregates.length j)
+    = (C.part _ _ _).layerAggregates.face i j + 1 * (BracketConstructiveReal.ofQ (C.place i a) * (C.part _ _ _).layerAggregates.length j) + _ + _
+  rw [e, length_layerAggregates, length_layerAggregates]
   show _ + _ + _ + 1 * (BracketConstructiveReal.ofQ (C.place i a) * BracketConstructiveReal.ofQ (C.place j t - C.place j a))
     = _ + 1 * (BracketConstructiveReal.ofQ (C.place i a) * BracketConstructiveReal.ofQ (C.place j s - C.place j a)) + _ + _
   simp only [BracketConstructiveReal.ofQ_mul, BracketConstructiveReal.ofQ_sub]; constructive_ring

@@ -6,13 +6,13 @@
   Page 9.2.5.9.1 proves that the two regions beside a walk, with the corner each step cuts, fill its rectangle. That is
   layer two. Here is the same fact for any two layers, on any dial, by one argument:
 
-    multiply two entries of a record, and the answer is the sum of the entries at every way of interleaving the two
+    multiply two entries of a walk's layer aggregates, and the answer is the sum of the entries at every way of interleaving the two
     words, where two letters may also land on the same step and merge.
 
   A merged letter is a corner, and it comes in with a weight. For a chain of steps on dial k the weight is k. For a
   curve it is 0: only the interleavings without a merge are left.
 
-  How the proof goes. "This record multiplies by interleaving" is a property that composing keeps, so it is enough to
+  How the proof goes. "These layer aggregates multiply by interleaving" is a property that composing keeps, so it is enough to
   check it on one step (carry). A curve is the same statement with the weight equal to the width of an even step: every
   entry stays bounded, so as the width closes in on 0 the merged terms go with it, all layers together.
 
@@ -30,7 +30,7 @@ end Moves.Limits.BoxAreas
 namespace Moves.Layers
 
 open CircleOp CircleOp.E Lean.Grind Moves.Limits Moves.Limits.Integral Moves.Limits.BoxAreas
-open Moves.Limits.BracketConstructiveReals LayerRecord
+open Moves.Limits.BracketConstructiveReals LayerAggregates
 
 set_option linter.unusedSectionVars false
 
@@ -190,25 +190,25 @@ theorem interleaveSum_eq_zero (h : R) (m : ι → ι → ι) : ∀ (w w' : List 
       h3 _ fun u a b => z (m i j :: u) (Nat.succ_le_succ a) (Nat.succ_le_succ b)]
     constructive_ring
 
-/-! ## 2. The filling rule on a record -/
+/-! ## 2. The filling rule on layer aggregates -/
 
-/-- **slope**: a record with a 1 put back in front: 1 + k·a, read by words.
-    Plain words: the slope of a number a on dial k is 1 + k·a; this is the same for a record, one word at a time.
-    Formal: 1 at the empty word, k·(entry w) elsewhere. Composing records multiplies slopes (`slope_compose`).
+/-- **slope**: layer aggregates with a 1 put back in front: 1 + k·a, read by words.
+    Plain words: the slope of a number a on dial k is 1 + k·a; this is the same for layer aggregates, one word at a time.
+    Formal: 1 at the empty word, k·(entry w) elsewhere. Composing layer aggregates multiplies slopes (`slope_compose`).
     Standard terms: the signature with its leading 1. -/
-def LayerRecord.slope (k : R) (a : LayerRecord R ι) : List ι → R
+def LayerAggregates.slope (k : R) (a : LayerAggregates R ι) : List ι → R
   | [] => 1
   | i :: w => k * a.entry (i :: w)
 
 /-- Reading the back by a slope is keeping the whole word at the front, plus k times the cut sum. -/
-theorem cutSum_slope (k : R) (b : LayerRecord R ι) : ∀ (a : List ι → R) (w : List ι),
+theorem cutSum_slope (k : R) (b : LayerAggregates R ι) : ∀ (a : List ι → R) (w : List ι),
     cutSum a (b.slope k) w = a w + k * cutSum a b.entry w
-  | a, [] => by simp only [cutSum, LayerRecord.slope]; rw [b.empty]; constructive_ring
+  | a, [] => by simp only [cutSum, LayerAggregates.slope]; rw [b.empty]; constructive_ring
   | a, i :: w => by
-    simp only [cutSum, LayerRecord.slope]; rw [cutSum_slope k b (fun u => a (i :: u)) w]; constructive_ring
+    simp only [cutSum, LayerAggregates.slope]; rw [cutSum_slope k b (fun u => a (i :: u)) w]; constructive_ring
 
-/-- Composing two records multiplies their slopes, on any dial, as it does for numbers. -/
-theorem slope_compose (k : R) (a b : LayerRecord R ι) : (compose k a b).slope k = cutSum (a.slope k) (b.slope k) := by
+/-- Composing two sets of layer aggregates multiplies their slopes, on any dial, as it does for numbers. -/
+theorem slope_compose (k : R) (a b : LayerAggregates R ι) : (compose k a b).slope k = cutSum (a.slope k) (b.slope k) := by
   funext w
   match w with
   | [] => show (1 : R) = 1 * 1; constructive_ring
@@ -258,12 +258,12 @@ theorem step_interleaves {k h : R} {m : ι → ι → ι} {v : ι → R} (hv : �
       rw [interleaveSum_eq_zero h m _ _ _ fun u _ hu => z _ u hu, z w'.length (j :: j' :: w') (Nat.le_refl _)]; constructive_ring
 
 /-- **A chain of steps obeys the filling rule**: carry, with `composeKeepsInterleaving`. -/
-theorem chainOfSteps_interleaves {k h : R} {m : ι → ι → ι} (l : List (ι → R))
-    (hl : ∀ v ∈ l, ∀ i j, k * (v i * v j) = h * v (m i j)) : Interleaves h m ((chainOfSteps k l).slope k) :=
+theorem layerAggregatesOfSteps_interleaves {k h : R} {m : ι → ι → ι} (l : List (ι → R))
+    (hl : ∀ v ∈ l, ∀ i j, k * (v i * v j) = h * v (m i j)) : Interleaves h m ((layerAggregatesOfSteps k l).slope k) :=
   (composeKeepsInterleaving k h m).fold step (fun _ => ()) l fun v hv => step_interleaves (hl v hv)
 
 /-- The slope of a chain is k to the number of letters, times the iterated sum (grow, with the leading 1). -/
-theorem slope_chainOfSteps (k : R) (l : List (ι → R)) : ∀ w, (chainOfSteps k l).slope k w = k ^ w.length * iteratedSum l w
+theorem slope_layerAggregatesOfSteps (k : R) (l : List (ι → R)) : ∀ w, (layerAggregatesOfSteps k l).slope k w = k ^ w.length * iteratedSum l w
   | [] => by show (1 : R) = k ^ 0 * iteratedSum l []; rw [show iteratedSum l [] = (1 : R) by cases l <;> rfl, Semiring.pow_zero]; constructive_ring
   | i :: w => by
     show k * _ = _
@@ -272,9 +272,9 @@ theorem slope_chainOfSteps (k : R) (l : List (ι → R)) : ∀ w, (chainOfSteps 
 /-- The iterated sums themselves obey the filling rule, with weight h when the steps carry it. -/
 theorem iteratedSum_interleaves {h : R} {m : ι → ι → ι} (l : List (ι → R)) (hl : ∀ v ∈ l, ∀ i j, v i * v j = h * v (m i j)) :
     Interleaves h m (iteratedSum l) := by
-  have c := chainOfSteps_interleaves (k := (1 : R)) l fun v hv i j => by rw [hl v hv, Semiring.one_mul]
-  rwa [show (chainOfSteps 1 l).slope 1 = iteratedSum l from funext fun w => by
-    rw [slope_chainOfSteps, OrderedFieldFacts.one_pow]; constructive_ring] at c
+  have c := layerAggregatesOfSteps_interleaves (k := (1 : R)) l fun v hv i j => by rw [hl v hv, Semiring.one_mul]
+  rwa [show (layerAggregatesOfSteps 1 l).slope 1 = iteratedSum l from funext fun w => by
+    rw [slope_layerAggregatesOfSteps, OrderedFieldFacts.one_pow]; constructive_ring] at c
 
 /-- A power of k for each letter turns weight 1 into weight k, since a merge uses up one letter. -/
 theorem interleaveSum_dial_power (k : R) (m : ι → ι → ι) : ∀ (w w' : List ι) (c : R) (F : List ι → R),
@@ -296,8 +296,8 @@ theorem interleaveSum_dial_power (k : R) (m : ι → ι → ι) : ∀ (w w' : Li
     rw [e1, e2, e3]; simp only [Semiring.pow_succ]; constructive_ring
 
 /-- **Fill, in every layer, on any dial** (working name: fill every layer).
-    Plain words: take any two numbers off a walk's record and multiply them. The answer is already in the record: shuffle
-    the two words together in every way and add up what the record holds there, with one more dial factor for each corner
+    Plain words: take any two numbers off a walk's layer aggregates and multiply them. The answer is already among them: shuffle
+    the two words together in every way and add up what the layer aggregates hold there, with one more dial factor for each corner
     where two letters land on one step.
     Formal: for nonempty words w, w' and steps whose merged letters hold products, v i · v j = v (m i j),
     k·(entry w)·(entry w') = the sum over interleavings of weight k. No dial is excluded, and the numbers need no
@@ -308,10 +308,10 @@ theorem interleaveSum_dial_power (k : R) (m : ι → ι → ι) : ∀ (w w' : Li
     Standard terms: the quasi-shuffle identity of iterated-sums signatures. -/
 theorem yield_product_of_layers_equal_sum_over_interleavings (k : R) (m : ι → ι → ι) (l : List (ι → R))
     (hl : ∀ v ∈ l, ∀ i j, v i * v j = v (m i j)) (i j : ι) (w w' : List ι) :
-    k * ((chainOfSteps k l).entry (i :: w) * (chainOfSteps k l).entry (j :: w'))
-      = interleaveSum k m (i :: w) (chainOfSteps k l).entry (j :: w') := by
+    k * ((layerAggregatesOfSteps k l).entry (i :: w) * (layerAggregatesOfSteps k l).entry (j :: w'))
+      = interleaveSum k m (i :: w) (layerAggregatesOfSteps k l).entry (j :: w') := by
   have c := (iteratedSum_interleaves (h := 1) l fun v hv i j => by rw [hl v hv]; constructive_ring).mul (i :: w) (j :: w')
-  have p : ∀ i, (fun u => (chainOfSteps k l).entry (i :: u)) = fun u => 1 * k ^ u.length * iteratedSum l (i :: u) :=
+  have p : ∀ i, (fun u => (layerAggregatesOfSteps k l).entry (i :: u)) = fun u => 1 * k ^ u.length * iteratedSum l (i :: u) :=
     fun i => funext fun u => by rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum]; constructive_ring
   rw [interleaveSum_cons_cons] at c ⊢
   rw [p, p, p, interleaveSum_dial_power, interleaveSum_dial_power, interleaveSum_dial_power,
@@ -364,7 +364,7 @@ theorem iteratedSum_mul (l : List (ι → R)) (w w' : List ι) : iteratedSum l w
 /-- **A dial with a zero power stops at a layer**: if kⁿ = 0, a chain holds nothing for more than n directions. n = 1 is dial 0:
     lengths only. Standard terms: a truncated signature; a point of a nilpotent group. -/
 theorem layer_zero_of_dial_power_zero {k : R} {n : Nat} (hk : k ^ n = 0) (l : List (ι → R)) (w : List ι) (hw : n < w.length) :
-    (chainOfSteps k l).entry w = 0 := by
+    (layerAggregatesOfSteps k l).entry w = 0 := by
   match w with
   | [] => exact absurd hw (Nat.not_lt_zero _)
   | i :: w =>
@@ -393,11 +393,11 @@ theorem interleaveSum_zero_relabel {κ : Type} (e : ι → κ) (m : ι → ι �
     simp only [List.map_cons]; constructive_ring
 
 /-- The filling rule read on entries, for two nonempty words on dial 1. -/
-theorem Interleaves.entry_mul {h : R} {m : ι → ι → ι} {a : LayerRecord R ι} (H : Interleaves h m (a.slope 1))
+theorem Interleaves.entry_mul {h : R} {m : ι → ι → ι} {a : LayerAggregates R ι} (H : Interleaves h m (a.slope 1))
     (i j : ι) (w w' : List ι) : a.entry (i :: w) * a.entry (j :: w') = interleaveSum h m (i :: w) a.entry (j :: w') := by
   have c := H.mul (i :: w) (j :: w')
   rw [interleaveSum_cons_cons] at c ⊢
-  simp only [LayerRecord.slope, Semiring.one_mul] at c
+  simp only [LayerAggregates.slope, Semiring.one_mul] at c
   exact c
 
 end Interleave
@@ -554,21 +554,21 @@ variable {a b : α} (C : Curve ι a b)
 /-- How far the curve moves along i over the t-th of the even steps at stage n. -/
 def evenStep (n t : Nat) (i : ι) : α := C.corners (boxPoint a b n) (t + 1) i - C.corners (boxPoint a b n) t i
 
-/-- The iterated sums of the even steps close in on the curve's record. -/
-theorem slope_record_closes (w : List ι) :
-    ClosesOn (C.record.slope 1 w) (fun n => iteratedSum ((List.range (boxCount n)).map (C.evenStep n)) w) := by
+/-- The iterated sums of the even steps close in on the curve's layer aggregates. -/
+theorem slope_layerAggregates_closes (w : List ι) :
+    ClosesOn (C.layerAggregates.slope 1 w) (fun n => iteratedSum ((List.range (boxCount n)).map (C.evenStep n)) w) := by
   have e : ∀ n, (C.stairs (boxPoint a b n) (boxCount n)).slope 1 w = iteratedSum ((List.range (boxCount n)).map (C.evenStep n)) w := fun n => by
-    refine (slope_chainOfSteps 1 _ w).trans ?_
+    refine (slope_layerAggregatesOfSteps 1 _ w).trans ?_
     rw [OrderedFieldFacts.one_pow, Semiring.one_mul]; rfl
   rw [← funext e]
   match w with
   | [] => exact ClosesOn.const 1
-  | i :: w => exact (ClosesOn.const 1).mul (C.record_closes_even (i :: w))
+  | i :: w => exact (ClosesOn.const 1).mul (C.layerAggregates_closes_even (i :: w))
 
-/-- **A curve's record multiplies by interleaving, with no merges.** At stage n the steps are δ wide. Read a merged letter as δ
+/-- **A curve's layer aggregates multiply by interleaving, with no merges.** At stage n the steps are δ wide. Read a merged letter as δ
     times the product of the two slopes. The filling rule then holds exactly with weight δ, and every entry stays
     bounded, so the merged terms are at most δ·N and close in on 0. -/
-theorem record_interleaves (m : ι → ι → ι) : Interleaves 0 m (C.record.slope 1) where
+theorem layerAggregates_interleaves (m : ι → ι → ι) : Interleaves 0 m (C.layerAggregates.slope 1) where
   one := rfl
   mul w w' := by
     have T : 0 ≤ b - a := by have := C.le; constructive_linarith
@@ -576,8 +576,8 @@ theorem record_interleaves (m : ι → ι → ι) : Interleaves 0 m (C.record.sl
       (fun u => productOfDirections (fun _ => C.speed) u * (b - a))
       (fun u => OrderedFieldFacts.mul_nonneg (productOfDirections_mono (fun _ => C.speed_nonneg) (fun _ => OrderedFieldFacts.le_refl) u).1 T)
       T (w.map fun i => [i]) (w'.map fun i => [i])
-    refine ClosesOn.eq_of_near C.le hN ((C.slope_record_closes w).mul (C.slope_record_closes w'))
-      (ClosesOn.interleaveSum_zero m w w' _ _ C.slope_record_closes) fun n => ?_
+    refine ClosesOn.eq_of_near C.le hN ((C.slope_layerAggregates_closes w).mul (C.slope_layerAggregates_closes w'))
+      (ClosesOn.interleaveSum_zero m w w' _ _ C.slope_layerAggregates_closes) fun n => ?_
     have δ0 := boxWidth_nonneg C.le n
     have cut := boxPoint_isCut C.le n
     have slopes : ∀ t ∈ List.range (boxCount n), ∀ i, C.evenStep n t i = boxWidth a b n * (C.evenStep n t i * (boxWidth a b n)⁻¹)
@@ -616,22 +616,22 @@ theorem record_interleaves (m : ι → ι → ι) : Interleaves 0 m (C.record.sl
     constructor <;> constructive_linarith
 
 /-- **Fill, in every layer, for a curve.**
-    Plain words: multiply any two numbers off a curve's record and the answer is the sum of what the record holds at every
+    Plain words: multiply any two numbers off a curve's layer aggregates and the answer is the sum of what the layer aggregates hold at every
     shuffle of the two words. There are no corners left over.
     Formal: (entry w)·(entry w') = the sum over interleavings of weight 0, for nonempty words, on constructive reals.
     Settings: one letter each, `opposite_faces_of_curve_fill_rectangle`; two letters and one, three boxes
     (`area_of_product_of_heights_eq_two_boxes` rests on that count).
     Standard terms: the shuffle identity (Ree; Chen); a signature is group-like. -/
 theorem yield_product_of_layers_of_curve_equal_sum_over_interleavings (m : ι → ι → ι) (i j : ι) (w w' : List ι) :
-    C.record.entry (i :: w) * C.record.entry (j :: w') = interleaveSum 0 m (i :: w) C.record.entry (j :: w') :=
-  (C.record_interleaves m).entry_mul i j w w'
+    C.layerAggregates.entry (i :: w) * C.layerAggregates.entry (j :: w') = interleaveSum 0 m (i :: w) C.layerAggregates.entry (j :: w') :=
+  (C.layerAggregates_interleaves m).entry_mul i j w w'
 
 /-- Recipe: one letter each is `opposite_faces_of_curve_fill_rectangle`. -/
-example (i j : ι) : C.record.length i * C.record.length j = C.record.face i j + C.record.face j i := by
+example (i j : ι) : C.layerAggregates.length i * C.layerAggregates.length j = C.layerAggregates.face i j + C.layerAggregates.face j i := by
   have f := C.yield_product_of_layers_of_curve_equal_sum_over_interleavings (fun i _ => i) i j [] []
   simp only [interleaveSum, interleaveAfter] at f
   refine f.trans ?_
-  show C.record.face i j + C.record.face j i + 0 * _ = _
+  show C.layerAggregates.face i j + C.layerAggregates.face j i + 0 * _ = _
   constructive_ring
 
 end Curve

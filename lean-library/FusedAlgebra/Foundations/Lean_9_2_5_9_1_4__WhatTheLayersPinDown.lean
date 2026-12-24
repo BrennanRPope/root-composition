@@ -1,18 +1,18 @@
 /-
-# What a layer record pins down (9.2.5.9.1.4)
+# What layer aggregates pin down (9.2.5.9.1.4)
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_4__signature/
 
-  A layer record holds one total for each order of directions (the signature). Page 9.2.5.9.1 shows two things that these
+  Layer aggregates are totals, one for each order of directions (the signature). Page 9.2.5.9.1 shows two things that these
   totals lose: a step of nothing, and the order of two neighbouring steps along one line. Here is the other half: they
-  lose nothing else. Two chains of steps have the same record exactly when, with the steps of nothing taken out, one is the
+  lose nothing else. Two chains of steps have the same layer aggregates exactly when, with the steps of nothing taken out, one is the
   other with neighbours along one line swapped
-  (`yield_equal_layer_records_iff_reordered_along_lines`). A chain that turns at every corner is pinned down step by step
+  (`yield_equal_layer_aggregates_iff_reordered_along_lines`). A chain that turns at every corner is pinned down step by step
   (`eq_of_same_sums_of_turns`).
 
-  How the proof goes: it finds the first step by hitting the wall. Read the record against the first step v₀, so that a
+  How the proof goes: it finds the first step by hitting the wall. Read the layer aggregates against the first step v₀, so that a
   step's reading is an affine map with slope 1 − c·v i. The first step has slope 0, so it wipes out everything after it
-  and the reading is 0. The other chain has the same record, so its reading is 0 too, and that is only possible if it
+  and the reading is 0. The other chain has the same layer aggregates, so its reading is 0 too, and that is only possible if it
   meets slope 0 before it turns off the line. The step with slope 0 there is v₀. Take it off both chains and go on.
 
   The steps are in any field where equality can be decided, such as the fractions, with finitely many directions.
@@ -29,7 +29,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_9_1_4__FillEveryLayer
 
 namespace Moves.Layers
 
-open CircleOp CircleOp.E Lean.Grind LayerRecord
+open CircleOp CircleOp.E Lean.Grind LayerAggregates
 
 set_option linter.unusedSectionVars false
 
@@ -96,7 +96,7 @@ theorem iteratedSum_cancel_first {v : ι → R} {l l' : List (ι → R)} (h : �
 
 /-- **readAgainst**: read a chain against a direction.
     Plain words: add up the entries at x, i x, i i x, … with signs, so that each step along i is met with a chosen slope.
-    Formal: Σ_{n < M} (−c)ⁿ · (iterated sum at iⁿ x). It depends only on the record (`readAgainst_congr`), and one more step in
+    Formal: Σ_{n < M} (−c)ⁿ · (iterated sum at iⁿ x). It depends only on the layer aggregates (`readAgainst_congr`), and one more step in
     front acts on it as an affine map with slope 1 − c·v i (`readAgainst_first_step`).
     Standard terms: evaluating a generating function at −c. -/
 def readAgainst (i : ι) (c : R) (l : List (ι → R)) (x : List ι) : Nat → R
@@ -187,7 +187,7 @@ theorem eq_zero_of_mul_eq_zero {s x : R} (hs : s ≠ 0) (h : s * x = 0) : x = 0 
     _ = s⁻¹ * (s * x) := by constructive_ring
     _ = 0 := by rw [h]; constructive_ring
 
-/-- **The biggest box**: a chain whose steps all go somewhere has a word with one letter for each step where its record is not 0. -/
+/-- **The biggest box**: a chain whose steps all go somewhere has a word with one letter for each step where its layer aggregates are not 0. -/
 theorem exists_top_word : ∀ l : List (ι → R), (∀ v ∈ l, ∃ i, v i ≠ 0) → ∃ y : List ι, y.length = l.length ∧ iteratedSum l y ≠ 0
   | [], _ => ⟨[], rfl, fun h => Field.zero_ne_one h.symm⟩
   | v :: l, h => by
@@ -223,17 +223,17 @@ theorem TurnsAtEveryCorner.pre_eq_nil {v : ι → R} {post : List (ι → R)} : 
 
 /-- **On a dial you can divide by, nothing is lost in dial 1's units**: `timesDial` can be undone. With `timesDial_compose`
     (page 9.2.5.9.1), every such dial is dial 1 in other units. -/
-theorem timesDial_injective {k u : R} (hu : u * k = 1) {a b : LayerRecord R ι} (h : timesDial k a = timesDial k b) : a = b := by
-  apply LayerRecord.ext; funext w
+theorem timesDial_injective {k u : R} (hu : u * k = 1) {a b : LayerAggregates R ι} (h : timesDial k a = timesDial k b) : a = b := by
+  apply LayerAggregates.ext; funext w
   have e : k * a.entry w = k * b.entry w := congrArg (fun r => r.entry w) h
   calc a.entry w = u * k * a.entry w := by rw [hu]; constructive_ring
     _ = u * (k * a.entry w) := by constructive_ring
     _ = u * k * b.entry w := by rw [e]; constructive_ring
     _ = _ := by rw [hu]; constructive_ring
 
-/-- On a dial with an inverse, records are equal exactly when all iterated sums are. -/
-theorem record_eq_iff_same_sums {k u : R} (hu : u * k = 1) (l l' : List (ι → R)) :
-    chainOfSteps k l = chainOfSteps k l' ↔ ∀ w, iteratedSum l w = iteratedSum l' w := by
+/-- On a dial with an inverse, layer aggregates are equal exactly when all iterated sums are. -/
+theorem layerAggregates_eq_iff_same_sums {k u : R} (hu : u * k = 1) (l l' : List (ι → R)) :
+    layerAggregatesOfSteps k l = layerAggregatesOfSteps k l' ↔ ∀ w, iteratedSum l w = iteratedSum l' w := by
   have up : ∀ n : Nat, u ^ n * k ^ n = 1 := fun n => by
     rw [← OrderedFieldFacts.mul_pow, hu, OrderedFieldFacts.one_pow]
   constructor
@@ -248,9 +248,9 @@ theorem record_eq_iff_same_sums {k u : R} (hu : u * k = 1) (l l' : List (ι → 
         _ = u ^ w.length * k ^ w.length * iteratedSum l' (i :: w) := by rw [e]; constructive_ring
         _ = _ := by rw [up]; constructive_ring
   · intro h
-    apply LayerRecord.ext; funext w
+    apply LayerAggregates.ext; funext w
     match w with
-    | [] => rw [(chainOfSteps k l).empty, (chainOfSteps k l').empty]
+    | [] => rw [(layerAggregatesOfSteps k l).empty, (layerAggregatesOfSteps k l').empty]
     | i :: w => rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, h]
 
 variable [DecidableEq R]
@@ -386,17 +386,18 @@ theorem nonzeroSteps_ne_zero (dirs : List ι) (l : List (ι → R)) : ∀ v ∈ 
   obtain ⟨i, _, h⟩ := List.any_eq_true.mp (List.mem_filter.mp hv).2
   exact ⟨i, of_decide_eq_true h⟩
 
-/-- **What a layer record pins down** (working name: pin down).
-    Plain words: a chain of steps can be read back from its layer record, except for steps of nothing and the order of neighbouring
+/-- **What layer aggregates pin down** (working name: pin down).
+    Plain words: a chain of steps can be read back from its layer aggregates, except for steps of nothing and the order of neighbouring
     steps along one straight line.
     Formal: on a dial k with an inverse, over a field with decidable equality and finitely many directions, two chains have
-    equal records exactly when their nonzero steps are `ReorderedAlongLines`.
+    equal layer aggregates exactly when their nonzero steps are `ReorderedAlongLines`.
     Settings: a chain that turns at every corner, exact equality (`eq_of_same_sums_of_turns`); dial 0 is excluded, since
-    there a record holds only the total lengths.
-    Standard terms: injectivity of the discrete signature; for curves, the theorem of Hambly and Lyons. -/
-theorem yield_equal_layer_records_iff_reordered_along_lines (dirs : List ι) (hd : ∀ i, i ∈ dirs) {k u : R} (hu : u * k = 1) (l l' : List (ι → R)) :
-    chainOfSteps k l = chainOfSteps k l' ↔ ReorderedAlongLines (nonzeroSteps dirs l) (nonzeroSteps dirs l') := by
-  rw [record_eq_iff_same_sums hu]
+    there the layer aggregates are only the total lengths.
+    Standard terms: injectivity of the discrete signature; for curves, the theorem of Hambly and Lyons.
+    Was: yield equal layer records iff reordered along lines (renamed Dec 24, 2026, with LayerAggregates). -/
+theorem yield_equal_layer_aggregates_iff_reordered_along_lines (dirs : List ι) (hd : ∀ i, i ∈ dirs) {k u : R} (hu : u * k = 1) (l l' : List (ι → R)) :
+    layerAggregatesOfSteps k l = layerAggregatesOfSteps k l' ↔ ReorderedAlongLines (nonzeroSteps dirs l) (nonzeroSteps dirs l') := by
+  rw [layerAggregates_eq_iff_same_sums hu]
   constructor
   · intro h
     exact reordered_of_same_sums dirs hd _ _ (nonzeroSteps_ne_zero dirs l) (nonzeroSteps_ne_zero dirs l') fun w => by

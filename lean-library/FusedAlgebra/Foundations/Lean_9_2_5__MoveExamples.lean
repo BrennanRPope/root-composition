@@ -23,7 +23,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
-import FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerAggregates
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5__TryMoves
@@ -702,22 +702,22 @@ example : (chain 1 ([1, -1 / 2].map fun x : Moves.Fraction => x)).aggregate = 0 
       · rw [List.mem_singleton.mp hx]; decide +kernel))
 
 -- move: yield layer of chain of steps equal dial power times iterated sum | query | candidate | Moves.Layers.yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, def:Moves.Layers.iteratedSum
-example (k : Int) (u v : Bool → Int) : (Moves.Layers.chainOfSteps k [u, v]).face false true = k * (u false * v true) := by
+example (k : Int) (u v : Bool → Int) : (Moves.Layers.layerAggregatesOfSteps k [u, v]).face false true = k * (u false * v true) := by
   refine (Moves.Layers.yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum k [u, v] false [true]).trans ?_
   show k ^ (0 + 1) * ((0 + v false * 0) + u false * (0 + v true * 1)) = _
   rw [Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_zero]; constructive_ring
 
 -- move: yield opposite faces and step corners equal product of lengths | query | candidate | Moves.Layers.yield_opposite_faces_and_step_corners_equal_product_of_lengths, def:Moves.Layers.fillsRectangle
-example (k : Int) (l : List (Bool → Int)) : (Moves.Layers.chainOfSteps k l).face false true
-    + (Moves.Layers.chainOfSteps k l).face true false + k * (chain 0 (l.map fun v => v false * v true)).aggregate
-    = k * ((Moves.Layers.chainOfSteps k l).length false * (Moves.Layers.chainOfSteps k l).length true) :=
+example (k : Int) (l : List (Bool → Int)) : (Moves.Layers.layerAggregatesOfSteps k l).face false true
+    + (Moves.Layers.layerAggregatesOfSteps k l).face true false + k * (chain 0 (l.map fun v => v false * v true)).aggregate
+    = k * ((Moves.Layers.layerAggregatesOfSteps k l).length false * (Moves.Layers.layerAggregatesOfSteps k l).length true) :=
   Moves.Layers.yield_opposite_faces_and_step_corners_equal_product_of_lengths k l false true
 
--- move: yield commutator of records equal cross product of lengths | query | candidate | Moves.Layers.yield_commutator_of_records_equal_cross_product_of_lengths, def:Moves.Layers.LayerRecord.twiceSignedArea
-example (k : Int) (a b : Moves.Layers.LayerRecord Int Bool) :
-    (Moves.Layers.LayerRecord.compose k a b).face false true - (Moves.Layers.LayerRecord.compose k b a).face false true
+-- move: yield commutator of layer aggregates equal cross product of lengths | query | candidate | Moves.Layers.yield_commutator_of_layer_aggregates_equal_cross_product_of_lengths, def:Moves.Layers.LayerAggregates.twiceSignedArea
+example (k : Int) (a b : Moves.Layers.LayerAggregates Int Bool) :
+    (Moves.Layers.LayerAggregates.compose k a b).face false true - (Moves.Layers.LayerAggregates.compose k b a).face false true
       = k * cross (a.length false, a.length true) (b.length false, b.length true) :=
-  Moves.Layers.yield_commutator_of_records_equal_cross_product_of_lengths k a b false true
+  Moves.Layers.yield_commutator_of_layer_aggregates_equal_cross_product_of_lengths k a b false true
 
 -- move: yield corner sum within widest step times total rise | query | candidate | Moves.Layers.yield_corner_sum_within_widest_step_times_total_rise, def:Moves.Layers.IsTotalRise
 -- Stairs up the line y = 2x with no step wider than 1: the corners fit in a box 1 wide and as tall as the line's rise.
@@ -726,9 +726,9 @@ example (c x : Nat → Rat) (m : Nat) (hx : ∀ t, t < m → x (t + 1) - x t ≤
     -(1 * (2 * x m - 2 * x 0)) ≤ CircleOp.E.rsum c m ∧ CircleOp.E.rsum c m ≤ 1 * (2 * x m - 2 * x 0) :=
   Moves.Layers.yield_corner_sum_within_widest_step_times_total_rise (V := fun t => 2 * x t) hx up hc
 
--- move: yield record equal composition of records split at point | query | candidate | Moves.Layers.Curve.yield_record_equal_composition_of_records_split_at_point, def:Moves.Layers.Curve.record
+-- move: yield layer aggregates equal composition of layer aggregates split at point | query | candidate | Moves.Layers.Curve.yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point, def:Moves.Layers.Curve.layerAggregates
 example (C : Moves.Layers.Curve Bool (0 : Moves.Fraction) 2) (h1 : (0 : Moves.Fraction) ≤ 1) (h2 : (1 : Moves.Fraction) ≤ 2) :
-    C.record = Moves.Layers.LayerRecord.compose 1 (C.part OrderedFieldFacts.le_refl h1 h2).record (C.part h1 h2 OrderedFieldFacts.le_refl).record :=
-  Moves.Layers.Curve.yield_record_equal_composition_of_records_split_at_point C h1 h2
+    C.layerAggregates = Moves.Layers.LayerAggregates.compose 1 (C.part OrderedFieldFacts.le_refl h1 h2).layerAggregates (C.part h1 h2 OrderedFieldFacts.le_refl).layerAggregates :=
+  Moves.Layers.Curve.yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point C h1 h2
 
 end Moves.Examples

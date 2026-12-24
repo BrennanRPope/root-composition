@@ -3,18 +3,18 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_7__steady-curves/
 
-  Page 9.2.5.9.1.6 found what the layer record of a chain forgets when steps can be undone: steps of nothing, a step against its
+  Page 9.2.5.9.1.6 found what the layer aggregates of a chain forget when steps can be undone: steps of nothing, a step against its
   own undo, and the trade along a line. This file takes two steps from there towards curves.
 
   1. **A trade goes unseen only for steps in one piece.** A trade swaps the outer two of three steps, the middle one undone. Take
-     every step in two strides instead of one, and the layer record can tell which of the two came first: it stays the same only when
+     every step in two strides instead of one, and the layer aggregates can tell which of the two came first: they stay the same only when
      two of the three steps are the same, or all three lie along one line through the start
-     (`yield_equal_records_of_trade_in_two_strides_iff`).
-  2. **A curve that never stops and turns gently leaves a mark.** Some entry of its layer record is visibly above zero, at a word
+     (`yield_equal_layer_aggregates_of_trade_in_two_strides_iff`).
+  2. **A curve that never stops and turns gently leaves a mark.** Some entry of its layer aggregates is visibly above zero, at a word
      whose letters come in equal pairs (`Curve.yield_positive_entry_of_steady_curve`). So such a curve is never read as rest, and it has not
      been walked and walked back.
 
-  How the proof of 2 goes: read the layer record at a strength L. A reading (y, Y) starts at (1, 0), and each step v sends it to
+  How the proof of 2 goes: read the layer aggregates at a strength L. A reading (y, Y) starts at (1, 0), and each step v sends it to
   (y + L·v·Y, Y + L·y·v). Y is the needle: it is pulled along the step, and the pull v·Y makes y grow. A turn takes away at
   most twice the turning times y, and the step gives L times its length squared times y. At a strength where the second is
   twice the first, v·Y never drops below zero, so y only grows, by an amount that does not depend on how fine the cut is. The
@@ -34,7 +34,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 namespace Moves.Layers
 
 open CircleOp CircleOp.E Lean.Grind Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.BoxAreas
-open Moves.Limits.BracketConstructiveReals LayerRecord
+open Moves.Limits.BracketConstructiveReals LayerAggregates
 
 set_option linter.unusedSectionVars false
 
@@ -87,13 +87,14 @@ theorem same_or_differ (dirs : List ι) (hd : ∀ i, i ∈ dirs) (u v : ι → R
   · exact .inl (funext fun i => h i (hd i))
   · exact .inr ⟨i, h⟩
 
-/-- **In two strides, the layer record can tell which of the two swapped steps came first.**
+/-- **In two strides, the layer aggregates can tell which of the two swapped steps came first.**
     Plain words: walk three steps, each in two strides, the middle one undone. The outer two can change places without a trace
     only for a plain reason: two of the three steps are the same, or all three run along one line through the start. A line
     that misses the start, which was enough for steps in one piece, is not enough any more.
     Formal: with X = (1 + a)², Y = (1 + b)², Z = (1 + c)² in letters that don't commute, X·Y⁻¹·Z = Z·Y⁻¹·X exactly when a = b or
-    b = c or a = c or a, b, c are parallel in pairs. Two must not be 0. -/
-theorem yield_equal_records_of_trade_in_two_strides_iff (dirs : List ι) (hd : ∀ i, i ∈ dirs) (h2 : (4 : R) ≠ 0) (a b c : ι → R) :
+    b = c or a = c or a, b, c are parallel in pairs. Two must not be 0.
+    Was: yield equal records of trade in two strides iff (renamed Dec 24, 2026, with LayerAggregates). -/
+theorem yield_equal_layer_aggregates_of_trade_in_two_strides_iff (dirs : List ι) (hd : ∀ i, i ∈ dirs) (h2 : (4 : R) ≠ 0) (a b c : ι → R) :
     reading (inTwoStrides [(false, a), (true, b), (false, c)]) = reading (inTwoStrides [(false, c), (true, b), (false, a)])
       ↔ a = b ∨ b = c ∨ a = c ∨ (Parallel a b ∧ Parallel c b ∧ Parallel a c) := by
   constructor
@@ -215,7 +216,7 @@ theorem dot_square (dirs : List ι) (v Y : ι → R) (p r : R) :
   rw [← overDirections_mul, ← overDirections_mul, ← overDirections_mul, ← overDirections_add, ← overDirections_add]
   exact overDirections_congr (fun i => by dsimp only; constructive_ring) dirs
 
-/-- **pairedTotal**: the entries of a layer record at every word of n pairs i i j j …, added up. -/
+/-- **pairedTotal**: the entries of layer aggregates at every word of n pairs i i j j …, added up. -/
 def pairedTotal (dirs : List ι) : Nat → (List ι → R) → R
   | 0, F => F []
   | n + 1, F => overDirections dirs fun i => pairedTotal dirs n fun w => F (i :: i :: w)
@@ -443,7 +444,7 @@ theorem pairedTotal_rsum (dirs : List ι) (c : Nat → R) (s : Nat) : ∀ (n : N
 /-- The steps of a walk through the corners P. -/
 def stepOf (P : Nat → ι → R) (s : Nat) (i : ι) : R := P (s + 1) i - P s i
 
-/-- **Two more, n times over, is a layer of the layer record**: the entries at every word of n equal pairs, added up. -/
+/-- **Two more, n times over, is one layer of the aggregates**: the entries at every word of n equal pairs, added up. -/
 theorem twoMoreTimes_one_eq_pairedTotal (dirs : List ι) (P : Nat → ι → R) : ∀ (n s : Nat),
     twoMoreTimes dirs (stepOf P) n (fun _ => 1) s = pairedTotal dirs n fun w => walkSum P w s
   | 0, _ => rfl
@@ -769,17 +770,17 @@ theorem spread_bounded : ∀ n : Nat, ∃ S, 0 ≤ S ∧ ∀ w : List ι, w.leng
       · show (C.spread (i :: w) + 2 * (C.size w * C.speed)) * C.reach ≤ _; constructive_linarith
       · show C.size (i :: w) * C.reach ≤ _; constructive_linarith
 
-theorem record_entry_eq (w : List ι) (hw : w ≠ []) : C.record.entry w = BracketConstructiveReal.mk (C.entryBracket w.reverse) := by
+theorem layerAggregates_entry_eq (w : List ι) (hw : w ≠ []) : C.layerAggregates.entry w = BracketConstructiveReal.mk (C.entryBracket w.reverse) := by
   match w with
   | [] => exact absurd rfl hw
   | _ :: _ => rfl
 
 /-- **A steady curve leaves a mark.**
-    Plain words: a curve that never stops and turns gently has an entry in its layer record that is visibly above zero. It is found at a word
+    Plain words: a curve that never stops and turns gently has an entry in its layer aggregates that is visibly above zero. It is found at a word
     whose letters come in equal pairs, up to a length fixed by the slowest speed, the turning, the top speed and the time.
     Formal: some word i i j j … and some step n of a bracket for the entry there have a lower end above 0. -/
 theorem yield_positive_entry_of_steady_curve {dirs : List ι} (H : C.Steady dirs) (hab : a < b) :
-    ∃ (u : List ι) (x : Bracket α) (n : Nat), BracketConstructiveReal.mk x = C.record.entry (inEqualPairs u) ∧ 0 < x.lo n := by
+    ∃ (u : List ι) (x : Bracket α) (n : Nat), BracketConstructiveReal.mk x = C.layerAggregates.entry (inEqualPairs u) ∧ 0 < x.lo n := by
   have one0 := OrderedFieldFacts.zero_lt_one (α := α)
   have T0 : 0 < b - a := by constructive_linarith
   have sp0 := C.speed_nonneg
@@ -929,7 +930,7 @@ theorem yield_positive_entry_of_steady_curve {dirs : List ι} (H : C.Steady dirs
     have len : (inEqualPairs u).length ≤ 2 * N := by rw [inEqualPairs_length, hu]; constructive_linarith
     have back : (inEqualPairs u.reverse).reverse = inEqualPairs u := by rw [← inEqualPairs_reverse, List.reverse_reverse]
     refine ⟨u.reverse, C.entryBracket (inEqualPairs u), n, ?_, ?_⟩
-    · rw [record_entry_eq C _ (fun e => ?_), back]
+    · rw [layerAggregates_entry_eq C _ (fun e => ?_), back]
       have := congrArg List.length e
       rw [inEqualPairs_length, List.length_reverse, hu] at this
       exact absurd this (by show 2 * (m + 1) ≠ 0; exact Nat.succ_ne_zero _)
@@ -940,7 +941,7 @@ theorem yield_positive_entry_of_steady_curve {dirs : List ι} (H : C.Steady dirs
       constructive_linarith
 
 /-- **A steady curve is never read as rest**, so it can't be a stretch walked and walked back. -/
-theorem record_ne_rest_of_steady {dirs : List ι} (H : C.Steady dirs) (hab : a < b) : C.record ≠ rest := fun e => by
+theorem layerAggregates_ne_rest_of_steady {dirs : List ι} (H : C.Steady dirs) (hab : a < b) : C.layerAggregates ≠ rest := fun e => by
   obtain ⟨u, x, n, hx, pos⟩ := C.yield_positive_entry_of_steady_curve H hab
   rw [e] at hx
   have h : x ≈ ofRat (0 : α) := BracketConstructiveReal.exact hx

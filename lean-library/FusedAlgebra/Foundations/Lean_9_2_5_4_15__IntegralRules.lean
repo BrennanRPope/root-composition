@@ -7,8 +7,8 @@
   and split at any point.
 
   Add, scale and order are one line each: the left sum of f + g is the left sum of f plus that of g, so one fraction
-  sits inside both brackets at every step. Splitting is read off the curve's record (page 9.2.5.9.1.1): the area is a
-  field of the record, the record from a to c is the record from a to b composed with the record from b to c, and the one
+  sits inside both brackets at every step. Splitting is read off the curve's layer aggregates (page 9.2.5.9.1.1): the area is a
+  field of the layer aggregates, those from a to c are those from a to b composed with those from b to c, and the one
   rectangle that composing makes is what the second area gains by starting at height f b instead of f a.
 
   Until Dec 23, 2026 the split had its own estimate: a fine even grid with an edge near b, a bound for cutting its boxes
@@ -24,7 +24,7 @@
   in core Lean. Core Lean only, no `sorry`.
 -/
 
-import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveAggregates
 
 namespace Moves.Limits.IntegralRules
 
@@ -475,9 +475,9 @@ theorem exists_grid_edge_near {a b c : α} (hab : a ≤ b) (hbc : b ≤ c) (j : 
     (Brennan's move review, Dec 14, 2026).
 
     Plain words: the area from a to c is the area from a to b plus the area from b to c, for any b in between.
-    Picture: walk the graph to b and then on to c. Composing the two records makes one new rectangle, the rise up to b
+    Picture: walk the graph to b and then on to c. Composing the two sets of layer aggregates makes one new rectangle, the rise up to b
     by the width after b, and that is exactly the floor the second area stands on. A recipe of
-    `Layers.Curve.yield_record_equal_composition_of_records_split_at_point` with the graph of f as the curve.
+    `Layers.Curve.yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point` with the graph of f as the curve.
 
     Formal: for a ≤ b ≤ c and f with slope bound L on [a, c],
     areaUnder f a c ≈ areaUnder f a b + areaUnder f b c.
@@ -504,11 +504,11 @@ theorem yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve {f : 
     rw [← BracketConstructiveReal.ofQ_mul, ← BracketConstructiveReal.ofQ_add,
       ← BracketConstructiveReal.ofQ_add]
     exact congrArg _ (by constructive_ring)
-  rw [Layers.Curve.yield_record_equal_composition_of_records_split_at_point C hab hbc, Layers.LayerRecord.face_compose,
-    Layers.Curve.length_record, Layers.Curve.length_record] at whole
+  rw [Layers.Curve.yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point C hab hbc, Layers.LayerAggregates.face_compose,
+    Layers.Curve.length_layerAggregates, Layers.Curve.length_layerAggregates] at whole
   refine whole.trans (Eq.trans ?_ (congr (congrArg HAdd.hAdd left.symm) right.symm))
-  generalize (C.part OrderedFieldFacts.le_refl hab hbc).record.face true false = F1
-  generalize (C.part hab hbc OrderedFieldFacts.le_refl).record.face true false = F2
+  generalize (C.part OrderedFieldFacts.le_refl hab hbc).layerAggregates.face true false = F1
+  generalize (C.part hab hbc OrderedFieldFacts.le_refl).layerAggregates.face true false = F2
   show BracketConstructiveReal.ofQ (f a * (c - a)) + (F1 + F2 + 1 * (BracketConstructiveReal.ofQ (f b - f a)
       * BracketConstructiveReal.ofQ (c - b)))
     = BracketConstructiveReal.ofQ (f a * (b - a)) + F1 + (BracketConstructiveReal.ofQ (f b * (c - b)) + F2)

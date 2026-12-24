@@ -213,7 +213,7 @@ end Folds
     Formal: an operation on A, the value its empty chain gives, and a list of links in A. On dial k the operation is ∘ₖ and
     the empty chain gives 0, written `chain k l`.
     Settings: numbers on dial k (`chain`); affine maps under composition (`Moves.Borrowed.foldLines`); pairs on two dials
-    (`CircleOp.aggregateState`, page 0.1.9); layer records (`Moves.Layers.chainOfSteps`, page 9.2.5.9.1).
+    (`CircleOp.aggregateState`, page 0.1.9); layer aggregates (`Moves.Layers.layerAggregatesOfSteps`, page 9.2.5.9.1).
     Standard terms: a word in the free monoid, with the map that multiplies it out (algebra); a list with its reducer and
     initial value (computer science); the rows of a group, before `SUM` (SQL); a transform stack (graphics); stages in
     series (engineering). Not the order theorist's chain (a totally ordered subset) and not the topologist's (a formal

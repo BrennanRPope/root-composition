@@ -283,11 +283,11 @@ theorem slope_sq_zero_one : SlopeBound (fun x : α => x * x) 0 1 2 := by
 
 /-- **A staircase up the diagonal fills the unit square**: the boxes under it, as many beside it, and one small square per
     step. So twice the left sum of the curve x, plus one box width, is 1, exactly, at every step n. Read off
-    `Layers.areas_beside_chainThroughCorners_fill_rectangle` (page 9.2.5.9.1). -/
+    `Layers.areas_beside_layerAggregatesThroughCorners_fill_rectangle` (page 9.2.5.9.1). -/
 theorem two_leftSum_x_add_boxWidth (n : Nat) :
     2 * leftSum (fun x : α => x) 0 1 n + boxWidth (0 : α) 1 n = 1 := by
   have hc := boxWidth_mul_count (0 : α) 1 n
-  have f := Layers.areas_beside_chainThroughCorners_fill_rectangle
+  have f := Layers.areas_beside_layerAggregatesThroughCorners_fill_rectangle
     (fun t (_ : Unit) => (t : α) * boxWidth (0 : α) 1 n) () () (boxCount n)
   have under : ∀ k, k < boxCount n → ((k : α) * boxWidth (0 : α) 1 n - ((0 : Nat) : α) * boxWidth 0 1 n)
       * (((k + 1 : Nat) : α) * boxWidth 0 1 n - (k : α) * boxWidth 0 1 n) = boxWidth 0 1 n * boxPoint 0 1 n k := fun k _ => by

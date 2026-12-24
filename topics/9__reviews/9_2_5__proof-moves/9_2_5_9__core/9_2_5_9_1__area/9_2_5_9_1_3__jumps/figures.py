@@ -41,7 +41,7 @@ b.add_patch(Polygon([(0, 0)] + before + [(3, 0)], fc=LBLUE, ec="none")); b.add_p
 arrow(b, before[-1], after[0], AMBER, 4)
 b.text(2.8, 3.4, "the crossing:\nthe clock stands still", fontsize=13, color=AMBER, ha="right", va="center", weight="bold")
 b.text(1.5, 0.55, "area before", fontsize=12.5, color=BLUE, ha="center"); b.text(4.8, 2.1, "area after", fontsize=12.5, color=GREEN, ha="center")
-b.text(3.2, -0.95, "record  =  before  ∘₁  crossing  ∘₁  after", fontsize=13.5, color=INK, ha="center", va="center")
+b.text(3.2, -0.95, "layer aggregates  =  before  ∘₁  crossing  ∘₁  after", fontsize=13.5, color=INK, ha="center", va="center")
 a.text(3.2, -0.95, "no top speed fits here", fontsize=13.5, color=INK, ha="center", va="center")
 save(fig, "crossing.png")
 

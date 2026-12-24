@@ -1,8 +1,8 @@
 PASS exact: swapping a and c round an undone b changes the face by twice the triangle of the tips, whatever the strides
-PASS exact: tips on one line off the start, 1 stride(s): 324 of 324 swaps keep the layer record
-PASS exact: tips on one line off the start, 2 stride(s): 0 of 324 swaps keep the layer record
-PASS exact: tips on one line off the start, 3 stride(s): 0 of 324 swaps keep the layer record
-PASS exact: tips on one line off the start, endlessly many stride(s): 0 of 324 swaps keep the layer record
+PASS exact: tips on one line off the start, 1 stride(s): 324 of 324 swaps keep the layer aggregates
+PASS exact: tips on one line off the start, 2 stride(s): 0 of 324 swaps keep the layer aggregates
+PASS exact: tips on one line off the start, 3 stride(s): 0 of 324 swaps keep the layer aggregates
+PASS exact: tips on one line off the start, endlessly many stride(s): 0 of 324 swaps keep the layer aggregates
 PASS lag of the needle within turning/strength + start-up, strength 3: length read as 3.5643, true 4.0, floor 1.6667
 PASS lag of the needle within turning/strength + start-up, strength 10: length read as 3.9072, true 4.0, floor 3.3000
 PASS lag of the needle within turning/strength + start-up, strength 40: length read as 3.9811, true 4.0, floor 3.8250

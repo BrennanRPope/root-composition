@@ -14,7 +14,7 @@
     what is it to a chain?                    a field, worked out from the links                        `Chain.fullStructure`
     does it still aggregate?                  add up its pieces' sizes and you have the aggregate,      `yield_aggregate_equal_sum_of_sizes_of_pieces`
                                               for every operation of the form a + b + (cross term)
-    where is the layer record?                it is one such sum, on every dial                         `chainOfSteps_eq_sum_of_pieces`
+    where are the layer aggregates?           they are one such sum, on every dial                         `layerAggregatesOfSteps_eq_sum_of_pieces`
     step by step, or all at once?             the same pieces                                           `fullStructure_perm_groups`
     an earlier moment, or a stretch of time?  read off the finished structure                           `fullStructure_window`
     can a join be undone?                     yes, from one number: how many pieces came first          `firstPart_join`, `secondPart_join`
@@ -28,7 +28,7 @@
 -/
 
 import FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets
-import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveAggregates
 
 namespace Moves.Layers
 
@@ -160,7 +160,7 @@ def builtByEach : List (Piece A) → List A → List (List (Piece A))
   | S, x :: l => builtBy S x :: builtByEach (S ++ builtBy S x) l
 
 /-- **stepByStep**: the structure kept by step. The n-th entry holds the lines, planes, volumes and so on that step n made.
-    Standard terms: an event log, one event for each step (computing). -/
+    Standard terms: the changes that each entry of an event log made (computing). The log itself is the list of steps. -/
 def stepByStep (l : List A) : List (List (Piece A)) := builtByEach [] l
 
 /-- **Run the steps' entries together and you have the full structure**, piece for piece and in the same order. -/
@@ -201,7 +201,7 @@ end Pieces
     Formal: an associative product on a commutative monoid (B, +, 0), additive in each input, with 0 absorbing. The dial is
     inside it, so one statement covers every dial.
     Standard terms: the multiplication of a semiring that need not have a 1 (algebra).
-    Settings: numbers on dial k (`CrossTerm.onDial`); layer records on dial k (`CrossTerm.ofRecords`). -/
+    Settings: numbers on dial k (`CrossTerm.onDial`); layer aggregates on dial k (`CrossTerm.ofLayerAggregates`). -/
 structure CrossTerm (B : Type) [AddCommMonoid B] where
   /-- The product itself. -/
   cross : B → B → B
@@ -273,8 +273,8 @@ theorem sumOfSizes_join (S T : List (Piece A)) : X.sumOfSizes f (join S T) = X.c
     A flow move: yield chain relation by stepwise relation (`CompositionCompatibleRelation.fold`), with the relation
     "this is the sum of that structure's sizes", which `sumOfSizes_join` says composing keeps.
     Shape: a block that has grown by one slab per step is its starting cube and all the pieces the cuts leave.
-    Settings: numbers on dial k (`aggregate_on_dial_eq_sum_of_pieces`); layer records (`chainOfSteps_eq_sum_of_pieces`); a curve's
-    record, from any cut of it (`Curve.sum_over_pieces_of_cut_eq_record`).
+    Settings: numbers on dial k (`aggregate_on_dial_eq_sum_of_pieces`); layer aggregates (`layerAggregatesOfSteps_eq_sum_of_pieces`); a curve's
+    layer aggregates, from any cut of it (`Curve.sum_over_pieces_of_cut_eq_layerAggregates`).
     Standard terms: the subset expansion of a product, ∏(1 + xᵢ) = Σ over subsets (algebra); inclusion–exclusion on
     dial −1 (probability); a replay of an event log (computing: there the word for it is a projection, and "aggregate"
     names the object that owns the log).
@@ -349,28 +349,29 @@ theorem sum_builtBy_on_dial (k : R) (l : List R) (x : R) :
 
 end Dial
 
-/-! ### Layer records -/
+/-! ### Layer aggregates -/
 
-section Records
+section LayerAggregatesAsSums
 variable {A R ι : Type} [CommSemiring R]
-open LayerRecord
+open LayerAggregates
 
 /-- Nothing at the back makes nothing: another name for `cutSum_zero_right`, which no longer asks for subtraction. -/
 theorem cutSum_nothing_after (a : List ι → R) (w : List ι) : cutSum a (fun _ => 0) w = 0 := cutSum_zero_right a w
 
-/-- Records add entry by entry. -/
-instance : AddCommMonoid (LayerRecord R ι) where
+/-- Layer aggregates add entry by entry. -/
+instance : AddCommMonoid (LayerAggregates R ι) where
   zero := rest
   add a b := ⟨fun w => a.entry w + b.entry w, by rw [a.empty, b.empty]; constructive_ring⟩
-  add_zero a := LayerRecord.ext (funext fun w => by show a.entry w + 0 = _; constructive_ring)
-  add_comm a b := LayerRecord.ext (funext fun w => by show a.entry w + b.entry w = b.entry w + a.entry w; constructive_ring)
-  add_assoc a b c := LayerRecord.ext (funext fun w => by
+  add_zero a := LayerAggregates.ext (funext fun w => by show a.entry w + 0 = _; constructive_ring)
+  add_comm a b := LayerAggregates.ext (funext fun w => by show a.entry w + b.entry w = b.entry w + a.entry w; constructive_ring)
+  add_assoc a b c := LayerAggregates.ext (funext fun w => by
     show a.entry w + b.entry w + c.entry w = a.entry w + (b.entry w + c.entry w); constructive_ring)
 
-/-- The cross term of layer records on dial k: k times the cut sum. Composing with it is composing records. -/
-def CrossTerm.ofRecords (k : R) : CrossTerm (LayerRecord R ι) where
+/-- The cross term of layer aggregates on dial k: k times the cut sum. Composing with it is composing layer aggregates.
+    Was: CrossTerm.ofRecords (renamed Dec 24, 2026, with LayerAggregates). -/
+def CrossTerm.ofLayerAggregates (k : R) : CrossTerm (LayerAggregates R ι) where
   cross a b := ⟨fun w => k * cutSum a.entry b.entry w, by simp only [cutSum]; rw [a.empty]; constructive_ring⟩
-  assoc a b c := LayerRecord.ext (funext fun w => by
+  assoc a b c := LayerAggregates.ext (funext fun w => by
     show k * cutSum (fun u => k * cutSum a.entry b.entry u) c.entry w = k * cutSum a.entry (fun u => k * cutSum b.entry c.entry u) w
     have h1 := cutSum_add_mul_left k c.entry (cutSum a.entry b.entry) (fun _ => 0) w
     have h2 := cutSum_add_mul_right k (fun _ => 0) (cutSum b.entry c.entry) a.entry w
@@ -380,38 +381,38 @@ def CrossTerm.ofRecords (k : R) : CrossTerm (LayerRecord R ι) where
       show (fun u => k * cutSum b.entry c.entry u) = fun u => 0 + k * cutSum b.entry c.entry u from funext fun u => by constructive_ring, h2,
       cutSum_assoc]
     constructive_ring)
-  add_left a b c := LayerRecord.ext (funext fun w => by
+  add_left a b c := LayerAggregates.ext (funext fun w => by
     show k * cutSum (fun u => a.entry u + b.entry u) c.entry w = k * cutSum a.entry c.entry w + k * cutSum b.entry c.entry w
     have h := cutSum_add_mul_left 1 c.entry a.entry b.entry w
     rw [show (fun u => a.entry u + b.entry u) = fun u => 1 * a.entry u + b.entry u from funext fun u => by constructive_ring, h]
     constructive_ring)
-  add_right a b c := LayerRecord.ext (funext fun w => by
+  add_right a b c := LayerAggregates.ext (funext fun w => by
     show k * cutSum a.entry (fun u => b.entry u + c.entry u) w = k * cutSum a.entry b.entry w + k * cutSum a.entry c.entry w
     have h := cutSum_add_mul_right 1 b.entry c.entry a.entry w
     rw [show (fun u => b.entry u + c.entry u) = fun u => b.entry u + 1 * c.entry u from funext fun u => by constructive_ring, h]
     constructive_ring)
-  zero_left a := LayerRecord.ext (funext fun w => by
+  zero_left a := LayerAggregates.ext (funext fun w => by
     show k * cutSum (fun _ => 0) a.entry w = 0
     rw [cutSum_of_zero_after a.entry (fun _ => 0) w fun _ _ => rfl]; constructive_ring)
-  zero_right a := LayerRecord.ext (funext fun w => by
+  zero_right a := LayerAggregates.ext (funext fun w => by
     show k * cutSum a.entry (fun _ => 0) w = 0; rw [cutSum_nothing_after]; constructive_ring)
 
-theorem compose_ofRecords (k : R) : (CrossTerm.ofRecords (R := R) (ι := ι) k).compose = LayerRecord.compose k := rfl
+theorem compose_ofLayerAggregates (k : R) : (CrossTerm.ofLayerAggregates (R := R) (ι := ι) k).compose = LayerAggregates.compose k := rfl
 
-/-- **The layer record is a sum over pieces**: add up the records of all the pieces and you have the record the steps
+/-- **The layer aggregates are a sum over pieces**: add up the layer aggregates of all the pieces and you have the layer aggregates the steps
     compose to, on every dial. -/
-theorem chainOfSteps_eq_sum_of_pieces (k : R) (v : A → ι → R) (l : List A) :
-    chainOfSteps k (l.map v) = (CrossTerm.ofRecords k).sumOfSizes (fun a => step (v a)) (fullStructure l) := by
+theorem layerAggregatesOfSteps_eq_sum_of_pieces (k : R) (v : A → ι → R) (l : List A) :
+    layerAggregatesOfSteps k (l.map v) = (CrossTerm.ofLayerAggregates k).sumOfSizes (fun a => step (v a)) (fullStructure l) := by
   rw [CrossTerm.yield_aggregate_equal_sum_of_sizes_of_pieces]
-  unfold chainOfSteps; rw [List.map_map]; rfl
+  unfold layerAggregatesOfSteps; rw [List.map_map]; rfl
 
 /-- **A piece has one kind of entry**: at a word with as many letters as it has sides, k^(sides − 1) times what each side has
     of its letter; everywhere else, 0. -/
 theorem entry_size (k : R) (v : A → ι → R) (p : Piece A) (w : List ι) :
-    ((CrossTerm.ofRecords k).size (fun a => step (v a)) p).entry w
+    ((CrossTerm.ofLayerAggregates k).size (fun a => step (v a)) p).entry w
       = if w.length = p.dimension then k ^ p.later.length * productOfSides (p.sides.map v) w else 0 := by
   obtain ⟨a, l⟩ := p
-  show ((CrossTerm.ofRecords k).sizeFrom (fun a => step (v a)) a l).entry w
+  show ((CrossTerm.ofLayerAggregates k).sizeFrom (fun a => step (v a)) a l).entry w
     = if w.length = l.length + 1 then k ^ l.length * productOfSides (v a :: l.map v) w else 0
   induction l generalizing a w with
   | nil =>
@@ -421,9 +422,9 @@ theorem entry_size (k : R) (v : A → ι → R) (p : Piece A) (w : List ι) :
     | _ :: _ :: w => exact (ite_eq_right (Nat.succ_ne_zero w.length ∘ Nat.succ.inj)).symm
   | cons b l ih =>
     match w with
-    | [] => exact LayerRecord.empty _
+    | [] => exact LayerAggregates.empty _
     | i :: w =>
-      show k * ((step (v a)).entry [] * _ + cutSum (fun u => (step (v a)).entry (i :: u)) ((CrossTerm.ofRecords k).sizeFrom _ b l).entry w) = _
+      show k * ((step (v a)).entry [] * _ + cutSum (fun u => (step (v a)).entry (i :: u)) ((CrossTerm.ofLayerAggregates k).sizeFrom _ b l).entry w) = _
       rw [cutSum_of_zero_after _ (fun u => (step (v a)).entry (i :: u)) w fun _ _ => rfl, ih w b]
       show k * (0 * _ + v a i * _) = _
       by_cases h : w.length = l.length + 1
@@ -432,8 +433,8 @@ theorem entry_size (k : R) (v : A → ι → R) (p : Piece A) (w : List ι) :
         rw [Semiring.pow_succ]; constructive_ring
       · rw [ite_eq_right h, ite_eq_right (show ¬ (i :: w).length = (b :: l).length + 1 from fun e => h (Nat.succ.inj e))]; constructive_ring
 
-/-- Reading one entry of a sum of records is adding up that entry. -/
-theorem entry_sumOfSizes (X : CrossTerm (LayerRecord R ι)) (f : A → LayerRecord R ι) (w : List ι) : ∀ S : List (Piece A),
+/-- Reading one entry of a sum of layer aggregates is adding up that entry. -/
+theorem entry_sumOfSizes (X : CrossTerm (LayerAggregates R ι)) (f : A → LayerAggregates R ι) (w : List ι) : ∀ S : List (Piece A),
     (X.sumOfSizes f S).entry w = (chain 0 (S.map fun p => (X.size f p).entry w)).aggregate
   | [] => rfl
   | p :: S => by
@@ -450,13 +451,13 @@ theorem sum_filter {α : Type} (P : α → Prop) [DecidablePred P] (g : α → R
     · rw [ite_eq_left h, List.filter_cons_of_pos (p := fun p => decide (P p)) (decide_eq_true h), List.map_cons, chain_cons]
     · rw [ite_eq_right h, List.filter_cons_of_neg (p := fun p => decide (P p)) (by rw [decide_eq_false h]; exact Bool.false_ne_true), circK_weight_zero]; constructive_ring
 
-/-- **One sum for each order of directions**: an entry of the layer record adds up the pieces with that many sides, each
+/-- **One sum for each order of directions**: an entry of the layer aggregates adds up the pieces with that many sides, each
     read in those directions, first side along the first letter and so on. -/
-theorem entry_chainOfSteps_eq_sum_of_pieces (k : R) (v : A → ι → R) (l : List A) (w : List ι) :
-    (chainOfSteps k (l.map v)).entry w
+theorem entry_layerAggregatesOfSteps_eq_sum_of_pieces (k : R) (v : A → ι → R) (l : List A) (w : List ι) :
+    (layerAggregatesOfSteps k (l.map v)).entry w
       = (chain 0 ((ofDimension w.length (fullStructure l)).map
           fun p => k ^ p.later.length * productOfSides (p.sides.map v) w)).aggregate := by
-  unfold ofDimension; rw [chainOfSteps_eq_sum_of_pieces, entry_sumOfSizes, ← sum_filter]
+  unfold ofDimension; rw [layerAggregatesOfSteps_eq_sum_of_pieces, entry_sumOfSizes, ← sum_filter]
   congr 2
   exact List.map_congr_left fun p _ => entry_size k v p w
 
@@ -465,7 +466,7 @@ theorem entry_chainOfSteps_eq_sum_of_pieces (k : R) (v : A → ι → R) (l : Li
 theorem sum_of_dimension_eq_esymm (k : R) (l : List R) (n : Nat) :
     (chain 0 ((ofDimension (n + 1) (fullStructure l)).map fun p => k ^ p.later.length * prodL p.sides)).aggregate
       = k ^ n * Moves.Borrowed.esymm l (n + 1) := by
-  have h := entry_chainOfSteps_eq_sum_of_pieces k (fun a (_ : Unit) => a) l (() :: List.replicate n ())
+  have h := entry_layerAggregatesOfSteps_eq_sum_of_pieces k (fun a (_ : Unit) => a) l (() :: List.replicate n ())
   rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, List.length_replicate,
     show () :: List.replicate n () = List.replicate (n + 1) () from rfl, iteratedSum_one_direction, List.length_replicate] at h
   rw [h]
@@ -484,12 +485,12 @@ theorem aggregate_eq_sum_over_dimensions (k : R) (l : List R) :
       (chain 0 (((fullStructure l).filter U).map fun p => k ^ p.later.length * prodL p.sides)).aggregate)).aggregate :=
   (aggregate_on_dial_eq_sum_of_pieces k l).trans (LevelSets.yield_chain_equal_by_levelwise_composition 0 _ _ _)
 
-/-- **Give every step a direction of its own and the record counts pieces**: on dial 1 the entry at a word is how many pieces
-    have exactly those sides. So the full structure is a layer record too: that of the walk in which no two steps share
+/-- **Give every step a direction of its own and the layer aggregates count pieces**: on dial 1 the entry at a word is how many pieces
+    have exactly those sides. So the full structure is a set of layer aggregates too: that of the walk in which no two steps share
     a direction. Here a step's direction is its name in the list, so for that walk the names have to be different (each step's
-    place in the chain will do), and then every entry is 0 or 1. Steps with one name share a direction, and are counted. The layer record of the walk itself folds directions together. -/
+    place in the chain will do), and then every entry is 0 or 1. Steps with one name share a direction, and are counted. The layer aggregates of the walk itself fold directions together. -/
 theorem entry_of_own_directions_counts_pieces [DecidableEq A] (l w : List A) :
-    (chainOfSteps (1 : Nat) (l.map fun a i => if i = a then 1 else 0)).entry w = ((fullStructure l).filter fun p => decide (p.sides = w)).length := by
+    (layerAggregatesOfSteps (1 : Nat) (l.map fun a i => if i = a then 1 else 0)).entry w = ((fullStructure l).filter fun p => decide (p.sides = w)).length := by
   have e : ∀ l w : List A, w.length = l.length → productOfSides (l.map fun a i => if i = a then (1 : Nat) else 0) w = if l = w then 1 else 0 := fun l => by
     induction l with
     | nil => intro w h; match w with | [] => rfl
@@ -508,7 +509,7 @@ theorem entry_of_own_directions_counts_pieces [DecidableEq A] (l w : List A) :
     induction S with
     | nil => rfl
     | cons p S ih => rw [List.map_cons, chain_cons, ih, circK_weight_zero, List.length_cons, Nat.add_comm]
-  rw [chainOfSteps_eq_sum_of_pieces, entry_sumOfSizes, ← count, ← sum_filter]
+  rw [layerAggregatesOfSteps_eq_sum_of_pieces, entry_sumOfSizes, ← count, ← sum_filter]
   congr 2
   exact List.map_congr_left fun p _ => by
     refine (entry_size 1 (fun a i => if i = a then 1 else 0) p w).trans ?_
@@ -516,7 +517,7 @@ theorem entry_of_own_directions_counts_pieces [DecidableEq A] (l w : List A) :
     · rw [ite_eq_left h, e p.sides w h, Nat.one_pow, Nat.one_mul]
     · rw [ite_eq_right h, ite_eq_right fun e => h (by rw [← e]; rfl)]
 
-end Records
+end LayerAggregatesAsSums
 
 /-! ## 5. All at once -/
 
@@ -543,7 +544,8 @@ theorem fullStructure_perm_groups : ∀ l : List A, ([] :: (fullStructure l).map
     rw [e]
     exact pairs.symm.trans (ih.append (ih.map _))
 
-/-- **Any earlier moment is the front of the finished structure**: the first 2^m − 1 pieces are what the first m steps built. -/
+/-- **Any earlier moment is the front of the finished structure**: the first 2^m − 1 pieces are what the first m steps built.
+    Frozen, that front is a *record*: a snapshot of the structure after m entries of the log. -/
 theorem fullStructure_take (l : List A) (m : Nat) (h : m ≤ l.length) : (fullStructure l).take (2 ^ m - 1) = fullStructure (l.take m) := by
   have c := length_fullStructure (l.take m)
   rw [List.length_take_of_le h] at c
@@ -679,10 +681,10 @@ theorem split_of_fullStructure {l : List A} {S T : List (Piece A)} (h : join S T
     have := length_fullStructure (l.take m)
     rw [List.length_take_of_le hm] at this; exact this.symm
 
-/-- **A layer record comes apart every way at once**: whatever a and c are, some b composes with a to give c. So knowing only the
+/-- **Layer aggregates come apart every way at once**: whatever a and c are, some b composes with a to give c. So knowing only the
     total says nothing about where it was cut, which is what the pieces add. -/
-theorem exists_compose_eq {R ι : Type} [CommRing R] (k : R) (a c : LayerRecord R ι) : ∃ b, LayerRecord.compose k a b = c :=
-  ⟨LayerRecord.compose k (a.undo k) c, by rw [← LayerRecord.compose_assoc, compose_undo, LayerRecord.rest_compose]⟩
+theorem exists_compose_eq {R ι : Type} [CommRing R] (k : R) (a c : LayerAggregates R ι) : ∃ b, LayerAggregates.compose k a b = c :=
+  ⟨LayerAggregates.compose k (a.undo k) c, by rw [← LayerAggregates.compose_assoc, compose_undo, LayerAggregates.rest_compose]⟩
 
 end Undo
 
@@ -810,29 +812,29 @@ variable {α ι : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.L
   [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast
 
-/-- **Every cut of a curve has a full structure, and it adds up to the curve's record exactly**, however coarse the cut.
-    Plain words: cut a stretch of a curve wherever you like, take the record of each part as a step, and build every piece. The
-    pieces add up to the record of the whole stretch, with no error to bound. A curve has no smallest step, so it has no
+/-- **Every cut of a curve has a full structure, and it adds up to the curve's layer aggregates exactly**, however coarse the cut.
+    Plain words: cut a stretch of a curve wherever you like, take the layer aggregates of each part as a step, and build every piece. The
+    pieces add up to the layer aggregates of the whole stretch, with no error to bound. A curve has no smallest step, so it has no
     last piece; what it has is one structure for every cut, and `fullStructure_flatten_perm` says how each sits inside the finer ones.
-    Formal: for times p 0 ≤ p 1 ≤ … ≤ p (m + 1) in [a, b] and L t the record of C on [p t, p (t + 1)], the sum over the pieces
-    of L 0, …, L m of their sizes on dial 1 is the record of C on [p 0, p (m + 1)].
+    Formal: for times p 0 ≤ p 1 ≤ … ≤ p (m + 1) in [a, b] and L t the layer aggregates of C on [p t, p (t + 1)], the sum over the pieces
+    of L 0, …, L m of their sizes on dial 1 is those of C on [p 0, p (m + 1)].
     Setting of `CrossTerm.yield_aggregate_equal_sum_of_sizes_of_pieces`, with
-    `Curve.yield_record_equal_composition_of_records_split_at_point`. -/
-theorem Curve.sum_over_pieces_of_cut_eq_record {a b : α} (C : Curve ι a b) (p : Nat → α) (inside : ∀ t, a ≤ p t ∧ p t ≤ b)
-    (rises : ∀ t, p t ≤ p (t + 1)) (L : Nat → LayerRecord (BracketConstructiveReal α) ι)
-    (hL : ∀ t, L t = (C.part (inside t).1 (rises t) (inside (t + 1)).2).record) : ∀ (m : Nat) (h : p 0 ≤ p (m + 1)),
-    (CrossTerm.ofRecords 1).sumOfSizes (fun r => r) (fullStructure ((List.range (m + 1)).map L)) = (C.part (inside 0).1 h (inside (m + 1)).2).record
+    `Curve.yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point`. -/
+theorem Curve.sum_over_pieces_of_cut_eq_layerAggregates {a b : α} (C : Curve ι a b) (p : Nat → α) (inside : ∀ t, a ≤ p t ∧ p t ≤ b)
+    (rises : ∀ t, p t ≤ p (t + 1)) (L : Nat → LayerAggregates (BracketConstructiveReal α) ι)
+    (hL : ∀ t, L t = (C.part (inside t).1 (rises t) (inside (t + 1)).2).layerAggregates) : ∀ (m : Nat) (h : p 0 ≤ p (m + 1)),
+    (CrossTerm.ofLayerAggregates 1).sumOfSizes (fun r => r) (fullStructure ((List.range (m + 1)).map L)) = (C.part (inside 0).1 h (inside (m + 1)).2).layerAggregates
   | 0, h => (CrossTerm.sumOfSizes_of_one_step _ _ _).trans (hL 0)
   | m + 1, h => by
     have up : ∀ m, p 0 ≤ p (m + 1) := fun m => by
       induction m with
       | zero => exact rises 0
       | succ m ih => exact OrderedFieldFacts.le_trans ih (rises (m + 1))
-    rw [List.range_succ, List.map_append, fullStructure_append, CrossTerm.sumOfSizes_join, compose_ofRecords,
-      Curve.sum_over_pieces_of_cut_eq_record C p inside rises L hL m (up m)]
-    have one : (CrossTerm.ofRecords 1).sumOfSizes (fun r => r) (fullStructure ([m + 1].map L)) = L (m + 1) := CrossTerm.sumOfSizes_of_one_step _ _ _
+    rw [List.range_succ, List.map_append, fullStructure_append, CrossTerm.sumOfSizes_join, compose_ofLayerAggregates,
+      Curve.sum_over_pieces_of_cut_eq_layerAggregates C p inside rises L hL m (up m)]
+    have one : (CrossTerm.ofLayerAggregates 1).sumOfSizes (fun r => r) (fullStructure ([m + 1].map L)) = L (m + 1) := CrossTerm.sumOfSizes_of_one_step _ _ _
     rw [one, hL (m + 1)]
-    exact ((C.part (inside 0).1 h (inside (m + 1 + 1)).2).yield_record_equal_composition_of_records_split_at_point (up m) (rises (m + 1))).symm
+    exact ((C.part (inside 0).1 h (inside (m + 1 + 1)).2).yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point (up m) (rises (m + 1))).symm
 
 end Curves
 

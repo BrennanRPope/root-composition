@@ -29,7 +29,7 @@ def bare(ax):
     for s in ax.spines.values(): s.set_visible(False)
 
 
-# 1. The trade sweeps nothing on balance, and shows in the layer record from the second stride on
+# 1. The trade sweeps nothing on balance, and shows in the layer aggregates from the second stride on
 fig, (l, r) = plt.subplots(1, 2, figsize=(12, 5.2))
 a, b, c = (1.8, .68), (.6, 1.4), (-.4, 2.0)
 plus = lambda p, q, s=1: (p[0] + s * q[0], p[1] + s * q[1])

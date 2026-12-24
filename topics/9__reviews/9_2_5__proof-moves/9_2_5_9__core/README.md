@@ -28,8 +28,8 @@ the chain itself in [`Lean_0_1__Base.lean`](../../../../lean-library/FusedAlgebr
 | **pieces** | a list cut by a yes-or-no test or a key, and glued back | `partition_into_level_sets`, `restrict_to_cover`, `glue_pieces` | `Piece.patch`, `Piece.localSection` |
 | **limit** | two runs of fractions closing on one number | `Bracket` | `lo`, `hi`, `narrows` |
 | **limit reached outward** | a run of numbers with a shrinking bound on what is left | `OutwardAreas` | `area`, `tail`, `settle` |
-| **layer record** | a ∘ₖ b with directions kept apart, along a chain of steps | `LayerRecord`, `chainOfSteps` ([9.2.5.9.1](9_2_5_9_1__area/README.md)) | `entry`, read as `length`, `face`, `box` |
-| **placed record** | a layer record with the place its walk starts from | `PlacedRecord` ([9.2.5.9.1.2](9_2_5_9_1__area/9_2_5_9_1_2__recomposition/README.md)) | `start`, `record`, read as `stop`, `fromZero` |
+| **layer aggregates** | a ∘ₖ b with directions kept apart, along a chain of steps: one total for each order of directions | `LayerAggregates`, `layerAggregatesOfSteps` ([9.2.5.9.1](9_2_5_9_1__area/README.md)) | `entry`, read as `length`, `face`, `box` |
+| **placed aggregates** | layer aggregates with the place their walk starts from | `PlacedAggregates` ([9.2.5.9.1.2](9_2_5_9_1__area/9_2_5_9_1_2__recomposition/README.md)) | `start`, `layerAggregates`, read as `stop`, `fromZero` |
 | **compatible relation** | a pairing that composing keeps | `CompositionCompatibleRelation` | `rel`, `identity`, `composition` |
 
 **A chain is not its aggregate.** Three words, one meaning each:
@@ -54,7 +54,7 @@ abbrev chain (k : R) (l : List R) : Chain R := ⟨circK k, 0, l⟩
 ```
 
 The operation is a field too, so the same two words cover every place the language composes a list: numbers on a dial,
-affine maps, the pairs that carry two dials ([0.1.9](../../../0__trunk/0_1_9__aggregate/README.md)) and layer records
+affine maps, the pairs that carry two dials ([0.1.9](../../../0__trunk/0_1_9__aggregate/README.md)) and layer aggregates
 ([9.2.5.9.1](9_2_5_9_1__area/README.md)).
 
 A sum, a running product, a power and the chance of any of several events are all aggregates, on different dials. The older
@@ -136,17 +136,17 @@ each redid the closed-loop argument by hand, and now each calls it.
 ## Area and volume
 
 [Page 9.2.5.9.1](9_2_5_9_1__area/README.md) builds area from the operation: the cross term of two composed steps is a
-rectangle, and a chain of n steps makes the n-dimensional box. Its record of a chain keeps length, area and volume side by
+rectangle, and a chain of n steps makes the n-dimensional box. Its layer aggregates keep length, area and volume side by
 side, with three candidate moves on it: grow, fill and turn. [Page
 9.2.5.9.1.1](9_2_5_9_1__area/9_2_5_9_1_1__curved-edges/README.md) takes it to curves: one bound for all the corners, one
-record for the whole curve, and joining curves composes their records. [Page
+set of layer aggregates for the whole curve, and joining curves composes their layer aggregates. [Page
 9.2.5.9.1.2](9_2_5_9_1__area/9_2_5_9_1_2__recomposition/README.md) reads integrals on it: the steps recompose from a start, and
-whatever the record left out is what an integral leaves open. [Page
+whatever the layer aggregates left out is what an integral leaves open. [Page
 9.2.5.9.1.3](9_2_5_9_1__area/9_2_5_9_1_3__jumps/README.md) lets a curve jump: the crossing is one more link. [Page
-9.2.5.9.1.4](9_2_5_9_1__area/9_2_5_9_1_4__signature/README.md) multiplies any two entries, and says what a layer record loses. [Page
+9.2.5.9.1.4](9_2_5_9_1__area/9_2_5_9_1_4__signature/README.md) multiplies any two entries, and says what layer aggregates lose. [Page
 9.2.5.9.1.5](9_2_5_9_1__area/9_2_5_9_1_5__full-structure/README.md) keeps every piece a chain builds, so that the aggregate and the
-record are both sums over the same pieces. [Page
-9.2.5.9.1.6](9_2_5_9_1__area/9_2_5_9_1_6__undone-steps/README.md) lets steps be undone, and finds the one further thing a layer record
+layer aggregates are both sums over the same pieces. [Page
+9.2.5.9.1.6](9_2_5_9_1__area/9_2_5_9_1_6__undone-steps/README.md) lets steps be undone, and finds the one further thing layer aggregates
 then loses. [Page 9.2.5.9.1.7](9_2_5_9_1__area/9_2_5_9_1_7__steady-curves/README.md) asks the same for curves.
 
 ## What didn't fit, or didn't get better
@@ -191,8 +191,8 @@ reach two or all three chain moves and add an estimate.
   aggregate, *yield chain equal by regrouped composition* among them. Renaming them is the maintainer's to settle.
 - **Two walks that could be one.** `CompositionCompatibleRelation.fold` walks any two chains, and carry is the same walk with a
   chain on dial k on one side. Now that both sides are chains, carry could be stated for any two and the other retired.
-- **Collapse for records.** Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups,
-  as the walk behind carry already is, it would also give a walk's record from its running records, and retire a few separate walks.
+- **Collapse for layer aggregates.** Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups,
+  as the walk behind carry already is, it would also give a walk's layer aggregates from its running layer aggregates, and retire a few separate walks.
 - **Cancelling in place of an undo.** The closed-loop reading asks its first place for an undo. It needs only that composing with that
   place can be cancelled, so whole numbers would do: on dial 2, 1 has no undo there, and its slope 3 can still be cancelled. The same
   goes for `chain_eq_iff_product_of_slopes_eq` (page 9.2.5.9.1) and `IsRecomposition.start_eq_of_place_eq` (page 9.2.5.9.1.2).

@@ -91,6 +91,6 @@ yield chain relation by stepwise relation	reframing	2	Base 2 (every property, ma
 yield end equal start composed with chain of steps	reframing	2	Base 2 (telescoping sums and products and closed loops are one fact on any dial)	core	chain	
 yield layer of chain of steps equal dial power times iterated sum	reframing	2	Base 2 (area, volume and every higher box are one layer formula of the operation, joining left sums and elementary symmetric polynomials)	core	layers	
 yield opposite faces and step corners equal product of lengths	reframing	1		core	layers	
-yield commutator of records equal cross product of lengths	reframing	2	Base 2 (the order gap of any two records is signed area, joining the affine commutator and the shoelace formula)	core	layers	
+yield commutator of layer aggregates equal cross product of lengths	reframing	2	Base 2 (the order gap of any two walks' layer aggregates is signed area, joining the affine commutator and the shoelace formula)	core	layers	
 yield corner sum within widest step times total rise	reframing	1		recipe	area	yield end equal start composed with chain of steps
-yield record equal composition of records split at point	reframing	2	Base 2 (one composition rule joins splitting an area, a moment and every higher layer of a curve)	core	layers	
+yield layer aggregates equal composition of layer aggregates split at point	reframing	2	Base 2 (one composition rule joins splitting an area, a moment and every higher layer of a curve)	core	layers	

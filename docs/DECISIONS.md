@@ -97,6 +97,13 @@ within each group last. Changes to the axioms and core results have their own lo
   aggregate is the one result of composing them, and a sum is the aggregate on dial 0. In Lean the chain is a structure
   with fields `operation`, `identity` and `links`, and `aggregate` is read off it. Reason: one word had covered both, and
   many different chains have the same aggregate, so a statement about one is not a statement about the other.
+- **Log, structure, record and layer aggregates** (Dec 24, 2026). The log is the steps in order, with nothing erased and an
+  undo kept as one more entry. The structure is what replaying the log builds, each line, plane and volume a piece of its
+  own. A record is the structure frozen at one step, compared by its values. The layer aggregates are the totals, one for
+  each order of directions, and were called the layer record before. Defined on
+  [page 9.2.5.9.1.5](../topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_5__full-structure/README.md#four-words-log-structure-record-layer-aggregates).
+  Reason: "record" suggests something kept whole, but the totals forget some swaps and undone steps, while the structure
+  forgets nothing.
 - **Candidate moves** (Dec 11, 2026). One-off proof tricks are recorded as candidates with a use count and promoted
   only once a real proof uses them. Reason: promotions are hard to reverse, so the move set is kept clean.
 - **Proof index** (Dec 11, 2026). [PROOF-INDEX.md](PROOF-INDEX.md) lists every known theorem the repo proves, so none is

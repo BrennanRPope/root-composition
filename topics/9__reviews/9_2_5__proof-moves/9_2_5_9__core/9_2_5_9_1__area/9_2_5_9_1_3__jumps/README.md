@@ -2,31 +2,31 @@
 
 **Tree [9.2.5.9.1.3-W](../../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.9 The core › 9.2.5.9.1 Area · Lean: `Lean_9_2_5_9_1_3__Jumps.lean`
 
-> **Names:** some words on this page (jump, crossing, join, segment, record, clock) also mean something else in standard math,
+> **Names:** some words on this page (jump, crossing, join, segment, aggregate, clock) also mean something else in standard math,
 > physics or computing. [NAMING-COLLISIONS.md](../../../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 ## What this is
 
-A step function leaps at one point. Page [9.2.5.9.1.1](../9_2_5_9_1_1__curved-edges/README.md) builds a record for a curve with a
-top speed, and a leap has none. This page says what the record needs so that it can hold a jump. Status: working; built and
+A step function leaps at one point. Page [9.2.5.9.1.1](../9_2_5_9_1_1__curved-edges/README.md) builds the layer aggregates of a curve with a
+top speed, and a leap has none. This page says what the layer aggregates need so that they can hold a jump. Status: working; built and
 checked, with no `sorry`, no axiom of choice and no real numbers. It adds no move and changes no axiom, and every name is
 provisional. Parent: [9.2.5.9.1 Area and volume as layers of a composition](../README.md). Lean:
 [`Lean_9_2_5_9_1_3__Jumps.lean`](../../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_9_1_3__Jumps.lean).
 
 ## The answer
 
-**The record can hold a jump. It needs to be told how the jump is crossed, and it keeps the crossing as a link of its own.**
+**The layer aggregates can hold a jump. They need to be told how the jump is crossed, and the crossing is a link of its own.**
 
 ![Left, a height with a gap at one time. Right, the same height as a walk: up to the gap, straight up while the clock stands still, and on](figures/crossing.png)
 
 Let time be one of the directions. At the jump the clock stands still while the walk goes from the lower height to the upper
 one. That walk has a top speed, so it is a `Curve` like any other, and nothing in `Curve` had to change:
 
-`record of the whole = record before ∘₁ record of the crossing ∘₁ record after` (`Curve.record_joinThrough`)
+`aggregates of the whole = aggregates before ∘₁ aggregates of the crossing ∘₁ aggregates after` (`Curve.layerAggregates_joinThrough`)
 
 | Step | Equation | Shape |
 |---|---|---|
-| walk a path at another speed | record of C at φ(t) = record of C at t | the path keeps its shape, so a crossing can take any time |
+| walk a path at another speed | aggregates of C at φ(t) = aggregates of C at t | the path keeps its shape, so a crossing can take any time |
 | join three curves | A ∘₁ X ∘₁ B | the gap is filled by X |
 | let the clock stand still in X | every entry of X that names the clock is 0 | no width, so no area under it |
 
@@ -45,19 +45,19 @@ small when one of its two directions takes small steps. It is not enough for the
 small there are steps of the total rise, and a jump is one big step of it.
 
 **What worked: count the rise as time.** Give the jump some time to be crossed in. Then the only worry is whether the made-up time
-leaves a trace. It doesn't: **how fast a path is walked never shows in its record** (`Curve.record_eq_of_same_path`). The proof has
+leaves a trace. It doesn't: **how fast a path is walked never shows in its layer aggregates** (`Curve.layerAggregates_eq_of_same_path`). The proof has
 no estimate in it. A cut of one walk is a cut of the other, with the same steps, and any cuts will do.
 
 ## What the crossing changes, and what it doesn't
 
 **The area under the curve doesn't care.** The crossing has no width. So the area across a jump is the area before plus the area
-after (`area_across_jump` for records, `Curve.area_joinThrough` for a curve whose clock stands still in the crossing). More generally, change the crossing at every jump at once: every entry in which the clock moves between
+after (`area_across_jump` for layer aggregates, `Curve.area_joinThrough` for a curve whose clock stands still in the crossing). More generally, change the crossing at every jump at once: every entry in which the clock moves between
 any two heights stays as it was (`agreeWhereMoves_of_links`). That is carry (page [9.2.5.9](../../README.md)) along the chain of links, so
 it holds for any number of jumps in one argument. The Lean file works one step function through: height 1 for 2 units of time, a jump
 to 5, then 3 units more, with area 1·2 + 5·3 = 17.
 
 **One height, one crossing.** If a single height jumps, go straight up, or overshoot and come back: every layer comes out the same
-(`Curve.record_eq_of_moves_only_in`). For a jump of v the layers are v, v²/2, v³/6 and so on, since each length multiplies the entry
+(`Curve.layerAggregates_eq_of_moves_only_in`). For a jump of v the layers are v, v²/2, v³/6 and so on, since each length multiplies the entry
 below it (`natCast_mul_entry_of_one_direction`).
 
 **Several heights jumping together leave a real choice.** The crossings have the same two ends, so any two of them differ by a
@@ -71,7 +71,7 @@ heights alone don't say.
 | The link | Face against itself, for a jump v | May it be cut? | Leaves uncovered |
 |---|---|---|---|
 | one step of v (`step`) | 0 | no | v², the whole corner (`unfilled_step`) |
-| a straight crossing (`Curve.segment`) | v²/2 | anywhere (`Curve.record_segment_add`) | nothing (`Curve.unfilled_record`) |
+| a straight crossing (`Curve.segment`) | v²/2 | anywhere (`Curve.layerAggregates_segment_add`) | nothing (`Curve.unfilled_layerAggregates`) |
 | any other crossing that is a curve | v²/2 | at any point of the crossing | nothing |
 
 What is left uncovered only adds along a chain, with no cross term (`unfilled_compose`). So a curve with jumps leaves uncovered
@@ -92,7 +92,7 @@ Its name and statement are unchanged.
 
 - As on page 9.2.5.9.1.1: fractions of any ordered field with whole numbers above every element, a top speed on each piece, and
   fraction places at fraction times.
-- `Curve.record_eq_of_moves_only_in` asks that directions can be told apart (`DecidableEq`).
+- `Curve.layerAggregates_eq_of_moves_only_in` asks that directions can be told apart (`DecidableEq`).
 - By hand only: cuts that straddle a jump. Nothing is checked only numerically.
 - Finitely many jumps. See Next steps for more.
 
@@ -124,7 +124,7 @@ arrangement of known mathematics, not new mathematics.
   same change would let in e^(−t) (page 9.2.5.9.1.1) and areas that are integrated again (page 9.2.5.9.1.2), which makes it the most
   useful next step.
 - **Cuts that straddle a jump**, in Lean.
-- **Jumps of the record itself.** A crossing may be any record, not only one that a path makes, so a jump could add area with no
+- **Jumps of the layer aggregates themselves.** A crossing may be any set of layer aggregates, not only one that a path makes, so a jump could add area with no
   length. The literature calls this a pure area jump.
 
 ## Sources

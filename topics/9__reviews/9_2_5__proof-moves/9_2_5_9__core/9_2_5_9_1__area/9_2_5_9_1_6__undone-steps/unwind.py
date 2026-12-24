@@ -1,4 +1,4 @@
-"""The proof of page 9.2.5.9.1.6 run as a program: unwind a chain whose record is rest, by trades and cancellations alone.
+"""The proof of page 9.2.5.9.1.6 run as a program: unwind a chain whose layer aggregates are those of rest, by trades and cancellations alone.
 A chain is a list of (step, mark), mark +1 taken and -1 undone. Every move made is tested to be one of the allowed ones."""
 from fractions import Fraction
 
@@ -69,7 +69,7 @@ def as_chain(edges):
 
 
 def unwind(K, chain):
-    """Returns every chain on the way to the empty one, or None if the record is not rest."""
+    """Returns every chain on the way to the empty one, or None if its layer aggregates are not those of rest."""
     if not chain: return [[]]
     walls, pts, edges = heights(K, chain)
     if pts[0] != pts[-1]: return None

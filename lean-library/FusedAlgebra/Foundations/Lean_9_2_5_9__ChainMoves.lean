@@ -19,9 +19,9 @@
                                                                             to one step from the first place to the last
 
   Most other facts about a chain's aggregate in the library are one of these with its settings filled in (a recipe). A few keep a
-  walk along the list of their own: the bridges to the older sums, the layers of a record (grow), and walks through corners.
+  walk along the list of their own: the bridges to the older sums, the layers of a walk (grow), and walks through corners.
   Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups, it would cover
-  records too.
+  layer aggregates too.
 
   Known mathematics, all of it: regroup is `List.prod_flatten` with `List.Perm.prod_eq`, carry is `List.rel_foldr` (a
   logical relation, or a submonoid of a product), collapse is the telescoping sum (`Finset.sum_range_sub`). What is
@@ -85,7 +85,7 @@ def ofTest (P : A → Prop) (identity : ¬ P e) (composition : ∀ a a', P (op a
   composition h h' := by rw [composition, h, h']
 
 /-- **The walk along a list, for any two operations**: a relation that composing keeps, true of every pair of links, is
-    true of the two aggregates. Carry, below, is this on a chain on dial k; the record of a walk (page 9.2.5.9.1)
+    true of the two aggregates. Carry, below, is this on a chain on dial k; the layer aggregates of a walk (page 9.2.5.9.1)
     composes by an operation that sees order, so it reads this form. Known: Mathlib `List.rel_foldr`. -/
 theorem fold (C : CompositionCompatibleRelation op e op' e') {α : Type} (f : α → A) (g : α → B) :
     ∀ xs : List α, (∀ x ∈ xs, C.rel (f x) (g x)) → C.rel (Chain.mk op e (xs.map f)).aggregate (Chain.mk op' e' (xs.map g)).aggregate

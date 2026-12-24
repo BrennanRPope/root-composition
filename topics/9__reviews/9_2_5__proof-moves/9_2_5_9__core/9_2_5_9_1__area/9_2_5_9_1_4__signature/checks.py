@@ -1,4 +1,4 @@
-"""What a layer record loses when steps may be undone (page 9.2.5.9.1.4, Next steps).
+"""What layer aggregates lose when steps may be undone (page 9.2.5.9.1.4, Next steps).
 
 A word is a chain of steps, each done (1 + v) or undone (the inverse of 1 + v), in the free algebra on two directions. Two
 words are joined when one turns into the other by these moves:
@@ -6,11 +6,11 @@ words are joined when one turns into the other by these moves:
   through 0   two neighbours along one line, done or undone, trade places;
   three tips  a, undo b, c becomes c, undo b, a when the tips of a, b, c lie on one straight line (and the same with done
               and undone swapped).
-The first two are the known losses. The check lists every word up to a length, works out each record up to a layer, and asks
-whether words with equal records are always joined. It is evidence on these steps and lengths, not a proof.
+The first two are the known losses. The check lists every word up to a length, works out each word's layer aggregates up to a layer, and asks
+whether words with equal layer aggregates are always joined. It is evidence on these steps and lengths, not a proof.
 
 Arithmetic is on whole numbers wrapped at a prime far above every number that comes up by hand. Wrapping or stopping at a layer
-could only make records look equal when they are not, so "nothing unexplained" doesn't rest on either.
+could only make layer aggregates look equal when they are not, so "nothing unexplained" doesn't rest on either.
 """
 from collections import defaultdict
 import numpy as np
@@ -94,9 +94,9 @@ if __name__ == "__main__":
         print(("PASS " if ok else "FAIL ") + name)
 
     n, records, joined, left = unexplained(EIGHT, 3, 6, three_tips=False)
-    check(f"without the three-tips move, {n} words of up to 3 steps leave {left} pairs with equal records unexplained", left > 0)
+    check(f"without the three-tips move, {n} words of up to 3 steps leave {left} pairs with equal layer aggregates unexplained", left > 0)
     for steps, length, layers in ((EIGHT, 3, 6), (EIGHT, 4, 6), (FIVE, 5, 7)):
         n, records, joined, left = unexplained(steps, length, layers)
-        check(f"{len(steps)} steps, words of up to {length}, layers to {layers}: {n} words, {records} records, "
+        check(f"{len(steps)} steps, words of up to {length}, layers to {layers}: {n} words, {records} sets of layer aggregates, "
               f"{joined} groups, {left} unexplained", left == 0 and records == joined)
     print(f"{good} of 4 checks pass")

@@ -130,7 +130,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_6__Motion` | 15 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction` | 86 | 4 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries` | 50 | 20 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord` | 67 | 11 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveAggregates` | 67 | 11 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges` | 12 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1_2__Recomposition` | 34 | 3 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1_3__Jumps` | 22 | 1 |
@@ -139,7 +139,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure` | 66 | 16 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps` | 51 | 9 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SteadyCurves` | 66 | 21 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord` | 38 | 5 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerAggregates` | 38 | 5 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1__Vectors` | 7 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves` | 14 | 5 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery` | 11 | 3 |

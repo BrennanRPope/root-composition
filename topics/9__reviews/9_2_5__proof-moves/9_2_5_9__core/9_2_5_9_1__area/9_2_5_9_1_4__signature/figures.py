@@ -1,4 +1,4 @@
-"""Page 9.2.5.9.1.4: the filling rule in every layer, and what a layer record pins down.
+"""Page 9.2.5.9.1.4: the filling rule in every layer, and what layer aggregates pin down.
 Run: python3 figures.py (writes figures/, 256 colours). Every number and claim drawn is worked out here first, on fractions."""
 import os
 from fractions import Fraction as Q
@@ -32,7 +32,7 @@ def sums(steps, word):
     return sums(steps[1:], word) + a * sums(steps[1:], word[1:])
 
 
-def same_record(a, b):
+def same_layer_aggregates(a, b):
     n = max(len(a), len(b)) + 1
     return all(sums(a, w) == sums(b, w) for m in range(1, n + 1) for w in product([(0,), (1,)], repeat=m))
 
@@ -74,15 +74,15 @@ fig.text(0.79, 0.14, "weight k on dial k, and 0 for a curve", ha="center", fonts
 fig.text(0.42, 0.14, "(across, up)  times  (back)  =  the sum of all five", ha="center", fontsize=12, color=GREY)
 save(fig, "ways-across.png")
 
-# 2. What a record forgets, and what it doesn't
+# 2. What layer aggregates forget, and what they don't
 U, V = (Q(2), Q(1)), (Q(1), Q(1, 2))
 A, B = (Q(0), Q(-1)), (Q(3, 2), Q(1, 2))
 base, swap, turn = [U, V, A, B], [V, U, A, B], [U, A, V, B]
-assert same_record(base, swap) and not same_record(base, turn)
+assert same_layer_aggregates(base, swap) and not same_layer_aggregates(base, turn)
 fig, axs = plt.subplots(1, 3, figsize=(14, 4.1))
 for ax, steps, title, note, ok in [(axs[0], base, "a walk", "two steps on one line, then two turns", None),
-                                   (axs[1], swap, "same layer record", "the two steps on one line trade places", True),
-                                   (axs[2], turn, "another layer record", "the short step moved past a turn", False)]:
+                                   (axs[1], swap, "same layer aggregates", "the two steps on one line trade places", True),
+                                   (axs[2], turn, "other layer aggregates", "the short step moved past a turn", False)]:
     x = y = 0.0
     for s in steps:
         nx, ny = x + float(s[0]), y + float(s[1])
@@ -104,7 +104,7 @@ slopes = readings(base, U)
 assert slopes[0] == 0 and readings(swap, U)[0] != 0 and readings(swap, U)[1] == 0
 cols = [BLUE, AMBER, GREEN, PURPLE]
 fig, axs = plt.subplots(1, 2, figsize=(13, 4.6), sharey=True)
-for ax, steps, title in [(axs[0], base, "the first walk"), (axs[1], swap, "the other walk, same layer record")]:
+for ax, steps, title in [(axs[0], base, "the first walk"), (axs[1], swap, "the other walk, same layer aggregates")]:
     ms, r = readings(steps, U), Q(1)
     pts = [r]
     for m in reversed(ms): r = m * r; pts.append(r)
@@ -122,4 +122,4 @@ for ax, steps, title in [(axs[0], base, "the first walk"), (axs[1], swap, "the o
     ax.set_title(title, fontsize=15, weight="bold", color=INK, pad=22); ax.set_xlim(-0.2, 5.3); ax.set_ylim(-0.15, 1.35); ax.axis("off")
     assert pts[0] == 0
 save(fig, "found-at-the-wall.png")
-print("ways across a 2 by 1 rectangle:", len(ways), "| three checks on records passed")
+print("ways across a 2 by 1 rectangle:", len(ways), "| three checks on layer aggregates passed")

@@ -69,7 +69,7 @@ for ax, n in zip(axs, [4, 8, 16]):
 fig.suptitle("Twice the steps, half the column: the corners vanish together", fontsize=16, weight="bold", color=INK, x=0.5, y=0.99)
 save(fig, "thinning.png")
 
-# 3. Composing two curves composes their records
+# 3. Composing two curves composes their layer aggregates
 fig, ax = plt.subplots(figsize=(11, 6.2))
 clean(ax, -4, 106, -16, 60)
 ts = [i / 200 for i in range(201)]
@@ -89,8 +89,8 @@ ax.text(-1, f(0) - 4, "a", fontsize=14, color=INK, ha="center"); ax.text(W, f(0)
 ax.text(27.2, f(0) + 2, "first area", fontsize=9.5, color=GREEN, ha="center", va="center", zorder=7)
 ax.text((bx + 1) / 2 * W, f(0) + (f(bx) - f(0)) / 2, "rise × width", fontsize=11.5, color=PURPLE, ha="center", va="center", zorder=7)
 ax.text(0.89 * W, f(bx) + 6, "second\narea", fontsize=11.5, color=BLUE, ha="center", va="center", zorder=7)
-ax.text(-3, 56, "Join two curves and their records compose", fontsize=17, weight="bold", color=INK, va="center")
-ax.text(66, 40, "record (a to c)\n   = record (a to b) ∘₁ record (b to c)", fontsize=12.5, color=INK, va="center", linespacing=1.6)
+ax.text(-3, 56, "Join two curves and their layer aggregates compose", fontsize=17, weight="bold", color=INK, va="center")
+ax.text(66, 40, "layer aggregates (a to c)\n   = (a to b) ∘₁ (b to c)", fontsize=12.5, color=INK, va="center", linespacing=1.6)
 ax.text(66, 22, "lengths add\nfaces add, plus one rectangle\nboxes add, plus two slabs", fontsize=12, color=GREY, va="center", linespacing=1.8)
 ax.text(-3, -10, "Areas are measured from the starting height. The rectangle is the cross term of the operation, so the split at b is exact.", fontsize=11, color=GREY, va="center")
 save(fig, "compose.png")

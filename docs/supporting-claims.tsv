@@ -641,20 +641,20 @@ K639	A product of n steps fills an n-dimensional box (iterated sums)	1
 K640	Summation by parts	1		
 K641	Elementary symmetric polynomials generate ∏(1 + q·aᵢ)	1		
 K642	A Riemann sum of a curve of bounded variation is within mesh times total variation of its integral	1		
-K643	A curve of bounded speed has one record of iterated integrals, and joining curves composes the records (path signature)	1		
+K643	A curve of bounded speed has one set of layer aggregates (iterated integrals), and joining curves composes them (path signature)	1		
 K644	The walks with given steps are one walk from 0 composed with a start, on any dial (constant of integration)	1		
-K645	Records that agree up to layer n differ by a record that is zero up to layer n (kernel of the truncated signature)	1		
+K645	Layer aggregates that agree up to layer n differ by a set that is zero up to layer n (kernel of the truncated signature)	1		
 K646	Discrete Poincaré lemma on a grid, on any dial	1		
-K647	A curve with jumps has one record once each crossing is given, and its area doesn't depend on the crossing (signature with path functions)	1		
+K647	A curve with jumps has one set of layer aggregates once each crossing is given, and its area doesn't depend on the crossing (signature with path functions)	1		
 K648	A length times an entry is the sum of the entries with that letter inserted (shuffle relation with one letter)	1		
 K649	Records join as vectors only on dial 0; two lengths and a face join as the Heisenberg group on every dial	1		
-K650	The product of any two entries of a layer record is the sum over interleavings, with weight k on dial k and 0 for a curve, once products of directions are letters too (quasi-shuffle and shuffle identities)	1		
-K651	Two chains of steps have the same layer record exactly when their nonzero steps differ by swaps of neighbours along one line	1		
+K650	The product of any two entries of a walk's layer aggregates is the sum over interleavings, with weight k on dial k and 0 for a curve, once products of directions are letters too (quasi-shuffle and shuffle identities)	1		
+K651	Two chains of steps have the same layer aggregates exactly when their nonzero steps differ by swaps of neighbours along one line	1		
 K652	An aggregate is the sum of the sizes of all the pieces a chain builds (subset expansion, for any operation a + b + cross term)	1		
 K653	The structures that chains build are free on their steps under join (unique factorization)	1		
 K654	The pieces at a coarse cut split into exactly the pieces at a finer one	1		
 K655	Mirroring sizes into signed numbers turns the operation on any dial into a composition where a negative is an undo (certainty-factor combination on dial -1)	1		
 K656	The sign-symmetric extension of the operation from numbers at least 0 is unique	1		
-K657	Two chains of steps, some undone, have the same layer record exactly when one chain folds down to both by dropping steps of nothing, cancelling a step against its undo, and trading the outer two of three steps whose tips are collinear	1		
+K657	Two chains of steps, some undone, have the same layer aggregates exactly when one chain folds down to both by dropping steps of nothing, cancelling a step against its undo, and trading the outer two of three steps whose tips are collinear	1		
 K658	When every step is taken in two strides, the outer two of three steps, the middle one undone, change places without a trace only if two of the steps are equal or all three lie along one line through the start	1		
-K659	A curve that never stops and turns gently has an entry of its layer record visibly above zero, at a word of equal pairs, so its layer record is not that of rest	1		
+K659	A curve that never stops and turns gently has an entry of its layer aggregates visibly above zero, at a word of equal pairs, so its layer aggregates are not those of rest	1		

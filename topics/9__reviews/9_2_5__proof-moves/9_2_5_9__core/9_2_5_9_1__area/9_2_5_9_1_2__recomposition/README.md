@@ -2,7 +2,7 @@
 
 **Tree [9.2.5.9.1.2-W](../../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.9 The core › 9.2.5.9.1 Area · Lean: `Lean_9_2_5_9_1_2__Recomposition.lean`
 
-> **Names:** some words on this page (record, start, stop, join, height, loop) also mean something else in standard math,
+> **Names:** some words on this page (aggregate, start, stop, join, height, loop) also mean something else in standard math,
 > physics or computing. [NAMING-COLLISIONS.md](../../../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 ## What this is
@@ -15,15 +15,15 @@ volume as layers of a composition](../README.md). Lean:
 
 ## The answer
 
-**An integral is every walk that has the given steps.** What you still have to choose is what the record doesn't hold:
+**An integral is every walk that has the given steps.** What you still have to choose is what the layer aggregates don't hold:
 
-| What was recorded | What is left open | Shape of the unknown | Lean |
+| What was kept | What is left open | Shape of the unknown | Lean |
 |---|---|---|---|
 | every step, and the start | nothing | one walk | `isRecomposition_iff`, `stop_placedThroughCorners` |
 | every step, not the start | the start | "plus C"; on dial k, "∘ₖ C" | `isRecomposition_iff` |
 | the steps, not their order | the area | a cross product for each swap | `swap_neighbouring_steps` |
 | the lengths, not the area | the area | a closed loop, of any size | `lengths_leave_area_free` |
-| everything up to layer n | layer n + 1 | plus C, one number for each word | `agree_up_to_layer_iff`, `first_unrecorded_layer` |
+| everything up to layer n | layer n + 1 | plus C, one number for each word | `agree_up_to_layer_iff`, `first_layer_not_kept` |
 | nothing about a direction | the whole direction | one number for the start and one for each step | `entry_addDirection` |
 | only a rule for that direction's steps | its start | "plus C" again | `area_as_new_direction` |
 
@@ -47,23 +47,23 @@ Walk with steps d on dial k: each place is the last one with a step composed in.
 - **A place at the wall hides the step.** Every step leaves it where it is, so the places don't say what the step was
   (`isHeight_at_wall`).
 
-Away from the wall, any one known place settles the start (`IsRecomposition.start_eq_of_place_eq`). Layer records have an undo on
-every dial (`compose_undo`), so composing the steps' undo at the end of a chain of records always gives back its start: for them
+Away from the wall, any one known place settles the start (`IsRecomposition.start_eq_of_place_eq`). Layer aggregates have an undo on
+every dial (`compose_undo`), so composing the steps' undo at the end of a chain of layer aggregates always gives back its start: for them
 there is no wall.
 
 ## Where the start lives
 
-A record holds steps, so it can't say where the walk began. The start is *a step from zero*, and that gives it two uses.
+Layer aggregates total steps, so they can't say where the walk began. The start is *a step from zero*, and that gives it two uses.
 
-- **Composed in**, as the first step (`PlacedRecord.fromZero`): lengths become places, and areas reach down to the axis. The
+- **Composed in**, as the first step (`PlacedAggregates.fromZero`): lengths become places, and areas reach down to the axis. The
   separate "start height × width" term on page [9.2.5.9.1.1](../9_2_5_9_1_1__curved-edges/README.md) disappears
   (`face_fromZero`, `Curve.area_under_equal_face_from_zero`).
-- **Kept beside**, as a field (`PlacedRecord.start`): two walks join when the second starts where the first stops. The first start
-  is kept and the second is dropped, because it is already known (`PlacedRecord.join`).
+- **Kept beside**, as a field (`PlacedAggregates.start`): two walks join when the second starts where the first stops. The first start
+  is kept and the second is dropped, because it is already known (`PlacedAggregates.join`).
 
-Both are needed. **Once composed in, the start can't be read back**: in one direction, start 2 and step 3 leave the same record as
+Both are needed. **Once composed in, the start can't be read back**: in one direction, start 2 and step 3 leave the same layer aggregates as
 start 3 and step 2 (`fromZero_forgets_start`). And composing two walks that both had their start composed in counts the second
-start twice (`length_compose_fromZero`). So the record itself is unchanged, and the pair (start, record) is the new object.
+start twice (`length_compose_fromZero`). So the layer aggregates themselves are unchanged, and the pair (start, layer aggregates) is the new object.
 
 ## Slope and area are one composition
 
@@ -83,13 +83,13 @@ no error. So an area is a *place in a new direction*, and the "plus C" is where 
 
 **As the steps shrink**, the same statements hold on a curve with a top speed:
 
-- the start and the record give back the end, exactly (`Curve.stop_placed`);
+- the start and the layer aggregates give back the end, exactly (`Curve.stop_placed`);
 - over a window, the area grows by height × width, and a remainder of at most (speed × width)²
   (`Curve.area_from_zero_grows_by_height_over_window`), so the slope closes on the height;
 - two curves that climb like the same height, up to the square of the step, differ only by their start
   (`climbs_equal_of_same_slope`). One staircase under the height stands close to both climbs, so nothing is asked of the height itself.
 
-## What was not recorded
+## What was not kept
 
 ![Three unknowns: a closed loop added at the end of a walk, the parallelogram between two orders of the same steps, and many heights over one known walk](figures/not-recorded.png)
 
@@ -97,7 +97,7 @@ no error. So an area is a *place in a new direction*, and the "plus C" is where 
 in layer n + 1 that something is simply added. So there is a "plus C" at every layer. For lengths alone, C is a closed loop: it
 goes nowhere, and it can hold any area.
 
-**A direction.** Give a walk any extra direction, with any start and any steps, and the old record doesn't change. So a direction
+**A direction.** Give a walk any extra direction, with any start and any steps, and the old aggregates don't change. So a direction
 nobody has seen is as unknown as it can be: one number for each step. One rule for its steps brings that back to one number.
 
 **Two directions of steps.** Given steps to the right and steps up over a grid, there is a height with those steps, from every
@@ -110,7 +110,7 @@ only freedom (`IsHeight.eq_of_start_eq`). If one cell disagrees, no height fits 
 
 ## What didn't work first
 
-- **The start as a field of the record itself.** Composing it in gives the right areas, but it can't be read back and it doubles
+- **The start as a field of the layer aggregates themselves.** Composing it in gives the right areas, but it can't be read back and it doubles
   when two walks are joined. That is what led to keeping it beside.
 - **"The start is the only freedom", said without conditions.** It is right for known steps. It fails for unrecorded order,
   layers and directions, and each failure has a shape of its own, which turned out to be the more useful answer.
@@ -127,16 +127,16 @@ It now reads collapse, with its name and statement unchanged.
 - `start_eq_of_place_eq` and `closes_round_cell` ask for an undo as data.
 - The curve statements ask for a top speed and for places that are fractions at fraction times.
 - Loops of any size are shown for the area layer. Which numbers a walk can reach in higher layers is not shown: there, C is a
-  record, not yet a walk.
+  set of layer aggregates, not yet a walk.
 - By hand only: the gap between two starts, and the hole count under Next steps. Nothing is checked only numerically.
 
 ## Known vs new
 
 - **Known: all the mathematics.** Telescoping and the discrete fundamental theorem of calculus; the constant of integration; the
-  general solution of a first-order linear recurrence; the action groupoid (places, and records that move them); the kernel of the
+  general solution of a first-order linear recurrence; the action groupoid (places, and layer aggregates that move them); the kernel of the
   truncated signature; the discrete Poincaré lemma.
 - **Ours:** one statement for any dial with the wall included; the start as a step from zero; and one table that reads the
-  unknown in an integral as whatever the record left out, layer by layer. An arrangement of known mathematics, not new
+  unknown in an integral as whatever the layer aggregates left out, layer by layer. An arrangement of known mathematics, not new
   mathematics.
 
 ## Next steps

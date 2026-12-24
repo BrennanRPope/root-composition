@@ -17,11 +17,11 @@
   the route, as carry and collapse on the chain of steps, in core Lean with no real numbers and no choice.
 -/
 
-import FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerAggregates
 
 namespace Moves.Layers
 
-open CircleOp.E Lean.Grind LayerRecord
+open CircleOp.E Lean.Grind LayerAggregates
 
 section Corners
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
@@ -138,7 +138,7 @@ theorem areas_beside_curve_fill_rectangle_within (P : Nat → ι → α) (i j : 
       (P m i - P 0 i) * (P m j - P 0 j)
         - (rsum (fun t => (P t i - P 0 i) * (P (t + 1) j - P t j)) m + rsum (fun t => (P t j - P 0 j) * (P (t + 1) i - P t i)) m)
         ≤ w * (V m - V 0) := by
-  have f := areas_beside_chainThroughCorners_fill_rectangle P i j m
+  have f := areas_beside_layerAggregatesThroughCorners_fill_rectangle P i j m
   have c := yield_corner_sum_within_widest_step_times_total_rise
     (c := fun t => (P (t + 1) i - P t i) * (P (t + 1) j - P t j)) (x := fun t => P t j)
     (fun t ht => (hx t ht).2) hV.rises fun t ht => by
@@ -150,9 +150,9 @@ theorem areas_beside_curve_fill_rectangle_within (P : Nat → ι → α) (i j : 
     jump against itself is 0 the first way and k·v² the second. So a rising curve alone does not fix every layer: a corner
     is small only when one of its two directions takes small steps there, and against itself a jump never does. -/
 theorem face_of_jump_depends_on_cut (k v : α) :
-    (chainOfSteps k [fun _ : Unit => 2 * v]).length () = (chainOfSteps k [fun _ : Unit => v, fun _ => v]).length () ∧
-      (chainOfSteps k [fun _ : Unit => 2 * v]).face () () = 0 ∧
-      (chainOfSteps k [fun _ : Unit => v, fun _ => v]).face () () = k * (v * v) := by
+    (layerAggregatesOfSteps k [fun _ : Unit => 2 * v]).length () = (layerAggregatesOfSteps k [fun _ : Unit => v, fun _ => v]).length () ∧
+      (layerAggregatesOfSteps k [fun _ : Unit => 2 * v]).face () () = 0 ∧
+      (layerAggregatesOfSteps k [fun _ : Unit => v, fun _ => v]).face () () = k * (v * v) := by
   refine ⟨?_, ?_, face_of_two_steps k _ _ () ()⟩
   · show 2 * v + 0 + k * (0 * 0 + 2 * v * 0) = v + (v + 0 + k * (0 * 0 + v * 0)) + k * (0 * (v + 0 + k * (0 * 0 + v * 0)) + v * (0 + 0 + k * (0 * 0)))
     constructive_ring

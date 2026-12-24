@@ -1,5 +1,5 @@
-PASS without the three-tips move, 4369 words of up to 3 steps leave 36 pairs with equal records unexplained
-PASS 8 steps, words of up to 3, layers to 6: 4369 words, 3457 records, 3457 groups, 0 unexplained
-PASS 8 steps, words of up to 4, layers to 6: 69905 words, 48665 records, 48665 groups, 0 unexplained
-PASS 5 steps, words of up to 5, layers to 7: 111111 words, 60013 records, 60013 groups, 0 unexplained
+PASS without the three-tips move, 4369 words of up to 3 steps leave 36 pairs with equal layer aggregates unexplained
+PASS 8 steps, words of up to 3, layers to 6: 4369 words, 3457 sets of layer aggregates, 3457 groups, 0 unexplained
+PASS 8 steps, words of up to 4, layers to 6: 69905 words, 48665 sets of layer aggregates, 48665 groups, 0 unexplained
+PASS 5 steps, words of up to 5, layers to 7: 111111 words, 60013 sets of layer aggregates, 60013 groups, 0 unexplained
 4 of 4 checks pass

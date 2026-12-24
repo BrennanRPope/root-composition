@@ -2,12 +2,12 @@
 
 **Tree [9.2.5.9.1.5-W](../../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.9 The core › 9.2.5.9.1 Area · Lean: `Lean_9_2_5_9_1_5__FullStructure.lean`
 
-> **Names:** some words on this page (piece, side, join, dimension, size, inside, record) also mean something else in standard math,
+> **Names:** some words on this page (piece, side, join, dimension, size, inside, log, record) also mean something else in standard math,
 > physics or computing. [NAMING-COLLISIONS.md](../../../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 ## What this is
 
-A chain's aggregate is one number, and its [layer record](../README.md) is one sum for each order of directions. This page keeps
+A chain's aggregate is one number, and its [layer aggregates](../README.md) are one sum for each order of directions. This page keeps
 what both are sums of: every length, rectangle, box and so on that the steps build, each one apart. Status: working; built and
 checked, with no `sorry`, no axiom of choice and no real numbers. It changes no axiom, and every name is provisional. Parent:
 [9.2.5.9.1 Area and volume as layers of a composition](../README.md). Lean:
@@ -45,9 +45,9 @@ inside the cross term, so every dial is one case, and there is one induction, ca
 | Add up | and you get | Lean |
 |---|---|---|
 | nothing | the pieces | `fullStructure` |
-| the pieces with the same order of directions | an entry of the layer record | `entry_chainOfSteps_eq_sum_of_pieces` |
+| the pieces with the same order of directions | an entry of the layer aggregates | `entry_layerAggregatesOfSteps_eq_sum_of_pieces` |
 | the pieces of one dimension | kⁿ times an elementary symmetric polynomial | `sum_of_dimension_eq_esymm` |
-| all of them, as records | the layer record | `chainOfSteps_eq_sum_of_pieces` |
+| all of them, each as layer aggregates | the layer aggregates | `layerAggregatesOfSteps_eq_sum_of_pieces` |
 | all of them, as numbers | the chain's aggregate | `aggregate_on_dial_eq_sum_of_pieces` |
 
 Steps 2, 3 and 5 on dial 1: lengths 10, rectangles 31, box 30, and 71 in all, which is 2 ∘ 3 ∘ 5. The levels add up to the whole by
@@ -73,10 +73,36 @@ built (`fullStructure_take`). For steps a, then b, then c, what b builds alone i
 
 ![A block growing in three stages, then the finished block with an earlier moment and a later stretch picked out](figures/over-time.png)
 
-In computing, a log that only grows and is replayed to get the current state is called *event sourcing*. Here each step is an
-event, and its entry holds what it built. Two words differ. There, *aggregate* names the thing that owns the log, and a value
-replayed from it is a *projection*; here an aggregate is that replayed value. And joining two logs there is appending; here the later
-entries also gain the pieces they make with the earlier part.
+## Four words: log, structure, record, layer aggregates
+
+| Word | What it is | In Lean |
+|---|---|---|
+| **log** | the steps in the order they were taken. Nothing is erased, and an undo is one more entry | a list of steps; with undos, a list of `SignedStep`s |
+| **structure** | what replaying the log builds, with every line, plane and volume a piece of its own | `fullStructure` |
+| **record** | the structure frozen at one step of the log, and compared by its values | `(fullStructure l).take (2 ^ m - 1)` after m steps (`fullStructure_take`) |
+| **layer aggregates** | the totals: one for each order of directions, so right then up and up then right are two totals | `layerAggregatesOfSteps` |
+
+A record needs no object of its own in Lean, because any moment is already the front of the finished structure.
+
+**The log and the chain.** A chain is links together with the operation that composes them. A log is only the list of entries. Give
+its entries an operation and it is a chain: `join` gives the structure, and composing layer by layer gives the layer aggregates.
+
+**When do two records match?** Exactly when the same steps were taken in the same order.
+
+- *The same steps always match, wherever in the log they stand.* `fullStructure_window` takes out what one stretch builds alone, and
+  that depends on nothing outside the stretch. So two stretches from different parts of one log can match.
+- *Nothing else matches.* Equal structures come from equal logs (`fullStructure_injective`). An undo is an entry like any other here,
+  so a step taken and undone leaves its own mark.
+- *Totals can match when records don't.* Trading two steps around an undone one, or taking a step and undoing it, goes unseen in the
+  layer aggregates only (page [9.2.5.9.1.6](../9_2_5_9_1_6__undone-steps/README.md)).
+
+**Aggregate or layer aggregates?** A chain of numbers has one aggregate. A chain of steps with directions has one total for each order
+of directions, and those together are its layer aggregates. They are also an aggregate, of the chain whose links are single steps.
+
+In computing, a log that is replayed to get the current state is called *event sourcing*, and a frozen state is a *snapshot*. Two
+words differ. There, *aggregate* names the thing that owns the log, and a value replayed from it is a *projection*; here an aggregate
+is that replayed value. And joining two logs there is appending; here the later entries also gain the pieces they make with the
+earlier part.
 
 ## Taking a join apart
 
@@ -88,27 +114,27 @@ entries also gain the pieces they make with the earlier part.
 what the first m steps and the rest build, for some m (`split_of_fullStructure`). So there are n + 1 ways apart, and single steps
 are the parts that can't be split.
 
-Composing layer records gives no such hint. Among all records every one is a part of every other, because records have an undo
-(`exists_compose_eq`). A record known to come from a chain of steps does say more, because that chain can nearly be read back from it
+Composing layer aggregates gives no such hint. Among all possible sets of them every one is a part of every other, because they have an undo
+(`exists_compose_eq`). Layer aggregates known to come from a chain of steps do say more, because that chain can nearly be read back from them
 (next paragraph). The pieces show every cut directly.
 
 **What the sums forget.** The structure gives back every step, in order (`links_fullStructure`), so it and the list of steps settle each
-other. The layer record, on a dial with an inverse, loses exactly two things: steps of nothing, and the order of neighbouring steps
-along one line (page [9.2.5.9.1.4](../9_2_5_9_1_4__signature/README.md), over a field where equality can be decided). On dial 0 it
-keeps only lengths. So where two pieces land in one entry, the other entries still tell them apart:
+other. The layer aggregates, on a dial with an inverse, lose exactly two things: steps of nothing, and the order of neighbouring steps
+along one line (page [9.2.5.9.1.4](../9_2_5_9_1_4__signature/README.md), over a field where equality can be decided). On dial 0 they
+keep only lengths. So where two pieces land in one entry, the other entries still tell them apart:
 
 ![The walk 2 right, 3 up, 5 right. The entry for right holds both 2 and 5; every other entry holds one piece](figures/folding.png)
 
-**The structure is itself a layer record**, that of a walk in which every step has a direction of its own. Name each step by its
+**The structure is itself a set of layer aggregates**, those of a walk in which every step has a direction of its own. Name each step by its
 place in the chain, and each entry is 1 for a piece and 0 otherwise. If two steps share a name, the entry counts how many pieces have
-those sides (`entry_of_own_directions_counts_pieces`). The layer record of the actual walk folds together the axes that share a direction.
+those sides (`entry_of_own_directions_counts_pieces`). The layer aggregates of the actual walk fold together the axes that share a direction.
 
 ## A curve
 
 A curve has no smallest step, so it has no last piece. What it does have:
 
-- **A full structure for every cut**, whose steps are the records of the parts. Its pieces add up to the curve's record exactly,
-  however coarse the cut (`Curve.sum_over_pieces_of_cut_eq_record`). There is no error to bound.
+- **A full structure for every cut**, whose steps are the layer aggregates of the parts. Its pieces add up to the curve's layer aggregates exactly,
+  however coarse the cut (`Curve.sum_over_pieces_of_cut_eq_layerAggregates`). There is no error to bound.
 - **One system.** Cut finer, and each piece splits into the finer pieces inside it. None is lost, none is new
   (`fullStructure_flatten_perm`), and its size is their sum (`size_eq_sum_inside`). On dial 1, a side made of 2 and then 3 is
   2 ∘ 3 = 11, and a rectangle of that side by 5 is 55 = 10 + 15 + 30: two finer rectangles and a box.
@@ -125,13 +151,13 @@ which so far adds up over boxes.
 - **Second try: the cube's corners.** `CircleOp.groups` already lists every choice of steps, and the sizes add up as they should. But
   its order puts later steps' pieces among the earlier ones, so an earlier moment isn't a front part of the list. Listing pieces as they
   are built fixes that, and `join` then groups exactly, order included (`join_assoc`).
-- **Numbers, then records, then one proof.** Both sums obey the same rule because both operations are a + b + (cross term). Stating
+- **Numbers, then layer aggregates, then one proof.** Both sums obey the same rule because both operations are a + b + (cross term). Stating
   it for that shape gave one proof for both, and for every dial.
 
 ## Assumptions
 
 - Sums over pieces ask for a commutative addition with a 0 and an associative cross term that spreads over it. For numbers and
-  records on dial k that is any commutative semiring. `exists_compose_eq` asks for subtraction.
+  layer aggregates on dial k that is any commutative semiring. `exists_compose_eq` asks for subtraction.
 - The part on curves takes over the assumptions of page [9.2.5.9.1.1](../9_2_5_9_1_1__curved-edges/README.md).
 - "Rectangle" and "box" are sizes with sides at right angles, one axis for each step. In a walk where steps share directions they are
   not shapes in the plane of the walk.
@@ -152,7 +178,7 @@ which so far adds up over boxes.
 
 **Ours:** the arrangement. The operation is run on the pieces themselves, so every aggregate in the library, on every dial, is a
 reading of one structure; one statement sweeps each dimension into the next; a stretch of time and an undone join are read off the
-finished list; and a curve's record is the exact sum over pieces of any cut. We found no source that sets it out this way, and each
+finished list; and a curve's layer aggregates are the exact sum over pieces of any cut. We found no source that sets it out this way, and each
 step of it is elementary. An arrangement of known mathematics, not new mathematics.
 
 ## Next steps
@@ -160,9 +186,9 @@ step of it is elementary. An arrangement of known mathematics, not new mathemati
 - **A curve's structure as one object**, as described above. This is the lead most worth following: it would hold the area and
   volume of a curve before anything is added up.
 - **Pieces with a sign.** Nothing joins to a structure to give back nothing, because pieces only accumulate. Let pieces count
-  negatively and there would be an undo, as records have one. The known form is the group of series with letters that don't commute.
+  negatively and there would be an undo, as layer aggregates have one. The known form is the group of series with letters that don't commute.
 - **Fewer proofs.** The layered form of an aggregate (`yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials`), the sum over
-  corners (`one_add_foldCirc_eq_corners`) and the iterated sum in the layer record could each be read off this page's theorem.
+  corners (`one_add_foldCirc_eq_corners`) and the iterated sum in the layer aggregates could each be read off this page's theorem.
 
 ## Sources
 
