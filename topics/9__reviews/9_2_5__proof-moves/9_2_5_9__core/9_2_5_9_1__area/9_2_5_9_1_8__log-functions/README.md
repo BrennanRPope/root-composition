@@ -10,7 +10,7 @@
 The [log](../9_2_5_9_1_5__full-structure/README.md) is the list of steps in the order they were taken, with an undo as one more entry.
 That is also how an event log works in software, and Apache Kafka is the best-known system built on one. This page sets Kafka's
 operations beside what the library already has, and adds the one that was missing: **compaction**, which shortens a log and provably
-keeps every total. Status: working; the statements are written in Lean and wait for their first build, and every claim is also checked by
+keeps every total. Status: working; proved in Lean, with no axiom of choice, and also checked with numbers by
 [`checks.py`](checks.py). It changes no axiom, and every new name is provisional. Parent:
 [9.2.5.9.1 Area and volume as layers of a composition](../README.md). Lean:
 [`Lean_9_2_5_9_1_8__LogFunctions.lean`](../../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_9_1_8__LogFunctions.lean).
