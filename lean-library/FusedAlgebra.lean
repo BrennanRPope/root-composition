@@ -19,6 +19,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_9_1_4__WhatTheLayersPinDown
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SteadyCurves
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1_7__SameCurve
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Lean_0_1_2__Cube

@@ -4,7 +4,7 @@ from fractions import Fraction as Fr
 from itertools import product
 from math import exp, log, cos, sin, pi, sqrt
 import random
-from needle import needle, bend, loop, out_and_back, corner
+from needle import needle, bend, loop, out_and_back, corner, there_and_back, by_clock
 random.seed(7)
 ok = 0
 def check(name, cond, note=""):
@@ -109,4 +109,44 @@ def chain(N, T, slope, lam):
     return float(y0), min(q), kd/float(d)
 for N in (40, 160, 640):
     y, m, k = chain(N, 2, Fr(2), Fr(8)); check(f"chain of {N} steps", m >= 0 and y > 1+8*(8-2*k)*4/2*0.5, f"reading {y:.4g}, turning {k:.3f}")
+
+# 6. Same layer aggregates, same curve: the steps of the Lean proof, on examples
+dot = lambda p, q: sum(a*b for a, b in zip(p, q))
+def carry(steps, w):
+    y, Z = Fr(1), (Fr(0), Fr(0))
+    for v in steps: y, Z = y + w*dot(v, Z), (Z[0] + y*v[0], Z[1] + y*v[1])
+    return y, Z
+some = lambda n, d=9: [(Fr(random.randint(-d, d), 7), Fr(random.randint(-d, d), 7)) for _ in range(n)]
+good = True
+for _ in range(300):
+    a, b, w = some(5), some(4), Fr(random.randint(-9, 9), 4)
+    x, y = carry(a, w), carry(b, w); back = a + [(-p, -q) for p, q in reversed(b)]
+    good &= carry(back, w)[0] == x[0]*y[0] - w*dot(x[1], y[1])
+check("exact: the reading of there and back is the pairing of the two readings, at strengths of either sign", good)
+good = True
+for _ in range(300):
+    v = some(6); tot = tuple(sum(c) for c in zip(*v))
+    first = (carry(v, Fr(1, 10**9))[0] - 1)*10**9
+    good &= abs(2*first - (dot(tot, tot) - sum(dot(p, p) for p in v))) < Fr(1, 10**4)
+check("the first layer is half the square of how far a walk got, less half the squares of its steps", good)
+good = True
+for _ in range(2000):
+    A, B, C = (tuple(random.uniform(-1, 1) for _ in range(2)) for _ in range(3))
+    if max(dot(A, A), dot(B, B), dot(C, C)) >= 1: continue
+    good &= 1 - dot(A, B) <= 2*((1 - dot(A, C)) + (1 - dot(B, C))) + 1e-12
+check("four points: two needles that both pair small with a third pair small with each other", good)
+def weights(n):
+    c = [1] + [0]*(n + 2)
+    for _ in range(n): c = [2*c[0] + 2*c[1]] + [c[k-1] + 2*c[k] + c[k+1] for k in range(1, n + 2)] + [0]
+    return c
+good = True
+for n in (1, 2, 5, 12):
+    c = weights(n); q = [Fr(random.randint(-9, 9), 5) for _ in range(2*n)]; p = lambda x: sum(a*x**i for i, a in enumerate(q))
+    good &= c[0]*p(0) == -sum((-1)**k*c[k]*(p(Fr(k, 3)) + p(Fr(-k, 3))) for k in range(1, n + 1)) and max(c) == c[0]
+check("exact: a polynomial with 2n coefficients is settled at 0 by the n places on either side, with shares at most 1", good)
+one, two = by_clock(bend, 3.0, lambda x: 3*x), by_clock(bend, 3.0, lambda x: 3*x*(1 + x)/2)
+other = by_clock(lambda t: tuple(-c if k else c for k, c in enumerate(bend(t))), 3.0, lambda x: 3*x)
+same = [there_and_back(one, two, w) for w in (-9, -4, -1, 1, 4, 9)]; far = [there_and_back(one, other, w) for w in (-9, -4, -1, 1, 4, 9)]
+check("there and back along one curve by two clocks reads as rest at every strength", all(abs(x - 1) < 1e-2 for x in same), "largest gap %.1e" % max(abs(x - 1) for x in same))
+check("there and back along two different curves grows with the strength, and stays within 1 below 0", far[-1] > 100 and all(abs(x) <= 1 + 1e-9 for x in far[:3]), ", ".join(f"{x:.3g}" for x in far))
 print(f"ok ({ok} pass)")

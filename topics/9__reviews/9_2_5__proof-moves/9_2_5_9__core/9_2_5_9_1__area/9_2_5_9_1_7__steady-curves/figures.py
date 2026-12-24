@@ -1,14 +1,14 @@
 """Page 9.2.5.9.1.7: a curve that never stops is never read as rest.
 Run: python3 figures.py (writes figures/, 256 colours). Needles and readings are worked out by needle.py."""
 import os
-from math import exp
+from math import exp, cos, sin
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small
-from needle import needle, bend, loop, out_and_back, corner
+from needle import needle, bend, loop, out_and_back, corner, there_and_back, by_clock
 
 here = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.join(here, "figures"), exist_ok=True)
@@ -105,3 +105,30 @@ r.set_xlabel("strength of the reading", fontsize=11); r.set_ylabel("logarithm of
 for s in ("top", "right"): r.spines[s].set_visible(False)
 r.set_title("One reading grows with the length,\nthe other stays at rest", fontsize=13, loc="left")
 save(fig, "loop-or-back.png")
+
+# 4. There and back: one curve by two clocks, or two curves
+fig, (l, r) = plt.subplots(1, 2, figsize=(12, 4.8), gridspec_kw=dict(width_ratios=(1, 1.2)))
+first = lambda t: bend(t); second = lambda t: (cos(1.5 * sin(t) - .9 * sin(t) ** 2), sin(1.5 * sin(t) - .9 * sin(t) ** 2))
+
+
+def places(u, T, n=1200):
+    p = [(0.0, 0.0)]
+    for i in range(n): v = u((i + .5) * T / n); p.append((p[-1][0] + v[0] * T / n, p[-1][1] + v[1] * T / n))
+    return p
+
+
+for u, col, name in ((first, BLUE, "the first curve"), (second, AMBER, "a different curve")):
+    p = places(u, 3.0); l.plot(*zip(*p), color=col, lw=3, label=name)
+    q, e = p[400], p[402]; arrow(l, q, e, col, size=22); l.plot(*p[-1], "o", color=col, ms=8, zorder=6)
+l.plot(0, 0, "o", color=INK, ms=8, zorder=6); l.text(0, -.12, "start", ha="center", fontsize=11)
+l.set_aspect("equal"); bare(l); l.legend(frameon=False, fontsize=11, loc="lower right"); l.set_title("Walk along one curve,\nthen back along the other", fontsize=13, loc="left")
+one = by_clock(first, 3.0, lambda x: 3 * x, 1500); clock = by_clock(first, 3.0, lambda x: 3 * x * (1 + x) / 2, 1500); other = by_clock(second, 3.0, lambda x: 3 * x, 1500)
+ws = [-20 + .5 * i for i in range(61)]
+r.plot(ws, [there_and_back(one, other, w, 1500) for w in ws], color=AMBER, lw=2.8, label="a different curve")
+r.plot(ws, [there_and_back(one, clock, w, 1500) for w in ws], color=BLUE, lw=2.8, label="the same curve, another clock")
+r.axvline(0, color=PALE, lw=1.4, zorder=0); r.set_ylim(-1.5, 12)
+r.text(-19.5, 2.2, "below 0 every\nreading only turns", color=GREY, fontsize=11, va="bottom"); r.text(1.9, 6.0, "above 0 a reading\ngrows, unless there\nand back is rest", color=GREY, fontsize=11, va="bottom")
+r.set_xlabel("square of the strength", fontsize=11); r.set_ylabel("reading of there and back", fontsize=11); r.legend(frameon=False, fontsize=10.5, loc="upper left")
+for s in ("top", "right"): r.spines[s].set_visible(False)
+r.set_title("Bounded on both sides means it never leaves 1", fontsize=13, loc="left")
+save(fig, "there-and-back.png")
