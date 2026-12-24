@@ -1,0 +1,14 @@
+PASS A1 happened before = both light readings rise
+PASS A2 partial order: each event with itself, passed on, no loops
+PASS B1 every frame below c keeps happened before, both ways
+PASS B2 no message possible: the written-down frame sees the other order
+PASS B3 concurrent pairs (1963): some frame sees them at one moment
+PASS C1 of 625 straight maps, only side stretches and their mirrors keep the corner (8)
+PASS C2 two frames in a row: Einstein's rule for speeds, the operation for names, still below c
+PASS D1 the kinked map keeps happened before both ways
+PASS D2 the kinked map is not the same everywhere
+PASS D3 a plain stretch keeps happened before
+PASS E1 a log's order sits inside the order of signals
+PASS E2 and can be smaller (1005 pairs a signal could order that the logs did not)
+PASS E3 every frame's now is a consistent cut, for signals and for logs
+13/13 pass
