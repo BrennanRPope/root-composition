@@ -44,21 +44,21 @@ variable {R : Type} [CommSemiring R] {k : R} {d g h : Nat → R} {m : Nat}
     (dial 0); a solution of a first-order linear recurrence (any dial); a running total (SQL). -/
 def IsRecomposition (k : R) (d g : Nat → R) (m : Nat) : Prop := ∀ i, i < m → circK k (d i) (g i) = g (i + 1)
 
-/-- **recomposeFrom**: the walk with steps d that starts at C, C ∘ₖ (the chain of the first i steps). -/
-def recomposeFrom (k : R) (d : Nat → R) (C : R) (i : Nat) : R := circK k C (chain k ((List.range i).map d))
+/-- **recomposeFrom**: the walk with steps d that starts at C, C ∘ₖ (the aggregate of the first i steps). -/
+def recomposeFrom (k : R) (d : Nat → R) (C : R) (i : Nat) : R := circK k C (chain k ((List.range i).map d)).aggregate
 
 theorem recomposeFrom_zero (C : R) : recomposeFrom k d C 0 = C := circK_zero k C
 
 theorem recomposeFrom_isRecomposition (k : R) (d : Nat → R) (C : R) (m : Nat) : IsRecomposition k d (recomposeFrom k d C) m := fun i _ => by
   unfold recomposeFrom
   rw [List.range_succ, List.map_append, Borrowed.fold_append]
-  show _ = circK k C (circK k (chain k ((List.range i).map d)) (circK k (d i) 0))
+  show _ = circK k C (circK k (chain k ((List.range i).map d)).aggregate (circK k (d i) 0))
   rw [circK_zero, ← circK_assoc k C, circK_comm k (d i)]
 
 /-- **The walks with given steps are one walk from 0, composed with a start.**
     Plain words: if you know every step, only the start is missing. Each start gives one walk, and it is the walk from 0
     with the start composed in: on dial 0, "plus C"; on dial k, "∘ₖ C".
-    Formal: d i ∘ₖ g i = g (i + 1) for all i < m exactly when g i = g 0 ∘ₖ (chain of d 0, …, d (i − 1)) for all i ≤ m. On
+    Formal: d i ∘ₖ g i = g (i + 1) for all i < m exactly when g i = g 0 ∘ₖ (the aggregate of d 0, …, d (i − 1)) for all i ≤ m. On
     any dial, in any commutative semiring, walls included.
     Collapse (page 9.2.5.9) one way, composing one more step the other.
     Standard terms: the general antiderivative and its constant of integration; the general solution of a first-order
@@ -74,7 +74,7 @@ theorem IsRecomposition.eq_of_start_eq (hg : IsRecomposition k d g m) (hh : IsRe
 
 /-- **Any one known place settles the start**, when the steps up to it compose to something with an undo. -/
 theorem IsRecomposition.start_eq_of_place_eq (hg : IsRecomposition k d g m) (hh : IsRecomposition k d h m) {j : Nat} (hj : j ≤ m)
-    (undo : InvertibleOnDial k (chain k ((List.range j).map d))) (e : g j = h j) : g 0 = h 0 :=
+    (undo : InvertibleOnDial k (chain k ((List.range j).map d)).aggregate) (e : g j = h j) : g 0 = h 0 :=
   undo.cancel_right (by rw [← recomposeFrom, ← recomposeFrom, ← isRecomposition_iff.mp hg j hj, ← isRecomposition_iff.mp hh j hj, e])
 
 /-- **A step at the wall forgets the start.** Plain words: a step whose line is flat lands every walk on the same place, so

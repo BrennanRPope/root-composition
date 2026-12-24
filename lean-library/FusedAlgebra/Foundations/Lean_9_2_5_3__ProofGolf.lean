@@ -8,7 +8,7 @@
   The repo had no proof that there are infinitely many primes, so this is a fresh one, written twice: as a chain of
   moves and as a plain core-Lean proof (Euclid's, with n! + 1), so the two can be compared honestly.
 
-  **The idea in moves.** Compose the elements 1, 2, …, n + 2 on dial 1. The stretch (slope) of that chain is the
+  **The idea in moves.** Compose the elements 1, 2, …, n + 2 on dial 1. The stretch (slope) of their aggregate is the
   product of the slopes 2·3·…·(n + 3) = (n + 3)!, so every number from 2 to n + 3 is a factor of it. On dial 1 an
   element and its stretch differ by exactly one: m = 1 + a. So the chain's element E sits one step behind a multiple
   of every link. Wind the numbers onto a helix with m steps per turn (a turn is a remainder): the multiples of m line
@@ -42,14 +42,14 @@ def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d, d ∣ p → d = 1 ∨ d = p
 section Semiring
 variable {R : Type} [CommSemiring R]
 
-/-- **yield link factor** (candidate): every link of a chain carries its stretch into the chain's stretch as a factor.
-    The chain is a fold, its stretch is the product of the links' stretches (`yield_slope_of_composition_equal_product_of_slopes_of_numbers`), so each link's
+/-- **yield link factor** (candidate): every link of a chain carries its stretch into the aggregate's stretch as a factor.
+    The aggregate's stretch is the product of the links' stretches (`yield_slope_of_composition_equal_product_of_slopes_of_numbers`), so each link's
     stretch divides it: cut the chain just before and just after the link. On any dial, over any commutative semiring.
     Not an RCL move: the move yield link factor was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.dvd_prod`. -/
 theorem link_stretch_dvd_chain_stretch (k : R) (l : List R) (a : R) (h : a ∈ l) :
-    ∃ c, 1 + k * chain k l = (1 + k * a) * c := by
+    ∃ c, 1 + k * (chain k l).aggregate = (1 + k * a) * c := by
   obtain ⟨before, after, rfl⟩ := List.append_of_mem h
-  refine ⟨(1 + k * chain k before) * (1 + k * chain k after), ?_⟩
+  refine ⟨(1 + k * (chain k before).aggregate) * (1 + k * (chain k after).aggregate), ?_⟩
   rw [Moves.Borrowed.fold_append, chain_cons, circK_lift, circK_lift]; constructive_ring
 
 end Semiring
@@ -128,8 +128,8 @@ theorem yield_prime_factor {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣
 /-- The links 1, 2, …, n, as elements; on dial 1 their slopes are 2, 3, …, n + 1. -/
 def links (n : Nat) : List Nat := (List.range n).map (· + 1)
 
-/-- The chain: the links composed on dial 1 (a fold). Its element is (n + 1)! − 1 and its stretch (n + 1)!. -/
-def upChain (n : Nat) : Nat := chain 1 (links n)
+/-- The aggregate of the chain: the links composed on dial 1. Its element is (n + 1)! − 1 and its stretch (n + 1)!. -/
+def upChain (n : Nat) : Nat := (chain 1 (links n)).aggregate
 
 /-- Every number from 2 to n + 1 is the stretch of a link, so it divides the chain's stretch (**yield link factor**). -/
 theorem link_divides (n m : Nat) (h2 : 2 ≤ m) (hm : m ≤ n + 1) : m ∣ upChain n + 1 := by
@@ -172,7 +172,7 @@ theorem dvd_fac : ∀ {m n : Nat}, 1 ≤ m → m ≤ n → m ∣ fac n
 
 -- `infinitely_many_primes_plain` (Plain proof): same statement as `Moves.ProofGolf.infinitely_many_primes`, kept there (one proof per fact, Dec 17, 2026).
 
-/-! ## Examples: the chain for n = 2 is 1 ∘ 2 ∘ 3 ∘ 4 = 119 = 5! − 1 = 7 · 17 -/
+/-! ## Examples: for n = 2 the aggregate is 1 ∘ 2 ∘ 3 ∘ 4 = 119 = 5! − 1 = 7 · 17 -/
 
 example : upChain 4 = 119 := by decide
 example : upChain 4 + 1 = 120 := by decide

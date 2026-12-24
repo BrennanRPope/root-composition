@@ -8,7 +8,7 @@
   uses: the products of size j are the elementary symmetric function eⱼ, and their weight is k^(j−1).
       a₁ ∘ … ∘ aₙ = e₁ + k·e₂ + k²·e₃ + … + k^(n−1)·eₙ.
   Three elements give the three-way expansion `dial_three` (page 0.2.2) as one instance. The proof is the
-  fold–map fusion of the catalogue: the slope of the chain is the product of the slopes, 1 + k·(chain) =
+  fold–map fusion of the catalogue: the slope of the aggregate is the product of the slopes, 1 + k·(aggregate) =
   ∏(1 + k·aᵢ), and expanding a product of (1 + k·aᵢ) is what elementary symmetric functions count.
 
   **Cross product.** Send a line y = m·x + b to its arrow (m − 1, b). The order gap of two lines is the
@@ -33,7 +33,7 @@ open CircleOp SlopeIntercept Lean.Grind Moves
 
 set_option linter.unusedSectionVars false
 
-/-! ## 1. GROUP BY: the chain grouped by layer size -/
+/-! ## 1. GROUP BY: the aggregate grouped by layer size -/
 
 section GroupBy
 variable {R : Type} [CommSemiring R]
@@ -49,10 +49,10 @@ def layers (k : R) (l : List R) : Nat → R
   | 0 => 0
   | n + 1 => layers k l n + k ^ n * esymm l (n + 1)
 
-/-- The slope of a chain is the product of the slopes of its elements: the map setting of yield chain relation by
+/-- The slope of a chain's aggregate is the product of the slopes of its links: the map setting of yield chain relation by
     stepwise relation (page 9.2.5.9), for the map a ↦ 1 + k·a, which turns composing into multiplying. -/
 theorem stretch_chain (k : R) (l : List R) :
-    1 + k * chain k l = (l.map (fun a => 1 + k * a)).foldr (· * ·) 1 :=
+    1 + k * (chain k l).aggregate = (l.map (fun a => 1 + k * a)).foldr (· * ·) 1 :=
   map_chain (fun a => 1 + k * a) (by constructive_ring) (circK_lift k) l
 
 /-- No sub-list is longer than the list. -/
@@ -93,13 +93,13 @@ theorem layers_cons (k a : R) (l : List R) :
   intro n
   rw [step, layers0_succ]; constructive_ring
 
-/-- **GROUP BY**: a chain is its layers, the products of each size weighted by k^(size − 1).
+/-- **GROUP BY**: a chain's aggregate is its layers, the products of each size weighted by k^(size − 1).
     Plain words: A long chain of compositions splits into layers: the single numbers, then all products of two, of three, and so on.
-    Formal: chain k l = layers k l l.length, layer j being the sum of the j-fold products of l weighted by k^(j − 1).
+    Formal: (chain k l).aggregate = layers k l l.length, layer j being the sum of the j-fold products of l weighted by k^(j − 1).
 Mathlib: `Finset.prod_one_add`.
     Was: GROUP BY (chain_groupBy) (renamed in the Dec 14, 2026 move review; the old name is kept here so readers can map it).
   -/
-theorem yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials (k : R) (l : List R) : chain k l = layers k l l.length := by
+theorem yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials (k : R) (l : List R) : (chain k l).aggregate = layers k l l.length := by
   induction l with
   | nil => rfl
   | cons a l ih =>
@@ -108,11 +108,11 @@ theorem yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials (k : 
 
 /-- Three elements: `dial_three` as one instance of GROUP BY. -/
 theorem groupBy_three (k a b c : R) :
-    chain k [a, b, c] = (a + b + c) + k * (a * b + b * c + c * a) + k * k * (a * b * c) := by
+    (chain k [a, b, c]).aggregate = (a + b + c) + k * (a * b + b * c + c * a) + k * k * (a * b * c) := by
   rw [yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials]; simp only [List.length_cons, List.length_nil, layers, esymm]; constructive_ring
 
-/-- The layers in a fixed order are the chain in that order (one bracketing of three). -/
-theorem chain_three (k a b c : R) : chain k [a, b, c] = circK k a (circK k b c) := by
+/-- The layers in a fixed order are the aggregate in that order (one bracketing of three). -/
+theorem chain_three (k a b c : R) : (chain k [a, b, c]).aggregate = circK k a (circK k b c) := by
   simp only [chain_cons, chain_nil]; unfold circK; constructive_ring
 
 end GroupBy

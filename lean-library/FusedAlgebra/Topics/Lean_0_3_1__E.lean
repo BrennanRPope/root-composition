@@ -211,9 +211,9 @@ theorem rsum_geometric (x : α) (m : Nat) : (1 - x) * rsum (fun k => x ^ k) m = 
     show (1 - x) * (rsum (fun k => x ^ k) m + x ^ m) = 1 - x ^ (m + 1)
     rw [Lean.Grind.Semiring.pow_succ]; constructive_arith
 
-/-- A sum over 0, …, m − 1 is the chain on dial 0 (plain adding) of the same values, so the moves on chains read
-    sums. -/
-theorem chain_zero_range_eq_rsum (f : Nat → α) : ∀ m, chain 0 ((List.range m).map f) = rsum f m
+/-- A sum over 0, …, m − 1 is the aggregate of the same values on dial 0 (plain adding), so the moves on
+    chains read sums. -/
+theorem chain_zero_range_eq_rsum (f : Nat → α) : ∀ m, (chain 0 ((List.range m).map f)).aggregate = rsum f m
   | 0 => rfl
   | m + 1 => by
     rw [List.range_succ, List.map_append, Moves.Borrowed.fold_append, chain_zero_range_eq_rsum f m, List.map_singleton,
@@ -288,11 +288,11 @@ theorem rsum_telescope (g : Nat → α) (m : Nat) : rsum (fun k => g (k + 1) - g
   rw [chain_zero_range_eq_rsum, circK_weight_zero] at c; rw [← c]; constructive_ring
 
 /-- **A correction that comes back to its start adds nothing round a loop**, on sums: if each step t i is s i plus the
-    change in r, and r ends where it began, the two sums agree. The dial-0 setting of `Moves.chain_eq_of_closed_loop`
+    change in r, and r ends where it began, the two sums agree. The dial-0 setting of `Moves.yield_chain_equal_by_closed_loop_of_corrections`
     (page 9.2.5.9). Used for winding numbers (pages 9.2.5.1 and 9.2.5.2). -/
 theorem rsum_eq_of_closed_loop (s t r : Nat → α) (m : Nat) (step : ∀ i, i < m → t i = s i + (r (i + 1) - r i))
     (closed : r m = r 0) : rsum t m = rsum s m := by
-  have c := Moves.chain_eq_of_closed_loop (0 : α) s t (fun i => r (i + 1) - r i) r m
+  have c := Moves.yield_chain_equal_by_closed_loop_of_corrections (0 : α) s t (fun i => r (i + 1) - r i) r m
     (fun i hi => by rw [circK_weight_zero]; exact step i hi) (fun i _ => by rw [circK_weight_zero]; constructive_ring)
     closed (u := -r 0) (by rw [circK_weight_zero]; constructive_ring)
   rwa [chain_zero_range_eq_rsum, chain_zero_range_eq_rsum] at c

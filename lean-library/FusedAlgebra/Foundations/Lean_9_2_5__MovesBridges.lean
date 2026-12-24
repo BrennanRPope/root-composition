@@ -20,8 +20,8 @@
   The rung-one standalone file's two copies are bridged in ProofMoves itself.
 
   The same is done for the chain. Several topic files write the operation run along a list out again, each under its
-  own name; section "Copies of the chain" gives each one a one-line bridge to `CircleOp.chain`, the language's one word
-  for it, so everything proved about a chain (page 9.2.5.9) reads on every copy.
+  own name; section "Copies of the chain" gives each one a one-line bridge to `CircleOp.Chain.aggregate`, the
+  language's one word for it, so everything proved about a chain's aggregate (page 9.2.5.9) reads on every copy.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Topics.Lean_9_3_3__FreshLook
@@ -72,38 +72,38 @@ end
 
 section ChainCopies
 
-/-- A function on lists that starts at 0 and composes one more link at the front is the chain. -/
+/-- A function on lists that starts at 0 and composes one more link at the front is the aggregate of the chain. -/
 theorem eq_chain {R : Type} [CommSemiring R] {k : R} (f : List R → R) (empty : f [] = 0)
-    (link : ∀ a l, f (a :: l) = circK k a (f l)) : ∀ l, f l = chain k l
+    (link : ∀ a l, f (a :: l) = circK k a (f l)) : ∀ l, f l = (chain k l).aggregate
   | [] => empty
   | a :: l => by rw [link, eq_chain f empty link l]; rfl
 
 variable {R : Type} [CommRing R]
 
 /-- Page 2.2.10. -/
-theorem cubeSimplex_foldK (k : Moves.Fraction) : ∀ l, CubeSimplex.foldK k l = chain k l := eq_chain _ rfl fun _ _ => rfl
+theorem cubeSimplex_foldK (k : Moves.Fraction) : ∀ l, CubeSimplex.foldK k l = (chain k l).aggregate := eq_chain _ rfl fun _ _ => rfl
 /-- Page 5.2.4. -/
-theorem dialPointProcesses_fold (k : Moves.Fraction) : ∀ l, DialPointProcesses.fold k l = chain k l :=
+theorem dialPointProcesses_fold (k : Moves.Fraction) : ∀ l, DialPointProcesses.fold k l = (chain k l).aggregate :=
   eq_chain _ rfl fun _ _ => rfl
 /-- Page 6.1.1. -/
-theorem riemann_cubeFold (k : R) : ∀ l, CircleOp.Riemann.cubeFold k l = chain k l := eq_chain _ rfl fun _ _ => rfl
+theorem riemann_cubeFold (k : R) : ∀ l, CircleOp.Riemann.cubeFold k l = (chain k l).aggregate := eq_chain _ rfl fun _ _ => rfl
 /-- Page 6.6. -/
-theorem pvsNP_foldW (k : R) : ∀ l, PvsNP.foldW k l = chain k l := eq_chain _ rfl fun _ _ => rfl
+theorem pvsNP_foldW (k : R) : ∀ l, PvsNP.foldW k l = (chain k l).aggregate := eq_chain _ rfl fun _ _ => rfl
 /-- Page 7.2.3. -/
-theorem functionalAnalysis_foldW (k : R) : ∀ l, FunctionalAnalysis.foldW k l = chain k l := eq_chain _ rfl fun _ _ => rfl
+theorem functionalAnalysis_foldW (k : R) : ∀ l, FunctionalAnalysis.foldW k l = (chain k l).aggregate := eq_chain _ rfl fun _ _ => rfl
 /-- Page 7.2.7. -/
-theorem measureProbability_lam (k : Moves.Fraction) : ∀ l, MeasureProbability.lam k l = chain k l :=
+theorem measureProbability_lam (k : Moves.Fraction) : ∀ l, MeasureProbability.lam k l = (chain k l).aggregate :=
   eq_chain _ rfl fun _ _ => rfl
 /-- Page 7.2.8, the union of a list of chances: dial −1. -/
-theorem statistics_unionL : ∀ l, StatFused.unionL l = chain (-1) l := eq_chain _ rfl fun _ _ => rfl
+theorem statistics_unionL : ∀ l, StatFused.unionL l = (chain (-1) l).aggregate := eq_chain _ rfl fun _ _ => rfl
 /-- Page 7.2.8. -/
-theorem statistics_foldW (k : Moves.Fraction) : ∀ l, StatFused.foldW k l = chain k l := eq_chain _ rfl fun _ _ => rfl
+theorem statistics_foldW (k : Moves.Fraction) : ∀ l, StatFused.foldW k l = (chain k l).aggregate := eq_chain _ rfl fun _ _ => rfl
 /-- Page 7.5.1. -/
-theorem combinatorics_wfold (k : R) : ∀ l, Combinatorics.wfold k l = chain k l := eq_chain _ rfl fun _ _ => rfl
+theorem combinatorics_wfold (k : R) : ∀ l, Combinatorics.wfold k l = (chain k l).aggregate := eq_chain _ rfl fun _ _ => rfl
 /-- Page 7.5.3. -/
-theorem gameTheory_dfold (k : R) : ∀ l, GameTheory.dfold k l = chain k l := eq_chain _ rfl fun _ _ => rfl
+theorem gameTheory_dfold (k : R) : ∀ l, GameTheory.dfold k l = (chain k l).aggregate := eq_chain _ rfl fun _ _ => rfl
 /-- Page 8.4.1, returns compounded over a list of periods: dial 1. -/
-theorem finance_mall : ∀ l, FinanceCircle.mall l = chain 1 l := eq_chain _ rfl fun a l => (circK_one a _).symm
+theorem finance_mall : ∀ l, FinanceCircle.mall l = (chain 1 l).aggregate := eq_chain _ rfl fun a l => (circK_one a _).symm
 
 end ChainCopies
 

@@ -19,8 +19,8 @@
   exactly when the pieces agree wherever they overlap. Slicing is the special cover with no overlaps: pick a
   measurement (a key) and take, for each value, the points that measure exactly that value (a level set). In polar
   coordinates, fixing the radius gives a circle and fixing the angle gives a ray, so a slice is "fix the value of a
-  function", not "pull off an axis", and it works in any coordinates. For slices there is also a total: the
-  operation's big composition of the whole is the big composition of each slice's own total (Cavalieri, Fubini).
+  function", not "pull off an axis", and it works in any coordinates. For slices there is also an aggregate: the
+  aggregate of the whole is the aggregate of the slices' own aggregates (Cavalieri, Fubini).
 
   Single responsibility, two fields and six candidate moves:
 
@@ -33,7 +33,7 @@
   | **is agreeing on overlaps** | test: wherever two pieces both cover a point, their values match | candidate move (test) |
   | **glue pieces** | one whole from the pieces: at each point, the first covering piece's value | candidate move (shape-changing) |
   | **yield glued whole agrees with every piece** | if the pieces agree on overlaps, the glued whole matches every piece | candidate move (fact) |
-  | **yield chain equal by levelwise composition** | for slices: total of the whole = total of the slices' totals | candidate move (fact, uses the operation) |
+  | **yield chain equal by levelwise composition** | for slices: aggregate of the whole = aggregate of the slices' aggregates | candidate move (fact, uses the operation) |
 
   The way of slicing is the cover, a parameter: level sets of any key (`partition_into_level_sets`), overlapping patches
   (any list of tests), residues mod p (the key x mod p, as with elliptic curves mod p). Fields first (Brennan, Dec 14,
@@ -48,7 +48,7 @@
   Standard terms. Mathematics: a sheaf on a finite space (topology, algebraic geometry): an open cover, restriction
   maps, the locality and gluing axioms, a global section from compatible local sections; level set, fiber (fibre) or
   preimage f⁻¹(c), cross-section; for smooth keys, a foliation by level sets (differential geometry); reduction mod p
-  (number theory, the local-global idea); partitions of unity (analysis, gluing by weights instead). The total from
+  (number theory, the local-global idea); partitions of unity (analysis, gluing by weights instead). The aggregate from
   slices: Cavalieri's principle, Fubini's theorem, the fiberwise sum (Mathlib `Finset.sum_fiberwise`). Computer
   science: SQL `WHERE key = c` (one slice), `GROUP BY key` (all slices), `UNION ALL` or a `COALESCE` join (glue), an
   aggregate of per-group aggregates; map-reduce; split-apply-combine; divide and conquer; domain decomposition with
@@ -60,10 +60,10 @@
   `TopCat.Sheaf.existsUnique_gluing`, `Set.preimage`, `Finset.fiberwise`, `Finset.sum_fiberwise`.
 
   Known math: all of it, the standard sheaf pattern (Leray, Cartan; Grothendieck for general covers), the fiberwise
-  sum, Cavalieri and Fubini; credited, not new. The restatement through the operation's big composition is ours.
+  sum, Cavalieri and Fubini; credited, not new. The restatement through the operation's aggregate is ours.
   Added as candidates on the coordinator's word, passing on Brennan's call (Dec 16, 2026), with 0 uses, for his
   review; nothing is promoted. Finite lists of points, any key type with decidable equality, generic commutative
-  semiring for the totals, so no real numbers. Core Lean 4 only (no mathlib, no `sorry`).
+  semiring for the aggregates, so no real numbers. Core Lean 4 only (no mathlib, no `sorry`).
 -/
 
 import FusedAlgebra.Lean_0_1__Base
@@ -246,7 +246,7 @@ theorem yield_glued_whole_agrees_with_every_piece [DecidableEq β] (ps : List (P
     rw [List.find?_eq_none] at h
     exact absurd hpx (by simpa using h p hp)
 
-/-! ## Slices: the cover with no overlaps, and the total from the slices -/
+/-! ## Slices: the cover with no overlaps, and the aggregate from the slices -/
 
 section Totals
 variable {R : Type} [CommSemiring R]
@@ -257,15 +257,15 @@ variable {R : Type} [CommSemiring R]
 /-- **yield chain zero by undoing permutation** (candidate move, query level; a flow move).
 
     Plain words: compose the values, then compose them again after a reshuffle that turns each into its undo. The
-    points are the same, so the total composed with itself is nothing; when the total composed with itself being
-    nothing forces the total to be zero, the total is zero.
+    points are the same, so the aggregate composed with itself is nothing; when the aggregate composed with itself being
+    nothing forces the aggregate to be zero, the aggregate is zero.
 
-    Formal: if σ permutes the points xs and f(x) ∘ₖ f(σx) = 0 for every x in xs, then T = chain k (f over xs) = 0, on
+    Formal: if σ permutes the points xs and f(x) ∘ₖ f(σx) = 0 for every x in xs, then T, the aggregate of f over xs, is 0, on
     any dial k, in a commutative semiring, given that T ∘ₖ T = 0 forces T = 0. Reordering gives
-    T ∘ₖ T = chain of (f(x) ∘ₖ f(σx)) = 0, and T ∘ₖ T = T·(2 + k·T). The condition on T is needed: one point, σ the
+    T ∘ₖ T = the aggregate of (f(x) ∘ₖ f(σx)) = 0, and T ∘ₖ T = T·(2 + k·T). The condition on T is needed: one point, σ the
     identity, value −1 on dial 2 gives (−1) ∘₂ (−1) = 0 with T = −1.
 
-    A flow move: freedom of order (`chain_perm`), the pairing of two chains (`chain_map_compose`), the chain of zeros
+    A flow move: freedom of order (`chain_perm`), the pairing of two chains (`chain_map_compose`), the aggregate of zeros
     (`chain_map_zero`), then the condition on T.
 
     Shape: the reshuffle lays each point on a partner holding its undo, and each pair composes to nothing.
@@ -280,27 +280,27 @@ variable {R : Type} [CommSemiring R]
 
     Recipes (special cases kept here, not as moves of their own):
     - A sign-reversing permutation: dial 0, f(σx) = −f(x), in a commutative ring where r + r = 0 forces r = 0; the sum
-      is the chain on dial 0 (`chain_zero_eq_sumL`). Used for the spin of a flow on a Klein bottle, page 6.2.6
+      is the aggregate on dial 0 (`chain_zero_eq_sumL`). Used for the spin of a flow on a Klein bottle, page 6.2.6
       (`sum_comp_eq_zero_of_odd`). Was the move yield total zero by sign-reversing permutation.
     - Undo pairs on any dial with slopes above zero: the condition on T from
       `chain_self_compose_zero_forces_zero_of_slopes_pos`. On dial 1, 1 and −1/2 undo each other (slopes 2 and 1/2),
-      so their chain is 0. -/
+      so they compose to 0. -/
 theorem yield_chain_zero_by_undoing_permutation (k : R) {α : Type} (xs : List α) (σ : α → α)
     (hσ : (xs.map σ).Perm xs) (f : α → R) (h : ∀ x ∈ xs, circK k (f x) (f (σ x)) = 0)
-    (undo : circK k (chain k (xs.map f)) (chain k (xs.map f)) = 0 → chain k (xs.map f) = 0) :
-    chain k (xs.map f) = 0 := by
+    (undo : circK k (chain k (xs.map f)).aggregate (chain k (xs.map f)).aggregate = 0 → (chain k (xs.map f)).aggregate = 0) :
+    (chain k (xs.map f)).aggregate = 0 := by
   apply undo
-  have e : chain k (xs.map f) = chain k (xs.map fun x => f (σ x)) := by
+  have e : (chain k (xs.map f)).aggregate = (chain k (xs.map fun x => f (σ x))).aggregate := by
     rw [show (xs.map fun x => f (σ x)) = (xs.map σ).map f by rw [List.map_map]; rfl]
     exact (chain_perm k (hσ.map f)).symm
   conv => lhs; arg 3; rw [e]
   rw [chain_map_compose, List.map_congr_left h, chain_map_zero]
 
--- `chain_zero_eq_sumL` (a sum is the chain on dial 0) is `CircleOp.chain_zero_eq_sumL`, beside `chain` in the base file;
+-- `chain_zero_eq_sumL` (a sum is the aggregate on dial 0) is `CircleOp.chain_zero_eq_sumL`, beside `chain` in the base file;
 -- its name here still works.
 export CircleOp (chain_zero_eq_sumL)
 
--- `chain_append` (The total of two lists run together is the composition of their totals (dial k)): same statement as `Moves.Borrowed.fold_append`, kept there (one proof per fact, Dec 17, 2026).
+-- `chain_append` (The aggregate of two lists run together is the composition of their aggregates (dial k)): same statement as `Moves.Borrowed.fold_append`, kept there (one proof per fact, Dec 17, 2026).
 
 variable [DecidableEq κ]
 
@@ -356,32 +356,31 @@ theorem partition_into_level_sets_holds_every_point_once (key : α → κ) (xs :
   sliceMembers_perm key _ xs (nodup_distinctValues _)
     (fun x hx => (mem_distinctValues _ _).mpr (List.mem_map.mpr ⟨x, hx, rfl⟩))
 
-/-- The total over the slices run together is the total of the slices' totals: yield chain equal by regrouped
+/-- The aggregate over the slices run together is the aggregate of the slices' aggregates: yield chain equal by regrouped
     composition with one block per slice. -/
 theorem chain_sliceMembers (k : R) (key : α → κ) (val : α → R) (xs : List α) (levels : List κ) :
-    chain k ((sliceMembers key levels xs).map val)
-      = chain k (levels.map (fun c => chain k ((xs.filter (fun x => decide (key x = c))).map val))) := by
+    (chain k ((sliceMembers key levels xs).map val)).aggregate
+      = (chain k (levels.map (fun c => (chain k ((xs.filter (fun x => decide (key x = c))).map val)).aggregate))).aggregate := by
   rw [sliceMembers, List.map_flatMap, List.flatMap_def,
     yield_chain_equal_by_regrouped_composition k (.refl _), List.map_map]
   rfl
 
-/-- The total over slices for any listed values: if every point's key is one of the listed values, each listed once,
-    the big composition over the whole list is the big composition of the slices' own big compositions. The move
+/-- The aggregate over slices for any listed values: if every point's key is one of the listed values, each listed once,
+    the aggregate over the whole list is the aggregate of the slices' own aggregates. The move
     below is this with the values the key takes on the points. -/
 theorem chain_of_slices_of_listed_levels (k : R) (key : α → κ) (val : α → R)
     (levels : List κ) (xs : List α) (hnd : levels.Nodup) (hcov : ∀ x ∈ xs, key x ∈ levels) :
-    chain k (xs.map val)
-      = chain k (levels.map (fun c => chain k ((xs.filter (fun x => decide (key x = c))).map val))) := by
+    (chain k (xs.map val)).aggregate
+      = (chain k (levels.map (fun c => (chain k ((xs.filter (fun x => decide (key x = c))).map val)).aggregate))).aggregate := by
   rw [← chain_sliceMembers k key val xs levels]
   exact (chain_perm k ((sliceMembers_perm key levels xs hnd hcov).map val)).symm
 
-/-- **yield chain equal by levelwise composition**: the operation's big composition of a value over a list of points
-    is the big composition, over the patches of `partition_into_level_sets key xs`, of each patch's own big
-    composition.
-    Plain words: total each group, then total the group totals, and you get the same answer as totaling everything at
+/-- **yield chain equal by levelwise composition**: the aggregate of a value over a list of points is the aggregate, over
+    the patches of `partition_into_level_sets key xs`, of each patch's own aggregate.
+    Plain words: compose each group, then compose the groups' aggregates, and you get the same answer as composing everything at
     once, on any dial of the operation. Picture: slice a solid and add the slices (Cavalieri).
-    Formal: `chain k (xs.map val) = chain k ((partition_into_level_sets key xs).map
-      (fun U => chain k ((xs.filter U).map val)))`, for any key, values and points; no condition, since the partition
+    Formal: `(chain k (xs.map val)).aggregate` is the aggregate of `chain k ((partition_into_level_sets key xs).map
+      fun U => (chain k ((xs.filter U).map val)).aggregate)`, for any key, values and points; no condition, since the partition
     takes its values from the points. "Levelwise" here means one level set of the key at a time; elsewhere in
     mathematics it usually means one degree at a time, which is not meant.
     Standard terms: the fiberwise sum (mathematics; Mathlib `Finset.sum_fiberwise`, `Finset.prod_fiberwise`, for + and
@@ -390,8 +389,8 @@ theorem chain_of_slices_of_listed_levels (k : R) (key : α → κ) (val : α →
     Was: yield chain of whole equal chain of level set chains (renamed on review, Dec 22, 2026; it took a list of
     values and two conditions on them, and now takes its slices from the partition). -/
 theorem yield_chain_equal_by_levelwise_composition (k : R) (key : α → κ) (val : α → R) (xs : List α) :
-    chain k (xs.map val)
-      = chain k ((partition_into_level_sets key xs).map (fun U => chain k ((xs.filter U).map val))) := by
+    (chain k (xs.map val)).aggregate
+      = (chain k ((partition_into_level_sets key xs).map (fun U => (chain k ((xs.filter U).map val)).aggregate))).aggregate := by
   rw [chain_of_slices_of_listed_levels k key val (distinctValues (xs.map key)) xs (nodup_distinctValues _)
     (fun x hx => (mem_distinctValues _ _).mpr (List.mem_map.mpr ⟨x, hx, rfl⟩)), partition_into_level_sets, List.map_map]
   rfl
@@ -403,18 +402,18 @@ variable {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K] [St
   [Lean.Grind.OrderedRing K] [DecidableLE K]
 attribute [local instance] OrderedFieldFacts.decEqOfDecLE
 
-/-- The slope of a chain is the product of its links' slopes, so it is above zero when each of theirs is. -/
-theorem chain_slope_pos (k : K) (l : List K) (h : ∀ x ∈ l, 0 < 1 + k * x) : 0 < 1 + k * chain k l :=
+/-- The slope of an aggregate is the product of its links' slopes, so it is above zero when each of theirs is. -/
+theorem chain_slope_pos (k : K) (l : List K) (h : ∀ x ∈ l, 0 < 1 + k * x) : 0 < 1 + k * (chain k l).aggregate :=
   guard_fold (guard_pos_slope k) l h
 
-/-- **The condition on the total, from slopes above zero**: if 1 + k·x is above zero for every x in l, then the
-    chain T of l composed with itself is nothing only when T = 0. T ∘ₖ T = T·(2 + k·T), and 2 + k·T = 1 + (1 + k·T) is
+/-- **The condition on the aggregate, from slopes above zero**: if 1 + k·x is above zero for every x in l, then the
+    aggregate T of l composed with itself is nothing only when T = 0. T ∘ₖ T = T·(2 + k·T), and 2 + k·T = 1 + (1 + k·T) is
     above zero (`chain_slope_pos`). The ordered setting of yield chain zero by undoing permutation. -/
 theorem chain_self_compose_zero_forces_zero_of_slopes_pos (k : K) (l : List K) (h : ∀ x ∈ l, 0 < 1 + k * x) :
-    circK k (chain k l) (chain k l) = 0 → chain k l = 0 := by
+    circK k (chain k l).aggregate (chain k l).aggregate = 0 → (chain k l).aggregate = 0 := by
   intro hT
   have p := chain_slope_pos k l h
-  have e : chain k l * (2 + k * chain k l) = 0 := by rw [← hT]; unfold circK; constructive_ring
+  have e : (chain k l).aggregate * (2 + k * (chain k l).aggregate) = 0 := by rw [← hT]; unfold circK; constructive_ring
   rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero e with z | z
   · exact z
   · exact absurd z (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
@@ -457,10 +456,10 @@ example : is_agreeing_on_overlaps
      ⟨fun p => decide (0 ≤ p.1), fun p => p.1 * p.1 + p.2⟩] grid5 = true := by
   decide
 
-/-- Totals from slices: the big composition on dial 1 of the heights x + y over the grid, circle by circle. -/
-example : chain (1 : Int) (grid5.map (fun p => p.1 + p.2))
-    = chain 1 ((partition_into_level_sets radiusSq grid5).map (fun U => chain 1 ((grid5.filter U).map
-        (fun p => p.1 + p.2)))) :=
+/-- Aggregates from slices: the aggregate on dial 1 of the heights x + y over the grid, circle by circle. -/
+example : (chain (1 : Int) (grid5.map (fun p => p.1 + p.2))).aggregate
+    = (chain 1 ((partition_into_level_sets radiusSq grid5).map (fun U => (chain 1 ((grid5.filter U).map
+        (fun p => p.1 + p.2))).aggregate))).aggregate :=
   yield_chain_equal_by_levelwise_composition 1 radiusSq _ grid5
 
 end Moves.LevelSets

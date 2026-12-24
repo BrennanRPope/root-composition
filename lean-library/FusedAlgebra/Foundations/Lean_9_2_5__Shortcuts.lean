@@ -124,10 +124,11 @@ theorem mul_le_mul' {a a' b b' : K} (ha : 0 ≤ a) (hb : 0 ≤ b) (h1 : a ≤ a'
   have s2 := yield_product_monotone_in_one_input .weak .first h1 hb'
   exact OrderedFieldFacts.le_trans s1 s2
 
-/-- **A size bound on a link**: x goes with e when the size of x is at most e. Composing on dial 1 on both sides keeps
+/-- **upperBoundOnSize**: x goes with e when the size of x is at most e. Composing on dial 1 on both sides keeps
     it, since |x + y + xy| ≤ |x| + |y| + |x|·|y|, so yield chain relation by stepwise relation (page 9.2.5.9) carries it
-    along a chain. -/
-def sizeAtMostLink (N : Size R K) : CompatibleRelation (circK (1 : R)) 0 (circK (1 : K)) 0 where
+    along a chain.
+    Was: sizeAtMostLink (renamed on review, Dec 23, 2026). -/
+def upperBoundOnSize (N : Size R K) : CompositionCompatibleRelation (circK (1 : R)) 0 (circK (1 : K)) 0 where
   rel x e := N.n x ≤ e
   identity := by rw [N.zero]; exact OrderedFieldFacts.le_refl
   composition {x d y e} hx hy := by
@@ -140,23 +141,23 @@ def sizeAtMostLink (N : Size R K) : CompatibleRelation (circK (1 : R)) 0 (circK 
     simp only [Semiring.one_mul] at e1 ⊢
     constructive_linarith
 
-/-- **Chain bound, from above**: the size of a chain at k = 1 is at most its links' sizes joined at k = 1. -/
-theorem chain_bound (N : Size R K) (l : List R) : N.n (chain 1 l) ≤ chain (1 : K) (l.map N.n) := by
-  have c := yield_chain_relation_by_stepwise_relation (sizeAtMostLink N) (fun a => a) N.n l
+/-- **Chain bound, from above**: the size of a chain's aggregate at k = 1 is at most its links' sizes joined at k = 1. -/
+theorem chain_bound (N : Size R K) (l : List R) : N.n (chain 1 l).aggregate ≤ (chain (1 : K) (l.map N.n)).aggregate := by
+  have c := yield_chain_relation_by_stepwise_relation (upperBoundOnSize N) (fun a => a) N.n l
     fun _ _ => OrderedFieldFacts.le_refl
   rwa [List.map_id'] at c
 
 /-- The sizes of a chain's links, joined at k = 1, are never negative: they are at least the chain's own size. -/
-theorem chain_nonneg (N : Size R K) (l : List R) : 0 ≤ chain (1 : K) (l.map N.n) :=
-  OrderedFieldFacts.le_trans (N.nonneg (chain 1 l)) (chain_bound N l)
+theorem chain_nonneg (N : Size R K) (l : List R) : 0 ≤ (chain (1 : K) (l.map N.n)).aggregate :=
+  OrderedFieldFacts.le_trans (N.nonneg (chain 1 l).aggregate) (chain_bound N l)
 
 /-- The same, stated for an error F with 1 + F a product of 1 + xᵢ. -/
 theorem chain_bound' (N : Size R K) (F : R) (l : List R)
     (h : 1 + F = (l.map (fun x => 1 + x)).foldr (· * ·) 1) :
-    N.n F ≤ chain (1 : K) (l.map N.n) := by
+    N.n F ≤ (chain (1 : K) (l.map N.n)).aggregate := by
   have hs := stretch_chain (1 : R) l
   simp only [Semiring.one_mul] at hs
-  have : F = chain 1 l := OrderedFieldFacts.add_left_cancel_group (h.trans hs.symm)
+  have : F = (chain 1 l).aggregate := OrderedFieldFacts.add_left_cancel_group (h.trans hs.symm)
   rw [this]; exact chain_bound N l
 
 /-- A size never drops by more than a link's size: n(1 + x) ≥ 1 − n(x). -/
@@ -165,10 +166,11 @@ theorem size_one_add (N : Size R K) (x : R) : 1 - N.n x ≤ N.n (1 + x) := by
   have e : 1 + x + -x = 1 := by constructive_ring
   rw [e, N.one, N.neg] at h; constructive_linarith
 
-/-- **A size bound on 1 + a link, from below**: x goes with e when 1 − e is not negative and is at most the size of
+/-- **lowerBoundOnSizeOfSlope**: a bound from below on the size of the slope 1 + x. x goes with e when 1 − e is not negative and is at most the size of
     1 + x. Composing keeps it, on dial 1 for the links and dial −1 for the bounds, because both 1 + x and 1 − e
-    multiply. -/
-def sizeOfLiftAtLeast (N : Size R K) : CompatibleRelation (circK (1 : R)) 0 (circK (-1 : K)) 0 where
+    multiply.
+    Was: sizeOfLiftAtLeast (renamed on review, Dec 23, 2026). -/
+def lowerBoundOnSizeOfSlope (N : Size R K) : CompositionCompatibleRelation (circK (1 : R)) 0 (circK (-1 : K)) 0 where
   rel x e := 0 ≤ 1 - e ∧ 1 - e ≤ N.n (1 + x)
   identity := by
     rw [show (1 : R) + 0 = 1 by constructive_ring, N.one]
@@ -181,10 +183,10 @@ def sizeOfLiftAtLeast (N : Size R K) : CompatibleRelation (circK (1 : R)) 0 (cir
     exact ⟨yield_product_keeps_sign_above_zero .weak hx.1 hy.1, mul_le_mul' hx.1 hy.1 hx.2 hy.2⟩
 
 /-- **Chain bound, from below**: if every link has size at most 1, then
-    n(1 + chain) ≥ 1 − (the links' sizes joined at k = −1), and that lower bound is never negative. -/
+    n(1 + aggregate) ≥ 1 − (the links' sizes joined at k = −1), and that lower bound is never negative. -/
 theorem chain_bound_below (N : Size R K) (l : List R) (hl : ∀ x ∈ l, N.n x ≤ 1) :
-    0 ≤ 1 - chain (-1 : K) (l.map N.n) ∧ 1 - chain (-1 : K) (l.map N.n) ≤ N.n (1 + chain 1 l) := by
-  have c := yield_chain_relation_by_stepwise_relation (sizeOfLiftAtLeast N) (fun a => a) N.n l
+    0 ≤ 1 - (chain (-1 : K) (l.map N.n)).aggregate ∧ 1 - (chain (-1 : K) (l.map N.n)).aggregate ≤ N.n (1 + (chain 1 l).aggregate) := by
+  have c := yield_chain_relation_by_stepwise_relation (lowerBoundOnSizeOfSlope N) (fun a => a) N.n l
     fun x hx => ⟨by have := hl x hx; constructive_linarith, size_one_add N x⟩
   rwa [List.map_id'] at c
 
@@ -200,23 +202,23 @@ section Join
 variable {R : Type} [CommRing R]
 variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K] [DecidableLE K]
 
-/-- **chain_bound_by_links** (from above): links x with bounds e (n(x) ≤ e): the chain of the links is at most the bounds joined
+/-- **chain_bound_by_links** (from above): links x with bounds e (n(x) ≤ e): the links' aggregate has size at most the bounds joined
     at k = 1.
     Not an RCL move: the move yield bound by join was dropped in the Dec 12, 2026 move review as a copy. Mathlib:
     `Finset.prod_le_prod`. -/
 theorem chain_bound_by_links (N : Size R K) (l : List (R × K)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2) :
-    0 ≤ chain (1 : K) (l.map Prod.snd) ∧ N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : K) (l.map Prod.snd) :=
-  have c := yield_chain_relation_by_stepwise_relation (sizeAtMostLink N) Prod.fst Prod.snd l hl
+    0 ≤ (chain (1 : K) (l.map Prod.snd)).aggregate ∧ N.n (chain 1 (l.map Prod.fst)).aggregate ≤ (chain (1 : K) (l.map Prod.snd)).aggregate :=
+  have c := yield_chain_relation_by_stepwise_relation (upperBoundOnSize N) Prod.fst Prod.snd l hl
   ⟨OrderedFieldFacts.le_trans (N.nonneg _) c, c⟩
 
 -- `join_above`: same statement as `Moves.Shortcuts.chain_bound_by_links`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- **chain_bound_by_links_below** (from below): if every bound is at most 1, the size of 1 + chain is at least 1 − (the bounds joined
+/-- **chain_bound_by_links_below** (from below): if every bound is at most 1, the size of 1 + aggregate is at least 1 − (the bounds joined
     at k = −1), and that lower bound is never negative. -/
 theorem chain_bound_by_links_below (N : Size R K) (l : List (R × K)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) :
-    0 ≤ 1 - chain (-1 : K) (l.map Prod.snd) ∧
-      1 - chain (-1 : K) (l.map Prod.snd) ≤ N.n (1 + chain 1 (l.map Prod.fst)) :=
-  yield_chain_relation_by_stepwise_relation (sizeOfLiftAtLeast N) Prod.fst Prod.snd l fun p hp => by
+    0 ≤ 1 - (chain (-1 : K) (l.map Prod.snd)).aggregate ∧
+      1 - (chain (-1 : K) (l.map Prod.snd)).aggregate ≤ N.n (1 + (chain 1 (l.map Prod.fst)).aggregate) :=
+  yield_chain_relation_by_stepwise_relation (lowerBoundOnSizeOfSlope N) Prod.fst Prod.snd l fun p hp => by
     have := hl p hp; have := size_one_add N p.1; constructor <;> constructive_linarith
 
 -- `join_below`: same statement as `Moves.Shortcuts.chain_bound_by_links_below`, kept there (one proof per fact, Dec 17, 2026).

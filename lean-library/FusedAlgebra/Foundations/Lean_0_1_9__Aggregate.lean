@@ -11,36 +11,36 @@
 
   Picture: the operation combines two things. The aggregate combines a whole list (a column, a group) by running the
   operation along it, the way SQL's SUM runs + down a column. Because the operation groups any way and ignores order,
-  the list can be split anywhere, each part totalled on its own, and the part totals combined: the answer is the same
-  (map-reduce, GROUP BY then a total of the groups).
+  the list can be split anywhere, each part composed on its own, and the parts' aggregates composed: the answer is the same
+  (map-reduce, GROUP BY then one aggregate of the groups).
 
-  On dial k alone this aggregate is already in the library as `chain` (with its lift `stretch_chain`,
-  order-freedom `chain_perm`, splitting `Moves.Borrowed.fold_append` and the slice-by-slice total
+  On dial k alone this aggregate is already in the library, `(chain k l).aggregate` (with its lift `stretch_chain`,
+  order-freedom `chain_perm`, splitting `Moves.Borrowed.fold_append` and the slice-by-slice aggregate
   `yield_chain_equal_by_levelwise_composition`). This file does not define it again (one proof per fact).
   What it adds is the second dial d, a ∘ b = (a + b + k·ab)/(1 − d·ab), and what changes there:
 
   1. **Carry a pair, divide once at the end.** Each element x becomes the pair (1, x), read as 1 + x·ε in the number
      system with ε² = k·ε − d. Multiplying pairs is total, groups any way and ignores order
-     (`QuadraticPair.mulOnDials_assoc`, `_comm`, `one_mulOnDials`), so the running total of a list (`aggregateState`)
+     (`QuadraticPair.mulOnDials_assoc`, `_comm`, `one_mulOnDials`), so the running aggregate of a list (`aggregateState`)
      splits at any point (`aggregateState_append`) and ignores order (`aggregateState_perm`). Two elements give the
      plane law's numerator and denominator exactly (`aggregateState_pair`); the value is numerator over denominator,
      taken once at the end (`QuadraticPair.finalize`, `finalize_aggregateState_pair`). This is SQL's AVG pattern:
      a state (sum, count) is carried and divided only at the end.
   2. **d = 0 needs no division.** With d = 0 the pair's first part stays 1 for the whole list and its second part is
-     the dial-k aggregate `chain` (`aggregateState_det_zero`). In SQL's words: on d = 0 the aggregate is
+     the dial-k aggregate `(chain k l).aggregate` (`aggregateState_det_zero`). In SQL's words: on d = 0 the aggregate is
      distributive (the running value is the answer), on d ≠ 0 it is algebraic (a fixed-size state and one final step).
   3. **The generator multiplies along the list.** The norm of the pair (1, x) is 1 + k·x + d·x², the operation's
      generator (`QuadraticPair.normOnDials_ofValue`), and the norm of a product is the product of the norms
      (`QuadraticPair.normOnDials_mulOnDials`), so the state's norm is the product of the elements' generators
      (`normOnDials_aggregateState`).
-  4. **The undo slides the window.** Taking the first element back out of a dial-k total is one composition with its
+  4. **The undo slides the window.** Taking the first element back out of a dial-k aggregate is one composition with its
      undo (`differenceOnDial_chain_cons`): the moving-aggregate step of SQL window functions.
   5. **Keep the bag, take any part back out.** A composed value alone splits in many ways (on dial 4, 110 = 2 ∘ 12 =
      5 ∘ 5). Recording the tree of how it was built only allows splits along that tree. Because the operation groups
      any way and ignores order, the record can be lighter: the bag of parts (a list up to reordering). The value is the
      aggregate of the bag; any sub-bag can be taken out, and the rest's value is fixed by the bag and the part removed
      (`chain_of_perm_append`, `chain_rest_eq_of_perm_append`), on every dial and on whole numbers, with no undo at
-     all. The undo is only the shortcut that gets the rest from the total alone, when the part removed has one
+     all. The undo is only the shortcut that gets the rest from the aggregate alone, when the part removed has one
      (`chain_rest_eq_differenceOnDial`). The same holds for the two-dial state (`aggregateState_of_perm_append`).
 
   Known mathematics throughout: the quadratic algebra R[ε]/(ε² − kε + d) (Mathlib `QuadraticAlgebra R (-d) k`), the
@@ -67,14 +67,14 @@ set_option linter.unusedSectionVars false
 section DialK
 variable {R : Type} [CommSemiring R]
 
-/-- **The undo slides the window**: take the first element back out of a dial-k total and the rest is left.
-    Plain words: if you know the total of a list and the first element carries its undo, removing it is one step,
-    with no need to total the rest again.
-    Formal: (a ∘ₖ chain k l) ⊖ₖ a = chain k l, for a carrying its undo.
+/-- **The undo slides the window**: take the first element back out of a dial-k aggregate and the rest is left.
+    Plain words: if you know the aggregate of a list and the first element carries its undo, removing it is one step,
+    with no need to compose the rest again.
+    Formal: with A the aggregate of l, (a ∘ₖ A) ⊖ₖ a = A, for a carrying its undo.
     Standard terms: inverse transition function, moving-aggregate mode (SQL window functions, PostgreSQL `MINVFUNC`);
     subtract-on-evict in a sliding window (stream processing). -/
 theorem differenceOnDial_chain_cons {k a : R} (ha : InvertibleOnDial k a) (l : List R) :
-    differenceOnDial k (chain k (a :: l)) ha = chain k l :=
+    differenceOnDial k (chain k (a :: l)).aggregate ha = (chain k l).aggregate :=
   (eq_differenceOnDial_of_comp_eq ha (circK_comm k _ _)).symm
 
 end DialK
@@ -93,13 +93,13 @@ end DialK
 @[ext]
 structure QuadraticPair (R : Type) where
   /-- **re**: the plain part.
-      Plain words: the first number of the pair; for a running total it is the denominator read at the end.
+      Plain words: the first number of the pair; for a running aggregate it is the denominator read at the end.
       Formal: the coefficient of 1 in re + im·ε.
       Standard terms: real part (complex numbers; Mathlib `QuadraticAlgebra.re`); weight coordinate w (homogeneous
       coordinates); the count in SQL AVG's state. -/
   re : R
   /-- **im**: the ε part.
-      Plain words: the second number of the pair; for a running total it is the numerator read at the end.
+      Plain words: the second number of the pair; for a running aggregate it is the numerator read at the end.
       Formal: the coefficient of ε in re + im·ε.
       Standard terms: imaginary part (complex numbers; Mathlib `QuadraticAlgebra.im`); the sum in SQL AVG's state. -/
   im : R
@@ -118,13 +118,13 @@ def mulOnDials (k d : R) (x y : QuadraticPair R) : QuadraticPair R :=
   ⟨x.re * y.re - d * x.im * y.im, x.re * y.im + x.im * y.re + k * x.im * y.im⟩
 
 /-- **The pair (1, 0)**: the number 1, which changes nothing when multiplied in.
-    Plain words: the empty total.
+    Plain words: the empty aggregate.
     Formal: the unit 1 + 0·ε of the quadratic algebra.
     Standard terms: identity element (algebra); the initial state (SQL `INITCOND`). -/
 def one : QuadraticPair R := ⟨1, 0⟩
 
 /-- **An element of the operation as a pair**: x becomes (1, x), the number 1 + x·ε.
-    Plain words: one row entering the total.
+    Plain words: one row entering the aggregate.
     Formal: x ↦ 1 + x·ε, the point (1 : x) of the projective line.
     Standard terms: homogeneous coordinates of an affine point (projective geometry, graphics); the transition input
     (SQL `SFUNC`). -/
@@ -195,7 +195,7 @@ variable {R : Type} [CommRing R]
     Formal: aggregateState k d [x₁, …, xₙ] = ∏ᵢ (1 + xᵢ·ε) in R[ε]/(ε² − k·ε + d).
     Standard terms: fold, reduce (computer science); the state of an aggregate function after its transition steps
     (SQL); the product of Möbius transformations fixing the same point (geometry). -/
-def aggregateState (k d : R) (l : List R) : QuadraticPair R := (l.map ofValue).foldr (mulOnDials k d) one
+def aggregateState (k d : R) (l : List R) : QuadraticPair R := (Chain.mk (mulOnDials k d) one (l.map ofValue)).aggregate
 
 theorem aggregateState_cons (k d x : R) (l : List R) :
     aggregateState k d (x :: l) = mulOnDials k d (ofValue x) (aggregateState k d l) := rfl
@@ -219,20 +219,20 @@ theorem aggregateState_pair (k d a b : R) :
   exact (congrArg (mulOnDials k d (ofValue a)) (one_mulOnDials k d (ofValue b))).trans (mulOnDials_ofValue k d a b)
 
 /-- **On d = 0 the aggregate needs no final division**: the plain part stays 1 and the ε part is the dial-k
-    aggregate `chain`. The pair (1, r) goes with the total r, and yield chain relation by stepwise relation (page
+    aggregate. The pair (1, r) goes with the aggregate r, and yield chain relation by stepwise relation (page
     9.2.5.9) carries that along the list.
-    Plain words: with no second dial, the running total is the answer at every step.
-    Formal: aggregateState k 0 l = (1, chain k l).
+    Plain words: with no second dial, the running aggregate is the answer at every step.
+    Formal: aggregateState k 0 l = (1, (chain k l).aggregate).
     Standard terms: a distributive aggregate (SQL, data-cube literature: SUM, COUNT, MIN, MAX), against an algebraic
     one with a fixed-size state and a final step (AVG). -/
-theorem aggregateState_det_zero (k : R) (l : List R) : aggregateState k 0 l = ⟨1, chain k l⟩ :=
+theorem aggregateState_det_zero (k : R) (l : List R) : aggregateState k 0 l = ⟨1, (chain k l).aggregate⟩ :=
   (Moves.map_chain (op' := mulOnDials k 0) (e' := one) ofValue rfl (fun a b => by
     rw [mulOnDials_ofValue]; exact QuadraticPair.ext (by simp only [ofValue]; constructive_ring) rfl) l).symm
 
 /-- **The state's norm is the product of the elements' generators**: N(state) = ∏ (1 + k·xᵢ + d·xᵢ²). -/
 theorem normOnDials_aggregateState (k d : R) :
     ∀ l : List R, normOnDials k d (aggregateState k d l) = prodL (l.map (fun x => 1 + k * x + d * x * x))
-  | [] => by simp only [aggregateState, List.map, List.foldr, prodL, normOnDials, one]; constructive_ring
+  | [] => by simp only [aggregateState, Chain.aggregate, List.map, List.foldr, prodL, normOnDials, one]; constructive_ring
   | x :: l => by
     rw [aggregateState_cons, normOnDials_mulOnDials, normOnDials_ofValue, normOnDials_aggregateState k d l]
     simp only [List.map, prodL]
@@ -254,34 +254,34 @@ end AggregateField
 section Bag
 variable {R : Type} [CommSemiring R]
 
-/-- **Split a recorded bag at any part**: if the bag is the part and the rest, reordered, its total is the part's total
+/-- **Split a recorded bag at any part**: if the bag is the part and the rest, reordered, its aggregate is the part's aggregate
     composed with the rest's.
     Plain words: keep the list of what went in, not the order or the brackets, and you can lift out any handful of
-    parts; what is left is the total of the rest.
-    Formal: bag ~ sub ++ rest (a permutation) gives chain k bag = chain k sub ∘ₖ chain k rest.
+    parts; what is left is the aggregate of the rest.
+    Formal: bag ~ sub ++ rest (a permutation) gives: the aggregate of bag is that of sub ∘ₖ that of rest.
     Standard terms: the free commutative monoid on the elements, with the aggregate as its fold (algebra); a table
     and its aggregate, split by a WHERE (SQL); a multiset and its fold (Mathlib `Multiset.fold`). -/
 theorem chain_of_perm_append (k : R) {bag sub rest : List R} (h : bag.Perm (sub ++ rest)) :
-    chain k bag = circK k (chain k sub) (chain k rest) := by
+    (chain k bag).aggregate = circK k (chain k sub).aggregate (chain k rest).aggregate := by
   rw [Moves.LevelSets.chain_perm k h, fold_append]
 
 /-- **The rest is fixed by the bag and the part removed**: two ways of writing the bag as the same part plus a rest give
-    rests with the same total, on every dial and on whole numbers, with no undo needed.
-    Plain words: taking the same parts out of the same bag always leaves the same total.
-    Formal: bag ~ sub ++ rest and bag ~ sub ++ rest' give chain k rest = chain k rest'.
+    rests with the same aggregate, on every dial and on whole numbers, with no undo needed.
+    Plain words: taking the same parts out of the same bag always leaves the same aggregate.
+    Formal: bag ~ sub ++ rest and bag ~ sub ++ rest' give rest and rest' the same aggregate.
     Standard terms: multiset difference (algebra; Mathlib `Multiset.sub`); cancellation in the free commutative
     monoid. -/
 theorem chain_rest_eq_of_perm_append (k : R) {bag sub rest rest' : List R} (h : bag.Perm (sub ++ rest))
-    (h' : bag.Perm (sub ++ rest')) : chain k rest = chain k rest' :=
+    (h' : bag.Perm (sub ++ rest')) : (chain k rest).aggregate = (chain k rest').aggregate :=
   Moves.LevelSets.chain_perm k ((List.perm_append_left_iff sub).mp (h.symm.trans h'))
 
-/-- **The undo reads the rest off the total**: when the part removed has an undo, the rest's total is the bag's total
+/-- **The undo reads the rest off the aggregate**: when the part removed has an undo, the rest's aggregate is the bag's aggregate
     minus the part, with no need to refold the rest.
-    Plain words: the shortcut when you keep only totals; it needs the removed part to be off the wall.
-    Formal: bag ~ sub ++ rest and an undo of chain k sub give chain k rest = chain k bag ⊖ₖ chain k sub.
+    Plain words: the shortcut when you keep only aggregates; it needs the removed part to be off the wall.
+    Formal: bag ~ sub ++ rest and an undo of sub's aggregate give: rest's aggregate is bag's ⊖ₖ sub's.
     Standard terms: inverse transition function (SQL moving aggregates); subtraction of a partial aggregate. -/
 theorem chain_rest_eq_differenceOnDial (k : R) {bag sub rest : List R} (h : bag.Perm (sub ++ rest))
-    (hs : InvertibleOnDial k (chain k sub)) : chain k rest = differenceOnDial k (chain k bag) hs :=
+    (hs : InvertibleOnDial k (chain k sub).aggregate) : (chain k rest).aggregate = differenceOnDial k (chain k bag).aggregate hs :=
   eq_differenceOnDial_of_comp_eq hs (by rw [chain_of_perm_append k h, circK_comm])
 
 end Bag
@@ -384,7 +384,7 @@ section Levels
 variable {R : Type} (op : R → R → R) (e : R)
 
 -- `foldr_append_of_assoc` and `foldr_eq_of_perm` (a fold can be cut anywhere, and ignores order) are in the base file,
--- where the chain, the plain circle fold and the two-dial state below all read them.
+-- where the aggregate of a chain, the plain circle fold and the two-dial state below all read them.
 
 /-- **List level falls out**: once the operation groups (with an identity), composing the tree is folding its parts in
     order; the brackets no longer matter.
@@ -410,7 +410,7 @@ theorem eval_eq_of_perm_leaves (hassoc : ∀ a b c, op (op a b) c = op a (op b c
   exact foldr_eq_of_perm op e hassoc hcomm h
 
 /-- **Decompose at the list level**: once the operation groups, a record with a branch in its gap is the parts before,
-    then the branch, then the parts after. So a branch at either end comes off the total with one undo on that side,
+    then the branch, then the parts after. So a branch at either end comes off the aggregate with one undo on that side,
     and one in the middle is fixed by its neighbours. -/
 theorem eval_fill_of_assoc (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hleft : ∀ a, op e a = a)
     (hright : ∀ a, op a e = a) (h : CompositionHole R) (s : CompositionTree R) :
@@ -436,11 +436,11 @@ end Levels
 section LevelsOnDials
 variable {R : Type} [CommSemiring R]
 
-/-- `chain` is the fold of the operation with 0 at the start. -/
-theorem foldr_circK_eq_chain (k : R) (l : List R) : l.foldr (circK k) 0 = chain k l := rfl
+/-- The aggregate of a chain is the fold of the operation with 0 at the start. -/
+theorem foldr_circK_eq_chain (k : R) (l : List R) : l.foldr (circK k) 0 = (chain k l).aggregate := rfl
 
-/-- On the operation itself the bag level holds on every dial: composing any record is `chain` of its parts. -/
-theorem eval_circK_eq_chain (k : R) (t : CompositionTree R) : t.eval (circK k) = chain k t.leaves := by
+/-- On the operation itself the bag level holds on every dial: composing any record is the aggregate of its parts. -/
+theorem eval_circK_eq_chain (k : R) (t : CompositionTree R) : t.eval (circK k) = (chain k t.leaves).aggregate := by
   rw [eval_eq_foldr_leaves (circK k) 0 (circK_assoc k) (zero_compose k) (circK_zero k) t, foldr_circK_eq_chain]
 
 /-- And any branch comes out on every dial: the record's value is its rest composed with the branch. -/
@@ -692,9 +692,9 @@ theorem wordValue_circK_eq_of_cancelEquiv {R : Type} [CommRing R] (k : R) (f : G
   wordValue_eq_of_cancelEquiv (circK k) 0 f (fun g => (hu g).inverse) (circK_assoc k) (zero_compose k)
     (fun g => (hu g).comp_inverse) (fun g => by rw [circK_comm k]; exact (hu g).comp_inverse) h
 
-/-- On dial k the aggregate of a word is `chain` of its letters' values. -/
+/-- On dial k the aggregate of a word is the aggregate of the chain of its letters' values. -/
 theorem wordValue_circK_eq_chain {R : Type} [CommSemiring R] (k : R) (f undo : G → R) (w : List (G × Bool)) :
-    wordValue (circK k) 0 f undo w = chain k (w.map (letterValue f undo)) :=
+    wordValue (circK k) 0 f undo w = (chain k (w.map (letterValue f undo))).aggregate :=
   foldr_circK_eq_chain k _
 
 end Words
@@ -1052,7 +1052,7 @@ end KnotColourings
 /-! ## 6. Small checks -/
 
 /-- A blind split is not unique: on dial 4, 2 ∘ 12 and 5 ∘ 5 are both 110. -/
-example : chain (4 : Nat) [2, 12] = chain 4 [5, 5] := rfl
+example : (chain (4 : Nat) [2, 12]).aggregate = (chain 4 [5, 5]).aggregate := rfl
 
 /-- On (k, d) = (1, 2): 1, 2, 3 carried as pairs and multiplied, in two orders, give one state. -/
 example : aggregateState (1 : Int) 2 [1, 2, 3] = aggregateState 1 2 [3, 1, 2] :=

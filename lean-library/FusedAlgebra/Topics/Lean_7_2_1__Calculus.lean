@@ -70,8 +70,8 @@ theorem mint_lift (d : Nat → R) (n : Nat) : 1 + mint d n = liftProd d n := by
 /-- Fundamental theorem, part 1: the last step of the integral is the integrand. -/
 theorem ftc_step (d : Nat → R) (n : Nat) : mint d (n + 1) = circ (mint d n) (d n) := rfl
 
-/-- The integral is the chain of its steps on dial 1. -/
-theorem mint_eq_chain (d : Nat → R) : ∀ n, mint d n = chain 1 ((List.range n).map d)
+/-- The integral is the aggregate of its steps on dial 1. -/
+theorem mint_eq_chain (d : Nat → R) : ∀ n, mint d n = (chain 1 ((List.range n).map d)).aggregate
   | 0 => rfl
   | n + 1 => by
     rw [List.range_succ, List.map_append, Moves.Borrowed.fold_append, mint, mint_eq_chain d n, ← circK_one]

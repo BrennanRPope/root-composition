@@ -176,8 +176,8 @@ def step (v : ι → R) : LayerRecord R ι where
   entry | [] => 0 | [i] => v i | _ :: _ :: _ => 0
   empty := rfl
 
-/-- **chainOfSteps**: the record of a list of steps, composed in order. -/
-def chainOfSteps (k : R) (l : List (ι → R)) : LayerRecord R ι := (l.map step).foldr (compose k) rest
+/-- **chainOfSteps**: the record of a list of steps, composed in order: the aggregate of the chain of their records. -/
+def chainOfSteps (k : R) (l : List (ι → R)) : LayerRecord R ι := (Chain.mk (compose k) rest (l.map step)).aggregate
 
 theorem chainOfSteps_cons (k : R) (v : ι → R) (l : List (ι → R)) : chainOfSteps k (v :: l) = compose k (step v) (chainOfSteps k l) := rfl
 
@@ -200,7 +200,7 @@ def iteratedSum : List (ι → R) → List ι → R
     Plain words: a step has length and nothing else. Every rectangle and every box in the record was made by composing:
     pick one step for each direction of the word, in order, multiply, and add over all the picks. Each time two pieces are
     composed the dial k comes in once, so the power of k counts how many times: 0 for lengths, 1 for areas, 2 for volumes.
-    Formal: for steps v₁, …, vₙ, the entry of their chain at a word i₁…iₘ with m ≥ 1 is
+    Formal: for steps v₁, …, vₙ, the entry of their composed record at a word i₁…iₘ with m ≥ 1 is
     k^(m − 1) · Σ_{t₁ < … < tₘ} v_{t₁}(i₁) ⋯ v_{tₘ}(iₘ).
     Shape: for two directions, one rectangle for every pair of steps, the earlier step along i and the later along j.
     Settings: more directions than steps, nothing (`layer_zero_of_fewer_steps`); as many, the one box whose sides are the
@@ -290,8 +290,8 @@ theorem box_of_three_steps (k : R) (u v x : ι → R) (h i j : ι) :
 /-! ## 5. Fill: the two regions either side of a walk -/
 
 /-- "The two opposite faces, with the corner each step cuts, fill the rectangle": a relation that composing keeps. The
-    left side is a record, the right side the running total of the steps' own corners. -/
-def fillsRectangle (k : R) (i j : ι) : CompatibleRelation (compose (ι := ι) k) rest (circK (0 : R)) 0 where
+    left side is a record, the right side the running sum of the steps' own corners. -/
+def fillsRectangle (k : R) (i j : ι) : CompositionCompatibleRelation (compose (ι := ι) k) rest (circK (0 : R)) 0 where
   rel a d := a.face i j + a.face j i + k * d = k * (a.length i * a.length j)
   identity := by show (0 : R) + 0 + k * 0 = k * (0 * 0); constructive_ring
   composition {a d a' d'} h h' := by
@@ -304,7 +304,7 @@ def fillsRectangle (k : R) (i j : ι) : CompatibleRelation (compose (ι := ι) k
     Plain words: a walk across a rectangle splits it in two: the region under the walk and the region beside it. Together,
     with the small corner that each slanted step cuts, they fill the rectangle.
     Formal: for a chain of steps v₁, …, vₙ on dial k, face i j + face j i + k·Σ v_t(i)·v_t(j) = k·(length i)·(length j).
-    A flow move: yield chain relation by stepwise relation, for any fold (`CompatibleRelation.fold`), with the relation
+    A flow move: yield chain relation by stepwise relation, for any two operations (`CompositionCompatibleRelation.fold`), with the relation
     `fillsRectangle`.
     Settings: steps along one direction at a time, no corners; steps with as much of i as of j, two equal halves
     (`face_eq_of_equal_directions`); through corners, summation by parts
@@ -312,7 +312,7 @@ def fillsRectangle (k : R) (i j : ι) : CompatibleRelation (compose (ι := ι) k
     Standard terms: summation by parts (analysis); the quasi-shuffle relation in degree two (algebra); integration by parts
     in the limit. Mathlib: `Finset.sum_range_by_parts`. -/
 theorem yield_opposite_faces_and_step_corners_equal_product_of_lengths (k : R) (l : List (ι → R)) (i j : ι) :
-    (chainOfSteps k l).face i j + (chainOfSteps k l).face j i + k * chain 0 (l.map fun v => v i * v j)
+    (chainOfSteps k l).face i j + (chainOfSteps k l).face j i + k * (chain 0 (l.map fun v => v i * v j)).aggregate
       = k * ((chainOfSteps k l).length i * (chainOfSteps k l).length j) :=
   (fillsRectangle k i j).fold step (fun v => v i * v j) l fun v _ => by
     show (0 : R) + 0 + k * (v i * v j) = k * (v i * v j); constructive_ring
@@ -321,7 +321,7 @@ theorem yield_opposite_faces_and_step_corners_equal_product_of_lengths (k : R) (
     same size: the diagonal cuts the rectangle in half. -/
 theorem face_eq_of_equal_directions (k : R) (l : List (ι → R)) (i j : ι) (h : ∀ v ∈ l, v i = v j) :
     (chainOfSteps k l).face i j = (chainOfSteps k l).face j i :=
-  ((CompatibleRelation.ofProperty (op := compose (ι := ι) k) (e := rest)
+  ((CompositionCompatibleRelation.ofProperty (op := compose (ι := ι) k) (e := rest)
       (fun a => a.length i = a.length j ∧ a.face i j = a.face j i) ⟨rfl, rfl⟩ fun a b ha hb =>
       ⟨by rw [length_compose, length_compose, ha.1, hb.1], by rw [face_compose, face_compose, ha.1, hb.1, ha.2, hb.2]⟩).fold
     step (fun _ => ()) l fun v hv => ⟨h v hv, rfl⟩).2
@@ -386,13 +386,13 @@ variable {R : Type} [CommRing R]
 /-- **An open dial keeps the layers apart**: compose numbers with the dial left as a letter q, and the coefficient of qⁿ is
     layer n + 1: lengths, then faces, then volume. -/
 theorem coeff_chain_open_dial_equal_esymm : ∀ (l : List R) (n : Nat),
-    (chain FormalPowerSeries.indeterminate (l.map FormalPowerSeries.constant)).coeff n = esymm l (n + 1)
+    (chain FormalPowerSeries.indeterminate (l.map FormalPowerSeries.constant)).aggregate.coeff n = esymm l (n + 1)
   | [], n => FormalPowerSeries.coeff_zero_series n
   | a :: l, n => by
     have ih := coeff_chain_open_dial_equal_esymm l
-    show (circK _ (FormalPowerSeries.constant a) (chain _ (l.map FormalPowerSeries.constant))).coeff n
+    show (circK _ (FormalPowerSeries.constant a) (chain _ (l.map FormalPowerSeries.constant)).aggregate).coeff n
       = esymm l (n + 1) + a * esymm l n
-    generalize chain _ (l.map FormalPowerSeries.constant) = c at ih ⊢
+    generalize (chain _ (l.map FormalPowerSeries.constant)).aggregate = c at ih ⊢
     unfold circK
     rw [FormalPowerSeries.coeff_add, FormalPowerSeries.coeff_add, FormalPowerSeries.mul_assoc, ih]
     cases n with
@@ -409,16 +409,16 @@ theorem esymm_perm {l l' : List R} (h : l.Perm l') (n : Nat) : esymm l (n + 1) =
 
 /-- **Fixing the dial merges the layers**, and all that is left is the product of the slopes 1 + k·a. -/
 theorem chain_eq_iff_product_of_slopes_eq {k u : R} (hu : u * k = 1) (l l' : List R) :
-    chain k l = chain k l' ↔
+    (chain k l).aggregate = (chain k l').aggregate ↔
       (l.map fun a => 1 + k * a).foldr (· * ·) 1 = (l'.map fun a => 1 + k * a).foldr (· * ·) 1 := by
   rw [← stretch_chain, ← stretch_chain]
   constructor
   · intro h; rw [h]
   · intro h
-    calc chain k l = u * k * chain k l := by rw [hu]; constructive_ring
-      _ = u * (1 + k * chain k l) - u := by constructive_ring
-      _ = u * (1 + k * chain k l') - u := by rw [h]
-      _ = u * k * chain k l' := by constructive_ring
+    calc (chain k l).aggregate = u * k * (chain k l).aggregate := by rw [hu]; constructive_ring
+      _ = u * (1 + k * (chain k l).aggregate) - u := by constructive_ring
+      _ = u * (1 + k * (chain k l').aggregate) - u := by rw [h]
+      _ = u * k * (chain k l').aggregate := by constructive_ring
       _ = _ := by rw [hu]; constructive_ring
 
 end OpenDial
@@ -532,7 +532,7 @@ example : (chainOfSteps 1 [side 0 2, side 1 3]).face 0 1 = 6 ∧ (chainOfSteps 1
 example : (chainOfSteps 1 [side 0 2, side 1 3, side 2 5]).box 0 1 2 = 30 := by decide
 
 -- Fixing the dial merges the layers: on dial 1 a 1 by 1 square and a bare length 3 both total 3; their layers differ.
-example : chain (1 : Int) [1, 1] = chain 1 [3, 0] ∧ esymm [(1 : Int), 1] 2 ≠ esymm [(3 : Int), 0] 2 := by decide
+example : (chain (1 : Int) [1, 1]).aggregate = (chain 1 [3, 0]).aggregate ∧ esymm [(1 : Int), 1] 2 ≠ esymm [(3 : Int), 0] 2 := by decide
 
 -- A miss that marks a bound: round a unit square the record holds the area, 1 (twice it is 2), while the same four steps as
 -- affine maps, slope 1 + x and intercept y, do not compose to a shift at all: their slopes multiply to 0.

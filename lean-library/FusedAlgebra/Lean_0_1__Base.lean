@@ -174,11 +174,11 @@ theorem wpow_one (a : R) (n : Nat) : wpow 1 a n = mpow a n := by
   | zero => rfl
   | succ n ih => rw [wpow, mpow, ih, circK_one]
 
-/-! ### Folds: the two facts every chain reads
+/-! ### Folds: the two facts every aggregate reads
 
   A fold runs an operation along a list. For any operation that groups, a fold can be cut anywhere; when the operation
   also ignores order, the fold ignores the order of the list. Both are proved once here, for any operation, and read
-  by the chain on every dial (page 9.2.5.9), by `foldCirc` below and by the two-dial state (page 0.1.9). -/
+  by the aggregate of a chain on every dial (page 9.2.5.9), by `foldCirc` below and by the two-dial state (page 0.1.9). -/
 
 section Folds
 variable {R : Type} (op : R → R → R) (e : R)
@@ -201,26 +201,56 @@ theorem foldr_eq_of_perm (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hc
 
 end Folds
 
-/-! ### Chains: x₁ ◯[k] x₂ ◯[k] … ◯[k] xₙ -/
+/-! ### A chain and its aggregate
 
-/-- **chain**: the operation run along a list, on any dial.
-    Plain words: compose everything in the list, one after another, and keep the total; an empty list totals 0.
-    Formal: chain k [x₁, …, xₙ] = x₁ ∘ₖ (x₂ ∘ₖ (… ∘ₖ (xₙ ∘ₖ 0))), Lean's own `List.foldr` of the operation, starting
-    from its identity 0.
-    This is the one word for an aggregate in Root Composition Language. Its settings have names of their own, each
-    with a one-line bridge: a sum is the chain on dial 0 (`chain_zero_eq_sumL`; over 0, …, m − 1,
-    `CircleOp.E.chain_zero_range_eq_rsum`), the plain circle fold is dial 1 (`chain_one_eq_foldCirc`), a power is n
-    copies of one element (`chain_replicate_eq_wpow`), and 1 plus the chain on dial 1 is a product of 1 + x
-    (`Moves.Borrowed.stretch_chain`).
-    Standard terms: fold, reduce (computer science); an aggregate such as `SUM` over a column (SQL); a finite product
-    in a monoid (algebra; Mathlib `List.prod` on `Weighted k`); composing a stack of transforms (graphics); stages in
-    series (engineering). -/
-def chain (k : R) (l : List R) : R := l.foldr (circK k) 0
+  Two things, kept apart. A **chain** is the links in order, each one still there. Its **aggregate** is the one number
+  you get by composing them all. A **sum** is the aggregate on dial 0. Different chains can share an aggregate (on dial
+  4, both 2, 12 and 5, 5 come to 110), so the number alone doesn't say which chain it came from. -/
 
-theorem chain_nil (k : R) : chain k [] = 0 := rfl
+/-- **Chain**: links in order, with the operation that composes them, each link still there.
+    Plain words: a row of things to compose, first to last, and how to compose them. Nothing has been worked out yet, so
+    nothing is lost: you can read any link, cut the row, or add to it.
+    Formal: an operation on A, the value its empty chain gives, and a list of links in A. On dial k the operation is ∘ₖ and
+    the empty chain gives 0, written `chain k l`.
+    Settings: numbers on dial k (`chain`); affine maps under composition (`Moves.Borrowed.foldLines`); pairs on two dials
+    (`CircleOp.aggregateState`, page 0.1.9); layer records (`Moves.Layers.chainOfSteps`, page 9.2.5.9.1).
+    Standard terms: a word in the free monoid, with the map that multiplies it out (algebra); a list with its reducer and
+    initial value (computer science); the rows of a group, before `SUM` (SQL); a transform stack (graphics); stages in
+    series (engineering). Not the order theorist's chain (a totally ordered subset) and not the topologist's (a formal
+    sum of cells). -/
+structure Chain (A : Type) where
+  /-- **operation**: how two neighbours compose; on dial k, a ∘ₖ b = a + b + k·a·b. -/
+  operation : A → A → A
+  /-- **identity**: what a chain with no links gives; on every dial, 0. -/
+  identity : A
+  /-- **links**: what is to be composed, first to last. -/
+  links : List A
+
+/-- **aggregate**: the one value you get by composing all the links.
+    Plain words: compose everything in the chain, one after another, and keep the result.
+    Formal: for links x₁, …, xₙ it is x₁ ∘ (x₂ ∘ (… (xₙ ∘ identity))), Lean's own `List.foldr`; on dial k,
+    x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ, and 0 for no links.
+    It is the one word for composing a whole list. The older names are settings of it, each with a one-line bridge: a sum
+    is the aggregate on dial 0 (`chain_zero_eq_sumL`; over 0, …, m − 1, `CircleOp.E.chain_zero_range_eq_rsum`), the plain
+    circle fold is dial 1 (`chain_one_eq_foldCirc`), a power is n copies of one link (`chain_replicate_eq_wpow`), and 1
+    plus the aggregate on dial 1 is a product of 1 + x (`Moves.Borrowed.stretch_chain`).
+    Standard terms: fold, reduce (computer science); an aggregate such as `SUM` over a column (SQL); a finite product in a
+    monoid (algebra; Mathlib `List.prod`); the composite of a transform stack (graphics). -/
+def Chain.aggregate {A : Type} (c : Chain A) : A := c.links.foldr c.operation c.identity
+
+/-- **chain k l**: the chain on dial k with links l, x₁ ◯[k] x₂ ◯[k] … ◯[k] xₙ before it is worked out.
+    Plain words: the list l, to be composed on dial k.
+    Formal: operation ∘ₖ, identity 0, links l. Its one number is `(chain k l).aggregate`. -/
+abbrev chain (k : R) (l : List R) : Chain R := ⟨circK k, 0, l⟩
+
+theorem chain_nil (k : R) : (chain k []).aggregate = 0 := rfl
 
 /-- One more link at the front is one more composition. -/
-theorem chain_cons (k a : R) (l : List R) : chain k (a :: l) = circK k a (chain k l) := rfl
+theorem chain_cons (k a : R) (l : List R) : (chain k (a :: l)).aggregate = circK k a (chain k l).aggregate := rfl
+
+-- Two chains, one aggregate: on dial 4, 2 ∘ 12 = 5 ∘ 5 = 110, and the links still tell them apart.
+example : (chain (4 : Nat) [2, 12]).aggregate = (chain 4 [5, 5]).aggregate
+    ∧ (chain (4 : Nat) [2, 12]).links ≠ (chain 4 [5, 5]).links := by decide
 
 /-- The circle operation of a list. -/
 def foldCirc : List R → R
@@ -237,20 +267,20 @@ def sumL : List R → R
   | [] => 0
   | a :: l => a + sumL l
 
-/-! One word for every aggregate: each older name is `chain` with a setting. -/
+/-! One word for every aggregate: each older name is the aggregate of a chain with a setting. -/
 
-/-- A sum is the chain on dial 0. -/
-theorem chain_zero_eq_sumL : ∀ l : List R, chain 0 l = sumL l
+/-- A sum is the aggregate on dial 0. -/
+theorem chain_zero_eq_sumL : ∀ l : List R, (chain 0 l).aggregate = sumL l
   | [] => rfl
   | a :: l => by rw [chain_cons, circK_weight_zero, chain_zero_eq_sumL l]; rfl
 
-/-- The circle operation of a list is the chain on dial 1. -/
-theorem chain_one_eq_foldCirc : ∀ l : List R, chain 1 l = foldCirc l
+/-- The circle operation of a list is the aggregate on dial 1. -/
+theorem chain_one_eq_foldCirc : ∀ l : List R, (chain 1 l).aggregate = foldCirc l
   | [] => rfl
   | a :: l => by rw [chain_cons, circK_one, chain_one_eq_foldCirc l]; rfl
 
-/-- A power is the chain of n copies. -/
-theorem chain_replicate_eq_wpow (k a : R) : ∀ n : Nat, chain k (List.replicate n a) = wpow k a n
+/-- A power is the aggregate of n copies. -/
+theorem chain_replicate_eq_wpow (k a : R) : ∀ n : Nat, (chain k (List.replicate n a)).aggregate = wpow k a n
   | 0 => rfl
   | n + 1 => by rw [List.replicate_succ, chain_cons, chain_replicate_eq_wpow k a n, circK_comm]; rfl
 
@@ -266,7 +296,7 @@ theorem foldCirc_lift (l : List R) : 1 + foldCirc l = prodL (l.map (fun x => 1 +
   | nil => simp only [foldCirc, List.map, prodL]; constructive_ring
   | cons a l ih => simp only [foldCirc, List.map, prodL]; rw [circ_lift, ih]
 
-/-- Order never matters: any reshuffle gives the same total. -/
+/-- Order never matters: any reshuffle gives the same aggregate. -/
 theorem foldCirc_perm {l l' : List R} (h : List.Perm l l') : foldCirc l = foldCirc l' := by
   rw [← chain_one_eq_foldCirc, ← chain_one_eq_foldCirc]
   exact foldr_eq_of_perm (circK 1) 0 (circK_assoc 1) (circK_comm 1) h
