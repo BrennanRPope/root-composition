@@ -444,7 +444,6 @@ theorem adding_reading_weighs_light_readings (c : Fraction) (hc : c ≠ 0) (φ :
     apply Pl.ext <;> simp only <;> constructive_arith
   have h1 := additive_fraction_map_is_scaling (fun a => φ (frameOfStretches c a 0)) fwd (plus c v)
   have h2 := additive_fraction_map_is_scaling (fun a => φ (frameOfStretches c 0 a)) bwd (minus c v)
-  simp only at h1 h2
   have h3 := congrArg φ (event_of_readings c hc v)
   rw [h, h1, h2] at h3
   exact h3
@@ -551,7 +550,6 @@ theorem order_keeping_change_is_frame_change (q c : Fraction) (hq : q * (c * c) 
   -- so the new light readings weigh the old ones
   have readP := adding_reading_weighs_light_readings c hc0 (fun v => plus c (G v)) addP
   have readM := adding_reading_weighs_light_readings c hc0 (fun v => minus c (G v)) addM
-  simp only at readP readM
   generalize plus c (G (frameOfStretches c 1 0)) = α at readP
   generalize plus c (G (frameOfStretches c 0 1)) = β at readP
   generalize minus c (G (frameOfStretches c 1 0)) = γ at readM
