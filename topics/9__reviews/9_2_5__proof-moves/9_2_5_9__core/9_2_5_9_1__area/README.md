@@ -189,6 +189,8 @@ opposite faces and never the two themselves.
   start is kept, and the shape of whatever was not recorded.
 - [9.2.5.9.1.3 Curves with jumps](9_2_5_9_1_3__jumps/README.md): a jump is crossed while the clock stands still, and the crossing
   is one link of the chain of records.
+- [9.2.5.9.1.5 The full structure a chain builds](9_2_5_9_1_5__full-structure/README.md): every length, rectangle and box kept as its
+  own piece, with the layer record and the aggregate as sums over them.
 
 ## Next steps
 

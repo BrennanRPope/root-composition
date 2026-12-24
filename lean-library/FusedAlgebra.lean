@@ -13,6 +13,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveRecord
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1_2__Recomposition
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1_3__Jumps
+import FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1__Vectors
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
