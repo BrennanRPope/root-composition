@@ -168,6 +168,10 @@ def qnum (q : Moves.Fraction) : Nat → Moves.Fraction
   | 0 => 0
   | m + 1 => qnum q m + pw q m
 
+/-- `qnum` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem qnum_eq_aggregate (q : Moves.Fraction) (n : Nat) : qnum q n = (CircleOp.chain 0 ((List.range n).map (fun i => pw q i))).aggregate :=
+  Moves.running_sum_eq_aggregate (qnum q) _ rfl (fun _ => rfl) n
+
 /-- m equal atoms of size g have measure g·[m]_q with q = 1 + λg. -/
 theorem lam_equal_atoms (k g : Moves.Fraction) (m : Nat) :
     lam k (List.replicate m g) = g * qnum (1 + k * g) m := by
@@ -276,6 +280,10 @@ def prodD {α β : Type} : List (α × Moves.Fraction) → List (β × Moves.Fra
 def mass {α : Type} : List (α × Moves.Fraction) → Moves.Fraction
   | [] => 0
   | (_, w) :: ws => w + mass ws
+
+/-- `mass` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem mass_eq_aggregate {α : Type} (l : List (α × Moves.Fraction)) : mass l = (CircleOp.chain 0 (l.map Prod.snd)).aggregate :=
+  Moves.list_sum_eq_aggregate mass _ rfl (fun _ _ => rfl) l
 
 theorem Ex_append {α : Type} (l m : List (α × Moves.Fraction)) (f : α → Moves.Fraction) :
     Ex (l ++ m) f = Ex l f + Ex m f := by

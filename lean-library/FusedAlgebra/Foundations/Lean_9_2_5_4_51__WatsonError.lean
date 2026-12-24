@@ -721,6 +721,11 @@ def mainConst : Nat → 𝔽
   | 0 => 0
   | k + 1 => mainConst k + absValue (W.a k) * ((W.termShells k).nearC + (W.termShells k).farC)
 
+/-- `mainConst` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem mainConst_eq_aggregate (n : Nat) : mainConst W n = (CircleOp.chain 0 ((List.range n).map fun k =>
+    absValue (W.a k) * ((W.termShells k).nearC + (W.termShells k).farC))).aggregate :=
+  Moves.running_sum_eq_aggregate (mainConst W) _ rfl (fun _ => rfl) n
+
 theorem mainConst_nonneg : ∀ k, 0 ≤ W.mainConst k
   | 0 => OrderedFieldFacts.le_refl
   | k + 1 => by

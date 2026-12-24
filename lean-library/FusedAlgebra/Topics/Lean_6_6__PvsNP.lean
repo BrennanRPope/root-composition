@@ -41,6 +41,7 @@
   5. Min-plus (tropical) laws on Nat, the algebra of dynamic programming
      (`minplus_distrib`).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial
@@ -170,6 +171,10 @@ def foldW (k : R) : List R → R
 def countT : List Bool → Nat
   | [] => 0
   | b :: l => (if b then 1 else 0) + countT l
+
+/-- `countT` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem countT_eq_aggregate (l : List Bool) : countT l = (CircleOp.chain 0 (l.map (fun b => if b then 1 else 0))).aggregate :=
+  Moves.list_sum_eq_aggregate countT _ rfl (fun _ _ => rfl) l
 
 /-- The dial folded over witnesses is the q-integer of the witness count, q = k + 1. -/
 theorem witness_fold (k : R) (bs : List Bool) :

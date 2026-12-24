@@ -27,6 +27,7 @@
   ours is only the reading on the cube and the rung flow.
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_5_1__Combinatorics.lean; merged unchanged; no exact twins.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
@@ -132,6 +133,10 @@ def ffold : Nat → Nat
   | 0 => 0
   | m + 1 => ffold m ◯ (m + 1)
 
+/-- `ffold` is an aggregate on dial 1, so every fact about aggregates reads on it. -/
+theorem ffold_eq_aggregate (n : Nat) : ffold n = (CircleOp.chain 1 ((List.range n).map (fun i : Nat => i + 1))).aggregate :=
+  Moves.running_fold_eq_aggregate ffold _ rfl (fun _ => (CircleOp.circK_one _ _).symm) n
+
 /-- **n! − 1 is a circle-operation fold**: 1 + (1 ◯ 2 ◯ ⋯ ◯ m) = (m + 1)!. -/
 theorem ffold_fact (m : Nat) : ffold m + 1 = fact (m + 1) := by
   induction m with
@@ -146,6 +151,10 @@ theorem ffold_small : (List.range 8).map ffold = [0, 1, 5, 23, 119, 719, 5039, 4
 def kfold (k : Int) : Nat → Int
   | 0 => 0
   | m + 1 => circK k (kfold k m) (m + 1)
+
+/-- `kfold` is an aggregate on dial k, so every fact about aggregates reads on it. -/
+theorem kfold_eq_aggregate (k : Int) (n : Nat) : kfold k n = (CircleOp.chain k ((List.range n).map (fun i : Nat => (i : Int) + 1))).aggregate :=
+  Moves.running_fold_eq_aggregate (kfold k) _ rfl (fun _ => rfl) n
 
 /-- Rising product (1 + k)(1 + 2k)⋯(1 + mk). -/
 def rprod (k : Int) : Nat → Int
@@ -213,8 +222,8 @@ theorem derangements_values : (List.range 9).map der = [1, 0, 1, 2, 9, 44, 265, 
 
 /-! # 5. The exponential formula: E applied to connected pieces -/
 
-/-- Sum of a list of naturals. -/
-def nsum (l : List Nat) : Nat := l.foldl (· + ·) 0
+/-- Sum of a list of naturals, read off the core's sum, which is the aggregate on dial 0 (`chain_zero_eq_sumL`). -/
+def nsum (l : List Nat) : Nat := CircleOp.sumL l
 
 /-- Structures made of a nonempty-or-empty set of connected pieces, by the rooted
     recurrence g(n+1) = Σⱼ C(n, j)·c(j+1)·g(n − j): the piece holding the last point

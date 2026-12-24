@@ -243,6 +243,36 @@ theorem yield_chain_equal_by_closed_loop_of_corrections (k : R) (s t d r : Nat �
     rw [← circK_zero k (chain k _).aggregate, ← undo, ← circK_assoc, c, closed, undo]
   rw [List.map_congr_left fun i hi => step i (List.mem_range.mp hi), ← LevelSets.chain_map_compose, z, circK_zero]
 
+/-! ### Private sums and folds, read as aggregates
+
+Two shapes cover the running totals and list totals that pages define for themselves: one more link at the end (counted by
+a whole number) and one more link in front (read off a list). A page ties its own total to the aggregate in one line with
+these, and every fact about aggregates then reads on it. -/
+
+/-- **A running fold is an aggregate**: a value that starts at 0 and composes one more link at the end is the aggregate of
+    the links so far. Collapse with the running value as the places and the links as the steps. -/
+theorem running_fold_eq_aggregate {k : R} (f g : Nat → R) (start : f 0 = 0) (link : ∀ n, f (n + 1) = circK k (f n) (g n))
+    (n : Nat) : f n = (chain k ((List.range n).map g)).aggregate := by
+  have c := yield_end_equal_start_composed_with_chain_of_steps k g f n fun i _ => (circK_comm k _ _).trans (link i).symm
+  rw [start, circK_zero] at c; exact c.symm
+
+/-- A running sum is the aggregate of its terms on dial 0. -/
+theorem running_sum_eq_aggregate (f g : Nat → R) (start : f 0 = 0) (link : ∀ n, f (n + 1) = f n + g n) :
+    ∀ n, f n = (chain 0 ((List.range n).map g)).aggregate :=
+  running_fold_eq_aggregate f g start fun n => (link n).trans (circK_weight_zero _ _).symm
+
+/-- **A fold along a list is an aggregate**: a function of lists that is 0 on the empty list and composes the front
+    element's link onto the rest is the aggregate of the links. -/
+theorem list_fold_eq_aggregate {k : R} {α : Type} (f : List α → R) (g : α → R) (empty : f [] = 0)
+    (link : ∀ a l, f (a :: l) = circK k (g a) (f l)) : ∀ l, f l = (chain k (l.map g)).aggregate
+  | [] => empty
+  | a :: l => by rw [link, list_fold_eq_aggregate f g empty link l]; rfl
+
+/-- A sum along a list is the aggregate of its terms on dial 0. -/
+theorem list_sum_eq_aggregate {α : Type} (f : List α → R) (g : α → R) (empty : f [] = 0)
+    (link : ∀ a l, f (a :: l) = g a + f l) : ∀ l, f l = (chain 0 (l.map g)).aggregate :=
+  list_fold_eq_aggregate f g empty fun a l => (link a l).trans (circK_weight_zero _ _).symm
+
 end Chain
 
 section Examples

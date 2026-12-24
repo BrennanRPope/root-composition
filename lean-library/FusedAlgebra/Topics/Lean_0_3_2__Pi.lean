@@ -249,6 +249,10 @@ def greg (x : α) : Nat → α
   | 0 => 0
   | n + 1 => greg x n + (-1) ^ n * gt x n
 
+/-- `greg` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem greg_eq_aggregate (x : α) (n : Nat) : greg x n = (CircleOp.chain 0 ((List.range n).map (fun i => (-1) ^ i * gt x i))).aggregate :=
+  Moves.running_sum_eq_aggregate (greg x) _ rfl (fun _ => rfl) n
+
 /-- a'/d ≤ a/b when 0 < b ≤ d and 0 ≤ a' ≤ a: a'/d times b stays under a'/d times d = a' ≤ a -/
 theorem div_le_div_of {a a' b d : α} (hb : 0 < b) (hbd : b ≤ d) (ha' : 0 ≤ a') (haa : a' ≤ a) :
     a' / d ≤ a / b := by

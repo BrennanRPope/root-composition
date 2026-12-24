@@ -14,6 +14,7 @@
   the sheet-flow lens section) and compiled here with core Lean 4.37.0-rc1. It was already
   written on FusedAlgebra.Lean_0_1__Base.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
@@ -106,6 +107,10 @@ end Field
 def addPow (a : Nat) : Nat → Nat
   | 0 => 0
   | n + 1 => addPow a n + a
+
+/-- `addPow` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem addPow_eq_aggregate (a : Nat) (n : Nat) : addPow a n = (CircleOp.chain 0 ((List.range n).map (fun _ => a))).aggregate :=
+  Moves.running_sum_eq_aggregate (addPow a) _ rfl (fun _ => rfl) n
 
 /-- Rung 0, count d: the line d·a. -/
 theorem addPow_eq (a d : Nat) : addPow a d = d * a := by

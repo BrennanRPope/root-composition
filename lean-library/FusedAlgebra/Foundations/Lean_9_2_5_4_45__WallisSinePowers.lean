@@ -259,6 +259,10 @@ def sinePowSlope : Nat → α
   | 0 => 0
   | m + 1 => 1 * 2 + 1 * sinePowSlope m
 
+/-- `sinePowSlope` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem sinePowSlope_eq_aggregate (n : Nat) : sinePowSlope n = (CircleOp.chain 0 ((List.range n).map (fun _ => (2 : α)))).aggregate :=
+  Moves.running_sum_eq_aggregate sinePowSlope _ rfl (fun _ => by simp only [sinePowSlope]; constructive_ring) n
+
 theorem sinePowSlope_nonneg : ∀ m, (0 : α) ≤ sinePowSlope m
   | 0 => OrderedFieldFacts.le_refl
   | m + 1 => by have : (0 : α) ≤ sinePowSlope m := sinePowSlope_nonneg m; simp only [sinePowSlope]; constructive_linarith

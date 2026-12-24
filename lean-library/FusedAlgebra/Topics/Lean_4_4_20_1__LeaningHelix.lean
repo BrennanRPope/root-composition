@@ -1671,6 +1671,10 @@ theorem coin_keeps (c s : Moves.Fraction) (h : c * c + s * s = 1) (z : Cell) : n
 /-- Total over the first n sites. -/
 def tot (n : Nat) (f : Nat → Moves.Fraction) : Moves.Fraction := ((List.range n).map f).sum
 
+/-- `tot` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem tot_eq_aggregate (n : Nat) (f : Nat → Moves.Fraction) : tot n f = (CircleOp.chain 0 ((List.range n).map f)).aggregate :=
+  (Moves.list_sum_eq_aggregate List.sum (fun x => x) rfl (fun _ _ => List.sum_cons) _).trans (by rw [List.map_id'])
+
 theorem tot_succ (n : Nat) (f : Nat → Moves.Fraction) : tot (n + 1) f = tot n f + f n := by
   unfold tot; rw [List.range_succ, List.map_append, List.sum_append]; simp; constructive_arith
 

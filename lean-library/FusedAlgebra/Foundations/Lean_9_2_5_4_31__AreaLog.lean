@@ -108,6 +108,10 @@ def atRateSum (z : 𝕜) : Nat → 𝕜
   | 0 => 0
   | K + 1 => atRateSum z K + 2 * (z * z) ^ K
 
+/-- `atRateSum` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem atRateSum_eq_aggregate (z : 𝕜) (n : Nat) : atRateSum z n = (CircleOp.chain 0 ((List.range n).map (fun i => 2 * (z * z) ^ i))).aggregate :=
+  Moves.running_sum_eq_aggregate (atRateSum z) _ rfl (fun _ => rfl) n
+
 
 /-- The first K terms of log's series rise like `atRateSum`, to second order, for z in [−X, X]. -/
 theorem close_atSum {X : 𝕜} (hX : 0 ≤ X) :
