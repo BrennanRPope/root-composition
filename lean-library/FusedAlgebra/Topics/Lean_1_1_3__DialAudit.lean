@@ -12,6 +12,7 @@
   4. A unit change moves the order dial's swap constant not at all (q is unit-free), while it
      moves k: the contrast the audit draws between q and k.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -58,10 +59,18 @@ def qint (q : R) : Nat → R
   | 0 => 0
   | n + 1 => qint q n + q ^ n
 
+/-- `qint` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem qint_eq_aggregate (q : R) (n : Nat) : qint q n = (CircleOp.chain 0 ((List.range n).map (fun i => q ^ i))).aggregate :=
+  Moves.running_sum_eq_aggregate (qint q) _ rfl (fun _ => rfl) n
+
 /-- The n-fold ◯[k] power of 1. -/
 def powOne (k : R) : Nat → R
   | 0 => 0
   | n + 1 => circK k (powOne k n) 1
+
+/-- `powOne` is an aggregate on dial k, so every fact about aggregates reads on it. -/
+theorem powOne_eq_aggregate (k : R) (n : Nat) : powOne k n = (CircleOp.chain k ((List.range n).map (fun _ => 1))).aggregate :=
+  Moves.running_fold_eq_aggregate (powOne k) _ rfl (fun _ => rfl) n
 
 theorem qint_pow (q : R) (n : Nat) : 1 + (q - 1) * qint q n = q ^ n := by
   induction n with

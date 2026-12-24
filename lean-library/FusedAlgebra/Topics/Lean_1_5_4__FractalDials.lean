@@ -39,6 +39,7 @@
                                  level and fit no c·bⁿ: no shape dial (all of which
                                  keep c·bⁿ) reaches the power set's growth.
 -/
+import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
@@ -122,8 +123,8 @@ theorem pieces_join_closed (c b c' b' n : Nat) :
 theorem four_corner_is_tree (m : Nat) : 2 ^ m * 2 ^ m = 2 ^ (2 * m) := by
   rw [← Nat.pow_add, Nat.two_mul]
 
-/-- sum of a list of rationals -/
-def sumR : List Moves.Fraction → Moves.Fraction := List.foldl (· + ·) 0
+/-- Sum of a list of fractions, read off the core's sum, which is the aggregate on dial 0 (`chain_zero_eq_sumL`). -/
+def sumR (l : List Moves.Fraction) : Moves.Fraction := CircleOp.sumL l
 
 /-- binary 0.0111…1 (ones in places 2 to 40) plus one more step 2^-40 is 0.1:
     the two codes of a dyadic point are glued in the stick. -/

@@ -15,6 +15,7 @@
     3. the linking count adds when two ribbons are spliced end to end (`lk_append`): it composes like the operation at
        k = 0, and no sync of the frames along the rope can change it.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Yarn
@@ -45,6 +46,10 @@ def tw : List Ev → Int
 def lk2 : List Ev → Int
   | [] => 0
   | e :: l => edgeX e + lk2 l
+
+/-- `lk2` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem lk2_eq_aggregate (l : List Ev) : lk2 l = (CircleOp.chain 0 (l.map edgeX)).aggregate :=
+  Moves.list_sum_eq_aggregate lk2 _ rfl (fun _ _ => rfl) l
 
 /-- 1. Lk = Tw + Wr (twice over, so it stays in whole numbers). -/
 theorem lk_split (l : List Ev) : lk2 l = 2 * (tw l + wr l) := by

@@ -24,6 +24,7 @@
   Merged at Topics/Chemistry/Lean_8_1_1__ChemQuantum; it now uses Base's ◯.
   Four exact twins of Base removed (see the comment in the Ring section).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -98,6 +99,10 @@ theorem spin_multiplicity (s1 s2 : Nat) : (s1 + 1) * (s2 + 1) = (s1 ◯ s2) + 1 
 def oddSum : Nat → Nat
   | 0 => 1
   | n + 1 => oddSum n + (2 * (n + 1) + 1)
+
+/-- `oddSum` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem oddSum_eq_aggregate (m : Nat) : oddSum m = (CircleOp.chain 0 ((List.range (m + 1)).map fun i => 2 * i + 1)).aggregate :=
+  Moves.running_sum_eq_aggregate (fun | 0 => 0 | i + 1 => oddSum i) _ rfl (fun | 0 => rfl | _ + 1 => rfl) (m + 1)
 
 theorem clebsch_gordan_square (n : Nat) : oddSum n = (n + 1) * (n + 1) := by
   induction n with

@@ -109,6 +109,11 @@ def seriesPrim (n Q : Nat) : Nat → α → α
   | L + 1, u => seriesPrim n Q L u +
       expTerm (-1 : α) L * (u ^ (n + (Q + 1) * L + 1) * (((n + (Q + 1) * L : Nat) : α) + 1)⁻¹)
 
+/-- `seriesPrim` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem seriesPrim_eq_aggregate (n Q L : Nat) (u : α) : seriesPrim n Q L u = (CircleOp.chain 0 ((List.range L).map fun i =>
+    expTerm (-1 : α) i * (u ^ (n + (Q + 1) * i + 1) * (((n + (Q + 1) * i : Nat) : α) + 1)⁻¹))).aggregate :=
+  Moves.running_sum_eq_aggregate (fun L => seriesPrim n Q L u) _ rfl (fun _ => rfl) L
+
 theorem seriesPrim_close {X : α} (hX : 0 ≤ X) (n Q : Nat) :
     ∀ L, CloseAntiderivative (seriesPrim n Q L) (fun u => u ^ n * expSum (-(u ^ (Q + 1))) L) 0 X
   | 0 => ⟨0, OrderedFieldFacts.le_refl, fun x y _ _ _ => by simp only [seriesPrim, expSum]; constructor <;> constructive_linarith⟩

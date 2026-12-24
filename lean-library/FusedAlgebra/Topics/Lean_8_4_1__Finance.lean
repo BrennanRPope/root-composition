@@ -51,6 +51,10 @@ def gsum (q : Moves.Fraction) : Nat → Moves.Fraction
   | 0 => 0
   | n + 1 => gsum q n + q ^ (n + 1)
 
+/-- `gsum` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem gsum_eq_aggregate (q : Moves.Fraction) (n : Nat) : gsum q n = (CircleOp.chain 0 ((List.range n).map (fun i => q ^ (i + 1)))).aggregate :=
+  Moves.running_sum_eq_aggregate (gsum q) _ rfl (fun _ => rfl) n
+
 theorem gordon (q j : Moves.Fraction) (h : q * (1 + j) = 1) : ∀ N, j * gsum q N = 1 - q ^ N
   | 0 => by simp only [gsum]; constructive_ring
   | N + 1 => by

@@ -24,6 +24,7 @@
   Complex dimensions (the wobble) are the complex s with x(s) = 1; they are
   computed in checks.py, not proved here.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
@@ -64,6 +65,10 @@ theorem words_weigh (l : List R) (n : Nat) :
 def wordPartial (x : R) : Nat → R
   | 0 => 0
   | n + 1 => wordPartial x n + x ^ n
+
+/-- `wordPartial` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem wordPartial_eq_aggregate (x : R) (n : Nat) : wordPartial x n = (CircleOp.chain 0 ((List.range n).map (fun i => x ^ i))).aggregate :=
+  Moves.running_sum_eq_aggregate (wordPartial x) _ rfl (fun _ => rfl) n
 
 /-- **All depths together are the k = −1 element:** (1 − x)·Σ_{j<n} xʲ = 1 − xⁿ. -/
 theorem word_series (x : R) (n : Nat) : (1 - x) * wordPartial x n = 1 - x ^ n := by

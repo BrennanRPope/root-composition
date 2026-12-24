@@ -695,6 +695,10 @@ def sumOver (f : Int × Int → Int) : List (Int × Int) → Int
   | [] => 0
   | v :: l => f v + sumOver f l
 
+/-- `sumOver` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem sumOver_eq_aggregate (f : Int × Int → Int) (l : List (Int × Int)) : sumOver f l = (CircleOp.chain 0 (l.map f)).aggregate :=
+  Moves.list_sum_eq_aggregate (sumOver f) _ rfl (fun _ _ => rfl) l
+
 /-- **Adds over side picks.** Plain words: reading two collections put together (axiom 1b's side picks) gives the two
 readings added. Formally: T (l ++ l') = T l + T l'. -/
 def AddsOverSidePicks (T : List (Int × Int) → Int) : Prop :=

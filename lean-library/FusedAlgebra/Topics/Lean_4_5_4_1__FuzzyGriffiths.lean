@@ -85,6 +85,10 @@ def lsum {α : Type} : List α → (α → Int) → Int
   | [], _ => 0
   | a :: l, f => f a + lsum l f
 
+/-- `lsum` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem lsum_eq_aggregate {α : Type} (f : α → Int) (l : List α) : lsum l f = (CircleOp.chain 0 (l.map f)).aggregate :=
+  Moves.list_sum_eq_aggregate (fun l => lsum l f) _ rfl (fun _ _ => rfl) l
+
 theorem lsum_add {α : Type} (l : List α) (f g : α → Int) :
     lsum l (fun a => f a + g a) = lsum l f + lsum l g := by
   induction l with

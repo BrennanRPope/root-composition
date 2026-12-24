@@ -22,6 +22,7 @@
   Merged unchanged at Topics/Chemistry/Lean_8_1_3__ChemPeriodic; it now uses Base's ◯. No exact twins:
   q_integer is wpow_lift at a = 1, and the Nat corner laws are Nat-only.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -39,6 +40,10 @@ theorem shell_square (m : Nat) : (m + 1) * (m + 1) = 1 + (m ◯ m) := by
 def shellOrbitals : Nat → Nat
   | 0 => 1
   | m + 1 => shellOrbitals m + (2 * (m + 1) + 1)
+
+/-- `shellOrbitals` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem shellOrbitals_eq_aggregate (m : Nat) : shellOrbitals m = (CircleOp.chain 0 ((List.range (m + 1)).map fun i => 2 * i + 1)).aggregate :=
+  Moves.running_sum_eq_aggregate (fun | 0 => 0 | i + 1 => shellOrbitals i) _ rfl (fun | 0 => rfl | _ + 1 => rfl) (m + 1)
 
 /-- The gnomons fill the square: shell n = m + 1 holds n² orbitals. -/
 theorem gnomons_fill (m : Nat) : shellOrbitals m = (m + 1) * (m + 1) := by
@@ -83,6 +88,10 @@ theorem periods : (List.range 7).map (fun i => periodLen (i + 1)) = [2, 8, 8, 18
 def nobleZ : Nat → Nat
   | 0 => 0
   | p + 1 => nobleZ p + periodLen (p + 1)
+
+/-- `nobleZ` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem nobleZ_eq_aggregate (n : Nat) : nobleZ n = (CircleOp.chain 0 ((List.range n).map (fun i => periodLen (i + 1)))).aggregate :=
+  Moves.running_sum_eq_aggregate nobleZ _ rfl (fun _ => rfl) n
 
 theorem noble_gases : (List.range 7).map (fun i => nobleZ (i + 1)) = [2, 10, 18, 36, 54, 86, 118] := by
   decide
