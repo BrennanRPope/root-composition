@@ -89,13 +89,13 @@ what the first m steps and the rest build, for some m (`split_of_fullStructure`)
 are the parts that can't be split.
 
 Composing layer records gives no such hint. Among all records every one is a part of every other, because records have an undo
-(`exists_compose_eq`). A record known to come from a chain of steps does say more, through its higher entries. The pieces show every
-cut directly.
+(`exists_compose_eq`). A record known to come from a chain of steps does say more, because that chain can nearly be read back from it
+(next paragraph). The pieces show every cut directly.
 
 **What the sums forget.** The structure gives back every step, in order (`links_fullStructure`), so it and the list of steps settle each
-other. The layer record drops a step of nothing (`chainOfSteps_zero_step`) and the order of two neighbouring steps along one line
-(`steps_commute_iff`), and on dial 0 it keeps only lengths. Where two pieces land in one entry, other entries can still tell
-them apart:
+other. The layer record, on a dial with an inverse, loses exactly two things: steps of nothing, and the order of neighbouring steps
+along one line (page [9.2.5.9.1.4](../9_2_5_9_1_4__signature/README.md), over a field where equality can be decided). On dial 0 it
+keeps only lengths. So where two pieces land in one entry, the other entries still tell them apart:
 
 ![The walk 2 right, 3 up, 5 right. The entry for right holds both 2 and 5; every other entry holds one piece](figures/folding.png)
 
