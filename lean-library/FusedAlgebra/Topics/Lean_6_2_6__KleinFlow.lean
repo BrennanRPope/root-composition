@@ -8,7 +8,7 @@
   The Klein bottle is a torus folded by a glide: slide half way along x and flip y. Spin seen in this mirror turns the
   other way. Everything here follows from that one minus sign, and nothing needs real numbers:
   - on a grid the glide only reshuffles the points, so the total of anything that flips sign equals minus itself, and is 0
-    (the sign-reversing recipe of `yield_chain_zero_by_undoing_permutation`); so are the totals of its odd powers (`sum_comp_eq_zero_of_odd`);
+    (the sign-reversing recipe of `yield_aggregate_zero_by_undoing_permutation`); so are the totals of its odd powers (`sum_comp_eq_zero_of_odd`);
   - the only steady sweeping flow that survives runs along the glide (`uniform_flow_iff`);
   - a steady flow's rule from streamfunction to spin is odd (`relation_odd`);
   - the round lone vortex is the square case of (A² + B²)² = 4A²B² + (A² − B²)² (`lone_vortex`);
@@ -38,9 +38,9 @@ variable {R : Type} [CommRing R]
 theorem sum_comp_eq_zero_of_odd (double : ∀ r : R, r + r = 0 → r = 0) {α : Type} (xs : List α) (σ : α → α)
     (hσ : (xs.map σ).Perm xs) (f : α → R) (h : ∀ x, f (σ x) = -f x) (F : R → R) (hF : ∀ a, F (-a) = -F a) :
     sumL (xs.map fun x => F (f x)) = 0 := by
-  -- the sign-reversing recipe of yield chain zero by undoing permutation, on dial 0
-  rw [← Moves.LevelSets.chain_zero_eq_sumL]
-  exact Moves.LevelSets.yield_chain_zero_by_undoing_permutation 0 xs σ hσ (fun x => F (f x))
+  -- the sign-reversing recipe of yield aggregate zero by undoing permutation, on dial 0
+  rw [← Moves.LevelSets.aggregate_zero_eq_sumL]
+  exact Moves.LevelSets.yield_aggregate_zero_by_undoing_permutation 0 xs σ hσ (fun x => F (f x))
     (fun x _ => by show circK 0 (F (f x)) (F (f (σ x))) = 0; rw [circK_weight_zero, h, hF]; constructive_ring)
     (fun hr => double _ (by rwa [circK_weight_zero] at hr))
 

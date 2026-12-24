@@ -7,7 +7,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle
 of what you have walked over rises too. In series form, sinh z / z = 1 + z²/3! + z⁴/5! + …: every coefficient
 is at or above 0, so every term grows with z, and so does the sum.
 
-**Moves.** One candidate move does the work, yield chain bound by stepwise bound, at dial 0 on sums (`rsum_le`):
+**Moves.** One candidate move does the work, yield aggregate bound by stepwise bound, at dial 0 on sums (`rsum_le`):
 a power sum with coefficients at or above 0 rises with its argument on z ≥ 0, because each step a_k·xᵏ is at most
 a_k·yᵏ (`yield_product_monotone_in_one_input` with `pow_between`). The rest is bookkeeping that the library already
 has: the odd part of exp's series is z times a power sum with coefficients at or above 0
@@ -59,7 +59,7 @@ theorem expSum_sub_neg (z : α) (N : Nat) :
 theorem odd_part_cross_le {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (N : Nat) :
     y * (expSum x (N + 1) - expSum (-x) (N + 1)) ≤ x * (expSum y (N + 1) - expSum (-y) (N + 1)) := by
   rw [expSum_sub_neg, expSum_sub_neg]
-  -- The recipe for a power sum with coefficients at or above 0: yield chain bound by stepwise bound at dial 0
+  -- The recipe for a power sum with coefficients at or above 0: yield aggregate bound by stepwise bound at dial 0
   -- (`rsum_le`), each step a_k·xᵏ under its limit a_k·yᵏ.
   have hm : rsum (fun k => oddCoeff (k + 1) * x ^ k) N ≤ rsum (fun k => oddCoeff (k + 1) * y ^ k) N :=
     rsum_le _ _ N fun k _ =>

@@ -267,7 +267,7 @@ theorem slope_layerAggregatesOfSteps (k : R) (l : List (ι → R)) : ∀ w, (lay
   | [] => by show (1 : R) = k ^ 0 * iteratedSum l []; rw [show iteratedSum l [] = (1 : R) by cases l <;> rfl, Semiring.pow_zero]; constructive_ring
   | i :: w => by
     show k * _ = _
-    rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, List.length_cons, Semiring.pow_succ]; constructive_ring
+    rw [yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum, List.length_cons, Semiring.pow_succ]; constructive_ring
 
 /-- The iterated sums themselves obey the filling rule, with weight h when the steps carry it. -/
 theorem iteratedSum_interleaves {h : R} {m : ι → ι → ι} (l : List (ι → R)) (hl : ∀ v ∈ l, ∀ i j, v i * v j = h * v (m i j)) :
@@ -312,10 +312,10 @@ theorem yield_product_of_layers_equal_sum_over_interleavings (k : R) (m : ι →
       = interleaveSum k m (i :: w) (layerAggregatesOfSteps k l).entry (j :: w') := by
   have c := (iteratedSum_interleaves (h := 1) l fun v hv i j => by rw [hl v hv]; constructive_ring).mul (i :: w) (j :: w')
   have p : ∀ i, (fun u => (layerAggregatesOfSteps k l).entry (i :: u)) = fun u => 1 * k ^ u.length * iteratedSum l (i :: u) :=
-    fun i => funext fun u => by rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum]; constructive_ring
+    fun i => funext fun u => by rw [yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum]; constructive_ring
   rw [interleaveSum_cons_cons] at c ⊢
   rw [p, p, p, interleaveSum_dial_power, interleaveSum_dial_power, interleaveSum_dial_power,
-    yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum]
+    yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum, yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum]
   have e2 : w.length + (j :: w').length = w.length + w'.length + 1 := rfl
   have e3 : (i :: w).length + w'.length = w.length + w'.length + 1 := by rw [List.length_cons, Nat.succ_add]
   rw [e2, e3, Semiring.pow_succ, OrderedFieldFacts.pow_add]
@@ -369,7 +369,7 @@ theorem layer_zero_of_dial_power_zero {k : R} {n : Nat} (hk : k ^ n = 0) (l : Li
   | [] => exact absurd hw (Nat.not_lt_zero _)
   | i :: w =>
     obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le (Nat.le_of_lt_succ hw)
-    rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, hd, OrderedFieldFacts.pow_add, hk]; constructive_ring
+    rw [yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum, hd, OrderedFieldFacts.pow_add, hk]; constructive_ring
 
 /-- Putting one letter into a word at every place (`insertedSum`) is interleaving with a one-letter word, with no merge. -/
 theorem insertedSum_eq_interleaveSum {R ι : Type} [CommRing R] (m : ι → ι → ι) (j : ι) : ∀ (w : List ι) (F : List ι → R),
@@ -494,7 +494,7 @@ theorem iteratedSum_within {τ : Type} (f : τ → κ → α) (s : κ → α) (d
     obtain ⟨n, ih⟩ := iteratedSum_within f s d hs ts (fun x hx => hd x (List.mem_cons_of_mem _ hx)) (fun x hx => hf x (List.mem_cons_of_mem _ hx))
     have ht := hd t List.mem_cons_self
     have e : (chain 0 ((t :: ts).map d)).aggregate = d t + (chain 0 (ts.map d)).aggregate := by
-      rw [List.map_cons, chain_cons, circK_weight_zero]
+      rw [List.map_cons, aggregate_cons, circK_weight_zero]
     rw [e]
     refine ⟨by constructive_linarith, fun D hD w => ?_⟩
     have ih := ih (D - d t) (by constructive_linarith)
@@ -599,7 +599,7 @@ theorem layerAggregates_interleaves (m : ι → ι → ι) : Interleaves 0 m (C.
       show boxWidth a b n * _ * (boxWidth a b n * _) = boxWidth a b n * (boxWidth a b n * productOfDirections _ (u ++ u'))
       rw [productOfDirections_append]; constructive_ring).mul (w.map fun i => [i]) (w'.map fun i => [i])
     have total : (chain 0 ((List.range (boxCount n)).map fun t => boxPoint a b n (t + 1) - boxPoint a b n t)).aggregate = b - a := by
-      rw [chain_zero_range_eq_rsum, rsum_telescope, cut.start, cut.stop]
+      rw [aggregate_zero_range_eq_rsum, rsum_telescope, cut.start, cut.stop]
     have size := (iteratedSum_within g (fun u => productOfDirections (fun _ => C.speed) u)
       (fun t => boxPoint a b n (t + 1) - boxPoint a b n t)
       (fun u => (productOfDirections_mono (fun _ => C.speed_nonneg) (fun _ => OrderedFieldFacts.le_refl) u).1) (List.range (boxCount n))

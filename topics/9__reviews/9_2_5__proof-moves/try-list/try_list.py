@@ -49,7 +49,7 @@ GOALS = [
 # already closed the goal); grind alone is measured last, as the baseline with no move.
 MOVES = [
     ("constructive_ac", "constructive_ac"),
-    ("yield_equal_chains_by_equal_affine_maps", "(yield_equal_chains_by_equal_affine_maps <;> grind)"),
+    ("yield_equal_aggregates_by_equal_affine_maps", "(yield_equal_aggregates_by_equal_affine_maps <;> grind)"),
     ("view_as_composed_affine_maps slopes", "(view_as_composed_affine_maps slopes <;> grind)"),
     ("fold lines, then constructive_ac", "(simp only [← view_as_affine_map_compose]; congr 1; constructive_ac)"),
     ("view_as_composed_affine_maps", "(view_as_composed_affine_maps <;> grind)"),

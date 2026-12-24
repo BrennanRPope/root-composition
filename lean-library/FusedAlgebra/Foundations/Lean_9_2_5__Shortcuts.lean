@@ -6,7 +6,7 @@
 
   Three chains recur often enough to name.
 
-  * **yield_equal_chains_by_equal_affine_maps** (tactic). Prove an equation between elements by going to the lines: lift both sides, push the
+  * **yield_equal_aggregates_by_equal_affine_maps** (tactic). Prove an equation between elements by going to the lines: lift both sides, push the
     lift through every composition, turn and climb, then regroup and collapse. Before it, six proofs in
     `ProofMoves` opened with the same `apply yield_equal_numbers_by_equal_affine_maps; rw [view_as_affine_map_compose, …]`; with it, four of them are one word
     and the other two are one word and one move.
@@ -22,7 +22,7 @@
   The shortcuts belong to the proof language with names of their own, and each piece is an atomic move. Four more,
   all stated over any ordered field:
 
-  * **chain_bound_by_links** (`chain_bound_by_links`, `chain_bound_by_links_below`; formerly join, `join_above`, `join_below`): the chain bound with any bound per link, not only its exact size.
+  * **aggregate_bound_by_links** (`aggregate_bound_by_links`, `aggregate_bound_by_links_below`; formerly join, `join_above`, `join_below`): the chain bound with any bound per link, not only its exact size.
   * **split** (`size2_cmul`, `turn_cmul`): a number as turn and stretch; stretches multiply and turns compose by
     multiplying arrows, so no logarithm is needed. Split, then join, is the Lee–Yang page's "lift-and-join".
   * **bend** (`bend_double`, `bend_relative`, `bend_from_turn`): curvature = stretch × cos(2 × turn), with a turn
@@ -52,7 +52,7 @@ open CircleOp SlopeIntercept Lean.Grind Moves Moves.Borrowed
 
 set_option linter.unusedSectionVars false
 
-/-! ## 1. yield_equal_chains_by_equal_affine_maps: lift, push through, regroup, collapse -/
+/-! ## 1. yield_equal_aggregates_by_equal_affine_maps: lift, push through, regroup, collapse -/
 
 /-- The dial of the first composition, turn or climb in an expression. -/
 partial def dialOf? (e : Lean.Expr) : Option Lean.Expr :=
@@ -63,7 +63,7 @@ partial def dialOf? (e : Lean.Expr) : Option Lean.Expr :=
     | _ => none
 
 open Lean Meta Elab Tactic in
-/-- **yield_equal_chains_by_equal_affine_maps**: prove `a = b` between elements through their lines: lift both sides, push the lift through
+/-- **yield_equal_aggregates_by_equal_affine_maps**: prove `a = b` between elements through their lines: lift both sides, push the lift through
     every composition, turn and climb, then regroup and collapse. If that doesn't finish, the line goal is left
     for one more move (usually `swap`).
     Plain words: Prove two numbers equal by looking at both as lines and checking the lines match.
@@ -71,10 +71,11 @@ open Lean Meta Elab Tactic in
     Was: by_lines (renamed in the Dec 14, 2026 move review; the old name is kept here so readers can map it).
     Standard terms: faithful representation, equal images mean equal inputs (algebra; Mathlib `Function.Injective`); comparing by canonical form (computer science).
     Was: yield equal chains by equal lines (renamed in the Dec 14, 2026 naming pass).
+    Was: yield equal chains by equal affine maps (renamed on review, Dec 24, 2026: the fact is about the aggregate, not the links).
 -/
-elab "yield_equal_chains_by_equal_affine_maps" : tactic => withMainContext do
+elab "yield_equal_aggregates_by_equal_affine_maps" : tactic => withMainContext do
   let ty ← instantiateMVars (← (← getMainGoal).getType)
-  let some k := dialOf? ty | throwError "yield_equal_chains_by_equal_affine_maps: no composition or climb on a dial in the goal"
+  let some k := dialOf? ty | throwError "yield_equal_aggregates_by_equal_affine_maps: no composition or climb on a dial in the goal"
   let kStx ← Term.exprToSyntax k
   evalTactic (← `(tactic| (apply yield_equal_numbers_by_equal_affine_maps (k := $kStx); simp only [view_as_affine_map_compose, yield_affine_map_of_composition_power_equal_iterated_affine_map, iter_add,
       view_as_affine_map_zero, SlopeIntercept.Aff.comp_assoc, SlopeIntercept.Aff.id_comp, SlopeIntercept.Aff.comp_id])))
@@ -83,12 +84,12 @@ section Examples
 variable {R : Type} [CommSemiring R]
 
 -- The six `yield_equal_numbers_by_equal_affine_maps` proofs of `ProofMoves`, with the shortcut.
-example (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by yield_equal_chains_by_equal_affine_maps
-example (k a b : R) : circK k a b = circK k b a := by yield_equal_chains_by_equal_affine_maps; rw [yield_commutator_equal_translation_by_cross_product_same_dial]
-example (k a : R) : circK k a 0 = a := by yield_equal_chains_by_equal_affine_maps
-example (k c d v : R) : circK k (circK k v c) d = circK k v (circK k c d) := by yield_equal_chains_by_equal_affine_maps
-example (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by yield_equal_chains_by_equal_affine_maps
-example (k a a' : R) (h : view_as_affine_map k a ⊚ view_as_affine_map k a' = Aff.id) : circK k a a' = 0 := by yield_equal_chains_by_equal_affine_maps; exact h
+example (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by yield_equal_aggregates_by_equal_affine_maps
+example (k a b : R) : circK k a b = circK k b a := by yield_equal_aggregates_by_equal_affine_maps; rw [yield_commutator_equal_translation_by_cross_product_same_dial]
+example (k a : R) : circK k a 0 = a := by yield_equal_aggregates_by_equal_affine_maps
+example (k c d v : R) : circK k (circK k v c) d = circK k v (circK k c d) := by yield_equal_aggregates_by_equal_affine_maps
+example (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by yield_equal_aggregates_by_equal_affine_maps
+example (k a a' : R) (h : view_as_affine_map k a ⊚ view_as_affine_map k a' = Aff.id) : circK k a a' = 0 := by yield_equal_aggregates_by_equal_affine_maps; exact h
 
 -- Two of the slope proofs.
 example (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by view_as_composed_affine_maps slopes
@@ -97,7 +98,7 @@ example (k c v : R) : (view_as_affine_map k (circK k v c)).slope = (1 + k * v) *
 -- A four-element regrouping that took a hand chain of five rewrites (`swap_middle`).
 example (k a b c d : R) :
     circK k (circK k a b) (circK k c d) = circK k (circK k a c) (circK k b d) := by
-  yield_equal_chains_by_equal_affine_maps; rw [← SlopeIntercept.Aff.comp_assoc (view_as_affine_map k b), yield_commutator_equal_translation_by_cross_product_same_dial k b c, SlopeIntercept.Aff.comp_assoc]
+  yield_equal_aggregates_by_equal_affine_maps; rw [← SlopeIntercept.Aff.comp_assoc (view_as_affine_map k b), yield_commutator_equal_translation_by_cross_product_same_dial k b c, SlopeIntercept.Aff.comp_assoc]
 
 end Examples
 
@@ -125,7 +126,7 @@ theorem mul_le_mul' {a a' b b' : K} (ha : 0 ≤ a) (hb : 0 ≤ b) (h1 : a ≤ a'
   exact OrderedFieldFacts.le_trans s1 s2
 
 /-- **upperBoundOnSize**: x goes with e when the size of x is at most e. Composing on dial 1 on both sides keeps
-    it, since |x + y + xy| ≤ |x| + |y| + |x|·|y|, so yield chain relation by stepwise relation (page 9.2.5.9) carries it
+    it, since |x + y + xy| ≤ |x| + |y| + |x|·|y|, so yield aggregate relation by stepwise relation (page 9.2.5.9) carries it
     along a chain.
     Was: sizeAtMostLink (renamed on review, Dec 23, 2026). -/
 def upperBoundOnSize (N : Size R K) : CompositionCompatibleRelation (circK (1 : R)) 0 (circK (1 : K)) 0 where
@@ -142,23 +143,23 @@ def upperBoundOnSize (N : Size R K) : CompositionCompatibleRelation (circK (1 : 
     constructive_linarith
 
 /-- **Chain bound, from above**: the size of a chain's aggregate at k = 1 is at most its links' sizes joined at k = 1. -/
-theorem chain_bound (N : Size R K) (l : List R) : N.n (chain 1 l).aggregate ≤ (chain (1 : K) (l.map N.n)).aggregate := by
-  have c := yield_chain_relation_by_stepwise_relation (upperBoundOnSize N) (fun a => a) N.n l
+theorem aggregate_bound (N : Size R K) (l : List R) : N.n (chain 1 l).aggregate ≤ (chain (1 : K) (l.map N.n)).aggregate := by
+  have c := yield_aggregate_relation_by_stepwise_relation (upperBoundOnSize N) (fun a => a) N.n l
     fun _ _ => OrderedFieldFacts.le_refl
   rwa [List.map_id'] at c
 
 /-- The sizes of a chain's links, joined at k = 1, are never negative: they are at least the chain's own size. -/
-theorem chain_nonneg (N : Size R K) (l : List R) : 0 ≤ (chain (1 : K) (l.map N.n)).aggregate :=
-  OrderedFieldFacts.le_trans (N.nonneg (chain 1 l).aggregate) (chain_bound N l)
+theorem aggregate_nonneg (N : Size R K) (l : List R) : 0 ≤ (chain (1 : K) (l.map N.n)).aggregate :=
+  OrderedFieldFacts.le_trans (N.nonneg (chain 1 l).aggregate) (aggregate_bound N l)
 
 /-- The same, stated for an error F with 1 + F a product of 1 + xᵢ. -/
-theorem chain_bound' (N : Size R K) (F : R) (l : List R)
+theorem aggregate_bound' (N : Size R K) (F : R) (l : List R)
     (h : 1 + F = (l.map (fun x => 1 + x)).foldr (· * ·) 1) :
     N.n F ≤ (chain (1 : K) (l.map N.n)).aggregate := by
-  have hs := stretch_chain (1 : R) l
+  have hs := stretch_aggregate (1 : R) l
   simp only [Semiring.one_mul] at hs
   have : F = (chain 1 l).aggregate := OrderedFieldFacts.add_left_cancel_group (h.trans hs.symm)
-  rw [this]; exact chain_bound N l
+  rw [this]; exact aggregate_bound N l
 
 /-- A size never drops by more than a link's size: n(1 + x) ≥ 1 − n(x). -/
 theorem size_one_add (N : Size R K) (x : R) : 1 - N.n x ≤ N.n (1 + x) := by
@@ -184,9 +185,9 @@ def lowerBoundOnSizeOfSlope (N : Size R K) : CompositionCompatibleRelation (circ
 
 /-- **Chain bound, from below**: if every link has size at most 1, then
     n(1 + aggregate) ≥ 1 − (the links' sizes joined at k = −1), and that lower bound is never negative. -/
-theorem chain_bound_below (N : Size R K) (l : List R) (hl : ∀ x ∈ l, N.n x ≤ 1) :
+theorem aggregate_bound_below (N : Size R K) (l : List R) (hl : ∀ x ∈ l, N.n x ≤ 1) :
     0 ≤ 1 - (chain (-1 : K) (l.map N.n)).aggregate ∧ 1 - (chain (-1 : K) (l.map N.n)).aggregate ≤ N.n (1 + (chain 1 l).aggregate) := by
-  have c := yield_chain_relation_by_stepwise_relation (lowerBoundOnSizeOfSlope N) (fun a => a) N.n l
+  have c := yield_aggregate_relation_by_stepwise_relation (lowerBoundOnSizeOfSlope N) (fun a => a) N.n l
     fun x hx => ⟨by have := hl x hx; constructive_linarith, size_one_add N x⟩
   rwa [List.map_id'] at c
 
@@ -202,26 +203,26 @@ section Join
 variable {R : Type} [CommRing R]
 variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K] [DecidableLE K]
 
-/-- **chain_bound_by_links** (from above): links x with bounds e (n(x) ≤ e): the links' aggregate has size at most the bounds joined
+/-- **aggregate_bound_by_links** (from above): links x with bounds e (n(x) ≤ e): the links' aggregate has size at most the bounds joined
     at k = 1.
     Not an RCL move: the move yield bound by join was dropped in the Dec 12, 2026 move review as a copy. Mathlib:
     `Finset.prod_le_prod`. -/
-theorem chain_bound_by_links (N : Size R K) (l : List (R × K)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2) :
+theorem aggregate_bound_by_links (N : Size R K) (l : List (R × K)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2) :
     0 ≤ (chain (1 : K) (l.map Prod.snd)).aggregate ∧ N.n (chain 1 (l.map Prod.fst)).aggregate ≤ (chain (1 : K) (l.map Prod.snd)).aggregate :=
-  have c := yield_chain_relation_by_stepwise_relation (upperBoundOnSize N) Prod.fst Prod.snd l hl
+  have c := yield_aggregate_relation_by_stepwise_relation (upperBoundOnSize N) Prod.fst Prod.snd l hl
   ⟨OrderedFieldFacts.le_trans (N.nonneg _) c, c⟩
 
--- `join_above`: same statement as `Moves.Shortcuts.chain_bound_by_links`, kept there (one proof per fact, Dec 17, 2026).
+-- `join_above`: same statement as `Moves.Shortcuts.aggregate_bound_by_links`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- **chain_bound_by_links_below** (from below): if every bound is at most 1, the size of 1 + aggregate is at least 1 − (the bounds joined
+/-- **aggregate_bound_by_links_below** (from below): if every bound is at most 1, the size of 1 + aggregate is at least 1 − (the bounds joined
     at k = −1), and that lower bound is never negative. -/
-theorem chain_bound_by_links_below (N : Size R K) (l : List (R × K)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) :
+theorem aggregate_bound_by_links_below (N : Size R K) (l : List (R × K)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) :
     0 ≤ 1 - (chain (-1 : K) (l.map Prod.snd)).aggregate ∧
       1 - (chain (-1 : K) (l.map Prod.snd)).aggregate ≤ N.n (1 + (chain 1 (l.map Prod.fst)).aggregate) :=
-  yield_chain_relation_by_stepwise_relation (lowerBoundOnSizeOfSlope N) Prod.fst Prod.snd l fun p hp => by
+  yield_aggregate_relation_by_stepwise_relation (lowerBoundOnSizeOfSlope N) Prod.fst Prod.snd l fun p hp => by
     have := hl p hp; have := size_one_add N p.1; constructor <;> constructive_linarith
 
--- `join_below`: same statement as `Moves.Shortcuts.chain_bound_by_links_below`, kept there (one proof per fact, Dec 17, 2026).
+-- `join_below`: same statement as `Moves.Shortcuts.aggregate_bound_by_links_below`, kept there (one proof per fact, Dec 17, 2026).
 
 end Join
 

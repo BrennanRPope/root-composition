@@ -95,29 +95,29 @@ open CircleOp SlopeIntercept Lean.Grind Moves Moves.Shortcuts Moves.Borrowed Mov
 
 -- The three moves on a chain (page 9.2.5.9, the core).
 
--- move: yield chain relation by stepwise relation | query | candidate | Moves.yield_chain_relation_by_stepwise_relation, Moves.map_chain, def:CompositionCompatibleRelation
+-- move: yield aggregate relation by stepwise relation | query | candidate | Moves.yield_aggregate_relation_by_stepwise_relation, Moves.map_aggregate, def:CompositionCompatibleRelation
 -- Example (setting: the property "even", kept by composing on dial 2): even numbers compose to an even number.
 example (l : List Int) (h : ∀ a ∈ l, a % 2 = 0) : (chain 2 l).aggregate % 2 = 0 := by
-  have c := yield_chain_relation_by_stepwise_relation (k := 2) (.ofProperty (fun a : Int => a % 2 = 0) rfl
+  have c := yield_aggregate_relation_by_stepwise_relation (k := 2) (.ofProperty (fun a : Int => a % 2 = 0) rfl
     fun a b ha hb => by
       show (a + b + 2 * a * b) % 2 = 0
       rw [Int.mul_assoc, Int.add_mul_emod_self_left, Int.add_emod, ha, hb]; rfl) (fun a => a) (fun _ => ()) l h
   rwa [List.map_id'] at c
 
--- move: yield chain equal by regrouped composition | query | candidate | Moves.yield_chain_equal_by_regrouped_composition, Moves.LevelSets.chain_perm, Moves.Borrowed.fold_append, Moves.LevelSets.chain_map_compose
+-- move: yield aggregate equal by regrouped composition | query | candidate | Moves.yield_aggregate_equal_by_regrouped_composition, Moves.LevelSets.aggregate_perm, Moves.Borrowed.fold_append, Moves.LevelSets.aggregate_map_compose
 -- Example (dial 2): compose [1, 2] and [3], then compose the two aggregates; the order inside the list does not matter.
 example : (chain (2 : Int) [3, 1, 2]).aggregate = (chain 2 [(chain 2 [1, 2]).aggregate, (chain 2 [3]).aggregate]).aggregate :=
-  yield_chain_equal_by_regrouped_composition 2 (blocks := [[1, 2], [3]]) (by decide)
+  yield_aggregate_equal_by_regrouped_composition 2 (blocks := [[1, 2], [3]]) (by decide)
 
--- move: yield end equal start composed with chain of steps | query | candidate | Moves.yield_end_equal_start_composed_with_chain_of_steps, Moves.yield_chain_equal_by_closed_loop_of_corrections, CircleOp.E.rsum_telescope, CircleOp.E.rsum_eq_of_closed_loop
+-- move: yield end equal start composed with aggregate of steps | query | candidate | Moves.yield_end_equal_start_composed_with_aggregate_of_steps, Moves.yield_aggregate_equal_by_closed_loop_of_corrections, CircleOp.E.rsum_telescope, CircleOp.E.rsum_eq_of_closed_loop
 -- Example (dial 1, growth): from 1 to 3 to 7 by steps of 1, since 1 ∘₁ 1 = 3 and 1 ∘₁ 3 = 7.
 example : circK (1 : Int) (chain 1 ((List.range 2).map fun _ => 1)).aggregate 1 = 7 :=
-  yield_end_equal_start_composed_with_chain_of_steps (1 : Int) (fun _ => 1) (fun i => [1, 3, 7].getD i 0) 2 (by decide)
+  yield_end_equal_start_composed_with_aggregate_of_steps (1 : Int) (fun _ => 1) (fun i => [1, 3, 7].getD i 0) 2 (by decide)
 
 -- The tactics, in the measured order (page 9.2.5, Try-list).
 
--- move: yield equal chains by equal affine maps | camera | tactic | yield_equal_chains_by_equal_affine_maps
-example (k c d v : Int) : circK k (circK k v c) d = circK k v (circK k c d) := by yield_equal_chains_by_equal_affine_maps
+-- move: yield equal aggregates by equal affine maps | camera | tactic | yield_equal_aggregates_by_equal_affine_maps
+example (k c d v : Int) : circK k (circK k v c) d = circK k v (circK k c d) := by yield_equal_aggregates_by_equal_affine_maps
 
 -- move: view as composed affine maps | both | tactic | view_as_composed_affine_maps
 example (k a b : Int) : (view_as_affine_map k (circK k a b)).slope = (view_as_affine_map k a).slope * (view_as_affine_map k b).slope := by view_as_composed_affine_maps
@@ -163,8 +163,8 @@ example (S d : Nat → Moves.Fraction) (hS : ∀ i, S (i + 1) = S i + d i) (hv :
     (ha : S a ≤ M) (hb : S b ≤ M) (i : Nat) (h1 : a ≤ i) (h2 : i ≤ b) : S i ≤ M :=
   yield_bound_by_unimodal_maximum .valley S d hS hv a b M (fun j hj => by rcases hj with h | h <;> subst h <;> assumption) i h1 h2
 
--- move: yield chain equal weighted sum of elementary symmetric polynomials | query | shortcut | Moves.Borrowed.yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials, def:layers
-example (k : Int) (l : List Int) : (chain k l).aggregate = layers k l l.length := yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials k l
+-- move: yield aggregate equal weighted sum of elementary symmetric polynomials | query | shortcut | Moves.Borrowed.yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials, def:layers
+example (k : Int) (l : List Int) : (chain k l).aggregate = layers k l l.length := yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials k l
 
 -- move: yield commutator equal translation by cross product | camera | move | Moves.Borrowed.yield_commutator_equal_translation_by_cross_product, Moves.yield_commutator_equal_translation_by_cross_product_same_dial
 example (f g : Aff Int) : Aff.comp f g = Aff.comp ⟨1, cross (arrow f) (arrow g)⟩ (Aff.comp g f) := yield_commutator_equal_translation_by_cross_product f g
@@ -182,9 +182,9 @@ example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 :=
 example (l : List Moves.Fraction) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : 0 ≤ (chain (-1) l).aggregate ∧ (chain (-1) l).aggregate ≤ 1 :=
   guard_fold yield_probabilistic_sum_stays_in_unit_interval l hl
 
--- move: yield zero product property of chain | query | candidate | Moves.Veneer.yield_zero_product_property_of_chain, Moves.Veneer.probe
+-- move: yield zero product property of aggregate | query | candidate | Moves.Veneer.yield_zero_product_property_of_aggregate, Moves.Veneer.probe
 example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
-  (yield_zero_product_property_of_chain (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
+  (yield_zero_product_property_of_aggregate (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
 
 -- move: view as homogeneous coordinates | camera | candidate | Moves.Borrowed.view_as_homogeneous_coordinates_solve, Moves.Borrowed.view_as_homogeneous_coordinates_compose, Moves.Borrowed.view_as_homogeneous_coordinates_reads, def:applyH, def:solveH
 example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.slope * c, f.slope) := view_as_homogeneous_coordinates_solve f c
@@ -204,11 +204,11 @@ example (k a₁ a₂ b₁ b₂ : Moves.Fraction) (hk : 0 ≤ k) (ha : 0 ≤ a₁
       (show (0 : Moves.Fraction) ≤ a₂ - a₁ by constructive_linarith) (show (0 : Moves.Fraction) ≤ b₂ - b₁ by constructive_linarith)
   constructive_linarith
 
--- move: yield chain bound by stepwise bound | query | candidate | Moves.Borrowed.yield_chain_bound_by_stepwise_bound, Moves.Borrowed.chain_slope_nonneg
+-- move: yield aggregate bound by stepwise bound | query | candidate | Moves.Borrowed.yield_aggregate_bound_by_stepwise_bound, Moves.Borrowed.aggregate_slope_nonneg
 -- Example (setting: fractions, dial 1, compounding): up to one tenth, then up to one fifth, is at most 0.32 in all.
 example : (0 : Moves.Fraction) ≤ (chain 1 ([((1 : Moves.Fraction) / 20, (1 : Moves.Fraction) / 10), (1 / 10, 1 / 5)].map Prod.snd)).aggregate
     - (chain 1 ([((1 : Moves.Fraction) / 20, (1 : Moves.Fraction) / 10), (1 / 10, 1 / 5)].map Prod.fst)).aggregate :=
-  yield_chain_bound_by_stepwise_bound Moves.Limits.NonnegPart.ofLinearOrder 1 _ (by
+  yield_aggregate_bound_by_stepwise_bound Moves.Limits.NonnegPart.ofLinearOrder 1 _ (by
     intro p hp
     show (0 : Moves.Fraction) ≤ p.2 - p.1 ∧ (0 : Moves.Fraction) ≤ 1 + 1 * p.1 ∧ (0 : Moves.Fraction) ≤ 1 + 1 * p.2
     revert p hp; decide +kernel)
@@ -253,12 +253,12 @@ example (ps : List (Moves.LevelSets.Piece Int Int)) (xs : List Int)
     Moves.LevelSets.glue_pieces ps 0 x = p.localSection x :=
   Moves.LevelSets.yield_glued_whole_agrees_with_every_piece ps xs 0 h hx hp hpx
 
--- move: yield chain equal by levelwise composition | query | candidate | Moves.LevelSets.yield_chain_equal_by_levelwise_composition
+-- move: yield aggregate equal by levelwise composition | query | candidate | Moves.LevelSets.yield_aggregate_equal_by_levelwise_composition
 -- Example (setting: dial 1, the heights x + y on the grid, sliced into circles): total circle by circle.
 example : (chain (1 : Int) (Moves.LevelSets.grid5.map (fun p => p.1 + p.2))).aggregate
     = (chain 1 ((Moves.LevelSets.partition_into_level_sets Moves.LevelSets.radiusSq Moves.LevelSets.grid5).map
         (fun U => (chain 1 ((Moves.LevelSets.grid5.filter U).map (fun p => p.1 + p.2))).aggregate))).aggregate :=
-  Moves.LevelSets.yield_chain_equal_by_levelwise_composition 1 Moves.LevelSets.radiusSq _ Moves.LevelSets.grid5
+  Moves.LevelSets.yield_aggregate_equal_by_levelwise_composition 1 Moves.LevelSets.radiusSq _ Moves.LevelSets.grid5
 
 -- move: view as reflected | camera | candidate | Moves.Borrowed.view_as_reflected_keeps_mirror, Moves.Borrowed.view_as_reflected_twice, Moves.Borrowed.view_as_reflected_diagonal_is_swizzle, Moves.Borrowed.view_as_reflected_half_is_flip, Moves.Borrowed.view_as_reflected_floor, def:view_as_reflected, Moves.Borrowed.swizzle_twice, Moves.Borrowed.swizzle_size, Moves.Borrowed.swizzle_cmul, def:swizzle, Moves.ProofGolf.Cantor.view_as_mirror_about_half, Moves.ProofGolf.Cantor.view_as_mirror_about_half_moves
 example (a b d : Moves.Fraction) : Moves.Borrowed.view_as_reflected (Moves.Borrowed.tripleParts 0 0 1) 0 (Moves.Borrowed.tripleParts a b d) =
@@ -679,31 +679,31 @@ example (W : Moves.Limits.WatsonError.LaplaceExpansionSetting Moves.Fraction)
   Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
     (Moves.Limits.WatsonError.LaplaceExpansionSetting.remainder hF)
 
--- move: yield chain zero by undoing permutation | query | candidate | Moves.LevelSets.yield_chain_zero_by_undoing_permutation, Moves.LevelSets.chain_self_compose_zero_forces_zero_of_slopes_pos
+-- move: yield aggregate zero by undoing permutation | query | candidate | Moves.LevelSets.yield_aggregate_zero_by_undoing_permutation, Moves.LevelSets.aggregate_self_compose_zero_forces_zero_of_slopes_pos
 -- Example (recipe, a sign-reversing permutation on dial 0): 1, 2, −1, −2 with x ↦ −x, which swaps the two halves of
 -- the list: the total is 0.
 example : (chain 0 ([1, 2, -1, -2].map fun x : Moves.Fraction => x)).aggregate = 0 :=
-  Moves.LevelSets.yield_chain_zero_by_undoing_permutation 0 [1, 2, -1, -2] (fun x => -x)
+  Moves.LevelSets.yield_aggregate_zero_by_undoing_permutation 0 [1, 2, -1, -2] (fun x => -x)
     (List.perm_append_comm (l₁ := [(-1 : Moves.Fraction), -2]) (l₂ := [1, 2])) (fun x => x)
     (fun x _ => by rw [CircleOp.circK_weight_zero]; constructive_ring)
     (fun h => by rw [CircleOp.circK_weight_zero] at h; constructive_linarith)
 -- Example (recipe, undo pairs on dial 1 with slopes above zero): 1 and −1/2 undo each other, 1 − 1/2 − 1/2 = 0,
 -- with slopes 2 and 1/2; the reshuffle x ↦ 1/2 − x swaps them, so they compose to 0.
 example : (chain 1 ([1, -1 / 2].map fun x : Moves.Fraction => x)).aggregate = 0 :=
-  Moves.LevelSets.yield_chain_zero_by_undoing_permutation 1 [1, -1 / 2] (fun x => 1 / 2 - x)
+  Moves.LevelSets.yield_aggregate_zero_by_undoing_permutation 1 [1, -1 / 2] (fun x => 1 / 2 - x)
     (by decide +kernel) (fun x => x)
     (fun x hx => by
       rcases List.mem_cons.mp hx with rfl | hx
       · decide +kernel
       · rw [List.mem_singleton.mp hx]; decide +kernel)
-    (Moves.LevelSets.chain_self_compose_zero_forces_zero_of_slopes_pos 1 _ (fun x hx => by
+    (Moves.LevelSets.aggregate_self_compose_zero_forces_zero_of_slopes_pos 1 _ (fun x hx => by
       rcases List.mem_cons.mp hx with rfl | hx
       · decide +kernel
       · rw [List.mem_singleton.mp hx]; decide +kernel))
 
--- move: yield layer of chain of steps equal dial power times iterated sum | query | candidate | Moves.Layers.yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, def:Moves.Layers.iteratedSum
+-- move: yield layer aggregate of steps equal dial power times iterated sum | query | candidate | Moves.Layers.yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum, def:Moves.Layers.iteratedSum
 example (k : Int) (u v : Bool → Int) : (Moves.Layers.layerAggregatesOfSteps k [u, v]).face false true = k * (u false * v true) := by
-  refine (Moves.Layers.yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum k [u, v] false [true]).trans ?_
+  refine (Moves.Layers.yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum k [u, v] false [true]).trans ?_
   show k ^ (0 + 1) * ((0 + v false * 0) + u false * (0 + v true * 1)) = _
   rw [Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_zero]; constructive_ring
 

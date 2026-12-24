@@ -47,8 +47,8 @@ Nothing is subtracted to isolate the area: the lengths, faces and volume all sta
 
 | Carry | Remembers | Forgets |
 |---|---|---|
-| **a number, dial fixed** | the product of the slopes 1 + k·a, and nothing else (`chain_eq_iff_product_of_slopes_eq`, for a dial with an inverse) | which layer anything was in: on dial 1, a 1 by 1 square and a bare length of 3 both have aggregate 3 |
-| **a number, dial left open** | every layer: the coefficient of qⁿ is the sum of all products of n + 1 sides (`coeff_chain_open_dial_equal_esymm`) | the order of the sides (`esymm_perm`), and which direction each side was |
+| **a number, dial fixed** | the product of the slopes 1 + k·a, and nothing else (`aggregate_eq_iff_product_of_slopes_eq`, for a dial with an inverse) | which layer anything was in: on dial 1, a 1 by 1 square and a bare length of 3 both have aggregate 3 |
+| **a number, dial left open** | every layer: the coefficient of qⁿ is the sum of all products of n + 1 sides (`coeff_aggregate_open_dial_equal_esymm`) | the order of the sides (`esymm_perm`), and which direction each side was |
 | **lengths and signed area** | where the chain ends, and the area it turned through | anything the two regions share: the corner each slanted step cuts, and all volume |
 | **the layer aggregates** (proposed) | every layer, every direction, and the order | a step of nothing (`layerAggregatesOfSteps_zero_step`), and the order of two neighbouring steps along one line (`steps_commute_iff`); on a dial with an inverse, nothing else (page [9.2.5.9.1.4](9_2_5_9_1_4__signature/README.md)); with undone steps, page [9.2.5.9.1.6](9_2_5_9_1_6__undone-steps/README.md) |
 
@@ -92,7 +92,7 @@ a Carnot group), and the vectors are that group with its loops divided out.
 
 | Working name | Move | Says | In calculus |
 |---|---|---|---|
-| **grow** | yield layer of chain of steps equal dial power times iterated sum | each layer is made by composing: pick one step per direction, in order, multiply, add up | area as a sum of boxes |
+| **grow** | yield layer aggregate of steps equal dial power times iterated sum | each layer is made by composing: pick one step per direction, in order, multiply, add up | area as a sum of boxes |
 | **fill** | yield opposite faces and step corners equal product of lengths | the region under a walk, the region beside it and the small corners fill the rectangle | integration by parts |
 | **turn** | yield commutator of layer aggregates equal cross product of lengths | swap the order and what is left is the signed area between | the area round a loop |
 
@@ -166,7 +166,7 @@ opposite faces and never the two themselves.
 - Grow and fill ask for a commutative semiring: adding and multiplying, no subtraction and no order. Turn and the readings
   through corners ask for a commutative ring.
 - Layer aggregates hold nothing for the empty word (a field of the structure). Undoing them subtracts, so it asks for a commutative ring.
-- `chain_eq_iff_product_of_slopes_eq` asks for a dial with an inverse.
+- `aggregate_eq_iff_product_of_slopes_eq` asks for a dial with an inverse.
 - Read "area" for a face only when the steps' directions are at right angles, or as a signed area in the coordinates given.
 - Nothing on this page is checked only numerically. The comparison with intrinsic volumes below is by hand.
 

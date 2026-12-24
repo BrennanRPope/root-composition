@@ -113,7 +113,7 @@ theorem atSum_le_cap {z : α} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
   cases m with
   | zero => show (0 : α) ≤ _; exact OrderedFieldFacts.add_nonneg (by constructive_linarith) (OrderedFieldFacts.mul_nonneg hc hw)
   | succ m =>
-    -- The recipe for a sum under a geometric series: yield chain bound by stepwise bound at dial 0 (`rsum_le`), step
+    -- The recipe for a sum under a geometric series: yield aggregate bound by stepwise bound at dial 0 (`rsum_le`), step
     -- limits c·rᵏ, then the geometric total (`rsum_geometric`), which leaves the tail c·rᵐ/(1 − r).
     have hw1 : (1 - z * z) * (1 - z * z)⁻¹ = 1 :=
       OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))

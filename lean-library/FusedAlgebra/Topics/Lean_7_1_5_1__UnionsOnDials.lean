@@ -40,7 +40,7 @@
   the earlier move that started from the doubled count and corrected it: "I'd rather it be more of a more fundamental
   kind of set operation there".)
 
-  Moves used: partition into level sets and yield chain equal by levelwise composition (candidates, page 9.2.5.1),
+  Moves used: partition into level sets and yield aggregate equal by levelwise composition (candidates, page 9.2.5.1),
   yield composition with absorbing element equal absorbing element. New fields: `AdditiveContent.size`,
   `AdditiveContent.measured`.
 -/
@@ -485,14 +485,14 @@ theorem slope_is_share {K : Type} [Field K] (l : List Ω) (A : Ω → Bool) (hN 
 
 /-- **The split, read as slices of a list.** On listed points the three pieces of a union are the level sets of the
     key x ↦ (A x, B x), and the union's count is the total of the slices' counts: partition into level sets, then yield
-    chain equal by levelwise composition at dial 0, where the operation is plain adding. Here the evens and the
+    aggregate equal by levelwise composition at dial 0, where the operation is plain adding. Here the evens and the
     multiples of three below 12: 4 only even, 2 only multiples of three, 2 both, 8 in the union. -/
 example :
     (CircleOp.chain (0 : Moves.Fraction) (((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0)).map (fun _ => 1))).aggregate =
       (CircleOp.chain 0 ((Moves.LevelSets.partition_into_level_sets (fun x => (x % 2 == 0, x % 3 == 0))
         ((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0))).map (fun U => (CircleOp.chain 0
           ((((List.range 12).filter (fun x => x % 2 == 0 || x % 3 == 0)).filter U).map (fun _ => 1))).aggregate))).aggregate :=
-  Moves.LevelSets.yield_chain_equal_by_levelwise_composition 0 (fun x => (x % 2 == 0, x % 3 == 0)) (fun _ => 1) _
+  Moves.LevelSets.yield_aggregate_equal_by_levelwise_composition 0 (fun x => (x % 2 == 0, x % 3 == 0)) (fun _ => 1) _
 
 /-- The same slices, counted: 4 only even, 2 both, 2 only multiples of three (the order the values are last seen). -/
 example : (Moves.LevelSets.partition_into_level_sets (fun x => (x % 2 == 0, x % 3 == 0))

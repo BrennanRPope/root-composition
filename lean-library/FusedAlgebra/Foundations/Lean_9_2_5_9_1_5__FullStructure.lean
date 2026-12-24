@@ -270,7 +270,7 @@ theorem sumOfSizes_join (S T : List (Piece A)) : X.sumOfSizes f (join S T) = X.c
     part of them.
     Formal: for any operation a + b + cross(a, b) and any reading f of the steps, the sum over the pieces of l of their
     sizes is the aggregate of f x₁, …, f xₙ.
-    A flow move: yield chain relation by stepwise relation (`CompositionCompatibleRelation.fold`), with the relation
+    A flow move: yield aggregate relation by stepwise relation (`CompositionCompatibleRelation.fold`), with the relation
     "this is the sum of that structure's sizes", which `sumOfSizes_join` says composing keeps.
     Shape: a block that has grown by one slab per step is its starting cube and all the pieces the cuts leave.
     Settings: numbers on dial k (`aggregate_on_dial_eq_sum_of_pieces`); layer aggregates (`layerAggregatesOfSteps_eq_sum_of_pieces`); a curve's
@@ -446,9 +446,9 @@ theorem sum_filter {α : Type} (P : α → Prop) [DecidablePred P] (g : α → R
     (chain 0 (S.map fun p => if P p then g p else 0)).aggregate = (chain 0 ((S.filter fun p => decide (P p)).map g)).aggregate
   | [] => rfl
   | p :: S => by
-    rw [List.map_cons, chain_cons, sum_filter P g S]
+    rw [List.map_cons, aggregate_cons, sum_filter P g S]
     by_cases h : P p
-    · rw [ite_eq_left h, List.filter_cons_of_pos (p := fun p => decide (P p)) (decide_eq_true h), List.map_cons, chain_cons]
+    · rw [ite_eq_left h, List.filter_cons_of_pos (p := fun p => decide (P p)) (decide_eq_true h), List.map_cons, aggregate_cons]
     · rw [ite_eq_right h, List.filter_cons_of_neg (p := fun p => decide (P p)) (by rw [decide_eq_false h]; exact Bool.false_ne_true), circK_weight_zero]; constructive_ring
 
 /-- **One sum for each order of directions**: an entry of the layer aggregates adds up the pieces with that many sides, each
@@ -467,7 +467,7 @@ theorem sum_of_dimension_eq_esymm (k : R) (l : List R) (n : Nat) :
     (chain 0 ((ofDimension (n + 1) (fullStructure l)).map fun p => k ^ p.later.length * prodL p.sides)).aggregate
       = k ^ n * Moves.Borrowed.esymm l (n + 1) := by
   have h := entry_layerAggregatesOfSteps_eq_sum_of_pieces k (fun a (_ : Unit) => a) l (() :: List.replicate n ())
-  rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, List.length_replicate,
+  rw [yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum, List.length_replicate,
     show () :: List.replicate n () = List.replicate (n + 1) () from rfl, iteratedSum_one_direction, List.length_replicate] at h
   rw [h]
   have e : ∀ (l : List R) (n : Nat), n = l.length → productOfSides (l.map fun a (_ : Unit) => a) (List.replicate n ()) = prodL l := fun l => by
@@ -478,12 +478,12 @@ theorem sum_of_dimension_eq_esymm (k : R) (l : List R) (n : Nat) :
   exact List.map_congr_left fun p hp => by
     rw [e p.sides (n + 1) (of_decide_eq_true (List.mem_filter.mp hp).2)]
 
-/-- **The sums by dimension add up to the aggregate**: the recipe is yield chain equal by levelwise composition on dial 0,
+/-- **The sums by dimension add up to the aggregate**: the recipe is yield aggregate equal by levelwise composition on dial 0,
     with a piece's dimension as the key. Any other key, such as which directions the sides take, works the same way. -/
 theorem aggregate_eq_sum_over_dimensions (k : R) (l : List R) :
     (chain k l).aggregate = (chain 0 ((LevelSets.partition_into_level_sets Piece.dimension (fullStructure l)).map fun U =>
       (chain 0 (((fullStructure l).filter U).map fun p => k ^ p.later.length * prodL p.sides)).aggregate)).aggregate :=
-  (aggregate_on_dial_eq_sum_of_pieces k l).trans (LevelSets.yield_chain_equal_by_levelwise_composition 0 _ _ _)
+  (aggregate_on_dial_eq_sum_of_pieces k l).trans (LevelSets.yield_aggregate_equal_by_levelwise_composition 0 _ _ _)
 
 /-- **Give every step a direction of its own and the layer aggregates count pieces**: on dial 1 the entry at a word is how many pieces
     have exactly those sides. So the full structure is a set of layer aggregates too: that of the walk in which no two steps share
@@ -508,7 +508,7 @@ theorem entry_of_own_directions_counts_pieces [DecidableEq A] (l w : List A) :
   have count : ∀ S : List (Piece A), (chain (0 : Nat) (S.map fun _ => 1)).aggregate = S.length := fun S => by
     induction S with
     | nil => rfl
-    | cons p S ih => rw [List.map_cons, chain_cons, ih, circK_weight_zero, List.length_cons, Nat.add_comm]
+    | cons p S ih => rw [List.map_cons, aggregate_cons, ih, circK_weight_zero, List.length_cons, Nat.add_comm]
   rw [layerAggregatesOfSteps_eq_sum_of_pieces, entry_sumOfSizes, ← count, ← sum_filter]
   congr 2
   exact List.map_congr_left fun p _ => by

@@ -46,11 +46,11 @@ variable {R : Type} [CommSemiring R]
     The aggregate's stretch is the product of the links' stretches (`yield_slope_of_composition_equal_product_of_slopes_of_numbers`), so each link's
     stretch divides it: cut the chain just before and just after the link. On any dial, over any commutative semiring.
     Not an RCL move: the move yield link factor was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.dvd_prod`. -/
-theorem link_stretch_dvd_chain_stretch (k : R) (l : List R) (a : R) (h : a ∈ l) :
+theorem link_stretch_dvd_aggregate_stretch (k : R) (l : List R) (a : R) (h : a ∈ l) :
     ∃ c, 1 + k * (chain k l).aggregate = (1 + k * a) * c := by
   obtain ⟨before, after, rfl⟩ := List.append_of_mem h
   refine ⟨(1 + k * (chain k before).aggregate) * (1 + k * (chain k after).aggregate), ?_⟩
-  rw [Moves.Borrowed.fold_append, chain_cons, circK_lift, circK_lift]; constructive_ring
+  rw [Moves.Borrowed.fold_append, aggregate_cons, circK_lift, circK_lift]; constructive_ring
 
 end Semiring
 
@@ -129,13 +129,13 @@ theorem yield_prime_factor {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣
 def links (n : Nat) : List Nat := (List.range n).map (· + 1)
 
 /-- The aggregate of the chain: the links composed on dial 1. Its element is (n + 1)! − 1 and its stretch (n + 1)!. -/
-def upChain (n : Nat) : Nat := (chain 1 (links n)).aggregate
+def upAggregate (n : Nat) : Nat := (chain 1 (links n)).aggregate
 
 /-- Every number from 2 to n + 1 is the stretch of a link, so it divides the chain's stretch (**yield link factor**). -/
-theorem link_divides (n m : Nat) (h2 : 2 ≤ m) (hm : m ≤ n + 1) : m ∣ upChain n + 1 := by
-  obtain ⟨c, hc⟩ := link_stretch_dvd_chain_stretch (1 : Nat) (links n) (m - 1)
+theorem link_divides (n m : Nat) (h2 : 2 ≤ m) (hm : m ≤ n + 1) : m ∣ upAggregate n + 1 := by
+  obtain ⟨c, hc⟩ := link_stretch_dvd_aggregate_stretch (1 : Nat) (links n) (m - 1)
     (List.mem_map.mpr ⟨m - 2, List.mem_range.mpr (by constructive_linarith), by constructive_linarith⟩)
-  exact ⟨c, by simp only [Nat.one_mul] at hc; rw [Nat.add_comm, upChain, hc]; congr 1; constructive_linarith⟩
+  exact ⟨c, by simp only [Nat.one_mul] at hc; rw [Nat.add_comm, upAggregate, hc]; congr 1; constructive_linarith⟩
 
 /-! ## The golf: infinitely many primes -/
 
@@ -145,7 +145,7 @@ theorem link_divides (n m : Nat) (h2 : 2 ≤ m) (hm : m ≤ n + 1) : m ∣ upCha
     link: p > n. -/
 theorem infinitely_many_primes (n : Nat) : ∃ p, n < p ∧ IsPrime p := by
   have top := Nat.le_of_dvd (Nat.succ_pos _) (link_divides (n + 2) (n + 3) (by constructive_linarith) (Nat.le_refl _))
-  obtain ⟨p, hp, hpE⟩ := yield_prime_factor (N := upChain (n + 2)) (by constructive_linarith)
+  obtain ⟨p, hp, hpE⟩ := yield_prime_factor (N := upAggregate (n + 2)) (by constructive_linarith)
   exact ⟨p, Nat.gt_of_not_le fun hle => not_dvd_of_dvd_succ hp.1 (link_divides (n + 2) p hp.1 (by constructive_linarith)) hpE, hp⟩
 
 /-! ## The same theorem, plain (Euclid, with n! + 1) -/
@@ -174,8 +174,8 @@ theorem dvd_fac : ∀ {m n : Nat}, 1 ≤ m → m ≤ n → m ∣ fac n
 
 /-! ## Examples: for n = 2 the aggregate is 1 ∘ 2 ∘ 3 ∘ 4 = 119 = 5! − 1 = 7 · 17 -/
 
-example : upChain 4 = 119 := by decide
-example : upChain 4 + 1 = 120 := by decide
-example : 7 ∣ upChain 4 := ⟨17, by decide⟩
+example : upAggregate 4 = 119 := by decide
+example : upAggregate 4 + 1 = 120 := by decide
+example : 7 ∣ upAggregate 4 := ⟨17, by decide⟩
 
 end Moves.ProofGolf

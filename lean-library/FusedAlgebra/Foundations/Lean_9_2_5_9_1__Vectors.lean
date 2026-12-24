@@ -26,7 +26,7 @@ variable {R ι : Type} [CommRing R]
 /-! ## 1. When joining is adding -/
 
 /-- **On dial 0 joining layer aggregates is adding vectors**, entry by entry. But there a chain of steps makes nothing beyond its
-    lengths (`yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum`): no history is kept. -/
+    lengths (`yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum`): no history is kept. -/
 theorem entry_compose_dial_zero (a b : LayerAggregates R ι) (w : List ι) : (compose 0 a b).entry w = a.entry w + b.entry w := by
   show a.entry w + b.entry w + 0 * _ = _; constructive_ring
 

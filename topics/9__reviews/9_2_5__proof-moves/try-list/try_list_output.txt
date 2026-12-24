@@ -6,7 +6,7 @@ grind (no move)                    7/24
 view_as_directions_by_removing_positive_scale_factors  6/24
 constructive_ac                    5/24
 view_as_composed_affine_maps slopes  4/24
-yield_equal_chains_by_equal_affine_maps  3/24
+yield_equal_aggregates_by_equal_affine_maps  3/24
 fold lines, then constructive_ac   2/24
 view_as_composed_affine_maps       1/24
 view_as_composition_normal_form, then constructive_ac  0/24
@@ -23,7 +23,7 @@ lift two            .   .   x   .   x   .   .   .   .   view_as_composed_affine_
 lift three          .   .   .   x   .   .   .   .   .   fold lines, then constructive_ac
 stretch lines       .   .   x   .   .   .   .   .   .   view_as_composed_affine_maps slopes
 lines only          .   .   .   x   .   .   .   .   .   fold lines, then constructive_ac
-climb split         .   x   .   .   .   .   .   .   .   yield_equal_chains_by_equal_affine_maps
+climb split         .   x   .   .   .   .   .   .   .   yield_equal_aggregates_by_equal_affine_maps
 unfold              .   .   .   .   .   .   .   x   .   unfold the operation
 dial zero           .   .   .   .   .   .   .   x   .   unfold the operation
 difference          .   .   .   .   .   .   .   x   x   unfold the operation
@@ -37,5 +37,5 @@ helix climb         .   .   .   .   .   .   x   .   .   view_as_directions_by_re
 helix size          .   .   .   .   .   .   x   .   .   view_as_directions_by_removing_positive_scale_factors
 helix turn          .   .   .   .   .   .   x   .   .   view_as_directions_by_removing_positive_scale_factors
 
-m1..m9 are the moves in the order tried: m1 constructive_ac; m2 yield_equal_chains_by_equal_affine_maps; m3 view_as_composed_affine_maps slopes; m4 fold lines, then constructive_ac; m5 view_as_composed_affine_maps; m6 view_as_composition_normal_form, then constructive_ac; m7 view_as_directions_by_removing_positive_scale_factors; m8 unfold the operation; m9 grind (no move)
+m1..m9 are the moves in the order tried: m1 constructive_ac; m2 yield_equal_aggregates_by_equal_affine_maps; m3 view_as_composed_affine_maps slopes; m4 fold lines, then constructive_ac; m5 view_as_composed_affine_maps; m6 view_as_composition_normal_form, then constructive_ac; m7 view_as_directions_by_removing_positive_scale_factors; m8 unfold the operation; m9 grind (no move)
 24 of 24 goals closed by some move on the list

@@ -14,7 +14,7 @@ Hole two, Fermat's little theorem, is [9.2.5.3.1](9_2_5_3_1__fermat/README.md); 
 Lean: [`Lean_9_2_5_3__ProofGolf.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 12, 2026 (move set 2.0, copies of existing Lean or Mathlib facts dropped on review):* the candidates yield link factor and yield off seam were dropped as copies (Mathlib's `List.dvd_prod`; plain `omega`); their lemmas are now `link_stretch_dvd_chain_stretch` and `not_dvd_of_dvd_succ`. See [MOVES-VS-MATHLIB.md](../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
+*Dec 12, 2026 (move set 2.0, copies of existing Lean or Mathlib facts dropped on review):* the candidates yield link factor and yield off seam were dropped as copies (Mathlib's `List.dvd_prod`; plain `omega`); their lemmas are now `link_stretch_dvd_aggregate_stretch` and `not_dvd_of_dvd_succ`. See [MOVES-VS-MATHLIB.md](../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
 
 *Dec 11, 2026.* Proof golf started as an experiment, with the infinitely-many-primes proof as the first hole.
 
@@ -40,7 +40,7 @@ and 119 is one notch behind it, never on it. So no link divides 119, and its pri
 
 In words, for any n:
 
-1. **fold**: compose the links 1, 2, …, n + 2 on dial 1 (`upChain`). The element is (n + 3)! − 1.
+1. **fold**: compose the links 1, 2, …, n + 2 on dial 1 (`upAggregate`). The element is (n + 3)! − 1.
 2. **yield link factor** (new candidate): every link's slope divides the chain's stretch, because composing
    multiplies stretches. So every number from 2 to n + 3 divides the stretch, which is the element plus one.
 3. One line of arithmetic: the top link, n + 3, divides the stretch, so the element is at least n + 2, which is at
@@ -52,7 +52,7 @@ In words, for any n:
 ```lean
 theorem infinitely_many_primes (n : Nat) : ∃ p, n < p ∧ IsPrime p := by
   have top := Nat.le_of_dvd (Nat.succ_pos _) (link_divides (n + 2) (n + 3) (by omega) (Nat.le_refl _))
-  obtain ⟨p, hp, hpE⟩ := yield_prime_factor (N := upChain (n + 2)) (by omega)
+  obtain ⟨p, hp, hpE⟩ := yield_prime_factor (N := upAggregate (n + 2)) (by omega)
   exact ⟨p, Nat.gt_of_not_le fun hle => yield_off_seam hp.1 (link_divides (n + 2) p hp.1 (by omega)) hpE, hp⟩
 ```
 
@@ -66,7 +66,7 @@ multiple of everything below the top link; the element, read off the same line, 
 |---|---|---|---|---|
 | main proof | fold, yield link factor, least, wind | **3** | factor of n! + 1 can't be ≤ n | **4** |
 | "every m ≤ n divides" | `link_divides` (via yield link factor) | 3 | `dvd_fac` | 6 |
-| the product itself | `links`, `upChain` (defs; the fold) | 2 | `fac`, `fac_pos` | 5 |
+| the product itself | `links`, `upAggregate` (defs; the fold) | 2 | `fac`, `fac_pos` | 5 |
 | a prime factor exists | `yield_prime_factor` (least; was 9 by descent) | 4 | `prime_factor_plain` (strong induction) | 13 |
 | the general moves | `yield_link_factor` (any dial, any semiring), `yield_off_seam`, `yield_minimum_witness` | 9 + 1 + 4 | (inline) | 0 |
 | **total** | | **26** (first round 27) | | **28** |

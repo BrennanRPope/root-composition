@@ -62,10 +62,10 @@ names stay where proofs use them, and each has a one-line bridge:
 
 | Older name | Is the aggregate | Bridge |
 |---|---|---|
-| `sumL`, `rsum` (plain sums) | on dial 0 | `chain_zero_eq_sumL`, `chain_zero_range_eq_rsum` |
-| `foldCirc` | on dial 1 | `chain_one_eq_foldCirc` |
-| `wpow k a n` (a power) | of n copies of a | `chain_replicate_eq_wpow` |
-| `unroll` (the first n of a stream) | of the first n values | `chain_range_eq_unroll` |
+| `sumL`, `rsum` (plain sums) | on dial 0 | `aggregate_zero_eq_sumL`, `aggregate_zero_range_eq_rsum` |
+| `foldCirc` | on dial 1 | `aggregate_one_eq_foldCirc` |
+| `wpow k a n` (a power) | of n copies of a | `aggregate_replicate_eq_wpow` |
+| `unroll` (the first n of a stream) | of the first n values | `aggregate_range_eq_unroll` |
 | `foldW`, `dfold`, `mall` and other copies in topic files | on the same dial | the section "Copies of the chain" in `Lean_9_2_5__MovesBridges.lean` |
 
 **The step that missed.** The first version put the operation and its identity in the chain's type and kept only the links
@@ -76,14 +76,14 @@ the chain, and Lean refused it. With the operation and the identity as fields, t
 
 | Working name | Move | Says | SQL picture |
 |---|---|---|---|
-| **regroup** | yield chain equal by regrouped composition | cut, reorder or nest the chain any way you like: the aggregate is the same | `GROUP BY`, then aggregate the group results |
-| **carry** | yield chain relation by stepwise relation | true of every link and kept by one composition: true of the aggregate | push a function or a test through an aggregate |
-| **collapse** | yield end equal start composed with chain of steps | steps from place to place compose to one step, from the first place to the last | `SUM(x − LAG(x))` is last minus first |
+| **regroup** | yield aggregate equal by regrouped composition | cut, reorder or nest the chain any way you like: the aggregate is the same | `GROUP BY`, then aggregate the group results |
+| **carry** | yield aggregate relation by stepwise relation | true of every link and kept by one composition: true of the aggregate | push a function or a test through an aggregate |
+| **collapse** | yield end equal start composed with aggregate of steps | steps from place to place compose to one step, from the first place to the last | `SUM(x − LAG(x))` is last minus first |
 
 All three hold on every dial. Carry is the walk along the list, and it uses no property of the operation at all, not even
 that brackets don't matter. Regroup is a flow: it reorders, then calls carry with the relation "is the aggregate of
 this list" (`aggregateOfList`). Collapse needs no undo, because the steps are given and not worked out by taking places apart. Its **closed-loop
-reading** (`yield_chain_equal_by_closed_loop_of_corrections`) says that a correction which ends where it began changes nothing round a loop.
+reading** (`yield_aggregate_equal_by_closed_loop_of_corrections`) says that a correction which ends where it began changes nothing round a loop.
 
 The other core moves are about the expressions beside the chain: one composition and its affine map, a limit, and pieces.
 [Page 9.2.5](../README.md#every-move-its-use-count-and-an-example-generated) lists them, and sorts every move into four lists:
@@ -98,11 +98,11 @@ The sorting lives in [docs/move-labels.tsv](../../../../docs/move-labels.tsv), a
 
 ## One proof, before and after
 
-*Yield chain bound by stepwise bound* says that if every step is at most its limit, the steps compose to at most what
+*Yield aggregate bound by stepwise bound* says that if every step is at most its limit, the steps compose to at most what
 the limits compose to. Before, it walked the list itself, and called a second fact that walked the list again:
 
 ```lean
-theorem yield_chain_bound_by_stepwise_bound (k : R) : ∀ l : List (R × R), … → …
+theorem yield_aggregate_bound_by_stepwise_bound (k : R) : ∀ l : List (R × R), … → …
   | [], _ => by
     rw [show chain k (([] : List (R × R)).map Prod.snd) - chain k (([] : List (R × R)).map Prod.fst) = 0 by
       show (0 : R) - 0 = 0; constructive_ring]
@@ -110,8 +110,8 @@ theorem yield_chain_bound_by_stepwise_bound (k : R) : ∀ l : List (R × R), …
   | p :: l, h => by
     have ⟨hp, hp1, _⟩ := h p (List.mem_cons_self ..)
     have hl := fun q (hq : q ∈ l) => h q (List.mem_cons_of_mem p hq)
-    have ih := yield_chain_bound_by_stepwise_bound k l hl
-    have hc := chain_slope_nonneg P k (l.map Prod.snd) (fun y hy => by
+    have ih := yield_aggregate_bound_by_stepwise_bound k l hl
+    have hc := aggregate_slope_nonneg P k (l.map Prod.snd) (fun y hy => by
       obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hy; exact (hl q hq).2.2)
     exact yield_composition_monotone_in_both_inputs P hp1 hc hp ih
 ```
@@ -124,8 +124,8 @@ def boundWithNonnegativeSlope (k : R) : CompositionCompatibleRelation (circK k) 
   identity := …      -- 0 is at most 0, and its slope is 1
   composition h h' := …      -- yield composition monotone in both inputs, and slopes multiply
 
-theorem yield_chain_bound_by_stepwise_bound … :=
-  (yield_chain_relation_by_stepwise_relation (boundWithNonnegativeSlope P k) Prod.fst Prod.snd l h).1
+theorem yield_aggregate_bound_by_stepwise_bound … :=
+  (yield_aggregate_relation_by_stepwise_relation (boundWithNonnegativeSlope P k) Prod.fst Prod.snd l h).1
 ```
 
 The first listing is the proof as it stood, when `chain` still named the number; the statement now says `aggregate`. What it
@@ -187,15 +187,13 @@ reach two or all three chain moves and add an estimate.
 
 ## Next steps
 
-- **Names that still say chain.** Several moves and helper facts say chain in their names where the statement is about the
-  aggregate, *yield chain equal by regrouped composition* among them. Renaming them is the maintainer's to settle.
 - **Two walks that could be one.** `CompositionCompatibleRelation.fold` walks any two chains, and carry is the same walk with a
   chain on dial k on one side. Now that both sides are chains, carry could be stated for any two and the other retired.
 - **Collapse for layer aggregates.** Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups,
   as the walk behind carry already is, it would also give a walk's layer aggregates from its running layer aggregates, and retire a few separate walks.
 - **Cancelling in place of an undo.** The closed-loop reading asks its first place for an undo. It needs only that composing with that
   place can be cancelled, so whole numbers would do: on dial 2, 1 has no undo there, and its slope 3 can still be cancelled. The same
-  goes for `chain_eq_iff_product_of_slopes_eq` (page 9.2.5.9.1) and `IsRecomposition.start_eq_of_place_eq` (page 9.2.5.9.1.2).
+  goes for `aggregate_eq_iff_product_of_slopes_eq` (page 9.2.5.9.1) and `IsRecomposition.start_eq_of_place_eq` (page 9.2.5.9.1.2).
 - **Limits.** `OutwardAreas` is a run of numbers with a shrinking error bound, and no curve appears in it, so it could be
   named as the limit it is, with the area out to infinity as a recipe.
 - **Word order.** "Yield area equal by antiderivative" and "yield equal area by substitution" put the same words in two

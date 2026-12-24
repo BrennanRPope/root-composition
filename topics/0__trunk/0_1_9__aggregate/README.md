@@ -72,7 +72,7 @@ aggregate, this page). Nothing here adds a second operation.
    expression and still hold different values.
 
 5. **The undo slides the window.** Taking the first element back out of a dial-k aggregate is one composition with its
-   undo (`differenceOnDial_chain_cons`): SQL's moving-aggregate step for window functions.
+   undo (`differenceOnDial_aggregate_cons`): SQL's moving-aggregate step for window functions.
 
 ## Each operation beside its picture
 
@@ -115,7 +115,7 @@ y = (1 + k·a)x + a on [page 0.7](../0_7__slope-intercept/README.md).
 
 **Still without a picture beside the equation** (best first, the likeliest to draw well at the top):
 
-1. The window slide (`differenceOnDial_chain_cons`): the walk with its first turn undone. Easy from panel 3.
+1. The window slide (`differenceOnDial_aggregate_cons`): the walk with its first turn undone. Easy from panel 3.
 2. The list level on a number system where order matters (quaternions): turns in three dimensions that don't commute.
 3. The height lift for s and p (x ↦ x^(2ˢ) of +): one curve used along an axis and across the axes.
 4. The tree level where grouping fails (octonions): no plane picture yet; the shape is the tree itself.
@@ -136,7 +136,7 @@ order and grouping are choices.
 
   | The operation on these numbers | Record | What comes out cleanly |
   |---|---|---|
-  | commutes and groups (fractions, complex pairs; every k and d) | a **bag** of parts (a list up to reordering) | any handful of parts; the rest is fixed by the bag, on every dial and on whole numbers, with no undo (`chain_of_perm_append`, `chain_rest_eq_of_perm_append`; checks 18) |
+  | commutes and groups (fractions, complex pairs; every k and d) | a **bag** of parts (a list up to reordering) | any handful of parts; the rest is fixed by the bag, on every dial and on whole numbers, with no undo (`aggregate_of_perm_append`, `aggregate_rest_eq_of_perm_append`; checks 18) |
   | groups but doesn't commute (quaternions; q ≠ 1) | a **list** of parts | the first part on the left and the last on the right, one undo each; a middle part comes out only by refolding what is left (checks 26, 27) |
   | doesn't group (octonions) | a **tree**: his structural log | only whole branches (checks 25, 28) |
 
@@ -146,7 +146,7 @@ order and grouping are choices.
   lighter record that frees them.
 - **The undo is a shortcut, not the method.** With the record, what is left is always the fold of what is left.
   The undo only saves that refold when you keep aggregates alone, and it needs the part removed to be off the wall
-  (`chain_rest_eq_differenceOnDial`). At the wall the aggregate forgets the rest entirely, yet the bag still has it
+  (`aggregate_rest_eq_differenceOnDial`). At the wall the aggregate forgets the rest entirely, yet the bag still has it
   (checks 20, 21).
 - **This is the aggregate's grain.** The aggregate reads exactly its record: a bag on every (k, d) law
   (`aggregateState_perm`, `aggregateState_of_perm_append`), a list once the order matters (SQL's ordered-set
@@ -174,7 +174,7 @@ The grid is then a set of theorems, one for each law the dials make true:
 | bag | ∘ also ignores order | the same for any reordering of the parts | value = rest ∘ branch, for any branch anywhere | `eval_eq_of_perm_leaves`, `eval_fill_of_comm` |
 
 On the operation a ∘ₖ b itself, on every dial, the bag level holds: composing any record is the aggregate of its parts
-(`eval_circK_eq_chain`), and any branch comes out with the rest composed back on (`eval_circK_fill`). These are proved
+(`eval_circK_eq_aggregate`), and any branch comes out with the rest composed back on (`eval_circK_fill`). These are proved
 for any operation with an identity, so the same lines serve the two-dial pairs and, once the operation is written over
 numbers that don't commute, the list level. The undo stays a separate thing: it works on aggregates, not records.
 
@@ -184,8 +184,8 @@ difference a ⊖ b (0.1.8) is the aggregates-only shortcut for decompose.
 ## How we got here (the journey, misses kept)
 
 - **First look: is there a fold already?** Yes, and in too many places. `(chain k l).aggregate` (with its lift
-  `stretch_chain`, order-freedom `chain_perm`, split `fold_append` and the slice-by-slice aggregate
-  `yield_chain_equal_by_levelwise_composition`) is the dial-k aggregate. The same fold is also written as
+  `stretch_aggregate`, order-freedom `aggregate_perm`, split `fold_append` and the slice-by-slice aggregate
+  `yield_aggregate_equal_by_levelwise_composition`) is the dial-k aggregate. The same fold is also written as
   `foldCirc` (the k = 1 case, in Base), `foldW` (three topic files), `wfold` and `fold` (two more). So this page does
   not define the dial-k aggregate again. Since Dec 23, 2026 the chain is defined once, in Base (`CircleOp.chain`), and every
   copy has a one-line bridge to its aggregate. Since Dec 24, 2026 the two-dial state and the record of a walk are
@@ -203,7 +203,7 @@ difference a ⊖ b (0.1.8) is the aggregates-only shortcut for decompose.
 - **Miss: the structural log.** The theory's earliest record kept the tree of how a value was built, and it let
   values be taken apart only along that tree. Checked here: that limit is real, and it is right where the operation
   doesn't group (octonions). Where it groups and commutes, the bag frees it.
-- **Cleanup taken on the way.** `chain_perm`, `fold_append`, `stretch_chain` and `zero_compose` used `grind` and so
+- **Cleanup taken on the way.** `aggregate_perm`, `fold_append`, `stretch_aggregate` and `zero_compose` used `grind` and so
   reached choice; they are now proved with `constructive_ring` and the base laws, and come off the choice list.
 - **The two-dial step.** Carrying (re, im) and dividing once turned the pairwise rule into a product, so every law
   of the dial-k aggregate (split anywhere, any order) holds on both dials, and the d = 0 slice is `(chain k l).aggregate` exactly.
@@ -220,11 +220,11 @@ On any commutative ring (fields only for the final division), choice-free:
 - `aggregateState_det_zero`: on d = 0 the state is (1, (chain k l).aggregate).
 - `QuadraticPair.normOnDials_mulOnDials`, `normOnDials_ofValue`, `normOnDials_aggregateState`: norms multiply, an
   element's norm is the generator, the state's norm is the product of generators.
-- `differenceOnDial_chain_cons`: the undo slides the window.
+- `differenceOnDial_aggregate_cons`: the undo slides the window.
 - `CompositionTree.eval`, `CompositionHole.rest`, `eval_eq_foldr_leaves`, `eval_eq_of_perm_leaves`,
-  `eval_fill_of_assoc`, `eval_fill_of_comm`, `eval_circK_eq_chain`, `eval_circK_fill`: one compose and one decompose
+  `eval_fill_of_assoc`, `eval_fill_of_comm`, `eval_circK_eq_aggregate`, `eval_circK_fill`: one compose and one decompose
   on the tree, and the list and bag levels as what they become when the operation groups and ignores order.
-- `chain_of_perm_append`, `chain_rest_eq_of_perm_append`, `chain_rest_eq_differenceOnDial`,
+- `aggregate_of_perm_append`, `aggregate_rest_eq_of_perm_append`, `aggregate_rest_eq_differenceOnDial`,
   `aggregateState_of_perm_append`: the bag of parts is the record; any part comes out, the rest is fixed, and the undo
   reads it off the aggregate when the part removed has one.
 
@@ -235,7 +235,7 @@ On any commutative ring (fields only for the final division), choice-free:
   aggregate and the undo need no new axiom: both are built from ∘.
 - **README.md and the About box**: "built on one operation, a ∘ₖ b = a + b + k·ab" stays true either way. If d joins
   axiom 1, the formula shown would become the two-dial one; the wording "one operation" stays.
-- **Duplicates, settled Dec 23, 2026**: `foldr_eq_of_perm` and `foldr_append_of_assoc` moved to Base, and `chain_perm`,
+- **Duplicates, settled Dec 23, 2026**: `foldr_eq_of_perm` and `foldr_append_of_assoc` moved to Base, and `aggregate_perm`,
   `aggregateState_perm`, `foldCirc_perm` and the matching append facts are now their cases.
 - **Duplicates**: the copies of the fold in topic files are bridged to a chain's aggregate (section "Copies of the chain" of
   `Lean_9_2_5__MovesBridges.lean`). Replacing them with the aggregate itself is the maintainer's decision.

@@ -19,7 +19,7 @@
   **Three moves on it.**
 
     working name   move                                                             says
-    grow           yield layer of chain of steps equal dial power times iterated sum    a step has length and nothing else;
+    grow           yield layer aggregate of steps equal dial power times iterated sum    a step has length and nothing else;
                                                                                     composing makes the higher layers
     fill           yield opposite faces and step corners equal product of lengths   the two regions either side of a walk
                                                                                     fill its rectangle
@@ -207,7 +207,7 @@ def iteratedSum : List (ι → R) → List ι → R
 
 /-! ## 4. Grow: where area and volume come from -/
 
-/-- **yield layer of chain of steps equal dial power times iterated sum** (working name: grow; where area comes from).
+/-- **yield layer aggregate of steps equal dial power times iterated sum** (working name: grow; where area comes from).
     Plain words: a step has length and nothing else. Every rectangle and every box in the layer aggregates was made by composing:
     pick one step for each direction of the word, in order, multiply, and add over all the picks. Each time two pieces are
     composed the dial k comes in once, so the power of k counts how many times: 0 for lengths, 1 for areas, 2 for volumes.
@@ -220,15 +220,16 @@ def iteratedSum : List (ι → R) → List ι → R
     (`face_layerAggregatesThroughCorners`).
     Standard terms: the iterated-sums signature (time series); the discrete form of Chen's iterated integrals (topology,
     rough paths); a `JOIN` of a table with itself on earlier < later, then `SUM` of the products (SQL).
-    Mathlib: none found; with one direction, `Finset.prod_one_add`. -/
-theorem yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum (k : R) : ∀ (l : List (ι → R)) (i : ι) (w : List ι),
+    Mathlib: none found; with one direction, `Finset.prod_one_add`.
+    Was: yield layer of chain of steps equal dial power times iterated sum (renamed on review, Dec 24, 2026: the fact is about the aggregate, not the links). -/
+theorem yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum (k : R) : ∀ (l : List (ι → R)) (i : ι) (w : List ι),
     (layerAggregatesOfSteps k l).entry (i :: w) = k ^ w.length * iteratedSum l (i :: w)
   | [], i, w => by show (0 : R) = _ * 0; constructive_ring
   | v :: l, i, w => by
     have c := cutSum_of_zero_after (layerAggregatesOfSteps k l).entry (fun u => (step v).entry (i :: u)) w fun _ _ => rfl
     show (step v).entry (i :: w) + (layerAggregatesOfSteps k l).entry (i :: w)
       + k * ((step v).entry [] * (layerAggregatesOfSteps k l).entry (i :: w) + cutSum (fun u => (step v).entry (i :: u)) (layerAggregatesOfSteps k l).entry w) = _
-    rw [c, yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum k l i w]
+    rw [c, yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum k l i w]
     cases w with
     | nil =>
       rw [(layerAggregatesOfSteps k l).empty]
@@ -236,7 +237,7 @@ theorem yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum (k : R
       rw [show iteratedSum l [] = (1 : R) by cases l <;> rfl, List.length_nil, Semiring.pow_zero]
       constructive_ring
     | cons j w =>
-      rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum k l j w]
+      rw [yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum k l j w]
       show 0 + _ + k * (0 * _ + v i * _) = k ^ (w.length + 1) * (iteratedSum l (i :: j :: w) + v i * iteratedSum l (j :: w))
       show 0 + k ^ (w.length + 1) * _ + _ = _
       rw [Semiring.pow_succ]; constructive_ring
@@ -256,7 +257,7 @@ theorem layer_zero_of_fewer_steps (k : R) (l : List (ι → R)) (w : List ι) (h
     (layerAggregatesOfSteps k l).entry w = 0 := by
   cases w with
   | nil => exact (layerAggregatesOfSteps k l).empty
-  | cons i w => rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, iteratedSum_of_lt l _ h]; constructive_ring
+  | cons i w => rw [yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum, iteratedSum_of_lt l _ h]; constructive_ring
 
 /-- The product of the sides: what step t has of letter t. -/
 def productOfSides : List (ι → R) → List ι → R
@@ -279,7 +280,7 @@ theorem iteratedSum_of_length_eq : ∀ (l : List (ι → R)) (w : List ι), l.le
     product of its sides. Two steps make a rectangle, three a box, in every dimension at once. -/
 theorem layer_equal_product_of_sides (k : R) (v : ι → R) (l : List (ι → R)) (i : ι) (w : List ι)
     (h : l.length = w.length) : (layerAggregatesOfSteps k (v :: l)).entry (i :: w) = k ^ w.length * (v i * productOfSides l w) := by
-  rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, iteratedSum_of_length_eq _ _ (congrArg (· + 1) h)]; rfl
+  rw [yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum, iteratedSum_of_length_eq _ _ (congrArg (· + 1) h)]; rfl
 
 /-- One step has no area. -/
 theorem face_step (v : ι → R) (i j : ι) : (step v).face i j = 0 := rfl
@@ -315,7 +316,7 @@ def fillsRectangle (k : R) (i j : ι) : CompositionCompatibleRelation (compose (
     Plain words: a walk across a rectangle splits it in two: the region under the walk and the region beside it. Together,
     with the small corner that each slanted step cuts, they fill the rectangle.
     Formal: for a chain of steps v₁, …, vₙ on dial k, face i j + face j i + k·Σ v_t(i)·v_t(j) = k·(length i)·(length j).
-    A flow move: yield chain relation by stepwise relation, for any two operations (`CompositionCompatibleRelation.fold`), with the relation
+    A flow move: yield aggregate relation by stepwise relation, for any two operations (`CompositionCompatibleRelation.fold`), with the relation
     `fillsRectangle`.
     Settings: steps along one direction at a time, no corners; steps with as much of i as of j, two equal halves
     (`face_eq_of_equal_directions`); through corners, summation by parts
@@ -396,11 +397,11 @@ variable {R : Type} [CommRing R]
 
 /-- **An open dial keeps the layers apart**: compose numbers with the dial left as a letter q, and the coefficient of qⁿ is
     layer n + 1: lengths, then faces, then volume. -/
-theorem coeff_chain_open_dial_equal_esymm : ∀ (l : List R) (n : Nat),
+theorem coeff_aggregate_open_dial_equal_esymm : ∀ (l : List R) (n : Nat),
     (chain FormalPowerSeries.indeterminate (l.map FormalPowerSeries.constant)).aggregate.coeff n = esymm l (n + 1)
   | [], n => FormalPowerSeries.coeff_zero_series n
   | a :: l, n => by
-    have ih := coeff_chain_open_dial_equal_esymm l
+    have ih := coeff_aggregate_open_dial_equal_esymm l
     show (circK _ (FormalPowerSeries.constant a) (chain _ (l.map FormalPowerSeries.constant)).aggregate).coeff n
       = esymm l (n + 1) + a * esymm l n
     generalize (chain _ (l.map FormalPowerSeries.constant)).aggregate = c at ih ⊢
@@ -416,13 +417,13 @@ theorem coeff_chain_open_dial_equal_esymm : ∀ (l : List R) (n : Nat),
 
 /-- The layers of a box don't see the order of its sides. -/
 theorem esymm_perm {l l' : List R} (h : l.Perm l') (n : Nat) : esymm l (n + 1) = esymm l' (n + 1) := by
-  rw [← coeff_chain_open_dial_equal_esymm, ← coeff_chain_open_dial_equal_esymm, LevelSets.chain_perm _ (h.map _)]
+  rw [← coeff_aggregate_open_dial_equal_esymm, ← coeff_aggregate_open_dial_equal_esymm, LevelSets.aggregate_perm _ (h.map _)]
 
 /-- **Fixing the dial merges the layers**, and all that is left is the product of the slopes 1 + k·a. -/
-theorem chain_eq_iff_product_of_slopes_eq {k u : R} (hu : u * k = 1) (l l' : List R) :
+theorem aggregate_eq_iff_product_of_slopes_eq {k u : R} (hu : u * k = 1) (l l' : List R) :
     (chain k l).aggregate = (chain k l').aggregate ↔
       (l.map fun a => 1 + k * a).foldr (· * ·) 1 = (l'.map fun a => 1 + k * a).foldr (· * ·) 1 := by
-  rw [← stretch_chain, ← stretch_chain]
+  rw [← stretch_aggregate, ← stretch_aggregate]
   constructor
   · intro h; rw [h]
   · intro h
@@ -490,7 +491,7 @@ theorem length_layerAggregatesThroughCorners (k : R) (P : Nat → ι → R) (i :
   have c := (CompositionCompatibleRelation.ofMap (fun a : LayerAggregates R ι => a.length i) (op := compose k) (e := rest) (op' := circK 0) (e' := 0) rfl
     fun a b => (length_compose k a b i).trans (circK_weight_zero _ _).symm).fold (fun t => step fun i => P (t + 1) i - P t i)
       (fun t => P (t + 1) i - P t i) (List.range m) fun _ _ => rfl
-  rw [← rsum_telescope (fun t => P t i) m, ← chain_zero_range_eq_rsum]
+  rw [← rsum_telescope (fun t => P t i) m, ← aggregate_zero_range_eq_rsum]
   unfold layerAggregatesThroughCorners layerAggregatesOfSteps; rw [List.map_map]; exact c
 
 /-- **A face of a walk is an area under a curve**: height so far times the next bit of width, added up. -/
@@ -513,7 +514,7 @@ theorem areas_beside_layerAggregatesThroughCorners_fill_rectangle (P : Nat → �
       = 1 * ((layerAggregatesThroughCorners 1 P m).length i * (layerAggregatesThroughCorners 1 P m).length j) := by
     have f := yield_opposite_faces_and_step_corners_equal_product_of_lengths (1 : R)
       ((List.range m).map fun t i => P (t + 1) i - P t i) i j
-    rw [← chain_zero_range_eq_rsum]; rw [List.map_map] at f; exact f
+    rw [← aggregate_zero_range_eq_rsum]; rw [List.map_map] at f; exact f
   rw [face_layerAggregatesThroughCorners, face_layerAggregatesThroughCorners, length_layerAggregatesThroughCorners, length_layerAggregatesThroughCorners] at f
   calc _ = _ := by constructive_ring
     _ = _ := f

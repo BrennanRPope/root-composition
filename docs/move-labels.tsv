@@ -1,5 +1,5 @@
 move	novelty	importance	importance-why	list	about	recipe of
-yield equal chains by equal affine maps	reframing	0		core	composition	
+yield equal aggregates by equal affine maps	reframing	0		core	composition	
 view as composed affine maps	reframing	0		core	composition	
 view as composition normal form	reframing	0		core	composition	
 view as directions by removing positive scale factors	known	1		tool	plane geometry	
@@ -7,24 +7,24 @@ view as affine map	reframing	0		core	composition
 yield equal numbers by equal affine maps	reframing	0		core	composition	
 yield composition with absorbing element equal absorbing element	reframing	0		core	composition	
 yield slope of composition equal product of slopes	reframing	0		core	composition	
-yield affine map of composition power equal iterated affine map	reframing	0		recipe	chain	yield chain relation by stepwise relation
+yield affine map of composition power equal iterated affine map	reframing	0		recipe	chain	yield aggregate relation by stepwise relation
 is unimodal	known	1		theorem	sums and curves	
 yield bound by unimodal maximum	known	1		theorem	sums and curves	
-yield chain equal weighted sum of elementary symmetric polynomials	reframing	2	Base 2 (one composite chain expands into every subset product at once, joining the binomial, inclusion-exclusion and Mayer expansions)	theorem	affine map	
+yield aggregate equal weighted sum of elementary symmetric polynomials	reframing	2	Base 2 (one composite chain expands into every subset product at once, joining the binomial, inclusion-exclusion and Mayer expansions)	theorem	affine map	
 yield commutator equal translation by cross product	reframing	2	Base 2 (the order gap of two lines on different dials is the turn that claim C106 reads: a turn but no shared i)	theorem	affine map	
 yield affine maps commute iff cross product is zero	reframing	1		theorem	affine map	
-yield probabilistic sum stays in unit interval	reframing	1		recipe	chain	yield chain relation by stepwise relation
-yield zero product property of chain	reframing	0		recipe	chain	yield chain relation by stepwise relation
+yield probabilistic sum stays in unit interval	reframing	1		recipe	chain	yield aggregate relation by stepwise relation
+yield zero product property of aggregate	reframing	0		recipe	chain	yield aggregate relation by stepwise relation
 view as homogeneous coordinates	known	1		theorem	affine map	
 yield composition monotone in both inputs	reframing	1		core	composition	
 invariant derivative	reframing	2	Base 2 (ties the operation to calculus: the derivative made to commute with composing, the same rate as the Tate curve invariant differential)	theorem	affine map	
 view as reflected	known	1		tool	plane geometry	
 view as scaled	known	1		core	composition	
-yield equal winding numbers by pointwise closeness within quarter turn	known	1		recipe	winding number	yield end equal start composed with chain of steps
+yield equal winding numbers by pointwise closeness within quarter turn	known	1		recipe	winding number	yield end equal start composed with aggregate of steps
 yield discriminant sign of quadratic	known	1		tool	arithmetic of fractions	
 yield property holds nowhere by descent along well-founded order	known	1		tool	search and counting	
 yield weighted average on same side of line	known	1		theorem	sums and curves	
-yield winding number of loop raised to power equal power times winding number	known	1		recipe	winding number	yield chain relation by stepwise relation
+yield winding number of loop raised to power equal power times winding number	known	1		recipe	winding number	yield aggregate relation by stepwise relation
 yield zero crossing witness	known	1		tool	search and counting	
 yield squared norm of sum at most square of summed norm bounds	known	1		theorem	sums and curves	
 yield closeness within turn fraction by squared gap bound	known	1		tool	plane geometry	
@@ -32,7 +32,7 @@ yield octants at most one apart by closeness within eighth turn	known	1		tool	pl
 yield neighbouring interpolation steps within eighth turn	known	1		tool	plane geometry	
 yield winding number of constant loop equal zero	known	1		theorem	winding number	
 yield winding number of product equal sum of winding numbers	known	1		theorem	winding number	
-yield zero count by pointwise closeness within quarter turn	known	1		recipe	winding number	yield end equal start composed with chain of steps
+yield zero count by pointwise closeness within quarter turn	known	1		recipe	winding number	yield end equal start composed with aggregate of steps
 yield minimum witness	known	1		tool	search and counting	
 yield equal composition power and power mod prime	reframing	1		theorem	affine map	
 yield prime divides binomial coefficient	known	1		tool	search and counting	
@@ -50,10 +50,10 @@ yield weak bound from strict bound	known	1		tool	arithmetic of fractions
 view as power with one factor split off	known	1		tool	arithmetic of fractions	
 yield equal one from product with inverse	known	1		tool	arithmetic of fractions	
 yield inverse keeps sign above zero	known	1		tool	arithmetic of fractions	
-yield area equal by antiderivative	known	1		recipe	area	yield end equal start composed with chain of steps
-yield equal area of sum and sum of areas	known	1		recipe	area	yield chain equal by regrouped composition
-yield equal area of scaled curve and scaled area	known	1		recipe	area	yield chain relation by stepwise relation
-yield area monotone in curve	known	1		recipe	area	yield chain relation by stepwise relation
+yield area equal by antiderivative	known	1		recipe	area	yield end equal start composed with aggregate of steps
+yield equal area of sum and sum of areas	known	1		recipe	area	yield aggregate equal by regrouped composition
+yield equal area of scaled curve and scaled area	known	1		recipe	area	yield aggregate relation by stepwise relation
+yield area monotone in curve	known	1		recipe	area	yield aggregate relation by stepwise relation
 yield equal area and sum of areas split at point	known	1		theorem	area	
 yield area to infinity equal by shrinking bound	known	1		core	limit	
 yield close antiderivative of product	known	1		theorem	area	
@@ -82,15 +82,15 @@ restrict to cover	known	0		core	pieces
 is agreeing on overlaps	known	0		core	pieces	
 glue pieces	known	1	Base 1 (restates sheaf gluing on a finite cover)	core	pieces	
 yield glued whole agrees with every piece	known	0		core	pieces	
-yield chain equal by levelwise composition	reframing	2	Base 2 (unifies fiberwise sums and products as one fact on any dial)	recipe	chain	yield chain equal by regrouped composition
+yield aggregate equal by levelwise composition	reframing	2	Base 2 (unifies fiberwise sums and products as one fact on any dial)	recipe	chain	yield aggregate equal by regrouped composition
 yield area to infinity within dominating area to infinity	known	1		recipe	area	yield area to end within tail bound of area to infinity
-yield chain zero by undoing permutation	known	1		recipe	chain	yield chain equal by regrouped composition
-yield chain bound by stepwise bound	known	1	Base 1 (restates the comparison of sums and of products as one bound on every dial)	recipe	chain	yield chain relation by stepwise relation
-yield chain equal by regrouped composition	reframing	2	Base 2 (reordering, nesting, cutting and grouping of any chain on any dial are one fact)	core	chain	
-yield chain relation by stepwise relation	reframing	2	Base 2 (every property, map, test and bound that passes along a chain is one fact)	core	chain	
-yield end equal start composed with chain of steps	reframing	2	Base 2 (telescoping sums and products and closed loops are one fact on any dial)	core	chain	
-yield layer of chain of steps equal dial power times iterated sum	reframing	2	Base 2 (area, volume and every higher box are one layer formula of the operation, joining left sums and elementary symmetric polynomials)	core	layers	
+yield aggregate zero by undoing permutation	known	1		recipe	chain	yield aggregate equal by regrouped composition
+yield aggregate bound by stepwise bound	known	1	Base 1 (restates the comparison of sums and of products as one bound on every dial)	recipe	chain	yield aggregate relation by stepwise relation
+yield aggregate equal by regrouped composition	reframing	2	Base 2 (reordering, nesting, cutting and grouping of any chain on any dial are one fact)	core	chain	
+yield aggregate relation by stepwise relation	reframing	2	Base 2 (every property, map, test and bound that passes along a chain is one fact)	core	chain	
+yield end equal start composed with aggregate of steps	reframing	2	Base 2 (telescoping sums and products and closed loops are one fact on any dial)	core	chain	
+yield layer aggregate of steps equal dial power times iterated sum	reframing	2	Base 2 (area, volume and every higher box are one layer formula of the operation, joining left sums and elementary symmetric polynomials)	core	layers	
 yield opposite faces and step corners equal product of lengths	reframing	1		core	layers	
 yield commutator of layer aggregates equal cross product of lengths	reframing	2	Base 2 (the order gap of any two walks' layer aggregates is signed area, joining the affine commutator and the shoelace formula)	core	layers	
-yield corner sum within widest step times total rise	reframing	1		recipe	area	yield end equal start composed with chain of steps
+yield corner sum within widest step times total rise	reframing	1		recipe	area	yield end equal start composed with aggregate of steps
 yield layer aggregates equal composition of layer aggregates split at point	reframing	2	Base 2 (one composition rule joins splitting an area, a moment and every higher layer of a curve)	core	layers	

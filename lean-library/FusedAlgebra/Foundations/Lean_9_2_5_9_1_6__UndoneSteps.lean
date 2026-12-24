@@ -760,15 +760,15 @@ theorem withLeadingOne_undo [CommRing R] (k : R) (v : ι → R) (a : LayerAggreg
     withLeadingOne k (compose k ((step v).undo k) a) = undoInFront (fun i => k * v i) (withLeadingOne k a) :=
   takeInFront_injective (by rw [take_undo, ← withLeadingOne_step, ← compose_assoc, compose_undo, rest_compose])
 
-theorem withLeadingOne_chain [CommRing R] (k : R) : ∀ l : List (SignedStep R ι),
+theorem withLeadingOne_layerAggregates [CommRing R] (k : R) : ∀ l : List (SignedStep R ι),
     withLeadingOne k (layerAggregatesOfSignedSteps k l) = reading (l.map fun s => (s.1, fun i => k * s.2 i))
   | [] => funext fun w => match w with | [] => rfl | _ :: _ => by show k * 0 = 0; constructive_ring
   | (false, v) :: l => by
     show withLeadingOne k (compose k (step v) (layerAggregatesOfSignedSteps k l)) = _
-    rw [withLeadingOne_step, withLeadingOne_chain k l]; rfl
+    rw [withLeadingOne_step, withLeadingOne_layerAggregates k l]; rfl
   | (true, v) :: l => by
     show withLeadingOne k (compose k ((step v).undo k) (layerAggregatesOfSignedSteps k l)) = _
-    rw [withLeadingOne_undo, withLeadingOne_chain k l]; rfl
+    rw [withLeadingOne_undo, withLeadingOne_layerAggregates k l]; rfl
 
 /-- **What layer aggregates forget when steps can be undone** (working name: common unwinding).
     Plain words: two chains with steps taken and undone leave the same layer aggregates exactly when one chain folds down to both, by leaving out
@@ -791,7 +791,7 @@ theorem yield_equal_layer_aggregates_with_undos_iff_common_unwinding [Field R] [
   constructor
   · intro h
     have r := congrArg (withLeadingOne k) h
-    rw [withLeadingOne_chain, withLeadingOne_chain] at r
+    rw [withLeadingOne_layerAggregates, withLeadingOne_layerAggregates] at r
     obtain ⟨m, h1, h2⟩ := (reading_eq_iff_common_unwinding dirs hd _ _).mp r
     have h1 := h1.map_scale u
     have h2 := h2.map_scale u
@@ -799,7 +799,7 @@ theorem yield_equal_layer_aggregates_with_undos_iff_common_unwinding [Field R] [
     exact ⟨_, h1, h2⟩
   · rintro ⟨m, h1, h2⟩
     have e := (h1.map_scale k).reading_eq.symm.trans (h2.map_scale k).reading_eq
-    rw [← withLeadingOne_chain, ← withLeadingOne_chain] at e
+    rw [← withLeadingOne_layerAggregates, ← withLeadingOne_layerAggregates] at e
     apply LayerAggregates.ext; funext w
     match w with
     | [] => rw [LayerAggregates.empty, LayerAggregates.empty]

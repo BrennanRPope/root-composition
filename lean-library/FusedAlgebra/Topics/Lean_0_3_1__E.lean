@@ -213,38 +213,38 @@ theorem rsum_geometric (x : α) (m : Nat) : (1 - x) * rsum (fun k => x ^ k) m = 
 
 /-- A sum over 0, …, m − 1 is the aggregate of the same values on dial 0 (plain adding), so the moves on
     chains read sums. -/
-theorem chain_zero_range_eq_rsum (f : Nat → α) : ∀ m, (chain 0 ((List.range m).map f)).aggregate = rsum f m
+theorem aggregate_zero_range_eq_rsum (f : Nat → α) : ∀ m, (chain 0 ((List.range m).map f)).aggregate = rsum f m
   | 0 => rfl
   | m + 1 => by
-    rw [List.range_succ, List.map_append, Moves.Borrowed.fold_append, chain_zero_range_eq_rsum f m, List.map_singleton,
-      chain_cons, chain_nil, circK_zero, circK_weight_zero]
+    rw [List.range_succ, List.map_append, Moves.Borrowed.fold_append, aggregate_zero_range_eq_rsum f m, List.map_singleton,
+      aggregate_cons, aggregate_nil, circK_zero, circK_weight_zero]
     rfl
 
 /-- **Termwise bounds add up, for any notion of not negative**: if g k − f k is not negative for every k < m, so is
-    Σ g − Σ f. This is yield chain bound by stepwise bound at dial 0, read on sums (`chain_zero_range_eq_rsum`); the
+    Σ g − Σ f. This is yield aggregate bound by stepwise bound at dial 0, read on sums (`aggregate_zero_range_eq_rsum`); the
     dial-0 slopes are all 1. Settings: fractions (`rsum_le`), the constructive reals and bracket numbers. -/
 theorem _root_.Moves.Limits.NonnegPart.rsum_le (P : Moves.Limits.NonnegPart α) (f g : Nat → α) (m : Nat)
     (h : ∀ k, k < m → P.nonneg (g k - f k)) : P.nonneg (rsum g m - rsum f m) := by
   have one : ∀ x : α, P.nonneg (1 + 0 * x) := fun x => by
     rw [show (1 : α) + 0 * x = 1 by constructive_ring]; exact P.one
-  have b := Moves.Borrowed.yield_chain_bound_by_stepwise_bound P (0 : α) ((List.range m).map (fun k => (f k, g k)))
+  have b := Moves.Borrowed.yield_aggregate_bound_by_stepwise_bound P (0 : α) ((List.range m).map (fun k => (f k, g k)))
     (fun p hp => by
       obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hp
       exact ⟨h k (List.mem_range.mp hk), one _, one _⟩)
   rw [List.map_map, List.map_map] at b
-  rw [← chain_zero_range_eq_rsum, ← chain_zero_range_eq_rsum]; exact b
+  rw [← aggregate_zero_range_eq_rsum, ← aggregate_zero_range_eq_rsum]; exact b
 
-/-- Two sums over the same places add up place by place: `Moves.LevelSets.chain_map_compose` on dial 0. -/
+/-- Two sums over the same places add up place by place: `Moves.LevelSets.aggregate_map_compose` on dial 0. -/
 theorem rsum_add (f g : Nat → α) (m : Nat) : rsum (fun k => f k + g k) m = rsum f m + rsum g m := by
-  have c := Moves.LevelSets.chain_map_compose (0 : α) (List.range m) f g
-  simp only [circK_weight_zero, chain_zero_range_eq_rsum] at c; exact c.symm
+  have c := Moves.LevelSets.aggregate_map_compose (0 : α) (List.range m) f g
+  simp only [circK_weight_zero, aggregate_zero_range_eq_rsum] at c; exact c.symm
 
-/-- A common factor comes out of a sum: scaling goes through a chain on dial 0 (`Moves.map_chain`). -/
+/-- A common factor comes out of a sum: scaling goes through a chain on dial 0 (`Moves.map_aggregate`). -/
 theorem rsum_mul (c : α) (f : Nat → α) (m : Nat) : rsum (fun k => c * f k) m = c * rsum f m := by
-  have e := Moves.map_chain (k := 0) (op' := circK 0) (e' := 0) (fun a => c * a) (Semiring.mul_zero c)
+  have e := Moves.map_aggregate (k := 0) (op' := circK 0) (e' := 0) (fun a => c * a) (Semiring.mul_zero c)
     (fun a b => by rw [circK_weight_zero, circK_weight_zero]; constructive_ring) ((List.range m).map f)
-  rw [List.map_map, chain_zero_range_eq_rsum] at e
-  exact (e.trans (chain_zero_range_eq_rsum _ m)).symm
+  rw [List.map_map, aggregate_zero_range_eq_rsum] at e
+  exact (e.trans (aggregate_zero_range_eq_rsum _ m)).symm
 
 theorem rsum_shift (f : Nat → α) : ∀ m, rsum f (m + 1) = f 0 + rsum (fun k => f (k + 1)) m
   | 0 => by show (0 : α) + f 0 = f 0 + 0; constructive_ring
@@ -260,7 +260,7 @@ theorem rsum_congr {f g : Nat → α} : ∀ m, (∀ k, k < m → f k = g k) → 
   | m + 1, h => by simp only [rsum]; rw [rsum_congr m (fun k hk => h k (by constructive_linarith)), h m (by constructive_linarith)]
 
 theorem rsum_zero (m : Nat) : rsum (fun _ => (0 : α)) m = 0 :=
-  (chain_zero_range_eq_rsum _ m).symm.trans (Moves.LevelSets.chain_map_zero 0 (List.range m))
+  (aggregate_zero_range_eq_rsum _ m).symm.trans (Moves.LevelSets.aggregate_map_zero 0 (List.range m))
 
 /-- Sums of sums can be taken in either order. -/
 theorem rsum_swap (F : Nat → Nat → α) (N : Nat) :
@@ -279,23 +279,23 @@ theorem rsum_sub (f g : Nat → α) : ∀ m, rsum (fun k => f k - g k) m = rsum 
 
 /-- **Telescope**: the steps of g add up to g's whole rise. Formal: Σ_{k < m} (g (k+1) − g k) = g m − g 0. Plain
     words: walking a staircase step by step climbs exactly from its first stair to its last. Shape: the inner stairs
-    cancel in pairs, leaving the two ends. The dial-0 setting of yield end equal start composed with chain of steps
+    cancel in pairs, leaving the two ends. The dial-0 setting of yield end equal start composed with aggregate of steps
     (page 9.2.5.9); `ftc_add` on page 7.2.1 reads it, and the winding counts on page 9.2.5.1 use it on whole numbers. Standard terms: telescoping sum; discrete fundamental
     theorem of calculus. -/
 theorem rsum_telescope (g : Nat → α) (m : Nat) : rsum (fun k => g (k + 1) - g k) m = g m - g 0 := by
-  have c := Moves.yield_end_equal_start_composed_with_chain_of_steps (0 : α) (fun k => g (k + 1) - g k) g m
+  have c := Moves.yield_end_equal_start_composed_with_aggregate_of_steps (0 : α) (fun k => g (k + 1) - g k) g m
     fun i _ => by rw [circK_weight_zero]; constructive_ring
-  rw [chain_zero_range_eq_rsum, circK_weight_zero] at c; rw [← c]; constructive_ring
+  rw [aggregate_zero_range_eq_rsum, circK_weight_zero] at c; rw [← c]; constructive_ring
 
 /-- **A correction that comes back to its start adds nothing round a loop**, on sums: if each step t i is s i plus the
-    change in r, and r ends where it began, the two sums agree. The dial-0 setting of `Moves.yield_chain_equal_by_closed_loop_of_corrections`
+    change in r, and r ends where it began, the two sums agree. The dial-0 setting of `Moves.yield_aggregate_equal_by_closed_loop_of_corrections`
     (page 9.2.5.9). Used for winding numbers (pages 9.2.5.1 and 9.2.5.2). -/
 theorem rsum_eq_of_closed_loop (s t r : Nat → α) (m : Nat) (step : ∀ i, i < m → t i = s i + (r (i + 1) - r i))
     (closed : r m = r 0) : rsum t m = rsum s m := by
-  have c := Moves.yield_chain_equal_by_closed_loop_of_corrections (0 : α) s t (fun i => r (i + 1) - r i) r m
+  have c := Moves.yield_aggregate_equal_by_closed_loop_of_corrections (0 : α) s t (fun i => r (i + 1) - r i) r m
     (fun i hi => by rw [circK_weight_zero]; exact step i hi) (fun i _ => by rw [circK_weight_zero]; constructive_ring)
     closed (u := -r 0) (by rw [circK_weight_zero]; constructive_ring)
-  rwa [chain_zero_range_eq_rsum, chain_zero_range_eq_rsum] at c
+  rwa [aggregate_zero_range_eq_rsum, aggregate_zero_range_eq_rsum] at c
 
 /-- **Rises bounded step by step bound the whole rise**, for any notion of not negative: if every rise of y is at
     least the matching rise of x, then y's whole rise over 0, …, m is at least x's. A reading of `NonnegPart.rsum_le`

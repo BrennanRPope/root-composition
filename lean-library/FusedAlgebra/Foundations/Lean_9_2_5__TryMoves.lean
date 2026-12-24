@@ -111,7 +111,7 @@ macro "view_as_directions_by_removing_positive_scale_factors" : tactic =>
 
 /-! ## 2. try_moves: the moves in order, most likely first -/
 
-/-- **by_numbers**: the reverse of `yield_equal_chains_by_equal_affine_maps`. An equation between chains of lines on one dial goes back to an
+/-- **by_numbers**: the reverse of `yield_equal_aggregates_by_equal_affine_maps`. An equation between chains of lines on one dial goes back to an
     equation between numbers (fold each chain of lines into the line of one composition), and `constructive_ac` settles it.
     Not an RCL move: dropped Dec 12, 2026 as a wrapper (Lean's `decide` and Mathlib's `ring` do the same job). -/
 macro "by_numbers" : tactic => `(tactic| (simp only [← view_as_affine_map_compose]; congr 1; constructive_ac))

@@ -14,9 +14,9 @@
   the list can be split anywhere, each part composed on its own, and the parts' aggregates composed: the answer is the same
   (map-reduce, GROUP BY then one aggregate of the groups).
 
-  On dial k alone this aggregate is already in the library, `(chain k l).aggregate` (with its lift `stretch_chain`,
-  order-freedom `chain_perm`, splitting `Moves.Borrowed.fold_append` and the slice-by-slice aggregate
-  `yield_chain_equal_by_levelwise_composition`). This file does not define it again (one proof per fact).
+  On dial k alone this aggregate is already in the library, `(chain k l).aggregate` (with its lift `stretch_aggregate`,
+  order-freedom `aggregate_perm`, splitting `Moves.Borrowed.fold_append` and the slice-by-slice aggregate
+  `yield_aggregate_equal_by_levelwise_composition`). This file does not define it again (one proof per fact).
   What it adds is the second dial d, a ∘ b = (a + b + k·ab)/(1 − d·ab), and what changes there:
 
   1. **Carry a pair, divide once at the end.** Each element x becomes the pair (1, x), read as 1 + x·ε in the number
@@ -34,14 +34,14 @@
      (`QuadraticPair.normOnDials_mulOnDials`), so the state's norm is the product of the elements' generators
      (`normOnDials_aggregateState`).
   4. **The undo slides the window.** Taking the first element back out of a dial-k aggregate is one composition with its
-     undo (`differenceOnDial_chain_cons`): the moving-aggregate step of SQL window functions.
+     undo (`differenceOnDial_aggregate_cons`): the moving-aggregate step of SQL window functions.
   5. **Keep the bag, take any part back out.** A composed value alone splits in many ways (on dial 4, 110 = 2 ∘ 12 =
      5 ∘ 5). Recording the tree of how it was built only allows splits along that tree. Because the operation groups
      any way and ignores order, the record can be lighter: the bag of parts (a list up to reordering). The value is the
      aggregate of the bag; any sub-bag can be taken out, and the rest's value is fixed by the bag and the part removed
-     (`chain_of_perm_append`, `chain_rest_eq_of_perm_append`), on every dial and on whole numbers, with no undo at
+     (`aggregate_of_perm_append`, `aggregate_rest_eq_of_perm_append`), on every dial and on whole numbers, with no undo at
      all. The undo is only the shortcut that gets the rest from the aggregate alone, when the part removed has one
-     (`chain_rest_eq_differenceOnDial`). The same holds for the two-dial state (`aggregateState_of_perm_append`).
+     (`aggregate_rest_eq_differenceOnDial`). The same holds for the two-dial state (`aggregateState_of_perm_append`).
 
   Known mathematics throughout: the quadratic algebra R[ε]/(ε² − kε + d) (Mathlib `QuadraticAlgebra R (-d) k`), the
   Möbius (rational) formal group law, homogeneous coordinates on the projective line, the norm form's
@@ -73,7 +73,7 @@ variable {R : Type} [CommSemiring R]
     Formal: with A the aggregate of l, (a ∘ₖ A) ⊖ₖ a = A, for a carrying its undo.
     Standard terms: inverse transition function, moving-aggregate mode (SQL window functions, PostgreSQL `MINVFUNC`);
     subtract-on-evict in a sliding window (stream processing). -/
-theorem differenceOnDial_chain_cons {k a : R} (ha : InvertibleOnDial k a) (l : List R) :
+theorem differenceOnDial_aggregate_cons {k a : R} (ha : InvertibleOnDial k a) (l : List R) :
     differenceOnDial k (chain k (a :: l)).aggregate ha = (chain k l).aggregate :=
   (eq_differenceOnDial_of_comp_eq ha (circK_comm k _ _)).symm
 
@@ -219,14 +219,14 @@ theorem aggregateState_pair (k d a b : R) :
   exact (congrArg (mulOnDials k d (ofValue a)) (one_mulOnDials k d (ofValue b))).trans (mulOnDials_ofValue k d a b)
 
 /-- **On d = 0 the aggregate needs no final division**: the plain part stays 1 and the ε part is the dial-k
-    aggregate. The pair (1, r) goes with the aggregate r, and yield chain relation by stepwise relation (page
+    aggregate. The pair (1, r) goes with the aggregate r, and yield aggregate relation by stepwise relation (page
     9.2.5.9) carries that along the list.
     Plain words: with no second dial, the running aggregate is the answer at every step.
     Formal: aggregateState k 0 l = (1, (chain k l).aggregate).
     Standard terms: a distributive aggregate (SQL, data-cube literature: SUM, COUNT, MIN, MAX), against an algebraic
     one with a fixed-size state and a final step (AVG). -/
 theorem aggregateState_det_zero (k : R) (l : List R) : aggregateState k 0 l = ⟨1, (chain k l).aggregate⟩ :=
-  (Moves.map_chain (op' := mulOnDials k 0) (e' := one) ofValue rfl (fun a b => by
+  (Moves.map_aggregate (op' := mulOnDials k 0) (e' := one) ofValue rfl (fun a b => by
     rw [mulOnDials_ofValue]; exact QuadraticPair.ext (by simp only [ofValue]; constructive_ring) rfl) l).symm
 
 /-- **The state's norm is the product of the elements' generators**: N(state) = ∏ (1 + k·xᵢ + d·xᵢ²). -/
@@ -261,9 +261,9 @@ variable {R : Type} [CommSemiring R]
     Formal: bag ~ sub ++ rest (a permutation) gives: the aggregate of bag is that of sub ∘ₖ that of rest.
     Standard terms: the free commutative monoid on the elements, with the aggregate as its fold (algebra); a table
     and its aggregate, split by a WHERE (SQL); a multiset and its fold (Mathlib `Multiset.fold`). -/
-theorem chain_of_perm_append (k : R) {bag sub rest : List R} (h : bag.Perm (sub ++ rest)) :
+theorem aggregate_of_perm_append (k : R) {bag sub rest : List R} (h : bag.Perm (sub ++ rest)) :
     (chain k bag).aggregate = circK k (chain k sub).aggregate (chain k rest).aggregate := by
-  rw [Moves.LevelSets.chain_perm k h, fold_append]
+  rw [Moves.LevelSets.aggregate_perm k h, fold_append]
 
 /-- **The rest is fixed by the bag and the part removed**: two ways of writing the bag as the same part plus a rest give
     rests with the same aggregate, on every dial and on whole numbers, with no undo needed.
@@ -271,18 +271,18 @@ theorem chain_of_perm_append (k : R) {bag sub rest : List R} (h : bag.Perm (sub 
     Formal: bag ~ sub ++ rest and bag ~ sub ++ rest' give rest and rest' the same aggregate.
     Standard terms: multiset difference (algebra; Mathlib `Multiset.sub`); cancellation in the free commutative
     monoid. -/
-theorem chain_rest_eq_of_perm_append (k : R) {bag sub rest rest' : List R} (h : bag.Perm (sub ++ rest))
+theorem aggregate_rest_eq_of_perm_append (k : R) {bag sub rest rest' : List R} (h : bag.Perm (sub ++ rest))
     (h' : bag.Perm (sub ++ rest')) : (chain k rest).aggregate = (chain k rest').aggregate :=
-  Moves.LevelSets.chain_perm k ((List.perm_append_left_iff sub).mp (h.symm.trans h'))
+  Moves.LevelSets.aggregate_perm k ((List.perm_append_left_iff sub).mp (h.symm.trans h'))
 
 /-- **The undo reads the rest off the aggregate**: when the part removed has an undo, the rest's aggregate is the bag's aggregate
     minus the part, with no need to refold the rest.
     Plain words: the shortcut when you keep only aggregates; it needs the removed part to be off the wall.
     Formal: bag ~ sub ++ rest and an undo of sub's aggregate give: rest's aggregate is bag's ⊖ₖ sub's.
     Standard terms: inverse transition function (SQL moving aggregates); subtraction of a partial aggregate. -/
-theorem chain_rest_eq_differenceOnDial (k : R) {bag sub rest : List R} (h : bag.Perm (sub ++ rest))
+theorem aggregate_rest_eq_differenceOnDial (k : R) {bag sub rest : List R} (h : bag.Perm (sub ++ rest))
     (hs : InvertibleOnDial k (chain k sub).aggregate) : (chain k rest).aggregate = differenceOnDial k (chain k bag).aggregate hs :=
-  eq_differenceOnDial_of_comp_eq hs (by rw [chain_of_perm_append k h, circK_comm])
+  eq_differenceOnDial_of_comp_eq hs (by rw [aggregate_of_perm_append k h, circK_comm])
 
 end Bag
 
@@ -437,11 +437,11 @@ section LevelsOnDials
 variable {R : Type} [CommSemiring R]
 
 /-- The aggregate of a chain is the fold of the operation with 0 at the start. -/
-theorem foldr_circK_eq_chain (k : R) (l : List R) : l.foldr (circK k) 0 = (chain k l).aggregate := rfl
+theorem foldr_circK_eq_aggregate (k : R) (l : List R) : l.foldr (circK k) 0 = (chain k l).aggregate := rfl
 
 /-- On the operation itself the bag level holds on every dial: composing any record is the aggregate of its parts. -/
-theorem eval_circK_eq_chain (k : R) (t : CompositionTree R) : t.eval (circK k) = (chain k t.leaves).aggregate := by
-  rw [eval_eq_foldr_leaves (circK k) 0 (circK_assoc k) (zero_compose k) (circK_zero k) t, foldr_circK_eq_chain]
+theorem eval_circK_eq_aggregate (k : R) (t : CompositionTree R) : t.eval (circK k) = (chain k t.leaves).aggregate := by
+  rw [eval_eq_foldr_leaves (circK k) 0 (circK_assoc k) (zero_compose k) (circK_zero k) t, foldr_circK_eq_aggregate]
 
 /-- And any branch comes out on every dial: the record's value is its rest composed with the branch. -/
 theorem eval_circK_fill (k : R) (h : CompositionHole R) (s : CompositionTree R) :
@@ -693,9 +693,9 @@ theorem wordValue_circK_eq_of_cancelEquiv {R : Type} [CommRing R] (k : R) (f : G
     (fun g => (hu g).comp_inverse) (fun g => by rw [circK_comm k]; exact (hu g).comp_inverse) h
 
 /-- On dial k the aggregate of a word is the aggregate of the chain of its letters' values. -/
-theorem wordValue_circK_eq_chain {R : Type} [CommSemiring R] (k : R) (f undo : G → R) (w : List (G × Bool)) :
+theorem wordValue_circK_eq_aggregate {R : Type} [CommSemiring R] (k : R) (f undo : G → R) (w : List (G × Bool)) :
     wordValue (circK k) 0 f undo w = (chain k (w.map (letterValue f undo))).aggregate :=
-  foldr_circK_eq_chain k _
+  foldr_circK_eq_aggregate k _
 
 end Words
 
@@ -869,12 +869,12 @@ def commutatorLoop : List (Fin 2 × Bool) := [(0, true), (1, true), (0, false), 
 theorem wordValue_circK_commutatorLoop {R : Type} [CommRing R] (k : R) (f undo : Fin 2 → R)
     (hcancel : ∀ g, circK k (f g) (undo g) = 0) :
     wordValue (circK k) 0 f undo commutatorLoop = 0 := by
-  rw [wordValue_circK_eq_chain]
+  rw [wordValue_circK_eq_aggregate]
   have hp : (commutatorLoop.map (letterValue f undo)).Perm [f 0, undo 0, f 1, undo 1] := by
     simp only [commutatorLoop, List.map_cons, List.map_nil, letterValue, ↓reduceIte, Bool.false_eq_true]
     exact List.Perm.cons _ (List.Perm.trans (List.Perm.swap _ _ _) (List.Perm.cons _ (List.Perm.refl _)))
-  rw [Moves.LevelSets.chain_perm k hp]
-  simp only [chain_cons, chain_nil]
+  rw [Moves.LevelSets.aggregate_perm k hp]
+  simp only [aggregate_cons, aggregate_nil]
   rw [circK_zero, ← circK_assoc, ← circK_assoc, hcancel 0, zero_compose, hcancel 1]
 
 /-- **A word that is already reduced**: the commutator loop has no letter next to its own undo. -/

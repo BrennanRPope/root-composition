@@ -6,7 +6,7 @@ fundamental pieces they depend on.
 
 The gap d(n) = log n! − (n + ½)·log n + n falls from n to n + 1 by exactly (n + ½)·log(1 + 1/n) − 1 (log turns
 times into plus), and Robbins' step (page 9.2.5.4.41) pins that fall between 1/(12n + 1) − 1/(12n + 13) and
-1/(12n) − 1/(12(n + 1)). Adding the falls up (the move **yield chain bound by stepwise bound** at dial 0, read
+1/(12n) − 1/(12(n + 1)). Adding the falls up (the move **yield aggregate bound by stepwise bound** at dial 0, read
 on the constructive reals) shows the gaps settle on one number C, and for every n ≥ 1:
 
     C + 1/(12n + 1) ≤ log n! − (n + ½)·log n + n ≤ C + 1/(12n).
@@ -239,7 +239,7 @@ theorem gap_step_below (j : Nat) : add (gap (j + 1)) (ofRat (floorStair j - floo
 
 /-- Over any run of steps: d(n) ≤ d(n + m) + (1/(12n) − 1/(12(n + m))). -/
 theorem gap_run_above (j m : Nat) : gap (α := α) j ≤ add (gap (j + m)) (ofRat (ceilStair j - ceilStair (j + m))) := by
-  -- yield chain bound by stepwise bound at dial 0, on the constructive reals: the gap's falls against the staircase's
+  -- yield aggregate bound by stepwise bound at dial 0, on the constructive reals: the gap's falls against the staircase's
   refine (NonnegPart.le_iff_nonneg _ _).2 ?_
   have r := NonnegPart.rise_le_of_step_le NonnegPart.ofConstructiveReals
     (fun k => -BracketConstructiveReals.BracketConstructiveReal.mk (gap (α := α) (j + k))) (fun k => -BracketConstructiveReals.BracketConstructiveReal.ofQ (ceilStair (α := α) (j + k))) m
@@ -256,7 +256,7 @@ theorem gap_run_above (j m : Nat) : gap (α := α) j ≤ add (gap (j + m)) (ofRa
 
 /-- Over any run of steps: d(n + m) + (1/(12n + 1) − 1/(12(n + m) + 1)) ≤ d(n). -/
 theorem gap_run_below (j m : Nat) : add (gap (j + m)) (ofRat (floorStair j - floorStair (j + m))) ≤ gap (α := α) j := by
-  -- yield chain bound by stepwise bound at dial 0, on the constructive reals: the staircase's falls against the gap's
+  -- yield aggregate bound by stepwise bound at dial 0, on the constructive reals: the staircase's falls against the gap's
   refine (NonnegPart.le_iff_nonneg _ _).2 ?_
   have r := NonnegPart.rise_le_of_step_le NonnegPart.ofConstructiveReals
     (fun k => -BracketConstructiveReals.BracketConstructiveReal.ofQ (floorStair (α := α) (j + k))) (fun k => -BracketConstructiveReals.BracketConstructiveReal.mk (gap (α := α) (j + k))) m

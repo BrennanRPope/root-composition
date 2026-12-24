@@ -1784,7 +1784,7 @@ the cosine of twice the turn. The remaining links are one-variable bounds; none 
   |F| ≤ |x₁| ∘₁ |x₂| ∘₁ ··· (the operation at k = 1), and the size from below is at least 1 − (|x₁| ∘₋₁ |x₂| ∘₋₁ ···).
   So each link is bounded once, and the links are joined by the operation itself instead of by hand. This is standard
   (it is the product inequality written with the operation), so it is a reframing, not new math. It is now a Lean
-  theorem for any absolute value, `chain_bound` and `chain_bound_below` in
+  theorem for any absolute value, `aggregate_bound` and `aggregate_bound_below` in
   [`Lean_9_2_5__Shortcuts.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__Shortcuts.lean), added by the
   proof-language work on shortcuts for common chains. Here the links are
   x₁ = the digamma term (its exact mean) and x₂ = the second-order remainder over the ray, divided by the main term.
@@ -1874,7 +1874,7 @@ windows at the saddle, their widths set by the bend identity, then the integrate
 - *What is left for a paper proof:* closed forms (or certified bounds) for the one-variable integrals of the
   majorants, a proof of link 1's inequality (it tends to 2q/(q + 2), using at most 2/π of the room), and a rigorous
   step between sampled s values. Then the chain proves every p ≥ 8 by hand, and together with the computer-assisted
-  range every p > 1.1. Nothing here is in Lean beyond the chain lemma itself (`chain_bound`, `chain_bound_below`).
+  range every p > 1.1. Nothing here is in Lean beyond the chain lemma itself (`aggregate_bound`, `aggregate_bound_below`).
 
 **The one-hump inequality (Dec 10, night).** **Short answer: proved, for every q
 and s, not just p ≥ 50. The two-variable inequality reduces to one variable, the worst case is the edge of the region,

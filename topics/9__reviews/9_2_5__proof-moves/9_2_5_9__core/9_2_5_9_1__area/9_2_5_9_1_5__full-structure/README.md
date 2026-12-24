@@ -51,7 +51,7 @@ inside the cross term, so every dial is one case, and there is one induction, ca
 | all of them, as numbers | the chain's aggregate | `aggregate_on_dial_eq_sum_of_pieces` |
 
 Steps 2, 3 and 5 on dial 1: lengths 10, rectangles 31, box 30, and 71 in all, which is 2 ∘ 3 ∘ 5. The levels add up to the whole by
-an existing move, yield chain equal by levelwise composition, on dial 0 (`aggregate_eq_sum_over_dimensions`).
+an existing move, yield aggregate equal by levelwise composition, on dial 0 (`aggregate_eq_sum_over_dimensions`).
 
 ![On dial 0 only the lines are left, on dial 1 every piece counts once, on dial 2 the block is drawn twice as large, and on dial −1 steps cut slabs away](figures/dials.png)
 
@@ -187,7 +187,7 @@ step of it is elementary. An arrangement of known mathematics, not new mathemati
   volume of a curve before anything is added up.
 - **Pieces with a sign.** Nothing joins to a structure to give back nothing, because pieces only accumulate. Let pieces count
   negatively and there would be an undo, as layer aggregates have one. The known form is the group of series with letters that don't commute.
-- **Fewer proofs.** The layered form of an aggregate (`yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials`), the sum over
+- **Fewer proofs.** The layered form of an aggregate (`yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials`), the sum over
   corners (`one_add_foldCirc_eq_corners`) and the iterated sum in the layer aggregates could each be read off this page's theorem.
 
 ## Sources

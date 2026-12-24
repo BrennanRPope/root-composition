@@ -103,7 +103,7 @@ theorem sub_zero_right (X : Bracket α) {Z : Bracket α} (hZ : Z ≈ ofRat (0 : 
 /-! ## Telescoping sums of rises -/
 
 /-- Box sums under every rise add up under the whole rise: termwise bounds add up (`NonnegPart.rsum_le`, the dial-0
-    reading of yield chain bound by stepwise bound) on the constructive reals, with the rises folded by
+    reading of yield aggregate bound by stepwise bound) on the constructive reals, with the rises folded by
     `rsum_telescope`. -/
 theorem telescope_le (F : Nat → Bracket α) (g : Nat → α) (N : Nat)
     (h : ∀ k, k < N → ofRat (g k) ≤ sub (F (k + 1)) (F k)) : ofRat (rsum g N) ≤ sub (F N) (F 0) := by

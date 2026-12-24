@@ -51,7 +51,7 @@ theorem test_after_eq {α β : Type} {f : α → β} (h : KeepsEq f) {a b : α} 
 section Lift
 variable {R : Type} [CommSemiring R]
 
-/-- Lifting to lines keeps equality: this is what makes `yield_equal_chains_by_equal_affine_maps` a sound camera move. -/
+/-- Lifting to lines keeps equality: this is what makes `yield_equal_aggregates_by_equal_affine_maps` a sound camera move. -/
 theorem view_as_affine_map_keeps_eq (k : R) : KeepsEq (view_as_affine_map k) := fun _ _ => ⟨yield_equal_numbers_by_equal_affine_maps, fun h => h ▸ rfl⟩
 
 -- `view_as_affine_map_keeps_compose`: same statement as `Moves.view_as_affine_map_compose`, kept there (one proof per fact, Dec 17, 2026).

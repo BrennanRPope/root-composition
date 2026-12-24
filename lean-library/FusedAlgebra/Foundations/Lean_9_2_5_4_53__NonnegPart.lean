@@ -9,7 +9,7 @@
   negative, and a number not negative either way is zero. Every linearly ordered field has it
   (`NonnegPart.ofLinearOrder`, here); the constructive reals have it too (`NonnegPart.ofConstructiveReals`, page
   9.2.5.4.53's main file). It sits low in the library so that moves stated over it (yield composition monotone in
-  both inputs, yield chain bound by stepwise bound) serve fractions and constructive reals with one proof.
+  both inputs, yield aggregate bound by stepwise bound) serve fractions and constructive reals with one proof.
 
   Known: a positive cone, or ring preordering (real algebra). Core Lean only.
 -/

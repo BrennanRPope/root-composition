@@ -27,7 +27,7 @@ core Lean, no `sorry`): fuse, guard, clamp, pin, defer, bracket, halve, decline 
 swizzle, with GROUP BY and swap across from the earlier round and map, filter, fold, zip and scan as a thin veneer
 over Lean's list functions. Each has a use count and an example in the generated table on [9.2.5](../README.md), and
 `try_moves` tries every one. The rule for admitting a move is on 9.2.5.
-Under the naming scheme, clamp, pin, bracket and probe are now **yield probabilistic sum stays in unit interval**, **yield wall fixed**, **yield composition monotone in both inputs** and **yield zero product property of chain** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
+Under the naming scheme, clamp, pin, bracket and probe are now **yield probabilistic sum stays in unit interval**, **yield wall fixed**, **yield composition monotone in both inputs** and **yield zero product property of aggregate** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
 
 **Names (Dec 10, evening).** the naming scheme is on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft):
 `is_` for yes-or-no tests, `yield_` for moves that change no shape and hand back a proved fact, plain verbs for
@@ -120,8 +120,8 @@ core Lean, no `sorry`.
 **GROUP BY.** `(chain k l).aggregate` is the one number a₁ ∘ … ∘ aₙ, `esymm l j` is the sum of the products of
 the j-element sub-lists, and `layers k l n` is e₁ + k·e₂ + … + k^(n−1)·eₙ.
 
-- `yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials`: every chain, of any length, is its layers. One theorem in place of one per length.
-- `stretch_chain`: the fusion step. The slope of a chain is the product of its slopes, 1 + k·(chain) = ∏(1 + k·aᵢ).
+- `yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials`: every chain, of any length, is its layers. One theorem in place of one per length.
+- `stretch_aggregate`: the fusion step. The slope of a chain is the product of its slopes, 1 + k·(chain) = ∏(1 + k·aᵢ).
 - `groupBy_three`: the three-way expansion (`dial_three`, page 0.2.2) as the case n = 3.
 
 How it went: the proof goes one element at a time. Adding an element a to the front puts a into every layer, so
@@ -172,7 +172,7 @@ Reverse, a record's `with`).
 | Select | apply a function to every item | `map` (veneer), and **carry** when the function is a lift |
 | Where | keep the items that pass a test | `filter` (veneer); `filter_guard` |
 | Aggregate | combine a list from a start value | `fold` (veneer), the same as `chain` |
-| GroupBy | group items by a key | **GROUP BY** by layers (`yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials`) |
+| GroupBy | group items by a key | **GROUP BY** by layers (`yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials`) |
 | Join | match rows from two lists | **compose** |
 | Concat, Append, Prepend | glue lists together | `fold_append`: the chain of a glued list is the two chains composed |
 | Zip | pair two lists point by point | `zip` (veneer); `zip_fold'` |
@@ -484,7 +484,7 @@ core Lean 4, standard axioms only.
 | is agreeing on overlaps | candidate (query) | Tests, on a list of points, that any two pieces give the same value wherever both apply. |
 | glue pieces | candidate (camera) | Puts pieces back into one function: at each point, the first piece whose patch holds it. Proof: `yield_glued_restriction_equal_original` (cut then glue gives back the original on every covered point). |
 | yield glued whole agrees with every piece | candidate (query) | If the pieces agree on overlaps, the glued function matches each piece on its patch. |
-| yield chain equal by levelwise composition | candidate (query) | The big composition of a list on dial k equals the composition of each slice's composition, for distinct levels that cover the keys. |
+| yield aggregate equal by levelwise composition | candidate (query) | The big composition of a list on dial k equals the composition of each slice's composition, for distinct levels that cover the keys. |
 
 **What was already there.** Fubini for areas (`yield equal iterated areas by swapping order`), splitting an area at a
 point, GROUP BY by layer (section above), and list flattening (`unnest`, dropped Dec 12 as a copy of
@@ -517,7 +517,7 @@ aggregates by slices; conjugation (cut, act, put back) for the act-in-the-middle
   `comm_iff_same_dial` and `on_dial` need a field, the rest work on any commutative semiring or ring.
 - The links to existing moves and theorems are to Lean names on page 9.2.5 and page 0.7, which are proved.
 - The expansion formula in item 1 is checked for three elements in Lean (`dial_three`); the n-element form follows
-  from 1 + k·(a ∘ b ∘ …) = (1 + k·a)(1 + k·b)… and is now in Lean (`yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials`).
+  from 1 + k·(a ∘ b ∘ …) = (1 + k·a)(1 + k·b)… and is now in Lean (`yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials`).
 - Round 2 (LINQ, records) is a survey: the gains are judgements; SelectMany (`unnest`), Any (`probe`) and Take, Skip and TakeWhile (`cut`) are built and proved over any commutative semiring, `probe_wall` with no zero divisors and 1 ≠ 0. Items 2, 4 and 5 hold on one dial over values with no zero divisors (2) or commuting values (4, 5); across dials order matters.
 - Round 3 (graphics beyond the shaders, animation included) is a survey; slide, zoom, unwrap and morph are built (slide over any commutative semiring and, in lerp form, any field with k ≠ 0; zoom over any commutative semiring with k′·s = k; unwrap and morph over the whole numbers, with morph's hypotheses the quarter-turn conditions and the points given as readings on a p-step circle, not as points of the plane). Morph's continuous form is stated, not proved: it needs real numbers and the sampling step. The morph picture is checked numerically for its own points only. The Three.js names are from its documented API as known, not re-read line by line for this page. The identities in items 1, 2, 6 and 7 are one-line algebra over the fractions with k ≠ 0 (item 2 is proved, `dial_rescale`); item 3's turn count is the argument principle, known, and in core Lean it would be a discrete version.
 - Rounds 4 and 5 (splines; alternatives to Three.js) are surveys, and the gains are judgements, except hull, push and bisect, which are built: hull over the fractions (any weights at least zero; the Bézier form for the quadratic curve only), push over the whole numbers with angles read on a p-step circle and the quarter-turn condition on every pushed step as a hypothesis, bisect for samples at whole-number steps (the continuous intermediate value theorem is not proved; it needs real numbers). Degree elevation is a standard Bézier fact, not proved here. The names are from the libraries' documented APIs as known, not re-read line by line.

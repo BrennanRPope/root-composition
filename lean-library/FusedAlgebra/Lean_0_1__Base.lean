@@ -231,9 +231,9 @@ structure Chain (A : Type) where
     Formal: for links x₁, …, xₙ it is x₁ ∘ (x₂ ∘ (… (xₙ ∘ identity))), Lean's own `List.foldr`; on dial k,
     x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ, and 0 for no links.
     It is the one word for composing a whole list. The older names are settings of it, each with a one-line bridge: a sum
-    is the aggregate on dial 0 (`chain_zero_eq_sumL`; over 0, …, m − 1, `CircleOp.E.chain_zero_range_eq_rsum`), the plain
-    circle fold is dial 1 (`chain_one_eq_foldCirc`), a power is n copies of one link (`chain_replicate_eq_wpow`), and 1
-    plus the aggregate on dial 1 is a product of 1 + x (`Moves.Borrowed.stretch_chain`).
+    is the aggregate on dial 0 (`aggregate_zero_eq_sumL`; over 0, …, m − 1, `CircleOp.E.aggregate_zero_range_eq_rsum`), the plain
+    circle fold is dial 1 (`aggregate_one_eq_foldCirc`), a power is n copies of one link (`aggregate_replicate_eq_wpow`), and 1
+    plus the aggregate on dial 1 is a product of 1 + x (`Moves.Borrowed.stretch_aggregate`).
     Standard terms: fold, reduce (computer science); an aggregate such as `SUM` over a column (SQL); a finite product in a
     monoid (algebra; Mathlib `List.prod`); the composite of a transform stack (graphics). -/
 def Chain.aggregate {A : Type} (c : Chain A) : A := c.links.foldr c.operation c.identity
@@ -243,10 +243,10 @@ def Chain.aggregate {A : Type} (c : Chain A) : A := c.links.foldr c.operation c.
     Formal: operation ∘ₖ, identity 0, links l. Its one number is `(chain k l).aggregate`. -/
 abbrev chain (k : R) (l : List R) : Chain R := ⟨circK k, 0, l⟩
 
-theorem chain_nil (k : R) : (chain k []).aggregate = 0 := rfl
+theorem aggregate_nil (k : R) : (chain k []).aggregate = 0 := rfl
 
 /-- One more link at the front is one more composition. -/
-theorem chain_cons (k a : R) (l : List R) : (chain k (a :: l)).aggregate = circK k a (chain k l).aggregate := rfl
+theorem aggregate_cons (k a : R) (l : List R) : (chain k (a :: l)).aggregate = circK k a (chain k l).aggregate := rfl
 
 -- Two chains, one aggregate: on dial 4, 2 ∘ 12 = 5 ∘ 5 = 110, and the links still tell them apart.
 example : (chain (4 : Nat) [2, 12]).aggregate = (chain 4 [5, 5]).aggregate
@@ -270,24 +270,24 @@ def sumL : List R → R
 /-! One word for every aggregate: each older name is the aggregate of a chain with a setting. -/
 
 /-- A sum is the aggregate on dial 0. -/
-theorem chain_zero_eq_sumL : ∀ l : List R, (chain 0 l).aggregate = sumL l
+theorem aggregate_zero_eq_sumL : ∀ l : List R, (chain 0 l).aggregate = sumL l
   | [] => rfl
-  | a :: l => by rw [chain_cons, circK_weight_zero, chain_zero_eq_sumL l]; rfl
+  | a :: l => by rw [aggregate_cons, circK_weight_zero, aggregate_zero_eq_sumL l]; rfl
 
 /-- The circle operation of a list is the aggregate on dial 1. -/
-theorem chain_one_eq_foldCirc : ∀ l : List R, (chain 1 l).aggregate = foldCirc l
+theorem aggregate_one_eq_foldCirc : ∀ l : List R, (chain 1 l).aggregate = foldCirc l
   | [] => rfl
-  | a :: l => by rw [chain_cons, circK_one, chain_one_eq_foldCirc l]; rfl
+  | a :: l => by rw [aggregate_cons, circK_one, aggregate_one_eq_foldCirc l]; rfl
 
 /-- A power is the aggregate of n copies. -/
-theorem chain_replicate_eq_wpow (k a : R) : ∀ n : Nat, (chain k (List.replicate n a)).aggregate = wpow k a n
+theorem aggregate_replicate_eq_wpow (k a : R) : ∀ n : Nat, (chain k (List.replicate n a)).aggregate = wpow k a n
   | 0 => rfl
-  | n + 1 => by rw [List.replicate_succ, chain_cons, chain_replicate_eq_wpow k a n, circK_comm]; rfl
+  | n + 1 => by rw [List.replicate_succ, aggregate_cons, aggregate_replicate_eq_wpow k a n, circK_comm]; rfl
 
 /-- The whole is the first part ◯ the second part. -/
 theorem foldCirc_append (S T : List R) :
     foldCirc (S ++ T) = circ (foldCirc S) (foldCirc T) := by
-  simp only [← chain_one_eq_foldCirc, ← circK_one]
+  simp only [← aggregate_one_eq_foldCirc, ← circK_one]
   exact foldr_append_of_assoc (circK 1) 0 (circK_assoc 1) (fun a => (circK_comm 1 0 a).trans (circK_zero 1 a)) S T
 
 /-- The list lift: 1 + (x₁ ◯ … ◯ xₙ) = (1 + x₁)⋯(1 + xₙ). -/
@@ -298,7 +298,7 @@ theorem foldCirc_lift (l : List R) : 1 + foldCirc l = prodL (l.map (fun x => 1 +
 
 /-- Order never matters: any reshuffle gives the same aggregate. -/
 theorem foldCirc_perm {l l' : List R} (h : List.Perm l l') : foldCirc l = foldCirc l' := by
-  rw [← chain_one_eq_foldCirc, ← chain_one_eq_foldCirc]
+  rw [← aggregate_one_eq_foldCirc, ← aggregate_one_eq_foldCirc]
   exact foldr_eq_of_perm (circK 1) 0 (circK_assoc 1) (circK_comm 1) h
 
 /-- All sub-lists: the corners of the cube. -/
@@ -315,7 +315,7 @@ theorem groups_map {α β : Type} (f : α → β) (l : List α) :
     simp only [List.map, groups, ih, List.map_append, List.map_map]; rfl
 
 theorem sumL_append (l m : List R) : sumL (l ++ m) = sumL l + sumL m := by
-  simp only [← chain_zero_eq_sumL, ← circK_weight_zero]
+  simp only [← aggregate_zero_eq_sumL, ← circK_weight_zero]
   exact foldr_append_of_assoc (circK 0) 0 (circK_assoc 0) (fun a => (circK_comm 0 0 a).trans (circK_zero 0 a)) l m
 
 theorem sumL_map_cons (a : R) (gs : List (List R)) :

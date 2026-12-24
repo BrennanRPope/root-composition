@@ -40,14 +40,14 @@ Core Lean has no Mathlib, so a dropped move's lemma stays in the library as an o
 move" with Mathlib's name in its doc comment. Lemmas that carried a `yield_` or `is_` name (the names RCL keeps for
 moves) were renamed to plain descriptive names: `yield_fits` is gone (core Lean's `List.Nodup.length_le_of_subset`
 does it), and `yield_part_bound` → `sq_le_of_add_sq_eq`, `yield_part_bound_size` → `fst_sq_le_size2`,
-`yield_root_of_zero` → `root_of_P_eq_zero`, `yield_link_factor` → `link_stretch_dvd_chain_stretch`, `yield_off_seam` →
+`yield_root_of_zero` → `root_of_P_eq_zero`, `yield_link_factor` → `link_stretch_dvd_aggregate_stretch`, `yield_off_seam` →
 `not_dvd_of_dvd_succ`, `yield_lone_step_witness` → `exists_modEq_one_zero_of_coprime`, `yield_fills` →
 `perm_of_nodup_subset_of_length_le`, `yield_bases_ordered_like_powers` → `le_of_pow_succ_le_pow_succ`,
-`yield_bound_by_join` → `chain_bound_by_links` (and `_below`), `is_undo` → `circK_eq_zero_iff_view_as_affine_map_comp_eq_id`. Seven
+`yield_bound_by_join` → `aggregate_bound_by_links` (and `_below`), `is_undo` → `circK_eq_zero_iff_view_as_affine_map_comp_eq_id`. Seven
 proofs written in moves changed, so no step calls a dropped move: pigeonhole and Euler's theorem (now core Lean's
 `List.Nodup.length_le_of_subset`), and the Chinese remainder theorem, infinitely many primes, Young's inequality,
 Gauss–Lucas and Cauchy–Schwarz in the plane (now the renamed ordinary lemmas). Lemmas with plain math names
-(`size2_cmul`, `stretch_climb`, `regroup`, `iter_add` and the like) kept their names; proofs and the kept yield_equal_chains_by_equal_affine_maps
+(`size2_cmul`, `stretch_climb`, `regroup`, `iter_add` and the like) kept their names; proofs and the kept yield_equal_aggregates_by_equal_affine_maps
 tactic still call them as ordinary lemmas, as a Mathlib proof would call `Complex.normSq_mul` or `map_pow`. The dropped
 moves' entries in the table below keep their reasons as the record.
 
@@ -199,7 +199,7 @@ built as a sheaf. Six candidates in `Lean_9_2_5_1__LevelSets.lean`, checked by n
 | is agreeing on overlaps | `TopCat.Presheaf.IsCompatible` | wrapper | keep as veneer, same reason |
 | glue pieces | the glued section from `TopCat.Sheaf.existsUnique_gluing` | wrapper | keep as veneer, same reason |
 | yield glued whole agrees with every piece | `TopCat.Sheaf.existsUnique_gluing` | wrapper | keep as veneer, same reason |
-| yield chain equal by levelwise composition | `Finset.sum_fiberwise`, `Finset.prod_fiberwise` (for + and × only) | says more: the operation's big composition on any dial | keep |
+| yield aggregate equal by levelwise composition | `Finset.sum_fiberwise`, `Finset.prod_fiberwise` (for + and × only) | says more: the operation's big composition on any dial | keep |
 
 ### Renamed or merged since Dec 11 (already judged on Dec 11)
 
@@ -215,14 +215,14 @@ These keep their Dec 11 mark. The tables below use a mix of old and new names; t
 | view as reflected | flip, swizzle (then view as mirrored) |
 | yield slope of composition equal product of slopes | stretch_compose, stretch_comp |
 | yield weighted average on same side of line | yield bound by hull, yield bound by line |
-| yield equal chains by equal affine maps | by_lines |
+| yield equal aggregates by equal affine maps | by_lines |
 | yield equal numbers by equal affine maps | by_lift |
 | yield commutator equal translation by cross product | swap, swap across |
 | yield affine maps commute iff cross product is zero | is commuting |
 | yield affine map of composition power equal iterated affine map | climb |
 | yield composition with absorbing element equal absorbing element | absorb, yield wall fixed |
-| yield zero product property of chain | is on wall |
-| yield chain equal weighted sum of elementary symmetric polynomials | GROUP BY |
+| yield zero product property of aggregate | is on wall |
+| yield aggregate equal weighted sum of elementary symmetric polynomials | GROUP BY |
 | yield property holds nowhere by descent along well-founded order | descent, descent_pos |
 | yield bound by unimodal maximum | yield bound by peak, yield bound by end |
 | yield discriminant sign of quadratic | yield bound by discriminant |
@@ -302,7 +302,7 @@ The full record of every verdict is on [MOVES-REVIEW.md](MOVES-REVIEW.md).
 | solve | wrapper | `eq_div_iff`; `AffineEquiv` | **drop** | Fold into defer, which says more. |
 | test after | wrapper | `Function.Injective.eq_iff` | **drop** | Fold into yield_equal_numbers_by_equal_affine_maps. |
 | circ_ac (tactic) | wrapper | the `ac_rfl` tactic (core Lean) | **drop** | Once the operation has the instances, `ac_rfl` does it. |
-| yield_equal_chains_by_equal_affine_maps (tactic) | wrapper | `simp only [map_mul, map_pow]` then `ac_rfl` | **keep as veneer** | The method's name; automation. |
+| yield_equal_aggregates_by_equal_affine_maps (tactic) | wrapper | `simp only [map_mul, map_pow]` then `ac_rfl` | **keep as veneer** | The method's name; automation. |
 | by_slopes (tactic) | wrapper | `simp` with the slope hom | **keep as veneer** | Automation for the slope picture. |
 | by_numbers (tactic) | wrapper | `decide`, `ring` | **drop** | The built-ins do it. |
 | view_as_composition_normal_form (tactic) | wrapper | `simp only` with a set | **keep as veneer** | Keeps the one written form. |
@@ -329,7 +329,7 @@ The full record of every verdict is on [MOVES-REVIEW.md](MOVES-REVIEW.md).
 | yield power curve above tangent line | wrapper | `one_add_mul_le_pow` (Bernoulli) | **keep as veneer** | The tangent picture; cites Bernoulli. |
 | yield alternating sum between zero and first term | wrapper | `Antitone.alternating_series_le_tendsto` (infinite form only) | **keep as veneer** | Mathlib has only the infinite form; Lee–Yang needs the finite one over fractions. |
 
-Kept as veneers (25): view as reflected, yield bound by discriminant, descent, yield bound by triangle, yield minimum witness, yield equal composition power and power mod prime, yield prime divides binomial coefficient, yield diagonal missing row witness, yield collision witness pair, read, stretch, turn, climb, yield_equal_chains_by_equal_affine_maps (tactic), by_slopes (tactic), view_as_composition_normal_form (tactic), set the stretch aside, GROUP BY, yield probabilistic sum stays in unit interval, is on wall, yield bound by hull, yield bound by line, yield period divides size, yield power curve above tangent line, yield alternating sum between zero and first term. Each gets its Mathlib name in its doc comment (done in this pass for the
+Kept as veneers (25): view as reflected, yield bound by discriminant, descent, yield bound by triangle, yield minimum witness, yield equal composition power and power mod prime, yield prime divides binomial coefficient, yield diagonal missing row witness, yield collision witness pair, read, stretch, turn, climb, yield_equal_aggregates_by_equal_affine_maps (tactic), by_slopes (tactic), view_as_composition_normal_form (tactic), set the stretch aside, GROUP BY, yield probabilistic sum stays in unit interval, is on wall, yield bound by hull, yield bound by line, yield period divides size, yield power curve above tangent line, yield alternating sum between zero and first term. Each gets its Mathlib name in its doc comment (done in this pass for the
 moves whose comment is in the core library).
 
 ## Says more (22)

@@ -242,7 +242,7 @@ theorem layerAggregates_eq_iff_same_sums {k u : R} (hu : u * k = 1) (l l' : List
     | [] => rw [iteratedSum_nil, iteratedSum_nil]
     | i :: w =>
       have e := congrArg (fun a => a.entry (i :: w)) h
-      simp only [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum] at e
+      simp only [yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum] at e
       calc _ = u ^ w.length * k ^ w.length * iteratedSum l (i :: w) := by rw [up]; constructive_ring
         _ = u ^ w.length * (k ^ w.length * iteratedSum l (i :: w)) := by constructive_ring
         _ = u ^ w.length * k ^ w.length * iteratedSum l' (i :: w) := by rw [e]; constructive_ring
@@ -251,7 +251,7 @@ theorem layerAggregates_eq_iff_same_sums {k u : R} (hu : u * k = 1) (l l' : List
     apply LayerAggregates.ext; funext w
     match w with
     | [] => rw [(layerAggregatesOfSteps k l).empty, (layerAggregatesOfSteps k l').empty]
-    | i :: w => rw [yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, yield_layer_of_chain_of_steps_equal_dial_power_times_iterated_sum, h]
+    | i :: w => rw [yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum, yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum, h]
 
 variable [DecidableEq R]
 

@@ -126,7 +126,7 @@ the facts about e are stated about the number itself.
   at most geometric series by termwise bound; (n + ½)·log(1 + 1/n) − 1 between 1/(3(2n + 1)²) and 1/(12n) − 1/(12(n + 1))
   for every n ≥ 1 (Robbins, 1955), the first rung of the bound ladder toward Lee–Yang.
 - **Stirling's formula with remainder, done Dec 15, 2026** on [9.2.5.4.42](9_2_5_4_42__stirling-remainder/README.md): candidate
-  the falls added up by yield chain bound by stepwise bound at dial 0; C + 1/(12n + 1) ≤ log n! − (n + ½)·log n + n ≤ C + 1/(12n)
+  the falls added up by yield aggregate bound by stepwise bound at dial 0; C + 1/(12n + 1) ≤ log n! − (n + ½)·log n + n ≤ C + 1/(12n)
   for every n ≥ 1, C the number the gaps settle on (rung 3 of the Lee–Yang bound ladder).
 - **C = log √(2π) through Gamma, done Dec 15, 2026** on [9.2.5.4.43](9_2_5_4_43__stirling-constant/README.md) (the
   shared end: Wallis ratios pinning π give e^(2C) = 2π) and [9.2.5.4.44](9_2_5_4_44__half-gamma-steps/README.md):

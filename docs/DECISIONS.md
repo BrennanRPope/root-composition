@@ -96,7 +96,8 @@ within each group last. Changes to the axioms and core results have their own lo
 - **A chain is not its aggregate** (Dec 24, 2026). A chain is links composed in order, each link still there. Its
   aggregate is the one result of composing them, and a sum is the aggregate on dial 0. In Lean the chain is a structure
   with fields `operation`, `identity` and `links`, and `aggregate` is read off it. Reason: one word had covered both, and
-  many different chains have the same aggregate, so a statement about one is not a statement about the other.
+  many different chains have the same aggregate, so a statement about one is not a statement about the other. Names of
+  moves and facts follow the same rule: they say aggregate where the statement is about the aggregate.
 - **Log, structure, record and layer aggregates** (Dec 24, 2026). The log is the steps in order, with nothing erased and an
   undo kept as one more entry. The structure is what replaying the log builds, each line, plane and volume a piece of its
   own. A record is the structure frozen at one step, compared by its values. The layer aggregates are the totals, one for
