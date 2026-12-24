@@ -655,3 +655,4 @@ K653	The structures that chains build are free on their steps under join (unique
 K654	The pieces at a coarse cut split into exactly the pieces at a finer one	1		
 K655	Mirroring sizes into signed numbers turns the operation on any dial into a composition where a negative is an undo (certainty-factor combination on dial -1)	1		
 K656	The sign-symmetric extension of the operation from numbers at least 0 is unique	1		
+K657	Two chains of steps, some undone, have the same layer record exactly when one chain folds down to both by dropping steps of nothing, cancelling a step against its undo, and trading the outer two of three steps whose tips are collinear	1		

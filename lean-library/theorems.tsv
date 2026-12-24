@@ -2505,6 +2505,57 @@ FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure	Moves.Layers.sumOfSizes
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure	Moves.Layers.sum_builtBy_on_dial	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure	Moves.Layers.sum_filter	propext
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure	Moves.Layers.sum_of_dimension_eq_esymm	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.Edge.at_cons	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.Edge.coords	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.Edge.height_rule	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.Edge.of_cons	Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.Edge.reading_eq	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.Heights.Faithful.below	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.Passes.reading_eq	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.Passes.total_eq	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.Passes.unit_of_floor	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.Passes.up	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.UnwindsTo.append_left	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.UnwindsTo.map_scale	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.UnwindsTo.no_new_step	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.UnwindsTo.reading_eq	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.add_height	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.chainOfSignedSteps_taken	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.closed_walk_unwinds	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.coord_scaleAdd	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.coord_zeros	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.coords_ext	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.down_to_floor	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.edge_of_coords	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.exists_heights	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.faithful_floor	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.next_is_there_or_not	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.offFirst_scaleAdd	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.reading_append_congr	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.reading_eq_iff_common_unwinding	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.solvable_or_not	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.solvable_or_not_step	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.takeInFront_injective	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.takeInFront_zero	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.take_undo	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.take_undo_take_comm	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.total_scaleAdd	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.trade_corner	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.undoInFront_zero	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.undo_take	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.undo_take_undo_comm	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.undoneChain_append_unwinds	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.undoneChain_cons	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.unit_has_coords	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.unwinds_to_edges	
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.unwinds_to_nothing_of_reading_unit	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.valueAt_scaleAdd	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.valueAt_up	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.valueAt_zeros	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.withLeadingOne_chain	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.withLeadingOne_step	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.withLeadingOne_undo	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps	Moves.Layers.yield_equal_records_with_undos_iff_common_unwinding	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord	Moves.Layers.LayerRecord.box_compose	propext
 FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord	Moves.Layers.LayerRecord.compose_assoc	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerRecord	Moves.Layers.LayerRecord.empty	

@@ -50,7 +50,7 @@ Nothing is subtracted to isolate the area: the lengths, faces and volume all sta
 | **a number, dial fixed** | the product of the slopes 1 + k·a, and nothing else (`chain_eq_iff_product_of_slopes_eq`, for a dial with an inverse) | which layer anything was in: on dial 1, a 1 by 1 square and a bare length of 3 both have aggregate 3 |
 | **a number, dial left open** | every layer: the coefficient of qⁿ is the sum of all products of n + 1 sides (`coeff_chain_open_dial_equal_esymm`) | the order of the sides (`esymm_perm`), and which direction each side was |
 | **lengths and signed area** | where the chain ends, and the area it turned through | anything the two regions share: the corner each slanted step cuts, and all volume |
-| **the layer record** (proposed) | every layer, every direction, and the order | a step of nothing (`chainOfSteps_zero_step`), and the order of two neighbouring steps along one line (`steps_commute_iff`); on a dial with an inverse, nothing else (page [9.2.5.9.1.4](9_2_5_9_1_4__signature/README.md)) |
+| **the layer record** (proposed) | every layer, every direction, and the order | a step of nothing (`chainOfSteps_zero_step`), and the order of two neighbouring steps along one line (`steps_commute_iff`); on a dial with an inverse, nothing else (page [9.2.5.9.1.4](9_2_5_9_1_4__signature/README.md)); with undone steps, page [9.2.5.9.1.6](9_2_5_9_1_6__undone-steps/README.md) |
 
 The core should carry the layer record. The other three are readings of it: use one direction and it is the open dial's
 list (`iteratedSum_one_direction`); subtract opposite faces and it is the signed area.
@@ -196,6 +196,8 @@ opposite faces and never the two themselves.
   two entries, on any dial and for a curve, and exactly which chains share a layer record.
 - [9.2.5.9.1.5 The full structure a chain builds](9_2_5_9_1_5__full-structure/README.md): every length, rectangle and box kept as its
   own piece, with the layer record and the aggregate as sums over them.
+- [9.2.5.9.1.6 What a layer record forgets when steps can be undone](9_2_5_9_1_6__undone-steps/README.md): beyond a step meeting its
+  own undo, one rule about three tips on a line, and nothing else.
 
 ## Next steps
 

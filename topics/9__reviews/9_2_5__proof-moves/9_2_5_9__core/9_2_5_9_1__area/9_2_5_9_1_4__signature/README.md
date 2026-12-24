@@ -161,17 +161,15 @@ Proposals only; nothing is deleted.
 | with plain directions only, exactly the order along a line is lost as well | **a short consequence of known algebra**, by the argument in section 3 (derivatives in a free algebra, after Fox and Magnus). The exact statement was not found in print in two searches; the case where every step has 1 along a fixed direction, such as a clock, is Lemma B.8 of Toth, Bonnier and Oberhauser. Ours: the Lean proof, and its picture of the wall |
 | signatures of paths in Lean | no finished version found in a search in December 2026; an open issue of the mathfinlib project plans one on Mathlib |
 
-**Is there a lead?** Yes, two: steps that may be undone (first under Next steps), and the curve case in constructive form. The dial on
-its own is not one, and the main statement above is not new mathematics.
+**Is there a lead?** Yes: the curve case in constructive form. A second one, steps that may be undone, is settled on page
+[9.2.5.9.1.6](../9_2_5_9_1_6__undone-steps/README.md). The dial on its own is not one, and the main statement above is not new mathematics.
 
 ## Next steps
 
-- **Steps that may be undone.** Let a chain hold undone steps too. Then its record loses more than the order along a line, and what more
-  it loses has a simple shape: **if the tips of three steps a, b, c lie on one straight line, then a, undo b, c has the same record as
-  c, undo b, a.** For slopes X = Y + s·d and Z = Y + t·d, X·Y⁻¹·Z = Y + (s + t)·d + s·t·d·Y⁻¹·d, the same either way round (by
-  hand). The order along a line is the case where the middle step is nothing. Is that everything the record loses? In every chain of up
-  to four steps, done or undone, from eight chosen steps in the plane, and of up to five from five steps, it is
-  ([`checks.py`](checks.py)). A proof, or a counterexample, is the question. Whether it is in print is not known.
+- **Steps that may be undone** (answered on page [9.2.5.9.1.6](../9_2_5_9_1_6__undone-steps/README.md)). The record then loses one more
+  thing: if the tips of three steps a, b, c lie on one straight line, a, undo b, c has the same record as c, undo b, a. That, a step
+  against its own undo and a step of nothing are everything, proved in Lean. [`checks.py`](checks.py) is the first search, on short
+  chains in the plane.
 - The curve with a rising direction, then the curve of straight pieces, as above.
 - "Visibly different" steps, so that question 3 covers constructive reals.
 - The two replacements proposed above.

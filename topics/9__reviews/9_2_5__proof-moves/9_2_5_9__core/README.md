@@ -145,7 +145,9 @@ whatever the record left out is what an integral leaves open. [Page
 9.2.5.9.1.3](9_2_5_9_1__area/9_2_5_9_1_3__jumps/README.md) lets a curve jump: the crossing is one more link. [Page
 9.2.5.9.1.4](9_2_5_9_1__area/9_2_5_9_1_4__signature/README.md) multiplies any two entries, and says what a layer record loses. [Page
 9.2.5.9.1.5](9_2_5_9_1__area/9_2_5_9_1_5__full-structure/README.md) keeps every piece a chain builds, so that the aggregate and the
-record are both sums over the same pieces.
+record are both sums over the same pieces. [Page
+9.2.5.9.1.6](9_2_5_9_1__area/9_2_5_9_1_6__undone-steps/README.md) lets steps be undone, and finds the one further thing a layer record
+then loses.
 
 ## What didn't fit, or didn't get better
 
