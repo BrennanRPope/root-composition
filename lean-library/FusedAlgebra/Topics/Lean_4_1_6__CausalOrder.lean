@@ -34,7 +34,7 @@
 
   Known mathematics and physics: happened-before is Lamport's (1978), after special relativity; causal order forcing
   the Lorentz group is Alexandrov's and Zeeman's (1964), in more than one space direction and without assuming
-  straightness; vector clocks are Fidge's and Mattern's (1988); consistent cuts are Chandy and Lamport's and Mattern's.
+  straightness; vector clocks and the lattice of consistent cuts are Mattern's (1989, with Fidge 1988 for the clocks).
   See the page's Known vs new. One line of space only.
 -/
 import FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler

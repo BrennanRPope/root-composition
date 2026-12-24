@@ -12,8 +12,8 @@ events, messages, happened before, concurrent, consistent cut. Question: how muc
 [`Lean_4_1_6__CausalOrder.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_4_1_6__CausalOrder.lean). Checks:
 [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), exact fractions. Pictures: [`figures.py`](figures.py).
 
-**Status.** The Lean file is written and its statements pass every check in exact fractions; it has not been compiled yet,
-so nothing below counts as proved in Lean until it has.
+**Status.** Every statement named below is proved in core Lean, with no `sorry`, no real numbers and no choice, and the same
+statements pass [`checks.py`](checks.py) in exact fractions. The page stays W while its names and next steps are open.
 
 ## The answer first
 
@@ -186,8 +186,8 @@ Nothing here is built. Best first.
 
 - Happened before, concurrent, and the clock condition: L. Lamport, "Time, Clocks, and the Ordering of Events in a
   Distributed System", *Comm. ACM* 21 (1978) 558–565. He takes the idea from special relativity, where the order is defined
-  "in terms of messages that could be sent", and chooses to count only the messages that are sent. The history is a separate
-  piece of work for [INTUITIONS.md](../../../docs/INTUITIONS.md).
+  "in terms of messages that could be sent", and chooses to count only the messages that are sent. The history is in
+  [INTUITIONS.md](../../../docs/INTUITIONS.md#the-universe-as-a-distributed-system).
 - Causal order gives the Lorentz group: E. C. Zeeman, "Causality implies the Lorentz group", *J. Math. Phys.* 5 (1964)
   490–493. Maps that keep the order both ways are Lorentz maps, shifts and changes of scale, with no straightness assumed.
   He says that it depends on space having more than one dimension and gives the nonlinear counterexamples on one line.
