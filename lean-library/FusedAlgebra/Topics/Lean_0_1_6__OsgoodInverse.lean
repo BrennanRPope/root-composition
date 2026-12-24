@@ -323,6 +323,10 @@ def fsum (a : Nat → α) (s : Nat) : Nat → α
   | 0 => 0
   | len + 1 => fsum a s len + a (s + len)
 
+/-- `fsum` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem fsum_eq_aggregate (a : Nat → α) (s : Nat) (n : Nat) : fsum a s n = (CircleOp.chain 0 ((List.range n).map (fun i => a (s + i)))).aggregate :=
+  Moves.running_sum_eq_aggregate (fsum a s) _ rfl (fun _ => rfl) n
+
 theorem fsum_append (a : Nat → α) (s m : Nat) :
     ∀ n, fsum a s (m + n) = fsum a s m + fsum a (s + m) n
   | 0 => by show fsum a s m = fsum a s m + 0; constructive_ring
@@ -425,6 +429,10 @@ theorem dsum_succ (a : Nat → α) (n : Nat) : dsum a (n + 1) = dsum a n + blk a
 def csum (a : Nat → α) : Nat → α
   | 0 => 0
   | n + 1 => csum a n + (2 : α) ^ n * a (2 ^ n)
+
+/-- `csum` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem csum_eq_aggregate (a : Nat → α) (n : Nat) : csum a n = (CircleOp.chain 0 ((List.range n).map (fun i => (2 : α) ^ i * a (2 ^ i)))).aggregate :=
+  Moves.running_sum_eq_aggregate (csum a) _ rfl (fun _ => rfl) n
 
 /-- **Upper squeeze.** a(1) + … + a(2ⁿ − 1) ≤ Σ_{j<n} 2ʲ·a(2ʲ). -/
 theorem dsum_le_csum (a : Nat → α) (ha : Antitone1 a) : ∀ n, dsum a n ≤ csum a n

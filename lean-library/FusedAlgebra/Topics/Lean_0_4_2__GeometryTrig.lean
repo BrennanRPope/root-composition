@@ -58,6 +58,10 @@ def fallen : Nat → Nat
   | 0 => 0
   | n + 1 => fallen n + fall (n + 1)
 
+/-- `fallen` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem fallen_eq_aggregate (n : Nat) : fallen n = (CircleOp.chain 0 ((List.range n).map (fun i => fall (i + 1)))).aggregate :=
+  Moves.running_sum_eq_aggregate fallen _ rfl (fun _ => rfl) n
+
 /-- each step's distance is the gnomon that grows an n-square into an (n+1)-square -/
 theorem fall_is_gnomon (n : Nat) : (n + 1) * (n + 1) = n * n + fall (n + 1) := by
   simp only [fall]; constructive_ring

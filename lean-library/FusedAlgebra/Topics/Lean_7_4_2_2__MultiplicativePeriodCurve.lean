@@ -54,6 +54,10 @@ def square_pyramid_number : Nat → Nat
   | 0 => 0
   | d + 1 => square_pyramid_number d + (d + 1) * (d + 1)
 
+/-- `square_pyramid_number` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem square_pyramid_number_eq_aggregate (n : Nat) : square_pyramid_number n = (CircleOp.chain 0 ((List.range n).map (fun i => (i + 1) * (i + 1)))).aggregate :=
+  Moves.running_sum_eq_aggregate square_pyramid_number _ rfl (fun _ => rfl) n
+
 /-- Six pyramids fill a d × (d + 1) × (2d + 1) box: 6·(0² + ⋯ + d²) = d(d + 1)(2d + 1). -/
 theorem six_mul_square_pyramid_number : ∀ d : Nat, 6 * square_pyramid_number d = d * (d + 1) * (2 * d + 1)
   | 0 => rfl
@@ -68,6 +72,10 @@ theorem six_mul_square_pyramid_number : ∀ d : Nat, 6 * square_pyramid_number d
 def pyramid_stack : Nat → Nat
   | 0 => 0
   | d + 1 => pyramid_stack d + square_pyramid_number d
+
+/-- `pyramid_stack` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem pyramid_stack_eq_aggregate (n : Nat) : pyramid_stack n = (CircleOp.chain 0 ((List.range n).map square_pyramid_number)).aggregate :=
+  Moves.running_sum_eq_aggregate pyramid_stack _ rfl (fun _ => rfl) n
 
 /-- **d²·(d² − 1) is twelve pyramid stacks**: d²·d² = d² + 12·T(d). Going from d to d + 1 adds
     (d + 1)⁴ − (d + 1)² − d⁴ + d² = 2d(d + 1)(2d + 1), which is twelve pyramids of side d. -/

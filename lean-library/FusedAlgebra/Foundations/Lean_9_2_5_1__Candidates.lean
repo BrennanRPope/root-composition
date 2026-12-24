@@ -350,11 +350,8 @@ def unroll (k : R) (s : Nat → R) : Nat → R
   | n + 1 => circK k (unroll k s n) (s n)
 
 /-- `unroll` of a stream is the aggregate of its first n values. -/
-theorem aggregate_range_eq_unroll (k : R) (s : Nat → R) : ∀ n, (chain k ((List.range n).map s)).aggregate = unroll k s n
-  | 0 => rfl
-  | n + 1 => by
-    rw [List.range_succ, List.map_append, fold_append, aggregate_range_eq_unroll k s n]
-    exact congrArg (circK k _) (circK_zero k (s n))
+theorem aggregate_range_eq_unroll (k : R) (s : Nat → R) (n : Nat) : (chain k ((List.range n).map s)).aggregate = unroll k s n :=
+  (running_fold_eq_aggregate (unroll k s) s rfl (fun _ => rfl) n).symm
 
 /-- **unroll**: any prefix's slope is the product of its slopes, with no limit taken. -/
 theorem unroll_stretch (k : R) (s : Nat → R) : ∀ n, 1 + k * unroll k s (n + 1) = (1 + k * unroll k s n) * (1 + k * s n)

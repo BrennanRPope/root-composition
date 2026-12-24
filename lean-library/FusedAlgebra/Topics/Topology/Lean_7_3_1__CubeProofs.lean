@@ -269,6 +269,10 @@ def bsum (f : Nat → Int) : Nat → Int
   | 0 => 0
   | m + 1 => bsum f m + f m
 
+/-- `bsum` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem bsum_eq_aggregate (f : Nat → Int) (n : Nat) : bsum f n = (CircleOp.chain 0 ((List.range n).map f)).aggregate :=
+  Moves.running_sum_eq_aggregate (bsum f) _ rfl (fun _ => rfl) n
+
 theorem bsum_add (f g : Nat → Int) : ∀ m, bsum (fun k => f k + g k) m = bsum f m + bsum g m
   | 0 => (Int.add_zero 0).symm
   | m + 1 => by

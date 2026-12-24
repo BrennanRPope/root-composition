@@ -28,6 +28,7 @@
 
   LIBRARY NOTE: copied from the finished infinities file (Nov 25); the circle operation and the weighted family come from FusedAlgebra.Lean_0_1__Base.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -41,9 +42,17 @@ def sumOnes : Nat → Nat
   | 0 => 0
   | n + 1 => sumOnes n + 1
 
+/-- `sumOnes` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem sumOnes_eq_aggregate (n : Nat) : sumOnes n = (CircleOp.chain 0 ((List.range n).map (fun _ => 1))).aggregate :=
+  Moves.running_sum_eq_aggregate sumOnes _ rfl (fun _ => rfl) n
+
 def circOnes : Nat → Nat
   | 0 => 0
   | n + 1 => circ (circOnes n) 1
+
+/-- `circOnes` is an aggregate on dial 1, so every fact about aggregates reads on it. -/
+theorem circOnes_eq_aggregate (n : Nat) : circOnes n = (CircleOp.chain 1 ((List.range n).map (fun _ => 1))).aggregate :=
+  Moves.running_fold_eq_aggregate circOnes _ rfl (fun _ => (CircleOp.circK_one _ _).symm) n
 
 theorem sumOnes_eq (n : Nat) : sumOnes n = n := by
   induction n with
@@ -98,6 +107,10 @@ theorem layers_eval (t n : Nat) : evalL t (layers n) = (1 + t) ^ n := by
 def wOnes (t : Nat) : Nat → Nat
   | 0 => 0
   | n + 1 => circK t (wOnes t n) 1
+
+/-- `wOnes` is an aggregate on dial t, so every fact about aggregates reads on it. -/
+theorem wOnes_eq_aggregate (t : Nat) (n : Nat) : wOnes t n = (CircleOp.chain t ((List.range n).map (fun _ => 1))).aggregate :=
+  Moves.running_fold_eq_aggregate (wOnes t) _ rfl (fun _ => rfl) n
 
 theorem wkey (t w : Nat) : t * (w + 1 + t * w * 1) + 1 = (t * w + 1) * (1 + t) := by
   constructive_ring

@@ -143,6 +143,10 @@ def ssum (f : Nat → Int) : Nat → Int
   | 0 => 0
   | m + 1 => ssum f m + f m
 
+/-- `ssum` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem ssum_eq_aggregate (f : Nat → Int) (n : Nat) : ssum f n = (CircleOp.chain 0 ((List.range n).map f)).aggregate :=
+  Moves.running_sum_eq_aggregate (ssum f) _ rfl (fun _ => rfl) n
+
 /-- Energy flux from shell j to shell j+1 in the dyadic model
     aⱼ' = c(j−1)·a(j−1)² − c(j)·aⱼ·a(j+1) (times aⱼ, for the energy). -/
 def flux (c a : Nat → Int) (j : Nat) : Int := c j * a j * a j * a (j + 1)

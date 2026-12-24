@@ -40,6 +40,7 @@
        probe shell has (k·p)² = E² + 2E·p + p²; the pieces add 0, 4 and 2, so 6 = 2 + 2² and 1 + 3 = 2².
        (There k is the light-like Kerr–Schild direction, not the trace dial.)
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
@@ -107,6 +108,10 @@ theorem kepler_tilt (E h2 e2 : Moves.Fraction) (h : e2 = 1 + 2 * E * h2) :
 def deg : Nat → Nat
   | 0 => 0
   | n + 1 => deg n + (2 * n + 1)
+
+/-- `deg` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem deg_eq_aggregate (n : Nat) : deg n = (CircleOp.chain 0 ((List.range n).map (fun i => 2 * i + 1))).aggregate :=
+  Moves.running_sum_eq_aggregate deg _ rfl (fun _ => rfl) n
 
 theorem deg_eq (n : Nat) : deg n = n * n := by
   induction n with

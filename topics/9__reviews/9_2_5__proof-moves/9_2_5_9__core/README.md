@@ -67,6 +67,18 @@ names stay where proofs use them, and each has a one-line bridge:
 | `wpow k a n` (a power) | of n copies of a | `aggregate_replicate_eq_wpow` |
 | `unroll` (the first n of a stream) | of the first n values | `aggregate_range_eq_unroll` |
 | `foldW`, `dfold`, `mall` and other copies in topic files | on the same dial | the section "Copies of the chain" in `Lean_9_2_5__MovesBridges.lean` |
+| `greg`, `isum`, `mass`, `gen` and other totals a page defines for itself | on dial 0, or the dial the page uses | `<name>_eq_aggregate`, right below the definition |
+
+A page ties its own total to the aggregate in one line, with one of two general facts beside the moves in
+`Lean_9_2_5_9__ChainMoves.lean`:
+
+- **A running total** starts at 0 and composes one more link at the end. It is **collapse**, with the running value as the
+  places and the links as the steps: `running_fold_eq_aggregate`, and `running_sum_eq_aggregate` on dial 0.
+- **A total along a list** composes the front link onto the rest: `list_fold_eq_aggregate`, and `list_sum_eq_aggregate` on
+  dial 0.
+
+The bridge sits below the definition, so the page's own proofs can read facts about aggregates through it. Two totals have
+none, because their numbers need not commute: `S` on page 3.3.3.3.1 and `nsum` on page 7.2.3.
 
 **The step that missed.** The first version put the operation and its identity in the chain's type and kept only the links
 as a field. It read well and failed in use: on dial 0, a proof that rewrites 0 to something else also rewrote the type of
@@ -191,6 +203,7 @@ reach two or all three chain moves and add an estimate.
   chain on dial k on one side. Now that both sides are chains, carry could be stated for any two and the other retired.
 - **Collapse for layer aggregates.** Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups,
   as the walk behind carry already is, it would also give a walk's layer aggregates from its running layer aggregates, and retire a few separate walks.
+  It would tie the last two private totals, over numbers that need not commute, to the aggregate as well.
 - **Cancelling in place of an undo.** The closed-loop reading asks its first place for an undo. It needs only that composing with that
   place can be cancelled, so whole numbers would do: on dial 2, 1 has no undo there, and its slope 3 can still be cancelled. The same
   goes for `aggregate_eq_iff_product_of_slopes_eq` (page 9.2.5.9.1) and `IsRecomposition.start_eq_of_place_eq` (page 9.2.5.9.1.2).
@@ -200,7 +213,8 @@ reach two or all three chain moves and add an estimate.
   orders. One sweep could settle one order, and use lower and upper everywhere.
 - **Camera or query.** That column of the register is typed by hand and disagrees with the name's prefix in places. It could
   be worked out from the prefix.
-- **Copies of the chain.** The copies in topic files are bridged. Replacing them with the aggregate itself would remove a small
-  definition from each file.
+- **Copies of the chain, and private totals.** Both are bridged. Replacing them with the aggregate itself would remove a small
+  definition from each file. Several private totals are `rsum` or `sumL` word for word (`isum`, `ssum`, `bsum`, `lsum`), so those
+  come first.
 - **The data model.** The four lists could become columns of the moves table in
   [docs/data-model](../../../../docs/data-model/README.md).

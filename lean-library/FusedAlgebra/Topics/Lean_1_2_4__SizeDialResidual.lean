@@ -33,6 +33,7 @@
   The polylogarithm limits (Li_{β+1}(−t)/Li_{β+1}(−1)) are computed in checks.py,
   not proved here.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -102,20 +103,36 @@ def S (f : Nat → R) : Nat → R
   | 0 => 0
   | n + 1 => S f n + f (n + 1)
 
+/-- `S` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem S_eq_aggregate (f : Nat → R) (n : Nat) : S f n = (CircleOp.chain 0 ((List.range n).map (fun i => f (i + 1)))).aggregate :=
+  Moves.running_sum_eq_aggregate (S f) _ rfl (fun _ => rfl) n
+
 /-- Alternating sum over 1..2N: f(1) − f(2) + f(3) − … − f(2N). -/
 def A (f : Nat → R) : Nat → R
   | 0 => 0
   | n + 1 => A f n + f (2 * n + 1) - f (2 * n + 2)
+
+/-- `A` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem A_eq_aggregate (f : Nat → R) (n : Nat) : A f n = (CircleOp.chain 0 ((List.range n).map (fun i => f (2 * i + 1) - f (2 * i + 2)))).aggregate :=
+  Moves.running_sum_eq_aggregate (A f) _ rfl (fun _ => by simp only [A]; constructive_ring) n
 
 /-- Plain sum over 1..2N. -/
 def S2 (f : Nat → R) : Nat → R
   | 0 => 0
   | n + 1 => S2 f n + f (2 * n + 1) + f (2 * n + 2)
 
+/-- `S2` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem S2_eq_aggregate (f : Nat → R) (n : Nat) : S2 f n = (CircleOp.chain 0 ((List.range n).map (fun i => f (2 * i + 1) + f (2 * i + 2)))).aggregate :=
+  Moves.running_sum_eq_aggregate (S2 f) _ rfl (fun _ => by simp only [S2]; constructive_ring) n
+
 /-- Even terms f(2) + f(4) + … + f(2N). -/
 def E (f : Nat → R) : Nat → R
   | 0 => 0
   | n + 1 => E f n + f (2 * n + 2)
+
+/-- `E` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem E_eq_aggregate (f : Nat → R) (n : Nat) : E f n = (CircleOp.chain 0 ((List.range n).map (fun i => f (2 * i + 2)))).aggregate :=
+  Moves.running_sum_eq_aggregate (E f) _ rfl (fun _ => rfl) n
 
 theorem S2_eq_S (f : Nat → R) (N : Nat) : S2 f N = S f (2 * N) := by
   induction N with

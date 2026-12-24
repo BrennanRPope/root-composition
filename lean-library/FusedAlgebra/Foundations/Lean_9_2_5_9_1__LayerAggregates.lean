@@ -93,7 +93,7 @@ theorem cutSum_zero_right : ∀ (a : List ι → R) (w : List ι), cutSum a (fun
     Standard terms: a (discrete) path signature, an iterated-sums signature without its leading 1 (analysis); a series in
     letters that don't commute (algebra); a truncated one is a point of a nilpotent group (geometry); a `GROUP BY` the order
     of directions, then `SUM` (SQL).
-    Was: LayerRecord (renamed Dec 24, 2026: a record is a frozen snapshot of the structure, page 9.2.5.9.1.5; these are its totals). -/
+    Was: LayerRecord (renamed Dec 24, 2026: a record is written once and never changed, page 9.2.5.9.1.5; these are totals). -/
 @[ext]
 structure LayerAggregates (R ι : Type) [CommSemiring R] where
   /-- **entry**: what the layer aggregates hold for a word of directions.

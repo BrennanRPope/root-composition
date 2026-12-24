@@ -299,6 +299,13 @@ def total : (n : Nat) → Coords R n → R
   | 0, c => c
   | n + 1, c => total n c.1 + c.2
 
+/-- `total` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem total_eq_aggregate : ∀ (n : Nat) (c : Coords R n), total n c = (CircleOp.chain 0 ((List.range (n + 1)).map (coord n c))).aggregate
+  | 0, c => (CircleOp.circK_zero (0 : R) (show R from c)).symm
+  | n + 1, c => by
+    rw [List.range_succ_eq_map, List.map_cons, List.map_map, CircleOp.aggregate_cons, CircleOp.circK_weight_zero]
+    exact (congrArg (· + c.2) (total_eq_aggregate n c.1)).trans (Lean.Grind.Semiring.add_comm _ _)
+
 /-- The reading with these coordinates. -/
 def valueAt {n : Nat} (F : Heights R ι n) : Coords R n → List ι → R
   | c, [] => total n c

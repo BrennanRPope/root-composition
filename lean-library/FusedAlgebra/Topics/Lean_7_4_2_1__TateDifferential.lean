@@ -26,6 +26,7 @@
   uᵈ, u⁻ᵈ, u⁰ give d·d = d + 2·C(d,2), (−d)·d = d − 2·C(d+1,2) and 0 = −2d + 2d. The q⁰ term is the
   nodal cubic, where the same identity is u(1 + u) = u(1 − u) + 2u² over (1 − u)³.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -37,6 +38,10 @@ namespace TateDifferential
 def binomialTwo : Nat → Int
   | 0 => 0
   | n + 1 => binomialTwo n + n
+
+/-- `binomialTwo` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem binomialTwo_eq_aggregate (n : Nat) : binomialTwo n = (CircleOp.chain 0 ((List.range n).map (fun i : Nat => (i : Int)))).aggregate :=
+  Moves.running_sum_eq_aggregate binomialTwo _ rfl (fun _ => rfl) n
 
 /-- `2·C(d, 2) = d² − d`. -/
 theorem two_mul_binomialTwo : ∀ d : Nat, 2 * binomialTwo d = (d : Int) * d - d

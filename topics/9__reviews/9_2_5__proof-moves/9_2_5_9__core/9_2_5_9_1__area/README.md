@@ -56,8 +56,8 @@ The core should carry the layer aggregates. The other three are readings of it: 
 list (`iteratedSum_one_direction`); subtract opposite faces and it is the signed area.
 
 One step wider than all of these is the *full structure*, which keeps every length, rectangle and box as its own piece and so forgets
-nothing about the steps. The layer aggregates are its sums (page [9.2.5.9.1.5](9_2_5_9_1_5__full-structure/README.md)). That page also defines four words used
-here: the *log* of steps, the *structure* it builds, a *record* of it at one step, and the layer aggregates.
+nothing about the steps. The layer aggregates are its sums (page [9.2.5.9.1.5](9_2_5_9_1_5__full-structure/README.md)). That page also defines the words used
+here: the *log* of steps, the *structure* it builds, a *snapshot* of it at one step, and the layer aggregates.
 
 ## How layer aggregates relate to a vector
 

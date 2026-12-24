@@ -98,10 +98,18 @@ def geoAlt (a : α) : Nat → α
   | 0 => 0
   | n + 1 => geoAlt a n + (-1) ^ n * a ^ (2 * n)
 
+/-- `geoAlt` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem geoAlt_eq_aggregate (a : α) (n : Nat) : geoAlt a n = (CircleOp.chain 0 ((List.range n).map (fun i => (-1) ^ i * a ^ (2 * i)))).aggregate :=
+  Moves.running_sum_eq_aggregate (geoAlt a) _ rfl (fun _ => rfl) n
+
 /-- Σ_{k<n} y^(2k), the start of 1/(1 − y²). -/
 def evenSum (y : α) : Nat → α
   | 0 => 0
   | n + 1 => evenSum y n + y ^ (2 * n)
+
+/-- `evenSum` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem evenSum_eq_aggregate (y : α) (n : Nat) : evenSum y n = (CircleOp.chain 0 ((List.range n).map (fun i => y ^ (2 * i)))).aggregate :=
+  Moves.running_sum_eq_aggregate (evenSum y) _ rfl (fun _ => rfl) n
 
 theorem pow_two_succ (a : α) (n : Nat) : a ^ (2 * (n + 1)) = a ^ (2 * n) * (a * a) := by
   rw [show 2 * (n + 1) = 2 * n + 1 + 1 by constructive_linarith, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off]; gregory_arith

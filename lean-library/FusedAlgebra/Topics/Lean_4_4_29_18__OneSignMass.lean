@@ -210,10 +210,18 @@ def sumSq : List Int → Int
   | [] => 0
   | d :: s => d * d + sumSq s
 
+/-- `sumSq` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem sumSq_eq_aggregate (l : List Int) : sumSq l = (CircleOp.chain 0 (l.map (fun d => d * d))).aggregate :=
+  Moves.list_sum_eq_aggregate sumSq _ rfl (fun _ _ => rfl) l
+
 /-- The net stretch: the sum of the stretches, the count a bump keeps. -/
 def netStretch : List Int → Int
   | [] => 0
   | d :: s => d + netStretch s
+
+/-- `netStretch` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem netStretch_eq_aggregate (l : List Int) : netStretch l = (CircleOp.chain 0 l).aggregate :=
+  (Moves.list_sum_eq_aggregate netStretch (fun x => x) rfl (fun _ _ => rfl) l).trans (by rw [List.map_id'])
 
 /-- Paired products of two lists of stretches, cell by cell (stops at the shorter). -/
 def dot : List Int → List Int → Int

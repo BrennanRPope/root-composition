@@ -132,6 +132,10 @@ def _root_.CircleOp.Chain.fullStructure (c : Chain A) : List (Piece A) := Moves.
 
 theorem fullStructure_cons (a : A) (l : List A) : fullStructure (a :: l) = join [Piece.ofStep a] (fullStructure l) := rfl
 
+/-- One step builds one piece, the line that is the step. So an entry of the log is the snapshot of a log with only that entry
+    in it. -/
+theorem fullStructure_of_one_step (a : A) : fullStructure [a] = [Piece.ofStep a] := rfl
+
 /-- **Cut a chain anywhere and its structure is the join of the two parts' structures.** -/
 theorem fullStructure_append (l l' : List A) : fullStructure (l ++ l') = join (fullStructure l) (fullStructure l') := by
   unfold fullStructure; rw [List.map_append]
@@ -545,7 +549,7 @@ theorem fullStructure_perm_groups : ∀ l : List A, ([] :: (fullStructure l).map
     exact pairs.symm.trans (ih.append (ih.map _))
 
 /-- **Any earlier moment is the front of the finished structure**: the first 2^m − 1 pieces are what the first m steps built.
-    Frozen, that front is a *record*: a snapshot of the structure after m entries of the log. -/
+    That front is the *snapshot* after m entries of the log: the entire structure at one moment, given by a rule. -/
 theorem fullStructure_take (l : List A) (m : Nat) (h : m ≤ l.length) : (fullStructure l).take (2 ^ m - 1) = fullStructure (l.take m) := by
   have c := length_fullStructure (l.take m)
   rw [List.length_take_of_le h] at c

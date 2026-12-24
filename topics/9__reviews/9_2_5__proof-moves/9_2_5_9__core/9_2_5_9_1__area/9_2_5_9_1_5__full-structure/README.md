@@ -2,7 +2,7 @@
 
 **Tree [9.2.5.9.1.5-W](../../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.9 The core › 9.2.5.9.1 Area · Lean: `Lean_9_2_5_9_1_5__FullStructure.lean`
 
-> **Names:** some words on this page (piece, side, join, dimension, size, inside, log, record) also mean something else in standard math,
+> **Names:** some words on this page (piece, side, join, dimension, size, inside, log, record, snapshot) also mean something else in standard math,
 > physics or computing. [NAMING-COLLISIONS.md](../../../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 ## What this is
@@ -73,36 +73,48 @@ built (`fullStructure_take`). For steps a, then b, then c, what b builds alone i
 
 ![A block growing in three stages, then the finished block with an earlier moment and a later stretch picked out](figures/over-time.png)
 
-## Four words: log, structure, record, layer aggregates
+## The words: record, log, structure, snapshot, layer aggregates
 
 | Word | What it is | In Lean |
 |---|---|---|
-| **log** | the steps in the order they were taken. Nothing is erased, and an undo is one more entry | a list of steps; with undos, a list of `SignedStep`s |
+| **record** | anything written down once and never changed | |
+| **log** | the steps in the order they were taken. Every entry is a record, of one fundamental shape: one step, a line. Nothing is erased, and an undo is one more entry | a list of steps; with undos, a list of `SignedStep`s |
 | **structure** | what replaying the log builds, with every line, plane and volume a piece of its own | `fullStructure` |
-| **record** | the structure frozen at one step of the log, and compared by its values | `(fullStructure l).take (2 ^ m - 1)` after m steps (`fullStructure_take`) |
+| **snapshot** | the entire structure at one step of the log, worked out by replaying the log that far | `(fullStructure l).take (2 ^ m - 1)` after m steps (`fullStructure_take`) |
 | **layer aggregates** | the totals: one for each order of directions, so right then up and up then right are two totals | `layerAggregatesOfSteps` |
 
-A record needs no object of its own in Lean, because any moment is already the front of the finished structure.
+For steps 2, 3 and 5, the log has three entries, a line each. The snapshot after the third holds 3 lines, 3 rectangles and 1 box.
+
+**An entry is the smallest snapshot.** A log with only one step in it builds one piece, the line that is the step
+(`fullStructure_of_one_step`). So an entry and a snapshot are the same kind of thing at different sizes, and every plane and volume
+comes from joining entries. A snapshot needs no object of its own in Lean, because any moment is already the front of the finished
+structure.
+
+**A snapshot can be made a record.** Write it down, and it is one. That adds no information, because the log rebuilds it at any time;
+it only saves the replay. Does choosing which snapshots to write down need the axiom of choice? No. Naming a step m gives exactly one
+snapshot, by a rule (`fullStructure_take`), and a rule such as "every step" or "every hundredth" gives a whole sequence of them. The
+axiom of choice is for picking from infinitely many collections when no rule says which. `fullStructure_take` and every fact in this
+section are proved without it.
 
 **The log and the chain.** A chain is links together with the operation that composes them. A log is only the list of entries. Give
 its entries an operation and it is a chain: `join` gives the structure, and composing layer by layer gives the layer aggregates.
 
-**When do two records match?** Exactly when the same steps were taken in the same order.
+**When do two snapshots match?** Exactly when the same steps were taken in the same order.
 
 - *The same steps always match, wherever in the log they stand.* `fullStructure_window` takes out what one stretch builds alone, and
   that depends on nothing outside the stretch. So two stretches from different parts of one log can match.
 - *Nothing else matches.* Equal structures come from equal logs (`fullStructure_injective`). An undo is an entry like any other here,
   so a step taken and undone leaves its own mark.
-- *Totals can match when records don't.* Trading two steps around an undone one, or taking a step and undoing it, goes unseen in the
-  layer aggregates only (page [9.2.5.9.1.6](../9_2_5_9_1_6__undone-steps/README.md)).
+- *Totals can match when snapshots don't.* Trading two steps around an undone one, or taking a step and undoing it, goes unseen in
+  the layer aggregates only (page [9.2.5.9.1.6](../9_2_5_9_1_6__undone-steps/README.md)).
 
 **Aggregate or layer aggregates?** A chain of numbers has one aggregate. A chain of steps with directions has one total for each order
 of directions, and those together are its layer aggregates. They are also an aggregate, of the chain whose links are single steps.
 
-In computing, a log that is replayed to get the current state is called *event sourcing*, and a frozen state is a *snapshot*. Two
-words differ. There, *aggregate* names the thing that owns the log, and a value replayed from it is a *projection*; here an aggregate
-is that replayed value. And joining two logs there is appending; here the later entries also gain the pieces they make with the
-earlier part.
+In computing, a log that is replayed to get the current state is called *event sourcing*. Its entries are records that never change,
+and the state at one entry, saved so that the replay can start there, is a *snapshot*, as here. Two words differ. There, *aggregate*
+names the thing that owns the log, and a value replayed from it is a *projection*; here an aggregate is that replayed value. And
+joining two logs there is appending; here the later entries also gain the pieces they make with the earlier part.
 
 ## Taking a join apart
 

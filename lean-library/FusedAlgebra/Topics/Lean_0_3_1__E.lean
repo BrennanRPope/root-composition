@@ -213,12 +213,8 @@ theorem rsum_geometric (x : α) (m : Nat) : (1 - x) * rsum (fun k => x ^ k) m = 
 
 /-- A sum over 0, …, m − 1 is the aggregate of the same values on dial 0 (plain adding), so the moves on
     chains read sums. -/
-theorem aggregate_zero_range_eq_rsum (f : Nat → α) : ∀ m, (chain 0 ((List.range m).map f)).aggregate = rsum f m
-  | 0 => rfl
-  | m + 1 => by
-    rw [List.range_succ, List.map_append, Moves.Borrowed.fold_append, aggregate_zero_range_eq_rsum f m, List.map_singleton,
-      aggregate_cons, aggregate_nil, circK_zero, circK_weight_zero]
-    rfl
+theorem aggregate_zero_range_eq_rsum (f : Nat → α) (m : Nat) : (chain 0 ((List.range m).map f)).aggregate = rsum f m :=
+  (Moves.running_sum_eq_aggregate (rsum f) f rfl (fun _ => rfl) m).symm
 
 /-- **Termwise bounds add up, for any notion of not negative**: if g k − f k is not negative for every k < m, so is
     Σ g − Σ f. This is yield aggregate bound by stepwise bound at dial 0, read on sums (`aggregate_zero_range_eq_rsum`); the

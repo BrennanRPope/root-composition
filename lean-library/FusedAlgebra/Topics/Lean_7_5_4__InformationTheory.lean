@@ -33,6 +33,7 @@
 
   LIBRARY NOTE: copied from the finished information-theory file (Nov 25); the common kit now comes from FusedAlgebra.Lean_0_1__Base.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -65,6 +66,10 @@ def lsum : List Moves.Fraction → Moves.Fraction
   | [] => 0
   | x :: xs => x + lsum xs
 
+/-- `lsum` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem lsum_eq_aggregate (l : List Moves.Fraction) : lsum l = (CircleOp.chain 0 l).aggregate :=
+  (Moves.list_sum_eq_aggregate lsum (fun x => x) rfl (fun _ _ => rfl) l).trans (by rw [List.map_id'])
+
 /-- All products xᵢ·yⱼ, row by row: the cells of the outer-product grid. -/
 def outer : List Moves.Fraction → List Moves.Fraction → List Moves.Fraction
   | [], _ => []
@@ -90,6 +95,10 @@ theorem outer_sum (xs ys : List Moves.Fraction) : lsum (outer xs ys) = lsum xs *
 def shan (L : Moves.Fraction → Moves.Fraction) : List Moves.Fraction → Moves.Fraction
   | [] => 0
   | x :: xs => x * L x + shan L xs
+
+/-- `shan` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem shan_eq_aggregate (L : Moves.Fraction → Moves.Fraction) (l : List Moves.Fraction) : shan L l = (CircleOp.chain 0 (l.map (fun x => x * L x))).aggregate :=
+  Moves.list_sum_eq_aggregate (shan L) _ rfl (fun _ _ => rfl) l
 
 theorem shan_append (L : Moves.Fraction → Moves.Fraction) (xs ys : List Moves.Fraction) :
     shan L (xs ++ ys) = shan L xs + shan L ys := by

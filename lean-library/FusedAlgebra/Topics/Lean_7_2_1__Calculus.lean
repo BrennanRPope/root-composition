@@ -71,11 +71,8 @@ theorem mint_lift (d : Nat → R) (n : Nat) : 1 + mint d n = liftProd d n := by
 theorem ftc_step (d : Nat → R) (n : Nat) : mint d (n + 1) = circ (mint d n) (d n) := rfl
 
 /-- The integral is the aggregate of its steps on dial 1. -/
-theorem mint_eq_aggregate (d : Nat → R) : ∀ n, mint d n = (chain 1 ((List.range n).map d)).aggregate
-  | 0 => rfl
-  | n + 1 => by
-    rw [List.range_succ, List.map_append, Moves.Borrowed.fold_append, mint, mint_eq_aggregate d n, ← circK_one]
-    exact congrArg _ (circK_zero 1 (d n)).symm
+theorem mint_eq_aggregate (d : Nat → R) : ∀ n, mint d n = (chain 1 ((List.range n).map d)).aggregate :=
+  Moves.running_fold_eq_aggregate (mint d) d rfl fun _ => (circK_one _ _).symm
 
 /-- Fundamental theorem, part 2: a path whose circle-operation steps are d ends at
     its start ◯ the integral of d. Collapse (page 9.2.5.9) on dial 1. -/
@@ -234,6 +231,10 @@ theorem dif_one (k : Nat) (f : Nat → Int) : dif k f 1 = dif k f 0 + dif (k + 1
 def isum (g : Nat → Int) : Nat → Int
   | 0 => 0
   | n + 1 => isum g n + g n
+
+/-- `isum` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem isum_eq_aggregate (g : Nat → Int) (n : Nat) : isum g n = (CircleOp.chain 0 ((List.range n).map g)).aggregate :=
+  Moves.running_sum_eq_aggregate (isum g) _ rfl (fun _ => rfl) n
 
 theorem isum_add (g h : Nat → Int) (m : Nat) :
     isum (fun k => g k + h k) m = isum g m + isum h m := by

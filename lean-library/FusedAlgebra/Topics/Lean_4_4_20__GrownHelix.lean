@@ -41,6 +41,7 @@
     - Nothing here says which way is the future. That is the point: the extra bit
       of the page's try 4 is not in the axioms.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
@@ -150,6 +151,12 @@ end Reverse
 def copies {n : Nat} (x : Fin n) : Nat → Fin n
   | 0 => x
   | m + 1 => x + copies x m
+
+/-- `copies` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem copies_eq_aggregate {n : Nat} [NeZero n] (x : Fin n) (m : Nat) :
+    copies x m = (CircleOp.chain 0 ((List.range (m + 1)).map fun _ => x)).aggregate :=
+  Moves.running_sum_eq_aggregate (fun | 0 => 0 | i + 1 => copies x i) _ rfl
+    (fun | 0 => (Fin.zero_add x).symm | _ + 1 => Lean.Grind.Semiring.add_comm _ _) (m + 1)
 
 theorem copies_val {n : Nat} (x : Fin n) (m : Nat) : (copies x m).val = ((m + 1) * x.val) % n := by
   induction m with

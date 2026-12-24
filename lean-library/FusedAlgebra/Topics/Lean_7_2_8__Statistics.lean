@@ -149,6 +149,10 @@ def Ex {α : Type} : List (α × Moves.Fraction) → (α → Moves.Fraction) →
   | [], _ => 0
   | (a, w) :: ws, f => w * f a + Ex ws f
 
+/-- `Ex` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem Ex_eq_aggregate {α : Type} (f : α → Moves.Fraction) (l : List (α × Moves.Fraction)) : Ex l f = (CircleOp.chain 0 (l.map (fun p => p.2 * f p.1))).aggregate :=
+  Moves.list_sum_eq_aggregate (fun l => Ex l f) _ rfl (fun _ _ => rfl) l
+
 
 theorem Ex_add (ws : List (α × Moves.Fraction)) (f g : α → Moves.Fraction) :
     Ex ws (fun a => f a + g a) = Ex ws f + Ex ws g := by
@@ -321,6 +325,10 @@ def gen : NDist → Moves.Fraction → Moves.Fraction
   | [], _ => 0
   | (x, w) :: d, t => w * pw t x + gen d t
 
+/-- `gen` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem gen_eq_aggregate (t : Moves.Fraction) (l : NDist) : gen l t = (CircleOp.chain 0 (l.map (fun p => p.2 * pw t p.1))).aggregate :=
+  Moves.list_sum_eq_aggregate (fun l => gen l t) _ rfl (fun _ _ => rfl) l
+
 def nshift (x : Nat) (w : Moves.Fraction) (e : NDist) : NDist := e.map (fun p => (x + p.1, w * p.2))
 
 def nconv : NDist → NDist → NDist
@@ -401,9 +409,18 @@ theorem pw_neg_one_parity (x : Nat) : pw (-1 : Moves.Fraction) x = (if x % 2 = 0
 def pEven : NDist → Moves.Fraction
   | [] => 0
   | (x, w) :: d => (if x % 2 = 0 then w else 0) + pEven d
+
+/-- `pEven` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem pEven_eq_aggregate (l : NDist) : pEven l = (CircleOp.chain 0 (l.map (fun p => if p.1 % 2 = 0 then p.2 else 0))).aggregate :=
+  Moves.list_sum_eq_aggregate pEven _ rfl (fun _ _ => rfl) l
+
 def pOdd : NDist → Moves.Fraction
   | [] => 0
   | (x, w) :: d => (if x % 2 = 0 then 0 else w) + pOdd d
+
+/-- `pOdd` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem pOdd_eq_aggregate (l : NDist) : pOdd l = (CircleOp.chain 0 (l.map (fun p => if p.1 % 2 = 0 then 0 else p.2))).aggregate :=
+  Moves.list_sum_eq_aggregate pOdd _ rfl (fun _ _ => rfl) l
 
 theorem gen_neg_one (d : NDist) : gen d (-1) = pEven d - pOdd d := by
   induction d with
@@ -418,6 +435,10 @@ theorem gen_neg_one (d : NDist) : gen d (-1) = pEven d - pOdd d := by
 def pZero : NDist → Moves.Fraction
   | [] => 0
   | (x, w) :: d => (if x = 0 then w else 0) + pZero d
+
+/-- `pZero` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem pZero_eq_aggregate (l : NDist) : pZero l = (CircleOp.chain 0 (l.map (fun p => if p.1 = 0 then p.2 else 0))).aggregate :=
+  Moves.list_sum_eq_aggregate pZero _ rfl (fun _ _ => rfl) l
 
 theorem gen_zero (d : NDist) : gen d 0 = pZero d := by
   induction d with
@@ -502,18 +523,42 @@ abbrev Dist := List (Moves.Fraction × Moves.Fraction)
 def mass : Dist → Moves.Fraction
   | [] => 0
   | (_, w) :: d => w + mass d
+
+/-- `mass` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem mass_eq_aggregate (l : Dist) : mass l = (CircleOp.chain 0 (l.map Prod.snd)).aggregate :=
+  Moves.list_sum_eq_aggregate mass _ rfl (fun _ _ => rfl) l
+
 def m1 : Dist → Moves.Fraction
   | [] => 0
   | (x, w) :: d => w * x + m1 d
+
+/-- `m1` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem m1_eq_aggregate (l : Dist) : m1 l = (CircleOp.chain 0 (l.map (fun p => p.2 * p.1))).aggregate :=
+  Moves.list_sum_eq_aggregate m1 _ rfl (fun _ _ => rfl) l
+
 def m2 : Dist → Moves.Fraction
   | [] => 0
   | (x, w) :: d => w * (x * x) + m2 d
+
+/-- `m2` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem m2_eq_aggregate (l : Dist) : m2 l = (CircleOp.chain 0 (l.map (fun p => p.2 * (p.1 * p.1)))).aggregate :=
+  Moves.list_sum_eq_aggregate m2 _ rfl (fun _ _ => rfl) l
+
 def m3 : Dist → Moves.Fraction
   | [] => 0
   | (x, w) :: d => w * (x * x * x) + m3 d
+
+/-- `m3` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem m3_eq_aggregate (l : Dist) : m3 l = (CircleOp.chain 0 (l.map (fun p => p.2 * (p.1 * p.1 * p.1)))).aggregate :=
+  Moves.list_sum_eq_aggregate m3 _ rfl (fun _ _ => rfl) l
+
 def m4 : Dist → Moves.Fraction
   | [] => 0
   | (x, w) :: d => w * (x * x * x * x) + m4 d
+
+/-- `m4` is an aggregate on dial 0, so every fact about aggregates reads on it. -/
+theorem m4_eq_aggregate (l : Dist) : m4 l = (CircleOp.chain 0 (l.map (fun p => p.2 * (p.1 * p.1 * p.1 * p.1)))).aggregate :=
+  Moves.list_sum_eq_aggregate m4 _ rfl (fun _ _ => rfl) l
 
 /-- Shift every value by x and scale every weight by w. -/
 def shift (x w : Moves.Fraction) (e : Dist) : Dist := e.map (fun p => (x + p.1, w * p.2))
