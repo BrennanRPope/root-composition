@@ -327,6 +327,14 @@ def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def need_rows(ranked, text):
+    """Stop, naming them, when a candidate move has no row in docs/MOVES-REVIEW.md."""
+    missing = [m["name"] for m in ranked if m["status"] == "candidate" and m["name"] not in text]
+    if missing:
+        print("Candidate moves missing from docs/MOVES-REVIEW.md; add a row for each:", *missing, sep="\n  ")
+        sys.exit(1)
+
+
 def main():
     lean, page, ranked, review = build()
     if "--check" in sys.argv:
@@ -334,11 +342,7 @@ def main():
         if stale:
             print("Move counts are out of date; run python3 tools/move_counts.py:", *map(str, stale), sep="\n  ")
             sys.exit(1)
-        page = REVIEW.read_text()
-        missing = [m["name"] for m in ranked if m["status"] == "candidate" and m["name"] not in page]
-        if missing:
-            print("Candidate moves missing from docs/MOVES-REVIEW.md; add a row for each:", *missing, sep="\n  ")
-            sys.exit(1)
+        need_rows(ranked, REVIEW.read_text())
         print(f"Move counts current: {len(ranked)} moves.")
         return
     OUT_LEAN.write_text(lean)
@@ -350,6 +354,7 @@ def main():
     top = max(m["level"] for m in ranked)
     print("levels: " + ", ".join(f'{k}: ' + ", ".join(m["name"] for m in ranked if m["level"] == k)
                                  for k in range(top + 1)))
+    need_rows(ranked, review)
 
 
 if __name__ == "__main__":
