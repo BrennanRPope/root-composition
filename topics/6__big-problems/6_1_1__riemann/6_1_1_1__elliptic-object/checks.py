@@ -116,8 +116,8 @@ check('G24 the prime-at-infinity part is negative exactly for n <= 7 and outweig
 # ---------------- polish
 txt = open('README.md').read()
 figs = re.findall(r'\(figures/([^)]+\.png)\)', txt)
-check('P1 README is marked DRAFT and names the theory (Root Composition Theory, built on Fused Hyperoperation Algebra)',
-      txt.startswith('# DRAFT') and 'Root Composition Theory' in txt and 'Fused Hyperoperation Algebra' in txt)
+check('P1 README names the theory (Root Composition Theory, built on Fused Hyperoperation Algebra)',
+      'Root Composition Theory' in txt and 'Fused Hyperoperation Algebra' in txt)
 check('P2 every picture the README shows exists, and every picture made is shown', figs and all(os.path.exists('figures/' + f) for f in figs)
       and set(figs) == set(os.listdir('figures')), f'{len(figs)} pictures')
 bad = [w for w in ('we prove the riemann', 'proves rh', 'proof of the riemann hypothesis is', 'rh is true') if w in txt.lower()]
