@@ -104,7 +104,7 @@ bash lean-causal-composition/build.sh          # both Lean packages; needs Lean,
 **Before you push,** run `python3 tools/precheck.py`. It rebuilds every generated file (the tree, CLAIMS.md, the
 claims map and open tasks, the coverage map) and runs the framework checks, so CI doesn't go red over a file you
 forgot. Add `--lean` if you changed the Lean library, or `--check` to change nothing and only report. Run it after
-your last change, since CI only sees a push once it is on main, and push when it ends "All steps passed". `--fast`
+your last change and before each push to a pull request, and push when it ends "All steps passed". `--fast`
 leaves out the framework checks and takes seconds. A framework check that fails only because a Python library is
 missing on your machine is reported as skipped; CI installs the libraries and runs it.
 
@@ -450,6 +450,9 @@ A check that fails on your machine but passes in CI is usually a setup problem: 
 
 ## Commits and pull requests
 
+Every change reaches main through a pull request that passes CI and a review, and the maintainer merges it.
+[docs/REVIEW.md](docs/REVIEW.md) has the path and what the reviewer checks.
+
 - **Branch from main** and open the pull request against main. The [pull request template](.github/pull_request_template.md)
   asks for the items in [What every change needs](#what-every-change-needs) as a checklist.
 - **CI has to pass** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): the Lean library builds with no `sorry`
@@ -471,8 +474,8 @@ A check that fails on your machine but passes in CI is usually a setup problem: 
 
 Releases are made automatically, and cutting one is the maintainer's call. To cut one, add a `## vX.Y.Z` section to
 [CHANGELOG.md](CHANGELOG.md), set the same number in [VERSION](VERSION) and in `version:` in
-[CITATION.cff](CITATION.cff), and push to main. The release workflow then tags it and publishes the GitHub release,
-and Zenodo archives that snapshot under a new permanent DOI. Pushes that leave VERSION unchanged make no release. An axiom change alone doesn't call for one: it goes to main
+[CITATION.cff](CITATION.cff), and merge that pull request. The release workflow then tags it and publishes the GitHub release,
+and Zenodo archives that snapshot under a new permanent DOI. Merges that leave VERSION unchanged make no release. An axiom change alone doesn't call for one: it goes to main
 when ready, and a release waits for a result worth announcing, decided by the maintainer. The
 [version history](CHANGELOG.md#version-history) at the top of CHANGELOG.md lists every release with its DOI; once
 Zenodo mints a new one, add it there.

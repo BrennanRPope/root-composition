@@ -11,8 +11,8 @@ assumptions ledger), and forgetting one turns CI red. This runs them all in the 
     python3 tools/precheck.py --check   # change nothing; fail on anything stale, like CI does
     python3 tools/precheck.py --fast    # without the framework checks: the generated files and figures (seconds)
 
-Run it after your last change and before every push to main, and push only when it ends "All steps passed".
-CI checks a push only once it has landed on main: on Dec 15 and 16, 2026 main went red six times because new
+Run it after your last change and before every push to a pull request (docs/REVIEW.md), and push only when it ends
+"All steps passed". It catches in seconds what CI would report later: on Dec 15 and 16, 2026 main went red six times because new
 figures were pushed in full colour after the last precheck run (the figure step here would have shrunk them).
 
 If the framework checks fail only because a Python library is missing on this machine (a fresh session often
