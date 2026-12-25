@@ -20,3 +20,7 @@ wirings with no answer and wirings with two. *Pass for one entry:* a rule past 2
 from order to order. *Miss:* one table that differs.
 
 **3. The step 3.3.3.4.1 assumed.** *Pass:* a proof that swapping two far-apart neighbours in the write order changes no table of that log (`SwapChangesNothing`), for any number of pairs, wires included. *Miss:* a condition it needs that a log of pairs doesn't meet.
+
+**4. The order lives only on strands** (added after 1 to 3 had been run, and before this was). In the log of 2, a value looks only at its own start, its setting and the far end of its own strand. So the hidden thing may be one direction for each strand and nothing more.
+*Pass:* on the square, and on three pairs round a triangle of places, two legal write orders that send every strand the same way write the same values in every run; and the table is the same whichever strand gives way in a loop. *Miss:* a value that depends on more than the directions, or a table that
+changes with the way a loop is broken, which would be a signal.
