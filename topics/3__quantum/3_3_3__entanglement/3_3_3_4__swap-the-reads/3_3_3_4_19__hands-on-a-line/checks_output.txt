@@ -1,0 +1,11 @@
+PASS L1 the tick turns the parts, and as turn, step, turn back  rings of 2 to 9 cells, seven strengths from 0 to 1, exact
+PASS L2 the squares of all parts stay the same, tick after tick
+PASS L3 squares = the kept quantity of axiom 3c plus the drift; the other neighbour gives it minus the drift; both stay
+PASS L4 a strand leaves its cell with odds equal to the strength  one tick, seven strengths
+PASS L5 after T ticks it is never found more than T cells away  T up to 8; the hands of 3.3.3.4.17 stretched to a line had 0.81 % two or more cells off after one
+     strength 0.10: the front sits 36 cells out after 120 ticks, 0.300 a tick; root of the strength 0.316
+     strength 0.50: the front sits 83 cells out after 120 ticks, 0.692 a tick; root of the strength 0.707
+     strength 0.80: the front sits 106 cells out after 120 ticks, 0.883 a tick; root of the strength 0.894
+PASS L6 left alone for many ticks, its front runs at the root of the strength  in cells per tick; strength 1 gives one cell a tick, light's pace
+
+6/6 pass
