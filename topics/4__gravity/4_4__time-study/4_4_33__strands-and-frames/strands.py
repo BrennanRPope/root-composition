@@ -66,3 +66,13 @@ def sector(p):
         i, j, D = split(p, unit(n), unit(n + 1))
         if i > 0 and j >= 0:
             return n, i, j
+
+
+def age_count(p):
+    """How many events after the beginning lie in p's past, by light order: a whole number read from order alone."""
+    U, V = light(p)
+    n = 0
+    for b in range(int(-V / 5 ** 0.5) - 1, int(U / 5 ** 0.5) + 2):
+        lo, hi = max(-b * PHI, -b * (1 - PHI)), min(U - b * PHI, V - b * (1 - PHI))
+        n += sum(1 for a in range(int(lo) - 2, int(hi) + 3) if lo + 1e-9 < a < hi - 1e-9)
+    return n

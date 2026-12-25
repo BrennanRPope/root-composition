@@ -5,8 +5,8 @@
 > **Names:** "log" is the append-only record of [4.4.19](../4_4_19__append-only-log/README.md), not a logarithm. A "strand" is a value
 > on its way from one event to the next. A "wedge" is the part of the future between two neighbouring golden units. A "tie" between a
 > stretch of the present and the rest is the fewest strands that must be cut to part them. The "gap" between two places is how fast
-> one moves away from the other, as a rapidity; one wedge is 0.96. The "age" of an event is the time since the beginning on a clock
-> that came straight from there. See [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md).
+> one moves away from the other, as a rapidity; one wedge is 0.96. The "age" of an event is here the time since the beginning on a clock
+> that came straight from there; squared, it is the counted age of [4.4.33](../4_4_33__strands-and-frames/README.md), step 5, times √5. See [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md).
 
 ![Two views of the same dots after a beginning. On the left the red signal bends up and never leaves its wedge; on the right it runs beside the orange light ray through wedge after wedge](figures/jf1_joined.png)
 

@@ -125,5 +125,18 @@ for size in (10, 100, 1000, 10000):
 check("E1 give every event a strand for every unit and no observer is favoured, but the strands across one unit of space then grow in step with the size of the region",
       seen[3][1] - seen[2][1] <= 6 and 5 < seen[3][2] / seen[2][2] < 20,
       "; ".join(f"region {s}: {k} strands per event, {c:.0f} across a unit of space" for s, k, c in seen))
+# ---- the age of an event
+old = [q for q in fut if q[0] ** 2 + q[0] * q[1] - q[1] ** 2 <= 400 and abs(log(st.light(q)[0] / st.light(q)[1])) < 2]
+age = {q: st.age_count(q) for q in old}
+size = {q: q[0] ** 2 + q[0] * q[1] - q[1] ** 2 for q in old}
+gap = [age[q] - size[q] / 5 ** 0.5 for q in old]
+later = sum(1 for p in old for q in old if st.light(p)[0] < st.light(q)[0] and st.light(p)[1] < st.light(q)[1])
+wrong = sum(1 for p in old for q in old if st.light(p)[0] < st.light(q)[0] and st.light(p)[1] < st.light(q)[1] and age[p] >= age[q])
+check("T1 the age of an event, counted as how many events lie in its past, grows along every signal and is the same for the golden family of observers",
+      wrong == 0 and all(st.age_count(st.mul(q, (1, 1))) == age[q] for q in old), f"{len(old)} events, {later} ordered pairs, none the wrong way round")
+check("T2 on the golden grid it is the clock time straight from the beginning, squared, over √5, to within two events", max(map(abs, gap)) < 2, f"off by {min(gap):.2f} to {max(gap):+.2f}")
+shared = Counter(age.values())
+check("T3 (a bound) many events share an age, so age alone doesn't put every pair in order", sum(c for c in shared.values() if c > 1) > len(old) // 2,
+      f"{sum(c for c in shared.values() if c > 1)} of {len(old)} share theirs; an event and its golden boost always do")
 print(f"{sum(results)} of {len(results)} checks pass")
 raise SystemExit(0 if all(results) else 1)
