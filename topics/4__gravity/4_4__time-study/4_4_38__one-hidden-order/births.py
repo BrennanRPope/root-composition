@@ -16,7 +16,7 @@ class Event:
     __slots__ = ("room", "gain", "toll", "hand", "birth", "name")
 
 
-def pay(room, gain, toll):
+def pay(room, gain, toll, hand=1):
     """One step of an account: room grows, and at room for two everything is shared between two events."""
     room += gain
     if room < 2 * ONE:
@@ -28,11 +28,12 @@ def pay(room, gain, toll):
 class Log:
     """first: the accounts of the first events, left to right. order: which ready birth comes next. "least behind", "longest chain",
     "deepest first", or a random.Random. depth: births whose longest chain is longer are not made, so every order stops at the same edge.
+    pay: the step of an account. loop: the last first event is also a neighbour of the first one, so space closes up (both for page 4.4.39).
     pot: if set, that many places share one pot of gain each, read in birth order (the miss)."""
 
-    def __init__(self, first, depth, order="least behind", pots=None):
+    def __init__(self, first, depth, order="least behind", pots=None, pay=pay, loop=False):
         self.births, self.ready, self.number, self.depth, self.order = [], [], 0, depth, order
-        self.waiting = {}
+        self.waiting, self.pay = {}, pay
         self.pots = dict.fromkeys(range(pots), 0) if pots else None
         row = []
         for i, (room, gain, toll) in enumerate(first):
@@ -43,6 +44,8 @@ class Log:
             row.append(b.events[0])
         for a, b in zip(row, row[1:]):
             self.offer(a, b)
+        if loop:
+            self.offer(row[-1], row[0])
         while self.ready:
             _, _, a, b, past = heapq.heappop(self.ready)
             self.bear(a, b, past)
@@ -74,7 +77,7 @@ class Log:
         new.left, new.right = a, b
         new.chain, new.past = 1 + max(a.birth.chain, b.birth.chain), past
         giver = a if a.hand else b
-        accounts = pay(giver.room, giver.gain, giver.toll)
+        accounts = self.pay(giver.room, giver.gain, giver.toll, giver.hand)
         if self.pots is not None:
             here = giver.toll                                # with pots, toll holds the number of the place
             self.pots[here] += giver.gain
