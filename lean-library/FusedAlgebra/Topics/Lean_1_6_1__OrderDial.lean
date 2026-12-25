@@ -68,8 +68,8 @@ theorem comp_id (p : Int × Int) : comp p (0, 0) = p ∧ comp (0, 0) p = p := by
 theorem comp_assoc (p q r : Int × Int) : comp (comp p q) r = comp p (comp q r) := by
   simp only [comp, circ]; apply Prod.ext <;> simp <;> constructive_ring
 
-/-- The stretch parts never care about order. -/
-theorem stretch_order_free (p q : Int × Int) : (comp p q).1 = (comp q p).1 := circ_comm _ _
+/-- The slope parts never care about order. Was: `stretch_order_free`. -/
+theorem slope_part_independent_of_order (p q : Int × Int) : (comp p q).1 = (comp q p).1 := circ_comm _ _
 
 /-- The order gap is a pure shift, equal to the wedge a·d − b·c. -/
 theorem order_gap (p q : Int × Int) : (comp p q).2 - (comp q p).2 = p.1 * q.2 - q.1 * p.2 := by
@@ -80,7 +80,7 @@ theorem commute_iff (p q : Int × Int) : comp p q = comp q p ↔ p.1 * q.2 = q.1
   constructor
   · intro h; have := order_gap p q; rw [h] at this; constructive_linarith
   · intro h; apply Prod.ext
-    · exact stretch_order_free p q
+    · exact slope_part_independent_of_order p q
     · have := order_gap p q; constructive_linarith
 
 /-- The k-family (stretch k·a, shift a; all about the wall −1/k) is a commuting slice, and it is ◯ₖ. -/

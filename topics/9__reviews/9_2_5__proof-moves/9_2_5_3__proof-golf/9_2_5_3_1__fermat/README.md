@@ -39,7 +39,7 @@ column.*
 For a prime p and every a:
 
 1. **climb** (existing move): compose a with itself p times on dial 1. Its stretch is (1 + a)ᵖ (`yield_affine_map_of_composition_power_equal_iterated_affine_map`,
-   `stretch_climb`), so (1 + a)ᵖ is one more than the climb.
+   `slope_of_iterated_affine_map`), so (1 + a)ᵖ is one more than the climb.
 2. **yield equal composition power and power mod prime** (new candidate): the climb is aᵖ, mod p. This is the p-cube keeping only its end
    corners (`frobenius_by_turn` until Dec 17, 2026; now the cube's own `CircleOp.Cube.frobenius`), read through the climb.
 3. **walk up the ones**: a + 1 is a turned by 1 on dial 0. Each step, (1 + a)ᵖ ≡ 1 + aᵖ ≡ 1 + a, the last by the
@@ -49,7 +49,7 @@ For a prime p and every a:
 theorem prime_power_congruence {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int) ^ p) a
   | 0 => ⟨0, by rw [Int.natCast_zero, Int.zero_pow (by have := hp.1; omega)]; rfl⟩
   | a + 1 => by
-    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, stretch_climb]
+    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, slope_of_iterated_affine_map]
     simp only [Int.one_mul] at h
     rw [show ((a + 1 : Nat) : Int) = 1 + a by push_cast; grind, ← h]
     exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_equal_composition_power_and_power_mod_prime hp a) (prime_power_congruence hp a))

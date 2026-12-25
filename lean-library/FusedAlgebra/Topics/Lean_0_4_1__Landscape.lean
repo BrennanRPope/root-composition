@@ -75,8 +75,8 @@ theorem lens_factor_v (u v a b : Int) :
     den (u * v) a b - v * num (-(u + v)) a b = (1 - v * a) * (1 - v * b) := by
   rw [Int.mul_comm u v, Int.add_comm u v]; exact lens_factor_u v u a b
 
-/-- the circle operation is the point u = −1, v = 0: walls at −1 and at infinity -/
-theorem multadd_point (a b : Int) : num (-((-1) + 0)) a b = circ a b ∧ den ((-1) * 0) a b = 1 := by
+/-- the circle operation is the point u = −1, v = 0: walls at −1 and at infinity. Was: `multadd_point`. -/
+theorem circ_is_point_with_walls_at_neg_one_and_infinity (a b : Int) : num (-((-1) + 0)) a b = circ a b ∧ den ((-1) * 0) a b = 1 := by
   unfold num den circK circ; constructor <;> constructive_ring
 
 /-- velocity addition is u = 1, v = −1: walls at +1 and −1 (the speed of light) -/
@@ -104,10 +104,10 @@ theorem units_num (p lam a b : Int) : num p (lam * a) (lam * b) = lam * num (lam
 theorem units_den (q lam a b : Int) : den q (lam * a) (lam * b) = den (lam * lam * q) a b := by
   unfold den; constructive_ring
 
-/-- the dial: k·(a ◯[k] b) = (k a) ◯ (k b); every k ≠ 0 on the straight line is the circle operation in other units -/
-theorem dial_is_multadd (k a b : Int) : k * circK k a b = circ (k * a) (k * b) := circK_scale k a b
+/-- the dial: k·(a ◯[k] b) = (k a) ◯ (k b); every k ≠ 0 on the straight line is the circle operation in other units. Was: `dial_is_multadd`. -/
+theorem dial_is_circ_in_other_units (k a b : Int) : k * circK k a b = circ (k * a) (k * b) := circK_scale k a b
 
--- `kdv_phase_shift` (the KdV soliton corner): same statement as `LandscapeMap.dial_is_multadd`, kept there (one proof per fact, Dec 17, 2026).
+-- `kdv_phase_shift` (the KdV soliton corner): same statement as `LandscapeMap.dial_is_circ_in_other_units`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### 5. Hirzebruch's χ_y line: (u + v + (1 − y)uv)/(1 + y uv) sits at (1 − y, −y), on c₂ = c₁ − 1;
     its discriminant (1 − y)² + 4y = (1 + y)² vanishes only at y = −1, the Euler characteristic. -/

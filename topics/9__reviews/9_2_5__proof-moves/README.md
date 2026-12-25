@@ -109,7 +109,7 @@ every dial.*
 | **collapse** | 0 is the line y = x, which does nothing | `view_as_affine_map_zero`, `Aff.id_comp`, `Aff.comp_id` |
 | **squash** (now **is undo**) | a′ undoes a when their lines compose to y = x | `circK_eq_zero_iff_view_as_affine_map_comp_eq_id` (was `undoes_iff`, then `is_undo`; a lemma, not a move, since Dec 12, 2026) |
 | ~~**turn**~~ | dropped Dec 14, 2026 (move review round 2): composing with one fixed value is composition itself (right translation); its proofs use `circK`, `regroup` and `view_as_affine_map_compose` | — |
-| **climb** | n copies of a is a's line applied n times: n steps up the helix | `yield_affine_map_of_composition_power_equal_iterated_affine_map`, `stretch_climb` |
+| **climb** | n copies of a is a's line applied n times: n steps up the helix | `yield_affine_map_of_composition_power_equal_iterated_affine_map`, `slope_of_iterated_affine_map` |
 | ~~**flatten**~~ | dropped Dec 25, 2026: climbs add (m steps then n steps is m + n steps) is the core's rule for adding copies ([9.2.5.9](9_2_5_9__core/README.md)) | `wpow_add_copies` |
 | **carry** | the lift goes through a whole chain at once: every line composed, every slope multiplied | `carry` (tactic) |
 | **apply** | a ∘ b is a's line evaluated at b: the intercept of a composite is the first line at the second's intercept | `compose_intercept`, `compose_apply` |
@@ -150,7 +150,7 @@ After, it is two moves: read the whole chain as a slope on dial −1, then carry
 multiply and each one reads as 1 − x.
 
 ```lean
-  rw [← Moves.unstretch_neg_one (circK (-1) (circK (-1) p q) r)]   -- read: the element is 1 − its slope
+  rw [← Moves.element_eq_one_sub_slope_on_dial_neg_one (circK (-1) (circK (-1) p q) r)]   -- read: the element is 1 − its slope
   carry [Moves.slope_view_as_affine_map_neg_one]                               -- carry: slopes multiply, each is 1 − x
 ```
 
@@ -248,7 +248,7 @@ one line to four, pushing the lift through one composition at a time and reading
   rw [← Moves.slope_view_as_affine_map_neg_one p, ← Moves.slope_view_as_affine_map_neg_one q, ← Moves.slope_view_as_affine_map_neg_one r,
     ← Moves.yield_slope_of_composition_equal_product_of_slopes, ← Moves.yield_slope_of_composition_equal_product_of_slopes,     -- stretch: slopes multiply
     ← Moves.view_as_affine_map_compose, ← Moves.view_as_affine_map_compose,     -- compose: the lines are one composite line
-    Moves.unstretch_neg_one]                        -- read: 1 − slope is the element
+    Moves.element_eq_one_sub_slope_on_dial_neg_one]                        -- read: 1 − slope is the element
 ```
 
 **5. Longer means something is missing.** Rule (Dec 9, 2026): any time a proof comes out longer, check whether the
@@ -277,7 +277,7 @@ written down, does an item become a bound.
 - **The helix as a logarithm, and counting by the argument principle.** The project's default proof model (Dec 9) is the
   helix lift: take the log, track turning and stretch, count with the argument principle. Core Lean has no real or
   complex logarithm, so only the discrete half is here: climbs add (`wpow_add_copies`) and a climb's slope is the n-th power
-  (`stretch_climb`). The log itself and the count would need Mathlib (`Complex.log`, winding numbers), which is open.
+  (`slope_of_iterated_affine_map`). The log itself and the count would need Mathlib (`Complex.log`, winding numbers), which is open.
   Checked as a cure for the longer proof (step 5), the log is the wrong tool: Mathlib's `Real.log_mul` needs both
   factors nonzero, and on dial −1 the slope 1 − p is zero at p = 1, the wall. A log proof of inclusion–exclusion
   would need p, q, r ≠ 1, a case split where the line proof has none. Carry closed the gap without it. This was
@@ -714,7 +714,7 @@ These were the "translations" of the SQL reading above; the comparisons there ar
 
 | Query move | What it asks |
 |---|---|
-| stretch | the slope. It loses equality: on dial 0 every line has slope 1 (`stretch_drops_eq`) |
+| stretch | the slope. It loses equality: on dial 0 every line has slope 1 (`slope_does_not_determine_element_on_dial_zero`) |
 | cross, is commuting (`yield_affine_maps_commute_iff_cross_product_is_zero`), `comm_iff_same_dial`, is undo (`is_undo`) | the order gap; do two lines commute; does one undo the other (`is_undo` is the lemma `circK_eq_zero_iff_view_as_affine_map_comp_eq_id` since Dec 12, 2026) |
 | absorb, solve, shrink | what a slope-0 line does to the rest; which input gives c; the undoing line's slope |
 | is unimodal, yield bound by unimodal maximum | does the slope change sign at most once; then the top of the hump (or the two ends of a valley) bounds every value |
@@ -921,7 +921,7 @@ A core move with its settings filled in, kept under its own name because proofs 
 | yield end equal start composed with aggregate of steps | yield area equal by antiderivative | query | candidate | 18 | 19 | 2 | yield equal by close points at every step, view as directions by removing positive scale factors | `theorem slope_one_zero_two : Moves.Limits.Integral.SlopeBound (fun _ : Moves.Fraction => 1) 0 2 0 := by intro x y _ _ _; constructor <;> constructive_arith example : Moves.Limits.Integral.areaUnder (fun _ : Moves.Fraction => 1) 0 2 0 (by decide +kernel) (by decide +kernel) slope_one_zero_two ≈ Moves.Limits.Bracket.ofRat ((fun x : Moves.Fraction => x) 2 - (fun x : Moves.Fraction => x) 0) := Moves.Limits.Integral.yield_area_equal_by_antiderivative_of_fraction_curve (by decide +kernel) (by decide +kernel) slope_one_zero_two (fun x => x) (M := 0) (by decide +kernel) (fun x y _ _ _ => by constructor <;> constructive_arith)` |
 | yield end equal start composed with aggregate of steps | yield equal winding numbers by pointwise closeness within quarter turn | query | move | 5 | 6 | 0 | the operation alone | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : CloseWithinQuarterTurn p n P Q) : turnSum p n Q = turnSum p n P := yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn hp hP hQ hL` |
 | yield end equal start composed with aggregate of steps | yield corner sum within widest step times total rise | query | candidate | 4 | 4 | 0 | the operation alone | `-- Stairs up the line y = 2x with no step wider than 1: the corners fit in a box 1 wide and as tall as the line's rise. example (c x : Nat → Rat) (m : Nat) (hx : ∀ t, t < m → x (t + 1) - x t ≤ 1) (up : ∀ t, t < m → 2 * x t ≤ 2 * x (t + 1)) (hc : ∀ t, t < m → -((x (t + 1) - x t) * (2 * x (t + 1) - 2 * x t)) ≤ c t ∧ c t ≤ (x (t + 1) - x t) * (2 * x (t + 1) - 2 * x t)) : -(1 * (2 * x m - 2 * x 0)) ≤ CircleOp.E.rsum c m ∧ CircleOp.E.rsum c m ≤ 1 * (2 * x m - 2 * x 0) := Moves.Layers.yield_corner_sum_within_widest_step_times_total_rise (V := fun t => 2 * x t) hx up hc` |
-| yield end equal start composed with aggregate of steps | yield zero count by pointwise closeness within quarter turn | query | candidate | 0 | 1 | 3 | yield equal winding numbers by pointwise closeness within quarter turn, yield winding number of product equal sum of winding numbers | `example : Moves.RoucheZeros.lf.countP (fun r => Moves.RoucheZeros.winding 64 Moves.Rouche.sq64 r = 8) = 2 := by open Moves.RoucheZeros in rw [yield_zero_count_by_pointwise_closeness_within_quarter_turn (n := 64) (z := Moves.Rouche.sq64) (lf := lf) (lg := lg) cached_sq64_sampled_finely_for_P_lf cached_sq64_sampled_finely_for_P_lg cached_sq64_P_lf_on_leash_of_P_lg cached_sq64_misses_roots_of_lf cached_sq64_misses_roots_of_lg cached_sq64_sampled_finely_round_roots_of_lf cached_sq64_sampled_finely_round_roots_of_lg cached_sq64_sampled_finely_for_partial_products_of_lf cached_sq64_sampled_finely_for_partial_products_of_lg cached_sq64_winds_round_each_root_of_lf_once_or_not cached_sq64_winds_round_each_root_of_lg_once_or_not] exact cached_sq64_winds_round_two_roots_of_lg` |
+| yield end equal start composed with aggregate of steps | yield zero count by pointwise closeness within quarter turn | query | candidate | 0 | 1 | 3 | yield equal winding numbers by pointwise closeness within quarter turn, yield winding number of product equal sum of winding numbers | `example : Moves.RoucheZeros.lf.countP (fun r => Moves.RoucheZeros.winding 64 Moves.Rouche.sq64 r = 8) = 2 := by open Moves.RoucheZeros in rw [yield_zero_count_by_pointwise_closeness_within_quarter_turn (n := 64) (z := Moves.Rouche.sq64) (lf := lf) (lg := lg) cached_sq64_sampled_finely_for_P_lf cached_sq64_sampled_finely_for_P_lg cached_sq64_P_lf_to_P_lg_squared_gap_under_half cached_sq64_misses_roots_of_lf cached_sq64_misses_roots_of_lg cached_sq64_sampled_finely_round_roots_of_lf cached_sq64_sampled_finely_round_roots_of_lg cached_sq64_sampled_finely_for_partial_products_of_lf cached_sq64_sampled_finely_for_partial_products_of_lg cached_sq64_winds_round_each_root_of_lf_once_or_not cached_sq64_winds_round_each_root_of_lg_once_or_not] exact cached_sq64_winds_round_two_roots_of_lg` |
 
 ### Named theorems and views
 

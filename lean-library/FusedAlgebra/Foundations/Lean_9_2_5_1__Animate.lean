@@ -42,8 +42,8 @@ section Slide
 variable {R : Type} [CommSemiring R]
 
 /-- **slide**: a ∘ b is b moved by a, scaled by b's stretch 1 + k·b.
-    Not an RCL move: the move slide was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `compose_apply` rearranged. -/
-theorem slide_by_stretch (k a b : R) : circK k a b = b + a * (1 + k * b) := by
+    Not an RCL move: the move slide was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `compose_apply` rearranged. Was: `slide_by_stretch`. -/
+theorem circK_eq_right_add_left_mul_slope (k a b : R) : circK k a b = b + a * (1 + k * b) := by
   unfold circK; constructive_ring
 
 /-- **view as scaled** (candidate; was **zoom**, renamed in review, Dec 12, 2026, and made per direction the same day:
@@ -152,8 +152,8 @@ theorem mul_small {p M : Int} (hp : 0 < p) (h1 : -p < p * M) (h2 : p * M < p) : 
     rw [Int.mul_one] at this; constructive_linarith
 
 /-- One step of the leash: with all four short ways round less than a quarter turn, Q's step is P's step plus the
-    change in the leash. -/
-theorem leash_step {p P P' Q Q' : Int} (hp : 0 < p) (hs : Small p (shortStep p (P' - P)))
+    change in the leash. Was: `leash_step`. -/
+theorem short_step_of_second_curve_eq_first_add_gap_change {p P P' Q Q' : Int} (hp : 0 < p) (hs : Small p (shortStep p (P' - P)))
     (ht : Small p (shortStep p (Q' - Q))) (hr : Small p (shortStep p (Q - P))) (hr' : Small p (shortStep p (Q' - P'))) :
     shortStep p (Q' - Q) = shortStep p (P' - P) + (shortStep p (Q' - P') - shortStep p (Q - P)) := by
   have e : shortStep p (Q' - Q) - (shortStep p (P' - P) + (shortStep p (Q' - P') - shortStep p (Q - P))) =
@@ -183,7 +183,7 @@ theorem leash_step {p P P' Q Q' : Int} (hp : 0 < p) (hs : Small p (shortStep p (
 theorem yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn {p : Int} {n : Nat} {P Q : Nat → Int} (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q)
     (hL : CloseWithinQuarterTurn p n P Q) : turnSum p n Q = turnSum p n P := by
   exact CircleOp.E.rsum_eq_of_closed_loop _ _ (fun j => shortStep p (Q (j % n) - P (j % n))) n
-    (fun i hi => leash_step hp (hP i hi) (hQ i hi) (by rw [Nat.mod_eq_of_lt hi]; exact hL i hi)
+    (fun i hi => short_step_of_second_curve_eq_first_add_gap_change hp (hP i hi) (hQ i hi) (by rw [Nat.mod_eq_of_lt hi]; exact hL i hi)
       (hL _ (Nat.mod_lt _ (Nat.zero_lt_of_lt hi))))
     (by simp only [Nat.mod_self, Nat.zero_mod])
 

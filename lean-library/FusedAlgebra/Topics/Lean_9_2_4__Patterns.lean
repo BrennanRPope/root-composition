@@ -229,18 +229,18 @@ theorem lucas_five_golden (P : R) : lucas P 1 5 = (P * P - P - 1) * (P * P + P -
 
 /-! ## 3. The circle operation (called mult-add before 1.0) and the Fibonacci law are two points of the same picture -/
 
-/-- The circle operation (k, q) = (1, 0): the denominator is always 1, U(n+1) − (1 + a)·U n = 1. -/
-theorem multadd_den_one (a : R) (n : Nat) :
+/-- The circle operation (k, q) = (1, 0): the denominator is always 1, U(n+1) − (1 + a)·U n = 1. Was: `multadd_den_one`. -/
+theorem circ_denominator_one (a : R) (n : Nat) :
     lucas (2 + a) (1 + a) (n + 1) - (1 + a) * lucas (2 + a) (1 + a) n = 1 := by
   induction n with
   | zero => simp only [lucas]; constructive_ring
   | succ n ih => rw [show n + 1 + 1 = n + 2 from rfl, lucas_succ_succ]; constructive_arith
 
-/-- The circle operation's counting pair is ((1 + a)^(n+1) − 1, 1), via the Lucas formula. -/
-theorem multadd_iter (a : R) (n : Nat) :
+/-- The circle operation's counting pair is ((1 + a)^(n+1) − 1, 1), via the Lucas formula. Was: `multadd_iter`. -/
+theorem circ_iterate_denominator_one (a : R) (n : Nat) :
     (iter 1 0 a (n + 1)).2 = 1 := by
   rw [iter_lucas]
-  have h := multadd_den_one a n
+  have h := circ_denominator_one a n
   have e1 : (2 + 1 * a) = 2 + a := by constructive_ring
   have e2 : (1 + 1 * a + 0 * a * a) = 1 + a := by constructive_ring
   rw [e1, e2]

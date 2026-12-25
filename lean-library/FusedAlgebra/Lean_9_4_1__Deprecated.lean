@@ -507,7 +507,7 @@ deprecated_alias MultAdd.tet_pos := CircleOp.tet_pos
 deprecated_alias AbstractAlgebra.int_multAdd_units := AbstractAlgebra.int_circ_units
 deprecated_alias AbstractAlgebra.mpow_multAdd := AbstractAlgebra.mpow_circ
 deprecated_alias AbstractAlgebra.multAdd_commMonoid := AbstractAlgebra.circ_commMonoid
-deprecated_alias AbstractAlgebra.multAdd_fadd_distrib := RungOneLineage.multAdd_fadd_distrib_from_unified
+deprecated_alias AbstractAlgebra.multAdd_fadd_distrib := RungOneLineage.circ_fadd_distrib_from_unified
 deprecated_alias AbstractAlgebra.multAdd_not_distrib_add := AbstractAlgebra.circ_not_distrib_add
 deprecated_alias AbstractAlgebra.multAdd_one_wall_mod7 := AbstractAlgebra.circ_one_wall_mod7
 deprecated_alias AbstractAlgebra.multAdd_unit_iff := AbstractAlgebra.circ_unit_iff
@@ -1179,7 +1179,7 @@ deprecated_alias PiMultAdd.toG := PiCircle.toG
 deprecated_alias PvsNP.foldMA_ones := PvsNP.foldCirc_ones
 deprecated_alias PvsNP.gf2MultAdd := PvsNP.gf2Circle
 deprecated_alias PvsNP.gf2_multAdd_is_or := PvsNP.gf2_circ_is_or
-deprecated_alias PvsNP.multAdd_sAdd_distrib := RungOneLineage.multAdd_sAdd_distrib_from_unified
+deprecated_alias PvsNP.multAdd_sAdd_distrib := RungOneLineage.circ_sAdd_distrib_from_unified
 
 -- FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions
 deprecated_alias QPartitions.eulerMA := QPartitions.eulerCirc

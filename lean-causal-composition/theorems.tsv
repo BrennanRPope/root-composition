@@ -572,7 +572,6 @@ CausalComposition.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.half_of_the_scor
 CausalComposition.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.mixed_dot	propext, Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.past_the_cap_the_order_shows	propext, Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.runs_is	propext, Quot.sound
-CausalComposition.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.total_add	propext
 CausalComposition.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.unsigned	Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_12__TieInAGrowingLog	TieInAGrowingLog.IsLog.parents_written	propext, Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_12__TieInAGrowingLog	TieInAGrowingLog.IsLog.settled	propext, Quot.sound
@@ -712,6 +711,30 @@ CausalComposition.Topics.Lean_3_3_3_4_1__WriteOrder	WriteOrder.past_count_grows	
 CausalComposition.Topics.Lean_3_3_3_4_1__WriteOrder	WriteOrder.past_count_is_final	propext
 CausalComposition.Topics.Lean_3_3_3_4_1__WriteOrder	WriteOrder.rezeroing_makes_answers_even	propext, Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_1__WriteOrder	WriteOrder.writing_by_past_count_is_legal	propext
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.Space.fewer	
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.Trades.fewer	
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.inside_all	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.inside_only	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.leave_squares	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.mirror_adds	propext
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.mirror_even	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.mirror_moved	
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.mirror_none	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.mirror_reaches_one	
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.mirror_spread	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.mirror_total	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.mirror_turns	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.mirror_twice	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.mirrors_meet	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.odds_among	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.odds_of_a_direction	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.odds_of_staying	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.spread_is_pull	propext
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.stay_square	propext
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.still_space	
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.table_is_mirror	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.total_corner	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors	TwoMirrors.two_mirrors_tick	propext, Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_2__PairsInASquare	PairsInASquare.Pairs.agree_flip	
 CausalComposition.Topics.Lean_3_3_3_4_2__PairsInASquare	PairsInASquare.Pairs.coin_flip	
 CausalComposition.Topics.Lean_3_3_3_4_2__PairsInASquare	PairsInASquare.Pairs.only_two	
@@ -840,6 +863,7 @@ CausalComposition.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.sum_perm	propext
 CausalComposition.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.times_assoc	propext, Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.times_scaled	propext, Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.times_still	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.total_add	propext
 CausalComposition.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.total_congr	Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.total_renamed	propext, Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.total_swap	propext, Quot.sound

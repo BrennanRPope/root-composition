@@ -46,8 +46,8 @@ set_option linter.unusedSectionVars false
 /-! ## 0. The circle operation itself is the unified "and" -/
 
 /-- `CircleOp.circ` (Base, the project's first operation, called `CircleOp.circ` and "mult-add"
-    before 1.0) is `RungOne.circ`. -/
-theorem multAdd_eq_circ {R : Type} [CommSemiring R] (a b : R) :
+    before 1.0) is `RungOne.circ`. Was: `multAdd_eq_circ`. -/
+theorem circ_eq_unified_circ {R : Type} [CommSemiring R] (a b : R) :
     CircleOp.circ a b = RungOne.circ a b := rfl
 
 /-! ## 1. Rungs: rung 1 on Nat -/
@@ -73,8 +73,8 @@ end Peano
 theorem fadd_eq {R : Type} [CommRing R] (a b : R) :
     AbstractAlgebra.fadd a b = RungOne.sadd a b := rfl
 
-/-- `RungOneLineage.multAdd_fadd_distrib_from_unified` (`multAdd_fadd_distrib` before 1.0) is an instance of the unified law. -/
-theorem multAdd_fadd_distrib_from_unified {R : Type} [CommRing R] (a b c : R) :
+/-- `RungOneLineage.circ_fadd_distrib_from_unified` (`multAdd_fadd_distrib` before 1.0) is an instance of the unified law. Was: `multAdd_fadd_distrib_from_unified`. -/
+theorem circ_fadd_distrib_from_unified {R : Type} [CommRing R] (a b c : R) :
     CircleOp.circ a (AbstractAlgebra.fadd b c)
       = AbstractAlgebra.fadd (CircleOp.circ a b) (CircleOp.circ a c) :=
   RungOne.circ_sadd_distrib a b c
@@ -92,8 +92,8 @@ theorem fused_ring_from_unified {R : Type} [CommRing R] :
 theorem sAdd_eq {R : Type} [CommSemiring R] (a b : R) :
     PvsNP.sAdd a b = RungOne.sadd a b := rfl
 
-/-- `RungOneLineage.multAdd_sAdd_distrib_from_unified` (`multAdd_sAdd_distrib` before 1.0) is an instance of the unified law. -/
-theorem multAdd_sAdd_distrib_from_unified {R : Type} [CommSemiring R] (a b c : R) :
+/-- `RungOneLineage.circ_sAdd_distrib_from_unified` (`multAdd_sAdd_distrib` before 1.0) is an instance of the unified law. Was: `multAdd_sAdd_distrib_from_unified`. -/
+theorem circ_sAdd_distrib_from_unified {R : Type} [CommSemiring R] (a b c : R) :
     CircleOp.circ a (PvsNP.sAdd b c) = PvsNP.sAdd (CircleOp.circ a b) (CircleOp.circ a c) :=
   RungOne.circ_sadd_distrib a b c
 

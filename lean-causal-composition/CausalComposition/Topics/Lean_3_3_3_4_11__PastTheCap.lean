@@ -41,13 +41,6 @@ def inARow (h : Int) (R R' : Tab A A) (s r : Int) (W : Tab A J) : Int := countOf
 omit [DecidableEq A] in
 theorem dot_comm (V W : Tab A J) : dot V W = dot W V := total_congr fun _ => total_congr fun _ => Int.mul_comm ..
 
-theorem total_add {B : Type} [Entries B] (f g : B → Int) : total (fun b => f b + g b) = total f + total g := by
-  have : ∀ l : List B, (l.map fun b => f b + g b).sum = (l.map f).sum + (l.map g).sum := fun l => by
-    induction l with
-    | nil => rfl
-    | cons b l ih => simp only [List.map_cons, List.sum_cons]; rw [ih]; constructive_ring
-  exact this _
-
 /-- p arrows of U and q of V, put end to end. -/
 def mixed (p : Int) (U : Tab A J) (q : Int) (V : Tab A J) : Tab A J := fun a j => p * U a j + q * V a j
 

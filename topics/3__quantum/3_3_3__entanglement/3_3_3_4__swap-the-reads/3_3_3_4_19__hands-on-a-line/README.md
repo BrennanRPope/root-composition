@@ -61,7 +61,7 @@ At strength 1 the front goes one cell a tick. That is the pace that nothing pass
 **A lead worth following? Yes.** The quantum step of one strand is now a local step on a line of any length, and it is the clock-sync tick itself. The choice of side looks like the two ways a light strand can turn, and that is worth asking next.
 
 **What it could become**
-- *More directions of space.* What it would take: one pair of parts for each direction and turns that fit together. In three directions two parts may not be enough (4.4.20.1 needs two planes).
+- *More directions of space.* Done on [3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md), for any number of directions: one part for each set of directions, and two mirrors in place of the turns.
 - *Two strands on a line.* The shared tick of [3.3.3.4.18](../3_3_3_4_18__one-tick-for-two/README.md) with parts that reach one cell.
 - *A mass.* A pull toward a cell's own rest slows the front further. What it would take: a turn inside the cell that doesn't undo itself.
 

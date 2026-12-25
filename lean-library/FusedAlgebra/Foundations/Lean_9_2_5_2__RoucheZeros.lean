@@ -318,8 +318,8 @@ theorem cached_sq64_winds_round_each_root_of_lf_once_or_not : ∀ r ∈ lf, wind
 theorem cached_sq64_sampled_finely_for_P_lf : FineCurve 64 (fun i => P lf (sq64 i)) := by decide +kernel
 /-- Cached: g read round the square is sampled finely enough. -/
 theorem cached_sq64_sampled_finely_for_P_lg : FineCurve 64 (fun i => P lg (sq64 i)) := by decide +kernel
-/-- Cached: on the square, f stays on g's leash: 2·|f − g|² < |g|² at every sample. -/
-theorem cached_sq64_P_lf_on_leash_of_P_lg :
+/-- Cached: on the square, f stays on g's leash: 2·|f − g|² < |g|² at every sample. Was: `cached_sq64_P_lf_on_leash_of_P_lg`. -/
+theorem cached_sq64_P_lf_to_P_lg_squared_gap_under_half :
     ∀ i < 64, 2 * size2 (csub (P lf (sq64 i)) (P lg (sq64 i))) < size2 (P lg (sq64 i)) := by decide +kernel
 /-- Cached: the square goes round two of g's three roots. -/
 theorem cached_sq64_winds_round_two_roots_of_lg : lg.countP (fun r => winding 64 sq64 r = 8) = 2 := by decide +kernel
@@ -332,7 +332,7 @@ example : turnSum 8 64 (reading (fun i => P lg (sq64 i))) = 16 := by
 /-- Rouché counts f's roots inside the square from g's, without finding them: two. -/
 example : lf.countP (fun r => winding 64 sq64 r = 8) = 2 := by
   rw [yield_zero_count_by_pointwise_closeness_within_quarter_turn (n := 64) (z := sq64) (lf := lf) (lg := lg) cached_sq64_sampled_finely_for_P_lf
-    cached_sq64_sampled_finely_for_P_lg cached_sq64_P_lf_on_leash_of_P_lg
+    cached_sq64_sampled_finely_for_P_lg cached_sq64_P_lf_to_P_lg_squared_gap_under_half
     cached_sq64_misses_roots_of_lf cached_sq64_misses_roots_of_lg
     cached_sq64_sampled_finely_round_roots_of_lf cached_sq64_sampled_finely_round_roots_of_lg
     cached_sq64_sampled_finely_for_partial_products_of_lf cached_sq64_sampled_finely_for_partial_products_of_lg

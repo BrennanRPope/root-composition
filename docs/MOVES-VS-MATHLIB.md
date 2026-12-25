@@ -40,14 +40,14 @@ Core Lean has no Mathlib, so a dropped move's lemma stays in the library as an o
 move" with Mathlib's name in its doc comment. Lemmas that carried a `yield_` or `is_` name (the names RCL keeps for
 moves) were renamed to plain descriptive names: `yield_fits` is gone (core Lean's `List.Nodup.length_le_of_subset`
 does it), and `yield_part_bound` → `sq_le_of_add_sq_eq`, `yield_part_bound_size` → `fst_sq_le_size2`,
-`yield_root_of_zero` → `root_of_P_eq_zero`, `yield_link_factor` → `link_stretch_dvd_aggregate_stretch`, `yield_off_seam` →
+`yield_root_of_zero` → `root_of_P_eq_zero`, `yield_link_factor` → `link_slope_dvd_aggregate_slope`, `yield_off_seam` →
 `not_dvd_of_dvd_succ`, `yield_lone_step_witness` → `exists_modEq_one_zero_of_coprime`, `yield_fills` →
 `perm_of_nodup_subset_of_length_le`, `yield_bases_ordered_like_powers` → `le_of_pow_succ_le_pow_succ`,
 `yield_bound_by_join` → `aggregate_bound_by_links` (and `_below`), `is_undo` → `circK_eq_zero_iff_view_as_affine_map_comp_eq_id`. Seven
 proofs written in moves changed, so no step calls a dropped move: pigeonhole and Euler's theorem (now core Lean's
 `List.Nodup.length_le_of_subset`), and the Chinese remainder theorem, infinitely many primes, Young's inequality,
 Gauss–Lucas and Cauchy–Schwarz in the plane (now the renamed ordinary lemmas). Lemmas with plain math names
-(`size2_cmul`, `stretch_climb`, `regroup`, `iter_add` and the like) kept their names; proofs and the kept yield_equal_aggregates_by_equal_affine_maps
+(`size2_cmul`, `slope_of_iterated_affine_map`, `regroup`, `iter_add` and the like) kept their names; proofs and the kept yield_equal_aggregates_by_equal_affine_maps
 tactic still call them as ordinary lemmas, as a Mathlib proof would call `Complex.normSq_mul` or `map_pow`. The dropped
 moves' entries in the table below keep their reasons as the record.
 

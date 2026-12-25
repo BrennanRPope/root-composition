@@ -13,7 +13,7 @@
   Lean is in git history.
 
   **The climb, in words.** Climb x p times on dial 1 (compose x with itself p times). The climb's stretch is (1 + x)ᵖ
-  (`stretch_climb`), and on the p-cube every middle layer is a multiple of p, so mod p only the two end corners are
+  (`slope_of_iterated_affine_map`), and on the p-cube every middle layer is a multiple of p, so mod p only the two end corners are
   left: the climb lands where the plain power xᵖ does. Then walk up the ones on dial 0 (a + 1 is a turned by 1):
   each step is one more climb, and the p-th power passes straight through it. On the helix with p steps a turn,
   with height ln n, the p-th power is a climb with no turning: aᵖ sits straight above a.
@@ -57,7 +57,7 @@ theorem yield_prime_divides_binomial_coefficient {p k N M : Nat} (hp : IsPrime p
     Formal: for p prime and x : Int, wpow 1 x p ≡ x^p (mod p).
 Mathlib: `add_pow_char`, `ZMod.pow_card`. -/
 theorem yield_equal_composition_power_and_power_mod_prime {p : Nat} (hp : IsPrime p) (x : Int) : MEq p (wpow 1 x p) (x ^ p) := by
-  have h : 1 + 1 * wpow 1 x p = (1 + 1 * x) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, stretch_climb]
+  have h : 1 + 1 * wpow 1 x p = (1 + 1 * x) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, slope_of_iterated_affine_map]
   obtain ⟨c, hc⟩ := CircleOp.Cube.frobenius hp x
   exact ⟨c, by simp only [Int.one_mul] at h; constructive_linarith⟩
 

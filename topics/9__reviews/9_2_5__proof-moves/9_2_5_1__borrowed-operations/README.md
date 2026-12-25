@@ -307,7 +307,7 @@ is exactly"; then "I can see it being useful to have versions of Morph that are 
 Morph that's more finite." All four are in `Lean_9_2_5_1__Animate.lean`, registered on page 9.2.5 with an example
 each, and on the try list (try_moves closes a slide goal and an unwrap goal by the new moves).
 
-- **slide** (`slide_by_stretch`, any commutative semiring): a ∘ b = b + a·(1 + k·b), b moved by a and scaled by b's
+- **slide** (`circK_eq_right_add_left_mul_slope`, any commutative semiring): a ∘ b = b + a·(1 + k·b), b moved by a and scaled by b's
   stretch. Its lerp form (`slide_to_wall`, any field, k ≠ 0): a ∘ b = b + (−k·a)·(−1/k − b), b slid toward the wall
   −1/k, the fraction −k·a of the way.
 - **zoom**, now **view as scaled** (`view_as_scaled`; renamed on review, Dec 12, 2026): if k′·s = k, then s·(a ∘ₖ b) = (s·a) ∘ₖ′ (s·b). The same fact as `dial_rescale` (5.5.2) and
@@ -337,7 +337,7 @@ at the start. It is not slices or samples at chosen times, and there is no perio
 
 The quarter-turn leash is the finite way of saying "stays off zero": a straight blend between two points less than a
 quarter turn apart, seen from zero, never passes through zero. The proof is one line of bookkeeping per point: Q's
-step equals P's step plus the change in the leash (`leash_step`, because four short steps add up to less than a full
+step equals P's step plus the change in the leash (`short_step_of_second_curve_eq_first_add_gap_change`, because four short steps add up to less than a full
 turn), and the changes in the leash cancel round a closed shape. So it is one global argument, not a case split.
 
 The continuous form is the finite form plus fine sampling: a blend that stays off zero stays at least some distance

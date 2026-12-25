@@ -1,0 +1,9 @@
+PASS M1 a mirror done twice gives everything back, N times over  one to four directions, eleven sets of weights, exact
+PASS M2 two mirrors make every part tick by the pull along every direction
+PASS M3 squares are kept
+PASS M4 one tick reaches one cell along one direction
+PASS M5 a strand stays with odds c^2/N and leaves along each direction with that direction's strength  from every set of directions
+PASS M6 along one direction two mirrors are the turn, step and turn back of 3.3.3.4.19, seen from the other side
+PASS M7 in a plane the front goes out round, at the root of the strength  strength 1/3 each. From a smooth hump, ticks 30 to 60: 0.600 cells a tick along a direction, 0.600 halfway between two; root of the strength 0.577. From a single cell: 0.0000 of the runs lie more than 5 cells past that front
+
+7/7 pass

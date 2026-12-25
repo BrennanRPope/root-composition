@@ -107,7 +107,7 @@ core-Lean proof to compare: core Lean has no complex numbers or continuity. Math
 ### 4. The geometric series
 
 (m − 1)·(1 + m + … + m^(n−1)) = m^n − 1. In moves the sum is the **read** of the **climb** of y = m·x + 1 (the element
-1 on dial m − 1, `geo_is_climb`), and the same climb's **stretch** is m^n (`wpow_lift`, **stretch_climb**). Reading
+1 on dial m − 1, `geo_is_climb`), and the same climb's **stretch** is m^n (`wpow_lift`, **slope_of_iterated_affine_map**). Reading
 one climb two ways is the proof (`geometric`). Plain: induction (`geometric_plain`).
 
 ### 5. Cauchy–Schwarz in the plane
@@ -143,14 +143,14 @@ counts as the record of the comparison.
 |---|---|---|---|---|---|---|
 | odd squares | picture | unwrap (telescope) | 3 | 2 | an induction | — |
 | Pythagoras | picture | split (turning keeps size) | 4 | 1 | coordinates make it the definition of length | the plain one is shorter; the moves add why the middle is a square |
-| fundamental theorem of algebra | picture | morph, unwrap; round 2 adds push (`fta_huge`); round 3 proves the leash's size form (`fta_leash`) | 3, with the analysis as hypotheses | none possible | `Complex.exists_root` (Liouville) | the continuous morph (needs real numbers) |
-| geometric series | standard | climb, stretch_climb, read | 5 | 2 | `geom_sum_mul` | longer by the climb's definition; it buys the meaning |
+| fundamental theorem of algebra | picture | morph, unwrap; round 2 adds push (`fta_huge`); round 3 proves the leash's size form (`polynomial_within_eighth_turn_of_leading_term`) | 3, with the analysis as hypotheses | none possible | `Complex.exists_root` (Liouville) | the continuous morph (needs real numbers) |
+| geometric series | standard | climb, slope_of_iterated_affine_map, read | 5 | 2 | `geom_sum_mul` | longer by the climb's definition; it buys the meaning |
 | Cauchy–Schwarz (plane) | standard | split, bend's relative turn; round 2 adds drop | 5, now 3 | 1 | `inner_mul_le_norm_mul_norm` | was **drop a part** (built); still 2 lines longer, spent unfolding the pair into its parts |
 | AM–GM (two numbers) | standard | none; round 2: discriminate | —, now 1 | 1 | `nlinarith [sq_nonneg (a - b)]` | was the **discriminant reading** (built as discriminate) |
 | √2 irrational | standard | none; round 2: descent | —, now 9 | 16 | `irrational_sqrt_two` | was **descent** (built) |
 | Rouché (dog on a leash) | standard | round 4: yield within 45, yield octants at most one apart by closeness within eighth turn (new), morph | 5, plus 73 for the reader, built once | not written (it would be the reader and morph again, unnamed) | not checked | the angle reader: **yield octants at most one apart by closeness within eighth turn** (new candidate, built) |
 | Rouché, counting zeros | standard | round 7: rot (to the first eighth), split's directions-add (`oct_mul`), yield winding number of product equal sum of winding numbers (new), unwrap (telescope), fold over the roots, yield winding number of constant loop equal zero, then round 4's `rouche` | 4 for Rouché itself; 11 for the argument principle; about 50 for the two new pieces, built once | not written | not checked | the step from turns to zeros: **yield winding number of product equal sum of winding numbers** (new candidate, built) |
-| Euler's identity | standard | round 8: lift, climb (split's stretch part, `stretch_climb`, and turns adding on dial 0), read the stretch (Bernoulli both ways), read the turn | 2 for the walk; 21 in its four reads, plus a 7-line helper | none (the old proof is on paper: about 35 lines of argument, 5 steps) | `Complex.tendsto_one_add_div_pow_exp` | the longest read, the stretch dying away, may be a move: **read a climb that dies away** (noted, not built) |
+| Euler's identity | standard | round 8: lift, climb (split's stretch part, `slope_of_iterated_affine_map`, and turns adding on dial 0), read the stretch (Bernoulli both ways), read the turn | 2 for the walk; 21 in its four reads, plus a 7-line helper | none (the old proof is on paper: about 35 lines of argument, 5 steps) | `Complex.tendsto_one_add_div_pow_exp` | the longest read, the stretch dying away, may be a move: **read a climb that dies away** (noted, not built) |
 | Brouwer (plane) | picture | round 5: split (`rim_inward`), blend (new), yield octants at most one apart by closeness within eighth turn, morph (as `rouche_frames`), yield winding number of constant loop equal zero (new) | 6 | not written (the same steps, unnamed) | not checked | the rim's 90° leash: **blend** (new candidate, built) |
 | Jensen's inequality | standard | round 6: yield bound by hull, inside yield bound by line (new) | 7, now 2 | 5 (`jensen_plain`) | `ConvexOn.map_sum_le` | the hull move with a slanted floor: **yield bound by line** (new candidate, built) |
 | Gauss–Lucas | standard | round 3: split (`log_deriv`), yield bound by hull, read | 20, plus 17 in its two move steps | not written (the same steps, unnamed) | not checked | the case "the critical point is a root": **yield root of zero** (new candidate) |
@@ -231,7 +231,7 @@ reading), about 30% is the new candidate yield root of zero, and the rest is boo
 zero). The textbook proof is a few lines because it divides by |w − r|² and assumes first that w is not a root; the
 moves' version weights by sizes instead, so the root case appears as N = 0 rather than being set aside.
 
-**The fundamental theorem's leash (`fta_leash`).** Picture first: on a big enough circle the top term zⁿ is so much
+**The fundamental theorem's leash (`polynomial_within_eighth_turn_of_leading_term`).** Picture first: on a big enough circle the top term zⁿ is so much
 larger than the rest of the polynomial that the polynomial's value is a short leash from zⁿ, and so can't get round
 zero on its own. Proved:
 
@@ -478,7 +478,7 @@ at distance about 1, turned by about θ, and at θ = π that is the far side of 
 
 1. **Lift** (`climbC`): one step is the point 1 + it, with t = θ/n. **Climb**: n steps, each a product.
 2. **The stretches multiply** (`euler_size`, 4 lines): split's stretch part (`size2_cmul`) at each step, carried
-   up the climb, and read as the climb of t² on dial 1 (`stretch_climb`): the squared size is (1 + t²)ⁿ.
+   up the climb, and read as the climb of t² on dial 1 (`slope_of_iterated_affine_map`): the squared size is (1 + t²)ⁿ.
 3. **The turns add** (`euler_turns_add`, 2 lines): on the helix the height is the climb of the one-step turn a on
    dial 0, which is n·a.
 4. **Read the stretch: it dies away** (`euler_stretch_dies`, 10 lines and a 7-line helper): Bernoulli both ways.
@@ -533,7 +533,7 @@ arithmetic on dial 0. The stretch read is the only new work.
 - Cauchy–Schwarz and AM–GM are the two-number (plane) cases over the fractions. Drop and discriminate are proved
   over the fractions (`discriminate_eq` over any commutative ring); descent is on the natural numbers.
 - `fta_huge` takes the leash from the pushed circle to the huge circle's image as a hypothesis, and push's
-  quarter-turn condition on every pushed step. Round 3's `fta_leash` proves the leash's size form (within 45° of zⁿ
+  quarter-turn condition on every pushed step. Round 3's `polynomial_within_eighth_turn_of_leading_term` proves the leash's size form (within 45° of zⁿ
   on a circle with 2(nS)² < R², R ≥ 1); the step from that to whole-number angle readings is not proved.
 - Gauss–Lucas (round 3) is over pairs of fractions, for a monic polynomial given by its list of roots, in
   half-plane form; the polynomial's coefficients do not appear. The fundamental theorem's leash takes the polynomial
