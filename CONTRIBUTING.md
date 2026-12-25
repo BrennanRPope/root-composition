@@ -314,6 +314,8 @@ A topic is one question, with its answer and its evidence, in one folder.
    from figure_save import save_small
    ```
 
+   A picture drawn with Pillow goes to the same saver as the image itself: `save_small(image, path)`.
+
    Don't copy the saver into a script; the check below fails on a copy. An older script that still calls
    `savefig` straight to a PNG moves onto the saver when it is next changed.
 

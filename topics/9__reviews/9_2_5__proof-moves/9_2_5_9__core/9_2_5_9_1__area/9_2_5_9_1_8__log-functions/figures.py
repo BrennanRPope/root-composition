@@ -2,7 +2,9 @@
 Run: python3 figures.py (writes figures/compaction.png, 256 colours). Needs Pillow only. The log is compacted and its totals worked out
 here first, by the code of checks.py, and nothing is drawn that was not worked out."""
 import contextlib, io, os
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from PIL import Image, ImageDraw, ImageFont
+from figure_save import save_small
 with contextlib.redirect_stdout(io.StringIO()):
     from checks import compact, layer_aggregates
 
@@ -91,4 +93,4 @@ for ox, entries, title in [(130, log, "the walk, with its there-and-backs"), (80
 R, U = 0, 1
 note = f"both, on dial 1:   right {totals[(R,)]}   ·   up {totals[(U,)]}   ·   right then up {totals[(R, U)]}   ·   up then right {totals[(U, R)]}   ·   right, up, right {totals[(R, U, R)]}   ·   and every other total"
 text(W / 2, 832, note, 20, "#1f8a5b", True)
-img.resize((W, H), Image.LANCZOS).quantize(256).save(os.path.join(here, "figures", "compaction.png"), optimize=True)
+save_small(img.resize((W, H), Image.LANCZOS), os.path.join(here, "figures", "compaction.png"))

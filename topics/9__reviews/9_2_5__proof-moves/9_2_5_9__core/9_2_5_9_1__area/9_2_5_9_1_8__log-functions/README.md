@@ -134,7 +134,8 @@ steps in general position (equal totals, equal compacted logs); the trade above;
 
 - **The shortest log when tips share lines.** Can every log be brought to its shortest by trades and cancellations alone, never growing on the way? A yes would
   give a full compaction for a reader who doesn't need the order.
-- **Swapping far-apart entries.** Mark each entry with its place, and ask which totals notice when two entries that no signal connects change places. This is the
+- **Swapping far-apart entries.** Mark each entry with its place, and ask which totals notice when two entries that no signal connects
+  (page [4.1.6](../../../../../4__gravity/4_1_6__causal-order/README.md)) change places. This is the
   partition question with a light cone for a key (see [the conjecture](../../../../../../docs/INTUITIONS.md#the-universe-as-a-distributed-system)).
 
 ## Sources
