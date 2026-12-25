@@ -174,7 +174,7 @@ theorem toN_sadd (a b : ℕ) : toN (N := N) (CircleOp.sadd a b) = sadd (toN a) (
   | zero => exact (sadd_zero _).symm
   | succ b ih => rw [toN_succ, sadd_succ, ← ih]; rfl
 
-/-- Counting carries the circle operation to the circle operation: `a ✳ b ↦ circ a b`. -/
+/-- Counting carries the circle operation on `ℕ` to the model's own: `a ✳ b ↦ circ a b`. -/
 theorem toN_circ (a b : ℕ) : toN (N := N) (a ✳ b) = circ (toN a) (toN b) := by
   induction b with
   | zero => rw [CircleOp.circ_zero]; exact (circ_zero _).symm

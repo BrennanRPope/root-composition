@@ -246,7 +246,7 @@ noncomputable instance instField : Field R where
   qsmul_def _ _ := rfl
 
 /-- The way back, in closed form: the circle inverse of `u` is `-u / (1 + u)`. -/
-theorem way_back_formula (u : R) (h : 1 + u ≠ 0) : circ u (circInv u) = 0 := by
+theorem way_back_formula (u : R) (h : 1 + u ≠ 0) : CircRing.circ u (circInv u) = 0 := by
   rw [← circleOp_eq_circ, circ_circInv u h]
 
 end CircField
