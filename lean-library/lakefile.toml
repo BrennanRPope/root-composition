@@ -23,7 +23,7 @@ moreLeanArgs = ["-Dlinter.extra=true", "-Dlinter.extra.unreachableTactic=true",
 name = "LibraryChecks"
 
 # The unit tests: worked values of the library's definitions, one file per library file, every file in the folder run.
-# A failing test is a build error. They hold no theorems and the library never imports them. docs/TESTS.md.
+# A failing test is a build error. They hold no theorems about the mathematics, and the library never imports them. docs/TESTS.md.
 [[lean_lib]]
 name = "FusedAlgebraTest"
 globs = ["FusedAlgebraTest.+"]

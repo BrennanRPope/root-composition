@@ -233,8 +233,10 @@ elab "#check_choice_free " root:ident : command => do
   No repeated facts (one proof per fact; decided Dec 14, 2026, checked since Dec 25, 2026). A theorem repeats an earlier one
   when it says the same thing: its whole statement is the earlier statement with its variables renamed or put in another
   order. The check looks in two places: at every library theorem that a proof cites, and at theorems whose statements are
-  exactly the same term. A special case is not a repeat (dial 2 where the earlier fact has any dial), and neither is the
-  same equation turned round.
+  exactly the same term. A special case is not a repeat: a variable fixed (dial 2 where the earlier fact has any dial), or two
+  variables made one. Neither is the same equation turned round. The same sentence with only more asked of it, a hypothesis
+  added or a narrower kind of number (any field where the earlier fact has any ring), is a repeat: the earlier fact can be
+  cited just as it is.
 
   The first library named is the one checked; the others are compared with it, so a physics theorem that repeats a math one
   is caught too. The build fails on a repeat, unless it is one of the older ones listed in the package's
@@ -243,7 +245,8 @@ elab "#check_choice_free " root:ident : command => do
 -/
 
 /-- Whether the theorem S, on its own, already says what the theorem T says: S's statement, with T's own variables put in for
-    S's, is T's statement. Definitions are not unfolded. -/
+    S's, one for one, is T's statement, and T has every hypothesis that S asks for. Abbreviations are
+    unfolded, other definitions are not. -/
 def saysTheSame (S T : Name) : MetaM Bool := Meta.withReducible do
   let s ← getConstInfo S
   let t ← getConstInfo T
@@ -251,22 +254,30 @@ def saysTheSame (S T : Name) : MetaM Bool := Meta.withReducible do
     let (holes, kinds, says) ← Meta.forallMetaTelescopeReducing
       (s.instantiateTypeLevelParams (← Meta.mkFreshLevelMVars s.levelParams.length))
     unless ← Meta.isDefEq says goal do return false
-    let mut used : Array Expr := #[]
+    let mut variables : List Expr := []
+    let mut hypotheses : List Expr := []
     for hole in holes, kind in kinds do
       if kind.isInstImplicit then continue
-      let value := (← instantiateMVars hole).eta
-      if value.isMVar then  -- a hypothesis of S: T has to have it as well
-        let wanted ← instantiateMVars (← Meta.inferType value)
-        unless ← vars.anyM (fun v => do Meta.isDefEq (← Meta.inferType v) wanted) do return false
-      else  -- a variable of S: it has to be one of T's own, each used once, or T is a special case
-        unless value.isFVar && !used.contains value do return false
-        used := used.push value
-    return true
+      if ← Meta.isProof hole then hypotheses := hole :: hypotheses else variables := hole :: variables
+    -- each variable of S has to be one of T's own, and no two of them the same one, or T is a special case
+    let renamed : MetaM Bool := do
+      let values ← variables.mapM fun v => return (← instantiateMVars v).eta
+      return values.all (·.isFVar) && values.eraseDups.length == values.length
+    -- T has every hypothesis of S. Matching one can settle a variable that only the hypotheses mention, so every way is tried
+    let rec granted : List Expr → MetaM Bool
+      | [] => renamed
+      | h :: rest => do
+        let wanted ← instantiateMVars (← Meta.inferType h)
+        vars.anyM fun v => do
+          let before ← saveState
+          if ← Meta.isDefEq (← Meta.inferType v) wanted <&&> granted rest then return true
+          before.restore; return false
+    granted hypotheses.reverse
 
 elab "#check_no_repeated_facts " roots:ident+ : command => do
   let roots := roots.map (·.getId)
   let env ← getEnv
-  -- every theorem with a source line, with its place: other packages first, then module by module, line by line
+  -- every theorem with a source line: its module and its line
   let mut place : Std.HashMap Name (Nat × Nat) := {}
   let mut mine : Array Name := #[]
   let mut byStatement : Std.HashMap Expr (Array Name) := {}
@@ -278,17 +289,36 @@ elab "#check_no_repeated_facts " roots:ident+ : command => do
       let some (.thmInfo t) := env.find? n | continue
       if ((privateToUserName? n).getD n).isInternalDetail then continue
       let some r ← liftCoreM (findDeclarationRanges? n) | continue
-      place := place.insert n (if own then i + 1 else 0, r.range.pos.line)
+      place := place.insert n (i, r.range.pos.line)
       byStatement := byStatement.insert t.type ((byStatement.getD t.type #[]).push n)
       if own then mine := mine.push n
-  let before (a b : Name) : Bool :=
-    match place[a]?, place[b]? with
-    | some (i, l), some (j, m) => i < j || (i == j && l < m)
-    | _, _ => false
+  -- what a module reaches through its imports
+  let imported (i : Nat) : Std.HashSet Name := Id.run do
+    let mut seen : Std.HashSet Name := {}
+    let mut next := #[i]
+    while h : next.size > 0 do
+      let j := next.back
+      next := next.pop
+      for m in env.header.moduleData[j]!.imports do
+        unless seen.contains m.module || !roots.any (·.isPrefixOf m.module) do
+          seen := seen.insert m.module
+          if let some j := env.getModuleIdx? m.module then next := next.push j
+    return seen
+  -- The first of several theorems with the same statement: the one that no other comes before, in another package, in an
+  -- imported file or higher up in the same one. Files that don't import each other go by name, not by the order they load in.
+  let firstOf (same : Array Name) : Option Name := do
+    let placed := same.filterMap fun n => place[n]?.map fun (i, line) => (n, i, line, env.header.moduleNames[i]!)
+    let earliest := placed.filter fun (_, i, line, m) =>
+      let reached := imported i
+      !placed.any fun (_, j, line', m') => reached.contains m' || (i == j && line' < line)
+        || (roots[0]!.isPrefixOf m && !roots[0]!.isPrefixOf m')
+    let (n, _) ← (earliest.qsort fun (_, _, _, a) (_, _, _, b) => a.lt b)[0]?
+    return n
   let mut repeats : Array (String × Name) := #[]
   for n in mine do
     let some (.thmInfo t) := env.find? n | continue
-    let mut first := (byStatement.getD t.type #[]).find? (before · n)
+    let same := byStatement.getD t.type #[]
+    let mut first := if same.size > 1 then (firstOf same).filter (· != n) else none
     if first.isNone then
       for s in t.value.getUsedConstants do
         if s != n && place.contains s then

@@ -18,5 +18,5 @@ open CircleOp Moves
 #guard differenceOnDial (2 : Fraction) 31 (InvertibleOnDial.ofSlopeNeZero 2 4 (by decide)) = 3
 #guard differenceOnDial (2 : Fraction) 4 (InvertibleOnDial.ofSlopeNeZero 2 31 (by decide)) = -3 / 7
 
--- The wall on dial 1 is −1. No whole number from −10 to 10 undoes it.
-#guard (List.range 21).all fun n => circK 1 (-1) ((n : Int) - 10) ≠ 0
+-- The wall on dial 1 is −1. Compose it with any whole number from −10 to 10 and it is still −1, so none of them undoes it.
+#guard (List.range 21).all fun n => circK 1 (-1) ((n : Int) - 10) = -1

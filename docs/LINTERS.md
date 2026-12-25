@@ -16,7 +16,12 @@ only statements that were the same term and never failed.
 - **When it fails,** it names both theorems. Drop the new one and cite the earlier fact in its place.
 - **Older repeats** are listed in each package's `tools/repeated_facts_known.txt`, so they don't fail. The lists only
   shrink: once a repeat is dropped, its line has to go too. What each one repeats is in `build/repeated-facts.tsv`.
-- **Not repeats:** a special case (dial 2 where the earlier fact has any dial) and the same equation turned round.
+- **Not repeats:** a special case, and the same equation turned round. A special case fixes a variable (dial 2 where the
+  earlier fact has any dial, or the whole numbers alone where it has any ring) or makes two variables one.
+- **Still repeats:** the same sentence with only more asked of it: a hypothesis added, or a narrower kind of number (any
+  field where the earlier fact has any ring). Nothing is fixed, so the earlier fact can be cited just as it is.
+- **Which one is earlier,** when neither cites the other: the one in the other package, in an imported file or higher up in
+  the same file. Between files that don't import each other, the one whose file name comes first.
 - **Not caught:** two proofs of one fact where neither cites the other and the statements are not the same term.
 
 Its own tests are in `lean-library/FusedAlgebraTest/LibraryChecks.lean`.

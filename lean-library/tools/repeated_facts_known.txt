@@ -9,13 +9,12 @@ CircleOp.OsgoodInverse.one_div_pos
 CircleOp.Toric.P2.inv_inv'
 CircleOp.Toric.P2.inv_ne
 ComplexAnalysis.affine_compose
-CubeSimplex.fold_either
-DialPointProcesses.fold_fermion
-DialPointProcesses.fold_scale
 FractionCore.cancel_pos
 FractionCore.div_le_of
 FractionCore.le_div_of
 GameTheory.kelly_stake
+MeasureProbability.lam_neg_one
+MeasureProbability.lam_scale
 Moves.Animate.view_as_scaled_one_number
 Moves.Euler.euler_turns_add
 Moves.Limits.GammaTForm.lt_le_trans
@@ -24,7 +23,7 @@ Moves.Limits.IntegralRules.rsum_append
 MultiplicativePeriodCurve.coeff_numeral_mul
 ShapeDependencies.addition_is_dial_zero
 ShapeDependencies.nodal_law_is_circ
-WholeNumberDial.fermat_quotient_composes_on_dial
+StatFused.union_misses
 ZoomDial.zoom_compose
 _private.FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs.0.NumberJobs.sq_nonneg'
 _private.FusedAlgebra.Topics.Lean_1_6_4__ChaosComposition.0.CircleOp.ChaosComposition.odd_ne_even
