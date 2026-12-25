@@ -8,7 +8,7 @@ This page shows which pieces of the theory the worked examples exercise, so a pi
 
 - **16 of 16 pieces** are exercised by at least one worked example (16 seen by the tracer, 0 only declared).
 - **40 columns** in the map: 11 gallery entries, 12 jet-solver steps, 39 Stewart side-by-side examples grouped into 7 chapters, 10 side-by-side rows in the teachers' note (98 checks traced in all).
-- **Claims (164 rows in docs/claims.csv):** 17 worked (every core piece they rest on has an example; 0 of them only through a declared piece), 0 partly, 0 with no worked example, and 147 that rest on more than the core pieces (bridges, shapes, time) and have no worked example among these.
+- **Claims (165 rows in docs/claims.csv):** 17 worked (every core piece they rest on has an example; 0 of them only through a declared piece), 0 partly, 0 with no worked example, and 148 that rest on more than the core pieces (bridges, shapes, time) and have no worked example among these.
 
 ![Heat map: pieces of the axioms down the side, worked examples across](coverage.svg)
 
@@ -18,7 +18,7 @@ This page shows which pieces of the theory the worked examples exercise, so a pi
 
 **Teachers' note rows with no runnable check behind them:** none; every row points to checks that run.
 
-**Claims no worked example reaches (147):** they rest on more than the core pieces (a bridge to physics, a shape, the time study), and none of the worked examples here runs through them. The biggest gap.
+**Claims no worked example reaches (148):** they rest on more than the core pieces (a bridge to physics, a shape, the time study), and none of the worked examples here runs through them. The biggest gap.
 
 - C09 (branch 9): At k = 1 the operation is Mathlib's PreQuasiregular multiplication, and an element of a commutative ring is …
 - C11 (branch 4): Two boosts in different directions leave a twist with tan(ω/2) = q(u × v)/(1 − q(u·v)), both parts coming …
@@ -167,6 +167,7 @@ This page shows which pieces of the theory the worked examples exercise, so a pi
 - C162 (branch 3): One tick for two strands: if a birth that two strands share is one tick of their record by both pulls at …
 - C163 (branch 3): Hands on a line of any length: compare each cell with one neighbour, and every tick of the clock-sync pull …
 - C164 (branch 3): Two mirrors: in any number of directions of space, the tick that syncs clocks is one mirror inside each cell …
+- C165 (branch 3): A hidden order gives the pull: a step that writes a clock's next value from its last two and its neighbours, …
 
 A gap is not a fault in the theory. It says where a worked example would add the most: a piece or claim that only proofs and unit tests touch, with nothing a reader can run through and watch.
 
@@ -406,6 +407,7 @@ A gap is not a fault in the theory. It says where a worked example would add the
 | C162 | beyond the core pieces | (none) |
 | C163 | beyond the core pieces | (none) |
 | C164 | beyond the core pieces | (none) |
+| C165 | beyond the core pieces | (none) |
 
 ## How it reads the examples
 
