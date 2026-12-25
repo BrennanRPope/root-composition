@@ -120,7 +120,7 @@ core Lean, no `sorry`.
 the j-element sub-lists, and `layers k l n` is e₁ + k·e₂ + … + k^(n−1)·eₙ.
 
 - `yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials`: every chain, of any length, is its layers. One theorem in place of one per length.
-- `stretch_aggregate`: the fusion step. The slope of a chain is the product of its slopes, 1 + k·(chain) = ∏(1 + k·aᵢ).
+- `aggregate_lift` (in the base file): the fusion step. The slope of a chain is the product of its slopes, 1 + k·(chain) = ∏(1 + k·aᵢ).
 - `groupBy_three`: the three-way expansion (`dial_three`, page 0.2.2) as the case n = 3.
 
 How it went: the proof goes one element at a time. Adding an element a to the front puts a into every layer, so
