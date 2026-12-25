@@ -47,6 +47,7 @@ import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
 import FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring
 import FusedAlgebra.Foundations.Lean_9_2_5__MovesNorm
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace Moves
 
@@ -214,9 +215,8 @@ theorem iter_add (f : Aff R) (m n : Nat) : Aff.iter f (m + n) = Aff.iter f m ⊚
 
 /-- **flatten**: climbs add. Climbing m steps and then n steps is climbing m + n: heights on the helix add.
     Not an RCL move: the move flatten was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `pow_add`; `Function.iterate_add`. -/
-theorem flatten (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by
-  apply yield_equal_numbers_by_equal_affine_maps
-  rw [yield_affine_map_of_composition_power_equal_iterated_affine_map, iter_add, view_as_affine_map_compose, yield_affine_map_of_composition_power_equal_iterated_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map]
+theorem flatten (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) :=
+  wpow_add_copies k a m n
 
 /-- A climb's slope is the slope to the n-th power (the classic `wpow_lift`, as climb then stretch).
     Not an RCL move: the move stretch_climb was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_pow`. -/

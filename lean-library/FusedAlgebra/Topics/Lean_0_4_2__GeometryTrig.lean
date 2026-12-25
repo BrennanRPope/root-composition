@@ -71,9 +71,9 @@ theorem fall_is_gnomon (n : Nat) : (n + 1) * (n + 1) = n * n + fall (n + 1) := b
 
 /-- so the distance fallen is the square of the time: d ∝ t² -/
 theorem fallen_square (n : Nat) : fallen n = n * n := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp only [fallen, fall]; rw [ih]; constructive_ring
+  have t := Moves.running_sum_telescopes 1 fallen (fun n => fall (n + 1)) (fun n => n * n) rfl (fun _ => rfl)
+    (fun n => by simp only [fall]; constructive_ring) n
+  simpa only [Nat.one_mul, Nat.mul_zero, Nat.zero_mul, Nat.add_zero] using t
 
 /-- the gnomon step is the circle operation's lift on Nat: (n ◯ n) + 1 = (n + 1)² -/
 theorem gnomon_lift (n : Nat) : circ n n + 1 = (n + 1) * (n + 1) := circ_lift' n n

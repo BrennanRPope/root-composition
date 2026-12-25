@@ -46,6 +46,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace PowersetDials
 
@@ -88,10 +89,8 @@ theorem sumL_map_append {α : Type} (f : α → R) (l m : List α) :
   rw [List.map_append, sumL_append]
 
 theorem sumL_map_mul {α : Type} (k : R) (f : α → R) (l : List α) :
-    sumL (l.map (fun a => k * f a)) = k * sumL (l.map f) := by
-  induction l with
-  | nil => simp only [List.map, sumL]; constructive_ring
-  | cons a l ih => simp only [List.map, sumL] at ih ⊢; rw [ih]; constructive_ring
+    sumL (l.map (fun a => k * f a)) = k * sumL (l.map f) :=
+  Moves.sumL_map_mul k f l
 
 theorem sumL_vecs_succ (n : Nat) (F : List Bool → R) :
     sumL ((vecs (n + 1)).map F)
@@ -99,16 +98,12 @@ theorem sumL_vecs_succ (n : Nat) (F : List Bool → R) :
   simp only [vecs, sumL_map_append, List.map_map]; rfl
 
 theorem sumL_map_zero {α : Type} (l : List α) :
-    sumL (l.map (fun _ => (0 : R))) = 0 := by
-  induction l with
-  | nil => rfl
-  | cons a l ih => simp only [List.map, sumL] at ih ⊢; rw [ih]; constructive_ring
+    sumL (l.map (fun _ => (0 : R))) = 0 :=
+  Moves.sumL_map_zero l
 
 theorem sumL_map_add {α : Type} (f g : α → R) (l : List α) :
-    sumL (l.map (fun a => f a + g a)) = sumL (l.map f) + sumL (l.map g) := by
-  induction l with
-  | nil => simp only [List.map, sumL]; constructive_ring
-  | cons a l ih => simp only [List.map, sumL] at ih ⊢; rw [ih]; constructive_ring
+    sumL (l.map (fun a => f a + g a)) = sumL (l.map f) + sumL (l.map g) :=
+  Moves.sumL_map_add f g l
 
 /-- **The count.** The dialled subsets of an n-element set add up to ∏(1 + tᵢ). -/
 theorem total_W (ts : List R) :
@@ -132,11 +127,9 @@ theorem total_W_chain (ts : List R) :
 /-- All dials equal: (1 + t)ⁿ. -/
 theorem total_uniform (t : R) (n : Nat) :
     prodL ((List.replicate n t).map (fun x => 1 + x)) = (1 + t) ^ n := by
-  induction n with
-  | zero => simp only [List.replicate, List.map, prodL]; rw [Semiring.pow_zero]
-  | succ n ih =>
-    simp only [List.replicate, List.map, prodL] at ih ⊢
-    rw [ih, Semiring.pow_succ]; constructive_ring
+  rw [show List.replicate n t = (List.range n).map fun _ => t by rw [List.map_const', List.length_range], List.map_map]
+  show prodL ((List.range n).map fun _ => 1 + t) = _
+  rw [List.map_const', List.length_range, Moves.prodL_replicate]
 
 end Semiring
 
@@ -443,11 +436,7 @@ theorem fermi_dirac (x : R) (k : Nat) :
   | zero => simp only [List.range_zero, List.map, prodL, Nat.pow_zero]; rw [Semiring.pow_succ, Semiring.pow_zero]; constructive_ring
   | succ k ih =>
     rw [List.range_succ, List.map_append]
-    have hp : ∀ (l m : List R), prodL (l ++ m) = prodL l * prodL m := by
-      intro l m; induction l with
-      | nil => simp only [List.nil_append, prodL]; constructive_ring
-      | cons a l ih2 => simp only [List.cons_append, prodL]; rw [ih2]; constructive_ring
-    rw [hp]; simp only [List.map, prodL]
+    rw [Moves.prodL_append]; simp only [List.map, prodL]
     have e : x ^ (2 ^ (k + 1)) = x ^ (2 ^ k) * x ^ (2 ^ k) := by
       rw [Nat.pow_succ, Nat.mul_two, OrderedFieldFacts.pow_add]
     rw [e]; constructive_arith
@@ -459,22 +448,20 @@ theorem fermi_dirac (x : R) (k : Nat) :
 theorem rational_factor (x : R) (m : Nat) :
     (1 - x) * (1 + 2 * sumL ((List.range m).map (fun k => x ^ (k + 1))))
       = 1 + x - 2 * x ^ (m + 1) := by
-  induction m with
-  | zero => simp only [List.range_zero, List.map, sumL]; rw [Semiring.pow_succ, Semiring.pow_zero]; constructive_ring
-  | succ m ih =>
-    rw [List.range_succ, List.map_append, sumL_append]
-    simp only [List.map, sumL]
-    have e : x ^ (m + 1 + 1) = x ^ (m + 1) * x := by rw [Semiring.pow_succ]
-    rw [e]; constructive_arith
+  have t := Moves.running_sum_telescopes (1 - x) (fun m => sumL ((List.range m).map fun k => x ^ (k + 1))) (fun n => x ^ (n + 1))
+    (fun n => -x ^ (n + 1)) rfl (fun n => by
+      show sumL ((List.range (n + 1)).map _) = _; rw [List.range_succ, List.map_append, sumL_append]; simp only [List.map, sumL]; constructive_ring)
+    (fun n => by rw [Semiring.pow_succ x (n + 1)]; constructive_ring) m
+  rw [Semiring.pow_succ, Semiring.pow_zero] at t
+  calc _ = 1 - x + 2 * ((1 - x) * sumL ((List.range m).map fun k => x ^ (k + 1)) + -(1 * x)) + 2 * x := by constructive_ring
+    _ = _ := by rw [t]; constructive_ring
 
 /-- **Integers: ℕ is an exact half of ℤ∖{0}.** Pair n with −n, both carrying the
     same dial: the total is the square of the naturals' total, so the naturals
     (a corner half) and the centre half have exactly the same total. -/
 theorem integers_square (ts : List R) :
-    prodL (ts.map (fun t => (1 + t) * (1 + t))) = prodL (ts.map (fun t => 1 + t)) * prodL (ts.map (fun t => 1 + t)) := by
-  induction ts with
-  | nil => simp only [List.map, prodL]; constructive_ring
-  | cons t ts ih => simp only [List.map, prodL]; rw [ih]; constructive_ring
+    prodL (ts.map (fun t => (1 + t) * (1 + t))) = prodL (ts.map (fun t => 1 + t)) * prodL (ts.map (fun t => 1 + t)) :=
+  Moves.prodL_map_mul _ _ ts
 
 end KnownSets
 

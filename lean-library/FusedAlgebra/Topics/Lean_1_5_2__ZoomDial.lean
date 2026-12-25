@@ -47,11 +47,9 @@ def words (l : List R) : Nat → List (List R)
 theorem sumL_flatMap_cons (l : List R) (G : List (List R)) :
     sumL ((l.flatMap (fun r => G.map (fun w => r :: w))).map prodL)
       = sumL l * sumL (G.map prodL) := by
-  induction l with
-  | nil => simp only [List.flatMap_nil, List.map_nil, sumL]; constructive_ring
-  | cons a l ih =>
-    rw [List.flatMap_cons, List.map_append, sumL_append, sumL_map_cons, ih]
-    simp only [sumL]; constructive_ring
+  rw [Moves.list_sum_eq_aggregate (fun l => sumL ((l.flatMap fun r => G.map fun w => r :: w).map prodL)) (fun r => r * sumL (G.map prodL))
+    rfl (fun a l => by rw [List.flatMap_cons, List.map_append, sumL_append, sumL_map_cons]) l, aggregate_zero_eq_sumL,
+    Moves.sumL_map_mul_right (fun r => r), List.map_id']
 
 /-- **Words weigh x(s)ⁿ.** The words of depth n, each weighing the product of
     its pieces, add up to (Σ pieces)ⁿ. -/
@@ -72,9 +70,11 @@ theorem wordPartial_eq_aggregate (x : R) (n : Nat) : wordPartial x n = (CircleOp
 
 /-- **All depths together are the k = −1 element:** (1 − x)·Σ_{j<n} xʲ = 1 − xⁿ. -/
 theorem word_series (x : R) (n : Nat) : (1 - x) * wordPartial x n = 1 - x ^ n := by
-  induction n with
-  | zero => simp only [wordPartial]; constructive_ring
-  | succ n ih => simp only [wordPartial]; rw [OrderedFieldFacts.pow_add x n 1]; constructive_arith
+  have t := Moves.running_sum_telescopes (1 - x) (wordPartial x) (fun n => x ^ n) (fun n => -x ^ n) rfl (fun _ => rfl)
+    (fun n => by rw [Semiring.pow_succ]; constructive_ring) n
+  rw [Semiring.pow_zero] at t
+  calc _ = (1 - x) * wordPartial x n + -1 + 1 := by constructive_ring
+    _ = _ := by rw [t]; constructive_ring
 
 /-- **At the wall every depth weighs 1:** if the pieces' weights add to 1, so do
     the words of every depth. -/
@@ -86,9 +86,9 @@ end Words
 
 /-- At the wall the partial sums are n: the series never settles. -/
 theorem wall_partial (n : Nat) : wordPartial (1 : Int) n = (n : Int) := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp only [wordPartial]; rw [ih, OrderedFieldFacts.one_pow]; constructive_linarith
+  have t := Moves.running_sum_telescopes 1 (wordPartial (1 : Int)) (fun n => 1 ^ n) (fun n => (n : Int)) rfl (fun _ => rfl)
+    (fun n => by rw [OrderedFieldFacts.one_pow, Int.natCast_succ]; constructive_ring) n
+  simpa only [Int.one_mul, Int.natCast_zero, Int.add_zero] using t
 
 /-! ## Dimension one half: the walls of the five half boxes -/
 

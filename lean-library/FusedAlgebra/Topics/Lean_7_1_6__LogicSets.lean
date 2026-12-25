@@ -149,9 +149,7 @@ theorem bits_closed_iff (k : Int) :
 
 /-- n trues folded with OR give 1: [n]_q at q = 0. -/
 theorem fold_or_trues (n : Nat) : wpow (-1 : Int) 1 (n + 1) = 1 := by
-  induction n with
-  | zero => simp [wpow, circK]
-  | succ n ih => simp only [wpow] at *; rw [ih]; unfold circK; constructive_linarith
+  rw [wpow_neg_one, show (1 : Int) - 1 = 0 from rfl, Semiring.pow_succ, Semiring.mul_zero]; rfl
 
 /-- n trues folded with XOR give n mod 2: [n]_q at q = −1. -/
 theorem fold_xor_trues (n : Nat) : wpow (-2 : Int) 1 n = (n % 2 : Nat) := by

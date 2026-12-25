@@ -205,16 +205,34 @@ def rsum (f : Nat → α) : Nat → α
     the ratio, folds to one minus the next power. Shape: each power x^k cut by (1 − x) leaves x^k − x^(k+1), and the
     pieces telescope. The one proof of this fact (`geom_mul` on page 7.1.1 reads it). -/
 theorem rsum_geometric (x : α) (m : Nat) : (1 - x) * rsum (fun k => x ^ k) m = 1 - x ^ m := by
-  induction m with
-  | zero => show (1 - x) * 0 = 1 - x ^ 0; rw [Lean.Grind.Semiring.pow_zero]; constructive_ring
-  | succ m ih =>
-    show (1 - x) * (rsum (fun k => x ^ k) m + x ^ m) = 1 - x ^ (m + 1)
-    rw [Lean.Grind.Semiring.pow_succ]; constructive_arith
+  have t := Moves.running_sum_telescopes (1 - x) (rsum fun k => x ^ k) (fun k => x ^ k) (fun n => -x ^ n) rfl (fun _ => rfl)
+    (fun n => by rw [Lean.Grind.Semiring.pow_succ]; constructive_ring) m
+  rw [Lean.Grind.Semiring.pow_zero] at t
+  calc _ = (1 - x) * rsum (fun k => x ^ k) m + -1 + 1 := by constructive_ring
+    _ = _ := by rw [t]; constructive_ring
 
 /-- A sum over 0, …, m − 1 is the aggregate of the same values on dial 0 (plain adding), so the moves on
     chains read sums. -/
 theorem aggregate_zero_range_eq_rsum (f : Nat → α) (m : Nat) : (chain 0 ((List.range m).map f)).aggregate = rsum f m :=
   (Moves.running_sum_eq_aggregate (rsum f) f rfl (fun _ => rfl) m).symm
+
+/-- **A running total is known from its start and its step**: whatever starts at 0 and grows by g n at step n is the sum of
+    g. So a closed form needs only its start and one step checked. Collapse on dial 0 (page 9.2.5.9). -/
+theorem eq_rsum (f g : Nat → α) (start : f 0 = 0) (link : ∀ n, f (n + 1) = f n + g n) (m : Nat) : f m = rsum g m :=
+  (Moves.running_sum_eq_aggregate f g start link m).trans (aggregate_zero_range_eq_rsum g m)
+
+/-- A map that keeps adding goes through a sum over 0, …, m − 1. -/
+theorem map_rsum {β : Type} [CommRing β] (f : α → β) (zero : f 0 = 0) (add : ∀ a b, f (a + b) = f a + f b) (g : Nat → α) (m : Nat) :
+    f (rsum g m) = rsum (fun k => f (g k)) m :=
+  eq_rsum (fun m => f (rsum g m)) (fun k => f (g k)) zero (fun n => add (rsum g n) (g n)) m
+
+/-- What every term has, and adding keeps, the sum has: carry on dial 0 (page 9.2.5.9). -/
+theorem rsum_property (P : α → Prop) (zero : P 0) (add : ∀ a b, P a → P b → P (a + b)) (g : Nat → α) (m : Nat)
+    (h : ∀ k, k < m → P (g k)) : P (rsum g m) := by
+  rw [← aggregate_zero_range_eq_rsum]
+  refine Moves.aggregate_property_of_any_operation P zero (fun a b ha hb => ?_) _ fun x hx => ?_
+  · rw [circK_weight_zero]; exact add a b ha hb
+  · obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hx; exact h k (List.mem_range.mp hk)
 
 /-- **Termwise bounds add up, for any notion of not negative**: if g k − f k is not negative for every k < m, so is
     Σ g − Σ f. This is yield aggregate bound by stepwise bound at dial 0, read on sums (`aggregate_zero_range_eq_rsum`); the
@@ -242,36 +260,40 @@ theorem rsum_mul (c : α) (f : Nat → α) (m : Nat) : rsum (fun k => c * f k) m
   rw [List.map_map, aggregate_zero_range_eq_rsum] at e
   exact (e.trans (aggregate_zero_range_eq_rsum _ m)).symm
 
-theorem rsum_shift (f : Nat → α) : ∀ m, rsum f (m + 1) = f 0 + rsum (fun k => f (k + 1)) m
-  | 0 => by show (0 : α) + f 0 = f 0 + 0; constructive_ring
-  | m + 1 => by
-    rw [rsum, rsum_shift f m]
-    show f 0 + rsum (fun k => f (k + 1)) m + f (m + 1) = f 0 + (rsum (fun k => f (k + 1)) m + f (m + 1))
-    constructive_ring
+theorem rsum_shift (f : Nat → α) : ∀ m, rsum f (m + 1) = f 0 + rsum (fun k => f (k + 1)) m := by
+  intro m
+  rw [← aggregate_zero_range_eq_rsum, List.range_succ_eq_map, List.map_cons, List.map_map, aggregate_cons, circK_weight_zero,
+    ← aggregate_zero_range_eq_rsum]; rfl
 
 /-! ## Finite sums: swap, match, single point (any commutative ring) -/
 
-theorem rsum_congr {f g : Nat → α} : ∀ m, (∀ k, k < m → f k = g k) → rsum f m = rsum g m
-  | 0, _ => rfl
-  | m + 1, h => by simp only [rsum]; rw [rsum_congr m (fun k hk => h k (by constructive_linarith)), h m (by constructive_linarith)]
+theorem rsum_congr {f g : Nat → α} : ∀ m, (∀ k, k < m → f k = g k) → rsum f m = rsum g m := by
+  intro m h
+  rw [← aggregate_zero_range_eq_rsum, ← aggregate_zero_range_eq_rsum]
+  exact Moves.aggregate_map_congr 0 fun k hk => h k (List.mem_range.mp hk)
 
 theorem rsum_zero (m : Nat) : rsum (fun _ => (0 : α)) m = 0 :=
   (aggregate_zero_range_eq_rsum _ m).symm.trans (Moves.LevelSets.aggregate_map_zero 0 (List.range m))
 
+/-- The same number m times: m · c. -/
+theorem rsum_of_constant (c : α) (m : Nat) : rsum (fun _ => c) m = (m : α) * c :=
+  (eq_rsum (fun m => (m : α) * c) _ (by show ((0 : Nat) : α) * c = 0; rw [Semiring.natCast_zero, Semiring.zero_mul])
+    (fun n => by show ((n + 1 : Nat) : α) * c = _; rw [Semiring.natCast_succ]; constructive_ring) m).symm
+
 /-- Sums of sums can be taken in either order. -/
 theorem rsum_swap (F : Nat → Nat → α) (N : Nat) :
-    ∀ M, rsum (fun i => rsum (fun j => F i j) N) M = rsum (fun j => rsum (fun i => F i j) M) N
-  | 0 => by simp only [rsum]; rw [rsum_zero]
-  | M + 1 => by
-    simp only [rsum]; rw [rsum_swap F N M, ← rsum_add]
+    ∀ M, rsum (fun i => rsum (fun j => F i j) N) M = rsum (fun j => rsum (fun i => F i j) M) N := by
+  intro M
+  exact (eq_rsum (fun M => rsum (fun j => rsum (fun i => F i j) M) N) _ (rsum_zero N) (fun M => rsum_add _ _ N) M).symm
 
 theorem rsum_mul_right (c : α) (f : Nat → α) (m : Nat) : rsum (fun k => f k * c) m = rsum f m * c := by
   have := rsum_mul c f m
   rw [show (fun k => f k * c) = (fun k => c * f k) by funext k; (first | constructive_ring | constructive_linarith), this]; (first | constructive_ring | constructive_linarith)
 
-theorem rsum_sub (f g : Nat → α) : ∀ m, rsum (fun k => f k - g k) m = rsum f m - rsum g m
-  | 0 => by simp only [rsum]; constructive_ring
-  | m + 1 => by simp only [rsum]; rw [rsum_sub f g m]; (first | constructive_ring | constructive_linarith)
+theorem rsum_sub (f g : Nat → α) : ∀ m, rsum (fun k => f k - g k) m = rsum f m - rsum g m := by
+  intro m
+  rw [show (fun k => f k - g k) = fun k => f k + -1 * g k from funext fun k => by constructive_ring, rsum_add, rsum_mul]
+  constructive_ring
 
 /-- **Telescope**: the steps of g add up to g's whole rise. Formal: Σ_{k < m} (g (k+1) − g k) = g m − g 0. Plain
     words: walking a staircase step by step climbs exactly from its first stair to its last. Shape: the inner stairs
@@ -302,27 +324,26 @@ theorem _root_.Moves.Limits.NonnegPart.rise_le_of_step_le (P : Moves.Limits.Nonn
   have b := P.rsum_le (fun k => x (k + 1) - x k) (fun k => y (k + 1) - y k) m h
   rwa [rsum_telescope, rsum_telescope] at b
 
+/-- **Cut a sum in two**: the first m terms, then the next n. Regroup on dial 0 (page 9.2.5.9). -/
+theorem rsum_cut (f : Nat → α) (m n : Nat) : rsum f (m + n) = rsum f m + rsum (fun k => f (m + k)) n := by
+  simp only [← aggregate_zero_range_eq_rsum]
+  rw [List.range_add, List.map_append, List.map_map, Moves.aggregate_zero_append]; rfl
+
 /-- A sum with one live term: Σ_{s<M} [k = s]·c is c when k < M, else 0. -/
-theorem rsum_single (k : Nat) (c : α) : ∀ M, rsum (fun s => if k = s then c else 0) M = if k < M then c else 0
-  | 0 => by simp only [rsum]; rw [ite_eq_right (Nat.not_lt_zero k)]
-  | M + 1 => by
-    simp only [rsum]; rw [rsum_single k c M]
-    by_cases h : k = M
-    · subst h; rw [ite_eq_right (Nat.lt_irrefl k), ite_eq_left rfl, ite_eq_left (Nat.lt_succ_self k)]; constructive_ring
-    · by_cases h' : k < M
-      · rw [ite_eq_left h', ite_eq_right h, ite_eq_left (Nat.lt_succ_of_lt h')]; constructive_ring
-      · rw [ite_eq_right h', ite_eq_right h, ite_eq_right (fun e => (Nat.lt_or_eq_of_le (Nat.le_of_lt_succ e)).elim h' h)]
-        constructive_ring
+theorem rsum_single (k : Nat) (c : α) : ∀ M, rsum (fun s => if k = s then c else 0) M = if k < M then c else 0 := by
+  intro M
+  refine (eq_rsum (fun M => if k < M then c else 0) _ (ite_eq_right (Nat.not_lt_zero k)) (fun M => ?_) M).symm
+  show (if k < M + 1 then c else 0) = (if k < M then c else 0) + if k = M then c else 0
+  rcases Nat.lt_trichotomy k M with h | h | h
+  · rw [ite_eq_left (Nat.lt_succ_of_lt h), ite_eq_left h, ite_eq_right (Nat.ne_of_lt h)]; constructive_ring
+  · rw [h, ite_eq_left (Nat.lt_succ_self M), ite_eq_right (Nat.lt_irrefl M), ite_eq_left rfl]; constructive_ring
+  · rw [ite_eq_right (Nat.not_lt_of_le h), ite_eq_right (Nat.lt_asymm h), ite_eq_right (Nat.ne_of_gt h)]; constructive_ring
 
 /-- Terms past L are zero, so summing further changes nothing. -/
-theorem rsum_stable (f : Nat → α) (L : Nat) (hz : ∀ k, L ≤ k → f k = 0) : ∀ M, L ≤ M → rsum f M = rsum f L
-  | 0, h => by have : L = 0 := by constructive_linarith
-               subst this; rfl
-  | M + 1, h => by
-    rcases Nat.lt_or_ge M L with h' | h'
-    · have : L = M + 1 := by constructive_linarith
-      subst this; rfl
-    · simp only [rsum]; rw [rsum_stable f L hz M h', hz M h']; (first | constructive_ring | constructive_linarith)
+theorem rsum_stable (f : Nat → α) (L : Nat) (hz : ∀ k, L ≤ k → f k = 0) : ∀ M, L ≤ M → rsum f M = rsum f L := by
+  intro M h
+  obtain ⟨d, rfl⟩ := Nat.le.dest h
+  rw [rsum_cut, rsum_congr d fun k _ => hz (L + k) (Nat.le_add_right L k), rsum_zero]; constructive_ring
 
 
 /-! ## The cube's corners, weighted -/
@@ -382,16 +403,10 @@ theorem rsum_nonneg (f : Nat → α) (m : Nat) (h : ∀ k, k < m → 0 ≤ f k) 
 /-- More nonnegative terms, bigger sum. -/
 theorem rsum_mono (f : Nat → α) (hf : ∀ k, 0 ≤ f k) {m m' : Nat} (h : m ≤ m') :
     rsum f m ≤ rsum f m' := by
-  induction m' with
-  | zero => have : m = 0 := by constructive_linarith
-            subst this; exact OrderedFieldFacts.le_refl
-  | succ m' ih =>
-    rcases Nat.lt_or_ge m (m' + 1) with hm | hm
-    · have := ih (by constructive_linarith); have := hf m'
-      show rsum f m ≤ rsum f m' + f m'
-      constructive_linarith
-    · have : m = m' + 1 := by constructive_linarith
-      subst this; exact OrderedFieldFacts.le_refl
+  obtain ⟨d, rfl⟩ := Nat.le.dest h
+  have tail := rsum_property (fun a : α => 0 ≤ a) OrderedFieldFacts.le_refl (fun _ _ => OrderedFieldFacts.add_nonneg)
+    (fun k => f (m + k)) d fun k _ => hf (m + k)
+  rw [rsum_cut]; constructive_linarith
 
 /-! ## Helpers on the fractions -/
 

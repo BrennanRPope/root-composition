@@ -157,11 +157,12 @@ theorem atRateSum_within : ∀ K : Nat, BoundedBy (fun z => atRateSum z K) (-1) 
 
 
 /-- The closed form: (2 + 2z² + … + 2z^(2K−2)) · (1 − z²) = 2 (1 − z^(2K)). -/
-theorem atRateSum_mul (z : 𝕜) : ∀ K : Nat, atRateSum z K * (1 - z * z) = 2 * (1 - (z * z) ^ K)
-  | 0 => by simp only [atRateSum, OrderedFieldFacts.pow_zero]; constructive_ring
-  | K + 1 => by
-    have ih := atRateSum_mul z K
-    simp only [atRateSum]; rw [view_as_power_with_one_factor_split_off]; constructive_linarith
+theorem atRateSum_mul (z : 𝕜) : ∀ K : Nat, atRateSum z K * (1 - z * z) = 2 * (1 - (z * z) ^ K) := fun K => by
+  have t := running_sum_telescopes (1 - z * z) (atRateSum z) (fun n => 2 * (z * z) ^ n) (fun n => -(2 * (z * z) ^ n)) rfl (fun _ => rfl)
+    (fun n => by rw [view_as_power_with_one_factor_split_off]; constructive_ring) K
+  rw [OrderedFieldFacts.pow_zero] at t
+  calc _ = (1 - z * z) * atRateSum z K + -(2 * 1) + 2 := by constructive_ring
+    _ = _ := by rw [t]; constructive_ring
 
 /-! ## z = (x − 1)/(x + 1) as a curve in x -/
 

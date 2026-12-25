@@ -210,14 +210,24 @@ theorem two_mul_le_expStart (x : α) : 2 * x ≤ (expStart x : α) := by
   rw [OrderedFieldFacts.natCast_add, ← Semiring.ofNat_eq_natCast (n := 2)]
   constructive_linarith
 
-theorem expTerm_nonneg {x : α} (hx : 0 ≤ x) : ∀ k, 0 ≤ expTerm x k
-  | 0 => OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one
-  | k + 1 => by
-    have ih := expTerm_nonneg hx k
-    have hk : (0 : α) < (k : α) + 1 := by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k); constructive_linarith
-    have hw := inv_nonneg_of_pos hk
-    simp only [expTerm]
-    exact yield_product_keeps_sign_above_zero .weak ih (yield_product_keeps_sign_above_zero .weak hx hw)
+/-- The k-th term is a product of k factors, x/1 · x/2 ⋯ x/k. -/
+theorem expTerm_eq_prodL (x : α) (k : Nat) : expTerm x k = CircleOp.prodL ((List.range k).map fun i : Nat => x * ((i : α) + 1)⁻¹) :=
+  Moves.running_product_eq_prodL (expTerm x) _ rfl (fun _ => rfl) k
+
+/-- **A factor in x comes out of the k-th term as its k-th power**: (c·x)ᵏ/k! = (cᵏ/k!)·xᵏ. The products are taken factor by
+    factor. Settings: x = −1 is the sign rule, c = 1 reads the term as a power over a factorial. -/
+theorem expTerm_of_product (c x : α) (k : Nat) : expTerm (c * x) k = expTerm c k * x ^ k := by
+  have powers : x ^ k = CircleOp.prodL ((List.range k).map fun _ => x) := by
+    rw [List.map_const', List.length_range, Moves.prodL_replicate]
+  rw [expTerm_eq_prodL, expTerm_eq_prodL, powers, ← Moves.prodL_map_mul]
+  exact congrArg CircleOp.prodL (List.map_congr_left fun i _ => by constructive_ring)
+
+theorem expTerm_nonneg {x : α} (hx : 0 ≤ x) : ∀ k, 0 ≤ expTerm x k := fun k => by
+  rw [expTerm_eq_prodL]
+  refine Moves.prodL_property (fun a : α => 0 ≤ a) (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) (fun _ _ => OrderedFieldFacts.mul_nonneg) _ fun y hy => ?_
+  obtain ⟨k, _, rfl⟩ := List.mem_map.mp hy
+  have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k)
+  exact yield_product_keeps_sign_above_zero .weak hx (inv_nonneg_of_pos (by constructive_linarith))
 
 /-- Past the start, each term is at most half the one before. -/
 theorem expTerm_half {x : α} (hx : 0 ≤ x) {k : Nat} (hk : expStart x ≤ k) :
@@ -467,15 +477,13 @@ def cosTerm (t : α) : Nat → α
 /-- Where cos's sizes start halving: a whole number at least t². -/
 def cosStart (t : α) : Nat := OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (t * t)
 
-theorem cosTerm_nonneg (t : α) : ∀ k, 0 ≤ cosTerm t k
-  | 0 => OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one
-  | k + 1 => by
-    have ih := cosTerm_nonneg t k
-    have hk : (0 : α) < (2 * (k : α) + 1) * (2 * (k : α) + 2) := by
-      have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k)
-      exact yield_product_keeps_sign_above_zero .strict (by constructive_linarith) (by constructive_linarith)
-    simp only [cosTerm]
-    exact yield_product_keeps_sign_above_zero .weak ih (yield_product_keeps_sign_above_zero .weak (Moves.Missing.sq_nonneg t) (inv_nonneg_of_pos hk))
+theorem cosTerm_nonneg (t : α) : ∀ k, 0 ≤ cosTerm t k := fun k => by
+  rw [Moves.running_product_eq_prodL (cosTerm t) _ rfl (fun _ => rfl) k]
+  refine Moves.prodL_property (fun a : α => 0 ≤ a) (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) (fun _ _ => OrderedFieldFacts.mul_nonneg) _ fun y hy => ?_
+  obtain ⟨k, _, rfl⟩ := List.mem_map.mp hy
+  have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k)
+  exact yield_product_keeps_sign_above_zero .weak (Moves.Missing.sq_nonneg t) (inv_nonneg_of_pos
+    (yield_product_keeps_sign_above_zero .strict (by constructive_linarith) (by constructive_linarith)))
 
 /-- Once 2k + 1 ≥ t², each size is at most half the one before. -/
 theorem cosTerm_half (t : α) {k : Nat} (hk : t * t ≤ 2 * (k : α) + 1) :

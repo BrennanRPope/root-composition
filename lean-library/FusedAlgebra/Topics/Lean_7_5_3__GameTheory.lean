@@ -38,8 +38,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-! The composite x₁ ◯ₖ x₂ ◯ₖ … ◯ₖ xₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file). -/
 
 theorem dfold_lift (k : R) (l : List R) :
-    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) :=
-  (Moves.Borrowed.stretch_aggregate k l).trans (aggregate_mul_eq_prodL _)
+    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) := aggregate_lift k l
 
 theorem dfold_append (k : R) (S T : List R) :
     (chain k (S ++ T)).aggregate = circK k (chain k S).aggregate (chain k T).aggregate := Moves.Borrowed.aggregate_append k S T

@@ -55,10 +55,8 @@ theorem step_formula (q : Moves.Fraction) (h : q ≠ 1) : (q / (1 - q) - 1) * (1
 theorem half_is_identity : (1/2 : Moves.Fraction) / (1 - 1/2) - 1 = 0 := by decide +kernel
 
 /-- Powers of the identity do nothing: at q = 1/2 waiting more blocks buys no security. -/
-theorem depth_useless (n : Nat) : wpow 1 0 n = 0 := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [wpow, ih, circK_zero]
+theorem depth_useless (n : Nat) : wpow 1 0 n = 0 :=
+  Moves.wpow_of_zero 1 n
 
 /-- Catch-up probability as a circle power, checked exactly for q = 1/4, z = 6:
     r = 1/3, a = −2/3, and 1 + a^(◯6) = (1/3)^6. -/

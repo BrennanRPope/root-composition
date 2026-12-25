@@ -267,9 +267,8 @@ def sgn : List β → Moves.Fraction
   | _ :: l => -(sgn l)
 
 theorem prodL_neg_sgn (g : List Moves.Fraction) : prodL (g.map (fun x => -x)) = sgn g * prodL g := by
-  induction g with
-  | nil => simp only [List.map, prodL, sgn]; constructive_ring
-  | cons a g ih => simp only [List.map, prodL, sgn]; rw [ih]; constructive_ring
+  rw [Moves.list_product_eq_prodL sgn (fun _ => -1) rfl (fun _ g => by simp only [sgn]; constructive_ring) g,
+    show (fun x : Moves.Fraction => -x) = fun x => -1 * x from funext fun x => by constructive_ring, Moves.prodL_map_mul, List.map_id']
 
 theorem union_corners (l : List Moves.Fraction) :
     1 - (chain (-1) l).aggregate = sumL ((groups l).map (fun g => sgn g * prodL g)) := by

@@ -49,11 +49,11 @@ def layers (k : R) (l : List R) : Nat → R
   | 0 => 0
   | n + 1 => layers k l n + k ^ n * esymm l (n + 1)
 
-/-- The slope of a chain's aggregate is the product of the slopes of its links: the map setting of yield aggregate relation by
-    stepwise relation (page 9.2.5.9), for the map a ↦ 1 + k·a, which turns composing into multiplying. -/
+/-- The slope of a chain's aggregate is the product of the slopes of its links: `CircleOp.aggregate_lift`, with the
+    product written as a fold. -/
 theorem stretch_aggregate (k : R) (l : List R) :
     1 + k * (chain k l).aggregate = (l.map (fun a => 1 + k * a)).foldr (· * ·) 1 :=
-  map_aggregate (fun a => 1 + k * a) (by constructive_ring) (circK_lift k) l
+  (aggregate_lift k l).trans (aggregate_mul_eq_prodL _).symm
 
 /-- No sub-list is longer than the list. -/
 theorem esymm_of_lt : ∀ (l : List R) (j : Nat), l.length < j → esymm l j = 0

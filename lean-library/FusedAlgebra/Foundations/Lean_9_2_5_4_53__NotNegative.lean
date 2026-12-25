@@ -107,11 +107,8 @@ def ofConstructiveReals {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrde
 open Moves.Limits.BracketConstructiveReals in
 /-- A sum of fractions, glued: Σ ofQ (g k) = ofQ (Σ g k). -/
 theorem ofQ_rsum {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-    [DecidableLE α] (g : Nat → α) : ∀ N, E.rsum (fun k => BracketConstructiveReal.ofQ (g k)) N = BracketConstructiveReal.ofQ (E.rsum g N)
-  | 0 => rfl
-  | N + 1 => by
-    show E.rsum _ N + _ = BracketConstructiveReal.ofQ (E.rsum g N + g N)
-    rw [ofQ_rsum g N, BracketConstructiveReal.ofQ_add]
+    [DecidableLE α] (g : Nat → α) : ∀ N, E.rsum (fun k => BracketConstructiveReal.ofQ (g k)) N = BracketConstructiveReal.ofQ (E.rsum g N) := fun N =>
+  (E.map_rsum BracketConstructiveReal.ofQ rfl (fun a b => (BracketConstructiveReal.ofQ_add a b)) g N).symm
 
 open Moves.Limits.Bracket Moves.Limits.BracketConstructiveReals in
 /-- **A bracket inequality, read as not negative**: x ≤ y between bracket numbers says exactly that y − x is not

@@ -11,6 +11,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace DarkSector
 
@@ -24,10 +25,8 @@ Blueshifts (negative z) are covered by `redshifts_fuse` on the general-relativit
 proved over every rational. -/
 theorem redshift_compose (z₁ z₂ : Nat) : (1 + z₁) * (1 + z₂) = 1 + circ z₁ z₂ := (circ_lift z₁ z₂).symm
 /-- n equal stretches: (1+z)^n = 1 + (z ◯ z ◯ … ◯ z). -/
-theorem redshift_power (z n : Nat) : (1 + z) ^ n = 1 + mpow z n := by
-  induction n with
-  | zero => simp [mpow]
-  | succ n ih => rw [Nat.pow_succ, ih, mpow]; unfold circ; constructive_ring
+theorem redshift_power (z n : Nat) : (1 + z) ^ n = 1 + mpow z n :=
+  (mpow_lift z n).symm
 /-! ## 2. Matter dilutes as the circle-operation cube of redshift
 (1+z)³ = 1 + 3z + 3z² + z³ : unit cube, three slabs, three bars, one small cube (Pascal layers 1,3,3,1). -/
 theorem cube_layers (z : Nat) : (1 + z) ^ 3 = 1 + 3 * z + 3 * z ^ 2 + z ^ 3 := by constructive_ring
@@ -46,9 +45,9 @@ theorem circ_growth_is_exponential (A : Nat → Nat) (hA : ∀ t s, A (t + s) = 
   have h0 : A 0 = 0 := by
     have := hA 0 0; simp [circ] at this; constructive_linarith
   intro t
-  induction t with
-  | zero => simp [h0]
-  | succ n ih => rw [hA n 1, circ_lift', ih, Nat.pow_succ]
+  have s := Moves.slope_after_repeated_step (k := 1) (h := A 1) A (fun n => (hA n 1).trans (circK_one _ _).symm) t
+  rw [h0] at s
+  simpa only [Nat.one_mul, Nat.mul_zero, Nat.zero_add, Nat.add_comm 1] using s
 
 /-! ## 4. No-go one rung up
 Expansion cannot compose at the fused-exponent rung.  If growth over t+s were fexp (A t) (A s), in either order,
@@ -71,11 +70,11 @@ theorem pow_growth_trivial (a : Nat → Nat) (h0 : a 0 = 1) (ha : ∀ t s, a (t 
 Combining non-negative pulls by the circle operation never gives less than their sum, and the extra is exactly the
 product: a corner rectangle a·b.  For many pieces the extra only grows. -/
 theorem circ_ge_add (a b : Nat) : a + b ≤ circ a b := by unfold circ; constructive_linarith
-theorem foldCirc_ge_sum : ∀ l : List Nat, l.sum ≤ foldCirc l
-  | [] => by simp [foldCirc]
-  | x :: xs => by
-      have ih := foldCirc_ge_sum xs
-      simp only [List.sum_cons, foldCirc]; unfold circ; constructive_linarith
+theorem foldCirc_ge_sum : ∀ l : List Nat, l.sum ≤ foldCirc l := by
+  intro l
+  have c := (⟨fun s t => s ≤ t, Nat.le_refl 0, fun h h' => by rw [circK_one]; unfold circ; exact Nat.le_add_right_of_le (Nat.add_le_add h h')⟩ :
+    Moves.CompositionCompatibleRelation (· + ·) (0 : Nat) (circK 1) 0).fold (fun x => x) (fun x => x) l fun _ _ => Nat.le_refl _
+  rw [List.map_id', aggregate_one_eq_foldCirc] at c; exact c
 /-- The corner is at most a quarter of the square on the sum:  4ab ≤ (a+b)².
 In units of the scale s, the extra pull relative to the plain sum is at most (a+b)/4 of it, so it fades as
 the fields weaken.  Dark matter shows up in exactly the opposite place: where fields are weakest. -/

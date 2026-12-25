@@ -138,26 +138,9 @@ def faceValue {ι : Type} (axes : List ι) (normal x : ι → K) : K := sumL (ax
     has its centre of mass at the centre. -/
 theorem sum_faceValue_eq_zero {ι : Type} (axes : List ι) (normals : List (ι → K)) (x : ι → K)
     (h : ∀ j, sumL (normals.map fun N => N j) = 0) : sumL (normals.map fun N => faceValue axes N x) = 0 := by
-  have swap : ∀ axes : List ι, sumL (normals.map fun N => faceValue axes N x) =
-      sumL (axes.map fun j => sumL (normals.map fun N => N j) * x j) := by
-    intro axes; induction axes with
-    | nil =>
-      show sumL (normals.map fun _ => (0 : K)) = 0
-      clear h; induction normals with
-      | nil => rfl
-      | cons N l ih => show 0 + sumL (l.map _) = 0; rw [ih]; constructive_ring
-    | cons j axes ih =>
-      show _ = sumL (normals.map fun N => N j) * x j + sumL (axes.map _)
-      rw [← ih]; clear ih h
-      induction normals with
-      | nil => show (0 : K) = 0 * _ + 0; constructive_ring
-      | cons N l ih =>
-        show N j * x j + faceValue axes N x + sumL (l.map _) = (N j + sumL (l.map _)) * x j + (faceValue axes N x + sumL (l.map _))
-        rw [ih]; constructive_ring
-  rw [swap]
-  induction axes with
-  | nil => rfl
-  | cons j axes ih => show sumL (normals.map _) * x j + sumL (axes.map _) = 0; rw [h, ih]; constructive_ring
+  show sumL (normals.map fun N => sumL (axes.map fun j => N j * x j)) = 0
+  rw [Moves.sumL_swap (fun (N : ι → K) j => N j * x j), List.map_congr_left (g := fun _ => (0 : K)) fun j _ => by
+    rw [Moves.sumL_map_mul_right, h, Semiring.zero_mul], Moves.sumL_map_zero]
 
 /-- **The round point of the dial.** With offset a, face values vᵢ that add to zero and squares that add to c·|x|² (a balanced,
     evenly spread set of normals), the second powers of a + vᵢ add to m·a² + c·|x|².
@@ -168,11 +151,10 @@ theorem shape_two (values : List K) (a s : K) (balanced : sumL values = 0) (spre
       (values.length : K) * (2 * a + 1) - s := by
   have expand : ∀ l : List K, sumL (l.map fun v => (a + v) * (a + v)) =
       (l.length : K) * (a * a) + 2 * a * sumL l + sumL (l.map fun v => v * v) := by
-    intro l; induction l with
-    | nil => show (0 : K) = ((0 : Nat) : K) * _ + 2 * a * 0 + 0; rw [Semiring.natCast_zero]; constructive_ring
-    | cons v l ih =>
-      show (a + v) * (a + v) + sumL (l.map _) = ((l.length + 1 : Nat) : K) * _ + 2 * a * (v + sumL l) + (v * v + sumL (l.map _))
-      rw [ih, Semiring.natCast_succ]; constructive_ring
+    intro l
+    rw [show (fun v => (a + v) * (a + v)) = fun v => a * a * 1 + 2 * a * v + v * v from funext fun v => by constructive_ring,
+      Moves.sumL_map_add, Moves.sumL_map_add, Moves.sumL_map_mul, Moves.sumL_map_mul (2 * a) fun v => v, List.map_id', Moves.sumL_map_one]
+    constructive_ring
   rw [expand, balanced, spread]; constructive_ring
 
 end Ball

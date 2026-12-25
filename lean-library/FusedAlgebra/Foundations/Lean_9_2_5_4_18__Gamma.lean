@@ -408,18 +408,11 @@ theorem area_under_power_times_exp_neg (n : Nat) (X : α) (hX : 0 ≤ X) :
 
 /-! ## Out to infinity: Γ(n + 1) = n! -/
 
-theorem expTerm_mul_fact (x : α) : ∀ k, expTerm x k * (fact k : α) = x ^ k
-  | 0 => by simp only [expTerm, fact, OrderedFieldFacts.pow_zero]; rw [Semiring.natCast_one]; constructive_ring
-  | k + 1 => by
-    have ih := expTerm_mul_fact x k
-    have hk : ((k : α) + 1) ≠ 0 := OrderedFieldFacts.ne_of_gt (by
-      have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k); constructive_linarith)
-    have hw : ((k : α) + 1) * ((k : α) + 1)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ hk
-    show expTerm x k * (x * ((k : α) + 1)⁻¹) * (((k + 1) * fact k : Nat) : α) = x ^ (k + 1)
-    rw [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, Semiring.natCast_one]
-    rw [show expTerm x k * (x * ((k : α) + 1)⁻¹) * (((k : α) + 1) * (fact k : α))
-      = (expTerm x k * (fact k : α)) * x * (((k : α) + 1) * ((k : α) + 1)⁻¹) by constructive_ring, ih, hw, OrderedFieldFacts.pow_succ]
-    constructive_ring
+theorem expTerm_mul_fact (x : α) : ∀ k, expTerm x k * (fact k : α) = x ^ k := fun k => by
+  have e := expTerm_of_product (1 : α) x k
+  rw [Semiring.one_mul] at e
+  calc _ = expTerm (1 : α) k * (fact k : α) * x ^ k := by rw [e]; constructive_ring
+    _ = _ := by rw [expTerm_one_mul_fact]; constructive_ring
 
 theorem expTerm_le_expSum {x : α} (hx : 0 ≤ x) {k L : Nat} (h : k < L) : expTerm x k ≤ expSum x L := by
   have h0 := expSum_mono hx (Nat.zero_le k)

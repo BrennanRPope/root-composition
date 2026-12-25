@@ -40,13 +40,8 @@ open CircleOp CircleOp.Cube
 
 /-- Combining 1 with itself n times by the circle operation counts the nonempty corners of the n-cube:
     1^(◯n) + 1 = 2ⁿ. -/
-theorem mpow_one_nat (n : Nat) : mpow (1 : Nat) n + 1 = 2 ^ n := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    show mpow (1 : Nat) n + 1 + mpow (1 : Nat) n * 1 + 1 = 2 ^ (n + 1)
-    rw [Nat.pow_succ, ← ih, Nat.mul_one]
-    constructive_linarith
+theorem mpow_one_nat (n : Nat) : mpow (1 : Nat) n + 1 = 2 ^ n :=
+  (Nat.add_comm _ 1).trans (mpow_lift 1 n)
 
 /-- Doubling the side of an n-dimensional box of side 2ʲ multiplies its cells by 2ⁿ. -/
 theorem box_doubles (n j : Nat) : 2 ^ (n * (j + 1)) = 2 ^ (n * j) * 2 ^ n := by
@@ -163,13 +158,13 @@ theorem gain_is_model (c a : Nat → Int) (j : Nat) :
 
 /-- **Energy only moves.** Summed over shells 0..N, the nonlinear gains telescope
     to minus the flux out of the top shell. -/
-theorem energy_telescopes (c a : Nat → Int) : ∀ N, ssum (gain c a) (N + 1) = -(flux c a N)
-  | 0 => by simp [ssum, gain]
-  | N + 1 => by
-    show ssum (gain c a) (N + 1) + gain c a (N + 1) = -(flux c a (N + 1))
-    rw [energy_telescopes c a N]
-    simp only [gain]
-    constructive_linarith
+theorem energy_telescopes (c a : Nat → Int) : ∀ N, ssum (gain c a) (N + 1) = -(flux c a N) := by
+  intro N
+  have t := Moves.running_sum_telescopes 1 (ssum (gain c a)) (gain c a) (fun | 0 => 0 | n + 1 => -(flux c a n)) rfl (fun _ => rfl)
+    (fun n => by cases n with
+      | zero => show 1 * -(flux c a 0) + 0 = -(flux c a 0); constructive_ring
+      | succ n => show 1 * (flux c a n - flux c a (n + 1)) + -(flux c a n) = -(flux c a (n + 1)); constructive_ring) (N + 1)
+  simpa only [Int.one_mul, Int.add_zero] using t
 
 /-! ## 5. The empty stretching corner of planar flow
 

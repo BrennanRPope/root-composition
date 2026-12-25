@@ -294,6 +294,11 @@ theorem aggregate_replicate_eq_wpow (k a : R) : ∀ n : Nat, (chain k (List.repl
   | 0 => rfl
   | n + 1 => by rw [List.replicate_succ, aggregate_cons, aggregate_replicate_eq_wpow k a n, circK_comm]; rfl
 
+/-- **The slope of an aggregate is the product of the slopes**: 1 + k·(x₁ ∘ₖ … ∘ₖ xₙ) = (1 + k·x₁)⋯(1 + k·xₙ). -/
+theorem aggregate_lift (k : R) : ∀ l : List R, 1 + k * (chain k l).aggregate = prodL (l.map fun x => 1 + k * x)
+  | [] => by rw [aggregate_nil]; show _ = (1 : R); constructive_ring
+  | a :: l => by rw [aggregate_cons, circK_lift, aggregate_lift k l]; rfl
+
 /-- The whole is the first part ◯ the second part. -/
 theorem foldCirc_append (S T : List R) :
     foldCirc (S ++ T) = circ (foldCirc S) (foldCirc T) := by
@@ -302,9 +307,8 @@ theorem foldCirc_append (S T : List R) :
 
 /-- The list lift: 1 + (x₁ ◯ … ◯ xₙ) = (1 + x₁)⋯(1 + xₙ). -/
 theorem foldCirc_lift (l : List R) : 1 + foldCirc l = prodL (l.map (fun x => 1 + x)) := by
-  induction l with
-  | nil => simp only [foldCirc, List.map, prodL]; constructive_ring
-  | cons a l ih => simp only [foldCirc, List.map, prodL]; rw [circ_lift, ih]
+  have s := aggregate_lift 1 l
+  simp only [Semiring.one_mul, aggregate_one_eq_foldCirc] at s; exact s
 
 /-- Order never matters: any reshuffle gives the same aggregate. -/
 theorem foldCirc_perm {l l' : List R} (h : List.Perm l l') : foldCirc l = foldCirc l' := by

@@ -235,14 +235,11 @@ neighbour stretch now multiplied by the same stretch a tick before. Formally: Σ
 def fieldKept (n : Int) (motion now before : List Int) : Int := sumSq motion + n * dot now before
 
 theorem sumSq_zeros (k : Nat) : sumSq (List.replicate k 0) = 0 := by
-  induction k with
-  | zero => rfl
-  | succ k ih => simp only [List.replicate, sumSq, ih]; constructive_ring
+  rw [sumSq_eq_aggregate, Moves.aggregate_map_congr 0 (g := fun _ => 0) fun d hd => by rw [(List.mem_replicate.mp hd).2]; rfl]
+  exact Moves.LevelSets.aggregate_map_zero 0 _
 
-theorem dot_self (s : List Int) : dot s s = sumSq s := by
-  induction s with
-  | nil => rfl
-  | cons d s ih => simp only [dot, sumSq, ih]
+theorem dot_self (s : List Int) : dot s s = sumSq s :=
+  (Moves.list_sum_eq_aggregate (fun s => dot s s) _ rfl (fun _ _ => rfl) s).trans (sumSq_eq_aggregate s).symm
 
 /-- **At rest the kept quantity is n·Σ stretch².** With no motion and the same stretches at both ticks. -/
 theorem fieldKept_static (n : Int) (k : Nat) (s : List Int) :
@@ -282,12 +279,10 @@ theorem kink_antikink_same (n d : Int) (s : List Int) :
   simp only [sumSq]; constructive_ring
 
 theorem sumSq_nonneg (s : List Int) : 0 ≤ sumSq s := by
-  induction s with
-  | nil => exact Int.le_refl 0
-  | cons d s ih =>
-    simp only [sumSq]
-    have := CircleOp.JetFields.sq_nonneg_int d
-    constructive_linarith
+  rw [sumSq_eq_aggregate]
+  refine Moves.aggregate_property_of_any_operation (fun a : Int => 0 ≤ a) (Int.le_refl 0) (fun a b ha hb => ?_) _ fun x hx => ?_
+  · rw [CircleOp.circK_weight_zero]; exact Int.add_nonneg ha hb
+  · obtain ⟨d, _, rfl⟩ := List.mem_map.mp hx; exact CircleOp.JetFields.sq_nonneg_int d
 
 /-- **One floor for every size of world, exactly when 0 ≤ n.** The field's energy at rest is at least 0 on a line of
 any length exactly when the pull's strength is at least zero; the bound 0 doesn't depend on the size. The pair [1, −1]

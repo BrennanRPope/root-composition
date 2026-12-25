@@ -273,39 +273,28 @@ def bsum (f : Nat → Int) : Nat → Int
 theorem bsum_eq_aggregate (f : Nat → Int) (n : Nat) : bsum f n = (CircleOp.chain 0 ((List.range n).map f)).aggregate :=
   Moves.running_sum_eq_aggregate (bsum f) _ rfl (fun _ => rfl) n
 
-theorem bsum_add (f g : Nat → Int) : ∀ m, bsum (fun k => f k + g k) m = bsum f m + bsum g m
-  | 0 => (Int.add_zero 0).symm
-  | m + 1 => by
-    show bsum (fun k => f k + g k) m + (f m + g m) = (bsum f m + f m) + (bsum g m + g m)
-    rw [bsum_add f g m]; constructive_ring
+theorem bsum_add (f g : Nat → Int) : ∀ m, bsum (fun k => f k + g k) m = bsum f m + bsum g m := fun m => by
+  simp only [bsum_eq_aggregate]; exact Moves.aggregate_zero_map_add _ f g
 
-theorem bsum_mul (c : Int) (f : Nat → Int) : ∀ m, bsum (fun k => c * f k) m = c * bsum f m
-  | 0 => (Int.mul_zero c).symm
-  | m + 1 => by
-    show bsum (fun k => c * f k) m + c * f m = c * (bsum f m + f m)
-    rw [bsum_mul c f m]; constructive_ring
+theorem bsum_mul (c : Int) (f : Nat → Int) : ∀ m, bsum (fun k => c * f k) m = c * bsum f m := fun m => by
+  simp only [bsum_eq_aggregate]; exact (Moves.aggregate_map_rescale (Int.zero_mul c) _ f).symm
 
-theorem bsum_shift (f : Nat → Int) : ∀ m, bsum f (m + 1) = f 0 + bsum (fun k => f (k + 1)) m
-  | 0 => by show (0 : Int) + f 0 = f 0 + 0; rw [Int.zero_add, Int.add_zero]
-  | m + 1 => by
-    show bsum f (m + 1) + f (m + 1) = f 0 + (bsum (fun k => f (k + 1)) m + f (m + 1))
-    rw [bsum_shift f m]; constructive_ring
+theorem bsum_shift (f : Nat → Int) : ∀ m, bsum f (m + 1) = f 0 + bsum (fun k => f (k + 1)) m := fun m => by
+  rw [bsum_eq_aggregate, bsum_eq_aggregate, List.range_succ_eq_map, List.map_cons, List.map_map, CircleOp.aggregate_cons,
+    CircleOp.circK_weight_zero]; rfl
 
-theorem bsum_congr (f g : Nat → Int) : ∀ m, (∀ k, k < m → f k = g k) → bsum f m = bsum g m
-  | 0, _ => rfl
-  | m + 1, h => by
-    show bsum f m + f m = bsum g m + g m
-    rw [bsum_congr f g m (fun k hk => h k (Nat.lt_succ_of_lt hk)), h m (Nat.lt_succ_self m)]
+theorem bsum_congr (f g : Nat → Int) : ∀ m, (∀ k, k < m → f k = g k) → bsum f m = bsum g m := fun m h => by
+  rw [bsum_eq_aggregate, bsum_eq_aggregate]; exact Moves.aggregate_map_congr 0 fun k hk => h k (List.mem_range.mp hk)
 
-theorem bsum_dvd (d : Int) (f : Nat → Int) : ∀ m, (∀ k, k < m → d ∣ f k) → d ∣ bsum f m
-  | 0, _ => ⟨0, (Int.mul_zero d).symm⟩
-  | m + 1, h =>
-    Int.dvd_add (bsum_dvd d f m (fun k hk => h k (Nat.lt_succ_of_lt hk))) (h m (Nat.lt_succ_self m))
+theorem bsum_dvd (d : Int) (f : Nat → Int) : ∀ m, (∀ k, k < m → d ∣ f k) → d ∣ bsum f m := fun m h => by
+  rw [bsum_eq_aggregate]
+  refine Moves.aggregate_property_of_any_operation (fun a : Int => d ∣ a) ⟨0, (Int.mul_zero d).symm⟩ (fun a b ha hb => ?_) _ fun x hx => ?_
+  · rw [CircleOp.circK_weight_zero]; exact Int.dvd_add ha hb
+  · obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hx; exact h k (List.mem_range.mp hk)
 
 /-- A sum of zeros is zero. -/
-theorem bsum_zero : ∀ m, bsum (fun _ => (0 : Int)) m = 0
-  | 0 => rfl
-  | m + 1 => by show bsum (fun _ => (0 : Int)) m + 0 = 0; rw [Int.add_zero, bsum_zero m]
+theorem bsum_zero : ∀ m, bsum (fun _ => (0 : Int)) m = 0 := fun m => by
+  rw [bsum_eq_aggregate]; exact Moves.LevelSets.aggregate_map_zero 0 _
 
 /-- The cube sum: every corner of the n-cube, weighted x per switch that is on. -/
 def cubeSum (n : Nat) (x : Int) : Int := bsum (fun k => (layer n k : Int) * x ^ k) (n + 1)

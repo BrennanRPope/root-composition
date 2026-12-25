@@ -95,6 +95,36 @@ theorem fold (C : CompositionCompatibleRelation op e op' e') {α : Type} (f : α
 
 end CompositionCompatibleRelation
 
+/-! ### Any operation: the two readings every list needs
+
+Sums, products and folds on a dial are one thing here, so each of these is stated once, for any operation. -/
+
+section AnyOperation
+variable {A B α : Type} {op : A → A → A} {e : A}
+
+/-- **A list walk is an aggregate**, for any operation: a value that starts at the identity and takes one more link in
+    front is the aggregate of the links. -/
+theorem list_fold_eq_aggregate_of_any_operation (f : List α → A) (g : α → A) (empty : f [] = e)
+    (link : ∀ a l, f (a :: l) = op (g a) (f l)) : ∀ l, f l = (Chain.mk op e (l.map g)).aggregate
+  | [] => empty
+  | a :: l => by rw [link, list_fold_eq_aggregate_of_any_operation f g empty link l]; rfl
+
+/-- **A map that keeps the operation goes through the chain**, for any two operations: f of the aggregate is the
+    aggregate of the images. -/
+theorem map_aggregate_of_any_operation {op' : B → B → B} {e' : B} (f : A → B) (identity : f e = e')
+    (composition : ∀ a b, f (op a b) = op' (f a) (f b)) (l : List A) :
+    f (Chain.mk op e l).aggregate = (Chain.mk op' e' (l.map f)).aggregate := by
+  have c := (CompositionCompatibleRelation.ofMap f identity composition).fold (fun x => x) f l fun _ _ => rfl
+  rw [List.map_id'] at c; exact c
+
+/-- **What every link has, and the operation keeps, the aggregate has**, for any operation. -/
+theorem aggregate_property_of_any_operation (P : A → Prop) (identity : P e) (composition : ∀ a b, P a → P b → P (op a b))
+    (l : List A) (h : ∀ x ∈ l, P x) : P (Chain.mk op e l).aggregate := by
+  have c := (CompositionCompatibleRelation.ofProperty P identity composition).fold (fun x => x) (fun _ => ()) l h
+  rw [List.map_id'] at c; exact c
+
+end AnyOperation
+
 section Chain
 variable {R : Type} [CommSemiring R]
 
@@ -268,9 +298,8 @@ theorem running_sum_eq_aggregate (f g : Nat → R) (start : f 0 = 0) (link : ∀
 /-- **A fold along a list is an aggregate**: a function of lists that is 0 on the empty list and composes the front
     element's link onto the rest is the aggregate of the links. -/
 theorem list_fold_eq_aggregate {k : R} {α : Type} (f : List α → R) (g : α → R) (empty : f [] = 0)
-    (link : ∀ a l, f (a :: l) = circK k (g a) (f l)) : ∀ l, f l = (chain k (l.map g)).aggregate
-  | [] => empty
-  | a :: l => by rw [link, list_fold_eq_aggregate f g empty link l]; rfl
+    (link : ∀ a l, f (a :: l) = circK k (g a) (f l)) : ∀ l, f l = (chain k (l.map g)).aggregate :=
+  list_fold_eq_aggregate_of_any_operation f g empty link
 
 /-- A sum along a list is the aggregate of its terms on dial 0. -/
 theorem list_sum_eq_aggregate {α : Type} (f : List α → R) (g : α → R) (empty : f [] = 0)
@@ -307,6 +336,159 @@ theorem aggregate_map_rescale {k k' s : R} (h : k' * s = k) {α : Type} (xs : Li
   have c := map_aggregate (k := k) (op' := circK k') (e' := 0) (fun a => s * a) (Semiring.mul_zero s)
     (fun a b => circK_rescale k k' s a b h) (xs.map f)
   rw [List.map_map] at c; exact c
+
+/-! ### Sums and products of a list -/
+
+/-- A map that keeps adding goes through a sum. -/
+theorem map_sumL {S : Type} [CommSemiring S] (f : R → S) (zero : f 0 = 0) (add : ∀ a b, f (a + b) = f a + f b) (l : List R) :
+    f (sumL l) = sumL (l.map f) := by
+  rw [← aggregate_zero_eq_sumL, ← aggregate_zero_eq_sumL]
+  exact map_aggregate f zero (fun a b => by rw [circK_weight_zero, circK_weight_zero, add]) l
+
+/-- A map that keeps multiplying goes through a product. -/
+theorem map_prodL {S : Type} [CommSemiring S] (f : R → S) (one : f 1 = 1) (mul : ∀ a b, f (a * b) = f a * f b) (l : List R) :
+    f (prodL l) = prodL (l.map f) := by
+  rw [← aggregate_mul_eq_prodL, ← aggregate_mul_eq_prodL]
+  exact map_aggregate_of_any_operation f one mul l
+
+theorem sumL_map_add {α : Type} (f g : α → R) (l : List α) :
+    sumL (l.map fun x => f x + g x) = sumL (l.map f) + sumL (l.map g) := by
+  simp only [← aggregate_zero_eq_sumL]; exact aggregate_zero_map_add l f g
+
+theorem sumL_map_mul {α : Type} (c : R) (f : α → R) (l : List α) : sumL (l.map fun x => c * f x) = c * sumL (l.map f) := by
+  simp only [← aggregate_zero_eq_sumL]; exact (aggregate_map_rescale (Semiring.zero_mul c) l f).symm
+
+theorem sumL_map_zero {α : Type} (l : List α) : sumL (l.map fun _ => (0 : R)) = 0 :=
+  (aggregate_zero_eq_sumL _).symm.trans (LevelSets.aggregate_map_zero 0 l)
+
+/-- A product cut in two. -/
+theorem prodL_append (l l' : List R) : prodL (l ++ l') = prodL l * prodL l' := by
+  simp only [← aggregate_mul_eq_prodL]; exact foldr_append_of_assoc (· * ·) 1 Semiring.mul_assoc Semiring.one_mul l l'
+
+/-- Two products over the same points multiply point by point. -/
+theorem prodL_map_mul {α : Type} (f g : α → R) : ∀ l : List α, prodL (l.map fun x => f x * g x) = prodL (l.map f) * prodL (l.map g)
+  | [] => (Semiring.one_mul 1).symm
+  | a :: l => by show _ * _ * prodL (l.map _) = _ * prodL (l.map f) * (_ * prodL (l.map g)); rw [prodL_map_mul f g l]; constructive_ring
+
+/-- A product of n equal factors is a power. -/
+theorem prodL_replicate (a : R) : ∀ n : Nat, prodL (List.replicate n a) = a ^ n
+  | 0 => (Semiring.pow_zero a).symm
+  | n + 1 => by rw [List.replicate_succ, Semiring.pow_succ, ← prodL_replicate a n]; exact CommSemiring.mul_comm _ _
+
+/-- One factor 0 makes the product 0. -/
+theorem prodL_eq_zero_of_mem {l : List R} (h : (0 : R) ∈ l) : prodL l = 0 := by
+  obtain ⟨s, t, rfl⟩ := List.append_of_mem h
+  rw [prodL_append]; show _ * (0 * _) = 0; rw [Semiring.zero_mul, Semiring.mul_zero]
+
+/-- A product with one more factor in front is a product of a list: the reading of a page's own recursion. -/
+theorem list_product_eq_prodL {α : Type} (f : List α → R) (g : α → R) (empty : f [] = 1) (link : ∀ a l, f (a :: l) = g a * f l)
+    (l : List α) : f l = prodL (l.map g) :=
+  (list_fold_eq_aggregate_of_any_operation f g empty link l).trans (aggregate_mul_eq_prodL _)
+
+/-- A map that keeps multiplying goes through a power. -/
+theorem map_pow {S : Type} [CommSemiring S] (f : R → S) (one : f 1 = 1) (mul : ∀ a b, f (a * b) = f a * f b) (a : R) (n : Nat) :
+    f (a ^ n) = f a ^ n := by
+  have copies {T : Type} [CommSemiring T] (b : T) : b ^ n = prodL ((List.range n).map fun _ => b) := by
+    rw [List.map_const', List.length_range, prodL_replicate]
+  rw [copies a, map_prodL f one mul, List.map_map, copies (f a)]; rfl
+
+/-- A common factor on the right comes out of a sum. -/
+theorem sumL_map_mul_right {α : Type} (f : α → R) (c : R) (l : List α) : sumL (l.map fun x => f x * c) = sumL (l.map f) * c := by
+  rw [show (fun x => f x * c) = fun x => c * f x from funext fun x => CommSemiring.mul_comm _ _, sumL_map_mul, CommSemiring.mul_comm]
+
+attribute [local instance] Semiring.natCast in
+/-- Adding 1 for every member counts the list. -/
+theorem sumL_map_one {α : Type} (l : List α) : sumL (l.map fun _ => (1 : R)) = (l.length : R) :=
+  (aggregate_zero_eq_sumL _).symm.trans (list_sum_eq_aggregate (fun l : List α => (l.length : R)) (fun _ => 1) Semiring.natCast_zero
+    (fun _ l => (Semiring.natCast_succ l.length).trans (Semiring.add_comm _ _)) l).symm
+
+/-- **A table adds up the same by rows and by columns**: regroup on dial 0, read on a rectangle of numbers. -/
+theorem sumL_swap {α β : Type} (F : α → β → R) (xs : List α) (ys : List β) :
+    sumL (xs.map fun x => sumL (ys.map fun y => F x y)) = sumL (ys.map fun y => sumL (xs.map fun x => F x y)) := by
+  rw [← aggregate_zero_eq_sumL]
+  exact (list_sum_eq_aggregate (fun xs => sumL (ys.map fun y => sumL (xs.map fun x => F x y))) (fun x => sumL (ys.map fun y => F x y))
+    (sumL_map_zero ys) (fun x xs => sumL_map_add (F x) (fun y => sumL (xs.map fun x => F x y)) ys) xs).symm
+
+/-- A product with one more factor at the end is a product over 0, …, n − 1: the reading of a page's own recursion. -/
+theorem running_product_eq_prodL (f g : Nat → R) (start : f 0 = 1) (link : ∀ n, f (n + 1) = f n * g n) :
+    ∀ n, f n = prodL ((List.range n).map g)
+  | 0 => start
+  | n + 1 => by
+    rw [link, running_product_eq_prodL f g start link n, List.range_succ, List.map_append, prodL_append]
+    exact congrArg (_ * ·) (Semiring.mul_one _).symm
+
+/-- What every factor has, and multiplying keeps, the product has: carry, for multiplying. -/
+theorem prodL_property (P : R → Prop) (one : P 1) (mul : ∀ a b, P a → P b → P (a * b)) (l : List R) (h : ∀ x ∈ l, P x) :
+    P (prodL l) := by
+  rw [← aggregate_mul_eq_prodL]; exact aggregate_property_of_any_operation P one mul l h
+
+/-- **A product is 0 only if a factor is**, wherever two numbers that are not 0 never multiply to 0: carry, with the
+    property "if this is 0, there is a 0 in the list". -/
+theorem mem_of_prodL_eq_zero (one : (1 : R) ≠ 0) (split : ∀ a b : R, a * b = 0 → a = 0 ∨ b = 0) {l : List R} (h : prodL l = 0) :
+    (0 : R) ∈ l :=
+  prodL_property (fun x => x = 0 → (0 : R) ∈ l) (fun e => absurd e one) (fun a b ha hb e => (split a b e).elim ha hb) l
+    (fun _ hx e => e ▸ hx) h
+
+/-! ### Copies of one link
+
+A power on a dial is a chain of equal links (`CircleOp.aggregate_replicate_eq_wpow`), so the rules for powers are regroup on
+that chain. -/
+
+/-- m copies, then n more. Standard term: the addition rule for exponents. -/
+theorem wpow_add_copies (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by
+  simp only [← aggregate_replicate_eq_wpow]; rw [← List.replicate_append_replicate, Borrowed.aggregate_append]
+
+/-- n copies of m copies. Standard term: a power of a power. -/
+theorem wpow_mul_copies (k a : R) (m n : Nat) : wpow k a (m * n) = wpow k (wpow k a m) n :=
+  (running_fold_eq_aggregate (fun n => wpow k a (m * n)) (fun _ => wpow k a m) rfl (fun n => wpow_add_copies k a (m * n) m) n).trans
+    (running_fold_eq_aggregate (wpow k (wpow k a m)) _ rfl (fun _ => rfl) n).symm
+
+/-- Copies of a composition are the copies composed: `LevelSets.aggregate_map_compose` on equal links. Standard term: a
+    power of a product. -/
+theorem wpow_of_composition (k a b : R) (n : Nat) : wpow k (circK k a b) n = circK k (wpow k a n) (wpow k b n) := by
+  have copies (c : R) : wpow k c n = (chain k ((List.range n).map fun _ => c)).aggregate :=
+    running_fold_eq_aggregate (wpow k c) _ rfl (fun _ => rfl) n
+  rw [copies, copies, copies, LevelSets.aggregate_map_compose]
+
+attribute [local instance] Semiring.natCast in
+/-- On dial 0, n copies of a add up to n·a. -/
+theorem wpow_on_dial_zero (a : R) (n : Nat) : wpow 0 a n = (n : R) * a :=
+  (running_sum_eq_aggregate (wpow 0 a) (fun _ => a) rfl (fun _ => circK_weight_zero _ _) n).trans
+    (running_sum_eq_aggregate (fun n : Nat => (n : R) * a) _ (by rw [Semiring.natCast_zero, Semiring.zero_mul])
+      (fun n => by rw [Semiring.natCast_succ, Semiring.right_distrib, Semiring.one_mul]) n).symm
+
+/-- Copies of 0 change nothing. -/
+theorem wpow_of_zero (k : R) (n : Nat) : wpow k 0 n = 0 :=
+  (running_fold_eq_aggregate (wpow k 0) (fun _ => 0) rfl (fun _ => rfl) n).trans (LevelSets.aggregate_map_zero k _)
+
+/-! ### Repeated steps, and sums that telescope
+
+Two readings of collapse that running totals ask for again and again. The first walks with the same step every time, so
+only the number of steps counts. The second walks with steps that are the rises of something, so only its two ends count. -/
+
+/-- **The same step n times multiplies the slope by a power**: if each place is the one before composed with h, then
+    1 + k·f n = (1 + k·f 0)·(1 + k·h)ⁿ. Plain words: compound growth, on any dial. Shape: a climb whose every stretch is
+    the same.
+    Settings: h = 1 on dial q − 1, where f n = 1 + q + ⋯ + q^(n−1) and the slope is qⁿ; h = 1 on dial 1, where f n + 1 = 2ⁿ.
+    Standard terms: a geometric progression; compound interest. -/
+theorem slope_after_repeated_step {k h : R} (f : Nat → R) (link : ∀ n, f (n + 1) = circK k (f n) h) (n : Nat) :
+    1 + k * f n = (1 + k * f 0) * (1 + k * h) ^ n := by
+  have c := yield_end_equal_start_composed_with_aggregate_of_steps k (fun _ => h) f n
+    fun i _ => (circK_comm k _ _).trans (link i).symm
+  rw [show (List.range n).map (fun _ => h) = List.replicate n h by rw [List.map_const', List.length_range],
+    aggregate_replicate_eq_wpow] at c
+  rw [← c, circK_lift, wpow_lift, CommSemiring.mul_comm]
+
+/-- **A running sum telescopes** when its steps, scaled by c, are the rises of g: c·f n + g 0 = g n. Plain words: add up the
+    rises and only the two ends are left. Collapse on dial 0, with the factor c taken through the chain.
+    Settings: c = 1 − x with g n = −xⁿ gives the geometric total; c = 1 with g n = n² says that the odd numbers add to the squares.
+    Standard terms: telescoping sum. No subtraction is used, so it holds for whole numbers. -/
+theorem running_sum_telescopes (c : R) (f d g : Nat → R) (start : f 0 = 0) (link : ∀ n, f (n + 1) = f n + d n)
+    (rise : ∀ n, c * d n + g n = g (n + 1)) (n : Nat) : c * f n + g 0 = g n := by
+  have e := yield_end_equal_start_composed_with_aggregate_of_steps 0 (fun i => c * d i) g n
+    fun i _ => (circK_weight_zero _ _).trans (rise i)
+  rw [← aggregate_map_rescale (Semiring.zero_mul c), ← running_sum_eq_aggregate f d start link, circK_weight_zero] at e
+  exact e
 
 end Chain
 

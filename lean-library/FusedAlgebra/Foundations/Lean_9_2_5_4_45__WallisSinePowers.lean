@@ -263,9 +263,10 @@ def sinePowSlope : Nat → α
 theorem sinePowSlope_eq_aggregate (n : Nat) : sinePowSlope n = (CircleOp.chain 0 ((List.range n).map (fun _ => (2 : α)))).aggregate :=
   Moves.running_sum_eq_aggregate sinePowSlope _ rfl (fun _ => by simp only [sinePowSlope]; constructive_ring) n
 
-theorem sinePowSlope_nonneg : ∀ m, (0 : α) ≤ sinePowSlope m
-  | 0 => OrderedFieldFacts.le_refl
-  | m + 1 => by have : (0 : α) ≤ sinePowSlope m := sinePowSlope_nonneg m; simp only [sinePowSlope]; constructive_linarith
+theorem sinePowSlope_nonneg : ∀ m, (0 : α) ≤ sinePowSlope m := fun m => by
+  rw [eq_rsum (sinePowSlope (α := α)) (fun _ => 2) rfl (fun _ => by simp only [sinePowSlope]; constructive_ring) m]
+  exact rsum_property (fun a : α => 0 ≤ a) OrderedFieldFacts.le_refl (fun _ _ => OrderedFieldFacts.add_nonneg) _ m
+    fun _ _ => OrderedFieldFacts.ofNat_nonneg 2
 
 /-- A slope bound for the sinᵐ curve. -/
 def curveSlope (m : Nat) : α := 1 * 4 + 2 * sinePowSlope m

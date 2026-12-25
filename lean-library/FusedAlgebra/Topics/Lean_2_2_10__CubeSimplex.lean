@@ -13,9 +13,9 @@
   The checks in that folder measure the regions in between numerically; only the two ends are proved here.
 -/
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace CubeSimplex
 
@@ -39,8 +39,8 @@ theorem either_unit (a b : Moves.Fraction) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 
     whole cube. Staying in [0, 1] is a property that composing keeps, so it goes from the coordinates to the aggregate. -/
 theorem fold_cube (xs : List Moves.Fraction) (h : ∀ x ∈ xs, 0 ≤ x ∧ x ≤ 1) :
     0 ≤ (chain (-1) xs).aggregate ∧ (chain (-1) xs).aggregate ≤ 1 :=
-  Moves.Borrowed.guard_aggregate (P := fun x => 0 ≤ x ∧ x ≤ 1)
-    ⟨⟨by constructive_linarith, by constructive_linarith⟩, fun a b ha hb => either_unit a b ha.1 ha.2 hb.1 hb.2⟩ xs h
+  Moves.aggregate_property_of_any_operation (fun x : Moves.Fraction => 0 ≤ x ∧ x ≤ 1) (by constructor <;> constructive_linarith)
+    (fun a b ha hb => either_unit a b ha.1 ha.2 hb.1 hb.2) xs h
 
 /-- The k = −1 aggregate is "at least one of": 1 − the aggregate is the product of the 1 − xᵢ. -/
 theorem fold_either (xs : List Moves.Fraction) : 1 - (chain (-1) xs).aggregate = prodL (xs.map (fun x => 1 - x)) := by

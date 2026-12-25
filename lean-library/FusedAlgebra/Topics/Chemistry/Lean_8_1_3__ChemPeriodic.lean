@@ -47,9 +47,9 @@ theorem shellOrbitals_eq_aggregate (m : Nat) : shellOrbitals m = (CircleOp.chain
 
 /-- The gnomons fill the square: shell n = m + 1 holds n² orbitals. -/
 theorem gnomons_fill (m : Nat) : shellOrbitals m = (m + 1) * (m + 1) := by
-  induction m with
-  | zero => rfl
-  | succ m ih => simp only [shellOrbitals, ih]; constructive_ring
+  have t := Moves.running_sum_telescopes 1 (fun | 0 => 0 | n + 1 => shellOrbitals n) (fun n => 2 * n + 1) (fun n => n * n) rfl
+    (fun n => by cases n <;> rfl) (fun n => by constructive_ring) (m + 1)
+  simpa only [Nat.one_mul, Nat.zero_mul, Nat.add_zero] using t
 
 /-- Each gnomon is corner + two edges of the next square: 2l + 1 = 1 + l + l. -/
 theorem gnomon (l : Nat) : (l + 1) * (l + 1) - l * l = 1 + l + l := by
@@ -119,9 +119,7 @@ theorem q_integer (k : R) (n : Nat) : 1 + k * wpow k 1 n = (1 + k) ^ n := by
 end Dial
 
 /-- At k = 0 (q = 1) the weighted power of 1 is n itself: the ordinary shell. -/
-theorem q_integer_classical (n : Nat) : wpow (0 : Moves.Fraction) 1 n = (n : Moves.Fraction) := by
-  induction n with
-  | zero => simp only [wpow]; constructive_arith
-  | succ n ih => simp only [wpow, circK, ih, Lean.Grind.Semiring.natCast_succ]; constructive_ring
+theorem q_integer_classical (n : Nat) : wpow (0 : Moves.Fraction) 1 n = (n : Moves.Fraction) :=
+  (Moves.wpow_on_dial_zero 1 n).trans (Lean.Grind.Semiring.mul_one _)
 
 end ChemPeriodic

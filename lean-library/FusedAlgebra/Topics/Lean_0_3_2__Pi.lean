@@ -425,13 +425,14 @@ theorem cast_gt (x : Fraction) (k : Nat) : Fraction.cast (α := α) (gt x k) = g
   congr 1
   exact Fraction.cast_natCast (α := α) _
 
-theorem cast_greg (x : Fraction) : ∀ n : Nat, Fraction.cast (α := α) (greg x n) = greg (Fraction.cast x) n
-  | 0 => Fraction.cast_ofNat (α := α) 0
-  | n + 1 => by
-    show Fraction.cast (greg x n + (-1) ^ n * gt x n) = greg (Fraction.cast x) n + (-1) ^ n * gt (Fraction.cast x) n
-    rw [Fraction.cast_add, Fraction.cast_mul, Fraction.cast_pow, Fraction.cast_neg, cast_greg x n, cast_gt]
-    congr 3
-    exact congrArg Neg.neg (Fraction.cast_ofNat (α := α) 1)
+theorem cast_greg (x : Fraction) : ∀ n : Nat, Fraction.cast (α := α) (greg x n) = greg (Fraction.cast x) n := by
+  intro n
+  rw [E.eq_rsum (greg x) _ rfl (fun _ => rfl) n, E.eq_rsum (greg (Fraction.cast x)) _ rfl (fun _ => rfl) n,
+    E.map_rsum (Fraction.cast (α := α)) (Fraction.cast_ofNat (α := α) 0) Fraction.cast_add]
+  refine E.rsum_congr n fun k _ => ?_
+  rw [Fraction.cast_mul, Fraction.cast_pow, Fraction.cast_neg, cast_gt]
+  congr 3
+  exact Fraction.cast_ofNat (α := α) 1
 
 theorem cast_machinLo (N : Nat) : Fraction.cast (α := α) (machinLo N) = machinLo N := by
   unfold machinLo

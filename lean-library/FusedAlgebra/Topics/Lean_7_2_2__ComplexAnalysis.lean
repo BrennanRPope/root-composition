@@ -25,6 +25,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace ComplexAnalysis
 open CircleOp
@@ -381,24 +382,15 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- If one piece sits on the wall, the whole fold sits on the wall. -/
 theorem fold_wall_of_mem (l : List R) (h : (-1 : R) ∈ l) : foldCirc l = -1 := by
-  induction l with
-  | nil => cases h
-  | cons a l ih =>
-    simp only [foldCirc]
-    cases h with
-    | head => exact neg_one_absorbs _
-    | tail _ hm => rw [ih hm, circ_comm]; exact neg_one_absorbs _
+  obtain ⟨s, t, rfl⟩ := List.append_of_mem h
+  rw [foldCirc_append]
+  show foldCirc s ◯ ((-1) ◯ foldCirc t) = -1
+  rw [neg_one_absorbs, circ_comm, neg_one_absorbs]
 
 end Products
 
-theorem prodL_eq_zero_int (l : List Int) (h : prodL l = 0) : (0 : Int) ∈ l := by
-  induction l with
-  | nil => simp only [prodL] at h; exact absurd h (by decide)
-  | cons a l ih =>
-    simp only [prodL] at h
-    rcases Int.mul_eq_zero.mp h with h0 | h0
-    · rw [h0]; exact List.Mem.head _
-    · exact List.Mem.tail _ (ih h0)
+theorem prodL_eq_zero_int (l : List Int) (h : prodL l = 0) : (0 : Int) ∈ l :=
+  Moves.mem_of_prodL_eq_zero (by decide) (fun _ _ => Int.mul_eq_zero.mp) h
 
 /-- On the integers the converse holds too: a fold hits the wall only if a piece does
     (the zeros of a product are the zeros of its factors). -/
@@ -429,17 +421,20 @@ theorem size_nonneg (A B : Moves.Fraction) (hA : 0 ≤ A) (hB : 0 ≤ B) : 0 ≤
   have := OrderedFieldFacts.mul_nonneg hA hB
   unfold circ; constructive_linarith
 
+/-- a stays between −b and b, and composing keeps that: `corner_bound` as a relation that carry walks with (page 9.2.5.9). -/
+def within : Moves.CompositionCompatibleRelation (circK (1 : Moves.Fraction)) 0 (circK (1 : Moves.Fraction)) 0 where
+  rel a b := -b ≤ a ∧ a ≤ b
+  identity := by constructor <;> constructive_linarith
+  composition h h' := by rw [circK_one, circK_one]; exact corner_bound _ _ _ _ h.1 h.2 h'.1 h'.2
+
 /-- Weierstrass's bound: the fold of the pieces is bounded by the fold of their sizes,
     |(a₁ ◯ … ◯ aₙ)| ≤ |a₁| ◯ … ◯ |aₙ| = ∏(1 + |aᵢ|) − 1. -/
 theorem fold_bound : ∀ (l : List (Moves.Fraction × Moves.Fraction)), (∀ x ∈ l, -x.2 ≤ x.1 ∧ x.1 ≤ x.2) →
     -(foldCirc (l.map Prod.snd)) ≤ foldCirc (l.map Prod.fst) ∧
-      foldCirc (l.map Prod.fst) ≤ foldCirc (l.map Prod.snd)
-  | [], _ => by simp only [List.map, foldCirc]; constructive_arith
-  | x :: l, h => by
-    simp only [List.map, foldCirc]
-    have hx := h x (List.Mem.head _)
-    have ih := fold_bound l (fun y hy => h y (List.Mem.tail _ hy))
-    exact corner_bound _ _ _ _ hx.1 hx.2 ih.1 ih.2
+      foldCirc (l.map Prod.fst) ≤ foldCirc (l.map Prod.snd) := by
+  intro l h
+  have c := within.fold Prod.fst Prod.snd l h
+  rw [aggregate_one_eq_foldCirc, aggregate_one_eq_foldCirc] at c; exact c
 
 /-! ## 6. Tate gluing -/
 

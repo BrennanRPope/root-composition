@@ -20,8 +20,8 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_3__FunctionalAnalysis.lean; merged unchanged; no exact twins.
 -/
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace FunctionalAnalysis
 open CircleOp
@@ -257,8 +257,7 @@ section Gap
 variable {R : Type} [Lean.Grind.CommRing R]
 
 theorem foldW_lift (k : R) (l : List R) :
-    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) :=
-  (Moves.Borrowed.stretch_aggregate k l).trans (aggregate_mul_eq_prodL _)
+    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) := aggregate_lift k l
 
 /-- Chance of at least one point = λ₁ ◯₋₁ λ₂ ◯₋₁ … = 1 − ∏(1 − λᵢ) = 1 − det(I − K). -/
 theorem gap_fold (l : List R) : (chain (-1) l).aggregate = 1 - prodL (l.map (fun x => 1 - x)) := by

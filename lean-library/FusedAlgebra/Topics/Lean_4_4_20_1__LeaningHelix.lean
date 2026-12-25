@@ -871,17 +871,18 @@ def selfPow (k : Moves.Fraction) : Nat → Moves.Fraction → Moves.Fraction
   | n + 1, a => compK k (selfPow k n a) a
 
 
+/-- n copies composed: the power on dial k of page 0.1. -/
+theorem selfPow_eq_wpow (k a : Moves.Fraction) (n : Nat) : selfPow k n a = CircleOp.wpow k a n :=
+  (Moves.running_fold_eq_aggregate (fun n => selfPow k n a) _ rfl (fun _ => rfl) n).trans
+    (Moves.running_fold_eq_aggregate (CircleOp.wpow k a) _ rfl (fun _ => rfl) n).symm
+
 theorem selfPow_hom (k a b : Moves.Fraction) : ∀ n : Nat,
-    selfPow k n (compK k a b) = compK k (selfPow k n a) (selfPow k n b)
-  | 0 => by simp only [selfPow, compK]; constructive_arith
-  | n + 1 => by
-    simp only [selfPow]
-    rw [selfPow_hom k a b n]
-    unfold compK; constructive_arith
+    selfPow k n (compK k a b) = compK k (selfPow k n a) (selfPow k n b) := by
+  intro n; rw [selfPow_eq_wpow, selfPow_eq_wpow, selfPow_eq_wpow]; exact Moves.wpow_of_composition k a b n
 
 theorem selfPow_lift (k a : Moves.Fraction) : ∀ n : Nat,
-    1 + k * selfPow k (n + 1) a = (1 + k * selfPow k n a) * (1 + k * a)
-  | n => by simp only [selfPow, compK]; constructive_arith
+    1 + k * selfPow k (n + 1) a = (1 + k * selfPow k n a) * (1 + k * a) :=
+  fun n => CircleOp.circK_lift k (selfPow k n a) a
 
 /-- The only units change of adding (in whole numbers) is scaling: an adding-respecting map is f n = n · f 1. -/
 theorem additive_is_scaling (f : Int → Int) (hf : ∀ a b, f (a + b) = f a + f b) :
@@ -1679,16 +1680,11 @@ theorem tot_succ (n : Nat) (f : Nat → Moves.Fraction) : tot (n + 1) f = tot n 
   unfold tot; rw [List.range_succ, List.map_append, List.sum_append]; simp; constructive_arith
 
 theorem tot_shift (n : Nat) (f : Nat → Moves.Fraction) : tot (n + 1) f = f 0 + tot n (fun x => f (x + 1)) := by
-  induction n generalizing f with
-  | zero => simp [tot]
-  | succ m ih =>
-    rw [tot_succ, ih, tot_succ]; constructive_arith
+  rw [tot_eq_aggregate, tot_eq_aggregate, List.range_succ_eq_map, List.map_cons, List.map_map, CircleOp.aggregate_cons,
+    CircleOp.circK_weight_zero]; rfl
 
 theorem tot_congr (n : Nat) (f g : Nat → Moves.Fraction) (h : ∀ x, x < n → f x = g x) : tot n f = tot n g := by
-  induction n with
-  | zero => rfl
-  | succ m ih =>
-    rw [tot_succ, tot_succ, ih (fun x hx => h x (by constructive_linarith_cases)), h m (by constructive_linarith_cases)]
+  rw [tot_eq_aggregate, tot_eq_aggregate]; exact Moves.aggregate_map_congr 0 fun x hx => h x (List.mem_range.mp hx)
 
 /-- Rolling a ring by one site keeps the total. -/
 theorem tot_roll (m : Nat) (f : Nat → Moves.Fraction) : tot (m + 1) (fun x => f ((x + 1) % (m + 1))) = tot (m + 1) f := by
@@ -1711,9 +1707,7 @@ theorem tot_roll_back (m : Nat) (f : Nat → Moves.Fraction) : tot (m + 1) (fun 
     rw [Nat.mod_self]; simp [Nat.mod_eq_of_lt (show x < x + 1 by constructive_linarith_cases)]
 
 theorem tot_add (n : Nat) (f g : Nat → Moves.Fraction) : tot n (fun x => f x + g x) = tot n f + tot n g := by
-  induction n with
-  | zero => simp [tot]; constructive_arith
-  | succ m ih => rw [tot_succ, tot_succ, tot_succ, ih]; constructive_arith
+  simp only [tot_eq_aggregate]; exact Moves.aggregate_zero_map_add _ f g
 
 /-- One tick on a ring of m + 1 sites: turn at every cell, then the right part moves one site right and the left
 part one site left. -/

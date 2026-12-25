@@ -439,11 +439,10 @@ theorem entry_size (k : R) (v : A → ι → R) (p : Piece A) (w : List ι) :
 
 /-- Reading one entry of a sum of layer aggregates is adding up that entry. -/
 theorem entry_sumOfSizes (X : CrossTerm (LayerAggregates R ι)) (f : A → LayerAggregates R ι) (w : List ι) : ∀ S : List (Piece A),
-    (X.sumOfSizes f S).entry w = (chain 0 (S.map fun p => (X.size f p).entry w)).aggregate
-  | [] => rfl
-  | p :: S => by
-    show (X.size f p).entry w + (X.sumOfSizes f S).entry w = circK 0 _ _
-    rw [entry_sumOfSizes X f w S, circK_weight_zero]; rfl
+    (X.sumOfSizes f S).entry w = (chain 0 (S.map fun p => (X.size f p).entry w)).aggregate := fun S => by
+  unfold CrossTerm.sumOfSizes
+  rw [map_aggregate_of_any_operation (op' := circK 0) (e' := 0) (fun b : LayerAggregates R ι => b.entry w) rfl
+    (fun a b => (circK_weight_zero _ _).symm), List.map_map]; rfl
 
 /-- Adding up over the pieces that pass a test is adding up over all of them, with 0 for the rest. -/
 theorem sum_filter {α : Type} (P : α → Prop) [DecidablePred P] (g : α → R) : ∀ S : List α,

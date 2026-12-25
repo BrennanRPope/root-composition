@@ -36,18 +36,15 @@ variable {R : Type} [Lean.Grind.CommSemiring R]
 
 /-- The aggregate lifts to the Euler product: 1 + k·aggregate = ∏ (1 + k·x). -/
 theorem cubeFold_lift (k : R) (l : List R) :
-    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) :=
-  (Moves.map_aggregate (fun a => 1 + k * a) (by constructive_ring) (circK_lift k) l).trans (aggregate_mul_eq_prodL _)
+    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) := aggregate_lift k l
 
 /-- At k = 1 the aggregate is the plain circle operation. -/
 theorem cubeFold_one (l : List R) : (chain 1 l).aggregate = foldCirc l := aggregate_one_eq_foldCirc l
 
 /-- Products of lists multiply pointwise. -/
 theorem prodL_map_mul {α : Type} (f g : α → R) (l : List α) :
-    prodL (l.map f) * prodL (l.map g) = prodL (l.map (fun x => f x * g x)) := by
-  induction l with
-  | nil => simp only [List.map, prodL]; constructive_ring
-  | cons a l ih => simp only [List.map, prodL]; rw [← ih]; constructive_ring
+    prodL (l.map f) * prodL (l.map g) = prodL (l.map (fun x => f x * g x)) :=
+  (Moves.prodL_map_mul f g l).symm
 
 end Semiring
 

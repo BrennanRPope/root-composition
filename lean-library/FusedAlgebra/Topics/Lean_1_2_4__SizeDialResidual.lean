@@ -93,10 +93,8 @@ variable {R : Type} [Lean.Grind.CommRing R]
     ∏(1 + x) · ∏(1 − x²)⁻¹… in the finite form ∏(1 + x) · ∏(1 − x) = ∏(1 − x²). -/
 theorem distinct_times_doubled (l : List R) :
     prodL (l.map (fun x => 1 + x)) * prodL (l.map (fun x => 1 - x))
-      = prodL (l.map (fun x => 1 - x * x)) := by
-  induction l with
-  | nil => simp only [List.map, prodL]; constructive_ring
-  | cons a l ih => simp only [List.map, prodL]; rw [← ih]; constructive_ring
+      = prodL (l.map (fun x => 1 - x * x)) :=
+  (Moves.prodL_map_mul _ _ l).symm.trans (congrArg prodL (List.map_congr_left fun x _ => by constructive_ring))
 
 /-- Sum f(1) + … + f(n). -/
 def S (f : Nat → R) : Nat → R
@@ -135,29 +133,23 @@ theorem E_eq_aggregate (f : Nat → R) (n : Nat) : E f n = (CircleOp.chain 0 ((L
   Moves.running_sum_eq_aggregate (E f) _ rfl (fun _ => rfl) n
 
 theorem S2_eq_S (f : Nat → R) (N : Nat) : S2 f N = S f (2 * N) := by
-  induction N with
-  | zero => rfl
-  | succ n ih =>
-    have h : 2 * (n + 1) = (2 * n + 1) + 1 := by constructive_linarith
-    rw [h]; simp only [S2, S]; rw [ih]
+  have t := Moves.running_sum_telescopes 1 (S2 f) (fun n => f (2 * n + 1) + f (2 * n + 2)) (fun n => S f (2 * n)) rfl (fun _ => by simp only [S2]; constructive_ring)
+    (fun n => by show _ = S f (2 * n) + f (2 * n + 1) + f (2 * n + 1 + 1); constructive_ring) N
+  rw [show S f (2 * 0) = 0 from rfl, Semiring.one_mul, Semiring.add_zero] at t; exact t
 
 /-- **The finite η–ζ law.** Alternating sum = plain sum − 2 × even terms. -/
 theorem alt_eq_sum_sub_evens (f : Nat → R) (N : Nat) :
     A f N = S2 f N - 2 * E f N := by
-  induction N with
-  | zero => simp only [A, S2, E]; constructive_ring
-  | succ n ih => simp only [A, S2, E]; rw [ih]; constructive_ring
+  have t := Moves.running_sum_telescopes 1 (A f) (fun n => f (2 * n + 1) - f (2 * n + 2)) (fun n => S2 f n - 2 * E f n) rfl (fun _ => by simp only [A]; constructive_ring)
+    (fun n => by simp only [S2, E]; constructive_ring) N
+  simp only [S2, E] at t; rw [← t]; constructive_ring
 
 /-- If doubling scales a weight by c, the even terms are c times the first half. -/
 theorem evens_scale (f : Nat → R) (c : R) (hc : ∀ n, f (2 * n) = c * f n) (N : Nat) :
     E f N = c * S f N := by
-  induction N with
-  | zero => simp only [E, S]; constructive_ring
-  | succ n ih =>
-    simp only [E, S]; rw [ih]
-    have : f (2 * n + 2) = c * f (n + 1) := by
-      have := hc (n + 1); rwa [show 2 * (n + 1) = 2 * n + 2 by constructive_linarith] at this
-    rw [this]; constructive_ring
+  have t := Moves.running_sum_telescopes 1 (E f) (fun n => f (2 * n + 2)) (fun n => c * S f n) rfl (fun _ => rfl)
+    (fun n => by show 1 * f (2 * (n + 1)) + c * S f n = c * (S f n + f (n + 1)); rw [hc]; constructive_ring) N
+  simp only [S] at t; rw [← t]; constructive_ring
 
 /-- **Doubling law (η = (1 − 2c)·ζ in finite form).** With c = 2^(−s): the
     "at most once" share is the whole minus twice c times the first half. -/
