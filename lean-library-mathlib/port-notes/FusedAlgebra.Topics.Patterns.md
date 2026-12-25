@@ -9,7 +9,7 @@
   `U_n(P, Q)`. `fib`/`nfib` are `Nat.fib`.
 - The three `_pair` helpers (simultaneous induction on `n`, `n + 1`) are dropped: the main
   statements are proved directly by `Nat.twoStepInduction`.
-- New: `iter_multAdd : iter 1 0 a n = (mpow a n, 1)`. The original docstring of `multadd_iter`
+- New: `iter_circ : iter 1 0 a n = (mpow a n, 1)`. The original docstring of `multadd_iter`
   promised this ("mult-add's counting pair is ((1 + a)^(n+1) − 1, 1)") but only proved that the
   second component is 1.
 - `lucas_fib`, `golden_law_fib`, `golden_cassini` are generalised from `ℤ` to any commutative ring.

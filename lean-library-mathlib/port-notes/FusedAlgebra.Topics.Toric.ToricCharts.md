@@ -5,7 +5,7 @@
   is `OnePoint.equivProjectivization`. New lemmas `equivProjectivization_chart1_false/true` show
   the two charts are `x ↦ [x : 1]` and `x ↦ [1 : x]`.
 - No schemes are built. `AlgebraicGeometry.ProjectiveSpace` is only mentioned in the docstring.
-- New: `trans1_one_add` (the gluing map in mult-add coordinates is `multAddInv`; the original
+- New: `trans1_one_add` (the gluing map in the circle operation coordinates is `circInv`; the original
   said this only in its header comment), `corner_eq_true_iff` (the corner is `Function.support`),
   `card_P1_prod_P1` (the point count over a finite field, which `fan_count` only hinted at),
   and the small API lemmas `chart1_false`, `chart1_true_zero`, `chart1_true_of_ne_zero`.

@@ -8,8 +8,8 @@ mul_assoc_re	ported	SimpleLaws.mul_assoc_re	any commutative ring; now read off m
 mul_assoc_u	ported	SimpleLaws.mul_assoc_u	any commutative ring; now read off mul_assoc in QuadraticAlgebra
 tilted_re	ported	SimpleLaws.tilted_re	any commutative ring
 tilted_u	ported	SimpleLaws.tilted_u	any commutative ring
-multadd_point_u	ported	SimpleLaws.multAdd_point_u	renamed (multAdd spelling); any commutative ring
-multadd_point_re	ported	SimpleLaws.multAdd_point_re	renamed (multAdd spelling); any commutative ring
+multadd_point_u	ported	SimpleLaws.circ_point_u	renamed (circ spelling); any commutative ring
+multadd_point_re	ported	SimpleLaws.circ_point_re	renamed (circ spelling); any commutative ring
 complex_point	ported	SimpleLaws.complex_point	any commutative ring
 split_point	ported	SimpleLaws.split_point	any commutative ring
 dual_point	ported	SimpleLaws.dual_point	any commutative ring
@@ -24,7 +24,7 @@ norm_walls	ported	SimpleLaws.norm_walls	any commutative ring
 norm_complex	ported	SimpleLaws.norm_complex	any commutative ring; squares written ^ 2
 norm_split	ported	SimpleLaws.norm_split	any commutative ring; squares written ^ 2
 norm_dual	ported	SimpleLaws.norm_dual	any commutative ring; squares written ^ 2
-norm_multadd	ported	SimpleLaws.norm_multAdd	renamed (multAdd spelling); any commutative ring
-norm_multadd_tilted	ported	SimpleLaws.norm_multAdd_tilted	renamed; any commutative ring
-norm_multadd_lift	ported	SimpleLaws.norm_multAdd_lift	renamed; any commutative ring; now from norm_mul
+norm_multadd	ported	SimpleLaws.norm_circ	renamed (circ spelling); any commutative ring
+norm_multadd_tilted	ported	SimpleLaws.norm_circ_tilted	renamed; any commutative ring
+norm_multadd_lift	ported	SimpleLaws.norm_circ_lift	renamed; any commutative ring; now from norm_mul
 unit_circle_is_hyperbola	ported	SimpleLaws.unit_circle_is_hyperbola	any commutative ring

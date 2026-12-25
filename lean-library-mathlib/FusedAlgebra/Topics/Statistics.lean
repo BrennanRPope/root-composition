@@ -4,10 +4,10 @@ public import FusedAlgebra.Cube
 public import FusedAlgebra.Topics.E
 
 /-!
-# Statistics as weighted mult-add
+# Statistics as the weighted circle operation
 
-Weighted mult-add is `wAdd k a b = a + b + k * a * b`. This file reads elementary probability
-through it. It is the mathlib form of `FusedAlgebra.Topics.Statistics`.
+The weighted circle operation is `circK k a b = a + b + k * a * b`. This file reads elementary
+probability through it. It is the mathlib form of `FusedAlgebra.Topics.Statistics`.
 
 ## Contents
 
@@ -17,28 +17,28 @@ through it. It is the mathlib form of `FusedAlgebra.Topics.Statistics`.
    the weight `-1` fold `unionL`, the signed corners of the `n`-cube (`inclusion_exclusion`,
    `union_corners`).
 2. **Finite probability spaces** (`expect`). For events that need not be independent,
-   `P(A ∪ B) = wAdd (-lift) P(A) P(B)` with `lift = P(A ∩ B) / (P(A) * P(B))` (`union_lift`):
+   `P(A ∪ B) = circK (-lift) P(A) P(B)` with `lift = P(A ∩ B) / (P(A) * P(B))` (`union_lift`):
    disjoint is weight `0`, independent is weight `-1`. Inclusion-exclusion for `n` events with
    any dependence is `inclusion_exclusion_general`.
 3. **The generating-function dial.** `gen d t = E[t ^ X]` multiplies under independent sums
    (`gen_nconv`), so with `t = 1 + k` the `k`-moment `a`, `1 + k * a = gen d (1 + k)`, composes
-   by `wAdd k` (`kmoment_law`). A coin's `k`-moment is `p` at every `k` (`bern_kmoment`). `t = 0`
+   by `circK k` (`kmoment_law`). A coin's `k`-moment is `p` at every `k` (`bern_kmoment`). `t = 0`
    gives `P(none)` and `t = -1` gives `P(even) - P(odd)` (`heads_none`, `heads_parity`). The
    binomial distribution is the weighted Pascal layers (`bp_layers`).
 4. **Moments and cumulants.** Moments of `X + Y` follow the Pascal rows (`moment_conv`, with the
    rows `1 2 1`, `1 3 3 1`, `1 4 6 4 1` spelled out), and the cumulants `k2`, `k3`, `k4` add.
    For `n` copies the shape numbers fall exactly as `1 / n` (`clt_skew`, `clt_kurt`).
 5. **Bayes.** Posterior odds are prior odds times the likelihood ratio (`bayes_odds`), so
-   `odds - 1` mult-adds; the complement is the mult-add inverse; pooling two opinions is velocity
-   addition in `ρ = 2 * p - 1` (`pool_velocity`).
+   `odds - 1` composes; the complement is the circle inverse; pooling two opinions is
+   velocity addition in `ρ = 2 * p - 1` (`pool_velocity`).
 6. **The dependence line.** Union under Ali-Mikhail-Haq dependence `θ` is the lens law at weight
    `-(1 + θ)` and bend `θ` (`amh_union_is_lens`), and a lens law lets certainty absorb exactly
    when `k + q = -1` (`certainty_absorbs_iff`).
 
 All of this is known mathematics (Boolean algebra of idempotents, inclusion-exclusion,
 probability generating functions, cumulants, Bayes' rule in odds form, the AMH copula). What the
-file records is that each one is a statement about weighted mult-add. Mathlib has the measure
-theoretic versions (`MeasureTheory.measure_union_add_inter`, `ProbabilityTheory.IndepFun`,
+file records is that each one is a statement about the weighted circle operation. Mathlib has the
+measure theoretic versions (`MeasureTheory.measure_union_add_inter`, `ProbabilityTheory.IndepFun`,
 `PMF.binomial`, `ProbabilityTheory.variance`, …); here a distribution is a finite list of
 weighted outcomes, as in the core-Lean original, and no positivity or normalisation of the
 weights is assumed unless stated. The original worked over `ℚ`; here parts 1 to 4 hold in any
@@ -52,11 +52,11 @@ law.
 
 namespace StatFused
 
-open MultAdd Finset
+open CircleOp Finset
 
 variable {R : Type*} [CommRing R]
 
-/-! ### 1. Indicators: Boolean logic is weighted mult-add on idempotents
+/-! ### 1. Indicators: Boolean logic is the weighted circle operation on idempotents
 
 An indicator is an idempotent, `x * x = x`: mathlib's `IsIdempotentElem`. In a field these are
 exactly `0` and `1` (`IsIdempotentElem.iff_eq_zero_or_one`). AND is `IsIdempotentElem.mul` and
@@ -64,63 +64,63 @@ NOT is `IsIdempotentElem.one_sub`. -/
 
 /-- OR of two indicators is an indicator: weight `-1`. -/
 theorem or_ind {x y : R} (hx : IsIdempotentElem x) (hy : IsIdempotentElem y) :
-    IsIdempotentElem (wAdd (-1) x y) := by
-  have e : wAdd (-1) x y = x + y - x * y := by unfold wAdd; ring
+    IsIdempotentElem (circK (-1) x y) := by
+  have e : circK (-1) x y = x + y - x * y := by unfold circK; ring
   rw [e]; exact hx.add_sub_mul hy
 
 /-- XOR of two indicators is an indicator: weight `-2`. -/
 theorem xor_ind {x y : R} (hx : IsIdempotentElem x) (hy : IsIdempotentElem y) :
-    IsIdempotentElem (wAdd (-2) x y) := by
+    IsIdempotentElem (circK (-2) x y) := by
   have hx' : x * x = x := hx
   have hy' : y * y = y := hy
-  unfold IsIdempotentElem wAdd
+  unfold IsIdempotentElem circK
   linear_combination hx' + (1 + 4 * x ^ 2 - 4 * x) * hy'
 
 /-- The truth table of OR. -/
-theorem or_table : wAdd (-1) (0 : R) 0 = 0 ∧ wAdd (-1) (0 : R) 1 = 1 ∧
-    wAdd (-1) (1 : R) 0 = 1 ∧ wAdd (-1) (1 : R) 1 = 1 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> (unfold wAdd; ring)
+theorem or_table : circK (-1) (0 : R) 0 = 0 ∧ circK (-1) (0 : R) 1 = 1 ∧
+    circK (-1) (1 : R) 0 = 1 ∧ circK (-1) (1 : R) 1 = 1 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> (unfold circK; ring)
 
 /-- The truth table of XOR. -/
-theorem xor_table : wAdd (-2) (0 : R) 0 = 0 ∧ wAdd (-2) (0 : R) 1 = 1 ∧
-    wAdd (-2) (1 : R) 0 = 1 ∧ wAdd (-2) (1 : R) 1 = 0 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> (unfold wAdd; ring)
+theorem xor_table : circK (-2) (0 : R) 0 = 0 ∧ circK (-2) (0 : R) 1 = 1 ∧
+    circK (-2) (1 : R) 0 = 1 ∧ circK (-2) (1 : R) 1 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> (unfold circK; ring)
 
 /-- Weight `0` counts. -/
-theorem count_table : wAdd 0 (1 : R) 1 = 2 := by
-  rw [wAdd_weight_zero, one_add_one_eq_two]
+theorem count_table : circK 0 (1 : R) 1 = 2 := by
+  rw [circK_weight_zero, one_add_one_eq_two]
 
 /-- The squared difference of two indicators is their XOR (weight `-2`). -/
 theorem sq_diff_is_xor {x y : R} (hx : IsIdempotentElem x) (hy : IsIdempotentElem y) :
-    (x - y) * (x - y) = wAdd (-2) x y := by
+    (x - y) * (x - y) = circK (-2) x y := by
   have hx' : x * x = x := hx
   have hy' : y * y = y := hy
-  unfold wAdd
+  unfold circK
   linear_combination hx' + hy'
 
 /-- De Morgan: "not (A or B)" is "not A and not B". The complement `x ↦ 1 - x` turns weight `-1`
 into multiplication. -/
-theorem de_morgan (x y : R) : 1 - wAdd (-1) x y = (1 - x) * (1 - y) := by
-  unfold wAdd; ring
+theorem de_morgan (x y : R) : 1 - circK (-1) x y = (1 - x) * (1 - y) := by
+  unfold circK; ring
 
 /-- The complement conjugates OR into AND. -/
-theorem de_morgan_and (x y : R) : 1 - wAdd (-1) (1 - x) (1 - y) = x * y := by
-  unfold wAdd; ring
+theorem de_morgan_and (x y : R) : 1 - circK (-1) (1 - x) (1 - y) = x * y := by
+  unfold circK; ring
 
 /-- XOR is self-dual under complement of both inputs. -/
-theorem xor_complement (x y : R) : wAdd (-2) (1 - x) (1 - y) = wAdd (-2) x y := by
-  unfold wAdd; ring
+theorem xor_complement (x y : R) : circK (-2) (1 - x) (1 - y) = circK (-2) x y := by
+  unfold circK; ring
 
 /-! #### `n` events: the weight `-1` fold and its signed corners -/
 
 /-- Union of a list: `x₁`, `x₂`, … folded with weight `-1`. -/
-def unionL (l : List R) : R := l.foldr (wAdd (-1)) 0
+def unionL (l : List R) : R := l.foldr (circK (-1)) 0
 
 @[simp]
 theorem unionL_nil : unionL ([] : List R) = 0 := rfl
 
 @[simp]
-theorem unionL_cons (a : R) (l : List R) : unionL (a :: l) = wAdd (-1) a (unionL l) := rfl
+theorem unionL_cons (a : R) (l : List R) : unionL (a :: l) = circK (-1) a (unionL l) := rfl
 
 /-- Nothing happens: `1 - union` is the product of the misses. -/
 theorem one_sub_unionL (l : List R) : 1 - unionL l = (l.map (1 - ·)).prod := by
@@ -128,18 +128,18 @@ theorem one_sub_unionL (l : List R) : 1 - unionL l = (l.map (1 - ·)).prod := by
   | nil => simp
   | cons a l ih => rw [unionL_cons, de_morgan, ih, List.map_cons, List.prod_cons]
 
-/-- The weight `-1` fold is mult-add read on the negatives. -/
-theorem unionL_eq_neg_multAddList (l : List R) : unionL l = -multAddList (l.map Neg.neg) := by
+/-- The weight `-1` fold is the circle operation read on the negatives. -/
+theorem unionL_eq_neg_foldCirc (l : List R) : unionL l = -foldCirc (l.map Neg.neg) := by
   induction l with
   | nil => simp
   | cons a l ih =>
-    rw [unionL_cons, List.map_cons, multAddList_cons, ih, wAdd_neg_one_eq_neg_multAdd, neg_neg]
+    rw [unionL_cons, List.map_cons, foldCirc_cons, ih, circK_neg_one_eq_neg_circ, neg_neg]
 
 /-- Inclusion-exclusion for `n` events: `1 - P(union)` is the sum over every corner `g` of the
 `n`-cube of the product of the `-xᵢ` for `i` in `g`. -/
 theorem inclusion_exclusion (l : List R) :
     1 - unionL l = ((l.map Neg.neg).sublists'.map List.prod).sum := by
-  rw [unionL_eq_neg_multAddList, sub_neg_eq_add, one_add_multAddList_eq_sum_sublists]
+  rw [unionL_eq_neg_foldCirc, sub_neg_eq_add, one_add_foldCirc_eq_sum_sublists]
 
 /-- Inclusion-exclusion with the signs pulled out: corner `g` carries the sign `(-1) ^ |g|`. -/
 theorem union_corners (l : List R) :
@@ -149,7 +149,7 @@ theorem union_corners (l : List R) :
   exact List.map_congr_left fun g _ ↦ List.prod_map_neg g
 
 theorem unionL_pair (p q : R) : unionL [p, q] = p + q - p * q := by
-  simp [wAdd]; ring
+  simp [circK]; ring
 
 /-! ### 2. Finite probability spaces: dependence is the weight -/
 
@@ -202,32 +202,32 @@ theorem expect_list_sum {β : Type*} (ws : List (α × R)) (gs : List β) (F : �
 
 /-- Union of two events, dependent or not: `P(A ∪ B) = P(A) + P(B) - P(A ∩ B)`. -/
 theorem union_general (ws : List (α × R)) (A B : α → R) :
-    expect ws (fun a ↦ wAdd (-1) (A a) (B a)) =
+    expect ws (fun a ↦ circK (-1) (A a) (B a)) =
       expect ws A + expect ws B - expect ws (fun a ↦ A a * B a) := by
   rw [← expect_add, ← expect_sub]
-  congr 1; funext a; unfold wAdd; ring
+  congr 1; funext a; unfold circK; ring
 
 /-- Dependence is the weight. If the overlap is `lift` times what independence predicts,
-`P(A ∩ B) = lift * P(A) * P(B)`, then `P(A ∪ B) = wAdd (-lift) P(A) P(B)`. -/
+`P(A ∩ B) = lift * P(A) * P(B)`, then `P(A ∪ B) = circK (-lift) P(A) P(B)`. -/
 theorem union_lift (ws : List (α × R)) (A B : α → R) (lift : R)
     (h : expect ws (fun a ↦ A a * B a) = lift * expect ws A * expect ws B) :
-    expect ws (fun a ↦ wAdd (-1) (A a) (B a)) = wAdd (-lift) (expect ws A) (expect ws B) := by
-  rw [union_general, h]; unfold wAdd; ring
+    expect ws (fun a ↦ circK (-1) (A a) (B a)) = circK (-lift) (expect ws A) (expect ws B) := by
+  rw [union_general, h]; unfold circK; ring
 
 /-- Disjoint events (lift `0`): weight `0`, plain addition, Kolmogorov's axiom. -/
 theorem union_disjoint (ws : List (α × R)) (A B : α → R)
     (h : expect ws (fun a ↦ A a * B a) = 0) :
-    expect ws (fun a ↦ wAdd (-1) (A a) (B a)) = wAdd 0 (expect ws A) (expect ws B) := by
-  rw [union_general, h, wAdd_weight_zero, sub_zero]
+    expect ws (fun a ↦ circK (-1) (A a) (B a)) = circK 0 (expect ws A) (expect ws B) := by
+  rw [union_general, h, circK_weight_zero, sub_zero]
 
 /-- Exclusive or with dependence: weight `-2 * lift`. -/
 theorem xor_lift (ws : List (α × R)) (A B : α → R) (lift : R)
     (h : expect ws (fun a ↦ A a * B a) = lift * expect ws A * expect ws B) :
-    expect ws (fun a ↦ wAdd (-2) (A a) (B a)) =
-      wAdd (-2 * lift) (expect ws A) (expect ws B) := by
-  have e : (fun a ↦ wAdd (-2) (A a) (B a)) = fun a ↦ A a + B a - 2 * (A a * B a) := by
-    funext a; unfold wAdd; ring
-  rw [e, expect_sub, expect_add, expect_const_mul, h]; unfold wAdd; ring
+    expect ws (fun a ↦ circK (-2) (A a) (B a)) =
+      circK (-2 * lift) (expect ws A) (expect ws B) := by
+  have e : (fun a ↦ circK (-2) (A a) (B a)) = fun a ↦ A a + B a - 2 * (A a * B a) := by
+    funext a; unfold circK; ring
+  rw [e, expect_sub, expect_add, expect_const_mul, h]; unfold circK; ring
 
 /-- Covariance of two indicators is the corner's excess over the independent corner. -/
 theorem cov_is_corner_excess (ws : List (α × R)) (A B : α → R) (lift : R)
@@ -303,10 +303,10 @@ theorem gen_nconv (d e : NDist R) (t : R) : gen (nconv d e) t = gen d t * gen e 
   | cons p d ih => rw [nconv_cons, gen_append, gen_nshift, ih, gen_cons]; ring
 
 /-- The dial. If `a` and `b` are the `k`-moments of `X` and `Y`, read through
-`1 + k * a = gen d (1 + k)`, then the `k`-moment of `X + Y` is `wAdd k a b`. -/
+`1 + k * a = gen d (1 + k)`, then the `k`-moment of `X + Y` is `circK k a b`. -/
 theorem kmoment_law (k a b : R) (d e : NDist R) (ha : 1 + k * a = gen d (1 + k))
-    (hb : 1 + k * b = gen e (1 + k)) : 1 + k * wAdd k a b = gen (nconv d e) (1 + k) := by
-  rw [gen_nconv, ← ha, ← hb, one_add_mul_wAdd]
+    (hb : 1 + k * b = gen e (1 + k)) : 1 + k * circK k a b = gen (nconv d e) (1 + k) := by
+  rw [gen_nconv, ← ha, ← hb, one_add_mul_circK]
 
 /-- A coin on counts: `1` with weight `p`, `0` with weight `1 - p`. -/
 def nbern (p : R) : NDist R := [(0, 1 - p), (1, p)]
@@ -319,7 +319,7 @@ theorem bern_kmoment (k p : R) : gen (nbern p) (1 + k) = 1 + k * p := by
 def heads (ps : List R) : NDist R := ps.foldr (fun p d ↦ nconv (nbern p) d) [(0, 1)]
 
 /-- The weight `k` fold of a list. -/
-def foldW (k : R) (ps : List R) : R := ps.foldr (wAdd k) 0
+def foldW (k : R) (ps : List R) : R := ps.foldr (circK k) 0
 
 theorem foldW_neg_one (ps : List R) : foldW (-1) ps = unionL ps := rfl
 
@@ -329,8 +329,8 @@ theorem heads_kmoment (k : R) (ps : List R) :
   | nil => simp [heads, foldW]
   | cons p ps ih =>
     have h : heads (p :: ps) = nconv (nbern p) (heads ps) := rfl
-    have h' : foldW k (p :: ps) = wAdd k p (foldW k ps) := rfl
-    rw [h, h', gen_nconv, bern_kmoment, ih, one_add_mul_wAdd]
+    have h' : foldW k (p :: ps) = circK k p (foldW k ps) := rfl
+    rw [h, h', gen_nconv, bern_kmoment, ih, one_add_mul_circK]
 
 /-- `t = 0` (weight `-1`): `gen d 0 = P(no heads)`, the union rule's survival. -/
 theorem heads_none (ps : List R) : gen (heads ps) 0 = 1 - foldW (-1) ps := by
@@ -382,7 +382,7 @@ theorem binom_kmoment (k p : R) (n : ℕ) : gen (binom p n) (1 + k) = 1 + k * wp
   induction n with
   | zero => simp [binom]
   | succ n ih =>
-    rw [binom, gen_nconv, bern_kmoment, ih, wpow_succ, one_add_mul_wAdd, mul_comm]
+    rw [binom, gen_nconv, bern_kmoment, ih, wpow_succ, one_add_mul_circK, mul_comm]
 
 /-- The `k`-moment counts lit corners: `(1 + k) ^ x = ∑ j, x.choose j * k ^ j`, so `gen d (1 + k)`
 is the sum over outcomes of weight times `∑ j, x.choose j * k ^ j` (factorial moments). -/
@@ -633,8 +633,8 @@ theorem binom_mean_var (p : R) (n : ℕ) :
 variable {K : Type*} [Field K]
 
 /-- A coin's variance is half its self-parity: the chance two copies differ, halved. -/
-theorem bern_var_parity [NeZero (2 : K)] (p : K) : k2 (bern p) = wAdd (-2) p p / 2 := by
-  rw [k2_bern, eq_div_iff two_ne_zero]; unfold wAdd; ring
+theorem bern_var_parity [NeZero (2 : K)] (p : K) : k2 (bern p) = circK (-2) p p / 2 := by
+  rw [k2_bern, eq_div_iff two_ne_zero]; unfold circK; ring
 
 /-- Skewness squared, a scale-free shape number. -/
 def skewSq (d : Dist K) : K := k3 d ^ 2 / k2 d ^ 3
@@ -679,7 +679,7 @@ theorem fair_coin_kurt [CharZero K] (n : ℕ) (hn : n ≠ 0) :
   rw [clt_kurt _ (moment_zero_bern _) n hn (by rw [h2]; norm_num), kurt, h2, k4_bern]
   norm_num
 
-/-! ### 5. Bayes: odds multiply, so `odds - 1` mult-adds -/
+/-! ### 5. Bayes: odds multiply, so `odds - 1` composes -/
 
 /-- The odds of a probability: `p / (1 - p)`. -/
 def odds (p : K) : K := p / (1 - p)
@@ -696,19 +696,19 @@ theorem bayes_odds (p lH lN : K) (hp1 : p ≠ 1) (hN : lN ≠ 0)
 
 /-- Two independent pieces of evidence:
 `o * l₁ * l₂ - 1 = (o - 1) ✳ (l₁ - 1) ✳ (l₂ - 1)`. -/
-theorem evidence_multAdd (o l1 l2 : R) : o * l1 * l2 - 1 = (o - 1) ✳ (l1 - 1) ✳ (l2 - 1) := by
-  unfold multAdd; ring
+theorem evidence_circ (o l1 l2 : R) : o * l1 * l2 - 1 = (o - 1) ✳ (l1 - 1) ✳ (l2 - 1) := by
+  unfold circ; ring
 
 /-- The same evidence `n` times: `o * l ^ n - 1 = (o - 1) ✳ mpow (l - 1) n`. -/
 theorem repeated_evidence (o l : R) (n : ℕ) : o * l ^ n - 1 = (o - 1) ✳ mpow (l - 1) n := by
-  rw [mpow_eq]; unfold multAdd; ring
+  rw [mpow_eq]; unfold circ; ring
 
-/-- The complement is the way back: `odds (1 - p) - 1` is the mult-add inverse of
+/-- The complement is the way back: `odds (1 - p) - 1` is the circle inverse of
 `odds p - 1`. -/
 theorem complement_is_inverse (p : K) (hp0 : p ≠ 0) (hp1 : p ≠ 1) :
-    odds (1 - p) - 1 = multAddInv (odds p - 1) := by
+    odds (1 - p) - 1 = circInv (odds p - 1) := by
   have h1 : 1 - p ≠ 0 := sub_ne_zero.2 hp1.symm
-  unfold odds multAddInv
+  unfold odds circInv
   have e : 1 + (p / (1 - p) - 1) = p / (1 - p) := by ring
   rw [sub_sub_cancel, e]
   field_simp; ring
@@ -717,7 +717,7 @@ theorem complement_cancels (p : K) (hp0 : p ≠ 0) (hp1 : p ≠ 1) :
     (odds p - 1) ✳ (odds (1 - p) - 1) = 0 := by
   have h1 : 1 - p ≠ 0 := sub_ne_zero.2 hp1.symm
   rw [complement_is_inverse p hp0 hp1]
-  apply multAdd_multAddInv
+  apply circ_circInv
   rw [add_sub_cancel, odds]
   exact div_ne_zero hp0 h1
 
@@ -776,9 +776,9 @@ theorem amh_lens_multiplies (θ a b : K) (h : 1 - θ * a * b ≠ 0) :
   apply mul_right_cancel₀ h
   linear_combination (-((1 - θ * a) * (1 - θ * b) - θ * ((1 - a) * (1 - b)))) * hL
 
-/-- `θ = 0`: independence, the union rule `wAdd (-1) a b`. -/
-theorem amh_independent (a b : K) : lens (-(1 + 0)) 0 a b = wAdd (-1) a b := by
-  simp [lens, wAdd]
+/-- `θ = 0`: independence, the union rule `circK (-1) a b`. -/
+theorem amh_independent (a b : K) : lens (-(1 + 0)) 0 a b = circK (-1) a b := by
+  simp [lens, circK]
 
 /-- `θ = -1`: walls at `±1`, velocity addition, the same law as pooling opinions. -/
 theorem amh_velocity (a b : K) : lens (-(1 + -1)) (-1) a b = (a + b) / (1 + a * b) := by

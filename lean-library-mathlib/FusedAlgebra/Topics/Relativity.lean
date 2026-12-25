@@ -3,14 +3,14 @@ module
 public import FusedAlgebra.Topics.Thermodynamics
 
 /-!
-# Special relativity's velocity addition as mult-add
+# Special relativity's velocity addition as the circle operation
 
 Speeds are in units of light (`c = 1`). Velocity addition is
 `ThermoFused.vel u v = (u + v) / (1 + u * v)`.
 
 ## Main definitions
 
-* `Relativity.dop`: the mult-add variable of a speed, `dop u = 2 * u / (1 - u)` (the Doppler
+* `Relativity.dop`: the circle operation variable of a speed, `dop u = 2 * u / (1 - u)` (the Doppler
   factor squared, minus `1`).
 * `Relativity.velC`: velocity addition with the speed of light `c` kept.
 * `Relativity.boost`: the unnormalised boost matrix `!![1, u; u, 1]`.
@@ -19,7 +19,7 @@ Speeds are in units of light (`c = 1`). Velocity addition is
 
 ## Main results
 
-* `dop_vel`: velocity addition is mult-add in disguise, `dop (vel u v) = dop u ✳ dop v`.
+* `dop_vel`: velocity addition is the circle operation in disguise, `dop (vel u v) = dop u ✳ dop v`.
 * `under_light`: two forward speeds under light add to a speed under light.
 * `kD_add_kN`, `kD_sub_kN`, `kicks_lift`: `n` equal kicks lift to the `n`-th power.
 * `boost_mul`, `boost_mul_boost`: boosts multiply as speeds velocity-add; `det_boost` and
@@ -28,22 +28,22 @@ Speeds are in units of light (`c = 1`). Velocity addition is
   `1 - (1 - t) * a`.
 
 This is the standard algebra of the Lorentz group in one space dimension (Doppler `k`-calculus,
-rapidity); what the file records is how it sits inside mult-add. `tanh`, `artanh` and `exp` are
-not used. The core-Lean original worked over `ℚ`; here the identities hold in any commutative
-ring or field, and `under_light` in any linearly ordered field.
+rapidity); what the file records is how it sits inside the circle operation. `tanh`, `artanh` and
+`exp` are not used. The core-Lean original worked over `ℚ`; here the identities hold in any
+commutative ring or field, and `under_light` in any linearly ordered field.
 -/
 
 @[expose] public section
 
 namespace Relativity
 
-open MultAdd ThermoFused Matrix
+open CircleOp ThermoFused Matrix
 
 variable {R : Type*} [CommRing R] {K : Type*} [Field K]
 
-/-! ### Mult-add in disguise -/
+/-! ### The circle operation in disguise -/
 
-/-- The mult-add variable of a speed: the Doppler factor squared, minus `1`. -/
+/-- The circle operation variable of a speed: the Doppler factor squared, minus `1`. -/
 def dop (u : K) : K := 2 * u / (1 - u)
 
 /-- The lift of `dop` is the Doppler factor squared (Bondi's `k ^ 2`). -/
@@ -55,11 +55,11 @@ theorem gap_to_light (u v : K) (h : 1 + u * v ≠ 0) :
     1 - vel u v = (1 - u) * (1 - v) / (1 + u * v) := by
   unfold vel; field_simp; ring
 
-/-- **Velocity addition is mult-add in disguise**: `dop (vel u v) = dop u ✳ dop v`. -/
+/-- **Velocity addition is the circle operation in disguise**: `dop (vel u v) = dop u ✳ dop v`. -/
 theorem dop_vel (u v : K) (hu : 1 - u ≠ 0) (hv : 1 - v ≠ 0) (huv : 1 + u * v ≠ 0) :
     dop (vel u v) = dop u ✳ dop v := by
   rw [dop, gap_to_light u v huv]
-  unfold dop vel multAdd
+  unfold dop vel circ
   field_simp; ring
 
 /-- The way back: `u = d / (2 + d)`. -/
@@ -79,7 +79,7 @@ theorem velC_units (c u v : K) : velC c u v / c = vel (u / c) (v / c) := by
 
 /-! ### Light is the wall -/
 
-/-- `dop` carries the light wall `-1` onto mult-add's wall `-1`. -/
+/-- `dop` carries the light wall `-1` onto the circle operation's wall `-1`. -/
 theorem dop_wall [NeZero (2 : K)] : dop (-1 : K) = -1 := by
   have e : (1 : K) - -1 = 2 := by ring
   rw [dop, e, mul_neg_one, neg_div, div_self two_ne_zero]
@@ -119,7 +119,7 @@ theorem boost_mul_boost (u v : K) (h : 1 + u * v ≠ 0) :
 theorem det_boost (u : R) : (boost u).det = 1 - u ^ 2 := by
   rw [boost, det_fin_two_of]; ring
 
-/-! ### `n` equal kicks: the mult-add power -/
+/-! ### `n` equal kicks: the circle power -/
 
 /-- Kick `n` times with speed `u`. -/
 def kicks (n : ℕ) (u : K) : K := (vel · u)^[n] 0
@@ -170,7 +170,7 @@ theorem kick_step (n : ℕ) (u : K) (hD : kD n u ≠ 0) :
   rw [kN_succ, kD_succ, vel]
   field_simp
 
-/-- **`n` kicks lift to the mult-add power**: `(D + N) / (D - N) = ((1 + u) / (1 - u)) ^ n`,
+/-- **`n` kicks lift to the circle power**: `(D + N) / (D - N) = ((1 + u) / (1 - u)) ^ n`,
 written without division. -/
 theorem kicks_lift (n : ℕ) (u : R) :
     (kD n u + kN n u) * (1 - u) ^ n = (kD n u - kN n u) * (1 + u) ^ n := by
@@ -249,8 +249,8 @@ theorem rung_walls (t a : R) :
 theorem rung_zero_is_velocity (a : R) :
     1 + 2 * 0 * a + (0 * 0 - 1) * a * a = (1 + a) * (1 - a) := by ring
 
-/-- `t = 1`: one wall at `-1 / 2`, the other at infinity: mult-add at weight `2`. -/
-theorem rung_one_is_multAdd (a : R) : 1 + 2 * 1 * a + (1 * 1 - 1) * a * a = 1 + 2 * a := by ring
+/-- `t = 1`: one wall at `-1 / 2`, the other at infinity: the circle operation at weight `2`. -/
+theorem rung_one_is_circ (a : R) : 1 + 2 * 1 * a + (1 * 1 - 1) * a * a = 1 + 2 * a := by ring
 
 /-- In raw units rung `s = t ^ 2` has walls `-2 / (t * (1 + t))` and `2 / (t * (1 - t))`: a speed
 limit near `2 / √s` as `s → 0`, light speed growing to infinity at plain addition. -/

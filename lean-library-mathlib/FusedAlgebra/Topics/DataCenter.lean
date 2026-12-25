@@ -3,15 +3,15 @@ module
 public import FusedAlgebra.Basic
 
 /-!
-# Data center energy as mult-add
+# Data center energy as the circle operation
 
 A stage's overhead odds are `r = (input - output) / output`, so `input = output * (1 + r)`, and
-a chain of stages has overhead the mult-add of its stages.
+a chain of stages has overhead the circle operation of its stages.
 
 ## Main results
 
-* `multAddList_add_one`, `multAddList_swap`, `multAddList_split`: a power chain's overhead is the
-  mult-add of its stages, in any order, and splits at any meter (`TUE = PUE * ITUE`).
+* `foldCirc_add_one`, `foldCirc_swap`, `foldCirc_split`: a power chain's overhead is the
+  the circle operation of its stages, in any order, and splits at any meter (`TUE = PUE * ITUE`).
 * `pue_corner`, `additive_books_corner`, `loss_costs_one_add`: the corner `p * c` of
   `PUE = (1 + p) * (1 + c)` is cooling the electrical losses.
 * `unit_gap`, `add_unit_iff`, `equal_share`: paralleled units with loss `a + c * x ^ 2` each; add
@@ -30,39 +30,39 @@ original is `(rs.map (· + 1)).prod`.
 
 namespace DataCenterFused
 
-open MultAdd
+open CircleOp
 
-/-! ### Lead 1. A power chain's overhead is the mult-add of its stages, in any order -/
+/-! ### Lead 1. A power chain's overhead is the circle operation of its stages, in any order -/
 
 section Chain
 
 variable {R : Type*}
 
 /-- The list lift with the `1` on the right: `(x₁ ✳ ⋯ ✳ xₙ) + 1 = (x₁ + 1) * ⋯ * (xₙ + 1)`. -/
-theorem multAddList_add_one [Semiring R] (rs : List R) :
-    multAddList rs + 1 = (rs.map (· + 1)).prod := by
-  rw [add_comm, one_add_multAddList]
+theorem foldCirc_add_one [Semiring R] (rs : List R) :
+    foldCirc rs + 1 = (rs.map (· + 1)).prod := by
+  rw [add_comm, one_add_foldCirc]
   exact congrArg List.prod (List.map_congr_left fun x _ ↦ add_comm 1 x)
 
 variable [CommSemiring R]
 
 /-- Swapping two neighbouring stages never changes the total: blame by position is not
 physical. -/
-theorem multAddList_swap (xs ys : List R) (a b : R) :
-    multAddList (xs ++ a :: b :: ys) = multAddList (xs ++ b :: a :: ys) :=
-  multAddList_perm ((List.Perm.swap b a ys).append_left xs)
+theorem foldCirc_swap (xs ys : List R) (a b : R) :
+    foldCirc (xs ++ a :: b :: ys) = foldCirc (xs ++ b :: a :: ys) :=
+  foldCirc_perm ((List.Perm.swap b a ys).append_left xs)
 
-/-- Splitting the chain at the IT meter: outside mult-added to inside is the whole chain
+/-- Splitting the chain at the IT meter: outside composed with inside is the whole chain
 (`TUE = PUE * ITUE`). -/
-theorem multAddList_split (xs ys : List R) :
-    multAddList (xs ++ ys) = multAddList xs ✳ multAddList ys :=
-  multAddList_append xs ys
+theorem foldCirc_split (xs ys : List R) :
+    foldCirc (xs ++ ys) = foldCirc xs ✳ foldCirc ys :=
+  foldCirc_append xs ys
 
 /-- Position independence: scaling one stage's factor `f` by `k` scales the facility total by
 `k`, whatever the product `x` of the stages before it and `y` of the stages after it. -/
 theorem scale_anywhere (x y f k : R) : x * (f * k) * y = k * (x * f * y) := by ring
 
-/-! ### Lead 2. PUE overhead is electrical mult-add cooling -/
+/-! ### Lead 2. PUE overhead is the electrical part composed with the cooling part -/
 
 /-- The corner `p * c` is cooling the losses. -/
 theorem pue_corner (p c : R) : (1 + p) * (1 + c) = 1 + p + c + p * c := by ring
@@ -107,7 +107,7 @@ example : (1 * 2 * 2 * 2 + 1 * 1 * 3 ^ 2 : ℤ) < 1 * 1 * 2 * 2 + 2 * 1 * 3 ^ 2 
 
 example : ¬((1 * 2 * 2 * 2 + 1 * 1 * 1 ^ 2 : ℤ) < 1 * 1 * 2 * 2 + 2 * 1 * 1 ^ 2) := by norm_num
 
-/-- Kept fractions multiply, so savings compose by mult-add of the (negative) odds. -/
+/-- Kept fractions multiply, so savings compose by the circle operation of the (negative) odds. -/
 theorem stack (K s₁ s₂ : R) : (K - s₁) * (K - s₂) = K * K - (s₁ * K + s₂ * K - s₁ * s₂) := by
   ring
 

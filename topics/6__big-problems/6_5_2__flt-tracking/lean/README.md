@@ -17,7 +17,7 @@ the Lean FLT projects and keeps their credit lines together. Both sources are Ap
 | | `frey_hasGood_or_hasMultiplicative`: over **every** DVR (every prime, 2 included) the Frey model `Y² + XY = X³ + a₂X² + a₄X` has good or multiplicative reduction | ours |
 | | `frey_isMinimal`: so the model is minimal at every prime. This turns "minimal model" in `FreyPieces` from a name into a theorem | ours |
 | | `frey_hasMultiplicative_iff`: away from 2, multiplicative exactly when `ABC` lies in the maximal ideal | ours |
-| `FLTLeads/SplitNode.lean` | `frey_hasSplit_iff`: where `a₄` reduces to 0 (primes dividing `AB`), mathlib's split multiplicative reduction holds exactly when the node's slope polynomial `T² + T − a₂` has a root mod the prime, which is when the port's circle-operation chord law (`node_chord_multAdd`) applies | ours |
+| `FLTLeads/SplitNode.lean` | `frey_hasSplit_iff`: where `a₄` reduces to 0 (primes dividing `AB`), mathlib's split multiplicative reduction holds exactly when the node's slope polynomial `T² + T − a₂` has a root mod the prime, which is when the port's circle-operation chord law (`node_chord_circ`) applies | ours |
 | | `frey_hasSplit_iff_isSquare`: away from 2, split exactly when `B − A` is a square mod the prime | ours |
 | `FLTLeads/Torsion.lean` | `group_theory_lemma`: `d`-torsion of size `d^r` for all `d ∣ n` gives `n`-torsion `≅ (ZMod n)^r` | statement upstream FLT (still `sorry` there); proof copied from the futarchy-fi fork (krandder) |
 | | `galoisRepresentation`: the Galois action on points is a `DistribMulAction` | statement upstream FLT (four laws still `sorry` there); proofs from the fork |

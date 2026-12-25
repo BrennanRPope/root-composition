@@ -5,13 +5,13 @@ public import FusedAlgebra.Topics.LinearAlgebra
 /-!
 # Turning the dial in linear algebra
 
-The weight `k` in `wmadd k A B = A + B + k • (A * B)` is a dial. This file is the mathlib form of
+The weight `k` in `algCircK k A B = A + B + k • (A * B)` is a dial. This file is the mathlib form of
 `FusedAlgebra.Topics.DialSweep`; it follows the dial through determinants, characteristic
 polynomials and a family of 2×2 matrices.
 
 ## Main results
 
-* `smul_wmadd`: every weight is one law in other units, `k • wmadd k x y = (k • x) ✳ (k • y)`.
+* `smul_algCircK`: every weight is one law in other units, `k • algCircK k x y = (k • x) ✳ (k • y)`.
 * `det_one_add_smul_eq_charpoly`: `det (1 + k • A) = (-k) ^ n * A.charpoly.eval (-1 / k)`, the
   reversed characteristic polynomial, so the matrix meets the wall of weight `k` exactly when
   `-1 / k` is a root of the characteristic polynomial (`wall_iff_isRoot_charpoly`);
@@ -19,8 +19,8 @@ polynomials and a family of 2×2 matrices.
 * `dialU k q = !![0, -q; 1, k]`, a matrix on the dial: `dial_product`, `dial_det`, `dial_lens`
   lift the lens law `(a + b + k * a * b) / (1 - q * a * b)`; `unitU κ` gives rotations
   (`κ = -1`), shears (`κ = 0`) and boosts (`κ = 1`).
-* `kmadd K x y = x + y + x * K * y`, a matrix weight inside the axioms, with its lift
-  `one_add_kmadd_mul`.
+* `kcirc K x y = x + y + x * K * y`, a matrix weight inside the axioms, with its lift
+  `one_add_kcirc_mul`.
 * `det_one_add_vecMulVec`, `det_one_add_mul_vecMulVec`: a rank-one weight leaves no corner
   terms (the matrix determinant lemma).
 
@@ -34,7 +34,7 @@ determinant lemma).
 
 namespace DialSweep
 
-open MultAdd LinearAlgebraMA Matrix Polynomial
+open CircleOp LinearAlgebraCirc Matrix Polynomial
 
 /-! ### One law in other units -/
 
@@ -42,10 +42,10 @@ section Algebra
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- Every weight is one law in other units: scaling by `k` turns weighted mult-add into plain
-mult-add. -/
-theorem smul_wmadd (k : R) (x y : A) : k • wmadd k x y = (k • x) ✳ (k • y) := by
-  simp only [wmadd, multAdd, smul_add, smul_mul_smul_comm, smul_smul]
+/-- Every weight is one law in other units: scaling by `k` turns the weighted circle operation into
+plain circle operation. -/
+theorem smul_algCircK (k : R) (x y : A) : k • algCircK k x y = (k • x) ✳ (k • y) := by
+  simp only [algCircK, circ, smul_add, smul_mul_smul_comm, smul_smul]
 
 end Algebra
 
@@ -55,13 +55,13 @@ section Semiring
 
 variable {A : Type*} [Semiring A]
 
-/-- Mult-add with a weight `K` inside: `x + y + x * K * y`. -/
-def kmadd (K x y : A) : A := x + y + x * K * y
+/-- The circle operation with a weight `K` inside: `x + y + x * K * y`. -/
+def kcirc (K x y : A) : A := x + y + x * K * y
 
-/-- The lift of `kmadd`: `1 + kmadd K x y * K = (1 + x * K) * (1 + y * K)`. -/
-theorem one_add_kmadd_mul (K x y : A) :
-    1 + kmadd K x y * K = (1 + x * K) * (1 + y * K) := by
-  simp only [kmadd, add_mul, mul_add, one_mul, mul_one, mul_assoc]
+/-- The lift of `kcirc`: `1 + kcirc K x y * K = (1 + x * K) * (1 + y * K)`. -/
+theorem one_add_kcirc_mul (K x y : A) :
+    1 + kcirc K x y * K = (1 + x * K) * (1 + y * K) := by
+  simp only [kcirc, add_mul, mul_add, one_mul, mul_one, mul_assoc]
   abel
 
 end Semiring
@@ -79,7 +79,7 @@ theorem det_one_add_neg_one_smul (A : Matrix n n R) :
 
 /-- At `k = -1` the rotation condition is `Xᵀ + X - Xᵀ * X = 0`: `1 - X` is orthogonal. -/
 theorem transpose_one_sub_mul (X : Matrix n n R) :
-    (1 - X)ᵀ * (1 - X) = 1 - wmadd (-1 : R) Xᵀ X := by
+    (1 - X)ᵀ * (1 - X) = 1 - algCircK (-1 : R) Xᵀ X := by
   have h := transpose_one_add_smul_mul (-1 : R) X
   rwa [neg_one_smul, neg_one_smul, ← sub_eq_add_neg, ← sub_eq_add_neg] at h
 
@@ -224,10 +224,10 @@ theorem cayley_weighted (k s : K) :
     (1 + k • skew s)⁻¹ * (1 - k • skew s) = cayley (k * s) := by
   rw [smul_skew, cayley]
 
-/-- The weighted inverse: off the weighted wall, `wAdd k a (-a / (1 + k * a)) = 0`. -/
-theorem wAdd_neg_div (k a : K) (h : 1 + k * a ≠ 0) : wAdd k a (-a / (1 + k * a)) = 0 := by
-  have e : wAdd k a (-a / (1 + k * a)) = a * (1 - (1 + k * a) / (1 + k * a)) := by
-    unfold wAdd; ring
+/-- The weighted inverse: off the weighted wall, `circK k a (-a / (1 + k * a)) = 0`. -/
+theorem circK_neg_div (k a : K) (h : 1 + k * a ≠ 0) : circK k a (-a / (1 + k * a)) = 0 := by
+  have e : circK k a (-a / (1 + k * a)) = a * (1 - (1 + k * a) / (1 + k * a)) := by
+    unfold circK; ring
   rw [e, div_self h, sub_self, mul_zero]
 
 end Field

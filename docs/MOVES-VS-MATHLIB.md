@@ -56,7 +56,7 @@ moves' entries in the table below keep their reasons as the record.
 is Mathlib's own `PreQuasiregular`). So collapse, regroup, flatten, compose rules and the like are Mathlib's
 `mul_one`, `mul_assoc`, `pow_add` on `Weighted k`. Built (Dec 12, 2026; `lake build` and the axiom check pass): the
 slope and the lift as Mathlib `MonoidHom`s there, `Weighted.slopeHom : Weighted k →* R` (x ↦ 1 + k·x, from
-`one_add_mul_wAdd`) and `Weighted.liftHom : Weighted k →* (R →ᵃ[R] R)` (x ↦ the line `Weighted.line` with slope 1 +
+`one_add_mul_circK`) and `Weighted.liftHom : Weighted k →* (R →ᵃ[R] R)` (x ↦ the line `Weighted.line` with slope 1 +
 k·x and intercept x; the `Monoid` on affine maps is composition, `FunLike.compMonoid`), with `liftHom_linear` (the
 lift's linear part is multiplication by the slope) and `liftHom_injective`. So stretch compose, stretch climb and lift
 compose are `map_mul` and `map_pow`; shrink is `map_inv` where `Weighted k` is a group

@@ -28,4 +28,4 @@ gz_below	ported	QuantumNoise.gz_below	stays over ℚ; by norm_num
 gz_above	ported	QuantumNoise.gz_above	stays over ℚ; by norm_num
 macwilliams_rep3	ported	QuantumNoise.macwilliams_rep3	any field with 2 ≠ 0
 undetected_two_ways	ported	QuantumNoise.undetected_two_ways	any field of characteristic zero
-madd_inverse	ported	QuantumNoise.madd_inverse	one-line corollary of MultAdd.multAdd_multAddInv; any field
+madd_inverse	ported	QuantumNoise.circ_inverse	one-line corollary of CircleOp.circ_circInv; any field

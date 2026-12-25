@@ -47,8 +47,8 @@ chordDet	ported	FreyPieces.chordDet	Lean.Grind.CommRing → CommRing
 node_chord_identity	ported	FreyPieces.node_chord_identity	
 node_point	ported	FreyPieces.node_point	stated as Affine.Equation on EllipticLead.nodalCurve; any commutative ring
 rat_mul_ne_zero	mathlib	mul_ne_zero	
-one_add_div_mul	dropped	FreyPieces.node_chord_multAdd	one line of field_simp inside the proof
-node_chord_multAdd	ported	FreyPieces.node_chord_multAdd	generalised from ℚ to any field
+one_add_div_mul	dropped	FreyPieces.node_chord_circ	one line of field_simp inside the proof
+node_chord_multAdd	ported	FreyPieces.node_chord_circ	generalised from ℚ to any field
 frey_disc_pth_power	ported	FreyPieces.frey_disc_pth_power	any commutative ring
 factor_out	mathlib	Nat.exists_eq_pow_mul_and_not_dvd	
 not_dvd_pow	mathlib	Nat.Prime.dvd_of_dvd_pow	contrapositive
@@ -56,7 +56,7 @@ pow_dvd_bound	ported	FreyPieces.pow_dvd_bound	restored Nov 25 with the original 
 exact_exponent_pth_power	ported	FreyPieces.exact_exponent_pth_power	proved from Nat.factorization_pow
 frey_disc_valuation	ported	FreyPieces.frey_disc_valuation	
 rat_div_pow	mathlib	div_pow	with div_mul_cancel₀
-flt_multAdd	ported	FreyPieces.flt_multAdd	generalised from ℚ to any field
+flt_multAdd	ported	FreyPieces.flt_circ	generalised from ℚ to any field
 mu2	ported	FreyPieces.mu2	now the number of nonzero vectors of ZMod 2 × ZMod 2 (a Finset card), as the original docstring described
 nu2	ported	FreyPieces.nu2	Finset card over ZMod 2
 nu3	ported	FreyPieces.nu3	Finset card over ZMod 2

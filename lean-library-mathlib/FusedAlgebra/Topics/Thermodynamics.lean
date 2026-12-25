@@ -3,12 +3,12 @@ module
 public import FusedAlgebra.Basic
 
 /-!
-# Thermodynamics as mult-add
+# Thermodynamics as the circle operation
 
 Independent systems multiply their partition functions, so the excess `Z - 1` composes by
-mult-add; efficiencies of engines in series compose by the weighted family at `k = -1`; Tsallis
-entropies compose at `k = 1 - q`; and several two-walled laws (Fermi functions, Ising bonds in
-parallel, boosts) are velocity addition `vel u v = (u + v) / (1 + u * v)`, which the lens
+the circle operation; efficiencies of engines in series compose by the weighted family at `k = -1`;
+Tsallis entropies compose at `k = 1 - q`; and several two-walled laws (Fermi functions, Ising bonds
+in parallel, boosts) are velocity addition `vel u v = (u + v) / (1 + u * v)`, which the lens
 `lens t = (1 - t) / (1 + t)` turns into multiplication.
 
 ## Main definitions
@@ -21,19 +21,19 @@ parallel, boosts) are velocity addition `vel u v = (u + v) / (1 + u * v)`, which
 
 ## Main results
 
-* `sum_outer`, `partition_excess`: a grid's total is its edges multiplied, so excesses mult-add.
+* `sum_outer`, `partition_excess`: a grid's total is its edges multiplied, so excesses compose.
 * `unattainable`, `never_the_wall`: finitely many cooling steps short of the wall stay short.
 * `engine_cascade`, `carnot_series`, `second_law_composes`: engines in series at weight `-1`.
-* `tsallis_composes`, `qlog_wAdd`: Tsallis pseudo-additivity is `wAdd k`.
+* `tsallis_composes`, `qlog_circK`: Tsallis pseudo-additivity is `circK k`.
 * `lens_vel`, `lens_involution`: the lens carries `vel` to multiplication and is an involution
   (Kramers–Wannier duality).
 * `stokes_additive`, `shields`: `R / (1 - R)` turns Stokes' law into addition.
 * `chain3_factor`, `chain3_disc`: the three-spin chain and its zeros.
 
 Everything here is elementary algebra and known physics bookkeeping; what the file records is
-that each rule is a statement about mult-add or its weighted family. Real `exp`, `log`, square
-roots and real powers enter only as abstract quantities with the one property the proof uses (a
-multiplicative map `f`, a number `s` with `s * s = r`). The core-Lean original worked over `ℚ`;
+that each rule is a statement about the circle operation or its weighted family. Real `exp`, `log`,
+square roots and real powers enter only as abstract quantities with the one property the proof uses
+(a multiplicative map `f`, a number `s` with `s * s = r`). The core-Lean original worked over `ℚ`;
 here the identities hold in any commutative ring or field and the inequalities in any linearly
 ordered commutative ring or field.
 -/
@@ -42,7 +42,7 @@ ordered commutative ring or field.
 
 namespace ThermoFused
 
-open MultAdd
+open CircleOp
 
 variable {R : Type*} [CommRing R] {K : Type*} [Field K]
 
@@ -77,9 +77,9 @@ theorem map_outer {M N F : Type*} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F
 
 /-! ### Partition functions: the corner is "both excited" -/
 
-/-- Independent systems: `Z_AB = Z_A * Z_B`, so `Z - 1` composes by mult-add. -/
+/-- Independent systems: `Z_AB = Z_A * Z_B`, so `Z - 1` composes by the circle operation. -/
 theorem partition_square (ZA ZB : R) : ZA * ZB - 1 = (ZA - 1) ✳ (ZB - 1) := by
-  unfold multAdd; ring
+  unfold circ; ring
 
 /-- The joint partition function of two systems is the product of theirs (the weights of joint
 states are products of weights). -/
@@ -91,28 +91,28 @@ theorem partition_multiplies (wA wB : List R) : (outer wA wB).sum = wA.sum * wB.
 excited". -/
 theorem partition_excess (xs ys : List R) :
     (outer (1 :: xs) (1 :: ys)).sum = 1 + (xs.sum ✳ ys.sum) := by
-  rw [sum_outer, List.sum_cons, List.sum_cons, one_add_multAdd]
+  rw [sum_outer, List.sum_cons, List.sum_cons, one_add_circ]
 
 /-- Free energy (and any logarithm) is the linear coordinate: it adds. -/
 theorem free_energy_adds {G : Type*} [Add G] (L : R → G) (hL : ∀ x y, L (x * y) = L x + L y)
     (zA zB : R) : L (1 + (zA ✳ zB)) = L (1 + zA) + L (1 + zB) := by
-  rw [one_add_multAdd, hL]
+  rw [one_add_circ, hL]
 
 /-! ### The third law: the identity, and the wall you cannot reach -/
 
 /-- As `T → 0` every excess goes to `0`, the identity, and the identity composes to the
 identity. -/
-theorem third_law_identity : (0 : R) ✳ 0 = 0 := multAdd_zero 0
+theorem third_law_identity : (0 : R) ✳ 0 = 0 := circ_zero 0
 
-/-- Residual entropy: ground-state degeneracies compose by mult-add of `g - 1`. -/
+/-- Residual entropy: ground-state degeneracies compose by the circle operation of `g - 1`. -/
 theorem residual_degeneracy (g1 g2 : R) : g1 * g2 - 1 = (g1 - 1) ✳ (g2 - 1) :=
   partition_square g1 g2
 
-/-- Pauling's ice: `W = (3 / 2) ^ N`, so `W - 1` is the mult-add power of `1 / 2`. -/
+/-- Pauling's ice: `W = (3 / 2) ^ N`, so `W - 1` is the circle power of `1 / 2`. -/
 theorem pauling_ice [CharZero K] (n : ℕ) : 1 + mpow (1 / 2 : K) n = (3 / 2) ^ n := by
   rw [one_add_mpow]; norm_num
 
-/-- Landauer: `n` bits have `2 ^ n` states, and `2 ^ n - 1` is the mult-add power of `1`. -/
+/-- Landauer: `n` bits have `2 ^ n` states, and `2 ^ n - 1` is the circle power of `1`. -/
 theorem landauer_states (n : ℕ) : 1 + mpow (1 : R) n = 2 ^ n := by
   rw [one_add_mpow, one_add_one_eq_two]
 
@@ -120,19 +120,19 @@ theorem landauer_states (n : ℕ) : 1 + mpow (1 : R) n = 2 ^ n := by
 keeps `T` above `0`. -/
 theorem cooling_step_pos [LinearOrder R] [IsStrictOrderedRing R] (a b : R) (ha : 0 < 1 + a)
     (hb : 0 < 1 + b) : 0 < 1 + (a ✳ b) := by
-  rw [one_add_multAdd]; exact mul_pos ha hb
+  rw [one_add_circ]; exact mul_pos ha hb
 
 /-- Unattainability: any finite list of cooling steps, each short of the wall, stays short of
 it. -/
 theorem unattainable [LinearOrder R] [IsStrictOrderedRing R] (l : List R)
-    (h : ∀ x ∈ l, 0 < 1 + x) : 0 < 1 + multAddList l := by
-  rw [one_add_multAddList]
+    (h : ∀ x ∈ l, 0 < 1 + x) : 0 < 1 + foldCirc l := by
+  rw [one_add_foldCirc]
   exact List.prod_pos (by simpa using h)
 
-/-- `T = 0` is the wall `-1`, and mult-add only reaches the wall if some step is already on
-it. -/
+/-- `T = 0` is the wall `-1`, and the circle operation only reaches the wall if some step is already
+on it. -/
 theorem never_the_wall [LinearOrder R] [IsStrictOrderedRing R] (l : List R)
-    (h : ∀ x ∈ l, 0 < 1 + x) : multAddList l ≠ -1 := by
+    (h : ∀ x ∈ l, 0 < 1 + x) : foldCirc l ≠ -1 := by
   intro heq
   have := unattainable l h
   rw [heq] at this
@@ -147,24 +147,24 @@ theorem equipartition (s r : R) (hs : s * s = r) (m : ℕ) :
 /-! ### Fermions are the cube; bosons are the way back -/
 
 /-- Fermion grand partition function: each mode is empty or full (Pauli), so
-`Ξ = ∏ (1 + zᵢ) = 1 + (z₁ ✳ ⋯ ✳ zₙ)`. This is `MultAdd.one_add_multAddList`. -/
-theorem fermion_lift (l : List R) : 1 + multAddList l = (l.map (1 + ·)).prod :=
-  one_add_multAddList l
+`Ξ = ∏ (1 + zᵢ) = 1 + (z₁ ✳ ⋯ ✳ zₙ)`. This is `CircleOp.one_add_foldCirc`. -/
+theorem fermion_lift (l : List R) : 1 + foldCirc l = (l.map (1 + ·)).prod :=
+  one_add_foldCirc l
 
 /-- Every many-fermion state is one corner of the cube (one subset of occupied modes). This is
-`MultAdd.one_add_multAddList_eq_sum_sublists`. -/
-theorem fermion_cube (l : List R) : 1 + multAddList l = (l.sublists'.map List.prod).sum :=
-  one_add_multAddList_eq_sum_sublists l
+`CircleOp.one_add_foldCirc_eq_sum_sublists`. -/
+theorem fermion_cube (l : List R) : 1 + foldCirc l = (l.sublists'.map List.prod).sum :=
+  one_add_foldCirc_eq_sum_sublists l
 
-/-- A boson mode: `Ξ_B = 1 / (1 - z) = 1 + multAddInv (-z)`. The excess `z / (1 - z)` is the way
+/-- A boson mode: `Ξ_B = 1 / (1 - z) = 1 + circInv (-z)`. The excess `z / (1 - z)` is the way
 back from a negative fermion. -/
-theorem boson_mode (z : K) (h : 1 - z ≠ 0) : (1 + multAddInv (-z)) * (1 - z) = 1 := by
+theorem boson_mode (z : K) (h : 1 - z ≠ 0) : (1 + circInv (-z)) * (1 - z) = 1 := by
   rw [sub_eq_add_neg] at h ⊢
   rw [← inv_one_add _ h, inv_mul_cancel₀ h]
 
 /-- Boson–fermion duality, one mode: `Ξ_B(z) * Ξ_F(-z) = 1`. -/
-theorem boson_fermion_dual (z : K) (h : 1 - z ≠ 0) : multAddInv (-z) ✳ -z = 0 :=
-  multAddInv_multAdd (-z) (by rwa [← sub_eq_add_neg])
+theorem boson_fermion_dual (z : K) (h : 1 - z ≠ 0) : circInv (-z) ✳ -z = 0 :=
+  circInv_circ (-z) (by rwa [← sub_eq_add_neg])
 
 /-- Fermi function: with Boltzmann odds `E` the occupation is `1 / (1 + E)` and
 `t = (E - 1) / (E + 1)`. Adding energies multiplies odds, and then `t` composes by velocity
@@ -195,28 +195,28 @@ theorem vel_identity (v : K) : vel 0 v = v := by simp [vel]
 /-! ### Engines, fridges, heat pumps -/
 
 /-- Two engines in series, the second running on the first's waste heat: total work over heat in
-is `wAdd (-1) η₁ η₂` (the failure-union rule). -/
+is `circK (-1) η₁ η₂` (the failure-union rule). -/
 theorem engine_cascade (Qh e1 e2 : R) :
-    e1 * Qh + e2 * (Qh - e1 * Qh) = wAdd (-1) e1 e2 * Qh := by
-  unfold wAdd; ring
+    e1 * Qh + e2 * (Qh - e1 * Qh) = circK (-1) e1 e2 * Qh := by
+  unfold circK; ring
 
-/-- Carnot: `η(Th, Tc) = wAdd (-1) (η(Th, Tm)) (η(Tm, Tc))`; the lift `1 - η` is `Tc / Th`. -/
+/-- Carnot: `η(Th, Tc) = circK (-1) (η(Th, Tm)) (η(Tm, Tc))`; the lift `1 - η` is `Tc / Th`. -/
 theorem carnot_series (h m c : K) (hm : m ≠ 0) :
-    1 - c / h = wAdd (-1) (1 - m / h) (1 - c / m) := by
-  unfold wAdd; field_simp; ring
+    1 - c / h = circK (-1) (1 - m / h) (1 - c / m) := by
+  unfold circK; field_simp; ring
 
 /-- The `k = -1` wall is the perfect engine: one perfect stage makes all perfect. -/
-theorem perfect_stage (e : R) : wAdd (-1) 1 e = 1 := by
-  unfold wAdd; ring
+theorem perfect_stage (e : R) : circK (-1) 1 e = 1 := by
+  unfold circK; ring
 
 /-- Two fridges in cascade (the second pumps the first's rejected heat): work per unit of cold
-heat composes by plain mult-add. -/
+heat composes by the plain circle operation. -/
 theorem fridge_cascade (Qc u1 u2 : R) : u1 * Qc + u2 * (Qc + u1 * Qc) = (u1 ✳ u2) * Qc := by
-  unfold multAdd; ring
+  unfold circ; ring
 
-/-- Running an engine backwards is the mult-add inverse: `η / (1 - η) = multAddInv (-η)`. -/
-theorem reverse_is_inverse (eta : K) : eta / (1 - eta) = multAddInv (-eta) := by
-  rw [multAddInv, neg_neg, sub_eq_add_neg]
+/-- Running an engine backwards is the circle inverse: `η / (1 - η) = circInv (-η)`. -/
+theorem reverse_is_inverse (eta : K) : eta / (1 - eta) = circInv (-eta) := by
+  rw [circInv, neg_neg, sub_eq_add_neg]
 
 /-- So `1 + u` is the reciprocal of the engine's lift `1 - η`. -/
 theorem fridge_lift (eta : K) (h : 1 - eta ≠ 0) : (1 + eta / (1 - eta)) * (1 - eta) = 1 := by
@@ -229,22 +229,22 @@ theorem carnot_fridge (h c : K) (hc : c ≠ 0) : 1 + (h - c) / c = h / c := by
 /-- Curzon–Ahlborn (efficiency at maximum power): with `s * s = Tc / Th`, `η_CA = 1 - s` and
 `η_C = 1 - s * s`. Two CA steps make one Carnot step: CA is the half-step of the `k = -1`
 climb. -/
-theorem curzon_ahlborn_half (s : R) : wAdd (-1) (1 - s) (1 - s) = 1 - s * s := by
-  unfold wAdd; ring
+theorem curzon_ahlborn_half (s : R) : circK (-1) (1 - s) (1 - s) = 1 - s * s := by
+  unfold circK; ring
 
-/-- CA engines in series also compose by `wAdd (-1)` (and so do Otto cycles). -/
-theorem ratio_series (s1 s2 : R) : 1 - s1 * s2 = wAdd (-1) (1 - s1) (1 - s2) := by
-  unfold wAdd; ring
+/-- CA engines in series also compose by `circK (-1)` (and so do Otto cycles). -/
+theorem ratio_series (s1 s2 : R) : 1 - s1 * s2 = circK (-1) (1 - s1) (1 - s2) := by
+  unfold circK; ring
 
 /-- The second law composes: stages below their Carnot bounds (`rᵢ ≤ 1 - ηᵢ`, `0 ≤ rᵢ`) make a
 cascade below the overall bound `1 - r₁ * r₂`. -/
 theorem second_law_composes [LinearOrder R] [IsStrictOrderedRing R] (e1 e2 r1 r2 : R)
     (h1 : 0 ≤ r1) (h2 : 0 ≤ r2) (b1 : r1 ≤ 1 - e1) (b2 : r2 ≤ 1 - e2) :
-    wAdd (-1) e1 e2 ≤ 1 - r1 * r2 := by
-  rw [wAdd_neg_one]
+    circK (-1) e1 e2 ≤ 1 - r1 * r2 := by
+  rw [circK_neg_one]
   linarith [mul_le_mul b1 b2 h2 (h1.trans b1)]
 
-/-! ### Tsallis: the `q`-sum is weighted mult-add with `k = 1 - q` -/
+/-! ### Tsallis: the `q`-sum is the weighted circle operation with `k = 1 - q` -/
 
 /-- Power sums of independent sources multiply (`f = (· ^ q)` is multiplicative). -/
 theorem power_sum_multiplies {M F : Type*} [Mul M] [FunLike F M R] [MulHomClass F M R] (f : F)
@@ -252,25 +252,25 @@ theorem power_sum_multiplies {M F : Type*} [Mul M] [FunLike F M R] [MulHomClass 
   rw [map_outer, sum_outer]
 
 /-- Tsallis pseudo-additivity: if `1 + k * S` is the power sum for `A`, for `B` and for the pair
-(whose power sum is the product), then `S_AB = wAdd k S_A S_B`. -/
+(whose power sum is the product), then `S_AB = circK k S_A S_B`. -/
 theorem tsallis_composes [IsDomain R] (k SA SB SAB PA PB : R) (hk : k ≠ 0)
     (hA : 1 + k * SA = PA) (hB : 1 + k * SB = PB) (hAB : 1 + k * SAB = PA * PB) :
-    SAB = wAdd k SA SB := by
+    SAB = circK k SA SB := by
   apply mul_left_cancel₀ hk
   apply add_left_cancel (a := 1)
-  rw [hAB, one_add_mul_wAdd, hA, hB]
+  rw [hAB, one_add_mul_circK, hA, hB]
 
-/-- The `q`-logarithm `ln_q u = (u ^ k - 1) / k` obeys `ln_q (u * v) = wAdd k (ln_q u) (ln_q v)`.
+/-- The `q`-logarithm `ln_q u = (u ^ k - 1) / k` obeys `ln_q (u * v) = circK k (ln_q u) (ln_q v)`.
 Here `f` stands for `u ↦ u ^ k`. -/
-theorem qlog_wAdd {M F : Type*} [Mul M] [FunLike F M K] [MulHomClass F M K] (f : F) (k : K)
+theorem qlog_circK {M F : Type*} [Mul M] [FunLike F M K] [MulHomClass F M K] (f : F) (k : K)
     (u v : M) (hk : k ≠ 0) :
-    (f (u * v) - 1) / k = wAdd k ((f u - 1) / k) ((f v - 1) / k) := by
-  rw [map_mul]; unfold wAdd; field_simp; ring
+    (f (u * v) - 1) / k = circK k ((f u - 1) / k) ((f v - 1) / k) := by
+  rw [map_mul]; unfold circK; field_simp; ring
 
 /-- Rényi entropy `log (1 + k * S) / k` adds: the logarithm of the lift. -/
 theorem renyi_adds {G : Type*} [Add G] (L : R → G) (hL : ∀ x y, L (x * y) = L x + L y)
-    (k SA SB : R) : L (1 + k * wAdd k SA SB) = L (1 + k * SA) + L (1 + k * SB) := by
-  rw [one_add_mul_wAdd, hL]
+    (k SA SB : R) : L (1 + k * circK k SA SB) = L (1 + k * SA) + L (1 + k * SB) := by
+  rw [one_add_mul_circK, hL]
 
 /-! ### The Ising chain: series is parity, parallel is velocity, duality is the lens -/
 
@@ -284,8 +284,8 @@ theorem decimation_den (X1 X2 : R) : (X1 * X2 + 1) + (X1 + X2) = (X1 + 1) * (X2 
 /-- In the chance `p` that two linked spins disagree (`tanh K = 1 - 2 * p`), bonds in series
 compose at `k = -2`, the parity weight (Matsui's piling-up rule). -/
 theorem ising_series (p1 p2 : R) :
-    1 - 2 * wAdd (-2) p1 p2 = (1 - 2 * p1) * (1 - 2 * p2) := by
-  unfold wAdd; ring
+    1 - 2 * circK (-2) p1 p2 = (1 - 2 * p1) * (1 - 2 * p2) := by
+  unfold circK; ring
 
 /-- The lens of velocity addition, `(1 - t) / (1 + t)`. -/
 def lens (t : K) : K := (1 - t) / (1 + t)
@@ -367,11 +367,12 @@ theorem shields (n r : K) (h2 : 1 + (n - 1) * r ≠ 0) :
     rw [eq_div_iff h2, sub_mul, div_mul_cancel₀ _ h2]; ring
   rw [e, div_div_div_cancel_right₀ h2, mul_div_assoc]
 
-/-! ### Lee–Yang: bonds are weighted mult-add squares -/
+/-! ### Lee–Yang: bonds are the weighted circle operation squares -/
 
-/-- At infinite temperature (`a = 1`) a bond's Lee–Yang square is the plain mult-add square. -/
+/-- At infinite temperature (`a = 1`) a bond's Lee–Yang square is the plain circle operation square.
+-/
 theorem bond_infinite_T (x y : R) : 1 + 1 * x + 1 * y + x * y = 1 + (x ✳ y) := by
-  unfold multAdd; ring
+  unfold circ; ring
 
 /-- At zero temperature (`a = 0`) only the diagonal corners survive. -/
 theorem bond_zero_T (x y : R) : 1 + 0 * x + 0 * y + x * y = 1 + x * y := by ring
@@ -387,9 +388,9 @@ def chain3 (a b z : R) : R :=
   1 + (a + a * b + b) * z + (b + a + a * b) * (z * z) + z * z * z
 
 /-- The middle coefficients of the three-spin chain are `a ✳ b`. -/
-theorem chain3_multAdd (a b z : R) :
+theorem chain3_circ (a b z : R) :
     chain3 a b z = 1 + (a ✳ b) * z + (a ✳ b) * (z * z) + z * z * z := by
-  unfold chain3 multAdd; ring
+  unfold chain3 circ; ring
 
 /-- The chain factors as `(1 + z) * (1 + (m - 1) * z + z ^ 2)` with `m = a ✳ b`. -/
 theorem chain3_factor (m z : R) :
@@ -398,7 +399,7 @@ theorem chain3_factor (m z : R) :
 /-- Ferromagnetic bonds (`0 ≤ a, b ≤ 1`) give `0 ≤ a ✳ b ≤ 3`. -/
 theorem chain3_ferro_bound [LinearOrder R] [IsStrictOrderedRing R] (a b : R) (ha0 : 0 ≤ a)
     (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) : 0 ≤ a ✳ b ∧ a ✳ b ≤ 3 := by
-  unfold multAdd
+  unfold circ
   constructor
   · positivity
   · nlinarith [mul_le_mul ha1 hb1 hb0 zero_le_one]
@@ -426,7 +427,7 @@ theorem wick_den (i q a b : R) (hi : i * i = -1) :
 /-! ### Fluctuation theorems and chemistry -/
 
 /-- Jarzynski: for independent processes the averages `⟨exp (-β * W)⟩` multiply (weights times
-probabilities form a grid), so `⟨exp (-β * W)⟩ - 1` mult-adds. -/
+probabilities form a grid), so `⟨exp (-β * W)⟩ - 1` composes. -/
 theorem jarzynski_composes (xs ys : List R) :
     (outer xs ys).sum - 1 = (xs.sum - 1) ✳ (ys.sum - 1) := by
   rw [sum_outer, partition_square]

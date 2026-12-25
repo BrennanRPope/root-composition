@@ -3,7 +3,7 @@ module
 public import FusedAlgebra.Basic
 
 /-!
-# Fermat's Last Theorem for exponent 4, and its mult-add form
+# Fermat's Last Theorem for exponent 4, and its circle-operation form
 
 The core-Lean library proved by hand, with Fermat's infinite descent, that `x ^ 4 + y ^ 4` is
 never a square for nonzero naturals. That is known mathematics and is already in mathlib:
@@ -19,8 +19,8 @@ the mathlib ones, and keeps the two pieces of the descent that are statements in
   corollary of mathlib's `PythagoreanTriple.coprime_classification'`.
 * `no_x4_y4_z2`: `x ^ 4 + y ^ 4 ≠ z ^ 2` for nonzero naturals (mathlib's `not_fermat_42`).
 * `fermat4`: `x ^ 4 + y ^ 4 ≠ z ^ 4` for nonzero naturals (mathlib's `fermatLastTheoremFour`).
-* `fourth_power_ne_mpow_four`: the mult-add form. Since `1 + mpow s 4 = (1 + s) ^ 4`, the
-  statement "`q ^ 4` is the mult-add fourth power of `s`" means `1 + q ^ 4 = (1 + s) ^ 4`; no
+* `fourth_power_ne_mpow_four`: the circle operation form. Since `1 + mpow s 4 = (1 + s) ^ 4`, the
+  statement "`q ^ 4` is the circle fourth power of `s`" means `1 + q ^ 4 = (1 + s) ^ 4`; no
   nonzero rational `q` and rational `s` do this.
 
 The three headline theorems sit in the root namespace, as they did in the original.
@@ -72,9 +72,9 @@ theorem no_x4_y4_z2 (x y z : ℕ) (hx : x ≠ 0) (hy : y ≠ 0) : x ^ 4 + y ^ 4 
 theorem fermat4 (x y z : ℕ) (hx : x ≠ 0) (hy : y ≠ 0) : x ^ 4 + y ^ 4 ≠ z ^ 4 := fun h ↦
   no_x4_y4_z2 x y (z ^ 2) hx hy (by rw [h, ← pow_mul])
 
-open MultAdd in
-/-- The mult-add form of Fermat's Last Theorem for exponent 4: for rationals `q ≠ 0` and `s`,
-`q ^ 4` is never the mult-add fourth power `mpow s 4 = (1 + s) ^ 4 - 1`. A corollary of
+open CircleOp in
+/-- The circle operation form of Fermat's Last Theorem for exponent 4: for rationals `q ≠ 0` and
+`s`, `q ^ 4` is never the circle fourth power `mpow s 4 = (1 + s) ^ 4 - 1`. A corollary of
 mathlib's `fermatLastTheoremFour`, through `fermatLastTheoremFor_iff_rat`. -/
 theorem fourth_power_ne_mpow_four (q s : ℚ) (hq : q ≠ 0) : q ^ 4 ≠ mpow s 4 := by
   intro h

@@ -1,5 +1,5 @@
 original	status	new_name	note
-star_def	dropped	MultAdd.multAdd_def	the file-local ✳ notation is now the library notation; its unfolding lemma is in Basic
+star_def	dropped	CircleOp.circ_def	the file-local ✳ notation is now the library notation; its unfolding lemma is in Basic
 C	mathlib	Complex	pairs of rationals are replaced by ℂ (ℚ(i) sits inside it)
 C.ext'	mathlib	Complex.ext	
 C.one	mathlib	One.one	1 : ℂ
