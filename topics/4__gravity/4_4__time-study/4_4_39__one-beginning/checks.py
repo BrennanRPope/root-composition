@@ -46,10 +46,12 @@ even = {g: Loop(1500, g) for g in (0.7, 1, 2, 5)}
 worst = {g: max(abs(fill(h, t) * 4 / 3 - 1) for t in late) for g, h in even.items()}
 check("B2 then: share the room one third to two thirds and the gain in halves, and space grows evenly by itself", max(worst.values()) < 0.01,
       "events in rows 1 to 12: " + str(even[1].n[1:13]) + "; events per unit of room stay at three quarters within " + ", ".join(f"{100 * v:.1f}% (gain {g})" for g, v in worst.items()))
-other = {s: np.ptp([fill(Loop(1500, 1, s), t) for t in late]) * 4 / 3 for s in ((1, 2), (4, 7), (3, 5), (5, 8), (2, 3), (5, 7), (3, 4), (4, 5))}
-check("B2 then: no other share of the room does it", min(v for s, v in other.items() if s != (2, 3)) > 5 * other[(2, 3)],
-      "swing in events per unit of room: " + ", ".join(f"{a}/{b}: {100 * v:.0f}%" for (a, b), v in other.items()))
-splits, rows = [], 1500                                      # when each account of one generation splits, the rows made very short
+shares = {(k, k + 1): Loop(1500, 1, (k, k + 1)) for k in range(1, 10)} | {s: Loop(1500, 1, s) for s in ((3, 5), (5, 8), (5, 7), (16, 17))}
+other = {s: np.ptp([fill(h, t) for t in late]) / np.mean([fill(h, t) for t in late]) for s, h in shares.items()}
+doubling = {(2, 3), (4, 5), (8, 9), (16, 17)}
+check("B2 then: which shares do it: the larger part must be 2, 4, 8 … times the smaller, and nothing else tried does", max(other[s] for s in doubling) < 0.025 and min(v for s, v in other.items() if s not in doubling) > 0.035,
+      "swing in events per unit of room: " + ", ".join(f"{a}/{b}: {100 * v:.0f}%" for (a, b), v in sorted(other.items(), key=lambda kv: kv[0][0] / kv[0][1])))
+splits = []                                                  # when each account of one generation splits, the rows made very short
 stack = [(1.0, 1.0, 0.0, 0)]
 while stack:
     room, gain, t, k = stack.pop()
@@ -96,9 +98,9 @@ for b in grown[0].births:
     per[b.chain] += len(b.events)
 ends = sorted((e.room, e.gain, e.toll) for b in grown[0].births if b.chain == D for e in b.events)
 same = sum(g.history() == grown[0].history() for g in grown)
-steps = [b.count for b in grown[0].births]
+behind = [b.count - len(b.events) for b in grown[0].births]
 check("B6 born one event at a time from one event, in any legal order, the history is the same, and it is the one grown by rows",
-      same == len(orders) and per == rowed.n and sorted(r for r, _, _ in ends) == sorted(rowed.rooms[-1].tolist()) and steps == sorted(steps),
+      same == len(orders) and per == rowed.n and sorted(r for r, _, _ in ends) == sorted(rowed.rooms[-1].tolist()) and behind == sorted(behind),
       f"{same} of {len(orders)} orders, {grown[0].number} events; least behind it first never goes back")
 
 # ---- 7: content

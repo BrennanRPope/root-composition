@@ -33,7 +33,7 @@ class Log:
 
     def __init__(self, first, depth, order="least behind", pots=None, pay=pay, loop=False):
         self.births, self.ready, self.number, self.depth, self.order = [], [], 0, depth, order
-        self.waiting, self.pay = {}, pay
+        self.waiting, self.pay, self.toss = {}, pay, random.Random(0)     # toss: settles ties, the same way every run
         self.pots = dict.fromkeys(range(pots), 0) if pots else None
         row = []
         for i, (room, gain, toll) in enumerate(first):
@@ -70,7 +70,7 @@ class Log:
             return
         past = a.birth.past | b.birth.past
         key = {"least behind": past.bit_count(), "longest chain": chain, "deepest first": -chain}.get(self.order) if isinstance(self.order, str) else self.order.random()
-        heapq.heappush(self.ready, (key, self.number + random.random(), a, b, past))
+        heapq.heappush(self.ready, (key, self.number + self.toss.random(), a, b, past))
 
     def bear(self, a, b, past):
         new = Birth()

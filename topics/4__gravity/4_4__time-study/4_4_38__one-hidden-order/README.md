@@ -8,7 +8,7 @@
 ![Three pictures of the same dotted history, each half blue. In the first the blue fills level by level; in the second it runs up one corner; in the third it is ragged](figures/oh1_three_orders.png)
 
 **What this is.** The quantum side needs a write order that nobody can read: which end of an entangled pair is written first ([3.3.3.4.1](../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_1__write-order/README.md)). The gravity side grew its log by shared rows. Can both use one order?
-Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **9 of 9 pass** in about 20 s, against bars set before the run (below). Pictures: [`figures.py`](figures.py). No Lean yet.
+Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **9 of 9 pass** in about 20 s, against bars set before the run (below). Pictures: [`figures.py`](figures.py). Lean: [`Lean_4_4_38__OneHiddenOrder.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_38__OneHiddenOrder.lean) (step 2, for any rule that reads its parents only, and for these accounts).
 
 **What it isn't.** One direction of space, with 4.4.37's rule, which is put in by hand. It gives no reason why the order must be one and not another.
 
@@ -63,7 +63,7 @@ difference, and there is none at all. *Shape:* a jigsaw. The picture is in the p
 202 orders were run to the end, 200 of them random and one that races up a single corner before touching the rest: one history, to the last whole number (H1, H2). The idea is known. Causal-set growth asks for it under the name of label invariance, and rewriting
 systems have it as confluence. What is ours is that a growth rule that *bends* has it.
 
-**What would break it** (H7). Let the events of one place draw on a shared pot, first come first served. Now 20 orders give 20 histories, between 7,493 and 7,765 events. *Rule of thumb:* whatever two far-apart events share must have been shared out before they part.
+**What would break it** (H7). Let the events of one place draw on a shared pot, first come first served. Now 20 orders give 20 histories, between 7,493 and 7,876 events. *Rule of thumb:* whatever two far-apart events share must have been shared out before they part.
 4.4.35 had just such a pot; accounts are what it takes to do without.
 
 ### 3. Least behind it first
@@ -97,9 +97,9 @@ worked out from the answers, and the table of answers doesn't notice the order. 
 ## What it could become
 
 1. **A reason for one order.** It would take something that both sides can feel and that differs between clocks. Growth is ruled out here, for every rule in which an event looks only at its parents.
-2. **A beginning in place of a first row.** Equal counts lie along the first row's own "now". Grown from one beginning, as on 4.4.33, they would lie at equal age, with no shared frame. Accounts have not been run from a single beginning yet.
+2. **A beginning in place of a first row.** Done on [4.4.39](../4_4_39__one-beginning/README.md): grown from one event, equal counts single out the beginning and no frame.
 3. **Ties.** The same history, with a pair written along it: do ties follow the gap at every distance?
-4. **Step 2 in Lean.** It is a short argument over any rule that reads its parents only.
+4. **Ready to the end in Lean.** The Lean file takes a finished log as given; that a log with a last row can always be finished is run by the checks.
 
 ## Assumptions
 
