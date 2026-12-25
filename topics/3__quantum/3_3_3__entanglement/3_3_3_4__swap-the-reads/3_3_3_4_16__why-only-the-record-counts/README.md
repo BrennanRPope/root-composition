@@ -57,16 +57,16 @@ The squares are never mentioned. They come afterwards, from 3.3.3.4.14.
 |---|---|
 | **No longer put in** | that only the record counts; that a strand at rest reads as rest; and, from the pages before, the tie, the odds and the coin |
 | **Readings, not yet part of the theory** | the table above applies counting, locality and grouping to *how often* things happen. [AXIOMS](../../../../../docs/AXIOMS.md) speaks of records, and only its named reading "ensemble additivity" speaks of many runs. Whether to name these readings there is the maintainer's decision |
-| **Arrows that can cancel** | half earned, as on 3.3.3.4.13. That a cell's values are numbers with turns, a half turn being minus one, is core result 2.9 (values are complex, C82), and 2.10 carries it to many cells. That a birth may mix the arrows of a strand's different answers, by a turn that keeps squares, is still by hand |
+| **Arrows that can cancel** | earned but for one reading. That a cell's values are numbers with turns, a half turn being minus one, is core result 2.9 (values are complex, C82), and 2.10 carries it to many cells. That a birth may mix the arrows of different answers, by a turn that keeps squares, comes from the clock's own tick between two neighbouring cells, on [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md); it reads a strand's answers as places |
 
 **What each theory gives.** Relativity: what stands idle far away changes nothing. Quantum theory: one record that all steps act on.
 
 ## What came of it
 
-**A lead worth following? Yes.** The growing log's three inputs are now down to how records work, plus counting. What is left by hand is one thing: that arrows of different answers mix by turns that keep squares.
+**A lead worth following? Yes.** The growing log's three inputs are now down to how records work, plus counting. One thing was left by hand here, that arrows of different answers mix by turns that keep squares. [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) goes for it.
 
 **What it could become**
-- *Why arrows mix.* What it would take: a reason why one answer of a strand can be turned into a mix of two, without losing any. If shares are to be kept by every step that loses nothing, the mixing steps must keep squares; so the open part is that there are any.
+- *Why arrows mix.* Found for two neighbouring cells on [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md): the clock's own tick is such a turn.
 - *One named reading in place of four.* They may all say "how often is read off the record, like everything else". What it would take: a wording that gives all four and compares no two pasts.
 
 ## Set down before the proof
