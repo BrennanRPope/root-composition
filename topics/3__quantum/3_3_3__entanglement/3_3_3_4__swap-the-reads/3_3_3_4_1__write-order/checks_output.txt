@@ -1,0 +1,12 @@
+PASS O1 past count and longest chain both respect happened before, in every pair of 15 sizes and kinds of history
+PASS O2 far-apart pairs with equal counts thin out as the log grows, about like 1/N  golden 2.78% at 251 events, 0.233% at 4000; scatter 1.46% at 250 events, 0.099% at 4000; clump 1.70% at 250 events, 0.112% at 4000
+PASS O4 a miss: the two clocks order some far-apart pairs in opposite ways, and a clump makes it worse  share of far pairs at the largest size: golden 2.2%, scatter 3.3%, clump 5.5%
+PASS O3a the golden boost leaves the count exactly as it was (200 events, boosted 1, 2 and 3 times)
+PASS O3b events of equal count lie at equal age: age read from the count is within 2% of the true age past a count of 1000  1390 events, worst 0.08%
+PASS O5a answers for two pairs, a chain of four and a lopsided three: every write order gives the same exact table  108 runs of the log
+PASS O5b the pair passes both columns of the two-target check in either order, so in the one the past count gives  score 2.8284, values changed by the swap 32.2%
+PASS O6a one readable bit is enough to signal: the pair's coin, up or down  B's odds move by 0.707 when A changes setting
+PASS O6b a surprise: the rest of the start is safe to read in full, though it tells whether the two answers will agree  338 values of the hidden number, no signal from any
+PASS O6c turning the pair's own zero by half a turn flips both answers and gives back the same collection of starts
+
+10/10 pass
