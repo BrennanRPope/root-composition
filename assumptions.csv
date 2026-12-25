@@ -401,7 +401,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross,Moves.Borrowed.layers_cons,y
 FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross,Moves.Borrowed.layers_stable,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross,Moves.Borrowed.on_dial,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross,Moves.Borrowed.order_gap_cross,yes,,,
-FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross,Moves.Borrowed.stretch_aggregate,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross,Moves.Borrowed.swap_across_dials,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross,Moves.Borrowed.yield_affine_maps_commute_iff_cross_product_is_zero,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross,Moves.Borrowed.yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials,yes,,,
