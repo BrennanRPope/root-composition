@@ -357,6 +357,7 @@ import FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice
 import FusedAlgebra.Topics.Lean_4_4_29_25__BondiCycle
 import FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass
 import FusedAlgebra.Topics.Lean_4_4_30__AppendOnly
+import FusedAlgebra.Topics.Lean_4_4_38__OneHiddenOrder
 import FusedAlgebra.Topics.Lean_4_4_29_32_1__ReadingsFromCore
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_1__TurnsBuilt
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
