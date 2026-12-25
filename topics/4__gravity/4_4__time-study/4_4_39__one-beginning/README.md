@@ -21,7 +21,7 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 3. **The frame has moved, not gone.** No frame is laid across space by hand any more. What is left is the frame of the expansion itself: at each event, the motion that comes straight from the beginning. Every place has its own, and every place sees the same. Bends don't show it. Past counts do, and so does light
    that has gone once round the whole loop.
 4. **Content still bends** patches by the rule of [4.4.35](../4_4_35__content-sets-growth/README.md): 1.05 of what is expected with content everywhere, 1.06 with content on one stretch.
-5. **Any legal order still writes the same history,** although the first strands meet each other.
+5. **Any legal order still writes the same history,** although the first strands meet each other. The proof of 4.4.38 covers every rule that reads its parents only, and this one does.
 
 | Step | Relativity: every observer reads the same | Quantum: waves, and a pair read in either order |
 |---|---|---|
@@ -124,7 +124,7 @@ Everything in it is local, in whole numbers, and reads the two parents only. **P
 - The rule above, put in by hand; the sharing two to one is chosen from a wide class because it never strays, not derived from the axioms.
 - Space closes into a loop. The other choice with finitely many events, two strands that never meet anything, writes nothing further.
 - Light rays and bends are read off as on 4.4.35. All results of the runs are numerical, at the sizes given; the argument of step 3 is exact for rows made very short, and holds here up to the rounding to whole rows.
-- That any legal order writes the same history is the argument of 4.4.38, with a Lean file for a first row in a line; the loop is checked in 103 orders.
+- That any legal order writes the same history is proved in Lean on 4.4.38 for every rule that reads its parents only. The accounts there start from a row in a line. That the loop's accounts are such a rule too is read off the code, not proved in Lean; it is checked in 103 orders.
 
 ## Known vs new
 

@@ -680,3 +680,5 @@ K678	How much happened before each event is itself a legal write order, and even
 K679	A pair written as one entry has some wired loop with no answer and some with two, unless one of its ends never looks at the far setting	1		
 K680	A log of entangled pairs with one fixed start gives the same table of answers in every legal write order, wires included	1		
 K681	A run of a log of pairs depends on the write order only through which end of each pair goes first	1		
+K686	A log whose events read their parents only is the same history in every legal order of births, so nothing worked out from the finished log shows the order	2	Base 2 (it puts the order growth runs in and the order an entangled pair is written in under one hidden order)	
+K687	The growing log whose accounts split and bend space by content is the same history in every legal order of births	1		

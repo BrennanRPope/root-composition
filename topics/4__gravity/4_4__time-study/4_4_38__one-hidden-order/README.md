@@ -8,7 +8,7 @@
 ![Three pictures of the same dotted history, each half blue. In the first the blue fills level by level; in the second it runs up one corner; in the third it is ragged](figures/oh1_three_orders.png)
 
 **What this is.** The quantum side needs a write order that nobody can read: which end of an entangled pair is written first ([3.3.3.4.1](../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_1__write-order/README.md)). The gravity side grew its log by shared rows. Can both use one order?
-Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **9 of 9 pass** in about 20 s, against bars set before the run (below). Pictures: [`figures.py`](figures.py). Lean: [`Lean_4_4_38__OneHiddenOrder.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_38__OneHiddenOrder.lean) (step 2, for any rule that reads its parents only, and for these accounts).
+Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **9 of 9 pass** in about 20 s, against bars set before the run (below). Pictures: [`figures.py`](figures.py). Lean: [`Lean_4_4_38__OneHiddenOrder.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_38__OneHiddenOrder.lean) (step 2, for any rule that reads its parents only, and for these accounts; no choice, no real numbers).
 
 **What it isn't.** One direction of space, with 4.4.37's rule, which is put in by hand. It gives no reason why the order must be one and not another.
 
@@ -63,6 +63,9 @@ difference, and there is none at all. *Shape:* a jigsaw. The picture is in the p
 202 orders were run to the end, 200 of them random and one that races up a single corner before touching the rest: one history, to the last whole number (H1, H2). The idea is known. Causal-set growth asks for it under the name of label invariance, and rewriting
 systems have it as confluence. What is ours is that a growth rule that *bends* has it.
 
+**It is proved in Lean, for any rule that reads its parents only.** Two growing logs never disagree on an event that both have written (`histories_never_disagree`), so two finished ones are the same history (`same_history_in_every_order`). Growing in some order and being a legal order are the same thing
+(`birth_order_is_legal`, `legal_order_grows`). The accounts of 4.4.37, content included, are such a rule (`accounts_read_parents_only`), from any first row.
+
 **What would break it** (H7). Let the events of one place draw on a shared pot, first come first served. Now 20 orders give 20 histories, between 7,493 and 7,876 events. *Rule of thumb:* whatever two far-apart events share must have been shared out before they part.
 4.4.35 had just such a pot; accounts are what it takes to do without.
 
@@ -99,7 +102,7 @@ worked out from the answers, and the table of answers doesn't notice the order. 
 1. **A reason for one order.** It would take something that both sides can feel and that differs between clocks. Growth is ruled out here, for every rule in which an event looks only at its parents.
 2. **A beginning in place of a first row.** Done on [4.4.39](../4_4_39__one-beginning/README.md): grown from one event, the first row's frame goes, and that of the expansion is left.
 3. **Ties.** The same history, with a pair written along it: do ties follow the gap at every distance?
-4. **Ready to the end in Lean.** The Lean file takes a finished log as given; that a log with a last row can always be finished is run by the checks.
+4. **Finishing, in Lean.** The Lean file shows that a small log grows and finishes. That every log with a last row can be finished is run by the checks, not proved.
 
 ## Assumptions
 
@@ -111,7 +114,7 @@ worked out from the answers, and the table of answers doesn't notice the order. 
 
 | Piece | Status |
 |---|---|
-| Growth that doesn't depend on the order of births | Known: label invariance in causal-set growth (Rideout and Sorkin 2000); confluence in rewriting; networks that wait for their inputs (Kahn 1974) |
+| Growth that doesn't depend on the order of births | Known: label invariance in causal-set growth (Rideout and Sorkin 2000); confluence in rewriting; networks that wait for their inputs (Kahn 1974). Proved here in Lean |
 | Always taking the least first never has to go back | Known (shortest-path search, Dijkstra 1959) |
 | Counting a union by taking off the overlap | Known |
 | **A growth rule that bends by content and has every legal order in common** | Ours; not found in a short search |
