@@ -5,3 +5,4 @@
 # (python3 tools/run_checks.py <path>) only to reproduce it.
 # Each line: a path from the repo root, then a short reason.
 topics/6__big-problems/6_2_6__klein-flow/6_2_6_1__periodic-box/6_2_6_1_1__blowup/checks_blowup.py  closed: B9 records that peak spin does not settle between 192^3 and 256^3
+topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_16__slack-and-springs/checks.py  one-time run: K1a records a miss, the 1/r fit off by 0.076 where 0.05 was asked
