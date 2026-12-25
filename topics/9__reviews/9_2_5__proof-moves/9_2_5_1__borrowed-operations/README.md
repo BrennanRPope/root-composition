@@ -23,8 +23,8 @@ dials that carries a shift.
 if it shortens no proof. So NULL, lazy streams and swizzle, first marked "no", are candidates now, and all sixteen candidates are in Lean as moves
 ([`Lean_9_2_5_1__Candidates.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean),
 core Lean, no `sorry`): fuse, guard, clamp, pin, defer, bracket, halve, decline (NULL), lazy streams and
-swizzle, with GROUP BY and swap across from the earlier round and map, filter, zip and scan as a thin veneer
-over Lean's list functions. Each has a use count and an example in the generated table on [9.2.5](../README.md), and
+swizzle, with GROUP BY and swap across from the earlier round and zip and scan as a thin veneer
+over Lean's list functions (map, filter and flatMap keep Lean's own names). Each has a use count and an example in the generated table on [9.2.5](../README.md), and
 `try_moves` tries every one. The rule for admitting a move is on 9.2.5.
 Under the naming scheme, clamp, pin, bracket and probe are now **yield probabilistic sum stays in unit interval**, **yield wall fixed**, **yield composition monotone in both inputs** and **yield zero product property of aggregate** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
 
@@ -168,8 +168,8 @@ Reverse, a record's `with`).
 
 | LINQ or record feature | What it does | Ours |
 |---|---|---|
-| Select | apply a function to every item | `map` (veneer), and **carry** when the function is a lift |
-| Where | keep the items that pass a test | `filter` (veneer); `filter_guard` |
+| Select | apply a function to every item | Lean's `List.map`, and **carry** when the function is a lift |
+| Where | keep the items that pass a test | Lean's `List.filter`; `filter_guard` |
 | Aggregate | combine a list from a start value | a chain's **aggregate**, `(chain k l).aggregate` |
 | GroupBy | group items by a key | **GROUP BY** by layers (`yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials`) |
 | Join | match rows from two lists | **compose** |
@@ -190,7 +190,7 @@ Reverse, a record's `with`).
 
 | Order | Feature | Proof use here | Likely gain |
 |---|---|---|---|
-| 1 | SelectMany (flatMap; Chunk and Java's flatMap are the same): **built as `unnest`** (below) | a chain of chains is one chain: compose each block, then compose the results, equals composing everything at once | yes: block-by-block arguments (inclusion–exclusion by groups of events) in one statement; a short induction on `aggregate_append` |
+| 1 | SelectMany (flatMap; Chunk and Java's flatMap are the same): **built** (below) | a chain of chains is one chain: compose each block, then compose the results, equals composing everything at once | yes: block-by-block arguments (inclusion–exclusion by groups of events) in one statement; a short induction on `aggregate_append` |
 | 2 | Any (with the wall): **built as `probe`** (below) | the chain lands on the wall −1/k exactly when some element does, because its slope is the product of the slopes and a product is 0 only when a factor is | yes: one global statement in place of checking each element; needs no zero divisors (whole numbers, fractions) |
 | 3 | Take and Skip; TakeWhile and SkipWhile: **built as `cut`** (below) | cut a chain at any point: chain = chain of the first part ∘ chain of the rest; TakeWhile cuts where a test first fails, such as the rising part of a one-peak list | yes: proofs that go "up to the peak, then after" (is unimodal, yield bound by peak) cut the chain once, globally |
 | 4 | Partition (Java's partitioningBy, Kotlin's partition; in LINQ a GroupBy on true and false) | on one dial, a chain is the chain of the items that pass composed with the chain of those that fail | yes: separate positive and negative terms, or events and non-events, in one step |
@@ -203,15 +203,14 @@ Reverse, a record's `with`).
 | 11 | `let` in query syntax | name an intermediate result | notation only: Lean's `let` and `have` already do it |
 | 12 | Cast, OfType | move a list to another number system | covered: `map_aggregate` with the cast as the map |
 
-**Built: unnest (SelectMany).** Brennan, Dec 10, picking from this list: "I think select mini is good"
-(SelectMany). It is the move **unnest**, named for SQL's `UNNEST`, which opens a nested column into rows: `unnest f l`
-is `List.flatMap f l`, a thin veneer like map and filter. What makes it a move is `unnest_aggregate`: composing the unnested
+**Built: a chain of chains (SelectMany).** SelectMany is Lean's `List.flatMap`, and SQL's `UNNEST`, which opens a nested
+column into rows. The fact is `aggregate_flatMap`: composing the flattened
 list is composing each item's block and then the results, so a chain of chains is one chain, for any number of
-blocks of any size (`unnest_blocks` is the same for a list of lists). It is a camera move: the value is kept, only the
-grouping into blocks changes. Proved in core Lean from `aggregate_append` by one induction, in
+blocks of any size (`aggregate_flatten` is the same for a list of lists). The value is kept, only the
+grouping into blocks changes. Proved in core Lean as a setting of yield aggregate
+equal by regrouped composition, in
 [`Lean_9_2_5_1__Candidates.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean)
-(`Moves.Veneer`), with an example in the register, a use count and a place on `try_moves`' list, which closes an
-unnest goal with it. 
+(`Moves.Veneer`), with an example beside it.
 
 **Built: probe (Any) and cut (Take, Skip, TakeWhile, SkipWhile).** Brennan, Dec 10, on the top three: "Yes. I'd like
 to do all of those." **probe** asks a whole chain a yes-or-no question by asking its pieces: any test that a
@@ -486,8 +485,8 @@ core Lean 4, standard axioms only.
 | yield aggregate equal by levelwise composition | candidate (query) | The big composition of a list on dial k equals the composition of each slice's composition, for distinct levels that cover the keys. |
 
 **What was already there.** Fubini for areas (`yield equal iterated areas by swapping order`), splitting an area at a
-point, GROUP BY by layer (section above), and list flattening (`unnest`, dropped Dec 12 as a copy of
-`List.flatMap`). Not there: slicing by fixing a function's value, and gluing.
+point, GROUP BY by layer (section above), and list flattening (Lean's `List.flatMap`,
+with `aggregate_flatMap`). Not there: slicing by fixing a function's value, and gluing.
 
 **Answers to the questions asked.**
 
@@ -517,7 +516,7 @@ aggregates by slices; conjugation (cut, act, put back) for the act-in-the-middle
 - The links to existing moves and theorems are to Lean names on page 9.2.5 and page 0.7, which are proved.
 - The expansion formula in item 1 is checked for three elements in Lean (`dial_three`); the n-element form follows
   from 1 + k·(a ∘ b ∘ …) = (1 + k·a)(1 + k·b)… and is now in Lean (`yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials`).
-- Round 2 (LINQ, records) is a survey: the gains are judgements; SelectMany (`unnest`), Any (`probe`) and Take, Skip and TakeWhile (`cut`) are built and proved over any commutative semiring, `probe_wall` with no zero divisors and 1 ≠ 0. Items 2, 4 and 5 hold on one dial over values with no zero divisors (2) or commuting values (4, 5); across dials order matters.
+- Round 2 (LINQ, records) is a survey: the gains are judgements; SelectMany (`aggregate_flatMap`), Any (`probe`) and Take, Skip and TakeWhile (`cut`) are built and proved over any commutative semiring, `probe_wall` with no zero divisors and 1 ≠ 0. Items 2, 4 and 5 hold on one dial over values with no zero divisors (2) or commuting values (4, 5); across dials order matters.
 - Round 3 (graphics beyond the shaders, animation included) is a survey; slide, zoom, unwrap and morph are built (slide over any commutative semiring and, in lerp form, any field with k ≠ 0; zoom over any commutative semiring with k′·s = k; unwrap and morph over the whole numbers, with morph's hypotheses the quarter-turn conditions and the points given as readings on a p-step circle, not as points of the plane). Morph's continuous form is stated, not proved: it needs real numbers and the sampling step. The morph picture is checked numerically for its own points only. The Three.js names are from its documented API as known, not re-read line by line for this page. The identities in items 1, 2, 6 and 7 are one-line algebra over the fractions with k ≠ 0 (item 2 is proved, `dial_rescale`); item 3's turn count is the argument principle, known, and in core Lean it would be a discrete version.
 - Rounds 4 and 5 (splines; alternatives to Three.js) are surveys, and the gains are judgements, except hull, push and bisect, which are built: hull over the fractions (any weights at least zero; the Bézier form for the quadratic curve only), push over the whole numbers with angles read on a p-step circle and the quarter-turn condition on every pushed step as a hypothesis, bisect for samples at whole-number steps (the continuous intermediate value theorem is not proved; it needs real numbers). Degree elevation is a standard Bézier fact, not proved here. The names are from the libraries' documented APIs as known, not re-read line by line.
 - Round 6 (the sheaf pattern): the covers are finite lists of patches given as yes-or-no tests, not open sets of a

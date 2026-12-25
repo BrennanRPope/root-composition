@@ -164,7 +164,7 @@ def aggregateOfList (k : R) : CompositionCompatibleRelation (circK k) 0 (fun l l
     Shape: draw rings round the links; each ring closes to one link, and the chain of rings has the same
     aggregate.
     Settings: two blocks, l ++ l' (`Borrowed.aggregate_append`, `Veneer.cut`, `Veneer.cut_while`); a list of lists
-    (`Veneer.unnest_blocks`, `Veneer.unnest_aggregate`); one block per level set (yield aggregate equal by levelwise
+    (`Veneer.aggregate_flatten`, `Veneer.aggregate_flatMap`); one block per level set (yield aggregate equal by levelwise
     composition); blocks of two, one from each of two chains (`LevelSets.aggregate_map_compose`); one block per link,
     which is plain reordering.
     Standard terms: generalized associativity and commutativity (algebra); `SUM` over a `GROUP BY` subquery (SQL);

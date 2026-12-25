@@ -174,9 +174,9 @@ example (k a b : Int) : view_as_affine_map k a ⊚ view_as_affine_map k b = view
 -- move: yield affine maps commute iff cross product is zero | query | shortcut | Moves.Borrowed.yield_affine_maps_commute_iff_cross_product_is_zero
 example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := yield_affine_maps_commute_iff_cross_product_is_zero f g
 
--- The candidates from 9.2.5.1, likeliest first, then Brennan's three.
+-- The candidates from 9.2.5.1, likeliest first, then the three kept for being reversible.
 
--- The functional veneer: each name is one line over a core Lean list function (no monads, on purpose).
+-- The functional veneer: zip and scan, each one line over a core Lean list function (no monads, on purpose).
 
 -- move: yield probabilistic sum stays in unit interval | query | candidate | Moves.Borrowed.yield_probabilistic_sum_stays_in_unit_interval
 example (l : List Moves.Fraction) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : 0 ≤ (chain (-1) l).aggregate ∧ (chain (-1) l).aggregate ≤ 1 :=
