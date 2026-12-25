@@ -28,7 +28,7 @@ for k, col, m, name in (("golden", BLUE, "o", "golden grid"), ("scatter", AQUA, 
     q = [z for z in r["rows"] if z["kind"] == k]; b.loglog([z["N"] for z in q], [100 * z["ties"] for z in q], m + "-", color=col, ms=7, mec="white", lw=1.6, label=name)
 b.set_xlabel("events in the log"); b.set_ylabel("far-apart pairs left undecided (%)"); b.legend(frameon=False, fontsize=10); b.set_title("It decides nearly every pair", fontsize=12, loc="left")
 b.set_yticks([.1, .3, 1, 3], ["0.1", "0.3", "1", "3"]); b.set_xticks([300, 1000, 4000], ["300", "1000", "4000"]); b.minorticks_off()
-c.bar([0, 1], r["signal"], color=[RED, BLUE], width=.5); c.set_xticks([0, 1], ["the coin:\nup or down", "the rest:\nagree or not"]); c.set_ylim(0, .85)
+c.bar([0, 1], r["signal"], color=[RED, BLUE], width=.5); c.set_xticks([0, 1], ["the coin:\nup or down", "the rest:\nno signal, but it\nsorts runs into\nscores of 4 and 2"]); c.set_ylim(0, .85)
 for i, z in enumerate(r["signal"]): c.text(i, z + .015, f"{z:.2f}" if z else "none", ha="center", va="bottom", fontsize=12)
 c.set_ylabel("signal to B if this part were read"); c.set_title("What must stay unread", fontsize=12, loc="left")
 for q in (b, c):

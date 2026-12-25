@@ -351,6 +351,7 @@ import FusedAlgebra.Topics.Lean_3_3_3_3__ProductForced
 import FusedAlgebra.Topics.Lean_3_3_3_3_1__AlgebraicJoint
 import FusedAlgebra.Topics.Lean_3_3_3_4__SwapTheReads
 import FusedAlgebra.Topics.Lean_3_3_3_4_1__WriteOrder
+import FusedAlgebra.Topics.Lean_3_3_3_4_2__PairsInASquare
 import FusedAlgebra.Topics.Lean_4_4_29_22__Yarn
 import FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet
 import FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice

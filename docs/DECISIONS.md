@@ -75,7 +75,9 @@ within each group last. Changes to the axioms and core results have their own lo
 - **An entangled pair is written in a hidden order** (Dec 25, 2026). Of the four ways out on page
   [3.3.3.4](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/README.md), the work builds on the first: the log
   writes one end first, and no answer shows which. A working choice, not an axiom, and open to change. Reason: it keeps one
-  value per reading, no chance and an append-only log, and adds no rule.
+  value per reading and an append-only log and holds determinism as a principle; all chance moves to the start.
+  It needs a writer that can use a far entry, starts spread evenly that can't be read, and one direction for each strand, free of loops
+  ([3.3.3.4.2](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_2__pairs-in-a-square/README.md)).
 
 ## Proofs and Root Composition Language
 

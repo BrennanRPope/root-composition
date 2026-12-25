@@ -677,3 +677,6 @@ K675	If no table of answers shows which of two far-apart readings was written fi
 K676	If turning a pair's own zero flips its answers and leaves the starts as many as before, each answer comes up exactly half the time	1		
 K677	If swapping two far-apart neighbours in the write order never shows, no legal write order shows, for any number of readings	1		
 K678	How much happened before each event is itself a legal write order, and events that tie are far apart	1		
+K679	A pair written as one entry has some wired loop with no answer and some with two, unless one of its ends never looks at the far setting	1		
+K680	A log of entangled pairs with one fixed start gives the same table of answers in every legal write order, wires included	1		
+K681	A run of a log of pairs depends on the write order only through which end of each pair goes first	1		
