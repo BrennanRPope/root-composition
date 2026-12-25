@@ -1,0 +1,7 @@
+PASS C1 every finished log has the same share for three ways to pick the next birth, one of which looks at the log so far  120 random rules, 1049 finished logs; which events exist is an outcome in 57 rules
+PASS C2 the shares add up to the whole
+PASS C3 a guess from all that is written is right in exactly half of the runs  300 logs with an even question
+PASS C4 the first reading of an evenly tied pair is a fair toss at any setting  200 settings
+PASS C5 past Bell's 2, with no odds put in  a score of 82/29, about 2.8276; the cap is about 2.8284
+
+5/5 pass

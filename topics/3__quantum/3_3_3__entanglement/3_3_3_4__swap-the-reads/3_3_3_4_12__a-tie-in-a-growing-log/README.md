@@ -50,7 +50,7 @@ No growth rule, no order and no family size is looked at on its own.
 | **From quantum theory** | shares past 2, which no log of parents-only births can have |
 | **Put in by hand** | the tie, the shares, the even coin, and that nothing else reads it |
 
-For one pair the even coin was drawn from the hidden order on [3.3.3.4.7](../3_3_3_4_7__undone-far-away-even-here/README.md), and ties from meetings on [3.3.3.4.10](../3_3_3_4_10__shared-strand/README.md). Neither is joined to this log yet.
+For one pair the even coin was drawn from the hidden order on [3.3.3.4.7](../3_3_3_4_7__undone-far-away-even-here/README.md), and ties from meetings on [3.3.3.4.10](../3_3_3_4_10__shared-strand/README.md). Since then all four have been drawn from one shared record: [the tie](../3_3_3_4_13__one-record-nothing-reaches/README.md), [the shares](../3_3_3_4_14__only-the-record-counts/README.md) and [the coin](../3_3_3_4_15__a-coin-nobody-holds/README.md).
 
 ## What came of it
 

@@ -50,7 +50,7 @@ The same four steps serve every log at once. No sizes are gone through, and noth
 | **Counting (axiom 1a)** | each run through a reading writes one answer |
 | **Still by hand: only the record counts** | close to locality read on records (axiom 3a in [AXIOMS](../../../../../docs/AXIOMS.md)), which says that an update reads nothing but the record. It says more, though: it compares how often two different pasts happen |
 | **Arrows that can cancel** | half earned, as on 3.3.3.4.13. That a cell's values are numbers with turns, a half turn being minus one, is core result 2.9 (values are complex, C82), and 2.10 carries it to many cells. That a birth may mix the arrows of a strand's different answers, by a turn that keeps squares, is still by hand. The proof uses any whole-number turn of any strands |
-| **Still by hand** | the fair coin inside the growing log, next |
+| **Drawn from this on the next page** | the fair coin inside the growing log ([3.3.3.4.15](../3_3_3_4_15__a-coin-nobody-holds/README.md)) |
 
 On [3.3.3.4.8](../3_3_3_4_8__split-far-away-squares-here/README.md) the squares came from three inputs, for one tie: the order never shows, only the table counts, a zero arrow never happens. Here one input does the work of all three, for any log.
 
