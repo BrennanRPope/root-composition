@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters. Each row car
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 9 at 0 (foundation), 33 at 1 (restates), 111 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 108 scores hinge on open work; each says how in its entry below.
+By importance: 9 at 0 (foundation), 33 at 1 (restates), 112 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 109 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -42,12 +42,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 78 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 79 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 12 unsure. 78 are bounds. Write-ups: 147 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 13 unsure. 78 are bounds. Write-ups: 148 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -121,6 +121,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C153 | theorem | 2 | ready | reframing | If nobody can tell in which order far-apart events were written, only the table of whole-number arrows counts and a … | – |
 | C154 | theorem | 2 | ready | reframing | Relativity's past and quantum theory's tie can be read off one list, of which strands met: if the pasts of two ends … | – |
 | C155 | theorem | 2 | ready | reframing, bound | If one end of a tie is read the quantum way, by mirrors on whole-number arrows with odds as squares, and the far end … | – |
+| C156 | theorem | 2 | ready | unsure | A log grown birth by birth, where which events exist is an outcome, can carry a tied pair past Bell's 2 and still … | – |
 | C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on … | – |
 | C15 | checked result | 2 | ready | reframing | One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k = −i and Kac's telegraph walk … | C02 |
 | C95 | checked result | 2 | ready | reframing, bound | Given that meetings leave threads that outlive them (axiom 4, retired, C98), any share of threads that sync ends 3D at … | C73, C82, C93 |
@@ -469,6 +470,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
 - **C153** If nobody can tell in which order far-apart events were written, only the table of whole-number arrows counts and a zero arrow never … ([3.3.3.4.8-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_8__split-far-away-squares-here/README.md))
 - **C154** Relativity's past and quantum theory's tie can be read off one list, of which strands met: if the pasts of two ends lie in groups of … ([3.3.3.4.10-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-strand/README.md))
 - **C155** If one end of a tie is read the quantum way, by mirrors on whole-number arrows with odds as squares, and the far end is anything at all, … ([3.3.3.4.11-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_11__past-the-cap/README.md))
+- **C156** A log grown birth by birth, where which events exist is an outcome, can carry a tied pair past Bell's 2 and still never show its birth … ([3.3.3.4.12-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_12__a-tie-in-a-growing-log/README.md))
 
 ## Theorems
 
@@ -1264,6 +1266,16 @@ If one end of a tie is read the quantum way, by mirrors on whole-number arrows w
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_11__past-the-cap/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_11__past-the-cap/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (a sharp edge: up to 2√2 the order can hide, past it the order must show).
 - **Sources and notes:** Tsirelson 1980; Barnum, Beigi, Boixo, Elliott and Wehner 2010 (one quantum end, no signalling); Carmi and Cohen 2018 (by halves). Ours: two write orders and four near counts, whole numbers, core Lean, choice-free. For plain two-valued pairs with balanced mirrors the cap is quantum theory's alone.
+
+### C156 · theorem · unsure
+
+A log grown birth by birth, where which events exist is an outcome, can carry a tied pair past Bell's 2 and still never show its birth order: a finished log with one end born first is the same log with the other end first, the coin turned over when the ends disagree, so over an even coin every question about the finished log has the same count.
+
+- **Page:** [3.3.3.4.12-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_12__a-tie-in-a-growing-log/README.md) A tie in a growing log: in a log grown birth by birth, where which events exist is an outcome, a tied pair past Bell's 2 never shows its birth order over an even coin (Lean) (write-up ready)
+- **Lean:** `TieInAGrowingLog.the_order_never_shows`, `TieInAGrowingLog.same_log`, `TieInAGrowingLog.one_run_shows_a_disagreement`
+- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_12__a-tie-in-a-growing-log/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_12__a-tie-in-a-growing-log/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (it unifies: the growing log of the gravity side and the tied pair of the quantum side in one log). *Hinges on:* Rises to 3 if the accounts that bend space can carry the tie.
+- **Sources and notes:** Confluence of parents-only growth (4.4.38; Rideout and Sorkin 1999 for causal sets); an unread even coin hides the order for a fixed list of events (Valentini 2002; 3.3.3.4.3). Ours, not found in a few short searches: both at once, for any growth rule. Put in by hand: one tie, the shares, the even coin, and that only the ends read it.
 
 ### C71 · theorem · known · bound
 

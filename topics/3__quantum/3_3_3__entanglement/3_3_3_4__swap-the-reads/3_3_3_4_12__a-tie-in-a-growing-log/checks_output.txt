@@ -1,0 +1,8 @@
+PASS G1 a finished log with one end first is one with the other end first, the coin turned over when the ends disagree  150 random growth rules, 1200 runs
+PASS G2 over an even coin the two orders give the same finished logs, so every question has one count
+PASS G3 a single run differs exactly when the ends disagree  in 718 of 1200; in 322 of them other events exist
+PASS G4 two ties at once, each free to steer the other's settings: still one table for all four orders  60 random growth rules
+PASS G5 quantum shares: the bare number of births scores 14/5, and is the same in both orders in every run, while which births happen isn't  other births in 28 of 80 runs
+PASS G6 it can fail: with a bent coin, or a coin that something else has read, the order shows
+
+6/6 pass
