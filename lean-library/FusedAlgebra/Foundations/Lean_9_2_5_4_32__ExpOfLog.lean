@@ -147,7 +147,7 @@ theorem mul_ceiling {X Y : Bracket 𝕜} {a b : 𝕜} (hX0 : ofRat (0 : 𝕜) �
 
 theorem leftSum_const (c a b : 𝕜) (n : Nat) : leftSum (fun _ => c) a b n = c * (b - a) := by
   unfold leftSum
-  rw [rsum_const, ← boxWidth_mul_count a b n]; constructive_ring
+  rw [CircleOp.E.rsum_of_constant, ← boxWidth_mul_count a b n]; constructive_ring
 
 
 theorem area_const_equal {a b : 𝕜} (hab : a ≤ b) (c : 𝕜) :

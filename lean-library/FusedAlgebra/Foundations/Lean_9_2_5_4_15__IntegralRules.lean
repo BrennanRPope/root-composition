@@ -135,18 +135,17 @@ def boxSum (f : α → α) (a w : α) (K : Nat) : α := rsum (fun k => w * f (a 
 theorem leftSum_eq_boxSum (f : α → α) (a b : α) (n : Nat) :
     leftSum f a b n = boxSum f a (boxWidth a b n) (boxCount n) := rfl
 
-/-- Summing m + J terms is the first m plus the next J. -/
-theorem rsum_append (g : Nat → α) (m : Nat) : ∀ J, rsum g (m + J) = rsum g m + rsum (fun j => g (m + j)) J :=
-  rsum_cut g m
+-- `rsum_append` (summing m + J terms is the first m plus the next J): same statement as `CircleOp.E.rsum_cut`,
+-- kept there (one proof per fact, Dec 25, 2026).
 
 /-- Summing K·J terms is summing K blocks of J. -/
 theorem rsum_blocks (g : Nat → α) (J : Nat) : ∀ K, rsum g (K * J) = rsum (fun k => rsum (fun j => g (k * J + j)) J) K := fun K =>
-  eq_rsum (fun K => rsum g (K * J)) _ (by rw [Nat.zero_mul]; rfl) (fun K => by rw [Nat.succ_mul, rsum_append]) K
+  eq_rsum (fun K => rsum g (K * J)) _ (by rw [Nat.zero_mul]; rfl) (fun K => by rw [Nat.succ_mul, rsum_cut]) K
 
 /-- The boxes after the first m start where the first m end. -/
 theorem boxSum_append (f : α → α) (a w : α) (m J : Nat) :
     boxSum f a w (m + J) = boxSum f a w m + boxSum f (a + (m : α) * w) w J := by
-  unfold boxSum; rw [rsum_append]; congr 1; apply rsum_congr; intro j _
+  unfold boxSum; rw [rsum_cut]; congr 1; apply rsum_congr; intro j _
   show w * f (a + ((m + j : Nat) : α) * w) = w * f (a + (m : α) * w + (j : α) * w)
   rw [OrderedFieldFacts.natCast_add, show a + ((m : α) + (j : α)) * w = a + (m : α) * w + (j : α) * w by
     constructive_ring]
@@ -181,7 +180,7 @@ theorem boxSum_refine_close {f : α → α} {a w L : α} (hw : 0 ≤ w) (hL : 0 
     unfold boxSum
     rw [rsum_blocks, ← rsum_sub]
     apply rsum_congr; intro k _
-    have hc := rsum_const (w / J * f (a + (k : α) * w)) J
+    have hc := rsum_of_constant (w / J * f (a + (k : α) * w)) J
     have e1 : w * f (a + (k : α) * w) = rsum (fun _ => w / J * f (a + (k : α) * w)) J := by
       rw [hc, show (J : α) * (w / J * f (a + (k : α) * w)) = ((J : α) * (w / J)) * f (a + (k : α) * w) by
         constructive_ring, hJv]
@@ -223,14 +222,14 @@ theorem boxSum_refine_close {f : α → α} {a w L : α} (hw : 0 ≤ w) (hL : 0 
     intro k hk
     have u := rsum_le _ (fun _ => w / J * (L * w)) J (fun j hj => (hterm k hk j hj).1)
     have l := rsum_le (fun _ => -(w / J * (L * w))) _ J (fun j hj => (hterm k hk j hj).2)
-    rw [rsum_const] at u l
+    rw [rsum_of_constant] at u l
     have e : (J : α) * (w / J * (L * w)) = L * w * w := by
       rw [show (J : α) * (w / J * (L * w)) = ((J : α) * (w / J)) * (L * w) by constructive_ring, hJv]
       constructive_ring
     constructor <;> constructive_linarith
   have u := rsum_le _ (fun _ => L * w * w) K (fun k hk => (inner k hk).1)
   have l := rsum_le (fun _ => -(L * w * w)) _ K (fun k hk => (inner k hk).2)
-  rw [rsum_const] at u l
+  rw [rsum_of_constant] at u l
   rw [hdiff]
   constructor <;> constructive_linarith
 
@@ -259,7 +258,7 @@ theorem leftSum_near_boxSum {f : α → α} {a b L : α} (hab : a ≤ b) (hL : 0
     have hz : leftSum f b b n = 0 := by
       unfold leftSum
       rw [show rsum (fun k => boxWidth b b n * f (boxPoint b b n k)) (boxCount n) = rsum (fun _ => (0 : α)) (boxCount n) from
-        rsum_congr _ (fun k _ => by rw [boxWidth_self]; constructive_ring), rsum_const]
+        rsum_congr _ (fun k _ => by rw [boxWidth_self]; constructive_ring), rsum_of_constant]
       constructive_ring
     have hz2 : boxSum f b w 0 = 0 := rfl
     rw [hz, hz2]; constructor <;> constructive_linarith
@@ -411,7 +410,7 @@ theorem leftSum_move_ends {f : α → α} {lo hi L B d a b a' b' : α} (hL : 0 �
     (fun k hk => (hterm k hk).1)
   have l := rsum_le (fun _ => -(boxWidth 0 (2 * d) n * B + boxWidth a' b' n * (L * (3 * d)))) _ _
     (fun k hk => (hterm k hk).2)
-  rw [rsum_const] at u l
+  rw [rsum_of_constant] at u l
   rw [← hdiff] at u l
   have e : (boxCount n : α) * (boxWidth 0 (2 * d) n * B + boxWidth a' b' n * (L * (3 * d))) =
       2 * d * B + (b' - a') * (L * (3 * d)) := by

@@ -92,8 +92,8 @@ theorem grid_telescope (A A' B B' : Nat → Nat → 𝔽) (N M : Nat) {α β δ 
     have inner : ∀ j, rsum (fun i => ((h (i + 1) (j + 1) - h i (j + 1)) + (h i (j + 1) - h i j)) + δ * (α + β)) N =
         (h N (j + 1) - h 0 (j + 1)) + rsum (fun i => h i (j + 1) - h i j) N + (N : 𝔽) * (δ * (α + β)) := by
       intro j
-      rw [CircleOp.E.rsum_add, CircleOp.E.rsum_add, rsum_telescope (fun i => h i (j + 1)) N, rsum_const]
-    rw [rsum_congr M (fun j _ => inner j), CircleOp.E.rsum_add, CircleOp.E.rsum_add, rsum_const]
+      rw [CircleOp.E.rsum_add, CircleOp.E.rsum_add, rsum_telescope (fun i => h i (j + 1)) N, rsum_of_constant]
+    rw [rsum_congr M (fun j _ => inner j), CircleOp.E.rsum_add, CircleOp.E.rsum_add, rsum_of_constant]
     have sw := rsum_swap (fun j i => h i (j + 1) - h i j) N M
     rw [sw, rsum_congr N (fun i _ => rsum_telescope (fun j => h i j) M)]
     constructive_linarith
@@ -105,7 +105,7 @@ theorem grid_telescope (A A' B B' : Nat → Nat → 𝔽) (N M : Nat) {α β δ 
     CircleOp.E.rsum_le _ _ N fun i hi => potential_gap_le hα hβ (hA0 i 0 (by constructive_linarith) (by constructive_linarith))
       (hAa i M (by constructive_linarith) (by constructive_linarith)) (hB0 i M (by constructive_linarith) (by constructive_linarith))
       (OrderedFieldFacts.le_trans (hBB' i 0 (by constructive_linarith) (by constructive_linarith)) (hBb i 0 (by constructive_linarith) (by constructive_linarith)))
-  rw [rsum_const] at hX hY
+  rw [rsum_of_constant] at hX hY
   constructive_linarith
 
 end Generic

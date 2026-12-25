@@ -695,7 +695,7 @@ theorem gridSum_flat {a b : α} (hab : a ≤ b) (h : α → α → α) (c : α) 
     (hc : ∀ x y, a ≤ x ∧ x ≤ b → a ≤ y ∧ y ≤ b → h x y = c) : gridSum a b h n = c * (b - a) := by
   unfold gridSum
   rw [rsum_congr (g := fun _ => c * boxWidth a b n) _ (fun k hk =>
-    by rw [hc _ _ (boxPoint_in hab n (by constructive_linarith)) (boxPoint_in hab n (by constructive_linarith))]), rsum_const,
+    by rw [hc _ _ (boxPoint_in hab n (by constructive_linarith)) (boxPoint_in hab n (by constructive_linarith))]), rsum_of_constant,
     ← boxWidth_mul_count a b n]
   constructive_ring
 

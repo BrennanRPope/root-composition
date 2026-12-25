@@ -103,7 +103,7 @@ theorem leftSum_close {f g : α → α} {a b e : α} (hab : a ≤ b)
       simp only [ProductInput.withFactor, Strictness.bound] at m
       show boxWidth a b n * g (boxPoint a b n k) - boxWidth a b n * f (boxPoint a b n k) ≤ boxWidth a b n * e
       constructive_linarith)
-  rw [rsum_const] at hle
+  rw [rsum_of_constant] at hle
   have e2 : (boxCount n : α) * (boxWidth a b n * e) = e * (b - a) := by rw [← hc]; constructive_ring
   constructive_linarith
 

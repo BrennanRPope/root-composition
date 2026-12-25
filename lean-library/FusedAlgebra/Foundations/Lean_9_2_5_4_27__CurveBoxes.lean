@@ -37,7 +37,7 @@ theorem gridSum_shift {a b : α} (f : α → α) (K : α) (n : Nat) :
   have h2 : rsum (fun k => (f (boxPoint a b n k) + K) * boxWidth a b n - boxWidth a b n * f (boxPoint a b n k))
       (boxCount n) = rsum (fun _ => K * boxWidth a b n) (boxCount n) :=
     rsum_congr _ (fun k _ => by constructive_ring)
-  have h3 := rsum_const (K * boxWidth a b n) (boxCount n)
+  have h3 := rsum_of_constant (K * boxWidth a b n) (boxCount n)
   have h4 := boxWidth_mul_count a b n
   unfold gridSum; unfold leftSum at *
   have e : (boxCount n : α) * (K * boxWidth a b n) = K * (boxWidth a b n * (boxCount n : α)) := by constructive_ring
