@@ -423,7 +423,8 @@ theorem esymm_perm {l l' : List R} (h : l.Perm l') (n : Nat) : esymm l (n + 1) =
 theorem aggregate_eq_iff_product_of_slopes_eq {k u : R} (hu : u * k = 1) (l l' : List R) :
     (chain k l).aggregate = (chain k l').aggregate ↔
       (l.map fun a => 1 + k * a).foldr (· * ·) 1 = (l'.map fun a => 1 + k * a).foldr (· * ·) 1 := by
-  rw [← stretch_aggregate, ← stretch_aggregate]
+  show _ ↔ (Chain.mk (· * ·) 1 _).aggregate = (Chain.mk (· * ·) 1 _).aggregate
+  rw [aggregate_mul_eq_prodL, aggregate_mul_eq_prodL, ← aggregate_lift, ← aggregate_lift]
   constructor
   · intro h; rw [h]
   · intro h
