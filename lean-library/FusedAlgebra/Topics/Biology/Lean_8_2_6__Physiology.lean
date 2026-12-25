@@ -71,9 +71,7 @@ variable {K : Type} [Lean.Grind.Field K]
 /-- **Velocity is a circle-operation difference.** On Hill's curve Y = X₀ ◯ inv(X). -/
 theorem hill_velocity (X Y X₀ : K) (hX : 1 + X ≠ 0) (h : X ◯ Y = X₀) :
     Y = X₀ ◯ circInv X := by
-  unfold circ circInv at *
-  have e : Y * (1 + X) = X₀ - X := by constructive_arith
-  constructive_arith
+  rw [← h, circ_comm X Y, circ_assoc, circ_circInv X hX, circ_zero]
 
 -- LIBRARY: extraction (Well-stirred extraction is minus the inverse: E = u/(1 + u)) was an exact twin of Metabolism.free_fraction and is removed.
 

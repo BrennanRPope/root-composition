@@ -311,7 +311,7 @@ theorem chi_product (X Y : List Nat) :
     show _ = ((-1) ^ d + sumL (X.map _)) * _; constructive_ring
 
 /-- **So 1 − χ composes with the operation at k = −1**: χ is the slope 1 − (1 − χ), and slopes multiply. -/
-theorem one_sub_chi_product (a b : R) : circK (-1) (1 - a) (1 - b) = 1 - a * b := by unfold circK; constructive_ring
+theorem one_sub_chi_product (a b : R) : circK (-1) (1 - a) (1 - b) = 1 - a * b := circK_neg_one_one_sub a b
 
 /-- **The sign of the curvature is the sign of χ** (Gauss–Bonnet read for signs): if curvature × area = c·χ with the area and c
     positive (c = 2π), the curvature is positive, zero or negative exactly when χ is.

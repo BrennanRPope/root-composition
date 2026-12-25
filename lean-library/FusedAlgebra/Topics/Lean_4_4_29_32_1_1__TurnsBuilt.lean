@@ -118,7 +118,7 @@ section Power
 def cube (v : Int) : Int := circ v (circ v v)
 
 theorem cube_slope (v : Int) : 1 + cube v = (1 + v) * (1 + v) * (1 + v) := by
-  unfold cube circ; constructive_ring
+  unfold cube; rw [slope_circ, slope_circ]; constructive_ring
 
 /-- The cube carries the operation to itself (a symmetry of it on a commutative rung). -/
 theorem cube_keeps_op (a b : Int) : cube (circ a b) = circ (cube a) (cube b) := by

@@ -35,6 +35,7 @@
        (additive there) and ≡ x^p otherwise (multiplicative), shown for p = 2, 3, 5.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Topics.Lean_1_4_3__CornerWeights
@@ -49,8 +50,8 @@ theorem star_def (a b : Int) : a ◯ b = a + b + a * b := rfl
 /-! ## A. The weight is the size of the measuring stick -/
 
 /-- Zooming the inputs by λ and the weight by 1/λ gives the same law: the weight is units. -/
-theorem weight_is_units (k l a b : Int) : l * circK (l * k) a b = circK k (l * a) (l * b) := by
-  unfold circK; constructive_arith
+theorem weight_is_units (k l a b : Int) : l * circK (l * k) a b = circK k (l * a) (l * b) :=
+  circK_rescale (l * k) k l a b (Int.mul_comm k l)
 
 /- (Every nonzero weight is the circle operation after a zoom: that is the base's `circK_scale`.) -/
 
@@ -191,7 +192,7 @@ theorem jet_rank :
 
 /-- Gluing a ↦ a ◯ (q − 1) commutes with the operation, for every q. -/
 theorem glue_commutes (q a b : Int) : (a ◯ (q - 1)) ◯ b = (a ◯ b) ◯ (q - 1) := by
-  unfold circ; constructive_arith
+  rw [circ_assoc, circ_comm (q - 1) b, ← circ_assoc]
 
 /-- Two gluings are one gluing by the product: the gluings form the group q^ℤ (in circle-operation form). -/
 theorem glue_twice (q q' a : Int) : (a ◯ (q - 1)) ◯ (q' - 1) = a ◯ (q * q' - 1) := by
@@ -245,16 +246,24 @@ theorem periods_outnumber_curves :
 /-! ## F. Whole numbers: the weight keeps its primes -/
 
 theorem pseries_two (k x : Int) : wpow k x 2 = 2 * x + k * x * x := by
-  rw [show wpow k x 2 = circK k (circK k 0 x) x from rfl]; unfold circK; constructive_ring
+  rw [← aggregate_replicate_eq_wpow,
+    Moves.Borrowed.yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials]
+  simp only [List.replicate, List.length_cons, List.length_nil, Moves.Borrowed.layers, Moves.Borrowed.esymm]
+  constructive_ring
 
 theorem pseries_three (k x : Int) : wpow k x 3 = 3 * x + 3 * k * x * x + k * k * x * x * x := by
-  rw [show wpow k x 3 = circK k (circK k (circK k 0 x) x) x from rfl]; unfold circK; constructive_arith
+  rw [← aggregate_replicate_eq_wpow,
+    Moves.Borrowed.yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials]
+  simp only [List.replicate, List.length_cons, List.length_nil, Moves.Borrowed.layers, Moves.Borrowed.esymm]
+  constructive_ring
 
 theorem pseries_five (k x : Int) :
     wpow k x 5 = 5 * x + 10 * k * x * x + 10 * k * k * x * x * x + 5 * k * k * k * x * x * x * x
       + k * k * k * k * x * x * x * x * x := by
-  rw [show wpow k x 5 = circK k (circK k (circK k (circK k (circK k 0 x) x) x) x) x from rfl]
-  unfold circK; constructive_arith
+  rw [← aggregate_replicate_eq_wpow,
+    Moves.Borrowed.yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials]
+  simp only [List.replicate, List.length_cons, List.length_nil, Moves.Borrowed.layers, Moves.Borrowed.esymm]
+  constructive_ring
 
 /-- p ∣ k: the p-fold power is p times a whole number (the operation is additive at p). -/
 theorem additive_at_two (m x : Int) : wpow (2 * m) x 2 = 2 * (x + m * x * x) := by

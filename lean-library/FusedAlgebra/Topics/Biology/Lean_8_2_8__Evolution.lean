@@ -18,6 +18,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace Evolution
 open CircleOp
@@ -44,7 +45,7 @@ theorem generations_add (s : R) (t₁ t₂ : Nat) :
 /-! ## 2. Epistasis -/
 
 /-- The multiplicative null is dial 1. -/
-theorem mult_null (a b : R) : circK 1 a b = a ◯ b := by unfold circK circ; constructive_ring
+theorem mult_null (a b : R) : circK 1 a b = a ◯ b := circK_one a b
 
 /-- Epistasis against the multiplicative null is (k − 1)·ab. -/
 theorem epistasis (k a b : R) : circK k a b - (a ◯ b) = (k - 1) * a * b := by
@@ -83,16 +84,14 @@ theorem common_slope_gap (aᵢ aⱼ c x : R) :
 
 /-- The dial is associative, so three mutations reach one fitness in any grouping. -/
 theorem three_mutations (k x a b : R) :
-    circK k (circK k x a) b = circK k x (circK k a b) := by unfold circK; constructive_ring
+    circK k (circK k x a) b = circK k x (circK k a b) := circK_assoc k x a b
 
 /-- In the shifted coordinate 1 + k·x (fitness measured from the wall) mutations multiply. -/
-theorem from_the_wall (k a x : R) : 1 + k * circK k x a = (1 + k * x) * (1 + k * a) := by
-  unfold circK; constructive_ring
+theorem from_the_wall (k a x : R) : 1 + k * circK k x a = (1 + k * x) * (1 + k * a) := circK_lift k x a
 
 /-- At the wall every mutation is neutral: Δ(x) = a(1 + kx) vanishes when 1 + kx = 0. -/
-theorem wall_neutral (k a x : R) (h : 1 + k * x = 0) : circK k x a = x := by
-  have e : circK k x a = x + a * (1 + k * x) := by unfold circK; constructive_ring
-  rw [e, h]; constructive_ring
+theorem wall_neutral (k a x : R) (h : 1 + k * x = 0) : circK k x a = x :=
+  (Moves.yield_composition_with_absorbing_element_equal_absorbing_element (k := k) (w := x) h a).1
 
 /-! ## 4. Load and dominance -/
 

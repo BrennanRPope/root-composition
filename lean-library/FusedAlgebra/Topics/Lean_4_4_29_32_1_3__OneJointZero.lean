@@ -61,6 +61,7 @@
 -/
 import FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace OneJointZero
 
@@ -747,11 +748,9 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-- **Bound: the value that absorbs everything.** On dial k, a value b with k·b = −1 swallows any value it meets:
     a ∘ₖ b = b. Plain words: the lift 1 + k·b is 0 there, and anything times 0 is 0. Formally: b is the absorbing
     element of the monoid (R, ∘ₖ). -/
-theorem count_absorbs_at_minus_inverse (k a b : R) (h : k * b = -1) : circK k a b = b := by
-  have e : k * a * b = a * (k * b) := by constructive_ring
-  show a + b + k * a * b = b
-  rw [e, h]
-  constructive_ring
+theorem count_absorbs_at_minus_inverse (k a b : R) (h : k * b = -1) : circK k a b = b :=
+  (Moves.yield_composition_with_absorbing_element_equal_absorbing_element
+    (k := k) (w := b) (show 1 + k * b = 0 by rw [h]; constructive_ring) a).2
 
 end CountLoses
 

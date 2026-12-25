@@ -45,12 +45,12 @@ theorem curvature_reading (k d : R) : 4 * d - k * k = -(k * k - 4 * d) := by
 /-- Three odds fused at dial k, scaled by k, are the k = 1 fusion of the odds k·t. -/
 theorem odds_absorb_k (k t₁ t₂ t₃ : R) :
     k * circK k (circK k t₁ t₂) t₃ = circ (circ (k * t₁) (k * t₂)) (k * t₃) := by
-  unfold circK circ; constructive_ring
+  rw [circK_scale, circK_scale]
 
 /-- The same for the lift: 1 + k·(fusion) is the product of the three factors 1 + k·t. -/
 theorem odds_absorb_k_lift (k t₁ t₂ t₃ : R) :
     1 + k * circK k (circK k t₁ t₂) t₃ = (1 + k * t₁) * (1 + k * t₂) * (1 + k * t₃) := by
-  unfold circK; constructive_ring
+  rw [circK_lift, circK_lift]
 
 /-! ## 3. The order dial's counting shadow -/
 
@@ -103,8 +103,8 @@ k is the trace dial: multiplying by ε (ε² = kε − d) has trace k. On the li
 about the wall −1/k, also called the homothety rate.
 Was: `homothety_moves_with_units` (renamed Dec 18, 2026, with the homothety dial to the trace dial). -/
 theorem trace_dial_moves_with_units (k lam a b : R) :
-    circK k (lam * a) (lam * b) = lam * circK (k * lam) a b := by
-  unfold circK; constructive_ring
+    circK k (lam * a) (lam * b) = lam * circK (k * lam) a b :=
+  (circK_rescale (k * lam) k lam a b rfl).symm
 
 end Ring
 

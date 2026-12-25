@@ -21,6 +21,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 
 namespace GameTheory
 
@@ -95,7 +96,8 @@ theorem marginal (k x : R) (S : List R) : dfold k (x :: S) - dfold k S = x * (1 
 /-- The three-player worth expanded over the cube: corners weighted by k^(size − 1). -/
 theorem corners3 (k x y z : R) :
     dfold k [x, y, z] = (x + y + z) + k * (x * y + x * z + y * z) + k * k * (x * y * z) := by
-  simp only [dfold]; unfold circK; constructive_arith
+  simp only [dfold, circK_zero]
+  rw [← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]; constructive_ring
 
 /-- Owen's multilinear extension, two players: everyone present with chance t gives the
     dial fold of t·x. -/
@@ -140,8 +142,7 @@ theorem kelly_foc (p b : K) (hb : b ≠ 0) (h1 : 1 + b ≠ 0) (hp : p ≠ 0) (hq
   rw [e1, e2]; constructive_arith
 
 /-- Odds multiply along a chain, so odds − 1 combines by the circle operation. -/
-theorem odds_circ (O₁ O₂ : K) : (O₁ - 1) ◯ (O₂ - 1) = O₁ * O₂ - 1 := by
-  unfold circ; constructive_arith
+theorem odds_circ (O₁ O₂ : K) : (O₁ - 1) ◯ (O₂ - 1) = O₁ * O₂ - 1 := circ_sub_one O₁ O₂
 
 /-- The edge 2P − 1 written in odds. -/
 def edge (O : K) : K := (O - 1) / (O + 1)

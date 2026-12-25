@@ -45,6 +45,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace PowersetDials
 
@@ -270,7 +271,7 @@ theorem zipWith_replicate (t : R) (n : Nat) :
     is u ↦ u/2.) -/
 theorem half_of_merge (r r' : R) :
     (r ◯ r') ◯ (r ◯ r') = (r ◯ r) ◯ (r' ◯ r') := by
-  unfold circ; constructive_ring
+  simp only [← circK_one]; constructive_ac
 
 /-- m copies merged: the m-fold circle power of the dial. An m-th root of the
     full power set is a dial with t^(◯m) = 1, that is (1 + t)^m = 2. -/

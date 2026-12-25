@@ -46,7 +46,7 @@ theorem circK_idem_iff (k a : Int) : circK k a a = a ↔ a = 0 ∨ 1 + k * a = 0
 theorem one_circ_one : (1 : Int) ◯ 1 = 3 := by decide
 
 /-- The wall −1 absorbs everything (the circle operation's zero, not its unit). -/
-theorem wall_absorbs (b : Int) : (-1 : Int) ◯ b = -1 := by simp only [circ]; constructive_ring
+theorem wall_absorbs (b : Int) : (-1 : Int) ◯ b = -1 := neg_one_absorbs b
 
 /-! ## 2. Composition first: stretch-and-shift maps -/
 

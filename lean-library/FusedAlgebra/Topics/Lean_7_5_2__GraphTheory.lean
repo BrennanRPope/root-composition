@@ -154,7 +154,7 @@ theorem colouring_is_wall (v : Moves.Fraction) : (-1) ◯ v = -1 := neg_one_abso
 /-- In odds against, u = 1/p − 1, series is the plain circle operation. -/
 theorem series_odds (p₁ p₂ : Moves.Fraction) (h1 : p₁ ≠ 0) (h2 : p₂ ≠ 0) :
     1 / (p₁ * p₂) - 1 = (1 / p₁ - 1) ◯ (1 / p₂ - 1) := by
-  unfold circ; constructive_arith
+  rw [circ_sub_one]; constructive_arith
 
 /-- **The Wheatstone bridge** has no series or parallel pair; pivot on the middle bond:
     contracted, it is two parallel pairs in series; deleted, two series pairs in parallel. -/
@@ -231,7 +231,7 @@ theorem strong_entry (a b i j : Int) : (a + i) * (b + j) - i * j = a * j + i * b
   constructive_ring
 
 theorem strong_entry_diag (a b : Int) : (a + 1) * (b + 1) - 1 = a ◯ b := by
-  unfold circ; constructive_ring
+  rw [← circ_lift', Int.add_sub_cancel]
 
 /-- Edge counts: 2m + n multiplies. -/
 theorem strong_count (n₁ m₁ n₂ m₂ : Nat) :

@@ -34,7 +34,7 @@ open scoped CircleOp
 
 /-- The shell square: (m + 1)² = 1 + m ◯ m, with m = n − 1. -/
 theorem shell_square (m : Nat) : (m + 1) * (m + 1) = 1 + (m ◯ m) := by
-  unfold circ; constructive_ring
+  rw [← circ_lift', Nat.add_comm]
 
 /-- Orbitals in subshells l = 0 … m. -/
 def shellOrbitals : Nat → Nat
@@ -63,7 +63,7 @@ theorem shell_capacity (m : Nat) : 2 * shellOrbitals m = 2 * ((m + 1) * (m + 1))
 /-- SO(4): two independent spins with multiplicity n each give n · n states,
     and (n − 1) combines by the circle operation with itself. -/
 theorem two_spins (a b : Nat) : (a + 1) * (b + 1) = 1 + (a ◯ b) := by
-  unfold circ; constructive_ring
+  rw [← circ_lift', Nat.add_comm]
 
 /-! ## Madelung diagonals and the periods -/
 

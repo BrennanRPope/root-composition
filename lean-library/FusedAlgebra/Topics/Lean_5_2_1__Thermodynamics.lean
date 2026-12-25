@@ -61,8 +61,8 @@ theorem outer_sum (xs ys : List Moves.Fraction) : sumL (outer xs ys) = sumL xs *
 /-! ## 1. Partition functions: the corner is "both excited" -/
 
 /-- Independent systems: Z_AB = Z_A · Z_B, so Z − 1 composes by the circle operation. -/
-theorem partition_square (ZA ZB : Moves.Fraction) : ZA * ZB - 1 = circ (ZA - 1) (ZB - 1) := by
-  unfold circ; constructive_ring
+theorem partition_square (ZA ZB : Moves.Fraction) : ZA * ZB - 1 = circ (ZA - 1) (ZB - 1) :=
+  (circ_sub_one ZA ZB).symm
 
 -- `partition_multiplies`: same statement as `ThermoFused.outer_sum`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -191,11 +191,12 @@ theorem engine_cascade (Qh e1 e2 : Moves.Fraction) :
 /-- Carnot: η(Th,Tc) = η(Th,Tm) ◯[−1] η(Tm,Tc); the lift 1 − η is Tc/Th. -/
 theorem carnot_series (h m c : Moves.Fraction) (hm : m ≠ 0) :
     1 - c / h = circK (-1) (1 - m / h) (1 - c / m) := by
-  unfold circK; constructive_arith
+  rw [circK_neg_one_one_sub]; constructive_arith
 
 /-- The k = −1 wall is the perfect engine: one perfect stage makes all perfect. -/
-theorem perfect_stage (e : Moves.Fraction) : circK (-1) 1 e = 1 := by
-  unfold circK; constructive_ring
+theorem perfect_stage (e : Moves.Fraction) : circK (-1) 1 e = 1 :=
+  (Moves.yield_composition_with_absorbing_element_equal_absorbing_element
+    (show 1 + -1 * 1 = (0 : Moves.Fraction) by constructive_ring) e).1
 
 /-- Two fridges in cascade (the second pumps the first's rejected heat):
     work per unit of cold heat u = W/Qc composes by the plain circle operation. -/
@@ -219,8 +220,8 @@ theorem carnot_fridge (h c : Moves.Fraction) (hc : c ≠ 0) : 1 + (h - c) / c = 
 /-- Curzon–Ahlborn (efficiency at maximum power): with s·s = Tc/Th,
     η_CA = 1 − s and η_C = 1 − s·s.  Two CA steps make one Carnot step:
     η_C = η_CA ◯[−1] η_CA.  CA is the half-step of the k = −1 climb. -/
-theorem curzon_ahlborn_half (s : Moves.Fraction) : circK (-1) (1 - s) (1 - s) = 1 - s * s := by
-  unfold circK; constructive_ring
+theorem curzon_ahlborn_half (s : Moves.Fraction) : circK (-1) (1 - s) (1 - s) = 1 - s * s :=
+  circK_neg_one_one_sub s s
 
 -- `ratio_series`: same statement as `InfoFused.gini_simpson`, kept there (one proof per fact, Dec 17, 2026).
 

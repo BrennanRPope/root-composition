@@ -71,7 +71,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
     a + b − ab are using k = −1; texts that write a + b + ab are using k = +1. The two are
     mirror images under a ↦ −a: a ∘₋ₖ b = −((−a) ∘ₖ (−b)). -/
 theorem circle_mirror (k a b : R) : circK (-k) a b = -(circK k (-a) (-b)) := by
-  unfold circK; constructive_ring
+  rw [circK_flip]; constructive_ring
 
 /-- k = 1 is the plus convention (mathlib's `PreQuasiregular`), k = −1 the minus convention. -/
 theorem circle_conventions (a b : R) :

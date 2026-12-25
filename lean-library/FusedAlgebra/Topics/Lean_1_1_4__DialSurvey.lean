@@ -42,13 +42,15 @@ open Lean.Grind
 
 /-- In units λ times bigger, weight k becomes weight k·λ. -/
 theorem units_change_weight {R : Type} [CommSemiring R] (k l a b : R) :
-    circK k (l * a) (l * b) = l * circK (k * l) a b := by
-  unfold circK; constructive_ring
+    circK k (l * a) (l * b) = l * circK (k * l) a b :=
+  (circK_rescale (k * l) k l a b rfl).symm
 
 /-- With units 1/k the weight becomes 1: every nonzero k is the circle operation in its own units. -/
 theorem weight_to_one (k a b : Moves.Fraction) (hk : k ≠ 0) :
     circK k (a / k) (b / k) = (1 / k) * circ a b := by
-  unfold circK circ; constructive_arith
+  have ea : a / k = 1 / k * a := by constructive_arith
+  have eb : b / k = 1 / k * b := by constructive_arith
+  rw [ea, eb, ← circK_one, circK_rescale 1 k (1 / k) a b (by constructive_arith)]
 
 /-! ## 2. Per-element dials are odds -/
 

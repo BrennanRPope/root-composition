@@ -64,7 +64,7 @@ theorem kernel_spread (a b : R) :
   constructive_ring
 
 /-- What survives multiplies; what is lost composes by the operation at k = −1. -/
-theorem retention_compose (d₁ d₂ : R) : (1 - d₁) * (1 - d₂) = 1 - circK (-1) d₁ d₂ := by
-  unfold circK; constructive_ring
+theorem retention_compose (d₁ d₂ : R) : (1 - d₁) * (1 - d₂) = 1 - circK (-1) d₁ d₂ :=
+  (one_sub_circK_neg_one d₁ d₂).symm
 
 end GranularityDial

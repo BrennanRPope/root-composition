@@ -15,6 +15,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace Ecology
 open CircleOp
@@ -40,7 +41,8 @@ theorem budget_states (k x y : R) : 1 + x + y + k * x * y = budget k x y := by
 theorem bd (x y : R) : budget 0 x y = 1 + x + y := by unfold budget circK; constructive_ring
 
 /-- Crowley–Martin is dial 1, the product of the two saturations. -/
-theorem cm (x y : R) : budget 1 x y = (1 + x) * (1 + y) := by unfold budget circK; constructive_ring
+theorem cm (x y : R) : budget 1 x y = (1 + x) * (1 + y) := by
+  rw [budget, circK_one, circ_lift]
 
 /-- The dial's excess over BD is exactly the handling–interference corner k·x·y. -/
 theorem corner (k x y : R) : budget k x y - budget 0 x y = k * x * y := by
@@ -70,12 +72,13 @@ theorem search_share (k x y s : K) (h : s * (1 + x + y + k * x * y) = 1)
 /-- q = 2 diversity: ln₂(D) = 1 − 1/D. Hill numbers multiply, so these combine by dial −1. -/
 theorem tsallis_two (D₁ D₂ : K) (h₁ : D₁ ≠ 0) (h₂ : D₂ ≠ 0) :
     1 - 1 / (D₁ * D₂) = circK (-1) (1 - 1 / D₁) (1 - 1 / D₂) := by
-  unfold circK
-  simp only [Lean.Grind.Field.div_eq_mul_inv, OrderedFieldFacts.mul_inv_of_ne_zero h₁ h₂]
-  constructive_ring
+  rw [circK_neg_one_one_sub]
+  simp only [Lean.Grind.Field.div_eq_mul_inv, OrderedFieldFacts.mul_inv_of_ne_zero h₁ h₂]; constructive_ring
 
 /-- For q = 2 the wall −1/k is 1: an entropy at the ceiling absorbs any other community. -/
-theorem tsallis_wall (S : K) : circK (-1) 1 S = 1 := by unfold circK; constructive_ring
+theorem tsallis_wall (S : K) : circK (-1) 1 S = 1 :=
+  (Moves.yield_composition_with_absorbing_element_equal_absorbing_element
+    (show 1 + -1 * 1 = (0 : K) by constructive_ring) S).1
 
 end Field
 

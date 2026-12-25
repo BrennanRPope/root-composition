@@ -16,6 +16,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 
 namespace FractionalRungs
 
@@ -26,13 +27,11 @@ open CircleOp
   circK_comm, circK_assoc, circK_zero, circK_lift, circK_scale and circK_flip there. -/
 
 /-- k = -1 is inclusion–exclusion: 1 - (1-a)(1-b) -/
-theorem dial_or (a b : Int) : circK (-1) a b = 1 - (1 - a) * (1 - b) := by
-  -- In moves (9.2.5): read the element as 1 − its slope on dial −1, carry the lift through.
-  rw [← Moves.unstretch_neg_one (circK (-1) a b)]; view_as_composed_affine_maps [Moves.slope_view_as_affine_map_neg_one]
+theorem dial_or (a b : Int) : circK (-1) a b = 1 - (1 - a) * (1 - b) := circK_either a b
 /-- three at once: layers of the cube weighted 1, k, k² (one per dimension) -/
 theorem dial_three {R : Type} [Lean.Grind.CommSemiring R] (k a b c : R) :
     circK k (circK k a b) c = a + b + c + k * (a * b + b * c + c * a) + k * k * (a * b * c) := by
-  unfold circK; constructive_ring
+  rw [circK_assoc, ← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]
 /-- KdV: Hirota's weight 1 - A = 4 k1 k2 / (k1+k2)², stated without division -/
 theorem kdv_weight (k1 k2 : Int) :
     (k1 + k2) * (k1 + k2) - (k1 - k2) * (k1 - k2) = 4 * k1 * k2 := by constructive_ring

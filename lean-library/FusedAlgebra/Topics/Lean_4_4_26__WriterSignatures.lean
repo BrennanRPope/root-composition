@@ -30,6 +30,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 
 namespace WriterSignatures
 
@@ -96,21 +97,13 @@ section Wall
 variable {R : Type} [CommRing R]
 
 /-- 3a. At the wall (1 + k·w = 0) every input composes to w: the records merge. -/
-theorem wall_erases (k a w : R) (hw : 1 + k * w = 0) : circK k a w = w := by
-  have e : circK k a w = a * (1 + k * w) + w := by unfold circK; constructive_ring
-  rw [e, hw]; constructive_ring
+theorem wall_erases (k a w : R) (hw : 1 + k * w = 0) : circK k a w = w :=
+  (Moves.yield_composition_with_absorbing_element_equal_absorbing_element (k := k) (w := w) hw a).2
 
 /-- 3b. Off the wall (1 + k·w has an inverse u) composing with w is one-to-one: every record reads back. -/
 theorem off_wall_reads_back (k a a' w u : R) (hu : (1 + k * w) * u = 1)
-    (h : circK k a w = circK k a' w) : a = a' := by
-  have e : ∀ x, circK k x w = x * (1 + k * w) + w := by intro x; unfold circK; constructive_ring
-  rw [e, e] at h
-  have h2 : a * (1 + k * w) = a' * (1 + k * w) := by constructive_arith
-  calc a = a * ((1 + k * w) * u) := by rw [hu]; constructive_ring
-    _ = (a * (1 + k * w)) * u := by constructive_ring
-    _ = (a' * (1 + k * w)) * u := by rw [h2]
-    _ = a' * ((1 + k * w) * u) := by constructive_ring
-    _ = a' := by rw [hu]; constructive_ring
+    (h : circK k a w = circK k a' w) : a = a' :=
+  (InvertibleOnDial.ofSlopeInverse k w u hu).cancel_right h
 
 end Wall
 

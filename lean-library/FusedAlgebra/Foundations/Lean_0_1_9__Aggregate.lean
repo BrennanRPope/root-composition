@@ -475,8 +475,8 @@ theorem rowMatrix_circK_entries (k p q r s : R) :
     Formal: k·(q + (1 + k·p)·s) = k·q + (1 + k·p)·(k·s) and 1 + k·(p ∘ₖ r) = (1 + k·p)·(1 + k·r). -/
 theorem rowMatrix_circK_affine (k p q r s : R) :
     k * (q + (1 + k * p) * s) = k * q + (1 + k * p) * (k * s) ∧
-    1 + k * circK k p r = (1 + k * p) * (1 + k * r) := by
-  refine ⟨?_, ?_⟩ <;> (try unfold circK) <;> constructive_ring
+    1 + k * circK k p r = (1 + k * p) * (1 + k * r) :=
+  ⟨by constructive_ring, circK_lift k p r⟩
 
 /-- **Every affine step is a row matrix** (the way back), on any dial k with an inverse k⁻¹. The step with place b and
     stretch m is the row matrix with top row ((m − 1)·k⁻¹, b·k⁻¹): reading it back gives place b and stretch m. So the

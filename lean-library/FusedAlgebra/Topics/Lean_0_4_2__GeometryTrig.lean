@@ -26,7 +26,8 @@ open CircleOp
 /-! ## Geometry -/
 
 /-- the rectangle: (1 + a)(1 + b) = the unit square + two strips + the corner square -/
-theorem rectangle_corner (a b : Int) : (1 + a) * (1 + b) = 1 + a + b + a * b := by constructive_ring
+theorem rectangle_corner (a b : Int) : (1 + a) * (1 + b) = 1 + a + b + a * b := by
+  rw [← circ_lift, circ_def]; constructive_ring
 
 /-- Euclid II.4, the gnomon: the circle operation of a with itself is the L-shaped strip 2a + a² -/
 theorem gnomon (a : Int) : circ a a = 2 * a + a * a := by unfold circ; constructive_ring
@@ -36,12 +37,14 @@ theorem euclid_II_4 (a b : Int) : (a + b) * (a + b) = a * a + 2 * a * b + b * b 
 
 /-- the cube: the circle operation applied three times gives the layers 3, 3, 1 (with the unit cube, 1, 3, 3, 1) -/
 theorem cube_layers (a : Int) : circ (circ a a) a = 3 * a + 3 * (a * a) + a * a * a := by
-  unfold circ; constructive_ring
+  simp only [← circK_one]
+  rw [circK_assoc, ← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]; constructive_ring
 
 /-- the box: three different sides give the corners a+b+c, ab+bc+ca, abc -/
 theorem box_corners (a b c : Int) :
     circ (circ a b) c = (a + b + c) + (a * b + b * c + c * a) + a * b * c := by
-  unfold circ; constructive_ring
+  simp only [← circK_one]
+  rw [circK_assoc, ← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]; constructive_ring
 
 /-- Galileo's square-cube law (1638): grow every length by a; area grows by A = a ◯ a and
     volume by A ◯ a, so weight per unit of strength grows by the factor 1 + a -/

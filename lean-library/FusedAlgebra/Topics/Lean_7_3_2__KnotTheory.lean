@@ -77,8 +77,7 @@ theorem closeD_circ (d : R) (S T : R × R) :
   rw [closeD_tsum]; unfold circ; constructive_ring
 
 /-- The same for any multiplicative knot polynomial (Jones, Alexander, HOMFLY). -/
-theorem poly_circ (P Q : R) : P * Q - 1 = (P - 1) ◯ (Q - 1) := by
-  unfold circ; constructive_ring
+theorem poly_circ (P Q : R) : P * Q - 1 = (P - 1) ◯ (Q - 1) := (circ_sub_one P Q).symm
 
 /-- The wall: a tangle whose closure has bracket 0 absorbs everything added to it. -/
 theorem closeD_wall (d : R) (S T : R × R) (h : closeD d S = 0) : closeD d (tsum d S T) = 0 := by
@@ -118,8 +117,8 @@ theorem weight_is_q_minus_one (A Ai : R) (h : A * Ai = 1) : loopv A Ai * (Ai * A
 
 /-- Rescaling by A² turns the d-dial into the (q − 1)-dial. -/
 theorem y_scale (A Ai x y : R) (h : A * Ai = 1) :
-    A * A * circK (loopv A Ai) x y = circK (tq Ai - 1) (A * A * x) (A * A * y) := by
-  unfold circK loopv tq; constructive_arith
+    A * A * circK (loopv A Ai) x y = circK (tq Ai - 1) (A * A * x) (A * A * y) :=
+  circK_rescale (loopv A Ai) (tq Ai - 1) (A * A) x y (by unfold loopv tq; constructive_arith)
 
 /-- n twists: [n] = Aⁿ·[0] + Aⁿ·A⁻²·[n]_q·[∞]. -/
 theorem twist_formula (A Ai : R) (h : A * Ai = 1) (n : Nat) :

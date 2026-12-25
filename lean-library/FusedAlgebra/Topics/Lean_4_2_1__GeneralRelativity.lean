@@ -206,13 +206,13 @@ theorem gpb_through_river (x : Moves.Fraction) (h : 1 - 2 * x ≠ 0) :
 
 /-- Perpendicular speeds compose by the circle operation on −v²: −w² = (−u²) ◯ (−v²)
     when w² = u² + v²(1 − u²). -/
-theorem perpendicular_fuse (u2 v2 : Moves.Fraction) : -(u2 + v2 * (1 - u2)) = (-u2) ◯ (-v2) := by
-  show -(u2 + v2 * (1 - u2)) = -u2 + -v2 + -u2 * -v2; constructive_arith
+theorem perpendicular_fuse (u2 v2 : Moves.Fraction) : -(u2 + v2 * (1 - u2)) = (-u2) ◯ (-v2) :=
+  eq_circ_of_one_add_eq_mul (by constructive_ring)
 
 /-- **Redshifts combine by the circle operation**: if 1 + z = (1 + z₁)(1 + z₂) then z = z₁ ◯ z₂ (any chain of
     gravitational, Doppler and cosmological shifts). -/
-theorem redshifts_fuse (z z1 z2 : Moves.Fraction) (h : 1 + z = (1 + z1) * (1 + z2)) : z = z1 ◯ z2 := by
-  show z = z1 + z2 + z1 * z2; constructive_arith
+theorem redshifts_fuse (z z1 z2 : Moves.Fraction) (h : 1 + z = (1 + z1) * (1 + z2)) : z = z1 ◯ z2 :=
+  eq_circ_of_one_add_eq_mul h
 
 /-- Light falling in from far away, seen by the river: blueshift γ² times Doppler² equals
     1/(1 + v)², i.e. γ·√((1 − v)/(1 + v)) = 1/(1 + v). Stated without division. -/

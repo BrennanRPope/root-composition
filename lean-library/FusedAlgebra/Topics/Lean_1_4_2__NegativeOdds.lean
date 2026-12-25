@@ -51,7 +51,7 @@ theorem odds_union (p q : K) (hp : 1 - p ≠ 0) (hq : 1 - q ≠ 0) :
   unfold odds circ; constructive_arith
 
 /-- The wall swallows every stack. -/
-theorem wall_absorbs (s : K) : circ (-1) s = -1 := by unfold circ; constructive_ring
+theorem wall_absorbs (s : K) : circ (-1) s = -1 := neg_one_absorbs s
 
 /-- The complement mirror fixes the wall. -/
 theorem mirror_fixes_wall : (1 : K) / (-1) = -1 := by constructive_arith
@@ -67,8 +67,7 @@ theorem prob_mirror (t : K) (h0 : t ≠ 0) (h1 : 1 + t ≠ 0) : prob (1 / t) = 1
 /-! ## 2. Rewinds and the sign sector -/
 
 /-- Rewinding cancels. -/
-theorem rewind_cancels (t : K) (h : 1 + t ≠ 0) : circ t (rewind t) = 0 := by
-  unfold circ rewind; constructive_arith
+theorem rewind_cancels (t : K) (h : 1 + t ≠ 0) : circ t (rewind t) = 0 := circ_circInv t h
 
 /-- The undo of odds t has chance −t. -/
 theorem prob_rewind (t : K) (h : 1 + t ≠ 0) : prob (rewind t) = -t := by
@@ -82,7 +81,7 @@ theorem rewind_rewind (t : K) (h : 1 + t ≠ 0) : rewind (rewind t) = t := by
 theorem anti_chance_example : (1/4 : Moves.Fraction) + (-1/3) - (1/4) * (-1/3) = 0 := by constructive_linarith
 
 /-- 200% twice is never: t = −2 is its own undo. -/
-theorem two_hundred_twice : circ (-2 : K) (-2) = 0 := by unfold circ; constructive_ring
+theorem two_hundred_twice : circ (-2 : K) (-2) = 0 := neg_two_circ_neg_two
 
 theorem prob_minus_two (h : (1 : K) + (-2) ≠ 0) : prob (-2 : K) = 2 := by
   unfold prob; constructive_arith

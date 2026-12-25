@@ -65,12 +65,11 @@ theorem gluing_cleared (a₁ a₂ b₁ m b₂ : R) :
   unfold denom numer; constructive_ring
 
 /-- ∘₋₁ is "complements multiply" (like the union of independent events). -/
-theorem complement_mul (x y : R) : 1 - circK (-1) x y = (1 - x) * (1 - y) := by
-  unfold circK; constructive_ring
+theorem complement_mul (x y : R) : 1 - circK (-1) x y = (1 - x) * (1 - y) := one_sub_circK_neg_one x y
 
 /-- So a ∘₋₁ law follows from multiplying complements. -/
 theorem of_complement_mul (x y z : R) (h : 1 - z = (1 - x) * (1 - y)) : z = circK (-1) x y := by
-  unfold circK; constructive_arith
+  rw [circK_either, ← h]; constructive_ring
 
 /-- The flip: if X·(1−x) = x and Y·(1−y) = y (odds), then the odds of x ∘₋₁ y is X ∘₁ Y.
     Stated with u = 1 − x, v = 1 − y and denominators cleared. -/
@@ -83,7 +82,7 @@ theorem odds_glue (X Y u v : R) (hX : X * u = 1 - u) (hY : Y * v = 1 - v) :
 /-- Height flow: with U = e^t (t the shadow length), odds = U − 1 and adding
     shadows multiplies U, so the odds compose by ∘₁. -/
 theorem height_flow (U₁ U₂ : R) : U₁ * U₂ - 1 = circK 1 (U₁ - 1) (U₂ - 1) := by
-  unfold circK; constructive_ring
+  rw [circK_one, circ_sub_one]
 
 /-- Conformal factors cancel: with d(u,v) = (w v − w u)·ρ u·ρ v (circle: w = tan(θ/2);
     BTZ: w = e^{2πu/β}), the cross-ratio built from d equals the one built from w. -/

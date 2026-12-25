@@ -69,7 +69,7 @@ theorem edge_gas (k x y : R) : 1 + circK k x y = 1 + x + y + k * x * y := by
 
 /-- At k = 1 (q = 2) the two sites are independent: the gas factors. -/
 theorem edge_gas_free (x y : R) : 1 + circK 1 x y = (1 + x) * (1 + y) := by
-  unfold circK; constructive_ring
+  rw [circK_one, circ_lift]
 
 /-- At k = 0 (q = 1) the two sites exclude each other: hard core. -/
 theorem edge_gas_hardcore (x y : R) : 1 + circK 0 x y = 1 + x + y := by

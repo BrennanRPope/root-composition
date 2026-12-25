@@ -28,6 +28,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 
 namespace ChemQuantum
 open CircleOp
@@ -38,8 +39,7 @@ section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- Two independent fragments: the excess amplitude combines by the circle operation. -/
-theorem fragments_circ (cA cB : R) : (1 + cA) * (1 + cB) = 1 + (cA ◯ cB) := by
-  unfold circ; constructive_ring
+theorem fragments_circ (cA cB : R) : (1 + cA) * (1 + cB) = 1 + (cA ◯ cB) := (circ_lift cA cB).symm
 
 /-- What truncated CI drops when two fragments are joined: exactly the corner. -/
 theorem cisd_drops_corner (cA cB : R) : (cA ◯ cB) - (cA + cB) = cA * cB := by
@@ -54,12 +54,13 @@ theorem cisd_drops_corner (cA cB : R) : (cA ◯ cB) - (cA + cB) = cA * cB := by
 /-- Three fragments: the corner expansion has pairs and one triple, nothing else. -/
 theorem three_fragments (a b c : R) :
     (a ◯ b) ◯ c = a + b + c + (a * b + a * c + b * c) + a * b * c := by
-  unfold circ; constructive_ring
+  simp only [← circK_one]
+  rw [circK_assoc, ← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]; constructive_ring
 
 /-- What CISD drops from three fragments: every pair and the triple. -/
 theorem cisd_drops_three (a b c : R) :
     ((a ◯ b) ◯ c) - (a + b + c) = a * b + a * c + b * c + a * b * c := by
-  unfold circ; constructive_ring
+  rw [three_fragments]; constructive_ring
 
 end Ring
 
@@ -91,8 +92,7 @@ theorem cisd_not_extensive (D g e N : Moves.Fraction) (hN0 : N ≠ 0) (hN1 : N �
 /-! ## Spin coupling counts states by the circle operation -/
 
 /-- Multiplicities multiply, so 2s (multiplicity − 1) combines by the circle operation. -/
-theorem spin_multiplicity (s1 s2 : Nat) : (s1 + 1) * (s2 + 1) = (s1 ◯ s2) + 1 := by
-  unfold circ; constructive_ring
+theorem spin_multiplicity (s1 s2 : Nat) : (s1 + 1) * (s2 + 1) = (s1 ◯ s2) + 1 := (circ_lift' s1 s2).symm
 
 /-- The Clebsch–Gordan series for two equal spins j ⊗ j (2j = n): the
     multiplicities 2S+1 for S = 0..n sum to (n+1)². -/

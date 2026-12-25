@@ -27,8 +27,7 @@ open CircleOp
 open scoped CircleOp
 
 /-- Equilibrium constants multiply; their excesses combine by the circle operation. -/
-theorem K_excess (K1 K2 : Moves.Fraction) : (K1 - 1) ◯ (K2 - 1) = K1 * K2 - 1 := by
-  rw [circ_def]; constructive_ring
+theorem K_excess (K1 K2 : Moves.Fraction) : (K1 - 1) ◯ (K2 - 1) = K1 * K2 - 1 := circ_sub_one K1 K2
 
 /-- Three coupled reactions: the excesses fold associatively. -/
 theorem K_three (K1 K2 K3 : Moves.Fraction) : (K1 - 1) ◯ (K2 - 1) ◯ (K3 - 1) = K1 * K2 * K3 - 1 := by

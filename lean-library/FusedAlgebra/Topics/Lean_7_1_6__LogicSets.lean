@@ -30,6 +30,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace LogicSets
 open CircleOp Lean.Grind
@@ -129,7 +130,9 @@ theorem xor_from_or_and (a b : R) (ha : a * a = a) (hb : b * b = b) :
   rw [e, ha, hb]; constructive_ring
 
 /-- OR's wall is "true": 1 absorbs everything under ◯[−1]. -/
-theorem or_wall (b : R) : circK (-1) 1 b = 1 := by unfold circK; constructive_ring
+theorem or_wall (b : R) : circK (-1) 1 b = 1 :=
+  (Moves.yield_composition_with_absorbing_element_equal_absorbing_element
+    (show 1 + -1 * 1 = (0 : R) by constructive_ring) b).1
 
 /-- The order of the Boolean lattice, read on the dial: on idempotents
     a ◯[−1] b = b exactly when a·b = a. -/

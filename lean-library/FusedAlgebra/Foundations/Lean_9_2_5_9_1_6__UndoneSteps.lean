@@ -36,10 +36,10 @@ set_option linter.unusedSectionVars false
 section Chains
 variable {R ι : Type} [CommRing R]
 
-/-- **OnOneLine**: the tips of three steps lie on one straight line.
+/-- **Collinear**: the tips of three steps lie on one straight line.
     Plain words: from the tip of b, the tips of a and c are seen along the same line.
     Formal: (aᵢ − bᵢ)(cⱼ − bⱼ) = (aⱼ − bⱼ)(cᵢ − bᵢ) for all directions i, j. Standard terms: collinear points. -/
-def OnOneLine (a b c : ι → R) : Prop := ∀ i j, (a i - b i) * (c j - b j) = (a j - b j) * (c i - b i)
+def Collinear (a b c : ι → R) : Prop := ∀ i j, (a i - b i) * (c j - b j) = (a j - b j) * (c i - b i)
 
 /-- **SignedStep**: a step with a mark: `false`, taken; `true`, undone. -/
 abbrev SignedStep (R ι : Type) := Bool × (ι → R)
@@ -56,7 +56,7 @@ inductive UnwindsTo : List (SignedStep R ι) → List (SignedStep R ι) → Prop
   | leave_out (s : Bool) (l) : UnwindsTo ((s, fun _ => 0) :: l) l
   | put_in (s : Bool) (l) : UnwindsTo l ((s, fun _ => 0) :: l)
   | cancel (s : Bool) (v : ι → R) (l) : UnwindsTo ((s, v) :: (!s, v) :: l) l
-  | trade (s : Bool) (a b c : ι → R) (l) : OnOneLine a b c → UnwindsTo ((s, a) :: (!s, b) :: (s, c) :: l) ((s, c) :: (!s, b) :: (s, a) :: l)
+  | trade (s : Bool) (a b c : ι → R) (l) : Collinear a b c → UnwindsTo ((s, a) :: (!s, b) :: (s, c) :: l) ((s, c) :: (!s, b) :: (s, a) :: l)
 
 theorem UnwindsTo.append_left (m : List (SignedStep R ι)) {l l' : List (SignedStep R ι)} (h : UnwindsTo l l') : UnwindsTo (m ++ l) (m ++ l') := by
   induction m with
@@ -161,7 +161,7 @@ theorem undoInFront_zero (p : List ι → R) : undoInFront (fun _ => 0) p = p :=
   takeInFront_injective (v := fun _ => 0) (by rw [take_undo, takeInFront_zero])
 
 /-- What "a − b taken after undoing b" leaves is the same either way round, along one line. -/
-theorem trade_corner {a b c : ι → R} (h : OnOneLine a b c) (p : List ι → R) : ∀ (w : List ι) (i : ι),
+theorem trade_corner {a b c : ι → R} (h : Collinear a b c) (p : List ι → R) : ∀ (w : List ι) (i : ι),
     (a i - b i) * (undoInFront b (takeInFront c p) w - p w) = (c i - b i) * (undoInFront b (takeInFront a p) w - p w)
   | [], i => by show (a i - b i) * (p [] - p []) = (c i - b i) * (p [] - p []); constructive_ring
   | j :: w, i => by
@@ -174,7 +174,7 @@ theorem trade_corner {a b c : ι → R} (h : OnOneLine a b c) (p : List ι → R
 
 /-- **The trade changes nothing**: a, undo b, c reads as c, undo b, a, when their tips lie on one line.
     Formal: X·Y⁻¹·Z = Y + (s + t)·d + s·t·d·Y⁻¹·d for X = Y + s·d and Z = Y + t·d, the same either way round. -/
-theorem take_undo_take_comm {a b c : ι → R} (h : OnOneLine a b c) (p : List ι → R) :
+theorem take_undo_take_comm {a b c : ι → R} (h : Collinear a b c) (p : List ι → R) :
     takeInFront a (undoInFront b (takeInFront c p)) = takeInFront c (undoInFront b (takeInFront a p)) := by
   funext w
   match w with
@@ -188,7 +188,7 @@ theorem take_undo_take_comm {a b c : ι → R} (h : OnOneLine a b c) (p : List �
       _ = _ := by constructive_ring
 
 /-- The same with the marks turned. -/
-theorem undo_take_undo_comm {a b c : ι → R} (h : OnOneLine a b c) (p : List ι → R) :
+theorem undo_take_undo_comm {a b c : ι → R} (h : Collinear a b c) (p : List ι → R) :
     undoInFront a (takeInFront b (undoInFront c p)) = undoInFront c (takeInFront b (undoInFront a p)) := by
   have e := take_undo_take_comm h (undoInFront c (takeInFront b (undoInFront a p)))
   rw [take_undo, undo_take, take_undo] at e
@@ -628,7 +628,7 @@ theorem down_to_floor {n : Nat} {F : Heights R ι n} {g : ι → Coords R n} {w 
             calc _ = s * (c.2 * (b i - w i)) - s * (m.2 * a i) + s * c.2 * w i := by constructive_ring
               _ = (c.2 - m.2) * s * w i := by rw [rule i]; constructive_ring
               _ = w i := by rw [hs]; constructive_ring
-          have line : OnOneLine b a w := fun i j => by rw [← mid i, ← mid j]; calc
+          have line : Collinear b a w := fun i j => by rw [← mid i, ← mid j]; calc
             _ = s * c.2 * ((b i - a i) * (b j - a j)) + ((c.2 - m.2) * s - 1) * a j * (b i - a i) := by constructive_ring
             _ = s * c.2 * ((b i - a i) * (b j - a j)) + ((c.2 - m.2) * s - 1) * a i * (b j - a j) := by rw [hs]; constructive_ring
             _ = _ := by constructive_ring

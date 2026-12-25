@@ -11,8 +11,8 @@
 **What this is.** Two results met at one obstacle. Counting events is fair to every observer on the golden grid, but the log's signals
 run well below light speed there. Entanglement gives a good distance only when strands run at light speed. So: is there a set of
 events that counts fairly for everyone, has two strands in and two out at each event, sends signals arbitrarily near light speed, and
-favours no observer? One direction of space. Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **14 of 14
-pass** in about 8 s (plain Python). Pictures: [`figures.py`](figures.py). No Lean yet.
+favours no observer? One direction of space. Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **17 of 17
+pass** in about 12 s (plain Python). Pictures: [`figures.py`](figures.py). No Lean yet.
 
 ## The answer first
 
@@ -112,6 +112,18 @@ frame"**, and that can be had with finitely many strands.
 places in different wedges share nothing. And the spacetime is flat (it is the expanding view of flat spacetime, known as Milne's), so
 there is no curvature in it yet.
 
+### 5. The age of an event
+
+A history with a beginning lets every event have an age without choosing an observer. **The age of an event is how many events lie in its past.** It is a whole number and it is read from order alone, so it means the same on a grid, on a
+curved history, and in a log that keeps only its strands. This is the one meaning of "age" to use where pages share the word.
+
+- It grows along every signal, so putting events in order of age never contradicts one (T1). *Shape:* the past of the later event holds the whole past of the earlier one, and the earlier event too.
+- The golden family of observers all count the same (T1).
+- On the golden grid it is the time on a clock that came straight from the beginning, squared, over √5, to within two events (T2). Page [4.4.34](../4_4_34__joined-wedges/README.md) uses that clock time.
+
+**A bound (T3).** Many events share an age, and an event always shares it with its golden boosts. So age puts most far-apart pairs in order and leaves some level. A rule that needs an order for *every* pair must add something, and
+nothing that treats left and right alike, and all observers of the family alike, can add it.
+
 ## What it could become
 
 1. **Join the wedges.** Lay the nested circuits of step 1 over the wedges, each balanced about its own place, so that signals cross from
@@ -137,6 +149,7 @@ there is no curvature in it yet.
 | No graph with finitely many links per event on random events without breaking boost symmetry | Known (Bombelli, Henson and Sorkin 2009; their proof is that no fair share-out over all speeds exists) |
 | Any flow of a finite density picks a frame | Known |
 | The nonlocality of links | Known (Moore 1988) |
+| The volume of the past as a time that grows along every signal | Known (Geroch 1970); counted by events, standard for causal sets |
 | The expanding view of flat spacetime; a local rest frame at every place | Known (Milne 1935; standard cosmology) |
 | Units dividing the future into wedges | Known mathematics |
 | **The bound for any history, by the middle strand; fair counting is a number, ties are an arrow** | A short extension of the known bound; not found stated this way in a short search |
@@ -147,10 +160,11 @@ there is no curvature in it yet.
 
 - L. Bombelli, J. Henson, R. Sorkin, "Discreteness without symmetry breaking: a theorem", Mod. Phys. Lett. A 24 (2009) 2579, [arXiv:gr-qc/0605006](https://arxiv.org/abs/gr-qc/0605006) (read online).
 - C. Moore, "Comment on 'Space-time as a causal set'", Phys. Rev. Lett. 60 (1988) 655.
+- R. Geroch, "Domain of dependence", J. Math. Phys. 11 (1970) 437 (from general knowledge).
 - E. A. Milne, *Relativity, Gravitation and World-Structure* (1935).
 
 ## Files
 
 - [`strands.py`](strands.py): units, circuits, levels and wedges in whole numbers.
-- [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): N1 to N5 (nested circuits), A1 to A3 (the arrow), G1 to G5 (a beginning), E1 (endless strands).
+- [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): N1 to N5 (nested circuits), A1 to A3 (the arrow), G1 to G5 (a beginning), E1 (endless strands), T1 to T3 (the age of an event).
 - [`figures.py`](figures.py) → [`figures/`](figures/): sf1 to sf3, drawn with [`tools/draw_small.py`](../../../../tools/draw_small.py).
