@@ -140,7 +140,7 @@ Neither replacement is taken from quantum mechanics, but neither comes from the 
 ## What's still open
 
 1. **Why the chance looks only at its own amplitude** (or why no-signalling holds). This is the assumption Gleason, Busch,
-   Zurek and the reconstructions all carry in some form. The operation doesn't supply it.
+   Zurek and the reconstructions all carry in some form. The operation doesn't supply it. [3.3.3.4.8](../../../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_8__split-far-away-squares-here/README.md) gets the squares without it, from a write order nobody can read, with the arrows and two other givens put in.
 2. **Why the hidden weight is cos λ** in the deterministic picture. This is Bohmian "quantum equilibrium" in miniature
    (Valentini). A concrete test with tools already in the repo: does the vortex crowd's own motion relax a hidden phase to that
    weight? Not tried here.

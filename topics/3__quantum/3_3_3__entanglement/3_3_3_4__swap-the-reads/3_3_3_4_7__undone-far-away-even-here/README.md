@@ -8,7 +8,7 @@
 
 ![Three tables of nine numbers. An exchange of the rows A and B gives the second; a turn far away gives the first one back, nine times over](figures/eh1_undone.png)
 
-Lean, 288 lines, with no real numbers and no choice: [`Lean_3_3_3_4_7__EvenHere.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_7__EvenHere.lean). Checked besides, by a script that runs quantum theory's own logs: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
+Lean, 320 lines, with no real numbers and no choice: [`Lean_3_3_3_4_7__EvenHere.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_7__EvenHere.lean). Checked besides, by a script that runs quantum theory's own logs: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
 
 ## The statement in full
 
@@ -57,7 +57,7 @@ No step goes through the answers or the sizes one by one.
 
 **The heavy given is 2.** It names no odds, but it says that nothing beyond the table matters to a count. A log could keep more. *What it would take to earn it:* a log that keeps the table and nothing else, so that settings with one table are one and the same entry.
 
-**A lead worth following? Yes.** The same two moves, exchange here and undo there, should give more than evenness. If a long arrow can be split far away into equal short ones, then counting the equal pieces gives the squares.
+**A lead worth following? Yes.** The same two moves, exchange here and undo there, should give more than evenness. If a long arrow can be split far away into equal short ones, then counting the equal pieces gives the squares. [3.3.3.4.8](../3_3_3_4_8__split-far-away-squares-here/README.md) does that, and there given 3 turns out not to be needed.
 
 ## Set down before the proof
 

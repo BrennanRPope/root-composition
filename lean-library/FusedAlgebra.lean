@@ -357,6 +357,7 @@ import FusedAlgebra.Topics.Lean_3_3_3_4_4__OutsideTheFuture
 import FusedAlgebra.Topics.Lean_3_3_3_4_5__HiddenOrderForcesAdding
 import FusedAlgebra.Topics.Lean_3_3_3_4_6__AnyNumberOfSteps
 import FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere
+import FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere
 import FusedAlgebra.Topics.Lean_4_4_29_22__Yarn
 import FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet
 import FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice

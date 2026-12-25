@@ -5727,20 +5727,23 @@ FusedAlgebra.Topics.Lean_3_3_3_4_6__AnyNumberOfSteps	AnyNumberOfSteps.steps_on_t
 FusedAlgebra.Topics.Lean_3_3_3_4_6__AnyNumberOfSteps	AnyNumberOfSteps.units_give_back	propext
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.Entries.all	
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.Entries.once	
-FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.Menu.Enough.exchanges	propext, Quot.sound
-FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.Menu.Enough.rests	propext, Quot.sound
-FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.Menu.Enough.undoes	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.TiedLog.Enough.exchanges	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.TiedLog.Enough.rests	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.TiedLog.Enough.undoes	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.TiedLog.allowed	
+FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.TiedLog.far_never_shows	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.TiedLog.near_never_shows	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.TiedLog.undone_there_equal_here	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.Turn.columns	
-FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.Turn.flip	
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.Turn.positive	
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.Turn.renamed	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.Turn.rows	
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.Turn.times	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.Turn.transpose	
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.counts_fill	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.counts_total	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.even_here	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.exchange_back	
-FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.flip_still	Quot.sound
-FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.flip_times	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.scaled_scaled	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.still_times	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.still_turns	propext, Quot.sound
@@ -5752,8 +5755,35 @@ FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.total_congr	Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.total_renamed	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.total_swap	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.total_times	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.transpose_still	Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.transpose_times	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.undone_far_away	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.unit_comm	
+FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere	EvenHere.unit_renamed	
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.Enough.awayRests	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.Enough.exchanges	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.Enough.homeRests	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.Enough.splits	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.a_split_exists	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.cast_sum	
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.cells_equal	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.cells_traded_twice	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.common_multiple	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.live_split	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.paired	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.split_square	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.square_of_cells	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.squares_here	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.sum_flatMap	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.total_const	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.total_pair	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.total_sigma	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.total_sum	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.total_unit	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.turn_onto	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.whole_meets	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.whole_split_apart	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.whole_square	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4__SwapTheReads	SwapTheReads.above_two_reads_the_far_setting	propext
 FusedAlgebra.Topics.Lean_3_3_3_4__SwapTheReads	SwapTheReads.births_at_each_place_change_nothing	propext
 FusedAlgebra.Topics.Lean_3_3_3_4__SwapTheReads	SwapTheReads.changes_needed	propext

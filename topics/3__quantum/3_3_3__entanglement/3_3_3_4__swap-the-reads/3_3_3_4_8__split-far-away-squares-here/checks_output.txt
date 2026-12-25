@@ -1,0 +1,8 @@
+PASS S1 one formula for the split: a true turn of the far places that takes every arrow x to x² unit arrows  5 sets of arrows, signs included
+PASS S2 the square counts, one run for each cell, meet all three givens
+PASS S3 and the counts here are the squares
+PASS S4 arrows 1 and 2: of five powers only the square keeps the order hidden; all five pass the other givens
+PASS S5 each given is needed: without it, other odds than one to four pass the other two
+PASS S6 the other way round: squares never show, on 300 random tables and far turns; fourth powers do  in 285
+
+6/6 pass
