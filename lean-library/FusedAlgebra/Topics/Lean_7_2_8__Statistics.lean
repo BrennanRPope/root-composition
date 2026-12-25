@@ -49,6 +49,7 @@ import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 open CircleOp
 
@@ -115,19 +116,20 @@ def unionL : List Moves.Fraction → Moves.Fraction
   | [] => 0
   | a :: l => circK (-1) a (unionL l)
 
+/-- `unionL` is the aggregate on dial −1, so every fact about aggregates reads on it. -/
+theorem unionL_eq_aggregate (l : List Moves.Fraction) : unionL l = (chain (-1) l).aggregate :=
+  (Moves.list_fold_eq_aggregate unionL (fun x => x) rfl (fun _ _ => rfl) l).trans (by rw [List.map_id'])
+
 /-- Nothing happens: 1 − union = product of the misses. -/
 theorem union_misses (l : List Moves.Fraction) : 1 - unionL l = prodL (l.map (fun x => 1 - x)) := by
-  induction l with
-  | nil => simp only [unionL, List.map, prodL]; constructive_ring
-  | cons a l ih =>
-    simp only [unionL, List.map, prodL]; rw [← ih]; unfold circK; constructive_ring
+  rw [unionL_eq_aggregate, ← aggregate_mul_eq_prodL]
+  exact Moves.map_aggregate (fun a => 1 - a) (by constructive_ring) one_sub_circK_neg_one l
 
 /-- The k = −1 fold is the circle operation read on the negatives. -/
 theorem union_neg_foldCirc (l : List Moves.Fraction) : unionL l = -(foldCirc (l.map (fun x => -x))) := by
-  induction l with
-  | nil => simp only [unionL, List.map, foldCirc]; constructive_ring
-  | cons a l ih =>
-    simp only [unionL, List.map, foldCirc]; rw [ih]; unfold circK circ; constructive_ring
+  have c := Moves.aggregate_map_rescale (k := -1) (k' := 1) (s := (-1 : Moves.Fraction)) (by constructive_ring) l fun x => x
+  rw [List.map_id', ← unionL_eq_aggregate, aggregate_one_eq_foldCirc] at c
+  rw [show (fun x : Moves.Fraction => -x) = fun x => -1 * x from funext fun x => by constructive_ring, ← c]; constructive_ring
 
 /-- **Inclusion–exclusion for n events**: 1 − P(union) is the sum over every corner g
     of the n-cube of the signed product Π_{i∈g}(−xᵢ). -/
@@ -154,46 +156,56 @@ theorem Ex_eq_aggregate {α : Type} (f : α → Moves.Fraction) (l : List (α ×
   Moves.list_sum_eq_aggregate (fun l => Ex l f) _ rfl (fun _ _ => rfl) l
 
 
-theorem Ex_add (ws : List (α × Moves.Fraction)) (f g : α → Moves.Fraction) :
-    Ex ws (fun a => f a + g a) = Ex ws f + Ex ws g := by
-  induction ws with
-  | nil => simp only [Ex]; constructive_ring
-  | cons p ws ih => obtain ⟨a, w⟩ := p; simp only [Ex]; rw [ih]; constructive_ring
-
-theorem Ex_sub (ws : List (α × Moves.Fraction)) (f g : α → Moves.Fraction) :
-    Ex ws (fun a => f a - g a) = Ex ws f - Ex ws g := by
-  induction ws with
-  | nil => simp only [Ex]; constructive_ring
-  | cons p ws ih => obtain ⟨a, w⟩ := p; simp only [Ex]; rw [ih]; constructive_ring
-
-theorem Ex_smul (ws : List (α × Moves.Fraction)) (c : Moves.Fraction) (f : α → Moves.Fraction) :
-    Ex ws (fun a => c * f a) = c * Ex ws f := by
-  induction ws with
-  | nil => simp only [Ex]; constructive_ring
-  | cons p ws ih => obtain ⟨a, w⟩ := p; simp only [Ex]; rw [ih]; constructive_ring
-
-theorem Ex_const (ws : List (α × Moves.Fraction)) (c : Moves.Fraction) :
-    Ex ws (fun _ => c) = c * Ex ws (fun _ => 1) := by
-  induction ws with
-  | nil => simp only [Ex]; constructive_ring
-  | cons p ws ih => obtain ⟨a, w⟩ := p; simp only [Ex]; rw [ih]; constructive_ring
-
 theorem Ex_congr (ws : List (α × Moves.Fraction)) (f g : α → Moves.Fraction) (h : ∀ a, f a = g a) :
     Ex ws f = Ex ws g := by
   have : f = g := funext h
   rw [this]
 
+theorem Ex_add (ws : List (α × Moves.Fraction)) (f g : α → Moves.Fraction) :
+    Ex ws (fun a => f a + g a) = Ex ws f + Ex ws g := by
+  rw [Ex_eq_aggregate, Ex_eq_aggregate, Ex_eq_aggregate, ← Moves.aggregate_zero_map_add]
+  exact Moves.aggregate_map_congr 0 fun p _ => by constructive_ring
+
+theorem Ex_smul (ws : List (α × Moves.Fraction)) (c : Moves.Fraction) (f : α → Moves.Fraction) :
+    Ex ws (fun a => c * f a) = c * Ex ws f := by
+  rw [Ex_eq_aggregate, Ex_eq_aggregate, Moves.aggregate_map_rescale (Lean.Grind.Semiring.zero_mul c)]
+  exact Moves.aggregate_map_congr 0 fun p _ => by constructive_ring
+
+theorem Ex_sub (ws : List (α × Moves.Fraction)) (f g : α → Moves.Fraction) :
+    Ex ws (fun a => f a - g a) = Ex ws f - Ex ws g := by
+  rw [Ex_congr ws _ (fun a => f a + -1 * g a) fun a => by constructive_ring, Ex_add, Ex_smul]; constructive_ring
+
+theorem Ex_const (ws : List (α × Moves.Fraction)) (c : Moves.Fraction) :
+    Ex ws (fun _ => c) = c * Ex ws (fun _ => 1) := by
+  rw [Ex_congr ws _ (fun _ => c * 1) fun _ => by constructive_ring, Ex_smul]
+
 /-- Linearity over a finite list of functions. -/
 theorem Ex_sumL {β : Type} (ws : List (α × Moves.Fraction)) (gs : List β) (F : β → α → Moves.Fraction) :
     Ex ws (fun a => sumL (gs.map (fun g => F g a))) = sumL (gs.map (fun g => Ex ws (F g))) := by
-  induction gs with
-  | nil =>
-    simp only [List.map, sumL]
-    rw [Ex_const]; constructive_ring
-  | cons g gs ih =>
-    simp only [List.map, sumL]
-    rw [Ex_add, ih]
+  have none : Ex ws (fun _ => 0) = 0 := by rw [Ex_const]; constructive_ring
+  exact (Moves.list_sum_eq_aggregate (fun gs => Ex ws fun a => sumL (gs.map fun g => F g a)) (fun g => Ex ws (F g)) none
+    (fun g gs => Ex_add ws (F g) fun a => sumL (gs.map fun g => F g a)) gs).trans (aggregate_zero_eq_sumL _)
 
+
+/-- Two lists of outcomes run together. -/
+theorem Ex_append (d e : List (α × Moves.Fraction)) (f : α → Moves.Fraction) : Ex (d ++ e) f = Ex d f + Ex e f := by
+  rw [Ex_eq_aggregate, Ex_eq_aggregate, Ex_eq_aggregate, List.map_append, Moves.aggregate_zero_append]
+
+/-- Move every outcome by x and scale every weight by w: the expectation reads f moved by x, scaled by w. -/
+theorem Ex_shift [Add α] (x : α) (w : Moves.Fraction) (e : List (α × Moves.Fraction)) (f : α → Moves.Fraction) :
+    Ex (e.map fun p => (x + p.1, w * p.2)) f = w * Ex e fun y => f (x + y) := by
+  rw [Ex_eq_aggregate, Ex_eq_aggregate, Moves.aggregate_map_rescale (Lean.Grind.Semiring.zero_mul w), List.map_map]
+  exact Moves.aggregate_map_congr 0 fun p _ => Lean.Grind.Semiring.mul_assoc w p.2 _
+
+/-- **The expectation of a function of an independent sum** is taken one variable at a time: over the first, of the expectation over the
+    second. `sum` is any way to build the outcomes of X + Y that puts a moved, scaled copy of the second list for each outcome of the first.
+    Shape: the grid of outcomes, added up row by row. -/
+theorem Ex_of_sum [Add α] {sum : List (α × Moves.Fraction) → List (α × Moves.Fraction)} (e : List (α × Moves.Fraction))
+    (none : sum [] = []) (row : ∀ p d, sum (p :: d) = (e.map fun q => (p.1 + q.1, p.2 * q.2)) ++ sum d) (d : List (α × Moves.Fraction))
+    (f : α → Moves.Fraction) : Ex (sum d) f = Ex d fun x => Ex e fun y => f (x + y) :=
+  (Moves.list_sum_eq_aggregate (fun d => Ex (sum d) f) (fun p => p.2 * Ex e fun y => f (p.1 + y)) (by rw [none]; rfl)
+    (fun p d => by rw [row, Ex_append, Ex_shift]) d).trans
+    (Ex_eq_aggregate (fun x => Ex e fun y => f (x + y)) d).symm
 
 /-! ## Events that need not be independent -/
 
@@ -268,18 +280,8 @@ theorem prodL_neg_sgn (g : List Moves.Fraction) : prodL (g.map (fun x => -x)) = 
 
 theorem union_corners (l : List Moves.Fraction) :
     1 - unionL l = sumL ((groups l).map (fun g => sgn g * prodL g)) := by
-  have key : 1 - unionL l = 1 + foldCirc (l.map (fun x => -x)) := by
-    induction l with
-    | nil => simp only [unionL, List.map, foldCirc]; constructive_ring
-    | cons a l ih =>
-      simp only [unionL, List.map, foldCirc]; unfold circK circ; constructive_arith
-  rw [key, one_add_foldCirc_eq_corners]
-  have gm : ∀ (m : List Moves.Fraction), groups (m.map (fun x => -x)) = (groups m).map (List.map (fun x => -x)) := by
-    intro m
-    induction m with
-    | nil => rfl
-    | cons a m ih => simp only [List.map, groups, ih, List.map_append, List.map_map]; rfl
-  rw [gm, List.map_map]
+  rw [show 1 - unionL l = 1 + foldCirc (l.map (fun x => -x)) by rw [union_neg_foldCirc]; constructive_ring,
+    one_add_foldCirc_eq_corners, groups_map, List.map_map]
   congr 1
   apply List.map_congr_left
   intro g _
@@ -329,6 +331,10 @@ def gen : NDist → Moves.Fraction → Moves.Fraction
 theorem gen_eq_aggregate (t : Moves.Fraction) (l : NDist) : gen l t = (CircleOp.chain 0 (l.map (fun p => p.2 * pw t p.1))).aggregate :=
   Moves.list_sum_eq_aggregate (fun l => gen l t) _ rfl (fun _ _ => rfl) l
 
+/-- G(t) is the expectation of t^X. -/
+theorem gen_eq_Ex (d : NDist) (t : Moves.Fraction) : gen d t = Ex d (pw t) :=
+  (gen_eq_aggregate t d).trans (Ex_eq_aggregate (pw t) d).symm
+
 def nshift (x : Nat) (w : Moves.Fraction) (e : NDist) : NDist := e.map (fun p => (x + p.1, w * p.2))
 
 def nconv : NDist → NDist → NDist
@@ -336,22 +342,16 @@ def nconv : NDist → NDist → NDist
   | (x, w) :: d, e => nshift x w e ++ nconv d e
 
 theorem gen_append (d e : NDist) (t : Moves.Fraction) : gen (d ++ e) t = gen d t + gen e t := by
-  induction d with
-  | nil => simp only [List.nil_append, gen]; constructive_ring
-  | cons p d ih => obtain ⟨x, w⟩ := p; simp only [List.cons_append, gen]; rw [ih]; constructive_ring
+  rw [gen_eq_Ex, gen_eq_Ex, gen_eq_Ex, Ex_append]
 
 theorem gen_nshift (x : Nat) (w t : Moves.Fraction) (e : NDist) : gen (nshift x w e) t = w * pw t x * gen e t := by
-  induction e with
-  | nil => simp only [nshift, List.map, gen]; constructive_ring
-  | cons p e ih =>
-    obtain ⟨y, v⟩ := p; simp only [nshift, List.map, gen] at ih ⊢; rw [ih, pw_add]; constructive_ring
+  rw [gen_eq_Ex, gen_eq_Ex, nshift, Ex_shift, Ex_congr e _ _ fun y => pw_add t x y, Ex_smul]; constructive_ring
 
 /-- Generating functions multiply under independent sums: the volume reading (1+a)(1+b). -/
 theorem gen_conv (d e : NDist) (t : Moves.Fraction) : gen (nconv d e) t = gen d t * gen e t := by
-  induction d with
-  | nil => simp only [nconv, gen]; constructive_ring
-  | cons p d ih =>
-    obtain ⟨x, w⟩ := p; simp only [nconv, gen]; rw [gen_append, gen_nshift, ih]; constructive_ring
+  rw [gen_eq_Ex, gen_eq_Ex, gen_eq_Ex, Ex_of_sum (sum := fun d => nconv d e) e rfl (fun _ _ => rfl) d,
+    Ex_congr d _ (fun x => Ex e (pw t) * pw t x) fun x => by
+      rw [Ex_congr e _ _ fun y => pw_add t x y, Ex_smul]; constructive_ring, Ex_smul]; constructive_ring
 
 /-- **The dial.** If a and b are the k-moments of X and Y, read through 1 + k·a = G(1 + k),
     then the k-moment of X + Y is a ◯[k] b. -/
@@ -423,14 +423,14 @@ theorem pOdd_eq_aggregate (l : NDist) : pOdd l = (CircleOp.chain 0 (l.map (fun p
   Moves.list_sum_eq_aggregate pOdd _ rfl (fun _ _ => rfl) l
 
 theorem gen_neg_one (d : NDist) : gen d (-1) = pEven d - pOdd d := by
-  induction d with
-  | nil => simp only [gen, pEven, pOdd]; constructive_ring
-  | cons p d ih =>
-    obtain ⟨x, w⟩ := p
-    simp only [gen, pEven, pOdd]; rw [ih, pw_neg_one_parity]
-    by_cases h : x % 2 = 0
-    · simp only [h, ↓reduceIte]; constructive_ring
-    · simp only [h, ↓reduceIte]; constructive_ring
+  have even : pEven d = Ex d fun x => if x % 2 = 0 then 1 else 0 := by
+    rw [pEven_eq_aggregate, Ex_eq_aggregate]
+    exact Moves.aggregate_map_congr 0 fun p _ => by split <;> constructive_ring
+  have odd : pOdd d = Ex d fun x => if x % 2 = 0 then 0 else 1 := by
+    rw [pOdd_eq_aggregate, Ex_eq_aggregate]
+    exact Moves.aggregate_map_congr 0 fun p _ => by split <;> constructive_ring
+  rw [gen_eq_Ex, even, odd, ← Ex_sub]
+  exact Ex_congr d _ _ fun x => by rw [pw_neg_one_parity]; split <;> constructive_ring
 
 def pZero : NDist → Moves.Fraction
   | [] => 0
@@ -441,14 +441,11 @@ theorem pZero_eq_aggregate (l : NDist) : pZero l = (CircleOp.chain 0 (l.map (fun
   Moves.list_sum_eq_aggregate pZero _ rfl (fun _ _ => rfl) l
 
 theorem gen_zero (d : NDist) : gen d 0 = pZero d := by
-  induction d with
-  | nil => rfl
-  | cons p d ih =>
-    obtain ⟨x, w⟩ := p
-    simp only [gen, pZero]; rw [ih]
-    cases x with
-    | zero => simp [pw]; constructive_ring
-    | succ n => simp [pw]; constructive_ring
+  rw [gen_eq_aggregate, pZero_eq_aggregate]
+  refine Moves.aggregate_map_congr 0 fun p _ => ?_
+  cases p.1 with
+  | zero => simp [pw]; constructive_ring
+  | succ n => simp [pw]; constructive_ring
 
 /-- n equal coins: the k-moment climbs, 1 + k·a = (1 + kp)ⁿ = 1 + k·p^(◯[k] n) (rung 2). -/
 def binom (p : Moves.Fraction) : Nat → NDist
@@ -560,6 +557,19 @@ def m4 : Dist → Moves.Fraction
 theorem m4_eq_aggregate (l : Dist) : m4 l = (CircleOp.chain 0 (l.map (fun p => p.2 * (p.1 * p.1 * p.1 * p.1)))).aggregate :=
   Moves.list_sum_eq_aggregate m4 _ rfl (fun _ _ => rfl) l
 
+/-! The total weight and the four moments are one expectation, of 1, x, x², x³ and x⁴. So what is true of an expectation is
+said once, for `Ex`, and read five times. -/
+theorem mass_eq_Ex (d : Dist) : mass d = Ex d fun _ => 1 := by
+  rw [mass_eq_aggregate, Ex_eq_aggregate]; exact Moves.aggregate_map_congr 0 fun p _ => by constructive_ring
+theorem m1_eq_Ex (d : Dist) : m1 d = Ex d fun x => x :=
+  (m1_eq_aggregate d).trans (Ex_eq_aggregate (fun x => x) d).symm
+theorem m2_eq_Ex (d : Dist) : m2 d = Ex d fun x => x * x :=
+  (m2_eq_aggregate d).trans (Ex_eq_aggregate (fun x => x * x) d).symm
+theorem m3_eq_Ex (d : Dist) : m3 d = Ex d fun x => x * x * x :=
+  (m3_eq_aggregate d).trans (Ex_eq_aggregate (fun x => x * x * x) d).symm
+theorem m4_eq_Ex (d : Dist) : m4 d = Ex d fun x => x * x * x * x :=
+  (m4_eq_aggregate d).trans (Ex_eq_aggregate (fun x => x * x * x * x) d).symm
+
 /-- Shift every value by x and scale every weight by w. -/
 def shift (x w : Moves.Fraction) (e : Dist) : Dist := e.map (fun p => (x + p.1, w * p.2))
 
@@ -569,87 +579,94 @@ def conv : Dist → Dist → Dist
   | (x, w) :: d, e => shift x w e ++ conv d e
 
 theorem mass_append (d e : Dist) : mass (d ++ e) = mass d + mass e := by
-  induction d with
-  | nil => simp only [List.nil_append, mass]; constructive_ring
-  | cons p d ih => obtain ⟨x, w⟩ := p; simp only [List.cons_append, mass]; rw [ih]; constructive_ring
+  rw [mass_eq_Ex, mass_eq_Ex, mass_eq_Ex, Ex_append]
 theorem m1_append (d e : Dist) : m1 (d ++ e) = m1 d + m1 e := by
-  induction d with
-  | nil => simp only [List.nil_append, m1]; constructive_ring
-  | cons p d ih => obtain ⟨x, w⟩ := p; simp only [List.cons_append, m1]; rw [ih]; constructive_ring
+  rw [m1_eq_Ex, m1_eq_Ex, m1_eq_Ex, Ex_append]
 theorem m2_append (d e : Dist) : m2 (d ++ e) = m2 d + m2 e := by
-  induction d with
-  | nil => simp only [List.nil_append, m2]; constructive_ring
-  | cons p d ih => obtain ⟨x, w⟩ := p; simp only [List.cons_append, m2]; rw [ih]; constructive_ring
+  rw [m2_eq_Ex, m2_eq_Ex, m2_eq_Ex, Ex_append]
 theorem m3_append (d e : Dist) : m3 (d ++ e) = m3 d + m3 e := by
-  induction d with
-  | nil => simp only [List.nil_append, m3]; constructive_ring
-  | cons p d ih => obtain ⟨x, w⟩ := p; simp only [List.cons_append, m3]; rw [ih]; constructive_ring
+  rw [m3_eq_Ex, m3_eq_Ex, m3_eq_Ex, Ex_append]
 theorem m4_append (d e : Dist) : m4 (d ++ e) = m4 d + m4 e := by
-  induction d with
-  | nil => simp only [List.nil_append, m4]; constructive_ring
-  | cons p d ih => obtain ⟨x, w⟩ := p; simp only [List.cons_append, m4]; rw [ih]; constructive_ring
+  rw [m4_eq_Ex, m4_eq_Ex, m4_eq_Ex, Ex_append]
 
 theorem mass_shift (x w : Moves.Fraction) (e : Dist) : mass (shift x w e) = w * mass e := by
-  induction e with
-  | nil => simp only [shift, List.map, mass]; constructive_ring
-  | cons p e ih =>
-    obtain ⟨y, v⟩ := p; simp only [shift, List.map, mass] at ih ⊢; rw [ih]; constructive_ring
+  rw [mass_eq_Ex, mass_eq_Ex, shift, Ex_shift]
 theorem m1_shift (x w : Moves.Fraction) (e : Dist) : m1 (shift x w e) = w * (x * mass e + m1 e) := by
-  induction e with
-  | nil => simp only [shift, List.map, m1, mass]; constructive_ring
-  | cons p e ih =>
-    obtain ⟨y, v⟩ := p; simp only [shift, List.map, m1, mass] at ih ⊢; rw [ih]; constructive_ring
+  rw [mass_eq_Ex, m1_eq_Ex, m1_eq_Ex, shift, Ex_shift, Ex_congr e _ (fun y => x * 1 + y) fun y => by constructive_ring,
+    Ex_add e (fun _ => x * 1) fun y => y, Ex_smul e x fun _ => 1]
 theorem m2_shift (x w : Moves.Fraction) (e : Dist) :
     m2 (shift x w e) = w * (x * x * mass e + 2 * x * m1 e + m2 e) := by
-  induction e with
-  | nil => simp only [shift, List.map, m2, m1, mass]; constructive_ring
-  | cons p e ih =>
-    obtain ⟨y, v⟩ := p; simp only [shift, List.map, m2, m1, mass] at ih ⊢; rw [ih]; constructive_ring
+  simp only [mass_eq_Ex, m1_eq_Ex, m2_eq_Ex]
+  rw [shift, Ex_shift, Ex_congr e _
+    (fun y => (x * x) * 1 + ((2 * x) * y + y * y))
+    fun y => by constructive_ring]
+  simp only [Ex_add, Ex_smul, fun c => Ex_smul e c fun y => y]; constructive_ring
 theorem m3_shift (x w : Moves.Fraction) (e : Dist) :
     m3 (shift x w e) = w * (x*x*x * mass e + 3 * (x*x) * m1 e + 3 * x * m2 e + m3 e) := by
-  induction e with
-  | nil => simp only [shift, List.map, m3, m2, m1, mass]; constructive_ring
-  | cons p e ih =>
-    obtain ⟨y, v⟩ := p; simp only [shift, List.map, m3, m2, m1, mass] at ih ⊢; rw [ih]; constructive_ring
+  simp only [mass_eq_Ex, m1_eq_Ex, m2_eq_Ex, m3_eq_Ex]
+  rw [shift, Ex_shift, Ex_congr e _
+    (fun y => (x * x * x) * 1 + ((3 * (x * x)) * y + ((3 * x) * (y * y) + y * y * y)))
+    fun y => by constructive_ring]
+  simp only [Ex_add, Ex_smul, fun c => Ex_smul e c fun y => y]; constructive_ring
 theorem m4_shift (x w : Moves.Fraction) (e : Dist) :
     m4 (shift x w e) = w * (x*x*x*x * mass e + 4 * (x*x*x) * m1 e + 6 * (x*x) * m2 e
       + 4 * x * m3 e + m4 e) := by
-  induction e with
-  | nil => simp only [shift, List.map, m4, m3, m2, m1, mass]; constructive_ring
-  | cons p e ih =>
-    obtain ⟨y, v⟩ := p; simp only [shift, List.map, m4, m3, m2, m1, mass] at ih ⊢; rw [ih]; constructive_ring
+  simp only [mass_eq_Ex, m1_eq_Ex, m2_eq_Ex, m3_eq_Ex, m4_eq_Ex]
+  rw [shift, Ex_shift, Ex_congr e _
+    (fun y => (x * x * x * x) * 1 + ((4 * (x * x * x)) * y + ((6 * (x * x)) * (y * y) + ((4 * x) * (y * y * y) + y * y * y * y))))
+    fun y => by constructive_ring]
+  simp only [Ex_add, Ex_smul, fun c => Ex_smul e c fun y => y]; constructive_ring
+
+/-- **The expectation over X + Y**, one variable at a time. -/
+theorem Ex_conv (d e : Dist) (f : Moves.Fraction → Moves.Fraction) : Ex (conv d e) f = Ex d fun x => Ex e fun y => f (x + y) :=
+  Ex_of_sum (sum := fun d => conv d e) e rfl (fun _ _ => rfl) d f
+
+/-- One row of the grid: f read at x + y over the second list is f read over that list moved by x. -/
+theorem Ex_moved (x : Moves.Fraction) (e : Dist) (f : Moves.Fraction → Moves.Fraction) :
+    (Ex e fun y => f (x + y)) = Ex (shift x 1 e) f := by
+  rw [shift, Ex_shift]; constructive_ring
 
 /-- Total weight multiplies: the grid of outcomes. -/
 theorem mass_conv (d e : Dist) : mass (conv d e) = mass d * mass e := by
-  induction d with
-  | nil => simp only [conv, mass]; constructive_ring
-  | cons p d ih => obtain ⟨x, w⟩ := p; simp only [conv, mass]; rw [mass_append, mass_shift, ih]; constructive_ring
+  rw [mass_eq_Ex, mass_eq_Ex, mass_eq_Ex, Ex_conv, Ex_const]; constructive_ring
 
 /-- Moments of a sum: the Pascal rows 1·1, 1·2·1, 1·3·3·1, 1·4·6·4·1. -/
 theorem m1_conv (d e : Dist) : m1 (conv d e) = m1 d * mass e + mass d * m1 e := by
-  induction d with
-  | nil => simp only [conv, m1, mass]; constructive_ring
-  | cons p d ih =>
-    obtain ⟨x, w⟩ := p; simp only [conv, m1, mass]; rw [m1_append, m1_shift, ih]; constructive_ring
+  have row (x : Moves.Fraction) :
+      (Ex e fun y => (x + y)) =
+        mass e * x + m1 e * 1 :=
+    (Ex_moved x e fun z => z).trans ((m1_eq_Ex _).symm.trans ((m1_shift x 1 e).trans (by constructive_ring)))
+  rw [m1_eq_Ex, Ex_conv, Ex_congr d _ _ row]
+  simp only [Ex_add, Ex_smul, fun c => Ex_smul d c fun x => x]
+  simp only [← m1_eq_Ex, ← mass_eq_Ex]; constructive_ring
 theorem m2_conv (d e : Dist) :
     m2 (conv d e) = m2 d * mass e + 2 * m1 d * m1 e + mass d * m2 e := by
-  induction d with
-  | nil => simp only [conv, m2, m1, mass]; constructive_ring
-  | cons p d ih =>
-    obtain ⟨x, w⟩ := p; simp only [conv, m2, m1, mass]; rw [m2_append, m2_shift, ih]; constructive_ring
+  have row (x : Moves.Fraction) :
+      (Ex e fun y => (x + y) * (x + y)) =
+        mass e * (x * x) + ((2 * m1 e) * x + m2 e * 1) :=
+    (Ex_moved x e fun z => z * z).trans ((m2_eq_Ex _).symm.trans ((m2_shift x 1 e).trans (by constructive_ring)))
+  rw [m2_eq_Ex, Ex_conv, Ex_congr d _ _ row]
+  simp only [Ex_add, Ex_smul, fun c => Ex_smul d c fun x => x]
+  simp only [← m2_eq_Ex, ← m1_eq_Ex, ← mass_eq_Ex]; constructive_ring
 theorem m3_conv (d e : Dist) :
     m3 (conv d e) = m3 d * mass e + 3 * m2 d * m1 e + 3 * m1 d * m2 e + mass d * m3 e := by
-  induction d with
-  | nil => simp only [conv, m3, m2, m1, mass]; constructive_ring
-  | cons p d ih =>
-    obtain ⟨x, w⟩ := p; simp only [conv, m3, m2, m1, mass]; rw [m3_append, m3_shift, ih]; constructive_ring
+  have row (x : Moves.Fraction) :
+      (Ex e fun y => (x + y) * (x + y) * (x + y)) =
+        mass e * (x * x * x) + ((3 * m1 e) * (x * x) + ((3 * m2 e) * x + m3 e * 1)) :=
+    (Ex_moved x e fun z => z * z * z).trans ((m3_eq_Ex _).symm.trans ((m3_shift x 1 e).trans (by constructive_ring)))
+  rw [m3_eq_Ex, Ex_conv, Ex_congr d _ _ row]
+  simp only [Ex_add, Ex_smul, fun c => Ex_smul d c fun x => x]
+  simp only [← m3_eq_Ex, ← m2_eq_Ex, ← m1_eq_Ex, ← mass_eq_Ex]; constructive_ring
 theorem m4_conv (d e : Dist) :
     m4 (conv d e) = m4 d * mass e + 4 * m3 d * m1 e + 6 * m2 d * m2 e
       + 4 * m1 d * m3 e + mass d * m4 e := by
-  induction d with
-  | nil => simp only [conv, m4, m3, m2, m1, mass]; constructive_ring
-  | cons p d ih =>
-    obtain ⟨x, w⟩ := p; simp only [conv, m4, m3, m2, m1, mass]; rw [m4_append, m4_shift, ih]; constructive_ring
+  have row (x : Moves.Fraction) :
+      (Ex e fun y => (x + y) * (x + y) * (x + y) * (x + y)) =
+        mass e * (x * x * x * x) + ((4 * m1 e) * (x * x * x) + ((6 * m2 e) * (x * x) + ((4 * m3 e) * x + m4 e * 1))) :=
+    (Ex_moved x e fun z => z * z * z * z).trans ((m4_eq_Ex _).symm.trans ((m4_shift x 1 e).trans (by constructive_ring)))
+  rw [m4_eq_Ex, Ex_conv, Ex_congr d _ _ row]
+  simp only [Ex_add, Ex_smul, fun c => Ex_smul d c fun x => x]
+  simp only [← m4_eq_Ex, ← m3_eq_Ex, ← m2_eq_Ex, ← m1_eq_Ex, ← mass_eq_Ex]; constructive_ring
 
 /-! Cumulants: the additive coordinates. -/
 def k2 (d : Dist) : Moves.Fraction := m2 d - m1 d * m1 d
@@ -714,13 +731,10 @@ def scale (c : Moves.Fraction) (d : Dist) : Dist := d.map (fun p => (c * p.1, p.
 theorem scale_m (c : Moves.Fraction) (d : Dist) : mass (scale c d) = mass d ∧ m1 (scale c d) = c * m1 d ∧
     m2 (scale c d) = c*c * m2 d ∧ m3 (scale c d) = c*c*c * m3 d ∧
     m4 (scale c d) = c*c*c*c * m4 d := by
-  induction d with
-  | nil => simp only [scale, List.map, mass, m1, m2, m3, m4]; constructive_arith
-  | cons p d ih =>
-    obtain ⟨x, w⟩ := p
-    simp only [scale, List.map, mass, m1, m2, m3, m4] at ih ⊢
-    obtain ⟨h0, h1, h2, h3, h4⟩ := ih
-    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> constructive_linarith
+  have moved (f : Moves.Fraction → Moves.Fraction) : Ex (scale c d) f = Ex d fun x => f (c * x) := by
+    rw [Ex_eq_aggregate, Ex_eq_aggregate, scale, List.map_map]; rfl
+  simp only [mass_eq_Ex, m1_eq_Ex, m2_eq_Ex, m3_eq_Ex, m4_eq_Ex, moved]
+  refine ⟨trivial, ?_, ?_, ?_, ?_⟩ <;> rw [← Ex_smul] <;> exact Ex_congr d _ _ fun x => by constructive_ring
 
 /-- Cumulant r scales as cʳ: the reason the shape terms die after standardizing. -/
 theorem scale_k (c : Moves.Fraction) (d : Dist) : k2 (scale c d) = c^2 * k2 d ∧
