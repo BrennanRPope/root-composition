@@ -43,7 +43,7 @@ pair 2 does, one wiring flips the value and has no answer, and another copies it
 So one entry has to do one of three things: pick a leading end, which is the hidden order; hold every possibility open until the far end is read; or let chance pick. A deadlock is the same thing said in time: A2 can't be read until A1 has a value, A1's value waits for B1, B1
 for B2's value, and that waits for A2.
 
-**2. One fixed start for many pairs: a pass.** The wired square gives one table in all 6 legal orders and all 16 wirings (Q4), three pairs round a triangle of places give one table in all 90 (Q6), and both are the half-turn rule's exactly. The values do move: in half of the
+**2. One fixed start for many pairs: a pass.** The wired square gives one table in all 6 legal orders and all 16 wirings (Q4), three pairs round a triangle of places give one table in all 90 (Q6), and both are the half-turn rule's exactly; [3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md) proves the exact table in Lean, for any pairs and any order. The values do move: in half of the
 square's runs, some value differs between two of the orders (Q5).
 
 **3. The step 3.3.3.4.1 assumed: a pass, in Lean.** Swapping two far-apart neighbours changes no table, for any number of pairs, wires included (`order_never_shows`), so every legal order gives the same table (`every_legal_order_same_table`). *Shape:* swap the two ends of one pair, and

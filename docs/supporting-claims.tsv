@@ -680,3 +680,7 @@ K678	How much happened before each event is itself a legal write order, and even
 K679	A pair written as one entry has some wired loop with no answer and some with two, unless one of its ends never looks at the far setting	1		
 K680	A log of entangled pairs with one fixed start gives the same table of answers in every legal write order, wires included	1		
 K681	A run of a log of pairs depends on the write order only through which end of each pair goes first	1		
+K682	For any happened before, any number of pairs and any fractional shares there is a log of pairs with one fixed start whose table is exactly those shares and is the same in every legal write order	2	Base 2 (it puts relativity's order and quantum theory's odds in one log; claim C150)	C150
+K683	In a box that fits a finite menu of whole-number arrows, the number of starts giving two answers is the square of the tied pair's amplitude	2	Base 2 (it ties the log's count of starts to quantum theory's odds; claim C150)	C150
+K684	Fraction settings score as close below the quantum limit as you like: 8 − s² = 4/h² on right triangles with legs one apart	1		
+K685	The crossed order of three pairs can't come from flat light cones in one direction of space	1		
