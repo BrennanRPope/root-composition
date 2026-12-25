@@ -94,6 +94,11 @@ within each group last. Changes to the axioms and core results have their own lo
   general moves with parameters are preferred to near-duplicates. Each public move and field has a plain-words and a
   formal doc comment (Dec 13, 2026). Before adding a move, check whether it could be a field (Dec 13, 2026). A move
   that only renames a Mathlib lemma is kept only when its name fits the language and reads better.
+- **One naming rule for the Lean code** (Dec 25, 2026). What is built gets whole words; a move or a fact in the proof
+  index gets a sentence of whole words; every other fact spells its statement; hypotheses get words, values keep letters
+  with fixed roles; `circ` and `circK` are the only short names. It holds in all three packages, and old names are changed
+  in small batches. Reason: consistency first, then code that can be maintained because its names explain themselves. The
+  rule and its check are on [NAMING-RULE.md](NAMING-RULE.md).
 - **Expression language and proof language** (Dec 21, 2026). Root Composition Language is the name of the whole. What
   hands back an object is its expression language, what hands back a proved fact is its proof language, and Lean is the
   host language. Defined once, on [page 9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md#the-three-names); other

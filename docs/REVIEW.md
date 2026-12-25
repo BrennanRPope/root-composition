@@ -76,8 +76,10 @@ or an oversized figure ([CI-COVERAGE.md](CI-COVERAGE.md)). Don't repeat that wor
 5. **It can be true and still be empty.** The hypotheses can hold together, and the theorem isn't only its definition
    read back.
 6. **Known and new are labelled honestly,** with sources ([KNOWN-VS-NEW.md](KNOWN-VS-NEW.md)).
-7. **Names** are precise, standard and not taken ([NAMING-COLLISIONS.md](NAMING-COLLISIONS.md)), and carry no person's
-   name where a descriptive one exists.
+7. **Names** follow [the naming rule](NAMING-RULE.md) where its script can't look: the words are the best ones and not
+   taken ([NAMING-COLLISIONS.md](NAMING-COLLISIONS.md)), a sentence says what the statement says, a hypothesis says what to
+   supply, nothing is defined twice, and no name is a person's where a descriptive one exists. A line added to an
+   `old_names.txt` or a poor word added to `words.txt` is a must-fix.
 8. **Checks test the claim.** A check could fail if the claim were wrong, and compares with something other than itself.
 9. **The page reads for an outside contributor** ([DECISIONS.md](DECISIONS.md)): no quotes, session notes or counts that
    go stale; links and pictures match the text.

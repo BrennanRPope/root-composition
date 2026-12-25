@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""The naming rule, checked: every Lean name in the three packages, as docs/NAMING-RULE.md says.
+
+What you build (a function, structure or field) is named in whole words; a proof move, and any fact listed in
+docs/proof-index.tsv, by a sentence of whole words; every other fact by spelling its statement. Hypotheses are named in words.
+
+Names from before the rule sit in old_names.txt, one list per package (LISTS below). A name on its list is let through, so
+only names a change adds or renames are held to the rule. The lists only shrink: without --check this script takes out
+every line whose name now follows the rule or is gone, and it never adds one.
+
+    python3 tools/names.py                 # take finished names off the lists, then report
+    python3 tools/names.py --check         # change nothing; fail on a new name that breaks the rule or a stale list (CI)
+    python3 tools/names.py --why NAME ...  # what the rule says about these names
+    python3 tools/names.py --count         # how many old names are left, by package and kind
+
+It reads the text of the Lean files, not Lean's own parse, so it needs no build. What it can't see, such as whether the
+words are the best ones or a spelling matches its statement, stays with the reviewer.
+"""
+import csv
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import lean_packages as lp
+
+# package: (folder of its sources, its list of old names)
+LISTS = {side: ("/".join(p), p[0] + "/tools/old_names.txt") for side, p in lp.PACKAGES.items()}
+LISTS["mathlib"] = ("lean-library-mathlib", "lean-library-mathlib/tools/old_names.txt")
+NAMING = os.path.join(ROOT, "docs", "naming")
+OPERATION = {"circ", "circK"}                      # the only two short names
+OPENINGS = ("yield_", "view_as_", "is_")           # only a listed move opens like this
+# What a symbol or a written-out expression in a statement is called inside a fact's name.
+SYMBOLS = {r"◯\[": "circK", "◯(?!\\[)|✳": "circ", r"1 \+ k \* ": "slope", r"-1 / k|-\(1 / k\)|-k⁻¹": "wall"}
+ARBITRARY = set("fg")                              # an arbitrary function may keep its letter
+
+IDENT = r"[^\W\d][\w'!?₀-₉]*"
+NAME = rf"(?:«[^»]+»|{IDENT})(?:\.(?:«[^»]+»|{IDENT}))*"
+HEAD = re.compile(r"^[ \t]*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial|unsafe|scoped)\s+)*"
+                  rf"(theorem|lemma|def|abbrev|structure|class inductive|class|inductive)[ \t]+({NAME})", re.M)
+STOP = re.compile(r"^[ \t]*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial|unsafe|scoped)\s+)*"
+                  r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|example|namespace|section|end|variable|open|"
+                  r"macro|macro_rules|syntax|elab|notation|infix|infixl|infixr|set_option|deriving|#\w+)\b", re.M)
+
+
+def plain(text):
+    """The text without comments and strings, line breaks kept."""
+    out, i, depth, n = [], 0, 0, len(text)
+    for m in re.finditer(r'/-|-/|--[^\n]*|"(?:[^"\\]|\\.)*"|\n', text):
+        if m.start() < i:
+            continue
+        if not depth:
+            out.append(text[i:m.start()])
+        t = m.group()
+        i = m.end()
+        if t == "/-":
+            depth += 1
+        elif t == "-/":
+            depth = max(0, depth - 1)
+        elif t == "\n" or depth:
+            out.append("\n" * t.count("\n"))
+            if depth and t.startswith("--") and "-/" in t:      # a comment that closes on a line with --
+                depth -= 1
+        elif t.startswith('"'):
+            out.append('""' + "\n" * t.count("\n"))
+    return "".join(out + ([] if depth else [text[i:n]]))
+
+
+def signature(body):
+    """The binders and the statement: everything up to := or where or a match arm outside brackets."""
+    depth = 0
+    for m in re.finditer(r"[({\[⦃⟨]|[)}\]⦄⟩]|:=|\bwhere\b|\n\s*\|", body):
+        t = m.group()
+        if t in "({[⦃⟨":
+            depth += 1
+        elif t in ")}]⦄⟩":
+            depth -= 1
+        elif depth <= 0:
+            return body[:m.start()]
+    return body
+
+
+def binders(sig):
+    """(name, type) for every named argument, read off the brackets at the top level."""
+    out, depth, start = [], 0, None
+    for i, c in enumerate(sig):
+        if c in "({⦃[":
+            if depth == 0:
+                start = (i, c)
+            depth += 1
+        elif c in ")}⦄]" and depth:
+            depth -= 1
+            if depth == 0 and start[1] != "[":
+                part = sig[start[0] + 1:i]
+                m = re.match(rf"\s*((?:{IDENT}|_)(?:\s+(?:{IDENT}|_))*)\s*:(?!=)(.*)", part, re.S)
+                if m:
+                    out += [(v, " ".join(m.group(2).split())) for v in m.group(1).split()]
+        elif depth == 0 and c == ":":
+            break
+    return out
+
+
+def declarations():
+    """Every function, structure, field and fact of the three packages: dicts with side, file, line, kind, name, full, sig."""
+    rows = []
+    for side, (folder, _) in LISTS.items():
+        for dirpath, dirs, files in os.walk(os.path.join(ROOT, folder)):
+            dirs[:] = [d for d in dirs if d not in (".lake", "build")]
+            for f in sorted(files):
+                if f.endswith(".lean"):
+                    path = os.path.join(dirpath, f)
+                    with open(path, encoding="utf-8") as h:
+                        rows += read(plain(h.read()), side, os.path.relpath(path, ROOT))
+    return rows
+
+
+def read(text, side, rel):
+    rows, scopes = [], []
+    marks = [(m.start(), m.group(1), m.group(2)) for m in re.finditer(rf"^(namespace|section|mutual|end)\b[ \t]*({NAME})?", text, re.M)]
+    stops = [m.start() for m in STOP.finditer(text)] + [len(text)]
+    at = si = 0
+    for m in HEAD.finditer(text):
+        while at < len(marks) and marks[at][0] < m.start():
+            _, word, name = marks[at]
+            if word == "end":
+                if scopes:
+                    scopes.pop()
+            else:
+                scopes.append(name if word == "namespace" else None)
+            at += 1
+        while stops[si] <= m.start(2):
+            si += 1
+        kind, name = m.groups()
+        inside = ".".join(s for s in scopes if s)
+        full = name[7:] if name.startswith("_root_.") else (inside + "." if inside else "") + name
+        body = text[m.end():stops[si]]
+        row = dict(side=side, file=rel, line=text.count("\n", 0, m.start()) + 1, name=name.split(".")[-1], full=full, sig=signature(body))
+        row["kind"] = "fact" if kind in ("theorem", "lemma") else "function" if kind in ("def", "abbrev") else "structure"
+        rows.append(row)
+        if kind in ("structure", "class") and "where" in body:
+            for f in re.finditer(rf"^[ \t]+\(?((?:{IDENT})(?:[ \t]+{IDENT})*)[ \t]*(?:[({{\[][^\n]*?)?:(?!=)", body.split("where", 1)[1], re.M):
+                for v in f.group(1).split():
+                    rows.append(dict(row, kind="field", name=v, full=full + "." + v, sig=""))
+    return rows
+
+
+def words_of(part):
+    """sumOverRange -> sum, over, range; circKPower -> circK, power."""
+    return [w if w in OPERATION else w.lower() for w in
+            re.findall(r"circK(?![a-z])|[A-Z]?[a-z]+(?![a-z])|[A-Z]+(?![a-z])|[^\W\d_a-zA-Z]+|\d+|[₀-₉]+|['!?]+", part)]
+
+
+class Rule:
+    def __init__(self):
+        with open(os.path.join(NAMING, "words.txt"), encoding="utf-8") as f:
+            self.words = {w for ln in f if not ln.startswith("#") for w in ln.split()}
+        with open(os.path.join(NAMING, "retired.tsv"), encoding="utf-8", newline="") as f:
+            self.retired = {r["word"]: r["use"] for r in csv.DictReader(f, delimiter="\t")}
+        with open(os.path.join(NAMING, "pieces.tsv"), encoding="utf-8", newline="") as f:
+            self.pieces = {r["piece"] for r in csv.DictReader(f, delimiter="\t")}
+        self.listed = set()
+        with open(os.path.join(ROOT, "docs", "proof-index.tsv"), encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                self.listed |= {(r["file"], n.split(".")[-1]) for n in re.split(r"[,;\s]+", r["lean"]) if n}
+        self.listed_names = {n for _, n in self.listed}
+        import move_counts
+        self.moves = {n.split(".")[-1] for m in move_counts.register() for n in m["counted"] + m["defs"]}
+
+    def whole(self, part):
+        """What is wrong with a name that has to be whole words, or None."""
+        for w in words_of(part):
+            if w in self.retired:
+                return f"'{w}' is retired, use '{self.retired[w]}'"
+            if w not in self.words and w not in OPERATION:
+                return f"'{w}' is not on docs/naming/words.txt"
+        return None
+
+    def name(self, d):
+        """What is wrong with a declaration's own name, or None."""
+        n, kind = d["name"], d["kind"]
+        if n.endswith("'"):
+            return "ends in a prime mark, which says nothing"
+        if n in self.moves:
+            return self.whole(n.replace("_", " "))
+        if n.startswith(OPENINGS) and kind != "field":
+            return f"opens like a move ({', '.join(OPENINGS)}) but is not on the move list"
+        if kind in ("function", "structure") or kind == "field" and "_" not in n:
+            if n in self.pieces and kind != "structure":        # mul, add, inv: Lean's own operation on a new type
+                return None
+            return self.whole(n) if "_" not in n else "a function or structure has no underscores (sumOverRange, not sum_over_range)"
+        parts = [p for p in n.split("_") if p]
+        if kind == "field":
+            bad = [p for p in parts if p not in self.pieces and self.whole(p)]
+            return f"'{bad[0]}' is neither a word nor a piece" if bad else None
+        sentence = len(parts) > 1 and not self.whole(n.replace("_", " "))
+        if (d["file"], n) in self.listed:
+            return None if sentence else self.whole(n.replace("_", " ")) or "a listed fact needs a sentence, not one word"
+        if d["side"] == "mathlib" and sentence and n in self.listed_names:      # the same fact, under the core library's name
+            return None
+        said = statement_names(d)
+        bad = [p for p in parts if p not in self.pieces and p not in OPERATION & said and p not in said]
+        if bad:
+            return f"'{bad[0]}' is neither a piece (docs/naming/pieces.tsv) nor something its statement names"
+        return None
+
+    def variables(self, d):
+        """What is wrong with the names of its arguments, or None."""
+        if d["kind"] == "field":
+            return None
+        for v, t in binders(d["sig"]):
+            if v == "_":
+                continue
+            short = len(re.sub(r"[\d₀-₉'!?]", "", v)) == 1 or re.fullmatch(r"h_?\w{0,2}", v)
+            if short and (is_statement(t) or re.search(r"→\s*Prop$", t)) and v not in ARBITRARY:
+                return f"the hypothesis or test '{v}' needs a word that says what it is"
+            if v == "k" and re.fullmatch(r"Nat|ℕ|Fin .*", t) and not re.search(r"circK\s+k\b|◯\[k\]", d["sig"]):
+                return "'k' is the dial; call a count i, j or n"
+        return None
+
+
+def is_statement(t):
+    """Whether an argument's type reads as a statement (so the argument is a hypothesis)."""
+    outer = re.sub(r"\{[^{}]*\}|\([^()]*\)", " ", t)
+    return bool(re.search(r"(?<![:<])=(?!>)|≠|≤|≥|<|>|↔|∀|∃|∧|∨|¬|∣|∈|∉", outer)) or bool(re.match(r"\s*[¬∀∃]", t))
+
+
+def statement_names(d):
+    """The names a fact's statement mentions, as they are written inside a fact's name."""
+    said = set()
+    for tok in re.findall(NAME, d["sig"]):
+        for p in tok.split("."):
+            if len(p) > 1:
+                said |= {p, p[0].lower() + p[1:]}
+    for sym, n in SYMBOLS.items():
+        if re.search(sym, d["sig"]):
+            said.add(n)
+    return said
+
+
+def findings(rule, rows):
+    """{(side, full name): {'name': why, 'variables': why}} for every declaration that breaks the rule."""
+    out = {}
+    for d in rows:
+        for part in ("name", "variables"):
+            why = getattr(rule, part)(d)
+            if why:
+                out.setdefault((d["side"], d["full"]), {}).setdefault(part, (why, d))
+    return out
+
+
+HEADER = """# Names from before the naming rule (docs/NAMING-RULE.md), and what in them is still old: the name, the variables or both.
+# This list only shrinks. tools/names.py takes a line out once its name follows the rule; nothing adds one.
+"""
+
+
+def renames(rows):
+    """What is wrong with docs/naming/renames.tsv, the one list of old and new names."""
+    here = {(d["side"], d["full"]) for d in rows}
+    bad = []
+    with open(os.path.join(NAMING, "renames.tsv"), encoding="utf-8", newline="") as f:
+        table = list(csv.DictReader(f, delimiter="\t"))
+    later = {(r["package"], r["old"]) for r in table}
+    for r in table:
+        if (r["package"], r["new"]) not in here | later:
+            bad.append(f"docs/naming/renames.tsv: {r['new']} is not in the {r['package']} package")
+        if (r["package"], r["old"]) in here:
+            bad.append(f"docs/naming/renames.tsv: {r['old']} is still in the {r['package']} package")
+    return bad
+
+
+def load(side):
+    path = os.path.join(ROOT, LISTS[side][1])
+    old = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for ln in f:
+                if ln.strip() and not ln.startswith("#"):
+                    full, what = ln.split()
+                    old[full] = set(what.split("+"))
+    return old
+
+
+def main():
+    rule, rows = Rule(), declarations()
+    if "--why" in sys.argv:
+        for n in sys.argv[sys.argv.index("--why") + 1:]:
+            for d in (d for d in rows if d["full"] == n or d["name"] == n):
+                why = [f"{p}: {w}" for p in ("name", "variables") if (w := getattr(rule, p)(d))]
+                print(f"{d['file']}:{d['line']} {d['full']} ({d['kind']}): " + ("; ".join(why) or "follows the rule"))
+        return 0
+    found, bad, stale = findings(rule, rows), renames(rows), 0
+    left = {}
+    for side, (_, rel) in LISTS.items():
+        old = load(side)
+        now = {full: set(v) for (s, full), v in found.items() if s == side}
+        keep = {full: old[full] & now.get(full, set()) for full in old}
+        keep = {k: v for k, v in keep.items() if v}
+        for full, parts in now.items():
+            for part in sorted(parts - old.get(full, set())):
+                why, d = found[side, full][part]
+                bad.append(f"{d['file']}:{d['line']} {full}: {why}")
+        if keep != old:
+            stale += sum(old[k] != keep.get(k) for k in old)
+            if "--check" not in sys.argv:
+                with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as f:
+                    f.write(HEADER + "".join(f"{k} {'+'.join(sorted(v))}\n" for k, v in sorted(keep.items())))
+        left[side] = keep
+    if "--count" in sys.argv:
+        kind = {(d["side"], d["full"]): d["kind"] for d in rows}
+        for side, keep in left.items():
+            by = {}
+            for full, parts in keep.items():
+                for p in parts:
+                    key = kind[side, full] if p == "name" else "signature with an old variable"
+                    by[key] = by.get(key, 0) + 1
+            print(f"{side}: " + ", ".join(f"{k} {n}" for k, n in sorted(by.items())))
+    for b in sorted(bad):
+        print(b)
+    if bad:
+        print(f"\n{len(bad)} things to put right (docs/NAMING-RULE.md). Rename, or add a missing whole word to docs/naming/words.txt.")
+    if stale and "--check" in sys.argv:
+        print(f"{stale} lines of the old-name lists are finished or gone. Run python3 tools/names.py and commit the shorter lists.")
+    if not bad and not (stale and "--check" in sys.argv):
+        print(f"names: {len(rows)} read, every new one follows the rule; {sum(map(len, left.values()))} old ones left"
+              + (f", {stale} taken off the lists" if stale else ""))
+    return 1 if bad or (stale and "--check" in sys.argv) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
