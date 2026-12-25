@@ -1,0 +1,12 @@
+[PASS] C1 two strands in and two out at every event, at most one of them new on each side, and the values undo exactly: 1812 events, 198 new strands after the first row, every starting value back
+[PASS] C2 a patch between light rays is read from order alone: the events between the rays are those a signal from the first can reach and that can reach the last: 99 events either way
+[PASS] C3 nothing there: space grows, unevenly too, and stays flat: average bend -0.000, scatter 0.021, 20 patches; the space more than doubles
+[PASS] C4 content everywhere: the bend of a patch is minus two times the pull times the content turns inside, nothing fitted: measured over expected 0.99 ± 0.02, 20 patches, two strengths
+[PASS] C5 the size of space then follows the known curve for resting matter with one direction of space, a parabola: events per place after 1400 rows: 84.8 against 84.8
+[PASS] C6 a clump: space bends where it is, by the same rule, and is flat beside it: on the clump measured over expected 1.00 ± 0.01 (largest bend -0.49); beside it -0.002, scatter 0.019
+[PASS] C7 so things fall together across it: two marks at rest on either side lag behind their free drift by half × pull × content × time², however far apart they start: started 400 events apart: 549; started 800 events apart: 549; started 1200 events apart: 549; expected 549
+[PASS] C8 content that moves pulls by its turns, by the same rule: runs 12 and 12 (at rest), 24 and 6, 6 and 24: measured over expected: 12 and 12: 1.01 ± 0.04; 24 and 6: 0.99 ± 0.03; 6 and 24: 1.02 ± 0.03
+[PASS] C9 turns are what a moving clock counts: (p + q)² − (p − q)² = 4pq, so with pq held fixed a mark's turns per row fall as √(1 − speed²), and light, which never turns, doesn't pull: exact; runs 24 and 6 go 3/5 of light speed and turn 2/30 times a row, 4/5 of the 2/24 of runs 12 and 12
+[PASS] C10 (a bound) the pull can only use up starts: at a place that starts with s a row it runs out after s ÷ (pull × content) rows, and then strands would have to end: runs out at row 501, expected just after 500
+[PASS] C11 (a miss, kept) the bend weighs a place by how far it is from the edge, 1 − |x|/R; a tie weighs it by 1 − (x/R)². Same middle, same zero at the edges, up to twice apart between: x/R = 0: 1.00, tie 1.00; x/R = 0.25: 0.75, tie 0.94; x/R = 0.5: 0.50, tie 0.75; x/R = 0.75: 0.25, tie 0.44; x/R = 0.95: 0.05, tie 0.10
+11 of 11 checks pass
