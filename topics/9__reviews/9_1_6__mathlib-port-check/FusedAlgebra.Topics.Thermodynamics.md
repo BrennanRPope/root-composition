@@ -1,4 +1,4 @@
-# FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics
+# CausalComposition.Topics.Lean_5_2_1__Thermodynamics
 
 Theorems (68): GENERAL 65, MATHLIB 2, DROPPED-OK 1. No WEAKER / DIFFERENT / MISSING / VACUOUS. No low-confidence verdicts.
 

@@ -10,7 +10,7 @@
 
 The score has two halves, one for each far question. Quantum theory alone lets each half reach 2, the corner of the square. The hidden order ties the halves together: they are the legs of a right triangle that must fit in the circle.
 
-Lean, 219 lines, with no real numbers and no choice: [`Lean_3_3_3_4_11__PastTheCap.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_11__PastTheCap.lean). Checked besides, by a script: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about two seconds).
+Lean, 219 lines, with no real numbers and no choice: [`Lean_3_3_3_4_11__PastTheCap.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_11__PastTheCap.lean). Checked besides, by a script: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about two seconds).
 
 ## The statement in full
 

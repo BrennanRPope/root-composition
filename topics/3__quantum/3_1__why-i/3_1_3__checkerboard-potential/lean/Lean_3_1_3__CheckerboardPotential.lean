@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: adding a potential to the checkerboard / telegraph
   chain (topics/3__quantum/3_1__why-i/3_1_3__checkerboard-potential).
   Core Lean 4 only (no mathlib), no `sorry`, no imports.
-  Library path: FusedAlgebra/Topics/Lean_3_1_3__CheckerboardPotential.lean (compiled, 3 theorems, standard axioms only).
+  Library path: CausalComposition/Topics/Lean_3_1_3__CheckerboardPotential.lean (compiled, 3 theorems, standard axioms only).
 
   What is here (integer versions; the complex and limit statements are checks.py):
   1. a scalar potential element v·I commutes with any 2×2 turn element t, so one

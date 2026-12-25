@@ -15,7 +15,7 @@ once the clump is really there, and counting doesn't notice the clump at all. So
 
 Checked: 8 checks, by computer in ordinary decimals ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), half a minute). In Lean, with no real numbers and no choice: why
 extra meetings inside a stretch can never show in its tie, and the exact split of a clump's effect into a part in proportion and a second-order part, for a
-stand-in for the tie that needs no logarithm ([`Lean_4_5_6_2__PartTies.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_5_6_2__PartTies.lean)).
+stand-in for the tie that needs no logarithm ([`Lean_4_5_6_2__PartTies.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_5_6_2__PartTies.lean)).
 
 ![Left, a stretch of cells with a wave packet inside, under a curve that is full in the middle and zero at the edges. Middle, measured against predicted change per share: twelve points lie on the diagonal. Right, the change as a part of proportion falls from 1 to 0 as the clump's share grows to 1.](figures/pt1_part_ties.png)
 

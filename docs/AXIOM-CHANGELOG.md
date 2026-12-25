@@ -15,6 +15,24 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 25, 2026: AXIOMS.md in two parts, the mathematics and the physics
+
+- **What changed:** AXIOMS.md now has Part I, Root Composition (the mathematics: axiom 1 and core results 2.1 to 2.5 and 2.12),
+  and Part II, Causal Composition (the physics built on it: axioms 2 and 3, the two named readings, the proposals under
+  review and core results 2.6 to 2.11 and 2.13 to 2.15). Corollaries that read a math core result as physics moved to Part II,
+  under their own heading. Every axiom and core result keeps its number and its wording, word for word; none was added,
+  retired or changed in meaning.
+- **Why:** the mathematics should stand on its own, whatever becomes of the physics, and a reader should see at once which
+  results rest on an assumption about nature.
+- **What it fixed:** the Lean library had a few places where a math page used a physics page; those facts now live on the math
+  side. Claim C123 (exact arithmetic on fractions) listed two physics claims it doesn't use; they are off its list.
+- **What it broke or put at risk:** the numbers no longer run straight down the page (Part I skips from 2.5 to 2.12). None
+  known otherwise.
+- **Pages and claims affected:** docs/AXIOMS.md and its two pictures; the new page docs/MATH-AND-PHYSICS.md; C123. The Lean
+  library became two packages, lean-library and lean-causal-composition, with theorem names unchanged except for the plain
+  algebra of flips on pairs (`FlipsOnPairs`), taken out of `LeaningHelix.Zigzag`.
+- **Commit:** this push, Dec 25, 2026.
+
 ## Dec 22, 2026: the three union corollaries of 2.4 proved in the core library, without Mathlib or choice
 
 - **What changed:** three corollaries under core result 2.4 (unions inside a universe are negative dials; every union is

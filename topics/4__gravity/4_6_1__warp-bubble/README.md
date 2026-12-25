@@ -10,7 +10,7 @@ there a way to make small wormholes, or work already done on them? Wormholes are
 
 Checks: `checks.py` → `checks_output.txt` (**26 of 26 pass**; sympy, numpy, scipy; reuses
 `../4_2_1__general-relativity/grtools.py`). Pictures: `figures.py` → `figures/` (9 figures). Lean: `lean/Lean_4_6_1__WarpWormhole.lean`
-(6 theorems, core Lean, Rat + grind like GRBridges; compiled into the library as `FusedAlgebra.Topics.Lean_4_6_1__WarpWormhole` on Nov 26, with two pre-1.0 names updated).
+(6 theorems, core Lean, Rat + grind like GRBridges; compiled into the library as `CausalComposition.Topics.Lean_4_6_1__WarpWormhole` on Nov 26, with two pre-1.0 names updated).
 DRAFT: everything below reproduces known physics unless marked **ours**, and the "ours" items are readings, not
 predictions.
 

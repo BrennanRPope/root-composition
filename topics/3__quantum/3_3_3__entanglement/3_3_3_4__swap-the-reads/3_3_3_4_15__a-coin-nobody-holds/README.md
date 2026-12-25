@@ -10,7 +10,7 @@
 
 *The picture:* the old log had a coin in its pocket and a rule against peeking. This one has nothing in its pocket. No one can peek, because the answer isn't written yet.
 
-Lean, 184 lines, with no real numbers and no choice: [`Lean_3_3_3_4_15__CoinNobodyHolds.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_15__CoinNobodyHolds.lean). Checked besides, by a script on random growing logs: 5 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about three seconds).
+Lean, 184 lines, with no real numbers and no choice: [`Lean_3_3_3_4_15__CoinNobodyHolds.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_15__CoinNobodyHolds.lean). Checked besides, by a script on random growing logs: 5 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about three seconds).
 
 ## The statement in full
 

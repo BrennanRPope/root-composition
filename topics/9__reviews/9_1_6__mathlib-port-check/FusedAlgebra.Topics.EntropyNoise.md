@@ -1,4 +1,4 @@
-# FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise
+# CausalComposition.Topics.Lean_3_5_2__EntropyNoise
 
 Theorems (41): GENERAL 28, MATHLIB 7, EQUIV 4, SAME 2. No WEAKER / DIFFERENT / MISSING / VACUOUS. No low-confidence verdicts.
 

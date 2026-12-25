@@ -139,7 +139,7 @@ Iterating the power set climbs the infinities: P, P∘P, P∘P∘P, … In categ
 
 - `checks.py` → `checks_output.txt`: 71/71 pass (needs sympy, numpy).
 - `figures.py` → `figures/fig1` … `fig10` (PNG, labeled).
-- `lean/Lean_1_6_1__OrderDial.lean`: 33 theorems, core Lean 4.37.0-rc1, no `sorry`, only the standard axioms (checked with `#print axioms`). Imports only `FusedAlgebra.Lean_0_1__Base`, namespace `OrderDial`. To add it to the library: copy it to `lean-library/FusedAlgebra/Topics/Lean_1_6_1__OrderDial.lean`, add `FusedAlgebra.Topics.Lean_1_6_1__OrderDial` to `build.sh` after `FusedAlgebra.Topics.Lean_5_5_2__DialPotential`, and add an import line in `FusedAlgebra.lean`.
+- `lean/Lean_1_6_1__OrderDial.lean`: 33 theorems, core Lean 4.37.0-rc1, no `sorry`, only the standard axioms (checked with `#print axioms`). Imports only `FusedAlgebra.Lean_0_1__Base`, namespace `OrderDial`. To add it to the library: copy it to `lean-library/FusedAlgebra/Topics/Lean_1_6_1__OrderDial.lean`, add `FusedAlgebra.Topics.Lean_1_6_1__OrderDial` to `build.sh` after `CausalComposition.Topics.Lean_5_5_2__DialPotential`, and add an import line in `FusedAlgebra.lean`.
 
 ## Sources
 

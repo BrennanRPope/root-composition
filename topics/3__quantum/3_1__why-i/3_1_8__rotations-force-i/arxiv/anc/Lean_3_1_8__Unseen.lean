@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: the energy-zero shift is unseen, so observables commute with J
   (topics/3__quantum/3_1__why-i/3_1_8__rotations-force-i, paper assumption (A0')).
   Core Lean 4 only (no mathlib), no `sorry`.
-  Library path: FusedAlgebra/Topics/Lean_3_1_8__Unseen.lean.
+  Library path: CausalComposition/Topics/Lean_3_1_8__Unseen.lean.
 
   A shift of the energy zero by c turns every state by exp(tcJ/ħ) = cos(tc/ħ) + sin(tc/ħ) J.
   (A0'): no measured average changes, i.e. Rᵀ O R = O for these rotations R. `Jt` stands for Jᵀ.

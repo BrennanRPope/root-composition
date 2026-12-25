@@ -14,7 +14,7 @@ added: "I think i and π would both be easier to derive that way", and then said
 Builds on `polar-coordinates/` and `polar-recast/` and does not repeat them; compares with `why-i/e-i-pi/` (the k route
 to e, i and π: chaining small steps of the circle operation at trace dial k). Checks: `checks.py` → `checks_output.txt`, **57 of 57 pass** (numpy, scipy). Pictures:
 `figures.py` → `figures/`. Colour key: **orange = known, blue = ours** (a reading or bridge, not a new theorem),
-red = does not work. Lean: `lean/Lean_2_1_3__Hypersphere.lean`, compiled in the shared library as `FusedAlgebra.Topics.Lean_2_1_3__Hypersphere`: all 33 theorems, no sorry. To compile, the Nov 27 version took back the library's earlier proofs for 14 Rat facts (`unfold …; grind` or `grind`, since `decide` can't evaluate Rat in core Lean), opens `CircleOp` and uses the library's own ◯ notation; no statement changed.
+red = does not work. Lean: `lean/Lean_2_1_3__Hypersphere.lean`, compiled in the shared library as `CausalComposition.Topics.Lean_2_1_3__Hypersphere`: all 33 theorems, no sorry. To compile, the Nov 27 version took back the library's earlier proofs for 14 Rat facts (`unfold …; grind` or `grind`, since `decide` can't evaluate Rat in core Lean), opens `CircleOp` and uses the library's own ◯ notation; no statement changed.
 
 ## The short answer
 
@@ -387,7 +387,7 @@ magic square of gravity theories are worked out in the orbits section 8.
   order (`order2/`, `checks_order2.py` 7/7, `figure_order2.py` → figure D6), and for two comparable bodies at second
   order (`twobody2/`, `checks_twobody2.py` 6/6, `figure_twobody2.py` → figure D7; `checks_static.py` 9/9,
   `checks_kinetic.py` 3/3, `checks_bps.py` 6/6, `checks_mixed2.py` 5/5, `figure_mixed2.py` → figure D8)
-- `lean/Lean_2_1_3__Hypersphere.lean`: 33 theorems, compiled in the shared library as `FusedAlgebra.Topics.Lean_2_1_3__Hypersphere`
+- `lean/Lean_2_1_3__Hypersphere.lean`: 33 theorems, compiled in the shared library as `CausalComposition.Topics.Lean_2_1_3__Hypersphere`
 
 ## References
 

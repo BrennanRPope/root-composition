@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: composites rule out the gap
   (topics/3__quantum/3_1__why-i/3_1_8__rotations-force-i, paper Proposition "Planck–Einstein from the energy zero").
   Core Lean 4 only (no mathlib), no `sorry`.
-  Library path: FusedAlgebra/Topics/Lean_3_1_8__NoGap.lean.
+  Library path: CausalComposition/Topics/Lean_3_1_8__NoGap.lean.
 
   On the joint space, P = J_A ⊗ 1 and Q = 1 ⊗ J_B commute and square to −1; the balanced
   product W is where P w = Q w. The gap terms X = M_A ⊗ 1 and Y = 1 ⊗ M_B anticommute with

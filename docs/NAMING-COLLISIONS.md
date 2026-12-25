@@ -64,6 +64,7 @@ The rows below describe the v0.1.0 names.
 
 | Word | What it means here | What it means elsewhere | Since |
 |---|---|---|---|
+| Causal Composition | The physics built on Root Composition, and its Lean package (`lean-causal-composition`, `CausalComposition`). Always written with capitals. | In quantum foundations, "causal composition" is an ordinary phrase for joining processes or channels in a given causal order (process matrices, quantum combs, categorical models of causality). Those papers share the interest in cause and effect, not this theory. | Dec 25, 2026 |
 | mult-add | a + b + ab. The standard algebra names are the circle operation or quasi-regular product (Perlis 1942, Jacobson 1945). Mathlib has it as `PreQuasiregular`, written y + x + xy. | In computing, "multiply-add" and "multiply-accumulate" mean a·b + c, a different operation. | v0.1.0 |
 | Fused (in the project name and in "fused exponent", "fused tetration") | An ordinary operation conjugated by x ↦ 1 + x. For example, fused exponent = (a + 1)^(b + 1) − 1. | In computing, "fused multiply-add" (FMA) is the rounding-once a·b + c instruction. In physics, "fusion" means fusion rules and fusion categories. | v0.1.0 |
 | wall | The point a = −1/k where 1 + k·a = 0, so there is no way back (inverse). | "Walls" and "wall-crossing" in geometry and string theory (stability conditions) are unrelated. | v0.1.0 |

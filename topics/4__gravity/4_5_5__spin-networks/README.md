@@ -13,7 +13,7 @@ where Penrose left off?
 Checks: [`checks.py`](checks.py) (tools in [`spinlib.py`](spinlib.py)) → [`checks_output.txt`](checks_output.txt),
 **13 of 13 pass**, about 2 seconds, each under 1 second (numpy, sympy). Pictures: [`figures.py`](figures.py) →
 [`figures/`](figures/). Lean (core Lean, no mathlib):
-[`Lean_4_5_5__SpinNetworks.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_4_5_5__SpinNetworks.lean), 6 theorems,
+[`Lean_4_5_5__SpinNetworks.lean`](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_5_5__SpinNetworks.lean), 6 theorems,
 the exact identities. Claims C44 to C46 in [CLAIMS.md](../../../docs/CLAIMS.md).
 
 ## The result first

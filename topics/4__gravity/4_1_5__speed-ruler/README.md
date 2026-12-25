@@ -5,7 +5,7 @@
 Question (Dec 6, 2026): can the speed ruler be derived from the axioms, so that the first speed check (Reality Check
 target L1) can count? It would be a new core result.
 
-Lean: [`Lean_4_1_5__SpeedRuler.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_4_1_5__SpeedRuler.lean)
+Lean: [`Lean_4_1_5__SpeedRuler.lean`](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_5__SpeedRuler.lean)
 (60 theorems, no `sorry`). Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **15 of 15
 pass** (exact fractions). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/).
 
@@ -202,7 +202,7 @@ All of the mathematics here is known. This is a reframing.
 
 ## Files
 
-- [`Lean_4_1_5__SpeedRuler.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_4_1_5__SpeedRuler.lean): the proofs.
+- [`Lean_4_1_5__SpeedRuler.lean`](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_5__SpeedRuler.lean): the proofs.
 - [`checks.py`](checks.py), [`checks_output.txt`](checks_output.txt): the same statements in exact fractions.
 - [`figures.py`](figures.py), [`figures/`](figures/): the three pictures.
 - The answer sheet: [`RootCompositionRealityCheck.lean`](../../../lean-causal-composition/RootCompositionRealityCheck.lean)

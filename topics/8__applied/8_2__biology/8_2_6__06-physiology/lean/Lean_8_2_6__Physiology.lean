@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: physiology (muscle, drug antagonists, organ extraction).
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base only.
-  Intended library path: FusedAlgebra/Topics/Biology/Lean_8_2_6__Physiology.lean
+  Intended library path: CausalComposition/Topics/Biology/Lean_8_2_6__Physiology.lean
 
   1. Hill's force–velocity law (F + a)(v + b) = (F₀ + a)b is the level set X ◯ Y = X₀ in the
      reduced variables X = F/a, Y = v/b; its asymptotes are the circle operation's absorbing −1.

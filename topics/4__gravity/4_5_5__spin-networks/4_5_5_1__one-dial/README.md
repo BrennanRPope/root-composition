@@ -13,7 +13,7 @@ is single. Why would there be only one single complex dial?
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **12 of 12 pass** (numpy, about 0.4 s).
 Pictures: [`figures.py`](figures.py) → [`figures/`](figures/). Lean:
-[`Lean_4_5_5_1__OneDial.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_5_5_1__OneDial.lean), 6 theorems,
+[`Lean_4_5_5_1__OneDial.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_5_5_1__OneDial.lean), 6 theorems,
 core Lean, no `sorry`.
 
 ## The result first
@@ -247,5 +247,5 @@ also picks complex. Two different routes land on the same number system.
 - [`onedial.py`](onedial.py): number systems as multiplication tables, the axis motions, turn counts, walls.
 - [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): 12 checks, about 0.4 s.
 - [`figures.py`](figures.py) → [`figures/`](figures/): five figures.
-- [`Lean_4_5_5_1__OneDial.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_5_5_1__OneDial.lean): `split_law_u`,
+- [`Lean_4_5_5_1__OneDial.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_5_5_1__OneDial.lean): `split_law_u`,
   `split_law_v`, `split_zero_divisor`, `complex_size`, `quat_ij_ne_ji`, `quat_law_not_grouped`.

@@ -24,7 +24,17 @@
   determinant vanishes, and the golden ratio appears only through the number 5.
 -/
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Topics.Lean_0_4_2__EarlyScience
+
+namespace SimpleLaws
+/-- One section of the resistor ladder (1 in series, then 1 across): n/d goes to (2n + d)/(n + d). -/
+def ladderStep (p : Int × Int) : Int × Int := (2 * p.1 + p.2, p.1 + p.2)
+
+/-- The Fibonacci numbers. -/
+def fib : Nat → Int
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => fib (n + 1) + fib n
+end SimpleLaws
 
 namespace Patterns
 open CircleOp

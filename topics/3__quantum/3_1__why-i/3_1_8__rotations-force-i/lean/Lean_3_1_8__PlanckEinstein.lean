@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: Planck–Einstein from "the rate depends only on the energy"
   (topics/3__quantum/3_1__why-i/3_1_8__rotations-force-i, paper Proposition "Planck–Einstein from the energy zero").
   Core Lean 4 only (no mathlib), no `sorry`.
-  Library path: FusedAlgebra/Topics/Lean_3_1_8__PlanckEinstein.lean.
+  Library path: CausalComposition/Topics/Lean_3_1_8__PlanckEinstein.lean.
 
   Assume only that A(H)² = −g(H)² for one function g. With the shift rule, ħA(x·1) = Z + xJ, so
   (Z + xJ)² is a polynomial of degree 2 in x (`rate_sq_quadratic`): g² must be quadratic,

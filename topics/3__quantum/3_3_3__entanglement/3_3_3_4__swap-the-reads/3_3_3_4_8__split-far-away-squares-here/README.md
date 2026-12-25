@@ -8,7 +8,7 @@
 
 ![Two answers with arrows 1 and 2. Split far away, they are one tile and two by two tiles, all of side 1. Every tile comes up equally often: one run in five against four in five](figures/sf1_split.png)
 
-Lean, 362 lines, with no real numbers and no choice: [`Lean_3_3_3_4_8__SquaresHere.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_8__SquaresHere.lean). Checked besides, by a script: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
+Lean, 362 lines, with no real numbers and no choice: [`Lean_3_3_3_4_8__SquaresHere.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_8__SquaresHere.lean). Checked besides, by a script: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
 
 ## The statement in full
 

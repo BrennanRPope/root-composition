@@ -1,6 +1,6 @@
 # Linters on the core Lean library
 
-**What this is.** The extra checks that run on the core library (`lean-library/`, core Lean, no Mathlib) beyond Lean's default warnings, all warnings only, so they never fail a build. Each one ties to a standing project rule ([DECISIONS.md](DECISIONS.md)). Status: on, every push (Dec 17, 2026). Parent: [What CI checks](CI-COVERAGE.md); the checks live in [lean-library/build.sh](../lean-library/build.sh), [lean-library/Check.lean](../lean-library/Check.lean) and [lean-library/tools/batteries_lint.sh](../lean-library/tools/batteries_lint.sh).
+**What this is.** The extra checks that run on the core library (both packages, `lean-library/` and `lean-causal-composition/`, core Lean, no Mathlib) beyond Lean's default warnings, all warnings only, so they never fail a build. Each one ties to a standing project rule ([DECISIONS.md](DECISIONS.md)). Status: on, every push (Dec 17, 2026). Parent: [What CI checks](CI-COVERAGE.md); the checks live in [tools/build_package.sh](../tools/build_package.sh), [lean-library/LibraryChecks.lean](../lean-library/LibraryChecks.lean), each package's Check.lean and [lean-library/tools/batteries_lint.sh](../lean-library/tools/batteries_lint.sh).
 
 ## Why they are on (Dec 17, 2026)
 
@@ -10,7 +10,7 @@ Four linters were recommended for the core library after a survey of what it cou
 
 | Check | Where | Rule it serves | Flagged on Dec 17, 2026 |
 |---|---|---|---|
-| Identical statements: groups of theorems whose statements are exactly the same | `#check_identical_statements` in Check.lean; full list in `lean-library/build/identical-statements.tsv` | One proof per fact; no two ways to prove the same thing (Dec 14) | 136 groups, 322 theorems |
+| Identical statements: groups of theorems whose statements are exactly the same | `#check_identical_statements` in Check.lean; full list in each package's `build/identical-statements.tsv`; the physics package is compared with the math one too | One proof per fact; no two ways to prove the same thing (Dec 14) | 136 groups, 322 theorems |
 | Proof tidiness: a proof step that never runs, a decidability input the statement never uses, a namespace repeated in a name | Core Lean's extra linters `linter.extra.unreachableTactic`, `unusedDecidableInType`, `dupNamespace`, switched on in lean-library/lakefile.toml | Elegance (Dec 9); unique, precise names (Dec 11) | 34, 13 and 1 |
 | Unused inputs: a theorem or definition that takes an argument it never uses | Batteries' `unusedArguments`, run by `tools/batteries_lint.sh` after the build | Clean move interfaces: name, inputs, return value (Dec 11) | 26 (3 in Root Composition Language) |
 | Move and field docs: each move in [move-labels.tsv](move-labels.tsv) and each field in [fields.tsv](fields.tsv) has a doc comment with a plain-words part ("Plain words:", "In plain words:" or "Layman's:") and a formal part ("Formal:" or "Formally:"); a field passes on its own doc comment or its structure's | `#check_move_docs` in Check.lean | A layman's and a formal explanation for every move (Dec 11) | 0 moves; 11 fields |
@@ -41,4 +41,4 @@ The Lean linters are part of core Lean. Batteries needs only core Lean (no Mathl
 
 ## Running them
 
-`bash lean-library/build.sh` prints the first three kinds of warning as it goes; then `bash lean-library/tools/batteries_lint.sh` lists the unused arguments. Both exit 0 on warnings.
+`bash lean-causal-composition/build.sh` builds both packages and prints the first three kinds of warning as it goes; then `bash lean-library/tools/batteries_lint.sh` lists the unused arguments. Both exit 0 on warnings.

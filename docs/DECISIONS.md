@@ -35,6 +35,11 @@ within each group last. Changes to the axioms and core results have their own lo
 - **"Axioms" and "core results", not "the law"** (Dec 1, 2026). The theory's starting assumptions are axioms, listed
   only in [AXIOMS.md](AXIOMS.md); the main path from them to what is observed is the core results (Dec 4, 2026). Reason:
   "law" was ambiguous. Lean identifiers and older file names keep the old word; folders were renamed (Dec 5, 2026).
+- **The mathematics and the physics are kept apart** (Dec 25, 2026). Root Composition is the mathematics; the physics built on
+  it is called Causal Composition. AXIOMS.md has a part for each, the Lean proofs are two packages in one repo, and physics may
+  use mathematics, never the reverse; CI checks it ([MATH-AND-PHYSICS.md](MATH-AND-PHYSICS.md)). Reason: the mathematics should
+  stand on its own, whatever becomes of the physics, and a reader should see at once what rests on an assumption about nature.
+  One repo, because the physics changes with the mathematics it uses.
 - **One list of axioms** (Dec 2, 2026). Only AXIOMS.md says how many axioms there are or lists them. Reason: one place
   to change, nothing else goes stale.
 - **Drafted proposals go to main "under review"** (Dec 21, 2026). A drafted proposal, an axiom, a core result or a

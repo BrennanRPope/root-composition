@@ -1,4 +1,4 @@
-# FusedAlgebra.Topics.Lean_4_1_1__Relativity
+# CausalComposition.Topics.Lean_4_1_1__Relativity
 
 Theorems (30): GENERAL 30. WEAKER/DIFFERENT/MISSING/VACUOUS: none. Low confidence: none.
 

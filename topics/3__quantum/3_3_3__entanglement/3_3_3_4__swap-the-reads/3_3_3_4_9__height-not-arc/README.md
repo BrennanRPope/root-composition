@@ -8,7 +8,7 @@
 
 ![Left: a point turning by equal tilts, and the heights it reaches. Right: how often the answer is yes. By height the curve bends; by arc it is a straight line, and there the order shows](figures/ha1_height.png)
 
-Lean, 124 lines, with no real numbers and no choice: [`Lean_3_3_3_4_9__HeightNotArc.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_9__HeightNotArc.lean). Checked besides, by a script: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about a second).
+Lean, 124 lines, with no real numbers and no choice: [`Lean_3_3_3_4_9__HeightNotArc.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_9__HeightNotArc.lean). Checked besides, by a script: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about a second).
 
 ## The statement in full
 

@@ -1,5 +1,5 @@
 /-
-DRAFT (Nov 26, 2026). First compiled in the shared library on Nov 26, as FusedAlgebra.Topics.Lean_4_2_4_4__SpinningRiver.
+DRAFT (Nov 26, 2026). First compiled in the shared library on Nov 26, as CausalComposition.Topics.Lean_4_2_4_4__SpinningRiver.
 The spinning river: the cheap algebra behind spinning-river/README.md.
 
 Legs of a cell, in the order (time, radial, azimuth). The map from the flat lattice's legs to the

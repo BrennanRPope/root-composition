@@ -24,7 +24,9 @@ gives what we see: every speed below one limit, moving clocks running slow, and 
 so it can't be the lean. And the leaning clock's own turning, read from the frame, is a wave across space with
 frequency and wavenumber on the mass shell: de Broglie's matter wave falls out. All of this is known physics
 (relativity, de Broglie 1924); what is ours is reading it as the time helix leaning. Proved in Lean on rationals:
-[`Lean_4_4_20_1__LeaningHelix.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_20_1__LeaningHelix.lean).
+[`Lean_4_4_20_1__LeaningHelix.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_20_1__LeaningHelix.lean)
+(the plain algebra of flips it uses is on the math side, in page
+[0.4.4.1](../../../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md)).
 
 **And the operation's own wall is that lean's light speed** (finding 5). Read the operation's lift as the Doppler
 factor squared, as [4.1.1](../../../4_1_1__relativity/README.md) did on Nov 25: then composing is

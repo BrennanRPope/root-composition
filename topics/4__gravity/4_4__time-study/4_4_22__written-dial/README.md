@@ -11,7 +11,7 @@
 **Status: open.** Dec 1, 2026. Question: can one rule encompass both geometry and dynamics? Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **9 of 9
 pass** (exact fractions and integers mod a prime; about 0.3 seconds). Numbers in [`results.json`](results.json).
 Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) gd1 to gd3. Hashes: [`SHA256SUMS`](SHA256SUMS). Proved
-in Lean (core Lean, no mathlib) in [`Lean_4_4_22__WrittenDial.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_22__WrittenDial.lean): D1 (the dial mean), D3 (one dial stays put), D5 (the slope of a write
+in Lean (core Lean, no mathlib) in [`Lean_4_4_22__WrittenDial.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_22__WrittenDial.lean): D1 (the dial mean), D3 (one dial stays put), D5 (the slope of a write
 is the product of slopes, so the climb runs alone) and D9 (the symmetric write is its own mirror). Claim C30 in
 [CLAIMS.md](../../../../docs/CLAIMS.md) is a theorem; the flat and curved pictures (D8) and the rest stay checked.
 

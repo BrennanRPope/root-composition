@@ -4,7 +4,7 @@
 
   Written in the style of lean-library (core Lean 4.37, no mathlib, no `sorry`,
   `grind` for the ring arithmetic), now in the library as
-  FusedAlgebra/Topics/Lean_4_5_4__HoloGluing.lean.
+  CausalComposition/Topics/Lean_4_5_4__HoloGluing.lean.
 
   First compiled in the shared library on Nov 26, with names updated to 1.0
   (CircleOp.circK, called MultAdd.wAdd before 1.0).

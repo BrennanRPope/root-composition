@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: ecology (predator interference, diversity, stressors).
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base only.
-  Intended library path: FusedAlgebra/Topics/Biology/Lean_8_2_10__Ecology.lean
+  Intended library path: CausalComposition/Topics/Biology/Lean_8_2_10__Ecology.lean
 
   1. A predator that searches, handles, and is drawn into interference from searching (rate y)
      and, with relative propensity k, from handling, spends a share 1/(1 + x ◯ₖ y) of its

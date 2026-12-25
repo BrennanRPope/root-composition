@@ -61,4 +61,4 @@ The maintainer asked to be asked. These are questions for him, not changes made:
 
 ## Files
 
-`checks.py`, `checks_output.txt`, `results.json`, `figure_data.json`, `figures.py`, `figures/rl1_rope_from_law.png`, `SHA256SUMS`. The Lean is `lean-library/FusedAlgebra/Topics/Lean_4_4_29_15__RopeFromLaw.lean`; the stability counts from 4.4.29.14 are in `Lean_4_4_29_14__KeptTurns.lean`.
+`checks.py`, `checks_output.txt`, `results.json`, `figure_data.json`, `figures.py`, `figures/rl1_rope_from_law.png`, `SHA256SUMS`. The Lean is `lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_15__RopeFromLaw.lean`; the stability counts from 4.4.29.14 are in `Lean_4_4_29_14__KeptTurns.lean`.

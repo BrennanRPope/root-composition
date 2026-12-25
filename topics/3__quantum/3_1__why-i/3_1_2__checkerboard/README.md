@@ -107,7 +107,7 @@ Ichinose (1982) and Ichinose–Tamura proved that the 1 + 1 Dirac equation has a
 - The chain is checked on a finite ring large enough that the light cone never wraps.
 - C1 tests five interior points at t = 2 with m = a = 1.3 and ε from 0.05 down to 0.00625. D1 and D2 use ε = 0.002 and p ≤ 0.2.
 - Citations: GJKS 1984 (Phys. Rev. Lett. 53, 419) and Ichinose 1982 (Proc. Japan Acad. 58, 290) were confirmed by search this session. Feynman–Hibbs, Jacobson–Schulman 1984, Kac 1974, Nelson 1964, Meyer 1996 and Bialynicki-Birula 1994 are cited as standard, not re-read. The search found GJKS's analytic-continuation claim only in secondary sources. I have not read the PRL text itself.
-- `lean/Lean_3_1_2__Checkerboard.lean` compiles in the shared library as `FusedAlgebra.Topics.Lean_3_1_2__Checkerboard` (4 theorems, standard axioms only; one type annotation was added to `counts_five` at merge). It holds the integer identities (circle chain on non-commuting 2×2 matrices, the three-step expansion, turn/move order, path counts at N = 5). The Python mirror of `counts_five` passes for every N ≤ 8.
+- `lean/Lean_3_1_2__Checkerboard.lean` compiles in the shared library as `CausalComposition.Topics.Lean_3_1_2__Checkerboard` (4 theorems, standard axioms only; one type annotation was added to `counts_five` at merge). It holds the integer identities (circle chain on non-commuting 2×2 matrices, the three-step expansion, turn/move order, path counts at N = 5). The Python mirror of `counts_five` passes for every N ≤ 8.
 
 ## 8. Files
 

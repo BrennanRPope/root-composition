@@ -13,7 +13,7 @@
 [`checks_output.txt`](checks_output.txt), **11 of 11 pass** (exact fractions and integers mod a prime, one run in floating
 point; under a second). Numbers in [`results.json`](results.json). Pictures: [`figures.py`](figures.py) →
 [`figures/`](figures/) ga1 to ga3. Hashes: [`SHA256SUMS`](SHA256SUMS). Proved in Lean (core Lean, no mathlib) in
-[`Lean_4_4_23__TwoWayDial.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_23__TwoWayDial.lean): the
+[`Lean_4_4_23__TwoWayDial.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_23__TwoWayDial.lean): the
 duality, every write undoing, the rule being its own time reverse, one dial in giving one dial out, and the dial pushing
 back on the climb (T1, T4 to T7). Claim C35 in [CLAIMS.md](../../../../docs/CLAIMS.md).
 
@@ -84,7 +84,7 @@ start *plus* dynamics that clump. The rest of the page tests both halves on the 
 
 [4.4.22](../4_4_22__written-dial/) found that slopes multiply under any composition, so in any rule made of the operation's
 compositions the climb runs by itself. The mirror fact is just as simple: compose things that all sit on one dial and
-the result sits on that dial, so the dial can't move ([`same_dial`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_22__WrittenDial.lean)).
+the result sits on that dial, so the dial can't move ([`same_dial`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_22__WrittenDial.lean)).
 So in a single composition the dial either moves (whole maps on their own dials, climb alone) or steers (everything on
 one dial, dial frozen), never both. A two-way rule needs **two moves per write**: one that lets the geometry act on the
 content and one that lets the content act on the geometry.

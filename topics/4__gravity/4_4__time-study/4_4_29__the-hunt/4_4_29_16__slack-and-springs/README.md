@@ -49,7 +49,7 @@ Page 4.2.4 boosted Newton's static pull U with the dial's boost and got a drag t
 
 ## Lean
 
-`lean-library/FusedAlgebra/Topics/Lean_4_4_29_16__Springs.lean` (core Lean, no `sorry`): strains compose by the operation (stretch ratios multiply, `stretches_compose`); the coil-spring stiffness formula k = G d⁴/(8 D³ n) from wire twist (`helix_stiffness`); when a cubic net is isotropic (`cubic_net_isotropic`); the dragging pattern's axis and equator values 2 and −1 (`drag_axis`, `drag_equator`).
+`lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_16__Springs.lean` (core Lean, no `sorry`): strains compose by the operation (stretch ratios multiply, `stretches_compose`); the coil-spring stiffness formula k = G d⁴/(8 D³ n) from wire twist (`helix_stiffness`); when a cubic net is isotropic (`cubic_net_isotropic`); the dragging pattern's axis and equator values 2 and −1 (`drag_axis`, `drag_equator`).
 
 ## Known vs new
 

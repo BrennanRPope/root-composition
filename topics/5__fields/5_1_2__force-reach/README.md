@@ -124,7 +124,7 @@ The two-dial guess, checked: right. The weak force's reach is a mass; the quark 
 - It does not predict any mass or the string tension. Those are inputs.
 - The dual-superconductor picture of quark confinement is a model with lattice support, not a theorem.
 - Gravity and light sitting exactly on Δ = 0 is a placement; the measured bounds say only that their masses are tiny.
-- Lean statements are algebra (and one derivative). Six of the eight are compiled in core Lean in the shared library (`FusedAlgebra.Topics.Lean_5_1_2__ForceReach`); `rung_mass` (√ and π) and `yukawa_reduced` (a derivative) need Mathlib and are checked by `lean/check_statements.py` only.
+- Lean statements are algebra (and one derivative). Six of the eight are compiled in core Lean in the shared library (`CausalComposition.Topics.Lean_5_1_2__ForceReach`); `rung_mass` (√ and π) and `yukawa_reduced` (a derivative) need Mathlib and are checked by `lean/check_statements.py` only.
 
 ## First-run failures, fixed by correcting the setup or the claim
 
@@ -139,7 +139,7 @@ The two-dial guess, checked: right. The weak force's reach is a mass; the quark 
 
 - `checks.py`, `checks_output.txt`, `results.json`
 - `figures.py`, `figures/f1` to `f8`
-- `lean/ForceReach.lean` (8 theorems stated against Mathlib, not compiled), `lean/check_statements.py`; the six algebraic ones are compiled in core Lean as [`FusedAlgebra.Topics.Lean_5_1_2__ForceReach`](../../../lean-library/FusedAlgebra/Topics/Lean_5_1_2__ForceReach.lean)
+- `lean/ForceReach.lean` (8 theorems stated against Mathlib, not compiled), `lean/check_statements.py`; the six algebraic ones are compiled in core Lean as [`CausalComposition.Topics.Lean_5_1_2__ForceReach`](../../../lean-causal-composition/CausalComposition/Topics/Lean_5_1_2__ForceReach.lean)
 
 ## Sources (pass 2, checked Nov 26)
 

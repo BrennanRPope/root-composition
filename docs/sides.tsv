@@ -31,7 +31,7 @@ place	side	hard	why
 9.4.1/PhysicsDeprecated	physics		The physics pages' old names.
 C67	math	yes	Stated on a gravity page, but it is a fact about crossings of lines: the operation has no three-strand braid.
 C99	physics		Knocks out the physics axioms one at a time.
-C123	physics	yes	The number facts (0.9) are math; the claim also says what they give for turns, frames and half light speed.
+C123	math	yes	Says "changes of frame" and "half light speed", but every theorem is exact arithmetic on fractions and stands with no physics axiom.
 C136	physics	yes	A fact about the knob of 0.4.4.5, read as the tick.
 C137	physics	yes	The same, read as neighbours that sync.
 C139	physics	yes	The same, with the pull as a meeting with neighbours.

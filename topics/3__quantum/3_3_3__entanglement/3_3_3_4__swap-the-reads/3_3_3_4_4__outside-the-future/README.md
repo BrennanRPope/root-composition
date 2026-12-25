@@ -13,7 +13,7 @@ At the settings that score 478/169, turning the near end changes the far value i
 
 ![Two pairs of bars, before and after the near end is turned. Between two dashed lines, 239 of 338 columns swap blue for grey in the heads row and grey for blue in the tails row. The blue total is 338 of 676 both times](figures/of2_moves_that_cancel.png)
 
-Lean, with no real numbers and no choice: [`Lean_3_3_3_4_4__OutsideTheFuture.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_4__OutsideTheFuture.lean). Checked besides, by a script that runs small logs start by start: 5 checks, whole numbers only
+Lean, with no real numbers and no choice: [`Lean_3_3_3_4_4__OutsideTheFuture.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_4__OutsideTheFuture.lean). Checked besides, by a script that runs small logs start by start: 5 checks, whole numbers only
 ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about a second).
 
 ## The statement in full

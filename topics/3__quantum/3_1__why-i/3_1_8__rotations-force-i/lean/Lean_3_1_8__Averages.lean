@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: the shift rule (A4) from "shifting the energy zero changes no
   measured average" (topics/3__quantum/3_1__why-i/3_1_8__rotations-force-i, paper Proposition "(A4) from measured averages").
   Core Lean 4 only (no mathlib), no `sorry`.
-  Library path: FusedAlgebra/Topics/Lean_3_1_8__Averages.lean.
+  Library path: CausalComposition/Topics/Lean_3_1_8__Averages.lean.
 
   R is any ring (not necessarily commutative), e.g. real n×n matrices; S is any commutative ring of
   scalars, e.g. the reals, mapped into the centre of R by ι (x ↦ x·1). `Vt` stands for Vᵀ.

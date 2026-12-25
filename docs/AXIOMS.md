@@ -226,7 +226,7 @@ and the inverse of a formal group law; carried-as-data inverses are Mathlib's `I
 dial and number system carried as a field, and whole-number removal in the same closed form as the fractional one, in
 core Lean, free of choice and of real numbers. Page: [0.1.8](../topics/0__trunk/0_1_8__undo/README.md).
 
-The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](../lean-library/THEOREMS.md).
+The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and the two theorem lists, [mathematics](../lean-library/THEOREMS.md) and [physics](../lean-causal-composition/THEOREMS.md).
 
 ## One job each: what holds up the math axioms and core results
 

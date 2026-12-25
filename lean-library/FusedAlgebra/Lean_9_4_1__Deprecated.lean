@@ -566,7 +566,7 @@ deprecated_alias Combinatorics.foldMA_replicate := Combinatorics.foldCirc_replic
 -- FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
 deprecated_alias ComplexAnalysis.two_walls_multAdd := ComplexAnalysis.two_walls_circ
 
--- FusedAlgebra.Topics.Lean_5_5_2__DialPotential
+-- CausalComposition.Topics.Lean_5_5_2__DialPotential
 deprecated_alias DialPotential.multAdd_mirror := CircleOp.Rulecraft.thermostat_residue
 
 -- FusedAlgebra.Topics.Lean_1_1_4__DialSurvey

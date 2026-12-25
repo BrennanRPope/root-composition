@@ -1,4 +1,4 @@
-# FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum: review
+# CausalComposition.Topics.Chemistry.Lean_8_1_1__ChemQuantum: review
 
 Theorems (8): SAME 5, GENERAL 3. No WEAKER / DIFFERENT / MISSING / VACUOUS. No low-confidence items.
 

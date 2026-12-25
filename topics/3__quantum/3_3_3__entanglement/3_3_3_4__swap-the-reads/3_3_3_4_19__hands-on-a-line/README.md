@@ -10,7 +10,7 @@
 
 *The picture:* two rows of people side by side, holding hands in pairs. Every pair turns a little. One row takes a step along. Every new pair turns back by the same amount. If nobody had stepped, everyone would be back where they were. So all that moves, moves by the step, and the step is one cell.
 
-Lean, 221 lines, with no real numbers and no choice: [`Lean_3_3_3_4_19__HandsOnALine.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_19__HandsOnALine.lean). Checked besides: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
+Lean, 221 lines, with no real numbers and no choice: [`Lean_3_3_3_4_19__HandsOnALine.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_19__HandsOnALine.lean). Checked besides: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
 
 ## The statement in full
 
