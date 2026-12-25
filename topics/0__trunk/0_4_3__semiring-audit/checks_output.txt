@@ -26,7 +26,7 @@ PASS W3 so on 0/1 values AND distributes over OR and over XOR
 PASS P1 sum over subsets of prod of dials = prod(1 + t) (distributive law, factorization)
 PASS P2 union (OR) convolution of two dialled power sets = dials multAdded (conv_W)  [1.1e-16]
 PASS P3 the zeta transform turns union convolution into pointwise product (Fourier meets Mobius)  [4.4e-16]
-PASS M1 Sugeno lambda-measure: mu(A u B) = mu(A) o_lambda mu(B) for disjoint A, B (lam_append)
+PASS M1 Sugeno lambda-measure: mu(A u B) = mu(A) o_lambda mu(B) for disjoint A, B (aggregate_append)
 PASS M2 and g(mu) = 1 + lambda*mu is multiplicative: mu is a g-decomposable measure
 PASS T1 min-plus distributivity on Nat (minplus_distrib)
 PASS T2 log tau = lse of corner heights sits within log 4 of their max (solitons-rungs check 3a)

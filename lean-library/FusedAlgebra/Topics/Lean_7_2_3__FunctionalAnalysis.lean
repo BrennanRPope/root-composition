@@ -256,18 +256,15 @@ end M2Ring
 section Gap
 variable {R : Type} [Lean.Grind.CommRing R]
 
-theorem foldW_lift (k : R) (l : List R) :
-    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) := aggregate_lift k l
-
 /-- Chance of at least one point = λ₁ ◯₋₁ λ₂ ◯₋₁ … = 1 − ∏(1 − λᵢ) = 1 − det(I − K). -/
 theorem gap_fold (l : List R) : (chain (-1) l).aggregate = 1 - prodL (l.map (fun x => 1 - x)) := by
-  have h := foldW_lift (-1) l
+  have h := aggregate_lift (-1) l
   have e : (fun x : R => 1 + -1 * x) = (fun x => 1 - x) := by funext x; constructive_ring
   rw [e] at h; constructive_arith
 
 /-- At k = 1 the same aggregate is the shifted Fredholm determinant det(I + K) − 1. -/
 theorem fredholm_fold (l : List R) : (chain 1 l).aggregate = prodL (l.map (fun x => 1 + x)) - 1 := by
-  have h := foldW_lift 1 l
+  have h := aggregate_lift 1 l
   have e : (fun x : R => 1 + 1 * x) = (fun x => 1 + x) := by funext x; constructive_ring
   rw [e] at h; constructive_arith
 

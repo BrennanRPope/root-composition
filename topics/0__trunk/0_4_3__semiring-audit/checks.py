@@ -135,7 +135,7 @@ check("P3 the zeta transform turns union convolution into pointwise product (Fou
 lam = 0.7; dens = rng.uniform(0.05, 0.3, 5)
 mu = lambda idx: (np.prod([1 + lam*dens[i] for i in idx]) - 1)/lam
 A_i, B_i = [0, 2], [1, 3, 4]
-check("M1 Sugeno lambda-measure: mu(A u B) = mu(A) o_lambda mu(B) for disjoint A, B (lam_append)",
+check("M1 Sugeno lambda-measure: mu(A u B) = mu(A) o_lambda mu(B) for disjoint A, B (aggregate_append)",
       abs(mu(A_i + B_i) - (mu(A_i) + mu(B_i) + lam*mu(A_i)*mu(B_i))) < 1e-12)
 check("M2 and g(mu) = 1 + lambda*mu is multiplicative: mu is a g-decomposable measure",
       abs((1 + lam*mu(A_i + B_i)) - (1 + lam*mu(A_i))*(1 + lam*mu(B_i))) < 1e-12)

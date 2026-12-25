@@ -626,7 +626,7 @@ A dial boost keeps the wave equation free of a cross term exactly when c²·d = 
 Folding eigenvalues by the operation splits over disjoint groups, one eigenvalue on the wall −1/k sends the whole fold to the wall, and the variance is a straight line in k through the Poisson value.
 
 - **Page:** [5.2.4-S](../topics/5__fields/5_2_4__dial-point-processes/README.md) Point processes on the dial (Nov 25, 2026) (write-up ready)
-- **Lean:** `DialPointProcesses.fold_append`, `DialPointProcesses.wall_absorbs`, `DialPointProcesses.fano_line`
+- **Lean:** `Moves.Borrowed.aggregate_append`, `DialPointProcesses.wall_absorbs`, `DialPointProcesses.fano_line`
 - **Importance 2 (unifies):** Base 2: fermion, Poisson and boson point processes as one dial k = −1, 0, +1; known (Shirai–Takahashi 2003), the page finds no further lead.
 - **Uses:** C01, C04
 - **Sources and notes:** Sugeno 1974 (λ-measures), Tsallis 1988 (q-algebra), Shirai and Takahashi 2003 (α-determinantal point processes), Morris 1982
@@ -666,7 +666,7 @@ The operation's dials halve the power set by joining but never by iteration: a d
 In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whole cube at k = −1 and the simplex at k = 0, so the operation's own dial runs from cube to simplex.
 
 - **Page:** [2.2.10-O](../topics/2__shapes/2_2_10__cube-simplex-sphere/README.md) Cube, simplex and sphere on one dial: what each step gives up (write-up ready)
-- **Lean:** `CubeSimplex.fold_cube`, `CubeSimplex.fold_simplex`, `CubeSimplex.either_unit`, `CubeSimplex.fold_either`
+- **Lean:** `CubeSimplex.fold_cube`, `CircleOp.aggregate_zero_eq_sumL`, `CubeSimplex.either_unit`, `CubeSimplex.fold_either`
 - **Checks:** [`topics/2__shapes/2_2_10__cube-simplex-sphere/checks.py`](../topics/2__shapes/2_2_10__cube-simplex-sphere/checks.py) (CI)
 - **Importance 1 (restates):** Base 1: a new shape family, cube to simplex on one dial, but it explains nothing outside itself yet. *Hinges on:* Rises if the cube-to-simplex dial is used by another result.
 - **Uses:** C01

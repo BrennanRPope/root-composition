@@ -44,15 +44,13 @@ open scoped CircleOp
 
 /-! # 1. The eigenvalues composed on the dial, and the hole -/
 
-/-! The composite μ₁ ◯ₖ μ₂ ◯ₖ … ◯ₖ μₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file). -/
+/-! The composite μ₁ ◯ₖ μ₂ ◯ₖ … ◯ₖ μₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file).
+The core's facts about aggregates, read on the eigenvalues:
 
-/-- Two independent groups of modes: the aggregate of the whole is the dial sum of the parts. -/
-theorem fold_append (k : Moves.Fraction) (A B : List Moves.Fraction) :
-    (chain k (A ++ B)).aggregate = circK k (chain k A).aggregate (chain k B).aggregate := Moves.Borrowed.aggregate_append k A B
-
-/-- The hole lift: 1 + k·aggregate = ∏(1 + k·μᵢ), the determinant det(I + kK). -/
-theorem fold_lift (k : Moves.Fraction) (l : List Moves.Fraction) :
-    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) := aggregate_lift k l
+- two independent groups of modes: the aggregate of the whole is the dial sum of the parts (`Moves.Borrowed.aggregate_append`);
+- the hole lift: 1 + k·aggregate = ∏(1 + k·μᵢ), the determinant det(I + kK) (`CircleOp.aggregate_lift`);
+- Poisson (k = 0): the aggregate is the expected count Σμ (`CircleOp.aggregate_zero_eq_sumL`);
+- bosons (k = +1): the aggregate is the plain circle operation of the eigenvalues (`CircleOp.aggregate_one_eq_foldCirc`). -/
 
 /-- k·aggregate is the plain circle operation of the scaled eigenvalues k·μᵢ. -/
 theorem fold_scale (k : Moves.Fraction) (l : List Moves.Fraction) :
@@ -60,16 +58,10 @@ theorem fold_scale (k : Moves.Fraction) (l : List Moves.Fraction) :
   have c := Moves.aggregate_map_rescale (k := k) (k' := 1) (s := k) (by constructive_ring) l fun x => x
   rwa [List.map_id', aggregate_one_eq_foldCirc] at c
 
-/-- Poisson (k = 0): the aggregate is the expected count Σμ. -/
-theorem fold_poisson (l : List Moves.Fraction) : (chain 0 l).aggregate = sumL l := aggregate_zero_eq_sumL l
-
 /-- Fermions (k = −1): the aggregate is P(at least one point) = 1 − ∏(1 − μᵢ). -/
 theorem fold_fermion (l : List Moves.Fraction) : (chain (-1) l).aggregate = 1 - prodL (l.map (fun x => 1 - x)) := by
   have c := Moves.map_aggregate (op' := (· * ·)) (e' := 1) (fun a : Moves.Fraction => 1 - a) (by constructive_ring) one_sub_circK_neg_one l
   rw [aggregate_mul_eq_prodL] at c; rw [← c]; constructive_ring
-
-/-- Bosons (k = +1): the aggregate is the plain circle operation of the eigenvalues. -/
-theorem fold_boson (l : List Moves.Fraction) : (chain 1 l).aggregate = foldCirc l := aggregate_one_eq_foldCirc l
 
 /-- Order of the modes never matters. -/
 theorem fold_swap (k x y : Moves.Fraction) (l : List Moves.Fraction) :
@@ -86,7 +78,7 @@ theorem prodL_zero_of_mem (l : List Moves.Fraction) (y : Moves.Fraction) (h : y 
     so the hole probability (1 + k·aggregate)^(−1/k) is 0 for k < 0. -/
 theorem wall_mode_fills (k x : Moves.Fraction) (l : List Moves.Fraction) (hx : x ∈ l) (hw : k * x = -1) :
     1 + k * (chain k l).aggregate = 0 := by
-  rw [fold_lift]
+  rw [aggregate_lift]
   apply prodL_zero_of_mem _ (1 + k * x)
   · exact List.mem_map_of_mem hx
   · constructive_linarith

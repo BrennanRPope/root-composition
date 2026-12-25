@@ -217,7 +217,8 @@ nothing under "Promising leads".
 Nov 26 as `FusedAlgebra.Topics.Lean_6_1_1__Riemann` (old names updated to `circK` and `foldCirc`, one proof step fixed; the
 statements are as written). It has 10 statements:
 
-- the aggregate's lift `cubeFold_lift`, and dial 1 as the plain circle operation, `cubeFold_one`;
+- `cubeFold_lift`, the lift of a composite to the Euler product, and `cubeFold_one`, dial 1 as the plain circle operation
+  (the library file reads both from its base file: `aggregate_lift` and `aggregate_one_eq_foldCirc`);
 - `boson_times_fermion`: ∏(1+x)·∏(1−x) = ∏(1−x²), the finite form of ζ/ζ(2s)·1/ζ = 1/ζ(2s);
 - `step_identity_kernel` and `heat_step_factor`;
 - `localFactor_reciprocal`: the roots pair as u and 1/(du);
