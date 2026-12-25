@@ -99,6 +99,23 @@ A pull P(x, l, r) takes a cell and its two neighbours, whole numbers with a sign
 
 Two checks missed first and were put right. The one for part A had left out the difference branch, and counting by threes that lets a constant through (11 rules hid, not 9). The other was a wrong guess: that any step without its own motion would let bent rules through. Counting by threes it lets none through. Whole numbers do, and "take the larger clock" is the example.
 
+## Set down before the second proof: every dial, and any pull
+
+The first proof is on whole numbers at dial zero, and it is about a step with its own motion. Core result 2.11 is about any pull P with its own zero, on any values that can be counted in steps: a set with a composition ∘, a zero e, an undo ⊖, and a count s that turns ∘ into adding (`StepCoords`). The multiples of one step on any dial are such a set, once going back is possible.
+
+**The tick of a pull.** For any such P, its *tick* writes: now, moved on by the last change, moved by the pull. In symbols, now ∘ (now ∘ ⊖before) ∘ P(now, left, right).
+
+**Part D.** *Given* any pull with its own zero, on any values counted in steps. *Then* these are the same: (1) its tick hides the order from itself; (2) the pull sends no signal through a pair, in 2.11's own sense (`PairNoSignal`, and with it ensemble additivity, `LocalPairTick`); (3) the pull is its rest composed with a value built from the two gaps, 2.11's conclusion.
+
+**Part E.** *Given* any step with its own zero and its own motion, on any values counted in steps. *Then* it is the tick of a pull with its own zero; and every such tick has both. So own motion is no extra condition on the pull. It says that the pull is written into a clock that coasts.
+
+**Part F.** The bounds stay: the pull alone as the step needs "feels one neighbour" (odd or even slips through), and a step that forgets how the clock was moving needs more than own zero (the larger clock slips through).
+
+*Pass:* D, E and F in Lean, in one argument for all values counted in steps, never dial by dial; an example of such values on a dial other than zero; no choice, no real numbers; part D's (1) ⇔ (2) proved without 2.11's conclusion and without assuming ensemble additivity. The old theorems at dial zero go wherever the new ones contain them.
+*Miss:* an own-zero pull whose tick hides the order and which signals, or the other way round; an argument that needs the dial's number; a set of values that 2.11 speaks of and this doesn't.
+
+**Said beforehand.** The count s carries every dial to whole numbers, so the arithmetic is the first proof's. What is new is the setting, and that (1) and (2) are one condition. Nothing here says that nature's far-apart steps hide their order, and whether 2.11 should rest on that instead is not decided here.
+
 ## Assumptions
 
 - Whole numbers with a sign, at dial zero, and a line of clocks with two neighbours each.
