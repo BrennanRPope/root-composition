@@ -6,7 +6,7 @@ How decisions are made in this project, and who makes them.
 
 Brennan Pope ([BrennanRPope](https://github.com/BrennanRPope)) started the project and is its maintainer. The maintainer decides:
 
-- **What merges.** Pull requests are reviewed and merged by the maintainer once CI passes.
+- **What merges.** The maintainer merges a pull request once CI and its review pass ([REVIEW.md](REVIEW.md)).
 - **What counts as a result.** A page's status mark (W, O, S or X; [TREE.md](TREE.md)), what joins the "What's here that could help
   mathematicians" catalogue, and which leads clear the five boxes in [LEADS.md](LEADS.md) for the README.
 - **Names and notation.** New names follow the literature first ([CONTRIBUTING.md](../CONTRIBUTING.md)); where a choice
@@ -24,9 +24,9 @@ the decision and its reason are written down in the repo (in the topic's README,
 
 ## Reviews
 
-Every pull request needs CI to pass. The maintainer reads the change against the checklist in the
-[pull request template](../.github/pull_request_template.md). A pull request that changes a math claim needs the
-evidence for the change in the pull request itself.
+Every pull request needs CI to pass and a review that ends in approve. [REVIEW.md](REVIEW.md) says who reviews, what
+they check and how a finding is written. A pull request that changes a math claim needs the evidence for the change in
+the pull request itself.
 
 ## Versions and the changelog
 
