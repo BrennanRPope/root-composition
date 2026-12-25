@@ -169,34 +169,24 @@ theorem inv_succ_le_inv {j : Nat} : ((j : α) + 2 + 1)⁻¹ ≤ ((j : α) + 1)�
   rwa [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul, OrderedFieldFacts.one_mul] at this
 
 /-- Past the second term: sᵏ⁺²/(k+2)! ≤ s² · 1/k! for 0 ≤ s ≤ 1. -/
-theorem expTerm_two_shift {s : α} (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ j, expTerm s (j + 2) ≤ s * s * expTerm (1 : α) j
-  | 0 => by
-    have a : (((0 : Nat) : α) + 1)⁻¹ = 1 := by
+theorem expTerm_two_shift {s : α} (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ j, expTerm s (j + 2) ≤ s * s * expTerm (1 : α) j := by
+  have pos : ∀ j : Nat, (0 : α) < (j : α) + 1 := fun j => by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := j); gregory_arith
+  have inv : ∀ j : Nat, (0 : α) ≤ ((j : α) + 1)⁻¹ := fun j =>
+    yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict (pos j))
+  refine fun j => le_of_start_le_of_factors_le (fun j => expTerm s (j + 2)) (fun j => s * s * expTerm (1 : α) j)
+    (fun j => s * (((j + 2 : Nat) : α) + 1)⁻¹) (fun j => 1 * ((j : α) + 1)⁻¹) j (expTerm_nonneg h0 2) ?_ (fun _ => rfl)
+    (fun j => by simp only [expTerm]; constructive_ring) (fun j => yield_product_keeps_sign_above_zero .weak h0 (inv (j + 2))) fun j => ?_
+  · have a : (((0 : Nat) : α) + 1)⁻¹ = 1 := by
       rw [Semiring.natCast_zero, OrderedFieldFacts.zero_add, OrderedFieldFacts.inv_one]
     have b : (((1 : Nat) : α) + 1)⁻¹ = 1 / 2 := by
       rw [Semiring.natCast_one, show (1 : α) + 1 = 2 by constructive_ring, OrderedFieldFacts.div_def,
         OrderedFieldFacts.one_mul]
     show 1 * (s * (((0 : Nat) : α) + 1)⁻¹) * (s * (((1 : Nat) : α) + 1)⁻¹) ≤ s * s * 1
     rw [a, b]; have := Moves.Missing.sq_nonneg s; gregory_arith
-  | j + 1 => by
-    have ih := expTerm_two_shift h0 h1 j
-    have hj : (0 : α) < (j : α) + 1 := by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := j); gregory_arith
-    have pj := yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hj)
-    have hk : (0 : α) < ((j + 2 : Nat) : α) + 1 := by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := j + 2); gregory_arith
-    have pk := yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hk)
-    have hc : ((j + 2 : Nat) : α) + 1 = (j : α) + 2 + 1 := by
-      rw [OrderedFieldFacts.natCast_add, ← Semiring.ofNat_eq_natCast 2]
-    have hinv := inv_succ_le_inv (α := α) (j := j)
-    rw [← hc] at hinv
-    have r1 : s * (((j + 2 : Nat) : α) + 1)⁻¹ ≤ 1 * ((j : α) + 1)⁻¹ := by
-      have := yield_product_monotone_in_one_input .weak .first h1 pk; gregory_arith
-    have r0 : 0 ≤ s * (((j + 2 : Nat) : α) + 1)⁻¹ := yield_product_keeps_sign_above_zero .weak h0 pk
-    have hE := expTerm_nonneg (show (0 : α) ≤ 1 by gregory_arith) j
-    have hS := expTerm_nonneg h0 (j + 2)
-    have m1 := yield_product_monotone_in_one_input .weak .first ih r0
-    have m2 := yield_product_monotone_in_one_input .weak .second r1 (yield_product_keeps_sign_above_zero .weak (Moves.Missing.sq_nonneg s) hE)
-    show expTerm s (j + 2) * (s * (((j + 2 : Nat) : α) + 1)⁻¹) ≤ s * s * (expTerm (1 : α) j * (1 * ((j : α) + 1)⁻¹))
-    gregory_arith
+  · have hinv := inv_succ_le_inv (α := α) (j := j)
+    rw [show (j : α) + 2 + 1 = ((j + 2 : Nat) : α) + 1 by
+      rw [OrderedFieldFacts.natCast_add, ← Semiring.ofNat_eq_natCast 2]] at hinv
+    have := yield_product_monotone_in_one_input .weak .first h1 (inv (j + 2)); gregory_arith
 
 /-- The partial sums of exp at 1 stay under 3: they sit under e's partial sums (page 0.3.1), which do. -/
 theorem expSum_one_le_three (j : Nat) : expSum (1 : α) j ≤ 3 := by
@@ -510,13 +500,11 @@ theorem greg_step_close {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 
   -- the sum of the small leftovers
   have hE : ∀ n, -((b - a) * (evenSum b n - evenSum a n)) ≤ greg b n - greg a n - (b - a) * geoAlt a n ∧
       greg b n - greg a n - (b - a) * geoAlt a n ≤ (b - a) * (evenSum b n - evenSum a n) := by
-    intro n
-    induction n with
-    | zero =>
-      show -((b - a) * (0 - 0)) ≤ (0 : α) - 0 - (b - a) * 0 ∧ (0 : α) - 0 - (b - a) * 0 ≤ (b - a) * (0 - 0)
+    refine fun n => within_of_start_within_of_steps_within (fun n => greg b n - greg a n - (b - a) * geoAlt a n)
+      (fun n => (b - a) * (evenSum b n - evenSum a n)) n ?_ fun n _ => ?_
+    · show -((b - a) * (0 - 0)) ≤ (0 : α) - 0 - (b - a) * 0 ∧ (0 : α) - 0 - (b - a) * 0 ≤ (b - a) * (0 - 0)
       constructor <;> gregory_arith
-    | succ n ih =>
-      obtain ⟨lo, hi⟩ := gt_step_between ha hab n
+    · obtain ⟨lo, hi⟩ := gt_step_between ha hab n
       simp only [greg, geoAlt, evenSum]
       have m1 : a ^ (2 * n) * (b - a) = (b - a) * a ^ (2 * n) := by gregory_arith
       have m2 : b ^ (2 * n) * (b - a) = (b - a) * b ^ (2 * n) := by gregory_arith

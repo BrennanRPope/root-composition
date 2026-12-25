@@ -43,34 +43,24 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 /-! ## Fractions: the tangent line and the geometric series -/
 
 
-theorem expTerm_le_pow {s : 𝕜} (hs : 0 ≤ s) : ∀ k, expTerm s k ≤ s ^ k
-  | 0 => by simp only [expTerm, OrderedFieldFacts.pow_zero]; exact OrderedFieldFacts.le_refl
-  | k + 1 => by
-    have ih := expTerm_le_pow hs k
-    have hk0 := OrderedFieldFacts.natCast_nonneg (a := k) (α := 𝕜)
-    have hk : (0 : 𝕜) < (k : 𝕜) + 1 := by constructive_linarith
-    have hi : ((k : 𝕜) + 1)⁻¹ ≤ 1 := by
-      have := OrderedFieldFacts.inv_le_inv_of_le OrderedFieldFacts.zero_lt_one
-        (show (1 : 𝕜) ≤ (k : 𝕜) + 1 by constructive_linarith)
-      rwa [OrderedFieldFacts.inv_one] at this
-    have h1 : s * ((k : 𝕜) + 1)⁻¹ ≤ s * 1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hi hs
-    have h0 : 0 ≤ s * ((k : 𝕜) + 1)⁻¹ :=
-      OrderedFieldFacts.mul_nonneg hs (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos hk))
-    have hp : 0 ≤ s ^ k := OrderedFieldFacts.pow_nonneg hs
-    have a : expTerm s k * (s * ((k : 𝕜) + 1)⁻¹) ≤ s ^ k * (s * ((k : 𝕜) + 1)⁻¹) :=
-      OrderedFieldFacts.mul_le_mul_of_nonneg_right ih h0
-    have b : s ^ k * (s * ((k : 𝕜) + 1)⁻¹) ≤ s ^ k * (s * 1) := OrderedFieldFacts.mul_le_mul_of_nonneg_left h1 hp
-    simp only [expTerm]; rw [view_as_power_with_one_factor_split_off]; constructive_linarith
+theorem expTerm_le_pow {s : 𝕜} (hs : 0 ≤ s) : ∀ k, expTerm s k ≤ s ^ k := fun k => by
+  have pos : ∀ k : Nat, (0 : 𝕜) < (k : 𝕜) + 1 := fun k => by
+    have := OrderedFieldFacts.natCast_nonneg (a := k) (α := 𝕜); constructive_linarith
+  refine CircleOp.E.le_of_start_le_of_factors_le (expTerm s) (s ^ ·) (fun k => s * ((k : 𝕜) + 1)⁻¹) (fun _ => s) k
+    (expTerm_nonneg hs 0) (by simp only [expTerm, OrderedFieldFacts.pow_zero]; exact OrderedFieldFacts.le_refl) (fun _ => rfl)
+    (fun k => OrderedFieldFacts.pow_succ s k)
+    (fun k => OrderedFieldFacts.mul_nonneg hs (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos (pos k)))) fun k => ?_
+  have hi := OrderedFieldFacts.inv_le_inv_of_le OrderedFieldFacts.zero_lt_one
+    (show (1 : 𝕜) ≤ (k : 𝕜) + 1 by have := OrderedFieldFacts.natCast_nonneg (a := k) (α := 𝕜); constructive_linarith)
+  rw [OrderedFieldFacts.inv_one] at hi
+  have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hi hs; constructive_linarith
 
 /-- The series is under the geometric series: expSum s N · (1 − s) ≤ 1 − s^N, for 0 ≤ s ≤ 1. -/
-theorem expSum_mul_one_sub_le {s : 𝕜} (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ N, expSum s N * (1 - s) ≤ 1 - s ^ N
-  | 0 => by simp only [expSum, OrderedFieldFacts.pow_zero]; constructive_linarith
-  | N + 1 => by
-    have ih := expSum_mul_one_sub_le h0 h1 N
-    have ht := expTerm_le_pow h0 N
-    have hd : 0 ≤ 1 - s := by constructive_linarith
-    have a : expTerm s N * (1 - s) ≤ s ^ N * (1 - s) := OrderedFieldFacts.mul_le_mul_of_nonneg_right ht hd
-    simp only [expSum]; rw [view_as_power_with_one_factor_split_off]; constructive_linarith
+theorem expSum_mul_one_sub_le {s : 𝕜} (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ N, expSum s N * (1 - s) ≤ 1 - s ^ N := fun N =>
+  CircleOp.E.le_of_start_le_of_steps_le (fun N => expSum s N * (1 - s)) (fun N => 1 - s ^ N) N
+    (by simp only [expSum, OrderedFieldFacts.pow_zero]; constructive_linarith) fun n _ => by
+      have := OrderedFieldFacts.mul_le_mul_of_nonneg_right (expTerm_le_pow h0 n) (show 0 ≤ 1 - s by constructive_linarith)
+      simp only [expSum]; rw [view_as_power_with_one_factor_split_off]; constructive_linarith
 
 /-- The first two terms are 1 + s, and the rest only add when s ≥ 0. -/
 theorem one_add_le_expSum {s : 𝕜} (hs : 0 ≤ s) {N : Nat} (hN : 2 ≤ N) : 1 + s ≤ expSum s N := by

@@ -415,32 +415,17 @@ theorem csum_eq_aggregate (a : Nat → α) (n : Nat) : csum a n = (CircleOp.chai
   Moves.running_sum_eq_aggregate (csum a) _ rfl (fun _ => rfl) n
 
 /-- **Upper squeeze.** a(1) + … + a(2ⁿ − 1) ≤ Σ_{j<n} 2ʲ·a(2ʲ). -/
-theorem dsum_le_csum (a : Nat → α) (ha : Antitone1 a) : ∀ n, dsum a n ≤ csum a n
-  | 0 => by show fsum a 1 (2 ^ 0 - 1) ≤ 0; exact OrderedFieldFacts.le_refl
-  | n + 1 => by
-    rw [dsum_succ]
-    have ih := dsum_le_csum a ha n
-    have hb := blk_le a ha n
-    show dsum a n + blk a n ≤ csum a n + (2 : α) ^ n * a (2 ^ n)
-    constructive_linarith
+theorem dsum_le_csum (a : Nat → α) (ha : Antitone1 a) : ∀ n, dsum a n ≤ csum a n := fun n =>
+  E.le_of_start_le_of_steps_le (dsum a) (csum a) n OrderedFieldFacts.le_refl fun k _ => by
+    have := blk_le a ha k; rw [dsum_succ]; simp only [csum]; constructive_linarith
 
 /-- **Lower squeeze.** Σ_{j≤n} 2ʲ·a(2ʲ) ≤ a(1) + 2·(a(1) + … + a(2ⁿ − 1)). -/
 theorem csum_le_dsum (a : Nat → α) (ha : Antitone1 a) :
-    ∀ n, csum a (n + 1) ≤ a 1 + 2 * dsum a n
-  | 0 => by
-    show 0 + (2 : α) ^ 0 * a (2 ^ 0) ≤ a 1 + 2 * fsum a 1 (2 ^ 0 - 1)
-    show 0 + (2 : α) ^ 0 * a 1 ≤ a 1 + 2 * 0
-    rw [OrderedFieldFacts.pow_zero]
-    constructive_linarith
-  | n + 1 => by
-    have ih := csum_le_dsum a ha n
-    have hb := le_blk a ha n
-    rw [dsum_succ]
-    show csum a (n + 1) + (2 : α) ^ (n + 1) * a (2 ^ (n + 1)) ≤ a 1 + 2 * (dsum a n + blk a n)
-    rw [OrderedFieldFacts.pow_succ]
-    have e : (2 : α) ^ n * 2 * a (2 ^ (n + 1)) = 2 * ((2 : α) ^ n * a (2 ^ (n + 1))) := by constructive_ring
-    rw [e]
-    constructive_linarith
+    ∀ n, csum a (n + 1) ≤ a 1 + 2 * dsum a n := fun n =>
+  E.le_of_start_le_of_steps_le (fun n => csum a (n + 1)) (fun n => a 1 + 2 * dsum a n) n
+    (by show 0 + (2 : α) ^ 0 * a 1 ≤ a 1 + 2 * 0; rw [OrderedFieldFacts.pow_zero]; constructive_linarith) fun k _ => by
+      have := le_blk a ha k
+      simp only [dsum_succ, csum]; rw [OrderedFieldFacts.pow_succ (2 : α) k]; constructive_linarith
 
 /-- **The test is the same one rung down.** For shrinking nonnegative terms,
     the dyadic partial sums are bounded iff the condensed sums are. -/

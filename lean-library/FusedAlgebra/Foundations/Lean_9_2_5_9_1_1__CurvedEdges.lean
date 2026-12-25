@@ -8,8 +8,8 @@
   column: each is at most as wide as the widest step, and they stack without overlap up to the curve's total rise. So
   together they fit in one box, widest step × total rise, and finer steps squeeze that box to nothing.
 
-  In moves: each corner is bounded by its own share of the column (carry, read on sums as `rsum_le`), and the shares
-  add up to the whole rise (collapse, read as `rsum_telescope`). No formula for the curve enters, and the steps may be
+  In moves: each corner is bounded by its own share of the column, and the shares add up to the whole rise (carry then
+  collapse, read together as `within_of_start_within_of_steps_within`). No formula for the curve enters, and the steps may be
   uneven. The one setting is the total rise: the curve itself when it rises, steepness times length when only a
   steepness is known, and the sum of the two rises for a rising part minus a rising part.
 
@@ -29,16 +29,14 @@ attribute [local instance] Semiring.natCast Ring.intCast
 
 /-- **A sum stays within the total rise of whatever bounds its steps.** Plain words: if every term is no bigger, up or
     down, than the matching step of a staircase V, the whole sum is no bigger than V's climb. Formal:
-    |c t| ≤ V (t+1) − V t for t < m gives |Σ_{t<m} c t| ≤ V m − V 0. Carry (`rsum_le`) followed by collapse
-    (`rsum_telescope`), both ways; a helper, not a move. -/
+    |c t| ≤ V (t+1) − V t for t < m gives |Σ_{t<m} c t| ≤ V m − V 0. The running sum of c kept in a band that opens by
+    V's climb (`within_of_start_within_of_steps_within`, page 0.3.1); a helper, not a move. -/
 theorem rsum_within_total_rise {c V : Nat → α} {m : Nat}
     (h : ∀ t, t < m → -(V (t + 1) - V t) ≤ c t ∧ c t ≤ V (t + 1) - V t) :
-    -(V m - V 0) ≤ rsum c m ∧ rsum c m ≤ V m - V 0 := by
-  have u := rsum_le c (fun t => V (t + 1) - V t) m fun t ht => (h t ht).2
-  have l := rsum_le (fun t => (-1) * (V (t + 1) - V t)) c m fun t ht => by have := (h t ht).1; constructive_linarith
-  rw [rsum_mul, rsum_telescope] at l
-  rw [rsum_telescope] at u
-  constructor <;> constructive_linarith
+    -(V m - V 0) ≤ rsum c m ∧ rsum c m ≤ V m - V 0 :=
+  within_of_start_within_of_steps_within (rsum c) (fun t => V t - V 0) m
+    (by show -(V 0 - V 0) ≤ (0 : α) ∧ (0 : α) ≤ V 0 - V 0; constructor <;> constructive_linarith)
+    fun t ht => by have := h t ht; simp only [rsum]; constructor <;> constructive_linarith
 
 /-- **Steps all bounded by the same e**: m terms, each within e, add up to within m·e. The staircase V climbs e every
     time (V t = t·e). -/

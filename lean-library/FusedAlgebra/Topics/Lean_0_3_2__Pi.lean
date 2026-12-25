@@ -327,26 +327,12 @@ theorem greg_odd_down (x : α) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m : Nat) :
 /-- so [even sum, odd sum] is a nested interval: every even sum sits below every odd sum -/
 theorem greg_even_le_odd (x : α) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m n : Nat) :
     greg x (2 * m) ≤ greg x (2 * n + 1) := by
-  have up : ∀ a b, a ≤ b → greg x (2 * a) ≤ greg x (2 * b) := by
-    intro a b hab
-    induction b with
-    | zero => rw [Nat.le_zero.mp hab]; exact le_refl
-    | succ b ih =>
-      rcases Nat.lt_or_ge a (b + 1) with h | h
-      · have := ih (Nat.le_of_lt_succ h)
-        have := greg_even_up x h0 h1 b
-        rw [show 2 * (b + 1) = 2 * b + 2 by rw [Nat.mul_succ]]; exact le_trans ‹_› this
-      · rw [Nat.le_antisymm hab h]; exact le_refl
-  have down : ∀ a b, a ≤ b → greg x (2 * b + 1) ≤ greg x (2 * a + 1) := by
-    intro a b hab
-    induction b with
-    | zero => rw [Nat.le_zero.mp hab]; exact le_refl
-    | succ b ih =>
-      rcases Nat.lt_or_ge a (b + 1) with h | h
-      · have := ih (Nat.le_of_lt_succ h)
-        have := greg_odd_down x h0 h1 b
-        rw [show 2 * (b + 1) + 1 = 2 * b + 3 by rw [Nat.mul_succ]]; exact le_trans this ‹_›
-      · rw [Nat.le_antisymm hab h]; exact le_refl
+  have up : ∀ a b, a ≤ b → greg x (2 * a) ≤ greg x (2 * b) := fun _ _ =>
+    CircleOp.E.le_of_le_of_steps_rise (fun k => greg x (2 * k)) fun k => greg_even_up x h0 h1 k
+  have down : ∀ a b, a ≤ b → greg x (2 * b + 1) ≤ greg x (2 * a + 1) := fun _ _ h => by
+    have := CircleOp.E.le_of_le_of_steps_rise (fun k => -greg x (2 * k + 1))
+      (fun k => by have := greg_odd_down x h0 h1 k; show _ ≤ -greg x (2 * k + 3); constructive_linarith) h
+    constructive_linarith
   rcases Nat.lt_or_ge m n with h | h
   · exact le_trans (up m n (Nat.le_of_lt h)) (greg_odd_above x h0 n)
   · exact le_trans (greg_odd_above x h0 m) (down n m h)

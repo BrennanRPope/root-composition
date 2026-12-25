@@ -60,18 +60,14 @@ theorem seriesAt_succ (c : Nat → α) (s : α) (N : Nat) :
 theorem series_succ_close_of_points_close {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1)
     {s t M d : α} (hs : -M ≤ s ∧ s ≤ M) (ht : -M ≤ t ∧ t ≤ M) (hd : -d ≤ s - t ∧ s - t ≤ d) : ∀ N : Nat,
     -(d * expSum M N) ≤ seriesAt c s (N + 1) - seriesAt c t (N + 1) ∧
-      seriesAt c s (N + 1) - seriesAt c t (N + 1) ≤ d * expSum M N
-  | 0 => by
-    show -(d * 0) ≤ (0 + c 0 * 1) - (0 + c 0 * 1) ∧ (0 + c 0 * 1) - (0 + c 0 * 1) ≤ d * 0
-    constructor <;> constructive_linarith
-  | N + 1 => by
-    have ih := series_succ_close_of_points_close hc hs ht hd N
-    rw [seriesAt_succ c s (N + 1), seriesAt_succ c t (N + 1)]
-    have hterm := sign_within (hc (N + 1)) (expTerm_succ_close hs ht hd N)
-    have e : c (N + 1) * expTerm s (N + 1) - c (N + 1) * expTerm t (N + 1) =
-      c (N + 1) * (expTerm s (N + 1) - expTerm t (N + 1)) := by constructive_linarith
-    simp only [expSum]
-    constructor <;> constructive_linarith
+      seriesAt c s (N + 1) - seriesAt c t (N + 1) ≤ d * expSum M N := fun N =>
+  within_of_start_within_of_steps_within (fun N => seriesAt c s (N + 1) - seriesAt c t (N + 1)) (fun N => d * expSum M N) N
+    (by show -(d * 0) ≤ (0 + c 0 * 1) - (0 + c 0 * 1) ∧ (0 + c 0 * 1) - (0 + c 0 * 1) ≤ d * 0
+        constructor <;> constructive_linarith)
+    fun n _ => by
+      have hterm := sign_within (hc (n + 1)) (expTerm_succ_close hs ht hd n)
+      simp only [seriesAt_succ c _ (n + 1), expSum]
+      constructor <;> constructive_linarith
 
 /-- **The series moves slowly**: for s, t in [−M, M] within d, the partial sums of cos (or sin) are within
     d · `expSumCeiling M` (page 9.2.5.4.16). -/
@@ -100,17 +96,13 @@ theorem series_settled {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n
     -(2 * expTerm M K) ≤ seriesAt c s (K + j) - seriesAt c s K ∧
       seriesAt c s (K + j) - seriesAt c s K ≤ 2 * expTerm M K := by
   have hM : 0 ≤ M := by constructive_linarith
-  have key : ∀ j, -(2 * expTerm M K - 2 * expTerm M (K + j)) ≤ seriesAt c s (K + j) - seriesAt c s K ∧
-      seriesAt c s (K + j) - seriesAt c s K ≤ 2 * expTerm M K - 2 * expTerm M (K + j) := by
-    intro j
-    induction j with
-    | zero => rw [Nat.add_zero]; constructor <;> constructive_linarith
-    | succ j ih =>
-      rw [show K + (j + 1) = (K + j) + 1 by constructive_linarith, seriesAt_succ]
-      have hterm := sign_within (hc (K + j)) (expTerm_within hs (K + j))
-      have hh := expTerm_half hM (show expStart M ≤ K + j by constructive_linarith)
+  have := within_of_start_within_of_steps_within (fun j => seriesAt c s (K + j) - seriesAt c s K)
+    (fun j => 2 * expTerm M K - 2 * expTerm M (K + j)) j (by simp only [Nat.add_zero]; constructor <;> constructive_linarith)
+    fun i _ => by
+      have hterm := sign_within (hc (K + i)) (expTerm_within hs (K + i))
+      have hh := expTerm_half hM (show expStart M ≤ K + i by constructive_linarith)
+      simp only [← Nat.add_assoc, seriesAt_succ]
       constructor <;> constructive_linarith
-  have := key j
   have := expTerm_nonneg hM (K + j)
   constructor <;> constructive_linarith
 
@@ -173,13 +165,11 @@ theorem trig_cuts_never_cross (k j : Nat) : trigLo c X k ≤ trigHi c X j := by
 
 /-- Past exp M's start the terms never grow. -/
 theorem expTerm_le_past_start {M : α} (hM : 0 ≤ M) {K : Nat} (hK : expStart M ≤ K) :
-    ∀ d, expTerm M (K + d) ≤ expTerm M K
-  | 0 => OrderedFieldFacts.le_refl
-  | d + 1 => by
-    have ih := expTerm_le_past_start hM hK d
-    have := expTerm_half hM (show expStart M ≤ K + d by constructive_linarith)
-    have := expTerm_nonneg hM (K + d + 1)
-    rw [show K + (d + 1) = (K + d) + 1 by constructive_linarith]; constructive_linarith
+    ∀ d, expTerm M (K + d) ≤ expTerm M K := fun d =>
+  le_of_start_le_of_steps_le (fun d => expTerm M (K + d)) (fun _ => expTerm M K) d OrderedFieldFacts.le_refl fun k _ => by
+    have := expTerm_half hM (show expStart M ≤ K + k by constructive_linarith)
+    have := expTerm_nonneg hM (K + k + 1)
+    simp only [← Nat.add_assoc]; constructive_linarith
 
 /-- For every ε > 0, far enough past exp M's start, twice the term is at most ε. -/
 theorem expTerm_eventually_le {M : α} (hM : 0 ≤ M) (N0 : Nat) {ε : α} (hε : 0 < ε) :

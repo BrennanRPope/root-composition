@@ -321,15 +321,11 @@ theorem pwQ_eq_pow (s : Moves.Fraction) (d : Nat) : pwQ s d = s ^ d := by
 theorem pwQ_nonneg (s : Moves.Fraction) (h0 : 0 ≤ s) : ∀ d, 0 ≤ pwQ s d := fun d => by
   rw [pwQ_eq_pow]; exact OrderedFieldFacts.pow_nonneg h0
 
-theorem pwQ_le_sq (s : Moves.Fraction) (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ d, 2 ≤ d → pwQ s d ≤ s * s
-  | 0, h => by constructive_linarith
-  | 1, h => by constructive_linarith
-  | 2, _ => by show 1 * s * s ≤ s * s; constructive_linarith
-  | d + 3, _ => by
-      have ih := pwQ_le_sq s h0 h1 (d + 2) (by constructive_linarith)
-      have m := OrderedFieldFacts.mul_le_mul_of_nonneg_left h1 (pwQ_nonneg s h0 (d + 2))
-      show pwQ s (d + 2) * s ≤ s * s
-      constructive_linarith
+theorem pwQ_le_sq (s : Moves.Fraction) (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ d, 2 ≤ d → pwQ s d ≤ s * s := fun d h => by
+  obtain ⟨d, rfl⟩ := Nat.le.dest h
+  rw [Nat.add_comm]
+  exact CircleOp.E.le_of_start_le_of_factors_le (fun d => pwQ s (d + 2)) (fun _ => s * s) (fun _ => s) (fun _ => 1) d (pwQ_nonneg s h0 2)
+    (by show 1 * s * s ≤ s * s; constructive_linarith) (fun _ => rfl) (fun _ => (Semiring.mul_one _).symm) (fun _ => h0) (fun _ => h1)
 
 /-- Near the wall (slope 0) a power turn C·s^d with d ≥ 2 climbs so slowly that its undo is steeper than any bound N:
     some s > 0 has N · (C·s^d) < s. -/

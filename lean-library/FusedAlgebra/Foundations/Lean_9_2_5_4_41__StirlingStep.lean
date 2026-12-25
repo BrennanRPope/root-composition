@@ -77,13 +77,8 @@ theorem atSum_two (z : α) : atSum z 2 = 2 * z + 2 * z * (z * z) * 3⁻¹ := by
     show (2 * (1 : α) + 1) = 3 by constructive_ring]
   constructive_linarith
 
-theorem atSum_mono {z : α} (hz : 0 ≤ z) : ∀ m, atSum z 2 ≤ atSum z (m + 2)
-  | 0 => OrderedFieldFacts.le_refl
-  | m + 1 => by
-    have := atSum_mono hz m
-    have := atTerm_nonneg hz (m + 2)
-    show atSum z 2 ≤ atSum z (m + 2) + atTerm z (m + 2)
-    constructive_linarith
+theorem atSum_mono {z : α} (hz : 0 ≤ z) : ∀ m, atSum z 2 ≤ atSum z (m + 2) := fun m => by
+  rw [atSum_eq_rsum, atSum_eq_rsum]; exact rsum_mono _ (atTerm_nonneg hz) (Nat.le_add_left 2 m)
 
 /-- Every term past the first is at most (2z/3)·(z²)ᵏ. -/
 theorem atTerm_succ_le {z : α} (hz : 0 ≤ z) (k : Nat) :

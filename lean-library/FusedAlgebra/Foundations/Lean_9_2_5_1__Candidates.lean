@@ -247,6 +247,9 @@ def boundWithNonnegativeSlope (k : R) : CompositionCompatibleRelation (circK k) 
     compound growth bounds (finance).
     On sums: the dial-0 form for a sum over 0, …, m − 1 is `NonnegPart.rsum_le`, which reads this move through
     `aggregate_zero_range_eq_rsum`; on fractions it is `CircleOp.E.rsum_le`.
+    On an estimate, on fractions (page 0.3.1): a bound that holds at the start and at every step holds at the end,
+    `CircleOp.E.le_of_start_le_of_steps_le` (dial 0, one side), `CircleOp.E.within_of_start_within_of_steps_within`
+    (dial 0, an error bound on both sides) and `CircleOp.E.le_of_start_le_of_factors_le` (dial 1, factor by factor).
     Recipes (special cases kept here, not as moves of their own):
     - A sum under a geometric series: dial 0, step limits c·rᵏ with 0 ≤ r < 1, then the geometric total
       (`CircleOp.E.rsum_geometric`): the first m terms plus the tail c·rᵐ/(1 − r) are at most c/(1 − r). Familiar

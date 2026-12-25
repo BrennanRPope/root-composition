@@ -235,6 +235,22 @@ usually isn't needed: one of these says the step.
 The slope does most of the work. Reading a number off its slope needs a dial that can be divided by, so it fails on dial 0, where
 every slope is 1.
 
+## Estimates: keeping a bound along the way
+
+An estimate that walks along a sum is one picture: the running value walks inside a band, and the band opens at each step by at
+least as much as the value moves. If it starts inside, it ends inside. That is the candidate move yield aggregate bound by
+stepwise bound, so a proof only has to check the start and one step.
+
+| The estimate | Say it with | Example |
+|---|---|---|
+| no step climbs more than the bound does | `le_of_start_le_of_steps_le` (dial 0) | block sums of a falling sequence (page 0.1.6) |
+| every step's error, up or down, is within the bound's step | `within_of_start_within_of_steps_within` (dial 0, both sides) | how far a series moves when its input moves (pages 9.2.5.4.10 and 9.2.5.4.16) |
+| every factor is at most the bound's factor | `le_of_start_le_of_factors_le` (dial 1) | zᵏ/k! is at most zᵏ (page 9.2.5.4.32) |
+| rising at every step | `le_of_le_of_steps_rise` | partial sums of positive terms (page 9.2.5.4.1) |
+
+All four sit beside the sums on page 0.3.1, for fractions. The same readings on bracket numbers, where two sides are equal only
+up to a bracket, are future work.
+
 ## Area and volume
 
 [Page 9.2.5.9.1](9_2_5_9_1__area/README.md) builds area from the operation: the cross term of two composed steps is a

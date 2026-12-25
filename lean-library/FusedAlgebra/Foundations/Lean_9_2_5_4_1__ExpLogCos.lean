@@ -58,14 +58,8 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 
 /-- Terms that never grow are smaller further on. -/
 theorem antitone_of_step (a : Nat → α) (hdec : ∀ i, a (i + 1) ≤ a i) {n m : Nat} (h : n ≤ m) : a m ≤ a n := by
-  induction m with
-  | zero => have : n = 0 := by constructive_linarith
-            subst this; exact OrderedFieldFacts.le_refl
-  | succ m ih =>
-    rcases Nat.lt_or_ge n (m + 1) with h' | h'
-    · exact OrderedFieldFacts.le_trans (hdec m) (ih (by constructive_linarith))
-    · have : n = m + 1 := by constructive_linarith
-      subst this; exact OrderedFieldFacts.le_refl
+  have := CircleOp.E.le_of_le_of_steps_rise (fun k => -a k) (fun k => by have := hdec k; constructive_linarith) h
+  constructive_linarith
 
 end Generic
 
@@ -239,16 +233,9 @@ theorem expTerm_half {x : α} (hx : 0 ≤ x) {k : Nat} (hk : expStart x ≤ k) :
   simp only [expTerm]
   exact half_step (expTerm_nonneg hx k) (ratio_le_half hkpos (by constructive_linarith))
 
-theorem expSum_mono {x : α} (hx : 0 ≤ x) {n m : Nat} (h : n ≤ m) : expSum x n ≤ expSum x m := by
-  induction m with
-  | zero => have : n = 0 := by constructive_linarith
-            subst this; exact OrderedFieldFacts.le_refl
-  | succ m ih =>
-    rcases Nat.lt_or_ge n (m + 1) with h' | h'
-    · have := expTerm_nonneg hx m
-      simp only [expSum]; have := ih (by constructive_linarith); constructive_linarith
-    · have : n = m + 1 := by constructive_linarith
-      subst this; exact OrderedFieldFacts.le_refl
+theorem expSum_mono {x : α} (hx : 0 ≤ x) {n m : Nat} (h : n ≤ m) : expSum x n ≤ expSum x m :=
+  CircleOp.E.le_of_le_of_steps_rise (expSum x) (fun k => by
+    have := expTerm_nonneg hx k; simp only [expSum]; constructive_linarith) h
 
 /-- exp x for x ≥ 0: lower cuts are the partial sums, upper cuts add twice the next term (the rest halves). -/
 def expOfNonneg (x : α) (hx : 0 ≤ x) : Bracket α where
