@@ -1,6 +1,7 @@
 # The whole words that names are built from (docs/NAMING-RULE.md), one a line, in order. tools/names.py reads this list.
 # A name needs a word that isn't here: add it, if it is a whole word that mathematics, physics, computer science or
-# engineering already uses for this, American spelling, no abbreviation and no person's name.
+# engineering already uses for this: American spelling, no person's name, and no abbreviation beyond the ones printed
+# mathematics itself uses (exp, log, sin, cos, tan, gcd, lcm, sqrt).
 a
 about
 above
@@ -106,7 +107,6 @@ blocks
 blowup
 body
 bond
-bool
 boost
 boosts
 border
@@ -244,8 +244,6 @@ corner
 corners
 corrections
 cos
-cosine
-cosines
 cost
 costs
 count
@@ -285,7 +283,6 @@ depends
 depth
 derivative
 descent
-det
 determinant
 detour
 diagonal
@@ -392,7 +389,6 @@ exponential
 exponents
 extends
 extension
-extra
 eye
 face
 faces
@@ -417,7 +413,6 @@ field
 fifteen
 fifth
 fifty
-fig
 fill
 filled
 filling
@@ -515,7 +510,6 @@ goes
 gold
 golden
 good
-gordon
 grade
 graded
 grain
@@ -542,9 +536,7 @@ hands
 happened
 happens
 harmonic
-hartley
 has
-hats
 have
 head
 heads
@@ -691,9 +683,7 @@ loops
 loses
 low
 lower
-machin
 made
-mag
 magic
 main
 makes
@@ -1068,7 +1058,6 @@ signals
 signed
 signs
 sin
-sine
 single
 singlet
 sinh
@@ -1232,7 +1221,6 @@ tracked
 trade
 trades
 trading
-trans
 transfer
 transfers
 transform
@@ -1254,7 +1242,6 @@ trivial
 tropical
 true
 try
-turing
 turn
 turned
 turning

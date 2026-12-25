@@ -6,10 +6,12 @@ docs/proof-index.tsv, by a sentence of whole words; every other fact by spelling
 
 Names from before the rule sit in old_names.txt, one list per package (LISTS below). A name on its list is let through, so
 only names a change adds or renames are held to the rule. The lists only shrink: without --check this script takes out
-every line whose name now follows the rule or is gone, and it never adds one.
+every line whose name now follows the rule or is gone, and it never adds one, except that a renamed name whose variables are
+still old keeps its line under the new name.
 
     python3 tools/names.py                 # take finished names off the lists, then report
     python3 tools/names.py --check         # change nothing; fail on a new name that breaks the rule or a stale list (CI)
+    python3 tools/names.py --check --base REF   # and fail if a list has a line that the git commit REF doesn't have
     python3 tools/names.py --why NAME ...  # what the rule says about these names
     python3 tools/names.py --count         # how many old names are left, by package and kind
 
@@ -19,6 +21,7 @@ words are the best ones or a spelling matches its statement, stays with the revi
 import csv
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,13 +36,13 @@ OPERATION = {"circ", "circK"}                      # the only two short names
 OPENINGS = ("yield_", "view_as_", "is_")           # only a listed move opens like this
 # What a symbol or a written-out expression in a statement is called inside a fact's name.
 SYMBOLS = {r"◯\[": "circK", "◯(?!\\[)|✳": "circ", r"1 \+ k \* ": "slope", r"-1 / k|-\(1 / k\)|-k⁻¹": "wall"}
-ARBITRARY = set("fg")                              # an arbitrary function may keep its letter
 
 IDENT = r"[^\W\d][\w'!?₀-₉]*"
 NAME = rf"(?:«[^»]+»|{IDENT})(?:\.(?:«[^»]+»|{IDENT}))*"
-HEAD = re.compile(r"^[ \t]*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial|unsafe|scoped)\s+)*"
-                  rf"(theorem|lemma|def|abbrev|structure|class inductive|class|inductive)[ \t]+({NAME})", re.M)
-STOP = re.compile(r"^[ \t]*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial|unsafe|scoped)\s+)*"
+BEFORE = (r"^[ \t]*(?:(?:open|set_option)\b[^\n]*?\bin\s+)*(?:@\[[^\]]*\]\s*)*"
+          r"(?:(?:private|protected|noncomputable|partial|unsafe|scoped|local|nonrec)\s+)*")
+HEAD = re.compile(BEFORE + rf"(theorem|lemma|def|abbrev|instance|structure|class inductive|class|inductive)[ \t]+({NAME})", re.M)
+STOP = re.compile(BEFORE +
                   r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|example|namespace|section|end|variable|open|"
                   r"macro|macro_rules|syntax|elab|notation|infix|infixl|infixr|set_option|deriving|#\w+)\b", re.M)
 
@@ -136,7 +139,8 @@ def read(text, side, rel):
         full = name[7:] if name.startswith("_root_.") else (inside + "." if inside else "") + name
         body = text[m.end():stops[si]]
         row = dict(side=side, file=rel, line=text.count("\n", 0, m.start()) + 1, name=name.split(".")[-1], full=full, sig=signature(body))
-        row["kind"] = "fact" if kind in ("theorem", "lemma") else "function" if kind in ("def", "abbrev") else "structure"
+        row["kind"] = ("fact" if kind in ("theorem", "lemma") else "function" if kind in ("def", "abbrev") else
+                       "instance" if kind == "instance" else "structure")
         rows.append(row)
         if kind in ("structure", "class") and "where" in body:
             for f in re.finditer(rf"^[ \t]+\(?((?:{IDENT})(?:[ \t]+{IDENT})*)[ \t]*(?:[({{\[][^\n]*?)?:(?!=)", body.split("where", 1)[1], re.M):
@@ -165,6 +169,7 @@ class Rule:
                 self.listed |= {(r["file"], n.split(".")[-1]) for n in re.split(r"[,;\s]+", r["lean"]) if n}
         self.listed_names = {n for _, n in self.listed}
         import move_counts
+        self.tests = set()      # the repo's own tests, true or false: main() fills it from what it read
         self.moves = {n.split(".")[-1] for m in move_counts.register() for n in m["counted"] + m["defs"]}
 
     def whole(self, part):
@@ -176,6 +181,17 @@ class Rule:
                 return f"'{w}' is not on docs/naming/words.txt"
         return None
 
+    def is_statement(self, t):
+        """Whether an argument's type reads as a statement, so that the argument is a hypothesis."""
+        while t.startswith("(") and t.endswith(")") and "(" not in t[1:-1]:
+            t = t[1:-1].strip()
+        outer = re.sub(r"\{[^{}]*\}|\([^()]*\)", " ", t)
+        if re.search(r"(?<![:<])=(?!>)|≠|≤|≥|<|>|↔|∀|∃|∧|∨|¬|∣|∈|∉", outer):
+            return True
+        head = re.match(NAME, t)
+        last = head.group().split(".")[-1] if head else ""
+        return last in self.tests or bool(re.match(r"Is[A-Z]", last)) or last in ("Even", "Odd", "Perm", "Nodup", "Prime", "Coprime")
+
     def name(self, d):
         """What is wrong with a declaration's own name, or None."""
         n, kind = d["name"], d["kind"]
@@ -185,10 +201,12 @@ class Rule:
             return self.whole(n.replace("_", " "))
         if n.startswith(OPENINGS) and kind != "field":
             return f"opens like a move ({', '.join(OPENINGS)}) but is not on the move list"
-        if kind in ("function", "structure") or kind == "field" and "_" not in n:
+        if kind != "fact" and not (kind == "field" and "_" in n):
             if n in self.pieces and kind != "structure":        # mul, add, inv: Lean's own operation on a new type
                 return None
-            return self.whole(n) if "_" not in n else "a function or structure has no underscores (sumOverRange, not sum_over_range)"
+            if "_" in n:
+                return "a function or structure has no underscores (sumOverRange, not sum_over_range)"
+            return self.case(d) or self.whole(re.sub("^inst(?=[A-Z])", "", n) if kind == "instance" else n)
         parts = [p for p in n.split("_") if p]
         if kind == "field":
             bad = [p for p in parts if p not in self.pieces and self.whole(p)]
@@ -204,6 +222,18 @@ class Rule:
             return f"'{bad[0]}' is neither a piece (docs/naming/pieces.tsv) nor something its statement names"
         return None
 
+    def case(self, d):
+        """Whether a name starts with the wrong case for what it is, as far as its text says."""
+        big = d["name"][0].isupper()
+        if d["kind"] == "structure":
+            return None if big else "a structure starts with a capital"
+        if d["kind"] != "function" or not (r := result(d["sig"])):
+            return None
+        test = bool(re.search(r"(?:^|→\s*)(?:Prop|Type\b.*|Sort\b.*)$", r))
+        if test and not big:
+            return "a test or a type starts with a capital"
+        return "a function starts with a small letter" if big and not test else None
+
     def variables(self, d):
         """What is wrong with the names of its arguments, or None."""
         if d["kind"] == "field":
@@ -211,18 +241,26 @@ class Rule:
         for v, t in binders(d["sig"]):
             if v == "_":
                 continue
-            short = len(re.sub(r"[\d₀-₉'!?]", "", v)) == 1 or re.fullmatch(r"h_?\w{0,2}", v)
-            if short and (is_statement(t) or re.search(r"→\s*Prop$", t)) and v not in ARBITRARY:
-                return f"the hypothesis or test '{v}' needs a word that says what it is"
+            if self.is_statement(t) or re.search(r"→\s*Prop$", t):
+                bad = [p for p in v.split("_") if p and p not in self.pieces and self.whole(p)]
+                if len(re.sub(r"[\d₀-₉'!?]", "", v)) == 1 or bad:
+                    return f"the hypothesis or test '{v}' needs words that say what it is"
             if v == "k" and re.fullmatch(r"Nat|ℕ|Fin .*", t) and not re.search(r"circK\s+k\b|◯\[k\]", d["sig"]):
                 return "'k' is the dial; call a count i, j or n"
         return None
 
 
-def is_statement(t):
-    """Whether an argument's type reads as a statement (so the argument is a hypothesis)."""
-    outer = re.sub(r"\{[^{}]*\}|\([^()]*\)", " ", t)
-    return bool(re.search(r"(?<![:<])=(?!>)|≠|≤|≥|<|>|↔|∀|∃|∧|∨|¬|∣|∈|∉", outer)) or bool(re.match(r"\s*[¬∀∃]", t))
+def result(sig):
+    """The type after the colon of a function's signature, or None if it gives none."""
+    depth = 0
+    for i, c in enumerate(sig):
+        if c in "({⦃[":
+            depth += 1
+        elif c in ")}⦄]":
+            depth -= 1
+        elif c == ":" and depth == 0:
+            return " ".join(sig[i + 1:].split())
+    return None
 
 
 def statement_names(d):
@@ -249,17 +287,25 @@ def findings(rule, rows):
     return out
 
 
+def tests(rows):
+    """The last part of every name in the packages that stands for a statement: a definition or a structure into Prop."""
+    return {d["name"] for d in rows if d["kind"] in ("function", "structure") and re.search(r"(?:^|→\s*)Prop$", result(d["sig"]) or "")}
+
+
 HEADER = """# Names from before the naming rule (docs/NAMING-RULE.md), and what in them is still old: the name, the variables or both.
 # This list only shrinks. tools/names.py takes a line out once its name follows the rule; nothing adds one.
 """
 
 
+def rename_table():
+    with open(os.path.join(NAMING, "renames.tsv"), encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
 def renames(rows):
     """What is wrong with docs/naming/renames.tsv, the one list of old and new names."""
     here = {(d["side"], d["full"]) for d in rows}
-    bad = []
-    with open(os.path.join(NAMING, "renames.tsv"), encoding="utf-8", newline="") as f:
-        table = list(csv.DictReader(f, delimiter="\t"))
+    bad, table = [], rename_table()
     later = {(r["package"], r["old"]) for r in table}
     for r in table:
         if (r["package"], r["new"]) not in here | later:
@@ -269,20 +315,43 @@ def renames(rows):
     return bad
 
 
+def parse(text):
+    """An old-name list as {full name: {'name', 'variables'}}."""
+    return {ln.split()[0]: set(ln.split()[1].split("+")) for ln in text.splitlines() if ln.strip() and not ln.startswith("#")}
+
+
 def load(side):
     path = os.path.join(ROOT, LISTS[side][1])
-    old = {}
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            for ln in f:
-                if ln.strip() and not ln.startswith("#"):
-                    full, what = ln.split()
-                    old[full] = set(what.split("+"))
-    return old
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return parse(f.read())
+
+
+def carry(old, side):
+    """The list with every renamed name also under its new name, so that old variables stay let through after a rename."""
+    out = {k: set(v) for k, v in old.items()}
+    for r in rename_table():
+        if r["package"] == side and r["old"] in out:
+            out.setdefault(r["new"], set()).update(out[r["old"]])
+    return out
+
+
+def grown(ref):
+    """Lines of the old-name lists that the git commit ref doesn't have: names put on a list by hand."""
+    bad = []
+    for side, (_, rel) in LISTS.items():
+        shown = subprocess.run(["git", "show", f"{ref}:{rel}"], cwd=ROOT, capture_output=True, text=True)
+        if shown.returncode:        # ref is from before the lists
+            continue
+        base = carry(parse(shown.stdout), side)
+        bad += [f"{rel}: {full} was not on this list before" for full, parts in load(side).items() if parts - base.get(full, set())]
+    return bad
 
 
 def main():
     rule, rows = Rule(), declarations()
+    rule.tests = tests(rows)
     if "--why" in sys.argv:
         for n in sys.argv[sys.argv.index("--why") + 1:]:
             for d in (d for d in rows if d["full"] == n or d["name"] == n):
@@ -290,14 +359,17 @@ def main():
                 print(f"{d['file']}:{d['line']} {d['full']} ({d['kind']}): " + ("; ".join(why) or "follows the rule"))
         return 0
     found, bad, stale = findings(rule, rows), renames(rows), 0
+    if "--base" in sys.argv:
+        bad += grown(sys.argv[sys.argv.index("--base") + 1])
     left = {}
     for side, (_, rel) in LISTS.items():
         old = load(side)
         now = {full: set(v) for (s, full), v in found.items() if s == side}
-        keep = {full: old[full] & now.get(full, set()) for full in old}
+        let = old if "--check" in sys.argv else carry(old, side)
+        keep = {full: let[full] & now.get(full, set()) for full in let}
         keep = {k: v for k, v in keep.items() if v}
         for full, parts in now.items():
-            for part in sorted(parts - old.get(full, set())):
+            for part in sorted(parts - let.get(full, set())):
                 why, d = found[side, full][part]
                 bad.append(f"{d['file']}:{d['line']} {full}: {why}")
         if keep != old:
