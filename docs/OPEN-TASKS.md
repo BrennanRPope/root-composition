@@ -60,7 +60,7 @@ Each would be unblocked once one claim it uses is proved. Proving that one first
 - **C81** waits on **C80**: Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no shared clock forces loop turns) and to renaming cells; smoothness and second order hold far above the cell; 4D follows from complex values (C82); fairness to sliding points holds exactly at first order on any grid, and fully only as the grid refines.
 - **C131** waits on **C130**: Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying size and zero divisors) and 7 parts has none; the operation's unit shell closes into a sphere only in 1, 2, 4 and 8 parts, the Hopf reading loses a frame's own zero of turn, and lowering k loses no dimension: gaining and losing dimensions hold in form, not derived.
 
-## 3. Open pages: 274 pages with a named gap
+## 3. Open pages: 276 pages with a named gap
 
 Each page marked O on the [tree](TREE.md) says what is missing near its top. Anyone may pick one up.
 
@@ -131,7 +131,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 3: 28 open pages</summary>
+<details><summary>Branch 3: 29 open pages</summary>
 
 - [3.1.10](../topics/3__quantum/3_1__why-i/3_1_10__bridge-paper/README.md) Why quantum needs i, and a small bridge toward gravity (Nov 28, 2026)
 - [3.1.11](../topics/3__quantum/3_1__why-i/3_1_11__unimodular/README.md) Unimodular gravity and why quantum needs i (Nov 28, 2026)
@@ -157,6 +157,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 - [3.3.3.1](../topics/3__quantum/3_3_3__entanglement/3_3_3_1__no-sync-threads/README.md) Why long threads can't sync: axiom 4's no-sync part follows from its thread part plus 3D space and one light cone (axiom 4 since retired)
 - [3.3.3.2](../topics/3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products/README.md) Why meetings leave threads and reading one end settles both: axiom 4's last two parts from axioms 6 and 7, which retired axiom 4
 - [3.3.3.3.1](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/3_3_3_3_1__algebraic-joint/README.md) No tear at the wall in pure algebra: independent of the operation, untouched by frames and charts, replaced by 'the joint is built by adding and multiplying'
+- [3.3.3.4](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/README.md) Swap the reads: writing the two readings of one entangled pair in the other order keeps the odds but must change values, so a fixed append-only log past 2 has a write order nobody can read
 - [3.4.1](../topics/3__quantum/3_4_1__quantum-to-classical/README.md) How quantum paths add up to everyday laws, and path sums as database aggregates
 - [3.4.2](../topics/3__quantum/3_4_2__quantum-action/README.md) Quantum action: what action really is, seen through our shapes, dials and swap rule
 - [3.4.2.1](../topics/3__quantum/3_4_2__quantum-action/3_4_2_1__cut-independence/README.md) Cut-independence from the swap rule's q weights (Nov 26 2026)
@@ -164,7 +165,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 4: 136 open pages</summary>
+<details><summary>Branch 4: 137 open pages</summary>
 
 - [4.2.3](../topics/4__gravity/4_2_3__curved-space/README.md) Curved space from the theory: counting and the river
 - [4.2.4](../topics/4__gravity/4_2_4__gravity-from-theory/README.md) Gravity from the theory: frame dragging and the inverse-square law (Nov 25, 2026)
@@ -300,6 +301,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 - [4.5.4.1](../topics/4__gravity/4_5_4__holographic-entropy-cube/4_5_4_1__fuzzy-monogamy/README.md) Fuzzy monogamy: a soft minimal cut still obeys monogamy of mutual information (Dec 17, 2026)
 - [4.5.5](../topics/4__gravity/4_5_5__spin-networks/README.md) Penrose's spin networks: from angles to distances
 - [4.5.5.1](../topics/4__gravity/4_5_5__spin-networks/4_5_5_1__one-dial/README.md) Why only one complex dial?
+- [4.5.6](../topics/4__gravity/4_5_6__shared-records/README.md) Shared records as a distance: entries two logs share obey the triangle rule, and on one history of meetings ties and counting read the same space, flat or growing
 - [4.6.1](../topics/4__gravity/4_6_1__warp-bubble/README.md) Warp bubbles, wormholes and artificial gravity through the circle operation (Nov 25–26, 2026)
 - [4.6.2](../topics/4__gravity/4_6_2__klein-universe/README.md) Is space itself shaped like a Klein bottle, or twisted at all?
 

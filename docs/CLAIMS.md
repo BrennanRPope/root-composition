@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters. Each row car
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 9 at 0 (foundation), 33 at 1 (restates), 104 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 105 scores hinge on open work; each says how in its entry below.
+By importance: 9 at 0 (foundation), 33 at 1 (restates), 105 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 105 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -42,12 +42,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 71 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 72 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 112 known results read through the operation, 6 not found in print, 12 unsure. 76 are bounds. Write-ups: 140 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 113 known results read through the operation, 6 not found in print, 12 unsure. 77 are bounds. Write-ups: 141 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -114,6 +114,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | Id | Rung | Importance | Write-up | Novelty | Claim | Uses |
 |---|---|---|---|---|---|---|
 | C111 | theorem | 2 | ready | reframing, bound | No tear at the wall, C108's one reading, is independent of the operation, no frame or chart moves the wall, and it can … | C02, C04, C104, C108 |
+| C149 | theorem | 2 | ready | reframing, bound | A deterministic append-only log whose score passes Bell's 2 must write different values in some runs when two … | C71 |
 | C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on … | – |
 | C15 | checked result | 2 | ready | reframing | One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k = −i and Kac's telegraph walk … | C02 |
 | C95 | checked result | 2 | ready | reframing, bound | Given that meetings leave threads that outlive them (axiom 4, retired, C98), any share of threads that sync ends 3D at … | C73, C82, C93 |
@@ -455,6 +456,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
 - **C71** With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on 3.3.3 as fixed ±1 … ([3.3.3-W](../topics/3__quantum/3_3_3__entanglement/README.md))
 - **C73** A long thread that syncs or trades like a short one sends messages faster than neighbour sync and reshapes the sync field (gravity) around … ([3.3.3-W](../topics/3__quantum/3_3_3__entanglement/README.md))
 - **C132** Read moves between neighbouring records as turns between their frames (axiom 2's own zeros, multiplied by axiom 6): then (ab)c = a(bc) … ([0.4.4.4.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/0_4_4_4_1__dirac-steps/README.md))
+- **C149** A deterministic append-only log whose score passes Bell's 2 must write different values in some runs when two far-apart readings of one … ([3.3.3.4-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/README.md))
 
 ## Theorems
 
@@ -1177,6 +1179,17 @@ Meetings lose nothing (core result 2.15; axiom 7c until Dec 18, 2026): with 2.13
 - **Importance 1 (restates):** Base 1 (restates: 7c as a consequence of 2.13's meeting, so the last part of axiom 7 becomes a theorem; it explains nothing beyond the operation itself). *Hinges on:* Moved from the axioms to core result 2.15 Dec 18, 2026, approved by the maintainer. Leans on 2.13's reading of a meeting, now the one assumption where axiom 7 was.
 - **Uses:** C146
 - **Sources and notes:** The inclusions of a coproduct are one to one; an idempotent one-to-one map is the identity; −1/k is the absorbing element of (R, ∘ₖ). Ours: 7c as a consequence of 2.13's meeting, the side corners as what tells a pair from its flip, the size map and the count's absorbing value kept as bounds, in core Lean, choice-free.
+
+### C149 · theorem · reframing · bound
+
+A deterministic append-only log whose score passes Bell's 2 must write different values in some runs when two far-apart readings of one pair are written in the other order: at score s at least a share (s − 2)/8 of the values change, averaged over the four setting pairs, and that share is reached; so such a log has a write order that the odds never show.
+
+- **Page:** [3.3.3.4-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/README.md) Swap the reads: writing the two readings of one entangled pair in the other order keeps the odds but must change values, so a fixed append-only log past 2 has a write order nobody can read (write-up ready)
+- **Lean:** `SwapTheReads.order_free_values_are_local`, `SwapTheReads.order_free_run_is_two`, `SwapTheReads.sum_le_two_add_twice_changes`, `SwapTheReads.changes_needed`, `SwapTheReads.past_two_some_run_changes`, `SwapTheReads.forty_runs_reach`, `SwapTheReads.forty_runs_changes`, `SwapTheReads.forty_runs_same_table`, `SwapTheReads.forty_runs_no_signal`, `SwapTheReads.above_two_reads_the_far_setting`, `SwapTheReads.seen_values_kept_by_a_meeting_stay_within_two`
+- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: it says exactly what a deterministic log must give up to carry an entangled pair).
+- **Uses:** C71
+- **Sources and notes:** Gisin 2010 (arXiv:1002.1390) and Blood 2010; Hardy 1992; Pironio 2003 (√2 − 1 bits on average); Valentini 2002 (a known hidden start signals). Ours: the exact share of values, for the writer of a log, in core Lean, choice-free. Assumes one value per reading fixed by the log so far, settings that enter only with their own reading, and an earlier log that doesn't depend on them; locality is not assumed.
 
 ### C71 · theorem · known · bound
 

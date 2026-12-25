@@ -160,6 +160,7 @@ code	status	path	title	also_at	fit
 3.3.3.2	O	topics/3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products	Why meetings leave threads and reading one end settles both: axiom 4's last two parts from axioms 6 and 7, which retired axiom 4		
 3.3.3.3	W	topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced	Is the product forced? Axiom 7 from the operation plus two readings: linearity and no order between cells		
 3.3.3.3.1	O	topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/3_3_3_3_1__algebraic-joint	No tear at the wall in pure algebra: independent of the operation, untouched by frames and charts, replaced by 'the joint is built by adding and multiplying'		
+3.3.3.4	O	topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads	Swap the reads: writing the two readings of one entangled pair in the other order keeps the odds but must change values, so a fixed append-only log past 2 has a write order nobody can read	4.4.26	
 3.4.1	O	topics/3__quantum/3_4_1__quantum-to-classical	How quantum paths add up to everyday laws, and path sums as database aggregates		
 3.4.2	O	topics/3__quantum/3_4_2__quantum-action	Quantum action: what action really is, seen through our shapes, dials and swap rule		
 3.4.2.1	O	topics/3__quantum/3_4_2__quantum-action/3_4_2_1__cut-independence	Cut-independence from the swap rule's q weights (Nov 26 2026)		
@@ -340,6 +341,7 @@ code	status	path	title	also_at	fit
 4.5.4.1	O	topics/4__gravity/4_5_4__holographic-entropy-cube/4_5_4_1__fuzzy-monogamy	Fuzzy monogamy: a soft minimal cut still obeys monogamy of mutual information (Dec 17, 2026)		
 4.5.5	O	topics/4__gravity/4_5_5__spin-networks	Penrose's spin networks: from angles to distances	3.3	
 4.5.5.1	O	topics/4__gravity/4_5_5__spin-networks/4_5_5_1__one-dial	Why only one complex dial?		
+4.5.6	O	topics/4__gravity/4_5_6__shared-records	Shared records as a distance: entries two logs share obey the triangle rule, and on one history of meetings ties and counting read the same space, flat or growing	3.3	
 4.6.1	O	topics/4__gravity/4_6_1__warp-bubble	Warp bubbles, wormholes and artificial gravity through the circle operation (Nov 25–26, 2026)		
 4.6.2	O	topics/4__gravity/4_6_2__klein-universe	Is space itself shaped like a Klein bottle, or twisted at all?		
 5.1.1	S	topics/5__fields/5_1_1__electromagnetism	Electromagnetism through the circle operation (Nov 25, 2026)		

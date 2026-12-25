@@ -7,12 +7,17 @@
 > entropy of a stretch of cells. See [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).
 
 **Dec 25, 2026.** The order of events and a count of them give a spacetime ([4.4.32](../4_4__time-study/4_4_32__fair-grid/README.md)).
-This page looks for the same spacetime from the quantum side, from what places share. **Entries two logs share give a true
-distance, proved in Lean. Entanglement gives one too, and on one history of meetings the two agree: half the tie of the
-stretch between two places is the time back to where their pasts first touch, and counting that shared past gives the same
-space. Both read the expansion of a growing universe, and so its curvature. The agreement needs strands that move at light speed, and
-on the grid that is fair to every observer they can't.** Most parts are known; putting the two readings on one history, births
-included, is ours as far as we found.
+This page looks for the same spacetime from the quantum side, from what places share. **Yes, in two ways.**
+
+- **Copied entries** (what both logs hold) give a true distance. This one is proved in Lean.
+- **Entanglement** gives one too: half the tie of the stretch between two places is the time back to where their pasts first
+  touch. Its triangle rule is a known entropy inequality, and the time reading is checked by computer, not proved.
+- **On one history of meetings the two agree,** exactly in flat space and closely in a growing one, where both read back the
+  expansion that was put in, and so the curvature.
+- **The miss:** the agreement needs strands that move at light speed, and on the grid that is fair to every observer they
+  can't.
+
+Most parts are known; putting the two readings on one history, births included, is ours as far as we found.
 
 Checked: 11 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about 15 seconds). Lean, free of choice and
 of real numbers: [`Lean_4_5_6__SharedRecords.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_4_5_6__SharedRecords.lean).
