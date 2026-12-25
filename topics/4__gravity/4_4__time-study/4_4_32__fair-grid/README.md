@@ -13,7 +13,7 @@
 scale (both known). The hard part has been a set of events that is fair to every observer. This page tests a whole-number grid
 for that job, asks whether the self-writing log still runs on it, and recovers curvature from order and counts alone. Checks:
 [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **19 of 19 pass** in about 20 s (numpy only). Pictures:
-[`figures.py`](figures.py). A first Lean draft, **not yet compiled**, is in [`lean/`](lean/Lean_4_4_32__FairGrid.lean).
+[`figures.py`](figures.py). The whole-number facts under the argument are proved in [`lean/`](lean/Lean_4_4_32__FairGrid.lean).
 
 ## The answer first
 
@@ -158,10 +158,11 @@ that way.
    extra or missing events to the energy written there. Without that rule this is geometry, not gravity.
 2. **Light.** Three openings: let the light values live on the light rays instead of on the events; let the reach of the rule grow with the
    wave, and count what that costs; or find a rule in which the pick of rest frame can't be seen.
+   [4.4.33](../4_4_33__strands-and-frames/README.md) follows this up: near-light signals can be had, and finitely many strands always bring a rest frame, but it can be a local one.
 3. **Patterns that never repeat.** They escape the limit of step 3. Do they carry waves better?
 4. **The size of the miss in 3 + 1.** Averaged over the grid's frames, F5 suggests that the squared miss grows more slowly than the volume. That
    would go against a 2014 conjecture that nothing does better than random events in 3 + 1. It is a number to prove, not a proof.
-5. **Lean.** Compile the draft, then write the descent of F3 as an induction.
+5. **Lean.** Write the descent of F3 as an induction.
 
 ## Assumptions
 
@@ -214,4 +215,4 @@ building on the bold rows should read it first.
 - [`fairgrid.py`](fairgrid.py): the grids, boosts, counting, the whole-number curved events and the two curvature readings.
 - [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json): F1 to F7 (fairness), W1 to W5 (waves), C1 to C7 (curvature).
 - [`figures.py`](figures.py) → [`figures/`](figures/): fg1 to fg6, drawn with Pillow.
-- [`lean/Lean_4_4_32__FairGrid.lean`](lean/Lean_4_4_32__FairGrid.lean): first draft, not yet compiled.
+- [`lean/Lean_4_4_32__FairGrid.lean`](lean/Lean_4_4_32__FairGrid.lean): the golden boost, the remainders behind F3 and the four corners, in core Lean.

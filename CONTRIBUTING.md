@@ -314,6 +314,9 @@ A topic is one question, with its answer and its evidence, in one folder.
    from figure_save import save_small
    ```
 
+   A script that does without matplotlib can draw with [tools/draw_small.py](tools/draw_small.py), which needs only Pillow and
+   whose canvas the same saver takes.
+
    Don't copy the saver into a script; the check below fails on a copy. An older script that still calls
    `savefig` straight to a PNG moves onto the saver when it is next changed.
 

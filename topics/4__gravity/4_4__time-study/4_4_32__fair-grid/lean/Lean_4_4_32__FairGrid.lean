@@ -2,11 +2,10 @@
   4.4.32 A whole-number grid fair to every observer
   =================================================
 
-  FIRST DRAFT, NOT YET COMPILED: written on a machine without Lean. Listed in tools/topic_lean_known.tsv until it is.
   Companion: the README.md one folder up and its checks.py (F1, F3, W1). Core Lean only (no mathlib), no `sorry`, no
   real numbers, no choice, no new axiom.
 
-  What is stated: the whole-number facts the page's argument stands on.
+  What is proved: the whole-number facts the page's argument stands on.
     1. The golden step size a² + ab − b² is kept by multiplying by φ² and flips sign under φ.
     2. If 3t² = x² + y², every entry but t is divisible by 3; if 7t² = x² + y² + z², every entry is even. Repeating
        this for ever is what rules out a step on a light ray (the descent itself is not written here yet).
