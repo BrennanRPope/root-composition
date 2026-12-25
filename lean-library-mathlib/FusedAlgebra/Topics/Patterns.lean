@@ -22,11 +22,11 @@ determinant is `Q = 1 + k * a + q * a ^ 2`, so the `n`-fold sum is governed by t
 * `cassini`: Cassini's identity `U (n + 1) ^ 2 - U n * U (n + 2) = Q ^ n`, the determinant of `n`
   steps.
 * `wall_absorbs`: a wall is where the determinant vanishes.
-* `iter_multAdd`: at mult-add's point `(1, 0)` the counting pair is `(mpow a n, 1)`.
+* `iter_circ`: at the circle operation's point `(1, 0)` the counting pair is `(mpow a n, 1)`.
 * `lucas_fib`, `golden_law_fib`, `golden_cassini`: Fibonacci is the Lucas sequence with `P = 1`,
   `Q = -1`, the operation at `(k, q) = (-1, -1)` adding `1` to itself.
 * `disc_square_or_ge_five`, `no_integer_five_cycle`: the golden ratio appears only through `5`.
-* `one_add_mfib`: the mult-add Fibonacci sequence has Fibonacci exponents.
+* `one_add_mfib`: the circle Fibonacci sequence has Fibonacci exponents.
 
 The facts about Lucas sequences are Lucas's (1878). Mathlib has the Fibonacci numbers (`Nat.fib`)
 but no general Lucas sequence `U n (P, Q)`, so `lucas` is defined here.
@@ -36,7 +36,7 @@ but no general Lucas sequence `U n (P, Q)`, so `lucas` is defined here.
 
 namespace Patterns
 
-open MultAdd Matrix
+open CircleOp Matrix
 
 /-! ### One step of any law, as a pair -/
 
@@ -65,10 +65,10 @@ theorem step_num (k q a x y : R) : (step k q a (x, y)).1 = x + a * y + k * x * a
 theorem step_den (k q a x y : R) : (step k q a (x, y)).2 = y - q * x * a := by
   simp only [step]; ring
 
-/-- With `y = 1` the step is exactly the operation: numerator `wAdd k x a`, denominator
+/-- With `y = 1` the step is exactly the operation: numerator `circK k x a`, denominator
 `1 - q * x * a`. -/
-theorem step_is_law (k q a x : R) : step k q a (x, 1) = (wAdd k x a, 1 - q * x * a) :=
-  Prod.ext (by simp only [step, wAdd_def]; ring) (by simp only [step]; ring)
+theorem step_is_law (k q a x : R) : step k q a (x, 1) = (circK k x a, 1 - q * x * a) :=
+  Prod.ext (by simp only [step, circK_def]; ring) (by simp only [step]; ring)
 
 /-- `n` copies of `a`, as a pair, starting from `0 = (0, 1)`. -/
 def iter (k q a : R) (n : ℕ) : R × R := (step k q a)^[n] (0, 1)
@@ -164,25 +164,25 @@ the two golden quadratics: `U 5 = (P ^ 2 - P - 1) * (P ^ 2 + P - 1)`. -/
 theorem lucas_five_golden (P : R) : lucas P 1 5 = (P ^ 2 - P - 1) * (P ^ 2 + P - 1) := by
   rw [lucas_five]; ring
 
-/-! ### Mult-add and the Fibonacci law are two points of the same picture -/
+/-! ### The circle operation and the Fibonacci law are two points of the same picture -/
 
-/-- Mult-add, `(k, q) = (1, 0)`: the denominator is always `1`,
+/-- The circle operation, `(k, q) = (1, 0)`: the denominator is always `1`,
 `U (n + 1) - (1 + a) * U n = 1`. -/
-theorem multAdd_den_one (a : R) (n : ℕ) :
+theorem circ_denominator_one (a : R) (n : ℕ) :
     lucas (2 + a) (1 + a) (n + 1) - (1 + a) * lucas (2 + a) (1 + a) n = 1 := by
   induction n with
   | zero => simp
   | succ n ih => rw [lucas_succ_succ]; linear_combination ih
 
-/-- Mult-add's counting pair is `(mpow a n, 1)`, that is `((1 + a) ^ n - 1, 1)`. -/
-theorem iter_multAdd (a : R) (n : ℕ) : iter 1 0 a n = (mpow a n, 1) := by
+/-- The circle operation's counting pair is `(mpow a n, 1)`, that is `((1 + a) ^ n - 1, 1)`. -/
+theorem iter_circ (a : R) (n : ℕ) : iter 1 0 a n = (mpow a n, 1) := by
   induction n with
   | zero => rfl
-  | succ n ih => rw [iter_succ, ih, step_is_law, wAdd_one, mpow_succ]; simp
+  | succ n ih => rw [iter_succ, ih, step_is_law, circK_one, mpow_succ]; simp
 
-/-- Mult-add's counting pair has denominator `1`. -/
-theorem multAdd_iter (a : R) (n : ℕ) : (iter 1 0 a (n + 1)).2 = 1 := by
-  rw [iter_multAdd]
+/-- The circle operation's counting pair has denominator `1`. -/
+theorem circ_iterate_denominator_one (a : R) (n : ℕ) : (iter 1 0 a (n + 1)).2 = 1 := by
+  rw [iter_circ]
 
 /-- The Fibonacci law `(k, q) = (-1, -1)`: adding `1` is the Fibonacci step
 `(x, y) ↦ (y, x + y)`. -/
@@ -194,9 +194,9 @@ theorem ladder_is_step (p : ℤ × ℤ) : SimpleLaws.ladderStep p = step 1 (-1) 
   simp [SimpleLaws.ladderStep, step, one_add_one_eq_two]
 
 /-- Mirror: flipping the sign of every value takes the operation at `(k, q)` to the operation at `(-k, q)`.
-This is `MultAdd.wAdd_neg_neg`. -/
-theorem mirror_num (k a b : R) : -wAdd k (-a) (-b) = wAdd (-k) a b := by
-  rw [wAdd_neg_neg, neg_neg]
+This is `CircleOp.circK_neg_neg`. -/
+theorem mirror_num (k a b : R) : -circK k (-a) (-b) = circK (-k) a b := by
+  rw [circK_neg_neg, neg_neg]
 
 theorem mirror_den (q a b : R) : 1 - q * -a * -b = 1 - q * a * b := by ring
 
@@ -263,13 +263,13 @@ theorem no_integer_five_cycle (P : ℤ) : lucas P 1 5 ≠ 0 := by
   generalize 2 * d ^ 2 - 2 * d - 2 * P * d + P = t
   lia
 
-/-! ### Fibonacci inside mult-add itself -/
+/-! ### Fibonacci inside the circle operation itself -/
 
 section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The mult-add Fibonacci sequence: `x (n + 2) = x (n + 1) ✳ x n`. -/
+/-- The circle Fibonacci sequence: `x (n + 2) = x (n + 1) ✳ x n`. -/
 def mfib (x₀ x₁ : R) : ℕ → R
   | 0 => x₀
   | 1 => x₁
@@ -288,13 +288,13 @@ theorem one_add_mfib (x₀ x₁ : R) (n : ℕ) :
     1 + mfib x₀ x₁ (n + 1) = (1 + x₀) ^ Nat.fib n * (1 + x₁) ^ Nat.fib (n + 1) := by
   induction n using Nat.twoStepInduction with
   | zero => simp
-  | one => rw [mfib_succ_succ, one_add_multAdd]; simp [mul_comm]
+  | one => rw [mfib_succ_succ, one_add_circ]; simp [mul_comm]
   | more n ih₁ ih₂ =>
     have e : Nat.fib (n + 2 + 1) = Nat.fib (n + 1) + Nat.fib (n + 2) := Nat.fib_add_two
-    rw [mfib_succ_succ, one_add_multAdd, ih₂, ih₁, e, Nat.fib_add_two (n := n)]
+    rw [mfib_succ_succ, one_add_circ, ih₂, ih₁, e, Nat.fib_add_two (n := n)]
     ring
 
-/-- From `1, 1`: the mult-add Fibonacci numbers are `2 ^ F n - 1`
+/-- From `1, 1`: the circle Fibonacci numbers are `2 ^ F n - 1`
 (`1, 1, 3, 7, 31, 255, 8191, …`), stated as `1 + x (n + 1) = (1 + 1) ^ F (n + 2)` in any
 commutative semiring. -/
 theorem mfib_one_one (n : ℕ) : 1 + mfib (1 : R) 1 (n + 1) = (1 + 1) ^ Nat.fib (n + 2) := by

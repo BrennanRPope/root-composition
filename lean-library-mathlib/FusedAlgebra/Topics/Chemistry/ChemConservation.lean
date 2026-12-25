@@ -11,8 +11,8 @@ exactly: the border, a flat triangle, `lavoisier`); `c < 1` is a bound state (`b
 `c > 1` is a free pair in motion (`free_heavier`).
 
 **Charge.** Charges add, and the fugacity `z ^ Q` multiplies (`pow_add`), so its excess
-`z ^ Q - 1` mult-adds (`fugacity_multAdd`). Every additive conservation law is the log of a
-mult-add lift.
+`z ^ Q - 1` composes (`fugacity_circ`). Every additive conservation law is the log of a
+the circle operation lift.
 
 `circle_closed` is the Brahmagupta–Fibonacci identity on the unit circle: in mathlib,
 multiplicativity of `Complex.normSq` (`map_mul`), or closure of `Circle` under multiplication.
@@ -25,7 +25,7 @@ inequalities in any linearly ordered commutative ring.
 
 namespace ChemConservation
 
-open MultAdd
+open CircleOp
 
 variable {R : Type*}
 
@@ -51,7 +51,7 @@ theorem binding_exact (m1 m2 c B : R) (h : (m1 + m2 - B) ^ 2 = mass2 m1 m2 c) :
   unfold mass2 at h
   linear_combination -h
 
-/-- The cosine law reads as a weighted mult-add in the masses' squares: with `a = m₁ ^ 2`,
+/-- The cosine law reads as a weighted circle operation in the masses' squares: with `a = m₁ ^ 2`,
 `b = m₂ ^ 2` and the corner taken through `√(a * b) = m₁ * m₂`, the extra piece beyond plain
 addition is `2 * c * (m₁ * m₂)`. At `c = 1` it is the perfect square. -/
 theorem cosine_extra (m1 m2 c : R) : mass2 m1 m2 c - (m1 ^ 2 + m2 ^ 2) = 2 * c * (m1 * m2) := by
@@ -64,12 +64,12 @@ theorem small_angle (m1 m2 s : R) : (m1 + m2) ^ 2 - mass2 m1 m2 (1 - s) = m1 * m
 
 /-! ### Charge: additive charges, multiplicative fugacities -/
 
-/-- The excess `z ^ Q - 1` of the fugacity mult-adds as charges add. -/
-theorem fugacity_multAdd (z : R) (Q1 Q2 : ℕ) :
+/-- The excess `z ^ Q - 1` of the fugacity composes as charges add. -/
+theorem fugacity_circ (z : R) (Q1 Q2 : ℕ) :
     z ^ (Q1 + Q2) - 1 = (z ^ Q1 - 1) ✳ (z ^ Q2 - 1) := by
-  rw [pow_add]; unfold multAdd; ring
+  rw [pow_add]; unfold circ; ring
 
-/-- A neutral system (charge `0`) has fugacity `1`: excess `0`, mult-add's identity. -/
+/-- A neutral system (charge `0`) has fugacity `1`: excess `0`, the circle operation's identity. -/
 theorem neutral_identity (z : R) : z ^ 0 - 1 = 0 := by simp
 
 /-- Rotation (the phase `e ^ (i * Q * φ)`) in coordinates: if both factors lie on the unit

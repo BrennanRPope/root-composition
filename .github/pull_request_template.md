@@ -42,6 +42,7 @@
 - [ ] INDEX.md updated if a topic or page was added
 - [ ] VERSION not changed
 - [ ] No theorem removed or weakened, or each one is explained above
+- [ ] No change to a workflow, a check, its list of exceptions or docs/REVIEW.md, or each one is named above
 - [ ] If an AI assistant wrote part of this, the parts are named above
 
 By opening this pull request, I agree that the code is contributed under the Apache License 2.0 and everything else under CC BY 4.0, as described in [CONTRIBUTING.md](https://github.com/BrennanRPope/root-composition/blob/main/CONTRIBUTING.md#licensing-of-contributions).

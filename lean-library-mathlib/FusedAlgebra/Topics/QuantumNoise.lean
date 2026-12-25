@@ -3,9 +3,10 @@ module
 public import FusedAlgebra.Basic
 
 /-!
-# Quantum noise through the mult-add cube
+# Quantum noise through the circle operation cube
 
-The noise channels of a qubit compose by weighted mult-add `wAdd k a b = a + b + k * a * b`:
+The noise channels of a qubit compose by the weighted circle operation
+`circK k a b = a + b + k * a * b`:
 
 * `k = -1`: amplitude damping (T1 decay), "any fault counts" (`amplitude_damping`);
 * `k = -2`: bit-flip and phase-flip, "only an odd number of faults counts" (`bit_flip`,
@@ -35,7 +36,7 @@ commutative ring, or any field of characteristic zero where a division appears.
 
 namespace QuantumNoise
 
-open MultAdd
+open CircleOp
 
 variable {R : Type*} {K : Type*}
 
@@ -46,17 +47,17 @@ section CommRing
 variable [CommRing R]
 
 /-- Amplitude damping: survival `1 - g` multiplies, the `k = -1` rule. -/
-theorem amplitude_damping (g h : R) : 1 - wAdd (-1) g h = (1 - g) * (1 - h) := by
-  unfold wAdd; ring
+theorem amplitude_damping (g h : R) : 1 - circK (-1) g h = (1 - g) * (1 - h) := by
+  unfold circK; ring
 
 /-- Bit-flip (and phase-flip): the polarization `1 - 2 * p` multiplies, the `k = -2` rule. -/
-theorem bit_flip (p q : R) : 1 - 2 * wAdd (-2) p q = (1 - 2 * p) * (1 - 2 * q) := by
-  unfold wAdd; ring
+theorem bit_flip (p q : R) : 1 - 2 * circK (-2) p q = (1 - 2 * p) * (1 - 2 * q) := by
+  unfold circK; ring
 
 /-- The rule `p + q - p * q` is the `k = -1` rule. It is right for amplitude damping. For
 bit-flips it is off by exactly `p * q`. -/
-theorem call_rule_gap (p q : R) : wAdd (-1) p q - wAdd (-2) p q = p * q := by
-  unfold wAdd; ring
+theorem call_rule_gap (p q : R) : circK (-1) p q - circK (-2) p q = p * q := by
+  unfold circK; ring
 
 /-- `n` stacked bit-flips: the chance `P` of an odd number of flips satisfies
 `1 - 2 * P = (1 - 2 * p) ^ n`. -/
@@ -70,8 +71,8 @@ end CommRing
 
 /-- Depolarizing noise on one qubit: `1 - 4 / 3 * p` multiplies, the `k = -4 / 3` rule. -/
 theorem depolarizing [Field K] (p q : K) :
-    1 - 4 / 3 * wAdd (-4 / 3) p q = (1 - 4 / 3 * p) * (1 - 4 / 3 * q) := by
-  unfold wAdd; ring
+    1 - 4 / 3 * circK (-4 / 3) p q = (1 - 4 / 3 * p) * (1 - 4 / 3 * q) := by
+  unfold circK; ring
 
 /-! ### Pauli channels: the tetrahedron in the cube -/
 
@@ -205,12 +206,12 @@ theorem undetected_two_ways [CharZero K] (p : K) :
     ((1 - p) ^ 3 + p ^ 3) - (1 - p) ^ 3 = (2 / 8) * (1 + 3 * (1 - 2 * p) ^ 2) - (1 - p) ^ 3 := by
   ring
 
-/-! ### The echo: composing with the mult-add inverse -/
+/-! ### The echo: composing with the circle inverse -/
 
-/-- Composing with the mult-add inverse undoes the channel. This is
-`MultAdd.multAdd_multAddInv`. -/
-theorem madd_inverse (a : K) (h : 1 + a ≠ 0) : a ✳ (-a / (1 + a)) = 0 :=
-  multAdd_multAddInv a h
+/-- Composing with the circle inverse undoes the channel. This is
+`CircleOp.circ_circInv`. -/
+theorem circ_inverse (a : K) (h : 1 + a ≠ 0) : a ✳ (-a / (1 + a)) = 0 :=
+  circ_circInv a h
 
 end Field
 

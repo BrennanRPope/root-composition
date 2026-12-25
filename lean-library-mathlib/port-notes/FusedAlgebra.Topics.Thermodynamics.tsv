@@ -12,11 +12,11 @@ residual_degeneracy	ported	ThermoFused.residual_degeneracy	generalised from ℚ 
 pauling_ice	ported	ThermoFused.pauling_ice	any field of characteristic zero
 landauer_states	ported	ThermoFused.landauer_states	generalised from ℚ to any commutative ring
 cooling_step_pos	ported	ThermoFused.cooling_step_pos	generalised from ℚ to any linearly ordered commutative ring
-unattainable	ported	ThermoFused.unattainable	generalised from ℚ to any linearly ordered commutative ring; foldMA is multAddList
+unattainable	ported	ThermoFused.unattainable	generalised from ℚ to any linearly ordered commutative ring; foldMA is foldCirc
 never_the_wall	ported	ThermoFused.never_the_wall	generalised from ℚ to any linearly ordered commutative ring
 equipartition	ported	ThermoFused.equipartition	generalised from ℚ to any commutative ring
-fermion_lift	ported	ThermoFused.fermion_lift	kept as a one-line restatement of MultAdd.one_add_multAddList
-fermion_cube	ported	ThermoFused.fermion_cube	kept as a one-line restatement of MultAdd.one_add_multAddList_eq_sum_sublists
+fermion_lift	ported	ThermoFused.fermion_lift	kept as a one-line restatement of CircleOp.one_add_foldCirc
+fermion_cube	ported	ThermoFused.fermion_cube	kept as a one-line restatement of CircleOp.one_add_foldCirc_eq_sum_sublists
 boson_mode	ported	ThermoFused.boson_mode	any field; hypothesis written 1 - z ≠ 0 instead of 1 + -z ≠ 0
 boson_fermion_dual	ported	ThermoFused.boson_fermion_dual	any field; hypothesis written 1 - z ≠ 0 instead of 1 + -z ≠ 0
 fermi_velocity_num	ported	ThermoFused.fermi_velocity_num	generalised from ℚ to any commutative ring
@@ -39,7 +39,7 @@ map_mul_map	dropped	ThermoFused.map_outer	helper; List.map_map and map_mul do it
 outer_map	ported	ThermoFused.map_outer	renamed; f is any MulHomClass map between types with a multiplication
 power_sum_multiplies	ported	ThermoFused.power_sum_multiplies	f is any MulHomClass map into a commutative ring, instead of f : ℚ → ℚ with a multiplicativity hypothesis
 tsallis_composes	ported	ThermoFused.tsallis_composes	generalised from ℚ to any commutative domain
-qlog_qsum	ported	ThermoFused.qlog_wAdd	renamed; f is any MulHomClass map into a field
+qlog_qsum	ported	ThermoFused.qlog_circK	renamed; f is any MulHomClass map into a field
 renyi_adds	ported	ThermoFused.renyi_adds	generalised from ℚ to any commutative ring
 decimation_num	ported	ThermoFused.decimation_num	generalised from ℚ to any commutative ring
 decimation_den	ported	ThermoFused.decimation_den	generalised from ℚ to any commutative ring
@@ -64,7 +64,7 @@ bond_infinite_T	ported	ThermoFused.bond_infinite_T	generalised from ℚ to any c
 bond_zero_T	ported	ThermoFused.bond_zero_T	generalised from ℚ to any commutative ring
 two_spin_no_real_zero	ported	ThermoFused.two_spin_no_real_zero	generalised from ℚ to any linearly ordered commutative ring
 chain3	ported	ThermoFused.chain3	generalised from ℚ to any commutative ring
-chain3_multAdd	ported	ThermoFused.chain3_multAdd	generalised from ℚ to any commutative ring
+chain3_multAdd	ported	ThermoFused.chain3_circ	generalised from ℚ to any commutative ring
 chain3_factor	ported	ThermoFused.chain3_factor	generalised from ℚ to any commutative ring
 chain3_ferro_bound	ported	ThermoFused.chain3_ferro_bound	generalised from ℚ to any linearly ordered commutative ring
 chain3_disc	ported	ThermoFused.chain3_disc	generalised from ℚ to any linearly ordered commutative ring

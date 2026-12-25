@@ -1,7 +1,7 @@
 # FusedAlgebra.Topics.JetFields: port remarks
 
 - The port imports `FusedAlgebra.Topics.LinearAlgebra` (the original imported only `Base`) to
-  share `LinearAlgebraMA.e2` and `det_one_add_smul_fin_three`; the original had its own copies of
+  share `LinearAlgebraCirc.e2` and `det_one_add_smul_fin_three`; the original had its own copies of
   the 3×3 record, `e2` and the layer expansion.
 - `WDual` now takes the weight as a type parameter: `WDual k` is the ring `R[ε]/(ε² - k ε)` with
   a hand-written `CommRing` instance, so `wmul k x y` is `x * y`. It is the quotient
@@ -10,7 +10,7 @@
   bundled `RingHom`, and `WDual.twoPtEquiv` (new) is the ring isomorphism with `K × K` for
   `k ≠ 0` in a field.
 - `Jet2 R` is `R[ε]/(ε³)` with a hand-written `CommRing` instance; `jmul` is `*` and `jma` is the
-  library's `✳`, so `jma_lift` is `MultAdd.one_add_multAdd`. It was not identified with a
+  library's `✳`, so `jma_lift` is `CircleOp.one_add_circ`. It was not identified with a
   quotient of `Polynomial R` or with `PowerSeries.trunc 3`: no cheap exact match.
 - Both `CommRing` instances use `nsmulRec` / `zsmulRec` and the default casts and powers; no
   `Algebra R` instance was added.

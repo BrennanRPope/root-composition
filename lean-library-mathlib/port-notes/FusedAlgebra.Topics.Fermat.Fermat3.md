@@ -1,6 +1,6 @@
 # FusedAlgebra.Topics.Fermat.Fermat3
 
-- **Headline theorems are corollaries of mathlib.** `flt3`, `flt3_nat`, `flt3_multAdd` and
+- **Headline theorems are corollaries of mathlib.** `flt3`, `flt3_nat`, `flt3_circ` and
   `no_sol` follow from `fermatLastTheoremThree` (`Mathlib.NumberTheory.FLT.Three`). Euler's
   descent (`step`, 190 lines, and its bookkeeping `sol_cop`, `sol_swap`, `sol_rot`, `sol_even`,
   `measure_lt`) is not re-proved: its hypotheses are contradictory once the theorem is known.

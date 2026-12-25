@@ -7,9 +7,9 @@
   `gini_simpson`, `campbell` = `variable_node` = `support_count`, `bec_capacity` = `survival`,
   `parallel_capacity` = `hartley`, `power_sums_multiply` = `outer_sum`, `lengths_add` =
   `shannon_weight`). All names are kept, each proved by the first of its group.
-- `union_rule`, `union_is_flipped_madd`, `series_system`, `shannon_weight`, `check_node` are
-  one-line corollaries of `MultAdd` lemmas in `Basic`; `climb` was dropped because it is exactly
-  `MultAdd.one_add_mul_wpow`.
+- `union_rule`, `union_is_flipped_circ`, `series_system`, `shannon_weight`, `check_node` are
+  one-line corollaries of `CircleOp` lemmas in `Basic`; `climb` was dropped because it is exactly
+  `CircleOp.one_add_mul_wpow`.
 - Generality: identities in a commutative (semi)ring; `piling_up` and `ladder_four` in a field of
   characteristic zero; inequalities in a linearly ordered commutative ring or field.
 - `tsallis`: the variable `R` of the original is renamed `Q` (clash with the ring `R`).

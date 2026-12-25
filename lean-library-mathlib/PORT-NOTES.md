@@ -1,4 +1,4 @@
-# PORT-NOTES: the fused mult-add library in mathlib form
+# PORT-NOTES: the circle operation's library in mathlib form
 
 Folder `lean-library-mathlib/`, on main since Nov 25 (it was written on branch `mathlib-port`); main's CI builds it. This is a restatement of the core-Lean
 library `lean-library/` (62 modules, 1,750 theorems, as of main `7a51396`, Nov 25, 2026) on
@@ -40,30 +40,32 @@ lake exe runLinter FusedAlgebra
 lake env lean Check.lean
 ```
 
-## The core: mult-add on mathlib's structures
+## The core: the circle operation on mathlib's structures
 
 `a ✳ b = a + b + a * b` is the circle operation of ring theory. Mathlib already has it as the
 monoid structure on `PreQuasiregular R` (in `Mathlib/Algebra/Algebra/Spectrum/Quasispectrum`),
-where `*` means mult-add and `1` means `0`. `FusedAlgebra/Basic.lean` builds on that:
+where `*` means the circle operation and `1` means `0`. `FusedAlgebra/Basic.lean` builds on that:
 
 | Idea | In the port |
 |---|---|
-| mult-add on the ring itself | `MultAdd.multAdd`, notation `a ✳ b`, scoped in `MultAdd` (use `open MultAdd`) |
+| the circle operation on the ring itself | `CircleOp.circ`, notation `a ✳ b`, scoped in `CircleOp` (use `open CircleOp`) |
 | `(R, ✳, 0)` is a commutative monoid | `PreQuasiregular.instCommMonoid` (new instance; mathlib only had `Monoid`) |
-| the lift `x ↦ 1 + x` carries `✳` to `*` | `MultAdd.oneAddHom : PreQuasiregular R →* R` |
-| in a ring the lift is an isomorphism | `MultAdd.oneAddEquiv : PreQuasiregular R ≃* R` |
-| the `✳`-invertible elements are a group | `MultAdd.unitsEquiv : (PreQuasiregular R)ˣ ≃* Rˣ` |
+| the lift `x ↦ 1 + x` carries `✳` to `*` | `CircleOp.oneAddHom : PreQuasiregular R →* R` |
+| in a ring the lift is an isomorphism | `CircleOp.oneAddEquiv : PreQuasiregular R ≃* R` |
+| the `✳`-invertible elements are a group | `CircleOp.unitsEquiv : (PreQuasiregular R)ˣ ≃* Rˣ` |
 | "has a way back" | mathlib's `IsQuasiregular`; in a field it is `1 + u ≠ 0` |
-| mult-add power, list fold | `mpow`, `multAddList`: powers and list products in `PreQuasiregular R` |
-| the weighted family `a + b + k * a * b` | `wAdd`, `wpow` (plain definitions, commutative semirings) |
-| the fused ladder | `MultAdd.rung n a b = hyperoperation n (a + 1) (b + 1) - 1` on mathlib's `hyperoperation` |
+| circle power, list fold | `mpow`, `foldCirc`: powers and list products in `PreQuasiregular R` |
+| the weighted family `a + b + k * a * b` | `circK`, `wpow` (plain definitions, commutative semirings) |
+| the fused ladder | `CircleOp.rung n a b = hyperoperation n (a + 1) (b + 1) - 1` on mathlib's `hyperoperation` |
 | cube layers, factorial | `Nat.choose`, `Nat.factorial` |
 
 The `✳` notation is scoped, so it clashes with nothing. It has the same precedence as `+` (as in
 `topics/2__shapes/2_1_1__tesseract/TesseractCoords.lean`), so write `1 + (a ✳ b)` with parentheses.
 
-Lemma names follow mathlib: `multAdd_lift` became `one_add_multAdd`, `mpow_lift` became
-`one_add_mpow`, `foldMA` became `multAddList`, and so on. The complete old-to-new tables for
+Lemma names follow mathlib: `multAdd_lift` became `one_add_circ`, `mpow_lift` became
+`one_add_mpow`, `foldMA` became `foldCirc`, and so on. On Dec 25, 2026 the operation's older name
+("mult-add") gave way to the core library's: `CircleOp`, `circ`, `circK`. Every old and new name is
+in [`RENAMES.md`](RENAMES.md); the first column of the name tables keeps the original names. The complete old-to-new tables for
 the three core modules are `port-notes/FusedAlgebra.Base.tsv`, `…Rungs.tsv`, `…Cube.tsv`.
 
 ## Name tables
@@ -154,11 +156,11 @@ The larger replacements (details in each module's table):
 - **Base**: `pw` and its laws are `^` with `pow_add`, `pow_mul`, `mul_pow`, `one_pow`;
   `prodL`, `sumL`, `groups` are `List.prod`, `List.sum`, `List.sublists'`.
 - **Cube**: `layer` is `Nat.choose`, `fact` is `Nat.factorial`; the whole module's seven
-  theorems are mathlib lemmas. The port's `Cube.lean` keeps only the mult-add statements
+  theorems are mathlib lemmas. The port's `Cube.lean` keeps only the circle operation statements
   (`one_add_mpow_eq_sum_choose`, `card_corners`).
 - **Rungs**: `tet`, `pent` and the five named rungs sit on mathlib's `hyperoperation`.
-- **Foundations**: a mult-add ring now yields real mathlib `CommRing` / `Field` instances, with
-  `MARing R ≃ CommRing R`; a fused-Peano model gets `N ≃+* ℕ`.
+- **Foundations**: a circle ring now yields real mathlib `CommRing` / `Field` instances, with
+  `CircRing R ≃ CommRing R`; a fused-Peano model gets `N ≃+* ℕ`.
 - **Topology (CubeProofs, KummerWilson, HopfInvariantOne)**: `IsPrime` is `Nat.Prime`, `MEq` is
   `Int.ModEq`, `bsum` is `Finset.sum`. Lucas, Fermat's little theorem, the freshman's dream,
   Wilson and Kummer are corollaries of mathlib (`Choose.lucas_theorem`, `ZMod.wilsons_lemma`,
@@ -215,7 +217,7 @@ where mathlib supplies a classical theorem the docstring and table say so.
   conjunctions; several hypotheses written as `x * u = 1` are now `u⁻¹`; `x * x` is `x ^ 2`;
   `% 2 = 1` is `Odd`; `Int.gcd a b = 1` is `IsCoprime a b` in Fermat3.
 - **Hypotheses added by generalising** (automatic in the original's type):
-  `FusedRate.grow`, `DarkSector.add_le_multAdd`, `DarkSector.sum_le_multAddList` need
+  `FusedRate.grow`, `DarkSector.add_le_circ`, `DarkSector.sum_le_foldCirc` need
   nonnegativity; some field statements need `[NeZero (2 : K)]` or `[CharZero K]`;
   `ChemQuantum.cisd_not_extensive` and `SimpleLaws.constant_product` need `NoZeroDivisors`.
 - **Hypotheses removed** (statements got stronger) are listed per row, for example in
@@ -224,7 +226,7 @@ where mathlib supplies a classical theorem the docstring and table say so.
 - **`decide +kernel`** is still used for the large numeric checks in Pi, Knots, Partitions and
   QCounting, as in the original. It is kernel evaluation and adds no axioms.
 - **Import graph changed.** `EntropyNoise` now imports `Finance`; `JetFields` imports
-  `LinearAlgebra`; `Independence` imports `MultAddRing`; `NSContinuum`, `OsgoodInverse` and
+  `LinearAlgebra`; `Independence` imports `CircleRing`; `NSContinuum`, `OsgoodInverse` and
   `FreyPieces` no longer import `CubeProofs` / `Pi` because what they used is now mathlib.
 - **Root-namespace names.** `fermat4`, `no_x4_y4_z2` and `fourth_power_ne_mpow_four` keep their
   original, non-mathlib-style names in the root namespace.
@@ -234,18 +236,18 @@ where mathlib supplies a classical theorem the docstring and table say so.
   form, as mathlib does; without it every file warns when importing `Mathlib`.
 - **Whole-`Mathlib` import.** `Basic.lean` imports all of `Mathlib` for simplicity, not the
   minimal set mathlib itself would require.
-- **Namespaces are the originals'** (`FinanceMultAdd`, `SimpleLaws`, `M2`, …), kept so names map
+- **Namespaces match the core library's** (`FinanceCircle`, `SimpleLaws`, `M2`, …), so names map
   one to one. They are not a single mathlib-style hierarchy.
 
 ## Candidates to move into `Basic.lean`
 
 Porters left these in topic files because the core was frozen during the port:
 
-- a noncommutative weighted mult-add (`LinearAlgebraMA.wmadd`) and the one-field type
+- a noncommutative weighted circle operation (`LinearAlgebraCirc.algCircK`) and the one-field type
   `AbstractAlgebra.Weighted k` with its `CommMonoid` instance (`Weighted 1` is
   `PreQuasiregular`);
-- `wpow k 0 n = 0`, `wAdd_neg_div`, `multAddList_add_one`, `add_le_multAdd`,
-  `multAddList_nonneg`, `m2_multAdd` / `m3_multAdd` / `m4_multAdd`, `wAdd_axioms`;
+- `wpow k 0 n = 0`, `circK_neg_div`, `foldCirc_add_one`, `add_le_circ`,
+  `foldCirc_nonneg`, `m2_circ` / `m3_circ` / `m4_circ`, `circK_axioms`;
 - three small `rung` lemmas for `Rungs.lean`: `rung_zero`, `rung_one_zero_right`,
   `rung_add_two_zero_right`;
 - the `EuclideanDomain` and `IsDomain` instances for the Eisenstein integers, if another module
@@ -266,10 +268,10 @@ said:
 
 | Original | Problem found | Now |
 |---|---|---|
-| `FusedPeano.add_right_cancel'` | missing; the table pointed to mathlib's `add_right_cancel`, which did not apply because no cancellation instance existed on the models | `MAFound.FusedPeano.add_right_cancel`, proved for every model, plus `add_left_cancel` and an `IsCancelAdd N` instance, so mathlib's lemma now applies as well |
+| `FusedPeano.add_right_cancel'` | missing; the table pointed to mathlib's `add_right_cancel`, which did not apply because no cancellation instance existed on the models | `CircFound.FusedPeano.add_right_cancel`, proved for every model, plus `add_left_cancel` and an `IsCancelAdd N` instance, so mathlib's lemma now applies as well |
 | `Fermat3.measure_lt` | missing (bookkeeping for the exponent-3 descent) | `Fermat3.measure_lt`, original statement. The descent itself is still not ported |
 | `FreyPieces.pow_dvd_bound` | weaker: needed `q` prime | `FreyPieces.pow_dvd_bound` with the original hypothesis `2 ≤ q` |
-| `OsgoodInverse.const_block` | weaker: only the block starting at `2 ^ j` | `MultAdd.OsgoodInverse.const_block` for any start `s`; `blk_const` is now its special case |
+| `OsgoodInverse.const_block` | weaker: only the block starting at `2 ^ j` | `CircleOp.OsgoodInverse.const_block` for any start `s`; `blk_const` is now its special case |
 
 The same review asked for `#check` on seven mathlib names cited in the name tables. All seven
 exist in the pinned mathlib (v4.37.0-rc1), so no table entry needed changing:
@@ -282,7 +284,7 @@ While re-checking names, the automatic name check (`tools/CheckNames.lean`) turn
 table entries, not on the review's list, whose mathlib name did not resolve. Four were real
 errors: mathlib v4.37 no longer has `Monoid.npow`, `Monoid.Pow`, `DivInvMonoid.zpow` or
 `AddMonoid.nsmul` (the operations now live in the parent classes). They are corrected to
-`NPow.npow`, `Monoid.toNPow`, `ZPow.zpow` and `NSMul.nsmul` in the FusedPeano, MultAddRing,
+`NPow.npow`, `Monoid.toNPow`, `ZPow.zpow` and `NSMul.nsmul` in the FusedPeano, CircleRing,
 OsgoodInverse, Pi, Base, Fermat3 and LeeYang tables. The fifth, `mul_zero`, exists but under its full name
 `MulZeroClass.mul_zero`, which the table now uses. After these fixes every single-identifier
 mathlib name in the tables resolves.

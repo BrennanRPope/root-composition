@@ -7,7 +7,7 @@ boyle_partner	ported	SimpleLaws.boyle_partner	any field (mathlib Field in place 
 boyle_gain_loss	ported	SimpleLaws.boyle_gain_loss	generalised from ℤ to any commutative ring
 kepler_third	ported	SimpleLaws.kepler_third	generalised from ℤ to any commutative ring; powers written ^ 2 and ^ 3
 inverse_square	ported	SimpleLaws.inverse_square	any field; (1 + ρ) * (1 + ρ) written (1 + ρ) ^ 2
-cooling	ported	SimpleLaws.cooling	generalised from ℤ to any commutative ring; one-line corollary of MultAdd.wpow_neg_one
+cooling	ported	SimpleLaws.cooling	generalised from ℤ to any commutative ring; one-line corollary of CircleOp.wpow_neg_one
 Ray	mathlib	Matrix (Fin 2) (Fin 2) R	ray-transfer matrices are 2 × 2 matrices; entry C is M 1 0
 Ray.mul	mathlib	Matrix.mul_apply	matrix multiplication M * N (the Mul instance on square matrices; Matrix.mul_apply is its defining lemma)
 lens	ported	SimpleLaws.lens	now the matrix !![1, 0; -P, 1] over any commutative ring

@@ -9,8 +9,8 @@ public import FusedAlgebra.Topics.QAcross.Knots
 1. **Gaussian binomials** `[n, k]_q` (standard; not in mathlib). They are built by `q`-Pascal as
    coefficient lists (`gauss`), so that finite checks can be done by the kernel. The general
    theorem `gauss_at_one` says that at `q = 1` they are the binomial coefficients `n.choose k`,
-   the layers of the mult-add cube, for every `n` and `k`. At `q = 2` they count subspaces over
-   the field with two elements, at `q = -1` they fold Pascal's triangle in half.
+   the layers of the circle operation cube, for every `n` and `k`. At `q = 2` they count subspaces
+   over the field with two elements, at `q = -1` they fold Pascal's triangle in half.
 2. **The `q`-binomial theorem** (standard, Cauchy and Gauss): the product
    `(1 + t) * (1 + q * t) * ⋯ * (1 + q ^ (n - 1) * t)`, which is
    `1 + (t ✳ q * t ✳ ⋯ ✳ q ^ (n - 1) * t)`, has layer `k` equal to
@@ -21,14 +21,14 @@ public import FusedAlgebra.Topics.QAcross.Knots
    (`uq_sl2_commutator`), valid in any commutative ring.
 4. **The Ising ring** (the standard transfer matrix): with `T = !![1, u; u, 1]`, the trace of
    `T ^ n` is `(1 + u) ^ n + (1 - u) ^ n = 2 + mpow u n + mpow (-u) n`, for every `n` and in any
-   commutative ring (`trace_transfer_pow`, `ising_multAdd`).
+   commutative ring (`trace_transfer_pow`, `ising_circ`).
 -/
 
 @[expose] public section
 
 namespace QCounting
 
-open MultAdd Polynomial
+open CircleOp Polynomial
 open QKnots (Poly padd pzeros trim toPolynomial)
 
 /-! ### 1. Gaussian binomials -/
@@ -73,7 +73,7 @@ theorem peval_gauss_succ_succ (x : ℤ) (n k : ℕ) :
       peval x (gauss n k) + x ^ (k + 1) * peval x (gauss n (k + 1)) := by
   rw [gauss_succ_succ, peval_padd, peval_pzeros]
 
-/-- At `q = 1` the Gaussian binomial is the binomial coefficient: the layer of the mult-add
+/-- At `q = 1` the Gaussian binomial is the binomial coefficient: the layer of the circle operation
 cube. (Every `n` and `k`, not a finite check.) -/
 theorem gauss_at_one : ∀ n k : ℕ, peval 1 (gauss n k) = n.choose k
   | n, 0 => by simp [peval]
@@ -99,7 +99,7 @@ theorem gauss_at_neg_one :
         (if n.val % 2 = 0 ∧ k.val % 2 = 1 then 0 else ((n.val / 2).choose (k.val / 2) : ℤ)) := by
   decide +kernel
 
-/-! ### 2. The `q`-binomial theorem is a mult-add of a list -/
+/-! ### 2. The `q`-binomial theorem is a circle operation of a list -/
 
 /-- Sum of two polynomials in `t` whose coefficients are polynomials in `q`. -/
 def padd2 : List Poly → List Poly → List Poly
@@ -195,9 +195,9 @@ theorem trace_transfer_pow (u : R) (n : ℕ) :
     (!![1, u; u, 1] ^ n).trace = (1 + u) ^ n + (1 - u) ^ n := by
   rw [transfer_pow, Matrix.trace_fin_two_of, ← two_mul, ising_trace]
 
-/-- In mult-add terms: `Z = 2 + mpow u n + mpow (-u) n`. Only the even layers of the cube
-survive (a ring has an even number of domain walls). -/
-theorem ising_multAdd (u : R) (n : ℕ) : 2 * (ising u n).1 = 2 + mpow u n + mpow (-u) n := by
+/-- In the circle operation terms: `Z = 2 + mpow u n + mpow (-u) n`. Only the even layers of the
+cube survive (a ring has an even number of domain walls). -/
+theorem ising_circ (u : R) (n : ℕ) : 2 * (ising u n).1 = 2 + mpow u n + mpow (-u) n := by
   rw [ising_trace, mpow_eq, mpow_eq, ← sub_eq_add_neg]; ring
 
 end Ring

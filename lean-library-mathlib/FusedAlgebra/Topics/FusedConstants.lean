@@ -7,7 +7,7 @@ public import FusedAlgebra.Rungs
 
 Rung `r + 1` of the ordinary ladder is `H r` (`H 0` is addition, `H 1` multiplication, `H 2`
 power, `H 3` tetration, …). In mathlib this is `hyperoperation (r + 1)`, and `H` is defined as
-that. Fused rung `r + 1` is the same operation slid by one, `MultAdd.rung (r + 1) a b =
+that. Fused rung `r + 1` is the same operation slid by one, `CircleOp.rung (r + 1) a b =
 H r (a + 1) (b + 1) - 1` (`rung_succ_eq`).
 
 ## Main results
@@ -31,7 +31,7 @@ formalised here, as in the core-Lean original.
 
 namespace FusedConstants
 
-open MultAdd
+open CircleOp
 
 /-! ### The ordinary ladder -/
 

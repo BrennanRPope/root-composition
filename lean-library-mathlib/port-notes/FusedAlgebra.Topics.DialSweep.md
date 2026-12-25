@@ -9,5 +9,5 @@
   `Matrix.vecMulVec`; the rank-one results are the matrix determinant lemma.
 - `wall_iff_isRoot_charpoly` says "root of the characteristic polynomial"; the step to
   `Module.End.HasEigenvalue` / `spectrum` was not added.
-- `wAdd_neg_div` (was `winv`) is a general fact about `MultAdd.wAdd` and would fit in
-  `Basic.lean` next to `wAdd_wall`.
+- `circK_neg_div` (was `winv`) is a general fact about `CircleOp.circK` and would fit in
+  `Basic.lean` next to `circK_wall`.

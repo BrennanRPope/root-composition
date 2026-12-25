@@ -28,18 +28,18 @@ pentagonal theorem, the triple product, Jacobi's four-square count and Ramanujan
 are not in mathlib. This file does not connect its computed table `partList` to
 `Nat.Partition`.
 
-The mult-add link: `∏ (1 - q ^ n)` is `1 +` the mult-add of the list `-q, -q ^ 2, -q ^ 3, …`
-(`one_add_multAddList_neg_pow`, an instance of `MultAdd.one_add_multAddList`, valid in any
-commutative ring; `euler_is_multAdd_30` is the same statement computed on truncated series). Its
-corner expansion is a signed sum over sets of distinct parts, and the pentagonal theorem says
-those corners cancel down to the pentagonal numbers.
+The circle operation link: `∏ (1 - q ^ n)` is `1 +` the circle operation of the list
+`-q, -q ^ 2, -q ^ 3, …` (`one_add_foldCirc_neg_pow`, an instance of `CircleOp.one_add_foldCirc`,
+valid in any commutative ring; `euler_is_circ_30` is the same statement computed on truncated
+series). Its corner expansion is a signed sum over sets of distinct parts, and the pentagonal
+theorem says those corners cancel down to the pentagonal numbers.
 -/
 
 @[expose] public section
 
 namespace QPartitions
 
-open MultAdd
+open CircleOp
 open QKnots (Poly padd pscale pmul pzeros trim)
 
 /-! ### Truncated series -/
@@ -85,22 +85,22 @@ theorem eulerProd_30_explicit :
     eulerProd 30 = [1, -1, -1, 0, 0, 1, 0, 1, 0, 0, 0, 0, -1, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1,
       0, 0, 0, 1, 0, 0, 0] := by decide +kernel
 
-/-- Mult-add on truncated series: `x + y + x * y` mod `q ^ N`. -/
+/-- The circle operation on truncated series: `x + y + x * y` mod `q ^ N`. -/
 def tma (N : ℕ) (x y : Poly) : Poly := (padd (padd x y) (pmul x y)).take N
 
-/-- The mult-add of `-q, -q ^ 2, …, -q ^ (N - 1)`, mod `q ^ N`. -/
-def eulerMA (N : ℕ) : Poly :=
+/-- The circle operation of `-q, -q ^ 2, …, -q ^ (N - 1)`, mod `q ^ N`. -/
+def eulerCirc (N : ℕ) : Poly :=
   (List.range' 1 (N - 1)).foldl (fun acc k ↦ tma N acc (pzeros k [-1])) []
 
 /-- `1 + (-q ✳ -q ^ 2 ✳ ⋯)` is Euler's product, computed mod `q ^ 30`. -/
-theorem euler_is_multAdd_30 : trim (padd [1] (eulerMA 30)) = trim (eulerProd 30) := by
+theorem euler_is_circ_30 : trim (padd [1] (eulerCirc 30)) = trim (eulerProd 30) := by
   decide +kernel
 
-/-- Euler's product is `1 +` the mult-add of `-q ^ k`: the list lift `one_add_multAddList`, in
+/-- Euler's product is `1 +` the circle operation of `-q ^ k`: the list lift `one_add_foldCirc`, in
 any ring and for any list of exponents. -/
-theorem one_add_multAddList_neg_pow {R : Type*} [Ring R] (q : R) (l : List ℕ) :
-    1 + multAddList (l.map fun k ↦ -q ^ k) = (l.map fun k ↦ 1 - q ^ k).prod := by
-  rw [one_add_multAddList, List.map_map]
+theorem one_add_foldCirc_neg_pow {R : Type*} [Ring R] (q : R) (l : List ℕ) :
+    1 + foldCirc (l.map fun k ↦ -q ^ k) = (l.map fun k ↦ 1 - q ^ k).prod := by
+  rw [one_add_foldCirc, List.map_map]
   simp only [Function.comp_def, sub_eq_add_neg]
 
 /-! ### Partition numbers -/

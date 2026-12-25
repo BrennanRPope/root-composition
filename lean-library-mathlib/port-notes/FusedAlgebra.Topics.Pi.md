@@ -2,7 +2,7 @@
 
 - The hand-made Gaussian integers `G` are replaced by mathlib's `GaussianInt`; all the ring-law
   lemmas of the original (`gma_*`, `gpow_lift`, `norm_mul`, …) become instances of the general
-  `MultAdd` lemmas or of `Zsqrtd` lemmas.
+  `CircleOp` lemmas or of `Zsqrtd` lemmas.
 - `cross_10`, `cross_100`, `cross_1000` and `machin_50_digits` are kernel computations and are
   still proved by `decide +kernel` (as in the original; this is not `native_decide`, and adds no
   axiom).

@@ -7,7 +7,7 @@ public import FusedAlgebra.Basic
 
 Two ways to build a partition function from the dial `k` (with `q = k + 1`).
 
-* **The dial gas.** One edge, `1 + wAdd k x y = 1 + x + y + k * x * y`, is the two-site lattice
+* **The dial gas.** One edge, `1 + circK k x y = 1 + x + y + k * x * y`, is the two-site lattice
   gas with pair weight `k` (`k = 1` free, `k = 0` hard core). On a ring of `n` sites the transfer
   matrix is `ringT k z = !![1, z; 1, k * z]`, whose trace is the weighted lift `1 + k * z`. When
   the trace is `0` (`z` on the wall `-1 / k`), `T ^ 2 = -det T • 1`, so every odd power of `T`
@@ -35,24 +35,24 @@ original used its own record `Mat2`; here matrices are mathlib's `Matrix (Fin 2)
 
 namespace LeeYang
 
-open MultAdd Matrix
+open CircleOp Matrix
 
 variable {R : Type*} [CommRing R]
 
 /-! ### A. The dial gas -/
 
 /-- One edge of the dial gas: the two-site lattice gas with pair weight `k` is the lift of the
-weighted mult-add of the two fugacities. -/
-theorem edge_gas (k x y : R) : 1 + wAdd k x y = 1 + x + y + k * x * y := by
-  unfold wAdd; ring
+the weighted circle operation of the two fugacities. -/
+theorem edge_gas (k x y : R) : 1 + circK k x y = 1 + x + y + k * x * y := by
+  unfold circK; ring
 
 /-- At `k = 1` (`q = 2`) the two sites are independent: the gas factors. -/
-theorem edge_gas_free (x y : R) : 1 + wAdd 1 x y = (1 + x) * (1 + y) := by
-  rw [wAdd_one, one_add_multAdd]
+theorem edge_gas_free (x y : R) : 1 + circK 1 x y = (1 + x) * (1 + y) := by
+  rw [circK_one, one_add_circ]
 
 /-- At `k = 0` (`q = 1`) the two sites exclude each other: hard core. -/
-theorem edge_gas_hardcore (x y : R) : 1 + wAdd 0 x y = 1 + x + y := by
-  rw [wAdd_weight_zero, add_assoc]
+theorem edge_gas_hardcore (x y : R) : 1 + circK 0 x y = 1 + x + y := by
+  rw [circK_weight_zero, add_assoc]
 
 /-- The ring transfer matrix: from an empty site the next site weighs `1` (empty) or `z`
 (occupied); from an occupied site, `1` or `k * z`. -/
@@ -229,11 +229,11 @@ theorem pottsRing_lift (Q v t : R) (n : ℕ) (ht : t * (Q + v) = v) :
   rw [mul_pow]; ring
 
 /-- Two separate rings together: their weights multiply, which in the lift is the weighted
-mult-add of the two `t ^ n`, at the dial `k = Q - 1`. -/
+circle operation of the two `t ^ n`, at the dial `k = Q - 1`. -/
 theorem two_rings (Q t A B : R) (n m : ℕ) :
     (A * (1 + (Q - 1) * t ^ n)) * (B * (1 + (Q - 1) * t ^ m))
-      = (A * B) * (1 + (Q - 1) * wAdd (Q - 1) (t ^ n) (t ^ m)) := by
-  rw [one_add_mul_wAdd]; ring
+      = (A * B) * (1 + (Q - 1) * circK (Q - 1) (t ^ n) (t ^ m)) := by
+  rw [one_add_mul_circK]; ring
 
 /-- Proper colourings: `v = -1`. The chromatic polynomial of the `n`-cycle. -/
 theorem cycle_chromatic (Q : R) (n : ℕ) :
@@ -253,7 +253,7 @@ theorem ring_zero_at_q0 (n : ℕ) : pottsRing (0 : R) (-1) n = 0 := by
 theorem ring_zero_at_q1 (n : ℕ) : pottsRing (1 : R) (-1) (n + 1) = 0 := by
   simp [pottsRing]
 
-/-- `q = 2` (mult-add, `k = 1`) is a zero exactly for odd rings. -/
+/-- `q = 2` (the circle operation, `k = 1`) is a zero exactly for odd rings. -/
 theorem ring_zero_at_q2_odd (m : ℕ) : pottsRing (2 : R) (-1) (2 * m + 1) = 0 := by
   rw [cycle_chromatic]; simp [pow_succ, pow_mul]; norm_num
 

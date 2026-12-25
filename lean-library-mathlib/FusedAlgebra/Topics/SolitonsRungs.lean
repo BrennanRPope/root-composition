@@ -7,19 +7,20 @@ public import FusedAlgebra.Basic
 
 KdV soliton tau functions (Hirota 1971) are polynomials in the exponentials `a = exp η₁`,
 `b = exp η₂`, `c = exp η₃`, with pair weights `A i j = ((k i - k j) / (k i + k j)) ^ 2`. The
-soliton formulas are standard; what this file records is how they sit on mult-add.
+soliton formulas are standard; what this file records is how they sit on the circle operation.
 
 ## Main results
 
-* `tau2_eq_one_add_wAdd`: the two-soliton tau function is the lift of the weighted mult-add;
-  `mul_tau2_sub_one` is the same law in a rescaled coordinate.
-* `tau3_equal_corner`, `wAdd_three_corner`, `soliton_vs_wAdd_corner`: for three solitons every
-  pair carries a weight, so the triple corner is `k ^ 3`, while the weighted mult-add of three
-  has `k ^ 2`; the two agree exactly for `k = 0` and `k = 1`.
+* `tau2_eq_one_add_circK`: the two-soliton tau function is the lift of the weighted circle
+  operation; `mul_tau2_sub_one` is the same law in a rescaled coordinate.
+* `tau3_equal_corner`, `circK_three_corner`, `soliton_vs_circK_corner`: for three solitons every
+  pair carries a weight, so the triple corner is `k ^ 3`, while the weighted circle operation of
+  three has `k ^ 2`; the two agree exactly for `k = 0` and `k = 1`.
 * `three_body_roads`, `rung_three_body`, `four_body_roads`: the corners of the rung flow against
   the corners of the soliton.
-* `face_iff`, `theta2_face`: on the theta lattice only the mult-add cube survives at `q = 0`.
-* `glue_is_multAdd`, `orbit_product`: gluing by `q` is a mult-add step by `q - 1`.
+* `face_iff`, `theta2_face`: on theta lattice only the circle operation cube survives at
+  `q = 0`.
+* `glue_is_circ`, `orbit_product`: gluing by `q` is a circle step by `q - 1`.
 * `kdv_weight_below_one`: KdV pair weights lie in `[0, 1)`.
 
 The core-Lean original worked over `ℤ`. Here the identities hold in any commutative ring, the
@@ -32,7 +33,7 @@ about `ℤ`.
 
 namespace SolitonsRungs
 
-open MultAdd Finset
+open CircleOp Finset
 
 variable {R : Type*}
 
@@ -40,15 +41,15 @@ section CommRing
 
 variable [CommRing R]
 
-/-! ### 1. Two solitons: the tau function is weighted mult-add -/
+/-! ### 1. Two solitons: the tau function is the weighted circle operation -/
 
 /-- The two-soliton tau function `1 + a + b + A * a * b`. -/
 def tau2 (A a b : R) : R := 1 + a + b + A * a * b
 
-theorem tau2_eq_one_add_wAdd (A a b : R) : tau2 A a b = 1 + wAdd A a b := by
-  unfold tau2 wAdd; ring
+theorem tau2_eq_one_add_circK (A a b : R) : tau2 A a b = 1 + circK A a b := by
+  unfold tau2 circK; ring
 
-/-- Weight `1`: no interaction, the tau function is the plain mult-add lift
+/-- Weight `1`: no interaction, the tau function is the plain circle operation lift
 `(1 + a) * (1 + b)`. -/
 theorem tau2_free (a b : R) : tau2 1 a b = (1 + a) * (1 + b) := by
   unfold tau2; ring
@@ -58,13 +59,14 @@ theorem tau2_merge (a b : R) : tau2 0 a b = 1 + (a + b) := by
   unfold tau2; ring
 
 /-- For two solitons the operation is rung 1 in a rescaled coordinate:
-`A * (τ - 1) = (A * a) ✳ (A * b)`. This is `MultAdd.mul_wAdd` read through `tau2`. -/
+`A * (τ - 1) = (A * a) ✳ (A * b)`. This is `CircleOp.mul_circK` read through `tau2`. -/
 theorem mul_tau2_sub_one (A a b : R) : A * (tau2 A a b - 1) = (A * a) ✳ (A * b) := by
-  rw [← mul_wAdd, tau2_eq_one_add_wAdd, add_sub_cancel_left]
+  rw [← mul_circK, tau2_eq_one_add_circK, add_sub_cancel_left]
 
-/-- Read in the `1 + x` picture, the weight is mult-add plus an excess `A - 1` for the pair. -/
+/-- Read in the `1 + x` picture, the weight is the circle operation plus an excess `A - 1` for the
+pair. -/
 theorem tau2_excess (A a b : R) : tau2 A a b = 1 + (a ✳ b) + (A - 1) * a * b := by
-  unfold tau2 multAdd; ring
+  unfold tau2 circ; ring
 
 /-! ### 2. Three solitons: corners multiply over pairs -/
 
@@ -84,11 +86,11 @@ theorem tau3_equal_corner (k a b c : R) :
     tau3 k k k a b c = 1 + a + b + c + k * (a * b + a * c + b * c) + k ^ 3 * (a * b * c) := by
   unfold tau3; ring
 
-/-- The weighted mult-add of three has triple corner `k ^ 2`, not `k ^ 3`: it is mult-add
-rescaled, while solitons weight every pair. -/
-theorem wAdd_three_corner (k a b c : R) :
-    wAdd k (wAdd k a b) c = a + b + c + k * (a * b + a * c + b * c) + k ^ 2 * (a * b * c) := by
-  unfold wAdd; ring
+/-- The weighted circle operation of three has triple corner `k ^ 2`, not `k ^ 3`: it is the circle
+operation rescaled, while solitons weight every pair. -/
+theorem circK_three_corner (k a b c : R) :
+    circK k (circK k a b) c = a + b + c + k * (a * b + a * c + b * c) + k ^ 2 * (a * b * c) := by
+  unfold circK; ring
 
 /-! ### 3. The corners of the rung flow against the corners of the soliton
 
@@ -119,7 +121,7 @@ theorem four_body_half :
     2 * (1 / 2 : ℚ) ^ 4 + 2 * (1 / 2) ^ 3 + 2 * (1 / 2) ^ 2 - 4 * (1 / 2) + 1 = -1 / 8 := by
   norm_num
 
-/-! ### 4. The theta lattice: only the mult-add cube survives at `q = 0` -/
+/-! ### 4. The theta lattice: only the circle operation cube survives at `q = 0` -/
 
 /-- The two-wave theta series on the lattice points `0, …, 3` in each direction, with weight
 `q₁ ^ (n₁ * (n₁ - 1) / 2) * q₂ ^ (n₂ * (n₂ - 1) / 2) * A ^ (n₁ * n₂) * w₁ ^ n₁ * w₂ ^ n₂`. -/
@@ -127,25 +129,26 @@ def theta2 (q₁ q₂ A w₁ w₂ : R) : R :=
   ∑ n₁ ∈ range 4, ∑ n₂ ∈ range 4,
     q₁ ^ (n₁ * (n₁ - 1) / 2) * q₂ ^ (n₂ * (n₂ - 1) / 2) * A ^ (n₁ * n₂) * w₁ ^ n₁ * w₂ ^ n₂
 
-/-- At `q₁ = q₂ = 0` the theta series is the weighted mult-add cube `1 + wAdd A w₁ w₂`. -/
-theorem theta2_face (A w₁ w₂ : R) : theta2 0 0 A w₁ w₂ = 1 + wAdd A w₁ w₂ := by
-  simp [theta2, sum_range_succ, wAdd_def]; ring
+/-- At `q₁ = q₂ = 0` theta series is the weighted circle operation cube `1 + circK A w₁ w₂`. -/
+theorem theta2_face (A w₁ w₂ : R) : theta2 0 0 A w₁ w₂ = 1 + circK A w₁ w₂ := by
+  simp [theta2, sum_range_succ, circK_def]; ring
 
 /-- With `A = 1` the two-wave theta splits into two one-wave pieces (no interaction). -/
 theorem theta2_free_face (w₁ w₂ : R) : theta2 0 0 1 w₁ w₂ = (1 + w₁) * (1 + w₂) := by
-  rw [theta2_face, wAdd_one, one_add_multAdd]
+  rw [theta2_face, circK_one, one_add_circ]
 
 /-! ### 5. Gluing is a rung-1 move -/
 
-/-- Multiplying by `q` in the `w` picture is mult-add by `q - 1` in the `1 + x` picture. -/
-theorem glue_is_multAdd (w q : R) : w * q - 1 = (w - 1) ✳ (q - 1) := by
-  unfold multAdd; ring
+/-- Multiplying by `q` in the `w` picture is the circle operation by `q - 1` in the `1 + x` picture.
+-/
+theorem glue_is_circ (w q : R) : w * q - 1 = (w - 1) ✳ (q - 1) := by
+  unfold circ; ring
 
 /-- A truncated theta product: `(1 + w) * (1 + w * q) * (1 + v * q)`, with `v` standing for
-`1 / w`, is `1 +` the mult-add of three points of the `q`-orbit of `w`. -/
+`1 / w`, is `1 +` the circle operation of three points of the `q`-orbit of `w`. -/
 theorem orbit_product (w v q : R) :
     (1 + w) * (1 + w * q) * (1 + v * q) = 1 + (w ✳ (w * q ✳ v * q)) := by
-  rw [one_add_multAdd, one_add_multAdd, mul_assoc]
+  rw [one_add_circ, one_add_circ, mul_assoc]
 
 /-- At `q = 0` only the soliton factor `1 + w` is left. -/
 theorem orbit_product_q0 (w v : R) : (1 + w) * (1 + w * 0) * (1 + v * 0) = 1 + w := by
@@ -159,9 +162,9 @@ section NoZeroDivisors
 
 variable [CommRing R] [NoZeroDivisors R]
 
-/-- The triple corners of the soliton and of the weighted mult-add agree exactly when
+/-- The triple corners of the soliton and of the weighted circle operation agree exactly when
 `k ^ 3 = k ^ 2`, that is for `k = 0` or `k = 1` (rung 0 or rung 1). -/
-theorem soliton_vs_wAdd_corner (k : R) : k ^ 3 = k ^ 2 ↔ k = 0 ∨ k = 1 := by
+theorem soliton_vs_circK_corner (k : R) : k ^ 3 = k ^ 2 ↔ k = 0 ∨ k = 1 := by
   constructor
   · intro e
     have z : k ^ 2 * (k - 1) = 0 := by linear_combination e
@@ -191,7 +194,7 @@ theorem tri_nonneg (n : ℤ) : 0 ≤ n * (n - 1) := by
   · exact mul_nonneg (by lia) (by lia)
 
 /-- Two waves: the exponent `n₁ * (n₁ - 1) + n₂ * (n₂ - 1)` vanishes exactly on the unit square
-`{0, 1} × {0, 1}`, the corners of the mult-add cube. -/
+`{0, 1} × {0, 1}`, the corners of the circle operation cube. -/
 theorem face_iff (n₁ n₂ : ℤ) :
     n₁ * (n₁ - 1) + n₂ * (n₂ - 1) = 0 ↔ (n₁ = 0 ∨ n₁ = 1) ∧ (n₂ = 0 ∨ n₂ = 1) := by
   rw [add_eq_zero_iff_of_nonneg (tri_nonneg n₁) (tri_nonneg n₂), tri_zero_iff, tri_zero_iff]

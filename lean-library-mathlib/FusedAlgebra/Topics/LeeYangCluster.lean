@@ -14,7 +14,7 @@ The colour-count reading of the dial (`k = Q - 1`) predicts special dial values
    can only ever hit `k = 2`. Each value is in fact irrational (the rational root theorem; in
    mathlib the general tool is `IsIntegrallyClosed` of `ℤ`, e.g. `irrational_nrt_of_notint_nrt`
    for pure roots); the integer statement is what the test uses, and that is what is proved.
-2. A change of units `a ↦ l * a` turns weight `l * k` into weight `k` (`wAdd_units`). So on the
+2. A change of units `a ↦ l * a` turns weight `l * k` into weight `k` (`circK_units`). So on the
    `q = 0` axis a positive dial value is not a property of a law: `2 ×` leverage at `k = 2` is
    plain compounding at `k = 1` in levered units (`leverage_is_compounding`).
 -/
@@ -23,7 +23,7 @@ The colour-count reading of the dial (`k = Q - 1`) predicts special dial values
 
 namespace LeeYangCluster
 
-open MultAdd
+open CircleOp
 
 /-! ### Beraha numbers are not integers -/
 
@@ -89,14 +89,15 @@ theorem beraha12_not_int (k : ℤ) : k ^ 2 ≠ 2 * k + 2 := by
 variable {R : Type*}
 
 /-- Units: rescaling the variable by `l` turns weight `l * k` into weight `k`. -/
-theorem wAdd_units [CommSemiring R] (l k a b : R) :
-    l * wAdd (l * k) a b = wAdd k (l * a) (l * b) := by
-  unfold wAdd; ring
+theorem circK_units [CommSemiring R] (l k a b : R) :
+    l * circK (l * k) a b = circK k (l * a) (l * b) := by
+  unfold circK; ring
 
-/-- `2 ×` leverage: weight `2` on unlevered returns is plain mult-add on levered returns. -/
+/-- `2 ×` leverage: weight `2` on unlevered returns is the plain circle operation on levered
+returns. -/
 theorem leverage_is_compounding [CommSemiring R] (a b : R) :
-    2 * wAdd 2 a b = (2 * a) ✳ (2 * b) :=
-  mul_wAdd 2 a b
+    2 * circK 2 a b = (2 * a) ✳ (2 * b) :=
+  mul_circK 2 a b
 
 /-- The same move off the axis: the `q`-coordinate scales by `l ^ 2`, so `k ^ 2 / q` is what
 stays. -/

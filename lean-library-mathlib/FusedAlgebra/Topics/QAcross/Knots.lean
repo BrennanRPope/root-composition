@@ -9,8 +9,8 @@ public import FusedAlgebra.Topics.QAcross.QDial
 The Kauffman bracket (1987) of a diagram with `n` crossings is a sum over the `2 ^ n` corners of
 the `n`-cube (each crossing smoothed one of two ways), each corner weighted by
 `A ^ (#A - #B) * d ^ (loops - 1)` with loop value `d = -A ^ 2 - A⁻¹ ^ 2`. This is the same cube
-as the mult-add corner expansion; Khovanov homology is built on exactly this cube of states. The
-Jones polynomial (1984) is the writhe-normalised bracket at `A = t ^ (-1 / 4)`. All of this is
+as the circle operation corner expansion; Khovanov homology is built on exactly this cube of states.
+The Jones polynomial (1984) is the writhe-normalised bracket at `A = t ^ (-1 / 4)`. All of this is
 standard; none of it is in mathlib.
 
 The `q`-link: `d = -A⁻¹ ^ 2 * [2]` with `[2] = 1 + A ^ 4` the `q`-integer of `QDial` at
@@ -47,7 +47,7 @@ power, coefficients).
 
 namespace QKnots
 
-open MultAdd Polynomial
+open CircleOp Polynomial
 
 /-! ### Polynomials as coefficient lists -/
 
@@ -311,7 +311,7 @@ theorem jones_at_neg_one :
     evalTneg (kauffmanF 4 8 figEight 0) = 5 ∧ evalTneg (kauffmanF 5 10 cinquefoilL (-5)) = 5 := by
   decide +kernel
 
-/-! ### The state cube is the mult-add cube -/
+/-! ### The state cube is the circle operation cube -/
 
 /-- The eight states of the trefoil as (number of B-smoothings, loops). The B-count runs over
 the layers of the 3-cube (`1, 3, 3, 1`). -/

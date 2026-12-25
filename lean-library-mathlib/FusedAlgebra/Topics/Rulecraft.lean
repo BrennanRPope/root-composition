@@ -3,19 +3,20 @@ module
 public import FusedAlgebra.Rungs
 
 /-!
-# Rulecraft on the mult-add cube
+# Rulecraft on the circle operation cube
 
-Readings of mult-add `a ✳ b = a + b + a * b = (1 + a) * (1 + b) - 1` in the words of Rulecraft.
+Readings of the circle operation `a ✳ b = a + b + a * b = (1 + a) * (1 + b) - 1` in the words of
+Rulecraft.
 
 * **Scope matches spillover** (`boundary`). Split the parties a decision touches into an inside
   list `S` and an outside list `T`. The whole effect is `X_S ✳ X_T = X_S + X_T + X_S * X_T`. The
   cross term is exactly the corners of the cube that touch both sides: the spillover a body with
-  scope `S` cannot see. (`MultAdd.one_add_multAddList_eq_sum_sublists` is the corner expansion.)
-* **Order-free reforms.** Mult-add is commutative and associative, so the mult-add of any
-  reshuffled list is the same (`MultAdd.multAddList_perm`). The fused exponent is not commutative
-  (`fexp_not_comm_values`), so path dependence needs a higher rung.
-* **The event horizon.** `-1` absorbs (`MultAdd.neg_one_multAdd`); everywhere else there is an
-  exact way back (`MultAdd.multAdd_multAddInv`). Losing `n` parts of `n + 1` needs a gain of `n`
+  scope `S` cannot see. (`CircleOp.one_add_foldCirc_eq_sum_sublists` is the corner expansion.)
+* **Order-free reforms.** The circle operation is commutative and associative, so the circle
+  operation of any reshuffled list is the same (`CircleOp.foldCirc_perm`). The fused exponent is not
+  commutative (`fexp_not_comm_values`), so path dependence needs a higher rung.
+* **The event horizon.** `-1` absorbs (`CircleOp.neg_one_circ`); everywhere else there is an
+  exact way back (`CircleOp.circ_circInv`). Losing `n` parts of `n + 1` needs a gain of `n`
   to recover (`recovery`).
 * **The thermostat.** Undoing a drift `d` by subtracting `d` leaves `-d ^ 2`
   (`thermostat_residue`).
@@ -31,11 +32,11 @@ commutative ring.
 
 @[expose] public section
 
-namespace MultAdd.Rulecraft
+namespace CircleOp.Rulecraft
 
 variable {R : Type*}
 
-/-! ### 1. Readings of mult-add in any commutative ring -/
+/-! ### 1. Readings of the circle operation in any commutative ring -/
 
 section CommRing
 
@@ -43,7 +44,7 @@ variable [CommRing R]
 
 /-- The thermostat: undoing `+d` by `-d` leaves the corner square `-d ^ 2`. -/
 theorem thermostat_residue (d : R) : d ✳ -d = -d ^ 2 := by
-  unfold multAdd; ring
+  unfold circ; ring
 
 /-- A panel of two: area = own corners + cross corners. -/
 theorem panel_grid (e₁ e₂ i₁ i₂ : R) :
@@ -67,14 +68,14 @@ end CommRing
 /-- The boundary theorem: the effect on the whole is the inside effect, plus the outside effect,
 plus the cross term that a body with scope `S` cannot see. -/
 theorem boundary [NonUnitalSemiring R] (S T : List R) :
-    multAddList (S ++ T) = multAddList S + multAddList T + multAddList S * multAddList T :=
-  multAddList_append S T
+    foldCirc (S ++ T) = foldCirc S + foldCirc T + foldCirc S * foldCirc T :=
+  foldCirc_append S T
 
 /-! ### 2. The way back needs division -/
 
 /-- Losing `n` parts of `n + 1` needs a gain of `n`: `90%` lost (`n = 9`) needs `+900%`. -/
 theorem recovery {K : Type*} [Field K] (n : K) (h : n + 1 ≠ 0) : -(n / (n + 1)) ✳ n = 0 := by
-  unfold multAdd; field_simp; ring
+  unfold circ; field_simp; ring
 
 /-! ### 3. Balance: the even split is largest -/
 
@@ -99,4 +100,4 @@ example : (1 + 1) * (9 + 9) = 10 * 10 - 8 * 8 := by decide
 sees `3`, and `21` straddle its edge (`3 * 7`). -/
 example : (2 ^ 2 - 1) ✳ (2 ^ 3 - 1) = 2 ^ 5 - 1 := by decide
 
-end MultAdd.Rulecraft
+end CircleOp.Rulecraft

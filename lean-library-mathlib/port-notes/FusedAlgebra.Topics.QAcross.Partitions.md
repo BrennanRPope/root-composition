@@ -7,7 +7,7 @@
   would be real work. This is the main gap between this file and "mathlib form".
 - Replaced by mathlib: `isSq` → `IsSquare`; `sigmaStar` is now a `Finset` sum over
   `Nat.divisors`.
-- New general statements next to the finite checks: `one_add_multAddList_neg_pow` (Euler's
-  product is `1 +` a mult-add, any ring), `r4_prime` (`r4 p = 8 * (p + 1)` for every prime),
+- New general statements next to the finite checks: `one_add_foldCirc_neg_pow` (Euler's
+  product is `1 +` a circle operation, any ring), `r4_prime` (`r4 p = 8 * (p + 1)` for every prime),
   `r4_pos` (every `n`). Note `r4` is Jacobi's formula, not a count of representations, so
   `r4_pos` is not Lagrange's theorem by itself; mathlib has that as `Nat.sum_four_squares`.

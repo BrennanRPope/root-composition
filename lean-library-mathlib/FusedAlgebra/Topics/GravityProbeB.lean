@@ -8,7 +8,7 @@ public import FusedAlgebra.Basic
 A gyroscope in a circular orbit turns, per orbit, by two twists: the space twist, a fraction
 `p_s = 1 - √(1 - 2 * M / r)` of a turn, and the velocity twist, a fraction `p_v = 1 - 1 / γ` with
 `γ ^ 2 = (r - 2 * M) / (r - 3 * M)`. They combine by multiplying the factors,
-`1 - p = (1 - p_s) * (1 - p_v)`, so `-p = -p_s ✳ -p_v`: **the precession fractions mult-add**.
+`1 - p = (1 - p_s) * (1 - p_v)`, so `-p = -p_s ✳ -p_v`: **the precession fractions compose**.
 The total is the known exact geodetic precession `1 - √(1 - 3 * M / r)` per orbit.
 
 Here `x = M / r` (in units `G = c = 1`), and the file works with the squares of the factors, so
@@ -17,7 +17,7 @@ no square roots are needed.
 ## Main results
 
 * `gamma_sq`, `factors_multiply`: `(1 - 2 * x) * (1 / γ ^ 2) = 1 - 3 * x`.
-* `fractions_fuse`, `fuse_factors`: the precession fractions mult-add.
+* `fractions_fuse`, `fuse_factors`: the precession fractions compose.
 * `weak_split`, `thirds`: in the weak field the total is `3 / 2 * x`, one third velocity and two
   thirds space.
 * `geodetic_within_error`, `parts_alone_ruled_out`: the Gravity Probe B numbers.
@@ -32,7 +32,7 @@ numeral is divided by), and the measured numbers stay in `ℚ`.
 
 namespace GravityProbeB
 
-open MultAdd
+open CircleOp
 
 variable {R : Type*} [CommRing R] {K : Type*} [Field K]
 
@@ -52,19 +52,19 @@ theorem gamma_sq (x : K) (h2 : 1 - 2 * x ≠ 0) : 1 / (1 - v2 x) = (1 - 2 * x) /
 theorem factors_multiply (x : K) (h2 : 1 - 2 * x ≠ 0) : (1 - 2 * x) * (1 - v2 x) = 1 - 3 * x := by
   unfold v2; field_simp; ring
 
-/-- **The precession fractions mult-add**: if `1 - p = (1 - a) * (1 - b)` then
+/-- **The precession fractions compose**: if `1 - p = (1 - a) * (1 - b)` then
 `-p = -a ✳ -b`. -/
 theorem fractions_fuse (p a b : R) (h : 1 - p = (1 - a) * (1 - b)) : -p = -a ✳ -b := by
-  unfold multAdd; linear_combination h
+  unfold circ; linear_combination h
 
-/-- And back: the mult-add form gives the product of factors. -/
+/-- And back: the circle operation form gives the product of factors. -/
 theorem fuse_factors (a b : R) : 1 + (-a ✳ -b) = (1 - a) * (1 - b) := by
-  unfold multAdd; ring
+  unfold circ; ring
 
 /-- The same law is the dial's weight `-1`: `p = a + b - a * b` ("either twist"). See also
-`MultAdd.wAdd_neg_one_eq_neg_multAdd`. -/
+`CircleOp.circK_neg_one_eq_neg_circ`. -/
 theorem fuse_weight_minus_one (a b : R) : -(-a ✳ -b) = a + b + (-1) * a * b := by
-  unfold multAdd; ring
+  unfold circ; ring
 
 /-! ### Weak field: one part velocity, two parts space -/
 
@@ -73,7 +73,7 @@ theorem weak_split [CharZero K] (x : K) : x + x / 2 = 3 / 2 * x := by ring
 
 /-- The fused total differs from the plain sum only by the corner `a * b` (second order). -/
 theorem corner_is_second_order (a b : R) : (a + b) - (-(-a ✳ -b)) = a * b := by
-  unfold multAdd; ring
+  unfold circ; ring
 
 /-- In PPN form the geodetic coefficient is `γ_PPN + 1 / 2`; general relativity's `γ_PPN = 1`
 gives `3 / 2`. -/
