@@ -36,7 +36,13 @@ def coastingFarAway (u z v y : Int) (near : Read) : Read → Int :=
 #guard tick intSteps (fun _ _ _ => 0) (reads 2 5 100 (-100)) = 8
 
 -- Dial 1, step 1. A clock that coasts from 1 (one step) through 3 (two steps) goes on to 7 (three steps), not to 5.
-#guard (let D := stepCountsOnDial (InvertibleOnDial.ofSlopeNeZero (1 : Fraction) 1 (by decide)); (tick D (fun _ _ _ => D.zero) (reads (D.ofSteps 1) (D.ofSteps 2) D.zero D.zero)).value) = 7
+#guard (let D := valuesWithCountsOnDial (InvertibleOnDial.ofSlopeNeZero (1 : Fraction) 1 (by decide)); (tick D (fun _ _ _ => D.zero) (reads (D.ofSteps 1) (D.ofSteps 2) D.zero D.zero)).value) = 7
+
+-- The same dial, whose values are 0, 1, 3, 7, 15. Here nothing has moved, and the left neighbour is tied to a far clock that goes 0, 1. Pull by the gap to it, ⊖x ∘ l: the far clock coasts on to two steps, so 3 one way; the pull of one step coasts on to two, so 3 the other.
+#guard (let D := valuesWithCountsOnDial (InvertibleOnDial.ofSlopeNeZero (1 : Fraction) 1 (by decide)); let both := bothOrders (tick D fun x l _ => D.op (D.undo x) l) (fun near => (coastingFarAway 0 1 0 0 near · |> D.ofSteps)); (both.1.value, both.2.value)) = (3, 3)
+
+-- Bend it: pull by the gap's steps times themselves. Two steps pull by four, so 15 one way; one step pulls by one and coasts on to two, so 3 the other. The order shows on this dial too.
+#guard (let D := valuesWithCountsOnDial (InvertibleOnDial.ofSlopeNeZero (1 : Fraction) 1 (by decide)); let both := bothOrders (tick D fun x l _ => D.ofSteps ((D.toSteps l - D.toSteps x) * (D.toSteps l - D.toSteps x))) (fun near => (coastingFarAway 0 1 0 0 near · |> D.ofSteps)); (both.1.value, both.2.value)) = (15, 3)
 
 -- Gaps −1 and 4 pull by 3 toward both neighbours, and by −4 as a product.
 #guard pullInSteps intSteps towardBoth (-1, 4) = 3

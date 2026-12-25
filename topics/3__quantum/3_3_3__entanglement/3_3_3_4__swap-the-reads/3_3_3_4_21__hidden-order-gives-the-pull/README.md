@@ -18,7 +18,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_21__HiddenOrderGivesThe
 
 ## The statement in full
 
-**Given** values counted in steps (`OwnZeroTick.StepCoords`, the setting of 2.11): a set with a composition ∘, a zero e, an undo ⊖, and a count that turns ∘ into adding. On any dial, the values that one step leads to, forward and back, are such a set, as long as the step can be undone (`OwnZeroTick.stepCountsOnDial`).
+**Given** values counted in steps (`OwnZeroTick.StepCoords`, the setting of 2.11): a set with a composition ∘, a zero e, an undo ⊖, and a count that turns ∘ into adding. On any dial, take a step that can be undone. The values it leads to, forward and back, each kept with its count of steps, are such a set (`OwnZeroTick.valuesWithCountsOnDial`). Where the values never repeat, these are the values themselves. Where they do, as for the step 1 on dial −2, only the count tells them apart.
 
 **Given** any pull P(x, l, r) on them that keeps its own zero (axiom 2b): P(c ∘ x, c ∘ l, c ∘ r) = P(x, l, r).
 
@@ -26,7 +26,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_21__HiddenOrderGivesThe
 
 **Then these are the same:**
 1. **the order is hidden** (`HidesItsOrder`): on every table with a value for each thing read here and each thing read there, the tick here and then there writes the same value as the tick there and then here;
-2. **no signal** (`OwnZeroTick.PairNoSignal`), the condition 2.11 rests on (`tick_hides_order_if_and_only_if_pull_has_no_signal`);
+2. **no signal** (`OwnZeroTick.PairNoSignal`), the condition 2.11 rests on (`tick_hides_order_if_and_only_if_pull_has_no_signal`), with its totals counted in steps, as 2.11 has them. In the dial's own values a pull can signal off dial zero (`OwnZeroTick.dialMeet_noSignal_iff`);
 3. **the straight line**: P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r), with t built by ∘, ⊖ and e alone, 2.11's conclusion (`tick_hides_order_if_and_only_if_pull_built_from_gaps`). At dial zero: P(x, l, r) = q + n·(l − x) + m·(r − x).
 
 **Own motion is not a condition on the pull.** A step keeps its own zero and its own motion (axioms 2b and 2c) exactly when it is the tick of a pull with its own zero (`step_keeps_zero_and_motion_if_and_only_if_tick_of_pull`).
@@ -38,11 +38,11 @@ It depends on what the pull is written into. All of these are for pulls with the
 | The step used at both ends | What a hidden order says | What slips through |
 |---|---|---|
 | **the tick:** go on as before, and add the pull | exactly the pulls that send no signal, on every dial | nothing |
-| **the bare pull,** with no clock | no signal, if the pull tells gaps apart on one side: different gaps there, the other side level, give different pulls (`pull_alone_has_no_signal_when_order_hidden`). Every pull that sends no signal hides (`pull_alone_hides_order_when_no_signal`) | a pull that reads only odd or even (`odd_or_even_hides`). Written into a tick, it is caught |
-| **a step that forgets** how the clock was moving | not enough by itself | "take the larger of my clock and my neighbour's" (`larger_clock_hides`) |
+| **the bare pull,** with no clock | no signal, if the pull tells gaps apart on one side: different gaps there, the other side level, give different pulls (`pull_alone_has_no_signal_when_order_hidden`). Every pull that sends no signal hides (`pull_alone_hides_order_when_no_signal`) | a pull that reads only odd or even (`odd_or_even_hides_order_and_signals`). Written into a tick, it is caught (`odd_or_even_tick_shows_order`) |
+| **a step that forgets** how the clock was moving | not enough by itself | "take the larger of my clock and my neighbour's" (`larger_clock_hides`). It doesn't keep its own motion, so it is no tick of a pull |
 | **the bare pull against a far step that adds,** sizes only, at dial zero | exactly the lines with nothing left at rest (`hidden_order_gives_line`) | nothing |
 
-So 2.11's pulls are all covered, for any clock that coasts when nothing pulls it. The last line is [3.3.3.4.5](../3_3_3_4_5__hidden-order-forces-adding/README.md)'s theorem applied to a pull.
+So 2.11's pulls are all covered, for any clock that goes on as it went and adds the pull. The last line is [3.3.3.4.5](../3_3_3_4_5__hidden-order-forces-adding/README.md)'s theorem applied to a pull.
 
 ## How it was done
 
@@ -104,7 +104,7 @@ A pull P(x, l, r) takes a cell and its two neighbours, whole numbers with a sign
 ## How the bars came out
 
 - **Part A: a pass,** as set down.
-- **Part B: a pass,** as set down, for all whole numbers. The page's main theorem is a second, different statement, found on the way: the whole tick as the step, own motion as a given, and no "feels one neighbour". Neither gives the other.
+- **Part B: a pass,** as set down, for all whole numbers. In the first round the page's main theorem was a second, different statement, found on the way: the whole tick as the step, own motion as a given, and no "feels one neighbour". Neither gave the other. The second round, below, took own motion off the givens.
 - **Part C: a pass for the whole tick,** which is where it is used. For the pull of part B it follows the same way from the straight line, and isn't written out.
 - The Lean file is longer than the hundred lines guessed, since it holds both statements and an example for each condition.
 - The proof needs no adding far away, and nothing that rests on 2.11's reading.
@@ -123,7 +123,7 @@ The first proof is on whole numbers at dial zero, and it is about a step with it
 
 **Part E.** *Given* any step with its own zero and its own motion, on any values counted in steps. *Then* it is the tick of a pull with its own zero; and every such tick has both. So own motion is no extra condition on the pull. It says that the pull is written into a clock that coasts.
 
-**Part F.** The bounds stay: the pull alone as the step needs "feels one neighbour" (odd or even slips through), and a step that forgets how the clock was moving needs more than own zero (the larger clock slips through).
+**Part F.** The bounds stay: the pull alone as the step needs to tell gaps apart (odd or even slips through), and a step that forgets how the clock was moving needs more than own zero (the larger clock slips through).
 
 *Pass:* D, E and F in Lean, in one argument for all values counted in steps, never dial by dial; an example of such values on a dial other than zero; no choice, no real numbers; part D's (1) ⇔ (2) proved without 2.11's conclusion and without assuming ensemble additivity. The old theorems at dial zero go wherever the new ones contain them.
 *Miss:* an own-zero pull whose tick hides the order and which signals, or the other way round; an argument that needs the dial's number; a set of values that 2.11 speaks of and this doesn't.
@@ -135,7 +135,7 @@ The first proof is on whole numbers at dial zero, and it is about a step with it
 - **Part D: a pass,** all three, in one argument that never asks for the dial.
 - **Part E: a pass,** and as an "exactly when".
 - **Part F: a pass.** Both examples stand, and odd-or-even is now also shown to be caught by a tick.
-- **What 2.11's setting needed.** It speaks of the multiples of one step on any dial, but a count that runs both ways needs the step to have an undo, and no example off dial zero had been written down. `stepCountsOnDial` builds one for every dial and every step that can be undone. With whole numbers alone hardly any step can: on dial 1 the undo of 1 is minus a half.
+- **What 2.11's setting needed.** It speaks of the multiples of one step on any dial, but a count that runs both ways needs the step to have an undo, and no example off dial zero had been written down. `valuesWithCountsOnDial` builds one for every dial and every step that can be undone: the values, each kept with its count. With whole numbers alone hardly any step can: on dial 1 the undo of 1 is minus a half.
 - **What went.** The theorem at dial zero (`same_step_gives_line`), its two helpers and `same_step_sends_no_signal` are cases of the new ones, and so is the bare pull's `same_pull_gives_line`. They are gone, so each fact has one proof.
 
 ## Assumptions

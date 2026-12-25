@@ -5,11 +5,11 @@
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
-  A pull P x l r takes a cell x and its neighbours l and r. Its values are counted in steps (`StepCoords`), which covers every dial at once: `OwnZeroTick.stepCountsOnDial` gives such values on any dial. A rule hides its order when the same rule, used here and far away on one shared table, writes the same value whichever end goes first (`HidesItsOrder`).
+  A pull P x l r takes a cell x and its neighbours l and r. Its values are counted in steps (`StepCoords`), which covers every dial at once: `OwnZeroTick.valuesWithCountsOnDial` gives such values on any dial, each kept with its count. A rule hides its order when the same rule, used here and far away on one shared table, writes the same value whichever end goes first (`HidesItsOrder`).
   1. `tick_hides_order_if_and_only_if_pull_has_no_signal`: for any pull with its own zero, the tick now ∘ (now ∘ ⊖before) ∘ P hides its order exactly when the pull sends no signal through a pair, core result 2.11's second condition.
   2. `tick_hides_order_if_and_only_if_pull_built_from_gaps`: and exactly when the pull is its rest composed with a value built from the two gaps, 2.11's conclusion.
   3. `step_keeps_zero_and_motion_if_and_only_if_tick_of_pull`: a step keeps its own zero and motion exactly when it is the tick of such a pull. So own motion asks nothing more of the pull.
-  4. The bounds, where no clock coasts. `pull_alone_has_no_signal_when_order_hidden`: the bare pull as the step has to tell the gaps on one side apart, and `odd_or_even_hides` slips through without that. `larger_clock_hides`: a step that forgets how the clock was moving can hide its order and be bent.
+  4. The bounds, where no clock coasts. `pull_alone_has_no_signal_when_order_hidden`: the bare pull as the step has to tell the gaps on one side apart, and odd or even slips through without that (`odd_or_even_hides_order_and_signals`), though a tick shows it (`odd_or_even_tick_shows_order`). `larger_clock_hides`: a step that forgets how the clock was moving can hide its order and be bent.
   5. `hidden_order_gives_line`: against a far step that adds, sizes are enough, and nothing is left at rest (at dial zero).
 
   Nothing here assumes that a pull sends no signal, or ensemble additivity. Part 1 takes from 2.11's file the words of the condition and two facts of arithmetic: midpoints make a straight line (`midpoint_affine`), and straight lines send no signal and only they do (`affine_pairNoSignal`, `pairNoSignal_affine`). Part 2 then applies 2.11's own last step, `pull_is_meeting_on`, which asks for no signalling as a condition; part 1 supplies it.
@@ -45,14 +45,8 @@ def HidesItsOrder {ι : Type} (f : (ι → X) → X) : Prop := ∀ T : ι → ι
 /-- A pull, as a rule on what it reads. -/
 def atPlaces (P : X → X → X → X) (w : Place → X) : X := P (w .cell) (w .left) (w .right)
 
-/-- **Own zero, on values counted in steps** (axiom 2b): moving the frame's zero by c moves the cell and both neighbours alike, and the pull doesn't change. At dial zero this is `OwnZeroTick.KeepsOwnZero`. -/
-def KeepsZero (D : StepCoords X) (P : X → X → X → X) : Prop := ∀ c x l r, P (D.op c x) (D.op c l) (D.op c r) = P x l r
-
 /-- **The tick of a pull.** Plain words: the clock goes on as it went, and the pull is added. Formally: now ∘ (now ∘ ⊖before) ∘ P(now, left, right); at dial zero, 2·now − before + P. -/
 def tick (D : StepCoords X) (P : X → X → X → X) (w : Read → X) : X := D.op (D.op (w .now) (D.op (w .now) (D.undo (w .before)))) (P (w .now) (w .left) (w .right))
-
-/-- A pull's own numbers: the steps it pulls by, for each pair of gaps counted in steps. -/
-def pullInSteps (D : StepCoords X) (P : X → X → X → X) (gaps : Int × Int) : Int := D.toSteps (P D.zero (D.ofSteps gaps.1) (D.ofSteps gaps.2))
 
 /-- With its own zero, a pull reads the two gaps and nothing else. -/
 theorem toSteps_eq_pullInSteps {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) (x l r : X) :
@@ -68,13 +62,13 @@ theorem toSteps_tick {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZ
     D.toSteps (tick D P w) = 2 * D.toSteps (w .now) - D.toSteps (w .before) + pullInSteps D P (D.toSteps (w .left) - D.toSteps (w .now), D.toSteps (w .right) - D.toSteps (w .now)) := by
   rw [tick, D.to_op, D.to_op, D.to_op, StepCoords.undo, D.to_of, toSteps_eq_pullInSteps zero]; constructive_ring
 
-/-- The pull as a rule on arrows with an entry for each place, as 3.3.3.4.5 has them. -/
-def onPlaces (P : Int → Int → Int → Int) (w : Place → Int) : Unit → Int := fun _ => atPlaces P w
+/-- The pull as a step on arrows with an entry for each place, the form of 3.3.3.4.5. -/
+def stepOnArrows (P : Int → Int → Int → Int) (w : Place → Int) : Unit → Int := fun _ => atPlaces P w
 
 /-! ## A. With a far step that adds, at dial zero -/
 
 /-- A pull that adds and keeps its own zero is a straight line in the two gaps, with no rest. -/
-theorem adding_gives_line {P : Int → Int → Int → Int} (zero : KeepsOwnZero P) (adds : Adds (onPlaces P)) (x l r : Int) :
+theorem adding_gives_line {P : Int → Int → Int → Int} (zero : KeepsOwnZero P) (adds : Adds (stepOnArrows P)) (x l r : Int) :
     P x l r = P 0 1 0 * (l - x) + P 0 0 1 * (r - x) := by
   have weigh := congrFun (congrFun (adding_trades_places adds Bool Unit [false, true] (fun _ b => if b then r - x else l - x) fun b p =>
     if b then (match p with | .cell => 0 | .left => 0 | .right => 1) else (match p with | .cell => 0 | .left => 1 | .right => 0)) ()) ()
@@ -88,8 +82,8 @@ theorem adding_gives_line {P : Int → Int → Int → Int} (zero : KeepsOwnZero
 /-- **A hidden order gives the line.** Plain words: far away, two branches are replaced by their sum and their difference. If the sizes never show whether that or the pull came first, the pull is so much of one gap plus so much of the other, with nothing left at rest. Formally: for a pull with its own zero, and any reading that hides no more than a sign, `OrderHidden` holds exactly for the straight lines through zero. -/
 theorem hidden_order_gives_line {before : Step → Step → Prop} (free : ¬ before .here .there) (free' : ¬ before .there .here) {ρ : Type} {r : Int → ρ} (sees : ∀ x y, r x = r y → x * x = y * y)
     {P : Int → Int → Int → Int} (zero : KeepsOwnZero P) :
-    OrderHidden before r (onPlaces P) ↔ ∀ x l r, P x l r = P 0 1 0 * (l - x) + P 0 0 1 * (r - x) := by
-  refine (hidden_order_forces_adding free free' sees (onPlaces P)).1.trans ⟨adding_gives_line zero, fun line u v => funext fun _ => ?_⟩
+    OrderHidden before r (stepOnArrows P) ↔ ∀ x l r, P x l r = P 0 1 0 * (l - x) + P 0 0 1 * (r - x) := by
+  refine (hidden_order_forces_adding free free' sees (stepOnArrows P)).1.trans ⟨adding_gives_line zero, fun line u v => funext fun _ => ?_⟩
   show P (u .cell + v .cell) (u .left + v .left) (u .right + v .right) = P (u .cell) (u .left) (u .right) + P (v .cell) (v .left) (v .right)
   rw [line, line (u .cell), line (v .cell)]; constructive_ring
 
@@ -199,18 +193,20 @@ theorem pull_alone_hides_order_when_no_signal {D : StepCoords X} {P : X → X �
 /-- The pull that reads only whether the left gap is odd or even. -/
 def oddOrEven (x l _r : Int) : Int := (l - x) % 2
 
-/-- **What "tells gaps apart" is for.** Odd or even keeps its own zero and hides its order alone, yet it signals. Written into a tick, it shows the order. -/
-theorem odd_or_even_hides : KeepsZero intSteps oddOrEven ∧ HidesItsOrder (atPlaces oddOrEven) ∧ ¬ PairNoSignal (pullInSteps intSteps oddOrEven) ∧ ¬ HidesItsOrder (tick intSteps oddOrEven) := by
-  have zero : KeepsZero intSteps oddOrEven := fun c x l r => congrArg (· % 2) (by show c + l - (c + x) = l - x; constructive_ring)
-  have loud : ¬ PairNoSignal (pullInSteps intSteps oddOrEven) := fun quiet => absurd (pairNoSignal_affine _ quiet 2 0) (by decide)
-  refine ⟨zero, fun T => ?_, loud, fun hidden => loud ((tick_hides_order_if_and_only_if_pull_has_no_signal zero).1 hidden)⟩
+/-- **What "tells gaps apart" is for.** Odd or even keeps its own zero and hides its order alone, yet it signals. -/
+theorem odd_or_even_hides_order_and_signals : KeepsZero intSteps oddOrEven ∧ HidesItsOrder (atPlaces oddOrEven) ∧ ¬ PairNoSignal (pullInSteps intSteps oddOrEven) := by
+  refine ⟨fun c x l r => congrArg (· % 2) (by show c + l - (c + x) = l - x; constructive_ring), fun T => ?_, fun quiet => absurd (pairNoSignal_affine _ quiet 2 0) (by decide)⟩
   show ((T .left .left - T .cell .left) % 2 - (T .left .cell - T .cell .cell) % 2) % 2 = ((T .left .left - T .left .cell) % 2 - (T .cell .left - T .cell .cell) % 2) % 2
   rw [← Int.sub_emod, ← Int.sub_emod]
   exact congrArg (· % 2) (by constructive_ring)
 
-/-- **What a clock that coasts is for.** "Take the larger of my clock and my left neighbour's" forgets how the clock was moving. It keeps its own zero and hides its order, and it is bent: one step ahead moves the cell by one, one step behind by nothing. -/
-theorem larger_clock_hides : (∀ c x l : Int, max (c + x) (c + l) = c + max x l) ∧ HidesItsOrder (fun w : Place → Int => max (w .cell) (w .left)) ∧ max (0 : Int) 1 - max 0 0 ≠ max (0 : Int) 0 - max 0 (-1) := by
-  refine ⟨Int.max_add_left, fun T => ?_, by decide⟩
+/-- Written into a tick, odd or even shows the order after all. -/
+theorem odd_or_even_tick_shows_order : ¬ HidesItsOrder (tick intSteps oddOrEven) := fun hidden =>
+  odd_or_even_hides_order_and_signals.2.2 ((tick_hides_order_if_and_only_if_pull_has_no_signal odd_or_even_hides_order_and_signals.1).1 hidden)
+
+/-- **What a clock that coasts is for.** "Take the larger of my clock and my left neighbour's" forgets how the clock was moving. It keeps its own zero and hides its order, it doesn't keep its own motion, so it is no tick of a pull (`step_keeps_zero_and_motion_if_and_only_if_tick_of_pull`), and it is bent: one step ahead moves the cell by one, one step behind by nothing. -/
+theorem larger_clock_hides : (∀ c x l : Int, max (c + x) (c + l) = c + max x l) ∧ HidesItsOrder (fun w : Place → Int => max (w .cell) (w .left)) ∧ ¬ KeepsZeroAndMotion intSteps (fun _ x l _ => max x l) ∧ max (0 : Int) 1 - max 0 0 ≠ max (0 : Int) 0 - max 0 (-1) := by
+  refine ⟨Int.max_add_left, fun T => ?_, fun h => absurd (h 0 1 0 0 0 0) (by decide), by decide⟩
   show max (max (T .cell .cell) (T .left .cell)) (max (T .cell .left) (T .left .left)) = max (max (T .cell .cell) (T .cell .left)) (max (T .left .cell) (T .left .left))
   have swap (a b c d : Int) : max (max a b) (max c d) ≤ max (max a c) (max b d) := Int.max_le.2
     ⟨Int.max_le.2 ⟨Int.le_trans (Int.le_max_left a c) (Int.le_max_left ..), Int.le_trans (Int.le_max_left b d) (Int.le_max_right ..)⟩,

@@ -19,4 +19,4 @@ def undone (k step : Fraction) (off_wall : 1 + k * step ≠ 0) : InvertibleOnDia
 #guard [-1, 0, 1, 2].map (valueAfterSteps (undone (-2) 1 (by decide))) = [1, 0, 1, 0]
 
 -- On dial 1, 3 (two steps) composed with −1/2 (one step back) is 3 − 1/2 − 3/2 = 1, one step.
-#guard (let D := stepCountsOnDial (undone 1 1 (by decide)); let y := D.op (D.ofSteps 2) (D.ofSteps (-1)); (y.value, y.count)) = (1, 1)
+#guard (let D := valuesWithCountsOnDial (undone 1 1 (by decide)); let y := D.op (D.ofSteps 2) (D.ofSteps (-1)); (y.value, y.count)) = (1, 1)
