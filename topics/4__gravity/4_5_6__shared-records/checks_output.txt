@@ -1,0 +1,13 @@
+PASS S1 apart(A,C) + 2 x detour = apart(A,B) + apart(B,C) on 18000 triples of random logs
+PASS S2 'sizes less twice the shared amount' is no distance for ties: d(A,B) + d(B,C) < d(A,C)  d(A,B) = -1, d(B,C) = -1, d(A,C) = 2
+PASS S3 ties pass the geometry test on 150 random splits of 12 cells (I3 <= 0)  106 of 150 strictly
+PASS S4 copies never pass it with room to spare: shared(A,B) + shared(A,C) - shared(A, B or C) = held by all three >= 0
+PASS H1 the cheapest cut is the exact entropy of every region, in three histories (whole numbers mod a prime)
+PASS H2 flat, exactly at every gap: the tie of the stretch between is the gap itself, and the shared past holds h(h + 1)/2 meetings, h = age - tie/2  ties [0, 20, 40, 60, 80, 100, 120, 140], counts [3240, 2485, 1830, 1275, 820, 465, 210, 55]
+PASS H3 a growing row (steady): half the tie is how many layers back the two pasts first touch (within 2), place by place, and both readings follow the known expansion with nothing fitted  tie/2 against layers: worst 1.5; against the formula: 0.5 of 80 layers (a flat reading misses by 16); count: 0.010 of the whole
+PASS H5 the expansion rate read from ties and from counting agree (each fitted alone; the known rate is 0.0100)  ties 0.0096, counting 0.0100; spacetime curvature 2 x rate^2: 1.84e-04, 2.00e-04, known 2.00e-04
+PASS H4 a growing row (stops): half the tie is how many layers back the two pasts first touch (within 2), place by place, and both readings follow the known expansion with nothing fitted  tie/2 against layers: worst 1.5; against the formula: 0.2 of 80 layers (a flat reading misses by 6); count: 0.009 of the whole
+PASS H6 a cut that runs back to the start slips through births: short by about 0.6 x sqrt(growth a layer), fading as births get rare  0.0025: 0.971 of the age; 0.005: 0.957 of the age; 0.01: 0.934 of the age; 0.02: 0.908 of the age
+PASS G1 on the fair grid counting still gives the gap (N = 2h^2/sqrt 5), but the tie stops growing at 1/sqrt 5 of light's reach  gap, shared events, tie: 0: 3234, 0; 20: 2248, 40; 40: 1439, 80; 60: 811, 107; 80: 361, 107; 100: 91, 107
+
+11/11 pass
