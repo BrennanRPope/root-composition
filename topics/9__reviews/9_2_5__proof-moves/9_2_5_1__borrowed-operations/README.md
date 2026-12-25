@@ -19,11 +19,10 @@ bringing no proof gain; the maintainer kept them as candidates too (below). The 
 in Lean and work: GROUP BY expands a chain of any length by layers, and the cross product gives a swap across
 dials that carries a shift.
 
-**Dec 10: every candidate is built.** Brennan: "I just wanna keep 'em all because ... as long as it's
-reversible, you can see where it comes from, it's the kind of move that can really help". So NULL, lazy streams and
-swizzle, first marked "no", are candidates now, and all sixteen candidates are in Lean as moves
+**Every candidate is built (Dec 10).** A step earns its place when it is reversible and shows where it comes from, even
+if it shortens no proof. So NULL, lazy streams and swizzle, first marked "no", are candidates now, and all sixteen candidates are in Lean as moves
 ([`Lean_9_2_5_1__Candidates.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean),
-core Lean, no `sorry`): fuse, guard, clamp, pin, defer, bracket, halve, decline (NULL), unroll (lazy streams) and
+core Lean, no `sorry`): fuse, guard, clamp, pin, defer, bracket, halve, decline (NULL), lazy streams and
 swizzle, with GROUP BY and swap across from the earlier round and map, filter, zip and scan as a thin veneer
 over Lean's list functions. Each has a use count and an example in the generated table on [9.2.5](../README.md), and
 `try_moves` tries every one. The rule for admitting a move is on 9.2.5.
@@ -60,7 +59,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | fix | a value the step leaves alone | every line on dial k fixes −1/k, the wall (`lawMap_fixes_wall`, page 0.7); not yet named as a move | yes: absorb and solve could cite it instead of computing |
 | proof as a value | a proof is data passed to the next function (Curry–Howard) | the certificate row of 9.2.5's SQL reading | have |
 | type classes | one definition for every type with the right structure | one proof on a commutative semiring covers every number system ([0.4.4.1](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md)) | have |
-| lazy streams | infinite lists, computed on demand | infinite chains and limits | first marked no (needs limits); kept as the candidate **unroll**: a chain read item by item, any finite part in core Lean |
+| lazy streams | infinite lists, computed on demand | infinite chains and limits | first marked no (needs limits); kept: a chain read item by item, any finite part in core Lean, as the aggregate of its first n values |
 
 ### SQL and relational algebra
 
@@ -184,7 +183,7 @@ Reverse, a record's `with`).
 | FirstOrDefault, DefaultIfEmpty, `??` | give a stand-in value when there is none | replaced by **decline**, which returns "no value" instead of a made-up one (the no-junk-values idea) |
 | record value equality | two records are equal when every field is | `Aff.ext'`: two lines are equal when slope and intercept are (page 0.7); also **yield_equal_numbers_by_equal_affine_maps** |
 | deconstruction, `var (m, b) = f` | take a record apart into its fields | **stretch** and **read** |
-| expression trees, deferred execution | a query kept as data and run later | the reflection behind `constructive_ac`; **defer** and **unroll** |
+| expression trees, deferred execution | a query kept as data and run later | the reflection behind `constructive_ac`; **defer**, and a stream's first n values |
 | immutability, init-only | a value never changes after it is made | every Lean value is immutable |
 
 ### Candidates, likeliest first

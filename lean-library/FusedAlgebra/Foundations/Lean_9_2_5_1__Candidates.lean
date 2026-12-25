@@ -19,7 +19,7 @@
   | interval rows | **yield_composition_monotone_in_both_inputs** (was bracket): on a dial k ≥ 0 with values ≥ 0, a range composes to a range | query |
   | slerp (fractional climb) | **halve**: a half step, h ∘ h = a, climbs twice as fast | camera (keeps the climb) |
   | NULL | **decline**: `solve` returns nothing at the wall instead of a junk value | query |
-  | lazy streams | **unroll**: compose an endless list only as far as asked; guards hold at every depth | query |
+  | lazy streams | the aggregate of an endless list's first n values, only as far as asked; guards hold at every depth | query |
   | swizzle | **swizzle**: swap the parts of a two-part number; its own undo, keeps the size | camera (keeps the size) |
 
   The kinds are 9.2.5's: a camera move changes how a shape is seen and says what it keeps; a query move reads or
@@ -310,10 +310,11 @@ theorem yield_limit_of_composition_equal_composition_of_limits {h : R} (hh : h +
 
 end ConeOrder
 
-/-! ## The three kept despite "no gain": decline (NULL), unroll (lazy streams), swizzle
+/-! ## The three kept despite "no gain": decline (NULL), lazy streams, swizzle
 
 Each was first marked "no gain" because it does not shorten a proof. They are kept because each is reversible and
-shows where it comes from: a known idea is better as one named function than written out longer each time. -/
+shows where it comes from: a known idea is better as one named function than written out longer each time. A stream needs no name of its own: its
+first n values are a chain, so what is read off them is that chain's aggregate. -/
 
 section Decline
 variable {K : Type} [Field K] [DecidableEq K]
@@ -337,36 +338,35 @@ theorem decline_none (f : Aff K) (c : K) : solveOpt f c = none ↔ f.slope = 0 :
 
 end Decline
 
-section Unroll
+/-! ### Streams, read as far as asked
+
+An endless list s : Nat → R is read through its first n values, so its aggregate that far is the aggregate of the chain
+s 0, …, s (n − 1), with no limit taken. -/
+
+section Stream
 variable {R : Type} [CommSemiring R]
 
-/-- The aggregate of the first n values of an endless list (a stream), computed only as far as asked. -/
-def unroll (k : R) (s : Nat → R) : Nat → R
-  | 0 => 0
-  | n + 1 => circK k (unroll k s n) (s n)
+/-- One more value of a stream multiplies the slope of its aggregate by that value's slope. -/
+theorem stretch_aggregate_range_succ (k : R) (s : Nat → R) (n : Nat) :
+    1 + k * (chain k ((List.range (n + 1)).map s)).aggregate =
+      (1 + k * (chain k ((List.range n).map s)).aggregate) * (1 + k * s n) := by
+  rw [List.range_succ, List.map_append, aggregate_append, CircleOp.circK_lift]
+  exact congrArg (fun a => _ * (1 + k * a)) (circK_zero k (s n))
 
-/-- `unroll` of a stream is the aggregate of its first n values. -/
-theorem aggregate_range_eq_unroll (k : R) (s : Nat → R) (n : Nat) : (chain k ((List.range n).map s)).aggregate = unroll k s n :=
-  (running_fold_eq_aggregate (unroll k s) s rfl (fun _ => rfl) n).symm
+/-- The first m values of a stream, then n more: the same as the first m + n at once (the stream shifted by m for the
+    rest).
+    Not an RCL move: its move was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `Function.iterate_add`. -/
+theorem aggregate_range_add (k : R) (s : Nat → R) (m n : Nat) :
+    (chain k ((List.range (m + n)).map s)).aggregate =
+      circK k (chain k ((List.range m).map s)).aggregate (chain k ((List.range n).map fun i => s (m + i))).aggregate := by
+  rw [List.range_add, List.map_append, aggregate_append, List.map_map]; rfl
 
-/-- **unroll**: any prefix's slope is the product of its slopes, with no limit taken. -/
-theorem unroll_stretch (k : R) (s : Nat → R) : ∀ n, 1 + k * unroll k s (n + 1) = (1 + k * unroll k s n) * (1 + k * s n)
-  | n => by simp only [unroll]; exact CircleOp.circK_lift k _ _
+/-- A guarded property of every value of a stream holds for the aggregate of its first n values, at every n. -/
+theorem guard_aggregate_range {k : R} {P : R → Prop} (h : Guarded k P) (s : Nat → R) (hs : ∀ i, P (s i)) (n : Nat) :
+    P (chain k ((List.range n).map s)).aggregate :=
+  guard_aggregate h _ fun a ha => by obtain ⟨i, _, rfl⟩ := List.mem_map.mp ha; exact hs i
 
-/-- Unroll m values, then n more: the same as m + n at once (the stream shifted by m for the rest).
-    Not an RCL move: the move unroll was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `Function.iterate_add`. -/
-theorem unroll_add (k : R) (s : Nat → R) (m n : Nat) :
-    unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n) := by
-  rw [← aggregate_range_eq_unroll, List.range_add, List.map_append, aggregate_append, List.map_map, aggregate_range_eq_unroll]
-  exact congrArg (circK k _) (aggregate_range_eq_unroll k (fun i => s (m + i)) n)
-
-/-- A guard holds at every depth of the stream. -/
-theorem guard_unroll {k : R} {P : R → Prop} (h : Guarded k P) (s : Nat → R) (hs : ∀ i, P (s i)) (n : Nat) :
-    P (unroll k s n) := by
-  rw [← aggregate_range_eq_unroll]
-  exact guard_aggregate h _ fun a ha => by obtain ⟨i, _, rfl⟩ := List.mem_map.mp ha; exact hs i
-
-end Unroll
+end Stream
 
 section Swizzle
 variable {K : Type} [CommRing K]

@@ -740,7 +740,8 @@ that helps. A step is admitted as a move when it can be undone and its source is
 visible: a theorem in the library, or a known idea under its usual name. It does not have to make a proof shorter:
 a known idea earns a move, as a nice function, even when a proof with it is longer. So the three
 operations of [9.2.5.1](9_2_5_1__borrowed-operations/README.md) once marked as bringing no gain (NULL, lazy streams,
-swizzle) are kept and built as candidate moves (`decline`, `unroll`, `swizzle`).
+swizzle) are kept: `decline` and `swizzle` are candidate moves, and a stream is read as the aggregate of its first n
+values.
 
 **Every move is tried (Dec 10).** A move goes on the tactic's try list at once, even at 0 uses. All the moves in the register, candidates at 0 uses included, are on `try_moves`' list; the
 untried ones sit low and climb as their counts grow. No move stays off the list for being new.
@@ -773,8 +774,8 @@ no person names, fields before moves, no duplicates). A move's doc comment names
 where one exists.
 
 **No monads, on purpose.** The language leaves monads out so it stays readable and
-usable by non-specialists. A step that might fail returns an option (`decline`), and a stream is a list
-read lazily by `unroll`; nothing needs a monad's bind. Performance tuning waits.
+usable by non-specialists. A step that might fail returns an option (`decline`), and a stream is read
+as far as asked, as the aggregate of its first n values; nothing needs a monad's bind. Performance tuning waits.
 
 **Long proofs as independent lemmas (guideline, Dec 10).** So that proofs can be checked in parallel, write a long
 proof as separate lemmas that do not lean on each other's insides, then one short proof that joins them. Lean, run
@@ -855,7 +856,7 @@ itself; otherwise a move sits one above the highest move its theorems, tactic or
 column names those moves. The levels say how each move is proved here, so the operation's own rules (compose rules),
 proved through the lift, sit above the lift; the lift, fold, regroup, setting the stretch aside, `constructive_ac` and the
 other level-0 moves are the floor. On Dec 10 the levels run from 0 to 4: `yield_equal_aggregates_by_equal_affine_maps`, `by_slopes` and the guard family
-(`filter`, `scan`, `clamp`, `unroll`) are the highest.
+(`filter`, `scan`, `clamp`) are the highest.
 The model is Three.js over WebGL: Three.js gives simple objects (a mesh, a camera) built from WebGL's lower calls, and
 our level-0 moves play WebGL's part.
 
@@ -881,7 +882,7 @@ Each one is a fact about an expression you can build, grouped by the expression.
 | composition | view as composition normal form | camera | tactic | 0 | 1 | 0 | the operation alone | `example (a b : Int) : circ a b = circK 1 a b := by view_as_composition_normal_form` |
 | composition | yield composition monotone in both inputs | query | candidate | 0 | 1 | 0 | the operation alone | `-- Setting: fractions (P := ofLinearOrder, "not negative" is 0 ≤ x) on a nonnegative dial with nonnegative inputs, -- where both slopes are at least 1. example (k a₁ a₂ b₁ b₂ : Moves.Fraction) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) : circK k a₁ b₁ ≤ circK k a₂ b₂ := by have m : (0 : Moves.Fraction) ≤ circK k a₂ b₂ - circK k a₁ b₁ := yield_composition_monotone_in_both_inputs Moves.Limits.NonnegPart.ofLinearOrder (show (0 : Moves.Fraction) ≤ 1 + k * a₁ by have : 0 ≤ k * a₁ := yield_product_keeps_sign_above_zero .weak hk ha; constructive_linarith) (show (0 : Moves.Fraction) ≤ 1 + k * b₂ by have : 0 ≤ k * b₂ := yield_product_keeps_sign_above_zero .weak hk (show 0 ≤ b₂ by constructive_linarith) constructive_linarith) (show (0 : Moves.Fraction) ≤ a₂ - a₁ by constructive_linarith) (show (0 : Moves.Fraction) ≤ b₂ - b₁ by constructive_linarith) constructive_linarith` |
 | chain | yield end equal start composed with aggregate of steps | query | candidate | 29 | 36 | 0 | the operation alone | `-- Example (dial 1, growth): from 1 to 3 to 7 by steps of 1, since 1 ∘₁ 1 = 3 and 1 ∘₁ 3 = 7. example : circK (1 : Int) (chain 1 ((List.range 2).map fun _ => 1)).aggregate 1 = 7 := yield_end_equal_start_composed_with_aggregate_of_steps (1 : Int) (fun _ => 1) (fun i => [1, 3, 7].getD i 0) 2 (by decide)` |
-| chain | yield aggregate equal by regrouped composition | query | candidate | 19 | 25 | 1 | yield aggregate relation by stepwise relation | `-- Example (dial 2): compose [1, 2] and [3], then compose the two aggregates; the order inside the list does not matter. example : (chain (2 : Int) [3, 1, 2]).aggregate = (chain 2 [(chain 2 [1, 2]).aggregate, (chain 2 [3]).aggregate]).aggregate := yield_aggregate_equal_by_regrouped_composition 2 (blocks := [[1, 2], [3]]) (by decide)` |
+| chain | yield aggregate equal by regrouped composition | query | candidate | 20 | 26 | 1 | yield aggregate relation by stepwise relation | `-- Example (dial 2): compose [1, 2] and [3], then compose the two aggregates; the order inside the list does not matter. example : (chain (2 : Int) [3, 1, 2]).aggregate = (chain 2 [(chain 2 [1, 2]).aggregate, (chain 2 [3]).aggregate]).aggregate := yield_aggregate_equal_by_regrouped_composition 2 (blocks := [[1, 2], [3]]) (by decide)` |
 | chain | yield aggregate relation by stepwise relation | query | candidate | 14 | 14 | 0 | the operation alone | `-- Example (setting: the property "even", kept by composing on dial 2): even numbers compose to an even number. example (l : List Int) (h : ∀ a ∈ l, a % 2 = 0) : (chain 2 l).aggregate % 2 = 0 := by have c := yield_aggregate_relation_by_stepwise_relation (k := 2) (.ofProperty (fun a : Int => a % 2 = 0) rfl fun a b ha hb => by show (a + b + 2 * a * b) % 2 = 0 rw [Int.mul_assoc, Int.add_mul_emod_self_left, Int.add_emod, ha, hb]; rfl) (fun a => a) (fun _ => ()) l h rwa [List.map_id'] at c` |
 | layers | yield layer aggregate of steps equal dial power times iterated sum | query | candidate | 7 | 11 | 0 | the operation alone | `example (k : Int) (u v : Bool → Int) : (Moves.Layers.layerAggregatesOfSteps k [u, v]).face false true = k * (u false * v true) := by refine (Moves.Layers.yield_layer_aggregate_of_steps_equal_dial_power_times_iterated_sum k [u, v] false [true]).trans ?_ show k ^ (0 + 1) * ((0 + v false * 0) + u false * (0 + v true * 1)) = _ rw [Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_zero]; constructive_ring` |
 | layers | yield commutator of layer aggregates equal cross product of lengths | query | candidate | 2 | 2 | 0 | the operation alone | `example (k : Int) (a b : Moves.Layers.LayerAggregates Int Bool) : (Moves.Layers.LayerAggregates.compose k a b).face false true - (Moves.Layers.LayerAggregates.compose k b a).face false true = k * cross (a.length false, a.length true) (b.length false, b.length true) := Moves.Layers.yield_commutator_of_layer_aggregates_equal_cross_product_of_lengths k a b false true` |
@@ -1027,7 +1028,7 @@ Steps any proof may need. They are not about the operation, so they sit outside 
   uses, and the helix comparison is Rouché's theorem with the winding written as a sum. The SQL here is notation.
 - Setting the stretch aside is the polar form z = r·u, with |z| multiplicative and the argument unchanged by a positive scale; known. Ordering tactics by measured success is ordinary proof engineering (Lean's `first` tries tactics in a fixed order).
 - Camera and query: a map that keeps a property, so a test can be done after it, is the standard notion of an invariant (or a property reflected by a map). Sorting proof steps into transformations and observations is our way of writing; the names are ours.
-- The candidates of 9.2.5.1 are known ideas under their usual names: homogeneous coordinates (`defer`), a fixed point (`pin`), an invariant kept by a closure (`guard`, `filter_guard`, `scan_guard`), interval monotonicity (`clamp`, `bracket`), repeated squaring (`halve`), an option type (`decline`), lazy unrolling of a stream (`unroll`) and the shader swizzle v.yx, which swaps a vector's parts (`swizzle`; on a complex number it is the mirror across the line y = x, i times the conjugate, not the conjugate itself). `map`, `filter`, `zip` and `scan` are the standard functional list operations, and `map_aggregate` is the usual fusion rule for a homomorphism and a fold. Counting how often a lemma is used is ordinary proof engineering; letting the count set the order of a tactic's tries is our choice.
+- The candidates of 9.2.5.1 are known ideas under their usual names: homogeneous coordinates (`defer`), a fixed point (`pin`), an invariant kept by a closure (`guard`, `filter_guard`, `scan_guard`), interval monotonicity (`clamp`, `bracket`), repeated squaring (`halve`), an option type (`decline`), reading a stream as far as asked (`aggregate_range_add`) and the shader swizzle v.yx, which swaps a vector's parts (`swizzle`; on a complex number it is the mirror across the line y = x, i times the conjugate, not the conjugate itself). `map`, `filter`, `zip` and `scan` are the standard functional list operations, and `map_aggregate` is the usual fusion rule for a homomorphism and a fold. Counting how often a lemma is used is ordinary proof engineering; letting the count set the order of a tactic's tries is our choice.
 - The valley setting of is unimodal is the known fact that a quasi-convex run (falls, then rises) takes its maximum at an end of any
   range; the naming scheme (`is_`, `yield_`, plain verbs) is ours.
 - **New here.** Nothing new as mathematics. The language is a way of writing.

@@ -65,7 +65,6 @@ names stay where proofs use them, and each has a one-line bridge:
 | `sumL`, `rsum` (plain sums) | on dial 0 | `aggregate_zero_eq_sumL`, `aggregate_zero_range_eq_rsum` |
 | `foldCirc` | on dial 1 | `aggregate_one_eq_foldCirc` |
 | `wpow k a n` (a power) | of n copies of a | `aggregate_replicate_eq_wpow` |
-| `unroll` (the first n of a stream) | of the first n values | `aggregate_range_eq_unroll` |
 | `foldW`, `dfold`, `mall` and other copies in topic files | on the same dial | the section "Copies of the chain" in `Lean_9_2_5__MovesBridges.lean` |
 | `greg`, `isum`, `mass`, `gen` and other totals a page defines for itself | on dial 0, or the dial the page uses | `<name>_eq_aggregate`, right below the definition |
 
