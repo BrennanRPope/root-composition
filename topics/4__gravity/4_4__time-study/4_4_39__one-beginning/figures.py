@@ -16,8 +16,8 @@ data = json.loads(pathlib.Path(__file__).with_name("results.json").read_text())
 c = Canvas(1060, 640)
 c.text(30, 18, "Space as a loop, grown from one event", 21, bold=True)
 c.text(30, 50, "Each ring is a later moment. Every dot is an event, joined by its two strands to the ring before. Orange: an account had room for two, and split.", 14, GREY)
-for (share, halves), lab, cx in zip((((1, 2), True), ((2, 3), True)), ("Everything shared in halves: all split at once", "Room shared two to one: splits spread evenly"), (270, 790)):
-    h, step = Loop(24, 0.9, share, halves=halves), 10.4
+for share, lab, cx in zip(((1, 2), (2, 3)), ("Everything shared in halves: all split at once", "Room shared two to one: splits spread evenly"), (270, 790)):
+    h, step = Loop(24, 0.9, share), 10.4
 
     def spot(t, i):
         a = 2 * pi * (i / h.n[t] + h.drift[t]) - pi / 2
@@ -37,8 +37,8 @@ for (share, halves), lab, cx in zip((((1, 2), True), ((2, 3), True)), ("Everythi
 save_small(c, "figures/ob1_two_loops.png")
 
 # ---- ob2: how even space grows
-c = Canvas(1060, 470)
-c.text(30, 18, "Only one kind of share lets space grow evenly from one event", 21, bold=True)
+c = Canvas(1100, 496)
+c.text(30, 18, "How a split must share for space to grow evenly from one event", 21, bold=True)
 p = Panel(c, (70, 100, 500, 400), (0, 400), (0, 450))
 p.ticks([(v, str(v)) for v in (0, 100, 200, 300, 400)], [(v, str(v)) for v in (0, 200, 400)], "rows since the beginning", "events round the loop")
 for key, col in (("halves", GREY), ("alike", ORANGE), ("even", BLUE)):
@@ -46,15 +46,16 @@ for key, col in (("halves", GREY), ("alike", ORANGE), ("even", BLUE)):
 for y, s, col in ((122, "room two to one, gain in halves", BLUE), (144, "room and gain both two to one", ORANGE), (166, "everything in halves", GREY)):
     c.line([(88, y), (112, y)], col, 3)
     c.text(120, y, s, 14, INK, "lm")
-q = Panel(c, (600, 100, 1030, 400), (0.48, 0.96), (0, 30))
-q.ticks([(1 / 2, "1:1"), (2 / 3, "2:1"), (4 / 5, "4:1"), (8 / 9, "8:1")], [(v, f"{v}%") for v in (0, 10, 20, 30)], "how the room is shared, larger to smaller", "swing in events per unit of room")
-pts = sorted(data["swing"])
-q.line([a for a, v in pts if v < 30], [v for a, v in pts if v < 30], (190, 198, 210), 1.6)
-for a, v in pts:
-    good = any(abs(a / (1 - a) - 2 ** k) < 1e-6 for k in (1, 2, 3, 4))
-    if v < 30:
-        c.dot(*q.at(a, v), 5, BLUE if good else GREY)
-c.text(q.at(0.66, 27)[0], q.at(0.5, 27)[1], "1:1 is off the top, at 68%", 13, GREY, "lm")
+q = Panel(c, (600, 100, 1030, 400), (0.495, 0.955), (0.035, 0.965), frame=False)
+for i, row in enumerate(data["map"]):
+    for j, v in enumerate(row):
+        x, y, f = 0.5 + 0.01 * i, 0.04 + 0.01 * j, min(1, v / 0.12)
+        (x0, y0), (x1, y1) = q.at(x - 0.0052, y - 0.0052), q.at(x + 0.0052, y + 0.0052)
+        c.poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], fill=tuple(int(u + (w - u) * f) for u, w in zip((236, 243, 250), (222, 121, 28))))
+q.ticks([(1 / 2, "1:1"), (2 / 3, "2:1"), (4 / 5, "4:1"), (8 / 9, "8:1")], [(1 / 4, "1:3"), (1 / 2, "1:1"), (3 / 4, "3:1")], "how the room is shared", "how the gain is shared, larger room's part first")
+for v in (2 / 3, 4 / 5, 8 / 9):
+    c.dot(*q.at(v, 0.5), 7, BLUE)
+c.text(815, 448, "Colour: how far some 3,000 events stray from steady growth, orange 12% or more.\nBlue dots: never more than two events, at every size run.", 13, GREY, "ma")
 save_small(c, "figures/ob2_even_growth.png")
 
 # ---- ob3: content on one stretch

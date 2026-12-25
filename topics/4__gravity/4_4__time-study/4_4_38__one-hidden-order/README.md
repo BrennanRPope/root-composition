@@ -97,7 +97,7 @@ worked out from the answers, and the table of answers doesn't notice the order. 
 ## What it could become
 
 1. **A reason for one order.** It would take something that both sides can feel and that differs between clocks. Growth is ruled out here, for every rule in which an event looks only at its parents.
-2. **A beginning in place of a first row.** Done on [4.4.39](../4_4_39__one-beginning/README.md): grown from one event, equal counts single out the beginning and no frame.
+2. **A beginning in place of a first row.** Done on [4.4.39](../4_4_39__one-beginning/README.md): grown from one event, the first row's frame goes, and that of the expansion is left.
 3. **Ties.** The same history, with a pair written along it: do ties follow the gap at every distance?
 4. **Ready to the end in Lean.** The Lean file takes a finished log as given; that a log with a last row can always be finished is run by the checks.
 

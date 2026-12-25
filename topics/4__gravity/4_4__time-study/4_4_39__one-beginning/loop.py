@@ -7,13 +7,13 @@ ONE = 2 ** 40
 
 
 class Loop:
-    """share: (a, b), the larger part of a split is a out of b. halves: the gain and the toll are split in halves,
-    whatever the room does; if not, in the same shares as the room. gain: events' worth of room the first account earns a row.
+    """share: (a, b), the larger part of a split is a out of b. pace: the part of the gain, and of the toll, that goes
+    with the larger part of the room; halves unless said otherwise. gain: events' worth of room the first account earns a row.
     start: how many equal first events (1 is the page's case). larger: which side gets the larger part of the room, "hand" (the way the account was
     going) or "first" (always left). toll(t, rows): called once at row t=since; gives each account's toll as a part of its gain.
     n[t]: events in row t. at[t][k]: the first event that birth k of row t writes. tolls[t]: running total of toll along row t."""
 
-    def __init__(self, rows, gain, share=(2, 3), halves=True, room=1.0, start=1, larger="hand", since=None, toll=None):
+    def __init__(self, rows, gain, share=(2, 3), pace=(1, 2), room=1.0, start=1, larger="hand", since=None, toll=None):
         room = np.full(start, int(room * ONE), np.int64)
         wage = np.full(start, int(gain * ONE) // start, np.int64)
         tolls = np.zeros(start, np.int64)
@@ -30,7 +30,7 @@ class Loop:
             at = np.concatenate([[0], np.cumsum(k)])
             i = at[:-1][hit]
             out = []
-            for v, (p, q) in ((room, share), (wage, (1, 2) if halves else share), (tolls, (1, 2) if halves else share)):
+            for v, (p, q) in ((room, share), (wage, pace), (tolls, pace)):
                 big = v[hit] // q * p + v[hit] % q * p // q
                 w = np.repeat(v, k)
                 keep_left = not left if larger == "hand" else True
@@ -120,3 +120,40 @@ def radar(h, t, i, away):
         return None
     a, b = sent[-1], t + home[0]
     return (h.past(a, h.index(a, place)) * h.past(b, h.index(b, place))) ** 0.5 / h.past(t, i)
+
+
+def splits(room, pace, top):
+    """When the accounts grown from one split, in order, as the total room at that moment; rows made very short, so nothing is rounded to a row.
+    room: the larger part of the room; pace: the part of the gain that goes with it. Where the accounts lie doesn't matter for this."""
+    at, gain, out = np.array([2.0]), np.array([1.0]), []
+    while len(at):
+        out.append(at)
+        at = np.concatenate([at + 2 * (1 - room) / (gain * pace), at + 2 * room / (gain * (1 - pace))])
+        gain = np.concatenate([gain * pace, gain * (1 - pace)])
+        at, gain = at[at < top], gain[at < top]
+    return np.sort(np.concatenate(out))
+
+
+def uneven(room, pace, top):
+    """How far the number of events strays from steady growth over the last two doublings: in events, and as a part of all events."""
+    at = splits(room, pace, top)
+    n = np.arange(1, len(at) + 1)
+    late = at > top / 4
+    n, at = n[late], at[late]
+    off = n - (n * at).sum() / (at * at).sum() * at
+    return float(np.ptp(off)), float(np.ptp(off) / n[-1])
+
+
+def round_trips(h, t, i, gain, speed=0.0):
+    """Light sent both ways round the loop from event (t, i) by an observer, who gets both back: his own time to each return, and the growth of the past
+    count at the first. speed: how fast the observer crosses the places, as a rapidity; 0 rides with the growth."""
+    n, rows = np.array(h.n), np.arange(len(h.n))
+    out = [h.follow(t, i, s) / n + h.drift for s in "RL"]
+    own = np.linspace(0, 80 * t, 400001)
+    time, far = t + own * np.cosh(speed), own * np.sinh(speed)       # a straight line in flat spacetime, seen from the beginning
+    clock, angle = np.sqrt(time ** 2 - far ** 2), np.arctanh(far / time)
+    place = i / n[t] + h.drift[t] + np.interp(rows, clock, angle) / (1.5 * gain)     # one turn of the loop is a rapidity of 1.5 times the gain
+    home = [t + np.nonzero(way * (ray - place)[t:] >= 1)[0][0] for way, ray in zip((1, -1), out)]
+    r = home[0]
+    grown = h.past(r, h.index(r, place[r])) / h.past(t, i)
+    return [float(np.interp(v, clock, own)) for v in home], grown

@@ -8,7 +8,7 @@
 ![Two nets of dots in rings round one middle dot. On the left the orange dots sit together on certain rings; on the right they are strewn evenly](figures/ob1_two_loops.png)
 
 **What this is.** 4.4.38's log started from a row of many events. That row was put in by hand twice over: its frame could be read off the later counts, and its first accounts had to be handed out in just the right mix. Can the log start from **one event** instead?
-Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **10 of 10 pass** in about 30 s; three of them keep a miss. Bars set before the run are below. Pictures: [`figures.py`](figures.py).
+Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **11 of 11 pass** in about a minute; three of them keep a miss. Bars set before the run are below. Pictures: [`figures.py`](figures.py).
 
 **What it isn't.** One direction of space, so a consistency test and not gravity. The growth rule is still put in by hand, and this page adds a sentence to it: how a split shares.
 
@@ -17,17 +17,18 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 **Yes, and it needs less put in than before.**
 
 1. **One event is enough.** Its two strands meet each other, so space is a small loop, and the loop grows.
-2. **The even mix comes by itself,** if a split shares the room two to one and the gain in halves. 4.4.37 had to hand out its first accounts with care. Now there is one first account, and any will do that was tried.
-3. **No row is remembered.** The log can be flat, and its counts single out the beginning, not a frame laid across it. Every place sees the same.
+2. **The even mix comes by itself,** for a wide class of ways to share. 4.4.37 had to hand out its first accounts with care. Now there is one first account, and any will do that was tried. The page uses the simplest share that never strays: the room two to one, the gain in halves.
+3. **The frame has moved, not gone.** No frame is laid across space by hand any more. What is left is the frame of the expansion itself: at each event, the motion that comes straight from the beginning. Every place has its own, and every place sees the same. Bends don't show it. Past counts do, and so does light
+   that has gone once round the whole loop.
 4. **Content still bends** patches by the rule of [4.4.35](../4_4_35__content-sets-growth/README.md): 1.05 of what is expected with content everywhere, 1.06 with content on one stretch.
 5. **Any legal order still writes the same history,** although the first strands meet each other.
 
 | Step | Relativity: every observer reads the same | Quantum: waves, and a pair read in either order |
 |---|---|---|
-| One event instead of a row | **Passes**: a far event's count is the geometric mean of an observer's own two counts, from every place | Nothing new: any legal order writes the same history |
-| Space as a loop | **In part**: a loop always has one frame in which light sent both ways round comes back together, though no small patch shows it | **Watch**: "the left end first" has no meaning all the way round a loop |
+| One event instead of a row | **In part**: every place that rides with the growth sees the same, and none is picked; an observer who crosses the places can tell, from past counts | Nothing new: any legal order writes the same history |
+| Space as a loop | **In part**: light sent both ways round comes back together only for those who ride with the growth; no small patch shows it | **Watch**: "the left end first" has no meaning all the way round a loop |
 
-**Is it a lead worth following? Yes.** Two things put in by hand are gone, and the sharing rule that replaces them can be worked out from one demand: grow evenly.
+**Is it a lead worth following? Yes.** The first row is gone, with its frame and its hand-made mix. The frame that is left is the one our own universe has too: that of its expansion.
 
 ## Set down before the run
 
@@ -41,6 +42,8 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 5. **Every place alike.** *Pass:* at one depth, past counts differ by less than 2% round the loop.
 6. **Any legal order.** *Pass:* the history is the same in every order tried, although the first strands meet each other.
 7. **Content.** *Pass:* with content everywhere, and with content on one stretch, patches bend by the same rule within 10%.
+
+Two questions were asked after the run, with no bar set beforehand: which other shares work (step 3), and where the frame went (step 4).
 
 **How it came out.** 1 missed as expected. **2 missed**, and the miss led to the rule. **3 passed late**: from row 400 on it is inside the bar, from row 100 it is at 0.03, and from row 20 it is at 0.07, where a corner of a patch holds only a few hundred events. 4 to 7 passed.
 
@@ -58,26 +61,41 @@ Unequal shares should spread the beats. Shared two to one, in room and gain alik
 
 So share them differently: **the gain in halves, the room two to one.** Now the loop grows as evenly as whole numbers allow, within one in a hundred for the four gains tried.
 
-![Left: a staircase, a rough line and a straight line. Right: a curve that touches zero at two to one, four to one and eight to one](figures/ob2_even_growth.png)
+![Left: a staircase, a rough line and a straight line. Right: a pale map with an orange streak up the diagonal, an orange band across the middle, and three blue dots in that band](figures/ob2_even_growth.png)
 
 **Why two to one.** *Shape:* a ruler marked by halving. After a split one event needs one step more of room, the other two steps, before it splits again; and at every split both take twice as long as at the last one, since the gain was halved. So the time of a split is a sum in which each earlier split
 counts half as much as the one after it, with a one or a two in each place. Those are the binary numbers. They lie at equal gaps, and they fill the stretch from one doubling to the next exactly, where the next generation takes over (checked: generation 12, 4,096 splits, all gaps equal, last over first two).
 
-*Equation:* with shares s and 1 − s of the room for two, the two waits stand as s to 1 − s. They fill the line evenly, with no gap and no uneven overlap, when that ratio is 2. For 4, 8, … the generations overlap in two, three, … full layers, which is even too. For 1 they all fall on one spot. All thirteen shares tried fit this:
-the swing drops at 2:1, 4:1, 8:1 and 16:1 and nowhere else (picture, right).
+*Equation:* with shares s and 1 − s of the room for two, the two waits stand as s to 1 − s. They fill the line evenly, with no gap and no uneven overlap, when that ratio is 2. For 4, 8, … the generations overlap in two, three, … full layers, which is even too. For 1 they all fall on one spot.
 
-*Rule of thumb:* halve what sets the pace, and double what sets the start. Two to one is the simplest that works.
+**The whole class.** The gain needn't be halved either. The picture on the right shows every way to share, and three kinds come out:
+
+1. **Never strays:** the gain in halves, the room 2:1, 4:1, 8:1 and so on. The number of events stays within two of steady growth, at 700 events and at 47,000 alike.
+2. **Even in the long run:** most shares with an unequal gain, such as the room 1:1 and the gain 2:1. They stray by about one in a hundred at 47,000 events, and slowly less. An empty loop is still flat with them, with somewhat more scatter.
+3. **Waves that stay:** room and gain shared alike (the diagonal), or the gain in halves with any other room (the band). Ten in a hundred and more.
+
+*Shape:* in the first kind the splits fall like the marks on a ruler. In the second they fall like thrown dice, and evenness comes from there being many. In the third they march in step.
+
+**What picks two to one?** So far only evenness, and that only if it is asked for to the last event. Within the first kind it is the one whose generations don't overlap, and the one nearest to equal parts. That is a reason to prefer it, not a derivation. Anything in the theory that fixes it would be worth more than the choice.
 
 ### 4. What the counts remember
 
 *Shape:* rings on a pond. From a row, equal counts first follow the row. From one event they follow the event.
 
-The test is one any observer can do. Send light to a far event, get it back, and note your own past count both times. **The far event's count is the geometric mean of your two** (B4: 0.97 to 1.01 of it, from every place tried). A log started from a row of 200 gives 0.56 where the early counts still feel the row.
+The test is one any observer can do. Send light to a far event, get it back, and note your own past count both times. For anyone who rides with the growth, **the far event's count is the geometric mean of the two** (B4: 0.97 to 1.01 of it, from every place tried). A log started from a row of 200 gives 0.56 where the early counts still feel the row.
 
 Why a geometric mean: with one beginning a count is a clock time squared, and a clock time to a far event is, for light sent and returned, √(first · second). That is ordinary flat spacetime seen from inside the light cone of one event, where places part at steady speeds and each may call itself at rest.
 It is known as the Milne universe. Here it isn't put in. It is what an empty log with one beginning looks like.
 
-**What is left of a frame.** Closing space into a loop has a price that is also known: light sent both ways round comes back together only for the places that ride with the growth. No small patch shows this. Only a trip round everything does. Space without a loop would need infinitely many events, or an edge.
+**Where did the frame go?** Not away. [4.4.33](../4_4_33__strands-and-frames/README.md) found that finitely many strands always bring a rest frame, and one beginning is no way round that. It is now the frame of the expansion, and it shows in two ways that agree:
+
+- **By past counts, at each event.** Equal counts lie across one motion, the one that comes straight from the beginning. From a row, that motion was the same for all of space and set by hand. From one event each place has its own, moving against its neighbour's, and no place is special.
+- **By light round the loop.** Sent both ways, it comes back together only for those who ride with the growth (B8: the two trips take equal time within 6%, against 1.2, 1.8 and 3.3 to one for observers at rapidity 0.1, 0.3 and 0.6). This is known for any closed space.
+
+*How long does the loop keep its secret?* The first account sets the size of the loop: once round is a rapidity of three halves of its gain g. So light needs until the past count has grown **e to the 3g** times (B8: 8.1, 20, 85 and 410 against 8.2, 20, 90 and 403). Before that, no light has gone round, and nothing
+seen from inside tells a loop from an endless line. *Shape:* a sailor who never leaves the harbour has no way to tell that the sea is round.
+
+Bends don't show the frame at all. An empty loop is flat wherever one looks.
 
 ### 5. Content
 
@@ -99,10 +117,11 @@ Everything in it is local, in whole numbers, and reads the two parents only. **P
 2. Loops and pairs: which end of an entangled pair goes first can't be "the left one" on a loop.
 3. Work out why the first few dozen rows bend slightly the same way (−0.07 from row 20), and whether that is only the coarse start.
 4. In Lean: the equal gaps of one generation's splits, which is a statement about whole numbers.
+5. What fixes the share, if anything does, and what fixes the first gain, which sets the size of the loop.
 
 ## Assumptions
 
-- The rule above, put in by hand; the sharing two to one is chosen because it grows evenly, not derived from the axioms.
+- The rule above, put in by hand; the sharing two to one is chosen from a wide class because it never strays, not derived from the axioms.
 - Space closes into a loop. The other choice with finitely many events, two strands that never meet anything, writes nothing further.
 - Light rays and bends are read off as on 4.4.35. All results of the runs are numerical, at the sizes given; the argument of step 3 is exact for rows made very short, and holds here up to the rounding to whole rows.
 - That any legal order writes the same history is the argument of 4.4.38, with a Lean file for a first row in a line; the loop is checked in 103 orders.
@@ -115,6 +134,7 @@ Everything in it is local, in whole numbers, and reads the two parents only. **P
 | Light sent both ways round a closed space picks out one frame, though no small patch does | Known |
 | Halving puts even marks on a line; reading binary digits backwards spreads points evenly | Known: the van der Corput sequence |
 | Sizes under splitting in fixed shares settle with density 1/(2H), slowly | Known: Kakutani's splitting, renewal theory |
-| Sharing the room two to one and the gain in halves makes a log from one event grow evenly; so do 4:1 and 8:1 and no other share tried | Ours as far as we know; not yet searched for in print |
+| The three kinds of shares: never strays (gain halved, room 2:1, 4:1, 8:1 …), even in the long run, waves that stay | Ours as far as we know, numerical but for the 2:1 argument; not yet searched for in print |
+| Light once round the loop returns when the past count has grown e to the 3g times | Ours for this rule; the geometry behind it is known (flat spacetime with a boost as its period) |
 | A growing log from one event, flat when empty, with counts that every observer relates by the geometric mean | Ours, checked numerically; what it resembles is known |
 | Content bends it by the rule of 4.4.35 | Ours, numerical; the rule put in by hand |

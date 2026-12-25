@@ -6,7 +6,7 @@ import random
 import sys
 from math import log
 import numpy as np
-from loop import ONE, Loop, bend, pay, radar
+from loop import ONE, Loop, bend, pay, radar, round_trips, uneven
 
 sys.path.append(str(pathlib.Path(__file__).resolve().parents[1] / "4_4_38__one-hidden-order"))
 from births import Log
@@ -38,7 +38,7 @@ check("B1 (a miss, as expected) accounts that split in halves from one beginning
 
 # ---- 2: unequal shares
 entropy = -(2 * log(2 / 3) + log(1 / 3)) / 3
-alike = Loop(1500, 1, (2, 3), halves=False)
+alike = Loop(1500, 1, (2, 3), pace=(2, 3))
 off = [fill(alike, t) * 2 * entropy - 1 for t in late]
 check("B2 (a miss) one third to two thirds in room and gain alike, the sizes spread far too slowly", max(map(abs, off)) > 0.03,
       f"still {100 * min(off):+.0f}% to {100 * max(off):+.0f}% off the known value after row 200; the bar was 3%")
@@ -46,29 +46,31 @@ even = {g: Loop(1500, g) for g in (0.7, 1, 2, 5)}
 worst = {g: max(abs(fill(h, t) * 4 / 3 - 1) for t in late) for g, h in even.items()}
 check("B2 then: share the room one third to two thirds and the gain in halves, and space grows evenly by itself", max(worst.values()) < 0.01,
       "events in rows 1 to 12: " + str(even[1].n[1:13]) + "; events per unit of room stay at three quarters within " + ", ".join(f"{100 * v:.1f}% (gain {g})" for g, v in worst.items()))
-shares = {(k, k + 1): Loop(1500, 1, (k, k + 1)) for k in range(1, 10)} | {s: Loop(1500, 1, s) for s in ((3, 5), (5, 8), (5, 7), (16, 17))}
-other = {s: np.ptp([fill(h, t) for t in late]) / np.mean([fill(h, t) for t in late]) for s, h in shares.items()}
-doubling = {(2, 3), (4, 5), (8, 9), (16, 17)}
-check("B2 then: which shares do it: the larger part must be 2, 4, 8 … times the smaller, and nothing else tried does", max(other[s] for s in doubling) < 0.025 and min(v for s, v in other.items() if s not in doubling) > 0.035,
-      "swing in events per unit of room: " + ", ".join(f"{a}/{b}: {100 * v:.0f}%" for (a, b), v in sorted(other.items(), key=lambda kv: kv[0][0] / kv[0][1])))
-splits = []                                                  # when each account of one generation splits, the rows made very short
-stack = [(1.0, 1.0, 0.0, 0)]
+named = {"2:1, 1:1": (2 / 3, 1 / 2), "4:1, 1:1": (4 / 5, 1 / 2), "8:1, 1:1": (8 / 9, 1 / 2), "1:1, 2:1": (1 / 2, 2 / 3), "3:1, 1:3": (3 / 4, 1 / 4), "2:1, 1:2": (2 / 3, 1 / 3),
+         "7:3, 2:3": (0.7, 0.4), "1:1, 1:1": (1 / 2, 1 / 2), "3:2, 1:1": (3 / 5, 1 / 2), "3:1, 1:1": (3 / 4, 1 / 2), "2:1, 2:1": (2 / 3, 2 / 3), "3:2, 3:2": (3 / 5, 3 / 5)}
+strays = {k: [uneven(*v, 2 ** p) for p in (10, 13, 16)] for k, v in named.items()}
+kinds = {"exact": list(named)[:3], "loose": list(named)[3:7], "never": list(named)[7:]}
+check("B2 then: which shares do it (room, then gain): halved gain with room 2:1, 4:1 or 8:1 stays within two events for good; most unequal gains stay within two in a hundred; room and gain alike, or a halved gain with other rooms, keep waves",
+      all(e < 2 for k in kinds["exact"] for e, _ in strays[k]) and all(p[2][1] < 0.02 and p[2][0] > 100 for p in (strays[k] for k in kinds["loose"])) and all(strays[k][2][1] > 0.07 for k in kinds["never"]),
+      "strays from steady growth at 700, 6,000 and 47,000 events or so: " + "; ".join(f"{k}: " + ", ".join(f"{e:.1f}" if e < 10 else f"{e:.0f}" for e, _ in v) + f" ({100 * v[2][1]:.1f}%)" for k, v in strays.items()))
+times, stack = [], [(1.0, 1.0, 0.0, 0)]                      # when each account of one generation splits, the rows made very short
 while stack:
     room, gain, t, k = stack.pop()
     t += (2 - room) / gain
     if k == 12:
-        splits.append(t)
+        times.append(t)
         continue
     stack += [(4 / 3, gain / 2, t, k + 1), (2 / 3, gain / 2, t, k + 1)]
-gaps = np.diff(sorted(splits))
-check("B2 then: the reason, one generation's splits are evenly spaced in time, and the next generation starts where it ends", np.ptp(gaps) < 1e-6 * gaps.mean() and abs(max(splits) / min(splits) - 2) < 0.001,
-      f"generation 12: {len(splits)} splits, every gap the same, last over first {max(splits) / min(splits):.4f}")
+gaps = np.diff(sorted(times))
+check("B2 then: the reason for 2:1, one generation's splits are evenly spaced in time, and the next generation starts where it ends", np.ptp(gaps) < 1e-6 * gaps.mean() and abs(max(times) / min(times) - 2) < 0.001,
+      f"generation 12: {len(times)} splits, every gap the same, last over first {max(times) / min(times):.4f}")
 
 # ---- 3: flat when empty
 long = {g: Loop(2400, g) for g in (1, 3)}
 flat = {(g, a): bends(h, a, 2390)[0] for g, h in long.items() for a in (20, 100, 400, 1000)}
-check("B3 an empty loop doesn't bend, once some hundred events have been written", all(abs(v.mean()) <= 0.035 and v.std() <= 0.035 for (g, a), v in flat.items() if a >= 100),
-      "; ".join(f"gain {g} from row {a}: {v.mean():+.3f}, scatter {v.std():.3f}" for (g, a), v in flat.items()) + ". From row 20 it misses the bar: a corner then holds a few hundred events")
+loose = {f"{a}, {b}": np.concatenate([bends(Loop(2400, 1, a, b), t, 2390)[0] for t in (100, 400)]) for a, b in (((3, 4), (1, 4)), ((1, 2), (2, 3)))}
+check("B3 an empty loop doesn't bend, once some hundred events have been written", all(abs(v.mean()) <= 0.035 and v.std() <= 0.035 for (g, a), v in flat.items() if a >= 100) and all(abs(v.mean()) < 0.03 and v.std() < 0.07 for v in loose.values()),
+      "; ".join(f"gain {g} from row {a}: {v.mean():+.3f}, scatter {v.std():.3f}" for (g, a), v in flat.items()) + ". From row 20 it misses the bar: a corner then holds a few hundred events. Shares even only in the long run: " + ", ".join(f"{v.mean():+.3f}, scatter {v.std():.3f}" for v in loose.values()))
 
 # ---- 4: no row, no frame
 h = long[3]
@@ -121,7 +123,21 @@ free = abs(e_some) < 0.01
 check("B7 content bends patches by the same rule: everywhere, and on one stretch while the rest stays flat", abs(s_all - 1) < 0.1 and abs(s_some - 1) < 0.1 and abs(b_some[free].mean()) < 0.03,
       f"measured over expected: everywhere {s_all:.2f}, one stretch {s_some:.2f}; beside the stretch {b_some[free].mean():+.3f}")
 
-saved = {"halves": halves.n[:400], "even": even[1].n[:400], "alike": alike.n[:400], "swing": [[a / b, 100 * float(v)] for (a, b), v in other.items()],
+# ---- 8, asked afterwards: has the frame gone, or moved?
+rest, grown = {}, {}
+for g in (0.7, 1, 1.5, 2):
+    v, start = Loop(3200, g), int(2300 / np.exp(1.5 * g))      # as late as leaves time for the trip
+    trips = [round_trips(v, start, v.index(start, k / 6), g) for k in range(6)]
+    rest[g] = float(np.mean([a / b for (a, b), _ in trips]))
+    grown[g] = float(np.exp(np.mean([np.log(c) for _, c in trips])))
+one = Loop(3000, 1)
+moving = {s: float(np.mean([a / b for (a, b), _ in (round_trips(one, 60, one.index(60, k / 6), 1, s) for k in range(6))])) for s in (0.1, 0.3, 0.6)}
+check("B8 the frame has moved, not gone: light sent both ways round the loop comes back together only for an observer who rides with the growth, and not before the past count has grown by e to three times the gain",
+      all(abs(v - 1) < 0.1 for v in rest.values()) and min(moving.values()) > 1.15 and all(abs(c / np.exp(3 * g) - 1) < 0.1 for g, c in grown.items()),
+      "own times to the two returns, one over the other: riding " + ", ".join(f"{v:.2f}" for v in rest.values()) + "; moving at rapidity 0.1, 0.3, 0.6: " + ", ".join(f"{v:.2f}" for v in moving.values())
+      + "; growth of the count, against e^3g: " + ", ".join(f"{c:.1f} / {np.exp(3 * g):.1f}" for g, c in grown.items()))
+
+saved = {"halves": halves.n[:400], "even": even[1].n[:400], "alike": alike.n[:400], "map": [[round(uneven(0.5 + 0.01 * i, 0.01 * j, 4096)[1], 4) for j in range(4, 97)] for i in range(46)],
          "stretch": [[k / 24 for k in range(24)], b_some.tolist(), e_some.tolist()], "radar": {f"{n}, row {t}, {a}": v for (n, t, a), v in far.items()}}
 pathlib.Path(__file__).with_name("results.json").write_text(json.dumps(saved) + "\n")
 print(f"\n{sum(results)} of {len(results)} pass")
