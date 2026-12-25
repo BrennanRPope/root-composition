@@ -30,7 +30,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 namespace MeasureProbability
 
 open CircleOp
-open StatFused (Ex Ex_add Ex_smul Ex_const)
+open StatFused (Ex Ex_append Ex_add Ex_smul Ex_const)
 
 set_option linter.unusedSectionVars false
 
@@ -226,9 +226,8 @@ def mass {α : Type} : List (α × Moves.Fraction) → Moves.Fraction
 theorem mass_eq_aggregate {α : Type} (l : List (α × Moves.Fraction)) : mass l = (CircleOp.chain 0 (l.map Prod.snd)).aggregate :=
   Moves.list_sum_eq_aggregate mass _ rfl (fun _ _ => rfl) l
 
-theorem Ex_append {α : Type} (l m : List (α × Moves.Fraction)) (f : α → Moves.Fraction) :
-    Ex (l ++ m) f = Ex l f + Ex m f :=
-  StatFused.Ex_append l m f
+-- `Ex_append` (averages over two joined lists add): same statement as `StatFused.Ex_append` (page 7.2.8), kept there
+-- (one proof per fact, Dec 25, 2026).
 
 theorem Ex_row {α β : Type} (a : α) (w : Moves.Fraction) (vs : List (β × Moves.Fraction)) (F : α × β → Moves.Fraction) :
     Ex (vs.map (fun bv => ((a, bv.1), w * bv.2))) F = w * Ex vs (fun b => F (a, b)) := by

@@ -419,17 +419,16 @@ theorem chain3_disc (a b : Moves.Fraction) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 
 theorem wick_num (i k a b : Moves.Fraction) :
     i * a + i * b + k * (i * a) * (i * b) = i * (a + b + (i * k) * a * b) := by constructive_ring
 
-/-- …and denominator.  On the k = 0 axis thermal tanh addition (two walls)
-    becomes quantum tan addition (a turn). Over any commutative ring, since no fraction i has i·i = −1;
-    `wick_den_witness` is a number that does. The same fact as `ShapeDependencies.turn_den`, proved there. -/
-theorem wick_den {R : Type} [Lean.Grind.CommRing R] (i q a b : R) (hi : i * i = -1) :
-    1 - q * (i * a) * (i * b) = 1 - (-q) * a * b := ShapeDependencies.turn_den i q a b hi
+-- …and denominator: `wick_den` (1 − q·(i·a)·(i·b) = 1 − (−q)·a·b when i·i = −1): same statement as
+-- `ShapeDependencies.turn_den`, kept there (one proof per fact, Dec 25, 2026).
+-- On the k = 0 axis thermal tanh addition (two walls) becomes quantum tan addition (a turn). It is stated over any
+-- commutative ring, since no fraction i has i·i = −1; `wick_den_witness` is a number that does.
 
-/-- **`wick_den` is not empty:** 9 among the whole numbers that wrap round 41 has 9·9 = −1, and the identity holds
+/-- **The denominator's condition can be met** (`ShapeDependencies.turn_den` is not empty): 9 among the whole numbers that wrap round 41 has 9·9 = −1, and the identity holds
     there for every q, a and b. -/
 theorem wick_den_witness : ∃ i : WrapAroundField.Wrap41,
     i * i = -1 ∧ ∀ q a b, 1 - q * (i * a) * (i * b) = 1 - (-q) * a * b :=
-  ⟨9, by decide, fun q a b => wick_den 9 q a b (by decide)⟩
+  ⟨9, by decide, fun q a b => ShapeDependencies.turn_den 9 q a b (by decide)⟩
 
 /-! ## 10. Fluctuation theorems and chemistry -/
 

@@ -2265,7 +2265,6 @@ CausalComposition.Topics.Lean_4_5_4__FuzzyFrame	FuzzyFrame.last_is_neg_v4
 CausalComposition.Topics.Lean_4_5_4__FuzzyFrame	FuzzyFrame.moments_nonneg	
 CausalComposition.Topics.Lean_4_5_4__FuzzyFrame	FuzzyFrame.oddFrame_orthogonal	
 CausalComposition.Topics.Lean_4_5_4__FuzzyFrame	FuzzyFrame.pinned_alpha	
-CausalComposition.Topics.Lean_4_5_4__HoloGluing	HoloGluing.complement_mul	propext
 CausalComposition.Topics.Lean_4_5_4__HoloGluing	HoloGluing.conformal	propext
 CausalComposition.Topics.Lean_4_5_4__HoloGluing	HoloGluing.gluing_cleared	propext
 CausalComposition.Topics.Lean_4_5_4__HoloGluing	HoloGluing.height_flow	propext
@@ -2468,7 +2467,6 @@ CausalComposition.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.unattainable	pro
 CausalComposition.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.vel_identity	propext, Quot.sound
 CausalComposition.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.vel_wall_neg	propext, Quot.sound
 CausalComposition.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.vel_wall_pos	propext, Quot.sound
-CausalComposition.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.wick_den	propext
 CausalComposition.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.wick_den_witness	propext
 CausalComposition.Topics.Lean_5_2_1__Thermodynamics	ThermoFused.wick_num	propext, Quot.sound
 CausalComposition.Topics.Lean_5_5_2__DialPotential	DialPotential.conformal_gamma	propext, Quot.sound

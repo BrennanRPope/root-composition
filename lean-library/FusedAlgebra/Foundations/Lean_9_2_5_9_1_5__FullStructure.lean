@@ -359,8 +359,8 @@ section LayerAggregatesAsSums
 variable {A R ι : Type} [CommSemiring R]
 open LayerAggregates
 
-/-- Nothing at the back makes nothing: another name for `cutSum_zero_right`, which no longer asks for subtraction. -/
-theorem cutSum_nothing_after (a : List ι → R) (w : List ι) : cutSum a (fun _ => 0) w = 0 := cutSum_zero_right a w
+-- `cutSum_nothing_after` (nothing at the back makes nothing): same statement as `cutSum_zero_right` (page 9.2.5.9.1),
+-- kept there (one proof per fact, Dec 25, 2026).
 
 /-- Layer aggregates add entry by entry. -/
 instance : AddCommMonoid (LayerAggregates R ι) where
@@ -380,7 +380,7 @@ def CrossTerm.ofLayerAggregates (k : R) : CrossTerm (LayerAggregates R ι) where
     have h1 := cutSum_add_mul_left k c.entry (cutSum a.entry b.entry) (fun _ => 0) w
     have h2 := cutSum_add_mul_right k (fun _ => 0) (cutSum b.entry c.entry) a.entry w
     rw [cutSum_of_zero_after c.entry (fun _ => 0) w fun _ _ => rfl] at h1
-    rw [cutSum_nothing_after] at h2
+    rw [cutSum_zero_right] at h2
     rw [show (fun u => k * cutSum a.entry b.entry u) = fun u => k * cutSum a.entry b.entry u + 0 from funext fun u => by constructive_ring, h1,
       show (fun u => k * cutSum b.entry c.entry u) = fun u => 0 + k * cutSum b.entry c.entry u from funext fun u => by constructive_ring, h2,
       cutSum_assoc]
@@ -399,7 +399,7 @@ def CrossTerm.ofLayerAggregates (k : R) : CrossTerm (LayerAggregates R ι) where
     show k * cutSum (fun _ => 0) a.entry w = 0
     rw [cutSum_of_zero_after a.entry (fun _ => 0) w fun _ _ => rfl]; constructive_ring)
   zero_right a := LayerAggregates.ext (funext fun w => by
-    show k * cutSum a.entry (fun _ => 0) w = 0; rw [cutSum_nothing_after]; constructive_ring)
+    show k * cutSum a.entry (fun _ => 0) w = 0; rw [cutSum_zero_right]; constructive_ring)
 
 theorem compose_ofLayerAggregates (k : R) : (CrossTerm.ofLayerAggregates (R := R) (ι := ι) k).compose = LayerAggregates.compose k := rfl
 

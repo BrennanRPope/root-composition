@@ -862,6 +862,8 @@ number on this page.
   ring or field (`ising_fixed` also asks for 2 ≠ 0, true of the fractions). Each has a witness theorem beside it that
   meets every hypothesis in the field of 41 elements (`WrapAroundField`, on page 9.2.5's wrap-round ring), so none
   can go empty again without the build failing.
+- **One fact, one name, Dec 25, 2026.** `ThermoFused.wick_den` was dropped as a repeat of `ShapeDependencies.turn_den`;
+  its witness, `ThermoFused.wick_den_witness`, stays on the thermodynamics page (5.2.1).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
