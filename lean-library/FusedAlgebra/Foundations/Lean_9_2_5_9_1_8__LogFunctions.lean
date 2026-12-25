@@ -24,7 +24,7 @@
   of one partition stand in the whole log's, at the words in its own directions (`entry_layerAggregatesOfSignedSteps_filter`).
 
   Known mathematics: reduced words in a free group; the degree of a product of elements 1 + v; projection of a series in
-  letters that don't commute onto some of its letters. Every name here is provisional. Core Lean 4 only: no `sorry`, no
+  letters that don't commute onto some of its letters. Core Lean 4 only: no `sorry`, no
   choice, no real numbers.
 -/
 
@@ -431,7 +431,7 @@ theorem length_le_of_equal_layer_aggregates (dirs : List ι) (hd : ∀ i, i ∈ 
 
 variable [DecidableEq (ι → R)]
 
-/-- **When no three tips share a line, the totals and the compacted log say the same** (provisional name).
+/-- **When no three tips share a line, the totals and the compacted log say the same**.
     Plain words: draw the steps as points, with the start as one more point. If no straight line holds three of them, two logs of such steps
     have the same totals exactly when they compact to the same log.
     Formal: for P holding 0 with `NoThreeCollinear`, logs l and l' with steps in P, a dial with an inverse, a field with decidable equality and
