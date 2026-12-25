@@ -19,3 +19,9 @@ checked on histories with one direction of space (H1).
 3. *The order never shows.* *Pass:* neither the table nor the count depends on the order in which strands and meetings are listed. *Miss:* one of them does.
 
 **Said beforehand.** The limit is known: it is the cut bound for networks of tables, and close in form to the area formula for entanglement in holography. Calling the count of strands a *size* is a reading, not a result. No field equation comes out of this.
+
+## Where it stands
+
+Paused on Dec 25, 2026 while the statement is reviewed; nothing on this page is counted yet. In Lean, not yet part of the library's build ([`Lean_4_5_6_3__StrandsAcrossACut.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_5_6_3__StrandsAcrossACut.lean)), with no real numbers and no choice:
+the limit for any history, any cut and any meetings (`tied_by_strands_across`), the cheapest cut (`tied_by_the_cheapest_cut`), and that n full pairs need all 2ⁿ products (`full_pairs_need_all`). The count is 4.5.6's `shared`: the strands that join a meeting on each side. Still to do: that the order
+in which strands and meetings are listed never shows.
