@@ -85,13 +85,39 @@ line moves nothing across it. One argument for every row, length and strength
 | The size of the stretch changes to make up for it | **missing**: nothing in the log makes the count follow |
 | Every small stretch, in every direction | not tried: one direction of space, where gravity's equation says nothing |
 
-The missing step can be written down. If a stretch had to keep its total tie, a clump that adds Δ would have to cost it about (3/2)·L·Δ cells, since the empty tie is (2/3)·ln L. **That would be a new rule, not a
-result,** and it is only named here. What it would take to earn it: a reason in the log for a stretch to keep its total tie, and the same test with two or more directions of space.
+## Is the missing step already in the axioms? (on paper)
+
+**No, and in one direction of space it can't be had at all in its plain form.** The step would say: a stretch keeps its total tie, so a clump that adds Δ
+costs it cells, about (3/2)·L·Δ, since the empty tie is (2/3)·ln L.
+
+**The axioms don't force it.** This page's own row is the reason. The same meetings run with the clump and without it, so nothing about meetings
+fixes how many there are from what they carry. [Core result 2.15](../../../../docs/AXIOMS.md) (meetings lose nothing) keeps the tie of the *whole* row. For a
+stretch it gives only what is proved above: what happens on one side of the edge changes nothing.
+
+**No rule can keep the tie of every stretch by changing its cells.** *Equation:* put a clump of energy E at x₀. A stretch from a to b would have to lose
+(3/2)·L·Δ = 3πE·(x₀ − a)(b − x₀) cells. But cells add up along a row, so the loss is ℓ(b) − ℓ(a) for some running total ℓ. Move a up to x₀: the loss is 0, so ℓ(b) = ℓ(x₀) for
+every b. Move b down to x₀: the same for every a. Then no stretch loses anything, though the formula asks for a loss whenever the clump is inside. *Shape:* a long stretch
+would have to lose more than a short one inside it, with nothing in between to lose it from. So only E = 0 fits. That is what gravity's equation says in one direction of space, where its geometry
+side is always zero.
+
+**What each way in would have to assume:**
+
+| Way in | What it assumes beyond the axioms | Where it stands |
+|---|---|---|
+| **Balance** (Jacobson 2016): the tie of every small ball is stationary at fixed size | a fixed tie per unit of edge; that balance itself; a geometry that can change; the same for every observer; two or more directions of space | the edge number is not given ([4.4.7](../../4_4__time-study/4_4_7__einstein/README.md), J6); balance is a new rule |
+| **Content sets the count:** how many meetings happen depends on what is there | a rule for how many, and its strength (where G enters) | new rule, and bounded as below |
+| **Energy slows clocks,** so fewer layers pass there ([core result 2.8](../../../../docs/AXIOMS.md), C70) | that energy has weight, and that every mass slows its clock the same way | both already listed as unproven; no new axiom |
+
+**A bound on the second way.** A rule can't look up the tie: a tie isn't a reading that any one place can make, and it belongs to the edge of a chosen stretch. It can't use the *average* energy
+either. Core result 2.11 rests on ticks adding up member by member over what a far reading leaves; a count that follows an average breaks that, and a far
+reader could signal (the known trouble with gravity sourced by an average: Eppley and Hannah 1977; Gisin's argument). What is left: the count follows an entry already written at that place, or the count is itself part of the shared record. So
+of the three, the clock route asks for the least that is new.
 
 ## Assumptions
 
 - One direction of space, a row of cells that hold free particles of the exclusion kind (at most one to a cell), all meetings alike.
 - Put in by hand: that the empty row is the lowest state the meetings leave alone, and the turn θ when it isn't zero. The clump's outside partner isn't modelled; only its share is.
+- The section on the axioms is an argument on paper. It uses the empty tie (2/3)·ln L and test 3's weight as exact.
 - Everything about the entropy is a computer check, not a proof. The Lean statements are about the links cut at an edge and the spread within, for any table and any trace.
 - The bars in T4a were set after the first run; the prediction it tests (proportion ends near e^(−slope)) was set before.
 
@@ -105,13 +131,15 @@ result,** and it is only named here. What it would take to earn it: a reason in 
 | Meetings with a turn act as a mass | known | Bisio, D'Ariano and Tosini 2015 |
 | The filled lowest state in stepped space and time | studied before | *The Dirac Vacuum in Discrete Spacetime*, arXiv:2412.03466 |
 | Steps on one side leave entanglement unchanged; spread of free particles as links cut | known; the Lean proofs are ours | Klich and Levitov 2009 |
+| Gravity's equation is empty in one direction of space; an average can't source it without signalling | known | textbook; Eppley and Hannah 1977 |
+| No row can keep the tie of every stretch by losing cells | a short argument, ours; not searched for in print | this page |
 | The three misses side by side (extra meetings, a real share, the count) in one log of meetings | ours, a statement about this model | this page and [4.5.6.1](../4_5_6_1__clump/README.md) |
 
 ## Sources
 
 P. Calabrese and J. Cardy, [hep-th/0405152](https://arxiv.org/abs/hep-th/0405152); H. Casini, M. Huerta and R. Myers, [arXiv:1102.0440](https://arxiv.org/abs/1102.0440); D. Blanco, H. Casini, L.-Y. Hung and R. Myers,
 [arXiv:1305.3182](https://arxiv.org/abs/1305.3182); V. Eisler and I. Peschel, [arXiv:1703.08126](https://arxiv.org/abs/1703.08126); H. Casini, [arXiv:0804.2182](https://arxiv.org/abs/0804.2182); A. Bisio, G. M. D'Ariano and A. Tosini,
-[arXiv:1212.2839](https://arxiv.org/abs/1212.2839); I. Klich and L. Levitov, [arXiv:0804.1377](https://arxiv.org/abs/0804.1377); [arXiv:2412.03466](https://arxiv.org/abs/2412.03466); T. Jacobson, [arXiv:1505.04753](https://arxiv.org/abs/1505.04753).
+[arXiv:1212.2839](https://arxiv.org/abs/1212.2839); I. Klich and L. Levitov, [arXiv:0804.1377](https://arxiv.org/abs/0804.1377); [arXiv:2412.03466](https://arxiv.org/abs/2412.03466); T. Jacobson, [arXiv:1505.04753](https://arxiv.org/abs/1505.04753); K. Eppley and E. Hannah, Found. Phys. 7 (1977) 51.
 
 ## Files
 
