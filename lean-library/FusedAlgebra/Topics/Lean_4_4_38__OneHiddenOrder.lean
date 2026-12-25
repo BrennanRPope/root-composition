@@ -12,9 +12,10 @@
      `histories_never_disagree`: two logs grown in any two orders, finished or not, write the same thing wherever both have written.
      `same_history_in_every_order`: two finished logs are equal, event for event; so (`same_reading_in_every_order`) no reading of the finished log,
      a bend included, tells the order. `same_events_in_every_order`: the same events are born.
-     `birth_order_is_legal`: a birth order is a legal write order in the sense of 3.3.3.4.1.
+     `birth_order_is_legal`: a birth order is a legal write order in the sense of 3.3.3.4.1. `legal_order_grows` is the way back: every legal order of
+     the same births can be grown, and leaves the same history.
   B. The accounts of 4.4.37, content carried along (`accounts_read_parents_only`), for any first row and any whole numbers in it:
-     `accounts_same_history_in_every_order`.
+     `accounts_same_history_in_every_order`. `small_log_grows_and_finishes`: such logs exist, on two first events and the birth where they meet.
 
   Known: this is confluence, as in rewriting systems and in networks whose parts wait for their inputs, and what causal-set growth calls label
   invariance. Ours: that a growth rule that bends has it.
@@ -46,9 +47,9 @@ variable [DecidableEq E]
 /-- Write w at a and leave the rest. -/
 def put (h : History E V) (a : E) (w : V) : History E V := fun x => if x = a then some w else h x
 
-theorem put_at (h : History E V) (a : E) (w : V) : put h a w a = some w := if_pos rfl
+theorem put_at (h : History E V) (a : E) (w : V) : put h a w a = some w := ite_eq_left rfl
 
-theorem put_other (h : History E V) {a x : E} (w : V) (ne : x ≠ a) : put h a w x = h x := if_neg ne
+theorem put_other (h : History E V) {a x : E} (w : V) (ne : x ≠ a) : put h a w x = h x := ite_eq_right ne
 
 /-- **A log grown birth by birth.** `Grows write l h`: births l, the latest first, one at a time and each one ready when its turn came, left history h. -/
 inductive Grows (write : E → History E V → Option V) : List E → History E V → Prop
@@ -185,6 +186,79 @@ theorem birth_order_is_legal (R : ReadsParentsOnly Parent write) (g : Grows writ
     have c := new.symm.trans hu
     cases c
 
+/-- No birth is its own parent. -/
+theorem not_own_parent (R : ReadsParentsOnly Parent write) (g : Grows write l h) : ∀ e ∈ l, ¬ Parent e e := by
+  induction g with
+  | start => exact fun e m => absurd m List.not_mem_nil
+  | @born l₀ h₀ a w grown new ready ih =>
+    intro e m own
+    rcases List.mem_cons.1 m with rfl | m
+    · obtain ⟨u, hu⟩ := R.waits e h₀ w ready e own
+      cases new.symm.trans hu
+    · exact ih e m own
+
+/-- No birth is written twice. -/
+theorem born_once (g : Grows write l h) : l.Nodup := by
+  induction g with
+  | start => exact List.nodup_nil
+  | @born l₀ h₀ a w grown new ready ih =>
+    exact List.nodup_cons.2 ⟨fun m => (born_iff_written grown a).1 m new, ih⟩
+
+/-- **Every legal order can be grown.** Take the births of a grown log and put them in any other order in which no birth comes before one of its
+parents. The rule can grow them in that order, and leaves the same history.
+Plain words: `birth_order_is_legal` says growing never breaks the order of parents; this is the way back, so "grown in some order" and "legal order"
+mean the same orders. -/
+theorem legal_order_grows (R : ReadsParentsOnly Parent write) (g : Grows write l h) (same : l'.Perm l)
+    (legal : WriteOrder.Legal Parent l'.reverse) : Grows write l' h := by
+  have later : l'.Pairwise fun x y => ¬ Parent x y := List.pairwise_reverse.1 legal
+  have once : l'.Nodup := same.nodup_iff.2 (born_once g)
+  have part : ∀ s f, l' = f ++ s → Grows write s (fun x => if x ∈ s then h x else none) := by
+    intro s
+    induction s with
+    | nil =>
+      intro f _
+      have e : (fun x => if x ∈ ([] : List E) then h x else none) = (fun _ => none : History E V) :=
+        funext fun x => ite_eq_right List.not_mem_nil
+      rw [e]; exact .start
+    | cons a t ih =>
+      intro f cut
+      have grown := ih (f ++ [a]) (by rw [cut, List.append_assoc]; rfl)
+      have inl : a ∈ l := same.subset (cut ▸ List.mem_append_right f List.mem_cons_self)
+      obtain ⟨v, hv⟩ := written_of_ne_none ((born_iff_written g a).1 inl)
+      have read := written_as_read R g a v hv
+      have fresh : a ∉ t := (List.nodup_cons.1 (List.nodup_append.1 (cut ▸ once)).2.1).1
+      have ready : write a (fun x => if x ∈ t then h x else none) = some v := by
+        refine (R.reads a _ h fun p hp => ?_).trans read
+        obtain ⟨u, hu⟩ := R.waits a h v read p hp
+        have inl' : p ∈ f ++ a :: t := cut ▸ same.symm.subset ((born_iff_written g p).2 (by rw [hu]; exact fun c => by cases c))
+        have m : p ∈ t := by
+          rcases List.mem_append.1 inl' with m | m
+          · exact absurd hp ((List.pairwise_append.1 (cut ▸ later)).2.2 p m a List.mem_cons_self)
+          · rcases List.mem_cons.1 m with rfl | m
+            · exact absurd hp (not_own_parent R g p inl)
+            · exact m
+        exact ite_eq_left m
+      have e : (fun x => if x ∈ a :: t then h x else none) = put (fun x => if x ∈ t then h x else none) a v := by
+        funext x
+        by_cases same : x = a
+        · rw [same, put_at, ite_eq_left List.mem_cons_self, hv]
+        · rw [put_other _ v same]
+          by_cases m : x ∈ t
+          · rw [ite_eq_left m, ite_eq_left (List.mem_cons_of_mem _ m)]
+          · rw [ite_eq_right m, ite_eq_right fun c => m ((List.mem_cons.1 c).resolve_left same)]
+      rw [e]
+      exact .born a v grown (ite_eq_right fresh) ready
+  have whole := part l' [] rfl
+  have e : (fun x => if x ∈ l' then h x else none) = h := by
+    funext x
+    by_cases m : x ∈ l'
+    · exact ite_eq_left m
+    · rw [ite_eq_right m]
+      cases q : h x with
+      | none => rfl
+      | some v => exact absurd (same.symm.subset ((born_iff_written g x).2 (by rw [q]; exact fun c => by cases c))) m
+  rw [e] at whole; exact whole
+
 /-! ## B. The accounts of 4.4.37 -/
 
 /-- **The name of a birth,** made from its parents' names alone. `first i` writes the i-th event of the first row. `meet a i b j` is where the right strand
@@ -221,7 +295,8 @@ def step (unit : Int) (x : Account) : Record :=
 def sideBySide : Birth → Birth → Bool
   | .first m, .first n => n == m + 1
   | .meet _ _ b j, .meet a i _ _ => decide (b = a) && j == i
-  | _, _ => false
+  | .first _, .meet _ _ _ _ => false
+  | .meet _ _ _ _, .first _ => false
 
 /-- How many births lie on the longest way back to the first row. -/
 def depth : Birth → Nat
@@ -245,7 +320,7 @@ def child (unit : Int) (last : Nat) (a : Birth) (i : Bool) (b : Birth) (j : Bool
 
 /-- The accounts as a growth rule, from any first row. -/
 def accounts (unit : Int) (last : Nat) (row : List Account) : Birth → History Birth Record → Option Record
-  | .first i, _ => row[i]?.map fun x => (x, none)
+  | .first i, _ => (row.drop i).head?.map fun x => (x, none)
   | .meet a i b j, h => (h a).bind fun x => (h b).bind fun y => child unit last a i b j x y
 
 /-- **The accounts read their parents only.** -/
@@ -289,5 +364,40 @@ theorem accounts_same_history_in_every_order (unit : Int) (last : Nat) (row : Li
     (g : Grows (accounts unit last row) l h) (g' : Grows (accounts unit last row) l' h')
     (done : Finished (accounts unit last row) h) (done' : Finished (accounts unit last row) h') : h = h' :=
   same_history_in_every_order (accounts_read_parents_only unit last row) g g' done done'
+
+/-- **Finished logs with births in them exist.** Two first events with room 3 and a gain of 2, one row more, room for one event being 4: the two
+strands between them meet once, that birth is written, and nothing else is ready. So the theorems above aren't about nothing. -/
+theorem small_log_grows_and_finishes : let x : Account := ⟨3, 2, 1, true⟩
+    ∃ h, Grows (accounts 4 1 [x, x]) [.meet (.first 0) false (.first 1) false, .first 1, .first 0] h ∧ Finished (accounts 4 1 [x, x]) h := by
+  intro x
+  refine ⟨_, .born _ (⟨5, 1, 1, false⟩, none) (.born _ (x, none) (.born _ (x, none) .start rfl rfl) rfl rfl) rfl rfl, ?_⟩
+  intro e missing
+  cases e with
+  | first i =>
+    match i with
+    | 0 => cases missing
+    | 1 => cases missing
+    | i + 2 => cases i <;> rfl
+  | meet a i b j =>
+    let left : Birth := .first 0
+    let right : Birth := .first 1
+    let middle : Birth := .meet left false right false
+    let H : History Birth Record := put (put (put (fun _ => none) left (x, none)) right (x, none)) middle (⟨5, 1, 1, false⟩, none)
+    have only (c : Birth) : c = left ∨ c = right ∨ c = middle ∨ H c = none := by
+      by_cases l : c = left
+      · exact .inl l
+      by_cases r : c = right
+      · exact .inr (.inl r)
+      by_cases m : c = middle
+      · exact .inr (.inr (.inl m))
+      · exact .inr (.inr (.inr ((put_other _ _ m).trans ((put_other _ _ r).trans (put_other _ _ l)))))
+    show ((H a).bind fun y => (H b).bind fun z => child 4 1 a i b j y z) = none
+    have missing : H (.meet a i b j) = none := missing
+    rcases only a with rfl | rfl | rfl | none_a
+    case inr.inr.inr => rw [none_a]; rfl
+    all_goals
+      rcases only b with rfl | rfl | rfl | none_b
+      case inr.inr.inr => rw [none_b]; rfl
+      all_goals cases i <;> cases j <;> first | rfl | cases missing
 
 end OneHiddenOrder
