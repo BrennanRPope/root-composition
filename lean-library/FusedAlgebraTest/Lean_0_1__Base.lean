@@ -27,6 +27,19 @@ open CircleOp Moves
 #guard circK (2 : Fraction) (-1 / 2) 7 = -1 / 2
 #guard circK (2 : Fraction) 7 (-1 / 2) = -1 / 2
 
+-- What `slope_of_circK_equal_product_of_slopes` says. On dial 2 the slopes of 3 and 4 are 7 and 9, and the slope of 31 is 63.
+#guard 1 + 2 * circK (2 : Int) 3 4 = 7 * 9
+
+-- What `circK_assoc` says, on 2, 3, 5: 2 ∘ 3 = 17 and 17 ∘ 5 = 192, or 3 ∘ 5 = 38 and 2 ∘ 38 = 192.
+#guard circK (2 : Int) (circK 2 2 3) 5 = 192
+#guard circK (2 : Int) 2 (circK 2 3 5) = 192
+
+-- What `circK_rescale` says: measure in units three times smaller and dial 6 becomes dial 2, since 2·3 = 6.
+-- 1 ∘ 2 on dial 6 is 15, and 3 ∘ 6 on dial 2 is 45. The last line shows that numbers can meet its hypothesis.
+#guard circK (6 : Int) 1 2 = 15
+#guard circK (2 : Int) 3 6 = 45
+example : (3 : Int) * circK 6 1 2 = circK 2 (3 * 1) (3 * 2) := circK_rescale 6 2 3 1 2 (by decide)
+
 /-! ## Chains -/
 
 -- 2, 3, 5 on dial 2: 2 ∘ 3 = 17 and 17 ∘ 5 = 192. On dial 0 the aggregate is the sum, 10.
@@ -46,12 +59,59 @@ open CircleOp Moves
 -- The links are composed first to last. Joining letters shows it, since their order matters.
 #guard (Chain.mk (· ++ ·) "" ["a", "b", "c"]).aggregate = "abc"
 
+-- What `slope_of_circK_aggregate_equal_product_of_slopes` says: 5·7·11 = 385, and 1 + 2·192 = 385.
+#guard 1 + 2 * (chain (2 : Int) [2, 3, 5]).aggregate = 5 * 7 * 11
+
+/-! ## Lists worked out the older ways, and all the sub-lists -/
+
+-- 2, 3, 5 on dial 1: 2 ∘ 3 = 11 and 11 ∘ 5 = 71. Their sum is 10 and their product 30.
+#guard foldCirc [(2 : Int), 3, 5] = 71
+#guard sumL [(2 : Int), 3, 5] = 10
+#guard prodL [(2 : Int), 3, 5] = 30
+
+-- The edges: with nothing in the list, adding and composing start from 0, multiplying from 1.
+#guard foldCirc ([] : List Int) = 0
+#guard sumL ([] : List Int) = 0
+#guard prodL ([] : List Int) = 1
+
+-- One thing alone is its own aggregate, sum and product, and one link at the wall, −1 on dial 1, takes the rest there too.
+#guard foldCirc [(7 : Int)] = 7
+#guard sumL [(7 : Int)] = 7
+#guard prodL [(7 : Int)] = 7
+#guard foldCirc [(4 : Int), -1, 6] = -1
+
+-- One thing has two sub-lists, itself and the empty list.
+-- Two things have four sub-lists, the corners of a square; three have eight; none have one, the empty list.
+#guard groups [1] = [[], [1]]
+#guard groups [1, 2] = [[], [2], [1], [1, 2]]
+#guard (groups [1, 2, 3]).length = 8
+#guard groups ([] : List Nat) = [[]]
+
 /-! ## Powers, and the way back -/
+
+-- Plain powers: 3·3·3·3 = 81 (and not 4·4·4 = 64). No factors at all give 1.
+#guard pw (3 : Int) 4 = 81
+#guard pw (3 : Int) 0 = 1
+
+-- Three 2s on dial 1: 2 ∘ 2 = 8 and 8 ∘ 2 = 26. No 2s at all give 0.
+#guard mpow (2 : Int) 3 = 26
+#guard mpow (2 : Int) 0 = 0
 
 -- Three 2s on dial 2: 2 ∘ 2 = 12 and 12 ∘ 2 = 62. No 2s at all give 0.
 #guard wpow (2 : Int) 2 3 = 62
 #guard wpow (2 : Int) 2 0 = 0
+-- The edges: one copy is itself; dial 0 only adds, 2 + 2 + 2 = 6; on dial −1 three chances of 1/2 make 7/8; and copies of the
+-- wall stay at the wall.
+#guard wpow (2 : Int) 7 1 = 7
+#guard wpow (0 : Int) 2 3 = 6
+#guard wpow (-1 : Fraction) (1 / 2) 3 = 7 / 8
+#guard wpow (1 : Int) (-1) 5 = -1
+#guard mpow (-1 : Int) 5 = -1
 
 -- On dial 1 the way back from 1 is −1/2, and 19 with 4 taken out is 3, since 3 ∘ 4 = 19.
 #guard circInv (1 : Fraction) = -1 / 2
 #guard msub (19 : Fraction) 4 = 3
+-- The edges: 0 is its own way back, taking out 0 changes nothing, and taking 4 out of 0 leaves the way back from 4.
+#guard circInv (0 : Fraction) = 0
+#guard msub (19 : Fraction) 0 = 19
+#guard msub (0 : Fraction) 4 = -4 / 5
