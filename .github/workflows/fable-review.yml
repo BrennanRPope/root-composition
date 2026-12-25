@@ -1,0 +1,40 @@
+# Turns a posted Fable review into the mark that main requires (docs/REVIEW.md).
+# It runs when a review is submitted on a pull request. A review by the maintainer's account whose first line is
+# "Fable review: approve" or "Fable review: changes asked", and whose second line names a Fable model, sets the commit status "Fable review" on the commit that
+# was read. A new commit starts with no mark, so it can't merge until it has been read too. It checks out and runs no code from the pull request.
+name: Fable review
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  statuses: write
+
+jobs:
+  mark:
+    name: Set the review mark
+    # Anyone can review a public pull request, so only the owner's account counts.
+    if: github.event.review.author_association == 'OWNER' && startsWith(github.event.review.body, 'Fable review:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Set the status on the commit that was read
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BODY: ${{ github.event.review.body }}
+          SHA: ${{ github.event.review.commit_id }}
+          LINK: ${{ github.event.review.html_url }}
+        run: |
+          verdict="$(printf '%s\n' "$BODY" | head -n 1 | tr -d '\r')"
+          reader="$(printf '%s\n' "$BODY" | sed -n 2p | tr -d '\r')"
+          if ! printf '%s' "$reader" | grep -Eq '^Read by claude-fable-[0-9a-z.-]+$'; then
+            echo "The second line must be 'Read by' and a Fable model, got: $reader"; exit 1
+          fi
+          case "$verdict" in
+            "Fable review: approve")       state=success; note="Read and approved" ;;
+            "Fable review: changes asked") state=failure; note="Changes asked" ;;
+            *) echo "Unknown verdict: $verdict"; exit 1 ;;
+          esac
+          gh api -X POST "repos/$REPO/statuses/$SHA" -f context="Fable review" -f state="$state" -f description="$note" -f target_url="$LINK"
