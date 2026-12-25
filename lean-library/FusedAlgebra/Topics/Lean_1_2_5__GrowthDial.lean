@@ -34,6 +34,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_1_5_2__ZoomDial
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace GrowthDial
 
@@ -48,10 +49,13 @@ variable {R : Type} [CommRing R]
 /-- One step of the operation is a stretch about the wall w (k·w = −1) by the factor 1 + k·a. -/
 theorem stretch_about_wall (k a x w : R) (hw : k * w = -1) :
     circK k a x - w = (1 + k * a) * (x - w) := by
-  unfold circK
-  have h : (1 + k * a) * (x - w) = x - w + k * a * x - a * (k * w) := by constructive_ring
-  rw [h, hw]
-  constructive_ring
+  have wall : circK k a w = w :=
+    (Moves.yield_composition_with_absorbing_element_equal_absorbing_element
+      (show 1 + k * w = 0 by rw [hw]; constructive_ring) a).2
+  calc circK k a x - w = circK k a x - circK k a w := by rw [wall]
+    _ = ((1 + k * a) * x + a) - ((1 + k * a) * w + a) := by
+      rw [Moves.compose_apply k a x, Moves.compose_apply k a w]; rfl
+    _ = (1 + k * a) * (x - w) := by constructive_ring
 
 /-- At k = 0 every step moves every point by the same amount a: a translation. -/
 theorem translate_at_zero (a x : R) : circK 0 a x - x = a := by

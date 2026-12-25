@@ -30,6 +30,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Topics.Lean_0_3_1__E
+import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 
 namespace AbstractAlgebra
 open CircleOp
@@ -98,9 +99,8 @@ theorem shift_wall : (shiftIso (R := R)).toFun (-1) = 0 := by
 /-- Units of ◯ are the quasi-regular elements: a has a ◯-inverse exactly when 1 + a is
     invertible for multiplication. -/
 theorem circ_unit_iff (a : R) : (∃ b, circ a b = 0) ↔ (∃ c, (1 + a) * c = 1) := by
-  constructor
-  · rintro ⟨b, hb⟩; exact ⟨1 + b, by rw [← circ_lift, hb]; constructive_ring⟩
-  · rintro ⟨c, hc⟩; exact ⟨c - 1, by unfold circ; constructive_arith⟩
+  have h := exists_undo_iff_slope_unit 1 a
+  simp only [circK_one, Lean.Grind.Semiring.one_mul] at h; exact h
 
 /-- The same for the weighted law: a is a ◯[k]-unit exactly when 1 + k·a is invertible. -/
 theorem circK_unit_iff (k a : R) : (∃ b, circK k a b = 0) → (∃ c, (1 + k * a) * c = 1) := by
@@ -185,9 +185,10 @@ theorem nilpotent_weight_inverse (k a : R) (m : Nat) (hk : k ^ m = 0) :
   have h1 := geom_mul (-(k * a)) m
   have h2 : (-(k * a)) ^ m = (-a) ^ m * k ^ m := by
     rw [← OrderedFieldFacts.mul_pow]; congr 1; constructive_ring
-  rw [h2, hk] at h1
-  unfold circK
-  constructive_arith
+  rw [h2, hk, show 1 - -(k * a) = 1 + k * a by constructive_ring] at h1
+  calc circK k a (-a * geom (-(k * a)) m) = (1 + k * a) * (-a * geom (-(k * a)) m) + a := Moves.compose_apply k a _
+    _ = a - a * ((1 + k * a) * geom (-(k * a)) m) := by constructive_ring
+    _ = 0 := by rw [h1]; constructive_ring
 
 /-- So with a nilpotent weight, (R, ◯[k]) is a commutative group. -/
 theorem nilpotent_weight_group (k : R) (m : Nat) (hk : k ^ m = 0) : CommGroupLaws (circK k) 0 :=

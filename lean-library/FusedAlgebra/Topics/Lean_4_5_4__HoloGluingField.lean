@@ -43,7 +43,7 @@ theorem gluing (a₁ a₂ b₁ m b₂ : K)
     have i3 : (m - a₁) * (m - a₁)⁻¹ = 1 := Field.mul_inv_cancel h3
     simp only [Field.div_eq_mul_inv, OrderedFieldFacts.inv_mul_rev]
     constructive_arith
-  rw [e1, e2, e3, e4]; unfold circK; constructive_ring
+  rw [e1, e2, e3, e4, circK_neg_one_one_sub]
 
 /-- The flip φ₋₁(x) = x/(1 − x) carries ∘₋₁ to ∘₁. -/
 theorem flip_glue (x y : K) (hx : 1 - x ≠ 0) (hy : 1 - y ≠ 0) :

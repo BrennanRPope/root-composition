@@ -640,16 +640,8 @@ theorem fexpK_lift (k a : K) (m : Nat) (hk : k ≠ 0) : 1 + k * fexpK k a m = (1
 /-- Rung 3 is rung 2 iterated, at every dial k ≠ 0. -/
 theorem fexpK_succ (k a : K) (m : Nat) (hk : k ≠ 0) :
     fexpK k a (m + 1) = circK k a (fexpK k a m) := by
-  have hs : k * fexpK k a m = (1 + k * a) ^ m - 1 := by
-    unfold fexpK; rw [OrderedFieldFacts.mul_comm k, OrderedFieldFacts.div_mul_cancel hk]
-  unfold circK
-  show ((1 + k * a) ^ (m + 1) - 1) / k = _
-  apply OrderedFieldFacts.div_eq_of_eq_mul hk
-  rw [Lean.Grind.Semiring.pow_succ]
-  calc (1 + k * a) ^ m * (1 + k * a) - 1 = a * k + ((1 + k * a) ^ m - 1) + k * a * ((1 + k * a) ^ m - 1) := by
-        constructive_ring
-    _ = a * k + k * fexpK k a m + k * a * (k * fexpK k a m) := by rw [hs]
-    _ = (a + fexpK k a m + k * a * fexpK k a m) * k := by constructive_ring
+  apply CircleOp.eq_circK_of_slope_eq_mul (OrderedFieldFacts.inv_mul_cancel k hk)
+  rw [fexpK_lift _ _ _ hk, fexpK_lift _ _ _ hk, Lean.Grind.Semiring.pow_succ, OrderedFieldFacts.mul_comm]
 
 /-- Rung 3 at dial k is the k = 1 rung rescaled. -/
 theorem fexpK_scale (k a : K) (m : Nat) (hk : k ≠ 0) :

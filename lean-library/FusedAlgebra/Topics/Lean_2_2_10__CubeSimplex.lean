@@ -16,6 +16,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace CubeSimplex
 
@@ -27,10 +28,13 @@ open CircleOp
 /-- At k = −1, two numbers in [0, 1] compose to a number in [0, 1]. -/
 theorem either_unit (a b : Moves.Fraction) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
     0 ≤ circK (-1) a b ∧ circK (-1) a b ≤ 1 := by
-  have h1 := OrderedFieldFacts.mul_nonneg (show (0 : Moves.Fraction) ≤ 1 - a by constructive_linarith) (show (0 : Moves.Fraction) ≤ 1 - b by constructive_linarith)
-  have h2 := OrderedFieldFacts.mul_nonneg ha0 (show (0 : Moves.Fraction) ≤ 1 - b by constructive_linarith)
-  unfold circK
-  constructor <;> constructive_linarith
+  have na : (0 : Moves.Fraction) ≤ 1 - a := by constructive_linarith
+  have nb : (0 : Moves.Fraction) ≤ 1 - b := by constructive_linarith
+  constructor
+  · rw [show circK (-1) a b = (1 + -1 * a) * b + a from Moves.compose_apply (-1) a b]
+    exact OrderedFieldFacts.add_nonneg (OrderedFieldFacts.mul_nonneg (by constructive_linarith) hb0) ha0
+  · have h := OrderedFieldFacts.mul_nonneg na nb
+    rw [← one_sub_circK_neg_one] at h; constructive_linarith
 
 /-- At k = −1 every point of the cube [0, 1]ⁿ composes to at most 1 (and at least 0): the region is the
     whole cube. Staying in [0, 1] is a property that composing keeps, so it goes from the coordinates to the aggregate. -/

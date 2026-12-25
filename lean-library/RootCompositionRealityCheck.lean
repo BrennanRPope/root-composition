@@ -208,7 +208,8 @@ theorem meeting_tick_writes (k now before l r : Moves.Fraction) (hn : 1 + k * no
       (CircleOp.circK k (CircleOp.circK k l (undoK k now)) (CircleOp.circK k r (undoK k now)))
       = CircleOp.circK k (CircleOp.circK k l r)
           (CircleOp.circK k (CircleOp.circK k now (undoK k now)) (CircleOp.circK k now (undoK k now))) := by
-    unfold CircleOp.circK; constructive_ring
+    rw [CircleOp.circK_circK_circK_comm k l _ r _, CircleOp.circK_comm, CircleOp.circK_assoc,
+      CircleOp.circK_circK_circK_comm k _ _ now now, CircleOp.circK_comm k _ now]
   rw [e, u, CircleOp.circK_zero, CircleOp.circK_zero]
 
 /-- A closed system: two consecutive rows of the log on dial `k`, every entry off the wall, and the pull each cell

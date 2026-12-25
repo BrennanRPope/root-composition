@@ -75,9 +75,12 @@ theorem of_complement_mul (x y z : R) (h : 1 - z = (1 - x) * (1 - y)) : z = circ
     Stated with u = 1 − x, v = 1 − y and denominators cleared. -/
 theorem odds_glue (X Y u v : R) (hX : X * u = 1 - u) (hY : Y * v = 1 - v) :
     circK 1 X Y * (u * v) = 1 - u * v := by
-  have e : circK 1 X Y * (u * v) = (X * u) * v + (Y * v) * u + (X * u) * (Y * v) := by
-    unfold circK; constructive_ring
-  rw [e, hX, hY]; constructive_ring
+  have s (Z w : R) (h : Z * w = 1 - w) : (1 + 1 * Z) * w = 1 := by
+    rw [show (1 + 1 * Z) * w = w + Z * w by constructive_ring, h]; constructive_ring
+  have e : (1 + 1 * circK 1 X Y) * (u * v) = 1 := by
+    rw [circK_lift, show (1 + 1 * X) * (1 + 1 * Y) * (u * v) = ((1 + 1 * X) * u) * ((1 + 1 * Y) * v) by constructive_ring,
+      s X u hX, s Y v hY]; constructive_ring
+  rw [show circK 1 X Y * (u * v) = (1 + 1 * circK 1 X Y) * (u * v) - u * v by constructive_ring, e]
 
 /-- Height flow: with U = e^t (t the shadow length), odds = U − 1 and adding
     shadows multiplies U, so the odds compose by ∘₁. -/

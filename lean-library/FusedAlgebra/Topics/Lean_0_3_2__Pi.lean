@@ -138,7 +138,7 @@ theorem circle_real_points (x : α) : (1 + x) * (1 + x) = 1 ↔ x = 0 ∨ x = -2
 
 /-- in circle-operation units: x ◯ x = 0 (a half turn twice is a full turn) exactly at 0 and −2 -/
 theorem circ_self_zero (x : α) : circ x x = 0 ↔ x = 0 ∨ x = -2 := by
-  rw [← circle_real_points]; unfold circ; constructor <;> intro h <;> constructive_linarith
+  rw [← circle_real_points, ← circ_lift]; constructor <;> intro h <;> constructive_linarith
 
 end CircleRealPoints
 

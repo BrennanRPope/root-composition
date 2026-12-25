@@ -265,9 +265,8 @@ theorem ofDial_of_nonneg {k u : K} (h : 0 ≤ u) : ofDial k u = u := by
     OrderedFieldFacts.inv_one, OrderedFieldFacts.mul_one]
 
 private theorem circK_nonneg {k x y : K} (hx : 0 ≤ x) (hy : 0 ≤ y) (wx : 0 < 1 + k * x) : 0 ≤ circK k x y := by
-  have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt wx) hy
-  rw [show circK k x y = x + (1 + k * x) * y by unfold circK; constructive_ring]
-  exact OrderedFieldFacts.add_nonneg hx this
+  rw [show circK k x y = (1 + k * x) * y + x from Moves.compose_apply k x y]
+  exact OrderedFieldFacts.add_nonneg (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt wx) hy) hx
 
 /-- **Two gains compose as today**, on dial k. -/
 theorem signSymmetricComp_of_nonneg {k x y : K} (wx : InsideWalls k x) (hx : 0 ≤ x) (hy : 0 ≤ y) :
@@ -281,7 +280,7 @@ theorem signSymmetricComp_of_nonpos {k x y : K} (wx : InsideWalls k x) (wy : Ins
   have h := signSymmetricComp_neg_neg wx.neg wy.neg
   rw [signSymmetricComp_of_nonneg wx.neg (by constructive_linarith) (by constructive_linarith),
     show - -x = x by constructive_ring, show - -y = y by constructive_ring] at h
-  rw [h]; unfold circK; constructive_ring
+  rw [h, circK_flip]; constructive_ring
 
 /-- **One formula for all signs**: gains compose with gains, losses with losses, and the answer is their difference over
     the slope of the smaller. x ⋆ y = (P − N)/(1 + k·min P N), P = x⁺ ∘ₖ y⁺, N = x⁻ ∘ₖ y⁻.
@@ -302,7 +301,14 @@ theorem signSymmetricComp_eq_net {k x y : K} (hx : InsideWalls k x) (hy : Inside
   have e : circK k (toDial k x) (toDial k y) =
       (circK k (posPart x) (posPart y) - circK k (negPart x) (negPart y)) /
         (1 + k * circK k (negPart x) (negPart y)) := by
-    rw [circK_lift, posPart_eq x, posPart_eq y]; unfold toDial circK; constructive_field
+    -- each number is its gain with its loss taken out, so the composite is the gains with the losses taken out
+    have part (z : K) (hz : 1 + k * negPart z ≠ 0) : circK k (toDial k z) (negPart z) = posPart z := by
+      rw [circK_comm, show circK k (negPart z) (toDial k z) = (1 + k * negPart z) * toDial k z + negPart z from
+        Moves.compose_apply k _ _, posPart_eq z]
+      unfold toDial; rw [OrderedFieldFacts.mul_comm, OrderedFieldFacts.div_mul_cancel hz]
+    rw [← differenceOnDial_ofSlopeNeZero_eq_div k _ _ (ne_of_pos hN)]
+    refine eq_differenceOnDial_of_comp_eq _ ?_
+    rw [circK_circK_circK_comm, part x ax, part y ay]
   unfold signSymmetricComp
   rw [e]
   generalize circK k (posPart x) (posPart y) = P at *

@@ -110,8 +110,7 @@ def zero (k : R) : InvertibleOnDial k (0 : R) := ⟨0, circK_zero k 0⟩
 /-- **Undos compose**: the undo of a ∘ₖ b is a⁻ ∘ₖ b⁻. -/
 def comp (ha : InvertibleOnDial k a) (hb : InvertibleOnDial k b) : InvertibleOnDial k (circK k a b) :=
   ⟨circK k ha.inverse hb.inverse, by
-    rw [circK_assoc, ← circK_assoc k b ha.inverse hb.inverse, circK_comm k b ha.inverse,
-      circK_assoc k ha.inverse b hb.inverse, hb.comp_inverse, circK_zero, ha.comp_inverse]⟩
+    rw [circK_circK_circK_comm, ha.comp_inverse, hb.comp_inverse, circK_zero]⟩
 
 /-- **The undo's slope is the reciprocal slope**: (1 + k·a)(1 + k·a⁻) = 1 (the move shrink, read on the field). -/
 theorem slope_mul_slope_inverse (h : InvertibleOnDial k a) : (1 + k * a) * (1 + k * h.inverse) = 1 := by
@@ -231,10 +230,10 @@ theorem inverse_ofSlopeNeZero_eq_div (k a : K) (h : 1 + k * a ≠ 0) :
 /-- **The difference off the wall in closed form**: a ⊖ₖ b = (a − b)/(1 + k·b). -/
 theorem differenceOnDial_ofSlopeNeZero_eq_div (k a b : K) (h : 1 + k * b ≠ 0) :
     differenceOnDial k a (InvertibleOnDial.ofSlopeNeZero k b h) = (a - b) / (1 + k * b) := by
-  show circK k a (-(b * (1 + k * b)⁻¹)) = (a - b) / (1 + k * b)
-  have e : circK k a (-(b * (1 + k * b)⁻¹)) = (a - b) * (1 + k * b)⁻¹ + a * (1 - (1 + k * b) * (1 + k * b)⁻¹) := by
-    unfold circK; constructive_ring
-  rw [e, Field.mul_inv_cancel h, Field.div_eq_mul_inv]; constructive_ring
+  refine (eq_differenceOnDial_of_comp_eq _ ?_).symm
+  rw [circK_comm, show circK k b ((a - b) / (1 + k * b)) = (1 + k * b) * ((a - b) / (1 + k * b)) + b from
+    Moves.compose_apply k b _, OrderedFieldFacts.mul_comm, OrderedFieldFacts.div_mul_cancel h]
+  constructive_ring
 
 /-- **Every nonzero number of a field meets a wall**: on the dial −1/a its line is flat and there is no way back. -/
 theorem no_undo_on_own_wall {a : K} (ha : a ≠ 0) : ¬ ∃ b, circK (-a⁻¹) a b = 0 := fun ⟨b, hb⟩ =>

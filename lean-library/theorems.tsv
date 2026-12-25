@@ -3351,11 +3351,14 @@ FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_replicate_eq_wpow	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_zero_eq_sumL	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circInv_circ	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_assoc	propext
+FusedAlgebra.Lean_0_1__Base	CircleOp.circK_circK_circK_comm	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_comm	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_def	
+FusedAlgebra.Lean_0_1__Base	CircleOp.circK_div_slope	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_either	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_flip	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_lift	propext
+FusedAlgebra.Lean_0_1__Base	CircleOp.circK_neg_one_div_one_sub	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_neg_one_mirror	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_neg_one_one_sub	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_one	propext
@@ -3373,7 +3376,9 @@ FusedAlgebra.Lean_0_1__Base	CircleOp.circ_lift	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circ_lift'	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circ_sub_one	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circ_zero	propext
+FusedAlgebra.Lean_0_1__Base	CircleOp.eq_circK_of_slope_eq_mul	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.eq_circ_of_one_add_eq_mul	propext
+FusedAlgebra.Lean_0_1__Base	CircleOp.eq_of_slope_eq	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.foldCirc_append	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.foldCirc_lift	propext, Quot.sound
 FusedAlgebra.Lean_0_1__Base	CircleOp.foldCirc_perm	propext
@@ -8018,7 +8023,7 @@ FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.circK_unit_iff	p
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.circ_commMonoid	propext
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.circ_not_distrib_add	propext
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.circ_one_wall_mod7	propext
-FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.circ_unit_iff	propext
+FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.circ_unit_iff	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.fadd_group	propext
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.fadd_lift	propext
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.field_unit	propext
@@ -8034,8 +8039,8 @@ FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.fin9_cyclic	prop
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.fin9_group_criterion	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.fused_zero_absorbs	propext
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.geom_mul	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.int_circ_units	propext
-FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.int_not_group	propext
+FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.int_circ_units	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.int_not_group	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.int_scale_inj	propext
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.int_weight_units	propext
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.mpow_circ	propext, Quot.sound
@@ -8723,6 +8728,7 @@ FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.yor	propex
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.yor_step	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_add	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_append	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_circK	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_congr	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_const	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_conv	propext, Quot.sound
@@ -9135,6 +9141,7 @@ FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_stake	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_win_lift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.lifted_regret	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.marginal	propext
+FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.marginal_eq_slope_mul	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.multilinear2	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.multilinear3	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.odds_circ	propext, Quot.sound

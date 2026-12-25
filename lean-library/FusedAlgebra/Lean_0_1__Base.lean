@@ -91,6 +91,11 @@ theorem circK_comm (k a b : R) : circK k a b = circK k b a := by
 theorem circK_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by
   unfold circK; constructive_ring
 
+/-- **Two compositions composed pair up either way**: (a ◯ b) ◯ (c ◯ d) = (a ◯ c) ◯ (b ◯ d) on dial k.
+    Standard terms: interchange (algebra); Mathlib `mul_mul_mul_comm`. -/
+theorem circK_circK_circK_comm (k a b c d : R) :
+    circK k (circK k a b) (circK k c d) = circK k (circK k a c) (circK k b d) := by
+  rw [circK_assoc, ← circK_assoc k b, circK_comm k b c, circK_assoc k c, ← circK_assoc]
 theorem circK_zero (k a : R) : circK k a 0 = a := by
   unfold circK; constructive_ring
 
@@ -383,6 +388,19 @@ theorem circ_sub_one (x y : R) : circ (x - 1) (y - 1) = x * y - 1 := by
   calc circ (x - 1) (y - 1) = 1 + circ (x - 1) (y - 1) - 1 := by constructive_ring
     _ = x * y - 1 := by rw [circ_lift, e, e]
 
+/-- **Two elements with the same slope are the same**, on any dial k that can be divided by (j is its reciprocal).
+    Plain words: on such a dial a number can be read back off its steepness.
+    Formal: j·k = 1 and 1 + k·a = 1 + k·b give a = b. Settings: dial 1 (j = 1), dial −1 (j = −1), any k ≠ 0 in a field
+    (j = k⁻¹). On dial 0 every slope is 1, so it fails there. -/
+theorem eq_of_slope_eq {k j a b : R} (hj : j * k = 1) (h : 1 + k * a = 1 + k * b) : a = b := by
+  have e := (AddCommGroup.add_right_inj 1 (k * a) (k * b)).mp h
+  rw [← Semiring.one_mul a, ← Semiring.one_mul b, ← hj, Semiring.mul_assoc, Semiring.mul_assoc, e]
+
+/-- **Reading a composition off its slope**: if 1 + k·z = (1 + k·a)(1 + k·b) then z = a ◯[k] b, on any dial that can be
+    divided by. The lift read backwards. -/
+theorem eq_circK_of_slope_eq_mul {k j a b z : R} (hj : j * k = 1) (h : 1 + k * z = (1 + k * a) * (1 + k * b)) :
+    z = circK k a b := eq_of_slope_eq hj (h.trans (circK_lift k a b).symm)
+
 /-- Reading an element off its slope: if 1 + z = (1 + a)(1 + b) then z = a ◯ b. -/
 theorem eq_circ_of_one_add_eq_mul {a b z : R} (h : 1 + z = (1 + a) * (1 + b)) : z = circ a b := by
   rw [← circ_lift] at h; exact (AddCommGroup.add_right_inj 1 z (circ a b)).mp h
@@ -458,6 +476,20 @@ theorem msub_circ (a b : K) (h : 1 + b ≠ 0) : circ (msub a b) b = a := by
   have e : (a - b) * (1 + b)⁻¹ + b + (a - b) * (1 + b)⁻¹ * b = (a - b) * ((1 + b) * (1 + b)⁻¹) + b := by
     constructive_ring
   rw [e, Field.mul_inv_cancel h]; constructive_ring
+
+/-- **Dividing by the slope moves a composition to the opposite dial**: with x′ = x/(1 + k·x),
+    (x ◯[k] y)′ = x′ ◯[−k] y′. The way back is the same formula on dial −k.
+    Settings: k = −1 turns chances into odds (`circK_neg_one_div_one_sub`); k = 1 turns odds into chances. -/
+theorem circK_div_slope (k x y : K) (hx : 1 + k * x ≠ 0) (hy : 1 + k * y ≠ 0) :
+    circK k x y / (1 + k * circK k x y) = circK (-k) (x / (1 + k * x)) (y / (1 + k * y)) := by
+  rw [circK_lift]; unfold circK; constructive_field
+
+/-- Odds of an "or" of independent events: with odds p/(1 − p), the odds of p ◯[−1] q are the odds of p ◯ the odds of q. -/
+theorem circK_neg_one_div_one_sub (p q : K) (hp : 1 - p ≠ 0) (hq : 1 - q ≠ 0) :
+    circK (-1) p q / (1 - circK (-1) p q) = circ (p / (1 - p)) (q / (1 - q)) := by
+  have e (z : K) : 1 - z = 1 + -1 * z := by constructive_ring
+  rw [e] at hp hq
+  rw [e, e p, e q, circK_div_slope _ _ _ hp hq, ← circK_one]; congr 1; constructive_ring
 
 /-- The weighted wall: −1/k absorbs everything under ◯[k]. -/
 theorem circK_wall (k a : K) (hk : k ≠ 0) : circK k a (-1 / k) = -1 / k := by

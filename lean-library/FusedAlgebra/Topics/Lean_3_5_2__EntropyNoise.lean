@@ -55,6 +55,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
 import FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces
 import FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace EntropyNoise
 
@@ -93,8 +94,12 @@ theorem mul_bound (a b u : Moves.Fraction) (h1 : a ≤ u) (h2 : -a ≤ u) (hb1 :
     Tsallis laws have no denominator (q_L = 0), so they meet it only here. -/
 theorem certainty_absorbs_iff (k : Moves.Fraction) : (∀ a : Moves.Fraction, circK k a 1 = 1) ↔ k = -1 := by
   constructor
-  · intro h; have := h 1; unfold circK at this; constructive_arith
-  · intro hk a; subst hk; unfold circK; constructive_arith
+  · intro h
+    have s : (1 + k * 1) * 1 + 1 = (1 : Moves.Fraction) := (Moves.compose_apply k 1 1).symm.trans (h 1)
+    constructive_linarith
+  · intro hk a; subst hk
+    exact (Moves.yield_composition_with_absorbing_element_equal_absorbing_element
+      (show 1 + (-1 : Moves.Fraction) * 1 = 0 by constructive_ring) a).2
 
 /- Tsallis' index q = 2 is that point: Gini–Simpson (linear entropy) follows the
    union rule, because its lift is the collision sum. Library: InfoFused.gini_simpson

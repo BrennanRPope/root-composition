@@ -43,7 +43,9 @@ theorem product_error_corner (e1 e2 : Int) : circ e1 e2 - (e1 + e2) = e1 * e2 :=
     the lever (weight × arm) and Boyle (pressure × volume) are the same picture -/
 theorem constant_product (P V a b : Int) (hPV : P * V ≠ 0) :
     (P * (1 + a)) * (V * (1 + b)) = P * V ↔ circ a b = 0 := by
-  have e : (P * (1 + a)) * (V * (1 + b)) = P * V + P * V * circ a b := by unfold circ; constructive_ring
+  have e : (P * (1 + a)) * (V * (1 + b)) = P * V + P * V * circ a b := by
+    calc (P * (1 + a)) * (V * (1 + b)) = P * V * ((1 + a) * (1 + b)) := by constructive_ring
+      _ = P * V + P * V * circ a b := by rw [← circ_lift]; constructive_ring
   rw [e]
   constructor
   · intro h

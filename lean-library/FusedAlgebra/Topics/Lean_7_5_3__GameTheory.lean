@@ -171,8 +171,13 @@ theorem prob_compose (O₁ O₂ : K) (h1 : 1 + O₁ ≠ 0) (h2 : 1 + O₂ ≠ 0)
 /-- Two players: each gets their own value plus half the corner. -/
 def shapley2 (k x y : K) : K := (((chain k [x]).aggregate - 0) + ((chain k [x, y]).aggregate - (chain k [y]).aggregate)) / 2
 
+/-- **What a player adds to a group already worth Y is their own value times the group's slope**:
+    (x ◯ₖ Y) − Y = (1 + k·Y)·x. Each index below averages these. -/
+theorem marginal_eq_slope_mul (k x Y : K) : circK k x Y - Y = (1 + k * Y) * x := by
+  rw [circK_comm, show circK k Y x = (1 + k * Y) * x + Y from Moves.compose_apply k Y x]; constructive_ring
+
 theorem shapley2_eq (k x y : K) : shapley2 k x y = x + k * x * y / 2 := by
-  unfold shapley2; simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
+  unfold shapley2; simp only [aggregate_cons, aggregate_nil, circK_zero, marginal_eq_slope_mul]; constructive_arith
 
 theorem shapley2_efficient (k x y : K) : shapley2 k x y + shapley2 k y x = (chain k [x, y]).aggregate := by
   rw [shapley2_eq, shapley2_eq]; simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
@@ -190,7 +195,7 @@ def shapley3 (k x y z : K) : K :=
 /-- Closed form: x·(1 + k·e₁/2 + k²·e₂/3) over the other two: each corner shared equally. -/
 theorem shapley3_eq (k x y z : K) :
     shapley3 k x y z = x * (1 + k * (y + z) / 2 + k * k * (y * z) / 3) := by
-  unfold shapley3; simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
+  unfold shapley3; simp only [aggregate_cons, aggregate_nil, circK_zero, marginal_eq_slope_mul, circK_lift]; constructive_arith
 
 theorem shapley3_efficient (k x y z : K) :
     shapley3 k x y z + shapley3 k y x z + shapley3 k z x y = (chain k [x, y, z]).aggregate := by
@@ -212,7 +217,7 @@ def banzhaf3 (k x y z : K) : K :=
     + ((chain k [x, y, z]).aggregate - (chain k [y, z]).aggregate)) / 4
 
 theorem banzhaf3_eq (k x y z : K) : banzhaf3 k x y z = x * (1 + k * y / 2) * (1 + k * z / 2) := by
-  unfold banzhaf3; simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
+  unfold banzhaf3; simp only [aggregate_cons, aggregate_nil, circK_zero, marginal_eq_slope_mul, circK_lift]; constructive_arith
 
 end Field
 

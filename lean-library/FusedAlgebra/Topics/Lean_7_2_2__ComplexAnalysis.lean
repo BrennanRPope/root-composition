@@ -125,9 +125,9 @@ theorem circle_equation (z : Cx R) :
 
 /-- An affine map z ↦ αz + β that fixes −1 is the circle operation by α − 1. -/
 theorem affine_fixing_wall (α β z : R) (h : α * (-1) + β = -1) : α * z + β = z ◯ (α - 1) := by
-  have e : α * z + β + -(z ◯ (α - 1)) = α * (-1) + β + 1 := by unfold circ; constructive_ring
-  rw [h, show (-1 : R) + 1 = 0 by constructive_ring] at e
-  exact OrderedFieldFacts.eq_of_sub_eq_zero e
+  apply eq_circ_of_one_add_eq_mul
+  calc 1 + (α * z + β) = 1 + α * z + (α * (-1) + β) + α := by constructive_ring
+    _ = (1 + z) * (1 + (α - 1)) := by rw [h]; constructive_ring
 
 /-- Composing two of them combines their parameters by the circle operation. -/
 theorem affine_compose (z c d : R) : (z ◯ c) ◯ d = z ◯ (c ◯ d) := circ_assoc z c d

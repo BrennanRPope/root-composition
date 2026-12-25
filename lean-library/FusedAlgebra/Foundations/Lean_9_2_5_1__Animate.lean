@@ -28,6 +28,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_0_3_1__E
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace Moves.Animate
 
@@ -78,10 +79,9 @@ variable {K : Type} [Field K]
 
 /-- **slide**, lerp form: a ∘ b is the lerp from b toward the wall −1/k with weight −k·a. -/
 theorem slide_to_wall (k a b : K) (hk : k ≠ 0) : circK k a b = b + (-(k * a)) * (-k⁻¹ - b) := by
-  unfold circK
   have h : k * k⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hk
-  calc a + b + k * a * b = b + a * 1 + k * a * b := by constructive_ring
-    _ = b + a * (k * k⁻¹) + k * a * b := by rw [h]
+  calc circK k a b = (1 + k * a) * b + a := Moves.compose_apply k a b
+    _ = (1 + k * a) * b + a * (k * k⁻¹) := by rw [h, Semiring.mul_one]
     _ = b + (-(k * a)) * (-k⁻¹ - b) := by constructive_ring
 
 end SlideWall

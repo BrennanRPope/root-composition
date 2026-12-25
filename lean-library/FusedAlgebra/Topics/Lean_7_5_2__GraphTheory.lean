@@ -174,9 +174,7 @@ theorem diamond_poly {R : Type} [Lean.Grind.CommRing R] (p : R) : diamond p = 2 
 /-- **The golden fixed point.** If p² = 1 − p (p = (√5 − 1)/2), the diamond step fixes p. Over any commutative ring,
     since no fraction has p² = 1 − p; `golden_point_witness` is a point that does. -/
 theorem golden_fixed {R : Type} [Lean.Grind.CommRing R] (p : R) (h : p * p = 1 - p) : diamond p = p := by
-  unfold diamond circK
-  have h4 : p * p * (p * p) = 2 - 3 * p := by rw [h]; constructive_arith
-  constructive_arith
+  unfold diamond; rw [h, circK_neg_one_one_sub, h]; constructive_ring
 
 /-- Slope there: 4p − 4p³ = 4 − 4p (≈ 1.528 > 1 at the golden ratio on the number line, so the fixed point repels). -/
 theorem golden_slope {R : Type} [Lean.Grind.CommRing R] (p : R) (h : p * p = 1 - p) : 4 * p - 4 * (p * p * p) = 4 - 4 * p := by

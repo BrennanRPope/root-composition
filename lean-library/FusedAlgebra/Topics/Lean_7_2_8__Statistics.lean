@@ -50,6 +50,7 @@ import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
+import FusedAlgebra.Topics.Lean_7_1_6__LogicSets
 
 open CircleOp
 
@@ -73,12 +74,12 @@ theorem and_ind {x y : Moves.Fraction} (hx : IsInd x) (hy : IsInd y) : IsInd (x 
   unfold IsInd at *; constructive_arith
 
 theorem or_ind {x y : Moves.Fraction} (hx : IsInd x) (hy : IsInd y) : IsInd (circK (-1) x y) := by
-  rcases ind_cases hx with rfl | rfl <;> rcases ind_cases hy with rfl | rfl <;>
-    (unfold IsInd circK; constructive_ring)
+  have h := LogicSets.idem_defect (-1) x y hx hy
+  unfold IsInd; constructive_linarith
 
 theorem xor_ind {x y : Moves.Fraction} (hx : IsInd x) (hy : IsInd y) : IsInd (circK (-2) x y) := by
-  rcases ind_cases hx with rfl | rfl <;> rcases ind_cases hy with rfl | rfl <;>
-    (unfold IsInd circK; constructive_ring)
+  have h := LogicSets.idem_defect (-2) x y hx hy
+  unfold IsInd; constructive_linarith
 
 theorem not_ind {x : Moves.Fraction} (hx : IsInd x) : IsInd (1 - x) := by
   unfold IsInd at *; constructive_linarith
@@ -202,12 +203,18 @@ theorem Ex_of_sum [Add α] {sum : List (α × Moves.Fraction) → List (α × Mo
 
 /-! ## Events that need not be independent -/
 
+/-- **The average of a composition**, dependent or not: E[X ◯ₖ Y] = E X + E Y + k·E[X·Y]. The corner is averaged on its own.
+    Settings: k = −1 is the union of two events (`union_general`), k = −2 the exclusive or (`xor_lift`); page 7.2.7 reads
+    the covariance off it (`dial_gap_cov`). -/
+theorem Ex_circK (k : Moves.Fraction) (ws : List (α × Moves.Fraction)) (X Y : α → Moves.Fraction) :
+    Ex ws (fun a => circK k (X a) (Y a)) = Ex ws X + Ex ws Y + k * Ex ws (fun a => X a * Y a) := by
+  rw [← Ex_smul, ← Ex_add, ← Ex_add]
+  exact Ex_congr ws _ _ fun a => by unfold circK; constructive_ring
+
 /-- Union of two events, dependent or not: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). -/
 theorem union_general (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fraction) :
     Ex ws (fun a => circK (-1) (A a) (B a)) = Ex ws A + Ex ws B - Ex ws (fun a => A a * B a) := by
-  have h : ∀ a, circK (-1) (A a) (B a) = (A a + B a) - A a * B a := by
-    intro a; unfold circK; constructive_ring
-  rw [Ex_congr ws _ _ h, Ex_sub, Ex_add]
+  rw [Ex_circK]; constructive_ring
 
 /-- The same with nothing taken away: union plus overlap is the plain sum. -/
 theorem union_add_overlap (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fraction) :
@@ -250,9 +257,7 @@ theorem union_disjoint (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fr
 theorem xor_lift (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fraction) (lift : Moves.Fraction)
     (h : Ex ws (fun a => A a * B a) = lift * Ex ws A * Ex ws B) :
     Ex ws (fun a => circK (-2) (A a) (B a)) = circK (-2 * lift) (Ex ws A) (Ex ws B) := by
-  have h' : ∀ a, circK (-2) (A a) (B a) = (A a + B a) - 2 * (A a * B a) := by
-    intro a; unfold circK; constructive_ring
-  rw [Ex_congr ws _ _ h', Ex_sub, Ex_add, Ex_smul, h]; unfold circK; constructive_ring
+  rw [Ex_circK, h]; unfold circK; constructive_ring
 
 /-- Covariance of two indicators is the corner's excess over the independent corner. -/
 theorem cov_is_corner_excess (ws : List (α × Moves.Fraction)) (A B : α → Moves.Fraction) (lift : Moves.Fraction)
@@ -818,9 +823,8 @@ theorem evidence_circ (o l1 l2 : Moves.Fraction) :
 /-- The same evidence n times: o·Lⁿ − 1 = (o − 1) ◯ (L − 1)^(◯n), the climb (rung 2). -/
 theorem repeated_evidence (o l : Moves.Fraction) (n : Nat) :
     o * l ^ n - 1 = circ (o - 1) (mpow (l - 1) n) := by
-  have h := mpow_lift (l - 1) n
-  have e : (1 : Moves.Fraction) + (l - 1) = l := by constructive_ring
-  rw [e] at h; unfold circ; rw [← h]; constructive_ring
+  apply eq_circ_of_one_add_eq_mul
+  rw [mpow_lift, show (1 : Moves.Fraction) + (l - 1) = l by constructive_ring]; constructive_ring
 
 /-- The complement is the way back: odds(1 − p) − 1 is the circle inverse of odds(p) − 1. -/
 theorem complement_is_inverse (p : Moves.Fraction) (hp0 : p ≠ 0) (hp1 : p ≠ 1) :
