@@ -57,12 +57,13 @@ theorem dop_lift (u : Moves.Fraction) (h : 1 - u ≠ 0) : 1 + dop u = (1 + u) / 
 /-- **Velocity addition is the circle operation in disguise**: d(u ⊕ v) = d(u) ◯ d(v). -/
 theorem dop_vel (u v : Moves.Fraction) (hu : 1 - u ≠ 0) (hv : 1 - v ≠ 0) (huv : 1 + u * v ≠ 0) :
     dop (vel u v) = circ (dop u) (dop v) := by
-  unfold dop vel circ
-  have e : 1 - (u + v) / (1 + u * v) = (1 - u) * (1 - v) / (1 + u * v) := by constructive_arith
-  rw [e]
-  have h1 : (1 - u) * (1 - v) ≠ 0 := by
-    intro h0; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h0 with h | h <;> contradiction
-  constructive_arith
+  have e : 1 - vel u v = (1 - u) * (1 - v) / (1 + u * v) := by unfold vel; constructive_arith
+  have e' : 1 + vel u v = (1 + u) * (1 + v) / (1 + u * v) := by unfold vel; constructive_arith
+  have h : 1 - vel u v ≠ 0 := by
+    rw [e, OrderedFieldFacts.div_def]
+    exact OrderedFieldFacts.mul_ne_zero (OrderedFieldFacts.mul_ne_zero hu hv) (OrderedFieldFacts.inv_ne_zero huv)
+  apply eq_circ_of_one_add_eq_mul
+  rw [dop_lift _ h, dop_lift u hu, dop_lift v hv, e, e']; constructive_field
 
 /-- The way back: u = d/(2 + d). -/
 theorem dop_back (u : Moves.Fraction) (h : 1 - u ≠ 0) : dop u / (2 + dop u) = u := by

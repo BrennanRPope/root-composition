@@ -32,6 +32,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField
 import FusedAlgebra.Topics.Lean_2_2_8__ShapeDependencies
+import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 
 namespace ThermoFused
 
@@ -223,9 +224,8 @@ theorem curzon_ahlborn_half (s : Moves.Fraction) : circK (-1) (1 - s) (1 - s) = 
     rᵢ = T_out/T_in ≥ 0) make a cascade below the overall bound 1 − r₁r₂. -/
 theorem second_law_composes (e1 e2 r1 r2 : Moves.Fraction) (h1 : 0 ≤ r1) (h2 : 0 ≤ r2)
     (b1 : r1 ≤ 1 - e1) (b2 : r2 ≤ 1 - e2) : circK (-1) e1 e2 ≤ 1 - r1 * r2 := by
-  have hA := OrderedFieldFacts.mul_nonneg (show (0 : Moves.Fraction) ≤ 1 - e1 - r1 by constructive_linarith) (show (0 : Moves.Fraction) ≤ 1 - e2 by constructive_linarith)
-  have hB := OrderedFieldFacts.mul_nonneg h1 (show (0 : Moves.Fraction) ≤ 1 - e2 - r2 by constructive_linarith)
-  unfold circK; constructive_linarith
+  have h := Moves.Shortcuts.mul_le_mul' h1 h2 b1 b2
+  rw [← one_sub_circK_neg_one] at h; constructive_linarith
 
 /-! ## 5. Tsallis: the q-sum is the circle operation with k = 1 − q -/
 
@@ -393,9 +393,14 @@ theorem chain3_factor (m z : Moves.Fraction) :
     circle (the turning country), as Lee–Yang says. -/
 theorem chain3_ferro_bound (a b : Moves.Fraction) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
     0 ≤ circ a b ∧ circ a b ≤ 3 := by
-  have h1 := OrderedFieldFacts.mul_nonneg ha0 hb0
-  have h2 := OrderedFieldFacts.mul_nonneg (show (0 : Moves.Fraction) ≤ 1 - a by constructive_linarith) (show (0 : Moves.Fraction) ≤ 1 + b by constructive_linarith)
-  unfold circ
+  have s := circ_lift a b
+  have low := Moves.Shortcuts.mul_le_mul' (show (0 : Moves.Fraction) ≤ 1 by constructive_linarith)
+    (show (0 : Moves.Fraction) ≤ 1 by constructive_linarith) (show 1 ≤ 1 + a by constructive_linarith)
+    (show 1 ≤ 1 + b by constructive_linarith)
+  have high := Moves.Shortcuts.mul_le_mul' (show (0 : Moves.Fraction) ≤ 1 + a by constructive_linarith)
+    (show (0 : Moves.Fraction) ≤ 1 + b by constructive_linarith) (show 1 + a ≤ 2 by constructive_linarith)
+    (show 1 + b ≤ 2 by constructive_linarith)
+  rw [← s] at low high
   constructor <;> constructive_linarith
 
 theorem chain3_disc (a b : Moves.Fraction) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :

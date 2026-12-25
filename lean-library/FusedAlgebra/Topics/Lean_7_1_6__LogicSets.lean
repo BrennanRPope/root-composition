@@ -98,8 +98,8 @@ theorem absorb_on_idem (a b : R) (ha : a * a = a) :
   · rw [absorb_defect]
     have : a * b * (1 - a) = b * (a - a * a) := by constructive_ring
     rw [this, ha]; constructive_ring
-  · unfold circK
-    have : a * (a + b + -1 * a * b) = a * a + b * (a - a * a) := by constructive_ring
+  · have : a * circK (-1) a b = a * a + b * (a - a * a) := by
+      rw [show circK (-1) a b = (1 + -1 * a) * b + a from Moves.compose_apply (-1) a b]; constructive_ring
     rw [this, ha]; constructive_ring
 
 /-- OR is idempotent exactly on idempotents: a ◯[−1] a − a = a − a². -/

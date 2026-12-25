@@ -27,6 +27,7 @@
 -/
 import FusedAlgebra.Topics.Lean_7_1_5_1_1__PropertiesLog
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace ShapeDials
 
@@ -211,7 +212,8 @@ section Dodecahedron
     angle θ between faces, satisfy cos θ·(1 + cos α) = cos α; that says cos α ∘₁ (−cos θ) = 0.
     Shape: on dial 1, stepping by cos α and then by −cos θ comes back to the start. -/
 theorem dihedral_iff_undo {R : Type} [CommRing R] (c d : R) : d * (1 + c) = c ↔ circK 1 c (-d) = 0 := by
-  have e : circK 1 c (-d) = c - d * (1 + c) := by unfold circK; constructive_ring
+  have e : circK 1 c (-d) = c - d * (1 + c) := by
+    rw [show circK 1 c (-d) = (1 + 1 * c) * (-d) + c from Moves.compose_apply 1 c (-d)]; constructive_ring
   rw [e]
   constructor
   · intro h; rw [h]; constructive_ring
@@ -228,25 +230,20 @@ theorem dihedral_corners {R : Type} [CommRing R] (h w q f s : R) (hh : h * 2 = 1
     (hf : f * 5 = 1) (hs : s * s = 5) :
     circK 1 (-w) (- -h) = 0 ∧ circK 1 (s * f) (-((s - 1) * q)) = 0 ∧ circK 1 (-h) (- -1) = 0 ∧
       circK 1 ((1 - s) * q) (- -(s * f)) = 0 := by
-  have hw' : w = 2 * h * w := by rw [show 2 * h = h * 2 by constructive_ring, hh]; constructive_ring
-  have h3 : h = h * w * 3 := by rw [Semiring.mul_assoc, hw]; constructive_ring
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · unfold circK
-    calc -w + - -h + 1 * -w * - -h = -(2 * h * w) + h * w * 3 - h * w := by rw [← hw', ← h3]; constructive_ring
-      _ = 0 := by constructive_ring
-  · unfold circK
-    calc s * f + -((s - 1) * q) + 1 * (s * f) * -((s - 1) * q)
-        = s * f - (s - 1) * q - (s * s) * f * q + s * f * q := by constructive_ring
-      _ = s * f * (1 - q * 4) - (s - 1) * q * (1 - f * 5) := by rw [hs]; constructive_ring
-      _ = 0 := by rw [hq, hf]; constructive_ring
-  · unfold circK
-    calc -h + - -1 + 1 * -h * - -1 = 1 - h * 2 := by constructive_ring
-      _ = 0 := by rw [hh]; constructive_ring
-  · unfold circK
-    calc (1 - s) * q + - -(s * f) + 1 * ((1 - s) * q) * - -(s * f)
-        = (1 - s) * q + s * f + s * f * q - (s * s) * f * q := by constructive_ring
-      _ = (1 - s) * q * (1 - f * 5) + s * f * (1 - q * 4) := by rw [hs]; constructive_ring
-      _ = 0 := by rw [hq, hf]; constructive_ring
+  refine ⟨(dihedral_iff_undo _ _).mp ?_, (dihedral_iff_undo _ _).mp ?_, (dihedral_iff_undo _ _).mp ?_,
+    (dihedral_iff_undo _ _).mp ?_⟩
+  · calc -h * (1 + -w) = w * h - h * 1 := by constructive_ring
+      _ = -w * (h * 2) := by rw [← hw]; constructive_ring
+      _ = -w := by rw [hh]; constructive_ring
+  · calc (s - 1) * q * (1 + s * f) = (s - 1) * q + (s * s) * f * q - s * f * q := by constructive_ring
+      _ = s * f * (q * 4) + (s - 1) * q * (1 - f * 5) + (s * s - 5) * f * q := by constructive_ring
+      _ = s * f := by rw [hs, hq, hf]; constructive_ring
+  · calc -1 * (1 + -h) = h - 1 := by constructive_ring
+      _ = h - h * 2 := by rw [hh]
+      _ = -h := by constructive_ring
+  · calc -(s * f) * (1 + (1 - s) * q) = (s * s) * f * q - s * f * q - s * f := by constructive_ring
+      _ = (1 - s) * q - (1 - s) * q * (1 - f * 5) - s * f * (1 - q * 4) + (s * s - 5) * f * q := by constructive_ring
+      _ = (1 - s) * q := by rw [hs, hq, hf]; constructive_ring
 
 /-- **Counting the 120-cell twice**: 120 cells with 30 edges and 12 faces each, 3 cells to an edge and 2 to a face; and the
     alternating count of its surface is 0. -/

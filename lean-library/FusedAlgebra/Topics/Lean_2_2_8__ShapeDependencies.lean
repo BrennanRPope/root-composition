@@ -82,7 +82,7 @@ theorem turn_keeps_border (i k d : R) (hi : i * i = -1) (h : disc k d = 0) : dis
 theorem velocity_turns_to_slope (i a b : R) (hi : i * i = -1) :
     circK 0 (i * a) (i * b) = i * (a + b) ∧ 1 - (-1) * (i * a) * (i * b) = 1 - 1 * a * b := by
   constructor
-  · unfold circK; constructive_ring
+  · rw [circK_weight_zero]; constructive_ring
   · have h := turn_den i (-1) a b hi; rw [h]; constructive_ring
 
 /-! ### 4. Merging two walls gives the border law -/

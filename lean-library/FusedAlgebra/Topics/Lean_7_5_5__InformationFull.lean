@@ -40,10 +40,11 @@ def qlogN (m : Nat) (x : Moves.Fraction) : Moves.Fraction := (x ^ m - 1) / m
 /-- The q-logarithm turns products into the dial with k = m. -/
 theorem qlogN_mul (m : Nat) (hm : m ≠ 0) (x y : Moves.Fraction) :
     qlogN m (x * y) = circK (m : Moves.Fraction) (qlogN m x) (qlogN m y) := by
-  unfold qlogN circK
   have h : (m : Moves.Fraction) ≠ 0 := by
     intro e; exact hm (OrderedFieldFacts.natCast_inj.mp (e.trans Lean.Grind.Semiring.natCast_zero.symm))
-  rw [OrderedFieldFacts.mul_pow]; constructive_arith
+  have s (z : Moves.Fraction) : 1 + (m : Moves.Fraction) * qlogN m z = z ^ m := by unfold qlogN; constructive_arith
+  apply eq_circK_of_slope_eq_mul (OrderedFieldFacts.inv_mul_cancel _ h)
+  rw [s, s, s, OrderedFieldFacts.mul_pow]
 
 /-- Its lift is the plain power: 1 + m·ln(x) = x^m. -/
 theorem qlogN_lift (m : Nat) (hm : m ≠ 0) (x : Moves.Fraction) : 1 + (m : Moves.Fraction) * qlogN m x = x ^ m := by
@@ -93,8 +94,7 @@ theorem qlogNeg_mul (m : Nat) (hm : m ≠ 0) (x y : Moves.Fraction) (hx : x ≠ 
     qlogNeg m (x * y) = circK (-(m : Moves.Fraction)) (qlogNeg m x) (qlogNeg m y) := by
   rw [qlog_dual, qlog_dual, qlog_dual]
   have e : (x * y)⁻¹ = x⁻¹ * y⁻¹ := by constructive_arith
-  rw [e, qlogN_mul m hm]
-  unfold circK; constructive_ring
+  rw [e, qlogN_mul m hm, circK_flip, show - -(m : Moves.Fraction) = m by constructive_ring]
 
 /-- The q-exponential at weight 1/n: (1 + x/n)^n. -/
 def qexpN (n : Nat) (x : Moves.Fraction) : Moves.Fraction := (1 + x / n) ^ n
@@ -102,12 +102,10 @@ def qexpN (n : Nat) (x : Moves.Fraction) : Moves.Fraction := (1 + x / n) ^ n
 /-- It turns the dial into multiplication: e(x)·e(y) = e(x ◯_{1/n} y). -/
 theorem qexpN_mul (n : Nat) (hn : n ≠ 0) (x y : Moves.Fraction) :
     qexpN n x * qexpN n y = qexpN n (circK (1 / (n : Moves.Fraction)) x y) := by
+  have s (z : Moves.Fraction) : 1 + z / n = 1 + 1 / (n : Moves.Fraction) * z := by
+    rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def]; constructive_ring
   unfold qexpN
-  rw [← OrderedFieldFacts.mul_pow]
-  congr 1
-  have h : (n : Moves.Fraction) ≠ 0 := by
-    intro e; exact hn (OrderedFieldFacts.natCast_inj.mp (e.trans Lean.Grind.Semiring.natCast_zero.symm))
-  unfold circK; constructive_linarith
+  rw [← OrderedFieldFacts.mul_pow, s, s, s, circK_lift]
 
 /-- Compound interest: e_q(x) − 1 is n circle-operation steps of x/n (rung 2). -/
 theorem qexp_climb (n : Nat) (x : Moves.Fraction) : qexpN n x - 1 = mpow (x / n) n := by
@@ -205,8 +203,8 @@ theorem graft_inner (a b : BT) : inner (graft a b) = inner a + leaves a * inner 
 
 /-- Grafting composes internal nodes (decisions) by the circle operation. -/
 theorem graft_circ (a b : BT) : inner (graft a b) = inner a ◯ inner b := by
-  rw [graft_inner, leaves_lift]; unfold circ
-  rw [Nat.add_mul, Nat.one_mul]; constructive_linarith
+  apply Nat.add_left_cancel (n := 1)
+  rw [circ_lift, ← leaves_lift, ← leaves_lift, ← leaves_lift, graft_leaves]
 
 /-- The complete tree of depth n. -/
 def full : Nat → BT

@@ -41,12 +41,7 @@ theorem one_sub_prob (k x : K) (h : 1 + k * x ≠ 0) :
 /-- **The sign flip.** If weights x, y compose to circK k x y, their probabilities
     compose by the opposite dial: prob of the composite = circK (−k) of the probs. -/
 theorem weight_prob_flip (k x y : K) (hx : 1 + k * x ≠ 0) (hy : 1 + k * y ≠ 0) :
-    prob k (circK k x y) = circK (-k) (prob k x) (prob k y) := by
-  have hxy : 1 + k * circK k x y = (1 + k * x) * (1 + k * y) := circK_lift k x y
-  have hne : 1 + k * circK k x y ≠ 0 := by
-    rw [hxy]; exact OrderedFieldFacts.mul_ne_zero hx hy
-  unfold prob circK at *
-  constructive_arith
+    prob k (circK k x y) = circK (-k) (prob k x) (prob k y) := circK_div_slope k x y hx hy
 
 /-- Flipping twice gets back: prob (−k) (prob k x) ... the inverse map is
     x = μ/(1 − kμ). -/

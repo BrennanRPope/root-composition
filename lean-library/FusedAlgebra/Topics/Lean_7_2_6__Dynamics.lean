@@ -15,6 +15,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Topics.Lean_1_2_5__GrowthDial
 
 namespace Dynamics
 open CircleOp
@@ -212,12 +213,12 @@ theorem joukowski_circ (w : K) (h : 1 + w ≠ 0) :
 /-- The dial's wall −1/k is the superattracting fixed point of x ◯ₖ x. -/
 theorem dial_wall_superattracting (k h : K) (hk : k ≠ 0) :
     circK k (-1 / k + h) (-1 / k + h) = -1 / k + k * h * h := by
-  have e : k * (1 / k) = 1 := by constructive_arith
-  unfold circK
-  have : k * (-1 / k + h) * (-1 / k + h) = (1 / k) - 2 * h + k * h * h := by
-    have e2 : -1 / k = -(1 / k) := by constructive_arith
-    rw [e2]; constructive_arith
-  constructive_arith
+  have w : k * (-1 / k) = -1 := by constructive_arith
+  have e := GrowthDial.stretch_about_wall k (-1 / k + h) (-1 / k + h) (-1 / k) w
+  calc circK k (-1 / k + h) (-1 / k + h) = (circK k (-1 / k + h) (-1 / k + h) - -1 / k) + -1 / k := by constructive_ring
+    _ = (1 + k * (-1 / k + h)) * (-1 / k + h - -1 / k) + -1 / k := by rw [e]
+    _ = -1 / k + (1 + k * (-1 / k)) * h + k * h * h := by constructive_ring
+    _ = -1 / k + k * h * h := by rw [w]; constructive_ring
 
 /-- The parabolic model flow x ↦ x/(1 − t·x/2) (the flow of x′ = x²/2, the first term of the
     rung flow's vector field) is a one-parameter group. -/

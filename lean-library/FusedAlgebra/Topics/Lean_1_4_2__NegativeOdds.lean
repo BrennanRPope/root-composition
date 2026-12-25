@@ -48,7 +48,7 @@ def inter (t s : K) : K := 1 / circ (1 / t) (1 / s)
 /-- Union of independent events: odds compose by mult-add. -/
 theorem odds_union (p q : K) (hp : 1 - p ≠ 0) (hq : 1 - q ≠ 0) :
     odds (1 - (1 - p) * (1 - q)) = circ (odds p) (odds q) := by
-  unfold odds circ; constructive_arith
+  rw [← circK_either]; exact circK_neg_one_div_one_sub p q hp hq
 
 /-- The wall swallows every stack. -/
 theorem wall_absorbs (s : K) : circ (-1) s = -1 := neg_one_absorbs s

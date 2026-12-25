@@ -324,10 +324,12 @@ theorem partner_one : partner (1 : K) = 0 := by unfold partner; constructive_ari
 
 /-- The fixed points of partnering are exactly the half dials. -/
 theorem partner_fixed_iff (t : K) (h : 1 + t ≠ 0) : partner t = t ↔ t ◯ t = 1 := by
-  unfold partner circ
+  have p := partner_spec t h
   constructor
-  · intro e; constructive_arith
-  · intro e; constructive_arith
+  · intro e; rwa [e] at p
+  · intro e
+    have s : (1 + t) * (1 + partner t) = (1 + t) * (1 + t) := by rw [← circ_lift, ← circ_lift, p, e]
+    exact (Lean.Grind.AddCommGroup.add_right_inj 1 _ _).mp (OrderedFieldFacts.mul_left_cancel_of_ne_zero h s)
 
 /-- In probabilities (p = t/(1 + t)), the union half is p = 1 − r/2 = 1 − 1/√2:
     two independent copies, joined, give a fair coin, 1/2. -/

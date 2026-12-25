@@ -100,7 +100,7 @@ theorem newton_iter_residual (u : R) : ∀ (n : Nat) (v : R),
 
 /-- At the exact inverse the residual is 0 and Newton stands still. -/
 theorem newton_fixed (u v : R) (h : u ◯ v = 0) : newton u v = v := by
-  unfold newton; rw [h]; unfold circ; constructive_ring
+  unfold newton; rw [h, show -(0 : R) = 0 by constructive_ring, circ_zero]
 
 /-- Goldschmidt's factors: (−e) ◯ e ◯ e² ◯ e⁴ ◯ … -/
 def gold (e : R) : Nat → R

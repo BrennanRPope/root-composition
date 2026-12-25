@@ -954,9 +954,9 @@ variable {R : Type} [CommRing R]
     Plain words: crossing under an arc turns your colour about that arc's colour.
     Formal: k·b = −1 → a ∘ₖ ((1 − t)·b) = t·a + (1 − t)·b. -/
 theorem crossing_is_circK (k a b t : R) (hk : k * b = -1) : circK k a ((1 - t) * b) = t * a + (1 - t) * b := by
-  unfold circK
-  calc a + (1 - t) * b + k * a * ((1 - t) * b) = a + (1 - t) * b + a * (1 - t) * (k * b) := by constructive_ring
-    _ = t * a + (1 - t) * b := by rw [hk]; constructive_ring
+  rw [circK_comm, show circK k ((1 - t) * b) a = (1 + k * ((1 - t) * b)) * a + (1 - t) * b from Moves.compose_apply k _ a,
+    show 1 + k * ((1 - t) * b) = 1 + (1 - t) * (k * b) by constructive_ring, hk]
+  constructive_ring
 
 /-- **The trefoil's condition, both ways**: its three arcs can be coloured with two of them 0 and 1 exactly when
     t² − t + 1 = 0 (crossings: arc 1 = turn of arc 0 about arc 2, arc 2 = turn of arc 1 about arc 0, arc 0 = turn of

@@ -148,7 +148,11 @@ def diff (f : Nat → R) (k : Nat) : R := f (k + 1) - f k
 /-- Ordinary slope = height × circle-operation slope (the log-derivative rule f' = (1 + f)·r). -/
 theorem step_iff (f d : Nat → R) (k : Nat) :
     f (k + 1) = circ (f k) (d k) ↔ diff f k = (1 + f k) * d k := by
-  unfold diff circ; constructor <;> intro h <;> constructive_arith
+  have e : circ (f k) (d k) = (1 + f k) * d k + f k := by
+    rw [← circK_one, show circK 1 (f k) (d k) = (1 + 1 * f k) * d k + f k from Moves.compose_apply 1 _ _]; constructive_ring
+  rw [e]; unfold diff; constructor <;> intro h
+  · rw [h]; constructive_ring
+  · rw [← h]; constructive_ring
 
 /-- Leibniz's rule with the corner kept: the box f·g grows by two strips
     and one corner square. -/

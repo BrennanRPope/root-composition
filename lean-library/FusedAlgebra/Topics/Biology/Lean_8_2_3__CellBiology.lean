@@ -72,15 +72,7 @@ theorem one_add_odds (E : K) (h : 1 - E ≠ 0) : 1 + odds E = 1 / (1 - E) := by
 /-- **Bliss is the plain circle operation on effect odds**, for any shape of dose–response curve. -/
 theorem bliss_odds (a b : K) (ha : 1 - a ≠ 0) (hb : 1 - b ≠ 0) :
     odds (1 - (1 - a) * (1 - b)) = odds a ◯ odds b := by
-  unfold odds circ
-  have hab : 1 - (1 - (1 - a) * (1 - b)) = (1 - a) * (1 - b) := by constructive_ring
-  rw [hab]
-  have hp : (1 - a) * (1 - b) ≠ 0 := by
-    intro e
-    have : (1 - a)⁻¹ * ((1 - a) * (1 - b)) = 1 - b := by
-      rw [← Lean.Grind.Semiring.mul_assoc, Lean.Grind.Field.inv_mul_cancel ha]; constructive_ring
-    rw [e] at this; apply hb; constructive_arith
-  constructive_arith
+  rw [← circK_either]; exact circK_neg_one_div_one_sub a b ha hb
 
 /-- The Highest Single Agent reading of α = −1, over a field: on the additivity line one of
     the two drugs is at its own iso-effective dose. -/

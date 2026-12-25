@@ -118,29 +118,12 @@ theorem lam_incl_excl (k : Moves.Fraction) (X Y Z : List Moves.Fraction) :
 theorem dual_weight (k a b c : Moves.Fraction) (hk : 1 + k ≠ 0) (hk0 : k ≠ 0)
     (hn : (1 + k * a) * (1 + k * b) * (1 + k * c) = 1 + k) :
     1 - c = circK (circInv k) (1 - circK k b c) (1 - circK k a c) := by
-  -- the normalization says N = 0 for the polynomial N below (k ≠ 0)
-  have hN : k * (a*b*c*k*k + a*b*k + a*c*k + a + b*c*k + b + c - 1) = 0 := by constructive_linarith
-  have N0 : a*b*c*k*k + a*b*k + a*c*k + a + b*c*k + b + c - 1 = 0 := by
-    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero hN with h | h
-    · exact absurd h hk0
-    · exact h
-  have hkk : (1 + k) * circInv k = -k := by unfold circInv; constructive_arith
-  have e : (1 + k) * circK (circInv k) (1 - circK k b c) (1 - circK k a c)
-      = (1 + k) * ((1 - circK k b c) + (1 - circK k a c))
-        + ((1 + k) * circInv k) * ((1 - circK k b c) * (1 - circK k a c)) := by
-    unfold circK; constructive_ring
-  have E0 : (1 + k) * (1 - c) - (1 + k) * ((1 - circK k b c) + (1 - circK k a c))
-      + k * ((1 - circK k b c) * (1 - circK k a c))
-      = (c * k + 1) * (a*b*c*k*k + a*b*k + a*c*k + a + b*c*k + b + c - 1) := by
-    unfold circK; constructive_ring
-  rw [N0] at E0
-  have := OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero (show (1 + k) * ((1 - c) - circK (circInv k) (1 - circK k b c) (1 - circK k a c)) = 0 by
-    have d : (1 + k) * ((1 - c) - circK (circInv k) (1 - circK k b c) (1 - circK k a c))
-        = (1 + k) * (1 - c) - (1 + k) * circK (circInv k) (1 - circK k b c) (1 - circK k a c) := by constructive_ring
-    rw [d, e, hkk]; generalize circK k b c = u at E0 ⊢; generalize circK k a c = v at E0 ⊢; constructive_linarith)
-  rcases this with h0 | h0
-  · exact absurd h0 hk
-  · constructive_linarith
+  have lift (u : Moves.Fraction) : 1 + circInv k * (1 - u) = (1 + k * u) / (1 + k) := by unfold circInv; constructive_arith
+  have hj : (-(1 + k) / k) * circInv k = 1 := by unfold circInv; constructive_arith
+  refine eq_circK_of_slope_eq_mul hj ?_
+  rw [lift, lift, lift, circK_lift, circK_lift, ← hn]
+  have hn' : (1 + k * a) * (1 + k * b) * (1 + k * c) ≠ 0 := by rw [hn]; exact hk
+  constructive_field
 
 /-- The dual of the dual weight is the weight again. -/
 theorem dual_involution (k : Moves.Fraction) (hk : 1 + k ≠ 0) : circInv (circInv k) = k := by
@@ -216,13 +199,7 @@ theorem odds_lift (p : Moves.Fraction) (hp : p ≠ 1) : 1 + odds p = 1 / (1 - p)
 /-- Odds of an independent "or" combine by the circle operation: odds(p ◯₋₁ q) = odds p ◯ odds q. -/
 theorem odds_or (p q : Moves.Fraction) (hp : p ≠ 1) (hq : q ≠ 1) :
     odds (circK (-1) p q) = odds p ◯ odds q := by
-  unfold odds circ circK
-  have h1 : (1 : Moves.Fraction) - p ≠ 0 := by constructive_arith
-  have h2 : (1 : Moves.Fraction) - q ≠ 0 := by constructive_arith
-  have e : 1 - (p + q + -1 * p * q) = (1 - p) * (1 - q) := by constructive_ring
-  rw [e]
-  have h3 : (1 - p) * (1 - q) ≠ 0 := by constructive_arith
-  constructive_arith
+  exact circK_neg_one_div_one_sub p q (by constructive_arith) (by constructive_arith)
 
 /-- Odds against an independent "and" combine by the circle operation. -/
 theorem against_and (p q : Moves.Fraction) (hp : p ≠ 0) (hq : q ≠ 0) :
@@ -235,8 +212,8 @@ theorem against_and (p q : Moves.Fraction) (hp : p ≠ 0) (hq : q ≠ 0) :
 theorem odds_or_three (p q r : Moves.Fraction) (hp : p ≠ 1) (hq : q ≠ 1) (hr : r ≠ 1) :
     odds (circK (-1) (circK (-1) p q) r) = odds p ◯ odds q ◯ odds r := by
   have hpq : circK (-1) p q ≠ 1 := by
-    unfold circK; intro e
-    have : (1 - p) * (1 - q) = 0 := by constructive_linarith
+    intro e
+    have : (1 - p) * (1 - q) = 0 := by rw [← one_sub_circK_neg_one, e]; constructive_ring
     rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero this with h | h <;> constructive_arith
   rw [odds_or _ _ hpq hr, odds_or _ _ hp hq]
 
@@ -287,9 +264,8 @@ theorem indep_dial {α β : Type} (k : Moves.Fraction) (ws : List (α × Moves.F
   have split : Ex (prodD ws vs) (fun ab => circK k (X ab.1) (Y ab.2))
       = Ex (prodD ws vs) (fun ab => X ab.1 * 1) + Ex (prodD ws vs) (fun ab => 1 * Y ab.2)
         + k * Ex (prodD ws vs) (fun ab => X ab.1 * Y ab.2) := by
-    unfold circK
-    rw [← Ex_smul, ← Ex_add, ← Ex_add]
-    apply StatFused.Ex_congr; intro ab; constructive_ring
+    simp only [Lean.Grind.Semiring.mul_one, Lean.Grind.Semiring.one_mul]
+    exact StatFused.Ex_circK k _ _ _
   rw [split, e1, e2, e3]; unfold circK; constructive_ring
 
 /-- For any joint law (dependent or not), the gap is k times the covariance:
@@ -297,12 +273,7 @@ theorem indep_dial {α β : Type} (k : Moves.Fraction) (ws : List (α × Moves.F
 theorem dial_gap_cov {α : Type} (k : Moves.Fraction) (ws : List (α × Moves.Fraction)) (X Y : α → Moves.Fraction) :
     Ex ws (fun a => circK k (X a) (Y a)) - circK k (Ex ws X) (Ex ws Y)
       = k * (Ex ws (fun a => X a * Y a) - Ex ws X * Ex ws Y) := by
-  have : Ex ws (fun a => circK k (X a) (Y a))
-      = Ex ws X + Ex ws Y + k * Ex ws (fun a => X a * Y a) := by
-    unfold circK
-    rw [← Ex_smul, ← Ex_add, ← Ex_add]
-    apply StatFused.Ex_congr; intro a; constructive_ring
-  rw [this]; unfold circK; constructive_ring
+  rw [show Ex ws (fun a => circK k (X a) (Y a)) = _ from StatFused.Ex_circK k ws X Y]; unfold circK; constructive_ring
 
 /-- Multiplicative martingale step: independent mean-zero returns keep mean zero. -/
 theorem martingale_step {α β : Type} (ws : List (α × Moves.Fraction)) (vs : List (β × Moves.Fraction))
@@ -311,7 +282,7 @@ theorem martingale_step {α β : Type} (ws : List (α × Moves.Fraction)) (vs : 
     Ex (prodD ws vs) (fun ab => X ab.1 ◯ Y ab.2) = 0 := by
   have := indep_dial 1 ws vs hw hv X Y
   simp only [circK_one] at this
-  rw [this, h0, h1]; unfold circ; constructive_ring
+  rw [this, h0, h1, circ_zero]
 
 /-! # 6. Yor's formula, discrete -/
 

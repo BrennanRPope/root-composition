@@ -14,6 +14,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace Behaviour
 open CircleOp
@@ -34,11 +35,7 @@ theorem rw_step (a V : R) : V + a * (1 - V) = circK (-1) V a := by unfold circK;
 
 /-- Two training phases compose by the "or" law. -/
 theorem rw_phases (a : R) (m n : Nat) :
-    wpow (-1) a (m + n) = circK (-1) (wpow (-1) a m) (wpow (-1) a n) := by
-  rw [wpow_neg_one, wpow_neg_one, wpow_neg_one]
-  unfold circK
-  have e : (1 - a) ^ (m + n) = (1 - a) ^ m * (1 - a) ^ n := OrderedFieldFacts.pow_add (1 - a) m n
-  rw [e]; constructive_ring
+    wpow (-1) a (m + n) = circK (-1) (wpow (-1) a m) (wpow (-1) a n) := Moves.wpow_add_copies (-1) a m n
 
 /-- Hyperbolic interest k·D adds over split delays: dial 0. -/
 theorem hyperbolic_split (k D₁ D₂ : R) : circK 0 (k * D₁) (k * D₂) = k * (D₁ + D₂) := by

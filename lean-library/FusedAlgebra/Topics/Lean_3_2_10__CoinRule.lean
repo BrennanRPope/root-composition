@@ -15,6 +15,7 @@
   Ours: the reading by the corner of the operation's box.
 -/
 import FusedAlgebra.Topics.Lean_7_5_4__InformationTheory
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace CoinRule
 
@@ -26,7 +27,8 @@ variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrd
 /-- **The coin rule holds exactly when the corner is empty**: (a ∘ₖ b) − a = b if and only if k·a·b = 0.
     Shape: the box on a and b is two strips and a corner; taking a's strip away leaves b's strip and the corner. -/
 theorem coin_rule_iff {R : Type} [CommRing R] (k a b : R) : circK k a b - a = b ↔ k * a * b = 0 := by
-  have e : circK k a b - a = b + k * a * b := by unfold circK; constructive_ring
+  have e : circK k a b - a = b + k * a * b := by
+    rw [show circK k a b = (1 + k * a) * b + a from Moves.compose_apply k a b]; constructive_ring
   rw [e]
   constructor <;> intro h
   · calc k * a * b = b + k * a * b - b := by constructive_ring

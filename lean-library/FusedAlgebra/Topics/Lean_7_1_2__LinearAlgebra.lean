@@ -441,13 +441,9 @@ def mono (p q : Nat) (x1 x2 : R) : R := (1 + x1) ^ p * (1 + x2) ^ q - 1
 /-- Monomial maps are the linear maps of rate space: they turn ◯ into ◯. -/
 theorem mono_hom (p q : Nat) (x1 x2 y1 y2 : R) :
     mono p q (circ x1 y1) (circ x2 y2) = circ (mono p q x1 x2) (mono p q y1 y2) := by
-  unfold mono
-  rw [circ_lift, circ_lift, OrderedFieldFacts.mul_pow, OrderedFieldFacts.mul_pow]
-  generalize (1 + x1) ^ p = P1
-  generalize (1 + y1) ^ p = Q1
-  generalize (1 + x2) ^ q = P2
-  generalize (1 + y2) ^ q = Q2
-  unfold circ; constructive_ring
+  have s (x y : R) : 1 + mono p q x y = (1 + x) ^ p * (1 + y) ^ q := by unfold mono; constructive_ring
+  apply eq_circ_of_one_add_eq_mul
+  rw [s, s, s, circ_lift, circ_lift, OrderedFieldFacts.mul_pow, OrderedFieldFacts.mul_pow]; constructive_ring
 
 /-- Composing monomial maps multiplies exponent matrices (first row shown; the second row is
     the same statement with the other row of exponents). -/

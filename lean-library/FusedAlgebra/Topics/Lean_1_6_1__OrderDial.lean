@@ -20,6 +20,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace OrderDial
 open CircleOp
@@ -32,7 +33,8 @@ open scoped CircleOp
 
 /-- The grouping-free, order-free, but repetition-counting corner: a ◯ₖ a = a only at 0 and the wall. -/
 theorem circK_idem_iff (k a : Int) : circK k a a = a ↔ a = 0 ∨ 1 + k * a = 0 := by
-  have e : circK k a a - a = a * (1 + k * a) := by simp only [circK]; constructive_ring
+  have e : circK k a a - a = a * (1 + k * a) := by
+    rw [show circK k a a = (1 + k * a) * a + a from Moves.compose_apply k a a]; constructive_ring
   constructor
   · intro h
     have : a * (1 + k * a) = 0 := by rw [← e, h]; constructive_ring

@@ -217,6 +217,24 @@ then needs its start and one step checked, and nothing else.
 factorial or a binomial coefficient; two lists or two quantities move together; the numbers need not commute, or are equal
 only up to a bracket; or the proof is a one-off estimate. A chain would not make these shorter or clearer.
 
+## Keeping the operation closed in a longer proof
+
+A proof may open a ∘ₖ b into a + b + k·a·b when plus and times is what the fact is about. In the middle of a longer proof it
+usually isn't needed: one of these says the step.
+
+| The step | Say it with | Example |
+|---|---|---|
+| the slope of a composition | `circK_lift`; on dial −1, `one_sub_circK_neg_one` | two engines in a row lose at least what each loses (page 5.2.1) |
+| recognizing a composition from its slope | `eq_circK_of_slope_eq_mul`, or `eq_circ_of_one_add_eq_mul` on dial 1 | logarithms turn products into compositions (page 7.5.5); three weights and their duals (page 7.2.7) |
+| two values with the same slope | `eq_of_slope_eq`, on any dial that can be divided by | composing distributes over the shifted sum (page 0.4.3) |
+| a on the outside, b moving | the line of a at b, `Moves.compose_apply` | a stretch about the wall (page 1.2.5) |
+| four links pairing up | `circK_circK_circK_comm` | the undo of a composition (page 0.1.8) |
+| dividing by the slope | `circK_div_slope`, and `circK_neg_one_div_one_sub` for odds | chances of independent events (pages 1.4.2, 7.2.7 and 8.2.3) |
+| the average of a composition | `StatFused.Ex_circK` | union, exclusive or and covariance (pages 7.2.7 and 7.2.8) |
+
+The slope does most of the work. Reading a number off its slope needs a dial that can be divided by, so it fails on dial 0, where
+every slope is 1.
+
 ## Area and volume
 
 [Page 9.2.5.9.1](9_2_5_9_1__area/README.md) builds area from the operation: the cross term of two composed steps is a

@@ -176,11 +176,9 @@ theorem gen_hom (k a b : K) (hk : k ≠ 0) :
 /-- The dial-k distributive law, for every k ≠ 0. -/
 theorem circK_pseudoAdd_distrib (k a b c : K) (hk : k ≠ 0) :
     circK k a (pseudoAdd k b c) = pseudoAdd k (circK k a b) (circK k a c) := by
-  unfold circK pseudoAdd
-  have h : k * (1 / k) = 1 := by
-    rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc, Semiring.mul_one, Field.mul_inv_cancel hk]
-  generalize 1 / k = j at h ⊢
-  exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub a h (by constructive_ring)
+  apply CircleOp.eq_of_slope_eq (show k⁻¹ * k = 1 by rw [CommSemiring.mul_comm]; exact Field.mul_inv_cancel hk)
+  rw [(gen_hom k _ _ hk).2, (gen_hom k _ _ hk).1, (gen_hom k _ _ hk).1, (gen_hom k _ _ hk).2, (gen_hom k _ _ hk).2,
+    Semiring.left_distrib]
 
 /-- **For every k ≠ 0, (pseudoAdd k, circK k) is a commutative ring**, zero −1/k, one 0. -/
 theorem isCommRingK (k : K) (hk : k ≠ 0) : CommRingLaws (pseudoAdd k) (circK k) (-1 / k) 0 := by
@@ -191,8 +189,8 @@ theorem isCommRingK (k : K) (hk : k ≠ 0) : CommRingLaws (pseudoAdd k) (circK k
   exact
   { add_comm := fun a b => by unfold pseudoAdd; constructive_ring
     add_assoc := fun a b c => by unfold pseudoAdd; constructive_ring
-    mul_comm := fun a b => by unfold circK; constructive_ring
-    mul_assoc := fun a b c => by unfold circK; constructive_ring
+    mul_comm := CircleOp.circK_comm k
+    mul_assoc := CircleOp.circK_assoc k
     mul_one := fun a => by unfold circK; constructive_ring
     left_distrib := fun a b c => circK_pseudoAdd_distrib k a b c hk
     right_distrib := fun a b c => by
