@@ -15,6 +15,19 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 25, 2026: complex values and threads rest on turns as multiplications, not on core result 2.11
+
+- **What changed:** AXIOMS.md (2.9, the entanglement corollary under 2.10, the corollaries of 2.11, and sections 4 and 5) now says
+  that complex values (C82) and entanglement's threads (C98) rest on turns as multiplications (C119, from axiom 2b) and core
+  results 2.13 to 2.15. Before, it said core results 2.11 and 2.13 to 2.15. No axiom or core result is added, retired or reworded.
+- **Why:** until Dec 15 axiom 6 held two statements, that turns are multiplications and that a pull is a meeting. The first
+  became C119 and the second became 2.11. Both results use the first, and their "axiom 6" was carried over to the second.
+- **What it fixed:** a circle on paper. 2.11 (C121) uses C120, which uses C105, which uses C82. No Lean proof was ever in a circle.
+- **What it broke or put at risk:** none known yet.
+- **Pages and claims affected:** C82 now also uses C119 and C146 to C148; C98 also C119 and C120; C119 no longer lists C112, an
+  earlier route that its proof doesn't need. The same words on the pages that quote them.
+- **Commit:** this push.
+
 ## Dec 25, 2026: AXIOMS.md in two parts, the mathematics and the physics
 
 - **What changed:** AXIOMS.md now has Part I, Root Composition (the mathematics: axiom 1 and core results 2.1 to 2.5 and 2.12),

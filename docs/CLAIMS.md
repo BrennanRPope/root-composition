@@ -134,7 +134,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on … | – |
 | C15 | checked result | 2 | ready | reframing | One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k = −i and Kac's telegraph walk … | C02 |
 | C95 | checked result | 2 | ready | reframing, bound | Given that meetings leave threads that outlive them (axiom 4, retired, C98), any share of threads that sync ends 3D at … | C73, C82, C93 |
-| C98 | checked result | 2 | ready | reframing | With axiom 7, now core results 2.13 to 2.15 (a pair has one product record, the tensor product, ordinary quantum … | C44, C71, C82, C95 |
+| C98 | checked result | 2 | ready | reframing | With core results 2.13 to 2.15 (a pair has one product record, the tensor product, ordinary quantum theory's source of … | C44, C71, C82, C95, C119, C120 |
 | C72 | checked result | 2 | draft | reframing, **forced fit** | If a pair is one cell in two places (reading either end settles both) and no account may carry trade, the reading rule … | C44, C71 |
 | C73 | checked result | 2 | draft | reframing, bound | A long thread that syncs or trades like a short one sends messages faster than neighbour sync and reshapes the sync … | C71 |
 | C108 | checked result | 2 | draft | reframing, bound | For finite cells, old axiom 7's product follows from the operation and one reading, given two joint rules (halving, … | C02, C04, C82, C105 |
@@ -155,7 +155,11 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C35 | theorem | 2 | ready | reframing, bound | A dial that pushes back gives time no direction: carrying values between dials and writing value and dial by the … | C01, C30 |
 | C36 | theorem | 2 | ready | reframing | Counting the down-sets of a causal set with weights, pieces side by side multiply and two points of weights k·a and … | C01 |
 | C55 | theorem | 1 | ready | reframing | A writer of the operation's log hides its order and cost: an event's seed composed with the values just below it is … | C01, C04, C27 |
-| C82 | theorem | 2 | ready | reframing | With turns as multiplications (C119) and two cells as a product (C120), a quarter turn the cells share makes values … | C01, C47, C70 |
+| C119 | theorem | 2 | ready | reframing, bound | Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't tell where the zero sits is … | C02 |
+| C146 | theorem | 1 | ready | reframing | Records are values (core result 2.13; axiom 7a until Dec 18, 2026): with a meeting defined as the operation on two … | C01 |
+| C147 | theorem | 1 | ready | reframing | Meetings group and turn with their cells (core result 2.14; axiom 7b until Dec 18, 2026): with 2.13's meeting, a named … | C146 |
+| C148 | theorem | 1 | ready | reframing | Meetings lose nothing (core result 2.15; axiom 7c until Dec 18, 2026): with 2.13's meeting, a named reading, two … | C146 |
+| C82 | theorem | 2 | ready | reframing | With turns as multiplications (C119) and two cells as a product (C120), a quarter turn the cells share makes values … | C01, C47, C70, C119, C146, C147, C148 |
 | C102 | theorem | 2 | ready | reframing, bound, **forced fit** | With flagged axiom 5's write next = cur + μ(cur − prev) + pull(cur) (since folded into axiom 6's tick, C113), the last … | C27, C29 |
 | C104 | theorem | 2 | ready | reframing, bound | Old axiom 6, turns are multiplications (now derived, C119), is exactly closure (a cell changes only by the operation's … | C02, C82 |
 | C105 | theorem | 2 | ready | reframing, bound | Axiom 7, now core results 2.13 to 2.15, narrows to one unproven piece: side by side two cells meet only by a plain … | C02, C82 |
@@ -163,13 +167,9 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C107 | theorem | 1 | ready | reframing, bound | A dial chosen cell by cell is units: the lift forces dials to combine by multiplying slopes, so a value carried round … | C02, C03 |
 | C112 | theorem | 2 | ready | reframing, bound | Turns are multiplications (old axiom 6) follow from axiom 7's reading on one dial for values that never wrap (an … | C02, C104, C111 |
 | C114 | theorem | 2 | ready | reframing | Read the lift as the Doppler factor squared and the operation's wall is light speed: speed is light exactly at the … | C04, C10 |
-| C119 | theorem | 2 | ready | reframing, bound | Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't tell where the zero sits is … | C02, C112 |
 | C120 | theorem | 2 | ready | reframing, bound | Two cells combine as a product (old axiom 7) if records are values in one set (7a) with one zero (2b), and meetings … | C02, C105, C111, C119 |
 | C121 | theorem | 2 | ready | reframing, bound | A pull is a meeting (core result 2.11; axiom 6 until Dec 18, 2026): on values counted in steps (any dial k), a pull P … | C113, C115, C119, C120 |
 | C122 | theorem | 2 | ready | reframing | With axiom 2's own zero covering a frame's motion (the relativity principle, read into axiom 2 on Dec 6, 2026), a … | C27, C115, C119 |
-| C146 | theorem | 1 | ready | reframing | Records are values (core result 2.13; axiom 7a until Dec 18, 2026): with a meeting defined as the operation on two … | C01 |
-| C147 | theorem | 1 | ready | reframing | Meetings group and turn with their cells (core result 2.14; axiom 7b until Dec 18, 2026): with 2.13's meeting, a named … | C146 |
-| C148 | theorem | 1 | ready | reframing | Meetings lose nothing (core result 2.15; axiom 7c until Dec 18, 2026): with 2.13's meeting, a named reading, two … | C146 |
 | C13 | checked result | 2 | ready | reframing, bound | A dial that varies only by place cannot give non-constant curvature in 3D or 4D (Schur's theorem), so the smallest … | C05, C12 |
 | C32 | checked result | 1 | ready | known, bound | In 1+1 dimensions a boost adds to the rapidity and leaves every proper-time rung dⁿθ/dτⁿ unchanged, while each lab … | C10 |
 | C37 | checked result | 2 | ready | reframing, bound | In Rideout and Sorkin's generic growth the only deterministic case is the dust universe, yet a writer made of the … | C36 |
@@ -274,7 +274,7 @@ A forced fit is tried to see where a model fits and where it breaks. It is a row
 | C43 | checked result | Tuned: the dial k (one fixed k, a k turning in time, and Kapitza's model) fitted to the growth record. Against: the UN and World Bank population record and Rupp's chip trend data. Where it broke: fitted to the record up to 1970, 1980 or 1990, no curve saw the turn coming, and both turning models put the turn 17 to 26 years late. |
 | C48 | checked result | Tuned: the constant C in the effective viscosity ν + C·U·h, set per run (C = 0.17 to 0.33). Against: exact Cole–Hopf solutions of Burgers' equation. Where it broke: in 2D the grain is not one viscosity; the energy budget asks 1.65 to 2.4 times the viscosity the shapes ask (C49). |
 | C49 | checked result | Tuned: a larger viscosity ν chosen so Navier–Stokes matches the graphics runs of a shear layer. Against: the graphics fluid's own runs. Where it broke: the energy budget and the shapes ask viscosities 1.65 to 2.4 times apart, so no single tuned ν fits both, and vorticity confinement fixes the energy while missing the field by 191%. |
-| C72 | checked result | Tuned: one rule chosen to match entanglement, not derived (axiom 4, added flagged Dec 1, 23:18): a long thread carries no trade or sync and its two ends are one cell. Against: loophole-free Bell results and no-signalling. Where it broke: no check fails. Axiom 4 was retired Dec 2, 19:36, once its parts followed from axioms 6 and 7, now core results 2.11 and 2.13 to 2.15 (C95, C98), so the rule is no longer added on its own; it now stands on those two flagged axioms. |
+| C72 | checked result | Tuned: one rule chosen to match entanglement, not derived (axiom 4, added flagged Dec 1, 23:18): a long thread carries no trade or sync and its two ends are one cell. Against: loophole-free Bell results and no-signalling. Where it broke: no check fails. Axiom 4 was retired Dec 2, 19:36, once its parts followed from axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15 (C95, C98), so the rule is no longer added on its own; it now stands on those two flagged axioms. |
 | C74 | checked result | Tuned: the rule that rulers compose like clocks past first order (rate × length = 1 at every order, 4.4.29.20's patch carried up), added flagged on Dec 1, 2026. Against: light bending, Mercury and the binary pulsars, which it passes without a number chosen. Where it broke: the ringdown. GW250114's tone and damping need rulers at least a third of the way to general relativity's at second order (4.4.29.23, 4.4.29.29, C79), and the exponential sits at zero; the ruler check (4.4.29.30, C80) shows it is the relabelling-fair frame with gravity's own energy counted again. Retired Dec 2, 2026. |
 | C79 | checked result | Tuned: the spinning metric is the Newman–Janis recipe (Azreg-Aïnou's form), not derived; stands on C74; ℓ = 2 scaling from 4.4.29.26. Against: GW250114's ringdown and the EHT Sgr A* shadow. Where it broke: the ringdown, tone and length both; the shadow passes. |
 | C85 | checked result | Tuned: round 1's coil stiffnesses, link turns and odd-strand winding. Against: three colours as three distinct places. Where it broke: strands prefer the grid axis, where the row has two places. |
@@ -338,6 +338,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
         C74 [checked result, known, write-up draft] With rulers composing like clocks at every order, the lift makes gravity's whole jet the …   (also uses C69)
             C77 [checked result, new, bound] With the exponential clock (retired Dec 2, 2026; C79, C80) a record is held, not …
             C79 [checked result, new, bound] The flagged exponential clock and rulers, spun with an unproven Newman–Janis recipe, …
+        C119 [theorem, reframing, bound] Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't …
         C104 [theorem, reframing, bound] Old axiom 6, turns are multiplications (now derived, C119), is exactly closure (a cell …   (also uses C82)
         C105 [theorem, reframing, bound] Axiom 7, now core results 2.13 to 2.15, narrows to one unproven piece: side by side two …   (also uses C82)
         C106 [theorem, reframing, bound] The commutator gives a turn but no shared i: a ∘ₖ b − b ∘ₖ a = k·(ab − ba), one dial's …   (also uses C104)
@@ -362,7 +363,6 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                 C138 [theorem, unsure] Grains that each carry their own new unit square keep their own number systems side by …
         C117 [theorem, reframing, write-up draft] The Cartesian product is the operation's cross term: picking from A, from B or from both …   (also uses C03)
             C118 [theorem, reframing, write-up draft] Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of …   (also uses C02)
-        C119 [theorem, reframing, bound] Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't …   (also uses C112)
         C120 [theorem, reframing, bound] Two cells combine as a product (old axiom 7) if records are values in one set (7a) with …   (also uses C105, C111, C119)
             C157 [theorem, unsure] A log grown birth by birth on strands, with one record for all strands together and …
                 C159 [theorem, unsure] In a log grown birth by birth on one record, with no tie, odds or coin put in, if only …   (also uses C158)
@@ -442,11 +442,14 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
         C43 [checked result, reframing, bound] Read as the slope of the e-folding time, the dial k measured on real growth turns: world …
     C44 [checked result, reframing] Penrose's spin-network chance (take one spin-½ unit from spin a, add it to spin b, the …   (also uses C02)
         C72 [checked result, reframing, write-up draft] If a pair is one cell in two places (reading either end settles both) and no account may …   (also uses C71)
-        C98 [checked result, reframing] With axiom 7, now core results 2.13 to 2.15 (a pair has one product record, the tensor …   (also uses C71, C82, C95)
+        C98 [checked result, reframing] With core results 2.13 to 2.15 (a pair has one product record, the tensor product, …   (also uses C71, C82, C95, C119, C120)
     C45 [checked result, reframing, bound] Only so(3, 1) among all so(p, q) is one complex algebra (its centroid holds an i), and …   (also uses C23)
     C47 [checked result, reframing] A single complex dial is exactly one time and three space directions: of the real, …   (also uses C23, C45)
     C55 [theorem, reframing] A writer of the operation's log hides its order and cost: an event's seed composed with …   (also uses C04, C27)
-    C82 [theorem, reframing] With turns as multiplications (C119) and two cells as a product (C120), a quarter turn …   (also uses C47, C70)
+    C146 [theorem, reframing] Records are values (core result 2.13; axiom 7a until Dec 18, 2026): with a meeting …
+        C147 [theorem, reframing] Meetings group and turn with their cells (core result 2.14; axiom 7b until Dec 18, …
+        C148 [theorem, reframing] Meetings lose nothing (core result 2.15; axiom 7c until Dec 18, 2026): with 2.13's …
+    C82 [theorem, reframing] With turns as multiplications (C119) and two cells as a product (C120), a quarter turn …   (also uses C47, C70, C119, C146, C147, C148)
         C83 [checked result, reframing, bound] Quark colour can't be the frame's three rulers: SO(3) makes two quarks a colour-neutral …
             C85 [checked result, reframing, bound] The cubic cell grid does not give quark colour: straight held-quark strands run cheapest …
             C92 [checked result, reframing, bound] The two-coil crowd binds quarks the abelian way: a lone odd strand's cost grows with the …   (also uses C85)
@@ -464,9 +467,6 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C142 [theorem, reframing] As continued fractions, numbers are exact and compare term by term (the first differing …   (also uses C123, C138, C140)
         C143 [checked result, reframing, bound] Continued fractions cannot compose term by term: the operation must run as a stream, the …
     C145 [theorem, reframing, write-up draft] The undo (core result 2.12): on every dial k and over any commutative semiring, an …
-    C146 [theorem, reframing] Records are values (core result 2.13; axiom 7a until Dec 18, 2026): with a meeting …
-        C147 [theorem, reframing] Meetings group and turn with their cells (core result 2.14; axiom 7b until Dec 18, …
-        C148 [theorem, reframing] Meetings lose nothing (core result 2.15; axiom 7c until Dec 18, 2026): with 2.13's …
 ```
 
 **Not hanging off the operation.** These are in the repo, but they don't use the operation, so the operation doesn't explain them. They are the first place to ask whether a row belongs here:
@@ -798,15 +798,56 @@ A writer of the operation's log hides its order and cost: an event's seed compos
 - **Uses:** C01, C04, C27
 - **Sources and notes:** Birth order as gauge, discrete general covariance (Rideout and Sorkin 1999); erasure costs kT ln 2, reversible writes need not (Landauer 1961; Bennett 1973). Checked: 1 field from 40 birth orders on 150 sprinkled events for the scalar operation, 40 for the matrix operation; mod 101 every dial's only eraser is its wall.
 
+### C119 · theorem · reframing · bound
+
+Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't tell where the zero sits is composition with one fixed value, so it multiplies the slope and is undone for free, on any set, grainy or finite, with no smoothness and no 'built by the operation'; if the zero moves only by turns, not sizes, size-dependent (Kerr-type) turns and conjugation escape.
+
+- **Page:** [4.4.29.32.1.2-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_2__no-shared-zero/README.md) No shared zero: a turn that can't tell where a cell's zero sits is a multiplication, so axiom 2's own zeros give axiom 6 with no smoothness; moves by turn alone let size-dependent turns through (write-up ready)
+- **Lean:** `NoSharedZero.rezero_is_mult`, `NoSharedZero.mult_rezero`, `NoSharedZero.rezero_iff`, `NoSharedZero.rezero_undone`, `NoSharedZero.dial_rezero_slope`, `NoSharedZero.cube_moves_zero`, `NoSharedZero.square_moves_zero`, `NoSharedZero.conj_real_rezero`, `NoSharedZero.conj_not_mult`, `NoSharedZero.normscale_phase_rezero`, `NoSharedZero.normscale_not_mult`, `NoSharedZero.normscale_moves_zero`
+- **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_2__no-shared-zero/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_2__no-shared-zero/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: replaces axiom 6's two readings, built by the operation and undoing, with a reading of axiom 2 already in place, needs no smoothness, and names exactly what escapes without moves by size; bounds stop at 2). *Hinges on:* Axiom 6 now rests on it (Dec 5, 02:18, "1. yes"); its flag would come off if the tick part (a frame's last two entries as one two-part value) were derived. Falls if a cell's zero can be moved only by turns, since then Kerr-type turns stand.
+- **Uses:** C02
+- **Sources and notes:** Maps of a group commuting with every left shift are the right shifts (standard; Cayley); antiunitary conjugation (Wigner 1931); phase-equivariant nonlinear turns (Kerr; Weinberg 1989) and their signalling (Gisin 1990; Polchinski 1991). Ours: axiom 2's own zero read as a symmetry of turns, giving axiom 6 on any set, and the bound that moves by size are needed.
+
+### C146 · theorem · reframing
+
+Records are values (core result 2.13; axiom 7a until Dec 18, 2026): with a meeting defined as the operation on two cells, axiom 1's combined pick of their collections, a named reading, the record counts a ∘ₖ b, the empty cell is its one zero, meetings group, and for complex cells the lifted record is the tensor of the lifted cells (same kind, not a complex number).
+
+- **Page:** [4.4.29.32.1.3-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md) One joint zero: if the pair's record has one zero, the joint is one record moved by the two cells' placements, the product for number cells with no floor; then meetings grouping and keeping information make the placement the value itself, so the joint is the operation (tripling and conjugation fail) (write-up ready)
+- **Lean:** `SetsFromOperation.allTheseK_length`, `OneJointZero.combine_empty_left`, `OneJointZero.combine_empty_right`, `OneJointZero.combine_zero_unique`, `OneJointZero.combine_groups`, `OneJointZero.combine_meets_record_rules`, `OneJointZero.pairs_only_empty_absorbs`, `OneJointZero.pairs_only_no_zero`, `OneJointZero.sides_only_is_dial_zero`, `OneJointZero.lifted_record_is_tensor`, `OneJointZero.partedRecord_zero_left`, `OneJointZero.partedRecord_groups`
+- **Importance 1 (restates):** Base 1 (restates: 7a's rules as the operation's own combined pick read on meetings, so one axiom becomes a definition and a theorem; it explains nothing beyond the operation itself). *Hinges on:* Moved from the axioms to core result 2.13 Dec 18, 2026, approved by the maintainer. Rests on reading a meeting as the operation on cells, the theory's one-operation reading; for complex cells "same set" became "same kind".
+- **Uses:** C01
+- **Sources and notes:** The these (inclusive-or) type on finite sets, the coproduct plus the product; the tensor product of free modules; the lift 1 + k·x of the circle operation. Ours: a meeting defined as that construction with k kinds, 7a's rules as its consequences, the pairs-alone and kept-pair misses, in core Lean, choice-free.
+
+### C147 · theorem · reframing
+
+Meetings group and turn with their cells (core result 2.14; axiom 7b until Dec 18, 2026): with 2.13's meeting, a named reading, records group under both brackets, a record turns the way its cells do (turning a cell by u turns the record by u on that side), and the placement that does this is the identity, the only one here that both groups and keeps turning.
+
+- **Page:** [4.4.29.32.1.3-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md) One joint zero: if the pair's record has one zero, the joint is one record moved by the two cells' placements, the product for number cells with no floor; then meetings grouping and keeping information make the placement the value itself, so the joint is the operation (tripling and conjugation fail) (write-up ready)
+- **Lean:** `OneJointZero.combine_groups`, `OneJointZero.partedRecord_groups`, `OneJointZero.record_turns_with_cell`, `OneJointZero.rules_split`, `OneJointZero.split_groups_iff`, `OneJointZero.conj_placement_turns_backwards`, `OneJointZero.fifth_passes_but_not_grouping`, `OneJointZero.triple_not_idem`
+- **Importance 1 (restates):** Base 1 (restates: 7b's two jobs as consequences of 2.13's meeting, so a second axiom part becomes a theorem; it explains nothing beyond the operation itself). *Hinges on:* Moved from the axioms to core result 2.14 Dec 18, 2026, approved by the maintainer. Leans on 2.13's reading of a meeting; the record also keeps each cell (partedRecord_keeps_left/right), which is 7c's job for the pick, not folded in.
+- **Uses:** C146
+- **Sources and notes:** Associativity of the tensor product and its naturality in each factor (a linear map on a factor acts as that map tensor the identity). Ours: 7b's two jobs as consequences of 2.13's meeting, the conjugating, fifth-power and tripling placements kept as misses, in core Lean, choice-free.
+
+### C148 · theorem · reframing
+
+Meetings lose nothing (core result 2.15; axiom 7c until Dec 18, 2026): with 2.13's meeting, a named reading, two meetings with the same record had the same two cells, the record tells a pair from both flipped (which the four products alone can't), and the operation's zero gives a placement that loses nothing; only the record's count, one number, can lose a cell, where k·b = −1.
+
+- **Page:** [4.4.29.32.1.3-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md) One joint zero: if the pair's record has one zero, the joint is one record moved by the two cells' placements, the product for number cells with no floor; then meetings grouping and keeping information make the placement the value itself, so the joint is the operation (tripling and conjugation fail) (write-up ready)
+- **Lean:** `OneJointZero.record_keeps_both`, `OneJointZero.record_tells_flip`, `OneJointZero.combine_loses_nothing`, `OneJointZero.partedRecord_keeps_left`, `OneJointZero.partedRecord_keeps_right`, `OneJointZero.absr_passes_and_groups_but_loses`, `OneJointZero.count_absorbs_at_minus_inverse`, `OneJointZero.count_loses_at_absorbing`
+- **Importance 1 (restates):** Base 1 (restates: 7c as a consequence of 2.13's meeting, so the last part of axiom 7 becomes a theorem; it explains nothing beyond the operation itself). *Hinges on:* Moved from the axioms to core result 2.15 Dec 18, 2026, approved by the maintainer. Leans on 2.13's reading of a meeting, now the one assumption where axiom 7 was.
+- **Uses:** C146
+- **Sources and notes:** The inclusions of a coproduct are one to one; an idempotent one-to-one map is the identity; −1/k is the absorbing element of (R, ∘ₖ). Ours: 7c as a consequence of 2.13's meeting, the side corners as what tells a pair from its flip, the size map and the count's absorbing value kept as bounds, in core Lean, choice-free.
+
 ### C82 · theorem · reframing
 
 With turns as multiplications (C119) and two cells as a product (C120), a quarter turn the cells share makes values complex; Lean proves this over the constructive reals, free of choice, with the rival rungs ruled out and local tomography (16 of 16), while each cell's quarter turn and its being shared exactly are still argued on the page.
 
-- **Page:** [4.4.29.32-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md) Why complex: with two readings (now axioms 6 and 7, now core results 2.11 and 2.13 to 2.15), the other axioms pick complex values; octonions break the operation's grouping (axiom 1), reals and quaternions can't hold the one quarter turn that the clock axioms and sync ask every cell to share; local tomography comes out (write-up ready)
+- **Page:** [4.4.29.32-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md) Why complex: with two readings (now axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15), the other axioms pick complex values; octonions break the operation's grouping (axiom 1), reals and quaternions can't hold the one quarter turn that the clock axioms and sync ask every cell to share; local tomography comes out (write-up ready)
 - **Lean:** `Moves.Limits.ComplexFromConstructiveReals.complex_scalars_of_central_quarter_turn`, `WhyComplex.rungs_picked`, `WhyComplex.real_no_turn`, `WhyComplex.quat_central`, `WhyComplex.pair_central`, `WhyComplex.quat_pair_no_shared`, `WhyComplex.complex_pair_shared`, `WhyComplex.rebit_hidden`, `WhyComplex.local_reads_see_every_joint_value`, `NumberJobs.oct_not_grouped`
 - **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (unifies: one shared quarter turn backs both 3 + 1 and quantum's i, each rival rung thrown out by a different axiom). *Hinges on:* Rises to 3 if the shared quarter turn is derived from the axioms in Lean (exact sync or 3.1.8's A6 from axiom 2), so complex values come from axioms 1 to 3 outright.
-- **Uses:** C01, C47, C70
+- **Uses:** C01, C47, C70, C119, C146, C147, C148
 - **Sources and notes:** Frobenius 1878; Stueckelberg 1960; Adler 1995 (quaternionic composites); Wootters 1990, Hardy 2001, Masanes and Muller 2011 (local tomography); Baez 2012; Kugo and Townsend 1983; Renou et al. 2021 and the 2022 tests. Ours: the shared quarter turn read as the clock axioms plus sync, so local tomography is an output.
 
 ### C88 · theorem · known
@@ -896,7 +937,7 @@ Waves χ(a) = φ(1 + k·a), for any multiplicative φ, turn the operation into a
 - **Checks:** [`topics/7__pure-math/7_2_11__fourier-from-the-operation/checks.py`](../topics/7__pure-math/7_2_11__fourier-from-the-operation/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2: Fourier, Mellin, Dirichlet characters and the quantum Fourier transform as one construction read on the slope 1 + k·a; all known, and one step of the lift. *Hinges on:* Would move only if the waves explain something the operation wasn't built for; imaginary dials giving Fourier series on rotations (C45) is untested.
 - **Uses:** C02, C40
-- **Sources and notes:** Mellin 1896; Fourier analysis on locally compact abelian groups (Weil 1940); Dirichlet characters (1837); primitive roots (Gauss 1801); Shor 1994 (quantum Fourier transform and the discrete log). Lean proves the waves, the even weighting and the convolution rule for weighted points, and the cycles mod 7 and 13; the integral transform, the Mellin identity, the k → 0 limit and every prime below 60 are checked numerically. Reading the quantum form as amplitudes rests on axioms 6 and 7, now core results 2.11 and 2.13 to 2.15 (partly unproven).
+- **Sources and notes:** Mellin 1896; Fourier analysis on locally compact abelian groups (Weil 1940); Dirichlet characters (1837); primitive roots (Gauss 1801); Shor 1994 (quantum Fourier transform and the discrete log). Lean proves the waves, the even weighting and the convolution rule for weighted points, and the cycles mod 7 and 13; the integral transform, the Mellin identity, the k → 0 limit and every prime below 60 are checked numerically. Reading the quantum form as amplitudes rests on axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15 (partly unproven).
 
 ### C111 · theorem · reframing · bound
 
@@ -962,17 +1003,6 @@ No grouped home holds the octonions: the operation at k = 1 fails to group on th
 - **Importance 1 (restates):** Base 1 (bound, known): the edge of the hybrid; everything up to the quaternions and Grassmann fits one home, the octonions cannot.
 - **Uses:** C115
 - **Sources and notes:** Octonions are not associative (Graves 1843, Cayley 1845); a faithful copy inside an associative algebra would be associative. Ours: stated for the operation and used as the edge of the number-system workflow (moves that fail to group leave the operation).
-
-### C119 · theorem · reframing · bound
-
-Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't tell where the zero sits is composition with one fixed value, so it multiplies the slope and is undone for free, on any set, grainy or finite, with no smoothness and no 'built by the operation'; if the zero moves only by turns, not sizes, size-dependent (Kerr-type) turns and conjugation escape.
-
-- **Page:** [4.4.29.32.1.2-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_2__no-shared-zero/README.md) No shared zero: a turn that can't tell where a cell's zero sits is a multiplication, so axiom 2's own zeros give axiom 6 with no smoothness; moves by turn alone let size-dependent turns through (write-up ready)
-- **Lean:** `NoSharedZero.rezero_is_mult`, `NoSharedZero.mult_rezero`, `NoSharedZero.rezero_iff`, `NoSharedZero.rezero_undone`, `NoSharedZero.dial_rezero_slope`, `NoSharedZero.cube_moves_zero`, `NoSharedZero.square_moves_zero`, `NoSharedZero.conj_real_rezero`, `NoSharedZero.conj_not_mult`, `NoSharedZero.normscale_phase_rezero`, `NoSharedZero.normscale_not_mult`, `NoSharedZero.normscale_moves_zero`
-- **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_2__no-shared-zero/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_2__no-shared-zero/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (a sharp edge: replaces axiom 6's two readings, built by the operation and undoing, with a reading of axiom 2 already in place, needs no smoothness, and names exactly what escapes without moves by size; bounds stop at 2). *Hinges on:* Axiom 6 now rests on it (Dec 5, 02:18, "1. yes"); its flag would come off if the tick part (a frame's last two entries as one two-part value) were derived. Falls if a cell's zero can be moved only by turns, since then Kerr-type turns stand.
-- **Uses:** C02, C112
-- **Sources and notes:** Maps of a group commuting with every left shift are the right shifts (standard; Cayley); antiunitary conjugation (Wigner 1931); phase-equivariant nonlinear turns (Kerr; Weinberg 1989) and their signalling (Gisin 1990; Polchinski 1991). Ours: axiom 2's own zero read as a symmetry of turns, giving axiom 6 on any set, and the bound that moves by size are needed.
 
 ### C120 · theorem · reframing · bound
 
@@ -1181,36 +1211,6 @@ As continued fractions, numbers are exact and compare term by term (the first di
 - **Importance 1 (restates):** Base 1 (restates: the lift written in a classical notation; it makes comparing and the shift easy but explains nothing the operation was not built for). *Hinges on:* Would rise if a number's pull class could be read from its repeating block, tying the notation to the grain picture.
 - **Uses:** C01, C123, C138, C140
 - **Sources and notes:** In Lean the root cases are identities over fractions, where a non-square has no root, so they are algebra only; that the classes must match is checked. Continued fractions and Euclid's algorithm (Euclid; Euler 1737); the comparison rule and best approximations (Khinchin 1935); repeating expansions are quadratic numbers (Lagrange 1770); streamed arithmetic on eight numbers (Gosper, HAKMEM 101, 1972). Ours: the shift as a first-term bump, the operation's start tensor, and repeating results sorted by pull class. Lagrange's theorem, the stream's deciding rule and the degree-4 case are checked, not proved.
-
-### C146 · theorem · reframing
-
-Records are values (core result 2.13; axiom 7a until Dec 18, 2026): with a meeting defined as the operation on two cells, axiom 1's combined pick of their collections, a named reading, the record counts a ∘ₖ b, the empty cell is its one zero, meetings group, and for complex cells the lifted record is the tensor of the lifted cells (same kind, not a complex number).
-
-- **Page:** [4.4.29.32.1.3-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md) One joint zero: if the pair's record has one zero, the joint is one record moved by the two cells' placements, the product for number cells with no floor; then meetings grouping and keeping information make the placement the value itself, so the joint is the operation (tripling and conjugation fail) (write-up ready)
-- **Lean:** `SetsFromOperation.allTheseK_length`, `OneJointZero.combine_empty_left`, `OneJointZero.combine_empty_right`, `OneJointZero.combine_zero_unique`, `OneJointZero.combine_groups`, `OneJointZero.combine_meets_record_rules`, `OneJointZero.pairs_only_empty_absorbs`, `OneJointZero.pairs_only_no_zero`, `OneJointZero.sides_only_is_dial_zero`, `OneJointZero.lifted_record_is_tensor`, `OneJointZero.partedRecord_zero_left`, `OneJointZero.partedRecord_groups`
-- **Importance 1 (restates):** Base 1 (restates: 7a's rules as the operation's own combined pick read on meetings, so one axiom becomes a definition and a theorem; it explains nothing beyond the operation itself). *Hinges on:* Moved from the axioms to core result 2.13 Dec 18, 2026, approved by the maintainer. Rests on reading a meeting as the operation on cells, the theory's one-operation reading; for complex cells "same set" became "same kind".
-- **Uses:** C01
-- **Sources and notes:** The these (inclusive-or) type on finite sets, the coproduct plus the product; the tensor product of free modules; the lift 1 + k·x of the circle operation. Ours: a meeting defined as that construction with k kinds, 7a's rules as its consequences, the pairs-alone and kept-pair misses, in core Lean, choice-free.
-
-### C147 · theorem · reframing
-
-Meetings group and turn with their cells (core result 2.14; axiom 7b until Dec 18, 2026): with 2.13's meeting, a named reading, records group under both brackets, a record turns the way its cells do (turning a cell by u turns the record by u on that side), and the placement that does this is the identity, the only one here that both groups and keeps turning.
-
-- **Page:** [4.4.29.32.1.3-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md) One joint zero: if the pair's record has one zero, the joint is one record moved by the two cells' placements, the product for number cells with no floor; then meetings grouping and keeping information make the placement the value itself, so the joint is the operation (tripling and conjugation fail) (write-up ready)
-- **Lean:** `OneJointZero.combine_groups`, `OneJointZero.partedRecord_groups`, `OneJointZero.record_turns_with_cell`, `OneJointZero.rules_split`, `OneJointZero.split_groups_iff`, `OneJointZero.conj_placement_turns_backwards`, `OneJointZero.fifth_passes_but_not_grouping`, `OneJointZero.triple_not_idem`
-- **Importance 1 (restates):** Base 1 (restates: 7b's two jobs as consequences of 2.13's meeting, so a second axiom part becomes a theorem; it explains nothing beyond the operation itself). *Hinges on:* Moved from the axioms to core result 2.14 Dec 18, 2026, approved by the maintainer. Leans on 2.13's reading of a meeting; the record also keeps each cell (partedRecord_keeps_left/right), which is 7c's job for the pick, not folded in.
-- **Uses:** C146
-- **Sources and notes:** Associativity of the tensor product and its naturality in each factor (a linear map on a factor acts as that map tensor the identity). Ours: 7b's two jobs as consequences of 2.13's meeting, the conjugating, fifth-power and tripling placements kept as misses, in core Lean, choice-free.
-
-### C148 · theorem · reframing
-
-Meetings lose nothing (core result 2.15; axiom 7c until Dec 18, 2026): with 2.13's meeting, a named reading, two meetings with the same record had the same two cells, the record tells a pair from both flipped (which the four products alone can't), and the operation's zero gives a placement that loses nothing; only the record's count, one number, can lose a cell, where k·b = −1.
-
-- **Page:** [4.4.29.32.1.3-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md) One joint zero: if the pair's record has one zero, the joint is one record moved by the two cells' placements, the product for number cells with no floor; then meetings grouping and keeping information make the placement the value itself, so the joint is the operation (tripling and conjugation fail) (write-up ready)
-- **Lean:** `OneJointZero.record_keeps_both`, `OneJointZero.record_tells_flip`, `OneJointZero.combine_loses_nothing`, `OneJointZero.partedRecord_keeps_left`, `OneJointZero.partedRecord_keeps_right`, `OneJointZero.absr_passes_and_groups_but_loses`, `OneJointZero.count_absorbs_at_minus_inverse`, `OneJointZero.count_loses_at_absorbing`
-- **Importance 1 (restates):** Base 1 (restates: 7c as a consequence of 2.13's meeting, so the last part of axiom 7 becomes a theorem; it explains nothing beyond the operation itself). *Hinges on:* Moved from the axioms to core result 2.15 Dec 18, 2026, approved by the maintainer. Leans on 2.13's reading of a meeting, now the one assumption where axiom 7 was.
-- **Uses:** C146
-- **Sources and notes:** The inclusions of a coproduct are one to one; an idempotent one-to-one map is the identity; −1/k is the absorbing element of (R, ∘ₖ). Ours: 7c as a consequence of 2.13's meeting, the side corners as what tells a pair from its flip, the size map and the count's absorbing value kept as bounds, in core Lean, choice-free.
 
 ### C149 · theorem · reframing · bound
 
@@ -1887,7 +1887,7 @@ Whole-frame sync kept fair to relabelling (Deser's known route) gives Einstein's
 
 Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no shared clock forces loop turns) and to renaming cells; smoothness and second order hold far above the cell; 4D follows from complex values (C82); fairness to sliding points holds exactly at first order on any grid, and fully only as the grid refines.
 
-- **Page:** [4.4.29.31-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_31__lovelock-assumptions/README.md) Lovelock's assumptions, one at a time: the axioms give a metric with one time direction, locality, and fairness to turning frames (no shared clock forces loop turns; a plain sync sum fails) and to renaming cells; smoothness and second order hold far above the cell; four dimensions follows from complex values (axioms 6 and 7, now core results 2.11 and 2.13 to 2.15, C82); fairness to sliding points smoothly in four dimensions stays unproven, the hardest (write-up ready)
+- **Page:** [4.4.29.31-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_31__lovelock-assumptions/README.md) Lovelock's assumptions, one at a time: the axioms give a metric with one time direction, locality, and fairness to turning frames (no shared clock forces loop turns; a plain sync sum fails) and to renaming cells; smoothness and second order hold far above the cell; four dimensions follows from complex values (axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15, C82); fairness to sliding points smoothly in four dimensions stays unproven, the hardest (write-up ready)
 - **Lean:** [`curvature_of_slide_eq_curvature`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_30__SlideFairGrid.lean) (Mathlib)
 - **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_31__lovelock-assumptions/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_31__lovelock-assumptions/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (a sharp edge: names the one unproven piece left between the axioms and Einstein's equation). *Hinges on:* Rises if the fine-grid convergence of loop-turn totals is shown for spacetime signature from the cells; exact fairness past first order on a fixed curved grid is ruled out (Bahr and Dittrich), and the plain-sum miss stays either way.
@@ -2029,17 +2029,6 @@ In full 3D the three-coil crowd makes no colour string: pulling a red strand out
 - **Uses:** C94
 - **Sources and notes:** Fractional vortices in multicomponent superconductors, log cost per length of separation (Babaev 2002; Babaev, Faddeev and Niemi 2002); vortex lines can't end without a monopole; line tension of a bent vortex (textbook). Ours: testing the hunt's quark binding with bent strands in 3D.
 
-### C98 · checked result · reframing
-
-With axiom 7, now core results 2.13 to 2.15 (a pair has one product record, the tensor product, ordinary quantum theory's source of entanglement) and axiom 6, any meeting beyond local turns ties the record into a thread local turns can't open or close, and a reading that keeps its entry with half-turn chances settles the far end and sends nothing; so axiom 4 adds nothing (with C95).
-
-- **Page:** [3.3.3.2-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products/README.md) Why meetings leave threads and reading one end settles both: axiom 4's last two parts from axioms 6 and 7, which retired axiom 4 (write-up ready)
-- **Lean:** `ThreadsFromProducts.local_det`, `ThreadsFromProducts.local_never_opens`, `ThreadsFromProducts.local_never_closes`, `ThreadsFromProducts.trade_det`, `ThreadsFromProducts.reading_forced`, `ThreadsFromProducts.settledness_is_thread`, `ThreadsFromProducts.setting_free`
-- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (unifies: folds a flagged patch chosen for entanglement into two axioms chosen for complex values, cutting the flagged patches from four to three; retired Dec 2, 2026). *Hinges on:* Rises if axioms 6 and 7 are themselves derived; the readings-keep-their-entry step leans on the append-only log (C25), which is still open, and is assumed here.
-- **Uses:** C44, C71, C82, C95
-- **Sources and notes:** Schrödinger 1935 (entanglement from product spaces); Hill and Wootters 1997, Wootters 1998 (concurrence); Zanardi, Zalka and Faoro 2000 (only local turns and the swap never entangle); von Neumann 1932, Lüders 1951 (repeatable readings with Born chances are projections); Coffman, Kundu and Wootters 2000 (monogamy). Ours: the axioms added for complex values already carry entanglement, making axiom 4 redundant as a separate patch.
-
 ### C99 · checked result · reframing · bound
 
 Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or random 3D alike), and the patches 4 and 5 don't lift the freezing; the only knock-outs that free a far pair cost long-range gravity (a shared clock screens the pull past 1/√h cells) or the particles themselves (real or quaternion values leave no kept turn).
@@ -2094,6 +2083,17 @@ Comparing neighbours through the operation gives a stretch cost (sync) and a twi
 - **Forced fit:** Tuned: the twist cost's strength k₄ (only k₄/k₂ matters; it sets the size) and the 2-sphere target, borrowed from Faddeev and Niemi. Against: a knot with a size of its own. Where it broke: nothing in the axioms says to charge the order gap; without that reading the knot shrinks away.
 - **Uses:** C101, C103
 - **Sources and notes:** Skyrme 1961; Faddeev and Niemi 1997 (hep-th/9610193); Battye and Sutcliffe 1998 (hep-th/9808129); Sutcliffe 2007 (arXiv:0705.1468) and 2010 (arXiv:1003.0023, the commutator form); Derrick 1964; Berg and Lüscher 1981 (lattice charge). Ours: the stretch cost read as sync and the twist cost as the operation's order gap, and the relaxed knot with and without it.
+
+### C98 · checked result · reframing
+
+With core results 2.13 to 2.15 (a pair has one product record, the tensor product, ordinary quantum theory's source of entanglement) and turns as multiplications (C119), any meeting beyond local turns ties the record into a thread local turns can't open or close, and a reading that keeps its entry with half-turn chances settles the far end and sends nothing; so axiom 4 adds nothing (with C95).
+
+- **Page:** [3.3.3.2-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products/README.md) Why meetings leave threads and reading one end settles both: axiom 4's last two parts from axioms 6 and 7, which retired axiom 4 (write-up ready)
+- **Lean:** `ThreadsFromProducts.local_det`, `ThreadsFromProducts.local_never_opens`, `ThreadsFromProducts.local_never_closes`, `ThreadsFromProducts.trade_det`, `ThreadsFromProducts.reading_forced`, `ThreadsFromProducts.settledness_is_thread`, `ThreadsFromProducts.setting_free`
+- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (unifies: folds a flagged patch chosen for entanglement into two axioms chosen for complex values, cutting the flagged patches from four to three; retired Dec 2, 2026). *Hinges on:* Rises if axioms 6 and 7 are themselves derived; the readings-keep-their-entry step leans on the append-only log (C25), which is still open, and is assumed here.
+- **Uses:** C44, C71, C82, C95, C119, C120
+- **Sources and notes:** Schrödinger 1935 (entanglement from product spaces); Hill and Wootters 1997, Wootters 1998 (concurrence); Zanardi, Zalka and Faoro 2000 (only local turns and the swap never entangle); von Neumann 1932, Lüders 1951 (repeatable readings with Born chances are projections); Coffman, Kundu and Wootters 2000 (monogamy). Ours: the axioms added for complex values already carry entanglement, making axiom 4 redundant as a separate patch.
 
 ### C125 · checked result · reframing · bound
 
@@ -2157,8 +2157,8 @@ If a pair is one cell in two places (reading either end settles both) and no acc
 - **Page:** [3.3.3-W](../topics/3__quantum/3_3_3__entanglement/README.md) Entanglement: one cell in two places (Dec 1, 2026) (write-up draft)
 - **Lean:** `Entanglement.singlet_one_cell`, `Entanglement.half_turn_trades_nothing`, `Entanglement.sharp_rule_trades`, `Entanglement.half_turn_never_more`, `Entanglement.half_turn_reaches`, `Entanglement.half_turn_no_signal`, `FractionCore.tsirelson_not_exact`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/checks.py`](../topics/3__quantum/3_3_3__entanglement/checks.py) (by hand), [`topics/0__trunk/0_9__fractions-underneath/checks.py`](../topics/0__trunk/0_9__fractions-underneath/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (unifies the Born chance C44 with Bell's cap: the same half turn that gives the chance caps the correlation). *Hinges on:* Used axiom 4, added flagged as a patch on Dec 1 and retired on Dec 2, 2026, when its parts were derived from axioms 6 and 7, now core results 2.11 and 2.13 to 2.15 (C95, C98); rises to 3 if axioms 6 and 7 are derived instead of added.
-- **Forced fit:** Tuned: one rule chosen to match entanglement, not derived (axiom 4, added flagged Dec 1, 23:18): a long thread carries no trade or sync and its two ends are one cell. Against: loophole-free Bell results and no-signalling. Where it broke: no check fails. Axiom 4 was retired Dec 2, 19:36, once its parts followed from axioms 6 and 7, now core results 2.11 and 2.13 to 2.15 (C95, C98), so the rule is no longer added on its own; it now stands on those two flagged axioms.
+- **Importance 2 (unifies):** Base 2 (unifies the Born chance C44 with Bell's cap: the same half turn that gives the chance caps the correlation). *Hinges on:* Used axiom 4, added flagged as a patch on Dec 1 and retired on Dec 2, 2026, when its parts were derived from axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15 (C95, C98); rises to 3 if axioms 6 and 7 are derived instead of added.
+- **Forced fit:** Tuned: one rule chosen to match entanglement, not derived (axiom 4, added flagged Dec 1, 23:18): a long thread carries no trade or sync and its two ends are one cell. Against: loophole-free Bell results and no-signalling. Where it broke: no check fails. Axiom 4 was retired Dec 2, 19:36, once its parts followed from axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15 (C95, C98), so the rule is no longer added on its own; it now stands on those two flagged axioms.
 - **Uses:** C44, C71
 - **Sources and notes:** Tsirelson 1980; Gisin 1990, 1991; Simon, Bužek and Gisin 2001 (nonlinear rules signal); Popescu and Rohrlich 1994; Toner and Verstraete 2006; Horodecki 1995. New here is the one-cell reading and the axioms' half turn as the forced rule.
 

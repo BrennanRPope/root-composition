@@ -43,7 +43,7 @@ assumed. Everything follows from the lift, 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + 
    off the wall form one cycle of p − 1 steps. The transform built on it is the discrete Fourier transform after
    relabelling by the discrete log, and its unitary form is the quantum Fourier transform, relabelled. As maths that
    is solid. Reading it as quantum amplitudes uses complex amplitudes, which in this repo rest on axioms 6
-   and 7 (now core results 2.11 and 2.13 to 2.15) ([AXIOMS.md](../../../docs/AXIOMS.md)), so that reading is partly unproven.
+   and 7 (now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15) ([AXIOMS.md](../../../docs/AXIOMS.md)), so that reading is partly unproven.
 
 **One miss on the way, kept because it is about shape.** The first test shapes didn't fade at the wall, and the
 integrals wouldn't settle. The wall is infinitely far on the log ruler, so a shape that is still nonzero there has
@@ -178,7 +178,7 @@ algorithm runs on. It adds no new power, though.
   rule for integrals (F3), the Mellin identity (F4), the k → 0 limit (F5), the horizon divergence (F6), the cycle for
   every prime below 60 (F7), and the mod-13 transform, characters and quantum version (F8 to F10).
 - **Shapes must fade at the wall** (Step 6). Every integral check uses shapes multiplied by (1 + k·a)².
-- **Unproven:** reading Step 8 as quantum amplitudes uses complex amplitudes, which rest on axioms 6 and 7, now core results 2.11 and 2.13 to 2.15.
+- **Unproven:** reading Step 8 as quantum amplitudes uses complex amplitudes, which rest on axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15.
   The maths of Steps 1 to 8 uses complex numbers only as numbers.
 
 ## Known vs new

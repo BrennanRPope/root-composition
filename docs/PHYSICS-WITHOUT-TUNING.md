@@ -43,7 +43,7 @@ here.
 
 ## First step taken: a pair is read locally, and that picks complex values
 
-**The journey.** The repo already had the pieces: C82 argues complex values from axioms 6 and 7, now core results 2.11 and 2.13 to 2.15, and a quarter
+**The journey.** The repo already had the pieces: C82 argues complex values from axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15, and a quarter
 turn read from the clock axioms, then notes that local tomography "comes out" (checked). The parameter counts were
 checked only for two cells of two states (EIPi's `two_rebits`, `two_quaterbits`), and the general count was listed as
 not proved. Turning the arrow round asks less: start from the plain rule that whatever can be told about a pair can be
@@ -326,7 +326,7 @@ imports the math core result in Lean and cites it, and does not prove the fact a
 | Records read locally have count d² (step 3) | a value equal to its mirror has one part | `CliffordW.tconj` (7.1.4) and `NumberJobs.qc` (2.3); `EIPi.plane_mirror_fixed_iff` now holds for every plane, complex, split and dual at once | imports, Dec 17 |
 | Speeds compose, wall at light speed (4.1.5) | the split plane | `NumberJobs` (2.3) | imports, already |
 | Redshift by stacked drops (step 5) | climbs compose by the operation | `CircleOp.circ_lift` (2.1) | imports, Dec 17 |
-| γ = 1 (step 4) | one time and three space directions, the sign pattern (−, +, +, +) | none yet | **can't yet**: the math side allows every sign pattern (C23); which one holds comes from C82, a physics result on axioms 6 and 7, now core results 2.11 and 2.13 to 2.15. It would take C82 resting on the math side's join alone. |
+| γ = 1 (step 4) | one time and three space directions, the sign pattern (−, +, +, +) | none yet | **can't yet**: the math side allows every sign pattern (C23); which one holds comes from C82, a physics result on axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15. It would take C82 resting on the math side's join alone. |
 | One sign of mass (step 6) | none: whole numbers and counts only | axiom 1a's counts | nothing to import |
 | The wave rule with a mass gap (4.4.20.1, `space_wave`) | the mass turn done twice is −1 (the complex slice) | `NumberJobs.complex_in_join` (2.3), in `Lean_4_4_20_1__MassReading.lean`; reading it as a mass is *Number systems in physics* (C144) | imports, Dec 17 |
 | The rope particle (4.4.29.15) | the dial k = i for one stiffness (a lead) | the operation (`Base`) | the lead, if it lands, would import the complex slice of 2.3 |
