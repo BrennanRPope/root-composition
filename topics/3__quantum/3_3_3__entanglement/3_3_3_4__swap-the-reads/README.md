@@ -112,7 +112,8 @@ nobody has chosen, and happened-before no longer orders entries.
 and the count holds with them included (`births_at_each_place_change_nothing`). The two values must come in together.
 
 **Which is cheapest?** The hidden order: it keeps one value per reading, no chance and an append-only log, and adds no
-rule. It is a proposal for the maintainer, not adopted, and no axiom changes here.
+rule. The project builds on this one (Dec 25, 2026, [DECISIONS.md](../../../../docs/DECISIONS.md)); no axiom changes. What it
+leads to is on [3.3.3.4.1](3_3_3_4_1__write-order/README.md): the order can be the log's own, and only one bit for each pair has to stay unread.
 
 **What it changes elsewhere.** On [4.4.21](../../../4__gravity/4_4__time-study/4_4_21__written-edge/README.md) and
 [4.4.24](../../../4__gravity/4_4__time-study/4_4_24__down-set-growth/README.md) the order in which unrelated events are born can't be seen

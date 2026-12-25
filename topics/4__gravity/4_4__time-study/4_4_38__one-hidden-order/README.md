@@ -7,18 +7,18 @@
 
 ![Three pictures of the same dotted history, each half blue. In the first the blue fills level by level; in the second it runs up one corner; in the third it is ragged](figures/oh1_three_orders.png)
 
-**What this is.** The quantum side needs a write order that nobody can read: which end of an entangled pair is written first ([3.3.3.4](../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/README.md)). The gravity side grew its log by shared rows. Can both use one order?
+**What this is.** The quantum side needs a write order that nobody can read: which end of an entangled pair is written first ([3.3.3.4.1](../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_1__write-order/README.md)). The gravity side grew its log by shared rows. Can both use one order?
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **9 of 9 pass** in about 20 s, against bars set before the run (below). Pictures: [`figures.py`](figures.py). No Lean yet.
 
 **What it isn't.** One direction of space, with 4.4.37's rule, which is put in by hand. It gives no reason why the order must be one and not another.
 
 ## The answer first
 
-**Yes. And gravity can't tell which order it is.**
+**Yes. And gravity can't tell which order it is.** Growth needs no order at all, only parents. A programmer knows this world: when every part of a network waits only for its own inputs, any schedule gives the same result.
 
 1. **No rows are needed.** *An event is born when the two strands that meet there have been sent.* That is the whole rule of when.
 2. **Every legal order writes the same history,** event for event and account for account. So every patch bends the same. The order is as hidden from gravity as it is from the answers of an entangled pair.
-3. **"Least behind it first" is an order both sides can use.** It never contradicts a signal, it can be run as the log grows with no look ahead, and it is the past count the quantum side writes by.
+3. **"Least behind it first" is an order the entangled pair may use.** Growth doesn't need it and is not disturbed by it. It never contradicts a signal, it can be run as the log grows with no look ahead, and it is the past count of [3.3.3.4.1](../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_1__write-order/README.md).
 4. **The past count is itself a tick,** the one of [4.4.36](../4_4_36__content-in-the-tick/README.md): next = left + right − before + what is written here.
 
 | Step | Relativity: every observer reads the same | Quantum: waves, and a pair read in either order |
@@ -27,7 +27,7 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 | Write by past count | **In part**: everyone counts alike, but the count starts from a first row, whose frame it remembers | **Fits**: it is the write order the entangled pair is given there |
 | A reading that decides content | **Passes for the table** of geometries, not for a single run | **As for the pair itself**: single runs change with the order, the table doesn't |
 
-**Is it a lead worth following? Yes.** Growth and entanglement now ask the log for the same thing, an order nobody can read, and the same one will do for both.
+**Is it a lead worth following? Yes.** The order an entangled pair needs can be laid over a growing, bending log without changing anything in it.
 
 ## Set down before the run
 
@@ -82,6 +82,7 @@ with a push of one for each event. The longest chain obeys it too, with no push 
 
 Other clocks from the same log are just as legal: the longest chain, or any blend of the two. They order 0.4% of far-apart pairs in opposite ways in empty space, and 1.4% with a clump (H5). Where content has slowed the growth, a light cone reaches back over *more* events, so an equal
 count comes sooner. By step 2 the choice can't show in the geometry. **So the log still offers more than one order, and gravity adds no reason to prefer one.** What speaks for the past count is that it counts events and nothing else.
+Since growth needs no order, the order could also belong to the strands of entangled pairs alone, and everywhere else be mere bookkeeping.
 
 ### 5. Strands or light cones
 
