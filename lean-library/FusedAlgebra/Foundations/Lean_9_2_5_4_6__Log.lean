@@ -285,10 +285,9 @@ theorem two_z_bounds {y : α} (hy : 0 < y) :
   rw [OrderedFieldFacts.mul_assoc (y - 1), hm, OrderedFieldFacts.mul_one] at h'; exact h'
 
 /-- With every term at or below 0, the sum of n + 1 terms is at most the first. -/
-theorem atSum_le_first {z : α} (hz : z ≤ 0) : ∀ n, atSum z (n + 1) ≤ atTerm z 0
-  | 0 => by show (0 : α) + atTerm z 0 ≤ atTerm z 0; constructive_linarith
-  | n + 1 => by
-    have ih := atSum_le_first hz n
+theorem atSum_le_first {z : α} (hz : z ≤ 0) : ∀ n, atSum z (n + 1) ≤ atTerm z 0 := fun n =>
+  CircleOp.E.le_of_start_le_of_steps_le (fun n => atSum z (n + 1)) (fun _ => atTerm z 0) n
+    (by show (0 : α) + atTerm z 0 ≤ atTerm z 0; constructive_linarith) fun n _ => by
     have : atTerm z (n + 1) ≤ 0 := by
       unfold atTerm
       have hw : 0 ≤ (z * z) ^ (n + 1) := OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg z)
@@ -299,7 +298,7 @@ theorem atSum_le_first {z : α} (hz : z ≤ 0) : ∀ n, atSum z (n + 1) ≤ atTe
       have e : 2 * z * (z * z) ^ (n + 1) * (2 * ((n + 1 : Nat) : α) + 1)⁻¹ =
           -((z * z) ^ (n + 1) * (2 * ((n + 1 : Nat) : α) + 1)⁻¹ * -(2 * z)) := by constructive_ring
       rw [e]; constructive_linarith
-    show atSum z (n + 1) + atTerm z (n + 1) ≤ _
+    show atSum z (n + 1) + atTerm z (n + 1) - atSum z (n + 1) ≤ atTerm z 0 - atTerm z 0
     constructive_linarith
 
 end LogAll

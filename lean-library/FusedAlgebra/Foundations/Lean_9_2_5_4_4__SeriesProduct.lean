@@ -425,18 +425,12 @@ theorem sign_within {c : α} (hc : c = 1 ∨ c = 0 ∨ c = -1) {u U : α} (hu : 
 
 /-! ## Terms of the series: bounded, and moving slowly -/
 
-theorem expTerm_le_of_le {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) : ∀ k, expTerm x k ≤ expTerm y k
-  | 0 => OrderedFieldFacts.le_refl
-  | k + 1 => by
-    have ih := expTerm_le_of_le hx hxy k
-    have hk : (0 : α) < (k : α) + 1 := by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k); (first | constructive_ring | constructive_linarith)
-    have hw := inv_nonneg_of_pos hk
-    have h1 : 0 ≤ x * ((k : α) + 1)⁻¹ := yield_product_keeps_sign_above_zero .weak hx hw
-    have h2 : x * ((k : α) + 1)⁻¹ ≤ y * ((k : α) + 1)⁻¹ := yield_product_monotone_in_one_input .weak .first hxy hw
-    have h3 := yield_product_monotone_in_one_input .weak .first ih h1
-    have h4 := yield_product_monotone_in_one_input .weak .second h2 (OrderedFieldFacts.le_trans (expTerm_nonneg hx k) ih)
-    simp only [expTerm]
-    exact OrderedFieldFacts.le_trans h3 h4
+theorem expTerm_le_of_le {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) : ∀ k, expTerm x k ≤ expTerm y k := fun k => by
+  have hw : ∀ k : Nat, (0 : α) ≤ ((k : α) + 1)⁻¹ := fun k =>
+    inv_nonneg_of_pos (by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k); constructive_linarith)
+  exact le_of_start_le_of_factors_le (expTerm x) (expTerm y) (fun k => x * ((k : α) + 1)⁻¹) (fun k => y * ((k : α) + 1)⁻¹) k
+    (expTerm_nonneg hx 0) OrderedFieldFacts.le_refl (fun _ => rfl) (fun _ => rfl)
+    (fun k => yield_product_keeps_sign_above_zero .weak hx (hw k)) fun k => yield_product_monotone_in_one_input .weak .first hxy (hw k)
 
 /-- Inside [−M, M], each term sᵏ/k! is within Mᵏ/k! of 0. -/
 theorem expTerm_within {s M : α} (hs : -M ≤ s ∧ s ≤ M) (k : Nat) :

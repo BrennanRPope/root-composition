@@ -36,6 +36,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace RepetitionDial
 
@@ -109,17 +110,13 @@ theorem cellCoeff_neg_one (n : Nat) : cellCoeff (-1) n = 1 := by
 /-- **k = 1/m caps each element at m copies.** -/
 theorem cap_at_m (m : Nat) (hm : 0 < m) (n : Nat) (hn : m < n) :
     cellCoeff (1 / (m : Moves.Fraction)) n = 0 := by
-  induction n with
-  | zero => constructive_linarith
-  | succ n ih =>
-    simp only [cellCoeff]
-    by_cases h : m = n
-    · subst h
-      have hm' : (m : Moves.Fraction) ≠ 0 := OrderedFieldFacts.natCast_ne_zero (Nat.pos_iff_ne_zero.mp hm)
-      have : (1 : Moves.Fraction) - (m : Moves.Fraction) * (1 / (m : Moves.Fraction)) = 0 := by constructive_arith
-      rw [this]; constructive_linarith
-    · have : m < n := by constructive_linarith_cases
-      rw [ih this]; constructive_linarith
+  rw [Moves.running_product_eq_prodL (cellCoeff (1 / (m : Moves.Fraction)))
+    (fun j => (1 - (j : Moves.Fraction) * (1 / (m : Moves.Fraction))) / ((j : Moves.Fraction) + 1)) rfl
+    (fun j => by simp only [cellCoeff]; constructive_arith) n]
+  refine Moves.prodL_eq_zero_of_mem (List.mem_map.mpr ⟨m, List.mem_range.mpr hn, ?_⟩)
+  have hm' : (m : Moves.Fraction) ≠ 0 := OrderedFieldFacts.natCast_ne_zero (Nat.pos_iff_ne_zero.mp hm)
+  have : (1 : Moves.Fraction) - (m : Moves.Fraction) * (1 / (m : Moves.Fraction)) = 0 := by constructive_arith
+  rw [this]; constructive_arith
 
 /-- Ways to put n copies in m exclusive cells (each cell at most one). -/
 def excl : Nat → Nat → Nat

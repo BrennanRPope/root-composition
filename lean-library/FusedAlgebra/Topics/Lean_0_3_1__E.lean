@@ -408,6 +408,67 @@ theorem rsum_mono (f : Nat → α) (hf : ∀ k, 0 ≤ f k) {m m' : Nat} (h : m �
     (fun k => f (m + k)) d fun k _ => hf (m + k)
   rw [rsum_cut]; constructive_linarith
 
+/-- **A bound kept step by step.** Plain words: if x starts at or below y and no step of x climbs more than the matching
+    step of y, then x never gets above y. Formal: x 0 ≤ y 0 and x (k+1) − x k ≤ y (k+1) − y k for k < m give x m ≤ y m.
+    The fraction setting of `NonnegPart.rise_le_of_step_le`, with the two starts put back; so it is the candidate move
+    yield aggregate bound by stepwise bound on dial 0. A helper, not a move. `rsum f` steps by f, so a sum is one of the
+    x or y it reads, and a constant y says "never above where it started". -/
+theorem le_of_start_le_of_steps_le (x y : Nat → α) (m : Nat) (start : x 0 ≤ y 0)
+    (steps : ∀ k, k < m → x (k + 1) - x k ≤ y (k + 1) - y k) : x m ≤ y m := by
+  have b := Moves.Limits.NonnegPart.rise_le_of_step_le Moves.Limits.NonnegPart.ofLinearOrder x y m
+    (fun k hk => show (0 : α) ≤ y (k + 1) - y k - (x (k + 1) - x k) by have := steps k hk; constructive_linarith)
+  have b : (0 : α) ≤ y m - y 0 - (x m - x 0) := b
+  constructive_linarith
+
+/-- **Rising at every step is rising.** Plain words: if no step goes down, a later place is never below an earlier one.
+    Formal: a k ≤ a (k+1) for every k gives a n ≤ a m for n ≤ m. `le_of_start_le_of_steps_le` with a constant below; a
+    helper, not a move. For a falling a, read it on −a (`antitone_of_step`, page 9.2.5.4.1). Standard term: Mathlib's
+    `monotone_nat_of_le_succ`. -/
+theorem le_of_le_of_steps_rise (a : Nat → α) (steps : ∀ k, a k ≤ a (k + 1)) {n m : Nat} (h : n ≤ m) : a n ≤ a m := by
+  obtain ⟨d, rfl⟩ := Nat.le.dest h
+  exact le_of_start_le_of_steps_le (fun _ => a n) (fun d => a (n + d)) d OrderedFieldFacts.le_refl fun k _ => by
+    have := steps (n + k); show a n - a n ≤ a (n + k + 1) - a (n + k); constructive_linarith
+
+/-- **An error bound kept step by step.** Plain words: if x starts within V, and V climbs at least as much as x moves, up
+    or down, at every step, then x stays within V. Formal: |x 0| ≤ V 0 and |x (k+1) − x k| ≤ V (k+1) − V k for k < m give
+    |x m| ≤ V m. Shape: x walks inside a band that opens by V's climb. `le_of_start_le_of_steps_le` read twice, once for
+    each edge of the band; a helper, not a move. Used wherever an estimate adds up small errors, term by term. Standard
+    terms: accumulated error bound (numerical analysis); a discrete Grönwall estimate with no feedback. -/
+theorem within_of_start_within_of_steps_within (x V : Nat → α) (m : Nat) (start : -(V 0) ≤ x 0 ∧ x 0 ≤ V 0)
+    (steps : ∀ k, k < m → -(V (k + 1) - V k) ≤ x (k + 1) - x k ∧ x (k + 1) - x k ≤ V (k + 1) - V k) :
+    -(V m) ≤ x m ∧ x m ≤ V m :=
+  ⟨le_of_start_le_of_steps_le (fun k => -(V k)) x m start.1 fun k hk => by have := (steps k hk).1; constructive_linarith,
+    le_of_start_le_of_steps_le x V m start.2 fun k hk => (steps k hk).2⟩
+
+/-- **A bound kept factor by factor.** Plain words: if x starts at or below y and every factor x is multiplied by is at or
+    below the matching factor of y, none of them negative, then x never gets above y. Formal: 0 ≤ x 0 ≤ y 0,
+    x (k+1) = x k · a k, y (k+1) = y k · b k and 0 ≤ a k ≤ b k give x m ≤ y m. The candidate move yield aggregate bound by
+    stepwise bound on dial 1, where composing the steps a k − 1 multiplies the slopes a k; the start is the first link. A
+    helper, not a move. Constant factors b k = 1 say "never above where it started". -/
+theorem le_of_start_le_of_factors_le (x y a b : Nat → α) (m : Nat) (x0 : 0 ≤ x 0) (start : x 0 ≤ y 0)
+    (hx : ∀ k, x (k + 1) = x k * a k) (hy : ∀ k, y (k + 1) = y k * b k) (a0 : ∀ k, 0 ≤ a k) (ab : ∀ k, a k ≤ b k) :
+    x m ≤ y m := by
+  let g : Nat → α := fun | 0 => x 0 | k + 1 => a k
+  let h : Nat → α := fun | 0 => y 0 | k + 1 => b k
+  have link : ∀ k, 0 ≤ g k ∧ g k ≤ h k := fun | 0 => ⟨x0, start⟩ | k + 1 => ⟨a0 k, ab k⟩
+  have read : ∀ (z f : Nat → α), f 0 = z 0 → (∀ k, z (k + 1) = z k * f (k + 1)) →
+      z m = 1 + (chain 1 ((List.range (m + 1)).map fun k => f k - 1)).aggregate := fun z f f0 hz => by
+    have e := Moves.running_fold_eq_aggregate (k := (1 : α)) (fun | 0 => 0 | k + 1 => z k - 1) (fun k => f k - 1) rfl
+      (fun | 0 => by show z 0 - 1 = circK 1 0 (f 0 - 1); rw [f0]; unfold circK; constructive_ring
+           | k + 1 => by show z (k + 1) - 1 = circK 1 (z k - 1) (f (k + 1) - 1); rw [hz]; unfold circK; constructive_ring) (m + 1)
+    have e : z m - 1 = _ := e
+    rw [← e]; constructive_ring
+  have move := Moves.Borrowed.yield_aggregate_bound_by_stepwise_bound Moves.Limits.NonnegPart.ofLinearOrder (1 : α)
+    ((List.range (m + 1)).map fun k => (g k - 1, h k - 1)) fun p hp => by
+      obtain ⟨k, _, rfl⟩ := List.mem_map.mp hp
+      have := link k
+      exact ⟨show (0 : α) ≤ h k - 1 - (g k - 1) by constructive_linarith, show (0 : α) ≤ 1 + 1 * (g k - 1) by constructive_linarith,
+        show (0 : α) ≤ 1 + 1 * (h k - 1) by constructive_linarith⟩
+  rw [List.map_map, List.map_map] at move
+  have move : (0 : α) ≤ (chain 1 ((List.range (m + 1)).map fun k => h k - 1)).aggregate -
+    (chain 1 ((List.range (m + 1)).map fun k => g k - 1)).aggregate := move
+  rw [read x g rfl hx, read y h rfl hy]; constructive_linarith
+
 /-! ## Helpers on the fractions -/
 
 theorem fact_cast_pos (k : Nat) : (0 : α) < (fact k : α) := OrderedFieldFacts.natCast_pos.mpr (fact_pos k)

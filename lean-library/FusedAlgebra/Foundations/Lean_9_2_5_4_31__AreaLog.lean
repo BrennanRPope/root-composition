@@ -141,19 +141,16 @@ theorem close_atSum {X : 𝕜} (hX : 0 ≤ X) :
     rw [e, hm]; constructive_ring
 
 /-- Each rate term 2 (z²)ʲ is in [0, 2] for z in [−1, 1], so K terms stay within 2K. -/
-theorem atRateSum_within : ∀ K : Nat, BoundedBy (fun z => atRateSum z K) (-1) 1 (2 * (K : 𝕜))
-  | 0 => fun t _ _ => by
-    simp only [atRateSum]; rw [Lean.Grind.Semiring.natCast_zero]; constructor <;> constructive_linarith
-  | K + 1 => fun t ht ht1 => by
-    have ih : -(2 * (K : 𝕜)) ≤ atRateSum t K ∧ atRateSum t K ≤ 2 * (K : 𝕜) := atRateSum_within K t ht ht1
-    have hp : -(1 ^ (2 * K)) ≤ t ^ (2 * K) ∧ t ^ (2 * K) ≤ (1 : 𝕜) ^ (2 * K) := pow_within (X := 1) (2 * K) t ht ht1
-    have h0 : 0 ≤ (t * t) ^ K := OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg t)
-    rw [OrderedFieldFacts.one_pow, ← sq_pow] at hp
-    obtain ⟨ih1, ih2⟩ := ih
-    obtain ⟨hp1, hp2⟩ := hp
-    show -(2 * ((K + 1 : Nat) : 𝕜)) ≤ atRateSum t (K + 1) ∧ atRateSum t (K + 1) ≤ 2 * ((K + 1 : Nat) : 𝕜)
-    simp only [atRateSum]; rw [OrderedFieldFacts.natCast_add, Lean.Grind.Semiring.natCast_one]
-    constructor <;> constructive_linarith
+theorem atRateSum_within : ∀ K : Nat, BoundedBy (fun z => atRateSum z K) (-1) 1 (2 * (K : 𝕜)) := fun K t ht ht1 =>
+  within_of_start_within_of_steps_within (atRateSum t) (fun K => 2 * (K : 𝕜)) K
+    (by simp only [atRateSum]; rw [Lean.Grind.Semiring.natCast_zero]; constructor <;> constructive_linarith)
+    fun k _ => by
+      have hp : _ ∧ t ^ (2 * k) ≤ (1 : 𝕜) ^ (2 * k) := pow_within (X := 1) (2 * k) t ht ht1
+      have h0 : 0 ≤ (t * t) ^ k := OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg t)
+      have hp := hp.2
+      rw [OrderedFieldFacts.one_pow, ← sq_pow] at hp
+      simp only [atRateSum]; rw [OrderedFieldFacts.natCast_add, Lean.Grind.Semiring.natCast_one]
+      constructor <;> constructive_linarith
 
 
 /-- The closed form: (2 + 2z² + … + 2z^(2K−2)) · (1 − z²) = 2 (1 − z^(2K)). -/

@@ -221,14 +221,10 @@ theorem expSumCeiling_nonneg {X : α} (hX : 0 ≤ X) : 0 ≤ expSumCeiling X := 
 theorem expSum_succ_close {s t X d : α} (hs : -X ≤ s ∧ s ≤ X) (ht : -X ≤ t ∧ t ≤ X)
     (hd : -d ≤ s - t ∧ s - t ≤ d) :
     ∀ N, -(d * expSum X N) ≤ expSum s (N + 1) - expSum t (N + 1) ∧
-      expSum s (N + 1) - expSum t (N + 1) ≤ d * expSum X N
-  | 0 => by simp only [expSum, expTerm]; constructor <;> constructive_linarith
-  | N + 1 => by
-    have ih := expSum_succ_close hs ht hd N
-    have hT := expTerm_succ_close hs ht hd N
-    rw [show N + 1 + 1 = (N + 1) + 1 from rfl]
-    simp only [expSum] at ih ⊢
-    constructor <;> constructive_linarith
+      expSum s (N + 1) - expSum t (N + 1) ≤ d * expSum X N := fun N =>
+  within_of_start_within_of_steps_within (fun N => expSum s (N + 1) - expSum t (N + 1)) (fun N => d * expSum X N) N
+    (by simp only [expSum, expTerm]; constructor <;> constructive_linarith)
+    fun n _ => by have := expTerm_succ_close hs ht hd n; simp only [expSum]; constructor <;> constructive_linarith
 
 /-- Within [−X, X], the partial sums of s are within ceiling · d of those of t. -/
 theorem expSum_close_by_ceiling {s t X d : α} (hX : 0 ≤ X) (hs : -X ≤ s ∧ s ≤ X) (ht : -X ≤ t ∧ t ≤ X)
@@ -249,14 +245,10 @@ theorem expSum_close_by_ceiling {s t X d : α} (hX : 0 ≤ X) (hs : -X ≤ s ∧
 /-- From term N on, the sums at s in [−X, X] move by no more than the sums at X do. -/
 theorem expSum_gap_within {s X : α} (hs : -X ≤ s ∧ s ≤ X) (N : Nat) :
     ∀ D, -(expSum X (N + D) - expSum X N) ≤ expSum s (N + D) - expSum s N ∧
-      expSum s (N + D) - expSum s N ≤ expSum X (N + D) - expSum X N
-  | 0 => by simp only [Nat.add_zero]; constructor <;> constructive_linarith
-  | D + 1 => by
-    have ih := expSum_gap_within hs N D
-    have hT := expTerm_within hs (N + D)
-    rw [show N + (D + 1) = (N + D) + 1 by constructive_linarith]
-    simp only [expSum]
-    constructor <;> constructive_linarith
+      expSum s (N + D) - expSum s N ≤ expSum X (N + D) - expSum X N := fun D =>
+  within_of_start_within_of_steps_within (fun D => expSum s (N + D) - expSum s N) (fun D => expSum X (N + D) - expSum X N) D
+    (by simp only [Nat.add_zero]; constructor <;> constructive_linarith)
+    fun k _ => by have := expTerm_within hs (N + k); simp only [← Nat.add_assoc]; simp only [expSum]; constructor <;> constructive_linarith
 
 /-- **e^(−t) on [0, X] as a number curve.** Layman's: the curve e^(−t), held as the partial sums of its series, each a
     polynomial in t; all are no steeper than the ceiling of e^X's sums, and past the start each next term at most
@@ -371,14 +363,11 @@ theorem expTerm_second_close {s t X d : α} (hs : -X ≤ s ∧ s ≤ X) (ht : -X
 theorem expSum_second_close {s t X d : α} (hs : -X ≤ s ∧ s ≤ X) (ht : -X ≤ t ∧ t ≤ X)
     (hd : -d ≤ s - t ∧ s - t ≤ d) :
     ∀ N, -(rsum (secondCoef X) N * (d * d)) ≤ expSum s (N + 1) - expSum t (N + 1) - expSum t N * (s - t) ∧
-      expSum s (N + 1) - expSum t (N + 1) - expSum t N * (s - t) ≤ rsum (secondCoef X) N * (d * d)
-  | 0 => by simp only [expSum, expTerm, rsum]; constructor <;> constructive_linarith
-  | N + 1 => by
-    have ih := expSum_second_close hs ht hd N
-    have hD := expTerm_second_close hs ht hd N
-    rw [show N + 1 + 1 = (N + 1) + 1 from rfl]
-    simp only [expSum, rsum] at ih ⊢
-    constructor <;> constructive_linarith
+      expSum s (N + 1) - expSum t (N + 1) - expSum t N * (s - t) ≤ rsum (secondCoef X) N * (d * d) := fun N =>
+  within_of_start_within_of_steps_within (fun N => expSum s (N + 1) - expSum t (N + 1) - expSum t N * (s - t))
+    (fun N => rsum (secondCoef X) N * (d * d)) N
+    (by simp only [expSum, expTerm, rsum]; constructor <;> constructive_linarith)
+    fun n _ => by have := expTerm_second_close hs ht hd n; simp only [expSum, rsum]; constructor <;> constructive_linarith
 
 /-- The series at 0 adds to 1 from its first term on. -/
 theorem expSum_zero_succ : ∀ N, expSum (0 : α) (N + 1) = 1

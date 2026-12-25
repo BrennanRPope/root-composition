@@ -135,25 +135,20 @@ theorem signed_within {d D : α} (n : Nat) (h1 : -D ≤ d) (h2 : d ≤ D) :
 theorem geoAlt_slope {x : α} (hx1 : x ≤ 1) (n : Nat) :
     SlopeBound (fun s => geoAlt s n) 0 x ((n : α) * (n : α)) := by
   intro a b ha hab hb
-  induction n with
-  | zero =>
-    show (0 : α) - 0 ≤ ((0 : Nat) : α) * ((0 : Nat) : α) * (b - a) ∧ (0 : α) - 0 ≤ ((0 : Nat) : α) * ((0 : Nat) : α) * (b - a)
-    rw [Lean.Grind.Semiring.natCast_zero]; constructor <;> constructive_linarith
-  | succ n ih =>
-    obtain ⟨lo, hi⟩ := pow_spread ha hab (show b ≤ 1 by constructive_linarith) (2 * n)
-    have hh : 0 ≤ b - a := by constructive_linarith
-    have hk : ((2 * n : Nat) : α) * (b - a) ≤ (2 * (n : α) + 1) * (b - a) :=
-      yield_product_monotone_in_one_input .weak .first (show ((2 * n : Nat) : α) ≤ 2 * (n : α) + 1 by
-        rw [Lean.Grind.Semiring.natCast_mul, show ((2 : Nat) : α) = 2 from (Semiring.ofNat_eq_natCast 2).symm]; constructive_linarith) hh
-    obtain ⟨s1, s2⟩ := signed_within (D := (2 * (n : α) + 1) * (b - a)) n (by constructive_linarith) (show b ^ (2 * n) - a ^ (2 * n) ≤
-      (2 * (n : α) + 1) * (b - a) by constructive_linarith)
-    simp only [geoAlt]
-    rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one]
-    have e : (((n : α) + 1) * ((n : α) + 1)) * (b - a) =
-        ((n : α) * (n : α)) * (b - a) + (2 * (n : α) + 1) * (b - a) := by constructive_linarith
-    have e2 : ((-1 : α)) ^ n * b ^ (2 * n) - ((-1 : α)) ^ n * a ^ (2 * n) =
-        ((-1 : α)) ^ n * (b ^ (2 * n) - a ^ (2 * n)) := by constructive_linarith
-    rw [e]; constructor <;> constructive_linarith
+  have hh : 0 ≤ b - a := by constructive_linarith
+  have w := CircleOp.E.within_of_start_within_of_steps_within (fun n => geoAlt b n - geoAlt a n)
+    (fun n => (n : α) * (n : α) * (b - a)) n
+    (by simp only [geoAlt]; rw [Lean.Grind.Semiring.natCast_zero]; constructor <;> constructive_linarith) fun n _ => by
+      obtain ⟨lo, hi⟩ := pow_spread ha hab (show b ≤ 1 by constructive_linarith) (2 * n)
+      have hk : ((2 * n : Nat) : α) * (b - a) ≤ (2 * (n : α) + 1) * (b - a) :=
+        yield_product_monotone_in_one_input .weak .first (show ((2 * n : Nat) : α) ≤ 2 * (n : α) + 1 by
+          rw [Lean.Grind.Semiring.natCast_mul, show ((2 : Nat) : α) = 2 from (Semiring.ofNat_eq_natCast 2).symm]; constructive_linarith) hh
+      obtain ⟨s1, s2⟩ := signed_within (D := (2 * (n : α) + 1) * (b - a)) n (by constructive_linarith)
+        (show b ^ (2 * n) - a ^ (2 * n) ≤ (2 * (n : α) + 1) * (b - a) by constructive_linarith)
+      simp only [geoAlt]
+      rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one]
+      constructor <;> constructive_linarith
+  exact ⟨w.2, by have := w.1; dsimp only at *; constructive_linarith⟩
 
 end Generic
 
@@ -168,33 +163,26 @@ attribute [local instance] Semiring.natCast
 theorem greg_climbs_like_geoAlt {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) (n : Nat) :
     greg y n - greg x n - geoAlt x n * (y - x) ≤ ((n : α) * (n : α)) * (y - x) * (y - x) ∧
       -(((n : α) * (n : α)) * (y - x) * (y - x)) ≤ greg y n - greg x n - geoAlt x n * (y - x) := by
-  induction n with
-  | zero =>
-    simp only [greg, geoAlt]
-    rw [Lean.Grind.Semiring.natCast_zero]; constructor <;> constructive_linarith
-  | succ n ih =>
-    obtain ⟨g1, g2⟩ := gt_step_between hx hxy n
-    obtain ⟨_, hi⟩ := pow_spread hx hxy hy (2 * n)
-    have hh : 0 ≤ y - x := by constructive_linarith
-    have hhh : 0 ≤ (y - x) * (y - x) := yield_product_keeps_sign_above_zero .weak hh hh
-    -- the new term's error d = gt y n − gt x n − x²ⁿ (y − x) is in [0, (y²ⁿ − x²ⁿ)(y − x)] ⊂ [0, (2n + 1)(y − x)²]
-    have hd2 : y ^ (2 * n) * (y - x) - x ^ (2 * n) * (y - x) ≤ (2 * (n : α) + 1) * ((y - x) * (y - x)) := by
-      have := yield_product_monotone_in_one_input .weak .first (show y ^ (2 * n) - x ^ (2 * n) ≤
-        (2 * (n : α) + 1) * (y - x) by
-          have := yield_product_monotone_in_one_input .weak .first (show ((2 * n : Nat) : α) ≤ 2 * (n : α) + 1 by
-            rw [Lean.Grind.Semiring.natCast_mul, show ((2 : Nat) : α) = 2 from (Semiring.ofNat_eq_natCast 2).symm]; constructive_linarith) hh
-          simp only [ProductInput.withFactor, Strictness.bound] at this; constructive_linarith) hh
-      simp only [ProductInput.withFactor, Strictness.bound] at this; constructive_linarith
-    obtain ⟨s1, s2⟩ := signed_within (D := (2 * (n : α) + 1) * ((y - x) * (y - x))) n
-      (d := gt y n - gt x n - x ^ (2 * n) * (y - x)) (by constructive_linarith) (by constructive_linarith)
-    simp only [greg, geoAlt]
-    have e : (((n : α) + 1) * ((n : α) + 1)) * (y - x) * (y - x) =
-        ((n : α) * (n : α)) * (y - x) * (y - x) + (2 * (n : α) + 1) * ((y - x) * (y - x)) := by constructive_linarith
-    have e2 : greg y n + (-1) ^ n * gt y n - (greg x n + (-1) ^ n * gt x n) -
-        (geoAlt x n + (-1) ^ n * x ^ (2 * n)) * (y - x) = (greg y n - greg x n - geoAlt x n * (y - x)) +
-          ((-1 : α)) ^ n * (gt y n - gt x n - x ^ (2 * n) * (y - x)) := by constructive_linarith
-    rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one, e2, e]
-    constructor <;> constructive_linarith
+  have hh : 0 ≤ y - x := by constructive_linarith
+  refine And.symm (CircleOp.E.within_of_start_within_of_steps_within (fun n => greg y n - greg x n - geoAlt x n * (y - x))
+    (fun n => (n : α) * (n : α) * (y - x) * (y - x)) n
+    (by simp only [greg, geoAlt]; rw [Lean.Grind.Semiring.natCast_zero]; constructor <;> constructive_linarith) fun n _ => ?_)
+  obtain ⟨g1, g2⟩ := gt_step_between hx hxy n
+  obtain ⟨_, hi⟩ := pow_spread hx hxy hy (2 * n)
+  have hhh : 0 ≤ (y - x) * (y - x) := yield_product_keeps_sign_above_zero .weak hh hh
+  -- the new term's error d = gt y n − gt x n − x²ⁿ (y − x) is in [0, (y²ⁿ − x²ⁿ)(y − x)] ⊂ [0, (2n + 1)(y − x)²]
+  have hd2 : y ^ (2 * n) * (y - x) - x ^ (2 * n) * (y - x) ≤ (2 * (n : α) + 1) * ((y - x) * (y - x)) := by
+    have := yield_product_monotone_in_one_input .weak .first (show y ^ (2 * n) - x ^ (2 * n) ≤
+      (2 * (n : α) + 1) * (y - x) by
+        have := yield_product_monotone_in_one_input .weak .first (show ((2 * n : Nat) : α) ≤ 2 * (n : α) + 1 by
+          rw [Lean.Grind.Semiring.natCast_mul, show ((2 : Nat) : α) = 2 from (Semiring.ofNat_eq_natCast 2).symm]; constructive_linarith) hh
+        simp only [ProductInput.withFactor, Strictness.bound] at this; constructive_linarith) hh
+    simp only [ProductInput.withFactor, Strictness.bound] at this; constructive_linarith
+  obtain ⟨s1, s2⟩ := signed_within (D := (2 * (n : α) + 1) * ((y - x) * (y - x))) n
+    (d := gt y n - gt x n - x ^ (2 * n) * (y - x)) (by constructive_linarith) (by constructive_linarith)
+  simp only [greg, geoAlt]
+  rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one]
+  constructor <;> constructive_linarith
 
 /-- **The area under Gregory's polynomial** from 0 to x (x ≤ 1) is Gregory's partial sum. -/
 theorem area_under_geoAlt {x : α} (h0 : 0 ≤ x) (h1 : x ≤ 1) (n : Nat) :
