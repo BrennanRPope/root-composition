@@ -1,0 +1,10 @@
+PASS compacting a log changes no layer aggregate, on dials 0, 1, -1, 2 and one half  (60 logs, 39 of them made shorter, words of up to 4 letters)
+PASS entries are only taken out, never moved or changed; compacting twice is compacting once; compact the old part, keep appending, and nothing differs  (3000 pairs of logs)
+PASS logs with the same layer aggregates have the same net count of steps  (every log of up to 4 entries from 3 steps on one line, 129 sets of totals)
+PASS a log of steps taken is already as short as any log with its totals  (same logs)
+PASS with no three tips on a line, start counted, two logs have the same totals exactly when they compact to the same log  (every log of up to 4 entries from 3 steps, 937 sets of totals)
+PASS with three tips on a line a compacted log need not be the shortest: a, undo b, c, undo a has the totals of c, undo b
+PASS one partition's layer aggregates are the whole log's, read at words in its own directions  (60 logs of 6 entries in two partitions, five dials)
+PASS what tells two mergings of the partitions apart is only at words that mix their directions
+PASS a snapshot's totals composed with those of the later entries give the whole log's; the undo of the earlier snapshot leaves the window  (60 pairs of logs, five dials)
+9 checks passed

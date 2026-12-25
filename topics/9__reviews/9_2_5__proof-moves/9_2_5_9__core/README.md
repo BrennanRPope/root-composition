@@ -159,7 +159,8 @@ whatever the layer aggregates left out is what an integral leaves open. [Page
 9.2.5.9.1.5](9_2_5_9_1__area/9_2_5_9_1_5__full-structure/README.md) keeps every piece a chain builds, so that the aggregate and the
 layer aggregates are both sums over the same pieces. [Page
 9.2.5.9.1.6](9_2_5_9_1__area/9_2_5_9_1_6__undone-steps/README.md) lets steps be undone, and finds the one further thing layer aggregates
-then loses. [Page 9.2.5.9.1.7](9_2_5_9_1__area/9_2_5_9_1_7__steady-curves/README.md) asks the same for curves.
+then loses. [Page 9.2.5.9.1.7](9_2_5_9_1__area/9_2_5_9_1_7__steady-curves/README.md) asks the same for curves, and
+[page 9.2.5.9.1.8](9_2_5_9_1__area/9_2_5_9_1_8__log-functions/README.md) uses the cancelling part of it to shorten a log and keep every total.
 
 ## What didn't fit, or didn't get better
 

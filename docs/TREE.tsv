@@ -172,6 +172,7 @@ code	status	path	title	also_at	fit
 4.1.3	S	topics/4__gravity/4_1_3__precession	Precession through the circle operation (Nov 25, 2026)	3.2	
 4.1.4	S	topics/4__gravity/4_1_4__derivative-rungs	Does each derivative rung (velocity, acceleration, jerk, ...) climb one hyperoperation under a boost? (Dec 1, 2026)	0.2	
 4.1.5	S	topics/4__gravity/4_1_5__speed-ruler	The speed ruler: from a clock and a ruler read as one value (Dec 6, 2026)	0.4.4.1	
+4.1.6	W	topics/4__gravity/4_1_6__causal-order	Special relativity from which event happened before which, in the words of distributed systems (Dec 24, 2026)	4.4.24	
 4.2.1	S	topics/4__gravity/4_2_1__general-relativity	General relativity through the circle operation (Nov 25, 2026)		
 4.2.2	S	topics/4__gravity/4_2_2__gr-bridges	Curved space from the circle operation: four bridges to Einstein		
 4.2.3	O	topics/4__gravity/4_2_3__curved-space	Curved space from the theory: counting and the river		
@@ -601,6 +602,7 @@ code	status	path	title	also_at	fit
 9.2.5.9.1.5	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_5__full-structure	The full structure a chain builds: every length, rectangle and box kept as its own piece, a snapshot of it at any step of the log, with the aggregate and the layer aggregates as sums over pieces; how a join comes apart, and a curve's structure at every cut		
 9.2.5.9.1.6	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_6__undone-steps	What layer aggregates forget when steps can be undone: steps of nothing, a step against its own undo, and trading the outer two of three steps whose tips share a line, and nothing else		
 9.2.5.9.1.7	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_7__steady-curves	What layer aggregates forget about a curve: once steps are taken in two strides they can tell which of two steps swapped around an undone one came first, a curve that never stops and turns gently is never read as rest, and it loses only its clock and its starting point (all in Lean; with corners, by hand)		
+9.2.5.9.1.8	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_8__log-functions	The functions of an event log beside the library's own: all there but compaction, which cancels a step standing next to its own undo, keeps every total and the order, and is the shortest possible when no three tips share a line		
 9.3.1	O	topics/9__reviews/9_3_1__known-vs-new	already known vs new here, a running tally (Nov 28): 65 known, 31 new here, 31 unsure (127 items). What		
 9.3.2	O	topics/9__reviews/9_3_2__closed-leads-revisit	Closed leads, re-judged with the fuller theory		
 9.3.3	O	topics/9__reviews/9_3_3__closed-leads-fresh-look	Closed leads, looked at fresh from our own tools		
