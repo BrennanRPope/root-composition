@@ -284,7 +284,8 @@ theorem seen_values_kept_by_a_meeting_stay_within_two (seenA seenB : σ → Bool
 
 /-- **Chosen at the meeting is order free, with no cap.** If neither side has a value before the records meet, one rule
 for the pair can write both values from the two settings. The order of the settings plays no part, and the sum can
-reach 4. So this way out needs a "no value yet" on each side, and 2√2 must come from the rule. -/
+reach 4. So this way out needs a "no value yet" on each side, and 2√2 must come from the rule.
+What the statement proves is that some rule for the pair scores 4; that no order enters is in its type, which has none. -/
 theorem chosen_at_the_meeting_is_order_free :
     ∃ meet : Bool → Bool → Bool × Bool, chshOf meet = 4 :=
   ⟨fun a b => (false, a && b), by decide⟩
@@ -303,8 +304,9 @@ theorem above_two_reads_the_far_setting (w : Writer σ) (start : σ)
   rw [e]
   exact chshFixed_pm _
 
-/-- Values coming in from outside at each place (births) don't help on their own: a birth value for A's reading and one
-for B's are more of what the run starts from, so the count above holds for them too. -/
+/-- Values drawn beforehand at each place (births) don't help on their own: a birth value for A's reading and one for B's are
+more of what the run starts from, so the count above holds for them too. One joint draw for both readings, made when they are
+read, is not covered. -/
 theorem births_at_each_place_change_nothing {β : Type} (w : Writer (σ × β × β)) (runs : List (σ × β × β)) (p q : Int)
     (hq : 0 ≤ q) (h : p * (runs.length : Int) ≤ q * totalSum w runs) :
     (p - 2 * q) * (runs.length : Int) ≤ 2 * q * totalChanges w runs :=

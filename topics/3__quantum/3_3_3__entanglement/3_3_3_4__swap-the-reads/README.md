@@ -11,8 +11,8 @@
 different speeds disagree about which reading came first. **So write one log twice from the same start, once with A's
 reading first and once with B's. The odds come out the same. The values can't, in every run: a log that fixes each value
 from what is already written, and scores past Bell's 2, must change some of them. At the quantum score at least 10.4% of
-the values change, averaged over the four setting pairs. So a deterministic append-only log carries a real order of
-writing that nobody can read.** The first half is known physics; the count is ours, as far as we found.
+the values change, averaged over the four setting pairs. So a deterministic append-only log that gives each reading one value when it
+is written, and whose start doesn't foretell the settings, carries a real order of writing that nobody can read.** The first half is known physics; the count is ours, as far as we found.
 
 Checked: 11 checks, exact ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt)). Lean, free of choice and of
 real numbers: [`Lean_3_3_3_4__SwapTheReads.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4__SwapTheReads.lean).
@@ -51,9 +51,10 @@ about 10.4%.
 
 ![Least share of values changed by the swap against the score: zero up to 2, then a straight line reaching 10.4% at 2√2 and 25% at 4. The simplest hidden-order log sits higher, at 32%.](figures/sr2_least_changes.png)
 
-**5. The count can't be improved.** Forty runs, written out in Lean, reach 14/5 with exactly one value in ten changed, the
+**5. The count can't be improved.** Forty runs, written out in Lean, meet it exactly at 14/5, with one value in ten changed, the
 same table of answers both ways and no signal (`forty_runs_reach`, `forty_runs_changes`, `forty_runs_same_table`,
-`forty_runs_no_signal`). The simplest log with the full half-turn odds changes about a third. A log this free could also
+`forty_runs_no_signal`). Every other score up to 4 is met too, by mixing: runs that always win score 4 and change one value in four, runs that never change score 2, and a mix of the two
+stays on the line (on paper, not in Lean). The simplest log with the full half-turn odds changes about a third. A log this free could also
 score 4, so 2√2 is not a gift of the order: it comes from the half-turn rule (C72).
 
 ## What the argument uses
@@ -85,11 +86,19 @@ stop at 2. So the strand needs one of these four:
 | Way out | Passes the swap? | What it keeps | What it costs |
 |---|---|---|---|
 | **A hidden order.** The log writes one end first, and nothing shows which | odds yes, values no | one value per reading, no chance, append-only, the strand | happened-before is no longer the only real order. The hidden one must cover every pair at once, and the earlier log must stay unreadable |
-| **One entry for the pair.** Both settings and both values are written together | yes, nothing to swap | no chance, no hidden order, the strand | until the far end is read, the first reader has no value |
-| **Settings already in the log** | yes | one value per reading, no hidden order | every later choice is foretold: at least 0.046 bits (4.4.26.1), where the log's typical start gives 0 |
-| **Values from outside,** like the births on [4.4.27](../../../4__gravity/4_4__time-study/4_4_27__random-cells/README.md) | odds yes | one value per reading, no hidden order | the log no longer decides everything, and the two values must arrive as one birth in two far places |
+| **One entry for the pair.** Both settings and both values are written together | yes, nothing to swap | no chance, no hidden order, the strand | until the far end is read, the first reader has no value; and pairs that loop may have no answer, or two |
+| **Settings already in the log** | yes | one value per reading, no hidden order | the pair's hidden start must be matched to the later choices: 0.046 bits at least, for evenly used settings (Hall 2011; a numerical minimum on 4.4.26.1), where the log's typical start gives 0 |
+| **Values from outside,** like the births on [4.4.27](../../../4__gravity/4_4__time-study/4_4_27__random-cells/README.md) | the question falls away: a run with chance in it can't be run again | one value per reading, no hidden order | the log no longer decides everything, and the two values must arrive as one birth in two far places |
 
-**The hidden order, priced.** An append-only log already has an order of writing, so nothing is added. Three things follow.
+Four more accounts are not on the list, and why:
+
+- **All at once, or backwards in time.** A value that depends on a setting still to come. An append-only log rules it out by what it is. It is the mirror of "settings already in the log".
+- **Many entries.** Every result is written. It is the one known way to keep determinism, locality and no hidden order together; this log writes one.
+- **One log for each place.** Closed by core result 2.15, as under "One entry, priced", unless values stay open or come from outside.
+- **A hidden influence with a finite speed.** Not the same as an order, which has no speed. It would show ([4.4.26.1](../../../4__gravity/4_4__time-study/4_4_26__writer-signatures/4_4_26_1__hidden-order-bell/README.md), H1; Bancal and others 2012).
+
+**The hidden order, priced.** An append-only log already has an order of writing. Until now that order could be read as bookkeeping (4.4.21, 4.4.24). Here it
+becomes part of the physics, and that is the addition. Three things follow.
 *First,* every observer still agrees on happened-before, and it is still the only order anyone can read; but it stops being
 the only order there is. *Second,* the order can't be picked pair by pair. Two pairs shared by the same two places can be
 given orders that loop with happened-before (picture below), so one order has to run through the whole log. That is a
@@ -106,14 +115,17 @@ theory rules on itself: the first reader must have *no value yet*, not a value t
 sides' records are made long before light could join them. Salart and colleagues (2008) let each click move a small mirror
 within about 7 microseconds, at stations 18 km apart (60 microseconds for light), and the pair still passed 2. So "not
 yet" would have to mean after that. If instead the entry counts as written when the first end is read, it holds a setting
-nobody has chosen, and happened-before no longer orders entries.
+nobody has chosen, and happened-before no longer orders entries. A second price is on [3.3.3.4.2](3_3_3_4_2__pairs-in-a-square/README.md): two pairs that loop.
+In the check below, "one entry" is the same rule as the hidden order with A first. The two differ in what exists when, not in the rule.
 
 **Values from outside, priced.** One birth value for each reading doesn't help: they are more of what the run starts from,
 and the count holds with them included (`births_at_each_place_change_nothing`). The two values must come in together.
 
-**Which is cheapest?** The hidden order: it keeps one value per reading, no chance and an append-only log, and adds no
-rule. The project builds on this one (Dec 25, 2026, [DECISIONS.md](../../../../docs/DECISIONS.md)); no axiom changes. What it
-leads to is on [3.3.3.4.1](3_3_3_4_1__write-order/README.md): the order can be the log's own, and only one bit for each pair has to stay unread.
+**Which one?** The hidden order: it keeps one value per reading and an append-only log, and moves all chance to the start. It needs a writer that can use a far
+entry, starts that are spread evenly and can't be read, and an order that never loops. For a log of pairs that order is only one direction for each strand ([3.3.3.4.2](3_3_3_4_2__pairs-in-a-square/README.md)). Real chance would need fewer of these, and no experiment tells the two apart while the start is even.
+So this is a choice to hold determinism as a principle, not a finding that it is cheaper. The project builds on this one (Dec 25, 2026, [DECISIONS.md](../../../../docs/DECISIONS.md)); no axiom changes. What it
+leads to is on [3.3.3.4.1](3_3_3_4_1__write-order/README.md): for a log with a beginning an order can be read off the log itself (more than one), and for an even pair one unread bit is enough to stop
+signalling. The rest of the pair's start must stay unread too, or a reader could sort the runs into groups that beat the quantum score.
 
 **What it changes elsewhere.** On [4.4.21](../../../4__gravity/4_4__time-study/4_4_21__written-edge/README.md) and
 [4.4.24](../../../4__gravity/4_4__time-study/4_4_24__down-set-growth/README.md) the order in which unrelated events are born can't be seen
@@ -175,7 +187,13 @@ print(table([judge(Step("my step", starts, a_then_b, b_then_a)), untested("a gri
 - D. Salart et al., "Spacelike separation in a Bell test assuming gravitationally induced collapses", [arXiv:0803.2425](https://arxiv.org/abs/0803.2425) (2008).
 - J. Maldacena and L. Susskind, "Cool horizons for entangled black holes", [arXiv:1306.0533](https://arxiv.org/abs/1306.0533) (2013).
 - M. Genovese, "Can quantum non-locality be connected to extra-dimensions?", [arXiv:2211.02884](https://arxiv.org/abs/2211.02884) (2022).
-- J.-D. Bancal et al., Nature Physics 8 (2012) 867; M. J. W. Hall, Phys. Rev. Lett. 105 (2010) 250404.
+- J.-D. Bancal et al., Nature Physics 8 (2012) 867; M. J. W. Hall, Phys. Rev. A 84 (2011) 022102, [arXiv:1102.4467](https://arxiv.org/abs/1102.4467)
+  (the 0.046 bits), after Phys. Rev. Lett. 105 (2010) 250404.
+
+## Corrected
+
+Dec 25, 2026, after a review: the headline names all its conditions; the hidden order is an addition and has three needs; one entry can fail on a loop; the source of the 0.046 bits; real chance
+dissolves the swap test and doesn't half-pass it; what must stay unread; four accounts left off the list.
 
 ## Files
 
