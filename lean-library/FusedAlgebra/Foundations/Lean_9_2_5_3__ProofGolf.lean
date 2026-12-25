@@ -50,7 +50,7 @@ theorem link_stretch_dvd_aggregate_stretch (k : R) (l : List R) (a : R) (h : a �
     ∃ c, 1 + k * (chain k l).aggregate = (1 + k * a) * c := by
   obtain ⟨before, after, rfl⟩ := List.append_of_mem h
   refine ⟨(1 + k * (chain k before).aggregate) * (1 + k * (chain k after).aggregate), ?_⟩
-  rw [Moves.Borrowed.fold_append, aggregate_cons, circK_lift, circK_lift]; constructive_ring
+  rw [Moves.Borrowed.aggregate_append, aggregate_cons, circK_lift, circK_lift]; constructive_ring
 
 end Semiring
 

@@ -48,8 +48,8 @@ theorem circ_needs_add_and_mul (a b : R) : circ a b = (a + b) + a * b := rfl
 
 /-! ### 2. Zoom keeps the sign of the discriminant -/
 
-theorem zoom_num (k lam a b : R) : circK k (lam * a) (lam * b) = lam * circK (lam * k) a b := by
-  unfold circK; constructive_ring
+theorem zoom_num (k lam a b : R) : circK k (lam * a) (lam * b) = lam * circK (lam * k) a b :=
+  (circK_rescale (lam * k) k lam a b (by constructive_ring)).symm
 
 theorem zoom_den (d lam a b : R) : 1 - d * (lam * a) * (lam * b) = 1 - (lam * lam * d) * a * b := by
   constructive_ring
@@ -60,8 +60,8 @@ theorem zoom_disc (k d lam : R) : disc (lam * k) (lam * lam * d) = (lam * lam) *
 /-! ### 3. Turning by i: two walls ↔ no wall, the border stays put -/
 
 theorem turn_num (i k a b : R) :
-    circK k (i * a) (i * b) = i * circK (i * k) a b := by
-  unfold circK; constructive_ring
+    circK k (i * a) (i * b) = i * circK (i * k) a b :=
+  (circK_rescale (i * k) k i a b (by constructive_ring)).symm
 
 theorem turn_den (i d a b : R) (hi : i * i = -1) :
     1 - d * (i * a) * (i * b) = 1 - (-d) * a * b := by

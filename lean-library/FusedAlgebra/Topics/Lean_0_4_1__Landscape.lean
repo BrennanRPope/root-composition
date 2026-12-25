@@ -73,7 +73,7 @@ theorem lens_factor_u (u v a b : Int) :
 
 theorem lens_factor_v (u v a b : Int) :
     den (u * v) a b - v * num (-(u + v)) a b = (1 - v * a) * (1 - v * b) := by
-  unfold num den circK; constructive_ring
+  rw [Int.mul_comm u v, Int.add_comm u v]; exact lens_factor_u v u a b
 
 /-- the circle operation is the point u = −1, v = 0: walls at −1 and at infinity -/
 theorem multadd_point (a b : Int) : num (-((-1) + 0)) a b = circ a b ∧ den ((-1) * 0) a b = 1 := by
@@ -93,14 +93,14 @@ theorem parabola_additive (u a b : Int) :
   unfold num circK; constructive_ring
 
 theorem parabola_den (u a b : Int) :
-    den (u * u) a b - u * num (-(u + u)) a b = (1 - u * a) * (1 - u * b) := by
-  unfold num den circK; constructive_ring
+    den (u * u) a b - u * num (-(u + u)) a b = (1 - u * a) * (1 - u * b) :=
+  lens_factor_u u u a b
 
 /-! ### 4. Units -/
 
 /-- rescaling by λ moves a point along a parabola through the origin: (p, q) ↦ (λ p, λ² q) -/
-theorem units_num (p lam a b : Int) : num p (lam * a) (lam * b) = lam * num (lam * p) a b := by
-  unfold num circK; constructive_ring
+theorem units_num (p lam a b : Int) : num p (lam * a) (lam * b) = lam * num (lam * p) a b :=
+  (circK_rescale (lam * p) p lam a b (Int.mul_comm p lam)).symm
 theorem units_den (q lam a b : Int) : den q (lam * a) (lam * b) = den (lam * lam * q) a b := by
   unfold den; constructive_ring
 

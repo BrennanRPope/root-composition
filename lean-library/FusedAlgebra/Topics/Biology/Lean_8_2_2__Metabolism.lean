@@ -29,7 +29,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 -- LIBRARY: star_def was an exact twin of ShapeDependencies.circ_needs_add_and_mul and is removed.
 
-theorem circK_comm' (k a b : R) : circK k a b = circK k b a := by unfold circK; constructive_ring
+theorem circK_comm' (k a b : R) : circK k a b = circK k b a := CircleOp.circK_comm k a b
 
 /-! ## 1. Two-substrate rate laws, written in reduced concentrations u = K/S -/
 
@@ -69,12 +69,12 @@ theorem monod_additive (u₁ u₂ : R) : (1 + u₁) + (1 + u₂) - 1 = 1 + circK
   unfold circK; constructive_ring
 
 /-- The shortfall from full growth, 1 − θ₁θ₂, is the "or" of the two shortfalls. -/
-theorem limitation_or (θ₁ θ₂ : R) : 1 - θ₁ * θ₂ = circK (-1) (1 - θ₁) (1 - θ₂) := by
-  unfold circK; constructive_ring
+theorem limitation_or (θ₁ θ₂ : R) : 1 - θ₁ * θ₂ = circK (-1) (1 - θ₁) (1 - θ₂) :=
+  (circK_neg_one_one_sub θ₁ θ₂).symm
 
 theorem limitation_or_three (θ₁ θ₂ θ₃ : R) :
     1 - θ₁ * θ₂ * θ₃ = circK (-1) (circK (-1) (1 - θ₁) (1 - θ₂)) (1 - θ₃) := by
-  unfold circK; constructive_ring
+  rw [circK_neg_one_one_sub, circK_neg_one_one_sub]
 
 /-- n identical limiting steps: the joint shortfall is a weighted power at dial −1. -/
 theorem limitation_pow (x : R) (n : Nat) : 1 - (1 - x) ^ n = wpow (-1) x n := by

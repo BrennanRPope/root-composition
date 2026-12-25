@@ -23,6 +23,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 
 namespace GRBridges
 open CircleOp
@@ -40,7 +41,7 @@ theorem forward_part_circ (b1 b2 : Moves.Fraction) : (1 + b1 * b2) + (b1 + b2) =
 /-- The backward light-cone part is 1 + ((−β₁) ◯ (−β₂)). -/
 theorem backward_part_circ (b1 b2 : Moves.Fraction) :
     (1 + b1 * b2) - (b1 + b2) = 1 + ((-b1) ◯ (-b2)) := by
-  unfold circ; constructive_ring
+  rw [← forward_part_circ]; constructive_ring
 
 /-- The norm (1 + βσ)(1 − βσ) = 1 − β²: zero exactly at β = ±1, the wall (light speed). -/
 theorem boost_norm (b : Moves.Fraction) : (1 + b) * (1 - b) = 1 - b * b := by constructive_ring
@@ -99,7 +100,7 @@ theorem isotropic_einstein (n : Moves.Fraction) : (n - 1) - n * (n - 1) / 2 = -(
 /-! ## 4. Jacobson's area bookkeeping -/
 
 /-- Bundle area from two transverse stretches. -/
-theorem bundle_area (a b : Moves.Fraction) : (1 + a) * (1 + b) = 1 + (a ◯ b) := by unfold circ; constructive_ring
+theorem bundle_area (a b : Moves.Fraction) : (1 + a) * (1 + b) = 1 + (a ◯ b) := (circ_lift a b).symm
 
 /-- Straight rays (a = αλ, b = βλ): the second difference of the area is the cross term 2αβ. -/
 theorem flat_focusing (α β l : Moves.Fraction) :
@@ -117,7 +118,9 @@ theorem focusing_cross (t1 t2 : Moves.Fraction) : (t1 + t2)^2 - (t1^2 + t2^2) = 
 /-- The three-way circle operation = sum + pairwise layer (e2) + triple layer. -/
 theorem three_way_layers (a b c : Moves.Fraction) :
     a ◯ (b ◯ c) = (a + b + c) + (a*b + b*c + c*a) + a*b*c := by
-  unfold circ; constructive_ring
+  rw [← circ_assoc]
+  simp only [← circK_one]
+  rw [circK_assoc, ← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]; constructive_ring
 
 /-- e2 from traces: (tr K)² − tr K² = 2 e2. -/
 theorem e2_from_traces (a b c : Moves.Fraction) : (a + b + c)^2 - (a^2 + b^2 + c^2) = 2 * (a*b + b*c + c*a) := by constructive_ring

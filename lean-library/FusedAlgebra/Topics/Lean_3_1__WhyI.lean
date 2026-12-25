@@ -1,6 +1,6 @@
 /-
   Fused Hyperoperation Algebra: why quantum mechanics needs i (topics/3__quantum/3_1__why-i).
-  Core Lean 4 only (no mathlib), no `sorry`, no imports.
+  Core Lean 4 only (no mathlib), no `sorry`.
   Library path: FusedAlgebra/Topics/Lean_3_1__WhyI.lean (compiled, 21 theorems, standard axioms only).
 
   Everything here is a small integer identity behind a picture on the page:
@@ -14,6 +14,7 @@
      accumulated twist (sum of pairwise wedges) is its shoelace area (three steps; check P8).
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace WhyI
 
@@ -43,8 +44,8 @@ theorem dial_line_closed (k a b : Int) :
   constructive_arith
 
 /-- ... and the shift part of the composite is the circle operation. -/
-theorem dial_line_circ (k a b : Int) : (1 + k * a) * b + a = a + b + k * a * b := by
-  constructive_arith
+theorem dial_line_circ (k a b : Int) : (1 + k * a) * b + a = a + b + k * a * b :=
+  (Moves.compose_apply k a b).symm
 
 /-! ## 3. Twist plus length gives a quarter turn J with J² = −1 -/
 
@@ -106,13 +107,14 @@ theorem comm_square_negative (p q r s t w : Int) :
 
 /-! ## 6. Path integrals: whole-chain composition and the area a path sweeps -/
 
-theorem chain_two (k a b : Int) : 1 + k * (a + b + k * a * b) = (1 + k * a) * (1 + k * b) := by
-  constructive_arith
+theorem chain_two (k a b : Int) : 1 + k * (a + b + k * a * b) = (1 + k * a) * (1 + k * b) :=
+  CircleOp.circK_lift k a b
 
 theorem chain_three (k a b c : Int) :
     1 + k * (c + (b + a + k * b * a) + k * c * (b + a + k * b * a))
       = (1 + k * c) * (1 + k * b) * (1 + k * a) := by
-  constructive_arith
+  refine (CircleOp.circK_lift k c (b + a + k * b * a)).trans ?_
+  rw [show 1 + k * (b + a + k * b * a) = (1 + k * b) * (1 + k * a) from CircleOp.circK_lift k b a]; constructive_ring
 
 /-- k = −1 is survival analysis: the chance of the event over two periods is 1 − (1 − h₁)(1 − h₂). -/
 theorem survival_two (h₁ h₂ : Int) : h₁ + h₂ + (-1) * h₁ * h₂ = 1 - (1 - h₁) * (1 - h₂) := by

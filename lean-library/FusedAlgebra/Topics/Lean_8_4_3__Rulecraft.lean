@@ -116,7 +116,9 @@ variable {K : Type} [Field K]
 
 /-- Losing n parts of n+1 needs a gain of n: 90% lost (n = 9) needs +900%. -/
 theorem recovery (n : K) (h : n + 1 ≠ 0) : circ (-(n / (n + 1))) n = 0 := by
-  unfold circ; constructive_arith
+  have h' : 1 + n ≠ 0 := by rw [Lean.Grind.Semiring.add_comm]; exact h
+  rw [show -(n / (n + 1)) = circInv n by unfold circInv; constructive_arith]
+  exact circInv_circ n h'
 
 end Field
 

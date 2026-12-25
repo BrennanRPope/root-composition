@@ -60,7 +60,7 @@ end General
 /-! ## C. On dial k: the turn multiplies the slope -/
 def circK (k a b : Int) : Int := a + b + k * a * b
 
-theorem circK_zero (k v : Int) : circK k v 0 = v := by simp [circK]
+theorem circK_zero (k v : Int) : circK k v 0 = v := CircleOp.circK_zero k v
 
 theorem dial_rezero_slope (k : Int) (T : Int → Int) (h : ∀ c v, T (circK k c v) = circK k c (T v))
     (v : Int) : 1 + k * T v = (1 + k * v) * (1 + k * T 0) := by

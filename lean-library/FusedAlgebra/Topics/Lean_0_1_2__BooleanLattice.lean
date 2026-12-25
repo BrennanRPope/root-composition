@@ -12,6 +12,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 
 namespace BooleanLattice
 open CircleOp
@@ -25,15 +26,17 @@ theorem chain4_corners (k a b c d : R) :
     circK k (circK k (circK k a b) c) d =
       (a + b + c + d) + k * (a*b + a*c + a*d + b*c + b*d + c*d)
         + k * k * (a*b*c + a*b*d + a*c*d + b*c*d) + k * k * k * (a*b*c*d) := by
-  unfold circK; constructive_ring
+  rw [show circK k (circK k (circK k a b) c) d = (chain k [a, b, c, d]).aggregate by
+    simp only [aggregate_cons, aggregate_nil, circK_zero, circK_assoc],
+    Moves.Borrowed.yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials]
+  simp only [List.length_cons, List.length_nil, Moves.Borrowed.layers, Moves.Borrowed.esymm]
+  constructive_ring
 
 /-- k = −1 is inclusion–exclusion: the chance that at least one of three
     independent events happens. -/
 theorem incl_excl3 (p q r : R) :
     circK (-1) (circK (-1) p q) r = 1 - (1 - p) * (1 - q) * (1 - r) := by
-  -- In moves (9.2.5): read the whole thing as a slope on dial −1, then carry the lift through the chain.
-  rw [← Moves.unstretch_neg_one (circK (-1) (circK (-1) p q) r)]   -- read: the element is 1 − its slope
-  view_as_composed_affine_maps [Moves.slope_view_as_affine_map_neg_one]                               -- carry: slopes multiply, each is 1 − x
+  rw [circK_either, one_sub_circK_neg_one]
 
 /-- The plane's law (x + y + k·xy)/(1 − d·xy) with k = α + β and d = αβ turns into
     multiplication under x ↦ (1 + αx)/(1 + βx). Stated cross-multiplied, so it

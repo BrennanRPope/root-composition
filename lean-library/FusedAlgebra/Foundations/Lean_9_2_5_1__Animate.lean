@@ -60,7 +60,7 @@ theorem slide_by_stretch (k a b : R) : circK k a b = b + a * (1 + k * b) := by
     part-by-part product `Pi.mul_apply`; uniform scaling is `Pi.smul_apply`. -/
 theorem view_as_scaled {ι : Type} (k k' s a b : ι → R) (h : ∀ i, k' i * s i = k i) :
     (fun i => s i * circK (k i) (a i) (b i)) = fun i => circK (k' i) (s i * a i) (s i * b i) := by
-  funext i; unfold circK; rw [← h i]; constructive_ring
+  funext i; exact circK_rescale (k i) (k' i) (s i) (a i) (b i) (h i)
 
 /-- **view as scaled**, uniform setting: the same number c in every direction. -/
 theorem view_as_scaled_uniform {ι : Type} (k k' a b : ι → R) (c : R) (h : ∀ i, k' i * c = k i) :
@@ -69,7 +69,7 @@ theorem view_as_scaled_uniform {ι : Type} (k k' a b : ι → R) (c : R) (h : �
 
 /-- **view as scaled**, zoom setting (the earlier one-number statement): one part, scale s, dial k to k′ with k′·s = k. -/
 theorem view_as_scaled_one_number (k k' s a b : R) (h : k' * s = k) : s * circK k a b = circK k' (s * a) (s * b) :=
-  congrFun (view_as_scaled (ι := Unit) (fun _ => k) (fun _ => k') (fun _ => s) (fun _ => a) (fun _ => b) (fun _ => h)) ()
+  circK_rescale k k' s a b h
 
 end Slide
 

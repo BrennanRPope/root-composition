@@ -111,7 +111,7 @@ variable {R : Type} [CommSemiring R]
     - a map through a chain (`map_aggregate`): the affine map of an aggregate is the composition of the links' affine maps
       (`Moves.Borrowed.fuse`), its slope is the product of the links' slopes
       (`Moves.Borrowed.stretch_aggregate`);
-    - a kept property (`Moves.Borrowed.guard_fold`): a slope above zero, off the wall, a chance staying in [0, 1];
+    - a kept property (`Moves.Borrowed.guard_aggregate`): a slope above zero, off the wall, a chance staying in [0, 1];
     - a test (`Moves.Veneer.probe`): the aggregate lands on the wall exactly when a link does (yield zero product property
       of aggregate);
     - a bound (yield aggregate bound by stepwise bound; a size bound, `Moves.Shortcuts.aggregate_bound_by_links`).
@@ -135,9 +135,9 @@ theorem map_aggregate {k : R} {S : Type} {op' : S → S → S} {e' : S} (f : R �
 
 theorem Borrowed.zero_compose (k a : R) : circK k 0 a = a := (circK_comm k 0 a).trans (circK_zero k a)
 
-/-- **fold**: the aggregate of two joined lists is the composition of their aggregates: cut a chain anywhere. The brackets half of
+/-- **append**: the aggregate of two joined lists is the composition of their aggregates: cut a chain anywhere. The brackets half of
     yield aggregate equal by regrouped composition, read off the general `foldr_append_of_assoc`. -/
-theorem Borrowed.fold_append (k : R) (l l' : List R) : (chain k (l ++ l')).aggregate = circK k (chain k l).aggregate (chain k l').aggregate :=
+theorem Borrowed.aggregate_append (k : R) (l l' : List R) : (chain k (l ++ l')).aggregate = circK k (chain k l).aggregate (chain k l').aggregate :=
   foldr_append_of_assoc (circK k) 0 (circK_assoc k) (Borrowed.zero_compose k) l l'
 
 /-- An aggregate does not see order: any reshuffle of the links has the same one (dial k). The order half of yield aggregate equal by
@@ -147,12 +147,12 @@ theorem LevelSets.aggregate_perm (k : R) {l l' : List R} (h : l.Perm l') : (chai
   foldr_eq_of_perm (circK k) 0 (circK_assoc k) (circK_comm k) h
 
 /-- **aggregateOfList**: a number goes with a list when it is that list's aggregate on dial k. Joining lists goes with
-    composing their aggregates (`Borrowed.fold_append`), so the relation carries nested chains onto one flat chain.
+    composing their aggregates (`Borrowed.aggregate_append`), so the relation carries nested chains onto one flat chain.
     Was: totalOfList (renamed on review, Dec 23, 2026: a total is a sum, and a sum is only the aggregate on dial 0). -/
 def aggregateOfList (k : R) : CompositionCompatibleRelation (circK k) 0 (fun l l' : List R => l ++ l') [] where
   rel r l := r = (chain k l).aggregate
   identity := rfl
-  composition h h' := by rw [h, h', Borrowed.fold_append]
+  composition h h' := by rw [h, h', Borrowed.aggregate_append]
 
 /-- **yield aggregate equal by regrouped composition** (working name: regroup; a flow move).
     Plain words: cut a chain into blocks any way you like, in any order, compose each block, then compose the results: the
@@ -163,8 +163,8 @@ def aggregateOfList (k : R) : CompositionCompatibleRelation (circK k) 0 (fun l l
     blocks with the relation "r is the aggregate of this list" (`aggregateOfList`).
     Shape: draw rings round the links; each ring closes to one link, and the chain of rings has the same
     aggregate.
-    Settings: two blocks, l ++ l' (`Borrowed.fold_append`, `Veneer.cut`, `Veneer.cut_while`); a list of lists
-    (`Veneer.unnest_blocks`, `Veneer.unnest_fold`); one block per level set (yield aggregate equal by levelwise
+    Settings: two blocks, l ++ l' (`Borrowed.aggregate_append`, `Veneer.cut`, `Veneer.cut_while`); a list of lists
+    (`Veneer.unnest_blocks`, `Veneer.unnest_aggregate`); one block per level set (yield aggregate equal by levelwise
     composition); blocks of two, one from each of two chains (`LevelSets.aggregate_map_compose`); one block per link,
     which is plain reordering.
     Standard terms: generalized associativity and commutativity (algebra); `SUM` over a `GROUP BY` subquery (SQL);
@@ -190,7 +190,7 @@ theorem map_append_map_perm_pairs {α β : Type} (f g : α → β) :
     composition. -/
 theorem LevelSets.aggregate_map_compose (k : R) {α : Type} (xs : List α) (f g : α → R) :
     circK k (chain k (xs.map f)).aggregate (chain k (xs.map g)).aggregate = (chain k (xs.map fun x => circK k (f x) (g x))).aggregate := by
-  rw [← Borrowed.fold_append, yield_aggregate_equal_by_regrouped_composition k (map_append_map_perm_pairs f g xs),
+  rw [← Borrowed.aggregate_append, yield_aggregate_equal_by_regrouped_composition k (map_append_map_perm_pairs f g xs),
     List.map_map]
   exact congrArg (fun l => (chain k l).aggregate) (List.map_congr_left fun _ _ => congrArg (circK k _) (circK_zero k _))
 
@@ -220,7 +220,7 @@ theorem yield_end_equal_start_composed_with_aggregate_of_steps (k : R) (d g : Na
     ∀ m, (∀ i, i < m → circK k (d i) (g i) = g (i + 1)) → circK k (chain k ((List.range m).map d)).aggregate (g 0) = g m
   | 0, _ => Borrowed.zero_compose k (g 0)
   | m + 1, h => by
-    rw [List.range_succ, List.map_append, Borrowed.fold_append]
+    rw [List.range_succ, List.map_append, Borrowed.aggregate_append]
     show circK k (circK k (chain k ((List.range m).map d)).aggregate (circK k (d m) 0)) (g 0) = g (m + 1)
     rw [circK_zero, circK_comm k (chain k ((List.range m).map d)).aggregate, circK_assoc,
       yield_end_equal_start_composed_with_aggregate_of_steps k d g m fun i hi => h i (Nat.lt_succ_of_lt hi)]

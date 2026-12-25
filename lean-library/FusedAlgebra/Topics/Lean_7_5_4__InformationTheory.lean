@@ -37,6 +37,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 
 namespace InfoFused
 
@@ -123,21 +124,21 @@ theorem outer_shan (L : Moves.Fraction → Moves.Fraction) (hL : ∀ x y, L (x *
 /-! ## 1. Failure chances: the k = −1 rule -/
 
 /-- Union rule for independent events: P(A or B) = p + q − pq = p ◯[−1] q. -/
-theorem union_rule (p q : Moves.Fraction) : circK (-1) p q = 1 - (1 - p) * (1 - q) := by unfold circK; constructive_ring
+theorem union_rule (p q : Moves.Fraction) : circK (-1) p q = 1 - (1 - p) * (1 - q) := circK_either p q
 
 /-- Survival multiplies (K1 at k = −1). -/
 theorem survival (p q : Moves.Fraction) : 1 - circK (-1) p q = (1 - p) * (1 - q) := by
   have h := circK_lift (-1) p q; constructive_linarith
 
 /-- The k = −1 rule is the circle operation read on the negatives (K3). -/
-theorem union_is_flipped_circ (p q : Moves.Fraction) : circK (-1) p q = -(circ (-p) (-q)) := by
-  unfold circK circ; constructive_ring
+theorem union_is_flipped_circ (p q : Moves.Fraction) : circK (-1) p q = -(circ (-p) (-q)) :=
+  circK_neg_one_mirror p q
 
 /-- Inclusion–exclusion for three independent events falls out of associativity:
     the signed corners of the circle-operation cube. -/
 theorem incl_excl3 (p q r : Moves.Fraction) :
     circK (-1) (circK (-1) p q) r = p + q + r - p*q - p*r - q*r + p*q*r := by
-  unfold circK; constructive_ring
+  rw [circK_assoc, ← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]; constructive_ring
 
 /-- A series system of n parts, each failing with chance p, fails with chance 1 − (1 − p)ⁿ (K2). -/
 theorem series_system (p : Moves.Fraction) (n : Nat) : wpow (-1) p n = 1 - pw (1 - p) n := by
@@ -194,8 +195,8 @@ theorem renyi_additive (L : Moves.Fraction → Moves.Fraction) (hL : ∀ x y, L 
 /-- Landmark q = 2 (k = −1): Gini–Simpson G = 1 − Σp² is the chance two draws differ.
     Collision sums multiply, so G composes by the union rule:
     "the pair differs" = "A differs or B differs". -/
-theorem gini_simpson (QA QB : Moves.Fraction) : 1 - QA * QB = circK (-1) (1 - QA) (1 - QB) := by
-  unfold circK; constructive_ring
+theorem gini_simpson (QA QB : Moves.Fraction) : 1 - QA * QB = circK (-1) (1 - QA) (1 - QB) :=
+  (circK_neg_one_one_sub QA QB).symm
 
 -- `support_count` (Landmark q = 0 (k = 1)): same statement as `ThermoFused.partition_square`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -324,8 +325,8 @@ theorem hamming_perfect (r m : Nat) (h : m + r + 1 = 2 ^ r) :
 -/
 
 /-- Check node: −2·(p ◯[−2] q) = (−2p) ◯ (−2q), the plain circle operation. -/
-theorem check_node (p q : Moves.Fraction) : -2 * circK (-2) p q = circ (-2 * p) (-2 * q) := by
-  unfold circK circ; constructive_ring
+theorem check_node (p q : Moves.Fraction) : -2 * circK (-2) p q = circ (-2 * p) (-2 * q) :=
+  circK_scale (-2) p q
 
 -- `variable_node` (Variable node): same statement as `ThermoFused.partition_square`, kept there (one proof per fact, Dec 17, 2026).
 

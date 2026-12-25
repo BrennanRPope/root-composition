@@ -40,6 +40,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 
 namespace TwoWayDial
 
@@ -62,20 +63,21 @@ theorem duality (a k j : R) :
   · exact circK_lift a k j
 
 /-- The undo really undoes: o ∘_c undo(o) = 0. -/
-theorem undo_cancel (c o oi : R) (h : (1 + c * o) * oi = 1) : circK c o (undoK o oi) = 0 := by
-  unfold circK undoK; constructive_arith
+theorem undo_cancel (c o oi : R) (h : (1 + c * o) * oi = 1) : circK c o (undoK o oi) = 0 :=
+  (InvertibleOnDial.ofSlopeInverse c o oi h).comp_inverse
 
 /-- 2. One half of a write: n = (l ∘_c undo(o)) ∘_c r satisfies n ∘_c o = l ∘_c r. -/
 theorem write_relation (c l r o oi : R) (h : (1 + c * o) * oi = 1) :
     circK c (circK c (circK c l (undoK o oi)) r) o = circK c l r := by
-  unfold circK undoK; constructive_arith
+  rw [circK_assoc c _ r o, circK_comm c r o, ← circK_assoc]
+  exact congrArg (circK c · r) (comp_differenceOnDial l (InvertibleOnDial.ofSlopeInverse c o oi h))
 
 /-- 3. It reads back: if n ∘_c o = l ∘_c r and n's lift has an inverse ni, the old entry is
     (l ∘_c r) ∘_c undo(n). -/
 theorem reads_back (c l r n o ni : R) (h : (1 + c * n) * ni = 1)
     (hw : circK c n o = circK c l r) :
-    o = circK c (circK c l r) (undoK n ni) := by
-  unfold circK at hw; unfold circK undoK; constructive_arith
+    o = circK c (circK c l r) (undoK n ni) :=
+  eq_differenceOnDial_of_comp_eq (InvertibleOnDial.ofSlopeInverse c n ni h) ((circK_comm c o n).trans hw)
 
 /-- 4. No arrow: the write relation is symmetric in the new and the old entry, so the record
     read backward (nothing undone, nothing mirrored) obeys the same rule. -/
@@ -86,13 +88,13 @@ theorem time_symmetric (c l r n o : R) :
 /-- 5. One dial in, one dial out: when the dial half (composed on the value a) sees the
     dial k0 in both neighbours and in the old entry, the new dial is k0. -/
 theorem fixed_dial_stays (a k0 kn u : R) (h : (1 + a * k0) * u = 1)
-    (hw : circK a kn k0 = circK a k0 k0) : kn = k0 := by
-  unfold circK at hw; constructive_arith
+    (hw : circK a kn k0 = circK a k0 k0) : kn = k0 :=
+  (InvertibleOnDial.ofSlopeInverse a k0 u h).cancel_right hw
 
 /-- 5'. The same through the write itself: k0 ∘ undo(k0) ∘ k0 = k0 on any dial a. -/
 theorem fixed_dial_write (a k0 u : R) (h : (1 + a * k0) * u = 1) :
-    circK a (circK a k0 (undoK k0 u)) k0 = k0 := by
-  unfold circK undoK; constructive_arith
+    circK a (circK a k0 (undoK k0 u)) k0 = k0 :=
+  comp_differenceOnDial k0 (InvertibleOnDial.ofSlopeInverse a k0 u h)
 
 end Ring
 

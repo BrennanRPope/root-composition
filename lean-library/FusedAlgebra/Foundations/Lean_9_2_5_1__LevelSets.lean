@@ -301,7 +301,7 @@ theorem yield_aggregate_zero_by_undoing_permutation (k : R) {α : Type} (xs : Li
 -- its name here still works.
 export CircleOp (aggregate_zero_eq_sumL)
 
--- `chain_append` (The aggregate of two lists run together is the composition of their aggregates (dial k)): same statement as `Moves.Borrowed.fold_append`, kept there (one proof per fact, Dec 17, 2026).
+-- `chain_append` (The aggregate of two lists run together is the composition of their aggregates (dial k)): same statement as `Moves.Borrowed.aggregate_append`, kept there (one proof per fact, Dec 17, 2026).
 
 variable [DecidableEq κ]
 
@@ -406,7 +406,7 @@ attribute [local instance] OrderedFieldFacts.decEqOfDecLE
 
 /-- The slope of an aggregate is the product of its links' slopes, so it is above zero when each of theirs is. -/
 theorem aggregate_slope_pos (k : K) (l : List K) (h : ∀ x ∈ l, 0 < 1 + k * x) : 0 < 1 + k * (chain k l).aggregate :=
-  guard_fold (guard_pos_slope k) l h
+  guard_aggregate (guard_pos_slope k) l h
 
 /-- **The condition on the aggregate, from slopes above zero**: if 1 + k·x is above zero for every x in l, then the
     aggregate T of l composed with itself is nothing only when T = 0. T ∘ₖ T = T·(2 + k·T), and 2 + k·T = 1 + (1 + k·T) is

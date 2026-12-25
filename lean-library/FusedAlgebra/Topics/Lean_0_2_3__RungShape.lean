@@ -49,7 +49,7 @@ theorem ruled_rung1' (a b : R) : circ a b = b + (1 + b) * a := by
 
 /-- Flat along the axes: rung 1 adds nothing on the a-axis (the identity line). -/
 theorem axis_rung1 (a : R) : circ a 0 - a = 0 := by
-  unfold circ; constructive_ring
+  rw [circ_zero]; constructive_ring
 
 /-! ### The near-identity flow: one step of rung height is a Möbius step
 
@@ -81,10 +81,8 @@ variable {K : Type} [Field K]
 theorem sheet_rung0 (a c : K) : a + (c - a) = c := by constructive_ring
 
 /-- Rung 1 slice: a ◯ b = c is the hyperbola b = (c − a)/(1 + a). -/
-theorem sheet_rung1 (a c : K) (h : 1 + a ≠ 0) : circ a ((c - a) / (1 + a)) = c := by
-  unfold circ
-  calc a + (c - a) / (1 + a) + a * ((c - a) / (1 + a)) = a + (c - a) / (1 + a) * (1 + a) := by constructive_ring
-    _ = c := by rw [OrderedFieldFacts.div_mul_cancel h]; constructive_ring
+theorem sheet_rung1 (a c : K) (h : 1 + a ≠ 0) : circ a ((c - a) / (1 + a)) = c :=
+  (circ_comm a _).trans (msub_circ c a h)
 
 /-- Corner-dial slice: a ◯[t] b = c is b = (c − a)/(1 + t·a). -/
 theorem sheet_dial (t a c : K) (h : 1 + t * a ≠ 0) : circK t a ((c - a) / (1 + t * a)) = c := by
@@ -92,8 +90,7 @@ theorem sheet_dial (t a c : K) (h : 1 + t * a ≠ 0) : circK t a ((c - a) / (1 +
   rw [Moves.compose_apply]; exact Moves.solve (Moves.view_as_affine_map t a) c h
 
 /-- Every slice passes through (c, 0) and (0, c): the sheet's two fixed edges. -/
-theorem sheet_edges (c : K) : circ c 0 = c ∧ circ 0 c = c := by
-  unfold circ; constructor <;> constructive_ring
+theorem sheet_edges (c : K) : circ c 0 = c ∧ circ 0 c = c := ⟨circ_zero c, zero_circ c⟩
 
 /-- The near-identity flow in closed form: φ_t(x) = 2x/(2 − t x) satisfies its defining relation. -/
 theorem flow_closed (t x : K) (h : 2 - t * x ≠ 0) : (2 * x / (2 - t * x)) * (2 - t * x) = 2 * x :=

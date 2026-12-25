@@ -252,7 +252,7 @@ def T (k a x : Int) : Int := (1 + k * a) * x + a
 theorem T_eq_circK (k a x : Int) : T k a x = circK k a x := by simp only [T, circK]; constructive_ring
 
 theorem T_comp (k a b x : Int) : T k a (T k b x) = T k (circK k a b) x := by
-  simp only [T, circK]; constructive_ring
+  rw [T_eq_circK, T_eq_circK, T_eq_circK, circK_assoc]
 
 /-- Scaling conjugation moves the dial: T^k_{λa}(λx) = λ·T^{kλ}_a(x). -/
 theorem T_scale (k l a x : Int) : T k (l * a) (l * x) = l * T (k * l) a x := by

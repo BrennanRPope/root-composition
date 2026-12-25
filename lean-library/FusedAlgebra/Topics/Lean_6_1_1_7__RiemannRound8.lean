@@ -7,6 +7,7 @@ First compiled in the shared library on Nov 26, as FusedAlgebra.Topics.Lean_6_1_
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace CircleOp.RiemannRound8
 
@@ -37,14 +38,13 @@ theorem pair_collision (a d t : Int) (h1 : 4 * a = d * d) (h2 : 8 * t = -(d * d)
 
 /-- Fusion is multiplication after the shift a ↦ 1 + k a. -/
 theorem fused_shift (k a b : Int) :
-    (1 + k * a) * (1 + k * b) = 1 + k * (a + b + k * a * b) := by constructive_ring
+    (1 + k * a) * (1 + k * b) = 1 + k * (a + b + k * a * b) :=
+  (circK_lift k a b).symm
 
 /-- The fused centre absorbs: if k c = −1 then a ∘ₖ c = c. -/
-theorem fused_absorb (k a c : Int) (h : k * c = -1) : a + c + k * a * c = c := by
-  have : k * a * c = -a := by
-    calc k * a * c = a * (k * c) := by constructive_ring
-      _ = -a := by rw [h]; constructive_ring
-  constructive_linarith
+theorem fused_absorb (k a c : Int) (h : k * c = -1) : a + c + k * a * c = c :=
+  (Moves.yield_composition_with_absorbing_element_equal_absorbing_element
+    (k := k) (w := c) (show 1 + k * c = 0 by rw [h]; rfl) a).2
 
 /-- Fermi end of the fused residue: (1 + 1/p)(1 − 1/p) = 1 − 1/p², cleared. -/
 theorem fermi_residue (p : Int) : (p + 1) * (p - 1) = p * p - 1 := by constructive_ring

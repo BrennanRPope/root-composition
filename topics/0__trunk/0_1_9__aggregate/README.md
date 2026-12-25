@@ -184,7 +184,7 @@ difference a ⊖ b (0.1.8) is the aggregates-only shortcut for decompose.
 ## How we got here (the journey, misses kept)
 
 - **First look: is there a fold already?** Yes, and in too many places. `(chain k l).aggregate` (with its lift
-  `stretch_aggregate`, order-freedom `aggregate_perm`, split `fold_append` and the slice-by-slice aggregate
+  `stretch_aggregate`, order-freedom `aggregate_perm`, split `aggregate_append` and the slice-by-slice aggregate
   `yield_aggregate_equal_by_levelwise_composition`) is the dial-k aggregate. The same fold is also written as
   `foldCirc` (the k = 1 case, in Base), `foldW` (three topic files), `wfold` and `fold` (two more). So this page does
   not define the dial-k aggregate again. Since Dec 23, 2026 the chain is defined once, in Base (`CircleOp.chain`), and every
@@ -203,7 +203,7 @@ difference a ⊖ b (0.1.8) is the aggregates-only shortcut for decompose.
 - **Miss: the structural log.** The theory's earliest record kept the tree of how a value was built, and it let
   values be taken apart only along that tree. Checked here: that limit is real, and it is right where the operation
   doesn't group (octonions). Where it groups and commutes, the bag frees it.
-- **Cleanup taken on the way.** `aggregate_perm`, `fold_append`, `stretch_aggregate` and `zero_compose` used `grind` and so
+- **Cleanup taken on the way.** `aggregate_perm`, `aggregate_append`, `stretch_aggregate` and `zero_compose` used `grind` and so
   reached choice; they are now proved with `constructive_ring` and the base laws, and come off the choice list.
 - **The two-dial step.** Carrying (re, im) and dividing once turned the pairwise rule into a product, so every law
   of the dial-k aggregate (split anywhere, any order) holds on both dials, and the d = 0 slice is `(chain k l).aggregate` exactly.

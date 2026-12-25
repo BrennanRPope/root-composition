@@ -68,7 +68,7 @@ theorem lam_corners (k : Moves.Fraction) (l : List Moves.Fraction) :
 /-- The three-atom expansion: layer 1, layer 2 weighted λ, layer 3 weighted λ². -/
 theorem lam_three (k a b c : Moves.Fraction) :
     lam k [a, b, c] = (a + b + c) + k * (a * b + a * c + b * c) + k * k * (a * b * c) := by
-  simp only [lam]; unfold circK; constructive_ring
+  simp only [lam, circK_zero]; rw [← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]; constructive_ring
 
 /-- λ = 0 is an ordinary additive measure. -/
 theorem lam_additive (l : List Moves.Fraction) : lam 0 l = sumL l := by
@@ -378,7 +378,8 @@ theorem yor (xs ys : List Moves.Fraction) (h : xs.length = ys.length) :
       unfold circ; constructive_ring
 
 /-- One step: the increment of X + Y + [X, Y] is exactly Δx ◯ Δy. -/
-theorem yor_step (dx dy : Moves.Fraction) : (1 + dx) * (1 + dy) = 1 + (dx + dy + dx * dy) := by constructive_ring
+theorem yor_step (dx dy : Moves.Fraction) : (1 + dx) * (1 + dy) = 1 + (dx + dy + dx * dy) :=
+  (circ_lift dx dy).symm
 
 /-- The self-bracket: one step of ℰ(x) against its own circle inverse is flat. -/
 theorem sexp_inverse (dx : Moves.Fraction) (h : 1 + dx ≠ 0) : dx ◯ circInv dx = 0 :=

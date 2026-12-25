@@ -54,7 +54,8 @@ theorem scale_anywhere (xs ys : List Nat) (f k : Nat) :
     lifts xs * (f * k) * lifts ys = k * (lifts xs * f * lifts ys) := by constructive_ring
 
 /-! ### Lead 2. PUE overhead = electrical ◯ cooling. The corner p*c is cooling the losses. -/
-theorem pue_corner (p c : Nat) : (1 + p) * (1 + c) = 1 + p + c + p * c := by constructive_ring
+theorem pue_corner (p c : Nat) : (1 + p) * (1 + c) = 1 + p + c + p * c := by
+  rw [← circ_lift, circ_def]; constructive_ring
 /-- The additive breakdown PUE = 1 + PLF + CLF books the corner as cooling: CLF = c + p*c. -/
 theorem additive_books_corner (it p c : Nat) :
     it * (1 + p) * (1 + c) = it + it * p + (it * c + it * p * c) := by constructive_ring

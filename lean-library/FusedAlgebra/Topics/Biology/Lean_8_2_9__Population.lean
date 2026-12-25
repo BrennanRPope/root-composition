@@ -45,7 +45,7 @@ theorem hassell_one (x : R) : 1 + mpow x 1 = 1 + x := by
 
 /-- Three age classes, grouped either way. -/
 theorem survival_assoc (q₁ q₂ q₃ : R) :
-    circK (-1) (circK (-1) q₁ q₂) q₃ = circK (-1) q₁ (circK (-1) q₂ q₃) := by unfold circK; constructive_ring
+    circK (-1) (circK (-1) q₁ q₂) q₃ = circK (-1) q₁ (circK (-1) q₂ q₃) := circK_assoc (-1) q₁ q₂ q₃
 
 -- LIBRARY: levins (Levins: colonisation from n occupied neighbours) was an exact twin of Metabolism.limitation_pow and is removed.
 

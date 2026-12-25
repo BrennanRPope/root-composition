@@ -35,17 +35,16 @@ variable {R : Type} [Lean.Grind.CommRing R]
 theorem haldane (r₁ r₂ : R) : r₁ + r₂ - 2 * r₁ * r₂ = circK (-2) r₁ r₂ := by unfold circK; constructive_ring
 
 /-- The lift of dial −2 is 1 − 2r, so 1 − 2r multiplies along the chromosome. -/
-theorem haldane_lift (r₁ r₂ : R) : 1 - 2 * circK (-2) r₁ r₂ = (1 - 2 * r₁) * (1 - 2 * r₂) := by
-  unfold circK; constructive_ring
+theorem haldane_lift (r₁ r₂ : R) : 1 - 2 * circK (-2) r₁ r₂ = (1 - 2 * r₁) * (1 - 2 * r₂) :=
+  one_sub_mul_circK_neg 2 r₁ r₂
 
 /-- In the coordinate u = −2r Haldane is the plain circle operation (called mult-add before 1.0). -/
-theorem haldane_star (r₁ r₂ : R) : -2 * circK (-2) r₁ r₂ = (-2 * r₁) ◯ (-2 * r₂) := by
-  unfold circK circ; constructive_ring
+theorem haldane_star (r₁ r₂ : R) : -2 * circK (-2) r₁ r₂ = (-2 * r₁) ◯ (-2 * r₂) := circK_scale (-2) r₁ r₂
 
 /-- Three intervals: the lift is a product of three factors. -/
 theorem haldane_three (r₁ r₂ r₃ : R) :
     1 - 2 * circK (-2) (circK (-2) r₁ r₂) r₃ = (1 - 2 * r₁) * (1 - 2 * r₂) * (1 - 2 * r₃) := by
-  unfold circK; constructive_ring
+  rw [haldane_lift, haldane_lift]
 
 /-! ## 2. Interference -/
 

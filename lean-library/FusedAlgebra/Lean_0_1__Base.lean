@@ -80,6 +80,11 @@ theorem circK_lift (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b)
 theorem circK_scale (k a b : R) : k * circK k a b = circ (k * a) (k * b) := by
   unfold circK circ; constructive_ring
 
+/-- A change of units moves the dial: scaling both elements by s, with the dial k moved to k' where k'·s = k, scales
+    the composition by s. (On every direction at once this is the move view as scaled, page 9.2.5.1.) -/
+theorem circK_rescale (k k' s a b : R) (h : k' * s = k) : s * circK k a b = circK k' (s * a) (s * b) := by
+  unfold circK; rw [← h]; constructive_ring
+
 theorem circK_comm (k a b : R) : circK k a b = circK k b a := by
   unfold circK; constructive_ring
 
@@ -362,6 +367,36 @@ theorem circK_neg_one_mirror (a b : R) : circK (-1) a b = -(circ (-a) (-b)) := b
 theorem circK_flip (k a b : R) : circK k (-a) (-b) = -(circK (-k) a b) := by
   unfold circK; constructive_ring
 
+/-- Composing two excesses: x − 1 and y − 1 compose to x·y − 1. The lift read from the slopes: x and y are the slopes,
+    x − 1 and y − 1 the elements that carry them (K − 1 for a binding constant, Z − 1 for a partition function). -/
+theorem circ_sub_one (x y : R) : circ (x - 1) (y - 1) = x * y - 1 := by
+  have e (z : R) : 1 + (z - 1) = z := by constructive_ring
+  calc circ (x - 1) (y - 1) = 1 + circ (x - 1) (y - 1) - 1 := by constructive_ring
+    _ = x * y - 1 := by rw [circ_lift, e, e]
+
+/-- Reading an element off its slope: if 1 + z = (1 + a)(1 + b) then z = a ◯ b. -/
+theorem eq_circ_of_one_add_eq_mul {a b z : R} (h : 1 + z = (1 + a) * (1 + b)) : z = circ a b := by
+  rw [← circ_lift] at h; exact (AddCommGroup.add_right_inj 1 z (circ a b)).mp h
+
+/-- The lift on dial −d, written with minus signs: 1 − d·(a ◯[−d] b) = (1 − d·a)(1 − d·b). -/
+theorem one_sub_mul_circK_neg (d a b : R) : 1 - d * circK (-d) a b = (1 - d * a) * (1 - d * b) := by
+  have e (z : R) : 1 - d * z = 1 + -d * z := by constructive_ring
+  rw [e, e, e, circK_lift]
+
+/-- On dial −1 the complements multiply: 1 − (a ◯[−1] b) = (1 − a)(1 − b), the chance that neither event happens. -/
+theorem one_sub_circK_neg_one (a b : R) : 1 - circK (-1) a b = (1 - a) * (1 - b) := by
+  rw [circK_either]; constructive_ring
+
+/-- On dial −1 two complements compose to the complement of the product: (1 − x) ◯[−1] (1 − y) = 1 − x·y. -/
+theorem circK_neg_one_one_sub (x y : R) : circK (-1) (1 - x) (1 - y) = 1 - x * y := by
+  have e (z : R) : 1 - (1 - z) = z := by constructive_ring
+  rw [circK_either, e, e]
+
+/-- −2 undoes itself: its slope is −1, and (−1)(−1) = 1. -/
+theorem neg_two_circ_neg_two : circ (-2 : R) (-2) = 0 := by
+  have e : (-2 : R) = -1 - 1 := by constructive_ring
+  rw [e, circ_sub_one]; constructive_ring
+
 /-- The weighted power at k = −1: n independent chances, 1 − (1 − a)^n. -/
 theorem wpow_neg_one (a : R) (n : Nat) : wpow (-1) a n = 1 - (1 - a) ^ n := by
   have e : (1 - a) = 1 + -1 * a := by constructive_ring
@@ -385,6 +420,13 @@ theorem circ_circInv (u : K) (h : 1 + u ≠ 0) : circ u (circInv u) = 0 := by
 
 theorem circInv_circ (u : K) (h : 1 + u ≠ 0) : circ (circInv u) u = 0 := by
   rw [circ_comm]; exact circ_circInv u h
+
+/-- **The way back is the only one**: off the wall, a ◯ b = 0 exactly when b is the way back of a. -/
+theorem circ_eq_zero_iff_eq_circInv {a b : K} (h : 1 + a ≠ 0) : circ a b = 0 ↔ b = circInv a := by
+  constructor
+  · intro e
+    rw [← zero_circ b, ← circInv_circ a h, circ_assoc, e, circ_zero]
+  · rintro rfl; exact circ_circInv a h
 
 /-- Under the lift the inverse is the ordinary reciprocal. -/
 theorem inv_one_add (u : K) (h : 1 + u ≠ 0) : (1 + u)⁻¹ = 1 + circInv u := by

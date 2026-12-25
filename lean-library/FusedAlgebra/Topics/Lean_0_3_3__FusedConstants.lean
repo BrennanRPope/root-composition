@@ -57,8 +57,7 @@ theorem H_pow (a b : Nat) : H 2 a b = a ^ b := rfl
 /-! ### Fused rung 2 is the circle operation -/
 
 theorem mult_add (a b : Int) : (1 + a) * (1 + b) - 1 = a + b + a * b := by
-  rw [Int.add_mul, Int.one_mul, Int.mul_add, Int.mul_one]
-  constructive_linarith
+  rw [← CircleOp.circ_lift, CircleOp.circ_def]; constructive_ring
 
 /-! ### Sliding by one keeps every kiss
 

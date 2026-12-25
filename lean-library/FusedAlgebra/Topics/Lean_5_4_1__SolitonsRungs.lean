@@ -12,6 +12,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 
 namespace SolitonsRungs
 open CircleOp
@@ -34,7 +35,7 @@ theorem tau2_merge (a b : Int) : tau2 0 a b = 1 + (a + b) := by
 
 /-- for two solitons the operation is rung 1 in a rescaled coordinate: A·(τ − 1) = (A a) ◯ (A b) -/
 theorem tau2_scaled (A a b : Int) : A * (tau2 A a b - 1) = circ (A * a) (A * b) := by
-  unfold tau2 circ; constructive_ring
+  rw [tau2_is_circK, ← circK_scale]; constructive_ring
 
 /-- read in the 1+x picture, the weight is the circle operation plus an excess (A − 1) per pair -/
 theorem tau2_excess (A a b : Int) : tau2 A a b = 1 + circ a b + (A - 1) * a * b := by
@@ -62,7 +63,7 @@ theorem tau3_equal_corner (k a b c : Int) :
     while solitons weight every pair -/
 theorem circK_three_corner (k a b c : Int) :
     circK k (circK k a b) c = a + b + c + k * (a * b + a * c + b * c) + (k * k) * (a * b * c) := by
-  unfold circK; constructive_ring
+  rw [circK_assoc, ← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]; constructive_ring
 
 /-- the two agree exactly when k³ = k², i.e. k = 0 or k = 1 (rung 0 or rung 1) -/
 theorem soliton_vs_circK_corner (k : Int) : k * k * k = k * k ↔ k = 0 ∨ k = 1 := by
@@ -161,19 +162,18 @@ theorem theta2_face (A w1 w2 : Int) : theta2 0 0 A w1 w2 = 1 + circK A w1 w2 := 
 
 /-- with A = 1 the two-wave theta splits into two one-wave pieces (no interaction) -/
 theorem theta2_free_face (w1 w2 : Int) : theta2 0 0 1 w1 w2 = (1 + w1) * (1 + w2) := by
-  rw [theta2_face]; unfold circK; constructive_ring
+  rw [theta2_face, circK_one, circ_lift]
 
 /-! ### 5. Gluing is a rung-1 move -/
 
 /-- multiplying by q in the w picture is the circle operation by q − 1 in the 1+x picture -/
-theorem glue_is_circ (w q : Int) : w * q - 1 = circ (w - 1) (q - 1) := by
-  unfold circ; constructive_ring
+theorem glue_is_circ (w q : Int) : w * q - 1 = circ (w - 1) (q - 1) := (circ_sub_one w q).symm
 
 /-- a truncated theta product: (1+w)(1+wq)(1+vq), v standing for 1/w, is 1 + the circle operation of
     three points of w's q-orbit -/
 theorem orbit_product (w v q : Int) :
     (1 + w) * (1 + w * q) * (1 + v * q) = 1 + circ w (circ (w * q) (v * q)) := by
-  unfold circ; constructive_ring
+  rw [circ_lift, circ_lift]; constructive_ring
 
 /-- and at q = 0 only the soliton factor 1 + w is left -/
 theorem orbit_product_q0 (w v : Int) : (1 + w) * (1 + w * 0) * (1 + v * 0) = 1 + w := by

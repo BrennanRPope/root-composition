@@ -82,7 +82,7 @@ theorem qnum_mpow (q : R) (n : Nat) : (q - 1) * qnum q n = mpow (q - 1) n := by
 
 /-- One Tate step: multiplying the lift 1 + a by q is a circle-operation step by q − 1. -/
 theorem tate_glue_step (q a : R) : (1 + a) * q = 1 + circ a (q - 1) := by
-  unfold circ; constructive_ring
+  rw [circ_lift]; constructive_ring
 
 /-- n Tate steps: (1 + a)·qⁿ = 1 + (a ◯ (q − 1)·[n]_q). Going n times round the torus's
     q-direction is one circle-operation step whose length is (q − 1) times the q-integer [n]_q. -/

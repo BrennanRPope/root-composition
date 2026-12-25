@@ -61,7 +61,7 @@ theorem nernst_midpoint (s : Moves.Fraction) (hs : s ≠ 0) :
 /-- Three stages fold the same way, in either grouping. -/
 theorem stage_losses3 (L1 L2 L3 : Moves.Fraction) :
     circK (-1) (circK (-1) L1 L2) L3 = 1 - (1 - L1) * (1 - L2) * (1 - L3) := by
-  unfold circK; constructive_ring
+  rw [circK_either, one_sub_circK_neg_one]
 
 /-- Kok clock: one flash advances 0, 1 or 2 steps with probabilities α, 1 − α − β, β.
     The mean advance is 1 − α + β. -/

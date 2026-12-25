@@ -189,8 +189,7 @@ theorem quarter_on_circle : G.norm (G.add G.one q4) = 1 := by decide
 theorem slope_one_twice : tl ⟨1, 1⟩ ⟨1, 1⟩ = ⟨2, 0⟩ := by decide
 theorem slope_one_four : tl (tl (tl ⟨1, 1⟩ ⟨1, 1⟩) ⟨1, 1⟩) ⟨1, 1⟩ = ⟨0, -4⟩ := by decide
 /-- the parity point is its own way back: (−2) ◯ (−2) = 0 -/
-theorem parity_twice {R : Type} [Lean.Grind.CommRing R] : circ (-2 : R) (-2) = 0 := by
-  unfold circ; constructive_ring
+theorem parity_twice {R : Type} [Lean.Grind.CommRing R] : circ (-2 : R) (-2) = 0 := neg_two_circ_neg_two
 
 /-! ## 5. Steps that land exactly on the eighth turn (the 45° ray, slope 1)
 

@@ -201,7 +201,7 @@ theorem ev_smul : ∀ (ps : List α), (∀ p ∈ ps, p ≠ 0) → ∀ (n : Nat) 
 /-- If the slopes 1 + k·a and 1 + k·b have arrows v and w, then a ∘ₖ b has the arrow v + w. -/
 theorem op_adds (ps : List α) (h : ∀ p ∈ ps, p ≠ 0) (k a b : α) (v w : Nat → Int)
     (ha : 1 + k * a = ev ps v) (hb : 1 + k * b = ev ps w) : 1 + k * opk k a b = ev ps (vadd v w) := by
-  rw [ev_add ps h, ← ha, ← hb]; unfold opk; constructive_ring
+  rw [ev_add ps h, ← ha, ← hb]; exact CircleOp.circK_lift k a b
 
 /-- The element whose slope has the reversed arrow undoes a. -/
 theorem op_undo (ps : List α) (h : ∀ p ∈ ps, p ≠ 0) (k a : α) (hk : k ≠ 0) (v : Nat → Int)

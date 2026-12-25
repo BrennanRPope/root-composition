@@ -104,7 +104,7 @@ example (l : List Int) (h : ∀ a ∈ l, a % 2 = 0) : (chain 2 l).aggregate % 2 
       rw [Int.mul_assoc, Int.add_mul_emod_self_left, Int.add_emod, ha, hb]; rfl) (fun a => a) (fun _ => ()) l h
   rwa [List.map_id'] at c
 
--- move: yield aggregate equal by regrouped composition | query | candidate | Moves.yield_aggregate_equal_by_regrouped_composition, Moves.LevelSets.aggregate_perm, Moves.Borrowed.fold_append, Moves.LevelSets.aggregate_map_compose
+-- move: yield aggregate equal by regrouped composition | query | candidate | Moves.yield_aggregate_equal_by_regrouped_composition, Moves.LevelSets.aggregate_perm, Moves.Borrowed.aggregate_append, Moves.LevelSets.aggregate_map_compose
 -- Example (dial 2): compose [1, 2] and [3], then compose the two aggregates; the order inside the list does not matter.
 example : (chain (2 : Int) [3, 1, 2]).aggregate = (chain 2 [(chain 2 [1, 2]).aggregate, (chain 2 [3]).aggregate]).aggregate :=
   yield_aggregate_equal_by_regrouped_composition 2 (blocks := [[1, 2], [3]]) (by decide)
@@ -180,10 +180,10 @@ example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 :=
 
 -- move: yield probabilistic sum stays in unit interval | query | candidate | Moves.Borrowed.yield_probabilistic_sum_stays_in_unit_interval
 example (l : List Moves.Fraction) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : 0 ≤ (chain (-1) l).aggregate ∧ (chain (-1) l).aggregate ≤ 1 :=
-  guard_fold yield_probabilistic_sum_stays_in_unit_interval l hl
+  guard_aggregate yield_probabilistic_sum_stays_in_unit_interval l hl
 
 -- move: yield zero product property of aggregate | query | candidate | Moves.Veneer.yield_zero_product_property_of_aggregate, Moves.Veneer.probe
-example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
+example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * (chain 2 [a, b, c]).aggregate = 0 :=
   (yield_zero_product_property_of_aggregate (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
 
 -- move: view as homogeneous coordinates | camera | candidate | Moves.Borrowed.view_as_homogeneous_coordinates_solve, Moves.Borrowed.view_as_homogeneous_coordinates_compose, Moves.Borrowed.view_as_homogeneous_coordinates_reads, def:applyH, def:solveH

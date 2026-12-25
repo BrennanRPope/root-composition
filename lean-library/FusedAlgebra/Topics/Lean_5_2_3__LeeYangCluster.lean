@@ -103,8 +103,8 @@ theorem beraha12_not_int (k : Int) : k * k ≠ 2 * k + 2 := by
 
 /-- Units: rescaling the variable by λ turns weight λ·k into weight k. -/
 theorem circK_units {R : Type} [Lean.Grind.CommRing R] (lam k a b : R) :
-    lam * circK (lam * k) a b = circK k (lam * a) (lam * b) := by
-  unfold circK; constructive_ring
+    lam * circK (lam * k) a b = circK k (lam * a) (lam * b) :=
+  circK_rescale (lam * k) k lam a b (by constructive_ring)
 
 /-- 2× leverage: weight 2 on unlevered returns is the plain circle operation (called mult-add before 1.0) on levered returns. -/
 theorem leverage_is_compounding {R : Type} [Lean.Grind.CommRing R] (a b : R) :
