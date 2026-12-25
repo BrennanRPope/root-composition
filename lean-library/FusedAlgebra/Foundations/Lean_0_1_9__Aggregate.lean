@@ -15,7 +15,7 @@
   (map-reduce, GROUP BY then one aggregate of the groups).
 
   On dial k alone this aggregate is already in the library, `(chain k l).aggregate` (with its lift `stretch_aggregate`,
-  order-freedom `aggregate_perm`, splitting `Moves.Borrowed.fold_append` and the slice-by-slice aggregate
+  order-freedom `aggregate_perm`, splitting `Moves.Borrowed.aggregate_append` and the slice-by-slice aggregate
   `yield_aggregate_equal_by_levelwise_composition`). This file does not define it again (one proof per fact).
   What it adds is the second dial d, a ∘ b = (a + b + k·ab)/(1 − d·ab), and what changes there:
 
@@ -263,7 +263,7 @@ variable {R : Type} [CommSemiring R]
     and its aggregate, split by a WHERE (SQL); a multiset and its fold (Mathlib `Multiset.fold`). -/
 theorem aggregate_of_perm_append (k : R) {bag sub rest : List R} (h : bag.Perm (sub ++ rest)) :
     (chain k bag).aggregate = circK k (chain k sub).aggregate (chain k rest).aggregate := by
-  rw [Moves.LevelSets.aggregate_perm k h, fold_append]
+  rw [Moves.LevelSets.aggregate_perm k h, aggregate_append]
 
 /-- **The rest is fixed by the bag and the part removed**: two ways of writing the bag as the same part plus a rest give
     rests with the same aggregate, on every dial and on whole numbers, with no undo needed.

@@ -24,7 +24,7 @@ reversible, you can see where it comes from, it's the kind of move that can real
 swizzle, first marked "no", are candidates now, and all sixteen candidates are in Lean as moves
 ([`Lean_9_2_5_1__Candidates.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean),
 core Lean, no `sorry`): fuse, guard, clamp, pin, defer, bracket, halve, decline (NULL), unroll (lazy streams) and
-swizzle, with GROUP BY and swap across from the earlier round and map, filter, fold, zip and scan as a thin veneer
+swizzle, with GROUP BY and swap across from the earlier round and map, filter, zip and scan as a thin veneer
 over Lean's list functions. Each has a use count and an example in the generated table on [9.2.5](../README.md), and
 `try_moves` tries every one. The rule for admitting a move is on 9.2.5.
 Under the naming scheme, clamp, pin, bracket and probe are now **yield probabilistic sum stays in unit interval**, **yield wall fixed**, **yield composition monotone in both inputs** and **yield zero product property of aggregate** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
@@ -171,16 +171,16 @@ Reverse, a record's `with`).
 |---|---|---|
 | Select | apply a function to every item | `map` (veneer), and **carry** when the function is a lift |
 | Where | keep the items that pass a test | `filter` (veneer); `filter_guard` |
-| Aggregate | combine a list from a start value | `fold` (veneer), the same as `chain` |
+| Aggregate | combine a list from a start value | a chain's **aggregate**, `(chain k l).aggregate` |
 | GroupBy | group items by a key | **GROUP BY** by layers (`yield_aggregate_equal_weighted_sum_of_elementary_symmetric_polynomials`) |
 | Join | match rows from two lists | **compose** |
-| Concat, Append, Prepend | glue lists together | `fold_append`: the chain of a glued list is the two chains composed |
-| Zip | pair two lists point by point | `zip` (veneer); `zip_fold'` |
+| Concat, Append, Prepend | glue lists together | `aggregate_append`: the chain of a glued list is the two chains composed |
+| Zip | pair two lists point by point | `zip` (veneer); `zip_aggregate` |
 | Union, Intersect, Except | set union, intersection, difference | the cube and inclusion–exclusion ([0.1.2](../../../0__trunk/0_1_2__boolean-lattice/README.md)); dial −1 is the chance of a union |
-| All | does every item pass a test | **guard** (`guard_fold`): a test that holds at 0 and survives the operation holds for the chain |
+| All | does every item pass a test | **guard** (`guard_aggregate`): a test that holds at 0 and survives the operation holds for the chain |
 | Repeat, then Aggregate | combine n copies | **climb** |
 | Max, MaxBy | the largest item | **yield bound by unimodal maximum** (was yield bound by peak) |
-| Sum, Count | add up; count | `fold` on dial 0 (Count is the sum of ones) |
+| Sum, Count | add up; count | the aggregate on dial 0 (Count is the sum of ones) |
 | FirstOrDefault, DefaultIfEmpty, `??` | give a stand-in value when there is none | replaced by **decline**, which returns "no value" instead of a made-up one (the no-junk-values idea) |
 | record value equality | two records are equal when every field is | `Aff.ext'`: two lines are equal when slope and intercept are (page 0.7); also **yield_equal_numbers_by_equal_affine_maps** |
 | deconstruction, `var (m, b) = f` | take a record apart into its fields | **stretch** and **read** |
@@ -191,7 +191,7 @@ Reverse, a record's `with`).
 
 | Order | Feature | Proof use here | Likely gain |
 |---|---|---|---|
-| 1 | SelectMany (flatMap; Chunk and Java's flatMap are the same): **built as `unnest`** (below) | a chain of chains is one chain: compose each block, then compose the results, equals composing everything at once | yes: block-by-block arguments (inclusion–exclusion by groups of events) in one statement; a short induction on `fold_append` |
+| 1 | SelectMany (flatMap; Chunk and Java's flatMap are the same): **built as `unnest`** (below) | a chain of chains is one chain: compose each block, then compose the results, equals composing everything at once | yes: block-by-block arguments (inclusion–exclusion by groups of events) in one statement; a short induction on `aggregate_append` |
 | 2 | Any (with the wall): **built as `probe`** (below) | the chain lands on the wall −1/k exactly when some element does, because its slope is the product of the slopes and a product is 0 only when a factor is | yes: one global statement in place of checking each element; needs no zero divisors (whole numbers, fractions) |
 | 3 | Take and Skip; TakeWhile and SkipWhile: **built as `cut`** (below) | cut a chain at any point: chain = chain of the first part ∘ chain of the rest; TakeWhile cuts where a test first fails, such as the rising part of a one-peak list | yes: proofs that go "up to the peak, then after" (is unimodal, yield bound by peak) cut the chain once, globally |
 | 4 | Partition (Java's partitioningBy, Kotlin's partition; in LINQ a GroupBy on true and false) | on one dial, a chain is the chain of the items that pass composed with the chain of those that fail | yes: separate positive and negative terms, or events and non-events, in one step |
@@ -202,14 +202,14 @@ Reverse, a record's `with`).
 | 9 | Average | the mean of a list | maybe: needs division (fractions); ties to the hope that we see averages ("the aggregates") |
 | 10 | null-conditional `?.` | pass "no value" along a chain of steps | small: one theorem saying **decline** carries through **apply**; a near-duplicate of decline |
 | 11 | `let` in query syntax | name an intermediate result | notation only: Lean's `let` and `have` already do it |
-| 12 | Cast, OfType | move a list to another number system | covered: `map_fold` with the cast as the map |
+| 12 | Cast, OfType | move a list to another number system | covered: `map_aggregate` with the cast as the map |
 
 **Built: unnest (SelectMany).** Brennan, Dec 10, picking from this list: "I think select mini is good"
 (SelectMany). It is the move **unnest**, named for SQL's `UNNEST`, which opens a nested column into rows: `unnest f l`
-is `List.flatMap f l`, a thin veneer like map and fold. What makes it a move is `unnest_fold`: folding the unnested
-list is folding each item's block and then folding the results, so a chain of chains is one chain, for any number of
+is `List.flatMap f l`, a thin veneer like map and filter. What makes it a move is `unnest_aggregate`: composing the unnested
+list is composing each item's block and then the results, so a chain of chains is one chain, for any number of
 blocks of any size (`unnest_blocks` is the same for a list of lists). It is a camera move: the value is kept, only the
-grouping into blocks changes. Proved in core Lean from `fold_append` by one induction, in
+grouping into blocks changes. Proved in core Lean from `aggregate_append` by one induction, in
 [`Lean_9_2_5_1__Candidates.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean)
 (`Moves.Veneer`), with an example in the register, a use count and a place on `try_moves`' list, which closes an
 unnest goal with it. 

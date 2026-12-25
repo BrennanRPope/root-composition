@@ -51,7 +51,7 @@ theorem recomposeFrom_zero (C : R) : recomposeFrom k d C 0 = C := circK_zero k C
 
 theorem recomposeFrom_isRecomposition (k : R) (d : Nat → R) (C : R) (m : Nat) : IsRecomposition k d (recomposeFrom k d C) m := fun i _ => by
   unfold recomposeFrom
-  rw [List.range_succ, List.map_append, Borrowed.fold_append]
+  rw [List.range_succ, List.map_append, Borrowed.aggregate_append]
   show _ = circK k C (circK k (chain k ((List.range i).map d)).aggregate (circK k (d i) 0))
   rw [circK_zero, ← circK_assoc k C, circK_comm k (d i)]
 
