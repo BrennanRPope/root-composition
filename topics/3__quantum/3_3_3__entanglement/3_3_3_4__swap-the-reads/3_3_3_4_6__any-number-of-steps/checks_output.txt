@@ -1,0 +1,6 @@
+PASS S1 six random adding steps on three strands: every legal order gives one table, signs and all  120 logs, 3943 orders
+PASS S2 make one step 'times itself', and in most logs the order shows  112 of 120
+PASS S3 leave the steps of one strand without an order, and in most logs it shows too  118 of 120
+PASS S4 the picture's log: seven steps on four strands  350 legal orders of 5040, one table
+
+4/4 pass
