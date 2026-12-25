@@ -77,7 +77,7 @@ this page sees only sizes, at both ends. `ProductForced.additive_of_units` ([3.3
 
 **It doesn't close claim C105,** which names linearity as the unproven piece under the joint product. Here the joint table is given, and in the repo the joint product leans on adding, so using this page there could be a circle. *What it would take:* a joint table built without the product.
 
-**A lead worth following? Yes.** It gives a reason why steps add, where before that was assumed. Any number of adding steps on separate strands, in any legal order, give one table: that is on [3.3.3.4.6](../3_3_3_4_6__any-number-of-steps/README.md). Next: whether a step that can be undone far away forces an even coin here, and after that the squares themselves.
+**A lead worth following? Yes.** It gives a reason why steps add, where before that was assumed. Any number of adding steps on separate strands, in any legal order, give one table: that is on [3.3.3.4.6](../3_3_3_4_6__any-number-of-steps/README.md). A step that can be undone far away forces an even coin here: that is on [3.3.3.4.7](../3_3_3_4_7__undone-far-away-even-here/README.md). Next: the squares themselves.
 
 ## Set down before the proof
 

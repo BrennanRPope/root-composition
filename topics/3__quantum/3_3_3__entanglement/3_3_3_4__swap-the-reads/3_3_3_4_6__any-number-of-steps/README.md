@@ -49,7 +49,7 @@ Lean, 107 lines, with no real numbers and no choice: [`Lean_3_3_3_4_6__AnyNumber
 | **From quantum theory** | a shared table of signed numbers, and steps that add |
 | **What comes out** | one table for the whole log, whatever the write order |
 
-**A lead worth following? Yes, as a floor to stand on.** The next question can now be put to a whole log and not just one pair: if a step can be undone far away, does that force an even coin here? A second one: steps that touch two strands at once, the meetings that make ties. The same argument should cover them, with "different strands" read as "no strand in common". That isn't done here.
+**A lead worth following? Yes, as a floor to stand on.** The next question can now be put to a whole log and not just one pair: if a step can be undone far away, does that force an even coin here? [3.3.3.4.7](../3_3_3_4_7__undone-far-away-even-here/README.md) answers it for one pair. A second one: steps that touch two strands at once, the meetings that make ties. The same argument should cover them, with "different strands" read as "no strand in common". That isn't done here.
 
 ## Set down before the proof
 

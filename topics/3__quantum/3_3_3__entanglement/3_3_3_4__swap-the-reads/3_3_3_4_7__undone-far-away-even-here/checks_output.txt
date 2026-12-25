@@ -1,0 +1,8 @@
+PASS H1 the far turn that undoes an exchange of two answers is a true turn, and gives the table back  5 ties with 2, 3 or 4 answers, 12 exchanges
+PASS H2 one fixed list of runs with quantum theory's counts meets all three givens
+PASS H3 and every answer here has the same count, at all settings
+PASS H4 while single answers here, written second, do follow the far setting  in 6 of 12
+PASS H5 each given is needed: without it, three against one passes the other two
+PASS H6 a lopsided tie, arrows 1 and 2, has no far turn that undoes the exchange  all turns with entries up to 8
+
+6/6 pass
