@@ -9,7 +9,7 @@
   1. `tick_hides_order_if_and_only_if_pull_has_no_signal`: for any pull with its own zero, the tick now ∘ (now ∘ ⊖before) ∘ P hides its order exactly when the pull sends no signal through a pair, core result 2.11's second condition.
   2. `tick_hides_order_if_and_only_if_pull_built_from_gaps`: and exactly when the pull is its rest composed with a value built from the two gaps, 2.11's conclusion.
   3. `step_keeps_zero_and_motion_if_and_only_if_tick_of_pull`: a step keeps its own zero and motion exactly when it is the tick of such a pull. So own motion asks nothing more of the pull.
-  4. The bounds, where no clock coasts. `pull_alone_has_no_signal_when_order_hidden`: the bare pull as the step has to tell the gaps on one side apart, and odd or even slips through without that (`odd_or_even_hides_order_and_signals`), though a tick shows it (`odd_or_even_tick_shows_order`). `larger_clock_hides`: a step that forgets how the clock was moving can hide its order and be bent.
+  4. The bounds, where no clock coasts. `pull_alone_has_no_signal_when_order_hidden`: the bare pull as the step has to tell the gaps on one side apart, and odd or even slips through without that (`hidesItsOrder_oddOrEven_and_not_pairNoSignal`), though a tick shows it (`not_hidesItsOrder_tick_oddOrEven`). `larger_clock_hides`: a step that forgets how the clock was moving can hide its order and be bent.
   5. `hidden_order_gives_line`: against a far step that adds, sizes are enough, and nothing is left at rest (at dial zero).
 
   Nothing here assumes that a pull sends no signal, or ensemble additivity. Part 1 takes from 2.11's file the words of the condition and two facts of arithmetic: midpoints make a straight line (`midpoint_affine`), and straight lines send no signal and only they do (`affine_pairNoSignal`, `pairNoSignal_affine`). Part 2 then applies 2.11's own last step, `pull_is_meeting_on`, which asks for no signalling as a condition; part 1 supplies it.
@@ -184,8 +184,8 @@ theorem pull_alone_has_no_signal_when_order_hidden {D : StepCoords X} {P : X →
   constructive_linarith
 
 /-- **A pull that sends no signal hides its order alone too,** whether or not it tells gaps apart. -/
-theorem pull_alone_hides_order_when_no_signal {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) (quiet : PairNoSignal (pullInSteps D P)) : HidesItsOrder (atPlaces P) := fun T => by
-  have ⟨q, n, m, line⟩ : ∃ q n m, ∀ d d', pullInSteps D P (d, d') = q + d * n + d' * m := ⟨_, _, _, pairNoSignal_affine _ quiet⟩
+theorem pull_alone_hides_order_when_no_signal {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) (noSignal : PairNoSignal (pullInSteps D P)) : HidesItsOrder (atPlaces P) := fun T => by
+  have ⟨q, n, m, line⟩ : ∃ q n m, ∀ d d', pullInSteps D P (d, d') = q + d * n + d' * m := ⟨_, _, _, pairNoSignal_affine _ noSignal⟩
   refine D.ext ?_
   simp only [atPlaces, toSteps_eq_pullInSteps zero, line]
   constructive_ring
@@ -194,15 +194,15 @@ theorem pull_alone_hides_order_when_no_signal {D : StepCoords X} {P : X → X �
 def oddOrEven (x l _r : Int) : Int := (l - x) % 2
 
 /-- **What "tells gaps apart" is for.** Odd or even keeps its own zero and hides its order alone, yet it signals. -/
-theorem odd_or_even_hides_order_and_signals : KeepsZero intSteps oddOrEven ∧ HidesItsOrder (atPlaces oddOrEven) ∧ ¬ PairNoSignal (pullInSteps intSteps oddOrEven) := by
+theorem hidesItsOrder_oddOrEven_and_not_pairNoSignal : KeepsZero intSteps oddOrEven ∧ HidesItsOrder (atPlaces oddOrEven) ∧ ¬ PairNoSignal (pullInSteps intSteps oddOrEven) := by
   refine ⟨fun c x l r => congrArg (· % 2) (by show c + l - (c + x) = l - x; constructive_ring), fun T => ?_, fun quiet => absurd (pairNoSignal_affine _ quiet 2 0) (by decide)⟩
   show ((T .left .left - T .cell .left) % 2 - (T .left .cell - T .cell .cell) % 2) % 2 = ((T .left .left - T .left .cell) % 2 - (T .cell .left - T .cell .cell) % 2) % 2
   rw [← Int.sub_emod, ← Int.sub_emod]
   exact congrArg (· % 2) (by constructive_ring)
 
 /-- Written into a tick, odd or even shows the order after all. -/
-theorem odd_or_even_tick_shows_order : ¬ HidesItsOrder (tick intSteps oddOrEven) := fun hidden =>
-  odd_or_even_hides_order_and_signals.2.2 ((tick_hides_order_if_and_only_if_pull_has_no_signal odd_or_even_hides_order_and_signals.1).1 hidden)
+theorem not_hidesItsOrder_tick_oddOrEven : ¬ HidesItsOrder (tick intSteps oddOrEven) := fun hidden =>
+  hidesItsOrder_oddOrEven_and_not_pairNoSignal.2.2 ((tick_hides_order_if_and_only_if_pull_has_no_signal hidesItsOrder_oddOrEven_and_not_pairNoSignal.1).1 hidden)
 
 /-- **What a clock that coasts is for.** "Take the larger of my clock and my left neighbour's" forgets how the clock was moving. It keeps its own zero and hides its order, it doesn't keep its own motion, so it is no tick of a pull (`step_keeps_zero_and_motion_if_and_only_if_tick_of_pull`), and it is bent: one step ahead moves the cell by one, one step behind by nothing. -/
 theorem larger_clock_hides : (∀ c x l : Int, max (c + x) (c + l) = c + max x l) ∧ HidesItsOrder (fun w : Place → Int => max (w .cell) (w .left)) ∧ ¬ KeepsZeroAndMotion intSteps (fun _ x l _ => max x l) ∧ max (0 : Int) 1 - max 0 0 ≠ max (0 : Int) 0 - max 0 (-1) := by

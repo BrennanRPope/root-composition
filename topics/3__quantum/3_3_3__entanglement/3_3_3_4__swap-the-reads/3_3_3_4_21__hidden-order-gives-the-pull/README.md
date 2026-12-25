@@ -38,7 +38,7 @@ It depends on what the pull is written into. All of these are for pulls with the
 | The step used at both ends | What a hidden order says | What slips through |
 |---|---|---|
 | **the tick:** go on as before, and add the pull | exactly the pulls that send no signal, on every dial | nothing |
-| **the bare pull,** with no clock | no signal, if the pull tells gaps apart on one side: different gaps there, the other side level, give different pulls (`pull_alone_has_no_signal_when_order_hidden`). Every pull that sends no signal hides (`pull_alone_hides_order_when_no_signal`) | a pull that reads only odd or even (`odd_or_even_hides_order_and_signals`). Written into a tick, it is caught (`odd_or_even_tick_shows_order`) |
+| **the bare pull,** with no clock | no signal, if the pull tells gaps apart on one side: different gaps there, the other side level, give different pulls (`pull_alone_has_no_signal_when_order_hidden`). Every pull that sends no signal hides (`pull_alone_hides_order_when_no_signal`) | a pull that reads only odd or even (`hidesItsOrder_oddOrEven_and_not_pairNoSignal`). Written into a tick, it is caught (`not_hidesItsOrder_tick_oddOrEven`) |
 | **a step that forgets** how the clock was moving | not enough by itself | "take the larger of my clock and my neighbour's" (`larger_clock_hides`). It doesn't keep its own motion, so it is no tick of a pull |
 | **the bare pull against a far step that adds,** sizes only, at dial zero | exactly the lines with nothing left at rest (`hidden_order_gives_line`) | nothing |
 
