@@ -135,8 +135,8 @@ doesn't have:
 3. **More directions of space.** With one, Einstein's equation says nothing. A cut is then a surface and the tie an area.
 4. **An empty state that looks the same to every observer,** which is the fair-grid miss again.
 
-The first test to try is small: put a clump of extra meetings in a flat history and see whether ties and counting still
-agree, and whether the change in the tie is proportional to the clump.
+The first small test is done, and it misses: a clump of extra meetings is seen by counting and not by ties, because flat
+space here is already tied to the limit ([4.5.6.1](4_5_6_1__clump/README.md)). It names the next one: meetings that tie only in part.
 
 ## Put in by hand
 

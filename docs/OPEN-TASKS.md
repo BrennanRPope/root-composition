@@ -60,7 +60,7 @@ Each would be unblocked once one claim it uses is proved. Proving that one first
 - **C81** waits on **C80**: Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no shared clock forces loop turns) and to renaming cells; smoothness and second order hold far above the cell; 4D follows from complex values (C82); fairness to sliding points holds exactly at first order on any grid, and fully only as the grid refines.
 - **C131** waits on **C130**: Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying size and zero divisors) and 7 parts has none; the operation's unit shell closes into a sphere only in 1, 2, 4 and 8 parts, the Hopf reading loses a frame's own zero of turn, and lowering k loses no dimension: gaining and losing dimensions hold in form, not derived.
 
-## 3. Open pages: 276 pages with a named gap
+## 3. Open pages: 277 pages with a named gap
 
 Each page marked O on the [tree](TREE.md) says what is missing near its top. Anyone may pick one up.
 
@@ -165,7 +165,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 4: 137 open pages</summary>
+<details><summary>Branch 4: 138 open pages</summary>
 
 - [4.2.3](../topics/4__gravity/4_2_3__curved-space/README.md) Curved space from the theory: counting and the river
 - [4.2.4](../topics/4__gravity/4_2_4__gravity-from-theory/README.md) Gravity from the theory: frame dragging and the inverse-square law (Nov 25, 2026)
@@ -302,6 +302,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 - [4.5.5](../topics/4__gravity/4_5_5__spin-networks/README.md) Penrose's spin networks: from angles to distances
 - [4.5.5.1](../topics/4__gravity/4_5_5__spin-networks/4_5_5_1__one-dial/README.md) Why only one complex dial?
 - [4.5.6](../topics/4__gravity/4_5_6__shared-records/README.md) Shared records as a distance: entries two logs share obey the triangle rule, and on one history of meetings ties and counting read the same space, flat or growing
+- [4.5.6.1](../topics/4__gravity/4_5_6__shared-records/4_5_6_1__clump/README.md) A clump of extra meetings: counting sees it and ties do not, since flat space is already tied to the limit (a miss, set down before the run)
 - [4.6.1](../topics/4__gravity/4_6_1__warp-bubble/README.md) Warp bubbles, wormholes and artificial gravity through the circle operation (Nov 25–26, 2026)
 - [4.6.2](../topics/4__gravity/4_6_2__klein-universe/README.md) Is space itself shaped like a Klein bottle, or twisted at all?
 
