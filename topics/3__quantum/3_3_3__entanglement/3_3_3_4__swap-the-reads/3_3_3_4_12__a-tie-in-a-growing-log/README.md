@@ -57,7 +57,7 @@ For one pair the even coin was drawn from the hidden order on [3.3.3.4.7](../3_3
 **A lead worth following? Yes, the strongest of this run.** The gravity side grows its space from a log like 4.4.38's, where which events exist is an outcome. That log can now carry a tied pair without showing its order. So ties and growth no longer need two separate logs.
 
 **What it could become**
-- *Any number of ties.* What it would take: turning one tie at a time, through orders that stay legal, as on [3.3.3.4.2](../3_3_3_4_2__pairs-in-a-square/README.md).
+- *Any number of ties.* Done on [3.3.3.4.13](../3_3_3_4_13__one-record-nothing-reaches/README.md), which also takes away the tie put in by hand.
 - *A tie inside gravity's own accounts.* 4.4.38's part B carries the accounts that bend space, and they read parents only. What it would take: an account that also carries a coin, and a place where two of its births are tied.
 
 ## Set down before the proof

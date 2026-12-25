@@ -5,7 +5,7 @@
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-strand/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
-  A. Strands, meetings, and the past of an end, read off the list of meetings.
+  A. Strands, acts on them, meetings, and the past of an end, read off the list of meetings. `acts_swap`: acts with no strand in common trade places.
   B. `pasts_first`: the two pasts can be written first and everything else last.
   C. `meeting_elsewhere`: a meeting that touches neither end leaves their table alone, up to scale.
   D. `no_tie_without_a_shared_strand`: so two ends whose pasts start untied have a product table.
@@ -34,6 +34,40 @@ theorem put_here (x : I → V) (i : I) (p : V) : put x i p i = p := ite_eq_left 
 
 omit [Entries V] [DecidableEq V] in
 theorem put_there (x : I → V) {i k : I} (p : V) (h : k ≠ i) : put x i p k = x k := ite_eq_right h
+
+/-- **An act on some of the strands.** It touches the arrows on its own strands and nowhere else. A meeting, a turn of one strand and a reading are acts.
+Plain words: `uses` says which strands are its own. The new arrow for x is a mix of old arrows, one for each `Way` its strands could have stood before; `put` says how they stood. How much of each goes in, `rule`, hangs only on how its own strands stand now.
+Formal: a local operation, a kernel that is the identity off `uses`. Known as a gate or a measurement in quantum circuits. -/
+structure Act (I V : Type) where
+  Way : Type
+  [ways : Entries Way]
+  uses : I → Bool
+  put : Way → I → V
+  rule : (I → V) → Way → Int
+  own : ∀ x y, (∀ i, uses i = true → x i = y i) → rule x = rule y
+
+attribute [instance] Act.ways
+
+/-- The values x, with the act's own strands standing the way p. -/
+def Act.before (d : Act I V) (x : I → V) (p : d.Way) : I → V := fun i => if d.uses i = true then d.put p i else x i
+
+/-- The arrows after the act. -/
+def Act.on (d : Act I V) (v : Arrows I V) : Arrows I V := fun x => total fun p => d.rule x p * v (d.before x p)
+
+omit [DecidableEq I] [Entries V] [DecidableEq V] in
+/-- **Acts with no strand in common trade places,** whatever they do.
+Plain words: two people each work on their own strings of one instrument. Who goes first makes no difference to it.
+Formal: if no strand is used by both, d after e is e after d, on any arrows. -/
+theorem acts_swap {d e : Act I V} (apart : ∀ i, d.uses i = true → e.uses i = true → False) (v : Arrows I V) : d.on (e.on v) = e.on (d.on v) := funext fun x => by
+  have far : ∀ {d e : Act I V}, (∀ i, d.uses i = true → e.uses i = true → False) → ∀ p, e.rule (d.before x p) = e.rule x := fun h p => Act.own _ _ _ fun i hi => ite_eq_right fun di => h i di hi
+  have both : ∀ p r, e.before (d.before x p) r = d.before (e.before x r) p := fun p r => funext fun i => by
+    unfold Act.before
+    by_cases hd : d.uses i = true
+    · rw [ite_eq_right fun he => apart i hd he, ite_eq_left hd, ite_eq_left hd]
+    · rw [ite_eq_right hd, ite_eq_right hd]
+  show (total fun p => d.rule x p * total fun r => e.rule (d.before x p) r * v (e.before (d.before x p) r)) = total fun r => e.rule x r * total fun p => d.rule (e.before x r) p * v (d.before (e.before x r) p)
+  rw [total_congr fun p => (total_times _ _).symm, total_swap]
+  exact total_congr fun r => (total_congr fun p => by rw [far apart, far fun i a b => apart i b a, both]; constructive_ring).trans (total_times _ _)
 
 /-- **A meeting:** two strands whose arrows are turned together by a whole-number rule that keeps squares, up to a scale. -/
 structure Meeting (I V : Type) [Entries V] [DecidableEq V] where
@@ -66,24 +100,30 @@ def Only (G : I → Bool) (v : Arrows I V) : Prop := ∀ x y, (∀ k, G k = true
 
 /-! ## B. The two pasts first, everything else last -/
 
+/-- A meeting is an act on its two strands. -/
+def Meeting.act (m : Meeting I V) : Act I V where
+  Way := V × V
+  uses k := decide (k = m.a) || decide (k = m.b)
+  put p k := if k = m.b then p.2 else p.1
+  rule x := m.rule (x m.a, x m.b)
+  own x y h := by rw [h m.a (by rw [decide_eq_true rfl]; rfl), h m.b (by rw [decide_eq_true rfl, Bool.or_true])]
+
+theorem Meeting.act_on (m : Meeting I V) (v : Arrows I V) : m.act.on v = m.on v := funext fun x => total_congr fun p => by
+  have e : m.act.before x p = m.set x p := funext fun k => by
+    unfold Act.before Meeting.set put
+    show (if (decide (k = m.a) || decide (k = m.b)) = true then if k = m.b then p.2 else p.1 else x k) = _
+    by_cases kb : k = m.b
+    · rw [ite_eq_left kb, ite_eq_left kb, ite_eq_left (by rw [decide_eq_true kb, Bool.or_true])]
+    · by_cases ka : k = m.a
+      · rw [ite_eq_right kb, ite_eq_right kb, ite_eq_left ka, ite_eq_left (by rw [decide_eq_true ka]; rfl)]
+      · refine Eq.trans ?_ ((ite_eq_right kb).trans (ite_eq_right ka)).symm; exact ite_eq_right (by rw [decide_eq_false ka, decide_eq_false kb]; decide)
+  rw [e]; rfl
+
 /-- Meetings with no strand in common trade places. -/
-theorem meetings_swap {m n : Meeting I V} (h : ∀ k, (k = m.a ∨ k = m.b) → k ≠ n.a ∧ k ≠ n.b) (v : Arrows I V) : m.on (n.on v) = n.on (m.on v) := funext fun x => by
-  have aa := h _ (.inl rfl); have bb := h _ (.inr rfl)
-  have far : ∀ p, (m.set x p n.a, m.set x p n.b) = (x n.a, x n.b) := fun p => by
-    unfold Meeting.set; rw [put_there _ _ bb.1.symm, put_there _ _ aa.1.symm, put_there _ _ bb.2.symm, put_there _ _ aa.2.symm]
-  have near : ∀ r, (n.set x r m.a, n.set x r m.b) = (x m.a, x m.b) := fun r => by
-    unfold Meeting.set; rw [put_there _ _ aa.2, put_there _ _ aa.1, put_there _ _ bb.2, put_there _ _ bb.1]
-  have both : ∀ p r, n.set (m.set x p) r = m.set (n.set x r) p := fun p r => funext fun k => by
-    unfold Meeting.set put
-    by_cases ka : k = m.a
-    · rw [ite_eq_right (ka ▸ aa.2), ite_eq_right (ka ▸ aa.1), ite_eq_right (c := k = n.b) (ka ▸ aa.2), ite_eq_right (c := k = n.a) (ka ▸ aa.1)]
-    · by_cases kb : k = m.b
-      · rw [ite_eq_right (kb ▸ bb.2), ite_eq_right (kb ▸ bb.1), ite_eq_left kb, ite_eq_left kb]
-      · simp only [ite_eq_right ka, ite_eq_right kb]
-  show (total fun p => m.rule (x m.a, x m.b) p * total fun r => n.rule (m.set x p n.a, m.set x p n.b) r * v (n.set (m.set x p) r)) =
-    total fun r => n.rule (x n.a, x n.b) r * total fun p => m.rule (n.set x r m.a, n.set x r m.b) p * v (m.set (n.set x r) p)
-  rw [total_congr fun p => (total_times _ _).symm, total_swap]
-  exact total_congr fun r => (total_congr fun p => by rw [far, near, both]; constructive_ring).trans (total_times _ _)
+theorem meetings_swap {m n : Meeting I V} (h : ∀ k, (k = m.a ∨ k = m.b) → k ≠ n.a ∧ k ≠ n.b) (v : Arrows I V) : m.on (n.on v) = n.on (m.on v) := by
+  have uses : ∀ {m : Meeting I V} {k}, m.act.uses k = true → k = m.a ∨ k = m.b := fun u => ((Bool.or_eq_true ..).mp u).imp of_decide_eq_true of_decide_eq_true
+  have := acts_swap (d := m.act) (e := n.act) (fun k km kn => (uses kn).elim (h k (uses km)).1 (h k (uses km)).2) v
+  rwa [n.act_on, m.act_on, m.act_on, n.act_on] at this
 
 /-- A meeting inside G leaves alone a factor that looks only outside G. -/
 theorem meeting_inside (m : Meeting I V) {G : I → Bool} {u w : Arrows I V} (out : Only (fun k => !G k) w) (ha : G m.a = true) (hb : G m.b = true) : m.on (fun x => u x * w x) = fun x => m.on u x * w x := funext fun x => by

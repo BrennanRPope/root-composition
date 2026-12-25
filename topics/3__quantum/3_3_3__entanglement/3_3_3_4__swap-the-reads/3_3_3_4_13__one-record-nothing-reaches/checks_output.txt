@@ -1,0 +1,7 @@
+PASS R1 every order of births leaves the same events, the same words and the same record  900 logs of 300 random rules on 5 strands, 3469 orders
+PASS R2 which events exist is an outcome  it changes with the answers in 202 of 300 rules; 494 of the 900 logs have no live arrow, so they can't happen
+PASS R3 a reading finds something else when a far reading wrote something else, and neither was told  what it can write changes in 128 of 400 random pairs of unrelated readings
+PASS R4 no answers fixed beforehand fit: yes and yes at the turned settings is live, and no list that fits ever says it  5 of 16 lists fit
+PASS R5 it can fail: two births on one strand, with neither behind the other, and the order shows  in 200 of 200
+
+5/5 pass
