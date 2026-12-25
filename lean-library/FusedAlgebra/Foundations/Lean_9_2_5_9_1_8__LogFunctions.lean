@@ -24,7 +24,7 @@
   of one partition stand in the whole log's, at the words in its own directions (`entry_layerAggregatesOfSignedSteps_filter`).
 
   Known mathematics: reduced words in a free group; the degree of a product of elements 1 + v; projection of a series in
-  letters that don't commute onto some of its letters. Every name here is provisional. Core Lean 4 only: no `sorry`, no
+  letters that don't commute onto some of its letters. Core Lean 4 only: no `sorry`, no
   choice, no real numbers.
 -/
 
@@ -195,7 +195,7 @@ theorem nonzeroEntries_cons_of_ne {v : ι → R} (h : v ≠ fun _ => 0) (s : Boo
 /-- The compacted log as a word: the nonzero entries, reduced. -/
 def compactWord (l : List (SignedStep R ι)) : List ((ι → R) × Bool) := reduceWord ((nonzeroEntries l).map letterOfEntry)
 
-/-- **compactLog** (provisional name): the log with everything taken out that cancels where it stands.
+/-- **compactLog**: the log with everything taken out that cancels where it stands.
     Plain words: leave out the steps of nothing. Then, wherever a step stands next to its own undo, take out both, until no such pair is
     left. What is kept is kept as it was, in its old order.
     Formal: the reduced word of the nonzero entries (`CircleOp.reduceWord`), read back as entries.
@@ -306,7 +306,7 @@ end Compaction
 def decidableEqSteps {R ι : Type} [DecidableEq R] (dirs : List ι) (hd : ∀ i, i ∈ dirs) : DecidableEq (ι → R) := fun u v =>
   if h : ∀ i ∈ dirs, u i = v i then .isTrue (funext fun i => h i (hd i)) else .isFalse fun e => h fun i _ => congrFun e i
 
-section NetCount
+section NetStepCount
 variable {R ι : Type} [CommRing R] [DecidableEq (ι → R)]
 
 /-- What an entry counts for: 1 when its step is taken, −1 when it is undone, 0 when it goes nowhere. -/
@@ -327,61 +327,61 @@ theorem countOfEntry_le_one (s : SignedStep R ι) : countOfEntry s ≤ 1 := by
   · subst z; rw [countOfEntry_nothing] <;> decide
   · rw [countOfEntry_of_ne z] <;> cases s <;> decide
 
-/-- **netCount** (provisional name): the steps taken less the steps undone, not counting steps of nothing.
+/-- **netStepCount**: the steps taken less the steps undone, not counting steps of nothing.
     Formal: the aggregate on dial 0 of the entries' counts. Standard terms: the degree of a product of elements 1 + v and their inverses
     (algebra); the exponent sum of a word (group theory). -/
-def netCount (l : List (SignedStep R ι)) : Int := (chain 0 (l.map countOfEntry)).aggregate
+def netStepCount (l : List (SignedStep R ι)) : Int := (chain 0 (l.map countOfEntry)).aggregate
 
-theorem netCount_cons (s : SignedStep R ι) (l : List (SignedStep R ι)) : netCount (s :: l) = countOfEntry s + netCount l := by
-  show circK 0 (countOfEntry s) (netCount l) = _
+theorem netStepCount_cons (s : SignedStep R ι) (l : List (SignedStep R ι)) : netStepCount (s :: l) = countOfEntry s + netStepCount l := by
+  show circK 0 (countOfEntry s) (netStepCount l) = _
   exact circK_weight_zero _ _
 
 /-- **Unwinding never changes the net count**: a cancelled pair counts 0, a trade counts the same three steps. -/
-theorem UnwindsTo.netCount_eq {l l' : List (SignedStep R ι)} (h : UnwindsTo l l') : netCount l = netCount l' := by
+theorem UnwindsTo.netStepCount_eq {l l' : List (SignedStep R ι)} (h : UnwindsTo l l') : netStepCount l = netStepCount l' := by
   induction h with
   | refl => rfl
   | trans _ _ h1 h2 => exact h1.trans h2
-  | cons s _ ih => rw [netCount_cons, netCount_cons, ih]
-  | leave_out s l => rw [netCount_cons, countOfEntry_nothing, Int.zero_add]
-  | put_in s l => rw [netCount_cons, countOfEntry_nothing, Int.zero_add]
-  | cancel s v l => rw [netCount_cons, netCount_cons, ← Int.add_assoc, countOfEntry_undo, Int.zero_add]
+  | cons s _ ih => rw [netStepCount_cons, netStepCount_cons, ih]
+  | leave_out s l => rw [netStepCount_cons, countOfEntry_nothing, Int.zero_add]
+  | put_in s l => rw [netStepCount_cons, countOfEntry_nothing, Int.zero_add]
+  | cancel s v l => rw [netStepCount_cons, netStepCount_cons, ← Int.add_assoc, countOfEntry_undo, Int.zero_add]
   | trade s a b c l _ =>
-    simp only [netCount_cons]
+    simp only [netStepCount_cons]
     constructive_ring
 
 theorem length_cons_eq_one_add {α : Type} (a : α) (l : List α) : ((a :: l).length : Int) = 1 + (l.length : Int) := by
   rw [List.length_cons, Int.natCast_add]; exact Int.add_comm _ _
 
 /-- A log has at least as many entries as its net count. -/
-theorem netCount_le_length : ∀ l : List (SignedStep R ι), netCount l ≤ (l.length : Int)
+theorem netStepCount_le_length : ∀ l : List (SignedStep R ι), netStepCount l ≤ (l.length : Int)
   | [] => Int.le_refl 0
   | s :: l => by
-    rw [netCount_cons, length_cons_eq_one_add]
-    exact Int.add_le_add (countOfEntry_le_one s) (netCount_le_length l)
+    rw [netStepCount_cons, length_cons_eq_one_add]
+    exact Int.add_le_add (countOfEntry_le_one s) (netStepCount_le_length l)
 
 /-- When every step is taken and goes somewhere, the net count is the length. -/
-theorem netCount_of_taken : ∀ l : List (ι → R), (∀ v ∈ l, v ≠ fun _ => 0) →
-    netCount (l.map fun v => ((false, v) : SignedStep R ι)) = (l.length : Int)
+theorem netStepCount_of_taken : ∀ l : List (ι → R), (∀ v ∈ l, v ≠ fun _ => 0) →
+    netStepCount (l.map fun v => ((false, v) : SignedStep R ι)) = (l.length : Int)
   | [], _ => rfl
   | v :: l, h => by
-    have rest := netCount_of_taken l fun u hu => h u (List.mem_cons_of_mem _ hu)
+    have rest := netStepCount_of_taken l fun u hu => h u (List.mem_cons_of_mem _ hu)
     have one : countOfEntry ((false, v) : SignedStep R ι) = 1 := countOfEntry_of_ne (h v List.mem_cons_self) false
-    have cut : netCount ((v :: l).map fun v => ((false, v) : SignedStep R ι))
-        = countOfEntry ((false, v) : SignedStep R ι) + netCount (l.map fun v => ((false, v) : SignedStep R ι)) := netCount_cons _ _
+    have cut : netStepCount ((v :: l).map fun v => ((false, v) : SignedStep R ι))
+        = countOfEntry ((false, v) : SignedStep R ι) + netStepCount (l.map fun v => ((false, v) : SignedStep R ι)) := netStepCount_cons _ _
     rw [cut, one, rest, length_cons_eq_one_add]
 
-end NetCount
+end NetStepCount
 
 section GeneralPosition
 variable {R ι : Type} [CommRing R] [DecidableEq (ι → R)]
 
-/-- **NoThreeOnOneLine**: among the points P, three tips on one straight line are never three different points.
-    Formal: OnOneLine a b c, for a, b, c in P, only when two of them are equal.
+/-- **NoThreeCollinear**: among the points P, three tips on one straight line are never three different points.
+    Formal: Collinear a b c, for a, b, c in P, only when two of them are equal.
     Standard terms: points in general position, a cap set (geometry). -/
-def NoThreeOnOneLine (P : (ι → R) → Prop) : Prop := ∀ a b c, P a → P b → P c → OnOneLine a b c → a = b ∨ b = c ∨ a = c
+def NoThreeCollinear (P : (ι → R) → Prop) : Prop := ∀ a b c, P a → P b → P c → Collinear a b c → a = b ∨ b = c ∨ a = c
 
 /-- With no three tips on a line, every trade is a cancellation in disguise, so unwinding never changes the compacted log. -/
-theorem UnwindsTo.compactWord_eq {P : (ι → R) → Prop} (start : P fun _ => 0) (general : NoThreeOnOneLine P)
+theorem UnwindsTo.compactWord_eq {P : (ι → R) → Prop} (start : P fun _ => 0) (general : NoThreeCollinear P)
     {l l' : List (SignedStep R ι)} (h : UnwindsTo l l') : (∀ s ∈ l, P s.2) → compactWord l = compactWord l' := by
   induction h with
   | refl => exact fun _ => rfl
@@ -425,22 +425,22 @@ theorem length_le_of_equal_layer_aggregates (dirs : List ι) (hd : ∀ i, i ∈ 
   letI : DecidableEq (ι → R) := decidableEqSteps dirs hd
   rw [← layerAggregatesOfSignedSteps_taken] at h
   obtain ⟨m, h1, h2⟩ := (yield_equal_layer_aggregates_with_undos_iff_common_unwinding dirs hd hu _ l').mp h
-  have e := h1.netCount_eq.symm.trans h2.netCount_eq
-  rw [netCount_of_taken l hl] at e
-  exact Int.ofNat_le.mp (by rw [e]; exact netCount_le_length l')
+  have e := h1.netStepCount_eq.symm.trans h2.netStepCount_eq
+  rw [netStepCount_of_taken l hl] at e
+  exact Int.ofNat_le.mp (by rw [e]; exact netStepCount_le_length l')
 
 variable [DecidableEq (ι → R)]
 
-/-- **When no three tips share a line, the totals and the compacted log say the same** (provisional name).
+/-- **When no three tips share a line, the totals and the compacted log say the same**.
     Plain words: draw the steps as points, with the start as one more point. If no straight line holds three of them, two logs of such steps
     have the same totals exactly when they compact to the same log.
-    Formal: for P holding 0 with `NoThreeOnOneLine`, logs l and l' with steps in P, a dial with an inverse, a field with decidable equality and
+    Formal: for P holding 0 with `NoThreeCollinear`, logs l and l' with steps in P, a dial with an inverse, a field with decidable equality and
     finitely many directions: equal layer aggregates if and only if compactLog l = compactLog l'.
     Where three tips do share a line, a trade (page 9.2.5.9.1.6) can bring a step next to its undo that compaction, which moves nothing,
     leaves apart: see the example below.
     Standard terms: the elements 1 + k·v generate a free group (algebra); a canonical form (computer science). -/
 theorem yield_equal_layer_aggregates_iff_equal_compacted_logs (dirs : List ι) (hd : ∀ i, i ∈ dirs) {k u : R} (hu : u * k = 1)
-    {P : (ι → R) → Prop} (start : P fun _ => 0) (general : NoThreeOnOneLine P) {l l' : List (SignedStep R ι)} (hl : ∀ s ∈ l, P s.2)
+    {P : (ι → R) → Prop} (start : P fun _ => 0) (general : NoThreeCollinear P) {l l' : List (SignedStep R ι)} (hl : ∀ s ∈ l, P s.2)
     (hl' : ∀ s ∈ l', P s.2) : layerAggregatesOfSignedSteps k l = layerAggregatesOfSignedSteps k l' ↔ compactLog l = compactLog l' := by
   constructor
   · intro h
@@ -460,7 +460,7 @@ theorem yield_equal_layer_aggregates_iff_equal_compacted_logs (dirs : List ι) (
 
 /-- **Then the compacted log is the shortest**: no log of such steps with the same totals has fewer entries. -/
 theorem length_compactLog_le_of_equal_layer_aggregates (dirs : List ι) (hd : ∀ i, i ∈ dirs) {k u : R} (hu : u * k = 1)
-    {P : (ι → R) → Prop} (start : P fun _ => 0) (general : NoThreeOnOneLine P) {l l' : List (SignedStep R ι)} (hl : ∀ s ∈ l, P s.2)
+    {P : (ι → R) → Prop} (start : P fun _ => 0) (general : NoThreeCollinear P) {l l' : List (SignedStep R ι)} (hl : ∀ s ∈ l, P s.2)
     (hl' : ∀ s ∈ l', P s.2) (h : layerAggregatesOfSignedSteps k l = layerAggregatesOfSignedSteps k l') :
     (compactLog l).length ≤ l'.length := by
   rw [(yield_equal_layer_aggregates_iff_equal_compacted_logs dirs hd hu start general hl hl').mp h]
@@ -473,7 +473,7 @@ end Shortest
 section Examples
 
 -- Three tips on a line: a, undo b, c, undo a has no step next to its own undo, and still unwinds to c, undo b.
-example {R ι : Type} [CommRing R] {a b c : ι → R} (line : OnOneLine a b c) :
+example {R ι : Type} [CommRing R] {a b c : ι → R} (line : Collinear a b c) :
     UnwindsTo [(false, a), (true, b), (false, c), (true, a)] [(false, c), (true, b)] :=
   .trans (.trade false a b c [(true, a)] line) (.cons _ (.cons _ (.cancel false a [])))
 
