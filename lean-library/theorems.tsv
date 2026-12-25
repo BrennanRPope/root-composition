@@ -858,7 +858,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.yield_close_a
 FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurveRules.area_equal_of_values_equal	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurveRules.area_shift	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurveRules.area_under_exp_neg_from_one_to_two	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurveRules.halving_antitone	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurveRules.halving_antitone	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurveRules.le_of_points_with_slack	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurveRules.leftSum_split_close	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurveRules.right_equal_sub_of_add_equal	propext
@@ -874,7 +874,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCu
 FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurves.NumberCurve.value_lo_ge	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurves.NumberCurve.value_restrict	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurves.NumberCurve.value_shift	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.antitone_of_step	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.antitone_of_step	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cached_exp_one_lower_cut_at_step_8	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cached_exp_one_upper_cut_at_step_8	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cosTerm_half	propext, Quot.sound
@@ -1094,7 +1094,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes	Moves.Limits.CurveBoxes.gri
 FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes	Moves.Limits.CurveBoxes.grid_pieces_from_start	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes	Moves.Limits.CurveBoxes.nudge_half	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes	Moves.Limits.CurveBoxes.nudge_nonneg	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes	Moves.Limits.CurveBoxes.nudge_small	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes	Moves.Limits.CurveBoxes.nudge_small	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes	Moves.Limits.CurveBoxes.oneCurve_area_equal_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes	Moves.Limits.CurveBoxes.yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes	Moves.Limits.CurveBoxes.yield_number_curve_area_between_lower_and_upper_box_sums	propext, Quot.sound
@@ -1165,7 +1165,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_30__PowerOfNumber	Moves.Limits.PowerOfNumb
 FusedAlgebra.Foundations.Lean_9_2_5_4_30__PowerOfNumber	Moves.Limits.PowerOfNumber.zero_mul_equal	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.atRateSum_eq_aggregate	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.atRateSum_mul	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.atRateSum_within	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.atRateSum_within	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.atRate_zOf_closed	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.boxWidth_scale	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog	Moves.Limits.AreaLog.close_atSum	propext, Quot.sound
@@ -1211,8 +1211,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog	Moves.Limits.ExpOfLog.expLogA
 FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog	Moves.Limits.ExpOfLog.expLog_between	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog	Moves.Limits.ExpOfLog.expLog_equal_of_one_le	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog	Moves.Limits.ExpOfLog.expOfNumber_le_ofRat	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog	Moves.Limits.ExpOfLog.expSum_mul_one_sub_le	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog	Moves.Limits.ExpOfLog.expTerm_le_pow	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog	Moves.Limits.ExpOfLog.expSum_mul_one_sub_le	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog	Moves.Limits.ExpOfLog.expTerm_le_pow	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog	Moves.Limits.ExpOfLog.exp_log_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog	Moves.Limits.ExpOfLog.le_of_le_add_every	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog	Moves.Limits.ExpOfLog.leftSum_const	propext
@@ -1406,8 +1406,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea	Moves.Limits.AngleArea.angle
 FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea	Moves.Limits.AngleArea.area_under_angle_rate_equal_gregory_sum	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea	Moves.Limits.AngleArea.area_under_geoAlt	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea	Moves.Limits.AngleArea.geoAlt_even_le	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea	Moves.Limits.AngleArea.geoAlt_slope	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea	Moves.Limits.AngleArea.greg_climbs_like_geoAlt	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea	Moves.Limits.AngleArea.geoAlt_slope	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea	Moves.Limits.AngleArea.greg_climbs_like_geoAlt	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea	Moves.Limits.AngleArea.mul_angleRate_le_half	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea	Moves.Limits.AngleArea.pow_spread	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea	Moves.Limits.AngleArea.signed_within	propext
@@ -1613,7 +1613,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber
 FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.toInfinity_nonneg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_eq_rsum	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_le_cap	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_mono	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_mono	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_two	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atTerm_nonneg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atTerm_succ_le	propext
@@ -2014,7 +2014,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.Trig.sw_succ	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.cos_sq_add_sin_sq_equal_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.sin_one_four_places	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atSum_eq_rsum	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atSum_le_first	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atSum_le_first	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atSum_neg	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atSum_zero	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atTerm_bound	propext
@@ -2033,7 +2033,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.tail_step	prope
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.two_z_bounds	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.zOf_inv	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_inv_equal_neg	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_le_sub_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_le_sub_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_one_equal_zero	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_ten_four_places	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_two_four_places	propext, Quot.sound
@@ -3899,6 +3899,9 @@ FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.fall_le_pow
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.inv_pow_mul	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.layer_fact_le	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.layer_mul_fact	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.le_of_le_of_steps_rise	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.le_of_start_le_of_factors_le	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.le_of_start_le_of_steps_le	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.lt_of_mul_lt_mul_right	
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.map_rsum	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.pow2_le_fact	propext
@@ -3935,6 +3938,7 @@ FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_nat_lt	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.tri_mono	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.u_anti	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.u_step	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.within_of_start_within_of_steps_within	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_ge	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_le	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_nonneg	
@@ -3960,7 +3964,7 @@ FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.gma_lift	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.gma_zero	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.gpow_lift	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.greg_eq_aggregate	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.greg_even_le_odd	propext
+FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.greg_even_le_odd	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.greg_even_up	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.greg_odd_above	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.greg_odd_down	propext

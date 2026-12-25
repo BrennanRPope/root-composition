@@ -160,7 +160,7 @@ theorem gsum_le (q j : Moves.Fraction) (h : q * (1 + j) = 1) (hq : 0 ≤ q) (N :
 theorem gsum_pole {q : Moves.Fraction} (hq : 1 ≤ q) : ∀ N : Nat, (N : Moves.Fraction) ≤ gsum q N := fun N =>
   CircleOp.E.le_of_start_le_of_steps_le (fun N => (N : Moves.Fraction)) (gsum q) N (by simp only [gsum]; constructive_arith) fun k _ => by
     have := Moves.Limits.GammaFractions.one_le_pow hq (k + 1)
-    simp only [gsum]; rw [OrderedFieldFacts.natCast_add (α := Moves.Fraction)]; constructive_linarith
+    simp only [gsum]; rw [Lean.Grind.Semiring.natCast_succ]; constructive_linarith
 
 theorem lowest_rate_wins {x y : Moves.Fraction} (hy : 0 ≤ y) (hxy : y ≤ x) (n : Nat) :
     x ^ n / 2 ≤ (x ^ n + y ^ n) / 2 ∧ (x ^ n + y ^ n) / 2 ≤ x ^ n := by
