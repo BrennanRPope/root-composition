@@ -1,0 +1,6 @@
+PASS W1 the squares obey every local rule  400 random logs on four places
+PASS W2 without "the next step reads the record" something else fits: shares that are blind to where the strands started
+PASS W3 without "a step is what it does" something else fits: every place alike at each reading
+PASS W4 without "a reading splits" something else fits: every log has the share of the whole
+
+4/4 pass

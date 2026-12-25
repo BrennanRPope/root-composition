@@ -10,13 +10,13 @@
 
 *The picture:* cut every arrow's square into unit squares. They are all alike, so all that is left to do is count them.
 
-Lean, 372 lines, with no real numbers and no choice: [`Lean_3_3_3_4_14__OnlyTheRecordCounts.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_14__OnlyTheRecordCounts.lean). Checked besides: 4 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
+Lean, 398 lines, with no real numbers and no choice: [`Lean_3_3_3_4_14__OnlyTheRecordCounts.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_14__OnlyTheRecordCounts.lean). Checked besides: 4 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
 
 ## The statement in full
 
 **Given**
-- *a log* of steps on one record. It starts with every strand at rest. A step is a turn (which mixes arrows by whole numbers and keeps squares, up to a scale), a fresh strand at rest, or a reading, which writes an answer and keeps the arrows that agree with it;
-- *shares*: each log has a share of the runs, a value in any commutative ring, such as a fraction. A reading splits a log's share among its answers. A step that writes no answer leaves it as it is;
+- *a log* of steps on one record. It starts with every strand at rest. A step is a turn (which mixes arrows by whole numbers and keeps squares, up to a scale), or a reading, which writes an answer and keeps the arrows that agree with it;
+- *shares*: each log has a share of the runs, a value in any commutative ring, such as a fraction. A reading splits a log's share among its answers. A step that writes no answer leaves it as it is, and so do fresh strands standing idle beside the log;
 - *only the record counts*: two logs whose records are the same, up to scale, have the same share.
 
 **Then**
@@ -48,7 +48,7 @@ The same four steps serve every log at once. No sizes are gone through, and noth
 |---|---|
 | **No longer put in** | the squares; that equal arrows are equally likely; that a zero arrow never happens; that the reading order never shows |
 | **Counting (axiom 1a)** | each run through a reading writes one answer |
-| **Still by hand: only the record counts** | close to locality read on records (axiom 3a in [AXIOMS](../../../../../docs/AXIOMS.md)), which says that an update reads nothing but the record. It says more, though: it compares how often two different pasts happen |
+| **The one input: only the record counts** | drawn from smaller parts on [3.3.3.4.16](../3_3_3_4_16__why-only-the-record-counts/README.md): counting, idle strands, a next step that reads the record (axiom 3a in [AXIOMS](../../../../../docs/AXIOMS.md)), and steps that are what they do (core result 2.14) |
 | **Arrows that can cancel** | half earned, as on 3.3.3.4.13. That a cell's values are numbers with turns, a half turn being minus one, is core result 2.9 (values are complex, C82), and 2.10 carries it to many cells. That a birth may mix the arrows of a strand's different answers, by a turn that keeps squares, is still by hand. The proof uses any whole-number turn of any strands |
 | **Drawn from this on the next page** | the fair coin inside the growing log ([3.3.3.4.15](../3_3_3_4_15__a-coin-nobody-holds/README.md)) |
 
@@ -61,7 +61,7 @@ On [3.3.3.4.8](../3_3_3_4_8__split-far-away-squares-here/README.md) the squares 
 **A lead worth following? Yes.** Three inputs became one, and the one is a sentence about records, which is what the theory is about.
 
 **What it could become**
-- *Only the record counts, derived.* A smaller start may do: the next step hangs only on the record (axiom 3a), steps that do the same to every record are the same step (core result 2.14, meetings group), and a log reads back what it wrote (core result 2.7). What it would take: the four steps above with odds of the next answer in place of shares of the whole.
+- *Only the record counts, derived.* Done on [3.3.3.4.16](../3_3_3_4_16__why-only-the-record-counts/README.md), from locality read on records, grouping and counting.
 - *A finite pile of runs.* A share here is a fraction. For any finite set of logs a large enough pile of runs has these counts exactly; one pile can't serve every log there could be.
 
 ## Set down before the proof

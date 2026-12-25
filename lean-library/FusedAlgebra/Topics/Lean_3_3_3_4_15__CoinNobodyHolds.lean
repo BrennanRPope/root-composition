@@ -87,7 +87,7 @@ theorem Doing.step_scale (d : Doing I V) (l : Log (Strands I V)) : (d.step l).sc
 
 /-- **A log of births as a log of steps:** the births l, the latest first, one after the other from strands at rest at z. -/
 def grown (does : E → W → Doing I V) (h : History E W) (z : I → V) (l : List E) : Log (Strands I V) :=
-  l.foldr (fun e k => (h e).elim k fun w => (does e w).step k) (.rest _ z)
+  l.foldr (fun e k => (h e).elim k fun w => (does e w).step k) (.rest z)
 
 theorem grown_record (does : E → W → Doing I V) (h : History E W) (z : I → V) : ∀ l : List E, (grown does h z l).record = record (fun e w => (does e w).whole) h l (unit z)
   | [] => rfl
@@ -160,19 +160,6 @@ theorem no_guess_beats_it {ι : Type} (o : Shares K) (l : ι → Log X) (ask : �
 theorem the_record_never_settles_it (o : Shares K) (l : Log X) {ask : X.Ways → Bool} (even : Balanced l ask) {x : Bool} (settled : o.share (l.read ⟨Bool⟩ ask x) = 0) : o.share l = 0 := by
   have s : o.share (l.read ⟨Bool⟩ ask false) + (o.share (l.read ⟨Bool⟩ ask true) + 0) = o.share l := o.splits l ⟨Bool⟩ ask
   rw [← s, a_fair_coin o l even false x, a_fair_coin o l even true x, settled]; constructive_ring
-
-/-- The turn g on the first of two parts, the second left alone. -/
-def onFirst {A B : World} (g : Tab A.Ways A.Ways) : Tab (A.with B).Ways (A.with B).Ways := fun x y => g x.1 y.1 * unit x.2 y.2
-
-theorem onFirst_turns {A B : World} {g : Tab A.Ways A.Ways} {r : Int} (hg : Turn g r) : Turn (onFirst (B := B) g) r := by
-  have half : ∀ {g : Tab A.Ways A.Ways}, Turn g r → times (onFirst (B := B) g) (transpose (onFirst g)) = scaled r still := fun {g} hg => funext fun x => funext fun z => by
-    refine (total_pair _).trans ((total_congr fun a => ?_).trans ((total_times (unit z.2 x.2) fun a => g x.1 a * g z.1 a).trans ?_))
-    · exact (total_congr fun b => show (g x.1 a * unit x.2 b) * (g z.1 a * unit z.2 b) = (g x.1 a * g z.1 a * unit z.2 b) * unit x.2 b by constructive_ring).trans ((total_unit _ _).trans (Int.mul_comm ..))
-    · show unit z.2 x.2 * (times g (transpose g)) x.1 z.1 = r * unit z x
-      rw [hg.rows, ← unit_pair z.1 z.2 x]; show _ * (r * unit z.1 x.1) = _; constructive_ring
-  have flip : transpose (onFirst (B := B) g) = onFirst (transpose g) := funext fun x => funext fun y => congrArg (g y.1 x.1 * ·) (unit_comm ..)
-  refine ⟨hg.positive, half hg, ?_⟩
-  have := half hg.transpose; rw [← flip] at this; exact this
 
 /-- **An evenly tied pair tosses a fair coin.** Its table is a turn. Read one end first, at any setting g: every answer has as much behind it, so all come equally often. The coin that 3.3.3.4.12 put into the start is what the first reading finds.
 Formal: l holds the table t of two strands, t and g are turns; every answer p of the end turned by g has the same share. -/

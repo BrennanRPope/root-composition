@@ -10,7 +10,7 @@
 
 *The picture:* the old log had a coin in its pocket and a rule against peeking. This one has nothing in its pocket. No one can peek, because the answer isn't written yet.
 
-Lean, 197 lines, with no real numbers and no choice: [`Lean_3_3_3_4_15__CoinNobodyHolds.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_15__CoinNobodyHolds.lean). Checked besides, by a script on random growing logs: 5 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about three seconds).
+Lean, 184 lines, with no real numbers and no choice: [`Lean_3_3_3_4_15__CoinNobodyHolds.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_15__CoinNobodyHolds.lean). Checked besides, by a script on random growing logs: 5 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about three seconds).
 
 ## The statement in full
 
@@ -46,7 +46,7 @@ Lean, 197 lines, with no real numbers and no choice: [`Lean_3_3_3_4_15__CoinNobo
 |---|---|
 | **No longer put in** | the tie, its odds, the coin, and the rule that only the ends may read it |
 | **Used, and already in the theory** | one record for all strands (core result 2.10); parents and own strands only (axiom 3a); counting the runs (axiom 1a). See [AXIOMS](../../../../../docs/AXIOMS.md) |
-| **Still by hand: only the record counts** | logs that leave the same record come equally often. The tie's odds and the coin both rest on it |
+| **The one input: only the record counts** | logs that leave the same record come equally often. The tie's odds and the coin both rest on it. It is drawn from smaller parts on [3.3.3.4.16](../3_3_3_4_16__why-only-the-record-counts/README.md) |
 | **Arrows that can cancel** | half earned, as on 3.3.3.4.13: a cell's values are numbers with turns by core result 2.9; that a birth may mix the arrows of different answers, by a turn that keeps squares, is still by hand |
 
 **What this does not say.** It doesn't say what picks the answer in a single run. It says that the record doesn't, and that nothing written before knows. In a log where the past settles everything, the pick would have to hang on something that isn't on the record.
@@ -58,7 +58,7 @@ Lean, 197 lines, with no real numbers and no choice: [`Lean_3_3_3_4_15__CoinNobo
 **A lead worth following? Yes, the strongest so far on this road.** A log grown birth by birth, as gravity's log is, now has quantum ties, quantum odds and quantum chance, and never shows its order. What was three inputs is one sentence: only the record counts.
 
 **What it could become**
-- *Only the record counts, derived.* What it would take is set out on 3.3.3.4.14: start from locality read on records.
+- *Only the record counts, derived.* Done on [3.3.3.4.16](../3_3_3_4_16__why-only-the-record-counts/README.md), from locality read on records, grouping and counting.
 - *Why arrows mix.* A birth that turns one answer into a mix of two is the quantum step itself. What it would take: a reason why a strand's values can be turned into one another, and why the turns keep squares.
 - *A tie inside gravity's own accounts* (4.4.38, part B). What it would take: an account that also carries strands of this record.
 

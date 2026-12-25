@@ -365,6 +365,7 @@ import FusedAlgebra.Topics.Lean_3_3_3_4_12__TieInAGrowingLog
 import FusedAlgebra.Topics.Lean_3_3_3_4_13__OneRecord
 import FusedAlgebra.Topics.Lean_3_3_3_4_14__OnlyTheRecordCounts
 import FusedAlgebra.Topics.Lean_3_3_3_4_15__CoinNobodyHolds
+import FusedAlgebra.Topics.Lean_3_3_3_4_16__WhyOnlyTheRecord
 import FusedAlgebra.Topics.Lean_4_4_29_22__Yarn
 import FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet
 import FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice

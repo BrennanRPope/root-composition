@@ -5,7 +5,7 @@
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
-  A. `Log`: steps on one record. Turns, fresh strands at rest, readings.
+  A. `Log`: steps on one record, turns and readings. `Log.fresh`: the same log with idle strands beside it.
   B. `Shares`: how the runs divide over the logs. A reading splits, no other step does, and only the record counts.
   C. `zero_never_happens`, `one_arrow_alone`, `cells`: the pieces.
   D. `odds_are_squares`: the share of a log is the sum of its squared arrows over its scale. `squares_are_shares`: and the squares do obey the rules.
@@ -33,29 +33,72 @@ attribute [instance] World.list World.same
 /-- The strands of X together with those of Y. -/
 abbrev World.with (X Y : World) : World := ⟨X.Ways × Y.Ways⟩
 
-/-- **A log of steps on one record.** It starts at rest. A turn mixes the arrows and keeps squares, up to its scale; it may join any strands. A fresh strand comes in at rest. A reading asks a question about how the strands stand, writes one answer, and keeps the arrows that agree with it. -/
-inductive Log : World → Type 1
-  | rest (X : World) (z : X.Ways) : Log X
-  | turn {X : World} (l : Log X) (M : Tab X.Ways X.Ways) (q : Int) (turns : Turn M q) : Log X
-  | fresh {X : World} (l : Log X) (Y : World) (y : Y.Ways) : Log (X.with Y)
-  | read {X : World} (l : Log X) (A : World) (ask : X.Ways → A.Ways) (a : A.Ways) : Log X
+theorem unit_pair {A B : Type} [DecidableEq A] [DecidableEq B] (a : A) (b : B) (p : A × B) : unit a p.1 * unit b p.2 = unit (a, b) p := by
+  obtain ⟨x, y⟩ := p
+  unfold unit; by_cases h : x = a
+  · by_cases k : y = b
+    · rw [ite_eq_left h, ite_eq_left k, ite_eq_left (by rw [h, k])]; rfl
+    · rw [ite_eq_right k, ite_eq_right fun e => k (Prod.mk.inj e).2, Int.mul_zero]
+  · rw [ite_eq_right h, ite_eq_right fun e => h (Prod.mk.inj e).1, Int.zero_mul]
+
+/-- The turn g on the first of two parts, the second left alone. -/
+def onFirst {A B : World} (g : Tab A.Ways A.Ways) : Tab (A.with B).Ways (A.with B).Ways := fun x y => g x.1 y.1 * unit x.2 y.2
+
+theorem onFirst_turns {A B : World} {g : Tab A.Ways A.Ways} {r : Int} (hg : Turn g r) : Turn (onFirst (B := B) g) r := by
+  have half : ∀ {g : Tab A.Ways A.Ways}, Turn g r → times (onFirst (B := B) g) (transpose (onFirst g)) = scaled r still := fun {g} hg => funext fun x => funext fun z => by
+    refine (total_pair _).trans ((total_congr fun a => ?_).trans ((total_times (unit z.2 x.2) fun a => g x.1 a * g z.1 a).trans ?_))
+    · exact (total_congr fun b => show (g x.1 a * unit x.2 b) * (g z.1 a * unit z.2 b) = (g x.1 a * g z.1 a * unit z.2 b) * unit x.2 b by constructive_ring).trans ((total_unit _ _).trans (Int.mul_comm ..))
+    · show unit z.2 x.2 * (times g (transpose g)) x.1 z.1 = r * unit z x
+      rw [hg.rows, ← unit_pair z.1 z.2 x]; show _ * (r * unit z.1 x.1) = _; constructive_ring
+  have flip : transpose (onFirst (B := B) g) = onFirst (transpose g) := funext fun x => funext fun y => congrArg (g y.1 x.1 * ·) (unit_comm ..)
+  refine ⟨hg.positive, half hg, ?_⟩
+  have := half hg.transpose; rw [← flip] at this; exact this
+
+/-- **A log of steps on one record.** It starts with all its strands at rest. A turn mixes the arrows and keeps squares, up to its scale; it may join any strands. A reading asks a question about how the strands stand, writes one answer, and keeps the arrows that agree with it. -/
+inductive Log (X : World) : Type 1
+  | rest (z : X.Ways) : Log X
+  | turn (l : Log X) (M : Tab X.Ways X.Ways) (q : Int) (turns : Turn M q) : Log X
+  | read (l : Log X) (A : World) (ask : X.Ways → A.Ways) (a : A.Ways) : Log X
+
+variable {X : World}
 
 /-- The record: an arrow for each way the strands can stand. -/
-def Log.record : {X : World} → Log X → X.Ways → Int
-  | _, .rest _ z => unit z
-  | _, .turn l M _ _ => fun x => total fun y => M x y * l.record y
-  | _, .fresh l _ y => fun p => l.record p.1 * unit y p.2
-  | _, .read l _ ask a => fun x => if ask x = a then l.record x else 0
+def Log.record : Log X → X.Ways → Int
+  | .rest z => unit z
+  | .turn l M _ _ => fun x => total fun y => M x y * l.record y
+  | .read l _ ask a => fun x => if ask x = a then l.record x else 0
 
 /-- The scales of the turns, multiplied. With whole-number turns the arrows grow; this keeps the account. -/
-def Log.scale : {X : World} → Log X → Int
-  | _, .rest .. => 1
-  | _, .turn l _ q _ => q * l.scale
-  | _, .fresh l .. => l.scale
-  | _, .read l .. => l.scale
+def Log.scale : Log X → Int
+  | .rest _ => 1
+  | .turn l _ q _ => q * l.scale
+  | .read l .. => l.scale
+
+/-- **The same log with fresh strands Y beside it.** They stand idle at y from the start, and no step touches them. -/
+def Log.fresh (Y : World) (y : Y.Ways) : Log X → Log (X.with Y)
+  | .rest z => .rest (z, y)
+  | .turn l M q t => .turn (l.fresh Y y) (onFirst M) q (onFirst_turns t)
+  | .read l A ask a => .read (l.fresh Y y) A (fun p => ask p.1) a
+
+theorem fresh_record (Y : World) (y : Y.Ways) : ∀ (l : Log X) (p), (l.fresh Y y).record p = l.record p.1 * unit y p.2
+  | .rest z, p => (unit_pair z y p).symm
+  | .turn l M q t, p => by
+    show (total fun r => M p.1 r.1 * unit p.2 r.2 * (l.fresh Y y).record r) = (total fun a => M p.1 a * l.record a) * unit y p.2
+    refine (total_pair _).trans ((total_congr fun a => ?_).trans ((total_times (unit y p.2) fun a => M p.1 a * l.record a).trans (Int.mul_comm ..)))
+    exact (total_congr fun b => show M p.1 a * unit p.2 b * (l.fresh Y y).record (a, b) = (M p.1 a * l.record a * unit y b) * unit p.2 b by rw [fresh_record Y y l]; constructive_ring).trans ((total_unit _ _).trans (Int.mul_comm ..))
+  | .read l A ask a, p => by
+    show (if ask p.1 = a then (l.fresh Y y).record p else 0) = (if ask p.1 = a then l.record p.1 else 0) * unit y p.2
+    by_cases e : ask p.1 = a
+    · rw [ite_eq_left e, ite_eq_left e, fresh_record Y y l]
+    · rw [ite_eq_right e, ite_eq_right e, Int.zero_mul]
+
+theorem fresh_scale (Y : World) (y : Y.Ways) : ∀ l : Log X, (l.fresh Y y).scale = l.scale
+  | .rest _ => rfl
+  | .turn l _ q _ => congrArg (q * ·) (fresh_scale Y y l)
+  | .read l .. => fresh_scale Y y l
 
 /-- The squares of the arrows, added up. -/
-def Log.squares {X : World} (l : Log X) : Int := total fun x => l.record x * l.record x
+def Log.squares (l : Log X) : Int := total fun x => l.record x * l.record x
 
 /-! ## B. Shares -/
 
@@ -67,7 +110,7 @@ attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
 def addUp {A : Type} [Entries A] (f : A → K) : K := ((Entries.list : List A).map f).foldr (· + ·) 0
 
 /-- **How the runs divide over the logs.** A share says how large a part of the runs go that way; its values may be in any commutative ring, such as fractions.
-`splits`: each run through a reading writes one answer. `turns` and `waits`: a step that writes no answer sends every run on.
+`splits`: each run through a reading writes one answer. `turns` and `waits`: a step that writes no answer sends every run on, and so do fresh strands standing idle.
 `only_the_record`: two logs that leave the same record, up to its scale, have the same share. Nothing says that a share is positive, how it depends on the record, or that a zero arrow has none. -/
 structure Shares (K : Type) [Lean.Grind.CommRing K] where
   share : {X : World} → Log X → K
@@ -95,7 +138,7 @@ Formal: if every arrow of l is 0 then share l = 0. -/
 theorem zero_never_happens (o : Shares K) {X : World} (l : Log X) (dead : ∀ x, l.record x = 0) : o.share l = 0 := by
   let Two : World := ⟨Bool⟩
   let f : Log (X.with Two) := l.fresh Two false
-  have fd : ∀ p, f.record p = 0 := fun p => (congrArg (· * unit false p.2) (dead p.1)).trans (Int.zero_mul _)
+  have fd : ∀ p, f.record p = 0 := fun p => (fresh_record ..).trans ((congrArg (· * unit false p.2) (dead p.1)).trans (Int.zero_mul _))
   have each : ∀ b : Two.Ways, o.share (f.read Two (fun p => p.2) b) = o.share f := fun b => o.only_the_record _ _ 1 1 (by decide) (by decide)
     (fun p => by show 1 * (if p.2 = b then f.record p else 0) = _; rw [fd, ite_self]) rfl
   have two := o.splits f Two fun p => p.2
@@ -119,7 +162,7 @@ theorem one_arrow_alone (o : Shares K) {X : World} {k r : Log X} {c d : X.Ways} 
   show N * (total fun y => still (exchange c d x) y * k.record y) = _
   rw [moved, hr]; constructive_ring
 
-variable {X S : World}
+variable {S : World}
 
 /-- Room beside X: one place at rest, and for each s as many cells as the square of n s. -/
 abbrev room (n : S.Ways → Int) : World := ⟨Fin 1 ⊕ Cell n⟩
@@ -133,14 +176,6 @@ theorem unit_twice {A : Type} [DecidableEq A] (a b : A) : unit a b * unit a b = 
   unfold unit; by_cases h : b = a
   · rw [ite_eq_left h]; rfl
   · rw [ite_eq_right h]; rfl
-
-theorem unit_pair {A B : Type} [DecidableEq A] [DecidableEq B] (a : A) (b : B) (p : A × B) : unit a p.1 * unit b p.2 = unit (a, b) p := by
-  obtain ⟨x, y⟩ := p
-  unfold unit; by_cases h : x = a
-  · by_cases k : y = b
-    · rw [ite_eq_left h, ite_eq_left k, ite_eq_left (by rw [h, k])]; rfl
-    · rw [ite_eq_right k, ite_eq_right fun e => k (Prod.mk.inj e).2, Int.mul_zero]
-  · rw [ite_eq_right h, ite_eq_right fun e => h (Prod.mk.inj e).1, Int.zero_mul]
 
 private theorem square_positive {n : Int} (live : n ≠ 0) : 0 < n * n := by
   rcases Int.lt_or_lt_of_ne live with h | h
@@ -168,7 +203,7 @@ theorem cut_open (o : Shares K) (n : S.Ways → Int) {k : Log X} {x : X.Ways} {s
     ∃ r : Log (X.with (room n)), o.share r = o.share k ∧ (∀ p, r.record p = (n s * n s) * cut n x s p) ∧ r.scale = (n s * n s) * (n s * n s) * k.scale := by
   let f := k.fresh (room n) (.inl 0)
   have one : ∀ i j : Fin 1, unit i j = 1 := fun i j => ite_eq_left (Subsingleton.elim ..)
-  have at_rest : ∀ p, f.record p = n s * unit (x, .inl 0) p := fun p => by show k.record p.1 * _ = _; rw [alone, Int.mul_assoc]; exact congrArg _ (unit_pair x (Sum.inl 0) p)
+  have at_rest : ∀ p, f.record p = n s * unit (x, .inl 0) p := fun p => (fresh_record _ _ k p).trans (by rw [alone, Int.mul_assoc]; exact congrArg _ (unit_pair x (Sum.inl 0) p))
   have pos := square_positive live
   obtain ⟨F, turn, onto⟩ := turn_onto (S := Fin 1) (a := fun _ p => f.record p) (b := fun _ p => cut n x s p) (w := fun _ => n s * n s) (k := fun _ => 1) pos
     (fun i j => by
@@ -183,7 +218,7 @@ theorem cut_open (o : Shares K) (n : S.Ways → Int) {k : Log X} {x : X.Ways} {s
         · show _ * 0 = _; rw [Int.mul_zero]; rfl
         · rw [← unit_pair]; show n s * (unit x y * 0) * _ = _; rw [Int.mul_zero, Int.mul_zero, Int.zero_mul]; rfl, total_times, Int.zero_mul])
     (fun _ => Int.one_mul _)
-  refine ⟨f.turn F _ turn, (o.turns ..).trans (o.waits ..), fun p => ?_, rfl⟩
+  refine ⟨f.turn F _ turn, (o.turns ..).trans (o.waits ..), fun p => ?_, congrArg (n s * n s * (n s * n s) * ·) (fresh_scale ..)⟩
   refine Eq.trans ?_ (congrFun (congrFun onto 0) p)
   exact total_congr fun q => Int.mul_comm ..
 
@@ -213,33 +248,27 @@ theorem worth_its_square (o : Shares K) (n : S.Ways → Int) {k : Log X} {x : X.
 /-! ## D. The squares -/
 
 /-- The strands of a log as they stood at rest. -/
-def Log.origin : {X : World} → Log X → X.Ways
-  | _, .rest _ z => z
-  | _, .turn l .. => l.origin
-  | _, .fresh l _ y => (l.origin, y)
-  | _, .read l .. => l.origin
+def Log.origin : Log X → X.Ways
+  | .rest z => z
+  | .turn l .. => l.origin
+  | .read l .. => l.origin
 
 /-- The same log with its readings left out. -/
-def Log.unread : {X : World} → Log X → Log X
-  | _, .rest X z => .rest X z
-  | _, .turn l M q t => .turn l.unread M q t
-  | _, .fresh l Y y => .fresh l.unread Y y
-  | _, .read l .. => l.unread
+def Log.unread : Log X → Log X
+  | .rest z => .rest z
+  | .turn l M q t => .turn l.unread M q t
+  | .read l .. => l.unread
 
-theorem unread_scale : ∀ {X : World} (l : Log X), l.unread.scale = l.scale
-  | _, .rest .. => rfl
-  | _, .turn l _ q _ => congrArg (q * ·) (unread_scale l)
-  | _, .fresh l .. => unread_scale l
-  | _, .read l .. => unread_scale l
+theorem unread_scale : ∀ l : Log X, l.unread.scale = l.scale
+  | .rest _ => rfl
+  | .turn l _ q _ => congrArg (q * ·) (unread_scale l)
+  | .read l .. => unread_scale l
 
 /-- Every run goes through a log without readings. -/
-theorem unread_share (o : Shares K) : ∀ {X : World} (l : Log X), o.share l.unread = o.share (.rest X l.origin)
-  | _, .rest .. => rfl
-  | _, .turn l .. => (o.turns ..).trans (unread_share o l)
-  | _, .read l .. => unread_share o l
-  | _, .fresh l Y y => (o.waits ..).trans ((unread_share o l).trans ((o.waits (.rest _ l.origin) Y y).symm.trans (o.only_the_record _ _ 1 1 (by decide) (by decide) (fun p => by
-      show 1 * (unit l.origin p.1 * unit y p.2) = 1 * unit (l.origin, y) p
-      rw [unit_pair]) rfl)))
+theorem unread_share (o : Shares K) : ∀ l : Log X, o.share l.unread = o.share (.rest l.origin)
+  | .rest _ => rfl
+  | .turn l .. => (o.turns ..).trans (unread_share o l)
+  | .read l .. => unread_share o l
 
 /-- A turn multiplies the sum of the squares by its scale. -/
 theorem turn_squares (l : Log X) {M : Tab X.Ways X.Ways} {q : Int} (t : Turn M q) : (l.turn M q t).squares = q * l.squares := by
@@ -253,20 +282,17 @@ theorem turn_squares (l : Log X) {M : Tab X.Ways X.Ways} {q : Int} (t : Turn M q
 theorem fresh_squares (l : Log X) (Y : World) (y : Y.Ways) : (l.fresh Y y).squares = l.squares := by
   refine (total_pair _).trans (total_congr fun x => ?_)
   refine Eq.trans (total_congr fun b => ?_) (total_unit (fun _ => l.record x * l.record x) y)
-  show (l.record x * unit y b) * (l.record x * unit y b) = _
-  rw [show ∀ r u : Int, r * u * (r * u) = r * r * (u * u) from fun r u => by constructive_ring, unit_twice]
+  rw [fresh_record, show ∀ r u : Int, r * u * (r * u) = r * r * (u * u) from fun r u => by constructive_ring, unit_twice]
 
-theorem unread_squares : ∀ {X : World} (l : Log X), l.unread.squares = l.unread.scale
-  | _, .rest X z => (total_congr fun x => (unit_twice z x).trans (Int.one_mul _).symm).trans (total_unit (fun _ => 1) z)
-  | _, .turn l _ q t => (turn_squares l.unread t).trans (congrArg (q * ·) (unread_squares l))
-  | _, .read l .. => unread_squares l
-  | _, .fresh l Y y => (fresh_squares l.unread Y y).trans (unread_squares l)
+theorem unread_squares : ∀ l : Log X, l.unread.squares = l.unread.scale
+  | .rest z => (total_congr fun x => (unit_twice z x).trans (Int.one_mul _).symm).trans (total_unit (fun _ => 1) z)
+  | .turn l _ q t => (turn_squares l.unread t).trans (congrArg (q * ·) (unread_squares l))
+  | .read l .. => unread_squares l
 
-theorem scale_positive : ∀ {X : World} (l : Log X), 0 < l.scale
-  | _, .rest .. => Int.one_pos
-  | _, .turn l _ _ t => Int.mul_pos t.positive (scale_positive l)
-  | _, .fresh l .. => scale_positive l
-  | _, .read l .. => scale_positive l
+theorem scale_positive : ∀ l : Log X, 0 < l.scale
+  | .rest _ => Int.one_pos
+  | .turn l _ _ t => Int.mul_pos t.positive (scale_positive l)
+  | .read l .. => scale_positive l
 
 theorem some_live {A : Type} [Entries A] {f : A → Int} (h : total f ≠ 0) : ∃ a, f a ≠ 0 := by
   have : ∀ l : List A, (l.map f).sum ≠ 0 → ∃ a, f a ≠ 0 := fun l => by
@@ -277,7 +303,7 @@ theorem some_live {A : Type} [Entries A] {f : A → Int} (h : total f ≠ 0) : �
 
 /-- **One price for all arrows of a log.** Read how all its strands stand. Each answer x has the square of its arrow, times one share u that is the same for all; and the share at rest is the scale times u.
 So equal arrows are equally likely, whatever the log has written before. -/
-theorem one_price (o : Shares K) (l : Log X) : ∃ u : K, (∀ x, o.share (l.read X id x) = ((l.record x * l.record x : Int) : K) * u) ∧ o.share (.rest X l.origin) = (l.scale : K) * u := by
+theorem one_price (o : Shares K) (l : Log X) : ∃ u : K, (∀ x, o.share (l.read X id x) = ((l.record x * l.record x : Int) : K) * u) ∧ o.share (.rest l.origin) = (l.scale : K) * u := by
   let S : World := ⟨X.Ways ⊕ X.Ways⟩
   let n : S.Ways → Int := Sum.elim l.record l.unread.record
   have whole : l.unread.squares = l.scale := (unread_squares l).trans (unread_scale l)
@@ -331,7 +357,7 @@ theorem answers_by_squares (o : Shares K) (l : Log X) : ∃ u : K, ∀ (A : Worl
 Plain words: suppose each run writes one answer at each reading, and logs that leave the same record have the same share of the runs. Then a log's share is the sum of the squares of its arrows, set against its scale. No square was put in, nor that equal arrows are equally likely, nor that a zero arrow never happens, nor that shares are positive.
 Shape: cut every arrow's square into unit squares, all alike. Counting them is all that is left to do.
 Formal: for any rule of shares with values in a commutative ring, and any log l: scale(l) · share(l) = |record(l)|² · share(rest). -/
-theorem odds_are_squares (o : Shares K) (l : Log X) : (l.scale : K) * o.share l = (l.squares : K) * o.share (.rest X l.origin) := by
+theorem odds_are_squares (o : Shares K) (l : Log X) : (l.scale : K) * o.share l = (l.squares : K) * o.share (.rest l.origin) := by
   obtain ⟨u, each, rest⟩ := one_price o l
   rw [← o.splits l X id, addUp_congr each, addUp_times, rest]; show _ * ((l.squares : K) * u) = _; constructive_ring
 
@@ -360,7 +386,7 @@ def squares_are_shares : Shares Moves.Fraction where
   turns l M q t := by
     show ((l.turn M q t).squares : Moves.Fraction) * ((q * l.scale : Int) : Moves.Fraction)⁻¹ = _
     rw [turn_squares]; exact ratio (Int.mul_pos t.positive (scale_positive l)) (scale_positive l) (by constructive_ring)
-  waits l Y y := by show ((l.fresh Y y).squares : Moves.Fraction) * _ = _; rw [fresh_squares]; rfl
+  waits l Y y := by show ((l.fresh Y y).squares : Moves.Fraction) * _ = _; rw [fresh_squares, fresh_scale]
   only_the_record l l' m n hm hn same fit := by
     refine ratio (scale_positive l) (scale_positive l') ?_
     have sq : m * m * l.squares = n * n * l'.squares := by
