@@ -58,7 +58,7 @@ Lean, 340 lines, with no real numbers and no choice: [`Lean_3_3_3_4_18__OneTickF
 **A lead worth following? Yes.** The growing log now makes its turns and its ties from one step, the tick that syncs clocks. What is left are readings, not rules.
 
 **What it could become**
-- *A line of any length.* The same two results with hands that a tick passes no further than the next cell.
+- *A line of any length.* Done for one strand on [3.3.3.4.19](../3_3_3_4_19__hands-on-a-line/README.md), with parts that a tick passes no further than the next cell. For two strands it is open.
 - *One reading in place of several.* "A birth is one tick of the record it touches" would cover both one strand and two. What it would take: the same wording for the pages on how often answers come.
 - *A tie one could look for.* The strength of the tie follows from the strengths of the pull. What it would take: a reason that picks the strength.
 

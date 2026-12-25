@@ -264,12 +264,12 @@ theorem signs_turn : Turn signs 4 := by
   · obtain ⟨⟨a, b⟩, c⟩ := x; obtain ⟨⟨p, q⟩, r⟩ := z
     revert a b c p q r; decide
 
-/-- Each way of swinging turned by its own hand. -/
-def spun (hand : Bool × Bool → Int × Int) : Tab Pair.Ways Pair.Ways := fun x y => unit x.1 y.1 * TheTickMixesArrows.byHand (hand x.1).1 (hand x.1).2 x.2 y.2
+/-- Many hands, one for each a, each turned by its own amount. Here: one for each way of swinging. -/
+def spun {A : Type} [DecidableEq A] (hand : A → Int × Int) : Tab (A × Bool) (A × Bool) := fun x y => unit x.1 y.1 * TheTickMixesArrows.byHand (hand x.1).1 (hand x.1).2 x.2 y.2
 
 /-- Hands of one length make a turn. -/
-theorem spun_turns {hand : Bool × Bool → Int × Int} {q : Int} (pos : 0 < q) (long : ∀ c, (hand c).1 * (hand c).1 + (hand c).2 * (hand c).2 = q) : Turn (spun hand) q := by
-  have half : ∀ {hand : Bool × Bool → Int × Int}, (∀ c, (hand c).1 * (hand c).1 + (hand c).2 * (hand c).2 = q) → times (spun hand) (transpose (spun hand)) = scaled q still := fun {hand} long => funext fun x => funext fun z => by
+theorem spun_turns {A : Type} [Entries A] [DecidableEq A] {hand : A → Int × Int} {q : Int} (pos : 0 < q) (long : ∀ c, (hand c).1 * (hand c).1 + (hand c).2 * (hand c).2 = q) : Turn (spun hand) q := by
+  have half : ∀ {hand : A → Int × Int}, (∀ c, (hand c).1 * (hand c).1 + (hand c).2 * (hand c).2 = q) → times (spun hand) (transpose (spun hand)) = scaled q still := fun {hand} long => funext fun x => funext fun z => by
     refine (total_pair _).trans ((total_congr fun p => show _ = (unit z.1 p * total fun c => TheTickMixesArrows.byHand (hand x.1).1 (hand x.1).2 x.2 c * TheTickMixesArrows.byHand (hand z.1).1 (hand z.1).2 z.2 c) * unit x.1 p from ?_).trans ((total_unit _ _).trans ?_))
     · rw [show ∀ s t r : Int, (s * t) * r = (r * s) * t from fun _ _ _ => by constructive_ring, ← total_times]
       exact total_congr fun c => by show (unit x.1 p * _) * (unit z.1 p * _) = _; constructive_ring
