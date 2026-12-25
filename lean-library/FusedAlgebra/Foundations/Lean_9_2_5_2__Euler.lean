@@ -43,9 +43,9 @@ def climbC (t : α) : Nat → α × α
   | n + 1 => cmul (climbC t n) (1, t)
 
 /-- **The stretches multiply.** Move chain: split's stretch part (`size2_cmul`) at each step, unwrapped
-along the climb, then read as the climb of t² on dial 1 (`stretch_climb`). -/
+along the climb, then read as the climb of t² on dial 1 (`slope_of_iterated_affine_map`). -/
 theorem euler_size (t : α) (n : Nat) : size2 (climbC t n) = (Aff.iter (view_as_affine_map 1 (t * t)) n).slope := by
-  rw [stretch_climb]
+  rw [slope_of_iterated_affine_map]
   induction n with
   | zero => simp only [climbC, size2, Semiring.pow_zero]; constructive_ring
   | succ n ih => rw [climbC, size2_cmul, ih, view_as_power_with_one_factor_split_off]; simp only [size2]; constructive_ring
@@ -106,7 +106,7 @@ theorem euler_walk (θ t a : α) (n : Nat) (ht : (n : α) * t = θ) (hy : t * t 
     (ha : t - t * t * t / 3 ≤ a ∧ a ≤ t) :
     (1 ≤ size2 (climbC t n) ∧ size2 (climbC t n) * (1 - (n : α) * (t * t)) ≤ 1) ∧
     (θ - θ * (t * t) / 3 ≤ wpow 0 a n ∧ wpow 0 a n ≤ θ) := by
-  rw [euler_size, stretch_climb, Semiring.one_mul]
+  rw [euler_size, slope_of_iterated_affine_map, Semiring.one_mul]
   exact ⟨euler_stretch_dies (t * t) n (Moves.Missing.sq_nonneg t) hy, euler_turn θ t a n ht ha⟩
 
 end Walk

@@ -219,8 +219,8 @@ theorem flatten (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) 
   wpow_add_copies k a m n
 
 /-- A climb's slope is the slope to the n-th power (the classic `wpow_lift`, as climb then stretch).
-    Not an RCL move: the move stretch_climb was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_pow`. -/
-theorem stretch_climb (k a : R) (n : Nat) : (Aff.iter (view_as_affine_map k a) n).slope = (1 + k * a) ^ n := by
+    Not an RCL move: the move stretch_climb was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_pow`. Was: `stretch_climb`. -/
+theorem slope_of_iterated_affine_map (k a : R) (n : Nat) : (Aff.iter (view_as_affine_map k a) n).slope = (1 + k * a) ^ n := by
   induction n with
   | zero => exact (Semiring.pow_zero _).symm
   | succ n ih => rw [Aff.iter, yield_slope_of_composition_equal_product_of_slopes, ih, slope_view_as_affine_map, view_as_power_with_one_factor_split_off]
@@ -257,8 +257,8 @@ variable {R : Type} [CommRing R]
 theorem slope_view_as_affine_map_neg_one (a : R) : (view_as_affine_map (-1) a).slope = 1 - a := by
   rw [slope_view_as_affine_map]; constructive_ring
 
-/-- …and reading the chance back: 1 minus the slope gives the element. -/
-theorem unstretch_neg_one (a : R) : 1 - (view_as_affine_map (-1) a).slope = a := by
+/-- …and reading the chance back: 1 minus the slope gives the element. Was: `unstretch_neg_one`. -/
+theorem element_eq_one_sub_slope_on_dial_neg_one (a : R) : 1 - (view_as_affine_map (-1) a).slope = a := by
   rw [slope_view_as_affine_map_neg_one]; constructive_ring
 
 /-- On dial −d a slope reads 1 − d·a: the squeeze factor of a lens of power a over a gap d (page 0.4.2). -/

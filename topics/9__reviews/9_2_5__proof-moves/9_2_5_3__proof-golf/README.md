@@ -14,7 +14,7 @@ Hole two, Fermat's little theorem, is [9.2.5.3.1](9_2_5_3_1__fermat/README.md); 
 Lean: [`Lean_9_2_5_3__ProofGolf.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 12, 2026 (move set 2.0, copies of existing Lean or Mathlib facts dropped on review):* the candidates yield link factor and yield off seam were dropped as copies (Mathlib's `List.dvd_prod`; plain `omega`); their lemmas are now `link_stretch_dvd_aggregate_stretch` and `not_dvd_of_dvd_succ`. See [MOVES-VS-MATHLIB.md](../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
+*Dec 12, 2026 (move set 2.0, copies of existing Lean or Mathlib facts dropped on review):* the candidates yield link factor and yield off seam were dropped as copies (Mathlib's `List.dvd_prod`; plain `omega`); their lemmas are now `link_slope_dvd_aggregate_slope` and `not_dvd_of_dvd_succ`. See [MOVES-VS-MATHLIB.md](../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
 
 *Dec 11, 2026.* Proof golf started as an experiment, with the infinitely-many-primes proof as the first hole.
 

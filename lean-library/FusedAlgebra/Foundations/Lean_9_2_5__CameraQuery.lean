@@ -122,8 +122,8 @@ end Aside
 
 /-- Reading the slope is a query, not a camera move: on the dial 0 every line has slope 1, so the slope alone
     cannot tell 1 from 2. This is why `view_as_composed_affine_maps` and its slopes setting, which lift and then read slopes, prove only slope
-    statements; they do both jobs. -/
-theorem stretch_drops_eq : (view_as_affine_map (0 : Int) 1).slope = (view_as_affine_map (0 : Int) 2).slope ∧ (1 : Int) ≠ 2 := by
+    statements; they do both jobs. Was: `stretch_drops_eq`. -/
+theorem slope_does_not_determine_element_on_dial_zero : (view_as_affine_map (0 : Int) 1).slope = (view_as_affine_map (0 : Int) 2).slope ∧ (1 : Int) ≠ 2 := by
   constructor
   · rfl
   · decide

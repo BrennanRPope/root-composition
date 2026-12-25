@@ -129,7 +129,7 @@ theorem fta_huge {p n : Int} {m : Nat} (C G : Nat → Int) (hp : 0 < p) (hC : tu
 /-! ### 4. The geometric series: (m − 1)·(1 + m + … + m^(n−1)) = m^n − 1
 
   In moves: the sum is the **read** of the climb of the line y = m·x + 1 (dial m − 1, element 1), and the climb's
-  **stretch** is m^n (`wpow_lift`, **stretch_climb**). Reading the same climb two ways is the whole proof. -/
+  **stretch** is m^n (`wpow_lift`, **slope_of_iterated_affine_map**). Reading the same climb two ways is the whole proof. -/
 
 /-- 1 + m·(1 + m·(… )): the geometric sum, built the way a line is applied again and again. -/
 def geo (m : Int) : Nat → Int

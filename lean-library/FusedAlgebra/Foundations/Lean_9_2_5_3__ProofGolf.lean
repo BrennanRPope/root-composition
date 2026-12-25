@@ -45,8 +45,8 @@ variable {R : Type} [CommSemiring R]
 /-- **yield link factor** (candidate): every link of a chain carries its stretch into the aggregate's stretch as a factor.
     The aggregate's stretch is the product of the links' stretches (`yield_slope_of_composition_equal_product_of_slopes_of_numbers`), so each link's
     stretch divides it: cut the chain just before and just after the link. On any dial, over any commutative semiring.
-    Not an RCL move: the move yield link factor was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.dvd_prod`. -/
-theorem link_stretch_dvd_aggregate_stretch (k : R) (l : List R) (a : R) (h : a ∈ l) :
+    Not an RCL move: the move yield link factor was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.dvd_prod`. Was: `link_stretch_dvd_aggregate_stretch`. -/
+theorem link_slope_dvd_aggregate_slope (k : R) (l : List R) (a : R) (h : a ∈ l) :
     ∃ c, 1 + k * (chain k l).aggregate = (1 + k * a) * c := by
   obtain ⟨before, after, rfl⟩ := List.append_of_mem h
   refine ⟨(1 + k * (chain k before).aggregate) * (1 + k * (chain k after).aggregate), ?_⟩
@@ -133,7 +133,7 @@ def upAggregate (n : Nat) : Nat := (chain 1 (links n)).aggregate
 
 /-- Every number from 2 to n + 1 is the stretch of a link, so it divides the chain's stretch (**yield link factor**). -/
 theorem link_divides (n m : Nat) (h2 : 2 ≤ m) (hm : m ≤ n + 1) : m ∣ upAggregate n + 1 := by
-  obtain ⟨c, hc⟩ := link_stretch_dvd_aggregate_stretch (1 : Nat) (links n) (m - 1)
+  obtain ⟨c, hc⟩ := link_slope_dvd_aggregate_slope (1 : Nat) (links n) (m - 1)
     (List.mem_map.mpr ⟨m - 2, List.mem_range.mpr (by constructive_linarith), by constructive_linarith⟩)
   exact ⟨c, by simp only [Nat.one_mul] at hc; rw [Nat.add_comm, upAggregate, hc]; congr 1; constructive_linarith⟩
 

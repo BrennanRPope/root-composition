@@ -109,7 +109,7 @@ every dial.*
 | **collapse** | 0 is the line y = x, which does nothing | `view_as_affine_map_zero`, `Aff.id_comp`, `Aff.comp_id` |
 | **squash** (now **is undo**) | a′ undoes a when their lines compose to y = x | `circK_eq_zero_iff_view_as_affine_map_comp_eq_id` (was `undoes_iff`, then `is_undo`; a lemma, not a move, since Dec 12, 2026) |
 | ~~**turn**~~ | dropped Dec 14, 2026 (move review round 2): composing with one fixed value is composition itself (right translation); its proofs use `circK`, `regroup` and `view_as_affine_map_compose` | — |
-| **climb** | n copies of a is a's line applied n times: n steps up the helix | `yield_affine_map_of_composition_power_equal_iterated_affine_map`, `stretch_climb` |
+| **climb** | n copies of a is a's line applied n times: n steps up the helix | `yield_affine_map_of_composition_power_equal_iterated_affine_map`, `slope_of_iterated_affine_map` |
 | **flatten** | climbs add: m steps then n steps is m + n steps | `flatten` |
 | **carry** | the lift goes through a whole chain at once: every line composed, every slope multiplied | `carry` (tactic) |
 | **apply** | a ∘ b is a's line evaluated at b: the intercept of a composite is the first line at the second's intercept | `compose_intercept`, `compose_apply` |
@@ -150,7 +150,7 @@ After, it is two moves: read the whole chain as a slope on dial −1, then carry
 multiply and each one reads as 1 − x.
 
 ```lean
-  rw [← Moves.unstretch_neg_one (circK (-1) (circK (-1) p q) r)]   -- read: the element is 1 − its slope
+  rw [← Moves.element_eq_one_sub_slope_on_dial_neg_one (circK (-1) (circK (-1) p q) r)]   -- read: the element is 1 − its slope
   carry [Moves.slope_view_as_affine_map_neg_one]                               -- carry: slopes multiply, each is 1 − x
 ```
 
@@ -248,7 +248,7 @@ one line to four, pushing the lift through one composition at a time and reading
   rw [← Moves.slope_view_as_affine_map_neg_one p, ← Moves.slope_view_as_affine_map_neg_one q, ← Moves.slope_view_as_affine_map_neg_one r,
     ← Moves.yield_slope_of_composition_equal_product_of_slopes, ← Moves.yield_slope_of_composition_equal_product_of_slopes,     -- stretch: slopes multiply
     ← Moves.view_as_affine_map_compose, ← Moves.view_as_affine_map_compose,     -- compose: the lines are one composite line
-    Moves.unstretch_neg_one]                        -- read: 1 − slope is the element
+    Moves.element_eq_one_sub_slope_on_dial_neg_one]                        -- read: 1 − slope is the element
 ```
 
 **5. Longer means something is missing.** Rule (Dec 9, 2026): any time a proof comes out longer, check whether the
@@ -277,7 +277,7 @@ written down, does an item become a bound.
 - **The helix as a logarithm, and counting by the argument principle.** The project's default proof model (Dec 9) is the
   helix lift: take the log, track turning and stretch, count with the argument principle. Core Lean has no real or
   complex logarithm, so only the discrete half is here: climbs add (`flatten`) and a climb's slope is the n-th power
-  (`stretch_climb`). The log itself and the count would need Mathlib (`Complex.log`, winding numbers), which is open.
+  (`slope_of_iterated_affine_map`). The log itself and the count would need Mathlib (`Complex.log`, winding numbers), which is open.
   Checked as a cure for the longer proof (step 5), the log is the wrong tool: Mathlib's `Real.log_mul` needs both
   factors nonzero, and on dial −1 the slope 1 − p is zero at p = 1, the wall. A log proof of inclusion–exclusion
   would need p, q, r ≠ 1, a case split where the line proof has none. Carry closed the gap without it. This was
@@ -714,7 +714,7 @@ These were the "translations" of the SQL reading above; the comparisons there ar
 
 | Query move | What it asks |
 |---|---|
-| stretch | the slope. It loses equality: on dial 0 every line has slope 1 (`stretch_drops_eq`) |
+| stretch | the slope. It loses equality: on dial 0 every line has slope 1 (`slope_does_not_determine_element_on_dial_zero`) |
 | cross, is commuting (`yield_affine_maps_commute_iff_cross_product_is_zero`), `comm_iff_same_dial`, is undo (`is_undo`) | the order gap; do two lines commute; does one undo the other (`is_undo` is the lemma `circK_eq_zero_iff_view_as_affine_map_comp_eq_id` since Dec 12, 2026) |
 | absorb, solve, shrink | what a slope-0 line does to the rest; which input gives c; the undoing line's slope |
 | is unimodal, yield bound by unimodal maximum | does the slope change sign at most once; then the top of the hump (or the two ends of a valley) bounds every value |

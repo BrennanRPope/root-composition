@@ -42,8 +42,8 @@ section Slide
 variable {R : Type} [CommSemiring R]
 
 /-- **slide**: a ∘ b is b moved by a, scaled by b's stretch 1 + k·b.
-    Not an RCL move: the move slide was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `compose_apply` rearranged. -/
-theorem slide_by_stretch (k a b : R) : circK k a b = b + a * (1 + k * b) := by
+    Not an RCL move: the move slide was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `compose_apply` rearranged. Was: `slide_by_stretch`. -/
+theorem circK_eq_right_add_left_mul_slope (k a b : R) : circK k a b = b + a * (1 + k * b) := by
   unfold circK; constructive_ring
 
 /-- **view as scaled** (candidate; was **zoom**, renamed in review, Dec 12, 2026, and made per direction the same day:

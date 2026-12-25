@@ -146,7 +146,7 @@ theorem affine_centre_transfer (p q : Int × Int) (x : Int)
 theorem affine_orders (p q : Int × Int) :
     (OrderDial.comp p q).1 = (OrderDial.comp q p).1 ∧
     (OrderDial.comp p q).2 - (OrderDial.comp q p).2 = p.1 * q.2 - q.1 * p.2 :=
-  ⟨OrderDial.stretch_order_free p q, OrderDial.order_gap p q⟩
+  ⟨OrderDial.slope_part_independent_of_order p q, OrderDial.order_gap p q⟩
 
 /-- The cost of order is one shift: p ∘ q = (shift by the wedge) ∘ (q ∘ p). In the affine group
     every commutator is a pure translation by the wedge, which slopes (and so Lyapunov exponents)
