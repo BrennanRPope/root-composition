@@ -55,7 +55,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | fold–map fusion | a fold after a map is one fold | carry for a whole list: lift of a big composition is the big product of lifts | yes: inclusion–exclusion for n events in one statement |
 | scan | a running fold: every partial result | the running turn in the helix comparison ([2.2.5](../../../2__shapes/2_2_5__shape-dial-survey/README.md), B10) | yes: a certificate for every prefix at once |
 | zipWith | combine two lists point by point | the ratio of two helices at each point; the mixed step (`no_twist` then, dropped as a move Dec 14, 2026) | maybe |
-| iterate | apply a step n times | **climb**, **flatten** | have |
+| iterate | apply a step n times | **climb** (climbs add: `wpow_add_copies`) | have |
 | fix | a value the step leaves alone | every line on dial k fixes −1/k, the wall (`lawMap_fixes_wall`, page 0.7); not yet named as a move | yes: absorb and solve could cite it instead of computing |
 | proof as a value | a proof is data passed to the next function (Curry–Howard) | the certificate row of 9.2.5's SQL reading | have |
 | type classes | one definition for every type with the right structure | one proof on a commutative semiring covers every number system ([0.4.4.1](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md)) | have |
@@ -68,7 +68,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | view | rewrite every row, nothing lost | **lift**, **turn** (dropped Dec 14, 2026: composition itself), **apply** | have |
 | join | two rows in, one row out | **compose** | have |
 | optimiser rewrites | equal queries: reassociate and reorder joins | **regroup**, **swap**, **collapse**, `constructive_ac` | have |
-| recursive query | join a row with itself n times | **climb**, **flatten** | have |
+| recursive query | join a row with itself n times | **climb** (climbs add: `wpow_add_copies`) | have |
 | GROUP BY | split rows into groups by a key, then add up each group | the expansion by layers: a ∘ b ∘ c = a + b + c + k·(ab + bc + ca) + k²·abc, grouped by how many elements each product uses | yes: the open three-way expansion `dial_three` |
 | window SUM | a running aggregate in order | same as scan | yes |
 | CHECK constraint | a rule every row must keep | a property closed under compose: off the wall (slope ≠ 0), slope > 0, a chance in [0, 1] | yes: one closure theorem in place of a check in each proof |

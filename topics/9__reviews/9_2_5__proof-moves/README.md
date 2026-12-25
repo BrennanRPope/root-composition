@@ -110,7 +110,7 @@ every dial.*
 | **squash** (now **is undo**) | a′ undoes a when their lines compose to y = x | `circK_eq_zero_iff_view_as_affine_map_comp_eq_id` (was `undoes_iff`, then `is_undo`; a lemma, not a move, since Dec 12, 2026) |
 | ~~**turn**~~ | dropped Dec 14, 2026 (move review round 2): composing with one fixed value is composition itself (right translation); its proofs use `circK`, `regroup` and `view_as_affine_map_compose` | — |
 | **climb** | n copies of a is a's line applied n times: n steps up the helix | `yield_affine_map_of_composition_power_equal_iterated_affine_map`, `slope_of_iterated_affine_map` |
-| **flatten** | climbs add: m steps then n steps is m + n steps | `flatten` |
+| ~~**flatten**~~ | dropped Dec 25, 2026: climbs add (m steps then n steps is m + n steps) is the core's rule for adding copies ([9.2.5.9](9_2_5_9__core/README.md)) | `wpow_add_copies` |
 | **carry** | the lift goes through a whole chain at once: every line composed, every slope multiplied | `carry` (tactic) |
 | **apply** | a ∘ b is a's line evaluated at b: the intercept of a composite is the first line at the second's intercept | `compose_intercept`, `compose_apply` |
 | **absorb** | a flat line (slope 0, at the wall) sends everything to its intercept, so composing after it changes nothing | `absorb` |
@@ -118,19 +118,19 @@ every dial.*
 | **shrink** | the line that undoes a has the reciprocal slope 1/(1 + k·a): composing with a shrink is how the operation subtracts | `shrink_undo` |
 
 The names follow the proof gallery's moves ([9.2.2](../9_2_2__proof-gallery/README.md)) where it had one: lift,
-regroup, swap, collapse, squash, flatten. Turn is axiom 6's word. Climb is the gallery's "extrude" for powers,
+regroup, swap, collapse, squash. Turn is axiom 6's word. Climb is the gallery's "extrude" for powers,
 renamed for the helix: on the helix a step with slope m climbs ln|m| ([4.4.20](../../4__gravity/4_4__time-study/4_4_20__grown-helix/README.md)),
 so n steps climb n times that.
 
 **How a proof reads.** To prove two composites equal: lift both, move the lines with regroup, swap and collapse
 until they match, then read. To prove a fact about slopes: lift, compose, stretch. A turn is a compose with a fixed
 value; a power is a climb. The operation's own rules (grouping, either order, zero) come out this way, as three-move chains (`compose_assoc`,
-`compose_comm`, `compose_zero`), and so does climbs adding (`flatten`):
+`compose_comm`, `compose_zero`). Climbs adding is one more short chain: write each power as a chain of equal links, and
+split the chain in two:
 
 ```lean
-theorem flatten (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by
-  apply yield_equal_numbers_by_equal_affine_maps
-  rw [yield_affine_map_of_composition_power_equal_iterated_affine_map, iter_add, view_as_affine_map_compose, yield_affine_map_of_composition_power_equal_iterated_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map]
+theorem wpow_add_copies (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by
+  simp only [← aggregate_replicate_eq_wpow]; rw [← List.replicate_append_replicate, Borrowed.aggregate_append]
 ```
 
 ## The two rewrites
@@ -276,7 +276,7 @@ written down, does an item become a bound.
 
 - **The helix as a logarithm, and counting by the argument principle.** The project's default proof model (Dec 9) is the
   helix lift: take the log, track turning and stretch, count with the argument principle. Core Lean has no real or
-  complex logarithm, so only the discrete half is here: climbs add (`flatten`) and a climb's slope is the n-th power
+  complex logarithm, so only the discrete half is here: climbs add (`wpow_add_copies`) and a climb's slope is the n-th power
   (`slope_of_iterated_affine_map`). The log itself and the count would need Mathlib (`Complex.log`, winding numbers), which is open.
   Checked as a cure for the longer proof (step 5), the log is the wrong tool: Mathlib's `Real.log_mul` needs both
   factors nonzero, and on dial −1 the slope 1 − p is zero at p = 1, the wall. A log proof of inclusion–exclusion
@@ -409,7 +409,7 @@ turn. A final sum alone could go round and come back.
 | squash | a′ undoes a when their join returns the identity row | a check on one returned row |
 | turn | a view with one fixed row joined in | translation |
 | climb | a recursive query: join a row with itself n times | translation (recursive) |
-| flatten | m steps of the recursion, then n, equals m + n | rewrite rule between equal queries |
+| adding copies (was flatten) | m steps of the recursion, then n, equals m + n | rewrite rule between equal queries |
 | carry | push the lift through every join of a chain at once | rewrite rule (the view goes through the whole query) |
 | apply | evaluate a row at a value: m·x + b | translation |
 | absorb | a row with m = 0 makes every later join return its own b | rewrite rule |
@@ -706,9 +706,9 @@ These were the "translations" of the SQL reading above; the comparisons there ar
 | Camera move | What it keeps | In Lean |
 |---|---|---|
 | view as affine map (was lift) | equality and composition: equal lines mean equal numbers, a chain stays a chain | `view_as_affine_map_keeps_eq`, `view_as_affine_map_compose` |
-| regroup, swap, `swap_middle`, collapse, flatten, swap across | the value itself (each is an equation) | the moves |
+| regroup, swap, `swap_middle`, collapse, adding copies, swap across | the value itself (each is an equation) | the moves |
 | composing with c on the right (axiom 6's turn) | equality, whenever c can be undone | `right_composition_keeps_eq` |
-| climb | composition: m steps then n is m + n | `flatten`, `yield_affine_map_of_composition_power_equal_iterated_affine_map` |
+| climb | composition: m steps then n is m + n | `wpow_add_copies`, `yield_affine_map_of_composition_power_equal_iterated_affine_map` |
 | `constructive_ac`, `yield_equal_aggregates_by_equal_affine_maps`, `view_as_composition_normal_form`, folding lines back to numbers | equality (chains of the rows above) | the tactics |
 | view as directions by removing positive scale factors (candidate) | zero crossings (radius never zero), every sign (radius positive), the ray, so the turning, and products up to one stretch. **Drops the size** | `aside_keeps_zero_fst/snd`, `aside_keeps_sign_fst/snd`, `aside_keeps_ray`, `aside_keeps_product`, `aside_drops_size` |
 

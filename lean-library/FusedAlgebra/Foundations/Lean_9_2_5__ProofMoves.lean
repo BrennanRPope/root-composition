@@ -17,15 +17,15 @@
     collapse  0 is the line y = x, which does nothing                     `view_as_affine_map_zero`, `Aff.id_comp`, `Aff.comp_id`
     squash    a' undoes a when their lines compose to y = x               `circK_eq_zero_iff_view_as_affine_map_comp_eq_id` (was `undoes_iff`)
     climb     n copies of a is the line of a applied n times              `yield_affine_map_of_composition_power_equal_iterated_affine_map`
-    flatten   climbs add: heights on the helix add                        `flatten`
+              climbs add (m copies, then n more): the core's `wpow_add_copies`, page 9.2.5.9
     carry     push the lift through a whole chain at once                 `carry` (tactic)
     apply     a ∘ b is a's line evaluated at b                            `compose_intercept`, `compose_apply`
     absorb    a flat line (slope 0) swallows whatever comes in            `yield_composition_with_absorbing_element_equal_absorbing_element`
     solve     a tilted line (slope ≠ 0) reaches every value               `solve`
     shrink    the undoing line has the reciprocal slope                    `shrink_undo`
 
-  The names follow the proof gallery's moves (9.2.2) where it had one: lift, regroup, swap, collapse, squash,
-  flatten. Axiom 6's turn (composing with one fixed value) is composition on the right, a right translation; the
+  The names follow the proof gallery's moves (9.2.2) where it had one: lift, regroup, swap, collapse,
+  squash. Axiom 6's turn (composing with one fixed value) is composition on the right, a right translation; the
   move turn was dropped (Brennan's move review, Dec 14, 2026: "Drop turn"). Climb is the gallery's "extrude" for powers, renamed for the helix picture.
 
   The one place arithmetic is done is the line itself (section 1, on page 0.7's `Aff`): composing two lines is a
@@ -38,7 +38,7 @@
   unitization (Jacobson); see the page's Known vs new.
 
   What is not here: the helix lift as a logarithm and counting by the argument principle need real or complex
-  logs, which core Lean doesn't have; the discrete half (climbs add) is `flatten`. See the page's "Moves that
+  logs, which core Lean doesn't have; the discrete half (climbs add) is `wpow_add_copies`. See the page's "Moves that
   don't fit yet".
 -/
 
@@ -187,7 +187,7 @@ theorem circK_eq_zero_iff_view_as_affine_map_comp_eq_id (k a a' : R) : circK k a
 
 -- `undoes_iff`: same statement as `Moves.circK_eq_zero_iff_view_as_affine_map_comp_eq_id`, kept there (one proof per fact, Dec 17, 2026).
 
-/-! ### climb and flatten: the discrete helix -/
+/-! ### climb: the discrete helix -/
 
 /-- A line applied n times. -/
 def Aff.iter (f : Aff R) : Nat → Aff R
@@ -213,10 +213,7 @@ theorem iter_add (f : Aff R) (m n : Nat) : Aff.iter f (m + n) = Aff.iter f m ⊚
   | zero => rw [Nat.add_zero, Aff.iter, SlopeIntercept.Aff.comp_id]
   | succ n ih => rw [← Nat.add_assoc, Aff.iter, Aff.iter, ih, SlopeIntercept.Aff.comp_assoc]
 
-/-- **flatten**: climbs add. Climbing m steps and then n steps is climbing m + n: heights on the helix add.
-    Not an RCL move: the move flatten was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `pow_add`; `Function.iterate_add`. -/
-theorem flatten (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) :=
-  wpow_add_copies k a m n
+-- `flatten` (climbs add: m copies, then n more, is m + n copies): same statement as `Moves.wpow_add_copies`, kept there (one proof per fact, Dec 25, 2026).
 
 /-- A climb's slope is the slope to the n-th power (the classic `wpow_lift`, as climb then stretch).
     Not an RCL move: the move stretch_climb was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_pow`. Was: `stretch_climb`. -/

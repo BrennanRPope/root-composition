@@ -5764,7 +5764,6 @@ FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves,Moves.circK_eq_zero_iff_view_as_
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves,Moves.compose_apply,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves,Moves.compose_intercept,,,,
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves,Moves.element_eq_one_sub_slope_on_dial_neg_one,yes,,,
-FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves,Moves.flatten,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves,Moves.instAssociativeCircK,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves,Moves.instCommutativeCircK,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves,Moves.instLawfulIdentityCircKOfNat,yes,,,
