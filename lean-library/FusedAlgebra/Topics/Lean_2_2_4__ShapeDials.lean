@@ -15,7 +15,7 @@
      cos θ·(1 + cos α) = cos α. That is the operation's undo: cos α ∘₁ (−cos θ) = 0 (`dihedral_iff_undo`). The 120-cell,
      the flat, the Seifert–Weber and the projective cases follow (`dihedral_corners`).
   4. **Holes and twists.** Gluing words multiply and add through the operation: 2 − χ adds under gluing (`genus_connected_sum`),
-     and χ is the slope on dial −1 of 1 − χ, so it multiplies on products (`chi_product`, `one_sub_chi_product`). The sign of
+     and χ is the slope on dial −1 of 1 − χ, so it multiplies on products (`chi_product`, `circK_neg_one_one_sub`). The sign of
      the curvature is the sign of χ (`curvature_sign`).
 
   **What replaced what.** The Mathlib files in the page's folder use real numbers, absolute values and square roots. Here face
@@ -289,8 +289,8 @@ theorem chi_product (X Y : List Nat) :
     rw [List.flatMap_cons, List.map_append, sumL_append, ih, row]
     show _ = ((-1) ^ d + sumL (X.map _)) * _; constructive_ring
 
-/-- **So 1 − χ composes with the operation at k = −1**: χ is the slope 1 − (1 − χ), and slopes multiply. -/
-theorem one_sub_chi_product (a b : R) : circK (-1) (1 - a) (1 - b) = 1 - a * b := circK_neg_one_one_sub a b
+-- `one_sub_chi_product` (so 1 − χ composes with the operation at k = −1: χ is the slope 1 − (1 − χ), and slopes
+-- multiply): same statement as `CircleOp.circK_neg_one_one_sub`, kept there (one proof per fact, Dec 25, 2026).
 
 /-- **The sign of the curvature is the sign of χ** (Gauss–Bonnet read for signs): if curvature × area = c·χ with the area and c
     positive (c = 2π), the curvature is positive, zero or negative exactly when χ is.

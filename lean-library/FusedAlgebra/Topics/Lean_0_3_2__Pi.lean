@@ -188,8 +188,8 @@ theorem quarter_on_circle : G.norm (G.add G.one q4) = 1 := by decide
 /-- the same in slopes: 1 ⊕ 1 = 2/0 = ∞, and four steps of slope 1 come back to slope 0 -/
 theorem slope_one_twice : tl ⟨1, 1⟩ ⟨1, 1⟩ = ⟨2, 0⟩ := by decide
 theorem slope_one_four : tl (tl (tl ⟨1, 1⟩ ⟨1, 1⟩) ⟨1, 1⟩) ⟨1, 1⟩ = ⟨0, -4⟩ := by decide
-/-- the parity point is its own way back: (−2) ◯ (−2) = 0 -/
-theorem parity_twice {R : Type} [Lean.Grind.CommRing R] : circ (-2 : R) (-2) = 0 := neg_two_circ_neg_two
+-- `parity_twice` (the parity point is its own way back, (−2) ◯ (−2) = 0): same statement as
+-- `CircleOp.neg_two_circ_neg_two`, kept there (one proof per fact, Dec 25, 2026).
 
 /-! ## 5. Steps that land exactly on the eighth turn (the 45° ray, slope 1)
 

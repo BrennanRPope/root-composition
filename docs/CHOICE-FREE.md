@@ -857,7 +857,7 @@ number on this page.
   contradiction. The either-or itself is still not claimed.
 - **Theorems no fraction could meet, Dec 22, 2026.** Seven theorems asked for a fraction with a property no fraction has
   (a square equal to −1; t² + 2t = 1; t² = 1 − t; t³ + t² + t = 1), so they were true and said nothing:
-  `ThermoFused.wick_den` and `lens_fixed_point`, `DiamondLattice.golden_slope` and `ising_slope`,
+  `ThermoFused.wick_den` (now cited as `ShapeDependencies.turn_den`) and `lens_fixed_point`, `DiamondLattice.golden_slope` and `ising_slope`,
   `GraphTheory.golden_fixed`, `golden_slope` and `ising_fixed`. They keep their names and now hold over any commutative
   ring or field (`ising_fixed` also asks for 2 ≠ 0, true of the fractions). Each has a witness theorem beside it that
   meets every hypothesis in the field of 41 elements (`WrapAroundField`, on page 9.2.5's wrap-round ring), so none

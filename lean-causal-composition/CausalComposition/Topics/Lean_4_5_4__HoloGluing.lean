@@ -17,7 +17,7 @@
     ptolemy          (a₂−a₁)(b₂−b₁) + (b₁−a₂)(b₂−a₁) = (b₁−a₁)(b₂−a₂)
     oneSub_numer     1 − x(A,B) has numerator (b₁−a₂)(b₂−a₁): the "shadow" ratio
     gluing_cleared   1 − x multiplies when B is split at m  (so x glues by ∘₋₁)
-    complement_mul   1 − (x ∘₋₁ y) = (1 − x)(1 − y)
+    (complements multiply, 1 − (x ∘₋₁ y) = (1 − x)(1 − y), is the base file's `one_sub_circK_neg_one`)
     odds_glue        the odds X = x/(1−x) glue by ∘₁
     height_flow      (U₁U₂ − 1) = (U₁ − 1) ∘₁ (U₂ − 1)   (U = e^t, t = shadow length)
     conformal        conformal factors ρ cancel from the cross-ratio
@@ -64,8 +64,8 @@ theorem gluing_cleared (a₁ a₂ b₁ m b₂ : R) :
           * denom a₁ a₂ b₁ b₂ := by
   unfold denom numer; constructive_ring
 
-/-- ∘₋₁ is "complements multiply" (like the union of independent events). -/
-theorem complement_mul (x y : R) : 1 - circK (-1) x y = (1 - x) * (1 - y) := one_sub_circK_neg_one x y
+-- `complement_mul` (∘₋₁ is "complements multiply", like the union of independent events: 1 − (x ∘₋₁ y) = (1 − x)(1 − y)):
+-- same statement as `CircleOp.one_sub_circK_neg_one`, kept there (one proof per fact, Dec 25, 2026).
 
 /-- So a ∘₋₁ law follows from multiplying complements. -/
 theorem of_complement_mul (x y z : R) (h : 1 - z = (1 - x) * (1 - y)) : z = circK (-1) x y := by
