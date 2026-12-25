@@ -1,0 +1,10 @@
+[PASS] K1 the corner sum of every patch is minus c times the content turns inside, exactly, for any first two rows and for marks at rest and on the move: 2912 patches, up to 35 turns inside, none wrong
+[PASS] K2 empty space is flat, whatever the sizes begin as: the four corners balance: 2851 patches from rough first rows, all 0
+[PASS] K3 read as counts, with a step of size worth a factor 2: first × last × 2^(c × turns) = left × right, exactly: this is the bend of 4.4.35, with no smooth limit
+[PASS] K4 only strength 1 leaves empty space flat; below it the four corners of a light cell don't balance with nothing there: unbalanced cells of 41: strength 1: 0, strength 1/2: 40, strength 3/4: 40
+[PASS] K5 one face: a mark at rest can sit in sizes that never change, smallest where it is, so clocks there run slowest: size 2·|x| kept for 60 rows; the slope jumps by c at the mark
+[PASS] K6 the other face: content everywhere alike, and growth slows by c every row, for good: next − now = now − before − c, in every place, for 60 rows
+[PASS] K7 (a miss, kept) crowding out: if every event is as likely to split and each turn costs starts once, the change in starts is the chance times the starts: never less than 0 while strands only start: exact for 200 rows; content weakens empty space's own push and can't turn it into a pull
+[PASS] K8 (a miss, kept) if a place has a fixed number of starts a row and turns take some of them once, resting content changes nothing after it arrives: starts per row stay equal, so the patch is flat by C3 of 4.4.35
+[PASS] K9 the tent becomes the dome if each turn is discounted by how much the patch has narrowed when it happens: rows inside: 2(R − |x|); each times (width then ÷ full width): (R² − x²)/R, exactly, R = 40
+9 of 9 checks pass
