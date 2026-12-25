@@ -62,8 +62,8 @@ set_option linter.unusedSectionVars false
 
 /-! ## log y between two terms and a geometric cap -/
 
-theorem atSum_eq_rsum (z : α) : ∀ m, atSum z m = rsum (atTerm z) m :=
-  LogAll.atSum_eq_rsum z
+-- `atSum_eq_rsum`: same statement as `Moves.Limits.LogAll.atSum_eq_rsum` (page 9.2.5.4.6), kept there
+-- (one proof per fact, Dec 25, 2026).
 
 theorem atTerm_nonneg {z : α} (hz : 0 ≤ z) (k : Nat) : 0 ≤ atTerm z k := by
   unfold atTerm

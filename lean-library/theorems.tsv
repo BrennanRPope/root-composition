@@ -968,7 +968,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction	Moves.Limits.GammaSa
 FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction	Moves.Limits.GammaSameFraction.area_equal_of_ends_equal	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction	Moves.Limits.GammaSameFraction.close_same_rise	
 FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction	Moves.Limits.GammaSameFraction.close_scale_any	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction	Moves.Limits.GammaSameFraction.expTerm_mul	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction	Moves.Limits.GammaSameFraction.fracArea_at_scaled_fraction	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction	Moves.Limits.GammaSameFraction.fracCurve_approx	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction	Moves.Limits.GammaSameFraction.gamma_at_fraction_depends_only_on_fraction	propext, Quot.sound
@@ -1611,7 +1610,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber
 FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.root_lo_pow_close	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.runMax_keeps	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.toInfinity_nonneg	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_eq_rsum	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_le_cap	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_mono	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_two	propext
@@ -2107,7 +2105,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.tick_reverses	propext
 FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.undo_dial_zero	propext
 FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.undo_run_undoes	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.view_as_affine_map_position	propext
-FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.wpow_compose	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.add_assoc	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.add_comm	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.add_le_add_left	propext, Quot.sound
@@ -4817,10 +4814,7 @@ FusedAlgebra.Topics.Lean_1_4_6__PowersetDials	PowersetDials.partner_spec	propext
 FusedAlgebra.Topics.Lean_1_4_6__PowersetDials	PowersetDials.partner_zero	propext
 FusedAlgebra.Topics.Lean_1_4_6__PowersetDials	PowersetDials.rational_factor	propext, Quot.sound
 FusedAlgebra.Topics.Lean_1_4_6__PowersetDials	PowersetDials.squarefree_from_subsets	
-FusedAlgebra.Topics.Lean_1_4_6__PowersetDials	PowersetDials.sumL_map_add	propext, Quot.sound
 FusedAlgebra.Topics.Lean_1_4_6__PowersetDials	PowersetDials.sumL_map_append	propext
-FusedAlgebra.Topics.Lean_1_4_6__PowersetDials	PowersetDials.sumL_map_mul	propext, Quot.sound
-FusedAlgebra.Topics.Lean_1_4_6__PowersetDials	PowersetDials.sumL_map_zero	propext
 FusedAlgebra.Topics.Lean_1_4_6__PowersetDials	PowersetDials.sumL_vecs_succ	propext
 FusedAlgebra.Topics.Lean_1_4_6__PowersetDials	PowersetDials.summand_split	propext
 FusedAlgebra.Topics.Lean_1_4_6__PowersetDials	PowersetDials.tiny_half	propext

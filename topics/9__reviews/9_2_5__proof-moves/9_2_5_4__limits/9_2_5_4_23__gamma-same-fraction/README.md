@@ -29,7 +29,7 @@ and every k.
 | Out to infinity | `fracArea_at_scaled_fraction`, `scaledEnd`, `scaledEnd_cast` | the end 1 + j for kp/kq matches the end (1 + j)^k for p/q |
 | **Γ(kp/kq) = Γ(p/q)** | `gamma_at_fraction_depends_only_on_fraction` | for p = n + 1, q = Q + 1, k = K + 1 |
 | Check | `gamma_two_quarters_equal_gamma_half` | Γ(2/4) = Γ(1/2) |
-| Helpers | `pow_mul_exp`, `expTerm_mul`, `close_scale_any`, `close_same_rise`, `fracCurve_approx`, `pow_of_scaled_exponent`, `area_equal_of_ends_equal`, `le_scaledEnd` | powers of powers, series terms, antiderivatives |
+| Helpers | `pow_mul_exp`, `close_scale_any`, `close_same_rise`, `fracCurve_approx`, `pow_of_scaled_exponent`, `area_equal_of_ends_equal`, `le_scaledEnd` | powers of powers, series terms, antiderivatives |
 
 ## What is still open
 

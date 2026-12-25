@@ -126,10 +126,8 @@ theorem run_with_no_pull_is_steady {k s : R} {x : Nat → R} (hx : IsPulledBy k 
 
 /-! ## 3. Law 1 in every steadily moving frame -/
 
-/-- Climbs of a composite compose: n copies of a ∘ b is n copies of a composed with n copies of b (regroup, swap).
-    Mathlib: `mul_pow`. -/
-theorem wpow_compose (k a b : R) (n : Nat) : wpow k (circK k a b) n = circK k (wpow k a n) (wpow k b n) :=
-  Moves.wpow_of_composition k a b n
+-- `wpow_compose` (n copies of a ∘ b is n copies of a composed with n copies of b): same statement as
+-- `Moves.wpow_of_composition`, kept there (one proof per fact, Dec 25, 2026).
 
 /-- Two steady runs composed, field by field: starts composed, steps composed. -/
 def SteadyRun.compose (k : R) (r q : SteadyRun R) : SteadyRun R := ⟨circK k r.start q.start, circK k r.step q.step⟩
@@ -141,7 +139,7 @@ theorem position_compose (k : R) (r q : SteadyRun R) (n : Nat) :
     (r.compose k q).position k n = circK k (r.position k n) (q.position k n) := by
   unfold SteadyRun.position SteadyRun.compose
   simp only
-  rw [wpow_compose]; constructive_ac
+  rw [wpow_of_composition]; constructive_ac
 
 /-- The undo of a steady run is a steady run: undo the start and undo the step, and the two runs compose to 0 at every
     tick. So seeing a run from a steadily moving frame (composing with the frame's undo) is composing with a steady

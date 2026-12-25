@@ -80,8 +80,8 @@ theorem pow_mul_exp (u : α) (q : Nat) : ∀ L : Nat, (u ^ q) ^ L = u ^ (q * L)
   | 0 => by rw [OrderedFieldFacts.pow_zero, Nat.mul_zero, OrderedFieldFacts.pow_zero]
   | L + 1 => by rw [OrderedFieldFacts.pow_succ, pow_mul_exp u q L, Nat.mul_succ, OrderedFieldFacts.pow_add]
 
-theorem expTerm_mul (c x : α) : ∀ L : Nat, expTerm (c * x) L = expTerm c L * x ^ L :=
-  expTerm_of_product c x
+-- `expTerm_mul`: same statement as `Moves.Limits.expTerm_of_product` (page 9.2.5.4.1), kept there
+-- (one proof per fact, Dec 25, 2026).
 
 theorem close_same_rise {F G f : α → α} {a b : α} (h : CloseAntiderivative F f a b)
     (hFG : ∀ t, F t = G t) : CloseAntiderivative G f a b := by
@@ -126,7 +126,7 @@ theorem seriesPrim_close {X : α} (hX : 0 ≤ X) (n Q : Nat) :
     show u ^ n * expSum (-(u ^ (Q + 1))) L + expTerm (-1 : α) L * ((((n + (Q + 1) * L : Nat) : α) + 1)⁻¹ *
         ((((n + (Q + 1) * L : Nat) : α) + 1) * u ^ (n + (Q + 1) * L))) =
       u ^ n * (expSum (-(u ^ (Q + 1))) L + expTerm (-(u ^ (Q + 1))) L)
-    rw [show -(u ^ (Q + 1)) = -1 * u ^ (Q + 1) by constructive_linarith, expTerm_mul, pow_mul_exp, OrderedFieldFacts.pow_add u n ((Q + 1) * L)]
+    rw [show -(u ^ (Q + 1)) = -1 * u ^ (Q + 1) by constructive_linarith, expTerm_of_product, pow_mul_exp, OrderedFieldFacts.pow_add u n ((Q + 1) * L)]
     generalize ((((n + (Q + 1) * L : Nat) : α) + 1)⁻¹) = w at one ⊢
     exact ConstructiveRing.eq_of_sub_eq_mul_sub (expTerm (-1 : α) L * (u ^ n * u ^ ((Q + 1) * L))) one
       (by constructive_ring)

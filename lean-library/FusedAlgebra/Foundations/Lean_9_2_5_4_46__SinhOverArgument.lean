@@ -11,7 +11,7 @@ is at or above 0, so every term grows with z, and so does the sum.
 a power sum with coefficients at or above 0 rises with its argument on z ≥ 0, because each step a_k·xᵏ is at most
 a_k·yᵏ (`yield_product_monotone_in_one_input` with `pow_between`). The rest is bookkeeping that the library already
 has: the odd part of exp's series is z times a power sum with coefficients at or above 0
-(`expTerm_mul`, `expTerm_neg`), partial sums sit inside the exp brackets (`expSum_holds_in_exp`), and two brackets
+(`expTerm_of_product`, `expTerm_neg`), partial sums sit inside the exp brackets (`expSum_holds_in_exp`), and two brackets
 compare once some point of one sits under some point of the other at every step (`le_of_points`).
 
 No real numbers: sinh is a bracket of fractions, built from the exp brackets, and the comparison is between
@@ -42,7 +42,7 @@ theorem oddCoeff_nonneg (j : Nat) : (0 : α) ≤ oddCoeff j := by
 
 /-- One term of exp's series at z minus the same term at −z is the odd coefficient times zᵏ. -/
 theorem expTerm_sub_neg (z : α) (k : Nat) : expTerm z k - expTerm (-z) k = oddCoeff k * z ^ k := by
-  rw [expTerm_neg, show expTerm z k = expTerm (1 * z) k by rw [OrderedFieldFacts.one_mul], expTerm_mul, oddCoeff]
+  rw [expTerm_neg, show expTerm z k = expTerm (1 * z) k by rw [OrderedFieldFacts.one_mul], expTerm_of_product, oddCoeff]
   constructive_ring
 
 /-- The odd part of exp's partial sums is z times a power sum whose coefficients are at or above 0. -/
