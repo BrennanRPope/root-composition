@@ -137,21 +137,24 @@ theorem mixing_turns {k m : Int} (some : 0 < m * m + k * k) : Turn (mixing k m) 
 /-- A strand that stood here, after one tick. -/
 def ticked (k m : Int) (some : 0 < m * m + k * k) : Log Place := .turn (.rest (false, false)) (mixing k m) _ (mixing_turns some)
 
-/-- **The odds of crossing are the pull's strength.**
-Plain words: a strand stood here. One tick later, ask where it is. It is found there in m² out of m² + k² runs, and that is the strength of the pull between the two cells.
-Formal: for the local rules of 3.3.3.4.16 with fractions, (m² + k²) · share(found there) = m². -/
-theorem odds_of_crossing (o : LocalShares Moves.Fraction) (k m : Int) (some : 0 < m * m + k * k) :
-    ((m * m + k * k : Int) : Moves.Fraction) * o.share ((ticked k m some).read ⟨Bool⟩ (fun p => p.1) true) = ((m * m : Int) : Moves.Fraction) := by
+/-- **Reading off the odds.** A log whose turns scale by q² and whose squares are q·p has the share p out of q. -/
+theorem share_out_of (o : LocalShares Moves.Fraction) {X : World} (l : Log X) {p q : Int} (some : 0 < q) (scale : l.scale = q * q) (squares : l.squares = q * p) : (q : Moves.Fraction) * o.share l = (p : Moves.Fraction) := by
   have reduced : ∀ u : Moves.Fraction, u * u = 0 → u = 0 := fun u h => by
     by_cases z : u = 0
     · exact z
     · exact OrderedFieldFacts.mul_left_cancel_of_ne_zero z (h.trans (Lean.Grind.Semiring.mul_zero u).symm)
-  have := odds_from_local_rules o reduced ((ticked k m some).read ⟨Bool⟩ (fun p => p.1) true)
-  have squares : ((ticked k m some).read ⟨Bool⟩ (fun p => p.1) true).squares = (m * m + k * k) * (m * m) := by
+  have := odds_from_local_rules o reduced l
+  rw [squares, scale, OrderedFieldFacts.intCast_mul, OrderedFieldFacts.intCast_mul, Lean.Grind.Semiring.mul_assoc] at this
+  exact OrderedFieldFacts.mul_left_cancel_of_ne_zero (fun z => Int.ne_of_gt some (Moves.Fraction.intCast_inj z)) this
+
+/-- **The odds of crossing are the pull's strength.**
+Plain words: a strand stood here. One tick later, ask where it is. It is found there in m² out of m² + k² runs, and that is the strength of the pull between the two cells.
+Formal: for the local rules of 3.3.3.4.16 with fractions, (m² + k²) · share(found there) = m². -/
+theorem odds_of_crossing (o : LocalShares Moves.Fraction) (k m : Int) (some : 0 < m * m + k * k) :
+    ((m * m + k * k : Int) : Moves.Fraction) * o.share ((ticked k m some).read ⟨Bool⟩ (fun p => p.1) true) = ((m * m : Int) : Moves.Fraction) :=
+  share_out_of o _ some (Int.mul_one _) (by
     refine (total_four _).trans ?_
-    entries [Log.record, ticked, total_four, mixing, byHand, unit]
-  rw [squares, show Log.scale _ = (m * m + k * k) * (m * m + k * k) from Int.mul_one _, OrderedFieldFacts.intCast_mul, OrderedFieldFacts.intCast_mul, Lean.Grind.Semiring.mul_assoc] at this
-  refine OrderedFieldFacts.mul_left_cancel_of_ne_zero (fun z => Int.ne_of_gt some (Moves.Fraction.intCast_inj z)) this
+    entries [Log.record, ticked, total_four, mixing, byHand, unit])
 
 /-! ## D. Every turn of two arrows is a tick -/
 

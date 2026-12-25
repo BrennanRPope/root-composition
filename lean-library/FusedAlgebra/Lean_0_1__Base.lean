@@ -243,7 +243,7 @@ structure Chain (A : Type) where
     It is the one word for composing a whole list. The older names are settings of it, each with a one-line bridge: a sum
     is the aggregate on dial 0 (`aggregate_zero_eq_sumL`; over 0, …, m − 1, `CircleOp.E.aggregate_zero_range_eq_rsum`), the plain
     circle fold is dial 1 (`aggregate_one_eq_foldCirc`), a power is n copies of one link (`aggregate_replicate_eq_wpow`), and 1
-    plus the aggregate on dial 1 is a product of 1 + x (`Moves.Borrowed.stretch_aggregate`).
+    plus the aggregate on dial 1 is a product of 1 + x (`aggregate_lift`).
     Standard terms: fold, reduce (computer science); an aggregate such as `SUM` over a column (SQL); a finite product in a
     monoid (algebra; Mathlib `List.prod`); the composite of a transform stack (graphics). -/
 def Chain.aggregate {A : Type} (c : Chain A) : A := c.links.foldr c.operation c.identity

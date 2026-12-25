@@ -14,7 +14,7 @@
   the list can be split anywhere, each part composed on its own, and the parts' aggregates composed: the answer is the same
   (map-reduce, GROUP BY then one aggregate of the groups).
 
-  On dial k alone this aggregate is already in the library, `(chain k l).aggregate` (with its lift `stretch_aggregate`,
+  On dial k alone this aggregate is already in the library, `(chain k l).aggregate` (with its lift `aggregate_lift`,
   order-freedom `aggregate_perm`, splitting `Moves.Borrowed.aggregate_append` and the slice-by-slice aggregate
   `yield_aggregate_equal_by_levelwise_composition`). This file does not define it again (one proof per fact).
   What it adds is the second dial d, a ∘ b = (a + b + k·ab)/(1 − d·ab), and what changes there:

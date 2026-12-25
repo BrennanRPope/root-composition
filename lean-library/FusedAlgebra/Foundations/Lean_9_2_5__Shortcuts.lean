@@ -156,7 +156,7 @@ theorem aggregate_nonneg (N : Size R K) (l : List R) : 0 ≤ (chain (1 : K) (l.m
 theorem aggregate_bound' (N : Size R K) (F : R) (l : List R)
     (h : 1 + F = (l.map (fun x => 1 + x)).foldr (· * ·) 1) :
     N.n F ≤ (chain (1 : K) (l.map N.n)).aggregate := by
-  have hs := stretch_aggregate (1 : R) l
+  have hs := (aggregate_lift (1 : R) l).trans (aggregate_mul_eq_prodL _).symm
   simp only [Semiring.one_mul] at hs
   have : F = (chain 1 l).aggregate := OrderedFieldFacts.add_left_cancel_group (h.trans hs.symm)
   rw [this]; exact aggregate_bound N l
