@@ -455,10 +455,11 @@ def NoSignal (F : Int → Int) : Prop :=
   ∀ l l' : List Int, l.length = l'.length → l.sum = l'.sum → (l.map F).sum = (l'.map F).sum
 
 theorem sum_map_line (a b : Int) (l : List Int) :
-    (l.map (fun d => a + d * b)).sum = l.length * a + l.sum * b := by
-  induction l with
-  | nil => simp
-  | cons x t ih => simp only [List.map_cons, List.sum_cons, List.length_cons, ih]; push_cast; constructive_ring
+    (l.map (fun d => a + d * b)).sum = l.length * a + l.sum * b :=
+  ((Moves.list_sum_eq_aggregate (fun l => (l.map fun d => a + d * b).sum) (fun d => a + d * b) rfl
+    (fun _ _ => by rw [List.map_cons, List.sum_cons]) l).trans
+    (Moves.list_sum_eq_aggregate (fun l : List Int => (l.length : Int) * a + l.sum * b) (fun d => a + d * b) (by simp)
+      (fun d l => by simp only [List.sum_cons, List.length_cons]; push_cast; constructive_ring) l).symm)
 
 /-- A straight-line pull sends no signal: its total over a collection depends only on the count and the sum. -/
 theorem line_noSignal (a b : Int) : NoSignal (fun d => a + d * b) := by
@@ -713,15 +714,7 @@ theorem sidePicks_member_by_member (T : List (Int × Int) → Int) (h : AddsOver
     have n : ([] : List (Int × Int)) ++ [] = [] := rfl
     rw [n] at e
     constructive_linarith
-  intro l
-  induction l with
-  | nil => exact h0
-  | cons v l ih =>
-    have e := h [v] l
-    have n : [v] ++ l = v :: l := rfl
-    rw [n] at e
-    rw [e, ih]
-    rfl
+  exact fun l => (Moves.list_sum_eq_aggregate T (fun v => T [v]) h0 (fun v l => h [v] l) l).trans (sumOver_eq_aggregate _ l).symm
 
 /-! ### Rule 1: the update after a far reading is the contraction (axiom 1b and locality, axiom 3a) -/
 
@@ -797,14 +790,10 @@ def expectedValue (a b d : Int) (v : Int × Int) : Int :=
   a * (v.1 * v.1) + 2 * b * (v.1 * v.2) + d * (v.2 * v.2)
 
 theorem sumOver_expectedValue (a b d : Int) (l : List (Int × Int)) :
-    sumOver (expectedValue a b d) l = a * (nearMix l).1 + 2 * b * (nearMix l).2.1 + d * (nearMix l).2.2 := by
-  induction l with
-  | nil => simp only [sumOver, nearMix, List.map_nil, List.sum_nil]; constructive_ring
-  | cons v l ih =>
-    simp only [sumOver, nearMix, List.map_cons, List.sum_cons] at ih ⊢
-    rw [ih]
-    simp only [expectedValue]
-    constructive_ring
+    sumOver (expectedValue a b d) l = a * (nearMix l).1 + 2 * b * (nearMix l).2.1 + d * (nearMix l).2.2 :=
+  (sumOver_eq_aggregate _ l).trans (Moves.list_sum_eq_aggregate
+    (fun l => a * (nearMix l).1 + 2 * b * (nearMix l).2.1 + d * (nearMix l).2.2) _ (by simp only [nearMix, List.map_nil, List.sum_nil]; constructive_ring)
+    (fun v l => by simp only [nearMix, List.map_cons, List.sum_cons, expectedValue]; constructive_ring) l).symm
 
 /-- **Every expected value reads without signalling** (the linear theory's own rule). -/
 theorem expectedValue_noSignal (a b d : Int) : ReadingNoSignal (expectedValue a b d) := by
@@ -1611,10 +1600,10 @@ def intSteps : StepCoords Int where
 
 theorem sumOver_pair_parts (k : Int) (l : List (Int × Int)) :
     sumOver (fun v => v.1 + v.2 + k * v.1 * v.2) l =
-      sumOver Prod.fst l + sumOver Prod.snd l + k * sumOver (fun v => v.1 * v.2) l := by
-  induction l with
-  | nil => simp only [sumOver]; constructive_ring
-  | cons v l ih => simp only [sumOver]; rw [ih]; constructive_ring
+      sumOver Prod.fst l + sumOver Prod.snd l + k * sumOver (fun v => v.1 * v.2) l :=
+  (sumOver_eq_aggregate _ l).trans (Moves.list_sum_eq_aggregate
+    (fun l => sumOver Prod.fst l + sumOver Prod.snd l + k * sumOver (fun v => v.1 * v.2) l) _ (by simp only [sumOver]; constructive_ring)
+    (fun v l => by simp only [sumOver]; constructive_ring) l).symm
 
 /-- **A miss kept: counting the dial's values instead of its steps.** The dial-k meeting of the two differences,
 d₁ + d₂ + k·d₁·d₂, sends no signal with totals that add values exactly when k = 0: its pair-pick term (axiom 1c) is

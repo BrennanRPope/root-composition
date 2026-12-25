@@ -91,35 +91,23 @@ theorem lsum_eq_aggregate {α : Type} (f : α → Int) (l : List α) : lsum l f 
 
 theorem lsum_add {α : Type} (l : List α) (f g : α → Int) :
     lsum l (fun a => f a + g a) = lsum l f + lsum l g := by
-  induction l with
-  | nil => simp [lsum]
-  | cons a l ih => simp only [lsum, ih]; constructive_linarith
+  simp only [lsum_eq_aggregate]; exact Moves.aggregate_zero_map_add l f g
 
 theorem lsum_mul_left {α : Type} (l : List α) (c : Int) (f : α → Int) :
     lsum l (fun a => c * f a) = c * lsum l f := by
-  induction l with
-  | nil => simp [lsum]
-  | cons a l ih => simp only [lsum, ih, Int.mul_add]
+  simp only [lsum_eq_aggregate]; exact (Moves.aggregate_map_rescale (Int.zero_mul c) l f).symm
 
 theorem lsum_mul_right {α : Type} (l : List α) (c : Int) (f : α → Int) :
     lsum l (fun a => f a * c) = lsum l f * c := by
-  induction l with
-  | nil => simp [lsum]
-  | cons a l ih => simp only [lsum, ih, Int.add_mul]
+  rw [Int.mul_comm, ← lsum_mul_left]; exact congrArg (lsum l) (funext fun a => Int.mul_comm _ _)
 
 theorem lsum_congr {α : Type} (l : List α) (f g : α → Int) (h : ∀ a ∈ l, f a = g a) :
     lsum l f = lsum l g := by
-  induction l with
-  | nil => rfl
-  | cons a l ih =>
-    simp only [lsum]
-    rw [h a (List.mem_cons_self ..), ih (fun b hb => h b (List.mem_cons_of_mem _ hb))]
+  rw [lsum_eq_aggregate, lsum_eq_aggregate]; exact Moves.aggregate_map_congr 0 h
 
 theorem lsum_map {α β : Type} (l : List β) (f : β → α) (g : α → Int) :
     lsum (l.map f) g = lsum l (fun b => g (f b)) := by
-  induction l with
-  | nil => rfl
-  | cons a l ih => simp only [List.map, lsum, ih]
+  rw [lsum_eq_aggregate, lsum_eq_aggregate, List.map_map]; rfl
 
 theorem foldl_add_map {α : Type} (l : List α) (f : α → Int) (c : Int) :
     (l.map f).foldl (· + ·) c = c + lsum l f := by
@@ -132,21 +120,20 @@ def prodBelow : Nat → (Nat → Int) → Int
   | 0, _ => 1
   | N + 1, f => prodBelow N f * f N
 
+/-- The product over 0, …, N − 1 is the product of a list (page 0.1). -/
+theorem prodBelow_eq_prodL (N : Nat) (f : Nat → Int) : prodBelow N f = CircleOp.prodL ((List.range N).map f) :=
+  Moves.running_product_eq_prodL (fun N => prodBelow N f) f rfl (fun _ => rfl) N
+
 theorem prodBelow_congr (N : Nat) (f g : Nat → Int) (h : ∀ v, v < N → f v = g v) :
     prodBelow N f = prodBelow N g := by
-  induction N with
-  | zero => rfl
-  | succ N ih =>
-    simp only [prodBelow]
-    rw [ih (fun v hv => h v (by constructive_linarith)), h N (by constructive_linarith)]
+  rw [prodBelow_eq_prodL, prodBelow_eq_prodL]
+  exact congrArg CircleOp.prodL (List.map_congr_left fun v hv => h v (List.mem_range.mp hv))
 
 theorem prodBelow_nonneg (N : Nat) (f : Nat → Int) (h : ∀ v, v < N → 0 ≤ f v) :
     0 ≤ prodBelow N f := by
-  induction N with
-  | zero => simp [prodBelow]
-  | succ N ih =>
-    simp only [prodBelow]
-    exact Int.mul_nonneg (ih (fun v hv => h v (by constructive_linarith))) (h N (by constructive_linarith))
+  rw [prodBelow_eq_prodL]
+  refine Moves.prodL_property (fun a : Int => 0 ≤ a) (by decide) (fun _ _ => Int.mul_nonneg) _ fun x hx => ?_
+  obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hx; exact h v (List.mem_range.mp hv)
 
 /-! ## T1: every single-site moment is nonnegative -/
 
@@ -419,9 +406,7 @@ theorem griffiths_sum_nonneg (N : Nat) (E : List (Nat × Nat))
 
 /-- A product of ones is one. -/
 theorem prodBelow_one (N : Nat) : prodBelow N (fun _ => 1) = 1 := by
-  induction N with
-  | zero => rfl
-  | succ N ih => simp [prodBelow, ih]
+  rw [prodBelow_eq_prodL, List.map_const', Moves.prodL_replicate]; exact Int.one_pow
 
 /-- The plain Griffiths sum (no extra exponents) is the m = 0 case of `Q`. -/
 theorem Q_zero_exps (N : Nat) (E : List (Nat × Nat)) :

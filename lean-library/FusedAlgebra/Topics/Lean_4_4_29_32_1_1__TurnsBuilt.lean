@@ -163,9 +163,12 @@ def pw (x : Int) : Nat → Int
   | 0 => 1
   | n + 1 => pw x n * x
 
-theorem pw_add (x : Int) (a : Nat) : ∀ b, pw x (a + b) = pw x a * pw x b
-  | 0 => by simp only [pw, Nat.add_zero]; constructive_ring
-  | b + 1 => by rw [← Nat.add_assoc]; simp only [pw]; rw [pw_add x a b]; constructive_ring
+/-- The running power is the power. -/
+theorem pw_eq_pow (x : Int) (n : Nat) : pw x n = x ^ n := by
+  rw [Moves.running_product_eq_prodL (pw x) _ rfl (fun _ => rfl) n, List.map_const', List.length_range, Moves.prodL_replicate]
+
+theorem pw_add (x : Int) (a : Nat) : ∀ b, pw x (a + b) = pw x a * pw x b := fun b => by
+  rw [pw_eq_pow, pw_eq_pow, pw_eq_pow]; exact Lean.Grind.Semiring.pow_add x a b
 
 /-- On one dial, whatever the operation builds from the value v multiplies a fixed value by a power of v's slope. -/
 theorem one_dial_form (v : Int) : ∀ t : T1, 1 + t.eval v = t.coef * pw (1 + v) t.deg
@@ -311,9 +314,12 @@ def pwQ (x : Moves.Fraction) : Nat → Moves.Fraction
   | 0 => 1
   | n + 1 => pwQ x n * x
 
-theorem pwQ_nonneg (s : Moves.Fraction) (h0 : 0 ≤ s) : ∀ d, 0 ≤ pwQ s d
-  | 0 => by show (0 : Moves.Fraction) ≤ 1; constructive_linarith
-  | d + 1 => by show 0 ≤ pwQ s d * s; exact OrderedFieldFacts.mul_nonneg (pwQ_nonneg s h0 d) h0
+/-- The running power is the power. -/
+theorem pwQ_eq_pow (s : Moves.Fraction) (d : Nat) : pwQ s d = s ^ d := by
+  rw [Moves.running_product_eq_prodL (pwQ s) _ rfl (fun _ => rfl) d, List.map_const', List.length_range, Moves.prodL_replicate]
+
+theorem pwQ_nonneg (s : Moves.Fraction) (h0 : 0 ≤ s) : ∀ d, 0 ≤ pwQ s d := fun d => by
+  rw [pwQ_eq_pow]; exact OrderedFieldFacts.pow_nonneg h0
 
 theorem pwQ_le_sq (s : Moves.Fraction) (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ d, 2 ≤ d → pwQ s d ≤ s * s
   | 0, h => by constructive_linarith
@@ -348,9 +354,8 @@ theorem steep_at_wall (C N : Moves.Fraction) (hC : 0 < C) (hN : 0 ≤ N) (d : Na
 theorem one_power_undo (C : Moves.Fraction) (hC : C ≠ 0) (s : Moves.Fraction) : (C * s) * C⁻¹ = s := by
   rw [OrderedFieldFacts.mul_comm C s, OrderedFieldFacts.mul_assoc, OrderedFieldFacts.mul_inv_cancel C hC, OrderedFieldFacts.mul_one]
 
-theorem pwQ_pos (s : Moves.Fraction) (h0 : 0 < s) : ∀ d, 0 < pwQ s d
-  | 0 => by show (0 : Moves.Fraction) < 1; constructive_linarith
-  | d + 1 => by show 0 < pwQ s d * s; exact OrderedFieldFacts.mul_pos (pwQ_pos s h0 d) h0
+theorem pwQ_pos (s : Moves.Fraction) (h0 : 0 < s) : ∀ d, 0 < pwQ s d := fun d => by
+  rw [pwQ_eq_pow]; exact OrderedFieldFacts.pow_pos h0
 
 /-- So no undo of C·s^d (d ≥ 2) has a bounded slope at the wall: whatever bound N and however near the wall (δ),
     some small s breaks it. A smooth undo would have one (its slope there), so the turn has no smooth undo. -/

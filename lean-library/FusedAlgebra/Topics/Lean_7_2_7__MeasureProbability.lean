@@ -42,23 +42,22 @@ def lam (k : Moves.Fraction) : List Moves.Fraction → Moves.Fraction
   | [] => 0
   | g :: l => circK k g (lam k l)
 
+/-- The fold is the aggregate of its links on dial k (page 9.2.5.9). -/
+theorem lam_eq_aggregate (k : Moves.Fraction) : ∀ l, lam k l = (CircleOp.chain k l).aggregate :=
+  Moves.links_fold_eq_aggregate (lam k) rfl fun _ _ => rfl
+
 /-- Disjoint union: μ(A ∪ B) = μ(A) ◯ₖ μ(B). -/
 theorem lam_append (k : Moves.Fraction) (A B : List Moves.Fraction) : lam k (A ++ B) = circK k (lam k A) (lam k B) := by
-  induction A with
-  | nil => simp only [List.nil_append, lam]; unfold circK; constructive_ring
-  | cons g A ih => simp only [List.cons_append, lam]; rw [ih, circK_assoc]
+  simp only [lam_eq_aggregate]; exact Moves.Borrowed.aggregate_append k A B
 
 /-- The lift: 1 + λ·μ(A) = ∏ (1 + λ·gᵢ). -/
 theorem lam_lift (k : Moves.Fraction) (l : List Moves.Fraction) : 1 + k * lam k l = prodL (l.map (fun g => 1 + k * g)) := by
-  induction l with
-  | nil => simp only [lam, List.map, prodL]; constructive_ring
-  | cons g l ih => simp only [lam, List.map, prodL]; rw [circK_lift, ih]
+  rw [lam_eq_aggregate]; exact aggregate_lift k l
 
 /-- λ·μ is the plain circle operation of the scaled densities λ·gᵢ. -/
 theorem lam_scale (k : Moves.Fraction) (l : List Moves.Fraction) : k * lam k l = foldCirc (l.map (fun g => k * g)) := by
-  induction l with
-  | nil => simp only [lam, List.map, foldCirc]; constructive_ring
-  | cons g l ih => simp only [lam, List.map, foldCirc]; rw [circK_scale, ih]
+  have s := Moves.aggregate_map_rescale (k := k) (k' := 1) (s := k) (Lean.Grind.Semiring.one_mul k) l fun x => x
+  rw [List.map_id', aggregate_one_eq_foldCirc] at s; rw [lam_eq_aggregate]; exact s
 
 /-- Möbius masses are cube corners: 1 + λμ(A) = Σ over sub-lists S of ∏_{i∈S} λgᵢ. -/
 theorem lam_corners (k : Moves.Fraction) (l : List Moves.Fraction) :
@@ -71,16 +70,15 @@ theorem lam_three (k a b c : Moves.Fraction) :
   simp only [lam, circK_zero]; rw [← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]; constructive_ring
 
 /-- λ = 0 is an ordinary additive measure. -/
-theorem lam_additive (l : List Moves.Fraction) : lam 0 l = sumL l := by
-  induction l with
-  | nil => rfl
-  | cons g l ih => simp only [lam, sumL]; rw [circK_weight_zero, ih]
+theorem lam_additive (l : List Moves.Fraction) : lam 0 l = sumL l :=
+  (lam_eq_aggregate 0 l).trans (aggregate_zero_eq_sumL l)
 
 /-- λ = −1: μ(A) = 1 − ∏(1 − gᵢ), the chance at least one atom fires. -/
 theorem lam_neg_one (l : List Moves.Fraction) : lam (-1) l = 1 - prodL (l.map (fun g => 1 - g)) := by
-  induction l with
-  | nil => simp only [lam, List.map, prodL]; constructive_ring
-  | cons g l ih => simp only [lam, List.map, prodL]; rw [ih]; unfold circK; constructive_ring
+  have s := aggregate_lift (-1) l
+  rw [← lam_eq_aggregate] at s
+  calc _ = 1 - (1 + -1 * lam (-1) l) := by constructive_ring
+    _ = _ := by rw [s]; exact congrArg (1 - prodL ·) (List.map_congr_left fun x _ => by constructive_ring)
 
 /-- Order of the atoms never matters. -/
 theorem lam_comm_two (k : Moves.Fraction) (A B : List Moves.Fraction) : lam k (A ++ B) = lam k (B ++ A) := by
@@ -175,20 +173,10 @@ theorem qnum_eq_aggregate (q : Moves.Fraction) (n : Nat) : qnum q n = (CircleOp.
 /-- m equal atoms of size g have measure g·[m]_q with q = 1 + λg. -/
 theorem lam_equal_atoms (k g : Moves.Fraction) (m : Nat) :
     lam k (List.replicate m g) = g * qnum (1 + k * g) m := by
-  have key : ∀ m, (1 + k * g) * pw (1 + k * g) m = pw (1 + k * g) m * (1 + k * g) := by
-    intro m; constructive_ring
-  induction m with
-  | zero => simp only [List.replicate, lam, qnum]; constructive_ring
-  | succ m ih =>
-    simp only [List.replicate, lam]; rw [ih]
-    unfold circK
-    have : qnum (1 + k * g) (m + 1) = qnum (1 + k * g) m + pw (1 + k * g) m := rfl
-    rw [this]
-    have hq : ∀ n, g * k * qnum (1 + k * g) n + 1 = pw (1 + k * g) n := by
-      intro n; induction n with
-      | zero => simp only [qnum, pw]; constructive_ring
-      | succ n ihn => simp only [qnum, pw]; constructive_linarith
-    have := hq m; constructive_arith
+  rw [lam_eq_aggregate, aggregate_replicate_eq_wpow,
+    Moves.running_sum_eq_aggregate (wpow k g) (fun i => g * pw (1 + k * g) i) rfl (fun n => by
+      rw [pw_eq_pow, ← wpow_lift, wpow]; unfold circK; constructive_ring) m,
+    ← Moves.aggregate_map_rescale (Lean.Grind.Semiring.zero_mul g), ← qnum_eq_aggregate]
 
 /-! # 3. The wall must stay outside [0, 1] -/
 
@@ -200,11 +188,9 @@ theorem wall_blocks (k a b : Moves.Fraction) (ha : 0 < 1 + k * a) (hb : 0 < 1 + 
 /-- For any list of atoms below the wall, the measure stays below the wall. -/
 theorem wall_list (k : Moves.Fraction) (l : List Moves.Fraction) (h : ∀ g ∈ l, 0 < 1 + k * g) :
     0 < 1 + k * lam k l := by
-  induction l with
-  | nil => simp only [lam]; constructive_linarith
-  | cons g l ih =>
-    simp only [lam]
-    exact wall_blocks k g (lam k l) (h g (by simp)) (ih (fun x hx => h x (by simp [hx])))
+  rw [lam_lift]
+  refine Moves.prodL_property (fun a : Moves.Fraction => 0 < a) OrderedFieldFacts.zero_lt_one (fun _ _ => OrderedFieldFacts.mul_pos) _ fun y hy => ?_
+  obtain ⟨g, hg, rfl⟩ := List.mem_map.mp hy; exact h g hg
 
 /-- So when the wall sits in (0, 1] (k ≤ −1), no such set has measure 1:
     a normalized λ-measure needs λ > −1. -/
@@ -218,14 +204,9 @@ theorem no_norm_past_wall (k : Moves.Fraction) (hk : k ≤ -1) (l : List Moves.F
 theorem sure_atom (l : List Moves.Fraction) (h : lam (-1) l = 1) : prodL (l.map (fun g => 1 - g)) = 0 := by
   rw [lam_neg_one] at h; constructive_linarith
 
-theorem prodL_eq_zero (l : List Moves.Fraction) (h : prodL l = 0) : (0 : Moves.Fraction) ∈ l := by
-  induction l with
-  | nil => simp only [prodL] at h; exact absurd h.symm Lean.Grind.Field.zero_ne_one
-  | cons x l ih =>
-    simp only [prodL] at h
-    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h0 | h0
-    · simp [h0]
-    · simp [ih h0]
+theorem prodL_eq_zero (l : List Moves.Fraction) (h : prodL l = 0) : (0 : Moves.Fraction) ∈ l :=
+  Moves.mem_of_prodL_eq_zero (fun e => Lean.Grind.Field.zero_ne_one e.symm)
+    (fun _ _ => OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero) h
 
 /-- k = −1, measure 1 ⇒ some atom has density exactly 1. -/
 theorem sure_atom_exists (l : List Moves.Fraction) (h : lam (-1) l = 1) : ∃ g ∈ l, g = 1 := by
@@ -286,35 +267,24 @@ theorem mass_eq_aggregate {α : Type} (l : List (α × Moves.Fraction)) : mass l
   Moves.list_sum_eq_aggregate mass _ rfl (fun _ _ => rfl) l
 
 theorem Ex_append {α : Type} (l m : List (α × Moves.Fraction)) (f : α → Moves.Fraction) :
-    Ex (l ++ m) f = Ex l f + Ex m f := by
-  induction l with
-  | nil => simp only [List.nil_append, Ex]; constructive_ring
-  | cons p l ih => obtain ⟨a, w⟩ := p; simp only [List.cons_append, Ex]; rw [ih]; constructive_ring
+    Ex (l ++ m) f = Ex l f + Ex m f :=
+  StatFused.Ex_append l m f
 
 theorem Ex_row {α β : Type} (a : α) (w : Moves.Fraction) (vs : List (β × Moves.Fraction)) (F : α × β → Moves.Fraction) :
     Ex (vs.map (fun bv => ((a, bv.1), w * bv.2))) F = w * Ex vs (fun b => F (a, b)) := by
-  induction vs with
-  | nil => simp only [List.map, Ex]; constructive_ring
-  | cons p vs ih => obtain ⟨b, v⟩ := p; simp only [List.map, Ex] at ih ⊢; rw [ih]; constructive_ring
+  rw [StatFused.Ex_eq_aggregate, StatFused.Ex_eq_aggregate, Moves.aggregate_map_rescale (Lean.Grind.Semiring.zero_mul w), List.map_map]
+  exact Moves.aggregate_map_congr 0 fun p _ => Lean.Grind.Semiring.mul_assoc w p.2 _
 
 /-- Independent product: E[f(X)·g(Y)] = E f(X) · E g(Y). -/
 theorem Ex_prod {α β : Type} (ws : List (α × Moves.Fraction)) (vs : List (β × Moves.Fraction)) (f : α → Moves.Fraction) (g : β → Moves.Fraction) :
     Ex (prodD ws vs) (fun ab => f ab.1 * g ab.2) = Ex ws f * Ex vs g := by
-  induction ws with
-  | nil => simp only [prodD, Ex]; constructive_ring
-  | cons p ws ih =>
-    obtain ⟨a, w⟩ := p
-    simp only [prodD, Ex]; rw [Ex_append, Ex_row, ih]
-    have : ∀ (vs : List (β × Moves.Fraction)), Ex vs (fun b => f a * g b) = f a * Ex vs g := by
-      intro vs; induction vs with
-      | nil => simp only [Ex]; constructive_ring
-      | cons p vs ih2 => obtain ⟨b, v⟩ := p; simp only [Ex]; rw [ih2]; constructive_ring
-    rw [this]; constructive_ring
+  rw [Moves.list_sum_eq_aggregate (fun ws => Ex (prodD ws vs) fun ab => f ab.1 * g ab.2) (fun p => p.2 * (Ex vs g * f p.1)) rfl
+    (fun p ws => by rw [show prodD (p :: ws) vs = _ ++ prodD ws vs from rfl, Ex_append, Ex_row]
+                    show p.2 * (Ex vs fun b => f p.1 * g b) + _ = _; rw [Ex_smul]; constructive_ring) ws,
+    ← StatFused.Ex_eq_aggregate (fun a => Ex vs g * f a), Ex_smul]; constructive_ring
 
 theorem Ex_one {α : Type} (ws : List (α × Moves.Fraction)) : Ex ws (fun _ => 1) = mass ws := by
-  induction ws with
-  | nil => rfl
-  | cons p ws ih => obtain ⟨a, w⟩ := p; simp only [Ex, mass]; rw [ih]; constructive_ring
+  rw [StatFused.Ex_eq_aggregate, mass_eq_aggregate]; exact Moves.aggregate_map_congr 0 fun p _ => Lean.Grind.Semiring.mul_one p.2
 
 /-- The engine: for independent X and Y (total mass 1 each),
     E[X ◯ₖ Y] = E X ◯ₖ E Y. -/

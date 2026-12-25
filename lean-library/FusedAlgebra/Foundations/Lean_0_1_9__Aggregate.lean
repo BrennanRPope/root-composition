@@ -231,11 +231,12 @@ theorem aggregateState_det_zero (k : R) (l : List R) : aggregateState k 0 l = �
 
 /-- **The state's norm is the product of the elements' generators**: N(state) = ∏ (1 + k·xᵢ + d·xᵢ²). -/
 theorem normOnDials_aggregateState (k d : R) :
-    ∀ l : List R, normOnDials k d (aggregateState k d l) = prodL (l.map (fun x => 1 + k * x + d * x * x))
-  | [] => by simp only [aggregateState, Chain.aggregate, List.map, List.foldr, prodL, normOnDials, one]; constructive_ring
-  | x :: l => by
-    rw [aggregateState_cons, normOnDials_mulOnDials, normOnDials_ofValue, normOnDials_aggregateState k d l]
-    simp only [List.map, prodL]
+    ∀ l : List R, normOnDials k d (aggregateState k d l) = prodL (l.map (fun x => 1 + k * x + d * x * x)) := by
+  intro l
+  have c := Moves.map_aggregate_of_any_operation (op := mulOnDials k d) (e := one) (op' := (· * ·)) (e' := 1) (normOnDials k d)
+    (by simp only [normOnDials, one]; constructive_ring) (normOnDials_mulOnDials k d) (l.map ofValue)
+  rw [aggregate_mul_eq_prodL, List.map_map] at c
+  exact c.trans (congrArg prodL (List.map_congr_left fun x _ => normOnDials_ofValue k d x))
 
 end Aggregate
 

@@ -18,6 +18,7 @@
 import FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace SetsFromOperation
 open CircleOp CategoryTheory
@@ -198,12 +199,10 @@ theorem nonempty_subsets (a b : Nat) : 2 ^ (a + b) - 1 = (2 ^ a - 1) ◯ (2 ^ b 
 
 /-- **n single items compose to 2ⁿ − 1**, the nonempty corners of the n-cube. -/
 theorem ones_compose (n : Nat) : (List.replicate n (1 : Nat)).foldr circ 0 = 2 ^ n - 1 := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    rw [List.replicate_succ, List.foldr_cons, ih, circ_def]
-    have : 1 ≤ 2 ^ n := Nat.one_le_two_pow
-    rw [Nat.pow_succ]; constructive_linarith_cases
+  have e : (List.replicate n (1 : Nat)).foldr circ 0 = mpow 1 n := by
+    rw [← wpow_one, ← aggregate_replicate_eq_wpow, show circ = circK (1 : Nat) from funext fun a => funext fun b => (circK_one a b).symm]; rfl
+  have s : 1 + mpow 1 n = 2 ^ n := mpow_lift 1 n
+  rw [e, ← s, Nat.add_sub_cancel_left]
 
 /-! ## 5. Division: undoing the operation is grouping by a shared property -/
 

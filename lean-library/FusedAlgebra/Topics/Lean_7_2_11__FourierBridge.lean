@@ -37,6 +37,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace FourierBridge
 
@@ -73,9 +74,7 @@ theorem wave_inverse (φ : R → S) (hφ : ∀ x y, φ (x * y) = φ x * φ y) (h
 /-- n steps of a give the n-th power of the wave. -/
 theorem wave_pow (φ : R → S) (hφ : ∀ x y, φ (x * y) = φ x * φ y) (h1 : φ 1 = 1)
     (k a : R) (n : Nat) : wave φ k (wpow k a n) = (wave φ k a) ^ n := by
-  induction n with
-  | zero => rw [Semiring.pow_zero]; simp only [wpow]; exact wave_zero φ h1 k
-  | succ n ih => rw [Semiring.pow_succ, ← ih, wpow, wave_op φ hφ]
+  unfold wave; rw [wpow_lift]; exact Moves.map_pow φ h1 hφ _ n
 
 /-! ## 2. The even weighting -/
 

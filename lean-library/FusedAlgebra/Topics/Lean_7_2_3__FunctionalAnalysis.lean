@@ -21,6 +21,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace FunctionalAnalysis
 open CircleOp
@@ -260,11 +261,13 @@ def foldW (k : R) : List R → R
   | [] => 0
   | x :: l => circK k x (foldW k l)
 
+/-- The fold is the aggregate of its links on dial k (page 9.2.5.9). -/
+theorem foldW_eq_aggregate (k : R) : ∀ l, foldW k l = (CircleOp.chain k l).aggregate :=
+  Moves.links_fold_eq_aggregate (foldW k) rfl fun _ _ => rfl
+
 theorem foldW_lift (k : R) (l : List R) :
     1 + k * foldW k l = prodL (l.map (fun x => 1 + k * x)) := by
-  induction l with
-  | nil => simp only [foldW, List.map, prodL]; constructive_ring
-  | cons x l ih => simp only [foldW, List.map, prodL]; rw [circK_lift, ih]
+  rw [foldW_eq_aggregate]; exact aggregate_lift k l
 
 /-- Chance of at least one point = λ₁ ◯₋₁ λ₂ ◯₋₁ … = 1 − ∏(1 − λᵢ) = 1 − det(I − K). -/
 theorem gap_fold (l : List R) : foldW (-1) l = 1 - prodL (l.map (fun x => 1 - x)) := by

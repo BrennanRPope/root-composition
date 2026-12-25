@@ -124,9 +124,9 @@ theorem shan_map_w (s : Moves.Fraction → Moves.Fraction) (k : Moves.Fraction) 
     (x : Moves.Fraction) (ys : List Moves.Fraction) :
     shan s (ys.map (fun y => x * y))
       = x * lsum ys * s x + x * shan s ys + k * (x * s x) * shan s ys := by
-  induction ys with
-  | nil => simp only [List.map_nil, shan, lsum]; constructive_ring
-  | cons y ys ih => simp only [List.map_cons, shan, lsum]; rw [ih, hs]; unfold circK; constructive_ring
+  rw [InfoFused.shan_eq_aggregate, List.map_map]
+  exact (Moves.list_sum_eq_aggregate (fun ys => x * lsum ys * s x + x * shan s ys + k * (x * s x) * shan s ys) (fun y => x * y * s (x * y))
+    (by simp only [shan, lsum]; constructive_ring) (fun y ys => by simp only [shan, lsum]; rw [hs]; unfold circK; constructive_ring) ys).symm
 
 /-- For any surprise s that turns products into ◯[k], the joint "entropy" Σ p·s(p)
     of independent sources is
@@ -134,11 +134,11 @@ theorem shan_map_w (s : Moves.Fraction → Moves.Fraction) (k : Moves.Fraction) 
     k = 0 is the information page's outer-log lemma (Shannon); any k is Tsallis. -/
 theorem outer_shan_w (s : Moves.Fraction → Moves.Fraction) (k : Moves.Fraction) (hs : ∀ x y, s (x * y) = circK k (s x) (s y))
     (xs ys : List Moves.Fraction) :
-    shan s (outer xs ys) = lsum ys * shan s xs + lsum xs * shan s ys + k * shan s xs * shan s ys := by
-  induction xs with
-  | nil => simp only [outer, shan, lsum]; constructive_ring
-  | cons x xs ih =>
-    simp only [outer, shan, lsum]; rw [shan_append, shan_map_w s k hs, ih]; constructive_ring
+    shan s (outer xs ys) = lsum ys * shan s xs + lsum xs * shan s ys + k * shan s xs * shan s ys :=
+  (Moves.list_sum_eq_aggregate (fun xs => shan s (outer xs ys)) (fun x => shan s (ys.map fun y => x * y)) rfl
+    (fun x xs => by rw [outer, shan_append]) xs).trans
+    (Moves.list_sum_eq_aggregate (fun xs => lsum ys * shan s xs + lsum xs * shan s ys + k * shan s xs * shan s ys) _
+      (by simp only [shan, lsum]; constructive_ring) (fun x xs => by simp only [shan, lsum]; rw [shan_map_w s k hs]; constructive_ring) xs).symm
 
 /-- Tsallis' pseudo-additivity, proved as "expectation passes through the dial":
     S(A × B) = S(A) ◯ₖ S(B) for normalized independent sources. -/

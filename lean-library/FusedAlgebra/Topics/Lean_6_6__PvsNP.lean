@@ -176,17 +176,17 @@ def countT : List Bool → Nat
 theorem countT_eq_aggregate (l : List Bool) : countT l = (CircleOp.chain 0 (l.map (fun b => if b then 1 else 0))).aggregate :=
   Moves.list_sum_eq_aggregate countT _ rfl (fun _ _ => rfl) l
 
+/-- The fold is the aggregate of its links on dial k (page 9.2.5.9). -/
+theorem foldW_eq_aggregate (k : R) : ∀ l, foldW k l = (CircleOp.chain k l).aggregate :=
+  Moves.links_fold_eq_aggregate (foldW k) rfl fun _ _ => rfl
+
 /-- The dial folded over witnesses is the q-integer of the witness count, q = k + 1. -/
 theorem witness_fold (k : R) (bs : List Bool) :
-    foldW k (bs.map ind) = QDial.qnum (k + 1) (countT bs) := by
-  induction bs with
-  | nil => rfl
-  | cons b l ih =>
+    foldW k (bs.map ind) = QDial.qnum (k + 1) (countT bs) :=
+  (foldW_eq_aggregate k _).trans (Moves.list_fold_eq_aggregate (fun bs => QDial.qnum (k + 1) (countT bs)) ind rfl (fun b l => by
     cases b
-    · simp only [List.map, foldW, countT, ind, ih]
-      unfold circK; simp only [ite_false, Bool.false_eq_true, Nat.zero_add]; constructive_ring
-    · simp only [List.map, foldW, countT, ind, ih, ite_true]
-      rw [Nat.add_comm, QDial.qnum_succ]; unfold circK; constructive_ring
+    · simp only [countT, ind]; unfold circK; simp only [ite_false, Bool.false_eq_true, Nat.zero_add]; constructive_ring
+    · simp only [countT, ind, ite_true]; rw [Nat.add_comm, QDial.qnum_succ]; unfold circK; constructive_ring) bs).symm
 
 /-- The ModₚP family: if qᵖ = 1, the count only matters mod p (through the lift). -/
 theorem modp_period (q : R) (p m : Nat) (hq : q ^ p = 1) :
@@ -209,27 +209,19 @@ def parT : List Bool → Bool
   | b :: l => xor b (parT l)
 
 theorem np_point (bs : List Bool) :
-    foldW (-1 : Int) (bs.map ind) = ind (anyT bs) := by
-  induction bs with
-  | nil => rfl
-  | cons b l ih =>
-    cases b <;> simp only [List.map, foldW, anyT, ih, Bool.false_or, Bool.true_or] <;>
-      (unfold circK ind; split <;> simp_all <;> constructive_linarith)
+    foldW (-1 : Int) (bs.map ind) = ind (anyT bs) :=
+  (foldW_eq_aggregate (-1) _).trans (Moves.list_fold_eq_aggregate (fun bs => (ind (anyT bs) : Int)) ind rfl (fun b l => by
+    cases b <;> cases h : anyT l <;> simp [anyT, h, ind, circK]) bs).symm
 
 theorem sharpP_point (bs : List Bool) :
-    foldW (0 : Int) (bs.map ind) = (countT bs : Int) := by
-  induction bs with
-  | nil => rfl
-  | cons b l ih =>
-    cases b <;> simp only [List.map, foldW, countT, ih] <;> (unfold circK ind; simp; try constructive_linarith_cases)
+    foldW (0 : Int) (bs.map ind) = (countT bs : Int) :=
+  (foldW_eq_aggregate 0 _).trans (Moves.list_fold_eq_aggregate (fun bs => (countT bs : Int)) ind rfl (fun b l => by
+    cases b <;> simp [countT, ind, circK]) bs).symm
 
 theorem parityP_point (bs : List Bool) :
-    foldW (-2 : Int) (bs.map ind) = ind (parT bs) := by
-  induction bs with
-  | nil => rfl
-  | cons b l ih =>
-    cases b <;> simp only [List.map, foldW, parT, ih, Bool.false_xor, Bool.true_xor] <;>
-      (unfold circK ind; cases parT l <;> simp)
+    foldW (-2 : Int) (bs.map ind) = ind (parT bs) :=
+  (foldW_eq_aggregate (-2) _).trans (Moves.list_fold_eq_aggregate (fun bs => (ind (parT bs) : Int)) ind rfl (fun b l => by
+    cases b <;> cases h : parT l <;> simp [parT, h, ind, circK]) bs).symm
 
 /-- q = 0 forgets: one witness and five witnesses give the same answer. -/
 theorem np_point_forgets : QDial.qnum (0 : Int) 1 = QDial.qnum (0 : Int) 5 := by decide
@@ -270,10 +262,7 @@ theorem gf2_lift_de_morgan (a b : Bool) :
 
 /-- n gates, 2ⁿ − 1 monomials: 1 + (1 ◯ 1 ◯ … ◯ 1) = 2ⁿ. -/
 theorem foldCirc_ones (n : Nat) : 1 + foldCirc (List.replicate n (1 : Nat)) = 2 ^ n := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    rw [List.replicate_succ, foldCirc, Nat.pow_succ, ← ih]; unfold circ; constructive_linarith
+  rw [← aggregate_one_eq_foldCirc, aggregate_replicate_eq_wpow, wpow_one]; exact mpow_lift 1 n
 
 /-! ## 5. Min-plus: the algebra of dynamic programming -/
 

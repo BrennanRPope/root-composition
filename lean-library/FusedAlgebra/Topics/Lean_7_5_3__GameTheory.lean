@@ -40,22 +40,20 @@ def dfold (k : R) : List R → R
   | [] => 0
   | a :: l => circK k a (dfold k l)
 
+/-- The fold is the aggregate of its links on dial k (page 9.2.5.9). -/
+theorem dfold_eq_aggregate (k : R) : ∀ l, dfold k l = (CircleOp.chain k l).aggregate :=
+  Moves.links_fold_eq_aggregate (dfold k) rfl fun _ _ => rfl
+
 theorem dfold_lift (k : R) (l : List R) :
     1 + k * dfold k l = prodL (l.map (fun x => 1 + k * x)) := by
-  induction l with
-  | nil => simp only [dfold, List.map, prodL]; constructive_arith
-  | cons a l ih => simp only [dfold, List.map, prodL]; rw [circK_lift, ih]
+  rw [dfold_eq_aggregate]; exact aggregate_lift k l
 
 theorem dfold_append (k : R) (S T : List R) :
     dfold k (S ++ T) = circK k (dfold k S) (dfold k T) := by
-  induction S with
-  | nil => simp only [List.nil_append, dfold]; unfold circK; constructive_arith
-  | cons a S ih => simp only [List.cons_append, dfold]; rw [ih, circK_assoc]
+  simp only [dfold_eq_aggregate]; exact Moves.Borrowed.aggregate_append k S T
 
-theorem dfold_one (l : List R) : dfold 1 l = foldCirc l := by
-  induction l with
-  | nil => rfl
-  | cons a l ih => simp only [dfold, foldCirc]; rw [ih, circK_one]
+theorem dfold_one (l : List R) : dfold 1 l = foldCirc l :=
+  (dfold_eq_aggregate 1 l).trans (aggregate_one_eq_foldCirc l)
 
 /-! ## 2. Kelly betting -/
 

@@ -80,12 +80,8 @@ theorem pow_mul_exp (u : α) (q : Nat) : ∀ L : Nat, (u ^ q) ^ L = u ^ (q * L)
   | 0 => by rw [OrderedFieldFacts.pow_zero, Nat.mul_zero, OrderedFieldFacts.pow_zero]
   | L + 1 => by rw [OrderedFieldFacts.pow_succ, pow_mul_exp u q L, Nat.mul_succ, OrderedFieldFacts.pow_add]
 
-theorem expTerm_mul (c x : α) : ∀ L : Nat, expTerm (c * x) L = expTerm c L * x ^ L
-  | 0 => by simp only [expTerm, OrderedFieldFacts.pow_zero]; constructive_linarith
-  | L + 1 => by
-    simp only [expTerm]
-    rw [expTerm_mul c x L, OrderedFieldFacts.pow_succ]
-    constructive_linarith
+theorem expTerm_mul (c x : α) : ∀ L : Nat, expTerm (c * x) L = expTerm c L * x ^ L :=
+  expTerm_of_product c x
 
 theorem close_same_rise {F G f : α → α} {a b : α} (h : CloseAntiderivative F f a b)
     (hFG : ∀ t, F t = G t) : CloseAntiderivative G f a b := by
@@ -135,11 +131,10 @@ theorem seriesPrim_close {X : α} (hX : 0 ≤ X) (n Q : Nat) :
     exact ConstructiveRing.eq_of_sub_eq_mul_sub (expTerm (-1 : α) L * (u ^ n * u ^ ((Q + 1) * L))) one
       (by constructive_ring)
 
-theorem seriesPrim_zero (n Q : Nat) : ∀ L, seriesPrim (α := α) n Q L 0 = 0
-  | 0 => rfl
-  | L + 1 => by
-    simp only [seriesPrim]
-    rw [seriesPrim_zero n Q L]; simp only [OrderedFieldFacts.pow_succ, OrderedFieldFacts.mul_zero]; constructive_ring
+theorem seriesPrim_zero (n Q : Nat) : ∀ L, seriesPrim (α := α) n Q L 0 = 0 := fun L => by
+  rw [seriesPrim_eq_aggregate, Moves.aggregate_map_congr 0 (g := fun _ => 0) fun i _ => by
+    rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.mul_zero]; constructive_ring]
+  exact Moves.LevelSets.aggregate_map_zero 0 _
 
 /-- At u = v^k, k = K + 1, the series antiderivative for p/q is k times the one for kp/kq. -/
 theorem seriesPrim_scaled (n Q K : Nat) (v : α) :

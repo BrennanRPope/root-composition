@@ -52,12 +52,12 @@ menu of arrows, the count of starts *is* the square of the amplitude (`quantum_s
 
 A theorem about "any order" could still be tested on flat orders alone. So here is one that flat light cones in one direction of space can't give (`crossed_is_not_flat_in_one_direction`): three pairs, where each first end lies behind the *other two* pairs' second ends.
 
-![Six events, three below and three above; grey arrows join each lower event to the two upper events that aren't straight above it; orange dashed strands join each lower event to the one above. In the second picture the third strand points down](figures/ns2_crossed.png)
+![Six events, three below and three above; grey arrows join each lower event to the two upper events that aren't straight above it; orange dashed ties join each lower event to the one above. In the second picture the third tie points down](figures/ns2_crossed.png)
 
 *Why not:* with one direction of space an event is behind another when both of its light-ray coordinates are smaller or equal. Each pair's ends would have to be out of step in one of the two coordinates. Two of the three pairs share a coordinate, and going round them it would have
 to keep growing.
 
-On this order, with wires, the theorem gives one log with quantum theory's table for all three pairs, and the same table in two orders that send the third strand opposite ways (`on_the_crossed_order`). The script runs all 48 legal orders: one table, quantum theory's, though in 96% of the starts
+On this order, with wires, the theorem gives one log with quantum theory's table for all three pairs, and the same table in two orders that send the third tie opposite ways (`on_the_crossed_order`). The script runs all 48 legal orders: one table, quantum theory's, though in 96% of the starts
 some value differs between two of them (N1 to N3).
 
 **The honest wording.** This order isn't proof of bent space: flat space with more directions can hold it. What the theorem says about bent spacetime is that it asks nothing of the order, so the order of events of any spacetime, bent or flat, is covered. It uses no other
@@ -76,7 +76,7 @@ part of general relativity.
 |---|---|---|
 | One log, far-apart ends in either order | passes: one table for every legal order (Lean) | passes: exactly the squares of the amplitudes, for every whole-number menu (Lean) |
 
-**A lead worth following? Yes.** Order is the first thing the two theories share. The next smallest is *count*: what two regions can share is limited by the number of strands between them.
+**A lead worth following? Yes.** Order is the first thing the two theories share. The next is on [3.3.3.4.4](../3_3_3_4_4__outside-the-future/README.md): a choice shows nowhere outside its future, though a far value must move with it. A later one is *count*: what two regions can share is limited by the number of strands between them.
 
 ## Set down before the proof
 
@@ -90,7 +90,7 @@ part of general relativity.
 **Three things that follow, or don't.**
 1. *The angles.* *Pass:* settings given by whole-number vectors get exactly the square of quantum theory's amplitude. *Miss:* only some of the shares match.
 2. *The score.* *Pass:* one menu of settings scores 478/169, past 2. *Bonus:* menus as close below the quantum limit as you like, the gap given as a fraction.
-3. *Not an empty statement.* *Pass:* a "happened before" that flat light cones in one direction of space can't give, with two legal orders of a pair log on it that send a strand opposite ways. *Miss:* the theorem only ever meets flat orders in the examples; then the page has to say so.
+3. *Not an empty statement.* *Pass:* a "happened before" that flat light cones in one direction of space can't give, with two legal orders of a pair log on it that send a tie opposite ways. *Miss:* the theorem only ever meets flat orders in the examples; then the page has to say so.
 
 **Put in by hand, whatever comes out:** the shares, the even coin, the start nobody reads. **Not claimed:** how matter bends space. What relativity gives here is its order of events.
 

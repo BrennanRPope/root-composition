@@ -17,8 +17,8 @@
      agree. `order_never_shows`: swapping two far-apart neighbours in the write order changes no table, wires included; so (`every_legal_order_same_table`)
      every legal write order gives the same table.
 
-     `off_strand_swap_changes_no_value`: between events of different pairs the swap changes no value either; `same_directions_same_values`: a run
-     depends on the write order only through which end of each strand goes first.
+     `off_tie_swap_changes_no_value`: between events of different pairs the swap changes no value either; `same_directions_same_values`: a run
+     depends on the write order only through which end of each tie goes first.
 
   Known: that a loop with a value that is not yet fixed can have no solution or several is the standard trouble with closed loops; that
   far-apart readings commute is standard. See the page's Known vs new.
@@ -444,10 +444,10 @@ theorem order_never_shows {before : E → E → Prop} (loc : L.Local before) (st
   · refine congrArg (fun f => starts.countP f) (funext fun s => ?_)
     rw [split, split, swap_different_pairs L loc s _ hxy hyx hp]
 
-/-- **Off the strands the write order changes nothing at all.**
+/-- **Off the ties the write order changes nothing at all.**
 Plain words: swap two far-apart neighbours that aren't the two ends of one pair. Every value and every setting in the run stays as it was.
 Formal: if pair x ≠ pair y, the record of run s is the same for l ++ x y r and l ++ y x r. -/
-theorem off_strand_swap_changes_no_value {before : E → E → Prop} (loc : L.Local before) (s : σ) (l r : List E) {x y : E}
+theorem off_tie_swap_changes_no_value {before : E → E → Prop} (loc : L.Local before) (s : σ) (l r : List E) {x y : E}
     (hxy : ¬ before x y) (hyx : ¬ before y x) (hp : L.pair x ≠ L.pair y) :
     L.run s (l ++ x :: y :: r) = L.run s (l ++ y :: x :: r) := by
   unfold Pairs.run
@@ -455,20 +455,20 @@ theorem off_strand_swap_changes_no_value {before : E → E → Prop} (loc : L.Lo
   show r.foldl _ (L.write s (L.write s _ x) y) = r.foldl _ (L.write s (L.write s _ y) x)
   rw [swap_different_pairs L loc s _ hxy hyx hp]
 
-/-- Happened before, with one direction added on each strand: the end marked `leads` comes before its partner. -/
-def WithStrands (before : E → E → Prop) (leads : E → Bool) (x y : E) : Prop :=
+/-- Happened before, with one direction added on each tie: the end marked `leads` comes before its partner. -/
+def WithTies (before : E → E → Prop) (leads : E → Bool) (x y : E) : Prop :=
   before x y ∨ (y = L.partner x ∧ leads x = true)
 
-/-- **The hidden order is one direction for each strand.**
-Plain words: two write orders that respect "happened before" and send every strand the same way write the same values in the same run. So
-the order of far-apart events with no strand between them is bookkeeping. Shape: a network of light-cone links and strand arrows, and any way of
+/-- **The hidden order is one direction for each tie.**
+Plain words: two write orders that respect "happened before" and send every tie the same way write the same values in the same run. So
+the order of far-apart events with no tie between them is bookkeeping. Shape: a network of light-cone links and tie arrows, and any way of
 laying it out in a line.
-Formal: if `leads` marks exactly one end of each pair, and l and l' are legal for `WithStrands before leads` with the same events, then run s l = run s l'. -/
+Formal: if `leads` marks exactly one end of each pair, and l and l' are legal for `WithTies before leads` with the same events, then run s l = run s l'. -/
 theorem same_directions_same_values {before : E → E → Prop} (loc : L.Local before) (leads : E → Bool)
     (one_end : ∀ e, leads (L.partner e) = !leads e) (s : σ) {l l' : List E}
-    (h : Legal (WithStrands L before leads) l) (h' : Legal (WithStrands L before leads) l') (p : l.Perm l') :
+    (h : Legal (WithTies L before leads) l) (h' : Legal (WithTies L before leads) l') (p : l.Perm l') :
     L.run s l = L.run s l' := by
-  have free : SwapChangesNothing (WithStrands L before leads) (L.run s) := by
+  have free : SwapChangesNothing (WithTies L before leads) (L.run s) := by
     intro a x y r hxy hyx
     by_cases hp : L.pair x = L.pair y
     · rcases L.only_two x y hp with e | e
@@ -478,7 +478,7 @@ theorem same_directions_same_values {before : E → E → Prop} (loc : L.Local b
         | false =>
           have m' : leads y = true := by rw [e, one_end, m]; rfl
           exact absurd (.inr ⟨by rw [e, L.partner_partner], m'⟩) hyx
-    · exact off_strand_swap_changes_no_value L loc s a r (fun b => hxy (.inl b)) (fun b => hyx (.inl b)) hp
+    · exact off_tie_swap_changes_no_value L loc s a r (fun b => hxy (.inl b)) (fun b => hyx (.inl b)) hp
   exact legal_orders_agree free l l' [] h h' p
 
 /-- **Every legal write order of a log of pairs gives the same table,** for any number of pairs, wires included.

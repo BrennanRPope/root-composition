@@ -41,6 +41,6 @@ def crossed(ax, turned, title):
     for m, (x, y) in enumerate([(0, 0), (2.2, 0), (4.4, 0), (0, 2), (2.2, 2), (4.4, 2)]):
         ax.plot(x, y, "o", color="white", mec=INK, mew=1.5, ms=27, zorder=3); ax.text(x, y, order[m], ha="center", va="center", fontsize=12, zorder=4)
     ax.text(2.2, 2.75, title, ha="center", fontsize=12); ax.set_xlim(-.7, 5.1); ax.set_ylim(-.6, 3.1); ax.axis("off")
-crossed(c, (), "One legal write order"); crossed(d, (2,), "Another: the third strand turned round")
+crossed(c, (), "One legal write order"); crossed(d, (2,), "Another: the third tie turned round")
 fig.text(.5, .02, "Grey: happened before. Orange: the three pairs, each arrow from the end written first. The numbers are the write order. Same table.", ha="center", color=GREY)
 fig.tight_layout(rect=(0, .05, 1, 1)); save_small(fig, os.path.join(here, "figures/ns2_crossed.png"), dpi=125)

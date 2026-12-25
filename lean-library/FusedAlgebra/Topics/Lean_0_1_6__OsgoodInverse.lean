@@ -177,9 +177,8 @@ theorem mirror_step (a b h : K) (ha : 1 + a ≠ 0) (hb : 1 + b ≠ 0)
 theorem rung1_lift (y : Nat → K) (h : K) (hs : ∀ n, y (n + 1) = circ (y n) h) :
     ∀ n, 1 + y n = (1 + y 0) * (1 + h) ^ n := by
   intro n
-  induction n with
-  | zero => rw [Semiring.pow_zero]; constructive_ring
-  | succ n ih => rw [Semiring.pow_succ, hs n, circ_lift, ih]; constructive_ring
+  have s := Moves.slope_after_repeated_step (k := 1) (h := h) y (fun n => (hs n).trans (circK_one _ _).symm) n
+  simp only [Semiring.one_mul] at s; exact s
 
 end Field
 
@@ -191,14 +190,8 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 
 /-- In any ordered field (the fractions among them) the rung-1 climb stays on the safe side of the wall forever. -/
 theorem rung1_never_wall (y : Nat → α) (h : α) (hh : 0 < 1 + h) (h0 : 0 < 1 + y 0)
-    (hs : ∀ n, y (n + 1) = circ (y n) h) : ∀ n, 0 < 1 + y n := by
-  intro n
-  induction n with
-  | zero => exact h0
-  | succ n ih =>
-    have e : 1 + y (n + 1) = (1 + y n) * (1 + h) := by rw [hs n, circ_lift]
-    rw [e]
-    exact OrderedFieldFacts.mul_pos ih hh
+    (hs : ∀ n, y (n + 1) = circ (y n) h) : ∀ n, 0 < 1 + y n := fun n => by
+  rw [rung1_lift y h hs n]; exact OrderedFieldFacts.mul_pos h0 (OrderedFieldFacts.pow_pos hh)
 
 /-- With h = 1/4 the Riccati clock started at 1 reads 0 after 4 steps:
     the climb from y₀ = 0 blows up at step 4 = 1/h. -/
@@ -327,31 +320,22 @@ def fsum (a : Nat → α) (s : Nat) : Nat → α
 theorem fsum_eq_aggregate (a : Nat → α) (s : Nat) (n : Nat) : fsum a s n = (CircleOp.chain 0 ((List.range n).map (fun i => a (s + i)))).aggregate :=
   Moves.running_sum_eq_aggregate (fsum a s) _ rfl (fun _ => rfl) n
 
+/-- A run of terms is a sum over 0, …, n − 1 (page 0.3.1), started at s. -/
+theorem fsum_eq_rsum (a : Nat → α) (s n : Nat) : fsum a s n = CircleOp.E.rsum (fun i => a (s + i)) n :=
+  CircleOp.E.eq_rsum (fsum a s) _ rfl (fun _ => rfl) n
+
 theorem fsum_append (a : Nat → α) (s m : Nat) :
-    ∀ n, fsum a s (m + n) = fsum a s m + fsum a (s + m) n
-  | 0 => by show fsum a s m = fsum a s m + 0; constructive_ring
-  | n + 1 => by
-    show fsum a s (m + n) + a (s + (m + n)) = fsum a s m + (fsum a (s + m) n + a (s + m + n))
-    rw [fsum_append a s m n]
-    have e : s + m + n = s + (m + n) := Nat.add_assoc s m n
-    rw [e]; constructive_ring
+    ∀ n, fsum a s (m + n) = fsum a s m + fsum a (s + m) n := by
+  intro n
+  rw [fsum_eq_rsum, fsum_eq_rsum, fsum_eq_rsum, CircleOp.E.rsum_cut]; simp only [Nat.add_assoc]
 
 theorem fsum_mono (a b : Nat → α) (s : Nat) :
-    ∀ len, (∀ i, i < len → a (s + i) ≤ b (s + i)) → fsum a s len ≤ fsum b s len
-  | 0 => fun _ => OrderedFieldFacts.le_refl
-  | len + 1 => fun h => by
-    have ih := fsum_mono a b s len (fun i hi => h i (Nat.lt_succ_of_lt hi))
-    have hl := h len (Nat.lt_succ_self len)
-    show fsum a s len + a (s + len) ≤ fsum b s len + b (s + len)
-    constructive_linarith
+    ∀ len, (∀ i, i < len → a (s + i) ≤ b (s + i)) → fsum a s len ≤ fsum b s len := by
+  intro len h; rw [fsum_eq_rsum, fsum_eq_rsum]; exact CircleOp.E.rsum_le _ _ len h
 
-theorem fsum_nonneg (a : Nat → α) (ha : ∀ k, 0 ≤ a k) (s : Nat) : ∀ len, 0 ≤ fsum a s len
-  | 0 => OrderedFieldFacts.le_refl
-  | len + 1 => by
-    have ih := fsum_nonneg a ha s len
-    have := ha (s + len)
-    show 0 ≤ fsum a s len + a (s + len)
-    constructive_linarith
+theorem fsum_nonneg (a : Nat → α) (ha : ∀ k, 0 ≤ a k) (s : Nat) : ∀ len, 0 ≤ fsum a s len := by
+  intro len; rw [fsum_eq_rsum]
+  exact CircleOp.E.rsum_property (fun a : α => 0 ≤ a) OrderedFieldFacts.le_refl (fun _ _ => OrderedFieldFacts.add_nonneg) _ len fun k _ => ha _
 
 end OrderedField
 
@@ -370,12 +354,8 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 
 /-- A constant over a block of length 2ʲ sums to 2ʲ·c. -/
 theorem const_block (c : α) (j : Nat) : ∀ s, fsum (fun _ => c) s (2 ^ j) = (2 : α) ^ j * c := by
-  induction j with
-  | zero => intro s; show (0 : α) + c = (2 : α) ^ 0 * c; constructive_ring
-  | succ j ih =>
-    intro s
-    rw [pow2_succ, fsum_append, ih s, ih (s + 2 ^ j), OrderedFieldFacts.pow_succ]
-    constructive_ring
+  intro s
+  rw [fsum_eq_rsum, CircleOp.E.rsum_of_constant, OrderedFieldFacts.natCast_pow, ← Semiring.ofNat_eq_natCast 2]
 
 end OrderedField
 
@@ -558,11 +538,11 @@ theorem pow2_pos (n : Nat) : (0 : α) < (2 : α) ^ n := by
   have := nr_pos (α := α) (2 ^ n) (one_le_pow2 n); rw [nr_pow2] at this; exact this
 
 /-- One rung down, the harmonic terms become all ones: 2ʲ · (1/2ʲ) = 1. -/
-theorem csum_harm : ∀ n, csum (harm (α := α)) n = nr n
-  | 0 => rfl
-  | n + 1 => by
-    show csum harm n + (2 : α) ^ n * (1 / nr (2 ^ n)) = nr n + 1
-    rw [csum_harm n, nr_pow2, OrderedFieldFacts.mul_one_div_cancel (OrderedFieldFacts.ne_of_gt (pow2_pos n))]
+theorem csum_harm : ∀ n, csum (harm (α := α)) n = nr n := by
+  intro n
+  refine (CircleOp.E.eq_rsum (csum harm) _ rfl (fun _ => rfl) n).trans (CircleOp.E.eq_rsum nr _ rfl (fun n => ?_) n).symm
+  show nr n + 1 = nr n + (2 : α) ^ n * (1 / nr (2 ^ n))
+  rw [nr_pow2, OrderedFieldFacts.mul_one_div_cancel (OrderedFieldFacts.ne_of_gt (pow2_pos n))]
 
 /-- **Rung 0 passes.** 1 + 1/2 + … + 1/(2ⁿ − 1) ≥ n/2: the clock never stops. -/
 theorem harmonic_grows (n : Nat) : (nr n : α) ≤ 2 * dsum harm n := by

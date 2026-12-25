@@ -304,11 +304,9 @@ theorem S_sub (n : Nat) (f g : Nat → Int) : S n (fun k => f k - g k) = S n f -
   rw [e, h1]; constructive_ring
 
 theorem S_bsum (n : Nat) (g : Nat → Nat → Int) : ∀ m,
-    S n (fun k => bsum (fun i => g i k) m) = bsum (fun i => S n (g i)) m
-  | 0 => S_zero n
-  | m + 1 => by
-    show S n (fun k => bsum (fun i => g i k) m + g m k) = bsum (fun i => S n (g i)) m + S n (g m)
-    rw [S_add, S_bsum n g m]
+    S n (fun k => bsum (fun i => g i k) m) = bsum (fun i => S n (g i)) m := fun m =>
+  (Moves.running_sum_eq_aggregate (fun m => S n (fun k => bsum (fun i => g i k) m)) (fun i => S n (g i)) (S_zero n)
+    (fun m => S_add n _ _) m).trans (bsum_eq_aggregate _ m).symm
 
 /-- Pascal's rule for the signed sum: adding an axis takes a difference. -/
 theorem S_succ (n : Nat) (f : Nat → Int) : S (n + 1) f = S n f - S n (fun k => f (k + 1)) := by
@@ -389,16 +387,16 @@ theorem S_pow : ∀ n m, m ≤ n → ∀ c : Int,
 /-! ### Wilson -/
 
 theorem bsum_meq {p : Nat} (f g : Nat → Int) : ∀ m, (∀ k, k < m → MEq p (f k) (g k)) →
-    MEq p (bsum f m) (bsum g m)
-  | 0, _ => MEq.refl _ _
-  | m + 1, h =>
-    MEq.add (bsum_meq f g m (fun k hk => h k (Nat.lt_succ_of_lt hk))) (h m (Nat.lt_succ_self m))
+    MEq p (bsum f m) (bsum g m) := fun m h => by
+  have c := (⟨fun a b => MEq p a b, MEq.refl _ _, fun h h' => by
+      rw [CircleOp.circK_weight_zero, CircleOp.circK_weight_zero]; exact MEq.add h h'⟩ :
+    Moves.CompositionCompatibleRelation (CircleOp.circK (0 : Int)) 0 (CircleOp.circK (0 : Int)) 0).fold f g (List.range m)
+      fun k hk => h k (List.mem_range.mp hk)
+  rw [bsum_eq_aggregate, bsum_eq_aggregate]; exact c
 
-theorem bsum_one : ∀ m, bsum (fun _ => (1 : Int)) m = m
-  | 0 => rfl
-  | m + 1 => by
-    show bsum (fun _ => (1 : Int)) m + 1 = ((m + 1 : Nat) : Int)
-    rw [bsum_one m, Int.natCast_add, Int.natCast_one]
+theorem bsum_one : ∀ m, bsum (fun _ => (1 : Int)) m = m := fun m =>
+  (bsum_eq_aggregate _ m).trans (Moves.running_sum_eq_aggregate (fun m : Nat => (m : Int)) (fun _ => 1) rfl
+    (fun n => Int.natCast_succ n) m).symm
 
 -- `alt_layer` (the layers of the (p−1)-cube alternate ±1 mod p) and `wilson`, `wilson_iff` now sit on the proof-golf
 -- Wilson page (9.2.5.3.2, `Lean_9_2_5_3_2__GolfWilson.lean`) under the same names, following from `alt_layer_by_turn`

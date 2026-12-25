@@ -49,7 +49,7 @@ if __name__ == "__main__":
     check("N2 and it is quantum theory's, all 64 lists of answers, from amplitudes written out over 64 basis states", {k: F(v, total) for k, v in T[0].items() if v} == want)
     ways = {tuple(o.index((p, 0)) < o.index((p, 1)) for p in range(3)) for o in O}
     moved = sum(w for (c, u), w in STARTS if len({run(c, u, o) for o in O}) > 1)
-    check("N3 while single runs do change with the order", moved > 0, f"{float(F(moved, total)):.0%} of the starts, {len(ways)} patterns of strand directions")
+    check("N3 while single runs do change with the order", moved > 0, f"{float(F(moved, total)):.0%} of the starts, {len(ways)} patterns of tie directions")
     corr = lambda u, v: F(2 * agree(u, v) - BOX, BOX); s = corr(MENU[0], MENU[2]) + corr(MENU[0], MENU[3]) + corr(MENU[1], MENU[2]) - corr(MENU[1], MENU[3])
     check("N4 the same menu scores 478/169", s == F(478, 169), f"{float(s):.5f}; 8 - s^2 = {8 - s * s}")
     print(f"\n{n_pass}/{n} pass")

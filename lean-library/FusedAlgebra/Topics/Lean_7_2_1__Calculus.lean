@@ -64,9 +64,10 @@ def liftProd (d : Nat → R) : Nat → R
 
 /-- Under the lift the circle-operation integral is a product integral. -/
 theorem mint_lift (d : Nat → R) (n : Nat) : 1 + mint d n = liftProd d n := by
-  induction n with
-  | zero => simp only [mint, liftProd]; constructive_ring
-  | succ n ih => rw [mint, liftProd, circ_lift, ih]
+  have s := aggregate_lift 1 ((List.range n).map d)
+  rw [← Moves.running_fold_eq_aggregate (mint d) d rfl (fun _ => (circK_one _ _).symm) n, List.map_map, Lean.Grind.Semiring.one_mul] at s
+  rw [s, Moves.running_product_eq_prodL (liftProd d) (fun i => 1 + d i) rfl (fun _ => rfl) n]
+  exact congrArg prodL (List.map_congr_left fun i _ => congrArg (1 + ·) (Lean.Grind.Semiring.one_mul (d i)))
 
 /-- Fundamental theorem, part 1: the last step of the integral is the integrand. -/
 theorem ftc_step (d : Nat → R) (n : Nat) : mint d (n + 1) = circ (mint d n) (d n) := rfl
@@ -89,17 +90,14 @@ theorem ftc_box (f d : Nat → R) (h : ∀ k, f (k + 1) = circ (f k) (d k)) (n :
   rw [ftc f d h n, circ_lift, mint_lift]
 
 /-- Straight lines are exponentials: constant circle-operation slope a gives a^(◯n). -/
-theorem mint_const (a : R) (n : Nat) : mint (fun _ => a) n = mpow a n := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [mint, mpow, ih]
+theorem mint_const (a : R) (n : Nat) : mint (fun _ => a) n = mpow a n :=
+  (mint_eq_aggregate _ n).trans (Moves.running_fold_eq_aggregate (mpow a) _ rfl (fun _ => (circK_one _ _).symm) n).symm
 
 /-- The integral over two intervals joins by the circle operation. -/
 theorem mint_add (d : Nat → R) (a b : Nat) :
     mint d (a + b) = circ (mint d a) (mint (fun j => d (a + j)) b) := by
-  induction b with
-  | zero => simp only [Nat.add_zero, mint]; rw [circ_zero]
-  | succ b ih => rw [← Nat.add_assoc, mint, mint, ih, circ_assoc]
+  rw [mint_eq_aggregate, mint_eq_aggregate, mint_eq_aggregate, List.range_add, List.map_append, List.map_map,
+    Moves.Borrowed.aggregate_append, circK_one]; rfl
 
 /-- Product rule = sum rule: if f steps by d and g steps by e, then f ◯ g
     steps by d ◯ e. -/
@@ -112,15 +110,11 @@ theorem product_rule_step (f g d e : Nat → R)
 /-- The integral of d ◯ e is the integral of d ◯ the integral of e. -/
 theorem mint_circ (d e : Nat → R) (n : Nat) :
     mint (fun k => circ (d k) (e k)) n = circ (mint d n) (mint e n) := by
-  induction n with
-  | zero => simp only [mint]; rw [circ_zero]
-  | succ n ih => rw [mint, mint, mint, ih]; unfold circ; constructive_ring
+  simp only [mint_eq_aggregate, ← circK_one]; exact (Moves.LevelSets.aggregate_map_compose 1 _ d e).symm
 
 /-- Chain rule for blocks: n blocks of m equal steps is a power of a power. -/
 theorem mpow_mul (a : R) (m n : Nat) : mpow a (m * n) = mpow (mpow a m) n := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [Nat.mul_succ, mpow_add, ih, mpow]
+  simp only [← wpow_one]; exact Moves.wpow_mul_copies 1 a m n
 
 /-! ### Step size as corner weight (time-scale calculus) -/
 
@@ -239,9 +233,7 @@ theorem isum_eq_aggregate (g : Nat → Int) (n : Nat) : isum g n = (CircleOp.cha
 
 theorem isum_add (g h : Nat → Int) (m : Nat) :
     isum (fun k => g k + h k) m = isum g m + isum h m := by
-  induction m with
-  | zero => simp only [isum]; constructive_linarith
-  | succ m ih => simp only [isum] at *; rw [ih]; constructive_linarith
+  simp only [isum_eq_aggregate]; exact Moves.aggregate_zero_map_add _ g h
 
 theorem isum_congr (g h : Nat → Int) (m : Nat) (e : ∀ k, g k = h k) : isum g m = isum h m := by
   have : g = h := funext e

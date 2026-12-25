@@ -52,9 +52,8 @@ theorem euler_size (t : α) (n : Nat) : size2 (climbC t n) = (Aff.iter (view_as_
 
 /-- **The turns add.** On the helix the height after n steps is the climb of the one-step turn a on
 dial 0, which is n·a. -/
-theorem euler_turns_add (a : α) : ∀ n : Nat, wpow 0 a n = (n : α) * a
-  | 0 => by show (0 : α) = ((0 : Nat) : α) * a; rw [Semiring.natCast_zero, Semiring.zero_mul]
-  | n + 1 => by rw [wpow, euler_turns_add a n, Semiring.natCast_succ]; unfold circK; constructive_ring
+theorem euler_turns_add (a : α) : ∀ n : Nat, wpow 0 a n = (n : α) * a :=
+  wpow_on_dial_zero a
 
 -- `pow_le_one_of` (A fraction in [0, 1] stays at most 1 when raised to a power): same statement as `Moves.Limits.pow_le_one_of_le_one`, kept there (one proof per fact, Dec 17, 2026).
 

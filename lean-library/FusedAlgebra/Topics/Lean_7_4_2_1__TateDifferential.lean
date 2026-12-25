@@ -44,12 +44,10 @@ theorem binomialTwo_eq_aggregate (n : Nat) : binomialTwo n = (CircleOp.chain 0 (
   Moves.running_sum_eq_aggregate binomialTwo _ rfl (fun _ => rfl) n
 
 /-- `2·C(d, 2) = d² − d`. -/
-theorem two_mul_binomialTwo : ∀ d : Nat, 2 * binomialTwo d = (d : Int) * d - d
-  | 0 => by decide
-  | n + 1 => by
-      have ih := two_mul_binomialTwo n
-      simp only [binomialTwo, Int.natCast_add, Int.natCast_one]
-      constructive_arith
+theorem two_mul_binomialTwo : ∀ d : Nat, 2 * binomialTwo d = (d : Int) * d - d := fun d => by
+  have t := Moves.running_sum_telescopes 2 binomialTwo (fun n => (n : Int)) (fun n => (n : Int) * n - n) rfl (fun _ => rfl)
+    (fun n => by rw [Int.natCast_succ]; constructive_ring) d
+  simpa only [Int.natCast_zero, Int.mul_zero, Int.sub_zero, Int.add_zero] using t
 
 /-- `2·C(d + 1, 2) = d² + d`. -/
 theorem two_mul_binomialTwo_succ (d : Nat) : 2 * binomialTwo (d + 1) = (d : Int) * d + d := by

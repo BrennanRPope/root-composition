@@ -36,25 +36,23 @@ def cubeFold (k : R) : List R → R
   | [] => 0
   | a :: l => circK k a (cubeFold k l)
 
+/-- The fold is the aggregate of its links on dial k (page 9.2.5.9). -/
+theorem cubeFold_eq_aggregate (k : R) : ∀ l, cubeFold k l = (CircleOp.chain k l).aggregate :=
+  Moves.links_fold_eq_aggregate (cubeFold k) rfl fun _ _ => rfl
+
 /-- The fold lifts to the Euler product: 1 + k·fold = ∏ (1 + k·x). -/
 theorem cubeFold_lift (k : R) (l : List R) :
     1 + k * cubeFold k l = prodL (l.map (fun x => 1 + k * x)) := by
-  induction l with
-  | nil => simp only [cubeFold, List.map, prodL]; constructive_ring
-  | cons a l ih => simp only [cubeFold, List.map, prodL]; rw [← ih, circK_lift]
+  rw [cubeFold_eq_aggregate]; exact aggregate_lift k l
 
 /-- At k = 1 the fold is the plain circle operation. -/
-theorem cubeFold_one (l : List R) : cubeFold 1 l = foldCirc l := by
-  induction l with
-  | nil => rfl
-  | cons a l ih => simp only [cubeFold, foldCirc]; rw [ih, circK_one]
+theorem cubeFold_one (l : List R) : cubeFold 1 l = foldCirc l :=
+  (cubeFold_eq_aggregate 1 l).trans (aggregate_one_eq_foldCirc l)
 
 /-- Products of lists multiply pointwise. -/
 theorem prodL_map_mul {α : Type} (f g : α → R) (l : List α) :
-    prodL (l.map f) * prodL (l.map g) = prodL (l.map (fun x => f x * g x)) := by
-  induction l with
-  | nil => simp only [List.map, prodL]; constructive_ring
-  | cons a l ih => simp only [List.map, prodL]; rw [← ih]; constructive_ring
+    prodL (l.map f) * prodL (l.map g) = prodL (l.map (fun x => f x * g x)) :=
+  (Moves.prodL_map_mul f g l).symm
 
 end Semiring
 

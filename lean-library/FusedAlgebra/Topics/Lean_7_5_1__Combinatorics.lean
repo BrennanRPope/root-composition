@@ -55,9 +55,7 @@ variable {R : Type} [Lean.Grind.CommSemiring R]
 
 /-- n copies of a, folded by the circle operation, is the circle power. -/
 theorem foldCirc_replicate (a : R) (n : Nat) : foldCirc (List.replicate n a) = mpow a n := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [List.replicate_succ, foldCirc, ih, mpow, circ_comm]
+  rw [← aggregate_one_eq_foldCirc, aggregate_replicate_eq_wpow, wpow_one]
 
 /-- **The dial paints subsets.** The corners of the n-cube, each switched-on axis
     weighing k, add up to (1 + k)ⁿ: every element is off, or on in one of k colours. -/
@@ -98,22 +96,18 @@ def wfold (k : R) : List R → R
   | [] => 0
   | a :: l => circK k a (wfold k l)
 
+/-- The fold is the aggregate of its links on dial k (page 9.2.5.9). -/
+theorem wfold_eq_aggregate (k : R) : ∀ l, wfold k l = (CircleOp.chain k l).aggregate :=
+  Moves.links_fold_eq_aggregate (wfold k) rfl fun _ _ => rfl
+
 /-- The dial lift of a whole list. -/
 theorem wfold_lift (k : R) (l : List R) :
     1 + k * wfold k l = prodL (l.map (fun x => 1 + k * x)) := by
-  induction l with
-  | nil => simp only [wfold, List.map, prodL]; constructive_arith
-  | cons a l ih => simp only [wfold, List.map, prodL]; rw [← ih, circK_lift]
+  rw [wfold_eq_aggregate]; exact aggregate_lift k l
 
 theorem prodL_eq_zero_of_mem (l : List R) (a : R) (h : a ∈ l) (h0 : a = 0) :
-    prodL l = 0 := by
-  induction l with
-  | nil => cases h
-  | cons b l ih =>
-    simp only [prodL]
-    rcases List.mem_cons.mp h with h1 | h1
-    · rw [← h1, h0]; constructive_arith
-    · rw [ih h1]; constructive_arith
+    prodL l = 0 :=
+  Moves.prodL_eq_zero_of_mem (h0 ▸ h)
 
 /-- **The wall swallows the fold.** If one entry sits on the wall (1 + k·a = 0),
     the lift of the whole fold is 0. -/
@@ -162,9 +156,8 @@ def rprod (k : Int) : Nat → Int
   | m + 1 => rprod k m * (1 + k * (m + 1))
 
 theorem kfold_lift (k : Int) (m : Nat) : 1 + k * kfold k m = rprod k m := by
-  induction m with
-  | zero => simp [kfold, rprod]
-  | succ m ih => rw [kfold, rprod, circK_lift, ih]
+  rw [kfold_eq_aggregate, aggregate_lift, List.map_map]
+  exact (Moves.running_product_eq_prodL (rprod k) (fun i => 1 + k * ((i : Int) + 1)) rfl (fun _ => rfl) m).symm
 
 /-- **Signs of permutations balance.** At k = −1 the entry 1 is on the wall, so the
     signed count Π(1 − i) of permutations of m + 2 things is 0. -/

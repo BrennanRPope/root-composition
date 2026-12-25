@@ -27,6 +27,7 @@
   proofs.
 -/
 import FusedAlgebra.Topics.Lean_2_1_1__CubeCorners
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace DecrementPaths
 
@@ -82,10 +83,7 @@ def alive {R : Type} [CommRing R] (p : List R) : R := prodL (p.map fun x => 1 - 
 def ended {R : Type} [CommRing R] (p : List R) : R := 1 - alive p
 
 theorem alive_append {R : Type} [CommRing R] (p q : List R) : alive (p ++ q) = alive p * alive q := by
-  unfold alive
-  induction p with
-  | nil => show _ = 1 * _; constructive_ring
-  | cons a p ih => show (1 - a) * prodL ((p ++ q).map _) = (1 - a) * _ * _; rw [ih]; constructive_ring
+  unfold alive; rw [List.map_append]; exact Moves.prodL_append _ _
 
 namespace AreaUnderRate
 variable (A : AreaUnderRate K F)
@@ -115,9 +113,8 @@ theorem area_zero : A.area 0 = 0 := by
   rw [A.rate_one] at this
   rw [this, ← A.const_one, A.finish_const, A.start_const]; constructive_ring
 
-theorem area_sumL : ∀ l : List F, A.area (sumL l) = sumL (l.map A.area)
-  | [] => A.area_zero
-  | f :: l => by show A.area (f + sumL l) = _ + sumL _; rw [A.area_add, area_sumL l]
+theorem area_sumL : ∀ l : List F, A.area (sumL l) = sumL (l.map A.area) :=
+  Moves.map_sumL A.area A.area_zero A.area_add
 
 /-- **What each cause takes per moment**, listed: its own rate times the chance that every other cause has yet to strike.
     Built one cause at a time; `share_at` reads the entry off. -/
@@ -145,24 +142,22 @@ theorem share_at (p : F) (after : List F) : ∀ before : List F, ∃ l r, l.leng
 theorem rate_alive : ∀ p : List F, A.rate (alive p) = -sumL (A.shares p)
   | [] => by show A.rate 1 = -0; rw [A.rate_one]; constructive_ring
   | p :: ps => by
-    have scaled : ∀ l : List F, sumL (l.map fun s => (1 - p) * s) = (1 - p) * sumL l := by
-      intro l; induction l with
-      | nil => show (0 : F) = (1 - p) * 0; constructive_ring
-      | cons a l ih => show (1 - p) * a + sumL (l.map _) = (1 - p) * (a + sumL l); rw [ih]; constructive_ring
+    have scaled : ∀ l : List F, sumL (l.map fun s => (1 - p) * s) = (1 - p) * sumL l := fun l =>
+      (Moves.sumL_map_mul (1 - p) (fun s => s) l).trans (by rw [List.map_id'])
     show A.rate ((1 - p) * alive ps) = -(alive ps * A.rate p + sumL ((A.shares ps).map _))
     rw [A.rate_mul, A.rate_one_sub, rate_alive ps, scaled]; constructive_ring
 
-theorem finish_alive : ∀ p : List F, A.finish (alive p) = alive (p.map A.finish)
-  | [] => by show A.finish 1 = 1; rw [← A.const_one, A.finish_const]
-  | p :: ps => by
-    show A.finish ((1 - p) * alive ps) = (1 - A.finish p) * alive (ps.map A.finish)
-    rw [A.finish_mul, A.finish_sub, finish_alive ps, show A.finish 1 = 1 by rw [← A.const_one, A.finish_const]]
+theorem finish_alive : ∀ p : List F, A.finish (alive p) = alive (p.map A.finish) := by
+  intro p; unfold alive
+  have one : A.finish 1 = 1 := by rw [← A.const_one, A.finish_const]
+  rw [Moves.map_prodL A.finish one A.finish_mul, List.map_map, List.map_map]
+  exact congrArg prodL (List.map_congr_left fun x _ => by show A.finish (1 - x) = 1 - A.finish x; rw [A.finish_sub, one])
 
-theorem start_alive : ∀ p : List F, A.start (alive p) = alive (p.map A.start)
-  | [] => by show A.start 1 = 1; rw [← A.const_one, A.start_const]
-  | p :: ps => by
-    show A.start ((1 - p) * alive ps) = (1 - A.start p) * alive (ps.map A.start)
-    rw [A.start_mul, A.start_sub, start_alive ps, show A.start 1 = 1 by rw [← A.const_one, A.start_const]]
+theorem start_alive : ∀ p : List F, A.start (alive p) = alive (p.map A.start) := by
+  intro p; unfold alive
+  have one : A.start 1 = 1 := by rw [← A.const_one, A.start_const]
+  rw [Moves.map_prodL A.start one A.start_mul, List.map_map, List.map_map]
+  exact congrArg prodL (List.map_congr_left fun x _ => by show A.start (1 - x) = 1 - A.start x; rw [A.start_sub, one])
 
 /-- **On every path the shares add up to the same total**: whatever the timing, the causes' areas add to
     (1 − ∏(1 − pᵢ)) at the end minus the same at the start.
@@ -226,11 +221,9 @@ theorem uniform_share {t : F} (ht : A.rate t = 1) (h0 : A.start t = 0) (h1 : A.f
       _ = split m * (((m + 1 : Nat) : K) * A.area (t ^ m)) := by constructive_ring
       _ = split m := by rw [A.area_pow ht h0 h1]; constructive_ring
   have corner : ∀ g : List K, prodL (g.map fun x => -(A.const x * t)) = A.const (prodL (g.map fun x => -x)) * t ^ g.length := by
-    intro g; induction g with
-    | nil => show (1 : F) = A.const 1 * t ^ 0; rw [A.const_one, Semiring.pow_zero]; constructive_ring
-    | cons a g ih =>
-      show -(A.const a * t) * prodL (g.map _) = A.const (-a * prodL (g.map _)) * t ^ (g.length + 1)
-      rw [ih, A.const_mul, A.const_neg, Semiring.pow_succ]; constructive_ring
+    intro g
+    rw [show (fun x => -(A.const x * t)) = fun x => A.const (-x) * t from funext fun x => by rw [A.const_neg]; constructive_ring,
+      Moves.prodL_map_mul, Moves.map_prodL A.const A.const_one A.const_mul, List.map_map, List.map_const', Moves.prodL_replicate]; rfl
   have expand : alive (others.map fun x => A.const x * t) =
       sumL ((groups others).map fun g => prodL (g.map fun x => -(A.const x * t))) := by
     have h := CubeCorners.zeta_ofPoint (fun x : K => -(A.const x * t)) others
@@ -240,16 +233,11 @@ theorem uniform_share {t : F} (ht : A.rate t = 1) (h0 : A.start t = 0) (h1 : A.f
     refine List.map_congr_left fun x _ => ?_
     show 1 - A.const x * t = 1 + -(A.const x * t); constructive_ring
   have r : A.rate (A.const q * t) = A.const q := by rw [A.rate_mul, A.rate_const, ht]; constructive_ring
-  rw [r, expand]
-  generalize groups others = gs
-  induction gs with
-  | nil => show A.area (0 * _) = 0; rw [Semiring.zero_mul, A.area_zero]
-  | cons g gs ih =>
-    show A.area ((prodL (g.map _) + sumL (gs.map _)) * _) = cornerShare split q g + sumL (gs.map _)
-    rw [Semiring.right_distrib, A.area_add, ih, corner,
-      show A.const (prodL (g.map fun x => -x)) * t ^ g.length * A.const q =
-        A.const (prodL (g.map fun x => -x) * q) * t ^ g.length by rw [A.const_mul]; constructive_ring, A.area_const_mul, area_split]
-    rfl
+  rw [r, expand, ← Moves.sumL_map_mul_right, Moves.map_sumL A.area A.area_zero A.area_add, List.map_map]
+  refine congrArg sumL (List.map_congr_left fun g _ => ?_)
+  show A.area (prodL (g.map _) * _) = _
+  rw [corner, show A.const (prodL (g.map fun x => -x)) * t ^ g.length * A.const q =
+        A.const (prodL (g.map fun x => -x) * q) * t ^ g.length by rw [A.const_mul]; constructive_ring, A.area_const_mul, area_split]; rfl
 
 /-! ## Constant force: the straight path in logs -/
 
@@ -265,10 +253,9 @@ theorem rate_survivors : ∀ l : List (K × F), (∀ c ∈ l, A.rate c.2 = -(A.c
     rw [A.rate_mul, h c List.mem_cons_self, rate_survivors l fun d hd => h d (List.mem_cons_of_mem _ hd), A.const_add]
     constructive_ring
 
-theorem alive_one_sub {R : Type} [CommRing R] : ∀ l : List R, alive (l.map fun x => 1 - x) = prodL l
-  | [] => rfl
-  | x :: l => by
-    show (1 - (1 - x)) * alive (l.map _) = x * prodL l; rw [alive_one_sub l]; constructive_ring
+theorem alive_one_sub {R : Type} [CommRing R] : ∀ l : List R, alive (l.map fun x => 1 - x) = prodL l := by
+  intro l; unfold alive; rw [List.map_map]
+  exact congrArg prodL ((List.map_congr_left fun x _ => by show 1 - (1 - x) = x; constructive_ring).trans (List.map_id' l))
 
 /-- **Constant force splits the total in proportion to the forces.** Each cause has a survival curve E falling at rate μ·E;
     with M the sum of all the forces, M times cause μ's area is μ times the whole fall of the survivors ∏E.
@@ -289,9 +276,7 @@ theorem constant_force_share (c : K × F) (others : List (K × F))
     show _ = A.const c.1 * (c.2 * prodL (others.map Prod.snd)); constructive_ring
   have ends : ∀ (e : F → K), e 1 = 1 → (∀ f g, e (f * g) = e f * e g) → ∀ l : List (K × F),
       e (prodL (l.map Prod.snd)) = prodL (l.map fun d => e d.2) := by
-    intro e e1 em l; induction l with
-    | nil => exact e1
-    | cons d l ih => show e (d.2 * prodL (l.map _)) = e d.2 * prodL (l.map _); rw [em, ih]
+    intro e e1 em l; rw [Moves.map_prodL e e1 em, List.map_map]; rfl
   have whole : M * A.area T = A.start T - A.finish T := by
     have r := A.area_rate T
     rw [eT, hT, ← eT, ← eM, show -(A.const M * T) = A.const (-M) * T by rw [A.const_neg]; constructive_ring,

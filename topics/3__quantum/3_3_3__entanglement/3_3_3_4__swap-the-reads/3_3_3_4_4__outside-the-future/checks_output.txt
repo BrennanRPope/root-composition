@@ -1,0 +1,7 @@
+PASS O1 two pairs, every relation with a legal order, every future: no table outside it changes, other settings and other events inside  2464 histories, 0 changed
+PASS O2 while a value outside does change in some start of many of them  806 histories
+PASS O3 and the word future is needed: leave out something that comes after, and tables do change  4348 histories
+PASS O4 past a score of 2 the far value moves in exactly 2 |k(a0,b) - k(a1,b)| (2n) starts, and for one b in more than none  112 counts for n = 1 to 4, a second pair beside
+PASS O5 at 478/169 the far value moves in 1 of 338 starts at (12, 5) and in 239 of 338 at (12, -5)
+
+5/5 pass

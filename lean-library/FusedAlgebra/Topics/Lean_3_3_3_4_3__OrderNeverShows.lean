@@ -481,6 +481,45 @@ theorem one_other_factor (A M : Nat) (p : P) : ∀ ps : List P, ps.Nodup → p �
     · rw [ite_eq_right e, Nat.mul_assoc, one_other_factor A M p ps nd' ((List.mem_cons.1 h).resolve_left (Ne.symm e)), ← Nat.mul_assoc,
         Nat.mul_comm M A, Nat.mul_assoc, Nat.mul_comm M]
 
+/-- **A question about one pair** is counted on that pair's own coin and number; the other pairs only multiply. Shape: a box cut across one side. -/
+theorem one_pair_asked (n : Nat) {ps : List P} (nd : ps.Nodup) {p : P} (hp : p ∈ ps) (ask : Bool × Nat → Bool) :
+    (startsFrom (coinAndNumber n) ps).countP (fun s => ask (s p)) * (2 * n) = (coinAndNumber n).countP ask * (2 * n) ^ ps.length := by
+  have only : (fun s : Start P => ask (s p)) = fun s => ps.all fun q => if q = p then ask (s q) else true := by
+    refine funext fun s => Bool.eq_iff_iff.2 ⟨fun h => List.all_eq_true.2 fun q _ => ?_, fun h => ?_⟩
+    · by_cases e : q = p
+      · rw [ite_eq_left e, e]; exact h
+      · exact ite_eq_right e
+    · have := List.all_eq_true.1 h p hp; rw [ite_eq_left rfl] at this; exact this
+  rw [only, count_is_a_product (fun q c => if q = p then ask c else true) _ ps nd, ← one_other_factor _ (2 * n) p ps nd hp]
+  refine congrArg (fun f => List.prod (List.map f ps) * (2 * n)) (funext fun q => ?_)
+  by_cases e : q = p
+  · simp only [ite_eq_left e]
+  · simp only [ite_eq_right e]
+    rw [List.countP_true]
+    unfold coinAndNumber
+    rw [List.length_append, List.length_map, List.length_map, List.length_range, Nat.two_mul]
+
+/-- **What a pair's start writes:** the first end's value is its coin, read from its side, and the second end's is the same, turned over when the number isn't below the count for the two settings a and b. -/
+theorem pair_values {ps : List P} (all : ∀ p, p ∈ ps) {l : List (End P)} (ndl : l.Nodup) {p : P} (both : ∀ d, (p, d) ∈ l) {a b : S}
+    (fa : ∀ rec, setting rec (p, false) = a) (fb : ∀ rec, setting rec (p, true) = b) (s : Start P) :
+    answer ((shareLog k setting).run s l) (p, firstEnd p l) = some ((s p).1 ^^ firstEnd p l) ∧
+      answer ((shareLog k setting).run s l) (p, !firstEnd p l) = some (((s p).1 ^^ firstEnd p l) ^^ !decide ((s p).2 < k p a b)) := by
+  let v : End P → Bool := fun e => (answer ((shareLog k setting).run s l) e).getD false
+  have hv : ∀ e ∈ l, answer ((shareLog k setting).run s l) e = some (v e) := fun e he => by
+    obtain ⟨w, hw⟩ := written_of_mem (shareLog k setting) s l (fun _ => none) he
+    have : answer ((shareLog k setting).run s l) e = some w.1 := congrArg (Option.map Prod.fst) hw
+    show _ = some (Option.getD _ _); rw [this]; rfl
+  have ok := List.all_eq_true.1 ((answers_pair_by_pair k setting s v ps all l _ ndl fun _ _ => rfl).1 hv) p (all p)
+  obtain ⟨a', b', ha, hb, hc⟩ := fits_both_ends k setting v p (s p) l (fun _ => none) ndl (fun _ _ => rfl) both fun _ => rfl
+  have ea : a' = a := fixed_setting setting fa l (fun _ => none) (fun _ h => by cases h) _ ha
+  have eb : b' = b := fixed_setting setting fb l (fun _ => none) (fun _ h => by cases h) _ hb
+  rw [hc, ea, eb] at ok
+  obtain ⟨o1, o2⟩ := Bool.and_eq_true_iff.1 ok
+  rw [hv _ (both _), hv _ (both _), of_decide_eq_true o1, of_decide_eq_true o2]
+  cases firstEnd p l
+  · show _ ∧ some (v (p, true)) = _; cases v (p, true) <;> cases v (p, false) <;> exact ⟨rfl, rfl⟩
+  · show _ ∧ some (v (p, false)) = _; cases v (p, true) <;> cases v (p, false) <;> exact ⟨rfl, rfl⟩
+
 /-- **Each pair has its own shares,** whatever the other pairs are wired to, when its two settings a and b are fixed.
 Formal: (starts with answers x and y at p's ends) · 2n = share · (all starts): each equal pair of answers has the part k/2n, each unequal pair (n − k)/2n. -/
 theorem each_pair_table {n : Nat} (hk : ∀ p a b, k p a b ≤ n) {ps : List P} (nd : ps.Nodup) (all : ∀ p, p ∈ ps)
@@ -489,52 +528,19 @@ theorem each_pair_table {n : Nat} (hk : ∀ p a b, k p a b ≤ n) {ps : List P} 
     (shareLog k setting).table (startsFrom (coinAndNumber n) ps) l
         (fun rec => decide (answer rec (p, false) = some x) && decide (answer rec (p, true) = some y)) * (2 * n) =
       share (k p a b) n (x == y) * (startsFrom (coinAndNumber n) ps).length := by
-  have asks : ∀ s : Start P, (decide (answer ((shareLog k setting).run s l) (p, false) = some x) &&
-      decide (answer ((shareLog k setting).run s l) (p, true) = some y)) =
-      ps.all fun q => (if q = p then decide ((s q).1 = ((if firstEnd p l then y else x) ^^ firstEnd p l)) &&
-        decide (decide ((s q).2 < k p a b) = (x == y)) else true) := by
-    intro s
-    have made : ∀ e, ∃ w, (shareLog k setting).run s l e = some w := fun e => written_of_mem _ s l _ (full e)
-    let v : End P → Bool := fun e => (answer ((shareLog k setting).run s l) e).getD false
-    have hv : ∀ e, answer ((shareLog k setting).run s l) e = some (v e) := fun e => by
-      obtain ⟨w, hw⟩ := made e
-      show _ = some (Option.getD _ _)
-      unfold answer; rw [hw]; rfl
-    have ok := List.all_eq_true.1 ((answers_pair_by_pair k setting s v ps all l _ ndl fun _ _ => rfl).1 fun e _ => hv e) p (all p)
-    obtain ⟨a', b', ha, hb, hc⟩ := fits_both_ends k setting v p (s p) l (fun _ => none) ndl (fun _ _ => rfl) (fun d => full _) fun _ => rfl
-    have ea : a' = a := fixed_setting setting fa l (fun _ => none) (fun _ h => by cases h) _ ha
-    have eb : b' = b := fixed_setting setting fb l (fun _ => none) (fun _ h => by cases h) _ hb
-    rw [hc, ea, eb] at ok
-    obtain ⟨o1, o2⟩ := Bool.and_eq_true_iff.1 ok
-    have only : (ps.all fun q => (if q = p then decide ((s q).1 = ((if firstEnd p l then y else x) ^^ firstEnd p l)) &&
-        decide (decide ((s q).2 < k p a b) = (x == y)) else true)) =
-        (decide ((s p).1 = ((if firstEnd p l then y else x) ^^ firstEnd p l)) && decide (decide ((s p).2 < k p a b) = (x == y))) := by
-      refine Bool.eq_iff_iff.2 ⟨fun h => ?_, fun h => List.all_eq_true.2 fun q _ => ?_⟩
-      · have := List.all_eq_true.1 h p (all p); rw [ite_eq_left rfl] at this; exact this
-      · by_cases e : q = p
-        · rw [ite_eq_left e, e]; exact h
-        · exact ite_eq_right e
-    rw [only, hv, hv, of_decide_eq_true o1, of_decide_eq_true o2]
-    clear only
-    generalize firstEnd p l = d
+  have asks : (fun s : Start P => decide (answer ((shareLog k setting).run s l) (p, false) = some x) && decide (answer ((shareLog k setting).run s l) (p, true) = some y)) =
+      fun s => decide ((s p).1 = ((if firstEnd p l then y else x) ^^ firstEnd p l)) && decide (decide ((s p).2 < k p a b) = (x == y)) := by
+    refine funext fun s => ?_
+    obtain ⟨h1, h2⟩ := pair_values k setting all ndl (fun d => full (p, d)) fa fb s
+    generalize firstEnd p l = d at *
+    generalize (s p).1 = c at *; generalize decide ((s p).2 < k p a b) = u at *
     cases d
-    · generalize v (p, false) = i; generalize v (p, true) = j
-      revert i j x y; decide
-    · generalize v (p, false) = i; generalize v (p, true) = j
-      revert i j x y; decide
+    · rw [h1, show answer _ (p, true) = _ from h2]; clear h1 h2; revert c u x y; decide
+    · rw [h1, show answer _ (p, false) = _ from h2]; clear h1 h2; revert c u x y; decide
   show (startsFrom (coinAndNumber n) ps).countP (fun s => decide (answer ((shareLog k setting).run s l) (p, false) = some x) &&
       decide (answer ((shareLog k setting).run s l) (p, true) = some y)) * (2 * n) = _
-  simp only [asks]
-  rw [count_is_a_product (fun q c => if q = p then decide (c.1 = ((if firstEnd p l then y else x) ^^ firstEnd p l)) &&
-      decide (decide (c.2 < k p a b) = (x == y)) else true) _ ps nd, starts_length]
-  rw [← one_other_factor _ (2 * n) p ps nd (all p)]
-  refine congrArg (fun f => List.prod (List.map f ps) * (2 * n)) (funext fun q => ?_)
-  by_cases e : q = p
-  · simp only [ite_eq_left e]; exact one_pair_count (hk p a b) _ _
-  · simp only [ite_eq_right e]
-    rw [List.countP_true]
-    unfold coinAndNumber
-    rw [List.length_append, List.length_map, List.length_map, List.length_range, Nat.two_mul]
+  rw [asks, one_pair_asked n nd (all p) (fun c => decide (c.1 = ((if firstEnd p l then y else x) ^^ firstEnd p l)) && decide (decide (c.2 < k p a b) = (x == y))),
+    one_pair_count (hk p a b), starts_length]
 
 /-! ## The theorem -/
 
@@ -870,7 +876,7 @@ theorem three_pairs (p : Fin 3) : p ∈ [(0 : Fin 3), 1, 2] := by
   · exact .tail _ (.head _)
   · exact .tail _ (.tail _ (.head _))
 
-/-- Both orders are legal for `crossed`, hold every end once, and send pair 2's strand opposite ways. -/
+/-- Both orders are legal for `crossed`, hold every end once, and send pair 2's tie opposite ways. -/
 theorem two_legal_orders : Legal crossed straightOrder ∧ Legal crossed turnedOrder ∧ straightOrder.Perm turnedOrder ∧ straightOrder.Nodup ∧
     (∀ e, e ∈ straightOrder) ∧ firstEnd 2 straightOrder = false ∧ firstEnd 2 turnedOrder = true := by
   refine ⟨by unfold Legal; decide, by unfold Legal; decide,
@@ -891,8 +897,19 @@ def wired (rec : Rec (End (Fin 3)) {u // u ∈ crossedMenu}) (e : End (Fin 3)) :
     if answer rec (e.1 + 1, false) = some true then ⟨(12, 5), .tail _ (.tail _ (.head _))⟩ else ⟨(12, -5), .tail _ (.tail _ (.tail _ (.head _)))⟩
   else if e.1 = 0 then ⟨(1, 0), .head _⟩ else ⟨(1, 1), .tail _ (.head _)⟩
 
+/-- The wires read only answers written behind them. -/
+theorem wired_reads_behind : ∀ rec rec' e, (∀ x, crossed x e → rec x = rec' x) → wired rec e = wired rec' e := by
+  intro rec rec' e h
+  unfold wired
+  by_cases b : e.2 = true
+  · have behind : crossed (e.1 + 1, false) e := ⟨rfl, b, by
+      show e.1 + 1 ≠ e.1
+      generalize e.1 = i; revert i; decide⟩
+    unfold answer; rw [h _ behind]
+  · rw [ite_eq_right b, ite_eq_right b]
+
 /-- **The theorem on an order that isn't flat in one direction of space, with wires:** one log with quantum theory's table for all three pairs, and the same table in two orders that
-send a strand opposite ways. -/
+send a tie opposite ways. -/
 theorem on_the_crossed_order : ∃ (N : Nat) (L : Pairs (End (Fin 3)) (Fin 3) {u // u ∈ crossedMenu} (Start (Fin 3))) (starts : List (Start (Fin 3))),
     0 < N ∧ L.setting = wired ∧ starts.length = (2 * (N * N)) ^ 3 ∧
     (∀ v : End (Fin 3) → Bool, L.table starts straightOrder (answersAre [0, 1, 2] v) =
@@ -900,16 +917,7 @@ theorem on_the_crossed_order : ∃ (N : Nat) (L : Pairs (End (Fin 3)) (Fin 3) {u
         ((N / size (settingIn wired v straightOrder (p, false)).1) * (N / size (settingIn wired v straightOrder (p, true)).1))).prod) ∧
     L.table starts straightOrder = L.table starts turnedOrder := by
   obtain ⟨legal, legal', perm, nd, full, _, _⟩ := two_legal_orders
-  have loc : ∀ rec rec' e, (∀ x, crossed x e → rec x = rec' x) → wired rec e = wired rec' e := by
-    intro rec rec' e h
-    unfold wired
-    by_cases b : e.2 = true
-    · have behind : crossed (e.1 + 1, false) e := ⟨rfl, b, by
-        show e.1 + 1 ≠ e.1
-        generalize e.1 = i; revert i; decide⟩
-      unfold answer; rw [h _ behind]
-    · rw [ite_eq_right b, ite_eq_right b]
-  obtain ⟨N, L, starts, hN, _, h1, _, h3, h4, h5⟩ := quantum_odds_and_no_order crossed (ps := [0, 1, 2]) (by decide) three_pairs crossedMenu (by decide) wired loc
+  obtain ⟨N, L, starts, hN, _, h1, _, h3, h4, h5⟩ := quantum_odds_and_no_order crossed (ps := [0, 1, 2]) (by decide) three_pairs crossedMenu (by decide) wired wired_reads_behind
   exact ⟨N, L, starts, hN, h1, h3, h4 _ nd full, h5 _ _ legal legal' perm⟩
 
 end OrderNeverShows

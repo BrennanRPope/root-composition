@@ -188,21 +188,19 @@ def pw (t : α) : Nat → α
   | 0 => 1
   | n + 1 => pw t n * t
 
-theorem pw_add (t : α) (i : Nat) : ∀ j, pw t (i + j) = pw t i * pw t j
-  | 0 => by simp only [pw] <;> constructive_ring
-  | j + 1 => by
-    rw [show i + (j + 1) = (i + j) + 1 by constructive_linarith]
-    simp only [pw]; rw [pw_add t i j]; (first | constructive_ring | constructive_linarith)
+/-- The running power is the power. -/
+theorem pw_eq_pow (t : α) (n : Nat) : pw t n = t ^ n := by
+  rw [Moves.running_product_eq_prodL (pw t) _ rfl (fun _ => rfl) n, List.map_const', List.length_range, Moves.prodL_replicate]
 
-theorem expTerm_eq_pw (t : α) : ∀ n, expTerm t n = pw t n * expTerm (1 : α) n
-  | 0 => by simp only [expTerm, pw] <;> constructive_ring
-  | n + 1 => by
-    simp only [expTerm, pw]; rw [expTerm_eq_pw t n]; (first | constructive_ring | constructive_linarith)
+theorem pw_add (t : α) (i : Nat) : ∀ j, pw t (i + j) = pw t i * pw t j := fun j => by
+  rw [pw_eq_pow, pw_eq_pow, pw_eq_pow, OrderedFieldFacts.pow_add]
 
-theorem expTerm_neg_sg (y : α) : ∀ n, expTerm (-y) n = sg n * expTerm y n
-  | 0 => by simp only [expTerm, sg] <;> constructive_ring
-  | n + 1 => by
-    simp only [expTerm, sg]; rw [expTerm_neg_sg y n]; (first | constructive_ring | constructive_linarith)
+theorem expTerm_eq_pw (t : α) : ∀ n, expTerm t n = pw t n * expTerm (1 : α) n := fun n => by
+  rw [pw_eq_pow, CommSemiring.mul_comm, ← expTerm_of_product, Semiring.one_mul]
+
+theorem expTerm_neg_sg (y : α) : ∀ n, expTerm (-y) n = sg n * expTerm y n := fun n => by
+  rw [expTerm_neg, Moves.running_product_eq_prodL sg (fun _ => -1) rfl (fun _ => by simp only [sg]; constructive_ring) n, List.map_const',
+    List.length_range, Moves.prodL_replicate]
 
 theorem expTerm_zero_succ (n : Nat) : expTerm (0 : α) (n + 1) = 0 := by
   simp only [expTerm]; (first | constructive_ring | constructive_linarith)

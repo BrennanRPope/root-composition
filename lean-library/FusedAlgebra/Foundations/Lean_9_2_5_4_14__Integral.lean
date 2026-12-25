@@ -94,17 +94,13 @@ def leftSum (f : α → α) (a b : α) (n : Nat) : α :=
   rsum (fun k => boxWidth a b n * f (boxPoint a b n k)) (boxCount n)
 
 /-- Summing 2M terms is summing M neighbouring pairs. -/
-theorem rsum_pairs (g : Nat → α) : ∀ M, rsum g (2 * M) = rsum (fun k => g (2 * k) + g (2 * k + 1)) M
-  | 0 => rfl
-  | M + 1 => by
-    rw [show 2 * (M + 1) = 2 * M + 1 + 1 by constructive_linarith]
-    simp only [rsum]; rw [rsum_pairs g M]; (first | constructive_ring | constructive_linarith)
+theorem rsum_pairs (g : Nat → α) : ∀ M, rsum g (2 * M) = rsum (fun k => g (2 * k) + g (2 * k + 1)) M := fun M =>
+  eq_rsum (fun M => rsum g (2 * M)) _ rfl (fun M => by
+    show rsum g (2 * M) + g (2 * M) + g (2 * M + 1) = _; constructive_ring) M
 
 /-- Adding the same c, m times, gives m · c. -/
-theorem rsum_const (c : α) : ∀ m, rsum (fun _ => c) m = (m : α) * c
-  | 0 => by simp only [rsum, Semiring.natCast_zero]; constructive_ring
-  | m + 1 => by
-    simp only [rsum]; rw [rsum_const c m, OrderedFieldFacts.natCast_add, Semiring.natCast_one]; constructive_ring
+theorem rsum_const (c : α) : ∀ m, rsum (fun _ => c) m = (m : α) * c :=
+  rsum_of_constant c
 
 end Generic
 
