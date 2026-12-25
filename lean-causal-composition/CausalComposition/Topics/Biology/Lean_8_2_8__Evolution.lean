@@ -87,7 +87,7 @@ theorem three_mutations (k x a b : R) :
     circK k (circK k x a) b = circK k x (circK k a b) := circK_assoc k x a b
 
 /-- In the shifted coordinate 1 + k·x (fitness measured from the wall) mutations multiply. -/
-theorem from_the_wall (k a x : R) : 1 + k * circK k x a = (1 + k * x) * (1 + k * a) := circK_lift k x a
+theorem from_the_wall (k a x : R) : 1 + k * circK k x a = (1 + k * x) * (1 + k * a) := slope_of_circK_equal_product_of_slopes k x a
 
 /-- At the wall every mutation is neutral: Δ(x) = a(1 + kx) vanishes when 1 + kx = 0. -/
 theorem wall_neutral (k a x : R) (h : 1 + k * x = 0) : circK k x a = x :=

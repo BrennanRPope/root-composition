@@ -63,7 +63,7 @@ FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.add_zero'
 FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.circ_assoc	
 FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.circ_comm	
 FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.circ_eq	propext
-FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.circ_eq'	propext
+FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.circ_eq_add_add_mul	propext
 FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.circ_is	
 FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.circ_sadd	
 FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.circ_succ	
@@ -3340,7 +3340,6 @@ FusedAlgebra.Lean_0_1__Base	CircleOp.circK_def
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_div_slope	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_either	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_flip	propext
-FusedAlgebra.Lean_0_1__Base	CircleOp.circK_lift	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_neg_one_div_one_sub	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_neg_one_mirror	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_neg_one_one_sub	propext
@@ -3350,20 +3349,18 @@ FusedAlgebra.Lean_0_1__Base	CircleOp.circK_scale	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_wall	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_weight_zero	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circK_zero	propext
+FusedAlgebra.Lean_0_1__Base	CircleOp.circ_add_one	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circ_assoc	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circ_circInv	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circ_comm	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circ_def	
 FusedAlgebra.Lean_0_1__Base	CircleOp.circ_eq_zero_iff_eq_circInv	propext
-FusedAlgebra.Lean_0_1__Base	CircleOp.circ_lift	propext
-FusedAlgebra.Lean_0_1__Base	CircleOp.circ_lift'	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circ_sub_one	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.circ_zero	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.eq_circK_of_slope_eq_mul	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.eq_circ_of_one_add_eq_mul	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.eq_of_slope_eq	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.foldCirc_append	propext
-FusedAlgebra.Lean_0_1__Base	CircleOp.foldCirc_lift	propext, Quot.sound
 FusedAlgebra.Lean_0_1__Base	CircleOp.foldCirc_perm	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.foldr_append_of_assoc	
 FusedAlgebra.Lean_0_1__Base	CircleOp.foldr_eq_of_perm	
@@ -3371,7 +3368,6 @@ FusedAlgebra.Lean_0_1__Base	CircleOp.groups_map	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.inv_one_add	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.mpow_add	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.mpow_eq	propext
-FusedAlgebra.Lean_0_1__Base	CircleOp.mpow_lift	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.msub_circ	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.neg_one_absorbs	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.neg_two_circ_neg_two	propext
@@ -3384,9 +3380,13 @@ FusedAlgebra.Lean_0_1__Base	CircleOp.pw_eq_pow
 FusedAlgebra.Lean_0_1__Base	CircleOp.pw_mul	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.pw_mul_base	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.pw_one	propext
+FusedAlgebra.Lean_0_1__Base	CircleOp.slope_of_circK_equal_product_of_slopes	propext
+FusedAlgebra.Lean_0_1__Base	CircleOp.slope_of_circK_power_equal_power_of_slope	propext
+FusedAlgebra.Lean_0_1__Base	CircleOp.slope_of_circ_aggregate_equal_product_of_slopes	propext, Quot.sound
+FusedAlgebra.Lean_0_1__Base	CircleOp.slope_of_circ_equal_product_of_slopes	propext
+FusedAlgebra.Lean_0_1__Base	CircleOp.slope_of_circ_power_equal_power_of_slope	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.sumL_append	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.sumL_map_cons	propext
-FusedAlgebra.Lean_0_1__Base	CircleOp.wpow_lift	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.wpow_neg_one	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.wpow_one	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.zero_circ	propext

@@ -78,7 +78,7 @@ theorem odds_glue (X Y u v : R) (hX : X * u = 1 - u) (hY : Y * v = 1 - v) :
   have s (Z w : R) (h : Z * w = 1 - w) : (1 + 1 * Z) * w = 1 := by
     rw [show (1 + 1 * Z) * w = w + Z * w by constructive_ring, h]; constructive_ring
   have e : (1 + 1 * circK 1 X Y) * (u * v) = 1 := by
-    rw [circK_lift, show (1 + 1 * X) * (1 + 1 * Y) * (u * v) = ((1 + 1 * X) * u) * ((1 + 1 * Y) * v) by constructive_ring,
+    rw [slope_of_circK_equal_product_of_slopes, show (1 + 1 * X) * (1 + 1 * Y) * (u * v) = ((1 + 1 * X) * u) * ((1 + 1 * Y) * v) by constructive_ring,
       s X u hX, s Y v hY]; constructive_ring
   rw [show circK 1 X Y * (u * v) = (1 + 1 * circK 1 X Y) * (u * v) - u * v by constructive_ring, e]
 

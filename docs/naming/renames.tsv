@@ -1,1 +1,13 @@
-package	old	new	date	what it is
+package	old	new	what it is
+math	CircleOp.circK_lift	CircleOp.slope_of_circK_equal_product_of_slopes	1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b)
+mathlib	CircleOp.one_add_mul_circK	CircleOp.slope_of_circK_equal_product_of_slopes	1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b)
+math	CircleOp.circ_lift'	CircleOp.circ_add_one	(a ∘ b) + 1 = (a + 1)(b + 1)
+math	CircleOp.circ_lift	CircleOp.slope_of_circ_equal_product_of_slopes	1 + (a ∘ b) = (1 + a)(1 + b)
+mathlib	CircleOp.one_add_circ	CircleOp.slope_of_circ_equal_product_of_slopes	1 + (a ∘ b) = (1 + a)(1 + b)
+math	CircleOp.wpow_lift	CircleOp.slope_of_circK_power_equal_power_of_slope	1 + k·(a composed n times) = (1 + k·a)ⁿ
+mathlib	CircleOp.one_add_mul_wpow	CircleOp.slope_of_circK_power_equal_power_of_slope	1 + k·(a composed n times) = (1 + k·a)ⁿ
+math	CircleOp.mpow_lift	CircleOp.slope_of_circ_power_equal_power_of_slope	1 + k·(a composed n times) = (1 + k·a)ⁿ, the same on dial 1
+mathlib	CircleOp.one_add_mpow	CircleOp.slope_of_circ_power_equal_power_of_slope	1 + k·(a composed n times) = (1 + k·a)ⁿ, the same on dial 1
+math	CircleOp.foldCirc_lift	CircleOp.slope_of_circ_aggregate_equal_product_of_slopes	1 + the aggregate of a list on dial 1 = the product of the slopes
+mathlib	CircleOp.one_add_foldCirc	CircleOp.slope_of_circ_aggregate_equal_product_of_slopes	1 + the aggregate of a list on dial 1 = the product of the slopes
+math	CircFound.FusedPeano.circ_eq'	CircFound.FusedPeano.circ_eq_add_add_mul	a ∘ b = a + b + a·b, in the foundations built on counting

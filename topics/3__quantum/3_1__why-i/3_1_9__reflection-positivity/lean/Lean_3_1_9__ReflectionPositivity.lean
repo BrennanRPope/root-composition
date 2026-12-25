@@ -3,7 +3,7 @@
   Core Lean 4 only (no mathlib), no `sorry`. Library path: CausalComposition/Topics/Lean_3_1_9__ReflectionPositivity.lean.
 
   The exact facts behind the pictures:
-  1. A chain of n equal slices has multiplier (1 + k·a)^n (wpow_lift, restated).
+  1. A chain of n equal slices has multiplier (1 + k·a)^n (slope_of_circK_power_equal_power_of_slope, restated).
   2. Site reflection, two states, three times: the brute-force path sum <θF, F> equals a sum
      of squares when the slice is symmetric, so it is never negative.
   3. Link reflection, two states: <θF, F> = fᵀ T f is never negative when the 2×2 slice is
@@ -34,11 +34,11 @@ theorem sq_nn (x : Rat) : 0 ≤ x * x := by
 
 /-- n equal slices a at dial k: 1 + k·(a ∘ₖ … ∘ₖ a) = (1 + k·a)^n. -/
 theorem slices_lift (k a : Rat) (n : Nat) : 1 + k * wpow k a n = (1 + k * a) ^ n :=
-  wpow_lift k a n
+  slope_of_circK_power_equal_power_of_slope k a n
 
 /-- Two different slices: the multiplier of the pair is the product. -/
 theorem two_slices_lift (k a b : Rat) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) :=
-  circK_lift k a b
+  slope_of_circK_equal_product_of_slopes k a b
 
 /-! ## 2. Site reflection: a sum of squares -/
 
@@ -249,7 +249,7 @@ theorem shift_rotation_shared (h₁ h₂ c : Rat) :
 
 theorem positive_side_closed (k a b : Rat) (ha : 0 < 1 + k * a) (hb : 0 < 1 + k * b) :
     0 < 1 + k * circK k a b := by
-  rw [circK_lift]; exact Rat.mul_pos ha hb
+  rw [slope_of_circK_equal_product_of_slopes]; exact Rat.mul_pos ha hb
 
 /-- The ∘ₖ inverse −a/(1 + k·a) stays on the positive side: its multiplier is 1/(1 + k·a). -/
 theorem positive_side_inverse (k a : Rat) (ha : 0 < 1 + k * a) :

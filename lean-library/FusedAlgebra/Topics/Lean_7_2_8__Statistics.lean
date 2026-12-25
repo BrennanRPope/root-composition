@@ -354,7 +354,7 @@ theorem gen_conv (d e : NDist) (t : Moves.Fraction) : gen (nconv d e) t = gen d 
     then the k-moment of X + Y is a ◯[k] b. -/
 theorem kmoment_law (k a b : Moves.Fraction) (d e : NDist) (ha : 1 + k * a = gen d (1 + k))
     (hb : 1 + k * b = gen e (1 + k)) : 1 + k * circK k a b = gen (nconv d e) (1 + k) := by
-  rw [gen_conv, ← ha, ← hb, circK_lift]
+  rw [gen_conv, ← ha, ← hb, slope_of_circK_equal_product_of_slopes]
 
 def nbern (p : Moves.Fraction) : NDist := [(0, 1 - p), (1, p)]
 
@@ -370,7 +370,7 @@ def heads : List Moves.Fraction → NDist
 theorem heads_kmoment (k : Moves.Fraction) (ps : List Moves.Fraction) : gen (heads ps) (1 + k) = 1 + k * (chain k ps).aggregate := by
   induction ps with
   | nil => simp only [heads, aggregate_nil, gen, pw]; constructive_ring
-  | cons p ps ih => simp only [heads, aggregate_cons]; rw [gen_conv, bern_kmoment, ih, circK_lift]
+  | cons p ps ih => simp only [heads, aggregate_cons]; rw [gen_conv, bern_kmoment, ih, slope_of_circK_equal_product_of_slopes]
 
 /-- t = 0 (k = −1): G(0) = P(no heads) = Π(1 − pᵢ), the union rule's survival. -/
 theorem heads_none (ps : List Moves.Fraction) : gen (heads ps) 0 = 1 - (chain (-1) ps).aggregate := by
@@ -449,7 +449,7 @@ theorem binom_kmoment (k p : Moves.Fraction) (n : Nat) : gen (binom p n) (1 + k)
   induction n with
   | zero => simp only [binom, wpow, gen, pw]; constructive_ring
   | succ n ih =>
-    simp only [binom, wpow]; rw [gen_conv, bern_kmoment, ih, circK_lift]; constructive_ring
+    simp only [binom, wpow]; rw [gen_conv, bern_kmoment, ih, slope_of_circK_equal_product_of_slopes]; constructive_ring
 
 /-- The k-moment counts lit corners: (1 + k)^x = Σⱼ C(x, j)·kʲ, so
     G(1 + k) = Σ over outcomes of weight × Σⱼ C(x, j)·kʲ (factorial moments). -/
@@ -824,7 +824,7 @@ theorem evidence_circ (o l1 l2 : Moves.Fraction) :
 theorem repeated_evidence (o l : Moves.Fraction) (n : Nat) :
     o * l ^ n - 1 = circ (o - 1) (mpow (l - 1) n) := by
   apply eq_circ_of_one_add_eq_mul
-  rw [mpow_lift, show (1 : Moves.Fraction) + (l - 1) = l by constructive_ring]; constructive_ring
+  rw [slope_of_circ_power_equal_power_of_slope, show (1 : Moves.Fraction) + (l - 1) = l by constructive_ring]; constructive_ring
 
 /-- The complement is the way back: odds(1 − p) − 1 is the circle inverse of odds(p) − 1. -/
 theorem complement_is_inverse (p : Moves.Fraction) (hp0 : p ≠ 0) (hp1 : p ≠ 1) :

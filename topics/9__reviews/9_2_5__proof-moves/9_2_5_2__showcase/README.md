@@ -107,7 +107,7 @@ core-Lean proof to compare: core Lean has no complex numbers or continuity. Math
 ### 4. The geometric series
 
 (m − 1)·(1 + m + … + m^(n−1)) = m^n − 1. In moves the sum is the **read** of the **climb** of y = m·x + 1 (the element
-1 on dial m − 1, `geo_is_climb`), and the same climb's **stretch** is m^n (`wpow_lift`, **slope_of_iterated_affine_map**). Reading
+1 on dial m − 1, `geo_is_climb`), and the same climb's **stretch** is m^n (`slope_of_circK_power_equal_power_of_slope`, **slope_of_iterated_affine_map**). Reading
 one climb two ways is the proof (`geometric`). Plain: induction (`geometric_plain`).
 
 ### 5. Cauchy–Schwarz in the plane

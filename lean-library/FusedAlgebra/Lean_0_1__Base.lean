@@ -11,7 +11,7 @@
   Way back (inverse):  a ◯ (−a/(1 + a)) = 0, everywhere but the wall a = −1
 
   Names (v0.6.0): read as a line y = m·x + b, the element a has slope
-  m = 1 + k·a (the lift, `circK_lift` below) and intercept b = a. The
+  m = 1 + k·a (the lift, `slope_of_circK_equal_product_of_slopes` below) and intercept b = a. The
   identifiers here keep their old names; the map view, with fields `m`
   and `b`, is in Foundations/Lean_0_7__SlopeIntercept.lean.
 
@@ -40,11 +40,11 @@ def circ (a b : R) : R := a + b + a * b
 theorem circ_def (a b : R) : circ a b = a + b + a * b := rfl
 
 /-- The lift: the circle operation is multiplication seen through x ↦ 1 + x. -/
-theorem circ_lift (a b : R) : 1 + circ a b = (1 + a) * (1 + b) := by
+theorem slope_of_circ_equal_product_of_slopes (a b : R) : 1 + circ a b = (1 + a) * (1 + b) := by
   unfold circ; constructive_ring
 
 /-- The lift with the 1 on the right (handy on Nat, where we add 1 to both sides). -/
-theorem circ_lift' (a b : R) : circ a b + 1 = (a + 1) * (b + 1) := by
+theorem circ_add_one (a b : R) : circ a b + 1 = (a + 1) * (b + 1) := by
   unfold circ; constructive_ring
 
 theorem circ_comm (a b : R) : circ a b = circ b a := by
@@ -73,7 +73,7 @@ def circK (k a b : R) : R := a + b + k * a * b
 theorem circK_def (k a b : R) : circK k a b = a + b + k * a * b := rfl
 
 /-- The weighted lift: 1 + k·(a ◯[k] b) = (1 + k·a)(1 + k·b). -/
-theorem circK_lift (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
+theorem slope_of_circK_equal_product_of_slopes (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
   unfold circK; constructive_ring
 
 /-- The circle operation with dial k is the plain circle operation seen through x ↦ k·x. -/
@@ -157,10 +157,10 @@ def mpow (a : R) : Nat → R
   | n + 1 => circ (mpow a n) a
 
 /-- 1 + a^(◯n) = (1 + a)^n. -/
-theorem mpow_lift (a : R) (n : Nat) : 1 + mpow a n = (1 + a) ^ n := by
+theorem slope_of_circ_power_equal_power_of_slope (a : R) (n : Nat) : 1 + mpow a n = (1 + a) ^ n := by
   induction n with
   | zero => rw [Semiring.pow_zero]; simp only [mpow]; constructive_ring
-  | succ n ih => rw [Semiring.pow_succ, ← ih, mpow, circ_lift]
+  | succ n ih => rw [Semiring.pow_succ, ← ih, mpow, slope_of_circ_equal_product_of_slopes]
 
 /-- Powers add: a^(◯(m+n)) = a^(◯m) ◯ a^(◯n). -/
 theorem mpow_add (a : R) (m n : Nat) : mpow a (m + n) = circ (mpow a m) (mpow a n) := by
@@ -174,10 +174,10 @@ def wpow (k a : R) : Nat → R
   | n + 1 => circK k (wpow k a n) a
 
 /-- 1 + k·a^(◯[k]n) = (1 + k·a)^n. -/
-theorem wpow_lift (k a : R) (n : Nat) : 1 + k * wpow k a n = (1 + k * a) ^ n := by
+theorem slope_of_circK_power_equal_power_of_slope (k a : R) (n : Nat) : 1 + k * wpow k a n = (1 + k * a) ^ n := by
   induction n with
   | zero => rw [Semiring.pow_zero]; simp only [wpow]; constructive_ring
-  | succ n ih => rw [Semiring.pow_succ, ← ih, wpow, circK_lift]
+  | succ n ih => rw [Semiring.pow_succ, ← ih, wpow, slope_of_circK_equal_product_of_slopes]
 
 theorem wpow_one (a : R) (n : Nat) : wpow 1 a n = mpow a n := by
   induction n with
@@ -302,7 +302,7 @@ theorem aggregate_replicate_eq_wpow (k a : R) : ∀ n : Nat, (chain k (List.repl
 /-- **The slope of an aggregate is the product of the slopes**: 1 + k·(x₁ ∘ₖ … ∘ₖ xₙ) = (1 + k·x₁)⋯(1 + k·xₙ). -/
 theorem aggregate_lift (k : R) : ∀ l : List R, 1 + k * (chain k l).aggregate = prodL (l.map fun x => 1 + k * x)
   | [] => by rw [aggregate_nil]; show _ = (1 : R); constructive_ring
-  | a :: l => by rw [aggregate_cons, circK_lift, aggregate_lift k l]; rfl
+  | a :: l => by rw [aggregate_cons, slope_of_circK_equal_product_of_slopes, aggregate_lift k l]; rfl
 
 /-- The whole is the first part ◯ the second part. -/
 theorem foldCirc_append (S T : List R) :
@@ -311,7 +311,7 @@ theorem foldCirc_append (S T : List R) :
   exact foldr_append_of_assoc (circK 1) 0 (circK_assoc 1) (fun a => (circK_comm 1 0 a).trans (circK_zero 1 a)) S T
 
 /-- The list lift: 1 + (x₁ ◯ … ◯ xₙ) = (1 + x₁)⋯(1 + xₙ). -/
-theorem foldCirc_lift (l : List R) : 1 + foldCirc l = prodL (l.map (fun x => 1 + x)) := by
+theorem slope_of_circ_aggregate_equal_product_of_slopes (l : List R) : 1 + foldCirc l = prodL (l.map (fun x => 1 + x)) := by
   have s := aggregate_lift 1 l
   simp only [Semiring.one_mul, aggregate_one_eq_foldCirc] at s; exact s
 
@@ -367,7 +367,7 @@ theorem neg_one_absorbs (b : R) : circ (-1) b = -1 := by
 
 /-- The power in closed form: a^(◯n) = (1 + a)^n − 1. -/
 theorem mpow_eq (a : R) (n : Nat) : mpow a n = (1 + a) ^ n - 1 := by
-  rw [← mpow_lift a n]; constructive_ring
+  rw [← slope_of_circ_power_equal_power_of_slope a n]; constructive_ring
 
 /-- k = −1 is "at least one of two independent events". -/
 theorem circK_either (a b : R) : circK (-1) a b = 1 - (1 - a) * (1 - b) := by
@@ -386,7 +386,7 @@ theorem circK_flip (k a b : R) : circK k (-a) (-b) = -(circK (-k) a b) := by
 theorem circ_sub_one (x y : R) : circ (x - 1) (y - 1) = x * y - 1 := by
   have e (z : R) : 1 + (z - 1) = z := by constructive_ring
   calc circ (x - 1) (y - 1) = 1 + circ (x - 1) (y - 1) - 1 := by constructive_ring
-    _ = x * y - 1 := by rw [circ_lift, e, e]
+    _ = x * y - 1 := by rw [slope_of_circ_equal_product_of_slopes, e, e]
 
 /-- **Two elements with the same slope are the same**, on any dial k that can be divided by (j is its reciprocal).
     Plain words: on such a dial a number can be read back off its steepness.
@@ -399,16 +399,16 @@ theorem eq_of_slope_eq {k j a b : R} (hj : j * k = 1) (h : 1 + k * a = 1 + k * b
 /-- **Reading a composition off its slope**: if 1 + k·z = (1 + k·a)(1 + k·b) then z = a ◯[k] b, on any dial that can be
     divided by. The lift read backwards. -/
 theorem eq_circK_of_slope_eq_mul {k j a b z : R} (hj : j * k = 1) (h : 1 + k * z = (1 + k * a) * (1 + k * b)) :
-    z = circK k a b := eq_of_slope_eq hj (h.trans (circK_lift k a b).symm)
+    z = circK k a b := eq_of_slope_eq hj (h.trans (slope_of_circK_equal_product_of_slopes k a b).symm)
 
 /-- Reading an element off its slope: if 1 + z = (1 + a)(1 + b) then z = a ◯ b. -/
 theorem eq_circ_of_one_add_eq_mul {a b z : R} (h : 1 + z = (1 + a) * (1 + b)) : z = circ a b := by
-  rw [← circ_lift] at h; exact (AddCommGroup.add_right_inj 1 z (circ a b)).mp h
+  rw [← slope_of_circ_equal_product_of_slopes] at h; exact (AddCommGroup.add_right_inj 1 z (circ a b)).mp h
 
 /-- The lift on dial −d, written with minus signs: 1 − d·(a ◯[−d] b) = (1 − d·a)(1 − d·b). -/
 theorem one_sub_mul_circK_neg (d a b : R) : 1 - d * circK (-d) a b = (1 - d * a) * (1 - d * b) := by
   have e (z : R) : 1 - d * z = 1 + -d * z := by constructive_ring
-  rw [e, e, e, circK_lift]
+  rw [e, e, e, slope_of_circK_equal_product_of_slopes]
 
 /-- On dial −1 the complements multiply: 1 − (a ◯[−1] b) = (1 − a)(1 − b), the chance that neither event happens. -/
 theorem one_sub_circK_neg_one (a b : R) : 1 - circK (-1) a b = (1 - a) * (1 - b) := by
@@ -427,7 +427,7 @@ theorem neg_two_circ_neg_two : circ (-2 : R) (-2) = 0 := by
 /-- The weighted power at k = −1: n independent chances, 1 − (1 − a)^n. -/
 theorem wpow_neg_one (a : R) (n : Nat) : wpow (-1) a n = 1 - (1 - a) ^ n := by
   have e : (1 - a) = 1 + -1 * a := by constructive_ring
-  rw [e, ← wpow_lift (-1) a n]; constructive_ring
+  rw [e, ← slope_of_circK_power_equal_power_of_slope (-1) a n]; constructive_ring
 
 end Ring
 
@@ -482,7 +482,7 @@ theorem msub_circ (a b : K) (h : 1 + b ≠ 0) : circ (msub a b) b = a := by
     Settings: k = −1 turns chances into odds (`circK_neg_one_div_one_sub`); k = 1 turns odds into chances. -/
 theorem circK_div_slope (k x y : K) (hx : 1 + k * x ≠ 0) (hy : 1 + k * y ≠ 0) :
     circK k x y / (1 + k * circK k x y) = circK (-k) (x / (1 + k * x)) (y / (1 + k * y)) := by
-  rw [circK_lift]; unfold circK; constructive_field
+  rw [slope_of_circK_equal_product_of_slopes]; unfold circK; constructive_field
 
 /-- Odds of an "or" of independent events: with odds p/(1 − p), the odds of p ◯[−1] q are the odds of p ◯ the odds of q. -/
 theorem circK_neg_one_div_one_sub (p q : K) (hp : 1 - p ≠ 0) (hq : 1 - q ≠ 0) :

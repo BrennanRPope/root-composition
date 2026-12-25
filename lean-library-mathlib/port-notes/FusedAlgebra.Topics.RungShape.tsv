@@ -13,7 +13,7 @@ sheet_edges	ported	RungShape.sheet_edges	is CircleOp.circ_zero and CircleOp.zero
 flow_closed	ported	RungShape.flow_closed	is div_mul_cancel₀
 addPow	mathlib	HSMul.hSMul	addPow a d is d • a (the natural-number scalar multiple)
 addPow_eq	mathlib	smul_eq_mul	d • a = d * a on ℕ
-cube_count	ported	RungShape.cube_count	is CircleOp.one_add_mpow at 1; compare CircleOp.Cube.mpow_one_add_one
+cube_count	ported	RungShape.cube_count	is CircleOp.slope_of_circ_power_equal_power_of_slope at 1; compare CircleOp.Cube.mpow_one_add_one
 lensOp	ported	RungShape.lensOp	universe-polymorphic
 sheet_iff_line	ported	RungShape.sheet_iff_line	hypotheses stated as Function.LeftInverse; φ ψ implicit
 sheet_diagonal	ported	RungShape.sheet_diagonal	hypotheses stated as Function.LeftInverse; φ ψ implicit

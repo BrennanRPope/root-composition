@@ -55,7 +55,7 @@ test that page used. This is a negative result that bounds an earlier claim, so 
 
 ## Try 2: composition (the operation's own job). This is what works
 
-The operation's lift is a homomorphism: 1 + k(a ∘ₖ b) = (1 + ka)(1 + kb) (proved in the Lean library as `CircleOp.circK_lift`;
+The operation's lift is a homomorphism: 1 + k(a ∘ₖ b) = (1 + ka)(1 + kb) (proved in the Lean library as `CircleOp.slope_of_circK_equal_product_of_slopes`;
 checked again here to 10⁻¹⁵). Two steps composed by the operation have the product of their amplitudes. Plain probability says the chance of
 two independent steps in a row is the product of their chances. If both are true, the chance rule f must satisfy
 

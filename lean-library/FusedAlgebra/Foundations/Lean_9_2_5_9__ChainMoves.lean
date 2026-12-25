@@ -477,7 +477,7 @@ theorem slope_after_repeated_step {k h : R} (f : Nat → R) (link : ∀ n, f (n 
     fun i _ => (circK_comm k _ _).trans (link i).symm
   rw [show (List.range n).map (fun _ => h) = List.replicate n h by rw [List.map_const', List.length_range],
     aggregate_replicate_eq_wpow] at c
-  rw [← c, circK_lift, wpow_lift, CommSemiring.mul_comm]
+  rw [← c, slope_of_circK_equal_product_of_slopes, slope_of_circK_power_equal_power_of_slope, CommSemiring.mul_comm]
 
 /-- **A running sum telescopes** when its steps, scaled by c, are the rises of g: c·f n + g 0 = g n. Plain words: add up the
     rises and only the two ends are left. Collapse on dial 0, with the factor c taken through the chain.

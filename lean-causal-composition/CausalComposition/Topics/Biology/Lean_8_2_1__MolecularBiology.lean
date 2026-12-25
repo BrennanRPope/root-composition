@@ -112,10 +112,10 @@ theorem bind2_half (ω x : R) : 2 * (x + ω * x * x) - bind2 ω x x = ω * x * x
 /-! ## 3. MWC allostery: two circle powers -/
 
 /-- R state: the plain circle power, lifted. -/
-theorem mwc_R (a : R) (n : Nat) : (1 + a) ^ n = 1 + mpow a n := (mpow_lift a n).symm
+theorem mwc_R (a : R) (n : Nat) : (1 + a) ^ n = 1 + mpow a n := (slope_of_circ_power_equal_power_of_slope a n).symm
 
 /-- T state: the weighted power at dial c, lifted. -/
-theorem mwc_T (c a : R) (n : Nat) : (1 + c * a) ^ n = 1 + c * wpow c a n := (wpow_lift c a n).symm
+theorem mwc_T (c a : R) (n : Nat) : (1 + c * a) ^ n = 1 + c * wpow c a n := (slope_of_circK_power_equal_power_of_slope c a n).symm
 
 /-- The MWC binding polynomial (1 + a)ⁿ + L(1 + c·a)ⁿ written as two circle powers. -/
 theorem mwc_poly (L c a : R) (n : Nat) :
@@ -139,14 +139,14 @@ theorem catch_three (c₁ c₂ c₃ : R) :
 /-- Copying a genome of L bases with error μ per base keeps the master with chance
     (1 − μ)^L = 1 + mpow(−μ, L): the copy loss is a circle power. -/
 theorem copy_loss (μ : R) (L : Nat) : (1 - μ) ^ L = 1 + mpow (-μ) L := by
-  rw [mpow_lift]
+  rw [slope_of_circ_power_equal_power_of_slope]
   have : (1 : R) - μ = 1 + -μ := by constructive_ring
   rw [this]
 
 /-- Eigen: the master's growth factor σ·(1 + l) minus 1 is the circle operation of the advantage
     s = σ − 1 and the copy loss l. -/
 theorem eigen_excess (s l : R) : (1 + s) * (1 + l) - 1 = s ◯ l := by
-  rw [← circ_lift]; constructive_ring
+  rw [← slope_of_circ_equal_product_of_slopes]; constructive_ring
 
 end Ring
 

@@ -119,7 +119,7 @@ theorem stair_nat_lt (m : ℕ) :
 is mathlib's `add_pow`, through `Cube.one_add_mpow_eq_sum_choose`. -/
 theorem binomial {R : Type*} [CommSemiring R] (n : ℕ) (x : R) :
     (1 + x) ^ n = ∑ k ∈ range (n + 1), (n.choose k : R) * x ^ k := by
-  rw [← one_add_mpow, Cube.one_add_mpow_eq_sum_choose]
+  rw [← slope_of_circ_power_equal_power_of_slope, Cube.one_add_mpow_eq_sum_choose]
 
 variable (K : Type*) [Field K]
 
@@ -127,7 +127,7 @@ variable (K : Type*) [Field K]
 def stair (n : ℕ) : K := (1 + 1 / (n : K)) ^ n
 
 theorem stair_eq_mpow (n : ℕ) : stair K n = mpow (1 / (n : K)) n + 1 := by
-  rw [add_comm, one_add_mpow, stair]
+  rw [add_comm, slope_of_circ_power_equal_power_of_slope, stair]
 
 /-- The weight of layer `k` of the `n`-cube when every switch weighs `1 / n`. -/
 def wt (n k : ℕ) : K := (n.choose k : K) * (1 / (n : K)) ^ k

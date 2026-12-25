@@ -233,19 +233,19 @@ theorem circ_is (x y : N) : ∃ z, circ x y = add (add x y) z := by
     counts multiplied. -/
 def mul (x y : N) : N := toN (fromN x * fromN y)
 
-theorem circ_eq' (x y : N) : circ x y = add (add x y) (mul x y) := by
+theorem circ_eq_add_add_mul (x y : N) : circ x y = add (add x y) (mul x y) := by
   unfold add mul
   rw [fromN_toN, fromN_toN, toN_circ, toN_fromN, toN_fromN]
 
 theorem mul_zero' (x : N) : mul x zero = zero := by
-  have h := circ_eq' x zero
+  have h := circ_eq_add_add_mul x zero
   rw [circ_zero, add_zero'] at h
   apply add_right_cancel' (c := x)
   rw [zero_add', add_comm']; exact h.symm
 
 theorem mul_succ' (x y : N) : mul x (succ y) = add (mul x y) x := by
-  have h1 := circ_eq' x (succ y)
-  rw [circ_succ, ← succ_add_eq, circ_eq', add_succ', succ_add'] at h1
+  have h1 := circ_eq_add_add_mul x (succ y)
+  rw [circ_succ, ← succ_add_eq, circ_eq_add_add_mul, add_succ', succ_add'] at h1
   have h2 := succ_inj _ _ h1
   -- h2 : x + y + xy + x = x + y + x(y+1)
   apply add_right_cancel' (c := add x y)
@@ -256,7 +256,7 @@ theorem toN_add (a b : Nat) : toN (N := N) (a + b) = add (toN a) (toN b) := by
 
 theorem toN_mul (a b : Nat) : toN (N := N) (a * b) = mul (toN a) (toN b) := by
   apply add_right_cancel' (c := add (toN a) (toN b))
-  rw [add_comm' (mul _ _), ← circ_eq', ← toN_circ, ← toN_add, ← toN_add, Nat.add_comm (a * b)]
+  rw [add_comm' (mul _ _), ← circ_eq_add_add_mul, ← toN_circ, ← toN_add, ← toN_add, Nat.add_comm (a * b)]
 
 
 /-! ## Recursion on any model, from categoricity -/
@@ -456,7 +456,7 @@ instance instCommSemiring : Lean.Grind.CommSemiring N where
   mul_comm := mul_comm'
 
 /-- In the derived semiring, a + b + a·b is the primitive ◯. -/
-theorem circ_eq (a b : N) : a + b + a * b = circ a b := (circ_eq' a b).symm
+theorem circ_eq (a b : N) : a + b + a * b = circ a b := (circ_eq_add_add_mul a b).symm
 
 /-! ## Strength: + and × can be defined from successor and the circle operation
 

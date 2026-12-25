@@ -278,7 +278,7 @@ def diag3 (a b c : R) : M3 R := ⟨a, 0, 0, 0, b, 0, 0, 0, c⟩
     det(I + h·diag(a,b,c)) = 1 + (ha ◯ hb ◯ hc). -/
 theorem det_diag_cube (h a b c : R) :
     ((diag3 a b c).step h).det = 1 + circ (circ (h * a) (h * b)) (h * c) := by
-  rw [circ_lift, circ_lift]; simp only [diag3, M3.step, M3.det, det9]; constructive_ring
+  rw [slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes]; simp only [diag3, M3.step, M3.det, det9]; constructive_ring
 
 /-- The layers of a diagonal gradient are the cube's layers of (a, b, c). -/
 theorem diag_layers (a b c : R) :

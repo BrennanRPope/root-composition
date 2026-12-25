@@ -43,7 +43,7 @@ Its lift is the product of the lifts (`CircleOp.aggregate_lift`), and two lists 
 
 /-- Two bets at fraction f: the returns combine by the dial with k = f. -/
 theorem kelly_compose (f r₁ r₂ : R) :
-    (1 + f * r₁) * (1 + f * r₂) = 1 + f * circK f r₁ r₂ := (circK_lift f r₁ r₂).symm
+    (1 + f * r₁) * (1 + f * r₂) = 1 + f * circK f r₁ r₂ := (slope_of_circK_equal_product_of_slopes f r₁ r₂).symm
 
 /-- Many bets: wealth is 1 + f·(r₁ ◯_f r₂ ◯_f … ◯_f rₙ). -/
 theorem kelly_many (f : R) (rs : List R) :
@@ -195,7 +195,7 @@ def shapley3 (k x y z : K) : K :=
 /-- Closed form: x·(1 + k·e₁/2 + k²·e₂/3) over the other two: each corner shared equally. -/
 theorem shapley3_eq (k x y z : K) :
     shapley3 k x y z = x * (1 + k * (y + z) / 2 + k * k * (y * z) / 3) := by
-  unfold shapley3; simp only [aggregate_cons, aggregate_nil, circK_zero, marginal_eq_slope_mul, circK_lift]; constructive_arith
+  unfold shapley3; simp only [aggregate_cons, aggregate_nil, circK_zero, marginal_eq_slope_mul, slope_of_circK_equal_product_of_slopes]; constructive_arith
 
 theorem shapley3_efficient (k x y z : K) :
     shapley3 k x y z + shapley3 k y x z + shapley3 k z x y = (chain k [x, y, z]).aggregate := by
@@ -217,7 +217,7 @@ def banzhaf3 (k x y z : K) : K :=
     + ((chain k [x, y, z]).aggregate - (chain k [y, z]).aggregate)) / 4
 
 theorem banzhaf3_eq (k x y z : K) : banzhaf3 k x y z = x * (1 + k * y / 2) * (1 + k * z / 2) := by
-  unfold banzhaf3; simp only [aggregate_cons, aggregate_nil, circK_zero, marginal_eq_slope_mul, circK_lift]; constructive_arith
+  unfold banzhaf3; simp only [aggregate_cons, aggregate_nil, circK_zero, marginal_eq_slope_mul, slope_of_circK_equal_product_of_slopes]; constructive_arith
 
 end Field
 

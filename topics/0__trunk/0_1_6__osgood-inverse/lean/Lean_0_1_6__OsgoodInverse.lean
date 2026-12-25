@@ -81,7 +81,7 @@ theorem ric_step (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
 /-- The same law in the circle operation: the step is h times the lift of y(t) ◯ y(t+h). -/
 theorem ric_step_circ (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
     ric (t + h) - ric t = h * (1 + circ (ric t) (ric (t + h))) := by
-  rw [ric_step t h h1 h2, circ_lift]; grind
+  rw [ric_step t h h1 h2, slope_of_circ_equal_product_of_slopes]; grind
 
 /-- Read in the clock coordinate, the climb is uniform: one step of the operation
     lowers 1/(1+y) by exactly h. -/
@@ -153,7 +153,7 @@ theorem rung1_lift (y : Nat → K) (h : K) (hs : ∀ n, y (n + 1) = circ (y n) h
   intro n
   induction n with
   | zero => rw [Semiring.pow_zero]; grind
-  | succ n ih => rw [Semiring.pow_succ, hs n, circ_lift, ih]; grind
+  | succ n ih => rw [Semiring.pow_succ, hs n, slope_of_circ_equal_product_of_slopes, ih]; grind
 
 end Field
 
@@ -164,7 +164,7 @@ theorem rung1_never_wall (y : Nat → Rat) (h : Rat) (hh : 0 < 1 + h) (h0 : 0 < 
   induction n with
   | zero => exact h0
   | succ n ih =>
-    have e : 1 + y (n + 1) = (1 + y n) * (1 + h) := by rw [hs n, circ_lift]
+    have e : 1 + y (n + 1) = (1 + y n) * (1 + h) := by rw [hs n, slope_of_circ_equal_product_of_slopes]
     rw [e]
     have := Rat.mul_lt_mul_of_pos_left hh ih
     grind

@@ -23,10 +23,9 @@ Structure fields named `madd…` are now `circ…` (`CircRing.circ`, `CircRing.c
 |---|---|---|
 | `CircFound.CircRing.circleOp_eq_circ` | `CircFound.CircRing.add_add_mul_eq_circ` | Here the left side is written `a ✳ b`; there it is written out as `a + b + a * b`. |
 | `CircFound.FusedPeano.circleOp_eq_circ` | `CircFound.FusedPeano.circ_eq` | The same. |
-| `CircFound.FusedPeano.circ_eq_add_add_mul` | `CircFound.FusedPeano.circ_eq'` | The same fact, `circ x y = x + y + x * y`. The core library's `circ_eq` says it the other way round, so the name here says its direction. |
 | `LinearAlgebraCirc.algCircK` | `LinearAlgebraCirc.M2.circK`, `M3.circK` | One definition for any algebra, with the scalar `k` acting on the product. `CircleOp.circK` is open in the same file, so a second `circK` would be ambiguous. |
 
-Facts restated in Mathlib's style also have their own names, chosen when the library was ported (`one_add_circ` for the core library's `circ_lift`). The tables in `port-notes/` pair every original fact with its name here.
+Facts restated in Mathlib's style also have their own names, chosen when the library was ported. They take the core library's names in small batches under [the naming rule](../docs/NAMING-RULE.md); [renames.tsv](../docs/naming/renames.tsv) lists each old and new name, starting with the facts that slopes multiply (`one_add_circ` is now `slope_of_circ_equal_product_of_slopes`, as there). The tables in `port-notes/` pair every original fact with its name here.
 
 ## Facts and definitions whose own name changed
 

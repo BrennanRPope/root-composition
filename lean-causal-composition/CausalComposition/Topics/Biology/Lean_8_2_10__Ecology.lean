@@ -42,7 +42,7 @@ theorem bd (x y : R) : budget 0 x y = 1 + x + y := by unfold budget circK; const
 
 /-- Crowley–Martin is dial 1, the product of the two saturations. -/
 theorem cm (x y : R) : budget 1 x y = (1 + x) * (1 + y) := by
-  rw [budget, circK_one, circ_lift]
+  rw [budget, circK_one, slope_of_circ_equal_product_of_slopes]
 
 /-- The dial's excess over BD is exactly the handling–interference corner k·x·y. -/
 theorem corner (k x y : R) : budget k x y - budget 0 x y = k * x * y := by

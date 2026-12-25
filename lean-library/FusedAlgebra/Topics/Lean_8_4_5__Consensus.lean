@@ -33,7 +33,7 @@ open CircleOp
 
 -- `either` (k = −1 is "at least one of two independent events"): same statement as `InfoFused.union_rule`, kept there (one proof per fact, Dec 17, 2026).
 
--- `mpow_lift` (The circle power climbs the cube): same statement as `InfoFused.climb`, kept there (one proof per fact, Dec 17, 2026).
+-- `slope_of_circ_power_equal_power_of_slope` (The circle power climbs the cube): same statement as `InfoFused.climb`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem mpow_lift1 (a : Moves.Fraction) (n : Nat) : 1 + wpow 1 a n = pw (1 + a) n := by
   have h := InfoFused.climb 1 a n
@@ -155,7 +155,7 @@ theorem dbl_lift (a : Moves.Fraction) (n : Nat) : 1 + dbl n a = pw (1 + a) (2 ^ 
   induction n with
   | zero => simp [dbl, pw]; constructive_ring
   | succ n ih =>
-    rw [dbl, circ_lift, ih, Nat.pow_succ, pw_mul]
+    rw [dbl, slope_of_circ_equal_product_of_slopes, ih, Nat.pow_succ, pw_mul]
     simp [pw] <;> constructive_ring
 
 theorem pietrzak_halves (x : Moves.Fraction) (m n : Nat) : pw (pw x (2 ^ m)) (2 ^ n) = pw x (2 ^ (m + n)) := by

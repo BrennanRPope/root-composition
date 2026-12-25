@@ -86,7 +86,7 @@ or in a move, and a page that needs one under its own name cites it:
 
 | Fact | The one proof | What pages call it |
 |---|---|---|
-| Slopes multiply | `circK_lift`, `circ_lift` | survival, transmission, redshift, squeeze |
+| Slopes multiply | `slope_of_circK_equal_product_of_slopes`, `slope_of_circ_equal_product_of_slopes` | survival, transmission, redshift, squeeze |
 | Slopes multiply, written with minus signs | `one_sub_mul_circK_neg`, `one_sub_circK_neg_one`, `circK_either` | either of two chances, complements, error rates |
 | x − 1 and y − 1 compose to x·y − 1 | `circ_sub_one` | the excess of a binding constant, a partition function, odds |
 | 1 − x and 1 − y compose to 1 − x·y on dial −1 | `circK_neg_one_one_sub` | De Morgan, efficiencies in series |
@@ -224,7 +224,7 @@ usually isn't needed: one of these says the step.
 
 | The step | Say it with | Example |
 |---|---|---|
-| the slope of a composition | `circK_lift`; on dial −1, `one_sub_circK_neg_one` | two engines in a row lose at least what each loses (page 5.2.1) |
+| the slope of a composition | `slope_of_circK_equal_product_of_slopes`; on dial −1, `one_sub_circK_neg_one` | two engines in a row lose at least what each loses (page 5.2.1) |
 | recognizing a composition from its slope | `eq_circK_of_slope_eq_mul`, or `eq_circ_of_one_add_eq_mul` on dial 1 | logarithms turn products into compositions (page 7.5.5); three weights and their duals (page 7.2.7) |
 | two values with the same slope | `eq_of_slope_eq`, on any dial that can be divided by | composing distributes over the shifted sum (page 0.4.3) |
 | a on the outside, b moving | the line of a at b, `Moves.compose_apply` | a stretch about the wall (page 1.2.5) |

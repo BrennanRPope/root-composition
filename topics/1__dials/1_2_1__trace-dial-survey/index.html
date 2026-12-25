@@ -106,9 +106,9 @@ is <strong>no</strong>, with the reason.</p>
 addition at 0, compounding at 1.</em></p>
 <ul>
 <li><strong>The formula.</strong> 1 + k(x₁ ∘ₖ … ∘ₖ xₙ) = ∏(1 + k·xᵢ), and the fold is the sum over the cube's corners with weight
-  k^(|S|−1) (checks B1, B2; Lean <code>circK_lift</code>, <code>Combinatorics.kfold_lift</code>, <code>one_add_foldCirc_eq_corners</code> at k = 1).</li>
+  k^(|S|−1) (checks B1, B2; Lean <code>slope_of_circK_equal_product_of_slopes</code>, <code>Combinatorics.kfold_lift</code>, <code>one_add_foldCirc_eq_corners</code> at k = 1).</li>
 <li><strong>Stops.</strong> k = −1: P(at least one) of independent events, the union rule (B3, <code>circK_either</code>). k = 0: the sum. k = 1:
-  the product minus one. Powers: 1 − (1 − a)ⁿ, n·a, (1 + a)ⁿ − 1 (B4, <code>wpow_lift</code>, <code>wpow_neg_one</code>).</li>
+  the product minus one. Powers: 1 − (1 − a)ⁿ, n·a, (1 + a)ⁿ − 1 (B4, <code>slope_of_circK_power_equal_power_of_slope</code>, <code>wpow_neg_one</code>).</li>
 <li><strong>Matrices.</strong> With a matrix in place of a number the fold is det(I + kA), and the walls sit at k = −1/λ for each
   eigenvalue λ (B5; <code>mathlib-map/</code> proves this is the quasispectrum). Here k is not a unit, because A is fixed.</li>
 <li><strong>Logistic and softmax.</strong> The normaliser 1 + (∏(1 + kxᵢ) − 1)/k runs from softmax with a "none" option (k → 0) to

@@ -229,7 +229,7 @@ theorem strong_entry (a b i j : Int) : (a + i) * (b + j) - i * j = a * j + i * b
   constructive_ring
 
 theorem strong_entry_diag (a b : Int) : (a + 1) * (b + 1) - 1 = a ◯ b := by
-  rw [← circ_lift', Int.add_sub_cancel]
+  rw [← circ_add_one, Int.add_sub_cancel]
 
 /-- Edge counts: 2m + n multiplies. -/
 theorem strong_count (n₁ m₁ n₂ m₂ : Nat) :

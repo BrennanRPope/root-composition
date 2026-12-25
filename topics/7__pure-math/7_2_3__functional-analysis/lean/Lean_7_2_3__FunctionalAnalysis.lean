@@ -261,7 +261,7 @@ theorem foldW_lift (k : R) (l : List R) :
     1 + k * foldW k l = prodL (l.map (fun x => 1 + k * x)) := by
   induction l with
   | nil => simp only [foldW, List.map, prodL]; grind
-  | cons x l ih => simp only [foldW, List.map, prodL]; rw [circK_lift, ih]
+  | cons x l ih => simp only [foldW, List.map, prodL]; rw [slope_of_circK_equal_product_of_slopes, ih]
 
 /-- Chance of at least one point = λ₁ ◯₋₁ λ₂ ◯₋₁ … = 1 − ∏(1 − λᵢ) = 1 − det(I − K). -/
 theorem gap_fold (l : List R) : foldW (-1) l = 1 - prodL (l.map (fun x => 1 - x)) := by

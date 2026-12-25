@@ -23,10 +23,10 @@ Light stretched by 1+z₁ and then by 1+z₂ is stretched by (1+z₁)(1+z₂).  
 Geometrically: the (1+z₁)×(1+z₂) rectangle = unit square + two strips z₁, z₂ + corner z₁z₂.
 Blueshifts (negative z) are covered by `redshifts_fuse` on the general-relativity page (4.2.1),
 proved over every rational. -/
-theorem redshift_compose (z₁ z₂ : Nat) : (1 + z₁) * (1 + z₂) = 1 + circ z₁ z₂ := (circ_lift z₁ z₂).symm
+theorem redshift_compose (z₁ z₂ : Nat) : (1 + z₁) * (1 + z₂) = 1 + circ z₁ z₂ := (slope_of_circ_equal_product_of_slopes z₁ z₂).symm
 /-- n equal stretches: (1+z)^n = 1 + (z ◯ z ◯ … ◯ z). -/
 theorem redshift_power (z n : Nat) : (1 + z) ^ n = 1 + mpow z n :=
-  (mpow_lift z n).symm
+  (slope_of_circ_power_equal_power_of_slope z n).symm
 /-! ## 2. Matter dilutes as the circle-operation cube of redshift
 (1+z)³ = 1 + 3z + 3z² + z³ : unit cube, three slabs, three bars, one small cube (Pascal layers 1,3,3,1). -/
 theorem cube_layers (z : Nat) : (1 + z) ^ 3 = 1 + 3 * z + 3 * z ^ 2 + z ^ 3 := by constructive_ring
@@ -90,7 +90,7 @@ theorem corner_le_quarter (a b : Int) : 4 * (a * b) ≤ (a + b) ^ 2 := by
 The circle inverse of x is y = -x/(1+x):  x ◯ y = 0.  MOND's "simple" μ(x) = x/(1+x) is exactly -y.
 Stated without division: if x ◯ y = 0 then (1+x)(1+y) = 1 and (1+x)·(-y) = x. -/
 theorem minv_lift (x y : Int) (h : x + y + x * y = 0) : (1 + x) * (1 + y) = 1 := by
-  rw [← circ_lift, show circ x y = 0 from h, Int.add_zero]
+  rw [← slope_of_circ_equal_product_of_slopes, show circ x y = 0 from h, Int.add_zero]
 theorem mu_is_neg_minv (x y : Int) (h : x + y + x * y = 0) : (1 + x) * (-y) = x := by constructive_arith
 /-- Simple-MOND law  g_N = g·μ(g/a₀)  written without division is  g·g = g_N·g + g_N·a₀ :
 the square on the observed pull equals two rectangles, g_N by g and g_N by a₀. -/

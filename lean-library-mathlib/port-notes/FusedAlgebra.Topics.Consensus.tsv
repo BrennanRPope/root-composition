@@ -1,7 +1,7 @@
 original	status	new_name	note
 either	ported	ConsensusFused.either	one-line corollary of CircleOp.circK_neg_one; any commutative ring
-mpow_lift	dropped	CircleOp.one_add_mul_wpow	identical to the Basic lemma once pw is ^
-mpow_lift1	dropped	CircleOp.one_add_mpow	with CircleOp.wpow_one: 1 + wpow 1 a n = 1 + mpow a n = (1 + a) ^ n
+mpow_lift	dropped	CircleOp.slope_of_circK_power_equal_power_of_slope	identical to the Basic lemma once pw is ^
+mpow_lift1	dropped	CircleOp.slope_of_circ_power_equal_power_of_slope	with CircleOp.wpow_one: 1 + wpow 1 a n = 1 + mpow a n = (1 + a) ^ n
 step_formula	ported	ConsensusFused.step_formula	any field
 half_is_identity	ported	ConsensusFused.half_is_identity	any field with 2 ≠ 0
 depth_useless	ported	ConsensusFused.depth_useless	generalised from weight 1 to any weight k, any commutative semiring; @[simp]

@@ -14,7 +14,7 @@ The corner `c_A * c_B` is "both molecules excited at once". Truncated CI (CISD) 
 `c_A + c_B`: it is the `k = 0` law (`CircleOp.circK_weight_zero`), and its size-consistency error
 is exactly the dropped corner (`cisd_drops_corner`). Coupled cluster writes `1 + c = exp T`, the
 log of the lift, so `T` adds and the corner is kept automatically. `N` equal fragments are
-`CircleOp.one_add_mpow` and `CircleOp.mpow_add`.
+`CircleOp.slope_of_circ_power_equal_power_of_slope` and `CircleOp.mpow_add`.
 
 The `N`-molecule model: each molecule has a reference and a doubly excited state `2 * Δ` above
 it, coupled by `g`. CISD's energy `E` solves `E * (E - 2 * Δ) = N * g ^ 2` (`Secular`); the exact
@@ -40,9 +40,9 @@ section CommRing
 
 variable [CommRing R]
 
-/-- Two independent fragments: the excess amplitude composes. This is `one_add_circ`. -/
+/-- Two independent fragments: the excess amplitude composes. This is `slope_of_circ_equal_product_of_slopes`. -/
 theorem fragments_circ (cA cB : R) : (1 + cA) * (1 + cB) = 1 + (cA ✳ cB) :=
-  (one_add_circ cA cB).symm
+  (slope_of_circ_equal_product_of_slopes cA cB).symm
 
 /-- What truncated CI drops when two fragments are joined: exactly the corner. -/
 theorem cisd_drops_corner (cA cB : R) : (cA ✳ cB) - (cA + cB) = cA * cB := by

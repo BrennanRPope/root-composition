@@ -7,7 +7,7 @@
 
   LIBRARY NOTE: copied from elliptic/lean/EllipticS3.lean (Nov 25) as Topics/Lean_7_4_2__EllipticS3 and
   compiled here with core Lean 4.37.0-rc1. circ_is_1x1 is now a one-line reading of the
-  base's lift (circ_lift).
+  base's lift (slope_of_circ_equal_product_of_slopes).
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
@@ -44,7 +44,7 @@ theorem cayley_hamilton (k q : Int) :
   refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- the circle operation (called mult-add before 1.0) is the 1×1 case G = [1]: (1 + a)(1 + b) = 1 + (a ◯ b) -/
-theorem circ_is_1x1 (a b : Int) : (1 + a) * (1 + b) = 1 + circ a b := (circ_lift a b).symm
+theorem circ_is_1x1 (a b : Int) : (1 + a) * (1 + b) = 1 + circ a b := (slope_of_circ_equal_product_of_slopes a b).symm
 
 /-! ### 2. The turning country has no real wall: no rational eigenvalue when k² < 4q -/
 

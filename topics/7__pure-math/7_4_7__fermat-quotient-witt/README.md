@@ -75,7 +75,7 @@ So the one-units, the dial part, work on any dial k; the moment you want to add,
 
 ## Moves and fields
 
-Uses the slopes-multiply fact for numbers `CircleOp.circK_lift` (the move's numbers form; through page 7.4.5's `power_quotient_composes_on_dial`), Fermat by necklaces `Moves.ProofGolf.Necklaces.fermat_by_necklaces`, little Fermat `Moves.ProofGolf.Fermat.prime_power_congruence`, Euclid's lemma `CircleOp.Cube.euclid`, and page 7.4.6's `multiples_of_dial_compose_on_dial_squared`. No new moves or fields. `fermatQuotient`, `WittVectorLengthTwo`, `ghostOne` and `wittProduct` are local definitions in the page's namespace. None reaches real numbers.
+Uses the slopes-multiply fact for numbers `CircleOp.slope_of_circK_equal_product_of_slopes` (the move's numbers form; through page 7.4.5's `power_quotient_composes_on_dial`), Fermat by necklaces `Moves.ProofGolf.Necklaces.fermat_by_necklaces`, little Fermat `Moves.ProofGolf.Fermat.prime_power_congruence`, Euclid's lemma `CircleOp.Cube.euclid`, and page 7.4.6's `multiples_of_dial_compose_on_dial_squared`. No new moves or fields. `fermatQuotient`, `WittVectorLengthTwo`, `ghostOne` and `wittProduct` are local definitions in the page's namespace. None reaches real numbers.
 
 ## Assumptions
 

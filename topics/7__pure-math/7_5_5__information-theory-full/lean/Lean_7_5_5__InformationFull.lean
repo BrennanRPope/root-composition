@@ -237,10 +237,10 @@ theorem dary_graft (c IA IB : Nat) : IA + (1 + c * IA) * IB = circK c IA IB := b
 
 /-- ... and leaves multiply: the lift of the dial. -/
 theorem dary_leaves (c IA IB : Nat) : (1 + c * IA) * (1 + c * IB) = 1 + c * circK c IA IB :=
-  (circK_lift c IA IB).symm
+  (slope_of_circK_equal_product_of_slopes c IA IB).symm
 
 /-- The complete D-ary tree of depth n: c·[n]_D + 1 = D^n, with D = 1 + c. -/
-theorem dary_full (c : Nat) (n : Nat) : 1 + c * wpow c 1 n = (1 + c * 1) ^ n := wpow_lift c 1 n
+theorem dary_full (c : Nat) (n : Nat) : 1 + c * wpow c 1 n = (1 + c * 1) ^ n := slope_of_circK_power_equal_power_of_slope c 1 n
 
 /-! # 5. Any binary channel: the crossover sum composes by the union rule -/
 

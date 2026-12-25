@@ -62,7 +62,7 @@ theorem call_rule_gap (p q : R) : circK (-1) p q - circK (-2) p q = p * q := by
 /-- `n` stacked bit-flips: the chance `P` of an odd number of flips satisfies
 `1 - 2 * P = (1 - 2 * p) ^ n`. -/
 theorem stacked_bit_flips (p : R) (n : ℕ) : 1 - 2 * wpow (-2) p n = (1 - 2 * p) ^ n := by
-  have h := one_add_mul_wpow (-2) p n
+  have h := slope_of_circK_power_equal_power_of_slope (-2) p n
   have e : (1 : R) + -2 * p = 1 - 2 * p := by ring
   rw [e] at h
   rw [← h]; ring

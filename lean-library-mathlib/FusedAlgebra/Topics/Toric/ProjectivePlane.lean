@@ -153,12 +153,12 @@ omit [DecidableEq K] in
 the circle inverse of `u`, then a circle operation onto `w`. -/
 theorem trans01_circ (u w : K) (h : 1 + u ≠ 0) :
     trans c0 c1 (1 + u, 1 + w) = (1 + circInv u, 1 + (w ✳ circInv u)) := by
-  rw [one_add_circ, ← inv_one_add u h, mul_comm]; rfl
+  rw [slope_of_circ_equal_product_of_slopes, ← inv_one_add u h, mul_comm]; rfl
 
 omit [DecidableEq K] in
 theorem trans02_circ (u w : K) (h : 1 + w ≠ 0) :
     trans c0 c2 (1 + u, 1 + w) = (1 + circInv w, 1 + (u ✳ circInv w)) := by
-  rw [one_add_circ, ← inv_one_add w h]; rfl
+  rw [slope_of_circ_equal_product_of_slopes, ← inv_one_add w h]; rfl
 
 /-! ### Windings `x ↦ x ^ n`
 

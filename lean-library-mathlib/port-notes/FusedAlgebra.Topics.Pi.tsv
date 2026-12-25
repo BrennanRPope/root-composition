@@ -11,12 +11,12 @@ G.norm	mathlib	Zsqrtd.norm
 gma	dropped	CircleOp.circ	the Gaussian circle operation is the general circ on GaussianInt
 gpow	dropped	CircleOp.mpow	the general circle power on GaussianInt
 G.pow	mathlib	NPow.npow	written a ^ n
-gma_lift	dropped	CircleOp.one_add_circ	instance of the general lift
+gma_lift	dropped	CircleOp.slope_of_circ_equal_product_of_slopes	instance of the general lift
 gma_comm	dropped	CircleOp.circ_comm	
 gma_assoc	dropped	CircleOp.circ_assoc	
 gma_zero	dropped	CircleOp.circ_zero	
 mul_assoc'	mathlib	mul_assoc	
-gpow_lift	dropped	CircleOp.one_add_mpow	
+gpow_lift	dropped	CircleOp.slope_of_circ_power_equal_power_of_slope	
 norm_mul	mathlib	Zsqrtd.norm_mul	
 norm_conj	mathlib	Zsqrtd.norm_conj	
 circle_closed	ported	PiCircle.circle_closed	on GaussianInt

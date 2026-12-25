@@ -103,7 +103,7 @@ theorem sadd_circ_distrib (a b c : R) : circ (sadd a b) c = sadd (circ a c) (cir
 theorem shift_sadd (a b : R) : 1 + sadd a b = (1 + a) + (1 + b) := by unfold sadd; constructive_ring
 
 /-- The shift x ↦ 1 + x carries `circ` to ×. -/
-theorem shift_circ (a b : R) : 1 + circ a b = (1 + a) * (1 + b) := CircleOp.circ_lift a b
+theorem shift_circ (a b : R) : 1 + circ a b = (1 + a) * (1 + b) := CircleOp.slope_of_circ_equal_product_of_slopes a b
 
 /-- Every commutative semiring gives the rung-1 laws (no zero needed). On Nat this is
     the positive integers' (+, ×) moved down by one. -/
@@ -166,7 +166,7 @@ theorem circK_one (a b : K) : circK 1 a b = circ a b := CircleOp.circK_one a b
 theorem gen_hom (k a b : K) (hk : k ≠ 0) :
     1 + k * pseudoAdd k a b = (1 + k * a) + (1 + k * b) ∧
     1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
-  refine ⟨?_, CircleOp.circK_lift k a b⟩
+  refine ⟨?_, CircleOp.slope_of_circK_equal_product_of_slopes k a b⟩
   unfold pseudoAdd
   have h : k * (1 / k) = 1 := by
     rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc, Semiring.mul_one, Field.mul_inv_cancel hk]

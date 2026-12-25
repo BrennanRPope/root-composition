@@ -166,7 +166,7 @@ theorem yield_composition_with_absorbing_element_equal_absorbing_element {k w : 
   refine ⟨left, ?_⟩
   rw [CircleOp.circK_comm k b w]; exact left
 
--- `yield_slope_of_composition_equal_product_of_slopes_of_numbers` (Numbers setting of *yield slope of composition equal product of slopes*): same statement as `CircleOp.circK_lift`, kept there (one proof per fact, Dec 17, 2026).
+-- `yield_slope_of_composition_equal_product_of_slopes_of_numbers` (Numbers setting of *yield slope of composition equal product of slopes*): same statement as `CircleOp.slope_of_circK_equal_product_of_slopes`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### The operation's own rules (grouping, either order, zero), as chains of moves -/
 
@@ -215,7 +215,7 @@ theorem iter_add (f : Aff R) (m n : Nat) : Aff.iter f (m + n) = Aff.iter f m ⊚
 
 -- `flatten` (climbs add: m copies, then n more, is m + n copies): same statement as `Moves.wpow_add_copies`, kept there (one proof per fact, Dec 25, 2026).
 
-/-- A climb's slope is the slope to the n-th power (the classic `wpow_lift`, as climb then stretch).
+/-- A climb's slope is the slope to the n-th power (the classic `slope_of_circK_power_equal_power_of_slope`, as climb then stretch).
     Not an RCL move: the move stretch_climb was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_pow`. Was: `stretch_climb`. -/
 theorem slope_of_iterated_affine_map (k a : R) (n : Nat) : (Aff.iter (view_as_affine_map k a) n).slope = (1 + k * a) ^ n := by
   induction n with
@@ -234,7 +234,7 @@ theorem slope_of_iterated_affine_map (k a : R) (n : Nat) : (Aff.iter (view_as_af
 /-- **shrink**: the line that undoes a has the reciprocal slope: (1 + k·a)(1 + k·a') = 1.
     Not an RCL move: the move shrink was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_inv`, `Units.mul_inv`. -/
 theorem shrink_undo {k a a' : R} (h : circK k a a' = 0) : (view_as_affine_map k a).slope * (view_as_affine_map k a').slope = 1 := by
-  rw [slope_view_as_affine_map, slope_view_as_affine_map, ← CircleOp.circK_lift, h, Semiring.mul_zero, Semiring.add_zero]
+  rw [slope_view_as_affine_map, slope_view_as_affine_map, ← CircleOp.slope_of_circK_equal_product_of_slopes, h, Semiring.mul_zero, Semiring.add_zero]
 
 instance (k : R) : Std.Associative (circK k) := ⟨CircleOp.circK_assoc k⟩
 instance (k : R) : Std.Commutative (circK k) := ⟨CircleOp.circK_comm k⟩

@@ -77,7 +77,7 @@ theorem flow_zero (x : R) : x * (2 - 0 * x) = 2 * x := by ring
 /-- Rung 1 with no logarithms: its lens is `x ↦ 1 + x` into multiplication, and the slice
 `a ✳ b = c` is the "straight line" `(1 + a) * (1 + b) = 1 + c` of that lens. -/
 theorem sheet_rung1_lens (a b c : R) : a ✳ b = c ↔ (1 + a) * (1 + b) = 1 + c := by
-  rw [← one_add_circ, add_right_inj]
+  rw [← slope_of_circ_equal_product_of_slopes, add_right_inj]
 
 end CommRing
 
@@ -117,7 +117,7 @@ At rung 0, `d` copies of `a` added give the line `d * a` (`smul_eq_mul`). -/
 /-- Rung 1, count `d`, edge `1`: the corners of the `d`-cube, `2 ^ d` (so the circle power is
 `2 ^ d - 1`). -/
 theorem cube_count (d : ℕ) : 1 + mpow (1 : ℕ) d = 2 ^ d := by
-  rw [one_add_mpow]
+  rw [slope_of_circ_power_equal_power_of_slope]
 
 /-! ### Sheet versus flow
 

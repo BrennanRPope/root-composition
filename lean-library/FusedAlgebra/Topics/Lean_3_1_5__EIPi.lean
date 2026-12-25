@@ -36,7 +36,7 @@ namespace EIPi
 def circK (k a b : Int) : Int := a + b + k * a * b
 
 /-- The lift 1 + k·x turns the dial into ordinary multiplication. -/
-theorem lift_two (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := CircleOp.circK_lift k a b
+theorem lift_two (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := CircleOp.slope_of_circK_equal_product_of_slopes k a b
 
 theorem lift_three (k a b c : Int) :
     1 + k * circK k (circK k a b) c = (1 + k * a) * (1 + k * b) * (1 + k * c) := by

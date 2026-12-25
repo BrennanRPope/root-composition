@@ -25,7 +25,7 @@ theorem phase_average_key (t₁ t₂ : Int) :
 
 theorem mean_resistance_circ2 (t₁ t₂ : Int) :
     1 + 2 * circ 2 t₁ t₂ = (1 + 2 * t₁) * (1 + 2 * t₂) :=
-  CircleOp.circK_lift 2 t₁ t₂
+  CircleOp.slope_of_circK_equal_product_of_slopes 2 t₁ t₂
 
 theorem conic_norm_mul (a x₁ y₁ x₂ y₂ : Int) :
     a * (x₁ * y₂ + y₁ * x₂) * (x₁ * y₂ + y₁ * x₂) + (y₁ * y₂ - a * x₁ * x₂) * (y₁ * y₂ - a * x₁ * x₂)

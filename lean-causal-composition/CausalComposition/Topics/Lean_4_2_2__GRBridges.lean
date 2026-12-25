@@ -100,7 +100,7 @@ theorem isotropic_einstein (n : Moves.Fraction) : (n - 1) - n * (n - 1) / 2 = -(
 /-! ## 4. Jacobson's area bookkeeping -/
 
 /-- Bundle area from two transverse stretches. -/
-theorem bundle_area (a b : Moves.Fraction) : (1 + a) * (1 + b) = 1 + (a ◯ b) := (circ_lift a b).symm
+theorem bundle_area (a b : Moves.Fraction) : (1 + a) * (1 + b) = 1 + (a ◯ b) := (slope_of_circ_equal_product_of_slopes a b).symm
 
 /-- Straight rays (a = αλ, b = βλ): the second difference of the area is the cross term 2αβ. -/
 theorem flat_focusing (α β l : Moves.Fraction) :

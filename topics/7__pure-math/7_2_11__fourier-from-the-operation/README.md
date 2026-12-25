@@ -51,7 +51,7 @@ infinite weight. Anything you transform has to fade before the horizon (Step 6).
 
 ## The steps
 
-### Step 1: find the view where the operation is adding (F1, Lean `CircleOp.circK_lift`)
+### Step 1: find the view where the operation is adding (F1, Lean `CircleOp.slope_of_circK_equal_product_of_slopes`)
 
 The lift says the slopes m = 1 + k·a multiply. A logarithm turns multiplying into adding, so
 τ(a) = ln(1 + k·a)/k turns ∘ₖ into +. That is the whole trick, and it is one step of the lift. Two things fall out

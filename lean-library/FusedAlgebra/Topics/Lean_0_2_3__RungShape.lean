@@ -117,7 +117,7 @@ theorem addPow_eq (a d : Nat) : addPow a d = d * a := by
 
 /-- Rung 1, count d, edge 1: the d-cube's corners, 2^d (so the circle power is 2^d − 1). -/
 theorem cube_count (d : Nat) : 1 + mpow (1 : Nat) d = 2 ^ d := by
-  simpa using mpow_lift (1 : Nat) d
+  simpa using slope_of_circ_power_equal_power_of_slope (1 : Nat) d
 
 /-! ### Sheet versus flow (Nov 25 follow-up)
 
@@ -157,10 +157,10 @@ variable {R : Type} [CommRing R]
   a ◯ b = c is the "straight line" (1 + a)(1 + b) = 1 + c of that lens. -/
 theorem sheet_rung1_lens (a b c : R) : circ a b = c ↔ (1 + a) * (1 + b) = 1 + c := by
   constructor
-  · intro h; rw [← circ_lift, h]
+  · intro h; rw [← slope_of_circ_equal_product_of_slopes, h]
   · intro h
     calc circ a b = (1 + circ a b) - 1 := by constructive_ring
-      _ = 1 + c - 1 := by rw [circ_lift, h]
+      _ = 1 + c - 1 := by rw [slope_of_circ_equal_product_of_slopes, h]
       _ = c := by constructive_ring
 
 end Ring

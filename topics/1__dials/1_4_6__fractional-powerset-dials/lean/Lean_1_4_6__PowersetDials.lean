@@ -123,7 +123,7 @@ theorem total_W (ts : List R) :
 /-- The count is the circle-operation chain plus one: ∏(1 + tᵢ) = 1 + (t₁ ◯ … ◯ tₙ). -/
 theorem total_W_chain (ts : List R) :
     sumL ((vecs ts.length).map (W ts)) = 1 + foldCirc ts := by
-  rw [total_W, foldCirc_lift]
+  rw [total_W, slope_of_circ_aggregate_equal_product_of_slopes]
 
 /-- All dials equal: (1 + t)ⁿ. -/
 theorem total_uniform (t : R) (n : Nat) :
@@ -272,7 +272,7 @@ theorem half_of_merge (r r' : R) :
     full power set is a dial with t^(◯m) = 1, that is (1 + t)^m = 2. -/
 theorem mth_root_of_full (t : R) (m : Nat) (h : (1 + t) ^ m = 1 + 1) :
     1 + mpow t m = 1 + 1 := by
-  rw [mpow_lift, h]
+  rw [slope_of_circ_power_equal_power_of_slope, h]
 
 end Merge
 

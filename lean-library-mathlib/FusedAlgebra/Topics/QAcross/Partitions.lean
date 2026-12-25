@@ -29,7 +29,7 @@ are not in mathlib. This file does not connect its computed table `partList` to
 `Nat.Partition`.
 
 The circle operation link: `∏ (1 - q ^ n)` is `1 +` the circle operation of the list
-`-q, -q ^ 2, -q ^ 3, …` (`one_add_foldCirc_neg_pow`, an instance of `CircleOp.one_add_foldCirc`,
+`-q, -q ^ 2, -q ^ 3, …` (`one_add_foldCirc_neg_pow`, an instance of `CircleOp.slope_of_circ_aggregate_equal_product_of_slopes`,
 valid in any commutative ring; `euler_is_circ_30` is the same statement computed on truncated
 series). Its corner expansion is a signed sum over sets of distinct parts, and the pentagonal
 theorem says those corners cancel down to the pentagonal numbers.
@@ -96,11 +96,11 @@ def eulerCirc (N : ℕ) : Poly :=
 theorem euler_is_circ_30 : trim (padd [1] (eulerCirc 30)) = trim (eulerProd 30) := by
   decide +kernel
 
-/-- Euler's product is `1 +` the circle operation of `-q ^ k`: the list lift `one_add_foldCirc`, in
+/-- Euler's product is `1 +` the circle operation of `-q ^ k`: the list lift `slope_of_circ_aggregate_equal_product_of_slopes`, in
 any ring and for any list of exponents. -/
 theorem one_add_foldCirc_neg_pow {R : Type*} [Ring R] (q : R) (l : List ℕ) :
     1 + foldCirc (l.map fun k ↦ -q ^ k) = (l.map fun k ↦ 1 - q ^ k).prod := by
-  rw [one_add_foldCirc, List.map_map]
+  rw [slope_of_circ_aggregate_equal_product_of_slopes, List.map_map]
   simp only [Function.comp_def, sub_eq_add_neg]
 
 /-! ### Partition numbers -/

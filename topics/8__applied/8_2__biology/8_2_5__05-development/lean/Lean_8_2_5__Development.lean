@@ -47,15 +47,15 @@ theorem gompertz_steps (l n : Nat) (x : R) : 1 + iter l n x = (1 + x) ^ (l ^ n) 
   | zero => simp only [iter]; rw [Nat.pow_zero, Semiring.pow_one]
   | succ n ih =>
     simp only [iter]
-    rw [mpow_lift, ih, ← pow_mul', Nat.pow_succ]
+    rw [slope_of_circ_power_equal_power_of_slope, ih, ← pow_mul', Nat.pow_succ]
 
 /-- Von Bertalanffy growth (power 3): size/asymptote = (1 + x)³ = 1 + mpow(x, 3). -/
-theorem bertalanffy (x : R) : (1 + x) ^ 3 = 1 + mpow x 3 := (mpow_lift x 3).symm
+theorem bertalanffy (x : R) : (1 + x) ^ 3 = 1 + mpow x 3 := (slope_of_circ_power_equal_power_of_slope x 3).symm
 
 /-- Allometry: if x grows by the factor 1 + g, then y ∝ xᵃ grows by 1 + mpow(g, a). -/
 theorem allometry (b g : R) (a : Nat) (x : R) :
     b * ((1 + g) * x) ^ a = (1 + mpow g a) * (b * x ^ a) := by
-  rw [mpow_lift, OrderedFieldFacts.mul_pow]; grind
+  rw [slope_of_circ_power_equal_power_of_slope, OrderedFieldFacts.mul_pow]; grind
 
 end Ring
 

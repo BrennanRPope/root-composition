@@ -183,7 +183,7 @@ theorem lens_factor (u v a b : Int) :
 /-! ## 5. The circle operation in the upper half plane -/
 
 /-- Height y = 1 + x: a translation x ↦ a ◯ x is the dilation y ↦ (1 + a)y. -/
-theorem halfplane_dilation (a x : Int) : (1 + a) * (1 + x) = 1 + (a ◯ x) := (circ_lift a x).symm
+theorem halfplane_dilation (a x : Int) : (1 + a) * (1 + x) = 1 + (a ◯ x) := (slope_of_circ_equal_product_of_slopes a x).symm
 
 /-- Dilations keep the half-plane metric (dX² + dY²)/Y² (cleared: λ²(dx² + dy²)·y² = (dx² + dy²)·(λy)²). -/
 theorem halfplane_isometry (l dx dy y : Int) :

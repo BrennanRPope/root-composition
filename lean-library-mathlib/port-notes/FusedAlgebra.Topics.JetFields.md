@@ -10,7 +10,7 @@
   bundled `RingHom`, and `WDual.twoPtEquiv` (new) is the ring isomorphism with `K × K` for
   `k ≠ 0` in a field.
 - `Jet2 R` is `R[ε]/(ε³)` with a hand-written `CommRing` instance; `jmul` is `*` and `jma` is the
-  library's `✳`, so `jma_lift` is `CircleOp.one_add_circ`. It was not identified with a
+  library's `✳`, so `jma_lift` is `CircleOp.slope_of_circ_equal_product_of_slopes`. It was not identified with a
   quotient of `Polynomial R` or with `PowerSeries.trunc 3`: no cheap exact match.
 - Both `CommRing` instances use `nsmulRec` / `zsmulRec` and the default casts and powers; no
   `Algebra R` instance was added.

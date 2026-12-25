@@ -12,7 +12,7 @@
 - Hypotheses that the proofs never needed were removed (each recorded in the table):
   `carnot_series` (`h ≠ 0`), `reverse_is_inverse` (`1 - eta ≠ 0`), `shields` (`1 - r ≠ 0`),
   `wick_num` (`i * i = -1`; the numerator identity holds for every `i`).
-- `fermion_lift` and `fermion_cube` restate `CircleOp.one_add_foldCirc` and
+- `fermion_lift` and `fermion_cube` restate `CircleOp.slope_of_circ_aggregate_equal_product_of_slopes` and
   `CircleOp.one_add_foldCirc_eq_sum_sublists`; kept as one-liners for the physical reading.
 - `lens_vel` says the lens is a homomorphism from velocity addition to multiplication. It is not
   packaged as a `MonoidHom` because `vel` is only a group law away from its poles

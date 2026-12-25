@@ -61,11 +61,11 @@ theorem foldCirc_replicate (a : R) (n : Nat) : foldCirc (List.replicate n a) = m
     weighing k, add up to (1 + k)ⁿ: every element is off, or on in one of k colours. -/
 theorem painted_subsets (k : R) (n : Nat) :
     sumL ((groups (List.replicate n k)).map prodL) = (1 + k) ^ n := by
-  rw [← one_add_foldCirc_eq_corners, foldCirc_replicate, mpow_lift]
+  rw [← one_add_foldCirc_eq_corners, foldCirc_replicate, slope_of_circ_power_equal_power_of_slope]
 
 /-- The circle operation of a with itself n times, at a = 1: the lift of 2ⁿ − 1 nonempty subsets. -/
 theorem nonempty_subsets_lift (n : Nat) : 1 + foldCirc (List.replicate n (1 : R)) = 2 ^ n := by
-  rw [foldCirc_replicate, mpow_lift]
+  rw [foldCirc_replicate, slope_of_circ_power_equal_power_of_slope]
   have : (1 : R) + 1 = 2 := by constructive_arith
   rw [this]
 
@@ -125,7 +125,7 @@ theorem ffold_fact (m : Nat) : ffold m + 1 = fact (m + 1) := by
   induction m with
   | zero => rfl
   | succ m ih =>
-    rw [ffold, circ_lift', ih,
+    rw [ffold, circ_add_one, ih,
       show fact (m + 1 + 1) = (m + 1 + 1) * fact (m + 1) from rfl, Nat.mul_comm]
 
 theorem ffold_small : (List.range 8).map ffold = [0, 1, 5, 23, 119, 719, 5039, 40319] := by decide

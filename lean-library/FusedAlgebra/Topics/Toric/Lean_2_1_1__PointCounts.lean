@@ -89,8 +89,8 @@ theorem card_P1_prod_P1 {l : List K} (h : IsEnumeration l) :
       (SetsFromOperation.pairs (withInfinity l) (withInfinity l)).length = 1 + 1 * circK 1 l.length l.length ∧
       1 + 1 * circK 1 l.length l.length = (l.length + 1) ^ 2 := by
   refine ⟨isEnumeration_pairs (isEnumeration_withInfinity h) (isEnumeration_withInfinity h), ?_, ?_⟩
-  · rw [length_pairs, length_withInfinity]; exact (circK_lift 1 l.length l.length).symm
-  · rw [circK_lift]; constructive_ring
+  · rw [length_pairs, length_withInfinity]; exact (slope_of_circK_equal_product_of_slopes 1 l.length l.length).symm
+  · rw [slope_of_circK_equal_product_of_slopes]; constructive_ring
 
 namespace P2
 

@@ -6,7 +6,7 @@ public import FusedAlgebra.Basic
 # Linear algebra through the circle operation
 
 Matrices form a (noncommutative) ring, so the circle operation `A ✳ B = A + B + A * B` makes sense
-for them and `1 + (A ✳ B) = (1 + A) * (1 + B)` is `CircleOp.one_add_circ`. This file is the mathlib
+for them and `1 + (A ✳ B) = (1 + A) * (1 + B)` is `CircleOp.slope_of_circ_equal_product_of_slopes`. This file is the mathlib
 form of `FusedAlgebra.Topics.LinearAlgebra`. The core-Lean original wrote 2×2 and 3×3 matrices as
 records; here they are mathlib's `Matrix (Fin 2) (Fin 2) R` and `Matrix (Fin 3) (Fin 3) R`, and
 whatever does not depend on the size is stated for `Matrix n n R` or for any algebra.
@@ -92,7 +92,7 @@ variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 /-- `det (1 + ·)` turns the matrix circle operation into multiplication. -/
 theorem det_one_add_circ (A B : Matrix n n R) :
     det (1 + (A ✳ B)) = det (1 + A) * det (1 + B) := by
-  rw [one_add_circ, det_mul]
+  rw [slope_of_circ_equal_product_of_slopes, det_mul]
 
 /-- The shifted determinant `det (1 + A) - 1` turns the matrix circle operation into the scalar
 circle operation. -/
@@ -364,7 +364,7 @@ entry. -/
 theorem fl_circ {R : Type*} [CommRing R] (M : Matrix n n R) (c : R) (v : n → R) :
     fl M (fun i ↦ c ✳ v i) = fun i ↦ c ✳ fl M v i := by
   have e : (1 + fun i ↦ c ✳ v i) = (1 + c) • (1 + v) := by
-    ext i; simp [one_add_circ]
+    ext i; simp [slope_of_circ_equal_product_of_slopes]
   rw [fl, e, mulVec_smul]
   ext i
   simp only [fl, Pi.sub_apply, Pi.smul_apply, Pi.one_apply, smul_eq_mul, circ]
@@ -389,7 +389,7 @@ def mono {R : Type*} [CommRing R] (p q : ℕ) (x₁ x₂ : R) : R := (1 + x₁) 
 operation. -/
 theorem mono_circ {R : Type*} [CommRing R] (p q : ℕ) (x₁ x₂ y₁ y₂ : R) :
     mono p q (x₁ ✳ y₁) (x₂ ✳ y₂) = mono p q x₁ x₂ ✳ mono p q y₁ y₂ := by
-  rw [mono, one_add_circ, one_add_circ, mul_pow, mul_pow, circ_eq_mul_sub_one, mono, mono]
+  rw [mono, slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes, mul_pow, mul_pow, circ_eq_mul_sub_one, mono, mono]
   ring
 
 /-- Composing monomial maps multiplies exponent matrices (first row shown; the second row is the

@@ -50,7 +50,7 @@ variable [CommSemiring R]
 Taking `L = log` gives `log (1 + k * a)`. -/
 theorem linearize {G : Type*} [Add G] (L : R → G) (hL : ∀ x y, L (x * y) = L x + L y)
     (k a b : R) : L (1 + k * circK k a b) = L (1 + k * a) + L (1 + k * b) := by
-  rw [one_add_mul_circK, hL]
+  rw [slope_of_circK_equal_product_of_slopes, hL]
 
 /-- All products `xᵢ * yⱼ`, row by row: the cells of the outer-product grid. -/
 def outer (xs ys : List R) : List R := (xs ×ˢ ys).map fun p ↦ p.1 * p.2
@@ -190,7 +190,7 @@ Tsallis entropy is `S = (P - 1) / k` where `P` is the power sum. Stated with the
 `k * S_AB = k * circK k S_A S_B`. -/
 theorem tsallis (k P Q SA SB SAB : R) (hA : k * SA = P - 1) (hB : k * SB = Q - 1)
     (hAB : k * SAB = P * Q - 1) : k * SAB = k * circK k SA SB := by
-  have h := one_add_mul_circK k SA SB
+  have h := slope_of_circK_equal_product_of_slopes k SA SB
   rw [hA, hB] at h
   linear_combination hAB - h
 
@@ -257,7 +257,7 @@ theorem bsc_polarization (p q : R) : 1 - 2 * circK (-2) p q = (1 - 2 * p) * (1 -
 
 /-- `n` identical flips: `1 - 2 * P (odd) = (1 - 2 * p) ^ n`. -/
 theorem n_flips (p : R) (n : ℕ) : 1 - 2 * wpow (-2) p n = (1 - 2 * p) ^ n := by
-  have h := one_add_mul_wpow (-2) p n
+  have h := slope_of_circK_power_equal_power_of_slope (-2) p n
   have e : (1 : R) + -2 * p = 1 - 2 * p := by ring
   rw [e] at h
   rw [← h]; ring

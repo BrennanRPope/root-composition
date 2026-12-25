@@ -41,7 +41,7 @@ open CircleOp CircleOp.Cube
 /-- Combining 1 with itself n times by the circle operation counts the nonempty corners of the n-cube:
     1^(◯n) + 1 = 2ⁿ. -/
 theorem mpow_one_nat (n : Nat) : mpow (1 : Nat) n + 1 = 2 ^ n :=
-  (Nat.add_comm _ 1).trans (mpow_lift 1 n)
+  (Nat.add_comm _ 1).trans (slope_of_circ_power_equal_power_of_slope 1 n)
 
 /-- Doubling the side of an n-dimensional box of side 2ʲ multiplies its cells by 2ⁿ. -/
 theorem box_doubles (n j : Nat) : 2 ^ (n * (j + 1)) = 2 ^ (n * j) * 2 ^ n := by

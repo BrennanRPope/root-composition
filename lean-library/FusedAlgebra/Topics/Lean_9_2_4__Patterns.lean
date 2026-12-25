@@ -380,14 +380,14 @@ theorem mfib_lift_pair (x0 x1 : R) (n : Nat) :
       rw [Lean.Grind.Semiring.pow_zero, Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_zero]
       constructive_ring
     · show 1 + circ x1 x0 = (1 + x0) ^ 1 * (1 + x1) ^ 1
-      rw [circ_lift, Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_succ,
+      rw [slope_of_circ_equal_product_of_slopes, Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_succ,
         Lean.Grind.Semiring.pow_zero, Lean.Grind.Semiring.pow_zero]
       constructive_ring
   | succ n ih =>
     obtain ⟨h1, h2⟩ := ih
     refine ⟨h2, ?_⟩
     show 1 + circ (mfib x0 x1 (n + 2)) (mfib x0 x1 (n + 1)) = _
-    rw [circ_lift, h2, h1, show nfib (n + 1 + 1) = nfib (n + 1) + nfib n from rfl,
+    rw [slope_of_circ_equal_product_of_slopes, h2, h1, show nfib (n + 1 + 1) = nfib (n + 1) + nfib n from rfl,
       show nfib (n + 1 + 2) = nfib (n + 2) + nfib (n + 1) from rfl,
       show nfib (n + 2) = nfib (n + 1) + nfib n from rfl]
     simp only [OrderedFieldFacts.pow_add]

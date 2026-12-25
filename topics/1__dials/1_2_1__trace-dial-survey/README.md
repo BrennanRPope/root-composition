@@ -106,9 +106,9 @@ is **no**, with the reason.
 addition at 0, compounding at 1.*
 
 - **The formula.** 1 + k(x₁ ∘ₖ … ∘ₖ xₙ) = ∏(1 + k·xᵢ), and the fold is the sum over the cube's corners with weight
-  k^(|S|−1) (checks B1, B2; Lean `circK_lift`, `Combinatorics.kfold_lift`, `one_add_foldCirc_eq_corners` at k = 1).
+  k^(|S|−1) (checks B1, B2; Lean `slope_of_circK_equal_product_of_slopes`, `Combinatorics.kfold_lift`, `one_add_foldCirc_eq_corners` at k = 1).
 - **Stops.** k = −1: P(at least one) of independent events, the union rule (B3, `circK_either`). k = 0: the sum. k = 1:
-  the product minus one. Powers: 1 − (1 − a)ⁿ, n·a, (1 + a)ⁿ − 1 (B4, `wpow_lift`, `wpow_neg_one`).
+  the product minus one. Powers: 1 − (1 − a)ⁿ, n·a, (1 + a)ⁿ − 1 (B4, `slope_of_circK_power_equal_power_of_slope`, `wpow_neg_one`).
 - **Matrices.** With a matrix in place of a number the fold is det(I + kA), and the walls sit at k = −1/λ for each
   eigenvalue λ (B5; `mathlib-map/` proves this is the quasispectrum). Here k is not a unit, because A is fixed.
 - **Logistic and softmax.** The normaliser 1 + (∏(1 + kxᵢ) − 1)/k runs from softmax with a "none" option (k → 0) to

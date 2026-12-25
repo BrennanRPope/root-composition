@@ -43,7 +43,7 @@ No name ends in a prime mark. If two facts would get the same name, say what set
 - `yield_`, `view_as_` or `is_` on something that is not a listed move;
 - a retired word, a prime mark, a short hypothesis, or `k` used as a count.
 
-`python3 tools/names.py --why NAME` explains one name. Tests: [tools/tests/test_names.py](../tools/tests/test_names.py).
+`python3 tools/names.py --why NAME` explains one name. Tests: [test_names.py](../tools/tests/test_names.py), and [test_rename.py](../tools/tests/test_rename.py) for the renaming script.
 
 Names from before the rule are let through by a list in each package: [math](../lean-library/tools/old_names.txt), [physics](../lean-causal-composition/tools/old_names.txt), [Mathlib edition](../lean-library-mathlib/tools/old_names.txt). The lists only shrink, and a finished name comes off with `python3 tools/names.py`.
 
@@ -51,10 +51,12 @@ Names from before the rule are let through by a list in each package: [math](../
 
 ## Renaming an old name
 
-1. Change the name everywhere it is used: the three packages, `topics/`, `tools/` and the pages. Change nothing else.
-2. Add a line to [renames.tsv](naming/renames.tsv), the one list of old and new names.
+1. **One job?** Say in one sentence what the function or structure does. If its honest name needs "and", or two verbs, it does two jobs. Don't hide that behind a vaguer name: leave the old name and raise how it could be split.
+2. `python3 tools/rename.py PACKAGE OLD NEW "what it is"` changes the name everywhere it is used, in the Lean files and the live pages, and adds a line to [renames.tsv](naming/renames.tsv), the one list of old and new names. It reports files that declare their own fact of the same name, which it leaves alone.
 3. In the two core packages, keep the old name working for now with a `deprecated_alias` line ([math](../lean-library/FusedAlgebra/Lean_9_4_1__Deprecated.lean); the physics package has its own). The Mathlib edition keeps no aliases.
-4. Run `python3 tools/names.py` to take the finished names off the lists, then `python3 tools/precheck.py`.
+4. `python3 tools/rename.py --verify origin/main` shows that no statement or proof changed: every Lean file has the same number of words and symbols as before, and each one that differs is on the list.
+5. Build both core packages, run `python3 tools/theorem_lists.py` and `python3 tools/assumptions.py`, take the finished names off the lists with `python3 tools/names.py`, then run `python3 tools/precheck.py`.
+6. The pull request lists the old and new names, with the ones you weren't sure of marked, so the reviewer judges those first.
 
 Dated history, such as changelogs and old reviews, keeps the old names.
 

@@ -27,7 +27,7 @@ open CircleOp
 
 /-- the rectangle: (1 + a)(1 + b) = the unit square + two strips + the corner square -/
 theorem rectangle_corner (a b : Int) : (1 + a) * (1 + b) = 1 + a + b + a * b := by
-  rw [← circ_lift, circ_def]; constructive_ring
+  rw [← slope_of_circ_equal_product_of_slopes, circ_def]; constructive_ring
 
 /-- Euclid II.4, the gnomon: the circle operation of a with itself is the L-shaped strip 2a + a² -/
 theorem gnomon (a : Int) : circ a a = 2 * a + a * a := by unfold circ; constructive_ring
@@ -49,7 +49,7 @@ theorem box_corners (a b c : Int) :
 /-- Galileo's square-cube law (1638): grow every length by a; area grows by A = a ◯ a and
     volume by A ◯ a, so weight per unit of strength grows by the factor 1 + a -/
 theorem square_cube (a : Int) : 1 + circ (circ a a) a = (1 + circ a a) * (1 + a) :=
-  circ_lift _ _
+  slope_of_circ_equal_product_of_slopes _ _
 
 /-- Galileo's odd-number rule: the distances fallen in successive equal times -/
 def fall : Nat → Nat
@@ -76,7 +76,7 @@ theorem fallen_square (n : Nat) : fallen n = n * n := by
   simpa only [Nat.one_mul, Nat.mul_zero, Nat.zero_mul, Nat.add_zero] using t
 
 /-- the gnomon step is the circle operation's lift on Nat: (n ◯ n) + 1 = (n + 1)² -/
-theorem gnomon_lift (n : Nat) : circ n n + 1 = (n + 1) * (n + 1) := circ_lift' n n
+theorem gnomon_lift (n : Nat) : circ n n + 1 = (n + 1) * (n + 1) := circ_add_one n n
 
 /-- Pythagoras by the "bride's chair": the square on a + b holds the tilted square on c and
     four right triangles of area ab/2. Given that area count, c² = a² + b². -/

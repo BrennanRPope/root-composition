@@ -9,7 +9,7 @@ public import FusedAlgebra.Rungs
 
 The corner dial `a + b + k * a * b` is the weighted circle operation `CircleOp.circK` of
 `FusedAlgebra.Basic`; its commutative, associative, identity, lift, rescale and mirror laws are
-proved there (`circK_comm`, `circK_assoc`, `circK_zero`, `one_add_mul_circK`, `mul_circK`,
+proved there (`circK_comm`, `circK_assoc`, `circK_zero`, `slope_of_circK_equal_product_of_slopes`, `mul_circK`,
 `circK_neg_neg`).
 
 ## Main results

@@ -397,7 +397,7 @@ theorem prodL_eq_zero_int (l : List Int) (h : prodL l = 0) : (0 : Int) ∈ l :=
 theorem fold_wall_iff_int (l : List Int) : foldCirc l = -1 ↔ (-1 : Int) ∈ l := by
   constructor
   · intro h
-    have hl := foldCirc_lift l
+    have hl := slope_of_circ_aggregate_equal_product_of_slopes l
     rw [h] at hl
     have h0 : prodL (l.map (fun x => 1 + x)) = 0 := by rw [← hl]; decide
     have hm := prodL_eq_zero_int _ h0
@@ -441,6 +441,6 @@ theorem fold_bound : ∀ (l : List (Moves.Fraction × Moves.Fraction)), (∀ x �
 /-- Gluing (1 + a) ~ q(1 + a) respects the circle operation, so the punctured plane folds into a torus. -/
 theorem tate_glue {R : Type} [Lean.Grind.CommRing R] (q a a' b : R) (h : 1 + a' = q * (1 + a)) :
     1 + (a' ◯ b) = q * (1 + (a ◯ b)) := by
-  rw [circ_lift, circ_lift, h]; constructive_ring
+  rw [slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes, h]; constructive_ring
 
 end ComplexAnalysis

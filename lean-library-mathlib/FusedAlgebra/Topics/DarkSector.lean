@@ -8,8 +8,8 @@ public import FusedAlgebra.Rungs
 ## Main results
 
 * Redshifts compose by the circle operation: stretching by `1 + z₁` and then by `1 + z₂` is
-  stretching by `1 + (z₁ ✳ z₂)`. This is `CircleOp.one_add_circ`, and `n` equal stretches are
-  `CircleOp.one_add_mpow`; the core-Lean statements `redshift_compose`, `redshift_compose_int`
+  stretching by `1 + (z₁ ✳ z₂)`. This is `CircleOp.slope_of_circ_equal_product_of_slopes`, and `n` equal stretches are
+  `CircleOp.slope_of_circ_power_equal_power_of_slope`; the core-Lean statements `redshift_compose`, `redshift_compose_int`
   and `redshift_power` are those two lemmas and are not restated.
 * `cube_layers`, `mpow_three`, `lcdm_is_weighted_cube`: matter dilutes as the circle operation cube
   of redshift, and flat ΛCDM is `Ωm * (1 + z) ^ 3 + (1 - Ωm) = 1 + Ωm * mpow z 3`.
@@ -135,7 +135,7 @@ The circle inverse of `x` is `y = -x / (1 + x)`, with `x ✳ y = 0`. MOND's "sim
 
 theorem one_add_mul_one_add_of_circ_eq_zero {R : Type*} [Semiring R] {x y : R}
     (h : x ✳ y = 0) : (1 + x) * (1 + y) = 1 := by
-  rw [← one_add_circ, h, add_zero]
+  rw [← slope_of_circ_equal_product_of_slopes, h, add_zero]
 
 theorem mu_is_neg_minv {R : Type*} [CommRing R] {x y : R} (h : x ✳ y = 0) :
     (1 + x) * (-y) = x := by

@@ -70,7 +70,7 @@ theorem depth_useless [CommSemiring R] (k : R) (n : ℕ) : wpow k 0 n = 0 := by
 /-- Catch-up probability as a circle power, checked exactly for `q = 1 / 4`, `z = 6`:
 `r = 1 / 3`, `a = -2 / 3`, and `1 + mpow a 6 = (1 / 3) ^ 6`. -/
 theorem quarter_six : 1 + wpow 1 (-2 / 3 : ℚ) 6 = 1 / 729 := by
-  rw [wpow_one, one_add_mpow]; norm_num
+  rw [wpow_one, slope_of_circ_power_equal_power_of_slope]; norm_num
 
 /-! ### BFT voting: where `1 / 3` comes from
 
@@ -185,7 +185,7 @@ theorem dbl_succ [Add R] [Mul R] (n : ℕ) (a : R) : dbl (n + 1) a = dbl n a ✳
 theorem one_add_dbl [Semiring R] (a : R) (n : ℕ) : 1 + dbl n a = (1 + a) ^ 2 ^ n := by
   induction n with
   | zero => simp
-  | succ n ih => rw [dbl_succ, one_add_circ, ih, pow_succ 2, pow_mul, sq]
+  | succ n ih => rw [dbl_succ, slope_of_circ_equal_product_of_slopes, ih, pow_succ 2, pow_mul, sq]
 
 /-- `n` squarings are the circle power `2 ^ n`. -/
 theorem dbl_eq_mpow [Ring R] (a : R) (n : ℕ) : dbl n a = mpow a (2 ^ n) := by

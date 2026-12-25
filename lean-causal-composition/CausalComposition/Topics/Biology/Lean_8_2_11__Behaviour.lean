@@ -48,10 +48,10 @@ theorem subadditive (k D₁ D₂ : R) :
 -- LIBRARY: exponential_split (Exponential interest composes by plain ◯: (1 + u₁)(1 + u₂) = 1 + (u₁ ◯ u₂)) was an exact twin of ChemQuantum.fragments_circ and is removed.
 
 /-- **Dial-stationary discounting.** If 1 + κu multiplies over split delays, u composes by ◯_κ. -/
-theorem dial_split (κ u₁ u₂ : R) : 1 + κ * circK κ u₁ u₂ = (1 + κ * u₁) * (1 + κ * u₂) := circK_lift κ u₁ u₂
+theorem dial_split (κ u₁ u₂ : R) : 1 + κ * circK κ u₁ u₂ = (1 + κ * u₁) * (1 + κ * u₂) := slope_of_circK_equal_product_of_slopes κ u₁ u₂
 
 /-- An integer-step version: n equal pieces of interest u compose to wpow(κ, u, n). -/
-theorem dial_steps (κ u : R) (n : Nat) : 1 + κ * wpow κ u n = (1 + κ * u) ^ n := wpow_lift κ u n
+theorem dial_steps (κ u : R) (n : Nat) : 1 + κ * wpow κ u n = (1 + κ * u) ^ n := slope_of_circK_power_equal_power_of_slope κ u n
 
 -- LIBRARY: many_eyes (Many eyes: a group of n vigilant animals) was an exact twin of Metabolism.limitation_pow and is removed.
 

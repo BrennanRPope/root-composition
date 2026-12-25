@@ -15,7 +15,7 @@
   The idea: a small kit of fused lemmas (Part 0) proves a whole family of
   known information-theory laws (Parts 1 to 7).  The kit is
 
-    K1  circK_lift       1 + k·(a ◯[k] b) = (1 + k·a)(1 + k·b)
+    K1  slope_of_circK_equal_product_of_slopes       1 + k·(a ◯[k] b) = (1 + k·a)(1 + k·b)
     K2  climb      1 + k·(a ◯[k] a ◯[k] … ◯[k] a) = (1 + k·a)ⁿ
     K3  circK_flip       (−a) ◯[k] (−b) = −(a ◯[−k] b)
     K4  linearize  any L with L(xy) = L(x) + L(y) turns ◯[k] into +
@@ -45,19 +45,19 @@ open CircleOp
 
 /-! ## 0. The common kit
   (the circle operation circK, its power wpow, the plain power pw, and the laws
-  K1 circK_lift = circK_lift, scaling = circK_scale, K3 circK_flip = circK_flip, commutative,
+  K1 slope_of_circK_equal_product_of_slopes = slope_of_circK_equal_product_of_slopes, scaling = circK_scale, K3 circK_flip = circK_flip, commutative,
   associative and identity come from FusedAlgebra.Lean_0_1__Base) -/
 
 
 /-- K2, climb: the circle power climbs the cube. -/
 theorem climb (k a : Moves.Fraction) (n : Nat) : 1 + k * wpow k a n = pw (1 + k * a) n :=
-  (wpow_lift k a n).trans (pw_eq_pow _ n).symm
+  (slope_of_circK_power_equal_power_of_slope k a n).trans (pw_eq_pow _ n).symm
 
 /-- K4, linearize: any map that turns products into sums turns ◯[k] into +
     in the coordinate 1 + k·a.  Taking L = log gives log(1 + k·a). -/
 theorem linearize {G : Type} [Add G] (L : Moves.Fraction → G) (hL : ∀ x y, L (x * y) = L x + L y)
     (k a b : Moves.Fraction) : L (1 + k * circK k a b) = L (1 + k * a) + L (1 + k * b) := by
-  rw [circK_lift, hL]
+  rw [slope_of_circK_equal_product_of_slopes, hL]
 
 /-! ### Sums over a product of two lists (the joint distribution) -/
 
@@ -119,7 +119,7 @@ theorem union_rule (p q : Moves.Fraction) : circK (-1) p q = 1 - (1 - p) * (1 - 
 
 /-- Survival multiplies (K1 at k = −1). -/
 theorem survival (p q : Moves.Fraction) : 1 - circK (-1) p q = (1 - p) * (1 - q) := by
-  have h := circK_lift (-1) p q; constructive_linarith
+  have h := slope_of_circK_equal_product_of_slopes (-1) p q; constructive_linarith
 
 /-- The k = −1 rule is the circle operation read on the negatives (K3). -/
 theorem union_is_flipped_circ (p q : Moves.Fraction) : circK (-1) p q = -(circ (-p) (-q)) :=
@@ -173,7 +173,7 @@ theorem joint_sums_to_one (ps rs : List Moves.Fraction) (hp : lsum ps = 1) (hr :
     k·S_AB = P·R − 1, then k·S_AB = k·(S_A ◯[k] S_B). -/
 theorem tsallis (k P R SA SB SAB : Moves.Fraction) (hA : k * SA = P - 1) (hB : k * SB = R - 1)
     (hAB : k * SAB = P * R - 1) : k * SAB = k * circK k SA SB := by
-  have h := circK_lift k SA SB
+  have h := slope_of_circK_equal_product_of_slopes k SA SB
   rw [hA, hB] at h
   constructive_linarith
 
@@ -227,7 +227,7 @@ theorem bsc_cascade_diag (p q : Moves.Fraction) : (1 - p) * (1 - q) + p * q = 1 
 
 /-- Polarization 1 − 2p multiplies along a cascade (K1 at k = −2). -/
 theorem bsc_polarization (p q : Moves.Fraction) : 1 - 2 * circK (-2) p q = (1 - 2 * p) * (1 - 2 * q) := by
-  have h := circK_lift (-2) p q; constructive_linarith
+  have h := slope_of_circK_equal_product_of_slopes (-2) p q; constructive_linarith
 
 /-- Matsui's piling-up lemma: biases ε = 1/2 − p combine as 2·ε₁·ε₂. -/
 theorem piling_up (p q : Moves.Fraction) : 1/2 - circK (-2) p q = 2 * (1/2 - p) * (1/2 - q) := by

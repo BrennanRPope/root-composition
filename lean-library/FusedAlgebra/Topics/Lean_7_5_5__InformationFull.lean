@@ -105,7 +105,7 @@ theorem qexpN_mul (n : Nat) (hn : n ≠ 0) (x y : Moves.Fraction) :
   have s (z : Moves.Fraction) : 1 + z / n = 1 + 1 / (n : Moves.Fraction) * z := by
     rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def]; constructive_ring
   unfold qexpN
-  rw [← OrderedFieldFacts.mul_pow, s, s, s, circK_lift]
+  rw [← OrderedFieldFacts.mul_pow, s, s, s, slope_of_circK_equal_product_of_slopes]
 
 /-- Compound interest: e_q(x) − 1 is n circle-operation steps of x/n (rung 2). -/
 theorem qexp_climb (n : Nat) (x : Moves.Fraction) : qexpN n x - 1 = mpow (x / n) n := by
@@ -204,7 +204,7 @@ theorem graft_inner (a b : BT) : inner (graft a b) = inner a + leaves a * inner 
 /-- Grafting composes internal nodes (decisions) by the circle operation. -/
 theorem graft_circ (a b : BT) : inner (graft a b) = inner a ◯ inner b := by
   apply Nat.add_left_cancel (n := 1)
-  rw [circ_lift, ← leaves_lift, ← leaves_lift, ← leaves_lift, graft_leaves]
+  rw [slope_of_circ_equal_product_of_slopes, ← leaves_lift, ← leaves_lift, ← leaves_lift, graft_leaves]
 
 /-- The complete tree of depth n. -/
 def full : Nat → BT
@@ -234,10 +234,10 @@ theorem dary_graft (c IA IB : Nat) : IA + (1 + c * IA) * IB = circK c IA IB := b
 
 /-- ... and leaves multiply: the lift of the dial. -/
 theorem dary_leaves (c IA IB : Nat) : (1 + c * IA) * (1 + c * IB) = 1 + c * circK c IA IB :=
-  (circK_lift c IA IB).symm
+  (slope_of_circK_equal_product_of_slopes c IA IB).symm
 
 /-- The complete D-ary tree of depth n: c·[n]_D + 1 = D^n, with D = 1 + c. -/
-theorem dary_full (c : Nat) (n : Nat) : 1 + c * wpow c 1 n = (1 + c * 1) ^ n := wpow_lift c 1 n
+theorem dary_full (c : Nat) (n : Nat) : 1 + c * wpow c 1 n = (1 + c * 1) ^ n := slope_of_circK_power_equal_power_of_slope c 1 n
 
 /-! # 5. Any binary channel: the crossover sum composes by the union rule -/
 

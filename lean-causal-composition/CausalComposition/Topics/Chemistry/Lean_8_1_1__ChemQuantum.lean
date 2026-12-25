@@ -39,7 +39,7 @@ section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- Two independent fragments: the excess amplitude combines by the circle operation. -/
-theorem fragments_circ (cA cB : R) : (1 + cA) * (1 + cB) = 1 + (cA ◯ cB) := (circ_lift cA cB).symm
+theorem fragments_circ (cA cB : R) : (1 + cA) * (1 + cB) = 1 + (cA ◯ cB) := (slope_of_circ_equal_product_of_slopes cA cB).symm
 
 /-- What truncated CI drops when two fragments are joined: exactly the corner. -/
 theorem cisd_drops_corner (cA cB : R) : (cA ◯ cB) - (cA + cB) = cA * cB := by
@@ -48,7 +48,7 @@ theorem cisd_drops_corner (cA cB : R) : (cA ◯ cB) - (cA + cB) = cA * cB := by
 -- LIBRARY: four exact twins of Base theorems removed; the chemistry reading stays here.
 --   cisd_is_weight_zero (k = 0 is CISD)        = CircleOp.circK_weight_zero
 --   exact_is_weight_one (k = 1 is exact)       = CircleOp.circK_one
---   n_fragments (1 + c_N = (1 + c)^N)          = CircleOp.mpow_lift
+--   n_fragments (1 + c_N = (1 + c)^N)          = CircleOp.slope_of_circ_power_equal_power_of_slope
 --   fragments_assoc (join N then M = N + M)    = CircleOp.mpow_add
 
 /-- Three fragments: the corner expansion has pairs and one triple, nothing else. -/
@@ -92,7 +92,7 @@ theorem cisd_not_extensive (D g e N : Moves.Fraction) (hN0 : N ≠ 0) (hN1 : N �
 /-! ## Spin coupling counts states by the circle operation -/
 
 /-- Multiplicities multiply, so 2s (multiplicity − 1) combines by the circle operation. -/
-theorem spin_multiplicity (s1 s2 : Nat) : (s1 + 1) * (s2 + 1) = (s1 ◯ s2) + 1 := (circ_lift' s1 s2).symm
+theorem spin_multiplicity (s1 s2 : Nat) : (s1 + 1) * (s2 + 1) = (s1 ◯ s2) + 1 := (circ_add_one s1 s2).symm
 
 /-- The Clebsch–Gordan series for two equal spins j ⊗ j (2j = n): the
     multiplicities 2S+1 for S = 0..n sum to (n+1)². -/

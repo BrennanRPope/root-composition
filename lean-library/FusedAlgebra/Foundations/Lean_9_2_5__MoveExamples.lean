@@ -143,11 +143,11 @@ example (k a b : Int) (h : (view_as_affine_map k a).slope = 0) : circK k a b = a
 example (k a : Moves.Fraction) (hk : k ≠ 0) : (view_as_affine_map k a).apply (-1 / k) = -1 / k :=
   Moves.Borrowed.yield_composition_with_absorbing_element_equal_absorbing_element_at_wall k a hk
 
--- move: yield slope of composition equal product of slopes | query | move | Moves.yield_slope_of_composition_equal_product_of_slopes, CircleOp.circK_lift
+-- move: yield slope of composition equal product of slopes | query | move | Moves.yield_slope_of_composition_equal_product_of_slopes, CircleOp.slope_of_circK_equal_product_of_slopes
 example (k a b : Int) : (view_as_affine_map k a ⊚ view_as_affine_map k b).slope = (1 + k * a) * (1 + k * b) := by
   rw [yield_slope_of_composition_equal_product_of_slopes, slope_view_as_affine_map, slope_view_as_affine_map]
 example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) :=
-  CircleOp.circK_lift k a b
+  CircleOp.slope_of_circK_equal_product_of_slopes k a b
 
 -- move: yield affine map of composition power equal iterated affine map | camera | move | Moves.yield_affine_map_of_composition_power_equal_iterated_affine_map, def:wpow
 example (k a : Int) (n : Nat) : view_as_affine_map k (wpow k a n) = Aff.iter (view_as_affine_map k a) n := yield_affine_map_of_composition_power_equal_iterated_affine_map k a n

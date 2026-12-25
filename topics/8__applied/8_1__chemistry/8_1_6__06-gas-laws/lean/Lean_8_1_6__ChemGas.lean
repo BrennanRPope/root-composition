@@ -29,7 +29,7 @@ open scoped CircleOp
 
 /-- The two corrections multiply: (1 + α)(1 − β) = 1 + α ◯ (−β). -/
 theorem two_corrections (α β : Rat) : (1 + α) * (1 - β) = 1 + (α ◯ (-β)) := by
-  rw [circ_lift]; grind
+  rw [slope_of_circ_equal_product_of_slopes]; grind
 
 /-- The corner of the two corrections is −αβ. -/
 theorem corner (α β : Rat) : α ◯ (-β) = α - β - α * β := by
@@ -48,7 +48,7 @@ theorem critical_Z (a b : Rat) (hb : b ≠ 0) :
 
 /-- Mayer for three pairs: (1 + f₁)(1 + f₂)(1 + f₃) = 1 + f₁ ◯ f₂ ◯ f₃. -/
 theorem mayer_three (f1 f2 f3 : Rat) : (1 + f1) * (1 + f2) * (1 + f3) = 1 + (f1 ◯ f2 ◯ f3) := by
-  rw [circ_lift, circ_lift]
+  rw [slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes]
 
 /-- Expanded, the three-pair fold is the seven nonempty products: singles, pairs and the triangle. -/
 theorem mayer_clusters (f1 f2 f3 : Rat) :

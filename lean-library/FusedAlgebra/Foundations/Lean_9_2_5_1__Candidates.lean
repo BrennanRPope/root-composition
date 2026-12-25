@@ -90,7 +90,7 @@ theorem guard_aggregate {k : R} {P : R → Prop} (h : Guarded k P) (l : List R) 
 theorem yield_slope_property_preserved_by_composition (k : R) (S : R → Prop) (one : S 1) (mul : ∀ x y, S x → S y → S (x * y)) :
     Guarded k (fun a => S (1 + k * a)) :=
   ⟨show S (1 + k * 0) by rwa [Semiring.mul_zero, Semiring.add_zero],
-    fun a b ha hb => show S (1 + k * circK k a b) by rw [circK_lift]; exact mul _ _ ha hb⟩
+    fun a b ha hb => show S (1 + k * circK k a b) by rw [slope_of_circK_equal_product_of_slopes]; exact mul _ _ ha hb⟩
 
 /-! ## halve -/
 
@@ -227,7 +227,7 @@ def boundWithNonnegativeSlope (k : R) : CompositionCompatibleRelation (circK k) 
     exact ⟨P.zero, P.one, P.one⟩
   composition h h' :=
     ⟨yield_composition_monotone_in_both_inputs P h.2.1 h'.2.2 h.1 h'.1,
-      by rw [circK_lift]; exact P.mul h.2.1 h'.2.1, by rw [circK_lift]; exact P.mul h.2.2 h'.2.2⟩
+      by rw [slope_of_circK_equal_product_of_slopes]; exact P.mul h.2.1 h'.2.1, by rw [slope_of_circK_equal_product_of_slopes]; exact P.mul h.2.2 h'.2.2⟩
 
 /-- **yield aggregate bound by stepwise bound** (candidate move, query level; a flow move).
     Plain words: if every step is at most its limit, the steps compose to at most what the limits compose to, on any
@@ -350,7 +350,7 @@ variable {R : Type} [CommSemiring R]
 theorem stretch_aggregate_range_succ (k : R) (s : Nat → R) (n : Nat) :
     1 + k * (chain k ((List.range (n + 1)).map s)).aggregate =
       (1 + k * (chain k ((List.range n).map s)).aggregate) * (1 + k * s n) := by
-  rw [List.range_succ, List.map_append, aggregate_append, CircleOp.circK_lift]
+  rw [List.range_succ, List.map_append, aggregate_append, CircleOp.slope_of_circK_equal_product_of_slopes]
   exact congrArg (fun a => _ * (1 + k * a)) (circK_zero k (s n))
 
 /-- The first m values of a stream, then n more: the same as the first m + n at once (the stream shifted by m for the
@@ -500,7 +500,7 @@ theorem yield_zero_product_property_of_aggregate {k : R} (hz : ∀ x y : R, x * 
     1 + k * (chain k l).aggregate = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
   refine probe (P := fun x => 1 + k * x = 0) (fun a b => ?_) ?_ l
   · show 1 + k * circK k a b = 0 ↔ _
-    rw [CircleOp.circK_lift]
+    rw [CircleOp.slope_of_circK_equal_product_of_slopes]
     constructor
     · exact hz _ _
     · rintro (h | h)

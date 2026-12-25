@@ -328,7 +328,7 @@ theorem gen_conv (d e : NDist) (t : Rat) : gen (nconv d e) t = gen d t * gen e t
     then the k-moment of X + Y is a ◯[k] b. -/
 theorem kmoment_law (k a b : Rat) (d e : NDist) (ha : 1 + k * a = gen d (1 + k))
     (hb : 1 + k * b = gen e (1 + k)) : 1 + k * circK k a b = gen (nconv d e) (1 + k) := by
-  rw [gen_conv, ← ha, ← hb, circK_lift]
+  rw [gen_conv, ← ha, ← hb, slope_of_circK_equal_product_of_slopes]
 
 def nbern (p : Rat) : NDist := [(0, 1 - p), (1, p)]
 
@@ -348,7 +348,7 @@ def foldW (k : Rat) : List Rat → Rat
 theorem heads_kmoment (k : Rat) (ps : List Rat) : gen (heads ps) (1 + k) = 1 + k * foldW k ps := by
   induction ps with
   | nil => simp only [heads, foldW, gen, pw]; grind
-  | cons p ps ih => simp only [heads, foldW]; rw [gen_conv, bern_kmoment, ih, circK_lift]
+  | cons p ps ih => simp only [heads, foldW]; rw [gen_conv, bern_kmoment, ih, slope_of_circK_equal_product_of_slopes]
 
 /-- t = 0 (k = −1): G(0) = P(no heads) = Π(1 − pᵢ), the union rule's survival. -/
 theorem heads_none (ps : List Rat) : gen (heads ps) 0 = 1 - foldW (-1) ps := by
@@ -413,7 +413,7 @@ theorem binom_kmoment (k p : Rat) (n : Nat) : gen (binom p n) (1 + k) = 1 + k * 
   induction n with
   | zero => simp only [binom, wpow, gen, pw]; grind
   | succ n ih =>
-    simp only [binom, wpow]; rw [gen_conv, bern_kmoment, ih, circK_lift]; grind
+    simp only [binom, wpow]; rw [gen_conv, bern_kmoment, ih, slope_of_circK_equal_product_of_slopes]; grind
 
 /-- The k-moment counts lit corners: (1 + k)^x = Σⱼ C(x, j)·kʲ, so
     G(1 + k) = Σ over outcomes of weight × Σⱼ C(x, j)·kʲ (factorial moments). -/
@@ -746,7 +746,7 @@ theorem evidence_circ (o l1 l2 : Rat) :
 /-- The same evidence n times: o·Lⁿ − 1 = (o − 1) ◯ (L − 1)^(◯n), the climb (rung 2). -/
 theorem repeated_evidence (o l : Rat) (n : Nat) :
     o * l ^ n - 1 = circ (o - 1) (mpow (l - 1) n) := by
-  have h := mpow_lift (l - 1) n
+  have h := slope_of_circ_power_equal_power_of_slope (l - 1) n
   have e : (1 : Rat) + (l - 1) = l := by grind
   rw [e] at h; unfold circ; rw [← h]; grind
 

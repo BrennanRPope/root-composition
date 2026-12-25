@@ -69,7 +69,7 @@ jobs:
 
       - name: Names follow the naming rule (new and renamed ones; old ones are on lists that only shrink; docs/NAMING-RULE.md)
         run: |
-          python -m unittest tools/tests/test_names.py
+          python -m unittest discover -s tools/tests
           python tools/names.py --check
 
       - name: Tree codes agree (docs/TREE.tsv, folders, page headers, Lean file names)

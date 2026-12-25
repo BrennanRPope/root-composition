@@ -40,7 +40,7 @@ theorem one_sub_prob (k x : K) (h : 1 + k * x ≠ 0) :
     compose by the opposite dial: prob of the composite = circK (−k) of the probs. -/
 theorem weight_prob_flip (k x y : K) (hx : 1 + k * x ≠ 0) (hy : 1 + k * y ≠ 0) :
     prob k (circK k x y) = circK (-k) (prob k x) (prob k y) := by
-  have hxy : 1 + k * circK k x y = (1 + k * x) * (1 + k * y) := circK_lift k x y
+  have hxy : 1 + k * circK k x y = (1 + k * x) * (1 + k * y) := slope_of_circK_equal_product_of_slopes k x y
   have hne : 1 + k * circK k x y ≠ 0 := by
     rw [hxy]; intro h0
     rcases (Field.of_mul_eq_zero h0) with h | h <;> contradiction

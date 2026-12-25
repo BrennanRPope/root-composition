@@ -64,7 +64,7 @@ theorem translate_at_zero (a x : R) : circK 0 a x - x = a := by
 /-- n steps of a, measured from the wall, stretch by (1 + k·a)^n: compounding. -/
 theorem wpow_from_wall (k a w : R) (hw : k * w = -1) (n : Nat) :
     wpow k a n - w = (1 + k * a) ^ n * (0 - w) := by
-  rw [← wpow_lift]
+  rw [← slope_of_circK_power_equal_power_of_slope]
   calc wpow k a n - w = 0 - w - -1 * wpow k a n := by constructive_ring
     _ = 0 - w - k * w * wpow k a n := by rw [hw]
     _ = _ := by constructive_ring
@@ -85,12 +85,12 @@ theorem wpow_at_zero (a : R) (n : Nat) : wpow 0 a n = natR n * a := by
 /-- The curve's own clock (k = 1/m, Z(t) = (1 + k·t)^m): Z(s ∘ₖ t) = Z(s)·Z(t). -/
 theorem clock_pow (k s t : R) (m : Nat) :
     (1 + k * circK k s t) ^ m = (1 + k * s) ^ m * (1 + k * t) ^ m := by
-  rw [circK_lift, ZoomDial.zoom_compose]
+  rw [slope_of_circK_equal_product_of_slopes, ZoomDial.zoom_compose]
 
 /-- n periods of a multiply the size by Z(a) each time: Z(a^(∘ₖ n)) = Z(a)^n. -/
 theorem periods_pow (k a : R) (m n : Nat) :
     (1 + k * wpow k a n) ^ m = ((1 + k * a) ^ m) ^ n := by
-  rw [wpow_lift]
+  rw [slope_of_circK_power_equal_power_of_slope]
   exact Moves.map_pow (fun x => x ^ m) (OrderedFieldFacts.one_pow m) (fun x y => ZoomDial.zoom_compose x y m) _ n
 
 /-- At the wall the base 1 + k·w is 0, so the size (1 + k·w)^(m+1) is zero. -/

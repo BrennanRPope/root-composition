@@ -70,7 +70,7 @@ theorem ftc (f d : ℕ → R) (h : ∀ k, f (k + 1) = f k ✳ d k) (n : ℕ) : f
 /-- The fundamental theorem in box form: the end box is the start box times every step. -/
 theorem ftc_box (f d : ℕ → R) (h : ∀ k, f (k + 1) = f k ✳ d k) (n : ℕ) :
     1 + f n = (1 + f 0) * ∏ k ∈ range n, (1 + d k) := by
-  rw [ftc f d h n, one_add_circ, one_add_mint]
+  rw [ftc f d h n, slope_of_circ_equal_product_of_slopes, one_add_mint]
 
 /-- Straight lines are exponentials: a constant circle slope `a` gives `mpow a n`. -/
 theorem mint_const (a : R) (n : ℕ) : mint (fun _ ↦ a) n = mpow a n := by
@@ -100,13 +100,13 @@ theorem mint_circ (d e : ℕ → R) (n : ℕ) :
 weight `h`. This is the time-scale `⊕`. -/
 theorem rate_product (h p q F G : R) :
     F * (1 + h * p) * (G * (1 + h * q)) = F * G * (1 + h * circK h p q) := by
-  rw [one_add_mul_circK]; ring
+  rw [slope_of_circK_equal_product_of_slopes]; ring
 
 /-- `e_p * e_q = e_(circK h p q)`: the time-scale exponential `1 + h * wpow h p n = (1 + h * p) ^ n`
-(`one_add_mul_wpow`) turns the weighted circle operation into multiplication. -/
+(`slope_of_circK_power_equal_power_of_slope`) turns the weighted circle operation into multiplication. -/
 theorem ts_exp_mul (h p q : R) (n : ℕ) :
     (1 + h * wpow h p n) * (1 + h * wpow h q n) = 1 + h * wpow h (circK h p q) n := by
-  simp only [one_add_mul_wpow, ← mul_pow, one_add_mul_circK]
+  simp only [slope_of_circK_power_equal_power_of_slope, ← mul_pow, slope_of_circK_equal_product_of_slopes]
 
 end CommSemiring
 

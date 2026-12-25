@@ -83,7 +83,7 @@ def shiftIso : OpIso R R circ 0 (fun a b => a * b) 1 where
   invFun y := y - 1
   left x := by grind
   right y := by grind
-  map_op a b := circ_lift a b
+  map_op a b := slope_of_circ_equal_product_of_slopes a b
   map_id := by grind
 
 /-- The shift sends the wall −1 to 0, the absorbing element of multiplication. -/
@@ -94,12 +94,12 @@ theorem shift_wall : (shiftIso (R := R)).toFun (-1) = 0 := by
     invertible for multiplication. -/
 theorem circ_unit_iff (a : R) : (∃ b, circ a b = 0) ↔ (∃ c, (1 + a) * c = 1) := by
   constructor
-  · rintro ⟨b, hb⟩; exact ⟨1 + b, by rw [← circ_lift, hb]; grind⟩
+  · rintro ⟨b, hb⟩; exact ⟨1 + b, by rw [← slope_of_circ_equal_product_of_slopes, hb]; grind⟩
   · rintro ⟨c, hc⟩; exact ⟨c - 1, by unfold circ; grind⟩
 
 /-- The same for the weighted law: a is a ◯[k]-unit exactly when 1 + k·a is invertible. -/
 theorem circK_unit_iff (k a : R) : (∃ b, circK k a b = 0) → (∃ c, (1 + k * a) * c = 1) := by
-  rintro ⟨b, hb⟩; exact ⟨1 + k * b, by rw [← circK_lift, hb]; grind⟩
+  rintro ⟨b, hb⟩; exact ⟨1 + k * b, by rw [← slope_of_circK_equal_product_of_slopes, hb]; grind⟩
 
 end Ring
 
@@ -263,7 +263,7 @@ theorem fused_zero_absorbs (a : R) : circ a (-1) = -1 := by unfold circ; grind
 theorem shift_ring_hom (a b : R) :
     1 + fadd a b = (1 + a) + (1 + b) ∧ 1 + circ a b = (1 + a) * (1 + b) ∧
     (1 : R) + -1 = 0 ∧ (1 : R) + 0 = 1 :=
-  ⟨fadd_lift a b, circ_lift a b, by grind, by grind⟩
+  ⟨fadd_lift a b, slope_of_circ_equal_product_of_slopes a b, by grind, by grind⟩
 
 /-- Plain addition and the circle operation do not form a ring: ◯ does not distribute over +. -/
 theorem circ_not_distrib_add : circ (1 : Int) (1 + 1) ≠ circ 1 1 + circ 1 1 := by decide
@@ -329,7 +329,7 @@ theorem tateRel_circ (q : R) {a a' b b' : R} (ha : tateRel q a a') (hb : tateRel
   obtain ⟨m, n, ha⟩ := ha
   obtain ⟨r, s, hb⟩ := hb
   refine ⟨m + r, n + s, ?_⟩
-  rw [circ_lift, circ_lift, OrderedFieldFacts.pow_add, OrderedFieldFacts.pow_add]
+  rw [slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes, OrderedFieldFacts.pow_add, OrderedFieldFacts.pow_add]
   calc (1 + a) * (1 + b) * (q ^ m * q ^ r) = ((1 + a) * q ^ m) * ((1 + b) * q ^ r) := by grind
     _ = ((1 + a') * q ^ n) * ((1 + b') * q ^ s) := by rw [ha, hb]
     _ = (1 + a') * (1 + b') * (q ^ n * q ^ s) := by grind

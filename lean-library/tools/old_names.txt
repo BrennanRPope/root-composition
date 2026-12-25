@@ -148,7 +148,6 @@ CircFound.FusedPeano.add_definable name
 CircFound.FusedPeano.add_right_cancel' name+variables
 CircFound.FusedPeano.add_succ' name
 CircFound.FusedPeano.add_zero' name
-CircFound.FusedPeano.circ_eq' name
 CircFound.FusedPeano.circ_is name
 CircFound.FusedPeano.fromN name
 CircFound.FusedPeano.fromN_succ name
@@ -922,7 +921,6 @@ CircleOp.circInv_circ variables
 CircleOp.circInv_eq_inverse_on_dial_one name+variables
 CircleOp.circK_div_slope variables
 CircleOp.circK_flip name
-CircleOp.circK_lift name
 CircleOp.circK_neg_one_div_one_sub variables
 CircleOp.circK_neg_one_mirror name
 CircleOp.circK_rescale name+variables
@@ -932,8 +930,6 @@ CircleOp.circK_weight_zero name
 CircleOp.circ_circInv name+variables
 CircleOp.circ_eq_zero_iff_eq_circInv variables
 CircleOp.circ_iter name
-CircleOp.circ_lift name
-CircleOp.circ_lift' name
 CircleOp.commutatorLoop_not_shrinkable name
 CircleOp.comp_differenceOnDial name
 CircleOp.comp_right_cancel_nat name+variables
@@ -958,7 +954,6 @@ CircleOp.fexp_lift name
 CircleOp.fexp_sadd name
 CircleOp.fexp_tower name
 CircleOp.finalize_aggregateState_pair name
-CircleOp.foldCirc_lift name
 CircleOp.fpent name
 CircleOp.fpent_iter name
 CircleOp.fpent_lift name
@@ -976,7 +971,6 @@ CircleOp.inverse_ofSlopeNeZero_eq_div name+variables
 CircleOp.lift_inj name+variables
 CircleOp.matrixCirc_assoc name
 CircleOp.mpow name
-CircleOp.mpow_lift name
 CircleOp.msub name
 CircleOp.msub_circ name+variables
 CircleOp.msub_eq_difference_on_dial_one name+variables
@@ -1011,7 +1005,6 @@ CircleOp.wordValue_circK_eq_of_cancelEquiv name+variables
 CircleOp.wordValue_eq_of_cancelEquiv name
 CircleOp.wordValue_eq_of_edgeHomotopic name
 CircleOp.wpow name
-CircleOp.wpow_lift name
 CircleOp.wpow_neg_one name
 CliffordW.B4 name
 CliffordW.B4.anticomm name

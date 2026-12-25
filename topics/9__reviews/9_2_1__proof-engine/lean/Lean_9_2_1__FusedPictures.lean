@@ -403,8 +403,8 @@ syntax (name := liftMove) "lift" : tactic
     Uses the library's lift lemmas only. -/
 syntax (name := multaddMove) "multadd" : tactic
 @[tactic multaddMove] def evalMultadd : Tactic := fun stx => do
-  evalTactic (← `(tactic| simp only [CircleOp.circ_lift, CircleOp.circ_lift',
-      CircleOp.mpow_lift, CircleOp.circK_lift, CircleOp.wpow_lift, CircleOp.foldCirc_lift,
+  evalTactic (← `(tactic| simp only [CircleOp.slope_of_circ_equal_product_of_slopes, CircleOp.circ_add_one,
+      CircleOp.slope_of_circ_power_equal_power_of_slope, CircleOp.slope_of_circK_equal_product_of_slopes, CircleOp.slope_of_circK_power_equal_power_of_slope, CircleOp.slope_of_circ_aggregate_equal_product_of_slopes,
       CircleOp.fexp_lift, CircleOp.ftet_lift, CircleOp.sadd_lift]))
   showGoal stx "multadd"
 

@@ -94,7 +94,7 @@ there are no pair picks.
 **What the chain gives (proved, core Lean, on finite lists):** counting the picks gives **a ∘ₖ b = a + b + k·a·b**,
 complete and with no repeats (`SetsFromOperation.allTheseK_length`, `allTheseK_complete`, `allTheseK_nodup`). The
 lift **1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b)** is the grid in the picture: add a "pick nothing" to each collection, take
-the (1 + a) by (1 + b) grid, and remove the corner where nothing is picked from either (`CircleOp.circ_lift'`); dial k is
+the (1 + a) by (1 + b) grid, and remove the corner where nothing is picked from either (`CircleOp.circ_add_one`); dial k is
 dial 1 on k copies (`unitsIso`, `circK_scale`), and the one-of-each block alone is the Cartesian product
 (`product_is_dial_gap`, C117). The element a on dial k is the line y = mx + b with m = 1 + k·a and b = a (C05): a
 reading, not a further assumption.
@@ -142,7 +142,7 @@ so are the four corollaries that read 2.1 and 2.3 as physics.
 
 ### 2.1 The lift: the operation is multiplication in disguise (C01, C02 · Lean)
 
-The operation has identity 0 and is commutative and associative over commuting values (`CircleOp.circK_comm`, `circK_assoc`, `circK_zero`), and the lift 1 + k·a turns it into plain multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b) (`CircleOp.circK_lift`). Nearly everything below goes through the lift. Page: [0.1](../topics/0__trunk/).
+The operation has identity 0 and is commutative and associative over commuting values (`CircleOp.circK_comm`, `circK_assoc`, `circK_zero`), and the lift 1 + k·a turns it into plain multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b) (`CircleOp.slope_of_circK_equal_product_of_slopes`). Nearly everything below goes through the lift. Page: [0.1](../topics/0__trunk/).
 
 - **One curved dial and one flat one, up to scale, wherever k can be divided by** (C03 · Lean): `circK_weight_zero`, `circK_scale`. Page: 0.1. Over whole numbers the rescaling can't be undone and the dials differ: splitting is unique only on dials 0, 1 and 2 (`WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`, page [7.4.5](../topics/7__pure-math/7_4_5__whole-number-dial/README.md)).
 - **The wall −1/k absorbs everything** (C04 · Lean): `circK_wall`, `no_circInv_at_wall`. Page: 0.1. Heading 2.6 reads the wall as light speed.
