@@ -7,7 +7,7 @@ the six Polymath patterns). The repo has several generated files that must be co
 assumptions ledger), and forgetting one turns CI red. This runs them all in the right order.
 
     python3 tools/precheck.py           # regenerate, then the framework checks (no Lean needed)
-    python3 tools/precheck.py --lean    # also build both Lean packages and refresh their theorem lists
+    python3 tools/precheck.py --lean    # also build both Lean packages, run their unit tests and refresh their theorem lists
     python3 tools/precheck.py --check   # change nothing; fail on anything stale, like CI does
     python3 tools/precheck.py --fast    # without the framework checks: the generated files and figures (seconds)
 
@@ -50,12 +50,14 @@ def main():
     if lean:
         ok &= run("Math library build (axioms checked)", ["bash", "lean-library/build.sh"])
         ok &= run("Physics library build, on top of it (axioms checked)", ["bash", "lean-causal-composition/build.sh"])
+        ok &= run("Unit tests of the library's definitions (docs/TESTS.md)", ["lake", "test"], cwd=os.path.join(ROOT, "lean-library"))
         if ok:
             ok &= run("Theorem lists (both packages)", [PY, "tools/theorem_lists.py"] + (["--check", "--built"] if check else []))
             ok &= run("Assumptions ledger", [PY, "tools/assumptions.py"] + flag)
     elif check:
         ok &= run("Theorem list pages (THEOREMS.md) match theorems.tsv and the doc comments",
                   [PY, "tools/theorem_lists.py", "--check"])
+    ok &= run("Unit tests of the repo's tools (docs/TESTS.md)", [PY, "-m", "unittest", "discover", "-s", "tools/tests"])
     ok &= run("Tree codes", [PY, "tools/tree.py"])
     ok &= run("The mathematics never rests on the physics (MATH-AND-PHYSICS.md)", [PY, "tools/sides.py"] + flag)
     ok &= run("Claims table (CLAIMS.md, headlines.csv)", [PY, "tools/claims.py"] + flag)

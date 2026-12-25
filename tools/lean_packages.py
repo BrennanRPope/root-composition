@@ -17,6 +17,10 @@ PACKAGES = {
 ROOTS = [root for _, root in PACKAGES.values()]
 FOLDERS = [folder for folder, _ in PACKAGES.values()]
 SIDES = os.path.join(ROOT, "docs", "sides.tsv")
+# A line of imports, in every way Lean lets one be written: `import A`, `public import A`, `meta import A`, `import all A`,
+# `import A import B`.
+IMPORT_LINE = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s.*", re.M)
+IMPORTED = re.compile(r"\bimport\s+(?:all\s+)?([\w.]+)")
 
 
 def folder(side):
@@ -35,6 +39,11 @@ def lean_files(side=None):
         for dirpath, _, files in os.walk(sources(s)):
             out += [os.path.relpath(os.path.join(dirpath, f), ROOT) for f in files if f.endswith(".lean")]
     return sorted(out)
+
+
+def imports(text):
+    """The modules that a Lean file's source imports."""
+    return [m for line in IMPORT_LINE.findall(text) for m in IMPORTED.findall(line.split("--")[0])]
 
 
 def lean_path():

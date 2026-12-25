@@ -61,8 +61,9 @@ runs on its own, outside the author's session, would close that gap and could se
 
 ## What the reviewer checks
 
-CI already rebuilds the proofs and fails on `sorry`, new axioms, choice, real numbers in the language, a stale list
-or an oversized figure ([CI-COVERAGE.md](CI-COVERAGE.md)). Don't repeat that work. Read for what CI can't see.
+CI already rebuilds the proofs and fails on `sorry`, new axioms, choice, real numbers in the language, a theorem
+that repeats an earlier one, a stale list or an oversized figure ([CI-COVERAGE.md](CI-COVERAGE.md)). Don't repeat that
+work. Read for what CI can't see.
 
 1. **The statement says what the page claims.** Open each Lean theorem the change names and compare it with the sentence:
    same hypotheses, same generality, no named input doing the hard step unsaid
@@ -79,10 +80,12 @@ or an oversized figure ([CI-COVERAGE.md](CI-COVERAGE.md)). Don't repeat that wor
 7. **Names** are precise, standard and not taken ([NAMING-COLLISIONS.md](NAMING-COLLISIONS.md)), and carry no person's
    name where a descriptive one exists.
 8. **Checks test the claim.** A check could fail if the claim were wrong, and compares with something other than itself.
-9. **The page reads for an outside contributor** ([DECISIONS.md](DECISIONS.md)): no quotes, session notes or counts that
-   go stale; links and pictures match the text.
-10. **`VERSION` is unchanged,** unless the maintainer is making a release.
-11. **The rules guard themselves.** A change to `.github/workflows/`, to a check or its list of exceptions, or to this page
+9. **Tests came along.** If a definition or a tool changed, a test changed with it, and its expected value was worked out by
+   hand ([TESTS.md](TESTS.md)).
+10. **The page reads for an outside contributor** ([DECISIONS.md](DECISIONS.md)): no quotes, session notes or counts that
+    go stale; links and pictures match the text.
+11. **`VERSION` is unchanged,** unless the maintainer is making a release.
+12. **The rules guard themselves.** A change to `.github/workflows/`, to a check or its list of exceptions, or to this page
     says so in the pull request, and doesn't loosen a check or touch the `Fable review` mark unannounced.
 
 ## How a finding is written

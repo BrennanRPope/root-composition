@@ -230,38 +230,113 @@ elab "#check_choice_free " root:ident : command => do
 
 
 /-
-  Identical statements (one proof per fact; turned on Dec 17, 2026). Lists every group of theorems whose statements are
-  exactly the same term, as a warning only: it fails nothing and deletes nothing. The first library named is the one
-  checked; the others are compared with it, so a physics theorem that repeats a math one shows up too. The full list goes to
-  build/identical-statements.tsv. Only exact matches are caught: two statements that differ by a renamed variable
-  order or an unfolded definition are not. See docs/LINTERS.md.
+  No repeated facts (one proof per fact; decided Dec 14, 2026, checked since Dec 25, 2026). A theorem repeats an earlier one
+  when it says the same thing: its whole statement is the earlier statement with its variables renamed or put in another
+  order. The check looks in two places: at every library theorem that a proof cites, and at theorems whose statements are
+  exactly the same term. A special case is not a repeat: a variable fixed (dial 2 where the earlier fact has any dial), or two
+  variables made one. Neither is the same equation turned round. The same sentence with only more asked of it, a hypothesis
+  added or a narrower kind of number (any field where the earlier fact has any ring), is a repeat: the earlier fact can be
+  cited just as it is.
+
+  The first library named is the one checked; the others are compared with it, so a physics theorem that repeats a math one
+  is caught too. The build fails on a repeat, unless it is one of the older ones listed in the package's
+  tools/repeated_facts_known.txt. That list only shrinks: a name on it that no longer repeats anything fails too. Two proofs
+  of one fact that neither cite each other nor have exactly the same term as statement are not caught. See docs/LINTERS.md.
 -/
-elab "#check_identical_statements " roots:ident+ : command => do
+
+/-- Whether the theorem S, on its own, already says what the theorem T says: S's statement, with T's own variables put in for
+    S's, one for one, is T's statement, and T has every hypothesis that S asks for. Abbreviations are
+    unfolded, other definitions are not. -/
+def saysTheSame (S T : Name) : MetaM Bool := Meta.withReducible do
+  let s ← getConstInfo S
+  let t ← getConstInfo T
+  Meta.forallTelescopeReducing t.type fun vars goal => do
+    let (holes, kinds, says) ← Meta.forallMetaTelescopeReducing
+      (s.instantiateTypeLevelParams (← Meta.mkFreshLevelMVars s.levelParams.length))
+    unless ← Meta.isDefEq says goal do return false
+    let mut variables : List Expr := []
+    let mut hypotheses : List Expr := []
+    for hole in holes, kind in kinds do
+      if kind.isInstImplicit then continue
+      if ← Meta.isProof hole then hypotheses := hole :: hypotheses else variables := hole :: variables
+    -- each variable of S has to be one of T's own, and no two of them the same one, or T is a special case
+    let renamed : MetaM Bool := do
+      let values ← variables.mapM fun v => return (← instantiateMVars v).eta
+      return values.all (·.isFVar) && values.eraseDups.length == values.length
+    -- T has every hypothesis of S. Matching one can settle a variable that only the hypotheses mention, so every way is tried
+    let rec granted : List Expr → MetaM Bool
+      | [] => renamed
+      | h :: rest => do
+        let wanted ← instantiateMVars (← Meta.inferType h)
+        vars.anyM fun v => do
+          let before ← saveState
+          if ← Meta.isDefEq (← Meta.inferType v) wanted <&&> granted rest then return true
+          before.restore; return false
+    granted hypotheses.reverse
+
+elab "#check_no_repeated_facts " roots:ident+ : command => do
   let roots := roots.map (·.getId)
   let env ← getEnv
-  let own := roots[0]!
+  -- every theorem with a source line: its module and its line
+  let mut place : Std.HashMap Name (Nat × Nat) := {}
+  let mut mine : Array Name := #[]
   let mut byStatement : Std.HashMap Expr (Array Name) := {}
-  let mut mine : NameSet := {}
   for h : i in [0:env.header.moduleNames.size] do
     let mod := env.header.moduleNames[i]
     unless roots.any (·.isPrefixOf mod) do continue
+    let own := roots[0]!.isPrefixOf mod
     for n in env.header.moduleData[i]!.constNames do
-      let some ci := env.find? n | continue
-      unless ci matches ConstantInfo.thmInfo _ do continue
-      if n.isInternalDetail then continue
-      let some _ ← liftCoreM (findDeclarationRanges? n) | continue
-      if own.isPrefixOf mod then mine := mine.insert n
-      byStatement := byStatement.insert ci.type ((byStatement.getD ci.type #[]).push n)
-  let groups := (byStatement.toList.filterMap fun (_, ns) =>
-    if ns.size > 1 && ns.any mine.contains then some ((ns.qsort Name.lt).toList.map toString) else none).toArray.qsort
-      (fun a b => a.head! < b.head!)
+      let some (.thmInfo t) := env.find? n | continue
+      if ((privateToUserName? n).getD n).isInternalDetail then continue
+      let some r ← liftCoreM (findDeclarationRanges? n) | continue
+      place := place.insert n (i, r.range.pos.line)
+      byStatement := byStatement.insert t.type ((byStatement.getD t.type #[]).push n)
+      if own then mine := mine.push n
+  -- what a module reaches through its imports
+  let imported (i : Nat) : Std.HashSet Name := Id.run do
+    let mut seen : Std.HashSet Name := {}
+    let mut next := #[i]
+    while h : next.size > 0 do
+      let j := next.back
+      next := next.pop
+      for m in env.header.moduleData[j]!.imports do
+        unless seen.contains m.module || !roots.any (·.isPrefixOf m.module) do
+          seen := seen.insert m.module
+          if let some j := env.getModuleIdx? m.module then next := next.push j
+    return seen
+  -- The first of several theorems with the same statement: the one that no other comes before, in another package, in an
+  -- imported file or higher up in the same one. Files that don't import each other go by name, not by the order they load in.
+  let firstOf (same : Array Name) : Option Name := do
+    let placed := same.filterMap fun n => place[n]?.map fun (i, line) => (n, i, line, env.header.moduleNames[i]!)
+    let earliest := placed.filter fun (_, i, line, m) =>
+      let reached := imported i
+      !placed.any fun (_, j, line', m') => reached.contains m' || (i == j && line' < line)
+        || (roots[0]!.isPrefixOf m && !roots[0]!.isPrefixOf m')
+    let (n, _) ← (earliest.qsort fun (_, _, _, a) (_, _, _, b) => a.lt b)[0]?
+    return n
+  let mut repeats : Array (String × Name) := #[]
+  for n in mine do
+    let some (.thmInfo t) := env.find? n | continue
+    let same := byStatement.getD t.type #[]
+    let mut first := if same.size > 1 then (firstOf same).filter (· != n) else none
+    if first.isNone then
+      for s in t.value.getUsedConstants do
+        if s != n && place.contains s then
+          if ← liftTermElabM (saysTheSame s n) then first := some s; break
+    if let some s := first then repeats := repeats.push (toString n, s)
+  let sorted := repeats.qsort (·.1 < ·.1)
   IO.FS.createDirAll "build"
-  IO.FS.writeFile "build/identical-statements.tsv"
-    (String.join (groups.toList.map fun g => "\t".intercalate g ++ "\n"))
-  if groups.isEmpty then
-    logInfo m!"No two theorems have the same statement."
-  else
-    logWarning m!"{groups.size} groups of theorems have exactly the same statement ({groups.foldl (· + ·.length) 0} theorems; list in build/identical-statements.tsv). Report only: nothing is deleted without the maintainer's approval."
+  IO.FS.writeFile "build/repeated-facts.tsv" (String.join (sorted.toList.map fun (n, s) => s!"{n}\t{s}\n"))
+  let known := ((← IO.FS.readFile "tools/repeated_facts_known.txt").splitOn "\n").map (·.trimAscii.toString)
+    |>.filter fun l => !l.isEmpty && !l.startsWith "#"
+  let new := sorted.filter fun (n, _) => !known.contains n
+  let gone := known.filter fun n => !sorted.any (·.1 == n)
+  let withModule (n : Name) : String := s!"{(privateToUserName? n).getD n} ({(env.getModuleIdxFor? n).elim "" fun i => toString env.header.moduleNames[i]!})"
+  unless new.isEmpty do
+    throwError m!"{new.size} theorems say what an earlier one already says. Drop each one and cite the earlier fact in its place (one proof per fact; docs/LINTERS.md):\n{"\n".intercalate (new.toList.map fun (n, s) => s!"  {n} repeats {withModule s}")}"
+  unless gone.isEmpty do
+    throwError m!"no longer repeats, so take them off tools/repeated_facts_known.txt: {gone}"
+  logInfo m!"Repeated facts: no new one ({known.length} older ones still listed in tools/repeated_facts_known.txt)."
 
 
 /-
