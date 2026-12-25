@@ -634,6 +634,7 @@ lambda
 land
 lands
 laps
+larger
 last
 later
 lattice
@@ -722,6 +723,7 @@ met
 metric
 middle
 midpoint
+midpoints
 min
 minimal
 minimum
@@ -746,6 +748,7 @@ monomial
 monotone
 more
 most
+motion
 move
 moved
 moves
@@ -1087,6 +1090,7 @@ slopes
 slot
 slowest
 small
+smaller
 smooth
 soliton
 solve

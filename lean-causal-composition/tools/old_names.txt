@@ -999,6 +999,11 @@ HandsOnALine.unstep name
 HeightNotArc.LopsidedLog name
 HiddenOrderForcesAdding.adds_iff_carries_dial_zero name
 HiddenOrderForcesAdding.line_adds_iff name
+HiddenOrderGivesThePull.FeelsLeft name
+HiddenOrderGivesThePull.coasting_gives_midpoints name
+HiddenOrderGivesThePull.larger_clock_hides name
+HiddenOrderGivesThePull.odd_or_even_hides name
+HiddenOrderGivesThePull.same_step_sends_no_signal name
 HoloGluing.conformal name
 HoloGluing.denom name
 HoloGluing.gluing_cleared name
