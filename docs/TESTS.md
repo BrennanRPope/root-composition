@@ -26,6 +26,7 @@ theorem lists.
 | a definition in the math library, `lean-library/FusedAlgebra/…/Lean_<code>__<Name>.lean` | `lean-library/FusedAlgebraTest/Lean_<code>__<Name>.lean`, the same file name |
 | a definition in the physics library | the same, in `lean-causal-composition/CausalCompositionTest/`. The first such test adds the folder, with the two settings that `lean-library/lakefile.toml` has for tests, and a step in `ci.yml` |
 | a build check in `lean-library/LibraryChecks.lean` | `lean-library/FusedAlgebraTest/LibraryChecks.lean`, on small theorems made up for the test |
+| a whole check command, with the list of known cases it reads | the same folder, on a small library written to a temporary folder: `LibraryChecksRepeatedFacts.lean` is the pattern |
 | a tool, `tools/<name>.py` | `tools/tests/test_<name>.py` |
 | how a move is called | not here: its one example in `Lean_9_2_5__MoveExamples.lean` |
 | a number or a picture on a page | not here: the page's own check script ([CI-COVERAGE.md](CI-COVERAGE.md)) |
