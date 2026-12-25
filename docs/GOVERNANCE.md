@@ -30,7 +30,7 @@ the pull request itself.
 
 ## Versions and the changelog
 
-- A version changes only when `VERSION` is bumped, never with each commit. Pull requests don't change it.
+- A version changes only when `VERSION` is bumped, never with each commit. A pull request changes it only when the maintainer is making a release.
 - Each release adds a `## vX.Y.Z` section to [CHANGELOG.md](../CHANGELOG.md), and the release workflow tags it and
   publishes it; Zenodo archives each release under its own DOI, listed in the changelog's version history.
 - Releases are minor bumps (0.1.0, 0.2.0, …) until 1.0. There are no patch releases.

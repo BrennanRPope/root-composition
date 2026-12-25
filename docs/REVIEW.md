@@ -43,18 +43,20 @@ Any Claude Code session with access to the repository can run one:
    the pull request's own summary and any opinion of the change.
 2. It returns one JSON object: `commit_id` (the head it read), `event` set to `COMMENT`, `body`, and `comments`, one per
    finding, each with `path`, `line`, `side` set to `RIGHT`, and `body`. The first line of `body` is exactly
-   `Fable review: approve` or `Fable review: changes asked`. The second is
-   `Read by ` and the model identifier the reviewer's own session states; the mark is refused unless it names a Fable
-   model. GitHub refuses a comment on a line outside the diff, so a finding there goes in `body` with its `path:line`.
+   `Fable review: approve` or `Fable review: changes asked`. The second is exactly `Read by` and the model identifier
+   the reviewer's own session states, in lower case with nothing after it, such as `Read by claude-fable-5-2`. The mark
+   is refused unless it names a Fable model. GitHub refuses a comment on a line outside the diff, so a finding there
+   goes in `body` with its `path:line`.
 3. Post it as it came: `gh api -X POST repos/OWNER/REPO/pulls/N/reviews --input review.json`.
 
 [`fable-review.yml`](../.github/workflows/fable-review.yml) then sets the mark on the commit that was read. It listens
-only to reviews from the maintainer's account, because anyone can review a public pull request. GitHub gives
-a pull request from a fork read-only rights, so its mark can't be set; the maintainer first copies it to a branch here.
+only to reviews from the maintainer's account, because anyone can review a public pull request. GitHub gives a pull
+request from a fork read-only rights, so its mark can't be set; the maintainer first copies it to a branch here. A
+branch that conflicts with main gets no mark until the conflict is resolved.
 
 **What the mark does and doesn't show.** It shows that a review was posted for exactly this commit. It rests on the
-session that ran the review being honest about who read it, because the same account opens and reviews. A
-pull request that edits a workflow could also set the mark itself, which is why the checklist has an item for that. A reviewer that
+session that ran the review being honest about who read it, because the same account opens and reviews. A pull request
+that edits a workflow could also set the mark itself, which is why the checklist has an item for that. A reviewer that
 runs on its own, outside the author's session, would close that gap and could set the same mark.
 
 ## What the reviewer checks
