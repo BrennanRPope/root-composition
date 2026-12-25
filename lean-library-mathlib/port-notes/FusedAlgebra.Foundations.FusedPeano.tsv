@@ -32,9 +32,9 @@ FusedPeano.add_comm'	mathlib	add_comm
 FusedPeano.succ_add'	mathlib	add_right_comm	`succ x + y = succ (x + y)` is `add_right_comm x 1 y` after `succ_eq_add_one`
 FusedPeano.add_assoc'	mathlib	add_assoc	
 FusedPeano.add_right_cancel'	ported	CircFound.FusedPeano.add_right_cancel	restored Nov 25: proved for every model via ringEquivNat; add_left_cancel and an IsCancelAdd N instance added, so mathlib's add_right_cancel now applies too
-FusedPeano.madd_is	dropped	CircFound.FusedPeano.circ_eq	existence lemma used only to define `mul` by choice; the witness is `x * y`
-FusedPeano.mul	ported	CircFound.FusedPeano.instCommSemiring	`*` of the CommSemiring instance instead of a choice from `circ_is`; the defining property is `circ_eq`
-FusedPeano.madd_eq'	ported	CircFound.FusedPeano.circ_eq	renamed; `circ x y = x + y + x * y`
+FusedPeano.madd_is	dropped	CircFound.FusedPeano.circ_eq_add_add_mul	existence lemma used only to define `mul` by choice; the witness is `x * y`
+FusedPeano.mul	ported	CircFound.FusedPeano.instCommSemiring	`*` of the CommSemiring instance instead of a choice from `circ_is`; the defining property is `circ_eq_add_add_mul`
+FusedPeano.madd_eq'	ported	CircFound.FusedPeano.circ_eq_add_add_mul	renamed; `circ x y = x + y + x * y`
 FusedPeano.mul_zero'	mathlib	MulZeroClass.mul_zero	with `zero_eq`
 FusedPeano.mul_succ'	mathlib	mul_add_one	after `succ_eq_add_one`
 FusedPeano.toN	ported	CircFound.FusedPeano.toN	

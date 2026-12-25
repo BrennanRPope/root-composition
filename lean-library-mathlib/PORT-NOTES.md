@@ -243,7 +243,7 @@ where mathlib supplies a classical theorem the docstring and table say so.
 
 Porters left these in topic files because the core was frozen during the port:
 
-- a noncommutative weighted circle operation (`LinearAlgebraCirc.circSmul`) and the one-field type
+- a noncommutative weighted circle operation (`LinearAlgebraCirc.algCircK`) and the one-field type
   `AbstractAlgebra.Weighted k` with its `CommMonoid` instance (`Weighted 1` is
   `PreQuasiregular`);
 - `wpow k 0 n = 0`, `circK_neg_div`, `foldCirc_add_one`, `add_le_circ`,

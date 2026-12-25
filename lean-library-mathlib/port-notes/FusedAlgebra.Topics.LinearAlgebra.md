@@ -4,12 +4,12 @@
   `Matrix`. Size-independent results (`shifted_det_hom`, `transpose_one_add_smul_mul`,
   `circ_inv_sub_one`, `msubM_circ`, `fl_*`) are stated for `Matrix n n R`, so each 2×2 / 3×3
   pair of originals maps to one theorem.
-- `circSmul` is defined once, for any algebra over a commutative semiring. `CircleOp.circK` in
+- `algCircK` is defined once, for any algebra over a commutative semiring. `CircleOp.circK` in
   `Basic.lean` needs a commutative semiring, so it cannot be used for matrices;
-  `circSmul_eq_circK` links the two. A noncommutative `circK` in `Basic.lean` would make `circSmul`
+  `algCircK_eq_circK` links the two. A noncommutative `circK` in `Basic.lean` would make `algCircK`
   redundant.
-- New, not in the original: `circSmul_one`, `circSmul_eq_circK`, `det_one_add_circ`,
-  `det_one_add_smul_circSmul`, `det_one_add_of_isUpperTriangular` (any-size form of
+- New, not in the original: `algCircK_one`, `algCircK_eq_circK`, `det_one_add_circ`,
+  `det_one_add_smul_algCircK`, `det_one_add_of_isUpperTriangular` (any-size form of
   `triangular_eigen`), `det_one_add_smul_eq_dialTwo`, `det_one_add_smul_eq_dialThree`,
   `transpose_skew`.
 - The dial invariant is only defined for sizes 2 and 3 (`dialTwo`, `dialThree`). For any size it

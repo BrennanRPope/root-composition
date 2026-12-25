@@ -13,7 +13,7 @@ whatever does not depend on the size is stated for `Matrix n n R` or for any alg
 
 ## Main definitions
 
-* `circSmul k x y = x + y + k • (x * y)`: the weighted circle operation in an `R`-algebra (for
+* `algCircK k x y = x + y + k • (x * y)`: the weighted circle operation in an `R`-algebra (for
   matrices, `A + B + k • (A * B)`). In a commutative ring this is `CircleOp.circK`.
 * `dialTwo k A = trace A + k * det A` and `dialThree k A = trace A + k * e2 A + k ^ 2 * det A`:
   the dial invariant, with `det (1 + k • A) = 1 + k * dial k A`. Here `e2` is the sum of the three
@@ -26,15 +26,15 @@ whatever does not depend on the size is stated for `Matrix n n R` or for any alg
 
 ## Main results
 
-* `one_add_smul_circSmul`: the weighted lift `1 + k • circSmul k x y = (1 + k • x) * (1 + k • y)`.
+* `one_add_smul_algCircK`: the weighted lift `1 + k • algCircK k x y = (1 + k • x) * (1 + k • y)`.
 * `shifted_det_hom`: `det (1 + (A ✳ B)) - 1 = (det (1 + A) - 1) ✳ (det (1 + B) - 1)`.
 * `det_one_add_smul_fin_two`, `det_one_add_smul_fin_three`: `det (1 + k • A)` by layers.
-* `dialTwo_circSmul`, `dialThree_circSmul`: the dial homomorphism; `k = 0` is "trace is additive",
+* `dialTwo_algCircK`, `dialThree_algCircK`: the dial homomorphism; `k = 0` is "trace is additive",
   `k = 1` is "`det (1 + A)` is multiplicative".
 * `det_one_add_of_isUpperTriangular`: for a triangular matrix `det (1 + A) = ∏ i, (1 + A i i)`,
   so the shifted determinant is the circle operation of the eigenvalues (`triangular_eigen`).
 * `coupling_sets_weight`: the off-diagonal entries of a 2×2 matrix set the weight.
-* `transpose_one_add_smul_mul`: `(1 + k • X)ᵀ * (1 + k • X) = 1 + k • circSmul k Xᵀ X`.
+* `transpose_one_add_smul_mul`: `(1 + k • X)ᵀ * (1 + k • X) = 1 + k • algCircK k Xᵀ X`.
 * `circ_inv_sub_one`, `msubM_circ`: the way back, off the wall `IsUnit (1 + A).det`.
 * `cayley_eq`, `cayley_eq_one_add_msubM`: the Cayley transform is `1 + msubM Sᵀ S`.
 * `fl_sadd`, `fl_circ`, `mono_circ`, `mono_compose`: fused-linear and monomial maps.
@@ -59,27 +59,27 @@ variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
 /-- The weighted circle operation in an `R`-algebra: `x + y + k • (x * y)`. For matrices this is
 `A + B + k • (A * B)`. -/
-def circSmul (k : R) (x y : A) : A := x + y + k • (x * y)
+def algCircK (k : R) (x y : A) : A := x + y + k • (x * y)
 
-theorem circSmul_def (k : R) (x y : A) : circSmul k x y = x + y + k • (x * y) := rfl
+theorem algCircK_def (k : R) (x y : A) : algCircK k x y = x + y + k • (x * y) := rfl
 
-/-- The weighted lift: `1 + k • circSmul k x y = (1 + k • x) * (1 + k • y)`. -/
-theorem one_add_smul_circSmul (k : R) (x y : A) :
-    1 + k • circSmul k x y = (1 + k • x) * (1 + k • y) := by
-  simp only [circSmul, smul_add, mul_add, add_mul, one_mul, mul_one, smul_mul_smul_comm, smul_smul]
+/-- The weighted lift: `1 + k • algCircK k x y = (1 + k • x) * (1 + k • y)`. -/
+theorem one_add_smul_algCircK (k : R) (x y : A) :
+    1 + k • algCircK k x y = (1 + k • x) * (1 + k • y) := by
+  simp only [algCircK, smul_add, mul_add, add_mul, one_mul, mul_one, smul_mul_smul_comm, smul_smul]
   abel
 
 /-- At weight `0` the corner is gone: plain addition. -/
 @[simp]
-theorem circSmul_zero_weight (x y : A) : circSmul (0 : R) x y = x + y := by simp [circSmul]
+theorem algCircK_zero_weight (x y : A) : algCircK (0 : R) x y = x + y := by simp [algCircK]
 
 /-- At weight `1`: the plain circle operation. -/
 @[simp]
-theorem circSmul_one (x y : A) : circSmul (1 : R) x y = x ✳ y := by simp [circSmul, circ]
+theorem algCircK_one (x y : A) : algCircK (1 : R) x y = x ✳ y := by simp [algCircK, circ]
 
-/-- In a commutative semiring, `circSmul` is the weighted circle operation `CircleOp.circK`. -/
-theorem circSmul_eq_circK (k a b : R) : circSmul k a b = circK k a b := by
-  simp [circSmul, circK, mul_assoc]
+/-- In a commutative semiring, `algCircK` is the weighted circle operation `CircleOp.circK`. -/
+theorem algCircK_eq_circK (k a b : R) : algCircK k a b = circK k a b := by
+  simp [algCircK, circK, mul_assoc]
 
 end Algebra
 
@@ -101,20 +101,20 @@ theorem shifted_det_hom (A B : Matrix n n R) :
   rw [det_one_add_circ, circ_eq_mul_sub_one]; ring
 
 /-- `det (1 + k • ·)` turns the weighted matrix circle operation into multiplication. -/
-theorem det_one_add_smul_circSmul (k : R) (A B : Matrix n n R) :
-    det (1 + k • circSmul k A B) = det (1 + k • A) * det (1 + k • B) := by
-  rw [one_add_smul_circSmul, det_mul]
+theorem det_one_add_smul_algCircK (k : R) (A B : Matrix n n R) :
+    det (1 + k • algCircK k A B) = det (1 + k • A) * det (1 + k • B) := by
+  rw [one_add_smul_algCircK, det_mul]
 
-/-- Rotations: `1 + k • X` is orthogonal exactly when `circSmul k Xᵀ X = 0`, because
-`(1 + k • X)ᵀ * (1 + k • X) = 1 + k • circSmul k Xᵀ X`. -/
+/-- Rotations: `1 + k • X` is orthogonal exactly when `algCircK k Xᵀ X = 0`, because
+`(1 + k • X)ᵀ * (1 + k • X) = 1 + k • algCircK k Xᵀ X`. -/
 theorem transpose_one_add_smul_mul (k : R) (X : Matrix n n R) :
-    (1 + k • X)ᵀ * (1 + k • X) = 1 + k • circSmul k Xᵀ X := by
-  rw [one_add_smul_circSmul, transpose_add, transpose_one, transpose_smul]
+    (1 + k • X)ᵀ * (1 + k • X) = 1 + k • algCircK k Xᵀ X := by
+  rw [one_add_smul_algCircK, transpose_add, transpose_one, transpose_smul]
 
 /-- At `k = 0` the rotation condition drops its corner and becomes the skew condition
 `Xᵀ + X = 0` (the Lie algebra). -/
-theorem circSmul_zero_transpose (X : Matrix n n R) : circSmul (0 : R) Xᵀ X = Xᵀ + X :=
-  circSmul_zero_weight _ _
+theorem algCircK_zero_transpose (X : Matrix n n R) : algCircK (0 : R) Xᵀ X = Xᵀ + X :=
+  algCircK_zero_weight _ _
 
 /-- For a triangular matrix, `det (1 + A)` is the product of the lifted diagonal entries. -/
 theorem det_one_add_of_isUpperTriangular [LinearOrder n] {A : Matrix n n R}
@@ -160,9 +160,9 @@ theorem det_one_add_smul_eq_dialTwo (k : R) (A : Matrix (Fin 2) (Fin 2) R) :
   rw [det_one_add_smul_fin_two, dialTwo]; ring
 
 /-- The dial homomorphism, for every weight `k` at once. -/
-theorem dialTwo_circSmul (k : R) (A B : Matrix (Fin 2) (Fin 2) R) :
-    dialTwo k (circSmul k A B) = circK k (dialTwo k A) (dialTwo k B) := by
-  simp [dialTwo, circSmul, circK, det_fin_two, trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two];
+theorem dialTwo_algCircK (k : R) (A B : Matrix (Fin 2) (Fin 2) R) :
+    dialTwo k (algCircK k A B) = circK k (dialTwo k A) (dialTwo k B) := by
+  simp [dialTwo, algCircK, circK, det_fin_two, trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two];
   ring
 
 /-- `det (1 + M) - 1 = circK w m₁₁ m₂₂` whenever `m₁₂ * m₂₁ = (1 - w) * m₁₁ * m₂₂`: the
@@ -193,9 +193,9 @@ theorem circ_not_comm :
   have h1 := congrFun (congrFun h 0) 0
   simp [circ] at h1
 
-/-- For `X = !![x, -y; y, x]`, `circSmul k Xᵀ X` is `(2 * x + k * (x ^ 2 + y ^ 2)) • 1`. -/
+/-- For `X = !![x, -y; y, x]`, `algCircK k Xᵀ X` is `(2 * x + k * (x ^ 2 + y ^ 2)) • 1`. -/
 theorem rotation_condition (k x y : R) :
-    circSmul k !![x, -y; y, x]ᵀ !![x, -y; y, x] =
+    algCircK k !![x, -y; y, x]ᵀ !![x, -y; y, x] =
       !![2 * x + k * (x ^ 2 + y ^ 2), 0; 0, 2 * x + k * (x ^ 2 + y ^ 2)] := by
   have e : !![x, -y; y, x]ᵀ = !![x, y; -y, x] := by
     ext i j
@@ -203,7 +203,7 @@ theorem rotation_condition (k x y : R) :
     fin_cases i <;> fin_cases j <;> rfl
   rw [e]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [circSmul] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [algCircK] <;> ring
 
 /-- The 2×2 skew matrix `!![0, -s; s, 0]`. -/
 def skew (s : R) : Matrix (Fin 2) (Fin 2) R := !![0, -s; s, 0]
@@ -269,9 +269,9 @@ theorem triangular_eigen (A : Matrix (Fin 3) (Fin 3) R) (h10 : A 1 0 = 0) (h20 :
 
 /-- The 3×3 dial homomorphism for every weight `k`: `k = 0` is trace additivity, `k = 1` is
 `det (1 + A)` multiplicative. -/
-theorem dialThree_circSmul (k : R) (A B : Matrix (Fin 3) (Fin 3) R) :
-    dialThree k (circSmul k A B) = circK k (dialThree k A) (dialThree k B) := by
-  simp [dialThree, circSmul, circK, e2, det_fin_three, trace_fin_three, Matrix.mul_apply,
+theorem dialThree_algCircK (k : R) (A B : Matrix (Fin 3) (Fin 3) R) :
+    dialThree k (algCircK k A B) = circK k (dialThree k A) (dialThree k B) := by
+  simp [dialThree, algCircK, circK, e2, det_fin_three, trace_fin_three, Matrix.mul_apply,
     Fin.sum_univ_three]
   ring
 

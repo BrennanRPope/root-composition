@@ -11,9 +11,9 @@ import Mathlib.Tactic.FieldSimp
 Where the Frey model has multiplicative reduction and `a₄` reduces to `0` (that is, at the
 primes dividing `AB`), the reduced curve is our nodal cubic `Y² + XY = X³ + a₂X²` with its node
 at the origin. Its two tangent slopes are the roots of `T² + T - a₂`, and our port's
-`node_chord_multAdd` shows that, once those slopes are in the residue field, the chord law of the
-node is the circle operation `x ∘₁ y = x + y + xy` (called mult-add in the port's names): the
-multiplicative group in shifted coordinates.
+`node_chord_circ` shows that, once those slopes are in the residue field, the chord law of the
+node is the circle operation `x ∘₁ y = x + y + xy`: the multiplicative group in shifted
+coordinates.
 
 Mathlib's `HasSplitMultiplicativeReduction` asks that a certain quadratic built from the minimal
 model split over the residue field. For the Frey model that quadratic is `c₄ · (T² + T - a₂)`,

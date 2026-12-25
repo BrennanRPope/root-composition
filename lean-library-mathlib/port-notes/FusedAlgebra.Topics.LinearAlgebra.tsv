@@ -13,18 +13,18 @@ M2.transpose	mathlib	Matrix.transpose	Aᵀ
 M2.tr	mathlib	Matrix.trace	Matrix.trace_fin_two
 M2.det	mathlib	Matrix.det	Matrix.det_fin_two
 M2.madd	mathlib	CircleOp.circ	A ✳ B on the semiring Matrix n n R
-M2.wmadd	ported	LinearAlgebraCirc.circSmul	one definition for any R-algebra: x + y + k • (x * y)
+M2.wmadd	ported	LinearAlgebraCirc.algCircK	one definition for any R-algebra: x + y + k • (x * y)
 M2.Dk	ported	LinearAlgebraCirc.dialTwo	renamed
 M2.lift	mathlib	CircleOp.one_add_circ	holds in any semiring, so for matrices of any size
-M2.wlift	ported	LinearAlgebraCirc.one_add_smul_circSmul	renamed; any algebra over a commutative semiring
+M2.wlift	ported	LinearAlgebraCirc.one_add_smul_algCircK	renamed; any algebra over a commutative semiring
 M2.madd_assoc	mathlib	CircleOp.circ_assoc	Basic.lean, any non-unital semiring
 M2.madd_zero	mathlib	CircleOp.circ_zero	
 M2.zero_madd	mathlib	CircleOp.zero_circ	
-M2.wmadd_zero_weight	ported	LinearAlgebraCirc.circSmul_zero_weight	any algebra
+M2.wmadd_zero_weight	ported	LinearAlgebraCirc.algCircK_zero_weight	any algebra
 M2.det_one_add_smul	ported	LinearAlgebraCirc.det_one_add_smul_fin_two	renamed; k * k written k ^ 2; see also LinearAlgebraCirc.det_one_add_smul_eq_dialTwo
 M2.det_mul	mathlib	Matrix.det_mul	
 M2.tr_add	mathlib	Matrix.trace_add	
-M2.Dk_hom	ported	LinearAlgebraCirc.dialTwo_circSmul	renamed
+M2.Dk_hom	ported	LinearAlgebraCirc.dialTwo_algCircK	renamed
 M2.shifted_det_hom	ported	LinearAlgebraCirc.shifted_det_hom	generalised to Matrix n n R for any finite n; see also LinearAlgebraCirc.det_one_add_circ
 M2.coupling_sets_weight	ported	LinearAlgebraCirc.coupling_sets_weight	
 M2.diagonal_is_multAdd	ported	LinearAlgebraCirc.diagonal_is_circ	
@@ -32,7 +32,7 @@ M2.rank_one_is_add	ported	LinearAlgebraCirc.rank_one_is_add	hypothesis m.b * m.c
 M2.madd_not_comm	ported	LinearAlgebraCirc.circ_not_comm	renamed
 M2.orth_lift	ported	LinearAlgebraCirc.transpose_one_add_smul_mul	renamed; any finite n
 M2.rotation_condition	ported	LinearAlgebraCirc.rotation_condition	x * x written x ^ 2
-M2.rotation_condition_flat	ported	LinearAlgebraCirc.circSmul_zero_transpose	renamed; any finite n
+M2.rotation_condition_flat	ported	LinearAlgebraCirc.algCircK_zero_transpose	renamed; any finite n
 M3.one	mathlib	One (Matrix n n R)	
 M3.zero	mathlib	Zero (Matrix n n R)	
 M3.add	mathlib	Matrix.add	
@@ -43,10 +43,10 @@ M3.tr	mathlib	Matrix.trace	Matrix.trace_fin_three
 M3.e2	ported	LinearAlgebraCirc.e2	on Matrix (Fin 3) (Fin 3) R; mathlib has no named second elementary invariant
 M3.det	mathlib	Matrix.det	Matrix.det_fin_three
 M3.madd	mathlib	CircleOp.circ	
-M3.wmadd	ported	LinearAlgebraCirc.circSmul	same definition as the 2×2 case
+M3.wmadd	ported	LinearAlgebraCirc.algCircK	same definition as the 2×2 case
 M3.Dk	ported	LinearAlgebraCirc.dialThree	renamed
 M3.lift	mathlib	CircleOp.one_add_circ	
-M3.wlift	ported	LinearAlgebraCirc.one_add_smul_circSmul	same theorem as the 2×2 case
+M3.wlift	ported	LinearAlgebraCirc.one_add_smul_algCircK	same theorem as the 2×2 case
 M3.madd_assoc	mathlib	CircleOp.circ_assoc	
 M3.madd_zero	mathlib	CircleOp.circ_zero	
 M3.det_one_add_smul	ported	LinearAlgebraCirc.det_one_add_smul_fin_three	renamed; powers written with ^; see also LinearAlgebraCirc.det_one_add_smul_eq_dialThree
@@ -56,7 +56,7 @@ M3.box_cube	ported	LinearAlgebraCirc.box_cube
 M3.triangular_eigen	ported	LinearAlgebraCirc.triangular_eigen	right side is foldCirc; the any-size form is LinearAlgebraCirc.det_one_add_of_isUpperTriangular (new, from Matrix.det_of_isUpperTriangular)
 M3.tr_add	mathlib	Matrix.trace_add	
 M3.orth_lift	ported	LinearAlgebraCirc.transpose_one_add_smul_mul	same theorem as the 2×2 case
-M3.Dk_hom	ported	LinearAlgebraCirc.dialThree_circSmul	renamed; generalised from fields to any commutative ring (ring proves it directly)
+M3.Dk_hom	ported	LinearAlgebraCirc.dialThree_algCircK	renamed; generalised from fields to any commutative ring (ring proves it directly)
 M2.inv	mathlib	Matrix.inv	A⁻¹ = Ring.inverse A.det • A.adjugate; Matrix.adjugate_fin_two
 M2.mul_inv	mathlib	Matrix.mul_nonsing_inv	hypothesis det ≠ 0 becomes IsUnit det
 M2.add_one_eq_one	mathlib	add_eq_left	a + b = a ↔ b = 0; no longer needed

@@ -1,6 +1,6 @@
 # Renames: mult-add to the circle operation (Dec 25, 2026)
 
-The operation `a ✳ b = a + b + a * b` was called "mult-add" here and is called the circle operation, its name in ring theory, in the core library ([lean-library](../lean-library/README.md)). This edition now uses the core library's names. No statement or proof changed, only names and the wording of comments.
+The operation `a ✳ b = a + b + a * b` was called "mult-add" here and is called the circle operation, its name in ring theory, in the core library ([lean-library](../lean-library/README.md)). This edition now follows the core library's names, apart from the few listed under [Where the names differ](#where-the-names-differ-from-the-core-library). No statement or proof changed, only names and the wording of comments. There are no deprecated aliases for the old names.
 
 ## Whole names
 
@@ -8,6 +8,8 @@ The operation `a ✳ b = a + b + a * b` was called "mult-add" here and is called
 |---|---|
 | namespace `MultAdd` | `CircleOp` |
 | namespace `MAFound` | `CircFound` |
+| structure and namespace `MAFound.MARing` | `CircFound.CircRing` |
+| structure and namespace `MAFound.MAField` | `CircFound.CircField` |
 | namespace `LinearAlgebraMA` | `LinearAlgebraCirc` |
 | namespace `PiMultAdd` | `PiCircle` |
 | namespace `FinanceMultAdd` | `FinanceCircle` |
@@ -15,9 +17,20 @@ The operation `a ✳ b = a + b + a * b` was called "mult-add" here and is called
 
 Structure fields named `madd…` are now `circ…` (`CircRing.circ`, `CircRing.circ_comm`, `CircRing.circ_assoc`, `CircRing.circ_wall`, `CircRing.circ_add`; `FusedPeano.circ`, `circ_zero`, `circ_succ`). The symbol `✳` is unchanged; the core library writes the same operation `◯`.
 
+## Where the names differ from the core library
+
+| Here | Core library | Why |
+|---|---|---|
+| `CircFound.CircRing.circleOp_eq_circ` | `CircFound.CircRing.add_add_mul_eq_circ` | Here the left side is written `a ✳ b`; there it is written out as `a + b + a * b`. |
+| `CircFound.FusedPeano.circleOp_eq_circ` | `CircFound.FusedPeano.circ_eq` | The same. |
+| `CircFound.FusedPeano.circ_eq_add_add_mul` | `CircFound.FusedPeano.circ_eq'` | The same fact, `circ x y = x + y + x * y`. The core library's `circ_eq` says it the other way round, so the name here says its direction. |
+| `LinearAlgebraCirc.algCircK` | `LinearAlgebraCirc.M2.circK`, `M3.circK` | One definition for any algebra, with the scalar `k` acting on the product. `CircleOp.circK` is open in the same file, so a second `circK` would be ambiguous. |
+
+Facts restated in Mathlib's style also have their own names, chosen when the library was ported (`one_add_circ` for the core library's `circ_lift`). The tables in `port-notes/` pair every original fact with its name here.
+
 ## Facts and definitions whose own name changed
 
-A fact not listed here kept its own name and only moved with its namespace, for example `MultAdd.mpow_add` to `CircleOp.mpow_add`.
+A fact not listed here kept its own name and only moved with its namespace, for example `MultAdd.mpow_add` to `CircleOp.mpow_add` and `MAFound.MARing.mul_comm` to `CircFound.CircRing.mul_comm`.
 
 | File | Was | Now |
 |---|---|---|
@@ -71,7 +84,9 @@ A fact not listed here kept its own name and only moved with its namespace, for 
 | `FusedAlgebra/Foundations/FusedPeano.lean` | `MAFound.FusedPeano.madd_assoc` | `CircFound.FusedPeano.circ_assoc` |
 | `FusedAlgebra/Foundations/FusedPeano.lean` | `MAFound.FusedPeano.toN_madd` | `CircFound.FusedPeano.toN_circ` |
 | `FusedAlgebra/Foundations/FusedPeano.lean` | `MAFound.FusedPeano.multAdd_eq` | `CircFound.FusedPeano.circleOp_eq_circ` |
-| `FusedAlgebra/Foundations/FusedPeano.lean` | `MAFound.FusedPeano.madd_eq` | `CircFound.FusedPeano.circ_eq` |
+| `FusedAlgebra/Foundations/FusedPeano.lean` | `MAFound.FusedPeano.madd_eq` | `CircFound.FusedPeano.circ_eq_add_add_mul` |
+| `FusedAlgebra/Foundations/Independence.lean` | `MAFound.Independence.axioms_of_maRing` | `CircFound.Independence.axioms_of_circRing` |
+| `FusedAlgebra/Foundations/Independence.lean` | `MAFound.Independence.maRingOfAxioms` | `CircFound.Independence.circRingOfAxioms` |
 | `FusedAlgebra/Foundations/Independence.lean` | `MAFound.Independence.m2_multAdd` | `CircFound.Independence.m2_circ` |
 | `FusedAlgebra/Foundations/Independence.lean` | `MAFound.Independence.m3_multAdd` | `CircFound.Independence.m3_circ` |
 | `FusedAlgebra/Foundations/Independence.lean` | `MAFound.Independence.m4_multAdd` | `CircFound.Independence.m4_circ` |
@@ -109,7 +124,7 @@ A fact not listed here kept its own name and only moved with its namespace, for 
 | `FusedAlgebra/Topics/DataCenter.lean` | `DataCenterFused.multAddList_add_one` | `DataCenterFused.foldCirc_add_one` |
 | `FusedAlgebra/Topics/DataCenter.lean` | `DataCenterFused.multAddList_swap` | `DataCenterFused.foldCirc_swap` |
 | `FusedAlgebra/Topics/DataCenter.lean` | `DataCenterFused.multAddList_split` | `DataCenterFused.foldCirc_split` |
-| `FusedAlgebra/Topics/DialSweep.lean` | `DialSweep.smul_wmadd` | `DialSweep.smul_circSmul` |
+| `FusedAlgebra/Topics/DialSweep.lean` | `DialSweep.smul_wmadd` | `DialSweep.smul_algCircK` |
 | `FusedAlgebra/Topics/DialSweep.lean` | `DialSweep.kmadd` | `DialSweep.kcirc` |
 | `FusedAlgebra/Topics/DialSweep.lean` | `DialSweep.one_add_kmadd_mul` | `DialSweep.one_add_kcirc_mul` |
 | `FusedAlgebra/Topics/DialSweep.lean` | `DialSweep.wAdd_neg_div` | `DialSweep.circK_neg_div` |
@@ -126,21 +141,21 @@ A fact not listed here kept its own name and only moved with its namespace, for 
 | `FusedAlgebra/Topics/Landscape.lean` | `LandscapeMap.multAdd_point` | `LandscapeMap.circ_is_point_with_walls_at_neg_one_and_infinity` |
 | `FusedAlgebra/Topics/Landscape.lean` | `LandscapeMap.dial_is_multAdd` | `LandscapeMap.dial_is_circ_in_other_units` |
 | `FusedAlgebra/Topics/LeeYangCluster.lean` | `LeeYangCluster.wAdd_units` | `LeeYangCluster.circK_units` |
-| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.wmadd` | `LinearAlgebraCirc.circSmul` |
-| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.wmadd_def` | `LinearAlgebraCirc.circSmul_def` |
-| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.one_add_smul_wmadd` | `LinearAlgebraCirc.one_add_smul_circSmul` |
-| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.wmadd_zero_weight` | `LinearAlgebraCirc.circSmul_zero_weight` |
-| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.wmadd_one` | `LinearAlgebraCirc.circSmul_one` |
-| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.wmadd_eq_wAdd` | `LinearAlgebraCirc.circSmul_eq_circK` |
+| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.wmadd` | `LinearAlgebraCirc.algCircK` |
+| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.wmadd_def` | `LinearAlgebraCirc.algCircK_def` |
+| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.one_add_smul_wmadd` | `LinearAlgebraCirc.one_add_smul_algCircK` |
+| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.wmadd_zero_weight` | `LinearAlgebraCirc.algCircK_zero_weight` |
+| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.wmadd_one` | `LinearAlgebraCirc.algCircK_one` |
+| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.wmadd_eq_wAdd` | `LinearAlgebraCirc.algCircK_eq_circK` |
 | `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.det_one_add_multAdd` | `LinearAlgebraCirc.det_one_add_circ` |
-| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.det_one_add_smul_wmadd` | `LinearAlgebraCirc.det_one_add_smul_circSmul` |
-| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.wmadd_zero_transpose` | `LinearAlgebraCirc.circSmul_zero_transpose` |
+| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.det_one_add_smul_wmadd` | `LinearAlgebraCirc.det_one_add_smul_algCircK` |
+| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.wmadd_zero_transpose` | `LinearAlgebraCirc.algCircK_zero_transpose` |
 | `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.multAdd_inv_sub_one` | `LinearAlgebraCirc.circ_inv_sub_one` |
 | `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.msubM_multAdd` | `LinearAlgebraCirc.msubM_circ` |
-| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.dialTwo_wmadd` | `LinearAlgebraCirc.dialTwo_circSmul` |
+| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.dialTwo_wmadd` | `LinearAlgebraCirc.dialTwo_algCircK` |
 | `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.diagonal_is_multAdd` | `LinearAlgebraCirc.diagonal_is_circ` |
 | `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.multAdd_not_comm` | `LinearAlgebraCirc.circ_not_comm` |
-| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.dialThree_wmadd` | `LinearAlgebraCirc.dialThree_circSmul` |
+| `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.dialThree_wmadd` | `LinearAlgebraCirc.dialThree_algCircK` |
 | `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.fl_multAdd` | `LinearAlgebraCirc.fl_circ` |
 | `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.multAdd_is_zoom` | `LinearAlgebraCirc.circ_is_zoom` |
 | `FusedAlgebra/Topics/LinearAlgebra.lean` | `LinearAlgebraMA.mono_multAdd` | `LinearAlgebraCirc.mono_circ` |

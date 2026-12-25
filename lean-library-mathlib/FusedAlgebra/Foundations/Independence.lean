@@ -49,14 +49,14 @@ def M3 (m : R → R → R) (w : R) : Prop := ∀ a, m a w = w
 def M4 [AddCommGroup R] (m : R → R → R) : Prop := ∀ a b c, m a (b + c) = m a b + m a c - a
 
 /-- A circle ring satisfies the four axioms. -/
-theorem axioms_of_maRing [CircRing R] :
+theorem axioms_of_circRing [CircRing R] :
     M1 (CircRing.circ (R := R)) ∧ M2 (CircRing.circ (R := R)) ∧
       M3 (CircRing.circ (R := R)) CircRing.wall ∧ M4 (CircRing.circ (R := R)) :=
   ⟨CircRing.circ_comm, CircRing.circ_assoc, CircRing.circ_wall, CircRing.circ_add⟩
 
 /-- An abelian group with an operation satisfying the four axioms is a circle ring: M1 to M4
 are exactly the fields of `CircRing`. -/
-abbrev maRingOfAxioms [AddCommGroup R] (m : R → R → R) (w : R) (h1 : M1 m) (h2 : M2 m)
+abbrev circRingOfAxioms [AddCommGroup R] (m : R → R → R) (w : R) (h1 : M1 m) (h2 : M2 m)
     (h3 : M3 m w) (h4 : M4 m) : CircRing R where
   circ := m
   wall := w

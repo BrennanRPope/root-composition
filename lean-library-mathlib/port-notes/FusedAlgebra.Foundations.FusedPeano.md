@@ -6,7 +6,7 @@
   categoricity first (`toN_bijective`, `equivNat : N ≃ ℕ`, `toN_sadd`, `toN_circ`, all by
   induction from the axioms as before) and takes the semiring structure of `ℕ` across it
   (`Equiv.commSemiring`). The original characterisations are kept as theorems:
-  `succ_add_eq_sadd : succ (x + y) = sadd x y` and `circ_eq : circ x y = x + y + x * y`; since
+  `succ_add_eq_sadd : succ (x + y) = sadd x y` and `circ_eq_add_add_mul : circ x y = x + y + x * y`; since
   `succ` is injective and `N` is cancellative these determine `+` and `*`, so it is the same
   structure. The primed Peano-recursion lemmas (`add_succ'`, `mul_succ'`, …) are now one-line
   consequences of mathlib lemmas plus `succ_eq_add_one` and are not restated.

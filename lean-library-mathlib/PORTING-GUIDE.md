@@ -27,17 +27,17 @@ Say plainly which results are already known mathematics (and where they are in m
 
 @[expose] public section
 
-namespace OriginalNamespace
+namespace CoreNamespace
 
 open CircleOp   -- brings the scoped `✳` notation into scope
 
 …
 
-end OriginalNamespace
+end CoreNamespace
 ```
 
 `FusedAlgebra.Basic` already imports all of `Mathlib`, so no other mathlib imports are needed.
-Keep the original namespace of each module so names map one to one.
+Use the namespace the core library uses for the same module today, so names map one to one.
 
 ## The core API (read `FusedAlgebra/Basic.lean`, `Rungs.lean`, `Cube.lean` first)
 

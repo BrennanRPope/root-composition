@@ -194,7 +194,7 @@ noncomputable def equivNat : N ≃ ℕ := (Equiv.ofBijective toN toN_bijective).
 
 /-- Any model of the fused Peano axioms is a commutative semiring: the structure of `ℕ` carried
 along `equivNat`. Its `+` and `*` are pinned down by the primitives: `succ (x + y) = sadd x y`
-(`succ_add_eq_sadd`) and `circ x y = x + y + x * y` (`circ_eq`). -/
+(`succ_add_eq_sadd`) and `circ x y = x + y + x * y` (`circ_eq_add_add_mul`). -/
 noncomputable instance instCommSemiring : CommSemiring N := equivNat.commSemiring
 
 /-- Every model of the fused Peano axioms is isomorphic to `ℕ` as a semiring. -/
@@ -257,7 +257,7 @@ theorem circleOp_eq_circ (x y : N) : x ✳ y = circ x y := by
 
 /-- Multiplication from the primitives: `x * y` is what is left of `circ x y` after taking off
 `x` and `y`. -/
-theorem circ_eq (x y : N) : circ x y = x + y + x * y := (circleOp_eq_circ x y).symm
+theorem circ_eq_add_add_mul (x y : N) : circ x y = x + y + x * y := (circleOp_eq_circ x y).symm
 
 /-! ### Recursion on any model, from categoricity -/
 

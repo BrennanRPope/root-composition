@@ -1,12 +1,12 @@
 original	status	new_name	note
-scale2	ported	DialSweep.smul_circSmul	renamed; one theorem for any algebra over a commutative semiring, so matrices of any size
-scale3	ported	DialSweep.smul_circSmul	same theorem as scale2
+scale2	ported	DialSweep.smul_algCircK	renamed; one theorem for any algebra over a commutative semiring, so matrices of any size
+scale3	ported	DialSweep.smul_algCircK	same theorem as scale2
 charpoly2	mathlib	Matrix.charpoly	charpoly2 x t is A.charpoly.eval t; the explicit form is DialSweep.eval_charpoly_fin_two (new; cf. Matrix.charpoly_fin_two)
 charpoly3	mathlib	Matrix.charpoly	charpoly3 x t is A.charpoly.eval t; the explicit form is DialSweep.eval_charpoly_fin_three (new)
 det_one_sub_2	ported	DialSweep.det_one_add_neg_one_smul	renamed; one theorem for any finite n, from Matrix.eval_charpoly
 det_one_sub_3	ported	DialSweep.det_one_add_neg_one_smul	same theorem as det_one_sub_2
 det_top	ported	DialSweep.det_top	powers written with ^
-orth_neg_one	ported	DialSweep.transpose_one_sub_mul	renamed; any finite n; stated as (1 - X)ᵀ * (1 - X) = 1 - circSmul (-1) Xᵀ X, which is the original with (-1) • Y written -Y
+orth_neg_one	ported	DialSweep.transpose_one_sub_mul	renamed; any finite n; stated as (1 - X)ᵀ * (1 - X) = 1 - algCircK (-1) Xᵀ X, which is the original with (-1) • Y written -Y
 dialU	ported	DialSweep.dialU	!![0, -q; 1, k]
 dialU_sq	ported	DialSweep.dialU_mul_self	renamed
 dial_product	ported	DialSweep.dial_product	

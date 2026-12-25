@@ -5,13 +5,13 @@ public import FusedAlgebra.Topics.LinearAlgebra
 /-!
 # Turning the dial in linear algebra
 
-The weight `k` in `circSmul k A B = A + B + k • (A * B)` is a dial. This file is the mathlib form of
+The weight `k` in `algCircK k A B = A + B + k • (A * B)` is a dial. This file is the mathlib form of
 `FusedAlgebra.Topics.DialSweep`; it follows the dial through determinants, characteristic
 polynomials and a family of 2×2 matrices.
 
 ## Main results
 
-* `smul_circSmul`: every weight is one law in other units, `k • circSmul k x y = (k • x) ✳ (k • y)`.
+* `smul_algCircK`: every weight is one law in other units, `k • algCircK k x y = (k • x) ✳ (k • y)`.
 * `det_one_add_smul_eq_charpoly`: `det (1 + k • A) = (-k) ^ n * A.charpoly.eval (-1 / k)`, the
   reversed characteristic polynomial, so the matrix meets the wall of weight `k` exactly when
   `-1 / k` is a root of the characteristic polynomial (`wall_iff_isRoot_charpoly`);
@@ -44,8 +44,8 @@ variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
 /-- Every weight is one law in other units: scaling by `k` turns the weighted circle operation into
 plain circle operation. -/
-theorem smul_circSmul (k : R) (x y : A) : k • circSmul k x y = (k • x) ✳ (k • y) := by
-  simp only [circSmul, circ, smul_add, smul_mul_smul_comm, smul_smul]
+theorem smul_algCircK (k : R) (x y : A) : k • algCircK k x y = (k • x) ✳ (k • y) := by
+  simp only [algCircK, circ, smul_add, smul_mul_smul_comm, smul_smul]
 
 end Algebra
 
@@ -79,7 +79,7 @@ theorem det_one_add_neg_one_smul (A : Matrix n n R) :
 
 /-- At `k = -1` the rotation condition is `Xᵀ + X - Xᵀ * X = 0`: `1 - X` is orthogonal. -/
 theorem transpose_one_sub_mul (X : Matrix n n R) :
-    (1 - X)ᵀ * (1 - X) = 1 - circSmul (-1 : R) Xᵀ X := by
+    (1 - X)ᵀ * (1 - X) = 1 - algCircK (-1 : R) Xᵀ X := by
   have h := transpose_one_add_smul_mul (-1 : R) X
   rwa [neg_one_smul, neg_one_smul, ← sub_eq_add_neg, ← sub_eq_add_neg] at h
 
