@@ -8,7 +8,7 @@ This page shows which pieces of the theory the worked examples exercise, so a pi
 
 - **16 of 16 pieces** are exercised by at least one worked example (16 seen by the tracer, 0 only declared).
 - **40 columns** in the map: 11 gallery entries, 12 jet-solver steps, 39 Stewart side-by-side examples grouped into 7 chapters, 10 side-by-side rows in the teachers' note (98 checks traced in all).
-- **Claims (151 rows in docs/claims.csv):** 17 worked (every core piece they rest on has an example; 0 of them only through a declared piece), 0 partly, 0 with no worked example, and 134 that rest on more than the core pieces (bridges, shapes, time) and have no worked example among these.
+- **Claims (152 rows in docs/claims.csv):** 17 worked (every core piece they rest on has an example; 0 of them only through a declared piece), 0 partly, 0 with no worked example, and 135 that rest on more than the core pieces (bridges, shapes, time) and have no worked example among these.
 
 ![Heat map: pieces of the axioms down the side, worked examples across](coverage.svg)
 
@@ -18,7 +18,7 @@ This page shows which pieces of the theory the worked examples exercise, so a pi
 
 **Teachers' note rows with no runnable check behind them:** none; every row points to checks that run.
 
-**Claims no worked example reaches (134):** they rest on more than the core pieces (a bridge to physics, a shape, the time study), and none of the worked examples here runs through them. The biggest gap.
+**Claims no worked example reaches (135):** they rest on more than the core pieces (a bridge to physics, a shape, the time study), and none of the worked examples here runs through them. The biggest gap.
 
 - C09 (branch 9): At k = 1 the operation is Mathlib's PreQuasiregular multiplication, and an element of a commutative ring is …
 - C11 (branch 4): Two boosts in different directions leave a twist with tan(ω/2) = q(u × v)/(1 − q(u·v)), both parts coming …
@@ -154,6 +154,7 @@ This page shows which pieces of the theory the worked examples exercise, so a pi
 - C149 (branch 3): A deterministic append-only log whose score passes Bell's 2 must write different values in some runs when …
 - C150 (branch 3): One log with one fixed start in each run can hold relativity's order of events and quantum theory's odds at …
 - C151 (branch 3): Past a score of 2, the value at an entangled pair's far end changes with the setting chosen at the near end …
+- C152 (branch 3): If nobody can tell which of two far-apart steps was written first, one a rule applied here to each branch of …
 
 A gap is not a fault in the theory. It says where a worked example would add the most: a piece or claim that only proofs and unit tests touch, with nothing a reader can run through and watch.
 
@@ -380,6 +381,7 @@ A gap is not a fault in the theory. It says where a worked example would add the
 | C149 | beyond the core pieces | (none) |
 | C150 | beyond the core pieces | (none) |
 | C151 | beyond the core pieces | (none) |
+| C152 | beyond the core pieces | (none) |
 
 ## How it reads the examples
 

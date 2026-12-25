@@ -1,0 +1,7 @@
+PASS A1 of all these rules on whole numbers, the ones that hide the order are exactly the ones that add  31250 rules, 3 hide
+PASS A2 arrows of two numbers into three: a rule that adds hides, and trades places with a far 4 by 5 matrix; change it at one arrow and it shows  200 rules of each kind
+PASS A3 times itself shows with a far sum, and hides if far steps only move branches about
+PASS A4 a reading that tells only zero from not zero is too weak: the cube hides from it, and from sizes it doesn't
+PASS A5 shares instead of sizes: the rest on dividing by 3, read as 0, 1, -1, slips past two branches, and two more branches catch it
+
+5/5 pass

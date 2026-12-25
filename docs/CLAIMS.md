@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters. Each row car
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 9 at 0 (foundation), 33 at 1 (restates), 107 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 105 scores hinge on open work; each says how in its entry below.
+By importance: 9 at 0 (foundation), 33 at 1 (restates), 108 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 106 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -42,12 +42,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 74 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 75 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 115 known results read through the operation, 6 not found in print, 12 unsure. 77 are bounds. Write-ups: 143 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 116 known results read through the operation, 6 not found in print, 12 unsure. 77 are bounds. Write-ups: 144 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -117,6 +117,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C149 | theorem | 2 | ready | reframing, bound | A deterministic append-only log whose score passes Bell's 2 must write different values in some runs when two … | C71 |
 | C150 | theorem | 2 | ready | reframing | One log with one fixed start in each run can hold relativity's order of events and quantum theory's odds at once: for … | C149 |
 | C151 | theorem | 2 | ready | reframing | Past a score of 2, the value at an entangled pair's far end changes with the setting chosen at the near end in an … | C150 |
+| C152 | theorem | 2 | ready | reframing | If nobody can tell which of two far-apart steps was written first, one a rule applied here to each branch of a joint … | – |
 | C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on … | – |
 | C15 | checked result | 2 | ready | reframing | One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k = −i and Kac's telegraph walk … | C02 |
 | C95 | checked result | 2 | ready | reframing, bound | Given that meetings leave threads that outlive them (axiom 4, retired, C98), any share of threads that sync ends 3D at … | C73, C82, C93 |
@@ -461,6 +462,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
 - **C149** A deterministic append-only log whose score passes Bell's 2 must write different values in some runs when two far-apart readings of one … ([3.3.3.4-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/README.md))
 - **C150** One log with one fixed start in each run can hold relativity's order of events and quantum theory's odds at once: for any 'happened … ([3.3.3.4.3-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_3__order-never-shows/README.md))
 - **C151** Past a score of 2, the value at an entangled pair's far end changes with the setting chosen at the near end in an exactly counted, never … ([3.3.3.4.4-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_4__outside-the-future/README.md))
+- **C152** If nobody can tell which of two far-apart steps was written first, one a rule applied here to each branch of a joint table of whole-number … ([3.3.3.4.5-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md))
 
 ## Theorems
 
@@ -1216,6 +1218,16 @@ Past a score of 2, the value at an entangled pair's far end changes with the set
 - **Importance 2 (unifies):** Base 2 (it unifies: relativity's future and the dependence quantum odds force, about the same far value).
 - **Uses:** C150
 - **Sources and notes:** Bell 1964 (the far value must depend); Eberhard 1978 and Ghirardi, Rimini and Weber 1980 (no signalling); Valentini 1991 (hidden while the start is evenly spread). Ours: one statement for a whole future, with the exact count for the same far end, in core Lean, choice-free. Put in by hand: the shares, the even coin, a start nobody reads. A made-up box scoring 4 passes too.
+
+### C152 · theorem · reframing
+
+If nobody can tell which of two far-apart steps was written first, one a rule applied here to each branch of a joint table of whole-number arrows and the other a sum and difference of two branches far away, then the rule treats a sum as the sum of its parts, and so trades places with every whole-number step far away; and the other way round.
+
+- **Page:** [3.3.3.4.5-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md) A hidden order forces adding: if nobody can tell whether a rule here or a sum and difference far away was written first, the rule treats a sum as the sum of its parts, and then trades places with every far matrix (Lean) (write-up ready)
+- **Lean:** `HiddenOrderForcesAdding.hidden_order_forces_adding`, `HiddenOrderForcesAdding.size_of_a_sum_forces_the_sum`, `HiddenOrderForcesAdding.times_itself_shows`, `HiddenOrderForcesAdding.any_rule_hides_from_moved_branches`
+- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (it unifies: relativity's missing order and quantum theory's adding, as one condition on a step). *Hinges on:* Falls to 1 if the joint table it starts from turns out to need adding already.
+- **Sources and notes:** Gisin 1990, Polchinski 1991, Simon, Bužek and Gisin 2001 (steps that don't add signal); Fischer and Muszély 1967 (the equation). Ours: one statement about two write orders of two unrelated events, for any rule and readings that hide at most a sign, in core Lean, choice-free. Put in by hand: signed arrows, the joint table, each branch by itself, one adding step far away. It doesn't close C105.
 
 ### C71 · theorem · known · bound
 
