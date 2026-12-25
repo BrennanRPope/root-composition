@@ -27,10 +27,13 @@ and nothing of what the author thinks of the change. It changes no files.
 
 A review ends in one of two verdicts:
 
-- **Approve.** Nothing must change. The commit that was read gets the mark `Fable review`, which main waits for.
+- **Approve.** Nothing must change. The commit that was read gets the mark `Fable review`.
 - **Changes asked.** At least one finding must be fixed first. The mark shows as failed.
 
 If Fable isn't available, the pull request waits. No other model stands in for it, and no mark means no merge.
+
+A rule on the main branch enforces this. It lives in the repository's settings on GitHub, not in a file here: changes
+reach main only through a pull request, and only when CI and `Fable review` have both passed on its latest commit.
 
 ## Running a review
 
@@ -40,8 +43,9 @@ Any Claude Code session with access to the repository can run one:
    the pull request's own summary and any opinion of the change.
 2. It returns one JSON object: `commit_id` (the head it read), `event` set to `COMMENT`, `body`, and `comments`, one per
    finding, each with `path`, `line`, `side` set to `RIGHT`, and `body`. The first line of `body` is exactly
-   `Fable review: approve` or `Fable review: changes asked`. The second names the model its own session says it runs on.
-   If that isn't a Fable model, don't post it.
+   `Fable review: approve` or `Fable review: changes asked`. The second is
+   `Read by ` and the model identifier the reviewer's own session states; the mark is refused unless it names a Fable
+   model. GitHub refuses a comment on a line outside the diff, so a finding there goes in `body` with its `path:line`.
 3. Post it as it came: `gh api -X POST repos/OWNER/REPO/pulls/N/reviews --input review.json`.
 
 [`fable-review.yml`](../.github/workflows/fable-review.yml) then sets the mark on the commit that was read. It listens
@@ -49,7 +53,8 @@ only to reviews from the maintainer's account, because anyone can review a publi
 a pull request from a fork read-only rights, so its mark can't be set; the maintainer first copies it to a branch here.
 
 **What the mark does and doesn't show.** It shows that a review was posted for exactly this commit. It rests on the
-session that ran the review being honest about who read it, because the same account opens and reviews. A reviewer that
+session that ran the review being honest about who read it, because the same account opens and reviews. A
+pull request that edits a workflow could also set the mark itself, which is why the checklist has an item for that. A reviewer that
 runs on its own, outside the author's session, would close that gap and could set the same mark.
 
 ## What the reviewer checks
@@ -75,6 +80,8 @@ or an oversized figure ([CI-COVERAGE.md](CI-COVERAGE.md)). Don't repeat that wor
 9. **The page reads for an outside contributor** ([DECISIONS.md](DECISIONS.md)): no quotes, session notes or counts that
    go stale; links and pictures match the text.
 10. **`VERSION` is unchanged,** unless the maintainer is making a release.
+11. **The rules guard themselves.** A change to `.github/workflows/`, to a check or its list of exceptions, or to this page
+    says so in the pull request, and doesn't loosen a check or touch the `Fable review` mark unannounced.
 
 ## How a finding is written
 

@@ -38,7 +38,7 @@
 - [ ] CI passes: the Lean library builds with no `sorry` and standard axioms only, ASSUMPTIONS.md is current, and every topic check passes (the mathlib workflow passes too if the port is touched)
 - [ ] Pictures: a labeled figure for each result, with the script that makes it
 - [ ] Saved check output (`*_output.txt`) updated for any check whose results changed, and every changed file's hash updated in its folder's `SHA256SUMS`
-- [ ] New topics are marked DRAFT at the top and on their INDEX.md row
+- [ ] New pages carry a tree code and a status mark (W, O, S or X), and are registered in docs/TREE.tsv
 - [ ] INDEX.md updated if a topic or page was added
 - [ ] VERSION not changed
 - [ ] No theorem removed or weakened, or each one is explained above
