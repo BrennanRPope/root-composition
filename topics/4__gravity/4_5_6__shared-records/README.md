@@ -136,7 +136,8 @@ doesn't have:
 4. **An empty state that looks the same to every observer,** which is the fair-grid miss again.
 
 The first small test is done, and it misses: a clump of extra meetings is seen by counting and not by ties, because flat
-space here is already tied to the limit ([4.5.6.1](4_5_6_1__clump/README.md)). It names the next one: meetings that tie only in part.
+space here is already tied to the limit ([4.5.6.1](4_5_6_1__clump/README.md)). With meetings that tie only in part, a trace of energy does show in the ties, in proportion, while
+counting doesn't follow ([4.5.6.2](4_5_6_2__part-ties/README.md)).
 
 ## Put in by hand
 

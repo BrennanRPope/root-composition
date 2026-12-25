@@ -1,0 +1,10 @@
+PASS T1a the empty row is settled and two layers of meetings leave it as it was, at turns 0, 0.1 and 0.7  largest change 5e-15
+PASS T1b at turn 0 its tie grows as two thirds of ln L, far below the cap  fitted 0.6665; tie at 200 cells 4.52, cap 139
+PASS T0 a clump of 138 extra partly tying meetings inside a stretch leaves its tie alone; the same across the edge doesn't  changes 5e-14 and 1.23
+PASS T2 from an untied start the ties climb until they are in proportion to the length: doubling 40 cells to 80 nearly doubles the tie  ratios 1.89 at turn 0.4, 1.93 at turn 0.8, 1.96 at turn 1.2
+PASS T3 a very small share: the change is 2 pi E (R^2 - x^2) / 2R within 10%, nothing fitted, for 12 packets of different energy, width, place, direction  measured over predicted 0.939 to 1.001; changes per share 6.4 to 21.3
+PASS T4a a real share: a tenth of the proportion is lost once the share is near e^(-slope), half of it by about the square root of that  a tenth lost at shares e^(-1.37 slope) to e^(-0.97 slope), half at e^(-0.49 slope) to e^(-0.43 slope)
+PASS T4b the change never passes the clump's own entropy h(s) plus what its tail adds outside; h(s) alone, as set down, is passed  passed by up to 0.11, by the packets that reach over an edge
+PASS T5 a turn acts as a mass: within 10% at turn times R = 0.1, off by more at 1 and 2  turn x R = 0: 6%; turn x R = 0.1: 5%; turn x R = 0.4: 12%; turn x R = 1: 30%; turn x R = 2: 46%
+
+8/8 pass

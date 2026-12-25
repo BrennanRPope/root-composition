@@ -671,3 +671,5 @@ K669	If writing two far-apart readings in either order never changes a value, ea
 K670	A log scoring s past 2 changes at least a share (s − 2)/8 of the second reader's values when the two readings swap, and forty runs at 14/5 reach it	2	Base 2 (the same edge with its exact size)	C149
 K671	The entries one log has and another lacks are a distance: two steps add up to the direct one plus twice the entries on which the middle log stands alone	1		
 K672	A two-valued cell can't be fully tied to two partners: a record that flips sign under both swaps is 0	1		
+K673	Nothing done inside a stretch of cells that can be undone changes how strongly it is tied to the rest, however partly its cells tie	1		
+K674	Adding a clump to a row changes the spread in a stretch by a part in proportion to the clump and a part of second order in it	1		

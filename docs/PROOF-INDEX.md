@@ -6,7 +6,7 @@
 
 **Labels (Dec 15, 2026, Brennan: "take that same claim idea and put it on the proofs").** Each row is a proof of one claim, in the [data model](data-model/README.md). **Route**: *known*, the textbook proof; *reframing*, the proof runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is written in moves; *unsure*, only a literature search could say; *new* is given only after one. **Scope**: *general*, a whole family; *special case*, one case of a bigger theorem; *value*, one number or finite check. Labels were first set by reading each row's statement and Lean names (Dec 15, 2026), not by a literature search. Every word is defined in [terms.tsv](terms.tsv).
 
-**Counts.** 928 rows: 823 places in core Lean or on pages, 105 Mathlib ports; 142 rows written in moves; 97 results proved in more than one place. By route: 484 known, 424 reframing, 10 new, 10 unsure. By scope: 707 general, 170 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 930 rows: 825 places in core Lean or on pages, 105 Mathlib ports; 142 rows written in moves; 97 results proved in more than one place. By route: 486 known, 424 reframing, 10 new, 10 unsure. By scope: 709 general, 170 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -668,6 +668,8 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | P0921 | Cauchy's functional equation on the rationals | An additive map of fractions is x times its value at 1; no continuity used | reframing | general | [Lean_4_1_6__CausalOrder.lean](../lean-library/FusedAlgebra/Topics/Lean_4_1_6__CausalOrder.lean) | `additive_fraction_map_is_scaling` |  |  |
 | P0929 | Triangle inequality for the symmetric difference | apart(A, C) + 2·detour(A, B, C) = apart(A, B) + apart(B, C) on any finite list of entries; per entry the distance is a ∘₋₂ b | known | general | [Lean_4_5_6__SharedRecords.lean](../lean-library/FusedAlgebra/Topics/Lean_4_5_6__SharedRecords.lean) | `apart_add_detour`, `apart_triangle`, `apart_straight_iff`, `disagree_is_dial_minus_two`, `steps_compose` |  |  |
 | P0930 | Monogamy of the singlet, by sign flips | T : 2 × 2 × 2 → R with T a b c = −T b a c = −T c b a is 0 wherever 2x = 0 gives x = 0, and the two singlet shares add to at most 3/2, over any commutative ring | known | general | [Lean_4_5_6__SharedRecords.lean](../lean-library/FusedAlgebra/Topics/Lean_4_5_6__SharedRecords.lean) | `no_two_full_partners`, `tie_budget` |  |  |
+| P0931 | Invariance of the links cut under one-sided reversible steps | For a trace t on a ring, V′V = 1 and PV = VP give t(P·VCV′·(1 − P)·VCV′) = t(P·C·(1 − P)·C); for C·C = C it is t(PC) − t(PCPC) | known | general | [Lean_4_5_6_2__PartTies.lean](../lean-library/FusedAlgebra/Topics/Lean_4_5_6_2__PartTies.lean) | `tie_unchanged_by_steps_on_one_side`, `cut_is_spread_of_settled_row` |  |  |
+| P0932 | First law for the count variance of a free-fermion table | spread(C + D) = spread(C) + (t(PD) − 2·t(PCPD)) − t(PDPD), exactly, for any trace on a ring | known | general | [Lean_4_5_6_2__PartTies.lean](../lean-library/FusedAlgebra/Topics/Lean_4_5_6_2__PartTies.lean) | `spread_first_law` |  |  |
 
 ### 5 Fields
 

@@ -333,6 +333,7 @@ import FusedAlgebra.Topics.Lean_1_2_5__GrowthDial
 import FusedAlgebra.Topics.Lean_4_5_5__SpinNetworks
 import FusedAlgebra.Topics.Lean_4_5_5_1__OneDial
 import FusedAlgebra.Topics.Lean_4_5_6__SharedRecords
+import FusedAlgebra.Topics.Lean_4_5_6_2__PartTies
 import FusedAlgebra.Topics.Lean_6_2_9__GranularityDial
 import FusedAlgebra.Topics.Lean_4_4_25__CellUnit
 import FusedAlgebra.Topics.Lean_4_4_26__WriterSignatures

@@ -58,8 +58,8 @@ What that would take:
 2. **An energy that is not the number of meetings.** Extra meetings are extra events, so extra spacetime volume; that is what counting reads.
 3. **A place for the clump to act on the light path,** as mass bends light, rather than only add to what is inside.
 
-The next small test: the same clump with meetings that tie only in part, at a strength where the empty row's ties settle
-below the cap.
+The next small test, meetings that tie only in part with an empty row that stays below the cap, is on
+[4.5.6.2](../4_5_6_2__part-ties/README.md). It also shows that a clump of extra meetings inside a stretch could never have moved the tie, at any strength.
 
 ## Assumptions
 
