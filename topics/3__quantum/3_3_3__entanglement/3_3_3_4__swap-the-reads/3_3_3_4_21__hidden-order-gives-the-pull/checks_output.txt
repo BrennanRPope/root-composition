@@ -4,4 +4,5 @@ PASS  B3 own motion: a step that forgets how the cell was moving, 'take the larg
 PASS  A1 far sum: against a far step that adds, sizes only: 9 hide, the straight lines with nothing at rest
 PASS  B4 lines hide: 40 straight lines on whole numbers, any rest and strengths: the order never shows on 300 tables
 PASS  B5 bent ones show: every bent pull tried (cube, product of the gaps, odd or even, size) shows the order on a table where the far cell only coasts
-6/6 pass
+PASS  D1 every dial: on dials 0, 1, 2, -1, -3, 1/2, worked with the dial's own operation: a pull built from the two gaps hides the order, and the product of their counts shows it
+7/7 pass

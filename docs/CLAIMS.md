@@ -130,7 +130,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C162 | theorem | 2 | ready | unsure | One tick for two strands: if a birth that two strands share is one tick of their record by both pulls at once, the … | C161, C120 |
 | C163 | theorem | 2 | ready | unsure | Hands on a line of any length: compare each cell with one neighbour, and every tick of the clock-sync pull turns the … | C161 |
 | C164 | theorem | 2 | ready | unsure | Two mirrors: in any number of directions of space, the tick that syncs clocks is one mirror inside each cell followed … | C163 |
-| C165 | theorem | 2 | ready | unsure | A hidden order gives the pull: a step that writes a clock's next value from its last two and its neighbours, and keeps … | C152 |
+| C165 | theorem | 2 | ready | unsure | A hidden order gives the pull: on any values counted in steps, so on every dial, let a clock go on as before and add a … | C152 |
 | C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on … | – |
 | C15 | checked result | 2 | ready | reframing | One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k = −i and Kac's telegraph walk … | C02 |
 | C95 | checked result | 2 | ready | reframing, bound | Given that meetings leave threads that outlive them (axiom 4, retired, C98), any share of threads that sync ends 3D at … | C73, C82, C93 |
@@ -488,7 +488,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
 - **C154** Relativity's past and quantum theory's tie can be read off one list, of which strands met: if the pasts of two ends lie in groups of … ([3.3.3.4.10-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-strand/README.md))
 - **C155** If one end of a tie is read the quantum way, by mirrors on whole-number arrows with odds as squares, and the far end is anything at all, … ([3.3.3.4.11-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_11__past-the-cap/README.md))
 - **C156** A log grown birth by birth, where which events exist is an outcome, can carry a tied pair past Bell's 2 and still never show its birth … ([3.3.3.4.12-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_12__a-tie-in-a-growing-log/README.md))
-- **C165** A hidden order gives the pull: a step that writes a clock's next value from its last two and its neighbours, and keeps its own zero and … ([3.3.3.4.21-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/README.md))
+- **C165** A hidden order gives the pull: on any values counted in steps, so on every dial, let a clock go on as before and add a pull that keeps its … ([3.3.3.4.21-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/README.md))
 
 ## Theorems
 
@@ -1385,14 +1385,14 @@ Two mirrors: in any number of directions of space, the tick that syncs clocks is
 
 ### C165 · theorem · unsure
 
-A hidden order gives the pull: a step that writes a clock's next value from its last two and its neighbours, and keeps its own zero and motion, used at two far-apart ends of one shared table, hides which end went first exactly when its pull is a rest plus a straight line in the two gaps. So at dial zero, for such steps, the no-signal condition that 2.11 rests on follows from a hidden order.
+A hidden order gives the pull: on any values counted in steps, so on every dial, let a clock go on as before and add a pull that keeps its own zero. Used at two far-apart ends of one shared table, the clock hides which end ticked first exactly when the pull sends no signal through a pair, the condition core result 2.11 rests on, and exactly when the pull is a straight line in steps.
 
-- **Page:** [3.3.3.4.21-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/README.md) A hidden order gives the pull: a step with no zero and no motion of its own, used at two far-apart ends, hides which went first exactly when its pull is a straight line (Lean) (write-up ready)
-- **Lean:** `HiddenOrderGivesThePull.same_step_gives_line`, `HiddenOrderGivesThePull.same_step_sends_no_signal`, `HiddenOrderGivesThePull.same_pull_gives_line`, `HiddenOrderGivesThePull.hidden_order_gives_line`, `HiddenOrderGivesThePull.larger_clock_hides`
+- **Page:** [3.3.3.4.21-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/README.md) A hidden order gives the pull: on every dial, a clock that adds a pull to its own motion, used at two far-apart ends, hides which end ticked first exactly when the pull sends no signal, and exactly when it is a straight line in steps (Lean) (write-up ready)
+- **Lean:** `HiddenOrderGivesThePull.tick_hides_order_iff_pull_sends_no_signal`, `HiddenOrderGivesThePull.tick_hides_order_iff_pull_built_from_gaps`, `HiddenOrderGivesThePull.step_keeps_zero_and_motion_iff_tick_of_pull`, `HiddenOrderGivesThePull.pull_alone_sends_no_signal_of_hidden_order`, `HiddenOrderGivesThePull.hidden_order_gives_line`, `HiddenOrderGivesThePull.larger_clock_hides`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the hidden order of far-apart steps on the quantum side and the straight pull that syncs clocks on the gravity side). *Hinges on:* Would rise if core result 2.11 came to rest on it and the hidden order itself were derived for every step.
+- **Importance 2 (unifies):** Base 2 (it unifies: the hidden order of far-apart steps on the quantum side and the straight pull that syncs clocks on the gravity side). *Hinges on:* Would rise if core result 2.11 came to rest on it and the hidden order itself were derived for every tick.
 - **Uses:** C152
-- **Sources and notes:** That rules which don't add would signal is known (Gisin 1990; Polchinski 1991), as are operations that trade places with themselves (Aczel 1946; Toyoda 1941); the exact form for a second-order step with no zero and no motion of its own is ours (three web searches didn't turn it up; result lists read, not every paper). The shared table and the hidden order are given, not derived; 2.11 itself is stated for every dial and without own motion.
+- **Sources and notes:** That rules which don't add would signal is known (Gisin 1990; Polchinski 1991), as are operations that trade places with themselves (Aczel 1946; Toyoda 1941); that a clock's tick hides its order exactly when its pull sends no signal, on every dial, is ours (three web searches didn't turn it up; result lists read, not every paper). The shared table and the hidden order are given, not derived.
 
 ### C71 · theorem · known · bound
 
