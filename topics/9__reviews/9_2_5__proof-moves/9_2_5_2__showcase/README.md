@@ -143,7 +143,7 @@ counts as the record of the comparison.
 |---|---|---|---|---|---|---|
 | odd squares | picture | unwrap (telescope) | 3 | 2 | an induction | — |
 | Pythagoras | picture | split (turning keeps size) | 4 | 1 | coordinates make it the definition of length | the plain one is shorter; the moves add why the middle is a square |
-| fundamental theorem of algebra | picture | morph, unwrap; round 2 adds push (`fta_huge`); round 3 proves the leash's size form (`fta_leash`) | 3, with the analysis as hypotheses | none possible | `Complex.exists_root` (Liouville) | the continuous morph (needs real numbers) |
+| fundamental theorem of algebra | picture | morph, unwrap; round 2 adds push (`fta_huge`); round 3 proves the leash's size form (`polynomial_within_eighth_turn_of_leading_term`) | 3, with the analysis as hypotheses | none possible | `Complex.exists_root` (Liouville) | the continuous morph (needs real numbers) |
 | geometric series | standard | climb, slope_of_iterated_affine_map, read | 5 | 2 | `geom_sum_mul` | longer by the climb's definition; it buys the meaning |
 | Cauchy–Schwarz (plane) | standard | split, bend's relative turn; round 2 adds drop | 5, now 3 | 1 | `inner_mul_le_norm_mul_norm` | was **drop a part** (built); still 2 lines longer, spent unfolding the pair into its parts |
 | AM–GM (two numbers) | standard | none; round 2: discriminate | —, now 1 | 1 | `nlinarith [sq_nonneg (a - b)]` | was the **discriminant reading** (built as discriminate) |
@@ -231,7 +231,7 @@ reading), about 30% is the new candidate yield root of zero, and the rest is boo
 zero). The textbook proof is a few lines because it divides by |w − r|² and assumes first that w is not a root; the
 moves' version weights by sizes instead, so the root case appears as N = 0 rather than being set aside.
 
-**The fundamental theorem's leash (`fta_leash`).** Picture first: on a big enough circle the top term zⁿ is so much
+**The fundamental theorem's leash (`polynomial_within_eighth_turn_of_leading_term`).** Picture first: on a big enough circle the top term zⁿ is so much
 larger than the rest of the polynomial that the polynomial's value is a short leash from zⁿ, and so can't get round
 zero on its own. Proved:
 
@@ -533,7 +533,7 @@ arithmetic on dial 0. The stretch read is the only new work.
 - Cauchy–Schwarz and AM–GM are the two-number (plane) cases over the fractions. Drop and discriminate are proved
   over the fractions (`discriminate_eq` over any commutative ring); descent is on the natural numbers.
 - `fta_huge` takes the leash from the pushed circle to the huge circle's image as a hypothesis, and push's
-  quarter-turn condition on every pushed step. Round 3's `fta_leash` proves the leash's size form (within 45° of zⁿ
+  quarter-turn condition on every pushed step. Round 3's `polynomial_within_eighth_turn_of_leading_term` proves the leash's size form (within 45° of zⁿ
   on a circle with 2(nS)² < R², R ≥ 1); the step from that to whole-number angle readings is not proved.
 - Gauss–Lucas (round 3) is over pairs of fractions, for a monic polynomial given by its list of roots, in
   half-plane form; the polynomial's coefficients do not appear. The fundamental theorem's leash takes the polynomial

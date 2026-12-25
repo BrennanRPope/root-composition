@@ -337,7 +337,7 @@ at the start. It is not slices or samples at chosen times, and there is no perio
 
 The quarter-turn leash is the finite way of saying "stays off zero": a straight blend between two points less than a
 quarter turn apart, seen from zero, never passes through zero. The proof is one line of bookkeeping per point: Q's
-step equals P's step plus the change in the leash (`leash_step`, because four short steps add up to less than a full
+step equals P's step plus the change in the leash (`short_step_of_second_curve_eq_first_add_gap_change`, because four short steps add up to less than a full
 turn), and the changes in the leash cancel round a closed shape. So it is one global argument, not a case split.
 
 The continuous form is the finite form plus fine sampling: a blend that stays off zero stays at least some distance

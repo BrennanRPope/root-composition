@@ -371,8 +371,8 @@ theorem within_eighth_turn_of_squared_gap {P Q : K × K} (hP : 0 < size2 P) (h :
 
 /-- **The fundamental theorem's leash, discharged from the polynomial**: on a circle where the top term wins, the
     monic polynomial's value stays within 45° of zⁿ, and so is never 0 there. This is the size form of the leash that
-    `fta_huge` took as a hypothesis. -/
-theorem fta_leash {S R : K} {cs : List (K × K)} {z : K × K} (hS : 0 ≤ S) (hR : 1 ≤ R)
+    `fta_huge` took as a hypothesis. Was: `fta_leash`. -/
+theorem polynomial_within_eighth_turn_of_leading_term {S R : K} {cs : List (K × K)} {z : K × K} (hS : 0 ≤ S) (hR : 1 ≤ R)
     (hc : ∀ c ∈ cs, size2 c ≤ S * S) (hz2 : size2 z = R * R)
     (hbig : 2 * (((cs.length : K) * S) * ((cs.length : K) * S)) < R * R) :
     0 < dot (cpow z cs.length) (mono cs z) ∧
