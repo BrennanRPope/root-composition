@@ -462,7 +462,8 @@ Names are verbs or tests (rule, Dec 10). Is unimodal and yield bound by peak wer
 move, "one hump" (`one_sign_change`, `one_hump`); on review they were split, and became a true-or-false test and the
 step that uses it, so each move does one thing.
 
-**Naming scheme (Dec 10).** Three kinds of name, each saying what the move does:
+**Naming scheme for moves (Dec 10).** Every other name in the Lean code follows [the naming rule](../../../docs/NAMING-RULE.md), which
+points here for moves. Three kinds of name, each saying what the move does:
 
 - `is_` for a yes-or-no test (`is_unimodal`, `yield_affine_maps_commute_iff_cross_product_is_zero`).
 - `yield_` for a move that changes no shape and hands back a proved fact to assemble later, as a proof step yields a

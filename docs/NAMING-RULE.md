@@ -10,10 +10,11 @@ Case is Lean's: `UpperCamel` for structures and for tests that are true or false
 
 | What you are naming | How | Example |
 |---|---|---|
-| a function, structure or field | whole words from [words.txt](naming/words.txt); no digits, no abbreviations | `sumOverRange`, `TwoByTwoMatrix`, `intercept` |
+| a function, structure or field | whole words from [words.txt](naming/words.txt); no digits, no abbreviations beyond the ones printed mathematics uses (`exp`, `log`, `gcd`) | `sumOverRange`, `TwoByTwoMatrix`, `intercept` |
 | Lean's own operation on a new type | its standard name | `Pair.mul`, `Matrix.inv` |
 | the circle operation | `circ`, and `circK` with a dial: the only two short names | `circ a b`, `circK k a b` |
-| a proof move, on the [move list](move-labels.tsv) | its sentence, usually opening `yield_`, `view_as_` or `is_`; nothing else opens like that | `yield_aggregate_equal_by_regrouped_composition` |
+| a proof move, on the [move list](move-labels.tsv) | a sentence opening `yield_` for a proved fact, `view_as_` for a change of view, `is_` for a test, and nothing else opens like that; or a plain verb for a move that changes the shape ([the scheme for moves](../topics/9__reviews/9_2_5__proof-moves/README.md)) | `yield_aggregate_equal_by_regrouped_composition` |
+| an instance, when it needs a name | `inst`, then whole words | `instPairSum` |
 | a fact in the [proof index](PROOF-INDEX.md) | a sentence of whole words, the conclusion first, `equal` for = | `hidden_order_forces_adding` |
 | any other fact | what its statement names, joined by the [standard pieces](naming/pieces.tsv), the conclusion first, then `of` and each named hypothesis | `circ_eq_add_add_mul`, `circK_comm` |
 
@@ -36,18 +37,27 @@ No name ends in a prime mark. If two facts would get the same name, say what set
 
 ## The check
 
-`python3 tools/names.py --check` runs on every push. It holds every name a change adds or renames to the rule, and says what is wrong with it:
+`python3 tools/names.py --check` runs on every push. It reads the names a change adds or renames and says what is wrong with them:
 
 - a word missing from [words.txt](naming/words.txt). Add it in the same pull request if it is a good one;
-- a part of a small fact that is neither a piece nor something its statement names;
+- a part of a small fact that is neither a piece nor something its statement names. A piece may be added to [pieces.tsv](naming/pieces.tsv) only if Mathlib or core Lean already spells names with it;
 - `yield_`, `view_as_` or `is_` on something that is not a listed move;
-- a retired word, a prime mark, a short hypothesis, or `k` used as a count.
+- a retired word, a prime mark, the wrong case, a hypothesis not named in words, or `k` used as a count.
 
 `python3 tools/names.py --why NAME` explains one name. Tests: [test_names.py](../tools/tests/test_names.py), and [test_rename.py](../tools/tests/test_rename.py) for the renaming script.
 
-Names from before the rule are let through by a list in each package: [math](../lean-library/tools/old_names.txt), [physics](../lean-causal-composition/tools/old_names.txt), [Mathlib edition](../lean-library-mathlib/tools/old_names.txt). The lists only shrink, and a finished name comes off with `python3 tools/names.py`.
+Names from before the rule are let through by a list in each package: [math](../lean-library/tools/old_names.txt), [physics](../lean-causal-composition/tools/old_names.txt), [Mathlib edition](../lean-library-mathlib/tools/old_names.txt). The lists only shrink: a finished name comes off with `python3 tools/names.py`, and on a pull request CI fails if a list has a line that main doesn't.
 
-**Left to the reviewer:** whether the words are the best ones, whether a sentence says what the statement says, and whether two names sit too close. The script reads the text of the files, so it can't see hypotheses declared by `variable`, the cases of an inductive type, or two definitions of one thing. Lean files under `topics/` follow the rule as they are touched; the script doesn't read them.
+**Left to the reviewer:** whether the words are the best ones, whether a sentence says what the statement says, whether two names sit too close, and whether a thing is defined twice.
+
+**What the script can't see.** It reads the text of the files, not Lean's own parse, so these are the reviewer's too:
+
+- hypotheses declared by `variable`, or after the colon (`: ∀ positive : 0 < x, …`);
+- a hypothesis whose type has no relation sign and isn't a test defined in this repo or one of Lean's usual ones (`IsUnit x`, `Even n` are seen);
+- the case of a definition that doesn't say what it hands back;
+- `k` used as a count when its type isn't `Nat` or `Fin`, or beside `circK k`;
+- the cases of an inductive type, a structure's constructor, notations, macros and the names of tactics;
+- Lean files under `topics/`, which follow the rule as they are touched.
 
 ## Renaming an old name
 

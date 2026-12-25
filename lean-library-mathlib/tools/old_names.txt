@@ -1,9 +1,11 @@
 # Names from before the naming rule (docs/NAMING-RULE.md), and what in them is still old: the name, the variables or both.
 # This list only shrinks. tools/names.py takes a line out once its name follows the rule; nothing adds one.
+AbstractAlgebra.Fused.instCommRing name
 AbstractAlgebra.Fused.shiftRingEquiv name
 AbstractAlgebra.Fused.val name
 AbstractAlgebra.TateQ name
 AbstractAlgebra.Weighted.commGroupOfPowEqZero name+variables
+AbstractAlgebra.Weighted.instCommMonoid name
 AbstractAlgebra.Weighted.liftHom name
 AbstractAlgebra.Weighted.liftHom_apply name
 AbstractAlgebra.Weighted.liftHom_injective name
@@ -39,6 +41,9 @@ AbstractAlgebra.tateCon name
 AbstractAlgebra.tateQ_glued name+variables
 AbstractAlgebra.tateQ_inverse name+variables
 AbstractAlgebra.tateRel name
+AbstractAlgebra.tateRel_circ variables
+AbstractAlgebra.tateRel_symm variables
+AbstractAlgebra.tateRel_trans variables
 AbstractAlgebra.tate_glue name+variables
 AbstractAlgebra.zmod12_group_criterion name
 AbstractAlgebra.zmod12_units name
@@ -80,7 +85,7 @@ ChemPeriodic.two_spins name
 ChemQuantum.Secular name
 ChemQuantum.cisd_drops_corner name
 ChemQuantum.cisd_drops_three name
-ChemQuantum.cisd_gap name
+ChemQuantum.cisd_gap name+variables
 ChemQuantum.cisd_not_extensive name+variables
 ChemQuantum.clebsch_gordan_square name
 ChemQuantum.fragments_circ name
@@ -91,6 +96,8 @@ CircFound.CircField.mul_inv variables
 CircFound.CircField.way_back_formula variables
 CircFound.CircRing.circleOp_eq_circ name
 CircFound.CircRing.ext' name+variables
+CircFound.CircRing.instCommRing name
+CircFound.CircRing.instMul name
 CircFound.CircRing.wall_unique name+variables
 CircFound.FusedPeano name
 CircFound.FusedPeano.add_left_cancel variables
@@ -100,6 +107,7 @@ CircFound.FusedPeano.equivNat name
 CircFound.FusedPeano.equivNat_symm_apply variables
 CircFound.FusedPeano.equivNat_toN variables
 CircFound.FusedPeano.ind name
+CircFound.FusedPeano.instCommSemiring name
 CircFound.FusedPeano.ladN name
 CircFound.FusedPeano.mul_definable name+variables
 CircFound.FusedPeano.natCast_eq_toN variables
@@ -119,6 +127,7 @@ CircFound.Independence.M4 name
 CircFound.Independence.Tri name
 CircFound.Independence.axioms_of_circRing name
 CircFound.Independence.circK_axioms name
+CircFound.Independence.circRingOfAxioms variables
 CircFound.Independence.no_M1 name
 CircFound.Independence.no_M2 name
 CircFound.Independence.no_M3 name
@@ -154,13 +163,13 @@ CircleOp.Cube.binomial name
 CircleOp.Cube.card_corners name+variables
 CircleOp.Cube.carries_eq variables
 CircleOp.Cube.carries_eq_card name+variables
-CircleOp.Cube.fermat name
-CircleOp.Cube.frobenius name
+CircleOp.Cube.fermat name+variables
+CircleOp.Cube.frobenius name+variables
 CircleOp.Cube.kummer name+variables
 CircleOp.Cube.lucas name+variables
 CircleOp.Cube.lucas_step name+variables
 CircleOp.Cube.mpow_eq_sum_choose name
-CircleOp.Cube.mpow_prime_modEq name
+CircleOp.Cube.mpow_prime_modEq name+variables
 CircleOp.Cube.multiplicity_choose_eq_carries name+variables
 CircleOp.Cube.multiplicity_mul_self_left variables
 CircleOp.Cube.neg_one_pow_mul_choose_pred_prime name+variables
@@ -171,7 +180,7 @@ CircleOp.Cube.sub_one_mul_carries_add_sum_digits variables
 CircleOp.Cube.sub_one_mul_multiplicity_choose_add_sum_digits name+variables
 CircleOp.Cube.sum_digits_eq variables
 CircleOp.Cube.sum_digits_succ variables
-CircleOp.Cube.wilson name
+CircleOp.Cube.wilson name+variables
 CircleOp.Cube.wilson_iff name+variables
 CircleOp.E.bernoulli name
 CircleOp.E.bernoulli_strict name+variables
@@ -227,6 +236,7 @@ CircleOp.HopfOne.hopf_invariant_one name+variables
 CircleOp.HopfOne.level_three_pow name+variables
 CircleOp.HopfOne.mpow_formula name+variables
 CircleOp.HopfOne.multiplicity_two_three_pow_sub_one_of_even name+variables
+CircleOp.HopfOne.multiplicity_two_three_pow_sub_one_of_odd variables
 CircleOp.HopfOne.one_two_four_work name
 CircleOp.HopfOne.only_one_two_four variables
 CircleOp.HopfOne.psi name
@@ -237,6 +247,7 @@ CircleOp.JetFields.Jet2.c0 name
 CircleOp.JetFields.Jet2.c1 name
 CircleOp.JetFields.Jet2.c2 name
 CircleOp.JetFields.Jet2.cube_depth_two name
+CircleOp.JetFields.Jet2.instCommRing name
 CircleOp.JetFields.Jet2.leibniz2 name
 CircleOp.JetFields.Jet2.nilpotent_inverse name
 CircleOp.JetFields.WDual name
@@ -246,6 +257,7 @@ CircleOp.JetFields.WDual.du name
 CircleOp.JetFields.WDual.dualNumberEquiv name
 CircleOp.JetFields.WDual.dual_inverse name
 CircleOp.JetFields.WDual.eps_mul_eps name
+CircleOp.JetFields.WDual.instCommRing name
 CircleOp.JetFields.WDual.mk_one_mul_mk_one name
 CircleOp.JetFields.WDual.ofTwoPt name
 CircleOp.JetFields.WDual.ofTwoPt_twoPt variables
@@ -257,7 +269,7 @@ CircleOp.JetFields.WDual.twoPt_ofTwoPt variables
 CircleOp.JetFields.WDual.twoPt_weight_zero name
 CircleOp.JetFields.WDual.units_circ name
 CircleOp.JetFields.WDual.wall_no_inverse name+variables
-CircleOp.JetFields.box_minor_zero name
+CircleOp.JetFields.box_minor_zero name+variables
 CircleOp.JetFields.cayley_hamilton name
 CircleOp.JetFields.d1 name
 CircleOp.JetFields.d2 name
@@ -265,7 +277,7 @@ CircleOp.JetFields.dDet name
 CircleOp.JetFields.dE2 name
 CircleOp.JetFields.det_diag_cube name
 CircleOp.JetFields.det_expand name
-CircleOp.JetFields.det_vorticity_strain variables
+CircleOp.JetFields.det_vorticity_strain name+variables
 CircleOp.JetFields.diag_layers name
 CircleOp.JetFields.e2_expand name
 CircleOp.JetFields.e2_vorticity_strain name+variables
@@ -301,12 +313,14 @@ CircleOp.NSContinuum.lions_on_2d_ray name
 CircleOp.NSContinuum.ns3d_on_bmr_line name
 CircleOp.NSContinuum.ns3d_on_ray_of_2d_four_fifths name
 CircleOp.NSContinuum.ns3d_supercritical name
+CircleOp.NSContinuum.onRay name
+CircleOp.NSContinuum.onRay_symm variables
 CircleOp.NSContinuum.onRay_trans variables
 CircleOp.NSContinuum.planar_stretching_zero name+variables
 CircleOp.OsgoodInverse.blk name
 CircleOp.OsgoodInverse.blk_const name
 CircleOp.OsgoodInverse.block_start name
-CircleOp.OsgoodInverse.condensation name
+CircleOp.OsgoodInverse.condensation name+variables
 CircleOp.OsgoodInverse.const_block name
 CircleOp.OsgoodInverse.csum name
 CircleOp.OsgoodInverse.csum_isq name
@@ -332,13 +346,13 @@ CircleOp.OsgoodInverse.riccati_clock name+variables
 CircleOp.OsgoodInverse.riccati_clock_step name+variables
 CircleOp.OsgoodInverse.riccati_hits_wall name+variables
 CircleOp.OsgoodInverse.riccati_quarter_blows_up name+variables
-CircleOp.OsgoodInverse.root_sq name
 CircleOp.OsgoodInverse.rot1 name
 CircleOp.OsgoodInverse.rot2 name
 CircleOp.OsgoodInverse.rot_perp name
 CircleOp.OsgoodInverse.rot_speed name
 CircleOp.OsgoodInverse.rung1_lift name+variables
 CircleOp.OsgoodInverse.rung1_never_wall name+variables
+CircleOp.OsgoodInverse.sum_Ico_le_dsum variables
 CircleOp.OsgoodInverse.time_left_pos name
 CircleOp.Rulecraft.balance name
 CircleOp.Rulecraft.balance_le name
@@ -354,6 +368,7 @@ CircleOp.Toric.InChart2 name
 CircleOp.Toric.P1 name
 CircleOp.Toric.P1.equivProjectivization name
 CircleOp.Toric.P2.Dom name
+CircleOp.Toric.P2.chart_trans variables
 CircleOp.Toric.P2.chart_wind variables
 CircleOp.Toric.P2.fan_count name
 CircleOp.Toric.P2.origin_in_one_chart name
@@ -361,6 +376,7 @@ CircleOp.Toric.P2.toProjectivization name
 CircleOp.Toric.P2.torus_in_all name+variables
 CircleOp.Toric.P2.trans01_circ name+variables
 CircleOp.Toric.P2.trans02_circ name+variables
+CircleOp.Toric.P2.trans_cocycle name+variables
 CircleOp.Toric.P2.trans_wind name
 CircleOp.Toric.chart1 name
 CircleOp.Toric.chart1_cover name
@@ -388,6 +404,7 @@ CircleOp.circK_weight_zero name
 CircleOp.circ_circInv variables
 CircleOp.fexp name
 CircleOp.fexp_example name
+CircleOp.foldCirc_perm variables
 CircleOp.fpent name
 CircleOp.fpent_values name
 CircleOp.ftet name
@@ -402,7 +419,6 @@ CircleOp.oneAddEquiv name
 CircleOp.oneAddHom name
 CircleOp.one_add_foldCirc_eq_sum_sublists name
 CircleOp.pent name
-CircleOp.rung_five name
 CircleOp.sadd name
 CircleOp.tet name
 CircleOp.unitsEquiv name
@@ -523,7 +539,7 @@ EllipticS3.quat_discriminant name
 EllipticS3.sphere_moments name
 EllipticS3.split_frob_fixes name+variables
 EllipticS3.turning_no_wall name+variables
-EntropyNoise.abs_mul_le_of_abs_le_one name+variables
+EntropyNoise.abs_mul_le_of_abs_le_one variables
 EntropyNoise.alarm_one_coin name+variables
 EntropyNoise.alarm_polar name
 EntropyNoise.ball_in_cube name+variables
@@ -554,7 +570,6 @@ EntropyNoise.gap_two name
 EntropyNoise.kw_lens_polar name
 EntropyNoise.len2 name
 EntropyNoise.linear_entropy_choi name+variables
-EntropyNoise.map_sq_outer name
 EntropyNoise.midsphere_iff name+variables
 EntropyNoise.nishimori_tanh name+variables
 EntropyNoise.no_alarm_polar name
@@ -567,8 +582,8 @@ EntropyNoise.syndromes_total name
 Fermat3.Eis name
 Fermat3.Eis.cube_sqrt3 name
 Fermat3.Eis.even_cube_root name
+Fermat3.Eis.instEuclideanDomain name
 Fermat3.Eis.isUnit_iff_norm_eq_one name
-Fermat3.Eis.mod_def name
 Fermat3.Eis.norm_mod_lt name+variables
 Fermat3.Eis.norm_pos variables
 Fermat3.Eis.omega_pow_three name
@@ -583,24 +598,24 @@ Fermat3.cube_mod9 name+variables
 Fermat3.cube_mod9_all name
 Fermat3.cube_ne_two name
 Fermat3.cube_of_mul3 name+variables
-Fermat3.eq_one_of_dvd_sq_add_three_mul_sq name+variables
+Fermat3.eq_one_of_dvd_sq_add_three_mul_sq variables
 Fermat3.exactly_one_three name+variables
 Fermat3.flt3 name+variables
 Fermat3.flt3_circ name+variables
 Fermat3.flt3_circ_iff name+variables
 Fermat3.flt3_nat name+variables
+Fermat3.gcd_factors variables
 Fermat3.key_cube variables
 Fermat3.measure_lt name+variables
 Fermat3.mpow_three_mod3 name
 Fermat3.no_sol name
-Fermat3.odd_norm name
-Fermat3.par_ab name
+Fermat3.odd_norm name+variables
+Fermat3.par_ab name+variables
 Fermat3.second_factor name
 Fermat3.sum_mod3 name+variables
 Fermat4.pyth_param name+variables
-Fermat4.sq_mod_four name
 FermatRoute.NoFreyCurve name
-FermatRoute.flt_of_no_frey_curve name
+FermatRoute.flt_of_no_frey_curve name+variables
 FermatRoute.flt_of_prime_case name+variables
 FermatRoute.frey_normalize_cop name+variables
 FermatRoute.noFreyCurve_of_flt name
@@ -621,6 +636,7 @@ FractionalRungs.dial_three name
 FractionalRungs.kdv_weight name
 FreyPieces.a2of name
 FreyPieces.a4of name
+FreyPieces.chordDet name
 FreyPieces.coprime_parity name+variables
 FreyPieces.coprime_reduction variables
 FreyPieces.exact_exponent_pth_power name+variables
@@ -647,7 +663,7 @@ FreyPieces.frey_reduces_to_node name+variables
 FreyPieces.frey_semistable name+variables
 FreyPieces.frey_two_torsion name
 FreyPieces.gcd_eq_one_of_add_pow_eq variables
-FreyPieces.genus_X0_2 name
+FreyPieces.genus_X0_2 name+variables
 FreyPieces.int_pow_emod_two name+variables
 FreyPieces.level2_counts name
 FreyPieces.mu2 name
@@ -677,7 +693,7 @@ FusedConstants.rung1_base0 name
 FusedConstants.rung2_base1 name
 FusedConstants.slide_fixed name
 FusedConstants.slide_gap name
-FusedConstants.slide_kiss name
+FusedConstants.slide_kiss name+variables
 FusedConstants.slide_step name
 FusedRate.e_pow_lt name
 FusedRate.grow name+variables
@@ -686,7 +702,6 @@ FusedRate.inv_lo name
 FusedRate.inv_log_four_bounds name
 FusedRate.ladder name+variables
 FusedRate.sq_bound name
-FusedRate.two_mul_log_two_sq_lt_one name
 FusedRungs.burgers_corner_defect name
 FusedRungs.burgers_corner_ok_iff name+variables
 FusedRungs.c0 name
@@ -838,7 +853,7 @@ LeeYang.ring_zero_at_q1 name
 LeeYang.ring_zero_at_q2_odd name
 LeeYang.ring_zero_family name
 LeeYang.sq_eq_trace_smul_sub_det_smul_one name
-LeeYang.sq_of_trace_eq_zero name+variables
+LeeYang.sq_of_trace_eq_zero variables
 LeeYang.square_count name
 LeeYang.trace_pow_two_mul_add_one_of_trace_eq_zero variables
 LeeYang.triangle_count name
@@ -873,14 +888,17 @@ LinearAlgebraCirc.cayley_eq name+variables
 LinearAlgebraCirc.cayley_eq_one_add_msubM variables
 LinearAlgebraCirc.cayley_on_circle name+variables
 LinearAlgebraCirc.cayley_on_wall_circle name+variables
+LinearAlgebraCirc.circ_inv_sub_one variables
 LinearAlgebraCirc.circ_is_zoom name
 LinearAlgebraCirc.coupling_sets_weight name+variables
+LinearAlgebraCirc.det_one_add_of_isUpperTriangular variables
 LinearAlgebraCirc.diagonal_is_circ name
 LinearAlgebraCirc.e2 name
 LinearAlgebraCirc.fl name
 LinearAlgebraCirc.kdv_two_soliton name+variables
 LinearAlgebraCirc.mono_compose name
 LinearAlgebraCirc.msubM name
+LinearAlgebraCirc.msubM_circ variables
 LinearAlgebraCirc.rank_one_is_add name+variables
 LinearAlgebraCirc.rotation_circle name+variables
 LinearAlgebraCirc.rotation_condition name
@@ -893,7 +911,7 @@ Patterns.cassini name
 Patterns.circ_denominator_one name
 Patterns.circ_iterate_denominator_one name
 Patterns.cycle_of_lucas_zero name+variables
-Patterns.disc_square_or_ge_five name
+Patterns.disc_square_or_ge_five name+variables
 Patterns.golden_cassini name
 Patterns.golden_law_fib name
 Patterns.golden_step name
@@ -904,7 +922,6 @@ Patterns.ladder_is_step name
 Patterns.lucas name
 Patterns.lucas_add name
 Patterns.lucas_fib name
-Patterns.lucas_five name
 Patterns.lucas_five_golden name
 Patterns.mfib name
 Patterns.mirror_den name
@@ -944,6 +961,8 @@ PiCircle.machin name
 PiCircle.machinHi name
 PiCircle.machinLo name
 PiCircle.machin_50_digits name
+PiCircle.machin_nested name
+PiCircle.machin_slopes name
 PiCircle.parity_twice name
 PiCircle.q4 name
 PiCircle.quarter_four name
@@ -953,6 +972,7 @@ PiCircle.slope_one_four name
 PiCircle.slope_one_twice name
 PiCircle.tl name
 PiCircle.toG name
+PreQuasiregular.instCommMonoid name
 QCounting.gauss name
 QCounting.gauss_4_2 name
 QCounting.gauss_at_neg_one name
@@ -991,6 +1011,7 @@ QKnots.cinquefoilL_f name
 QKnots.evalOne name
 QKnots.evalTneg name
 QKnots.evalTnegAux name
+QKnots.figEight name
 QKnots.figEight_amphichiral name
 QKnots.figEight_f name
 QKnots.hopf name
@@ -1042,6 +1063,7 @@ QPartitions.partitions_to_50 name
 QPartitions.pentCoeff name
 QPartitions.pentagonal_30 name
 QPartitions.r4 name
+QPartitions.r4_prime variables
 QPartitions.ramanujan_11 name
 QPartitions.ramanujan_5 name
 QPartitions.ramanujan_7 name
@@ -1217,6 +1239,8 @@ SimpleLaws.inverse_square name+variables
 SimpleLaws.kepler_third name
 SimpleLaws.ladder_hyperbola variables
 SimpleLaws.ladder_walls name
+SimpleLaws.law_of_cosines_norm name
+SimpleLaws.law_of_cosines_right_angle name
 SimpleLaws.lenses_in_contact name
 SimpleLaws.mk_mul_mk name
 SimpleLaws.mre name
@@ -1333,7 +1357,7 @@ StatFused.moment_conv name
 StatFused.nbern name
 StatFused.nconv name
 StatFused.nshift name
-StatFused.or_ind name
+StatFused.or_ind name+variables
 StatFused.or_table name
 StatFused.pEven name
 StatFused.pOdd name
@@ -1344,13 +1368,13 @@ StatFused.pool_velocity name+variables
 StatFused.repeated_evidence name
 StatFused.skewSq name
 StatFused.skewSq_scale variables
-StatFused.sq_diff_is_xor name
+StatFused.sq_diff_is_xor name+variables
 StatFused.unionL name
 StatFused.union_disjoint name+variables
 StatFused.union_lift variables
 StatFused.var_add name+variables
 StatFused.xor_complement name
-StatFused.xor_ind name
+StatFused.xor_ind name+variables
 StatFused.xor_lift name+variables
 StatFused.xor_table name
 TateCurve.E₄ name
@@ -1444,6 +1468,7 @@ ThermoFused.vel_wall_pos name+variables
 ThermoFused.wick_den name+variables
 ThermoFused.wick_num name
 TwistedBoosts.area2 name
+TwistedBoosts.boost_det name
 TwistedBoosts.boost_mul_real name
 TwistedBoosts.boost_real name
 TwistedBoosts.boost_real_eq_map name

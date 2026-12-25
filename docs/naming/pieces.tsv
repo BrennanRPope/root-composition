@@ -26,6 +26,12 @@ one	1
 two	2
 three	3
 four	4
+five	5
+six	6
+seven	7
+eight	8
+nine	9
+ten	10
 add	+
 neg	− of one number; at the end of a name, below 0
 sub	− between two numbers
@@ -34,6 +40,9 @@ pow	^
 div	/
 smul	•
 inv	⁻¹
+mod	%
+abs	|x|
+sq	the power 2
 dvd	divides
 sum	∑
 prod	∏
@@ -86,3 +95,10 @@ succ	n + 1
 cast	a number read in another number type
 natCast	a whole number read in another number type
 intCast	an integer read in another number type
+fst	the first of a pair
+snd	the second of a pair
+ite	if … then … else …
+true	True
+false	False
+min	the smaller of two
+max	the larger of two

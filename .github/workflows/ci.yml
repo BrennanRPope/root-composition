@@ -67,10 +67,19 @@ jobs:
       - name: Install check libraries
         run: python -m pip install -r tools/requirements-checks.txt
 
+      - name: Unit tests of the naming check (tools/tests)
+        run: python -m unittest discover -s tools/tests
+
       - name: Names follow the naming rule (new and renamed ones; old ones are on lists that only shrink; docs/NAMING-RULE.md)
+        env:
+          BASE: ${{ github.base_ref }}
         run: |
-          python -m unittest discover -s tools/tests
-          python tools/names.py --check
+          if [ -n "$BASE" ]; then
+            git fetch -q --depth=1 origin "$BASE"
+            python tools/names.py --check --base FETCH_HEAD
+          else
+            python tools/names.py --check
+          fi
 
       - name: Tree codes agree (docs/TREE.tsv, folders, page headers, Lean file names)
         run: python tools/tree.py
