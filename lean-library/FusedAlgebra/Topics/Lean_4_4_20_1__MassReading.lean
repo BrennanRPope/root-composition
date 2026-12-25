@@ -23,6 +23,7 @@
   physics supports listed under claim C144 (docs/claims.csv); the math result C115 needs none of them.
 -/
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
+import FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace LeaningHelix.Zigzag

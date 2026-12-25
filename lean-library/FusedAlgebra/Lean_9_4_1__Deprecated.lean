@@ -15,6 +15,8 @@
   are added with `addDecl`, so they have no source range and Check.lean does not
   count them as theorems.
 
+  The physics pages' old names are in `Lean_9_4_1__PhysicsDeprecated`, in the physics library (Dec 25, 2026).
+
   Not kept: the old notation a ⊞ b (now a ◯ b, `open scoped CircleOp`) and the
   local ✳ infixes, which were never exported.
 -/
@@ -27,8 +29,6 @@ import FusedAlgebra.Foundations.Lean_0_1_1__Independence
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano
 import FusedAlgebra.Topics.Lean_0_3_3__ClosingRate
 import FusedAlgebra.Topics.Lean_8_4_5__Consensus
-import FusedAlgebra.Topics.Lean_5_5_3__DarkSector
-import FusedAlgebra.Topics.Lean_8_5_2__DataCenter
 import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Topics.Lean_8_4_1__Finance
 import FusedAlgebra.Topics.Lean_0_3_3__FusedConstants
@@ -39,27 +39,9 @@ import FusedAlgebra.Topics.Lean_0_4_1__Landscape
 import FusedAlgebra.Topics.Lean_0_2_3__RungShape
 import FusedAlgebra.Topics.Lean_7_4_2__Elliptic
 import FusedAlgebra.Topics.Lean_7_4_2__EllipticS3
-import FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics
-import FusedAlgebra.Topics.Lean_4_1_1__Relativity
 import FusedAlgebra.Topics.Lean_5_2_3__LeeYang
 import FusedAlgebra.Topics.Lean_5_2_3__LeeYangCluster
 import FusedAlgebra.Topics.Lean_5_2_3__LeeYangSpill
-import FusedAlgebra.Topics.Lean_4_1_2__TwistedBoosts
-import FusedAlgebra.Topics.Lean_4_1_2__GravityProbeB
-import FusedAlgebra.Topics.Lean_4_1_2__BinaryPulsar
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_4__ChemBonding
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_5__ChemStoichiometry
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_6__ChemGas
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_8__ChemEquilibrium
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_9__ChemRates
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_10__ChemElectro
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_11__ChemAcids
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_12__ChemOrganic
-import FusedAlgebra.Topics.Chemistry.Lean_8_1_13__ChemBiochem
 import FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections
 import FusedAlgebra.Topics.Lean_7_1_6__LogicSets
 import FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory
@@ -80,21 +62,9 @@ import FusedAlgebra.Topics.Lean_5_2_5__DiamondLattice
 import FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses
 import FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves
 import FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers
-import FusedAlgebra.Topics.Biology.Lean_8_2_1__MolecularBiology
-import FusedAlgebra.Topics.Biology.Lean_8_2_2__Metabolism
-import FusedAlgebra.Topics.Biology.Lean_8_2_3__CellBiology
-import FusedAlgebra.Topics.Biology.Lean_8_2_4__Genetics
-import FusedAlgebra.Topics.Biology.Lean_8_2_5__Development
-import FusedAlgebra.Topics.Biology.Lean_8_2_6__Physiology
-import FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience
-import FusedAlgebra.Topics.Biology.Lean_8_2_8__Evolution
-import FusedAlgebra.Topics.Biology.Lean_8_2_9__Population
-import FusedAlgebra.Topics.Biology.Lean_8_2_10__Ecology
-import FusedAlgebra.Topics.Biology.Lean_8_2_11__Behaviour
 import FusedAlgebra.Topics.Lean_1_4_5__FractionalPowerset
 import FusedAlgebra.Topics.Lean_0_4_2__NumberPlane
 import FusedAlgebra.Topics.Lean_0_4_2__GeometryTrig
-import FusedAlgebra.Topics.Lean_0_4_2__EarlyScience
 import FusedAlgebra.Topics.Lean_9_2_4__Patterns
 import FusedAlgebra.Topics.Lean_9_2_4__EllipticCounting
 import FusedAlgebra.Topics.Lean_0_3_2__Pi
@@ -106,14 +76,12 @@ import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 import FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse
 import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
 import FusedAlgebra.Topics.Lean_7_1_2__DialSweep
-import FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__QCounting
 import FusedAlgebra.Topics.Lean_5_4_1__SolitonsRungs
 import FusedAlgebra.Topics.Lean_6_2_2__NavierStokes
-import FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise
 import FusedAlgebra.Topics.Lean_8_4_3__Rulecraft
 import FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts
 import FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane
@@ -126,9 +94,6 @@ import FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3
 import FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces
 import FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute
 import FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap
-import FusedAlgebra.Topics.Lean_4_2_1__GeneralRelativity
-import FusedAlgebra.Topics.Lean_4_2_2__GRBridges
-import FusedAlgebra.Topics.Lean_5_1_1__Electromagnetism
 import FusedAlgebra.Topics.Lean_6_6__PvsNP
 import FusedAlgebra.Topics.Lean_1_4_6__PowersetDials
 import FusedAlgebra.Topics.Lean_1_1_4__DialSurvey
@@ -136,7 +101,6 @@ import FusedAlgebra.Topics.Lean_1_2_4__SizeDialResidual
 import FusedAlgebra.Topics.Lean_1_1_4_1__DialWall
 import FusedAlgebra.Topics.Lean_1_5_3__FractalBoxes
 import FusedAlgebra.Topics.Lean_1_5_4__FractalDials
-import FusedAlgebra.Topics.Lean_5_5_2__DialPotential
 import FusedAlgebra.Topics.Lean_1_2_3__RepetitionDial
 import FusedAlgebra.Topics.Lean_1_5_2__ZoomDial
 import FusedAlgebra.Topics.Lean_9_4_1__Conventions
@@ -551,16 +515,6 @@ deprecated_alias AbstractAlgebra.tateRel_multAdd := AbstractAlgebra.tateRel_circ
 deprecated_alias AbstractAlgebra.wAdd_commMonoid := AbstractAlgebra.circK_commMonoid
 deprecated_alias AbstractAlgebra.wAdd_unit_iff := AbstractAlgebra.circK_unit_iff
 
--- FusedAlgebra.Topics.Biology.Lean_8_2_3__CellBiology
-deprecated_alias CellBiology.ci_is_wAdd := CellBiology.ci_is_circK
-
--- FusedAlgebra.Topics.Biology.Lean_8_2_2__Metabolism
-deprecated_alias Metabolism.bisub_is_wAdd := Metabolism.bisub_is_circK
-deprecated_alias Metabolism.wAdd_comm' := Metabolism.circK_comm'
-
--- FusedAlgebra.Topics.Biology.Lean_8_2_1__MolecularBiology
-deprecated_alias MolecularBiology.bind2_is_wAdd := MolecularBiology.bind2_is_circK
-
 -- FusedAlgebra.Topics.Lean_7_2_1__Calculus
 deprecated_alias MultAdd.Calculus.cubes_example := CircleOp.Calculus.cubes_example
 deprecated_alias MultAdd.Calculus.dif := CircleOp.Calculus.dif
@@ -599,15 +553,6 @@ deprecated_alias MultAdd.Calculus.ts_exp := CircleOp.wpow_lift
 deprecated_alias MultAdd.Calculus.ts_exp_mul := CircleOp.Calculus.ts_exp_mul
 deprecated_alias MultAdd.Calculus.ts_inverse := CircleOp.Calculus.ts_inverse
 
--- FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation
-deprecated_alias ChemConservation.fugacity_multAdd := ChemConservation.fugacity_circ
-
--- FusedAlgebra.Topics.Chemistry.Lean_8_1_7__ChemGibbs
-deprecated_alias ChemGibbs.independent_multAdd := ChemGibbs.independent_circ
-
--- FusedAlgebra.Topics.Chemistry.Lean_8_1_1__ChemQuantum
-deprecated_alias ChemQuantum.fragments_multAdd := ChemQuantum.fragments_circ
-
 -- FusedAlgebra.Topics.Lean_7_1_4__Clifford
 deprecated_alias CliffordW.B4.lift_multAdd := CliffordW.B4.lift_circ
 deprecated_alias CliffordW.dual_multAdd := CliffordW.dual_circ
@@ -620,16 +565,6 @@ deprecated_alias Combinatorics.foldMA_replicate := Combinatorics.foldCirc_replic
 
 -- FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
 deprecated_alias ComplexAnalysis.two_walls_multAdd := ComplexAnalysis.two_walls_circ
-
--- FusedAlgebra.Topics.Lean_5_5_3__DarkSector
-deprecated_alias DarkSector.foldMA_ge_sum := DarkSector.foldCirc_ge_sum
-deprecated_alias DarkSector.multAdd_ge_add := DarkSector.circ_ge_add
-deprecated_alias DarkSector.multAdd_growth_is_exponential := DarkSector.circ_growth_is_exponential
-
--- FusedAlgebra.Topics.Lean_8_5_2__DataCenter
-deprecated_alias DataCenterFused.foldMA_lift_nat := DataCenterFused.foldCirc_lift_nat
-deprecated_alias DataCenterFused.foldMA_split := DataCenterFused.foldCirc_split
-deprecated_alias DataCenterFused.foldMA_swap := DataCenterFused.foldCirc_swap
 
 -- FusedAlgebra.Topics.Lean_5_5_2__DialPotential
 deprecated_alias DialPotential.multAdd_mirror := CircleOp.Rulecraft.thermostat_residue
@@ -736,10 +671,6 @@ deprecated_alias MultAdd.E.wt_ge := CircleOp.E.wt_ge
 deprecated_alias MultAdd.E.wt_le := CircleOp.E.wt_le
 deprecated_alias MultAdd.E.wt_nonneg := CircleOp.E.wt_nonneg
 
--- FusedAlgebra.Topics.Lean_5_1_1__Electromagnetism
-deprecated_alias Electromagnetism.doppler_multAdd := Electromagnetism.doppler_circ
-deprecated_alias Electromagnetism.stokes_multAdd := Electromagnetism.stokes_circ
-
 -- FusedAlgebra.Topics.Lean_7_4_2__Elliptic
 deprecated_alias EllipticLead.multAdd_curve_d := EllipticLead.circ_curve_d
 deprecated_alias EllipticLead.tate_q0_is_multAdd := EllipticLead.tate_q0_is_circ
@@ -784,10 +715,6 @@ deprecated_alias FunctionalAnalysis.det_madd_swap := FunctionalAnalysis.det_circ
 deprecated_alias FunctionalAnalysis.opMA := FunctionalAnalysis.opCirc
 deprecated_alias FunctionalAnalysis.opMA_comm_eq := FunctionalAnalysis.opCirc_comm_eq
 deprecated_alias FunctionalAnalysis.tr_madd_swap := FunctionalAnalysis.tr_circ_swap
-
--- FusedAlgebra.Topics.Lean_4_2_2__GRBridges
-deprecated_alias GRBridges.backward_part_multAdd := GRBridges.backward_part_circ
-deprecated_alias GRBridges.forward_part_multAdd := GRBridges.forward_part_circ
 
 -- FusedAlgebra.Topics.Lean_7_5_3__GameTheory
 deprecated_alias GameTheory.odds_multAdd := GameTheory.odds_circ
@@ -1261,9 +1188,6 @@ deprecated_alias QPartitions.euler_is_multAdd_30 := QPartitions.euler_is_circ_30
 -- FusedAlgebra.Topics.QAcross.Lean_7_4_4__QCounting
 deprecated_alias QCounting.ising_multAdd := QCounting.ising_circ
 
--- FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise
-deprecated_alias QuantumNoise.madd_inverse := QuantumNoise.circ_inverse
-
 -- FusedAlgebra.Topics.Lean_8_4_3__Rulecraft
 deprecated_alias MultAdd.Rulecraft.balance := CircleOp.Rulecraft.balance
 deprecated_alias MultAdd.Rulecraft.balance_le := CircleOp.Rulecraft.balance_le
@@ -1285,9 +1209,6 @@ deprecated_alias SolitonsRungs.wAdd_three_corner := SolitonsRungs.circK_three_co
 -- FusedAlgebra.Topics.Lean_7_2_8__Statistics
 deprecated_alias StatFused.evidence_multAdd := StatFused.evidence_circ
 deprecated_alias StatFused.union_neg_foldMA := StatFused.union_neg_foldCirc
-
--- FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics
-deprecated_alias ThermoFused.chain3_multAdd := ThermoFused.chain3_circ
 
 -- FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs
 deprecated_alias MultAdd.Cube.IsPrime := CircleOp.Cube.IsPrime

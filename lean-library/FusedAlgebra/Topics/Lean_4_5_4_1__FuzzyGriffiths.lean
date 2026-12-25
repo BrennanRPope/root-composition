@@ -40,6 +40,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_4_5_4__FuzzyFrame
 import FusedAlgebra.Topics.Lean_5_2_3__LeeYang
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 open CircleOp FuzzyFrame
 

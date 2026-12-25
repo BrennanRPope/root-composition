@@ -389,6 +389,8 @@ import FusedAlgebra.Topics.Lean_7_1_5_1__UnionsOnDials
 import FusedAlgebra.Topics.Lean_7_1_5_1_1__PropertiesLog
 import FusedAlgebra.Topics.Lean_4_4_29_38__LocalK
 import FusedAlgebra.Lean_9_4_1__Deprecated
+import FusedAlgebra.Lean_9_4_1__PhysicsDeprecated
+import FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
 import FusedAlgebra.Topics.Lean_4_4_20_1__MassReading
 import FusedAlgebra.Topics.Lean_0_4_4_2__Doubling
@@ -404,6 +406,7 @@ import FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition
 import FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents
 import FusedAlgebra.Topics.Lean_0_9_2__ContinuedFractions
 import FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges
+import FusedAlgebra.Foundations.Lean_9_2_5__PhysicsBridges
 import FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe
 import FusedAlgebra.Topics.Lean_0_4_4_6__Tropical
 import FusedAlgebra.Topics.Lean_7_4_2__LongFormCubicCurve

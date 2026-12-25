@@ -17,14 +17,6 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 namespace SimpleLaws
 open CircleOp
 
-/-! ## Counting -/
-
-/-- non-empty choices: a set of m things has 2^m − 1 non-empty subsets; joining two separate
-    sets combines those counts by the circle operation (pick from either, or both, but not nothing) -/
-theorem nonempty_subsets (m n : Nat) :
-    circ ((2 : Int) ^ m - 1) ((2 : Int) ^ n - 1) = (2 : Int) ^ (m + n) - 1 := by
-  rw [circ_sub_one, OrderedFieldFacts.pow_add]
-
 /-! ## Measurement -/
 
 /-- relative errors in a product combine by the circle operation, exactly (the textbook rule "they add"
@@ -149,52 +141,8 @@ theorem parallel_is_inverted_addition {K : Type} [Lean.Grind.Field K] (R S : K)
     _ = (R * R⁻¹) * (S * S⁻¹) := by rw [OrderedFieldFacts.div_mul_cancel hRS]; constructive_ring
     _ = 1 := by rw [e1, e2]; constructive_ring
 
-/-- the resistor ladder (1 Ω in series, then 1 Ω across, repeated): one section sends a load
-    Z = n/d to 1 + Z/(1 + Z) = (2n + d)/(n + d) -/
-def ladderStep (p : Int × Int) : Int × Int := (2 * p.1 + p.2, p.1 + p.2)
-
-def ladder : Nat → Int × Int
-  | 0 => (0, 1)
-  | n + 1 => ladderStep (ladder n)
-
-def fib : Nat → Int
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => fib (n + 1) + fib n
-
-/-- n sections ending in a short circuit give F(2n)/F(2n − 1): 1, 3/2, 8/5, 21/13, ... -/
-theorem ladder_fib (n : Nat) : ladder (n + 1) = (fib (2 * n + 2), fib (2 * n + 1)) := by
-  induction n with
-  | zero => decide
-  | succ n ih =>
-    have e1 : 2 * (n + 1) + 2 = (2 * n + 2) + 2 := by constructive_linarith
-    have e2 : 2 * (n + 1) + 1 = (2 * n + 1) + 2 := by constructive_linarith
-    rw [e1, e2]
-    simp only [ladder]
-    rw [show ladderStep (ladder n) = ladder (n + 1) from rfl, ih]
-    simp only [ladderStep, fib]
-    simp only [Prod.mk.injEq]
-    constructor <;> first | trivial | constructive_ring
-
-/-- the walls of one section are its fixed points: Z = (1 + 2Z)/(1 + Z) ⇔ Z² = Z + 1,
-    the golden ratio and −1/golden ratio (two real walls) -/
-theorem ladder_walls (n d : Int) : (2 * n + d) * d = n * (n + d) ↔ n * n = n * d + d * d := by
-  constructor
-  · intro h
-    calc n * n = n * (n + d) - n * d := by constructive_ring
-      _ = (2 * n + d) * d - n * d := by rw [h]
-      _ = n * d + d * d := by constructive_ring
-  · intro h
-    calc (2 * n + d) * d = n * d + d * d + n * d := by constructive_ring
-      _ = n * n + n * d := by rw [h]
-      _ = n * (n + d) := by constructive_ring
-
-/-- every ladder value sits on the hyperbola n² − nd − d² = −1, which hugs the golden wall:
-    so Z² − Z − 1 = −1/d² and the ladder walks into the wall -/
-theorem ladder_hyperbola (k : Nat) : (ladder k).1 * (ladder k).1 - (ladder k).1 * (ladder k).2
-    - (ladder k).2 * (ladder k).2 = -1 := by
-  induction k with
-  | zero => decide
-  | succ k ih => simp only [ladder, ladderStep]; rw [← ih]; constructive_ring
+-- The resistor ladder (1 Ω in series, then 1 Ω across, repeated) is a counting recurrence, so its facts are pure
+-- mathematics and are proved in `Lean_9_2_4__Patterns` under the same names (`ladderStep`, `ladder`, `fib`, `ladder_fib`,
+-- `ladder_walls`, `ladder_hyperbola`). So is the count of non-empty choices (`nonempty_subsets`).
 
 end SimpleLaws
