@@ -6,7 +6,8 @@ PASS O3b events of equal count lie at equal age: age read from the count is with
 PASS O5a answers for two pairs, a chain of four and a lopsided three: every write order gives the same exact table  108 runs of the log
 PASS O5b the pair passes both columns of the two-target check in either order, so in the one the past count gives  score 2.8284, values changed by the swap 32.2%
 PASS O6a one readable bit is enough to signal: the pair's coin, up or down  B's odds move by 0.707 when A changes setting
-PASS O6b a surprise: the rest of the start is safe to read in full, though it tells whether the two answers will agree  338 values of the hidden number, no signal from any
+PASS O6b a surprise: the rest of the start gives no signal even when read in full, though it tells whether the two answers will agree  338 values of the hidden number, no signal from any
+PASS O6d but reading it breaks the quantum column: runs that share a value of the number score 4 or 2, and no such group has the half-turn odds  238 values score 4, 100 score 2, none signals
 PASS O6c turning the pair's own zero by half a turn flips both answers and gives back the same collection of starts
 
-10/10 pass
+11/11 pass

@@ -10,13 +10,13 @@
 
   A. `order_unread_gives_no_signal`: if the order can't be read off the answers, neither place can signal. So "no signal"
      isn't a second assumption.
-  B. `rezeroing_makes_answers_even`: if turning the pair's own zero by half a turn flips the answers, and the starts are
-     as many turned as unturned, each answer comes up exactly half the time, whatever anyone chose. So a mark on the
-     start that such a turn leaves alone is safe to read.
+  B. `rezeroing_makes_answers_even`: if turning the pair by half a turn flips the answers, and the starts are as many turned
+     as unturned (the even start, a hypothesis here), each answer comes up exactly half the time, whatever anyone chose.
   C. `legal_orders_agree`: if swapping two far-apart neighbours in the write order changes no table, then every write
      order that respects "happened before" gives the same table, however many readings there are.
   D. `past_count_grows`: an event's past count grows along "happened before". So writing by past count is always legal,
-     and events with equal counts are far apart (`equal_counts_are_far_apart`).
+     and events with equal counts are far apart (`equal_counts_are_far_apart`). The count is final once an event is written
+     (`past_count_is_final`).
 
   Known: A in general form is the known tie between hidden orders and no signalling; C is the standard fact that swaps of
   unrelated neighbours join any two linear extensions; D is the counting form of Geroch's time function (1970). See the
@@ -85,12 +85,12 @@ theorem order_unread_gives_no_signal {w : Writer σ} {runs : List σ} (h : Order
       rfl
     rw [e b, e b']
 
-/-! ## B. Why the start can't be read against a place's own zero -/
+/-! ## B. What an even start gives -/
 
-/-- **Turning the pair's own zero makes every answer even.**
-Plain words: the pair shares no zero with the place that reads it, so a pair turned by half a turn is as good a start as the
-unturned one. If that turn flips the answer, then among the starts "up" and "down" come out equally often, whatever was chosen
-anywhere.
+/-- **An even start makes every answer even.**
+Plain words: suppose the collection of starts holds as many pairs turned by half a turn as unturned. If that turn flips the answer,
+then among the starts "up" and "down" come out equally often, whatever was chosen anywhere. That the starts are spread this way is
+assumed, not proved.
 Formal: if `turn` sends the list of runs to itself up to order and flips `value`, then twice the count of `true` is the number of
 runs. -/
 theorem rezeroing_makes_answers_even (turn : σ → σ) (value : σ → Bool) (runs : List σ)
@@ -197,6 +197,23 @@ theorem past_count_grows (trans : ∀ x y z, before x y → before y z → befor
       cases hx : decide (before x e) with
       | false => exact Nat.zero_le _
       | true => rw [imp x hx]; exact Nat.le_refl _
+
+/-- **The past count is final once an event is written.**
+Plain words: entries added later that didn't happen before e leave its count as it was, so the count can be used while the log grows.
+Formal: if no event of `later` is before e, then pastCount (log ++ later) e = pastCount log e. -/
+theorem past_count_is_final (log later : List E) {e : E} (h : ∀ x ∈ later, ¬ before x e) :
+    pastCount before (log ++ later) e = pastCount before log e := by
+  have z : ∀ l : List E, (∀ x ∈ l, ¬ before x e) → l.countP (fun x => decide (before x e)) = 0 := by
+    intro l
+    induction l with
+    | nil => intro _; rfl
+    | cons x t ih =>
+      intro hl
+      rw [List.countP_cons, ih fun y hy => hl y (List.mem_cons_of_mem _ hy), decide_eq_false (hl x (List.mem_cons_self ..))]
+      rfl
+  unfold pastCount
+  rw [List.countP_append, z later h]
+  rfl
 
 /-- **Events with equal past counts are far apart.** -/
 theorem equal_counts_are_far_apart (trans : ∀ x y z, before x y → before y z → before x z)

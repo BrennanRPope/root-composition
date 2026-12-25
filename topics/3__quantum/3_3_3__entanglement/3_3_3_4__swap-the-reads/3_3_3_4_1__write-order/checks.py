@@ -58,9 +58,12 @@ def second_b(starts, a, b): r = hidden_order().rule["AB"]; return F(sum(r(s, a, 
 def signal(starts): return max(abs(second_b(starts, 0, b) - second_b(starts, 1, b)) for b in (0, 1))
 coin = max(signal([s for s in HIDDEN if s[0] == c]) for c in (1, -1)); number = max(signal([s for s in HIDDEN if s[1] == k]) for k in range(D))
 check("O6a one readable bit is enough to signal: the pair's coin, up or down", coin > F(1, 2), f"B's odds move by {float(coin):.3f} when A changes setting")
-check("O6b a surprise: the rest of the start is safe to read in full, though it tells whether the two answers will agree", number == 0, f"{D} values of the hidden number, no signal from any")
+check("O6b a surprise: the rest of the start gives no signal even when read in full, though it tells whether the two answers will agree", number == 0, f"{D} values of the hidden number, no signal from any")
 turned = Step("turned", [(-c, k) for c, k in HIDDEN], hidden_order().rule["AB"], hidden_order().rule["BA"]); r = hidden_order().rule
+groups = [judge(Step("k", [s for s in HIDDEN if s[1] == k], hidden_order().rule["AB"], hidden_order().rule["BA"])) for k in range(D)]; four = sum(g["score"] == 4 for g in groups)
+check("O6d but reading it breaks the quantum column: runs that share a value of the number score 4 or 2, and no such group has the half-turn odds",
+      four + sum(g["score"] == 2 for g in groups) == D and not any(g["half turn"] for g in groups) and all(g["silent"] for g in groups), f"{four} values score 4, {D - four} score 2, none signals")
 check("O6c turning the pair's own zero by half a turn flips both answers and gives back the same collection of starts",
       sorted(turned.starts) == sorted(HIDDEN) and all(tuple(-x for x in r[o](s, a, b)) == r[o]((-s[0], s[1]), a, b) for o in r for s in HIDDEN for a, b in PAIRS))
-res["signal"] = [float(coin), float(number)]
+res["signal"] = [float(coin), float(number)]; res["groups"] = [four, D - four]
 print(f"\n{n_pass}/{n} pass"); json.dump(res, open(os.path.join(here, "results.json"), "w"), indent=0)
