@@ -5635,6 +5635,22 @@ FusedAlgebra.Topics.Lean_3_3_3_4_10__SharedStrand	SharedStrand.put_here
 FusedAlgebra.Topics.Lean_3_3_3_4_10__SharedStrand	SharedStrand.put_put	Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_10__SharedStrand	SharedStrand.put_there	
 FusedAlgebra.Topics.Lean_3_3_3_4_10__SharedStrand	SharedStrand.still_only	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.Mirror.same	
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.Mirror.square	
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.alike_is	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.area	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.balance_is	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.count_is	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.dot_comm	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.dot_mirrored	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.dot_mixed	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.dot_moved	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.half_of_the_score	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.mixed_dot	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.past_the_cap_the_order_shows	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.runs_is	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.total_add	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap	PastTheCap.unsigned	Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_1__WriteOrder	WriteOrder.countP_fst	propext
 FusedAlgebra.Topics.Lean_3_3_3_4_1__WriteOrder	WriteOrder.countP_le_of_imp	propext
 FusedAlgebra.Topics.Lean_3_3_3_4_1__WriteOrder	WriteOrder.countP_snd	propext

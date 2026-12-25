@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters. Each row car
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 9 at 0 (foundation), 33 at 1 (restates), 110 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 108 scores hinge on open work; each says how in its entry below.
+By importance: 9 at 0 (foundation), 33 at 1 (restates), 111 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 108 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -42,12 +42,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 77 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 78 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 118 known results read through the operation, 6 not found in print, 12 unsure. 77 are bounds. Write-ups: 146 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 12 unsure. 78 are bounds. Write-ups: 147 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -120,6 +120,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C152 | theorem | 2 | ready | reframing | If nobody can tell which of two far-apart steps was written first, one a rule applied here to each branch of a joint … | – |
 | C153 | theorem | 2 | ready | reframing | If nobody can tell in which order far-apart events were written, only the table of whole-number arrows counts and a … | – |
 | C154 | theorem | 2 | ready | reframing | Relativity's past and quantum theory's tie can be read off one list, of which strands met: if the pasts of two ends … | – |
+| C155 | theorem | 2 | ready | reframing, bound | If one end of a tie is read the quantum way, by mirrors on whole-number arrows with odds as squares, and the far end … | – |
 | C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on … | – |
 | C15 | checked result | 2 | ready | reframing | One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k = −i and Kac's telegraph walk … | C02 |
 | C95 | checked result | 2 | ready | reframing, bound | Given that meetings leave threads that outlive them (axiom 4, retired, C98), any share of threads that sync ends 3D at … | C73, C82, C93 |
@@ -467,6 +468,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
 - **C152** If nobody can tell which of two far-apart steps was written first, one a rule applied here to each branch of a joint table of whole-number … ([3.3.3.4.5-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md))
 - **C153** If nobody can tell in which order far-apart events were written, only the table of whole-number arrows counts and a zero arrow never … ([3.3.3.4.8-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_8__split-far-away-squares-here/README.md))
 - **C154** Relativity's past and quantum theory's tie can be read off one list, of which strands met: if the pasts of two ends lie in groups of … ([3.3.3.4.10-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-strand/README.md))
+- **C155** If one end of a tie is read the quantum way, by mirrors on whole-number arrows with odds as squares, and the far end is anything at all, … ([3.3.3.4.11-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_11__past-the-cap/README.md))
 
 ## Theorems
 
@@ -1252,6 +1254,16 @@ Relativity's past and quantum theory's tie can be read off one list, of which st
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-strand/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-strand/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (it unifies: the past and the tie, handed in apart until now, come from one list of meetings). *Hinges on:* Rises if the fixed log with counted starts can be built from the same list.
 - **Sources and notes:** Standard for quantum circuits; Henson, Lal and Pusey 2014; Reichenbach 1956 (common cause). Ours: one induction over the list, whole numbers only, in core Lean, choice-free. Put in by hand: the list, that meetings keep squares, an untied start, odds as squares.
+
+### C155 · theorem · reframing · bound
+
+If one end of a tie is read the quantum way, by mirrors on whole-number arrows with odds as squares, and the far end is anything at all, then past a four-question score of 2√2 the write order shows at the near end: a hidden order keeps the two halves of the score in a circle of radius 2.
+
+- **Page:** [3.3.3.4.11-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_11__past-the-cap/README.md) Past the cap, the order shows: with one end read by mirrors and any far end, a write order that never shows keeps the two halves of the score in a circle of radius 2, so the score stops at 2√2 (Lean) (write-up ready)
+- **Lean:** `PastTheCap.past_the_cap_the_order_shows`, `PastTheCap.half_of_the_score`, `PastTheCap.alike_is`
+- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_11__past-the-cap/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_11__past-the-cap/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: up to 2√2 the order can hide, past it the order must show).
+- **Sources and notes:** Tsirelson 1980; Barnum, Beigi, Boixo, Elliott and Wehner 2010 (one quantum end, no signalling); Carmi and Cohen 2018 (by halves). Ours: two write orders and four near counts, whole numbers, core Lean, choice-free. For plain two-valued pairs with balanced mirrors the cap is quantum theory's alone.
 
 ### C71 · theorem · known · bound
 

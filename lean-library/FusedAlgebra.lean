@@ -360,6 +360,7 @@ import FusedAlgebra.Topics.Lean_3_3_3_4_7__EvenHere
 import FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere
 import FusedAlgebra.Topics.Lean_3_3_3_4_9__HeightNotArc
 import FusedAlgebra.Topics.Lean_3_3_3_4_10__SharedStrand
+import FusedAlgebra.Topics.Lean_3_3_3_4_11__PastTheCap
 import FusedAlgebra.Topics.Lean_4_4_29_22__Yarn
 import FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet
 import FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice

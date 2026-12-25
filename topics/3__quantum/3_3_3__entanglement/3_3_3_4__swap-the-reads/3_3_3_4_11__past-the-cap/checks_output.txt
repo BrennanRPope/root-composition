@@ -1,0 +1,8 @@
+PASS P1 any far end at all: each half obeys its bound, and past 2² the near table follows the far question  1200 cases, 225 past it
+PASS P2 a quantum far end hides the order: one near table, whether it is written last or first with either question  300 random ties
+PASS P3 the arrows (12, 5) score 478/169 this way, just under the cap  halves 239/169 and 239/169
+PASS P4 the bound is met exactly: halves 8/5 and 6/5, with one near table
+PASS P5 a far question that changes which kind of arrow arrives scores 4; one near question can't tell, two in a row can
+PASS P6 for balanced mirrors on two-valued strands the near table can't follow the far question at all: there the cap is quantum theory's alone  6561 pairs of mirrors
+
+6/6 pass
