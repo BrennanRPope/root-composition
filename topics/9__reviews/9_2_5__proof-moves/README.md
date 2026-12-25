@@ -744,8 +744,8 @@ untried ones sit low and climb as their counts grow. No move stays off the list 
 
 **The veneer (Dec 10).** A veneer is a name and the Lean thing it stands for: a very thin layer over the core
 function. `map`, `filter`, `fold`, `zip` and `scan` are our names over Lean's list functions,
-with the operation as the combining step where there is one (`fold` is `List.foldr (circK k) 0`, the same as a chain's aggregate:
-`fold_is_aggregate`). Each is a candidate at 0 uses with an example in the table below. The facts that make them moves:
+with the operation as the combining step where there is one (`fold` is `List.foldr (circK k) 0`, the same as a chain's
+aggregate by definition). Each is a candidate at 0 uses with an example in the table below. The facts that make them moves:
 `map_fold` (a map that carries one dial's operation to another's and 0 to 0 can be done before or after the fold),
 `filter_guard` and `scan_guard` (a property that holds at 0 and survives the operation survives the filter or every
 running total), `zip_fold'` (zipping two lists and folding equals folding each and combining). From the LINQ survey on 9.2.5.1, **unnest** (SelectMany, picked Dec 10) is `List.flatMap`, and
