@@ -154,7 +154,7 @@ theorem scale_wall (k : K) (hk : k ≠ 0) : (scaleIso k hk).toFun (-1 / k) = -1 
 
 end Field
 
--- `int_scale_hom` (On the integers x ↦ k·x is an injective homomorphism (Int, ◯[k]) → (Int, ◯)): same statement as `LandscapeMap.dial_is_multadd`, kept there (one proof per fact, Dec 17, 2026).
+-- `int_scale_hom` (On the integers x ↦ k·x is an injective homomorphism (Int, ◯[k]) → (Int, ◯)): same statement as `LandscapeMap.dial_is_circ_in_other_units`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem int_scale_inj (k : Int) (hk : k ≠ 0) (a b : Int) (h : k * a = k * b) : a = b :=
   Int.eq_of_mul_eq_mul_left hk h
@@ -256,7 +256,7 @@ theorem fadd_group : CommGroupLaws (fadd (R := R)) (-1) :=
     ident := fun a => by unfold fadd; constructive_ring
     inv := fun a => ⟨-a - 2, by unfold fadd; constructive_ring⟩ }
 
--- `circ_fadd_distrib` (The circle operation distributes over shifted addition): same statement as `RungOneLineage.multAdd_fadd_distrib_from_unified`, kept there (one proof per fact, Dec 17, 2026).
+-- `circ_fadd_distrib` (The circle operation distributes over shifted addition): same statement as `RungOneLineage.circ_fadd_distrib_from_unified`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The fused zero −1 absorbs under the fused product (it is the wall). -/
 theorem fused_zero_absorbs (a : R) : circ a (-1) = -1 := (circ_comm a (-1)).trans (neg_one_absorbs a)

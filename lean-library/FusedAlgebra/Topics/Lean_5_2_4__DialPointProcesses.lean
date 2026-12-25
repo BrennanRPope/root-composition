@@ -240,8 +240,8 @@ theorem shape_is_fano (s : Moves.Fraction) : 1 + 2 * s = 2 * (1 + s) - 1 := by c
 /-- Particle-hole: s and −1 − s give the same shape. -/
 theorem particle_hole (s : Moves.Fraction) : (1 + 2 * (-1 - s)) * (1 + 2 * (-1 - s)) = (1 + 2 * s) * (1 + 2 * s) := by constructive_ring
 
-/-- s = 0 (rare points, Poisson): the circle operation. -/
-theorem empty_mode_multadd (a b : Moves.Fraction) : lens (1 + 2 * 0) (0 * (1 + 0)) a b = a ◯ b := by
+/-- s = 0 (rare points, Poisson): the circle operation. Was: `empty_mode_multadd`. -/
+theorem empty_mode_is_circ (a b : Moves.Fraction) : lens (1 + 2 * 0) (0 * (1 + 0)) a b = a ◯ b := by
   unfold lens circ; constructive_arith
 
 /-- s = −1 (a full fermion mode): the union of failures, k = −1 on the dial line. -/

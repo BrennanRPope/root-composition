@@ -103,7 +103,7 @@ def sAdd (a b : R) : R := a + b + 1
 theorem sAdd_lift (a b : R) : 1 + sAdd a b = (1 + a) + (1 + b) := by
   unfold sAdd; constructive_ring
 
--- `circ_sAdd_distrib` (On the shifted ruler, ◯ distributes over sAdd (the semiring law, moved by x ↦ 1 + x)): same statement as `RungOneLineage.multAdd_sAdd_distrib_from_unified`, kept there (one proof per fact, Dec 17, 2026).
+-- `circ_sAdd_distrib` (On the shifted ruler, ◯ distributes over sAdd (the semiring law, moved by x ↦ 1 + x)): same statement as `RungOneLineage.circ_sAdd_distrib_from_unified`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Ordinary evaluation with + and ×. -/
 def eval (env : Nat → R) : Circ R → R
