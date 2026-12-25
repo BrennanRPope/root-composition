@@ -1,6 +1,6 @@
 /-
   Cut-independence from the swap rule's q weights  (DRAFT, Nov 26 2026). First compiled in the
-  shared library on Nov 26, as FusedAlgebra.Topics.Lean_3_4_2_1__CutIndependence. Every statement was also checked in Python
+  shared library on Nov 26, as CausalComposition.Topics.Lean_3_4_2_1__CutIndependence. Every statement was also checked in Python
   (../lean_identities_check.py), and the numbers behind them in ../checks.py.
 
   Companion: ../README.md. Written for core Lean 4 (no mathlib), no `sorry`, in the style of the

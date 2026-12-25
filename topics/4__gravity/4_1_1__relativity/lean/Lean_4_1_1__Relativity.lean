@@ -27,7 +27,7 @@
   identities are in ../checks.py.
 -/
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics
+import CausalComposition.Topics.Lean_5_2_1__Thermodynamics
 
 namespace Relativity
 open CircleOp ThermoFused

@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: Feynman's checkerboard and Kac's telegraph as one
   weighted-circle chain (topics/3__quantum/3_1__why-i/3_1_2__checkerboard).
   Core Lean 4 only (no mathlib), no `sorry`, no imports.
-  Library path: FusedAlgebra/Topics/Lean_3_1_2__Checkerboard.lean (compiled, 4 theorems, standard axioms only).
+  Library path: CausalComposition/Topics/Lean_3_1_2__Checkerboard.lean (compiled, 4 theorems, standard axioms only).
 
   What is here (integer versions of the identities on the page; the complex and
   limit statements are checks in checks.py):

@@ -142,7 +142,7 @@ Nothing is fitted and no measurement is compared. All numbers are dimensions and
 
 ## Checks
 
-`python3 tools/run_checks.py topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/checks.py` (a few seconds) writes `checks_output.txt`, `results.json` and `curves.npz`; `python3 figures.py` redraws all four pictures. Lean: [`lean-library/FusedAlgebra/Topics/Lean_3_3_3_3__ProductForced.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_3__ProductForced.lean).
+`python3 tools/run_checks.py topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/checks.py` (a few seconds) writes `checks_output.txt`, `results.json` and `curves.npz`; `python3 figures.py` redraws all four pictures. Lean: [`lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_3__ProductForced.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_3__ProductForced.lean).
 
 ## Sources
 

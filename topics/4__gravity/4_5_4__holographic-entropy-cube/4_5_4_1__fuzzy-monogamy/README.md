@@ -7,8 +7,8 @@ a soft (thermal) minimal cut still obeys monogamy of mutual information, at ever
 three research avenues on Dec 17, 2026. This page records the line-by-line check of the proof, a Lean file that turns its
 one cited step into a derived one, an independent numerical check, the literature search and where the result stops.
 Status: open. The proof is checked and every finite step is in Lean; the parts still open are listed at the end as
-future work. Lean: [`Lean_4_5_4_1__FuzzyGriffiths.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_5_4_1__FuzzyGriffiths.lean),
-building on [`Lean_4_5_4__FuzzyFrame.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_5_4__FuzzyFrame.lean).
+future work. Lean: [`Lean_4_5_4_1__FuzzyGriffiths.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_5_4_1__FuzzyGriffiths.lean),
+building on [`Lean_4_5_4__FuzzyFrame.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_5_4__FuzzyFrame.lean).
 
 Files: `checks.py` → `checks_output.txt` (exact arithmetic at 40 digits), `figures.py` → `figures/`
 (256 colours). Both read the page's saved network K12b from `../results3.json`.

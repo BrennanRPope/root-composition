@@ -107,7 +107,7 @@ The honest summary: the dial exists in the literature and does what Brennan want
 - `vortex_solver.py`: radial abelian Higgs vortex, n flux units, any λ.
 - `make_data.py` → `data/`: the slow runs (field maps, vortex tensions).
 - `figures.py` → `figures/g1` to `g6`.
-- `lean/FluxTubeDial.lean` (9 statements stated against Mathlib, not compiled), `lean/check_statements.py`; eight of the nine are compiled in core Lean as [`FusedAlgebra.Topics.Lean_5_1_2_1__FluxTubeDial`](../../../../lean-library/FusedAlgebra/Topics/Lean_5_1_2_1__FluxTubeDial.lean), and `gilbert_s1` (a real power) needs Mathlib.
+- `lean/FluxTubeDial.lean` (9 statements stated against Mathlib, not compiled), `lean/check_statements.py`; eight of the nine are compiled in core Lean as [`CausalComposition.Topics.Lean_5_1_2_1__FluxTubeDial`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_5_1_2_1__FluxTubeDial.lean), and `gilbert_s1` (a real power) needs Mathlib.
 
 ## Sources (pass 2, Nov 26)
 

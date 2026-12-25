@@ -1,4 +1,4 @@
-# FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise
+# CausalComposition.Topics.Lean_3_5_1__QuantumNoise
 
 Theorems: 21. GENERAL 17, SAME 4. No findings.
 

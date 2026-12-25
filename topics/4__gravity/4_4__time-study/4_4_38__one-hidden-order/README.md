@@ -8,7 +8,7 @@
 ![Three pictures of the same dotted history, each half blue. In the first the blue fills level by level; in the second it runs up one corner; in the third it is ragged](figures/oh1_three_orders.png)
 
 **What this is.** The quantum side needs a write order that nobody can read: which end of an entangled pair is written first ([3.3.3.4.1](../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_1__write-order/README.md)). The gravity side grew its log by shared rows. Can both use one order?
-Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **9 of 9 pass** in about 20 s, against bars set before the run (below). Pictures: [`figures.py`](figures.py). Lean: [`Lean_4_4_38__OneHiddenOrder.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_38__OneHiddenOrder.lean) (step 2, for any rule that reads its parents only, and for these accounts; no choice, no real numbers).
+Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **9 of 9 pass** in about 20 s, against bars set before the run (below). Pictures: [`figures.py`](figures.py). Lean: [`Lean_4_4_38__OneHiddenOrder.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_38__OneHiddenOrder.lean) (step 2, for any rule that reads its parents only, and for these accounts; no choice, no real numbers).
 
 **What it isn't.** One direction of space, with 4.4.37's rule, which is put in by hand. It gives no reason why the order must be one and not another.
 

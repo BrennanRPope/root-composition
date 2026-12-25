@@ -71,7 +71,7 @@ General relativity and the added rule agree to first order and part ways after. 
 
 ## Lean
 
-`FusedAlgebra/Topics/Lean_4_4_29_20__SpaceCurve.lean` (core Lean, no mathlib): `strain_flat`, `gr_space_curved`, `no_displacement_gives_gr`, `reciprocal_composes`, `length_fixed_by_rate`, `first_order_stretch`.
+`CausalComposition/Topics/Lean_4_4_29_20__SpaceCurve.lean` (core Lean, no mathlib): `strain_flat`, `gr_space_curved`, `no_displacement_gives_gr`, `reciprocal_composes`, `length_fixed_by_rate`, `first_order_stretch`.
 
 ## Known vs new
 

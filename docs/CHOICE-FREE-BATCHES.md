@@ -50,7 +50,7 @@ Build and checks (from the repo root):
 - While working: cd lean-library && lake build FusedAlgebra.Foundations.<Module> (one page), then lake build FusedAlgebra (everything that depends on it).
 - Check one declaration: a scratch file with import <Module> and #print axioms <name>, run with LEAN_PATH=$PWD/build lean scratch.lean in lean-library. Classical.choice must not appear.
 - Full build: bash lean-library/build.sh (runs Check.lean). When it lists names that no longer reach choice, run python3 tools/choice_known.py from the repo root, then rerun Check (cd lean-library && LEAN_PATH=$PWD/build lean Check.lean). It must pass with no new names: never add a name to choice_known.txt.
-- After the build: cp lean-library/build/theorems.tsv lean-library/theorems.tsv; (cd lean-library && python3 tools/theorems_md.py); for t in assumptions tree proof_index move_counts cached_values saved_outputs; do python3 tools/$t.py; done; then python3 tools/precheck.py, which must end "All steps passed".
+- After the build: python3 tools/theorem_lists.py; for t in assumptions tree proof_index move_counts cached_values saved_outputs; do python3 tools/$t.py; done; then python3 tools/precheck.py, which must end "All steps passed".
 - Add a dated bullet to docs/CHOICE-FREE.md's progress list (what moved, how many names came off).
 
 Branch and merge:

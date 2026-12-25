@@ -1,5 +1,5 @@
 /-
-DRAFT (Nov 26, 2026). First compiled in the shared library on Nov 26, as FusedAlgebra.Topics.Lean_4_2_4_2__JetRiver.
+DRAFT (Nov 26, 2026). First compiled in the shared library on Nov 26, as CausalComposition.Topics.Lean_4_2_4_2__JetRiver.
 The river as a jet field: the cheap algebra behind jet-river/README.md.
 
 The river cell's velocity gradient, in principal axes, is diag(a, b, b) with a = v' (radial)

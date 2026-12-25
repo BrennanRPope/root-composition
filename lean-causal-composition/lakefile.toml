@@ -1,0 +1,19 @@
+# Build settings for the physics library, Causal Composition, read by `lake build` (build.sh runs it). It requires the
+# math library, lean-library, which knows nothing of this one. CausalComposition.lean is the root: Lake compiles it and
+# everything it imports, in import order, and only what changed since the last build.
+name = "CausalComposition"
+defaultTargets = ["CausalComposition"]
+buildDir = "build"
+leanLibDir = "."
+
+[[require]]
+name = "FusedAlgebra"
+path = "../lean-library"
+
+[[lean_lib]]
+name = "CausalComposition"
+# Extra core-Lean linters, as warnings only (turned on Dec 17, 2026): a proof step that never runs,
+# a decidability input a theorem's statement never uses, and a namespace repeated in a name (P2.P2). docs/LINTERS.md.
+moreLeanArgs = ["-Dlinter.extra=true", "-Dlinter.extra.unreachableTactic=true",
+  "-Dlinter.extra.unusedDecidableInType=true", "-Dlinter.extra.dupNamespace=true",
+  "-Dlinter.extra.unnecessarySeqFocus=false"]

@@ -8,7 +8,7 @@
 
 ![Two nets of upright strands joined by crossbars, the meetings. Left: the past of end e, blue, and the past of end f, orange, share no strand. Right: one early meeting, purple, lies in both pasts](figures/ns1_pasts.png)
 
-Lean, 337 lines, with no real numbers and no choice: [`Lean_3_3_3_4_10__SharedStrand.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_10__SharedStrand.lean). Checked besides, by a script on 1000 random nets: 5 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
+Lean, 337 lines, with no real numbers and no choice: [`Lean_3_3_3_4_10__SharedStrand.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_10__SharedStrand.lean). Checked besides, by a script on 1000 random nets: 5 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
 
 ## The statement in full
 

@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: genetics and heredity.
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base only.
-  Intended library path: FusedAlgebra/Topics/Biology/Lean_8_2_4__Genetics.lean
+  Intended library path: CausalComposition/Topics/Biology/Lean_8_2_4__Genetics.lean
 
   1. Linkage without interference (Haldane): recombination fractions of adjacent intervals
      combine by the dial at k = −2, and the wall −1/k = 1/2 is "unlinked".

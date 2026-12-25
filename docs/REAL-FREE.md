@@ -8,7 +8,7 @@ Root Composition Language has no real-number dependencies, and this is checked o
 
 ## What is checked
 
-`#check_real_free` in `lean-library/Check.lean` runs as the last step of `lean-library/build.sh`, which CI runs on every push and pull request.
+`#check_real_free` (written in `lean-library/LibraryChecks.lean`, called by `lean-library/Check.lean`) runs as the last step of `lean-library/build.sh`, which CI runs on every push and pull request.
 
 - **Roots:** every declaration in the Root Composition Language modules (`FusedAlgebra.Foundations.Lean_9_2_5*`) and in the slope-intercept module that holds the fields (`Lean_0_7__SlopeIntercept`).
 - **Walk:** from each root, through everything its statement and its proof use, and everything those use, down to Lean's core. Indirect use counts: a move that uses a lemma that uses a real number fails.

@@ -118,7 +118,7 @@ which is "really" forward from the rule: they can only see which way the record 
 
 - **Axioms used:** axiom 1 only through C29 (background); axioms 2 and 3 for the sync pull in the checks; **axiom 5
   (flagged, unproven until derived)** for every result here, with x = 2.
-- **Lean theorems** (`FusedAlgebra/Topics/Lean_4_4_30__AppendOnly.lean`) hold over any commutative ring, for any net
+- **Lean theorems** (`CausalComposition/Topics/Lean_4_4_30__AppendOnly.lean`) hold over any commutative ring, for any net
   (any index type) and any pull that reads the current step. Read-back needs ν with ν·μ = 1. The volume theorems are
   for one cell with a straight-line pull; the many-cell, nonlinear-pull volume is checked numerically only (A5, A6).
 - **Modelling:** a ring of 32 clocks, sync pull κ·Σ sin(θⱼ − θᵢ) over the two neighbours, κ = 0.3; floating-point
@@ -152,4 +152,4 @@ which is "really" forward from the rule: they can only see which way the record 
 
 - `checks.py`, `checks_output.txt`: checks A1 to A8 (about 2 s; numpy).
 - `figures.py`, `figures/append_only.svg`: the picture (standard library only).
-- Lean: [`Lean_4_4_30__AppendOnly.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_30__AppendOnly.lean).
+- Lean: [`Lean_4_4_30__AppendOnly.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_30__AppendOnly.lean).

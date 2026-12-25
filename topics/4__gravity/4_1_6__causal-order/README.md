@@ -9,7 +9,7 @@
 **What this is.** Special relativity along one line of space, told and proved in the words of distributed systems:
 events, messages, happened before, concurrent, consistent cut. Question: how much of relativity is already in the order
 "which event could have sent a message to which"? Parent: [4.1](../README.md). Main file:
-[`Lean_4_1_6__CausalOrder.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_4_1_6__CausalOrder.lean). Checks:
+[`Lean_4_1_6__CausalOrder.lean`](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_6__CausalOrder.lean). Checks:
 [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), exact fractions. Pictures: [`figures.py`](figures.py).
 
 **Status.** Every statement named below is proved in core Lean, with no `sorry`, no real numbers and no choice, and the same

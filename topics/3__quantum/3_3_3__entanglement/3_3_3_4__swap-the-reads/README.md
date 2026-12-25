@@ -15,7 +15,7 @@ the values change, averaged over the four setting pairs. So a deterministic appe
 is written, and whose start doesn't foretell the settings, carries a real order of writing that nobody can read.** The first half is known physics; the count is ours, as far as we found.
 
 Checked: 11 checks, exact ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt)). Lean, free of choice and of
-real numbers: [`Lean_3_3_3_4__SwapTheReads.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4__SwapTheReads.lean).
+real numbers: [`Lean_3_3_3_4__SwapTheReads.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4__SwapTheReads.lean).
 The [two-target check](two_targets.py) is made to be reused: any step of the theory can be put through it.
 
 ![Three panels. First, a pair made at one point and read at two places, with two tilted lines showing two observers' nows crossing the readings in opposite orders. Second, the log with A's reading written first and B's on top, B able to read A's. Third, the same earlier log with B's reading first and A's on top.](figures/sr1_the_test.png)

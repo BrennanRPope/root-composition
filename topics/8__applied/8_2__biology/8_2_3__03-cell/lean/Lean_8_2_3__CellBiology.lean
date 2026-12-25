@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: cell biology (drug and toxicant combinations, cell kill).
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base only.
-  Intended library path: FusedAlgebra/Topics/Biology/Lean_8_2_3__CellBiology.lean
+  Intended library path: CausalComposition/Topics/Biology/Lean_8_2_3__CellBiology.lean
 
   1. Bliss independence (survivals multiply) is the "or" law on effects, dial −1, and the plain
      circle operation (called mult-add before 1.0) on effect odds o = E/(1 − E).

@@ -197,7 +197,7 @@ Nothing is fitted and nothing is compared with a measurement.
 
 `python3 tools/run_checks.py topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/3_3_3_3_1__algebraic-joint/checks.py`
 (under a second) prints the lines saved in `checks_output.txt`. Lean:
-[`lean-library/FusedAlgebra/Topics/Lean_3_3_3_3_1__AlgebraicJoint.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_3_1__AlgebraicJoint.lean).
+[`lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_3_1__AlgebraicJoint.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_3_1__AlgebraicJoint.lean).
 
 ## Sources
 

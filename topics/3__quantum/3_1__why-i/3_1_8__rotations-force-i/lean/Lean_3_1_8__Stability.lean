@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: antisymmetry (A1) from stability
   (topics/3__quantum/3_1__why-i/3_1_8__rotations-force-i, paper Proposition "antisymmetry from stability").
   Core Lean 4 only (no mathlib), no `sorry`.
-  Library path: FusedAlgebra/Topics/Lean_3_1_8__Stability.lean.
+  Library path: CausalComposition/Topics/Lean_3_1_8__Stability.lean.
 
   Without (A1), Planck–Einstein (A3) and the shift rule (A4) still give J² = −1, [J,H] = 0 and
   B = JH + E with E² = 0 (Lean_3_1_8__EnergyShift.lean never uses the transpose). Here:

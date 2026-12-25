@@ -38,7 +38,7 @@
   Rényi = free energy identity, and h(p) = ½ at p = 0.110.  All are in checks.py.
 -/
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise
+import CausalComposition.Topics.Lean_3_5_1__QuantumNoise
 import FusedAlgebra.Topics.Lean_7_5_4__InformationTheory
 
 namespace EntropyNoise

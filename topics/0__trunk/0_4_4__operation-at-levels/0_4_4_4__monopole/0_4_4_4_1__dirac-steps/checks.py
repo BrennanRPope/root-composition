@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks for 0.4.4.4.1, Dirac's steps: does grouping force a magnetic charge into whole turns?
 
-Numeric mirrors of lean-library/FusedAlgebra/Topics/Lean_0_4_4_4_1__DiracSteps.lean, plus what Lean does not carry:
+Numeric mirrors of lean-causal-composition/CausalComposition/Topics/Lean_0_4_4_4_1__DiracSteps.lean, plus what Lean does not carry:
 a lattice of frames (integer charges per cell), a point charge's closed-surface turn (solid angles), the uniform
 charge on smooth space and on grains, and the finite-order turns among Gaussian fractions. Exact fractions in A, D,
 E3 and F; floats (marked, with tolerances) in B, C and E2. Evidence, not proof.

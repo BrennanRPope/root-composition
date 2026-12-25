@@ -25,7 +25,7 @@ r·E·(1 + g); the loop closes only if r·(1 + g) = 1. Right: with drop gain one
 r = 1, stays at 1 for r = 1/(1 + g) and drains for r = 4/5](figures/bp2_bondi_cycle.png)
 
 **1. The loop.** One lap multiplies energy by r·(1 + g)
-([`BondiCycle.cycle_closes_iff`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_25__BondiCycle.lean)), so n laps multiply it by (r·(1 + g))ⁿ (`laps_eq`). Light that kept its energy
+([`BondiCycle.cycle_closes_iff`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_25__BondiCycle.lean)), so n laps multiply it by (r·(1 + g))ⁿ (`laps_eq`). Light that kept its energy
 on the way up (r = 1) would make a store that grows by g every lap. Nothing lost and nothing gained round a loop, the
 same rule as the kept turns of 4.4.29.18 (`ClockSync.loop_invariant`), allows only r = 1/(1 + g), and that factor is
 unique (`closing_factor_unique`).
@@ -95,9 +95,9 @@ Full printout: [checks_output.txt](checks_output.txt).
 
 ## Lean
 
-`FusedAlgebra/Topics/Lean_4_4_29_25__BudgetPrice.lean` (core Lean, no mathlib): `shadow_price_is_potential` (one more unit of supply raises the best cost by the price difference, exactly), `frame_budget_price` and `frame_budget_free` (with the fair cost the frame budget's price is the push, zero without one), `numeraire` (only relative prices are real), `potential_game` and `best_response_cheapest` (mutual sync is a potential game; a best response is the cheapest place, by exactly 4K·t²), `loop_unchanged_by_prices` and `gradient_loop_one` (repricing never changes a loop's product; rates from prices multiply to one).
+`CausalComposition/Topics/Lean_4_4_29_25__BudgetPrice.lean` (core Lean, no mathlib): `shadow_price_is_potential` (one more unit of supply raises the best cost by the price difference, exactly), `frame_budget_price` and `frame_budget_free` (with the fair cost the frame budget's price is the push, zero without one), `numeraire` (only relative prices are real), `potential_game` and `best_response_cheapest` (mutual sync is a potential game; a best response is the cheapest place, by exactly 4K·t²), `loop_unchanged_by_prices` and `gradient_loop_one` (repricing never changes a loop's product; rates from prices multiply to one).
 
-`FusedAlgebra/Topics/Lean_4_4_29_25__BondiCycle.lean` (Dec 17): `cycle_closes_iff`, `closing_factor_unique`, `laps_eq` and `stacked_cycle_closes` (Bondi's photon cycle, any commutative ring).
+`CausalComposition/Topics/Lean_4_4_29_25__BondiCycle.lean` (Dec 17): `cycle_closes_iff`, `closing_factor_unique`, `laps_eq` and `stacked_cycle_closes` (Bondi's photon cycle, any commutative ring).
 
 ## Known vs new
 

@@ -83,7 +83,7 @@ So frame sync fits a plucked string at the lower levels exactly when it rings. *
 | J5 | the lift showing in binary pulsars | 1.4 × 10⁻⁶ of the double pulsar's advance |
 | J6 | frame sync ringing like a string | rings 1 : 2 : 3 only with momentum |
 
-Lean: `WholeJet.power_not_assoc`, `tower_grouping`, `jets_agree_first_two`, `jets_split_from_three` (FusedAlgebra/Topics/Lean_4_4_29_23__WholeJet.lean).
+Lean: `WholeJet.power_not_assoc`, `tower_grouping`, `jets_agree_first_two`, `jets_split_from_three` (CausalComposition/Topics/Lean_4_4_29_23__WholeJet.lean).
 
 ## What it means
 

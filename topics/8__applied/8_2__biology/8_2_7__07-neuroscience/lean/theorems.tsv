@@ -1,17 +1,17 @@
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.T_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.clear_den	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.clear_num	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.div_mul_cancel'	
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.factor_A	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.factor_B	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.lens_dial	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.odds_vss	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.one_compartment	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.release	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.reversal_absorbs	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.soma_line	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.soma_reversal_absorbs	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.star_def	
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.twoport	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.twoport_lens	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.weber	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.T_mul	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.clear_den	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.clear_num	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.div_mul_cancel'	
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.factor_A	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.factor_B	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.lens_dial	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.odds_vss	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.one_compartment	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.release	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.reversal_absorbs	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.soma_line	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.soma_reversal_absorbs	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.star_def	
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.twoport	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.twoport_lens	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.weber	propext, Classical.choice, Quot.sound

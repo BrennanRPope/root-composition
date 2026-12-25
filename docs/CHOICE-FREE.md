@@ -4,7 +4,7 @@
 that holds every declaration to it on every build, and the record of how choice was taken out of the older ones.
 Status: done for the core library. Since Dec 22, 2026 no declaration in it reaches `Classical.choice`, and the check
 is a plain rule with no list of exceptions (until then it was a ratchet over a to-do list that could only shrink).
-Parent: the library's checks in [lean-library/Check.lean](../lean-library/Check.lean), beside
+Parent: the library's checks in [lean-library/LibraryChecks.lean](../lean-library/LibraryChecks.lean), beside
 [REAL-FREE.md](REAL-FREE.md). First case: the numbers
 of page [9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__constructive-reals/README.md),
 constructive reals (called computable reals until Dec 18, 2026, when they were renamed once they could be built on fractions free of choice).
@@ -27,12 +27,12 @@ work and neither picks anything. So "constructive" here has its usual Lean meani
 
 ## What is checked
 
-`#check_choice_free` in `lean-library/Check.lean` runs in `lean-library/build.sh`, which CI runs on every push.
+`#check_choice_free` (written in `lean-library/LibraryChecks.lean`) runs in both packages' `build.sh`, which CI runs on every push.
 
 - **Roots:** every declaration written in the core library (theorems, definitions, instances), private helpers
   included (since Dec 22, 2026; until then a private helper was covered only through a public declaration that uses
   it). Unnamed `example`s leave nothing behind to check, and the Reality Check answer sheet
-  (`lean-library/RootCompositionRealityCheck.lean`) sits outside the library, so neither is a root. Tactic code is counted apart, as in the real-free check.
+  (`lean-causal-composition/RootCompositionRealityCheck.lean`) sits outside the library, so neither is a root. Tactic code is counted apart, as in the real-free check.
 - **Walk:** each declaration is followed through everything its statement and its proof use, down to Lean's core;
   indirect use counts.
 - **Fails on:** any declaration that reaches `Classical.choice`. There is no list of exceptions.

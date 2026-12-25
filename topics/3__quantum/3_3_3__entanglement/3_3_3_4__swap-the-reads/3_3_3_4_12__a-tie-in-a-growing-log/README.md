@@ -8,7 +8,7 @@
 
 ![Four finished logs of one growth rule. With the left end born first, a coin that says no gives a small log and yes a larger one. With the right end born first it is the other way round. Crossing arrows join the logs that are the same](figures/gl1_two_piles.png)
 
-Lean, 282 lines, with no real numbers and no choice: [`Lean_3_3_3_4_12__TieInAGrowingLog.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_12__TieInAGrowingLog.lean). Checked besides, by a script on random growth rules: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about six seconds).
+Lean, 282 lines, with no real numbers and no choice: [`Lean_3_3_3_4_12__TieInAGrowingLog.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_12__TieInAGrowingLog.lean). Checked besides, by a script on random growth rules: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about six seconds).
 
 ## The statement in full
 

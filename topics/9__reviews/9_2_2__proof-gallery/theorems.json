@@ -3092,7 +3092,7 @@
  {
   "name": "DarkSector.redshift_compose",
   "short": "redshift_compose",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 21,
   "doc": "",
   "binders": "(z₁ z₂ : Nat)",
@@ -3102,7 +3102,7 @@
  {
   "name": "DarkSector.redshift_power",
   "short": "redshift_power",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 23,
   "doc": "n equal stretches: (1+z)^n = 1 + (z ⊕ z ⊕ … ⊕ z).",
   "binders": "(z n : Nat)",
@@ -3112,7 +3112,7 @@
  {
   "name": "DarkSector.redshift_compose_int",
   "short": "redshift_compose_int",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 28,
   "doc": "The same with integers, so blueshifts (negative z) are covered too.",
   "binders": "(z₁ z₂ : Int)",
@@ -3122,7 +3122,7 @@
  {
   "name": "DarkSector.cube_layers",
   "short": "cube_layers",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 32,
   "doc": "",
   "binders": "(z : Nat)",
@@ -3132,7 +3132,7 @@
  {
   "name": "DarkSector.cube_is_mpow3",
   "short": "cube_is_mpow3",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 33,
   "doc": "",
   "binders": "(z : Nat)",
@@ -3142,7 +3142,7 @@
  {
   "name": "DarkSector.lcdm_is_weighted_cube",
   "short": "lcdm_is_weighted_cube",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 37,
   "doc": "Flat ΛCDM, exactly: Ωm(1+z)³ + (1-Ωm) = 1 + Ωm·(z ⊕ z ⊕ z). The cosmological constant is the unit cube; matter is the weighted shell of the (1+z) cube around it.",
   "binders": "(Om z : Rat)",
@@ -3152,7 +3152,7 @@
  {
   "name": "DarkSector.multAdd_growth_is_exponential",
   "short": "multAdd_growth_is_exponential",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 43,
   "doc": "",
   "binders": "(A : Nat → Nat) (hA : ∀ t s, A (t + s) = multAdd (A t) (A s))",
@@ -3162,7 +3162,7 @@
  {
   "name": "DarkSector.fexp_growth_trivial",
   "short": "fexp_growth_trivial",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 56,
   "doc": "",
   "binders": "(A : Nat → Nat) (h0 : A 0 = 0) (hA : ∀ t s, A (t + s) = fexp (A t) (A s))",
@@ -3172,7 +3172,7 @@
  {
   "name": "DarkSector.fexp_growth_trivial'",
   "short": "fexp_growth_trivial'",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 60,
   "doc": "",
   "binders": "(A : Nat → Nat) (h0 : A 0 = 0) (hA : ∀ t s, A (t + s) = fexp (A s) (A t))",
@@ -3182,7 +3182,7 @@
  {
   "name": "DarkSector.pow_growth_trivial",
   "short": "pow_growth_trivial",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 65,
   "doc": "The same in the unshifted form: a(t+s) = a(t)^a(s) with a(0) = 1 forces a ≡ 1.",
   "binders": "(a : Nat → Nat) (h0 : a 0 = 1) (ha : ∀ t s, a (t + s) = a t ^ a s)",
@@ -3192,7 +3192,7 @@
  {
   "name": "DarkSector.multAdd_ge_add",
   "short": "multAdd_ge_add",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 72,
   "doc": "",
   "binders": "(a b : Nat)",
@@ -3202,7 +3202,7 @@
  {
   "name": "DarkSector.foldMA_ge_sum",
   "short": "foldMA_ge_sum",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 73,
   "doc": "",
   "binders": "",
@@ -3212,7 +3212,7 @@
  {
   "name": "DarkSector.corner_le_quarter",
   "short": "corner_le_quarter",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 81,
   "doc": "The corner is at most a quarter of the square on the sum: 4ab ≤ (a+b)². In units of the scale s, the extra pull relative to the plain sum is at most (a+b)/4 of it, so it fades as the fields weaken. Dark matter shows up in exactly the opposite place: where fields are weakest.",
   "binders": "(a b : Int)",
@@ -3222,7 +3222,7 @@
  {
   "name": "DarkSector.minv_lift",
   "short": "minv_lift",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 92,
   "doc": "",
   "binders": "(x y : Int) (h : x + y + x * y = 0)",
@@ -3232,7 +3232,7 @@
  {
   "name": "DarkSector.mu_is_neg_minv",
   "short": "mu_is_neg_minv",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 93,
   "doc": "",
   "binders": "(x y : Int) (h : x + y + x * y = 0)",
@@ -3242,7 +3242,7 @@
  {
   "name": "DarkSector.simple_mond_square",
   "short": "simple_mond_square",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 96,
   "doc": "Simple-MOND law g_N = g·μ(g/a₀) written without division is g·g = g_N·g + g_N·a₀ : the square on the observed pull equals two rectangles, g_N by g and g_N by a₀.",
   "binders": "(g gN a0 : Int) (h : gN * (g + a0) = g * g)",
@@ -3252,7 +3252,7 @@
  {
   "name": "DarkSector.deep_mond_square",
   "short": "deep_mond_square",
-  "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+  "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
   "line": 98,
   "doc": "Deep-MOND limit: the observed pull is the side of the square whose area is the rectangle g_N × a₀.",
   "binders": "(g gN a0 : Nat) (h : g * g = gN * a0)",
@@ -3262,7 +3262,7 @@
  {
   "name": "DataCenterFused.foldMA_lift_nat",
   "short": "foldMA_lift_nat",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 25,
   "doc": "",
   "binders": "(rs : List Nat)",
@@ -3272,7 +3272,7 @@
  {
   "name": "DataCenterFused.lifts_append",
   "short": "lifts_append",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 30,
   "doc": "",
   "binders": "(xs ys : List Nat)",
@@ -3282,7 +3282,7 @@
  {
   "name": "DataCenterFused.foldMA_swap",
   "short": "foldMA_swap",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 36,
   "doc": "Swapping two neighbouring stages never changes the total: blame by position is not physical.",
   "binders": "(xs ys : List Nat) (a b : Nat)",
@@ -3292,7 +3292,7 @@
  {
   "name": "DataCenterFused.foldMA_split",
   "short": "foldMA_split",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 45,
   "doc": "Splitting the foldMA at the IT meter: (outside ⊕ inside) is the whole foldMA (TUE = PUE·ITUE).",
   "binders": "(xs ys : List Nat)",
@@ -3302,7 +3302,7 @@
  {
   "name": "DataCenterFused.scale_anywhere",
   "short": "scale_anywhere",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 52,
   "doc": "Position independence: scaling one stage's factor scales the facility total by the same amount, wherever that stage sits.",
   "binders": "(xs ys : List Nat) (f k : Nat)",
@@ -3312,7 +3312,7 @@
  {
   "name": "DataCenterFused.pue_corner",
   "short": "pue_corner",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 56,
   "doc": "",
   "binders": "(p c : Nat)",
@@ -3322,7 +3322,7 @@
  {
   "name": "DataCenterFused.additive_books_corner",
   "short": "additive_books_corner",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 58,
   "doc": "The additive breakdown PUE = 1 + PLF + CLF books the corner as cooling: CLF = c + p*c.",
   "binders": "(it p c : Nat)",
@@ -3332,7 +3332,7 @@
  {
   "name": "DataCenterFused.loss_costs_one_plus_c",
   "short": "loss_costs_one_plus_c",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 61,
   "doc": "One watt of electrical loss removed saves (1 + c) watts at the meter.",
   "binders": "(it L c : Nat)",
@@ -3342,7 +3342,7 @@
  {
   "name": "DataCenterFused.unit_gap",
   "short": "unit_gap",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 68,
   "doc": "Exact gap: k(k+1)·[cost(k) − cost(k+1)] = c X² − k(k+1) a.",
   "binders": "(k a c X : Int)",
@@ -3352,7 +3352,7 @@
  {
   "name": "DataCenterFused.add_unit_iff",
   "short": "add_unit_iff",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 73,
   "doc": "So add a unit exactly when X² passes (a/c)·k(k+1): the switch point is x*·√(k(k+1)), the geometric mean of k and k+1 in units of the sweet spot x* = √(a/c).",
   "binders": "(k a c X : Int)",
@@ -3362,7 +3362,7 @@
  {
   "name": "DataCenterFused.equal_share",
   "short": "equal_share",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 79,
   "doc": "Equal sharing is best for a square loss: shifting d from one unit to the other costs 2d².",
   "binders": "(y d : Int)",
@@ -3372,7 +3372,7 @@
  {
   "name": "DataCenterFused.cube_layers",
   "short": "cube_layers",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 87,
   "doc": "Layers 1, 3, 3, 1 of the fused cube (1+d)³ − 1 = 3d + 3d² + d³.",
   "binders": "(d : Int)",
@@ -3382,7 +3382,7 @@
  {
   "name": "DataCenterFused.spread",
   "short": "spread",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 89,
   "doc": "k fans each moving q: k·q³·k² = (k·q)³, i.e. total power = Q³/k² for total flow Q = k q.",
   "binders": "(k q : Nat)",
@@ -3392,7 +3392,7 @@
  {
   "name": "DataCenterFused.spare_fan",
   "short": "spare_fan",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 92,
   "doc": "N+1 fans at speed N versus N fans at speed N+1 (same total flow N(N+1)): power ratio N² : (N+1)², so running the spare always helps.",
   "binders": "(N : Nat)",
@@ -3402,7 +3402,7 @@
  {
   "name": "DataCenterFused.spare_fan_helps",
   "short": "spare_fan_helps",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 94,
   "doc": "",
   "binders": "(N : Nat) (h : 0 < N)",
@@ -3412,7 +3412,7 @@
  {
   "name": "DataCenterFused.stack",
   "short": "stack",
-  "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+  "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
   "line": 104,
   "doc": "",
   "binders": "(K s1 s2 : Int)",
@@ -4072,7 +4072,7 @@
  {
   "name": "SimpleLaws.nonempty_subsets",
   "short": "nonempty_subsets",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 22,
   "doc": "non-empty choices: a set of m things has 2^m − 1 non-empty subsets; joining two separate sets combines those counts by mult-add (pick from either, or both, but not nothing)",
   "binders": "(m n : Nat)",
@@ -4082,7 +4082,7 @@
  {
   "name": "SimpleLaws.product_error",
   "short": "product_error",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 30,
   "doc": "relative errors in a product combine by mult-add, exactly (the textbook rule \"they add\" is the k = 0 shadow that drops the corner e₁e₂)",
   "binders": "(x y e1 e2 : Int)",
@@ -4092,7 +4092,7 @@
  {
   "name": "SimpleLaws.product_error_corner",
   "short": "product_error_corner",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 35,
   "doc": "the corner that the first-order rule drops",
   "binders": "(e1 e2 : Int)",
@@ -4102,7 +4102,7 @@
  {
   "name": "SimpleLaws.constant_product",
   "short": "constant_product",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 42,
   "doc": "if one factor of a constant product grows by a, the other must change by b with a ⊞ b = 0: the lever (weight × arm) and Boyle (pressure × volume) are the same picture",
   "binders": "(P V a b : Int) (hPV : P * V ≠ 0)",
@@ -4112,7 +4112,7 @@
  {
   "name": "SimpleLaws.boyle_partner",
   "short": "boyle_partner",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 55,
   "doc": "on a field the partner change is the mult-add inverse −a/(1 + a)",
   "binders": "{K : Type} [Lean.Grind.Field K] (a b : K) (ha : 1 + a ≠ 0)\n    (h : multAdd a b = 0)",
@@ -4122,7 +4122,7 @@
  {
   "name": "SimpleLaws.boyle_gain_loss",
   "short": "boyle_gain_loss",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 63,
   "doc": "pressure gains combine at k = +1 while the matching volume losses combine at k = −1: if (1 + a)(1 − d₁) = 1 and (1 + b)(1 − d₂) = 1 then the totals match the same way",
   "binders": "(a b d1 d2 : Int) (h1 : (1 + a) * (1 - d1) = 1) (h2 : (1 + b) * (1 - d2) = 1)",
@@ -4132,7 +4132,7 @@
  {
   "name": "SimpleLaws.kepler_third",
   "short": "kepler_third",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 73,
   "doc": "T² ∝ a³ on percent changes: (1 + t)² = (1 + α)³ is t ⊞ t = α ⊞ α ⊞ α (the square's gnomon equals the cube's layers)",
   "binders": "(t α : Int)",
@@ -4142,7 +4142,7 @@
  {
   "name": "SimpleLaws.inverse_square",
   "short": "inverse_square",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 81,
   "doc": "gravity: when the distance grows by ρ the force changes by the mult-add inverse of ρ ⊞ ρ",
   "binders": "{K : Type} [Lean.Grind.Field K] (ρ : K) (h : 1 + multAdd ρ ρ ≠ 0)",
@@ -4152,7 +4152,7 @@
  {
   "name": "SimpleLaws.cooling",
   "short": "cooling",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 89,
   "doc": "each step closes a fraction a of the temperature gap; after n steps the part closed is 1 − (1 − a)ⁿ, the union-of-failures power",
   "binders": "(a : Int) (n : Nat)",
@@ -4162,7 +4162,7 @@
  {
   "name": "SimpleLaws.lenses_in_contact",
   "short": "lenses_in_contact",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 108,
   "doc": "two lenses in contact: powers add (the point (0, 0))",
   "binders": "(P1 P2 : Int)",
@@ -4172,7 +4172,7 @@
  {
   "name": "SimpleLaws.lenses_apart",
   "short": "lenses_apart",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 112,
   "doc": "two lenses a distance d apart: total power P₁ + P₂ − d·P₁P₂, weighted mult-add at k = −d",
   "binders": "(P1 d P2 : Int)",
@@ -4182,7 +4182,7 @@
  {
   "name": "SimpleLaws.squeeze_multiplies",
   "short": "squeeze_multiplies",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 117,
   "doc": "each lens's squeeze factor 1 − d·P (how much a parallel beam narrows over the gap) multiplies",
   "binders": "(P1 d P2 : Int)",
@@ -4192,7 +4192,7 @@
  {
   "name": "SimpleLaws.field_lens",
   "short": "field_lens",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 123,
   "doc": "the wall: a first lens that focuses exactly on the second (d·P₁ = 1) makes the second lens change nothing: the field lens of telescope eyepieces",
   "binders": "(P1 d P2 : Int) (h : d * P1 = 1)",
@@ -4202,7 +4202,7 @@
  {
   "name": "SimpleLaws.parallel_is_inverted_addition",
   "short": "parallel_is_inverted_addition",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 132,
   "doc": "parallel resistors (or springs in series, capacitors in series) are addition read through the inversion lens x ↦ 1/x: (RS/(R + S))·(1/R + 1/S) = 1",
   "binders": "{K : Type} [Lean.Grind.Field K] (R S : K)\n    (hR : R ≠ 0) (hS : S ≠ 0) (hRS : R + S ≠ 0)",
@@ -4212,7 +4212,7 @@
  {
   "name": "SimpleLaws.ladder_fib",
   "short": "ladder_fib",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 151,
   "doc": "n sections ending in a short circuit give F(2n)/F(2n − 1): 1, 3/2, 8/5, 21/13, ...",
   "binders": "(n : Nat)",
@@ -4222,7 +4222,7 @@
  {
   "name": "SimpleLaws.ladder_walls",
   "short": "ladder_walls",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 166,
   "doc": "the walls of one section are its fixed points: Z = (1 + 2Z)/(1 + Z) ⇔ Z² = Z + 1, the golden ratio and −1/golden ratio (two real walls)",
   "binders": "(n d : Int)",
@@ -4232,7 +4232,7 @@
  {
   "name": "SimpleLaws.ladder_hyperbola",
   "short": "ladder_hyperbola",
-  "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+  "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
   "line": 171,
   "doc": "every ladder value sits on the hyperbola n² − nd − d² = −1, which hugs the golden wall: so Z² − Z − 1 = −1/d² and the ladder walks into the wall",
   "binders": "(k : Nat)",
@@ -4632,7 +4632,7 @@
  {
   "name": "EntropyNoise.sq_nn",
   "short": "sq_nn",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 58,
   "doc": "",
   "binders": "(s : Rat)",
@@ -4642,7 +4642,7 @@
  {
   "name": "EntropyNoise.pow_nn",
   "short": "pow_nn",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 65,
   "doc": "",
   "binders": "{x : Rat} (hx : 0 ≤ x)",
@@ -4652,7 +4652,7 @@
  {
   "name": "EntropyNoise.pow_le_one'",
   "short": "pow_le_one'",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 69,
   "doc": "",
   "binders": "{x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1)",
@@ -4662,7 +4662,7 @@
  {
   "name": "EntropyNoise.mul_ne_zero'",
   "short": "mul_ne_zero'",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 77,
   "doc": "",
   "binders": "{a b : Rat} (ha : a ≠ 0) (hb : b ≠ 0)",
@@ -4672,7 +4672,7 @@
  {
   "name": "EntropyNoise.mul_bound",
   "short": "mul_bound",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 81,
   "doc": "|a·b| ≤ u whenever |a| ≤ u and |b| ≤ 1, written without `abs`.",
   "binders": "(a b u : Rat) (h1 : a ≤ u) (h2 : -a ≤ u) (hb1 : b ≤ 1) (hb2 : -1 ≤ b)",
@@ -4682,7 +4682,7 @@
  {
   "name": "EntropyNoise.certainty_absorbs_iff",
   "short": "certainty_absorbs_iff",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 101,
   "doc": "Certainty swallows everything, a ⊕ₖ 1 = 1 for every a, exactly when k = −1. The statistics page's \"or\" laws are the line k + q_L = −1 of lens laws; the Tsallis laws have no denominator (q_L = 0), so they meet it only here.",
   "binders": "(k : Rat)",
@@ -4692,7 +4692,7 @@
  {
   "name": "EntropyNoise.escort_powers",
   "short": "escort_powers",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 120,
   "doc": "Raising every entry to a then to b is raising to a·b: escorts of escorts.",
   "binders": "(l : List Rat) (a b : Nat)",
@@ -4702,7 +4702,7 @@
  {
   "name": "EntropyNoise.lsum_div",
   "short": "lsum_div",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 128,
   "doc": "",
   "binders": "(c : Rat) (l : List Rat)",
@@ -4712,7 +4712,7 @@
  {
   "name": "EntropyNoise.div_pow'",
   "short": "div_pow'",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 140,
   "doc": "",
   "binders": "(x c : Rat)",
@@ -4722,7 +4722,7 @@
  {
   "name": "EntropyNoise.pow_ne_zero'",
   "short": "pow_ne_zero'",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 147,
   "doc": "Escort of an escort: P_b(P_a(p)) = P_{ab}(p), when the normalizers are nonzero.",
   "binders": "{Z : Rat} (h : Z ≠ 0)",
@@ -4732,7 +4732,7 @@
  {
   "name": "EntropyNoise.escort_escort",
   "short": "escort_escort",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 151,
   "doc": "",
   "binders": "(l : List Rat) (a b : Nat)\n    (ha : InfoFused.lsum (l.map (fun y => y ^ a)) ≠ 0)",
@@ -4742,7 +4742,7 @@
  {
   "name": "EntropyNoise.collision_parseval",
   "short": "collision_parseval",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 187,
   "doc": "Parseval on the tetrahedron: Σp² = (1 + |λ|²)/4.",
   "binders": "(p : Pauli) (h : p.i + p.x + p.y + p.z = 1)",
@@ -4752,7 +4752,7 @@
  {
   "name": "EntropyNoise.linear_entropy_choi",
   "short": "linear_entropy_choi",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 193,
   "doc": "The Choi state's linear entropy 1 − Σp² is (3 − |λ|²)/4: zero at the corners, largest (3/4) at the centre, constant on spheres about the centre.",
   "binders": "(p : Pauli) (h : p.i + p.x + p.y + p.z = 1)",
@@ -4762,7 +4762,7 @@
  {
   "name": "EntropyNoise.midsphere_iff",
   "short": "midsphere_iff",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 198,
   "doc": "Σp² ≤ ½ (collision entropy at least one bit) exactly inside the midsphere.",
   "binders": "(p : Pauli) (h : p.i + p.x + p.y + p.z = 1)",
@@ -4772,7 +4772,7 @@
  {
   "name": "EntropyNoise.corner_point",
   "short": "corner_point",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 206,
   "doc": "",
   "binders": "",
@@ -4782,7 +4782,7 @@
  {
   "name": "EntropyNoise.centre_point",
   "short": "centre_point",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 208,
   "doc": "",
   "binders": "",
@@ -4792,7 +4792,7 @@
  {
   "name": "EntropyNoise.edge_midpoint",
   "short": "edge_midpoint",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 212,
   "doc": "The edge midpoint (X with chance ½) is (1, 0, 0): on the cube's face, the sphere and the octahedron at once, with collision sum exactly ½.",
   "binders": "",
@@ -4802,7 +4802,7 @@
  {
   "name": "EntropyNoise.octahedron_in_ball",
   "short": "octahedron_in_ball",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 217,
   "doc": "Octahedron inside the ball: |x| + |y| + |z| ≤ 1 gives x² + y² + z² ≤ 1.",
   "binders": "(x y z u v w : Rat)\n    (hx : x ≤ u) (hx' : -x ≤ u) (hy : y ≤ v) (hy' : -y ≤ v) (hz : z ≤ w) (hz' : -z ≤ w)\n    (h : u + v + w ≤ 1)",
@@ -4812,7 +4812,7 @@
  {
   "name": "EntropyNoise.ball_in_cube",
   "short": "ball_in_cube",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 229,
   "doc": "Ball inside the cube.",
   "binders": "(x y z : Rat) (h : x * x + y * y + z * z ≤ 1)",
@@ -4822,7 +4822,7 @@
  {
   "name": "EntropyNoise.compose_stays_in_ball",
   "short": "compose_stays_in_ball",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 234,
   "doc": "Composition multiplies coordinates (QuantumNoise.comp_lx …), and a coordinate of a real channel lies in [−1, 1]. So composing never leaves the ball …",
   "binders": "(ax ay az bx b_y bz : Rat)\n    (hx : bx * bx ≤ 1) (hy : b_y * b_y ≤ 1) (hz : bz * bz ≤ 1)",
@@ -4832,7 +4832,7 @@
  {
   "name": "EntropyNoise.compose_stays_in_octahedron",
   "short": "compose_stays_in_octahedron",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 244,
   "doc": "… nor the octahedron …",
   "binders": "(ax ay az bx b_y bz u v w : Rat)\n    (hx : ax ≤ u) (hx' : -ax ≤ u) (hy : ay ≤ v) (hy' : -ay ≤ v) (hz : az ≤ w) (hz' : -az ≤ w)\n    (bx1 : bx ≤ 1) (bx2 : -1 ≤ bx) (by1 : b_y ≤ 1) (by2 : -1 ≤ b_y) (bz1 : bz ≤ 1) (bz2 : -1 ≤ bz)",
@@ -4842,7 +4842,7 @@
  {
   "name": "EntropyNoise.compose_stays_in_cube",
   "short": "compose_stays_in_cube",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 252,
   "doc": "… nor any cube max|λᵢ| ≤ c about the centre (classical capacity cannot rise).",
   "binders": "(a b c : Rat) (h1 : a ≤ c) (h2 : -a ≤ c) (hb1 : b ≤ 1) (hb2 : -1 ≤ b)",
@@ -4852,7 +4852,7 @@
  {
   "name": "EntropyNoise.collision_series",
   "short": "collision_series",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 256,
   "doc": "Series: the collision sum of a composed channel, through Parseval.",
   "binders": "(p q : Pauli) (hp : p.i + p.x + p.y + p.z = 1) (hq : q.i + q.x + q.y + q.z = 1)",
@@ -4862,7 +4862,7 @@
  {
   "name": "EntropyNoise.map_sq_outer",
   "short": "map_sq_outer",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 263,
   "doc": "",
   "binders": "(xs ys : List Rat)",
@@ -4872,7 +4872,7 @@
  {
   "name": "EntropyNoise.collision_parallel",
   "short": "collision_parallel",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 275,
   "doc": "Parallel (two qubits, independent faults): the 16 joint fault chances' collision sum is the product, so linear entropy composes by the union rule.",
   "binders": "(p q : Pauli)",
@@ -4882,7 +4882,7 @@
  {
   "name": "EntropyNoise.depol_point",
   "short": "depol_point",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 287,
   "doc": "",
   "binders": "(s : Rat)",
@@ -4892,7 +4892,7 @@
  {
   "name": "EntropyNoise.diagonal_crossings",
   "short": "diagonal_crossings",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 293,
   "doc": "Along the diagonal (λ, λ, λ) the octahedron's face is λ = 1/3 and the midsphere is λ² = 1/3, so the octahedron is strictly inside there.",
   "binders": "",
@@ -4902,7 +4902,7 @@
  {
   "name": "EntropyNoise.bit_collision",
   "short": "bit_collision",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 299,
   "doc": "One bit-flip channel's collision sum in the polarization λ = 1 − 2p.",
   "binders": "(p : Rat)",
@@ -4912,7 +4912,7 @@
  {
   "name": "EntropyNoise.pattern_linear_entropy",
   "short": "pattern_linear_entropy",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 304,
   "doc": "The n-fold fault pattern (a corner of the n-cube) has collision sum cⁿ, so its linear entropy climbs at weight −1: 1 − cⁿ = (1 − c)^{⊕₋₁ n}.",
   "binders": "(c : Rat) (n : Nat)",
@@ -4922,7 +4922,7 @@
  {
   "name": "EntropyNoise.cancellation_hides",
   "short": "cancellation_hides",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 309,
   "doc": "The net channel after n stacked flips is purer than its fault pattern: ((1 + x)/2)ⁿ ≤ (1 + xⁿ)/2 for x = λ² in [0, 1].",
   "binders": "(x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1)",
@@ -4932,7 +4932,7 @@
  {
   "name": "EntropyNoise.gap_two",
   "short": "gap_two",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 323,
   "doc": "At n = 2 the purity gap is a perfect square.",
   "binders": "(l : Rat)",
@@ -4942,7 +4942,7 @@
  {
   "name": "EntropyNoise.synd_antipodal",
   "short": "synd_antipodal",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 331,
   "doc": "Opposite corners give the same syndrome …",
   "binders": "",
@@ -4952,7 +4952,7 @@
  {
   "name": "EntropyNoise.synd_diagonal",
   "short": "synd_diagonal",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 334,
   "doc": "… and corners with the same syndrome are equal or opposite: each syndrome is one body diagonal of the 3-cube.",
   "binders": "",
@@ -4962,7 +4962,7 @@
  {
   "name": "EntropyNoise.syndromes_total",
   "short": "syndromes_total",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 338,
   "doc": "No alarm: both ends of the main diagonal. Alarm: each of the three other diagonals.",
   "binders": "(p : Rat)",
@@ -4972,7 +4972,7 @@
  {
   "name": "EntropyNoise.no_alarm_polar",
   "short": "no_alarm_polar",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 341,
   "doc": "",
   "binders": "(p : Rat)",
@@ -4982,7 +4982,7 @@
  {
   "name": "EntropyNoise.alarm_polar",
   "short": "alarm_polar",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 342,
   "doc": "",
   "binders": "(p : Rat)",
@@ -4992,7 +4992,7 @@
  {
   "name": "EntropyNoise.decoder_failure",
   "short": "decoder_failure",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 346,
   "doc": "The vote picks the lighter end of each diagonal; the failures add up to the top two layers of the cube (QuantumNoise.maj3).",
   "binders": "(p : Rat)",
@@ -5002,7 +5002,7 @@
  {
   "name": "EntropyNoise.alarm_one_coin",
   "short": "alarm_one_coin",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 349,
   "doc": "After an alarm, the leftover doubt is exactly one fresh coin of chance p.",
   "binders": "(p q : Rat) (hpq : p + q = 1) (hp : p ≠ 0) (hq : q ≠ 0)",
@@ -5012,7 +5012,7 @@
  {
   "name": "EntropyNoise.chain_rule_pair",
   "short": "chain_rule_pair",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 363,
   "doc": "The chain rule on one diagonal, for any L with L(xy) = L(x) + L(y) (log is one): a·L(a) + b·L(b) = s·L(s) + [a·L(a/s) + b·L(b/s)] with s = a + b. Entropy of the faults = entropy of the syndrome + entropy left on the diagonal.",
   "binders": "(L : Rat → Rat) (hL : ∀ x y, L (x * y) = L x + L y)\n    (a b : Rat) (hs : a + b ≠ 0)",
@@ -5022,7 +5022,7 @@
  {
   "name": "EntropyNoise.nishimori_tanh",
   "short": "nishimori_tanh",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 381,
   "doc": "On the Nishimori line e^{−2K} = w = p/(1 − p). Then tanh K = (1 − w)/(1 + w) = 1 − 2p.",
   "binders": "(p : Rat) (hp : 1 - p ≠ 0)",
@@ -5032,7 +5032,7 @@
  {
   "name": "EntropyNoise.kw_lens_polar",
   "short": "kw_lens_polar",
-  "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
   "line": 396,
   "doc": "The Kramers–Wannier lens M(t) = (1 − t)/(1 + t) sends λ = 1 − 2p to p/(1 − p).",
   "binders": "(p : Rat)",
@@ -11152,7 +11152,7 @@
  {
   "name": "QuantumNoise.amplitude_damping",
   "short": "amplitude_damping",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 37,
   "doc": "",
   "binders": "(g h : Rat)",
@@ -11162,7 +11162,7 @@
  {
   "name": "QuantumNoise.bit_flip",
   "short": "bit_flip",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 38,
   "doc": "",
   "binders": "(p q : Rat)",
@@ -11172,7 +11172,7 @@
  {
   "name": "QuantumNoise.depolarizing",
   "short": "depolarizing",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 39,
   "doc": "",
   "binders": "(p q : Rat)",
@@ -11182,7 +11182,7 @@
  {
   "name": "QuantumNoise.call_rule_gap",
   "short": "call_rule_gap",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 42,
   "doc": "The rule from the call, p + q − pq, is the k = −1 rule. It is right for amplitude damping. For bit-flips it is off by exactly p·q.",
   "binders": "(p q : Rat)",
@@ -11192,7 +11192,7 @@
  {
   "name": "QuantumNoise.stacked_bit_flips",
   "short": "stacked_bit_flips",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 47,
   "doc": "n stacked bit-flips: the chance of an odd number of flips P satisfies 1 − 2P = (1 − 2p)ⁿ.",
   "binders": "(p : Rat) (n : Nat)",
@@ -11202,7 +11202,7 @@
  {
   "name": "QuantumNoise.comp_lx",
   "short": "comp_lx",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 71,
   "doc": "",
   "binders": "(p q : Pauli)",
@@ -11212,7 +11212,7 @@
  {
   "name": "QuantumNoise.comp_ly",
   "short": "comp_ly",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 73,
   "doc": "",
   "binders": "(p q : Pauli)",
@@ -11222,7 +11222,7 @@
  {
   "name": "QuantumNoise.comp_lz",
   "short": "comp_lz",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 75,
   "doc": "",
   "binders": "(p q : Pauli)",
@@ -11232,7 +11232,7 @@
  {
   "name": "QuantumNoise.comp_total",
   "short": "comp_total",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 77,
   "doc": "",
   "binders": "(p q : Pauli)",
@@ -11242,7 +11242,7 @@
  {
   "name": "QuantumNoise.faces",
   "short": "faces",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 83,
   "doc": "The four faces of the tetrahedron are the four chances (times 4). So \"inside the tetrahedron\" is exactly \"all chances are nonnegative\".",
   "binders": "(p : Pauli) (h : p.i + p.x + p.y + p.z = 1)",
@@ -11252,7 +11252,7 @@
  {
   "name": "QuantumNoise.maj3_polar",
   "short": "maj3_polar",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 95,
   "doc": "",
   "binders": "(p : Rat)",
@@ -11262,7 +11262,7 @@
  {
   "name": "QuantumNoise.odd3_polar",
   "short": "odd3_polar",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 98,
   "doc": "Phase-flips go straight through the bit-flip code: an odd number of them is a logical phase-flip, so the polarization is cubed.",
   "binders": "(q : Rat)",
@@ -11272,7 +11272,7 @@
  {
   "name": "QuantumNoise.f_fixed",
   "short": "f_fixed",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 101,
   "doc": "The vote only has fixed points at −1, 0 and 1 (the clean corner, the wall, the mirror).",
   "binders": "(l : Rat)",
@@ -11282,7 +11282,7 @@
  {
   "name": "QuantumNoise.f_helps",
   "short": "f_helps",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 104,
   "doc": "Between the wall and the clean corner the vote always helps.",
   "binders": "(l : Rat) (h0 : 0 < l) (h1 : l < 1)",
@@ -11292,7 +11292,7 @@
  {
   "name": "QuantumNoise.gx_below",
   "short": "gx_below",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 120,
   "doc": "",
   "binders": "",
@@ -11302,7 +11302,7 @@
  {
   "name": "QuantumNoise.gx_above",
   "short": "gx_above",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 121,
   "doc": "",
   "binders": "",
@@ -11312,7 +11312,7 @@
  {
   "name": "QuantumNoise.gz_below",
   "short": "gz_below",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 122,
   "doc": "",
   "binders": "",
@@ -11322,7 +11322,7 @@
  {
   "name": "QuantumNoise.gz_above",
   "short": "gz_above",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 123,
   "doc": "",
   "binders": "",
@@ -11332,7 +11332,7 @@
  {
   "name": "QuantumNoise.macwilliams_rep3",
   "short": "macwilliams_rep3",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 128,
   "doc": "",
   "binders": "(x y : Rat)",
@@ -11342,7 +11342,7 @@
  {
   "name": "QuantumNoise.undetected_two_ways",
   "short": "undetected_two_ways",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 132,
   "doc": "The chance a 3-repetition code misses an error (all three flip), computed two ways: on the code's own cube, and from the dual code's layers in the polarization 1 − 2p.",
   "binders": "(p : Rat)",
@@ -11352,7 +11352,7 @@
  {
   "name": "QuantumNoise.madd_inverse",
   "short": "madd_inverse",
-  "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+  "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
   "line": 137,
   "doc": "",
   "binders": "(a : Rat) (h : 1 + a ≠ 0)",
@@ -12612,7 +12612,7 @@
  {
   "name": "ThermoFused.sq_nonneg'",
   "short": "sq_nonneg'",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 37,
   "doc": "",
   "binders": "(s : Rat)",
@@ -12622,7 +12622,7 @@
  {
   "name": "ThermoFused.sumL_map_mul",
   "short": "sumL_map_mul",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 49,
   "doc": "",
   "binders": "(x : Rat) (ys : List Rat)",
@@ -12632,7 +12632,7 @@
  {
   "name": "ThermoFused.outer_sum",
   "short": "outer_sum",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 56,
   "doc": "A grid's total is its edges multiplied.",
   "binders": "(xs ys : List Rat)",
@@ -12642,7 +12642,7 @@
  {
   "name": "ThermoFused.partition_square",
   "short": "partition_square",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 64,
   "doc": "Independent systems: Z_AB = Z_A · Z_B, so Z − 1 composes by mult-add.",
   "binders": "(ZA ZB : Rat)",
@@ -12652,7 +12652,7 @@
  {
   "name": "ThermoFused.partition_multiplies",
   "short": "partition_multiplies",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 69,
   "doc": "The joint partition function of two systems is the product of theirs (the weights of joint states are products of weights).",
   "binders": "(wA wB : List Rat)",
@@ -12662,7 +12662,7 @@
  {
   "name": "ThermoFused.partition_excess",
   "short": "partition_excess",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 76,
   "doc": "Put each ground state first with weight 1 (energies measured from it). Then the joint partition function is 1 + (zA ⊞ zB), where z is the sum of the excited weights: zA is \"A excited, B in its ground state\", zB the reverse, and the corner zA·zB is \"both excited\".",
   "binders": "(xs ys : List Rat)",
@@ -12672,7 +12672,7 @@
  {
   "name": "ThermoFused.free_energy_adds",
   "short": "free_energy_adds",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 81,
   "doc": "Free energy (and any log) is the linear coordinate: it adds.",
   "binders": "{G : Type} [Add G] (L : Rat → G)\n    (hL : ∀ x y, L (x * y) = L x + L y) (zA zB : Rat)",
@@ -12682,7 +12682,7 @@
  {
   "name": "ThermoFused.third_law_identity",
   "short": "third_law_identity",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 90,
   "doc": "As T → 0 every excess goes to 0, the identity, and the identity composes to the identity: a composite's entropy also goes to 0.",
   "binders": "",
@@ -12692,7 +12692,7 @@
  {
   "name": "ThermoFused.residual_degeneracy",
   "short": "residual_degeneracy",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 93,
   "doc": "Residual entropy: ground-state degeneracies compose by mult-add of g − 1.",
   "binders": "(g1 g2 : Rat)",
@@ -12702,7 +12702,7 @@
  {
   "name": "ThermoFused.pauling_ice",
   "short": "pauling_ice",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 97,
   "doc": "Pauling's ice: W = (3/2)^N, so W − 1 is the mult-add power (1/2)^(⊞N).",
   "binders": "(n : Nat)",
@@ -12712,7 +12712,7 @@
  {
   "name": "ThermoFused.landauer_states",
   "short": "landauer_states",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 103,
   "doc": "Landauer: n bits have 2^n states, 2^n − 1 = 1^(⊞n).",
   "binders": "(n : Nat)",
@@ -12722,7 +12722,7 @@
  {
   "name": "ThermoFused.cooling_step_pos",
   "short": "cooling_step_pos",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 110,
   "doc": "One cooling step that keeps T above 0 (ratio 1 + a > 0), followed by another, still keeps T above 0.",
   "binders": "(a b : Rat) (ha : 0 < 1 + a) (hb : 0 < 1 + b)",
@@ -12732,7 +12732,7 @@
  {
   "name": "ThermoFused.unattainable",
   "short": "unattainable",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 117,
   "doc": "Unattainability: any finite list of cooling steps, each short of the wall, stays short of it. T = 0 is the wall −1, and mult-add only reaches the wall if some step is already on it.",
   "binders": "(l : List Rat) (h : ∀ x ∈ l, 0 < 1 + x)",
@@ -12742,7 +12742,7 @@
  {
   "name": "ThermoFused.never_the_wall",
   "short": "never_the_wall",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 125,
   "doc": "",
   "binders": "(l : List Rat) (h : ∀ x ∈ l, 0 < 1 + x)",
@@ -12752,7 +12752,7 @@
  {
   "name": "ThermoFused.equipartition",
   "short": "equipartition",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 133,
   "doc": "Equipartition: n quadratic degrees of freedom are n half-steps of T. If s·s = T/T₀ then 1 + (s − 1)^(⊞2m) = (T/T₀)^m.",
   "binders": "(s r : Rat) (hs : s * s = r) (m : Nat)",
@@ -12762,7 +12762,7 @@
  {
   "name": "ThermoFused.fermion_lift",
   "short": "fermion_lift",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 147,
   "doc": "Fermion grand partition function: each mode empty or full (Pauli), so Ξ = Π(1 + zᵢ) = 1 + (z₁ ⊞ … ⊞ zₙ).",
   "binders": "(l : List Rat)",
@@ -12772,7 +12772,7 @@
  {
   "name": "ThermoFused.fermion_cube",
   "short": "fermion_cube",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 152,
   "doc": "…and that is the sum over every corner of the cube: every many-fermion state is one corner (one subset of occupied modes).",
   "binders": "(l : List Rat)",
@@ -12782,7 +12782,7 @@
  {
   "name": "ThermoFused.boson_mode",
   "short": "boson_mode",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 157,
   "doc": "A boson mode: Ξ_B = 1/(1 − z) = 1 + multAddInv(−z). The excess z/(1 − z) is the way back from a negative fermion.",
   "binders": "(z : Rat) (h : 1 + -z ≠ 0)",
@@ -12792,7 +12792,7 @@
  {
   "name": "ThermoFused.boson_fermion_dual",
   "short": "boson_fermion_dual",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 161,
   "doc": "Boson–fermion duality, one mode: Ξ_B(z) · Ξ_F(−z) = 1.",
   "binders": "(z : Rat) (h : 1 + -z ≠ 0)",
@@ -12802,7 +12802,7 @@
  {
   "name": "ThermoFused.fermi_velocity_num",
   "short": "fermi_velocity_num",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 167,
   "doc": "Fermi function: with Boltzmann odds E = e^x the occupation is 1/(1 + E) and t = 1 − 2n = (E − 1)/(E + 1). Adding energies multiplies odds, and then t composes by velocity addition: numerator…",
   "binders": "(E1 E2 : Rat)",
@@ -12812,7 +12812,7 @@
  {
   "name": "ThermoFused.fermi_velocity_den",
   "short": "fermi_velocity_den",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 171,
   "doc": "…and denominator: (t₁ + t₂)/(1 + t₁t₂) = (E₁E₂ − 1)/(E₁E₂ + 1).",
   "binders": "(E1 E2 : Rat)",
@@ -12822,7 +12822,7 @@
  {
   "name": "ThermoFused.vel_wall_pos",
   "short": "vel_wall_pos",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 178,
   "doc": "The two walls ±1 (n = 0 and n = 1, i.e. T = 0⁺ and T = 0⁻) absorb.",
   "binders": "(v : Rat) (h : 1 + v ≠ 0)",
@@ -12832,7 +12832,7 @@
  {
   "name": "ThermoFused.vel_wall_neg",
   "short": "vel_wall_neg",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 181,
   "doc": "",
   "binders": "(v : Rat) (h : 1 - v ≠ 0)",
@@ -12842,7 +12842,7 @@
  {
   "name": "ThermoFused.vel_identity",
   "short": "vel_identity",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 185,
   "doc": "Infinite temperature (t = 0, n = 1/2) is the identity, not a wall.",
   "binders": "(v : Rat)",
@@ -12852,7 +12852,7 @@
  {
   "name": "ThermoFused.engine_cascade",
   "short": "engine_cascade",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 192,
   "doc": "Two engines in series, the second running on the first's waste heat: total work / heat in = η₁ ⊞₋₁ η₂ (the failure-union rule).",
   "binders": "(Qh e1 e2 : Rat)",
@@ -12862,7 +12862,7 @@
  {
   "name": "ThermoFused.carnot_series",
   "short": "carnot_series",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 197,
   "doc": "Carnot: η(Th,Tc) = η(Th,Tm) ⊞₋₁ η(Tm,Tc); the lift 1 − η is Tc/Th.",
   "binders": "(h m c : Rat) (hh : h ≠ 0) (hm : m ≠ 0)",
@@ -12872,7 +12872,7 @@
  {
   "name": "ThermoFused.perfect_stage",
   "short": "perfect_stage",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 202,
   "doc": "The k = −1 wall is the perfect engine: one perfect stage makes all perfect.",
   "binders": "(e : Rat)",
@@ -12882,7 +12882,7 @@
  {
   "name": "ThermoFused.fridge_cascade",
   "short": "fridge_cascade",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 207,
   "doc": "Two fridges in cascade (the second pumps the first's rejected heat): work per unit of cold heat u = W/Qc composes by plain mult-add.",
   "binders": "(Qc u1 u2 : Rat)",
@@ -12892,7 +12892,7 @@
  {
   "name": "ThermoFused.reverse_is_inverse",
   "short": "reverse_is_inverse",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 213,
   "doc": "Running an engine backwards is the mult-add inverse: u = η/(1 − η) = multAddInv(−η).",
   "binders": "(eta : Rat) (h : 1 - eta ≠ 0)",
@@ -12902,7 +12902,7 @@
  {
   "name": "ThermoFused.fridge_lift",
   "short": "fridge_lift",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 218,
   "doc": "…so 1 + u is the reciprocal of the engine's lift 1 − η.",
   "binders": "(eta : Rat) (h : 1 - eta ≠ 0)",
@@ -12912,7 +12912,7 @@
  {
   "name": "ThermoFused.carnot_fridge",
   "short": "carnot_fridge",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 222,
   "doc": "Carnot fridge: 1 + u = Th/Tc.",
   "binders": "(h c : Rat) (hc : c ≠ 0)",
@@ -12922,7 +12922,7 @@
  {
   "name": "ThermoFused.curzon_ahlborn_half",
   "short": "curzon_ahlborn_half",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 227,
   "doc": "Curzon–Ahlborn (efficiency at maximum power): with s·s = Tc/Th, η_CA = 1 − s and η_C = 1 − s·s. Two CA steps make one Carnot step: η_C = η_CA ⊞₋₁ η_CA. CA is the half-step of the k = −1 climb.",
   "binders": "(s : Rat)",
@@ -12932,7 +12932,7 @@
  {
   "name": "ThermoFused.ratio_series",
   "short": "ratio_series",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 232,
   "doc": "CA engines in series also compose by ⊞₋₁ (and so do Otto cycles, whose 1 − η = r^(1−γ) multiplies with the compression ratios).",
   "binders": "(s1 s2 : Rat)",
@@ -12942,7 +12942,7 @@
  {
   "name": "ThermoFused.second_law_composes",
   "short": "second_law_composes",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 237,
   "doc": "The second law composes: stages below their Carnot bounds (1 − ηᵢ ≥ rᵢ, rᵢ = T_out/T_in ≥ 0) make a cascade below the overall bound 1 − r₁r₂.",
   "binders": "(e1 e2 r1 r2 : Rat) (h1 : 0 ≤ r1) (h2 : 0 ≤ r2)\n    (b1 : r1 ≤ 1 - e1) (b2 : r2 ≤ 1 - e2)",
@@ -12952,7 +12952,7 @@
  {
   "name": "ThermoFused.map_mul_map",
   "short": "map_mul_map",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 245,
   "doc": "",
   "binders": "(f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * f v) (x : Rat)\n    (ys : List Rat)",
@@ -12962,7 +12962,7 @@
  {
   "name": "ThermoFused.outer_map",
   "short": "outer_map",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 252,
   "doc": "",
   "binders": "(f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * f v) (xs ys : List Rat)",
@@ -12972,7 +12972,7 @@
  {
   "name": "ThermoFused.power_sum_multiplies",
   "short": "power_sum_multiplies",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 259,
   "doc": "Power sums of independent sources multiply (f = x ↦ x^q is multiplicative).",
   "binders": "(f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * f v)\n    (xs ys : List Rat)",
@@ -12982,7 +12982,7 @@
  {
   "name": "ThermoFused.tsallis_composes",
   "short": "tsallis_composes",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 266,
   "doc": "Tsallis pseudo-additivity: if 1 + k·S is the power sum for A, for B and for the pair (whose power sum is the product), then S_AB = S_A ⊞ₖ S_B.",
   "binders": "(k SA SB SAB PA PB : Rat) (hk : k ≠ 0)\n    (hA : 1 + k * SA = PA) (hB : 1 + k * SB = PB) (hAB : 1 + k * SAB = PA * PB)",
@@ -12992,7 +12992,7 @@
  {
   "name": "ThermoFused.qlog_qsum",
   "short": "qlog_qsum",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 275,
   "doc": "The q-logarithm ln_q u = (u^k − 1)/k obeys ln_q(uv) = ln_q u ⊞ₖ ln_q v.",
   "binders": "(f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * f v) (k u v : Rat)\n    (hk : k ≠ 0)",
@@ -13002,7 +13002,7 @@
  {
   "name": "ThermoFused.renyi_adds",
   "short": "renyi_adds",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 281,
   "doc": "Rényi entropy log(1 + k·S)/k adds: the log of the lift.",
   "binders": "{G : Type} [Add G] (L : Rat → G) (hL : ∀ x y, L (x * y) = L x + L y)\n    (k SA SB : Rat)",
@@ -13012,7 +13012,7 @@
  {
   "name": "ThermoFused.decimation_num",
   "short": "decimation_num",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 289,
   "doc": "Summing out the middle spin of two bonds (X = e^{2K}): the \"agree\" weight minus the \"disagree\" weight is (X₁ − 1)(X₂ − 1)…",
   "binders": "(X1 X2 : Rat)",
@@ -13022,7 +13022,7 @@
  {
   "name": "ThermoFused.decimation_den",
   "short": "decimation_den",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 293,
   "doc": "…and their sum is (X₁ + 1)(X₂ + 1), so tanh K' = tanh K₁ · tanh K₂.",
   "binders": "(X1 X2 : Rat)",
@@ -13032,7 +13032,7 @@
  {
   "name": "ThermoFused.ising_series",
   "short": "ising_series",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 298,
   "doc": "In the chance p that two linked spins disagree (tanh K = 1 − 2p), bonds in series compose at k = −2, the parity weight (Matsui's piling-up rule).",
   "binders": "(p1 p2 : Rat)",
@@ -13042,7 +13042,7 @@
  {
   "name": "ThermoFused.lens_num",
   "short": "lens_num",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 306,
   "doc": "The lens turns velocity addition (bonds in parallel) into multiplication (bonds in series): polynomial form.",
   "binders": "(u v : Rat)",
@@ -13052,7 +13052,7 @@
  {
   "name": "ThermoFused.lens_den",
   "short": "lens_den",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 307,
   "doc": "",
   "binders": "(u v : Rat)",
@@ -13062,7 +13062,7 @@
  {
   "name": "ThermoFused.lens_vel",
   "short": "lens_vel",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 309,
   "doc": "",
   "binders": "(u v : Rat) (hu : 1 + u ≠ 0) (hv : 1 + v ≠ 0) (huv : 1 + u * v ≠ 0)",
@@ -13072,7 +13072,7 @@
  {
   "name": "ThermoFused.lens_involution",
   "short": "lens_involution",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 317,
   "doc": "Kramers–Wannier duality t ↦ e^{−2K} = M(tanh K) is an involution.",
   "binders": "(t : Rat) (h : 1 + t ≠ 0)",
@@ -13082,7 +13082,7 @@
  {
   "name": "ThermoFused.lens_fixed_point",
   "short": "lens_fixed_point",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 325,
   "doc": "The self-dual point (2D Ising critical point, tanh K_c = √2 − 1) is the fixed point of the lens: any t with t² + 2t − 1 = 0.",
   "binders": "(t : Rat) (h : 1 + t ≠ 0) (ht : t * t + 2 * t - 1 = 0)",
@@ -13092,7 +13092,7 @@
  {
   "name": "ThermoFused.doppler_is_lens",
   "short": "doppler_is_lens",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 331,
   "doc": "A Doppler factor D² = (1 + β)/(1 − β) is the reciprocal of the lens, so temperature ratios of boosted blackbody light multiply as boosts add.",
   "binders": "(bb : Rat) (h1 : 1 + bb ≠ 0) (h2 : 1 - bb ≠ 0)",
@@ -13102,7 +13102,7 @@
  {
   "name": "ThermoFused.stokes_identity",
   "short": "stokes_identity",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 341,
   "doc": "",
   "binders": "(a : Rat)",
@@ -13112,7 +13112,7 @@
  {
   "name": "ThermoFused.stokes_wall",
   "short": "stokes_wall",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 345,
   "doc": "A perfect mirror (R = 1) is the wall.",
   "binders": "(b : Rat) (h : 1 - b ≠ 0)",
@@ -13122,7 +13122,7 @@
  {
   "name": "ThermoFused.stokes_num",
   "short": "stokes_num",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 349,
   "doc": "The lens N(R) = R/(1 − R) = 1/ε − 1: polynomial pieces…",
   "binders": "(a b : Rat)",
@@ -13132,7 +13132,7 @@
  {
   "name": "ThermoFused.stokes_den",
   "short": "stokes_den",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 350,
   "doc": "",
   "binders": "(a b : Rat)",
@@ -13142,7 +13142,7 @@
  {
   "name": "ThermoFused.stokes_additive",
   "short": "stokes_additive",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 353,
   "doc": "…so N turns the law into plain addition (addition in disguise).",
   "binders": "(a b : Rat) (ha : 1 - a ≠ 0) (hb : 1 - b ≠ 0) (hab : 1 - a * b ≠ 0)",
@@ -13152,7 +13152,7 @@
  {
   "name": "ThermoFused.stokes_double_wall",
   "short": "stokes_double_wall",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 360,
   "doc": "The rate 1 + k·x + q·x² at (k, q) = (−2, 1) is (1 − x)²: one double wall.",
   "binders": "(x : Rat)",
@@ -13162,7 +13162,7 @@
  {
   "name": "ThermoFused.stokes_on_border",
   "short": "stokes_on_border",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 362,
   "doc": "",
   "binders": "",
@@ -13172,7 +13172,7 @@
  {
   "name": "ThermoFused.shields",
   "short": "shields",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 366,
   "doc": "n identical plates: Rₙ = nR/(1 + (n − 1)R) has N(Rₙ) = n·N(R), so n radiation shields cut the heat by 1/(n + 1), not exponentially.",
   "binders": "(n r : Rat) (h1 : 1 - r ≠ 0) (h2 : 1 + (n - 1) * r ≠ 0)",
@@ -13182,7 +13182,7 @@
  {
   "name": "ThermoFused.bond_infinite_T",
   "short": "bond_infinite_T",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 375,
   "doc": "At infinite temperature (a = 1) a bond's Lee–Yang square is the plain mult-add square.",
   "binders": "(x y : Rat)",
@@ -13192,7 +13192,7 @@
  {
   "name": "ThermoFused.bond_zero_T",
   "short": "bond_zero_T",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 379,
   "doc": "At zero temperature (a = 0) only the diagonal corners survive.",
   "binders": "(x y : Rat)",
@@ -13202,7 +13202,7 @@
  {
   "name": "ThermoFused.two_spin_no_real_zero",
   "short": "two_spin_no_real_zero",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 382,
   "doc": "Two spins, ferromagnetic (0 ≤ a < 1): Z = 1 + 2az + z² has no real zero.",
   "binders": "(a z : Rat) (h0 : 0 ≤ a) (h1 : a < 1)",
@@ -13212,7 +13212,7 @@
  {
   "name": "ThermoFused.chain3_multAdd",
   "short": "chain3_multAdd",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 396,
   "doc": "",
   "binders": "(a b z : Rat)",
@@ -13222,7 +13222,7 @@
  {
   "name": "ThermoFused.chain3_factor",
   "short": "chain3_factor",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 401,
   "doc": "It factors as (1 + z)(1 + (m − 1)z + z²) with m = a ⊞ b.",
   "binders": "(m z : Rat)",
@@ -13232,7 +13232,7 @@
  {
   "name": "ThermoFused.chain3_ferro_bound",
   "short": "chain3_ferro_bound",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 407,
   "doc": "Ferromagnetic bonds (0 ≤ a, b ≤ 1) give 0 ≤ a ⊞ b ≤ 3, so the quadratic's discriminant (m − 1)² − 4 = (m − 3)(m + 1) ≤ 0: its zeros lie on the unit circle (the turning country), as Lee–Yang says.",
   "binders": "(a b : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1)",
@@ -13242,7 +13242,7 @@
  {
   "name": "ThermoFused.chain3_disc",
   "short": "chain3_disc",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 414,
   "doc": "",
   "binders": "(a b : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1)",
@@ -13252,7 +13252,7 @@
  {
   "name": "ThermoFused.wick_num",
   "short": "wick_num",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 425,
   "doc": "With i·i = −1, the law at (k, q) read in units i·a is the law at (i·k, −q): numerator…",
   "binders": "(i k a b : Rat) (hi : i * i = -1)",
@@ -13262,7 +13262,7 @@
  {
   "name": "ThermoFused.wick_den",
   "short": "wick_den",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 430,
   "doc": "…and denominator. On the k = 0 axis thermal tanh addition (two walls) becomes quantum tan addition (a turn).",
   "binders": "(i q a b : Rat) (hi : i * i = -1)",
@@ -13272,7 +13272,7 @@
  {
   "name": "ThermoFused.jarzynski_composes",
   "short": "jarzynski_composes",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 437,
   "doc": "Jarzynski: for independent processes the averages ⟨e^{−βW}⟩ multiply (weights times probabilities form a grid), so ⟨e^{−βW}⟩ − 1 mult-adds.",
   "binders": "(xs ys : List Rat)",
@@ -13282,7 +13282,7 @@
  {
   "name": "ThermoFused.hess",
   "short": "hess",
-  "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+  "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
   "line": 442,
   "doc": "Hess's law: coupled reactions multiply equilibrium constants.",
   "binders": "(K1 K2 : Rat)",

@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: Planck–Einstein from "shifting the energy zero changes no measured
   average" (topics/3__quantum/3_1__why-i/3_1_8__rotations-force-i, paper Proposition "Planck–Einstein from measured
   averages"). Core Lean 4 only (no mathlib), no `sorry`.
-  Library path: FusedAlgebra/Topics/Lean_3_1_8__AveragesPE.lean.
+  Library path: CausalComposition/Topics/Lean_3_1_8__AveragesPE.lean.
 
   R is any ring (not necessarily commutative), e.g. real n×n matrices. Scalars are central elements.
   Only (A3′), A(H)² = −h(H), is assumed of the rate, with h(H) a matrix commuting with everything

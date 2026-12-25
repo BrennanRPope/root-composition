@@ -412,7 +412,7 @@ max(1,X)·max(1,Y) ≤ max(1, X ∘₁ Y) on Rat. `lean/Lean_4_5_4__HoloGluingFi
 nonnegative moments up to exponent 3, where the pinned terminals sit).
 
 **Compiled.** The three files were written on a machine that couldn't download Lean. On Nov 26 they were ported to the 1.0
-names and compiled into the shared library as `FusedAlgebra/Topics/Lean_4_5_4__HoloGluing`, `HoloGluingField` and `FuzzyFrame`
+names and compiled into the shared library as `CausalComposition/Topics/Lean_4_5_4__HoloGluing`, `HoloGluingField` and `FuzzyFrame`
 (19 theorems, no `sorry`, standard axioms only). Two proofs needed help: `HoloGluingField.gluing` splits the divisions
 into inverses before `grind`, and `FuzzyFrame.moments_nonneg` uses `decide +kernel`.
 
@@ -423,7 +423,7 @@ the power series of exp used to expand the Boltzmann weights.
 **Dec 17 update.** Griffiths' first inequality is no longer cited. For this four-copy site it is now proved in core
 Lean over the integers, on any multigraph and with the four terminals pinned, and the moments are proved for every
 exponent, not only up to 3: see round 1, [4.5.4.1 Fuzzy monogamy](4_5_4_1__fuzzy-monogamy/README.md), and
-`lean-library/FusedAlgebra/Topics/Lean_4_5_4_1__FuzzyGriffiths.lean`. The exp series is the one step left outside Lean.
+`lean-causal-composition/CausalComposition/Topics/Lean_4_5_4_1__FuzzyGriffiths.lean`. The exp series is the one step left outside Lean.
 
 ## Already known vs new here (third pass)
 

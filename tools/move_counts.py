@@ -3,7 +3,7 @@
 
 Reads the register of moves in lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveExamples.lean (one comment
 line per move, then one checked example, so the expected syntax is on show) and counts, for each move, how often a
-proof depends on it: every call of its Lean names in the library's .lean files, however the call is written (bare
+proof depends on it: every call of its Lean names in the .lean files of both packages, the mathematics and the physics, however the call is written (bare
 where the file can see the namespace, through a full or shortened path, or through an object). Comments, strings, a
 name's own declaration, tactic definitions and the register itself are left out. Names marked `def:` are listed but
 not counted, since a definition shows up in every statement about it. The count reads the text, so it is a close
@@ -30,6 +30,9 @@ import csv, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import lean_packages as lp
+
 LIB = ROOT / "lean-library" / "FusedAlgebra"
 REGISTER = LIB / "Foundations" / "Lean_9_2_5__MoveExamples.lean"
 OUT_LEAN = LIB / "Foundations" / "Lean_9_2_5__MoveCounts.lean"
@@ -102,10 +105,10 @@ HEADER = re.compile(r"^(@\[[^\]]*\]\s*)?(private\s+|protected\s+|noncomputable\s
 
 
 def sources():
-    """Every file of the library, as (namespaces it sits in, names it opens, text without comments and strings). A move
+    """Every file of the two Lean packages, as (namespaces it sits in, names it opens, text without comments and strings). A move
     counts wherever a proof calls it, so every file is read, not only the ones that open the moves."""
     out = []
-    for f in sorted(LIB.rglob("*.lean")):
+    for f in (ROOT / rel for side in lp.PACKAGES for rel in lp.lean_files(side)):
         if f in (REGISTER, OUT_LEAN):
             continue
         t = f.read_text()

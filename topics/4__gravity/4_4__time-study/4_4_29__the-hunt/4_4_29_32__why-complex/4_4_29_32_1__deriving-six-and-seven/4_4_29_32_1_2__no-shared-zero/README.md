@@ -101,7 +101,7 @@ readings drop ([change log](../../../../../../../docs/AXIOM-CHANGELOG.md)). The 
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
 Figure: [figure.py](figure.py). Lean:
-[Lean_4_4_29_32_1_2__NoSharedZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_2__NoSharedZero.lean).
+[Lean_4_4_29_32_1_2__NoSharedZero.lean](../../../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_32_1_2__NoSharedZero.lean).
 
 ## Sources
 

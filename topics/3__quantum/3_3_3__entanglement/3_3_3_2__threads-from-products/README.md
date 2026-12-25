@@ -62,7 +62,7 @@ Nothing is fitted and no measurement is compared. The 2√2 here is a mathematic
 
 ## Checks
 
-`python3 tools/run_checks.py topics/3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products/checks.py` (about 12 seconds) writes `checks_output.txt`, `results.json` and `curves.npz`; `python3 figures.py` redraws the picture from `curves.npz`. Lean: [`lean-library/FusedAlgebra/Topics/Lean_3_3_3_2__ThreadsFromProducts.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_2__ThreadsFromProducts.lean).
+`python3 tools/run_checks.py topics/3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products/checks.py` (about 12 seconds) writes `checks_output.txt`, `results.json` and `curves.npz`; `python3 figures.py` redraws the picture from `curves.npz`. Lean: [`lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_2__ThreadsFromProducts.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_2__ThreadsFromProducts.lean).
 
 ## Sources
 

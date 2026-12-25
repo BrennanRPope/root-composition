@@ -13,7 +13,7 @@ shouldn't carry one, and that a cell of the self-writing log might. This page te
 length might be a spacetime quantity, not just a space quantity. Checks: [`checks.py`](checks.py) →
 [`checks_output.txt`](checks_output.txt), **10 of 10 pass** in about a tenth of a second. Pictures:
 [`figures.py`](figures.py) → [`figures/`](figures/) cu1 to cu5. Helpers: [`cellunit.py`](cellunit.py). Hashes: [`SHA256SUMS`](SHA256SUMS). Lean:
-[`Lean_4_4_25__CellUnit.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_25__CellUnit.lean) (4 theorems).
+[`Lean_4_4_25__CellUnit.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_25__CellUnit.lean) (4 theorems).
 Claims C52 and C53 in [CLAIMS.md](../../../../docs/CLAIMS.md).
 
 ## The result first
@@ -184,4 +184,4 @@ physics, not ours, and it is order of magnitude only.
 - [`cellunit.py`](cellunit.py): the log, the cell's shape under boosts, counting, the d-dimensional log, constants.
 - [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): 10 checks (W1–W2, P1–P2, D1–D3, I1, S1–S2).
 - [`figures.py`](figures.py) → [`figures/`](figures/): cu1 to cu5.
-- Lean: [`Lean_4_4_25__CellUnit.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_25__CellUnit.lean).
+- Lean: [`Lean_4_4_25__CellUnit.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_25__CellUnit.lean).

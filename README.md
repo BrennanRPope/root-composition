@@ -95,13 +95,17 @@ None of this is new. Lines composed this way are the affine maps of the line, th
 
 ## From counting to a theory: the axioms
 
-An **axiom** is a starting assumption, taken as true without proof. Root Composition keeps them few, single-purpose and finite, and lists them in one place, [docs/AXIOMS.md](docs/AXIOMS.md). In words, they say:
+An **axiom** is a starting assumption, taken as true without proof. Root Composition keeps them few, single-purpose and finite, and lists them in one place, [docs/AXIOMS.md](docs/AXIOMS.md). They come in two parts, kept apart. The first says nothing about nature and is all the mathematics needs:
 
 - **Counting picks.** Things come in finite collections. Pick one from the first, one from the second, or one from each in one of k kinds, and the count of picks is a + b + k·ab. So the operation is not assumed as a formula; it is what counting gives, and signed numbers, fractions and the other number systems are built from counts.
+The rest are assumptions about nature, and they start the physics, called **Causal Composition** here because it is built on composition and is about how one event leads to another:
+
 - **Local frames.** Space is finitely many points, each linked to its neighbours. Each point reads everything against its own zero, its own clock and rulers, and none can tell it is moving. There is no shared clock for the whole universe.
 - **Neighbours tend to agree.** An update at a point reads only that point and its neighbours, neighbouring zeros pull on each other, and a floor on the quantity an update keeps makes the pull point toward the neighbours and bounds how strong it is.
 
-The **core results** are the main path from those axioms to what we observe, each proved in Lean or checked by a script, with quicker follow-ons, **corollaries**, listed under them. Several of them began as axioms and were later retired into results: a pull between neighbours turned out to be built from meetings, and what a meeting does (keeping a record, grouping, losing nothing, combining two cells the way quantum theory combines them) now follows from the axioms plus two named readings, assumed and not derived: that a tick adds member by member over the readings a far frame leaves, and that a meeting is the same combined pick the operation counts. Those two readings are the assumptions left where those axioms stood ([docs/AXIOMS.md](docs/AXIOMS.md#1-the-axioms), section 1). Every change is logged, with what it fixed and what it broke, in [docs/AXIOM-CHANGELOG.md](docs/AXIOM-CHANGELOG.md).
+The physics uses the mathematics, never the other way round, so everything in the mathematics stands whether or not the physics turns out right. The proofs are split the same way, into two Lean packages, and every build checks the wall between them ([the mathematics and the physics, kept apart](docs/MATH-AND-PHYSICS.md)). The words "causal composition" also turn up as an ordinary phrase in papers on the foundations of quantum theory; in this repo they always name this physics.
+
+The **core results** are the main path from those axioms to what we observe, each proved in Lean or checked by a script, with quicker follow-ons, **corollaries**, listed under them. Several of them began as axioms and were later retired into results: a pull between neighbours turned out to be built from meetings, and what a meeting does (keeping a record, grouping, losing nothing, combining two cells the way quantum theory combines them) now follows from the axioms plus two named readings, assumed and not derived: that a tick adds member by member over the readings a far frame leaves, and that a meeting is the same combined pick the operation counts. Those two readings are the assumptions left where those axioms stood ([docs/AXIOMS.md](docs/AXIOMS.md#1-the-physics-axioms), Part II). Every change is logged, with what it fixed and what it broke, in [docs/AXIOM-CHANGELOG.md](docs/AXIOM-CHANGELOG.md).
 
 The same results are drawn two ways, from above as rings and from the side as a tree:
 
@@ -161,8 +165,8 @@ The core is standard mathematics, and the repo uses its names: the affine group 
 
 ## How the work is checked
 
-- **Proofs:** every theorem in the [Lean library](lean-library/README.md) is checked by computer, with no gaps (`sorry`) and only Lean's standard axioms ([ASSUMPTIONS.md](ASSUMPTIONS.md)).
-- **Finite and constructive:** every build checks that Root Composition Language reaches no real-number type ([docs/REAL-FREE.md](docs/REAL-FREE.md)) and that no proof in the core library relies on the axiom of choice ([docs/CHOICE-FREE.md](docs/CHOICE-FREE.md)). π, e and the factorial's growth formula are built this way, from fractions.
+- **Proofs:** every theorem in the two Lean packages, the [mathematics](lean-library/README.md) and the [physics](lean-causal-composition/README.md), is checked by computer, with no gaps (`sorry`) and only Lean's standard axioms ([ASSUMPTIONS.md](ASSUMPTIONS.md)).
+- **Finite and constructive:** every build checks that Root Composition Language reaches no real-number type ([docs/REAL-FREE.md](docs/REAL-FREE.md)) and that no proof in either package relies on the axiom of choice ([docs/CHOICE-FREE.md](docs/CHOICE-FREE.md)). π, e and the factorial's growth formula are built this way, from fractions.
 - **Checks:** each page's scripts test its claims numerically or symbolically and save their output. A passing check is evidence, not proof.
 - **Labels:** every claim says whether it is known (with its source) or new, and anything chosen to match a target is labelled a fit, with where it broke. [docs/CLAIMS.md](docs/CLAIMS.md) lists the claims the theory stands on, strongest first.
 - **Against reality:** the [Reality Check](docs/REALITY-CHECK.md) badge above counts only targets derived from the axioms in Lean; a met target can be a consistency check rather than proof that the theory produces the result, and the page says which.
@@ -175,7 +179,8 @@ On every push, [CI](https://github.com/BrennanRPope/root-composition/actions/wor
 python3 -m pip install numpy scipy sympy mpmath                        # or: -r tools/requirements-checks.txt for every check
 python3 tools/run_checks.py --framework                                # expect: every framework check passes.
 python3 tools/run_checks.py topics/0__trunk/0_1_2__boolean-lattice/checks.py # rerun one check
-bash lean-library/build.sh                                             # needs Lean (docs/SETUP.md); rebuilds what changed, checks every proof
+bash lean-library/build.sh                                             # the mathematics alone; needs Lean (docs/SETUP.md); checks every proof
+bash lean-causal-composition/build.sh                                  # the physics, built on top of it
 ```
 
 ## Finding your way around

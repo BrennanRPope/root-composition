@@ -309,7 +309,7 @@ in files that write the operation out so they stand alone. The one form is:
 
 `view_as_composition_normal_form` rewrites a goal into that form and does nothing else. Its rules carry the `moves_norm` mark,
 declared alone in `Lean_9_2_5__MovesNorm`. ProofMoves marks `circ = circK 1`, the turn, the standalone rung-one
-copies, and the slope and intercept of a lifted line. `Lean_9_2_5__MovesBridges` adds one `rfl` bridge for each
+copies, and the slope and intercept of a lifted line. `Lean_9_2_5__MovesBridges`, and `Lean_9_2_5__PhysicsBridges` in the physics package, add one `rfl` bridge for each
 local copy (FreshLook, EIPi, Tunnelling, AlgebraicJoint, ReadingsFromCore, TurnsBuilt and its clock,
 NoSharedZero's two, FractionCore, GroupsLie, FractalDials, ChemRates and LeaningHelix), so those files keep their own definition and still meet the rest in one form. Their base facts cite the one proof on page 0.1. Two copies get no bridge:
 PathNames' and TurnsBuilt's rung-one `circ` are written over rings that need not commute, so they are the

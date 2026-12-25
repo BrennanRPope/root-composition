@@ -23,9 +23,9 @@
   6. Born–Infeld's field cap: E² = D²/(b² + D²) · b² stays below b², with the exact inverse.
 -/
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics
-import FusedAlgebra.Topics.Lean_4_1_1__Relativity
-import FusedAlgebra.Topics.Lean_4_1_2__TwistedBoosts
+import CausalComposition.Topics.Lean_5_2_1__Thermodynamics
+import CausalComposition.Topics.Lean_4_1_1__Relativity
+import CausalComposition.Topics.Lean_4_1_2__TwistedBoosts
 
 namespace Electromagnetism
 open CircleOp ThermoFused Relativity

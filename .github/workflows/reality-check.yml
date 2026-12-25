@@ -3,7 +3,7 @@
 # "make this workflow automatic", "as easy as possible to set up"). It runs on every push to main, once a day
 # (skipped when nothing changed) and by hand from the Actions tab. It reports without blocking: the job passes
 # while targets are open and fails only if the answer sheet doesn't build. The score page, picture and badge go
-# to the reality-check-results branch. The answers are in lean-library/RootCompositionRealityCheck.lean.
+# to the reality-check-results branch. The answers are in lean-causal-composition/RootCompositionRealityCheck.lean.
 name: Reality Check
 
 on:
@@ -24,7 +24,7 @@ jobs:
   reality-check:
     uses: BrennanRPope/reality-check/.github/workflows/run.yml@main
     with:
-      answers: lean-library/RootCompositionRealityCheck.lean
+      answers: lean-causal-composition/RootCompositionRealityCheck.lean
       toolchain: lean-library/lean-toolchain
-      setup: bash lean-library/build.sh
-      lean-path: lean-library/build
+      setup: bash lean-causal-composition/build.sh
+      lean-path: lean-library/build:lean-causal-composition/build

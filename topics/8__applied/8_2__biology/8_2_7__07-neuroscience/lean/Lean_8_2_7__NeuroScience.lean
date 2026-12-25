@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: neuroscience (synaptic summation on passive dendrites).
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base only.
-  Intended library path: FusedAlgebra/Topics/Biology/Lean_8_2_7__NeuroScience.lean
+  Intended library path: CausalComposition/Topics/Biology/Lean_8_2_7__NeuroScience.lean
 
   1. One compartment: two conductance synapses with a shared reversal potential (units of
      the reversal, leak = 1) sum by the lens law (a + b − 2ab)/(1 − ab); in odds v/(1 − v)

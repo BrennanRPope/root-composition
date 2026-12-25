@@ -98,7 +98,7 @@ Lean version, and the commands for the checks and the Lean build. The short vers
 ```
 python3 -m pip install -r tools/requirements-checks.txt
 python3 tools/run_checks.py --framework        # expect: every framework check passes.
-bash lean-library/build.sh                     # needs Lean, see docs/SETUP.md
+bash lean-causal-composition/build.sh          # both Lean packages; needs Lean, see docs/SETUP.md
 ```
 
 **Before you push,** run `python3 tools/precheck.py`. It rebuilds every generated file (the tree, CLAIMS.md, the
@@ -223,8 +223,8 @@ of, before it counts as a result.
 5. **Follow existing names.** Use the standard name and symbol for a thing when one exists. For example, the circle
    operation is written ∘ₖ on the page, always with its subscript, because a bare ∘ is function composition. If a
    name you use means something else elsewhere, add a row to [NAMING-COLLISIONS.md](docs/NAMING-COLLISIONS.md).
-6. **Lean proofs: no `sorry`, standard axioms only** (propext, Classical.choice, Quot.sound). `lean-library/build.sh`
-   checks this for the core library through `Check.lean`, and the CI workflow runs it on every push and pull request,
+6. **Lean proofs: no `sorry`, standard axioms only** (propext, Classical.choice, Quot.sound). each package's `build.sh`
+   checks this for the core library (both packages) through `Check.lean`, and the CI workflow runs it on every push and pull request,
    along with the framework checks. The Mathlib build workflow checks the mathlib edition on GitHub.
    **No choice**: no declaration in the core library may reach `Classical.choice`, directly or through what it
    uses (`by_contra`, `Classical.em`, `grind`, `omega` and core lemmas about `Rat` all do). `#check_choice_free` in
@@ -314,6 +314,9 @@ A topic is one question, with its answer and its evidence, in one folder.
    from figure_save import save_small
    ```
 
+   The saver warns when words in a picture run over each other. Fix those before you commit, and look at the picture
+   at the size of a phone.
+
    A script that does without matplotlib can draw with [tools/draw_small.py](tools/draw_small.py), which needs only Pillow and
    whose canvas the same saver takes. It takes a Pillow image too: `save_small(image, path)`.
 
@@ -389,16 +392,20 @@ the figures.
   in `docs/move-labels.tsv` and a new field a row in `docs/fields.tsv`. Run `python3 tools/data_model.py --check`
   (CI does); every word is defined in `docs/terms.tsv` and the model is described in
   [docs/data-model](docs/data-model/README.md).
-- The library in [`lean-library/`](lean-library/README.md) uses core Lean 4 only (no Mathlib), at the version pinned
-  in `lean-library/lean-toolchain`.
-- Put a new file under `lean-library/FusedAlgebra/Topics/`, start it with `import FusedAlgebra.Lean_0_1__Base` and
-  `open CircleOp`, and add an `import` line for it to `lean-library/FusedAlgebra.lean`, the one list of the library's
-  files (the build works out the order from the imports, and fails if a file there is not imported).
-- After `bash lean-library/build.sh` passes, regenerate the theorem list and the ledger and commit what they write:
+- The library is two packages, both core Lean 4 only (no Mathlib), at the version pinned in `lean-library/lean-toolchain`:
+  the mathematics in [`lean-library/`](lean-library/README.md) and the physics, Causal Composition, in
+  [`lean-causal-composition/`](lean-causal-composition/README.md). Physics may import mathematics, never the reverse
+  ([docs/MATH-AND-PHYSICS.md](docs/MATH-AND-PHYSICS.md)).
+- Put a new file under `lean-library/FusedAlgebra/Topics/`, or under `lean-causal-composition/CausalComposition/Topics/` when it
+  says something about nature or uses a physics axiom or reading. Start it with `import FusedAlgebra.Lean_0_1__Base` and
+  `open CircleOp`, and add an `import` line for it to the package's root file (`FusedAlgebra.lean` or
+  `CausalComposition.lean`), the one list of its files (the build works out the order from the imports, and fails if a file
+  there is not imported). A new tree branch or an exception gets a line in `docs/sides.tsv`; `python3 tools/sides.py --move`
+  puts a misplaced file right.
+- After `bash lean-causal-composition/build.sh` passes (it builds both), regenerate the theorem lists and the ledger and commit what they write:
 
   ```
-  cp lean-library/build/theorems.tsv lean-library/theorems.tsv
-  (cd lean-library && python3 tools/theorems_md.py)
+  python3 tools/theorem_lists.py
   python3 tools/assumptions.py
   ```
 

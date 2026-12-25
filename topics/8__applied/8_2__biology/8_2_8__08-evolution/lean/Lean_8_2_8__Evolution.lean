@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: evolution and natural selection.
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base only.
-  Intended library path: FusedAlgebra/Topics/Biology/Lean_8_2_8__Evolution.lean
+  Intended library path: CausalComposition/Topics/Biology/Lean_8_2_8__Evolution.lean
 
   1. Haploid selection multiplies an allele's odds by 1 + s; successive selective stages
      compose by ◯ and t generations by mpow.

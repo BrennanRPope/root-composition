@@ -20,7 +20,7 @@ This page looks for the same spacetime from the quantum side, from what places s
 Most parts are known; putting the two readings on one history, births included, is ours as far as we found.
 
 Checked: 11 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about 15 seconds). Lean, free of choice and
-of real numbers: [`Lean_4_5_6__SharedRecords.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_4_5_6__SharedRecords.lean).
+of real numbers: [`Lean_4_5_6__SharedRecords.lean`](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_5_6__SharedRecords.lean).
 
 ![Two histories drawn as rows of short bars, time running up. In each, two places at the top have pasts that spread downward, blue and orange, and overlap in green. A red dashed V runs from each place down to where the pasts first touch. In the growing history the V is shallower for the same gap.](figures/sh2_two_readings.png)
 

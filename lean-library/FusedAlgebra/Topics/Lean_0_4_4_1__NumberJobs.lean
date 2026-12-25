@@ -40,11 +40,11 @@
   algebra Cl(3,1) is the real 4 × 4 matrices, cited), and the sedenions' extra walls (0.4.4, N3).
 -/
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix
+import FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace NumberJobs.Z
-export LeaningHelix.Zigzag (mt flip)
+export FlipsOnPairs (mt flip)
 end NumberJobs.Z
 
 namespace NumberJobs
@@ -178,7 +178,7 @@ theorem move_split (p q t : Int) (hΔ : p * p + 4 * q = t * t) (ht : t ≠ 0) :
 
 section Join
 
-open LeaningHelix.Zigzag hiding mt flip
+open FlipsOnPairs hiding mt flip
 
 /-- The zero pair. -/
 def z0 : Pair := ⟨0, 0⟩
@@ -190,7 +190,7 @@ theorem split_in_join (x : Pair) : s1 (s1 x) = x := by
 /-- The mass turn squares to −1: the complex unit is in the join. This is also finding 16's fact that the mass turn
 done twice is −1 (it was `LeaningHelix.Zigzag.space_mass_twice` there; one proof per fact, Dec 17, 2026). -/
 theorem complex_in_join (x : Pair) : Z.mt (Z.mt x) = psc (-1) x := by
-  simp only [LeaningHelix.Zigzag.mt, psc, LeaningHelix.Zigzag.flip, undo]; ext <;> simp <;> constructive_ring
+  simp only [FlipsOnPairs.mt, psc, FlipsOnPairs.flip, undo]; ext <;> simp <;> constructive_ring
 
 /-- A light ray: a speed Z.flip plus the mass turn. -/
 def ray (x : Pair) : Pair := s1 x + Z.mt x

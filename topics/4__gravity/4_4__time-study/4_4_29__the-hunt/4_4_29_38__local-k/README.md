@@ -25,7 +25,7 @@ Runs: [`runs.py`](runs.py) → [`runs_results.json`](runs_results.json), [`runs_
 5 minutes on four cores), on the tools in [`localk.py`](localk.py), which reuses 4.4.29.36's
 [`ring.py`](../4_4_29_36__vortex-ring/ring.py) unchanged. Checks: [`checks.py`](checks.py) →
 [`checks_output.txt`](checks_output.txt), **10 of 10 pass** (about 20 seconds). Pictures: [`figures.py`](figures.py) →
-[`figures/`](figures/). Lean: [`Lean_4_4_29_38__LocalK.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_38__LocalK.lean),
+[`figures/`](figures/). Lean: [`Lean_4_4_29_38__LocalK.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_38__LocalK.lean),
 14 theorems, no `sorry`. Claim [C107](../../../../../docs/CLAIMS.md), a bound.
 
 ## Result first

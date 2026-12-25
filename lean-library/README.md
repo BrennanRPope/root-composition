@@ -1,16 +1,18 @@
-# Fused Hyperoperation Algebra: the shared Lean library
+# Root Composition: the math library
 
 **Tree [9.1.1-S](../docs/TREE.md)** · solid · 9 Tools, maps, reviews › 9.1 Lean library and Mathlib
 
-One library for every Lean proof in the project, all built on one base of
-circle-operation laws, so each new proof starts from the same foundation.
+**What this is.** The mathematics of the project in Lean, all built on one base, the operation a ∘ₖ b = a + b + k·ab, so
+each new proof starts from the same foundation. It is a package of its own: it builds alone, needs nothing outside core
+Lean (no Mathlib), and knows nothing of physics. The physics built on it is the repo's second package,
+[Causal Composition](../lean-causal-composition/README.md), which imports this one and never the reverse. Which file is on
+which side, and why, is in [docs/MATH-AND-PHYSICS.md](../docs/MATH-AND-PHYSICS.md).
 
-**Status:** every module compiles with core Lean 4.37.0-rc1 (no mathlib).
-4,003 theorems in the 186 modules `build.sh` compiles (Dec 1, 2026), none
-uses `sorry`, and every one uses only Lean's three standard axioms.
-`Check.lean` verifies this on every build. The live count is the number of
-rows in `theorems.tsv`, also given at the top of
-[ASSUMPTIONS.md](../ASSUMPTIONS.md), which CI regenerates.
+**Status:** every module compiles with core Lean 4.37.0-rc1, no theorem uses `sorry` or the axiom of choice, and every one
+uses only Lean's standard axioms. `Check.lean` verifies this on every build. The list of theorems is
+[THEOREMS.md](THEOREMS.md); the live count is at the top of [ASSUMPTIONS.md](../ASSUMPTIONS.md), which CI regenerates.
+
+The module root is `FusedAlgebra`, the library's first name.
 
 ## Build
 
@@ -23,16 +25,18 @@ To install that Lean version, see [docs/SETUP.md](../docs/SETUP.md).
 `build.sh` runs `lake build` (settings in `lakefile.toml`), which compiles
 into `build/` only the files that changed since the last build and the files
 that import them, in the order their imports set (a build with nothing changed
-takes seconds). Then it runs `Check.lean` every time, which fails if any
-theorem uses `sorry` or a non-standard axiom, or if a file under
-`FusedAlgebra/` is not imported by `FusedAlgebra.lean`, and writes the full
+takes seconds). Then it runs `Check.lean` every time. The checks are written once, in
+`LibraryChecks.lean`, and the physics package uses the same ones. The build fails if a
+theorem uses `sorry` or a non-standard axiom, if anything outside this library and core Lean is
+reached, or if a file under `FusedAlgebra/` is not imported by `FusedAlgebra.lean`. It writes the full
 list to `build/theorems.tsv` (a copy is `theorems.tsv` here).
-`python3 tools/theorems_md.py`, run from inside `lean-library/`, turns that list into `THEOREMS.md`.
+`python3 tools/theorem_lists.py`, run from the repo root, copies both packages' lists over and turns them into `THEOREMS.md`.
 
-To use the library in a new proof, put the file under `FusedAlgebra/Topics/`,
+To use the library in a new proof of mathematics, put the file under `FusedAlgebra/Topics/`,
 start it with `import FusedAlgebra.Lean_0_1__Base` and `open CircleOp`, add an
 import line for it to `FusedAlgebra.lean` (the one list of the library's files),
-and run `bash build.sh`.
+and run `bash build.sh`. A proof about nature goes in the physics package instead; if a file lands in the wrong one,
+`python3 tools/sides.py --move` puts it right.
 
 ## Layout
 
@@ -54,14 +58,13 @@ Foundation (imported by the topics):
   name (`CircleOp.circ`, `circK`, `CircFound.CircRing`, ...) for one minor release.
   The aliases have no source range, so `Check.lean` does not count them.
 
-Topics (each imports the foundation):
+Topics (each imports the foundation). The table and the notes under it record where the first files came from; they are a
+history, not a list of every module, and the physics rows are in the [physics package's README](../lean-causal-composition/README.md):
 
 | Module | From | Note |
 |---|---|---|
 | `Topics/Lean_0_3_3__ClosingRate` | fused-constants/lean/ClosingRate.lean | |
 | `Topics/Lean_8_4_5__Consensus` | consensus/lean/ConsensusFused.lean | one step updated for Lean 4.37 |
-| `Topics/Lean_5_5_3__DarkSector` | dark-sector/DarkSector.lean | |
-| `Topics/Lean_8_5_2__DataCenter` | datacenter-energy/lean/DataCenterFused.lean | |
 | `Topics/Lean_0_3_1__E` | e/EFromMultAdd.lean | |
 | `Topics/Lean_8_4_1__Finance` | econ-forecasting/lean/FinanceMultAdd.lean | |
 | `Topics/Lean_0_2_2__FractionalRungs` | fractional-rungs/lean/FractionalRungs.lean | first compile, three proofs fixed |
@@ -72,10 +75,8 @@ Topics (each imports the foundation):
 | `Topics/Lean_0_2_3__RungShape` | rung-shape/lean/RungShape.lean | first compile, no fixes needed |
 | `Topics/Lean_7_4_2__Elliptic` | elliptic/lean/EllipticLead.lean | first compile, no fixes needed |
 | `Topics/Lean_7_4_2__EllipticS3` | elliptic/lean/EllipticS3.lean | first compile, one step fixed |
-| `Topics/Lean_5_2_1__Thermodynamics` | thermodynamics/lean/ThermoFused.lean | first compile, no fixes needed |
 | `Topics/Lean_0_4_2__NumberPlane` | simple-laws/lean/NumberPlane.lean | |
 | `Topics/Lean_0_4_2__GeometryTrig` | simple-laws/lean/GeometryTrig.lean | |
-| `Topics/Lean_0_4_2__EarlyScience` | simple-laws/lean/EarlyScience.lean | |
 | `Topics/Lean_9_2_4__Patterns` | patterns/lean/Patterns.lean | first compiled here; three steps fixed |
 | `Topics/Lean_9_2_4__EllipticCounting` | patterns/lean/EllipticCounting.lean | first compiled here; fixes listed below |
 | `Topics/Fermat/Lean_6_5_1__Fermat4` | fermat/lean/Fermat4.lean | |
@@ -94,38 +95,18 @@ Topics (each imports the foundation):
 | `Topics/Lean_7_2_8__Statistics` | statistics/lean/Statistics.lean | |
 | `Topics/Lean_6_2_3__NSContinuum` | ns-continuum/lean/NSContinuum.lean | first compiled here |
 | `Topics/Lean_0_1_7__JetFields` | jet-fields/lean/JetFields.lean | |
-| `Topics/Lean_4_2_4_2__JetRiver` | gravity-from-theory/jet-river/lean/JetRiver.lean | 6 theorems, first compile Nov 26 (DRAFT topic): the river cell's second layer Q = 2ab + b² for the gradient diag(a, b, b), its vanishing when 2a = −b (the vacuum case), the Friedmann layer 3H², and Q along a line X + tY; `MultAdd` names updated to `CircleOp` |
-| `Topics/Lean_4_2_4_4__SpinningRiver` | gravity-from-theory/spinning-river/lean/SpinningRiver.lean | 13 theorems, first compile Nov 26 (DRAFT topic): the cell map's shear squares to zero, cell maps compose by adding shears, the shear keeps volume, Kerr's circular-orbit period cleared of roots; round 7 adds the area law, the light-speed rim, the t–φ block and the horizon rate; rounds 8–11 add the complex distance, the conjugate product, the shifted ray's norm, velocity addition of clock rates and the strut's push (using `grind` for Mathlib's `ring`) |
 | `Topics/Lean_0_1_6__OsgoodInverse` | osgood-inverse/lean/OsgoodInverse.lean | first compiled here |
 | `Topics/Lean_7_1_2__LinearAlgebra` | linear-algebra/lean/LinearAlgebra.lean | first compiled here |
 | `Topics/Lean_7_1_2__DialSweep` | linear-algebra/lean/DialSweep.lean | first compiled here |
-| `Topics/Lean_3_5_2__EntropyNoise` | entropy-noise/lean/EntropyNoise.lean | 6 twins removed |
 | `Topics/QAcross/Lean_7_4_4__QDial` | q-across/lean/QDial.lean | first compiled here |
 | `Topics/QAcross/Lean_7_4_4__Knots` | q-across/lean/Knots.lean | first compiled here; class name fixed |
 | `Topics/QAcross/Lean_7_4_4__Partitions` | q-across/lean/Partitions.lean | first compiled here |
 | `Topics/QAcross/Lean_7_4_4__QCounting` | q-across/lean/QCounting.lean | first compiled here; class name fixed |
 | `Topics/Lean_5_4_1__SolitonsRungs` | solitons-rungs/lean/SolitonsRungs.lean | first compiled here |
 | `Topics/Lean_6_6__PvsNP` | p-vs-np (written here) | 20 theorems; first try |
-| `Topics/Lean_4_1_1__Relativity` | relativity/lean/Relativity.lean | 4 twins removed |
 | `Topics/Lean_5_2_3__LeeYang` | lee-yang/lean/LeeYang.lean | |
 | `Topics/Lean_5_2_3__LeeYangCluster` | lee-yang/lean/LeeYangCluster.lean | |
 | `Topics/Lean_5_2_3__LeeYangSpill` | lee-yang/lean/LeeYangSpill.lean | |
-| `Topics/Lean_4_1_2__TwistedBoosts` | twisted-boosts/lean/TwistedBoosts.lean | first compiled here; one step fixed |
-| `Topics/Lean_4_1_2__GravityProbeB` | twisted-boosts/gpb/lean/GravityProbeB.lean | first compiled here |
-| `Topics/Lean_4_1_2__BinaryPulsar` | twisted-boosts/pulsar/lean/BinaryPulsar.lean | first compiled here |
-| `Topics/Chemistry/Lean_8_1_1__ChemQuantum` | chemistry/01-quantum/lean/ChemQuantum.lean | 4 twins removed |
-| `Topics/Chemistry/Lean_8_1_2__ChemConservation` | chemistry/02-conservation/lean/ChemConservation.lean | 1 twin removed |
-| `Topics/Chemistry/Lean_8_1_3__ChemPeriodic` | chemistry/03-periodic/lean/ChemPeriodic.lean | |
-| `Topics/Chemistry/Lean_8_1_4__ChemBonding` | chemistry/04-bonding/lean/ChemBonding.lean | |
-| `Topics/Chemistry/Lean_8_1_5__ChemStoichiometry` | chemistry/05-stoichiometry/lean/ChemStoichiometry.lean | 2 twins removed |
-| `Topics/Chemistry/Lean_8_1_6__ChemGas` | chemistry/06-gas-laws/lean/ChemGas.lean | 1 twin removed |
-| `Topics/Chemistry/Lean_8_1_7__ChemGibbs` | chemistry/07-gibbs/lean/ChemGibbs.lean | |
-| `Topics/Chemistry/Lean_8_1_8__ChemEquilibrium` | chemistry/08-equilibrium/lean/ChemEquilibrium.lean | |
-| `Topics/Chemistry/Lean_8_1_9__ChemRates` | chemistry/09-rates/lean/ChemRates.lean | 3 twins removed |
-| `Topics/Chemistry/Lean_8_1_10__ChemElectro` | chemistry/10-electrochemistry/lean/ChemElectro.lean | 3 twins removed |
-| `Topics/Chemistry/Lean_8_1_11__ChemAcids` | chemistry/11-acids-bases/lean/ChemAcids.lean | 2 twins removed |
-| `Topics/Chemistry/Lean_8_1_12__ChemOrganic` | chemistry/12-organic/lean/ChemOrganic.lean | 2 twins removed |
-| `Topics/Chemistry/Lean_8_1_13__ChemBiochem` | chemistry/13-biochemistry/lean/ChemBiochem.lean | 3 twins removed |
 | `Topics/Lean_2_2_7__ShapeDirections` | shape-directions/lean/ShapeDirections.lean | first compiled here |
 | `Topics/Lean_7_1_6__LogicSets` | logic-sets/lean/LogicSets.lean |  |
 | `Topics/Lean_7_1_5__CategoryTheory` | category-theory/lean/CategoryTheory.lean |  |
@@ -146,44 +127,21 @@ Topics (each imports the foundation):
 | `Topics/Lean_5_2_4__DialPointProcesses` | dial-point-processes/lean/DialPointProcesses.lean | |
 | `Topics/Lean_2_2_7__SeveralWaves` | shape-directions/lean/SeveralWaves.lean | first compiled here |
 | `Topics/Lean_2_2_7__RuleBreakers` | shape-directions/lean/RuleBreakers.lean | first compiled here; recursion limit raised |
-| `Topics/Biology/Lean_8_2_1__MolecularBiology` | biology/01-molecular/lean/MolecularBiology.lean | no twins |
-| `Topics/Biology/Lean_8_2_2__Metabolism` | biology/02-metabolism/lean/Metabolism.lean | 2 twins removed |
-| `Topics/Biology/Lean_8_2_3__CellBiology` | biology/03-cell/lean/CellBiology.lean | 2 twins removed |
-| `Topics/Biology/Lean_8_2_4__Genetics` | biology/04-genetics/lean/Genetics.lean | 3 twins removed |
-| `Topics/Biology/Lean_8_2_5__Development` | biology/05-development/lean/Development.lean | 3 twins removed, 1 kept |
-| `Topics/Biology/Lean_8_2_6__Physiology` | biology/06-physiology/lean/Physiology.lean | 5 twins removed |
-| `Topics/Biology/Lean_8_2_7__NeuroScience` | biology/07-neuroscience/lean/NeuroScience.lean | 3 twins removed |
-| `Topics/Biology/Lean_8_2_8__Evolution` | biology/08-evolution/lean/Evolution.lean | 4 twins removed |
-| `Topics/Biology/Lean_8_2_9__Population` | biology/09-population/lean/Population.lean | 7 twins removed |
-| `Topics/Biology/Lean_8_2_10__Ecology` | biology/10-ecology/lean/Ecology.lean | 3 twins removed |
-| `Topics/Biology/Lean_8_2_11__Behaviour` | biology/11-behaviour/lean/Behaviour.lean | 4 twins removed |
 | `Topics/Lean_1_4_5__FractionalPowerset` | fractional-powerset/lean/FractionalPowerset.lean | first compiled here, unchanged |
 | `Topics/Lean_1_4_6__PowersetDials` | fractional-powerset-dials/lean/PowersetDials.lean | 48 theorems: per-element dials, merging, the half, complement, known sets |
 | `Topics/Lean_1_1_4__DialSurvey` | dial-survey/lean/DialSurvey.lean | first compile, Nov 25: k on per-element dials, odds, necklaces |
 | `Topics/Lean_1_2_4__SizeDialResidual` | size-dial-residual/lean/SizeDialResidual.lean | 18 theorems, first compile Nov 25: the size weight as a twist, the weighted merge gap, sharp weights commute, distinct-times-doubled and alternating doubling, two sign dials |
 | `Topics/Lean_1_1_4_1__DialWall` | dial-survey/wall/DialWall.lean | first compile, Nov 25: necklace exponents behind the wall at Re s = 0, k = ±1 special, the k = −1/2 cancellation |
-| `Topics/Lean_5_5_2__DialPotential` | dial-potential/lean/DialPotential.lean | 24 theorems, first compile Nov 25: dial flip and rescaling, even and power-law potentials, the mirror well, exponential fixed point, Coleman-Weinberg and Veltman checks, conformal γ = 5/7 |
 | `Topics/Lean_1_5_3__FractalBoxes` | fractal-boxes/lean/FractalBoxes.lean | 15 theorems, first compile Nov 25: signed corner layers of a half box (Newton's C(½,k)), two halves join to a stick, Cantor codes one to one in any base, no linear-size rule is a half of 2^d |
 | `Topics/Lean_1_5_4__FractalDials` | fractal-dials/lean/FractalDials.lean | 14 theorems, first compile Nov 25: five half-dimension sets certified exactly, Moran's equation as the circle-operation identity, the uneven set is non-lattice (no Minkowski wobble), weights are the dial t, joining keeps shapes self-similar, gasket touches where dust never does, the power set fits no shape class |
 | `Topics/Lean_1_2_3__RepetitionDial` | repetition-dial/lean/RepetitionDial.lean | 22 theorems, first compile Nov 25: 1/k cells per element, at most m copies at k = 1/m, coefficients polynomial in k, k read off average copies, negative counts between the k = 1/m values |
 | `Topics/Lean_1_5_2__ZoomDial` | zoom-dial/lean/ZoomDial.lean | 10 theorems, first compile Nov 25: zoom weight is a twist, zooms compose, words of depth n weigh x(s)ⁿ, the word series, dimension at the wall x(d) = 1 (Moran), half boxes hit the wall |
 | `Topics/Lean_1_6_1__OrderDial` | order-dial/lean/OrderDial.lean | 33 theorems, first compile Nov 25: the circle operation as composition of maps sharing the wall, stretch-and-shift composition, the order gap a·d − b·c, commuting iff shared centre, compounding corner, mutation algebras, quantum plane counts, anticommuting forces no repeats, no functor half power set |
-| `Topics/Lean_3_1__WhyI` | why-i/lean/WhyI.lean | 21 theorems, first compile Nov 25: the twist (order gap) is antisymmetric and equals (k − k₂)·a·b between two dials, dial-k elements on the line λ = 1 + k·s, the quarter turn J squares to −1 and turns the dot product into the area form, a mirror flips J to −J, symmetric matrices have antisymmetric commutators, weighted-circle chains multiply as ∏(1 + k·aⱼ), a path's accumulated twist is its shoelace area |
-| `Topics/Lean_3_1_2__Checkerboard` | why-i/checkerboard/lean/Checkerboard.lean | 4 theorems, first compile Nov 25 (one type annotation fixed): on non-commuting 2×2 integer matrices 1 + k(x ∘ₖ y) = (1 + kx)(1 + ky), three steps expand into the 7 ordered sub-chains, the swap and a diagonal move do not commute, checkerboard path counts match the Feynman–Hibbs formula at N = 5 |
-| `Topics/Lean_3_1_3__CheckerboardPotential` | why-i/checkerboard-potential/lean/CheckerboardPotential.lean | 3 theorems, first compile Nov 25: a scalar potential commutes with every turn element so each tick factors, and summing k^|S|∏v over every subset of ticks gives ∏(1 + k·vⱼ) |
 | `Topics/Lean_3_1_5__EIPi` | why-i/e-i-pi/lean/EIPi.lean | 17 theorems, first compile Nov 25: the lift 1 + k(a ∘ₖ b) = (1 + ka)(1 + kb) for two and three steps, a dial is a direction (k(a ∘ₖ b) = ka ∘₁ kb), a discrete Euler on the Gaussian integers (q = −1 + i lifts to i, four copies lift to 1), local tomography as the circle operation of parameter counts: true for complex counts, false for real and quaternionic |
 | `Topics/Lean_2_2_8__ShapeDependencies` | shape-dependencies/lean/ShapeDependencies.lean | 21 theorems, first compile Nov 25: every law is addition plus a dialed corner, zoom keeps the sign of the discriminant k² − 4d, turning by i maps (k, d) to (ik, −d) and flips that sign, two-wall laws merge to the border law, the nodal cubic composes by the circle operation and the cuspidal cubic by addition |
 | `Topics/Lean_0_1_2__BooleanLattice` | boolean-lattice/lean/BooleanLattice.lean | 9 theorems, first compile Nov 25: a chain of circle operations is a sum over the non-empty corners of the n-cube, the dial weights a rank-m corner by k^(m−1), k = −1 is inclusion–exclusion |
-| `Topics/Lean_3_1_5_1_1__BeyondOneLoop` | why-i/e-i-pi/asymptotic-safety/beyond-one-loop/lean/BeyondOneLoop.lean | 9 theorems, first compile Nov 25 (no changes): plane-law flows are generated by 1 + kx + dx² with opposite exponents at the two walls, the Litim λ = 0 exponents 1/2 and 11/23 differ by 1/46, the large-N flow is two decoupled circle-operation flows, the one extra term in the perturbative Λ/G flow, the Gaussian point's stability matrix squares to 4 |
 | `Topics/Lean_1_4_3__CornerWeights` | corner-weights/lean/CornerWeights.lean | 12 theorems, first compile Nov 25: the cube's corners are the principal minors of one matrix, det(I + tM); Cauchy minors give pair weights only, with no three-body term; Lucas weights from a 2×2 dial; KdV pair factor as velocity subtraction |
-| `Topics/Lean_4_1_3__Precession` | precession/lean/Precession.lean | 23 theorems, first compile Nov 25 (DRAFT topic): swap = turn for the circle operation on quaternions, Rodrigues, gyroscope torque at 90°, Larmor keeps length and tilt, spinning-BTZ drag speeds stack by multiplying temperature ratios |
-| `Topics/Lean_2_1_3__Hypersphere` | hypersphere/lean/Hypersphere.lean | 33 theorems, first compile Nov 26 (DRAFT topic): quaternion units, Fock's map, Kepler's tilt, n² states, orbit = gyroscope for the electric case, Dirac's defect, PPN coefficients, the exact split of 1 − 6M/r, the double copy's 2 + 2²; Rat evaluations moved from `decide` to `unfold; grind`, names updated to 1.0 |
-| `Topics/Lean_3_4_2__QuantumAction` | quantum-action/lean/QuantumAction.lean | 18 theorems + 2 ext lemmas, first compile Nov 26 (DRAFT topic): phase-space moves (Heisenberg group), swap costs the parallelogram area, closed loops give enclosed area, one boost dial for Fermat/Newton/Einstein, the k part as a change of ruler, 2D Regge deficits; `mul_one` and `one_mul` needed a closing `grind` |
-| `Topics/Lean_4_5_4__HoloGluing` | holographic-entropy-cube/lean/HoloGluing.lean | 11 theorems, first compile Nov 26 (DRAFT topic): Ptolemy's relation, the shadow numerator, the AdS₃ gluing law with denominators cleared, complements multiply under ∘₋₁, odds glue by ∘₁, the height-flow identity, conformal factors cancel, the monogamy step on Rat; names updated to 1.0 |
-| `Topics/Lean_4_5_4__HoloGluingField` | holographic-entropy-cube/lean/HoloGluingField.lean | 3 theorems, first compile Nov 26 (DRAFT topic): the shadow lemma, the gluing law and the flip to ∘₁ with division on any field; `gluing` splits the divisions into inverses before `grind` |
-| `Topics/Lean_4_5_4__FuzzyFrame` | holographic-entropy-cube/lean/FuzzyFrame.lean | 5 theorems, first compile Nov 26 (DRAFT topic): the finite facts of the fuzzy-cut monogamy proof (orthogonal odd frame, the copy-4 flip, nonnegative moments up to exponent 3, pinned terminals); `moments_nonneg` by `decide +kernel` |
 | `Topics/Lean_9_3_3__FreshLook` | closed-leads-fresh-look/lean/FreshLook.lean | 4 theorems, first compile Nov 26 (DRAFT topic): the phase-average step for tunnelling, the mean resistance law is ∘₂, the norm of the Edwards-parameter-0 law is multiplicative, and pair-product corner weights for equal off-diagonals only at c = 0, 1, −2 |
-| `Topics/Lean_3_4_2_1__CutIndependence` | quantum-action/cut-independence/lean/CutIndependence.lean | 14 theorems, first compile Nov 26 (DRAFT topic): the swap rule's q exponents agree for either bracketing, the symmetry respects the swap rule exactly when p = q, Cassini's identity for the dial sequence, quantum dimensions and vertex weights at [2] = 1 and [2] = 0, the step matrix closing (M³ = −1, M² = −1), and 4 − k² = (2 − k)(2 + k) |
 | `Topics/Lean_6_3__YangMillsGap` | yang-mills-gap/lean/YangMillsGap.lean | 10 theorems, first compile Nov 26 (DRAFT topic): completing the square for 1 + kx + dx², no wall in the circle class (Δ < 0), the abelian plaquette is order-free while non-abelian links leave k²(AB − BA), the parity dial and two ratio checks; `lift_order_gap` expands the products by hand before `grind`, which does not normalize non-commutative products; `wAdd` updated to `circK` |
 | `Topics/Lean_0_2_1__HyperLadder` | hyperoperation-ladder (written in the library) | 80 theorems, first compile Nov 26 (DRAFT topic): rung n is Goodstein's H_n read through x ↦ 1 + x, uniqueness, Knuth arrows, and every law at every rung: commutative/associative ⟺ rung 1 or 2, identity ⟺ rung 2, distributivity over the rung below exactly (giant rungs by remainders mod 7); the height ladder B_s for any flow; the dial k rescaling. |
 | `Topics/Lean_6_1_1__Riemann` | riemann/lean/Riemann.lean | 10 theorems, first compile Nov 26 (DRAFT topic): the prime cube fold lifts to the Euler product, boson cube times fermion cube, the step identity's kernel side and the heat step, reciprocal roots of the local factor, no integer root on the elliptic side |
@@ -191,19 +149,10 @@ Topics (each imports the foundation):
 | `Topics/Lean_6_1_1_2__RiemannRound3` | riemann/round3/lean/RiemannRound3.lean | 10 theorems, first compile Nov 26 (DRAFT topic, no proof changed; namespace set to `CircleOp.RiemannRound3`): the fused pair and its discriminant, a conjugate pair as a real fused point, the heat flow moving one pair's discriminant along a straight line, the ring averages adding v² or (turned by i) subtracting w², one barrier with a random phase, and pointwise steps keeping every zero |
 | `Topics/Lean_6_1_1_3__RiemannRound4` | riemann/round4/lean/RiemannRound4.lean | 12 theorems, first compile Nov 26 (DRAFT topic, no proof changed; namespace set to `CircleOp.RiemannRound4`): a lone pair's local fused discriminant and Laguerre expression, the Laguerre ladder under the flow, the exact rate of the local fused discriminant at an extremum (sin a steady state), the barrier-chain letters (order gap, Euler factor as centre), the link dial's split, and the hypernatural log as a Laguerre dial |
 | `Topics/Lean_6_1_1_4__RiemannRound5` | riemann/round5/lean/RiemannRound5.lean | 10 theorems, first compile Nov 26 (DRAFT topic, no proof changed; namespace set to `CircleOp.RiemannRound5`): the trace log turning × into the circle operation and undoing each prime factor, the homothety and height bends meeting only at k = 0 and k = −1, two small q-multinomials and the necklace step behind the order-dial identity, a boost keeping x·p and an i-turned speed keeping its size, and Laguerre's expression detecting a non-real pair (h* = 1 − 1/N_eff for two real zeros) |
-| `Topics/Lean_5_1_2__ForceReach` | force-reach/lean/ForceReach.lean (6 of 8; the file is stated against Mathlib) | 6 theorems, first compile Nov 26 (DRAFT topic): Δ as the squared spread, drift removal (m² = Δ/4), double root iff Δ = 0, Raychaudhuri as the operation, the k = 0 curvature reading, Yukawa's effective dimension; `rung_mass` and `yukawa_reduced` need Mathlib and are left out |
-| `Topics/Lean_5_1_2_1__FluxTubeDial` | force-reach/flux-tube-dial/lean/FluxTubeDial.lean (8 of 9; the file is stated against Mathlib) | 8 theorems, first compile Nov 26 (DRAFT topic): the effective dimension from the field's exponent, Maxwell (s = 2) keeps D and a flux tube (s = 1) gives 1, the confinement threshold s = D/(D − 1) and its 3/2 in three dimensions, the Pagels–Tomboulis power δ = 1/4 lands on 3/2 and the map δ ↦ (2 + 4δ)/(1 + 4δ), confinement below the threshold; `gilbert_s1` needs Mathlib and is left out |
-| `Topics/Lean_3_5_3__Tunnelling` | tunnelling/lean/Tunnelling.lean | 10 theorems, first compile Nov 26 (DRAFT topic, no changes): the mean law at curvature K is ∘ with k = −2K, the piling-up lemma, the pair identity, the paths on the sphere, the direct path wins on the hyperbolic side, and the uniqueness of the continuum mean and log laws; the rewind adds the exact ∘ₖ rewind identity and the second rung's k = ±6 for barrier and mixer |
 | `Topics/Lean_1_3_2__EllipticModulus` | elliptic-modulus/lean/EllipticModulus.lean | 11 theorems, first compile Nov 26 (DRAFT topic): the Wick turn flips κ = 1 − 2m, the slope chart's log quartic, a conic law's quartic is a perfect square, the fingerprint R = 6/5 − (9/10)ε/κ² and its normal-form inverse, heights scale the fingerprint, the slope numerator and its sum-of-squares monotonicity, the pendulum's κ = cos(swing), theta folds three inputs by the circle operation (one proof changed to unfold `circ`) |
-| `Topics/Lean_5_1_2_2__NewForce` | force-reach/new-force/lean/NewForce.lean (all 14; the file is stated against Mathlib) | 14 theorems, first compile Nov 26 (DRAFT topic): the rung tower sums to coth and its far Yukawa term, the MOND dual exponent and Hölder pair, the SU(3) and SU(2) asymptotic-freedom flavour bounds, the closed direction's split (vector 4 and scalar 3 times the tensor, like charges cancel), Klein's strength α = 4/R², one circle's scalar at 1/3 and γ = 1/(n + 1) |
 | `Topics/Lean_9_4_1__Conventions` | names-review/lean/Conventions.lean | 7 theorems, first compile Nov 25: the weight-to-probability sign flip, both ring-theory circle conventions on the dial, (weights compose by k, probabilities by −k) and related notation facts; recommendations only, nothing renamed |
 | `Topics/Lean_9_4_1__PathNames` | names-review/lean/PathNames.lean | 5 theorems, first compile Nov 25: facts behind the "path theory" naming-collision notes; nothing renamed |
-| `Topics/Lean_4_2_1__GeneralRelativity` | general-relativity/lean/GeneralRelativity.lean | first compiled here; one false statement (infall_light) corrected before merge |
-| `Topics/Lean_4_2_2__GRBridges` | gr-bridges/lean/GRBridges.lean | 22 theorems: Clifford boosts, sandwich the circle operation for matrix weights, Schur factor, Raychaudhuri area terms, river constraint, Brans-Dicke; first compile, one witness fixed |
-| `Topics/Lean_4_6_1__WarpWormhole` | warp-bubble/lean/WarpWormhole.lean | 6 theorems, first compile Nov 26 (DRAFT topic): warp-bubble energy as a cross term, shear term, river light, the wormhole cross-ratio split and cocycle, gluing as the union rule; two pre-1.0 names fixed |
-| `Topics/Lean_5_1_1__Electromagnetism` | electromagnetism/lean/Electromagnetism.lean | 41 theorems, first compile Nov 25: the wave equation sets the dial d = −1/c², light-cone parts of E and B scale by D and 1/D, D² − 1 composes by the circle operation, invariants and null fields, unit phases as a ✳ ā = 0, plaquettes and discrete Stokes, Born–Infeld cap |
 | `Topics/Lean_6_2_2__NavierStokes` | ns-rungs/lean/FusedRungs.lean (Burgers, shell model) | |
-| `Topics/Lean_3_5_1__QuantumNoise` | quantum-noise/QuantumNoise.lean | |
 | `Topics/Lean_8_4_3__Rulecraft` | rulecraft/lean/RulecraftFused.lean | first compile, one step fixed |
 | `Topics/Toric/Lean_2_1_1__ToricCharts` | tesseract/ToricCharts.lean | |
 | `Topics/Toric/Lean_2_1_1__ProjectivePlane` | tesseract/ProjectivePlane.lean | |

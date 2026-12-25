@@ -9,7 +9,7 @@
   compiled topics (`Rat`, `grind`, `Rat.mul_nonneg`, `Rat.mul_pos`).
   NOT YET COMPILED where it was written: Lean is not installed in that
   workspace.  Every ring identity here was also checked with sympy.
-  To compile: copy to lean-library/FusedAlgebra/Topics/Lean_5_2_1__Thermodynamics.lean,
+  To compile: copy to lean-causal-composition/CausalComposition/Topics/Lean_5_2_1__Thermodynamics.lean,
   add it to FusedAlgebra.lean's imports, run bash build.sh.
 
   The circle operation (called mult-add before 1.0) a ◯ b = a + b + ab, its lift 1 + (a ◯ b) = (1 + a)(1 + b), the

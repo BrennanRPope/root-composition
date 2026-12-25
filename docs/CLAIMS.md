@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters. Each row car
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 9 at 0 (foundation), 33 at 1 (restates), 119 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 116 scores hinge on open work; each says how in its entry below.
+By importance: 9 at 0 (foundation), 33 at 1 (restates), 120 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 117 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -42,12 +42,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 86 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 87 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 20 unsure. 78 are bounds. Write-ups: 155 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 21 unsure. 78 are bounds. Write-ups: 156 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -67,7 +67,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C08 | theorem | 1 | ready | reframing | On the fused hyperoperation ladder, rung n is commutative exactly at n = 1, 2, associative exactly at n = 1, 2, has an … | C01 |
 | C115 | theorem | 2 | ready | reframing | The problem's moves pick the number system: a move with u² = p·u + q puts the operation in a complex, dual or split … | C02, C07 |
 | C116 | theorem | 1 | ready | known, bound | No grouped home holds the octonions: the operation at k = 1 fails to group on the octonion units e1, e2, e4, so no … | C115 |
-| C123 | theorem | 2 | ready | reframing, bound | With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, half-speeds compose by the … | C10, C109, C122 |
+| C123 | theorem | 2 | ready | reframing, bound | With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, half-speeds compose by the … | C02, C109 |
 | C124 | theorem | 2 | ready | reframing, bound | Doubling with the operation pays one property per step (a double commutes only if its conjugate is plain, groups only … | C115, C116 |
 | C126 | theorem | 2 | ready | reframing | The operation keeps exactly the tables that group: on any additive group with any distributive table T, a ∘ b = a + b … | C115, C116 |
 | C127 | theorem | 2 | ready | reframing, bound | Over fractions one new unit u² = p·u + q has two non-zero values multiplying to zero exactly when Δ = p² + 4q is the … | C115, C123 |
@@ -129,6 +129,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C161 | theorem | 2 | ready | unsure | The tick already mixes arrows: read a cell's value now and before as one arrow, and each tick of two neighbouring … | C121, C160 |
 | C162 | theorem | 2 | ready | unsure | One tick for two strands: if a birth that two strands share is one tick of their record by both pulls at once, the … | C161, C120 |
 | C163 | theorem | 2 | ready | unsure | Hands on a line of any length: compare each cell with one neighbour, and every tick of the clock-sync pull turns the … | C161 |
+| C164 | theorem | 2 | ready | unsure | Two mirrors: in any number of directions of space, the tick that syncs clocks is one mirror inside each cell followed … | C163 |
 | C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on … | – |
 | C15 | checked result | 2 | ready | reframing | One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k = −i and Kac's telegraph walk … | C02 |
 | C95 | checked result | 2 | ready | reframing, bound | Given that meetings leave threads that outlive them (axiom 4, retired, C98), any share of threads that sync ends 3D at … | C73, C82, C93 |
@@ -288,8 +289,8 @@ A forced fit is tried to see where a model fits and where it breaks. It is a row
 
 ## How to review a row
 
-1. Read the one sentence, then the Lean statement it names (the names are in [theorems.tsv](../lean-library/theorems.tsv); the source is under `lean-library/`). The sentence should say what the statement says and nothing more. This is where review matters most: a proof can be right and its statement still miss the point.
-2. Run what it names: the Lean build (`bash lean-library/build.sh`) and the checks (`python3 tools/run_checks.py <path>`). [SETUP.md](SETUP.md) says how to install both.
+1. Read the one sentence, then the Lean statement it names (the names are in [theorems.tsv](../lean-library/theorems.tsv) for the mathematics and in [the physics package's](../lean-causal-composition/theorems.tsv) for the physics). The sentence should say what the statement says and nothing more. This is where review matters most: a proof can be right and its statement still miss the point.
+2. Run what it names: the Lean build (`bash lean-causal-composition/build.sh`, which builds both packages) and the checks (`python3 tools/run_checks.py <path>`). [SETUP.md](SETUP.md) says how to install both.
 3. Check the labels. A *known* or *reframing* row should match its sources; a *new* one should not turn up in print. Tell us if it does.
 4. Open the page for the journey, the assumptions and what is still open.
 
@@ -329,7 +330,6 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
             C11 [theorem, reframing] Two boosts in different directions leave a twist with tan(ω/2) = q(u × v)/(1 − q(u·v)), …
             C32 [checked result, known, bound] In 1+1 dimensions a boost adds to the rapidity and leaves every proper-time rung dⁿθ/dτⁿ …
             C81 [checked result, reframing, bound] Of Lovelock's conditions, the axioms give a metric with one time direction, locality, …   (also uses C80)
-            C123 [theorem, reframing, bound] With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, …   (also uses C109, C122)
         C15 [checked result, reframing] One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k …
         C69 [checked result, reframing] With each point's clock a whole frame (clock plus three rulers) synced at the cheapest …   (also uses C47)
             C80 [checked result, reframing] Whole-frame sync kept fair to relabelling (Deser's known route) gives Einstein's …
@@ -367,6 +367,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                 C159 [theorem, unsure] In a log grown birth by birth on one record, with no tie, odds or coin put in, if only …   (also uses C158)
             C158 [theorem, unsure] If only the record counts, the odds are the squares: when each run writes one answer at …
                 C160 [theorem, unsure] Why only the record counts: if runs are counted, idle strands change no share, the next …
+        C123 [theorem, reframing, bound] With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, …   (also uses C109)
     C03 [theorem, known] At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), …
         C48 [checked result, reframing] Stam's graphics fluid is Navier–Stokes with the grain as a viscosity: on Burgers every …   (also uses C04)
             C49 [checked result, known, bound] The grain is not one viscosity in 2D: graphics runs of a shear layer match Navier–Stokes …
@@ -430,6 +431,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                 C161 [theorem, unsure] The tick already mixes arrows: read a cell's value now and before as one arrow, and each …   (also uses C160)
                     C162 [theorem, unsure] One tick for two strands: if a birth that two strands share is one tick of their record …   (also uses C120)
                     C163 [theorem, unsure] Hands on a line of any length: compare each cell with one neighbour, and every tick of …
+                        C164 [theorem, unsure] Two mirrors: in any number of directions of space, the tick that syncs clocks is one …
     C36 [theorem, reframing] Counting the down-sets of a causal set with weights, pieces side by side multiply and …
         C37 [checked result, reframing, bound] In Rideout and Sorkin's generic growth the only deterministic case is the dust universe, …
             C42 [checked result, reframing, bound] The operation's step on whole numbers, x ← a ∘ₖ x mod 2^w, is a linear congruential …
@@ -1011,7 +1013,7 @@ With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame cl
 - **Lean:** `FractionCore.turn_closed`, `FractionCore.turn_param`, `FractionCore.boost_closed`, `FractionCore.boost_keeps_interval`, `FractionCore.boost_param`, `FractionCore.boost_speed`, `FractionCore.boost_half`, `FractionCore.sp_mono`, `FractionCore.sp_lip`, `FractionCore.ivt`, `FractionCore.boosts_dense`, `FractionCore.no_fraction_root2`, `FractionCore.no_fraction_root3`, `FractionCore.half_speed_not_exact`, `FractionCore.eighth_turn_not_exact`, `FractionCore.tsirelson_not_exact`, `FractionCore.bernoulli`, `FractionCore.steps_weight`, `FractionCore.low_is_steps`, `FractionCore.e_trapped`, `FractionCore.fourier_exact`, `FractionCore.quarter_turn_period`, `FractionCore.third_turn_not_exact`, `FractionCore.sixth_turn_not_exact`
 - **Checks:** [`topics/0__trunk/0_9__fractions-underneath/checks.py`](../topics/0__trunk/0_9__fractions-underneath/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (a sharp edge: no axiom assumes a continuum, relativity stays exact on fractions, and the values that become limits are named; bounds stop at 2). *Hinges on:* Adopted Dec 8, 2026. Would rise if the limit statements for exponentials and Fourier integrals (C40, C61, C109) were proved in Lean as bounded limits too.
-- **Uses:** C10, C109, C122
+- **Uses:** C02, C109
 - **Sources and notes:** Rational points on the circle and hyperbola (Diophantus; the half-angle substitution); density of the rational Lorentz group; irrationality of √2 and √3 by descent (Euclid); (1 + 1/n)^n → e (Euler). Ours: reading them as the fraction core under axioms 6 and 7, with smooth statements as bounded limits.
 
 ### C124 · theorem · reframing · bound
@@ -1309,7 +1311,7 @@ If only the record counts, the odds are the squares: when each run writes one an
 - **Page:** [3.3.3.4.14-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/README.md) If only the record counts, the odds are the squares: for every log on one record, if logs that leave the same record come equally often, each comes as often as the sum of its squared arrows over its scale (Lean) (write-up ready)
 - **Lean:** `OnlyTheRecordCounts.odds_are_squares`, `OnlyTheRecordCounts.one_price`, `OnlyTheRecordCounts.zero_never_happens`, `OnlyTheRecordCounts.answers_by_squares`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the squares, the even coin, dead zero arrows and the hidden reading order from one input). *Hinges on:* Rises to 3 if the tick's mixing (C161 and C163) extends to three directions of space.
+- **Importance 2 (unifies):** Base 2 (it unifies: the squares, the even coin, dead zero arrows and the hidden reading order from one input). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
 - **Uses:** C120
 - **Sources and notes:** Everett 1957 and Gleason 1957 (odds that depend on arrows alone); Zurek 2003 (fine-graining into equal arrows). Ours: one finite proof for every log, over any commutative ring, with the zero arrow derived. The input that only the record counts is drawn from smaller parts on 3.3.3.4.16 (C160). That turns mix arrows and keep squares is found in the clock's tick on 3.3.3.4.17 (C161).
 
@@ -1331,7 +1333,7 @@ Why only the record counts: if runs are counted, idle strands change no share, t
 - **Page:** [3.3.3.4.16-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_16__why-only-the-record-counts/README.md) Why only the record counts: counting, idle strands, a next step that reads the record, and steps that are what they do give 'only the record counts', and so the squares (Lean) (write-up ready)
 - **Lean:** `WhyOnlyTheRecord.only_the_record_counts`, `WhyOnlyTheRecord.rest_reads_as_rest`, `WhyOnlyTheRecord.odds_from_local_rules`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_16__why-only-the-record-counts/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_16__why-only-the-record-counts/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the odds, the coin and the hidden order from locality read on records, grouping and counting). *Hinges on:* Rises to 3 if the tick's mixing (C161 and C163) extends to three directions of space.
+- **Importance 2 (unifies):** Base 2 (it unifies: the odds, the coin and the hidden order from locality read on records, grouping and counting). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
 - **Uses:** C158
 - **Sources and notes:** Operational equivalence of steps (Spekens 2005); Everett 1957 and Gleason 1957 for the squares. Ours: the look at the start, and a strand at rest found at rest as a theorem. The givens read axioms 1a and 3a and core result 2.14 on how often things happen; naming those readings is open. That turns mix arrows and keep squares is found in the clock's tick on 3.3.3.4.17 (C161).
 
@@ -1342,7 +1344,7 @@ The tick already mixes arrows: read a cell's value now and before as one arrow, 
 - **Page:** [3.3.3.4.17-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_17__the-tick-mixes-arrows/README.md) The tick already mixes arrows: a cell's value now and before is one arrow, a tick turns two neighbours' arrows into each other, the squares are what axiom 3c keeps, and the odds of crossing are the pull's strength (Lean) (write-up ready)
 - **Lean:** `TheTickMixesArrows.arrow_turns`, `TheTickMixesArrows.arrows_square_to_what_is_kept`, `TheTickMixesArrows.odds_of_crossing`, `TheTickMixesArrows.every_turn_is_a_tick`, `TheTickMixesArrows.floor_leaves_a_true_mix`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_17__the-tick-mixes-arrows/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_17__the-tick-mixes-arrows/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the tick that syncs clocks and the quantum turn that mixes answers are one step). *Hinges on:* Rises to 3 if C163, which carries it to a line of any length, extends to three directions of space.
+- **Importance 2 (unifies):** Base 2 (it unifies: the tick that syncs clocks and the quantum turn that mixes answers are one step). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
 - **Uses:** C121, C160
 - **Sources and notes:** Leapfrog (Courant, Friedrichs and Lewy 1928), first-order form of a wave rule (Feshbach and Villars 1958) and quantum walks are known; the clock-sync tick as the log's mixing turn and the strength as odds are ours as a reading. That a strand's answers can be places is a reading not yet part of the theory. On a long line these arrows lean on cells further off.
 
@@ -1364,9 +1366,20 @@ Hands on a line of any length: compare each cell with one neighbour, and every t
 - **Page:** [3.3.3.4.19-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_19__hands-on-a-line/README.md) Hands on a line of any length: the clock's tick is turn, step, turn back, with parts that reach one cell; a strand leaves its cell with odds equal to the strength (Lean) (write-up ready)
 - **Lean:** `HandsOnALine.line_tick_turns_parts`, `HandsOnALine.turn_step_turn_back`, `HandsOnALine.line_turns`, `HandsOnALine.odds_of_a_step`, `HandsOnALine.squares_are_energy_and_drift`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_19__hands-on-a-line/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_19__hands-on-a-line/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the wave tick that syncs clocks and a local quantum step are the same three moves, at any length). *Hinges on:* Rises to 3 if it extends to three directions of space with parts that reach one cell.
+- **Importance 2 (unifies):** Base 2 (it unifies: the wave tick that syncs clocks and a local quantum step are the same three moves, at any length). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
 - **Uses:** C161
 - **Sources and notes:** Two-layer quantum walks and cellular automata are known (Aharonov, Davidovich and Zagury 1993; Meyer 1996); the exact split of the leapfrog tick at every strength, with parts from one neighbour, is ours (not searched). Places as answers is a reading not yet part of the theory.
+
+### C164 · theorem · unsure
+
+Two mirrors: in any number of directions of space, the tick that syncs clocks is one mirror inside each cell followed by the same mirror with a step to the next cell; it reaches one cell, keeps squares, and a strand leaves its cell along each direction with odds equal to that direction's strength and stays with the odds left over, the room that axiom 3c's floor leaves.
+
+- **Page:** [3.3.3.4.20-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/README.md) Two mirrors: in any number of directions the clock's tick is two mirrors, one inside the cells and one with a step; a strand leaves along each direction with that direction's strength (Lean) (write-up ready)
+- **Lean:** `TwoMirrors.mirror_twice`, `TwoMirrors.two_mirrors_tick`, `TwoMirrors.mirror_reaches_one`, `TwoMirrors.mirror_turns`, `TwoMirrors.odds_of_a_direction`, `TwoMirrors.odds_of_staying`
+- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (it unifies: the tick that syncs clocks and a local quantum step are one, in every direction of space). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory.
+- **Uses:** C163
+- **Sources and notes:** Clifford reflections, one part per set of directions (Becher and Joos 1982; Kogut and Susskind 1975) and walks made of two reflections (Szegedy 2004) are known; the exact two-mirror form of the leapfrog tick at every strength the floor allows is ours (searched briefly). Places as answers is a reading not yet part of the theory.
 
 ### C71 · theorem · known · bound
 
@@ -1851,7 +1864,7 @@ The flagged exponential clock and rulers, spun with an unproven Newman–Janis r
 Whole-frame sync kept fair to relabelling (Deser's known route) gives Einstein's equation: empty space needs rulers e^(2U − cU²) with c = 1/2, the spinning hole is Kerr's and rings as GW250114 did, and the exponential patch counts gravity's energy twice; on a finite grid this holds as the grid refines, with first order exact on every grid.
 
 - **Page:** [4.4.29.30-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/README.md) The ruler check: whole-frame sync, kept fair to relabelling at every order (4.4.29.21's own assumption), gives the near-hole ruler stretch with nothing added, and gives Einstein's (c = 1/2, Lovelock); that frame is Kerr and rings as GW250114 did; the exponential patch is the same frame plus gravity's own energy counted again as a negative source; the throat gives way to a horizon (write-up ready)
-- **Lean:** [`curvature_of_slide_eq_curvature`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_30__SlideFairGrid.lean) (Mathlib)
+- **Lean:** [`curvature_of_slide_eq_curvature`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_30__SlideFairGrid.lean) (Mathlib)
 - **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks.py) (by hand), [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks_grid.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks_grid.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (unifies: the frame-sync axiom's own fairness, carried to every order, supplies the near-hole stretch the spin check found missing, and sorts the exponential patch as an added source). *Hinges on:* Rises if the fairness assumption is derived from the operation rather than assumed; the throat-based results (C77) would need redoing if C74 gives way. Under axiom 2a (finitely many points) it is a grid limit (Dec 15, 2026): first order is exact on any grid, full order holds only for whole-region totals as the grid refines; open: the spacetime-signature version of that convergence and that the axioms keep cells from flattening.
 - **Uses:** C69
@@ -1862,7 +1875,7 @@ Whole-frame sync kept fair to relabelling (Deser's known route) gives Einstein's
 Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no shared clock forces loop turns) and to renaming cells; smoothness and second order hold far above the cell; 4D follows from complex values (C82); fairness to sliding points holds exactly at first order on any grid, and fully only as the grid refines.
 
 - **Page:** [4.4.29.31-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_31__lovelock-assumptions/README.md) Lovelock's assumptions, one at a time: the axioms give a metric with one time direction, locality, and fairness to turning frames (no shared clock forces loop turns; a plain sync sum fails) and to renaming cells; smoothness and second order hold far above the cell; four dimensions follows from complex values (axioms 6 and 7, now core results 2.11 and 2.13 to 2.15, C82); fairness to sliding points smoothly in four dimensions stays unproven, the hardest (write-up ready)
-- **Lean:** [`curvature_of_slide_eq_curvature`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_30__SlideFairGrid.lean) (Mathlib)
+- **Lean:** [`curvature_of_slide_eq_curvature`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_30__SlideFairGrid.lean) (Mathlib)
 - **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_31__lovelock-assumptions/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_31__lovelock-assumptions/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (a sharp edge: names the one unproven piece left between the axioms and Einstein's equation). *Hinges on:* Rises if the fine-grid convergence of loop-turn totals is shown for spacetime signature from the cells; exact fairness past first order on a fixed curved grid is ruled out (Bahr and Dittrich), and the plain-sum miss stays either way.
 - **Uses:** C10, C80
@@ -2062,7 +2075,7 @@ On the 3D clock net a trefoil of kept turn shrinks away like a ring: with flagge
 Comparing neighbours through the operation gives a stretch cost (sync) and a twist cost (the squared order gap, Skyrme's term) that vanishes for commuting values; with both a Hopf knot holds one size set by √(k₄/k₂), steady as the grid refines, and without the twist cost it shrinks away, as every knot on the clock net did.
 
 - **Page:** [4.4.29.37-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/README.md) Knots in a smooth soup: comparing neighbours through the operation gives a stretch cost (sync) and a twist cost (the order gap squared, the Skyrme term); with both a Hopf knot holds one size, without the twist cost it shrinks; pressure can't hold it; decay as soup hits fits one hit rate but can't be told from the standard picture (write-up ready)
-- **Lean:** [`lift_order_gap_sq`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`commuting_no_twist`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`derrick_balance`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`derrick_equal_iff`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`no_twist_shrinks`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`stretch_cost_scales_with_grid_spacing`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`twist_cost_scales_inverse_with_grid_spacing`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`grid_spacing_is_dilation`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib)
+- **Lean:** [`lift_order_gap_sq`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`commuting_no_twist`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`derrick_balance`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`derrick_equal_iff`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`no_twist_shrinks`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`stretch_cost_scales_with_grid_spacing`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`twist_cost_scales_inverse_with_grid_spacing`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`grid_spacing_is_dilation`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib)
 - **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/checks.py) (by hand), [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/checks_grid.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/checks_grid.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (unifies: the clock net's collapses and the Skyrme term turn out to be one fact, the order gap's square, absent where values commute and present where they don't). *Hinges on:* Would reach 3 if the axioms themselves said to charge the order gap and fixed k₄/k₂, so the knot's size in metres came out of the theory. Under axiom 2a (finitely many points) it is a grid limit (Dec 15, 2026): grid spacing is exactly the scaling that balances the costs (Lean), and the knot size is checked steady over five spacings; a proof that the grid minimum converges is open.
 - **Forced fit:** Tuned: the twist cost's strength k₄ (only k₄/k₂ matters; it sets the size) and the 2-sphere target, borrowed from Faddeev and Niemi. Against: a knot with a size of its own. Where it broke: nothing in the axioms says to charge the order gap; without that reading the knot shrinks away.
@@ -2201,7 +2214,7 @@ For a spin spread evenly over the n-dimensional ℓp ball every zero of its fiel
 
 Number systems in physics: the number-systems result's slices (C115) are read as physics in the built join, the −1 slice as a cell's mass turn, the +1 slices as speed flips and their square-zero sum as a light ray, so the wave rule's −m² is that −1 slice and Klein–Gordon with a mass gap follows.
 
-- **What is proved, and what is only a reading:** Lean proves the algebra without the reading, built on the math side: lean-library/FusedAlgebra/Topics/Lean_4_4_20_1__MassReading.lean imports 0.4.4.1 and proves space_wave (G = a·s1 + b·s2 + c·s3 + m·mt done twice is a² + b² + c² − m²) in three named steps, the last being NumberJobs.complex_in_join (the −1 slice). That the −1 slice is a cell's mass, and that the join is space's, is the reading.
+- **What is proved, and what is only a reading:** Lean proves the algebra without the reading, built on the math side: lean-causal-composition/CausalComposition/Topics/Lean_4_4_20_1__MassReading.lean imports 0.4.4.1 and proves space_wave (G = a·s1 + b·s2 + c·s3 + m·mt done twice is a² + b² + c² − m²) in three named steps, the last being NumberJobs.complex_in_join (the −1 slice). That the −1 slice is a cell's mass, and that the join is space's, is the reading.
 - **Would move up with:** A Lean theorem deriving the join from the operation's tensor product (3.3.3.3) and the mass turn's tick from axioms 2b and 2c without axiom 6, now core result 2.11, so the slices' physics jobs come from the axioms.
 - **Page:** [4.4.20.1-S](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md) A leaning helix: is a particle's speed the tilt of its clock? (write-up ready)
 - **Lean:** `LeaningHelix.Zigzag.space_wave`, `LeaningHelix.Zigzag.speed_mass_anticommute`, `LeaningHelix.Zigzag.speed_twice`

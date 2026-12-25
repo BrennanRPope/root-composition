@@ -9,7 +9,9 @@ the main workflow. The p-adic, Grassmann, tropical and surreal numbers are inclu
 extremely core, so the rule this page finds is a core result.
 
 Lean: [`Lean_0_4_4_1__NumberJobs.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4_1__NumberJobs.lean)
-(20 theorems, no `sorry`). Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **15 of 15
+(20 theorems, no `sorry`), on the flips and quarter turns of number pairs in
+[`Lean_0_4_4_1__FlipsOnPairs.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4_1__FlipsOnPairs.lean), plain
+algebra that page 4.4.20.1 reads as speeds and mass. Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **15 of 15
 pass** (exact integers). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/).
 
 ## The result first
