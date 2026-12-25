@@ -1,6 +1,6 @@
 # Renames: mult-add to the circle operation (Dec 25, 2026)
 
-The operation `a ✳ b = a + b + a * b` was called "mult-add" here and is called the circle operation, its name in ring theory, in the core library ([lean-library](../lean-library/README.md)). This edition now follows the core library's names, apart from the few listed under [Where the names differ](#where-the-names-differ-from-the-core-library). No statement or proof changed, only names and the wording of comments. There are no deprecated aliases for the old names.
+The operation `a ✳ b = a + b + a * b` was called "mult-add" here and is called the circle operation, its name in ring theory, in the core library ([lean-library](../lean-library/README.md)). This edition now follows the core library's names for the operation, apart from the few listed under [Where the names differ](#where-the-names-differ-from-the-core-library). No statement or proof changed, only names and the wording of comments. There are no deprecated aliases for the old names.
 
 ## Whole names
 
