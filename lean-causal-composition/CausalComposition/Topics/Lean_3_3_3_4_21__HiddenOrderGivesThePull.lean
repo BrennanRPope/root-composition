@@ -6,13 +6,14 @@
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
   A pull P x l r takes a cell x and its neighbours l and r. It keeps its own zero, and acts on each far branch of a joint table by itself.
-  1. `hidden_order_gives_line`: if the sizes never show whether the pull or a far adding step came first, the pull is n·(l − x) + m·(r − x), and the other way round.
-  2. `same_step_gives_line`: no adding step. Take any step that writes a cell's next value from its last two and its neighbours, and keeps its own zero and its own motion. The same step at both ends hides which end went first exactly when it is 2·now − before plus a rest, plus n·(l − x) + m·(r − x).
-  3. `larger_clock_hides`: own motion is needed. "Take the larger clock" keeps its own zero and hides, and is no line.
-  4. `same_step_sends_no_signal`: so the reading that core result 2.11 rests on follows from a hidden order.
+  1. `hidden_order_gives_line`: for a pull that keeps its own zero, if the sizes never show whether the pull or a far adding step came first, the pull is n·(l − x) + m·(r − x), and the other way round.
+  2. `same_pull_gives_line`: no adding step. If the same pull at both ends can tell the gaps to one neighbour apart and hides which end went first, it is a rest plus such a line, and every such line hides. `odd_or_even_hides` shows that some such condition is needed.
+  3. `same_step_gives_line`: no such condition. Take any step that writes a cell's next value from its last two and its neighbours, and keeps its own zero and its own motion. The same step at both ends hides which end went first exactly when it is 2·now − before plus a rest, plus n·(l − x) + m·(r − x).
+  4. `larger_clock_hides`: own motion is needed in 3. "Take the larger clock" keeps its own zero and hides, and is bent.
+  5. `same_step_sends_no_signal`: so for the steps of 3, at dial zero, the no-signal condition that core result 2.11 rests on follows from a hidden order.
 
-  Parts 1 to 3 use nothing that rests on that reading. From 2.11's file they take the definition of own zero, `ownZero_reads_differences` and `midpoint_affine` (midpoints make a straight line).
-  Known: Gisin 1990 and Polchinski 1991 for 1; operations that trade places with themselves (Aczél 1946, Toyoda 1941) for 2. See the page's Known vs new.
+  Parts 1 to 4 use nothing that rests on that reading. From 2.11's file they take the definition of own zero, `ownZero_reads_differences` and `midpoint_affine` (midpoints make a straight line).
+  Known: Gisin 1990 and Polchinski 1991 for 1; operations that trade places with themselves (Aczél 1946, Toyoda 1941) for 2 and 3. See the page's Known vs new.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_5__HiddenOrderForcesAdding
 import CausalComposition.Topics.Lean_4_4_29_32_1_4__OwnZeroTick
@@ -52,7 +53,57 @@ theorem hidden_order_gives_line {before : Step → Step → Prop} (free : ¬ bef
   show P (u .cell + v .cell) (u .left + v .left) (u .right + v .right) = P (u .cell) (u .left) (u .right) + P (v .cell) (v .left) (v .right)
   rw [line, line (u .cell), line (v .cell)]; constructive_ring
 
-/-! ## B. The same step at both ends -/
+/-! ## B. The same pull at both ends -/
+
+/-- **The order is hidden from the pull itself.** A joint table T has a value for each place here and each place there. Pulling here and then there gives the same record as pulling there and then here. -/
+def PullHidesFromItself (P : Int → Int → Int → Int) : Prop :=
+  ∀ T : Place → Place → Int, onPlaces P (fun far => onPlaces P (fun near => T near far) ()) = onPlaces P fun near => onPlaces P (T near) ()
+
+/-- The pull feels its left neighbour: different gaps on that side give different pulls. -/
+def FeelsLeft (P : Int → Int → Int → Int) : Prop := ∀ d e, P 0 d 0 = P 0 e 0 → d = e
+
+/-- The pull of a difference of gaps, from the one table that has gaps (d, e) in its left column and (d', e') in its middle one. -/
+theorem same_pull_differences {P : Int → Int → Int → Int} (zero : KeepsOwnZero P) (feels : FeelsLeft P) (hidden : PullHidesFromItself P) (d e d' e' : Int) :
+    P 0 d e - P 0 d' e' = P 0 (d - d') (e - e') - P 0 0 0 := by
+  have table (d e d' e' : Int) : P 0 (P 0 d e - P 0 d' e') 0 = P 0 (P 0 (d - d') 0 - P 0 0 0) (P 0 (e - e') 0 - P 0 0 0) := by
+    have h : P (P 0 d' e') (P 0 d e) (P 0 d' e') = P (P 0 0 0) (P d' d d') (P e' e e') := congrFun (hidden fun near => match near with
+      | .cell => fun _ => 0
+      | .left => fun far => match far with | .cell => d' | .left => d | .right => d'
+      | .right => fun far => match far with | .cell => e' | .left => e | .right => e') ()
+    rw [ownZero_reads_differences P zero (P 0 d' e'), ownZero_reads_differences P zero d' d d', ownZero_reads_differences P zero e' e e', ownZero_reads_differences P zero (P 0 0 0)] at h
+    simpa only [Int.sub_self] using h
+  apply feels
+  rw [table, table (d - d') (e - e') 0 0]; simp only [Int.sub_zero]
+
+/-- **The same pull at both ends gives the line.** Plain words: one and the same pull acts here and far away. If it can tell the gaps to one neighbour apart and the record hides which end went first, the pull is its value at rest, plus so much of one gap, plus so much of the other. And every such line hides, whatever its rest and its two strengths. -/
+theorem same_pull_gives_line {P : Int → Int → Int → Int} (zero : KeepsOwnZero P) :
+    let line := ∀ x l r, P x l r = P 0 0 0 + (P 0 1 0 - P 0 0 0) * (l - x) + (P 0 0 1 - P 0 0 0) * (r - x)
+    (FeelsLeft P → PullHidesFromItself P → line) ∧ (line → PullHidesFromItself P) := by
+  constructor
+  · intro feels hidden x l r
+    have mid (c c' a a' : Int) : P 0 (c + a) (c' + a') + P 0 (c - a) (c' - a') = P 0 c c' + P 0 c c' := by
+      have up := same_pull_differences zero feels hidden (c + a) (c' + a') c c'
+      have down := same_pull_differences zero feels hidden c c' (c - a) (c' - a')
+      rw [show c + a - c = a by constructive_ring, show c' + a' - c' = a' by constructive_ring] at up
+      rw [show c - (c - a) = a by constructive_ring, show c' - (c' - a') = a' by constructive_ring] at down
+      constructive_linarith
+    have line : P 0 (l - x) (r - x) = P 0 0 0 + (l - x) * (P 0 1 0 - P 0 0 0) + (r - x) * (P 0 0 1 - P 0 0 0) := midpoint_affine (fun v => P 0 v.1 v.2) mid (l - x) (r - x)
+    rw [ownZero_reads_differences P zero, line]; constructive_ring
+  · intro line T
+    generalize P 0 0 0 = q at line; generalize P 0 1 0 - q = n at line; generalize P 0 0 1 - q = m at line
+    funext u; simp only [onPlaces, line]; constructive_ring
+
+/-- The pull that reads only whether the left gap is odd or even. -/
+def oddOrEven (x l _r : Int) : Int := (l - x) % 2
+
+/-- **A pull that can't tell gaps apart may hide without being a line:** odd or even keeps its own zero, hides the order from itself, and is no straight line. -/
+theorem odd_or_even_hides : KeepsOwnZero oddOrEven ∧ PullHidesFromItself oddOrEven ∧ ¬ ∀ x l r, oddOrEven x l r = oddOrEven 0 0 0 + (oddOrEven 0 1 0 - oddOrEven 0 0 0) * (l - x) + (oddOrEven 0 0 1 - oddOrEven 0 0 0) * (r - x) := by
+  refine ⟨fun c x l r => congrArg (· % 2) (by constructive_ring), fun T => funext fun _ => ?_, fun h => absurd (h 0 2 0) (by decide)⟩
+  show ((T .left .left - T .cell .left) % 2 - (T .left .cell - T .cell .cell) % 2) % 2 = ((T .left .left - T .left .cell) % 2 - (T .cell .left - T .cell .cell) % 2) % 2
+  rw [← Int.sub_emod, ← Int.sub_emod]
+  exact congrArg (· % 2) (by constructive_ring)
+
+/-! ## C. The same step at both ends -/
 
 /-- What a step reads: the cell before, the cell now, and its two neighbours now. -/
 inductive Read
@@ -102,21 +153,22 @@ theorem same_step_gives_line {N : Int → Int → Int → Int → Int} (keeps : 
     generalize N 0 0 0 0 = q at line; generalize N 0 0 1 0 - q = n at line; generalize N 0 0 0 1 - q = m at line
     simp only [next, line]; constructive_ring
 
-/-! ## C. What own motion is for -/
+/-! ## D. What own motion is for -/
 
-/-- **Take the larger clock.** Plain words: a step that forgets how the cell was moving can hide the order and still be bent. Taking the larger of the cell and its left neighbour keeps the cell's own zero and hides which end went first, but doesn't keep its own motion. -/
+/-- **Take the larger clock.** Plain words: a step that forgets how the cell was moving can hide the order and still be bent. Taking the larger of the cell and its left neighbour keeps the cell's own zero and hides which end went first, but doesn't keep its own motion, and is bent: one step ahead moves the cell by one, one step behind by nothing. -/
 theorem larger_clock_hides : (∀ c x l : Int, max (c + x) (c + l) = c + max x l) ∧
-    HidesFromItself (fun _ x l _ => max x l) ∧ ¬ KeepsZeroAndMotion (fun _ x l _ => max x l) := by
-  refine ⟨Int.max_add_left, fun T => ?_, fun h => absurd (h 0 1 0 0 0 0) (by decide)⟩
+    HidesFromItself (fun _ x l _ => max x l) ∧ ¬ KeepsZeroAndMotion (fun _ x l _ => max x l) ∧
+    max (0 : Int) 1 - max 0 0 ≠ max (0 : Int) 0 - max 0 (-1) := by
+  refine ⟨Int.max_add_left, fun T => ?_, fun h => absurd (h 0 1 0 0 0 0) (by decide), by decide⟩
   show max (max (T .now .now) (T .left .now)) (max (T .now .left) (T .left .left)) = max (max (T .now .now) (T .now .left)) (max (T .left .now) (T .left .left))
   have swap (a b c d : Int) : max (max a b) (max c d) ≤ max (max a c) (max b d) := Int.max_le.2
     ⟨Int.max_le.2 ⟨Int.le_trans (Int.le_max_left a c) (Int.le_max_left ..), Int.le_trans (Int.le_max_left b d) (Int.le_max_right ..)⟩,
       Int.max_le.2 ⟨Int.le_trans (Int.le_max_right a c) (Int.le_max_left ..), Int.le_trans (Int.le_max_right b d) (Int.le_max_right ..)⟩⟩
   exact Int.le_antisymm (swap ..) (swap ..)
 
-/-! ## D. Back to core result 2.11 -/
+/-! ## E. Back to core result 2.11 -/
 
-/-- **The reading under 2.11 follows.** The pull of a step that keeps its own zero and motion, and hides the order from itself, sends no signal through a pair, in 2.11's own sense. -/
+/-- **The condition 2.11 rests on, for these steps.** At dial zero, the pull of a step that keeps its own zero and its own motion, and hides the order from itself, sends no signal through a pair, in 2.11's own sense. -/
 theorem same_step_sends_no_signal {N : Int → Int → Int → Int → Int} (keeps : KeepsZeroAndMotion N) (hidden : HidesFromItself N) : PairNoSignal fun v => N 0 0 v.1 v.2 := by
   have line : (fun v : Int × Int => N 0 0 v.1 v.2) = fun v => N 0 0 0 0 + (N 0 0 1 0 - N 0 0 0 0) * v.1 + (N 0 0 0 1 - N 0 0 0 0) * v.2 := funext fun v => by
     rw [(same_step_gives_line keeps).1 hidden 0 0 v.1 v.2]; constructive_ring

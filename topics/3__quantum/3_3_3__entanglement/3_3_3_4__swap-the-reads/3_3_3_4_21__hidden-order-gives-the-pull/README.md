@@ -10,7 +10,7 @@
 
 *The picture:* a clock that nothing pulls just coasts, one equal step after another. Lay a ruler across the three readings of the pull at *before*, *now* and *next*. If the pull is straight they line up. If it bends, the middle one falls off, and the record gives away the order.
 
-Lean, 125 lines, with no real numbers and no choice: [`Lean_3_3_3_4_21__HiddenOrderGivesThePull.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_21__HiddenOrderGivesThePull.lean). Checked besides: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about a second).
+Lean, with no real numbers and no choice: [`Lean_3_3_3_4_21__HiddenOrderGivesThePull.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_21__HiddenOrderGivesThePull.lean). Checked besides by a script ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about a second).
 
 ## The statement in full
 
@@ -22,17 +22,19 @@ Lean, 125 lines, with no real numbers and no choice: [`Lean_3_3_3_4_21__HiddenOr
 1. on every table, the step here and then there writes the same number as the step there and then here;
 2. N(b, x, l, r) = 2x − b + q + n·(l − x) + m·(r − x), for some rest q and strengths n and m.
 
-`same_step_sends_no_signal`: such a pull sends no signal through a pair, in 2.11's own sense. So the reading that 2.11 rests on follows.
+`same_step_sends_no_signal`: such a pull sends no signal through a pair, in 2.11's own sense. So for these steps, on whole numbers at dial zero, the no-signal condition that 2.11 rests on follows from a hidden order. 2.11 itself is stated for every dial and for any pull, without own motion or a second-order step.
 
-**With an adding step far away** (`hidden_order_gives_line`): let the far step turn two branches (u, v) into (u + v, u − v), and look only at sizes. Then the order is hidden exactly when P(x, l, r) = n·(l − x) + m·(r − x), with nothing left at rest. This is [3.3.3.4.5](../3_3_3_4_5__hidden-order-forces-adding/README.md)'s theorem applied to a pull.
+**With an adding step far away** (`hidden_order_gives_line`): take a pull that keeps its own zero (axiom 2b), and let the far step turn two branches (u, v) into (u + v, u − v), and look only at sizes. Then the order is hidden exactly when P(x, l, r) = n·(l − x) + m·(r − x), with nothing left at rest. This is [3.3.3.4.5](../3_3_3_4_5__hidden-order-forces-adding/README.md)'s theorem applied to a pull.
+
+**With the pull alone as the step** (`same_pull_gives_line`): take a pull that keeps its own zero and *feels one neighbour*: two different gaps on that side, the other neighbour level with the cell, never give the same pull. If the same pull at both ends hides which went first, it is a rest plus a straight line in the two gaps. And every such line hides, whether or not it feels a neighbour.
 
 ## How it was done
 
 **1. The first try, and its weak spot.** The version with a far adding step came straight from 3.3.3.4.5. But where does the far adding come from? On [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) arrows add because of the tick, and the tick rests on 2.11. Using that here would go in a circle.
 
-**2. So put nothing about adding in.** Let the far step be the *same unknown step*. With the pull alone as the step, one more condition was needed: that the pull can tell gaps apart. Without it, odd-or-even rules slip through.
+**2. So put nothing about adding in.** Let the far step be the *same unknown step*. With the pull alone as the step, one more condition was needed: that the pull can tell gaps apart. Without it a rule that reads only odd or even slips through (`odd_or_even_hides`).
 
-**3. The whole tick removes that too.** A step that keeps its own zero and motion can only be 2x − b plus a pull (`zero_and_motion_leave_a_pull`). So a far clock whose neighbours are level coasts, from u through z to 2z − u, *whatever the pull is*. Coasting is the far adding, and it needs no pull.
+**3. The whole tick needs no such condition.** It is a different step, and it asks for own motion instead. A step that keeps its own zero and motion can only be 2x − b plus a pull (`zero_and_motion_leave_a_pull`). So a far clock whose neighbours are level coasts, from u through z to 2z − u, *whatever the pull is*. Coasting is the far adding, and it needs no pull.
 
 **4. One table.** Here nothing has moved. Each neighbour here is tied to a far clock that coasts. Write both orders and compare (`coasting_gives_midpoints`):
 
@@ -42,7 +44,7 @@ Q(2z − u) + Q(u) = 2·Q(z), for the pull Q as a function of the two gaps.
 
 ## What each condition is for
 
-- **Own motion.** Without it a bent rule hides. "Take the larger of my clock and my neighbour's" keeps its own zero and hides the order, and is no straight line (`larger_clock_hides`). It forgets how the clock was moving, so it can't coast.
+- **Own motion.** Without it a bent rule hides. "Take the larger of my clock and my neighbour's" keeps its own zero and hides the order, and is bent (`larger_clock_hides`). It forgets how the clock was moving, so it can't coast.
 - **Bent pulls show.** The cube of the gap, the product of the two gaps, its size, and odd or even all give the order away on a table where the far clock only coasts (checked).
 - **The other way round.** Every straight line hides, whatever its rest and its two strengths. So nothing here picks the strengths, or says that the pull is toward and not away.
 
@@ -53,18 +55,18 @@ Q(2z − u) + Q(u) = 2·Q(z), for the pull Q as a function of the two gaps.
 | **From relativity** | no zero and no motion of its own to show; no order between far-apart steps |
 | **From quantum theory** | one shared table for two ends, with entries that carry a sign |
 | **Put in by hand** | the shared table; that the step reads its last two values and two neighbours; the same step at both ends |
-| **What comes out** | the straight pull that syncs clocks, which core result 2.11 states |
+| **What comes out** | the straight pull that syncs clocks, which core result 2.11 states, here at dial zero |
 
 ## What came of it
 
-**A lead worth following? Yes.** The rule that far-apart steps hide their order was found on the quantum side. Here it fixes the form of the pull that the gravity side uses to sync clocks. One statement now does a job for both.
+**A lead worth following? Yes.** The rule that far-apart steps hide their order was found on the quantum side. Here, on whole numbers, it fixes the form of the pull that the gravity side uses to sync clocks. One statement now does a job for both.
 
 **The circle is not there.** The proof uses axioms 2b and 2c, the shared table and the hidden order. From 2.11's file it takes a definition and two facts about whole numbers, none of which lean on ensemble additivity.
 
 **What it could become**
 - *2.11 resting on the hidden order instead of ensemble additivity.* What it would take: the maintainer's word, since it changes what a core result rests on. It would trade a reading for the demand that a record never shows the order of far-apart steps, for every step and not only for the log's own. No axiom page changes with this page.
 - *Clock readings that are averages.* Ensemble additivity speaks of averages over many runs; this page speaks of the numbers on the record. What it would take: a bridge from one to the other, or keeping the old reading for averages only.
-- *Every dial.* 2.11 is stated for every dial, counted in steps; this page is at dial zero. What it would take: the same table in the dial's steps.
+- *Every dial, and every pull.* 2.11 is stated for every dial, counted in steps; this page is at dial zero. What it would take: the same table in the dial's steps. It is also stated for a pull by itself, while the main theorem here is about the whole tick.
 
 ## Set down before the proof
 
@@ -90,8 +92,9 @@ A pull P(x, l, r) takes a cell and its two neighbours, whole numbers with a sign
 ## How the bars came out
 
 - **Part A: a pass,** as set down.
-- **Part B: a pass as set down, then replaced by something stronger.** With the pull alone as the step and "the pull feels one neighbour" as a given, it went through. Taking the whole tick as the step made that given unnecessary, and gave an "exactly when". Only the stronger form is kept in the Lean file.
-- **Part C: a pass.**
+- **Part B: a pass,** as set down, for all whole numbers (`same_pull_gives_line`). The page's main theorem is a second, different statement, found on the way: the whole tick as the step, own motion as a given, and no "feels one neighbour". Neither gives the other.
+- **Part C: a pass for the whole tick** (`same_step_sends_no_signal`), which is where it is used. For the pull of part B it follows the same way from the straight line, and isn't written out.
+- The Lean file is longer than the hundred lines guessed, since it holds both statements and an example for each condition.
 - The proof needs no adding far away, and nothing that rests on 2.11's reading.
 
 Two checks missed first and were put right. The one for part A had left out the difference branch, and counting by threes that lets a constant through (11 rules hid, not 9). The other was a wrong guess: that any step without its own motion would let bent rules through. Counting by threes it lets none through. Whole numbers do, and "take the larger clock" is the example.
@@ -99,6 +102,7 @@ Two checks missed first and were put right. The one for part A had left out the 
 ## Assumptions
 
 - Whole numbers with a sign, at dial zero, and a line of clocks with two neighbours each.
+- The main theorem asks for a step that reads the cell's last two values and keeps its own motion as well as its own zero. 2.11 asks only for own zero.
 - There is one joint table to begin with, with a number for each thing read here (before, now, left, right) and each thing read there.
 - For the main theorem the two orders must write the same number, sign included. For the version with a far adding step, sizes are enough.
 - That far-apart steps never show their order is proved for the log's own steps ([3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md)). As a demand on every step it is a given here.
@@ -110,9 +114,9 @@ Two checks missed first and were put right. The one for part A had left out the 
 |---|---|
 | Rules that don't add would let far-apart partners signal | known: Gisin 1990; Polchinski 1991 |
 | Operations that trade places with themselves are straight lines, given enough to cancel | known: Aczél 1946; Toyoda 1941 |
-| Two ends with their own times need steps that trade places | known: Dirac's many-time theory; Bloch 1934 |
+| Two ends with their own times need steps that trade places | known: Dirac 1932; Bloch 1934; for which many-time equations allow it, Petrat and Tumulka 2014 |
 | Midpoints make a straight line | known: Jensen's equation |
-| A second-order step with no zero and no motion of its own hides its order from itself exactly when its pull is a straight line, with coasting as the only adding | ours as a statement and a Lean proof; looked for briefly, not found in this form. Not new physics |
+| A second-order step with no zero and no motion of its own hides its order from itself exactly when its pull is a straight line, with coasting as the only adding | ours as a statement and a Lean proof. Three web searches on Dec 25, 2026 (many-time consistency with nonlinear steps; cellular automata that commute, with medial or bisymmetric rules; lattice updates with drift symmetry and no signalling) didn't turn it up; result lists were read, not every paper. Not new physics |
 
 ## Sources
 
@@ -120,7 +124,9 @@ Two checks missed first and were put right. The one for part A had left out the 
 - J. Polchinski, "Weinberg's nonlinear quantum mechanics and the Einstein–Podolsky–Rosen paradox", Phys. Rev. Lett. 66 (1991) 397–400.
 - J. Aczél, "The notion of mean values", Norske Vid. Selsk. Forh. 19 (1946) 83–86.
 - K. Toyoda, "On axioms of linear functions", Proc. Imp. Acad. Tokyo 17 (1941) 221–227.
+- P. A. M. Dirac, "Relativistic quantum mechanics", Proc. R. Soc. Lond. A 136 (1932) 453–464.
 - F. Bloch, "Die physikalische Bedeutung mehrerer Zeiten in der Quantenelektrodynamik", Phys. Z. Sowjetunion 5 (1934) 301–315.
+- S. Petrat, R. Tumulka, "Multi-time Schrödinger equations cannot contain interaction potentials", J. Math. Phys. 55 (2014) 032302, arXiv:1308.1065.
 
 Cited from general knowledge, not reread for this page.
 
