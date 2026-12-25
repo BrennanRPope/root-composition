@@ -29,7 +29,7 @@ COLUMNS = [
         ("fix (fixed point)", "the wall −1/k (proved in 0.7), as a move", TRY),
         ("proof as a value", "certificate row", HAVE),
         ("type classes", "one proof for every number system", HAVE),
-        ("lazy streams", "unroll: a chain read on demand", TRY),
+        ("lazy streams", "a chain read as far as asked", TRY),
     ]),
     ("SQL and relational algebra", [
         ("view", "lift, turn, apply (translations)", HAVE),
