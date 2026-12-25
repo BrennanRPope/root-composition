@@ -11,6 +11,6 @@ import LibraryChecks
 #check_every_file_reached FusedAlgebra
 #check_real_free
 #check_choice_free FusedAlgebra
-#check_identical_statements FusedAlgebra
+#check_no_repeated_facts FusedAlgebra
 #check_move_docs FusedAlgebra
 #check_recipes FusedAlgebra

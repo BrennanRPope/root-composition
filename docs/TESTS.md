@@ -1,0 +1,85 @@
+# Unit tests
+
+**What this is.** Where the project's unit tests live, when a change needs one, and how to write one. Status: started
+Dec 25, 2026 with a small first set. Parent: [CONTRIBUTING.md](../CONTRIBUTING.md). What else CI checks is on
+[CI-COVERAGE.md](CI-COVERAGE.md).
+
+## Why there are tests when Lean checks every proof
+
+Lean makes sure that a proof fits its statement. Two things are left over:
+
+- **Does a definition say what we mean?** A theorem about the wrong thing can still be proved. A test says it in plain
+  numbers: 3 and 4 on dial 2 make 31.
+- **Do the repo's own tools work?** Every merge leans on scripts such as `tools/sides.py`, and no proof looks at them.
+
+For the core definitions the proofs themselves are a strong net: break one, and proofs in the same file fail as well. The
+test adds the meaning in plain numbers, and it still holds if a definition and its theorems are changed together. The tools
+have no such net, so their tests matter most.
+
+A test is not a second proof. It works out one value and compares it. It proves nothing, so it never appears in the
+theorem lists.
+
+## Where a test goes
+
+| What you are testing | Where the test goes |
+|---|---|
+| a definition in the math library, `lean-library/FusedAlgebra/…/Lean_<code>__<Name>.lean` | `lean-library/FusedAlgebraTest/Lean_<code>__<Name>.lean`, the same file name |
+| a definition in the physics library | the same, in `lean-causal-composition/CausalCompositionTest/`. The first such test adds the folder, with the two settings that `lean-library/lakefile.toml` has for tests, and a step in `ci.yml` |
+| a build check in `lean-library/LibraryChecks.lean` | `lean-library/FusedAlgebraTest/LibraryChecks.lean`, on small theorems made up for the test |
+| a tool, `tools/<name>.py` | `tools/tests/test_<name>.py` |
+| how a move is called | not here: its one example in `Lean_9_2_5__MoveExamples.lean` |
+| a number or a picture on a page | not here: the page's own check script ([CI-COVERAGE.md](CI-COVERAGE.md)) |
+
+Every file in these folders is run, so there is no list to add it to.
+
+## When a change needs one
+
+- **A new definition that others will build on, or a changed one:** a test with values you worked out by hand.
+- **A new rule in a tool, or a changed one:** a test that breaks the rule and sees the tool catch it.
+- **A bug in either:** a test that fails before the fix and passes after it.
+
+A new theorem, a renamed theorem or a reworded page needs none.
+
+## How to write one
+
+**For a definition,** use Lean's own `#guard`, one line per value, with the working in a comment above it:
+
+```lean
+-- 3 and 4 on dial 2: 3 + 4 + 2·12 = 31.
+#guard circK (2 : Int) 3 4 = 31
+```
+
+- Work the value out by hand from the definition's plain words. A value copied from what Lean printed tests nothing.
+- Pick values that would come out differently if the definition were wrong. 2 and 2 can't tell adding from multiplying.
+- Try the edges: dial 0, dial 1, a negative dial, an empty list, and the wall, where 1 + k·a is 0.
+- If order matters, test both orders.
+- Count with whole numbers, integers and the project's own fractions (`Moves.Fraction`): no real numbers, no choice.
+- No theorems about the mathematics in these files. A fact worth proving goes in the library, once.
+
+**For a tool,** use Python's own `unittest`. Build a small repo in a temporary folder, break one thing, run the real tool
+there, and check that it fails and says why. Test one repo that is in order too, so a tool that always complains is caught.
+[test_sides.py](../tools/tests/test_sides.py) is the pattern.
+
+**Then see it fail.** Change the definition or the tool on a copy and run the test. A test that still passes isn't testing it.
+
+## Running them
+
+```
+(cd lean-library && lake test)               # the definitions; needs Lean (SETUP.md)
+python3 -m unittest discover -s tools/tests  # the tools; needs nothing but Python
+```
+
+CI runs both on every push and pull request. `python3 tools/precheck.py` runs the second, and the first with `--lean`.
+
+If a test shows that a definition or an axiom is wrong, don't change either to make it pass. Open an issue with the value you
+expected and the value you got.
+
+## Next steps
+
+Not tested yet, most fundamental first:
+
+- **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
+- **Numbers as shrinking brackets** (e, π, logs, areas): that a bracket holds the number its name says.
+- **The physics definitions:** no test yet, and it is where a definition is furthest from the plain words it stands for.
+- **The tool that decides whether a check passed** (`tools/run_checks.py`), then the ones that keep the lists of claims, theorems
+  and assumptions (`claims.py`, `theorem_lists.py`, `assumptions.py`).

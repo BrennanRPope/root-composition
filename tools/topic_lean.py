@@ -24,7 +24,6 @@ sys.path.insert(0, str(ROOT / "tools"))
 import lean_packages as lp
 
 KNOWN = ROOT / "tools" / "topic_lean_known.tsv"
-IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_.]+)", re.M)
 
 
 def find_local(f, mod):
@@ -52,7 +51,7 @@ def compile_file(f, timeout):
 
         def build(path, root, as_module):
             text = path.read_text(errors="replace")
-            for mod in IMPORT.findall(text):
+            for mod in lp.imports(text):
                 if mod.split(".")[0] in (*lp.ROOTS, "Lean", "Init", "Std", "Lake"):
                     continue
                 if mod.split(".")[0] == "Mathlib":
@@ -108,7 +107,7 @@ def main():
     for f in sorted((ROOT / "topics").rglob("*.lean")):
         if ".lake" in f.parts:
             continue
-        if re.search(r"^\s*import\s+Mathlib", f.read_text(errors="replace"), re.M):
+        if any(m.split(".")[0] == "Mathlib" for m in lp.imports(f.read_text(errors="replace"))):
             skipped.append(f)
         else:
             files.append(f)

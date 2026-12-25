@@ -14,7 +14,6 @@ Run from the repository root after `lake exe cache get` in topics/9__reviews/9_1
 Prints OK, FAIL (with the compiler's errors) or SKIP per file and a summary. Exit code is 1 if any
 file failed, so CI can show the step as failed; the CI step is continue-on-error and does not block.
 """
-import re
 import subprocess
 import sys
 import time
@@ -29,7 +28,7 @@ TIMEOUT = 1800
 
 
 def imports(path):
-    return re.findall(r"^\s*import\s+(\S+)", path.read_text(errors="replace"), re.M)
+    return lp.imports(path.read_text(errors="replace"))
 
 
 def candidates(args):
