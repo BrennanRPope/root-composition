@@ -673,3 +673,7 @@ K671	The entries one log has and another lacks are a distance: two steps add up 
 K672	A two-valued cell can't be fully tied to two partners: a record that flips sign under both swaps is 0	1		
 K673	Nothing done inside a stretch of cells that can be undone changes how strongly it is tied to the rest, however partly its cells tie	1		
 K674	Adding a clump to a row changes the spread in a stretch by a part in proportion to the clump and a part of second order in it	1		
+K675	If no table of answers shows which of two far-apart readings was written first, neither place can signal	1		
+K676	If turning a pair's own zero flips its answers and leaves the starts as many as before, each answer comes up exactly half the time	1		
+K677	If swapping two far-apart neighbours in the write order never shows, no legal write order shows, for any number of readings	1		
+K678	How much happened before each event is itself a legal write order, and events that tie are far apart	1		

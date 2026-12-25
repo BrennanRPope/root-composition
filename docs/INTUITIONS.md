@@ -11,6 +11,16 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 24, 2026
 
+### An entangled pair as one strand seen in two places
+
+- *The conjecture (not a result):* the two ends of an entangled pair are one thing, a single strand reaching through a direction that
+  isn't seen, so it only looks like two. The picture beside it is a gravitational lens, where one source shows up in two places.
+- *Context:* the test on [3.3.3.4](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/README.md), which swaps the order of two far-apart readings.
+- *Tried (Dec 24 and 25):* as a way for the second end to know about the first, it holds up: along the strand the ends are neighbours,
+  and the link can't carry a message. It doesn't say which end is written first, and that is where the hidden order comes in
+  ([3.3.3.4.1](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_1__write-order/README.md)). *Miss:* the lens is a weaker picture, since both images copy one past event, and copies stop at Bell's 2.
+- *Known:* an entangled pair as a bridge nothing can cross (Maldacena and Susskind 2013); extra directions as a reading of Bell (Genovese 2022).
+
 ### The universe as a distributed system
 
 - *The conjecture (not a result):* the universe is a distributed system in the literal sense: many places, each with its own clock
