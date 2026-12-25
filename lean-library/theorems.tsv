@@ -5784,6 +5784,16 @@ FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.turn_onto	propext, Q
 FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.whole_meets	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.whole_split_apart	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_8__SquaresHere	SquaresHere.whole_square	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_9__HeightNotArc	HeightNotArc.LopsidedLog.downYes	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_9__HeightNotArc	HeightNotArc.LopsidedLog.hidden	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_9__HeightNotArc	HeightNotArc.LopsidedLog.leftYes	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_9__HeightNotArc	HeightNotArc.LopsidedLog.rightYes	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_9__HeightNotArc	HeightNotArc.LopsidedLog.some_run	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_9__HeightNotArc	HeightNotArc.LopsidedLog.upYes	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_9__HeightNotArc	HeightNotArc.doubled_tilt_is_a_square	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_9__HeightNotArc	HeightNotArc.height_not_arc	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_9__HeightNotArc	HeightNotArc.misses_never_add_up	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_9__HeightNotArc	HeightNotArc.one_equation	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4__SwapTheReads	SwapTheReads.above_two_reads_the_far_setting	propext
 FusedAlgebra.Topics.Lean_3_3_3_4__SwapTheReads	SwapTheReads.births_at_each_place_change_nothing	propext
 FusedAlgebra.Topics.Lean_3_3_3_4__SwapTheReads	SwapTheReads.changes_needed	propext

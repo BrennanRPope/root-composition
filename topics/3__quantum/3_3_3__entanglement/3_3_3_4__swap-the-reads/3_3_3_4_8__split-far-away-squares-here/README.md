@@ -57,7 +57,7 @@ Nothing goes through the lengths or the answers one by one.
 
 **Reading a tied pair.** Let the answer here be the pair of answers, once both are recorded. Its arrow is then the table's entry for that pair, so the squares hold for the whole table of a pair, not only for one end.
 
-**What it could become.** The arrows are still given. The next question is why a tie comes with arrows at all. *What it would take:* a source for the shares that names no arrows; the check by height instead of arc is the first step.
+**What it could become.** The arrows are still given. The next question is why a tie comes with arrows at all. *What it would take:* a source for the shares that names no arrows; [3.3.3.4.9](../3_3_3_4_9__height-not-arc/README.md) is the first step, for one lopsided tie.
 
 ## Set down before the proof
 

@@ -1,0 +1,8 @@
+PASS A1 with shares by height, a fixed log gives one table in both write orders, and yes here is as frequent for both far questions  60 logs, 4 step sizes, up to 7 tilts away
+PASS A2 the rule for heights, h(k+j) + h(k-j) = 2h(j)h(k), and the doubled tilt is a square
+PASS A3 they are the heights of the turning whole-number arrow (4, 3), over 5 to the k
+PASS A4 of all rules on a grid of 36ths, those that hide have even left and right, and f(2) = h(1)²  11 cases
+PASS A5 reading by arc hides only where one tilt is even or sure
+PASS A6 the four-question score of this tie is 2 + 2x(1 - x), past Bell's 2, with x the height after one tilt  58/25 62/25 22/9
+
+6/6 pass
