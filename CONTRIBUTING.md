@@ -314,6 +314,9 @@ A topic is one question, with its answer and its evidence, in one folder.
    from figure_save import save_small
    ```
 
+   The saver warns when words in a picture run over each other. Fix those before you commit, and look at the picture
+   at the size of a phone.
+
    A script that does without matplotlib can draw with [tools/draw_small.py](tools/draw_small.py), which needs only Pillow and
    whose canvas the same saver takes. It takes a Pillow image too: `save_small(image, path)`.
 
