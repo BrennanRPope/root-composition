@@ -27,7 +27,7 @@ its release notes keep the old names, so both columns stay here.
 | B_s, the height-s operation | a +⁽ˢ⁾ b (picked Nov 25, applied Nov 29) | B_s reads as a Bernoulli number (B₂ = 1/6); Lean names such as `B_one` are unchanged |
 | q = k + 1 | retired; Tsallis's index is written q_T = 1 − k | it clashed with the other q and with Tsallis |
 | d in the zoom dial | s for the exponent (Σ rᵢ^s = 1), D for the dimension | Falconer and Hutchinson; Lapidus and van Frankenhuijsen; frees d for the plane |
-| Lean `multAdd`, `wAdd`, `multAddInv`, `foldMA`, namespace `MultAdd`, module `MultAddRing` | `circ`, `circK`, `circInv`, `foldCirc`, namespace `CircleOp`, module `CircleRing` | the old names still work for one minor release as deprecated aliases (`Deprecated.lean`) |
+| Lean `multAdd`, `wAdd`, `multAddInv`, `foldMA`, namespace `MultAdd`, module `MultAddRing` | `circ`, `circK`, `circInv`, `foldCirc`, namespace `CircleOp`, module `CircleRing` | the old names still work for one minor release as deprecated aliases (`Deprecated.lean`); the Mathlib version changed on Dec 25, 2026, without aliases (`lean-library-mathlib/RENAMES.md`) |
 
 The rows below describe the v0.1.0 names.
 
