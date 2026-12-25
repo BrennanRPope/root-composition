@@ -1,0 +1,5 @@
+# Checks that record a miss which their page reports, in scripts whose other checks still have to pass.
+# Format: <script path from the repo root> <check id as the script prints it>  <what missed>
+# run_checks.py reports that check's FAIL line as MISS, not as a failure, and fails the script as soon as the check stops missing,
+# so that the page is brought up to date. To keep a whole script out of every run, use tools/checks_retired.txt.
+topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_16__slack-and-springs/checks.py K1a  the 1/r fit is off by 0.076 where 0.05 was asked

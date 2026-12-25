@@ -141,6 +141,30 @@ class ManyScripts(RunChecks):
         self.assertEqual(code, 0, said)
         self.assertIn("SKIP", said)
 
+    def test_a_recorded_miss_is_not_a_failure_while_it_still_misses(self):
+        self.write("tools/checks_known_misses.txt", "topics/1__counting/checks_quick.py K1a  the fit is off\n")
+        for first, passes in (("K1a: FAIL", True), ("[FAIL] K1a", True), ("K1a: PASS", False), ("K1ab: FAIL", False), ("FAIL K1ab", False), ("done", False)):
+            with self.subTest(first):
+                self.write("topics/1__counting/checks_quick.py", printing(first, "K1b: PASS"))
+                code, said = self.run_tool("run_checks.py", "--research")
+                self.assertEqual(code == 0, passes, said)
+                self.assertIn("MISS (recorded" if passes else "K1a no longer misses", said)
+
+    def test_a_recorded_miss_forgives_no_other_check(self):
+        self.write("tools/checks_known_misses.txt", "topics/1__counting/checks_quick.py K1a  the fit is off\n")
+        self.write("topics/1__counting/checks_quick_output.txt", "K1a: FAIL\nK1b: PASS\n1/2 passed\n")
+        for second in ("K1b: FAIL", "done"):
+            with self.subTest(second):
+                self.write("topics/1__counting/checks_quick.py", printing("K1a: FAIL", second, "0/2 passed"))
+                self.assertEqual(self.run_tool("run_checks.py", "--research")[0], 1)
+
+    def test_a_recorded_miss_forgives_no_other_check_when_nothing_is_saved(self):
+        self.write("tools/checks_known_misses.txt", "topics/1__counting/checks_quick.py K1a  the fit is off\n")
+        self.write("topics/1__counting/checks_quick.py", printing("K1a: FAIL", "K1b: FAIL"))
+        code, said = self.run_tool("run_checks.py", "--research")
+        self.assertEqual(code, 1, said)
+        self.assertIn("1 failing line(s), first: K1b", said)
+
     def test_a_check_line_known_to_be_stale_is_the_only_one_forgiven(self):
         self.write("tools/checks_known_stale.txt", "topics/1__counting/checks_quick.py V7\n")
         self.write("topics/1__counting/checks_quick_output.txt", "PASS V6\nPASS V7\n")
