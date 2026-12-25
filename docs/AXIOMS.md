@@ -4,6 +4,16 @@ Read this before proposing any addition, and update it in the same push as any a
 picture of what is in the theory and what is not, kept since Dec 1, 2026 so that every piece of work can check against
 it.
 
+**Two parts (Dec 25, 2026).** The mathematics and the physics are two projects in one repo, and this page keeps them
+apart. [Part I](#part-i-root-composition-the-mathematics) is **Root Composition**, the mathematics: it stands on axiom 1
+alone and says nothing about nature. [Part II](#part-ii-causal-composition-the-physics-built-on-root-composition) is
+**Causal Composition**, the name here for the physics built on Root Composition: it adds the axioms about points,
+frames and agreement, and the two named readings. (Causal composition is also an ordinary phrase in some papers on the
+foundations of quantum theory; here it is only this project's name.) Part II uses Part I, never the other way round, and
+a build check holds the Lean files to that. The mathematics is the wider of the two: much of it has no counterpart in
+nature. Nothing in the split changes an axiom, a number or a result, and each axiom and core result keeps the number it had. Which files, claims and
+results sit on which side, and why, is on [MATH-AND-PHYSICS.md](MATH-AND-PHYSICS.md).
+
 Every change to the axioms or the core results, with what it fixed and what it broke, is listed newest first in
 [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md).
 
@@ -31,6 +41,32 @@ the maintainer's review, red was tried and ruled out. From the side: the axioms 
 sits one level above the highest result it rests on (claims.csv's depends column), with the limits branching off;
 thick boxes are core result headings, thin ones corollaries.
 Redraw with `python3 docs/axioms/axioms_map.py` and `python3 docs/axioms/axioms_tree.py`.*
+
+## How to use this page
+
+- Before proposing that something be added to the axioms or the core results, find it here. If it is already in
+  sections 1 and 2, it follows from the axioms as they stand: say so, don't offer an addition.
+- Nothing is added to the axioms or the core results without the maintainer's approval (rule since Dec 1, 2026:
+  after a Lean proof, ask whether it should be). In the same push, move the item into section 1 or 2 (a new heading, or a
+  corollary under the heading it leans on), update both pictures, and
+  note the date.
+- Heading or corollary: a result becomes a new heading only if many results build on it or it rebuilds a major piece of
+  mathematics or physics in a new way; otherwise it is a corollary under the heading it leans on, and it is just as
+  much in the theory (Dec 4, 2026). Keep the headings in story order, lowest first.
+- Every change to the axioms or the core results (added, widened, flagged, unflagged, retired, swapped) also gets an
+  entry on top of [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md) in the same push: what changed, why, what it fixed, what it
+  broke or put at risk, what it affects, and the commit (rule since Dec 2, 2026).
+- New unproven pieces go in section 4 with one line on how they might be derived.
+- A result that marks what the axioms themselves can't do goes in Limits, with its own label; a model built on top
+  that was tried and failed goes in section 6.
+- Test against what was observed, not against numbers another theory already inferred from it (rule since Dec 2,
+  2026). Where a page can only compare against a reading made with general relativity (a fitted mass, a calibrated
+  shadow size), it marks that comparison as unproven. CONTRIBUTING.md has the rule.
+
+# Part I. Root Composition: the mathematics
+
+Everything here follows from axiom 1, the operation on finite counts. Nothing in this part uses an axiom, a reading or a
+Lean file from Part II.
 
 ## 1. The axioms
 
@@ -77,6 +113,213 @@ reading, not a further assumption.
 
 *Before (Nov 2026 to Dec 14, 2026):* **a ∘ₖ b = a + b + k·a·b** was itself the axiom, on values of any level, with
 "k is a number"; since Dec 8 its values had fraction parts. It assumed adding and multiplying on every level at once.
+
+- **Assumptions of the mathematics:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8).
+- **Levels it runs on once they are built** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
+  numbers as their limit), complex numbers, **quaternions**, matrices and tensors. On quaternions and matrices order matters, by exactly
+  k·(ab − ba). When a value's lift squares to −1 (quaternion and 2×2 levels), two steps give −1 and four give 1, the sign pattern of a spin-½ half turn; reading it as spin is our interpretation. Octonions keep only grouping two at a
+  time, because the quaternions under them don't commute; sedenions lose that too (C124). *Noted Dec 1:* the quaternion level was already in the axioms,
+  so anything built from quaternions follows from the axioms as it stands.
+- **Lean:** Base (`CircleOp.circK`) proves the core over commuting numbers. `CircleOp.LawNonComm` proves the same
+  core where order matters (any ring, the dial a plain number): `lift`, `assoc`, `zero_circ`, `circ_zero`,
+  `order_gap`, `half_turn`, `full_turn_home`, and on actual quaternions `quat_half_turn`, `quat_full_turn`,
+  `quat_order_matters`.
+
+## 2. Core results: the story from the axioms up
+
+Each numbered heading below is a **core result**: something many other results build on, or a piece of mathematics or
+physics rebuilt from the axioms in a new way. Quicker follow-ons sit under it as **corollaries**, each under the core
+result it leans on (Dec 4, 2026). The sort aims to tell the story clearly. The headings run from the lowest, most central result up: first the operation itself (2.1, 2.2), then the
+mathematics it rebuilds (2.3 to 2.5), then the physics (2.6 to 2.11; 2.11, added later, sits under 2.8 to 2.10 in the story, since 2.9 and 2.10's corollary rest on it). 2.12, the undo, was added last and belongs with 2.1 and 2.2 in the story: it is the operation itself, run backwards. A corollary is as much in the theory as a
+heading; it just isn't one of the load-bearing steps. Every item keeps its claim id and says how it stands: **Lean**
+(proved in Lean) or **checked** (checked numerically only). "Lean" means the item's ingredients are proved in Lean;
+the step from the axioms to the item is argued on its page, and is not yet one Lean theorem of the form "axioms imply
+result" (a Dec 8, 2026 review asked that this be said plainly). Until Dec 4, 2026 this section held the Lean results and
+section 3 the numerical ones; the sort is logged in [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md).
+
+*In this part:* 2.1 to 2.5 and 2.12. The physics headings, 2.6 to 2.11 and 2.13 to 2.15, are in Part II's section 2, and
+so are the four corollaries that read 2.1 and 2.3 as physics.
+
+### 2.1 The lift: the operation is multiplication in disguise (C01, C02 · Lean)
+
+The operation has identity 0 and is commutative and associative over commuting values (`CircleOp.circK_comm`, `circK_assoc`, `circK_zero`), and the lift 1 + k·a turns it into plain multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b) (`CircleOp.circK_lift`). Nearly everything below goes through the lift. Page: [0.1](../topics/0__trunk/).
+
+- **One curved dial and one flat one, up to scale, wherever k can be divided by** (C03 · Lean): `circK_weight_zero`, `circK_scale`. Page: 0.1. Over whole numbers the rescaling can't be undone and the dials differ: splitting is unique only on dials 0, 1 and 2 (`WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`, page [7.4.5](../topics/7__pure-math/7_4_5__whole-number-dial/README.md)).
+- **The wall −1/k absorbs everything** (C04 · Lean): `circK_wall`, `no_circInv_at_wall`. Page: 0.1. Heading 2.6 reads the wall as light speed.
+- **The jet: rates on one step combine by the operation** (C33 · Lean): `JetSolver.sample_hom`. Page: 7.2.9.
+- **Stam's graphics fluid is Navier–Stokes with a grain** (C48 · checked). Page: 6.2.9.
+
+### 2.2 Elements are lines y = mx + b, and order matters (C05, C06 · Lean)
+
+**Order is a choice** (Dec 8, 2026). Elements with one centre (one dial, all holding −1/k fixed) commute; elements with different centres compose in an order that matters. Both are settings of the same operation, not two theories. This is framing only: no axiom or core result changed.
+
+The element a on dial k is the line y = mx + b with slope m = 1 + k·a and intercept b = a, and lines on different dials compose with an order gap (`SlopeIntercept.lawMap_comp`, `order_gap_dials`; page [0.7](../topics/0__trunk/0_7__slope-intercept/)). The core runs unchanged where order matters (`CircleOp.LawNonComm.*`; page [0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md)). Order matters in the theory: the two order-free corollaries below describe a nice, known slice, the one-number families; they don't end the theory there, and the core where order matters is as central as they are. Quantum mechanics rests on order mattering (Dec 2): measuring position then momentum is not the same as the reverse, so the ordered compositions are where the theory has to carry quantum behaviour.
+
+- **The order-free slice of straight-line maps is the operation** (C88 · Lean; a core result from Dec 2): if every element a acts as a line y = m·x + a and a then x always equals x then a, the slope is 1 + k·a, so the rule is a + b + k·ab and every element holds −1/k fixed. Order-free is a nice, known slice of the theory, not all of it: full straight-line maps, each with its own slope and offset, compose in an order that matters, and they stay central (the core where order matters, heading 2.2; mixed dials; quaternions; frames). Lean: `StraightLines.straight_comm_forces_slope`, `straight_comm_is_operation`. Page: [6.1.1.30.1](../topics/6__big-problems/6_1_1__riemann/6_1_1_30__reported-proof-method/6_1_1_30_1__level-two-dial/README.md).
+- **Why that slice is order-free: one wall forces the operation** (C96 · Lean; a core result from Dec 2): over any numbers you can divide, if chaining two one-number elements y = m(a)·x + a gives another element's line, 0 does nothing and at most one element has slope 0, then the slope is 1 + k·a; order-freeness comes out instead of going in. It covers only families where each element is one number; once elements need more (their own slope and offset, mixed dials, matrices), order matters and stays in the theory. Lean: `OneWall.one_wall_forces_slope`, `one_wall_commutes`, `fixed_point_is_wall`. Page: [6.1.1.30.1.1](../topics/6__big-problems/6_1_1__riemann/6_1_1_30__reported-proof-method/6_1_1_30_1__level-two-dial/6_1_1_30_1_1__one-wall/README.md).
+
+### 2.3 The problem's moves pick the number system (C115 · Lean; derived)
+
+The problem's moves pick the number system, and one built home holds them all (a core result since Dec 4: number systems are central to the theory). A move with u² = p·u + q puts the operation in the complex plane if p² + 4q < 0, the dual plane if it is 0, the split plane if it is the square of a non-zero fraction, and a field with no wall (ℚ(√Δ), Δ = p² + 4q) if it is positive but not a square; over the reals the last two merge into the split plane, its wall reached only as a limit (reworded Dec 13; C127, `NumberRecipe.wall_iff`, `root2_no_wall`, `pell_gap`, page [0.4.4.3](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md)); the built four-part join holds split, complex, dual and the quaternions as slices along one move each, and the Grassmann numbers as two anticommuting rays that each square to zero (added Dec 4). The biquaternions sit there too, as the quaternions with space's central quarter turn, and so do vectors, whose product is the dot product plus the wedge (both added Dec 8). Derived from axiom 1's three parts: in the join the four maps are only witnesses that each system has a home, so nothing from physics is needed. Reading the slices as physics (the −1 slice as a cell's mass) is the separate result *Number systems in physics* below, split off Dec 17, 2026; until then this heading said "the join is partly derived". Lean: `NumberJobs.move_complex`, `move_dual`, `move_split`, `plane_lift`, `split_in_join`, `complex_in_join`, `dual_in_join`, `quaternions_in_join`, `grassmann_in_join`, `biquaternions_in_join`, `vector_product`, `dot_part`, `wedge_part`, `vector_circ`. Page: [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
+
+- **Runs unchanged on matrices, number systems, tensors; every signature allowed** (C23 · checked). Page: 0.4.4.
+- **The half turn on quaternions** (0.4.4 · Lean): for a quaternion value whose lift squares to −1, two steps give −1 and four give 1, the sign pattern of a spin-½ half turn (`CircleOp.LawNonComm.*`); reading it as spin is our interpretation. Page: 0.4.4.
+- *Where it stops:* no grouped home holds the octonions (C116, in Limits). Doubling says why: a doubled level groups only if the level below commutes, so the octonions keep the lift and grouping two at a time and lose full grouping; the operation's Jordan form ends at the 3×3 octonion matrices (C124, C125, in Limits; page [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md)).
+
+### 2.4 Sets: the Cartesian product is the operation's cross term (C117 · Lean)
+
+A core result since Dec 4. Picking from A, from B or from both counts (1+a)(1+b) − 1 = a ∘₁ b, so |A × B| is dial 1 minus dial 0; dial k is k labelled kinds of "both", k(a ∘ₖ b) = (ka) ∘₁ (kb). Derived from axiom 1 alone. *Originally from* pointed sets and the smash product (Haskell's `These`, the category Par). Not included: unions of freely overlapping sets (not a function of the sizes; they need the overlap dial below) and infinite sets when they are counted (a ∘ₖ b = max(a, b)), both kept as bounds on the page. Lean: `SetsFromOperation.product_is_dial_gap`, `allTheseK_length`, `allTheseK_complete`, `allTheseK_nodup`, `CategoryTheory.allThese_length`. Page: [7.1.5.1](../topics/7__pure-math/7_1_5__category-theory/7_1_5_1__sets-from-operation/README.md).
+
+- **Power sets compose by the operation at dial 1** (C118 · Lean; a core result from Dec 4): the subsets of A ⊔ B are pairs of subsets, so the nonempty-subset counts give 2^(a+b) − 1 = (2^a − 1) ∘₁ (2^b − 1), and n single items compose to 2^n − 1, the nonempty corners of the n-cube. Derived from axiom 1 alone, at the same dial as the product (C117). *Originally from* the power set of a disjoint union (2^(a+b) = 2^a·2^b); first read through the operation on 7.5.1. Not included: Cantor's theorem (no set maps onto its power set) is not attempted. Lean: `SetsFromOperation.nonempty_subsets`, `ones_compose`, `Combinatorics.nonempty_subsets_lift`. Page: same.
+- **Unions inside a universe are negative dials** (no claim id yet · Lean): inside a universe of N cells, independent (product-shaped) sets have |X ∪ Y| = x ∘ y at dial −1/N, the intersection is the cross term xy/N alone, the symmetric difference is dial −2/N, and the wall −1/k is N, the whole universe (`SetsFromOperation.card_union_cyl`, `card_inter_cyl`, `card_symmDiff_cyl`, `slope_at_universe`). Derived from counting finite lists (axiom 1a) since Dec 22, 2026, with no Mathlib and no choice. Placed here in the Dec 4 sort. *Originally from* inclusion–exclusion for independent events; the dial reading is ours. Not included: unions of freely overlapping sets, which no rule on sizes gives (`union_not_of_sizes`). Page: 7.1.5.1.
+- **Every union is the operation at its overlap dial** (no claim id yet · Lean; placed Dec 5): a union sits on dial k exactly when |A ∩ B| + k·ab = 0 (`SetsFromOperation.AdditiveContent.size_union_on_dial_iff`), so for any two sets whose sizes are not zero, |A ∪ B| = a ∘ₖ b with k = −|A ∩ B|/(ab) (`size_union_overlap`). Disjoint sets sit at dial 0, nested sets at −1/b with the bigger set as the wall (`overlapDial_disjoint`, `overlapDial_nested`, `size_union_nested`), and in a universe of N the dial stays in Fréchet's window (`overlap_window`). The wall ab/|A ∩ B| is the size of the universe in which the two sets would look independent. *Originally from* inclusion–exclusion and Fréchet's bounds (1951); the dial reading is ours. Not included: three or more freely overlapping sets at one dial; when each pair sits on dial k, chaining gives the union exactly when the triple overlap is k²abc, as for independent sets (`size_union_three_on_dial_iff`, with the counterexample `three_way_miss`). Page: 7.1.5.1.
+- **Infinite sets, measured, unite at the universe's dial** (no claim id yet · Lean; placed Dec 5): for any size that adds over sets sharing no point, with the whole space of size N, independent sets have μ(A ∪ B) = μA ∘ₖ μB at k = −1/N (`SetsFromOperation.AdditiveContent.measure_union_indep`), −1 in a probability space, however many points the sets hold. Since Dec 22, 2026 this uses only that one adding rule, with no measure theory, limits or real numbers; the repeating patterns on the whole numbers are an infinite example (`periodic`, `evens_and_threes`). *Originally from* the measure of a union and independence in probability; the reading that measuring brings back the dial that counting loses is ours. Not included: infinite sets counted, where with choice a ∘ₖ b = max(a, b) and the dial drops out (`op_infinite`, in the Mathlib copy, since infinite cardinals use choice), kept as a bound; and adding infinitely many pieces at once (countable additivity). Page: 7.1.5.1.
+
+### 2.5 Fourier: waves turn the operation into a product (C109 · Lean; the integral form checked)
+
+The Fourier transform: waves turn the operation into a product, and its convolution into a product of transforms (a core result since Dec 3, because what is central to mathematics belongs in the core results). Derived from axiom 1 alone, through the lift: for any map φ that turns multiplying into multiplying, χ(a) = φ(1 + k·a) gives χ(a ∘ₖ b) = χ(a)·χ(b); against such a wave the transform of the operation's convolution is the product of the two transforms; sliding by a keeps the weighting da/(1 + k·a); and at k = 1 mod a prime the elements off the wall form one cycle (checked for 7 and 13). *Originally from* Fourier analysis on groups (Weil 1940) and the Mellin transform (Mellin 1896). In Lean for weighted points; the integral form, its reading as the Mellin transform on the log ruler and ordinary Fourier at k = 0 are checked numerically (core Lean has no integrals). Not included: reading the mod-p form as quantum amplitudes, which stays unproven (axioms 6 and 7, now core results 2.11 and 2.13 to 2.15). Lean: `FourierBridge.wave_op`, `transform_conv`, `transform_conv_wave`, `weight_kept`, `cycle_mod13`. Page: [7.2.11](../topics/7__pure-math/7_2_11__fourier-from-the-operation/README.md).
+
+### 2.12 The undo: the operation run backwards (C145 · Lean; from axiom 1, nothing new assumed)
+
+A core result since Dec 18, 2026. It adds no second operation: the undo and the difference are both made from ∘ₖ
+and its zero alone, so the theory is still built on one operation. The undo was in the author's first version of the
+theory, about two decades ago, where the best way to do it was hard to find: composing was deterministic, decomposing
+needed choices. This result says exactly where the choice is and where it is not.
+
+**Setting.** Any commutative semiring R (whole numbers, fractions, any number system the operation lives in) and any
+dial k ∈ R. An element a *carries an undo* when it comes with an element a⁻ and a proof that a ∘ₖ a⁻ = 0
+(`InvertibleOnDial k a`, with field `inverse`): the undo is something an element carries, not a formula, so nothing
+divides. The *difference* of a and a part b that carries an undo is a ⊖ₖ b = a ∘ₖ b⁻ (`differenceOnDial`).
+
+**Statement.** On every dial k:
+
+- **One undo, on both sides.** If a ∘ₖ b = 0 then b = a⁻, and a⁻ ∘ₖ a = 0
+  (`InvertibleOnDial.eq_inverse_of_comp_eq_zero`, `InvertibleOnDial.inverse_comp`); the undo of a⁻ is a, and the undo
+  of a ∘ₖ b is a⁻ ∘ₖ b⁻ (`InvertibleOnDial.symm`, `InvertibleOnDial.comp`).
+- **Removing a known part is deterministic.** For b that carries an undo, x ∘ₖ b = a holds exactly when x = a ⊖ₖ b
+  (`comp_differenceOnDial`, `eq_differenceOnDial_of_comp_eq`), and a ∘ₖ c = b ∘ₖ c gives a = b
+  (`InvertibleOnDial.cancel_right`).
+- **The wall has none.** The undo's slope is the reciprocal slope, (1 + k·a)(1 + k·a⁻) = 1
+  (`InvertibleOnDial.slope_mul_slope_inverse`), so where 1 + k·a = 0 no undo exists (`not_invertibleOnDial_at_wall`).
+
+*In plain words:* each element is a line y = (1 + k·a)x + a; its undo is the same line run backwards, its mirror
+across y = x. If you know one part of a composite, the rest is one answer. The only line with no way back is the flat
+one, the wall, which forgets x.
+
+- **On whole numbers** (corollary, core `Nat`): only 0 carries an undo, yet removing a known part is still
+  deterministic: x ∘ₖ b = a has a whole-number answer exactly when b ≤ a and 1 + k·b divides a − b, it is unique, and
+  it is x = (a − b)/(1 + k·b) (`eq_zero_of_invertibleOnDial_nat`, `exists_comp_eq_iff_nat`, `comp_right_cancel_nat`,
+  `eq_div_of_comp_eq_nat`).
+- **On fractions, off the wall** (corollary): a⁻ = −a/(1 + k·a) and a ⊖ₖ b = (a − b)/(1 + k·b)
+  (`inverse_ofSlopeNeZero_eq_div`, `differenceOnDial_ofSlopeNeZero_eq_div`); on any ring a reciprocal of the slope
+  gives the undo with no division (`InvertibleOnDial.ofSlopeInverse`). On dial 1 these are page 0.1's circle inverse
+  and circle subtraction, which are now this result's k = 1 case (`circInv_eq_inverse_on_dial_one`,
+  `msub_eq_difference_on_dial_one`).
+
+**Bounds kept.** Splitting a value with no part known is not determined by ∘ₖ: over fractions every value splits once
+for each x picked, as x ∘ₖ (a ⊖ₖ x). On whole numbers the split into parts that split no further is unique on dials 0,
+1 and 2 and fails from dial 3 up (110 = 2 ∘₄ 12 = 5 ∘₄ 5;
+`WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`, page 7.4.5). So the choice lives in one place, and
+the deterministic undo needs the part to be known; recording the parts when composing (the append-only log, 2.7)
+supplies it. *Originally from* the quasi-inverse of ring theory (the circle operation, Perlis 1942, Jacobson 1945)
+and the inverse of a formal group law; carried-as-data inverses are Mathlib's `Invertible`. Ours: one undo for every
+dial and number system carried as a field, and whole-number removal in the same closed form as the fractional one, in
+core Lean, free of choice and of real numbers. Page: [0.1.8](../topics/0__trunk/0_1_8__undo/README.md).
+
+The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](../lean-library/THEOREMS.md).
+
+## One job each: what holds up the math axioms and core results
+
+Since Dec 17, 2026 the math axioms are held to the same rule as the physics ones: each is single-responsibility,
+simple and composable. Several assumptions holding up one axiom is a sign that they should be split or derived, so the
+math axioms get the same count.
+
+**The picture.** Each box on the left should do one job, and each math core result on the right shows how many
+assumptions hold it up. Axiom 1's three parts hold up all five, as one chain whose links are easy to see, which the
+axiom rules allow. Green boxes are not assumptions: witnesses an existence proof writes out, or an input a theorem takes
+("for any map φ that..."). Orange boxes are facts cited or checked, not yet derived from the finite work. The grey boxes
+are physics: they hold up only *Number systems in physics* (C144), the reading of 2.3 split off Dec 17, 2026 (dotted
+arrow), not 2.3 itself. The
+same audit for the physics axioms (2b, 2c, 6, 7b, 7c) and their named assumptions is on
+[PHYSICS-WITHOUT-TUNING.md](PHYSICS-WITHOUT-TUNING.md#one-job-each-every-physics-axiom-and-named-assumption);
+axioms 3 and 7a are counted in the [axiom review of Dec 18, 2026](axiom-review/README.md), which checks every axiom
+against these rules and proposes splits (none made).
+
+![Math axioms and pieces on the left, one job each, with lines to the five math core results they hold up, each with
+its count; grey physics pieces hold up only the reading of number systems in physics, which leans on 2.3](axioms/one_job_each_math.png)
+
+**The pieces.**
+
+| Piece | Kind | One job? | What it could become, and what that would take |
+|---|---|---|---|
+| 1a collections | axiom | yes | Every later "finitely many" is this axiom at work. |
+| 1b side picks | axiom | yes | One from the first or one from the second, giving a + b. Reworded Dec 17: it used to name the one-from-each pick too, so 1c had to qualify it ("k = 0 is no pairing at all"). Now each part gives one term, as the Lean count already did (`TheseK`: two side constructors and one tagged pair). |
+| 1c pair picks | axiom | yes | One from each, in one of k kinds, giving k·a·b; k = 0 needs no clause. |
+| the join's four maps (2.3) | witnesses | not an assumption | Four 4×4 maps on fractions written out to show the systems sit inside one home. An existence proof writes its witnesses by hand; they are built from fractions, so from axiom 1. |
+| a map that keeps products (2.5) | theorem input | not an assumption | The Fourier theorems hold "for any φ with φ(x·y) = φ(x)·φ(y)", so nothing about the world is assumed. |
+| sizes that add (2.4) | theorem input | not an assumption | The union corollaries hold "for any size that adds over sets sharing no point" (`AdditiveContent`), so nothing about the world is assumed; counting finite lists (axiom 1a) is proved to be one. Before Dec 22, 2026 they rested on Mathlib's finite sets and measures. |
+| real integrals and complex powers (2.5) | checked numerically | no, two | The integral form of the transform and the wave m^(iω/k). Both are limits of the weighted-point form, which is proved; they stay checked limits. |
+| a full cycle for every prime (2.5) | cited (primitive roots) | yes | Lean checks p = 7 and 13. The general fact could come from whole-number work: a degree-d rule has at most d roots mod p, plus counting how often each cycle length occurs. That would make the mod-p cycle derived for every prime at once. |
+
+**The results and what holds them up.**
+
+| Result | Under it | What a split or derivation would take |
+|---|---|---|
+| 2.1 the lift (C01, C02) | 3: axioms 1a, 1b, 1c | Nothing to cut: the count *is* the chain. Since the Dec 17 rewording, 1b alone gives dial 0 (adding) and 1c adds the cross term. |
+| 2.2 lines y = mx + b (C05, C06) | 3: the same chain | Nothing to cut: the line is a reading of an element, not an assumption. The order-free theorems below it (C88, C96) are if-then statements, so their conditions are inputs, not assumptions. |
+| 2.3 number systems (C115) | 3: axioms 1a to 1c, through `plane_lift` | Done Dec 17. The claims table used to list 8: axiom 6, now core result 2.11, the "hand-written join" and three physics results (speeds C10, jets C33, the light wall C114) as well. The Lean file uses none of them, so the math result is now derived, and those five hold up the separate reading *Number systems in physics* (C144), which imports 2.3 in Lean. |
+| 2.4 sets (C117, C118) | 3: the same chain (C117 compares dial 1 with dial 0, so it uses 1c) | The heading needs nothing more. Its Mathlib corollaries add the library (above); moving the two finite ones into core Lean would bring them to 3 as well. |
+| 2.5 Fourier (C109) | 3 plus one theorem input for the proved form; the integral form and the mod-p cycle add three cited or checked pieces | Primitive roots from whole-number work would remove one piece. The integral form stays a checked limit. |
+| 2.12 the undo (C145) | 3: axioms 1a to 1c, through ∘ₖ and its zero only | Nothing to cut: the undo is defined by the operation, not added to it. Its whole-number split bound quotes page 7.4.5, proved there. |
+
+So the math side is in better shape than the physics side: every heading stands on axiom 1's one chain, and what sits
+above three is either a library (Mathlib), a limit to continuous numbers, or a record that lists more than the proof
+uses. The number-systems split (8 listed to 3, done Dec 17) was the biggest cut; next come moving the finite Mathlib
+corollaries into core Lean, then primitive roots.
+
+**Axiom rewordings, made Dec 17, 2026.** Neither changes what follows from the axioms; each
+takes a repeated or qualified word out.
+
+1. **Axiom 1b and 1c, one term each.** 1b: *a combined pick takes one from the first collection or one from the
+   second.* 1c: *a combined pick may also take one from each, in one of k kinds.* Together they still count
+   a + b + k·a·b with no repeats, and 1b alone is plain adding.
+
+## Limits: where the theory stops
+
+Results that mark what the axioms can't do, however they are used (a section kept next to the core
+results since Dec 3, 2026). Section 6 keeps the models built on top of the axioms that
+were tried and failed; this section is for the edges of the axioms themselves. It has no number so that the section
+numbers other pages cite stay put. Nothing here is a core result; each row keeps its own label.
+
+| What | Claim | Evidence | Page |
+|---|---|---|---|
+| The operation cannot braid three strands | C67 | checked numerically | see CLAIMS.md |
+| The operation halves the power set by joining, never by iteration | C20 | proved in Lean | see CLAIMS.md |
+| No grouped home holds the octonions: the operation fails to group on them, so no faithful map into anything associative keeps it; the number-system workflow stops at the quaternions, biquaternions and Grassmann | C116 | proved in Lean | [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md) |
+| Doubling pays one property per step: a doubled level groups only if the level below commutes, so the octonions keep the lift, sizes multiplying and grouping two at a time but not full grouping; sedenions lose two at a time, and their zero divisors compose onto the wall at its real level −1/k. Octonions would enter as cell values only if axiom 7 asked meetings of two to group (a decision left to the maintainer) | C124 | proved in Lean | [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md) |
+| The operation made symmetric is the Jordan product through the lift; its 3×3 Hermitian home works up to the octonions (the Albert algebra) and fails for sedenions and for 4×4 octonion matrices | C125 | the lift and octonion identity in Lean; the matrix tables checked | [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md) |
+
+## Taken from outside, used by no core result
+
+Pages that cite "section 4" for this item mean this paragraph; it sat there until Dec 25, 2026.
+
+- **The Riemann hypothesis, treated as proved** (Dec 2, 2026: dropped as a goal and treated as proved; the
+  findings may still be useful, but not as leads on the Riemann hypothesis). A result taken from
+  outside the theory, not a piece of the model, so not a forced fit, and no core result uses it. It is treated as proved
+  by choice for this work. The proof as reported: *The Alpöge–Claude proof of the Riemann hypothesis explained for the
+  Riemann zeta function*, working draft, 21 November 2026,
+  https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf (by its own account unfinished: its key
+  inequality (M) is quoted from a Lean development, not proved in the draft). Its method stands one formal-group rung
+  above the operation and doesn't run on it ([6.1.1.30](../topics/6__big-problems/6_1_1__riemann/6_1_1_30__reported-proof-method/README.md)). The Riemann pages (6.1 and 6.1.2) keep every finding, read as results about ζ's zeros and the tools
+  around them (heat flow, Lee–Yang, Mayer's operator), not as leads toward the hypothesis. *Might come from:* nothing
+  to derive.
+
+# Part II. Causal Composition: the physics built on Root Composition
+
+This part assumes more than Part I does: the axioms below are about nature, not about numbers. It may use anything in
+Part I. The axioms are numbered in one run with Part I's axiom 1, so there is no axiom 1 here.
+
+## 1. The physics axioms
 
 **Axioms 2 and 3, local frames that tend to agree: six single-purpose parts** (split Dec 14, 2026, axiom 3 split
 in two Dec 18, 2026 and in three Dec 19, 2026; accepted Dec 15, 2026, after review on a branch). Every axiom is to be single-responsibility and
@@ -399,18 +642,9 @@ values together with the tick; that is now the core results above (C119, C121), 
   (mod 5 a polynomial impostor survives), and no log (a log lets the tear back in); and it fails for infinite cells
   ([3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md), C108;
   [4.4.29.32.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md)).
-- **Assumptions:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Finitely many points (a collection, axiom 1a), each with neighbours (axiom 2a); each has its own clock
+- **Assumptions of the physics:** finitely many points (a collection, axiom 1a), each with neighbours (axiom 2a); each has its own clock
   and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3). Turns as multiplications (from 2b), a pull as a meeting with the neighbours (from 2b, 3a and 1b; axiom 6 until Dec 18, 2026), a frame's tick as one of them (from 2b, 2c and that pull; axiom 5 folded in Dec 4) and a meeting's record as a value of the same kind (from axiom 1, with a meeting defined as the operation on the two cells and 2b picking that build; axiom 7a until Dec 18, 2026) meetings grouping and turning with their cells (from that meeting; axiom 7b until Dec 18, 2026), meetings losing nothing (from that meeting; axiom 7c until Dec 18, 2026) and two cells as a product (from 2b, that record, its grouping and losing nothing; three or more cells checked by numbers) follow. Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
   shared clock.
-- **Levels it runs on once they are built** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
-  numbers as their limit), complex numbers, **quaternions**, matrices and tensors. On quaternions and matrices order matters, by exactly
-  k·(ab − ba). When a value's lift squares to −1 (quaternion and 2×2 levels), two steps give −1 and four give 1, the sign pattern of a spin-½ half turn; reading it as spin is our interpretation. Octonions keep only grouping two at a
-  time, because the quaternions under them don't commute; sedenions lose that too (C124). *Noted Dec 1:* the quaternion level was already in the axioms,
-  so anything built from quaternions follows from the axioms as it stands.
-- **Lean:** Base (`CircleOp.circK`) proves the core over commuting numbers. `CircleOp.LawNonComm` proves the same
-  core where order matters (any ring, the dial a plain number): `lift`, `assoc`, `zero_circ`, `circ_zero`,
-  `order_gap`, `half_turn`, `full_turn_home`, and on actual quaternions `quat_half_turn`, `quat_full_turn`,
-  `quat_order_matters`.
 
 ## Under review: proposed axioms, not adopted
 
@@ -477,60 +711,10 @@ listed here so that every proposal under review is on one page.
   which is round 25's open question (what holds a wall together). Rounds 79 and 80, and round 78's cell-shape result
   through them, rest on it.
 
-## 2. Core results: the story from the axioms up
+## 2. Core results of the physics
 
-Each numbered heading below is a **core result**: something many other results build on, or a piece of mathematics or
-physics rebuilt from the axioms in a new way. Quicker follow-ons sit under it as **corollaries**, each under the core
-result it leans on (Dec 4, 2026). The sort aims to tell the story clearly. The headings run from the lowest, most central result up: first the operation itself (2.1, 2.2), then the
-mathematics it rebuilds (2.3 to 2.5), then the physics (2.6 to 2.11; 2.11, added later, sits under 2.8 to 2.10 in the story, since 2.9 and 2.10's corollary rest on it). 2.12, the undo, was added last and belongs with 2.1 and 2.2 in the story: it is the operation itself, run backwards. A corollary is as much in the theory as a
-heading; it just isn't one of the load-bearing steps. Every item keeps its claim id and says how it stands: **Lean**
-(proved in Lean) or **checked** (checked numerically only). "Lean" means the item's ingredients are proved in Lean;
-the step from the axioms to the item is argued on its page, and is not yet one Lean theorem of the form "axioms imply
-result" (a Dec 8, 2026 review asked that this be said plainly). Until Dec 4, 2026 this section held the Lean results and
-section 3 the numerical ones; the sort is logged in [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md).
-
-### 2.1 The lift: the operation is multiplication in disguise (C01, C02 · Lean)
-
-The operation has identity 0 and is commutative and associative over commuting values (`CircleOp.circK_comm`, `circK_assoc`, `circK_zero`), and the lift 1 + k·a turns it into plain multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b) (`CircleOp.circK_lift`). Nearly everything below goes through the lift. Page: [0.1](../topics/0__trunk/).
-
-- **One curved dial and one flat one, up to scale, wherever k can be divided by** (C03 · Lean): `circK_weight_zero`, `circK_scale`. Page: 0.1. Over whole numbers the rescaling can't be undone and the dials differ: splitting is unique only on dials 0, 1 and 2 (`WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`, page [7.4.5](../topics/7__pure-math/7_4_5__whole-number-dial/README.md)).
-- **The wall −1/k absorbs everything** (C04 · Lean): `circK_wall`, `no_circInv_at_wall`. Page: 0.1. Heading 2.6 reads the wall as light speed.
-- **Strains compose by the operation (stretch ratios multiply)** (4.4.29.16 · Lean): `Springs.stretches_compose`. Page: 4.4.29.16.
-- **The jet: rates on one step combine by the operation** (C33 · Lean): `JetSolver.sample_hom`. Page: 7.2.9.
-- **Feynman's path weight is the operation at k = i** (C61 · checked). Page: 4.4.28.
-- **Stam's graphics fluid is Navier–Stokes with a grain** (C48 · checked). Page: 6.2.9.
-
-### 2.2 Elements are lines y = mx + b, and order matters (C05, C06 · Lean)
-
-**Order is a choice** (Dec 8, 2026). Elements with one centre (one dial, all holding −1/k fixed) commute; elements with different centres compose in an order that matters. Both are settings of the same operation, not two theories. This is framing only: no axiom or core result changed.
-
-The element a on dial k is the line y = mx + b with slope m = 1 + k·a and intercept b = a, and lines on different dials compose with an order gap (`SlopeIntercept.lawMap_comp`, `order_gap_dials`; page [0.7](../topics/0__trunk/0_7__slope-intercept/)). The core runs unchanged where order matters (`CircleOp.LawNonComm.*`; page [0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md)). Order matters in the theory: the two order-free corollaries below describe a nice, known slice, the one-number families; they don't end the theory there, and the core where order matters is as central as they are. Quantum mechanics rests on order mattering (Dec 2): measuring position then momentum is not the same as the reverse, so the ordered compositions are where the theory has to carry quantum behaviour.
-
-- **The order-free slice of straight-line maps is the operation** (C88 · Lean; a core result from Dec 2): if every element a acts as a line y = m·x + a and a then x always equals x then a, the slope is 1 + k·a, so the rule is a + b + k·ab and every element holds −1/k fixed. Order-free is a nice, known slice of the theory, not all of it: full straight-line maps, each with its own slope and offset, compose in an order that matters, and they stay central (the core where order matters, heading 2.2; mixed dials; quaternions; frames). Lean: `StraightLines.straight_comm_forces_slope`, `straight_comm_is_operation`. Page: [6.1.1.30.1](../topics/6__big-problems/6_1_1__riemann/6_1_1_30__reported-proof-method/6_1_1_30_1__level-two-dial/README.md).
-- **Why that slice is order-free: one wall forces the operation** (C96 · Lean; a core result from Dec 2): over any numbers you can divide, if chaining two one-number elements y = m(a)·x + a gives another element's line, 0 does nothing and at most one element has slope 0, then the slope is 1 + k·a; order-freeness comes out instead of going in. It covers only families where each element is one number; once elements need more (their own slope and offset, mixed dials, matrices), order matters and stays in the theory. Lean: `OneWall.one_wall_forces_slope`, `one_wall_commutes`, `fixed_point_is_wall`. Page: [6.1.1.30.1.1](../topics/6__big-problems/6_1_1__riemann/6_1_1_30__reported-proof-method/6_1_1_30_1__level-two-dial/6_1_1_30_1_1__one-wall/README.md).
-
-### 2.3 The problem's moves pick the number system (C115 · Lean; derived)
-
-The problem's moves pick the number system, and one built home holds them all (a core result since Dec 4: number systems are central to the theory). A move with u² = p·u + q puts the operation in the complex plane if p² + 4q < 0, the dual plane if it is 0, the split plane if it is the square of a non-zero fraction, and a field with no wall (ℚ(√Δ), Δ = p² + 4q) if it is positive but not a square; over the reals the last two merge into the split plane, its wall reached only as a limit (reworded Dec 13; C127, `NumberRecipe.wall_iff`, `root2_no_wall`, `pell_gap`, page [0.4.4.3](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md)); the built four-part join holds split, complex, dual and the quaternions as slices along one move each, and the Grassmann numbers as two anticommuting rays that each square to zero (added Dec 4). The biquaternions sit there too, as the quaternions with space's central quarter turn, and so do vectors, whose product is the dot product plus the wedge (both added Dec 8). Derived from axiom 1's three parts: in the join the four maps are only witnesses that each system has a home, so nothing from physics is needed. Reading the slices as physics (the −1 slice as a cell's mass) is the separate result *Number systems in physics* below, split off Dec 17, 2026; until then this heading said "the join is partly derived". Lean: `NumberJobs.move_complex`, `move_dual`, `move_split`, `plane_lift`, `split_in_join`, `complex_in_join`, `dual_in_join`, `quaternions_in_join`, `grassmann_in_join`, `biquaternions_in_join`, `vector_product`, `dot_part`, `wedge_part`, `vector_circ`. Page: [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
-
-- **Number systems in physics** (C144 · a position: the algebra in Lean, the reading not proved; rests on axiom 6, now core result 2.11). The join's slices read as physics: the −1 slice as a cell's mass turn, the +1 slices as speed flips, their square-zero sum as a light ray. The wave rule G = a·s1 + b·s2 + c·s3 + m·mt done twice is a² + b² + c² − m² (Klein–Gordon with a mass gap), and in Lean its −m² is this heading's −1 slice: `LeaningHelix.Zigzag.space_wave` is proved from `NumberJobs.complex_in_join` in `Lean_4_4_20_1__MassReading.lean`, which imports 0.4.4.1, so the physics side depends on the math side, as physics work should (a rule since Dec 17). Its five physics supports, none needed by C115: axiom 6, now core result 2.11, the hand-written join of 4.4.20.1 (findings 15 to 19), velocity addition (C10), jet steps (C33) and the wall as light speed (C114). Standard terms: Dyson's threefold way (1962) for quantum theory over the real, complex or quaternion numbers; local tomography (Hardy and Wootters 2012) for the step that rules out real numbers (2.9). Name chosen Dec 17. Page: [4.4.20.1](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md).
-- **Runs unchanged on matrices, number systems, tensors; every signature allowed** (C23 · checked). Page: 0.4.4.
-- **The half turn on quaternions** (0.4.4 · Lean): for a quaternion value whose lift squares to −1, two steps give −1 and four give 1, the sign pattern of a spin-½ half turn (`CircleOp.LawNonComm.*`); reading it as spin is our interpretation. Page: 0.4.4.
-- **Penrose's spin-network chances, with the lift supplying the 2j+1 weights** (C44 · checked; the coefficients are the standard Racah ones). Page: 4.5.5.
-- *Where it stops:* no grouped home holds the octonions (C116, in Limits). Doubling says why: a doubled level groups only if the level below commutes, so the octonions keep the lift and grouping two at a time and lose full grouping; the operation's Jordan form ends at the 3×3 octonion matrices (C124, C125, in Limits; page [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md)).
-
-### 2.4 Sets: the Cartesian product is the operation's cross term (C117 · Lean)
-
-A core result since Dec 4. Picking from A, from B or from both counts (1+a)(1+b) − 1 = a ∘₁ b, so |A × B| is dial 1 minus dial 0; dial k is k labelled kinds of "both", k(a ∘ₖ b) = (ka) ∘₁ (kb). Derived from axiom 1 alone. *Originally from* pointed sets and the smash product (Haskell's `These`, the category Par). Not included: unions of freely overlapping sets (not a function of the sizes; they need the overlap dial below) and infinite sets when they are counted (a ∘ₖ b = max(a, b)), both kept as bounds on the page. Lean: `SetsFromOperation.product_is_dial_gap`, `allTheseK_length`, `allTheseK_complete`, `allTheseK_nodup`, `CategoryTheory.allThese_length`. Page: [7.1.5.1](../topics/7__pure-math/7_1_5__category-theory/7_1_5_1__sets-from-operation/README.md).
-
-- **Power sets compose by the operation at dial 1** (C118 · Lean; a core result from Dec 4): the subsets of A ⊔ B are pairs of subsets, so the nonempty-subset counts give 2^(a+b) − 1 = (2^a − 1) ∘₁ (2^b − 1), and n single items compose to 2^n − 1, the nonempty corners of the n-cube. Derived from axiom 1 alone, at the same dial as the product (C117). *Originally from* the power set of a disjoint union (2^(a+b) = 2^a·2^b); first read through the operation on 7.5.1. Not included: Cantor's theorem (no set maps onto its power set) is not attempted. Lean: `SetsFromOperation.nonempty_subsets`, `ones_compose`, `Combinatorics.nonempty_subsets_lift`. Page: same.
-- **Unions inside a universe are negative dials** (no claim id yet · Lean): inside a universe of N cells, independent (product-shaped) sets have |X ∪ Y| = x ∘ y at dial −1/N, the intersection is the cross term xy/N alone, the symmetric difference is dial −2/N, and the wall −1/k is N, the whole universe (`SetsFromOperation.card_union_cyl`, `card_inter_cyl`, `card_symmDiff_cyl`, `slope_at_universe`). Derived from counting finite lists (axiom 1a) since Dec 22, 2026, with no Mathlib and no choice. Placed here in the Dec 4 sort. *Originally from* inclusion–exclusion for independent events; the dial reading is ours. Not included: unions of freely overlapping sets, which no rule on sizes gives (`union_not_of_sizes`). Page: 7.1.5.1.
-- **Every union is the operation at its overlap dial** (no claim id yet · Lean; placed Dec 5): a union sits on dial k exactly when |A ∩ B| + k·ab = 0 (`SetsFromOperation.AdditiveContent.size_union_on_dial_iff`), so for any two sets whose sizes are not zero, |A ∪ B| = a ∘ₖ b with k = −|A ∩ B|/(ab) (`size_union_overlap`). Disjoint sets sit at dial 0, nested sets at −1/b with the bigger set as the wall (`overlapDial_disjoint`, `overlapDial_nested`, `size_union_nested`), and in a universe of N the dial stays in Fréchet's window (`overlap_window`). The wall ab/|A ∩ B| is the size of the universe in which the two sets would look independent. *Originally from* inclusion–exclusion and Fréchet's bounds (1951); the dial reading is ours. Not included: three or more freely overlapping sets at one dial; when each pair sits on dial k, chaining gives the union exactly when the triple overlap is k²abc, as for independent sets (`size_union_three_on_dial_iff`, with the counterexample `three_way_miss`). Page: 7.1.5.1.
-- **Infinite sets, measured, unite at the universe's dial** (no claim id yet · Lean; placed Dec 5): for any size that adds over sets sharing no point, with the whole space of size N, independent sets have μ(A ∪ B) = μA ∘ₖ μB at k = −1/N (`SetsFromOperation.AdditiveContent.measure_union_indep`), −1 in a probability space, however many points the sets hold. Since Dec 22, 2026 this uses only that one adding rule, with no measure theory, limits or real numbers; the repeating patterns on the whole numbers are an infinite example (`periodic`, `evens_and_threes`). *Originally from* the measure of a union and independence in probability; the reading that measuring brings back the dial that counting loses is ours. Not included: infinite sets counted, where with choice a ∘ₖ b = max(a, b) and the dial drops out (`op_infinite`, in the Mathlib copy, since infinite cardinals use choice), kept as a bound; and adding infinitely many pieces at once (countable additivity). Page: 7.1.5.1.
-
-### 2.5 Fourier: waves turn the operation into a product (C109 · Lean; the integral form checked)
-
-The Fourier transform: waves turn the operation into a product, and its convolution into a product of transforms (a core result since Dec 3, because what is central to mathematics belongs in the core results). Derived from axiom 1 alone, through the lift: for any map φ that turns multiplying into multiplying, χ(a) = φ(1 + k·a) gives χ(a ∘ₖ b) = χ(a)·χ(b); against such a wave the transform of the operation's convolution is the product of the two transforms; sliding by a keeps the weighting da/(1 + k·a); and at k = 1 mod a prime the elements off the wall form one cycle (checked for 7 and 13). *Originally from* Fourier analysis on groups (Weil 1940) and the Mellin transform (Mellin 1896). In Lean for weighted points; the integral form, its reading as the Mellin transform on the log ruler and ordinary Fourier at k = 0 are checked numerically (core Lean has no integrals). Not included: reading the mod-p form as quantum amplitudes, which stays unproven (axioms 6 and 7, now core results 2.11 and 2.13 to 2.15). Lean: `FourierBridge.wave_op`, `transform_conv`, `transform_conv_wave`, `weight_kept`, `cycle_mod13`. Page: [7.2.11](../topics/7__pure-math/7_2_11__fourier-from-the-operation/README.md).
+The rest of the story told in Part I's section 2, with the same marks: **Lean** (proved in Lean) or **checked** (checked
+numerically only). Each heading keeps its number.
 
 ### 2.6 Speeds compose by the operation, and its wall is light speed (C10, C114, C122 · Lean)
 
@@ -617,53 +801,6 @@ updates signalling (Gisin 1990, Polchinski 1991) and steering (Schrödinger 1935
 ours the derivation from own zero and locality, in core Lean, free of choice. Corollaries that rest on it: a frame's
 tick as a turn (C121, section 1), complex values (2.9) and entanglement's threads (C98, under 2.10). Page:
 [4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md).
-
-### 2.12 The undo: the operation run backwards (C145 · Lean; from axiom 1, nothing new assumed)
-
-A core result since Dec 18, 2026. It adds no second operation: the undo and the difference are both made from ∘ₖ
-and its zero alone, so the theory is still built on one operation. The undo was in the author's first version of the
-theory, about two decades ago, where the best way to do it was hard to find: composing was deterministic, decomposing
-needed choices. This result says exactly where the choice is and where it is not.
-
-**Setting.** Any commutative semiring R (whole numbers, fractions, any number system the operation lives in) and any
-dial k ∈ R. An element a *carries an undo* when it comes with an element a⁻ and a proof that a ∘ₖ a⁻ = 0
-(`InvertibleOnDial k a`, with field `inverse`): the undo is something an element carries, not a formula, so nothing
-divides. The *difference* of a and a part b that carries an undo is a ⊖ₖ b = a ∘ₖ b⁻ (`differenceOnDial`).
-
-**Statement.** On every dial k:
-
-- **One undo, on both sides.** If a ∘ₖ b = 0 then b = a⁻, and a⁻ ∘ₖ a = 0
-  (`InvertibleOnDial.eq_inverse_of_comp_eq_zero`, `InvertibleOnDial.inverse_comp`); the undo of a⁻ is a, and the undo
-  of a ∘ₖ b is a⁻ ∘ₖ b⁻ (`InvertibleOnDial.symm`, `InvertibleOnDial.comp`).
-- **Removing a known part is deterministic.** For b that carries an undo, x ∘ₖ b = a holds exactly when x = a ⊖ₖ b
-  (`comp_differenceOnDial`, `eq_differenceOnDial_of_comp_eq`), and a ∘ₖ c = b ∘ₖ c gives a = b
-  (`InvertibleOnDial.cancel_right`).
-- **The wall has none.** The undo's slope is the reciprocal slope, (1 + k·a)(1 + k·a⁻) = 1
-  (`InvertibleOnDial.slope_mul_slope_inverse`), so where 1 + k·a = 0 no undo exists (`not_invertibleOnDial_at_wall`).
-
-*In plain words:* each element is a line y = (1 + k·a)x + a; its undo is the same line run backwards, its mirror
-across y = x. If you know one part of a composite, the rest is one answer. The only line with no way back is the flat
-one, the wall, which forgets x.
-
-- **On whole numbers** (corollary, core `Nat`): only 0 carries an undo, yet removing a known part is still
-  deterministic: x ∘ₖ b = a has a whole-number answer exactly when b ≤ a and 1 + k·b divides a − b, it is unique, and
-  it is x = (a − b)/(1 + k·b) (`eq_zero_of_invertibleOnDial_nat`, `exists_comp_eq_iff_nat`, `comp_right_cancel_nat`,
-  `eq_div_of_comp_eq_nat`).
-- **On fractions, off the wall** (corollary): a⁻ = −a/(1 + k·a) and a ⊖ₖ b = (a − b)/(1 + k·b)
-  (`inverse_ofSlopeNeZero_eq_div`, `differenceOnDial_ofSlopeNeZero_eq_div`); on any ring a reciprocal of the slope
-  gives the undo with no division (`InvertibleOnDial.ofSlopeInverse`). On dial 1 these are page 0.1's circle inverse
-  and circle subtraction, which are now this result's k = 1 case (`circInv_eq_inverse_on_dial_one`,
-  `msub_eq_difference_on_dial_one`).
-
-**Bounds kept.** Splitting a value with no part known is not determined by ∘ₖ: over fractions every value splits once
-for each x picked, as x ∘ₖ (a ⊖ₖ x). On whole numbers the split into parts that split no further is unique on dials 0,
-1 and 2 and fails from dial 3 up (110 = 2 ∘₄ 12 = 5 ∘₄ 5;
-`WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`, page 7.4.5). So the choice lives in one place, and
-the deterministic undo needs the part to be known; recording the parts when composing (the append-only log, 2.7)
-supplies it. *Originally from* the quasi-inverse of ring theory (the circle operation, Perlis 1942, Jacobson 1945)
-and the inverse of a formal group law; carried-as-data inverses are Mathlib's `Invertible`. Ours: one undo for every
-dial and number system carried as a field, and whole-number removal in the same closed form as the fractional one, in
-core Lean, free of choice and of real numbers. Page: [0.1.8](../topics/0__trunk/0_1_8__undo/README.md).
 
 ### 2.13 Records are values: a meeting is the operation (C146 · Lean; from axiom 1, with 2b picking the build)
 
@@ -801,93 +938,51 @@ absorbing element −1/k of (R, ∘ₖ); ours: the reading of 7c as a property o
 a pair from its flip, in core Lean, free of choice and of real numbers. Page:
 [4.4.29.32.1.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), round 15.
 
-The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](../lean-library/THEOREMS.md).
+### Physics corollaries of the math core results
 
-## One job each: what holds up the math axioms and core results
+Each reads a heading of Part I as physics, so it sits here and not under that heading.
 
-Since Dec 17, 2026 the math axioms are held to the same rule as the physics ones: each is single-responsibility,
-simple and composable. Several assumptions holding up one axiom is a sign that they should be split or derived, so the
-math axioms get the same count.
+Under 2.1:
 
-**The picture.** Each box on the left should do one job, and each math core result on the right shows how many
-assumptions hold it up. Axiom 1's three parts hold up all five, as one chain whose links are easy to see, which the
-axiom rules allow. Green boxes are not assumptions: witnesses an existence proof writes out, or an input a theorem takes
-("for any map φ that..."). Orange boxes are facts cited or checked, not yet derived from the finite work. The grey boxes
-are physics: they hold up only *Number systems in physics* (C144), the reading of 2.3 split off Dec 17, 2026 (dotted
-arrow), not 2.3 itself. The
-same audit for the physics axioms (2b, 2c, 6, 7b, 7c) and their named assumptions is on
-[PHYSICS-WITHOUT-TUNING.md](PHYSICS-WITHOUT-TUNING.md#one-job-each-every-physics-axiom-and-named-assumption);
-axioms 3 and 7a are counted in the [axiom review of Dec 18, 2026](axiom-review/README.md), which checks every axiom
-against these rules and proposes splits (none made).
+- **Strains compose by the operation (stretch ratios multiply)** (4.4.29.16 · Lean): `Springs.stretches_compose`. Page: 4.4.29.16.
+- **Feynman's path weight is the operation at k = i** (C61 · checked). Page: 4.4.28.
 
-![Math axioms and pieces on the left, one job each, with lines to the five math core results they hold up, each with
-its count; grey physics pieces hold up only the reading of number systems in physics, which leans on 2.3](axioms/one_job_each_math.png)
+Under 2.3:
 
-**The pieces.**
+- **Number systems in physics** (C144 · a position: the algebra in Lean, the reading not proved; rests on axiom 6, now core result 2.11). The join's slices read as physics: the −1 slice as a cell's mass turn, the +1 slices as speed flips, their square-zero sum as a light ray. The wave rule G = a·s1 + b·s2 + c·s3 + m·mt done twice is a² + b² + c² − m² (Klein–Gordon with a mass gap), and in Lean its −m² is this heading's −1 slice: `LeaningHelix.Zigzag.space_wave` is proved from `NumberJobs.complex_in_join` in `Lean_4_4_20_1__MassReading.lean`, which imports 0.4.4.1, so the physics side depends on the math side, as physics work should (a rule since Dec 17). Its five physics supports, none needed by C115: axiom 6, now core result 2.11, the hand-written join of 4.4.20.1 (findings 15 to 19), velocity addition (C10), jet steps (C33) and the wall as light speed (C114). Standard terms: Dyson's threefold way (1962) for quantum theory over the real, complex or quaternion numbers; local tomography (Hardy and Wootters 2012) for the step that rules out real numbers (2.9). Name chosen Dec 17. Page: [4.4.20.1](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md).
+- **Penrose's spin-network chances, with the lift supplying the 2j+1 weights** (C44 · checked; the coefficients are the standard Racah ones). Page: 4.5.5.
+
+## One job each: the physics axioms in the same audit
+
+The rows of [Part I's audit](#one-job-each-what-holds-up-the-math-axioms-and-core-results) that are about physics axioms.
 
 | Piece | Kind | One job? | What it could become, and what that would take |
 |---|---|---|---|
-| 1a collections | axiom | yes | Every later "finitely many" is this axiom at work. |
-| 1b side picks | axiom | yes | One from the first or one from the second, giving a + b. Reworded Dec 17: it used to name the one-from-each pick too, so 1c had to qualify it ("k = 0 is no pairing at all"). Now each part gives one term, as the Lean count already did (`TheseK`: two side constructors and one tagged pair). |
-| 1c pair picks | axiom | yes | One from each, in one of k kinds, giving k·a·b; k = 0 needs no clause. |
 | 3a locality | axiom | yes | Split out of axiom 3 Dec 18, 2026; the proof of 2.11 (axiom 6 until Dec 18) uses it. |
 | 3b agreement | axiom | yes | Since Dec 19, 2026: says only that neighbours pull (a strength that is not zero); the direction moved to 3c. |
 | 3c a floor | axiom | yes | New Dec 19, 2026: the kept quantity has a least value (the leapfrog stability bound read as an axiom). Gives the pull's direction and bounds its strength: at most 1 per link on a line, 1/3 in three directions (rounds 16 and 19 of 4.4.29.32.1.4); bounds the sign of the field's own pair energy (4.4.29.18, third pass). Open: what picks the strength; whether massive matter is made of the field's pairs; deriving the floor itself. |
 | 2a points and neighbours | axiom | yes | Reworded Dec 17: "finitely many" repeated 1a and was taken out; the points are finite because they are a collection (1a). |
-| the join's four maps (2.3) | witnesses | not an assumption | Four 4×4 maps on fractions written out to show the systems sit inside one home. An existence proof writes its witnesses by hand; they are built from fractions, so from axiom 1. |
-| a map that keeps products (2.5) | theorem input | not an assumption | The Fourier theorems hold "for any φ with φ(x·y) = φ(x)·φ(y)", so nothing about the world is assumed. |
-| sizes that add (2.4) | theorem input | not an assumption | The union corollaries hold "for any size that adds over sets sharing no point" (`AdditiveContent`), so nothing about the world is assumed; counting finite lists (axiom 1a) is proved to be one. Before Dec 22, 2026 they rested on Mathlib's finite sets and measures. |
-| real integrals and complex powers (2.5) | checked numerically | no, two | The integral form of the transform and the wave m^(iω/k). Both are limits of the weighted-point form, which is proved; they stay checked limits. |
-| a full cycle for every prime (2.5) | cited (primitive roots) | yes | Lean checks p = 7 and 13. The general fact could come from whole-number work: a degree-d rule has at most d roots mod p, plus counting how often each cycle length occurs. That would make the mod-p cycle derived for every prime at once. |
 
-**The results and what holds them up.**
+The second of the axiom rewordings made Dec 17, 2026:
 
-| Result | Under it | What a split or derivation would take |
-|---|---|---|
-| 2.1 the lift (C01, C02) | 3: axioms 1a, 1b, 1c | Nothing to cut: the count *is* the chain. Since the Dec 17 rewording, 1b alone gives dial 0 (adding) and 1c adds the cross term. |
-| 2.2 lines y = mx + b (C05, C06) | 3: the same chain | Nothing to cut: the line is a reading of an element, not an assumption. The order-free theorems below it (C88, C96) are if-then statements, so their conditions are inputs, not assumptions. |
-| 2.3 number systems (C115) | 3: axioms 1a to 1c, through `plane_lift` | Done Dec 17. The claims table used to list 8: axiom 6, now core result 2.11, the "hand-written join" and three physics results (speeds C10, jets C33, the light wall C114) as well. The Lean file uses none of them, so the math result is now derived, and those five hold up the separate reading *Number systems in physics* (C144), which imports 2.3 in Lean. |
-| 2.4 sets (C117, C118) | 3: the same chain (C117 compares dial 1 with dial 0, so it uses 1c) | The heading needs nothing more. Its Mathlib corollaries add the library (above); moving the two finite ones into core Lean would bring them to 3 as well. |
-| 2.5 Fourier (C109) | 3 plus one theorem input for the proved form; the integral form and the mod-p cycle add three cited or checked pieces | Primitive roots from whole-number work would remove one piece. The integral form stays a checked limit. |
-| 2.12 the undo (C145) | 3: axioms 1a to 1c, through ∘ₖ and its zero only | Nothing to cut: the undo is defined by the operation, not added to it. Its whole-number split bound quotes page 7.4.5, proved there. |
-
-So the math side is in better shape than the physics side: every heading stands on axiom 1's one chain, and what sits
-above three is either a library (Mathlib), a limit to continuous numbers, or a record that lists more than the proof
-uses. The number-systems split (8 listed to 3, done Dec 17) was the biggest cut; next come moving the finite Mathlib
-corollaries into core Lean, then primitive roots.
-
-**Axiom rewordings, made Dec 17, 2026.** Neither changes what follows from the axioms; each
-takes a repeated or qualified word out.
-
-1. **Axiom 1b and 1c, one term each.** 1b: *a combined pick takes one from the first collection or one from the
-   second.* 1c: *a combined pick may also take one from each, in one of k kinds.* Together they still count
-   a + b + k·a·b with no repeats, and 1b alone is plain adding.
 2. **Axiom 2a without "finitely many".** *Each point is linked to some others, its neighbours.* Finiteness comes from
    1a, since the points are a collection.
 
-## 3. Merged into section 2
+## Limits of the physics
 
-Until Dec 4, 2026 this section listed the core results checked only numerically. They now sit in section 2's story,
-under the heading they lean on, each marked **checked**. The number stays so that links to it still land.
-
-## Limits: where the theory stops
-
-Results that mark what the axioms can't do, however they are used (a section kept next to the core
-results since Dec 3, 2026). Section 6 keeps the models built on top of the axioms that
-were tried and failed; this section is for the edges of the axioms themselves. It has no number so that the section
-numbers other pages cite stay put. Nothing here is a core result; each row keeps its own label.
+The same kind of row as [Part I's Limits](#limits-where-the-theory-stops): edges of the axioms themselves, about space, time and motion.
 
 | What | Claim | Evidence | Page |
 |---|---|---|---|
 | **A dial chosen cell by cell is only units.** Dials meet by multiplying slopes (the lift forces it), so a value carried round any loop of dials comes back unchanged: a local k gives no curvature and changes no motion. A clock-rate dial (k = iκ) that moves with the sync pull is exactly axiom 5's two-entry write (now axiom 6's tick), and read as the price of energy it is the sized cells of C101, whose rings shrink | C107 | proved in Lean (the price reading's runs checked numerically) | [4.4.29.38](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_38__local-k/README.md) |
 | A dial varying only by place can't give non-constant curvature in 3D or 4D (Schur's theorem) | C13 | checked numerically | see CLAIMS.md |
-| The operation cannot braid three strands | C67 | checked numerically | see CLAIMS.md |
 | No derivative rung composes by a power law under boosts | C31 | proved in Lean | see CLAIMS.md |
-| The operation halves the power set by joining, never by iteration | C20 | proved in Lean | see CLAIMS.md |
 | A dial that pushes back gives time no direction | C35 | proved in Lean | see CLAIMS.md |
-| No grouped home holds the octonions: the operation fails to group on them, so no faithful map into anything associative keeps it; the number-system workflow stops at the quaternions, biquaternions and Grassmann | C116 | proved in Lean | [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md) |
-| Doubling pays one property per step: a doubled level groups only if the level below commutes, so the octonions keep the lift, sizes multiplying and grouping two at a time but not full grouping; sedenions lose two at a time, and their zero divisors compose onto the wall at its real level −1/k. Octonions would enter as cell values only if axiom 7 asked meetings of two to group (a decision left to the maintainer) | C124 | proved in Lean | [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md) |
-| The operation made symmetric is the Jordan product through the lift; its 3×3 Hermitian home works up to the octonions (the Albert algebra) and fails for sedenions and for 4×4 octonion matrices | C125 | the lift and octonion identity in Lean; the matrix tables checked | [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md) |
+
+## 3. Merged into section 2
+
+Until Dec 4, 2026 this section listed the core results checked only numerically. They now sit in section 2's story,
+under the heading they lean on, each marked **checked**. The number stays so that links to it still land.
 
 ## 4. Unproven (added by hand), with how each might be derived
 
@@ -989,16 +1084,7 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   same day.
 - **Every mass slows its clock the same way.** Needed for the sync pull to attract every pair (4.4.29.18); opposite
   offsets repel. *Might come from:* a knot holding turns always lagging the sea (untested).
-- **The Riemann hypothesis, treated as proved** (Dec 2, 2026: dropped as a goal and treated as proved; the
-  findings may still be useful, but not as leads on the Riemann hypothesis). A result taken from
-  outside the theory, not a piece of the model, so not a forced fit, and no core result uses it. It is treated as proved
-  by choice for this work. The proof as reported: *The Alpöge–Claude proof of the Riemann hypothesis explained for the
-  Riemann zeta function*, working draft, 21 November 2026,
-  https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf (by its own account unfinished: its key
-  inequality (M) is quoted from a Lean development, not proved in the draft). Its method stands one formal-group rung
-  above the operation and doesn't run on it ([6.1.1.30](../topics/6__big-problems/6_1_1__riemann/6_1_1_30__reported-proof-method/README.md)). The Riemann pages (6.1 and 6.1.2) keep every finding, read as results about ζ's zeros and the tools
-  around them (heat flow, Lee–Yang, Mayer's operator), not as leads toward the hypothesis. *Might come from:* nothing
-  to derive.
+- **The Riemann hypothesis, treated as proved:** mathematics, so it moved to Part I ([Taken from outside](#taken-from-outside-used-by-no-core-result)) on Dec 25, 2026.
 
 ## 5. Open questions
 
@@ -1138,24 +1224,3 @@ Known precedent: gravity as emergent or entropic, from the thermodynamics of the
 Jacobson 1995; Verlinde 2011); ordinary elastic and pressure forces as crowd effects of many particles. What would
 make the split more than a way to sort: a crowd force should have no single carrier tied to one thread, and should
 weaken where the net is thin. Neither is tested.
-
-## How to use this page
-
-- Before proposing that something be added to the axioms or the core results, find it here. If it is already in
-  sections 1 and 2, it follows from the axioms as they stand: say so, don't offer an addition.
-- Nothing is added to the axioms or the core results without the maintainer's approval (rule since Dec 1, 2026:
-  after a Lean proof, ask whether it should be). In the same push, move the item into section 1 or 2 (a new heading, or a
-  corollary under the heading it leans on), update both pictures, and
-  note the date.
-- Heading or corollary: a result becomes a new heading only if many results build on it or it rebuilds a major piece of
-  mathematics or physics in a new way; otherwise it is a corollary under the heading it leans on, and it is just as
-  much in the theory (Dec 4, 2026). Keep the headings in story order, lowest first.
-- Every change to the axioms or the core results (added, widened, flagged, unflagged, retired, swapped) also gets an
-  entry on top of [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md) in the same push: what changed, why, what it fixed, what it
-  broke or put at risk, what it affects, and the commit (rule since Dec 2, 2026).
-- New unproven pieces go in section 4 with one line on how they might be derived.
-- A result that marks what the axioms themselves can't do goes in Limits, with its own label; a model built on top
-  that was tried and failed goes in section 6.
-- Test against what was observed, not against numbers another theory already inferred from it (rule since Dec 2,
-  2026). Where a page can only compare against a reading made with general relativity (a fitted mass, a calibrated
-  shadow size), it marks that comparison as unproven. CONTRIBUTING.md has the rule.
