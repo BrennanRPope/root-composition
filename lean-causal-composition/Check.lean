@@ -10,4 +10,4 @@ import LibraryChecks
 #check_library_theorems CausalComposition
 #check_every_file_reached CausalComposition
 #check_choice_free CausalComposition
-#check_identical_statements CausalComposition FusedAlgebra
+#check_no_repeated_facts CausalComposition FusedAlgebra

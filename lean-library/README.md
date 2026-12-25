@@ -32,6 +32,9 @@ reached, or if a file under `FusedAlgebra/` is not imported by `FusedAlgebra.lea
 list to `build/theorems.tsv` (a copy is `theorems.tsv` here).
 `python3 tools/theorem_lists.py`, run from the repo root, copies both packages' lists over and turns them into `THEOREMS.md`.
 
+`lake test` runs the unit tests in `FusedAlgebraTest/`: worked values of the definitions, one file per library file
+([docs/TESTS.md](../docs/TESTS.md)).
+
 To use the library in a new proof of mathematics, put the file under `FusedAlgebra/Topics/`,
 start it with `import FusedAlgebra.Lean_0_1__Base` and `open CircleOp`, add an
 import line for it to `FusedAlgebra.lean` (the one list of the library's files),
