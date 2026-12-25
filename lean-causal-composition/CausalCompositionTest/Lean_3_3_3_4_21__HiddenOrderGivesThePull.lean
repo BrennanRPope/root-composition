@@ -36,7 +36,7 @@ def coastingFarAway (u z v y : Int) (near : Read) : Read → Int :=
 #guard tick intSteps (fun _ _ _ => 0) (reads 2 5 100 (-100)) = 8
 
 -- Dial 1, step 1. A clock that coasts from 1 (one step) through 3 (two steps) goes on to 7 (three steps), not to 5.
-#guard (let D := countedOnDial (InvertibleOnDial.ofSlopeNeZero (1 : Fraction) 1 (by decide)); (tick D (fun _ _ _ => D.zero) (reads (D.ofSteps 1) (D.ofSteps 2) D.zero D.zero)).value) = 7
+#guard (let D := stepCountsOnDial (InvertibleOnDial.ofSlopeNeZero (1 : Fraction) 1 (by decide)); (tick D (fun _ _ _ => D.zero) (reads (D.ofSteps 1) (D.ofSteps 2) D.zero D.zero)).value) = 7
 
 -- Gaps −1 and 4 pull by 3 toward both neighbours, and by −4 as a product.
 #guard pullInSteps intSteps towardBoth (-1, 4) = 3

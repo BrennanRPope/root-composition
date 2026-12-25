@@ -526,7 +526,7 @@ even. Right: the signal a dial-k meeting shows between two collections with the 
     result 2.11, which replaced axiom 6 (Dec 18, 2026). Plain whole numbers are one case
     (`intSteps`); the dial-k multiples of a step are another.
     *Added Dec 25, 2026:* the count has to run both ways, so the step needs an undo. For any dial and any step with
-    one, over any commutative numbers, `countedOnDial` builds these values; with whole numbers alone hardly any step
+    one, over any commutative numbers, `stepCountsOnDial` builds these values; with whole numbers alone hardly any step
     has one. The hidden order of far-apart ticks gives the same condition as no signalling here, on every dial
     ([3.3.3.4.21](../../../../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/README.md)).
 46. **Why steps and not values.** On dial k the values along a step are not evenly spaced: 0, a₁, a₂ are evenly

@@ -18,7 +18,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_21__HiddenOrderGivesThe
 
 ## The statement in full
 
-**Given** values counted in steps (`OwnZeroTick.StepCoords`, the setting of 2.11): a set with a composition ∘, a zero e, an undo ⊖, and a count that turns ∘ into adding. On any dial, the values that one step leads to, forward and back, are such a set, as long as the step can be undone (`OwnZeroTick.countedOnDial`).
+**Given** values counted in steps (`OwnZeroTick.StepCoords`, the setting of 2.11): a set with a composition ∘, a zero e, an undo ⊖, and a count that turns ∘ into adding. On any dial, the values that one step leads to, forward and back, are such a set, as long as the step can be undone (`OwnZeroTick.stepCountsOnDial`).
 
 **Given** any pull P(x, l, r) on them that keeps its own zero (axiom 2b): P(c ∘ x, c ∘ l, c ∘ r) = P(x, l, r).
 
@@ -26,10 +26,10 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_21__HiddenOrderGivesThe
 
 **Then these are the same:**
 1. **the order is hidden** (`HidesItsOrder`): on every table with a value for each thing read here and each thing read there, the tick here and then there writes the same value as the tick there and then here;
-2. **no signal** (`OwnZeroTick.PairNoSignal`), the condition 2.11 rests on (`tick_hides_order_iff_pull_sends_no_signal`);
-3. **the straight line**: P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r), with t built by ∘, ⊖ and e alone, 2.11's conclusion (`tick_hides_order_iff_pull_built_from_gaps`). At dial zero: P(x, l, r) = q + n·(l − x) + m·(r − x).
+2. **no signal** (`OwnZeroTick.PairNoSignal`), the condition 2.11 rests on (`tick_hides_order_if_and_only_if_pull_has_no_signal`);
+3. **the straight line**: P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r), with t built by ∘, ⊖ and e alone, 2.11's conclusion (`tick_hides_order_if_and_only_if_pull_built_from_gaps`). At dial zero: P(x, l, r) = q + n·(l − x) + m·(r − x).
 
-**Own motion is not a condition on the pull.** A step keeps its own zero and its own motion (axioms 2b and 2c) exactly when it is the tick of a pull with its own zero (`step_keeps_zero_and_motion_iff_tick_of_pull`).
+**Own motion is not a condition on the pull.** A step keeps its own zero and its own motion (axioms 2b and 2c) exactly when it is the tick of a pull with its own zero (`step_keeps_zero_and_motion_if_and_only_if_tick_of_pull`).
 
 ## Which pulls the hidden order covers, and which it doesn't
 
@@ -38,7 +38,7 @@ It depends on what the pull is written into. All of these are for pulls with the
 | The step used at both ends | What a hidden order says | What slips through |
 |---|---|---|
 | **the tick:** go on as before, and add the pull | exactly the pulls that send no signal, on every dial | nothing |
-| **the bare pull,** with no clock | no signal, if the pull feels a neighbour: different gaps on one side, the other level, give different pulls (`pull_alone_sends_no_signal_of_hidden_order`). Every pull that sends no signal hides (`pull_alone_hides_order_of_no_signal`) | a pull that reads only odd or even (`odd_or_even_hides`). Written into a tick, it is caught |
+| **the bare pull,** with no clock | no signal, if the pull tells gaps apart on one side: different gaps there, the other side level, give different pulls (`pull_alone_has_no_signal_when_order_hidden`). Every pull that sends no signal hides (`pull_alone_hides_order_when_no_signal`) | a pull that reads only odd or even (`odd_or_even_hides`). Written into a tick, it is caught |
 | **a step that forgets** how the clock was moving | not enough by itself | "take the larger of my clock and my neighbour's" (`larger_clock_hides`) |
 | **the bare pull against a far step that adds,** sizes only, at dial zero | exactly the lines with nothing left at rest (`hidden_order_gives_line`) | nothing |
 
@@ -58,7 +58,7 @@ Q(2z − u) + Q(u) = 2·Q(z), for the pull Q as a function of the two gaps, in s
 
 *Shape:* the pull's middle is halfway between its ends, for every pair of ends. That is a straight line (`OwnZeroTick.midpoint_affine`, already proved).
 
-**5. Every dial at once.** The first proof was at dial zero and seemed to ask for more than 2.11 does: own motion. Two changes closed both gaps. The table and the tick only ever compose, undo and count, so the count of steps can stand in for the numbers (`tick_counted_in_steps`). And own motion turned out to say only that the pull is written into a clock that coasts.
+**5. Every dial at once.** The first proof was at dial zero and seemed to ask for more than 2.11 does: own motion. Two changes closed both gaps. The table and the tick only ever compose, undo and count, so the count of steps can stand in for the numbers (`toSteps_tick`). And own motion turned out to say only that the pull is written into a clock that coasts.
 
 ## What each theory gives here, and what is put in
 
@@ -135,7 +135,7 @@ The first proof is on whole numbers at dial zero, and it is about a step with it
 - **Part D: a pass,** all three, in one argument that never asks for the dial.
 - **Part E: a pass,** and as an "exactly when".
 - **Part F: a pass.** Both examples stand, and odd-or-even is now also shown to be caught by a tick.
-- **What 2.11's setting needed.** It speaks of the multiples of one step on any dial, but a count that runs both ways needs the step to have an undo, and no example off dial zero had been written down. `countedOnDial` builds one for every dial and every step that can be undone. With whole numbers alone hardly any step can: on dial 1 the undo of 1 is minus a half.
+- **What 2.11's setting needed.** It speaks of the multiples of one step on any dial, but a count that runs both ways needs the step to have an undo, and no example off dial zero had been written down. `stepCountsOnDial` builds one for every dial and every step that can be undone. With whole numbers alone hardly any step can: on dial 1 the undo of 1 is minus a half.
 - **What went.** The theorem at dial zero (`same_step_gives_line`), its two helpers and `same_step_sends_no_signal` are cases of the new ones, and so is the bare pull's `same_pull_gives_line`. They are gone, so each fact has one proof.
 
 ## Assumptions
