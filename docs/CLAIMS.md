@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters. Each row car
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 9 at 0 (foundation), 33 at 1 (restates), 119 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 116 scores hinge on open work; each says how in its entry below.
+By importance: 9 at 0 (foundation), 33 at 1 (restates), 120 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 117 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -42,12 +42,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 86 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 87 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 20 unsure. 78 are bounds. Write-ups: 155 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 21 unsure. 78 are bounds. Write-ups: 156 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -129,6 +129,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C161 | theorem | 2 | ready | unsure | The tick already mixes arrows: read a cell's value now and before as one arrow, and each tick of two neighbouring … | C121, C160 |
 | C162 | theorem | 2 | ready | unsure | One tick for two strands: if a birth that two strands share is one tick of their record by both pulls at once, the … | C161, C120 |
 | C163 | theorem | 2 | ready | unsure | Hands on a line of any length: compare each cell with one neighbour, and every tick of the clock-sync pull turns the … | C161 |
+| C164 | theorem | 2 | ready | unsure | Two mirrors: in any number of directions of space, the tick that syncs clocks is one mirror inside each cell followed … | C163 |
 | C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on … | – |
 | C15 | checked result | 2 | ready | reframing | One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k = −i and Kac's telegraph walk … | C02 |
 | C95 | checked result | 2 | ready | reframing, bound | Given that meetings leave threads that outlive them (axiom 4, retired, C98), any share of threads that sync ends 3D at … | C73, C82, C93 |
@@ -430,6 +431,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                 C161 [theorem, unsure] The tick already mixes arrows: read a cell's value now and before as one arrow, and each …   (also uses C160)
                     C162 [theorem, unsure] One tick for two strands: if a birth that two strands share is one tick of their record …   (also uses C120)
                     C163 [theorem, unsure] Hands on a line of any length: compare each cell with one neighbour, and every tick of …
+                        C164 [theorem, unsure] Two mirrors: in any number of directions of space, the tick that syncs clocks is one …
     C36 [theorem, reframing] Counting the down-sets of a causal set with weights, pieces side by side multiply and …
         C37 [checked result, reframing, bound] In Rideout and Sorkin's generic growth the only deterministic case is the dust universe, …
             C42 [checked result, reframing, bound] The operation's step on whole numbers, x ← a ∘ₖ x mod 2^w, is a linear congruential …
@@ -1309,7 +1311,7 @@ If only the record counts, the odds are the squares: when each run writes one an
 - **Page:** [3.3.3.4.14-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/README.md) If only the record counts, the odds are the squares: for every log on one record, if logs that leave the same record come equally often, each comes as often as the sum of its squared arrows over its scale (Lean) (write-up ready)
 - **Lean:** `OnlyTheRecordCounts.odds_are_squares`, `OnlyTheRecordCounts.one_price`, `OnlyTheRecordCounts.zero_never_happens`, `OnlyTheRecordCounts.answers_by_squares`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the squares, the even coin, dead zero arrows and the hidden reading order from one input). *Hinges on:* Rises to 3 if the tick's mixing (C161 and C163) extends to three directions of space.
+- **Importance 2 (unifies):** Base 2 (it unifies: the squares, the even coin, dead zero arrows and the hidden reading order from one input). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
 - **Uses:** C120
 - **Sources and notes:** Everett 1957 and Gleason 1957 (odds that depend on arrows alone); Zurek 2003 (fine-graining into equal arrows). Ours: one finite proof for every log, over any commutative ring, with the zero arrow derived. The input that only the record counts is drawn from smaller parts on 3.3.3.4.16 (C160). That turns mix arrows and keep squares is found in the clock's tick on 3.3.3.4.17 (C161).
 
@@ -1331,7 +1333,7 @@ Why only the record counts: if runs are counted, idle strands change no share, t
 - **Page:** [3.3.3.4.16-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_16__why-only-the-record-counts/README.md) Why only the record counts: counting, idle strands, a next step that reads the record, and steps that are what they do give 'only the record counts', and so the squares (Lean) (write-up ready)
 - **Lean:** `WhyOnlyTheRecord.only_the_record_counts`, `WhyOnlyTheRecord.rest_reads_as_rest`, `WhyOnlyTheRecord.odds_from_local_rules`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_16__why-only-the-record-counts/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_16__why-only-the-record-counts/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the odds, the coin and the hidden order from locality read on records, grouping and counting). *Hinges on:* Rises to 3 if the tick's mixing (C161 and C163) extends to three directions of space.
+- **Importance 2 (unifies):** Base 2 (it unifies: the odds, the coin and the hidden order from locality read on records, grouping and counting). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
 - **Uses:** C158
 - **Sources and notes:** Operational equivalence of steps (Spekens 2005); Everett 1957 and Gleason 1957 for the squares. Ours: the look at the start, and a strand at rest found at rest as a theorem. The givens read axioms 1a and 3a and core result 2.14 on how often things happen; naming those readings is open. That turns mix arrows and keep squares is found in the clock's tick on 3.3.3.4.17 (C161).
 
@@ -1342,7 +1344,7 @@ The tick already mixes arrows: read a cell's value now and before as one arrow, 
 - **Page:** [3.3.3.4.17-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_17__the-tick-mixes-arrows/README.md) The tick already mixes arrows: a cell's value now and before is one arrow, a tick turns two neighbours' arrows into each other, the squares are what axiom 3c keeps, and the odds of crossing are the pull's strength (Lean) (write-up ready)
 - **Lean:** `TheTickMixesArrows.arrow_turns`, `TheTickMixesArrows.arrows_square_to_what_is_kept`, `TheTickMixesArrows.odds_of_crossing`, `TheTickMixesArrows.every_turn_is_a_tick`, `TheTickMixesArrows.floor_leaves_a_true_mix`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_17__the-tick-mixes-arrows/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_17__the-tick-mixes-arrows/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the tick that syncs clocks and the quantum turn that mixes answers are one step). *Hinges on:* Rises to 3 if C163, which carries it to a line of any length, extends to three directions of space.
+- **Importance 2 (unifies):** Base 2 (it unifies: the tick that syncs clocks and the quantum turn that mixes answers are one step). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
 - **Uses:** C121, C160
 - **Sources and notes:** Leapfrog (Courant, Friedrichs and Lewy 1928), first-order form of a wave rule (Feshbach and Villars 1958) and quantum walks are known; the clock-sync tick as the log's mixing turn and the strength as odds are ours as a reading. That a strand's answers can be places is a reading not yet part of the theory. On a long line these arrows lean on cells further off.
 
@@ -1364,9 +1366,20 @@ Hands on a line of any length: compare each cell with one neighbour, and every t
 - **Page:** [3.3.3.4.19-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_19__hands-on-a-line/README.md) Hands on a line of any length: the clock's tick is turn, step, turn back, with parts that reach one cell; a strand leaves its cell with odds equal to the strength (Lean) (write-up ready)
 - **Lean:** `HandsOnALine.line_tick_turns_parts`, `HandsOnALine.turn_step_turn_back`, `HandsOnALine.line_turns`, `HandsOnALine.odds_of_a_step`, `HandsOnALine.squares_are_energy_and_drift`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_19__hands-on-a-line/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_19__hands-on-a-line/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the wave tick that syncs clocks and a local quantum step are the same three moves, at any length). *Hinges on:* Rises to 3 if it extends to three directions of space with parts that reach one cell.
+- **Importance 2 (unifies):** Base 2 (it unifies: the wave tick that syncs clocks and a local quantum step are the same three moves, at any length). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
 - **Uses:** C161
 - **Sources and notes:** Two-layer quantum walks and cellular automata are known (Aharonov, Davidovich and Zagury 1993; Meyer 1996); the exact split of the leapfrog tick at every strength, with parts from one neighbour, is ours (not searched). Places as answers is a reading not yet part of the theory.
+
+### C164 · theorem · unsure
+
+Two mirrors: in any number of directions of space, the tick that syncs clocks is one mirror inside each cell followed by the same mirror with a step to the next cell; it reaches one cell, keeps squares, and a strand leaves its cell along each direction with odds equal to that direction's strength and stays with the odds left over, the room that axiom 3c's floor leaves.
+
+- **Page:** [3.3.3.4.20-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/README.md) Two mirrors: in any number of directions the clock's tick is two mirrors, one inside the cells and one with a step; a strand leaves along each direction with that direction's strength (Lean) (write-up ready)
+- **Lean:** `TwoMirrors.mirror_twice`, `TwoMirrors.two_mirrors_tick`, `TwoMirrors.mirror_reaches_one`, `TwoMirrors.mirror_turns`, `TwoMirrors.odds_of_a_direction`, `TwoMirrors.odds_of_staying`
+- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (it unifies: the tick that syncs clocks and a local quantum step are one, in every direction of space). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory.
+- **Uses:** C163
+- **Sources and notes:** Clifford reflections, one part per set of directions (Becher and Joos 1982; Kogut and Susskind 1975) and walks made of two reflections (Szegedy 2004) are known; the exact two-mirror form of the leapfrog tick at every strength the floor allows is ours (searched briefly). Places as answers is a reading not yet part of the theory.
 
 ### C71 · theorem · known · bound
 

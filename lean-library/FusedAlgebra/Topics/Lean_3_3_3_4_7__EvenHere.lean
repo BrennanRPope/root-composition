@@ -38,16 +38,17 @@ theorem total_times [Entries A] (c : Int) (f : A → Int) : total (fun a => c * 
   | nil => exact (Int.mul_zero c).symm
   | cons a l ih => rw [List.map_cons, List.map_cons, List.sum_cons, List.sum_cons, ih, Int.mul_add]
 
+theorem total_add [Entries A] (f g : A → Int) : total (fun a => f a + g a) = total f + total g := by
+  unfold total; induction (Entries.list : List A) with
+  | nil => rfl
+  | cons a l ih => simp only [List.map_cons, List.sum_cons]; rw [ih]; constructive_ring
+
 theorem total_swap [Entries A] [Entries B] (f : A → B → Int) : total (fun a => total (f a)) = total fun b => total fun a => f a b := by
-  have add : ∀ (l : List B) (f g : B → Int), (l.map fun b => f b + g b).sum = (l.map f).sum + (l.map g).sum := fun l f g => by
-    induction l with
-    | nil => rfl
-    | cons b l ih => simp only [List.map_cons, List.sum_cons]; rw [ih]; constructive_ring
   unfold total; induction (Entries.list : List A) with
   | nil => simp only [List.map_nil, List.sum_nil]; induction (Entries.list : List B) with
     | nil => rfl
     | cons b l ih => rw [List.map_cons, List.sum_cons, ← ih]; rfl
-  | cons a l ih => simp only [List.map_cons, List.sum_cons]; rw [ih, ← add]
+  | cons a l ih => simp only [List.map_cons, List.sum_cons]; rw [ih]; exact (total_add (f a) fun b => (l.map fun a => f a b).sum).symm
 
 theorem sum_perm {l l' : List Int} (p : l.Perm l') : l.sum = l'.sum := by
   induction p with

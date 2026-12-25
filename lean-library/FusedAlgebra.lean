@@ -369,6 +369,7 @@ import FusedAlgebra.Topics.Lean_3_3_3_4_16__WhyOnlyTheRecord
 import FusedAlgebra.Topics.Lean_3_3_3_4_17__TheTickMixesArrows
 import FusedAlgebra.Topics.Lean_3_3_3_4_18__OneTickForTwo
 import FusedAlgebra.Topics.Lean_3_3_3_4_19__HandsOnALine
+import FusedAlgebra.Topics.Lean_3_3_3_4_20__TwoMirrors
 import FusedAlgebra.Topics.Lean_4_4_29_22__Yarn
 import FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet
 import FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice

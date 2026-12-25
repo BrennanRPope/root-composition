@@ -8,7 +8,7 @@
 
 ![Three tables of nine numbers. An exchange of the rows A and B gives the second; a turn far away gives the first one back, nine times over](figures/eh1_undone.png)
 
-Lean, 320 lines, with no real numbers and no choice: [`Lean_3_3_3_4_7__EvenHere.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_7__EvenHere.lean). Checked besides, by a script that runs quantum theory's own logs: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
+Lean, 321 lines, with no real numbers and no choice: [`Lean_3_3_3_4_7__EvenHere.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_7__EvenHere.lean). Checked besides, by a script that runs quantum theory's own logs: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
 
 ## The statement in full
 
