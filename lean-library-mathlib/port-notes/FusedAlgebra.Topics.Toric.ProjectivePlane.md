@@ -1,7 +1,7 @@
 # FusedAlgebra.Topics.Toric.ProjectivePlane
 
-- The point type `P2` is renamed `Plane` (`MultAdd.Toric.P2.Plane`), because
-  `MultAdd.Toric.P2.P2` triggers mathlib's duplicated-namespace linter. The namespace is kept.
+- The point type `P2` is renamed `Plane` (`CircleOp.Toric.P2.Plane`), because
+  `CircleOp.Toric.P2.P2` triggers mathlib's duplicated-namespace linter. The namespace is kept.
 - The winding on chart coordinates `pw n v` is the monoid power `v ^ n` on `K × K`; the helper
   lemmas `inv_inv'`, `inv_ne`, `inv_pow'`, `pow_succ_eq_zero` are mathlib lemmas.
 - `chart_wind` takes `n ≠ 0` instead of being stated for `n + 1`.

@@ -26,19 +26,19 @@ curves are mathlib `WeierstrassCurve`s, so the discriminant and `c₄` are mathl
   double point meets it again at `x = t² + a₁t - a₂`.
 * `wall_poly_factor`, `slopes_factor`: the wall polynomial `1 + kz + qz²` factors through the two
   tangent slopes of the node.
-* `tate_q0_is_multAdd`: the group law of the node with slopes `0` and `1` is mult-add.
+* `tate_q0_is_circ`: the group law of the node with slopes `0` and `1` is the circle operation.
 * `freyCurve_Δ`, `freyCurve_c₄`: `Δ = 16A²B²(A + B)²` and `c₄ = 16(A² + AB + B²)`.
 * `gap6_ne_zero`: the fitted cubic passes layer 6 only at the rungs `s = 0` and `s = 1`.
 
 All the curve facts are classical (Silverman, *The Arithmetic of Elliptic Curves*, III and
-App. A); what the file records is how they read on the mult-add landscape.
+App. A); what the file records is how they read on the circle operation landscape.
 -/
 
 @[expose] public section
 
 namespace EllipticLead
 
-open MultAdd
+open CircleOp
 
 variable {R : Type*} [CommRing R]
 
@@ -97,16 +97,16 @@ theorem nodal_w (a₁ a₂ z w : R) (h : w * (1 - a₁ * z - a₂ * z ^ 2) = z ^
     w = z ^ 3 + a₁ * z * w + a₂ * z ^ 2 * w := by
   linear_combination h
 
-/-! ### Smoothing the node: Tate's curve at `q = 0` is mult-add -/
+/-! ### Smoothing the node: Tate's curve at `q = 0` is the circle operation -/
 
 /-- With `z = 1 - v` (`v = 1 / u`, Tate's parameter inverted), the operation `z₁ + z₂ - z₁z₂` is
 multiplication `v₁v₂`. -/
 theorem tate_q0_law (v₁ v₂ : R) : (1 - v₁) + (1 - v₂) - (1 - v₁) * (1 - v₂) = 1 - v₁ * v₂ := by
   ring
 
-/-- And `a = -z` turns it into mult-add exactly. -/
-theorem tate_q0_is_multAdd (a b : R) : -(-a + -b - -a * -b) = a ✳ b := by
-  unfold multAdd; ring
+/-- And `a = -z` turns it into the circle operation exactly. -/
+theorem tate_q0_is_circ (a b : R) : -(-a + -b - -a * -b) = a ✳ b := by
+  unfold circ; ring
 
 /-- First coefficient of the invariant differential `(1 + d₁z + d₂z² + ⋯) dz`. The coefficient
 `dₙ` has weight `n`. -/
@@ -135,9 +135,9 @@ theorem d5_weight (u a₁ a₂ a₃ a₄ : R) :
     d5 (u * a₁) (u ^ 2 * a₂) (u ^ 3 * a₃) (u ^ 4 * a₄) = u ^ 5 * d5 a₁ a₂ a₃ a₄ := by
   unfold d5; ring
 
-/-- Mult-add's own curve (`a₁ = -1`, `a₂ = a₃ = a₄ = 0`) has `dₙ = (-1)ⁿ`: the differential
-`dz / (1 + z)`, the logarithm of mult-add, through layer 6. -/
-theorem multAdd_curve_d :
+/-- The circle operation's own curve (`a₁ = -1`, `a₂ = a₃ = a₄ = 0`) has `dₙ = (-1)ⁿ`: the
+differential `dz / (1 + z)`, the logarithm of the circle operation, through layer 6. -/
+theorem circ_curve_d :
     d1 (-1 : R) = -1 ∧ d2 (-1 : R) 0 = 1 ∧ d3 (-1 : R) 0 0 = -1 ∧ d4 (-1 : R) 0 0 0 = 1 ∧
       d5 (-1 : R) 0 0 0 = -1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [d1, d2, d3, d4, d5] <;> ring

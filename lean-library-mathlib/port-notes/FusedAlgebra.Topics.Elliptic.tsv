@@ -6,7 +6,7 @@ wall_poly_factor	ported	EllipticLead.wall_poly_factor	any commutative ring
 slope_discriminant	ported	EllipticLead.slope_discriminant	left side a₁² + 4a₂ is now stated as (nodalCurve a₁ a₂).b₂
 nodal_w	ported	EllipticLead.nodal_w	any commutative ring
 tate_q0_law	ported	EllipticLead.tate_q0_law	any commutative ring
-tate_q0_is_multAdd	ported	EllipticLead.tate_q0_is_multAdd	any commutative ring
+tate_q0_is_multAdd	ported	EllipticLead.tate_q0_is_circ	any commutative ring
 d1	ported	EllipticLead.d1	any commutative ring
 d2	ported	EllipticLead.d2	any commutative ring
 d3	ported	EllipticLead.d3	any commutative ring
@@ -14,7 +14,7 @@ d4	ported	EllipticLead.d4	any commutative ring
 d5	ported	EllipticLead.d5	any commutative ring
 d4_weight	ported	EllipticLead.d4_weight	any commutative ring
 d5_weight	ported	EllipticLead.d5_weight	any commutative ring
-multAdd_curve_d	ported	EllipticLead.multAdd_curve_d	any commutative ring
+multAdd_curve_d	ported	EllipticLead.circ_curve_d	any commutative ring
 ochanine_nodal_num	ported	EllipticLead.ochanine_nodal_num	any commutative ring
 ochanine_nodal_den	ported	EllipticLead.ochanine_nodal_den	any commutative ring
 frey_discriminant	ported	EllipticLead.freyCurve_Δ	restated as mathlib's WeierstrassCurve.Δ of freyCurve A B (new def); the original had the same 16·(cubic discriminant) written out

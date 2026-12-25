@@ -7,9 +7,9 @@
   `emultiplicity_pow_sub_pow_of_prime` and `Int.two_pow_two_pow_sub_pow_two_pow`, and only the
   base `3` is needed.
 - Part 3: `Trunc` (`α x + β x²` in `ℤ[x]/(x³)`) is now a `NonUnitalCommRing`, so the file no
-  longer needs its own `madd` and `mpow`: mult-add is the library's `✳` and the mult-add power is
-  the library's `MultAdd.mpow Trunc.x k` (Basic's `mpow` is defined for non-unital semirings, so
-  this fits without change). `Trunc.multAdd_eq` records that `✳` is the old `madd` formula.
+  longer needs its own `madd` and `mpow`: the circle operation is the library's `✳` and the circle power is
+  the library's `CircleOp.mpow Trunc.x k` (Basic's `mpow` is defined for non-unital semirings, so
+  this fits without change). `Trunc.circ_eq` records that `✳` is the old `madd` formula.
 - `Elt` and `Trunc` are kept as structures over `ℤ` (they model K-theory classes); nothing was
   generalised here.
 - The topology itself (existence and properties of Adams operations) is still only present as

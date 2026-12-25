@@ -9,7 +9,7 @@ A point `(p, q)` of the landscape plane is the operation
 
 `F_{p,q}(a, b) = (a + b + p * a * b) / (1 - q * a * b)`,
 
-where `p` is the weight of the corner cell `a * b` (the dial `k` of `MultAdd.wAdd`) and `q` is
+where `p` is the weight of the corner cell `a * b` (the dial `k` of `CircleOp.circK`) and `q` is
 the weight of the next layer (the bend). The operation is kept as a numerator `num p a b` and a
 denominator `den q a b`, and every statement is a denominator-free polynomial identity, so it
 holds in any commutative ring (the core-Lean original worked over `ℤ`).
@@ -20,14 +20,16 @@ holds in any commutative ring (the core-Lean original worked over `ℤ`).
 * `riccati_rate`: the growth law behind the point `(p, q)` is `y' = 1 + p * y + q * y ^ 2`.
 * `lens_factor_u`, `lens_factor_v`, `lens_lift`: with `p = -(u + v)` and `q = u * v` the lens
   `x ↦ (1 - u * x) / (1 - v * x)` turns the operation into multiplication; the walls are `1 / u`, `1 / v`.
-* `multAdd_point`, `velocity_point`: mult-add and relativistic velocity addition as points.
-* `units_num`, `units_den`, `dial_is_multAdd`: a change of units moves `(p, q)` to
-  `(l * p, l ^ 2 * q)`; every `k ≠ 0` on the straight line `q = 0` is mult-add in other units.
+* `circ_is_point_with_walls_at_neg_one_and_infinity`, `velocity_point`: the circle operation and
+  relativistic velocity addition as points.
+* `units_num`, `units_den`, `dial_is_circ_in_other_units`: a change of units moves `(p, q)` to
+  `(l * p, l ^ 2 * q)`; every `k ≠ 0` on the straight line `q = 0` is the circle operation in other
+  units.
 * `channel_floor`: the floor of the straight line for a symmetric noisy channel.
 
 All of this is known mathematics: these are the one-dimensional formal group laws with a rational
 addition formula, and the lens is their logarithm. Mathlib has no ready-made structure for them
-(the numerator is `MultAdd.wAdd`, the weighted circle operation), so the statements stay as
+(the numerator is `CircleOp.circK`, the weighted circle operation), so the statements stay as
 polynomial identities, proved by `ring`.
 -/
 
@@ -35,12 +37,12 @@ polynomial identities, proved by `ring`.
 
 namespace LandscapeMap
 
-open MultAdd
+open CircleOp
 
 variable {R : Type*} [CommRing R]
 
-/-- The numerator of `F_{p,q}(a, b)`: the weighted mult-add `a + b + p * a * b`. -/
-def num (p a b : R) : R := wAdd p a b
+/-- The numerator of `F_{p,q}(a, b)`: the weighted circle operation `a + b + p * a * b`. -/
+def num (p a b : R) : R := circK p a b
 
 /-- The denominator of `F_{p,q}(a, b)`: `1 - q * a * b`. -/
 def den (q a b : R) : R := 1 - q * a * b
@@ -51,14 +53,14 @@ theorem den_def (q a b : R) : den q a b = 1 - q * a * b := rfl
 
 /-! ### Every point of the plane is a group law -/
 
-theorem num_comm (p a b : R) : num p a b = num p b a := wAdd_comm p a b
+theorem num_comm (p a b : R) : num p a b = num p b a := circK_comm p a b
 
 theorem den_comm (q a b : R) : den q a b = den q b a := by
   simp only [den_def]; ring
 
 /-- Identity: `F(a, 0) = a / 1`. -/
 @[simp]
-theorem num_zero (p a : R) : num p a 0 = a := wAdd_zero p a
+theorem num_zero (p a : R) : num p a 0 = a := circK_zero p a
 
 @[simp]
 theorem den_zero (q a : R) : den q a 0 = 1 := by simp [den_def]
@@ -111,8 +113,9 @@ theorem lens_lift (u v a b : R) :
       (den (u * v) a b - v * num (-(u + v)) a b) * ((1 - u * a) * (1 - u * b)) := by
   rw [lens_factor_u, lens_factor_v, mul_comm]
 
-/-- Mult-add is the point `u = -1`, `v = 0`: walls at `-1` and at infinity. -/
-theorem multAdd_point (a b : R) : num (-(-1 + 0)) a b = a ✳ b ∧ den (-1 * 0) a b = 1 := by
+/-- The circle operation is the point `u = -1`, `v = 0`: walls at `-1` and at infinity. -/
+theorem circ_is_point_with_walls_at_neg_one_and_infinity (a b : R) :
+    num (-(-1 + 0)) a b = a ✳ b ∧ den (-1 * 0) a b = 1 := by
   simp [num, den]
 
 /-- Velocity addition is `u = 1`, `v = -1`: walls at `1` and `-1` (the speed of light). -/
@@ -144,14 +147,15 @@ theorem units_num (p l a b : R) : num p (l * a) (l * b) = l * num (l * p) a b :=
 theorem units_den (q l a b : R) : den q (l * a) (l * b) = den (l ^ 2 * q) a b := by
   simp only [den_def]; ring
 
-/-- The dial: `k * wAdd k a b = (k * a) ✳ (k * b)`. Every `k ≠ 0` on the straight line is mult-add
-in other units. This is `MultAdd.mul_wAdd`. -/
-theorem dial_is_multAdd (k a b : R) : k * wAdd k a b = (k * a) ✳ (k * b) := mul_wAdd k a b
+/-- The dial: `k * circK k a b = (k * a) ✳ (k * b)`. Every `k ≠ 0` on the straight line is the
+circle operation in other units. This is `CircleOp.mul_circK`. -/
+theorem dial_is_circ_in_other_units (k a b : R) : k * circK k a b = (k * a) ✳ (k * b) :=
+  mul_circK k a b
 
 /-- The KdV two-soliton corner: `A * (f - 1)` with `f - 1 = e₁ + e₂ + A * e₁ * e₂` is plain
-mult-add of `A * e₁` and `A * e₂`. This is `MultAdd.mul_wAdd` again. -/
-theorem kdv_phase_shift (A e₁ e₂ : R) : A * wAdd A e₁ e₂ = (A * e₁) ✳ (A * e₂) :=
-  mul_wAdd A e₁ e₂
+the circle operation of `A * e₁` and `A * e₂`. This is `CircleOp.mul_circK` again. -/
+theorem kdv_phase_shift (A e₁ e₂ : R) : A * circK A e₁ e₂ = (A * e₁) ✳ (A * e₂) :=
+  mul_circK A e₁ e₂
 
 /-! ### Hirzebruch's `χ_y` line
 

@@ -35,5 +35,5 @@ rung_natural_q	ported	Relativity.rung_natural_q	any field with 2 ≠ 0 (false in
 rung_parabola	ported	Relativity.rung_parabola	any field with 2 ≠ 0 (false in characteristic 2)
 rung_walls	ported	Relativity.rung_walls	generalised from ℚ to any commutative ring
 rung_zero_is_velocity	ported	Relativity.rung_zero_is_velocity	generalised from ℚ to any commutative ring
-rung_one_is_multadd	ported	Relativity.rung_one_is_multAdd	renamed (camelCase multAdd); any commutative ring
+rung_one_is_multadd	ported	Relativity.rung_one_is_circ	renamed (camelCase circ); any commutative ring
 rung_raw_walls	ported	Relativity.rung_raw_walls	any field with 2 ≠ 0 (false in characteristic 2)

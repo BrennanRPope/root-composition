@@ -5,18 +5,18 @@ public import FusedAlgebra.Basic
 /-!
 # The shape through the rungs (whole-rung facts)
 
-The graph of mult-add `(a, b) ↦ a ✳ b` is a doubly ruled saddle whose twist is the corner
-rectangle. This file collects the exact algebraic pieces of that picture at whole rungs (the
+The graph of the circle operation `(a, b) ↦ a ✳ b` is a doubly ruled saddle whose twist is the
+corner rectangle. This file collects the exact algebraic pieces of that picture at whole rungs (the
 real-height sheet, built on the regular iterate of `exp x - 1`, is not treated here).
 
 ## Main results
 
-* `twist_rung1`, `twist_dial`: the mixed second difference of mult-add is `h * k`, and of the
-  weighted mult-add `wAdd t` it is `t * (h * k)`.
-* `ruled_rung1`, `ruled_rung1'`: the graph of mult-add is doubly ruled.
+* `twist_rung1`, `twist_dial`: the mixed second difference of the circle operation is `h * k`, and
+  of the weighted circle operation `circK t` it is `t * (h * k)`.
+* `ruled_rung1`, `ruled_rung1'`: the graph of the circle operation is doubly ruled.
 * `flow_heights_add`: the near-identity flow `x ↦ 2 * x / (2 - s * x)` (a Möbius map): heights
   add.
-* `sheet_rung1`, `sheet_dial`: the level curves `a ✳ b = c` and `wAdd t a b = c`, solved for
+* `sheet_rung1`, `sheet_dial`: the level curves `a ✳ b = c` and `circK t a b = c`, solved for
   `b`.
 * `lensOp`, `sheet_iff_line`: every rung is addition seen through a lens, and its level curve is
   the pull-back of a straight line; `sheet_rung1_lens` is rung 1, with lens `x ↦ 1 + x` into
@@ -30,7 +30,7 @@ consequences of the core API in `FusedAlgebra.Basic`.
 
 namespace RungShape
 
-open MultAdd
+open CircleOp
 
 section CommRing
 
@@ -38,24 +38,25 @@ variable {R : Type*} [CommRing R]
 
 /-! ### The saddle: the twist of rung 1 is exactly the corner rectangle -/
 
-/-- The mixed second difference of mult-add is `h * k`, the area of the corner rectangle.
-(Rung 0 has twist `0`: a flat plane. Rung 1 has twist `1`: the saddle.) -/
+/-- The mixed second difference of the circle operation is `h * k`, the area of the corner
+rectangle. (Rung 0 has twist `0`: a flat plane. Rung 1 has twist `1`: the saddle.) -/
 theorem twist_rung1 (a b h k : R) :
     ((a + h) ✳ (b + k)) - ((a + h) ✳ b) - (a ✳ (b + k)) + (a ✳ b) = h * k := by
-  unfold multAdd; ring
+  unfold circ; ring
 
 /-- The corner dial `a + b + t * a * b` has twist `t` (the corner weight). -/
 theorem twist_dial (t a b h k : R) :
-    wAdd t (a + h) (b + k) - wAdd t (a + h) b - wAdd t a (b + k) + wAdd t a b = t * (h * k) := by
-  unfold wAdd; ring
+    circK t (a + h) (b + k) - circK t (a + h) b - circK t a (b + k) + circK t a b = t * (h * k) :=
+    by
+  unfold circK; ring
 
 /-- The graph of rung 1 is ruled: along any fixed `a` it is a straight line in `b`. -/
 theorem ruled_rung1 (a b : R) : a ✳ b = a + (1 + a) * b := by
-  unfold multAdd; ring
+  unfold circ; ring
 
 /-- ... and along any fixed `b` it is a straight line in `a` (a doubly ruled saddle). -/
 theorem ruled_rung1' (a b : R) : a ✳ b = b + (1 + b) * a := by
-  unfold multAdd; ring
+  unfold circ; ring
 
 /-- Flat along the axes: rung 1 adds nothing on the `a`-axis (the identity line). -/
 theorem axis_rung1 (a : R) : (a ✳ 0) - a = 0 := by simp
@@ -76,7 +77,7 @@ theorem flow_zero (x : R) : x * (2 - 0 * x) = 2 * x := by ring
 /-- Rung 1 with no logarithms: its lens is `x ↦ 1 + x` into multiplication, and the slice
 `a ✳ b = c` is the "straight line" `(1 + a) * (1 + b) = 1 + c` of that lens. -/
 theorem sheet_rung1_lens (a b c : R) : a ✳ b = c ↔ (1 + a) * (1 + b) = 1 + c := by
-  rw [← one_add_multAdd, add_right_inj]
+  rw [← one_add_circ, add_right_inj]
 
 end CommRing
 
@@ -90,16 +91,16 @@ The rung 0 slice `a + b = c` is the straight line `b = c - a`: `add_sub_cancel`.
 
 /-- Rung 1 slice: `a ✳ b = c` is the hyperbola `b = (c - a) / (1 + a)`. -/
 theorem sheet_rung1 (a c : K) (h : 1 + a ≠ 0) : a ✳ ((c - a) / (1 + a)) = c := by
-  rw [multAdd_comm]; exact msub_multAdd c a h
+  rw [circ_comm]; exact msub_circ c a h
 
-/-- Corner-dial slice: `wAdd t a b = c` is `b = (c - a) / (1 + t * a)`. -/
-theorem sheet_dial (t a c : K) (h : 1 + t * a ≠ 0) : wAdd t a ((c - a) / (1 + t * a)) = c := by
-  have e : wAdd t a ((c - a) / (1 + t * a)) = a + (c - a) / (1 + t * a) * (1 + t * a) := by
-    unfold wAdd; ring
+/-- Corner-dial slice: `circK t a b = c` is `b = (c - a) / (1 + t * a)`. -/
+theorem sheet_dial (t a c : K) (h : 1 + t * a ≠ 0) : circK t a ((c - a) / (1 + t * a)) = c := by
+  have e : circK t a ((c - a) / (1 + t * a)) = a + (c - a) / (1 + t * a) * (1 + t * a) := by
+    unfold circK; ring
   rw [e, div_mul_cancel₀ _ h, add_sub_cancel]
 
 /-- Every slice passes through `(c, 0)` and `(0, c)`: the two fixed edges of the sheet. -/
-theorem sheet_edges (c : K) : c ✳ 0 = c ∧ 0 ✳ c = c := ⟨multAdd_zero c, zero_multAdd c⟩
+theorem sheet_edges (c : K) : c ✳ 0 = c ∧ 0 ✳ c = c := ⟨circ_zero c, zero_circ c⟩
 
 /-- The near-identity flow in closed form: `φ t x = 2 * x / (2 - t * x)` satisfies its defining
 relation. -/
@@ -113,7 +114,7 @@ end Field
 
 At rung 0, `d` copies of `a` added give the line `d * a` (`smul_eq_mul`). -/
 
-/-- Rung 1, count `d`, edge `1`: the corners of the `d`-cube, `2 ^ d` (so the mult-add power is
+/-- Rung 1, count `d`, edge `1`: the corners of the `d`-cube, `2 ^ d` (so the circle power is
 `2 ^ d - 1`). -/
 theorem cube_count (d : ℕ) : 1 + mpow (1 : ℕ) d = 2 ^ d := by
   rw [one_add_mpow]

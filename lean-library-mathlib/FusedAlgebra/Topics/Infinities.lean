@@ -3,15 +3,15 @@ module
 public import FusedAlgebra.Basic
 
 /-!
-# Infinities between countable and the continuum, through mult-add
+# Infinities between countable and the continuum, through the circle operation
 
 ## Main results
 
 * `sumOnes_eq`: `n` ones added make `n` (the countable side).
-* `maddOnes_succ`: `n` ones mult-added make `2 ^ n - 1` (the corner side).
-* `layers_eval`: the mult-add cube's layers `n.choose k`, weighted by `t ^ k`, fill
+* `circOnes_succ`: `n` ones composed make `2 ^ n - 1` (the corner side).
+* `layers_eval`: the circle operation cube's layers `n.choose k`, weighted by `t ^ k`, fill
   `(1 + t) ^ n`.
-* `wOnes_spec`: the zoomed mult-add `a + b + t * a * b`, folded `n` times on `1`, gives
+* `wOnes_spec`: the zoomed circle operation `a + b + t * a * b`, folded `n` times on `1`, gives
   `t * W + 1 = (1 + t) ^ n`; `t = 0` is plain addition (`wOnes_zero`).
 * `cantor`: no `α`-indexed list of 0/1 sequences contains them all: the infinite cube has more
   corners than axes. `single_inj`: but every axis gives its own corner.
@@ -20,26 +20,26 @@ public import FusedAlgebra.Basic
 
 All of this is known: `layers_eval` is the binomial theorem (`add_pow`), `cantor` is Cantor's
 theorem (`Function.cantor_surjective`), the rest are short inductions. The core-Lean original
-defined its own folds `sumOnes`, `maddOnes`, `wOnes` and Pascal rows `layers`; here they are
-`Finset.sum`, `MultAdd.mpow`, `MultAdd.wpow` and `Nat.choose`.
+defined its own folds `sumOnes`, `circOnes`, `wOnes` and Pascal rows `layers`; here they are
+`Finset.sum`, `CircleOp.mpow`, `CircleOp.wpow` and `Nat.choose`.
 -/
 
 @[expose] public section
 
 namespace Infinities
 
-open MultAdd Finset
+open CircleOp Finset
 
-/-! ### Sum of ones versus mult-add of ones -/
+/-! ### Sum of ones versus the circle operation of ones -/
 
 /-- `n` ones added make `n`. -/
 theorem sumOnes_eq (n : ℕ) : ∑ _i ∈ range n, 1 = n := by simp
 
-/-- `n` ones mult-added make `2 ^ n - 1`. -/
-theorem maddOnes_succ (n : ℕ) : mpow 1 n + 1 = 2 ^ n := by
+/-- `n` ones composed make `2 ^ n - 1`. -/
+theorem circOnes_succ (n : ℕ) : mpow 1 n + 1 = 2 ^ n := by
   rw [add_comm, one_add_mpow]
 
-/-! ### The mult-add cube's layers (Pascal), weighted by `t` -/
+/-! ### The circle operation cube's layers (Pascal), weighted by `t` -/
 
 /-- Layer `k` of the `n`-cube is the `n.choose k` corners with `k` switches on. Weighted by
 `t ^ k`, the layers fill `(1 + t) ^ n`. This is the binomial theorem, `add_pow`. -/
@@ -50,9 +50,10 @@ theorem layers_eval {R : Type*} [CommSemiring R] (t : R) (n : ℕ) :
 
 example : (List.range 4).map (Nat.choose 3) = [1, 3, 3, 1] := by decide
 
-/-! ### Zoomed mult-add: `a + b + t * a * b` (`t = 0` addition, `t = 1` mult-add) -/
+/-! ### The zoomed circle operation: `a + b + t * a * b` (`t = 0` addition, `t = 1` the circle
+operation) -/
 
-/-- The zoomed mult-add folded `n` times on `1` lifts to `(1 + t) ^ n`. -/
+/-- The zoomed circle operation folded `n` times on `1` lifts to `(1 + t) ^ n`. -/
 theorem wOnes_spec {R : Type*} [CommSemiring R] (t : R) (n : ℕ) :
     t * wpow t 1 n + 1 = (1 + t) ^ n := by
   simpa [add_comm] using one_add_mul_wpow t 1 n

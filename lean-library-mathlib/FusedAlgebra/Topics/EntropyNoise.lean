@@ -5,14 +5,14 @@ public import FusedAlgebra.Topics.InformationTheory
 public import FusedAlgebra.Topics.Finance
 
 /-!
-# Entropy and quantum noise on the mult-add cube
+# Entropy and quantum noise on the circle operation cube
 
 This file joins the information-theory kit (`InfoFused`) to the Pauli channels of
 `QuantumNoise`.
 
 ## Main results
 
-* The entropy weight. `certainty_absorbs_iff`: certainty absorbs under `wAdd k` exactly when
+* The entropy weight. `certainty_absorbs_iff`: certainty absorbs under `circK k` exactly when
   `k = -1`, so Tsallis' line `k = 1 - q` meets the "or" line only at `q = 2`.
   `escort_escort`: escorts of escorts multiply their orders.
 * The Pauli tetrahedron. `collision_parseval`: the collision sum `∑ p ^ 2` is
@@ -32,7 +32,7 @@ This file joins the information-theory kit (`InfoFused`) to the Pauli channels o
   the Kramers–Wannier lens sends it to the error odds `p / (1 - p)`.
 
 The inequalities are elementary (`cancellation_hides` is the two-point power mean inequality,
-`FinanceMultAdd.arith_mean_pow_le`). Nothing here uses real numbers or logarithms: Shannon and
+`FinanceCircle.arith_mean_pow_le`). Nothing here uses real numbers or logarithms: Shannon and
 von Neumann entropies as numbers, capacities and thresholds are not part of this file. The
 core-Lean original worked over `ℚ`; here the statements hold in any commutative ring, field of
 characteristic zero or linearly ordered field, as each one needs.
@@ -42,22 +42,22 @@ characteristic zero or linearly ordered field, as each one needs.
 
 namespace EntropyNoise
 
-open MultAdd QuantumNoise InfoFused
+open CircleOp QuantumNoise InfoFused
 
 variable {R : Type*} {K : Type*}
 
 /-! ### The entropy weight -/
 
-/-- Certainty swallows everything, `wAdd k a 1 = 1` for every `a`, exactly when `k = -1`. The
+/-- Certainty swallows everything, `circK k a 1 = 1` for every `a`, exactly when `k = -1`. The
 Tsallis laws (`k = 1 - q`) meet the "or" laws only there, at `q = 2`. -/
-theorem certainty_absorbs_iff [CommRing R] (k : R) : (∀ a : R, wAdd k a 1 = 1) ↔ k = -1 := by
+theorem certainty_absorbs_iff [CommRing R] (k : R) : (∀ a : R, circK k a 1 = 1) ↔ k = -1 := by
   constructor
   · intro h
     have h1 := h 1
-    unfold wAdd at h1
+    unfold circK at h1
     linear_combination h1
   · rintro rfl a
-    unfold wAdd; ring
+    unfold circK; ring
 
 /-- Raising every entry to `a` then to `b` is raising to `a * b`: escorts of escorts. -/
 theorem escort_powers [Monoid R] (l : List R) (a b : ℕ) :
@@ -251,10 +251,10 @@ theorem pattern_linear_entropy [CommRing R] (c : R) (n : ℕ) :
 
 /-- The net channel after `n` stacked flips is purer than its fault pattern:
 `((1 + x) / 2) ^ n ≤ (1 + x ^ n) / 2` for `x = λ ^ 2`. This is the two-point power mean
-inequality `FinanceMultAdd.arith_mean_pow_le`. -/
+inequality `FinanceCircle.arith_mean_pow_le`. -/
 theorem cancellation_hides [Field K] [LinearOrder K] [IsStrictOrderedRing K] (x : K)
     (h0 : 0 ≤ x) (n : ℕ) : ((1 + x) / 2) ^ n ≤ (1 + x ^ n) / 2 := by
-  simpa using FinanceMultAdd.arith_mean_pow_le zero_le_one h0 n
+  simpa using FinanceCircle.arith_mean_pow_le zero_le_one h0 n
 
 /-- At `n = 2` the purity gap is a perfect square. -/
 theorem gap_two [Field K] [CharZero K] (l : K) :

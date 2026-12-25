@@ -14,5 +14,5 @@
   statements of Lucas's theorem and the binomial theorem.
 - `fermat` is now stated for every integer `a` (the original was for `a : ℕ` cast to `ℤ`);
   `binomial` holds in any commutative semiring.
-- New: `mpow_prime_modEq`, the mult-add reading of `frobenius` (`mpow x p ≡ x ^ p [ZMOD p]`).
+- New: `mpow_prime_modEq`, the circle operation reading of `frobenius` (`mpow x p ≡ x ^ p [ZMOD p]`).
 - Only the converse half of `aks_middle` needed a real proof.

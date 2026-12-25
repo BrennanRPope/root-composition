@@ -3,7 +3,7 @@ pow_emod_of	mathlib	Int.ModEq.pow	`x ^ n % m = (x % m) ^ n % m` is `(Int.ModEq.p
 cube_mod9	ported	Fermat3.cube_mod9	same statement
 case1	ported	Fermat3.case1	same statement, proved from cube_mod9; mathlib has it as `fermatLastTheoremThree_case_1`, but that is private to Mathlib.NumberTheory.FLT.Three
 mpow_three	ported	Fermat3.mpow_three	generalised from ℤ to any commutative ring
-flt3_multAdd_iff	ported	Fermat3.flt3_multAdd_iff	generalised from ℚ to any field
+flt3_multAdd_iff	ported	Fermat3.flt3_circ_iff	generalised from ℚ to any field
 cube_mod3	ported	Fermat3.cube_mod3	same statement
 sum_mod3	ported	Fermat3.sum_mod3	same statement
 dvd_of_dvd_mul_cop	mathlib	IsCoprime.dvd_of_dvd_mul_left	with IsCoprime k m in place of Int.gcd k m = 1 (`Int.isCoprime_iff_gcd_eq_one`)
@@ -119,7 +119,7 @@ no_sol	ported	Fermat3.no_sol	restated as `∀ x y z, ¬ Sol x y z` (the index n 
 primitive_of_sol	mathlib	fermatLastTheoremWith_of_fermatLastTheoremWith_coprime	reduction to primitive solutions; its hypotheses are contradictory by `fermatLastTheoremThree`, and mathlib's general reduction is the named lemma
 flt3	ported	Fermat3.flt3	same statement; corollary of mathlib's `fermatLastTheoremThree` via `fermatLastTheoremFor_iff_int`
 flt3_nat	ported	Fermat3.flt3_nat	same statement; corollary of mathlib's `fermatLastTheoremThree`
-flt3_multAdd	ported	Fermat3.flt3_multAdd	same statement; corollary of mathlib's `fermatLastTheoremThree`
+flt3_multAdd	ported	Fermat3.flt3_circ	same statement; corollary of mathlib's `fermatLastTheoremThree`
 sum_cubes	ported	Fermat3.sum_cubes	generalised from ℤ to any commutative ring
 second_factor	ported	Fermat3.second_factor	generalised from ℤ to any commutative ring
 gcd_factors	ported	Fermat3.gcd_factors	hypothesis IsCoprime x y in place of Int.gcd x y = 1; conclusion unchanged

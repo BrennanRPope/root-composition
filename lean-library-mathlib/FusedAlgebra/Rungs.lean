@@ -8,20 +8,20 @@ public import FusedAlgebra.Basic
 Rung `n` of the fused ladder is the ordinary hyperoperation conjugated by `x ↦ x + 1`, on `ℕ`:
 
 * rung 1: `sadd a b = a + b + 1`, the lift of addition;
-* rung 2: `a ✳ b = a + b + a * b`, the lift of multiplication (mult-add);
+* rung 2: `a ✳ b = a + b + a * b`, the lift of multiplication (the circle operation);
 * rung 3: `fexp a b = (a + 1) ^ (b + 1) - 1`, the fused exponent;
 * rung 4: `ftet a b`, fused tetration;
 * rung 5: `fpent a b`, fused pentation.
 
 This is the mathlib form of `FusedAlgebra.Rungs`. The whole ladder is one definition,
-`MultAdd.rung`, built on mathlib's `hyperoperation`; the named rungs are its first five values
+`CircleOp.rung`, built on mathlib's `hyperoperation`; the named rungs are its first five values
 (`rung_one`, …, `rung_five`), and "each rung is the rung below, iterated" is the single theorem
 `rung_succ_succ`.
 -/
 
 @[expose] public section
 
-namespace MultAdd
+namespace CircleOp
 
 /-! ### The ladder -/
 
@@ -83,7 +83,7 @@ theorem rung_one (a b : ℕ) : rung 1 a b = sadd a b := by
   rw [rung, hyperoperation_one, sadd]; lia
 
 theorem rung_two (a b : ℕ) : rung 2 a b = a ✳ b := by
-  rw [rung, hyperoperation_two, ← multAdd_add_one, Nat.add_sub_cancel]
+  rw [rung, hyperoperation_two, ← circ_add_one, Nat.add_sub_cancel]
 
 theorem rung_three (a b : ℕ) : rung 3 a b = fexp a b := by
   rw [rung, hyperoperation_three, fexp]
@@ -123,26 +123,26 @@ theorem fpent_add_one (a b : ℕ) : fpent a b + 1 = pent (a + 1) (b + 1) :=
 /-- `0` is a left absorber of the fused exponent. -/
 @[simp] theorem fexp_zero_left (b : ℕ) : fexp 0 b = 0 := by simp [fexp]
 
-/-- The fused exponent carries mult-add inside it. -/
-theorem fexp_eq_multAdd (a b : ℕ) : fexp a b = a ✳ ((a + 1) ^ b - 1) := by
+/-- The fused exponent carries the circle operation inside it. -/
+theorem fexp_eq_circ (a b : ℕ) : fexp a b = a ✳ ((a + 1) ^ b - 1) := by
   apply Nat.add_right_cancel (m := 1)
   have h : (a + 1) ^ b - 1 + 1 = (a + 1) ^ b := Nat.sub_add_cancel (Nat.pow_pos a.succ_pos)
-  rw [fexp_add_one, multAdd_add_one, h, pow_succ']
+  rw [fexp_add_one, circ_add_one, h, pow_succ']
 
-/-- Right distributivity over mult-add: `fexp (a ✳ b) c = fexp a c ✳ fexp b c`. -/
-theorem fexp_multAdd_left (a b c : ℕ) : fexp (a ✳ b) c = fexp a c ✳ fexp b c := by
+/-- Right distributivity over the circle operation: `fexp (a ✳ b) c = fexp a c ✳ fexp b c`. -/
+theorem fexp_circ_left (a b c : ℕ) : fexp (a ✳ b) c = fexp a c ✳ fexp b c := by
   apply Nat.add_right_cancel (m := 1)
-  rw [fexp_add_one, multAdd_add_one, multAdd_add_one, fexp_add_one, fexp_add_one, mul_pow]
+  rw [fexp_add_one, circ_add_one, circ_add_one, fexp_add_one, fexp_add_one, mul_pow]
 
 /-- Tower law: `fexp (fexp a b) c = fexp a (b ✳ c)`. -/
 theorem fexp_fexp (a b c : ℕ) : fexp (fexp a b) c = fexp a (b ✳ c) := by
   apply Nat.add_right_cancel (m := 1)
-  rw [fexp_add_one, fexp_add_one, fexp_add_one, multAdd_add_one, pow_mul]
+  rw [fexp_add_one, fexp_add_one, fexp_add_one, circ_add_one, pow_mul]
 
 /-- Sum law: `fexp a (sadd b c) = fexp a b ✳ fexp a c`. -/
 theorem fexp_sadd (a b c : ℕ) : fexp a (sadd b c) = fexp a b ✳ fexp a c := by
   apply Nat.add_right_cancel (m := 1)
-  rw [fexp_add_one, multAdd_add_one, fexp_add_one, fexp_add_one, sadd_add_one, ← pow_add]
+  rw [fexp_add_one, circ_add_one, fexp_add_one, fexp_add_one, sadd_add_one, ← pow_add]
 
 theorem fexp_not_assoc : fexp (fexp 1 2) 1 ≠ fexp 1 (fexp 2 1) := by decide
 
@@ -152,7 +152,7 @@ theorem fexp_example : fexp (fexp 1 2) 1 = 63 ∧ fexp 1 (fexp 2 1) = 511 := by 
 
 /-! ### Each rung is the rung below, iterated -/
 
-theorem multAdd_succ (a b : ℕ) : a ✳ (b + 1) = sadd a (a ✳ b) := by
+theorem circ_succ (a b : ℕ) : a ✳ (b + 1) = sadd a (a ✳ b) := by
   rw [← rung_two, ← rung_two, ← rung_one, rung_succ_succ]
 
 theorem fexp_succ (a b : ℕ) : fexp a (b + 1) = a ✳ fexp a b := by
@@ -203,9 +203,9 @@ theorem ftet_not_assoc : ftet (ftet 1 1) 1 ≠ ftet 1 (ftet 1 1) := by
 theorem ftet_not_comm : ftet 1 2 ≠ ftet 2 1 := by
   simp [ftet]
 
-/-- The rung-3 laws stop at rung 4: distributivity over mult-add fails ... -/
-theorem ftet_multAdd_left_ne : ftet (1 ✳ 1) 1 ≠ ftet 1 1 ✳ ftet 1 1 := by
-  simp [ftet, multAdd]
+/-- The rung-3 laws stop at rung 4: distributivity over the circle operation fails ... -/
+theorem ftet_circ_left_ne : ftet (1 ✳ 1) 1 ≠ ftet 1 1 ✳ ftet 1 1 := by
+  simp [ftet, circ]
 
 /-- ... the tower law fails ... -/
 theorem ftet_ftet_ne : ftet (ftet 1 1) 1 ≠ ftet 1 (fexp 1 1) := by
@@ -215,4 +215,4 @@ theorem ftet_ftet_ne : ftet (ftet 1 1) 1 ≠ ftet 1 (fexp 1 1) := by
 theorem ftet_sadd_ne : ftet 1 (sadd 1 1) ≠ fexp (ftet 1 1) (ftet 1 1) := by
   simp [ftet, fexp, sadd]
 
-end MultAdd
+end CircleOp

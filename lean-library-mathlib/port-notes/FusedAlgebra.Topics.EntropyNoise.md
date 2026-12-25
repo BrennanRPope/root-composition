@@ -1,7 +1,7 @@
 # FusedAlgebra.Topics.EntropyNoise: port remarks
 
 - New import: `FusedAlgebra.Topics.Finance`. `cancellation_hides` is the two-point power mean
-  inequality `FinanceMultAdd.arith_mean_pow_le` at `(1, x)`. This also showed that the original
+  inequality `FinanceCircle.arith_mean_pow_le` at `(1, x)`. This also showed that the original
   hypothesis `x ≤ 1` is not needed; it was removed (a strengthening).
 - The "written without `abs`" statements (`mul_bound`, `octahedron_in_ball`,
   `compose_stays_in_octahedron`, `compose_stays_in_cube`) are restated with `|·|`. They are

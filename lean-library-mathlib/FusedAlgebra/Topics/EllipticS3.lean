@@ -5,9 +5,9 @@ public import FusedAlgebra.Basic
 /-!
 # Why the primes' turning angles live on the 3-sphere
 
-Every law on the landscape `(k, q)` is mult-add's lift in `2 × 2` matrices: the number `1 + a`
-becomes the matrix `1 + a • G` with `G = !![k, 1; -q, 0]` (trace `k`, determinant `q`). In the
-turning country `k² < 4q` the matrix has no eigenvalue in the base field, and the rotations with
+Every law on the landscape `(k, q)` is the circle operation's lift in `2 × 2` matrices: the number
+`1 + a` becomes the matrix `1 + a • G` with `G = !![k, 1; -q, 0]` (trace `k`, determinant `q`). In
+the turning country `k² < 4q` the matrix has no eigenvalue in the base field, and the rotations with
 a given trace sit on the 3-sphere of unit quaternions.
 
 This is the mathlib form of `FusedAlgebra.Topics.EllipticS3`. The original wrote every matrix
@@ -23,7 +23,7 @@ over any commutative ring and the quaternions are mathlib's `ℍ[ℝ]`.
 
 ## Main results
 
-* `one_add_smul_gen_mul`: `(1 + a • G) * (1 + b • G) = (1 - q * a * b) • 1 + wAdd k a b • G`.
+* `one_add_smul_gen_mul`: `(1 + a • G) * (1 + b • G) = (1 - q * a * b) • 1 + circK k a b • G`.
 * `gen_mul_self`: Cayley–Hamilton for `G` (a special case of mathlib's
   `Matrix.aeval_self_charpoly`).
 * `turning_no_wall`: when `k² < 4q` the polynomial `l² - kl + q` has no root.
@@ -33,18 +33,18 @@ over any commutative ring and the quaternions are mathlib's `ℍ[ℝ]`.
 * `circle_moments`, `sphere_moments`: the first moments are the central binomial coefficients
   (circle) and the Catalan numbers (3-sphere, the Sato–Tate moments).
 
-All of this is known mathematics; the file records how it reads through mult-add.
+All of this is known mathematics; the file records how it reads through the circle operation.
 -/
 
 @[expose] public section
 
 namespace EllipticS3
 
-open MultAdd Matrix
+open CircleOp Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-! ### Every law on the map is mult-add's lift in `2 × 2` matrices -/
+/-! ### Every law on the map is the circle operation's lift in `2 × 2` matrices -/
 
 /-- The generator `G = !![k, 1; -q, 0]`, the companion matrix of `X² - kX + q`. -/
 def gen (k q : R) : Matrix (Fin 2) (Fin 2) R := !![k, 1; -q, 0]
@@ -63,13 +63,13 @@ theorem gen_mul_self (k q : R) : gen k q * gen k q = k • gen k q - q • 1 := 
   fin_cases i <;> fin_cases j <;> simp [gen, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 /-- The matrix lift: `(1 + a • G) * (1 + b • G) = (1 - q * a * b) • 1 + N • G` with
-`N = wAdd k a b = a + b + k * a * b`. Dividing by `D = 1 - q * a * b` gives the operation
+`N = circK k a b = a + b + k * a * b`. Dividing by `D = 1 - q * a * b` gives the operation
 `F = N / D` of the landscape point `(k, q)`. -/
 theorem one_add_smul_gen_mul (k q a b : R) :
-    (1 + a • gen k q) * (1 + b • gen k q) = (1 - q * a * b) • 1 + wAdd k a b • gen k q := by
+    (1 + a • gen k q) * (1 + b • gen k q) = (1 - q * a * b) • 1 + circK k a b • gen k q := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [gen, wAdd, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [gen, circK, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 /-! ### The turning country has no wall -/
 
@@ -82,14 +82,14 @@ theorem turning_no_wall [LinearOrder R] [IsStrictOrderedRing R] (k q l : R)
 /-! ### Bad primes: Frobenius on the lift is the `p`-th power -/
 
 /-- Turning (non-split) torus: `u ^ (p + 1) = 1`, so `v = u ^ p` satisfies `v * u = 1` and the
-mult-add of `v - 1` and `u - 1` is `0`. Frobenius sends the point to its mult-add inverse
+the circle operation of `v - 1` and `u - 1` is `0`. Frobenius sends the point to its circle inverse
 (`a_p = -1`). -/
 theorem nonsplit_frob_is_inverse (u v : R) (h : v * u = 1) : (v - 1) ✳ (u - 1) = 0 := by
-  unfold multAdd; linear_combination h
+  unfold circ; linear_combination h
 
 /-- Split torus: `u ^ p = u`, so Frobenius fixes the lift (`a_p = 1`). -/
 theorem split_frob_fixes (u v : R) (h : v = u) : (v - 1) ✳ 0 = u - 1 := by
-  rw [multAdd_zero, h]
+  rw [circ_zero, h]
 
 /-! ### Points are fixed points: the wall polynomial at `1` -/
 

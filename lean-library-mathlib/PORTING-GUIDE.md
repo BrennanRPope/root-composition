@@ -29,7 +29,7 @@ Say plainly which results are already known mathematics (and where they are in m
 
 namespace OriginalNamespace
 
-open MultAdd   -- brings the scoped `✳` notation into scope
+open CircleOp   -- brings the scoped `✳` notation into scope
 
 …
 
@@ -41,7 +41,7 @@ Keep the original namespace of each module so names map one to one.
 
 ## The core API (read `FusedAlgebra/Basic.lean`, `Rungs.lean`, `Cube.lean` first)
 
-Mult-add is `a ✳ b = a + b + a * b` (`MultAdd.multAdd`, scoped notation, precedence 65, the same
+The circle operation is `a ✳ b = a + b + a * b` (`CircleOp.circ`, scoped notation, precedence 65, the same
 as `+`, so write `1 + (a ✳ b)` with parentheses). It is mathlib's circle operation: multiplication
 in `PreQuasiregular R`. The old names changed; the full tables are
 `port-notes/FusedAlgebra.Base.tsv`, `…Rungs.tsv`, `…Cube.tsv`. The ones you will hit most:
@@ -49,9 +49,9 @@ in `PreQuasiregular R`. The old names changed; the full tables are
 | core Lean | mathlib port |
 |---|---|
 | `a ⊞ b` | `a ✳ b` |
-| `multAdd_lift`, `multAdd_lift'` | `one_add_multAdd`, `multAdd_add_one` |
-| `mpow_lift`, `wAdd_lift`, `wpow_lift` | `one_add_mpow`, `one_add_mul_wAdd`, `one_add_mul_wpow` |
-| `foldMA`, `foldMA_lift` | `multAddList`, `one_add_multAddList` |
+| `multAdd_lift`, `multAdd_lift'` | `one_add_circ`, `circ_add_one` |
+| `mpow_lift`, `wAdd_lift`, `wpow_lift` | `one_add_mpow`, `one_add_mul_circK`, `one_add_mul_wpow` |
+| `foldMA`, `foldMA_lift` | `foldCirc`, `one_add_foldCirc` |
 | `pw x n`, `prodL`, `sumL`, `groups` | `x ^ n`, `List.prod`, `List.sum`, `List.sublists'` |
 | `Cube.layer n k`, `Cube.fact n` | `Nat.choose n k`, `Nat.factorial n` |
 | `tet`, `pent` | still `tet`, `pent`, now `hyperoperation 4`, `hyperoperation 5` |
@@ -80,7 +80,7 @@ in `PreQuasiregular R`. The old names changed; the full tables are
 
 ## Style (the build must be warning-free)
 
-- Mathlib naming: `snake_case` theorems named after their statement (`one_add_multAdd`, not
+- Mathlib naming: `snake_case` theorems named after their statement (`one_add_circ`, not
   `multAdd_lift`), `lowerCamelCase` defs, `UpperCamelCase` structures and types. Rename where the
   original breaks this, and record the rename.
 - Every `def`, `structure`, `class`, `instance` with a name, and every main theorem gets a

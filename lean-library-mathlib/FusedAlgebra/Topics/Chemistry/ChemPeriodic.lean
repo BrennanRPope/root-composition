@@ -14,8 +14,8 @@ electrons (`diagCap`, `diagCap_closed`): 2, 2, 8, 8, 18, 18, 32, 32, which are J
 periods (`diagonals`); the usual table merges the first two (`periodLen`, `periods`), giving
 noble gases at 2, 10, 18, 36, 54, 86, 118 (`nobleZ`, `noble_gases`).
 
-The dial: the `q`-integer `[n]_q` is `n` copies of `1` under weighted mult-add with `k = q - 1`
-(`q_integer`, `q_integer_classical`).
+The dial: the `q`-integer `[n]_q` is `n` copies of `1` under the weighted circle operation with
+`k = q - 1` (`q_integer`, `q_integer_classical`).
 
 The sum of the first odd numbers being a square is classical; the rest is counting.
 -/
@@ -24,11 +24,11 @@ The sum of the first odd numbers being a square is classical; the rest is counti
 
 namespace ChemPeriodic
 
-open MultAdd Finset
+open CircleOp Finset
 
 /-- The shell square: `(m + 1) ^ 2 = 1 + m ✳ m`, with `m = n - 1`. -/
 theorem shell_square {R : Type*} [CommSemiring R] (m : R) : (m + 1) ^ 2 = 1 + (m ✳ m) := by
-  rw [one_add_multAdd]; ring
+  rw [one_add_circ]; ring
 
 /-- Orbitals in subshells `l = 0, …, m`: the sum of `2 * l + 1`. -/
 def shellOrbitals (m : ℕ) : ℕ := ∑ l ∈ range (m + 1), (2 * l + 1)
@@ -49,9 +49,9 @@ theorem shell_capacity (m : ℕ) : 2 * shellOrbitals m = 2 * (m + 1) ^ 2 := by
   rw [gnomons_fill]
 
 /-- SO(4): two independent spins with multiplicity `n` each give `n * n` states, and `n - 1`
-mult-adds with itself. This is `one_add_multAdd`. -/
+composes with itself. This is `one_add_circ`. -/
 theorem two_spins {R : Type*} [CommSemiring R] (a b : R) : (a + 1) * (b + 1) = 1 + (a ✳ b) := by
-  rw [one_add_multAdd]; ring
+  rw [one_add_circ]; ring
 
 /-! ### Madelung diagonals and the periods -/
 
@@ -90,7 +90,7 @@ theorem period_is_diagonal (k : ℕ) : periodLen (2 * k + 1) = diagCap (2 * k + 
 
 /-! ### The dial: `q`-integers -/
 
-/-- `n` copies of `1` under `wAdd k` lift to `(1 + k) ^ n`: with `q = k + 1`, that is `q ^ n`, so
+/-- `n` copies of `1` under `circK k` lift to `(1 + k) ^ n`: with `q = k + 1`, that is `q ^ n`, so
 the weighted power is the `q`-integer `(q ^ n - 1) / (q - 1)`. -/
 theorem q_integer {R : Type*} [CommSemiring R] (k : R) (n : ℕ) :
     1 + k * wpow k 1 n = (1 + k) ^ n := by

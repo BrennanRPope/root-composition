@@ -3,19 +3,19 @@ module
 public import FusedAlgebra.Topics.LinearAlgebra
 
 /-!
-# Fields of jets, mult-add, and the velocity gradient
+# Fields of jets, the circle operation, and the velocity gradient
 
 This is the mathlib form of `FusedAlgebra.Topics.JetFields`.
 
 * A 1-jet with corner weight `k` is a point of `WDual k = R[ε]/(ε² - k ε)`. With `k = 0` these
   are the dual numbers (`WDual.dualNumberEquiv`); with `k ≠ 0` they are the values at two points
   `k` apart (`WDual.twoPt`, a ring homomorphism to `R × R`, and `WDual.twoPtEquiv`). Units
-  `1 + a ε` multiply by weighted mult-add (`WDual.mk_one_mul_mk_one`). The wall `1 + k * a = 0`
-  is where the unit vanishes at the second point (`WDual.wall_no_inverse`).
-* `Jet2 R = R[ε]/(ε³)` holds 2-jets. Relative jets mult-add with the cube cut after layer 2
+  `1 + a ε` multiply by the weighted circle operation (`WDual.mk_one_mul_mk_one`). The wall
+  `1 + k * a = 0` is where the unit vanishes at the second point (`WDual.wall_no_inverse`).
+* `Jet2 R = R[ε]/(ε³)` holds 2-jets. Relative jets compose with the cube cut after layer 2
   (`Jet2.cube_depth_two`), and the way back is a finite sum (`Jet2.nilpotent_inverse`).
-* The step `x ↦ x + h • u x` has volume change `det (1 + h • ∇u)`, the mult-add cube of the
-  gradient (`LinearAlgebraMA.det_one_add_smul_fin_three`, `det_diag_cube`). For a traceless
+* The step `x ↦ x + h • u x` has volume change `det (1 + h • ∇u)`, the circle operation cube of the
+  gradient (`LinearAlgebraCirc.det_one_add_smul_fin_three`, `det_diag_cube`). For a traceless
   gradient, layer 2 is rotation against strain (`e2_vorticity_strain`) and layer 3 is strain
   self-amplification plus vortex stretching (`det_vorticity_strain`).
 * Restricted Euler (Vieillefosse 1982, Cantwell 1992): with `reStep X = -3 • X² + trace X² • 1`,
@@ -38,9 +38,9 @@ solutions.
 
 @[expose] public section
 
-namespace MultAdd.JetFields
+namespace CircleOp.JetFields
 
-open MultAdd LinearAlgebraMA Matrix Finset
+open CircleOp LinearAlgebraCirc Matrix Finset
 
 /-! ### Weighted dual numbers: `R[ε]/(ε² - k ε)` -/
 
@@ -110,18 +110,19 @@ instance instCommRing : CommRing (WDual k) where
 theorem eps_mul_eps : (⟨0, 1⟩ : WDual k) * ⟨0, 1⟩ = ⟨0, k⟩ := by
   ext <;> simp
 
-/-- Units multiply by weighted mult-add: `(1 + a ε) * (1 + b ε) = 1 + (wAdd k a b) ε`. -/
-theorem mk_one_mul_mk_one (a b : R) : (⟨1, a⟩ : WDual k) * ⟨1, b⟩ = ⟨1, wAdd k a b⟩ := by
-  ext <;> simp [wAdd]; ring
+/-- Units multiply by the weighted circle operation: `(1 + a ε) * (1 + b ε) = 1 + (circK k a b) ε`.
+-/
+theorem mk_one_mul_mk_one (a b : R) : (⟨1, a⟩ : WDual k) * ⟨1, b⟩ = ⟨1, circK k a b⟩ := by
+  ext <;> simp [circK]; ring
 
-/-- With weight `1` the units multiply by plain mult-add. -/
-theorem units_multAdd (a b : R) : (⟨1, a⟩ : WDual (1 : R)) * ⟨1, b⟩ = ⟨1, a ✳ b⟩ := by
-  rw [mk_one_mul_mk_one, wAdd_one]
+/-- With weight `1` the units multiply by the plain circle operation. -/
+theorem units_circ (a b : R) : (⟨1, a⟩ : WDual (1 : R)) * ⟨1, b⟩ = ⟨1, a ✳ b⟩ := by
+  rw [mk_one_mul_mk_one, circK_one]
 
 /-- With weight `0` (dual numbers, 1-jets) the corner is dropped: relative slopes add. This is
 the logarithmic derivative of a product. -/
 theorem dual_units_add (a b : R) : (⟨1, a⟩ : WDual (0 : R)) * ⟨1, b⟩ = ⟨1, a + b⟩ := by
-  rw [mk_one_mul_mk_one, wAdd_weight_zero]
+  rw [mk_one_mul_mk_one, circK_weight_zero]
 
 /-- At order 1 only layer 1 survives: relative jets just add. -/
 theorem cube_depth_one (a₁ a₂ a₃ : R) :
@@ -194,7 +195,7 @@ theorem wall_no_inverse (a : K) (hw : 1 + k * a = 0) (y : WDual k) :
   simp only [map_mul, map_one, Prod.snd_mul, Prod.snd_one, twoPt_apply, hw, zero_mul] at h2
   exact zero_ne_one h2
 
-/-- Off the wall, the inverse is the weighted mult-add way back `-a / (1 + k * a)`. -/
+/-- Off the wall, the inverse is the weighted circle operation way back `-a / (1 + k * a)`. -/
 theorem off_wall_inverse (a : K) (hw : 1 + k * a ≠ 0) :
     (⟨1, a⟩ : WDual k) * ⟨1, -a / (1 + k * a)⟩ = 1 := by
   ext
@@ -283,31 +284,31 @@ theorem leibniz2 (x y : Jet2 R) :
     2 * (x * y).c2 = x.c0 * (2 * y.c2) + 2 * (x.c1 * y.c1) + (2 * x.c2) * y.c0 := by
   simp; ring
 
-/-- Jet order is cube depth. Three relative 2-jets (no constant term) mult-add to their sum plus
+/-- Jet order is cube depth. Three relative 2-jets (no constant term) compose to their sum plus
 the three pair corners; the triple corner, which would sit at `ε³`, is gone. -/
 theorem cube_depth_two (a₁ b₁ a₂ b₂ a₃ b₃ : R) :
     (⟨0, a₁, b₁⟩ : Jet2 R) ✳ (⟨0, a₂, b₂⟩ ✳ ⟨0, a₃, b₃⟩) =
       ⟨0, a₁ + a₂ + a₃, (b₁ + b₂ + b₃) + (a₁ * a₂ + a₁ * a₃ + a₂ * a₃)⟩ := by
-  ext <;> simp [multAdd] <;> ring
+  ext <;> simp [circ] <;> ring
 
 /-- No wall in jet space. A relative jet `ν` has the finite way back `-ν + ν ^ 2` (the geometric
 series stops because `ε³ = 0`). -/
 theorem nilpotent_inverse (a b : R) : (⟨0, a, b⟩ : Jet2 R) ✳ ⟨0, -a, -b + a ^ 2⟩ = 0 := by
-  ext <;> simp [multAdd]; ring
+  ext <;> simp [circ]; ring
 
 end Jet2
 
-/-! ### The velocity gradient: the mult-add cube of the step `x ↦ x + h • u x` -/
+/-! ### The velocity gradient: the circle operation cube of the step `x ↦ x + h • u x` -/
 
 section Gradient
 
 variable {R : Type*} [CommRing R]
 
-/-- In principal axes the step's volume change is literally mult-add:
+/-- In principal axes the step's volume change is literally the circle operation:
 `det (1 + h • diagonal ![a, b, c]) = 1 + (h * a ✳ h * b ✳ h * c)`. -/
 theorem det_diag_cube (h a b c : R) :
     det (1 + h • diagonal ![a, b, c]) = 1 + ((h * a) ✳ (h * b) ✳ (h * c)) := by
-  simp [det_fin_three, multAdd]; ring
+  simp [det_fin_three, circ]; ring
 
 /-- The layers of a diagonal gradient are the cube's layers of `(a, b, c)`. -/
 theorem diag_layers (a b c : R) :
@@ -548,4 +549,4 @@ theorem box_minor_zero (u v : ℕ → ℕ → R) (n : ℕ)
 
 end Grid
 
-end MultAdd.JetFields
+end CircleOp.JetFields

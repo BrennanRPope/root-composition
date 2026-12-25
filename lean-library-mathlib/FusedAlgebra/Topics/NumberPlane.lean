@@ -3,7 +3,7 @@ module
 public import FusedAlgebra.Topics.Landscape
 
 /-!
-# Every point of the landscape is mult-add in a number system
+# Every point of the landscape is the circle operation in a number system
 
 Pick a new unit `u` with `u ^ 2 = k * u - q`. Numbers are `a + b * u`. Multiplying the two
 "tilted ones" `1 + x * u` and `1 + y * u` gives
@@ -27,8 +27,8 @@ coordinates of the product and the norm `QuadraticAlgebra.norm` of mathlib.
 * `four_norm`, `norm_nonneg_turning`, `norm_border`, `norm_walls`: the sign of `4 * q - k ^ 2`
   picks the geometry: Euclid (`k ^ 2 < 4 * q`), Galileo (`k ^ 2 = 4 * q`), Einstein
   (`k ^ 2 > 4 * q`). `four_norm` is mathlib's `QuadraticAlgebra.four_mul_norm_eq` in coordinates.
-* `norm_multAdd_lift`, `unit_circle_is_hyperbola`: at mult-add's own point `(1, 0)` the norm of a
-  tilted one is its lift, and the unit circle is the hyperbola `x ✳ y = 0`.
+* `norm_circ_lift`, `unit_circle_is_hyperbola`: at the circle operation's own point `(1, 0)` the
+  norm of a tilted one is its lift, and the unit circle is the hyperbola `x ✳ y = 0`.
 
 This is classical (Clifford 1873, Study, Yaglom's *A Simple Non-Euclidean Geometry*): the three
 corners `(0, 1)`, `(0, 0)`, `(0, -1)` are the complex, dual and split-complex numbers. Everything
@@ -39,7 +39,7 @@ holds in any commutative ring; the original worked over `ℤ`.
 
 namespace SimpleLaws
 
-open MultAdd
+open CircleOp
 
 variable {R : Type*} [CommRing R]
 
@@ -104,18 +104,18 @@ theorem mul_assoc_u (k q a b c d e f : R) :
 theorem tilted_re (q x y : R) : mre q 1 x 1 y = LandscapeMap.den q x y := by
   simp only [mre_def, LandscapeMap.den_def]; ring
 
-/-- The `u`-part of `(1 + x * u) * (1 + y * u)` is the landscape numerator, the weighted mult-add
-of `x` and `y`. -/
+/-- The `u`-part of `(1 + x * u) * (1 + y * u)` is the landscape numerator, the weighted circle
+operation of `x` and `y`. -/
 theorem tilted_u (k x y : R) : mu k 1 x 1 y = LandscapeMap.num k x y := by
   simp only [mu_def, LandscapeMap.num_def]; ring
 
-/-- At mult-add's own point `(k, q) = (1, 0)` the unit is idempotent (`u ^ 2 = u`) and the
-`u`-part is plain mult-add. -/
-theorem multAdd_point_u (x y : R) : mu 1 1 x 1 y = x ✳ y := by
-  simp only [mu_def, multAdd_def]; ring
+/-- At the circle operation's own point `(k, q) = (1, 0)` the unit is idempotent (`u ^ 2 = u`) and
+the `u`-part is the plain circle operation. -/
+theorem circ_point_u (x y : R) : mu 1 1 x 1 y = x ✳ y := by
+  simp only [mu_def, circ_def]; ring
 
-/-- At mult-add's own point the real part is `1`: there is nothing to divide by. -/
-theorem multAdd_point_re (x y : R) : mre 0 1 x 1 y = 1 := by simp [mre_def]
+/-- At the circle operation's own point the real part is `1`: there is nothing to divide by. -/
+theorem circ_point_re (x y : R) : mre 0 1 x 1 y = 1 := by simp [mre_def]
 
 /-- The complex corner `(0, 1)`, `u = i`: slopes add like tangents, `(x + y) / (1 - x * y)`. -/
 theorem complex_point (x y : R) : mu 0 1 x 1 y = x + y ∧ mre 1 1 x 1 y = 1 - x * y := by
@@ -187,24 +187,24 @@ theorem norm_nonneg_turning [LinearOrder R] [IsStrictOrderedRing R] (k q a b : R
   rw [four_norm]
   exact add_nonneg (sq_nonneg _) (mul_nonneg (sub_nonneg.2 h) (sq_nonneg b))
 
-/-! ### Mult-add's own geometry: its unit circle is Boyle's hyperbola -/
+/-! ### The circle operation's own geometry: its unit circle is Boyle's hyperbola -/
 
 /-- At `(1, 0)` the norm is `a * (a + b)`: in the coordinates `X = a`, `Y = a + b` it is
 `X * Y`. -/
-theorem norm_multAdd (a b : R) : norm 1 0 a b = a * (a + b) := by
+theorem norm_circ (a b : R) : norm 1 0 a b = a * (a + b) := by
   simp only [norm_def]; ring
 
-/-- The tilted one `1 + x * u` at mult-add's point has norm `1 + x`: its lift. -/
-theorem norm_multAdd_tilted (x : R) : norm 1 0 1 x = 1 + x := by
+/-- The tilted one `1 + x * u` at the circle operation's point has norm `1 + x`: its lift. -/
+theorem norm_circ_tilted (x : R) : norm 1 0 1 x = 1 + x := by
   simp only [norm_def]; ring
 
 /-- The product of two tilted ones has norm `(1 + x) * (1 + y) = 1 + (x ✳ y)`. -/
-theorem norm_multAdd_lift (x y : R) : norm 1 0 (mre 0 1 x 1 y) (mu 1 1 x 1 y) = 1 + (x ✳ y) := by
-  rw [norm_mul, norm_multAdd_tilted, norm_multAdd_tilted, one_add_multAdd]
+theorem norm_circ_lift (x y : R) : norm 1 0 (mre 0 1 x 1 y) (mu 1 1 x 1 y) = 1 + (x ✳ y) := by
+  rw [norm_mul, norm_circ_tilted, norm_circ_tilted, one_add_circ]
 
-/-- The unit circle `N = 1` at mult-add's point is the curve `x ✳ y = 0`, that is
+/-- The unit circle `N = 1` at the circle operation's point is the curve `x ✳ y = 0`, that is
 `(1 + x) * (1 + y) = 1`: a hyperbola whose asymptotes are the walls `x = -1` and `y = -1`. -/
 theorem unit_circle_is_hyperbola (x y : R) : x ✳ y = 0 ↔ (1 + x) * (1 + y) = 1 := by
-  rw [← one_add_multAdd, add_eq_left]
+  rw [← one_add_circ, add_eq_left]
 
 end SimpleLaws

@@ -18,11 +18,11 @@ cassini	ported	Patterns.cassini	squares written ^ 2
 cycle_of_lucas_zero	ported	Patterns.cycle_of_lucas_zero	
 lucas_five	ported	Patterns.lucas_five	squares written ^ 2
 lucas_five_golden	ported	Patterns.lucas_five_golden	squares written ^ 2
-multadd_den_one	ported	Patterns.multAdd_den_one	renamed (multAdd spelling)
-multadd_iter	ported	Patterns.multAdd_iter	renamed; now a corollary of the new, stronger Patterns.iter_multAdd : iter 1 0 a n = (mpow a n, 1)
+multadd_den_one	ported	Patterns.circ_denominator_one	renamed (circ spelling)
+multadd_iter	ported	Patterns.circ_iterate_denominator_one	renamed; now a corollary of the new, stronger Patterns.iter_circ : iter 1 0 a n = (mpow a n, 1)
 golden_step	ported	Patterns.golden_step	
 ladder_is_step	ported	Patterns.ladder_is_step	
-mirror_num	ported	Patterns.mirror_num	one-line corollary of MultAdd.wAdd_neg_neg
+mirror_num	ported	Patterns.mirror_num	one-line corollary of CircleOp.circK_neg_neg
 mirror_den	ported	Patterns.mirror_den	
 golden_walls	ported	Patterns.golden_walls	w * w written w ^ 2
 lucas_fib_pair	dropped	Patterns.lucas_fib	helper for the paired induction; lucas_fib is now proved directly with Nat.twoStepInduction

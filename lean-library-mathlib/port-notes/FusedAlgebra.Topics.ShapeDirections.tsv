@@ -1,6 +1,6 @@
 original	status	new_name	note
-star_def	dropped	MultAdd.multAdd_def	ℤ instance of multAdd_def; the local ✳ notation is now the library's
-weight_is_units	ported	ShapeDirections.weight_is_units	generalised from ℤ to commutative rings; same statement as LeeYangCluster.wAdd_units with arguments in another order
+star_def	dropped	CircleOp.circ_def	ℤ instance of circ_def; the local ✳ notation is now the library's
+weight_is_units	ported	ShapeDirections.weight_is_units	generalised from ℤ to commutative rings; same statement as LeeYangCluster.circK_units with arguments in another order
 qcount_is_weight	ported	ShapeDirections.qcount_is_weight	ℤ → commutative ring
 path3	ported	ShapeDirections.path3	ℤ → commutative ring; products written as powers
 path3_sum	ported	ShapeDirections.path3_sum	ℤ → commutative ring
@@ -23,14 +23,14 @@ rung_leaves_plane	ported	ShapeDirections.rung_leaves_plane	norm_num instead of d
 rung_crossings	ported	ShapeDirections.rung_crossings	norm_num instead of decide +kernel
 det3	mathlib	Matrix.det	Matrix.det_fin_three
 jet_rank	ported	ShapeDirections.jet_rank	restated with Matrix.det of !![…] 3×3 matrices, same rows
-glue_commutes	ported	ShapeDirections.glue_commutes	ℤ → commutative ring; is MultAdd.multAdd_right_comm
+glue_commutes	ported	ShapeDirections.glue_commutes	ℤ → commutative ring; is CircleOp.circ_right_comm
 glue_twice	ported	ShapeDirections.glue_twice	ℤ → commutative ring
 glue_descends	ported	ShapeDirections.glue_descends	ℤ → commutative ring
 psi3	ported	ShapeDirections.psi3	ℚ → commutative ring; psi3_eq_eval_Ψ₃ added, identifying it with WeierstrassCurve.Ψ₃
 cusp_psi3	ported	ShapeDirections.cusp_psi3	ℚ → commutative ring
 node_psi3	ported	ShapeDirections.node_psi3	ℚ → commutative ring
 node_three_points	ported	ShapeDirections.node_three_points	left side written as discrim 1 (-1/3) (-(-1/3)^3), which unfolds to the original expression with a factor 1
-tau2	ported	ShapeDirections.tau2	ℤ → commutative ring; tau2_eq_one_add_wAdd added
+tau2	ported	ShapeDirections.tau2	ℤ → commutative ring; tau2_eq_one_add_circK added
 pair_weight_survives	ported	ShapeDirections.pair_weight_survives	ℤ → commutative ring
 periods_outnumber_curves	ported	ShapeDirections.periods_outnumber_curves	strengthened: the bound g < 40 is removed, proved for all g ≥ 2
 pseries_two	ported	ShapeDirections.pseries_two	ℤ → commutative ring; powers

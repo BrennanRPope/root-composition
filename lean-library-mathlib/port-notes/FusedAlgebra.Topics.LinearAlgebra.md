@@ -2,14 +2,14 @@
 
 - The record types `M2`, `M3` and all their arithmetic are gone; everything is on mathlib's
   `Matrix`. Size-independent results (`shifted_det_hom`, `transpose_one_add_smul_mul`,
-  `multAdd_inv_sub_one`, `msubM_multAdd`, `fl_*`) are stated for `Matrix n n R`, so each 2×2 / 3×3
+  `circ_inv_sub_one`, `msubM_circ`, `fl_*`) are stated for `Matrix n n R`, so each 2×2 / 3×3
   pair of originals maps to one theorem.
-- `wmadd` is defined once, for any algebra over a commutative semiring. `MultAdd.wAdd` in
+- `circSmul` is defined once, for any algebra over a commutative semiring. `CircleOp.circK` in
   `Basic.lean` needs a commutative semiring, so it cannot be used for matrices;
-  `wmadd_eq_wAdd` links the two. A noncommutative `wAdd` in `Basic.lean` would make `wmadd`
+  `circSmul_eq_circK` links the two. A noncommutative `circK` in `Basic.lean` would make `circSmul`
   redundant.
-- New, not in the original: `wmadd_one`, `wmadd_eq_wAdd`, `det_one_add_multAdd`,
-  `det_one_add_smul_wmadd`, `det_one_add_of_isUpperTriangular` (any-size form of
+- New, not in the original: `circSmul_one`, `circSmul_eq_circK`, `det_one_add_circ`,
+  `det_one_add_smul_circSmul`, `det_one_add_of_isUpperTriangular` (any-size form of
   `triangular_eigen`), `det_one_add_smul_eq_dialTwo`, `det_one_add_smul_eq_dialThree`,
   `transpose_skew`.
 - The dial invariant is only defined for sizes 2 and 3 (`dialTwo`, `dialThree`). For any size it

@@ -3,16 +3,17 @@ module
 public import FusedAlgebra.Basic
 
 /-!
-# Consensus protocols as mult-add
+# Consensus protocols as the circle operation
 
-Alternatives to proof of work, read through weighted mult-add `wAdd k a b = a + b + k * a * b`:
-`k = 1` is plain mult-add, `k = -1` is "either one happens".
+Alternatives to proof of work, read through the weighted circle operation
+`circK k a b = a + b + k * a * b`: `k = 1` is the plain circle operation, `k = -1` is "either one
+happens".
 
 ## Main results
 
 * Proof of work. An attacker with share `q`, `z` blocks behind, catches up with probability
   `r ^ z` where `r = q / (1 - q)`; with `a = r - 1` this is `1 + mpow a z`. `step_formula`,
-  `half_is_identity`, `depth_useless`: at `q = 1 / 2` the step is the mult-add identity, and
+  `half_is_identity`, `depth_useless`: at `q = 1 / 2` the step is the circle operation identity, and
   waiting more blocks buys no security.
 * BFT voting. `bft_safe`, `bft_unsafe`: two quorums of size `n - f` overlap in more than `f`
   validators exactly when `3 * f < n`. `three_quorums`, `one_quorum`: the `1 / 4` and `1 / 2`
@@ -36,17 +37,17 @@ is stated in the generality its proof allows.
 
 namespace ConsensusFused
 
-open MultAdd
+open CircleOp
 
 variable {R : Type*} {K : Type*}
 
 /-! ### The algebra -/
 
-/-- `k = -1` is "at least one of two independent events". This is `MultAdd.wAdd_neg_one`. -/
-theorem either [CommRing R] (a b : R) : wAdd (-1) a b = 1 - (1 - a) * (1 - b) :=
-  wAdd_neg_one a b
+/-- `k = -1` is "at least one of two independent events". This is `CircleOp.circK_neg_one`. -/
+theorem either [CommRing R] (a b : R) : circK (-1) a b = 1 - (1 - a) * (1 - b) :=
+  circK_neg_one a b
 
-/-! ### Proof of work: depth is a mult-add power, `1 / 2` is the identity -/
+/-! ### Proof of work: depth is a circle power, `1 / 2` is the identity -/
 
 /-- The step `a = r - 1` written without division. -/
 theorem step_formula [Field K] (q : K) (h : q ≠ 1) :
@@ -54,7 +55,7 @@ theorem step_formula [Field K] (q : K) (h : q ≠ 1) :
   have h1 : 1 - q ≠ 0 := sub_ne_zero.2 h.symm
   field_simp; ring
 
-/-- At the 51% line the step is exactly the mult-add identity. -/
+/-- At the 51% line the step is exactly the circle operation identity. -/
 theorem half_is_identity [Field K] [NeZero (2 : K)] : (1 / 2 : K) / (1 - 1 / 2) - 1 = 0 := by
   have h : (1 : K) - 1 / 2 = 1 / 2 := by field_simp; ring
   rw [h, div_self (one_div_ne_zero two_ne_zero), sub_self]
@@ -64,9 +65,9 @@ theorem half_is_identity [Field K] [NeZero (2 : K)] : (1 / 2 : K) / (1 - 1 / 2) 
 theorem depth_useless [CommSemiring R] (k : R) (n : ℕ) : wpow k 0 n = 0 := by
   induction n with
   | zero => rfl
-  | succ n ih => rw [wpow_succ, ih, wAdd_zero]
+  | succ n ih => rw [wpow_succ, ih, circK_zero]
 
-/-- Catch-up probability as a mult-add power, checked exactly for `q = 1 / 4`, `z = 6`:
+/-- Catch-up probability as a circle power, checked exactly for `q = 1 / 4`, `z = 6`:
 `r = 1 / 3`, `a = -2 / 3`, and `1 + mpow a 6 = (1 / 3) ^ 6`. -/
 theorem quarter_six : 1 + wpow 1 (-2 / 3 : ℚ) 6 = 1 / 729 := by
   rw [wpow_one, one_add_mpow]; norm_num
@@ -124,8 +125,8 @@ theorem maj3_shrinks [Field K] [LinearOrder K] [IsStrictOrderedRing K] (p : K) (
 
 /-! ### The Sybil corner
 
-Weighting stake by `log (1 + s)` makes weight additive under mult-add. Real stake adds with `+`.
-In the multiplicative coordinate `W = 1 + s`, splitting `s₁ + s₂` into two accounts turns
+Weighting stake by `log (1 + s)` makes weight additive under the circle operation. Real stake adds
+with `+`. In the multiplicative coordinate `W = 1 + s`, splitting `s₁ + s₂` into two accounts turns
 `1 + s₁ + s₂` into `(1 + s₁) * (1 + s₂)`: the gain is the corner square `s₁ * s₂`, never
 negative. -/
 
@@ -162,16 +163,16 @@ theorem linear_keeps : (1 / 5 : ℚ) < 4 / 5 := by norm_num
 
 /-- `m` independent watchers each catching a double vote with chance `d`: caught with chance
 `1 - (1 - d) ^ m`. The same holds for the share of an old validator set that has left after `t`
-epochs at churn `c`. This is `MultAdd.wpow_neg_one`. -/
+epochs at churn `c`. This is `CircleOp.wpow_neg_one`. -/
 theorem caught [CommRing R] (d : R) (m : ℕ) : wpow (-1) d m = 1 - (1 - d) ^ m :=
   wpow_neg_one d m
 
 /-! ### Verifiable delay functions: doubling up the cube
 
-A VDF computes `x ^ 2 ^ T` by `T` squarings. In mult-add coordinates squaring is `a ✳ a`.
-Pietrzak's proof checks the two halves: `(x ^ 2 ^ m) ^ 2 ^ n = x ^ 2 ^ (m + n)`. -/
+A VDF computes `x ^ 2 ^ T` by `T` squarings. In the circle operation coordinates squaring is
+`a ✳ a`. Pietrzak's proof checks the two halves: `(x ^ 2 ^ m) ^ 2 ^ n = x ^ 2 ^ (m + n)`. -/
 
-/-- `n` squarings in mult-add coordinates: `a ↦ a ✳ a`, iterated `n` times. -/
+/-- `n` squarings in the circle operation coordinates: `a ↦ a ✳ a`, iterated `n` times. -/
 def dbl [Add R] [Mul R] (n : ℕ) (a : R) : R := (fun x ↦ x ✳ x)^[n] a
 
 @[simp]
@@ -184,9 +185,9 @@ theorem dbl_succ [Add R] [Mul R] (n : ℕ) (a : R) : dbl (n + 1) a = dbl n a ✳
 theorem one_add_dbl [Semiring R] (a : R) (n : ℕ) : 1 + dbl n a = (1 + a) ^ 2 ^ n := by
   induction n with
   | zero => simp
-  | succ n ih => rw [dbl_succ, one_add_multAdd, ih, pow_succ 2, pow_mul, sq]
+  | succ n ih => rw [dbl_succ, one_add_circ, ih, pow_succ 2, pow_mul, sq]
 
-/-- `n` squarings are the mult-add power `2 ^ n`. -/
+/-- `n` squarings are the circle power `2 ^ n`. -/
 theorem dbl_eq_mpow [Ring R] (a : R) (n : ℕ) : dbl n a = mpow a (2 ^ n) := by
   rw [mpow_eq, ← one_add_dbl, add_sub_cancel_left]
 

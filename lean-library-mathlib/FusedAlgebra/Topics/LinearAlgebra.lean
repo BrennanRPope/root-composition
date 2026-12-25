@@ -3,82 +3,83 @@ module
 public import FusedAlgebra.Basic
 
 /-!
-# Linear algebra through mult-add
+# Linear algebra through the circle operation
 
-Matrices form a (noncommutative) ring, so mult-add `A ✳ B = A + B + A * B` makes sense for them
-and `1 + (A ✳ B) = (1 + A) * (1 + B)` is `MultAdd.one_add_multAdd`. This file is the mathlib form
-of `FusedAlgebra.Topics.LinearAlgebra`. The core-Lean original wrote 2×2 and 3×3 matrices as
+Matrices form a (noncommutative) ring, so the circle operation `A ✳ B = A + B + A * B` makes sense
+for them and `1 + (A ✳ B) = (1 + A) * (1 + B)` is `CircleOp.one_add_circ`. This file is the mathlib
+form of `FusedAlgebra.Topics.LinearAlgebra`. The core-Lean original wrote 2×2 and 3×3 matrices as
 records; here they are mathlib's `Matrix (Fin 2) (Fin 2) R` and `Matrix (Fin 3) (Fin 3) R`, and
 whatever does not depend on the size is stated for `Matrix n n R` or for any algebra.
 
 ## Main definitions
 
-* `wmadd k x y = x + y + k • (x * y)`: weighted mult-add in an `R`-algebra (for matrices,
-  `A + B + k • (A * B)`). In a commutative ring this is `MultAdd.wAdd`.
+* `circSmul k x y = x + y + k • (x * y)`: the weighted circle operation in an `R`-algebra (for
+  matrices, `A + B + k • (A * B)`). In a commutative ring this is `CircleOp.circK`.
 * `dialTwo k A = trace A + k * det A` and `dialThree k A = trace A + k * e2 A + k ^ 2 * det A`:
   the dial invariant, with `det (1 + k • A) = 1 + k * dial k A`. Here `e2` is the sum of the three
   principal 2×2 minors.
-* `msubM X A = (X - A) * (1 + A)⁻¹`: matrix mult-add subtraction.
+* `msubM X A = (X - A) * (1 + A)⁻¹`: the matrix circle subtraction.
 * `skew`, `cayley`: the 2×2 skew matrix and its Cayley transform.
 * `fl M v = M *ᵥ (1 + v) - 1`: a fused-linear map, a linear map about the wall corner `-1`.
-* `mono p q x₁ x₂ = (1 + x₁) ^ p * (1 + x₂) ^ q - 1`: a monomial map in mult-add coordinates.
+* `mono p q x₁ x₂ = (1 + x₁) ^ p * (1 + x₂) ^ q - 1`: a monomial map in the circle operation
+  coordinates.
 
 ## Main results
 
-* `one_add_smul_wmadd`: the weighted lift `1 + k • wmadd k x y = (1 + k • x) * (1 + k • y)`.
+* `one_add_smul_circSmul`: the weighted lift `1 + k • circSmul k x y = (1 + k • x) * (1 + k • y)`.
 * `shifted_det_hom`: `det (1 + (A ✳ B)) - 1 = (det (1 + A) - 1) ✳ (det (1 + B) - 1)`.
 * `det_one_add_smul_fin_two`, `det_one_add_smul_fin_three`: `det (1 + k • A)` by layers.
-* `dialTwo_wmadd`, `dialThree_wmadd`: the dial homomorphism; `k = 0` is "trace is additive",
+* `dialTwo_circSmul`, `dialThree_circSmul`: the dial homomorphism; `k = 0` is "trace is additive",
   `k = 1` is "`det (1 + A)` is multiplicative".
 * `det_one_add_of_isUpperTriangular`: for a triangular matrix `det (1 + A) = ∏ i, (1 + A i i)`,
-  so the shifted determinant is the mult-add of the eigenvalues (`triangular_eigen`).
+  so the shifted determinant is the circle operation of the eigenvalues (`triangular_eigen`).
 * `coupling_sets_weight`: the off-diagonal entries of a 2×2 matrix set the weight.
-* `transpose_one_add_smul_mul`: `(1 + k • X)ᵀ * (1 + k • X) = 1 + k • wmadd k Xᵀ X`.
-* `multAdd_inv_sub_one`, `msubM_multAdd`: the way back, off the wall `IsUnit (1 + A).det`.
+* `transpose_one_add_smul_mul`: `(1 + k • X)ᵀ * (1 + k • X) = 1 + k • circSmul k Xᵀ X`.
+* `circ_inv_sub_one`, `msubM_circ`: the way back, off the wall `IsUnit (1 + A).det`.
 * `cayley_eq`, `cayley_eq_one_add_msubM`: the Cayley transform is `1 + msubM Sᵀ S`.
-* `fl_sadd`, `fl_multAdd`, `mono_multAdd`, `mono_compose`: fused-linear and monomial maps.
+* `fl_sadd`, `fl_circ`, `mono_circ`, `mono_compose`: fused-linear and monomial maps.
 
 All of this is known mathematics. In mathlib: `Matrix.det_mul`, `Matrix.trace_add`,
 `Matrix.det_of_upperTriangular`, `Matrix.mul_nonsing_inv`; the layer expansion of
 `det (1 + k • A)` is the reversed characteristic polynomial `Matrix.charpolyRev`. What the file
-records is that each statement is a statement about mult-add.
+records is that each statement is a statement about the circle operation.
 -/
 
 @[expose] public section
 
-namespace LinearAlgebraMA
+namespace LinearAlgebraCirc
 
-open MultAdd Matrix
+open CircleOp Matrix
 
-/-! ### Weighted mult-add in an algebra -/
+/-! ### The weighted circle operation in an algebra -/
 
 section Algebra
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- Weighted mult-add in an `R`-algebra: `x + y + k • (x * y)`. For matrices this is
+/-- The weighted circle operation in an `R`-algebra: `x + y + k • (x * y)`. For matrices this is
 `A + B + k • (A * B)`. -/
-def wmadd (k : R) (x y : A) : A := x + y + k • (x * y)
+def circSmul (k : R) (x y : A) : A := x + y + k • (x * y)
 
-theorem wmadd_def (k : R) (x y : A) : wmadd k x y = x + y + k • (x * y) := rfl
+theorem circSmul_def (k : R) (x y : A) : circSmul k x y = x + y + k • (x * y) := rfl
 
-/-- The weighted lift: `1 + k • wmadd k x y = (1 + k • x) * (1 + k • y)`. -/
-theorem one_add_smul_wmadd (k : R) (x y : A) :
-    1 + k • wmadd k x y = (1 + k • x) * (1 + k • y) := by
-  simp only [wmadd, smul_add, mul_add, add_mul, one_mul, mul_one, smul_mul_smul_comm, smul_smul]
+/-- The weighted lift: `1 + k • circSmul k x y = (1 + k • x) * (1 + k • y)`. -/
+theorem one_add_smul_circSmul (k : R) (x y : A) :
+    1 + k • circSmul k x y = (1 + k • x) * (1 + k • y) := by
+  simp only [circSmul, smul_add, mul_add, add_mul, one_mul, mul_one, smul_mul_smul_comm, smul_smul]
   abel
 
 /-- At weight `0` the corner is gone: plain addition. -/
 @[simp]
-theorem wmadd_zero_weight (x y : A) : wmadd (0 : R) x y = x + y := by simp [wmadd]
+theorem circSmul_zero_weight (x y : A) : circSmul (0 : R) x y = x + y := by simp [circSmul]
 
-/-- At weight `1`: plain mult-add. -/
+/-- At weight `1`: the plain circle operation. -/
 @[simp]
-theorem wmadd_one (x y : A) : wmadd (1 : R) x y = x ✳ y := by simp [wmadd, multAdd]
+theorem circSmul_one (x y : A) : circSmul (1 : R) x y = x ✳ y := by simp [circSmul, circ]
 
-/-- In a commutative semiring, `wmadd` is the weighted mult-add `MultAdd.wAdd`. -/
-theorem wmadd_eq_wAdd (k a b : R) : wmadd k a b = wAdd k a b := by
-  simp [wmadd, wAdd, mul_assoc]
+/-- In a commutative semiring, `circSmul` is the weighted circle operation `CircleOp.circK`. -/
+theorem circSmul_eq_circK (k a b : R) : circSmul k a b = circK k a b := by
+  simp [circSmul, circK, mul_assoc]
 
 end Algebra
 
@@ -88,31 +89,32 @@ section Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- `det (1 + ·)` turns matrix mult-add into multiplication. -/
-theorem det_one_add_multAdd (A B : Matrix n n R) :
+/-- `det (1 + ·)` turns the matrix circle operation into multiplication. -/
+theorem det_one_add_circ (A B : Matrix n n R) :
     det (1 + (A ✳ B)) = det (1 + A) * det (1 + B) := by
-  rw [one_add_multAdd, det_mul]
+  rw [one_add_circ, det_mul]
 
-/-- The shifted determinant `det (1 + A) - 1` turns matrix mult-add into scalar mult-add. -/
+/-- The shifted determinant `det (1 + A) - 1` turns the matrix circle operation into the scalar
+circle operation. -/
 theorem shifted_det_hom (A B : Matrix n n R) :
     det (1 + (A ✳ B)) - 1 = (det (1 + A) - 1) ✳ (det (1 + B) - 1) := by
-  rw [det_one_add_multAdd, multAdd_eq_mul_sub_one]; ring
+  rw [det_one_add_circ, circ_eq_mul_sub_one]; ring
 
-/-- `det (1 + k • ·)` turns weighted matrix mult-add into multiplication. -/
-theorem det_one_add_smul_wmadd (k : R) (A B : Matrix n n R) :
-    det (1 + k • wmadd k A B) = det (1 + k • A) * det (1 + k • B) := by
-  rw [one_add_smul_wmadd, det_mul]
+/-- `det (1 + k • ·)` turns the weighted matrix circle operation into multiplication. -/
+theorem det_one_add_smul_circSmul (k : R) (A B : Matrix n n R) :
+    det (1 + k • circSmul k A B) = det (1 + k • A) * det (1 + k • B) := by
+  rw [one_add_smul_circSmul, det_mul]
 
-/-- Rotations: `1 + k • X` is orthogonal exactly when `wmadd k Xᵀ X = 0`, because
-`(1 + k • X)ᵀ * (1 + k • X) = 1 + k • wmadd k Xᵀ X`. -/
+/-- Rotations: `1 + k • X` is orthogonal exactly when `circSmul k Xᵀ X = 0`, because
+`(1 + k • X)ᵀ * (1 + k • X) = 1 + k • circSmul k Xᵀ X`. -/
 theorem transpose_one_add_smul_mul (k : R) (X : Matrix n n R) :
-    (1 + k • X)ᵀ * (1 + k • X) = 1 + k • wmadd k Xᵀ X := by
-  rw [one_add_smul_wmadd, transpose_add, transpose_one, transpose_smul]
+    (1 + k • X)ᵀ * (1 + k • X) = 1 + k • circSmul k Xᵀ X := by
+  rw [one_add_smul_circSmul, transpose_add, transpose_one, transpose_smul]
 
 /-- At `k = 0` the rotation condition drops its corner and becomes the skew condition
 `Xᵀ + X = 0` (the Lie algebra). -/
-theorem wmadd_zero_transpose (X : Matrix n n R) : wmadd (0 : R) Xᵀ X = Xᵀ + X :=
-  wmadd_zero_weight _ _
+theorem circSmul_zero_transpose (X : Matrix n n R) : circSmul (0 : R) Xᵀ X = Xᵀ + X :=
+  circSmul_zero_weight _ _
 
 /-- For a triangular matrix, `det (1 + A)` is the product of the lifted diagonal entries. -/
 theorem det_one_add_of_isUpperTriangular [LinearOrder n] {A : Matrix n n R}
@@ -120,20 +122,20 @@ theorem det_one_add_of_isUpperTriangular [LinearOrder n] {A : Matrix n n R}
   rw [det_of_isUpperTriangular (blockTriangular_one.add h)]
   simp
 
-/-- Off the wall (`det (1 + A)` a unit) every matrix has a mult-add inverse: `(1 + A)⁻¹ - 1`. -/
-theorem multAdd_inv_sub_one (A : Matrix n n R) (h : IsUnit (1 + A).det) :
+/-- Off the wall (`det (1 + A)` a unit) every matrix has a circle inverse: `(1 + A)⁻¹ - 1`. -/
+theorem circ_inv_sub_one (A : Matrix n n R) (h : IsUnit (1 + A).det) :
     A ✳ ((1 + A)⁻¹ - 1) = 0 := by
   have e : A ✳ ((1 + A)⁻¹ - 1) = (1 + A) * (1 + A)⁻¹ - 1 := by
-    rw [multAdd]; noncomm_ring
+    rw [circ]; noncomm_ring
   rw [e, mul_nonsing_inv _ h, sub_self]
 
-/-- Matrix mult-add subtraction: `msubM X A = (X - A) * (1 + A)⁻¹`. -/
+/-- Matrix circle subtraction: `msubM X A = (X - A) * (1 + A)⁻¹`. -/
 noncomputable def msubM (X A : Matrix n n R) : Matrix n n R := (X - A) * (1 + A)⁻¹
 
-/-- Subtraction undoes mult-add, off the wall. -/
-theorem msubM_multAdd (X A : Matrix n n R) (h : IsUnit (1 + A).det) : msubM X A ✳ A = X := by
+/-- Subtraction undoes the circle operation, off the wall. -/
+theorem msubM_circ (X A : Matrix n n R) (h : IsUnit (1 + A).det) : msubM X A ✳ A = X := by
   have e : msubM X A ✳ A = (X - A) * ((1 + A)⁻¹ * (1 + A)) + A := by
-    rw [multAdd, msubM]; noncomm_ring
+    rw [circ, msubM]; noncomm_ring
   rw [e, nonsing_inv_mul _ h, mul_one, sub_add_cancel]
 
 end Matrix
@@ -158,22 +160,23 @@ theorem det_one_add_smul_eq_dialTwo (k : R) (A : Matrix (Fin 2) (Fin 2) R) :
   rw [det_one_add_smul_fin_two, dialTwo]; ring
 
 /-- The dial homomorphism, for every weight `k` at once. -/
-theorem dialTwo_wmadd (k : R) (A B : Matrix (Fin 2) (Fin 2) R) :
-    dialTwo k (wmadd k A B) = wAdd k (dialTwo k A) (dialTwo k B) := by
-  simp [dialTwo, wmadd, wAdd, det_fin_two, trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]; ring
+theorem dialTwo_circSmul (k : R) (A B : Matrix (Fin 2) (Fin 2) R) :
+    dialTwo k (circSmul k A B) = circK k (dialTwo k A) (dialTwo k B) := by
+  simp [dialTwo, circSmul, circK, det_fin_two, trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two];
+  ring
 
-/-- `det (1 + M) - 1 = wAdd w m₁₁ m₂₂` whenever `m₁₂ * m₂₁ = (1 - w) * m₁₁ * m₂₂`: the
+/-- `det (1 + M) - 1 = circK w m₁₁ m₂₂` whenever `m₁₂ * m₂₁ = (1 - w) * m₁₁ * m₂₂`: the
 off-diagonal entries set the dial. -/
 theorem coupling_sets_weight (w : R) (M : Matrix (Fin 2) (Fin 2) R)
     (h : M 0 1 * M 1 0 = (1 - w) * M 0 0 * M 1 1) :
-    det (1 + M) - 1 = wAdd w (M 0 0) (M 1 1) := by
-  simp only [det_fin_two, wAdd, Matrix.add_apply, one_apply_eq, one_apply_ne, ne_eq, zero_ne_one,
+    det (1 + M) - 1 = circK w (M 0 0) (M 1 1) := by
+  simp only [det_fin_two, circK, Matrix.add_apply, one_apply_eq, one_apply_ne, ne_eq, zero_ne_one,
     one_ne_zero, not_false_eq_true, zero_add]
   linear_combination -h
 
-/-- No coupling (diagonal): mult-add, weight `1`. -/
-theorem diagonal_is_multAdd (p q : R) : det (1 + !![p, 0; 0, q]) - 1 = p ✳ q := by
-  simp [det_fin_two, multAdd]; ring
+/-- No coupling (diagonal): the circle operation, weight `1`. -/
+theorem diagonal_is_circ (p q : R) : det (1 + !![p, 0; 0, q]) - 1 = p ✳ q := by
+  simp [det_fin_two, circ]; ring
 
 /-- Rank one (determinant `0`): plain addition, weight `0`. -/
 theorem rank_one_is_add (M : Matrix (Fin 2) (Fin 2) R) (h : M.det = 0) :
@@ -182,17 +185,17 @@ theorem rank_one_is_add (M : Matrix (Fin 2) (Fin 2) R) (h : M.det = 0) :
   rw [one_smul, h] at e
   rw [e]; ring
 
-/-- Order matters for matrix mult-add. -/
-theorem multAdd_not_comm :
+/-- Order matters for the matrix circle operation. -/
+theorem circ_not_comm :
     (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℤ) ✳ !![0, 0; 1, 0] ≠
       !![0, 0; 1, 0] ✳ !![0, 1; 0, 0] := by
   intro h
   have h1 := congrFun (congrFun h 0) 0
-  simp [multAdd] at h1
+  simp [circ] at h1
 
-/-- For `X = !![x, -y; y, x]`, `wmadd k Xᵀ X` is `(2 * x + k * (x ^ 2 + y ^ 2)) • 1`. -/
+/-- For `X = !![x, -y; y, x]`, `circSmul k Xᵀ X` is `(2 * x + k * (x ^ 2 + y ^ 2)) • 1`. -/
 theorem rotation_condition (k x y : R) :
-    wmadd k !![x, -y; y, x]ᵀ !![x, -y; y, x] =
+    circSmul k !![x, -y; y, x]ᵀ !![x, -y; y, x] =
       !![2 * x + k * (x ^ 2 + y ^ 2), 0; 0, 2 * x + k * (x ^ 2 + y ^ 2)] := by
   have e : !![x, -y; y, x]ᵀ = !![x, y; -y, x] := by
     ext i j
@@ -200,7 +203,7 @@ theorem rotation_condition (k x y : R) :
     fin_cases i <;> fin_cases j <;> rfl
   rw [e]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [wmadd] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [circSmul] <;> ring
 
 /-- The 2×2 skew matrix `!![0, -s; s, 0]`. -/
 def skew (s : R) : Matrix (Fin 2) (Fin 2) R := !![0, -s; s, 0]
@@ -233,8 +236,8 @@ def e2 (A : Matrix (Fin 3) (Fin 3) R) : R :=
 `det (1 + k • A) = 1 + k * dialThree k A`. -/
 def dialThree (k : R) (A : Matrix (Fin 3) (Fin 3) R) : R := trace A + k * e2 A + k ^ 2 * det A
 
-/-- The mult-add cube of a matrix: `det (1 + k • A) = 1 + k * e₁ + k ^ 2 * e₂ + k ^ 3 * e₃`, with
-`e₁` the trace, `e₂` the principal 2×2 minors and `e₃` the determinant (counts 1, 3, 3, 1). -/
+/-- The circle operation cube of a matrix: `det (1 + k • A) = 1 + k * e₁ + k ^ 2 * e₂ + k ^ 3 * e₃`,
+with `e₁` the trace, `e₂` the principal 2×2 minors and `e₃` the determinant (counts 1, 3, 3, 1). -/
 theorem det_one_add_smul_fin_three (k : R) (A : Matrix (Fin 3) (Fin 3) R) :
     det (1 + k • A) = 1 + k * trace A + k ^ 2 * e2 A + k ^ 3 * det A := by
   simp [det_fin_three, trace_fin_three, e2]; ring
@@ -258,17 +261,17 @@ theorem box_cube (a b c : R) :
   simp [det_fin_three]; ring
 
 /-- For a triangular 3×3 matrix (eigenvalues on the diagonal) the shifted determinant is the
-mult-add of the eigenvalues, as the trace is their sum. See `det_one_add_of_isUpperTriangular` for
-any size. -/
+the circle operation of the eigenvalues, as the trace is their sum. See
+`det_one_add_of_isUpperTriangular` for any size. -/
 theorem triangular_eigen (A : Matrix (Fin 3) (Fin 3) R) (h10 : A 1 0 = 0) (h20 : A 2 0 = 0)
-    (h21 : A 2 1 = 0) : det (1 + A) - 1 = multAddList [A 0 0, A 1 1, A 2 2] := by
-  simp [det_fin_three, multAdd, h10, h20, h21]; ring
+    (h21 : A 2 1 = 0) : det (1 + A) - 1 = foldCirc [A 0 0, A 1 1, A 2 2] := by
+  simp [det_fin_three, circ, h10, h20, h21]; ring
 
 /-- The 3×3 dial homomorphism for every weight `k`: `k = 0` is trace additivity, `k = 1` is
 `det (1 + A)` multiplicative. -/
-theorem dialThree_wmadd (k : R) (A B : Matrix (Fin 3) (Fin 3) R) :
-    dialThree k (wmadd k A B) = wAdd k (dialThree k A) (dialThree k B) := by
-  simp [dialThree, wmadd, wAdd, e2, det_fin_three, trace_fin_three, Matrix.mul_apply,
+theorem dialThree_circSmul (k : R) (A B : Matrix (Fin 3) (Fin 3) R) :
+    dialThree k (circSmul k A B) = circK k (dialThree k A) (dialThree k B) := by
+  simp [dialThree, circSmul, circK, e2, det_fin_three, trace_fin_three, Matrix.mul_apply,
     Fin.sum_univ_three]
   ring
 
@@ -290,7 +293,8 @@ theorem cayley_eq (s : K) (h : 1 + s ^ 2 ≠ 0) :
   fin_cases i <;> fin_cases j <;> simp [skew, Matrix.mul_apply, Fin.sum_univ_two] <;>
     field_simp <;> ring
 
-/-- The Cayley transform is mult-add subtraction of `S` from its transpose: `1 + msubM Sᵀ S`. -/
+/-- The Cayley transform is the circle subtraction of `S` from its transpose:
+`1 + msubM Sᵀ S`. -/
 theorem cayley_eq_one_add_msubM (s : K) (h : 1 + s ^ 2 ≠ 0) :
     cayley s = 1 + msubM (skew s)ᵀ (skew s) := by
   rw [cayley_eq s h, msubM, transpose_skew, inv_def, det_one_add_skew, Ring.inverse_eq_inv',
@@ -340,7 +344,7 @@ section Fused
 
 variable {n R : Type*} [Fintype n] [Ring R]
 
-/-- The fused addition (the rung below mult-add): `u + v + 1`, with zero `-1`. -/
+/-- The fused addition (the rung below the circle operation): `u + v + 1`, with zero `-1`. -/
 def sadd {α : Type*} [Add α] [One α] (u v : α) : α := u + v + 1
 
 /-- A fused-linear map: shift to the box corner, apply `M`, shift back. -/
@@ -355,20 +359,21 @@ theorem fl_sadd (M : Matrix n n R) (u v : n → R) : fl M (sadd u v) = sadd (fl 
   rw [sadd, sadd, fl, fl, fl, e, mulVec_add]
   abel
 
-/-- A fused-linear map respects mult-add scaling: `fl M (c ✳ v) = c ✳ fl M v`, entry by entry. -/
-theorem fl_multAdd {R : Type*} [CommRing R] (M : Matrix n n R) (c : R) (v : n → R) :
+/-- A fused-linear map respects the circle operation scaling: `fl M (c ✳ v) = c ✳ fl M v`, entry by
+entry. -/
+theorem fl_circ {R : Type*} [CommRing R] (M : Matrix n n R) (c : R) (v : n → R) :
     fl M (fun i ↦ c ✳ v i) = fun i ↦ c ✳ fl M v i := by
   have e : (1 + fun i ↦ c ✳ v i) = (1 + c) • (1 + v) := by
-    ext i; simp [one_add_multAdd]
+    ext i; simp [one_add_circ]
   rw [fl, e, mulVec_smul]
   ext i
-  simp only [fl, Pi.sub_apply, Pi.smul_apply, Pi.one_apply, smul_eq_mul, multAdd]
+  simp only [fl, Pi.sub_apply, Pi.smul_apply, Pi.one_apply, smul_eq_mul, circ]
   ring
 
-/-- Mult-adding `a` is zooming by `1 + a` about the wall `-1`. -/
-theorem multAdd_is_zoom {R : Type*} [Ring R] (a x : R) :
+/-- Composing `a` is zooming by `1 + a` about the wall `-1`. -/
+theorem circ_is_zoom {R : Type*} [Ring R] (a x : R) :
     a ✳ x - (-1) = (1 + a) * (x - (-1)) := by
-  rw [sub_neg_eq_add, sub_neg_eq_add, multAdd_add_one, add_comm a, add_comm x]
+  rw [sub_neg_eq_add, sub_neg_eq_add, circ_add_one, add_comm a, add_comm x]
 
 end Fused
 
@@ -376,14 +381,15 @@ end Fused
 
 section Monomial
 
-/-- A monomial map, first coordinate, in mult-add coordinates:
+/-- A monomial map, first coordinate, in the circle operation coordinates:
 `(1 + x₁) ^ p * (1 + x₂) ^ q - 1`. -/
 def mono {R : Type*} [CommRing R] (p q : ℕ) (x₁ x₂ : R) : R := (1 + x₁) ^ p * (1 + x₂) ^ q - 1
 
-/-- Monomial maps are the linear maps of rate space: they turn mult-add into mult-add. -/
-theorem mono_multAdd {R : Type*} [CommRing R] (p q : ℕ) (x₁ x₂ y₁ y₂ : R) :
+/-- Monomial maps are the linear maps of rate space: they turn the circle operation into the circle
+operation. -/
+theorem mono_circ {R : Type*} [CommRing R] (p q : ℕ) (x₁ x₂ y₁ y₂ : R) :
     mono p q (x₁ ✳ y₁) (x₂ ✳ y₂) = mono p q x₁ x₂ ✳ mono p q y₁ y₂ := by
-  rw [mono, one_add_multAdd, one_add_multAdd, mul_pow, mul_pow, multAdd_eq_mul_sub_one, mono, mono]
+  rw [mono, one_add_circ, one_add_circ, mul_pow, mul_pow, circ_eq_mul_sub_one, mono, mono]
   ring
 
 /-- Composing monomial maps multiplies exponent matrices (first row shown; the second row is the
@@ -396,4 +402,4 @@ theorem mono_compose {M : Type*} [CommMonoid M] (u₁ u₂ : M) (a b c d e f : �
 
 end Monomial
 
-end LinearAlgebraMA
+end LinearAlgebraCirc

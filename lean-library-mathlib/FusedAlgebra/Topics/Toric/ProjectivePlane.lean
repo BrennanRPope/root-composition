@@ -11,9 +11,9 @@ Gluing at the level of points, over a field `K`, as in `FusedAlgebra.Topics.Tori
   are not all quadrants, so `P²` is not a product and its charts do not just invert one
   coordinate at a time.
 * Every chart change (`trans`) is a monomial map. `c0 → c1` is `(a, b) ↦ (a⁻¹, a⁻¹ * b)`, which
-  mixes the two coordinates. In mult-add coordinates `a = 1 + u`, `b = 1 + w` it is the mult-add
-  inverse of `u`, then a mult-add onto `w` (`trans01_multAdd`, `trans02_multAdd`): the gluing of
-  `P²` is mult-add division.
+  mixes the two coordinates. In the circle operation coordinates `a = 1 + u`, `b = 1 + w` it is the
+  circle inverse of `u`, then a circle operation onto `w` (`trans01_circ`,
+  `trans02_circ`): the gluing of `P²` is the circle division.
 * The charts are injective and cover (`chart_injective`, `chart_cover`), the transitions carry
   one chart to the other on the overlap (`chart_trans`, `inChart_iff`) and satisfy the cocycle
   condition (`trans_cocycle`).
@@ -37,7 +37,7 @@ scheme; mathlib's scheme-level object is `AlgebraicGeometry.ProjectiveSpace`.
 
 @[expose] public section
 
-namespace MultAdd.Toric.P2
+namespace CircleOp.Toric.P2
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
@@ -146,19 +146,19 @@ theorem torus_in_all (c d : Cone) (x y : K) (hx : x ≠ 0) (hy : y ≠ 0) :
     InChart d (chart c (x, y)) := by
   rw [inChart_iff]; cases c <;> cases d <;> simp [Dom, hx, hy]
 
-/-! ### Mult-add coordinates: `a = 1 + u`, `b = 1 + w` -/
+/-! ### The circle operation coordinates: `a = 1 + u`, `b = 1 + w` -/
 
 omit [DecidableEq K] in
-/-- In mult-add coordinates, the chart change `c0 → c1`, `(a, b) ↦ (a⁻¹, a⁻¹ * b)`, is the
-mult-add inverse of `u`, then a mult-add onto `w`. -/
-theorem trans01_multAdd (u w : K) (h : 1 + u ≠ 0) :
-    trans c0 c1 (1 + u, 1 + w) = (1 + multAddInv u, 1 + (w ✳ multAddInv u)) := by
-  rw [one_add_multAdd, ← inv_one_add u h, mul_comm]; rfl
+/-- In the circle operation coordinates, the chart change `c0 → c1`, `(a, b) ↦ (a⁻¹, a⁻¹ * b)`, is
+the circle inverse of `u`, then a circle operation onto `w`. -/
+theorem trans01_circ (u w : K) (h : 1 + u ≠ 0) :
+    trans c0 c1 (1 + u, 1 + w) = (1 + circInv u, 1 + (w ✳ circInv u)) := by
+  rw [one_add_circ, ← inv_one_add u h, mul_comm]; rfl
 
 omit [DecidableEq K] in
-theorem trans02_multAdd (u w : K) (h : 1 + w ≠ 0) :
-    trans c0 c2 (1 + u, 1 + w) = (1 + multAddInv w, 1 + (u ✳ multAddInv w)) := by
-  rw [one_add_multAdd, ← inv_one_add w h]; rfl
+theorem trans02_circ (u w : K) (h : 1 + w ≠ 0) :
+    trans c0 c2 (1 + u, 1 + w) = (1 + circInv w, 1 + (u ✳ circInv w)) := by
+  rw [one_add_circ, ← inv_one_add w h]; rfl
 
 /-! ### Windings `x ↦ x ^ n`
 
@@ -235,4 +235,4 @@ theorem toProjectivization_chart_c2 (t s : K) :
   · simp only [chart, ht, ite_false, toProjectivization, Projectivization.mk_eq_mk_iff']
     exact ⟨t⁻¹, by ext i; fin_cases i <;> simp [ht, mul_comm]⟩
 
-end MultAdd.Toric.P2
+end CircleOp.Toric.P2

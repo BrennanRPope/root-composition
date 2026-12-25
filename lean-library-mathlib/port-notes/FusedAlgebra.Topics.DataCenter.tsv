@@ -1,9 +1,9 @@
 original	status	new_name	note
 lifts	mathlib	List.prod	lifts rs is (rs.map (· + 1)).prod
-foldMA_lift_nat	ported	DataCenterFused.multAddList_add_one	renamed; any semiring; from MultAdd.one_add_multAddList
+foldMA_lift_nat	ported	DataCenterFused.foldCirc_add_one	renamed; any semiring; from CircleOp.one_add_foldCirc
 lifts_append	mathlib	List.prod_append	with List.map_append
-foldMA_swap	ported	DataCenterFused.multAddList_swap	renamed; any commutative semiring; from MultAdd.multAddList_perm
-foldMA_split	ported	DataCenterFused.multAddList_split	renamed; any non-unital semiring result MultAdd.multAddList_append restated
+foldMA_swap	ported	DataCenterFused.foldCirc_swap	renamed; any commutative semiring; from CircleOp.foldCirc_perm
+foldMA_split	ported	DataCenterFused.foldCirc_split	renamed; any non-unital semiring result CircleOp.foldCirc_append restated
 scale_anywhere	ported	DataCenterFused.scale_anywhere	lifts xs and lifts ys replaced by arbitrary elements x, y of a commutative semiring (strictly more general)
 pue_corner	ported	DataCenterFused.pue_corner	any commutative semiring
 additive_books_corner	ported	DataCenterFused.additive_books_corner	any commutative semiring

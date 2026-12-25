@@ -11,26 +11,26 @@ Adams–Atiyah proof, not the topology.
 
 ## Part 1: numbers
 
-* `MultAdd.HopfOne.level_three_pow`: the exact power of `2` in `3 ^ n - 1`. It is `2` when `n` is
+* `CircleOp.HopfOne.level_three_pow`: the exact power of `2` in `3 ^ n - 1`. It is `2` when `n` is
   odd and `2 ^ (k + 2)` when `n = 2 ^ k * odd` with `k ≥ 1`.
-* `MultAdd.HopfOne.only_one_two_four`: for `n ≥ 1`, `2 ^ n ∣ 3 ^ n - 1` forces `n = 1, 2, 4`.
+* `CircleOp.HopfOne.only_one_two_four`: for `n ≥ 1`, `2 ^ n ∣ 3 ^ n - 1` forces `n = 1, 2, 4`.
 
 ## Part 2: commuting Adams operations
 
-* `MultAdd.HopfOne.Elt`, `MultAdd.HopfOne.psi`: the two-generator K-theory of the glued space
+* `CircleOp.HopfOne.Elt`, `CircleOp.HopfOne.psi`: the two-generator K-theory of the glued space
   and the Adams operations `ψ^k (a) = k ^ n * a + μ * b`, `ψ^k (b) = k ^ (2 * n) * b` on it.
-* `MultAdd.HopfOne.hopf_invariant_one`: if `ψ²` and `ψ³` commute, `ψ² (a) ≡ a²` mod `2` and the
+* `CircleOp.HopfOne.hopf_invariant_one`: if `ψ²` and `ψ³` commute, `ψ² (a) ≡ a²` mod `2` and the
   Hopf invariant `h` is odd, then `n = 1, 2, 4`.
 
-## Part 3: the mult-add cube
+## Part 3: the circle operation cube
 
-* `MultAdd.HopfOne.Trunc`: the polynomials `α * x + β * x ^ 2` in `ℤ[x] / (x ^ 3)`, a
-  commutative ring without unit. Mult-add on it is the library's `✳` and the `k`-fold mult-add
-  power of `x` is the library's `MultAdd.mpow Trunc.x k`.
-* `MultAdd.HopfOne.mpow_formula`: `mpow x k = k * x + k.choose 2 * x ^ 2`.
-* `MultAdd.HopfOne.psi_compose`: on `ℂP²` the Adams operations are mult-add powers, and they
+* `CircleOp.HopfOne.Trunc`: the polynomials `α * x + β * x ^ 2` in `ℤ[x] / (x ^ 3)`, a
+  commutative ring without unit. The circle operation on it is the library's `✳` and the `k`-fold
+  circle power of `x` is the library's `CircleOp.mpow Trunc.x k`.
+* `CircleOp.HopfOne.mpow_formula`: `mpow x k = k * x + k.choose 2 * x ^ 2`.
+* `CircleOp.HopfOne.psi_compose`: on `ℂP²` the Adams operations are circle powers, and they
   compose, `ψ^j ψ^k = ψ^(j * k)`.
-* `MultAdd.HopfOne.cp2_case`: `ℂP²` (the case `n = 1`, `h = 1`) meets every hypothesis of Part 2.
+* `CircleOp.HopfOne.cp2_case`: `ℂP²` (the case `n = 1`, `h = 1`) meets every hypothesis of Part 2.
 
 ## What is taken as given
 
@@ -46,9 +46,9 @@ hand-built predicate `OneMod` of the core-Lean file is replaced by `multiplicity
 
 @[expose] public section
 
-namespace MultAdd.HopfOne
+namespace CircleOp.HopfOne
 
-open MultAdd
+open CircleOp
 
 /-! ### Part 1: the exact power of 2 in `3 ^ n - 1` -/
 
@@ -168,7 +168,7 @@ theorem hopf_invariant_one (n : ℕ) (hn : 1 ≤ n) (h μ₂ μ₃ : ℤ) (hodd 
   rw [Nat.cast_sub h1]
   exact_mod_cast hI
 
-/-! ### Part 3: on `ℂP²` the Adams operations are mult-add powers -/
+/-! ### Part 3: on `ℂP²` the Adams operations are circle powers -/
 
 /-- `α * x + β * x ^ 2` in `ℤ[x] / (x ^ 3)`: the polynomials without constant term, truncated
 above degree `2`. -/
@@ -230,9 +230,9 @@ def x : Trunc := ⟨1, 0⟩
 
 @[simp] theorem x_β : x.β = 0 := rfl
 
-/-- Mult-add on `Trunc` is `(1 + p) * (1 + q) - 1` with `x ^ 3 = 0`. -/
-theorem multAdd_eq (p q : Trunc) : p ✳ q = ⟨p.α + q.α, p.β + q.β + p.α * q.α⟩ := by
-  ext <;> simp [multAdd_def]
+/-- The circle operation on `Trunc` is `(1 + p) * (1 + q) - 1` with `x ^ 3 = 0`. -/
+theorem circ_eq (p q : Trunc) : p ✳ q = ⟨p.α + q.α, p.β + q.β + p.α * q.α⟩ := by
+  ext <;> simp [circ_def]
 
 end Trunc
 
@@ -244,7 +244,7 @@ theorem mpow_formula (k : ℕ) :
   | zero => simp
   | succ k ih =>
     obtain ⟨h1, h2⟩ := ih
-    rw [mpow_succ, Trunc.multAdd_eq]
+    rw [mpow_succ, Trunc.circ_eq]
     refine ⟨by simp [h1], ?_⟩
     simp only [Trunc.x_α, Trunc.x_β, add_zero, mul_one, h1]
     push_cast
@@ -256,7 +256,7 @@ def psiT (j : ℕ) (p : Trunc) : Trunc :=
   ⟨p.α * (mpow Trunc.x j).α,
     p.α * (mpow Trunc.x j).β + p.β * ((mpow Trunc.x j).α * (mpow Trunc.x j).α)⟩
 
-/-- Mult-add powers compose: `ψ^j ψ^k = ψ^(j * k)`, for every `j`, `k`. -/
+/-- Circle powers compose: `ψ^j ψ^k = ψ^(j * k)`, for every `j`, `k`. -/
 theorem psi_compose (j k : ℕ) : psiT j (mpow Trunc.x k) = mpow Trunc.x (j * k) := by
   obtain ⟨a1, b1⟩ := mpow_formula j
   obtain ⟨a2, b2⟩ := mpow_formula k
@@ -276,6 +276,6 @@ theorem cp2_case :
     mpow Trunc.x 2 = ⟨2, 1⟩ ∧ mpow Trunc.x 3 = ⟨3, 3⟩ ∧
     psi 1 2 1 (psi 1 3 3 ⟨1, 0⟩) = psi 1 3 3 (psi 1 2 1 ⟨1, 0⟩) ∧
     (2 : ℤ) ∣ 1 - 1 := by
-  refine ⟨?_, ?_, by simp [psi], by simp⟩ <;> simp [mpow_succ, Trunc.multAdd_eq]
+  refine ⟨?_, ?_, by simp [psi], by simp⟩ <;> simp [mpow_succ, Trunc.circ_eq]
 
-end MultAdd.HopfOne
+end CircleOp.HopfOne

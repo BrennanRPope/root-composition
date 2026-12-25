@@ -10,8 +10,8 @@ pentCoeff	ported	QPartitions.pentCoeff	negOnePow k written (-1) ^ k; Bool tests 
 pentagonal_30	ported	QPartitions.pentagonal_30	finite check, decide +kernel
 eulerProd_30_explicit	ported	QPartitions.eulerProd_30_explicit	finite check, decide +kernel
 tma	ported	QPartitions.tma	
-eulerMA	ported	QPartitions.eulerMA	
-euler_is_multAdd_30	ported	QPartitions.euler_is_multAdd_30	finite check; the general ring statement QPartitions.one_add_multAddList_neg_pow is new
+eulerMA	ported	QPartitions.eulerCirc	
+euler_is_multAdd_30	ported	QPartitions.euler_is_circ_30	finite check; the general ring statement QPartitions.one_add_foldCirc_neg_pow is new
 partGen	ported	QPartitions.partGen	
 partList	ported	QPartitions.partList	
 partitions_to_50	ported	QPartitions.partitions_to_50	finite check
