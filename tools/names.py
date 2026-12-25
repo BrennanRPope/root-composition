@@ -7,7 +7,7 @@ docs/proof-index.tsv, by a sentence of whole words; every other fact by spelling
 Names from before the rule sit in old_names.txt, one list per package (LISTS below). A name on its list is let through, so
 only names a change adds or renames are held to the rule. The lists only shrink: without --check this script takes out
 every line whose name now follows the rule or is gone, and it never adds one, except that a renamed name whose variables are
-still old keeps its line under the new name.
+still old keeps its line for the variables. The new name itself has to follow the rule.
 
     python3 tools/names.py                 # take finished names off the lists, then report
     python3 tools/names.py --check         # change nothing; fail on a new name that breaks the rule or a stale list (CI)
@@ -28,8 +28,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import lean_packages as lp
 
-# package: (folder of its sources, its list of old names)
-LISTS = {side: ("/".join(p), p[0] + "/tools/old_names.txt") for side, p in lp.PACKAGES.items()}
+# package: (its folder, every Lean file of which is read, tests and build checks too; its list of old names)
+LISTS = {side: (folder, folder + "/tools/old_names.txt") for side, (folder, _) in lp.PACKAGES.items()}
 LISTS["mathlib"] = ("lean-library-mathlib", "lean-library-mathlib/tools/old_names.txt")
 NAMING = os.path.join(ROOT, "docs", "naming")
 OPERATION = {"circ", "circK"}                      # the only two short names
@@ -41,7 +41,8 @@ IDENT = r"[^\W\d][\w'!?₀-₉]*"
 NAME = rf"(?:«[^»]+»|{IDENT})(?:\.(?:«[^»]+»|{IDENT}))*"
 BEFORE = (r"^[ \t]*(?:(?:open|set_option)\b[^\n]*?\bin\s+)*(?:@\[[^\]]*\]\s*)*"
           r"(?:(?:private|protected|noncomputable|partial|unsafe|scoped|local|nonrec)\s+)*")
-HEAD = re.compile(BEFORE + rf"(theorem|lemma|def|abbrev|instance|structure|class inductive|class|inductive)[ \t]+({NAME})", re.M)
+HEAD = re.compile(BEFORE + rf"(theorem|lemma|def|abbrev|instance|structure|class inductive|class abbrev|class|inductive)"
+                  rf"[ \t]+(?:\(priority[^)]*\)[ \t]*)?({NAME})", re.M)
 STOP = re.compile(BEFORE +
                   r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|example|namespace|section|end|variable|open|"
                   r"macro|macro_rules|syntax|elab|notation|infix|infixl|infixr|set_option|deriving|#\w+)\b", re.M)
@@ -143,9 +144,9 @@ def read(text, side, rel):
                        "instance" if kind == "instance" else "structure")
         rows.append(row)
         if kind in ("structure", "class") and "where" in body:
-            for f in re.finditer(rf"^[ \t]+\(?((?:{IDENT})(?:[ \t]+{IDENT})*)[ \t]*(?:[({{\[][^\n]*?)?:(?!=)", body.split("where", 1)[1], re.M):
+            for f in re.finditer(rf"^[ \t]+\(?((?:{IDENT})(?:[ \t]+{IDENT})*)[ \t]*((?:[({{\[][^\n]*?)?:(?![=:])[^\n]*)", body.split("where", 1)[1], re.M):
                 for v in f.group(1).split():
-                    rows.append(dict(row, kind="field", name=v, full=full + "." + v, sig=""))
+                    rows.append(dict(row, kind="field", name=v, full=full + "." + v, sig=f.group(2)))
     return rows
 
 
@@ -192,6 +193,10 @@ class Rule:
         last = head.group().split(".")[-1] if head else ""
         return last in self.tests or bool(re.match(r"Is[A-Z]", last)) or last in ("Even", "Odd", "Perm", "Nodup", "Prime", "Coprime")
 
+    def is_hypothesis(self, t):
+        """Whether an argument of this type needs words: a statement, or a test passed in."""
+        return self.is_statement(t) or bool(re.search(r"→\s*Prop$", t))
+
     def name(self, d):
         """What is wrong with a declaration's own name, or None."""
         n, kind = d["name"], d["kind"]
@@ -206,7 +211,9 @@ class Rule:
                 return None
             if "_" in n:
                 return "a function or structure has no underscores (sumOverRange, not sum_over_range)"
-            return self.case(d) or self.whole(re.sub("^inst(?=[A-Z])", "", n) if kind == "instance" else n)
+            if kind == "instance" and not re.match("inst[A-Z]", n):
+                return "a named instance opens with inst (instPairSum)"
+            return self.case(d) or self.whole(n[4:] if kind == "instance" else n)
         parts = [p for p in n.split("_") if p]
         if kind == "field":
             bad = [p for p in parts if p not in self.pieces and self.whole(p)]
@@ -216,7 +223,7 @@ class Rule:
             return None if sentence else self.whole(n.replace("_", " ")) or "a listed fact needs a sentence, not one word"
         if d["side"] == "mathlib" and sentence and n in self.listed_names:      # the same fact, under the core library's name
             return None
-        said = statement_names(d)
+        said = statement_names(d) - {v for v, t in binders(d["sig"]) if not self.is_hypothesis(t)}
         bad = [p for p in parts if p not in self.pieces and p not in OPERATION & said and p not in said]
         if bad:
             return f"'{bad[0]}' is neither a piece (docs/naming/pieces.tsv) nor something its statement names"
@@ -227,12 +234,12 @@ class Rule:
         big = d["name"][0].isupper()
         if d["kind"] == "structure":
             return None if big else "a structure starts with a capital"
-        if d["kind"] != "function" or not (r := result(d["sig"])):
+        if d["kind"] not in ("function", "field") or not (r := result(d["sig"])):
             return None
         test = bool(re.search(r"(?:^|→\s*)(?:Prop|Type\b.*|Sort\b.*)$", r))
-        if test and not big:
+        if test and not big and d["kind"] == "function":
             return "a test or a type starts with a capital"
-        return "a function starts with a small letter" if big and not test else None
+        return f"a {d['kind']} starts with a small letter" if big and not test else None
 
     def variables(self, d):
         """What is wrong with the names of its arguments, or None."""
@@ -241,9 +248,9 @@ class Rule:
         for v, t in binders(d["sig"]):
             if v == "_":
                 continue
-            if self.is_statement(t) or re.search(r"→\s*Prop$", t):
+            if self.is_hypothesis(t):
                 bad = [p for p in v.split("_") if p and p not in self.pieces and self.whole(p)]
-                if len(re.sub(r"[\d₀-₉'!?]", "", v)) == 1 or bad:
+                if bad or len(v) == 1:          # 'a' is a word, but not one that says what to supply
                     return f"the hypothesis or test '{v}' needs words that say what it is"
             if v == "k" and re.fullmatch(r"Nat|ℕ|Fin .*", t) and not re.search(r"circK\s+k\b|◯\[k\]", d["sig"]):
                 return "'k' is the dial; call a count i, j or n"
@@ -329,16 +336,19 @@ def load(side):
 
 
 def carry(old, side):
-    """The list with every renamed name also under its new name, so that old variables stay let through after a rename."""
+    """The list with every renamed name's old variables also let through under its new name. The new name itself is not."""
     out = {k: set(v) for k, v in old.items()}
     for r in rename_table():
         if r["package"] == side and r["old"] in out:
-            out.setdefault(r["new"], set()).update(out[r["old"]])
+            out.setdefault(r["new"], set()).update(out[r["old"]] & {"variables"})
     return out
 
 
 def grown(ref):
     """Lines of the old-name lists that the git commit ref doesn't have: names put on a list by hand."""
+    known = subprocess.run(["git", "rev-parse", "--verify", "--quiet", ref + "^{commit}"], cwd=ROOT, capture_output=True)
+    if known.returncode:
+        return [f"--base {ref}: git knows no such commit, so the lists can't be compared"]
     bad = []
     for side, (_, rel) in LISTS.items():
         shown = subprocess.run(["git", "show", f"{ref}:{rel}"], cwd=ROOT, capture_output=True, text=True)
@@ -360,7 +370,8 @@ def main():
         return 0
     found, bad, stale = findings(rule, rows), renames(rows), 0
     if "--base" in sys.argv:
-        bad += grown(sys.argv[sys.argv.index("--base") + 1])
+        ref = sys.argv[sys.argv.index("--base") + 1:][:1]
+        bad += grown(ref[0]) if ref else ["--base needs a git commit to compare the lists with"]
     left = {}
     for side, (_, rel) in LISTS.items():
         old = load(side)

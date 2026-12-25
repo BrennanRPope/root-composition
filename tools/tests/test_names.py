@@ -24,7 +24,7 @@ class NamingRule(unittest.TestCase):
     def setUpClass(cls):
         cls.rule = names.Rule()
         cls.rule.words = {"sum", "over", "range", "two", "by", "matrix", "slope", "of", "composition", "something", "equal",
-                          "slopes", "pair", "positive", "holds", "at", "one", "property", "above", "yield", "even", "lift"}
+                          "slopes", "pair", "positive", "holds", "at", "one", "property", "above", "yield", "even", "lift", "a"}
         cls.rule.retired = {"lift": "slope"}
         cls.rule.listed = {(LISTED, "slope_of_composition"), (LISTED, "slope")}
         cls.rule.listed_names = {"slope_of_composition", "slope"}
@@ -54,10 +54,17 @@ class NamingRule(unittest.TestCase):
         self.good("structure Pair where\n  slope : R\n  slope_pos : 0 < slope\n")
         self.bad("structure Pair where\n  slp : R\n", "'slp' is not on docs/naming/words.txt")
         self.bad("structure Pair where\n  slp_pos : R\n", "'slp' is neither a word nor a piece")
+        self.bad("structure Pair where\n  Slope : R\n", "a field starts with a small letter")
+        self.good("structure Pair where\n  Range : Type\n  property : R → Prop\n")
+
+    def test_a_constructor_is_not_a_field(self):
+        self.assertEqual(self.full_names("structure Pair where\n  mk ::\n  slope : R\n"), ["Pair", "Pair.slope"])
 
     def test_a_named_instance_has_whole_words(self):
         self.good("instance instPairSum : Add Pair := p\n")
-        self.bad("instance pairAlg : Add Pair := p\n", "'alg' is not on")
+        self.bad("instance instPairAlg : Add Pair := p\n", "'alg' is not on")
+        self.bad("instance pairSum : Add Pair := p\n", "opens with inst")
+        self.bad("instance (priority := low) pairSum : Add Pair := p\n", "opens with inst")
 
     def test_upper_and_lower_case(self):
         self.good("def PairSlope (n : Nat) : Prop := p\ndef Matrix : Type := p\n")
@@ -85,6 +92,10 @@ class NamingRule(unittest.TestCase):
         self.bad("theorem two_slopes (x y : N) : x + y = y + x := p\n", "'slopes' is neither a piece")
         self.bad("theorem circ_comm (x y : N) : x + y = y + x := p\n", "'circ' is neither a piece")
 
+    def test_a_value_does_not_lend_its_name_to_a_fact(self):
+        self.good("theorem comm_of_holds (holds : 0 < 1) : 1 = 1 := p\n")
+        self.bad("theorem comm_of_val (val : Nat) : 1 = 1 := p\n", "'val' is neither a piece")
+
     def test_a_listed_fact_is_a_sentence(self):
         self.good("theorem slope_of_composition (k a : R) : k = k := p\n", file=LISTED)
         self.bad("theorem slope_of_composition (k a : R) : k = k := p\n", "neither a piece")
@@ -100,7 +111,7 @@ class NamingRule(unittest.TestCase):
     def test_a_hypothesis_has_words(self):
         self.good("theorem add_pos (x : R) (positive : 0 < x) (_ : x = x) : 0 < x + x := p\n")
         self.good("theorem add_pos (f : Nat → R) (x : R) : 0 < x + x := p\n")
-        for binder in ("(h : 0 < x)", "(hx : 0 < x)", "(hpos : 0 < x)", "(hx' : (0 < x))", "{S : R → Prop}", "(h : IsUnit x)", "(ih : Even x)"):
+        for binder in ("(h : 0 < x)", "(hx : 0 < x)", "(hpos : 0 < x)", "(hx' : (0 < x))", "{S : R → Prop}", "(h : IsUnit x)", "(ih : Even x)", "(a : 0 < x)"):
             self.bad(f"theorem add_pos (x : R) {binder} : 0 < x + x := p\n", "needs words")
 
     def test_a_hypothesis_that_uses_the_repos_own_test(self):
@@ -122,6 +133,7 @@ class NamingRule(unittest.TestCase):
     def test_what_may_stand_before_a_declaration(self):
         self.assertEqual(self.full_names("@[simp] @[inline] def a := 1\nnonrec theorem b : 1 = 1 := p\nopen Nat in theorem c : 1 = 1 := p\n"),
                          ["a", "b", "c"])
+        self.assertEqual(self.full_names("class abbrev Two := A\nnamespace A\ndef _root_.B.d := 1\nend A\n"), ["Two", "B.d"])
 
     def test_the_shipped_lists(self):
         rule = names.Rule()
@@ -138,6 +150,7 @@ REPO = {
     BASE: "def rsum (n : Nat) : Nat := n\ndef sumOverRange (n : Nat) : Nat := n\n",
     OLD: "rsum name\n",
     "lean-causal-composition/CausalComposition/Uses.lean": "",
+    "lean-library/FusedAlgebraTest/Base.lean": "#guard sumOverRange 1 = 1\n",
     "lean-library-mathlib/Edition.lean": "",
     "docs/proof-index.tsv": "file\tlean\n",
     "docs/naming/words.txt": "over\nrange\nsum\n",
@@ -163,8 +176,8 @@ class WholeScript(unittest.TestCase):
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
 
-    def old_names(self):
-        with open(os.path.join(self.root, OLD), encoding="utf-8") as f:
+    def old_names(self, rel=OLD):
+        with open(os.path.join(self.root, rel), encoding="utf-8") as f:
             return [ln.strip() for ln in f if not ln.startswith("#")]
 
     def run_tool(self, *args):
@@ -187,6 +200,24 @@ class WholeScript(unittest.TestCase):
         self.write(BASE, REPO[BASE] + "def rsumTwo (n : Nat) : Nat := n\n")
         self.fails("rsumTwo: ")
 
+    def test_every_lean_file_of_every_package_is_read(self):
+        for rel in ("lean-library/FusedAlgebraTest/New.lean", "lean-library/New.lean", "lean-causal-composition/New.lean",
+                    "lean-causal-composition/CausalComposition/New.lean", "lean-library-mathlib/Deep/New.lean"):
+            self.write(rel, "def rsumTwo (n : Nat) : Nat := n\n")
+            self.fails(f"{rel}:1 rsumTwo: ")
+            os.remove(os.path.join(self.root, rel))
+        self.write("lean-library/build/New.lean", "def rsumTwo (n : Nat) : Nat := n\n")
+        self.assertEqual(self.run_tool("--check")[0], 0)
+
+    def test_a_name_in_a_comment_is_not_read(self):
+        self.write(BASE, REPO[BASE] + "/-\ndef rsumTwo (n : Nat) : Nat := n\n-/\n")
+        self.assertEqual(self.run_tool("--check")[0], 0)
+
+    def test_check_changes_no_file(self):
+        self.write(BASE, "def sumOverRange (n : Nat) : Nat := n\n")
+        self.fails("finished or gone")
+        self.assertEqual(self.old_names(), ["rsum name"])
+
     def test_a_finished_name_has_to_come_off_the_list(self):
         self.write(BASE, "def sumOverRange (n : Nat) : Nat := n\n")
         self.fails("finished or gone")
@@ -201,18 +232,54 @@ class WholeScript(unittest.TestCase):
         self.assertEqual(self.run_tool("--check")[0], 0)
         self.fails("rsumTwo was not on this list before", "--base", "HEAD")
 
+    def test_a_line_widened_by_hand_fails(self):
+        lean = "theorem {} (h : 1 = 1) : 1 = 1 := p\n"
+        self.write(BASE, lean.format("eq") + "theorem two (h : 1 = 1) : 1 = 1 := p\n")
+        self.write(OLD, "eq variables\ntwo variables\n")
+        self.commit()
+        self.write(OLD, "eq variables\ntwo name+variables\n")
+        self.assertEqual(self.run_tool("--check")[0], 0)
+        self.fails("two was not on this list before", "--base", "HEAD")
+
+    def test_a_base_that_git_does_not_know_fails(self):
+        self.commit()
+        self.fails("no such commit", "--base", "nosuchref")
+        self.fails("needs a git commit", "--base")
+
+    def test_a_base_from_before_the_lists_is_skipped(self):
+        os.remove(os.path.join(self.root, OLD))
+        self.commit()
+        self.write(OLD, "rsum name\n")
+        self.assertEqual(self.run_tool("--check", "--base", "HEAD")[0], 0)
+
+    def rename(self, old, new):
+        self.write("docs/naming/renames.tsv", REPO["docs/naming/renames.tsv"] + f"math\t{old}\t{new}\tx\n")
+
+    def test_an_old_bad_name_cannot_become_a_new_bad_name(self):
+        self.commit()
+        self.write(BASE, REPO[BASE].replace("rsum", "rsumTwo"))
+        self.rename("rsum", "rsumTwo")
+        code, said = self.run_tool()
+        self.assertEqual(code, 1, said)
+        self.assertIn("rsumTwo: ", said)
+        self.assertEqual(self.old_names(), [])
+        self.fails("rsumTwo: ", "--base", "HEAD")
+        self.write(OLD, "rsumTwo name\n")
+        self.fails("rsumTwo was not on this list before", "--base", "HEAD")
+
     def test_a_renamed_name_keeps_its_old_variables_let_through(self):
         self.write(BASE, "theorem two (h : 1 = 1) : 1 = 1 := p\n")
         self.write(OLD, "two name+variables\n")
         self.commit()
         self.write(BASE, "theorem eq (h : 1 = 1) : 1 = 1 := p\n")
-        self.write("docs/naming/renames.tsv", REPO["docs/naming/renames.tsv"] + "math\ttwo\teq\tone is one\n")
+        self.rename("two", "eq")
+        self.fails("eq: the hypothesis", "--base", "HEAD")       # --check lets nothing through that the lists don't have yet
         self.assertEqual(self.run_tool()[0], 0)
         self.assertEqual(self.old_names(), ["eq variables"])
         self.assertEqual(self.run_tool("--check", "--base", "HEAD")[0], 0)
 
     def test_the_table_of_renames_has_to_be_true(self):
-        self.write("docs/naming/renames.tsv", REPO["docs/naming/renames.tsv"] + "math\trsum\tgone\tx\n")
+        self.rename("rsum", "gone")
         self.fails("gone is not in the math package")
         self.fails("rsum is still in the math package")
 
