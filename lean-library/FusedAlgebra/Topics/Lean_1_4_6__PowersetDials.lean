@@ -88,22 +88,13 @@ theorem sumL_map_append {α : Type} (f : α → R) (l m : List α) :
     sumL ((l ++ m).map f) = sumL (l.map f) + sumL (m.map f) := by
   rw [List.map_append, sumL_append]
 
-theorem sumL_map_mul {α : Type} (k : R) (f : α → R) (l : List α) :
-    sumL (l.map (fun a => k * f a)) = k * sumL (l.map f) :=
-  Moves.sumL_map_mul k f l
+-- `sumL_map_mul`, `sumL_map_add` and `sumL_map_zero`: same statements as the core's `Moves.sumL_map_mul`,
+-- `Moves.sumL_map_add` and `Moves.sumL_map_zero` (page 9.2.5.9), kept there (one proof per fact, Dec 25, 2026).
 
 theorem sumL_vecs_succ (n : Nat) (F : List Bool → R) :
     sumL ((vecs (n + 1)).map F)
       = sumL ((vecs n).map (fun a => F (false :: a))) + sumL ((vecs n).map (fun a => F (true :: a))) := by
   simp only [vecs, sumL_map_append, List.map_map]; rfl
-
-theorem sumL_map_zero {α : Type} (l : List α) :
-    sumL (l.map (fun _ => (0 : R))) = 0 :=
-  Moves.sumL_map_zero l
-
-theorem sumL_map_add {α : Type} (f g : α → R) (l : List α) :
-    sumL (l.map (fun a => f a + g a)) = sumL (l.map f) + sumL (l.map g) :=
-  Moves.sumL_map_add f g l
 
 /-- **The count.** The dialled subsets of an n-element set add up to ∏(1 + tᵢ). -/
 theorem total_W (ts : List R) :
@@ -116,7 +107,7 @@ theorem total_W (ts : List R) :
       funext a; simp only [Function.comp, W, cell]
     have e2 : (W (t :: ts) ∘ fun a => true :: a) = fun a => t * W ts a := by
       funext a; simp only [Function.comp, W, cell]
-    rw [e1, e2, sumL_map_mul, sumL_map_mul, ih]
+    rw [e1, e2, Moves.sumL_map_mul, Moves.sumL_map_mul, ih]
     simp only [List.map, prodL]; constructive_ring
 
 /-- The count is the circle-operation chain plus one: ∏(1 + tᵢ) = 1 + (t₁ ◯ … ◯ tₙ). -/
@@ -215,7 +206,7 @@ theorem inner_sum (t s : R) (ts ss : List R) (x z : Bool) (c : List Bool) (n : N
       = fun b => (if (x || y) = z then cell t x * cell s y else 0) *
           (if orV a b = c then W ts a * W ss b else 0) := by
     intro y; funext b; exact summand_split t s ts ss x y z a b c
-  rw [e false, e true, sumL_map_mul, sumL_map_mul]
+  rw [e false, e true, Moves.sumL_map_mul, Moves.sumL_map_mul]
 
 /-- **Merging dialled power sets multiplies nothing new in: the dials combine by the circle operation.**
     Union-convolving the family with dials ts and the family with dials ss
@@ -241,7 +232,7 @@ theorem conv_W (n : Nat) (ts ss : List R) (c : List Bool)
               sumL ((vecs n).map fun b => if orV a b = c then W ts a * W ss b else 0) := by
         intro x; funext a; exact inner_sum t s ts ss x z c n a
       rw [sumL_vecs_succ, e false, e true]
-      rw [sumL_map_add, sumL_map_add, sumL_map_mul, sumL_map_mul, sumL_map_mul, sumL_map_mul, key]
+      rw [Moves.sumL_map_add, Moves.sumL_map_add, Moves.sumL_map_mul, Moves.sumL_map_mul, Moves.sumL_map_mul, Moves.sumL_map_mul, key]
       simp only [List.zipWith, W]
       rw [← cell_merge t s z]; constructive_ring
 

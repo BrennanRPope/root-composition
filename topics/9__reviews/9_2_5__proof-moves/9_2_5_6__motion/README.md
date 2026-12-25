@@ -72,7 +72,7 @@ statements. None is promoted; the register (`Lean_9_2_5__MoveExamples.lean`) is 
 | yield pull by second step | yield | `pull_is_second_step` | 2 | Law 2 with unit mass |
 | yield tick feels its pull | yield | `tick_is_pulled` | 3 | the Verlet tick against its relation |
 | cancel by undo | shortcut | `cancel_right_of_undo` | 2 | squash then collapse; Mathlib `IsUnit.mul_right_cancel`, so by the Mathlib rule it stays a shortcut, not a move |
-| compose steady runs field by field | yield | `position_compose` | 1 | Mathlib's `mul_pow` is `wpow_compose` under it |
+| compose steady runs field by field | yield | `position_compose` | 1 | Mathlib's `mul_pow` is the core's `wpow_of_composition` under it |
 
 The moves already in the language that these proofs use: compose and the operation's rules (`compose_zero` 11,
 `compose_assoc` 3, `compose_comm` 2, regroup and swap as `ac_rfl` 7), view as affine map 1, climb 1.
