@@ -1,0 +1,7 @@
+PASS N1 pasts in different groups give a product table, with starts tied inside each group  617 pairs of ends in 500 random nets
+PASS N2 pasts that share strands usually don't  a product in 545 of 4383
+PASS N3 meetings that don't keep squares break it  155 of 566 are no product
+PASS N4 one meeting of two untied strands makes any two-by-two table  624 tables with entries up to 2
+PASS N5 ties swapped onto ends that never met: a product over all runs, a tie in the runs sorted by the middle  all runs [[2, 2], [2, 2]], one middle result [[1, 0], [0, 1]]
+
+5/5 pass

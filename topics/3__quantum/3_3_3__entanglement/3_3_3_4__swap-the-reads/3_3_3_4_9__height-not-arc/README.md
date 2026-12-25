@@ -44,7 +44,7 @@ Lean, 124 lines, with no real numbers and no choice: [`Lean_3_3_3_4_9__HeightNot
 
 **It pushes past Bell.** For answers fixed ahead, two tilts miss at most twice as often as one. Here they miss 4·f(1) times as often, which is more than twice as soon as one tilt gets yes more than half the time. For this tie the four-question score is 2 + 2x(1 − x), where x is the height after one tilt (A6). So hiding the order of a lopsided tie *forces* it past 2.
 
-**What it could become.** The lopsided tie is handed in. *What it would take:* a source for ties, one that says which far question leaves which strand. The next step looks there: no tie without a shared strand.
+**What it could become.** The lopsided tie is handed in. *What it would take:* a source for ties, one that says which far question leaves which strand. [3.3.3.4.10](../3_3_3_4_10__shared-strand/README.md) starts there: no tie without a shared strand, and one meeting can make any two-by-two tie.
 
 ## Set down before the proof
 
