@@ -364,6 +364,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.yield_limit_of_
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.yield_probabilistic_sum_stays_in_unit_interval	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.yield_slope_property_preserved_by_composition	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.zip_aggregate	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.aggregate_flatMap	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.aggregate_flatten	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.cut	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.cut_while	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.filter_guard	propext, Quot.sound
@@ -371,8 +373,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.foldr_or_iff	prop
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.probe	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.scan_guard	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.scan_guard'	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.unnest_aggregate	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.unnest_blocks	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Veneer.yield_zero_product_property_of_aggregate	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.bez2_lerp	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Curves	Moves.Curves.bez2_weights	propext

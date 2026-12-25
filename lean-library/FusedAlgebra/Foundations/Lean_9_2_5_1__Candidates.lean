@@ -396,25 +396,17 @@ end Examples
 
 end Moves.Borrowed
 
-/-! ## The functional veneer: map, filter, zip, scan
+/-! ## The functional veneer: zip, scan
 
-Operations like JavaScript's map, each a name and the core Lean function it stands for: a thin veneer over the core
-function. Monads are left out on purpose, so the language stays easy to follow. Each name below is one line over a core
-Lean list function, with one move that says what it does with the operation. -/
+Two list operations with ∘ₖ built in, each one line over the core Lean function it uses. A list operation that doesn't
+use ∘ₖ keeps Lean's own name (`List.map`, `List.filter`, `List.flatMap`), and the facts below say what each does to an
+aggregate. Monads are left out on purpose, so the language stays easy to follow. -/
 
 namespace Moves.Veneer
 
 open CircleOp Lean.Grind Moves Moves.Borrowed
 
 variable {R : Type} [CommSemiring R]
-
-/-- **map** is `List.map`: do f to every item. A map that carries composition on dial k to composition on dial k′, and
-    0 to 0, goes through a whole aggregate (`Moves.map_aggregate`).
-    Not an RCL move: the move map was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `map_list_prod`. -/
-abbrev map {α β : Type} (f : α → β) (l : List α) : List β := List.map f l
-
-/-- **filter** is `List.filter`: keep the items that pass the test. -/
-abbrev filter {α : Type} (p : α → Bool) (l : List α) : List α := List.filter p l
 
 /-- **zip** is `List.zipWith` with the operation: compose two lists item by item. The aggregate of the zip is the two
     aggregates composed (`Moves.Borrowed.zip_aggregate`).
@@ -428,8 +420,8 @@ abbrev scan (k : R) (l : List R) : List R := List.scanl (circK k) 0 l
     that passes has it.
     Not an RCL move: the move filter was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.filter`. -/
 theorem filter_guard {k : R} {P : R → Prop} (h : Guarded k P) (p : R → Bool) (l : List R)
-    (hl : ∀ a ∈ l, p a = true → P a) : P (chain k (filter p l)).aggregate :=
-  guard_aggregate h (filter p l) fun a ha => hl a (List.mem_filter.mp ha).1 (List.mem_filter.mp ha).2
+    (hl : ∀ a ∈ l, p a = true → P a) : P (chain k (l.filter p)).aggregate :=
+  guard_aggregate h (l.filter p) fun a ha => hl a (List.mem_filter.mp ha).1 (List.mem_filter.mp ha).2
 
 /-- **scan under a guard**: every running aggregate has a guarded property, if every item has it.
     Not an RCL move: the move scan was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.scanl`. -/
@@ -445,35 +437,27 @@ theorem scan_guard {k : R} {P : R → Prop} (h : Guarded k P) :
 theorem scan_guard' {k : R} {P : R → Prop} (h : Guarded k P) (l : List R) (hl : ∀ a ∈ l, P a) :
     ∀ x ∈ scan k l, P x := scan_guard h l 0 h.1 hl
 
-/-! ### unnest (LINQ's SelectMany)
+/-! ### A chain of chains (LINQ's SelectMany)
 
-Picked from the LINQ survey on 9.2.5.1 (SelectMany).
-`unnest f l` is `List.flatMap f l`: turn every item into a list and run the lists together, as SQL's `UNNEST` opens a
-nested column into rows. The move is that a chain of chains is one chain: compose each block, then compose the
-results, or compose everything at once. Flatten after map, with no monad. -/
+From the LINQ survey on 9.2.5.1 (SelectMany). A chain of chains is one chain: compose each block, then compose the
+results, or compose everything at once. Lean's `List.flatten` runs a list of lists together, and `List.flatMap f`
+first turns every item into a list, as SQL's `UNNEST` opens a nested column into rows. -/
 
-/-- **unnest** is `List.flatMap`: turn every item into a list, then run the lists together. -/
-abbrev unnest {α β : Type} (f : α → List β) (l : List α) : List β := List.flatMap f l
-
-/-- **unnest a list of blocks**: the aggregate of the blocks run together is the aggregate of
-    the blocks' aggregates. -/
-theorem unnest_blocks (k : R) (ls : List (List R)) :
-    (chain k ls.flatten).aggregate = (chain k (map (fun l => (chain k l).aggregate) ls)).aggregate :=
+/-- The aggregate of a list of blocks run together is the aggregate of the blocks' aggregates. -/
+theorem aggregate_flatten (k : R) (ls : List (List R)) :
+    (chain k ls.flatten).aggregate = (chain k (ls.map fun l => (chain k l).aggregate)).aggregate :=
   yield_aggregate_equal_by_regrouped_composition k (.refl _)
 
-/-- **unnest**: a chain of chains is one chain, with the same aggregate: compose the unnested list, or compose each
-    item's block and then the results; one statement for any number of blocks of any size.
-    Not an RCL move: the move unnest was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.prod_flatten` (core Lean). -/
-theorem unnest_aggregate {α : Type} (k : R) (f : α → List R) (l : List α) :
-    (chain k (unnest f l)).aggregate = (chain k (map (fun x => (chain k (f x)).aggregate) l)).aggregate := by
-  show (chain k (List.flatMap f l)).aggregate = _
-  rw [List.flatMap_def, unnest_blocks]
-  show (chain k (List.map _ (List.map f l))).aggregate = _
-  rw [List.map_map]; rfl
+/-- A chain of chains is one chain, with the same aggregate: turn every item into a block and compose them all, or
+    compose each item's block and then the results; one statement for any number of blocks of any size.
+    Not an RCL move: its move was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.prod_flatten` (core Lean). -/
+theorem aggregate_flatMap {α : Type} (k : R) (f : α → List R) (l : List α) :
+    (chain k (l.flatMap f)).aggregate = (chain k (l.map fun x => (chain k (f x)).aggregate)).aggregate := by
+  rw [List.flatMap_def, aggregate_flatten, List.map_map]; rfl
 
-example (a b c d e : Int) : (chain 2 (unnest id [[a, b], [c], [d, e]])).aggregate =
+example (a b c d e : Int) : (chain 2 [[a, b], [c], [d, e]].flatten).aggregate =
     (chain 2 [(chain 2 [a, b]).aggregate, (chain 2 [c]).aggregate, (chain 2 [d, e]).aggregate]).aggregate :=
-  unnest_aggregate 2 id _
+  aggregate_flatten 2 _
 
 /-! ### probe (LINQ's Any) and cut (LINQ's Take, Skip, TakeWhile, SkipWhile)
 

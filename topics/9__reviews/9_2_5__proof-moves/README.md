@@ -667,7 +667,7 @@ Used once but kept as candidates for now: **yield part bound** (Cauchy–Schwarz
 arithmetic), **yield root of zero** (Gauss–Lucas; general, but tied to a polynomial given by its roots, and the name
 could say more), **push** (only the fundamental theorem's chain, whose analysis is still a hypothesis), and **yield
 bound by line** (Jensen; it is the hull move with a slanted floor and may belong inside that move rather than beside
-it; merged into it Dec 13, 2026, as **yield weighted average on same side of line**). Used only inside other moves' building, so kept: view as directions by removing positive scale factors, guard, unnest, yield zero product property of aggregate.
+it; merged into it Dec 13, 2026, as **yield weighted average on same side of line**). Used only inside other moves' building, so kept: view as directions by removing positive scale factors, guard, a chain of chains, yield zero product property of aggregate.
 Everything at 0 uses stays a candidate.
 
 **Candidate move: view as directions by removing positive scale factors.** Rule (Dec 10): a trick used once is recorded as a candidate move
@@ -747,13 +747,14 @@ values.
 untried ones sit low and climb as their counts grow. No move stays off the list for being new.
 
 **The veneer (Dec 10).** A veneer is a name and the Lean thing it stands for: a very thin layer over the core
-function. `map`, `filter`, `zip` and `scan` are our names over Lean's list functions,
-with the operation as the combining step where there is one. What other languages call a fold or a reduce is here a
-chain's aggregate, so it has no second name. Each is a candidate at 0 uses with an example in the table below. The facts that make them moves:
+function. `zip` and `scan` are our names over Lean's list functions, with the operation as the combining step. A list
+function that doesn't use the operation keeps Lean's own name (`List.map`, `List.filter`, `List.flatMap`), and what other
+languages call a fold or a reduce is here a chain's aggregate, so neither has a second name. The facts that tie the list
+functions to the operation:
 `map_aggregate` (a map that carries one dial's operation to another's and 0 to 0 can be done before or after composing),
 `filter_guard` and `scan_guard` (a property that holds at 0 and survives the operation survives the filter or every
-running total), `zip_aggregate` (the aggregate of two lists zipped is the two aggregates composed). From the LINQ survey on 9.2.5.1, **unnest** (SelectMany, picked Dec 10) is `List.flatMap`, and
-`unnest_aggregate` says a chain of chains is one chain. In
+running total), `zip_aggregate` (the aggregate of two lists zipped is the two aggregates composed). From the LINQ survey on 9.2.5.1 (SelectMany),
+`aggregate_flatten` and `aggregate_flatMap` say a chain of chains is one chain. In
 [`Lean_9_2_5_1__Candidates.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean),
 namespace `Moves.Veneer`.
 
@@ -856,7 +857,7 @@ itself; otherwise a move sits one above the highest move its theorems, tactic or
 column names those moves. The levels say how each move is proved here, so the operation's own rules (compose rules),
 proved through the lift, sit above the lift; the lift, fold, regroup, setting the stretch aside, `constructive_ac` and the
 other level-0 moves are the floor. On Dec 10 the levels run from 0 to 4: `yield_equal_aggregates_by_equal_affine_maps`, `by_slopes` and the guard family
-(`filter`, `scan`, `clamp`) are the highest.
+(`filter_guard`, `scan_guard`, `clamp`) are the highest.
 The model is Three.js over WebGL: Three.js gives simple objects (a mesh, a camera) built from WebGL's lower calls, and
 our level-0 moves play WebGL's part.
 
@@ -1028,7 +1029,7 @@ Steps any proof may need. They are not about the operation, so they sit outside 
   uses, and the helix comparison is Rouché's theorem with the winding written as a sum. The SQL here is notation.
 - Setting the stretch aside is the polar form z = r·u, with |z| multiplicative and the argument unchanged by a positive scale; known. Ordering tactics by measured success is ordinary proof engineering (Lean's `first` tries tactics in a fixed order).
 - Camera and query: a map that keeps a property, so a test can be done after it, is the standard notion of an invariant (or a property reflected by a map). Sorting proof steps into transformations and observations is our way of writing; the names are ours.
-- The candidates of 9.2.5.1 are known ideas under their usual names: homogeneous coordinates (`defer`), a fixed point (`pin`), an invariant kept by a closure (`guard`, `filter_guard`, `scan_guard`), interval monotonicity (`clamp`, `bracket`), repeated squaring (`halve`), an option type (`decline`), reading a stream as far as asked (`aggregate_range_add`) and the shader swizzle v.yx, which swaps a vector's parts (`swizzle`; on a complex number it is the mirror across the line y = x, i times the conjugate, not the conjugate itself). `map`, `filter`, `zip` and `scan` are the standard functional list operations, and `map_aggregate` is the usual fusion rule for a homomorphism and a fold. Counting how often a lemma is used is ordinary proof engineering; letting the count set the order of a tactic's tries is our choice.
+- The candidates of 9.2.5.1 are known ideas under their usual names: homogeneous coordinates (`defer`), a fixed point (`pin`), an invariant kept by a closure (`guard`, `filter_guard`, `scan_guard`), interval monotonicity (`clamp`, `bracket`), repeated squaring (`halve`), an option type (`decline`), reading a stream as far as asked (`aggregate_range_add`) and the shader swizzle v.yx, which swaps a vector's parts (`swizzle`; on a complex number it is the mirror across the line y = x, i times the conjugate, not the conjugate itself). `zip` and `scan` are standard functional list operations, as are Lean's map, filter and flatMap, and `map_aggregate` is the usual fusion rule for a homomorphism and a fold. Counting how often a lemma is used is ordinary proof engineering; letting the count set the order of a tactic's tries is our choice.
 - The valley setting of is unimodal is the known fact that a quasi-convex run (falls, then rises) takes its maximum at an end of any
   range; the naming scheme (`is_`, `yield_`, plain verbs) is ours.
 - **New here.** Nothing new as mathematics. The language is a way of writing.
