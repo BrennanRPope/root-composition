@@ -138,3 +138,4 @@ import CausalComposition.Topics.Lean_4_4_29_32__WhyComplex
 import CausalComposition.Topics.Lean_4_4_29_32_1_3__ManyCells
 import CausalComposition.Foundations.Lean_9_2_5__PhysicsBridges
 import CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors
+import CausalComposition.Topics.Lean_3_3_3_4_21__HiddenOrderGivesThePull

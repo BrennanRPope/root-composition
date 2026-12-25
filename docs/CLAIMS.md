@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters. Each row car
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 9 at 0 (foundation), 33 at 1 (restates), 120 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 117 scores hinge on open work; each says how in its entry below.
+By importance: 9 at 0 (foundation), 33 at 1 (restates), 121 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 118 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -42,12 +42,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 87 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 88 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 21 unsure. 78 are bounds. Write-ups: 156 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 22 unsure. 78 are bounds. Write-ups: 157 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -130,6 +130,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C162 | theorem | 2 | ready | unsure | One tick for two strands: if a birth that two strands share is one tick of their record by both pulls at once, the … | C161, C120 |
 | C163 | theorem | 2 | ready | unsure | Hands on a line of any length: compare each cell with one neighbour, and every tick of the clock-sync pull turns the … | C161 |
 | C164 | theorem | 2 | ready | unsure | Two mirrors: in any number of directions of space, the tick that syncs clocks is one mirror inside each cell followed … | C163 |
+| C165 | theorem | 2 | ready | unsure | A hidden order gives the pull: a step that writes a clock's next value from its last two and its neighbours, and keeps … | C152 |
 | C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on … | – |
 | C15 | checked result | 2 | ready | reframing | One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k = −i and Kac's telegraph walk … | C02 |
 | C95 | checked result | 2 | ready | reframing, bound | Given that meetings leave threads that outlive them (axiom 4, retired, C98), any share of threads that sync ends 3D at … | C73, C82, C93 |
@@ -487,6 +488,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
 - **C154** Relativity's past and quantum theory's tie can be read off one list, of which strands met: if the pasts of two ends lie in groups of … ([3.3.3.4.10-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-strand/README.md))
 - **C155** If one end of a tie is read the quantum way, by mirrors on whole-number arrows with odds as squares, and the far end is anything at all, … ([3.3.3.4.11-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_11__past-the-cap/README.md))
 - **C156** A log grown birth by birth, where which events exist is an outcome, can carry a tied pair past Bell's 2 and still never show its birth … ([3.3.3.4.12-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_12__a-tie-in-a-growing-log/README.md))
+- **C165** A hidden order gives the pull: a step that writes a clock's next value from its last two and its neighbours, and keeps its own zero and … ([3.3.3.4.21-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/README.md))
 
 ## Theorems
 
@@ -1380,6 +1382,17 @@ Two mirrors: in any number of directions of space, the tick that syncs clocks is
 - **Importance 2 (unifies):** Base 2 (it unifies: the tick that syncs clocks and a local quantum step are one, in every direction of space). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory.
 - **Uses:** C163
 - **Sources and notes:** Clifford reflections, one part per set of directions (Becher and Joos 1982; Kogut and Susskind 1975) and walks made of two reflections (Szegedy 2004) are known; the exact two-mirror form of the leapfrog tick at every strength the floor allows is ours (searched briefly). Places as answers is a reading not yet part of the theory.
+
+### C165 · theorem · unsure
+
+A hidden order gives the pull: a step that writes a clock's next value from its last two and its neighbours, and keeps its own zero and motion, used at two far-apart ends of one shared table, hides which end went first exactly when its pull is a rest plus a straight line in the two gaps. So at dial zero, for such steps, the no-signal condition that 2.11 rests on follows from a hidden order.
+
+- **Page:** [3.3.3.4.21-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/README.md) A hidden order gives the pull: a step with no zero and no motion of its own, used at two far-apart ends, hides which went first exactly when its pull is a straight line (Lean) (write-up ready)
+- **Lean:** `HiddenOrderGivesThePull.same_step_gives_line`, `HiddenOrderGivesThePull.same_step_sends_no_signal`, `HiddenOrderGivesThePull.same_pull_gives_line`, `HiddenOrderGivesThePull.hidden_order_gives_line`, `HiddenOrderGivesThePull.larger_clock_hides`
+- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (it unifies: the hidden order of far-apart steps on the quantum side and the straight pull that syncs clocks on the gravity side). *Hinges on:* Would rise if core result 2.11 came to rest on it and the hidden order itself were derived for every step.
+- **Uses:** C152
+- **Sources and notes:** That rules which don't add would signal is known (Gisin 1990; Polchinski 1991), as are operations that trade places with themselves (Aczel 1946; Toyoda 1941); the exact form for a second-order step with no zero and no motion of its own is ours (three web searches didn't turn it up; result lists read, not every paper). The shared table and the hidden order are given, not derived; 2.11 itself is stated for every dial and without own motion.
 
 ### C71 · theorem · known · bound
 
