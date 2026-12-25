@@ -63,7 +63,7 @@ Everything else here is a renaming: the math is known, and the gain is that we c
 | `Topics/Lean_1_6_1__OrderDial` · `ksum_distrib_gap`, `ksum_zero`, `ksum_or`, `ksum_not_distrib` | AND distributes over the k-sum only on 0/1 values or at k = 0 | relations vs bags: matrices over the Boolean semiring vs over ℕ (Kleisli categories of the powerset and multiset monads) |
 | `Topics/Lean_7_1_6__LogicSets` · idempotent defect, distributivity defect k·abc(1 − a) | the Boolean lattice (k = −1) and Boolean ring (k = −2) as the idempotent points of the dial | Boolean algebras and rings, Stone 1936 |
 | `Topics/Lean_1_4_6__PowersetDials` · `conv_W`, `cell_merge`; Combinatorics · `painted_subsets` | sum over subsets of products = ∏(1 + t); union convolution of product weights | the distributive law (factorization); subset (union) convolution and the zeta transform |
-| `Topics/Lean_7_2_7__MeasureProbability` · `lam_append`, `lam_lift`; `GameTheory.dial_game_union` | Sugeno λ-measure: μ(A ∪ B) = μA ∘λ μB | g-decomposable (pseudo-additive) measure; Sugeno 1974, Weber 1984, Pap |
+| `Foundations/Lean_9_2_5_9__ChainMoves` · `aggregate_append` and `Lean_0_1__Base` · `aggregate_lift`, read on `Topics/Lean_7_2_7__MeasureProbability`; `GameTheory.dial_game_union` | Sugeno λ-measure: μ(A ∪ B) = μA ∘λ μB | g-decomposable (pseudo-additive) measure; Sugeno 1974, Weber 1984, Pap |
 | `Topics/Lean_7_5_4__InformationTheory` · `outer_sum` (K5), `outer_shan` (K6) | Σᵢⱼ xᵢyⱼ = (Σx)(Σy) | the generalized distributive law (Aji and McEliece 2000) |
 | `Rungs` · `fexp_multAdd_right`, `fexp_tower`, `ftet_no_multAdd_dist` | rung 3 distributes over the circle operation on one side only, and rung 4 does not at all | not a semiring (exponentiation is one-sided); known |
 

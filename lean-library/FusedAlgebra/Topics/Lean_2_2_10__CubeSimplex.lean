@@ -9,7 +9,7 @@
     - At k = −1 the operation is "at least one of independent chances", 1 − (1 − a)(1 − b), and it never
       leaves [0, 1] (`either_unit`), so the aggregate of any point of the cube is at most 1: the region is
       the whole cube (`fold_cube`).
-    - At k = 0 the operation is plain adding (`fold_simplex`), so the region is x₁ + … + xₙ ≤ 1: the simplex.
+    - At k = 0 the operation is plain adding (`aggregate_zero_eq_sumL`, the base file), so the region is x₁ + … + xₙ ≤ 1: the simplex.
   The checks in that folder measure the regions in between numerically; only the two ends are proved here.
 -/
 import FusedAlgebra.Lean_0_1__Base
@@ -23,9 +23,6 @@ open Lean.Grind
 open CircleOp
 
 /-! The composite x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file). -/
-
-/-- At k = 0 the aggregate is the plain sum, so its region in the corner is the simplex. -/
-theorem fold_simplex (xs : List Moves.Fraction) : (chain 0 xs).aggregate = sumL xs := aggregate_zero_eq_sumL xs
 
 /-- At k = −1, two numbers in [0, 1] compose to a number in [0, 1]. -/
 theorem either_unit (a b : Moves.Fraction) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :

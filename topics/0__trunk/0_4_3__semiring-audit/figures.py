@@ -59,7 +59,7 @@ rows = [
     ("OrderDial.ksum_distrib_gap, ksum_or", "AND distributes over the k-sum only on 0/1 or k=0", "Kleisli of relations vs bags", "known"),
     ("LogicSets distributivity defect", "Boolean lattice and ring on 0, 1", "Stone 1936", "known; defect formula ours"),
     ("PowersetDials.conv_W, cell_merge", "union convolution of product weights", "zeta transform; subset convolution", "known"),
-    ("MeasureProbability.lam_append (and GameTheory)", "Sugeno λ-measure = g-decomposable measure", "Sugeno 1974; Weber 1984; Pap", "known"),
+    ("GameTheory.dial_game_union (measures too)", "Sugeno λ-measure = g-decomposable measure", "Sugeno 1974; Weber 1984; Pap", "known"),
     ("InformationTheory.outer_sum (K5)", "Σᵢⱼ xᵢyⱼ = (Σx)(Σy)", "generalized distributive law", "known"),
     ("Rungs.fexp_multAdd_right, ftet_no_multAdd_dist", "rung 3 right-distributes, rung 4 fails", "not a semiring (one-sided)", "known"),
 ]

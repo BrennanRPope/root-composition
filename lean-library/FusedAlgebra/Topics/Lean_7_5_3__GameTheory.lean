@@ -35,15 +35,9 @@ set_option linter.unusedSectionVars false
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
-/-! The composite x₁ ◯ₖ x₂ ◯ₖ … ◯ₖ xₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file). -/
-
-theorem dfold_lift (k : R) (l : List R) :
-    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) := aggregate_lift k l
-
-theorem dfold_append (k : R) (S T : List R) :
-    (chain k (S ++ T)).aggregate = circK k (chain k S).aggregate (chain k T).aggregate := Moves.Borrowed.aggregate_append k S T
-
-theorem dfold_one (l : List R) : (chain 1 l).aggregate = foldCirc l := aggregate_one_eq_foldCirc l
+/-! The composite x₁ ◯ₖ x₂ ◯ₖ … ◯ₖ xₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file).
+Its lift is the product of the lifts (`CircleOp.aggregate_lift`), and two lists run together compose
+(`Moves.Borrowed.aggregate_append`). -/
 
 /-! ## 2. Kelly betting -/
 
@@ -53,14 +47,14 @@ theorem kelly_compose (f r₁ r₂ : R) :
 
 /-- Many bets: wealth is 1 + f·(r₁ ◯_f r₂ ◯_f … ◯_f rₙ). -/
 theorem kelly_many (f : R) (rs : List R) :
-    prodL (rs.map (fun r => 1 + f * r)) = 1 + f * (chain f rs).aggregate := (dfold_lift f rs).symm
+    prodL (rs.map (fun r => 1 + f * r)) = 1 + f * (chain f rs).aggregate := (aggregate_lift f rs).symm
 
 /-- In money terms the stakes' returns f·r combine by the circle operation plainly. -/
 theorem kelly_stake (f r₁ r₂ : R) : f * circK f r₁ r₂ = (f * r₁) ◯ (f * r₂) := circK_scale f r₁ r₂
 
 /-- Ruin is the wall: one outcome with f·r = −1 leaves nothing, whatever follows. -/
 theorem kelly_ruin (f r : R) (h : f * r = -1) (rs : List R) : 1 + f * (chain f (r :: rs)).aggregate = 0 := by
-  rw [dfold_lift]; simp only [List.map, prodL]; rw [h]; constructive_arith
+  rw [aggregate_lift]; simp only [List.map, prodL]; rw [h]; constructive_arith
 
 /-! ## 3. Multiplicative weights: one round -/
 
@@ -75,7 +69,7 @@ theorem hedge_step (ε u v g h : R) :
 /-- Sugeno's rule: disjoint coalitions combine by the dial. The excess over adding is the corner. -/
 theorem dial_game_union (k : R) (S T : List R) :
     (chain k (S ++ T)).aggregate - (chain k S).aggregate - (chain k T).aggregate = k * (chain k S).aggregate * (chain k T).aggregate := by
-  rw [dfold_append]; unfold circK; constructive_arith
+  rw [Moves.Borrowed.aggregate_append]; unfold circK; constructive_arith
 
 /-- Joining coalition S is worth x·(1 + k·v(S)). -/
 theorem marginal (k x : R) (S : List R) : (chain k (x :: S)).aggregate - (chain k S).aggregate = x * (1 + k * (chain k S).aggregate) := by
