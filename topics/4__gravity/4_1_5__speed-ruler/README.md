@@ -205,5 +205,5 @@ All of the mathematics here is known. This is a reframing.
 - [`Lean_4_1_5__SpeedRuler.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_4_1_5__SpeedRuler.lean): the proofs.
 - [`checks.py`](checks.py), [`checks_output.txt`](checks_output.txt): the same statements in exact fractions.
 - [`figures.py`](figures.py), [`figures/`](figures/): the three pictures.
-- The answer sheet: [`RootCompositionRealityCheck.lean`](../../../lean-library/RootCompositionRealityCheck.lean)
+- The answer sheet: [`RootCompositionRealityCheck.lean`](../../../lean-causal-composition/RootCompositionRealityCheck.lean)
   (`l1`, `l5`), and [docs/REALITY-CHECK.md](../../../docs/REALITY-CHECK.md).

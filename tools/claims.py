@@ -7,7 +7,7 @@ of headline theorems, is generated from it, never edited by hand.
 Each row names the Lean theorems and the check scripts behind the claim, the tree page it lives on, and
 the claims it uses. This script fails if any of those links is broken:
 
-- a Lean name that is not in lean-library/theorems.tsv (the list CI regenerates from the build, so a
+- a Lean name that is not in either Lean package's theorems.tsv (the lists CI regenerates from the build, so a
   name there is proved with no sorry and only the three standard axioms), or, for a Mathlib file written
   as `path/File.lean:name`, a file that does not declare that theorem or lemma;
 - a check script that does not exist;
@@ -49,6 +49,9 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import lean_packages as lp
 SRC = os.path.join(ROOT, "docs", "claims.csv")
 HEADLINES = os.path.join(ROOT, "docs", "headlines.csv")
 HEADLINE_COLS = ["id", "branch", "branch name", "importance", "claim", "lean", "page"]
@@ -107,13 +110,7 @@ def load_rows():
 
 
 def load_theorems():
-    names = set()
-    with open(os.path.join(ROOT, "lean-library", "theorems.tsv"), encoding="utf-8") as f:
-        for line in f:
-            parts = line.rstrip("\n").split("\t")
-            if len(parts) >= 2:
-                names.add(parts[1])
-    return names
+    return {name for _, name, _ in lp.theorem_rows()}
 
 
 def load_tree():
@@ -431,10 +428,10 @@ def render(all_rows, tree, framework, branches):
     out.append("## How to review a row\n")
     out.append(
         "1. Read the one sentence, then the Lean statement it names (the names are in "
-        "[theorems.tsv](../lean-library/theorems.tsv); the source is under `lean-library/`). The sentence should "
+        "[theorems.tsv](../lean-library/theorems.tsv) for the mathematics and in [the physics package's](../lean-causal-composition/theorems.tsv) for the physics). The sentence should "
         "say what the statement says and nothing more. This is where review matters most: a proof can be right and "
         "its statement still miss the point.\n"
-        "2. Run what it names: the Lean build (`bash lean-library/build.sh`) and the checks "
+        "2. Run what it names: the Lean build (`bash lean-causal-composition/build.sh`, which builds both packages) and the checks "
         "(`python3 tools/run_checks.py <path>`). [SETUP.md](SETUP.md) says how to install both.\n"
         "3. Check the labels. A *known* or *reframing* row should match its sources; a *new* one should not turn "
         "up in print. Tell us if it does.\n"

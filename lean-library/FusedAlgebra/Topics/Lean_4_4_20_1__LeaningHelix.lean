@@ -112,7 +112,7 @@
      exactly at the wall D = 0; `speed_pos`: off rest the speed is positive. `rate D = 2D/(D² + 1)` is the clock rate:
      `rate_pos`, and `rate_sq`: rate² = 1 − speed². `compose_is_operation`: multiplying Doppler factors is the
      operation on the elements (D² − 1)/k. These answer Reality Check's L1 (light speed) and L5 (clock rate) in
-     lean-library/RootCompositionRealityCheck.lean.
+     lean-causal-composition/RootCompositionRealityCheck.lean.
   R. In `Zigzag`, the off-centre writer in the built rule (finding 21: the off-centre spin tied into
      quantum, through the grainy average). `off1`–`off3`: the offset directions mt∘sᵢ; `off_twice`: each done twice
      is nothing, so `offset_size`: the offset R = off/(2m) has R² = 1/(4m²), the radius ħ/(2mc). `speed_turns` and

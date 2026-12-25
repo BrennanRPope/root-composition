@@ -1,4 +1,4 @@
-import FusedAlgebra
+import CausalComposition
 import RealityCheck
 
 /-!

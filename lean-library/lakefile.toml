@@ -1,4 +1,5 @@
-# Build settings for the core library, read by `lake build` (build.sh runs it). FusedAlgebra.lean is the root: Lake
+# Build settings for the math library, Root Composition, read by `lake build` (build.sh runs it). It requires nothing: the
+# physics library, lean-causal-composition, requires this one, never the other way round. FusedAlgebra.lean is the root: Lake
 # compiles it and everything it imports, in import order, and only what changed since the last build.
 name = "FusedAlgebra"
 defaultTargets = ["FusedAlgebra"]
@@ -9,8 +10,12 @@ leanLibDir = "."
 
 [[lean_lib]]
 name = "FusedAlgebra"
-# Extra core-Lean linters, as warnings only (Brennan, Dec 17, 2026: "Turn them on"): a proof step that never runs,
+# Extra core-Lean linters, as warnings only (turned on Dec 17, 2026): a proof step that never runs,
 # a decidability input a theorem's statement never uses, and a namespace repeated in a name (P2.P2). docs/LINTERS.md.
 moreLeanArgs = ["-Dlinter.extra=true", "-Dlinter.extra.unreachableTactic=true",
   "-Dlinter.extra.unusedDecidableInType=true", "-Dlinter.extra.dupNamespace=true",
   "-Dlinter.extra.unnecessarySeqFocus=false"]
+
+# The build checks, written once and used by this package's Check.lean and by the physics package's.
+[[lean_lib]]
+name = "LibraryChecks"

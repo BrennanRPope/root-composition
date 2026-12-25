@@ -32,7 +32,7 @@ work and neither picks anything. So "constructive" here has its usual Lean meani
 - **Roots:** every declaration written in the core library (theorems, definitions, instances), private helpers
   included (since Dec 22, 2026; until then a private helper was covered only through a public declaration that uses
   it). Unnamed `example`s leave nothing behind to check, and the Reality Check answer sheet
-  (`lean-library/RootCompositionRealityCheck.lean`) sits outside the library, so neither is a root. Tactic code is counted apart, as in the real-free check.
+  (`lean-causal-composition/RootCompositionRealityCheck.lean`) sits outside the library, so neither is a root. Tactic code is counted apart, as in the real-free check.
 - **Walk:** each declaration is followed through everything its statement and its proof use, down to Lean's core;
   indirect use counts.
 - **Fails on:** any declaration that reaches `Classical.choice`. There is no list of exceptions.

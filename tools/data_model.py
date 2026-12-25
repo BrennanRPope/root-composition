@@ -7,7 +7,7 @@ files stay the single source of truth; this script only reads them:
     docs/claims.csv            core claims (C ids)
     docs/supporting-claims.tsv supporting claims (K ids): known results the repo proves somewhere
     docs/proof-index.tsv       proofs (P ids), one per place a claim is proved, each naming its claim
-    lean-library/theorems.tsv  Lean theorems
+    theorems.tsv               Lean theorems, one list in each Lean package (lean-library, lean-causal-composition)
     the move register          moves (lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveExamples.lean),
                                labelled in docs/move-labels.tsv
     docs/fields.tsv            fields of the expression language's structures
@@ -37,6 +37,9 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import lean_packages as lp
 DOCS = os.path.join(ROOT, "docs")
 MODEL = os.path.join(DOCS, "data-model")
 SCHEMA = os.path.join(MODEL, "root-composition.schema.json")
@@ -161,11 +164,8 @@ def build(counts=False):
         pr["_line"] = r["_line"]
         proofs.append(pr)
     theorems = []
-    with open(p("lean-library", "theorems.tsv"), encoding="utf-8") as f:
-        for line in f.read().splitlines():
-            if line.strip():
-                parts = line.split("\t") + ["", ""]
-                theorems.append(dict(module=parts[0], name=parts[1], axioms=words(parts[2], ",")))
+    for mod, name, used in lp.theorem_rows():
+        theorems.append(dict(module=mod, name=name, axioms=words(used, ",")))
     mc = move_register()
     reg = mc.register()
     labels = {r["move"]: r for r in read_tsv(p("docs", "move-labels.tsv"))}
@@ -199,7 +199,7 @@ def build(counts=False):
 
 def lean_texts():
     out = {}
-    for base in ("lean-library", "topics", "lean-library-mathlib"):
+    for base in (*lp.FOLDERS, "topics", "lean-library-mathlib"):
         for d, _, fs in os.walk(p(base)):
             if "/.lake" in d or "/build" in d:
                 continue

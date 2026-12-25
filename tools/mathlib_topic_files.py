@@ -3,9 +3,9 @@
 
 tools/topic_lean.py skips files that import Mathlib, because core Lean can't build them. This script
 builds the ones it can, one file at a time, inside the Lake environment of topics/9__reviews/9_1_4__mathlib-map (same
-Lean 4.37.0-rc1 and Mathlib v4.37.0-rc1 as lean-library-mathlib, plus the core library FusedAlgebra).
+Lean 4.37.0-rc1 and Mathlib v4.37.0-rc1 as lean-library-mathlib, plus the two core Lean packages).
 
-A file is built here when every import is Mathlib.* or FusedAlgebra.*. Files that import their own
+A file is built here when every import is Mathlib.* or one of the two core Lean packages' modules (tools/lean_packages.py). Files that import their own
 sibling modules (multi-file drafts such as proof-complexity or flt-tracking) are listed as skipped:
 they need their own Lake project. topics/9__reviews/9_1_4__mathlib-map itself is built by its own CI steps.
 
@@ -21,6 +21,9 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import lean_packages as lp
+
 LAKE_DIR = ROOT / "topics" / "9__reviews" / "9_1_4__mathlib-map"
 TIMEOUT = 1800
 
@@ -46,7 +49,7 @@ def main():
     ok, bad, skipped = [], [], []
     for f in files:
         rel = f.relative_to(ROOT)
-        other = [m for m in imports(f) if m.split(".")[0] not in ("Mathlib", "FusedAlgebra")]
+        other = [m for m in imports(f) if m.split(".")[0] not in ("Mathlib", *lp.ROOTS)]
         if other:
             skipped.append(rel)
             print(f"SKIP   {rel}: imports {', '.join(other)} (needs its own Lake project)", flush=True)

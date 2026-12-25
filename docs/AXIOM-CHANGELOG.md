@@ -837,7 +837,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   directions (L3) and boosted histories (L2) are not built. Speed is defined as ruler part over clock part, and p = 0
   is a clock-setting convention. *Originally from* Ignatowski (1910) and Lévy-Leblond (1976).
 - **Pages and claims:** AXIOMS.md (axiom 2 entry, assumptions line, heading 2.6, section 5 question removed),
-  docs/axioms pictures, 4.1.5 (status S), lean-library/RootCompositionRealityCheck.lean (L1, L5 met); C122.
+  docs/axioms pictures, 4.1.5 (status S), lean-causal-composition/RootCompositionRealityCheck.lean (L1, L5 met); C122.
 - **Commit:** 14faeaf0.
 
 ### 2026-12-05 03:10 · axiom 6's tick part rests on "a pull is a meeting"

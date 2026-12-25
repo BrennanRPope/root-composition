@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""List theorems of the core library that ask for a number that does not exist, so they are true and say nothing.
+"""List theorems of the two Lean libraries that ask for a number that does not exist, so they are true and say nothing.
 
     python3 tools/empty_theorems.py          # report only, exit 0
     python3 tools/empty_theorems.py --strict # exit 1 if any is found
 
 A theorem over the fractions that starts "for t with t² = 1 − t" is empty: no fraction has that property. Seven like that
-stood in the library until Dec 22, 2026 (docs/LINTERS.md). This reads every theorem under lean-library/FusedAlgebra,
+stood in the library until Dec 22, 2026 (docs/LINTERS.md). This reads every theorem of both Lean packages (tools/lean_packages.py),
 takes each hypothesis that is a polynomial equation in one fraction or integer variable with whole-number coefficients,
 and works out exactly (the rational root theorem) whether any fraction or integer solves it. A theorem whose conclusion
 is False is left out, since there an impossible hypothesis is the point.
@@ -21,7 +21,9 @@ import sys
 from math import gcd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = os.path.join(ROOT, "lean-library", "FusedAlgebra")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import lean_packages as lp
+
 NUMBERS = {"Moves.Fraction": "fraction", "Fraction": "fraction", "Rat": "fraction", "ℚ": "fraction", "Int": "integer", "ℤ": "integer"}
 OPEN, CLOSE = "([{⟨", ")]}⟩"
 
@@ -140,11 +142,9 @@ def equation(hyp, kinds):
 
 def scan():
     found, read, theorems = [], 0, 0
-    for folder, _, files in sorted(os.walk(LIB)):
-        for name in sorted(files):
-            if not name.endswith(".lean"):
-                continue
-            path = os.path.join(folder, name)
+    for side in lp.PACKAGES:
+        for rel in lp.lean_files(side):
+            path = os.path.join(ROOT, rel)
             src = strip_comments(open(path, encoding="utf-8").read())
             for m in re.finditer(r"^(?:private |protected )?(?:theorem|lemma) (\S+)", src, re.M):
                 theorems += 1
