@@ -288,10 +288,8 @@ theorem product_gap_le (a b : α) {M : Nat} (hM : expStart (size a + size b) ≤
 
 /-! ## Partial sums sit inside exp -/
 
-theorem expTerm_neg (y : α) : ∀ k, expTerm (-y) k = (-1) ^ k * expTerm y k
-  | 0 => by show (1 : α) = (-1) ^ 0 * 1; rw [OrderedFieldFacts.pow_zero, OrderedFieldFacts.mul_one]
-  | k + 1 => by
-    simp only [expTerm]; rw [expTerm_neg y k, view_as_power_with_one_factor_split_off]; (first | constructive_ring | constructive_linarith)
+theorem expTerm_neg (y : α) : ∀ k, expTerm (-y) k = (-1) ^ k * expTerm y k := fun k => by
+  rw [show -y = y * -1 by constructive_ring, expTerm_of_product, CommSemiring.mul_comm]
 
 open Moves.ProofGolf.Alternating in
 theorem altSum_eq_rsum (a : Nat → α) : ∀ N, altSum a N = rsum (fun i => (-1) ^ i * a i) N

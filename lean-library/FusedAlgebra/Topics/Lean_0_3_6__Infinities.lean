@@ -55,17 +55,13 @@ theorem circOnes_eq_aggregate (n : Nat) : circOnes n = (CircleOp.chain 1 ((List.
   Moves.running_fold_eq_aggregate circOnes _ rfl (fun _ => (CircleOp.circK_one _ _).symm) n
 
 theorem sumOnes_eq (n : Nat) : sumOnes n = n := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp [sumOnes, ih]
+  simpa only [Nat.one_mul, Nat.add_zero] using
+    Moves.running_sum_telescopes 1 sumOnes (fun _ => 1) (fun n => n) rfl (fun _ => rfl) (fun n => Nat.add_comm (1 * 1) n) n
 
 theorem circOnes_succ (n : Nat) : circOnes n + 1 = 2 ^ n := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    show circOnes n + 1 + circOnes n * 1 + 1 = 2 ^ (n + 1)
-    rw [Nat.pow_succ, ← ih, Nat.mul_one]
-    constructive_linarith
+  have s := Moves.slope_after_repeated_step (k := 1) (h := 1) circOnes (fun _ => (circK_one _ _).symm) n
+  rw [show circOnes 0 = 0 from rfl] at s
+  simpa only [Nat.one_mul, Nat.mul_zero, Nat.add_zero, Nat.add_comm 1 (circOnes n)] using s
 
 /-! ## The circle-operation cube's layers (Pascal), weighted by t -/
 
@@ -116,17 +112,13 @@ theorem wkey (t w : Nat) : t * (w + 1 + t * w * 1) + 1 = (t * w + 1) * (1 + t) :
   constructive_ring
 
 theorem wOnes_spec (t n : Nat) : t * wOnes t n + 1 = (1 + t) ^ n := by
-  induction n with
-  | zero => simp [wOnes]
-  | succ n ih =>
-    show t * (wOnes t n + 1 + t * wOnes t n * 1) + 1 = (1 + t) ^ (n + 1)
-    rw [Nat.pow_succ, ← ih]
-    exact wkey t (wOnes t n)
+  have s := Moves.slope_after_repeated_step (k := t) (h := 1) (wOnes t) (fun _ => rfl) n
+  rw [show wOnes t 0 = 0 from rfl] at s
+  simpa only [Nat.one_mul, Nat.mul_one, Nat.mul_zero, Nat.add_zero, Nat.add_comm 1 (t * wOnes t n)] using s
 
 theorem wOnes_zero (n : Nat) : wOnes 0 n = n := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp [wOnes, circK, ih]
+  simpa only [Nat.one_mul, Nat.add_zero] using
+    Moves.running_sum_telescopes 1 (wOnes 0) (fun _ => 1) (fun n => n) rfl (fun _ => circK_weight_zero _ _) (fun n => Nat.add_comm (1 * 1) n) n
 
 /-! ## The infinite cube: more corners than axes (Cantor) -/
 

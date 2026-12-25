@@ -114,9 +114,9 @@ theorem deg_eq_aggregate (n : Nat) : deg n = (CircleOp.chain 0 ((List.range n).m
   Moves.running_sum_eq_aggregate deg _ rfl (fun _ => rfl) n
 
 theorem deg_eq (n : Nat) : deg n = n * n := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp only [deg, ih]; constructive_ring
+  have t := Moves.running_sum_telescopes 1 deg (fun n => 2 * n + 1) (fun n => n * n) rfl (fun _ => rfl)
+    (fun n => by constructive_ring) n
+  simpa only [Nat.one_mul, Nat.mul_zero, Nat.zero_mul, Nat.add_zero] using t
 
 /-! ## 5. Electric orbits: the disc radius is the circular orbit's speed -/
 

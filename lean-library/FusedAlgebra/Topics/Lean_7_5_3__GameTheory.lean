@@ -5,7 +5,7 @@
   Part of Fused Hyperoperation Algebra. Page and checks: ../ (game-theory).
   Core Lean 4 only (no mathlib), no `sorry`. Checked with Lean 4.37.0-rc1.
 
-  The dial fold x₁ ◯ₖ x₂ ◯ₖ … ◯ₖ xₙ lifts to the product of the (1 + k·xᵢ). Proved:
+  The aggregate x₁ ◯ₖ x₂ ◯ₖ … ◯ₖ xₙ lifts to the product of the (1 + k·xᵢ). Proved:
   * Kelly: bets at fraction f compose by the dial with k = f; ruin is the dial's wall; Kelly's
     fraction makes the lifted wealth p/π on a win and q/(1 − π) on a loss.
   * Multiplicative weights (two experts): the total weight is 2·∏(1 + ε rₜ), each expert's weight
@@ -13,9 +13,9 @@
     regret bound, before logs).
   * Elo / Bradley–Terry: odds − 1 combines by the circle operation; the edge (O − 1)/(O + 1) composes like relativistic
     velocities; the odds are the edge's Doppler lift; win chances compose by p₁p₂/(p₁p₂ + q₁q₂).
-  * The dial game v(S) = dial fold of the members' values: Sugeno's rule, marginal values,
+  * The dial game v(S) = the aggregate of the members' values on dial k: Sugeno's rule, marginal values,
     Shapley values for 2 and 3 players in closed form (Harsanyi dividends = cube corners, split
-    equally), efficiency, Owen's multilinear extension = dial fold of t·x, Banzhaf = half
+    equally), efficiency, Owen's multilinear extension = the aggregate of t·x, Banzhaf = half
     participation, and who gets the larger bonus ratio.
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_5_3__GameTheory.lean; hedge_expert removed as an exact twin of kelly_many in this same file.
 -/
@@ -30,32 +30,20 @@ open scoped CircleOp
 
 set_option linter.unusedSectionVars false
 
-/-! ## 1. The dial fold -/
+/-! ## 1. The aggregate on dial k -/
 
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
-/-- x₁ ◯ₖ x₂ ◯ₖ … ◯ₖ xₙ. -/
-def dfold (k : R) : List R → R
-  | [] => 0
-  | a :: l => circK k a (dfold k l)
+/-! The composite x₁ ◯ₖ x₂ ◯ₖ … ◯ₖ xₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file). -/
 
 theorem dfold_lift (k : R) (l : List R) :
-    1 + k * dfold k l = prodL (l.map (fun x => 1 + k * x)) := by
-  induction l with
-  | nil => simp only [dfold, List.map, prodL]; constructive_arith
-  | cons a l ih => simp only [dfold, List.map, prodL]; rw [circK_lift, ih]
+    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) := aggregate_lift k l
 
 theorem dfold_append (k : R) (S T : List R) :
-    dfold k (S ++ T) = circK k (dfold k S) (dfold k T) := by
-  induction S with
-  | nil => simp only [List.nil_append, dfold]; unfold circK; constructive_arith
-  | cons a S ih => simp only [List.cons_append, dfold]; rw [ih, circK_assoc]
+    (chain k (S ++ T)).aggregate = circK k (chain k S).aggregate (chain k T).aggregate := Moves.Borrowed.aggregate_append k S T
 
-theorem dfold_one (l : List R) : dfold 1 l = foldCirc l := by
-  induction l with
-  | nil => rfl
-  | cons a l ih => simp only [dfold, foldCirc]; rw [ih, circK_one]
+theorem dfold_one (l : List R) : (chain 1 l).aggregate = foldCirc l := aggregate_one_eq_foldCirc l
 
 /-! ## 2. Kelly betting -/
 
@@ -65,13 +53,13 @@ theorem kelly_compose (f r₁ r₂ : R) :
 
 /-- Many bets: wealth is 1 + f·(r₁ ◯_f r₂ ◯_f … ◯_f rₙ). -/
 theorem kelly_many (f : R) (rs : List R) :
-    prodL (rs.map (fun r => 1 + f * r)) = 1 + f * dfold f rs := (dfold_lift f rs).symm
+    prodL (rs.map (fun r => 1 + f * r)) = 1 + f * (chain f rs).aggregate := (dfold_lift f rs).symm
 
 /-- In money terms the stakes' returns f·r combine by the circle operation plainly. -/
 theorem kelly_stake (f r₁ r₂ : R) : f * circK f r₁ r₂ = (f * r₁) ◯ (f * r₂) := circK_scale f r₁ r₂
 
 /-- Ruin is the wall: one outcome with f·r = −1 leaves nothing, whatever follows. -/
-theorem kelly_ruin (f r : R) (h : f * r = -1) (rs : List R) : 1 + f * dfold f (r :: rs) = 0 := by
+theorem kelly_ruin (f r : R) (h : f * r = -1) (rs : List R) : 1 + f * (chain f (r :: rs)).aggregate = 0 := by
   rw [dfold_lift]; simp only [List.map, prodL]; rw [h]; constructive_arith
 
 /-! ## 3. Multiplicative weights: one round -/
@@ -80,27 +68,26 @@ theorem kelly_ruin (f r : R) (h : f * r = -1) (rs : List R) : 1 + f * dfold f (r
 theorem hedge_step (ε u v g h : R) :
     u * (1 + ε * g) + v * (1 + ε * h) = (u + v) + ε * (u * g + v * h) := by constructive_arith
 
--- LIBRARY: hedge_expert (an expert's weight after many rounds is its dial fold) was an exact twin of GameTheory.kelly_many, earlier in this file and is removed.
+-- LIBRARY: hedge_expert (an expert's weight after many rounds is its aggregate) was an exact twin of GameTheory.kelly_many, earlier in this file and is removed.
 
-/-! ## 4. The dial game: v(S) = dial fold of the members' values -/
+/-! ## 4. The dial game: v(S) = the aggregate of the members' values -/
 
 /-- Sugeno's rule: disjoint coalitions combine by the dial. The excess over adding is the corner. -/
 theorem dial_game_union (k : R) (S T : List R) :
-    dfold k (S ++ T) - dfold k S - dfold k T = k * dfold k S * dfold k T := by
+    (chain k (S ++ T)).aggregate - (chain k S).aggregate - (chain k T).aggregate = k * (chain k S).aggregate * (chain k T).aggregate := by
   rw [dfold_append]; unfold circK; constructive_arith
 
 /-- Joining coalition S is worth x·(1 + k·v(S)). -/
-theorem marginal (k x : R) (S : List R) : dfold k (x :: S) - dfold k S = x * (1 + k * dfold k S) := by
-  simp only [dfold]; unfold circK; constructive_arith
+theorem marginal (k x : R) (S : List R) : (chain k (x :: S)).aggregate - (chain k S).aggregate = x * (1 + k * (chain k S).aggregate) := by
+  simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
 
 /-- The three-player worth expanded over the cube: corners weighted by k^(size − 1). -/
 theorem corners3 (k x y z : R) :
-    dfold k [x, y, z] = (x + y + z) + k * (x * y + x * z + y * z) + k * k * (x * y * z) := by
-  simp only [dfold, circK_zero]
-  rw [← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]; constructive_ring
+    (chain k [x, y, z]).aggregate = (x + y + z) + k * (x * y + x * z + y * z) + k * k * (x * y * z) := by
+  rw [Moves.Borrowed.groupBy_three]; constructive_ring
 
 /-- Owen's multilinear extension, two players: everyone present with chance t gives the
-    dial fold of t·x. -/
+    aggregate of t·x. -/
 theorem multilinear2 (k t x y : R) :
     (1 - t) * t * x + t * (1 - t) * y + t * t * circK k x y = circK k (t * x) (t * y) := by
   unfold circK; constructive_arith
@@ -108,9 +95,9 @@ theorem multilinear2 (k t x y : R) :
 /-- Three players. -/
 theorem multilinear3 (k t x y z : R) :
     (1 - t) * (1 - t) * t * (x + y + z)
-      + (1 - t) * t * t * (dfold k [x, y] + dfold k [x, z] + dfold k [y, z])
-      + t * t * t * dfold k [x, y, z] = dfold k [t * x, t * y, t * z] := by
-  simp only [dfold]; unfold circK; constructive_arith
+      + (1 - t) * t * t * ((chain k [x, y]).aggregate + (chain k [x, z]).aggregate + (chain k [y, z]).aggregate)
+      + t * t * t * (chain k [x, y, z]).aggregate = (chain k [t * x, t * y, t * z]).aggregate := by
+  simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
 
 end Ring
 
@@ -188,13 +175,13 @@ theorem prob_compose (O₁ O₂ : K) (h1 : 1 + O₁ ≠ 0) (h2 : 1 + O₂ ≠ 0)
 /-! ### Shapley values of the dial game -/
 
 /-- Two players: each gets their own value plus half the corner. -/
-def shapley2 (k x y : K) : K := ((dfold k [x] - 0) + (dfold k [x, y] - dfold k [y])) / 2
+def shapley2 (k x y : K) : K := (((chain k [x]).aggregate - 0) + ((chain k [x, y]).aggregate - (chain k [y]).aggregate)) / 2
 
 theorem shapley2_eq (k x y : K) : shapley2 k x y = x + k * x * y / 2 := by
-  unfold shapley2; simp only [dfold]; unfold circK; constructive_arith
+  unfold shapley2; simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
 
-theorem shapley2_efficient (k x y : K) : shapley2 k x y + shapley2 k y x = dfold k [x, y] := by
-  rw [shapley2_eq, shapley2_eq]; simp only [dfold]; unfold circK; constructive_arith
+theorem shapley2_efficient (k x y : K) : shapley2 k x y + shapley2 k y x = (chain k [x, y]).aggregate := by
+  rw [shapley2_eq, shapley2_eq]; simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
 
 /-- k = −1, "some cause strikes": each cause keeps its own chance minus half the overlap
     (the actuarial UDD split). -/
@@ -203,17 +190,17 @@ theorem shapley2_union (x y : K) : shapley2 (-1) x y = x - x * y / 2 := by
 
 /-- Three players, by the permutation average (orders weighted 2, 1, 1, 2 out of 6). -/
 def shapley3 (k x y z : K) : K :=
-  (2 * dfold k [x] + (dfold k [x, y] - dfold k [y]) + (dfold k [x, z] - dfold k [z])
-    + 2 * (dfold k [x, y, z] - dfold k [y, z])) / 6
+  (2 * (chain k [x]).aggregate + ((chain k [x, y]).aggregate - (chain k [y]).aggregate) + ((chain k [x, z]).aggregate - (chain k [z]).aggregate)
+    + 2 * ((chain k [x, y, z]).aggregate - (chain k [y, z]).aggregate)) / 6
 
 /-- Closed form: x·(1 + k·e₁/2 + k²·e₂/3) over the other two: each corner shared equally. -/
 theorem shapley3_eq (k x y z : K) :
     shapley3 k x y z = x * (1 + k * (y + z) / 2 + k * k * (y * z) / 3) := by
-  unfold shapley3; simp only [dfold]; unfold circK; constructive_arith
+  unfold shapley3; simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
 
 theorem shapley3_efficient (k x y z : K) :
-    shapley3 k x y z + shapley3 k y x z + shapley3 k z x y = dfold k [x, y, z] := by
-  rw [shapley3_eq, shapley3_eq, shapley3_eq]; simp only [dfold]; unfold circK; constructive_arith
+    shapley3 k x y z + shapley3 k y x z + shapley3 k z x y = (chain k [x, y, z]).aggregate := by
+  rw [shapley3_eq, shapley3_eq, shapley3_eq]; simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
 
 /-- Corner by corner: singletons whole, each pair corner k·xy halved, the triple k²xyz in thirds. -/
 theorem shapley3_corners (k x y z : K) :
@@ -227,11 +214,11 @@ theorem bonus_gap (k x y z : K) :
 
 /-- Banzhaf value, three players: the dial at half participation. -/
 def banzhaf3 (k x y z : K) : K :=
-  (dfold k [x] + (dfold k [x, y] - dfold k [y]) + (dfold k [x, z] - dfold k [z])
-    + (dfold k [x, y, z] - dfold k [y, z])) / 4
+  ((chain k [x]).aggregate + ((chain k [x, y]).aggregate - (chain k [y]).aggregate) + ((chain k [x, z]).aggregate - (chain k [z]).aggregate)
+    + ((chain k [x, y, z]).aggregate - (chain k [y, z]).aggregate)) / 4
 
 theorem banzhaf3_eq (k x y z : K) : banzhaf3 k x y z = x * (1 + k * y / 2) * (1 + k * z / 2) := by
-  unfold banzhaf3; simp only [dfold]; unfold circK; constructive_arith
+  unfold banzhaf3; simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
 
 end Field
 

@@ -73,22 +73,15 @@ theorem powOne_eq_aggregate (k : R) (n : Nat) : powOne k n = (CircleOp.chain k (
   Moves.running_fold_eq_aggregate (powOne k) _ rfl (fun _ => rfl) n
 
 theorem qint_pow (q : R) (n : Nat) : 1 + (q - 1) * qint q n = q ^ n := by
-  induction n with
-  | zero => simp only [qint]; constructive_ring
-  | succ n ih =>
-    simp only [qint]
-    have hp : q ^ (n + 1) = q ^ n * q := Lean.Grind.Semiring.pow_succ q n
-    constructive_arith
+  have t := Moves.running_sum_telescopes (q - 1) (qint q) (fun n => q ^ n) (fun n => q ^ n) rfl (fun _ => rfl)
+    (fun n => by rw [Semiring.pow_succ]; constructive_ring) n
+  rw [Semiring.pow_zero] at t; rw [← t]; constructive_ring
 
 /-- [n]_q is the n-fold ◯[q − 1] power of 1: the q of counting is the trace dial k = q − 1. -/
-theorem qint_is_circ_power (q : R) (n : Nat) : powOne (q - 1) n = qint q n := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    simp only [powOne, qint, ih]
-    have h := qint_pow q n
-    unfold circK
-    constructive_arith
+theorem qint_is_circ_power (q : R) (n : Nat) : powOne (q - 1) n = qint q n :=
+  (Moves.running_fold_eq_aggregate (powOne (q - 1)) _ rfl (fun _ => rfl) n).trans
+    (Moves.running_fold_eq_aggregate (qint q) _ rfl (fun n => by
+      show qint q n + q ^ n = circK (q - 1) (qint q n) 1; rw [← qint_pow q n]; unfold circK; constructive_ring) n).symm
 
 /-! ## 4. q is unit-free, k is not -/
 

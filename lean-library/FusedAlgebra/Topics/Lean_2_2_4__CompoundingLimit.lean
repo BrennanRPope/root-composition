@@ -124,11 +124,9 @@ theorem exp_natCast_mul (s : α) : ∀ n : Nat, (exp ((n : α) * s) : BracketCon
     rw [Semiring.natCast_succ, show ((n : α) + 1) * s = n * s + s by constructive_ring, SeriesProduct.exp_add_equal_mul,
       exp_natCast_mul s n, Semiring.pow_succ]
 
-theorem ofQ_pow (a : α) : ∀ n : Nat, BracketConstructiveReal.ofQ (a ^ n) = (BracketConstructiveReal.ofQ a) ^ n
-  | 0 => by rw [Semiring.pow_zero, Semiring.pow_zero]; rfl
-  | n + 1 => by
-    rw [Semiring.pow_succ, Semiring.pow_succ, ← ofQ_pow a n]
-    exact (BracketConstructiveReal.sound (mul_ofRat_equal (a ^ n) a)).symm
+theorem ofQ_pow (a : α) : ∀ n : Nat, BracketConstructiveReal.ofQ (a ^ n) = (BracketConstructiveReal.ofQ a) ^ n := by
+  intro n
+  exact Moves.map_pow BracketConstructiveReal.ofQ rfl (fun a b => (BracketConstructiveReal.sound (mul_ofRat_equal a b)).symm) a n
 
 /-- **Compounding n times is within a factor 1 − n·s² of the exponential**: for −1 ≤ s ≤ 1,
     (1 + s)ⁿ ≤ e^(n·s) and e^(n·s)·(1 − n·s²) ≤ (1 + s)ⁿ.

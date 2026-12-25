@@ -136,18 +136,12 @@ theorem leftSum_eq_boxSum (f : α → α) (a b : α) (n : Nat) :
     leftSum f a b n = boxSum f a (boxWidth a b n) (boxCount n) := rfl
 
 /-- Summing m + J terms is the first m plus the next J. -/
-theorem rsum_append (g : Nat → α) (m : Nat) : ∀ J, rsum g (m + J) = rsum g m + rsum (fun j => g (m + j)) J
-  | 0 => by simp only [rsum, Nat.add_zero]; constructive_ring
-  | J + 1 => by
-    rw [show m + (J + 1) = m + J + 1 by constructive_linarith]; simp only [rsum]; rw [rsum_append g m J]
-    constructive_ring
+theorem rsum_append (g : Nat → α) (m : Nat) : ∀ J, rsum g (m + J) = rsum g m + rsum (fun j => g (m + j)) J :=
+  rsum_cut g m
 
 /-- Summing K·J terms is summing K blocks of J. -/
-theorem rsum_blocks (g : Nat → α) (J : Nat) : ∀ K, rsum g (K * J) = rsum (fun k => rsum (fun j => g (k * J + j)) J) K
-  | 0 => by rw [Nat.zero_mul]; rfl
-  | K + 1 => by
-    rw [show (K + 1) * J = K * J + J by rw [Nat.succ_mul]]
-    rw [rsum_append, rsum_blocks g J K]; simp only [rsum]
+theorem rsum_blocks (g : Nat → α) (J : Nat) : ∀ K, rsum g (K * J) = rsum (fun k => rsum (fun j => g (k * J + j)) J) K := fun K =>
+  eq_rsum (fun K => rsum g (K * J)) _ (by rw [Nat.zero_mul]; rfl) (fun K => by rw [Nat.succ_mul, rsum_append]) K
 
 /-- The boxes after the first m start where the first m end. -/
 theorem boxSum_append (f : α → α) (a w : α) (m J : Nat) :

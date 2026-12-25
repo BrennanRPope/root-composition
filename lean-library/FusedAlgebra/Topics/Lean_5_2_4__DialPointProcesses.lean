@@ -12,7 +12,7 @@
   independent modes.  What this file proves, by part:
 
   1. The hole lift.  1 + k·(μ₁ ◯ₖ μ₂ ◯ₖ …) = ∏(1 + k·μᵢ) = det(I + kK) on the
-     region, so P(no point) = (1 + k·fold)^(−1/k).  An eigenvalue on the wall
+     region, so P(no point) = (1 + k·aggregate)^(−1/k).  An eigenvalue on the wall
      −1/k makes the product 0: that region is never empty.
   2. Number variance.  Each mode contributes μ(1 + kμ), its value times its
      lift, which vanishes at 0 and at the wall.  Summed: Var = Σμ + k·Σμ², a
@@ -30,6 +30,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -41,77 +42,56 @@ set_option linter.unusedSectionVars false
 
 open scoped CircleOp
 
-/-! # 1. The dial fold of the eigenvalues and the hole -/
+/-! # 1. The eigenvalues composed on the dial, and the hole -/
 
-/-- μ₁ ◯ₖ μ₂ ◯ₖ … ◯ₖ μₙ. -/
-def fold (k : Moves.Fraction) : List Moves.Fraction → Moves.Fraction
-  | [] => 0
-  | x :: l => circK k x (fold k l)
+/-! The composite μ₁ ◯ₖ μ₂ ◯ₖ … ◯ₖ μₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file). -/
 
-/-- Two independent groups of modes: the fold of the whole is the dial sum of the parts. -/
-theorem fold_append (k : Moves.Fraction) (A B : List Moves.Fraction) : fold k (A ++ B) = circK k (fold k A) (fold k B) := by
-  induction A with
-  | nil => simp only [List.nil_append, fold]; unfold circK; constructive_ring
-  | cons x A ih => simp only [List.cons_append, fold]; rw [ih, circK_assoc]
+/-- Two independent groups of modes: the aggregate of the whole is the dial sum of the parts. -/
+theorem fold_append (k : Moves.Fraction) (A B : List Moves.Fraction) :
+    (chain k (A ++ B)).aggregate = circK k (chain k A).aggregate (chain k B).aggregate := Moves.Borrowed.aggregate_append k A B
 
-/-- The hole lift: 1 + k·fold = ∏(1 + k·μᵢ), the determinant det(I + kK). -/
+/-- The hole lift: 1 + k·aggregate = ∏(1 + k·μᵢ), the determinant det(I + kK). -/
 theorem fold_lift (k : Moves.Fraction) (l : List Moves.Fraction) :
-    1 + k * fold k l = prodL (l.map (fun x => 1 + k * x)) := by
-  induction l with
-  | nil => simp only [fold, List.map, prodL]; constructive_ring
-  | cons x l ih => simp only [fold, List.map, prodL]; rw [circK_lift, ih]
+    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) := aggregate_lift k l
 
-/-- k·fold is the plain circle operation of the scaled eigenvalues k·μᵢ. -/
-theorem fold_scale (k : Moves.Fraction) (l : List Moves.Fraction) : k * fold k l = foldCirc (l.map (fun x => k * x)) := by
-  induction l with
-  | nil => simp only [fold, List.map, foldCirc]; constructive_ring
-  | cons x l ih => simp only [fold, List.map, foldCirc]; rw [circK_scale, ih]
+/-- k·aggregate is the plain circle operation of the scaled eigenvalues k·μᵢ. -/
+theorem fold_scale (k : Moves.Fraction) (l : List Moves.Fraction) :
+    k * (chain k l).aggregate = foldCirc (l.map (fun x => k * x)) := by
+  have c := Moves.aggregate_map_rescale (k := k) (k' := 1) (s := k) (by constructive_ring) l fun x => x
+  rwa [List.map_id', aggregate_one_eq_foldCirc] at c
 
-/-- Poisson (k = 0): the fold is the expected count Σμ. -/
-theorem fold_poisson (l : List Moves.Fraction) : fold 0 l = sumL l := by
-  induction l with
-  | nil => rfl
-  | cons x l ih => simp only [fold, sumL]; rw [circK_weight_zero, ih]
+/-- Poisson (k = 0): the aggregate is the expected count Σμ. -/
+theorem fold_poisson (l : List Moves.Fraction) : (chain 0 l).aggregate = sumL l := aggregate_zero_eq_sumL l
 
-/-- Fermions (k = −1): the fold is P(at least one point) = 1 − ∏(1 − μᵢ). -/
-theorem fold_fermion (l : List Moves.Fraction) : fold (-1) l = 1 - prodL (l.map (fun x => 1 - x)) := by
-  induction l with
-  | nil => simp only [fold, List.map, prodL]; constructive_ring
-  | cons x l ih => simp only [fold, List.map, prodL]; rw [ih]; unfold circK; constructive_ring
+/-- Fermions (k = −1): the aggregate is P(at least one point) = 1 − ∏(1 − μᵢ). -/
+theorem fold_fermion (l : List Moves.Fraction) : (chain (-1) l).aggregate = 1 - prodL (l.map (fun x => 1 - x)) := by
+  have c := Moves.map_aggregate (op' := (· * ·)) (e' := 1) (fun a : Moves.Fraction => 1 - a) (by constructive_ring) one_sub_circK_neg_one l
+  rw [aggregate_mul_eq_prodL] at c; rw [← c]; constructive_ring
 
-/-- Bosons (k = +1): the fold is the plain circle operation of the eigenvalues. -/
-theorem fold_boson (l : List Moves.Fraction) : fold 1 l = foldCirc l := by
-  induction l with
-  | nil => rfl
-  | cons x l ih => simp only [fold, foldCirc]; rw [circK_one, ih]
+/-- Bosons (k = +1): the aggregate is the plain circle operation of the eigenvalues. -/
+theorem fold_boson (l : List Moves.Fraction) : (chain 1 l).aggregate = foldCirc l := aggregate_one_eq_foldCirc l
 
 /-- Order of the modes never matters. -/
-theorem fold_swap (k x y : Moves.Fraction) (l : List Moves.Fraction) : fold k (x :: y :: l) = fold k (y :: x :: l) := by
-  simp only [fold]; rw [← circK_assoc, circK_comm k x y, circK_assoc]
+theorem fold_swap (k x y : Moves.Fraction) (l : List Moves.Fraction) :
+    (chain k (x :: y :: l)).aggregate = (chain k (y :: x :: l)).aggregate := Moves.LevelSets.aggregate_perm k (.swap y x l)
 
 /-- Two modes, written out: the corner carries the dial weight. -/
-theorem fold_two (k a b : Moves.Fraction) : fold k [a, b] = a + b + k * a * b := by
-  simp only [fold, circK_zero]; exact circK_def k a b
+theorem fold_two (k a b : Moves.Fraction) : (chain k [a, b]).aggregate = a + b + k * a * b := by
+  simp only [aggregate_cons, aggregate_nil, circK_zero]; exact circK_def k a b
 
-theorem prodL_zero_of_mem (l : List Moves.Fraction) (y : Moves.Fraction) (h : y ∈ l) (h0 : y = 0) : prodL l = 0 := by
-  induction l with
-  | nil => cases h
-  | cons a l ih =>
-    simp only [prodL]
-    cases h with
-    | head => rw [h0]; constructive_ring
-    | tail _ h' => rw [ih h']; constructive_ring
+theorem prodL_zero_of_mem (l : List Moves.Fraction) (y : Moves.Fraction) (h : y ∈ l) (h0 : y = 0) : prodL l = 0 :=
+  Moves.prodL_eq_zero_of_mem (h0 ▸ h)
 
-/-- An eigenvalue on the wall −1/k (k·μ = −1) kills the lift: 1 + k·fold = 0,
-    so the hole probability (1 + k·fold)^(−1/k) is 0 for k < 0. -/
+/-- An eigenvalue on the wall −1/k (k·μ = −1) kills the lift: 1 + k·aggregate = 0,
+    so the hole probability (1 + k·aggregate)^(−1/k) is 0 for k < 0. -/
 theorem wall_mode_fills (k x : Moves.Fraction) (l : List Moves.Fraction) (hx : x ∈ l) (hw : k * x = -1) :
-    1 + k * fold k l = 0 := by
+    1 + k * (chain k l).aggregate = 0 := by
   rw [fold_lift]
   apply prodL_zero_of_mem _ (1 + k * x)
   · exact List.mem_map_of_mem hx
   · constructive_linarith
 
-/-- The wall absorbs the fold: once one mode is at −1/k, so is the whole. -/
+/-- The wall absorbs the aggregate: once one mode is at −1/k, so is the whole. -/
 theorem wall_absorbs (k x : Moves.Fraction) (hk : k ≠ 0) : circK k (-1 / k) x = -1 / k := by
   rw [circK_comm]; exact circK_wall k x hk
 
@@ -169,11 +149,8 @@ def sqL (l : List Moves.Fraction) : Moves.Fraction := sumL (l.map (fun x => x * 
 
 /-- Var N = Σμ + k·Σμ² = tr K + k·tr K². -/
 theorem var_formula (k : Moves.Fraction) (l : List Moves.Fraction) : varL k l = sumL l + k * sqL l := by
-  induction l with
-  | nil => simp only [varL, sqL, List.map, sumL]; constructive_ring
-  | cons x l ih =>
-    simp only [varL, sqL, List.map, sumL] at ih ⊢
-    rw [ih, modeVar_expand]; constructive_ring
+  unfold varL sqL
+  rw [show modeVar k = fun x => x + k * (x * x) from funext (modeVar_expand k), Moves.sumL_map_add, Moves.sumL_map_mul, List.map_id']
 
 /-- The Fano line: variance is affine in k, through the Poisson value at k = 0. -/
 theorem fano_line (k : Moves.Fraction) (l : List Moves.Fraction) : varL k l = varL 0 l + k * sqL l := by
@@ -219,11 +196,9 @@ theorem modeVar_rescale (k x c : Moves.Fraction) (hc : c ≠ 0) : modeVar (k / c
 /-- Variance of m superposed copies: Var(k/m, mK) = m·Var(k, K). -/
 theorem var_superpose (k c : Moves.Fraction) (hc : c ≠ 0) (l : List Moves.Fraction) :
     varL (k / c) (l.map (fun x => c * x)) = c * varL k l := by
-  induction l with
-  | nil => simp only [varL, List.map, sumL]; constructive_ring
-  | cons x l ih =>
-    simp only [varL, List.map, sumL] at ih ⊢
-    rw [ih, modeVar_rescale k x c hc]; constructive_ring
+  unfold varL
+  rw [List.map_map, ← Moves.sumL_map_mul]
+  exact congrArg sumL (List.map_congr_left fun x _ => modeVar_rescale k x c hc)
 
 /-- Two fermion copies, each with eigenvalue μ/2, leave a mode empty with chance (1 − μ/2)²:
     the k = −1/2 hole with eigenvalue μ. -/

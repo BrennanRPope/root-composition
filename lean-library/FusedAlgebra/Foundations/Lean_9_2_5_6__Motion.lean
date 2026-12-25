@@ -36,6 +36,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace Moves.Motion
 
@@ -127,10 +128,8 @@ theorem run_with_no_pull_is_steady {k s : R} {x : Nat → R} (hx : IsPulledBy k 
 
 /-- Climbs of a composite compose: n copies of a ∘ b is n copies of a composed with n copies of b (regroup, swap).
     Mathlib: `mul_pow`. -/
-theorem wpow_compose (k a b : R) (n : Nat) : wpow k (circK k a b) n = circK k (wpow k a n) (wpow k b n) := by
-  induction n with
-  | zero => simp only [wpow]; rw [CircleOp.circK_zero]
-  | succ n ih => simp only [wpow]; rw [ih]; constructive_ac
+theorem wpow_compose (k a b : R) (n : Nat) : wpow k (circK k a b) n = circK k (wpow k a n) (wpow k b n) :=
+  Moves.wpow_of_composition k a b n
 
 /-- Two steady runs composed, field by field: starts composed, steps composed. -/
 def SteadyRun.compose (k : R) (r q : SteadyRun R) : SteadyRun R := ⟨circK k r.start q.start, circK k r.step q.step⟩

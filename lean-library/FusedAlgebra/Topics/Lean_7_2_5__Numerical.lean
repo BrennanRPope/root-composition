@@ -224,26 +224,21 @@ theorem sterbenz_window_neg {a b : Moves.Fraction} (h0 : a ≤ 0) (h1 : -1 ≤ 2
 
 -- `circ_bound` (|a| ≤ u and |t| ≤ M give |a ◯ t| ≤ u ◯ M (the corner of the bounds bounds the corner)): same statement as `ComplexAnalysis.corner_bound`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem mpow_nonneg {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ n, 0 ≤ mpow u n
-  | 0 => by simp only [mpow]; constructive_linarith
-  | n + 1 => by
-    simp only [mpow]; unfold circ
-    have h := mpow_nonneg hu n
-    have := OrderedFieldFacts.mul_nonneg h hu; constructive_linarith
+theorem mpow_nonneg {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ n, 0 ≤ mpow u n := by
+  intro n
+  rw [← wpow_one, ← aggregate_replicate_eq_wpow]
+  refine Moves.aggregate_property_of_any_operation (fun a : Moves.Fraction => 0 ≤ a) OrderedFieldFacts.le_refl (fun a b ha hb => ?_) _
+    fun x hx => by rw [(List.mem_replicate.mp hx).2]; exact hu
+  rw [circK_one]; unfold circ
+  have := OrderedFieldFacts.mul_nonneg ha hb; constructive_linarith
 
 /-- Higham's Lemma 3.1 in circle-operation form: n step errors of size at most u fold to at most
     (1 + u)ⁿ − 1 = u^(◯n). -/
 theorem theta_bound {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ (ds : List Moves.Fraction), (∀ d ∈ ds, -u ≤ d ∧ d ≤ u) →
-    -(mpow u ds.length) ≤ foldCirc ds ∧ foldCirc ds ≤ mpow u ds.length
-  | [], _ => by simp only [foldCirc, List.length, mpow]; constructive_arith
-  | d :: ds, h => by
-    have hd := h d (by simp)
-    have ih := theta_bound hu ds (fun x hx => h x (by simp [hx]))
-    simp only [foldCirc, List.length]
-    have hm : mpow u (ds.length + 1) = u ◯ mpow u ds.length := by
-      rw [mpow, circ_comm]
-    rw [hm]
-    exact ComplexAnalysis.corner_bound _ _ _ _ hd.1 hd.2 ih.1 ih.2
+    -(mpow u ds.length) ≤ foldCirc ds ∧ foldCirc ds ≤ mpow u ds.length := by
+  intro ds h
+  have c := ComplexAnalysis.within.fold (fun d => d) (fun _ => u) ds h
+  rw [List.map_id', List.map_const', aggregate_replicate_eq_wpow, wpow_one, aggregate_one_eq_foldCirc] at c; exact c
 
 -- `pow_nonneg_rat`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 

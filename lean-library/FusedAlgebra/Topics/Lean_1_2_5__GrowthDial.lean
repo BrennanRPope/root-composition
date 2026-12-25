@@ -60,12 +60,10 @@ theorem translate_at_zero (a x : R) : circK 0 a x - x = a := by
 /-- n steps of a, measured from the wall, stretch by (1 + k·a)^n: compounding. -/
 theorem wpow_from_wall (k a w : R) (hw : k * w = -1) (n : Nat) :
     wpow k a n - w = (1 + k * a) ^ n * (0 - w) := by
-  induction n with
-  | zero => simp only [wpow]; rw [Semiring.pow_zero]; constructive_ring
-  | succ n ih =>
-    simp only [wpow]
-    rw [circK_comm, stretch_about_wall k a _ w hw, ih, Semiring.pow_succ]
-    constructive_ring
+  rw [← wpow_lift]
+  calc wpow k a n - w = 0 - w - -1 * wpow k a n := by constructive_ring
+    _ = 0 - w - k * w * wpow k a n := by rw [hw]
+    _ = _ := by constructive_ring
 
 /-- The whole number n as an element of the ring: 1 + 1 + … + 1. -/
 def natR : Nat → R
@@ -74,9 +72,9 @@ def natR : Nat → R
 
 /-- At k = 0, n steps of a add up to n·a: the line. -/
 theorem wpow_at_zero (a : R) (n : Nat) : wpow 0 a n = natR n * a := by
-  induction n with
-  | zero => simp only [wpow, natR]; constructive_ring
-  | succ n ih => simp only [wpow, natR]; rw [ih]; unfold circK; constructive_ring
+  have t := Moves.running_sum_telescopes 1 (wpow 0 a) (fun n => a) (fun n => natR n * a) rfl (fun _ => circK_weight_zero _ _)
+    (fun n => by simp only [natR]; constructive_ring) n
+  simp only [natR] at t; rw [← t]; constructive_ring
 
 -- `mul_pow'` (Powers spread over a product): same statement as `ZoomDial.zoom_compose`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -89,13 +87,7 @@ theorem clock_pow (k s t : R) (m : Nat) :
 theorem periods_pow (k a : R) (m n : Nat) :
     (1 + k * wpow k a n) ^ m = ((1 + k * a) ^ m) ^ n := by
   rw [wpow_lift]
-  induction n with
-  | zero =>
-    rw [Semiring.pow_zero, Semiring.pow_zero]
-    induction m with
-    | zero => rw [Semiring.pow_zero]
-    | succ m ih => rw [Semiring.pow_succ, ih]; constructive_ring
-  | succ n ih => rw [Semiring.pow_succ, Semiring.pow_succ, ZoomDial.zoom_compose, ih]
+  exact Moves.map_pow (fun x => x ^ m) (OrderedFieldFacts.one_pow m) (fun x y => ZoomDial.zoom_compose x y m) _ n
 
 /-- At the wall the base 1 + k·w is 0, so the size (1 + k·w)^(m+1) is zero. -/
 theorem size_zero_at_wall (k w : R) (hw : k * w = -1) (m : Nat) :

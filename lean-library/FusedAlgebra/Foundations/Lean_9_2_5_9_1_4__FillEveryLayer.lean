@@ -327,11 +327,14 @@ def productOfDirections (v : ι → R) : List ι → R
   | [] => 1
   | i :: u => v i * productOfDirections v u
 
+/-- The product along a word is the product of a list (page 0.1). -/
+theorem productOfDirections_eq_prodL (v : ι → R) (w : List ι) : productOfDirections v w = prodL (w.map v) :=
+  list_product_eq_prodL (productOfDirections v) v rfl (fun _ _ => rfl) w
+
 /-- Merging two such letters multiplies them. -/
 theorem productOfDirections_append (v : ι → R) (u' : List ι) : ∀ u,
-    productOfDirections v (u ++ u') = productOfDirections v u * productOfDirections v u'
-  | [] => by show _ = 1 * _; constructive_ring
-  | i :: u => by show v i * productOfDirections v (u ++ u') = v i * _ * _; rw [productOfDirections_append v u' u]; constructive_ring
+    productOfDirections v (u ++ u') = productOfDirections v u * productOfDirections v u' := fun u => by
+  simp only [productOfDirections_eq_prodL, List.map_append]; exact prodL_append _ _
 
 /-- Rename the letters and keep what the steps hold of them: the iterated sums stay the same. -/
 theorem iteratedSum_relabel {τ κ : Type} (e : ι → κ) (g : τ → κ → R) (f : τ → ι → R) : ∀ (ts : List τ),
@@ -461,22 +464,22 @@ theorem interleaveSum_near_weight_zero (m : κ → κ → κ) (b : κ → α) (h
 
 /-- A product of bounded readings is within the product of the bounds. -/
 theorem productOfDirections_within {f b : κ → α} (h : ∀ i, -(b i) ≤ f i ∧ f i ≤ b i) : ∀ w : List κ,
-    -(productOfDirections b w) ≤ productOfDirections f w ∧ productOfDirections f w ≤ productOfDirections b w
-  | [] => by have := OrderedFieldFacts.zero_lt_one (α := α); show -(1 : α) ≤ 1 ∧ (1 : α) ≤ 1; constructor <;> constructive_linarith
-  | i :: w => Limits.SeriesProduct.mul_within (h i) (productOfDirections_within h w)
+    -(productOfDirections b w) ≤ productOfDirections f w ∧ productOfDirections f w ≤ productOfDirections b w := fun w => by
+  have one := OrderedFieldFacts.zero_lt_one (α := α)
+  have c := (⟨fun a b => -b ≤ a ∧ a ≤ b, ⟨by constructive_linarith, OrderedFieldFacts.le_refl⟩, fun h h' => Limits.SeriesProduct.mul_within h h'⟩ : CompositionCompatibleRelation (fun a b : α => a * b) 1 (fun a b : α => a * b) 1).fold f b w
+    fun i _ => h i
+  rw [aggregate_mul_eq_prodL, aggregate_mul_eq_prodL] at c
+  rw [productOfDirections_eq_prodL, productOfDirections_eq_prodL]; exact c
 
 /-- Wider bounds give a wider product. -/
 theorem productOfDirections_mono {b b' : κ → α} (h0 : ∀ i, 0 ≤ b i) (h : ∀ i, b i ≤ b' i) : ∀ w : List κ,
-    0 ≤ productOfDirections b w ∧ productOfDirections b w ≤ productOfDirections b' w
-  | [] => ⟨OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one, OrderedFieldFacts.le_refl⟩
-  | i :: w => by
-    obtain ⟨p, q⟩ := productOfDirections_mono h0 h w
-    have r := OrderedFieldFacts.mul_nonneg (h0 i) p
-    refine ⟨r, ?_⟩
-    have e1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left q (h0 i)
-    have e2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left (h i) (OrderedFieldFacts.le_trans p q)
-    show b i * productOfDirections b w ≤ b' i * productOfDirections b' w
-    constructive_linarith
+    0 ≤ productOfDirections b w ∧ productOfDirections b w ≤ productOfDirections b' w := fun w => by
+  have c := (⟨fun a b => 0 ≤ a ∧ a ≤ b, ⟨OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one, OrderedFieldFacts.le_refl⟩, fun {a b a' b'} h h' => ⟨OrderedFieldFacts.mul_nonneg h.1 h'.1,
+      OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_left h'.2 h.1)
+        (OrderedFieldFacts.mul_le_mul_of_nonneg_right h.2 (OrderedFieldFacts.le_trans h'.1 h'.2))⟩⟩ : CompositionCompatibleRelation (fun a b : α => a * b) 1 (fun a b : α => a * b) 1).fold b b' w
+    fun i _ => ⟨h0 i, h i⟩
+  rw [aggregate_mul_eq_prodL, aggregate_mul_eq_prodL] at c
+  rw [productOfDirections_eq_prodL, productOfDirections_eq_prodL]; exact c
 
 /-- If a step of width d holds at most s i · d of each letter, the iterated sum at a word is at most the product of s i times
     the total width, one factor for each letter. -/

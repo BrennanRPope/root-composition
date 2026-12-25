@@ -278,22 +278,16 @@ variable {R : Type} [Lean.Grind.CommSemiring R]
 
 /-- (a ◯ b)^◯n = a^◯n ◯ b^◯n: each power map is an endomorphism of the circle operation. -/
 theorem mpow_circ (a b : R) (n : Nat) : mpow (circ a b) n = circ (mpow a n) (mpow b n) := by
-  induction n with
-  | zero => simp only [mpow]; rw [circ_zero]
-  | succ n ih => simp only [mpow]; rw [ih]; unfold circ; constructive_ring
+  simp only [← wpow_one, ← circK_one]; exact Moves.wpow_of_composition 1 a b n
 
 /-- (a^◯m)^◯n = a^◯(m·n): composing power maps multiplies the exponents. -/
 theorem mpow_mul (a : R) (m n : Nat) : mpow (mpow a m) n = mpow a (m * n) := by
-  induction n with
-  | zero => simp only [mpow, Nat.mul_zero]
-  | succ n ih => rw [Nat.mul_succ, mpow_add a (m * n) m, ← ih]; rfl
+  simp only [← wpow_one]; exact (Moves.wpow_mul_copies 1 a m n).symm
 
 theorem mpow_one (a : R) : mpow a 1 = a := by simp only [mpow]; rw [zero_circ]
 
-theorem mpow_zero_base (n : Nat) : mpow (0 : R) n = 0 := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp only [mpow]; rw [ih, circ_zero]
+theorem mpow_zero_base (n : Nat) : mpow (0 : R) n = 0 :=
+  (wpow_one 0 n).symm.trans (Moves.wpow_of_zero 1 n)
 
 end Powers
 

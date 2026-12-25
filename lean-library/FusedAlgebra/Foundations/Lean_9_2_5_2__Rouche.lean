@@ -639,11 +639,7 @@ theorem yield_winding_number_of_constant_loop_equal_zero {p : Int} (hp : 0 < p) 
     · generalize p / 2 = q at e hq ⊢
       generalize p % 2 = r at e r0 r1
       constructive_linarith
-  have : ∀ m, CircleOp.E.rsum (fun i => shortStep p ((fun _ => k) ((i + 1) % n) - (fun _ => k) (i % n))) m = 0 := by
-    intro m; induction m with
-    | zero => rfl
-    | succ m ih => simp only [CircleOp.E.rsum, Int.sub_self, z] at *; rw [ih]; rfl
-  exact this n
+  exact (CircleOp.E.rsum_congr n fun i _ => by rw [Int.sub_self, z]).trans (CircleOp.E.rsum_zero n)
 
 /-! ## 6. A worked check of Rouché's own bound -/
 

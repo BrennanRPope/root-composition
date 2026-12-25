@@ -47,16 +47,13 @@ def outer : List Moves.Fraction → List Moves.Fraction → List Moves.Fraction
   | x :: xs, ys => ys.map (fun y => x * y) ++ outer xs ys
 
 theorem sumL_map_mul (x : Moves.Fraction) (ys : List Moves.Fraction) :
-    sumL (ys.map (fun y => x * y)) = x * sumL ys := by
-  induction ys with
-  | nil => simp only [List.map_nil, sumL]; constructive_ring
-  | cons y ys ih => simp only [List.map_cons, sumL]; rw [ih]; constructive_ring
+    sumL (ys.map (fun y => x * y)) = x * sumL ys :=
+  (Moves.sumL_map_mul x (fun y => y) ys).trans (by rw [List.map_id'])
 
 /-- A grid's total is its edges multiplied. -/
 theorem outer_sum (xs ys : List Moves.Fraction) : sumL (outer xs ys) = sumL xs * sumL ys := by
-  induction xs with
-  | nil => simp only [outer, sumL]; constructive_ring
-  | cons x xs ih => simp only [outer, sumL]; rw [sumL_append, sumL_map_mul, ih]; constructive_ring
+  rw [Moves.list_sum_eq_aggregate (fun xs => sumL (outer xs ys)) (fun x => x * sumL ys) rfl
+    (fun x xs => by rw [outer, sumL_append, sumL_map_mul]) xs, aggregate_zero_eq_sumL, Moves.sumL_map_mul_right (fun x => x), List.map_id']
 
 /-! ## 1. Partition functions: the corner is "both excited" -/
 
@@ -110,12 +107,9 @@ theorem cooling_step_pos (a b : Moves.Fraction) (ha : 0 < 1 + a) (hb : 0 < 1 + b
     stays short of it. T = 0 is the wall −1, and the circle operation only reaches the
     wall if some step is already on it. -/
 theorem unattainable (l : List Moves.Fraction) (h : ∀ x ∈ l, 0 < 1 + x) : 0 < 1 + foldCirc l := by
-  induction l with
-  | nil => simp only [foldCirc]; constructive_linarith
-  | cons a l ih =>
-    simp only [foldCirc]
-    rw [circ_lift]
-    exact OrderedFieldFacts.mul_pos (h a (by simp)) (ih (fun x hx => h x (by simp [hx])))
+  rw [foldCirc_lift]
+  refine Moves.prodL_property (fun a : Moves.Fraction => 0 < a) OrderedFieldFacts.zero_lt_one (fun _ _ => OrderedFieldFacts.mul_pos) _ fun y hy => ?_
+  obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hy; exact h x hx
 
 theorem never_the_wall (l : List Moves.Fraction) (h : ∀ x ∈ l, 0 < 1 + x) : foldCirc l ≠ -1 := by
   intro heq

@@ -136,15 +136,12 @@ theorem expOfNumber_mono {X Y : Bracket 𝕜} (h : X ≤ Y) : expOfNumber X ≤ 
 -- `expTerm_nonneg`: same statement as `Moves.Limits.expTerm_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 
-theorem expTerm_pos {v : 𝕜} (hv : 0 < v) : ∀ p, 0 < expTerm v p
-  | 0 => by simp only [expTerm]; exact OrderedFieldFacts.zero_lt_one
-  | p + 1 => by
-    have : 0 < expTerm v p := expTerm_pos hv p
-    have hk : (0 : 𝕜) < ((p : 𝕜) + 1)⁻¹ := by
-      have : (0 : 𝕜) ≤ (p : 𝕜) := OrderedFieldFacts.natCast_nonneg
-      exact yield_inverse_keeps_sign_above_zero .strict (by constructive_linarith)
-    simp only [expTerm]
-    exact yield_product_keeps_sign_above_zero .strict this (yield_product_keeps_sign_above_zero .strict hv hk)
+theorem expTerm_pos {v : 𝕜} (hv : 0 < v) : ∀ p, 0 < expTerm v p := fun p => by
+  rw [expTerm_eq_prodL]
+  refine Moves.prodL_property (fun a : 𝕜 => 0 < a) OrderedFieldFacts.zero_lt_one (fun _ _ => OrderedFieldFacts.mul_pos) _ fun y hy => ?_
+  obtain ⟨k, _, rfl⟩ := List.mem_map.mp hy
+  have : (0 : 𝕜) ≤ (k : 𝕜) := OrderedFieldFacts.natCast_nonneg
+  exact yield_product_keeps_sign_above_zero .strict hv (yield_inverse_keeps_sign_above_zero .strict (by constructive_linarith))
 
 
 -- `expTerm_mono_base`: same statement as `Moves.Limits.SeriesProduct.expTerm_le_of_le`, kept there (one proof per fact, Dec 17, 2026).

@@ -31,6 +31,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_0_1_8__Undo
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace WriterSignatures
 
@@ -48,24 +49,21 @@ def writeAt (k s : R) : List R → R
   | [] => s
   | a :: l => circK k a (writeAt k s l)
 
+/-- Writing onto a start s is the aggregate of the links with s in the last place (page 9.2.5.9). -/
+theorem writeAt_eq_foldr (k s : R) (l : List R) : writeAt k s l = l.foldr (circK k) s :=
+  (Moves.list_fold_eq_aggregate_of_any_operation (writeAt k s) (fun a => a) rfl (fun _ _ => rfl) l).trans (by rw [List.map_id']; rfl)
+
 /-- 1. Any reshuffle of what lies below writes the same value. -/
 theorem writeAt_perm (k s : R) {l l' : List R} (h : List.Perm l l') :
     writeAt k s l = writeAt k s l' := by
-  induction h with
-  | nil => rfl
-  | cons x _ ih => simp only [writeAt]; rw [ih]
-  | swap x y l =>
-    simp only [writeAt]
-    rw [← circK_assoc, circK_comm k y x, circK_assoc]
-  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+  rw [writeAt_eq_foldr, writeAt_eq_foldr]; exact foldr_eq_of_perm _ _ (circK_assoc k) (circK_comm k) h
 
 /-- The seed can go anywhere in the list too: seed-last and seed-first agree. -/
 theorem writeAt_seed (k s : R) (l : List R) : writeAt k s l = writeAt k 0 (s :: l) := by
-  induction l with
-  | nil => simp only [writeAt]; rw [circK_zero]
-  | cons a l ih =>
-    simp only [writeAt] at *
-    rw [ih, ← circK_assoc, circK_comm k a s, circK_assoc]
+  rw [writeAt_eq_foldr, writeAt_eq_foldr]
+  show _ = ([s] ++ l).foldr (circK k) 0
+  rw [foldr_eq_of_perm _ _ (circK_assoc k) (circK_comm k) (List.perm_append_comm (l₁ := [s]) (l₂ := l)), List.foldr_append]
+  exact congrArg (fun e => l.foldr (circK k) e) (circK_zero k s).symm
 
 end Order
 

@@ -105,8 +105,8 @@ theorem oddSum_eq_aggregate (m : Nat) : oddSum m = (CircleOp.chain 0 ((List.rang
   Moves.running_sum_eq_aggregate (fun | 0 => 0 | i + 1 => oddSum i) _ rfl (fun | 0 => rfl | _ + 1 => rfl) (m + 1)
 
 theorem clebsch_gordan_square (n : Nat) : oddSum n = (n + 1) * (n + 1) := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp only [oddSum, ih]; constructive_ring
+  have t := Moves.running_sum_telescopes 1 (fun | 0 => 0 | n + 1 => oddSum n) (fun n => 2 * n + 1) (fun n => n * n) rfl
+    (fun n => by cases n <;> rfl) (fun n => by constructive_ring) (n + 1)
+  simpa only [Nat.one_mul, Nat.zero_mul, Nat.add_zero] using t
 
 end ChemQuantum

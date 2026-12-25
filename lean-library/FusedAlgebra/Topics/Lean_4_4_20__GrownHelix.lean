@@ -121,10 +121,12 @@ def fold : List M → M
   | [] => 1
   | x :: xs => x * fold xs
 
+/-- The fold is the aggregate of its links under multiplying, in an order that counts (page 9.2.5.9). -/
+theorem fold_eq_aggregate (l : List M) : fold l = (Chain.mk (· * ·) 1 l).aggregate :=
+  (Moves.list_fold_eq_aggregate_of_any_operation (op := fun a b : M => a * b) (e := 1) fold (fun x => x) rfl (fun _ _ => rfl) l).trans (by rw [List.map_id'])
+
 theorem fold_append (l r : List M) : fold (l ++ r) = fold l * fold r := by
-  induction l with
-  | nil => simp [fold, Semiring.one_mul]
-  | cons x xs ih => simp [fold, ih, Semiring.mul_assoc]
+  simp only [fold_eq_aggregate]; exact foldr_append_of_assoc (· * ·) 1 Semiring.mul_assoc Semiring.one_mul l r
 
 /-- 3. Reverse a log and undo every entry: the result undoes the original fold, from both
     sides. Each step is a pair (step, its two-sided undo). -/

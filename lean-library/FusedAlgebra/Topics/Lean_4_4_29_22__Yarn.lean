@@ -52,17 +52,11 @@ theorem lk2_eq_aggregate (l : List Ev) : lk2 l = (CircleOp.chain 0 (l.map edgeX)
   Moves.list_sum_eq_aggregate lk2 _ rfl (fun _ _ => rfl) l
 
 /-- 1. Lk = Tw + Wr (twice over, so it stays in whole numbers). -/
-theorem lk_split (l : List Ev) : lk2 l = 2 * (tw l + wr l) := by
-  induction l with
-  | nil => rfl
-  | cons e l ih =>
+theorem lk_split (l : List Ev) : lk2 l = 2 * (tw l + wr l) :=
+  (lk2_eq_aggregate l).trans (Moves.list_sum_eq_aggregate (fun l => 2 * (tw l + wr l)) edgeX rfl (fun e l => by
     cases e with
-    | curl s =>
-      show 2 * s + lk2 l = 2 * (tw l + (s + wr l))
-      constructive_linarith_cases
-    | twist s =>
-      show 2 * s + lk2 l = 2 * ((s + tw l) + wr l)
-      constructive_linarith_cases
+    | curl s => show 2 * (tw l + (s + wr l)) = 2 * s + 2 * (tw l + wr l); constructive_linarith_cases
+    | twist s => show 2 * ((s + tw l) + wr l) = 2 * s + 2 * (tw l + wr l); constructive_linarith_cases) l).symm
 
 /-- 2. Swapping a curl for a full twist of the same sign leaves the linking count as it was. -/
 theorem curl_to_twist (s : Int) (l : List Ev) : lk2 (.curl s :: l) = lk2 (.twist s :: l) := rfl
@@ -78,12 +72,6 @@ theorem swap_moves_turn (s : Int) (l : List Ev) :
 
 /-- 3. The linking count adds when ribbons are spliced end to end. -/
 theorem lk_append (l l' : List Ev) : lk2 (l ++ l') = lk2 l + lk2 l' := by
-  induction l with
-  | nil =>
-    show lk2 l' = 0 + lk2 l'
-    constructive_linarith_cases
-  | cons e l ih =>
-    show edgeX e + lk2 (l ++ l') = (edgeX e + lk2 l) + lk2 l'
-    constructive_linarith_cases
+  simp only [lk2_eq_aggregate, List.map_append]; exact Moves.aggregate_zero_append _ _
 
 end Yarn

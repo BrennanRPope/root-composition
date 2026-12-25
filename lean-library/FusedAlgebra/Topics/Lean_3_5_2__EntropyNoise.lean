@@ -120,11 +120,9 @@ theorem escort_powers (l : List Moves.Fraction) (a b : Nat) :
 
 theorem lsum_div (c : Moves.Fraction) (l : List Moves.Fraction) :
     InfoFused.lsum (l.map (fun y => y / c)) = InfoFused.lsum l / c := by
-  induction l with
-  | nil => simp only [List.map_nil, InfoFused.lsum]; constructive_arith
-  | cons y ys ih =>
-    simp only [List.map_cons, InfoFused.lsum]; rw [ih]
-    rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.div_def]; constructive_arith
+  rw [InfoFused.lsum_eq_aggregate, InfoFused.lsum_eq_aggregate, aggregate_zero_eq_sumL, aggregate_zero_eq_sumL, OrderedFieldFacts.div_def,
+    show (fun y => y / c) = fun y => y * c⁻¹ from funext fun y => OrderedFieldFacts.div_def y c, Moves.sumL_map_mul_right (fun y => y),
+    List.map_id']
 
 /-- The escort of order n of a list of weights. -/
 def escort (n : Nat) (l : List Moves.Fraction) : List Moves.Fraction :=

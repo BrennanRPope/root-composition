@@ -65,8 +65,10 @@ names stay where proofs use them, and each has a one-line bridge:
 | `sumL`, `rsum` (plain sums) | on dial 0 | `aggregate_zero_eq_sumL`, `aggregate_zero_range_eq_rsum` |
 | `foldCirc` | on dial 1 | `aggregate_one_eq_foldCirc` |
 | `wpow k a n` (a power) | of n copies of a | `aggregate_replicate_eq_wpow` |
-| `foldW`, `dfold`, `mall` and other copies in topic files | on the same dial | the section "Copies of the chain" in `Lean_9_2_5__MovesBridges.lean` |
 | `greg`, `isum`, `mass`, `gen` and other totals a page defines for itself | on dial 0, or the dial the page uses | `<name>_eq_aggregate`, right below the definition |
+
+The operation run along a list on dial k from 0 has no second definition: topic pages from game theory (7.5.3) to finance (8.4.1) read
+`(chain k l).aggregate` directly.
 
 A page ties its own total to the aggregate in one line, with one of two general facts beside the moves in
 `Lean_9_2_5_9__ChainMoves.lean`:
@@ -184,6 +186,37 @@ points asks for them:
 The last is one fact on every dial. On dial 0 it takes a common factor out of a sum. With factor −1, from dial −1 to dial 1, it
 says that the chance of at least one of several events is the operation on the negated chances.
 
+## Walks that pages used to do themselves
+
+Pages in every branch walked along a list, a sum or a power by hand. Most of those walks are now a citation of one of the
+facts below, which sit next to the moves (`Lean_9_2_5_9__ChainMoves.lean`), in the base file (page 0.1) or with the sums over 0, …, m − 1
+(page 0.3.1). They are helpers, each a setting of regroup, carry or collapse, and not new moves.
+
+**Two facts do most of the work for running totals.** Both are collapse.
+
+| Fact | Says | Pages that read it |
+|---|---|---|
+| `slope_after_repeated_step` | the same step n times multiplies the slope by a power, on any dial | compound growth; the lift of n equal links; 2ⁿ − 1 as n ones on dial 1 |
+| `running_sum_telescopes` | a sum whose steps are the rises of something is its end minus its start, with no subtraction needed | the geometric total and its alternating and even forms; odd numbers adding to squares; square pyramids; annuities |
+
+**The rest are the readings a list, a sum, a product or a power needs once.**
+
+| About | Facts | Move |
+|---|---|---|
+| any operation | `list_fold_eq_aggregate_of_any_operation`, `map_aggregate_of_any_operation`, `aggregate_property_of_any_operation` | carry |
+| slopes of a chain | `aggregate_lift` | carry, with x ↦ 1 + k·x |
+| sums of a list | `map_sumL`, `sumL_map_add`, `sumL_map_mul`, `sumL_map_zero`, `sumL_map_one`, `sumL_swap` | regroup and carry, dial 0 |
+| products of a list | `map_prodL`, `prodL_append`, `prodL_map_mul`, `prodL_replicate`, `prodL_property`, `prodL_eq_zero_of_mem`, `mem_of_prodL_eq_zero` | carry, for multiplying |
+| powers on a dial | `wpow_add_copies`, `wpow_mul_copies`, `wpow_of_composition`, `wpow_of_zero`, `wpow_on_dial_zero` | regroup, equal links |
+| sums over 0, …, m − 1 | `eq_rsum`, `map_rsum`, `rsum_property`, `rsum_cut`, `rsum_of_constant` | collapse, carry, regroup |
+
+`eq_rsum` is the most used of these: whatever starts at 0 and grows by g n at step n is the sum of g. A closed form for a sum
+then needs its start and one step checked, and nothing else.
+
+**What still walks by itself.** Some proofs go step by step for reasons of their own: the step changes with the count, as in a
+factorial or a binomial coefficient; two lists or two quantities move together; the numbers need not commute, or are equal
+only up to a bracket; or the proof is a one-off estimate. A chain would not make these shorter or clearer.
+
 ## Area and volume
 
 [Page 9.2.5.9.1](9_2_5_9_1__area/README.md) builds area from the operation: the cross term of two composed steps is a
@@ -210,8 +243,6 @@ then loses. [Page 9.2.5.9.1.7](9_2_5_9_1__area/9_2_5_9_1_7__steady-curves/README
 - **The weighted average and the alternating sum** run along their own kinds of list (pairs of weights and values; signs
   that flip), and **the affine map of a power** is a two-line induction already. Each could become a chain with a relation of
   its own; none would be shorter today.
-- **A product of negated numbers** (`prodL_neg_sgn` on page 7.2.8) keeps its walk: regroup is stated for the operation on a dial, and plain
-  multiplying is not one of the dials.
 - **Most of an area proof is estimates**, not chain steps. The core gives such a proof its skeleton and shortens little else.
 
 **The recipes read their core move**, checked on the compiled proofs by a warning in the library check
@@ -241,6 +272,8 @@ reach two or all three chain moves and add an estimate.
 
 ## Next steps
 
+- **Regroup for any operation.** Regroup is stated on a dial. Products need the same facts, so `prodL_append` and `prodL_map_mul` are proved beside
+  it. Stated for any operation that groups and reorders, regroup would give both, and the matching facts for brackets and matrices that commute.
 - **Two walks that could be one.** `CompositionCompatibleRelation.fold` walks any two chains, and carry is the same walk with a
   chain on dial k on one side. Now that both sides are chains, carry could be stated for any two and the other retired.
 - **Collapse for layer aggregates.** Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups,
@@ -255,8 +288,8 @@ reach two or all three chain moves and add an estimate.
   orders. One sweep could settle one order, and use lower and upper everywhere.
 - **Camera or query.** That column of the register is typed by hand and disagrees with the name's prefix in places. It could
   be worked out from the prefix.
-- **Copies of the chain, and private totals.** Both are bridged. Replacing them with the aggregate itself would remove a small
-  definition from each file. Several private totals are `rsum` or `sumL` word for word (`isum`, `ssum`, `bsum`, `lsum`), so those
+- **Private totals.** Each is bridged. Replacing them with the aggregate itself would remove a small definition from each
+  file. Several of them are `rsum` or `sumL` word for word (`isum`, `ssum`, `bsum`, `lsum`), so those
   come first.
 - **Base facts without commuting.** Slopes multiply and links regroup over any ring once the dial commutes with the elements.
   Stated that way in the base file, they would also cover the pages over numbers that need not commute, and the commuting

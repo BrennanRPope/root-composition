@@ -50,10 +50,8 @@ open CircleOp
 
 
 /-- K2, climb: the circle power climbs the cube. -/
-theorem climb (k a : Moves.Fraction) (n : Nat) : 1 + k * wpow k a n = pw (1 + k * a) n := by
-  induction n with
-  | zero => simp only [wpow, pw]; constructive_ring
-  | succ n ih => rw [wpow, circK_lift, ih, pw]
+theorem climb (k a : Moves.Fraction) (n : Nat) : 1 + k * wpow k a n = pw (1 + k * a) n :=
+  (wpow_lift k a n).trans (pw_eq_pow _ n).symm
 
 /-- K4, linearize: any map that turns products into sums turns ◯[k] into +
     in the coordinate 1 + k·a.  Taking L = log gives log(1 + k·a). -/
@@ -77,20 +75,15 @@ def outer : List Moves.Fraction → List Moves.Fraction → List Moves.Fraction
   | x :: xs, ys => ys.map (fun y => x * y) ++ outer xs ys
 
 theorem lsum_append (xs ys : List Moves.Fraction) : lsum (xs ++ ys) = lsum xs + lsum ys := by
-  induction xs with
-  | nil => simp only [List.nil_append, lsum]; constructive_ring
-  | cons x xs ih => simp only [List.cons_append, lsum]; rw [ih]; constructive_ring
+  simp only [lsum_eq_aggregate]; exact Moves.aggregate_zero_append xs ys
 
 theorem lsum_map (x : Moves.Fraction) (ys : List Moves.Fraction) : lsum (ys.map (fun y => x * y)) = x * lsum ys := by
-  induction ys with
-  | nil => simp only [List.map_nil, lsum]; constructive_ring
-  | cons y ys ih => simp only [List.map_cons, lsum]; rw [ih]; constructive_ring
+  rw [lsum_eq_aggregate, lsum_eq_aggregate, aggregate_zero_eq_sumL, aggregate_zero_eq_sumL, Moves.sumL_map_mul x (fun y => y), List.map_id']
 
 /-- K5, outer sum: the grid's total is the product of the two edges. -/
 theorem outer_sum (xs ys : List Moves.Fraction) : lsum (outer xs ys) = lsum xs * lsum ys := by
-  induction xs with
-  | nil => simp only [outer, lsum]; constructive_ring
-  | cons x xs ih => simp only [outer, lsum]; rw [lsum_append, lsum_map, ih]; constructive_ring
+  rw [Moves.list_sum_eq_aggregate (fun xs => lsum (outer xs ys)) (fun x => x * lsum ys) rfl (fun x xs => by rw [outer, lsum_append, lsum_map]) xs,
+    aggregate_zero_eq_sumL, Moves.sumL_map_mul_right (fun x => x), List.map_id', lsum_eq_aggregate xs, aggregate_zero_eq_sumL]
 
 /-- Σ x·L(x): Shannon's sum with L in place of log (it is −H when L = log). -/
 def shan (L : Moves.Fraction → Moves.Fraction) : List Moves.Fraction → Moves.Fraction
@@ -103,23 +96,21 @@ theorem shan_eq_aggregate (L : Moves.Fraction → Moves.Fraction) (l : List Move
 
 theorem shan_append (L : Moves.Fraction → Moves.Fraction) (xs ys : List Moves.Fraction) :
     shan L (xs ++ ys) = shan L xs + shan L ys := by
-  induction xs with
-  | nil => simp only [List.nil_append, shan]; constructive_ring
-  | cons x xs ih => simp only [List.cons_append, shan]; rw [ih]; constructive_ring
+  simp only [shan_eq_aggregate, List.map_append]; exact Moves.aggregate_zero_append _ _
 
 theorem shan_map (L : Moves.Fraction → Moves.Fraction) (hL : ∀ x y, L (x * y) = L x + L y) (x : Moves.Fraction) (ys : List Moves.Fraction) :
     shan L (ys.map (fun y => x * y)) = x * lsum ys * L x + x * shan L ys := by
-  induction ys with
-  | nil => simp only [List.map_nil, shan, lsum]; constructive_ring
-  | cons y ys ih => simp only [List.map_cons, shan, lsum]; rw [ih, hL]; constructive_ring
+  rw [shan_eq_aggregate, List.map_map]
+  exact (Moves.list_sum_eq_aggregate (fun ys => x * lsum ys * L x + x * shan L ys) (fun y => x * y * L (x * y))
+    (by simp only [shan, lsum]; constructive_ring) (fun y ys => by simp only [shan, lsum]; rw [hL]; constructive_ring) ys).symm
 
 /-- K6, outer log. -/
 theorem outer_shan (L : Moves.Fraction → Moves.Fraction) (hL : ∀ x y, L (x * y) = L x + L y) (xs ys : List Moves.Fraction) :
-    shan L (outer xs ys) = lsum ys * shan L xs + lsum xs * shan L ys := by
-  induction xs with
-  | nil => simp only [outer, shan, lsum]; constructive_ring
-  | cons x xs ih =>
-    simp only [outer, shan, lsum]; rw [shan_append, shan_map L hL, ih]; constructive_ring
+    shan L (outer xs ys) = lsum ys * shan L xs + lsum xs * shan L ys :=
+  (Moves.list_sum_eq_aggregate (fun xs => shan L (outer xs ys)) (fun x => shan L (ys.map fun y => x * y)) rfl
+    (fun x xs => by rw [outer, shan_append]) xs).trans
+    (Moves.list_sum_eq_aggregate (fun xs => lsum ys * shan L xs + lsum xs * shan L ys) _
+      (by simp only [shan, lsum]; constructive_ring) (fun x xs => by simp only [shan, lsum]; rw [shan_map L hL]; constructive_ring) xs).symm
 
 /-! ## 1. Failure chances: the k = −1 rule -/
 

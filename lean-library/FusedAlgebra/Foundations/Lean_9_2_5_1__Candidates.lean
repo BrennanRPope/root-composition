@@ -97,11 +97,8 @@ theorem yield_slope_property_preserved_by_composition (k : R) (S : R → Prop) (
 /-- **halve**: a half step h, with h ∘ h = a, climbs twice as fast as a: 2n half steps are n whole steps. The
     rational form of a fractional climb (slerp), with no roots or logarithms.
     Not an RCL move: the move halve was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `pow_mul`. -/
-theorem halve {k h a : R} (hh : circK k h h = a) : ∀ n, wpow k h (2 * n) = wpow k a n
-  | 0 => rfl
-  | n + 1 => by
-    have : 2 * (n + 1) = 2 * n + 1 + 1 := by constructive_linarith
-    rw [this, wpow, wpow, circK_assoc, halve hh n, hh, wpow]
+theorem halve {k h a : R} (hh : circK k h h = a) : ∀ n, wpow k h (2 * n) = wpow k a n := fun n => by
+  rw [wpow_mul_copies, show wpow k h 2 = a by rw [wpow, wpow, wpow, circK_comm k 0 h, circK_zero, hh]]
 
 end Semiring
 

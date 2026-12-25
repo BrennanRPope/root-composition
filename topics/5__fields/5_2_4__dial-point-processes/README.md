@@ -17,7 +17,7 @@ Finding: the α-determinantal processes (Shirai–Takahashi 2003) are the dial w
 - lean/Lean_5_2_4__DialPointProcesses.lean: 40 theorems, compiles clean, no sorry, standard axioms. See lean/README.md.
 
 ## Findings
-1. Void = dial fold: 1 + k·fold = det(I + kK); −log P(empty) = Σ ℓₖ(μ), so voids look Poisson with mean Σℓₖ(μ). Matches
+1. Void = the eigenvalues' aggregate on dial k: 1 + k·aggregate = det(I + kK); −log P(empty) = Σ ℓₖ(μ), so voids look Poisson with mean Σℓₖ(μ). Matches
    simulation at 7 dial values (whole count law, chi-square). Known formula (Shirai–Takahashi); dial reading ours.
 2. Existence: one mode is a real count iff k ≥ 0, or k = −1/m with μ ≤ m (Shirai–Takahashi; Maunoury 2016 Cor. 7).
    Picture: blue stalks at k = −1/m ending on the wall curve μ = −1/k. Same "wall outside the range of values" rule as

@@ -726,14 +726,11 @@ theorem mainConst_eq_aggregate (n : Nat) : mainConst W n = (CircleOp.chain 0 ((L
     absValue (W.a k) * ((W.termShells k).nearC + (W.termShells k).farC))).aggregate :=
   Moves.running_sum_eq_aggregate (mainConst W) _ rfl (fun _ => rfl) n
 
-theorem mainConst_nonneg : ∀ k, 0 ≤ W.mainConst k
-  | 0 => OrderedFieldFacts.le_refl
-  | k + 1 => by
-    have := mainConst_nonneg k
-    have := OrderedFieldFacts.mul_nonneg (absValue_nonneg (W.a k))
-      (show 0 ≤ (W.termShells k).nearC + (W.termShells k).farC by
-        have := (W.termShells k).nearC_nonneg; have := (W.termShells k).farC_nonneg; constructive_linarith)
-    simp only [mainConst]; constructive_linarith
+theorem mainConst_nonneg : ∀ k, 0 ≤ W.mainConst k := fun k => by
+  rw [eq_rsum W.mainConst _ rfl (fun _ => rfl) k]
+  refine rsum_property (fun a : 𝔽 => 0 ≤ a) OrderedFieldFacts.le_refl (fun _ _ => OrderedFieldFacts.add_nonneg) _ k fun k _ => ?_
+  have := (W.termShells k).nearC_nonneg; have := (W.termShells k).farC_nonneg
+  exact OrderedFieldFacts.mul_nonneg (absValue_nonneg (W.a k)) (by constructive_linarith)
 
 /-- The main sum of areas out to infinity, Σ_{n<k} aₙ · ∫₀^∞ t^(λ+n−1)e^(−xt) dt, over the shells. -/
 def mainToInfinity (k : Nat) : Bracket 𝔽 :=

@@ -198,13 +198,12 @@ def middleShare : Nat → α
   | 0 => 1
   | n + 1 => middleShare n * ((2 * (n : α) + 1) * (2 * (n : α) + 2)⁻¹)
 
-theorem middleShare_pos : ∀ n, (0 : α) < middleShare n
-  | 0 => OrderedFieldFacts.zero_lt_one
-  | n + 1 => by
-    have hn := OrderedFieldFacts.natCast_nonneg (α := α) (a := n)
-    simp only [middleShare]
-    exact OrderedFieldFacts.mul_pos (middleShare_pos n)
-      (OrderedFieldFacts.mul_pos (by constructive_linarith) (OrderedFieldFacts.inv_pos.mpr (by constructive_linarith)))
+theorem middleShare_pos : ∀ n, (0 : α) < middleShare n := fun n => by
+  rw [running_product_eq_prodL (middleShare (α := α)) _ rfl (fun _ => rfl) n]
+  refine Moves.prodL_property (fun a : α => 0 < a) OrderedFieldFacts.zero_lt_one (fun _ _ => OrderedFieldFacts.mul_pos) _ fun y hy => ?_
+  obtain ⟨k, _, rfl⟩ := List.mem_map.mp hy
+  have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k)
+  exact OrderedFieldFacts.mul_pos (by constructive_linarith) (OrderedFieldFacts.inv_pos.mpr (by constructive_linarith))
 
 /-- (2n + 2)·c_{n+1} = (2n + 1)·cₙ. -/
 theorem middleShare_succ_mul (n : Nat) :

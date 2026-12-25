@@ -11,6 +11,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace DataCenterFused
 
@@ -23,15 +24,15 @@ def lifts : List Nat → Nat
   | r :: rs => (r + 1) * lifts rs
 
 /-! ### Lead 1. A power chain's overhead is the circle operation of its stages, in any order. -/
+/-- The run of lifts is the product of its factors (page 0.1). -/
+theorem lifts_eq_prodL (rs : List Nat) : lifts rs = prodL (rs.map fun r => r + 1) :=
+  Moves.list_product_eq_prodL lifts _ rfl (fun _ _ => rfl) rs
+
 theorem foldCirc_lift_nat (rs : List Nat) : foldCirc rs + 1 = lifts rs := by
-  induction rs with
-  | nil => rfl
-  | cons r rs ih => simp only [foldCirc, lifts]; rw [circ_lift', ih]
+  rw [lifts_eq_prodL, Nat.add_comm, foldCirc_lift]; exact congrArg prodL (List.map_congr_left fun r _ => Nat.add_comm 1 r)
 
 theorem lifts_append (xs ys : List Nat) : lifts (xs ++ ys) = lifts xs * lifts ys := by
-  induction xs with
-  | nil => simp [lifts]
-  | cons x xs ih => simp only [List.cons_append, lifts]; rw [ih, Nat.mul_assoc]
+  simp only [lifts_eq_prodL, List.map_append]; exact Moves.prodL_append _ _
 
 /-- Swapping two neighbouring stages never changes the total: blame by position is not physical. -/
 theorem foldCirc_swap (xs ys : List Nat) (a b : Nat) :

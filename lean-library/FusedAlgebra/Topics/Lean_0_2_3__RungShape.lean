@@ -111,9 +111,9 @@ theorem addPow_eq_aggregate (a : Nat) (n : Nat) : addPow a n = (CircleOp.chain 0
 
 /-- Rung 0, count d: the line d·a. -/
 theorem addPow_eq (a d : Nat) : addPow a d = d * a := by
-  induction d with
-  | zero => simp [addPow]
-  | succ n ih => simp only [addPow, ih, Nat.succ_mul]
+  have t := Moves.running_sum_telescopes 1 (addPow a) (fun _ => a) (fun n => n * a) rfl (fun _ => rfl)
+    (fun n => by show 1 * a + n * a = (n + 1) * a; constructive_ring) d
+  simpa only [Nat.one_mul, Nat.zero_mul, Nat.add_zero] using t
 
 /-- Rung 1, count d, edge 1: the d-cube's corners, 2^d (so the circle power is 2^d − 1). -/
 theorem cube_count (d : Nat) : 1 + mpow (1 : Nat) d = 2 ^ d := by

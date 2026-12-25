@@ -237,8 +237,8 @@ On any commutative ring (fields only for the final division), choice-free:
   axiom 1, the formula shown would become the two-dial one; the wording "one operation" stays.
 - **Duplicates, settled Dec 23, 2026**: `foldr_eq_of_perm` and `foldr_append_of_assoc` moved to Base, and `aggregate_perm`,
   `aggregateState_perm`, `foldCirc_perm` and the matching append facts are now their cases.
-- **Duplicates**: the copies of the fold in topic files are bridged to a chain's aggregate (section "Copies of the chain" of
-  `Lean_9_2_5__MovesBridges.lean`). Replacing them with the aggregate itself is the maintainer's decision.
+- **Duplicates, settled Dec 25, 2026**: topic pages no longer define their own copy of the operation run along a list; they
+  read a chain's aggregate (page 9.2.5.9).
   The older pairwise number-plane product (Topics/Lean_0_4_2__NumberPlane.lean, `mre`, `mu`, `norm_mul`; whole
   numbers only and not choice-free) is the two-element case of `mulOnDials`.
 

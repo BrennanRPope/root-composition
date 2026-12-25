@@ -59,14 +59,10 @@ theorem square_pyramid_number_eq_aggregate (n : Nat) : square_pyramid_number n =
   Moves.running_sum_eq_aggregate square_pyramid_number _ rfl (fun _ => rfl) n
 
 /-- Six pyramids fill a d × (d + 1) × (2d + 1) box: 6·(0² + ⋯ + d²) = d(d + 1)(2d + 1). -/
-theorem six_mul_square_pyramid_number : ∀ d : Nat, 6 * square_pyramid_number d = d * (d + 1) * (2 * d + 1)
-  | 0 => rfl
-  | d + 1 => by
-    show 6 * (square_pyramid_number d + (d + 1) * (d + 1)) = (d + 1) * (d + 1 + 1) * (2 * (d + 1) + 1)
-    rw [show 6 * (square_pyramid_number d + (d + 1) * (d + 1))
-        = 6 * square_pyramid_number d + 6 * ((d + 1) * (d + 1)) by constructive_ring,
-      six_mul_square_pyramid_number d]
-    constructive_ring
+theorem six_mul_square_pyramid_number : ∀ d : Nat, 6 * square_pyramid_number d = d * (d + 1) * (2 * d + 1) := fun d => by
+  have t := Moves.running_sum_telescopes 6 square_pyramid_number (fun d => (d + 1) * (d + 1)) (fun d => d * (d + 1) * (2 * d + 1)) rfl
+    (fun _ => rfl) (fun d => by constructive_ring) d
+  simpa only [Nat.zero_mul, Nat.add_zero] using t
 
 /-- **The pyramid stack** T(d): the pyramids of sides 0, 1, …, d − 1 stacked together. -/
 def pyramid_stack : Nat → Nat

@@ -23,6 +23,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace QDial
 open CircleOp
@@ -42,13 +43,9 @@ theorem qnum_zero (q : R) : qnum q 0 = 0 := rfl
 theorem qnum_succ (q : R) (n : Nat) : qnum q (n + 1) = 1 + q * qnum q n := rfl
 
 /-- The q-integer is the circle power of 1 with weight k = q − 1. -/
-theorem qnum_eq_wpow (q : R) (n : Nat) : qnum q n = wpow (q - 1) 1 n := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    rw [qnum_succ, ih]
-    show 1 + q * wpow (q - 1) 1 n = circK (q - 1) (wpow (q - 1) 1 n) 1
-    unfold circK; constructive_ring
+theorem qnum_eq_wpow (q : R) (n : Nat) : qnum q n = wpow (q - 1) 1 n :=
+  (Moves.running_fold_eq_aggregate (qnum q) (fun _ => 1) rfl (fun n => by rw [qnum_succ]; unfold circK; constructive_ring) n).trans
+    (Moves.running_fold_eq_aggregate (wpow (q - 1) 1) _ rfl (fun _ => rfl) n).symm
 
 /-- The lift: 1 + (q − 1)·[n]_q = qⁿ. (So q-counting is circle-operation counting through x ↦ 1 + x.) -/
 theorem qnum_lift (q : R) (n : Nat) : 1 + (q - 1) * qnum q n = q ^ n := by
@@ -58,13 +55,7 @@ theorem qnum_lift (q : R) (n : Nat) : 1 + (q - 1) * qnum q n = q ^ n := by
 /-- q-integers add by the circle operation, weight q − 1: [m+n] = [m] ◯[k] [n]. -/
 theorem qnum_add (q : R) (m n : Nat) :
     qnum q (m + n) = circK (q - 1) (qnum q m) (qnum q n) := by
-  induction n with
-  | zero =>
-    show qnum q m = circK (q - 1) (qnum q m) 0
-    unfold circK; constructive_ring
-  | succ n ih =>
-    rw [← Nat.add_assoc, qnum_succ, ih, qnum_succ]
-    unfold circK; constructive_ring
+  simp only [qnum_eq_wpow]; exact Moves.wpow_add_copies (q - 1) 1 m n
 
 /-- The standard form of the same rule: [m+n] = [m] + qᵐ·[n]. -/
 theorem qnum_add_std (q : R) (m n : Nat) :
@@ -97,9 +88,9 @@ end Ring
 
 /-- q = 1, k = 0: the q-integer is plain counting. -/
 theorem qnum_at_one (n : Nat) : qnum (1 : Int) n = n := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [qnum_succ, ih]; constructive_linarith
+  have t := Moves.running_sum_telescopes 1 (qnum (1 : Int)) (fun _ => 1) (fun n => (n : Int)) rfl
+    (fun n => by rw [qnum_succ]; constructive_ring) (fun n => by rw [Int.natCast_succ]; constructive_ring) n
+  simpa only [Int.one_mul, Int.natCast_zero, Int.add_zero] using t
 
 /-- q = 2, k = 1: [n]₂ = 2ⁿ − 1, the circle power of 1 (and the number of nonzero vectors
     in an n-dimensional space over the two-element field). -/

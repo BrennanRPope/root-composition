@@ -114,32 +114,23 @@ theorem evenSum_eq_aggregate (y : α) (n : Nat) : evenSum y n = (CircleOp.chain 
 theorem pow_two_succ (a : α) (n : Nat) : a ^ (2 * (n + 1)) = a ^ (2 * n) * (a * a) := by
   rw [show 2 * (n + 1) = 2 * n + 1 + 1 by constructive_linarith, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off]; gregory_arith
 
-theorem geoAlt_mul (a : α) : ∀ n, (1 + a * a) * geoAlt a n = 1 - (-1) ^ n * a ^ (2 * n)
-  | 0 => by
-    show (1 + a * a) * 0 = 1 - (-1) ^ 0 * a ^ (2 * 0)
-    rw [Nat.mul_zero, OrderedFieldFacts.pow_zero, OrderedFieldFacts.pow_zero]; constructive_ring
-  | n + 1 => by
-    have ih := geoAlt_mul a n
-    simp only [geoAlt]
-    rw [view_as_power_with_one_factor_split_off, pow_two_succ]
-    gregory_arith
+theorem geoAlt_mul (a : α) : ∀ n, (1 + a * a) * geoAlt a n = 1 - (-1) ^ n * a ^ (2 * n) := fun n => by
+  have t := Moves.running_sum_telescopes (1 + a * a) (geoAlt a) (fun n => (-1) ^ n * a ^ (2 * n)) (fun n => -((-1) ^ n * a ^ (2 * n))) rfl (fun _ => rfl)
+    (fun n => by rw [view_as_power_with_one_factor_split_off, pow_two_succ]; constructive_ring) n
+  rw [Nat.mul_zero, OrderedFieldFacts.pow_zero, OrderedFieldFacts.pow_zero] at t
+  calc _ = (1 + a * a) * geoAlt a n + -(1 * 1) + 1 := by constructive_ring
+    _ = _ := by rw [t]; constructive_ring
 
-theorem evenSum_mul (y : α) : ∀ n, (1 - y * y) * evenSum y n = 1 - y ^ (2 * n)
-  | 0 => by
-    show (1 - y * y) * 0 = 1 - y ^ (2 * 0)
-    rw [Nat.mul_zero, OrderedFieldFacts.pow_zero]; constructive_ring
-  | n + 1 => by
-    have ih := evenSum_mul y n
-    simp only [evenSum]
-    rw [pow_two_succ]
-    gregory_arith
+theorem evenSum_mul (y : α) : ∀ n, (1 - y * y) * evenSum y n = 1 - y ^ (2 * n) := fun n => by
+  have t := Moves.running_sum_telescopes (1 - y * y) (evenSum y) (fun n => y ^ (2 * n)) (fun n => -y ^ (2 * n)) rfl (fun _ => rfl)
+    (fun n => by rw [pow_two_succ]; constructive_ring) n
+  rw [Nat.mul_zero, OrderedFieldFacts.pow_zero] at t
+  calc _ = (1 - y * y) * evenSum y n + -1 + 1 := by constructive_ring
+    _ = _ := by rw [t]; constructive_ring
 
-theorem evenSum_le {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) : ∀ n, evenSum a n ≤ evenSum b n
-  | 0 => OrderedFieldFacts.le_refl
-  | n + 1 => by
-    have ih := evenSum_le ha hab n
-    have := FractionPowers.pow_le_pow_of_le ha hab (2 * n)
-    simp only [evenSum]; gregory_arith
+theorem evenSum_le {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) : ∀ n, evenSum a n ≤ evenSum b n := fun n => by
+  rw [eq_rsum (evenSum a) _ rfl (fun _ => rfl) n, eq_rsum (evenSum b) _ rfl (fun _ => rfl) n]
+  exact rsum_le _ _ n fun k _ => FractionPowers.pow_le_pow_of_le ha hab (2 * k)
 
 /-- The even powers drift apart slowly: (1 − a²)(1 − b²)·(Σ b^(2k) − Σ a^(2k)) ≤ b² − a². -/
 theorem evenSum_gap {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) (n : Nat) :
@@ -588,11 +579,9 @@ theorem expBound_one_le : NumberCurves.expSumCeiling (1 : Moves.Fraction) ≤ 3 
 
 /-! ## One step: the measured angle moves by at most a constant times h² -/
 
-theorem greg_zero : ∀ n, greg (0 : α) n = 0
-  | 0 => rfl
-  | n + 1 => by
-    simp only [greg, greg_zero n, gt]
-    rw [view_as_power_with_one_factor_split_off]; gregory_arith
+theorem greg_zero : ∀ n, greg (0 : α) n = 0 := fun n => by
+  rw [eq_rsum (greg (0 : α)) _ rfl (fun _ => rfl) n, rsum_congr n fun k _ => show (-1) ^ k * gt (0 : α) k = 0 by
+    unfold gt; rw [view_as_power_with_one_factor_split_off, OrderedFieldFacts.div_def]; constructive_ring, rsum_zero]
 
 /-- Gregory's sum at a ≤ 1/5 stays within 1/2 of 0. -/
 theorem greg_small {a : α} (ha : 0 ≤ a) (hb : a ≤ 1 / 5) (n : Nat) : -(1 / 2) ≤ greg a n ∧ greg a n ≤ 1 / 2 := by

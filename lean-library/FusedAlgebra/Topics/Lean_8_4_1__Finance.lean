@@ -55,13 +55,13 @@ def gsum (q : Moves.Fraction) : Nat → Moves.Fraction
 theorem gsum_eq_aggregate (q : Moves.Fraction) (n : Nat) : gsum q n = (CircleOp.chain 0 ((List.range n).map (fun i => q ^ (i + 1)))).aggregate :=
   Moves.running_sum_eq_aggregate (gsum q) _ rfl (fun _ => rfl) n
 
-theorem gordon (q j : Moves.Fraction) (h : q * (1 + j) = 1) : ∀ N, j * gsum q N = 1 - q ^ N
-  | 0 => by simp only [gsum]; constructive_ring
-  | N + 1 => by
-    simp only [gsum]
-    have ih := gordon q j h N
-    rw [OrderedFieldFacts.pow_succ]
-    constructive_arith
+theorem gordon (q j : Moves.Fraction) (h : q * (1 + j) = 1) : ∀ N, j * gsum q N = 1 - q ^ N := fun N => by
+  have t := Moves.running_sum_telescopes j (gsum q) (fun n => q ^ (n + 1)) (fun n => -q ^ n) rfl (fun _ => rfl) (fun n => by
+    calc j * q ^ (n + 1) + -q ^ n = q ^ n * (q * (1 + j)) - q ^ n - q ^ (n + 1) := by rw [OrderedFieldFacts.pow_succ]; constructive_ring
+      _ = _ := by rw [h]; constructive_ring) N
+  rw [OrderedFieldFacts.pow_zero] at t
+  calc _ = j * gsum q N + -1 + 1 := by constructive_ring
+    _ = _ := by rw [t]; constructive_ring
 -- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 -- `pow_nonneg'`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
@@ -145,17 +145,14 @@ theorem average_factors {u v x y d : Moves.Fraction} (hu : 0 < u) (hv : 0 < v) (
   have h3 := power_mean hx0 hy0 n
   constructive_linarith
 
-def mall : List Moves.Fraction → Moves.Fraction
-  | [] => 0
-  | r :: rs => circ r (mall rs)
-
 def growth : List Moves.Fraction → Moves.Fraction
   | [] => 1
   | r :: rs => (1 + r) * growth rs
 
-theorem mall_growth : ∀ rs : List Moves.Fraction, mall rs = growth rs - 1
-  | [] => by simp only [mall, growth]; constructive_ring
-  | r :: rs => by simp only [mall, growth, circ]; rw [mall_growth rs]; constructive_ring
+/-- Returns compounded over a list of periods are the aggregate of their chain on dial 1, and that is the growth minus 1. -/
+theorem mall_growth (rs : List Moves.Fraction) : (chain 1 rs).aggregate = growth rs - 1 := by
+  rw [aggregate_one_eq_foldCirc, Moves.list_product_eq_prodL growth (fun r => 1 + r) rfl (fun _ _ => rfl) rs, ← foldCirc_lift]
+  constructive_ring
 
 theorem gsum_le (q j : Moves.Fraction) (h : q * (1 + j) = 1) (hq : 0 ≤ q) (N : Nat) : j * gsum q N ≤ 1 := by
   rw [gordon q j h N]; have := Moves.Limits.Gamma.X_pow_nonneg hq N; constructive_linarith

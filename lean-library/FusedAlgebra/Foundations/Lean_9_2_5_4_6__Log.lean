@@ -134,20 +134,20 @@ theorem pow_mul_le_one {r : α} (h0 : 0 ≤ r) (h1 : r ≤ 1) : ∀ n : Nat, r ^
         r ^ n * (1 + (n : α) * (1 - r)) - r ^ n * ((1 - r) * (1 - r)) * ((n : α) + 1) := by constructive_ring
     rw [e]; constructive_linarith
 
+/-- The sum is a sum over 0, …, n − 1 (page 0.3.1). -/
+theorem atSum_eq_rsum (z : α) (n : Nat) : atSum z n = CircleOp.E.rsum (atTerm z) n :=
+  CircleOp.E.eq_rsum (atSum z) _ rfl (fun _ => rfl) n
+
 theorem atSum_zero (n : Nat) : atSum (0 : α) n = 0 := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    show atSum (0 : α) n + 2 * 0 * (0 * 0) ^ n * (2 * (n : α) + 1)⁻¹ = 0
-    rw [ih]; constructive_ring
+  rw [atSum_eq_rsum, CircleOp.E.rsum_congr n fun k _ => show atTerm (0 : α) k = 0 by unfold atTerm; constructive_ring, CircleOp.E.rsum_zero]
 
 theorem atTerm_neg (z : α) (k : Nat) : atTerm (-z) k = -atTerm z k := by
   unfold atTerm; rw [show -z * -z = z * z by constructive_ring]; constructive_ring
 
 theorem atSum_neg (z : α) (n : Nat) : atSum (-z) n = -atSum z n := by
-  induction n with
-  | zero => show (0 : α) = -0; constructive_ring
-  | succ n ih => show atSum (-z) n + atTerm (-z) n = -(atSum z n + atTerm z n); rw [ih, atTerm_neg]; constructive_ring
+  rw [atSum_eq_rsum, atSum_eq_rsum,
+    CircleOp.E.map_rsum (fun a : α => -a) (by constructive_ring) (fun a b => by constructive_ring)]
+  exact CircleOp.E.rsum_congr n fun k _ => atTerm_neg z k
 
 theorem size_neg (z : α) : size (-z) = size z := by
   unfold size; split <;> split

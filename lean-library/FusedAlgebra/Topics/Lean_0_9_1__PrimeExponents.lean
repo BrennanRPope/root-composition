@@ -223,11 +223,10 @@ def opn (k a : α) : Nat → α
   | 0 => 0
   | n + 1 => opk k (opn k a n) a
 
-theorem opn_slope (k a : α) : ∀ n : Nat, 1 + k * opn k a n = (1 + k * a) ^ n
-  | 0 => by show 1 + k * 0 = (1 + k * a) ^ 0; rw [pow_zero]; constructive_ring
-  | n + 1 => by
-    have ih := opn_slope k a n
-    simp only [opn, opk]; rw [pow_succ, ← ih]; constructive_ring
+theorem opn_slope (k a : α) : ∀ n : Nat, 1 + k * opn k a n = (1 + k * a) ^ n := by
+  intro n
+  have s := Moves.slope_after_repeated_step (k := k) (h := a) (opn k a) (fun _ => rfl) n
+  rw [s]; simp only [opn]; constructive_ring
 
 /-- Composing a with itself n times multiplies its arrow by n. -/
 theorem opn_arrow (ps : List α) (h : ∀ p ∈ ps, p ≠ 0) (k a : α) (v : Nat → Int)
