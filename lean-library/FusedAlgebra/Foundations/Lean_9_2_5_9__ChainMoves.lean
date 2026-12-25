@@ -277,6 +277,37 @@ theorem list_sum_eq_aggregate {α : Type} (f : List α → R) (g : α → R) (em
     (link : ∀ a l, f (a :: l) = g a + f l) : ∀ l, f l = (chain 0 (l.map g)).aggregate :=
   list_fold_eq_aggregate f g empty fun a l => (link a l).trans (circK_weight_zero _ _).symm
 
+/-! ### Sums over a list of points
+
+The settings of regroup and carry that a sum over points asks for most, each stated once: the same values, two lists run
+together, two values at each point, and a common factor. -/
+
+/-- The same value at every point, the same aggregate. -/
+theorem aggregate_map_congr (k : R) {α : Type} {xs : List α} {f g : α → R} (h : ∀ x ∈ xs, f x = g x) :
+    (chain k (xs.map f)).aggregate = (chain k (xs.map g)).aggregate :=
+  congrArg (fun l => (chain k l).aggregate) (List.map_congr_left h)
+
+/-- **Cut a sum in two**: the regroup setting `Borrowed.aggregate_append` on dial 0. -/
+theorem aggregate_zero_append (l l' : List R) :
+    (chain 0 (l ++ l')).aggregate = (chain 0 l).aggregate + (chain 0 l').aggregate :=
+  (Borrowed.aggregate_append 0 l l').trans (circK_weight_zero _ _)
+
+/-- **Two sums over the same points add point by point**: the regroup setting `LevelSets.aggregate_map_compose` on dial 0. -/
+theorem aggregate_zero_map_add {α : Type} (xs : List α) (f g : α → R) :
+    (chain 0 (xs.map fun x => f x + g x)).aggregate = (chain 0 (xs.map f)).aggregate + (chain 0 (xs.map g)).aggregate := by
+  have c := LevelSets.aggregate_map_compose 0 xs f g
+  simp only [circK_weight_zero] at c; exact c.symm
+
+/-- **A common factor goes through a chain**, and moves the dial: s times the aggregate on dial k is the aggregate of s
+    times each link on the dial k' with k'·s = k. The map setting of carry, with `CircleOp.circK_rescale` as the one step.
+    Settings: dial 0 to dial 0, a common factor comes out of a sum; s = −1 from dial −1 to dial 1, "at least one of" read
+    as the operation on the negatives. -/
+theorem aggregate_map_rescale {k k' s : R} (h : k' * s = k) {α : Type} (xs : List α) (f : α → R) :
+    s * (chain k (xs.map f)).aggregate = (chain k' (xs.map fun x => s * f x)).aggregate := by
+  have c := map_aggregate (k := k) (op' := circK k') (e' := 0) (fun a => s * a) (Semiring.mul_zero s)
+    (fun a b => circK_rescale k k' s a b h) (xs.map f)
+  rw [List.map_map] at c; exact c
+
 end Chain
 
 section Examples

@@ -2891,6 +2891,10 @@ FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.CompositionCompatibleRel
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.LevelSets.aggregate_map_compose	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.LevelSets.aggregate_map_zero	propext
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.LevelSets.aggregate_perm	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.aggregate_map_congr	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.aggregate_map_rescale	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.aggregate_zero_append	propext
+FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.aggregate_zero_map_add	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.list_fold_eq_aggregate	
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.list_sum_eq_aggregate	propext
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.map_aggregate	propext, Quot.sound
@@ -3319,6 +3323,7 @@ FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_step	propext
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_succ_succ	
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_zero_right	
 FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_cons	
+FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_mul_eq_prodL	
 FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_nil	
 FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_one_eq_foldCirc	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_replicate_eq_wpow	propext
@@ -8428,9 +8433,14 @@ FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.wall_list	
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.yor	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.yor_step	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_add	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_append	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_congr	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_const	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_conv	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_eq_aggregate	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_moved	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_of_sum	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_shift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_smul	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_sub	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.Ex_sumL	propext, Quot.sound
@@ -8469,6 +8479,7 @@ FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.evidence_circ	propext, Quot
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.fair_coin_kurt	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.gen_append	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.gen_conv	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.gen_eq_Ex	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.gen_eq_aggregate	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.gen_is_lit_corners	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.gen_neg_one	propext, Quot.sound
@@ -8487,22 +8498,27 @@ FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.kmoment_law	propext, Quot.s
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.kurt_scale	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m1_append	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m1_conv	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m1_eq_Ex	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m1_eq_aggregate	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m1_shift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m2_append	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m2_conv	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m2_eq_Ex	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m2_eq_aggregate	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m2_shift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m3_append	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m3_conv	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m3_eq_Ex	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m3_eq_aggregate	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m3_shift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m4_append	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m4_conv	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m4_eq_Ex	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m4_eq_aggregate	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.m4_shift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.mass_append	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.mass_conv	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.mass_eq_Ex	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.mass_eq_aggregate	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.mass_shift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.mean_add	propext, Quot.sound
@@ -8523,6 +8539,7 @@ FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.scale_m	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.sgn_map	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.skewSq_scale	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.sq_diff_is_xor	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.unionL_eq_aggregate	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_add_overlap	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_corners	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_disjoint	propext, Quot.sound

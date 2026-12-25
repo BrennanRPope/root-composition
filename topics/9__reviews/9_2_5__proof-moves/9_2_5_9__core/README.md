@@ -163,6 +163,27 @@ proves, its name and every proof that calls it are unchanged. The two winding-nu
 [9.2.5.1](../9_2_5_1__borrowed-operations/README.md) and [9.2.5.2](../9_2_5_2__showcase/README.md)) shortened the same way:
 each redid the closed-loop argument by hand, and now each calls it.
 
+## One sum, read many ways
+
+A page often proves the same thing about several sums, each by its own walk along the list. On the statistics page
+([7.2.8](../../../7__pure-math/7_2_8__statistics/README.md)) the total weight, the four moments, the generating function and the chances of an even or an odd count each
+had a walk for "run two lists together", for "move every value" and for "add an independent variable". They are one weighted sum,
+the expectation `Ex` of a function, read at 1, x, x², x³, x⁴ and tˣ. So each fact is proved once for `Ex`, and the readings are
+one-line bridges (`mass_eq_Ex`, `m1_eq_Ex` to `m4_eq_Ex`, `gen_eq_Ex`).
+
+The facts about `Ex` rest in turn on four settings of regroup and carry, kept next to the moves because any sum over a list of
+points asks for them:
+
+| Setting | Says | What it does to the picture |
+|---|---|---|
+| `aggregate_map_congr` | the same value at every point, the same aggregate | the bars are the same height |
+| `aggregate_zero_append` | cut a list in two and the sums add | one row of bars, read in two parts |
+| `aggregate_zero_map_add` | two sums over the same points add point by point | stack one set of bars on the other |
+| `aggregate_map_rescale` | a common factor goes through the chain and moves the dial | every bar stretched by the same factor |
+
+The last is one fact on every dial. On dial 0 it takes a common factor out of a sum. With factor −1, from dial −1 to dial 1, it
+says that the chance of at least one of several events is the operation on the negated chances.
+
 ## Area and volume
 
 [Page 9.2.5.9.1](9_2_5_9_1__area/README.md) builds area from the operation: the cross term of two composed steps is a
@@ -189,6 +210,8 @@ then loses. [Page 9.2.5.9.1.7](9_2_5_9_1__area/9_2_5_9_1_7__steady-curves/README
 - **The weighted average and the alternating sum** run along their own kinds of list (pairs of weights and values; signs
   that flip), and **the affine map of a power** is a two-line induction already. Each could become a chain with a relation of
   its own; none would be shorter today.
+- **A product of negated numbers** (`prodL_neg_sgn` on page 7.2.8) keeps its walk: regroup is stated for the operation on a dial, and plain
+  multiplying is not one of the dials.
 - **Most of an area proof is estimates**, not chain steps. The core gives such a proof its skeleton and shortens little else.
 
 **The recipes read their core move**, checked on the compiled proofs by a warning in the library check

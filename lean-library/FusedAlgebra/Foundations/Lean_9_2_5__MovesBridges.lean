@@ -113,7 +113,7 @@ theorem functionalAnalysis_foldW (k : R) : ∀ l, FunctionalAnalysis.foldW k l =
 theorem measureProbability_lam (k : Moves.Fraction) : ∀ l, MeasureProbability.lam k l = (chain k l).aggregate :=
   eq_aggregate _ rfl fun _ _ => rfl
 /-- Page 7.2.8, the union of a list of chances: dial −1. -/
-theorem statistics_unionL : ∀ l, StatFused.unionL l = (chain (-1) l).aggregate := eq_aggregate _ rfl fun _ _ => rfl
+theorem statistics_unionL : ∀ l, StatFused.unionL l = (chain (-1) l).aggregate := StatFused.unionL_eq_aggregate
 /-- Page 7.2.8. -/
 theorem statistics_foldW (k : Moves.Fraction) : ∀ l, StatFused.foldW k l = (chain k l).aggregate := eq_aggregate _ rfl fun _ _ => rfl
 /-- Page 7.5.1. -/
