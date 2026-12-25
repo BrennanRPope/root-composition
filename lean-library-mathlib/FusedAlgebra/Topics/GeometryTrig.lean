@@ -3,12 +3,13 @@ module
 public import FusedAlgebra.Topics.NumberPlane
 
 /-!
-# Geometry and trigonometry out of mult-add
+# Geometry and trigonometry out of the circle operation
 
 * Geometry: the corner square `a * b` of `(1 + a) * (1 + b)` is Euclid's gnomon (*Elements* II.4).
-  Mult-add of `a` with itself is the L-shaped strip that grows a square (`gnomon`), mult-add three
-  times gives the cube's layers `3, 3, 1` (`cube_layers`), and Galileo's falling-body distances
-  `1, 3, 5, 7, …` are exactly those gnomons (`fall_is_gnomon`, `fallen_square`).
+  The circle operation of `a` with itself is the L-shaped strip that grows a square (`gnomon`), the
+  circle operation three times gives the cube's layers `3, 3, 1` (`cube_layers`), and Galileo's
+  falling-body distances `1, 3, 5, 7, …` are exactly those gnomons (`fall_is_gnomon`,
+  `fallen_square`).
 * Pythagoras: `1 + x * i` is the right triangle with legs `1` and `x`. Multiplying two of them
   adds their angles; the slopes combine by tangent addition (the landscape point `(0, 1)`) and the
   squared hypotenuses multiply (`triangles_compose`). Squaring one gives Euclid's triples
@@ -29,7 +30,7 @@ versions of the addition laws are `Real.cos_add`, `Real.sin_add` and `Real.tan_a
 
 namespace SimpleLaws
 
-open MultAdd Finset
+open CircleOp Finset
 
 /-! ### Geometry -/
 
@@ -40,28 +41,29 @@ variable {R : Type*} [CommSemiring R]
 /-- The rectangle: `(1 + a) * (1 + b)` is the unit square, two strips and the corner square. -/
 theorem rectangle_corner (a b : R) : (1 + a) * (1 + b) = 1 + a + b + a * b := by ring
 
-/-- Euclid II.4, the gnomon: mult-add of `a` with itself is the L-shaped strip `2 * a + a ^ 2`. -/
+/-- Euclid II.4, the gnomon: the circle operation of `a` with itself is the L-shaped strip
+`2 * a + a ^ 2`. -/
 theorem gnomon (a : R) : a ✳ a = 2 * a + a ^ 2 := by
-  simp only [multAdd_def]; ring
+  simp only [circ_def]; ring
 
 /-- Euclid II.4 in full: `(a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2`. This is mathlib's `add_sq`. -/
 theorem euclid_II_4 (a b : R) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := add_sq a b
 
-/-- The cube: mult-add three times gives the layers `3, 3, 1` (with the unit cube,
+/-- The cube: the circle operation three times gives the layers `3, 3, 1` (with the unit cube,
 `1, 3, 3, 1`). -/
 theorem cube_layers (a : R) : a ✳ a ✳ a = 3 * a + 3 * a ^ 2 + a ^ 3 := by
-  simp only [multAdd_def]; ring
+  simp only [circ_def]; ring
 
 /-- The box: three different sides give the corners `a + b + c`, `a * b + b * c + c * a`,
 `a * b * c` (the elementary symmetric functions). -/
 theorem box_corners (a b c : R) :
     a ✳ b ✳ c = a + b + c + (a * b + b * c + c * a) + a * b * c := by
-  simp only [multAdd_def]; ring
+  simp only [circ_def]; ring
 
 /-- Galileo's square-cube law (1638): grow every length by `a`; area grows by `A = a ✳ a` and
 volume by `A ✳ a`, so weight per unit of strength grows by the factor `1 + a`. -/
 theorem square_cube (a : R) : 1 + (a ✳ a ✳ a) = (1 + (a ✳ a)) * (1 + a) :=
-  one_add_multAdd _ _
+  one_add_circ _ _
 
 end CommSemiring
 
@@ -87,9 +89,9 @@ theorem fallen_square (n : ℕ) : fallen n = n ^ 2 := by
   | zero => rfl
   | succ n ih => rw [fallen, sum_range_succ, ← fallen, ih, ← fall_is_gnomon]
 
-/-- The gnomon step is mult-add's lift on `ℕ`: `n ✳ n + 1 = (n + 1) ^ 2`. -/
+/-- The gnomon step is the circle operation's lift on `ℕ`: `n ✳ n + 1 = (n + 1) ^ 2`. -/
 theorem gnomon_lift (n : ℕ) : n ✳ n + 1 = (n + 1) ^ 2 := by
-  rw [multAdd_add_one, sq]
+  rw [circ_add_one, sq]
 
 section CommRing
 

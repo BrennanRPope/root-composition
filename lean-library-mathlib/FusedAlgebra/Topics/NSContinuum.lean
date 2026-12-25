@@ -7,7 +7,7 @@ public import FusedAlgebra.Cube
 
 The exact, algebraic statements behind the "dimension continuum" picture.
 
-1. The dyadic shell is the mult-add cube: doubling a box in `n` dimensions adds
+1. The dyadic shell is the circle operation cube: doubling a box in `n` dimensions adds
    `2 ^ (n * j) * mpow 1 n` new cells (`annulus_cells`), and those cells fall into the cube's
    layers `1, …, n` (`annulus_graded`).
 2. The fan: every scaling threshold is a ray from the pivot `(n, α) = (-2, 0)`; lying on the same
@@ -20,24 +20,24 @@ The exact, algebraic statements behind the "dimension continuum" picture.
 5. Planar flow has an empty stretching corner (`planar_stretching_zero`).
 
 This is the mathlib form of `FusedAlgebra.Topics.NSContinuum`. The corner count
-`mpow 1 n + 1 = 2 ^ n` is `MultAdd.Cube.mpow_one_add_one`, the hand-made sums are `Finset.sum`s,
+`mpow 1 n + 1 = 2 ^ n` is `CircleOp.Cube.mpow_one_add_one`, the hand-made sums are `Finset.sum`s,
 and vortex stretching is `Matrix.mulVec`. Nothing here is about actual Navier–Stokes solutions.
 -/
 
 @[expose] public section
 
-namespace MultAdd.NSContinuum
+namespace CircleOp.NSContinuum
 
-open MultAdd MultAdd.Cube Finset Matrix
+open CircleOp CircleOp.Cube Finset Matrix
 
-/-! ### The dyadic shell is the mult-add cube -/
+/-! ### The dyadic shell is the circle operation cube -/
 
 /-- Doubling the side of an `n`-dimensional box of side `2 ^ j` multiplies its cells by `2 ^ n`. -/
 theorem box_doubles (n j : ℕ) : 2 ^ (n * (j + 1)) = 2 ^ (n * j) * 2 ^ n := by
   rw [mul_add_one, pow_add]
 
-/-- The dyadic annulus is a mult-add power: the new cells added when a box of side `2 ^ j`
-doubles number `2 ^ (n * j) * mpow 1 n`, the old box times the `n`-fold mult-add of `1`. -/
+/-- The dyadic annulus is a circle power: the new cells added when a box of side `2 ^ j`
+doubles number `2 ^ (n * j) * mpow 1 n`, the old box times the `n`-fold circle operation of `1`. -/
 theorem annulus_cells (n j : ℕ) : 2 ^ (n * (j + 1)) - 2 ^ (n * j) = 2 ^ (n * j) * mpow 1 n := by
   rw [box_doubles, ← mpow_one_add_one n, mul_add_one, Nat.add_sub_cancel]
 
@@ -160,4 +160,4 @@ theorem planar_stretching_zero {R : Type*} [CommRing R] (G : Matrix (Fin 3) (Fin
   ext i
   simp [hz]
 
-end MultAdd.NSContinuum
+end CircleOp.NSContinuum

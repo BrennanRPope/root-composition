@@ -10,7 +10,7 @@ change of coordinate near `0`) and global (how many periods the log of the group
 
 ## Main results
 
-* **A. The weight is units.** `weight_is_units`: `l * wAdd (l * k) a b = wAdd k (l * a) (l * b)`.
+* **A. The weight is units.** `weight_is_units`: `l * circK (l * k) a b = circK k (l * a) (l * b)`.
   On a graph (three sites in a row, `path3`) the weight can no longer be scaled away:
   `graph_weight_survives`.
 * **B. The landscape bend.** A projective ruler `x ↦ x / (1 + c * x)` slides `(p, q)` along the
@@ -37,7 +37,7 @@ jet computations stay over `ℚ`.
 
 namespace ShapeDirections
 
-open MultAdd
+open CircleOp
 
 section CommRing
 
@@ -47,12 +47,12 @@ variable {R : Type*} [CommRing R]
 
 /-- Zooming the inputs by `l` and the weight by `1 / l` gives the same law: the weight is
 units. -/
-theorem weight_is_units (k l a b : R) : l * wAdd (l * k) a b = wAdd k (l * a) (l * b) := by
-  unfold wAdd; ring
+theorem weight_is_units (k l a b : R) : l * circK (l * k) a b = circK k (l * a) (l * b) := by
+  unfold circK; ring
 
 /-- The `q` of the `q`-integers (and of the Potts colours) is the weight plus one. -/
-theorem qcount_is_weight (q a b : R) : wAdd (q - 1) a b = a + b + q * a * b - a * b := by
-  unfold wAdd; ring
+theorem qcount_is_weight (q a b : R) : circK (q - 1) a b = a + b + q * a * b - a * b := by
+  unfold circK; ring
 
 /-- Three sites in a row, each site with fugacity `z` and each occupied bond with weight `k`:
 `Z = 1 + 3 * z + (2 * k + 1) * z ^ 2 + k ^ 2 * z ^ 3`. -/
@@ -83,16 +83,16 @@ variable {R : Type*} [CommRing R]
 /-- Cross-multiplied numerator of `F_{p,q} (N a) (N b)` with `N x = x / (1 + c * x)`: it is the
 numerator of `F_{p + 2 * c, ·} a b`. -/
 theorem ruler_num (p c a b : R) :
-    a * (1 + c * b) + b * (1 + c * a) + p * a * b = wAdd (p + 2 * c) a b := by
-  unfold wAdd; ring
+    a * (1 + c * b) + b * (1 + c * a) + p * a * b = circK (p + 2 * c) a b := by
+  unfold circK; ring
 
 /-- Cross-multiplied denominator: `(1 + c * a) * (1 + c * b) - q * a * b` is the denominator of
 `N` applied to `F_{p + 2 * c, q + p * c + c ^ 2} a b`. Together with `ruler_num`:
 `N⁻¹ (F_{p,q} (N a) (N b)) = F_{p + 2 * c, q + p * c + c ^ 2} a b`. -/
 theorem ruler_den (p q c a b : R) :
     (1 + c * a) * (1 + c * b) - q * a * b
-      = (1 - (q + p * c + c ^ 2) * a * b) + c * wAdd (p + 2 * c) a b := by
-  unfold wAdd; ring
+      = (1 - (q + p * c + c ^ 2) * a * b) + c * circK (p + 2 * c) a b := by
+  unfold circK; ring
 
 /-- The ruler keeps the discriminant: `(p + 2 * c) ^ 2 - 4 * (q + p * c + c ^ 2) = p ^ 2 - 4 * q`.
 The ruler's orbits are the parabolas `q = (p ^ 2 - D) / 4`, one for each `D`. -/
@@ -175,8 +175,8 @@ theorem lens_jets_at_minus (s : ℚ) :
   constructor <;> ring
 
 /-- Through third order the rung's discriminant is its height: `r₁ ^ 2 - 4 * r₂ = s`. So rung `s`
-looks, to third order, like the operation with one period `2 * π * i / √s` (rung `1`: mult-add; rung
-`0`: no period; rung `-1`: real period `2 * π`, a circle). -/
+looks, to third order, like the operation with one period `2 * π * i / √s` (rung `1`: the circle
+operation; rung `0`: no period; rung `-1`: real period `2 * π`, a circle). -/
 theorem rung_disc_is_height (s : ℚ) : s ^ 2 - 4 * (s * (s - 1) / 4) = s := by ring
 
 /-- Every point of the landscape plane has rate `1 + p * a + q * a ^ 2` exactly, so `r₃ = 0`
@@ -194,9 +194,9 @@ theorem rung_crossings :
     -(2 * (0 : ℚ) - 1) / 12 = 1 / 12 ∧ -(2 * (1 : ℚ) - 1) / 12 = -1 / 12 := by
   norm_num
 
-/-- Jet-space rank at mult-add, coordinates `(r₁, r₂, r₃)`, scaled by `12`: zoom `(12, 0, 0)`,
-weight `(12, 0, 0)`, bend `(0, 12, 0)`, rung `(12, 3, -1)`. The weight is the zoom (no new
-direction); zoom, bend, rung have determinant `-144 ≠ 0`. -/
+/-- Jet-space rank at the circle operation, coordinates `(r₁, r₂, r₃)`, scaled by `12`: zoom
+`(12, 0, 0)`, weight `(12, 0, 0)`, bend `(0, 12, 0)`, rung `(12, 3, -1)`. The weight is the zoom (no
+new direction); zoom, bend, rung have determinant `-144 ≠ 0`. -/
 theorem jet_rank :
     (!![12, 0, 0; 0, 12, 0; 12, 3, -1] : Matrix (Fin 3) (Fin 3) ℤ).det = -144 ∧
     (!![12, 0, 0; 12, 0, 0; 0, 12, 0] : Matrix (Fin 3) (Fin 3) ℤ).det = 0 := by
@@ -210,18 +210,19 @@ variable {R : Type*} [CommRing R]
 
 /-- Gluing `a ↦ a ✳ (q - 1)` commutes with the operation, for every `q`. -/
 theorem glue_commutes (q a b : R) : a ✳ (q - 1) ✳ b = a ✳ b ✳ (q - 1) :=
-  multAdd_right_comm a (q - 1) b
+  circ_right_comm a (q - 1) b
 
-/-- Two gluings are one gluing by the product: the gluings form the group `q ^ ℤ` (in mult-add
-form). -/
+/-- Two gluings are one gluing by the product: the gluings form the group `q ^ ℤ` (in the circle
+operation form). -/
 theorem glue_twice (q q' a : R) : a ✳ (q - 1) ✳ (q' - 1) = a ✳ (q * q' - 1) := by
-  unfold multAdd; ring
+  unfold circ; ring
 
 /-- The operation descends to the quotient: glued inputs give a glued output, whatever the gluings. So
-the torus `ℂˣ / q ^ ℤ` carries mult-add for every nome, and the nome is invisible near `0`. -/
+the torus `ℂˣ / q ^ ℤ` carries the circle operation for every nome, and the nome is invisible near
+`0`. -/
 theorem glue_descends (x y a b : R) :
     (a ✳ (x - 1)) ✳ (b ✳ (y - 1)) = a ✳ b ✳ (x * y - 1) := by
-  unfold multAdd; ring
+  unfold circ; ring
 
 /-- The 3-division polynomial of `y ^ 2 + a₁ * x * y = x ^ 3 + a₂ * x ^ 2`
 (`a₃ = a₄ = a₆ = 0`): `ψ₃ = 3 * x ^ 4 + b₂ * x ^ 3` with `b₂ = a₁ ^ 2 + 4 * a₂`. -/
@@ -238,15 +239,15 @@ theorem psi3_eq_eval_Ψ₃ (a1 a2 x : R) :
 point other than the start comes back in three steps. -/
 theorem cusp_psi3 (x : R) : psi3 0 0 x = 3 * x ^ 4 := by unfold psi3; ring
 
-/-- Node `y ^ 2 + x * y = x ^ 3` (mult-add): `ψ₃ = x ^ 3 * (3 * x + 1)`. Besides the node
-(`x = 0`) the root `x = -1 / 3`. -/
+/-- Node `y ^ 2 + x * y = x ^ 3` (the circle operation): `ψ₃ = x ^ 3 * (3 * x + 1)`. Besides the
+node (`x = 0`) the root `x = -1 / 3`. -/
 theorem node_psi3 (x : R) : psi3 1 0 x = x ^ 3 * (3 * x + 1) := by unfold psi3; ring
 
 end CommRing
 
 /-- At `x = -1 / 3` the node's equation `y ^ 2 + x * y - x ^ 3 = 0` reads
 `y ^ 2 - y / 3 + 1 / 27 = 0`, whose discriminant `1 / 9 - 4 / 27 = -1 / 27` is not `0`: two
-points. With the start, three: mult-add's three cube roots of `1`. -/
+points. With the start, three: the circle operation's three cube roots of `1`. -/
 theorem node_three_points :
     discrim (1 : ℚ) (-1 / 3) (-(-1 / 3 : ℚ) ^ 3) = -1 / 27 ∧ (-1 / 27 : ℚ) ≠ 0 := by
   norm_num [discrim]
@@ -260,9 +261,9 @@ variable {R : Type*} [CommRing R]
 /-- Two waves with pair weight `A`: `τ = 1 + w₁ + w₂ + A * w₁ * w₂`. -/
 def tau2 (A w1 w2 : R) : R := 1 + w1 + w2 + A * w1 * w2
 
-/-- `tau2` is the lift of the weighted mult-add. -/
-theorem tau2_eq_one_add_wAdd (A w1 w2 : R) : tau2 A w1 w2 = 1 + wAdd A w1 w2 := by
-  unfold tau2 wAdd; ring
+/-- `tau2` is the lift of the weighted circle operation. -/
+theorem tau2_eq_one_add_circK (A w1 w2 : R) : tau2 A w1 w2 = 1 + circK A w1 w2 := by
+  unfold tau2 circK; ring
 
 /-- No separate rescaling of the waves changes the pair weight: if
 `τ_A (l₁ * w₁) (l₂ * w₂) = τ_A' w₁ w₂` for all `w₁`, `w₂`, then `A = A'`. (A single law's weight
@@ -300,15 +301,15 @@ variable {R : Type*} [CommRing R]
 /-! ### F. Whole numbers: the weight keeps its primes -/
 
 theorem pseries_two (k x : R) : wpow k x 2 = 2 * x + k * x ^ 2 := by
-  simp only [wpow, wAdd]; ring
+  simp only [wpow, circK]; ring
 
 theorem pseries_three (k x : R) : wpow k x 3 = 3 * x + 3 * k * x ^ 2 + k ^ 2 * x ^ 3 := by
-  simp only [wpow, wAdd]; ring
+  simp only [wpow, circK]; ring
 
 theorem pseries_five (k x : R) :
     wpow k x 5 = 5 * x + 10 * k * x ^ 2 + 10 * k ^ 2 * x ^ 3 + 5 * k ^ 3 * x ^ 4
       + k ^ 4 * x ^ 5 := by
-  simp only [wpow, wAdd]; ring
+  simp only [wpow, circK]; ring
 
 /-- `2 ∣ k`: the 2-fold power is `2` times a whole number (the operation is additive at `2`). -/
 theorem additive_at_two (m x : R) : wpow (2 * m) x 2 = 2 * (x + m * x ^ 2) := by

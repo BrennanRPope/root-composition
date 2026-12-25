@@ -130,7 +130,7 @@ theorem mwc_c_one (L a : R) (n : Nat) :
 
 /-! ## 4. Copying fidelity -/
 
--- `catch_two` (A mistake survives two checks only if both miss): same statement as `HoloGluing.complement_mul`, kept there (one proof per fact, Dec 17, 2026).
+-- `catch_two` (A mistake survives two checks only if both miss): same statement as `CircleOp.one_sub_circK_neg_one`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem catch_three (c₁ c₂ c₃ : R) :
     1 - circK (-1) (circK (-1) c₁ c₂) c₃ = (1 - c₁) * (1 - c₂) * (1 - c₃) := by

@@ -11,9 +11,9 @@ transition maps that satisfy the cocycle condition.
 * A chart is ordinary `n`-space. Its tesseract `corner` (which switches are on) is the set of
   nonzero coordinates, that is `Function.support` (`corner_eq_true_iff`). Scaling by the torus
   never changes the corner (`corner_scale`), so corners label the torus orbits.
-* The projective line `P1 K` is two charts glued by `x ↦ x⁻¹` (`chart1`, `trans1`). In mult-add
-  coordinates `x = 1 + u` the gluing map is the mult-add inverse (`trans1_one_add`), and the one
-  point it cannot reach, the wall `u = -1`, is the point the other chart sees as infinity.
+* The projective line `P1 K` is two charts glued by `x ↦ x⁻¹` (`chart1`, `trans1`). In the circle
+  operation coordinates `x = 1 + u` the gluing map is the circle inverse (`trans1_one_add`), and the
+  one point it cannot reach, the wall `u = -1`, is the point the other chart sees as infinity.
 * `P¹ × P¹` is four charts, one per quadrant of its fan (`chart2`, `trans2`): each chart is
   injective, together they cover, the transitions invert the coordinates that switch and agree
   on triple overlaps (`trans2_cocycle`).
@@ -37,7 +37,7 @@ but no statement here goes through schemes.
 
 @[expose] public section
 
-namespace MultAdd.Toric
+namespace CircleOp.Toric
 
 open OnePoint
 
@@ -167,10 +167,10 @@ theorem chart1_trans (c d : Bool) (x : K) (h : c ≠ d → x ≠ 0) :
   · simp [trans1]
 
 omit [DecidableEq K] in
-/-- In mult-add coordinates `x = 1 + u` the gluing map of `P¹` is the mult-add inverse. The wall
-`u = -1` is the point the other chart sees as infinity. -/
+/-- In the circle operation coordinates `x = 1 + u` the gluing map of `P¹` is the circle inverse.
+The wall `u = -1` is the point the other chart sees as infinity. -/
 theorem trans1_one_add (u : K) (h : 1 + u ≠ 0) :
-    trans1 false true (1 + u) = 1 + multAddInv u := by
+    trans1 false true (1 + u) = 1 + circInv u := by
   simp [trans1, inv_one_add u h]
 
 /-! ### `P¹ × P¹` from four charts, one per quadrant of the fan -/
@@ -247,4 +247,4 @@ theorem card_P1_prod_P1 [Fintype K] :
   rw [Fintype.card_prod, sq]
   congr 1 <;> exact Fintype.card_option
 
-end MultAdd.Toric
+end CircleOp.Toric

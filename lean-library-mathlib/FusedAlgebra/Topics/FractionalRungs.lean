@@ -7,10 +7,10 @@ public import FusedAlgebra.Rungs
 /-!
 # The corner dial and the rungs below addition
 
-The corner dial `a + b + k * a * b` is the weighted mult-add `MultAdd.wAdd` of
+The corner dial `a + b + k * a * b` is the weighted circle operation `CircleOp.circK` of
 `FusedAlgebra.Basic`; its commutative, associative, identity, lift, rescale and mirror laws are
-proved there (`wAdd_comm`, `wAdd_assoc`, `wAdd_zero`, `one_add_mul_wAdd`, `mul_wAdd`,
-`wAdd_neg_neg`).
+proved there (`circK_comm`, `circK_assoc`, `circK_zero`, `one_add_mul_circK`, `mul_circK`,
+`circK_neg_neg`).
 
 ## Main results
 
@@ -19,10 +19,10 @@ proved there (`wAdd_comm`, `wAdd_assoc`, `wAdd_zero`, `one_add_mul_wAdd`, `mul_w
 * `fuse`: conjugating a binary operation on `ℕ` by `x ↦ x + 1`. Fusing leaves the rungs below
   addition (successor, `max`, `min`) unchanged; addition is the first rung the shift touches
   (`fuse_succ`, `fuse_max`, `fuse_min`, `fuse_add`, `fuse_mul`). Fusing mathlib's
-  `hyperoperation n` is the ladder `MultAdd.rung n` (`fuse_hyperoperation`).
+  `hyperoperation n` is the ladder `CircleOp.rung n` (`fuse_hyperoperation`).
 
 The inclusion-exclusion law at `k = -1` (`dial_or` in the core-Lean original) is
-`MultAdd.wAdd_neg_one`. The identities were stated over `ℤ` in the original and hold in any
+`CircleOp.circK_neg_one`. The identities were stated over `ℤ` in the original and hold in any
 commutative (semi)ring.
 -/
 
@@ -30,14 +30,14 @@ commutative (semi)ring.
 
 namespace FractionalRungs
 
-open MultAdd
+open CircleOp
 
 /-- Three at once: the layers of the cube are weighted `1`, `k`, `k ^ 2` (one factor of `k` per
 dimension). -/
 theorem dial_three {R : Type*} [CommSemiring R] (k a b c : R) :
-    wAdd k (wAdd k a b) c
+    circK k (circK k a b) c
       = a + b + c + k * (a * b + b * c + c * a) + k * k * (a * b * c) := by
-  unfold wAdd; ring
+  unfold circK; ring
 
 /-- KdV: Hirota's weight `1 - A = 4 * k₁ * k₂ / (k₁ + k₂) ^ 2`, stated without division. -/
 theorem kdv_weight {R : Type*} [CommRing R] (k₁ k₂ : R) :
@@ -61,8 +61,8 @@ theorem fuse_min (a b : ℕ) : fuse min a b = min a b := by unfold fuse; lia
 /-- Addition is the first rung the shift touches: fused addition is `sadd`. -/
 theorem fuse_add (a b : ℕ) : fuse (· + ·) a b = a + b + 1 := by unfold fuse; lia
 
-/-- Fused multiplication is mult-add. -/
+/-- Fused multiplication is the circle operation. -/
 theorem fuse_mul (a b : ℕ) : fuse (· * ·) a b = a ✳ b := by
-  rw [fuse, ← multAdd_add_one, Nat.add_sub_cancel]
+  rw [fuse, ← circ_add_one, Nat.add_sub_cancel]
 
 end FractionalRungs

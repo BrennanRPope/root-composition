@@ -3,7 +3,7 @@ module
 public import FusedAlgebra.Basic
 
 /-!
-# Fermat's Last Theorem for exponent 3, and its mult-add form
+# Fermat's Last Theorem for exponent 3, and its circle-operation form
 
 The core-Lean library proved by hand, with Euler's infinite descent in the Eisenstein integers,
 that `x ^ 3 + y ^ 3 = z ^ 3` has no solution in nonzero integers. That is known mathematics and
@@ -18,18 +18,18 @@ own right are kept, on mathlib's structures.
 Corollaries of mathlib's `fermatLastTheoremThree`:
 
 * `Fermat3.flt3`, `Fermat3.flt3_nat`: no solutions in nonzero integers, or naturals.
-* `Fermat3.flt3_multAdd`: for nonzero integers, `(y / x) ^ 3` is never the mult-add cube of
+* `Fermat3.flt3_circ`: for nonzero integers, `(y / x) ^ 3` is never the circle operation cube of
   `z / x - 1`.
 * `Fermat3.no_sol`: `x ^ 3 + y ^ 3 + z ^ 3 = 0` has no primitive nontrivial solution.
 
-The mult-add angle:
+The circle operation angle:
 
 * `Fermat3.mpow_three`: `mpow s 3 = s ^ 3 + 3 * (s + s ^ 2)`, the middle layers of the cube carry
   the factor `3`.
-* `Fermat3.flt3_multAdd_iff`: in a field, `x ^ 3 + y ^ 3 = z ^ 3` iff
+* `Fermat3.flt3_circ_iff`: in a field, `x ^ 3 + y ^ 3 = z ^ 3` iff
   `(y / x) ^ 3 = mpow (z / x - 1) 3`.
-* `Fermat3.mpow_three_mod3`, `Fermat3.sum_mod3`: mult-add cubes and plain cubes agree mod `3`,
-  so every solution has `x + y ≡ z` mod `3`.
+* `Fermat3.mpow_three_mod3`, `Fermat3.sum_mod3`: the circle operation cubes and plain cubes agree
+  mod `3`, so every solution has `x + y ≡ z` mod `3`.
 
 Elementary facts about cubes, proved here: `case1` (the first case, by cubes mod `9`; mathlib
 has it too, but private to its file), `cube_mod9`, `cube_mod9_all`, `cube_ne_two`, `cube_mod2`,
@@ -61,7 +61,7 @@ Coprimality of integers is stated with `IsCoprime` where the original used `Int.
 
 namespace Fermat3
 
-open MultAdd
+open CircleOp
 
 /-! ### The first case: cubes mod 9 -/
 
@@ -80,13 +80,14 @@ theorem case1 (x y z : ℤ) (h : ¬ (3 : ℤ) ∣ x * y * z) : x ^ 3 + y ^ 3 ≠
   have hz := cube_mod9 z fun d ↦ h (d.mul_left (x * y))
   lia
 
-/-- The mult-add cube: `mpow s 3 = s ^ 3 + 3 * (s + s ^ 2)`; the middle layers carry the `3`. -/
+/-- The circle operation cube: `mpow s 3 = s ^ 3 + 3 * (s + s ^ 2)`; the middle layers carry the
+`3`. -/
 theorem mpow_three {R : Type*} [CommRing R] (s : R) : mpow s 3 = s ^ 3 + 3 * (s + s ^ 2) := by
   rw [mpow_eq]; ring
 
-/-- In a field, with `x ≠ 0`: `x ^ 3 + y ^ 3 = z ^ 3` iff `(y / x) ^ 3` is the mult-add cube of
-`z / x - 1`. -/
-theorem flt3_multAdd_iff {K : Type*} [Field K] (x y z : K) (hx : x ≠ 0) :
+/-- In a field, with `x ≠ 0`: `x ^ 3 + y ^ 3 = z ^ 3` iff `(y / x) ^ 3` is the circle operation cube
+of `z / x - 1`. -/
+theorem flt3_circ_iff {K : Type*} [Field K] (x y z : K) (hx : x ≠ 0) :
     x ^ 3 + y ^ 3 = z ^ 3 ↔ (y / x) ^ 3 = mpow (z / x - 1) 3 := by
   rw [mpow_eq, add_sub_cancel, div_pow, div_pow, eq_sub_iff_add_eq, div_add_one (pow_ne_zero 3 hx),
     div_left_inj₀ (pow_ne_zero 3 hx), add_comm]
@@ -103,7 +104,7 @@ theorem sum_mod3 (x y z : ℤ) (h : x ^ 3 + y ^ 3 = z ^ 3) : (3 : ℤ) ∣ x + y
   rw [e]
   exact dvd_sub (dvd_sub (cube_mod3 z) (cube_mod3 x)) (cube_mod3 y)
 
-/-- Mult-add cubes and plain cubes agree mod `3`: `(1 + s) ^ 3 - 1 ≡ s ^ 3 ≡ s`. -/
+/-- The circle operation cubes and plain cubes agree mod `3`: `(1 + s) ^ 3 - 1 ≡ s ^ 3 ≡ s`. -/
 theorem mpow_three_mod3 (s : ℤ) : (3 : ℤ) ∣ mpow s 3 - s := by
   have e : mpow s 3 - s = (s ^ 3 - s) + 3 * (s + s ^ 2) := by rw [mpow_three]; ring
   rw [e]
@@ -485,12 +486,13 @@ theorem flt3_nat (x y z : ℕ) (hx : x ≠ 0) (hy : y ≠ 0) : x ^ 3 + y ^ 3 ≠
   have : 0 < x ^ 3 := by positivity
   lia
 
-/-- In the mult-add picture: for nonzero integers `x`, `y`, `z`, the cube `(y / x) ^ 3` is never
-the mult-add cube of `z / x - 1`. A corollary of mathlib's `fermatLastTheoremThree`. -/
-theorem flt3_multAdd (x y z : ℤ) (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
+/-- In the circle operation picture: for nonzero integers `x`, `y`, `z`, the cube `(y / x) ^ 3` is
+never the circle operation cube of `z / x - 1`. A corollary of mathlib's `fermatLastTheoremThree`.
+-/
+theorem flt3_circ (x y z : ℤ) (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
     ((y : ℚ) / x) ^ 3 ≠ mpow ((z : ℚ) / x - 1) 3 := by
   intro h
-  have := (flt3_multAdd_iff (x : ℚ) y z (mod_cast hx)).2 h
+  have := (flt3_circ_iff (x : ℚ) y z (mod_cast hx)).2 h
   exact flt3 x y z hx hy hz (mod_cast this)
 
 /-- A primitive nontrivial solution of `x ^ 3 + y ^ 3 + z ^ 3 = 0`. -/

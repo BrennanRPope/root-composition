@@ -16,7 +16,7 @@
   about multiplication in K is used, so the counts hold for any set of q coordinates, a field or not.
 
   Known: both counts are textbook projective geometry. Ours: reading "add the point at infinity" as the slope 1 + q. First
-  proved here with Mathlib (`MultAdd.Toric.card_P1_prod_P1`, `MultAdd.Toric.P2.card_plane` in lean-library-mathlib).
+  proved here with Mathlib (`CircleOp.Toric.card_P1_prod_P1`, `CircleOp.Toric.P2.card_plane` in lean-library-mathlib).
 -/
 import FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts
 import FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane

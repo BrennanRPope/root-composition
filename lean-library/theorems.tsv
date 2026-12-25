@@ -2214,8 +2214,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.coeff
 FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.coeff_sub	
 FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.coeff_tail	
 FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.coeff_zero_add	
-FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.coeff_zero_indeterminate_mul_eq	
-FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.coeff_zero_mul	
 FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.coeff_zero_series	
 FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.constant_add_indeterminate_mul_tail	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries	FormalPowerSeries.eq_indeterminate_mul_tail_of_coeff_zero	propext, Quot.sound
@@ -2467,7 +2465,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure	Moves.Layers.aggregate_
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure	Moves.Layers.aggregate_on_dial_eq_sum_of_pieces	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure	Moves.Layers.compose_ofLayerAggregates	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure	Moves.Layers.compose_onDial	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure	Moves.Layers.cutSum_nothing_after	propext
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure	Moves.Layers.entry_layerAggregatesOfSteps_eq_sum_of_pieces	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure	Moves.Layers.entry_of_own_directions_counts_pieces	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9_1_5__FullStructure	Moves.Layers.entry_size	propext, Quot.sound
@@ -3983,7 +3980,6 @@ FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.mul_assoc'	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.norm_conj	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.norm_mul	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.one_div_succ_bounds	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.parity_twice	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_four	
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_on_circle	
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_twice	
@@ -4968,7 +4964,6 @@ FusedAlgebra.Topics.Lean_2_2_4__ShapeDials	ShapeDials.gluing_chi
 FusedAlgebra.Topics.Lean_2_2_4__ShapeDials	ShapeDials.incidences_120cell	
 FusedAlgebra.Topics.Lean_2_2_4__ShapeDials	ShapeDials.mem_all_shapes_iff	propext
 FusedAlgebra.Topics.Lean_2_2_4__ShapeDials	ShapeDials.odds_rescale	propext
-FusedAlgebra.Topics.Lean_2_2_4__ShapeDials	ShapeDials.one_sub_chi_product	propext
 FusedAlgebra.Topics.Lean_2_2_4__ShapeDials	ShapeDials.poly_subset_shape	propext
 FusedAlgebra.Topics.Lean_2_2_4__ShapeDials	ShapeDials.pow_le_pow	
 FusedAlgebra.Topics.Lean_2_2_4__ShapeDials	ShapeDials.shape_two	propext, Quot.sound
@@ -6141,7 +6136,6 @@ FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.pow_mul_R	propext
 FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.sum_is_neg_product	propext
 FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.wall_fixed_mpow	propext
 FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.wall_superattracting	propext
-FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.Ex_append	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.Ex_one	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.Ex_prod	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.Ex_row	propext, Quot.sound

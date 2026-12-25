@@ -3,9 +3,9 @@ module
 public import FusedAlgebra.Cube
 
 /-!
-# `e` from mult-add
+# `e` from the circle operation
 
-Mult-add `1 / n` to itself `n` times and add back the unit corner: that is the staircase
+Compose `1 / n` with itself `n` times and add back the unit corner: that is the staircase
 `stair n = (1 + 1 / n) ^ n`. On the `n`-cube every switch weighs `1 / n`, so the corners with `k`
 switches on weigh `wt n k = n.choose k / n ^ k` in total.
 
@@ -34,15 +34,16 @@ All of this is classical (Bernoulli, Euler, Cauchy). The binomial theorem is `ad
 `n.choose k ≤ n ^ k / k !` is `Nat.choose_le_pow_div`, the two limits are
 `Real.tendsto_one_add_div_pow_exp` and `NormedSpace.expSeries_div_hasSum_exp`, and mathlib already
 has sharper digits of `e` (`Real.exp_one_gt_d9`, `Real.exp_one_lt_d9`). What the file records is
-the reading on the mult-add cube and the elementary route to the bounds. The core-Lean original
-stopped before the limit, because it had no real numbers; the last section adds it from mathlib.
+the reading on the circle operation cube and the elementary route to the bounds. The core-Lean
+original stopped before the limit, because it had no real numbers; the last section adds it from
+mathlib.
 -/
 
 @[expose] public section
 
-namespace MultAdd.E
+namespace CircleOp.E
 
-open MultAdd Finset
+open CircleOp Finset
 open scoped Nat
 
 /-! ### Counting ordered picks -/
@@ -122,7 +123,7 @@ theorem binomial {R : Type*} [CommSemiring R] (n : ℕ) (x : R) :
 
 variable (K : Type*) [Field K]
 
-/-- The staircase: `1 / n` mult-added to itself `n` times, plus the unit corner. -/
+/-- The staircase: `1 / n` composed with itself `n` times, plus the unit corner. -/
 def stair (n : ℕ) : K := (1 + 1 / (n : K)) ^ n
 
 theorem stair_eq_mpow (n : ℕ) : stair K n = mpow (1 / (n : K)) n + 1 := by
@@ -315,4 +316,4 @@ theorem exp_one_bounds : 2.7182818 < Real.exp 1 ∧ Real.exp 1 < 2.7182819 := by
   · exact lt_of_lt_of_le (by norm_num at h ⊢; exact h.1) (s_le_exp_one 10)
   · exact lt_of_le_of_lt (exp_one_le_u 10 (by norm_num)) (by norm_num at h ⊢; exact h.2)
 
-end MultAdd.E
+end CircleOp.E

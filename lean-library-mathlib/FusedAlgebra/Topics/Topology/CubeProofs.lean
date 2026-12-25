@@ -3,26 +3,26 @@ module
 public import FusedAlgebra.Cube
 
 /-!
-# Classical proofs on the mult-add cube: Lucas, the AKS congruence, Fermat
+# Classical proofs on the circle operation cube: Lucas, the AKS congruence, Fermat
 
 The `n`-cube behind `1 + mpow x n = (1 + x) ^ n` has `n.choose k` corners with `k` switches on.
 This file reads four classical facts off those layer counts.
 
-* `MultAdd.Cube.binomial`: `(1 + x) ^ n = ∑ k, n.choose k * x ^ k`, the cube's corner pieces add
+* `CircleOp.Cube.binomial`: `(1 + x) ^ n = ∑ k, n.choose k * x ^ k`, the cube's corner pieces add
   up to the box.
-* `MultAdd.Cube.prime_dvd_middle`: a prime `p` divides every middle layer of the `p`-cube.
-* `MultAdd.Cube.aks_middle`: for `2 ≤ n`, `n` divides every middle layer of the `n`-cube exactly
+* `CircleOp.Cube.prime_dvd_middle`: a prime `p` divides every middle layer of the `p`-cube.
+* `CircleOp.Cube.aks_middle`: for `2 ≤ n`, `n` divides every middle layer of the `n`-cube exactly
   when `n` is prime (the identity behind the AKS primality test).
-* `MultAdd.Cube.lucas_step`, `MultAdd.Cube.lucas`: Lucas's theorem (1878).
-* `MultAdd.Cube.frobenius`, `MultAdd.Cube.mpow_prime_modEq`: `(1 + x) ^ p ≡ 1 + x ^ p` mod `p`,
-  that is, the mult-add `p`-th power is the plain `p`-th power mod `p`.
-* `MultAdd.Cube.fermat`: Fermat's little theorem, `a ^ p ≡ a` mod `p`.
+* `CircleOp.Cube.lucas_step`, `CircleOp.Cube.lucas`: Lucas's theorem (1878).
+* `CircleOp.Cube.frobenius`, `CircleOp.Cube.mpow_prime_modEq`: `(1 + x) ^ p ≡ 1 + x ^ p` mod `p`,
+  that is, the circle `p`-th power is the plain `p`-th power mod `p`.
+* `CircleOp.Cube.fermat`: Fermat's little theorem, `a ^ p ≡ a` mod `p`.
 
 This is the mathlib form of `FusedAlgebra.Topics.Topology.CubeProofs`. All of it is known
 mathematics and almost all of it is already in mathlib, so the statements here are short
 corollaries, kept so the library's names still exist:
 
-* the binomial theorem is `add_pow` (through `MultAdd.Cube.one_add_mpow_eq_sum_choose`);
+* the binomial theorem is `add_pow` (through `CircleOp.Cube.one_add_mpow_eq_sum_choose`);
 * the prime middle is `Nat.Prime.dvd_choose_self`;
 * Lucas's theorem is `Choose.choose_modEq_choose_mod_mul_choose_div` and `Choose.lucas_theorem`;
 * the freshman's dream is `add_pow_char`, and Fermat's little theorem is `ZMod.pow_card`.
@@ -34,7 +34,7 @@ Only the converse half of `aks_middle` is proved here. The core-Lean file built 
 
 @[expose] public section
 
-namespace MultAdd.Cube
+namespace CircleOp.Cube
 
 open Finset
 
@@ -77,7 +77,7 @@ theorem lucas {p : ℕ} (hp : p.Prime) (f n k : ℕ) (hn : n < p ^ f) (hk : k < 
 
 /-- **The AKS identity on the cube.** For `2 ≤ n`: every middle layer of the `n`-cube has a
 multiple of `n` corners exactly when `n` is prime. Equivalently `(1 + x) ^ n ≡ 1 + x ^ n` mod `n`:
-the mult-add `n`-th power is the plain `n`-th power, the identity behind the AKS test. -/
+the circle `n`-th power is the plain `n`-th power, the identity behind the AKS test. -/
 theorem aks_middle (n : ℕ) (hn : 2 ≤ n) :
     (∀ k, 0 < k → k < n → n ∣ n.choose k) ↔ n.Prime := by
   refine ⟨fun hall ↦ ?_, fun hp k hk0 hkn ↦ prime_dvd_middle hp hk0 hkn⟩
@@ -113,7 +113,7 @@ theorem aks_middle (n : ℕ) (hn : 2 ≤ n) :
 
 /-! ### Fermat's little theorem -/
 
-/-- **Mult-add powers are plain powers mod `p`.** `(1 + x) ^ p ≡ 1 + x ^ p`: in the `p`-cube only
+/-- **Circle powers are plain powers mod `p`.** `(1 + x) ^ p ≡ 1 + x ^ p`: in the `p`-cube only
 the two end corners survive mod `p`. This is mathlib's `add_pow_char` in `ZMod p`. -/
 theorem frobenius {p : ℕ} (hp : p.Prime) (x : ℤ) : (1 + x) ^ p ≡ 1 + x ^ p [ZMOD p] := by
   have := Fact.mk hp
@@ -121,8 +121,8 @@ theorem frobenius {p : ℕ} (hp : p.Prime) (x : ℤ) : (1 + x) ^ p ≡ 1 + x ^ p
   push_cast
   rw [add_pow_char, one_pow]
 
-/-- The same in mult-add terms: mod a prime `p`, the mult-add `p`-th power is the plain `p`-th
-power. -/
+/-- The same in the circle operation terms: mod a prime `p`, the circle `p`-th power is the plain
+`p`-th power. -/
 theorem mpow_prime_modEq {p : ℕ} (hp : p.Prime) (x : ℤ) : mpow x p ≡ x ^ p [ZMOD p] := by
   have h := frobenius hp x
   rw [← one_add_mpow] at h
@@ -146,4 +146,4 @@ example : Nat.choose 9 3 = 84 ∧ ¬ 9 ∣ 84 := by decide
 example : Nat.choose 10 4 = 210 ∧
     ∏ i ∈ range 2, (10 / 7 ^ i % 7).choose (4 / 7 ^ i % 7) = 0 ∧ 210 % 7 = 0 := by decide
 
-end MultAdd.Cube
+end CircleOp.Cube

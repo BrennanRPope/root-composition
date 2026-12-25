@@ -12,9 +12,9 @@ sq_diff_is_xor	ported	StatFused.sq_diff_is_xor	any commutative ring
 de_morgan	ported	StatFused.de_morgan	any commutative ring
 de_morgan_and	ported	StatFused.de_morgan_and	any commutative ring
 xor_complement	ported	StatFused.xor_complement	any commutative ring
-unionL	ported	StatFused.unionL	now l.foldr (wAdd (-1)) 0; any commutative ring
+unionL	ported	StatFused.unionL	now l.foldr (circK (-1)) 0; any commutative ring
 union_misses	ported	StatFused.one_sub_unionL	renamed
-union_neg_foldMA	ported	StatFused.unionL_eq_neg_multAddList	renamed
+union_neg_foldMA	ported	StatFused.unionL_eq_neg_foldCirc	renamed
 inclusion_exclusion	ported	StatFused.inclusion_exclusion	with List.sublists', List.prod, List.sum
 groups_map	mathlib	List.sublists'_map	
 incl_excl_two	ported	StatFused.unionL_pair	renamed
@@ -118,7 +118,7 @@ binom_mean_var	ported	StatFused.binom_mean_var
 fair_coin_kurt	ported	StatFused.fair_coin_kurt	any field of characteristic 0; 0 < n written n ≠ 0
 odds	ported	StatFused.odds	any field
 bayes_odds	ported	StatFused.bayes_odds	any field; the unused hypotheses p ≠ 0 and lH ≠ 0 are dropped
-evidence_multAdd	ported	StatFused.evidence_multAdd	any commutative ring
+evidence_multAdd	ported	StatFused.evidence_circ	any commutative ring
 repeated_evidence	ported	StatFused.repeated_evidence	any commutative ring
 complement_is_inverse	ported	StatFused.complement_is_inverse	any field
 complement_cancels	ported	StatFused.complement_cancels	any field

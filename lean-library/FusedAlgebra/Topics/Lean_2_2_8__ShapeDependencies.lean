@@ -63,6 +63,12 @@ theorem turn_num (i k a b : R) :
     circK k (i * a) (i * b) = i * circK (i * k) a b :=
   (circK_rescale (i * k) k i a b (by constructive_ring)).symm
 
+/-- **Turning by i flips the sign of the denominator's dial**: with i·i = −1, 1 − d·(i·a)·(i·b) = 1 − (−d)·a·b. With
+    `turn_num`, reading an operation in units i·a moves its dials from (k, d) to (i·k, −d).
+    Plain words: a quarter turn of both inputs swaps two walls and no wall. On the k = 0 axis thermal tanh addition (two
+    walls) becomes quantum tan addition (a turn), which is the Wick rotation as a change of units by i.
+    Stated over any commutative ring, because no fraction has i·i = −1; `ThermoFused.wick_den_witness` (page 5.2.1) meets
+    the condition with 9 among the whole numbers that wrap round 41. -/
 theorem turn_den (i d a b : R) (hi : i * i = -1) :
     1 - d * (i * a) * (i * b) = 1 - (-d) * a * b := by
   have h : d * (i * a) * (i * b) = (i * i) * (d * a * b) := by constructive_ring

@@ -3,15 +3,16 @@ module
 public import FusedAlgebra.Basic
 
 /-!
-# Finance as mult-add
+# Finance as the circle operation
 
-Compounding is mult-add: two returns `a` and `b` in a row give the return `a ✳ b`, because growth
-factors `1 + a` and `1 + b` multiply. Its inverse `msub a b = (a - b) / (1 + b)` is the real rate.
+Compounding is the circle operation: two returns `a` and `b` in a row give the return `a ✳ b`,
+because growth factors `1 + a` and `1 + b` multiply. Its inverse `msub a b = (a - b) / (1 + b)` is
+the real rate.
 
 ## Main results
 
 * `fisher`: Fisher's rule, `msub nominal inflation ✳ inflation = nominal`.
-* `multAddList_eq_growth`: mult-adding a list of yearly returns gives the total growth minus `1`.
+* `foldCirc_eq_growth`: composing a list of yearly returns gives the total growth minus `1`.
 * `drag`, `drag_le`: volatility drag, `(1 + m + s) * (1 + m - s) = (1 + m) ^ 2 - s ^ 2`.
 * `gordon`: the Gordon growth formula as a finite geometric sum; `gsum_le` and `gsum_pole` are
   the ceiling for `j > 0` and the pole at growth rate equal to discount rate.
@@ -20,27 +21,28 @@ factors `1 + a` and `1 + b` multiply. Its inverse `msub a b = (a - b) / (1 + b)`
 * `lowest_rate_wins`: the averaged factor is at least half the factor of the lowest rate.
 
 All of this is known mathematics (the Fisher equation, the Gordon model, the AM-HM and power
-mean inequalities); what the file records is that each one is a statement about mult-add. The
-core-Lean original worked over `ℚ`; here everything holds in any linearly ordered field.
+mean inequalities); what the file records is that each one is a statement about the circle
+operation. The core-Lean original worked over `ℚ`; here everything holds in any linearly ordered
+field.
 -/
 
 @[expose] public section
 
-namespace FinanceMultAdd
+namespace FinanceCircle
 
-open MultAdd Finset
+open CircleOp Finset
 
 variable {K : Type*} [Field K]
 
-/-- Fisher's rule: the real rate mult-added to inflation is the nominal rate. -/
-theorem fisher (a b : K) (h : 1 + b ≠ 0) : msub a b ✳ b = a := msub_multAdd a b h
+/-- Fisher's rule: the real rate composed with inflation is the nominal rate. -/
+theorem fisher (a b : K) (h : 1 + b ≠ 0) : msub a b ✳ b = a := msub_circ a b h
 
 /-- Up `s` then down `s` around a mean `m`: the `s × s` square is cut out of the corner. -/
 theorem drag (m s : K) : (1 + m + s) * (1 + m - s) = (1 + m) ^ 2 - s ^ 2 := by ring
 
-/-- Mult-adding a list of yearly returns gives the total growth minus `1`. -/
-theorem multAddList_eq_growth (rs : List K) : multAddList rs = (rs.map (1 + ·)).prod - 1 :=
-  eq_sub_of_add_eq' (one_add_multAddList rs)
+/-- Composing a list of yearly returns gives the total growth minus `1`. -/
+theorem foldCirc_eq_growth (rs : List K) : foldCirc rs = (rs.map (1 + ·)).prod - 1 :=
+  eq_sub_of_add_eq' (one_add_foldCirc rs)
 
 /-- The `N`-year price of a unit dividend with discount-over-growth factor `q`:
 `q + q ^ 2 + ⋯ + q ^ N`. -/
@@ -120,4 +122,4 @@ theorem lowest_rate_wins {x y : K} (hy : 0 ≤ y) (hxy : y ≤ x) (n : ℕ) :
   have h₂ := pow_le_pow_left₀ hy hxy n
   constructor <;> linarith
 
-end FinanceMultAdd
+end FinanceCircle

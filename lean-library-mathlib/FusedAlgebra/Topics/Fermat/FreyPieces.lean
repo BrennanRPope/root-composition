@@ -26,10 +26,11 @@ This is the mathlib form of `FusedAlgebra.Topics.Fermat.FreyPieces`. The origina
    its 2-torsion (`frey_two_torsion`), the model `Y² + XY = X³ + a₂X² + a₄X` (`freyModel`,
    `frey_minimal_model`, `variableChange_freyCurve`), the invariants `c₄ = A² + AB + B²` and
    `256Δ = (ABC)²` (`frey_c4`, `frey_disc`), semistability (`frey_semistable`, `frey_at_two`),
-   reduction to the node whose chord law is mult-add (`freyModel_map_zmod`,
-   `node_chord_multAdd`), and the fact that every odd prime's exact exponent in `Δ` is a multiple
+   reduction to the node whose chord law is the circle operation (`freyModel_map_zmod`,
+   `node_chord_circ`), and the fact that every odd prime's exact exponent in `Δ` is a multiple
    of `p` (`frey_disc_valuation`).
-4. Mult-add restatement (`flt_multAdd`): `x ^ n + y ^ n = z ^ n ↔ (y / x) ^ n = mpow (z / x - 1) n`.
+4. The circle operation restatement (`flt_circ`):
+   `x ^ n + y ^ n = z ^ n ↔ (y / x) ^ n = mpow (z / x - 1) n`.
 5. Level 2: the counts `μ = 3`, `ν₂ = 1`, `ν₃ = 0`, `ν∞ = 2` for `Γ₀(2)` (`level2_counts`),
    which put the genus of `X₀(2)` at `0` *through the genus formula, which is cited as a
    hypothesis and not proved* (`genus_X0_2`).
@@ -39,7 +40,7 @@ This is the mathlib form of `FusedAlgebra.Topics.Fermat.FreyPieces`. The origina
 
 namespace FreyPieces
 
-open MultAdd EllipticLead
+open CircleOp EllipticLead
 
 /-! ### 1. Exponent reduction -/
 
@@ -340,7 +341,7 @@ theorem frey_at_two {A B C a₂ a₄ : ℤ} (hC : A + B = C) (hA : A % 2 = 1) (h
     rw [e] at hD
     exact ⟨(A * m * C) ^ 2, by lia⟩
 
-/-! ### Node shape and the mult-add chord law -/
+/-! ### Node shape and the circle operation chord law -/
 
 /-- For an odd prime `q` dividing `A`, `q` divides `a₄`. -/
 theorem frey_a4_mod_q {A B a₄ : ℤ} (h4 : 16 * a₄ = -(A * B)) {q : ℕ} (hq : q.Prime)
@@ -399,8 +400,8 @@ theorem node_point (m₁ m₂ t : R) :
 end Chord
 
 /-- Three points of the node are collinear exactly when `s₁ ✳ s₂ ✳ s₃ = 0`, where
-`sᵢ = (m₂ - m₁) / (tᵢ - m₂)`: the chord law of the node is mult-add. -/
-theorem node_chord_multAdd {K : Type*} [Field K] (m₁ m₂ t₁ t₂ t₃ : K) (hm : m₁ ≠ m₂)
+`sᵢ = (m₂ - m₁) / (tᵢ - m₂)`: the chord law of the node is the circle operation. -/
+theorem node_chord_circ {K : Type*} [Field K] (m₁ m₂ t₁ t₂ t₃ : K) (hm : m₁ ≠ m₂)
     (h12 : t₁ ≠ t₂) (h23 : t₂ ≠ t₃) (h31 : t₃ ≠ t₁) (h1 : t₁ ≠ m₂) (h2 : t₂ ≠ m₂)
     (h3 : t₃ ≠ m₂) :
     chordDet (nodeX m₁ m₂ t₁) (t₁ * nodeX m₁ m₂ t₁) (nodeX m₁ m₂ t₂)
@@ -415,7 +416,7 @@ theorem node_chord_multAdd {K : Type*} [Field K] (m₁ m₂ t₁ t₂ t₃ : K) 
   have hd : m₂ - m₁ ≠ 0 := sub_ne_zero.2 hm.symm
   have hlift : (1 + ((m₂ - m₁) / (t₁ - m₂) ✳ (m₂ - m₁) / (t₂ - m₂) ✳ (m₂ - m₁) / (t₃ - m₂))) *
       ((t₁ - m₂) * (t₂ - m₂) * (t₃ - m₂)) = (t₁ - m₁) * (t₂ - m₁) * (t₃ - m₁) := by
-    rw [one_add_multAdd, one_add_multAdd]; field_simp; ring
+    rw [one_add_circ, one_add_circ]; field_simp; ring
   have key := node_chord_identity m₁ m₂ t₁ t₂ t₃
   rw [← hlift, add_mul, one_mul, add_sub_cancel_left, ← mul_assoc] at key
   constructor <;> intro h
@@ -461,11 +462,11 @@ theorem frey_disc_valuation {a b c Δ : ℤ} {p : ℕ} (hΔ : 256 * Δ = (a ^ p 
   exact exact_exponent_pth_power p hq (pow_ne_zero 2 (Int.natAbs_ne_zero.2 habc)) ((tr e).1 he)
     fun h ↦ he1 ((tr (e + 1)).2 h)
 
-/-! ### 4. Mult-add restatement -/
+/-! ### 4. The circle operation restatement -/
 
 /-- `x ^ n + y ^ n = z ^ n` exactly when `(y / x) ^ n = mpow (z / x - 1) n`: an `n`-th power equals
-a mult-add `n`-th power. -/
-theorem flt_multAdd {K : Type*} [Field K] (x y z : K) (hx : x ≠ 0) (n : ℕ) :
+a circle `n`-th power. -/
+theorem flt_circ {K : Type*} [Field K] (x y z : K) (hx : x ≠ 0) (n : ℕ) :
     x ^ n + y ^ n = z ^ n ↔ (y / x) ^ n = mpow (z / x - 1) n := by
   have hxn : x ^ n ≠ 0 := pow_ne_zero n hx
   rw [mpow_eq, add_sub_cancel, div_pow, div_pow, eq_sub_iff_add_eq', ← div_self hxn, ← add_div,

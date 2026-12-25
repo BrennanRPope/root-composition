@@ -345,14 +345,14 @@ theorem eq_indeterminate_mul_tail_of_coeff_zero {f : FormalPowerSeries R} (h : f
   | zero => exact OrderedFieldFacts.zero_add _
   | succ n => rw [coeff_constant_succ]; exact OrderedFieldFacts.zero_add _
 
-theorem coeff_zero_indeterminate_mul_eq (f : FormalPowerSeries R) : (indeterminate * f).coeff 0 = 0 :=
-  coeff_indeterminate_mul_zero f
+-- `coeff_zero_indeterminate_mul_eq`: same statement as `coeff_indeterminate_mul_zero` above, kept there (one proof per fact, Dec 25, 2026).
 
 /-! ## 7. Setting q = 0 -/
 
-/-- Setting q = 0 keeps the constant term: it respects sums and products. Mathlib: `PowerSeries.constantCoeff`. -/
+/-- Setting q = 0 keeps the constant term: it respects sums (and products, `coeff_mul_zero`). Mathlib: `PowerSeries.constantCoeff`. -/
 theorem coeff_zero_add (f g : FormalPowerSeries R) : (f + g).coeff 0 = f.coeff 0 + g.coeff 0 := rfl
-theorem coeff_zero_mul (f g : FormalPowerSeries R) : (f * g).coeff 0 = f.coeff 0 * g.coeff 0 := coeff_mul_zero f g
+-- `coeff_zero_mul` (setting q = 0 respects products): same statement as `coeff_mul_zero` above, kept there
+-- (one proof per fact, Dec 25, 2026).
 
 /-- A whole number times a series scales every coefficient: (m·f)ₙ = m·fₙ. -/
 theorem coeff_ofNat_mul (m : Nat) (f : FormalPowerSeries R) (n : Nat) :

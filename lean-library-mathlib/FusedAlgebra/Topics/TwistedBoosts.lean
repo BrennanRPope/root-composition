@@ -42,7 +42,7 @@ dial `q`. Every original statement is the special case of rational coordinates.
 
 namespace TwistedBoosts
 
-open MultAdd ThermoFused Relativity Matrix Complex ComplexConjugate
+open CircleOp ThermoFused Relativity Matrix Complex ComplexConjugate
 
 /-! ### The corner splits into a dot part and a cross part -/
 
@@ -307,13 +307,13 @@ theorem under_light_2d (u v : ℂ) (hu : normSq u < 1) (hv : normSq v < 1) :
 theorem sphere_no_wall (u : ℂ) : 1 ≤ sdet 1 1 u := by
   simpa [sdet] using normSq_nonneg u
 
-/-! ### Half a kick, and the tie to mult-add -/
+/-! ### Half a kick, and the tie to the circle operation -/
 
 /-- The half-velocity `t` composed with itself gives the velocity `2 * t / (1 + t ^ 2)`. -/
 theorem half_kick {K : Type*} [Field K] (t : K) : vel t t = 2 * t / (1 + t * t) := by
   rw [vel, two_mul]
 
-/-- On the mult-add ruler, the velocity is the half-velocity mult-added to itself: the
+/-- On the circle operation ruler, the velocity is the half-velocity composed with itself: the
 half-velocity is half a kick. -/
 theorem half_kick_ruler {K : Type*} [Field K] (t : K) (h : 1 - t ≠ 0) (h2 : 1 + t * t ≠ 0) :
     dop (vel t t) = dop t ✳ dop t :=

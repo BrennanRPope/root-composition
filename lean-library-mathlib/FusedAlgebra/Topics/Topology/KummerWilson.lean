@@ -3,28 +3,28 @@ module
 public import FusedAlgebra.Topics.Topology.CubeProofs
 
 /-!
-# Kummer and Wilson on the mult-add cube
+# Kummer and Wilson on the circle operation cube
 
 Two more classical facts read off the layer counts `n.choose k` of the cube.
 
 ## Kummer: carries
 
-* `MultAdd.Cube.carries p a b c`: the number of carries when `a` and `b` are added in base `p`,
+* `CircleOp.Cube.carries p a b c`: the number of carries when `a` and `b` are added in base `p`,
   starting with carry `c`.
-* `MultAdd.Cube.sub_one_mul_carries_add_sum_digits`: every carry turns `p` units of digit sum
+* `CircleOp.Cube.sub_one_mul_carries_add_sum_digits`: every carry turns `p` units of digit sum
   into `1`, `(p - 1) * carries + s(a + b + c) = s(a) + s(b) + c` (any base `p ≥ 2`).
-* `MultAdd.Cube.sum_digits_succ`: adding `1` trades each trailing digit `p - 1` for a carry.
-* `MultAdd.Cube.sub_one_mul_multiplicity_choose_add_sum_digits`:
+* `CircleOp.Cube.sum_digits_succ`: adding `1` trades each trailing digit `p - 1` for a carry.
+* `CircleOp.Cube.sub_one_mul_multiplicity_choose_add_sum_digits`:
   `(p - 1) * v_p ((j + k).choose k) + s(j + k) = s(j) + s(k)`.
-* `MultAdd.Cube.kummer`: the exact power of a prime `p` dividing `(j + k).choose k` is the number
+* `CircleOp.Cube.kummer`: the exact power of a prime `p` dividing `(j + k).choose k` is the number
   of carries when `j` and `k` are added in base `p` (Kummer 1852).
 
 ## Wilson: inclusion–exclusion on the cube
 
-* `MultAdd.Cube.signedSum n f`: the signed corner sum `∑ k, (-1) ^ k * n.choose k * f k`.
-* `MultAdd.Cube.signedSum_pow`: `∑ k, (-1) ^ k * n.choose k * (c - k) ^ m` is `n !` for `m = n`
+* `CircleOp.Cube.signedSum n f`: the signed corner sum `∑ k, (-1) ^ k * n.choose k * f k`.
+* `CircleOp.Cube.signedSum_pow`: `∑ k, (-1) ^ k * n.choose k * (c - k) ^ m` is `n !` for `m = n`
   and `0` for `m < n`.
-* `MultAdd.Cube.wilson`, `MultAdd.Cube.wilson_iff`: `(p - 1)! ≡ -1` mod `p` for a prime `p`
+* `CircleOp.Cube.wilson`, `CircleOp.Cube.wilson_iff`: `(p - 1)! ≡ -1` mod `p` for a prime `p`
   (Lagrange 1771), and for `2 ≤ n` the congruence holds exactly when `n` is prime.
 
 This is the mathlib form of `FusedAlgebra.Topics.Topology.KummerWilson`. Everything here is known
@@ -44,7 +44,7 @@ it is proved here in every base `p ≥ 2`.
 
 @[expose] public section
 
-namespace MultAdd.Cube
+namespace CircleOp.Cube
 
 open Finset Nat fwdDiff
 
@@ -325,4 +325,4 @@ example : carries 3 5 4 0 = 2 ∧ Nat.choose 9 4 = 126 ∧ multiplicity 3 126 = 
   refine ⟨?_, by decide, multiplicity_eq_of_dvd_of_not_dvd (by decide) (by decide)⟩
   simp [carries]
 
-end MultAdd.Cube
+end CircleOp.Cube

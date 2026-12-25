@@ -13,12 +13,12 @@ moves at unit speed, so the integral is the time to reach the end. This file hol
 algebraic and discrete forms of that picture; no integral or limit is taken.
 
 1. The Riccati climb `y' = (1 + y) ^ 2`: its solution `ric t = t / (1 - t)` obeys the exact
-   difference law `ric_step`, `ric_step_multAdd`, and passes every height before `t = 1`
+   difference law `ric_step`, `ric_step_circ`, and passes every height before `t = 1`
    (`ric_near_one`).
 2. The discrete climb with that law hits the wall: its clock `(1 + y)⁻¹` falls by exactly `h` per
    step (`riccati_clock`), so it cannot take `m` steps when the clock starts at `m • h`
    (`riccati_hits_wall`). The rung-1 climb `y ↦ y ✳ h` never does (`rung1_never_wall`). Through
-   the mult-add inverse the blow-up is a walk at constant speed into the wall `-1`
+   the circle inverse the blow-up is a walk at constant speed into the wall `-1`
    (`mirror_step`).
 3. Non-uniqueness: the trapezoid scheme of `x' = 2 * √x` has a whole fan of solutions out of `0`
    (`fan_step`, `fan_distinct`); the same scheme for the Lipschitz `x' = x` has only the zero
@@ -40,9 +40,9 @@ hand-made cast `nr` is `Nat.cast`, and "shrinking from index `1` on" is `Antiton
 
 @[expose] public section
 
-namespace MultAdd.OsgoodInverse
+namespace CircleOp.OsgoodInverse
 
-open MultAdd Finset
+open CircleOp Finset
 
 /-! ### The Riccati climb `y' = (1 + y) ^ 2` and the wall it hits -/
 
@@ -64,10 +64,10 @@ theorem ric_step (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
     ric (t + h) - ric t = h * (1 + ric t) * (1 + ric (t + h)) := by
   rw [one_add_ric _ h1, one_add_ric _ h2, ric, ric]; field_simp; ring
 
-/-- The same law in mult-add: the step is `h` times the lift of `y t ✳ y (t + h)`. -/
-theorem ric_step_multAdd (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
+/-- The same law in the circle operation: the step is `h` times the lift of `y t ✳ y (t + h)`. -/
+theorem ric_step_circ (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
     ric (t + h) - ric t = h * (1 + (ric t ✳ ric (t + h))) := by
-  rw [ric_step t h h1 h2, one_add_multAdd, mul_assoc]
+  rw [ric_step t h h1 h2, one_add_circ, mul_assoc]
 
 /-- Read in the clock coordinate, the climb is uniform: one step of the operation lowers `(1 + y)⁻¹` by
 exactly `h`. -/
@@ -101,11 +101,11 @@ theorem riccati_hits_wall (y : ℕ → K) (h : K) (m : ℕ)
   rw [hstart, sub_self] at hc
   exact hne m le_rfl (inv_eq_zero.1 hc)
 
-/-- The mirror: through the mult-add inverse `v = -u / (1 + u)`, a Riccati step is a step of
+/-- The mirror: through the circle inverse `v = -u / (1 + u)`, a Riccati step is a step of
 exactly `-h`. The climb to infinity is a walk at constant speed into the wall `-1` (which the
-mirrored walk reaches exactly when the climb blows up, by `MultAdd.inv_one_add`). -/
+mirrored walk reaches exactly when the climb blows up, by `CircleOp.inv_one_add`). -/
 theorem mirror_step (a b h : K) (ha : 1 + a ≠ 0) (hb : 1 + b ≠ 0)
-    (hs : b - a = h * (1 + a) * (1 + b)) : multAddInv b - multAddInv a = -h := by
+    (hs : b - a = h * (1 + a) * (1 + b)) : circInv b - circInv a = -h := by
   have hc := riccati_clock_step a b h ha hb hs
   rw [inv_one_add b hb, inv_one_add a ha] at hc
   linear_combination hc
@@ -137,7 +137,7 @@ theorem rung1_lift (y : ℕ → R) (h : R) (hs : ∀ n, y (n + 1) = y n ✳ h) (
     1 + y n = (1 + y 0) * (1 + h) ^ n := by
   induction n with
   | zero => simp
-  | succ n ih => rw [hs n, one_add_multAdd, ih, pow_succ, mul_assoc]
+  | succ n ih => rw [hs n, one_add_circ, ih, pow_succ, mul_assoc]
 
 /-- In an ordered semiring the rung-1 climb stays on the safe side of the wall forever. -/
 theorem rung1_never_wall [PartialOrder R] [IsStrictOrderedRing R] (y : ℕ → R) (h : R)
@@ -212,8 +212,8 @@ for `f = (1 + s) * g` is the test for `g ∘ E`, one rung down. The discrete for
 condensation: sample at the points `1 + mpow 1 j = 2 ^ j`, and weight each sample by the block
 length `2 ^ j` (the lift factor). -/
 
-/-- The blocks are the mult-add lattice: the `j`-th block starts at `2 ^ j = mpow 1 j + 1`, the
-lift of the `j`-fold mult-add of `1`. -/
+/-- The blocks are the circle operation lattice: the `j`-th block starts at `2 ^ j = mpow 1 j + 1`,
+the lift of the `j`-fold circle operation of `1`. -/
 theorem block_start (j : ℕ) : 2 ^ j = mpow 1 j + 1 :=
   (Cube.mpow_one_add_one j).symm
 
@@ -395,4 +395,4 @@ theorem rad_out (x y : R) : x * rad1 x y + y * rad2 x y = (x ^ 2 + y ^ 2) ^ 2 :=
 
 end Direction
 
-end MultAdd.OsgoodInverse
+end CircleOp.OsgoodInverse

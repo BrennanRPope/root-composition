@@ -24,7 +24,7 @@ First audited on Nov 25, 2026, when everything was put on main; last updated Nov
 ## Not checked yet
 
 - **Proof complexity's `Measure.lean` and `Tree.lean`** aren't built, because compiling them writes `yard.jsonl` and `tree.tsv`. They only measure; the proofs they measure are built.
-- **The port still uses the pre-1.0 names** (`MultAdd`, `multAdd`, `wAdd`) where the core library now says `CircleOp`, `circ` and `circK`. The port builds and its name tables are checked against the library as it was when ported (`lean-library-mathlib/tools/original-theorems.tsv`). Renaming the port is a separate job.
+- **The port's names against the library as it is today.** The port's name tables are checked against the library as it was when ported (`lean-library-mathlib/tools/original-theorems.tsv`). Since Dec 25, 2026 the port uses the core library's names for the circle operation (`CircleOp`, `circ`, `circK`; `lean-library-mathlib/RENAMES.md`), but nothing checks that a later rename in the core library reaches the port.
 - **Mathlib's declaration linter** (`lake exe runLinter FusedAlgebra`) passed when the port was written but isn't run in CI.
 - **Scripts left out on purpose:** `topics/9__reviews/9_2_1__proof-engine/film.py` (needs a trace file from a Lean run) and every `figures.py`, `page.py` and `build.py` (they redraw pictures and pages, so there is nothing to compare).
 - **Folders with results but no check script:**

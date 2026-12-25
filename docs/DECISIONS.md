@@ -163,8 +163,11 @@ within each group last. Changes to the axioms and core results have their own lo
   repeats are on a list that only shrinks ([LINTERS.md](LINTERS.md)). Reason: repeats were being found and cleared by hand,
   and nothing stopped new ones from coming in.
 - **Checks: only framework checks run on every push** (Nov 29, 2026); research and slow checks run by hand
-  ([CI-COVERAGE.md](CI-COVERAGE.md)). Run `python3 tools/precheck.py` before every push to main (Dec 16, 2026), since CI
-  only sees a push once it has landed.
+  ([CI-COVERAGE.md](CI-COVERAGE.md)). Run `python3 tools/precheck.py` before opening or updating a pull request (Dec 16, 2026;
+  reworded Dec 25). Reason: it finds a forgotten generated file in seconds, and CI takes much longer to say the same.
+- **Every change goes through a reviewed pull request** (Dec 25, 2026). CI and a review by Claude Fable both pass before
+  the maintainer merges ([REVIEW.md](REVIEW.md)). Reason: work arrives from many places at once, and a second reader who
+  hasn't seen the author's reasoning catches sentences that say more than their proof.
 - **Releases** (Dec 15, 2026). Axiom changes go to main when ready, with no version change. A new version is released
   only for a result worth announcing, and only by the maintainer; each version should stand on its own as finished
   work, with open leads marked as future work.

@@ -3,30 +3,30 @@ module
 public import FusedAlgebra.Basic
 
 /-!
-# π from mult-add
+# π from the circle operation
 
-Mult-add over the Gaussian integers. The turning law is slope addition
+The circle operation over the Gaussian integers. The turning law is slope addition
 `x ⊕ y = (x + y) / (1 - x * y)`; keeping a slope as a pair `(num, den)`, the lens
-`x ↦ den + i * num` turns slope addition into Gaussian multiplication, so into mult-add after the
-lift. Every real slope lands on the circle of radius `1` around the wall `-1`; that circle meets
-the real line in the two points `0` (the identity) and `-2` (the parity point, slope `∞`), and π
-is how far the turning flow runs from one to the other.
+`x ↦ den + i * num` turns slope addition into Gaussian multiplication, so into the circle operation
+after the lift. Every real slope lands on the circle of radius `1` around the wall `-1`; that circle
+meets the real line in the two points `0` (the identity) and `-2` (the parity point, slope `∞`), and
+π is how far the turning flow runs from one to the other.
 
 This is the mathlib form of `FusedAlgebra.Topics.Pi`. The hand-made Gaussian integers of the
-original are mathlib's `GaussianInt` (`ℤ[i] = Zsqrtd (-1)`), Gaussian mult-add is `MultAdd.multAdd`
-on that ring, and its laws (lift, commutativity, associativity, identity, multiplicativity of the
-norm) are the general ones of `FusedAlgebra.Basic` and `Zsqrtd`.
+original are mathlib's `GaussianInt` (`ℤ[i] = Zsqrtd (-1)`), the Gaussian circle operation is
+`CircleOp.circ` on that ring, and its laws (lift, commutativity, associativity, identity,
+multiplicativity of the norm) are the general ones of `FusedAlgebra.Basic` and `Zsqrtd`.
 
 ## Main results
 
-* `circle_closed`: the circle `(1 + a).norm = 1` is closed under mult-add.
-* `one_add_mul_self_eq_one_iff`, `multAdd_self_eq_zero_iff`: on a line without zero divisors the
+* `circle_closed`: the circle `(1 + a).norm = 1` is closed under the circle operation.
+* `one_add_mul_self_eq_one_iff`, `circ_self_eq_zero_iff`: on a line without zero divisors the
   circle is exactly `{0, -2}`.
 * `lens`, `lens_conj`: slope addition is Gaussian multiplication.
 * `quarter_twice`, `quarter_four`: the quarter step `-1 + i`.
 * `machin`, `euler`, `hermann`, `hutton`: the two-term arctangent identities as exact Gaussian
   products landing on the 45° ray.
-* `cross_10`, `cross_100`, `cross_1000`: the number of mult-add steps of `i / n` needed to pass
+* `cross_10`, `cross_100`, `cross_1000`: the number of circle steps of `i / n` needed to pass
   the far side is `32`, `315`, `3142`.
 * `greg_even_le_odd`: Gregory's partial sums nest, for `0 ≤ x ≤ 1`.
 * `machin_nested`, `machin_50_digits`: the Machin intervals nest, and the 22nd one fixes 50
@@ -42,17 +42,17 @@ is not proved here.
 
 @[expose] public section
 
-namespace PiMultAdd
+namespace PiCircle
 
-open MultAdd Finset
+open CircleOp Finset
 
 /-! ### The circle around the wall -/
 
-/-- The circle `|1 + a| = 1` (centre the wall `-1`, radius `1`) is closed under mult-add,
-because norms multiply (`Zsqrtd.norm_mul`, the Brahmagupta–Fibonacci identity). -/
+/-- The circle `|1 + a| = 1` (centre the wall `-1`, radius `1`) is closed under the circle
+operation, because norms multiply (`Zsqrtd.norm_mul`, the Brahmagupta–Fibonacci identity). -/
 theorem circle_closed (a b : GaussianInt) (ha : (1 + a).norm = 1) (hb : (1 + b).norm = 1) :
     (1 + (a ✳ b)).norm = 1 := by
-  rw [one_add_multAdd, Zsqrtd.norm_mul, ha, hb, one_mul]
+  rw [one_add_circ, Zsqrtd.norm_mul, ha, hb, one_mul]
 
 section Line
 
@@ -64,17 +64,18 @@ theorem one_add_mul_self_eq_one_iff (x : R) : (1 + x) * (1 + x) = 1 ↔ x = 0 �
   rw [mul_self_eq_one_iff, add_eq_left, ← eq_sub_iff_add_eq']
   norm_num
 
-/-- In mult-add units: `x ✳ x = 0` (a half turn twice is a full turn) exactly at `0` and `-2`. -/
-theorem multAdd_self_eq_zero_iff (x : R) : x ✳ x = 0 ↔ x = 0 ∨ x = -2 := by
-  rw [← one_add_mul_self_eq_one_iff, ← one_add_multAdd, add_eq_left]
+/-- In the circle operation units: `x ✳ x = 0` (a half turn twice is a full turn) exactly at `0` and
+`-2`. -/
+theorem circ_self_eq_zero_iff (x : R) : x ✳ x = 0 ↔ x = 0 ∨ x = -2 := by
+  rw [← one_add_mul_self_eq_one_iff, ← one_add_circ, add_eq_left]
 
 end Line
 
 /-- The parity point is its own way back: `-2 ✳ -2 = 0`. -/
 theorem parity_twice {R : Type*} [Ring R] : (-2 : R) ✳ -2 = 0 := by
-  rw [multAdd]; noncomm_ring
+  rw [circ]; noncomm_ring
 
-/-! ### The lens: the turning law is mult-add
+/-! ### The lens: the turning law is the circle operation
 
 A slope `num / den` is kept as a pair, so `∞ = (n, 0)` is an ordinary pair. Slope addition
 `(x + y) / (1 - x * y)` on pairs is `(p, q) ⊕ (r, s) = (p * s + r * q, q * s - p * r)`. -/
@@ -111,7 +112,7 @@ theorem lens_on_circle (x : Slope) : (toG x).norm = (star (toG x)).norm :=
 theorem lens_zero (d : ℤ) : toG ⟨0, d⟩ = star (toG ⟨0, d⟩) := by
   ext <;> simp [toG]
 
-/-- Slope `∞` lands on the parity point: `W = -W̄`, lift `-1`, mult-add value `-2`. -/
+/-- Slope `∞` lands on the parity point: `W = -W̄`, lift `-1`, the circle operation value `-2`. -/
 theorem lens_infinity (n : ℤ) : toG ⟨n, 0⟩ = -star (toG ⟨n, 0⟩) := by
   ext <;> simp [toG]
 
@@ -135,7 +136,7 @@ theorem slope_one_four : tl (tl (tl ⟨1, 1⟩ ⟨1, 1⟩) ⟨1, 1⟩) ⟨1, 1�
 
 /-! ### Steps that land exactly on the eighth turn
 
-Mult-add steps of `i / m` are, after scaling by `m`, the Gaussian integers `m + i`. A mix of
+Circle steps of `i / m` are, after scaling by `m`, the Gaussian integers `m + i`. A mix of
 steps lands on the 45° ray when the product is `k * (1 + i)` with `k > 0`. -/
 
 /-- Machin (1706): four steps of `i / 5`, one step back of `i / 239`. The analytic statement is
@@ -158,7 +159,7 @@ theorem machin_slopes :
 /-! ### Counting tiny turning steps until we pass the far side
 
 `(1 + i / n) ^ m = (n + i) ^ m / n ^ m`, so the sign of the imaginary part of `(n + i) ^ m` tells
-which side of the real line `m` mult-add steps of `i / n` have reached. -/
+which side of the real line `m` circle steps of `i / n` have reached. -/
 
 /-- `firstCross n fuel m z` multiplies `z` by `n + i` up to `fuel` times, and returns `m` plus the
 number of steps at which the imaginary part first becomes negative (`0` if it never does). -/
@@ -179,8 +180,8 @@ theorem cross_1000 : firstCross 1000 4000 0 1 = 3142 := by decide +kernel
 
 /-! ### Gregory's sums and nested intervals
 
-The way back from mult-add to addition is `L a = a - a ^ 2 / 2 + a ^ 3 / 3 - ⋯`. At `a = i * x`
-its imaginary part is Gregory's series `x - x ^ 3 / 3 + x ^ 5 / 5 - ⋯`. -/
+The way back from the circle operation to addition is `L a = a - a ^ 2 / 2 + a ^ 3 / 3 - ⋯`. At
+`a = i * x` its imaginary part is Gregory's series `x - x ^ 3 / 3 + x ^ 5 / 5 - ⋯`. -/
 
 section Gregory
 
@@ -279,4 +280,4 @@ theorem machin_50_digits :
       machinHi 22 < (314159265358979323846264338327950288419716939937511 / 10 ^ 50 : ℚ) := by
   decide +kernel
 
-end PiMultAdd
+end PiCircle
