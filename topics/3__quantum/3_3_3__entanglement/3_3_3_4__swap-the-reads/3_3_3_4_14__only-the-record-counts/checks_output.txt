@@ -1,0 +1,6 @@
+PASS S1 the squares obey all the rules  400 random records
+PASS S2 no rival does  fourth powers: breaks turns; every live arrow alike: breaks turns; every place alike: breaks splits, waits; the whole squared: breaks splits, turns
+PASS S3 one turn cuts an arrow of length n into n squared unit arrows  n from -7 to 8
+PASS S4 the rules leave one free number, the share of the whole  arrows (1, 1): 6 unknown shares, 1 free; arrows (2, 1): 10 unknown shares, 1 free; arrows (3, 2, 1): 21 unknown shares, 1 free; arrows (1, 2, 2, 4): 34 unknown shares, 1 free
+
+4/4 pass

@@ -54,6 +54,7 @@ Suppose each end's answers were fixed beforehand, one for each setting. Then a r
 | **Used, and already in the theory** | one record for all strands together: core result 2.10 (cells combine as a product). In [AXIOMS](../../../../../docs/AXIOMS.md) it rests on own zero (2b) and on the named reading "meetings are combined picks" |
 | **Used, from locality (3a)** | a birth reads its parents and touches only its own strands |
 | **Meaning given here** | a zero arrow means "can't happen". The next page gets that from the counting |
+| **Arrows that can cancel** | half earned. That a cell's values are numbers with turns, a half turn being minus one, is core result 2.9 (values are complex, C82), and 2.10 carries it to the record of many cells. That a birth may mix the arrows of a strand's different answers, by a turn that keeps squares, is still by hand. The step in part 4 needs it: the turned setting uses a minus one, and without canceling a fixed list would fit |
 | **Still by hand** | how often each answer comes, and the fair coin |
 
 The one shared record now carries what the reading across used to carry. That is the honest exchange: a rule about two special births is gone, and a result about all cells stands in its place.
@@ -65,7 +66,7 @@ The one shared record now carries what the reading across used to carry. That is
 **A lead worth following? Yes.** It closes the lead that 3.3.3.4.12 left open, any number of ties, and by a simpler road. It also removes the clash with locality: a tie needs no rule in which a far birth is read.
 
 **What it could become**
-- *The odds.* If how often a log happens hangs on its record and on nothing else, how often must that be? What it would take: one argument from counting runs to the squares of the arrows.
+- *The odds.* Done on [3.3.3.4.14](../3_3_3_4_14__only-the-record-counts/README.md): if how often a log happens hangs on its record and on nothing else, the odds are the squares of the arrows.
 - *The fair coin.* What it would take: the same argument at two equal arrows, in a growing log.
 
 ## Set down before the proof

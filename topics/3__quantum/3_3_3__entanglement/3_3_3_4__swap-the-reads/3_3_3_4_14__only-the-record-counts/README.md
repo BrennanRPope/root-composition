@@ -1,4 +1,68 @@
+**Tree [3.3.3.4.14-O](../../../../../docs/TREE.md)** · open · 3 Quantum › 3.3 Born rule and probability › [3.3.3.4 swap the reads](../README.md)
+
 # If only the record counts, the odds are the squares
+
+**What this is.** The second of three inputs that the growing log of [3.3.3.4.12](../3_3_3_4_12__a-tie-in-a-growing-log/README.md) took by hand: how often each answer comes. On [3.3.3.4.13](../3_3_3_4_13__one-record-nothing-reaches/README.md) the log got one record for all its strands, an arrow for each way they can stand. This page shows how much the record settles once nothing else is allowed to count.
+
+**Dec 25, 2026. Proved, in Lean, for every log: any number of strands, readings and ties.** Suppose logs that leave the same record come equally often. Then how often a log comes is the sum of the squares of its arrows, over its scale. No square goes in. Neither does "equal arrows are equally likely", nor "a zero arrow never happens", nor even that chances are positive.
+
+![Three arrows, 3, 2 and 1 long. One turn each cuts them into 9, 4 and 1 arrows of length one, drawn as small squares inside a square of side 3, 2 and 1. All the small arrows are alike, so the odds are 9, 4 and 1 in 14](figures/oc1_cut_and_count.png)
+
+*The picture:* cut every arrow's square into unit squares. They are all alike, so all that is left to do is count them.
+
+Lean, 372 lines, with no real numbers and no choice: [`Lean_3_3_3_4_14__OnlyTheRecordCounts.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_14__OnlyTheRecordCounts.lean). Checked besides: 4 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
+
+## The statement in full
+
+**Given**
+- *a log* of steps on one record. It starts with every strand at rest. A step is a turn (which mixes arrows by whole numbers and keeps squares, up to a scale), a fresh strand at rest, or a reading, which writes an answer and keeps the arrows that agree with it;
+- *shares*: each log has a share of the runs, a value in any commutative ring, such as a fraction. A reading splits a log's share among its answers. A step that writes no answer leaves it as it is;
+- *only the record counts*: two logs whose records are the same, up to scale, have the same share.
+
+**Then**
+1. `odds_are_squares`: scale × share = (sum of the squared arrows) × (share at rest), for every log;
+2. `answers_by_squares`: ask a log any question about how its strands stand. Each answer's share is the sum of the squares behind it, times one number that is the same for all questions and answers. So equal arrows are equally likely, whatever was written before;
+3. `zero_never_happens`: a log whose record is all zeros has share zero;
+4. `squares_are_shares`: the squares do obey the rules, so there is such a rule of shares, and this is the only one, up to the share of the whole.
+
+## How it was done
+
+**1. Nothing splits into two nothings.** Take a log whose record is all zeros. Put a fresh strand beside it and read that strand. Either answer leaves a record of zeros too. So the share of the log is the sum of two shares, each the same as itself: twice the share is the share. It is zero.
+
+**2. One arrow can stand anywhere.** A log with a single live arrow can have it carried to any other place by a turn. No answer is written, so the share stays (`one_arrow_alone`).
+
+**3. Cut the square.** An arrow of length three, with fresh strands at rest beside it. One turn spreads it over nine arrows of length one (`cut_open`; the turn is the mirror of [3.3.3.4.8](../3_3_3_4_8__split-far-away-squares-here/README.md)). By step 2 the nine are alike. So the arrow of length three is worth nine of them (`worth_its_square`).
+
+**4. Set the scale.** Take the same log with its readings left out. Every run goes through it, and its squares add up to its scale. Cut it into the same unit arrows, and their price is known.
+
+The same four steps serve every log at once. No sizes are gone through, and nothing is taken to a limit.
+
+## What the script adds
+
+- **Rivals fail.** Fourth powers, "every live arrow alike", "every place alike" and "the whole, squared" each break one of the rules (S2).
+- **Nothing is left free.** With the shares as unknowns and the rules as equations, for four sets of arrows, one free number remains: the share of the whole (S4).
+
+## What is still assumed
+
+| | |
+|---|---|
+| **No longer put in** | the squares; that equal arrows are equally likely; that a zero arrow never happens; that the reading order never shows |
+| **Counting (axiom 1a)** | each run through a reading writes one answer |
+| **Still by hand: only the record counts** | close to locality read on records (axiom 3a in [AXIOMS](../../../../../docs/AXIOMS.md)), which says that an update reads nothing but the record. It says more, though: it compares how often two different pasts happen |
+| **Arrows that can cancel** | half earned, as on 3.3.3.4.13. That a cell's values are numbers with turns, a half turn being minus one, is core result 2.9 (values are complex, C82), and 2.10 carries it to many cells. That a birth may mix the arrows of a strand's different answers, by a turn that keeps squares, is still by hand. The proof uses any whole-number turn of any strands |
+| **Still by hand** | the fair coin inside the growing log, next |
+
+On [3.3.3.4.8](../3_3_3_4_8__split-far-away-squares-here/README.md) the squares came from three inputs, for one tie: the order never shows, only the table counts, a zero arrow never happens. Here one input does the work of all three, for any log.
+
+**What each theory gives.** Quantum theory: arrows that turns can mix. Relativity: which far end is read first makes no difference. That now comes out: far-apart births leave one record in either order (3.3.3.4.13), so they have one share.
+
+## What came of it
+
+**A lead worth following? Yes.** Three inputs became one, and the one is a sentence about records, which is what the theory is about.
+
+**What it could become**
+- *Only the record counts, derived.* A smaller start may do: the next step hangs only on the record (axiom 3a), steps that do the same to every record are the same step (core result 2.14, meetings group), and a log reads back what it wrote (core result 2.7). What it would take: the four steps above with odds of the next answer in place of shares of the whole.
+- *A finite pile of runs.* A share here is a fraction. For any finite set of logs a large enough pile of runs has these counts exactly; one pile can't serve every log there could be.
 
 ## Set down before the proof
 
@@ -19,3 +83,33 @@
 **What each side supplies.** Quantum theory: arrows that turns can mix. Relativity: which far end is read first makes no difference; here that comes out instead of going in.
 
 **Said beforehand.** "Only the record counts" is the one input left, and it isn't derived here. It is close to locality read on records (axiom 3a), which says that an update reads only the record; but it says more, since it speaks of how often runs get there. That squares follow once the odds depend on the arrows alone is an old idea: Everett (1957), Gleason (1957), Zurek (2003). What is wanted here is the finite, whole-number form, joined to the growing log.
+
+## How the bars came out
+
+A pass. Better than set down in one way: the shares needn't be numbers with an order at all.
+
+## Assumptions
+
+- The givens above. A turn may join any number of strands, and there is always room for a fresh one.
+- Whole-number arrows, which cover every fraction up to scale.
+
+## Known vs new
+
+| Piece | Status |
+|---|---|
+| Odds that depend on arrows alone and add up must be squares | known: Everett 1957; Gleason 1957 in three dimensions and up |
+| Fine-graining into equal arrows, and counting | known: Zurek 2003 |
+| A zero arrow never happens, drawn from a fresh strand read both ways | ours, small; not found in general knowledge |
+| All of it finite, over any commutative ring, with no order, continuity or choice, as one Lean proof for every log | ours as a statement and a proof; not searched for beyond general knowledge |
+
+## Sources
+
+- H. Everett, "Relative state formulation of quantum mechanics", Rev. Mod. Phys. 29 (1957) 454.
+- A. M. Gleason, "Measures on the closed subspaces of a Hilbert space", J. Math. Mech. 6 (1957) 885.
+- W. H. Zurek, "Environment-assisted invariance, entanglement, and probabilities in quantum physics", Phys. Rev. Lett. 90 (2003) 120404.
+
+Cited from general knowledge, not reread for this page.
+
+## Files
+
+[`checks.py`](checks.py), [`checks_output.txt`](checks_output.txt), [`results.json`](results.json), [`figures.py`](figures.py), [`figures/`](figures/) oc1.

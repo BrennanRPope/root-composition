@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters. Each row car
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 9 at 0 (foundation), 33 at 1 (restates), 113 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 110 scores hinge on open work; each says how in its entry below.
+By importance: 9 at 0 (foundation), 33 at 1 (restates), 114 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 111 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -42,12 +42,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 80 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 81 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 14 unsure. 78 are bounds. Write-ups: 149 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 15 unsure. 78 are bounds. Write-ups: 150 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -123,6 +123,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C155 | theorem | 2 | ready | reframing, bound | If one end of a tie is read the quantum way, by mirrors on whole-number arrows with odds as squares, and the far end … | – |
 | C156 | theorem | 2 | ready | unsure | A log grown birth by birth, where which events exist is an outcome, can carry a tied pair past Bell's 2 and still … | – |
 | C157 | theorem | 2 | ready | unsure | A log grown birth by birth on strands, with one record for all strands together and every birth acting on its own … | C120 |
+| C158 | theorem | 2 | ready | unsure | If only the record counts, the odds are the squares: when each run writes one answer at each reading and logs that … | C120 |
 | C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on … | – |
 | C15 | checked result | 2 | ready | reframing | One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k = −i and Kac's telegraph walk … | C02 |
 | C95 | checked result | 2 | ready | reframing, bound | Given that meetings leave threads that outlive them (axiom 4, retired, C98), any share of threads that sync ends 3D at … | C73, C82, C93 |
@@ -358,6 +359,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
         C119 [theorem, reframing, bound] Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't …   (also uses C112)
         C120 [theorem, reframing, bound] Two cells combine as a product (old axiom 7) if records are values in one set (7a) with …   (also uses C105, C111, C119)
             C157 [theorem, unsure] A log grown birth by birth on strands, with one record for all strands together and …
+            C158 [theorem, unsure] If only the record counts, the odds are the squares: when each run writes one answer at …
     C03 [theorem, known] At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), …
         C48 [checked result, reframing] Stam's graphics fluid is Navier–Stokes with the grain as a viscosity: on Burgers every …   (also uses C04)
             C49 [checked result, known, bound] The grain is not one viscosity in 2D: graphics runs of a shear layer match Navier–Stokes …
@@ -1289,6 +1291,17 @@ A log grown birth by birth on strands, with one record for all strands together 
 - **Importance 2 (unifies):** Base 2 (it unifies: the growing log of the gravity side and any number of quantum ties, with nothing reading across). *Hinges on:* Rises to 3 if the odds follow from the same record with nothing else put in.
 - **Uses:** C120
 - **Sources and notes:** Local operations commute, and so any legal order of a circuit gives one final state (Blute, Ivanov and Panangaden 2003); nonlocality without inequalities (Hardy 1993). Ours: one proof for a log in which which events exist is an outcome, choice-free. Rests on one record for all cells, core result 2.10.
+
+### C158 · theorem · unsure
+
+If only the record counts, the odds are the squares: when each run writes one answer at each reading and logs that leave the same record have the same share of the runs, every log's share is the sum of its squared arrows over its scale. Equal arrows equally likely and zero arrows never happening come out too; no order or continuity is used.
+
+- **Page:** [3.3.3.4.14-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/README.md) If only the record counts, the odds are the squares: for every log on one record, if logs that leave the same record come equally often, each comes as often as the sum of its squared arrows over its scale (Lean) (write-up ready)
+- **Lean:** `OnlyTheRecordCounts.odds_are_squares`, `OnlyTheRecordCounts.one_price`, `OnlyTheRecordCounts.zero_never_happens`, `OnlyTheRecordCounts.answers_by_squares`
+- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (it unifies: the squares, the even coin, dead zero arrows and the hidden reading order from one input). *Hinges on:* Rises to 3 if the one input follows from locality read on records.
+- **Uses:** C120
+- **Sources and notes:** Everett 1957 and Gleason 1957 (odds that depend on arrows alone); Zurek 2003 (fine-graining into equal arrows). Ours: one finite proof for every log, over any commutative ring, with the zero arrow derived. Still by hand: that only the record counts, and that turns mix arrows and keep squares.
 
 ### C71 · theorem · known · bound
 
