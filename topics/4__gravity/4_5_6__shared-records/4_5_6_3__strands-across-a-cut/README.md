@@ -25,3 +25,16 @@ checked on histories with one direction of space (H1).
 Paused on Dec 25, 2026 while the statement is reviewed; nothing on this page is counted yet. In Lean, not yet part of the library's build ([`Lean_4_5_6_3__StrandsAcrossACut.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_5_6_3__StrandsAcrossACut.lean)), with no real numbers and no choice:
 the limit for any history, any cut and any meetings (`tied_by_strands_across`), the cheapest cut (`tied_by_the_cheapest_cut`), and that n full pairs need all 2ⁿ products (`full_pairs_need_all`). The count is 4.5.6's `shared`: the strands that join a meeting on each side. Still to do: that the order
 in which strands and meetings are listed never shows.
+
+## Sharpened after a review, before the new proofs (Dec 25, 2026)
+
+An independent review kept the piece and asked for four changes. They were set down here before being proved.
+
+**(a) The crossing count, which is where relativity comes in.** Strands run from event to event. For any set S of events, strands out of S less strands into S is the sum, over the events of S, of strands out less strands in. *Pass:* one identity for any finite history; the count at a moment is the same in every
+legal order; two cuts with the same rim differ by the births less the ends between them; and if no event ends more strands than it starts, the largest region behind a stretch has the fewest strands coming in. *Miss:* any of these needs one direction of space or a special growth rule.
+
+**(b) The tie limit counts by size.** A strand that can carry d values counts d, so the limit is the *product* of the sizes across the cut, 2ⁿ only when every strand is two-valued. Cuts are any split of the events. A start that is already tied is itself an event, on one side.
+
+**(c) Full pairs need every product,** for strands of any sizes.
+
+**(d) Where the first piece and this one differ.** The log of 3.3.3.4.3 is a list of starts. *To check:* that no fixed number of starts gives an entangled pair's odds at every menu, while its amplitudes never need more than two products. *Miss:* a log with a fixed number of starts for all menus.
