@@ -23,7 +23,7 @@ each on one core; the saved logs come from an earlier copy of the script with th
 [`knot_slices.npz`](knot_slices.npz)). Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt),
 **6 of 6 pass** (under a second). Decay scoping: [`decay/decay_scope.py`](decay/decay_scope.py) →
 [`decay/decay_scope_output.txt`](decay/decay_scope_output.txt). Pictures: [`figures.py`](figures.py) →
-[`figures/`](figures/). Lean: [`Lean_4_4_29_37__TwistCost.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean).
+[`figures/`](figures/). Lean: [`Lean_4_4_29_37__TwistCost.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean).
 
 ## Result first
 
@@ -79,10 +79,10 @@ cost; on unit quaternions it is the principal chiral model.
 
 **2. What does it charge for twisting?** Take two steps from one point, one along x and one along y, in the two
 orders. The operation's lifts give different answers when values don't commute, and the gap is exactly k²·(ab − ba)
-([`lift_order_gap_sq`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean), Lean). Charging
+([`lift_order_gap_sq`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean), Lean). Charging
 that gap, **twist cost = |[L_x, L_y]|²**, gives a cost with four derivatives in it. This is Skyrme's term, written as a
 commutator just as Skyrme wrote it. On real or complex values the gap is zero
-([`commuting_no_twist`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean)), so the
+([`commuting_no_twist`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean)), so the
 clock net never had it. On quaternion values held to a quarter turn from 1, u = n₁i + n₂j + n₃k with n a unit
 direction, the step is L = −(n × ∂n)·(i, j, k), the stretch cost becomes |∂n|², and the twist cost becomes
 4·(n·∂_x n × ∂_y n)², which is the Faddeev–Niemi model's term. Holding u to that 2-sphere is a choice borrowed from
@@ -92,9 +92,9 @@ Faddeev and Niemi, marked below.
 derivatives grows like s and a cost with four shrinks like 1/s, so E(s) = s·E₂ + E₄/s has a lowest point at
 s² = E₄/E₂, where the two costs are equal. With E₄ = 0 the energy falls all the way to s = 0: no size of its own. The
 balance and its tight point are proved in whole numbers
-([`derrick_balance`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean),
-[`derrick_equal_iff`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean),
-[`no_twist_shrinks`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean)).
+([`derrick_balance`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean),
+[`derrick_equal_iff`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean),
+[`no_twist_shrinks`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean)).
 
 | Cost | Derivatives | Grows with size as | What it does to a knot |
 |---|---|---|---|

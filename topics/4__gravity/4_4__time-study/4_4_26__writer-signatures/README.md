@@ -15,7 +15,7 @@
 floating-point runs; about five seconds). Numbers in [`results.json`](results.json). Pictures:
 [`figures.py`](figures.py) → [`figures/`](figures/) ws1 to ws5. Hashes: [`SHA256SUMS`](SHA256SUMS). Proved in Lean
 (core Lean, no mathlib) in
-[`Lean_4_4_26__WriterSignatures.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_26__WriterSignatures.lean)
+[`Lean_4_4_26__WriterSignatures.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_26__WriterSignatures.lean)
 (7 theorems): birth order can't change what the scalar law writes, the matrix law's order can, the wall is the operation's
 only eraser, and a local writer stays within Bell's bound. Claims C55 and C56 in
 [CLAIMS.md](../../../../docs/CLAIMS.md).

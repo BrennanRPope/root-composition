@@ -10,7 +10,7 @@
 
 This log has 350 legal write orders. All of them give the table on the right.
 
-Lean, 107 lines, with no real numbers and no choice: [`Lean_3_3_3_4_6__AnyNumberOfSteps.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_6__AnyNumberOfSteps.lean). Checked besides, by a script that writes whole logs in every legal order: 4 checks
+Lean, 107 lines, with no real numbers and no choice: [`Lean_3_3_3_4_6__AnyNumberOfSteps.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_6__AnyNumberOfSteps.lean). Checked besides, by a script that writes whole logs in every legal order: 4 checks
 ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), a few seconds).
 
 ## The statement in full

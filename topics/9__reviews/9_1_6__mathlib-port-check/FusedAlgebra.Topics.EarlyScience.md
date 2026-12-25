@@ -1,4 +1,4 @@
-# FusedAlgebra.Topics.Lean_0_4_2__EarlyScience: review
+# CausalComposition.Topics.Lean_0_4_2__EarlyScience: review
 
 Theorems (17): GENERAL 12, SAME 5. No WEAKER / DIFFERENT / MISSING / VACUOUS. No low-confidence items.
 

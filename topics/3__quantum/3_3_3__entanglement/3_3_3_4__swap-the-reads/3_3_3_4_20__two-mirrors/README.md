@@ -10,7 +10,7 @@
 
 *The picture:* stand between two mirrors that meet at an angle. One reflection flips you, and two turn you, by twice the angle. The clock's tick is such a turn. The angle between its mirrors is one step to the next cell.
 
-Lean, 384 lines, with no real numbers and no choice: [`Lean_3_3_3_4_20__TwoMirrors.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_20__TwoMirrors.lean). Checked besides: 7 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
+Lean, 384 lines, with no real numbers and no choice: [`Lean_3_3_3_4_20__TwoMirrors.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_20__TwoMirrors.lean). Checked besides: 7 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
 
 ## The statement in full
 

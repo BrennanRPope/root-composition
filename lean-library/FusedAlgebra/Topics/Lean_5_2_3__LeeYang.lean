@@ -21,7 +21,6 @@
      never at Q = −1 (the parity point): there the count is ±(2ⁿ − 2).
 -/
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace LeeYang

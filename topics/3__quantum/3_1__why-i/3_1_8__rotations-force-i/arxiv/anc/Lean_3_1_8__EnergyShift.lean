@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: the "only energy differences matter" theorem, algebraic core
   (topics/3__quantum/3_1__why-i/3_1_8__rotations-force-i, paper Theorem 1).
   Core Lean 4 only (no mathlib), no `sorry`.
-  Library path: FusedAlgebra/Topics/Lean_3_1_8__EnergyShift.lean.
+  Library path: CausalComposition/Topics/Lean_3_1_8__EnergyShift.lean.
 
   Works in any ring R (not necessarily commutative), e.g. real n×n matrices.
   J := ħA(1), B := ħA(H). Applying the Planck–Einstein rule (A3) to H + c for every real c,

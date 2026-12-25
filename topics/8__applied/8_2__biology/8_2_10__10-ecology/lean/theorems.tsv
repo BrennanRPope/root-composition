@@ -1,10 +1,10 @@
-FusedAlgebra.Topics.Biology.Lean_8_2_10__Ecology	Ecology.bd	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_10__Ecology	Ecology.budget_states	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_10__Ecology	Ecology.cm	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_10__Ecology	Ecology.colonisation	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_10__Ecology	Ecology.corner	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_10__Ecology	Ecology.search_share	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_10__Ecology	Ecology.star_def	
-FusedAlgebra.Topics.Biology.Lean_8_2_10__Ecology	Ecology.stressors	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_10__Ecology	Ecology.tsallis_two	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Biology.Lean_8_2_10__Ecology	Ecology.tsallis_wall	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_10__Ecology	Ecology.bd	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_10__Ecology	Ecology.budget_states	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_10__Ecology	Ecology.cm	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_10__Ecology	Ecology.colonisation	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_10__Ecology	Ecology.corner	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_10__Ecology	Ecology.search_share	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_10__Ecology	Ecology.star_def	
+CausalComposition.Topics.Biology.Lean_8_2_10__Ecology	Ecology.stressors	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_10__Ecology	Ecology.tsallis_two	propext, Classical.choice, Quot.sound
+CausalComposition.Topics.Biology.Lean_8_2_10__Ecology	Ecology.tsallis_wall	propext, Classical.choice, Quot.sound

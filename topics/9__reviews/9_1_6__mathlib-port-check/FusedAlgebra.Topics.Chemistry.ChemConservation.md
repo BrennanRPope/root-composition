@@ -1,4 +1,4 @@
-# FusedAlgebra.Topics.Chemistry.Lean_8_1_2__ChemConservation: review
+# CausalComposition.Topics.Chemistry.Lean_8_1_2__ChemConservation: review
 
 Theorems (10): GENERAL 8, SAME 2. No WEAKER / DIFFERENT / MISSING / VACUOUS. No low-confidence items.
 

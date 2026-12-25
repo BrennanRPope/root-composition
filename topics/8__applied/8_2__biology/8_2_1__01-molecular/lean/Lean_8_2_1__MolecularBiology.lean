@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: molecular biology (DNA, RNA, proteins).
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base and the
   Lee–Yang module (for its 2×2 matrices and the wall theorem for rings).
-  Intended library path: FusedAlgebra/Topics/Biology/Lean_8_2_1__MolecularBiology.lean
+  Intended library path: CausalComposition/Topics/Biology/Lean_8_2_1__MolecularBiology.lean
 
   1. Helix–coil (Zimm–Bragg) is the dial gas: with the two states relabelled, its transfer
      matrix is the Lee–Yang ring matrix with dial k = 1/σ and fugacity z = σ·s. So every odd

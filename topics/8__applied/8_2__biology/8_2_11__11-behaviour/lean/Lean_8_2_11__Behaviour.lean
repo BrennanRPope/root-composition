@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: behaviour (learning, discounting, vigilance).
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base only.
-  Intended library path: FusedAlgebra/Topics/Biology/Lean_8_2_11__Behaviour.lean
+  Intended library path: CausalComposition/Topics/Biology/Lean_8_2_11__Behaviour.lean
 
   1. Rescorla–Wagner: V_n = λ·wpow(−1, αβ, n); training phases compose by the "or" law.
   2. Discounting, in the 'interest' u = 1/d − 1: hyperbolic u adds over split delays (dial 0),

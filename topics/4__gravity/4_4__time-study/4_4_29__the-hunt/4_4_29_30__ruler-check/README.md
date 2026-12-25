@@ -40,11 +40,11 @@ each point a little, and the question the change log asked was: does a finite ne
 by the slide's strain Δᵢξⱼ + Δⱼξᵢ (Δ is the change over one cell). The curvature a loop of cells measures at first
 order is built from second differences of the table. Every slide's contribution cancels, because one step along i then
 one along j lands where j then i does, so the differences commute. That is the whole proof
-([`curvature_of_slide_eq_curvature`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_30__SlideFairGrid.lean)),
+([`curvature_of_slide_eq_curvature`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_30__SlideFairGrid.lean)),
 for any grid, any size and any number of directions, finite or not. Checked on a 4D periodic grid with whole numbers:
 all 256 components at all 625 points unchanged, exactly. The plain sync sum, Σh², goes from 749,018 to 2,179,190 under
 the same slide (G2, the miss 4.4.29.31 kept). This is the grid form of Saint-Venant's compatibility, which
-[`SpaceCurve.strain_flat`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_20__SpaceCurve.lean) proves for one
+[`SpaceCurve.strain_flat`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_20__SpaceCurve.lean) proves for one
 wave; linearised Regge calculus keeps the same symmetry on a flat lattice (Roček and Williams 1981).
 
 **3. Past first order, not exact on a fixed grid (kept, known).** Once the cells are curved, moving a point changes
@@ -83,7 +83,7 @@ and the two rulers across the wave stretch by the same amount, γ = 1](figures/r
 
 **1. The miss that set this up.** The first try was to ask fairness alone to pick the equation. It doesn't. A slide
 leaves three leftovers in the general equation, with coefficients a + b, b + c and d + e
-([`FairFieldEquation.fieldEq_slide`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_30__FairFieldEquation.lean)), so fairness ties b = −a, c = a and e = −d and nothing more
+([`FairFieldEquation.fieldEq_slide`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_30__FairFieldEquation.lean)), so fairness ties b = −a, c = a and e = −d and nothing more
 (`fair_iff`). Two coefficients stay free: the curvature part and a pure trace part.
 
 **2. The second rule.** A source that keeps its energy and momentum has no divergence, so its field equation must have
@@ -120,7 +120,7 @@ lost](figures/rc4_energy_kept.png)
 **1. The miss: 7c first.** The plan was to read *kept* off axiom 7c, "different values leave different marks". It
 can't work on the field equation, because a fair equation is built to forget: a slide and no table at all give the
 same answer, though the slide is not the empty table
-([`FairFieldEquation.fair_forgets_slides`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_30__FairFieldEquation.lean)). So the equation itself never keeps every difference, and 7c,
+([`FairFieldEquation.fair_forgets_slides`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_30__FairFieldEquation.lean)). So the equation itself never keeps every difference, and 7c,
 which is about a meeting's record, has nothing to say about a field equation's divergence. Kept had to come from
 somewhere else.
 

@@ -205,12 +205,12 @@ open edge of this page.
 - `lean/Lean_4_1_3__Precession.lean`: **23 theorems** (including one ext lemma), core Lean 4.37.0-rc1, imports Base only, no
   sorry, standard axioms only. Compiled here against a copy of the shared library (library unchanged; full build of
   the copy: 3,125 theorems clean, then this module on top). To merge: copy to
-  `FusedAlgebra/Topics/Lean_4_1_3__Precession.lean`, add to build.sh after BinaryPulsar and to FusedAlgebra.lean.
+  `CausalComposition/Topics/Lean_4_1_3__Precession.lean`, add to build.sh after BinaryPulsar and to FusedAlgebra.lean.
   Contents: quaternion ∘ₖ with lift and associativity; swap_is_turn; swap_diff; pure_commutator (the 90°);
   cross_perp_left/right; nsq_mul (Euler's four squares); swap_keeps_size; collinear_commute; rodrigues and
   rodrigues_same_axis (tan law); torque_perp_axle, torque_horizontal, gyroscope_steady; larmor_keeps_length,
   larmor_keeps_tilt; drag_coordinate, drag_stack, spinning_bath_drag.
-- Pushed to the repo Nov 25 as a DRAFT. CI runs `checks.py`, and `lean/Lean_4_1_3__Precession.lean` is compiled into the library as `FusedAlgebra.Topics.Lean_4_1_3__Precession`.
+- Pushed to the repo Nov 25 as a DRAFT. CI runs `checks.py`, and `lean/Lean_4_1_3__Precession.lean` is compiled into the library as `CausalComposition.Topics.Lean_4_1_3__Precession`.
 
 ## Already known vs new here (summary)
 

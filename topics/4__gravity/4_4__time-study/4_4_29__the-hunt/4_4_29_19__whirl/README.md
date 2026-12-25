@@ -63,7 +63,7 @@ strings are quaternion-valued in nature: the axioms allow it (the operation runs
 
 ## Lean
 
-`FusedAlgebra/Topics/Lean_4_4_29_19__Whirl.lean` (core Lean, no `sorry`): `Whirl.whirl_spin` (ω·L = −h·E for a whirl of hand h, given c² + s² = 1 and the wave law T·q² = μ·ω²), `flat_no_spin`, `hands_opposite`, and on the operation's quaternions `two_pi_lift` (i·i = −1), `minus_one_moves_nothing` ((−1)·v·(−1) = v for every quaternion v), `minus_one_not_identity`, `four_pi_lift`; and for the held turn, `loop_conj`, `sign_flip_stays`, `held_half_turn`. The 0.4.4 theorems `half_turn` and `full_turn_home` are the general form.
+`CausalComposition/Topics/Lean_4_4_29_19__Whirl.lean` (core Lean, no `sorry`): `Whirl.whirl_spin` (ω·L = −h·E for a whirl of hand h, given c² + s² = 1 and the wave law T·q² = μ·ω²), `flat_no_spin`, `hands_opposite`, and on the operation's quaternions `two_pi_lift` (i·i = −1), `minus_one_moves_nothing` ((−1)·v·(−1) = v for every quaternion v), `minus_one_not_identity`, `four_pi_lift`; and for the held turn, `loop_conj`, `sign_flip_stays`, `held_half_turn`. The 0.4.4 theorems `half_turn` and `full_turn_home` are the general form.
 
 ## Known vs new
 

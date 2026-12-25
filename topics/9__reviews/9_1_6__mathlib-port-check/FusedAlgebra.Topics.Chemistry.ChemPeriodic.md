@@ -1,4 +1,4 @@
-# FusedAlgebra.Topics.Chemistry.Lean_8_1_3__ChemPeriodic: review
+# CausalComposition.Topics.Chemistry.Lean_8_1_3__ChemPeriodic: review
 
 Theorems (12): SAME 8, GENERAL 4. No WEAKER / DIFFERENT / MISSING / VACUOUS. No low-confidence items.
 

@@ -10,7 +10,7 @@
 
 *The picture:* cut every arrow's square into unit squares. They are all alike, so all that is left to do is count them.
 
-Lean, 398 lines, with no real numbers and no choice: [`Lean_3_3_3_4_14__OnlyTheRecordCounts.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_14__OnlyTheRecordCounts.lean). Checked besides: 4 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
+Lean, 398 lines, with no real numbers and no choice: [`Lean_3_3_3_4_14__OnlyTheRecordCounts.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_14__OnlyTheRecordCounts.lean). Checked besides: 4 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
 
 ## The statement in full
 

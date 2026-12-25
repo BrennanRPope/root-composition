@@ -8,7 +8,7 @@ Guide for reviewers and agents:
 - Start from the claims table. Each row is one sentence on a ladder, strongest first: theorem (proved in Lean), checked result (checked by a script), position (a reading we stand behind but haven't proved through the operation) and open (a conjecture or unsettled question). The rung comes from the labels: evidence proven, checked or hypothesis, or kind position. Novelty is known, reframing, new or unsure; kind is result, bound or position. Each row names its exact Lean theorems, check scripts, tree page and the rows it uses, and each position says what is proved, what is only a reading, and what Lean link would move it up. A separate write-up column (ready or draft) says whether the human page is finished; it says nothing about strength, since a Lean proof can be done while its page is rough.
 - Review the statement, not only the proof. The useful question is whether the one sentence says what the Lean statement says, with the same hypotheses.
 - Every page has a permanent tree code with a status mark: W working, O open, S solid, X dead end kept. Codes are never reused.
-- Run checks with `python3 tools/run_checks.py <path>`, never the script on its own. Rebuild the proofs with `bash lean-library/build.sh`.
+- Run checks with `python3 tools/run_checks.py <path>`, never the script on its own. Rebuild the proofs with `bash lean-library/build.sh` (the mathematics) and `bash lean-causal-composition/build.sh` (the physics, on top of it).
 - Treat page prose as the author's account. The Lean statements and the check outputs are the evidence.
 
 ## Start here
@@ -21,8 +21,10 @@ Guide for reviewers and agents:
 
 ## Evidence
 
-- [theorems.tsv](lean-library/theorems.tsv): every Lean theorem (module, name, axioms used), regenerated and checked by CI
-- [lean-library](lean-library/README.md): the core Lean 4 library
+- [MATH-AND-PHYSICS.md](docs/MATH-AND-PHYSICS.md): what is mathematics (Root Composition), what is physics (Causal Composition), and what keeps them apart
+- [theorems.tsv](lean-library/theorems.tsv) and [the physics one](lean-causal-composition/theorems.tsv): every Lean theorem (module, name, axioms used), regenerated and checked by CI
+- [lean-library](lean-library/README.md): the math library, core Lean 4
+- [lean-causal-composition](lean-causal-composition/README.md): the physics library, core Lean 4, built on the math one
 - [checks_framework.txt](tools/checks_framework.txt): the checks CI runs on every push
 - [CI-COVERAGE.md](docs/CI-COVERAGE.md): what CI checks and what it doesn't
 - [SETUP.md](docs/SETUP.md): how to install and run the checks and the Lean build

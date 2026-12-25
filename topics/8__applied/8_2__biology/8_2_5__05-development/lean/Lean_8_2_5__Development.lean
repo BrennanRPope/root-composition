@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: developmental biology (growth curves, allometry).
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base only.
-  Intended library path: FusedAlgebra/Topics/Biology/Lean_8_2_5__Development.lean
+  Intended library path: CausalComposition/Topics/Biology/Lean_8_2_5__Development.lean
 
   1. The Richards family of growth curves: size/asymptote = 1 + mpow(x, p) with the excess x
      decaying exponentially. Logistic growth is p = −1, the circle inverse (called mult-add inverse before 1.0) (saturation);

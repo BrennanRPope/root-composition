@@ -14,7 +14,7 @@ the same, measured with the body's own clock. The red line is the wall a group c
 
 **Status: solid.** Dec 1, 2026. Checks: [`checks.py`](checks.py) →
 [`checks_output.txt`](checks_output.txt), **15 of 15 pass** (exact, sympy, except one numeric limit). Lean:
-[`Lean_4_1_4__DerivativeRungs.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_4_1_4__DerivativeRungs.lean),
+[`Lean_4_1_4__DerivativeRungs.lean`](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_4__DerivativeRungs.lean),
 4 theorems, core Lean only. Claims C31 and C32.
 
 ## The result first
@@ -158,5 +158,5 @@ it says what the operation can't be asked to do for higher derivatives, and why.
 - [`rungs.py`](rungs.py): the exact model (lab rungs as rational functions of D and the proper rungs).
 - [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): R1 to R9.
 - [`figures.py`](figures.py) → [`figures/`](figures/): the four pictures.
-- Lean: [`Lean_4_1_4__DerivativeRungs.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_4_1_4__DerivativeRungs.lean)
+- Lean: [`Lean_4_1_4__DerivativeRungs.lean`](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_4__DerivativeRungs.lean)
   (`assoc_of_surj_hom`, `no_high_rung`, `time_stretch`, `stretch_cocycle`).

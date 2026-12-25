@@ -9,7 +9,7 @@ of two far-apart steps was written first, the step must treat a sum as the sum o
 
 ![Two pages, 1 and 2, written on in both orders. Doubling gives the sizes 6 and 2 either way. Times itself gives 9 and 1 one way and 5 and 3 the other](figures/hf1_two_orders.png)
 
-Lean, with no real numbers and no choice: [`Lean_3_3_3_4_5__HiddenOrderForcesAdding.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_5__HiddenOrderForcesAdding.lean). Checked besides by a script that tries rules one by one: 5 checks, whole numbers only
+Lean, with no real numbers and no choice: [`Lean_3_3_3_4_5__HiddenOrderForcesAdding.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_5__HiddenOrderForcesAdding.lean). Checked besides by a script that tries rules one by one: 5 checks, whole numbers only
 ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about a second).
 
 ## The statement in full

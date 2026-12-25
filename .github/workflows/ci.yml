@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   lean:
-    name: Lean library (core Lean, no mathlib)
+    name: Lean libraries (core Lean, no mathlib)
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -33,8 +33,11 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat lean-library/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Build every module, check axioms and no real numbers in Root Composition Language (Check.lean)
+      - name: Build the math library on its own; check axioms, no choice, no real numbers, nothing from the physics (Check.lean)
         run: bash lean-library/build.sh
+
+      - name: Build the physics library on top of it; check axioms and no choice (Check.lean)
+        run: bash lean-causal-composition/build.sh
 
       - name: Unused-argument check from Batteries (warnings only, never fails; docs/LINTERS.md)
         run: bash lean-library/tools/batteries_lint.sh
@@ -45,15 +48,8 @@ jobs:
       - name: Assumptions ledger is current; no sorry, axiom or opaque in the source
         run: python3 tools/assumptions.py --check
 
-      - name: Theorem list is current
-        run: |
-          if ! cmp -s lean-library/build/theorems.tsv lean-library/theorems.tsv; then
-            echo "lean-library/theorems.tsv is out of date: copy build/theorems.tsv over it and run (cd lean-library && python3 tools/theorems_md.py)." >&2
-            exit 1
-          fi
-
-      - name: Theorem list page is current (THEOREMS.md matches theorems.tsv and every doc comment)
-        run: (cd lean-library && python3 tools/theorems_md.py --check)
+      - name: Theorem lists are current (theorems.tsv matches the build, THEOREMS.md matches it and every doc comment; both packages)
+        run: python3 tools/theorem_lists.py --check --built
 
   checks:
     name: Framework checks (tools/checks_framework.txt)
@@ -73,6 +69,9 @@ jobs:
 
       - name: Tree codes agree (docs/TREE.tsv, folders, page headers, Lean file names)
         run: python tools/tree.py
+
+      - name: The mathematics never rests on the physics (every Lean file in its package, no math file or claim uses a physics one; docs/sides.tsv)
+        run: python tools/sides.py --check
 
       - name: Core claims table resolves (docs/claims.csv names real Lean theorems, checks and tree pages; CLAIMS.md and headlines.csv current)
         run: python tools/claims.py --check

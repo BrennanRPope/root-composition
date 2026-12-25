@@ -230,7 +230,7 @@ two-rung ladder. Not new physics: it reproduces quantum mechanics' predictions.
 
 - `checks.py` (about 15 s) → `checks_output.txt`, `results.json`; rerun with `python3 tools/run_checks.py` from the repo.
 - `figures.py` → `figures/en1`–`en7`.
-- Lean: [`lean-library/FusedAlgebra/Topics/Lean_3_3_3__Entanglement.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3__Entanglement.lean).
+- Lean: [`lean-causal-composition/CausalComposition/Topics/Lean_3_3_3__Entanglement.lean`](../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3__Entanglement.lean).
 
 ## Sources
 

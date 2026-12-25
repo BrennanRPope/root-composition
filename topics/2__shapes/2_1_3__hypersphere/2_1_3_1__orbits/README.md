@@ -22,7 +22,7 @@ Checks: `checks_orbits.py` → `checks_orbits_output.txt`, **23 of 23 pass**, an
 `../division-algebras/magic/twobody2/checks_twobody2.py`, **6 of 6 pass** (section 12), and, for section 13 and the
 correction, `twobody2/checks_static.py` **9 of 9**, `twobody2/checks_kinetic.py` **3 of 3**, `twobody2/checks_bps.py`
 **6 of 6**, `twobody2/checks_mixed2.py` **5 of 5** (numpy, scipy; real orbit simulations, not formulas fed back). Pictures: `figures_orbits.py` → `figures/`. Lean: `../lean/Lean_2_1_3__Hypersphere.lean` (§5–§9, 33 theorems),
-compiled in the shared library as `FusedAlgebra.Topics.Lean_2_1_3__Hypersphere` (no sorry, no statement changed). Colour key as before: **orange = known, blue = ours**.
+compiled in the shared library as `CausalComposition.Topics.Lean_2_1_3__Hypersphere` (no sorry, no statement changed). Colour key as before: **orange = known, blue = ours**.
 
 ## The result
 

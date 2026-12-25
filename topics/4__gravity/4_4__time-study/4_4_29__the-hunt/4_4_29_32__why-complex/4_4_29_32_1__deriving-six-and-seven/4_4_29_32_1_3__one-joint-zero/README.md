@@ -150,7 +150,7 @@ own zero with no such reading. Can the same move carry axiom 7?
 the last numbers-only piece of axiom 7.
 
 17. **Any number of cells** (`multi_is_mix`, in
-   [Lean_4_4_29_32_1_3__ManyCells.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__ManyCells.lean)).
+   [Lean_4_4_29_32_1_3__ManyCells.lean](../../../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_32_1_3__ManyCells.lean)).
    Line n two-part cells up in a row. A reading that adds and scales in each cell, with the other cells held fixed,
    is a fixed mix of the 2^n products, one entry from each cell. The proof peels off the last cell: such a reading is
    that cell's first entry times one reading of the rest plus its second entry times another, and each of those two
@@ -174,7 +174,7 @@ the last numbers-only piece of axiom 7.
 from the operation and the other rules, or is each independent, with a counterexample, as axiom 6's last flag was?
 
 22. **The rules split the joint** (`rules_split`, `split_rules`, in section G of
-   [Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean)). Read the
+   [Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean)). Read the
    operation on a cell's values through its slope, so values multiply. Then one zero per record, with each cell's
    re-zero moving the record by that cell's placement ρ, gives exactly this: the joint is J(a, b) = ρ(a)·ρ(b), and ρ
    multiplies and keeps 1. Conversely every such ρ passes those rules. So the two readings are statements about ρ alone.
@@ -217,7 +217,7 @@ carrying k kinds and the triple k², whichever two meet first.*
    count is a ∘ₖ b (`SetsFromOperation.allTheseK_length`, page 7.1.5.1), a value on the same dial. So it can meet a
    third cell, which is what 7a asks.
 29. **One zero, the empty cell** (`combine_empty_left`, `combine_empty_right`, `combine_zero_unique`, in section H of
-   [Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean)).
+   [Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean)).
    Combining nothing with B gives B back, one to one, on either side. On counts there is no other zero: any z with
    z ∘ₖ b = b for every b is 0, since z = z ∘ₖ 0.
 30. **Moving a cell's zero moves the record's** (`combine_groups`, `combine_meets_record_rules`). Regrouping the picks
@@ -435,8 +435,8 @@ to axiom 2 than either reading alone.
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
 Figures: [figure.py](figure.py), [figure_grouping.py](figure_grouping.py), [figure_records.py](figure_records.py),
 [figure_many.py](figure_many.py), [figure_readings.py](figure_readings.py), [figure_combine.py](figure_combine.py), [figure_combine_parts.py](figure_combine_parts.py), [figure_turns.py](figure_turns.py), [figure_keeps.py](figure_keeps.py). Lean:
-[Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean),
-[Lean_4_4_29_32_1_3__ManyCells.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__ManyCells.lean).
+[Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean),
+[Lean_4_4_29_32_1_3__ManyCells.lean](../../../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_32_1_3__ManyCells.lean).
 
 ## Sources
 

@@ -33,7 +33,7 @@ is 1.*
 
 ## The pieces, proved
 
-All in [`Lean_0_4_4_4_1__DiracSteps.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4_4_1__DiracSteps.lean),
+All in [`Lean_0_4_4_4_1__DiracSteps.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_0_4_4_4_1__DiracSteps.lean),
 over any commutative ring (so over fractions), core Lean 4 only.
 
 | piece | theorem | what it says |
@@ -135,4 +135,4 @@ unit that doesn't forbid it.
 
 - [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): the 22 checks.
 - [`figures.py`](figures.py) → [`figures/`](figures/): the four pictures (our own drawings, matplotlib only).
-- [`Lean_0_4_4_4_1__DiracSteps.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4_4_1__DiracSteps.lean): the 16 theorems.
+- [`Lean_0_4_4_4_1__DiracSteps.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_0_4_4_4_1__DiracSteps.lean): the 16 theorems.

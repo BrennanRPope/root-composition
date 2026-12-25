@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks for 4.1.5, the speed ruler.
 
-Numeric mirrors of lean-library/FusedAlgebra/Topics/Lean_4_1_5__SpeedRuler.lean, in exact fractions
+Numeric mirrors of lean-causal-composition/CausalComposition/Topics/Lean_4_1_5__SpeedRuler.lean, in exact fractions
 (no floats in any verdict). These are evidence, not proofs; the Lean file holds the proofs.
 A value of the plane is a pair (x, y) = x + y*u, x ticks of the clock and y cells of the ruler, and the
 move u has u*u = p*u + q.

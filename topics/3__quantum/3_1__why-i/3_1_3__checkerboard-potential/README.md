@@ -126,7 +126,7 @@ On its own merits this removes an obstacle rather than opening a new direction. 
 - **Long-time Schrödinger check:** starts from the positive-energy spinor at rest, (1, −1)/√2 times a Gaussian. Slow means a top speed of 0.1.
 - **Random setting:** "potential" means a killing rate. V ≥ 0 keeps it a sub-probability. Negative V means branching, which the linear chain still handles but is no longer a probability.
 - **Vector potential:** link phases on a ring large enough that the packet never reaches the seam.
-- **Lean file:** compiles in the shared library as `FusedAlgebra.Topics.Lean_3_1_3__CheckerboardPotential` (3 theorems; each uses only `propext`).
+- **Lean file:** compiles in the shared library as `CausalComposition.Topics.Lean_3_1_3__CheckerboardPotential` (3 theorems; each uses only `propext`).
 
 ## 10. Files
 

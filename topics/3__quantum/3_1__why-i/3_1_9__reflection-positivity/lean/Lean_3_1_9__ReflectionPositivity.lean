@@ -1,6 +1,6 @@
 /-
   Reflection positivity for the weighted-circle chain (topics/3__quantum/3_1__why-i/3_1_9__reflection-positivity).
-  Core Lean 4 only (no mathlib), no `sorry`. Library path: FusedAlgebra/Topics/Lean_3_1_9__ReflectionPositivity.lean.
+  Core Lean 4 only (no mathlib), no `sorry`. Library path: CausalComposition/Topics/Lean_3_1_9__ReflectionPositivity.lean.
 
   The exact facts behind the pictures:
   1. A chain of n equal slices has multiplier (1 + k·a)^n (wpow_lift, restated).

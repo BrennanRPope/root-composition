@@ -12,7 +12,7 @@
 changes. Swap the two ends of one tie, and values change but no table does. Both are proved for any number of pairs, wires included.
 
 Checked: 9 checks, exact ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about ten seconds). Lean, with no real numbers and no choice:
-[`Lean_3_3_3_4_2__PairsInASquare.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_2__PairsInASquare.lean).
+[`Lean_3_3_3_4_2__PairsInASquare.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_2__PairsInASquare.lean).
 
 ![Left, a square: at the first place A1 is read and its value chooses A2's setting; at the second place B2 is read and its value chooses B1's setting; dashed lines join A1 to B1 and B2 to A2. Right, going round the square may ignore a value, copy it or flip it, which gives one answer, two answers or none.](figures/ps1_square.png)
 

@@ -7,7 +7,8 @@ so if CI is green and a step here fails, the problem is on the machine, not in t
 There are two halves, and you can set up either one alone:
 
 - **Python** runs the numeric and symbolic checks (each topic's `checks.py`). They are evidence, not proof.
-- **Lean** rebuilds the library in `lean-library/`, where the proofs live.
+- **Lean** rebuilds the two packages where the proofs live: `lean-library/` (the mathematics) and `lean-causal-composition/`
+  (the physics built on it).
 
 Linux and macOS work as written. On Windows, use WSL, because the Lean build is a bash script.
 
@@ -106,31 +107,32 @@ source "$HOME/.elan/env"
 On macOS, `brew install elan-init` and then `elan default "$(cat lean-library/lean-toolchain)"` does the same.
 Check it with `lean --version`.
 
-**Build and check the library:**
+**Build and check the two packages:**
 
 ```
-bash lean-library/build.sh
+bash lean-library/build.sh              # the mathematics, on its own
+bash lean-causal-composition/build.sh   # the physics; builds the mathematics first if it isn't built yet
 ```
 
-It runs `lake build` (Lake comes with Lean), which compiles the library into `lean-library/build/` (which git ignores)
+Each one runs `lake build` (Lake comes with Lean), which compiles the package into its own `build/` (which git ignores)
 in the order the imports set. Only the files that changed since the last build, and the files that import them, are
 compiled again (incremental builds, Dec 18, 2026): the first build takes a few minutes, a build with
 nothing changed takes seconds, and a change deep in the library rebuilds what stands on it. It then runs `Check.lean`
 every time, changed or not, which fails if any theorem uses `sorry` or an axiom beyond Lean's standard three, if a
-library file is not imported by `FusedAlgebra.lean`, or if the no-real-numbers or choice checks fail, and writes the
-theorem list to `lean-library/build/theorems.tsv`. The last lines should be `== Check`, the checks' summary lines and
-then `All modules compiled.` To build from scratch, delete `lean-library/build/` first.
+library file is not imported by the package's root file, if the math package reaches anything outside itself, or if the
+no-real-numbers or choice checks fail, and writes the theorem list to the package's `build/theorems.tsv`. The last lines should be `== Check`, the checks' summary lines and
+then `All modules compiled.` To build from scratch, delete the package's `build/` first.
 
 **Then the three checks CI runs after the build:**
 
 ```
 python3 tools/topic_lean.py --jobs 4            # every topic's own Lean file still builds
 python3 tools/assumptions.py --check            # ASSUMPTIONS.md is current; no sorry, axiom or opaque
-cmp lean-library/build/theorems.tsv lean-library/theorems.tsv && echo "theorem list current"
+python3 tools/theorem_lists.py --check --built # both theorem lists are current
 ```
 
 `topic_lean.py` reports old drafts listed in [`tools/topic_lean_known.tsv`](../tools/topic_lean_known.tsv) as known
-and fails on anything else. These three need the build first, because they read `lean-library/build/`.
+and fails on anything else. These three need the build first, because they read both packages' `build/`.
 
 ## 4. The Mathlib editions (optional)
 
@@ -155,15 +157,14 @@ lake exe cache get && lake build && lake env lean Check.lean
 | You changed | Run | Commit too |
 |---|---|---|
 | a check script or what it prints | `python3 tools/run_checks.py <path>` | its saved `*_output.txt`, and the folder's `SHA256SUMS` if it has one |
-| a Lean file in the library | `bash lean-library/build.sh`, then the three checks in step 3 | `lean-library/theorems.tsv` (copy of `build/theorems.tsv`), `lean-library/THEOREMS.md`, `ASSUMPTIONS.md`, `assumptions.csv` |
+| a Lean file in either package | `bash lean-causal-composition/build.sh` (builds both), then the three checks in step 3 | each package's `theorems.tsv` and `THEOREMS.md`, `ASSUMPTIONS.md`, `assumptions.csv` |
 | any file in a folder with a `SHA256SUMS` | `cd <folder> && sha256sum -c SHA256SUMS` | the updated `SHA256SUMS` |
 | anything, as the last step before a push to main | `python3 tools/precheck.py` (`--fast` for the generated files and figures only, in seconds) | whatever it changes; push when it ends "All steps passed" |
 
-To regenerate the theorem list and the ledger after a library change:
+To regenerate the theorem lists and the ledger after a library change:
 
 ```
-cp lean-library/build/theorems.tsv lean-library/theorems.tsv
-(cd lean-library && python3 tools/theorems_md.py)   # writes lean-library/THEOREMS.md
+python3 tools/theorem_lists.py                      # writes each package's theorems.tsv and THEOREMS.md
 python3 tools/assumptions.py                        # writes ASSUMPTIONS.md and assumptions.csv
 ```
 
@@ -176,6 +177,6 @@ python3 tools/assumptions.py                        # writes ASSUMPTIONS.md and 
 - **elan can't download the toolchain** (some sandboxes block its download host): download the same version's
   `lean-<version>-linux.zip` from the Lean 4 release page on GitHub (`github.com/leanprover/lean4/releases`), unzip it
   and put its `bin/` folder, which holds both `lean` and `lake`, first on your PATH.
-- **`assumptions.py` or `topic_lean.py` says the build is missing:** run `bash lean-library/build.sh` first.
+- **`assumptions.py` or `topic_lean.py` says the build is missing:** run `bash lean-causal-composition/build.sh` first (it builds both packages).
 - **A check fails on a machine where CI passes:** open an issue with the [setup problem](../.github/ISSUE_TEMPLATE/setup-problem.yml)
   form, and include the failing line from `run_checks.py` and your Python version.

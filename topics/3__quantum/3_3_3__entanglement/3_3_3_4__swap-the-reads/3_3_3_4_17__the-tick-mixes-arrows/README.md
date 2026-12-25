@@ -10,7 +10,7 @@
 
 *The picture:* give each cell a clock hand. How far along it points is how the cell moved. How far across is how much it stood off its neighbour. A tick passes a bit of each hand to the cell next door, turned a little. Nothing gets lost, because what the tick keeps *is* the squares of the hands.
 
-Lean, 187 lines, with no real numbers and no choice: [`Lean_3_3_3_4_17__TheTickMixesArrows.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_17__TheTickMixesArrows.lean). Checked besides: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
+Lean, 187 lines, with no real numbers and no choice: [`Lean_3_3_3_4_17__TheTickMixesArrows.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_17__TheTickMixesArrows.lean). Checked besides: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
 
 ## The statement in full
 

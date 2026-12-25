@@ -9,7 +9,7 @@ explore it freely: "just trying out the model and maybe seeing if there's anythi
 Checks: `checks.py` → `checks_output.txt`, **37/37 pass**; rewinds: `rewind_checks.py` → `rewind_checks_output.txt`,
 **14/14 pass** (numpy, scipy, mpmath, sympy; key laws polished to 30
 digits). Pictures: `figures.py` → `figures/`. Lean: `lean/Lean_3_5_3__Tunnelling.lean`, 10 polynomial identities (3 added with the rewind), compiled in the shared library as
-`FusedAlgebra.Topics.Lean_3_5_3__Tunnelling` (as written).
+`CausalComposition.Topics.Lean_3_5_3__Tunnelling` (as written).
 
 ## What came out, in one paragraph
 

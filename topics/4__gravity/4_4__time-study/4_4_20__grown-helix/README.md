@@ -13,7 +13,7 @@
 rationals and integers mod a prime; about half a second). Numbers in [`results.json`](results.json). Pictures:
 [`figures.py`](figures.py) → [`figures/`](figures/) gh1 to gh4. Hashes: [`SHA256SUMS`](SHA256SUMS).
 **Dec 1, 2026:** the operation-level pieces are now proved in Lean, in
-[`Lean_4_4_20__GrownHelix.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_20__GrownHelix.lean) (11 theorems; claims C27 and C28 in
+[`Lean_4_4_20__GrownHelix.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_20__GrownHelix.lean) (11 theorems; claims C27 and C28 in
 [CLAIMS.md](../../../../docs/CLAIMS.md)). See [Round 2: proving it](#round-2-proving-it-in-lean-dec-1).
 **Dec 4, 2026:** the mass rule is swapped for the built four-part rule; see
 [the swap](#the-swap-dec-4-a-mass-rule-that-keeps-the-writer-at-light-speed). The massless rule, the core result

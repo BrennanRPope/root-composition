@@ -380,7 +380,7 @@ end Doubling
 
 namespace NumberJobs
 
-open LeaningHelix.Zigzag hiding mt flip
+open FlipsOnPairs hiding mt flip
 
 /-- The biquaternions in the join: the quarter turn of space commutes with the quaternion units and squares
     to −1, so the quaternions and it make the biquaternions. -/

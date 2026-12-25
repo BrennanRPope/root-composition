@@ -4,7 +4,7 @@
   Core Lean 4 only (no mathlib), no `sorry`, no imports.
 
   Compiled Nov 25 with the library toolchain (v4.37.0-rc1), unchanged, as
-  FusedAlgebra/Topics/Lean_3_1_5_1_1__BeyondOneLoop.lean: 9 theorems, standard axioms only.
+  CausalComposition/Topics/Lean_3_1_5_1_1__BeyondOneLoop.lean: 9 theorems, standard axioms only.
 
   Only exact polynomial identities over Int live here (divisions are cleared by
   cross-multiplying). The flows themselves are checked numerically in ../checks.py.

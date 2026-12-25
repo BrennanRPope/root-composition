@@ -55,7 +55,7 @@ zero mass stays level, negative mass falls with no floor](figures/cs_one_sign.pn
 
 **1. The runaway.** Adding a pair keeps every kept count and moves the energy by the pair's rest energy. If that is
 below zero, n pairs push the energy below any bound you name
-([`OneSignMass.negative_pair_runs_away`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_18__OneSignMass.lean)). Nothing could be the cheapest state with those counts.
+([`OneSignMass.negative_pair_runs_away`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_18__OneSignMass.lean)). Nothing could be the cheapest state with those counts.
 
 **2. One sign.** So a cheapest state for every set of kept counts forces every pair's rest energy to be at least zero
 (`pair_energy_nonneg`). If the antiparticle has the particle's rest energy (its mirror twin), every kind's rest energy
@@ -153,7 +153,7 @@ held pair in the tick's own field whose energy is its kept quantity.
 
 ## Lean
 
-`lean-library/FusedAlgebra/Topics/Lean_4_4_29_18__ClockSync.lean` (core Lean, no `sorry`). It makes the local-turn assumption explicit as a structure, `LocalClocks` (each point its own clock and inverse, no shared clock), and proves `relink_covariant`, `loop_invariant`, `link_syncs_away`, `series_springs`, `tidal_trace`, `tidal_axis_along`, `tidal_axis_across` and `schwarzschild_g00`. `Lean_4_4_29_18__OneSignMass.lean` (Dec 17): `negative_pair_runs_away`, `pair_energy_nonneg`, `mass_nonneg` and `countingWorld_hasCheapest`, and, for finite worlds, `finite_world_free_pairs`, `packed_world_has_cheapest` and `uniform_floor_iff`; for the tick's own field (Dec 19), `fieldKept_static`, `fieldKept_mirror`, `fieldWorld`, `kink_antikink_same`, `field_floor_iff`, `field_pair_mass` and `bump_moves`. Everything else on this page is numerical.
+`lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_18__ClockSync.lean` (core Lean, no `sorry`). It makes the local-turn assumption explicit as a structure, `LocalClocks` (each point its own clock and inverse, no shared clock), and proves `relink_covariant`, `loop_invariant`, `link_syncs_away`, `series_springs`, `tidal_trace`, `tidal_axis_along`, `tidal_axis_across` and `schwarzschild_g00`. `Lean_4_4_29_18__OneSignMass.lean` (Dec 17): `negative_pair_runs_away`, `pair_energy_nonneg`, `mass_nonneg` and `countingWorld_hasCheapest`, and, for finite worlds, `finite_world_free_pairs`, `packed_world_has_cheapest` and `uniform_floor_iff`; for the tick's own field (Dec 19), `fieldKept_static`, `fieldKept_mirror`, `fieldWorld`, `kink_antikink_same`, `field_floor_iff`, `field_pair_mass` and `bump_moves`. Everything else on this page is numerical.
 
 ## Known vs new
 

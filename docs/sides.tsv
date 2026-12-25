@@ -1,0 +1,37 @@
+place	side	hard	why
+0	math		The operation itself, its number systems and constants.
+0.4.2/EarlyScience	physics	yes	Boyle, Kepler, lenses and resistors read as composition. Its two pure counting facts moved to the math page 9.2.4.
+0.4.4.4/Monopole	math	yes	Called the monopole test, but every theorem is about when tables of numbers group; the magnetic charge is only the page's picture.
+0.4.4.4.1	physics	yes	Reads grouping as turns between neighbouring frames, each with its own zero (axiom 2b), and gets Dirac's charge steps.
+0.4.4.5	math	yes	Builds and breaks number shapes with one knob, for any numbers. The two claims that read the knob as a tick (C136, C139) are physics.
+1	math		The dials.
+1.3.2/EllipticPendulum	math	yes	The pendulum is a picture of the elliptic modulus; the file holds only polynomial identities.
+1.3.2/PendulumLeeYang	math	yes	The same identities compared with the zeros of a counting polynomial.
+2	math		Shapes.
+2.1.3	physics	yes	Reads the sphere as orbits: Kepler, Sommerfeld, the perihelion. The quaternion algebra it uses is small and local.
+3	physics		Quantum theory.
+3.1.5/EIPi	math	yes	Exact identities tying e, i and π to one dial. It sits on a quantum page because that is where they were wanted.
+3.2.10	math	yes	A fact about leftover uncertainty, on the dial of Tsallis entropy. No physical system enters.
+4	physics		Gravity, space and time.
+5	physics		Fields and matter.
+5.2.3	math	yes	Where the zeros of a counting polynomial lie. It came from magnets, but no theorem needs one.
+5.2.4	math	yes	Point processes: probability on finite lists.
+5.2.5	math	yes	A map repeated on a hierarchical graph, and its fixed points.
+5.4.1	math	yes	Identities of soliton polynomials (sums over subsets), the same algebra as page 2.2.7.
+6	math		Famous open problems about equations and numbers.
+6.2	math	yes	Navier–Stokes is studied here as an equation with an open mathematical question, not as a claim about a real fluid.
+6.2.9.3	physics		Particles on a grid of clocks: uses the tick and the pull.
+6.3	math	yes	The algebra behind the Yang–Mills gap, stated as a problem about an equation.
+7	math		Pure mathematics.
+8	physics		Chemistry, biology and engineering: the operation read as a model of nature.
+8.4	math	yes	Finance, rules and consensus: worked examples of the arithmetic. They say nothing about nature and use no physics axiom.
+8.5.2	physics	yes	Energy losses in a data center: physical quantities.
+9	math		Reviews, the proof language, names.
+9.2.5/PhysicsBridges	physics		The physics pages' own copies of the operation, pointed at the core definition.
+9.4.1/PhysicsDeprecated	physics		The physics pages' old names.
+C67	math	yes	Stated on a gravity page, but it is a fact about crossings of lines: the operation has no three-strand braid.
+C99	physics		Knocks out the physics axioms one at a time.
+C123	math	yes	Says "changes of frame" and "half light speed", but every theorem is exact arithmetic on fractions and stands with no physics axiom.
+C136	physics	yes	A fact about the knob of 0.4.4.5, read as the tick.
+C137	physics	yes	The same, read as neighbours that sync.
+C139	physics	yes	The same, with the pull as a meeting with neighbours.

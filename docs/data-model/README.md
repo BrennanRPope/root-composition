@@ -21,7 +21,7 @@ joins them:
 | claims, role core | C id (C01) | [claims.csv](../claims.csv) | yes |
 | claims, role supporting | K id (K001) | [supporting-claims.tsv](../supporting-claims.tsv) | yes |
 | proofs | P id (P0001) | [proof-index.tsv](../proof-index.tsv) | yes |
-| lean_theorems | full Lean name | [lean-library/theorems.tsv](../../lean-library/theorems.tsv) | no, written by the build |
+| lean_theorems | full Lean name | [lean-library/theorems.tsv](../../lean-library/theorems.tsv) (mathematics) and [lean-causal-composition/theorems.tsv](../../lean-causal-composition/theorems.tsv) (physics) | no, written by the build |
 | moves | move name | the move register in [Lean_9_2_5__MoveExamples.lean](../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveExamples.lean), labelled in [move-labels.tsv](../move-labels.tsv) | yes |
 | fields | Structure.field | [fields.tsv](../fields.tsv) | yes |
 | axioms | axiom id (1a, 7c) | [AXIOMS.md](../AXIOMS.md), the only list of axioms | yes, there |

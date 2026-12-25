@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: population biology and epidemics.
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base only.
-  Intended library path: FusedAlgebra/Topics/Biology/Lean_8_2_9__Population.lean
+  Intended library path: CausalComposition/Topics/Biology/Lean_8_2_9__Population.lean
 
   1. Reed–Frost: the chance a susceptible is infected by I infectives is wpow(−1, p, I);
      independent interventions combine by the "or" law; the herd-immunity threshold

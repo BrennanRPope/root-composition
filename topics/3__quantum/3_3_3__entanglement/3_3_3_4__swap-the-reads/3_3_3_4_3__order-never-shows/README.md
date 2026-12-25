@@ -12,7 +12,7 @@ At whole-number arrows as settings the shares are quantum theory's own, the squa
 
 ![Left: two rows of ten boxes, heads and tails; the first seven in each row are blue, marked "number below k: the ends agree". Right: a right triangle with legs 119 and 120 and hypotenuse 169, beside two almost equal bars, 239 and 239.002](figures/ns1_box_and_legs.png)
 
-Lean, with no real numbers and no choice: [`Lean_3_3_3_4_3__OrderNeverShows.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_3__OrderNeverShows.lean). Checked besides, by a script that computes the quantum side on its own: 4 checks, exact
+Lean, with no real numbers and no choice: [`Lean_3_3_3_4_3__OrderNeverShows.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_3__OrderNeverShows.lean). Checked besides, by a script that computes the quantum side on its own: 4 checks, exact
 ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), under a second).
 
 ## The statement in full

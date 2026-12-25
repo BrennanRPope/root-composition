@@ -20,6 +20,9 @@ import csv, os, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import lean_packages as lp
+
 CODE = re.compile(r"^\d(\.\d+)*$")
 FOLDER = re.compile(r"^(\d+(?:_\d+)*)__(.+)$")
 HDR = re.compile(r"^\*\*Tree \[([\d.]+)-([WOSX])\]\(", re.M)
@@ -81,7 +84,7 @@ def main():
                 errs.append(f"{p}/README.md: marked F (forced fit) but has no '## Forced fit' section")
         elif "**forced fit**" in hline:
             errs.append(f"{p}/README.md: header says forced fit, but docs/TREE.tsv doesn't mark it F")
-    for base in ("topics", "lean-library"):
+    for base in ("topics", *lp.FOLDERS):
         for f in sorted((ROOT / base).rglob("Lean_*.lean")):
             m = LEAN.match(f.name)
             if not m:

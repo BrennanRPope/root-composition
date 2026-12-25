@@ -10,7 +10,7 @@
 
 *The picture:* two dancers. Let each take a turn alone, and the two turns add up. Let them take one turn together, pulled both ways at once, and they come round less far than the two turns added. That gap belongs to neither of them. It is the tie.
 
-Lean, 340 lines, with no real numbers and no choice: [`Lean_3_3_3_4_18__OneTickForTwo.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_18__OneTickForTwo.lean). Checked besides: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about three seconds).
+Lean, 340 lines, with no real numbers and no choice: [`Lean_3_3_3_4_18__OneTickForTwo.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_18__OneTickForTwo.lean). Checked besides: 6 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about three seconds).
 
 ## The statement in full
 

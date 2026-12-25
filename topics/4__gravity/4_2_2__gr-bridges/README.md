@@ -135,7 +135,7 @@ is a real, testable lead, but it is existing research and data already squeeze i
 ## Files
 - `checks.py` → `checks_output.txt`, `results.json`: 65 of 65 checks pass (sympy, mpmath, scipy, numpy; about 2 min).
 - `ga.py`: small Clifford-algebra helper (diagonal metric, symbolic).
-- `lean/Lean_4_2_2__GRBridges.lean`: 22 theorems, core Lean 4.37.0-rc1, no sorry; merged as `FusedAlgebra/Topics/Lean_4_2_2__GRBridges`
+- `lean/Lean_4_2_2__GRBridges.lean`: 22 theorems, core Lean 4.37.0-rc1, no sorry; merged as `CausalComposition/Topics/Lean_4_2_2__GRBridges`
   (library builds clean: 112 modules, 2,823 theorems; build.sh, FusedAlgebra.lean, README.md, theorems.tsv, THEOREMS.md updated).
 - `figures/*.svg`: the pictures; `index.html`: the page.
 - Reuses `../4_2_1__general-relativity/grtools.py`.

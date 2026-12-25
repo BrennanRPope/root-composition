@@ -1,4 +1,4 @@
-# FusedAlgebra.Topics.Lean_4_1_2__GravityProbeB
+# CausalComposition.Topics.Lean_4_1_2__GravityProbeB
 
 Theorems (16): GENERAL 12, SAME 4. WEAKER/DIFFERENT/MISSING/VACUOUS: none. Low confidence: none.
 

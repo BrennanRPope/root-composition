@@ -7,7 +7,7 @@ the six Polymath patterns). The repo has several generated files that must be co
 assumptions ledger), and forgetting one turns CI red. This runs them all in the right order.
 
     python3 tools/precheck.py           # regenerate, then the framework checks (no Lean needed)
-    python3 tools/precheck.py --lean    # also build the Lean library and refresh the theorem list
+    python3 tools/precheck.py --lean    # also build both Lean packages and refresh their theorem lists
     python3 tools/precheck.py --check   # change nothing; fail on anything stale, like CI does
     python3 tools/precheck.py --fast    # without the framework checks: the generated files and figures (seconds)
 
@@ -26,7 +26,6 @@ It adds nothing to CI: CI already runs each of these steps on its own. Nothing h
 the Lean build, which only runs with --lean.
 """
 import os
-import shutil
 import subprocess
 import sys
 
@@ -49,18 +48,16 @@ def main():
     flag = ["--check"] if check else []
     ok = True
     if lean:
-        ok &= run("Lean library build (axioms checked)", ["bash", "lean-library/build.sh"])
-        built = os.path.join(ROOT, "lean-library", "build", "theorems.tsv")
-        kept = os.path.join(ROOT, "lean-library", "theorems.tsv")
-        if ok and os.path.exists(built) and not check:
-            shutil.copyfile(built, kept)
-            ok &= run("Theorem list (THEOREMS.md)", [PY, "tools/theorems_md.py"], cwd=os.path.join(ROOT, "lean-library"))
-        if os.path.exists(built):
+        ok &= run("Math library build (axioms checked)", ["bash", "lean-library/build.sh"])
+        ok &= run("Physics library build, on top of it (axioms checked)", ["bash", "lean-causal-composition/build.sh"])
+        if ok:
+            ok &= run("Theorem lists (both packages)", [PY, "tools/theorem_lists.py"] + (["--check", "--built"] if check else []))
             ok &= run("Assumptions ledger", [PY, "tools/assumptions.py"] + flag)
-    if check:
-        ok &= run("Theorem list page (THEOREMS.md) matches theorems.tsv and the doc comments",
-                  [PY, "tools/theorems_md.py", "--check"], cwd=os.path.join(ROOT, "lean-library"))
+    elif check:
+        ok &= run("Theorem list pages (THEOREMS.md) match theorems.tsv and the doc comments",
+                  [PY, "tools/theorem_lists.py", "--check"])
     ok &= run("Tree codes", [PY, "tools/tree.py"])
+    ok &= run("The mathematics never rests on the physics (MATH-AND-PHYSICS.md)", [PY, "tools/sides.py"] + flag)
     ok &= run("Claims table (CLAIMS.md, headlines.csv)", [PY, "tools/claims.py"] + flag)
     ok &= run("Claims map and open tasks", [PY, "tools/claims_map.py"] + flag)
     ok &= run("Coverage map", [PY, "tools/law_coverage.py"] + flag)

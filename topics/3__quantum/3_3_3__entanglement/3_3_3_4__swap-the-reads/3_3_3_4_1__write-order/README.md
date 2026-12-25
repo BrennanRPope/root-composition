@@ -15,7 +15,7 @@ and, if the reading below holds, the answers never show it. **Three things keep 
 answer can ever say which is right. The starts have to be spread evenly and stay unread. And "happened before" is taken here from the light cones of the events; the pair's own strand isn't counted in it, so the log has two kinds of link.
 
 Checked: 11 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), a few seconds; the pair's answers in exact fractions). Lean, with no real numbers and no choice:
-[`Lean_3_3_3_4_1__WriteOrder.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_1__WriteOrder.lean).
+[`Lean_3_3_3_4_1__WriteOrder.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_1__WriteOrder.lean).
 
 ![Left, events after a beginning with curves joining those that have 10, 40, 90 and 160 events behind them; reading A has 55 behind it, reading B 109. Middle, the share of far-apart pairs left undecided falls from about 2 percent to 0.1 percent as the log grows. Right, a reader of the coin sees a signal of 0.71 and a reader of the rest sees none, but the rest sorts the runs into groups that score 4 or 2, never the quantum 2.83.](figures/wo1_write_order.png)
 

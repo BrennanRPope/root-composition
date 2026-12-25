@@ -12,7 +12,7 @@
 fractions and integers mod a prime, plus labelled numeric roots; well under a second). Numbers in
 [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) wr1 to wr4. Hashes:
 [`SHA256SUMS`](SHA256SUMS). **Dec 1, 2026:** W1, W3, W6's two-entry case and W7 are now proved in Lean, in
-[`Lean_4_4_21__WrittenEdge.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_21__WrittenEdge.lean) (7 theorems; claim C29 in [CLAIMS.md](../../../../docs/CLAIMS.md)).
+[`Lean_4_4_21__WrittenEdge.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_21__WrittenEdge.lean) (7 theorems; claim C29 in [CLAIMS.md](../../../../docs/CLAIMS.md)).
 See [Round 3: proving it](#round-3-proving-it-in-lean-dec-1).
 
 ## The result first

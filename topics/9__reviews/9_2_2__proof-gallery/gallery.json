@@ -9633,7 +9633,7 @@
   {
    "name": "DarkSector.redshift_compose",
    "short": "redshift_compose",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 21,
@@ -9664,7 +9664,7 @@
   {
    "name": "DarkSector.redshift_power",
    "short": "redshift_power",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 23,
@@ -9701,7 +9701,7 @@
   {
    "name": "DarkSector.redshift_compose_int",
    "short": "redshift_compose_int",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 28,
@@ -9731,7 +9731,7 @@
   {
    "name": "DarkSector.cube_layers",
    "short": "cube_layers",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 32,
@@ -9765,7 +9765,7 @@
   {
    "name": "DarkSector.cube_is_mpow3",
    "short": "cube_is_mpow3",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 33,
@@ -9803,7 +9803,7 @@
   {
    "name": "DarkSector.lcdm_is_weighted_cube",
    "short": "lcdm_is_weighted_cube",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 37,
@@ -9834,7 +9834,7 @@
   {
    "name": "DarkSector.multAdd_growth_is_exponential",
    "short": "multAdd_growth_is_exponential",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 43,
@@ -9873,7 +9873,7 @@
   {
    "name": "DarkSector.fexp_growth_trivial",
    "short": "fexp_growth_trivial",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 56,
@@ -9904,7 +9904,7 @@
   {
    "name": "DarkSector.fexp_growth_trivial'",
    "short": "fexp_growth_trivial'",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 60,
@@ -9935,7 +9935,7 @@
   {
    "name": "DarkSector.pow_growth_trivial",
    "short": "pow_growth_trivial",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 65,
@@ -9962,7 +9962,7 @@
   {
    "name": "DarkSector.multAdd_ge_add",
    "short": "multAdd_ge_add",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 72,
@@ -9992,7 +9992,7 @@
   {
    "name": "DarkSector.foldMA_ge_sum",
    "short": "foldMA_ge_sum",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 73,
@@ -10025,7 +10025,7 @@
   {
    "name": "DarkSector.corner_le_quarter",
    "short": "corner_le_quarter",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 81,
@@ -10057,7 +10057,7 @@
   {
    "name": "DarkSector.minv_lift",
    "short": "minv_lift",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 92,
@@ -10088,7 +10088,7 @@
   {
    "name": "DarkSector.mu_is_neg_minv",
    "short": "mu_is_neg_minv",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 93,
@@ -10119,7 +10119,7 @@
   {
    "name": "DarkSector.simple_mond_square",
    "short": "simple_mond_square",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 96,
@@ -10148,7 +10148,7 @@
   {
    "name": "DarkSector.deep_mond_square",
    "short": "deep_mond_square",
-   "module": "FusedAlgebra.Topics.Lean_5_5_3__DarkSector",
+   "module": "CausalComposition.Topics.Lean_5_5_3__DarkSector",
    "field": "Dark matter (MOND)",
    "group": "physics",
    "line": 98,
@@ -10178,7 +10178,7 @@
   {
    "name": "DataCenterFused.foldMA_lift_nat",
    "short": "foldMA_lift_nat",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 25,
@@ -10212,7 +10212,7 @@
   {
    "name": "DataCenterFused.lifts_append",
    "short": "lifts_append",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 30,
@@ -10245,7 +10245,7 @@
   {
    "name": "DataCenterFused.foldMA_swap",
    "short": "foldMA_swap",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 36,
@@ -10281,7 +10281,7 @@
   {
    "name": "DataCenterFused.foldMA_split",
    "short": "foldMA_split",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 45,
@@ -10316,7 +10316,7 @@
   {
    "name": "DataCenterFused.scale_anywhere",
    "short": "scale_anywhere",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 52,
@@ -10349,7 +10349,7 @@
   {
    "name": "DataCenterFused.pue_corner",
    "short": "pue_corner",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 56,
@@ -10380,7 +10380,7 @@
   {
    "name": "DataCenterFused.additive_books_corner",
    "short": "additive_books_corner",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 58,
@@ -10410,7 +10410,7 @@
   {
    "name": "DataCenterFused.loss_costs_one_plus_c",
    "short": "loss_costs_one_plus_c",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 61,
@@ -10440,7 +10440,7 @@
   {
    "name": "DataCenterFused.unit_gap",
    "short": "unit_gap",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 68,
@@ -10470,7 +10470,7 @@
   {
    "name": "DataCenterFused.add_unit_iff",
    "short": "add_unit_iff",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 73,
@@ -10502,7 +10502,7 @@
   {
    "name": "DataCenterFused.equal_share",
    "short": "equal_share",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 79,
@@ -10533,7 +10533,7 @@
   {
    "name": "DataCenterFused.cube_layers",
    "short": "cube_layers",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 87,
@@ -10567,7 +10567,7 @@
   {
    "name": "DataCenterFused.spread",
    "short": "spread",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 89,
@@ -10599,7 +10599,7 @@
   {
    "name": "DataCenterFused.spare_fan",
    "short": "spare_fan",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 92,
@@ -10630,7 +10630,7 @@
   {
    "name": "DataCenterFused.spare_fan_helps",
    "short": "spare_fan_helps",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 94,
@@ -10663,7 +10663,7 @@
   {
    "name": "DataCenterFused.stack",
    "short": "stack",
-   "module": "FusedAlgebra.Topics.Lean_8_5_2__DataCenter",
+   "module": "CausalComposition.Topics.Lean_8_5_2__DataCenter",
    "field": "Data-center energy",
    "group": "computing and information",
    "line": 104,
@@ -12808,7 +12808,7 @@
   {
    "name": "SimpleLaws.nonempty_subsets",
    "short": "nonempty_subsets",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 22,
@@ -12842,7 +12842,7 @@
   {
    "name": "SimpleLaws.product_error",
    "short": "product_error",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 30,
@@ -12873,7 +12873,7 @@
   {
    "name": "SimpleLaws.product_error_corner",
    "short": "product_error_corner",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 35,
@@ -12902,7 +12902,7 @@
   {
    "name": "SimpleLaws.constant_product",
    "short": "constant_product",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 42,
@@ -12937,7 +12937,7 @@
   {
    "name": "SimpleLaws.boyle_partner",
    "short": "boyle_partner",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 55,
@@ -12969,7 +12969,7 @@
   {
    "name": "SimpleLaws.boyle_gain_loss",
    "short": "boyle_gain_loss",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 63,
@@ -13006,7 +13006,7 @@
   {
    "name": "SimpleLaws.kepler_third",
    "short": "kepler_third",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 73,
@@ -13040,7 +13040,7 @@
   {
    "name": "SimpleLaws.inverse_square",
    "short": "inverse_square",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 81,
@@ -13074,7 +13074,7 @@
   {
    "name": "SimpleLaws.cooling",
    "short": "cooling",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 89,
@@ -13110,7 +13110,7 @@
   {
    "name": "SimpleLaws.lenses_in_contact",
    "short": "lenses_in_contact",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 108,
@@ -13139,7 +13139,7 @@
   {
    "name": "SimpleLaws.lenses_apart",
    "short": "lenses_apart",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 112,
@@ -13172,7 +13172,7 @@
   {
    "name": "SimpleLaws.squeeze_multiplies",
    "short": "squeeze_multiplies",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 117,
@@ -13203,7 +13203,7 @@
   {
    "name": "SimpleLaws.field_lens",
    "short": "field_lens",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 123,
@@ -13234,7 +13234,7 @@
   {
    "name": "SimpleLaws.parallel_is_inverted_addition",
    "short": "parallel_is_inverted_addition",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 132,
@@ -13268,7 +13268,7 @@
   {
    "name": "SimpleLaws.ladder_fib",
    "short": "ladder_fib",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 151,
@@ -13301,7 +13301,7 @@
   {
    "name": "SimpleLaws.ladder_walls",
    "short": "ladder_walls",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 166,
@@ -13330,7 +13330,7 @@
   {
    "name": "SimpleLaws.ladder_hyperbola",
    "short": "ladder_hyperbola",
-   "module": "FusedAlgebra.Topics.Lean_0_4_2__EarlyScience",
+   "module": "CausalComposition.Topics.Lean_0_4_2__EarlyScience",
    "field": "Early science laws",
    "group": "physics",
    "line": 171,
@@ -14524,7 +14524,7 @@
   {
    "name": "EntropyNoise.sq_nn",
    "short": "sq_nn",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 58,
@@ -14557,7 +14557,7 @@
   {
    "name": "EntropyNoise.pow_nn",
    "short": "pow_nn",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 65,
@@ -14590,7 +14590,7 @@
   {
    "name": "EntropyNoise.pow_le_one'",
    "short": "pow_le_one'",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 69,
@@ -14625,7 +14625,7 @@
   {
    "name": "EntropyNoise.mul_ne_zero'",
    "short": "mul_ne_zero'",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 77,
@@ -14654,7 +14654,7 @@
   {
    "name": "EntropyNoise.mul_bound",
    "short": "mul_bound",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 81,
@@ -14687,7 +14687,7 @@
   {
    "name": "EntropyNoise.certainty_absorbs_iff",
    "short": "certainty_absorbs_iff",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 101,
@@ -14720,7 +14720,7 @@
   {
    "name": "EntropyNoise.escort_powers",
    "short": "escort_powers",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 120,
@@ -14750,7 +14750,7 @@
   {
    "name": "EntropyNoise.lsum_div",
    "short": "lsum_div",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 128,
@@ -14783,7 +14783,7 @@
   {
    "name": "EntropyNoise.div_pow'",
    "short": "div_pow'",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 140,
@@ -14820,7 +14820,7 @@
   {
    "name": "EntropyNoise.pow_ne_zero'",
    "short": "pow_ne_zero'",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 147,
@@ -14855,7 +14855,7 @@
   {
    "name": "EntropyNoise.escort_escort",
    "short": "escort_escort",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 151,
@@ -14892,7 +14892,7 @@
   {
    "name": "EntropyNoise.collision_parseval",
    "short": "collision_parseval",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 187,
@@ -14923,7 +14923,7 @@
   {
    "name": "EntropyNoise.linear_entropy_choi",
    "short": "linear_entropy_choi",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 193,
@@ -14954,7 +14954,7 @@
   {
    "name": "EntropyNoise.midsphere_iff",
    "short": "midsphere_iff",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 198,
@@ -14986,7 +14986,7 @@
   {
    "name": "EntropyNoise.corner_point",
    "short": "corner_point",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 206,
@@ -15014,7 +15014,7 @@
   {
    "name": "EntropyNoise.centre_point",
    "short": "centre_point",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 208,
@@ -15043,7 +15043,7 @@
   {
    "name": "EntropyNoise.edge_midpoint",
    "short": "edge_midpoint",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 212,
@@ -15072,7 +15072,7 @@
   {
    "name": "EntropyNoise.octahedron_in_ball",
    "short": "octahedron_in_ball",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 217,
@@ -15104,7 +15104,7 @@
   {
    "name": "EntropyNoise.ball_in_cube",
    "short": "ball_in_cube",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 229,
@@ -15133,7 +15133,7 @@
   {
    "name": "EntropyNoise.compose_stays_in_ball",
    "short": "compose_stays_in_ball",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 234,
@@ -15163,7 +15163,7 @@
   {
    "name": "EntropyNoise.compose_stays_in_octahedron",
    "short": "compose_stays_in_octahedron",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 244,
@@ -15194,7 +15194,7 @@
   {
    "name": "EntropyNoise.compose_stays_in_cube",
    "short": "compose_stays_in_cube",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 252,
@@ -15222,7 +15222,7 @@
   {
    "name": "EntropyNoise.collision_series",
    "short": "collision_series",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 256,
@@ -15254,7 +15254,7 @@
   {
    "name": "EntropyNoise.map_sq_outer",
    "short": "map_sq_outer",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 263,
@@ -15283,7 +15283,7 @@
   {
    "name": "EntropyNoise.collision_parallel",
    "short": "collision_parallel",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 275,
@@ -15312,7 +15312,7 @@
   {
    "name": "EntropyNoise.depol_point",
    "short": "depol_point",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 287,
@@ -15343,7 +15343,7 @@
   {
    "name": "EntropyNoise.diagonal_crossings",
    "short": "diagonal_crossings",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 293,
@@ -15373,7 +15373,7 @@
   {
    "name": "EntropyNoise.bit_collision",
    "short": "bit_collision",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 299,
@@ -15406,7 +15406,7 @@
   {
    "name": "EntropyNoise.pattern_linear_entropy",
    "short": "pattern_linear_entropy",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 304,
@@ -15445,7 +15445,7 @@
   {
    "name": "EntropyNoise.cancellation_hides",
    "short": "cancellation_hides",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 309,
@@ -15484,7 +15484,7 @@
   {
    "name": "EntropyNoise.gap_two",
    "short": "gap_two",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 323,
@@ -15517,7 +15517,7 @@
   {
    "name": "EntropyNoise.synd_antipodal",
    "short": "synd_antipodal",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 331,
@@ -15544,7 +15544,7 @@
   {
    "name": "EntropyNoise.synd_diagonal",
    "short": "synd_diagonal",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 334,
@@ -15573,7 +15573,7 @@
   {
    "name": "EntropyNoise.syndromes_total",
    "short": "syndromes_total",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 338,
@@ -15605,7 +15605,7 @@
   {
    "name": "EntropyNoise.no_alarm_polar",
    "short": "no_alarm_polar",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 341,
@@ -15639,7 +15639,7 @@
   {
    "name": "EntropyNoise.alarm_polar",
    "short": "alarm_polar",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 342,
@@ -15672,7 +15672,7 @@
   {
    "name": "EntropyNoise.decoder_failure",
    "short": "decoder_failure",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 346,
@@ -15703,7 +15703,7 @@
   {
    "name": "EntropyNoise.alarm_one_coin",
    "short": "alarm_one_coin",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 349,
@@ -15736,7 +15736,7 @@
   {
    "name": "EntropyNoise.chain_rule_pair",
    "short": "chain_rule_pair",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 363,
@@ -15767,7 +15767,7 @@
   {
    "name": "EntropyNoise.nishimori_tanh",
    "short": "nishimori_tanh",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 381,
@@ -15800,7 +15800,7 @@
   {
    "name": "EntropyNoise.kw_lens_polar",
    "short": "kw_lens_polar",
-   "module": "FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_2__EntropyNoise",
    "field": "Entropy and noise",
    "group": "computing and information",
    "line": 396,
@@ -34530,7 +34530,7 @@
   {
    "name": "QuantumNoise.amplitude_damping",
    "short": "amplitude_damping",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 37,
@@ -34560,7 +34560,7 @@
   {
    "name": "QuantumNoise.bit_flip",
    "short": "bit_flip",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 38,
@@ -34590,7 +34590,7 @@
   {
    "name": "QuantumNoise.depolarizing",
    "short": "depolarizing",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 39,
@@ -34621,7 +34621,7 @@
   {
    "name": "QuantumNoise.call_rule_gap",
    "short": "call_rule_gap",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 42,
@@ -34650,7 +34650,7 @@
   {
    "name": "QuantumNoise.stacked_bit_flips",
    "short": "stacked_bit_flips",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 47,
@@ -34688,7 +34688,7 @@
   {
    "name": "QuantumNoise.comp_lx",
    "short": "comp_lx",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 71,
@@ -34715,7 +34715,7 @@
   {
    "name": "QuantumNoise.comp_ly",
    "short": "comp_ly",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 73,
@@ -34742,7 +34742,7 @@
   {
    "name": "QuantumNoise.comp_lz",
    "short": "comp_lz",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 75,
@@ -34769,7 +34769,7 @@
   {
    "name": "QuantumNoise.comp_total",
    "short": "comp_total",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 77,
@@ -34796,7 +34796,7 @@
   {
    "name": "QuantumNoise.faces",
    "short": "faces",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 83,
@@ -34824,7 +34824,7 @@
   {
    "name": "QuantumNoise.maj3_polar",
    "short": "maj3_polar",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 95,
@@ -34856,7 +34856,7 @@
   {
    "name": "QuantumNoise.odd3_polar",
    "short": "odd3_polar",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 98,
@@ -34886,7 +34886,7 @@
   {
    "name": "QuantumNoise.f_fixed",
    "short": "f_fixed",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 101,
@@ -34921,7 +34921,7 @@
   {
    "name": "QuantumNoise.f_helps",
    "short": "f_helps",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 104,
@@ -34953,7 +34953,7 @@
   {
    "name": "QuantumNoise.gx_below",
    "short": "gx_below",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 120,
@@ -34984,7 +34984,7 @@
   {
    "name": "QuantumNoise.gx_above",
    "short": "gx_above",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 121,
@@ -35015,7 +35015,7 @@
   {
    "name": "QuantumNoise.gz_below",
    "short": "gz_below",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 122,
@@ -35046,7 +35046,7 @@
   {
    "name": "QuantumNoise.gz_above",
    "short": "gz_above",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 123,
@@ -35077,7 +35077,7 @@
   {
    "name": "QuantumNoise.macwilliams_rep3",
    "short": "macwilliams_rep3",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 128,
@@ -35110,7 +35110,7 @@
   {
    "name": "QuantumNoise.undetected_two_ways",
    "short": "undetected_two_ways",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 132,
@@ -35140,7 +35140,7 @@
   {
    "name": "QuantumNoise.madd_inverse",
    "short": "madd_inverse",
-   "module": "FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise",
+   "module": "CausalComposition.Topics.Lean_3_5_1__QuantumNoise",
    "field": "Quantum noise",
    "group": "physics",
    "line": 137,
@@ -39067,7 +39067,7 @@
   {
    "name": "ThermoFused.sq_nonneg'",
    "short": "sq_nonneg'",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 37,
@@ -39100,7 +39100,7 @@
   {
    "name": "ThermoFused.sumL_map_mul",
    "short": "sumL_map_mul",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 49,
@@ -39132,7 +39132,7 @@
   {
    "name": "ThermoFused.outer_sum",
    "short": "outer_sum",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 56,
@@ -39165,7 +39165,7 @@
   {
    "name": "ThermoFused.partition_square",
    "short": "partition_square",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 64,
@@ -39195,7 +39195,7 @@
   {
    "name": "ThermoFused.partition_multiplies",
    "short": "partition_multiplies",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 69,
@@ -39223,7 +39223,7 @@
   {
    "name": "ThermoFused.partition_excess",
    "short": "partition_excess",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 76,
@@ -39256,7 +39256,7 @@
   {
    "name": "ThermoFused.free_energy_adds",
    "short": "free_energy_adds",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 81,
@@ -39287,7 +39287,7 @@
   {
    "name": "ThermoFused.third_law_identity",
    "short": "third_law_identity",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 90,
@@ -39317,7 +39317,7 @@
   {
    "name": "ThermoFused.residual_degeneracy",
    "short": "residual_degeneracy",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 93,
@@ -39347,7 +39347,7 @@
   {
    "name": "ThermoFused.pauling_ice",
    "short": "pauling_ice",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 97,
@@ -39389,7 +39389,7 @@
   {
    "name": "ThermoFused.landauer_states",
    "short": "landauer_states",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 103,
@@ -39427,7 +39427,7 @@
   {
    "name": "ThermoFused.cooling_step_pos",
    "short": "cooling_step_pos",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 110,
@@ -39460,7 +39460,7 @@
   {
    "name": "ThermoFused.unattainable",
    "short": "unattainable",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 117,
@@ -39496,7 +39496,7 @@
   {
    "name": "ThermoFused.never_the_wall",
    "short": "never_the_wall",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 125,
@@ -39528,7 +39528,7 @@
   {
    "name": "ThermoFused.equipartition",
    "short": "equipartition",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 133,
@@ -39571,7 +39571,7 @@
   {
    "name": "ThermoFused.fermion_lift",
    "short": "fermion_lift",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 147,
@@ -39604,7 +39604,7 @@
   {
    "name": "ThermoFused.fermion_cube",
    "short": "fermion_cube",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 152,
@@ -39636,7 +39636,7 @@
   {
    "name": "ThermoFused.boson_mode",
    "short": "boson_mode",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 157,
@@ -39669,7 +39669,7 @@
   {
    "name": "ThermoFused.boson_fermion_dual",
    "short": "boson_fermion_dual",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 161,
@@ -39701,7 +39701,7 @@
   {
    "name": "ThermoFused.fermi_velocity_num",
    "short": "fermi_velocity_num",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 167,
@@ -39730,7 +39730,7 @@
   {
    "name": "ThermoFused.fermi_velocity_den",
    "short": "fermi_velocity_den",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 171,
@@ -39760,7 +39760,7 @@
   {
    "name": "ThermoFused.vel_wall_pos",
    "short": "vel_wall_pos",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 178,
@@ -39792,7 +39792,7 @@
   {
    "name": "ThermoFused.vel_wall_neg",
    "short": "vel_wall_neg",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 181,
@@ -39824,7 +39824,7 @@
   {
    "name": "ThermoFused.vel_identity",
    "short": "vel_identity",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 185,
@@ -39856,7 +39856,7 @@
   {
    "name": "ThermoFused.engine_cascade",
    "short": "engine_cascade",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 192,
@@ -39885,7 +39885,7 @@
   {
    "name": "ThermoFused.carnot_series",
    "short": "carnot_series",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 197,
@@ -39918,7 +39918,7 @@
   {
    "name": "ThermoFused.perfect_stage",
    "short": "perfect_stage",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 202,
@@ -39950,7 +39950,7 @@
   {
    "name": "ThermoFused.fridge_cascade",
    "short": "fridge_cascade",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 207,
@@ -39979,7 +39979,7 @@
   {
    "name": "ThermoFused.reverse_is_inverse",
    "short": "reverse_is_inverse",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 213,
@@ -40013,7 +40013,7 @@
   {
    "name": "ThermoFused.fridge_lift",
    "short": "fridge_lift",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 218,
@@ -40045,7 +40045,7 @@
   {
    "name": "ThermoFused.carnot_fridge",
    "short": "carnot_fridge",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 222,
@@ -40076,7 +40076,7 @@
   {
    "name": "ThermoFused.curzon_ahlborn_half",
    "short": "curzon_ahlborn_half",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 227,
@@ -40110,7 +40110,7 @@
   {
    "name": "ThermoFused.ratio_series",
    "short": "ratio_series",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 232,
@@ -40141,7 +40141,7 @@
   {
    "name": "ThermoFused.second_law_composes",
    "short": "second_law_composes",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 237,
@@ -40172,7 +40172,7 @@
   {
    "name": "ThermoFused.map_mul_map",
    "short": "map_mul_map",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 245,
@@ -40201,7 +40201,7 @@
   {
    "name": "ThermoFused.outer_map",
    "short": "outer_map",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 252,
@@ -40231,7 +40231,7 @@
   {
    "name": "ThermoFused.power_sum_multiplies",
    "short": "power_sum_multiplies",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 259,
@@ -40261,7 +40261,7 @@
   {
    "name": "ThermoFused.tsallis_composes",
    "short": "tsallis_composes",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 266,
@@ -40298,7 +40298,7 @@
   {
    "name": "ThermoFused.qlog_qsum",
    "short": "qlog_qsum",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 275,
@@ -40334,7 +40334,7 @@
   {
    "name": "ThermoFused.renyi_adds",
    "short": "renyi_adds",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 281,
@@ -40364,7 +40364,7 @@
   {
    "name": "ThermoFused.decimation_num",
    "short": "decimation_num",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 289,
@@ -40393,7 +40393,7 @@
   {
    "name": "ThermoFused.decimation_den",
    "short": "decimation_den",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 293,
@@ -40423,7 +40423,7 @@
   {
    "name": "ThermoFused.ising_series",
    "short": "ising_series",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 298,
@@ -40453,7 +40453,7 @@
   {
    "name": "ThermoFused.lens_num",
    "short": "lens_num",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 306,
@@ -40485,7 +40485,7 @@
   {
    "name": "ThermoFused.lens_den",
    "short": "lens_den",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 307,
@@ -40518,7 +40518,7 @@
   {
    "name": "ThermoFused.lens_vel",
    "short": "lens_vel",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 309,
@@ -40551,7 +40551,7 @@
   {
    "name": "ThermoFused.lens_involution",
    "short": "lens_involution",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 317,
@@ -40580,7 +40580,7 @@
   {
    "name": "ThermoFused.lens_fixed_point",
    "short": "lens_fixed_point",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 325,
@@ -40609,7 +40609,7 @@
   {
    "name": "ThermoFused.doppler_is_lens",
    "short": "doppler_is_lens",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 331,
@@ -40641,7 +40641,7 @@
   {
    "name": "ThermoFused.stokes_identity",
    "short": "stokes_identity",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 341,
@@ -40673,7 +40673,7 @@
   {
    "name": "ThermoFused.stokes_wall",
    "short": "stokes_wall",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 345,
@@ -40706,7 +40706,7 @@
   {
    "name": "ThermoFused.stokes_num",
    "short": "stokes_num",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 349,
@@ -40735,7 +40735,7 @@
   {
    "name": "ThermoFused.stokes_den",
    "short": "stokes_den",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 350,
@@ -40764,7 +40764,7 @@
   {
    "name": "ThermoFused.stokes_additive",
    "short": "stokes_additive",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 353,
@@ -40795,7 +40795,7 @@
   {
    "name": "ThermoFused.stokes_double_wall",
    "short": "stokes_double_wall",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 360,
@@ -40825,7 +40825,7 @@
   {
    "name": "ThermoFused.stokes_on_border",
    "short": "stokes_on_border",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 362,
@@ -40853,7 +40853,7 @@
   {
    "name": "ThermoFused.shields",
    "short": "shields",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 366,
@@ -40886,7 +40886,7 @@
   {
    "name": "ThermoFused.bond_infinite_T",
    "short": "bond_infinite_T",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 375,
@@ -40918,7 +40918,7 @@
   {
    "name": "ThermoFused.bond_zero_T",
    "short": "bond_zero_T",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 379,
@@ -40947,7 +40947,7 @@
   {
    "name": "ThermoFused.two_spin_no_real_zero",
    "short": "two_spin_no_real_zero",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 382,
@@ -40976,7 +40976,7 @@
   {
    "name": "ThermoFused.chain3_multAdd",
    "short": "chain3_multAdd",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 396,
@@ -41006,7 +41006,7 @@
   {
    "name": "ThermoFused.chain3_factor",
    "short": "chain3_factor",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 401,
@@ -41035,7 +41035,7 @@
   {
    "name": "ThermoFused.chain3_ferro_bound",
    "short": "chain3_ferro_bound",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 407,
@@ -41065,7 +41065,7 @@
   {
    "name": "ThermoFused.chain3_disc",
    "short": "chain3_disc",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 414,
@@ -41097,7 +41097,7 @@
   {
    "name": "ThermoFused.wick_num",
    "short": "wick_num",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 425,
@@ -41124,7 +41124,7 @@
   {
    "name": "ThermoFused.wick_den",
    "short": "wick_den",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 430,
@@ -41150,7 +41150,7 @@
   {
    "name": "ThermoFused.jarzynski_composes",
    "short": "jarzynski_composes",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 437,
@@ -41182,7 +41182,7 @@
   {
    "name": "ThermoFused.hess",
    "short": "hess",
-   "module": "FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics",
+   "module": "CausalComposition.Topics.Lean_5_2_1__Thermodynamics",
    "field": "Thermodynamics",
    "group": "physics",
    "line": 442,

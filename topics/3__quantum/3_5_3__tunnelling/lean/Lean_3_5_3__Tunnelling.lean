@@ -1,6 +1,6 @@
 /-
   Root Composition Theory · tunnelling (DRAFT, Nov 26 2026).
-  First compiled in the shared library on Nov 26 2026, as FusedAlgebra.Topics.Lean_3_5_3__Tunnelling (the three rewind
+  First compiled in the shared library on Nov 26 2026, as CausalComposition.Topics.Lean_3_5_3__Tunnelling (the three rewind
   identities added the same day).
   Core Lean 4 (no mathlib), same style as closed-leads-fresh-look/lean/FreshLook.lean. Polynomial identities over Int only; the averages themselves (Jensen, the Legendre product formula) are
   checked numerically in ../checks.py, not here.

@@ -10,7 +10,7 @@
 
 *The picture:* one cloth, cut by two people who never speak. Where the first cut goes decides what is there for the second. Nothing travels: it is one cloth.
 
-Lean, 162 lines, with no real numbers and no choice: [`Lean_3_3_3_4_13__OneRecord.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_13__OneRecord.lean). Checked besides, by a script on random growing logs: 5 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about five seconds).
+Lean, 162 lines, with no real numbers and no choice: [`Lean_3_3_3_4_13__OneRecord.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_13__OneRecord.lean). Checked besides, by a script on random growing logs: 5 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about five seconds).
 
 ## The statement in full
 

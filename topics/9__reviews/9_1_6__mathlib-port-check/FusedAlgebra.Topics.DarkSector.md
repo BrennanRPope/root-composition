@@ -1,4 +1,4 @@
-# FusedAlgebra.Topics.Lean_5_5_3__DarkSector
+# CausalComposition.Topics.Lean_5_5_3__DarkSector
 
 Theorems: 17. GENERAL 10, SAME 4, DROPPED-OK 3. No findings.
 

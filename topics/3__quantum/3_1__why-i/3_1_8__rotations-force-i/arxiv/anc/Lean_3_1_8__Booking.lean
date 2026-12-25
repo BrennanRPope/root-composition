@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: the shift rule (A4) from composite systems
   (topics/3__quantum/3_1__why-i/3_1_8__rotations-force-i, paper Proposition "shift from composites").
   Core Lean 4 only (no mathlib), no `sorry`.
-  Library path: FusedAlgebra/Topics/Lean_3_1_8__Booking.lean.
+  Library path: CausalComposition/Topics/Lean_3_1_8__Booking.lean.
 
   Two systems A, B. A constant c added to the total energy of non-interacting systems is the same
   joint Hamiltonian whether it is booked to A or to B:

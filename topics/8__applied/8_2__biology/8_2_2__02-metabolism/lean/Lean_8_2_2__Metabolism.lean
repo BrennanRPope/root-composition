@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: metabolism (enzyme mechanisms, nutrient-limited growth).
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base only.
-  Intended library path: FusedAlgebra/Topics/Biology/Lean_8_2_2__Metabolism.lean
+  Intended library path: CausalComposition/Topics/Biology/Lean_8_2_2__Metabolism.lean
 
   1. Two-substrate enzymes. Writing u_A = K_a/A and u_B = K_b/B, the ordered (sequential)
      rate law is V/v = 1 + (u_A ◯_k u_B) with dial k = K_ia/K_a. Ping-pong is dial 0,

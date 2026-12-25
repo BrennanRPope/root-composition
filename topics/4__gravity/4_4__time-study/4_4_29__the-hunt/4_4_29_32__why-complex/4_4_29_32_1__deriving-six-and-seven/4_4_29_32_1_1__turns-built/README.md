@@ -112,7 +112,7 @@ now rests on round 2's instead: a turn has finite order (Tⁿ = id), values don'
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Lean: [Lean_4_4_29_32_1_1__TurnsBuilt.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_1__TurnsBuilt.lean).
+Lean: [Lean_4_4_29_32_1_1__TurnsBuilt.lean](../../../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_32_1_1__TurnsBuilt.lean).
 
 ## Sources
 

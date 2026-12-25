@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: why quantum mechanics needs i (topics/3__quantum/3_1__why-i).
   Core Lean 4 only (no mathlib), no `sorry`, no imports.
-  Library path: FusedAlgebra/Topics/Lean_3_1__WhyI.lean (compiled, 21 theorems, standard axioms only).
+  Library path: CausalComposition/Topics/Lean_3_1__WhyI.lean (compiled, 21 theorems, standard axioms only).
 
   Everything here is a small integer identity behind a picture on the page:
   1. the twist (order gap) is antisymmetric, and between two circle-operation dials it is (k − k₂)·a·b;

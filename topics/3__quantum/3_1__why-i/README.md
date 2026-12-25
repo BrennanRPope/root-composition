@@ -16,7 +16,7 @@
 
 **Lead worth following:** Klauder's *affine quantization* is built on this very group, with [Q, D] = iħQ in place of [Q, P] = iħ. It is the closest existing bridge from our affine twist to quantum mechanics, and it is where the order dial's i would enter. Next step: see whether the dial k (and its centre −1/k) has a natural meaning there.
 
-Checks: `checks.py` → `checks_output.txt`, **44/44 pass** (numpy, sympy, scipy). Lean: `lean/Lean_3_1__WhyI.lean`, 21 small integer identities, **compiled** in the shared library (`FusedAlgebra.Topics.Lean_3_1__WhyI`, standard axioms only, no `sorry`).
+Checks: `checks.py` → `checks_output.txt`, **44/44 pass** (numpy, sympy, scipy). Lean: `lean/Lean_3_1__WhyI.lean`, 21 small integer identities, **compiled** in the shared library (`CausalComposition.Topics.Lean_3_1__WhyI`, standard axioms only, no `sorry`).
 
 Method (Nov 25): build from existing published work, not new inventions. Every claim below cites its source; anything beyond the sources is labeled *ours*.
 
@@ -154,7 +154,7 @@ Multiply the steps of a path in the Heisenberg group and the central part record
 
 - `checks.py` → `checks_output.txt`: 44/44 pass (numpy, sympy, scipy).
 - `figures.py` → `figures/fig1` … `fig14` (PNG, labeled; fig10–14 are the path-integral section).
-- `lean/Lean_3_1__WhyI.lean`: 21 theorems, core Lean 4, no imports, no `sorry`. Compiled in the shared library as `FusedAlgebra/Topics/Lean_3_1__WhyI.lean` (standard axioms only).
+- `lean/Lean_3_1__WhyI.lean`: 21 theorems, core Lean 4, no imports, no `sorry`. Compiled in the shared library as `CausalComposition/Topics/Lean_3_1__WhyI.lean` (standard axioms only).
 - `bridge-paper/` (DRAFT, Nov 28): this paper's widened version, "why quantum needs i, and a small bridge toward gravity": a constant energy shift is invisible only when it commutes with everything, which is why quantum mechanics needs i and exactly where gravity differs. 17 checks, 7 figures; only Part 1 (the short paper's theorem) has steps in Lean. ([write-up](3_1_10__bridge-paper/README.md))
 
 ## Sources

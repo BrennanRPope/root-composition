@@ -68,7 +68,7 @@ is a separate question, answered in each page's "Known vs new" section: a page c
   folder. Folders sort in tree order.
 - **On Lean files,** as `Lean_3_3_1__BornFromLaw.lean`: Lean needs a module name to start with a letter, so the code
   follows the word Lean, and the descriptive name keeps the file readable on its own. The shared library's modules carry
-  the code of the page they belong to (`FusedAlgebra.Topics.Lean_3_1__WhyI`); the core modules sit on the trunk
+  the code of the page they belong to (`CausalComposition.Topics.Lean_3_1__WhyI`); the core modules sit on the trunk
   (`Lean_0_1__Base`, `Lean_0_2_1__Rungs`, `Lean_0_1_2__Cube`). Files built with Mathlib (`lean-library-mathlib/`,
   and the topic files that import Mathlib) keep their names for now: they follow Mathlib's naming, and their build is a
   separate, slow job.

@@ -59,7 +59,7 @@ So the commutator does make a turn appear, and from geometry we're sure of (two 
 - Axiom 7's derivation (step 8) is for one complex value per cell. The general statement (any cell algebras, the freest algebra holding commuting copies of both is their tensor product) is the known universal property, not proved here.
 - Step 8 assumes a record is linear in each cell's slope; step 9 says why that is the unproven piece.
 - Section 5 (step 10) works with 2×2 real maps; "stretch" means a symmetric map; the 3D statement and the turn angles are D12's numerics only. Cells holding stretch values are an addition to the core axioms, used only to see what a commutator would give.
-- D1 to D13 are floating-point checks; the Lean theorems are listed in `lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1__ReadingsFromCore.lean`.
+- D1 to D13 are floating-point checks; the Lean theorems are listed in `lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_32_1__ReadingsFromCore.lean`.
 
 ## Known vs new
 

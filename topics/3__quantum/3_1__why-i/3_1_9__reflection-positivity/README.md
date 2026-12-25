@@ -111,5 +111,5 @@ Connes and Consani (arXiv:2006.13771) prove Weil positivity for the single archi
 - `rp.py`: slices, brute-force Gram matrices, and the violation measure.
 - `checks.py` → `checks_output.txt`: checks R1–R15, all pass.
 - `figures.py` → `figures/f1…f7`.
-- `lean/Lean_3_1_9__ReflectionPositivity.lean`: 23 theorems, core Lean, no sorry. Library path `FusedAlgebra/Topics/Lean_3_1_9__ReflectionPositivity.lean`. Compiled clean on Nov 27 in the shared library as `FusedAlgebra.Topics.Lean_3_1_9__ReflectionPositivity` (namespace `CircleOp.ReflectionPositivity`; library now 3,755 theorems in 172 modules). The topic copy's `MultAdd`, `wAdd` and `wAdd_lift` were renamed to the library's `CircleOp`, `circK` and `circK_lift`; no proof changed.
+- `lean/Lean_3_1_9__ReflectionPositivity.lean`: 23 theorems, core Lean, no sorry. Library path `CausalComposition/Topics/Lean_3_1_9__ReflectionPositivity.lean`. Compiled clean on Nov 27 in the shared library as `CausalComposition.Topics.Lean_3_1_9__ReflectionPositivity` (namespace `CircleOp.ReflectionPositivity`; library now 3,755 theorems in 172 modules). The topic copy's `MultAdd`, `wAdd` and `wAdd_lift` were renamed to the library's `CircleOp`, `circK` and `circK_lift`; no proof changed.
 - `paper-section-DRAFT.tex`: a new section for `rotations-force-i/arxiv/main.tex`. main.tex itself is untouched.

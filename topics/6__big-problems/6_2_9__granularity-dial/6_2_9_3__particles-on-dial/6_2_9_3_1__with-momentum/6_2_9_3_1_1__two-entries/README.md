@@ -183,7 +183,7 @@ the maintainer's call.
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Lean: [Lean_6_2_9_3_1_1__TwoEntries.lean](../../../../../../lean-library/FusedAlgebra/Topics/Lean_6_2_9_3_1_1__TwoEntries.lean).
+Lean: [Lean_6_2_9_3_1_1__TwoEntries.lean](../../../../../../lean-causal-composition/CausalComposition/Topics/Lean_6_2_9_3_1_1__TwoEntries.lean).
 
 ## Sources
 

@@ -62,7 +62,7 @@ Ways to say it that hint at what's underneath. Three, tied to the theory's own w
 
 ## Lean
 
-`FusedAlgebra/Topics/Lean_4_4_29_21__SyncStretch.lean` (core Lean, no mathlib): `shift_blind`, `frame_sync_gamma_one`, `cheapest_ratio`. The γ = 1 of a rate × length = 1 rule to first order is `SpaceCurve.first_order_stretch` (4.4.29.20).
+`CausalComposition/Topics/Lean_4_4_29_21__SyncStretch.lean` (core Lean, no mathlib): `shift_blind`, `frame_sync_gamma_one`, `cheapest_ratio`. The γ = 1 of a rate × length = 1 rule to first order is `SpaceCurve.first_order_stretch` (4.4.29.20).
 
 ## Known vs new
 
