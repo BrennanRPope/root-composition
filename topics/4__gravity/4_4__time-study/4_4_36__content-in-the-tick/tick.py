@@ -28,3 +28,16 @@ def soft_tick(now, before, strength):
     """One row of the same tick at another strength, on a ring: next = 2 now - before + strength (left + right - 2 now)."""
     n = len(now)
     return [2 * now[i] - before[i] + Fraction(strength) * (now[i - 1] + now[(i + 1) % n] - 2 * now[i]) for i in range(n)]
+
+
+def ring_tick(now, before, push):
+    """The size tick at strength 1 on a ring, every place at once: next = left + right - before + push."""
+    n = len(now)
+    return [now[i - 1] + now[(i + 1) % n] - before[i] + push[i] for i in range(n)]
+
+
+def sizes_kept(now, before):
+    """Axiom 3c's quantity for the sizes alone, between two rows: motion squared plus stretch, halved."""
+    n = len(now)
+    motion = sum((a - b) ** 2 for a, b in zip(now, before))
+    return (motion + sum((now[(i + 1) % n] - now[i]) * (before[(i + 1) % n] - before[i]) for i in range(n))) / 2

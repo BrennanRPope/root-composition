@@ -7,4 +7,6 @@
 [PASS] K7 (a miss, kept) crowding out: if every event is as likely to split and each turn costs starts once, the change in starts is the chance times the starts: never less than 0 while strands only start: exact for 200 rows; content weakens empty space's own push and can't turn it into a pull
 [PASS] K8 (a miss, kept) if a place has a fixed number of starts a row and turns take some of them once, resting content changes nothing after it arrives: starts per row stay equal, so the patch is flat by C3 of 4.4.35
 [PASS] K9 the tent becomes the dome if each turn is discounted by how much the patch has narrowed when it happens: rows inside: 2(R − |x|); each times (width then ÷ full width): (R² − x²)/R, exactly, R = 40
-9 of 9 checks pass
+[PASS] K10 sizes alone can't tell which way content pushes: swap big and small and −c becomes +c, with the same kept quantity; and with a push blind to the size it has no floor either way: kept exactly for 100 rows on a ring of 24, both signs; sliding all sizes lowers it without end
+[PASS] K11 with the content's energy counted by the clock of its place, one floor for both picks −c: then the total stays at or above 0; the other way sizes run away: −c: total 0.97, kept to 2e-05, to 6e-06 at half the step; +c: runs away after 2.5 units of time
+11 of 11 checks pass

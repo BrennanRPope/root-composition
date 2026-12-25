@@ -10,28 +10,35 @@
 ![Left, one diamond of light with before, left, right and next. Right, a patch of many such diamonds; five hold a content turn, and only the four outer corners carry a sign](figures/ct1_cell_and_patch.png)
 
 **What this is.** Page 4.4.35 put a rule in by hand: each turn of content takes a little off the growth of its place, for good. This page looks for a reason, on paper first. Checks:
-[`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **9 of 9 pass** in under a second, exact, plain Python; two record misses. Pictures: [`figures.py`](figures.py). In Lean, a draft
-of the patch statement, [not yet compiled](lean/Lean_4_4_36__ContentInTheTick.lean).
+[`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **11 of 11 pass** in under a second, plain Python, all but one exact; two record misses. Pictures: [`figures.py`](figures.py). In Lean, with no real numbers and no choice,
+[the patch statement](lean/Lean_4_4_36__ContentInTheTick.lean); there "turns" are any numbers on the grid, so the doubling version (K3) and content entering this way rest on this page and its checks.
 
-**What it isn't.** One direction of space, so a consistency test and not Einstein's gravity. One assumption is still added, and it is not adopted here.
+**What it isn't.** One direction of space, so a consistency test and not Einstein's gravity. It rests on a reading and an added sentence, named below, and neither is adopted here.
 
 ## The answer first
 
-**Crowding out isn't the reason. The tick is.** Let the size of a place tick the way [core result 2.11](../../../../docs/AXIOMS.md) says any value of a place ticks. Then:
+**Crowding out isn't the reason. The tick is,** on two assumptions:
+
+- **A reading:** the size of a place ticks the way [core result 2.11](../../../../docs/AXIOMS.md) says a value ticks, and keeps its motion. Everything here rests on it, and it isn't derived.
+- **An added sentence:** a content turn enters the size tick of its place, as −c.
+
+From the reading alone:
 
 1. **Empty space is flat,** whatever the sizes begin as. That used to be put in.
 2. **The "for good" is free.** The tick carries on as it was, so whatever changes the growth once has changed it for good.
 3. **There is just one slot where content can enter,** the rest of the tick, and only as a fixed number of steps, the same whatever the size is there.
-4. **The bend of a patch is then −c times the content turns inside,** exactly, in whole numbers, with no smooth limit, for content at rest and on the move.
 
-So most of 4.4.35's rule follows. **What is still added is one sentence: a content turn enters the size tick of its place, as −c.** Its sign and strength are put in.
+With the added sentence: **the bend of a patch is −c times the content turns inside,** exactly, in whole numbers, with no smooth limit, for content at rest and on the move.
+
+**And the minus sign?** Sizes alone can't fix it. A floor for size and content *together* does, if a mark's energy counts by the clock of its place. That is already on the project's list of unproven pieces, and it
+would replace the added sentence rather than join it (step 7). The strength is still put in.
 
 | Step | Relativity: every observer reads the same | Quantum: waves, and a pair read in either order |
 |---|---|---|
 | The size tick with nothing there | **The rule passes**: it names only the four corners of a cell of light, and no rows. The grid it is written on is a separate question ([4.4.32](../4_4_32__fair-grid/README.md)) | **Open**: sizes are definite here |
 | Content in the rest of the tick | **Passes**: a turn is an event, and c is the same for all | **Fits one demand**: it reads an entry already written, never an average. Content in two places at once is not tried |
 
-**Is it a lead worth following? Yes.** It shrinks what has to be assumed to one small, single-purpose statement, and says what would settle it.
+**Is it a lead worth following? Yes.** It shrinks what has to be assumed to a reading of a core result and one small, single-purpose sentence, and says what would settle each.
 
 ## The journey
 
@@ -65,6 +72,8 @@ What can content change? Not the strength, which is fixed. Not a term that looks
 This rules things out. A push that grows with the size, so many steps for each event a place holds, would look at the zero. That is what the second crowding reading does, and it is how empty space
 would push outwards by itself. **Under this reading, content can bend space and emptiness can't.**
 
+This is a match, not a surprise. The known theory has the same fixed push: curvature times volume equals strength times content, and the content inside a patch doesn't change when sizes do.
+
 ### 4. One statement for every patch
 
 Add up next + before − left − right over all cells of a patch. *Shape:* every inner event is the "before" of one cell, the "next" of another, and the left and right of two more: twice added, twice taken off. Only the four corners
@@ -90,22 +99,42 @@ Two routes to gravity looked different: *content slows growth*, and *content slo
 **Discount each turn by how much the patch has narrowed when it happens, and the tent becomes the dome, exactly** (K9). *Equation:* adding (width then ÷ full width) over the rows inside gives (R² − x²)/R. So no rule about a *place* can give
 the dome, since the discount belongs to the stretch being asked about. It would have to come from what an edge carries.
 
+### 7. Which way does content push?
+
+![Left, two straight slopes that fall for ever, one each way. Right, a curve that levels out at a floor, and its mirror image falling away](figures/ct3_floor.png)
+
+[Axiom 3c](../../../../docs/AXIOMS.md) says that the quantity an update keeps has a least value. It fixes which way neighbours pull. Can it fix this sign too?
+
+**With sizes alone, no.** *Shape:* swap big and small. Motion and stretch don't notice, and −c becomes +c (K10). So nothing that treats big and small alike can choose. Worse, a fixed push has no floor either way: slide every size
+along and the kept quantity falls without end. The floor needs something that tells big from small.
+
+**With content's own energy, yes.** Something does tell them apart: a mark's clock. Where the size is bigger, more of the mark's own time passes per step of light, so it turns more often. [Core result 2.8](../../../../docs/AXIOMS.md)'s corollary on the price of energy (C70) puts it as: energy at a
+place counts by the clock there. *Equation:* a mark's energy is m × (one fixed factor)^size. Keep one quantity for both, motion² + stretch² + the marks' energy. A push is what lowers it, so
+
+- the size at the mark is pushed **down**, by an amount in step with how often the mark turns, which is **−c for each turn**, blind to the size, just as step 3 demands;
+- and there is a floor, since no part of the sum goes below zero (K11). With +c the marks' part would fall without end, and sizes run away.
+
+So a floor for size and content together picks −c. In short: *content pulls because a mark costs less where clocks run slow.* It is a known argument in new clothes: a field with positive energy that sources itself on content makes it attract.
+
+**The price.** This trades the added sentence for two others: that energy counts by the clock of its place, which the project already lists as unproven, and that one kept quantity covers sizes and content together. The second is new. It is on paper and in smooth steps: K11 keeps
+its total nearly, not exactly. And with three directions of space the known theory gives the overall size a *negative* energy, so this argument can't simply be carried over; there the shape of space has to do the pulling.
+
 ## What it could become
 
-1. **Derive the last sentence.** The meeting of [core result 2.13](../../../../docs/AXIOMS.md) is the operation: when two entries at a place meet, their steps add. If a turning mark *meets* the size of its place, its entry goes into the rest with no further choice. What it would take: a reason why
+1. **Derive the added sentence.** Step 7 gives one way: show that one kept quantity covers sizes and content, and that energy counts by the clock of its place. Another: the meeting of [core result 2.13](../../../../docs/AXIOMS.md) is the operation: when two entries at a place meet, their steps add. If a turning mark *meets* the size of its place, its entry goes into the rest with no further choice. What it would take: a reason why
    a turn is a meeting with the size, and passing straight on isn't.
-2. **The sign.** Why −c and not +c? Axiom 3c (a floor) fixes the direction of the neighbours' pull. Whether a floor for size and content together fixes this one is the next thing to work out.
-3. **The strength.** One number, the same for every turn. Nothing here sets it; it is where the strength of gravity enters.
+2. **The strength.** One number, the same for every turn. Nothing here sets it; it is where the strength of gravity enters.
+3. **An exact kept quantity in whole numbers** for sizes and turning marks together.
 4. **Two directions of space,** where light rays no longer make a grid and size alone can't carry the shape.
 
 ## Assumptions
 
 - One direction of space, a grid of light rays with an event at every crossing. The size says how much an event counts for; on 4.4.35 the same thing was done by making more events. That the two agree is known geometry in the smooth limit, checked there, not proved.
 - *Readings, not derived:* that the size of a place ticks by 2.11 at all, with 2.11's own reading (ensemble additivity), and that it keeps its motion from tick to tick as in axiom 3c.
-- *Added:* a content turn enters the rest as −c. How content moves is not set.
+- *Added:* a content turn enters the rest as −c; or, in its place, the two statements of step 7. How content moves is not set.
 - Strength 1 is the marginal edge of axiom 3c, where the floor holds but isn't strict.
 - "Emptiness can't bend" is a statement about this reading. Our own universe's growth is speeding up, so with more directions of space something else must enter.
-- K1 to K9 are exact, on the patches and histories listed; the argument of step 4 covers all of them.
+- K1 to K10 are exact, on the patches and histories listed; step 4's argument (in Lean) covers every patch. K11 uses ordinary decimals and small steps.
 
 ## Known vs new
 
@@ -117,6 +146,8 @@ the dome, since the discount belongs to the stretch being asked about. It would 
 | **That form, read for sizes, leaves content one slot: a fixed push, blind to the size** | Ours; not found in a short search |
 | **Crowding out fails: once-only losses are steady, and equal chances never pull** | Ours, short arguments |
 | **The exact whole-number patch statement** | A telescoping sum; not found stated for this use |
+| A push that lowers one shared energy; a positive-energy field of this kind makes content attract | Known (textbook) |
+| **Sizes alone can't choose the sign, and a floor for size and content together picks −c, with −c per turn blind to the size** | Known ingredients; the reading through axiom 3c and turns is ours |
 | **The dome is the tent discounted by the patch's width** | A one-line identity; not looked up |
 
 ## Sources
@@ -126,7 +157,7 @@ the dome, since the discount belongs to the stretch being asked about. It would 
 
 ## Files
 
-- [`tick.py`](tick.py): the size tick on the checkerboard of light rays, corner sums, and the tick at other strengths.
-- [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): K1 to K9.
-- [`figures.py`](figures.py) → [`figures/`](figures/): ct1 and ct2, drawn with [`tools/draw_small.py`](../../../../tools/draw_small.py).
-- [`lean/`](lean/): the patch statement for any number system with adding and multiplying, a draft that reads the library's telescoping sum.
+- [`tick.py`](tick.py): the size tick on the checkerboard of light rays, corner sums, the tick at other strengths, and the kept quantity.
+- [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): K1 to K11.
+- [`figures.py`](figures.py) → [`figures/`](figures/): ct1 to ct3, drawn with [`tools/draw_small.py`](../../../../tools/draw_small.py).
+- [`lean/`](lean/): the patch statement, and flat when nothing turns, for any number system with adding and multiplying; it reads the library's telescoping sum.

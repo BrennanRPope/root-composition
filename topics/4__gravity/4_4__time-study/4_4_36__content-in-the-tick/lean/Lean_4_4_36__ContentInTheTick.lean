@@ -7,9 +7,11 @@
 
   What is stated: sizes are given on a grid of light rays, size i j after i light steps to the right and j to the left.
     1. Added over a patch of m by n cells, next + before − right − left leaves only the patch's four corners.
-    2. So if every cell obeys next = left + right − before − c·turns, the corner sum of every patch is −c times the
-       turns inside it; and with no turns the corners balance.
-  Status: a draft, not yet compiled.
+    2. So if every cell of the patch obeys next = left + right − before − c·turns, its corner sum is −c times the
+       turns inside it.
+    3. With no turns inside, the corners balance: the patch is flat.
+  "Turns" here are any numbers on the grid. That a content mark's turns are what goes there is the page's reading,
+  and the version with doubling (K3) rests on checks.py.
 -/
 import FusedAlgebra.Topics.Lean_0_3_1__E
 
@@ -39,15 +41,27 @@ theorem patch_leaves_corners (size : Nat → Nat → α) (m n : Nat) :
   rw [rsum_telescope (fun j => size m j) n, rsum_telescope (fun j => size 0 j) n]
   constructive_ring
 
-/-- **The bend of a patch is −c times the content turns inside it**, for every size, patch and set of turns, once each
-cell obeys next = left + right − before − c·turns. -/
+/-- **The bend of a patch is −c times the content turns inside it**, for every size and every set of turns, once each
+cell of the patch obeys next = left + right − before − c·turns. -/
 theorem patch_bend_eq_turns_inside (size turns : Nat → Nat → α) (c : α)
-    (tick : ∀ i j, size (i + 1) (j + 1) = size i (j + 1) + size (i + 1) j - size i j - c * turns i j) (m n : Nat) :
+    (m n : Nat) (tick : ∀ i j, i < m → j < n →
+      size (i + 1) (j + 1) = size i (j + 1) + size (i + 1) j - size i j - c * turns i j) :
     size m n + size 0 0 - size m 0 - size 0 n = -c * rsum (fun j => rsum (fun i => turns i j) m) n := by
   rw [← patch_leaves_corners size m n, ← rsum_mul (-c)]
-  refine rsum_congr n fun j _ => ?_
+  refine rsum_congr n fun j hj => ?_
   rw [← rsum_mul (-c)]
-  refine rsum_congr m fun i _ => ?_
-  unfold cellBend; rw [tick i j]; constructive_ring
+  refine rsum_congr m fun i hi => ?_
+  unfold cellBend; rw [tick i j hi hj]; constructive_ring
+
+/-- **With no turns inside, the corners balance**: first + last = left + right, which is what flat means here. -/
+theorem empty_patch_corners_balance (size : Nat → Nat → α) (m n : Nat)
+    (tick : ∀ i j, i < m → j < n → size (i + 1) (j + 1) = size i (j + 1) + size (i + 1) j - size i j) :
+    size m n + size 0 0 = size m 0 + size 0 n := by
+  have bend := patch_bend_eq_turns_inside size (fun _ _ => 0) 0 m n
+    fun i j hi hj => by rw [tick i j hi hj]; constructive_ring
+  have flat : size m n + size 0 0 - size m 0 - size 0 n = 0 := by rw [bend]; constructive_ring
+  calc size m n + size 0 0 = (size m n + size 0 0 - size m 0 - size 0 n) + (size m 0 + size 0 n) := by
+        constructive_ring
+    _ = size m 0 + size 0 n := by rw [flat]; constructive_ring
 
 end ContentInTheTick
