@@ -30,7 +30,10 @@ the idea was already in print, so that nobody reads a match with the literature 
   itself and its consistent cuts are on [4.4.24](../topics/4__gravity/4_4__time-study/4_4_24__down-set-growth/README.md), step 2.
 - *What it could mean here (conjecture):* no single master order; one log for each place, ordered against the others only where signals
   reach.
-- *Tried:* nothing yet under this name. *A test it suggests:* swap two log entries too far apart to signal; nothing that can be measured
+- *Tried (Dec 24):* one line of space, on [4.1.6](../topics/4__gravity/4_1_6__causal-order/README.md). It holds up there as a
+  description: the order that every observer agrees on is exactly "a message could have made the trip", and keeping that order while
+  treating every place alike gives special relativity's speed rule and the operation (Lean). That is known physics retold (Lamport,
+  Zeeman), not evidence that the universe is one. Miss: on one line, order alone is not enough. *A test it suggests:* swap two log entries too far apart to signal; nothing that can be measured
   should change.
 - *Sources:* L. Lamport, "Time, Clocks, and the Ordering of Events in a Distributed System", *Comm. ACM* 21 (1978) 558–565, and his
   notes on it on his [publications page](https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system);

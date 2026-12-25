@@ -8,7 +8,8 @@
 > been retired: its no-sync part follows from 3D space and one light cone ([3.3.3.1](3_3_3_1__no-sync-threads/README.md),
 > C95), and its other two parts from axioms 6 and 7, now core results 2.11 and 2.13 to 2.15 ([3.3.3.2](3_3_3_2__threads-from-products/README.md), C98).
 > Whether axiom 7's product is forced by the operation is asked in [3.3.3.3](3_3_3_3__product-forced/README.md) (Dec 3,
-> C108): it is, for finite cells, given linearity and no order between cells.
+> C108): it is, for finite cells, given linearity and no order between cells. Whether it matters which end is read first
+> is asked in [3.3.3.4](3_3_3_4__swap-the-reads/README.md) (Dec 24, C149): never to the odds, but it must to some values.
 > The page below is kept as written on Dec 1. The axioms as they stand are on [docs/AXIOMS.md](../../../docs/AXIOMS.md).
 
 Question (Dec 1, 2026): does entanglement fall out of the axioms as they stand? The expectation going in was that it

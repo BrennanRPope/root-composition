@@ -608,6 +608,15 @@ theorem CancelEquiv.cons (x : G × Bool) {w w' : List (G × Bool)} (h : CancelEq
   | symm _ ih => exact ih.symm
   | trans _ _ ih1 ih2 => exact ih1.trans ih2
 
+/-- Cancelling inside a word survives putting another word behind. -/
+theorem CancelEquiv.append_right (b : List (G × Bool)) {w w' : List (G × Bool)} (h : CancelEquiv w w') :
+    CancelEquiv (w ++ b) (w' ++ b) := by
+  induction h with
+  | refl => exact .refl _
+  | cancel u v x => simpa only [List.append_assoc, List.cons_append] using CancelEquiv.cancel u (v ++ b) x
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
 /-- Every word is equal up to cancelling to its reduced form. -/
 theorem cancelEquiv_reduceWord : ∀ w : List (G × Bool), CancelEquiv w (reduceWord w)
   | [] => .refl _
@@ -622,6 +631,20 @@ theorem cancelEquiv_reduceWord : ∀ w : List (G × Bool), CancelEquiv w (reduce
       split
       · next hy => subst hy; exact CancelEquiv.cancel [] t x
       · exact .refl _
+
+/-- Pushing a letter on only ever takes letters out: what is left stands in its old order. -/
+theorem pushLetter_sublist (x : G × Bool) : ∀ s : List (G × Bool), (pushLetter x s).Sublist (x :: s)
+  | [] => .refl _
+  | y :: t => by
+    simp only [pushLetter]
+    split
+    · exact .cons x (.cons y (.refl t))
+    · exact .refl _
+
+/-- **Reducing only takes letters out**: the reduced word is what is left of the word, in its old order. -/
+theorem reduceWord_sublist : ∀ w : List (G × Bool), (reduceWord w).Sublist w
+  | [] => .refl _
+  | x :: w => (pushLetter_sublist x (reduceWord w)).trans ((List.Sublist.refl [x]).append (reduceWord_sublist w))
 
 /-- So two words are equal up to cancelling exactly when they reduce to the same word. -/
 theorem cancelEquiv_iff_reduceWord_eq (w w' : List (G × Bool)) :

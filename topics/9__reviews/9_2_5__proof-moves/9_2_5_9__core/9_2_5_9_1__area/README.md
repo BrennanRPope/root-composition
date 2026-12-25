@@ -202,6 +202,8 @@ opposite faces and never the two themselves.
 - [9.2.5.9.1.7 A curve that never stops is never read as rest](9_2_5_9_1_7__steady-curves/README.md): for a curve, the layer aggregates can tell which of
   two steps swapped around an undone one came first, and a curve that never stops and turns gently loses only its clock and its starting point
   (all in Lean; with corners short of straight back, by hand).
+- [9.2.5.9.1.8 Functions on the log of steps](9_2_5_9_1_8__log-functions/README.md): the operations of an event log beside the library's own,
+  and the one that was missing, a compaction that keeps every total.
 
 ## Next steps
 

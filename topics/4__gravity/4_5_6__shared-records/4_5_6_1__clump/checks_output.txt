@@ -1,0 +1,9 @@
+PASS K0 flat, no clump: tie 60, 465 meetings shared, 60 steps down to the first shared meeting and up
+PASS K1 flat: no clump of extra meetings changes the tie, whatever its size, shape or place (32 clumps); counting changes  shared count runs from 465 to 741
+PASS K2 flat: taking meetings away doesn't change the tie either (16 holes); counting changes  shared count runs from 300 to 465
+PASS K3 the tie never passes the number of cells between, and flat space is at that cap
+PASS K4 time back to the first shared meeting drifts from the tie: within the 4 allowed for wide clumps, past it for the tall thin one  worst excess by (cells, layers): {(8, 4): 2, (16, 2): 2, (4, 8): 5, (16, 8): 2}
+PASS K5 growing row, tie below the cap: a clump inside the stretch and off the light path changes neither reading  48 clumps; ties without a clump [60, 72, 73, 75], cap 100
+PASS K6 on the light path the tie moves by a few strands and not in proportion: equal-sized clumps give different changes  clumps of 12 to 15 meetings: 0 to 1; of 60: 0 to 5
+
+7/7 pass

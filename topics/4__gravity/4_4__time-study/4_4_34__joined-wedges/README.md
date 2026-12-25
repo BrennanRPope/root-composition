@@ -82,7 +82,7 @@ grain to split along. This asks for a rule about where the log writes new events
 
 ## A pair to read in either order
 
-What the two-target check for quantum steps should run on this history:
+What the two-target check ([3.3.3.4](../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/README.md)) should run on this history:
 
 1. Start one tied pair at one event: two strands leave it, one left, one right.
 2. Let the rule carry them to two different wedges, at least two edges apart. At k = 1 that takes the age up by about 9.

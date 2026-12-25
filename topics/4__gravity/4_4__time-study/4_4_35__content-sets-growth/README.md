@@ -63,7 +63,7 @@ Written for the number n of events a place holds, this is **next − now = now �
 with a push in it, and here it is space that ticks. Two demands fix the rest of its form:
 
 - *Local, and already written.* It looks only at entries in the log at that place, never at an average over what might be read. A growth that followed an average could be used
-  to signal faster than light (a known trouble with gravity sourced by averages).
+  to signal faster than light (a known trouble with gravity sourced by averages; [4.5.6.2](../../4_5_6__shared-records/4_5_6_2__part-ties/README.md) has the argument for this log).
 - *The same for every observer.* That decides what "content" must mean, in step 4.
 
 ### 3. Reading the bend from counts
@@ -103,9 +103,9 @@ the real test, since it never looks at places or rows.
 **A bound (C10).** Content only uses up starts. A place that begins with s starts a row runs out after s ÷ (pull × turns per row) rows. To go on, and let space shrink, strands would have to *end*. In an append-only log
 an ended strand's value stays written, but nothing reads it on. Whether that is allowed is a real question for the quantum side.
 
-**A miss (C11).** There is a known answer for how much a little energy adds to the *tie* of a stretch of half-length R: it weighs the energy at place x by (R² − x²)/(2R). Our rule changes the bend of that stretch's patch
+**A miss (C11).** There is a known answer, checked in a row of cells on [4.5.6.2](../../4_5_6__shared-records/4_5_6_2__part-ties/README.md), for how much a little energy adds to the *tie* of a stretch of half-length R: it weighs the energy at place x by (R² − x²)/(2R). Our rule changes the bend of that stretch's patch
 with weight R − |x|. Both are largest in the middle and nothing at the edges; with the middles matched they differ by up to a factor of two near the edges. *Shape:* a tent against a dome. So this rule doesn't make up, stretch by stretch,
-for what energy does to ties.
+for what energy does to ties. That page shows on paper that no rule can, by losing cells: cells add up along a row, and a dome doesn't. The step it names as missing is still missing.
 
 ## What it could become
 

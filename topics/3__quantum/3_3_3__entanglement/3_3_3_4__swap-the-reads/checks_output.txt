@@ -1,0 +1,22 @@
+PASS W1 no message joins the two readings, and observers disagree about which came first  (A's tick, B's tick) in three frames: (37/2, 13/2); (10, 10); (13/2, 37/2)
+PASS W2 for all 4096 writers |S| <= 2 + 2 x (setting pairs where the second value changes), on both sides  largest |S| by number of changes: {0: 2, 1: 4, 2: 2, 3: 4, 4: 2}
+PASS W3 forty runs reach 14/5 with a share (14/5 - 2)/8 = 1/10 changed at each side, same table both ways, no signal
+PASS W4a settled at the start: passes relativity, stops at 2
+PASS W4b fixed log with a hidden order: passes both; nothing readable changes, values do  score 478/169 = 2.828402; share changed 109/338 = 0.3225, least possible 0.1036
+PASS W4c one entry for the pair: passes both, no value changes
+PASS W4d the sharp rule signals, so it fails relativity
+PASS W4e order-awareness alone has no cap at 2 sqrt 2: a log can score 4, silent and with equal odds
+PASS W5 in every run past 2 the second value moves with the far setting, so a reader of the whole earlier log could signal  119/169 of runs past 2, 239/338 movable
+PASS W6 orders picked pair by pair can loop: 1 of the 4 picks does (B1 before A1, A2 before B2)
+PASS W7 the README's table is this one
+
+| Step | Relativity | Quantum | Score | Values changed by the swap |
+|---|---|---|---|---|
+| Both answers settled at the start | passes | fails | 2.0000 | none |
+| Fixed log with a write order nobody can read | passes | passes | 2.8284 | 32.2% |
+| One entry for the whole pair | passes | passes | 2.8284 | none; the first reader has no value until the far end is read |
+| A sharp reading rule on a lopsided pair | fails | fails | 2.0000 | none |
+| Fewest changes at score 14/5 (a bound) | passes | fails | 2.8000 | 10.0% |
+| A log that always wins (nothing stops it but the half turn) | passes | fails | 4.0000 | 25.0% |
+
+11/11 pass
