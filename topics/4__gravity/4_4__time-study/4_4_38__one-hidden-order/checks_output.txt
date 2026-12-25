@@ -4,7 +4,7 @@
 [PASS] H4 the past count is itself a tick: next = left + right − before + what is written here, exactly; so it needs no look at the whole log: 56475 births; it is the tick of 4.4.36 with a push of one for each event
 [PASS] H5 past count and longest chain order few far-apart pairs in opposite ways, and more of them with a clump: empty: 0.4% opposite, 0.03% level by past count; clump: 1.4% opposite, 0.01% level by past count
 [PASS] H6 with content carried in the accounts, and nothing looked up at a place, patches bend by the same rule: measured over expected: golden start, everywhere 1.01 ± 0.02, clump 0.97 ± 0.03; silver start, everywhere 1.03 ± 0.01, clump 1.05 ± 0.02
-[PASS] H7 (a miss, as expected) if a place keeps one pot that its events draw on in turn, the history depends on the birth order: 20 orders, 20 histories, from 7493 to 7765 events
+[PASS] H7 (a miss, as expected) if a place keeps one pot that its events draw on in turn, the history depends on the birth order: 20 orders, 20 histories, from 7493 to 7876 events
 [PASS] H8 counted along its own strands an event has slightly less behind it than its light cone holds, by a thin edge that shrinks with age: missing at depth 10, 60, 120: 1.6% (at most 15%), 1.5% (at most 6%), 1.2% (at most 4%); the two orders disagree on 1.2% of far-apart pairs
 [PASS] H9 if a pair's two readings decide where content goes, single runs end in different geometries when the write order is swapped, but the table of geometries is the same: 2 of 8 runs change; 4 geometries, each as often in both orders
 9 of 9 checks pass
