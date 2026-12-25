@@ -8,8 +8,8 @@
 **What this is.** 3.3.3.4 tells its ways out apart on one pair. This page puts two of them on the square, with wires. First, *one entry for the pair*: does the square always have exactly one answer? Second,
 *the hidden order*: a log with one fixed start for any number of pairs, whether its order ever shows, and how much of an order it needs. Pass and miss were written down and committed before each run.
 
-**Dec 25, 2026. One entry fails unless one end secretly goes first. The hidden order passes, and it is much smaller than it looked: one direction for each strand, not a "now" for everywhere.** Swap two far-apart events that no strand joins, and no value in any run
-changes. Swap the two ends of one strand, and values change but no table does. Both are proved for any number of pairs, wires included.
+**Dec 25, 2026. One entry fails unless one end secretly goes first. The hidden order passes, and it is much smaller than it looked: one direction for each tie, not a "now" for everywhere.** Swap two far-apart events that no tie joins, and no value in any run
+changes. Swap the two ends of one tie, and values change but no table does. Both are proved for any number of pairs, wires included.
 
 Checked: 9 checks, exact ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about ten seconds). Lean, with no real numbers and no choice:
 [`Lean_3_3_3_4_2__PairsInASquare.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_3_3_3_4_2__PairsInASquare.lean).
@@ -29,8 +29,8 @@ from order to order. *Miss:* one table that differs.
 
 **3. The step 3.3.3.4.1 assumed.** *Pass:* a proof that swapping two far-apart neighbours in the write order changes no table of that log (`SwapChangesNothing`), for any number of pairs, wires included. *Miss:* a condition it needs that a log of pairs doesn't meet.
 
-**4. The order lives only on strands** (added after 1 to 3 had been run, and before this was). In the log of 2, a value looks only at its own start, its setting and the far end of its own strand. So the hidden thing may be one direction for each strand and nothing more.
-*Pass:* on the square, and on three pairs round a triangle of places, two legal write orders that send every strand the same way write the same values in every run; and the table is the same whichever strand gives way in a loop. *Miss:* a value that depends on more than the directions, or a table that
+**4. The order lives only on ties** (added after 1 to 3 had been run, and before this was). In the log of 2, a value looks only at its own start, its setting and the far end of its own tie. So the hidden thing may be one direction for each tie and nothing more.
+*Pass:* on the square, and on three pairs round a triangle of places, two legal write orders that send every tie the same way write the same values in every run; and the table is the same whichever tie gives way in a loop. *Miss:* a value that depends on more than the directions, or a table that
 changes with the way a loop is broken, which would be a signal.
 
 ## What happened
@@ -49,12 +49,12 @@ square's runs, some value differs between two of the orders (Q5).
 **3. The step 3.3.3.4.1 assumed: a pass, in Lean.** Swapping two far-apart neighbours changes no table, for any number of pairs, wires included (`order_never_shows`), so every legal order gives the same table (`every_legal_order_same_table`). *Shape:* swap the two ends of one pair, and
 the runs change places in twos: each run becomes the one with that pair's coin turned over, or stays as it was. No condition was needed that a log of pairs doesn't meet. Two are needed and stated: a setting looks only at what happened before it, and each pair's coin is even.
 
-**4. The order lives only on strands: a pass, in Lean.** Off the strands a swap changes nothing, not even one value in one run (`off_strand_swap_changes_no_value`). So a run depends on the write order only through which end of each strand goes first
-(`same_directions_same_values`). The square's 6 orders are 3 patterns of directions, and the triangle's 90 are 7 (Q7). *Shape:* light-cone links and strand arrows make one network, and a write order is only a way of laying it out in a line. The order in which other far-apart
+**4. The order lives only on ties: a pass, in Lean.** Off the ties a swap changes nothing, not even one value in one run (`off_tie_swap_changes_no_value`). So a run depends on the write order only through which end of each tie goes first
+(`same_directions_same_values`). The square's 6 orders are 3 patterns of directions, and the triangle's 90 are 7 (Q7). *Shape:* light-cone links and tie arrows make one network, and a write order is only a way of laying it out in a line. The order in which other far-apart
 events are written goes back to being bookkeeping, as on [4.4.21](../../../../4__gravity/4_4__time-study/4_4_21__written-edge/README.md) and [4.4.24](../../../../4__gravity/4_4__time-study/4_4_24__down-set-growth/README.md).
 
-**What sets the priority in a loop?** The square has four patterns of directions and one is never written: the one that closes a loop with "happened before" (Q8). When three of its links are down, the last strand has no choice left. *Which* strand is last is set by the order in which the
-log grows, and nothing on this page picks that. What the page does show is that it can't matter to a reader: the table is the same whichever strand gives way. So the leftover freedom is one direction for each strand, held together by one rule: no loops.
+**What sets the priority in a loop?** The square has four patterns of directions and one is never written: the one that closes a loop with "happened before" (Q8). When three of its links are down, the last tie has no choice left. *Which* tie is last is set by the order in which the
+log grows, and nothing on this page picks that. What the page does show is that it can't matter to a reader: the table is the same whichever tie gives way. So the leftover freedom is one direction for each tie, held together by one rule: no loops.
 
 ## A lead: runs that count as undos
 
@@ -69,11 +69,11 @@ mathematics (Abramsky and Brandenburger 2011, 2014; Al-Safi and Short 2013). Wha
 | Step | Relativity | Quantum |
 |---|---|---|
 | One entry, ends alike, on a wired square | no table to judge: some runs have no answer, some have two | the same |
-| Hidden order, one direction for each strand, any number of pairs | passes: one table for every legal order (Lean) | passes on the square and the triangle: the half-turn rule's table exactly (at settings that score 2.8) |
+| Hidden order, one direction for each tie, any number of pairs | passes: one table for every legal order (Lean) | passes on the square and the triangle: the half-turn rule's table exactly (at settings that score 2.8) |
 
 ## What it could become
 
-- **Strand directions from the growth of the log.** If the rule that grows the log on [4.4.35](../../../../4__gravity/4_4__time-study/4_4_35__content-sets-growth/README.md) says which event is born next, it sets each strand's direction and keeps them free of loops, and there is one order with one reason.
+- **Tie directions from the growth of the log.** If the rule that grows the log on [4.4.35](../../../../4__gravity/4_4__time-study/4_4_35__content-sets-growth/README.md) says which event is born next, it sets each tie's direction and keeps them free of loops, and there is one order with one reason.
 - **More than pairs.** A tie of three or more cells that isn't built from pairs has no single far end to look at. O5a on [3.3.3.4.1](../3_3_3_4_1__write-order/README.md) says the odds rule doesn't mind; a fixed-start log for such ties isn't built.
 - **An even coin, earned,** as on 3.3.3.4.1.
 
@@ -94,7 +94,7 @@ mathematics (Abramsky and Brandenburger 2011, 2014; Al-Safi and Short 2013). Wha
 | Links that ignore distance as the seat of quantum behaviour | known as a programme: Markopoulou and Smolin 2004 |
 | Signed weights over local answers give exactly the tables that can't signal | known: Abramsky and Brandenburger; Al-Safi and Short |
 | One entry past 2 with its ends alike always meets a loop with no answer | a short argument, ours; not searched for in print |
-| A fixed-start log of pairs depends on its write order only through one direction for each strand, and its tables not at all, in Lean | ours, as a statement about this log |
+| A fixed-start log of pairs depends on its write order only through one direction for each tie, and its tables not at all, in Lean | ours, as a statement about this log |
 | Undo weight is twice the swap share | a short step from known results; not found in print in a short search |
 
 ## Sources

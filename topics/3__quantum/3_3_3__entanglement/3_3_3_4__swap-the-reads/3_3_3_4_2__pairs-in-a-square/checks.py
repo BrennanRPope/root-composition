@@ -40,7 +40,7 @@ E = [(p, i) for p in range(3) for i in BIT]                 # pair p joins place
 order_at = {((p, 0), ((p - 1) % 3, 1)) for p in range(3)}
 def ring(e, rec): p, i = e; return 0 if i == 0 else rec[((p + 1) % 3, 0)][0]
 O = legal(E, order_at)
-def way(o): return tuple(o.index((p, 0)) < o.index((p, 1)) for p in range(max(q for q, _ in o) + 1))      # which end of each strand goes first
+def way(o): return tuple(o.index((p, 0)) < o.index((p, 1)) for p in range(max(q for q, _ in o) + 1))      # which end of each tie goes first
 def job(o): return [tuple(sorted(run(s, o, ring).items())) for s in starts(3)]
 with ProcessPoolExecutor(4) as ex: R = list(ex.map(job, O, chunksize=4))
 t0 = Counter(R[0]); N3 = (2 * T) ** 3
@@ -51,10 +51,10 @@ for o, r in zip(O, R): by.setdefault(way(o), []).append(r)
 def setting2(e, rec): return {A1: 0, B2: 1}.get(e, rec[A1][0] if e == A2 else 1 - rec[B2][0] if e == B1 else 0)
 sq = {}
 for o in orders: sq.setdefault(way(o), []).append([run(s, o, setting2) for s in starts(2)])
-check("Q7 the order lives only on strands: orders that send every strand the same way write the same values, run by run", all(r == rs[0] for g in (by, sq) for rs in g.values() for r in rs)
+check("Q7 the order lives only on ties: orders that send every tie the same way write the same values, run by run", all(r == rs[0] for g in (by, sq) for rs in g.values() for r in rs)
       and all(x[0] != y[0] for g in (by, sq) for i, x in enumerate(g.values()) for y in list(g.values())[:i]), f"square: {len(orders)} orders, {len(sq)} patterns of directions; triangle: {len(O)} orders, {len(by)} patterns")
 loops = [w for g, k in ((sq, 2), (by, 3)) for w in product((True, False), repeat=k) if w not in g]
-check("Q8 the one pattern never written is the one that closes a loop, and the table is the same whichever strand gives way", len(loops) == 2, f"missing: {loops}")
+check("Q8 the one pattern never written is the one that closes a loop, and the table is the same whichever tie gives way", len(loops) == 2, f"missing: {loops}")
 # a lead: starts that count as undos
 runs = list(product(BIT, repeat=4)); val = lambda r, a, b: sgn(r[a]) * sgn(r[2 + b]); S1 = lambda r: val(r, 0, 0) + val(r, 0, 1) + val(r, 1, 0) - val(r, 1, 1)
 def signed(s):

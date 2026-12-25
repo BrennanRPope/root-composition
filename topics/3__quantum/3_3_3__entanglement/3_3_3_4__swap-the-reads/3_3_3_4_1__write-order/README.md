@@ -59,7 +59,7 @@ curve does pick out one "now", and the writer uses it. The history supplies it, 
 clump (O4). So the log offers a write order, and endlessly many: any count of an event's past that grows along "happened before" will do.
 
 **5. The pair doesn't notice: a pass.** Two pairs, a chain of four and a lopsided three give the same exact table in every order, 108 write orders in all (O5a). That check multiplies the half-turn chances reading by reading, so it shows that the odds *rule* doesn't care about the order (known: far-apart
-readings commute). A log with a fixed start for several pairs is on [3.3.3.4.2](../3_3_3_4_2__pairs-in-a-square/README.md). The one pair of 3.3.3.4 scores 2.8284 in either order, with 32.2% of the second values changed by the swap (O5b); no clock plays a part in that check. In Lean: if swapping two far-apart *neighbours* in the write order never shows, no legal order shows, for any number of readings (`legal_orders_agree`). That a neighbour swap never shows is the hypothesis there (`SwapChangesNothing`); 3.3.3.4.2 proves it for any number of pairs, and shows that only the order of a strand's two ends matters at all. *Shape:* slide the first event of one order to the front of the other, then do the
+readings commute). A log with a fixed start for several pairs is on [3.3.3.4.2](../3_3_3_4_2__pairs-in-a-square/README.md). The one pair of 3.3.3.4 scores 2.8284 in either order, with 32.2% of the second values changed by the swap (O5b); no clock plays a part in that check. In Lean: if swapping two far-apart *neighbours* in the write order never shows, no legal order shows, for any number of readings (`legal_orders_agree`). That a neighbour swap never shows is the hypothesis there (`SwapChangesNothing`); 3.3.3.4.2 proves it for any number of pairs, and shows that only the order of a tie's two ends matters at all. *Shape:* slide the first event of one order to the front of the other, then do the
 same with the rest.
 
 **6. What must stay unread: as expected, with a surprise.** In the simplest log the start of a pair is a coin (up or down) and a number that settles whether the two answers will agree. Read the coin, and B's odds move by 0.71 when A changes setting: a signal
@@ -105,7 +105,7 @@ This is the one-pair check of 3.3.3.4; the clock plays no part in it.
 
 - One direction of space for the histories. The Lean statements hold for any "happened before" that is transitive and never loops, in any number of directions.
 - "Happened before" is the light cones of the events, not only the strands of 4.4.33 and 4.4.34. Along 4.4.33's strands alone the counts would be quite different, since those never leave their wedge.
-- The writer may use a far entry already written. It reaches it along the pair's own strand, as on 3.3.3.4. This page doesn't derive that link.
+- The writer may use a far entry already written. It reaches it along the pair's own tie, as on 3.3.3.4. This page doesn't derive that link.
 - Each reading has a hidden number of its own, spread evenly. Checked by script only: O2 to O6. O5a covers three states and six choices of settings.
 - The clock comparison (O4) uses one shape of clump.
 
