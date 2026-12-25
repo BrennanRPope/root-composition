@@ -1,0 +1,9 @@
+[PASS] W1 the accounts are whole numbers, and splitting neither makes nor loses any room or any gain: 1400 rows, exactly
+[PASS] W2 the count of events keeps step with the room, though no event knows the count: over 1400 rows a place grows from 40 to 123.9 events and is never more than 0.36 off a straight line
+[PASS] W3 it looks only at what arrives: change the accounts on the right, and nothing changes left of the light ray from there: 200 rows, event by event
+[PASS] W4 with nothing there, space grows and stays flat: golden start: average bend -0.008, scatter 0.024; silver start: average bend +0.002, scatter 0.018
+[PASS] W5 content everywhere bends every patch by minus two times the pull times the turns inside, nothing fitted: measured over expected: golden 1.03 ± 0.01; silver 1.03 ± 0.01
+[PASS] W6 a clump bends space where it is, and not beside it: measured over expected: golden 0.95 ± 0.03; silver 1.06 ± 0.02; beside: -0.011; -0.004
+[PASS] W7 (a miss, kept) if the first accounts are as often nearly full as nearly empty, events split in waves and empty space looks bent: average bend +0.22 with nothing there; the count strays 14.0 events a place from a straight line
+[PASS] W8 (a miss, kept) if the account always goes along with the right-hand strand, it leaves at light speed and the clump's pull is smeared: measured over expected 0.77 ± 0.10
+8 of 8 checks pass

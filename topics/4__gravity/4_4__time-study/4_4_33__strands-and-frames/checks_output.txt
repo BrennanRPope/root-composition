@@ -12,4 +12,7 @@
 [PASS] G4 it grows: inside a wedge two strands come in and two go out, on an edge one comes in and three go out, so new strands start on the edges and each row is one event longer than the last: 3348 inner events, 182 edge events; events in row 1, 5, 20 of one wedge: 1, 5, 20
 [PASS] G5 (a miss, kept) nothing written inside one wedge ever reaches another, since both its strands run along the edges; light crosses all of them: every inner event's two next events stay in its wedge
 [PASS] E1 give every event a strand for every unit and no observer is favoured, but the strands across one unit of space then grow in step with the size of the region: region 10: 5 strands per event, 10 across a unit of space; region 100: 9 strands per event, 68 across a unit of space; region 1000: 15 strands per event, 1220 across a unit of space; region 10000: 19 strands per event, 8362 across a unit of space
-14 of 14 checks pass
+[PASS] T1 the age of an event, counted as how many events lie in its past, grows along every signal and is the same for the golden family of observers: 364 events, 25326 ordered pairs, none the wrong way round
+[PASS] T2 on the golden grid it is the clock time straight from the beginning, squared, over √5, to within two events: off by -1.58 to +0.56
+[PASS] T3 (a bound) many events share an age, so age alone doesn't put every pair in order: 364 of 364 share theirs; an event and its golden boost always do
+17 of 17 checks pass
