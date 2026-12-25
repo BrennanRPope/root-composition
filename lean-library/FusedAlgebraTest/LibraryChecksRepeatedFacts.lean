@@ -63,8 +63,8 @@ def different := "theorem times (a b : Nat) : a * b = b * a := Nat.mul_comm a b\
 #eval expect [("Small.Z", original), ("Small.A", "import Small.Z\n" ++ again)] (passes := false)
   (says := ["another_way repeats one_way (Small.Z)"])
 
--- Two files that don't import each other go by the file's name.
-#eval expect [("Small.B", again), ("Small.A", original)] (passes := false) (says := ["another_way repeats one_way (Small.A)"])
+-- Two files that don't import each other go by the file's name, here against the order they load in: Small.B loads first.
+#eval expect [("Small.A", original), ("Small.B", again)] (passes := false) (says := ["another_way repeats one_way (Small.A)"])
 
 -- The library built on top is the one that repeats, also where no import joins the two files. Only its own theorems are reported.
 #eval expect [("Small.B", original ++ "theorem third (a b : Nat) : a + b = b + a := one_way a b\n"), ("Above.A", again)]

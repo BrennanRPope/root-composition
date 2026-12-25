@@ -3,7 +3,7 @@
 # framework, not the framework itself, so they are kept out of per-push CI (Brennan, Nov 29: "I only want the
 # tests that will behave as unit test for the framework we are relying on to be run on each CI build").
 # Started by hand from the Actions tab (Run workflow). Every check script is in exactly one of the three runs
-# (ci.yml, this one, slow-checks.yml), except the closed results in tools/checks_retired.txt.
+# (ci.yml, this one, slow-checks.yml), except the one-time runs that record a miss (tools/checks_retired.txt).
 name: Research checks
 
 on:

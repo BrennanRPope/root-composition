@@ -59,7 +59,9 @@ class OneScript(RunChecks):
                 self.assert_fails(printing("PASS b", line), why="failing line")
 
     def test_words_that_only_mention_failing_pass(self):
-        for line in ("0 failed", "PASS a: 12 fail the older test, as they should", "PASS a, where a slower clock would FAIL",
+        for line in ("0 failed", "PASS a: 12 fail the older test, as they should",
+                     "K2: PASS 12 fail the older test, as they should", "[PASS] K2 12 fail the older test, as they should",
+                     "Springs FAIL to pull, as expected", "PASS a, where a slower clock would FAIL",
                      "101 PASS, 0 FAIL, of 101 checks"):
             with self.subTest(line):
                 self.assert_passes(printing(line))
@@ -72,6 +74,9 @@ class OneScript(RunChecks):
 
     def test_a_dropped_check_fails_when_no_total_is_printed(self):
         self.assert_fails(printing("PASS a"), ["PASS a", "PASS b"], "1 lines report a pass, and the saved output has 2")
+
+    def test_a_dropped_check_fails_when_the_label_comes_first(self):
+        self.assert_fails(printing("K1: PASS"), ["K1: PASS", "K2: PASS"], "1 lines report a pass, and the saved output has 2")
 
     def test_a_dropped_check_fails_when_a_fraction_could_pass_for_a_total(self):
         self.assert_fails(printing("PASS a", "the slope is 1/2"), ["PASS a", "PASS b", "the slope is 1/2"], "1 lines report a pass")

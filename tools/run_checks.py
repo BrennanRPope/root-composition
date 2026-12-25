@@ -9,7 +9,7 @@ script in its own folder and fails if:
   - the saved checks*_output.txt states a pass count ("29/29", "18 of 18", "49 passed",
     "101 PASS") and the new run does not reach the same count,
   - fewer lines report a pass than in the saved output (a check was dropped, or stopped reporting).
-A run that finds no script to check fails too.
+A run that finds no script to check fails too. A script skipped for a missing module counts as found.
 Scripts with no saved output still have to run cleanly with no FAIL line.
 Some scripts name their working folder as /mnt/project-files/math-theory/<topic> (to import a
 helper such as topics/4__gravity/4_2_2__gr-bridges/ga.py, or to write their output). Those paths are rewritten to
@@ -20,7 +20,7 @@ tools/checks_framework.txt run: the checks of the framework itself. --research r
 script (the research-checks workflow, started by hand), and --slow-only runs the slow numeric runs
 listed in tools/checks_slow.txt (the slow-checks workflow, started by hand). --quick runs framework and
 research together, everything but the slow runs. Every script is in exactly one of the three runs,
-except the closed results in tools/checks_retired.txt, which are kept as a one-time record and run
+except the one-time runs that record a miss, listed in tools/checks_retired.txt, which run
 only when named by path. --shard K/N runs every N-th script starting at the K-th, so CI splits the
 quick run across N jobs with nothing left out.
 A script listed in tools/checks_needing_packages.txt with a Python module CI does not install is
@@ -51,8 +51,6 @@ COUNT_PATTERNS = [
 _LABEL = r"^\s*(?:(?=[\w.-]*\d)[A-Za-z][\w.-]*[:)]?\s+)?\[?"
 FAIL_LINE = re.compile(_LABEL + r"(FAIL|FAILED)\b")
 PASS_VERDICT = re.compile(_LABEL + r"(PASS|PASSED|OK)\b")
-# A line that itself reports a pass ("PASS ... 12 fail Turán") is not a failure count.
-PASS_LINE = re.compile(r"^\s*(PASS|OK)\b")
 WORK_PREFIX = "/mnt/project-files/math-theory/"
 RUNNER = (
     "import sys\n"
@@ -84,6 +82,7 @@ RUNNER = (
     "sys.argv = [path]\n"
     "exec(compile(src, path, 'exec'), {'__name__': '__main__', '__file__': path})\n"
 )
+# Counted only on a line that doesn't itself report a pass: "PASS ... 12 fail Turán" is a pass.
 FAILED_COUNT = re.compile(r"\b([1-9]\d*)\s+(?:checks?\s+)?(?:fail|failed|FAIL)\b", re.I)
 
 
@@ -132,7 +131,7 @@ def run_one(script, timeout, stale_ids=(), cap_threads=True):
         tail = " | ".join(out.strip().splitlines()[-3:])
         problems.append(f"exit code {p.returncode}: {tail[:300]}")
     fails = [l.strip() for l in p.stdout.splitlines()
-             if FAIL_LINE.match(l) or (FAILED_COUNT.search(l) and not PASS_LINE.match(l))]
+             if FAIL_LINE.match(l) or (FAILED_COUNT.search(l) and not PASS_VERDICT.match(l))]
     stale = [l for l in fails if any(re.match(rf"(FAIL|FAILED)\s+{re.escape(i)}\b", l) for i in stale_ids)]
     fails = [l for l in fails if l not in stale]
     if fails:
@@ -186,8 +185,8 @@ def main():
                         sys.exit(f"tools/extra_checks.txt lists {line.strip()}, which does not exist")
                     if p not in scripts:
                         scripts.append(p)
-    # Closed results (tools/checks_retired.txt) are kept as a one-time record and are not run unless
-    # named by path, so CI never shows a known result as red.
+    # One-time runs that record a miss (tools/checks_retired.txt) are not run unless named by path,
+    # so CI never shows a known result as red.
     retired_file = ROOT / "tools" / "checks_retired.txt"
     if not a.paths and retired_file.exists():
         retired = set()

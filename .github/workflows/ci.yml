@@ -112,8 +112,8 @@ jobs:
         # operation) run on every push (Brennan, Nov 29), plus a few light unit tests from research pages,
         # listed at the end of tools/checks_framework.txt. The Lean builds above are the core of CI.
         # Every other quick check runs in research-checks.yml and the slow ones in slow-checks.yml, both
-        # started by hand from the Actions tab. Closed results kept as a one-time record
-        # (tools/checks_retired.txt) are not run anywhere, so CI never shows red on purpose (Brennan, Nov 28).
+        # started by hand from the Actions tab. One-time runs that record a miss
+        # (tools/checks_retired.txt) are not run anywhere, so CI never shows red on purpose.
         run: python tools/run_checks.py --framework --jobs 4 --timeout 600
 
       - name: Topic write-ups still missing an Assumptions section (report only)
