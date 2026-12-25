@@ -151,7 +151,7 @@ erasing heat are handed over (the list is empty), so T2 and T3 stay unprovable. 
 def undoK (k a : Moves.Fraction) : Moves.Fraction := -a / (1 + k * a)
 
 theorem undoK_undoes (k a : Moves.Fraction) (h : 1 + k * a ≠ 0) : CircleOp.circK k a (undoK k a) = 0 := by
-  unfold CircleOp.circK undoK; constructive_arith
+  rw [undoK, ← CircleOp.inverse_ofSlopeNeZero_eq_div k a h]; exact CircleOp.InvertibleOnDial.comp_inverse _
 
 theorem undoK_lift (k a : Moves.Fraction) (h : 1 + k * a ≠ 0) : (1 + k * undoK k a) * (1 + k * a) = 1 := by
   unfold undoK; constructive_arith

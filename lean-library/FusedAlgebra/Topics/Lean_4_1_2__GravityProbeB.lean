@@ -51,12 +51,12 @@ theorem factors_multiply (x : Moves.Fraction) (h2 : 1 - 2 * x ≠ 0) :
 
 /-- **The precession fractions combine by the circle operation**: if 1 − p = (1 − a)(1 − b) then −p = (−a) ◯ (−b). -/
 theorem fractions_fuse (p a b : Moves.Fraction) (h : 1 - p = (1 - a) * (1 - b)) :
-    -p = (-a) ◯ (-b) := by
-  show -p = -a + -b + -a * -b; constructive_arith
+    -p = (-a) ◯ (-b) :=
+  eq_circ_of_one_add_eq_mul (by simpa only [Lean.Grind.Ring.sub_eq_add_neg] using h)
 
 /-- And back: the circle-operation form gives the product of factors. -/
 theorem fuse_factors (a b : Moves.Fraction) : 1 + ((-a) ◯ (-b)) = (1 - a) * (1 - b) := by
-  show 1 + (-a + -b + -a * -b) = (1 - a) * (1 - b); constructive_arith
+  rw [circ_lift]; constructive_ring
 
 /-- The same law is the dial's weight −1: p = a + b − ab ("either twist"). -/
 theorem fuse_weight_minus_one (a b : Moves.Fraction) : -((-a) ◯ (-b)) = a + b + (-1) * a * b := by

@@ -31,6 +31,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 
 namespace JetSolver
 
@@ -80,8 +81,7 @@ def lawInv (k a : K) : K := -a / (1 + k * a)
 
 /-- The operation's inverse undoes the operation, everywhere off the wall 1 + k·a = 0. -/
 theorem law_inv_cancel (k a : K) (h : 1 + k * a ≠ 0) : circK k a (lawInv k a) = 0 := by
-  unfold circK lawInv
-  constructive_arith
+  rw [lawInv, ← inverse_ofSlopeNeZero_eq_div k a h]; exact InvertibleOnDial.comp_inverse _
 
 /-- The implicit (backward) step y(t) = y(t + k) − k·λ·y(t + k) has slope 1/(1 − kλ); that slope
     is the lift of the operation's inverse of −λ. -/

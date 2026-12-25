@@ -102,7 +102,7 @@ theorem sq_diff_is_xor {x y : Moves.Fraction} (hx : IsInd x) (hy : IsInd y) :
 
 /-- The complement conjugates OR into AND: 1 − ((1−x) ◯[−1] (1−y)) = x·y. -/
 theorem de_morgan_and (x y : Moves.Fraction) : 1 - circK (-1) (1 - x) (1 - y) = x * y := by
-  unfold circK; constructive_ring
+  rw [circK_neg_one_one_sub]; constructive_ring
 
 /-- XOR is self-dual under complement of both inputs. -/
 theorem xor_complement (x y : Moves.Fraction) : circK (-2) (1 - x) (1 - y) = circK (-2) x y := by
@@ -136,7 +136,7 @@ theorem inclusion_exclusion (l : List Moves.Fraction) :
   rw [union_neg_foldCirc, ← one_add_foldCirc_eq_corners]; constructive_ring
 
 theorem incl_excl_two (p q : Moves.Fraction) : unionL [p, q] = p + q - p * q := by
-  simp only [unionL]; unfold circK; constructive_ring
+  simp only [unionL, circK_zero]; rw [circK_def]; constructive_ring
 
 
 /-! # 2. Finite probability spaces: dependence is the weight -/
@@ -811,7 +811,7 @@ theorem bayes_odds (p lH lN : Moves.Fraction) (hp0 : p ≠ 0) (hp1 : p ≠ 1) (h
 /-- Two independent pieces of evidence: o·L₁·L₂ − 1 = (o − 1) ◯ (L₁ − 1) ◯ (L₂ − 1). -/
 theorem evidence_circ (o l1 l2 : Moves.Fraction) :
     o * l1 * l2 - 1 = circ (circ (o - 1) (l1 - 1)) (l2 - 1) := by
-  unfold circ; constructive_ring
+  rw [circ_sub_one, circ_sub_one]
 
 /-- The same evidence n times: o·Lⁿ − 1 = (o − 1) ◯ (L − 1)^(◯n), the climb (rung 2). -/
 theorem repeated_evidence (o l : Moves.Fraction) (n : Nat) :

@@ -27,7 +27,8 @@ theorem lift_11 (k q a b : Int) :
     (1 + k * a) * (1 + k * b) + a * (-(q * b)) = (1 - q * a * b) + k * (a + b + k * a * b) := by constructive_ring
 
 /-- top-right entry: (1 + ka) b + a = N -/
-theorem lift_12 (k a b : Int) : (1 + k * a) * b + a * 1 = a + b + k * a * b := by constructive_ring
+theorem lift_12 (k a b : Int) : (1 + k * a) * b + a * 1 = a + b + k * a * b := by
+  rw [show a + b + k * a * b = (1 + k * a) * b + a from Moves.compose_apply k a b, Int.mul_one]
 
 /-- bottom-left entry: −q a (1 + kb) − q b = −q N -/
 theorem lift_21 (k q a b : Int) :
@@ -60,7 +61,7 @@ theorem turning_no_wall (k q l : Moves.Fraction) (h : k * k < 4 * q) : l * l - k
 /-- turning (non-split) torus: u^(p+1) = 1, so v = u^p satisfies v·u = 1 and the circle operation of
     v − 1 and u − 1 is 0: Frobenius sends the point to its circle inverse (a_p = −1) -/
 theorem nonsplit_frob_is_inverse (u v : Int) (h : v * u = 1) : circ (v - 1) (u - 1) = 0 := by
-  unfold circ; constructive_arith
+  rw [circ_sub_one, h]; rfl
 
 /-- split torus: u^p = u, Frobenius fixes the lift (a_p = +1) -/
 theorem split_frob_fixes (u v : Int) (h : v = u) : circ (v - 1) 0 = u - 1 := by

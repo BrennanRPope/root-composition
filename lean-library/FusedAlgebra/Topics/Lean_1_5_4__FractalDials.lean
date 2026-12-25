@@ -5,7 +5,7 @@
   Part of Fused Hyperoperation Algebra. Companion page and checks:
   math-theory/fractal-dials/ (README.md, checks.py, index.html).
 
-  Core Lean 4 only (no mathlib, no imports), no `sorry`. Compiled in the shared
+  Core Lean 4 only (no mathlib), no `sorry`. Compiled in the shared
   library as Topics/Lean_1_5_4__FractalDials (Lean 4.37.0-rc1).
 
   What is proved:
@@ -70,11 +70,10 @@ theorem half_dimension_certificates :
 def mulAdd (a b : Int) : Int := a + b + a * b
 
 /-- Writing sides as 1 + a, the circle operation is plain multiplication of sides. -/
-theorem mulAdd_shift (x y : Int) : mulAdd (x - 1) (y - 1) = x * y - 1 := by
-  simp only [mulAdd, Int.sub_mul, Int.mul_sub, Int.one_mul, Int.mul_one]; constructive_linarith_cases
+theorem mulAdd_shift (x y : Int) : mulAdd (x - 1) (y - 1) = x * y - 1 := CircleOp.circ_sub_one x y
 
-theorem mulAdd_identity (a : Int) : mulAdd a 0 = a ∧ mulAdd 0 a = a := by
-  simp only [mulAdd]; constructive_linarith_cases
+theorem mulAdd_identity (a : Int) : mulAdd a 0 = a ∧ mulAdd 0 a = a :=
+  ⟨CircleOp.circ_zero a, CircleOp.zero_circ a⟩
 
 /-! ## 3. Lattice or not: the wobble dial
 

@@ -192,7 +192,7 @@ theorem ladder_is_step (p : Int × Int) : SimpleLaws.ladderStep p = step 1 (-1) 
 
 /-- Mirror: flipping the sign of every value takes the operation at (k, q) to the operation at (−k, q). -/
 theorem mirror_num (k a b : R) : -(circK k (-a) (-b)) = circK (-k) a b := by
-  unfold circK; constructive_ring
+  rw [circK_flip]; constructive_ring
 
 theorem mirror_den (q a b : R) : 1 - q * (-a) * (-b) = 1 - q * a * b := by constructive_ring
 

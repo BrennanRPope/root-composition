@@ -72,7 +72,7 @@ theorem dial_power_units (k x : R) (n : Nat) : k * wpow k x n = mpow (k * x) n :
 theorem parity_logistic (x : R) : circK (-2) x x = 2 * x * (1 - x) := by unfold circK; constructive_ring
 
 /-- k = −1 (failure union): the dial square is 1 − (1 − x)². -/
-theorem failure_square (x : R) : circK (-1) x x = 1 - (1 - x) * (1 - x) := by unfold circK; constructive_ring
+theorem failure_square (x : R) : circK (-1) x x = 1 - (1 - x) * (1 - x) := circK_either x x
 
 /-- The wall is superattracting: (−1 + h) ◯ (−1 + h) = −1 + h² (multiplier 0). -/
 theorem wall_superattracting (h : R) : msq (-1 + h) = -1 + h * h := by unfold msq circ; constructive_ring

@@ -20,6 +20,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 
 namespace ChemAcids
 open CircleOp
@@ -45,7 +46,7 @@ theorem mediant_below (a1 a2 b1 b2 : Moves.Fraction) (h : b1 * a2 ≤ b2 * a1) :
 
 /-- The dial folded over three equal sites: x ◯[k] x ◯[k] x = 3x + 3k x² + k² x³. -/
 theorem fold_three (k x : Moves.Fraction) : circK k (circK k x x) x = 3 * x + 3 * k * (x * x) + k * k * (x * x * x) := by
-  unfold circK; constructive_ring
+  rw [circK_assoc, ← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]; constructive_ring
 
 /-- Uniform pairwise interaction: β₁ = 3K, β₂ = 3kK², β₃ = k³K³ satisfy β₁³β₃ = β₂³,
     which says the two stepwise ratios K₁/K₂ and K₂/K₃ are equal (equal pKa gaps). -/

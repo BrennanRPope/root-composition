@@ -38,7 +38,8 @@ open CircleOp
 
 -- `amplitude_damping`: same statement as `InfoFused.survival`, kept there (one proof per fact, Dec 17, 2026).
 -- `bit_flip`: same statement as `InfoFused.bsc_polarization`, kept there (one proof per fact, Dec 17, 2026).
-theorem depolarizing (p q : Moves.Fraction) : 1 - 4/3 * circK (-4/3) p q = (1 - 4/3 * p) * (1 - 4/3 * q) := by unfold circK; constructive_arith
+theorem depolarizing (p q : Moves.Fraction) : 1 - 4/3 * circK (-4/3) p q = (1 - 4/3 * p) * (1 - 4/3 * q) :=
+  one_sub_mul_circK_neg (4/3) p q
 /-- The rule from the call, p + q − pq, is the k = −1 rule. It is right for amplitude
     damping. For bit-flips it is off by exactly p·q. -/
 theorem call_rule_gap (p q : Moves.Fraction) : circK (-1) p q - circK (-2) p q = p * q := by unfold circK; constructive_arith

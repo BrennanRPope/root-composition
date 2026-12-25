@@ -23,7 +23,7 @@ open CircleOp
     sets combines those counts by the circle operation (pick from either, or both, but not nothing) -/
 theorem nonempty_subsets (m n : Nat) :
     circ ((2 : Int) ^ m - 1) ((2 : Int) ^ n - 1) = (2 : Int) ^ (m + n) - 1 := by
-  unfold circ; rw [OrderedFieldFacts.pow_add]; constructive_ring
+  rw [circ_sub_one, OrderedFieldFacts.pow_add]
 
 /-! ## Measurement -/
 
@@ -31,7 +31,7 @@ theorem nonempty_subsets (m n : Nat) :
     is the k = 0 shadow that drops the corner e₁e₂) -/
 theorem product_error (x y e1 e2 : Int) :
     (x * (1 + e1)) * (y * (1 + e2)) = (x * y) * (1 + circ e1 e2) := by
-  unfold circ; constructive_ring
+  rw [circ_lift]; constructive_ring
 
 /-- the corner that the first-order rule drops -/
 theorem product_error_corner (e1 e2 : Int) : circ e1 e2 - (e1 + e2) = e1 * e2 := by
@@ -55,11 +55,8 @@ theorem constant_product (P V a b : Int) (hPV : P * V ≠ 0) :
 
 /-- on a field the partner change is the circle inverse −a/(1 + a) -/
 theorem boyle_partner {K : Type} [Lean.Grind.Field K] (a b : K) (ha : 1 + a ≠ 0)
-    (h : circ a b = 0) : b = circInv a := by
-  have h1 : b * (1 + a) = -a := calc b * (1 + a) = circ a b - a := by unfold circ; constructive_ring
-    _ = -a := by rw [h]; constructive_ring
-  unfold circInv
-  exact OrderedFieldFacts.eq_div_of_mul_eq ha h1
+    (h : circ a b = 0) : b = circInv a :=
+  (circ_eq_zero_iff_eq_circInv ha).mp h
 
 /-- pressure gains combine at k = +1 while the matching volume losses combine at k = −1:
     if (1 + a)(1 − d₁) = 1 and (1 + b)(1 − d₂) = 1 then the totals match the same way -/

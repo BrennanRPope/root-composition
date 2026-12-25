@@ -134,7 +134,7 @@ theorem mwc_c_one (L a : R) (n : Nat) :
 
 theorem catch_three (c₁ c₂ c₃ : R) :
     1 - circK (-1) (circK (-1) c₁ c₂) c₃ = (1 - c₁) * (1 - c₂) * (1 - c₃) := by
-  unfold circK; constructive_ring
+  rw [one_sub_circK_neg_one, one_sub_circK_neg_one]
 
 /-- Copying a genome of L bases with error μ per base keeps the master with chance
     (1 − μ)^L = 1 + mpow(−μ, L): the copy loss is a circle power. -/
@@ -146,7 +146,7 @@ theorem copy_loss (μ : R) (L : Nat) : (1 - μ) ^ L = 1 + mpow (-μ) L := by
 /-- Eigen: the master's growth factor σ·(1 + l) minus 1 is the circle operation of the advantage
     s = σ − 1 and the copy loss l. -/
 theorem eigen_excess (s l : R) : (1 + s) * (1 + l) - 1 = s ◯ l := by
-  unfold circ; constructive_ring
+  rw [← circ_lift]; constructive_ring
 
 end Ring
 
@@ -156,10 +156,7 @@ variable {K : Type} [Lean.Grind.Field K]
 /-- **Eigen's error threshold is the circle inverse.** Away from the wall (1 + l ≠ 0), the
     master just holds its own (s ◯ l = 0) exactly when s is the circle inverse of l. -/
 theorem eigen_threshold (s l : K) (h : 1 + l ≠ 0) : s ◯ l = 0 ↔ s = circInv l := by
-  unfold circ circInv
-  constructor
-  · intro e; constructive_arith
-  · intro e; rw [e]; constructive_arith
+  rw [circ_comm]; exact circ_eq_zero_iff_eq_circInv h
 
 /-- A site sitting at the wall −1/ω makes the binding polynomial forget the other site. -/
 theorem bind2_wall (ω a : K) (hω : ω ≠ 0) : bind2 ω a (-1 / ω) = 1 - 1 / ω := by

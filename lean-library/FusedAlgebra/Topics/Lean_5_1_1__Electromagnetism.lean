@@ -146,7 +146,7 @@ theorem dop_vD (D : Moves.Fraction) (h : D * D + 1 ≠ 0) : dop (vD D) = D * D -
 /-- **D² − 1 composes by the circle operation**: (D₁D₂)² − 1 = (D₁² − 1) ◯ (D₂² − 1). -/
 theorem doppler_circ (D1 D2 : Moves.Fraction) :
     (D1 * D2) * (D1 * D2) - 1 = (D1 * D1 - 1) ◯ (D2 * D2 - 1) := by
-  unfold circ; constructive_ring
+  rw [circ_sub_one]; constructive_ring
 
 /-- So the field's light-cone ratio, under two boosts, rides the circle operation of the two d's. -/
 theorem dop_compose (D1 D2 : Moves.Fraction) (h1 : D1 * D1 + 1 ≠ 0) (h2 : D2 * D2 + 1 ≠ 0)
@@ -312,8 +312,8 @@ theorem stokes (b1 s t1 l b2 r t2 : Moves.Fraction) (hs : s ≠ 0) (ht1 : t1 ≠
   constructive_arith
 
 /-- In circle-operation form: the big loop's value is the ◯ of the two plaquette values. -/
-theorem stokes_circ (p1 p2 big : Moves.Fraction) (h : (1 + p1) * (1 + p2) = 1 + big) : big = p1 ◯ p2 := by
-  unfold circ; constructive_linarith
+theorem stokes_circ (p1 p2 big : Moves.Fraction) (h : (1 + p1) * (1 + p2) = 1 + big) : big = p1 ◯ p2 :=
+  eq_circ_of_one_add_eq_mul h.symm
 
 /-! ## 5. Charge conservation is forced -/
 

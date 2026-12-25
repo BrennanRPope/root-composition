@@ -12,9 +12,10 @@
   (The order gap a₁c₂ − a₂c₁ for reforms is already `OrderDial.order_gap`.)
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Lean_0_1__Base
 namespace FreshLook
 
-/-- ∘ₖ on Int, written out so the file stands alone. -/
+/-- ∘ₖ on Int, written out here; it is the base file's `CircleOp.circK` word for word, whose facts it cites. -/
 def circ (k a b : Int) : Int := a + b + k * a * b
 
 theorem phase_average_key (t₁ t₂ : Int) :
@@ -23,8 +24,8 @@ theorem phase_average_key (t₁ t₂ : Int) :
   simp only [circ]; constructive_arith
 
 theorem mean_resistance_circ2 (t₁ t₂ : Int) :
-    1 + 2 * circ 2 t₁ t₂ = (1 + 2 * t₁) * (1 + 2 * t₂) := by
-  simp only [circ]; constructive_arith
+    1 + 2 * circ 2 t₁ t₂ = (1 + 2 * t₁) * (1 + 2 * t₂) :=
+  CircleOp.circK_lift 2 t₁ t₂
 
 theorem conic_norm_mul (a x₁ y₁ x₂ y₂ : Int) :
     a * (x₁ * y₂ + y₁ * x₂) * (x₁ * y₂ + y₁ * x₂) + (y₁ * y₂ - a * x₁ * x₂) * (y₁ * y₂ - a * x₁ * x₂)

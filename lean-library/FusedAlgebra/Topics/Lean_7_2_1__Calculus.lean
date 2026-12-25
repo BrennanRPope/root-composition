@@ -38,6 +38,7 @@ import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
+import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 
 namespace CircleOp.Calculus
 
@@ -106,7 +107,7 @@ theorem product_rule_step (f g d e : Nat → R)
     (hf : ∀ k, f (k + 1) = circ (f k) (d k))
     (hg : ∀ k, g (k + 1) = circ (g k) (e k)) (k : Nat) :
     circ (f (k + 1)) (g (k + 1)) = circ (circ (f k) (g k)) (circ (d k) (e k)) := by
-  rw [hf, hg]; unfold circ; constructive_ring
+  rw [hf, hg]; simp only [← circK_one]; constructive_ac
 
 /-- The integral of d ◯ e is the integral of d ◯ the integral of e. -/
 theorem mint_circ (d e : Nat → R) (n : Nat) :
@@ -204,7 +205,7 @@ theorem ftc_mslope (f : Nat → K) (h : ∀ k, 1 + f k ≠ 0) (n : Nat) :
 
 /-- Time-scale inverse ⊖p = −p/(1 + h·p): exists exactly off the wall. -/
 theorem ts_inverse (h p : K) (hp : 1 + h * p ≠ 0) : circK h p (-p / (1 + h * p)) = 0 := by
-  unfold circK; constructive_arith
+  rw [← inverse_ofSlopeNeZero_eq_div h p hp]; exact InvertibleOnDial.comp_inverse _
 
 end Field
 

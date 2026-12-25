@@ -30,8 +30,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-! ## 1. Bliss independence -/
 
 /-- Survivals multiply, so effects combine by the "or" law, dial −1. -/
-theorem bliss_or (a b : R) : 1 - (1 - a) * (1 - b) = circK (-1) a b := by
-  unfold circK; constructive_ring
+theorem bliss_or (a b : R) : 1 - (1 - a) * (1 - b) = circK (-1) a b := (circK_either a b).symm
 
 /-! ## 2. The Chou–Talalay dial -/
 

@@ -41,8 +41,8 @@ variable {R : Type} [CommRing R]
 
 /-- Rescaling: if k'·s = k, the dial k' on (s·a, s·b) is s times the dial k on (a, b). -/
 theorem dial_rescale (k k' s a b : R) (h : k' * s = k) :
-    circK k' (s * a) (s * b) = s * circK k a b := by
-  unfold circK; rw [← h]; constructive_arith
+    circK k' (s * a) (s * b) = s * circK k a b :=
+  (circK_rescale k k' s a b h).symm
 
 -- `dial_zero` (At weight zero the dial is plain addition): same statement as `ShapeDependencies.addition_is_dial_zero`, kept there (one proof per fact, Dec 17, 2026).
 

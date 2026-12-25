@@ -258,7 +258,7 @@ theorem fadd_group : CommGroupLaws (fadd (R := R)) (-1) :=
 -- `circ_fadd_distrib` (The circle operation distributes over shifted addition): same statement as `RungOneLineage.multAdd_fadd_distrib_from_unified`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The fused zero −1 absorbs under the fused product (it is the wall). -/
-theorem fused_zero_absorbs (a : R) : circ a (-1) = -1 := by unfold circ; constructive_ring
+theorem fused_zero_absorbs (a : R) : circ a (-1) = -1 := (circ_comm a (-1)).trans (neg_one_absorbs a)
 
 /-- The shift is a ring isomorphism (R, fadd, ◯) ≅ (R, +, ·): it carries both operations. -/
 theorem shift_ring_hom (a b : R) :

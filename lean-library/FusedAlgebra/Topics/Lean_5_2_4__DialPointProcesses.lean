@@ -87,11 +87,11 @@ theorem fold_boson (l : List Moves.Fraction) : fold 1 l = foldCirc l := by
 
 /-- Order of the modes never matters. -/
 theorem fold_swap (k x y : Moves.Fraction) (l : List Moves.Fraction) : fold k (x :: y :: l) = fold k (y :: x :: l) := by
-  simp only [fold]; unfold circK; constructive_ring
+  simp only [fold]; rw [← circK_assoc, circK_comm k x y, circK_assoc]
 
 /-- Two modes, written out: the corner carries the dial weight. -/
 theorem fold_two (k a b : Moves.Fraction) : fold k [a, b] = a + b + k * a * b := by
-  simp only [fold]; unfold circK; constructive_ring
+  simp only [fold, circK_zero]; exact circK_def k a b
 
 theorem prodL_zero_of_mem (l : List Moves.Fraction) (y : Moves.Fraction) (h : y ∈ l) (h0 : y = 0) : prodL l = 0 := by
   induction l with
@@ -204,13 +204,8 @@ theorem var_from_fact2 (k : Moves.Fraction) (l : List Moves.Fraction) :
 /-! # 3. Superposition: m copies of (k, K) are (k/m, m·K) -/
 
 /-- The dial identity behind it: scaling values by c and the weight by 1/c. -/
-theorem dial_rescale (k a b c : Moves.Fraction) (hc : c ≠ 0) : c * circK k a b = circK (k / c) (c * a) (c * b) := by
-  unfold circK
-  have : k / c * (c * a) * (c * b) = c * (k * a * b) := by
-    rw [OrderedFieldFacts.div_def]
-    have e : k * c⁻¹ * (c * a) * (c * b) = (c * c⁻¹) * (c * (k * a * b)) := by constructive_ring
-    rw [e, OrderedFieldFacts.mul_inv_cancel c hc]; constructive_ring
-  rw [this]; constructive_ring
+theorem dial_rescale (k a b c : Moves.Fraction) (hc : c ≠ 0) : c * circK k a b = circK (k / c) (c * a) (c * b) :=
+  circK_rescale k (k / c) c a b (OrderedFieldFacts.div_mul_cancel hc)
 
 /-- The lifted kernel k·K is what the count sees: unchanged by (k, K) ↦ (k/c, cK). -/
 theorem lifted_kernel_same (k x c : Moves.Fraction) (hc : c ≠ 0) : (k / c) * (c * x) = k * x := by

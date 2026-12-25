@@ -3,7 +3,7 @@ import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 /-
   Fused Hyperoperation Algebra: e, i and π from one dial (topics/3__quantum/3_1__why-i/3_1_5__e-i-pi).
-  Core Lean 4 only (no mathlib), no `sorry`, no imports.
+  Core Lean 4 only (no mathlib), no `sorry`.
   Library path: FusedAlgebra/Topics/Lean_3_1_5__EIPi.lean (compiled, standard axioms only).
 
   Only exact integer identities live here. The limits (e as the chain of n tiny steps,
@@ -36,24 +36,22 @@ namespace EIPi
 def circK (k a b : Int) : Int := a + b + k * a * b
 
 /-- The lift 1 + k·x turns the dial into ordinary multiplication. -/
-theorem lift_two (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
-  unfold circK; constructive_ring
+theorem lift_two (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := CircleOp.circK_lift k a b
 
 theorem lift_three (k a b c : Int) :
     1 + k * circK k (circK k a b) c = (1 + k * a) * (1 + k * b) * (1 + k * c) := by
-  unfold circK; constructive_ring
+  rw [lift_two, lift_two]
 
 /-- Chaining is associative, so "n steps" has one meaning. -/
-theorem circK_assoc (k a b c : Int) : circK k (circK k a b) c = circK k a (circK k b c) := by
-  unfold circK; constructive_ring
+theorem circK_assoc (k a b c : Int) : circK k (circK k a b) c = circK k a (circK k b c) :=
+  CircleOp.circK_assoc k a b c
 
-theorem circK_zero (k a : Int) : circK k a 0 = a := by
-  unfold circK; constructive_ring
+theorem circK_zero (k a : Int) : circK k a 0 = a := CircleOp.circK_zero k a
 
 /-! ## 2. Choosing a dial is choosing a direction for the inputs -/
 
-theorem dial_is_direction (k a b : Int) : k * circK k a b = circK 1 (k * a) (k * b) := by
-  unfold circK; constructive_ring
+theorem dial_is_direction (k a b : Int) : k * circK k a b = circK 1 (k * a) (k * b) :=
+  (CircleOp.circK_scale k a b).trans (CircleOp.circK_one (k * a) (k * b)).symm
 
 /-! ## 3. Discrete Euler on the Gaussian integers -/
 
@@ -98,8 +96,8 @@ theorem G_lift_hom (x y : G) : G.lift (G.circ x y) = G.mul (G.lift x) (G.lift y)
 /-! ## 4. Local tomography is the circle operation of parameter counts -/
 
 /-- Hardy's K_AB = K_A·K_B, read as the circle operation of the counts minus one. -/
-theorem counts_circ (KA KB : Int) : KA * KB - 1 = circK 1 (KA - 1) (KB - 1) := by
-  unfold circK; constructive_ring
+theorem counts_circ (KA KB : Int) : KA * KB - 1 = circK 1 (KA - 1) (KB - 1) :=
+  ((CircleOp.circK_one (KA - 1) (KB - 1)).trans (CircleOp.circ_sub_one KA KB)).symm
 
 /-- Complex counts K(n) = n² always satisfy it: (a²)(b²) − 1 = (a² − 1) ∘₁ (b² − 1). -/
 theorem complex_counts (a b : Int) :

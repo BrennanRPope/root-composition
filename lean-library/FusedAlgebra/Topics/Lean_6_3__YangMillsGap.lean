@@ -50,7 +50,7 @@ theorem twisted_gap (t : R) : (1 - t) * (1 - t) - t * t = 1 - 2 * t := by
 /-- 4. Abelian plaquette: shared dial k, any order of the four links gives the same holonomy. -/
 theorem abelian_plaquette_order_free (k a b c e : R) :
     circK k (circK k (circK k a b) c) e = circK k (circK k (circK k e c) b) a := by
-  unfold circK; constructive_ring
+  constructive_ac
 
 end CommRingPart
 

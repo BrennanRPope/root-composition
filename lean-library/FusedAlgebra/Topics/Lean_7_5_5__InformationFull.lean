@@ -70,7 +70,7 @@ theorem qlog_of_root (m : Nat) (hm : m ≠ 0) (x y : Moves.Fraction) (h : y ^ m 
 /-- k = −1 (Tsallis q = 2): ln x = 1 − 1/x, and it obeys the union rule. -/
 theorem qlog_neg_one (x y : Moves.Fraction) (hx : x ≠ 0) (hy : y ≠ 0) :
     1 - 1 / (x * y) = circK (-1) (1 - 1 / x) (1 - 1 / y) := by
-  unfold circK
+  rw [circK_neg_one_one_sub]
   have : x * y ≠ 0 := by constructive_arith
   constructive_arith
 
@@ -165,7 +165,7 @@ theorem sm_compose (E : Moves.Fraction → Moves.Fraction) (k : Moves.Fraction) 
 
 /-- Flipping the weight: the dial at −k is the dial at k read on negatives. -/
 theorem flip_weight (k a b : Moves.Fraction) : circK (-k) a b = -(circK k (-a) (-b)) := by
-  unfold circK; constructive_ring
+  rw [circK_flip]; constructive_ring
 
 /-! # 4. Binary trees: grafting is the circle operation -/
 
@@ -257,8 +257,8 @@ theorem channel_det (a b a2 b2 : Moves.Fraction) :
       = (1 - a - b) * (1 - a2 - b2) := by constructive_ring
 
 /-- The binary symmetric channel (s = 2p): the union rule on 2p is the parity rule on p. -/
-theorem bsc_from_union (p q : Moves.Fraction) : circK (-1) (2 * p) (2 * q) = 2 * circK (-2) p q := by
-  unfold circK; constructive_ring
+theorem bsc_from_union (p q : Moves.Fraction) : circK (-1) (2 * p) (2 * q) = 2 * circK (-2) p q :=
+  (circK_rescale (-2) (-1) 2 p q (by constructive_ring)).symm
 
 /-- The Z-channel (b = 0): its crossover composes by the union rule. -/
 theorem z_cascade (a a2 : Moves.Fraction) : (1 - a) * a2 + a * (1 - 0) = circK (-1) a a2 := by

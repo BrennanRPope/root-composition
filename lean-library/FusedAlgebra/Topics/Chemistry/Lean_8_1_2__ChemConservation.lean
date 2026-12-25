@@ -84,7 +84,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-- So the excess z^Q − 1 combines by the circle operation. -/
 theorem fugacity_circ (z : R) (Q1 Q2 : Nat) :
     pw z (Q1 + Q2) - 1 = (pw z Q1 - 1) ◯ (pw z Q2 - 1) := by
-  rw [pw_add]; unfold circ; constructive_ring
+  rw [pw_add, circ_sub_one]
 
 /-- A neutral system (charge 0) has fugacity 1: excess 0, the circle operation's identity. -/
 theorem neutral_identity (z : R) : pw z 0 - 1 = 0 := by simp only [pw]; constructive_ring

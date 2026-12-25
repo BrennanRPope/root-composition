@@ -33,7 +33,7 @@ theorem yonetani_theorell (k a b : Moves.Fraction) : (1 + a + b + k * a * b) - 1
 
 /-- Independent inhibitors (k = 1): the circle operation (called mult-add before 1.0), so 1 + (a ◯[1] b) = (1 + a)(1 + b). -/
 theorem independent_lift (a b : Moves.Fraction) : 1 + circK 1 a b = (1 + a) * (1 + b) := by
-  unfold circK; constructive_ring
+  rw [circK_one, circ_lift]
 
 /-- …which is Bliss independence for the remaining activity: 1/(1+a) · 1/(1+b) = 1/(1 + a ◯[1] b). -/
 theorem bliss (a b : Moves.Fraction) (ha : 1 + a ≠ 0) (hb : 1 + b ≠ 0) :

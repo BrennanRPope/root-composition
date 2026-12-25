@@ -80,6 +80,25 @@ A page ties its own total to the aggregate in one line, with one of two general 
 The bridge sits below the definition, so the page's own proofs can read facts about aggregates through it. Two totals have
 none, because their numbers need not commute: `S` on page 3.3.3.3.1 and `nsum` on page 7.2.3.
 
+**Base facts are cited, not proved again.** The operation's first facts sit in the base file (`Lean_0_1__Base.lean`, page 0.1)
+or in a move, and a page that needs one under its own name cites it:
+
+| Fact | The one proof | What pages call it |
+|---|---|---|
+| Slopes multiply | `circK_lift`, `circ_lift` | survival, transmission, redshift, squeeze |
+| Slopes multiply, written with minus signs | `one_sub_mul_circK_neg`, `one_sub_circK_neg_one`, `circK_either` | either of two chances, complements, error rates |
+| x − 1 and y − 1 compose to x·y − 1 | `circ_sub_one` | the excess of a binding constant, a partition function, odds |
+| 1 − x and 1 − y compose to 1 − x·y on dial −1 | `circK_neg_one_one_sub` | De Morgan, efficiencies in series |
+| An element read off its slope | `eq_circ_of_one_add_eq_mul` | "the factors multiply, so the parts compose" |
+| Grouping, order, zero | `circK_assoc`, `circK_comm`, `circK_zero` | order does not matter |
+| The wall swallows | the move yield composition with absorbing element equal absorbing element | certain events, a total loss |
+| A change of units moves the dial | `circK_rescale` (the move view as scaled does it in every direction at once) | rescaling, zoom |
+| Coming back | `InvertibleOnDial` and its facts (page 0.1.8), `circ_eq_zero_iff_eq_circInv` | rewind, recovery, reading an old entry back |
+| Three or more links written out | the move yield aggregate equal weighted sum of elementary symmetric polynomials | layers of a cube, inclusion–exclusion |
+
+Facts over numbers that need not commute (pages 7.2.3, 9.4.1 and 4.4.29.32.1.1) keep their own proofs, since the base file
+is stated for numbers that do.
+
 **The step that missed.** The first version put the operation and its identity in the chain's type and kept only the links
 as a field. It read well and failed in use: on dial 0, a proof that rewrites 0 to something else also rewrote the type of
 the chain, and Lean refused it. With the operation and the identity as fields, the same proofs go through.
@@ -217,5 +236,8 @@ reach two or all three chain moves and add an estimate.
 - **Copies of the chain, and private totals.** Both are bridged. Replacing them with the aggregate itself would remove a small
   definition from each file. Several private totals are `rsum` or `sumL` word for word (`isum`, `ssum`, `bsum`, `lsum`), so those
   come first.
+- **Base facts without commuting.** Slopes multiply and links regroup over any ring once the dial commutes with the elements.
+  Stated that way in the base file, they would also cover the pages over numbers that need not commute, and the commuting
+  facts would follow.
 - **The data model.** The four lists could become columns of the moves table in
   [docs/data-model](../../../../docs/data-model/README.md).
