@@ -1,16 +1,30 @@
 # Linters on the core Lean library
 
-**What this is.** The extra checks that run on the core library (both packages, `lean-library/` and `lean-causal-composition/`, core Lean, no Mathlib) beyond Lean's default warnings, all warnings only, so they never fail a build. Each one ties to a standing project rule ([DECISIONS.md](DECISIONS.md)). Status: on, every push (Dec 17, 2026). Parent: [What CI checks](CI-COVERAGE.md); the checks live in [tools/build_package.sh](../tools/build_package.sh), [lean-library/LibraryChecks.lean](../lean-library/LibraryChecks.lean), each package's Check.lean and [lean-library/tools/batteries_lint.sh](../lean-library/tools/batteries_lint.sh).
+**What this is.** The extra checks that run on the core library (both packages, `lean-library/` and `lean-causal-composition/`, core Lean, no Mathlib) beyond Lean's default warnings. One of them, repeated facts, fails the build; the rest are warnings only. Each one ties to a standing project rule ([DECISIONS.md](DECISIONS.md)). Status: on, every push (Dec 17, 2026). Parent: [What CI checks](CI-COVERAGE.md); the checks live in [tools/build_package.sh](../tools/build_package.sh), [lean-library/LibraryChecks.lean](../lean-library/LibraryChecks.lean), each package's Check.lean and [lean-library/tools/batteries_lint.sh](../lean-library/tools/batteries_lint.sh).
 
 ## Why they are on (Dec 17, 2026)
 
-Four linters were recommended for the core library after a survey of what it could use, and all four were switched on (Dec 17, 2026). They are on as warnings only: nothing fails the build, and nothing is deleted or changed because of them.
+Four linters were recommended for the core library after a survey of what it could use, and all four were switched on (Dec 17, 2026). They came on as warnings only. One of them, identical statements, became the check for repeated facts below on Dec 25, 2026.
 
-## What is checked
+## Repeated facts: the one check that fails the build (Dec 25, 2026)
+
+`#check_no_repeated_facts` in each package's Check.lean fails when a theorem says what an earlier one already says: the
+same statement with its variables renamed or put in another order. Most were short proofs that only pointed to the earlier
+fact. It serves the rule of one proof per fact (Dec 14), and it replaces the older identical-statements warning, which saw
+only statements that were the same term and never failed.
+
+- **When it fails,** it names both theorems. Drop the new one and cite the earlier fact in its place.
+- **Older repeats** are listed in each package's `tools/repeated_facts_known.txt`, so they don't fail. The lists only
+  shrink: once a repeat is dropped, its line has to go too. What each one repeats is in `build/repeated-facts.tsv`.
+- **Not repeats:** a special case (dial 2 where the earlier fact has any dial) and the same equation turned round.
+- **Not caught:** two proofs of one fact where neither cites the other and the statements are not the same term.
+
+Its own tests are in `lean-library/FusedAlgebraTest/LibraryChecks.lean`.
+
+## What is checked, as warnings
 
 | Check | Where | Rule it serves | Flagged on Dec 17, 2026 |
 |---|---|---|---|
-| Identical statements: groups of theorems whose statements are exactly the same | `#check_identical_statements` in Check.lean; full list in each package's `build/identical-statements.tsv`; the physics package is compared with the math one too | One proof per fact; no two ways to prove the same thing (Dec 14) | 136 groups, 322 theorems |
 | Proof tidiness: a proof step that never runs, a decidability input the statement never uses, a namespace repeated in a name | Core Lean's extra linters `linter.extra.unreachableTactic`, `unusedDecidableInType`, `dupNamespace`, switched on in lean-library/lakefile.toml | Elegance (Dec 9); unique, precise names (Dec 11) | 34, 13 and 1 |
 | Unused inputs: a theorem or definition that takes an argument it never uses | Batteries' `unusedArguments`, run by `tools/batteries_lint.sh` after the build | Clean move interfaces: name, inputs, return value (Dec 11) | 26 (3 in Root Composition Language) |
 | Move and field docs: each move in [move-labels.tsv](move-labels.tsv) and each field in [fields.tsv](fields.tsv) has a doc comment with a plain-words part ("Plain words:", "In plain words:" or "Layman's:") and a formal part ("Formal:" or "Formally:"); a field passes on its own doc comment or its structure's | `#check_move_docs` in Check.lean | A layman's and a formal explanation for every move (Dec 11) | 0 moves; 11 fields |
@@ -41,4 +55,4 @@ The Lean linters are part of core Lean. Batteries needs only core Lean (no Mathl
 
 ## Running them
 
-`bash lean-causal-composition/build.sh` builds both packages and prints the first three kinds of warning as it goes; then `bash lean-library/tools/batteries_lint.sh` lists the unused arguments. Both exit 0 on warnings.
+`bash lean-causal-composition/build.sh` builds both packages and prints the first three kinds of warning as it goes; then `bash lean-library/tools/batteries_lint.sh` lists the unused arguments. Both exit 0 on warnings; the build fails on a new repeated fact.
