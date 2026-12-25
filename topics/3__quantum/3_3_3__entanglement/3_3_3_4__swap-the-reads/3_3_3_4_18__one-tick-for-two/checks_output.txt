@@ -1,0 +1,8 @@
+PASS Y1 one shared tick turns the four arrows and keeps their squares  400 random pairs of strengths under the floor
+PASS Y2 no tie exactly when one strand isn't pulled or the strengths add to 1  largest tie after one tick: 0.272 at strengths 0.325 and 0.325
+PASS Y3 two ticks apart, one on each strand, never tie
+PASS Y4 strength 1/10, exact: three doors shut, the fourth open  yes and yes at the turned questions in 121/15275 of the runs, 0.792 %
+PASS Y5 strength 1/10, exact: the agreement score passes 2, the most that any list can reach  2.0317 found with fractions; the known ceiling for this tie is 2.0317
+PASS Y6 stay together for several ticks and the tie grows, then shrinks  at strength 1/10 it is 0.179 after one tick and 0.9989 after 9, score 2.827
+
+6/6 pass

@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters. Each row car
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 9 at 0 (foundation), 33 at 1 (restates), 117 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 114 scores hinge on open work; each says how in its entry below.
+By importance: 9 at 0 (foundation), 33 at 1 (restates), 118 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 115 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -42,12 +42,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 84 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 85 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 18 unsure. 78 are bounds. Write-ups: 153 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 119 known results read through the operation, 6 not found in print, 19 unsure. 78 are bounds. Write-ups: 154 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -127,6 +127,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C159 | theorem | 2 | ready | unsure | In a log grown birth by birth on one record, with no tie, odds or coin put in, if only the record counts then every … | C157, C158 |
 | C160 | theorem | 2 | ready | unsure | Why only the record counts: if runs are counted, idle strands change no share, the next step's odds read only the … | C158 |
 | C161 | theorem | 2 | ready | unsure | The tick already mixes arrows: read a cell's value now and before as one arrow, and each tick of two neighbouring … | C121, C160 |
+| C162 | theorem | 2 | ready | unsure | One tick for two strands: if a birth that two strands share is one tick of their record by both pulls at once, the … | C161, C120 |
 | C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on … | – |
 | C15 | checked result | 2 | ready | reframing | One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k = −i and Kac's telegraph walk … | C02 |
 | C95 | checked result | 2 | ready | reframing, bound | Given that meetings leave threads that outlive them (axiom 4, retired, C98), any share of threads that sync ends 3D at … | C73, C82, C93 |
@@ -426,6 +427,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                 C136 [theorem, unsure] Axiom 6's tick (λ² = t·λ − 1, t = 2 − w with w the pull) can lose its turning dimension …   (also uses C135)
                 C139 [theorem, unsure, bound] With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero …   (also uses C136)
                 C161 [theorem, unsure] The tick already mixes arrows: read a cell's value now and before as one arrow, and each …   (also uses C160)
+                    C162 [theorem, unsure] One tick for two strands: if a birth that two strands share is one tick of their record …   (also uses C120)
     C36 [theorem, reframing] Counting the down-sets of a causal set with weights, pieces side by side multiply and …
         C37 [checked result, reframing, bound] In Rideout and Sorkin's generic growth the only deterministic case is the dust universe, …
             C42 [checked result, reframing, bound] The operation's step on whole numbers, x ← a ∘ₖ x mod 2^w, is a linear congruential …
@@ -1341,6 +1343,17 @@ The tick already mixes arrows: read a cell's value now and before as one arrow, 
 - **Importance 2 (unifies):** Base 2 (it unifies: the tick that syncs clocks and the quantum turn that mixes answers are one step). *Hinges on:* Rises to 3 if the same tick mixes arrows by a rule that reaches no further than the next cell, on a line of any length.
 - **Uses:** C121, C160
 - **Sources and notes:** Leapfrog (Courant, Friedrichs and Lewy 1928), first-order form of a wave rule (Feshbach and Villars 1958) and quantum walks are known; the clock-sync tick as the log's mixing turn and the strength as odds are ours as a reading. That a strand's answers can be places is a reading not yet part of the theory. On a long line these arrows lean on cells further off.
+
+### C162 · theorem · unsure
+
+One tick for two strands: if a birth that two strands share is one tick of their record by both pulls at once, the pair ends up tied, with no rule for what one does to the other; no tie arises only if one isn't pulled or the strengths reach the floor's edge, which two or more directions of space rule out, and under the edge no answers fixed beforehand fit.
+
+- **Page:** [3.3.3.4.18-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_18__one-tick-for-two/README.md) One tick for two strands: a birth that two strands share, read as one tick of their record, ties them with no rule for what one does to the other; no tie only at the floor's edge, and no list of answers fits (Lean) (write-up ready)
+- **Lean:** `OneTickForTwo.shared_tick_turns`, `OneTickForTwo.tie_size`, `OneTickForTwo.no_tie_only_at_the_edges`, `OneTickForTwo.every_shared_tick_ties`, `OneTickForTwo.every_shared_tick_beats_every_list`, `OneTickForTwo.meeting_turns`
+- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_18__one-tick-for-two/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_18__one-tick-for-two/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (it unifies: the meeting that ties, the turn of one strand and the clock-sync tick are one step). *Hinges on:* Rises to 3 if 'a birth is one tick of the record it touches' is drawn from the axioms or taken into them.
+- **Uses:** C161, C120
+- **Sources and notes:** Hardy 1993 and Goldstein 1994 for ties that beat lists without counting; that one root over both energies acts on both is known. The clock-sync tick as the meeting that ties is ours as a reading. That a shared birth is one tick is a reading not yet part of the theory.
 
 ### C71 · theorem · known · bound
 

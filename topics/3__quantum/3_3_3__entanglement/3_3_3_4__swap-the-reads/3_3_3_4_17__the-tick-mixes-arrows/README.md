@@ -58,7 +58,7 @@ The long line is the catch. The tick itself never reaches past the next cell, bu
 |---|---|
 | **No longer put in** | that arrows of different answers mix, that they do so by a turn, that the turn keeps squares, and how large the mix is (the pull's strength) |
 | **A reading, not yet part of the theory** | that a strand's answers can be *places*, and that a cell's value now and before is the arrow for being there. Whether to take it up is the maintainer's decision |
-| **Meetings of two strands** | the tick here acts on one strand. The birth that ties two, where what one strand does hangs on how the other stands, is taken as on [3.3.3.4.13](../3_3_3_4_13__one-record-nothing-reaches/README.md) and not yet drawn from the tick |
+| **Meetings of two strands** | the tick here acts on one strand. The birth that ties two, where what one strand does hangs on how the other stands, is taken as on [3.3.3.4.13](../3_3_3_4_13__one-record-nothing-reaches/README.md). It is drawn from the tick on [3.3.3.4.18](../3_3_3_4_18__one-tick-for-two/README.md) |
 | **The strength** | any that the floor allows. [AXIOMS](../../../../../docs/AXIOMS.md) doesn't pick one |
 | **Two cells** | each with both its neighbours alike, the pattern on which the floor was found |
 
@@ -70,7 +70,7 @@ The long line is the catch. The tick itself never reaches past the next cell, bu
 
 **What it could become**
 - *A line of any length.* What it would take: hands that a tick passes no further than the next cell. The zigzag of [4.4.20.1](../../../../4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md) does this with two hands per cell, one going each way. The open part is to get it from the same tick.
-- *A meeting from the same tick.* What it would take: a pull whose strength hangs on how another strand stands, so that a tick ties the two.
+- *A meeting from the same tick.* Done on [3.3.3.4.18](../3_3_3_4_18__one-tick-for-two/README.md): one tick shared by two strands ties them.
 - *A strength for the theory.* The odds of crossing are now a thing one could count. What it would take: a reason that picks the strength below the floor's edge.
 
 ## Set down before the proof
