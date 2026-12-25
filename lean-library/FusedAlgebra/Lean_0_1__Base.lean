@@ -284,6 +284,11 @@ theorem aggregate_one_eq_foldCirc : ∀ l : List R, (chain 1 l).aggregate = fold
   | [] => rfl
   | a :: l => by rw [aggregate_cons, circK_one, aggregate_one_eq_foldCirc l]; rfl
 
+/-- A product is the aggregate under plain multiplying, with identity 1. -/
+theorem aggregate_mul_eq_prodL : ∀ l : List R, (Chain.mk (· * ·) 1 l).aggregate = prodL l
+  | [] => rfl
+  | a :: l => congrArg (a * ·) (aggregate_mul_eq_prodL l)
+
 /-- A power is the aggregate of n copies. -/
 theorem aggregate_replicate_eq_wpow (k a : R) : ∀ n : Nat, (chain k (List.replicate n a)).aggregate = wpow k a n
   | 0 => rfl
