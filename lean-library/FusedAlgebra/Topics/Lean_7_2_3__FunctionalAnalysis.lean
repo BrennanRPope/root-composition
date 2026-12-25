@@ -16,10 +16,11 @@
        the operator dial with a central weight.
     5. Two noncommuting nilpotent 2×2 matrices: their circle operation has det(1 + ·) = 1 and trace −t
        (eigenvalues on the circle |1 + z| = 1), and at t = 1 it is a sixth circle root of 0.
-    6. Gap probabilities: the k = −1 dial fold of a list is 1 − ∏(1 − λᵢ).
+    6. Gap probabilities: the aggregate of a list on dial k = −1 is 1 − ∏(1 − λᵢ).
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_3__FunctionalAnalysis.lean; merged unchanged; no exact twins.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace FunctionalAnalysis
@@ -250,30 +251,23 @@ theorem nilpotent_pair_sixth_root :
 
 end M2Ring
 
-/-! ## 6. Gap probabilities: the k = −1 dial fold -/
+/-! ## 6. Gap probabilities: the aggregate on dial k = −1 -/
 
 section Gap
 variable {R : Type} [Lean.Grind.CommRing R]
 
-/-- The k-dial fold of a list. -/
-def foldW (k : R) : List R → R
-  | [] => 0
-  | x :: l => circK k x (foldW k l)
-
 theorem foldW_lift (k : R) (l : List R) :
-    1 + k * foldW k l = prodL (l.map (fun x => 1 + k * x)) := by
-  induction l with
-  | nil => simp only [foldW, List.map, prodL]; constructive_ring
-  | cons x l ih => simp only [foldW, List.map, prodL]; rw [circK_lift, ih]
+    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) :=
+  (Moves.Borrowed.stretch_aggregate k l).trans (aggregate_mul_eq_prodL _)
 
 /-- Chance of at least one point = λ₁ ◯₋₁ λ₂ ◯₋₁ … = 1 − ∏(1 − λᵢ) = 1 − det(I − K). -/
-theorem gap_fold (l : List R) : foldW (-1) l = 1 - prodL (l.map (fun x => 1 - x)) := by
+theorem gap_fold (l : List R) : (chain (-1) l).aggregate = 1 - prodL (l.map (fun x => 1 - x)) := by
   have h := foldW_lift (-1) l
   have e : (fun x : R => 1 + -1 * x) = (fun x => 1 - x) := by funext x; constructive_ring
   rw [e] at h; constructive_arith
 
-/-- At k = 1 the same fold is the shifted Fredholm determinant det(I + K) − 1. -/
-theorem fredholm_fold (l : List R) : foldW 1 l = prodL (l.map (fun x => 1 + x)) - 1 := by
+/-- At k = 1 the same aggregate is the shifted Fredholm determinant det(I + K) − 1. -/
+theorem fredholm_fold (l : List R) : (chain 1 l).aggregate = prodL (l.map (fun x => 1 + x)) - 1 := by
   have h := foldW_lift 1 l
   have e : (fun x : R => 1 + 1 * x) = (fun x => 1 + x) := by funext x; constructive_ring
   rw [e] at h; constructive_arith

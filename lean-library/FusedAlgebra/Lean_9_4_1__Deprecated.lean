@@ -768,7 +768,6 @@ deprecated_alias FinanceMultAdd.gsum := FinanceCircle.gsum
 deprecated_alias FinanceMultAdd.gsum_le := FinanceCircle.gsum_le
 deprecated_alias FinanceMultAdd.gsum_pole := FinanceCircle.gsum_pole
 deprecated_alias FinanceMultAdd.lowest_rate_wins := FinanceCircle.lowest_rate_wins
-deprecated_alias FinanceMultAdd.mall := FinanceCircle.mall
 deprecated_alias FinanceMultAdd.mall_growth := FinanceCircle.mall_growth
 deprecated_alias FinanceMultAdd.one_le_pow := Moves.Limits.GammaFractions.one_le_pow
 deprecated_alias FinanceMultAdd.pow_le_pow' := Moves.Limits.FractionPowers.pow_le_pow_of_le

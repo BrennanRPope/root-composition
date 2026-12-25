@@ -65,8 +65,10 @@ names stay where proofs use them, and each has a one-line bridge:
 | `sumL`, `rsum` (plain sums) | on dial 0 | `aggregate_zero_eq_sumL`, `aggregate_zero_range_eq_rsum` |
 | `foldCirc` | on dial 1 | `aggregate_one_eq_foldCirc` |
 | `wpow k a n` (a power) | of n copies of a | `aggregate_replicate_eq_wpow` |
-| `foldW`, `dfold`, `mall` and other copies in topic files | on the same dial | the section "Copies of the chain" in `Lean_9_2_5__MovesBridges.lean` |
 | `greg`, `isum`, `mass`, `gen` and other totals a page defines for itself | on dial 0, or the dial the page uses | `<name>_eq_aggregate`, right below the definition |
+
+The operation run along a list on dial k from 0 has no second definition: topic pages from game theory (7.5.3) to finance (8.4.1) read
+`(chain k l).aggregate` directly.
 
 A page ties its own total to the aggregate in one line, with one of two general facts beside the moves in
 `Lean_9_2_5_9__ChainMoves.lean`:
@@ -255,8 +257,8 @@ reach two or all three chain moves and add an estimate.
   orders. One sweep could settle one order, and use lower and upper everywhere.
 - **Camera or query.** That column of the register is typed by hand and disagrees with the name's prefix in places. It could
   be worked out from the prefix.
-- **Copies of the chain, and private totals.** Both are bridged. Replacing them with the aggregate itself would remove a small
-  definition from each file. Several private totals are `rsum` or `sumL` word for word (`isum`, `ssum`, `bsum`, `lsum`), so those
+- **Private totals.** Each is bridged. Replacing them with the aggregate itself would remove a small definition from each
+  file. Several of them are `rsum` or `sumL` word for word (`isum`, `ssum`, `bsum`, `lsum`), so those
   come first.
 - **Base facts without commuting.** Slopes multiply and links regroup over any ring once the dial commutes with the elements.
   Stated that way in the base file, they would also cover the pages over numbers that need not commute, and the commuting

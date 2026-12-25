@@ -13,7 +13,7 @@
 
   1. Indicators.  On 0/1 numbers the corner a·b is AND, k = −1 is OR, k = −2 is
      XOR, and (x − y)² = XOR.  The complement x ↦ 1 − x turns OR into AND (De
-     Morgan).  Inclusion–exclusion for n events is the k = −1 fold, i.e. the
+     Morgan).  Inclusion–exclusion for n events is the k = −1 aggregate, i.e. the
      signed corners of the n-cube.
   2. Finite probability spaces.  For events that need not be independent,
      P(A ∪ B) = P(A) ◯[k] P(B) with k = −lift, lift = P(A∩B)/(P(A)P(B)):
@@ -109,36 +109,29 @@ theorem de_morgan_and (x y : Moves.Fraction) : 1 - circK (-1) (1 - x) (1 - y) = 
 theorem xor_complement (x y : Moves.Fraction) : circK (-2) (1 - x) (1 - y) = circK (-2) x y := by
   unfold circK; constructive_ring
 
-/-! ### n events: the k = −1 fold and its signed corners -/
+/-! ### n events: the k = −1 aggregate and its signed corners -/
 
-/-- Union of a list: x₁ ◯[−1] x₂ ◯[−1] … -/
-def unionL : List Moves.Fraction → Moves.Fraction
-  | [] => 0
-  | a :: l => circK (-1) a (unionL l)
-
-/-- `unionL` is the aggregate on dial −1, so every fact about aggregates reads on it. -/
-theorem unionL_eq_aggregate (l : List Moves.Fraction) : unionL l = (chain (-1) l).aggregate :=
-  (Moves.list_fold_eq_aggregate unionL (fun x => x) rfl (fun _ _ => rfl) l).trans (by rw [List.map_id'])
+/-! The union of a list, x₁ ◯[−1] x₂ ◯[−1] …, is the aggregate of the chain on dial −1. -/
 
 /-- Nothing happens: 1 − union = product of the misses. -/
-theorem union_misses (l : List Moves.Fraction) : 1 - unionL l = prodL (l.map (fun x => 1 - x)) := by
-  rw [unionL_eq_aggregate, ← aggregate_mul_eq_prodL]
+theorem union_misses (l : List Moves.Fraction) : 1 - (chain (-1) l).aggregate = prodL (l.map (fun x => 1 - x)) := by
+  rw [← aggregate_mul_eq_prodL]
   exact Moves.map_aggregate (fun a => 1 - a) (by constructive_ring) one_sub_circK_neg_one l
 
-/-- The k = −1 fold is the circle operation read on the negatives. -/
-theorem union_neg_foldCirc (l : List Moves.Fraction) : unionL l = -(foldCirc (l.map (fun x => -x))) := by
+/-- The k = −1 aggregate is the circle operation read on the negatives. -/
+theorem union_neg_foldCirc (l : List Moves.Fraction) : (chain (-1) l).aggregate = -(foldCirc (l.map (fun x => -x))) := by
   have c := Moves.aggregate_map_rescale (k := -1) (k' := 1) (s := (-1 : Moves.Fraction)) (by constructive_ring) l fun x => x
-  rw [List.map_id', ← unionL_eq_aggregate, aggregate_one_eq_foldCirc] at c
+  rw [List.map_id', aggregate_one_eq_foldCirc] at c
   rw [show (fun x : Moves.Fraction => -x) = fun x => -1 * x from funext fun x => by constructive_ring, ← c]; constructive_ring
 
 /-- **Inclusion–exclusion for n events**: 1 − P(union) is the sum over every corner g
     of the n-cube of the signed product Π_{i∈g}(−xᵢ). -/
 theorem inclusion_exclusion (l : List Moves.Fraction) :
-    1 - unionL l = sumL ((groups (l.map (fun x => -x))).map prodL) := by
+    1 - (chain (-1) l).aggregate = sumL ((groups (l.map (fun x => -x))).map prodL) := by
   rw [union_neg_foldCirc, ← one_add_foldCirc_eq_corners]; constructive_ring
 
-theorem incl_excl_two (p q : Moves.Fraction) : unionL [p, q] = p + q - p * q := by
-  simp only [unionL, circK_zero]; rw [circK_def]; constructive_ring
+theorem incl_excl_two (p q : Moves.Fraction) : (chain (-1) [p, q]).aggregate = p + q - p * q := by
+  simp only [aggregate_cons, aggregate_nil, circK_zero]; rw [circK_def]; constructive_ring
 
 
 /-! # 2. Finite probability spaces: dependence is the weight -/
@@ -279,8 +272,8 @@ theorem prodL_neg_sgn (g : List Moves.Fraction) : prodL (g.map (fun x => -x)) = 
   | cons a g ih => simp only [List.map, prodL, sgn]; rw [ih]; constructive_ring
 
 theorem union_corners (l : List Moves.Fraction) :
-    1 - unionL l = sumL ((groups l).map (fun g => sgn g * prodL g)) := by
-  rw [show 1 - unionL l = 1 + foldCirc (l.map (fun x => -x)) by rw [union_neg_foldCirc]; constructive_ring,
+    1 - (chain (-1) l).aggregate = sumL ((groups l).map (fun g => sgn g * prodL g)) := by
+  rw [show 1 - (chain (-1) l).aggregate = 1 + foldCirc (l.map (fun x => -x)) by rw [union_neg_foldCirc]; constructive_ring,
     one_add_foldCirc_eq_corners, groups_map, List.map_map]
   congr 1
   apply List.map_congr_left
@@ -298,9 +291,9 @@ theorem sgn_map {γ δ : Type} (f : γ → δ) (g : List γ) : sgn (g.map f) = s
 /-- **Inclusion–exclusion, n events, any dependence.** With total weight 1,
     P(no event happens) = Σ over every corner g of the cube of (−1)^|g|·P(all of g). -/
 theorem inclusion_exclusion_general (ws : List (α × Moves.Fraction)) (As : List (α → Moves.Fraction)) :
-    Ex ws (fun a => 1 - unionL (As.map (fun A => A a))) =
+    Ex ws (fun a => 1 - (chain (-1) (As.map (fun A => A a))).aggregate) =
       sumL ((groups As).map (fun g => sgn g * Ex ws (allOf g))) := by
-  have pt : ∀ a, 1 - unionL (As.map (fun A => A a)) =
+  have pt : ∀ a, 1 - (chain (-1) (As.map (fun A => A a))).aggregate =
       sumL ((groups As).map (fun g => sgn g * allOf g a)) := by
     intro a
     rw [union_corners, groups_map, List.map_map]
@@ -370,23 +363,19 @@ def heads : List Moves.Fraction → NDist
   | [] => [(0, 1)]
   | p :: ps => nconv (nbern p) (heads ps)
 
-def foldW (k : Moves.Fraction) : List Moves.Fraction → Moves.Fraction
-  | [] => 0
-  | p :: ps => circK k p (foldW k ps)
-
-theorem heads_kmoment (k : Moves.Fraction) (ps : List Moves.Fraction) : gen (heads ps) (1 + k) = 1 + k * foldW k ps := by
+theorem heads_kmoment (k : Moves.Fraction) (ps : List Moves.Fraction) : gen (heads ps) (1 + k) = 1 + k * (chain k ps).aggregate := by
   induction ps with
-  | nil => simp only [heads, foldW, gen, pw]; constructive_ring
-  | cons p ps ih => simp only [heads, foldW]; rw [gen_conv, bern_kmoment, ih, circK_lift]
+  | nil => simp only [heads, aggregate_nil, gen, pw]; constructive_ring
+  | cons p ps ih => simp only [heads, aggregate_cons]; rw [gen_conv, bern_kmoment, ih, circK_lift]
 
 /-- t = 0 (k = −1): G(0) = P(no heads) = Π(1 − pᵢ), the union rule's survival. -/
-theorem heads_none (ps : List Moves.Fraction) : gen (heads ps) 0 = 1 - foldW (-1) ps := by
+theorem heads_none (ps : List Moves.Fraction) : gen (heads ps) 0 = 1 - (chain (-1) ps).aggregate := by
   have h := heads_kmoment (-1) ps
   have e : (1 : Moves.Fraction) + -1 = 0 := by constructive_ring
   rw [e] at h; rw [h]; constructive_ring
 
 /-- t = −1 (k = −2): G(−1) = P(even) − P(odd) = 1 − 2·(p₁ ◯[−2] p₂ ◯[−2] …): piling-up for unequal coins. -/
-theorem heads_parity (ps : List Moves.Fraction) : gen (heads ps) (-1) = 1 - 2 * foldW (-2) ps := by
+theorem heads_parity (ps : List Moves.Fraction) : gen (heads ps) (-1) = 1 - 2 * (chain (-2) ps).aggregate := by
   have h := heads_kmoment (-2) ps
   have e : (1 : Moves.Fraction) + -2 = -1 := by constructive_ring
   rw [e] at h; rw [h]; constructive_ring

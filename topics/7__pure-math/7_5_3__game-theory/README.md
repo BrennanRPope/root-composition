@@ -23,7 +23,7 @@
    the classical tanh law; the dictionary is ours as stated.
 4. The dial game v(S) = (∏(1 + k x_i) − 1)/k (Sugeno's λ-measure, 1974): Harsanyi dividends are the cube's
    corners k^(|S|−1)∏x_S; Shapley = x_i Σ_m k^m e_m(others)/(m+1) = x_i ∫∏(1 + k t x_j)dt (exact for
-   n ≤ 6); Owen's multilinear extension is the dial fold of t·x; Banzhaf = x_i ∏(1 + k x_j/2). Bonus
+   n ≤ 6); Owen's multilinear extension is the aggregate of t·x on dial k; Banzhaf = x_i ∏(1 + k x_j/2). Bonus
    ratio depends on partners: with synergy small players get the largest ratio, with overlap large
    players keep the most. k = −1 is the actuarial UDD split. Closed form not found written; follows from
    known pieces (Harsanyi 1963, Owen 1972/1975).

@@ -145,17 +145,14 @@ theorem average_factors {u v x y d : Moves.Fraction} (hu : 0 < u) (hv : 0 < v) (
   have h3 := power_mean hx0 hy0 n
   constructive_linarith
 
-def mall : List Moves.Fraction → Moves.Fraction
-  | [] => 0
-  | r :: rs => circ r (mall rs)
-
 def growth : List Moves.Fraction → Moves.Fraction
   | [] => 1
   | r :: rs => (1 + r) * growth rs
 
-theorem mall_growth : ∀ rs : List Moves.Fraction, mall rs = growth rs - 1
-  | [] => by simp only [mall, growth]; constructive_ring
-  | r :: rs => by simp only [mall, growth, circ]; rw [mall_growth rs]; constructive_ring
+/-- Returns compounded over a list of periods are the aggregate of their chain on dial 1, and that is the growth minus 1. -/
+theorem mall_growth : ∀ rs : List Moves.Fraction, (chain 1 rs).aggregate = growth rs - 1
+  | [] => by simp only [aggregate_nil, growth]; constructive_ring
+  | r :: rs => by rw [aggregate_cons, circK_one, mall_growth rs]; simp only [growth, circ]; constructive_ring
 
 theorem gsum_le (q j : Moves.Fraction) (h : q * (1 + j) = 1) (hq : 0 ≤ q) (N : Nat) : j * gsum q N ≤ 1 := by
   rw [gordon q j h N]; have := Moves.Limits.Gamma.X_pow_nonneg hq N; constructive_linarith

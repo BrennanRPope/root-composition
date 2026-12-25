@@ -162,11 +162,6 @@ variable {R : Type} [CommRing R]
 /-- A yes/no answer as a number. -/
 def ind (b : Bool) : R := if b then 1 else 0
 
-/-- Fold a list with the circle operation a + b + k·ab. -/
-def foldW (k : R) : List R → R
-  | [] => 0
-  | a :: l => circK k a (foldW k l)
-
 /-- Number of yes answers. -/
 def countT : List Bool → Nat
   | [] => 0
@@ -176,16 +171,16 @@ def countT : List Bool → Nat
 theorem countT_eq_aggregate (l : List Bool) : countT l = (CircleOp.chain 0 (l.map (fun b => if b then 1 else 0))).aggregate :=
   Moves.list_sum_eq_aggregate countT _ rfl (fun _ _ => rfl) l
 
-/-- The dial folded over witnesses is the q-integer of the witness count, q = k + 1. -/
+/-- The witnesses composed on dial k (the aggregate of their chain) give the q-integer of the witness count, q = k + 1. -/
 theorem witness_fold (k : R) (bs : List Bool) :
-    foldW k (bs.map ind) = QDial.qnum (k + 1) (countT bs) := by
+    (chain k (bs.map ind)).aggregate = QDial.qnum (k + 1) (countT bs) := by
   induction bs with
   | nil => rfl
   | cons b l ih =>
     cases b
-    · simp only [List.map, foldW, countT, ind, ih]
+    · simp only [List.map, aggregate_cons, countT, ind, ih]
       unfold circK; simp only [ite_false, Bool.false_eq_true, Nat.zero_add]; constructive_ring
-    · simp only [List.map, foldW, countT, ind, ih, ite_true]
+    · simp only [List.map, aggregate_cons, countT, ind, ih, ite_true]
       rw [Nat.add_comm, QDial.qnum_succ]; unfold circK; constructive_ring
 
 /-- The ModₚP family: if qᵖ = 1, the count only matters mod p (through the lift). -/
@@ -209,26 +204,26 @@ def parT : List Bool → Bool
   | b :: l => xor b (parT l)
 
 theorem np_point (bs : List Bool) :
-    foldW (-1 : Int) (bs.map ind) = ind (anyT bs) := by
+    (chain (-1 : Int) (bs.map ind)).aggregate = ind (anyT bs) := by
   induction bs with
   | nil => rfl
   | cons b l ih =>
-    cases b <;> simp only [List.map, foldW, anyT, ih, Bool.false_or, Bool.true_or] <;>
+    cases b <;> simp only [List.map, aggregate_cons, anyT, ih, Bool.false_or, Bool.true_or] <;>
       (unfold circK ind; split <;> simp_all <;> constructive_linarith)
 
 theorem sharpP_point (bs : List Bool) :
-    foldW (0 : Int) (bs.map ind) = (countT bs : Int) := by
+    (chain (0 : Int) (bs.map ind)).aggregate = (countT bs : Int) := by
   induction bs with
   | nil => rfl
   | cons b l ih =>
-    cases b <;> simp only [List.map, foldW, countT, ih] <;> (unfold circK ind; simp; try constructive_linarith_cases)
+    cases b <;> simp only [List.map, aggregate_cons, countT, ih] <;> (unfold circK ind; simp; try constructive_linarith_cases)
 
 theorem parityP_point (bs : List Bool) :
-    foldW (-2 : Int) (bs.map ind) = ind (parT bs) := by
+    (chain (-2 : Int) (bs.map ind)).aggregate = ind (parT bs) := by
   induction bs with
   | nil => rfl
   | cons b l ih =>
-    cases b <;> simp only [List.map, foldW, parT, ih, Bool.false_xor, Bool.true_xor] <;>
+    cases b <;> simp only [List.map, aggregate_cons, parT, ih, Bool.false_xor, Bool.true_xor] <;>
       (unfold circK ind; cases parT l <;> simp)
 
 /-- q = 0 forgets: one witness and five witnesses give the same answer. -/

@@ -6,7 +6,7 @@
   What is here (all finite, algebraic pieces of the write-up; nothing here touches the
   zeros of zeta, which need analysis that core Lean does not have):
 
-  1. The prime cube fold.  Folding ⊞ₖ over the weights x_p = p^(-s) lifts to the Euler
+  1. The prime cube.  Composing the weights x_p = p^(-s) lifts to the Euler
      product: 1 + k·(x₁ ⊞ₖ … ⊞ₖ xₙ) = ∏ (1 + k·xᵢ).  k = 1 is ζ(s)/ζ(2s) on the squarefree
      corners, k = −1 is 1/ζ(s) (Möbius signs).
   2. Boson cube times fermion cube.  ∏(1 + x)·∏(1 − x) = ∏(1 − x²): the k = 1 and k = −1
@@ -18,6 +18,7 @@
      sections 4 and 5 of the README.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -26,28 +27,20 @@ open CircleOp
 
 set_option linter.unusedSectionVars false
 
-/-! ## 1. The prime cube fold -/
+/-! ## 1. The prime cube -/
 
 section Semiring
 variable {R : Type} [Lean.Grind.CommSemiring R]
 
-/-- Fold ⊞ₖ over a list of corner weights. -/
-def cubeFold (k : R) : List R → R
-  | [] => 0
-  | a :: l => circK k a (cubeFold k l)
+/-! The corner weights composed on dial k are the aggregate of a chain (`CircleOp.Chain.aggregate`, the base file). -/
 
-/-- The fold lifts to the Euler product: 1 + k·fold = ∏ (1 + k·x). -/
+/-- The aggregate lifts to the Euler product: 1 + k·aggregate = ∏ (1 + k·x). -/
 theorem cubeFold_lift (k : R) (l : List R) :
-    1 + k * cubeFold k l = prodL (l.map (fun x => 1 + k * x)) := by
-  induction l with
-  | nil => simp only [cubeFold, List.map, prodL]; constructive_ring
-  | cons a l ih => simp only [cubeFold, List.map, prodL]; rw [← ih, circK_lift]
+    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) :=
+  (Moves.map_aggregate (fun a => 1 + k * a) (by constructive_ring) (circK_lift k) l).trans (aggregate_mul_eq_prodL _)
 
-/-- At k = 1 the fold is the plain circle operation. -/
-theorem cubeFold_one (l : List R) : cubeFold 1 l = foldCirc l := by
-  induction l with
-  | nil => rfl
-  | cons a l ih => simp only [cubeFold, foldCirc]; rw [ih, circK_one]
+/-- At k = 1 the aggregate is the plain circle operation. -/
+theorem cubeFold_one (l : List R) : (chain 1 l).aggregate = foldCirc l := aggregate_one_eq_foldCirc l
 
 /-- Products of lists multiply pointwise. -/
 theorem prodL_map_mul {α : Type} (f g : α → R) (l : List α) :
@@ -63,11 +56,11 @@ end Semiring
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
-/-- ∏(1 + x) · ∏(1 − x) = ∏(1 − x²), written with the two cube folds:
-    (1 + fold₁ l)·(1 − fold₋₁ l) = 1 − fold₋₁ (l²). -/
+/-- ∏(1 + x) · ∏(1 − x) = ∏(1 − x²), written with the aggregates on dials 1 and −1:
+    (1 + A₁ l)·(1 − A₋₁ l) = 1 − A₋₁ (l²), with Aₖ l the aggregate of l on dial k. -/
 theorem boson_times_fermion (l : List R) :
-    (1 + 1 * cubeFold 1 l) * (1 + (-1) * cubeFold (-1) l)
-      = 1 + (-1) * cubeFold (-1) (l.map (fun x => x * x)) := by
+    (1 + 1 * (chain 1 l).aggregate) * (1 + (-1) * (chain (-1) l).aggregate)
+      = 1 + (-1) * (chain (-1) (l.map (fun x => x * x))).aggregate := by
   rw [cubeFold_lift, cubeFold_lift, cubeFold_lift, prodL_map_mul, List.map_map]
   congr 1
   congr 1

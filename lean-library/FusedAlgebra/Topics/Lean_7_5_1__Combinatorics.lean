@@ -9,8 +9,8 @@
   1. The cube counts subsets. n copies of 1 under the circle operation give 2ⁿ − 1 (the nonempty
      subsets); the dial k paints each chosen element one of k colours, (1 + k)ⁿ.
      k = −1 makes the alternating sum vanish, k = −2 gives (−1)ⁿ.
-  2. The dial fold of a list, and the wall: one entry on the wall −1/k sends the
-     whole fold to the wall.
+  2. The aggregate of a list on dial k, and the wall: one entry on the wall −1/k sends the
+     whole aggregate to the wall.
   3. n! = 1 + (1 ◯ 2 ◯ ⋯ ◯ (n−1)). The cube with axis weights 1, …, n−1 has layers
      equal to the Stirling cycle numbers (permutations sorted by cycles). At k = −1
      the entry 1 sits on the wall, so even and odd permutations balance.
@@ -30,6 +30,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Lean_0_1_2__Cube
 
 namespace Combinatorics
@@ -88,22 +89,17 @@ theorem parity_corners (n : Nat) :
     sumL ((groups (List.replicate n (-2 : Int))).map prodL) = (-1) ^ n := by
   rw [painted_subsets]; rfl
 
-/-! # 2. The dial fold and its wall -/
+/-! # 2. The aggregate on dial k and its wall -/
 
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
-/-- x₁ ◯ₖ x₂ ◯ₖ ⋯ ◯ₖ xₙ. -/
-def wfold (k : R) : List R → R
-  | [] => 0
-  | a :: l => circK k a (wfold k l)
+/-! The composite x₁ ◯ₖ x₂ ◯ₖ ⋯ ◯ₖ xₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file). -/
 
 /-- The dial lift of a whole list. -/
 theorem wfold_lift (k : R) (l : List R) :
-    1 + k * wfold k l = prodL (l.map (fun x => 1 + k * x)) := by
-  induction l with
-  | nil => simp only [wfold, List.map, prodL]; constructive_arith
-  | cons a l ih => simp only [wfold, List.map, prodL]; rw [← ih, circK_lift]
+    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) :=
+  (Moves.Borrowed.stretch_aggregate k l).trans (aggregate_mul_eq_prodL _)
 
 theorem prodL_eq_zero_of_mem (l : List R) (a : R) (h : a ∈ l) (h0 : a = 0) :
     prodL l = 0 := by
@@ -115,10 +111,10 @@ theorem prodL_eq_zero_of_mem (l : List R) (a : R) (h : a ∈ l) (h0 : a = 0) :
     · rw [← h1, h0]; constructive_arith
     · rw [ih h1]; constructive_arith
 
-/-- **The wall swallows the fold.** If one entry sits on the wall (1 + k·a = 0),
-    the lift of the whole fold is 0. -/
+/-- **The wall swallows the aggregate.** If one entry sits on the wall (1 + k·a = 0),
+    the lift of the whole aggregate is 0. -/
 theorem wall_entry_absorbs (k : R) (l : List R) (a : R) (h : a ∈ l) (hw : 1 + k * a = 0) :
-    1 + k * wfold k l = 0 := by
+    1 + k * (chain k l).aggregate = 0 := by
   rw [wfold_lift]
   apply prodL_eq_zero_of_mem _ (1 + k * a)
   · exact List.mem_map.mpr ⟨a, h, rfl⟩

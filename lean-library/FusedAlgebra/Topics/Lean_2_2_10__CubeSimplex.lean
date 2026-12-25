@@ -7,12 +7,13 @@
 
   In the corner [0, 1]ⁿ, look at the region x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ ≤ 1.
     - At k = −1 the operation is "at least one of independent chances", 1 − (1 − a)(1 − b), and it never
-      leaves [0, 1] (`either_unit`), so the fold of any point of the cube is at most 1: the region is
+      leaves [0, 1] (`either_unit`), so the aggregate of any point of the cube is at most 1: the region is
       the whole cube (`fold_cube`).
     - At k = 0 the operation is plain adding (`fold_simplex`), so the region is x₁ + … + xₙ ≤ 1: the simplex.
   The checks in that folder measure the regions in between numerically; only the two ends are proved here.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
@@ -21,18 +22,10 @@ namespace CubeSimplex
 open Lean.Grind
 open CircleOp
 
-/-- x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ, folded from the identity 0. -/
-def foldK (k : Moves.Fraction) : List Moves.Fraction → Moves.Fraction
-  | [] => 0
-  | x :: xs => circK k x (foldK k xs)
+/-! The composite x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file). -/
 
-/-- At k = 0 the fold is the plain sum, so its region in the corner is the simplex. -/
-theorem fold_simplex (xs : List Moves.Fraction) : foldK 0 xs = sumL xs := by
-  induction xs with
-  | nil => rfl
-  | cons x xs ih =>
-    show circK 0 x (foldK 0 xs) = x + sumL xs
-    rw [circK_weight_zero, ih]
+/-- At k = 0 the aggregate is the plain sum, so its region in the corner is the simplex. -/
+theorem fold_simplex (xs : List Moves.Fraction) : (chain 0 xs).aggregate = sumL xs := aggregate_zero_eq_sumL xs
 
 /-- At k = −1, two numbers in [0, 1] compose to a number in [0, 1]. -/
 theorem either_unit (a b : Moves.Fraction) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
@@ -42,28 +35,16 @@ theorem either_unit (a b : Moves.Fraction) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 
   unfold circK
   constructor <;> constructive_linarith
 
-/-- At k = −1 every point of the cube [0, 1]ⁿ folds to at most 1 (and at least 0): the region is the
-    whole cube. -/
+/-- At k = −1 every point of the cube [0, 1]ⁿ composes to at most 1 (and at least 0): the region is the
+    whole cube. Staying in [0, 1] is a property that composing keeps, so it goes from the coordinates to the aggregate. -/
 theorem fold_cube (xs : List Moves.Fraction) (h : ∀ x ∈ xs, 0 ≤ x ∧ x ≤ 1) :
-    0 ≤ foldK (-1) xs ∧ foldK (-1) xs ≤ 1 := by
-  induction xs with
-  | nil =>
-    show (0 : Moves.Fraction) ≤ 0 ∧ (0 : Moves.Fraction) ≤ 1
-    constructor <;> constructive_linarith
-  | cons x xs ih =>
-    have hx := h x (by simp)
-    have ht := ih (fun y hy => h y (by simp [hy]))
-    show 0 ≤ circK (-1) x (foldK (-1) xs) ∧ circK (-1) x (foldK (-1) xs) ≤ 1
-    exact either_unit x _ hx.1 hx.2 ht.1 ht.2
+    0 ≤ (chain (-1) xs).aggregate ∧ (chain (-1) xs).aggregate ≤ 1 :=
+  Moves.Borrowed.guard_aggregate (P := fun x => 0 ≤ x ∧ x ≤ 1)
+    ⟨⟨by constructive_linarith, by constructive_linarith⟩, fun a b ha hb => either_unit a b ha.1 ha.2 hb.1 hb.2⟩ xs h
 
-/-- The k = −1 fold is "at least one of": 1 − the fold is the product of the 1 − xᵢ. -/
-theorem fold_either (xs : List Moves.Fraction) : 1 - foldK (-1) xs = prodL (xs.map (fun x => 1 - x)) := by
-  induction xs with
-  | nil => show (1 : Moves.Fraction) - 0 = 1; constructive_ring
-  | cons x xs ih =>
-    show 1 - circK (-1) x (foldK (-1) xs) = (1 - x) * prodL (xs.map (fun x => 1 - x))
-    rw [← ih]
-    unfold circK
-    constructive_ring
+/-- The k = −1 aggregate is "at least one of": 1 − the aggregate is the product of the 1 − xᵢ. -/
+theorem fold_either (xs : List Moves.Fraction) : 1 - (chain (-1) xs).aggregate = prodL (xs.map (fun x => 1 - x)) := by
+  rw [← aggregate_mul_eq_prodL]
+  exact Moves.map_aggregate (fun a => 1 - a) (by constructive_ring) one_sub_circK_neg_one xs
 
 end CubeSimplex

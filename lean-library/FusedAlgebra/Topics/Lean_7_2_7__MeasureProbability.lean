@@ -7,7 +7,7 @@
   FusedAlgebra/Topics/Lean_7_2_7__MeasureProbability.lean (imports Base and Topics.Lean_7_2_8__Statistics).
 
   1. Sugeno λ-measures (Sugeno 1974).  A finite set of atoms with densities gᵢ;
-     μ(A) is the dial fold of A's densities with weight k = λ.  Disjoint union is
+     μ(A) is the aggregate of A's densities on dial k = λ.  Disjoint union is
      ◯ₖ, the lift 1 + λμ multiplies, and the Möbius masses are the corners of the
      circle-operation cube, λ^(|S|−1)·∏g_S.
   2. Inclusion–exclusion becomes multiplication; duality μ*(A) = 1 − μ(Aᶜ) is a
@@ -23,6 +23,8 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Topics.Lean_7_2_8__Statistics
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -37,53 +39,42 @@ open scoped CircleOp
 
 /-! # 1. The λ-measure of a list of atoms -/
 
-/-- μ of a set of atoms with densities `l`, under weight k: the dial fold. -/
-def lam (k : Moves.Fraction) : List Moves.Fraction → Moves.Fraction
-  | [] => 0
-  | g :: l => circK k g (lam k l)
+/-! μ of a set of atoms with densities `l`, under weight k, is the aggregate of the chain on dial k: `(chain k l).aggregate`. -/
 
 /-- Disjoint union: μ(A ∪ B) = μ(A) ◯ₖ μ(B). -/
-theorem lam_append (k : Moves.Fraction) (A B : List Moves.Fraction) : lam k (A ++ B) = circK k (lam k A) (lam k B) := by
-  induction A with
-  | nil => simp only [List.nil_append, lam]; unfold circK; constructive_ring
-  | cons g A ih => simp only [List.cons_append, lam]; rw [ih, circK_assoc]
+theorem lam_append (k : Moves.Fraction) (A B : List Moves.Fraction) :
+    (chain k (A ++ B)).aggregate = circK k (chain k A).aggregate (chain k B).aggregate := Moves.Borrowed.aggregate_append k A B
 
 /-- The lift: 1 + λ·μ(A) = ∏ (1 + λ·gᵢ). -/
-theorem lam_lift (k : Moves.Fraction) (l : List Moves.Fraction) : 1 + k * lam k l = prodL (l.map (fun g => 1 + k * g)) := by
-  induction l with
-  | nil => simp only [lam, List.map, prodL]; constructive_ring
-  | cons g l ih => simp only [lam, List.map, prodL]; rw [circK_lift, ih]
+theorem lam_lift (k : Moves.Fraction) (l : List Moves.Fraction) :
+    1 + k * (chain k l).aggregate = prodL (l.map (fun g => 1 + k * g)) :=
+  (Moves.Borrowed.stretch_aggregate k l).trans (aggregate_mul_eq_prodL _)
 
 /-- λ·μ is the plain circle operation of the scaled densities λ·gᵢ. -/
-theorem lam_scale (k : Moves.Fraction) (l : List Moves.Fraction) : k * lam k l = foldCirc (l.map (fun g => k * g)) := by
-  induction l with
-  | nil => simp only [lam, List.map, foldCirc]; constructive_ring
-  | cons g l ih => simp only [lam, List.map, foldCirc]; rw [circK_scale, ih]
+theorem lam_scale (k : Moves.Fraction) (l : List Moves.Fraction) :
+    k * (chain k l).aggregate = foldCirc (l.map (fun g => k * g)) := by
+  have c := Moves.aggregate_map_rescale (k := k) (k' := 1) (s := k) (by constructive_ring) l fun x => x
+  rwa [List.map_id', aggregate_one_eq_foldCirc] at c
 
 /-- Möbius masses are cube corners: 1 + λμ(A) = Σ over sub-lists S of ∏_{i∈S} λgᵢ. -/
 theorem lam_corners (k : Moves.Fraction) (l : List Moves.Fraction) :
-    1 + k * lam k l = sumL ((groups (l.map (fun g => k * g))).map prodL) := by
+    1 + k * (chain k l).aggregate = sumL ((groups (l.map (fun g => k * g))).map prodL) := by
   rw [lam_scale, one_add_foldCirc_eq_corners]
 
 /-- The three-atom expansion: layer 1, layer 2 weighted λ, layer 3 weighted λ². -/
 theorem lam_three (k a b c : Moves.Fraction) :
-    lam k [a, b, c] = (a + b + c) + k * (a * b + a * c + b * c) + k * k * (a * b * c) := by
-  simp only [lam, circK_zero]; rw [← Moves.Borrowed.aggregate_three, Moves.Borrowed.groupBy_three]; constructive_ring
+    (chain k [a, b, c]).aggregate = (a + b + c) + k * (a * b + a * c + b * c) + k * k * (a * b * c) := by
+  rw [Moves.Borrowed.groupBy_three]; constructive_ring
 
 /-- λ = 0 is an ordinary additive measure. -/
-theorem lam_additive (l : List Moves.Fraction) : lam 0 l = sumL l := by
-  induction l with
-  | nil => rfl
-  | cons g l ih => simp only [lam, sumL]; rw [circK_weight_zero, ih]
+theorem lam_additive (l : List Moves.Fraction) : (chain 0 l).aggregate = sumL l := aggregate_zero_eq_sumL l
 
 /-- λ = −1: μ(A) = 1 − ∏(1 − gᵢ), the chance at least one atom fires. -/
-theorem lam_neg_one (l : List Moves.Fraction) : lam (-1) l = 1 - prodL (l.map (fun g => 1 - g)) := by
-  induction l with
-  | nil => simp only [lam, List.map, prodL]; constructive_ring
-  | cons g l ih => simp only [lam, List.map, prodL]; rw [ih]; unfold circK; constructive_ring
+theorem lam_neg_one (l : List Moves.Fraction) : (chain (-1) l).aggregate = 1 - prodL (l.map (fun g => 1 - g)) := by
+  rw [← StatFused.union_misses l]; constructive_ring
 
 /-- Order of the atoms never matters. -/
-theorem lam_comm_two (k : Moves.Fraction) (A B : List Moves.Fraction) : lam k (A ++ B) = lam k (B ++ A) := by
+theorem lam_comm_two (k : Moves.Fraction) (A B : List Moves.Fraction) : (chain k (A ++ B)).aggregate = (chain k (B ++ A)).aggregate := by
   rw [lam_append, lam_append, circK_comm]
 
 /-! # 2. Normalization, inclusion–exclusion, duality, q-numbers -/
@@ -120,8 +111,8 @@ theorem norm_two_sign (k g1 g2 : Moves.Fraction) (hk : k ≠ 0) (h1 : 0 < g1) (h
 /-- Inclusion–exclusion is multiplication: with atoms x (only A), y (only B),
     z (both), (1 + λμ(A∪B))(1 + λμ(A∩B)) = (1 + λμ(A))(1 + λμ(B)). -/
 theorem lam_incl_excl (k : Moves.Fraction) (X Y Z : List Moves.Fraction) :
-    (1 + k * lam k (X ++ Y ++ Z)) * (1 + k * lam k Z)
-      = (1 + k * lam k (X ++ Z)) * (1 + k * lam k (Y ++ Z)) := by
+    (1 + k * (chain k (X ++ Y ++ Z)).aggregate) * (1 + k * (chain k Z).aggregate)
+      = (1 + k * (chain k (X ++ Z)).aggregate) * (1 + k * (chain k (Y ++ Z)).aggregate) := by
   simp only [lam_append, circK_lift]; constructive_ring
 
 /-- Duality: if the whole space a, b, c is normalized, the dual measure
@@ -174,13 +165,13 @@ theorem qnum_eq_aggregate (q : Moves.Fraction) (n : Nat) : qnum q n = (CircleOp.
 
 /-- m equal atoms of size g have measure g·[m]_q with q = 1 + λg. -/
 theorem lam_equal_atoms (k g : Moves.Fraction) (m : Nat) :
-    lam k (List.replicate m g) = g * qnum (1 + k * g) m := by
+    (chain k (List.replicate m g)).aggregate = g * qnum (1 + k * g) m := by
   have key : ∀ m, (1 + k * g) * pw (1 + k * g) m = pw (1 + k * g) m * (1 + k * g) := by
     intro m; constructive_ring
   induction m with
-  | zero => simp only [List.replicate, lam, qnum]; constructive_ring
+  | zero => simp only [List.replicate, aggregate_nil, qnum]; constructive_ring
   | succ m ih =>
-    simp only [List.replicate, lam]; rw [ih]
+    simp only [List.replicate, aggregate_cons]; rw [ih]
     unfold circK
     have : qnum (1 + k * g) (m + 1) = qnum (1 + k * g) m + pw (1 + k * g) m := rfl
     rw [this]
@@ -199,23 +190,19 @@ theorem wall_blocks (k a b : Moves.Fraction) (ha : 0 < 1 + k * a) (hb : 0 < 1 + 
 
 /-- For any list of atoms below the wall, the measure stays below the wall. -/
 theorem wall_list (k : Moves.Fraction) (l : List Moves.Fraction) (h : ∀ g ∈ l, 0 < 1 + k * g) :
-    0 < 1 + k * lam k l := by
-  induction l with
-  | nil => simp only [lam]; constructive_linarith
-  | cons g l ih =>
-    simp only [lam]
-    exact wall_blocks k g (lam k l) (h g (by simp)) (ih (fun x hx => h x (by simp [hx])))
+    0 < 1 + k * (chain k l).aggregate :=
+  Moves.Borrowed.guard_aggregate (P := fun g => 0 < 1 + k * g) ⟨by constructive_linarith, wall_blocks k⟩ l h
 
 /-- So when the wall sits in (0, 1] (k ≤ −1), no such set has measure 1:
     a normalized λ-measure needs λ > −1. -/
 theorem no_norm_past_wall (k : Moves.Fraction) (hk : k ≤ -1) (l : List Moves.Fraction)
-    (h : ∀ g ∈ l, 0 < 1 + k * g) : lam k l ≠ 1 := by
+    (h : ∀ g ∈ l, 0 < 1 + k * g) : (chain k l).aggregate ≠ 1 := by
   intro e
   have := wall_list k l h
   rw [e] at this; constructive_linarith
 
 /-- At k = −1 the only way to reach 1 is a sure atom: the product of misses vanishes. -/
-theorem sure_atom (l : List Moves.Fraction) (h : lam (-1) l = 1) : prodL (l.map (fun g => 1 - g)) = 0 := by
+theorem sure_atom (l : List Moves.Fraction) (h : (chain (-1) l).aggregate = 1) : prodL (l.map (fun g => 1 - g)) = 0 := by
   rw [lam_neg_one] at h; constructive_linarith
 
 theorem prodL_eq_zero (l : List Moves.Fraction) (h : prodL l = 0) : (0 : Moves.Fraction) ∈ l := by
@@ -228,7 +215,7 @@ theorem prodL_eq_zero (l : List Moves.Fraction) (h : prodL l = 0) : (0 : Moves.F
     · simp [ih h0]
 
 /-- k = −1, measure 1 ⇒ some atom has density exactly 1. -/
-theorem sure_atom_exists (l : List Moves.Fraction) (h : lam (-1) l = 1) : ∃ g ∈ l, g = 1 := by
+theorem sure_atom_exists (l : List Moves.Fraction) (h : (chain (-1) l).aggregate = 1) : ∃ g ∈ l, g = 1 := by
   have h0 := prodL_eq_zero _ (sure_atom l h)
   rcases List.mem_map.mp h0 with ⟨g, hg, e⟩
   exact ⟨g, hg, by constructive_linarith⟩

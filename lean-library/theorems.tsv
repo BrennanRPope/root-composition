@@ -3008,28 +3008,16 @@ FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples	Moves.Examples.slope_three_x_z
 FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples	Moves.Examples.slope_two_x_zero_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.algebraicJoint	
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.chemRates	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.combinatorics_wfold	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.cubeSimplex_foldK	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.dialPointProcesses_fold	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.eiPi	propext
-FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.eq_aggregate	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.finance_mall	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.fractalDials	propext
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.fractionCore	
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.freshLook	propext
-FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.functionalAnalysis_foldW	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.gameTheory_dfold	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.gammaStep_bsum	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.groupsLie	propext
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.leaningHelix	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.measureProbability_lam	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.noSharedZero	propext
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.noSharedZero_one	propext
-FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.pvsNP_foldW	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.readingsFromCore	
-FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.riemann_cubeFold	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.statistics_foldW	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.statistics_unionL	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.tunnelling	propext
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.turnsBuilt	
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.turnsBuilt_clock	propext
@@ -7584,7 +7572,7 @@ FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9	CircleOp.RiemannRound9.time_reve
 FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9	CircleOp.RiemannRound9.turing_squeeze	propext
 FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9	CircleOp.RiemannRound9.two_exact	propext
 FusedAlgebra.Topics.Lean_6_1_1__Riemann	CircleOp.Riemann.boson_times_fermion	propext, Quot.sound
-FusedAlgebra.Topics.Lean_6_1_1__Riemann	CircleOp.Riemann.cubeFold_lift	propext
+FusedAlgebra.Topics.Lean_6_1_1__Riemann	CircleOp.Riemann.cubeFold_lift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_6_1_1__Riemann	CircleOp.Riemann.cubeFold_one	propext
 FusedAlgebra.Topics.Lean_6_1_1__Riemann	CircleOp.Riemann.elliptic_no_int_root	propext
 FusedAlgebra.Topics.Lean_6_1_1__Riemann	CircleOp.Riemann.genus1_p5_elliptic	
@@ -8287,7 +8275,7 @@ FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.M2.ext'
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.character_op	
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.cube_zero_qi	propext
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.det_circ_swap	propext
-FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.foldW_lift	propext
+FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.foldW_lift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.fredholm_fold	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.gap_fold	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.jacobson_circle	propext
@@ -8553,7 +8541,6 @@ FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.scale_m	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.sgn_map	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.skewSq_scale	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.sq_diff_is_xor	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.unionL_eq_aggregate	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_add_overlap	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_corners	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_disjoint	propext, Quot.sound
@@ -8807,7 +8794,7 @@ FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.rung_three	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.sign_balance	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.stirling_row4	
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.wall_entry_absorbs	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.wfold_lift	propext
+FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.wfold_lift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.add_div'	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.c4_indep	
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.c4_strong_c4	
@@ -8849,7 +8836,7 @@ FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.bigger_smaller_bonus	prope
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.bonus_gap	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.corners3	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.dfold_append	propext
-FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.dfold_lift	propext
+FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.dfold_lift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.dfold_one	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.dial_game_union	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.edge_compose	propext, Quot.sound
@@ -8858,9 +8845,9 @@ FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.hedge_step	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_compose	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_foc	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_loss_lift	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_many	propext
+FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_many	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_ratio	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_ruin	propext
+FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_ruin	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_stake	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_win_lift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.lifted_regret	propext, Quot.sound
