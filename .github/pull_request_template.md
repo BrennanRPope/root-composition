@@ -30,6 +30,8 @@
 
 ## Checklist
 
+<!-- What the reviewer reads for is in docs/REVIEW.md. -->
+
 - [ ] Builds on published work first, and every source is cited above
 - [ ] The write-up has an "Assumptions" section, and each new result is marked known or new (a "Known vs new" section, or a row in docs/KNOWN-VS-NEW.md)
 - [ ] Names follow the literature; naming collisions checked, and any new one added to docs/NAMING-COLLISIONS.md
@@ -39,6 +41,7 @@
 - [ ] New topics are marked DRAFT at the top and on their INDEX.md row
 - [ ] INDEX.md updated if a topic or page was added
 - [ ] VERSION not changed
+- [ ] No theorem removed or weakened, or each one is explained above
 - [ ] If an AI assistant wrote part of this, the parts are named above
 
 By opening this pull request, I agree that the code is contributed under the Apache License 2.0 and everything else under CC BY 4.0, as described in [CONTRIBUTING.md](https://github.com/BrennanRPope/root-composition/blob/main/CONTRIBUTING.md#licensing-of-contributions).
