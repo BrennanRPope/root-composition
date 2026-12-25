@@ -5260,7 +5260,6 @@ FusedAlgebra.Topics.Lean_2_1_3__Hypersphere	Hypersphere.turn_coef_pull_space	pro
 FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex	CubeSimplex.either_unit	propext, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex	CubeSimplex.fold_cube	propext, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex	CubeSimplex.fold_either	propext, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex	CubeSimplex.fold_simplex	propext, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_4__CompoundingLimit	CompoundingLimit.compounding_between	propext, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_4__CompoundingLimit	CompoundingLimit.exp_natCast_mul	propext, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_4__CompoundingLimit	CompoundingLimit.nonneg_sub_iff	propext, Quot.sound
@@ -5744,6 +5743,16 @@ FusedAlgebra.Topics.Lean_3_3_3_4_16__WhyOnlyTheRecord	WhyOnlyTheRecord.only_the_
 FusedAlgebra.Topics.Lean_3_3_3_4_16__WhyOnlyTheRecord	WhyOnlyTheRecord.rest_reads_as_rest	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_16__WhyOnlyTheRecord	WhyOnlyTheRecord.steps_from_rest	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_16__WhyOnlyTheRecord	WhyOnlyTheRecord.wiped_out	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_17__TheTickMixesArrows	TheTickMixesArrows.arrow_turns	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_17__TheTickMixesArrows	TheTickMixesArrows.arrows_square_to_what_is_kept	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_17__TheTickMixesArrows	TheTickMixesArrows.every_turn_is_a_tick	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_17__TheTickMixesArrows	TheTickMixesArrows.floor_leaves_a_true_mix	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_17__TheTickMixesArrows	TheTickMixesArrows.mixing_is_the_tick	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_17__TheTickMixesArrows	TheTickMixesArrows.mixing_turns	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_17__TheTickMixesArrows	TheTickMixesArrows.odds_of_crossing	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_17__TheTickMixesArrows	TheTickMixesArrows.shared_turn_never_shows	propext, Quot.sound
+FusedAlgebra.Topics.Lean_3_3_3_4_17__TheTickMixesArrows	TheTickMixesArrows.tick_of_a_pull	propext
+FusedAlgebra.Topics.Lean_3_3_3_4_17__TheTickMixesArrows	TheTickMixesArrows.total_four	propext, Quot.sound
 FusedAlgebra.Topics.Lean_3_3_3_4_1__WriteOrder	WriteOrder.countP_fst	propext
 FusedAlgebra.Topics.Lean_3_3_3_4_1__WriteOrder	WriteOrder.countP_le_of_imp	propext
 FusedAlgebra.Topics.Lean_3_3_3_4_1__WriteOrder	WriteOrder.countP_snd	propext
@@ -7583,11 +7592,7 @@ FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses	DialPointProcesses.empty_mode
 FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses	DialPointProcesses.fact2_formula	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses	DialPointProcesses.fano_line	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses	DialPointProcesses.fermion_subpoisson	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses	DialPointProcesses.fold_append	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses	DialPointProcesses.fold_boson	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses	DialPointProcesses.fold_fermion	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses	DialPointProcesses.fold_lift	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses	DialPointProcesses.fold_poisson	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses	DialPointProcesses.fold_scale	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses	DialPointProcesses.fold_swap	propext, Quot.sound
 FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses	DialPointProcesses.fold_two	propext, Quot.sound
@@ -7833,8 +7838,6 @@ FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9	CircleOp.RiemannRound9.time_reve
 FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9	CircleOp.RiemannRound9.turing_squeeze	propext
 FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9	CircleOp.RiemannRound9.two_exact	propext
 FusedAlgebra.Topics.Lean_6_1_1__Riemann	CircleOp.Riemann.boson_times_fermion	propext, Quot.sound
-FusedAlgebra.Topics.Lean_6_1_1__Riemann	CircleOp.Riemann.cubeFold_lift	propext
-FusedAlgebra.Topics.Lean_6_1_1__Riemann	CircleOp.Riemann.cubeFold_one	propext
 FusedAlgebra.Topics.Lean_6_1_1__Riemann	CircleOp.Riemann.elliptic_no_int_root	propext
 FusedAlgebra.Topics.Lean_6_1_1__Riemann	CircleOp.Riemann.genus1_p5_elliptic	
 FusedAlgebra.Topics.Lean_6_1_1__Riemann	CircleOp.Riemann.heat_step_factor	propext
@@ -8536,7 +8539,6 @@ FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.M2.ext'
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.character_op	
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.cube_zero_qi	propext
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.det_circ_swap	propext
-FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.foldW_lift	propext
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.fredholm_fold	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.gap_fold	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.jacobson_circle	propext
@@ -8667,13 +8669,10 @@ FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.dual_invol
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.dual_q	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.dual_weight	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.indep_dial	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_additive	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_append	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_comm_two	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_corners	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_equal_atoms	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_incl_excl	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_lift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_neg_one	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_scale	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_three	propext, Quot.sound
@@ -9056,7 +9055,6 @@ FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.rung_three	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.sign_balance	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.stirling_row4	
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.wall_entry_absorbs	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.wfold_lift	propext
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.add_div'	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.c4_indep	
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.c4_strong_c4	
@@ -9097,9 +9095,6 @@ FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.banzhaf3_eq	propext, Quot.
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.bigger_smaller_bonus	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.bonus_gap	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.corners3	propext
-FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.dfold_append	propext
-FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.dfold_lift	propext
-FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.dfold_one	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.dial_game_union	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.edge_compose	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.edge_prob	propext, Quot.sound

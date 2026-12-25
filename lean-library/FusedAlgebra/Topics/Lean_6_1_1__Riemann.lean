@@ -32,14 +32,9 @@ set_option linter.unusedSectionVars false
 section Semiring
 variable {R : Type} [Lean.Grind.CommSemiring R]
 
-/-! The corner weights composed on dial k are the aggregate of a chain (`CircleOp.Chain.aggregate`, the base file). -/
-
-/-- The aggregate lifts to the Euler product: 1 + k·aggregate = ∏ (1 + k·x). -/
-theorem cubeFold_lift (k : R) (l : List R) :
-    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) := aggregate_lift k l
-
-/-- At k = 1 the aggregate is the plain circle operation. -/
-theorem cubeFold_one (l : List R) : (chain 1 l).aggregate = foldCirc l := aggregate_one_eq_foldCirc l
+/-! The corner weights composed on dial k are the aggregate of a chain (`CircleOp.Chain.aggregate`, the base file).
+It lifts to the Euler product, 1 + k·aggregate = ∏ (1 + k·x) (`CircleOp.aggregate_lift`), and at k = 1 it is the plain
+circle operation (`CircleOp.aggregate_one_eq_foldCirc`). -/
 
 /-- Products of lists multiply pointwise. -/
 theorem prodL_map_mul {α : Type} (f g : α → R) (l : List α) :
@@ -58,7 +53,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 theorem boson_times_fermion (l : List R) :
     (1 + 1 * (chain 1 l).aggregate) * (1 + (-1) * (chain (-1) l).aggregate)
       = 1 + (-1) * (chain (-1) (l.map (fun x => x * x))).aggregate := by
-  rw [cubeFold_lift, cubeFold_lift, cubeFold_lift, prodL_map_mul, List.map_map]
+  rw [aggregate_lift, aggregate_lift, aggregate_lift, prodL_map_mul, List.map_map]
   congr 1
   congr 1
   funext x

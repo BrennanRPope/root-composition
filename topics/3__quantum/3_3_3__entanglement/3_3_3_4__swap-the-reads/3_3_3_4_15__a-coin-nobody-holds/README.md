@@ -47,7 +47,7 @@ Lean, 184 lines, with no real numbers and no choice: [`Lean_3_3_3_4_15__CoinNobo
 | **No longer put in** | the tie, its odds, the coin, and the rule that only the ends may read it |
 | **Used, and already in the theory** | one record for all strands (core result 2.10); parents and own strands only (axiom 3a); counting the runs (axiom 1a). See [AXIOMS](../../../../../docs/AXIOMS.md) |
 | **The one input: only the record counts** | logs that leave the same record come equally often. The tie's odds and the coin both rest on it. It is drawn from smaller parts on [3.3.3.4.16](../3_3_3_4_16__why-only-the-record-counts/README.md) |
-| **Arrows that can cancel** | half earned, as on 3.3.3.4.13: a cell's values are numbers with turns by core result 2.9; that a birth may mix the arrows of different answers, by a turn that keeps squares, is still by hand |
+| **Arrows that can cancel** | earned but for one reading. A cell's values are numbers with turns by core result 2.9; That a birth may mix the arrows of different answers, by a turn that keeps squares, comes from the clock's own tick between two neighbouring cells, on [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md); it reads a strand's answers as places |
 
 **What this does not say.** It doesn't say what picks the answer in a single run. It says that the record doesn't, and that nothing written before knows. In a log where the past settles everything, the pick would have to hang on something that isn't on the record.
 
@@ -59,7 +59,7 @@ Lean, 184 lines, with no real numbers and no choice: [`Lean_3_3_3_4_15__CoinNobo
 
 **What it could become**
 - *Only the record counts, derived.* Done on [3.3.3.4.16](../3_3_3_4_16__why-only-the-record-counts/README.md), from locality read on records, grouping and counting.
-- *Why arrows mix.* A birth that turns one answer into a mix of two is the quantum step itself. What it would take: a reason why a strand's values can be turned into one another, and why the turns keep squares.
+- *Why arrows mix.* Found for two neighbouring cells on [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md): the clock's own tick is such a turn.
 - *A tie inside gravity's own accounts* (4.4.38, part B). What it would take: an account that also carries strands of this record.
 
 ## Set down before the proof

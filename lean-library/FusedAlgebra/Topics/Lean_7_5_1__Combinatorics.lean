@@ -91,11 +91,8 @@ theorem parity_corners (n : Nat) :
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
-/-! The composite x₁ ◯ₖ x₂ ◯ₖ ⋯ ◯ₖ xₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file). -/
-
-/-- The dial lift of a whole list. -/
-theorem wfold_lift (k : R) (l : List R) :
-    1 + k * (chain k l).aggregate = prodL (l.map (fun x => 1 + k * x)) := aggregate_lift k l
+/-! The composite x₁ ◯ₖ x₂ ◯ₖ ⋯ ◯ₖ xₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file).
+Its lift is the product of the lifts (`CircleOp.aggregate_lift`). -/
 
 theorem prodL_eq_zero_of_mem (l : List R) (a : R) (h : a ∈ l) (h0 : a = 0) :
     prodL l = 0 :=
@@ -105,7 +102,7 @@ theorem prodL_eq_zero_of_mem (l : List R) (a : R) (h : a ∈ l) (h0 : a = 0) :
     the lift of the whole aggregate is 0. -/
 theorem wall_entry_absorbs (k : R) (l : List R) (a : R) (h : a ∈ l) (hw : 1 + k * a = 0) :
     1 + k * (chain k l).aggregate = 0 := by
-  rw [wfold_lift]
+  rw [aggregate_lift]
   apply prodL_eq_zero_of_mem _ (1 + k * a)
   · exact List.mem_map.mpr ⟨a, h, rfl⟩
   · exact hw

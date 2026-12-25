@@ -38,15 +38,12 @@ open scoped CircleOp
 
 /-! # 1. The λ-measure of a list of atoms -/
 
-/-! μ of a set of atoms with densities `l`, under weight k, is the aggregate of the chain on dial k: `(chain k l).aggregate`. -/
+/-! μ of a set of atoms with densities `l`, under weight k, is the aggregate of the chain on dial k: `(chain k l).aggregate`.
+The core's facts about aggregates, read on a measure:
 
-/-- Disjoint union: μ(A ∪ B) = μ(A) ◯ₖ μ(B). -/
-theorem lam_append (k : Moves.Fraction) (A B : List Moves.Fraction) :
-    (chain k (A ++ B)).aggregate = circK k (chain k A).aggregate (chain k B).aggregate := Moves.Borrowed.aggregate_append k A B
-
-/-- The lift: 1 + λ·μ(A) = ∏ (1 + λ·gᵢ). -/
-theorem lam_lift (k : Moves.Fraction) (l : List Moves.Fraction) :
-    1 + k * (chain k l).aggregate = prodL (l.map (fun g => 1 + k * g)) := aggregate_lift k l
+- disjoint union: μ(A ∪ B) = μ(A) ◯ₖ μ(B) (`Moves.Borrowed.aggregate_append`);
+- the lift: 1 + λ·μ(A) = ∏ (1 + λ·gᵢ) (`CircleOp.aggregate_lift`);
+- λ = 0 is an ordinary additive measure (`CircleOp.aggregate_zero_eq_sumL`). -/
 
 /-- λ·μ is the plain circle operation of the scaled densities λ·gᵢ. -/
 theorem lam_scale (k : Moves.Fraction) (l : List Moves.Fraction) :
@@ -64,16 +61,13 @@ theorem lam_three (k a b c : Moves.Fraction) :
     (chain k [a, b, c]).aggregate = (a + b + c) + k * (a * b + a * c + b * c) + k * k * (a * b * c) := by
   rw [Moves.Borrowed.groupBy_three]; constructive_ring
 
-/-- λ = 0 is an ordinary additive measure. -/
-theorem lam_additive (l : List Moves.Fraction) : (chain 0 l).aggregate = sumL l := aggregate_zero_eq_sumL l
-
 /-- λ = −1: μ(A) = 1 − ∏(1 − gᵢ), the chance at least one atom fires. -/
 theorem lam_neg_one (l : List Moves.Fraction) : (chain (-1) l).aggregate = 1 - prodL (l.map (fun g => 1 - g)) := by
   rw [← StatFused.union_misses l]; constructive_ring
 
 /-- Order of the atoms never matters. -/
 theorem lam_comm_two (k : Moves.Fraction) (A B : List Moves.Fraction) : (chain k (A ++ B)).aggregate = (chain k (B ++ A)).aggregate := by
-  rw [lam_append, lam_append, circK_comm]
+  rw [Moves.Borrowed.aggregate_append, Moves.Borrowed.aggregate_append, circK_comm]
 
 /-! # 2. Normalization, inclusion–exclusion, duality, q-numbers -/
 
@@ -111,7 +105,7 @@ theorem norm_two_sign (k g1 g2 : Moves.Fraction) (hk : k ≠ 0) (h1 : 0 < g1) (h
 theorem lam_incl_excl (k : Moves.Fraction) (X Y Z : List Moves.Fraction) :
     (1 + k * (chain k (X ++ Y ++ Z)).aggregate) * (1 + k * (chain k Z).aggregate)
       = (1 + k * (chain k (X ++ Z)).aggregate) * (1 + k * (chain k (Y ++ Z)).aggregate) := by
-  simp only [lam_append, circK_lift]; constructive_ring
+  simp only [Moves.Borrowed.aggregate_append, circK_lift]; constructive_ring
 
 /-- Duality: if the whole space a, b, c is normalized, the dual measure
     μ*(S) = 1 − μ(complement) obeys the dial with weight circInv λ. -/
