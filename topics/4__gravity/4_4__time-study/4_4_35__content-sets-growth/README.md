@@ -109,8 +109,7 @@ for what energy does to ties. That page shows on paper that no rule can, by losi
 
 ## What it could become
 
-1. **Derive the pull rather than put it in.** The least that would do: a reason why a turn uses up a start. Both are events at one place, and both make one strand change its course, so a rule that shares out
-   events between turning and starting is the first thing to try. If a place can hold only so many events, content would slow growth by crowding it out.
+1. **Derive the pull rather than put it in.** Tried on [4.4.36](../4_4_36__content-in-the-tick/README.md): crowding out (a place holds only so many events) fails, but the tick the core results already give leaves content one slot, and most of the rule follows.
 2. **Turn the tent into a dome.** In another known stand-in (Jackiw–Teitelboim) it isn't the number of cells that answers to energy, but how much an edge can carry. Let content change the values a strand holds, and compare weights again.
 3. **Slowed clocks instead.** Rather than fewer starts, let fewer rows pass near content. That needs energy to have weight, and all masses to slow clocks alike; [the axioms page](../../../../docs/AXIOMS.md) lists what is unproven there.
 4. **Two directions of space,** where Einstein's equation first says something.
