@@ -62,8 +62,8 @@ example : ¬ EveryFineEnough fun n => n = 3 := fun ⟨start, always⟩ =>
 #guard [0, 4, 100].map (firstPast (fun t => (t : Fraction) * t) · 3) = [0, 2, 3]
 
 /-- A point that climbs at a steady rate from 0 to 5: how high it is at time t is the rate times t, and some more to begin with. -/
-def climb {start stop : Fraction} (rate more : Fraction) (h : start ≤ stop) (up : 0 ≤ rate) : Curve (Fin 1) start stop where
-  le := h
+def steadyRise {start stop : Fraction} (rate more : Fraction) (in_order : start ≤ stop) (up : 0 ≤ rate) : Curve (Fin 1) start stop where
+  le := in_order
   place _ t := rate * t + more
   speed := rate
   speed_nonneg := up
@@ -73,16 +73,16 @@ def climb {start stop : Fraction} (rate more : Fraction) (h : start ≤ stop) (u
       show rate * x + more - (rate * y + more) ≤ rate * (y - x) by constructive_linarith⟩
 
 /-- From time 1 to 3 at rate 2, starting high: 4 in all. -/
-def slowClimb : Curve (Fin 1) (1 : Fraction) 3 := climb 2 7 (by decide) (by decide)
+def longRise : Curve (Fin 1) (1 : Fraction) 3 := steadyRise 2 7 (by decide) (by decide)
 
--- From time 4 to 5 at rate 4 it climbs 4 too, so each time t of the slow climb is met at 4 + (t − 1)/2.
-example : slowClimb.Follows (climb (start := 4) (stop := 5) 4 1 (by decide) (by decide)) [0] := fun ε positive =>
+-- From time 4 to 5 at rate 4 it climbs 4 too, so each time t of the long rise is met at 4 + (t − 1)/2.
+example : longRise.Follows (steadyRise (start := 4) (stop := 5) 4 1 (by decide) (by decide)) [0] := fun ε positive =>
   ⟨fun t => 4 + 1 / 2 * (t - 1), by decide, fun s t h => show 4 + 1 / 2 * (s - 1) ≤ 4 + 1 / 2 * (t - 1) by constructive_linarith,
     fun t h h' => ⟨show 4 ≤ 4 + 1 / 2 * (t - 1) by constructive_linarith, show 4 + 1 / 2 * (t - 1) ≤ 5 by constructive_linarith,
       show (2 * t + 7 - (2 * 1 + 7) - (4 * (4 + 1 / 2 * (t - 1)) + 1 - (4 * 4 + 1))) *
         (2 * t + 7 - (2 * 1 + 7) - (4 * (4 + 1 / 2 * (t - 1)) + 1 - (4 * 4 + 1))) + 0 ≤ ε by constructive_linarith⟩⟩
 -- At rate 3 it climbs 3 at most, so at the end it is 1 short, whatever the times.
-example : ¬ slowClimb.Follows (climb (start := 4) (stop := 5) 3 1 (by decide) (by decide)) [0] := fun follows => by
+example : ¬ longRise.Follows (steadyRise (start := 4) (stop := 5) 3 1 (by decide) (by decide)) [0] := fun follows => by
   obtain ⟨clock, _, _, near⟩ := follows (1 / 2) (by decide);
   obtain ⟨_, last, close⟩ := near 3 (by decide) (by decide);
   have close : (2 * 3 + 7 - (2 * 1 + 7) - (3 * clock 3 + 1 - (3 * 4 + 1))) *
