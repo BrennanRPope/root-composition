@@ -53,6 +53,7 @@
   FusedAlgebra.Topics.Lean_0_1_7__JetFields to FusedAlgebra.lean's imports.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Topics.Lean_0_3_1__E
@@ -471,33 +472,23 @@ end RestrictedEuler
 section TwoD
 variable {R : Type} [CommRing R]
 
-structure M2 (R : Type) where
-  (m11 m12 m21 m22 : R)
-
-def M2.mul (X Y : M2 R) : M2 R :=
-  ⟨X.m11*Y.m11 + X.m12*Y.m21, X.m11*Y.m12 + X.m12*Y.m22,
-   X.m21*Y.m11 + X.m22*Y.m21, X.m21*Y.m12 + X.m22*Y.m22⟩
-
-def M2.tr (X : M2 R) : R := X.m11 + X.m22
-def M2.det (X : M2 R) : R := X.m11*X.m22 - X.m12*X.m21
-
 /-- The 2D step: det(I + hX) = 1 + h·P + h²·Q, the square (1, 2, 1). -/
-theorem det2_step (h : R) (X : M2 R) :
-    (1 + h*X.m11)*(1 + h*X.m22) - (h*X.m12)*(h*X.m21) = 1 + h * X.tr + h^2 * X.det := by
-  simp only [M2.tr, M2.det]; constructive_ring
+theorem det2_step (h : R) (X : TwoByTwoMatrix R) :
+    (1 + h*X.topLeft)*(1 + h*X.bottomRight) - (h*X.topRight)*(h*X.bottomLeft) = 1 + h * X.trace + h^2 * X.determinant := by
+  simp only [TwoByTwoMatrix.trace, TwoByTwoMatrix.determinant]; constructive_ring
 
 /-- In 2D an incompressible gradient has no third invariant: tr(X³) = 0. -/
 theorem tr_cube_2d (a b c : R) :
-    ((⟨a, b, c, -a⟩ : M2 R).mul ((⟨a, b, c, -a⟩ : M2 R).mul ⟨a, b, c, -a⟩)).tr = 0 := by
-  simp only [M2.mul, M2.tr]; constructive_ring
+    ((⟨a, b, c, -a⟩ : TwoByTwoMatrix R).mul ((⟨a, b, c, -a⟩ : TwoByTwoMatrix R).mul ⟨a, b, c, -a⟩)).trace = 0 := by
+  simp only [TwoByTwoMatrix.mul, TwoByTwoMatrix.trace]; constructive_ring
 
 /-- **2D restricted Euler is frozen**: −2A² + tr(A²)·I = 0 for every traceless
     2×2 gradient, so the self-advection is cancelled exactly by the pressure. -/
 theorem re2_frozen (a b c : R) :
-    let X : M2 R := ⟨a, b, c, -a⟩
+    let X : TwoByTwoMatrix R := ⟨a, b, c, -a⟩
     let X2 := X.mul X
-    (-2)*X2.m11 + X2.tr = 0 ∧ (-2)*X2.m12 = 0 ∧ (-2)*X2.m21 = 0 ∧ (-2)*X2.m22 + X2.tr = 0 := by
-  simp only [M2.mul, M2.tr]; refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
+    (-2)*X2.topLeft + X2.trace = 0 ∧ (-2)*X2.topRight = 0 ∧ (-2)*X2.bottomLeft = 0 ∧ (-2)*X2.bottomRight + X2.trace = 0 := by
+  simp only [TwoByTwoMatrix.mul, TwoByTwoMatrix.trace]; refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 end TwoD
 

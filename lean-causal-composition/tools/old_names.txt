@@ -16,7 +16,6 @@ AlgebraicJoint.MR.b name
 AlgebraicJoint.MR.c name
 AlgebraicJoint.MR.d name
 AlgebraicJoint.MR.det name
-AlgebraicJoint.MR.det_mul name
 AlgebraicJoint.MR.num name
 AlgebraicJoint.OpTerm name
 AlgebraicJoint.OpTerm.eval name
@@ -31,7 +30,7 @@ AlgebraicJoint.S_zero_of name+variables
 AlgebraicJoint.absorbing_unique name+variables
 AlgebraicJoint.chart_swaps_walls name+variables
 AlgebraicJoint.detTwist name
-AlgebraicJoint.det_mul name+variables
+AlgebraicJoint.det_mul variables
 AlgebraicJoint.env name
 AlgebraicJoint.eval_free name
 AlgebraicJoint.int_moves_numbers name
@@ -2611,7 +2610,7 @@ WhyComplex.complex_pair_shared name
 WhyComplex.hidden_is_local_over_complex name
 WhyComplex.iA name
 WhyComplex.iB name
-WhyComplex.kron name+variables
+WhyComplex.kron name
 WhyComplex.local_reads_see_every_joint_value variables
 WhyComplex.pair_central name+variables
 WhyComplex.pauli name
@@ -2624,10 +2623,8 @@ WhyComplex.readZ name
 WhyComplex.real_no_turn name
 WhyComplex.rebit_hidden name
 WhyComplex.rungs_picked name
-WhyComplex.tdot name+variables
-WhyComplex.trProd name+variables
-WhyComplex.trProd_kron_smul_left variables
-WhyComplex.trProd_kron_smul_right variables
+WhyComplex.tdot name
+WhyComplex.trProd name
 WhyI.J_keeps_length name
 WhyI.J_sq_one name
 WhyI.J_sq_two name

@@ -477,8 +477,8 @@ theorem shifted_det_circTable (n : Nat) (A B : Table R) :
   rw [det_slopeTable_circTable]; unfold circ; constructive_ring
 
 /-- The written-out 2 × 2 and 3 × 3 determinants of the page's first file are this one at n = 2 and n = 3. -/
-theorem det_two (M : Table R) : det 2 M = M2.det ⟨M 0 0, M 0 1, M 1 0, M 1 1⟩ := by
-  simp only [det, rsum, strikeOut, M2.det, Semiring.pow_zero, Semiring.pow_succ, Nat.lt_irrefl, if_false,
+theorem det_two (M : Table R) : det 2 M = TwoByTwoMatrix.determinant ⟨M 0 0, M 0 1, M 1 0, M 1 1⟩ := by
+  simp only [det, rsum, strikeOut, TwoByTwoMatrix.determinant, Semiring.pow_zero, Semiring.pow_succ, Nat.lt_irrefl, if_false,
     Nat.not_lt_zero, Nat.zero_lt_succ, if_true]
   constructive_ring
 
