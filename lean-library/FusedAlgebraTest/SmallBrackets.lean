@@ -1,6 +1,6 @@
 /-
-  Small numbers given by shrinking brackets, for the tests of the number pages (9.2.5.4 and below). Each closes in three steps,
-  so every step can be worked out by hand. How tests work here: docs/TESTS.md.
+  Small numbers given by shrinking brackets, for the tests of the number pages (9.2.5.4 and below). Each is exact by its
+  third step, so every step can be worked out by hand. How tests work here: docs/TESTS.md.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4__Limits
 
