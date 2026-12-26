@@ -35,7 +35,7 @@ Now give every strand a clock in every cell. Cells pull on each other. Strands m
 
 ## 3. An open reading: is a world clock such a total?
 
-[3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md) finds that a strand's clocks have to be its own, and not the world's. The two would be joined if this held:
+[3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md) finds that the link from clock readings to a strand's arrow holds on a line only if the strand's clocks are its own, and not the world's. That is a reading put in there, and not adopted. The two kinds of clock would be joined if this held:
 
 > *What a world clock shows is the total of the strands' clocks in its cell.*
 

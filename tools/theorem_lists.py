@@ -22,38 +22,58 @@ import names
 
 FIRST = ["FusedAlgebra.Lean_0_1__Base", "FusedAlgebra.Lean_0_2_1__Rungs", "FusedAlgebra.Lean_0_1_2__Cube"]
 TITLES = {"math": "# Every theorem in the math library", "physics": "# Every theorem in the physics library, Causal Composition"}
+MARK = re.compile(names.BEFORE + rf"(namespace|section|mutual|end)\b[ \t]*({names.NAME})?", re.M)
+FIELD = re.compile(rf"[ \t]+{names.ATTRIBUTES}\(?({names.IDENT}(?:[ \t]+{names.IDENT})*)[ \t]*(?::(?![=:])|[({{\[])")
+NOT_CODE = re.compile(r'/-|--[^\n]*|"(?:[^"\\]|\\.)*"|\'\\?"\'', re.S)      # a comment, a string, or a quote mark as a character
+COMMENT_MARK = re.compile(r"/-|-/")
 
 
-def blanked(text):
-    """The text with every comment and string turned to spaces, each place kept, so that prose can't open a namespace."""
-    out, depth = list(text), 0
-    for m in re.finditer(r'/-|-/|--[^\n]*|"(?:[^"\\]|\\.)*"|[^\n]', text):
-        word = m.group()
-        if not depth and word != "/-" and not word.startswith(("--", '"')):
-            continue
-        depth += (word == "/-") - (word == "-/" or bool(depth) and word.startswith("--") and "-/" in word)
-        for i in range(m.start(), m.end()):
-            out[i] = "\n" if text[i] == "\n" else " "
-    return "".join(out)
+def code_and_comments(text):
+    """The text with every comment and string turned to spaces, each place kept, and where the doc comments begin and end."""
+    code, docs, i = list(text), [], 0
+    while m := NOT_CODE.search(text, i):
+        i = m.end()
+        if m.group() == "/-":           # inside a comment only its own marks count: a lone quote there is just a quote
+            depth = 1
+            while depth and (inner := COMMENT_MARK.search(text, i)):
+                depth, i = depth + (1 if inner.group() == "/-" else -1), inner.end()
+            i = len(text) if depth else i
+            if text.startswith("/--", m.start()):
+                docs.append((m.start(), i))
+        code[m.start():i] = re.sub(r"[^\n]", " ", text[m.start():i])
+    return "".join(code), docs
 
 
 def doc_comments(text):
-    """The doc comment of every theorem in a Lean file, by the theorem's full name: two namespaces may use one last name."""
-    code = blanked(text)
-    scopes, at, docs = [], 0, {}
-    marks = list(re.finditer(rf"^(namespace|section|mutual|end)\b[ \t]*({names.NAME})?", code, re.M))
-    for m in re.finditer(r"/--((?:(?!-/).)*?)-/\s*\n(?:@\[[^\]]*\]\s*)?theorem\s+([^\s(:{]+)", text, flags=re.S):
-        while at < len(marks) and marks[at].start() < m.start(2):
-            word, name = marks[at].groups()
+    """The doc comment of every theorem, and of every field of a structure, by full name: two namespaces may use one last name."""
+    code, docs = code_and_comments(text)
+    marks, heads = list(MARK.finditer(code)), list(names.HEAD.finditer(code))
+    scopes, m_at, h_at, out = [], 0, 0, {}
+    for start, end in docs:
+        after = re.compile(r"\S").search(code, end)
+        if not after:
+            break
+        line = code.rfind("\n", 0, after.start()) + 1
+        while m_at < len(marks) and marks[m_at].start(1) < after.start():
+            word, name = marks[m_at].groups()
             if word != "end":
                 scopes.append(name if word == "namespace" else None)
             elif scopes:
                 scopes.pop()
-            at += 1
-        name = m.group(2)
-        full = name[7:] if name.startswith("_root_.") else ".".join([s for s in scopes if s] + [name])
-        docs[full] = " ".join(m.group(1).split())
-    return docs
+            m_at += 1
+        while h_at < len(heads) and heads[h_at].start(1) < after.start():
+            h_at += 1
+        words = " ".join(text[start + 3:end - 2].split())
+        head, field, inside = names.HEAD.match(code, line), FIELD.match(code, line), heads[h_at - 1] if h_at else None
+        if head:
+            found = [head.group(2)] if head.group(1) in ("theorem", "lemma") else []
+        elif field and inside and inside.group(1) in ("structure", "class") and "where" in code[inside.end():start]:
+            found = [inside.group(2) + "." + f for f in field.group(1).split()]
+        else:
+            found = []
+        for name in found:
+            out[name[7:] if name.startswith("_root_.") else ".".join([s for s in scopes if s] + [name])] = words
+    return out
 
 
 def page(side):
@@ -70,9 +90,9 @@ def page(side):
            "Every theorem below compiles with core Lean 4.37.0-rc1 and uses only Lean's standard axioms (propext, "
            "Classical.choice, Quot.sound), with no `sorry`.", ""]
     for mod in sorted({r[0] for r in rows}, key=lambda m: (FIRST.index(m) if m in FIRST else 9, m)):
-        names = [r[1] for r in rows if r[0] == mod]
-        out += [f"## {mod} ({len(names)})", ""]
-        for n in names:
+        listed = [r[1] for r in rows if r[0] == mod]
+        out += [f"## {mod} ({len(listed)})", ""]
+        for n in listed:
             d = docs.get((mod, n))
             out.append(f"- `{n}`" + (f": {d}" if d else ""))
         out.append("")
