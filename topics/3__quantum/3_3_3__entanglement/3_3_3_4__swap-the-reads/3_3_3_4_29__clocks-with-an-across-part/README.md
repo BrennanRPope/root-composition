@@ -71,9 +71,11 @@ Both come from one thing: a clock's turn is a number that adds up round a dial. 
 
 ## 5. What this could become
 
-**The lead: let what stands in a cell set how fast its clock turns.** A turn that is the same for all cells is a mass, and it adds. A rate of its own for each clock would need a number in the cell to set it. A strand has a natural one: how much stands there, the square of its hand. And section 3 says how that square is moved about: between neighbours, by the sine of the gap. So the two could belong together, the amount turning the clock and the sine moving the amount.
+**The lead: an amount in the cell that sets how fast its clock turns.** A turn that is the same for all cells is a mass, and it adds. A rate of its own for each clock would need a number in the cell to set it.
 
-*What it would take:* a turn inside the cell by an angle that depends on the cell's own square. Such a step doesn't add, so it gives up the order hidden from an *adding* far step, and it has to be asked which hidden order it keeps. The known neighbour is a pair of superconductors with a thin gap, where the current goes by the sine and the difference in amount sets how fast the angle turns (Josephson 1962). This is a guess, and nothing here tests it.
+*What does the sine move?* In this tick it moves the swept area. What one hand gains, its neighbours lose, and the total is held (X9). It doesn't move the square of the hand, or all that stands in a cell: that changes even where no sine is felt. For a hand of length one and a small turn the swept area *is* the turn. So here the amount that the sine moves and the rate it would have to set are one thing, and to say that one sets the other says nothing yet.
+
+*What it would take:* an amount that isn't the turn itself, that the sine moves between neighbours, and that sets the rate. A cell's own square is the natural thing to try, in a strand where the sine does move it. A turn by such an amount doesn't add, so it gives up the order hidden from an *adding* far step, and it has to be asked which hidden order it keeps. The known neighbour is a pair of superconductors with a thin gap, where a count moves by the sine, and the difference in count sets how fast the angle turns (Josephson 1962). This is a guess, and nothing here tests it.
 
 ## How it was found
 
@@ -130,9 +132,10 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_29__ClocksWithAnAcrossP
 - If only the hand's length is asked for, whatever stands across, then the across part can't be read at all, and it is 3.3.3.4.27 again. That is a remark by hand.
 - For turning: the same hidden order. The step reads the hand before and now and any finite number of neighbours that show the same hand now. A clock's hand is drawn as an arrow, and its marks are whole-number arrows, so four rates are used.
 - For the sine and for standing still: the numbers may be of any kind that adds and multiplies in any order. Every tick grows all parts by one number. The steps along the directions can be taken in any order, as on a grid; standing still doesn't need that.
+- That a strand's tick reads the next cell as well as its own, so that the length result applies to it, is plain from its form where its weights aren't nought. It is not a statement of its own in Lean.
 - The strand of these results has no mass. The one with a mass (X5) is a trial with all cells alike, where the mass is read as a turn inside the cell.
 - In Lean the sine is a sideways part, and no angle is used.
-- Checked and not proved: X1, X4, X5, X8.
+- Checked and not proved: X1, X4, X5, X8, X9.
 
 ## Known vs new
 

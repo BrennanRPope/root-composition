@@ -6,4 +6,5 @@ PASS  X5 a mass gives one rate, the same for all: a ring with no gaps, twenty st
 PASS  X6 all rates at once make a pulse: hands at 4, 8 or 12 evenly spaced rates add up to a pulse every 4, 8 or 12 ticks, and an adding step needs 4, 8 or 12 numbers in the cell to write it
 PASS  X7 four parts leave no room either: a table of four parts, columns 5 long and at right angles: the rows are too, and of 6561 small arrows only nought stands at right angles to every column
 PASS  X8 the sine is in the area, not in the angle: a hand at rest, one neighbour a quarter turn ahead, strength one half: the swept area changes by the strength times the sine, 0.50, and the hand turns by 0.79 of a radian, where the clock net's turns by 0.50. With a small gap and a small strength the two agree
-8 of 8 pass
+PASS  X9 the sine moves the swept area and not the square: on the grid of X2 the swept areas of all cells total the same at every tick, while one cell's goes up and down. On a ring where all hands point one way and differ in length, no sine is felt, and what stands in a cell, all parts squared and added, still changes from tick to tick
+9 of 9 pass

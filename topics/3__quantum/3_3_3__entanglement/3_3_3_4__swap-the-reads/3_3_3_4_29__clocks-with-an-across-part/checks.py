@@ -84,6 +84,12 @@ small, large = one_tick(.1, .01, 0), one_tick(TURN / 4, .5, 0)
 check("X8 the sine is in the area, not in the angle", all(abs(area - sine) < 1e-12 for area, _, sine in (small, large)) and abs(small[1] - small[2]) < 1e-5 and abs(large[1] - large[2]) > .2,
       f"a hand at rest, one neighbour a quarter turn ahead, strength one half: the swept area changes by the strength times the sine, {large[0]:.2f}, and the hand turns by {large[1]:.2f} of a radian, where the clock net's turns by {large[2]:.2f}. With a small gap and a small strength the two agree")
 
+# X9: what the sine moves is the swept area, not the square
+areas = np.array([side(a, b).sum() for a, b in zip(grid, grid[1:])]); one_cell = np.array([side(a, b)[0, 0] for a, b in zip(grid, grid[1:])])
+flat = strand_run((64,), (1 + .3 * np.random.default_rng(5).normal(size=64)).astype(complex), .1, 50); amount = [sum(np.abs(p) ** 2 for p in parts) for parts in flat]
+no_sine = max(np.abs(side(parts[0], np.roll(parts[0], 1))).max() for parts in flat); moved = max(np.abs(b - a).max() for a, b in zip(amount, amount[1:]))
+check("X9 the sine moves the swept area and not the square", np.ptp(areas) < 1e-10 and np.ptp(one_cell) > .1 and no_sine < 1e-12 and moved > .1, "on the grid of X2 the swept areas of all cells total the same at every tick, while one cell's goes up and down. On a ring where all hands point one way and differ in length, no sine is felt, and what stands in a cell, all parts squared and added, still changes from tick to tick")
+
 data = {"passes": sum(results.values()), "checks": results, "X1 lengths": [float(f"{x:.4f}") for x in (lengths.min(), lengths.max(), both.min(), both.max())]}
 if __name__ == "__main__":
     json.dump(data, open(os.path.join(here, "results.json"), "w"), indent=1)

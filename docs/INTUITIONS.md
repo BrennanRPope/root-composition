@@ -17,7 +17,8 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Context:* the clock net's one pull is the sine, and an across part, as a strand has, looked like the place where the lost length and the turn could stand.
 - *Tried:* [3.3.3.4.29](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_29__clocks-with-an-across-part/README.md), hands with an across part, ticked as a strand.
 - *How it came out:* partly. The sine is how a turn *changes*, at every tick, counted by the area the hand sweeps (Lean). With no gap it is nought, and then a clock goes on turning, while the hand of a strand
-  with no mass stands still (Lean). *Left to try:* that how much stands in a cell sets how fast its clock turns, and the sine moves that amount between neighbours.
+  with no mass stands still (Lean). *Left to try:* an amount in the cell that the sine moves
+  between neighbours and that sets how fast the clock turns. In this tick what the sine moves is the swept area, the turn itself.
 - *Known:* the pair of superconductors with a thin gap has just those two halves (Josephson 1962); a wave's rate at rest is its mass.
 
 ### The clock net's sine is what many whole steps look like together
