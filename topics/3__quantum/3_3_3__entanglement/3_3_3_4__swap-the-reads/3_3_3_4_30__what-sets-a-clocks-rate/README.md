@@ -22,7 +22,7 @@ Ask for one thing only: **no gap, nothing moves.**
 
 Both hold for every gap, not for small ones only. If the step holds the total, what one cell gains the other loses. So nobody wrote a sine into the step. It is what a quarter turn does to the length of a sum.
 
-The strand's tick of the last page has no such quarter turn. That is why its hands' squares moved even where no sine was felt.
+The strand's tick of the last page goes by way of its across parts, so it isn't a step of this kind.
 
 ## 2. Who may set the rate
 
@@ -50,7 +50,7 @@ The difference is where the number stands. A square is worked out from the hand,
 > **The clock counts who is there.** If each two strands in a cell add one fixed turn at each tick and nothing moves, the gap from a page with n strands to a page with n + 1 goes on by n turns a tick, for as long as you like.
 > (`clock_goes_on_by_one_turn_for_each_strand_in_cell`)
 
-This is what no adding step could do for a clock on the last page: go on at any rate. It doesn't clash with that result, which is about cells that show a hand and no count.
+This is what no adding step could do for a clock on the last page: go on at a rate of its own. It doesn't clash with that result, which is about cells that show a hand and no count.
 
 ## 3. The clock net comes out
 
@@ -87,7 +87,7 @@ So no shared piece is offered. The page is listed as a link ([BOTH-SIDES](../../
 
 ## How it was found
 
-The guess on the last page was that a cell's own square does both jobs, as in two superconductors with a thin gap. The first trial moved the square with a plain mix, and it moved even between equal hands. Asking for quiet there left only the quarter turn, and the sine was suddenly in the answer without having been in the question. Then the ring followed the clock net at the first try, and one sign the wrong way round blew it apart, which is S5.
+The guess on the last page was that a cell's own square does both jobs, as in two superconductors with a thin gap. By hand, a plain mix moves the square even between equal hands. Asking for quiet there left only the quarter turn, and the sine was suddenly in the answer without having been in the question. Then the ring followed the clock net at the first try. Turning one sign about blew it apart, which is S5.
 
 The hidden order nearly ended it. A turn by the hand's own square doesn't add, and two pages with a hand of one each are enough to see it (S3). What saved it was an old remark on 3.3.3.4.23: write the count on the page. The price is that the clock is then no longer one hand but a crowd's average, and for twenty strands that average is soon lost.
 
@@ -123,7 +123,7 @@ Known before the start: two superconductors with a thin gap do this (Josephson 1
 |---|---|
 | Two linked cells: the flow goes by the sine of the gap, and the amount sets the rate | known: Josephson 1962 |
 | What moves is the sideways part of the two hands | known: the flow of a wave |
-| A wave whose own square turns it, on a ring of cells | known: the discrete nonlinear Schrödinger equation; many strands with a turn for each pair in a cell: Bose and Hubbard's lattice model |
+| A wave whose own square turns it, on a ring of cells | known: the discrete nonlinear Schrödinger equation. Many strands with a turn for each pair in a cell: the Bose–Hubbard model (Gersch and Knollman 1963) |
 | Many strands' average hand follows the clocks' rule and then fades | known: collapse of the phase, and rotors as the limit |
 | A turn by the hand's own square can't be hidden from a far step | known in substance: nonlinear quantum theories send signals (Gisin 1990). Ours: from a hidden order alone, over whole numbers, in a few lines |
 | "Nothing moves without a gap" as the whole reason for the quarter turn, and so for the sine | ours as a statement, a short piece of algebra |
@@ -137,6 +137,7 @@ Known before the start: two superconductors with a thin gap do this (Josephson 1
 - "Yes, on average" for the count: in Lean it is said for one strand whose hand is written on any finite number of pages (`total_amount_moved_equal_sine_and_spread_when_weights_at_right_angles`). That many strands each taking this step add up to the count's own rule is by hand, and S6 checks it.
 - "A hand can't set its own rate" is about a step on one cell that only turns the hand. The far step adds and subtracts two pages, neither step comes before the other, and the reading shows sizes.
 - For the rate: the fixed turn has length one, nothing moves, and the turn is seen in the gap between two pages whose counts are one apart.
+- That the total of the squares is held isn't said again in Lean: a turn holds each page's square, and the exchange holds the total when its weights' table does (3.3.3.4.24).
 - Checked and not proved: S4 to S8. S4 and S5 run a hand whose own square sets the rate, so they show the order. S6 to S8 run a count, in two cells.
 - In Lean the sine is a sideways part, and no angle is used.
 
