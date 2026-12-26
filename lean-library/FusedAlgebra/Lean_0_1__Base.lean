@@ -11,8 +11,8 @@
   Way back (inverse):  a ◯ (−a/(1 + a)) = 0, everywhere but the wall a = −1
 
   Names (v0.6.0): read as a line y = m·x + b, the element a has slope
-  m = 1 + k·a (the lift, `slope_of_circK_equal_product_of_slopes` below) and intercept b = a. The
-  identifiers here keep their old names; the map view, with fields `m`
+  m = 1 + k·a (`slope_of_circK_equal_product_of_slopes` below) and intercept b = a. The
+  operation keeps its names, `circ` and `circK`; the map view, with fields `m`
   and `b`, is in Foundations/Lean_0_7__SlopeIntercept.lean.
 
   The laws are stated once for any commutative semiring (so they hold on
@@ -242,8 +242,8 @@ structure Chain (A : Type) where
     x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ, and 0 for no links.
     It is the one word for composing a whole list. The older names are settings of it, each with a one-line bridge: a sum
     is the aggregate on dial 0 (`aggregate_zero_eq_sumL`; over 0, …, m − 1, `CircleOp.E.aggregate_zero_range_eq_rsum`), the plain
-    circle fold is dial 1 (`aggregate_one_eq_foldCirc`), a power is n copies of one link (`aggregate_replicate_eq_wpow`), and 1
-    plus the aggregate on dial 1 is a product of 1 + x (`slope_of_circK_aggregate_equal_product_of_slopes`).
+    circle fold is dial 1 (`aggregate_one_eq_foldCirc`), a power is n copies of one link (`aggregate_replicate_eq_wpow`), and
+    the slope of an aggregate is the product of the slopes (`slope_of_circK_aggregate_equal_product_of_slopes`).
     Standard terms: fold, reduce (computer science); an aggregate such as `SUM` over a column (SQL); a finite product in a
     monoid (algebra; Mathlib `List.prod`); the composite of a transform stack (graphics). -/
 def Chain.aggregate {A : Type} (c : Chain A) : A := c.links.foldr c.operation c.identity
