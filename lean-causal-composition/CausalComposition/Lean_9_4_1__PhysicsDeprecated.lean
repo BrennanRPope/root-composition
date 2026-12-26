@@ -291,3 +291,4 @@ deprecated_alias LeaningHelix.Walker.G.im := CircleOp.ComplexNumber.im on Moves.
 deprecated_alias LeaningHelix.Walker.G.mul := CircleOp.ComplexNumber.mul on Moves.Fraction since "2026-12-26"
 deprecated_alias LeaningHelix.Walker.G.add := CircleOp.ComplexNumber.add on Moves.Fraction since "2026-12-26"
 deprecated_alias LeaningHelix.Zigzag.M2.ext := CircleOp.TwoByTwoMatrix.ext on (CircleOp.ComplexNumber Moves.Fraction) since "2026-12-26"
+deprecated_alias LeaningHelix.Zigzag.M2.ext_iff := CircleOp.TwoByTwoMatrix.ext_iff on (CircleOp.ComplexNumber Moves.Fraction) since "2026-12-26"
