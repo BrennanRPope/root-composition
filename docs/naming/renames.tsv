@@ -392,3 +392,5 @@ physics	TwistedBoosts.M.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix 
 physics	TwistedBoosts.M.ext'_iff	CircleOp.TwoByTwoMatrix.ext_iff	Dec 26, 2026	two matrices are equal exactly when their entries are
 physics	Electromagnetism.maC	CircleOp.circ	Dec 26, 2026	the circle operation a ◯ b = a + b + a·b
 physics	Electromagnetism.maC_conj	Electromagnetism.circ_conjugate_eq_ofReal_squaredNorm_one_add_sub_one	Dec 26, 2026	a ◯ ā = |1 + a|² − 1
+math	ComplexAnalysis.Cx.ma	CircleOp.circ	Dec 26, 2026	the operation z ◯ w = z + w + z·w, at complex numbers
+math	ComplexAnalysis.Cx.mpowC	CircleOp.mpow	Dec 26, 2026	n copies of z under the operation, at complex numbers

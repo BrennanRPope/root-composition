@@ -1126,8 +1126,6 @@ Combinatorics.rung_three name
 Combinatorics.sign_balance name
 Combinatorics.stirling_row4 name
 Combinatorics.wall_entry_absorbs name+variables
-ComplexAnalysis.Cx.ma name
-ComplexAnalysis.Cx.mpowC name
 ComplexAnalysis.Eis name
 ComplexAnalysis.Eis.b name
 ComplexAnalysis.Eis.ext' name+variables
@@ -1148,7 +1146,6 @@ ComplexAnalysis.gauss_root_four name
 ComplexAnalysis.gauss_root_steps name
 ComplexAnalysis.gauss_roots_on_circle name
 ComplexAnalysis.gauss_roots_total name
-ComplexAnalysis.ma_lift name
 ComplexAnalysis.mroot_of_unity name+variables
 ComplexAnalysis.omega_cubed name
 ComplexAnalysis.prodL_eq_zero_int variables
