@@ -27,7 +27,7 @@
        and the pull scaled by ν (`readBack_is_write`). Running the film backward swaps
        μ for 1/μ.
     5. Volume: for one cell with a straight-line pull s·cur, a step's 2×2 matrix has
-       determinant μ, whatever s is, and n steps have μ^n (`det_steps`). So with μ < 1
+       determinant μ, whatever s is, and n steps have μ^n (`determinant_steps`). So with μ < 1
        every step squeezes the record by μ, and reading back n steps must undo a
        squeeze of μ^n: the read-back cost grows with the steps, by ln(1/μ) each. With
        μ = 1 (no loss) nothing grows.
@@ -39,12 +39,13 @@
       (block matrix [[0, I], [−μI, X]] has determinant μ^N for any X); the 2×2 case is here.
     - That the universe is such a log: the identification itself stays a hypothesis.
 -/
+import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 
 namespace AppendOnly
 
-open Lean.Grind
+open Lean.Grind CircleOp
 
 set_option linter.unusedSectionVars false
 
@@ -138,40 +139,23 @@ end Writes
 section Volume
 variable {R : Type} [CommRing R]
 
-/-- A 2×2 matrix [[a, b], [c, d]]. -/
-structure M2 (R : Type) where
-  a : R
-  b : R
-  c : R
-  d : R
-
-def M2.mul (X Y : M2 R) : M2 R :=
-  ⟨X.a * Y.a + X.b * Y.c, X.a * Y.b + X.b * Y.d, X.c * Y.a + X.d * Y.c, X.c * Y.b + X.d * Y.d⟩
-
-def M2.det (X : M2 R) : R := X.a * X.d - X.b * X.c
-
-def M2.one : M2 R := ⟨1, 0, 0, 1⟩
-
-theorem M2.det_mul (X Y : M2 R) : (X.mul Y).det = X.det * Y.det := by
-  unfold M2.mul M2.det; constructive_arith
-
 /-- One cell's step with straight-line pull s·cur: (prev, cur) ↦ (cur, −μ·prev + (1 + μ + s)·cur). -/
-def stepMat (μ s : R) : M2 R := ⟨0, 1, -μ, 1 + μ + s⟩
+def stepMat (μ s : R) : TwoByTwoMatrix R := ⟨0, 1, -μ, 1 + μ + s⟩
 
 /-- 5. A step squeezes the record by μ, whatever the pull's slope. -/
-theorem det_stepMat (μ s : R) : (stepMat μ s).det = μ := by
-  unfold stepMat M2.det; constructive_arith
+theorem determinant_stepMat (μ s : R) : (stepMat μ s).determinant = μ := by
+  unfold stepMat TwoByTwoMatrix.determinant; constructive_arith
 
 /-- n steps, each with its own pull slope s t. -/
-def steps (μ : R) (s : Nat → R) : Nat → M2 R
-  | 0 => M2.one
+def steps (μ : R) (s : Nat → R) : Nat → TwoByTwoMatrix R
+  | 0 => TwoByTwoMatrix.one
   | n + 1 => (stepMat μ (s n)).mul (steps μ s n)
 
 /-- 5. n steps squeeze by μ^n. -/
-theorem det_steps (μ : R) (s : Nat → R) (n : Nat) : (steps μ s n).det = μ ^ n := by
+theorem determinant_steps (μ : R) (s : Nat → R) (n : Nat) : (steps μ s n).determinant = μ ^ n := by
   induction n with
-  | zero => unfold steps M2.one M2.det; constructive_arith
-  | succ n ih => rw [steps, M2.det_mul, det_stepMat, ih]; constructive_arith
+  | zero => unfold steps TwoByTwoMatrix.one TwoByTwoMatrix.determinant; constructive_arith
+  | succ n ih => rw [steps, TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants, determinant_stepMat, ih]; constructive_arith
 
 end Volume
 

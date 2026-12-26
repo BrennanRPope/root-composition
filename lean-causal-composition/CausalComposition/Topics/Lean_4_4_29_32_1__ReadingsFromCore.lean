@@ -57,6 +57,7 @@
   that records are linear in slopes (the reading axiom 7 leans on), and the general universal property of the tensor
   product beyond one complex value per cell (known algebra).
 -/
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ReadingsFromCore
@@ -280,72 +281,60 @@ theorem cross_dial_gap (k j a b x : R) :
 end LineMaps
 
 section Stretches
+open CircleOp
+open TwoByTwoMatrix (one add sub mul smul)
 variable {R : Type} [CommRing R]
 
-/-- A 2×2 map [[p, q], [r, s]]. -/
-structure M2 (R : Type) where
-  p : R
-  q : R
-  r : R
-  s : R
-
-def mmul (A B : M2 R) : M2 R :=
-  ⟨A.p * B.p + A.q * B.r, A.p * B.q + A.q * B.s, A.r * B.p + A.s * B.r, A.r * B.q + A.s * B.s⟩
-def msub (A B : M2 R) : M2 R := ⟨A.p - B.p, A.q - B.q, A.r - B.r, A.s - B.s⟩
-def madd (A B : M2 R) : M2 R := ⟨A.p + B.p, A.q + B.q, A.r + B.r, A.s + B.s⟩
-def msmul (c : R) (A : M2 R) : M2 R := ⟨c * A.p, c * A.q, c * A.r, c * A.s⟩
-def mJ : M2 R := ⟨0, -1, 1, 0⟩
-def mone : M2 R := ⟨1, 0, 0, 1⟩
+/-- The quarter turn J = [[0, −1], [1, 0]]. -/
+def mJ : TwoByTwoMatrix R := ⟨0, -1, 1, 0⟩
 /-- A stretch: a symmetric map, scaling along two perpendicular axes at any tilt. -/
-def stretch (a b d : R) : M2 R := ⟨a, b, b, d⟩
-/-- The operation on 2×2 maps. -/
-def mcirc (k : R) (A B : M2 R) : M2 R := madd (madd A B) (msmul k (mmul A B))
-
+def stretch (a b d : R) : TwoByTwoMatrix R := ⟨a, b, b, d⟩
 /-- 5e. Two stretches in opposite orders differ by a multiple of the quarter turn J. -/
 theorem stretch_commutator_is_turn (a b d e f g : R) :
-    msub (mmul (stretch a b d) (stretch e f g)) (mmul (stretch e f g) (stretch a b d))
-      = msmul (b * (e - g) + f * (d - a)) mJ := by
-  simp only [msub, mmul, stretch, msmul, mJ, M2.mk.injEq]
+    sub (mul (stretch a b d) (stretch e f g)) (mul (stretch e f g) (stretch a b d))
+      = smul (b * (e - g) + f * (d - a)) mJ := by
+  simp only [sub, mul, stretch, smul, mJ, TwoByTwoMatrix.mk.injEq]
   refine ⟨by constructive_arith, by constructive_arith, by constructive_arith, by constructive_arith⟩
 
 /-- 5f. J is a quarter turn: J·J = −1. -/
-theorem J_sq : mmul (mJ : M2 R) mJ = msmul (-1) mone := by
-  simp only [mmul, mJ, msmul, mone, M2.mk.injEq]
+theorem J_sq : mul (mJ : TwoByTwoMatrix R) mJ = smul (-1) one := by
+  simp only [mul, mJ, smul, one, TwoByTwoMatrix.mk.injEq]
   refine ⟨by constructive_arith, by constructive_arith, by constructive_arith, by constructive_arith⟩
 
 /-- 5g. The operation's order gap between two stretch-valued cells is k·c·J. -/
 theorem circ_stretch_gap (k a b d e f g : R) :
-    msub (mcirc k (stretch a b d) (stretch e f g)) (mcirc k (stretch e f g) (stretch a b d))
-      = msmul (k * (b * (e - g) + f * (d - a))) mJ := by
-  simp only [msub, mcirc, madd, mmul, stretch, msmul, mJ, M2.mk.injEq]
+    sub (TwoByTwoMatrix.circK k (stretch a b d) (stretch e f g)) (TwoByTwoMatrix.circK k (stretch e f g) (stretch a b d))
+      = smul (k * (b * (e - g) + f * (d - a))) mJ := by
+  simp only [sub, TwoByTwoMatrix.circK, add, mul, stretch, smul, mJ, TwoByTwoMatrix.mk.injEq]
   refine ⟨by constructive_arith, by constructive_arith, by constructive_arith, by constructive_arith⟩
 
 /-- 5h. Every commutator has trace 0. -/
-theorem commutator_trace_zero (A B : M2 R) :
-    (msub (mmul A B) (mmul B A)).p + (msub (mmul A B) (mmul B A)).s = 0 := by
-  simp only [msub, mmul]; constructive_arith
+theorem commutator_trace_zero (A B : TwoByTwoMatrix R) :
+    (sub (mul A B) (mul B A)).topLeft + (sub (mul A B) (mul B A)).bottomRight = 0 := by
+  simp only [sub, mul]; constructive_arith
 
 /-- 5i. So a commutator is never a nonzero multiple of 1 when 2 can be divided by. -/
-theorem no_scalar_commutator (A B : M2 R) (c h : R) (h2 : 2 * h = 1)
-    (hc : msub (mmul A B) (mmul B A) = msmul c mone) : c = 0 := by
+theorem no_scalar_commutator (A B : TwoByTwoMatrix R) (c h : R) (h2 : 2 * h = 1)
+    (hc : sub (mul A B) (mul B A) = smul c one) : c = 0 := by
   have t := commutator_trace_zero A B
   rw [hc] at t
-  simp only [msmul, mone] at t
+  simp only [smul, one] at t
   have : c * 2 = 0 := by constructive_arith
   calc c = c * (2 * h) := by rw [h2]; constructive_arith
     _ = (c * 2) * h := by constructive_arith
     _ = 0 := by rw [this]; constructive_arith
 
 /-- 5j. The maps that commute with J are exactly a + b·J: the complex numbers. -/
-theorem commutes_with_J (A : M2 R) (h : mmul A mJ = mmul mJ A) : A.s = A.p ∧ A.r = -A.q := by
-  simp only [mmul, mJ, M2.mk.injEq] at h
+theorem commutes_with_J (A : TwoByTwoMatrix R) (h : mul A mJ = mul mJ A) :
+    A.bottomRight = A.topLeft ∧ A.bottomLeft = -A.topRight := by
+  simp only [mul, mJ, TwoByTwoMatrix.mk.injEq] at h
   obtain ⟨h1, _, _, h4⟩ := h
   constructor <;> constructive_arith
 
 /-- 5k. A mirror (one frame flipped) turns J into −J. -/
 theorem mirror_flips_turn :
-    mmul (mmul (⟨1, 0, 0, -1⟩ : M2 R) mJ) ⟨1, 0, 0, -1⟩ = msmul (-1) mJ := by
-  simp only [mmul, mJ, msmul, M2.mk.injEq]
+    mul (mul (⟨1, 0, 0, -1⟩ : TwoByTwoMatrix R) mJ) ⟨1, 0, 0, -1⟩ = smul (-1) mJ := by
+  simp only [mul, mJ, smul, TwoByTwoMatrix.mk.injEq]
   refine ⟨by constructive_arith, by constructive_arith, by constructive_arith, by constructive_arith⟩
 end Stretches
 
