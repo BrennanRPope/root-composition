@@ -290,7 +290,7 @@
    "source": "CH",
    "target": "CB",
    "kind": "proved in Lean",
-   "note": "circK_circK_eq_add, counts_five (Checkerboard); B1-B3 numeric"
+   "note": "circK_circK_eq_add_add_smul_add_smul, counts_five (Checkerboard); B1-B3 numeric"
   },
   {
    "source": "CK",

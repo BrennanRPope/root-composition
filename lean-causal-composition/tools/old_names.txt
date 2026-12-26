@@ -426,13 +426,11 @@ CircleOp.PlanckEinstein.M_sq name+variables
 CircleOp.PlanckEinstein.comm_mul variables
 CircleOp.PlanckEinstein.planck_einstein name+variables
 CircleOp.PlanckEinstein.rate_sq_quadratic name+variables
-CircleOp.ReflectionPositivity.add4 name
 CircleOp.ReflectionPositivity.cmul name
 CircleOp.ReflectionPositivity.feynman_pairing_negative name+variables
 CircleOp.ReflectionPositivity.hermitian_iff_real_dial name+variables
 CircleOp.ReflectionPositivity.link_fails_negative_diag name+variables
 CircleOp.ReflectionPositivity.link_rp name+variables
-CircleOp.ReflectionPositivity.mul4 name
 CircleOp.ReflectionPositivity.pairing_im name
 CircleOp.ReflectionPositivity.pairing_not_real name+variables
 CircleOp.ReflectionPositivity.positive_side_inverse name+variables
@@ -445,7 +443,6 @@ CircleOp.ReflectionPositivity.sitePair_square name+variables
 CircleOp.ReflectionPositivity.site_rp name+variables
 CircleOp.ReflectionPositivity.slice_nonneg_iff name
 CircleOp.ReflectionPositivity.slices_lift name
-CircleOp.ReflectionPositivity.smul4 name
 CircleOp.ReflectionPositivity.sumB name
 CircleOp.ReflectionPositivity.two_slices_lift name
 CircleOp.ReflectionPositivity.wick_antisymm name
@@ -1752,7 +1749,6 @@ OwnZeroTick.tick_from_zero name+variables
 OwnZeroTick.translation_kept_share_is_a_ninth variables
 OwnZeroTick.translations_act_regularly name
 OwnZeroTick.tripleForm variables
-OwnZeroTick.turnMul name
 OwnZeroTick.twoH name
 OwnZeroTick.unlinked_far_values_read_nothing variables
 OwnZeroTick.unshiftFilling name
@@ -1956,10 +1952,6 @@ ReadingsFromCore.split_turn_not_step name+variables
 ReadingsFromCore.stretch name
 ReadingsFromCore.stretch_commutator_is_turn name
 ReadingsFromCore.turn_not_symmetry name
-Relativity.B2 name
-Relativity.B2.b name
-Relativity.B2.c name
-Relativity.B2.d name
 Relativity.boost_mul_vel name+variables
 Relativity.cone_fixed name+variables
 Relativity.cone_fixed' name+variables
@@ -2076,10 +2068,6 @@ SharedStrand.put_here name
 SharedStrand.put_put variables
 SharedStrand.put_there name+variables
 SharedStrand.still_only name+variables
-SimpleLaws.Ray.A name
-SimpleLaws.Ray.B name
-SimpleLaws.Ray.C name
-SimpleLaws.Ray.D name
 SimpleLaws.boyle_gain_loss name+variables
 SimpleLaws.boyle_partner name+variables
 SimpleLaws.constant_product name+variables

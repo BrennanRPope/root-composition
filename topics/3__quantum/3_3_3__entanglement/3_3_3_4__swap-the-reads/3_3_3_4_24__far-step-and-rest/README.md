@@ -20,7 +20,7 @@ That is why a clock facing a coasting clock can carry a rest, and an arrow can't
 
 | | Now | As proposed |
 |---|---|---|
-| **In plain words** | A pull that keeps each clock's own zero, and adds up member by member, is the clock's rest plus so much for each neighbour's gap. | A rule whose order is hidden from a far step is a rest plus fixed shares, and the rest stays only where the far parts make one whole. |
+| **In plain words** | A pull that keeps each clock's own zero, and adds up member by member, is the clock's rest plus so much for each neighbour's gap. | A rule whose order is hidden from a far step that mixes at least two pages is a rest plus fixed shares, and the rest stays only where the far parts make one whole. |
 | **The one statement** | For a pull P with own zero (2b) and ensemble additivity: P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r), t built by ∘, ⊖ and e. | Let a far step add up pages of a shared table with whole-number weights, at least two of them not nought. A rule f here trades places with it exactly when f(w) = f(0) + Σ shareᵢ·wᵢ and (total weight − 1)·f(0) = 0. |
 | **Readings half** | the statement itself | A step that keeps its own zero and motion (2b, 2c) hides its order from itself, at two ends of a shared table, exactly when it goes on as it went and adds P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r). On every dial. |
 | **Arrows half** | not there | A step that hides its order from two far pages added and subtracted is a table of fixed shares with no rest. If it also keeps the total of the squares, its columns stand at right angles and are equally long. |
@@ -101,7 +101,7 @@ f(a·u + b·v) − f(0) = a·(f(u) − f(0)) + b·(f(v) − f(0)).
 
 *Shape:* the corners of a parallelogram move together, so the sheet is flat. The blank table then settles the rest: f(0) = (total weight)·f(0).
 
-**4. Then 2.11's own conclusion was drawn from it,** on every dial. 3.3.3.4.21 proves the same fact by a longer road (`tick_hides_order_if_and_only_if_pull_built_from_gaps`). The two share their start, a far clock that coasts (`coasting_gives_midpoints`), and that own zero and motion make a step a tick (`step_keeps_zero_and_motion_if_and_only_if_tick_of_pull`), and the way back is the same count. What this road skips is the no-signal condition, the midpoint lemma (`pairNoSignal_of_midpoints`) and `OwnZeroTick.pull_is_meeting_on`. So the fact has two proofs today, and the [proof index](../../../../../docs/PROOF-INDEX.md) lists them as one result. Which one stays is the maintainer's call.
+**4. Then 2.11's own conclusion was drawn from it,** on every dial. 3.3.3.4.21 proves the same fact by a longer road (`tick_hides_order_if_and_only_if_pull_built_from_gaps`). The two share their start, a far clock that coasts (`coasting_gives_midpoints`), and that own zero and motion make a step a tick (`step_keeps_zero_and_motion_if_and_only_if_tick_of_pull`), and the way back is the same count. What this road skips is the no-signal condition, the midpoint lemma (`pairNoSignal_of_midpoints`) and `OwnZeroTick.pull_is_meeting_on`. So the fact has two proofs today, and the [proof index](../../../../../docs/PROOF-INDEX.md) lists them as one result. Both stay for now: 3.3.3.4.21's file comes first, so it can't cite this one, a standing claim (C165) names its proof, and that proof is a few lines on two results that are needed anyway.
 
 **Bars set beforehand, and how they came out**
 
@@ -117,7 +117,7 @@ Two weights have to count. With a single far page of weight −1, bent rules sli
 
 ## If it is adopted, and if not
 
-*Adopted,* by the maintainer: 2.11's text in AXIOMS.md becomes the right-hand column above; the named reading *ensemble additivity* gives way to *the hidden order*; C121 is reworded; one of the two proofs of the readings half goes (step 4 above); the averages need their bridge. *Withdrawn:* the theorems and this page stay as they are, as a fact about hidden orders.
+*Adopted,* by the maintainer: 2.11's text in AXIOMS.md becomes the right-hand column above; the named reading *ensemble additivity* gives way to *the hidden order*; C121 is reworded; the longer of the two proofs of the readings half can go (step 4 above); the averages need their bridge. *Withdrawn:* the theorems and this page stay as they are, as a fact about hidden orders.
 
 ## Future work
 

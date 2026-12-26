@@ -1,5 +1,6 @@
 /-
-  Tests of Lean_4_4_29_32_1_4__OwnZeroTick: the values along one step of a dial, and their count.
+  Tests of Lean_4_4_29_32_1_4__OwnZeroTick: the values along one step of a dial and their count, and the whole-number
+  turns of a plane.
   Every value is worked out by hand from a ∘ₖ b = a + b + k·a·b. How tests work here: docs/TESTS.md.
 -/
 import CausalComposition.Topics.Lean_4_4_29_32_1_4__OwnZeroTick
@@ -20,3 +21,8 @@ def undone (k step : Fraction) (off_wall : 1 + k * step ≠ 0) : InvertibleOnDia
 
 -- On dial 1, 3 (two steps) composed with −1/2 (one step back) is 3 − 1/2 − 3/2 = 1, one step.
 #guard (let D := valuesWithCountsOnDial (undone 1 1 (by decide)); let y := D.op (D.ofSteps 2) (D.ofSteps (-1)); (y.value, y.count)) = (1, 1)
+
+-- A whole-number turn that keeps sizes sends each unit arrow to a unit arrow: 4 places for the first, then 2 for the second, 8 in all.
+-- The quarter turn is one of them and a shear is not.
+#guard smallTurns.length = 8
+#guard (smallTurns.contains ⟨0, -1, 1, 0⟩, smallTurns.contains ⟨1, 1, 0, 1⟩) = (true, false)

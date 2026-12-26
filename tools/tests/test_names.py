@@ -346,6 +346,8 @@ class WholeScript(unittest.TestCase):
         self.fails("Range.ext is not in the math package")
         self.write(BASE, REPO[BASE] + "@[ext] structure Range where\n  sum : Nat\n")
         self.assertNotIn("Range.ext", self.run_tool("--check")[1])
+        self.rename("pair_eq", "Range.ext_iff")
+        self.assertNotIn("Range.ext_iff", self.run_tool("--check")[1])
         self.rename("Pair.mk", "sumOverRange.mk")       # not a structure, so Lean makes no constructor for it
         self.fails("sumOverRange.mk is not in the math package")
 

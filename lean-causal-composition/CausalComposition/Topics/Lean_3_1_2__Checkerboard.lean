@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: Feynman's checkerboard and Kac's telegraph as one
   weighted-circle chain (topics/3__quantum/3_1__why-i/3_1_2__checkerboard).
-  Core Lean 4 only (no mathlib), no `sorry`, no imports.
+  Core Lean 4 only (no mathlib), no `sorry`.
   Library path: CausalComposition/Topics/Lean_3_1_2__Checkerboard.lean (compiled, 4 theorems, standard axioms only).
 
   What is here (integer versions of the identities on the page; the complex and
@@ -24,13 +24,14 @@ open TwoByTwoMatrix (one add mul smul)
 
 x ∘ₖ y = x + y + k·x·y (`TwoByTwoMatrix.circK`), with the matrix product in that order. -/
 
-/-- The chain rule of the weighted circle operation holds for non-commuting steps. -/
+/-- The chain rule of the weighted circle operation holds for non-commuting steps: the shared matrix's fact on whole
+numbers, kept here because it is the page's first result and claim C15 cites it. -/
 theorem circ_chain (k : Int) (x y : TwoByTwoMatrix Int) :
     add one (smul k (TwoByTwoMatrix.circK k x y)) = mul (add one (smul k x)) (add one (smul k y)) :=
   TwoByTwoMatrix.one_add_smul_circK k x y
 
 /-- Three steps: every non-empty ordered sub-chain once, weight k^(size − 1). -/
-theorem circK_circK_eq_add (k : Int) (x y z : TwoByTwoMatrix Int) :
+theorem circK_circK_eq_add_add_smul_add_smul (k : Int) (x y z : TwoByTwoMatrix Int) :
     TwoByTwoMatrix.circK k (TwoByTwoMatrix.circK k x y) z =
       add (add (add x y) z)
         (add (smul k (add (add (mul x y) (mul x z)) (mul y z))) (smul (k * k) (mul (mul x y) z))) := by
