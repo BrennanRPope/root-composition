@@ -251,6 +251,7 @@
 import CausalComposition.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 import FusedAlgebra.Topics.Lean_0_4_4_5__GainLose
 import FusedAlgebra.Topics.Lean_0_4_4_2__Doubling
@@ -3010,23 +3011,19 @@ theorem sedenion_doubles_each_unit :
 
 /-- Two-part turns of a plane with entries −1, 0, 1 that keep sizes (rows of size 1 at right angles); a whole-number
 turn that keeps sizes has no other entries, since p² + q² = 1. -/
-def smallTurns : List (Int × Int × Int × Int) :=
+def smallTurns : List (CircleOp.TwoByTwoMatrix Int) :=
   (([-1, 0, 1].flatMap fun p => [-1, 0, 1].flatMap fun q => [-1, 0, 1].flatMap fun r =>
-    [-1, 0, 1].map fun s => (p, q, r, s))).filter fun m =>
-      decide (m.1 * m.1 + m.2.1 * m.2.1 = 1) && decide (m.2.2.1 * m.2.2.1 + m.2.2.2 * m.2.2.2 = 1) &&
-      decide (m.1 * m.2.2.1 + m.2.1 * m.2.2.2 = 0)
-
-/-- Product of two 2 × 2 tables (p, q, r, s). -/
-def turnMul (x y : Int × Int × Int × Int) : Int × Int × Int × Int :=
-  (x.1 * y.1 + x.2.1 * y.2.2.1, x.1 * y.2.1 + x.2.1 * y.2.2.2,
-   x.2.2.1 * y.1 + x.2.2.2 * y.2.2.1, x.2.2.1 * y.2.1 + x.2.2.2 * y.2.2.2)
+    [-1, 0, 1].map fun s => ⟨p, q, r, s⟩)).filter fun m =>
+      decide (m.topLeft * m.topLeft + m.topRight * m.topRight = 1) &&
+      decide (m.bottomLeft * m.bottomLeft + m.bottomRight * m.bottomRight = 1) &&
+      decide (m.topLeft * m.bottomLeft + m.topRight * m.bottomRight = 0)
 
 /-- **No whole-number three-fold turn of a plane.** Plain words: the sedenions' three-fold symmetry turns each plane
 (e_i, e_(i+8)) by a third of a turn; on square whole-number coordinates the only size-keeping turn whose cube is
 nothing is nothing itself, so that symmetry needs √3 (the hexagon's grain of round 26). Formally: among the
 size-keeping 2 × 2 whole tables, m³ = 1 only for m = 1. -/
 theorem no_whole_three_fold_turn_of_a_plane :
-    smallTurns.all (fun m => !(decide (turnMul m (turnMul m m) = (1, 0, 0, 1))) || decide (m = (1, 0, 0, 1))) = true := by
+    smallTurns.all (fun m => !(decide (m.mul (m.mul m) = .one)) || decide (m = .one)) = true := by
   decide
 
 end SedenionLevel

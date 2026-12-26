@@ -30,7 +30,8 @@ def secondMatrix : TwoByTwoMatrix Int := ⟨0, 1, 5, -2⟩
 #guard TwoByTwoMatrix.one.mul firstMatrix = firstMatrix
 
 -- 3 as a matrix scales by 3, and the diagonal 2 and 5 scales the rows by 2 and by 5.
-#guard (TwoByTwoMatrix.scalar 3).mul firstMatrix = TwoByTwoMatrix.smul 3 firstMatrix
+#guard TwoByTwoMatrix.scalar (3 : Int) = ⟨3, 0, 0, 3⟩
+#guard (TwoByTwoMatrix.scalar 3).mul firstMatrix = ⟨3, 6, 9, 12⟩
 #guard (TwoByTwoMatrix.diagonal 2 5).mul firstMatrix = ⟨2, 4, 15, 20⟩
 
 -- The transpose swaps the two off the diagonal; the trace is 1 + 4 and the determinant 1·4 − 2·3.
