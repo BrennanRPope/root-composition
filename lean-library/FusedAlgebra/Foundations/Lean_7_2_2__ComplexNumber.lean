@@ -12,8 +12,9 @@
   from 0.
 
   **Why it is here.** Pages that need a complex number use this one, so what is proved about it on one page can be used on
-  every other. Some older pages still write out their own; moving them here is future work. It is one case of the pair on two
-  dials, `QuadraticPair` (page 0.1.9), whose product is this one at k = 0, d = 1. The operation on the complex plane, seen from the wall, is on the page `Topics/Lean_7_2_2__ComplexAnalysis`.
+  every other. Some older pages still write out their own; moving them here is future work. It is one case of the pair on
+  two dials, `QuadraticPair` (page 0.1.9), whose product is this one at k = 0, d = 1. The operation on the complex plane,
+  seen from the wall, is on the page `Topics/Lean_7_2_2__ComplexAnalysis`.
 
   Known math throughout. Core Lean has no complex numbers. Mathlib's `Complex` is the case of real parts; the names `re` and
   `im` are Mathlib's. Core Lean only: no `sorry`, no real numbers, no choice.
@@ -94,13 +95,25 @@ instance : SMul Nat (ComplexNumber R) := ⟨fun n z => mul (n : ComplexNumber R)
 instance : SMul Int (ComplexNumber R) := ⟨fun i z => mul (i : ComplexNumber R) z⟩
 
 /-- The real part of a sum. -/
-theorem re_add (z w : ComplexNumber R) : (z + w).re = z.re + w.re := rfl
+@[simp] theorem re_add (z w : ComplexNumber R) : (z + w).re = z.re + w.re := rfl
 /-- The imaginary part of a sum. -/
-theorem im_add (z w : ComplexNumber R) : (z + w).im = z.im + w.im := rfl
+@[simp] theorem im_add (z w : ComplexNumber R) : (z + w).im = z.im + w.im := rfl
+/-- The real part of a difference. -/
+@[simp] theorem re_sub (z w : ComplexNumber R) : (z - w).re = z.re - w.re := rfl
+/-- The imaginary part of a difference. -/
+@[simp] theorem im_sub (z w : ComplexNumber R) : (z - w).im = z.im - w.im := rfl
 /-- The real part of a product. -/
-theorem re_mul (z w : ComplexNumber R) : (z * w).re = z.re * w.re - z.im * w.im := rfl
+@[simp] theorem re_mul (z w : ComplexNumber R) : (z * w).re = z.re * w.re - z.im * w.im := rfl
 /-- The imaginary part of a product. -/
-theorem im_mul (z w : ComplexNumber R) : (z * w).im = z.re * w.im + z.im * w.re := rfl
+@[simp] theorem im_mul (z w : ComplexNumber R) : (z * w).im = z.re * w.im + z.im * w.re := rfl
+/-- The real part of 0 is 0. -/
+@[simp] theorem re_zero : (0 : ComplexNumber R).re = 0 := rfl
+/-- The imaginary part of 0 is 0. -/
+@[simp] theorem im_zero : (0 : ComplexNumber R).im = 0 := rfl
+/-- The real part of 1 is 1. -/
+@[simp] theorem re_one : (1 : ComplexNumber R).re = 1 := rfl
+/-- The imaginary part of 1 is 0. -/
+@[simp] theorem im_one : (1 : ComplexNumber R).im = 0 := rfl
 
 /-- **Complex numbers are a commutative ring** whenever their parts are: every law is the parts' law. -/
 instance instCommutativeRing : CommRing (ComplexNumber R) where
@@ -156,6 +169,10 @@ theorem mul_conjugate_eq_ofReal_squaredNorm (z : ComplexNumber R) : z * conjugat
 /-- Mirroring twice gives the number back. -/
 theorem conjugate_conjugate (z : ComplexNumber R) : conjugate (conjugate z) = z := ComplexNumber.ext rfl (by show -(-z.im) = z.im; constructive_ring)
 
+/-- The mirror keeps the length: |z̄|² = |z|². -/
+theorem squaredNorm_conjugate (z : ComplexNumber R) : squaredNorm (conjugate z) = squaredNorm z := by
+  show z.re * z.re + -z.im * -z.im = z.re * z.re + z.im * z.im; constructive_ring
+
 /-- The mirror of a product is the product of the mirrors. -/
 theorem conjugate_mul (z w : ComplexNumber R) : conjugate (z * w) = conjugate z * conjugate w := ComplexNumber.ext
   (by show z.re * w.re - z.im * w.im = z.re * w.re - -z.im * -w.im; constructive_ring)
@@ -200,7 +217,7 @@ instance : Mul (UnitCircle R) := ⟨fun a b => ⟨a.1 * b.1, (ComplexNumber.squa
 instance : One (UnitCircle R) := ⟨⟨1, by show (1 : R) * 1 + 0 * 0 = 1; constructive_ring⟩⟩
 
 /-- The turn undone: the mirror image across the real line. -/
-instance : Inv (UnitCircle R) := ⟨fun a => ⟨ComplexNumber.conjugate a.1, Eq.trans (show a.1.re * a.1.re + -a.1.im * -a.1.im = a.1.re * a.1.re + a.1.im * a.1.im by constructive_ring) a.2⟩⟩
+instance : Inv (UnitCircle R) := ⟨fun a => ⟨ComplexNumber.conjugate a.1, (ComplexNumber.squaredNorm_conjugate a.1).trans a.2⟩⟩
 
 theorem mul_assoc (a b c : UnitCircle R) : a * b * c = a * (b * c) := ext (by show a.1 * b.1 * c.1 = a.1 * (b.1 * c.1); constructive_ring)
 theorem mul_comm (a b : UnitCircle R) : a * b = b * a := ext (by show a.1 * b.1 = b.1 * a.1; constructive_ring)

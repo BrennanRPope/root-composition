@@ -381,6 +381,7 @@ end Doubling
 namespace NumberJobs
 
 open FlipsOnPairs hiding mt flip
+open CircleOp.ComplexNumber (conjugate)
 
 /-- The biquaternions in the join: the quarter turn of space commutes with the quaternion units and squares
     to −1, so the quaternions and it make the biquaternions. -/
@@ -388,7 +389,7 @@ theorem biquaternions_in_join (x : Pair) :
     spaceI (qi x) = qi (spaceI x) ∧ spaceI (qj x) = qj (spaceI x) ∧ spaceI (qk x) = qk (spaceI x) ∧
     spaceI (spaceI x) = psc (-1) x := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-  simp only [spaceI, qi, qj, qk, s1, s2, s3, psc, Z.flip, undo] <;> ext <;> simp <;> constructive_arith
+  simp only [spaceI, qi, qj, qk, s1, s2, s3, psc, Z.flip, conjugate] <;> ext <;> simp <;> constructive_arith
 
 /-- A bivector: a plane of turning, c1 qi + c2 qj + c3 qk. -/
 def bv (c1 c2 c3 : Moves.Fraction) (x : Pair) : Pair := psc c1 (qi x) + psc c2 (qj x) + psc c3 (qk x)
@@ -397,18 +398,18 @@ def bv (c1 c2 c3 : Moves.Fraction) (x : Pair) : Pair := psc c1 (qi x) + psc c2 (
 theorem vector_product (a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) :
     sp a1 a2 a3 (sp b1 b2 b3 x) =
       psc (a1 * b1 + a2 * b2 + a3 * b3) x + psc (-1) (bv (a2 * b3 - a3 * b2) (a3 * b1 - a1 * b3) (a1 * b2 - a2 * b1) x) := by
-  simp only [sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, undo]; ext <;> simp <;> constructive_arith
+  simp only [sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, conjugate]; ext <;> simp <;> constructive_arith
 
 /-- The symmetric part is twice the dot product. -/
 theorem dot_part (a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) :
     sp a1 a2 a3 (sp b1 b2 b3 x) + sp b1 b2 b3 (sp a1 a2 a3 x) = psc (2 * (a1 * b1 + a2 * b2 + a3 * b3)) x := by
-  simp only [sp, psc, s1, s2, s3, Z.flip, undo]; ext <;> simp <;> constructive_arith
+  simp only [sp, psc, s1, s2, s3, Z.flip, conjugate]; ext <;> simp <;> constructive_arith
 
 /-- Swapping the order flips the wedge: ab = ba − 2(a ∧ b). -/
 theorem wedge_part (a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) :
     sp a1 a2 a3 (sp b1 b2 b3 x) =
       sp b1 b2 b3 (sp a1 a2 a3 x) + psc (-2) (bv (a2 * b3 - a3 * b2) (a3 * b1 - a1 * b3) (a1 * b2 - a2 * b1) x) := by
-  simp only [sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, undo]; ext <;> simp <;> constructive_arith
+  simp only [sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, conjugate]; ext <;> simp <;> constructive_arith
 
 /-- The operation on two vectors: a ∘ₖ b acting on x. -/
 def vcirc (k a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) : Pair :=
@@ -419,6 +420,6 @@ theorem vector_circ (k a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) :
     vcirc k a1 a2 a3 b1 b2 b3 x =
       sp a1 a2 a3 x + sp b1 b2 b3 x + psc (k * (a1 * b1 + a2 * b2 + a3 * b3)) x +
         psc (-k) (bv (a2 * b3 - a3 * b2) (a3 * b1 - a1 * b3) (a1 * b2 - a2 * b1) x) := by
-  simp only [vcirc, sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, undo]; ext <;> simp <;> constructive_arith
+  simp only [vcirc, sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, conjugate]; ext <;> simp <;> constructive_arith
 
 end NumberJobs
