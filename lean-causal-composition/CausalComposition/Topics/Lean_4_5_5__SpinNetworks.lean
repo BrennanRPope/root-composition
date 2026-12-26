@@ -5,7 +5,7 @@
   Companion: topics/4__gravity/4_5_5__spin-networks/README.md, checks.py and figures.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. `grind` does the ring arithmetic.
 
-  Brennan (Dec 1, 2026): "all right let's pick up where he left off", after a call about how
+  The goal (Dec 1, 2026): pick up where Penrose left off.
   Penrose got three-dimensional angles out of nothing but combining quantum spins. The page
   rebuilds Penrose's experiment and asks whether the operation takes it further. What is proved here,
   over any commutative ring, are the exact identities the page leans on (spins are ring elements;

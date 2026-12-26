@@ -2,8 +2,8 @@
   FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf: proof golf, infinitely many primes in moves (tree 9.2.5.3)
   ============================================================================================================
 
-  Brennan, Dec 11, 2026, on a call, said yes to a fun experiment: "proof golf: take a famous proof, like there being
-  infinitely many primes, and see how few of our moves it takes, then draw it as a path on the helix."
+  An experiment begun Dec 11, 2026. Proof golf: take a famous proof, like there being infinitely many primes, see how few
+  moves it takes, then draw it as a path on the helix.
 
   The repo had no proof that there are infinitely many primes, so this is a fresh one, written twice: as a chain of
   moves and as a plain core-Lean proof (Euclid's, with n! + 1), so the two can be compared honestly.

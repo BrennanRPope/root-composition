@@ -12,11 +12,10 @@ import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Over any commutative ring R, or any ordered field where an
   order is needed (the fractions, core or choice-free), unless a theorem names `Rat` or `Int`.
 
-  Brennan, Dec 8, 2026 (math channel): "If we can show that an underlying mechanism has whatever set of numbers it
-  needs, maybe some way it loses a dimension or gains one, and then the numbering system is a derived property that
-  then is reality", "I think they might even degrade through a something like radioactivity", "I'd also like to
-  chase my own idea that number systems emerge from shapes and the shapes can emerge and degrade through a common
-  process", and on the first decay test (lowering k): "I think we were a little to quick to dismiss it".
+  The conjecture (Dec 8, 2026): number systems emerge from shapes, and shapes emerge and degrade through one common process,
+  perhaps something like radioactivity. If a mechanism has whatever numbers it needs and can lose a dimension or gain one,
+  the number system is a derived property. The first decay test (lowering k) was dismissed too quickly and is looked at
+  again here.
 
   The knob: a new unit u joins the values already there, with u² = p·u + q (or, at a doubling step, ℓ² = s). A
   dimension can be LOST exactly when some reading sends the new unit to an old value and still multiplies: a

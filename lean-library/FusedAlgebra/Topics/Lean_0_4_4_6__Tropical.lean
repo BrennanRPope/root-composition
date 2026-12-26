@@ -6,7 +6,7 @@
   Core Lean 4 only (no mathlib), no `sorry`. No real number is used: tropical numbers here are the whole numbers
   with one point at infinity, and a valuation takes whole-number values.
 
-  Brennan, Dec 15, 2026 (call): "let's go ahead and work on tropical." The number-jobs page (0.4.4.1) listed tropical
+  Begun Dec 15, 2026. The number-jobs page (0.4.4.1) listed tropical
   numbers as unproven here, known only as the cold limit of the dial (Maslov). This file proves them without a limit.
 
   Tropical numbers (min-plus). ℤ with +∞ on top; tropical "+" is min and tropical "×" is +, tropical zero is +∞ and

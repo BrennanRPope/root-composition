@@ -5,7 +5,7 @@
   Companion: topics/4__gravity/4_1_4__derivative-rungs/README.md and its checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Imports the hyperoperation ladder.
 
-  Brennan's hunch (Dec 1, 2026): under a boost, velocity composes by addition, acceleration by
+  The conjecture tested here (Dec 1, 2026): under a boost, velocity composes by addition, acceleration by
   multiplication, jerk by the next hyperoperation, and so on up the derivative jet.
 
   What is proved here:

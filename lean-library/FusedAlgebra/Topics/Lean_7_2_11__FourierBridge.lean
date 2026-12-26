@@ -6,9 +6,8 @@
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. `grind` does the ring arithmetic; `decide` does the
   finite counts mod 7 and mod 13.
 
-  Brennan (Dec 3, 2026), asking whether the repo covers the Fourier transform: "it's something fairly universal
-  like this, we should and it's about shape and the view of things and perspectives. I definitely wanna include
-  it." Then, on adding it: "Yes a derived page makes sense", and on the quantum version: "Add the section".
+  Added Dec 3, 2026. The Fourier transform is fairly universal, and it is about shape and the view of things, so the repo
+  should cover it, as a derived page with a section on the quantum version.
 
   The idea (known math: the Mellin transform, and Fourier analysis on a group). The lift 1 + k·(a ∘ₖ b) =
   (1 + k·a)(1 + k·b) (`CircleOp.slope_of_circK_equal_product_of_slopes`) turns the operation into multiplication, so any map that turns

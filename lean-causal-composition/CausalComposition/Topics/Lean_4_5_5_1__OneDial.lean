@@ -6,7 +6,7 @@
   figures.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. `grind` does the ring
   arithmetic; `decide` does the integer quaternion witness.
 
-  Brennan (Dec 1, 2026): "Let's dig into why there would only be one single complex dial."
+  The question (Dec 1, 2026): why would there be only one single complex dial?
   Page 4.5.5 found that only 3 + 1 has a Lorentz algebra that is one complex dial. This page
   asks which number system the dial lives in, and why. What is proved here:
 

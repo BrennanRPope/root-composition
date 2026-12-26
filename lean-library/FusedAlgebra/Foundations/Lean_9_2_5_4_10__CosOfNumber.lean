@@ -3,7 +3,7 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_10__cos-of-a-number/
 
-  Brennan (Dec 13, 2026, after "Let's prove that pi is the turning point of cos"): "Build it in that order".
+  The order set on Dec 13, 2026, to prove that π/2 is where cos first reaches 0.
   Step 2 of 4 toward cos (π/2) = 0. Step 1 (page 9.2.5.4.9) gave angle addition for fractions; π/2 is a number,
   not a fraction, so cos and sin have to take numbers.
 

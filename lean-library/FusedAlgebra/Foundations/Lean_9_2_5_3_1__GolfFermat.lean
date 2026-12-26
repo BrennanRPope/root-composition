@@ -2,12 +2,11 @@
   FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat: proof golf, hole two, Fermat's little theorem (tree 9.2.5.3.1)
   ================================================================================================================
 
-  Brennan, Dec 11, 2026, on a call, after the first hole: "are there some other proofs that we want to try to
-  tackle? ... Proof golf"; then, on the pick: "let's just do Fermat's uh, little theorem and see how it goes."
+  Proof golf goes on to other famous proofs after the first hole (Dec 11, 2026), and Fermat's little theorem is the next.
 
   Page 7.3.1 proved Fermat's little theorem through the p-cube: (1 + x)ᵖ ≡ 1 + xᵖ mod p (`CircleOp.Cube.frobenius`),
   then a walk up from 0. This file rewrote it in moves, and since Dec 17, 2026 (one proof per fact) `prime_power_congruence`
-  here is the library's only statement of it. Since Dec 18, 2026 (Brennan: "do both") it follows from the necklace
+  here is the library's only statement of it. Since Dec 18, 2026 it follows from the necklace
   proof of page 9.2.5.3.6 (`fermat_by_necklaces`), so the necklaces are the one proof; the climb proof below in
   words is kept as the story of the move `yield_equal_composition_power_and_power_mod_prime`, which stays, and its
   Lean is in git history.
@@ -41,7 +40,7 @@ open CircleOp CircleOp.Cube Lean.Grind Moves
     Formal: for p prime, 0 < k < p and k·N = p·M: p ∣ N (so p ∣ C(p, k)).
 Mathlib: `Nat.Prime.dvd_choose_self`.
     Standard terms: p divides the binomial coefficient C(p, k) for 0 < k < p (number theory; Mathlib `Nat.Prime.dvd_choose_self`); freshman's dream, the Frobenius map (algebra, coding theory).
-    Was: yield prime divides combination count (naming pass, Dec 14, 2026: "All of them"). -/
+    Was: yield prime divides combination count (renamed in the naming pass of Dec 14, 2026). -/
 theorem yield_prime_divides_binomial_coefficient {p k N M : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) (h : k * N = p * M) :
     p ∣ N :=
   WholeNumberFacts.Coprime.dvd_of_dvd_mul_left (coprime_of_lt hp hk0 hkp) ⟨M, h⟩

@@ -19,7 +19,7 @@
   t^s work) plug in later as F and L; see "Stub point" at the end.
 
   Core Lean 4 only, no `sorry`.
-  Written Dec 14, 2026 without a local compiler; first built on Brennan's Mac.
+  Written Dec 14, 2026 without a local compiler; first built later, on a local machine.
 -/
 
 namespace EveryHeightWalk

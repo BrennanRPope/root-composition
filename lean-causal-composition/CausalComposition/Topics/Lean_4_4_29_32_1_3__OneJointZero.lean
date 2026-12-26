@@ -275,7 +275,7 @@ theorem adding_flip (J : Int × Int → Int × Int → Int)
 end Records
 /-! ## G. Round 5: are the two readings forced?
 
-Brennan, Dec 8: "Test them". With values multiplying and one zero per record, the rules split the joint into the
+Both rules were tested on Dec 8, 2026. With values multiplying and one zero per record, the rules split the joint into the
 two placements multiplied (`rules_split`, `split_rules`). Grouping then says only that placing twice is placing once
 (`split_groups_iff`), and losing nothing that the placement is one-to-one; together they say the placement is the value
 itself (`split_both_iff`). Neither follows from the other rules, nor from each other: the fifth-power placement keeps

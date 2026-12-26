@@ -2,17 +2,12 @@
   FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets: cover, restrict, act, glue: the sheaf pattern as moves (tree 9.2.5.1)
   ====================================================================================================================
 
-  Brennan, Dec 16, 2026 (call, 11:05 to 11:12 AM CT, passed on word for word by his main channel): a way to
-  "decompose into higher dimensions into lower dimensions into simpler ways of displaying things that otherwise
-  wouldn't be able to be seen", a 3D graph as a series of 2D slices, 4D as a grid of 2D slices; "more broad ... part of
-  the actual root composition language. As a way to decompose and view as slices"; "And then aggregated, like you can
-  look at the whole thing and put it back together"; "I'm thinking you'll be able to slice it apart make some
-  transformation and then put it all back together." Told that the standard version is a sheaf (cover a thing with
-  pieces, work on each piece, glue them back with one rule: where two pieces overlap they agree), with the way of
-  slicing as a parameter, he said "I like it", and to build it that way from the start: "I think so because it'll be
-  more accessible to everyone." And: "I'm not trying to like come up with something that no one's ever thought of
-  before. But I do think it's an important idea that you can view and then do simple things that you know how to do
-  and then put it back into a view a bigger view."
+  The goal (Dec 16, 2026): a way to decompose something with many dimensions into simpler views that can be seen one at a
+  time (a 3D graph as a series of 2D slices, 4D as a grid of them), do something simple to each slice, and put it all back
+  together, as a general part of Root Composition Language. The standard version of this is a sheaf: cover a thing with
+  pieces, work on each piece, and glue them back with one rule, that where two pieces overlap they agree. It is built that
+  way from the start, with the way of slicing as a parameter, because the standard form is the one most readers know. The
+  idea isn't claimed as new.
 
   Plain picture. Cover the thing with pieces (patches). The pieces may overlap or not. Keep only what each piece
   sees (restrict). Do something simple on each piece (act). Then glue the pieces back into one whole: this works
@@ -36,8 +31,8 @@
   | **yield aggregate equal by levelwise composition** | for slices: aggregate of the whole = aggregate of the slices' aggregates | candidate move (fact, uses the operation) |
 
   The way of slicing is the cover, a parameter: level sets of any key (`partition_into_level_sets`), overlapping patches
-  (any list of tests), residues mod p (the key x mod p, as with elliptic curves mod p). Fields first (Brennan, Dec 14,
-  2026): what a piece covers and what it holds are its two fields, read as `piece.patch` and `piece.localSection`;
+  (any list of tests), residues mod p (the key x mod p, as with elliptic curves mod p). Fields first (the fields rule, Dec
+  14, 2026): what a piece covers and what it holds are its two fields, read as `piece.patch` and `piece.localSection`;
   restricting and gluing change shape, so they are moves. The act step is Lean's own `List.map` over the pieces (the
   move map was dropped as a copy, Dec 12, 2026), so it is not a new move. The whole chain cover → restrict → act →
   glue is split-apply-combine; it is not yet a shortcut, since no proof uses it (shortcuts name chains that recur). A
@@ -61,8 +56,8 @@
 
   Known math: all of it, the standard sheaf pattern (Leray, Cartan; Grothendieck for general covers), the fiberwise
   sum, Cavalieri and Fubini; credited, not new. The restatement through the operation's aggregate is ours.
-  Added as candidates on the coordinator's word, passing on Brennan's call (Dec 16, 2026), with 0 uses, for his
-  review; nothing is promoted. Finite lists of points, any key type with decidable equality, generic commutative
+  Added as candidates (Dec 16, 2026), with 0 uses, for the maintainer's review; nothing is promoted. Finite lists of points,
+  any key type with decidable equality, generic commutative
   semiring for the aggregates, so no real numbers. Core Lean 4 only (no mathlib, no `sorry`).
 -/
 

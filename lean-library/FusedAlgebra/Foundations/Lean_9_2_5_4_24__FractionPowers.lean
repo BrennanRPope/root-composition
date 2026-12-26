@@ -4,7 +4,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_21__GammaAtFractions
 /-!
 # Powers t^s at fractions s (page 9.2.5.4.24)
 
-Brennan, Dec 13, 2026 ("Build t^s next"): powers t^s for fractional s, the bridge Γ needs to reach its t-form.
+Added Dec 13, 2026: powers t^s for fractional s, the bridge Γ needs to reach its t-form.
 Built from whole powers and roots only, the way the Γ pages use only whole powers:
 
 * `powNum x k`: a number to a whole power, by repeated products of brackets.

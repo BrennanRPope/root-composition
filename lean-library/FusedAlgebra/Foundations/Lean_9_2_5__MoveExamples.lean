@@ -2,9 +2,8 @@
   FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples: every move, with one example in the expected syntax (tree 9.2.5)
   ===================================================================================================================
 
-  Brennan, Dec 10, 2026 (call): "we give examples on how to use them, so that people understand the common syntax
-  that is expected, so that the ... tree works properly", and a use count for each move, "how many times we've
-  depended on a particular step in a proof", that drives what `try_moves` recommends.
+  Each move comes with an example of how to use it, so that readers see the common syntax that is expected and the proof tree
+  works properly, and with a use count, how many times proofs have depended on it, that drives what `try_moves` recommends.
 
   This file is the register of moves. Each entry is a comment line
 
@@ -13,8 +12,7 @@
   followed by one example that Lean checks. `tools/move_counts.py` reads the register, counts how often each move's
   Lean names are used across Root Composition Language's files, writes the counts and examples into page 9.2.5, and writes
   `Lean_9_2_5__MoveCounts.lean`, the order `try_moves` follows. A name marked `def:` is counted but not tried.
-  Every move is tried, including candidates with no uses yet (Brennan: "I'd rather just have it on the in the
-  tactic as a try now, even if it's 0 uses so far"). Add a move here and it joins the list.
+  Every move is tried, including candidates with no uses yet. Add a move here and it joins the list.
 
   Core Lean 4 only (no mathlib, no `sorry`).
 -/
@@ -361,7 +359,7 @@ example (x : Nat) : ¬ Moves.ProofGolf.DyadicDial.natSizes.lt x x :=
   Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order Moves.ProofGolf.DyadicDial.natSizes.wf
     (P := fun y => Moves.ProofGolf.DyadicDial.natSizes.lt y y) (fun y hy => ⟨y, hy, hy⟩) x
 
--- view as mirror about half: merged into view as reflected above (Brennan, Dec 12, 2026)
+-- view as mirror about half: merged into view as reflected above (Dec 12, 2026)
 example : CircleOp.circK (-2) (0 : Int) 1 = 1 ∧ CircleOp.circK (-2) (1 : Int) 1 = 0 := by decide
 
 -- move: yield collision witness pair | query | candidate | Moves.ProofGolf.Pigeonhole.yield_collision_witness_pair
@@ -388,7 +386,7 @@ example (x : Moves.Limits.Bracket Moves.Fraction) : x ≈ x :=
   Moves.Limits.Bracket.yield_equal_by_close_points_at_every_step x x fun n ε hε =>
     ⟨x.lo n, x.lo n, Moves.Limits.Bracket.holds_lo x n, Moves.Limits.Bracket.holds_lo x n, by constructive_arith, by constructive_arith⟩
 
--- The Lean wrappers (page 9.2.5.5; names approved by Brennan one at a time, Dec 13, 2026). Each covers the core Lean
+-- The Lean wrappers (page 9.2.5.5; names reviewed one at a time, Dec 13, 2026). Each covers the core Lean
 -- lemmas its doc comment names, with a setting where one action covers several of them.
 
 -- move: yield product keeps sign above zero | query | candidate | Moves.yield_product_keeps_sign_above_zero, Moves.yield_product_keeps_sign_above_zero_power, def:aboveZero
@@ -413,7 +411,7 @@ example : (3 : Moves.Fraction) * 3⁻¹ = 1 := yield_equal_one_from_product_with
 -- move: yield inverse keeps sign above zero | query | candidate | Moves.yield_inverse_keeps_sign_above_zero
 example : (0 : Moves.Fraction) < 4⁻¹ := yield_inverse_keeps_sign_above_zero .strict (by decide)
 
--- The integral (page 9.2.5.4.14, Dec 13, 2026; Brennan: "Yes build those 5 steps"). Area under a curve by halving
+-- The integral (page 9.2.5.4.14, Dec 13, 2026). Area under a curve by halving
 -- boxes; the exact value from a curve that climbs like it.
 
 -- move: yield area equal by antiderivative | query | candidate | Moves.Limits.NumberCurves.yield_area_equal_by_antiderivative, Moves.Limits.Integral.yield_area_equal_by_antiderivative_of_fraction_curve, def:areaUnder, Moves.Limits.HalfSquare.yield_area_equal_by_antiderivative_of_rising_falling, Moves.Limits.HalfSquare.area_under_bell_area_times_bell_equal_half_square, Moves.Limits.HalfSquare.row_area_equal_bell_times_bell_area

@@ -15,15 +15,15 @@ reality-check-results branch, on every push to main and once a day. A target cou
 proved in Lean from the axioms; partly shown, checked, adapted, unproven and forced-fit answers stay open. Since the
 Dec 5 review none was met until Dec 6, when L1 and L5 became the first (below). Reality Check audited and restated its targets later on Dec 5 (56 now count; M3, L6,
 Q4 and T1 were merged into M7, L3, Q5 and T2, so this sheet no longer answers them; six more were added that
-day on Brennan's "Add all six", G10, G11, L7, Q10, Q11 and N6, so 62 counted, and all six are answered not yet; on
-Dec 6, on Brennan's "Add the gaps first", seven more were added for the gaps its regime grid showed, M14, F6, G13,
+day, G10, G11, L7, Q10, Q11 and N6, so 62 counted, and all six are answered not yet; on
+Dec 6, seven more were added for the gaps its regime grid showed, M14, F6, G13,
 G14, Q12, T5 and K7, so 69 count, and all seven are answered not yet). L1 and L5 are proved for the pieces
 handed over here (`l1`, `l5`). Since Dec 6, 2026 those pieces come from the speed ruler (C122,
 `SpeedRuler`, page 4.1.5): a frame's clock and ruler read as one two-part value, a change of frame as a turn
 that can't tell the frame's zero (C119), speed as cells per tick, and one observed constant, light's speed. The
 ruler, the composition rule, light staying light, the clock rate and the boosts are then theorems, not Einstein's
 and Bondi's formulas read in. The reading that a frame's own zero covers its state of motion, the relativity principle,
-became part of axiom 2 on Dec 6, 2026, 06:20 (Brennan: "Yes, widen axiom 2"), so L1 and L5 are met: the first
+became part of axiom 2 on Dec 6, 2026, so L1 and L5 are met: the first
 targets this sheet meets. T4's undoing is proved for the log as a closed system, but rests on axiom 6's tick, still
 flagged, and the restated T4 also asks for spreading among coarse cells, which this sheet doesn't hand over, so it is
 partly derived. The restated L4 asks for an influence travelling exactly at c, which this sheet's example
@@ -35,7 +35,7 @@ is also asked for the overlap tier (O1 black hole interiors, O2 the very early u
 Those three are consistency requirements, not measurements, and are never counted in the score. All three are
 answered not yet.
 
-Each answer shows on the score page with a coloured label (Brennan, Dec 3, 2026): Derived (proved in Lean from
+Each answer shows on the score page with a coloured label (since Dec 3, 2026): Derived (proved in Lean from
 the axioms, the only one that counts), Partly derived (`.partly`, `.checked`), Adapted (`.adapted`, and
 `.forcedFit`, the repo's FORCED FIT), Unproven (`.unproven`, the repo's unproven), Not yet. `origin` credits where
 an idea first came from; an idea from elsewhere can still be Derived once it is proved in Lean from the axioms.
@@ -489,7 +489,7 @@ def answers : List Answer := [
   { id := "L1", evidence := .proved,
     proofs := [``l1, ``SpeedRuler.frame_change_is_turn, ``SpeedRuler.speed_chain, ``SpeedRuler.light_stays_light, ``SpeedRuler.below_chain, ``SpeedRuler.ruler_is_operation, ``SpeedRuler.speed_from_lift],
     origin := "Ignatowski (1910); Lévy-Leblond (1976); Einstein (1905); Bondi's k-calculus (1964)",
-    note := "Derived (Dec 6, 06:20, the speed ruler, C122, page 4.1.5, a core result since Brennan widened axiom 2: \"Yes, widen axiom 2\"). `l1` proves the goal through theorems now, not through Einstein's and Bondi's formulas read in: read a frame's clock and ruler as one two-part value and a change of frame as a turn that can't tell the frame's zero (C119), and the change multiplies by one value; speed is cells per tick; chaining gives Einstein's rule; rays on the wall move at c in every frame; slower chained with slower is slower; and the one-number name composes by the operation, with the old ruler (s − 1)/(s + 1) a theorem. One observed constant goes in, light's speed. The reading under it, that a frame's own zero covers its state of motion (the relativity principle), is part of axiom 2 since Dec 6; no flagged axiom is under it. c = 1 is a choice of units." },
+    note := "Derived (Dec 6, 06:20, the speed ruler, C122, page 4.1.5, a core result since axiom 2 was widened). `l1` proves the goal through theorems now, not through Einstein's and Bondi's formulas read in: read a frame's clock and ruler as one two-part value and a change of frame as a turn that can't tell the frame's zero (C119), and the change multiplies by one value; speed is cells per tick; chaining gives Einstein's rule; rays on the wall move at c in every frame; slower chained with slower is slower; and the one-number name composes by the operation, with the old ruler (s − 1)/(s + 1) a theorem. One observed constant goes in, light's speed. The reading under it, that a frame's own zero covers its state of motion (the relativity principle), is part of axiom 2 since Dec 6; no flagged axiom is under it. c = 1 is a choice of units." },
   { id := "L2", evidence := .unproven,
     proofs := [``SpeedRuler.interval_kept, ``SpeedRuler.turn_undone],
     origin := "Einstein's general covariance (1915)",
@@ -501,7 +501,7 @@ def answers : List Answer := [
   { id := "L5", evidence := .proved,
     proofs := [``l5, ``SpeedRuler.clock_rate, ``SpeedRuler.size_one_of_no_time_direction, ``SpeedRuler.clock_line, ``SpeedRuler.interval_kept],
     origin := "Ignatowski (1910); Lévy-Leblond (1976); Einstein (1905)",
-    note := "Derived (Dec 6, 06:20, the speed ruler, C122, page 4.1.5, a core result since Brennan widened axiom 2). `l5` proves the goal as restated on Dec 5, boosts included: a change of frame of size one moving at v slows the clock by r with r² = 1 − v²/c² (proved), the boost is that change acting on a frame's reading, and a resting tick read from the moving frame lasts 1/r as long (proved). Size one is what no time direction leaves the unit-keeping changes (proved; the axioms assume no time direction), where Ignatowski used isotropy. It rests on the same reading as L1, a frame's own zero covering its state of motion, part of axiom 2 since Dec 6." },
+    note := "Derived (Dec 6, 06:20, the speed ruler, C122, page 4.1.5, a core result since axiom 2 was widened). `l5` proves the goal as restated on Dec 5, boosts included: a change of frame of size one moving at v slows the clock by r with r² = 1 − v²/c² (proved), the boost is that change acting on a frame's reading, and a resting tick read from the moving frame lasts 1/r as long (proved). Size one is what no time direction leaves the unit-keeping changes (proved; the axioms assume no time direction), where Ignatowski used isotropy. It rests on the same reading as L1, a frame's own zero covering its state of motion, part of axiom 2 since Dec 6." },
   { id := "L7", evidence := .notYet,
     note := "Nothing yet. Mass lost and energy given off are not built from the axioms." },
   -- Quantum behaviour
@@ -574,8 +574,8 @@ def theory : Theory :=
     -- overlap tier too (Reality Check, Dec 5, 2026: docs/DOMAINS.md there).
     unifies := true,
     overlap := overlap,
-    -- L1 and L5 are met through the speed ruler (C122), a core result since Brennan widened axiom 2 on Dec 6,
-    -- 2026 ("Yes, widen axiom 2"). T4's undoing (`log_undone`) rests on axiom 6's flagged tick, so it is not offered.
+    -- L1 and L5 are met through the speed ruler (C122), a core result since axiom 2 was widened on Dec 6,
+    -- 2026. T4's undoing (`log_undone`) rests on axiom 6's flagged tick, so it is not offered.
     met := [⟨.L1, l1⟩, ⟨.L5, l5⟩] }
 
 end RootCompositionCheck

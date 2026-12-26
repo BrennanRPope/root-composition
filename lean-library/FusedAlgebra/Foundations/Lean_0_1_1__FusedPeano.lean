@@ -15,7 +15,7 @@
     I   induction: whatever holds at 0 and passes from n to S n holds everywhere
     C   a counting map c : N → Nat with c 0 = 0 and c (S n) = c n + 1
 
-  C carries the counting as data (Dec 18, 2026, Brennan's yes: "Yes to both"). Induction I only proves facts; it
+  C carries the counting as data (since Dec 18, 2026). Induction I only proves facts; it
   can't build a value, so before C the page picked ordinary + and × and the way back to Nat out of existence proofs
   with the axiom of choice (`Classical.choose`). With C they are built: x + y and x · y are the counts added and
   multiplied, counted back up, and every theorem below kept its statement. In type theory C is the recursor into

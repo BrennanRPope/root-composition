@@ -2,8 +2,8 @@
   FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating: proof golf, the alternating-sum bracket in moves
   (tree 9.2.5.3.14)
 
-  Brennan, Dec 11, 2026 (call, relayed): "I think we're gonna have to build it up from proving different things, the
-  pieces, from other proofs." This is the second bound of that round, picked because the Lee–Yang hand proof below
+  The plan (Dec 11, 2026) is to build the large proof up from its pieces, each proved on its own. This is the second bound
+  of that round, picked because the Lee–Yang hand proof below
   p = 4 leans on it: there the cosine's Taylor series is cut after a plus term to bound from above and after a minus
   term to bound from below (page 2.2.5, "The middle of the axis closes").
 

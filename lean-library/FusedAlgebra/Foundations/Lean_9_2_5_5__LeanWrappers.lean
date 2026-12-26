@@ -6,10 +6,10 @@
   Companion: topics/9__reviews/9_2_5__proof-moves/9_2_5_5__lean-wrappers/README.md. Core Lean 4 only (no mathlib,
   no `sorry`).
 
-  Brennan, Dec 13, 2026, 12:17 AM CT: "we got rid of a lot of the functions that were thin veneers, but I think we
-  should consider wrapping some of the lean functions so our language is consistent". The names were chosen by use:
-  a count of the Lean names that Root Composition Language's files call (Dec 13, 2026), then reviewed one at a time with
-  him, 12:21 to 12:29 AM CT. The six moves here cover the most-called Lean facts that a mathematician also names:
+  Many moves that were thin veneers over Lean had been dropped; the decision of Dec 13, 2026 is to wrap some of the Lean
+  functions again, so that the language is consistent. The names were chosen by use:
+  a count of the Lean names that Root Composition Language's files call (Dec 13, 2026), then reviewed one at a time. The six
+  moves here cover the most-called Lean facts that a mathematician also names:
 
     yield product keeps sign above zero        Rat.mul_nonneg, Rat.mul_pos, Rat.pow_nonneg, Rat.pow_pos
     yield product monotone in one input        Rat.mul_le_mul_of_nonneg_left/right, Rat.mul_lt_mul_of_pos_left/right
@@ -18,9 +18,8 @@
     yield equal one from product with inverse  Rat.mul_inv_cancel, Rat.inv_mul_cancel, Lean.Grind.Field's two
     yield inverse keeps sign above zero        Rat.inv_pos (one way), Lean.Grind.Field.IsOrdered.inv_nonneg_iff
 
-  His words on the merges: the two sign facts "seem like a very similar job", "Maybe one function for both?" So each
-  move is one function with its settings as parameters, the same action on different objects (Dec 11: "if it's the
-  same action just with a different object, that's okay. That's actually probably preferred"). A power is a
+  The merges: the two sign facts do a very similar job, so one function serves both. Each move is one function with its
+  settings as parameters, because the same action on different objects belongs in one move. A power is a
   repeated product, so it is the product move's second form; a sum keeps its sign too, but adding is a different
   action, so it is not here. Names only Lean uses (list and pair bookkeeping, proof by contradiction, the tactics)
   stay Lean's.

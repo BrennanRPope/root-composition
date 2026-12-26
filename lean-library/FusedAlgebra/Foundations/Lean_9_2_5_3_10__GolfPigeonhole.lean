@@ -2,7 +2,7 @@
   FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole: proof golf, the pigeonhole principle in moves
   (tree 9.2.5.3.10)
 
-  Brennan, Dec 11, 2026, picking the next hole: "Pigeonhole".
+  Picked as the next hole on Dec 11, 2026.
 
   The pigeonhole principle: put more pigeons than holes, and two pigeons share a hole. The proof in moves: if no two
   shared, the pigeons' holes would be a list with no repeats sitting inside the list of holes, and such a list is no
@@ -111,7 +111,7 @@ theorem perm_of_nodup_of_mem_iff {β : Type} [DecidableEq β] {l m : List β} (h
     Formal: for a duplicate-free list P and f with f p < n for p in P, and n < P.length: ∃ p q ∈ P, p ≠ q ∧ f p = f q.
 Mathlib: `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`.
     Standard terms: pigeonhole principle (combinatorics; Mathlib `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`); hash collision (computer science).
-    Was: yield shared hole witness pair (naming pass, Dec 14, 2026: "All of them"). -/
+    Was: yield shared hole witness pair (renamed in the naming pass of Dec 14, 2026). -/
 theorem yield_collision_witness_pair {α : Type} {P : List α} (hP : P.Nodup) {n : Nat} (f : α → Nat)
     (hf : ∀ p ∈ P, f p < n) (hmore : n < P.length) : ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ f p = f q := by
   exact collision_of_holes f hP (fun p hp => List.mem_range.2 (hf p hp)) (List.length_range ▸ hmore)

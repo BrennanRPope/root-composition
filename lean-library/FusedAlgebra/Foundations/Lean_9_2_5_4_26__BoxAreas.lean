@@ -5,7 +5,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction
 /-!
 # Box areas: the area under number heights (page 9.2.5.4.26)
 
-Brennan, Dec 14, 2026: "Yes, build those" (negative powers, then Γ written as an integral over t). The t-form of Γ
+Part of the run begun Dec 14, 2026: negative powers, then Γ written as an integral over t. The t-form of Γ
 has heights that are numbers (brackets), not fractions, so the left sums of page 9.2.5.4.14 can't see them. Here the
 area is set by honest boxes: a **floor** on a piece [x, y] is a fraction at or below every height there, a
 **ceiling** one at or above. The merge (`yield_lower_box_sum_at_most_upper_box_sum`) says any floor sum is at most
@@ -205,7 +205,7 @@ theorem floor_sum_le_ceiling_sum (H : Heights a b) : ∀ (N : Nat) (L U : List (
     Familiar name: every lower Darboux sum is at most every upper Darboux sum (common refinement). Mathlib: no single
     lemma; `MeasureTheory` builds the integral another way.
     Standard terms: lower and upper Darboux sums (analysis; Mathlib `BoxIntegral`); left and right Riemann sums, interval bounds (numerical computing).
-    Was: yield floor box sum at most ceiling box sum (naming pass, Dec 14, 2026: "All of them"). -/
+    Was: yield floor box sum at most ceiling box sum (renamed in the naming pass of Dec 14, 2026). -/
 theorem yield_lower_box_sum_at_most_upper_box_sum (H : Heights a b) {L U : List (α × α × α × α)} {s : α}
     (hL : Pieces a b (IsFloorOn H) s L) (hU : Pieces a b (IsCeilingOn H) s U) (he : pieceEnd s L = pieceEnd s U) :
     pieceSum s L ≤ pieceSum s U :=

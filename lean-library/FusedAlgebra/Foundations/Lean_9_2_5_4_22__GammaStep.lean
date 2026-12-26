@@ -3,7 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_21__GammaAtFractions
 /-!
 # Γ(s + 1) = s · Γ(s) at every fraction (page 9.2.5.4.22)
 
-Step 4 of the road to Γ at fractions (Brennan, Dec 13, 2026: "Yes let's go!"). With s = p/q, p = n + 1, q = Q + 1,
+Step 4 of the road to Γ at fractions (begun Dec 13, 2026). With s = p/q, p = n + 1, q = Q + 1,
 by parts out to X:
 
   ∫₀^X u^(p+q−1) e^(−u^q) du = (p/q) ∫₀^X u^(p−1) e^(−u^q) du − (1/q) X^p e^(−X^q),

@@ -3,7 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm
 /-!
 # Γ's t-form out to infinity, with the blow-up near t = 0 (page 9.2.5.4.29)
 
-Brennan, Dec 14, 2026: "Yes, build those" (negative powers, then Γ written as an integral over t). Page 9.2.5.4.28
+Part of the run begun Dec 14, 2026: negative powers, then Γ written as an integral over t. Page 9.2.5.4.28
 gives Γ's t-height t^(s−1)·e^(−t), s = (n + 1)/q, an area on [α^q, β^q] for α > 0, equal to q times the area of
 u^n·e^(−u^q) on [α, β]. Here both ends go: the inner end α = 1/(1 + j) toward 0 and the outer end 1 + j toward
 infinity, and the areas settle on Γ((n + 1)/q) as page 9.2.5.4.21 built it

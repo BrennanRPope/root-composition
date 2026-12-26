@@ -3,7 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_24__FractionPowers
 /-!
 # Negative powers t^(−p/q) (page 9.2.5.4.25)
 
-Brennan, Dec 14, 2026: "Yes, build those" (negative powers, then Γ written as an integral over t). For a number
+Part of the run begun Dec 14, 2026: negative powers, then Γ written as an integral over t. For a number
 x ≥ c > 0, one over x is a number (`invNum`): its cuts are one over x's cuts the other way round, and the bottom one is
 kept from 0 by c/2. Then t^(−p/q) = 1 / t^(p/q) (`fracPowNeg`) for a fraction t > 0, and the rules follow from one
 fact: a number has only one inverse (`inv_unique`).

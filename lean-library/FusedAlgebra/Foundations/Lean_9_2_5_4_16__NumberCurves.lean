@@ -3,7 +3,7 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_16__number-curves/
 
-  Brennan (Dec 13, 2026): "Yes build those 5 steps". This is step 3 of 5 toward Gamma. Steps 1 and 2 (9.2.5.4.14,
+  Part of the five steps toward Gamma set on Dec 13, 2026. This is step 3 of 5 toward Gamma. Steps 1 and 2 (9.2.5.4.14,
   9.2.5.4.15) took the area under a curve whose heights are fractions. e^(−t) is not such a curve: its heights are
   numbers. Here a curve with number heights is a run of fraction curves closing in on it (`NumberCurve`): one slope
   bound for all of them, and a gap that halves at every step. Its value at t and its area are numbers built from cuts

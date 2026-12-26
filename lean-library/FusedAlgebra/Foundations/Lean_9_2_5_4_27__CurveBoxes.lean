@@ -3,7 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas
 /-!
 # Number curves and box areas agree (page 9.2.5.4.27)
 
-Brennan, Dec 14, 2026: "Yes, build those" (negative powers, then Γ written as an integral over t). Page 9.2.5.4.16
+Part of the run begun Dec 14, 2026: negative powers, then Γ written as an integral over t. Page 9.2.5.4.16
 gives an area to a number curve (curves of fractions closing in) through left sums; page 9.2.5.4.26 gives an area to
 number heights through floor and ceiling boxes. Here the two meet: a number curve's area sits over every honest floor
 sum and under every honest ceiling sum of its values, for any cutting of [a, b]
@@ -155,7 +155,7 @@ theorem curve_area_le_ceiling_sum (c : NumberCurve a b) (hab : a ≤ b) {U : Lis
     `GammaTFormToInfinity.yield_number_curve_area_between_lower_and_upper_box_sums_with_one_box`, was yield number
     curve area between height bounds times width). Mathlib: `MeasureTheory.integral_mono`, `intervalIntegral.integral_mono_on`.
     Standard terms: Darboux integral squeezed by lower and upper sums (analysis; Mathlib `intervalIntegral`); quadrature with an error bound (numerical computing, engineering).
-    Was: yield number curve area between floor and ceiling box sums (naming pass, Dec 14, 2026: "All of them"). -/
+    Was: yield number curve area between floor and ceiling box sums (renamed in the naming pass of Dec 14, 2026). -/
 theorem yield_number_curve_area_between_lower_and_upper_box_sums (c : NumberCurve a b) (hab : a ≤ b)
     {L U : List (α × α × α × α)} (hL : Pieces a b (IsFloorOn c.value) a L) (heL : pieceEnd a L = b)
     (hU : Pieces a b (IsCeilingOn c.value) a U) (heU : pieceEnd a U = b) :

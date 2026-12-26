@@ -5,8 +5,8 @@
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/3_3_3_3_1__algebraic-joint/README.md and
   its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`.
 
-  Brennan, Dec 3, 2026: "Let's keep hammering away ... from a purely mathematical approach", then, on axiom 7 and the
-  tensor product, "I feel strongly that we should include [it] ... as well as we can". Round 4 of 3.3.3.3 left axiom 7
+  The goal (Dec 3, 2026): keep working on axiom 7 from a purely mathematical side, and include the tensor product as well as
+  the theory can. Round 4 of 3.3.3.3 left axiom 7
   resting on one reading: a cell's copy in the joint has no tear at the wall. This file asks, in algebra only, whether
   the operation gives that, and what algebraic reading would do the same job.
 
@@ -348,8 +348,8 @@ theorem mod5_cancel_fails : pw (2 : Fin 5) 1 - pw 2 5 = 0 := by decide
 
 /-! ## E. Adding and multiplying are the operation's own dials (round 3)
 
-Brennan, Dec 3, 21:06: "isn't that something we can show adding and multiplying is ... a value of k?"
-Yes. A term built from a cell's entries and numbers by the operation, on any dials, is a term built by
+Can adding and multiplying themselves be shown to be the operation at some value of k? (Dec 3, 2026) Yes. A term built from
+a cell's entries and numbers by the operation, on any dials, is a term built by
 adding and multiplying (`OpTerm.toPoly_eval`), and back: adding is dial 0, and
 a·b = ((a ∘₀ −1) ∘₁ (b ∘₀ −1)) ∘₀ 1, so every polynomial is an operation term on dials 0 and 1 with the
 numbers 1 and −1 (`PolyTerm.toOp_eval`, `PolyTerm.toOp_dials`). So section B's reading is exactly "the
@@ -513,7 +513,7 @@ end OneDial
 
 /-! ## F. One dial plus a log, and equating two frames' dials (round 3b)
 
-Brennan, Dec 3, 21:09: "Check k=1 plus log", and 21:10: could "the K from one and the K from another" be equated.
+Two questions (Dec 3, 2026): what does k = 1 plus a log give, and can the k of one cell and the k of another be equated?
 The log L_k(a) = log(1 + k·a)/k turns dial k into plain adding, so with it and its inverse one dial gives
 both moves; but the log is not built from the operation (it is not a polynomial), it blows up at the wall,
 and it lets the tear back in (checked numerically; core Lean has no real log). What Lean checks here is

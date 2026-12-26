@@ -1,8 +1,8 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals: constructive reals, equal brackets glued into one number (tree 9.2.5.4.53)
 
-  Brennan, Dec 17, 2026, picking how numbers should carry complex numbers: glue equal brackets first,
-  "the one that's better later".
+  The decision on how numbers carry complex numbers (Dec 17, 2026): glue equal brackets first, because it is the better
+  choice in the long run.
 
   **The picture.** Two brackets that share a point at every step are two descriptions of one number
   (page 9.2.5.4.3). Here they are glued: a constructive real is the whole class of brackets equal to one
