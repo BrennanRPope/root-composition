@@ -29,15 +29,17 @@ example : ¬ FadesAfter (2 : Fraction) 0 fun x => x * (x - 1) * (x - 2) := fun h
 #guard [0, 1, 2].map (weighed (bendWeight 2) fun k => (10 : Fraction) ^ k) = [6, -74, 126]
 
 /-- The size and the needle of a reading, to compare. -/
-def readingPair (a : Fraction × (Nat → Fraction)) : Fraction × Fraction × Fraction := (a.1, a.2 0, a.2 1)
+private def readingPair (a : Fraction × (Nat → Fraction)) : Fraction × Fraction × Fraction := (a.1, a.2 0, a.2 1)
 
 /-- The small walk's steps: right 2 and up 1, left 1 and up 3, right 4 and down 2. -/
-def walkStep : Nat → Nat → Fraction := stepOf fun t direction => walkCorner t direction
+private def walkStep : Nat → Nat → Fraction := stepOf fun t direction => walkCorner t direction
 
 -- From size 3 and needle 1, 4: 3 + 2·(4·1 − 2·4), 1 + 3·4 and 4 − 3·2.
 #guard readingPair (pull [0, 1] 2 (walkStep 2) (3, fun i => if i = 0 then 1 else 4)) = (-5, 13, -2)
 #guard readingPair still = (1, 0, 0)
 #guard [0, 1, 2, 3].map (fun s => readingPair (carry [0, 1] 2 walkStep still s)) = [(1, 0, 0), (1, 2, 1), (3, 1, 4), (-5, 13, -2)]
+-- One step from size 3 and needle 1, 4: 3 + 2·(2·1 + 1·4), 1 + 3·2 and 4 + 3·1.
+#guard readingPair (carry [0, 1] 2 walkStep (3, fun i => if i = 0 then 1 else 4) 1) = (15, 7, 7)
 -- 3·5 − 2·(1·2 − 4·1).
 #guard pairing [0, 1] 2 (3, fun i => if i = 0 then 1 else 4) (5, fun i => if i = 0 then 2 else -1) = (19 : Fraction)
 
@@ -50,6 +52,9 @@ def walkStep : Nat → Nat → Fraction := stepOf fun t direction => walkCorner 
 example : EveryFineEnough fun n => 3 ≤ n := ⟨3, fun _ h => h⟩
 example : ¬ EveryFineEnough fun n => n = 3 := fun ⟨start, always⟩ =>
   Nat.succ_ne_self start ((always (start + 1) (Nat.le_succ start)).trans (always start (Nat.le_refl start)).symm)
+-- True again and again isn't enough: after every even stage comes an odd one.
+example : ¬ EveryFineEnough fun n => n % 2 = 0 := fun ⟨start, always⟩ => by
+  have := always start (Nat.le_refl start); have := always (start + 1) (Nat.le_succ start); omega
 
 -- t² from 0 to 2 in two steps: 1 across each time, and up 1, then 3.
 #guard [0, 1].map (fun t => (squareCurve.stepsAt 1 t false, squareCurve.stepsAt 1 t true)) = [(1, 1), (1, 3)]
@@ -61,12 +66,14 @@ example : ¬ EveryFineEnough fun n => n = 3 := fun ⟨start, always⟩ =>
 -- which gives the last stop allowed.
 #guard [0, 1, 2, 3].map (firstPast (fun t => (t : Fraction) * t) 1) = [0, 1, 1, 1]
 #guard [0, 1, 2, 3].map (firstPast (fun t => (t : Fraction) * t) 2) = [0, 1, 2, 2]
+#guard [0, 4, 100].map (firstPast (fun t => (t : Fraction) * t) · 3) = [0, 2, 3]
 -- Totals 0, 10, 20, 30: 15 is reached at stop 2.
 #guard [0, 1, 2, 3].map (firstPast (fun t => 10 * (t : Fraction)) 15) = [0, 1, 2, 2]
-#guard [0, 4, 100].map (firstPast (fun t => (t : Fraction) * t) · 3) = [0, 2, 3]
 
-/-- A point that climbs at a steady rate from 0 to 5: how high it is at time t is the rate times t, and some more to begin with. -/
-def steadyRise {start stop : Fraction} (rate more : Fraction) (in_order : start ≤ stop) (up : 0 ≤ rate) : Curve (Fin 1) start stop where
+/-- A point that climbs at a steady rate from time `start` to time `stop`: how high it is at time t is the rate
+    times t, and some more to begin with. -/
+private def steadyRise {start stop : Fraction} (rate more : Fraction) (in_order : start ≤ stop) (up : 0 ≤ rate) :
+    Curve (Fin 1) start stop where
   le := in_order
   place _ t := rate * t + more
   speed := rate
@@ -77,7 +84,7 @@ def steadyRise {start stop : Fraction} (rate more : Fraction) (in_order : start 
       show rate * x + more - (rate * y + more) ≤ rate * (y - x) by constructive_linarith⟩
 
 /-- From time 2 to 4 at rate 2, starting high: 4 in all. -/
-def longRise : Curve (Fin 1) (2 : Fraction) 4 := steadyRise 2 7 (by decide) (by decide)
+private def longRise : Curve (Fin 1) (2 : Fraction) 4 := steadyRise 2 7 (by decide) (by decide)
 
 -- From time 7 to 8 at rate 4 it climbs 4 too, so each time t of the long rise is met at 7 + (t − 2)/2.
 example : longRise.Follows (steadyRise (start := 7) (stop := 8) 4 1 (by decide) (by decide)) [0] := fun ε positive =>
@@ -92,4 +99,31 @@ example : ¬ longRise.Follows (steadyRise (start := 7) (stop := 8) 3 1 (by decid
   have close : (2 * 4 + 7 - (2 * 2 + 7) - (3 * clock 4 + 1 - (3 * 7 + 1))) *
     (2 * 4 + 7 - (2 * 2 + 7) - (3 * clock 4 + 1 - (3 * 7 + 1))) + 0 ≤ 1 / 2 := close;
   have := OrderedFieldFacts.mul_nonneg (show 0 ≤ 8 - clock 4 by constructive_linarith) (show 0 ≤ 8 - clock 4 by constructive_linarith);
+  constructive_linarith
+
+/-- Up from 0 to 1 at time 1, and back down to 0 at time 2: at time t it is t·(2 − t) high. -/
+private def upAndBack : Curve (Fin 1) (0 : Fraction) 2 where
+  le := by decide
+  place _ t := t * (2 - t)
+  speed := 2
+  speed_nonneg := by decide
+  steady _ x y hx hxy hy := by
+    have below := OrderedFieldFacts.mul_nonneg (show 0 ≤ y - x by constructive_linarith) (show 0 ≤ x + y by constructive_linarith)
+    have above := OrderedFieldFacts.mul_nonneg (show 0 ≤ y - x by constructive_linarith) (show 0 ≤ 4 - (x + y) by constructive_linarith)
+    exact ⟨show y * (2 - y) - x * (2 - x) ≤ 2 * (y - x) by constructive_linarith,
+      show x * (2 - x) - y * (2 - y) ≤ 2 * (y - x) by constructive_linarith⟩
+
+-- A curve that only goes up from 0 to 1 passes every height it has, but not in the same order: the time for the top would have to be
+-- 3/4 at least, and the later time for the way back 1/4 at most.
+example : ¬ upAndBack.Follows (steadyRise (start := 0) (stop := 1) 1 0 (by decide) (by decide)) [0] := fun follows => by
+  obtain ⟨clock, _, rises, near⟩ := follows (1 / 16) (by decide);
+  obtain ⟨_, _, top⟩ := near 1 (by decide) (by decide);
+  obtain ⟨_, _, back⟩ := near 2 (by decide) (by decide);
+  have top : (1 * (2 - 1) - 0 * (2 - 0) - (1 * clock 1 + 0 - (1 * 0 + 0))) *
+    (1 * (2 - 1) - 0 * (2 - 0) - (1 * clock 1 + 0 - (1 * 0 + 0))) + 0 ≤ 1 / 16 := top;
+  have back : (2 * (2 - 2) - 0 * (2 - 0) - (1 * clock 2 + 0 - (1 * 0 + 0))) *
+    (2 * (2 - 2) - 0 * (2 - 0) - (1 * clock 2 + 0 - (1 * 0 + 0))) + 0 ≤ 1 / 16 := back;
+  have later := rises 1 2 (by decide);
+  have := Moves.Missing.sq_nonneg (clock 2 - clock 1);
+  have := Moves.Missing.sq_nonneg (1 - clock 1 - clock 2);
   constructive_linarith

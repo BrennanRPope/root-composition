@@ -82,8 +82,8 @@ example : ¬ AgreeWhereMoves true (onlyUpTwice 5) (onlyUpTwice 7) := fun h =>
     | [], _, _, _, same => by cases same; exact .inl rfl
     | [_], _, _, _, same => by simp at same
     | _ :: _ :: _, _, _, _, same => by simp at same) (by decide)
--- A length counts whatever the clock does.
-example : ¬ AgreeWhereMoves false (step fun _ : Bool => (5 : Int)) (step fun _ => 7) := fun h =>
+-- A length counts whatever the clock does: these differ in how far up they go, and in nothing else.
+example : ¬ AgreeWhereMoves false (step fun up : Bool => if up then (5 : Int) else 0) (step fun up => if up then 7 else 0) := fun h =>
   absurd (h [true] fun
     | [], _, _, _, same => by simp at same
     | _ :: _, _, _, _, same => by simp at same) (by decide)
