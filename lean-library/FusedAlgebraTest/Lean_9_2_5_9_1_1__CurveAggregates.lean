@@ -3,9 +3,9 @@
   work here: docs/TESTS.md.
 -/
 import FusedAlgebraTest.SmallBrackets
-import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurveAggregates
+import FusedAlgebraTest.SmallCurves
 
-open Moves Moves.Limits Moves.Limits.BracketConstructiveReals Moves.Layers Moves.Layers.LayerAggregates SmallBrackets
+open Moves Moves.Limits Moves.Limits.BracketConstructiveReals Moves.Layers Moves.Layers.LayerAggregates SmallBrackets SmallCurves
 
 /-! ## A walk of three steps
 
@@ -68,17 +68,7 @@ example : ¬ IsCut (fun | 0 => 0 | 1 => 1 / 2 | _ => 2 : Nat → Fraction) 2 0 2
 
 /-! ## A curve
 
-The height t² over the times from 0 to 2: `true` is up and `false` is across. It never climbs faster than 4, so its top speed counts as 5
-in the two directions together. -/
-
-/-- The curve. -/
-private def squareCurve : Curve Bool (0 : Fraction) 2 :=
-  Curve.graph (fun t => t * t) (L := 4) (by decide) (by decide) fun x y hx hxy hy => by
-    have below : 0 ≤ (y - x) * (4 - (x + y)) :=
-      OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith)
-    have above : 0 ≤ (y - x) * (4 + (x + y)) :=
-      OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith)
-    exact ⟨show y * y - x * x ≤ 4 * (y - x) by constructive_linarith, show x * x - y * y ≤ 4 * (y - x) by constructive_linarith⟩
+`squareCurve` is the height t² over the times from 0 to 2: `true` is up and `false` is across. -/
 
 #guard [0, 1 / 2, 2].map (squareCurve.place true) = [0, 1 / 4, 4]
 #guard [0, 1 / 2, 2].map (squareCurve.place false) = [0, 1 / 2, 2]
