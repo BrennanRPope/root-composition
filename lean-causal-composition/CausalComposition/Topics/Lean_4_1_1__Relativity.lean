@@ -35,6 +35,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import CausalComposition.Topics.Lean_5_2_1__Thermodynamics
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -147,21 +148,13 @@ theorem kicks_lift (n : Nat) (u : Moves.Fraction) :
 
 /-! ## 4. The geometry: boosts, squeezes and the hyperbola -/
 
-/-- Unnormalized boost [[1, u], [u, 1]] as four numbers. -/
-structure B2 where
-  a : Moves.Fraction
-  b : Moves.Fraction
-  c : Moves.Fraction
-  d : Moves.Fraction
-
-def boost (u : Moves.Fraction) : B2 := ⟨1, u, u, 1⟩
-def B2.mul (x y : B2) : B2 :=
-  ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
+/-- Unnormalized boost [[1, u], [u, 1]]. -/
+def boost (u : Moves.Fraction) : TwoByTwoMatrix Moves.Fraction := ⟨1, u, u, 1⟩
 
 /-- Boosts multiply as speeds velocity-add: B(u)B(v) = (1 + uv)·B(u ⊕ v). -/
 theorem boost_mul (u v : Moves.Fraction) :
-    B2.mul (boost u) (boost v) = ⟨1 + u * v, u + v, u + v, 1 + u * v⟩ := by
-  simp only [B2.mul, boost, B2.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
+    TwoByTwoMatrix.mul (boost u) (boost v) = ⟨1 + u * v, u + v, u + v, 1 + u * v⟩ := by
+  simp only [TwoByTwoMatrix.mul, boost, TwoByTwoMatrix.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 theorem boost_mul_vel (u v : Moves.Fraction) (h : 1 + u * v ≠ 0) :
     (1 + u * v) * vel u v = u + v := by unfold vel; constructive_arith
