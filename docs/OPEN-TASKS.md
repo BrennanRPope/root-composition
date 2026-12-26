@@ -60,7 +60,7 @@ Each would be unblocked once one claim it uses is proved. Proving that one first
 - **C81** waits on **C80**: Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no shared clock forces loop turns) and to renaming cells; smoothness and second order hold far above the cell; 4D follows from complex values (C82); fairness to sliding points holds exactly at first order on any grid, and fully only as the grid refines.
 - **C131** waits on **C130**: Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying size and zero divisors) and 7 parts has none; the operation's unit shell closes into a sphere only in 1, 2, 4 and 8 parts, the Hopf reading loses a frame's own zero of turn, and lowering k loses no dimension: gaining and losing dimensions hold in form, not derived.
 
-## 3. Open pages: 305 pages with a named gap
+## 3. Open pages: 306 pages with a named gap
 
 Each page marked O on the [tree](TREE.md) says what is missing near its top. Anyone may pick one up.
 
@@ -131,7 +131,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 3: 56 open pages</summary>
+<details><summary>Branch 3: 57 open pages</summary>
 
 - [3.1.10](../topics/3__quantum/3_1__why-i/3_1_10__bridge-paper/README.md) Why quantum needs i, and a small bridge toward gravity (Nov 28, 2026)
 - [3.1.11](../topics/3__quantum/3_1__why-i/3_1_11__unimodular/README.md) Unimodular gravity and why quantum needs i (Nov 28, 2026)
@@ -183,8 +183,9 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 - [3.3.3.4.23](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_23__sine-pull-on-arrows/README.md) The sine pull, seen on arrows: the clock net's sine is exactly the sideways part of a straight pull on arrows, but a clock is an arrow held at length one, holding it is not straight, and neither the net's own rule nor the straight tick held by a push can hide which far-apart clock went first (Lean); two other ways to hold it are tried
 - [3.3.3.4.24](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_24__far-step-and-rest/README.md) One result under the pull: a rule whose order is hidden from any far step that adds up weighted pages, with at least two weights that count, is a rest plus fixed shares, and the rest stays only where the weights total one; a proposal that core result 2.11 become this one result with a readings half and an arrows half, under review (Lean)
 - [3.3.3.4.25](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_25__gaps-carry-arrows/README.md) Can clock readings still give a strand's arrow after someone looks: not from any value for each clock, on a ring of any size; on a line yes, from how each clock moves and its gap to the next, taken as a reading of its own, and with a strand's clocks its own too (two readings, not adopted); and a far look, read as wiping a page, leaves no rest to a rule whose order is hidden (Lean)
-- [3.3.3.4.27](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_27__held-length/README.md) What holds an arrow's length: a step that hides its order and holds the length of the arrow it writes reads one hand at most, so clocks that pull on each other can't be hands and a strand's tick holds only the total; a hand kept as a mark on a dial holds itself, and then a pull goes in whole marks (Lean)
 - [3.3.3.4.26](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_26__total-of-clocks/README.md) The total of the clocks: pulls between any number of clocks never move their total, only a rest does; a pull is quiet only where linked clocks agree; and strands that the cells pull alike add up to a clock of their own (Lean). Whether a world clock is such a total is an open reading
+- [3.3.3.4.27](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_27__held-length/README.md) What holds an arrow's length: a step that hides its order and holds the length of the arrow it writes reads one hand at most, so clocks that pull on each other can't be hands and a strand's tick holds only the total; a hand kept as a mark on a dial holds itself, and then a pull goes in whole marks (Lean)
+- [3.3.3.4.28](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_28__sine-from-whole-steps/README.md) Does the sine come out as an average of whole steps: partly; pull in a share of histories by the whole gap and the sum of the hands turns by that share of the sine, for one tick, and loses the link's cost in length (Lean), so it fades tick after tick; a strand's tick makes the same mix and keeps the lost square across (Lean)
 - [3.4.1](../topics/3__quantum/3_4_1__quantum-to-classical/README.md) How quantum paths add up to everyday laws, and path sums as database aggregates
 - [3.4.2](../topics/3__quantum/3_4_2__quantum-action/README.md) Quantum action: what action really is, seen through our shapes, dials and swap rule
 - [3.4.2.1](../topics/3__quantum/3_4_2__quantum-action/3_4_2_1__cut-independence/README.md) Cut-independence from the swap rule's q weights (Nov 26 2026)

@@ -2012,6 +2012,17 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
+- **The strands of a helix pull on each other, so an uneven helix bends its path**, Dec 26, 2026. *The conjecture:* the strands
+  attract each other, and an even set is in balance. Leave one out, or knock one out, and either the path bends in a smooth curve that nobody
+  drew, or the strand spins off in a spiral. Or no strand is missing: they only bunch up on one side, and the path leans that way.
+  Or two of three merge, which leaves a heavy strand and a light one, and the uneven pair bends the path; that bend could be gravity itself.
+  *Context:* a picture of a helix whose path bent when one strand was left out. *Near it already:*
+  [4.4.29.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_1__triple-helix/README.md) has three strands that turn together, evenly spaced, with no pull between them
+  and no strand missing. [4.4.29.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_4__crowd-of-coils/README.md) and
+  [4.4.29.6](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_6__tangles-in-3d/README.md) have a pull between tangles and between opposite strands, not between the strands of
+  one helix. [4.4.20.1](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md) has a whole helix that leans, with the lean as its speed, and
+  not one that leans because it is uneven. So the conjecture itself hasn't been tried. *What a test would take:* a rule for the pull between strands
+  that isn't chosen to make the path bend.
 - **Leptons on the surface of a sphere**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in round 52).
 - **Number systems with three at the core**, Dec 20, 2026 (full entry under Dec 20 above; partly tested in rounds
   44 to 46).
