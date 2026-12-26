@@ -811,6 +811,7 @@ normals
 north
 not
 nothing
+nought
 now
 nowhere
 null
