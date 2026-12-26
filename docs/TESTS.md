@@ -75,6 +75,7 @@ there, and check that it fails and says why. Test one repo that is in order too,
 [test_sides.py](../tools/tests/test_sides.py) is the pattern, and `small_repo.py` next to it makes the folder.
 
 **Then see it fail.** Change the definition or the tool on a copy and run the test. A test that still passes isn't testing it.
+For a definition, a script makes the wrong copies: see [Trying wrong versions](#trying-wrong-versions).
 
 ## Running them
 
@@ -95,6 +96,26 @@ python3 tools/untested_definitions.py        # the foundation pages, by name; --
 It covers every definition that hands back a value, and reads what Lean recorded when it compiled the tests, so there is no
 list to keep and a rename changes nothing. It is a report, not a gate: a gap doesn't fail.
 
+## Trying wrong versions
+
+After `lake test`, give the script the name of a library file, without `Lean_`, and the definitions to try, or none for all:
+
+```
+python3 tools/wrong_versions.py 0_7__SlopeIntercept lawMap   # --physics for the physics package
+```
+
+It makes wrong versions of each definition, one slip each: a sign, number or name taken for another, one side of an "and" or a
+line left out, a minus lost, two things turned round, a name held at 0 or 1. It tries the definition's examples on every one,
+and prints those that no example catches. Read them one by one. Some are the same function written another way, or change a line
+that no input reaches. The others are gaps: add an example that tells them apart.
+
+Run it by hand, on the files a change touches. It takes seconds for most files, and minutes for a search that calls itself.
+It is a report, not a check, and nothing depends on it. It only knows the slips it makes, so think up a few of your own as well.
+
+A count of 0 not caught only ever comes from a run that Lean finished. The script stops and says why when Lean can't run the
+examples on the definition as it stands, as before `lake test`. It counts apart the wrong versions that never came to an end,
+and it says so when a definition can't be copied and needs looking at by hand.
+
 If a test shows that a definition or an axiom is wrong, don't change either to make it pass. Open an issue with the value you
 expected and the value you got.
 
@@ -104,6 +125,9 @@ Not tested yet, most fundamental first:
 
 - **The rest of the math library,** a file at a time, starting with the files most others build on.
   `python3 tools/untested_definitions.py --all` counts them by file.
+- **The other files of the proof moves:** on page 9.2.5.1 `Animate`, `Curves`, `InvariantDerivative`, `LevelSets` and
+  `ViewAsMirror`; on page 9.2.5 `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`; on page
+  9.2.5.4.53 `BracketConstructiveReals` and `NotNegative`.
 - **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
 - **Numbers as shrinking brackets** (e, π, logs, areas): that a bracket holds the number its name says.
 - **The physics definitions:** only a few have tests so far, and it is where a
