@@ -37,7 +37,7 @@ That is the shape a quantum tick already has. So the record can hold what no arr
 | Side | What the one result does there | |
 |---|---|---|
 | **Relativity** | Clocks whose arrows go on straight (next is twice now less before, as in 3.3.3.4.23's straight tick) can't be hands. That is so with no pull at all, and no pull puts the length back if it hides its order from an adding far step, has a zero of its own and doesn't read *before*, with any number of neighbours | `length_of_pulled_hand_not_held` |
-| **Quantum theory** | A strand's tick ([3.3.3.4.19](../3_3_3_4_19__hands-on-a-line/README.md)) lets the length go in every cell whose next cell is another one, since each cell reads itself and the next. It holds the total over all cells (`tick_of_strand_holds_total`), which is 3.3.3.4.19's result read on hands | `tick_of_strand_holds_length_of_no_cell` |
+| **Quantum theory** | A strand's tick ([3.3.3.4.19](../3_3_3_4_19__hands-on-a-line/README.md)) with both its numbers not nought lets the length go in every cell whose next cell is another one, since each cell reads itself and the next. It holds the total over all cells (`tick_of_strand_holds_total`), which is 3.3.3.4.19's result read on hands | `tick_of_strand_holds_length_of_no_cell` |
 
 Both proofs go through the result of section 1, so it is offered as a [shared piece](../../../../../docs/BOTH-SIDES.md). *How much it does there:* for clocks, the case with no pull is one line by hand, and the result takes in every such pull at once. It is about the clock net's hands, and not yet about the whole-number clocks of core result 2.11. For the strand it does less. That a cell's length changes could also be seen from two pages worked out by hand; what the result adds is the reason, which is the same one as for clocks.
 
@@ -62,7 +62,7 @@ The clock net draws each clock as a hand and pulls by the sine of the gap ([3.3.
 - **The hands are marks on a dial.** Each holds its length, the order is hidden, and the pull goes in whole marks.
 - **Hands that feel a sine** need a step whose order shows on some whole-number page (hidden on hands alone is a weaker demand, not looked at here), or they are a summary of something finer.
 
-**The last one is the lead.** An average is such a summary: many dials, each pulled in whole marks, can add up to an arrow that is shorter than any of them and turns smoothly. Whether a sine comes out that way is not worked out here. If it does, the clock net keeps its pull, and the hand becomes what a crowd shows, not what a cell does.
+**The last one is the lead.** An average is such a summary: many dials, each pulled in whole marks, can add up to an arrow that is shorter than any of them and turns smoothly. [3.3.3.4.28](../3_3_3_4_28__sine-from-whole-steps/README.md) works that out: it does for one tick, and then the average fades. So the hand of full length can't be what a crowd shows, unless the crowd keeps something more than its average.
 
 ## How it was found
 
@@ -106,7 +106,7 @@ Both must rest on one result, each with a job of its own.
 
 ## Future work
 
-- *The sine as a summary.* Take many dials with whole-mark pulls, or many histories, and work out how their average arrow moves. When does it feel a sine? It would take a reading of what is averaged; [3.3.3.4.22](../3_3_3_4_22__hidden-order-and-averages/README.md) has what a hidden order gives for averages.
+- *The sine as a summary:* tried on [3.3.3.4.28](../3_3_3_4_28__sine-from-whole-steps/README.md), which has the next step.
 - *A floor for dials.* Say what "stays bounded" should mean for a clock that goes round, and see whether three directions still leave no whole pull.
 - *Which of the two places a world clock uses.* The clocks of core result 2.11 show whole numbers and not hands, so nothing here bears on them yet.
 
