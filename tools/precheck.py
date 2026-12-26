@@ -59,6 +59,7 @@ def main():
         ok &= run("Theorem list pages (THEOREMS.md) match theorems.tsv and the doc comments",
                   [PY, "tools/theorem_lists.py", "--check"])
     ok &= run("Unit tests of the repo's tools (docs/TESTS.md)", [PY, "-m", "unittest", "discover", "-s", "tools/tests"])
+    ok &= run("Names follow the naming rule (NAMING-RULE.md)", [PY, "tools/names.py"] + flag)
     ok &= run("Tree codes", [PY, "tools/tree.py"])
     ok &= run("The mathematics never rests on the physics (MATH-AND-PHYSICS.md)", [PY, "tools/sides.py"] + flag)
     ok &= run("Claims table (CLAIMS.md, headlines.csv)", [PY, "tools/claims.py"] + flag)
