@@ -25,5 +25,8 @@ open Moves Moves.Limits Moves.Limits.Bracket Moves.Limits.PowerOfNumber SmallBra
 #guard firstThree (powOfNumber 1 (by decide) two) = [(1, 1), (1, 1), (1, 1)]
 -- After six steps 2 to the 1 is between 1.9 and 2.1, and 4 to the 1/2 too.
 #guard (19 / 10 : Fraction) < (powOfNumber (2 : Fraction) (by decide) (ofRat 1)).lo 6 ∧ (powOfNumber (2 : Fraction) (by decide) (ofRat 1)).hi 6 < 21 / 10
-#guard (19 / 10 : Fraction) < (powOfNumber (4 : Fraction) (by decide) (ofRat (1 / 2))).lo 9 ∧
-  (powOfNumber (4 : Fraction) (by decide) (ofRat (1 / 2))).hi 9 < 21 / 10
+#guard (19 / 10 : Fraction) < (powOfNumber (4 : Fraction) (by decide) (ofRat (1 / 2))).lo 6 ∧
+  (powOfNumber (4 : Fraction) (by decide) (ofRat (1 / 2))).hi 6 < 21 / 10
+-- 2 to the 1/4 is about 1.1892. From the first ends of 1/4 alone it would be 1, or the square root of 2.
+#guard (118 / 100 : Fraction) < (powOfNumber (2 : Fraction) (by decide) quarter).lo 4 ∧
+  (powOfNumber (2 : Fraction) (by decide) quarter).hi 4 < 12 / 10
