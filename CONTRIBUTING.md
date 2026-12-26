@@ -398,7 +398,8 @@ the figures.
 - Before suggesting or starting a proof of a known theorem, check the [proof index](docs/PROOF-INDEX.md): it lists every known theorem the repo already proves, where, whether it is written in
   moves yet, and the results proved more than once. When a proof lands, add or update its row in
   `docs/proof-index.tsv` in the same push and run `python3 tools/proof_index.py` (CI runs it with `--check`, which
-  also checks that every file and Lean name in the table exists). Don't delete a duplicate without the maintainer's approval.
+  also checks that every file and Lean name in the table exists). Don't delete a duplicate without the maintainer's approval,
+  other than a repeated Lean fact that the review confirms ([REVIEW.md](docs/REVIEW.md#a-repeat-that-is-taken-out)).
 - Each row of the proof index is a proof of one claim. A new row takes the next free id (P...), the claim it proves (an existing K row of
   `docs/supporting-claims.tsv`, or a new one with the next free K id), its route (`proof novelty`: known, reframing,
   unsure; new only after a literature search) and its scope (general, special case, value). A new move needs a row
