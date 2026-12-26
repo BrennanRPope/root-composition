@@ -47,12 +47,12 @@ variable (B : ShellBounds α)
 
 /-- A piece inside a wider piece holds no more area: [x, X] inside [i, o]. -/
 theorem piece_le_wider {i x X o : α} (hi : 0 < i) (h1 : i ≤ x) (h2 : x ≤ X) (h3 : X ≤ o) :
-    B.piece x X (lt_le_trans hi h1) h2 ≤ B.piece i o hi (OrderedFieldFacts.le_trans h1 (OrderedFieldFacts.le_trans h2 h3)) := by
+    B.piece x X (OrderedFieldFacts.lt_of_lt_of_le hi h1) h2 ≤ B.piece i o hi (OrderedFieldFacts.le_trans h1 (OrderedFieldFacts.le_trans h2 h3)) := by
   have J1 := B.piece_join hi h1 (OrderedFieldFacts.le_trans h2 h3)
-  have J2 := B.piece_join (lt_le_trans hi h1) h2 h3
-  have p1 : B.piece x X (lt_le_trans hi h1) h2 ≤ B.piece x o (lt_le_trans hi h1) (OrderedFieldFacts.le_trans h2 h3) :=
+  have J2 := B.piece_join (OrderedFieldFacts.lt_of_lt_of_le hi h1) h2 h3
+  have p1 : B.piece x X (OrderedFieldFacts.lt_of_lt_of_le hi h1) h2 ≤ B.piece x o (OrderedFieldFacts.lt_of_lt_of_le hi h1) (OrderedFieldFacts.le_trans h2 h3) :=
     le_of_equal_add (B.piece_nonneg _ _ _ _) J2
-  have p2 : B.piece x o (lt_le_trans hi h1) (OrderedFieldFacts.le_trans h2 h3) ≤ B.piece i o hi (OrderedFieldFacts.le_trans h1 (OrderedFieldFacts.le_trans h2 h3)) :=
+  have p2 : B.piece x o (OrderedFieldFacts.lt_of_lt_of_le hi h1) (OrderedFieldFacts.le_trans h2 h3) ≤ B.piece i o hi (OrderedFieldFacts.le_trans h1 (OrderedFieldFacts.le_trans h2 h3)) :=
     le_of_equal_add (B.piece_nonneg _ _ _ _) (equal_trans J1 (add_comm _ _))
   exact le_trans p1 p2
 
@@ -230,13 +230,13 @@ theorem swapFalling_falls {t w t' w' : α} (ht : 0 < t) (hw : 0 < w) (h1 : t ≤
     swapFalling t' w' ≤ swapFalling t w := by
   have tw : 0 < t * w := OrderedFieldFacts.mul_pos ht hw
   have le : t * w ≤ t' * w' := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_left h2 (OrderedFieldFacts.le_of_lt ht))
-    (OrderedFieldFacts.mul_le_mul_of_nonneg_right h1 (OrderedFieldFacts.le_of_lt (lt_le_trans hw h2)))
+    (OrderedFieldFacts.mul_le_mul_of_nonneg_right h1 (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hw h2)))
   exact bracket_mul_le_mul_of_nonneg
-    (zero_le_ofRat (yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (lt_le_trans tw le))))
-    (zero_le_mul (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans ht h1))) (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans tw le))))
+    (zero_le_ofRat (yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le tw le))))
+    (zero_le_mul (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le ht h1))) (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le tw le))))
     (ofRat_le_ofRat (OrderedFieldFacts.inv_le_inv_of_le tw le))
-    (bracket_mul_le_mul_of_nonneg (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans ht h1)))
-      (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans tw le)))
+    (bracket_mul_le_mul_of_nonneg (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le ht h1)))
+      (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le tw le)))
       (exp_neg_antitone (OrderedFieldFacts.le_of_lt ht) h1) (exp_neg_antitone (OrderedFieldFacts.le_of_lt tw) le))
 
 variable {x X y Y : α} (hx : 0 < x) (hy : 0 < y) (hxX : x ≤ X) (hyY : y ≤ Y)
@@ -448,7 +448,7 @@ theorem rows_ge (hXy : 0 < X * y) (hle : X * y ≤ x * Y) :
       have E := row_area_equal A B hA hB hx hy hxX hyY t ht
       have W := gamma_piece_le_wider A ha0 ha (hS := hA) (OrderedFieldFacts.mul_pos t0 hy)
         (OrderedFieldFacts.mul_le_mul_of_nonneg_right ht.2 (OrderedFieldFacts.le_of_lt hy)) hle
-        (OrderedFieldFacts.mul_le_mul_of_nonneg_right ht.1 (OrderedFieldFacts.le_of_lt (lt_le_trans hy hyY))) hXy
+        (OrderedFieldFacts.mul_le_mul_of_nonneg_right ht.1 (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hy hyY))) hXy
       exact le_of_equal_le (equal_refl _) (equal_symm E) (le_trans (mul_comm _ _).1
         (mul_le_mul_left_of_nonneg (gamma_height_nonneg B t0) W)))
   exact le_trans (yield_equal_area_of_scaled_curve_and_scaled_area_of_rising_falling _ hP _).2 M
@@ -494,7 +494,7 @@ theorem cols_ge (hxY : 0 < x * (1 + Y)) (hle : x * (1 + Y) ≤ X) :
         (show (1 + w) * x ≤ x * (1 + Y) by
           have := OrderedFieldFacts.mul_le_mul_of_nonneg_right (show 1 + w ≤ 1 + Y by constructive_linarith) (OrderedFieldFacts.le_of_lt hx); constructive_linarith) hle
         (show X ≤ (1 + w) * X by
-          have := OrderedFieldFacts.mul_le_mul_of_nonneg_right (show 1 ≤ 1 + w by constructive_linarith) (OrderedFieldFacts.le_of_lt (lt_le_trans hx hxX)); constructive_linarith) hxY
+          have := OrderedFieldFacts.mul_le_mul_of_nonneg_right (show 1 ≤ 1 + w by constructive_linarith) (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hx hxX)); constructive_linarith) hxY
       exact le_of_equal_le (equal_refl _) (equal_symm E) (le_trans (mul_comm _ _).1
         (mul_le_mul_left_of_nonneg (zero_le_mul (expOfNumber_nonneg _) (betaFalling_nonneg _ w0)) W)))
   exact le_trans (yield_equal_area_of_scaled_curve_and_scaled_area_of_rising_falling _ hP _).2 M
@@ -559,7 +559,7 @@ theorem gamma_step_mul_gamma_step_le (j k : Nat) :
       mul (gammaOfNumber (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb)) (betaOfNumber A B ha0 ha hb0 hb) := by
   have hx := innerEnd_pos (𝕜 := α) j
   have hxX := innerEnd_le_outerEnd (𝕜 := α) j
-  have X0 : (0 : α) < outerEnd (𝕜 := α) j := lt_le_trans hx hxX
+  have X0 : (0 : α) < outerEnd (𝕜 := α) j := OrderedFieldFacts.lt_of_lt_of_le hx hxX
   obtain ⟨y, hyd⟩ : ∃ y, y = innerEnd (𝕜 := α) k * (outerEnd (𝕜 := α) j)⁻¹ := ⟨_, rfl⟩
   obtain ⟨Y, hYd⟩ : ∃ Y, Y = outerEnd (𝕜 := α) k * (innerEnd (𝕜 := α) j)⁻¹ := ⟨_, rfl⟩
   have iX := OrderedFieldFacts.inv_pos_of_pos X0

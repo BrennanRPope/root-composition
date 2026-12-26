@@ -99,7 +99,7 @@ theorem pow_succ_sub_between {u v : K} (hv : 0 ≤ v) (h : v ≤ u) : ∀ Q : Na
 -- Dec 17, 2026; the page-9.2.5.4.22 name `GammaStep.pow_split` it first pointed to went on Dec 18, 2026).
 
 
-theorem lt_le_trans {a b c : K} (h1 : a < b) (h2 : b ≤ c) : a < c := OrderedFieldFacts.lt_of_lt_of_le h1 h2
+-- `lt_le_trans`: same statement as `OrderedFieldFacts.lt_of_lt_of_le`, kept there (one proof per fact, Dec 25, 2026).
 
 theorem pow_pos_of_pos {u : K} (hu : 0 < u) (Q : Nat) : 0 < u ^ Q :=
   yield_product_keeps_sign_above_zero_power .strict hu
@@ -123,16 +123,16 @@ def uSide : RisingFalling α β where
   le := hαβ
   rising u _ := ofRat (u ^ (n + Q))
   falling u _ := scale ((u ^ Q)⁻¹) (exp (-(u ^ (Q + 1))))
-  rising_nonneg u hu := fun _ => (Moves.Limits.Gamma.pow_between (OrderedFieldFacts.le_of_lt (lt_le_trans hα hu.1))
+  rising_nonneg u hu := fun _ => (Moves.Limits.Gamma.pow_between (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hu.1))
     (OrderedFieldFacts.le_refl) (n + Q)).1
   falling_nonneg u hu := zero_le_scale
-    (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos (pow_pos_of_pos (lt_le_trans hα hu.1) Q)))
+    (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos (pow_pos_of_pos (OrderedFieldFacts.lt_of_lt_of_le hα hu.1) Q)))
     (exp_neg_between_zero_and_two_over _ (Moves.Limits.Gamma.pow_between
-      (OrderedFieldFacts.le_of_lt (lt_le_trans hα hu.1)) (OrderedFieldFacts.le_refl) (Q + 1)).1).1
-  rises x y hx hy hxy := fun _ => pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (lt_le_trans hα hx.1)) hxy (n + Q)
+      (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hu.1)) (OrderedFieldFacts.le_refl) (Q + 1)).1).1
+  rises x y hx hy hxy := fun _ => pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hx.1)) hxy (n + Q)
   falls x y hx hy hxy := by
-    have x0 : 0 < x := lt_le_trans hα hx.1
-    have y0 : 0 < y := lt_le_trans x0 hxy
+    have x0 : 0 < x := OrderedFieldFacts.lt_of_lt_of_le hα hx.1
+    have y0 : 0 < y := OrderedFieldFacts.lt_of_lt_of_le x0 hxy
     have px := pow_pos_of_pos x0 Q
     have py := pow_pos_of_pos y0 Q
     have pxy := pow_le_pow_of_le (OrderedFieldFacts.le_of_lt x0) hxy Q
@@ -145,7 +145,7 @@ def uSide : RisingFalling α β where
 /-- The u-side's heights are u^n e^(−u^q). -/
 theorem uSide_height (u : K) (hu : α ≤ u ∧ u ≤ β) :
     (uSide n Q hα hαβ).height u hu ≈ scale (u ^ n) (exp (-(u ^ (Q + 1)))) := by
-  have u0 : 0 < u := lt_le_trans hα hu.1
+  have u0 : 0 < u := OrderedFieldFacts.lt_of_lt_of_le hα hu.1
   have e1 := mul_ofRat_equal_scale (u ^ (n + Q)) (scale ((u ^ Q)⁻¹) (exp (-(u ^ (Q + 1)))))
   have e2 := Moves.Limits.GammaStep.scale_scale (u ^ (n + Q)) ((u ^ Q)⁻¹) (exp (-(u ^ (Q + 1))))
   have e3 : u ^ (n + Q) * (u ^ Q)⁻¹ = u ^ n := by
@@ -172,7 +172,7 @@ end USide
 /-! ## The t-side: t^(n/q) times t^(−Q/q) e^(−t) on [α^q, β^q] -/
 
 theorem tPos {α β : K} (hα : 0 < α) (Q : Nat) {t : K} (ht : α ^ (Q + 1) ≤ t ∧ t ≤ β ^ (Q + 1)) : 0 < t :=
-  lt_le_trans (pow_pos_of_pos hα (Q + 1)) ht.1
+  OrderedFieldFacts.lt_of_lt_of_le (pow_pos_of_pos hα (Q + 1)) ht.1
 
 section TSide
 
@@ -196,17 +196,17 @@ def tArea : Bracket K := (tSide n Q hα hαβ).toBoxHeights.area
 
 theorem pow_in (Q : Nat) {α β u : K} (hα : 0 < α) (hu : α ≤ u ∧ u ≤ β) : α ^ (Q + 1) ≤ u ^ (Q + 1) ∧ u ^ (Q + 1) ≤ β ^ (Q + 1) :=
   ⟨pow_le_pow_of_le (OrderedFieldFacts.le_of_lt hα) hu.1 (Q + 1),
-    pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (lt_le_trans hα hu.1)) hu.2 (Q + 1)⟩
+    pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hu.1)) hu.2 (Q + 1)⟩
 
 /-- At t = u^q the rising part is exactly u^n. -/
 theorem tSide_rising_at_power {u : K} (hu : α ≤ u ∧ u ≤ β) :
     (tSide n Q hα hαβ).rising (u ^ (Q + 1)) (pow_in Q hα hu) ≈ ofRat (u ^ n) :=
-  fracPow_of_power (OrderedFieldFacts.le_of_lt (lt_le_trans hα hu.1)) n Q _
+  fracPow_of_power (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hu.1)) n Q _
 
 /-- At t = u^q the falling part is the u-side's u^(−Q) e^(−u^q). -/
 theorem tSide_falling_at_power {u : K} (hu : α ≤ u ∧ u ≤ β) :
     (tSide n Q hα hαβ).falling (u ^ (Q + 1)) (pow_in Q hα hu) ≈ (uSide n Q hα hαβ).falling u hu :=
-  equal_trans (mul_congr (fracPowNeg_of_power (lt_le_trans hα hu.1) Q Q _) (equal_refl _))
+  equal_trans (mul_congr (fracPowNeg_of_power (OrderedFieldFacts.lt_of_lt_of_le hα hu.1) Q Q _) (equal_refl _))
     (mul_ofRat_equal_scale _ _)
 
 end TSide
@@ -270,7 +270,7 @@ theorem tCuts_ok (Q : Nat) {α β : K} (hα : 0 < α) (hαβ : α ≤ β) (N : N
       pieceEnd (α ^ (Q + 1)) (mapPieces (fun k => boxPoint α β N k ^ (Q + 1)) h 0 (boxCount N)) = β ^ (Q + 1) := by
   have ok := mapPieces_ok (A := α ^ (Q + 1)) (B := β ^ (Q + 1)) (fun k => boxPoint α β N k ^ (Q + 1)) h
     (boxCount N) P (fun k hk => pow_in Q hα (boxPoint_in hαβ N hk))
-    (fun k hk => pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (lt_le_trans hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)).1))
+    (fun k hk => pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)).1))
       (boxPoint_mono hαβ N (by constructive_linarith)) (Q + 1)) hP (boxCount N) 0 (by constructive_linarith)
   have en := mapPieces_end (fun k => boxPoint α β N k ^ (Q + 1)) h (boxCount N) 0
   simp only [boxPoint_zero, Nat.zero_add, boxPoint_count] at ok en
@@ -361,14 +361,14 @@ def powerPullback : RisingFalling α β where
   le := hαβ
   rising u hu := scale (u ^ Q) (T.rising (u ^ (Q + 1)) (pow_in Q hα hu))
   falling u hu := T.falling (u ^ (Q + 1)) (pow_in Q hα hu)
-  rising_nonneg u hu := zero_le_scale (Moves.Limits.Gamma.X_pow_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans hα hu.1)) Q) (T.rising_nonneg _ _)
+  rising_nonneg u hu := zero_le_scale (Moves.Limits.Gamma.X_pow_nonneg (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hu.1)) Q) (T.rising_nonneg _ _)
   falling_nonneg _ _ := T.falling_nonneg _ _
   rises x y hx hy hxy := by
-    have x0 : 0 ≤ x := OrderedFieldFacts.le_of_lt (lt_le_trans hα hx.1)
+    have x0 : 0 ≤ x := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hx.1)
     have y0 : 0 ≤ y := OrderedFieldFacts.le_trans x0 hxy
     exact le_trans (scale_le_scale_of_factor (Moves.Limits.Gamma.X_pow_nonneg x0 Q) (pow_le_pow_of_le x0 hxy Q) (T.rising_nonneg _ _))
       (scale_le_scale_of_nonneg (Moves.Limits.Gamma.X_pow_nonneg y0 Q) (T.rises _ _ _ _ (pow_le_pow_of_le x0 hxy (Q + 1))))
-  falls x y hx hy hxy := T.falls _ _ _ _ (pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (lt_le_trans hα hx.1)) hxy (Q + 1))
+  falls x y hx hy hxy := T.falls _ _ _ _ (pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hx.1)) hxy (Q + 1))
 
 /-- q times a floor grid sum of the pulled-back curve is under the t-area. -/
 theorem scaled_pullback_floor_le_area (N m : Nat) :
@@ -377,7 +377,7 @@ theorem scaled_pullback_floor_le_area (N m : Nat) :
     (fun k => T.floor m (boxPoint α β N k ^ (Q + 1)) (boxPoint α β N (k + 1) ^ (Q + 1)))
     (IsFloorOn T.height) (fun k hk =>
       T.floor_ok m _ _ (pow_in Q hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith))).1
-        (pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (lt_le_trans hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)).1))
+        (pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)).1))
           (boxPoint_mono hαβ N (by constructive_linarith)) (Q + 1))
         (pow_in Q hα (boxPoint_in hαβ N (show k + 1 ≤ boxCount N by constructive_linarith))).2)
   refine Bracket.le_trans ?_ (T.toBoxHeights.floor_sum_le_area hc.1 hc.2)
@@ -390,7 +390,7 @@ theorem scaled_pullback_floor_le_area (N m : Nat) :
   intro k hk
   have hx := boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)
   have hy := boxPoint_in hαβ N (show k + 1 ≤ boxCount N by constructive_linarith)
-  have x0 : 0 ≤ boxPoint α β N k := OrderedFieldFacts.le_of_lt (lt_le_trans hα hx.1)
+  have x0 : 0 ≤ boxPoint α β N k := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hx.1)
   have hw := boxPoint_succ α β N k
   have hpow := (pow_succ_sub_between x0 (show boxPoint α β N k ≤ boxPoint α β N (k + 1) by
     have := boxWidth_nonneg hαβ N; constructive_linarith) Q).1
@@ -409,7 +409,7 @@ theorem area_le_scaled_pullback_ceiling (N m : Nat) :
     (fun k => T.ceiling m (boxPoint α β N k ^ (Q + 1)) (boxPoint α β N (k + 1) ^ (Q + 1)))
     (IsCeilingOn T.height) (fun k hk =>
       T.ceiling_ok m _ _ (pow_in Q hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith))).1
-        (pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (lt_le_trans hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)).1))
+        (pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)).1))
           (boxPoint_mono hαβ N (by constructive_linarith)) (Q + 1))
         (pow_in Q hα (boxPoint_in hαβ N (show k + 1 ≤ boxCount N by constructive_linarith))).2)
   refine Bracket.le_trans (T.toBoxHeights.area_le_ceiling_sum hc.1 hc.2) ?_
@@ -422,8 +422,8 @@ theorem area_le_scaled_pullback_ceiling (N m : Nat) :
   intro k hk
   have hx := boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)
   have hy := boxPoint_in hαβ N (show k + 1 ≤ boxCount N by constructive_linarith)
-  have x0 : 0 ≤ boxPoint α β N k := OrderedFieldFacts.le_of_lt (lt_le_trans hα hx.1)
-  have y0 : 0 ≤ boxPoint α β N (k + 1) := OrderedFieldFacts.le_of_lt (lt_le_trans hα hy.1)
+  have x0 : 0 ≤ boxPoint α β N k := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hx.1)
+  have y0 : 0 ≤ boxPoint α β N (k + 1) := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hy.1)
   have hw := boxPoint_succ α β N k
   have hpow := (pow_succ_sub_between x0 (show boxPoint α β N k ≤ boxPoint α β N (k + 1) by
     have := boxWidth_nonneg hαβ N; constructive_linarith) Q).2
@@ -479,7 +479,7 @@ variable (n Q : Nat) {α β : K} (hα : 0 < α) (hαβ : α ≤ β)
 /-- Γ's t-height pulled back along t = u^q has the u-side's heights u^n·e^(−u^q), point by point. -/
 theorem pullback_tSide_height (u : K) (hu : α ≤ u ∧ u ≤ β) :
     (powerPullback Q hα hαβ (tSide n Q hα hαβ)).height u hu ≈ (uSide n Q hα hαβ).height u hu := by
-  have u0 : 0 ≤ u := OrderedFieldFacts.le_of_lt (lt_le_trans hα hu.1)
+  have u0 : 0 ≤ u := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hu.1)
   have e : u ^ Q * u ^ n = u ^ (n + Q) := by rw [OrderedFieldFacts.pow_add]; exact OrderedFieldFacts.mul_comm _ _
   have h1 : scale (u ^ Q) (ofRat (u ^ n)) ≈ ofRat (u ^ (n + Q)) := by
     have := equal_trans (equal_symm (mul_ofRat_equal_scale (u ^ Q) (ofRat (u ^ n)))) (mul_ofRat (u ^ Q) (u ^ n))

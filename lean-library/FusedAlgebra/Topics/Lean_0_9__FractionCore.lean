@@ -171,10 +171,9 @@ theorem sp_diff (x y : α) : sp y - sp x = 2 * (y - x) * (1 - x * y) / ((1 + x *
       = 2 * y * (1 + y * y)⁻¹ * ((1 + x * x) * (1 + x * x)⁻¹) - 2 * x * (1 + x * x)⁻¹ * ((1 + y * y) * (1 + y * y)⁻¹) := by
         rw [hxx, hyy]; constructive_ring
     _ = _ := by constructive_ring
-/-- a ≤ c·D gives a/D ≤ c for positive D (the shared `OrderedFieldFacts.div_le_of_le_mul`). -/
-theorem div_le_of (a c D : α) (hD : 0 < D) (h : a ≤ c * D) : a / D ≤ c := OrderedFieldFacts.div_le_of_le_mul hD h
-/-- c·D ≤ a gives c ≤ a/D for positive D (the shared `OrderedFieldFacts.le_div_of_mul_le`). -/
-theorem le_div_of (a c D : α) (hD : 0 < D) (h : c * D ≤ a) : c ≤ a / D := OrderedFieldFacts.le_div_of_mul_le hD h
+-- `div_le_of` (a ≤ c·D gives a/D ≤ c for positive D) and `le_div_of` (c·D ≤ a gives c ≤ a/D for positive D): same
+-- statements as `OrderedFieldFacts.div_le_of_le_mul` and `OrderedFieldFacts.le_div_of_mul_le`, kept there
+-- (one proof per fact, Dec 25, 2026).
 /-- Speed grows with half-speed on [0, 1]. -/
 theorem sp_mono (x y : α) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) : sp x ≤ sp y := by
   have hD : 0 < (1 + x * x) * (1 + y * y) := OrderedFieldFacts.mul_pos (Moves.Limits.SwapOrder.col_c_pos x) (Moves.Limits.SwapOrder.col_c_pos y)
@@ -186,7 +185,7 @@ theorem sp_mono (x y : α) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) : sp x 
   have h3 : (0 : α) ≤ 1 - x * y := by constructive_linarith
   have hN : 0 ≤ 2 * (y - x) * (1 - x * y) := OrderedFieldFacts.mul_nonneg h2 h3
   have h4 : 0 ≤ 2 * (y - x) * (1 - x * y) / ((1 + x * x) * (1 + y * y)) :=
-    le_div_of _ 0 _ hD (by rw [OrderedFieldFacts.zero_mul]; exact hN)
+    OrderedFieldFacts.le_div_of_mul_le hD (by rw [OrderedFieldFacts.zero_mul]; exact hN)
   rw [← sp_diff] at h4; constructive_linarith
 /-- Speed grows at most twice as fast as half-speed on [0, 1]. -/
 theorem sp_lip (x y : α) (hx : 0 ≤ x) (hxy : x ≤ y) (_hy : y ≤ 1) : sp y - sp x ≤ 2 * (y - x) := by
@@ -197,7 +196,7 @@ theorem sp_lip (x y : α) (hx : 0 ≤ x) (hxy : x ≤ y) (_hy : y ≤ 1) : sp y 
   have h2 : 0 ≤ 2 * (y - x) := by constructive_linarith
   have key : 2 * (y - x) * (1 - x * y) ≤ 2 * (y - x) * ((1 + x * x) * (1 + y * y)) := by
     apply OrderedFieldFacts.mul_le_mul_of_nonneg_left _ h2; constructive_linarith
-  rw [sp_diff]; exact div_le_of _ _ _ hD key
+  rw [sp_diff]; exact OrderedFieldFacts.div_le_of_le_mul hD key
 /-- A discrete intermediate-value step: a list that starts at or below v and ends above it crosses v somewhere. -/
 theorem ivt (g : Nat → α) (v : α) : ∀ m : Nat, g 0 ≤ v → v < g m → ∃ k, k < m ∧ g k ≤ v ∧ v < g (k + 1) := by
   intro m
@@ -236,8 +235,8 @@ theorem boosts_dense (v : α) (hv0 : 0 ≤ v) (hv1 : v < 1) (N : Nat) (hN : 0 < 
       rw [OrderedFieldFacts.natCast_add, OrderedFieldFacts.natCast_add, Semiring.natCast_one]
     constructive_linarith
   have hk0 : (0 : α) ≤ k := OrderedFieldFacts.natCast_nonneg
-  have t0 : 0 ≤ (k : α) / N := le_div_of _ _ _ hNq (by rw [OrderedFieldFacts.zero_mul]; exact hk0)
-  have t1 : ((k : α) + 1) / N ≤ 1 := div_le_of _ _ _ hNq (by rw [OrderedFieldFacts.one_mul]; exact hkq)
+  have t0 : 0 ≤ (k : α) / N := OrderedFieldFacts.le_div_of_mul_le hNq (by rw [OrderedFieldFacts.zero_mul]; exact hk0)
+  have t1 : ((k : α) + 1) / N ≤ 1 := OrderedFieldFacts.div_le_of_le_mul hNq (by rw [OrderedFieldFacts.one_mul]; exact hkq)
   have tt : (k : α) / N ≤ ((k : α) + 1) / N := by
     have e : ((k : α) + 1) / N = (k : α) / N + 1 / N := by constructive_linarith
     have : (0 : α) ≤ 1 / N := OrderedFieldFacts.one_div_nonneg (OrderedFieldFacts.le_of_lt hNq)
@@ -394,7 +393,7 @@ def up (n : Nat) : α := (1 + 1 / (n : α)) ^ (n + 1)
 
 theorem npos (n : Nat) (hn : 1 ≤ n) : (0 : α) < n := OrderedFieldFacts.natCast_pos.mpr hn
 
--- `inv_pos'`: same statement as `CircleOp.OsgoodInverse.one_div_pos`, kept there (one proof per fact, Dec 17, 2026).
+-- `inv_pos'`: same statement as `OrderedFieldFacts.one_div_pos`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The step 1 + 1/n is at least 1 and positive. -/
 theorem step_ge (n : Nat) (hn : 1 ≤ n) : 1 ≤ 1 + 1 / (n : α) ∧ 0 < 1 + 1 / (n : α) := by
@@ -415,7 +414,8 @@ theorem e_gap (n : Nat) (_hn : 1 ≤ n) : up (α := α) n - low n = low n / n :=
   generalize ((1 + 1 * q) ^ n : α) = P
   constructive_ring
 
-theorem cancel_pos (a b c : α) (hc : 0 < c) (h : a * c ≤ b * c) : a ≤ b := OrderedFieldFacts.le_of_mul_le_mul_right h hc
+-- `cancel_pos` (a·c ≤ b·c gives a ≤ b for positive c): same statement as `OrderedFieldFacts.le_of_mul_le_mul_right`,
+-- kept there (one proof per fact, Dec 25, 2026).
 
 theorem recip (a : α) (h : 0 < a) : (1 / a) * a = 1 := by
   rw [div_def, Semiring.one_mul, OrderedFieldFacts.mul_comm]
@@ -452,7 +452,7 @@ theorem low_step (n : Nat) (hn : 1 ≤ n) : low (α := α) n ≤ low (n + 1) := 
       rw [show (1 + N * -(r * r)) * (1 + r) = 1 + r * r * r - (r * (N + 1) - 1) * (r + r * r) by constructive_ring, hr]
       constructive_ring
     rw [he]; have := OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos hr0 hr0) hr0; constructive_linarith
-  apply cancel_pos _ _ ((N * r) ^ n) (pow_pos hw)
+  refine OrderedFieldFacts.le_of_mul_le_mul_right (c := (N * r) ^ n) ?_ (pow_pos hw)
   rw [hP]
   have : (1 + r) ^ n * (1 + r) * (N * r) ^ n = (1 + r) ^ n * (N * r) ^ n * (1 + r) := by constructive_ring
   rw [this]
@@ -488,7 +488,7 @@ theorem up_step (n : Nat) (hn : 1 ≤ n) : up (α := α) (n + 1) ≤ up n := by
           = 1 + q * t * t + (t * (N + 2) - 1) * (1 + t) + (q * N - 1) * ((N + 2) * t * t) by constructive_ring, hs, hq]
       constructive_ring
     rw [he]; have := OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos hq0 hs0) hs0; constructive_linarith
-  apply cancel_pos _ _ (((N + 1) * t) ^ (n + 1 + 1)) (pow_pos hw)
+  refine OrderedFieldFacts.le_of_mul_le_mul_right (c := ((N + 1) * t) ^ (n + 1 + 1)) ?_ (pow_pos hw)
   rw [hQ]
   have key : ∀ w : α, (1 + q) * w = 1 + q * t →
       (1 + q) ^ (n + 1) * w ^ (n + 1 + 1) = (1 + q * t) ^ (n + 1) * w := by
@@ -522,7 +522,7 @@ theorem e_trapped (n k : Nat) (hn : 1 ≤ n) :
   have hu : up (α := α) n ≤ 4 := by
     have := up_mono (α := α) 1 (by decide) (n - 1)
     rw [show 1 + (n - 1) = n by constructive_linarith, up_one] at this; exact this
-  apply div_le_of _ _ _ hN
+  apply OrderedFieldFacts.div_le_of_le_mul hN
   have : 4 / (n : α) * n = 4 := by
     rw [div_def, Semiring.mul_assoc, OrderedFieldFacts.mul_comm _ (n : α),
       OrderedFieldFacts.mul_inv_cancel (n : α) (OrderedFieldFacts.ne_of_gt hN), Semiring.mul_one]

@@ -69,7 +69,7 @@ theorem shift_bumps (a : Int) (r : List Int) : cfv (α := α) (a + 1) r = 1 + cf
 theorem dial_reads_one (k a b : α) : k * opk k a b = opk 1 (k * a) (k * b) :=
   (CircleOp.circK_scale k a b).trans (CircleOp.circK_one (k * a) (k * b)).symm
 
--- `inv_pos`: same statement as `CircleOp.OsgoodInverse.one_div_pos`, kept there (one proof per fact, Dec 17, 2026).
+-- `inv_pos`: same statement as `OrderedFieldFacts.one_div_pos`, kept there (one proof per fact, Dec 17, 2026).
 
 private theorem one_div_mul_self {x : α} (hx : x ≠ 0) : 1 / x * x = 1 := by
   rw [OrderedFieldFacts.mul_comm]; exact mul_one_div_cancel hx

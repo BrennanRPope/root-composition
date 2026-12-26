@@ -502,8 +502,7 @@ theorem nr_pow2 : ∀ j, nr (2 ^ j) = (2 : α) ^ j
   | 0 => by show (0 : α) + 1 = (2 : α) ^ 0; constructive_ring
   | j + 1 => by rw [pow2_succ, nr_add, nr_pow2 j, OrderedFieldFacts.pow_succ]; constructive_ring
 
-/-- Same fact as `OrderedFieldFacts.one_div_pos`, with the number named (callers pass it); one proof. -/
-theorem one_div_pos (p : α) (hp : 0 < p) : 0 < 1 / p := OrderedFieldFacts.one_div_pos hp
+-- `one_div_pos`: same statement as `OrderedFieldFacts.one_div_pos`, kept there (one proof per fact, Dec 25, 2026).
 
 /-- The harmonic terms 1/k: the discrete ∫ ds/s, rung 0. -/
 def harm (k : Nat) : α := 1 / nr k
@@ -513,7 +512,7 @@ theorem harm_nonneg (k : Nat) : (0 : α) ≤ harm k := by
   match k with
   | 0 => show (0 : α) ≤ 1 / 0; rw [OrderedFieldFacts.div_def, Field.inv_zero, OrderedFieldFacts.mul_zero];
          exact OrderedFieldFacts.le_refl
-  | k + 1 => exact OrderedFieldFacts.le_of_lt (one_div_pos _ (nr_pos (k + 1) (Nat.succ_le_succ (Nat.zero_le k))))
+  | k + 1 => exact OrderedFieldFacts.le_of_lt (OrderedFieldFacts.one_div_pos (nr_pos (k + 1) (Nat.succ_le_succ (Nat.zero_le k))))
 
 theorem harm_anti : Antitone1 (harm (α := α)) := by
   intro i k hi hik
@@ -580,7 +579,7 @@ theorem csum_isq : ∀ n, csum (isq (α := α)) n = 2 - 2 * (1 / (2 : α) ^ n)
 theorem inverse_squares_bounded (n : Nat) : dsum (isq (α := α)) n ≤ 2 := by
   have h := dsum_le_csum (isq (α := α)) isq_anti n
   rw [csum_isq] at h
-  have := one_div_pos _ (pow2_pos (α := α) n)
+  have := OrderedFieldFacts.one_div_pos (pow2_pos (α := α) n)
   constructive_linarith
 
 end OrderedField
