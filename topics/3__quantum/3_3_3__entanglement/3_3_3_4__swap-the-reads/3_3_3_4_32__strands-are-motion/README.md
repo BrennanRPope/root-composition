@@ -49,7 +49,7 @@ Still, the clock net's rule is made of a pull, and *that there is one* goes in h
 
 3.3.3.4.31 asked whether the axioms give two strands in one cell a turn, and left these two untried. Here is what they say, on a clock made of strands.
 
-> **Axiom 3b gives some two strands a turn.** If the clock's pull isn't always nought, its motion changes at some tick. Its motion goes by the count, so it can go at two rates, and then there is a turn for some two. Neither the keeping nor what the neighbours see is needed for that.
+> **Axiom 3b gives some two strands a turn.** Take a clock made of strands whose step has its own zero and motion. If its pull isn't always nought, its motion changes at some tick. Its motion goes by the count, so it can go at two rates, and then there is a turn for some two. Neither the keeping nor what the neighbours see is needed for that.
 > (`some_two_strands_get_a_turn_when_pull_is_not_always_nought`)
 
 So a tick that turns each strand alone can't be the tick of such a clock. That each two get *the same* turn is more, and takes section 2.
