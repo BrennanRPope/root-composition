@@ -19,9 +19,6 @@ is up. -/
 #guard [[], [0], [1, 0], [0, 1]].map (walkSum walkCorner · 2) = [1, 1, 6, -1]
 #guard [[], [0], [1, 0]].map (walkSum walkCorner · 0) = [1, 0, 0]
 
-/-- The word's letters read as the digits of a number. -/
-private def digits (word : List Nat) : Nat := word.foldl (10 * · + ·) 0
-
 -- 3 before, between and after 1 and 2: 312 + 132 + 123.
 #guard insertedSum (fun word => (digits word : Int)) 3 [1, 2] = 567
 #guard insertedSum (fun word => (digits word : Int)) 3 [1] = 44
