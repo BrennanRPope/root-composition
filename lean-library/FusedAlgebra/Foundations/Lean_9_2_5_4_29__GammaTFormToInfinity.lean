@@ -44,7 +44,7 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 /-! ## Areas between height bounds times width -/
 
 /-- **The one-box setting of yield number curve area between lower and upper box sums** (page 9.2.5.4.27;
-    Brennan's move review, Dec 14, 2026: "Merge them"): one box, the floor height m and the ceiling height M.
+    in the move review of Dec 14, 2026): one box, the floor height m and the ceiling height M.
     Was: yield number curve area between height bounds times width.
 
     Layman's: if a curve stays between heights m and M on [a, b], its area is between m·(b − a) and M·(b − a).

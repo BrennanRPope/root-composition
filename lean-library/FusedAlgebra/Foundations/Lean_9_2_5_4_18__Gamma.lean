@@ -157,6 +157,7 @@ theorem pow_between {X t : α} (ht : 0 ≤ t) (htX : t ≤ X) : ∀ n : Nat, 0 �
 theorem pow_boundedBy {X : α} (n : Nat) : BoundedBy (fun t => t ^ n) 0 X (X ^ n) := fun t ht htX => by
   have := pow_between ht htX n; constructor <;> constructive_linarith
 
+/-- A power of a number that isn't negative isn't negative: 0 ≤ X gives 0 ≤ Xⁿ. -/
 theorem X_pow_nonneg {X : α} (hX : 0 ≤ X) (n : Nat) : 0 ≤ X ^ n := (pow_between hX (OrderedFieldFacts.le_refl) n).1
 
 /-- A slope bound for t^n on [0, X], built one factor at a time. -/

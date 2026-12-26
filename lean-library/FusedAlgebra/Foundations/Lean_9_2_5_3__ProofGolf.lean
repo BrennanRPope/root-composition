@@ -45,7 +45,7 @@ variable {R : Type} [CommSemiring R]
 /-- **yield link factor** (candidate): every link of a chain carries its stretch into the aggregate's stretch as a factor.
     The aggregate's stretch is the product of the links' stretches (`yield_slope_of_composition_equal_product_of_slopes_of_numbers`), so each link's
     stretch divides it: cut the chain just before and just after the link. On any dial, over any commutative semiring.
-    Not an RCL move: the move yield link factor was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.dvd_prod`. Was: `link_stretch_dvd_aggregate_stretch`. -/
+    Not an RCL move: the move yield link factor was dropped Dec 12, 2026 as a copy. Mathlib: `List.dvd_prod`. Was: `link_stretch_dvd_aggregate_stretch`. -/
 theorem link_slope_dvd_aggregate_slope (k : R) (l : List R) (a : R) (h : a ∈ l) :
     ∃ c, 1 + k * (chain k l).aggregate = (1 + k * a) * c := by
   obtain ⟨before, after, rfl⟩ := List.append_of_mem h
@@ -57,7 +57,7 @@ end Semiring
 /-- **wind** (candidate), as `not_dvd_of_dvd_succ`: wind the numbers onto a helix with m steps per turn, so the multiples
     of m line up on one seam. A number one step behind the seam (its successor is a multiple of m) is never on the
     seam itself, once a turn has at least 2 steps.
-    Not an RCL move: the move yield off seam was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Nat.ModEq`; the `omega` tactic. -/
+    Not an RCL move: the move yield off seam was dropped Dec 12, 2026 as a copy. Mathlib: `Nat.ModEq`; the `omega` tactic. -/
 theorem not_dvd_of_dvd_succ {m N : Nat} (hm : 2 ≤ m) (h : m ∣ N + 1) : ¬ m ∣ N := fun hN => by
   have := Nat.le_of_dvd (by decide) ((Nat.dvd_add_right hN).mp h); constructive_linarith
 
@@ -66,8 +66,8 @@ theorem not_dvd_of_dvd_succ {m N : Nat} (hm : 2 ≤ m) (h : m ∣ N + 1) : ¬ m 
 /-- **yield minimum witness** (candidate): if some natural number passes a test, a smallest one does; nothing below it passes.
     The well-ordering of the naturals, read forwards: try 0, 1, 2, … in turn; the first number that passes is the
     smallest. SQL reading: `SELECT MIN(n) WHERE P(n)`.
-    Brennan, Dec 11, 2026: "Build the least move". Dec 18, 2026: the test must be one that can be decided, so the
-    search runs without choice (Brennan, Dec 17: "I want everything in root composition to be constructive"); before,
+    Built Dec 11, 2026. Since Dec 18, 2026 the test must be one that can be decided, so the
+    search runs without choice (docs/CHOICE-FREE.md); before,
     it was proved by descent and contradiction for any test.
     Witness: hands back an object, for an example or a counterexample; see "What a witness is for" on page 9.2.5.
     Plain words: If some whole number passes a test you can check, there is a smallest one that does, and you get it back.
@@ -87,7 +87,7 @@ theorem yield_minimum_witness {P : Nat → Prop} [DecidablePred P] (h : ∃ n, P
   exact (search (n + 1)).elim id fun hnone => absurd hn (hnone n (Nat.lt_succ_self n))
 
 /-- **yield zero crossing witness** (was yield crossing, was bisect; renamed and rebuilt on yield minimum witness,
-    Dec 13, 2026, Brennan: "Keep it, renamed").
+    Dec 13, 2026).
     Plain words: if a curve, sampled step by step, starts at or below zero and ends above it, then somewhere it steps
     over zero, and the move hands back that step.
     Formal: for f : ℕ → ℚ with f 0 ≤ 0 < f n there is an i < n with f i ≤ 0 < f (i + 1) (the intermediate value theorem

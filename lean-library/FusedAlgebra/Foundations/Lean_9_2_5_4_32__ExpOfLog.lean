@@ -163,7 +163,7 @@ theorem area_const_equal {a b : 𝕜} (hab : a ≤ b) (c : 𝕜) :
     Formal: for fractions 0 < a ≤ b, (b − a)·b⁻¹ ≤ log b − log a ≤ (b − a)·a⁻¹, by area monotone in the curve against
     the flat curves 1/b and 1/a and the area log (page 9.2.5.4.31). Familiar names: 1 − 1/x ≤ log x ≤ x − 1 at
     x = b/a. Mathlib: `Real.one_sub_inv_le_log_of_pos`, `Real.log_le_sub_one_of_pos`.
-    Was: yield log rise between inner and outer boxes (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: yield log rise between inner and outer boxes (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
 theorem yield_log_rise_between_inner_and_outer_box_areas {a b : 𝕜} (ha : 0 < a) (hab : a ≤ b) :
     ofRat ((b - a) * b⁻¹) ≤ sub (log b (by constructive_linarith)) (log a ha) ∧
@@ -393,6 +393,7 @@ end Telescope
 /-! ## Closing in on y -/
 
 
+/-- If a is at most b plus every positive gap, however small, then a is at most b. -/
 theorem le_of_le_add_every {a b : 𝕜} (h : ∀ δ : 𝕜, 0 < δ → a ≤ b + δ) : a ≤ b := by
   apply OrderedFieldFacts.le_of_lt_imp_false; intro hc
   have := h ((a - b) / 2) (by constructive_linarith); constructive_linarith
@@ -502,7 +503,7 @@ theorem equal_inv_of_mul_equal_one {V : Bracket 𝕜} {B : 𝕜} (hB : B ≠ 0) 
     Formal: for a fraction t > 0, expOfNumber (log t) ≈ t. For y ≥ 1: (y + Δ)/(1 + Δ) ≤ e^(log y) ≤ (y − Δ)/(1 − Δ),
     Δ = (y − 1)/N, then N → ∞. For any t: t = (t + 1)/(1 + 1/t) with both at least 1, and log of a product is the sum
     of logs (page 9.2.5.4.31), so no case split. Familiar name: exp ∘ log = id. Mathlib: `Real.exp_log`.
-    Was: yield exp of log equal fraction (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: yield exp of log equal fraction (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
 theorem yield_exp_of_log_of_fraction_equal_same_fraction {t : 𝕜} (ht : 0 < t) : expOfNumber (log t ht) ≈ ofRat t := by
   have hti : 0 ≤ t⁻¹ := yield_inverse_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound ht)

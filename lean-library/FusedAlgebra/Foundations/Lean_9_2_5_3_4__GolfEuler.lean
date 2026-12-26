@@ -30,10 +30,10 @@ theorem mem_units {n x : Nat} : x ∈ units n ↔ x < n ∧ Nat.gcd x n = 1 := b
   exact ⟨fun ⟨h1, h2⟩ => ⟨h1, Nat.eq_of_beq_eq_true h2⟩, fun ⟨h1, h2⟩ => ⟨h1, by rw [h2]; rfl⟩⟩
 
 /-- **yield fills** (candidate): a list with no repeats that lies inside another list with no repeats, and is at least
-    as long, is a reshuffle of it. Built on **yield fits** (Brennan, Dec 11: single responsibility): a missing place
+    as long, is a reshuffle of it. Built on **yield fits** (so that each move has a single responsibility): a missing place
     would leave l inside m with one place taken out, and fits says that is too short. On the turn: a walk that never lands twice, staying inside a set of places as
     many as its steps, lands on every place.
-    Not an RCL move: the move yield fills was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Finset.eq_of_subset_of_card_le`. -/
+    Not an RCL move: the move yield fills was dropped Dec 12, 2026 as a copy. Mathlib: `Finset.eq_of_subset_of_card_le`. -/
 theorem perm_of_nodup_subset_of_length_le {l m : List Nat} (hl : l.Nodup) (_hm : m.Nodup) (hsub : l ⊆ m) (hlen : m.length ≤ l.length) :
     l.Perm m :=
   Pigeonhole.perm_of_subset_of_length_le hl hsub hlen

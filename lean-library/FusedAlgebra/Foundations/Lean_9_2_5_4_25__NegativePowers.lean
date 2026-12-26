@@ -24,18 +24,21 @@ section MaxFacts
 variable {α : Type} [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [DecidableLE α]
 attribute [local instance] maxOfLe
 
+/-- The first of two numbers is at most the larger one. -/
 theorem le_max_left (a b : α) : a ≤ max a b := by
   show a ≤ (if a ≤ b then b else a)
   by_cases h : a ≤ b
   · rw [ite_eq_left_iff.mpr (fun hn => absurd h hn)]; exact h
   · rw [ite_eq_right_iff.mpr (fun hy => absurd hy h)]; exact le_refl
 
+/-- The second of two numbers is at most the larger one. -/
 theorem le_max_right (a b : α) : b ≤ max a b := by
   show b ≤ (if a ≤ b then b else a)
   by_cases h : a ≤ b
   · rw [ite_eq_left_iff.mpr (fun hn => absurd h hn)]; exact le_refl
   · rw [ite_eq_right_iff.mpr (fun hy => absurd hy h)]; exact le_of_lt (lt_of_not_le h)
 
+/-- The larger of two numbers is at most c when both are. -/
 theorem max_le {a b c : α} (ha : a ≤ c) (hb : b ≤ c) : max a b ≤ c := by
   show (if a ≤ b then b else a) ≤ c
   by_cases h : a ≤ b

@@ -125,7 +125,7 @@ theorem face_ignores_own_zero (u01 u12 v02 z0 z1 z2 w0 w1 w2 : R)
 
 /-! ## B. Whole turns -/
 
--- `pow_add'` and `one_pow'`: the shared `OrderedFieldFacts.pow_add` and the base page's `CircleOp.one_pow'`, one
+-- `pow_add'` and `one_pow'`: the shared `OrderedFieldFacts.pow_add` and `OrderedFieldFacts.one_pow`, one
 -- proof per fact.
 
 -- `pow_mul'`: same statement as `Dynamics.pow_mul_R`, kept there (one proof per fact, Dec 17, 2026).

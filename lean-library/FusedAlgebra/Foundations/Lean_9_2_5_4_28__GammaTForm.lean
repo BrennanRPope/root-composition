@@ -438,7 +438,7 @@ theorem area_le_scaled_pullback_ceiling (N m : Nat) :
   exact ceiling_piece Q r0 f0 hpow
 
 /-- **The rising-falling, power-map setting of yield equal area by substitution** (the move is on page 9.2.5.4.36;
-    merged Brennan, Dec 14, 2026: "As long as they're maintaining their single responsibility", "Just having different parameters"). The map is g(u) = u^q and the height is any rising part times a falling part.
+    merged Dec 14, 2026). The map is g(u) = u^q and the height is any rising part times a falling part.
     Was: the move yield equal area by power substitution (move review round 2, Dec 14, 2026: "Generalize it", from the
     Γ-only version to any curve).
 

@@ -63,7 +63,7 @@ variable {R : Type} [CommSemiring R]
 /-- Lines compose by `∘`: do `g` first, then `f`. -/
 scoped infixr:90 " ⊚ " => Aff.comp
 
-/-- **view as affine map** (was lift; renamed Dec 13, 2026, Brennan: "Use view as affine map").
+/-- **view as affine map** (was lift; renamed Dec 13, 2026).
     Plain words: look at a number as a straight line instead, the line that composing with that number draws. Nothing is
     lost, because the line still holds the number as its intercept, so composing numbers becomes composing lines.
     Formal: on dial k, a ↦ the affine map y = (1 + k·a)·x + a; slope 1 + k·a, intercept a. It is injective on every dial,
@@ -76,25 +76,21 @@ def view_as_affine_map (k a : R) : Aff R := lawMap k a
 /-! ## 2. The moves -/
 
 /-- A line viewed from a number keeps the number as its intercept, on every dial, dial 0 included. A plain lemma, not a
-    move: read was dropped as a move on Dec 13, 2026 (Brennan: "This one seems the same as a simple evaluate"; "Drop
-    read"); the intercept is the line evaluated at 0. -/
+    move: read was dropped as a move on Dec 13, 2026, as the same thing as evaluating; the intercept is the line evaluated at 0. -/
 theorem view_as_affine_map_intercept (k a : R) : (view_as_affine_map k a).b = a := rfl
 
 /-- The slope (the `Aff.slope` field, was stretch) of a number viewed as an affine map is the classic lift 1 + k·a.
-    A plain lemma about the field, not a move: it became a field on Dec 14, 2026 (Brennan: "Make it a field") and was
-    renamed slope in the naming pass the same day ("All of them"). -/
+    A plain lemma about the field, not a move: it became a field on Dec 14, 2026, and was renamed slope in the naming pass the same day. -/
 theorem slope_view_as_affine_map (k a : R) : (view_as_affine_map k a).slope = 1 + k * a := rfl
 
 /-- **compose**: composing elements is composing their lines.
     Composing every value with one fixed value c on the right, v ↦ v ∘ₖ c, is a right translation: axiom 6's turn
-    at a cell (was the move turn, with `view_as_affine_map_turn` this fact and `turn_turn` the regroup, dropped in Brennan's
-    move review, Dec 14, 2026: "Drop turn").
+    at a cell (was the move turn, with `view_as_affine_map_turn` this fact and `turn_turn` the regroup, dropped in the move review, Dec 14, 2026).
 Mathlib: `AffineMap`; composition is the `Monoid` on `P →ᵃ[k] P`; right translation is `(· * c)` on `Weighted k`. -/
 theorem view_as_affine_map_compose (k a b : R) : view_as_affine_map k (circK k a b) = view_as_affine_map k a ⊚ view_as_affine_map k b :=
   (lawMap_comp_circK k a b).symm
 
-/-- **yield slope of composition equal product of slopes** (merges stretch_comp and stretch_compose, Brennan's
-    move review, Dec 14, 2026: "Merge them").
+/-- **yield slope of composition equal product of slopes** (merges stretch_comp and stretch_compose, in the move review of Dec 14, 2026).
     Plain words: Compose two lines and the steepness of the result is the product of their steepnesses.
     Formal: (f ⊚ g).slope = f.slope · g.slope, for lines f, g (it reads the `Aff.slope` field).
     Settings: lines (this form, was `stretch_comp`); numbers, 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b)
@@ -124,7 +120,7 @@ theorem view_as_affine_map_zero (k : R) : view_as_affine_map k 0 = Aff.id := law
 theorem yield_commutator_equal_translation_by_cross_product_same_dial (k a b : R) : view_as_affine_map k a ⊚ view_as_affine_map k b = view_as_affine_map k b ⊚ view_as_affine_map k a := lawMap_comm k a b
 
 /-- **swap** in the middle of four (regroup, swap, regroup).
-    Not an RCL move: the move swap_middle was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `mul_mul_mul_comm`. -/
+    Not an RCL move: the move swap_middle was dropped Dec 12, 2026 as a copy. Mathlib: `mul_mul_mul_comm`. -/
 theorem swap_middle (k a b c d : R) :
     (view_as_affine_map k a ⊚ view_as_affine_map k b) ⊚ (view_as_affine_map k c ⊚ view_as_affine_map k d) = (view_as_affine_map k a ⊚ view_as_affine_map k c) ⊚ (view_as_affine_map k b ⊚ view_as_affine_map k d) := by
   rw [SlopeIntercept.Aff.comp_assoc, ← SlopeIntercept.Aff.comp_assoc (view_as_affine_map k b), yield_commutator_equal_translation_by_cross_product_same_dial k b c, SlopeIntercept.Aff.comp_assoc, ← SlopeIntercept.Aff.comp_assoc]
@@ -133,7 +129,7 @@ theorem swap_middle (k a b c d : R) :
     Plain words: Two numbers are equal when their lines are equal, so you can prove equality with lines instead.
     Formal: view_as_affine_map k a = view_as_affine_map k b → a = b, on every dial (k = 0 included).
 Mathlib: `Function.Injective.eq_iff` (ours: the lift is injective on every dial).
-    Was: by_lift (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: by_lift (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Standard terms: faithful representation (algebra; Mathlib `AffineMap.ext` for the maps themselves); comparing by canonical form (computer science).
     Was: yield equal numbers by equal lines (naming pass, Dec 14, 2026: "All of them").
 -/
@@ -144,12 +140,12 @@ theorem yield_equal_numbers_by_equal_affine_maps {k a b : R} (h : view_as_affine
 theorem compose_intercept (f g : Aff R) : (f ⊚ g).b = f.apply g.b := rfl
 
 /-- **apply**: a ∘ b is a's line evaluated at b (the ruled picture of page 0.2.3), as lift, compose, read.
-    Not an RCL move: the move apply was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: function application; `AffineMap` coercion. -/
+    Not an RCL move: the move apply was dropped Dec 12, 2026 as a copy. Mathlib: function application; `AffineMap` coercion. -/
 theorem compose_apply (k a b : R) : circK k a b = (view_as_affine_map k a).apply b := by
   rw [← view_as_affine_map_intercept k (circK k a b), view_as_affine_map_compose, compose_intercept, view_as_affine_map_intercept]
 
 /-- **yield composition with absorbing element equal absorbing element** (merges absorb and yield wall fixed,
-    Brennan's move review, Dec 14, 2026: "Merge them").
+    in the move review of Dec 14, 2026).
     Plain words: The wall element, the one whose line is flat, swallows anything it is composed with, from either side.
     Formal: if (view_as_affine_map k w).slope = 0, i.e. 1 + k·w = 0, then circK k w b = w and circK k b w = w for every b.
     Settings: absorb is the first part (the wall on the left: a flat line sends everything to its intercept);
@@ -179,7 +175,7 @@ theorem yield_composition_with_absorbing_element_equal_absorbing_element {k w : 
 /-! ### squash: undoing -/
 
 /-- **squash**: a' undoes a exactly when their lines compose to y = x.
-    Not an RCL move: the move is undo was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `mul_eq_one_iff`. -/
+    Not an RCL move: the move is undo was dropped Dec 12, 2026 as a copy. Mathlib: `mul_eq_one_iff`. -/
 theorem circK_eq_zero_iff_view_as_affine_map_comp_eq_id (k a a' : R) : circK k a a' = 0 ↔ view_as_affine_map k a ⊚ view_as_affine_map k a' = Aff.id := by
   constructor
   · intro h; rw [← view_as_affine_map_compose, h, view_as_affine_map_zero]
@@ -198,7 +194,7 @@ def Aff.iter (f : Aff R) : Nat → Aff R
     Plain words: Composing a number with itself n times is the same as applying its line n times.
     Formal: view_as_affine_map k (wpow k a n) = Aff.iter (view_as_affine_map k a) n.
 Mathlib: `Monoid.npow` on `Weighted k`; `Function.iterate`.
-    Was: climb (view_as_affine_map_climb) (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: climb (view_as_affine_map_climb) (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Standard terms: iterate of a map (mathematics; Mathlib `Nat.iterate`, `f^[n]`, monoid `pow`); repeated application, a fold (computer science); repeated transform (graphics); linear recurrence, compound growth (engineering, finance).
     Was: yield line of composition power equal iterated line (naming pass, Dec 14, 2026: "All of them").
 -/
@@ -216,7 +212,7 @@ theorem iter_add (f : Aff R) (m n : Nat) : Aff.iter f (m + n) = Aff.iter f m ⊚
 -- `flatten` (climbs add: m copies, then n more, is m + n copies): same statement as `Moves.wpow_add_copies`, kept there (one proof per fact, Dec 25, 2026).
 
 /-- A climb's slope is the slope to the n-th power (the classic `slope_of_circK_power_equal_power_of_slope`, as climb then stretch).
-    Not an RCL move: the move stretch_climb was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_pow`. Was: `stretch_climb`. -/
+    Not an RCL move: the move stretch_climb was dropped Dec 12, 2026 as a copy. Mathlib: `map_pow`. Was: `stretch_climb`. -/
 theorem slope_of_iterated_affine_map (k a : R) (n : Nat) : (Aff.iter (view_as_affine_map k a) n).slope = (1 + k * a) ^ n := by
   induction n with
   | zero => exact (Semiring.pow_zero _).symm
@@ -232,7 +228,7 @@ theorem slope_of_iterated_affine_map (k a : R) (n : Nat) : (Aff.iter (view_as_af
   how far composing is from adding, which is k itself, not a missing move. -/
 
 /-- **shrink**: the line that undoes a has the reciprocal slope: (1 + k·a)(1 + k·a') = 1.
-    Not an RCL move: the move shrink was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_inv`, `Units.mul_inv`. -/
+    Not an RCL move: the move shrink was dropped Dec 12, 2026 as a copy. Mathlib: `map_inv`, `Units.mul_inv`. -/
 theorem shrink_undo {k a a' : R} (h : circK k a a' = 0) : (view_as_affine_map k a).slope * (view_as_affine_map k a').slope = 1 := by
   rw [slope_view_as_affine_map, slope_view_as_affine_map, ← CircleOp.slope_of_circK_equal_product_of_slopes, h, Semiring.mul_zero, Semiring.add_zero]
 
@@ -269,7 +265,7 @@ variable {K : Type} [Field K]
 
 /-- **solve**: a tilted line (slope ≠ 0) reaches every value c, at x = (c − intercept)/slope. The line's one
     piece of field arithmetic, done once.
-    Not an RCL move: the move solve was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `eq_div_iff`; `AffineEquiv`. -/
+    Not an RCL move: the move solve was dropped Dec 12, 2026 as a copy. Mathlib: `eq_div_iff`; `AffineEquiv`. -/
 theorem solve (f : Aff K) (c : K) (h : f.slope ≠ 0) : f.apply ((c - f.b) / f.slope) = c := by
   show f.slope * ((c - f.b) / f.slope) + f.b = c
   rw [OrderedFieldFacts.mul_comm f.slope, OrderedFieldFacts.div_mul_cancel h]; constructive_ring
@@ -289,11 +285,11 @@ end Field
     Plain words: Push "view as affine map" through a whole chain at once: every number becomes its line, every composition becomes composing lines, every slope multiplies.
     Formal: a tactic: `simp only [view_as_affine_map_compose, yield_slope_of_composition_equal_product_of_slopes]`, with optional extra rewrite rules `view_as_composed_affine_maps [r₁, …]`.
     Example: `view_as_composed_affine_maps` closes `view_as_affine_map k (circK k a b) = view_as_affine_map k a ⊚ view_as_affine_map k b`.
-    Settings: plain (this form); slopes, `view_as_composed_affine_maps slopes` (merged from by_slopes, Brennan's move
-    review, Dec 14, 2026), which first reads each 1 + k·a as the slope `(view_as_affine_map k a).slope`, so a statement
+    Settings: plain (this form); slopes, `view_as_composed_affine_maps slopes` (merged from by_slopes, in the move
+    review of Dec 14, 2026), which first reads each 1 + k·a as the slope `(view_as_affine_map k a).slope`, so a statement
     about slopes becomes one about products of slopes: `view_as_composed_affine_maps slopes` closes
     1 + k·(a ∘ₖ b) = (1 + k·a)·(1 + k·b). Familiar name: the weighted lift as a monoid map, pushed through a chain.
-    Was: carry (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it),
+    Was: carry (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it),
     and by_slopes for the slopes setting.
     Standard terms: composition of affine maps (mathematics; Mathlib `AffineMap.comp`); transform composition, matrix multiply (graphics, Three.js `Matrix4.multiply`); function composition (computer science).
     Was: view as composed lines (naming pass, Dec 14, 2026: "All of them").
@@ -343,7 +339,7 @@ end NormalFormField
 /-- **view_as_composition_normal_form**: rewrite a goal into the one written form (the `moves_norm` set), and nothing else.
     Plain words: Rewrite a goal into the one standard written form, and do nothing else.
     Formal: a tactic: `simp only [moves_norm]`, the simp set of the one written form.
-    Was: moves_normalize (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: moves_normalize (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Standard terms: normal form, canonical form (term rewriting, computer science; Mathlib tactics `ring_nf`, `abel`).
     Was: view as canonical composition form (naming pass, Dec 14, 2026: "All of them").
 -/

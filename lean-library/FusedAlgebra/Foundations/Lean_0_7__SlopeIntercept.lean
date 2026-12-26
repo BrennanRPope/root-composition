@@ -36,7 +36,7 @@ structure Aff (R : Type) where
       Plain words: A line's steepness: how much it multiplies what you feed it.
       Formal: for f : Aff R, the line y = f.slope·x + f.b; on dial k, `(view_as_affine_map k a).slope = 1 + k·a`, and
       composing lines multiplies slopes (`yield_slope_of_composition_equal_product_of_slopes`). A field, not a move
-      (Brennan, Dec 14, 2026: "Make it a field").
+      (since Dec 14, 2026).
       Standard terms: slope (mathematics, y = mx + b); the linear part of an affine map (Mathlib `AffineMap.linear`);
       scale (graphics, Three.js `scale`); gain (signal processing and control); multiplier (dynamics).
       Was: stretch (renamed in the naming pass, Dec 14, 2026: "All of them"). -/
@@ -66,13 +66,16 @@ theorem Aff.apply_comp (f g : Aff R) (x : R) :
     (Aff.comp f g).apply x = f.apply (g.apply x) := by
   unfold Aff.comp Aff.apply; dsimp only; constructive_ring
 
+/-- Composing affine maps can be grouped either way: (f ∘ g) ∘ h = f ∘ (g ∘ h). -/
 theorem Aff.comp_assoc (f g h : Aff R) :
     Aff.comp (Aff.comp f g) h = Aff.comp f (Aff.comp g h) := by
   unfold Aff.comp; apply Aff.ext' <;> simp only <;> constructive_ring
 
+/-- Composing with the identity map on the left changes nothing. -/
 theorem Aff.id_comp (f : Aff R) : Aff.comp Aff.id f = f := by
   unfold Aff.comp Aff.id; apply Aff.ext' <;> simp only <;> constructive_ring
 
+/-- Composing with the identity map on the right changes nothing. -/
 theorem Aff.comp_id (f : Aff R) : Aff.comp f Aff.id = f := by
   unfold Aff.comp Aff.id; apply Aff.ext' <;> simp only <;> constructive_ring
 

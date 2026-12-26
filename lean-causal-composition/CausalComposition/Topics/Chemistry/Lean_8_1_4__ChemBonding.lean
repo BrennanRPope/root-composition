@@ -56,7 +56,7 @@ theorem split_asymmetry (α β S : Moves.Fraction) :
     (α - β) - α * (1 - S) = α * S - β ∧ α * (1 + S) - (α + β) = α * S - β := by
   constructor <;> constructive_ring
 
--- `one_pow_rat` (1ⁿ = 1 over Moves.Fraction (core has no lemma by this name)): same statement as `Moves.Limits.GammaTFormToInfinity.one_pow_rat`, kept there (one proof per fact, Dec 17, 2026).
+-- `one_pow_rat` (1ⁿ = 1 over Moves.Fraction (core has no lemma by this name)): same statement as `OrderedFieldFacts.one_pow`, kept there (one proof per fact, Dec 17, 2026).
 
 -- `sq_nonneg_rat` (Squares are nonnegative over Moves.Fraction): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 

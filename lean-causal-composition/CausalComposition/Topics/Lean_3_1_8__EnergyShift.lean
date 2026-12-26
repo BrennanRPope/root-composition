@@ -25,8 +25,11 @@ open Lean.Grind
 
 variable {R : Type} [Ring R]
 
+/-- If −(a + a) = −(b + b), then twice the difference a − b is zero. -/
 theorem dbl_sub (a b : R) (h : -(a + a) = -(b + b)) : (a - b) + (a - b) = 0 := by constructive_arith
+/-- Two numbers whose difference is zero are equal. -/
 theorem eq_of_sub (a b : R) (h : a - b = 0) : a = b := by constructive_arith
+/-- Adding in either order gives the same number: a + b = b + a. -/
 theorem add_comm' (a b : R) : a + b = b + a := by constructive_arith
 
 /-- The c-expansion of (B + cJ)² = −(H + c)² is its three coefficient equations.
