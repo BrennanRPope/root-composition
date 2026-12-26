@@ -4,6 +4,7 @@
 # tools/checks_framework.txt fail. Only checks that work as unit tests of the
 # framework run here. The research checks run in research-checks.yml and the
 # slow numeric runs in slow-checks.yml, both started by hand. It never tags, releases or touches VERSION.
+# On main it ends by asking auto-merge.yml to look for the next approved pull request.
 name: CI
 
 on:
@@ -145,3 +146,18 @@ jobs:
   mathlib:
     name: Mathlib version (lean-library-mathlib)
     uses: ./.github/workflows/mathlib-build.yml
+
+  next-merge:
+    name: Look for the next approved pull request
+    # GitHub reports the end of these checks to auto-merge.yml when a person or a push started them, but not when auto-merge.yml
+    # did, after a merge. So this asks it to look. What goes in is still decided there. If a check above failed, it doesn't ask.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: [lean, checks, mathlib]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write        # start auto-merge.yml, and nothing else
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/workflows/auto-merge.yml/dispatches" -X POST -f ref=main
