@@ -21,7 +21,7 @@ open Moves.ConstructiveRing
 #guard Mon.atom 0 = [1]
 #guard Mon.atom 2 = [0, 0, 1]
 
--- The order: exponent by exponent, and a shorter list comes first.
+-- The order: exponent by exponent, and where one list runs out first, it comes first.
 #guard Mon.cmp [1, 2] [1, 3] = .lt
 #guard Mon.cmp [1, 3] [1, 2] = .gt
 #guard Mon.cmp [2] [1, 5] = .gt
@@ -176,6 +176,8 @@ private def thirdLetter : RExpr := .atom 2
 #guard (SExpr.add (.atom 0) (.atom 0)).check (.mul (.num 2) (.atom 0))
 #guard ¬ (SExpr.add (.atom 0) (.atom 0)).check (.atom 0)
 #guard ¬ (SExpr.atom 0).check (.add (.atom 0) (.atom 0))
+#guard ¬ (SExpr.atom 0).check (.atom 1)
+#guard (SExpr.mul (.num 0) (.atom 0)).check (.num 0)
 #guard (SExpr.mul (.atom 0) (.atom 1)).check (.mul (.atom 1) (.atom 0))
 
 #guard (SExpr.atom 1).denote (α := Nat) valueOfLetter = 3
@@ -237,6 +239,7 @@ private def thirdLetter : RExpr := .atom 2
   (.add (.add (.mul (.atom 0) (.atom 0)) (.mul (.num 2) (.mul (.atom 0) (.atom 1)))) (.mul (.atom 1) (.atom 1)))
 #guard ¬ (NExpr.atom 0).check (.neg (.atom 0))
 #guard ¬ (NExpr.num 0).check (.atom 0)
+#guard (NExpr.sub (.atom 0) (.atom 0)).check (.num 0)
 
 /-! ### What words mean
 
