@@ -29,7 +29,7 @@
   "modules": "Rungs, FractionalRungs, RungShape, ZoomDial",
   "verdict": "self",
   "candidate": "C6",
-  "reason": "ZoomDial is the r dial itself (Moran's wall, words_weigh, mul_pow); the rung and height-flow laws in this group meet r only as the clock of the flow, which is the d dial in disguise for rho (newton-g P8, Q1)"
+  "reason": "ZoomDial is the r dial itself (Moran's wall, words_weigh) with OrderedFieldFacts.mul_pow; the rung and height-flow laws in this group meet r only as the clock of the flow, which is the d dial in disguise for rho (newton-g P8, Q1)"
  },
  {
   "n": 5,

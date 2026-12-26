@@ -1,15 +1,7 @@
 # Theorems that say what an earlier one already says, kept from before the check for them (Dec 25, 2026; docs/LINTERS.md).
 # One name a line. This list only shrinks: drop the theorem, cite the earlier fact in its place, and take its line out here.
 # What each one repeats is in build/repeated-facts.tsv after a build.
-Behaviour.dial_split
-Behaviour.dial_steps
-Evolution.from_the_wall
-Evolution.generations_add
-Evolution.mult_null
-Evolution.three_mutations
-Metabolism.circK_comm'
 NeuroScience.div_mul_cancel'
-OrderNeverShows.none_counted
 SpeedRuler.turns_chain
 _private.CausalComposition.Topics.Lean_3_3_3_4_14__OnlyTheRecordCounts.0.OnlyTheRecordCounts.square_positive
 _private.CausalComposition.Topics.Lean_4_4_20__GrownHelix.0.GrownHelix.zero_circK

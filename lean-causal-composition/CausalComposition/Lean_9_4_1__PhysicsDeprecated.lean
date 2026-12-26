@@ -218,7 +218,7 @@ deprecated_alias CellBiology.ci_is_wAdd := CellBiology.ci_is_circK
 
 -- CausalComposition.Topics.Biology.Lean_8_2_2__Metabolism
 deprecated_alias Metabolism.bisub_is_wAdd := Metabolism.bisub_is_circK
-deprecated_alias Metabolism.wAdd_comm' := Metabolism.circK_comm'
+deprecated_alias Metabolism.wAdd_comm' := CircleOp.circK_comm
 
 -- CausalComposition.Topics.Biology.Lean_8_2_1__MolecularBiology
 deprecated_alias MolecularBiology.bind2_is_wAdd := MolecularBiology.bind2_is_circK
