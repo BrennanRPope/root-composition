@@ -15,8 +15,8 @@ def check(name, ok, words):
 gaps = np.arange(-179, 180); share = F(1, 4); s = float(share); sine = np.sin(2 * np.pi * gaps / N)
 
 # W1: the average of the marks is a straight line in the gap
-marks = [share * 1 * int(g) + (1 - share) * 0 * int(g) for g in gaps]
-check("W1 marks averaged give a straight line", all(m == share * int(g) for m, g in zip(marks, gaps)) and not near(np.array(marks, float), s * sine * N / (2 * np.pi)), "one history in four pulls by the whole gap: the average mark moves by a quarter of the gap, at every gap, and not by its sine")
+coin = [0, 0, 0, 1]; marks = [F(sum(100 + pull * int(g) for pull in coin), len(coin)) - 100 for g in gaps]
+check("W1 marks averaged give a straight line", len({b - a for a, b in zip(marks, marks[1:])}) == 1 and not near(np.array(marks, float), s * sine * N / (2 * np.pi)), "one history in four pulls by the whole gap: the average mark moves by a quarter of the gap, at every gap, and not by its sine")
 
 # W2: many dials that all pull by the same whole number
 spread_here, spread_there = rng.integers(-40, 41, 300), rng.integers(-40, 41, 300); ok = True
@@ -45,11 +45,15 @@ for stay in range(5):
             for v in face:
                 m = [stay * u[i] + go * v[i] for i in (0, 1)]
                 ok &= 25 * (stay + go) ** 2 - m[0] ** 2 - m[1] ** 2 == stay * go * sum((u[i] - v[i]) ** 2 for i in (0, 1)) == stay * go * 2 * (25 - u[0] * v[0] - u[1] * v[1])
-check("W5 the length lost is the link cost", ok, "whole numbers, 25 pairs of shares, 144 pairs of hands: the square lost is stay times go times the link's cost, twice one minus the cosine")
+check("W5 the length lost is the link cost", ok, "whole numbers, 25 pairs of shares, 144 pairs of hands: the square lost is twice stay times go times the link's cost, one minus the cosine")
 
-# W6: gentler pulls don't help
-rates = [[2 * w * (1 - w) * (1 - np.cos(a)) / (w * np.sin(a)) / (1 - w) for w in (.5, .1, .001)] for a in (.1, .5, 1., 2.)]
-check("W6 a gentler pull loses as much for each turn", all(near(r, 2 * np.tan(a / 2)) for r, a in zip(rates, (.1, .5, 1., 2.))), "square lost for each bit turned is (1 - share) times twice the tangent of half the gap: small only where the gap is small, and there the sine is the straight line")
+# W6: height, not turn; and one tick's loss, worked out from the arrows
+angles, shares = np.radians([10, 75, 90, 150]), (.5, .25, .01)
+sums = {(w, i): np.mean(np.r_[np.ones(round(100 * (1 - w))), np.full(round(100 * w), np.exp(1j * a))]) for w in shares for i, a in enumerate(angles)}
+turn = {key: float(np.degrees(np.angle(z))) for key, z in sums.items()}; net_turn = {(w, i): float(np.degrees(w * np.sin(a))) for w in shares for i, a in enumerate(angles)}
+lost = all(near((1 - abs(sums[w, i]) ** 2) / sums[w, i].imag, (1 - w) * 2 * np.tan(a / 2)) for w in shares for i, a in enumerate(angles))
+check("W6 the sum's turn is the net's only for a small share", lost and abs(turn[.5, 2] - 45) < 1e-9 and turn[.5, 2] - net_turn[.5, 2] > 15 and all(abs(turn[.01, i] / net_turn[.01, i] - 1) < .02 for i in range(4)),
+      f"a hundred hands, half of them pulled by a quarter turn: the sum turns {turn[.5, 2]:.1f} degrees and the clock net's hand {net_turn[.5, 2]:.1f}; a quarter pulled by 75 degrees: {turn[.25, 1]:.1f} and {net_turn[.25, 1]:.1f}; one in a hundred: within two in a hundred of each other. For each bit sideways the square lost is (1 - share) times twice the tangent of half the gap")
 
 # W7: tick after tick. One coin for each link, so both ends are pulled alike
 def crowd(marks, share, ticks, histories=20000):
@@ -70,8 +74,8 @@ def net(marks, share, ticks):
 start = np.array([0, 20, 35, 40, 35, 20, 0, -20, -35, -40, -35, -20]); T = 12
 many, held = crowd(start, .1, T), net(start, .1, T); size = np.abs(many).mean(1); apart = np.degrees(np.abs(np.angle(many * held.conj())))
 check("W7 tick after tick the crowd fades", size[1] > .98 and size[-1] < .5 and apart[1].max() < 1.5, f"twelve clocks, one link in ten pulling, 20000 histories: after one tick the average is within {apart[1].max():.1f} degrees of the clock net and {size[1]:.2f} long, after {T} ticks it is {size[-1]:.2f} long")
-data["size of the average, tick by tick"] = [round(float(x), 4) for x in size]
 assert near(np.abs(held), 1)
+data["size of the average, tick by tick"] = [round(float(x), 4) for x in size]
 
 # W8: the average doesn't say what comes next
 coast = lambda pairs: sum(arrow(2 * now - before) for before, now in pairs) / 2
@@ -86,6 +90,15 @@ for _ in range(300):
     along = [k * k * a[j] + m * m * a[(j + 1) % 8] for j in range(8)]; across = [k * m * (a[j] - a[j - 1]) for j in range(8)]
     ok &= all(q * (k * k * a[j] ** 2 + m * m * a[(j + 1) % 8] ** 2) - along[j] ** 2 == across[(j + 1) % 8] ** 2 for j in range(8)) and sum(x * x for x in along + across) == q * q * sum(x * x for x in a)
 check("W9 a strand keeps what the crowd loses", ok, "300 rings of eight: a strand's tick mixes a cell with the next in shares k*k and m*m, and the square that mix loses stands in the across part, to the last whole number")
+
+# W10: gentler pulls over more ticks. A quarter of the share and twice the ticks turn the clock net's hands about as far
+def turned(z): return np.degrees(np.angle(z * arrow(start).conj()))
+gentler = []
+for w, ticks in ((.4, 3), (.1, 6), (.025, 12), (.00625, 24)):
+    m, h = crowd(start, w, ticks)[-1], net(start, w, ticks)[-1]
+    gentler.append((float(np.abs(turned(h)).mean()), float((np.sign(turned(h)) * turned(m)).mean()), float(np.abs(m).mean())))
+check("W10 gentler pulls over more ticks follow worse", all(11 < g[0] < 15 and g[2] < .95 for g in gentler) and all(a[1] > b[1] for a, b in zip(gentler, gentler[1:])) and gentler[0][1] > 13 and gentler[-1][1] < 2,
+      "same ring, shares .4, .1, .025 and .00625 over 3, 6, 12 and 24 ticks: the net's hands turn " + ", ".join(f"{g[0]:.0f}" for g in gentler) + " degrees, the average hands " + ", ".join(f"{g[1]:.1f}" for g in gentler) + " the same way, and are " + ", ".join(f"{g[2]:.2f}" for g in gentler) + " long")
 
 if __name__ == "__main__":
     json.dump({"passes": sum(results.values()), "checks": results, **data}, open(os.path.join(here, "results.json"), "w"), indent=1)

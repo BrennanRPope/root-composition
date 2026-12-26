@@ -33,8 +33,12 @@ def parts (u : Bool → Int) : List Int := [u false, u true]
 -- A clock that went from (5, 0) to (0, 5), a quarter turn, goes on to (−5, 0), grown by 25.
 #guard parts (goesOn (arrowOf 5 0) (arrowOf 0 5)) = [-125, 0]
 
--- The main result's conditions can be met: a clock at rest at (5, 0), a neighbour at (3, 4), three histories in four not pulled.
-example := mix_of_pulled_and_coasting_hand_turns_by_sine_and_loses_link_cost (before := arrowOf 5 0) (now := arrowOf 5 0) (beside := arrowOf 3 4) (size := 25) (by decide) (by decide) 3 1
+-- The cost result's conditions can be met: a clock at rest at (5, 0), a neighbour at (3, 4), three histories in four not pulled.
+example := square_lost_by_mix_of_coasting_and_pulled_hand_equal_link_cost (now := arrowOf 5 0) (beside := arrowOf 3 4) (size := 25) (by decide) (by decide) (goesOn (arrowOf 5 0) (arrowOf 5 0)) 3 1
+
+-- A half share and a gap of a quarter turn: the sum of (25, 0) and (0, 25) stands as high as it is wide. So it has turned half a quarter turn, while its height is half the sine: 25 out of two hands of 25.
+#guard parts (fun part => 1 * (25 * arrowOf 1 0 part) + 1 * turned (arrowOf 1 0) (gapArrow (arrowOf 5 0) (arrowOf 0 5)) part) = [25, 25]
+#guard sideways (arrowOf 1 0) (arrowOf 25 25) = 25
 
 -- Marks: before 1, now 3, a neighbour at 7. It goes on to 5; pulled by one gap it reaches 9, by two 13.
 #guard ([0, 1, 2] : List Int).map (fun pull => wholeTick pull fun | .before => 1 | .now => 3 | .beside _ => 7) = [5, 9, 13]

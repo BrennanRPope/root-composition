@@ -1,15 +1,16 @@
 {
- "passes": 9,
+ "passes": 10,
  "checks": {
   "W1 marks averaged give a straight line": true,
   "W2 one whole number for all gives no sine": true,
   "W3 a share that pulls gives the sine": true,
   "W4 other whole numbers have to balance": true,
   "W5 the length lost is the link cost": true,
-  "W6 a gentler pull loses as much for each turn": true,
+  "W6 the sum's turn is the net's only for a small share": true,
   "W7 tick after tick the crowd fades": true,
   "W8 the average doesn't say what comes next": true,
-  "W9 a strand keeps what the crowd loses": true
+  "W9 a strand keeps what the crowd loses": true,
+  "W10 gentler pulls over more ticks follow worse": true
  },
  "size of the average, tick by tick": [
   1.0,
