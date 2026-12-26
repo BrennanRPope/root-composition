@@ -1,8 +1,8 @@
 # Cached values
 
 **What this is.** The list of the library's cached values: numbers and finite checks that Lean works out once, by
-computation, and that later proofs cite by name instead of working out again. Started Dec 12, 2026, when Brennan
-asked "Should we start caching results?" and picked caching computed values (not caching the CI build). The table
+computation, and that later proofs cite by name instead of working out again. Started Dec 12, 2026. Only
+computed values are cached, not the CI build. The table
 below is written by `tools/cached_values.py` (CI runs it with `--check`). Parent: [the proof moves page
 9.2.5](../topics/9__reviews/9_2_5__proof-moves/).
 

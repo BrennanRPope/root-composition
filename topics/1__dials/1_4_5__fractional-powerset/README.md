@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (mult-add, rung, wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Task: "Find a fractional power set for any in-between rung". Also maps grades of the axiom of choice against candidate levers (rung, q, twist, flow position, symmetry group).
+Task: find a fractional power set for any in-between rung. Also maps grades of the axiom of choice against candidate levers (rung, q, twist, flow position, symmetry group).
 
 Page: [index.html](index.html), a copy you can open in a browser.
 

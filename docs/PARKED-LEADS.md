@@ -18,7 +18,7 @@ mark where the operation stops.
 [leads list](LEADS.md#the-list), pages [5.5.2](../topics/5__fields/5_5_2__dial-potential/README.md), [4.2.5.25](../topics/4__gravity/4_2_5__forces-as-curvature/4_2_5_25__round29/README.md)), the Lee–Yang result read for magnets (part of the
 Lee–Yang paper), and [Reality Check](REALITY-CHECK.md) as a tool for screening theories.
 
-**Being reworked (Dec 17, 2026):** with the maintainer's approval, "Let's fix the physics models so they don't use axioms chosen so known physics comes out", the tuned piece of each physics model is now listed beside a plain principle that could replace it, in [PHYSICS-WITHOUT-TUNING.md](PHYSICS-WITHOUT-TUNING.md). The entries below stay parked as written until a model there rests on a principle.
+**Being reworked (Dec 17, 2026):** so that the physics models don't use axioms chosen to make known physics come out, the tuned piece of each physics model is now listed beside a plain principle that could replace it, in [PHYSICS-WITHOUT-TUNING.md](PHYSICS-WITHOUT-TUNING.md). The entries below stay parked as written until a model there rests on a principle.
 
 ## Newton's G and the gravity-flow dictionary
 
@@ -63,7 +63,7 @@ Lee–Yang paper), and [Reality Check](REALITY-CHECK.md) as a tool for screening
 - **Lean:** [`Lean_4_4_29_14__KeptTurns`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_14__KeptTurns.lean), [`Lean_4_4_29_15__RopeFromLaw`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_15__RopeFromLaw.lean), [`Lean_4_4_29_19__Whirl`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_19__Whirl.lean),
   [`Lean_4_4_29_37__TwistCost`](../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_37__TwistCost.lean).
 - **Claims** ([CLAIMS.md](CLAIMS.md)): C68, C75, C78, C83 to C87, C89 to C94, C97, C99 to C101, C103, C110.
-- **His hunches** ([INTUITIONS.md](INTUITIONS.md)): [particles as knots in a smooth "quantum soup"](INTUITIONS.md#particles-as-knots-in-a-smooth-quantum-soup)
+- **Working conjectures** ([INTUITIONS.md](INTUITIONS.md)): [particles as knots in a smooth "quantum soup"](INTUITIONS.md#particles-as-knots-in-a-smooth-quantum-soup)
   (Dec 3); the smoke ring, the knotted wave, tangles that roll, the knock-out and the random net
   ([Dec 2](INTUITIONS.md#dec-2-2026)); particles kept "in our front pocket", the happy valley, radioactivity as leaking,
   the stretchier rope and crowded coils ([Dec 1](INTUITIONS.md#dec-1-2026)).
@@ -98,13 +98,13 @@ Lee–Yang paper), and [Reality Check](REALITY-CHECK.md) as a tool for screening
   to the Millennium problem. The granularity dial's checks still run in CI.
 - **Pages:** [6.2.5](../topics/6__big-problems/6_2_5__ns-same-shape/README.md); [6.2.6](../topics/6__big-problems/6_2_6__klein-flow/README.md), with [6.2.6.1](../topics/6__big-problems/6_2_6__klein-flow/6_2_6_1__periodic-box/README.md) and [6.2.6.1.1](../topics/6__big-problems/6_2_6__klein-flow/6_2_6_1__periodic-box/6_2_6_1_1__blowup/README.md); [6.2.7](../topics/6__big-problems/6_2_7__vortex-pins/README.md); [6.2.8](../topics/6__big-problems/6_2_8__viscous-pins/README.md); [6.2.9](../topics/6__big-problems/6_2_9__granularity-dial/README.md).
 - **Lean:** [`Lean_6_2_9__GranularityDial`](../lean-library/FusedAlgebra/Topics/Lean_6_2_9__GranularityDial.lean).
-- **His hunches** ([INTUITIONS.md](INTUITIONS.md)): a smooth granularity dial, "not a switch" ([Dec 1](INTUITIONS.md#dec-1-2026));
+- **Working conjectures** ([INTUITIONS.md](INTUITIONS.md)): a smooth granularity dial, not a switch ([Dec 1](INTUITIONS.md#dec-1-2026));
   [each vortex its own coordinate system](INTUITIONS.md#two-coordinate-systems-each-vortex-its-own) (Dec 3).
 - **Back when:** the dark-energy question gives a fixed number: the theory's rules fix the dial's slope before any fit to data, and that slope then holds up against new survey data, or one of the readings gives a bound on the real equations that the literature lacks.
 
 ## The Yang–Mills reading
 
-- **Where it stood:** the page places a gap on the dials (gap = −Δ, and his "rungs" picture is right at strong
+- **Where it stood:** the page places a gap on the dials (gap = −Δ, and the "rungs" picture is right at strong
   coupling), but every piece is known, and the Lean there proves Casimir arithmetic; nothing in it bears on the mass
   gap itself. Kept as an explainer page.
 - **Pages:** [6.3](../topics/6__big-problems/6_3__yang-mills-gap/README.md).

@@ -134,7 +134,7 @@ The odds dial gives a token system with three useful properties (check 12):
    it is the same "keep the count" move as section 2.
 
 Two things to know before using it. A total multiplier at or below 1 gives a chance at or below zero, which a game should
-read as "can't happen" (so the voice assistant's "can never happen" curse works once you clamp, but the wall t = −1
+read as "can't happen" (so a "can never happen" curse works once you clamp, but the wall t = −1
 itself is not "never"; it is Doom). And a single ×(−1) token (200%) flips a sign that only pairs undo, which could be a
 parity mechanic but is easy to make confusing.
 

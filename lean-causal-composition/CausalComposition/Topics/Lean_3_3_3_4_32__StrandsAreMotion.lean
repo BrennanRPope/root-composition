@@ -12,8 +12,9 @@
   3. `strands_are_motion_when_strands_are_kept`: then, if some gaps bring one strand to an empty cell and the pull isn't always nought (axiom 3b), the candidate sentence "strands are motion" follows. In between stands an equivalence, `strands_are_motion_if_and_only_if_crowd_draws_no_more`.
   4. `pulls_cancel_round_ring_when_strands_are_kept`: for the clocks, what one gains in motion its neighbours lose.
   5. `clock_made_of_strands_that_are_not_motion`: a clock that meets all of this but that its strands are kept, and the sentence fails for it. Its crowd doubles. In general, if a crowd draws k more for each that stands there, the motion counts the steps of dial k that built the crowd (`motion_counts_steps_when_more_come_to_a_crowd`).
+  6. `some_two_strands_get_a_turn_when_pull_is_not_always_nought`: that the pull isn't always nought gives, by itself, a turn for some two strands.
 
-  Not used: the clock net's rule or its sine, core result 2.11's straight pull, a hidden order, or a turn for each two strands.
+  Of the pull this uses only that it isn't always nought. Not used: the clock net's rule or its sine, core result 2.11's straight pull, a hidden order, or a turn for each two strands.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_31__TurnForEachTwoStrands
 

@@ -21,7 +21,7 @@ def arrow(ax, a, b, color, lw=3): ax.annotate("", (b.real, b.imag), (a.real, a.i
 
 # tt1
 fig, axes = plt.subplots(1, 3, figsize=(10, 5.4)); fig.subplots_adjust(left=.03, right=.98, top=.7, bottom=.19, wspace=.12); n = np.arange(7)
-for ax, y, name, words in zip(axes, (2 * n, n * (n - 1) / 2, np.array([checks["items"](1, int(j)) for j in n]) / 4), ("Strands that only meet", "A turn for each pair", "A turn for each item"), ("a straight line:\nno turn for two", "one bend everywhere:\nthe same for each two", "a bend that doubles\nwith each strand")):
+for ax, y, name, words in zip(axes, (2 * n, n * (n - 1) / 2, np.array([checks["items"](1, int(j)) for j in n]) / 4), ("Strands that only meet", "A turn for each pair", "A turn for each item"), ("a straight line:\nno turn for two", "one bend everywhere:\nthe same for each two", "a bend that doubles\n(a quarter as high here)")):
     ax.plot(n, y, color=PALE, lw=2, zorder=1); ax.vlines(n, 0, y, color=PALE, lw=2); ax.plot(n, y, "o", color=BLUE if "pair" in name else INK, ms=9, zorder=2, clip_on=False)
     for side in ("top", "right", "left"): ax.spines[side].set_visible(False)
     ax.set_ylim(0, 16.5); ax.set_xlim(-.4, 6.4); ax.set_yticks([]); ax.set_xticks(n); ax.tick_params(length=0, labelcolor=GREY, labelsize=13); ax.set_title(name, fontsize=16, loc="left"); ax.text(0, 15.8, words, color=GREY, fontsize=13.5, va="top", linespacing=1.3)

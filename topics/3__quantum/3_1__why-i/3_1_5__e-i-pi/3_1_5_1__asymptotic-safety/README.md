@@ -40,7 +40,7 @@
 - **Dimensional transmutation (known).** A dimensionless coupling that runs creates a unit: one-loop QCD's α(μ) defines Λ = μ·exp(−1/(bα)), the same at every μ (R1). In 1/α the flow is plain addition (R2).
 - **Anomalous dimension (known).** At a non-trivial fixed point a field's scaling exponent is its canonical value plus η, usually a non-integer, so units leave the integer lattice. The propagator becomes 1/p^(2−η), and a random walk then sees spectral dimension d_s = 2d/(2 − η) (R3, derived).
 - **Gravity (known, if the fixed point exists).** β_g = (d − 2 + η_N)g = 0 with g* ≠ 0 forces **η_N = 2 − d = −2** (A7). Then G_k = g*/k², the propagator is 1/p⁴, and d_s = 2 (D6; Lauscher–Reuter 2005, Reuter–Saueressig 2011). Litim (2004) puts it as gravity being dimensionless in two dimensions.
-- **Reading (ours).** The two units G loses are exactly two steps of the lattice in picture a1. At the UV level G is a pure number, at the IR level it is a length²: Brennan's "different units at different levels", literally.
+- **Reading (ours).** The two units G loses are exactly two steps of the lattice in picture a1. At the UV level G is a pure number, at the IR level it is a length²: different units at different levels, literally.
 
 ## 3. The flow of G is our weighted circle operation (ours; one-loop shape only)
 
@@ -158,7 +158,7 @@ Calcagni's complex dimensions (log-oscillations from discrete scale invariance, 
 
 ## Sources
 
-Checked by search or fetch this session:
+Checked by search or fetch when this page was written:
 
 - D. Litim, *Fixed points of quantum gravity*, PRL 92, 201301 (2004), hep-th/0312114.
 - O. Lauscher, M. Reuter, *Fractal spacetime structure in asymptotically safe gravity*, JHEP 0510:050 (2005), hep-th/0508202; review hep-th/0511260; M. Reuter, F. Saueressig, arXiv 1110.5224.

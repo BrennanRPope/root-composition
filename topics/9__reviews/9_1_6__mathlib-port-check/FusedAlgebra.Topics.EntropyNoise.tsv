@@ -33,7 +33,7 @@ depol_point	EntropyNoise.depol_point	GENERAL	high	same three equations; char-0 f
 diagonal_crossings	EntropyNoise.diagonal_crossings	GENERAL	high	same numbers; (1/3)*(1/3) → (1/3)^2; lin. ord. field. route: decide +kernel → norm_num
 bit_collision	EntropyNoise.bit_collision	GENERAL	high	x*x → x^2; char-0 field
 pattern_linear_entropy	EntropyNoise.pattern_linear_entropy	GENERAL	high	wpow same recursion in both cores; ℚ → comm ring
-cancellation_hides	EntropyNoise.cancellation_hides	GENERAL	high	hyp x ≤ 1 removed; checked: two-point power mean holds for all x ≥ 0. ℚ → lin. ord. field. route: own induction → cites Finance.arith_mean_pow_le (his power_mean, still hand-proved)
+cancellation_hides	EntropyNoise.cancellation_hides	GENERAL	high	hyp x ≤ 1 removed; checked: two-point power mean holds for all x ≥ 0. ℚ → lin. ord. field. route: own induction → cites Finance.arith_mean_pow_le (the library's power_mean, still hand-proved)
 gap_two	EntropyNoise.gap_two	GENERAL	high	char-0 field
 synd (def)	EntropyNoise.synd	SAME	high	Bool, identical
 synd_antipodal	EntropyNoise.synd_antipodal	SAME	high	identical, decide

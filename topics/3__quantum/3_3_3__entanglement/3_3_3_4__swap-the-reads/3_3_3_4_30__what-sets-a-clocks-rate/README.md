@@ -60,7 +60,7 @@ Put the halves together. The gap moves what stands there, by the sine. What stan
 
 *Picture:* hands whose own square sets the rate, against the clock net. If a full cell turns its hand by one radian a tick, the hand soon loses the clock. At ten it keeps close, and at a hundred the lines lie on each other. Seven starts, all within 0.7 of a radian, 300 ticks, nothing fitted (S4). The faster a full cell turns, the smaller the amounts that have to move, so the hands stay nearly equally long.
 
-*Which way round?* What comes over is turned one way, and what stands there turns the hand one way. Turn one of them about, and the clocks push each other off instead of pulling together (S5). Nothing here says which it has to be.
+*Which way round?* What comes over is turned one way, and what stands there turns the hand one way. Turn one of them about, and the clocks push each other off instead of pulling together (S5). Nothing here says which it has to be. (Near no gap axiom 3c does: [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md).)
 
 ![The average hand of 20, 80 and 800 strands against the clock net](figures/wr4_many_strands.png)
 
@@ -77,7 +77,7 @@ So no shared piece is offered. The page is listed as a link ([BOTH-SIDES](../../
 
 ## 5. Against what was set down
 
-**Partly, and closer than any page before.** The hand's own square passes three of the four and shows the order. The count passes all four, but the clock net comes out of it only on average and only near a limit. For the hand's own square the miss shrinks about ten times when a full cell turns ten times faster (S4). For the count it shrinks with more strands while the turn for each two is made smaller in step, so that a full cell goes on turning by one radian a tick (S7). With a fixed number of strands a faster full cell makes the average hand fade sooner (S9), so the two limits have not been taken together. No strength was fitted. The three ways to miss that were named: the count is put in, the turn for each two strands is put in, and the agreement was looked at for 300 ticks and for 60, not for ever.
+**Partly, and closer than any page before.** The hand's own square passes three of the four and shows the order. The count passes all four, but the clock net comes out of it only on average and only near a limit. For the hand's own square the miss shrinks about ten times when a full cell turns ten times faster (S4). For the count it shrinks with more strands while the turn for each two is made smaller in step, so that a full cell goes on turning by one radian a tick (S7). With a fixed number of strands a faster full cell makes the average hand lose the clock net sooner, and fade more (S9), so the two limits have not been taken together. No strength was fitted. The three ways to miss that were named: the count is put in, the turn for each two strands is put in, and the agreement was looked at for 300 ticks and for 60, not for ever.
 
 **What it could become**
 
@@ -123,10 +123,10 @@ Known before the start: two superconductors with a thin gap do this (Josephson 1
 |---|---|
 | Two linked cells: the flow goes by the sine of the gap, and the amount sets the rate | known: Josephson 1962 |
 | What moves is the sideways part of the two hands | known: the flow of a wave |
-| A wave whose own square turns it, on a ring of cells | known: the discrete nonlinear Schrödinger equation. Many strands with a turn for each pair in a cell: the Bose–Hubbard model (Gersch and Knollman 1963); in two cells, Milburn, Corney, Wright and Walls 1997 and Smerzi, Fantoni, Giovanazzi and Shenoy 1997 |
-| Many strands' average hand follows the clocks' rule and then fades | known: collapse of the phase, seen by Greiner, Mandel, Hänsch and Bloch 2002, and rotors as the limit |
+| A wave whose own square turns it, on a ring of cells | known: the discrete nonlinear Schrödinger equation. Many strands with a turn for each pair in a cell: the Bose–Hubbard model (Gersch and Knollman 1963); in two cells, Milburn, Corney, Wright and Walls 1997. For the wave's own square in two cells: Smerzi, Fantoni, Giovanazzi and Shenoy 1997 |
+| Many strands' average hand follows the clocks' rule and then fades | known: rotors as the limit, and collapse of the phase; its fading and return were seen in cells cut off from each other by Greiner, Mandel, Hänsch and Bloch 2002 |
 | A turn by the hand's own square can't be hidden from a far step | known in substance: nonlinear quantum theories send signals (Gisin 1990). Ours: from a hidden order alone, over whole numbers, in a few lines |
-| "Nothing moves without a gap" as the whole reason for the quarter turn, and so for the sine | known: with the same weights both ways it is the condition for holding the total, the quarter turn of a lossless mirror or beam splitter (Degiorgio 1980; Zeilinger 1981). Ours: said from equal hands alone, over whole numbers, in Lean |
+| "Nothing moves without a gap" as the whole reason for the quarter turn, and so for the sine | known: with the same weights both ways it is the condition for holding the total, the quarter turn of a lossless mirror or beam splitter that treats both sides alike (Degiorgio 1980; Zeilinger 1981). Ours: said from equal hands alone, over whole numbers, in Lean |
 | The clock net of this repo as the average of strands that count each other | ours as a reading |
 | All the Lean, for finite numbers and without choice | ours |
 

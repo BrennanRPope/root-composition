@@ -8,8 +8,8 @@
 root-composition). The algebra supplies the circle operation a ∘ₖ b = a + b + k·ab (called mult-add before
 1.0); the theory supplies the shapes and dials. The hypersphere is the round setting of the ℓp exponent, **p = 2**
 (between the cross-polytope at p = 1 and the cube at p = ∞).
-The question: "That hypersphere is what I'd like to look at, to see if we can derive all of the fundamental laws from it", and whether polar coordinates are simpler on a hypersphere than on the other shapes. He
-added: "I think i and π would both be easier to derive that way", and then said yes to adding e.
+The question: can all of the fundamental laws be derived from the hypersphere, and are polar coordinates simpler on a
+hypersphere than on the other shapes? i and π may both be easier to derive that way, and e is added too.
 
 Builds on `polar-coordinates/` and `polar-recast/` and does not repeat them; compares with `why-i/e-i-pi/` (the k route
 to e, i and π: chaining small steps of the circle operation at trace dial k). Checks: `checks.py` → `checks_output.txt`, **57 of 57 pass** (numpy, scipy). Pictures:

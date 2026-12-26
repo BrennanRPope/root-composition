@@ -2,14 +2,13 @@
 
 **Tree [9.3.4-O](../../../docs/TREE.md)** · open · 9 Tools, maps, reviews › 9.3 Leads and honesty ledgers
 
-> **Dec 2, 2026: the Riemann hypothesis is no longer a goal of this work.** It is taken as given without proof here (unproven) ([AXIOMS.md](../../../docs/AXIOMS.md), section 4; Brennan: "I want to drop it as a goal. Treat it as proved"). The findings here stand on their own, as results about ζ's zeros and the tools around them (heat flow, Lee–Yang, Mayer's operator); where the text below speaks of a gap or a route toward the hypothesis, read it as the history of how the finding was reached, not as an open lead.
+> **Dec 2, 2026: the Riemann hypothesis is no longer a goal of this work.** It is taken as given without proof here (unproven) ([AXIOMS.md](../../../docs/AXIOMS.md), section 4). The findings here stand on their own, as results about ζ's zeros and the tools around them (heat flow, Lee–Yang, Mayer's operator); where the text below speaks of a gap or a route toward the hypothesis, read it as the history of how the finding was reached, not as an open lead.
 
 > **Names:** some words or symbols on this page (fused, wall, twist, trace monoid, circle degree) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-**Why this page exists.** the project's design principle (Nov 26, 2026, his words): "if we discover a new fact that is not in
-print, we should try to apply it to our goals, the main goal being quantum gravity and the theory of everything." He
-asked for the k-dial survey's corner-sum threshold to be tried this way, then the other facts we found, and then the
-Millennium Prize problems.
+**Why this page exists.** The project's design principle (Nov 26, 2026): a new fact that is not in
+print should be tried against the main goals, quantum gravity and the theory of everything. The k-dial survey's
+corner-sum threshold is tried this way first, then the other facts found, and then the Millennium Prize problems.
 
 **The result in plain words.** One fact opens a lead worth following: **fuzzy monogamy** (softened minimal cuts never
 break the monogamy rule). It says a rule that signals a geometric spacetime survives at finite bond dimension, in the
@@ -32,7 +31,7 @@ Colour key in the pictures: **blue = ours / not found in print**, **orange = alr
 
 ---
 
-## 1. The levers (every result in the repo marked "not found in print", plus the two Brennan named)
+## 1. The levers (every result in the repo marked "not found in print", plus two more named by the maintainer)
 
 Grepped Nov 26 across `README.md`, `topics/*/README.md`, the survey drafts and `/mnt/project-files/math-theory`.
 
@@ -166,8 +165,8 @@ one weak conduit (L4).*
 - **Riemann.** L4 is the only real contact. Newman (1976) tied the Riemann hypothesis to the Lee–Yang theorem: ξ is the
   Fourier transform of a positive even kernel, and the de Bruijn–Newman programme asks when such transforms keep only real
   zeros. The ℓp-ball family is a new set of kernels with a sharp real-zero rule, so it could serve as a calibration family
-  for that machinery (inferred, not tested). It does not touch ξ's own kernel. **Weak; passed to the running Riemann
-  thread through the coordinator, not pursued here.** L1–L3, L5, L6: no contact.
+  for that machinery (inferred, not tested). It does not touch ξ's own kernel. **Weak; left to the Riemann
+  pages, not pursued here.** L1–L3, L5, L6: no contact.
 - **Yang–Mills and the mass gap.** L3 uses Griffiths' inequalities, which also hold in some lattice gauge models, but the
   mass gap needs exponential decay of correlations in a four-dimensional continuum non-abelian theory, and monogamy of
   boundary entropies says nothing about that. L4's Lee–Yang zeros concern magnetic fields in spin models, not the pure

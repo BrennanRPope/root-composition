@@ -5,10 +5,9 @@
 > **Names:** some words or symbols on this page (wall) also mean something else elsewhere.
 > [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) lists them.
 
-*Nov 30 2026.* Follows [2.2.10](../2_2_10__cube-simplex-sphere/). after 2.2.10 chained
-two dials (k, then p): "Let's think of it more like two dials, if we can, instead of chaining them", then "I almost don't
-know if it might be a space instead of a 2D map. The space meaning that you've got your hyper dimensional runs in one
-direction You've got your K in one, D in the other." Checks: `checks.py` → `checks_output.txt` (**8/8 pass**, numpy
+*Nov 30 2026.* Follows [2.2.10](../2_2_10__cube-simplex-sphere/). It started when 2.2.10 chained two dials (k, then p).
+The question: treat them as two dials instead of a chain, or better, as a space and not a 2D map, with the dimension
+running in one direction, k in another and d in the third. Checks: `checks.py` → `checks_output.txt` (**8/8 pass**, numpy
 only, 0.2 s). Pictures: `figures.py` → `figures/fig1`–`fig3`. Notation: a ∘ₖ b = a + b + k·ab, read as y = mx + b.
 
 ## The answer first
@@ -34,7 +33,7 @@ only, 0.2 s). Pictures: `figures.py` → `figures/fig1`–`fig3`. Notation: a �
    with the operation (at k = 0) combining squares.
 6. **"D" read as roundness p, not the plane law's d** (P8). The plane law (a + b + k·ab)/(1 − d·ab) gives, in 2D,
    exactly the region of k + d, so there d is the same knob as k. From 3D on it is a different way to combine axes
-   (its ruler is arctan or artanh), but still never x², so it can't play roundness. If Brennan meant d, it is a fourth
+   (its ruler is arctan or artanh), but still never x², so it can't play roundness. If d was meant, it is a fourth
    axis beside k, not a replacement for p.
 
 ## How we got there

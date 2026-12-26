@@ -402,7 +402,7 @@ first order it follows from known structure, so the real test of the hidden symm
 from the exact orbit equation in strong gravity (no approximation). E: the second-order turn split into the pairs
 coming back squared (green) and the new part from triples of charges (blue). F: the rule, order by order.*
 
-the maintainer's approval to follow the leads, and the coordinator's yes to "test the pair rule at the next order", since
+The next lead: test the pair rule at the next order, since
 section 10 named the second order as the real test of the hidden symmetry. Method: for a small visitor (section 9's
 setup) the orbit around a four-charge black hole can be solved exactly, so the second order is read off an exact
 equation rather than built up term by term. Checks: `../division-algebras/magic/order2/checks_order2.py`,
@@ -457,8 +457,8 @@ D: the same for four charges each.*
 still close at every mass ratio and that the mass ratio enters as (3/2)νT. Both came from Gupta's Lagrangian as
 printed, and that Lagrangian has a wrong static term. They are retracted; the numbers below replace them.
 
-The maintainer asked for the comparable-mass case after section 11, and had his Mac Studio fetch Gupta's second-order (2PN)
-Lagrangian for charged dilaton black holes (arXiv:2609.07413), transcribed in `sources/gupta-2609.07413.md` at the repo root. Method
+The maintainer asked for the comparable-mass case after section 11. Gupta's second-order (2PN)
+Lagrangian for charged dilaton black holes (arXiv:2609.07413) is transcribed in `sources/gupta-2609.07413.md` at the repo root. Method
 as before: replace the accelerations with the Newtonian equations of motion, pass to the Hamiltonian with total
 momentum zero, and take the periastron advance from the radial action. The paper covers one vector field and one
 scalar, so each body's charges point the same way: in the four-charge family, black holes with n equal charges
@@ -515,8 +515,8 @@ second-order turn, after removing the mass-share average of the two visitors, ag
 ratio sits on the line. C: the one new number per pair, κ, beside the same-direction pairs. D: the static term that
 was wrong, as printed and corrected.*
 
-The maintainer asked to build the second-order equations for black holes whose charges point different ways, and the
-coordinator asked to check them against Gupta's same-direction case and the small-visitor limit. Method: lift the
+The maintainer asked to build the second-order equations for black holes whose charges point different ways, with
+a check against Gupta's same-direction case and the small-visitor limit. Method: lift the
 corrected Lagrangian to the four-charge (STU) family, four photons and three scalars (`twobody2/multi.py`). The lift
 leaves one split of the G q₁²q₂² terms free; matching the independent static calculation for nine pairs fixes it
 (g₁ = s₁; S9), and with that the lifted static terms equal ours for every pair tried. Checks:

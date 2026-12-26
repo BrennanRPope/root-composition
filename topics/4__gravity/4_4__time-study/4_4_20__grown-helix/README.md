@@ -366,8 +366,8 @@ grid needs the operation's speed composition to get observer independence, becau
 **Does it open a lead?** A small one, on its own merits: the arrow is now one named bit with a fixed place in the axioms
 (the climb, equivalently the cone's future half), rather than a vague "extra input". That turns open item 1 of
 [4.4.19](../4_4_19__append-only-log/) into a sharper question: is there anything in the axioms at many places (many dials,
-many centres) that can carry one bit consistently? And the self-writing log is a concrete toy for asking Brennan's
-question 2 with the arrow added: append rows only at the top and see what changes.
+many centres) that can carry one bit consistently? And the self-writing log is a concrete toy for asking question 2 with
+the arrow added: append rows only at the top and see what changes.
 
 ## What's open
 
@@ -395,7 +395,7 @@ question 2 with the arrow added: append rows only at the top and see what change
 - **The operation's steps.** An element a on dial k acts as y = (1 + k·a)x + a, used away from the wall a = −1/k where it has an
   undo. The helix is read on the complex dial (complex a, real k); the polar view uses the slope m = 1 + k·a.
 - **Turning and climbing.** "Turn" is arg m and "climb" is ln|m|. Identifying the helix with this cylinder is a
-  modeling choice (his helix came from the time-study pages, where the winding was quantum phase; here it is the operation's own
+  modeling choice (the helix came from the time-study pages, where the winding was quantum phase; here it is the operation's own
   slope). The coil count is read from the turns summed without wrapping.
 - **Semigroups.** H3's claim covers half-plane rules on the cylinder, checked for 70 angles; the general statement (closed
   subsemigroups of a compact group are groups) is quoted, not proved here. H4 is exact on random Gaussian rationals.
@@ -418,7 +418,7 @@ question 2 with the arrow added: append rows only at the top and see what change
 | In a commutative group undoing is a symmetry; reversible steps can't single out a direction | known | group theory; Loschmidt 1876 |
 | The operation's maps turn and scale about −1/k, so in log-polar coordinates they are shifts on a cylinder | known math (maps with a fixed point, Koenigs-style linearisation); the cylinder-helix reading of the time helix is new framing | [0.4.9](../../../0__trunk/0_4_9__conjugacy/), [0.7](../../../0__trunk/0_7__slope-intercept/) |
 | Closed subsemigroups of a compact group are groups, so a circle of turns has no one-way road | known | Hilgert, Hofmann and Lawson 1989 (Lie semigroups and causal orders) |
-| {\|m\| ≥ 1} is a semigroup whose units are the pure turns; undoing swaps it with its mirror | known math, new framing as Brennan's "turning reversible, climb one-way" with one extra bit | — |
+| {\|m\| ≥ 1} is a semigroup whose units are the pure turns; undoing swaps it with its mirror | known math, new framing as "turning reversible, climb one-way" with one extra bit | — |
 | The wall, the sign of k, the cone and the scattering don't pick the side (H5, H8) | new as statements about the operation, each one line of known math | — |
 | The snapshot forgets coils, the spin cover keeps them mod 2, a non-compact (shear) block keeps all; turn + shear = screw | known (universal cover; SU(2) → SO(3); Chasles–Mozzi screw theorem) | — |
 | The climb equals half a single carrier's entropy change, so "only climb up" = "no step shrinks a blob" | new link to [4.4.19](../4_4_19__append-only-log/) L4; trivial math | — |

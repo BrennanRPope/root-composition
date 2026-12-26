@@ -29,7 +29,7 @@ Tally: T 41, N 6, Tp 11, Np 0, B 3, U 2
 
 ## How the map was made (the journey)
 
-1. **The guess going in.** On the call the first guess was: touched SU(2) and Lorentz, brushed G2, gaps at SU(3), the
+1. **The guess going in.** The first guess was: touched SU(2) and Lorentz, brushed G2, gaps at SU(3), the
    symplectic family, F4 and E6 to E8. Part of that held and part didn't.
 2. **The search.** Every topic page, check output and Lean file was searched for each algebra by its names (su(3), SO(10),
    sp(4,R), G2, Heisenberg, Poincaré and so on), and each hit was read to see whether it shows a result or only names the

@@ -30,3 +30,6 @@ open Moves Moves.Limits Moves.Limits.Bracket Moves.Limits.PowerOfNumber SmallBra
 -- 2 to the 1/4 is about 1.1892. From the first ends of 1/4 alone it would be 1, or the square root of 2.
 #guard (118 / 100 : Fraction) < (powOfNumber (2 : Fraction) (by decide) quarter).lo 4 ∧
   (powOfNumber (2 : Fraction) (by decide) quarter).hi 4 < 12 / 10
+-- 2 to the 1/2 is about 1.4142. From the ends of 1/2 at its first or second step alone it would be 1/2, 4, about 0.707, or 2.
+#guard (13 / 10 : Fraction) < (powOfNumber (2 : Fraction) (by decide) half).lo 6 ∧
+  (powOfNumber (2 : Fraction) (by decide) half).hi 6 < 3 / 2

@@ -36,8 +36,7 @@ cube picture of where every point comes from.
 
 ## Secrets: bluffing and secret values (Dec 17, 2026)
 
-Brennan, Dec 17: "I was thinking about secret information in game theory", "Can we also look at secret valuation",
-then "Add it". Two pictures; both are known mathematics, and only the ∘ₖ reading is ours.
+What does the operation say about secret information in games, and about secret values? Two pictures; both are known mathematics, and only the ∘ₖ reading is ours.
 
 **Bluffing runs on two dials.** Bets are fractions of the pot. Two called bets f then g grow the pot by
 (1 + 2f)(1 + 2g) = 1 + 2(f ∘₂ g), and the bettor's total outlay is f ∘₂ g (dial 2). The caller defends 1/(1 + f) of

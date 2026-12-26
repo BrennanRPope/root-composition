@@ -2,9 +2,8 @@
 
 # No shared zero: does axiom 2 give axiom 6?
 
-> Brennan, Dec 4, 2026, picking the next flagged axiom: "Axiom 6". Earlier, on axiom 6 (Dec 3): "we
-> wanna have assumptions that require less"; (Dec 4) "I think space is grainy underneath, so we definitely don't
-> wanna assume that it's smooth".
+> **Goal (Dec 4, 2026).** Axiom 6 is the next flagged axiom. The axioms should assume less, and space is taken to
+> be grainy underneath, so nothing here may assume that it is smooth.
 
 **Adopted (Dec 5): axiom 6 now rests on this.**
 
@@ -27,7 +26,7 @@ size (amber).*
 it rested on two readings ([4.4.29.32.1.1](../4_4_29_32_1_1__turns-built/README.md), C112): a turn is built from the
 value by the operation itself (axiom 7's reading), and a turn can be undone by another built turn. Round 4 there showed
 the undoing can't be drawn from what's proved, and round 5's way round it (smooth both ways at the wall) assumes
-smoothness, which Brennan wants to avoid. Is there a reading that asks less?
+smoothness, which the axioms should avoid. Is there a reading that asks less?
 
 ## The journey
 
@@ -59,7 +58,7 @@ smoothness, which Brennan wants to avoid. Is there a reading that asks less?
      (`normscale_moves_zero`).
 
    So the reading needs the zero to move by **every** value, a size as well as a turn. A clock alone fixes a zero of
-   turn. Axiom 2's frames also carry their own rulers (Dec 1, "Make it a frame"), and a frame's own rulers are a
+   turn. Axiom 2's frames also carry their own rulers (Dec 1), and a frame's own rulers are a
    frame's own unit; C107 already finds that a dial chosen cell by cell is only a change of units. Reading the rulers as
    a cell's own unit of size is what closes the gap.
 
@@ -74,7 +73,7 @@ it, a turn that depends on a value's size is out: the linearity of turns comes f
 The folded part (a frame's tick counts as one of axiom 6's turns, Dec 4) still rests on reading a frame's last
 two entries as one two-part value. Given that, the same theorem makes the tick a multiplication.
 
-the maintainer took this reading (Dec 5, in the main chat: "1. yes"). Axiom 6's note on
+The maintainer took this reading on Dec 5. Axiom 6's note on
 [AXIOMS.md](../../../../../../../docs/AXIOMS.md) now rests on axiom 2's own zero, turn and size both, and the two old
 readings drop ([change log](../../../../../../../docs/AXIOM-CHANGELOG.md)). The flag stays for the tick part only.
 

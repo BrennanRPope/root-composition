@@ -8,10 +8,9 @@
 > keeps a rate of turning, and sync pulls on that rate; "loss" is how fast the rates fade (γ); "motion" is the mean
 > squared rate per cell. See [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md).
 
-**open (Dec 2, 2026).** Written as the journey, misses included. A test first; afterwards the maintainer added "the log reads its last x entries" to the axioms as **axiom 5, flagged** as a patch (Dec 2, 01:05; [AXIOMS.md](../../../../../docs/AXIOMS.md)), so momentum (x = 2) is now unproven, not derived.
+**open (Dec 2, 2026).** Written as the journey, misses included. A test first; afterwards the maintainer added "the log reads its last x entries" to the axioms as **axiom 5, flagged** as a patch (Dec 2; [AXIOMS.md](../../../../../docs/AXIOMS.md)), so momentum (x = 2) is now unproven, not derived.
 
-The question: "Add momentum". Then:
-"this may be another thing we need to add to the axioms", and "before you just add it, I just was saying maybe."
+The task: add momentum. It may be another thing the axioms need, which is the maintainer's call.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **10 of 10 pass** in under a second (they
 read the saved runs, plus one live check). Runs: [`runs.py`](runs.py) → [`runs_results.json`](runs_results.json), about
@@ -48,8 +47,7 @@ version freezes with its particles stuck.
 
 ## Is it friction? (Dec 2)
 
-Brennan, Dec 2: "Let's check the friction hunch." (On the call before it: "The particles freezing really disturbed
-me.") The hunch: with x = 1 the sync rule averages, so it runs down by design; with x = 2 (momentum, axiom 5) it should
+The conjecture: with x = 1 the sync rule averages, so it runs down by design; with x = 2 (momentum, axiom 5) it should
 ripple like a wave and keep moving, so the freeze might be friction hiding in the code.
 
 **There is no hidden friction. With no loss the code keeps every bit of motion and runs backwards exactly. What stops a
@@ -96,8 +94,9 @@ exactly (check L1 reproduces the momentum run to 3 × 10⁻¹¹). That is the lo
 step it just took is carried forward, scaled by μ. Plain sync is μ = 0, the log reading only its last entry. So momentum
 is a memory dial on the log, from forgetting the last step (μ = 0, plain sync) to keeping it whole (μ = 1, no loss). The
 append-only log already holds the last step, so the question for the maintainer is whether the update should read one entry or
-two. Nothing here derives that choice from the operation. the answer (Dec 2): "Yes please add the read the
-last x entries as flagged axiom". It is now axiom 5, flagged as a patch: x = 1 is plain sync, x = 2 is momentum, and
+two. Nothing here derives that choice from the operation. The
+maintainer added "read the last x entries" as a flagged axiom (Dec 2). It is now axiom 5, flagged as a patch: x = 1 is
+plain sync, x = 2 is momentum, and
 what x = 3 or more would add is an open question on [AXIOMS.md](../../../../../docs/AXIOMS.md) (section 5), untested.
 
 The same addition turned up missing twice before, for other reasons: frame sync on a chain rings like a plucked string

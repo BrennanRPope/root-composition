@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.14-O](../../../../../docs/TREE.md)** · **forced fit** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md)
 
-> Brennan, Dec 1, 2026, 19:01: "Yes." (to radioactivity as an orbit leaking out of its happy valley, the half-life set by the edge's height). 19:20: "Okay, let's ex- investigate that idea." (the electron lasts not because of a knot lock but because its charge is kept and nothing lighter carries it).
+> **Questions (Dec 1, 2026).** Is radioactivity an orbit leaking out of its happy valley, with the half-life set by the edge's height? And does the electron last not because of a knot lock but because its charge is kept and nothing lighter carries it?
 
 **Result.** The held electron lasts for the same reason the real one does: what it carries can't be thrown away, and nothing cheaper carries it. The rope keeps two whole-number counts, the turns in each coil, through splits and noise. Among every arrangement with the electron's counts (3, 3), the held electron is the cheapest, so it has nowhere to go. Heavier tangles do have a way down with the same counts, and they take it: a (2,2) left alone splits into two (1,1). Of the two ways out of the electron, losing a whole strand levels off, while splitting a strand and pulling half away keeps costing more, the same holding-in we saw for the quark. Under a small steady jiggle, the point model of the held electron decays like a radioactive atom: escape times follow a straight line on a log scale (one fixed half-life), and the half-life grows exponentially with the edge's height over the jiggle. Two misses are kept: there is no single "twist flip" path (beta decay), and the decay is thermal hopping over the edge, not quantum tunnelling.
 

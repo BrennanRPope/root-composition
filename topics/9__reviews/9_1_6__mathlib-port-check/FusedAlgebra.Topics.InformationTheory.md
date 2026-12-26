@@ -13,6 +13,6 @@ Theorems (52): GENERAL 48, MATHLIB 2, DROPPED-OK 1, SAME 1. No WEAKER / DIFFEREN
 
 ## Route changes
 - `union_rule`, `union_is_flipped_madd`, `series_system`, `shannon_weight`, `lengths_add`, `check_node`, `uniform_tsallis_is_fused_power`, `cube_corners` are now one-line uses of Basic lemmas, rather than the original's `unfold; grind` or `climb` arguments.
-- `hartley` and `parallel_capacity` now use mathlib's `pow_add` instead of his `pw_add`. `bec_dpi` is mathlib's `mul_le_of_le_one_right`.
+- `hartley` and `parallel_capacity` now use mathlib's `pow_add` instead of the library's `pw_add`. `bec_dpi` is mathlib's `mul_le_of_le_one_right`.
 
 New port theorems with no original: 4 (`outer_nil`, `outer_cons`, `shan_nil`, `shan_cons`).

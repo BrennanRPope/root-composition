@@ -2,7 +2,7 @@
 
 **Tree [2.2.2-O](../../../docs/TREE.md)** · open · 2 Shapes › 2.2 Shape knobs and shape dials
 
-*Nov 29 2026. Not versioned, not proved in Lean. The maintainer asked to keep working on dials that reach all the useful shapes ("if you could just keep the work going"). This page takes the leftovers from [the operation reaches the shapes the knobs missed](../2_2_3__operation-reaches-shapes/README.md): shapes cut out by several equations, the holes knob between whole counts, K3's signature, and the number-system knob. Checks: `checks.py` → `checks_output.txt` (**4 / 4 pass**, numbered L11 to L14 after the last page), numbers in `results.json`. Pictures: `figures.py` → `figures/f10`, `f11`. Note on letters: k is the operation's k (read as a degree), and d on this page is the repo's plane dial in (a + b + k ab)/(1 − d ab), not a degree.*
+*Nov 29 2026. Not versioned, not proved in Lean. The maintainer asked to keep working on dials that reach all the useful shapes. This page takes the leftovers from [the operation reaches the shapes the knobs missed](../2_2_3__operation-reaches-shapes/README.md): shapes cut out by several equations, the holes knob between whole counts, K3's signature, and the number-system knob. Checks: `checks.py` → `checks_output.txt` (**4 / 4 pass**, numbered L11 to L14 after the last page), numbers in `results.json`. Pictures: `figures.py` → `figures/f10`, `f11`. Note on letters: k is the operation's k (read as a degree), and d on this page is the repo's plane dial in (a + b + k ab)/(1 − d ab), not a degree.*
 
 ## The answer first
 
@@ -20,7 +20,7 @@
 - **Number system: only four, forced by the operation's powers.** CP², CP⁵, HP² and the octonion plane.
 - The repo's plane dial d reads the signature, and the existing geometry dials (k, d, p, family pick) still set the exact conic or polytope.
 
-**Does this open a lead? Yes, and it is the one Brennan has been after.** The whole shape system now runs on the repo's own plane law. Products, degrees, quotients and the four number systems all come from it, and the plane dial reads the signature. That turns the operation from a way of organising known shapes into the thing that generates them. The honest limit is the same as last time: every piece is known mathematics (Chern-class counts, orbifold Euler numbers, Hirzebruch's χ_y and its combining rule, Adams and Atiyah). The repo already lists "plane law = Todd genus" and the Adams link as known bridges. What's new is that one law covers every knob of the shape system, with checks.
+**Does this open a lead? Yes, and it is the one this work has been after.** The whole shape system now runs on the repo's own plane law. Products, degrees, quotients and the four number systems all come from it, and the plane dial reads the signature. That turns the operation from a way of organising known shapes into the thing that generates them. The honest limit is the same as last time: every piece is known mathematics (Chern-class counts, orbifold Euler numbers, Hirzebruch's χ_y and its combining rule, Adams and Atiyah). The repo already lists "plane law = Todd genus" and the Adams link as known bridges. What's new is that one law covers every knob of the shape system, with checks.
 
 ![f10](figures/f10_leftovers.png)
 

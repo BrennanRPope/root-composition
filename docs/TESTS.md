@@ -70,6 +70,9 @@ so don't write a second one here.
 - Count with whole numbers, integers and the project's own fractions (`Moves.Fraction`): no real numbers, no choice.
 - For a number given by shrinking brackets, `SmallBrackets.lean` has a few that are exact by the third step, with the ends above 0,
   below 0, on both sides of it, and starting at 0.
+- For a walk or a curve, `SmallCurves.lean` has one of each, whose places, lengths and faces can be worked out by hand.
+- For a number that can't be printed, such as a constructive real, write an `example` that proves two particular numbers
+  equal, or unequal by a step at which their brackets lie apart (`Lean_9_2_5_4_53__BracketConstructiveReals.lean`).
 - No theorems about the mathematics in these files. A fact worth proving goes in the library, once.
 
 **For a tool,** use Python's own `unittest`. Build a small repo in a temporary folder, break one thing, run the real tool
@@ -134,7 +137,8 @@ Not tested yet, most fundamental first:
   `python3 tools/untested_definitions.py --all` counts them by file.
 - **The other files of the proof moves:** on page 9.2.5.1 `Animate`, `Curves`, `InvariantDerivative`, `LevelSets` and
   `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`.
-- **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
+- **Walks and curves:** `FillEveryLayer` and `WhatTheLayersPinDown` (page 9.2.5.9.1.4), `UndoneSteps` (9.2.5.9.1.6), and
+  `SameCurve` and `SteadyCurves` (9.2.5.9.1.7).
 - **Numbers as shrinking brackets** (areas, angles, Γ): that a bracket holds the number its name says.
 - **The physics definitions:** only a few have tests so far, and it is where a
   definition is furthest from the plain words it stands for.

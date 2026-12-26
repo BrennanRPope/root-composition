@@ -117,7 +117,7 @@ At real k the measure is established and the framework already has it. At imagin
 
 ## 4. Signature, rough-path and path-algebra sources
 
-The coordinator's claim, proved in Lean on the checklist thread, is that a chain composed with ∘ₖ gives every ordered sub-chain once, which is the discrete Chen/Lyons signature, and that k is a scaling rough-path theory already uses. Here is what that body of work supplies for the three gaps.
+The starting claim, proved in Lean, is that a chain composed with ∘ₖ gives every ordered sub-chain once, which is the discrete Chen/Lyons signature, and that k is a scaling rough-path theory already uses. Here is what that body of work supplies for the three gaps.
 
 | Source | What it is | Dynamics | ħ | Measure |
 |---|---|---|---|---|
@@ -187,7 +187,7 @@ See section 4.
 
 - "Strong sense" means each of H, ħ and the measure comes from a structure with a published theorem. This is my definition, chosen to match the ask.
 - Conventions: k = −i/ħ is the quantum dial and k = −1 the heat dial. Points of the half-plane are z = β + iα for x ↦ αx + β.
-- Citations confirmed by search this session: Daubechies–Klauder 1984/85, Daubechies–Klauder–Paul 1987, Nelson 1964, Klauder's affine metric and curvature, Gaveau–Jacobson–Kac–Schulman 1984, Diehl–Friz–Stannat 2017 and Chevyrev's arXiv 1510.09066. The rest are standard textbook results that I did not re-read: Bargmann, Lévy-Leblond, Groenewold–van Hove, Kostant–Souriau, Cameron, Itô, Albeverio–Høegh-Krohn, Selberg, Gutzwiller, Duistermaat–Heckman, Berezin and Klimek–Lesniewski.
+- Citations confirmed by search when this page was written: Daubechies–Klauder 1984/85, Daubechies–Klauder–Paul 1987, Nelson 1964, Klauder's affine metric and curvature, Gaveau–Jacobson–Kac–Schulman 1984, Diehl–Friz–Stannat 2017 and Chevyrev's arXiv 1510.09066. The rest are standard textbook results that I did not re-read: Bargmann, Lévy-Leblond, Groenewold–van Hove, Kostant–Souriau, Cameron, Itô, Albeverio–Høegh-Krohn, Selberg, Gutzwiller, Duistermaat–Heckman, Berezin and Klimek–Lesniewski.
 - Klauder's "curvature −2/(βħ)" is read as scalar curvature. The Gaussian curvature is −1/(βħ) (M6).
 - The curvature trade (2c) assumes a closed genus-g quotient exists, which needs a lattice in SL(2,R), and that the symplectic form is the metric area form. That holds for Klauder's metric (B6).
 - Numerics: the oscillator and x⁴ levels come from a 1200-point grid on [−12, 12]. Monte Carlo tolerances are 4 standard errors. Hyperbolic Brownian motion uses 400 steps and 20,000 paths.

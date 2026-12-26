@@ -13,12 +13,11 @@
 tried on this page, green ones are already worked somewhere in the repo, grey ones aren't tried yet, and red is a
 problem that others settled in 2026 while it sat on the list.*
 
-Dec 1, 2026. Brennan: "I wonder if we could find a list of these medium problems and then compare and see
-which ones might work for where this framework might apply. And then I'm not saying solve everybody's problems. I
-actually want everybody else to be able to solve the problems with this framework. But I just want to show it works."
-And: "I don't want the level of complexity to only showcase textbook examples for people just learning. But I also
-want to have here's how you use it for real world problems as well." Just before, he had asked whether "there's any
-medium problems left after this AI wave". Code: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt),
+Dec 1, 2026. The question: which medium-sized problems are still open after the recent wave of AI results, and which of
+them might this framework help with? The aim is not to solve everybody's problems but to show that the framework works, so
+that others can solve problems with it. The level should not stop at textbook examples for people just learning; there
+should also be examples of using it on real-world problems. Code: [`checks.py`](checks.py) →
+[`checks_output.txt`](checks_output.txt),
 **14 of 14 pass**, the whole file in about 0.3 s. Figures: [`figures.py`](figures.py).
 
 ## The result first
@@ -102,7 +101,7 @@ law can't be the tool there.
 | 11 | **Harvested populations** x ↦ r·x − h | partial | each year is a move centred at h/(r − 1); when r or h change from year to year the centres move and the order of good and bad years matters by the commutator |
 
 The textbook cases (compound interest, stacked discounts, at least one of independent chances, Doppler stacking,
-temperature scales) are on [0.5](../../0__trunk/0_5__known-math-gallery/) and are left off here, as Brennan asked.
+temperature scales) are on [0.5](../../0__trunk/0_5__known-math-gallery/) and are left off here.
 
 ## Try A: union-closed sets
 

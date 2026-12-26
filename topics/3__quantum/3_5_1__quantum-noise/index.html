@@ -71,20 +71,20 @@ footer{border-top:1px solid var(--rule)}
 </header>
 
 <nav class="nav" aria-label="Sections">
-<a href="#fix">The fix from the call</a><a href="#weights">Three weights</a><a href="#cube">The fault cube</a><a href="#tetra">The tetrahedron</a><a href="#echo">Helices and echo</a><a href="#codes">Codes as cube regions</a><a href="#flow">Codes as a flow</a><a href="#surface">Surface code</a><a href="#macw">Sign flips</a><a href="#rank">Where it helps</a><a href="#known">Known vs new</a><a href="#lean">Lean</a>
+<a href="#fix">The fix</a><a href="#weights">Three weights</a><a href="#cube">The fault cube</a><a href="#tetra">The tetrahedron</a><a href="#echo">Helices and echo</a><a href="#codes">Codes as cube regions</a><a href="#flow">Codes as a flow</a><a href="#surface">Surface code</a><a href="#macw">Sign flips</a><a href="#rank">Where it helps</a><a href="#known">Known vs new</a><a href="#lean">Lean</a>
 </nav>
 
 <section class="band" id="fix"><div class="wrap">
-<h2>The fix from the call</h2>
+<h2>The fix to the first rule</h2>
 <div class="box flag">
-<p><b>On the call, the combined error for two noise sources was given as p + q − pq.</b> That rule is right for one kind of noise and wrong for another.</p>
+<p><b>The first rule tried for the combined error of two noise sources was p + q − pq.</b> That rule is right for one kind of noise and wrong for another.</p>
 <ul>
-<li><b>Amplitude damping</b> (an excited qubit relaxing, the "T1" decay): any fault counts, so the combined chance is p + q − pq. This is the circle operation mirrored with a minus sign, exactly as said.</li>
-<li><b>Bit-flips and phase-flips</b>: two flips cancel, so only an odd number counts. The combined chance is <b>p + q − 2pq</b>. The call's rule overstates it by exactly p·q.</li>
+<li><b>Amplitude damping</b> (an excited qubit relaxing, the "T1" decay): any fault counts, so the combined chance is p + q − pq. This is the circle operation mirrored with a minus sign, exactly as first given.</li>
+<li><b>Bit-flips and phase-flips</b>: two flips cancel, so only an odd number counts. The combined chance is <b>p + q − 2pq</b>. The first rule overstates it by exactly p·q.</li>
 </ul>
-<p class="mute" style="margin:0">Checked both ways: a density-matrix simulation of the actual quantum channels agrees with each rule to 10<sup>−16</sup>, and the call's rule misses bit-flips by 0.07 at p = 0.13, q = 0.27. Lean proves the gap is exactly pq.</p>
+<p class="mute" style="margin:0">Checked both ways: a density-matrix simulation of the actual quantum channels agrees with each rule to 10<sup>−16</sup>, and the first rule misses bit-flips by 0.07 at p = 0.13, q = 0.27. Lean proves the gap is exactly pq.</p>
 </div>
-<p>The other claim from the call holds: on bits, "any fault" is OR and "odd number of faults" is XOR, and XOR is the arithmetic that error-correcting codes run on.</p>
+<p>The other starting claim holds: on bits, "any fault" is OR and "odd number of faults" is XOR, and XOR is the arithmetic that error-correcting codes run on.</p>
 </div></section>
 
 <section class="band" id="weights"><div class="wrap two">
@@ -222,7 +222,7 @@ footer{border-top:1px solid var(--rule)}
 <p>File <code>Lean_3_5_1__QuantumNoise.lean</code>: core Lean 4.37, no mathlib, no <code>sorry</code>, only Lean's standard axioms. 29 theorems, including:</p>
 <ul>
 <li>The circle operation with dial k is associative, scaling turns it into the plain circle operation, 1 + k·a multiplies, and −1/k absorbs everything.</li>
-<li>The amplitude-damping, bit-flip and depolarizing rules, and that the call's rule misses bit-flips by exactly pq.</li>
+<li>The amplitude-damping, bit-flip and depolarizing rules, and that the first rule misses bit-flips by exactly pq.</li>
 <li>Stacking n channels: 1 + k·(n-fold) = (1 + k·a)<sup>n</sup>, by induction.</li>
 <li>Pauli channels: composing multiplies all three coordinates, and the tetrahedron's faces are the four chances.</li>
 <li>The 3-copy vote in survival coordinates is (3λ − λ³)/2, its fixed points are −1, 0, 1, and it always helps between 0 and 1. Phase-flips through the bit-flip code are cubed.</li>

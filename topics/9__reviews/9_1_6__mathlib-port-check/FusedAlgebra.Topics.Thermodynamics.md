@@ -19,7 +19,7 @@ Theorems (68): GENERAL 65, MATHLIB 2, DROPPED-OK 1. No WEAKER / DIFFERENT / MISS
 - `map_mul_map` (helper) is dropped; its content is a `simp` step inside `map_outer`.
 
 ## Route changes
-- `unattainable`: his list induction is replaced by `one_add_multAddList` plus mathlib's `List.prod_pos`.
+- `unattainable`: the library's list induction is replaced by `one_add_multAddList` plus mathlib's `List.prod_pos`.
 - `fermion_lift` and `fermion_cube` now rest on Basic's monoid-hom proofs (`map_list_prod`), not on Base's inductions.
 - `two_spin_no_real_zero`, `chain3_*`, `second_law_composes`: hand sign arguments replaced by `nlinarith`/`linarith`.
 - Throughout, `grind` became `ring`/`field_simp`. That is a change of tactic, not of argument.

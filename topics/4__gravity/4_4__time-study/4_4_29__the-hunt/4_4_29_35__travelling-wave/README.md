@@ -9,10 +9,10 @@
 > changing shape; "tore" means a link between two cells slipped by a whole turn. See
 > [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md).
 
-*Dec 2, 2026.* Brennan, Dec 2, 21:20: "I think particles are like waves on the lattice", then "A knotted wave", then
-"We should probably start with just solitions though ... See what [you] figure out". The open question it answers to is
+*Dec 2, 2026.* The conjecture: particles are like waves on the lattice, perhaps knotted
+waves. Plain solitons are the place to start. The open question it answers to is
 C99's (page [0.8](../../../../0__trunk/0_8__knock-out/README.md)): what makes a particle last? This page is the first
-step only: plain solitons on one row, no knots, no 2D or 3D. It changes no axiom. His hunch is logged in
+step only: plain solitons on one row, no knots, no 2D or 3D. It changes no axiom. The conjecture is logged in
 [INTUITIONS.md](../../../../../docs/INTUITIONS.md).
 
 Runs: [`runs.py`](runs.py) → [`runs_results.json`](runs_results.json), [`runs_output.txt`](runs_output.txt) (about
@@ -118,7 +118,7 @@ which has no bright solitons.
 *Figure 4. Left, the grain slows short waves. Right, the clock row slows big ones too (blue). A soliton needs the
 red curve.*
 
-**8. Sweeping k: it drops out.** The coordinator's plan asked for a sweep over the dial. Put the clocks as real elements
+**8. Sweeping k: it drops out.** The plan asked for a sweep over the dial. Put the clocks as real elements
 a on dial k and write both the link cost and the motion through the lift, u = ln(1 + k·a)/k (C02): the row in u is the
 straight spring exactly, whatever k is. I ran the row directly in a for k = −1, 0.5, 1 and 2 and read it back through
 the lift; it matches the k = 0 row to 3 × 10⁻¹⁰ (T8). This is the content of C03 (every nonzero dial is multiplication

@@ -2,8 +2,7 @@
 
 **Tree [4.4.29.3-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 1, 2026, 16:24: "Let's keep it in our front pocket", then "Go ahead and read that whole paper ... and
-> see how our law fits with it." Read in full:
+> **Question (Dec 1, 2026).** How does the operation fit with the braided-ribbon papers? Read in full:
 > - Bilson-Thompson, *A topological model of composite preons* (hep-ph/0503213, 2005; v2, 2006);
 > - Bilson-Thompson, Markopoulou and Smolin, *Quantum gravity and the standard model* (hep-th/0603022, 2006).
 >

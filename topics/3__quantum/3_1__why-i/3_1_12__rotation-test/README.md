@@ -16,9 +16,9 @@ it says *what* i is (one quarter turn that the whole world shares) and points at
 adds is a clean, checkable way to say the bridge paper's point, and it ties the theory argument in
 [`../3_1_8__rotations-force-i/`](../3_1_8__rotations-force-i/) (every Hamiltonian must share one turn) to a measured number.
 
-The question: "Would it be possible to frame all of quantum mechanics in a polar coordinate system?", "i is
-only required because we're trying to look at the world in a rectilinear way", and "I think the real question is: does quantum
-require rotation?" Then: "Let's make that a concrete test, because I think it would be really good for that paper."
+The question: can all of quantum mechanics be framed in polar coordinates? Perhaps i is only needed because the
+usual view is rectilinear, and the real question is whether quantum theory requires rotation. This page makes that a
+concrete test for the paper.
 
 Run: `python3 rotation_test.py` (about 45 seconds) → `results.json`, `output.txt`; `python3 figures.py` → `figures/r1`–`r3`;
 `python3 checks.py > checks_output.txt`, **12/12 pass**.

@@ -29,8 +29,8 @@ strong{color:inherit}
 <p>Root Composition Theory. Circle, ellipse, parabola, hyperbola and the degenerate conics, placed on the plane dial, the k dial, the roundness dials and the shape dial. Blue is the no-wall (ellipse) type, magenta the one-wall (parabola) type, orange the two-wall (hyperbola) type.</p></header>
 <main><article><h1>DRAFT · Where every conic section lives in our framework</h1>
 <p><strong>DRAFT, Nov 26 2026.</strong> Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan: look at all of the conic sections, not just one, since "the conics may already be hiding in the
-catalog as the dial itself."
+The question: look at all of the conic sections, not just one, since the conics may already be hiding in the
+catalog as the dial itself.
 Builds on <code>why-i/cayley-klein/</code> (curvature −Δ/4 = d − k²/4, with Δ = k² − 4d; see <code>affine-names/</code>), <code>polar-recast/</code> (section 3, the conics as the determinant dial's shape),
 <code>simplex/</code> (section 7, the cubic-form dial), <code>hypersphere/</code> (section 5) and <code>gravity-from-theory/</code> (section N.3, Kepler).
 Checks: <code>checks.py</code> → <code>checks_output.txt</code>, <strong>22 of 22 pass</strong> (sympy for the exact identities, numpy for the rest).
@@ -49,7 +49,7 @@ are a single conic seen from different places.</p>
 are, and it is itself a parabola. The dashed curves, lines of the same geometry −Δ/4 = d − k²/4, are parabolas too.</em></p>
 <p>A note on signs before the details. In the repo the plane number obeys ε² = kε − d, so with k = 0 it squares to
 <strong>−d</strong>. That is why <strong>d &gt; 0 is the round (elliptic) side</strong> and d &lt; 0 the hyperbolic side, the reverse of a convention
-that writes i² = d. The picture on the call ("positive, zero, negative look like hyperbolic, parabolic, elliptic")
+that writes i² = d. The starting picture ("positive, zero, negative look like hyperbolic, parabolic, elliptic")
 is right in the i² = d convention and flips in ours. Nothing else changes.</p>
 <hr />
 <h2>1. Every dial setting is one conic, and the chord rule on it is our operation</h2>
@@ -116,7 +116,7 @@ length".</p>
 same plane, with the same circles. A hyperbola gives it only with both branches together.</em></p>
 <p><strong>Not literal: "one conic per geometry".</strong></p>
 <ul>
-<li>The background on the call is right that <strong>an ellipse as the absolute, with Hilbert's distance, gives the
+<li>The starting picture is right that <strong>an ellipse as the absolute, with Hilbert's distance, gives the
   hyperbolic disc</strong> (C2: matches the Klein-model formula on 30 random pairs).</li>
 <li>But <strong>a parabola gives the same hyperbolic plane</strong> (C3: the distances agree to 10⁻⁶ after a projective map). In
   projective geometry ellipse, parabola and hyperbola are one conic. They differ only in how they meet the line at

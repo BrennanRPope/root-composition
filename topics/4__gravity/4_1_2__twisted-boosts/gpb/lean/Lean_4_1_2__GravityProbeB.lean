@@ -5,7 +5,7 @@
   Companion checks: ../gpb_checks.py (21 checks: exact Schwarzschild parallel transport,
   the space slice's curvature and holonomy, the GP-B numbers, frame dragging by Stokes).
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Imports Base only.
-  Not compiled in the session that wrote it (no Lean there).
+  Not compiled when it was written (no Lean toolchain at hand).
 
   A gyroscope in a circular orbit turns, per orbit, by two twists:
     * the space twist: the curvature of the space slice enclosed by the orbit,

@@ -8,7 +8,7 @@ assoc_den	LandscapeMap.assoc_den	GENERAL	high	ℤ → any CommRing, same identit
 inverse_num	LandscapeMap.inverse_num	GENERAL	high	ℤ → any CommRing, same identity
 riccati_rate	LandscapeMap.riccati_rate	GENERAL	high	ℤ → any CommRing, same identity; a*a as a^2
 rate_factors	LandscapeMap.rate_factors	GENERAL	high	ℤ → any CommRing, same identity; a*a as a^2
-lens_lift	LandscapeMap.lens_lift	GENERAL	high	ℤ → any CommRing, same identity. route: now derived from lens_factor_u/v (his lemmas)
+lens_lift	LandscapeMap.lens_lift	GENERAL	high	ℤ → any CommRing, same identity. route: now derived from lens_factor_u/v (the library's lemmas)
 lens_factor_u	LandscapeMap.lens_factor_u	GENERAL	high	ℤ → any CommRing, same identity
 lens_factor_v	LandscapeMap.lens_factor_v	GENERAL	high	ℤ → any CommRing, same identity
 multadd_point	LandscapeMap.multAdd_point	GENERAL	high	ℤ → any CommRing, same identity; renamed

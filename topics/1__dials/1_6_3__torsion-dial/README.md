@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (⊕, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 27 2026. Not versioned, not proved in Lean. The question: "I'd like to take a look at torsion" / "That might be a new dial or a derived property". Builds on forces round 28 (S4), round 25 (K1), `why-i/kappa-poincare/` (K5b), `order-dial/` §3 and the dial audit. Checks: `checks.py` → `checks_output.txt` (**8 / 8 pass**; exact sympy where marked, numeric elsewhere), results in `results.json`. Pictures: `figures.py` → `figures/t1`–`t3`. Colour key: **green = the operation's sphere sum (f = 1), orange = plain products and the operation's chains (f = 0, 2), blue = curvature, grey dashed = torsion, purple = Einstein–Cartan, red = measured bounds.***
+*Nov 27 2026. Not versioned, not proved in Lean. The question: is torsion a new dial or a derived property? Builds on forces round 28 (S4), round 25 (K1), `why-i/kappa-poincare/` (K5b), `order-dial/` §3 and the dial audit. Checks: `checks.py` → `checks_output.txt` (**8 / 8 pass**; exact sympy where marked, numeric elsewhere), results in `results.json`. Pictures: `figures.py` → `figures/t1`–`t3`. Colour key: **green = the operation's sphere sum (f = 1), orange = plain products and the operation's chains (f = 0, 2), blue = curvature, grey dashed = torsion, purple = Einstein–Cartan, red = measured bounds.***
 
 ## Verdict first
 
