@@ -1,0 +1,20 @@
+{
+ "passes": 9,
+ "checks": {
+  "X1 the total is held and no clock's length is": true,
+  "X2 the sine is felt at every tick": true,
+  "X3 with no gap a strand's hand stands still": true,
+  "X4 going on straight isn't turning": true,
+  "X5 a mass gives one rate, the same for all": true,
+  "X6 all rates at once make a pulse": true,
+  "X7 four parts leave no room either": true,
+  "X8 the sine is in the area, not in the angle": true,
+  "X9 the sine moves the swept area and not the square": true
+ },
+ "X1 lengths": [
+  0.7606,
+  1.1957,
+  0.7625,
+  1.196
+ ]
+}

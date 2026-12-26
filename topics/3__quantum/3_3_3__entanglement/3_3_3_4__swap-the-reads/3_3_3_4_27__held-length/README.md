@@ -62,7 +62,7 @@ The clock net draws each clock as a hand and pulls by the sine of the gap ([3.3.
 - **The hands are marks on a dial.** Each holds its length, the order is hidden, and the pull goes in whole marks.
 - **Hands that feel a sine** need a step whose order shows on some whole-number page (hidden on hands alone is a weaker demand, not looked at here), or they are a summary of something finer.
 
-**The last one is the lead.** An average is such a summary: many dials, each pulled in whole marks, can add up to an arrow that is shorter than any of them and turns smoothly. [3.3.3.4.28](../3_3_3_4_28__sine-from-whole-steps/README.md) works that out: it does for one tick, and then the average fades. So the hand of full length can't be what a crowd shows, unless the crowd keeps something more than its average.
+**The last one is the lead.** An average is such a summary: many dials, each pulled in whole marks, can add up to an arrow that is shorter than any of them and turns smoothly. [3.3.3.4.28](../3_3_3_4_28__sine-from-whole-steps/README.md) works that out: it does for one tick, as a height and not as a turn, and then the average fades. So the hand of full length can't be what a crowd shows, unless the crowd keeps something more than its average.
 
 ## How it was found
 

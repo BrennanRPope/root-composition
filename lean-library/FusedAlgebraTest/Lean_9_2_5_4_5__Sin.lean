@@ -43,3 +43,4 @@ private def eightTerms : Fraction :=
 -- exp 2 has the terms 1, 2, 2, 4/3 and 2/3. cos takes every other one from the first on, sin from the second on.
 #guard firstFive (cp 2) = [1, 0, -2, 0, 2 / 3]
 #guard firstFive (sp 2) = [0, 2, 0, -4 / 3, 0]
+#guard firstFive (sp (-2)) = [0, -2, 0, 4 / 3, 0]

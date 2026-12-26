@@ -1,6 +1,6 @@
 /-
-  Small numbers given by shrinking brackets, for the tests of the number pages (9.2.5.4 and below). Each closes in three steps,
-  so every step can be worked out by hand. How tests work here: docs/TESTS.md.
+  Small numbers given by shrinking brackets, for the tests of the number pages (9.2.5.4 and below). Each is exact by its
+  third step, so every step can be worked out by hand. How tests work here: docs/TESTS.md.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4__Limits
 
@@ -43,6 +43,9 @@ def five : Bracket Fraction := closingOn 5 2 7 4 6 (by decide)
 
 /-- 1/2, with 0 between the ends at first: from −1 to 2, then from −1/2 to 1. -/
 def half : Bracket Fraction := closingOn (1 / 2) (-1) 2 (-1 / 2) 1 (by decide)
+
+/-- 1/4, starting at exactly 0: from 0 to 1/2, and then exactly 1/4. -/
+def quarter : Bracket Fraction := closingOn (1 / 4) 0 (1 / 2) (1 / 4) (1 / 4) (by decide)
 
 /-- −3, both ends below 0: from −5 to −1, then from −4 to −2. -/
 def minusThree : Bracket Fraction := closingOn (-3) (-5) (-1) (-4) (-2) (by decide)
