@@ -8,10 +8,10 @@
   Many histories, each a clock on a dial that pulls by a whole number of gaps. The *mix* adds up the arrows of all histories, each with its share. Everything is grown by the total share, so there are no fractions.
 
   1. `square_lost_by_mix_equal_spread`: what the mix loses of its squares is the spread between the histories' arrows, for any finite number of histories and any shares.
-  2. Relativity's job, `mix_of_pulled_and_coasting_hand_turns_by_sine_and_loses_link_cost`: some histories pull a clock by the whole gap, the others don't. The mix turns by the share times the sine of the gap, exactly, and the square it loses is the shares times the link's cost, one minus the cosine.
-  3. Quantum theory's job, `square_lost_by_mix_of_two_cells_equal_square_across`: a strand's tick makes the same mix of a cell and the next, and the square that the mix loses stands in the strand's across part.
-  4. `whole_pull_hides_order`: every single history hides which of two far-apart clocks ticked first.
-  5. `average_hand_does_not_fix_next_average`: the averages before and now don't say what the average will be next.
+  2. Relativity's job, `mix_of_pulled_and_coasting_hand_turns_by_sine_and_loses_link_cost`: all histories agree on a clock before and now, and it goes on by turning as before. In some its neighbour pulls it by the whole gap, in the others not. The mix moves sideways by the share times the sine of the gap, exactly, and its square falls short by twice both shares times the link's cost, one minus the cosine.
+  3. Quantum theory's job, `square_lost_by_mix_of_two_cells_equal_square_across`: a strand's tick, with nothing across at first, makes the same mix of a cell and the next, and the square that the mix loses stands in the strand's across part.
+  4. `whole_pull_hides_order`: every single history hides which of two such far-apart ticks came first.
+  5. `average_hand_does_not_fix_next_average`: the averages before and now needn't settle what the average will be next.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_27__HeldLength
 
@@ -80,7 +80,7 @@ def sideways (u v : Bool → Int) : Int := u false * v true - u true * v false
 /-- A clock that goes on as it went, by turning once more as it turned last, before any pull. So it stays a hand. (`HeldLength.pulledHand` goes on straight, by adding arrows, and that lets the length go by itself.) -/
 def goesOn (before now : Bool → Int) : Bool → Int := turned (turned now now) (undone before)
 
-/-- **A share of whole pulls turns a clock by the sine, and costs the link's cost.** Plain words: a clock goes on as it went, turning once more by the same turn. In some histories its neighbour pulls it by the whole gap, in the others not at all. Add up the hands of all histories. The sum stands to the side by the share that pulled times the sine of the gap, at every gap, though no history knows a sine. And the sum is shorter than hands that agree: its square falls short by both shares times one minus the cosine, which is what the clock net charges for a link.
+/-- **One tick with a share of whole pulls moves a clock sideways by that share of the sine, and its square falls short by twice both shares times the link's cost.** Plain words: all histories agree on a clock before and now, and it goes on as it went, turning once more by the same turn. In some histories its neighbour pulls it by the whole gap, in the others not at all. Add up the hands of all histories. The sum stands to the side by the share that pulled times the sine of the gap, at every gap, though no history knows a sine. And the sum is shorter than hands that agree: its square falls short by twice both shares times one minus the cosine, which is what the clock net charges for a link.
 
 *Shape:* two hands of one length, some pointing here and some a gap further on. The sum lies on the straight line between them. Its height is the sine, and it dips below the circle as far as a chord does. -/
 theorem mix_of_pulled_and_coasting_hand_turns_by_sine_and_loses_link_cost {before now beside : Bool → Int} {size : Int} (now_length : dot now now = size) (beside_length : dot beside beside = size) (stay go : Int) :
@@ -125,7 +125,7 @@ theorem gapArrow_turned (z now beside : Bool → Int) : gapArrow (turned now z) 
 
 /-! ## 3. A strand keeps what the mix loses -/
 
-/-- **What the mix loses, a strand keeps across.** Plain words: take a strand with nothing in its across parts and let it tick. Along, each cell gets a mix of itself and the next one, in shares k·k and m·m, just as a crowd of clocks would. That mix loses some of the square. In a strand the lost square isn't gone: it is the square of the across part next door, to the last whole number.
+/-- **What the mix loses, a strand with nothing across at first keeps across.** Plain words: take a strand with nothing in its across parts and let it tick. Along, each cell gets a mix of itself and the next one, in shares k·k and m·m, just as a crowd of clocks would. That mix loses some of the square. In a strand the lost square isn't gone: it is the square of the across part next door, to the last whole number.
 
 *Shape:* the crowd only knows the point on the chord. The strand also knows how long the chord is, and writes that down at right angles. -/
 theorem square_lost_by_mix_of_two_cells_equal_square_across [Entries C] [DecidableEq C] (o : Row C) (k m : Int) {v : C × Bool → Int} (nothing_across : ∀ j, v (j, true) = 0) (j : C) :
@@ -160,7 +160,7 @@ theorem whole_pull_hides_order (here there : Int) (T : Reading Unit → Reading 
 
 /-! ## 5. The average isn't a clock -/
 
-/-- **The average hand doesn't say where it goes next.** Plain words: two crowds of clocks with no pull at all. Added up, their hands agree before and agree now. One tick later their sums point opposite ways. So the average can't be a clock of its own. -/
+/-- **The average hand needn't say where it goes next.** Plain words: two crowds of clocks with no pull at all. Added up, their hands agree before and agree now. One tick later their sums point opposite ways. So the average can't be a clock of its own. -/
 theorem average_hand_does_not_fix_next_average : ∃ before now before' now' : Bool → Bool → Int, (∀ a, dot (before a) (before a) = 25 ∧ dot (now a) (now a) = 25 ∧ dot (before' a) (before' a) = 25 ∧ dot (now' a) (now' a) = 25) ∧
     (∀ part, mix (fun _ => 1) before part = mix (fun _ => 1) before' part ∧ mix (fun _ => 1) now part = mix (fun _ => 1) now' part) ∧
     mix (fun _ => 1) (fun a => goesOn (before a) (now a)) false = 250 ∧ mix (fun _ => 1) (fun a => goesOn (before' a) (now' a)) false = -250 :=

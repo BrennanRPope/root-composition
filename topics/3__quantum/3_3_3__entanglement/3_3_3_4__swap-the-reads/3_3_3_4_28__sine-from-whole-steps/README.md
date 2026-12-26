@@ -2,7 +2,7 @@
 
 # Does the sine come out as an average of whole steps?
 
-**What this is.** On a dial a pull goes in whole marks for each mark of the gap ([3.3.3.4.27](../3_3_3_4_27__held-length/README.md)), and the clock net pulls by the sine of the gap. This page asks whether the sine is what many whole steps look like together. **Partly.** Let some histories pull by the whole gap and the others not at all, and add up their hands: for one tick the sum turns by exactly that share of the sine. The price is length. The sum is shorter, by just what the clock net charges for the link, and tick after tick it fades. A strand of quantum theory makes the same mix and doesn't lose that length: it keeps it at right angles. Both prices follow from one identity, proved in Lean. Parent: [3.3.3.4](../README.md).
+**What this is.** On a dial a pull goes in whole marks for each mark of the gap ([3.3.3.4.27](../3_3_3_4_27__held-length/README.md)), and the clock net pulls by the sine of the gap. This page asks whether the sine is what many whole steps look like together. **Partly.** Take histories that agree on a clock before and now, and let it go on by turning as before. In some of them a neighbour pulls it by the whole gap, in the others not at all. Add up the hands: for that tick the sum moves sideways by exactly that share of the sine. The price is length. The square of the sum falls short by twice both shares times what the clock net charges for the link, and in a trial the average fades tick after tick. A strand of quantum theory, with nothing across at first, makes the same mix and doesn't lose that square: it keeps it at right angles. Both follow from one identity, proved in Lean. Parent: [3.3.3.4](../README.md).
 
 ![A black hand, not pulled, and a blue hand, pulled the whole gap. A dashed straight line joins their tips. An orange hand ends a quarter of the way along that line, a quarter as high as the blue one, and short of the circle](figures/ws1_a_quarter_of_the_sine.png)
 
@@ -21,17 +21,17 @@ So a spread of dials doesn't make a sine. *A spread in whether the pull happened
 
 Other whole numbers may join in only if they balance. Pulls by two or more gaps must come equally often the other way, or the average has other waves in it (W4).
 
-**The order stays hidden.** Every single history hides which of two far-apart clocks ticked first, whatever whole numbers it pulls by here and there (`whole_pull_hides_order`). So everything counted over the histories hides it too, as long as what each clock does here isn't set by what happens there.
+**The order stays hidden.** Every single history hides which of two such far-apart ticks came first, whatever whole numbers it pulls by here and there (`whole_pull_hides_order`). So everything counted over the histories hides it too, as long as what each clock does here isn't set by what happens there.
 
 ## 2. The price
 
 > **What a mix of arrows loses of its square is the spread between them:** over every pair of histories, both shares times the square of the distance between their arrows.
 > (`square_lost_by_mix_equal_spread`, for any finite number of histories and any shares)
 
-Used on a clock that goes on as it went, turning once more by its last turn, a share of whole pulls gives both at once (`mix_of_pulled_and_coasting_hand_turns_by_sine_and_loses_link_cost`):
+Take a clock that goes on as it went, turning once more by its last turn, in histories that agree before and now. A share of whole pulls from one neighbour then gives both at once (`mix_of_pulled_and_coasting_hand_turns_by_sine_and_loses_link_cost`):
 
 - sideways, the sum moves by the share times the **sine** of the gap;
-- its square falls short by both shares times twice **one minus the cosine**, which is the clock net's own cost for that link.
+- its square falls short by twice both shares times **one minus the cosine**, which is the clock net's own cost for that link.
 
 So the pull and the cost of the clock net come out of one mix, one as its height and the other as its dip.
 
@@ -43,7 +43,7 @@ So the pull and the cost of the clock net come out of one mix, one as its height
 
 Twelve clocks in a ring, one link in ten pulling at each tick. After one tick the average hands are within a fifth of a degree of the clock net's and hardly shorter. After twelve ticks they have about an eighth of their length left, and they no longer point where the net's hands point.
 
-**Nor can the average be a clock of its own.** Two crowds can agree in their average before and in their average now, and a tick later, with no pull at all, their averages point opposite ways (`average_hand_does_not_fix_next_average`). What happens next is in the histories and not in their sum.
+**Nor is the average a clock of its own, in general.** Two crowds can agree in their average before and in their average now, and a tick later, with no pull at all, their averages point opposite ways (`average_hand_does_not_fix_next_average`). What happens next is in the histories and not in their sum.
 
 So the clock net, whose hands keep their length for good, is not such an average. Each history is a clock with a full hand and no sine. The sum has a sine and no full hand.
 
@@ -103,7 +103,7 @@ Then came the plainest mix, pulled or not pulled, and the sine was there at once
 ## How the bars came out
 
 - **Partly.** The third answer gives the sine at every gap, for one tick, with no sine put in and every history hiding its order.
-- *What is lost:* the length. By both shares times the link's cost, at each tick, and gentler pulls don't avoid it.
+- *What is lost:* the length. By twice both shares times the link's cost, at each tick, and gentler pulls don't avoid it.
 - *Tick after tick:* no. The average fades, and it doesn't say what comes next.
 - *Where the length could go:* into an across part, as in a strand. Proved for the strand's tick, and not tried for the clock net.
 - What was said beforehand held: a sine for one tick, and a length that can't be held.
@@ -125,6 +125,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_28__SineFromWholeSteps.
 - In Lean the sine is a sideways part and the cosine a forward part. No angle is used.
 - A clock goes on by *turning* as before, so each history's hand keeps its length. On 3.3.3.4.27 clocks go on *straight*, twice now less before as arrows, and lose their length even with no pull. That loss isn't in the price worked out here: all of the price is the mix's.
 - The order that every history hides is that of two such ticks, one here and one far away. It isn't hidden from a far step that adds up arrows, which is the order 3.3.3.4.27 asks about. The mix itself is straight on arrows, but it isn't what a history does.
+- For the sine and its price, all histories agree on the clock before, the clock now and its neighbour. After one tick they no longer do, and the result says nothing about the next.
 - Whether a history pulls is settled without reading the clocks or the far strand.
 - Proved for one neighbour. With more, the shares of the neighbours' pulls add up where each history is pulled by one neighbour at most; that is not in Lean.
 - The strand starts with nothing across. The tick is 3.3.3.4.19's.
