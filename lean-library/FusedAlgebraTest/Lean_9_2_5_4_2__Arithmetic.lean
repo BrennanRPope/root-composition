@@ -31,6 +31,7 @@ open Moves Moves.Limits Moves.Limits.Bracket SmallBrackets
 #guard firstThree (scaleOfNonneg 3 (by decide) two) = [(3, 12), (9 / 2, 9), (6, 6)]
 #guard firstThree (scaleOfNonneg 3 (by decide) half) = [(-3, 6), (-3 / 2, 3), (3 / 2, 3 / 2)]
 #guard firstThree (scale 3 two) = [(3, 12), (9 / 2, 9), (6, 6)]
+#guard firstThree (scale (1 / 2) two) = [(1 / 2, 2), (3 / 4, 3 / 2), (1, 1)]
 -- Below 0 the ends change places: −2 times 4 is the lower one.
 #guard firstThree (scale (-2) two) = [(-8, -2), (-6, -3), (-4, -4)]
 #guard firstThree (scale (-2) half) = [(-4, 2), (-2, 1), (-1, -1)]
@@ -43,6 +44,9 @@ open Moves Moves.Limits Moves.Limits.Bracket SmallBrackets
 -- With no end below 0: lower times lower, upper times upper.
 #guard firstThree (mulOfNonneg two five (by decide) (by decide)) = [(2, 28), (6, 18), (10, 10)]
 #guard firstThree (mulOfNonneg two (ofRat 0) (by decide) (by decide)) = [(0, 0), (0, 0), (0, 0)]
+-- 1, from 0 to 4 and then from 1/2 to 2: a lower end of exactly 0 is allowed.
+#guard firstThree (mulOfNonneg (closingOn 1 0 4 (1 / 2) 2 (by decide)) two (by decide) (by decide)) =
+  [(0, 16), (3 / 4, 6), (2, 2)]
 
 -- Any signs: both numbers slide up by minus their first lower end, are multiplied, and the slides are taken off again. When
 -- both start above 0, that gives the same ends.

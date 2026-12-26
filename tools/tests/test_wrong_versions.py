@@ -1,6 +1,7 @@
 """Tests of tools/wrong_versions.py, without Lean: small definitions, and a stand-in for Lean's answers. How tests work here:
 docs/TESTS.md."""
 import os
+import re
 import subprocess
 import sys
 import unittest
@@ -127,6 +128,28 @@ class MakingWrongVersions(unittest.TestCase):
         self.assertEqual(wv.names_in_scope(" (a : Nat) : Nat → Nat ", ":= fun _ => a"), {"a"})
         self.assertEqual([body for body in bodies(" (a : P) : R ", "where\n  rel a _ := f a") if "rel a a" in body], [])
 
+    def test_a_proof_is_left_alone(self):
+        body = ":= build (half n) (by\n    have := n\n    exact below n 1) (n + 1)\n  extra n"
+        made = bodies(" (n : Nat) : Shape ", body)
+        for wrong in made:
+            self.assertIn("(by\n    have := n\n    exact below n 1)", wrong)
+        self.assertIn(body.replace("n + 1", "n * 1"), made)
+        self.assertIn(body.replace("\n  extra n", ""), made)
+
+    def test_where_a_proof_ends(self):
+        def proofs(body):
+            return [body[start:end] for start, end in wv.spans_of_proofs(body)]
+        self.assertEqual(proofs(":= ⟨a, by simp [b, c], d⟩"), ["by simp [b, c]"])
+        self.assertEqual(proofs("where\n  up := by\n    omega\n\n    done\n  low := a"), ["by\n    omega\n\n    done"])
+        self.assertEqual(proofs(":= f (fun i => by\n    exact (by omega)) a"), ["by\n    exact (by omega)"])
+        self.assertEqual(proofs(":= nearby + by_two"), [])
+
+    def test_two_slips_that_read_the_same_say_which_they_are(self):
+        definition = wv.Definition("f", "", "", " (n : Nat) : Nat ", ":= g n n", [("", [])], 1)
+        named = {what: wrong for what, wrong in wv.wrong_versions(definition)}
+        self.assertEqual(named["line 1: n fixed at 1, in := g n n (place 1 of 2)"], ":= g 1 n")
+        self.assertEqual(named["line 1: n fixed at 1, in := g n n (place 2 of 2)"], ":= g n 1")
+
     def test_each_is_made_once_and_the_right_one_never(self):
         body = ":= a + a * a - 1"
         made = bodies(" (a b : Nat) : Nat ", body)
@@ -200,6 +223,8 @@ class ReadingLeansAnswers(unittest.TestCase):
     """The body says what Lean would make of the copy."""
 
     class LeanStandIn(wv.Lean):
+        SAYS = {"wrong": "Expression", "unusable": "Unknown identifier", "tooMuch": "maximum recursion depth has been reached"}
+
         def errors(self, text):
             self.runs.append(text.count("def f"))
             if "forever" in text:
@@ -208,9 +233,9 @@ class ReadingLeansAnswers(unittest.TestCase):
             for k, line in enumerate(lines):
                 if "misfit" in line:
                     found[k + 1] = "Type mismatch"
-                for number, kind in ((n, kind) for n in range(9) for kind in ("wrong", "unusable")):
+                for number, kind in ((n, kind) for n in range(9) for kind in self.SAYS):
                     if line.startswith("#guard") and f"f{number}q" in line and f"def f{number}q := {kind}" in text:
-                        found[k + 1] = "Expression" if kind == "wrong" else "Unknown identifier"
+                        found[k + 1] = self.SAYS[kind]
             return found
 
     def verdicts(self, *bodies):
@@ -224,6 +249,26 @@ class ReadingLeansAnswers(unittest.TestCase):
     def test_caught_not_caught_and_not_lean(self):
         self.assertEqual(self.verdicts("wrong", "same", "misfit", "unusable"), ["caught", "holds", "not Lean", "not Lean"])
         self.assertEqual(self.runs, [4])
+
+    def test_a_limit_of_leans_own_is_no_catch(self):
+        self.assertEqual(self.verdicts("tooMuch", "wrong"), ["at a limit", "caught"])
+
+    def test_a_limit_doesnt_hide_a_catch(self):
+        definition = wv.Definition("f", "", "", " ", ":= right", [("", [])], 1)
+        slow, false = "(deterministic) timeout at `whnf`, maximum number of heartbeats (40000) has been reached", "Tactic `decide` proved"
+        for first, second, in_copy, verdict in (
+                (slow, slow, None, ("at a limit", [0, 1])), (slow, false, None, ("caught", [0, 1])),
+                (slow, None, None, ("at a limit", [0])),
+                (None, None, slow, ("at a limit", [slow])), (None, None, "Type mismatch", ("not Lean", ["Type mismatch"]))):
+            lean = wv.Lean(wv.Examples("import A\nexample : f = 3 := a\nexample : f = 4 := b\n", definition), "math")
+
+            def errors(text):
+                lines = text.split("\n")
+                said = {"def f0q": in_copy, "example : f0q = 3": first, "example : f0q = 4": second}
+                return {k + 1: message for k, line in enumerate(lines) for start, message in said.items()
+                        if message and line.startswith(start)}
+            lean.errors = errors
+            self.assertEqual(lean.verdicts({0: ":= wrong"})[0], verdict)
 
     def test_one_that_never_ends_doesnt_hide_the_others(self):
         self.assertEqual(self.verdicts("same", "wrong", "forever", "same"), ["holds", "caught", "stopped", "holds"])
@@ -268,7 +313,7 @@ class WhenLeanStopsEarly(unittest.TestCase):
 
     def test_a_run_that_came_to_its_end(self):
         lines, complete = self.report(lambda _: self.AT_ITS_END)
-        self.assertRegex(lines[0], r"^f \(line 1\): 1 examples, \d+ wrong versions, \d+ not caught$")
+        self.assertRegex(lines[0], r"^f \(line 1\): 1 examples, (\d+) wrong versions: 0 caught, \1 not caught$")
         self.assertTrue(complete)
 
     def test_one_wrong_version_that_never_ends(self):
@@ -278,6 +323,8 @@ class WhenLeanStopsEarly(unittest.TestCase):
             return self.AT_ITS_END
         lines, complete = self.report(answer)
         self.assertRegex(lines[0], r"not caught, 1 couldn't be judged$")
+        made, caught, through = map(int, re.search(r"(\d+) wrong versions: (\d+) caught, (\d+) not", lines[0]).groups())
+        self.assertEqual(made, caught + through + 1)
         self.assertIn("    ran out of time: line 1: + → *, in := a + b", lines)
         self.assertTrue(complete)
 
@@ -287,6 +334,32 @@ class WhenLeanStopsEarly(unittest.TestCase):
         self.assertIn("    called itself without end: line 1: + → *, in := a + b", lines)
         self.assertTrue(complete)
 
+    def says(self, number, message):
+        """Lean at its end, with this message on every example that uses that copy."""
+        def answer(text):
+            lines = text.split("\n")
+            return subprocess.CompletedProcess([], 1, "".join(
+                f"Copies.lean:{k + 1}:0: error: {message}\n" for k, line in enumerate(lines)
+                if line.startswith("#guard") and f"f{number}q" in line) + "that was the last line\n", "")
+        return answer
+
+    def test_one_wrong_version_that_meets_a_limit(self):
+        lines, complete = self.report(self.says(1, "maximum recursion depth has been reached"))
+        self.assertRegex(lines[0], r": 0 caught, \d+ not caught, 1 couldn't be judged$")
+        self.assertRegex(lines[-1], "^    met one of Lean's own limits: line 1: ")
+        self.assertTrue(complete)
+
+    def test_an_example_that_meets_a_limit_on_the_definition_as_it_stands(self):
+        lines, _ = self.report(self.says(0, "maximum recursion depth has been reached"))
+        self.assertRegex(lines[0], "its examples can't use a copy")
+
+    def test_the_last_message_on_a_line_counts_when_the_first_is_a_limit(self):
+        end = "that was the last line\n"
+        said = "Copies.lean:3:0: error: maximum recursion depth\nCopies.lean:3:0: error: Expression\nCopies.lean:3:0: error: Other\n"
+        with unittest.mock.patch.object(wv.subprocess, "run", lambda *_, **__: subprocess.CompletedProcess([], 1, said + end, "")):
+            lean = wv.Lean(wv.Examples("", wv.Definition("f", "", "", "", "", [("", [])], 1)), "math")
+            self.assertEqual(lean.errors(""), {3: "Expression"})
+
     def test_lean_that_goes_down_on_every_wrong_version(self):
         def answer(text):
             return self.AT_ITS_END if "def f0q" in text else subprocess.CompletedProcess([], 137, "", "")
@@ -294,6 +367,35 @@ class WhenLeanStopsEarly(unittest.TestCase):
         self.assertRegex(lines[0], r"1 examples, none of its \d+ wrong versions could be judged$")
         self.assertIn("    took Lean down (it ended with code 137): line 1: + → *, in := a + b", lines)
         self.assertFalse(complete)
+
+
+class TheWholeRun(unittest.TestCase):
+    """What the script says at the end, on a page of the library, with a stand-in for each definition's report."""
+
+    def run_on(self, *arguments, report=lambda *_: wv.Report(["as it should be"], True)):
+        with unittest.mock.patch.object(wv, "report", report), unittest.mock.patch("builtins.print") as printed:
+            wv.main(list(arguments))
+        return [call.args[0] for call in printed.call_args_list]
+
+    def test_one_definition_or_all(self):
+        self.assertEqual(self.run_on("0_7__SlopeIntercept", "lawMap"), ["as it should be"])
+        self.assertGreater(len(self.run_on("Lean_0_7__SlopeIntercept.lean")), 1)
+
+    def test_it_fails_when_not_everything_could_be_tried(self):
+        with self.assertRaisesRegex(SystemExit, "Not everything could be tried"):
+            self.run_on("0_7__SlopeIntercept", report=lambda *_: wv.Report(["too slow"], False))
+
+    def test_it_fails_when_lean_cant_run(self):
+        def cant(*_):
+            raise wv.CantRun("no Lean here")
+        with self.assertRaisesRegex(SystemExit, "no Lean here"):
+            self.run_on("0_7__SlopeIntercept", report=cant)
+
+    def test_a_name_or_a_page_it_doesnt_know(self):
+        with self.assertRaisesRegex(SystemExit, "no definition with the name lawMop"):
+            self.run_on("0_7__SlopeIntercept", "lawMap", "lawMop")
+        with self.assertRaisesRegex(SystemExit, "Lean_0_7__Nothing.lean needs a file"):
+            self.run_on("0_7__Nothing")
 
 
 if __name__ == "__main__":

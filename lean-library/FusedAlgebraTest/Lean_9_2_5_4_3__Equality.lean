@@ -38,7 +38,7 @@ private instance (x : Bracket Fraction) (n : Nat) (p : Fraction) : Decidable (x.
 
 /-! ## A number from cuts that never cross -/
 
-/-- Lower cuts that go back once: 1, 0, 2, 3/2, and then 2 for good. -/
+/-- Lower cuts that go back twice: 1, 0, 2, 3/2, and then 2 for good. -/
 private def lowerCuts : Nat → Fraction
   | 0 => 1
   | 1 => 0
@@ -46,7 +46,7 @@ private def lowerCuts : Nat → Fraction
   | 3 => 3 / 2
   | _ => 2
 
-/-- Upper cuts that go back once: 4, 5, 3, 4, and then 2 for good. -/
+/-- Upper cuts that go back twice: 4, 5, 3, 4, and then 2 for good. -/
 private def upperCuts : Nat → Fraction
   | 0 => 4
   | 1 => 5

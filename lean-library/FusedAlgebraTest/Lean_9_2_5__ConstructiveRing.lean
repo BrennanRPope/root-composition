@@ -762,7 +762,7 @@ private def completed (facts : List Poly) (pairs : List (Nat × Nat)) (steps : N
 #guard Field.groebnerCofactors #[[], [(1, [1]), (-1, [])]] [(3, [1]), (-3, [])] = some (1, #[[], [(3, [])]])
 #guard Field.groebnerCofactors #[[(1, [1]), (-1, [])]] [] = some (1, #[[]])
 #guard (Field.groebnerCofactors #[[(1, [1]), (-1, [])]] [(1, [0, 1])]).isNone
--- z = 5, x·u = 1 and y·u = 1 give x = y, from the last two alone: y times the second less x times the third.
+-- v = 5, x·u = 1 and y·u = 1 give x = y, from the last two alone: y times the second less x times the third.
 #guard (Field.groebnerCofactors
     #[[(1, [0, 0, 0, 1]), (-5, [])], [(1, [1, 0, 1]), (-1, [])], [(1, [0, 1, 1]), (-1, [])]]
     [(1, [1]), (-1, [0, 1])]).any fun (scale, factors) => scale ≠ 0 &&
@@ -833,3 +833,7 @@ private def foundByDivision (t : Poly) (clearings : Nat) : Bool :=
 #guard (Field.clearAndDivide #[[(1, [2]), (-4, [])], [(1, [1, 1]), (-1, [])]] [(1, 1, [(1, [1])])] 1
     [(4, [0, 2]), (-1, [])]).any fun factors =>
   sameTerms (combination factors.toList [[(1, [2]), (-4, [])], [(1, [1, 1]), (-1, [])]]) [(4, [0, 2]), (-1, [])]
+-- The same with u as the first letter: a tie on letter 0 is cleared like any other.
+#guard (Field.clearAndDivide #[[(1, [1, 1]), (-1, [])], [(1, [0, 2]), (-4, [])]] [(0, 0, [(1, [0, 1])])] 1
+    [(4, [2]), (-1, [])]).any fun factors =>
+  sameTerms (combination factors.toList [[(1, [1, 1]), (-1, [])], [(1, [0, 2]), (-4, [])]]) [(4, [2]), (-1, [])]
