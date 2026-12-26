@@ -39,6 +39,13 @@ jobs:
       - name: Build the physics library on top of it; check axioms and no choice (Check.lean)
         run: bash lean-causal-composition/build.sh
 
+      - name: Which Reality Check targets each shared piece helps to meet (a score, never fails; docs/BOTH-SIDES.md)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          git clone --quiet --depth 1 https://github.com/BrennanRPope/reality-check "$RUNNER_TEMP/reality-check"
+          python3 tools/both_sides_score.py --reality-check "$RUNNER_TEMP/reality-check" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Unit tests of the math library's definitions (lean-library/FusedAlgebraTest; docs/TESTS.md)
         working-directory: lean-library
         run: lake test

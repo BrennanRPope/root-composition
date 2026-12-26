@@ -63,7 +63,7 @@ theorem reri (k e₁ e₂ : R) : circK k e₁ e₂ - e₁ - e₂ = k * (e₁ * e
 
 -- LIBRARY: risk_multiplicative (k = 1: relative risks multiply) was an exact twin of LeeYang.edge_gas_free and is removed.
 
--- `risk_additive` (k = 0): same statement as `ShapeDependencies.addition_is_dial_zero`, kept there (one proof per fact, Dec 17, 2026).
+-- `risk_additive` (k = 0): same statement as `CircleOp.circK_weight_zero`, kept there (one proof per fact, Dec 17, 2026).
 
 -- LIBRARY: affected_children (Children of two carriers: at least one affected among n is wpow(−1, 1/4, n), stated for any per-child risk p) was an exact twin of Metabolism.limitation_pow and is removed.
 

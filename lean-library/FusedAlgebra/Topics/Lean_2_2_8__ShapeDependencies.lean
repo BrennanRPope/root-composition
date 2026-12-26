@@ -41,7 +41,8 @@ def disc (k d : R) : R := k * k - 4 * d
 theorem law_is_addition_plus_corner (k a b : R) : circK k a b = (a + b) + k * (a * b) := by
   unfold circK; constructive_ring
 
-theorem addition_is_dial_zero (a b : R) : circK 0 a b = a + b := circK_weight_zero a b
+-- `addition_is_dial_zero` (at dial 0 the corner is gone and the operation is addition): same statement as
+-- `CircleOp.circK_weight_zero`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- the circle operation needs addition and multiplication, nothing else -/
 theorem circ_needs_add_and_mul (a b : R) : circ a b = (a + b) + a * b := rfl
@@ -131,10 +132,12 @@ theorem nodal_phi (m1 m2 m3 : R) :
   constructive_ring
 
 /-- negation (x, y) ↦ (x, −y) sends m to −m, which inverts φ: so P ⊕ Q has φ = φ(P)·φ(Q),
-    and in a = φ − 1 that is the circle operation (the lift) -/
+    and in a = φ − 1 that is the circle operation
+    (`CircleOp.slope_of_circ_equal_product_of_slopes`) -/
 theorem nodal_negation (m : R) : (-m - 1) * (m - 1) = (-m + 1) * (m + 1) := by constructive_ring
 
-theorem nodal_law_is_circ (a1 a2 : R) : 1 + circ a1 a2 = (1 + a1) * (1 + a2) := slope_of_circ_equal_product_of_slopes a1 a2
+-- `nodal_law_is_circ` (multiplying φ = 1 + a is the circle operation on a): same statement as
+-- `CircleOp.slope_of_circ_equal_product_of_slopes`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- the cusp y² = x³ on the line y = m x: (m², m³); collinear ⇔ m₁m₂ + m₁m₃ + m₂m₃ = 0,
     i.e. 1/m₁ + 1/m₂ + 1/m₃ = 0: addition -/

@@ -176,6 +176,10 @@ within each group last. Changes to the axioms and core results have their own lo
   matter, the check is listed in [tools/checks_known_misses.txt](../tools/checks_known_misses.txt) and the script keeps running;
   a script goes on the retired list only when it is a closed result as a whole. Reason: no run should show red on purpose, and
   one known miss shouldn't cost the checks around it.
+- **A shared piece serves both sides** (Dec 26, 2026). A piece that quantum theory and gravity are meant to share needs a proved
+  result on each side that rests on it, and the build checks it ([BOTH-SIDES.md](BOTH-SIDES.md)). A score against Reality Check's
+  targets sits beside it and never holds up a change. Reason: the goal is one theory, and a piece can come to serve only one side
+  without anybody noticing.
 - **Every change goes through a reviewed pull request** (Dec 25, 2026). CI and a review by Claude Fable both pass before a
   merge ([REVIEW.md](REVIEW.md)). Reason: work arrives from many places at once, and a second reader who hasn't seen the
   author's reasoning catches sentences that say more than their proof.
