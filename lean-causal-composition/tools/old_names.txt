@@ -2611,7 +2611,7 @@ WhyComplex.complex_pair_shared name
 WhyComplex.hidden_is_local_over_complex name
 WhyComplex.iA name
 WhyComplex.iB name
-WhyComplex.kron name+variables
+WhyComplex.kron name
 WhyComplex.local_reads_see_every_joint_value variables
 WhyComplex.pair_central name+variables
 WhyComplex.pauli name
@@ -2624,10 +2624,8 @@ WhyComplex.readZ name
 WhyComplex.real_no_turn name
 WhyComplex.rebit_hidden name
 WhyComplex.rungs_picked name
-WhyComplex.tdot name+variables
-WhyComplex.trProd name+variables
-WhyComplex.trProd_kron_smul_left variables
-WhyComplex.trProd_kron_smul_right variables
+WhyComplex.tdot name
+WhyComplex.trProd name
 WhyI.J_keeps_length name
 WhyI.J_sq_one name
 WhyI.J_sq_two name

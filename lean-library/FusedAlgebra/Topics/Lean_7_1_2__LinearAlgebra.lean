@@ -7,9 +7,10 @@
   header note: no sorry, standard axioms only. (Its identities were also checked
   in linear-algebra/checks.py.)
 
-  What is here (2×2 and 3×3 matrices written out as records, so `grind` does the algebra):
-    1. The matrix circle operation A ◯ B = A + B + AB: the lift I + (A ◯ B) = (I + A)(I + B), the weighted
-       lift with k, associativity, identity 0, and a 2×2 example where order matters.
+  What is here (2×2 and 3×3 matrices written out as records, so a ring prover does the algebra; the 2×2 one is shared, in
+  Foundations/Lean_7_1_2__TwoByTwoMatrix):
+    1. The matrix circle operation A ◯ B = A + B + AB: the slope I + (A ◯ B) = (I + A)(I + B), the same
+       on dial k, associativity, identity 0, and a 2×2 example where order matters.
     2. Determinants: det(I + kA) = 1 + k·e₁ + k²·e₂ + k³·e₃ (principal minors, counts 1,3,3,1),
        det(AB) = det A · det B, the box picture det(I + diag(a,b,c)), and for a triangular
        matrix det(I + A) − 1 = a₁₁ ◯ a₂₂ ◯ a₃₃ (the shifted determinant is the circle operation of the
@@ -31,21 +32,17 @@
        composing two of them multiplies their exponent matrices.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
-
-namespace LinearAlgebraCirc
-open CircleOp
 
 set_option linter.unusedSectionVars false
 
-/-! ## 0. Matrices as records -/
+/-! ## 0. Matrices as records
 
-/-- A 2×2 matrix [[a, b], [c, d]]. -/
-structure M2 (R : Type) where
-  a : R
-  b : R
-  c : R
-  d : R
+The 2×2 matrix is the shared `CircleOp.TwoByTwoMatrix`, with its operations; the 3×3 one is written out here. -/
+
+namespace LinearAlgebraCirc
+open CircleOp
 
 /-- A 3×3 matrix with entries aᵢⱼ. -/
 structure M3 (R : Type) where
@@ -59,12 +56,6 @@ structure M3 (R : Type) where
   a32 : R
   a33 : R
 
-theorem M2.ext' {R : Type} {x y : M2 R} (h1 : x.a = y.a) (h2 : x.b = y.b) (h3 : x.c = y.c)
-    (h4 : x.d = y.d) : x = y := by
-  cases x; cases y
-  dsimp only at h1 h2 h3 h4
-  subst h1; subst h2; subst h3; subst h4; rfl
-
 theorem M3.ext' {R : Type} {x y : M3 R} (h11 : x.a11 = y.a11) (h12 : x.a12 = y.a12)
     (h13 : x.a13 = y.a13) (h21 : x.a21 = y.a21) (h22 : x.a22 = y.a22) (h23 : x.a23 = y.a23)
     (h31 : x.a31 = y.a31) (h32 : x.a32 = y.a32) (h33 : x.a33 = y.a33) : x = y := by
@@ -73,115 +64,119 @@ theorem M3.ext' {R : Type} {x y : M3 R} (h11 : x.a11 = y.a11) (h12 : x.a12 = y.a
   subst h11; subst h12; subst h13; subst h21; subst h22; subst h23
   subst h31; subst h32; subst h33; rfl
 
+end LinearAlgebraCirc
+
+namespace CircleOp.TwoByTwoMatrix
+
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
-namespace M2
+/-- The dial invariant: D_k(A) = trace A + k·determinant A, so determinant(I + kA) = 1 + k·D_k(A). -/
+def dialInvariant (k : R) (x : TwoByTwoMatrix R) : R := trace x + k * determinant x
 
-def one : M2 R := ⟨1, 0, 0, 1⟩
-def zero : M2 R := ⟨0, 0, 0, 0⟩
-def add (x y : M2 R) : M2 R := ⟨x.a + y.a, x.b + y.b, x.c + y.c, x.d + y.d⟩
-def sub (x y : M2 R) : M2 R := ⟨x.a - y.a, x.b - y.b, x.c - y.c, x.d - y.d⟩
-def mul (x y : M2 R) : M2 R :=
-  ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
-def smul (k : R) (x : M2 R) : M2 R := ⟨k * x.a, k * x.b, k * x.c, k * x.d⟩
-def transpose (x : M2 R) : M2 R := ⟨x.a, x.c, x.b, x.d⟩
-def tr (x : M2 R) : R := x.a + x.d
-def det (x : M2 R) : R := x.a * x.d - x.b * x.c
+/-- The 2×2 skew matrix [[0, −s], [s, 0]]. -/
+def skew (s : R) : TwoByTwoMatrix R := ⟨0, -s, s, 0⟩
 
-/-- The matrix circle operation: A ◯ B = A + B + AB. -/
-def circ (x y : M2 R) : M2 R := add (add x y) (mul x y)
-/-- The matrix circle operation with dial k: A ◯[k] B = A + B + k·AB. -/
-def circK (k : R) (x y : M2 R) : M2 R := add (add x y) (smul k (mul x y))
-/-- The dial invariant: D_k(A) = tr A + k·det A, so det(I + kA) = 1 + k·D_k(A). -/
-def Dk (k : R) (x : M2 R) : R := tr x + k * det x
+/-! ## 1. The slope of a composition is the product of the slopes: the matrix circle operation is matrix
+multiplication through A ↦ I + A -/
 
-/-! ## 1. The lift: the matrix circle operation is matrix multiplication through A ↦ I + A -/
+theorem one_add_circ (x y : TwoByTwoMatrix R) : add one (circ x y) = mul (add one x) (add one y) := by
+  apply TwoByTwoMatrix.ext <;> simp only [circ, add, mul, one] <;> constructive_ring
 
-theorem lift (x y : M2 R) : add one (circ x y) = mul (add one x) (add one y) := by
-  apply M2.ext' <;> simp only [circ, add, mul, one] <;> constructive_ring
-
-theorem wlift (k : R) (x y : M2 R) :
+theorem one_add_smul_circK (k : R) (x y : TwoByTwoMatrix R) :
     add one (smul k (circK k x y)) = mul (add one (smul k x)) (add one (smul k y)) := by
-  apply M2.ext' <;> simp only [circK, add, mul, smul, one] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [circK, add, mul, smul, one] <;> constructive_ring
 
-theorem circ_assoc (x y z : M2 R) : circ (circ x y) z = circ x (circ y z) := by
-  apply M2.ext' <;> simp only [circ, add, mul] <;> constructive_ring
+theorem circ_assoc (x y z : TwoByTwoMatrix R) : circ (circ x y) z = circ x (circ y z) := by
+  apply TwoByTwoMatrix.ext <;> simp only [circ, add, mul] <;> constructive_ring
 
-theorem circ_zero (x : M2 R) : circ x zero = x := by
-  apply M2.ext' <;> simp only [circ, add, mul, zero] <;> constructive_ring
+theorem circ_zero (x : TwoByTwoMatrix R) : circ x zero = x := by
+  apply TwoByTwoMatrix.ext <;> simp only [circ, add, mul, zero] <;> constructive_ring
 
-theorem zero_circ (x : M2 R) : circ zero x = x := by
-  apply M2.ext' <;> simp only [circ, add, mul, zero] <;> constructive_ring
+theorem zero_circ (x : TwoByTwoMatrix R) : circ zero x = x := by
+  apply TwoByTwoMatrix.ext <;> simp only [circ, add, mul, zero] <;> constructive_ring
 
 /-- At weight 0 the corner is gone: plain matrix addition. -/
-theorem circK_zero_weight (x y : M2 R) : circK 0 x y = add x y := by
-  apply M2.ext' <;> simp only [circK, add, mul, smul] <;> constructive_ring
+theorem circK_zero_eq_add (x y : TwoByTwoMatrix R) : circK 0 x y = add x y := by
+  apply TwoByTwoMatrix.ext <;> simp only [circK, add, mul, smul] <;> constructive_ring
 
 /-! ## 2. Determinant and trace -/
 
-/-- det(I + kA) = 1 + k·tr A + k²·det A. -/
-theorem det_one_add_smul (k : R) (x : M2 R) :
-    det (add one (smul k x)) = 1 + k * tr x + k * k * det x := by
-  simp only [det, tr, add, smul, one]; constructive_ring
+/-- determinant(I + kA) = 1 + k·trace A + k²·determinant A. -/
+theorem determinant_one_add_smul (k : R) (x : TwoByTwoMatrix R) :
+    determinant (add one (smul k x)) = 1 + k * trace x + k * k * determinant x := by
+  simp only [determinant, trace, add, smul, one]; constructive_ring
 
-theorem det_mul (x y : M2 R) : det (mul x y) = det x * det y := by
-  simp only [det, mul]; constructive_ring
+theorem determinant_of_product_equal_product_of_determinants (x y : TwoByTwoMatrix R) :
+    determinant (mul x y) = determinant x * determinant y := by
+  simp only [determinant, mul]; constructive_ring
 
-theorem tr_add (x y : M2 R) : tr (add x y) = tr x + tr y := by
-  simp only [tr, add]; constructive_ring
+theorem trace_add (x y : TwoByTwoMatrix R) : trace (add x y) = trace x + trace y := by
+  simp only [trace, add]; constructive_ring
 
 /-- The dial homomorphism, for every weight k at once (any commutative ring). -/
-theorem Dk_hom (k : R) (x y : M2 R) : Dk k (circK k x y) = CircleOp.circK k (Dk k x) (Dk k y) := by
-  simp only [Dk, tr, det, circK, add, smul, mul, CircleOp.circK]; constructive_ring
+theorem dialInvariant_circK (k : R) (x y : TwoByTwoMatrix R) :
+    dialInvariant k (circK k x y) = CircleOp.circK k (dialInvariant k x) (dialInvariant k y) := by
+  simp only [dialInvariant, trace, determinant, circK, add, smul, mul, CircleOp.circK]; constructive_ring
 
-/-- k = 1: the shifted determinant det(I + A) − 1 turns matrix ◯ into scalar ◯. -/
-theorem shifted_det_hom (x y : M2 R) :
-    det (add one (circ x y)) - 1 = CircleOp.circ (det (add one x) - 1) (det (add one y) - 1) := by
-  rw [lift, det_mul]; unfold CircleOp.circ; constructive_ring
+/-- k = 1: the shifted determinant determinant(I + A) − 1 turns matrix ◯ into scalar ◯. -/
+theorem determinant_one_add_circ_sub_one (x y : TwoByTwoMatrix R) :
+    determinant (add one (circ x y)) - 1 = CircleOp.circ (determinant (add one x) - 1) (determinant (add one y) - 1) := by
+  rw [one_add_circ, determinant_of_product_equal_product_of_determinants]; unfold CircleOp.circ; constructive_ring
 
 /-! ## 3. The off-diagonal entries set the dial -/
 
-/-- det(I + M) − 1 = m₁₁ ◯[w] m₂₂ whenever m₁₂·m₂₁ = (1 − w)·m₁₁·m₂₂. -/
-theorem coupling_sets_weight (w : R) (m : M2 R) (h : m.b * m.c = (1 - w) * m.a * m.d) :
-    det (add one m) - 1 = CircleOp.circK w m.a m.d := by
-  simp only [det, add, one, CircleOp.circK]; constructive_arith
+/-- determinant(I + M) − 1 = m₁₁ ◯[k] m₂₂ whenever m₁₂·m₂₁ = (1 − k)·m₁₁·m₂₂. -/
+theorem determinant_one_add_sub_one_eq_circK_of_coupling (k : R) (m : TwoByTwoMatrix R)
+    (coupling : m.topRight * m.bottomLeft = (1 - k) * m.topLeft * m.bottomRight) :
+    determinant (add one m) - 1 = CircleOp.circK k m.topLeft m.bottomRight := by
+  simp only [determinant, add, one, CircleOp.circK]; constructive_arith
 
 /-- No coupling (diagonal): the circle operation, weight 1. -/
-theorem diagonal_is_circ (p q : R) : det (add one ⟨p, 0, 0, q⟩) - 1 = CircleOp.circ p q := by
-  simp only [det, add, one, CircleOp.circ]; constructive_ring
+theorem determinant_one_add_diagonal_sub_one (p q : R) :
+    determinant (add one (diagonal p q)) - 1 = CircleOp.circ p q := by
+  simp only [diagonal, determinant, add, one, CircleOp.circ]; constructive_ring
 
 /-- Rank one (m₁₂m₂₁ = m₁₁m₂₂, determinant 0): plain addition, weight 0. -/
-theorem rank_one_is_add (m : M2 R) (h : m.b * m.c = m.a * m.d) :
-    det (add one m) - 1 = m.a + m.d := by
-  simp only [det, add, one]; constructive_arith
+theorem determinant_one_add_sub_one_eq_add_of_singular (m : TwoByTwoMatrix R)
+    (singular : m.topRight * m.bottomLeft = m.topLeft * m.bottomRight) :
+    determinant (add one m) - 1 = m.topLeft + m.bottomRight := by
+  simp only [determinant, add, one]; constructive_arith
 
 /-- Two by two, a matrix never commutes for free: order matters for matrix ◯. -/
 theorem circ_not_comm :
-    circ (⟨0, 1, 0, 0⟩ : M2 Int) ⟨0, 0, 1, 0⟩ ≠ circ ⟨0, 0, 1, 0⟩ ⟨0, 1, 0, 0⟩ := by
+    circ (⟨0, 1, 0, 0⟩ : TwoByTwoMatrix Int) ⟨0, 0, 1, 0⟩ ≠ circ ⟨0, 0, 1, 0⟩ ⟨0, 1, 0, 0⟩ := by
   intro h
-  have h1 := congrArg M2.a h
+  have h1 := congrArg TwoByTwoMatrix.topLeft h
   revert h1
   decide
 
 /-! ## 4. Rotations: the orthogonal condition is Xᵀ ◯[k] X = 0 -/
 
-theorem orth_lift (k : R) (x : M2 R) :
+theorem transpose_one_add_smul_mul_self (k : R) (x : TwoByTwoMatrix R) :
     mul (transpose (add one (smul k x))) (add one (smul k x))
       = add one (smul k (circK k (transpose x) x)) := by
-  apply M2.ext' <;> simp only [transpose, circK, add, mul, smul, one] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [transpose, circK, add, mul, smul, one] <;> constructive_ring
 
-/-- For X = [[x, −y], [y, x]], Xᵀ ◯[k] X is (2x + k(x² + y²))·I. -/
-theorem rotation_condition (k x y : R) :
-    circK k (transpose ⟨x, -y, y, x⟩) ⟨x, -y, y, x⟩
-      = ⟨2 * x + k * (x * x + y * y), 0, 0, 2 * x + k * (x * x + y * y)⟩ := by
-  apply M2.ext' <;> simp only [transpose, circK, add, mul, smul] <;> constructive_ring
+/-- For X = x·I + S, with S the skew matrix of y, so X = [[x, −y], [y, x]]: Xᵀ ◯[k] X is (2x + k(x² + y²))·I. -/
+theorem circK_transpose_smul_one_add_skew_self (k x y : R) :
+    circK k (transpose (add (smul x one) (skew y))) (add (smul x one) (skew y))
+      = smul (2 * x + k * (x * x + y * y)) one := by
+  apply TwoByTwoMatrix.ext <;> simp only [transpose, circK, add, mul, smul, one, skew] <;> constructive_ring
 
 /-- k = 0 drops the corner: the condition becomes Xᵀ + X = 0 (skew, the Lie algebra). -/
-theorem rotation_condition_flat (x : M2 R) : circK 0 (transpose x) x = add (transpose x) x :=
-  circK_zero_weight _ _
+theorem circK_zero_transpose_self (x : TwoByTwoMatrix R) : circK 0 (transpose x) x = add (transpose x) x :=
+  circK_zero_eq_add _ _
 
-end M2
+end Ring
+
+end CircleOp.TwoByTwoMatrix
+
+namespace LinearAlgebraCirc
+open CircleOp
+
+section Ring
+variable {R : Type} [Lean.Grind.CommRing R]
 
 /-! ## 5. Three by three -/
 
@@ -282,96 +277,102 @@ end Ring
 
 /-! ## 6. Fields: the dial homomorphism in 3×3, inverses, Cayley, the KdV pair -/
 
+end LinearAlgebraCirc
+
+namespace CircleOp.TwoByTwoMatrix
+
 section Field
 variable {K : Type} [Lean.Grind.Field K]
 
-namespace M2
+theorem mul_inv (w : TwoByTwoMatrix K) (determinant_nonzero : determinant w ≠ 0) : mul w (inv w) = one := by
+  have hd : determinant w = w.topLeft * w.bottomRight - w.topRight * w.bottomLeft := rfl
+  apply TwoByTwoMatrix.ext <;> simp only [mul, inv, one] <;> constructive_arith
 
-/-- The 2×2 inverse by the adjugate. -/
-def inv (x : M2 K) : M2 K := ⟨x.d / det x, -x.b / det x, -x.c / det x, x.a / det x⟩
-
-theorem mul_inv (w : M2 K) (h : det w ≠ 0) : mul w (inv w) = one := by
-  have hd : det w = w.a * w.d - w.b * w.c := rfl
-  apply M2.ext' <;> simp only [mul, inv, one] <;> constructive_arith
-
-theorem add_one_eq_one {w : M2 K} (h : add one w = one) : w = zero := by
-  have h1 := congrArg M2.a h
-  have h2 := congrArg M2.b h
-  have h3 := congrArg M2.c h
-  have h4 := congrArg M2.d h
+theorem eq_zero_of_one_add_eq_one {w : TwoByTwoMatrix K} (one_add_eq_one : add one w = one) : w = zero := by
+  have h1 := congrArg TwoByTwoMatrix.topLeft one_add_eq_one
+  have h2 := congrArg TwoByTwoMatrix.topRight one_add_eq_one
+  have h3 := congrArg TwoByTwoMatrix.bottomLeft one_add_eq_one
+  have h4 := congrArg TwoByTwoMatrix.bottomRight one_add_eq_one
   simp only [add, one] at h1 h2 h3 h4
-  apply M2.ext' <;> simp only [zero] <;> constructive_arith
+  apply TwoByTwoMatrix.ext <;> simp only [zero] <;> constructive_arith
 
-/-- Off the wall (det(I + A) ≠ 0) every matrix has a circle inverse: (I + A)⁻¹ − I. -/
-theorem circ_inverse (x : M2 K) (h : det (add one x) ≠ 0) :
+/-- Off the wall (determinant(I + A) ≠ 0) every matrix has a circle inverse: (I + A)⁻¹ − I. -/
+theorem circ_inv_one_add_sub_one (x : TwoByTwoMatrix K) (determinant_nonzero : determinant (add one x) ≠ 0) :
     circ x (sub (inv (add one x)) one) = zero := by
-  have hl := lift x (sub (inv (add one x)) one)
+  have hl := one_add_circ x (sub (inv (add one x)) one)
   have hz : add one (sub (inv (add one x)) one) = inv (add one x) := by
-    apply M2.ext' <;> simp only [add, sub, one] <;> constructive_ring
-  rw [hz, mul_inv (add one x) h] at hl
-  exact add_one_eq_one hl
+    apply TwoByTwoMatrix.ext <;> simp only [add, sub, one] <;> constructive_ring
+  rw [hz, mul_inv (add one x) determinant_nonzero] at hl
+  exact eq_zero_of_one_add_eq_one hl
 
 /-- Matrix circle-operation subtraction X ⊟ A = (X − A)(I + A)⁻¹. -/
-def msubM (x a : M2 K) : M2 K := mul (sub x a) (inv (add one a))
+def circDifference (x a : TwoByTwoMatrix K) : TwoByTwoMatrix K := mul (sub x a) (inv (add one a))
 
-theorem msub_undo_W (x w : M2 K) (h : det w ≠ 0) :
+theorem circ_mul_inv_sub_one (x w : TwoByTwoMatrix K) (determinant_nonzero : determinant w ≠ 0) :
     circ (mul (sub x (sub w one)) (inv w)) (sub w one) = x := by
-  have hd : det w = w.a * w.d - w.b * w.c := rfl
-  apply M2.ext' <;> simp only [circ, add, sub, mul, inv, one] <;> constructive_arith
+  have hd : determinant w = w.topLeft * w.bottomRight - w.topRight * w.bottomLeft := rfl
+  apply TwoByTwoMatrix.ext <;> simp only [circ, add, sub, mul, inv, one] <;> constructive_arith
 
 /-- ⊟ undoes ◯: (X ⊟ A) ◯ A = X, off the wall. -/
-theorem msub_undo (x a : M2 K) (h : det (add one a) ≠ 0) : circ (msubM x a) a = x := by
+theorem circDifference_circ_cancel (x a : TwoByTwoMatrix K) (determinant_nonzero : determinant (add one a) ≠ 0) :
+    circ (circDifference x a) a = x := by
   have hA : sub (add one a) one = a := by
-    apply M2.ext' <;> simp only [sub, add, one] <;> constructive_ring
-  have := msub_undo_W x (add one a) h
+    apply TwoByTwoMatrix.ext <;> simp only [sub, add, one] <;> constructive_ring
+  have := circ_mul_inv_sub_one x (add one a) determinant_nonzero
   rw [hA] at this
   exact this
 
-/-- The 2×2 skew matrix [[0, −s], [s, 0]]. -/
-def skew (s : K) : M2 K := ⟨0, -s, s, 0⟩
+/-- The rational rotation of s: the Cayley transform (I + S)⁻¹(I − S) of the skew matrix S = [[0, −s], [s, 0]]. -/
+def rationalRotation (s : K) : TwoByTwoMatrix K := mul (inv (add one (skew s))) (sub one (skew s))
 
-/-- The Cayley transform (I + S)⁻¹(I − S). -/
-def cayley (s : K) : M2 K := mul (inv (add one (skew s))) (sub one (skew s))
-
-theorem det_one_add_skew (s : K) : det (add one (skew s)) = 1 + s * s := by
-  simp only [det, add, one, skew]; constructive_ring
+theorem determinant_one_add_skew (s : K) : determinant (add one (skew s)) = 1 + s * s := by
+  simp only [determinant, add, one, skew]; constructive_ring
 
 /-- The Cayley transform of a skew matrix is the rational rotation
     [[p, q], [−q, p]] with p = (1 − s²)/(1 + s²), q = 2s/(1 + s²). -/
-theorem cayley_eq (s : K) :
-    cayley s = ⟨(1 - s * s) / (1 + s * s), 2 * s / (1 + s * s),
+theorem rationalRotation_eq (s : K) :
+    rationalRotation s = ⟨(1 - s * s) / (1 + s * s), 2 * s / (1 + s * s),
                 -(2 * s) / (1 + s * s), (1 - s * s) / (1 + s * s)⟩ := by
-  apply M2.ext' <;>
-  · simp only [cayley, mul, inv]
-    rw [det_one_add_skew]
+  apply TwoByTwoMatrix.ext <;>
+  · simp only [rationalRotation, mul, inv]
+    rw [determinant_one_add_skew]
     simp only [add, sub, one, skew]
     constructive_arith
 
 /-- The Cayley transform is circle-operation subtraction of S from its transpose: I + (Sᵀ ⊟ S). -/
-theorem cayley_is_msub (s : K) (h : 1 + s * s ≠ 0) :
-    cayley s = add one (msubM (transpose (skew s)) (skew s)) := by
-  rw [cayley_eq s]
-  apply M2.ext' <;>
-  · simp only [msubM, mul, inv]
-    rw [det_one_add_skew]
+theorem rationalRotation_eq_one_add_circDifference (s : K) (one_add_mul_self_nonzero : 1 + s * s ≠ 0) :
+    rationalRotation s = add one (circDifference (transpose (skew s)) (skew s)) := by
+  rw [rationalRotation_eq s]
+  apply TwoByTwoMatrix.ext <;>
+  · simp only [circDifference, mul, inv]
+    rw [determinant_one_add_skew]
     simp only [add, sub, one, skew, transpose]
     constructive_arith
 
 /-- The Cayley point lies on the unit circle (the matrix is a rotation). -/
-theorem cayley_on_circle (s : K) (h : 1 + s * s ≠ 0) :
+theorem rationalRotation.mul_self_add_mul_self_eq_one (s : K) (one_add_mul_self_nonzero : 1 + s * s ≠ 0) :
     ((1 - s * s) / (1 + s * s)) * ((1 - s * s) / (1 + s * s))
       + (2 * s / (1 + s * s)) * (2 * s / (1 + s * s)) = 1 := by
   constructive_arith
 
 /-- The same point, shifted by −1, satisfies the k = 1 rotation condition 2x + x² + y² = 0:
     it lies on the circle centred at the wall −1. -/
-theorem cayley_on_wall_circle (s : K) (h : 1 + s * s ≠ 0) :
+theorem rationalRotation.two_mul_add_mul_self_add_mul_self_eq_zero (s : K)
+    (one_add_mul_self_nonzero : 1 + s * s ≠ 0) :
     2 * ((1 - s * s) / (1 + s * s) - 1)
       + ((1 - s * s) / (1 + s * s) - 1) * ((1 - s * s) / (1 + s * s) - 1)
       + (2 * s / (1 + s * s)) * (2 * s / (1 + s * s)) = 0 := by
   constructive_arith
 
-end M2
+end Field
+
+end CircleOp.TwoByTwoMatrix
+
+namespace LinearAlgebraCirc
+open CircleOp
+
+section Field
+variable {K : Type} [Lean.Grind.Field K]
 
 /-- The weighted rotation condition is a circle through 0 centred at the weighted wall −1/k. -/
 theorem rotation_circle (k x y : K) (hk : k ≠ 0) :
@@ -384,9 +385,9 @@ theorem rotation_circle (k x y : K) (hk : k ≠ 0) :
     det(I + M) is Hirota's τ = 1 + E₁ + E₂ + ((k₁ − k₂)/(k₁ + k₂))²·E₁E₂. -/
 theorem kdv_two_soliton (k1 k2 E1 E2 m : K) (hs : k1 + k2 ≠ 0)
     (hm : m * m = 4 * k1 * k2 / ((k1 + k2) * (k1 + k2)) * E1 * E2) :
-    M2.det (M2.add M2.one ⟨E1, m, m, E2⟩)
+    TwoByTwoMatrix.determinant (TwoByTwoMatrix.add TwoByTwoMatrix.one ⟨E1, m, m, E2⟩)
       = 1 + E1 + E2 + ((k1 - k2) / (k1 + k2)) * ((k1 - k2) / (k1 + k2)) * E1 * E2 := by
-  simp only [M2.det, M2.add, M2.one]; constructive_arith
+  simp only [TwoByTwoMatrix.determinant, TwoByTwoMatrix.add, TwoByTwoMatrix.one]; constructive_arith
 
 end Field
 
@@ -403,18 +404,18 @@ variable {R : Type} [Lean.Grind.CommRing R]
 def sadd (u v : R) : R := u + v + 1
 
 /-- A fused-linear map: shift to the box corner, apply M, shift back. -/
-def fl1 (m : M2 R) (v1 v2 : R) : R := -1 + (m.a * (1 + v1) + m.b * (1 + v2))
-def fl2 (m : M2 R) (v1 v2 : R) : R := -1 + (m.c * (1 + v1) + m.d * (1 + v2))
+def fl1 (m : TwoByTwoMatrix R) (v1 v2 : R) : R := -1 + (m.topLeft * (1 + v1) + m.topRight * (1 + v2))
+def fl2 (m : TwoByTwoMatrix R) (v1 v2 : R) : R := -1 + (m.bottomLeft * (1 + v1) + m.bottomRight * (1 + v2))
 
-theorem fl_fixes_wall (m : M2 R) : fl1 m (-1) (-1) = -1 ∧ fl2 m (-1) (-1) = -1 := by
+theorem fl_fixes_wall (m : TwoByTwoMatrix R) : fl1 m (-1) (-1) = -1 ∧ fl2 m (-1) (-1) = -1 := by
   unfold fl1 fl2; constructor <;> constructive_ring
 
-theorem fl_sadd (m : M2 R) (u1 u2 v1 v2 : R) :
+theorem fl_sadd (m : TwoByTwoMatrix R) (u1 u2 v1 v2 : R) :
     fl1 m (sadd u1 v1) (sadd u2 v2) = sadd (fl1 m u1 u2) (fl1 m v1 v2) ∧
     fl2 m (sadd u1 v1) (sadd u2 v2) = sadd (fl2 m u1 u2) (fl2 m v1 v2) := by
   unfold fl1 fl2 sadd; constructor <;> constructive_ring
 
-theorem fl_scale (m : M2 R) (c v1 v2 : R) :
+theorem fl_scale (m : TwoByTwoMatrix R) (c v1 v2 : R) :
     fl1 m (circ c v1) (circ c v2) = circ c (fl1 m v1 v2) ∧
     fl2 m (circ c v1) (circ c v2) = circ c (fl2 m v1 v2) := by
   unfold fl1 fl2 circ; constructor <;> constructive_ring

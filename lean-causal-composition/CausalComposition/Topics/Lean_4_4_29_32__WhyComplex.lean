@@ -52,7 +52,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals
 
 namespace WhyComplex
 
-open Lean.Grind ComplexAnalysis LinearAlgebraCirc Moves.Limits.ComplexFromConstructiveReals
+open Lean.Grind ComplexAnalysis CircleOp Moves.Limits.ComplexFromConstructiveReals
+open TwoByTwoMatrix (one zero smul transpose)
 
 /-- **Reals: no quarter turn.** No constructive real squares to −1, so a cell of plain numbers has no J. -/
 theorem real_no_turn (c : ConstructiveReal) : c * c ≠ -1 := mul_self_ne_neg_one c
@@ -238,58 +239,64 @@ end ComplexPair
 
 /-! ## W2: what products of local reads see
 
-A joint value of two cells is a 2×2 table of 2×2 blocks (`M2 (M2 S)`): block (i, j) belongs to the first cell's
-row i and column j, and the entry (k, l) inside it to the second cell's. A read at each cell gives the joint read
-`kron A B`, whose block (i, j) is A's entry (i, j) times B. A joint value P weighs a joint read E by the trace of
+A joint value of two cells is a 2×2 table of 2×2 blocks (`TwoByTwoMatrix (TwoByTwoMatrix S)`): block (i, j) belongs to
+the first cell's row i and column j, and the entry (k, l) inside it to the second cell's. A read at each cell
+gives the joint read `kron A B`, whose block (i, j) is A's entry (i, j) times B. A joint value P weighs a joint read E by the trace of
 their product, Σ P(i, j, k, l)·E(j, i, l, k) (`trProd`). -/
 
 section LocalReads
 variable {S : Type} [CommRing S]
 
 /-- The joint read of a read at each cell (the Kronecker product A ⊗ B). -/
-def kron (A B : M2 S) : M2 (M2 S) := ⟨M2.smul A.a B, M2.smul A.b B, M2.smul A.c B, M2.smul A.d B⟩
+def kron (A B : TwoByTwoMatrix S) : TwoByTwoMatrix (TwoByTwoMatrix S) :=
+  ⟨smul A.topLeft B, smul A.topRight B,
+   smul A.bottomLeft B, smul A.bottomRight B⟩
 
 /-- The trace of a product of two 2×2 tables: tr(M·N). -/
-def tdot (M N : M2 S) : S := M.a * N.a + M.b * N.c + M.c * N.b + M.d * N.d
+def tdot (M N : TwoByTwoMatrix S) : S :=
+  M.topLeft * N.topLeft + M.topRight * N.bottomLeft + M.bottomLeft * N.topRight + M.bottomRight * N.bottomRight
 
 /-- **The weight a joint value gives a joint read**: the trace of their product, tr(P·E). -/
-def trProd (P E : M2 (M2 S)) : S := tdot P.a E.a + tdot P.b E.c + tdot P.c E.b + tdot P.d E.d
+def trProd (P E : TwoByTwoMatrix (TwoByTwoMatrix S)) : S :=
+  tdot P.topLeft E.topLeft + tdot P.topRight E.bottomLeft + tdot P.bottomLeft E.topRight + tdot P.bottomRight E.bottomRight
 
 /-- The joint value that is 0 everywhere. -/
-def jointZero : M2 (M2 S) := ⟨M2.zero, M2.zero, M2.zero, M2.zero⟩
+def jointZero : TwoByTwoMatrix (TwoByTwoMatrix S) :=
+  ⟨zero, zero, zero, zero⟩
 
 /-- A scale on the first cell's read comes out of the weight. -/
-theorem trProd_kron_smul_left (P : M2 (M2 S)) (c : S) (A B : M2 S) :
-    trProd P (kron (M2.smul c A) B) = c * trProd P (kron A B) := by
-  simp only [trProd, tdot, kron, M2.smul]; constructive_ring
+theorem trProd_kron_smul_left (P : TwoByTwoMatrix (TwoByTwoMatrix S)) (c : S) (A B : TwoByTwoMatrix S) :
+    trProd P (kron (smul c A) B) = c * trProd P (kron A B) := by
+  simp only [trProd, tdot, kron, smul]; constructive_ring
 
 /-- A scale on the second cell's read comes out of the weight. -/
-theorem trProd_kron_smul_right (P : M2 (M2 S)) (c : S) (A B : M2 S) :
-    trProd P (kron A (M2.smul c B)) = c * trProd P (kron A B) := by
-  simp only [trProd, tdot, kron, M2.smul]; constructive_ring
+theorem trProd_kron_smul_right (P : TwoByTwoMatrix (TwoByTwoMatrix S)) (c : S) (A B : TwoByTwoMatrix S) :
+    trProd P (kron A (smul c B)) = c * trProd P (kron A B) := by
+  simp only [trProd, tdot, kron, smul]; constructive_ring
 
 /-- The real reads at a cell: 1, σx, the real quarter turn Y = [[0, 1], [−1, 0]] and σz. -/
-def readOne : M2 S := M2.one
+def readOne : TwoByTwoMatrix S := one
 /-- σx = [[0, 1], [1, 0]]. -/
-def readX : M2 S := ⟨0, 1, 1, 0⟩
+def readX : TwoByTwoMatrix S := ⟨0, 1, 1, 0⟩
 /-- The real quarter turn Y = [[0, 1], [−1, 0]], Y·Y = −1. -/
-def readY : M2 S := ⟨0, 1, -1, 0⟩
+def readY : TwoByTwoMatrix S := ⟨0, 1, -1, 0⟩
 /-- σz = [[1, 0], [0, −1]]. -/
-def readZ : M2 S := ⟨1, 0, 0, -1⟩
+def readZ : TwoByTwoMatrix S := ⟨1, 0, 0, -1⟩
 
 /-- **Two real cells hide a record (W2).** The joint value Y⊗Y is symmetric (its entry at (i, j, k, l) equals the one
 at (j, i, l, k)) and nonzero wherever 1 ≠ 0, yet every product of symmetric local reads gives it weight zero:
 adding it to a joint state changes no local read at all. -/
 theorem rebit_hidden :
-    (kron (readY : M2 S) readY).a = (kron (readY : M2 S) readY).a ∧
-    (kron (readY : M2 S) readY).b = M2.transpose (kron (readY : M2 S) readY).c ∧
-    (kron (readY : M2 S) readY).b.b = 1 ∧
-    ∀ A B : M2 S, A.b = A.c → B.b = B.c → trProd (kron readY readY) (kron A B) = 0 := by
+    (kron (readY : TwoByTwoMatrix S) readY).topLeft = (kron (readY : TwoByTwoMatrix S) readY).topLeft ∧
+    (kron (readY : TwoByTwoMatrix S) readY).topRight = transpose (kron (readY : TwoByTwoMatrix S) readY).bottomLeft ∧
+    (kron (readY : TwoByTwoMatrix S) readY).topRight.topRight = 1 ∧
+    ∀ A B : TwoByTwoMatrix S, A.topRight = A.bottomLeft → B.topRight = B.bottomLeft →
+      trProd (kron readY readY) (kron A B) = 0 := by
   refine ⟨rfl, ?_, ?_, ?_⟩
-  · apply M2.ext' <;> simp only [kron, M2.smul, M2.transpose, readY] <;> constructive_ring
+  · apply TwoByTwoMatrix.ext <;> simp only [kron, smul, transpose, readY] <;> constructive_ring
   · show (1 : S) * 1 = 1; constructive_ring
   · intro A B hA hB
-    simp only [trProd, tdot, kron, M2.smul, readY]
+    simp only [trProd, tdot, kron, smul, readY]
     rw [hA, hB]; constructive_ring
 
 end LocalReads
@@ -305,18 +312,18 @@ theorem hidden_is_local_over_complex (a b : Cx R) : (Cx.I * a) * (Cx.I * b) = -(
     _ = -(a * b) := by rw [Cx.I_mul_I_eq_neg_one]; constructive_ring
 
 /-- σy = [[0, −i], [i, 0]], the Hermitian read the real quarter turn becomes over the complex numbers. -/
-def readSigmaY : M2 (Cx R) := ⟨0, -Cx.I, Cx.I, 0⟩
+def readSigmaY : TwoByTwoMatrix (Cx R) := ⟨0, -Cx.I, Cx.I, 0⟩
 
 /-- **The Pauli reads** 1, σx, σy, σz at a cell: the Hermitian 2×2 reads. -/
-def pauli : Fin 4 → M2 (Cx R)
+def pauli : Fin 4 → TwoByTwoMatrix (Cx R)
   | ⟨0, _⟩ => readOne
   | ⟨1, _⟩ => readX
   | ⟨2, _⟩ => readSigmaY
   | _ => readZ
 
 /-- The real quarter turn is i times σy: Y = i·σy. -/
-theorem readY_eq : (readY : M2 (Cx R)) = M2.smul Cx.I readSigmaY := by
-  apply M2.ext'
+theorem readY_eq : (readY : TwoByTwoMatrix (Cx R)) = smul Cx.I readSigmaY := by
+  apply TwoByTwoMatrix.ext
   · show (0 : Cx R) = Cx.I * 0; constructive_ring
   · show (1 : Cx R) = Cx.I * -Cx.I
     calc (1 : Cx R) = -(Cx.I * Cx.I) := by rw [Cx.I_mul_I_eq_neg_one]; constructive_ring
@@ -331,13 +338,14 @@ Needs only that 2 has a half.
     Proof: each entry of the joint value, times 4, is a signed sum of four of the weights against products of the
 real reads 1, σx, Y and σz (the reads form a basis whose traces are ±2), and Y = i·σy turns the σy weights into
 these. -/
-theorem local_reads_see_every_joint_value {h : R} (h2 : 2 * h = 1) (D : M2 (M2 (Cx R)))
+theorem local_reads_see_every_joint_value {h : R} (h2 : 2 * h = 1)
+    (D : TwoByTwoMatrix (TwoByTwoMatrix (Cx R)))
     (hw : ∀ a b : Fin 4, trProd D (kron (pauli a) (pauli b)) = 0) : D = jointZero := by
   have h2c : (2 : Cx R) * Cx.ofReal h = 1 := Cx.ext'
     (by show (2 : R) * h - 0 * 0 = 1; rw [h2]; constructive_ring) (by show (2 : R) * 0 + 0 * h = 0; constructive_ring)
-  have sy : ∀ A : M2 (Cx R), trProd D (kron readY A) = Cx.I * trProd D (kron readSigmaY A) := fun A => by
+  have sy : ∀ A : TwoByTwoMatrix (Cx R), trProd D (kron readY A) = Cx.I * trProd D (kron readSigmaY A) := fun A => by
     rw [readY_eq, trProd_kron_smul_left]
-  have sy' : ∀ A : M2 (Cx R), trProd D (kron A readY) = Cx.I * trProd D (kron A readSigmaY) := fun A => by
+  have sy' : ∀ A : TwoByTwoMatrix (Cx R), trProd D (kron A readY) = Cx.I * trProd D (kron A readSigmaY) := fun A => by
     rw [readY_eq, trProd_kron_smul_right]
   have z00 : trProd D (kron readOne readOne) = 0 := hw 0 0
   have z01 : trProd D (kron readOne readX) = 0 := hw 0 1
@@ -362,58 +370,58 @@ theorem local_reads_see_every_joint_value {h : R} (h2 : 2 * h = 1) (D : M2 (M2 (
     rw [sy]; have : trProd D (kron readSigmaY readZ) = 0 := hw 2 3; rw [this]; constructive_ring
   have z22 : trProd D (kron readY readY) = 0 := by
     rw [sy, sy']; have : trProd D (kron readSigmaY readSigmaY) = 0 := hw 2 2; rw [this]; constructive_ring
-  have eaa : (4 : Cx R) * D.a.a = trProd D (kron readOne readOne) + trProd D (kron readOne readZ) + trProd D (kron readZ readOne) + trProd D (kron readZ readZ) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have eaa : (4 : Cx R) * D.topLeft.topLeft = trProd D (kron readOne readOne) + trProd D (kron readOne readZ) + trProd D (kron readZ readOne) + trProd D (kron readZ readZ) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z00, z03, z30, z33] at eaa
-  have eab : (4 : Cx R) * D.a.b = trProd D (kron readOne readX) - trProd D (kron readOne readY) + trProd D (kron readZ readX) - trProd D (kron readZ readY) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have eab : (4 : Cx R) * D.topLeft.topRight = trProd D (kron readOne readX) - trProd D (kron readOne readY) + trProd D (kron readZ readX) - trProd D (kron readZ readY) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z01, z02, z31, z32] at eab
-  have eac : (4 : Cx R) * D.a.c = trProd D (kron readOne readX) + trProd D (kron readOne readY) + trProd D (kron readZ readX) + trProd D (kron readZ readY) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have eac : (4 : Cx R) * D.topLeft.bottomLeft = trProd D (kron readOne readX) + trProd D (kron readOne readY) + trProd D (kron readZ readX) + trProd D (kron readZ readY) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z01, z02, z31, z32] at eac
-  have ead : (4 : Cx R) * D.a.d = trProd D (kron readOne readOne) - trProd D (kron readOne readZ) + trProd D (kron readZ readOne) - trProd D (kron readZ readZ) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have ead : (4 : Cx R) * D.topLeft.bottomRight = trProd D (kron readOne readOne) - trProd D (kron readOne readZ) + trProd D (kron readZ readOne) - trProd D (kron readZ readZ) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z00, z03, z30, z33] at ead
-  have eba : (4 : Cx R) * D.b.a = trProd D (kron readX readOne) + trProd D (kron readX readZ) - trProd D (kron readY readOne) - trProd D (kron readY readZ) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have eba : (4 : Cx R) * D.topRight.topLeft = trProd D (kron readX readOne) + trProd D (kron readX readZ) - trProd D (kron readY readOne) - trProd D (kron readY readZ) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z10, z13, z20, z23] at eba
-  have ebb : (4 : Cx R) * D.b.b = trProd D (kron readX readX) - trProd D (kron readX readY) - trProd D (kron readY readX) + trProd D (kron readY readY) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have ebb : (4 : Cx R) * D.topRight.topRight = trProd D (kron readX readX) - trProd D (kron readX readY) - trProd D (kron readY readX) + trProd D (kron readY readY) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z11, z12, z21, z22] at ebb
-  have ebc : (4 : Cx R) * D.b.c = trProd D (kron readX readX) + trProd D (kron readX readY) - trProd D (kron readY readX) - trProd D (kron readY readY) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have ebc : (4 : Cx R) * D.topRight.bottomLeft = trProd D (kron readX readX) + trProd D (kron readX readY) - trProd D (kron readY readX) - trProd D (kron readY readY) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z11, z12, z21, z22] at ebc
-  have ebd : (4 : Cx R) * D.b.d = trProd D (kron readX readOne) - trProd D (kron readX readZ) - trProd D (kron readY readOne) + trProd D (kron readY readZ) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have ebd : (4 : Cx R) * D.topRight.bottomRight = trProd D (kron readX readOne) - trProd D (kron readX readZ) - trProd D (kron readY readOne) + trProd D (kron readY readZ) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z10, z13, z20, z23] at ebd
-  have eca : (4 : Cx R) * D.c.a = trProd D (kron readX readOne) + trProd D (kron readX readZ) + trProd D (kron readY readOne) + trProd D (kron readY readZ) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have eca : (4 : Cx R) * D.bottomLeft.topLeft = trProd D (kron readX readOne) + trProd D (kron readX readZ) + trProd D (kron readY readOne) + trProd D (kron readY readZ) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z10, z13, z20, z23] at eca
-  have ecb : (4 : Cx R) * D.c.b = trProd D (kron readX readX) - trProd D (kron readX readY) + trProd D (kron readY readX) - trProd D (kron readY readY) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have ecb : (4 : Cx R) * D.bottomLeft.topRight = trProd D (kron readX readX) - trProd D (kron readX readY) + trProd D (kron readY readX) - trProd D (kron readY readY) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z11, z12, z21, z22] at ecb
-  have ecc : (4 : Cx R) * D.c.c = trProd D (kron readX readX) + trProd D (kron readX readY) + trProd D (kron readY readX) + trProd D (kron readY readY) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have ecc : (4 : Cx R) * D.bottomLeft.bottomLeft = trProd D (kron readX readX) + trProd D (kron readX readY) + trProd D (kron readY readX) + trProd D (kron readY readY) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z11, z12, z21, z22] at ecc
-  have ecd : (4 : Cx R) * D.c.d = trProd D (kron readX readOne) - trProd D (kron readX readZ) + trProd D (kron readY readOne) - trProd D (kron readY readZ) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have ecd : (4 : Cx R) * D.bottomLeft.bottomRight = trProd D (kron readX readOne) - trProd D (kron readX readZ) + trProd D (kron readY readOne) - trProd D (kron readY readZ) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z10, z13, z20, z23] at ecd
-  have eda : (4 : Cx R) * D.d.a = trProd D (kron readOne readOne) + trProd D (kron readOne readZ) - trProd D (kron readZ readOne) - trProd D (kron readZ readZ) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have eda : (4 : Cx R) * D.bottomRight.topLeft = trProd D (kron readOne readOne) + trProd D (kron readOne readZ) - trProd D (kron readZ readOne) - trProd D (kron readZ readZ) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z00, z03, z30, z33] at eda
-  have edb : (4 : Cx R) * D.d.b = trProd D (kron readOne readX) - trProd D (kron readOne readY) - trProd D (kron readZ readX) + trProd D (kron readZ readY) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have edb : (4 : Cx R) * D.bottomRight.topRight = trProd D (kron readOne readX) - trProd D (kron readOne readY) - trProd D (kron readZ readX) + trProd D (kron readZ readY) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z01, z02, z31, z32] at edb
-  have edc : (4 : Cx R) * D.d.c = trProd D (kron readOne readX) + trProd D (kron readOne readY) - trProd D (kron readZ readX) - trProd D (kron readZ readY) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have edc : (4 : Cx R) * D.bottomRight.bottomLeft = trProd D (kron readOne readX) + trProd D (kron readOne readY) - trProd D (kron readZ readX) - trProd D (kron readZ readY) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z01, z02, z31, z32] at edc
-  have edd : (4 : Cx R) * D.d.d = trProd D (kron readOne readOne) - trProd D (kron readOne readZ) - trProd D (kron readZ readOne) + trProd D (kron readZ readZ) := by
-    simp only [trProd, tdot, kron, M2.smul, readOne, readX, readY, readZ, M2.one]; constructive_ring
+  have edd : (4 : Cx R) * D.bottomRight.bottomRight = trProd D (kron readOne readOne) - trProd D (kron readOne readZ) - trProd D (kron readZ readOne) + trProd D (kron readZ readZ) := by
+    simp only [trProd, tdot, kron, smul, readOne, readX, readY, readZ, one]; constructive_ring
   rw [z00, z03, z30, z33] at edd
-  exact M2.ext' (M2.ext' (eq_zero_of_four_mul_eq_zero h2c (by rw [eaa]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [eab]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [eac]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ead]; constructive_ring)))
-    (M2.ext' (eq_zero_of_four_mul_eq_zero h2c (by rw [eba]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ebb]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ebc]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ebd]; constructive_ring)))
-    (M2.ext' (eq_zero_of_four_mul_eq_zero h2c (by rw [eca]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ecb]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ecc]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ecd]; constructive_ring)))
-    (M2.ext' (eq_zero_of_four_mul_eq_zero h2c (by rw [eda]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [edb]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [edc]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [edd]; constructive_ring)))
+  exact TwoByTwoMatrix.ext (TwoByTwoMatrix.ext (eq_zero_of_four_mul_eq_zero h2c (by rw [eaa]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [eab]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [eac]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ead]; constructive_ring)))
+    (TwoByTwoMatrix.ext (eq_zero_of_four_mul_eq_zero h2c (by rw [eba]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ebb]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ebc]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ebd]; constructive_ring)))
+    (TwoByTwoMatrix.ext (eq_zero_of_four_mul_eq_zero h2c (by rw [eca]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ecb]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ecc]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [ecd]; constructive_ring)))
+    (TwoByTwoMatrix.ext (eq_zero_of_four_mul_eq_zero h2c (by rw [eda]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [edb]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [edc]; constructive_ring)) (eq_zero_of_four_mul_eq_zero h2c (by rw [edd]; constructive_ring)))
 
 
 end ComplexReads

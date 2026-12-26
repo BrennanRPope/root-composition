@@ -19,6 +19,7 @@
   9. No functor half power set: the size skeleton of H ∘ H ≅ P fails at sizes 0, 1, 2.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
@@ -102,52 +103,34 @@ theorem centre_fixed (r d x : Int) (h : r * x = -d) : app (r, d) x = x := by
 
 /-! ## 3. Order inside the formula costs grouping -/
 
-/-- 2×2 integer matrices (local copy, rows (a b) (c d)). -/
-structure M2 where
-  a : Int
-  b : Int
-  c : Int
-  d : Int
-deriving DecidableEq, Repr
-
-namespace M2
-def add (x y : M2) : M2 := ⟨x.a + y.a, x.b + y.b, x.c + y.c, x.d + y.d⟩
-def sub (x y : M2) : M2 := ⟨x.a - y.a, x.b - y.b, x.c - y.c, x.d - y.d⟩
-def mul (x y : M2) : M2 :=
-  ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
-def smul (s : Int) (x : M2) : M2 := ⟨s * x.a, s * x.b, s * x.c, s * x.d⟩
-def neg (x : M2) : M2 := ⟨-x.a, -x.b, -x.c, -x.d⟩
-theorem ext' {x y : M2} (h1 : x.a = y.a) (h2 : x.b = y.b) (h3 : x.c = y.c) (h4 : x.d = y.d) : x = y := by
-  cases x; cases y; simp_all
-end M2
-
-open M2 in
+open TwoByTwoMatrix in
 /-- The order-weighted circle operation: a + b + α·ab + β·ba. -/
-def mutAdd (al be : Int) (x y : M2) : M2 := add (add x y) (add (smul al (mul x y)) (smul be (mul y x)))
+def mutAdd (al be : Int) (x y : TwoByTwoMatrix Int) : TwoByTwoMatrix Int :=
+  add (add x y) (add (smul al (mul x y)) (smul be (mul y x)))
 
-open M2 in
+open TwoByTwoMatrix in
 /-- Its order error is (α − β) times the commutator: the order part is a Lie bracket. -/
-theorem mut_comm (al be : Int) (x y : M2) :
+theorem mut_comm (al be : Int) (x y : TwoByTwoMatrix Int) :
     sub (mutAdd al be x y) (mutAdd al be y x) = smul (al - be) (sub (mul x y) (mul y x)) := by
-  apply ext' <;> simp only [mutAdd, add, sub, smul, mul] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [mutAdd, add, sub, smul, mul] <;> constructive_ring
 
-open M2 in
+open TwoByTwoMatrix in
 /-- Every weighting stays flexible: (a ◯ b) ◯ a = a ◯ (b ◯ a). -/
-theorem mut_flexible (al be : Int) (x y : M2) :
+theorem mut_flexible (al be : Int) (x y : TwoByTwoMatrix Int) :
     mutAdd al be (mutAdd al be x y) x = mutAdd al be x (mutAdd al be y x) := by
-  apply ext' <;> simp only [mutAdd, add, smul, mul] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [mutAdd, add, smul, mul] <;> constructive_ring
 
-def E11 : M2 := ⟨1, 0, 0, 0⟩
-def E12 : M2 := ⟨0, 1, 0, 0⟩
-def E21 : M2 := ⟨0, 0, 1, 0⟩
+def E11 : TwoByTwoMatrix Int := ⟨1, 0, 0, 0⟩
+def E12 : TwoByTwoMatrix Int := ⟨0, 1, 0, 0⟩
+def E21 : TwoByTwoMatrix Int := ⟨0, 0, 1, 0⟩
 
-open M2 in
+open TwoByTwoMatrix in
 /-- On E11, E12, E21 the grouping error is αβ times the fixed matrix [[1,0],[0,−1]]. -/
 theorem mut_assoc_error (al be : Int) :
     sub (mutAdd al be (mutAdd al be E12 E21) E11) (mutAdd al be E12 (mutAdd al be E21 E11)) = smul (al * be) ⟨1, 0, 0, -1⟩ := by
-  apply ext' <;> simp only [mutAdd, add, sub, smul, mul, E11, E12, E21] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [mutAdd, add, sub, smul, mul, E11, E12, E21] <;> constructive_ring
 
-open M2 in
+open TwoByTwoMatrix in
 /-- So order-in-the-formula is associative on these three only at the ends αβ = 0. -/
 theorem mut_assoc_only_at_ends (al be : Int) :
     mutAdd al be (mutAdd al be E12 E21) E11 = mutAdd al be E12 (mutAdd al be E21 E11) ↔ al * be = 0 := by
@@ -155,33 +138,33 @@ theorem mut_assoc_only_at_ends (al be : Int) :
   · intro h
     have e := mut_assoc_error al be
     rw [h] at e
-    have := congrArg M2.a e
+    have := congrArg TwoByTwoMatrix.topLeft e
     simp only [sub, smul] at this; constructive_linarith
   · intro h
     have e := mut_assoc_error al be
     rw [h] at e
-    apply ext'
-    · have := congrArg M2.a e; simp only [sub, smul] at this; constructive_linarith
-    · have := congrArg M2.b e; simp only [sub, smul] at this; constructive_linarith
-    · have := congrArg M2.c e; simp only [sub, smul] at this; constructive_linarith
-    · have := congrArg M2.d e; simp only [sub, smul] at this; constructive_linarith
+    apply TwoByTwoMatrix.ext
+    · have := congrArg TwoByTwoMatrix.topLeft e; simp only [sub, smul] at this; constructive_linarith
+    · have := congrArg TwoByTwoMatrix.topRight e; simp only [sub, smul] at this; constructive_linarith
+    · have := congrArg TwoByTwoMatrix.bottomLeft e; simp only [sub, smul] at this; constructive_linarith
+    · have := congrArg TwoByTwoMatrix.bottomRight e; simp only [sub, smul] at this; constructive_linarith
 
 /-! ## 4. Anticommuting forces "at most once" -/
 
-open M2 in
+open TwoByTwoMatrix in
 /-- If swapping two copies of x costs a sign (x·x = −x·x), then x·x = 0. -/
-theorem anticommute_self_zero (x : M2) (h : mul x x = neg (mul x x)) : mul x x = ⟨0, 0, 0, 0⟩ := by
-  have h1 := congrArg M2.a h; have h2 := congrArg M2.b h
-  have h3 := congrArg M2.c h; have h4 := congrArg M2.d h
+theorem anticommute_self_zero (x : TwoByTwoMatrix Int) (h : mul x x = neg (mul x x)) : mul x x = ⟨0, 0, 0, 0⟩ := by
+  have h1 := congrArg TwoByTwoMatrix.topLeft h; have h2 := congrArg TwoByTwoMatrix.topRight h
+  have h3 := congrArg TwoByTwoMatrix.bottomLeft h; have h4 := congrArg TwoByTwoMatrix.bottomRight h
   simp only [neg] at h1 h2 h3 h4
-  apply ext' <;> simp only <;> constructive_linarith
+  apply TwoByTwoMatrix.ext <;> simp only <;> constructive_linarith
 
-def PX : M2 := ⟨0, 1, 1, 0⟩
-def PZ : M2 := ⟨1, 0, 0, -1⟩
+def PX : TwoByTwoMatrix Int := ⟨0, 1, 1, 0⟩
+def PZ : TwoByTwoMatrix Int := ⟨1, 0, 0, -1⟩
 
 /-- Pauli X and Z: each squares to 1 and they anticommute (order dial q = −1). -/
-theorem pauli : M2.mul PX PX = ⟨1, 0, 0, 1⟩ ∧ M2.mul PZ PZ = ⟨1, 0, 0, 1⟩ ∧
-    M2.mul PZ PX = M2.neg (M2.mul PX PZ) := by decide
+theorem pauli : TwoByTwoMatrix.mul PX PX = ⟨1, 0, 0, 1⟩ ∧ TwoByTwoMatrix.mul PZ PZ = ⟨1, 0, 0, 1⟩ ∧
+    TwoByTwoMatrix.mul PZ PX = TwoByTwoMatrix.neg (TwoByTwoMatrix.mul PX PZ) := by decide
 
 /-! ## 5. The discrete Weyl relation -/
 

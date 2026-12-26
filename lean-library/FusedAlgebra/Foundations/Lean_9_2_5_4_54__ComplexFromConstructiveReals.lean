@@ -208,67 +208,67 @@ end Generic
 /-! ## The bridge to the plane, over any commutative ring -/
 
 section Plane
-open Lean.Grind LinearAlgebraCirc
+open Lean.Grind CircleOp
 variable {R : Type} [CommRing R]
 
 /-- **turn-and-stretch map**: a complex number a + bi as the map of the plane [[a, −b], [b, a]].
     Plain words: multiplying by a + bi turns the plane and stretches it; this is that map, written as a 2×2 table.
     Formal: turnStretch ⟨a, b⟩ = [[a, −b], [b, a]]. Standard terms: the matrix representation of ℂ in M₂(ℝ);
     a rotation-scaling (similarity) matrix in graphics. -/
-def turnStretch (z : Cx R) : M2 R := ⟨z.re, -z.im, z.im, z.re⟩
+def turnStretch (z : Cx R) : TwoByTwoMatrix R := ⟨z.re, -z.im, z.im, z.re⟩
 
 /-- **The quarter turn** of the plane, (x, y) ↦ (−y, x): the table [[0, −1], [1, 0]]. -/
-def quarterTurn : M2 R := ⟨0, -1, 1, 0⟩
+def quarterTurn : TwoByTwoMatrix R := ⟨0, -1, 1, 0⟩
 
 /-- i is the quarter turn. -/
 theorem turnStretch_I : turnStretch (Cx.I : Cx R) = quarterTurn := rfl
 
 /-- The quarter turn done twice is −1: J·J = −1. -/
-theorem quarterTurn_mul_self : M2.mul (quarterTurn : M2 R) quarterTurn = M2.smul (-1) M2.one := by
-  apply M2.ext' <;> show (_ : R) = _ <;> simp only [quarterTurn, M2.mul, M2.smul, M2.one] <;> constructive_ring
+theorem quarterTurn_mul_self : TwoByTwoMatrix.mul (quarterTurn : TwoByTwoMatrix R) quarterTurn = TwoByTwoMatrix.smul (-1) TwoByTwoMatrix.one := by
+  apply TwoByTwoMatrix.ext <;> show (_ : R) = _ <;> simp only [quarterTurn, TwoByTwoMatrix.mul, TwoByTwoMatrix.smul, TwoByTwoMatrix.one] <;> constructive_ring
 
 /-- Products of complex numbers are products of their maps. -/
-theorem turnStretch_mul (z w : Cx R) : turnStretch (z * w) = M2.mul (turnStretch z) (turnStretch w) := by
-  apply M2.ext' <;> simp only [turnStretch, M2.mul, Cx.mul_re', Cx.mul_im'] <;> constructive_ring
+theorem turnStretch_mul (z w : Cx R) : turnStretch (z * w) = TwoByTwoMatrix.mul (turnStretch z) (turnStretch w) := by
+  apply TwoByTwoMatrix.ext <;> simp only [turnStretch, TwoByTwoMatrix.mul, Cx.mul_re', Cx.mul_im'] <;> constructive_ring
 
 /-- Sums of complex numbers are sums of their maps. -/
-theorem turnStretch_add (z w : Cx R) : turnStretch (z + w) = M2.add (turnStretch z) (turnStretch w) := by
-  apply M2.ext' <;> simp only [turnStretch, M2.add, Cx.add_re', Cx.add_im'] <;> constructive_ring
+theorem turnStretch_add (z w : Cx R) : turnStretch (z + w) = TwoByTwoMatrix.add (turnStretch z) (turnStretch w) := by
+  apply TwoByTwoMatrix.ext <;> simp only [turnStretch, TwoByTwoMatrix.add, Cx.add_re', Cx.add_im'] <;> constructive_ring
 
 /-- 1 is the map that does nothing. -/
-theorem turnStretch_one : turnStretch (1 : Cx R) = M2.one :=
-  M2.ext' rfl (show -(0 : R) = 0 by constructive_ring) rfl rfl
+theorem turnStretch_one : turnStretch (1 : Cx R) = TwoByTwoMatrix.one :=
+  TwoByTwoMatrix.ext rfl (show -(0 : R) = 0 by constructive_ring) rfl rfl
 
 /-- Different complex numbers give different maps: the map's first column is the number. -/
 theorem turnStretch_injective {z w : Cx R} (h : turnStretch z = turnStretch w) : z = w :=
-  Cx.ext' (congrArg M2.a h) (congrArg M2.c h)
+  Cx.ext' (congrArg TwoByTwoMatrix.topLeft h) (congrArg TwoByTwoMatrix.bottomLeft h)
 
 /-- **Every turn-and-stretch map commutes with the quarter turn.** -/
 theorem turnStretch_commutes (z : Cx R) :
-    M2.mul (turnStretch z) quarterTurn = M2.mul quarterTurn (turnStretch z) := by
-  apply M2.ext' <;> simp only [turnStretch, quarterTurn, M2.mul] <;> constructive_ring
+    TwoByTwoMatrix.mul (turnStretch z) quarterTurn = TwoByTwoMatrix.mul quarterTurn (turnStretch z) := by
+  apply TwoByTwoMatrix.ext <;> simp only [turnStretch, quarterTurn, TwoByTwoMatrix.mul] <;> constructive_ring
 
 /-- **A map that commutes with the quarter turn is a turn and a stretch.**
     Plain words: if doing a map and then a quarter turn is the same as a quarter turn and then the map, the map
     can only turn and stretch the plane, never shear or squash one direction: it is multiplication by a
     complex number.
     Formal: A·J = J·A → A = turnStretch ⟨A₁₁, A₂₁⟩. -/
-theorem eq_turnStretch_of_commutes (A : M2 R) (h : M2.mul A quarterTurn = M2.mul quarterTurn A) :
-    A = turnStretch ⟨A.a, A.c⟩ := by
-  have hb := congrArg M2.a h
-  have hd := congrArg M2.c h
-  simp only [M2.mul, quarterTurn] at hb hd
-  apply M2.ext'
+theorem eq_turnStretch_of_commutes (A : TwoByTwoMatrix R) (h : TwoByTwoMatrix.mul A quarterTurn = TwoByTwoMatrix.mul quarterTurn A) :
+    A = turnStretch ⟨A.topLeft, A.bottomLeft⟩ := by
+  have hb := congrArg TwoByTwoMatrix.topLeft h
+  have hd := congrArg TwoByTwoMatrix.bottomLeft h
+  simp only [TwoByTwoMatrix.mul, quarterTurn] at hb hd
+  apply TwoByTwoMatrix.ext
   · rfl
-  · show A.b = -A.c
-    calc A.b = A.a * 0 + A.b * 1 := by constructive_ring
-      _ = 0 * A.a + -1 * A.c := hb
-      _ = -A.c := by constructive_ring
+  · show A.topRight = -A.bottomLeft
+    calc A.topRight = A.topLeft * 0 + A.topRight * 1 := by constructive_ring
+      _ = 0 * A.topLeft + -1 * A.bottomLeft := hb
+      _ = -A.bottomLeft := by constructive_ring
   · rfl
-  · show A.d = A.a
-    calc A.d = A.c * 0 + A.d * 1 := by constructive_ring
-      _ = 1 * A.a + 0 * A.c := hd
-      _ = A.a := by constructive_ring
+  · show A.bottomRight = A.topLeft
+    calc A.bottomRight = A.bottomLeft * 0 + A.bottomRight * 1 := by constructive_ring
+      _ = 1 * A.topLeft + 0 * A.bottomLeft := hd
+      _ = A.topLeft := by constructive_ring
 
 /-- **The complex numbers are the maps of the plane that keep the quarter turn.**
     Plain words: among all 2×2 maps of the plane of numbers, the ones that commute with the quarter turn are
@@ -277,8 +277,8 @@ theorem eq_turnStretch_of_commutes (A : M2 R) (h : M2.mul A quarterTurn = M2.mul
     Formal: A·J = J·A ↔ ∃ z, A = turnStretch z; with `turnStretch_mul`, `turnStretch_add` and
     `turnStretch_injective`, ℂ ≅ the commutant of J in M₂(R). Standard terms: the centralizer of a complex
     structure J; ℂ as the algebra of similarity matrices. -/
-theorem commutes_with_quarter_turn_iff_turn_stretch (A : M2 R) :
-    M2.mul A quarterTurn = M2.mul quarterTurn A ↔ ∃ z : Cx R, A = turnStretch z :=
+theorem commutes_with_quarter_turn_iff_turn_stretch (A : TwoByTwoMatrix R) :
+    TwoByTwoMatrix.mul A quarterTurn = TwoByTwoMatrix.mul quarterTurn A ↔ ∃ z : Cx R, A = turnStretch z :=
   ⟨fun h => ⟨_, eq_turnStretch_of_commutes A h⟩, fun ⟨z, hz⟩ => hz ▸ turnStretch_commutes z⟩
 
 /-- **A complex number with an inverse size has an inverse**: if |z|²·s = 1 then z·(s·z̄) = 1. -/
