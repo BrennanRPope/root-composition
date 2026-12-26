@@ -1923,7 +1923,6 @@ ReadingsFromCore.circN name
 ReadingsFromCore.circ_order_gap name
 ReadingsFromCore.circ_stretch_gap name
 ReadingsFromCore.cmul name
-ReadingsFromCore.commutator_trace_zero name
 ReadingsFromCore.commutes_with_J name+variables
 ReadingsFromCore.cross_dial_gap name
 ReadingsFromCore.dial_on_rung name+variables

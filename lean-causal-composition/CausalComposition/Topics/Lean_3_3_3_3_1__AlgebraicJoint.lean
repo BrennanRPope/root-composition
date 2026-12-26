@@ -46,10 +46,6 @@ open Lean.Grind
 open CircleOp
 open TwoByTwoMatrix (one add mul smul determinant scalar diagonal)
 
-theorem smul_mul_smul {R : Type} [CommRing R] (s t : R) (x y : TwoByTwoMatrix R) :
-    mul (smul s x) (smul t y) = smul (s * t) (mul x y) := by
-  cases x; cases y; simp only [smul, mul, TwoByTwoMatrix.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_arith
-
 /-- The tear map's second block: the cell times the sign of its determinant. -/
 def twist (x : TwoByTwoMatrix Int) : TwoByTwoMatrix Int := smul (determinant x).sign x
 
@@ -59,7 +55,7 @@ def tear (x : TwoByTwoMatrix Int) : TwoByTwoMatrix Int × TwoByTwoMatrix Int := 
 /-- It multiplies, block by block. -/
 theorem tear_mul (x y : TwoByTwoMatrix Int) : tear (mul x y) = (mul (tear x).1 (tear y).1, mul (tear x).2 (tear y).2) := by
   simp only [tear, twist, Prod.mk.injEq, true_and]
-  rw [smul_mul_smul, TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants, Int.sign_mul]
+  rw [TwoByTwoMatrix.smul_mul_smul, TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants, Int.sign_mul]
 
 /-- Numbers stay numbers: the number t goes to t in both blocks. -/
 theorem tear_number (t : Int) : tear (scalar t) = (scalar t, scalar t) := by
@@ -334,7 +330,7 @@ def detTwist {R : Type} [CommRing R] (n : Nat) (x : TwoByTwoMatrix R) : TwoByTwo
 /-- It multiplies on every commutative ring, for every power. -/
 theorem detTwist_mul {R : Type} [CommRing R] (n : Nat) (x y : TwoByTwoMatrix R) :
     detTwist n (mul x y) = mul (detTwist n x) (detTwist n y) := by
-  simp only [detTwist, TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants, smul_mul_smul, pw_mul]
+  simp only [detTwist, TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants, TwoByTwoMatrix.smul_mul_smul, pw_mul]
 
 /-- Mod 5 it keeps every number. -/
 theorem mod5_keeps_numbers : ∀ t : Fin 5, detTwist 2 (scalar t) = scalar t := by decide

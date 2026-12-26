@@ -96,6 +96,10 @@ theorem circ_zero (x : TwoByTwoMatrix R) : circ x zero = x := by
 theorem zero_circ (x : TwoByTwoMatrix R) : circ zero x = x := by
   apply TwoByTwoMatrix.ext <;> simp only [circ, add, mul, zero] <;> constructive_ring
 
+/-- Numbers come out in front of a product: (s·X)·(t·Y) = (s·t)·(X·Y). -/
+theorem smul_mul_smul (s t : R) (x y : TwoByTwoMatrix R) : mul (smul s x) (smul t y) = smul (s * t) (mul x y) := by
+  apply TwoByTwoMatrix.ext <;> simp only [smul, mul] <;> constructive_ring
+
 /-- At weight 0 the corner is gone: plain matrix addition. -/
 theorem circK_zero_eq_add (x y : TwoByTwoMatrix R) : circK 0 x y = add x y := by
   apply TwoByTwoMatrix.ext <;> simp only [circK, add, mul, smul] <;> constructive_ring
@@ -113,6 +117,10 @@ theorem determinant_of_product_equal_product_of_determinants (x y : TwoByTwoMatr
 
 theorem trace_add (x y : TwoByTwoMatrix R) : trace (add x y) = trace x + trace y := by
   simp only [trace, add]; constructive_ring
+
+/-- The commutator X·Y − Y·X has trace 0, so swapping the order of two maps never changes the trace of their product. -/
+theorem trace_mul_sub_mul_eq_zero (x y : TwoByTwoMatrix R) : trace (sub (mul x y) (mul y x)) = 0 := by
+  simp only [trace, sub, mul]; constructive_ring
 
 /-- The dial homomorphism, for every weight k at once (any commutative ring). -/
 theorem dialInvariant_circK (k : R) (x y : TwoByTwoMatrix R) :

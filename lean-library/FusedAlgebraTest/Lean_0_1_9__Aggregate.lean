@@ -151,18 +151,18 @@ private def undone (step : String) : Fraction := if step = "a" then -1 / 2 else 
 #guard commutatorLoop = [(0, true), (1, true), (0, false), (1, false)]
 
 -- Matrices by rows, with X ∘ Y = X + Y + X·Y: 1 + 5 + 19 = 25, 2 + 6 + 22 = 30, and so on. The order matters.
-#guard matrixCirc (1, 2, 3, 4) (5, 6, 7, 8) = (25, 30, 53, 62)
-#guard matrixCirc (5, 6, 7, 8) (1, 2, 3, 4) = (29, 42, 41, 58)
-#guard matrixCirc (1, 2, 3, 4) (0, 0, 0, 0) = (1, 2, 3, 4)
+#guard TwoByTwoMatrix.circ (⟨1, 2, 3, 4⟩ : TwoByTwoMatrix Int) ⟨5, 6, 7, 8⟩ = ⟨25, 30, 53, 62⟩
+#guard TwoByTwoMatrix.circ (⟨5, 6, 7, 8⟩ : TwoByTwoMatrix Int) ⟨1, 2, 3, 4⟩ = ⟨29, 42, 41, 58⟩
+#guard TwoByTwoMatrix.circ (⟨1, 2, 3, 4⟩ : TwoByTwoMatrix Int) ⟨0, 0, 0, 0⟩ = ⟨1, 2, 3, 4⟩
 -- The two steps and their undos cancel in pairs.
-#guard pingStep 0 = (0, 2, 0, 0)
-#guard pingStep 1 = (0, 0, 2, 0)
-#guard pingUndo 0 = (0, -2, 0, 0)
-#guard pingUndo 1 = (0, 0, -2, 0)
-#guard matrixCirc (pingStep 0) (pingUndo 0) = (0, 0, 0, 0)
-#guard matrixCirc (pingStep 1) (pingUndo 1) = (0, 0, 0, 0)
+#guard pingStep 0 = ⟨0, 2, 0, 0⟩
+#guard pingStep 1 = ⟨0, 0, 2, 0⟩
+#guard pingUndo 0 = ⟨0, -2, 0, 0⟩
+#guard pingUndo 1 = ⟨0, 0, -2, 0⟩
+#guard TwoByTwoMatrix.circ (pingStep 0) (pingUndo 0) = ⟨0, 0, 0, 0⟩
+#guard TwoByTwoMatrix.circ (pingStep 1) (pingUndo 1) = ⟨0, 0, 0, 0⟩
 -- With them the same loop leaves something: the slopes multiply to [[21, −8], [8, −3]], less the identity.
-#guard wordValue matrixCirc (0, 0, 0, 0) pingStep pingUndo commutatorLoop = (20, -8, 8, -4)
+#guard wordValue TwoByTwoMatrix.circ .zero pingStep pingUndo commutatorLoop = ⟨20, -8, 8, -4⟩
 
 /-! ## Polynomials that read the same both ways -/
 

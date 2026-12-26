@@ -5,6 +5,7 @@
 import FusedAlgebra.Foundations.Lean_0_1_1__Independence
 
 open CircFound.Independence
+open CircleOp (TwoByTwoMatrix)
 
 /-! ## Whole numbers with a chosen operation and wall -/
 
@@ -17,11 +18,11 @@ open CircFound.Independence
 
 /-! ## Two-by-two matrices, where order matters -/
 
-#guard Mat.add ⟨1, 2, 3, 4⟩ ⟨5, 6, 7, 9⟩ = ⟨6, 8, 10, 13⟩
-#guard Mat.neg ⟨1, -2, 3, -4⟩ = ⟨-1, 2, -3, 4⟩
+#guard TwoByTwoMatrix.add (⟨1, 2, 3, 4⟩ : TwoByTwoMatrix Int) ⟨5, 6, 7, 9⟩ = ⟨6, 8, 10, 13⟩
+#guard TwoByTwoMatrix.neg (⟨1, -2, 3, -4⟩ : TwoByTwoMatrix Int) = ⟨-1, 2, -3, 4⟩
 -- Rows times columns: 1·5 + 2·7 = 19, 1·6 + 2·8 = 22, 3·5 + 4·7 = 43, 3·6 + 4·8 = 50. The other order gives another matrix.
-#guard Mat.mul ⟨1, 2, 3, 4⟩ ⟨5, 6, 7, 8⟩ = ⟨19, 22, 43, 50⟩
-#guard Mat.mul ⟨5, 6, 7, 8⟩ ⟨1, 2, 3, 4⟩ = ⟨23, 34, 31, 46⟩
+#guard TwoByTwoMatrix.mul (⟨1, 2, 3, 4⟩ : TwoByTwoMatrix Int) ⟨5, 6, 7, 8⟩ = ⟨19, 22, 43, 50⟩
+#guard TwoByTwoMatrix.mul (⟨5, 6, 7, 8⟩ : TwoByTwoMatrix Int) ⟨1, 2, 3, 4⟩ = ⟨23, 34, 31, 46⟩
 
 -- The operation is A + B + A·B, so it depends on the order too. The zero matrix changes nothing, and the wall takes everything.
 #guard matOps.circ ⟨1, 2, 3, 4⟩ ⟨5, 6, 7, 8⟩ = ⟨25, 30, 53, 62⟩
