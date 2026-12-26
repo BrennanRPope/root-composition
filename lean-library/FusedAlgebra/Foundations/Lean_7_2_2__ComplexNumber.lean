@@ -56,6 +56,9 @@ def zero : ComplexNumber R := ⟨0, 0⟩
 def wall : ComplexNumber R := ⟨-1, 0⟩
 /-- **The imaginary unit** i = ⟨0, 1⟩: the quarter turn's image of 1. -/
 def imaginaryUnit : ComplexNumber R := ⟨0, 1⟩
+/-- **The quarter step** i − 1 = ⟨−1, 1⟩: its slope 1 + (i − 1) is i, so combining with it by the operation is a quarter
+turn about the wall −1. -/
+def quarterStep : ComplexNumber R := ⟨-1, 1⟩
 /-- The sum, part by part. -/
 def add (z w : ComplexNumber R) : ComplexNumber R := ⟨z.re + w.re, z.im + w.im⟩
 /-- The difference, part by part. -/
