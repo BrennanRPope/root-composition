@@ -27,6 +27,7 @@ inductive Reading (Neighbor : Type)
   | before
   | now
   | beside (neighbor : Neighbor)
+  deriving DecidableEq
 
 /-- **The gap from one arrow to another**, as an arrow. For arrows of length one it is the turn that carries the first to the second: its first part is the cosine of the gap and its second part the sine. -/
 def gap (first second : ComplexNumber R) : ComplexNumber R := ComplexNumber.conjugate first * second

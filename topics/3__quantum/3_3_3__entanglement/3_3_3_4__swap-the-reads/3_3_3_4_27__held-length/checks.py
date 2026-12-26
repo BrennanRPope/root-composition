@@ -76,9 +76,9 @@ D = 6; straight = {tuple((p0 + n * g) % D for g in range(D)) for p0 in range(D) 
 hidden = {q for q in itertools.product(range(D), repeat=D) if all((q[(2 * z - u) % D] - 2 * q[z] + q[u]) % D == 0 for u in range(D) for z in range(D))}
 check("W6 on a dial a pull is whole marks for each mark", hidden == straight, f"{D ** D} pulls on a dial of {D} marks: {len(hidden)} hide their order from a far clock that coasts, and they are a rest and a whole share of the gap")
 
-# W7: whole strengths and the floor
+# W7: an illustration of `OwnZeroTick.three_dims_whole_no_pull` and `dims_floor_iff`: a gap that flips sign from cell to cell obeys g' = (2 - 4dn)g - g_before in d directions, which stays bounded only for |2 - 4dn| <= 2
 grows = {d: [n for n in range(-3, 4) if abs(2 - 4 * d * n) <= 2] for d in (1, 2, 3)}
-check("W7 whole pulls and directions of space", grows == {1: [0, 1], 2: [0], 3: [0]}, "a gap that alternates from cell to cell stays bounded for whole strengths 0 and 1 on a line, and only for 0 in two and three directions")
+check("W7 whole pulls and directions of space", grows == {1: [0, 1], 2: [0], 3: [0]}, "as `three_dims_whole_no_pull` says: a gap that alternates from cell to cell stays bounded for whole strengths 0 and 1 on a line, and only for 0 in two and three directions")
 
 json.dump({"passes": sum(results.values()), "checks": results, "cells of W5, tick by tick": [[str(x) for x in r] for r in rows]}, open(os.path.join(here, "results.json"), "w"), indent=1)
 print(f"{sum(results.values())} of {len(results)} pass"); raise SystemExit(0 if all(results.values()) else 1)

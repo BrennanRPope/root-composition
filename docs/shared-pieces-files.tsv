@@ -29,7 +29,7 @@ page	kind	why
 3.3.3.4.23	link	the clock net's sine pull, seen on a strand's arrows
 3.3.3.4.24	piece	one result under a clock's pull and under steps that add
 3.3.3.4.25	link	clock readings and a strand's arrow through a look; one short fact read on each side, not offered as a piece
-3.3.3.4.27	piece	a step that hides its order and holds an arrow's length reads one hand at most
 3.3.3.4.26	relativity	what pulls between clocks never move: their total
+3.3.3.4.27	piece	a step that hides its order from an adding far step and holds an arrow's length reads one hand at most
 4.4.29.32.1.4	piece	the pull between clocks (core result 2.11) and the floor on its strength (axiom 3c)
 4.4.38	piece	one history, whatever the order of births

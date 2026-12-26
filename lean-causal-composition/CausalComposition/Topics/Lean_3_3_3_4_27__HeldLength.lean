@@ -8,9 +8,9 @@
   A clock drawn as an arrow is a hand on a face: its length never changes. Here a hand is a whole-number arrow of length five, and there are twelve of them, a face with twelve marks.
 
   1. `length_held_if_and_only_if_columns_at_right_angles`: a step writes a rest and fixed shares of any finite number of hands. The total of its squares is the same whatever the hands show exactly when all that it writes stands at right angles: the rest to every column, every two columns to each other, and the two columns of one hand equally long.
-  2. `one_hand_at_most_is_read_when_order_hidden_and_length_held`: a step that writes one arrow, hides its order from a far step that adds weighted pages, and holds the arrow's length reads one hand at most. A plane has no room for a second.
-  3. Relativity's job, `length_of_pulled_hand_not_held`: clocks that go on as they went and pull on each other, by any pull with a zero of its own and a hidden order, can't be hands.
-  4. Quantum theory's job, `tick_of_strand_holds_total_and_length_of_no_cell`: a strand's tick holds the total of the squares over all cells, and the length in none of them.
+  2. `one_hand_at_most_is_read_when_order_hidden_and_length_held`: a step that writes one arrow, hides its order from a far step that adds weighted pages, and holds the arrow's length reads one hand at most: its own, or a neighbour's, and never both. A plane has no room for a second.
+  3. Relativity's job, `length_of_pulled_hand_not_held`: clocks whose arrows go on straight, twice now less before, can't be hands. Not with no pull, and no pull of this kind mends it: one that hides its order from such a far step, has a zero of its own and doesn't ask what was shown before.
+  4. Quantum theory's job, `tick_of_strand_holds_length_of_no_cell`: a strand's tick lets the length go in every cell whose next cell is another one. `tick_of_strand_holds_total`: over all cells it holds the total of the squares.
   5. The way round, `pull_on_dial_is_rest_and_whole_marks_for_each_mark`: a hand kept as a mark on a dial has its length for free. Then a pull that hides its order from a far clock that coasts goes in whole marks for each mark of the gap.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_23__SinePullOnArrows
@@ -32,22 +32,22 @@ def OnFace (w : ι × Bool → Int) : Prop := ∀ i, w (i, false) * w (i, false)
 section Totals
 variable [Entries κ]
 
-/-- Two lists of entries, multiplied place by place and added up. -/
-def crossTotal (u v : κ → Int) : Int := total fun k => u k * v k
+/-- The dot product: two arrows with any finite number of parts, multiplied part by part and added up. (`PastTheCap.dot` is the same for two tables.) -/
+def dot (u v : κ → Int) : Int := total fun k => u k * v k
 
-theorem crossTotal_comm (u v : κ → Int) : crossTotal u v = crossTotal v u := total_congr fun _ => Int.mul_comm ..
+theorem dot_comm (u v : κ → Int) : dot u v = dot v u := total_congr fun _ => Int.mul_comm ..
 
-theorem crossTotal_add (u v w : κ → Int) : crossTotal (fun k => u k + v k) w = crossTotal u w + crossTotal v w :=
+theorem dot_add (u v w : κ → Int) : dot (fun k => u k + v k) w = dot u w + dot v w :=
   (total_congr fun _ => Int.add_mul ..).trans (total_add _ _)
 
-theorem crossTotal_mul_left (c : Int) (u w : κ → Int) : crossTotal (fun k => c * u k) w = c * crossTotal u w :=
+theorem dot_mul_left (c : Int) (u w : κ → Int) : dot (fun k => c * u k) w = c * dot u w :=
   (total_congr fun _ => Int.mul_assoc ..).trans (total_times _ _)
 
-theorem crossTotal_add_add (u v : κ → Int) : crossTotal (fun k => u k + v k) (fun k => u k + v k) = crossTotal u u + 2 * crossTotal u v + crossTotal v v := by
-  rw [crossTotal_add, crossTotal_comm u, crossTotal_comm v, crossTotal_add, crossTotal_add, crossTotal_comm v u]; constructive_ring
+theorem dot_add_add (u v : κ → Int) : dot (fun k => u k + v k) (fun k => u k + v k) = dot u u + 2 * dot u v + dot v v := by
+  rw [dot_add, dot_comm u, dot_comm v, dot_add, dot_add, dot_comm v u]; constructive_ring
 
 /-- The total of a step's squares is the same whatever the hands show. -/
-def LengthHeld (f : (ι × Bool → Int) → κ → Int) : Prop := ∀ w w', OnFace w → OnFace w' → crossTotal (f w) (f w) = crossTotal (f w') (f w')
+def LengthHeld (f : (ι × Bool → Int) → κ → Int) : Prop := ∀ w w', OnFace w → OnFace w' → dot (f w) (f w) = dot (f w') (f w')
 
 end Totals
 
@@ -88,11 +88,11 @@ theorem onFace_withHand {w : ι × Bool → Int} (face : OnFace w) (i : ι) {z :
 variable [Entries κ]
 
 /-- Half of what holding a length says about one hand: it stands at right angles to everything else that is written. -/
-theorem crossTotal_restAndShares_withHand_eq_zero {rest : κ → Int} {share : κ → ι × Bool → Int} (held : LengthHeld (restAndShares rest share)) {w : ι × Bool → Int} (face : OnFace w) (i : ι) {z : Bool → Int} (on_face : z false * z false + z true * z true = 25) :
-    crossTotal (restAndShares rest share (withHand w i fun _ => 0)) (handShare share i z) = 0 := by
+theorem dot_restAndShares_withHand_eq_zero {rest : κ → Int} {share : κ → ι × Bool → Int} (held : LengthHeld (restAndShares rest share)) {w : ι × Bool → Int} (face : OnFace w) (i : ι) {z : Bool → Int} (on_face : z false * z false + z true * z true = 25) :
+    dot (restAndShares rest share (withHand w i fun _ => 0)) (handShare share i z) = 0 := by
   have turned : handShare share i (fun b => -1 * z b) = fun k => -1 * handShare share i z k := funext fun k => by show share k (i, false) * (-1 * z false) + share k (i, true) * (-1 * z true) = -1 * (share k (i, false) * z false + share k (i, true) * z true); constructive_ring
   have same := held _ _ (onFace_withHand face i on_face) (onFace_withHand face i (z := fun b => -1 * z b) (by rw [← on_face]; constructive_ring))
-  rw [restAndShares_withHand, restAndShares_withHand _ _ _ _ fun b => -1 * z b, turned, crossTotal_add_add, crossTotal_add_add, crossTotal_mul_left, crossTotal_comm _ fun k => -1 * _, crossTotal_comm (handShare share i z) fun k => -1 * _, crossTotal_mul_left, crossTotal_mul_left, crossTotal_comm (handShare share i z) (restAndShares _ _ _)] at same
+  rw [restAndShares_withHand, restAndShares_withHand _ _ _ _ fun b => -1 * z b, turned, dot_add_add, dot_add_add, dot_mul_left, dot_comm _ fun k => -1 * _, dot_comm (handShare share i z) fun k => -1 * _, dot_mul_left, dot_mul_left, dot_comm (handShare share i z) (restAndShares _ _ _)] at same
   constructive_linarith
 
 omit [DecidableEq ι] [Entries κ] in
@@ -102,8 +102,8 @@ theorem restAndShares_neg_mul (rest : κ → Int) (share : κ → ι × Bool →
   rw [show (fun x => share k x * (-1 * w x)) = fun x => -1 * (share k x * w x) from funext fun x => by constructive_ring, total_times]; constructive_ring
 
 /-- What two different hands add to the entries stands at right angles. -/
-theorem crossTotal_handShare_handShare_eq_zero {rest : κ → Int} {share : κ → ι × Bool → Int} (held : LengthHeld (restAndShares rest share)) {w : ι × Bool → Int} (face : OnFace w) {i j : ι} (apart : i ≠ j) {z y : Bool → Int} (on_face : z false * z false + z true * z true = 25) (other_on_face : y false * y false + y true * y true = 25) :
-    crossTotal (handShare share j y) (handShare share i z) = 0 := by
+theorem dot_handShare_handShare_eq_zero {rest : κ → Int} {share : κ → ι × Bool → Int} (held : LengthHeld (restAndShares rest share)) {w : ι × Bool → Int} (face : OnFace w) {i j : ι} (apart : i ≠ j) {z y : Bool → Int} (on_face : z false * z false + z true * z true = 25) (other_on_face : y false * y false + y true * y true = 25) :
+    dot (handShare share j y) (handShare share i z) = 0 := by
   have swapped : ∀ v, withHand (withHand w j v) i (fun _ => 0) = withHand (withHand w i fun _ => 0) j v := fun v => funext fun (l, part) => by
     unfold withHand
     by_cases e : l = i
@@ -112,30 +112,30 @@ theorem crossTotal_handShare_handShare_eq_zero {rest : κ → Int} {share : κ �
       by_cases h : l = j
       · rw [ite_eq_left h, ite_eq_left h]
       · rw [ite_eq_right h, ite_eq_right h, ite_eq_right e]
-  have at_angle : ∀ v : Bool → Int, v false * v false + v true * v true = 25 → crossTotal (restAndShares rest share (withHand (withHand w i fun _ => 0) j fun _ => 0)) (handShare share i z) + crossTotal (handShare share j v) (handShare share i z) = 0 := fun v on => by
-    rw [← crossTotal_add, ← restAndShares_withHand, ← swapped]; exact crossTotal_restAndShares_withHand_eq_zero held (onFace_withHand face j on) i on_face
+  have at_angle : ∀ v : Bool → Int, v false * v false + v true * v true = 25 → dot (restAndShares rest share (withHand (withHand w i fun _ => 0) j fun _ => 0)) (handShare share i z) + dot (handShare share j v) (handShare share i z) = 0 := fun v on => by
+    rw [← dot_add, ← restAndShares_withHand, ← swapped]; exact dot_restAndShares_withHand_eq_zero held (onFace_withHand face j on) i on_face
   have turned : handShare share j (fun b => -1 * y b) = fun k => -1 * handShare share j y k := funext fun k => by show share k (j, false) * (-1 * y false) + share k (j, true) * (-1 * y true) = -1 * (share k (j, false) * y false + share k (j, true) * y true); constructive_ring
   have one := at_angle y other_on_face
   have two := at_angle (fun b => -1 * y b) (by rw [← other_on_face]; constructive_ring)
-  rw [turned, crossTotal_mul_left] at two
+  rw [turned, dot_mul_left] at two
   constructive_linarith
 
 /-- The rest stands at right angles to what any hand adds. -/
-theorem crossTotal_handShare_eq_zero {rest : κ → Int} {share : κ → ι × Bool → Int} (held : LengthHeld (restAndShares rest share)) {w : ι × Bool → Int} (face : OnFace w) (i : ι) {z : Bool → Int} (on_face : z false * z false + z true * z true = 25) : crossTotal rest (handShare share i z) = 0 := by
-  have one := crossTotal_restAndShares_withHand_eq_zero held face i on_face
-  have two := crossTotal_restAndShares_withHand_eq_zero held (w := fun x => -1 * w x) (fun j => by rw [← face j]; show -1 * w (j, false) * (-1 * w (j, false)) + -1 * w (j, true) * (-1 * w (j, true)) = _; constructive_ring) i on_face
+theorem dot_handShare_eq_zero {rest : κ → Int} {share : κ → ι × Bool → Int} (held : LengthHeld (restAndShares rest share)) {w : ι × Bool → Int} (face : OnFace w) (i : ι) {z : Bool → Int} (on_face : z false * z false + z true * z true = 25) : dot rest (handShare share i z) = 0 := by
+  have one := dot_restAndShares_withHand_eq_zero held face i on_face
+  have two := dot_restAndShares_withHand_eq_zero held (w := fun x => -1 * w x) (fun j => by rw [← face j]; show -1 * w (j, false) * (-1 * w (j, false)) + -1 * w (j, true) * (-1 * w (j, true)) = _; constructive_ring) i on_face
   have turned : withHand (fun x => -1 * w x) i (fun _ => 0) = fun x => -1 * withHand w i (fun _ => 0) x := funext fun x => by
     unfold withHand; by_cases e : x.1 = i
     · rw [ite_eq_left e, ite_eq_left e]; rfl
     · rw [ite_eq_right e, ite_eq_right e]
-  rw [turned, restAndShares_neg_mul, crossTotal_add, crossTotal_mul_left, crossTotal_mul_left] at two
+  rw [turned, restAndShares_neg_mul, dot_add, dot_mul_left, dot_mul_left] at two
   constructive_linarith
 
 /-- What a hand adds has one length, whatever the hand shows. -/
-theorem crossTotal_handShare_eq {rest : κ → Int} {share : κ → ι × Bool → Int} (held : LengthHeld (restAndShares rest share)) {w : ι × Bool → Int} (face : OnFace w) (i : ι) {z y : Bool → Int} (on_face : z false * z false + z true * z true = 25) (other_on_face : y false * y false + y true * y true = 25) :
-    crossTotal (handShare share i z) (handShare share i z) = crossTotal (handShare share i y) (handShare share i y) := by
+theorem dot_handShare_eq {rest : κ → Int} {share : κ → ι × Bool → Int} (held : LengthHeld (restAndShares rest share)) {w : ι × Bool → Int} (face : OnFace w) (i : ι) {z y : Bool → Int} (on_face : z false * z false + z true * z true = 25) (other_on_face : y false * y false + y true * y true = 25) :
+    dot (handShare share i z) (handShare share i z) = dot (handShare share i y) (handShare share i y) := by
   have same := held _ _ (onFace_withHand face i on_face) (onFace_withHand face i other_on_face)
-  rw [restAndShares_withHand, restAndShares_withHand _ _ _ _ y, crossTotal_add_add, crossTotal_add_add, crossTotal_restAndShares_withHand_eq_zero held face i on_face, crossTotal_restAndShares_withHand_eq_zero held face i other_on_face] at same
+  rw [restAndShares_withHand, restAndShares_withHand _ _ _ _ y, dot_add_add, dot_add_add, dot_restAndShares_withHand_eq_zero held face i on_face, dot_restAndShares_withHand_eq_zero held face i other_on_face] at same
   constructive_linarith
 
 /-- The hand of length five along one of the two parts. -/
@@ -150,7 +150,7 @@ theorem handShare_handAlong (share : κ → ι × Bool → Int) (i : ι) (part :
   · show share k (i, false) * 0 + share k (i, true) * 5 = _; constructive_ring
 
 omit [DecidableEq ι] in
-theorem crossTotal_total_mul (share : κ → ι × Bool → Int) (w : ι × Bool → Int) (v : κ → Int) : crossTotal (fun k => total fun x => share k x * w x) v = total fun x => w x * crossTotal (fun k => share k x) v := by
+theorem dot_total_mul (share : κ → ι × Bool → Int) (w : ι × Bool → Int) (v : κ → Int) : dot (fun k => total fun x => share k x * w x) v = total fun x => w x * dot (fun k => share k x) v := by
   show (total fun k => (total fun x => share k x * w x) * v k) = _
   rw [show (fun k => (total fun x => share k x * w x) * v k) = fun k => total fun x => w x * (share k x * v k) from funext fun k => (Int.mul_comm _ _).trans ((total_times _ _).symm.trans (total_congr fun x => by constructive_ring)), total_swap]
   exact total_congr fun x => total_times _ _
@@ -159,43 +159,43 @@ theorem crossTotal_total_mul (share : κ → ι × Bool → Int) (w : ι × Bool
 
 *Shape:* the squares of a sum are the squares of its parts only when the parts stand at right angles. Turning one hand right round changes nothing in the total, so whatever that hand adds is at right angles to all the rest. -/
 theorem length_held_if_and_only_if_columns_at_right_angles (rest : κ → Int) (share : κ → ι × Bool → Int) :
-    LengthHeld (restAndShares rest share) ↔ (∀ x, crossTotal rest (fun k => share k x) = 0) ∧ (∀ x y, x ≠ y → crossTotal (fun k => share k x) (fun k => share k y) = 0) ∧ ∀ i, crossTotal (fun k => share k (i, false)) (fun k => share k (i, false)) = crossTotal (fun k => share k (i, true)) fun k => share k (i, true) := by
+    LengthHeld (restAndShares rest share) ↔ (∀ x, dot rest (fun k => share k x) = 0) ∧ (∀ x y, x ≠ y → dot (fun k => share k x) (fun k => share k y) = 0) ∧ ∀ i, dot (fun k => share k (i, false)) (fun k => share k (i, false)) = dot (fun k => share k (i, true)) fun k => share k (i, true) := by
   constructor
   · intro held
     let w : ι × Bool → Int := fun x => handAlong false x.2
     have face : OnFace w := fun _ => rfl
-    have even : ∀ i, crossTotal (fun k => share k (i, false)) (fun k => share k (i, false)) = crossTotal (fun k => share k (i, true)) fun k => share k (i, true) := fun i => by
-      have h := crossTotal_handShare_eq held face i (handAlong_mul_add_mul_eq false) (handAlong_mul_add_mul_eq true)
-      rw [handShare_handAlong, handShare_handAlong, crossTotal_mul_left, crossTotal_comm, crossTotal_mul_left, crossTotal_mul_left, crossTotal_comm (fun k => share k (i, true)) fun k => 5 * _, crossTotal_mul_left] at h
+    have even : ∀ i, dot (fun k => share k (i, false)) (fun k => share k (i, false)) = dot (fun k => share k (i, true)) fun k => share k (i, true) := fun i => by
+      have h := dot_handShare_eq held face i (handAlong_mul_add_mul_eq false) (handAlong_mul_add_mul_eq true)
+      rw [handShare_handAlong, handShare_handAlong, dot_mul_left, dot_comm, dot_mul_left, dot_mul_left, dot_comm (fun k => share k (i, true)) fun k => 5 * _, dot_mul_left] at h
       constructive_linarith
     refine ⟨fun (i, part) => ?_, fun (i, part) (j, other) apart => ?_, even⟩
-    · have h := crossTotal_handShare_eq_zero held face i (handAlong_mul_add_mul_eq part)
-      rw [handShare_handAlong, crossTotal_comm, crossTotal_mul_left, crossTotal_comm] at h
+    · have h := dot_handShare_eq_zero held face i (handAlong_mul_add_mul_eq part)
+      rw [handShare_handAlong, dot_comm, dot_mul_left, dot_comm] at h
       constructive_linarith
     · by_cases e : i = j
       · subst e
-        have h := crossTotal_handShare_eq held face i (z := fun b => if b then 4 else 3) (by decide) (handAlong_mul_add_mul_eq false)
-        rw [handShare_handAlong, show handShare share i (fun b => if b then 4 else 3) = fun k => 3 * share k (i, false) + 4 * share k (i, true) from funext fun k => by show share k (i, false) * 3 + share k (i, true) * 4 = _; constructive_ring, crossTotal_add_add, crossTotal_mul_left, crossTotal_mul_left, crossTotal_mul_left, crossTotal_mul_left, crossTotal_comm (fun k => share k (i, false)) fun k => 3 * _, crossTotal_comm (fun k => share k (i, false)) fun k => 4 * _, crossTotal_comm (fun k => share k (i, true)) fun k => 4 * _, crossTotal_comm (fun k => share k (i, false)) fun k => 5 * _, crossTotal_mul_left, crossTotal_mul_left, crossTotal_mul_left, crossTotal_mul_left, ← even i, crossTotal_comm (fun k => share k (i, true)) fun k => share k (i, false)] at h
-        have zero : crossTotal (fun k => share k (i, false)) (fun k => share k (i, true)) = 0 := by constructive_linarith
+        have h := dot_handShare_eq held face i (z := fun b => if b then 4 else 3) (by decide) (handAlong_mul_add_mul_eq false)
+        rw [handShare_handAlong, show handShare share i (fun b => if b then 4 else 3) = fun k => 3 * share k (i, false) + 4 * share k (i, true) from funext fun k => by show share k (i, false) * 3 + share k (i, true) * 4 = _; constructive_ring, dot_add_add, dot_mul_left, dot_mul_left, dot_mul_left, dot_mul_left, dot_comm (fun k => share k (i, false)) fun k => 3 * _, dot_comm (fun k => share k (i, false)) fun k => 4 * _, dot_comm (fun k => share k (i, true)) fun k => 4 * _, dot_comm (fun k => share k (i, false)) fun k => 5 * _, dot_mul_left, dot_mul_left, dot_mul_left, dot_mul_left, ← even i, dot_comm (fun k => share k (i, true)) fun k => share k (i, false)] at h
+        have zero : dot (fun k => share k (i, false)) (fun k => share k (i, true)) = 0 := by constructive_linarith
         cases part <;> cases other
         · exact absurd rfl apart
         · exact zero
-        · rw [crossTotal_comm]; exact zero
+        · rw [dot_comm]; exact zero
         · exact absurd rfl apart
-      · have h := crossTotal_handShare_handShare_eq_zero held face (fun h => e h.symm) (handAlong_mul_add_mul_eq other) (handAlong_mul_add_mul_eq part)
-        rw [handShare_handAlong, handShare_handAlong, crossTotal_mul_left, crossTotal_comm, crossTotal_mul_left, crossTotal_comm] at h
+      · have h := dot_handShare_handShare_eq_zero held face (fun h => e h.symm) (handAlong_mul_add_mul_eq other) (handAlong_mul_add_mul_eq part)
+        rw [handShare_handAlong, handShare_handAlong, dot_mul_left, dot_comm, dot_mul_left, dot_comm] at h
         constructive_linarith
   · intro ⟨from_rest, at_angles, even⟩ w w' face face'
-    have squares : ∀ w, OnFace w → crossTotal (restAndShares rest share w) (restAndShares rest share w) = crossTotal rest rest + total fun i => 25 * crossTotal (fun k => share k (i, false)) fun k => share k (i, false) := fun w face => by
-      have none : (total fun x => w x * crossTotal (fun k => share k x) rest) = 0 := (total_congr fun x => by rw [crossTotal_comm, from_rest, Int.mul_zero]).trans total_zero
-      have own : ∀ x, crossTotal (fun k => share k x) (fun k => total fun y => share k y * w y) = crossTotal (fun k => share k x) (fun k => share k x) * w x := fun x => by
-        rw [crossTotal_comm, crossTotal_total_mul, ← total_unit (fun y => crossTotal (fun k => share k y) (fun k => share k y) * w y) x]
+    have squares : ∀ w, OnFace w → dot (restAndShares rest share w) (restAndShares rest share w) = dot rest rest + total fun i => 25 * dot (fun k => share k (i, false)) fun k => share k (i, false) := fun w face => by
+      have none : (total fun x => w x * dot (fun k => share k x) rest) = 0 := (total_congr fun x => by rw [dot_comm, from_rest, Int.mul_zero]).trans total_zero
+      have own : ∀ x, dot (fun k => share k x) (fun k => total fun y => share k y * w y) = dot (fun k => share k x) (fun k => share k x) * w x := fun x => by
+        rw [dot_comm, dot_total_mul, ← total_unit (fun y => dot (fun k => share k y) (fun k => share k y) * w y) x]
         refine total_congr fun y => ?_
         by_cases e : y = x
         · rw [e, show unit x x = 1 from ite_eq_left rfl]; constructive_ring
         · rw [at_angles y x e, show unit x y = 0 from ite_eq_right e, Int.mul_zero, Int.mul_zero]
-      show crossTotal (fun k => rest k + total fun x => share k x * w x) (fun k => rest k + total fun x => share k x * w x) = _
-      rw [crossTotal_add_add, crossTotal_comm rest fun k => total _, crossTotal_total_mul, crossTotal_total_mul, none, Int.mul_zero, Int.add_zero]
+      show dot (fun k => rest k + total fun x => share k x * w x) (fun k => rest k + total fun x => share k x * w x) = _
+      rw [dot_add_add, dot_comm rest fun k => total _, dot_total_mul, dot_total_mul, none, Int.mul_zero, Int.add_zero]
       refine congrArg _ ((total_congr fun x => by rw [own]).trans ((total_pair _).trans (total_congr fun i => ?_)))
       rw [total_two, ← even i, ← face i]; constructive_ring
     rw [squares w face, squares w' face']
@@ -204,8 +204,8 @@ theorem length_held_if_and_only_if_columns_at_right_angles (rest : κ → Int) (
 
 omit [Entries ι] [DecidableEq ι] in
 /-- Two arrows at right angles and equally long leave no room for a third: what stands at right angles to both is nought. -/
-theorem eq_zero_of_crossTotal_eq_zero {v p q : Bool → Int} (first : crossTotal v p = 0) (second : crossTotal v q = 0) (square : crossTotal p q = 0) (even : crossTotal p p = crossTotal q q) {b : Bool} (live : p b ≠ 0) (part : Bool) : v part = 0 := by
-  unfold crossTotal at first second square even
+theorem eq_zero_of_dot_eq_zero {v p q : Bool → Int} (first : dot v p = 0) (second : dot v q = 0) (square : dot p q = 0) (even : dot p p = dot q q) {b : Bool} (live : p b ≠ 0) (part : Bool) : v part = 0 := by
+  unfold dot at first second square even
   rw [total_two] at first second square
   rw [total_two, total_two] at even
   -- the area the two arrows span, squared, is their length to the fourth power
@@ -234,13 +234,13 @@ omit [Entries κ] in
 theorem eq_zero_and_eq_zero_of_lengthHeld {rest : Bool → Int} {share : Bool → ι × Bool → Int} (held : LengthHeld (restAndShares rest share)) {i : ι} {b c : Bool} (read : share b (i, c) ≠ 0) :
     (∀ part, rest part = 0) ∧ ∀ x : ι × Bool, x.1 ≠ i → ∀ part, share part x = 0 := by
   have ⟨from_rest, at_angles, even⟩ := (length_held_if_and_only_if_columns_at_right_angles rest share).1 held
-  have square : crossTotal (fun k => share k (i, false)) (fun k => share k (i, true)) = 0 := at_angles _ _ fun h => Bool.noConfusion (congrArg Prod.snd h)
+  have square : dot (fun k => share k (i, false)) (fun k => share k (i, true)) = 0 := at_angles _ _ fun h => Bool.noConfusion (congrArg Prod.snd h)
   cases c
-  · exact ⟨fun part => eq_zero_of_crossTotal_eq_zero (from_rest _) (from_rest _) square (even i) read part,
-      fun x other part => eq_zero_of_crossTotal_eq_zero (v := fun k => share k x) (at_angles _ _ fun h => other (congrArg Prod.fst h)) (at_angles _ _ fun h => other (congrArg Prod.fst h)) square (even i) read part⟩
-  · rw [crossTotal_comm] at square
-    exact ⟨fun part => eq_zero_of_crossTotal_eq_zero (from_rest _) (from_rest _) square (even i).symm read part,
-      fun x other part => eq_zero_of_crossTotal_eq_zero (v := fun k => share k x) (at_angles _ _ fun h => other (congrArg Prod.fst h)) (at_angles _ _ fun h => other (congrArg Prod.fst h)) square (even i).symm read part⟩
+  · exact ⟨fun part => eq_zero_of_dot_eq_zero (from_rest _) (from_rest _) square (even i) read part,
+      fun x other part => eq_zero_of_dot_eq_zero (v := fun k => share k x) (at_angles _ _ fun h => other (congrArg Prod.fst h)) (at_angles _ _ fun h => other (congrArg Prod.fst h)) square (even i) read part⟩
+  · rw [dot_comm] at square
+    exact ⟨fun part => eq_zero_of_dot_eq_zero (from_rest _) (from_rest _) square (even i).symm read part,
+      fun x other part => eq_zero_of_dot_eq_zero (v := fun k => share k x) (at_angles _ _ fun h => other (congrArg Prod.fst h)) (at_angles _ _ fun h => other (congrArg Prod.fst h)) square (even i).symm read part⟩
 
 /-- The step doesn't read the hand at i: another hand there writes the same. -/
 def DoesNotRead (f : (ι × Bool → Int) → κ → Int) (i : ι) : Prop := ∀ w w', (∀ x : ι × Bool, x.1 ≠ i → w x = w' x) → f w = f w'
@@ -297,8 +297,6 @@ end Step
 section Clocks
 variable [Entries ι] [DecidableEq ι]
 
-deriving instance DecidableEq for Reading
-
 omit [DecidableEq ι] in
 instance : Entries (Reading ι) where
   list := .before :: .now :: Entries.list.map .beside
@@ -313,12 +311,12 @@ instance : Entries (Reading ι) where
     | .now => List.mem_cons_of_mem _ (List.mem_cons_self ..)
     | .beside i => List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_map_of_mem (Entries.all i)))
 
-/-- A clock drawn as an arrow, one tick on: it goes on as it went, and the pull is added. Everything is grown by q, so that strengths may be fractions. It reads what it showed before, what it shows now, and its neighbours. -/
+/-- A clock drawn as an arrow, one tick on: it goes on straight, and the pull is added. Everything is grown by q, so that strengths may be fractions. It reads what it showed before, what it shows now, and its neighbours. -/
 def pulledHand (q : Int) (pull : (Reading ι × Bool → Int) → Bool → Int) (w : Reading ι × Bool → Int) : Bool → Int := fun part => q * (2 * w (.now, part) - w (.before, part)) + pull w part
 
-/-- **Clocks that pull on each other can't be hands.** Plain words: a clock drawn as an arrow goes on as it went, and the pull is added. The pull may be any rule at all, as long as it hides its order, has a zero of its own (move all the arrows alike and nothing changes) and doesn't ask what the clock showed before. Then the arrow's length isn't held, at any strength, with any number of neighbours, and with no pull at all.
+/-- **Clocks whose arrows go on straight can't be hands, whatever pulls them.** Plain words: a clock drawn as an arrow goes on straight: next is twice now less before, part by part, and not a turn like the last one. That alone lets the length go. Now add a pull. It may be any rule at all that hides its order from a far step that adds weighted pages, has a zero of its own (move all the arrows alike and nothing changes) and doesn't ask what the clock showed before. The length still isn't held, at any strength, with any number of neighbours.
 
-*Shape:* going on means reading two arrows, now and before. The step reads *before*, so it could read nothing else, and then it would stand still when all the others move alike. But it goes on. -/
+*Shape:* going on straight means reading two arrows, now and before. The step reads *before*, so it could read nothing else, and then it would stand still when all the others move alike. But it goes on. -/
 theorem length_of_pulled_hand_not_held {q : Int} (grows : q ≠ 0) {pull : (Reading ι × Bool → Int) → Bool → Int} {α : Type} [Entries α] [DecidableEq α] {weight : α → Int} {a b : α} (apart : a ≠ b) (first_counts : weight a ≠ 0) (second_counts : weight b ≠ 0)
     (hidden : ∀ part, TradesWithFarRow weight fun w => pull w part) (own_zero : ∀ (shift : Bool → Int) w, pull (fun x => shift x.2 + w x) = pull w) (not_before : DoesNotRead pull .before) : ¬ LengthHeld (pulledHand q pull) := fun held => by
   have all_hidden : ∀ part, TradesWithFarRow weight fun w => pulledHand q pull w part := fun part T => by
@@ -346,41 +344,47 @@ end Clocks
 section Strand
 variable [Entries C] [DecidableEq C]
 
-/-- **A strand's tick holds the total, and no cell's length.** Plain words: the tick of 3.3.3.4.19 lets each cell read itself and the next one. It keeps the total of the squares over all the cells, whatever the cells show. It keeps the length of no single cell's arrow, wherever the next cell is another one.
+/-- **A strand's tick holds the total.** Plain words: the tick of 3.3.3.4.19 keeps the total of the squares over all the cells, whatever hands the cells show. (`line_turns` says it for arrows of any length.)
 
-*Shape:* over the whole record the columns of the tick stand at right angles, and there are as many directions as columns, so all of them fit. In one cell there are only two directions, and one hand fills them. -/
-theorem tick_of_strand_holds_total_and_length_of_no_cell (o : Row C) {k m : Int} (stays : k ≠ 0) (goes : m ≠ 0) (some : 0 < m * m + k * k) :
-    LengthHeld (onArrows (lineTable o k m)) ∧ ∀ j, o.next j ≠ j → ¬ LengthHeld fun w part => onArrows (lineTable o k m) w (j, part) := by
-  constructor
-  · have turned := line_turns o some
-    have columns : ∀ x y, crossTotal (fun z => lineTable o k m z x) (fun z => lineTable o k m z y) = ((m * m + k * k) * (m * m + k * k)) * still x y := fun x y => congrFun (congrFun turned.columns x) y
-    have none : (total fun _ : C × Bool => (0 : Int)) = 0 := total_zero
-    have as_shares : onArrows (lineTable o k m) = restAndShares (fun _ => 0) (lineTable o k m) := funext fun w => funext fun x => (Int.zero_add _).symm
-    rw [as_shares]
-    refine (length_held_if_and_only_if_columns_at_right_angles _ _).2 ⟨fun x => (total_congr fun z => Int.zero_mul _).trans none, fun x y other => ?_, fun i => ?_⟩
-    · rw [columns, show (still x y : Int) = 0 from ite_eq_right other, Int.mul_zero]
-    · rw [columns, columns, show (still (i, false) (i, false) : Int) = 1 from ite_eq_left rfl, show (still (i, true) (i, true) : Int) = 1 from ite_eq_left rfl]
-  · intro j moves held
-    have hidden : ∀ part, TradesWithFarRow coastingWeights fun w => onArrows (lineTable o k m) w (j, part) := fun part =>
-      (trades_with_far_row_if_and_only_if_rest_and_shares (a := false) (b := true) (by decide) (by decide) (by decide) _).2 ⟨by
-        rw [show onArrows (lineTable o k m) (fun _ => 0) (j, part) = 0 from (total_congr fun _ => Int.mul_zero _).trans total_zero, Int.mul_zero], fun w => by
-        rw [show onArrows (lineTable o k m) (fun _ => 0) (j, part) = 0 from (total_congr fun _ => Int.mul_zero _).trans total_zero, Int.zero_add]
-        exact total_congr fun x => by rw [show onArrows (lineTable o k m) (unit x) (j, part) = lineTable o k m (j, part) x from total_unit (A := (OnRing C).Ways) (fun z => lineTable o k m (j, part) z) x, Int.sub_zero]⟩
-    have entry : ∀ x y, lineTable o k m x y = onArrows (lineTable o k m) (unit y) x := fun x y => (total_unit (A := (OnRing C).Ways) (fun z => lineTable o k m x z) y).symm
-    have at_part : ∀ i l : C, unit (i, false) (l, false) = unit i l := fun i l => by rw [← unit_pair i false (l, false)]; exact Int.mul_one _
-    have at_other : ∀ i l : C, unit (i, false) (l, true) = 0 := fun i l => by rw [← unit_pair i false (l, true)]; exact Int.mul_zero _
-    have here : lineTable o k m (j, false) (j, false) = k * k := by
-      rw [entry, (line_table_is_the_tick o k m _ j).1, at_part, at_part, at_other, at_other, show unit j j = 1 from ite_eq_left rfl, show unit j (o.next j) = 0 from ite_eq_right moves]; constructive_ring
-    have beside : lineTable o k m (j, false) (o.next j, false) = m * m := by
-      rw [entry, (line_table_is_the_tick o k m _ j).1, at_part, at_part, at_other, at_other, show unit (o.next j) (o.next j) = 1 from ite_eq_left rfl, show unit (o.next j) j = 0 from ite_eq_right moves.symm]; constructive_ring
-    have blank : onArrows (lineTable o k m) (fun _ => 0) (j, false) = 0 := (total_congr fun _ => Int.mul_zero _).trans total_zero
-    rcases one_hand_at_most_is_read_when_order_hidden_and_length_held (a := false) (b := true) (by decide) (by decide) (by decide) hidden held j with unread | only
-    · have gone : onArrows (lineTable o k m) (unit (j, false)) (j, false) = onArrows (lineTable o k m) (fun _ => 0) (j, false) := congrFun (unread (unit (j, false)) (fun _ => 0) fun x other => ite_eq_right fun h => other (congrArg Prod.fst h)) false
-      rw [← entry, here, blank] at gone
-      exact Int.mul_ne_zero stays stays gone
-    · have gone : onArrows (lineTable o k m) (unit (o.next j, false)) (j, false) = onArrows (lineTable o k m) (fun _ => 0) (j, false) := congrFun (only (unit (o.next j, false)) (fun _ => 0) fun part => ite_eq_right fun h => moves (congrArg Prod.fst h).symm) false
-      rw [← entry, beside, blank] at gone
-      exact Int.mul_ne_zero goes goes gone
+*Shape:* over the whole record the columns of the tick stand at right angles, and there are as many directions as columns, so all of them fit. -/
+theorem tick_of_strand_holds_total (o : Row C) {k m : Int} (stays : k ≠ 0) : LengthHeld (onArrows (lineTable o k m)) := by
+  have a := CircleOp.JetFields.sq_nonneg_int k
+  have b := CircleOp.JetFields.sq_nonneg_int m
+  have some : 0 < m * m + k * k := Int.lt_iff_le_and_ne.2 ⟨by constructive_linarith, fun none => Int.mul_ne_zero stays stays (Int.le_antisymm (by constructive_linarith) a)⟩
+  have turned := line_turns o some
+  have columns : ∀ x y, dot (fun z => lineTable o k m z x) (fun z => lineTable o k m z y) = ((m * m + k * k) * (m * m + k * k)) * still x y := fun x y => congrFun (congrFun turned.columns x) y
+  have none : (total fun _ : C × Bool => (0 : Int)) = 0 := total_zero
+  have as_shares : onArrows (lineTable o k m) = restAndShares (fun _ => 0) (lineTable o k m) := funext fun w => funext fun x => (Int.zero_add _).symm
+  rw [as_shares]
+  refine (length_held_if_and_only_if_columns_at_right_angles _ _).2 ⟨fun x => (total_congr fun z => Int.zero_mul _).trans none, fun x y other => ?_, fun i => ?_⟩
+  · rw [columns, show (still x y : Int) = 0 from ite_eq_right other, Int.mul_zero]
+  · rw [columns, columns, show (still (i, false) (i, false) : Int) = 1 from ite_eq_left rfl, show (still (i, true) (i, true) : Int) = 1 from ite_eq_left rfl]
+
+/-- **A strand's tick holds the length of no cell.** Plain words: the tick lets each cell read itself and the next one. So it keeps the length of no single cell's arrow, wherever the next cell is another one.
+
+*Shape:* in one cell there are only two directions, and one hand fills them. -/
+theorem tick_of_strand_holds_length_of_no_cell (o : Row C) {k m : Int} (stays : k ≠ 0) (goes : m ≠ 0) {j : C} (moves : o.next j ≠ j) : ¬ LengthHeld fun w part => onArrows (lineTable o k m) w (j, part) := by
+  intro held
+  have hidden : ∀ part, TradesWithFarRow coastingWeights fun w => onArrows (lineTable o k m) w (j, part) := fun part =>
+    (trades_with_far_row_if_and_only_if_rest_and_shares (a := false) (b := true) (by decide) (by decide) (by decide) _).2 ⟨by
+      rw [show onArrows (lineTable o k m) (fun _ => 0) (j, part) = 0 from (total_congr fun _ => Int.mul_zero _).trans total_zero, Int.mul_zero], fun w => by
+      rw [show onArrows (lineTable o k m) (fun _ => 0) (j, part) = 0 from (total_congr fun _ => Int.mul_zero _).trans total_zero, Int.zero_add]
+      exact total_congr fun x => by rw [show onArrows (lineTable o k m) (unit x) (j, part) = lineTable o k m (j, part) x from total_unit (A := (OnRing C).Ways) (fun z => lineTable o k m (j, part) z) x, Int.sub_zero]⟩
+  have entry : ∀ x y, lineTable o k m x y = onArrows (lineTable o k m) (unit y) x := fun x y => (total_unit (A := (OnRing C).Ways) (fun z => lineTable o k m x z) y).symm
+  have at_part : ∀ i l : C, unit (i, false) (l, false) = unit i l := fun i l => by rw [← unit_pair i false (l, false)]; exact Int.mul_one _
+  have at_other : ∀ i l : C, unit (i, false) (l, true) = 0 := fun i l => by rw [← unit_pair i false (l, true)]; exact Int.mul_zero _
+  have here : lineTable o k m (j, false) (j, false) = k * k := by
+    rw [entry, (line_table_is_the_tick o k m _ j).1, at_part, at_part, at_other, at_other, show unit j j = 1 from ite_eq_left rfl, show unit j (o.next j) = 0 from ite_eq_right moves]; constructive_ring
+  have beside : lineTable o k m (j, false) (o.next j, false) = m * m := by
+    rw [entry, (line_table_is_the_tick o k m _ j).1, at_part, at_part, at_other, at_other, show unit (o.next j) (o.next j) = 1 from ite_eq_left rfl, show unit (o.next j) j = 0 from ite_eq_right moves.symm]; constructive_ring
+  have blank : onArrows (lineTable o k m) (fun _ => 0) (j, false) = 0 := (total_congr fun _ => Int.mul_zero _).trans total_zero
+  rcases one_hand_at_most_is_read_when_order_hidden_and_length_held (a := false) (b := true) (by decide) (by decide) (by decide) hidden held j with unread | only
+  · have gone : onArrows (lineTable o k m) (unit (j, false)) (j, false) = onArrows (lineTable o k m) (fun _ => 0) (j, false) := congrFun (unread (unit (j, false)) (fun _ => 0) fun x other => ite_eq_right fun h => other (congrArg Prod.fst h)) false
+    rw [← entry, here, blank] at gone
+    exact Int.mul_ne_zero stays stays gone
+  · have gone : onArrows (lineTable o k m) (unit (o.next j, false)) (j, false) = onArrows (lineTable o k m) (fun _ => 0) (j, false) := congrFun (only (unit (o.next j, false)) (fun _ => 0) fun part => ite_eq_right fun h => moves (congrArg Prod.fst h).symm) false
+    rw [← entry, beside, blank] at gone
+    exact Int.mul_ne_zero goes goes gone
 
 end Strand
 
