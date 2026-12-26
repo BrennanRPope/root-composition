@@ -20,6 +20,8 @@ def secondMatrix : TwoByTwoMatrix Int := ⟨0, 1, 5, -2⟩
 -- Entry by entry: sum, difference, negative and scaling.
 #guard firstMatrix.add secondMatrix = ⟨1, 3, 8, 2⟩
 #guard firstMatrix.sub secondMatrix = ⟨1, 1, -2, 6⟩
+#guard firstMatrix.add ⟨5, 6, 7, 9⟩ = ⟨6, 8, 10, 13⟩
+#guard firstMatrix.sub ⟨5, 6, 7, 9⟩ = ⟨-4, -4, -4, -5⟩
 #guard firstMatrix.neg = ⟨-1, -2, -3, -4⟩
 #guard TwoByTwoMatrix.smul 3 firstMatrix = ⟨3, 6, 9, 12⟩
 

@@ -7,6 +7,50 @@ import FusedAlgebra.Foundations.Lean_0_1_1__Independence
 open CircFound.Independence
 open CircleOp (TwoByTwoMatrix)
 
+/-! ## The axioms, one at a time, on a clock of 5 hours
+
+There every number can be tried, so whether an axiom holds is found by looking. -/
+
+private instance (o : Ops (Fin 5)) : Decidable (A1 o) := by unfold A1; infer_instance
+private instance (o : Ops (Fin 5)) : Decidable (A2 o) := by unfold A2; infer_instance
+private instance (o : Ops (Fin 5)) : Decidable (A3 o) := by unfold A3; infer_instance
+private instance (o : Ops (Fin 5)) : Decidable (A4 o) := by unfold A4; infer_instance
+private instance (o : Ops (Fin 5)) : Decidable (M1 o) := by unfold M1; infer_instance
+private instance (o : Ops (Fin 5)) : Decidable (M2 o) := by unfold M2; infer_instance
+private instance (o : Ops (Fin 5)) : Decidable (M3 o) := by unfold M3; infer_instance
+private instance (o : Ops (Fin 5)) : Decidable (M4 o) := by unfold M4; infer_instance
+
+/-- The ordinary operation on the clock, a + b + a·b, with its wall at −1 = 4. -/
+private def clock : Ops (Fin 5) := ⟨0, (· + ·), (- ·), fun a b => a + b + a * b, 4⟩
+
+#guard A1 clock ∧ A2 clock ∧ A3 clock ∧ A4 clock ∧ M1 clock ∧ M2 clock ∧ M3 clock ∧ M4 clock
+
+-- Adding: how it is grouped (A1), and in which order (A2). "The first of the two" can be grouped either way but sees the order,
+-- and −(a + b) is the other way round.
+#guard A1 { clock with add := fun a _ => a } ∧ ¬ A2 { clock with add := fun a _ => a }
+#guard ¬ A1 { clock with add := fun a b => -(a + b) } ∧ A2 { clock with add := fun a b => -(a + b) }
+-- Adding 0 on the right changes nothing (A3). Taking away has that too, though not on the left.
+#guard A3 { clock with add := fun a b => a - b }
+#guard ¬ A3 { clock with add := fun a b => b - a }
+#guard ¬ A3 { clock with zero := 1 }
+-- The negative, then the number, gives 0 (A4): with a + 2b and 3a for the negative, 3a + 2a = 0. With
+-- 2a + b it is 6a + a, which is 2a.
+#guard A4 { clock with add := fun a b => a + 2 * b, neg := fun a => 3 * a }
+#guard ¬ A4 { clock with add := fun a b => 2 * a + b, neg := fun a => 3 * a }
+#guard ¬ A4 { clock with zero := 1 }
+
+-- The operation: its order (M1) and its grouping (M2), with the same two examples.
+#guard ¬ M1 { clock with circ := fun a _ => a } ∧ M2 { clock with circ := fun a _ => a }
+#guard M1 { clock with circ := fun a b => -(a + b) } ∧ ¬ M2 { clock with circ := fun a b => -(a + b) }
+-- Whatever meets the wall on the right becomes the wall (M3). "The second of the two" does that, and "the first" doesn't.
+#guard M3 { clock with circ := fun _ b => b }
+#guard ¬ M3 { clock with circ := fun a _ => a }
+#guard ¬ M3 { clock with wall := 3 }
+-- a ∘ (b + c) = a ∘ b + a ∘ c − a (M4). "The first of the two" gives a = a + a − a. Multiplying has no a to take off.
+#guard M4 { clock with circ := fun a _ => a }
+#guard ¬ M4 { clock with circ := fun _ b => b + 1 }
+#guard ¬ M4 { clock with circ := (· * ·) }
+
 /-! ## Whole numbers with a chosen operation and wall -/
 
 -- Adding, turning the sign and 0 are the ordinary ones. The operation and the wall are the ones handed in.

@@ -149,6 +149,8 @@ private def thirdLetter : RExpr := .atom 2
 
 -- (x + 1)(x + y) = x² + xy + x + y.
 #guard sameTerms (SPoly.mul [[1], []] [[1], [0, 1]]) [[2], [1, 1], [1], [0, 1]]
+-- (x + y)(x + y), with the middle written twice.
+#guard sameTerms (SPoly.mul [[1], [0, 1]] [[1], [0, 1]]) [[2], [1, 1], [1, 1], [0, 2]]
 #guard SPoly.mul [] [[1]] = []
 #guard SPoly.ofNat 3 = [[], [], []]
 #guard SPoly.ofNat 0 = []

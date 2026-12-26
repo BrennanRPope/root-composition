@@ -114,6 +114,22 @@ private def thirdBack : String × Bool := ("c", false)
 #guard reduceWord [first, firstBack, first] = [first]
 #guard reduceWord ([] : List (String × Bool)) = []
 
+private instance instDecidableReducedWord : (word : List (String × Bool)) → Decidable (ReducedWord word)
+  | [] => by unfold ReducedWord; infer_instance
+  | [_] => by unfold ReducedWord; infer_instance
+  | _ :: y :: rest =>
+    have := instDecidableReducedWord (y :: rest)
+    by unfold ReducedWord; infer_instance
+
+-- A word is reduced when no step meets its own undo, at the front or further in.
+#guard ReducedWord ([] : List (String × Bool))
+#guard ReducedWord [first]
+#guard ReducedWord [first, second, firstBack, secondBack]
+#guard ReducedWord [first, first]
+#guard ¬ ReducedWord [first, firstBack]
+#guard ¬ ReducedWord [firstBack, first]
+#guard ¬ ReducedWord [first, second, secondBack]
+
 -- The way back turns the order round and each step too.
 #guard reverseWord [first, second, thirdBack] = [third, secondBack, firstBack]
 #guard reverseWord ([] : List (String × Bool)) = []
@@ -146,6 +162,27 @@ private def undone (step : String) : Fraction := if step = "a" then -1 / 2 else 
 -- Once round the triangle: from 0, 1 and 2 to 1, 2 and 0.
 #guard hollowLoop.map (letterStart (fun edge : Fin 3 => edge) (· + 1)) = [0, 1, 2]
 #guard hollowLoop.map (letterFinish (fun edge : Fin 3 => edge) (· + 1)) = [1, 2, 0]
+
+/-- Is this an edge path from u to v, round the triangle? -/
+private abbrev TrianglePath (u v : Fin 3) (word : List (Fin 3 × Bool)) : Prop := IsEdgePath (fun edge => edge) (· + 1) u v word
+
+private instance instDecidableTrianglePath (v : Fin 3) :
+    (u : Fin 3) → (word : List (Fin 3 × Bool)) → Decidable (TrianglePath u v word)
+  | _, [] => by unfold TrianglePath IsEdgePath; infer_instance
+  | _, x :: rest =>
+    have := instDecidableTrianglePath v (letterFinish (fun edge => edge) (· + 1) x) rest
+    by unfold TrianglePath IsEdgePath; infer_instance
+
+-- Edges 0 and 1 lead from 0 to 2. Edge 0 there and back is a path as well. With no edges you stay where you are.
+#guard TrianglePath 0 2 [(0, true), (1, true)]
+#guard TrianglePath 0 0 [(0, true), (0, false)]
+#guard TrianglePath 1 1 []
+#guard TrianglePath 0 0 hollowLoop
+#guard ¬ TrianglePath 0 1 []
+-- Edge 1 doesn't start at 0, edge 2 doesn't start where edge 0 ends, and edges 0 and 1 don't end at 1.
+#guard ¬ TrianglePath 0 2 [(1, true)]
+#guard ¬ TrianglePath 0 0 [(0, true), (2, true)]
+#guard ¬ TrianglePath 0 1 [(0, true), (1, true)]
 
 -- Out along two loops and back in the same order. Nothing cancels, though above it left 0, since numbers ignore order.
 #guard commutatorLoop = [(0, true), (1, true), (0, false), (1, false)]
