@@ -170,10 +170,28 @@ example : Shapes.area 0
         for other in ("Card.flip s", "s.flipped", "myShape.flips"):
             self.assertEqual(flip.renamed(other, "flip1q"), other)
 
+    def test_a_name_that_starts_afresh(self):
+        far = wv.Examples("", wv.Definition("_root_.Line.Side.far", "", "", " : Nat ", ":= 1", [("", []), ("Shapes", [])], 1))
+        self.assertEqual(far.renamed("Side.above.far x + Line.Side.far y + Other.above.far z", "far1q"),
+                         "Side.above.far1q x + Line.Side.far1q y + Other.above.far z")
+        self.assertIn("def _root_.Line.Side.far1q : Nat := 2", far.copy_of_definition("far1q", ":= 2"))
+
     def test_a_copy_calls_itself(self):
         definition = wv.Definition("down", "", "partial ", " : Nat → Nat", "\n  | n => down (n - 1)", [("", []), ("A", ["open B"])], 1)
         self.assertEqual(wv.Examples("", definition).copy_of_definition("down2q", definition.body),
                          "section\nnamespace A\nopen B\npartial def down2q : Nat → Nat\n  | n => down2q (n - 1)\nend A\nend\n")
+
+    def test_the_proofs_in_a_structure_are_left_out(self):
+        body = "where\n  low n := n\n  up n := by\n    have := n\n\n    omega\n  closes := by\n    omega"
+
+        class OnlyProofs:
+            examples = wv.Examples("", wv.Definition("f", "", "", "", "", [("", [])], 1))
+
+            def verdicts(self, bodies, left_out):
+                return {0: ("holds" if "low n := n" in bodies[0] else "not Lean", [])}
+
+        self.assertEqual(wv.without_proofs(wv.Definition("f", "", "", "", body, [("", [])], 1), OnlyProofs()),
+                         "where\n  low n := n\n  up := notProved\n  closes := notProved")
 
 
 class ReadingLeansAnswers(unittest.TestCase):

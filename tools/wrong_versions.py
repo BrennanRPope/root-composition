@@ -228,7 +228,8 @@ class Examples:
         self.parts = [part.rstrip() for part in re.split(r"\n(?=\S)", text) if part.strip()]
         self.definition = definition
         self.short = definition.name.split(".")[-1]
-        full = ".".join([space for space, _ in definition.around if space] + [definition.name]).split(".")
+        full = ".".join([space for space, _ in definition.around if space] + [definition.name])
+        full = full.split("_root_.")[-1].split(".")     # a name that opens with _root_ starts afresh
         self.ways = sorted((".".join(full[k:]) for k in range(len(full))), key=len, reverse=True)
 
     def renamed(self, text, new):
@@ -238,7 +239,7 @@ class Examples:
 
         def after_a_dot(m):
             # Fraction.add isn't the add of another type, but Hump.peak.early is the early of Hump.
-            own = m[1].startswith(self.definition.name[:-len(self.short)] or ".")
+            own = any(m[1].startswith(way[:-len(self.short)]) for way in self.ways if way != self.short)
             return m[0] if re.fullmatch(r"[A-Z]\w*(\.\w+)*", m[1]) and not own else f"{m[1]}.{new}"
         return re.sub(rf"((?<![\w.])[\w.]*[\w)\]⟩]|(?<=[\s(,]))\.{re.escape(self.short)}(?![\w'])", after_a_dot, text)
 
@@ -339,7 +340,7 @@ class Lean:
 def without_proofs(definition, lean):
     """The body with `notProved` in place of each field that is a proof, where Lean takes it."""
     body = definition.body
-    for m in reversed(list(re.finditer(r"^  (\w+)\b[^\n]*:=[^\n]*(?:\n    [^\n]*)*", body, re.M))):
+    for m in reversed(list(re.finditer(r"^  (\w+)\b[^\n]*:=[^\n]*(?:\n    [^\n]*|\n(?=\n))*", body, re.M))):
         shorter = body[:m.start()] + f"  {m[1]} := notProved" + body[m.end():]
         if lean.verdicts({0: shorter}, left_out=range(len(lean.examples.parts)))[0][0] == "holds":
             body = shorter
