@@ -84,7 +84,7 @@
      still light speed: a circle. `plane_is_full`: with three space directions and a mass, two components can't hold
      it (anything anticommuting with σx, σy, σz is zero), so space needs four (Dirac).
   M. In `Zigzag`, the turning arrays built from turns and their undo. A value
-     is a point of the plane z; a turn multiplies by a unit w; its undo is `undo` (the inverse on the circle,
+     is a point of the plane z; a turn multiplies by a unit w; its undo is `conjugate` (the inverse on the circle,
      `undo_is_inverse`). `flip w` = turn by w after undo. `flip_twice`: along every direction the flip done twice is
      nothing (light speed every way). `flips_anticommute`: perpendicular flips anticommute. `two_flips_turn`: two flips
      make the quarter turn. `quarter_flip`, `quarter_twice`: the quarter turn anticommutes with every flip and squares
@@ -134,6 +134,8 @@ import FusedAlgebra.Topics.Lean_1_4_3__CornerWeights
 import FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 namespace LeaningHelix
+open CircleOp (ComplexNumber)
+open CircleOp.ComplexNumber (conjugate)
 
 /-! ## A. A circular lean: no speed limit, and moving clocks run fast -/
 
@@ -655,19 +657,21 @@ end Front
 
 namespace Zigzag
 
--- The two-part fractions `GQ`, their flips and turns, and the pairs of them are pure algebra: they live in the math
--- library, `FlipsOnPairs` (page 0.4.4.1), and keep their names here.
-export FlipsOnPairs (GQ undo flip quarter undo_is_inverse flip_twice flips_anticommute two_flips_turn quarter_flip
+-- The two-part fractions, their flips and turns, and the pairs of them are pure algebra: they live in the math
+-- library, `FlipsOnPairs` (page 0.4.4.1), and keep their names here. A two-part
+-- fraction is `ComplexNumber Moves.Fraction` and its undo is `ComplexNumber.conjugate`.
+export FlipsOnPairs (flip quarter undo_is_inverse flip_twice flips_anticommute two_flips_turn quarter_flip
   quarter_twice Pair psc s1 s2 s3 mt sp space_flip_twice psc_p psc_q psc_psc psc_add psc_one psc_neg_neg)
 
 /-- A light-speed zigzag: every tick each piece hops one cell, right-movers from the left, left-movers from the right,
 keeping their direction with weight `a` or turning with weight `b`. -/
-def Walks (a b : GQ) (R L : Nat → Int → GQ) : Prop :=
+def Walks (a b : ComplexNumber Moves.Fraction) (R L : Nat → Int → ComplexNumber Moves.Fraction) : Prop :=
   ∀ n i, R (n + 1) i = a * R n (i - 1) + b * L n (i - 1) ∧ L (n + 1) i = b * R n (i + 1) + a * L n (i + 1)
 
 /-- Each channel of the zigzag obeys one second-order rule: the next entry plus the one two rows back is `a` times the
 two neighbours, exactly when a² − b² = 1 (no same-cell term: nothing stays put). -/
-theorem channel_rule (a b : GQ) (R L : Nat → Int → GQ) (hw : Walks a b R L) (h : a * a - b * b = 1) (n : Nat) (i : Int) :
+theorem channel_rule (a b : ComplexNumber Moves.Fraction) (R L : Nat → Int → ComplexNumber Moves.Fraction)
+    (hw : Walks a b R L) (h : a * a - b * b = 1) (n : Nat) (i : Int) :
     R (n + 2) i + R n i = a * (R (n + 1) (i - 1) + R (n + 1) (i + 1)) := by
   obtain ⟨r2, _⟩ := hw (n + 1) i
   obtain ⟨_, l1⟩ := hw n (i - 1)
@@ -676,12 +680,13 @@ theorem channel_rule (a b : GQ) (R L : Nat → Int → GQ) (hw : Walks a b R L) 
   have e2 : i + 1 - 1 = i := by constructive_linarith_cases
   rw [e1] at l1; rw [e2] at r1
   rw [r2, l1, r1]
-  have hr := congrArg (fun z : GQ => z.re) h; have hi := congrArg (fun z : GQ => z.im) h
+  have hr := congrArg ComplexNumber.re h; have hi := congrArg ComplexNumber.im h
   simp at hr hi
   ext <;> simp <;> constructive_arith
 
 /-- And the same for the left-movers. -/
-theorem channel_rule_left (a b : GQ) (R L : Nat → Int → GQ) (hw : Walks a b R L) (h : a * a - b * b = 1) (n : Nat) (i : Int) :
+theorem channel_rule_left (a b : ComplexNumber Moves.Fraction) (R L : Nat → Int → ComplexNumber Moves.Fraction)
+    (hw : Walks a b R L) (h : a * a - b * b = 1) (n : Nat) (i : Int) :
     L (n + 2) i + L n i = a * (L (n + 1) (i - 1) + L (n + 1) (i + 1)) := by
   obtain ⟨_, l2⟩ := hw (n + 1) i
   obtain ⟨_, l1⟩ := hw n (i - 1)
@@ -690,13 +695,13 @@ theorem channel_rule_left (a b : GQ) (R L : Nat → Int → GQ) (hw : Walks a b 
   have e2 : i + 1 - 1 = i := by constructive_linarith_cases
   rw [e1] at l1; rw [e2] at r1
   rw [l2, l1, r1]
-  have hr := congrArg (fun z : GQ => z.re) h; have hi := congrArg (fun z : GQ => z.im) h
+  have hr := congrArg ComplexNumber.re h; have hi := congrArg ComplexNumber.im h
   simp at hr hi
   ext <;> simp <;> constructive_arith
 
 /-- With the circle's turn, a = cos, b = i·sin, the condition a² − b² = 1 is cos² + sin² = 1. -/
 theorem circle_turn_fits (c s : Moves.Fraction) (h : c * c + s * s = 1) :
-    (⟨c, 0⟩ : GQ) * ⟨c, 0⟩ - (⟨0, s⟩ : GQ) * ⟨0, s⟩ = 1 := by
+    (⟨c, 0⟩ : ComplexNumber Moves.Fraction) * ⟨c, 0⟩ - (⟨0, s⟩ : ComplexNumber Moves.Fraction) * ⟨0, s⟩ = 1 := by
   ext <;> simp <;> constructive_arith
 
 /-- With a real turn weight the keep weight is at least 1 (a² = 1 + b²): a field the same everywhere grows instead
@@ -791,7 +796,7 @@ theorem whole_circle_turns (a s : Int) (h : a * a + s * s = 1) :
 
 /-- Turning every tick (a = 0), each channel comes back to its own cell every two ticks, R(n + 2) = b²·R(n) (for
 the circle's turn b = i, a sign flip). It never travels: a particle that only turns sits still. -/
-theorem always_turning_still (b : GQ) (R L : Nat → Int → GQ) (hw : Walks 0 b R L) (n : Nat) (i : Int) :
+theorem always_turning_still (b : ComplexNumber Moves.Fraction) (R L : Nat → Int → ComplexNumber Moves.Fraction) (hw : Walks 0 b R L) (n : Nat) (i : Int) :
     R (n + 2) i = (b * b) * R n i := by
   obtain ⟨r2, _⟩ := hw (n + 1) i
   obtain ⟨_, l1⟩ := hw n (i - 1)
@@ -801,7 +806,8 @@ theorem always_turning_still (b : GQ) (R L : Nat → Int → GQ) (hw : Walks 0 b
   ext <;> simp <;> constructive_arith
 
 /-- The channel rule for any keep and turn weights: next + (a² − b²)·(two back) = a·(both neighbours). -/
-theorem channel_rule_any (a b : GQ) (R L : Nat → Int → GQ) (hw : Walks a b R L) (n : Nat) (i : Int) :
+theorem channel_rule_any (a b : ComplexNumber Moves.Fraction) (R L : Nat → Int → ComplexNumber Moves.Fraction)
+    (hw : Walks a b R L) (n : Nat) (i : Int) :
     R (n + 2) i + (a * a - b * b) * R n i = a * (R (n + 1) (i - 1) + R (n + 1) (i + 1)) := by
   obtain ⟨r2, _⟩ := hw (n + 1) i
   obtain ⟨_, l1⟩ := hw n (i - 1)
@@ -814,10 +820,10 @@ theorem channel_rule_any (a b : GQ) (R L : Nat → Int → GQ) (hw : Walks a b R
 
 /-- A Pythagorean zigzag: keep weight 3, turn weight 4i, whole numbers. Its channel rule has whole-number powers,
 next + 25·(two back) = 3·(both neighbours). -/
-theorem pythagorean_rule (R L : Nat → Int → GQ) (hw : Walks ⟨3, 0⟩ ⟨0, 4⟩ R L) (n : Nat) (i : Int) :
+theorem pythagorean_rule (R L : Nat → Int → ComplexNumber Moves.Fraction) (hw : Walks ⟨3, 0⟩ ⟨0, 4⟩ R L) (n : Nat) (i : Int) :
     R (n + 2) i + ⟨25, 0⟩ * R n i = ⟨3, 0⟩ * (R (n + 1) (i - 1) + R (n + 1) (i + 1)) := by
   have := channel_rule_any ⟨3, 0⟩ ⟨0, 4⟩ R L hw n i
-  have e : (⟨3, 0⟩ * ⟨3, 0⟩ - ⟨0, 4⟩ * ⟨0, 4⟩ : GQ) = ⟨25, 0⟩ := by ext <;> simp <;> constructive_arith
+  have e : (⟨3, 0⟩ * ⟨3, 0⟩ - ⟨0, 4⟩ * ⟨0, 4⟩ : ComplexNumber Moves.Fraction) = ⟨25, 0⟩ := by ext <;> simp <;> constructive_arith
   rw [e] at this; exact this
 
 /-- Divide out the steady growth: if ψ = H·φ with H = hⁿ obeys next + h²·(two back) = a·(neighbours), then φ obeys the
@@ -913,10 +919,10 @@ theorem same_tick_ratio (H x y : Moves.Fraction) (hH : H ≠ 0) (hy : y ≠ 0) :
 
 /-- A 2 × 2 matrix with Gaussian-rational entries. -/
 @[ext] structure M2 where
-  a : GQ
-  b : GQ
-  c : GQ
-  d : GQ
+  a : ComplexNumber Moves.Fraction
+  b : ComplexNumber Moves.Fraction
+  c : ComplexNumber Moves.Fraction
+  d : ComplexNumber Moves.Fraction
 
 instance : Mul M2 := ⟨fun x y => ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩⟩
 instance : Add M2 := ⟨fun x y => ⟨x.a + y.a, x.b + y.b, x.c + y.c, x.d + y.d⟩⟩
@@ -1044,15 +1050,15 @@ theorem plane_is_full (B : M2) (hx : B * sx + sx * B = zero2) (hy : B * sy + sy 
 /-- The first-order rule in the plane with mass m, built from flips and the quarter turn: G = a·flip_x + b·flip_y +
 m·quarter, where a, b stand for the rates of change along x and y. Done twice it is (a² + b² − m²): the wave rule
 ∂ₜ² = ∂ₓ² + ∂ᵧ² − m², Klein–Gordon with mass m, a mass gap. -/
-theorem built_wave (a b m : Moves.Fraction) (z : GQ) :
-    let G : GQ → GQ := fun v => ⟨a, 0⟩ * flip 1 v + ⟨b, 0⟩ * flip ⟨0, 1⟩ v + ⟨m, 0⟩ * quarter v
+theorem built_wave (a b m : Moves.Fraction) (z : ComplexNumber Moves.Fraction) :
+    let G : ComplexNumber Moves.Fraction → ComplexNumber Moves.Fraction := fun v => ⟨a, 0⟩ * flip 1 v + ⟨b, 0⟩ * flip ⟨0, 1⟩ v + ⟨m, 0⟩ * quarter v
     G (G z) = ⟨a * a + b * b - m * m, 0⟩ * z := by
-  intro G; simp only [G, flip, undo, quarter]; ext <;> simp <;> constructive_arith
+  intro G; simp only [G, flip, conjugate, quarter]; ext <;> simp <;> constructive_arith
 
 /-- The speed part along any direction (c, s) is the flip along c + i·s: built, with no grid. -/
-theorem speed_is_flip (c s : Moves.Fraction) (z : GQ) :
+theorem speed_is_flip (c s : Moves.Fraction) (z : ComplexNumber Moves.Fraction) :
     ⟨c, 0⟩ * flip 1 z + ⟨s, 0⟩ * flip ⟨0, 1⟩ z = flip ⟨c, s⟩ z := by
-  simp only [flip, undo]; ext <;> simp <;> constructive_arith
+  simp only [flip, conjugate]; ext <;> simp <;> constructive_arith
 
 /-! ### N. Full space from two copies of the plane -/
 
@@ -1065,19 +1071,19 @@ theorem speed_is_flip (c s : Moves.Fraction) (z : GQ) :
 -- `space_wave` (the wave rule with mass in full space) is proved in `Lean_4_4_20_1__MassReading.lean`, from the math
 -- result's complex slice (`NumberJobs.complex_in_join`), so the physics reading depends on the math side (Dec 17, 2026).
 
-/-- One plane is too small: a real map z ↦ α·z + β·undo z that anticommutes with both plane flips and the quarter turn
+/-- One plane is too small: a real map z ↦ α·z + β·conjugate z that anticommutes with both plane flips and the quarter turn
 is zero. So a mass in full space can't fit in one copy. -/
-theorem one_plane_too_small (α β : GQ)
-    (h1 : ∀ z, α * undo z + β * z + undo (α * z + β * undo z) = 0)
-    (h2 : ∀ z, α * flip ⟨0, 1⟩ z + β * undo (flip ⟨0, 1⟩ z) + flip ⟨0, 1⟩ (α * z + β * undo z) = 0)
-    (h3 : ∀ z, α * quarter z + β * undo (quarter z) + quarter (α * z + β * undo z) = 0) :
+theorem one_plane_too_small (α β : ComplexNumber Moves.Fraction)
+    (h1 : ∀ z, α * conjugate z + β * z + conjugate (α * z + β * conjugate z) = 0)
+    (h2 : ∀ z, α * flip ⟨0, 1⟩ z + β * conjugate (flip ⟨0, 1⟩ z) + flip ⟨0, 1⟩ (α * z + β * conjugate z) = 0)
+    (h3 : ∀ z, α * quarter z + β * conjugate (quarter z) + quarter (α * z + β * conjugate z) = 0) :
     α = 0 ∧ β = 0 := by
   have a1 := h1 1; have a2 := h1 ⟨0, 1⟩; have b1 := h2 1; have b2 := h2 ⟨0, 1⟩
   have c1 := h3 1; have c2 := h3 ⟨0, 1⟩
-  have e : ∀ w : GQ, w = 0 → w.re = 0 ∧ w.im = 0 := fun w hw => ⟨congrArg (fun z : GQ => z.re) hw, congrArg (fun z : GQ => z.im) hw⟩
+  have e : ∀ w : ComplexNumber Moves.Fraction, w = 0 → w.re = 0 ∧ w.im = 0 := fun w hw => ⟨congrArg (fun z : ComplexNumber Moves.Fraction => z.re) hw, congrArg (fun z : ComplexNumber Moves.Fraction => z.im) hw⟩
   obtain ⟨a1r, a1i⟩ := e _ a1; obtain ⟨a2r, a2i⟩ := e _ a2; obtain ⟨b1r, b1i⟩ := e _ b1
   obtain ⟨b2r, b2i⟩ := e _ b2; obtain ⟨c1r, c1i⟩ := e _ c1; obtain ⟨c2r, c2i⟩ := e _ c2
-  simp [undo, flip, quarter] at a1r a1i a2r a2i b1r b1i b2r b2i c1r c1i c2r c2i
+  simp [conjugate, flip, quarter] at a1r a1i a2r a2i b1r b1i b2r b2i c1r c1i c2r c2i
   constructor <;> ext <;> simp <;> constructive_arith
 
 /-! ### O. Is the join forced? -/
@@ -1288,7 +1294,7 @@ theorem works_has_seed {E1 E2 E3 E4 : Pair → Pair} (h : Works E1 E2 E3 E4) :
 /-- Finding 16's built join is a working system. -/
 theorem built_works : Works s1 s2 s3 mt := by
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  intros <;> ext <;> simp [s1, s2, s3, mt, flip, undo] <;> constructive_arith
+  intros <;> ext <;> simp [s1, s2, s3, mt, flip, conjugate] <;> constructive_arith
 
 /-- **Every working system holds the standard one.** Any four maps of pairs that work as three light-speed flips and
 a mass turn carry a copy of the one standard system S1, S2, S3, S4 (signed swaps of four coordinates), placed
@@ -1472,11 +1478,11 @@ def off3 (x : Pair) : Pair := mt (s3 x)
 set_option linter.unusedSimpArgs false in
 /-- Each offset direction done twice is nothing: the offset has one fixed size every way. -/
 theorem off_twice (x : Pair) : off1 (off1 x) = x ∧ off2 (off2 x) = x ∧ off3 (off3 x) = x := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp only [off1, off2, off3, mt, s1, s2, s3, flip, undo] <;> ext <;> simp <;> constructive_arith
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [off1, off2, off3, mt, s1, s2, s3, flip, conjugate] <;> ext <;> simp <;> constructive_arith
 
 set_option linter.unusedSimpArgs false in
 theorem off1_psc (r : Moves.Fraction) (x : Pair) : off1 (psc r x) = psc r (off1 x) := by
-  simp only [off1, mt, s1, flip, undo, psc]; ext <;> simp <;> constructive_arith
+  simp only [off1, mt, s1, flip, conjugate, psc]; ext <;> simp <;> constructive_arith
 
 /-- **The offset's size.** With the offset R = off1 / (2m), R done twice is 1/(4m²): the writer sits ħ/(2mc) off
 its centre, in every state. -/
@@ -1491,7 +1497,7 @@ set_option linter.unusedSimpArgs false in
 the rest rule G = m·mt is G-commutator [sp, G] = 2m·(sp after mt). -/
 theorem speed_turns (a b c m : Moves.Fraction) (x : Pair) :
     sp a b c (psc m (mt x)) + psc (-1) (psc m (mt (sp a b c x))) = psc (2 * m) (sp a b c (mt x)) := by
-  simp only [sp, psc, mt, s1, s2, s3, flip, undo]; ext <;> simp <;> constructive_arith
+  simp only [sp, psc, mt, s1, s2, s3, flip, conjugate]; ext <;> simp <;> constructive_arith
 
 set_option linter.unusedSimpArgs false in
 /-- **And the offset turns back into the speed**, with the sign that closes the circle: [sp∘mt, G] = −2m·sp. With
@@ -1499,7 +1505,7 @@ set_option linter.unusedSimpArgs false in
 light speed. -/
 theorem offset_turns_back (a b c m : Moves.Fraction) (x : Pair) :
     sp a b c (mt (psc m (mt x))) + psc (-1) (psc m (mt (sp a b c (mt x)))) = psc (-2 * m) (sp a b c x) := by
-  simp only [sp, psc, mt, s1, s2, s3, flip, undo]; ext <;> simp <;> constructive_arith
+  simp only [sp, psc, mt, s1, s2, s3, flip, conjugate]; ext <;> simp <;> constructive_arith
 
 /-- The spin along z: half the mass turn after the x and y flips. -/
 def spinZ (x : Pair) : Pair := psc (1 / 2) (mt (s1 (s2 x)))
@@ -1507,17 +1513,17 @@ def spinZ (x : Pair) : Pair := psc (1 / 2) (mt (s1 (s2 x)))
 set_option linter.unusedSimpArgs false in
 /-- **Spin ½.** The spin done twice is 1/4: its readings are ±1/2. -/
 theorem spin_half (x : Pair) : spinZ (spinZ x) = psc (1 / 4) x := by
-  simp only [spinZ, psc, mt, s1, s2, flip, undo]; ext <;> simp <;> constructive_arith
+  simp only [spinZ, psc, mt, s1, s2, flip, conjugate]; ext <;> simp <;> constructive_arith
 
 set_option linter.unusedSimpArgs false in
 /-- The spin is kept at rest: it commutes with the mass turn. -/
 theorem spin_kept (x : Pair) : mt (spinZ x) = spinZ (mt x) := by
-  simp only [spinZ, psc, mt, s1, s2, flip, undo]; ext <;> simp <;> constructive_arith
+  simp only [spinZ, psc, mt, s1, s2, flip, conjugate]; ext <;> simp <;> constructive_arith
 
 set_option linter.unusedSimpArgs false in
 /-- The spin's turn s1∘s2 turns the x flip into the y flip: [s1∘s2, s1] = −2·s2. -/
 theorem spin_turns_flips (x : Pair) : s1 (s2 (s1 x)) + psc (-1) (s1 (s1 (s2 x))) = psc (-2) (s2 x) := by
-  simp only [psc, s1, s2, flip, undo]; ext <;> simp <;> constructive_arith
+  simp only [psc, s1, s2, flip, conjugate]; ext <;> simp <;> constructive_arith
 
 set_option linter.unusedSimpArgs false in
 /-- **The loop is twice the spin.** The offset crossed with the momentum, m·(R_x·s_y − R_y·s_x) with R = off/(2m),
@@ -1526,7 +1532,7 @@ is exactly 2·spinZ. Read as a current loop, its moment is twice what the spin a
 theorem loop_twice_spin (m : Moves.Fraction) (hm : m ≠ 0) (x : Pair) :
     psc m (psc (1 / (2 * m)) (off1 (s2 x)) + psc (-1) (psc (1 / (2 * m)) (off2 (s1 x)))) = psc 2 (spinZ x) := by
   have h : m * (1 / (2 * m)) = 1 / 2 := by constructive_arith
-  simp only [spinZ, off1, off2, psc, mt, s1, s2, flip, undo]; ext <;> simp <;> constructive_arith
+  simp only [spinZ, off1, off2, psc, mt, s1, s2, flip, conjugate]; ext <;> simp <;> constructive_arith
 
 /-- The size squared of a four-part value. -/
 def dot (x y : Pair) : Moves.Fraction := x.p.re * y.p.re + x.p.im * y.p.im + x.q.re * y.q.re + x.q.im * y.q.im
@@ -1534,14 +1540,14 @@ def dot (x y : Pair) : Moves.Fraction := x.p.re * y.p.re + x.p.im * y.p.im + x.q
 set_option linter.unusedSimpArgs false in
 /-- The speed flips are mirrors: dot (sp x) y = dot x (sp y). -/
 theorem flips_mirror (a b c : Moves.Fraction) (x y : Pair) : dot (sp a b c x) y = dot x (sp a b c y) := by
-  simp only [dot, sp, psc, s1, s2, s3, flip, undo]; simp; constructive_arith
+  simp only [dot, sp, psc, s1, s2, s3, flip, conjugate]; simp; constructive_arith
 
 set_option linter.unusedSimpArgs false in
 /-- **The mass turn keeps the size squared.** It is skew, dot (mt x) y = −dot x (mt y), so dot (mt x) x = 0: under
 the rest rule the sum of squares never changes. A plain reversal walk (rule m·(F − 1)) keeps the plain sum instead;
 that is the line between quantum and classical averages (finding 21). -/
 theorem mass_skew (x y : Pair) : dot (mt x) y = -dot x (mt y) := by
-  simp only [dot, mt, flip, undo]; simp; constructive_arith
+  simp only [dot, mt, flip, conjugate]; simp; constructive_arith
 
 theorem mass_keeps_size (x : Pair) : dot (mt x) x = 0 := by
   have := mass_skew x x

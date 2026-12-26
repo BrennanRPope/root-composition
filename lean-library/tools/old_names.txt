@@ -1564,10 +1564,6 @@ Dynamics.pow_mul_R name
 Dynamics.sum_is_neg_product name+variables
 Dynamics.wall_fixed_mpow name
 Dynamics.wall_superattracting name
-EIPi.G name
-EIPi.G.i name
-EIPi.G.lift name
-EIPi.G_lift_hom name
 EIPi.Kc name
 EIPi.Kq name
 EIPi.Kr name
@@ -1577,7 +1573,6 @@ EIPi.dial_is_direction name
 EIPi.four_quarter_turns name
 EIPi.full_turn_lifts_to_one name
 EIPi.half_turn_lifts_to_minus_one name
-EIPi.i_squared name
 EIPi.kind_factor_sign variables
 EIPi.lift_three name
 EIPi.lift_two name
@@ -1823,7 +1818,6 @@ FinanceCircle.gsum_pole name+variables
 FinanceCircle.lowest_rate_wins name+variables
 FinanceCircle.mall_growth name
 FinanceCircle.power_mean name+variables
-FlipsOnPairs.GQ name
 FlipsOnPairs.Pair.p name
 FlipsOnPairs.Pair.q name
 FlipsOnPairs.flip_twice name+variables
@@ -5451,9 +5445,6 @@ Patterns.step_is_law name
 Patterns.step_num name
 Patterns.step_trace name
 Patterns.wall_absorbs name+variables
-PiCircle.G name
-PiCircle.G.conj name
-PiCircle.G.ext' name+variables
 PiCircle.Slope.den name
 PiCircle.Slope.num name
 PiCircle.cast_gt variables
@@ -5464,10 +5455,6 @@ PiCircle.cross_100 name
 PiCircle.cross_1000 name
 PiCircle.div_le_div_of variables
 PiCircle.euler name
-PiCircle.gma name
-PiCircle.gma_lift name
-PiCircle.gpow name
-PiCircle.gpow_lift name
 PiCircle.greg name
 PiCircle.greg_even_le_odd name+variables
 PiCircle.greg_even_up name+variables

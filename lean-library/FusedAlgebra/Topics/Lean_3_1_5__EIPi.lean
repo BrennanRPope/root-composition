@@ -1,4 +1,5 @@
 import FusedAlgebra.Topics.Lean_7_1_4__Clifford
+import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 /-
@@ -29,6 +30,9 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
      own mirror (conjugate) has one part, for complex and quaternion values alike.
 -/
 namespace EIPi
+open CircleOp (circ ComplexNumber)
+open scoped CircleOp
+open CircleOp.ComplexNumber (imaginaryUnit)
 
 /-! ## 1. The circle-operation dial and its lift -/
 
@@ -53,45 +57,27 @@ theorem circK_zero (k a : Int) : circK k a 0 = a := CircleOp.circK_zero k a
 theorem dial_is_direction (k a b : Int) : k * circK k a b = circK 1 (k * a) (k * b) :=
   (CircleOp.circK_scale k a b).trans (CircleOp.circK_one (k * a) (k * b)).symm
 
-/-! ## 3. Discrete Euler on the Gaussian integers -/
+/-! ## 3. Discrete Euler on the Gaussian integers
 
-/-- Gaussian integer re + im·i. -/
-structure G where
-  re : Int
-  im : Int
-deriving DecidableEq, Repr
+Gaussian integers are the library's complex number with whole parts, `ComplexNumber Int`, and the operation at dial 1 is
+the library's `◯`. The slope of x is 1 + x, and slopes multiply: `CircleOp.slope_of_circ_equal_product_of_slopes`. The
+slope i is the quarter turn, i·i = −1 (`ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall`). -/
 
-def G.add (x y : G) : G := ⟨x.re + y.re, x.im + y.im⟩
-def G.mul (x y : G) : G := ⟨x.re * y.re - x.im * y.im, x.re * y.im + x.im * y.re⟩
-def G.one : G := ⟨1, 0⟩
-def G.i : G := ⟨0, 1⟩
+/-- The quarter turn's element −1 + i: its slope is i. -/
+def q : ComplexNumber Int := ⟨-1, 1⟩
 
-/-- The circle operation at dial 1 on Gaussian integers. -/
-def G.circ (x y : G) : G := G.add (G.add x y) (G.mul x y)
-
-/-- The lift at dial 1. -/
-def G.lift (x : G) : G := G.add G.one x
-
-def q : G := ⟨-1, 1⟩
-
-theorem q_lifts_to_i : G.lift q = G.i := by decide
-
-theorem i_squared : G.mul G.i G.i = ⟨-1, 0⟩ := by decide
+theorem q_lifts_to_i : 1 + q = imaginaryUnit := by decide
 
 /-- Two quarter turns: q ∘ q = −2, the mirror point −2/k at k = 1 ... -/
-theorem two_quarter_turns : G.circ q q = ⟨-2, 0⟩ := by decide
+theorem two_quarter_turns : q ◯ q = ⟨-2, 0⟩ := by decide
 
 /-- ... whose lift is −1: the discrete e^{iπ} = −1. -/
-theorem half_turn_lifts_to_minus_one : G.lift (G.circ q q) = ⟨-1, 0⟩ := by decide
+theorem half_turn_lifts_to_minus_one : 1 + (q ◯ q) = ⟨-1, 0⟩ := by decide
 
 /-- Four quarter turns come back to the identity 0 (lift 1). -/
-theorem four_quarter_turns : G.circ (G.circ q q) (G.circ q q) = ⟨0, 0⟩ := by decide
+theorem four_quarter_turns : (q ◯ q) ◯ (q ◯ q) = ⟨0, 0⟩ := by decide
 
-theorem full_turn_lifts_to_one : G.lift (G.circ (G.circ q q) (G.circ q q)) = G.one := by decide
-
-/-- The lift turns The gaussian circle operation into Gaussian multiplication. -/
-theorem G_lift_hom (x y : G) : G.lift (G.circ x y) = G.mul (G.lift x) (G.lift y) := by
-  cases x; cases y; simp only [G.lift, G.circ, G.add, G.mul, G.one, G.mk.injEq]; constructive_arith
+theorem full_turn_lifts_to_one : 1 + ((q ◯ q) ◯ (q ◯ q)) = 1 := by decide
 
 /-! ## 4. Local tomography is the circle operation of parameter counts -/
 
