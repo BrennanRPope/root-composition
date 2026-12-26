@@ -35,6 +35,7 @@ class MaintainerCall(SmallRepo):
         "docs/REVIEW.md": "How a change reaches main.\n",
         "VERSION": "1.0.0\n",
         "README.md": "A repo.\n",
+        ".gitignore": "__pycache__/\n",
     }
 
     def setUp(self):
@@ -96,11 +97,13 @@ class MaintainerCall(SmallRepo):
         self.assertIn("Lean facts (four)", self.says())
 
     def test_one_moved_fact_answers_for_one(self):
-        self.write("topics/0__trunk/Four.lean", "theorem four : 4 = 4 := rfl\n")
+        # Two packages each have a fact of this name. Both lose it, and one copy turns up under topics/.
+        physics = "lean-causal-composition/CausalComposition/Lean_3_1__Four.lean"
+        self.write(physics, "theorem four : 4 = 4 := rfl\n")
         self.commit()
         self.git("branch", "-f", "before")
         self.write(OTHER, "")
-        self.write("topics/0__trunk/Four.lean", "")
+        self.write(physics, "")
         self.write("topics/0__trunk/New.lean", "theorem four : 4 = 4 := rfl\n")
         self.assertIn("Lean facts (four)", self.says())
 
@@ -140,10 +143,17 @@ class MaintainerCall(SmallRepo):
         self.edit(LEAN, "theorem zero", "theorem two")
         self.assertIn("Lean facts (Circle.zero)", self.says())
 
-    def test_a_row_for_what_was_never_a_fact_excuses_nothing(self):
+    def test_a_row_whose_old_name_was_no_fact_excuses_nothing(self):
+        self.edit(LEAN, "end Circle", "theorem always : 5 = 5 := rfl\nend Circle")
+        self.edit("docs/AXIOMS.md", "`one_more`", "`always`")
+        self.write(RENAMES, HEADER + "math\tone_more\tCircle.always\tDec 26, 2026\tnever a fact\n")
+        self.assertIn("what the axioms' page says", self.says())
+
+    def test_a_row_whose_new_name_is_no_fact_excuses_nothing(self):
         self.edit(LEAN, "def three", "def always := 1\ndef three")
         self.write("docs/AXIOMS.md", "Axiom 1. Lean: `always`, `Circle.one`, `one_more`.\n")
-        self.write(RENAMES, HEADER + "math\tone\talways\tDec 26, 2026\tnot a fact\n")
+        self.edit(LEAN, "theorem one", "def one")
+        self.write(RENAMES, HEADER + "math\tCircle.one\tCircle.always\tDec 26, 2026\tnot a fact\n")
         self.assertIn("what the axioms' page says", self.says())
 
     def test_a_renamed_word_in_an_axiom_s_own_sentence_waits(self):
@@ -202,8 +212,18 @@ class MaintainerCall(SmallRepo):
         for name in seen:
             self.assertIn(f"tools/{name}.py", maintainer_call.MERGE_PATH)
 
+    def test_a_file_that_would_stand_in_for_a_module_waits(self):
+        for path in ("tools/json.py", "tools/subprocess/__init__.py", "tools/names/__init__.py", "tools/lean_packages.abi3.so",
+                     "tools/__pycache__/names.cpython-313.pyc"):
+            self.assertTrue(maintainer_call.on_merge_path(path), path)
+        for path in ("tools/new_tool.py", "tools/tests/json_file.py", "topics/json.py", "tools/checks_slow.txt"):
+            self.assertFalse(maintainer_call.on_merge_path(path), path)
+
     def test_the_path_to_main_waits(self):
-        for path in [p for p in maintainer_call.MERGE_PATH if not p.endswith("/")] + [".github/workflows/new.yml"]:
+        # Written out, so that taking one off the script's own list is seen.
+        for path in ("docs/REVIEW.md", "docs/GOVERNANCE.md", ".github/workflows/new.yml", ".github/pull_request_template.md",
+                     "tools/auto_merge.py", "tools/maintainer_call.py", "tools/names.py", "tools/lean_packages.py", "tools/json.py",
+                     "tools/tests/test_auto_merge.py", "tools/tests/test_maintainer_call.py", "tools/tests/small_repo.py"):
             with self.subTest(path):
                 self.git("checkout", "-q", "-f", "-B", "main", "before")
                 before = self.read(path) if self.exists(path) else ""

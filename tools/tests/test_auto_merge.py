@@ -115,13 +115,14 @@ class AutoMerge(unittest.TestCase):
         self.stays(MadeUpGitHub(pull(1), reviews={1: [review(1, body)]}), "a warning now fails the build")
 
     def test_that_line_is_seen_however_it_is_written(self):
-        for line in ("- Maintainer's call: x", "**Maintainer's call:** x", "> maintainer’s call: x", "  1. MAINTAINER'S CALL - x"):
+        for line in ("- Maintainer's call: x", "**Maintainer's call:** x", "> maintainer’s call: x", "  1. MAINTAINER'S CALL - x", "Must fix. Maintainer's call: x",
+                     "**Maintainer's** call: x", "Maintainer's  call: x"):
             with self.subTest(line):
                 self.stays(MadeUpGitHub(pull(1), reviews={1: [review(1, APPROVE + line)]}), "to the maintainer: x")
         self.stays(MadeUpGitHub(pull(1), reviews={1: [review(1, APPROVE + "Maintainer's call:")]}), "no reason given")
 
     def test_words_inside_a_sentence_are_not_that_line(self):
-        body = APPROVE + "Nothing here is the maintainer's call: it is a rename.\nMaintainers called it done."
+        body = APPROVE + "Nothing here is the maintainer's call, it is a rename.\nMaintainers called it done."
         github = MadeUpGitHub(pull(1), reviews={1: [review(1, body)]})
         self.go(github)
         self.assertEqual(github.merged, [(1, "commit1")])
@@ -149,7 +150,14 @@ class AutoMerge(unittest.TestCase):
         self.assertIn("GitHub refused the merge", self.go(github))
         self.assertEqual(github.merged, [(2, "commit2")])
 
+    def test_the_command_line_passes_dry_run_on(self):
+        for given, dry_run in ((["auto_merge.py", "--repo", "o/r", "--dry-run"], True), (["auto_merge.py", "--repo", "o/r"], False)):
+            with mock.patch.object(sys, "argv", given), mock.patch.object(auto_merge, "run") as ran:
+                auto_merge.main()
+            self.assertEqual((ran.call_args.args[0].repo, ran.call_args.args[1]), ("o/r", dry_run))
+
     def test_the_required_checks_are_the_ones_ci_runs(self):
+        self.assertEqual(len(auto_merge.REQUIRED), 3)       # the Lean libraries, the framework checks and the Mathlib version
         said = ""
         for workflow in ("ci.yml", "mathlib-build.yml"):       # ci.yml calls the second, so its check has both names
             with open(os.path.join(auto_merge.maintainer_call.ROOT, ".github", "workflows", workflow), encoding="utf-8") as f:

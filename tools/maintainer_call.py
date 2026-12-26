@@ -19,6 +19,7 @@ import io
 import os
 import re
 import subprocess
+import sys
 from collections import Counter
 
 import names
@@ -33,6 +34,17 @@ MERGE_PATH = (".github/", "docs/REVIEW.md", "docs/GOVERNANCE.md", "tools/auto_me
 TABLES = (("docs/claims.csv", "id", ",", "claim"), ("docs/supporting-claims.tsv", "id", "\t", "supporting claim"),
           ("docs/proof-index.tsv", "id", "\t", "proof"), ("docs/TREE.tsv", "code", "\t", "page"))
 RENAMES = "docs/naming/renames.tsv"
+
+
+def on_merge_path(path):
+    """Whether a file is on the path to main, or would be loaded there in place of a module: Python looks in tools/ first, so a
+    tools/json.py, a folder tools/names/ or a compiled file would run with the right to merge."""
+    if path.startswith(MERGE_PATH):
+        return True
+    folder, _, rest = path.partition("/")
+    module = rest.split("/")[0].split(".")[0]
+    loaded = {os.path.basename(p)[:-3] for p in MERGE_PATH if p.endswith(".py")}
+    return folder == "tools" and (module == "__pycache__" or module in loaded or module in sys.stdlib_module_names)
 
 
 def git(*args):
@@ -129,7 +141,7 @@ def reasons(base, head):
             left = {r[column] for r in rows_at(head, path, separator)}
             if gone := [r[column] for r in rows_at(base, path, separator) if r[column] not in left]:
                 out.append(f"it takes a {what} out of {path} ({first_three(gone)})")
-    if touched := [p for p in paths if p.startswith(MERGE_PATH)]:
+    if touched := [p for p in paths if on_merge_path(p)]:
         out.append(f"it changes how changes are reviewed or merged ({first_three(touched)})")
     return out
 

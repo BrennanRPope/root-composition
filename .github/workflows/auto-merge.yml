@@ -43,5 +43,6 @@ jobs:
       - name: Merge the first one that may go in
         env:
           GH_TOKEN: ${{ github.token }}
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/compiled      # so that no compiled file from the repo is run
         shell: bash          # so that a failure of the script isn't hidden by tee
         run: python3 tools/auto_merge.py | tee -a "$GITHUB_STEP_SUMMARY"

@@ -32,8 +32,8 @@ A pull request stays open for the maintainer to merge, however good its review, 
   [renames.tsv](naming/renames.tsv), one new fact for one old, isn't lost. A repeat that is taken out is, since which proof to
   keep is a choice;
 - **touches this path:** anything under `.github/`, this page, [GOVERNANCE.md](GOVERNANCE.md), or the two scripts below with
-  what they import and their tests;
-- **has a decision in it that the review leaves to the maintainer,** on a line of its own: `Maintainer's call:` and what it is.
+  what they import and their tests, or a new file in `tools/` that Python would load in place of one of its own modules;
+- **has a decision in it that the review leaves to the maintainer,** in its own text: `Maintainer's call:` and what it is.
 
 `python3 tools/maintainer_call.py` says which of the first four hold for a branch. [`auto_merge.py`](../tools/auto_merge.py)
 asks the same script, and [`auto-merge.yml`](../.github/workflows/auto-merge.yml) runs it each time CI or a review ends, and
@@ -66,8 +66,8 @@ Any Claude Code session with access to the repository can run one:
    finding, each with `path`, `line`, `side` set to `RIGHT`, and `body`. The first line of `body` is exactly
    `Fable review: approve` or `Fable review: changes asked`. The second is exactly `Read by` and the model identifier
    the reviewer's own session states, in lower case with nothing after it, such as `Read by claude-fable-5-2`. The mark
-   is refused unless it names a Fable model. A line `Maintainer's call:` with a reason keeps this commit open for the
-   maintainer, whatever a later review of it says. GitHub refuses a comment on a line outside the diff, so a finding there
+   is refused unless it names a Fable model. The words `Maintainer's call:` in `body`, with a reason after them, keep this
+   commit open for the maintainer, whatever a later review of it says, so write them only for that. GitHub refuses a comment on a line outside the diff, so a finding there
    goes in `body` with its `path:line`.
 3. Post it as it came: `gh api -X POST repos/OWNER/REPO/pulls/N/reviews --input review.json`.
 
@@ -118,9 +118,9 @@ work. Read for what CI can't see.
 12. **`VERSION` is unchanged,** unless the maintainer is making a release.
 13. **The rules guard themselves.** A change to `.github/workflows/`, to a check or its list of exceptions, or to this page
     says so in the pull request, and doesn't loosen a check or touch the `Fable review` mark unannounced.
-14. **What the script can't see goes to the maintainer.** Name it on a `Maintainer's call:` line: a kept name whose statement
-    got weaker, a fact made private, a claim that now says less, a warning turned into a build failure, a check loosened outside `.github/`, a rule or a standing decision
-    changed, a lead or a page closed.
+14. **What the script can't see goes to the maintainer.** Write `Maintainer's call:` and what it is for a kept name whose
+    statement got weaker, a fact made private, a claim that now says less, a warning turned into a build failure, a check
+    loosened outside `.github/`, a rule or a standing decision changed, or a lead or a page closed.
 
 ## How a finding is written
 

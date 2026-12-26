@@ -24,8 +24,10 @@ MARK = "Fable review"
 REQUIRED = ("Lean libraries (core Lean, no mathlib)", "Framework checks (tools/checks_framework.txt)",
             "Mathlib version (lean-library-mathlib) / Mathlib library and proof complexity")
 ON_MAIN = ("ci.yml", "reality-check.yml")       # what a push to main starts, apart from a release, which only the maintainer makes
-# Read loosely, in a list, a quote or bold and with any apostrophe, because a line that isn't seen lets the change in.
-CALL = re.compile(r"^[\W\d_]*maintainer\W?s call\b[^\w\n]*(.*?)\s*$", re.M | re.I)
+# Read loosely, anywhere before a colon or at the start of a line, with any marks and any apostrophe, because words that aren't seen
+# let the change in and words seen by mistake only leave it to the maintainer.
+WORDS = r"maintainer\W{0,3}s\W{1,5}call"
+CALL = re.compile(rf"(?:^[\W\d_]*{WORDS}\b|{WORDS}\W{{0,3}}?:)[^\w\n]*(.*?)[ \t\r]*$", re.M | re.I)
 
 
 class GitHub:
