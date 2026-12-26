@@ -19,30 +19,27 @@ example : ofQ (1 / 2 : Fraction) ≠ ofQ (1 / 3) := fun h => absurd ((exact h).1
 
 /-! The ring's signs, on fractions. -/
 
-/-- The same fraction is the same constructive real. -/
-private theorem same {p q : Fraction} (h : p = q) : ofQ p = ofQ q := congrArg ofQ h
-
-example : ofQ (1 / 2 : Fraction) + ofQ (1 / 3) = ofQ (5 / 6) := (ofQ_add _ _).symm.trans (same (by decide))
-example : ofQ (1 / 2 : Fraction) - ofQ (1 / 3) = ofQ (1 / 6) := (ofQ_sub _ _).symm.trans (same (by decide))
-example : ofQ (1 / 2 : Fraction) * ofQ (1 / 3) = ofQ (1 / 6) := (ofQ_mul _ _).symm.trans (same (by decide))
-example : -ofQ (1 / 2 : Fraction) = ofQ (-1 / 2) := show ofQ (-(1 / 2)) = _ from same (by decide)
-example : ((3 : Nat) : BracketConstructiveReal Fraction) = ofQ 3 := same (by decide)
-example : ((-3 : Int) : BracketConstructiveReal Fraction) = ofQ (-3) := same (by decide)
-example : (3 : Nat) • ofQ (1 / 2 : Fraction) = ofQ (3 / 2) := (ofQ_mul _ _).symm.trans (same (by decide))
-example : (-3 : Int) • ofQ (1 / 2 : Fraction) = ofQ (-3 / 2) := (ofQ_mul _ _).symm.trans (same (by decide))
+example : ofQ (1 / 2 : Fraction) + ofQ (1 / 3) = ofQ (5 / 6) := (ofQ_add _ _).symm.trans (congrArg ofQ (by decide))
+example : ofQ (1 / 2 : Fraction) - ofQ (1 / 3) = ofQ (1 / 6) := (ofQ_sub _ _).symm.trans (congrArg ofQ (by decide))
+example : ofQ (1 / 2 : Fraction) * ofQ (1 / 3) = ofQ (1 / 6) := (ofQ_mul _ _).symm.trans (congrArg ofQ (by decide))
+example : -ofQ (1 / 2 : Fraction) = ofQ (-1 / 2) := show ofQ (-(1 / 2)) = _ from congrArg ofQ (by decide)
+example : ((3 : Nat) : BracketConstructiveReal Fraction) = ofQ 3 := congrArg ofQ (by decide)
+example : ((-3 : Int) : BracketConstructiveReal Fraction) = ofQ (-3) := congrArg ofQ (by decide)
+example : (3 : Nat) • ofQ (1 / 2 : Fraction) = ofQ (3 / 2) := (ofQ_mul _ _).symm.trans (congrArg ofQ (by decide))
+example : (-3 : Int) • ofQ (1 / 2 : Fraction) = ofQ (-3 / 2) := (ofQ_mul _ _).symm.trans (congrArg ofQ (by decide))
 
 -- Powers: 1 for the power 0, also of 0, and −8/27 for −2/3 cubed.
 example : pow (ofQ (0 : Fraction)) 0 = ofQ 1 := rfl
 example : pow (ofQ (-2 / 3 : Fraction)) 3 = ofQ (-8 / 27) := by
-  show ofQ 1 * ofQ _ * ofQ _ * ofQ _ = _; rw [← ofQ_mul, ← ofQ_mul, ← ofQ_mul]; exact same (by decide)
-example : ofQ (2 : Fraction) ^ 1 = ofQ 2 := (ofQ_mul _ _).symm.trans (same (by decide))
+  show ofQ 1 * ofQ _ * ofQ _ * ofQ _ = _; rw [← ofQ_mul, ← ofQ_mul, ← ofQ_mul]; exact congrArg ofQ (by decide)
+example : ofQ (2 : Fraction) ^ 1 = ofQ 2 := (ofQ_mul _ _).symm.trans (congrArg ofQ (by decide))
 
 -- (1 + 2i)·i = −2 + i, with constructive reals for the two parts.
 example : (⟨ofQ 1, ofQ 2⟩ * ⟨0, 1⟩ : BracketConstructiveComplex Fraction) = ⟨ofQ (-2), ofQ 1⟩ := by
   apply CircleOp.ComplexNumber.ext
   · show ofQ 1 * ofQ 0 - ofQ 2 * ofQ 1 = _
     rw [← ofQ_mul, ← ofQ_mul, ← ofQ_sub]
-    exact same (by decide)
+    exact congrArg ofQ (by decide)
   · show ofQ 1 * ofQ 1 + ofQ 2 * ofQ 0 = _
     rw [← ofQ_mul, ← ofQ_mul, ← ofQ_add]
-    exact same (by decide)
+    exact congrArg ofQ (by decide)
