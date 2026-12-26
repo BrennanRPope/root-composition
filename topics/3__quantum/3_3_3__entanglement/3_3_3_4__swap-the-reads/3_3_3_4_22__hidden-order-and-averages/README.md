@@ -31,7 +31,7 @@ There are two kinds of average in it.
 
 **The bound: counts, not values.** At dial zero, a count is the value itself, up to the size of a step. On dial 1 with step 1 the values are 0, 1, 3, 7. Two runs at the counts 0 and 2 hold the values 0 and 3; their average here is the count 1, the value 1. The plain average of 0 and 3 is one and a half, which is no value at all. With values averaged instead of counts, part 3 fails there even for a coasting clock: three clocks at rest at 0 that go to 0, 0 and 3 average to 1, which coasts on to 3, while they go on to 0, 0 and 15, which average to 5.
 
-So a clock whose entries are averages over many runs, by counts, keeps time by the same rule as the clock in each run, exactly when nobody can tell which far-apart end ticked first.
+So a clock whose entries are averages over many runs, by counts, keeps time by the same rule as the clock in each run, exactly when nobody can tell which far-apart end ticked first, on every table, averages among its entries.
 
 ## What blocks it, and where
 
@@ -59,7 +59,7 @@ The size tick with content ([4.4.36](../../../../4__gravity/4_4__time-study/4_4_
 
 **1. Look up what the condition says.** 2.11's Lean condition compares two ways to read one far cell, over whole-number averages, for one pull. With 3.3.3.4.21 already proved for every pull with its own zero, part 2 of the statement is a chain of three known equivalences.
 
-**2. Make sure that this isn't a play on words.** It says that single readings and averages obey one rule *because the pull is one function*. So the next step was to look for a rule that treats them differently. Two came up: one that acts between the steps, and one that looks at the spread.
+**2. Make sure that this isn't a play on words.** It says that single readings and averages obey one rule *because the pull is one function*. So the next step was to look for a rule that treats them differently. One came up, a rule that acts between the steps. So did a second thing that a rule could read, the spread.
 
 **3. State the bridge without the far cell.** Averages over runs need no far reading at all. The tick of a straight pull is a straight line in everything it reads, so it can be summed run by run. Back again: two runs, a step up and a step down from the same middle, give the midpoint rule, and midpoints make a straight line (`OwnZeroTick.midpoint_affine`).
 
@@ -69,12 +69,12 @@ The size tick with content ([4.4.36](../../../../4__gravity/4_4__time-study/4_4_
 
 ## What came of it
 
-**A lead worth following? Yes.** It says what 2.11 has to spell out. The straight pull comes from ensemble additivity only together with "each run's pull acts on its average". From the hidden order it comes without choosing between the two averages.
+**A lead worth following? Yes.** It says what 2.11 has to spell out. The straight pull comes from ensemble additivity only together with "each run's pull acts on its average". From the hidden order it comes without choosing between the two averages, if the order is hidden on the numbers that the pull acts on.
 
 **No circle.** Nothing here assumes no signalling, ensemble additivity or 2.11's conclusion. The proof uses 3.3.3.4.21, midpoints, and the lemmas on straight lines.
 
 **What it could become**
-- *2.11 resting on the hidden order, for averages too.* The words it would take: a clock's tick, used at two far-apart ends, hides which end went first, on whatever numbers the pull acts on. Nothing in the mathematics stands in the way. It changes what a core result rests on, so it is the maintainer's decision, and no axiom page changes with this page.
+- *2.11 resting on the hidden order, for averages too.* The words it would take: a clock's tick, used at two far-apart ends, hides which end went first, on whatever numbers the pull acts on. Nothing in the mathematics stands in the way. It changes what a core result rests on, so it is the maintainer's decision, and no axiom page changes with this page. A proposal of this kind is on [3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md), under review and not adopted. This page's condition is what it would need for averages.
 - *Which numbers a pull acts on.* If the record holds one definite value in each run, the pull acts on single readings, and an average is only bookkeeping. If a run's entry is itself an average, the order has to be hidden there. What it would take: deriving which of the two it is from what the record keeps (core result 2.13). 2.11's own file already has a rule that bears on it: a reading of a single state whose total never signals is an average of a fixed quantity, and only that (`OwnZeroTick.expectedValue_noSignal`, `readingNoSignal_iff_expectedValue`). So if a run's *pull* were itself asked to be such a reading, it would be the average of the pulls, where ensemble additivity limits nothing. And that totals add member by member is proved (`sidePicks_member_by_member`), but not that a member's share is the pull of its average, which is the choice this page names.
 - *Averages that fall between two steps.* Count in finer steps and ask for the hidden order there; the theorem then holds as it stands, for a rule that stays on those steps.
 
