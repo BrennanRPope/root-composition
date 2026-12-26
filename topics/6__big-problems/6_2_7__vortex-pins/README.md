@@ -7,12 +7,9 @@
 
 **open (Nov 30, 2026).** Written as the journey, in the order the work happened, misses included.
 
-The question: "there was one thing we were looking at where when we switched to polar
-coordinates it didn't help because we'd had a lot of vortexes right around the origin but if we had switched to polar
-coordinates with um, 2 different maps, um in tandem then we could see or 3 different maps, you know, like, basically
-just more than one then we could see a clearer picture of what's really happening." Then: "think it was part of the
-Navier Stokes work." It came right after the call's point that giving each map its own k gives each map its own wall,
-"its own pin" (the same finding as [fractals through the operation, 1.5.5](../../1__dials/1_5_5__fractals-through-the-operation/README.md)).
+The question: in the Navier–Stokes work, switching to polar coordinates didn't help, because many vortices sat right
+around the origin. Would two or three polar maps used in tandem, rather than one, give a clearer picture of what is
+happening? It came right after the point that giving each map its own k gives each map its own wall, its own pin (the same finding as [fractals through the operation, 1.5.5](../../1__dials/1_5_5__fractals-through-the-operation/README.md)).
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **28 of 28 pass** in about a second
 (numpy). Helpers: [`pins.py`](pins.py). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) (matplotlib,
@@ -138,7 +135,7 @@ views ever converges between the vortices (C4).** Moving a pin off the origin br
 viewing points, and a series converges only as fast as (disc radius ÷ distance). Only a pin on every vortex has discs of
 size zero, so it converges after one term everywhere (C3).
 
-So "more than one map" helps exactly when each map is centred on a vortex. That's the version the call pointed at
+So "more than one map" helps exactly when each map is centred on a vortex. That's the version the question pointed at
 ("give each map its own pin") and the version kept as the result. The grouped views are kept too: they bound the idea.
 
 ## 6. Pins in the operation's letters

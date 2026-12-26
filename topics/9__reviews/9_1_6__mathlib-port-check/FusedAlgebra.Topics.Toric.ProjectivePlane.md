@@ -8,7 +8,7 @@ No WEAKER / DIFFERENT / MISSING / VACUOUS / low-confidence items.
 - The four helper lemmas are standard mathlib lemmas (inv_inv, inv_ne_zero, inv_pow, pow_eq_zero_iff).
 
 Route changes:
-- `trans01_multAdd`, `trans02_multAdd`: grind on unfolded definitions replaced by the library lemmas `one_add_multAdd` and `inv_one_add` (his own, in Basic).
-- Helper lemmas he proved by hand (`inv_pow'`, `pow_succ_eq_zero`, ...) are now mathlib citations.
+- `trans01_multAdd`, `trans02_multAdd`: grind on unfolded definitions replaced by the library lemmas `one_add_multAdd` and `inv_one_add` (the library's own, in Basic).
+- Helper lemmas the library proved by hand (`inv_pow'`, `pow_succ_eq_zero`, ...) are now mathlib citations.
 
 New port theorems with no original: 4 (card_plane, toProjectivization_chart_c0/c1/c2). As the porter says, `toProjectivization` is not proved to be a bijection, so the link to mathlib's ℙ² is partial.

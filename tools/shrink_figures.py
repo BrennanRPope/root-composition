@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Keep the repo's figures small: save every PNG with a 256-colour palette.
 
-Brennan, Dec 15, 2026, on the repo's size (each release copies the whole repo to Zenodo): "We may need to trim
-large files or fully remove them if they are not absolutely necessary." Nearly all of the size was figures
+Each release copies the whole repo to Zenodo, so large files are trimmed, or removed when they are not
+needed (decided Dec 15, 2026). Nearly all of the size was figures
 saved in full colour, and the web pages that carry copies of them as base64. A matplotlib plot looks the same
 with 256 colours and is about a quarter of the size, so this script stores every figure that way.
 
@@ -116,8 +116,7 @@ def main():
             print(f"full-colour figure not on tools/figures_full_colour.txt: {b}")
         for b in big:
             print(f"SVG over {MAX_SVG / 1e6:.0f} MB, save it as a PNG instead: {b}")
-        # One saver for every figure script (Brennan, Dec 17, 2026: "anytime we see an inconsistency or an
-        # opportunity for centralization, I want to take it"): a script imports tools/figure_save.py.
+        # One saver for every figure script (decided Dec 17, 2026): a script imports tools/figure_save.py.
         own = ["tools/figure_save.py", "tools/shrink_figures.py"]
         copies = [str(p.relative_to(ROOT)) for p in tracked("*.py")
                   if str(p.relative_to(ROOT)) not in own and "quantize(256)" in p.read_text(encoding="utf-8", errors="replace")]

@@ -1,6 +1,6 @@
 """Part P of the new-force DRAFT (Nov 27 2026): more than one dial on the wound sphere.
 Section 14 (part O) wrapped one circle n times around the hidden sphere: the strength ratio came out 48/(7n^2), and no whole n
-matched. Brennan: "Try more than one dial". Here several circles (a torus T^k with any shape h) wrap the sphere, each with its own
+matched. So try more than one dial. Here several circles (a torus T^k with any shape h) wrap the sphere, each with its own
 winding n_i, so the dials are the windings, how many circles, the angle between them, and which charge one step carries.
   P1 curvature for a 2-torus of any shape; P2 the lifted arrows; P3 the rest point and the strength ratio 48/(7N), N = winding length^2;
   P4 every simple charge reading against whole N; P5 which windings give N = 3; P6 the fundamental length;

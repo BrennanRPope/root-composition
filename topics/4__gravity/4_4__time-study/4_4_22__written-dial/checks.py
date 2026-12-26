@@ -60,7 +60,7 @@ chk("D1 dial-mean", ok and same, f"3000 random pairs (exact fractions): the comp
 
 # ---------------------------------------------------------------- D2: what a dial update is allowed to look like
 # Changing the unit of value (a -> s a, k -> k/s) is a symmetry of the law: the lift 1 + k a and every composition are
-# unchanged. A rule for the next dial must respect it, so it can only be k times a function of lifts. The coordinator's
+# unchanged. A rule for the next dial must respect it, so it can only be k times a function of lifts. The
 # first guess, "compose k with the entry under the law" (k -> k o_k a = k + a + k^2 a), adds a dial to a value and breaks
 # it: the same log written in two units gives different lifts. The composite-dial rule of D1 respects it.
 def lifts_kcomp(a_seq, k, s):

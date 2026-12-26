@@ -80,7 +80,7 @@ kill_hh = (edge + pb[0]) / pb[1]
 check("S7 Hartle-Hawking's least-inflation start leaves curvature near the edge where galaxies could still form, |Omega_k| of order 0.06. Planck alone hints at -0.044, about that size, but Planck + BAO rule out both by over 20 sigma. Tunneling predicts curvature far too small to see, consistent with the data and untestable",
       kill_hint > 20 and kill_hh > 20 and abs(hint) < edge * 1.5, f"edge ~ {edge:.3f}; hint excluded at {kill_hint:.0f} sigma, edge at {kill_hh:.0f} sigma (Planck+BAO)")
 
-# S8 his idea: something holding space at flat.  Acceleration does exactly that: d ln|Omega_k| / d ln a = 2q, so flat attracts when q < 0
+# S8 the idea: something holding space at flat.  Acceleration does exactly that: d ln|Omega_k| / d ln a = 2q, so flat attracts when q < 0
 from scipy.optimize import brentq
 OL = 1 - Om - Or
 q = lambda a: (Om / a**3 + 2 * Or / a**4 - 2 * OL) / (2 * E2(a))

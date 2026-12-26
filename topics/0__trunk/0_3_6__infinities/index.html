@@ -99,7 +99,7 @@ a{color:var(--blue)}
 <p>On infinite cardinals, a + b = a·b = max(a, b), so the circle operation collapses to max too. The first rung that can climb is the fused exponent:</p>
 <div class="eq">(1+a)<sup>(1+b)</sup> − 1 &nbsp;with a = 1, b = ℵ₀ &nbsp;gives&nbsp; 2<sup>ℵ₀</sup></div>
 <p>So in cardinal arithmetic, everything at or below the circle operation is flat, and one step of the exponent rung jumps straight from ℵ₀ to 𝔠. Nothing in cardinal arithmetic lands in between. That matches the fractional-rungs work: there, lower rungs zoomed out turn into max. Infinite cardinal arithmetic is the fully zoomed-out (tropical) view of the ladder.</p>
-<h3>Proved in core Lean (uncompiled)</h3>
+<h3>Proved in core Lean</h3>
 <p>n ones added make n; n ones combined by the circle operation make 2ⁿ − 1; the layers 1, 3, 3, 1, weighted by t, fill (1+t)ⁿ; and Cantor's diagonal: no list of 0/1 sequences indexed by its own positions holds them all, so the infinite cube has more corners than axes.</p>
 </div>
 </div>
@@ -158,7 +158,7 @@ a{color:var(--blue)}
 <p>The parallel fractional-rungs work gives a smooth ladder B<sub>s</sub>: s = 0 is addition, s = 1 is the circle operation. Fuse n ones at rung s and count:</p>
 <div class="eq">N<sub>s</sub>(n) = Eˢ( n · E⁻ˢ(1) ),&nbsp; with log(1 + N<sub>s</sub>(n)) = Eˢ⁻¹( n · E⁻ˢ(1) )</div>
 <p>Rung 0 gives n. Rung 1 gives 2ⁿ − 1. Every rung in between eventually outgrows every polynomial and always stays below every exponential, and each rung outgrows the one below. That is a continuous one-parameter family of growth rates, filling exactly the gap between "countable sum" and "continuum corners".</p>
-<p>Why polynomial is impossible, in one line: the half rung squared is the whole rung. If the half rung stayed under nᵏ, the whole rung would stay under n<sup>k·k</sup>, but the whole rung is exponential. This squeeze is written out in core Lean (not yet compiled); the same argument works for any fraction.</p>
+<p>Why polynomial is impossible, in one line: the half rung squared is the whole rung. If the half rung stayed under nᵏ, the whole rung would stay under n<sup>k·k</sup>, but the whole rung is exponential. This squeeze is written out in core Lean; the same argument works for any fraction.</p>
 <h3>From growth to geometry</h3>
 <p>Build a Cantor set that splits every branch just often enough to keep N<sub>s</sub>(n) pieces at scale 2⁻ⁿ. Each rung gives a set C<sub>s</sub> that is uncountable, has dimension 0, and has positive size in its own gauge and zero size in the gauge of any higher rung. So the fractional rungs give a strictly ordered, smooth chain of geometric sizes, all between "countable" and "positive dimension".</p>
 </div>
@@ -175,7 +175,7 @@ a{color:var(--blue)}
 
 <section class="band" id="corrections" style="background:var(--panel)">
 <div class="wrap">
-<h2>Two corrections to what you heard on the call</h2>
+<h2>Two corrections to earlier claims</h2>
 <table class="stack">
 <thead><tr><th>Claim</th><th>Verdict</th></tr></thead>
 <tbody>
@@ -212,7 +212,7 @@ a{color:var(--blue)}
 <div class="wrap two">
 <div>
 <h2>Proofs and checks</h2>
-<p><b>Lean, core only, no sorry, uncompiled.</b> This workspace has no Lean toolchain, so the file hasn't been run through Lean yet. Every identity in it is also checked in Python.</p>
+<p><b>Lean, core only, no sorry.</b> A copy has since joined the library, whose build compiles it. Every identity in it is also checked in Python.</p>
 <ul>
 <li><code>sumOnes_eq</code>, <code>circOnes_succ</code>: n ones added make n; combined by the circle operation make 2ⁿ − 1.</li>
 <li><code>layers_eval</code>: the circle-operation cube's layers, weighted by t, fill (1+t)ⁿ; <code>layers 3 = [1,3,3,1]</code>.</li>

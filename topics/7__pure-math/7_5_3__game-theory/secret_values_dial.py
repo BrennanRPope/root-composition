@@ -1,4 +1,4 @@
-# Dec 17, 2026 (Brennan: "secret valuation"). Checks with exact fractions, then draws secret_values_dial.png.
+# Dec 17, 2026: secret valuation. Checks with exact fractions, then draws secret_values_dial.png.
 """Secret (private) values read through a ∘ₖ b = a + b + k·ab: the dial's exponential family of value laws."""
 from fractions import Fraction as F
 circ = lambda a, b, k: a + b + k * a * b

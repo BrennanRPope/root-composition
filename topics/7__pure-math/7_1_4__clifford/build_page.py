@@ -103,7 +103,7 @@ ROWS = [
 TONE = {"Exact": "ok", "Partial": "part", "Transfer": "tr", "None": "none"}
 counts = {}
 for r in ROWS:
-    if r["id"] != "03":  # row 03 is Brennan's question, not a piece of Clifford's work
+    if r["id"] != "03":  # row 03 is a question of ours, not a piece of Clifford's work
         counts[r["status"]] = counts.get(r["status"], 0) + 1
 
 table = "".join(

@@ -97,7 +97,7 @@ Row 1 is "allows". Rows 2 and 4 each force Re κ = 0 on their own. Row 3 says th
 
 ## Sources
 
-All textbook or standard, not re-fetched this session:
+All textbook or standard, not re-fetched for this page:
 - Dirac, Phys. Z. Sowjetunion 3, 64 (1933); Feynman & Hibbs, *Quantum Mechanics and Path Integrals* (1965).
 - Morse, *The Calculus of Variations in the Large* (1934); Gray & Taylor, "When action is not least", Am. J. Phys. 75, 434 (2007).
 - Maslov, *Théorie des perturbations et méthodes asymptotiques* (1972); Van Vleck, PNAS 14, 178 (1928).

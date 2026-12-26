@@ -192,7 +192,7 @@ section{border-top:1px solid var(--line)}
 <section class="band plane" id="proofs"><div class="wrap">
   <h2>Proofs and files</h2>
   <p class="sub">Core Lean 4, no mathlib; every identity also checked with sympy</p>
-  <p><b>RulecraftFused.lean is written but not yet compiled.</b> Installing Lean was refused in this session, so the file is unchecked. Every identity it states was checked symbolically in checks.py, so a failure would be a proof-script slip, not a false statement. It proves:</p>
+  <p><b>RulecraftFused.lean</b> is the first draft. Its statements have since joined the library, whose build compiles them: the ones particular to this page in Rulecraft.lean, and most of the general facts in Base, the library's first file (there <code>no_way_back</code> is <code>no_circInv_at_wall</code> and <code>weighted_conj</code> is <code>circK_scale</code>). Every identity was checked symbolically in checks.py too. They prove:</p>
   <ul>
     <li><code>boundary</code>, <code>foldCirc_append</code>: the whole is inside ∘₁ outside, cross term X_S·X_T</li>
     <li><code>one_add_foldCirc_eq_corners</code>: 1 + (x₁ ∘₁ … ∘₁ xₙ) is the sum over every group of parties of the product of their effects (the cube's corners)</li>

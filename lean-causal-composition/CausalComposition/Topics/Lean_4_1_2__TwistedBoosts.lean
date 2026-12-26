@@ -6,7 +6,7 @@
   against real 4×4 Lorentz matrices, SO(3) rotations and the triangle areas).
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Imports Base, Thermodynamics
   and Relativity (reuses `vel`, `dop`, `velocity_addition_equal_composition`). Place after Relativity.
-  Not compiled in the session that wrote it (no Lean there); written in the
+  Not compiled when it was written (no Lean toolchain at hand); written in the
   library's usual `ext <;> simp <;> constructive_arith` style for its first compile.
 
   LIBRARY NOTE: copied from twisted-boosts/lean/TwistedBoosts.lean (Nov 25) and

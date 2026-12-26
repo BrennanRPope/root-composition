@@ -101,7 +101,7 @@ Fermat3.sol_even	Fermat3.no_sol	DROPPED-OK	high	hypothesis Sol impossible by no_
 Fermat3.measure_lt	fermatLastTheoremThree	MISSING	high	standalone fact x,y≠0, N1^3 < |z^3| ⇒ N1 < |xyz| has satisfiable hypotheses; fermatLastTheoremThree does not imply it and nothing in the port states it. Helper only used by step
 Fermat3.par_ab	Fermat3.par_ab	EQUIV	high	Odd for % 2 = 1 in hypothesis and conclusion
 Fermat3.cop_of_param	Fermat3.cop_of_param	EQUIV	high	IsCoprime for Int.gcd = 1
-Fermat3.step	fermatLastTheoremThree	DROPPED-OK	high	hypothesis Sol x y z is contradictory by fermatLastTheoremThree, so the statement holds ex falso. route: Euler's 190-line descent step (the user's own proof) is not ported
+Fermat3.step	fermatLastTheoremThree	DROPPED-OK	high	hypothesis Sol x y z is contradictory by fermatLastTheoremThree, so the statement holds ex falso. route: Euler's 190-line descent step (the library's own proof) is not ported
 Fermat3.no_sol	Fermat3.no_sol	EQUIV	high	∀ n x y z, |xyz| = n → ¬Sol becomes ∀ x y z, ¬Sol; n was only the descent index. route: now a corollary of mathlib fermatLastTheoremThree
 Fermat3.primitive_of_sol	fermatLastTheoremWith_of_fermatLastTheoremWith_coprime	MATHLIB	medium	named lemma is a different reduction (gcd of {a,b,c} = 1, contrapositive form), not gcd x y = 1. Original statement still holds ex falso from flt3. route: hand reduction dropped
 Fermat3.flt3	Fermat3.flt3	SAME	high	x,y,z ≠ 0 over ℤ, same as FermatLastTheoremWith ℤ 3. route: corollary of mathlib fermatLastTheoremThree, not Euler's descent

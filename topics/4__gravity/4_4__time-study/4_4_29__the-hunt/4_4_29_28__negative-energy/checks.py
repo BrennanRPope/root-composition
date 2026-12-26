@@ -1,9 +1,8 @@
 """4.4.29.28 Negative energy as information not yet erased. One-time run (not CI); about a minute; numpy, scipy, sympy.
 
-Brennan, Dec 2, 2026 (call): negative energy as erasing information, "like heat in a low pressure system in weather... a
-vacuum of power"; then "there's a payback system, but we just don't know what it is yet"; then the information paradox
-("let's start working on the hard part"); then a debt "where no amount of flow inward to the system is going to cover
-the debt anymore."
+Conjectures (Dec 2, 2026): negative energy as erasing information, like heat in a low pressure system in weather, a vacuum
+of power; a payback system, not yet known; the information paradox, the hard part; and a debt so large that no amount of
+flow into the system covers it any more.
 
 Units: hbar = c = 1 throughout the chain tests; G = c = 1 and M = 1 for the geometry tests (times in units of GM/c^3).
 
@@ -32,7 +31,7 @@ Rule-it-out tests, written before the runs:
       surface gravity; the outflow's total energy and entropy; how fast the infalling record comes back out.
   T9  toy log: the entropy of what has come out, over time: GR-style (pairs, partners never return) against the
       exponential well (pairs at T8's rate, partners re-emitted with the star's own light). Does it rise and fall?
-  T10 the debt threshold (Brennan's insolvency): (a) can the informational debt outgrow its repayment? (b) is there a
+  T10 the debt threshold (insolvency): (a) can the informational debt outgrow its repayment? (b) is there a
       depth where holding matter static needs infinite force (GR's horizon, the point past which no inflow covers the
       debt)? Fail of 'no threshold' if either diverges.
 """

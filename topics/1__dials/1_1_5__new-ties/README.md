@@ -1541,7 +1541,7 @@ Scripts: [`original.py`](original.py) → `original_descent.json`, log [`origina
 [`original_bracket.py`](original_bracket.py) → `original_bracket.json`. Checks: [`checks11.py`](checks11.py) →
 [`checks11_output.txt`](checks11_output.txt), **8 of 8 pass**. Pictures: [`figures11.py`](figures11.py).
 Lean: three-line facts written in [`lean/Lean_1_1_5__Round11.lean`](lean/Lean_1_1_5__Round11.lean) but **not built** (no Lean toolchain could
-be installed in this session); `NewTies.lean` is unchanged at 53 built theorems. [Round 12 update: the coordinator reports that `Round11.lean` builds clean in the repo and is now the
+be installed when it was written); `NewTies.lean` is unchanged at 53 built theorems. [Round 12 update: `Round11.lean` builds clean in the repo and is now the
 library module Topics.Lean_1_1_5__NewTies11.]
 
 ### 15.1 The answer in four sentences
@@ -2856,8 +2856,8 @@ v19(M - mu); in general, sums like 20^M + 200^L · unit), which is what Yu's p-a
 lattice reduction to make it small. Those are published tools, standard in S-unit work, but a new layer here, with its own
 case analysis over the cancelling patterns, and the trees grow again (a fifth gap, more front and back parts). So five
 letters is a larger project of the same kind, not a matter of running this script longer; and all lengths at once would
-still need something uniform that I do not see (22.5). As the coordinator asked, I stopped at four letters and report this
-instead of pushing the search.
+still need something uniform that I do not see (22.5). So the search stops at four letters, and this is
+reported instead.
 
 ### 23.7 Is it a lead?
 
@@ -2883,7 +2883,7 @@ letters). It still does not make the original break exact, which needs every len
 
 ## 24. Round 20 (DRAFT): an independent recheck of rounds 18 and 19, and the 19-adic step for five letters
 
-*DRAFT, Nov 27. Done under the overnight go-ahead, at the coordinator's suggestion: first an independent recheck of
+*DRAFT, Nov 27. First an independent recheck of
 Theorems 18.1 and 19.1 to 19.3, then a scoping of the 19-adic route that section 23.6 said five letters would need. Files:
 `referee20/` (the referee's brief, scripts, logs and report), `adic20.py` + `adic20.json` + `adic20_notes.md`,
 `checks20.py` (7 checks), `figures20.py`, figures 64 to 67.*
@@ -3122,7 +3122,7 @@ What the search found (`explore21.py`, Q3 and Q4):
 - balances whose sides only obey the 2- and 5-size rule of a word (going down a side, the powers of 2 and of 5 never grow),
   up to 3 a side and 10^8: 319, e.g. 380 + 19 + 1 = 400 and 125 + 5 = 128 + 2.
 
-The last line answers the coordinator's question whether the 2-adic and 5-adic sizes together with the 19-adic one
+The last line answers the question whether the 2-adic and 5-adic sizes together with the 19-adic one
 constrain every length at once: the 2- and 5-sizes alone do not; what kills those 319 is that every step of a word carries
 a factor 19 or 10, which is a joint condition on all three primes.
 

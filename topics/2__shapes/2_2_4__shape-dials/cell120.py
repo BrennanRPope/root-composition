@@ -1,7 +1,6 @@
 """The 120-cell on the dial map (DRAFT, Nov 28 2026).
 
-Brennan: "Let's see if we can find anything interesting at 120 cells" ... "It's empty, as if no one has really looked
-there before".
+Goal: see whether anything interesting sits at 120 cells, a spot on the map that is empty so far.
 
 Section 7 glued a polygon's edges in pairs and found that the gluing forces the curvature. This file does the same one
 dimension up, with the 120-cell's own cell, the dodecahedron: glue each face to the opposite face with a twist of

@@ -1,7 +1,7 @@
 """Round 2 of page 4.4.29.36: give each cell a size that can move, and see whether the ring holds.
 
-Brennan, Dec 3, 2026, 07:39 UTC: "Let's check that" (on round 1's lead: a lasting ring needs
-first-order motion in which a cell's clock and its size push on each other).
+It follows round 1's lead (Dec 3, 2026): a lasting ring needs first-order motion in which a
+cell's clock and its size push on each other.
 
 Each cell holds z = 1 + k·a = r·e^{iθ} (the lift; r = 1 is the clock net of round 1). Motions:
 

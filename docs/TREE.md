@@ -1,10 +1,9 @@
 # The tree: decimal codes and status marks
 
 Every page in the repo has a code that says where it hangs on a tree. The operation is the trunk; pages are leaves on
-branches. The maintainer asked for this on Nov 30, 2026: "I almost kind of want to use something like a Dewey Decimal System
-... so that it's simple to see where you're at with a simple string of letters, numbers, and decimals", with pages as
-"leaves on a tree ... here's the branch it's coming off of ... and then here's how far we've explored down this way".
-He also wanted the DRAFT label gone: "draft really just means still working on it". The codes went in with v0.5.0.
+branches. The maintainer decided this on Nov 30, 2026: a code in the manner of the Dewey Decimal System makes it simple to see where
+a page sits, which branch it comes off and how far that branch has been explored. The DRAFT label went at the same time,
+because it only meant "still being worked on". The codes went in with v0.5.0.
 
 The registry, one row per page, is [TREE.tsv](TREE.tsv). [INDEX.md](../INDEX.md) shows the same tree with a line on
 each page. `python3 tools/tree.py` checks that the registry, the folders, the page headers and the Lean file names agree

@@ -1,10 +1,10 @@
 """4.4.29.21 Can the stretch come free from clock sync? One-time run (not CI).
-Brennan, Dec 1, 2026, 21:31, "Yes, absolutely", to: can the stretching come for free from the clock-sync idea, where every
-clock tries to agree with its neighbours? Of the added rule of 4.4.29.20 he said "Yes, it feels like a patch." His hunch at
-21:07: syncing two clocks puts both out of step with their neighbours, "they're all in this dance together".
+The question (Dec 1, 2026): can the stretching come for free from the clock-sync idea, where every clock tries to agree
+with its neighbours? The added rule of 4.4.29.20 reads as a patch. The conjecture: syncing two clocks puts both out of
+step with their neighbours, so all the clocks are in one dance together.
 
 Rule-it-out tests, written before the runs:
-  T1  sync of clock RATES only (one number per point), Brennan's dance. Let the cells' lengths be free too, with any
+  T1  sync of clock RATES only (one number per point), the dance. Let the cells' lengths be free too, with any
       cost that sync can make (a cost on rate differences across each link, plus a spring holding each link at length 1).
       Pass for 'free stretch' only if the cells stretch by an amount growing like U (first order), as GR needs.
   T2  sync of whole FRAMES (a clock plus three rulers per point: what one complex dial is, C47), with the most general
@@ -148,7 +148,7 @@ open('checks_output.txt', 'w').write("\n".join(out) + "\n")
 json.dump(res, open('results.json', 'w'), indent=1)
 
 # ---------------- T3: a fixed spacetime budget per cell ----------------
-# Brennan, 21:35, "probably correct", to the hunch: each cell holds a fixed amount of time x space; if its clock slows, the
+# The conjecture: each cell holds a fixed amount of time x space; if its clock slows, the
 # cell stretches to keep the budget. Schwarzschild has this exactly in the radial direction: g_tt * g_rr = -1 with r the
 # areal radius (sphere area / 4 pi). Rule-it-out: with nothing tuned, the budget must give gamma = 1 AND beta = 1.
 # ds^2 = -A dt^2 + Brr dr^2 + C dOmega^2 ; exact geodesics again (40 digits).
@@ -202,8 +202,8 @@ open('checks_output.txt', 'w').write("\n".join(out) + "\n")
 json.dump(res, open('results.json', 'w'), indent=1)
 
 # ---------------- T4: one cheapest-shape cost over the net, clocks and cell sizes together ----------------
-# Brennan, 21:36: "I don't think it's just bookkeeping. I think it's kind of like action ... where it's just going to do
-# the thing that's the cheapest." One cost over the net's links, in clock jumps dPhi and cell-size jumps dPsi:
+# The conjecture: this is more than bookkeeping, it is like action, where the net does whatever is
+# cheapest. One cost over the net's links, in clock jumps dPhi and cell-size jumps dPsi:
 #     cost = sum over links [ a dPhi^2 + b dPsi^2 + c dPhi dPsi ]  -  sum over nodes rho Phi      (the mass slows clocks)
 # Rule-it-out: the cheapest (stationary) shape must give gamma = Psi/Phi = 1 with nothing tuned.
 # First: what does frame sync's fair cost (T2) look like when restricted to a static clock part and cell size?
@@ -246,7 +246,7 @@ say("T4  beta is not reached by a quadratic cost (second order needs the cost's 
 res['T4'] = dict(static_cost=str(Lstat), runs=t4)
 
 # ---------------- T5: Mercury's full turn, frame sync for space plus the lift for the clock ----------------
-# Brennan, 22:05, "Make it a frame": each point's clock is a whole frame. Frame sync fixes space to first order (Psi = Phi,
+# Make it a frame: each point's clock is a whole frame. Frame sync fixes space to first order (Psi = Phi,
 # T2), which is all Mercury needs of space. Of the clock, Mercury needs the second order (PPN beta), and the axioms already
 # give it: the lift composes many small slowdowns by multiplying, so the clock rate is exp(-U) (4.4.29.18).
 # Rule-it-out: with nothing tuned, frame sync + the lift must give light AND Mercury in full; drop the lift (a clock rate

@@ -1,7 +1,7 @@
 """Checks for the slope rule on words that start with 2, 1.  (DRAFT)
 Run: python3 slope21_checks.py   (mpmath, numpy)
 
-Asked by Brennan, Nov 27 09:33Z: "Yes" to "Should I extend the slope proof to words that start with 2, 1?"
+Question (Nov 27, 2026): does the slope proof extend to words that start with 2, 1?
 
 Unified rule (README section 8). For every word s with s1 >= 2, as q -> 1-,
   zeta_q(s) = zeta(s) + (q - 1) D(s) + o(1 - q),

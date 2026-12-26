@@ -9,6 +9,6 @@ Theorems: 17. GENERAL 10, SAME 4, DROPPED-OK 3. No findings.
 - `lcdm_is_weighted_cube`: the right side is now `1 + Om * mpow z 3` instead of `1 + Om * (3z + 3z² + z³)`. These are equal by the port's `mpow_three`.
 - The growth no-go lemmas use the same `fexp` (rung 3, `(a+1)^(b+1) - 1`) on ℕ, as in the original.
 
-Route changes: `corner_le_quarter` is now mathlib `four_mul_le_sq_add` instead of his (a−b)² ≥ 0 argument. `cube_is_mpow3` (now `mpow_three`) is proved by `ring` rather than via `redshift_power`.
+Route changes: `corner_le_quarter` is now mathlib `four_mul_le_sq_add` instead of the library's (a−b)² ≥ 0 argument. `cube_is_mpow3` (now `mpow_three`) is proved by `ring` rather than via `redshift_power`.
 
 New port theorems with no original: 1 (`multAddList_nonneg`).

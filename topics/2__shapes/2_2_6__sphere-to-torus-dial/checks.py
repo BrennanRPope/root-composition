@@ -163,7 +163,7 @@ check("C10 fractional heights are not defined at the doughnut's value -1 in the 
       "E^-1(-1) = ln 0 = -infinity; the regular fractional flow is built on [0, inf) only, and -1 lies outside it")
 
 
-# ---------- C11: the fractional rung as a dimension dial (Brennan's ask: "see if it just works") ----------
+# ---------- C11: the fractional rung as a dimension dial (does it just work?) ----------
 # The Euler number of the n-sphere is 1 + (-1)^n.  Sliding n smoothly gives 1 + cos(pi n) (the real part of
 # 1 + e^(i pi n); the imaginary part sin(pi n) is dropped by choice).
 def chi_sphere_dim(n): return 1 + math.cos(math.pi * n)
@@ -192,7 +192,7 @@ check("C12 wave count: same leading term for sphere and doughnut of equal area, 
       "; ".join(f"t={h['t']}: sphere {h['sphere_const']:.4f}, doughnut {h['torus_const']:+.1e}" for h in heat))
 RES["heat"] = heat
 
-# ---------- C13-C17: two rungs, one per direction (Brennan: "two different dials ... turning at the same rate") ----------
+# ---------- C13-C17: two rungs, one per direction (two different dials, turning at the same rate) ----------
 def cnt(n): return 1 + math.cos(math.pi * n)          # one rung's count: Euler number of the n-sphere, slid
 def red(n): return math.cos(math.pi * n)              # its reduced count a = count - 1
 # C13: at whole settings the product of the two counts is the Euler number of the real product shape

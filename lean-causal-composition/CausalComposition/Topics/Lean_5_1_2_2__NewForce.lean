@@ -2,7 +2,7 @@
 DRAFT (Nov 26, 2026). Does the theory predict an unknown force? The algebra behind
 topics/5__fields/5_1_2__force-reach/5_1_2_2__new-force/README.md, compiled in the shared library on Nov 26 as CausalComposition.Topics.Lean_5_1_2_2__NewForce.
 
-The session that wrote this stated it against Mathlib over ℝ (topics/5__fields/5_1_2__force-reach/5_1_2_2__new-force/lean/NewForce.lean,
+This was first stated against Mathlib over ℝ (topics/5__fields/5_1_2__force-reach/5_1_2_2__new-force/lean/NewForce.lean,
 fourteen statements; twenty from Nov 27; thirty-five with parts J and K). Here all but one are proved in core Lean over any field of characteristic 0 or, for the two
 flavour bounds and γ from the scalar strength, any ordered field. Statements and hypotheses are as written, except that parts J and K state π as any c (see that section).
 -/

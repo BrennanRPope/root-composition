@@ -5,8 +5,7 @@ CI runs only the framework checks on every push (tools/checks_framework.txt). Th
 slow checks (tools/checks_slow.txt) are run by hand, and each keeps its last result in a saved
 `<script>_output.txt`. If the script, or a helper module it imports from its own folder, changes and nobody
 reruns it, the saved output (and any pass count a page quotes from it) describes old code while every check
-still passes. Brennan, Dec 14, 2026, on closing that gap: "those are the kind of gaps I want to close
-immediately".
+still passes. This script closes that gap (since Dec 14, 2026).
 
 tools/saved_outputs.tsv records, for each hand-run script with a saved output, a hash of its code (the script
 plus the same-folder modules it imports) and a hash of its saved output, as they stood when the output was

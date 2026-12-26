@@ -3,7 +3,7 @@
 Theorems (41): GENERAL 28, MATHLIB 7, EQUIV 4, SAME 2. No WEAKER / DIFFERENT / MISSING / VACUOUS. No low-confidence verdicts.
 
 ## PORT-NOTES claims, checked
-- **Import of Finance: true.** The port imports `FusedAlgebra.Topics.Lean_8_4_1__Finance`, used only by `cancellation_hides` through `FinanceMultAdd.arith_mean_pow_le` (`0 ≤ x → 0 ≤ y → ((x+y)/2)^n ≤ (x^n+y^n)/2`). That is the port of his own Finance `power_mean`, still proved by hand induction.
+- **Import of Finance: true.** The port imports `FusedAlgebra.Topics.Lean_8_4_1__Finance`, used only by `cancellation_hides` through `FinanceMultAdd.arith_mean_pow_le` (`0 ≤ x → 0 ≤ y → ((x+y)/2)^n ≤ (x^n+y^n)/2`). That is the port of the library's own Finance `power_mean`, still proved by hand induction.
 - **`x ≤ 1` removed from `cancellation_hides`: correct strengthening.** The two-point power mean holds for every `x ≥ 0`.
   Original: `0 ≤ x → x ≤ 1 → ((1+x)/2)^n ≤ (1+x^n)/2`.
   Port: the same without `x ≤ 1`, over any linearly ordered field.
@@ -16,9 +16,9 @@ Theorems (41): GENERAL 28, MATHLIB 7, EQUIV 4, SAME 2. No WEAKER / DIFFERENT / M
 - `kw_lens_polar` still has no `1 - p ≠ 0` hypothesis, and it is true at p = 1 (both sides are 0).
 
 ## Route changes
-- `cancellation_hides`: his inline induction is replaced by a citation of Finance's `arith_mean_pow_le` (his own proof, moved).
-- `mul_bound`: his case split is replaced by mathlib's `abs_mul` + `mul_le_of_le_one_right`. `octahedron_in_ball` is now `nlinarith`.
-- `escort_escort`: his hand algebra is replaced by mathlib's `div_pow`, `List.sum_map_mul_right` and `div_div_div_cancel_right₀`.
+- `cancellation_hides`: the library's inline induction is replaced by a citation of Finance's `arith_mean_pow_le` (the library's own proof, moved).
+- `mul_bound`: the library's case split is replaced by mathlib's `abs_mul` + `mul_le_of_le_one_right`. `octahedron_in_ball` is now `nlinarith`.
+- `escort_escort`: the library's hand algebra is replaced by mathlib's `div_pow`, `List.sum_map_mul_right` and `div_div_div_cancel_right₀`.
 - The seven small helpers (`sq_nn`, `pow_nn`, …) are mathlib lemmas.
 
 New port theorems with no original: 0.

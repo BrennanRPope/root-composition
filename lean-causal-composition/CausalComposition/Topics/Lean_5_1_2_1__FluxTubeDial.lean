@@ -5,7 +5,7 @@ compiled in the shared library on Nov 26 as CausalComposition.Topics.Lean_5_1_2_
 Field energy density ∝ |D|^s / s in D space dimensions. A pair of charges at distance L has energy
 ∝ L^(D − (D−1)s); the flux's effective dimension is D_eff = 1 + (D−1)(s−1).
 
-The session that wrote this stated it against Mathlib over ℝ (topics/5__fields/5_1_2__force-reach/5_1_2_1__flux-tube-dial/lean/
+This was first stated against Mathlib over ℝ (topics/5__fields/5_1_2__force-reach/5_1_2_1__flux-tube-dial/lean/
 Lean_5_1_2_1__FluxTubeDial.lean, nine statements). Here they are proved in core Lean over any commutative ring, any field
 of characteristic 0, or (for the one inequality) any ordered field. `gilbert_s1` uses the real power 2^(s−1)
 and needs Mathlib, so it is left out and checked by that folder's check_statements.py.

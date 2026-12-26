@@ -11,7 +11,7 @@ sheet_rung1	RungShape.sheet_rung1	SAME	high	Field, same hypothesis 1 + a ≠ 0. 
 sheet_dial	RungShape.sheet_dial	SAME	high	
 sheet_edges	RungShape.sheet_edges	SAME	high	term ⟨multAdd_zero, zero_multAdd⟩
 flow_closed	RungShape.flow_closed	SAME	high	term div_mul_cancel₀
-addPow_eq	smul_eq_mul	MATHLIB	medium	addPow a d (d copies of a added) is d • a on ℕ; smul_eq_mul gives d • a = d * a (nsmul_eq_mul is the more apt name). route: his induction proof is gone; the content is now nsmul's definition
+addPow_eq	smul_eq_mul	MATHLIB	medium	addPow a d (d copies of a added) is d • a on ℕ; smul_eq_mul gives d • a = d * a (nsmul_eq_mul is the more apt name). route: the library's induction proof is gone; the content is now nsmul's definition
 cube_count	RungShape.cube_count	SAME	high	1 + mpow (1:ℕ) d = 2^d, same
 sheet_iff_line	RungShape.sheet_iff_line	EQUIV	high	∀ u, ψ (φ u) = u written Function.LeftInverse ψ φ (same unfolding); φ ψ implicit; Type → Type*
 sheet_diagonal	RungShape.sheet_diagonal	EQUIV	high	same as sheet_iff_line

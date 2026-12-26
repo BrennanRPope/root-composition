@@ -1,7 +1,7 @@
 """Topological shapes as first-class citizens (DRAFT, Nov 26 2026).
 
-Brennan: "I wonder if we can start adding common topological shapes as well?" ... "I think all of these shapes are
-just one type of shape" ... "And a hole is another one".
+Goal: add the common topological shapes to the map. Conjecture: all the shapes so far are one type of shape, and a
+hole is another.
 
 Every convex shape on the shape-dials page is, topologically, one shape: a ball (its surface a sphere). The next types
 are counted by holes (handles) and twists (crosscaps). The classical construction makes them from shapes we already

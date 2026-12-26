@@ -27,10 +27,10 @@ def say(s): print(s); out.append(s)
 say("== 1. How two noise channels combine ==")
 p, q = 0.13, 0.27
 say(f"bit-flip  p+q-2pq : max PTM error {fit('bf', bitflip, lambda p,q: p+q-2*p*q, (p,q)):.2e}")
-say(f"bit-flip  p+q-pq  : max PTM error {fit('bf', bitflip, lambda p,q: p+q-p*q, (p,q)):.2e}   <- the call's rule, wrong for bit-flips")
+say(f"bit-flip  p+q-pq  : max PTM error {fit('bf', bitflip, lambda p,q: p+q-p*q, (p,q)):.2e}   <- the first rule, wrong for bit-flips")
 say(f"phase-flip p+q-2pq: max PTM error {fit('pf', phaseflip, lambda p,q: p+q-2*p*q, (p,q)):.2e}")
 say(f"depolarizing p+q-(4/3)pq: max PTM error {fit('dp', depol, lambda p,q: p+q-4/3*p*q, (p,q)):.2e}")
-say(f"amplitude damping g+h-gh: max PTM error {fit('ad', ampdamp, lambda p,q: p+q-p*q, (p,q)):.2e}   <- the call's rule fits here (T1 decay)")
+say(f"amplitude damping g+h-gh: max PTM error {fit('ad', ampdamp, lambda p,q: p+q-p*q, (p,q)):.2e}   <- the first rule fits here (T1 decay)")
 
 say("\n== 2. Every rule is the circle operation with a weight k: a + b + k*a*b, and (1 + k*a) multiplies ==")
 for name, k, chan in [("amplitude damping", -1, ampdamp), ("bit-flip", -2, bitflip), ("depolarizing", -4/3, depol)]:

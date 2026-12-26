@@ -38,6 +38,7 @@ along
 alpha
 alternating
 among
+amount
 amplitude
 an
 ancestors

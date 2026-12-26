@@ -6,7 +6,7 @@
 
 *Nov 26, 2026. Question: are the reaches of the forces (gravity against the weak or strong nuclear force) somehow one dial? The search looks for a dial that plays the carrier-mass role, with the alternative in view that it might be two dials if two different things are at work.*
 
-Checks: `checks.py` → `checks_output.txt`, **41 / 41 pass** (numpy, scipy, sympy, mpmath; about 7 s), including a 30-digit polishing step (part P). The first run had 6 failures, all in my own setups or claims; each was fixed by correcting the setup or the claim (list at the end). Pictures: `figures.py` → `figures/f1` to `f8`. Lean: `lean/ForceReach.lean`, 8 theorems, **not compiled** (no Lean toolchain here); every statement checked true by `lean/check_statements.py`.
+Checks: `checks.py` → `checks_output.txt`, **41 / 41 pass** (numpy, scipy, sympy, mpmath; about 7 s), including a 30-digit polishing step (part P). The first run had 6 failures, all in my own setups or claims; each was fixed by correcting the setup or the claim (list at the end). Pictures: `figures.py` → `figures/f1` to `f8`. Lean: `lean/ForceReach.lean`, 8 theorems stated against Mathlib, not compiled in that form; the six algebraic ones are compiled in the physics library in core Lean, and every statement is checked true by `lean/check_statements.py`.
 
 ## The result in two sentences
 

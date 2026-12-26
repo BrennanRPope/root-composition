@@ -86,7 +86,7 @@ The call's readings, checked against the Lean proofs:
 - **"Each connected cluster keeps one ghost."** Holds (`PullByPosition.common_ghost`, `connected_only_common`,
   `two_clusters`), but there "cluster" means grains joined by meetings, not grains of one pull class. The ghost count
   depends only on which grains meet, never on the pulls' values, so exponent coordinates don't change it. The ghost
-  comes from axiom 2's own zero (a meeting sees only differences), as the call said. The two kinds of cluster are
+  comes from axiom 2's own zero (a meeting sees only differences), as first guessed. The two kinds of cluster are
   separate, and this page doesn't tie them together.
 
 ## Where it stops

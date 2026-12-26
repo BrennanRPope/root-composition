@@ -3,7 +3,7 @@
   ================================================================================
 
   Companion checks: ../checks.py (26 of 26 pass). Core Lean 4.37.0-rc1, no mathlib, no `sorry`.
-  Imports Base only. NOT YET COMPILED in this session (no Lean toolchain here); sent to the
+  Imports Base only. NOT COMPILED when it was written (no Lean toolchain at hand); sent to the
   shared library for its first compile, same style as GRBridges (Rat + grind).
 
   1. Zero expansion forces a non-positive cross term (Natário's zero-expansion drive).

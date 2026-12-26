@@ -1,9 +1,9 @@
 """4.4.29.18 Local clocks that tend to agree: is the sync pull gravity, and what does each rung of its jet give?
 One-time run (not CI); output saved in checks_output.txt.
 
-Brennan, Dec 1, 2026: each point keeps its own clock (its own zero of turn), there is no shared clock, and a
-sync process tends to make neighbouring clocks the same (folded into the law, 20:08). Is that sync gravity?
-His follow-up (20:11): the pull should be the slope of the clock offset, and maybe the whole jet up the chain.
+Conjecture (Dec 1, 2026): each point keeps its own clock (its own zero of turn), there is no shared clock, and a
+sync process tends to make neighbouring clocks the same (folded into the axioms that day). Is that sync gravity?
+The follow-up: the pull should be the slope of the clock offset, and maybe the whole jet up the chain.
 
 Z0 springs in series: with a free link turn between two clocks, syncing costs K_eff = K s/(K + s) (Lean:
    ClockSync.series_springs); s -> 0 (links fully free) leaves nothing to sync.
@@ -14,7 +14,7 @@ Z4 rung 2: the slope of the slope is tidal: 1/r^3, stretch 2 along the line, squ
 Z5 rungs 3 and 4: do higher rungs follow the same field, or blow up? (In a linear field they add nothing new.)
 Z6 time dilation: phase sync (Kuramoto) locks every clock to one rate, so no clock runs slow; a soft rate sync
    gives a rate field ~ 1/r. Heavy enough knots can't be locked at all (saturation).
-Z8 the network view (Brennan, 20:13): two knots, each with its own jet, coupled through the thread; reciprocity
+Z8 the network view: two knots, each with its own jet, coupled through the thread; reciprocity
    and a crowd.
 Z7 the law's ladder at second order: rates multiply (the lift), so offsets add in the flat coordinate and the
    rate is exp(-U): PPN beta = 1, as measured; a linear rate 1 - U gives beta = 1/2.

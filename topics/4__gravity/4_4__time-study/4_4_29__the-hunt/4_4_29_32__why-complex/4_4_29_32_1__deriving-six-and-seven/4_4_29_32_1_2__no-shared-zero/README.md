@@ -73,7 +73,7 @@ it, a turn that depends on a value's size is out: the linearity of turns comes f
 The folded part (a frame's tick counts as one of axiom 6's turns, Dec 4) still rests on reading a frame's last
 two entries as one two-part value. Given that, the same theorem makes the tick a multiplication.
 
-the maintainer took this reading (Dec 5, in the main chat: "1. yes"). Axiom 6's note on
+The maintainer took this reading on Dec 5. Axiom 6's note on
 [AXIOMS.md](../../../../../../../docs/AXIOMS.md) now rests on axiom 2's own zero, turn and size both, and the two old
 readings drop ([change log](../../../../../../../docs/AXIOM-CHANGELOG.md)). The flag stays for the tick part only.
 

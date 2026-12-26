@@ -1,8 +1,8 @@
 """DRAFT, round 27 (Nov 27, 2026): charge on the spinning black hole, piece by piece.
 
 Rounds 25 and 26 found that, counted per unit energy, Kerr's orbits are Newton's spinning ring (the river's time part)
-plus the push plus the twist, with the time part exactly Newton's pull. Brennan asked whether a charged spinning black
-hole's extra terms come from the push alone.
+plus the push plus the twist, with the time part exactly Newton's pull. The question here is whether a charged spinning
+black hole's extra terms come from the push alone.
 
 Findings (all exact):
 1. Charge enters the river's shell in one place: the field 2Mr (k.p)^2 becomes (2Mr - Q^2)(k.p)^2 (Kerr-Schild form of

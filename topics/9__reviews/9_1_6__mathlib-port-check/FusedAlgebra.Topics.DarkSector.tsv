@@ -11,7 +11,7 @@ DarkSector.fexp_growth_trivial'	DarkSector.fexp_growth_trivial'	SAME	high	ℕ, s
 DarkSector.pow_growth_trivial	DarkSector.pow_growth_trivial	SAME	high	ℕ, same
 DarkSector.multAdd_ge_add	DarkSector.add_le_multAdd	GENERAL	high	ℕ → ordered semiring with 0 ≤ a, 0 ≤ b: automatic on ℕ (Nat.zero_le), so ℕ case follows with no extra hypothesis
 DarkSector.foldMA_ge_sum	DarkSector.sum_le_multAddList	GENERAL	high	ℕ → ordered semiring with ∀ x ∈ l, 0 ≤ x: automatic on ℕ; foldMA → multAddList (same fold)
-DarkSector.corner_le_quarter	DarkSector.corner_le_quarter	GENERAL	high	ℤ → linearly ordered comm ring. route: now mathlib four_mul_le_sq_add instead of his (a-b)^2 proof
+DarkSector.corner_le_quarter	DarkSector.corner_le_quarter	GENERAL	high	ℤ → linearly ordered comm ring. route: now mathlib four_mul_le_sq_add instead of the library's (a-b)^2 proof
 DarkSector.minv_lift	DarkSector.one_add_mul_one_add_of_multAdd_eq_zero	GENERAL	high	ℤ → Semiring; hypothesis x+y+xy=0 written x ✳ y = 0 (defeq)
 DarkSector.mu_is_neg_minv	DarkSector.mu_is_neg_minv	GENERAL	high	ℤ → CommRing; hypothesis as x ✳ y = 0
 DarkSector.simple_mond_square	DarkSector.simple_mond_square	GENERAL	high	ℤ → Semiring

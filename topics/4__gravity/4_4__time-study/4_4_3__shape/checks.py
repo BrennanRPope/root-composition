@@ -1,4 +1,4 @@
-"""DRAFT shape checks. Units c = 1, linear order. Brennan: "Derive the shape". Can the chain give the four-leaf
+"""DRAFT shape checks. Units c = 1, linear order. Goal: derive the shape. Can the chain give the four-leaf
 (transverse and balanced) for a wave, without the field equations? If not, what exactly is the missing input?
 Input from the chain: the pattern moves at the speed limit c along z (../4_4_4__tilt S1-S3), so every metric piece is a function
 of u = t - z only. Nothing else is assumed: all ten metric pieces are free."""

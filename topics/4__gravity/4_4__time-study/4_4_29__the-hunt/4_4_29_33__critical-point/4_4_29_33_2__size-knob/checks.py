@@ -1,6 +1,6 @@
 """4.4.29.33.2 Can the slope's own size |1 + k·a|^2 set the size-holding knob? (Dec 2, 2026)
 
-Brennan picked "Try it" (14:24 UTC) to: try to get the size-holding setting from the slope's own size, |1 + k·a|^2,
+The attempt: get the size-holding setting from the slope's own size, |1 + k·a|^2,
 instead of borrowing it. Three readings of "the slope's size holds the clock's size", each checked.
 Writes checks_output.txt and results.json; about a minute on one core.
 
