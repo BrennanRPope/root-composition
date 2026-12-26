@@ -16,6 +16,9 @@ only statements that were the same term and never failed.
 - **When it fails,** it names both theorems. Drop the new one and cite the earlier fact in its place.
 - **Older repeats** are listed in each package's `tools/repeated_facts_known.txt`, so they don't fail. The lists only
   shrink: once a repeat is dropped, its line has to go too. What each one repeats is in `build/repeated-facts.tsv`.
+- **Dropping one:** cite the fact that stays wherever the repeat was used, and add a row to
+  [repeats.tsv](naming/repeats.tsv) that names both. With that row and the review's word the change needs no second yes
+  ([REVIEW.md](REVIEW.md#a-repeat-that-is-taken-out)).
 - **Not repeats:** a special case, and the same equation turned round. A special case fixes a variable (dial 2 where the
   earlier fact has any dial, or the whole numbers alone where it has any ring) or makes two variables one.
 - **Still repeats:** the same sentence with only more asked of it: a hypothesis added, or a narrower kind of number (any

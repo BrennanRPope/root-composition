@@ -4,7 +4,8 @@ One pull request at a time, the lowest number first, and only while main's own c
 pass apart and clash together are found before a third goes in. A pull request goes in when
   - it is open, not a draft, from a branch of this repo, and asks to go into main;
   - its latest commit has the mark `Fable review` and every required check passed;
-  - tools/maintainer_call.py finds nothing in it for the maintainer, and its review names nothing;
+  - tools/maintainer_call.py finds nothing in it for the maintainer, beyond repeats that its latest review confirms, and no
+    review of it names anything;
   - GitHub allows it. The rule on main holds for this script as for everyone, with no way round it.
 It reads pull requests as data and runs nothing from them. A merge made by a workflow starts no other workflow, so it starts
 main's checks itself.
@@ -79,10 +80,20 @@ def not_passed(checks):
             if checks.get(name) != "success"]
 
 
+def fable_reviews(reviews, commit):
+    """The text of every Fable review of this commit from the maintainer's account, the oldest first."""
+    return [r["body"] for r in reviews if r["commit_id"] == commit and r["author_association"] == "OWNER"
+            and (r["body"] or "").startswith("Fable review:")]
+
+
 def named_by_review(reviews, commit):
-    """What any Fable review of this commit from the maintainer's account leaves to the maintainer."""
-    return [why or "no reason given" for r in reviews if r["commit_id"] == commit and r["author_association"] == "OWNER"
-            and (r["body"] or "").startswith("Fable review:") for why in CALL.findall(r["body"])]
+    """What any Fable review of this commit leaves to the maintainer."""
+    return [why or "no reason given" for body in fable_reviews(reviews, commit) for why in CALL.findall(body)]
+
+
+def confirmed_by_review(reviews, commit):
+    """The repeats that the latest Fable review of this commit confirms."""
+    return maintainer_call.confirmed((fable_reviews(reviews, commit) or [""])[-1])
 
 
 def why_not(github, pr, main):
@@ -100,7 +111,7 @@ def why_not(github, pr, main):
     if len(reviews) >= 100:
         return ["it has more reviews than one page holds, so the maintainer decides"]
     bring(pr["number"], main)
-    return (["the maintainer decides: " + why for why in maintainer_call.reasons(main, commit)]
+    return (["the maintainer decides: " + why for why in maintainer_call.reasons(main, commit, confirmed_by_review(reviews, commit))]
             + ["the review leaves this to the maintainer: " + why for why in named_by_review(reviews, commit)])
 
 
