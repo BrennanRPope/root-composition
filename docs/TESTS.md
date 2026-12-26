@@ -114,9 +114,13 @@ that no input reaches. The others are gaps: add an example that tells them apart
 Run it by hand, on the files a change touches. It takes seconds for most files, and minutes for a search that calls itself.
 It is a report, not a check, and nothing depends on it. It only knows the slips it makes, so think up a few of your own as well.
 
-A line that ends in "0 not caught" only ever comes from runs that Lean finished. The script stops and says why when Lean can't
-run the examples on the definition as it stands, as before `lake test`. Wrong versions that never ended or took Lean down are
-counted apart and named, and a definition that can't be copied is named too, to be looked at by hand.
+Each definition gets one line that adds up: so many wrong versions, of which so many were caught, not caught, and couldn't be
+judged. The last are named with the reason: they ran out of time, called themselves without end, met one of Lean's own limits,
+or took Lean down. "2 more can't use a copy" means that two examples fail on a copy of the definition as it stands, mostly
+because they reach it in another way, so they were set aside. A definition that can't be copied is named, to be looked at by hand.
+
+The script ends with exit code 1 when it couldn't do all its work: at once when Lean can't run at all, as before `lake test`,
+and at the end when Lean went down on a wrong version or a definition's own examples took too long.
 
 If a test shows that a definition or an axiom is wrong, don't change either to make it pass. Open an issue with the value you
 expected and the value you got.
@@ -131,7 +135,7 @@ Not tested yet, most fundamental first:
   `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`;
   on page 9.2.5.4.53 `BracketConstructiveReals` and `NotNegative`.
 - **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
-- **Numbers as shrinking brackets** (e, π, logs, areas): that a bracket holds the number its name says.
+- **Numbers as shrinking brackets** (π, powers, areas): that a bracket holds the number its name says.
 - **The physics definitions:** only a few have tests so far, and it is where a
   definition is furthest from the plain words it stands for.
 - **The tools that keep the lists of claims, theorems and assumptions** (`claims.py`, `theorem_lists.py`, `assumptions.py`).
