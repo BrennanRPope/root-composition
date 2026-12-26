@@ -69,7 +69,7 @@ theorem motion_gained_is_same_for_any_count {D : StepCoords X} {step : X → X �
 
 *Shape:* each strand is one step up. If the same gaps always bring the same number of strands, and always lift you as high, all the steps are as high: the curve of the motion is a straight stair, and it isn't flat. -/
 theorem strands_are_motion_if_and_only_if_crowd_draws_no_more {D : StepCoords X} {step : X → X → X → X → X} (keeps : KeepsZeroAndMotion D step) {marks : Nat → Int} {after : Nat → X → X → X → Nat} {needed : X → X → X → Nat} (made : MadeOfStrands D step (rateAt marks) after needed)
-    {now left right : X} (no_strand_needed : needed now left right = 0) (one_strand_added : after 0 now left right = 1) {still beside other : X} (pulled : step still still beside other ≠ still) :
+    {now left right : X} (no_strand_needed : needed now left right = 0) (one_strand_more : after 0 now left right = 1) {still beside other : X} (pulled : step still still beside other ≠ still) :
     StrandsAreItsMotion marks ↔ CrowdDrawsNoMore after needed := by
   constructor
   · intro ⟨own_zero, runs⟩ count other here l r enough enough'
@@ -86,7 +86,7 @@ theorem strands_are_motion_if_and_only_if_crowd_draws_no_more {D : StepCoords X}
   · intro draws
     have comes : ∀ count, after count now left right = count + 1 := fun count => by
       have same := draws count 0 now left right (no_strand_needed.symm ▸ Nat.zero_le count) (no_strand_needed.symm ▸ Nat.zero_le 0)
-      rw [one_strand_added, Nat.add_zero, Nat.add_comm] at same; exact same
+      rw [one_strand_more, Nat.add_zero, Nat.add_comm] at same; exact same
     have each : ∀ strands, rateAt marks (strands + 1) = rateAt marks strands + moved D now (step now now left right) := fun strands => by
       have gained := motion_gained_is_same_for_any_count keeps made (count := strands) (no_strand_needed.symm ▸ Nat.zero_le strands)
       rwa [comes] at gained
@@ -107,8 +107,8 @@ theorem strands_are_motion_if_and_only_if_crowd_draws_no_more {D : StepCoords X}
 
 /-- **Strands are motion, if they are kept.** Plain words: take a clock made of strands, with its own zero and motion, and let a tick make no strand and lose none. Say that some gaps bring one strand to an empty cell, and that the clock's pull isn't always nought. Then strands standing by show in nothing but a zero of the cell's own that runs, and each strand more makes it run faster or slower. How the motion goes by the count was left open, and this settles it. -/
 theorem strands_are_motion_when_strands_are_kept {D : StepCoords X} {step : X → X → X → X → X} (keeps : KeepsZeroAndMotion D step) {marks : Nat → Int} {after : Nat → X → X → X → Nat} {needed : X → X → X → Nat} (made : MadeOfStrands D step (rateAt marks) after needed) (kept : StrandsAreKept after needed)
-    {now left right : X} (no_strand_needed : needed now left right = 0) (one_strand_added : after 0 now left right = 1) {still beside other : X} (pulled : step still still beside other ≠ still) : StrandsAreItsMotion marks :=
-  (strands_are_motion_if_and_only_if_crowd_draws_no_more keeps made no_strand_needed one_strand_added pulled).2 (crowd_draws_no_more_when_strands_are_kept kept)
+    {now left right : X} (no_strand_needed : needed now left right = 0) (one_strand_more : after 0 now left right = 1) {still beside other : X} (pulled : step still still beside other ≠ still) : StrandsAreItsMotion marks :=
+  (strands_are_motion_if_and_only_if_crowd_draws_no_more keeps made no_strand_needed one_strand_more pulled).2 (crowd_draws_no_more_when_strands_are_kept kept)
 
 /-- **What one clock gains, its neighbours lose.** Plain words: on a ring of three such clocks the pulls add up to nought at every tick, whatever they show. Each strand carries the same motion, and strands only change places. (Asked where some strands stand that could make the tick.) -/
 theorem pulls_cancel_round_ring_when_strands_are_kept {D : StepCoords X} {step : X → X → X → X → X} (keeps : KeepsZeroAndMotion D step) {marks : Nat → Int} {after : Nat → X → X → X → Nat} {needed : X → X → X → Nat} (made : MadeOfStrands D step (rateAt marks) after needed) (kept : StrandsAreKept after needed)

@@ -83,7 +83,7 @@ It is listed as a link and not offered as a shared piece ([BOTH-SIDES](../../../
 | neighbours don't see how many stand in a cell | the strands of 3.3.3.4.30 miss this one, by the quarter circle |
 | some gaps bring one strand to an empty cell, and none need stand there for it | a condition |
 
-So the candidate sentence is no longer needed as an assumption of its own. What stands in its place is weaker: a clock is made of strands. The first route was enough, so the other two weren't tried.
+So the candidate sentence is no longer needed as an assumption of its own. What stands in its place is weaker: a clock is made of strands. The first route gave the sentence, so the other two were not tried.
 
 **What it could become**
 
