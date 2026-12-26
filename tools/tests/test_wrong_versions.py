@@ -172,10 +172,28 @@ example : Shapes.area 0
         for other in ("Card.flip s", "s.flipped", "myShape.flips"):
             self.assertEqual(flip.renamed(other, "flip1q"), other)
 
+    def test_a_name_that_starts_afresh(self):
+        far = wv.Examples("", wv.Definition("_root_.Line.Side.far", "", "", " : Nat ", ":= 1", [("", []), ("Shapes", [])], 1))
+        self.assertEqual(far.renamed("Side.above.far x + Line.Side.far y + Other.above.far z", "far1q"),
+                         "Side.above.far1q x + Line.Side.far1q y + Other.above.far z")
+        self.assertIn("def _root_.Line.Side.far1q : Nat := 2", far.copy_of_definition("far1q", ":= 2"))
+
     def test_a_copy_calls_itself(self):
         definition = wv.Definition("down", "", "partial ", " : Nat → Nat", "\n  | n => down (n - 1)", [("", []), ("A", ["open B"])], 1)
         self.assertEqual(wv.Examples("", definition).copy_of_definition("down2q", definition.body),
                          "section\nnamespace A\nopen B\npartial def down2q : Nat → Nat\n  | n => down2q (n - 1)\nend A\nend\n")
+
+    def test_the_proofs_in_a_structure_are_left_out(self):
+        body = "where\n  low n := n\n  up n := by\n    have := n\n\n    omega\n  closes := by\n    omega"
+
+        class OnlyProofs:
+            examples = wv.Examples("", wv.Definition("f", "", "", "", "", [("", [])], 1))
+
+            def verdicts(self, bodies, left_out):
+                return {0: ("holds" if "low n := n" in bodies[0] else "not Lean", [])}
+
+        self.assertEqual(wv.without_proofs(wv.Definition("f", "", "", "", body, [("", [])], 1), OnlyProofs()),
+                         "where\n  low n := n\n  up := notProved\n  closes := notProved")
 
 
 class ReadingLeansAnswers(unittest.TestCase):
@@ -215,38 +233,67 @@ class ReadingLeansAnswers(unittest.TestCase):
 class WhenLeanStopsEarly(unittest.TestCase):
     """A run that never happened must not read as a run in which everything was caught."""
 
-    def setUp(self):
-        self.definition = wv.Definition("f", "", "", " (a b : Nat) : Nat ", ":= a + b", [("", [])], 1)
-        patcher = unittest.mock.patch.object(wv.subprocess, "run", lambda *_, **__: self.answer)
-        patcher.start()
-        self.addCleanup(patcher.stop)
+    AT_ITS_END = subprocess.CompletedProcess([], 0, "that was the last line\n", "")
 
-    def report(self):
-        return wv.report(self.definition, "import A\n#guard f 2 3 = 5\n", "math")
+    def report(self, answer):
+        """The report on f, where `answer` stands in for Lean: it gets the text of each run."""
+        def run(command, **_):
+            with open(command[-1], encoding="utf-8") as h:
+                return answer(h.read())
+        definition = wv.Definition("f", "", "", " (a b : Nat) : Nat ", ":= a + b", [("", [])], 1)
+        with unittest.mock.patch.object(wv.subprocess, "run", run):
+            return wv.report(definition, "import A\n#guard f 2 3 = 5\n", "math")
 
     def test_a_library_that_isnt_built(self):
-        self.answer = subprocess.CompletedProcess([], 1, "Copies.lean:1:0: error: object file 'A.olean' does not exist\n", "")
-        with self.assertRaisesRegex(wv.LeanStoppedEarly, "A.olean' does not exist"):
-            self.report()
+        unbuilt = subprocess.CompletedProcess([], 1, "Copies.lean:1:0: error: object file 'A.olean' does not exist\n", "")
+        with self.assertRaisesRegex(wv.CantRun, "A.olean' does not exist\nRun `lake test`"):
+            self.report(lambda _: unbuilt)
 
     def test_lean_that_goes_down_without_a_word(self):
-        self.answer = subprocess.CompletedProcess([], 134, "", "")
-        with self.assertRaisesRegex(wv.LeanStoppedEarly, "code 134"):
-            self.report()
+        with self.assertRaisesRegex(wv.CantRun, "code 134"):
+            self.report(lambda _: subprocess.CompletedProcess([], 134, "", ""))
 
     def test_no_lean_at_all(self):
-        with unittest.mock.patch.object(wv.subprocess, "run", side_effect=FileNotFoundError):
-            with self.assertRaisesRegex(wv.LeanStoppedEarly, "no `lean`"):
-                self.report()
+        def missing(_):
+            raise FileNotFoundError
+        with self.assertRaisesRegex(wv.CantRun, "no `lean`.*SETUP"):
+            self.report(missing)
 
-    def test_lean_that_never_ends(self):
-        with unittest.mock.patch.object(wv.subprocess, "run", side_effect=subprocess.TimeoutExpired("lean", 1)):
-            with self.assertRaisesRegex(wv.LeanStoppedEarly, "more than"):
-                self.report()
+    def test_examples_that_take_too_long(self):
+        def slow(_):
+            raise subprocess.TimeoutExpired("lean", 1)
+        lines, complete = self.report(slow)
+        self.assertRegex(lines[0], "its own examples take more than .* nothing was tried")
+        self.assertFalse(complete)
 
     def test_a_run_that_came_to_its_end(self):
-        self.answer = subprocess.CompletedProcess([], 0, "that was the last line\n", "")
-        self.assertRegex(self.report()[0], r"^f \(line 1\): 1 examples, \d+ wrong versions, \d+ not caught$")
+        lines, complete = self.report(lambda _: self.AT_ITS_END)
+        self.assertRegex(lines[0], r"^f \(line 1\): 1 examples, \d+ wrong versions, \d+ not caught$")
+        self.assertTrue(complete)
+
+    def test_one_wrong_version_that_never_ends(self):
+        def answer(text):
+            if ":= a * b" in text:
+                raise subprocess.TimeoutExpired("lean", 1)
+            return self.AT_ITS_END
+        lines, complete = self.report(answer)
+        self.assertRegex(lines[0], r"not caught, 1 couldn't be judged$")
+        self.assertIn("    ran out of time: line 1: + → *, in := a + b", lines)
+        self.assertTrue(complete)
+
+    def test_one_wrong_version_that_calls_itself_without_end(self):
+        deep = subprocess.CompletedProcess([], 134, "", "uncaught exception: deep recursion was detected at 'interpreter'\n")
+        lines, complete = self.report(lambda text: deep if ":= a * b" in text else self.AT_ITS_END)
+        self.assertIn("    called itself without end: line 1: + → *, in := a + b", lines)
+        self.assertTrue(complete)
+
+    def test_lean_that_goes_down_on_every_wrong_version(self):
+        def answer(text):
+            return self.AT_ITS_END if "def f0q" in text else subprocess.CompletedProcess([], 137, "", "")
+        lines, complete = self.report(answer)
+        self.assertRegex(lines[0], r"1 examples, none of its \d+ wrong versions could be judged$")
+        self.assertIn("    took Lean down (it ended with code 137): line 1: + → *, in := a + b", lines)
+        self.assertFalse(complete)
 
 
 if __name__ == "__main__":

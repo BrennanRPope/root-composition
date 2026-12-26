@@ -23,6 +23,9 @@ open Moves.Borrowed SlopeIntercept
 #guard layers (2 : Int) [2, 3, 5] 2 = 72
 #guard layers (2 : Int) [2, 3, 5] 3 = 192
 #guard layers (2 : Int) [2, 3, 5] 4 = 192
+-- On dial 3 two layers give 10 + 3·31 = 103, and on dial −1 all three give 10 − 31 + 30 = 9.
+#guard layers (3 : Int) [2, 3, 5] 2 = 103
+#guard layers (-1 : Int) [2, 3, 5] 3 = 9
 
 -- Counted from the empty product: 1, then 1 + 2·10 = 21, then 21 + 4·31 = 145, then 145 + 8·30 = 385.
 #guard layers0 (2 : Int) [2, 3, 5] 0 = 0
@@ -30,6 +33,8 @@ open Moves.Borrowed SlopeIntercept
 #guard layers0 (2 : Int) [2, 3, 5] 2 = 21
 #guard layers0 (2 : Int) [2, 3, 5] 3 = 145
 #guard layers0 (2 : Int) [2, 3, 5] 4 = 385
+-- On dial 3: 1 + 3·10 + 9·31 = 310.
+#guard layers0 (3 : Int) [2, 3, 5] 3 = 310
 
 /-! ## Arrows -/
 

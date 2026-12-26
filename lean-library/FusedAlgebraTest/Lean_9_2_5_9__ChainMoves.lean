@@ -19,7 +19,6 @@ private def atLeastZero : CompositionCompatibleRelation (circK (1 : Int)) 0 (fun
 private def eitherIsOut : CompositionCompatibleRelation (· && ·) true Or False :=
   .ofTest (· = false) (by decide) (by decide)
 
--- 3 goes with 1 + 2·3 = 7.
 private instance (a b : Int) : Decidable (numberWithSlope.rel a b) := by
   dsimp only [numberWithSlope, CompositionCompatibleRelation.ofMap]; infer_instance
 private instance (a : Int) : Decidable (atLeastZero.rel a ()) := by
@@ -29,6 +28,7 @@ private instance (light : Bool) (p : Prop) [Decidable p] : Decidable (eitherIsOu
 private instance (k r : Int) (l : List Int) : Decidable ((aggregateOfList k).rel r l) := by
   dsimp only [aggregateOfList]; infer_instance
 
+-- 3 goes with 1 + 2·3 = 7.
 #guard numberWithSlope.rel 3 7
 #guard ¬ numberWithSlope.rel 3 6
 #guard ¬ numberWithSlope.rel 7 3

@@ -15,6 +15,8 @@ private def composedLine (k : Int) (l : List Int) : Int × Int := ((foldLines k 
 -- On dial 2 the slopes of 2, 3 and 5 are 5, 7 and 11, with product 385, and the aggregate is 192. No links: y = x.
 #guard composedLine 2 [2, 3, 5] = (385, 192)
 #guard composedLine 2 [] = (1, 0)
+-- On dial −1 the slopes are −1, −2 and −4, with product −8, and 10 − 31 + 30 = 9.
+#guard composedLine (-1) [2, 3, 5] = (-8, 9)
 
 /-! ## A property that composing keeps -/
 
@@ -73,7 +75,11 @@ private def isBoundedBy (k a b : Fraction) : Bool :=
 #guard Veneer.zip (2 : Int) [3, 4] [5, 6] = [38, 58]
 #guard Veneer.zip (2 : Int) [3, 4, 9] [5, 6] = [38, 58]
 #guard Veneer.zip (2 : Int) [] [5, 6] = []
+-- On dial −1: 8 − 15 = −7 and 10 − 24 = −14.
+#guard Veneer.zip (-1 : Int) [3, 4] [5, 6] = [-7, -14]
 
 -- The aggregate so far: 0, then 3, then 3 ∘ 4 = 31, then 31 ∘ 5 = 36 + 310 = 346.
 #guard Veneer.scan (2 : Int) [3, 4, 5] = [0, 3, 31, 346]
 #guard Veneer.scan (2 : Int) [] = [0]
+-- On dial −1: 3 ∘ 4 = 7 − 12 = −5, then −5 ∘ 5 = 0 + 25 = 25.
+#guard Veneer.scan (-1 : Int) [3, 4, 5] = [0, 3, -5, 25]

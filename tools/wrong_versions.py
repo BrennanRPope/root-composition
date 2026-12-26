@@ -10,8 +10,9 @@ For each definition it makes wrong versions from the definition's own text, one 
 taken for another, two things turned round, one side of an "and" left out, a minus lost, a function not applied, a line or an
 answer left out. It copies the examples that use the definition, once for each wrong version, and prints those that no example
 catches. Read them one by one: some are the same function written another way, or change a line that no input reaches. The
-others are gaps, and each needs an example. No check depends on it. It fails only when it can't do its work: when Lean isn't
-there or stops early on a definition as it stands, which mostly means that `lake test` hasn't been run.
+others are gaps, and each needs an example. No check depends on it. It fails only when it couldn't do all its work: when Lean
+isn't there, or stops early on a definition as it stands, which mostly means that `lake test` hasn't been run, or goes down on a
+wrong version.
 
 What it can't tell:
 - a slip it doesn't make. A review by someone who thinks up their own is still worth having.
@@ -20,7 +21,7 @@ What it can't tell:
 - a proof inside a definition is left out of the copies where Lean allows it, since a wrong version would only break the proof.
 
 A wrong version that runs on for ever takes long: each run of Lean is stopped after SECONDS and split in two. Those that never
-came to an end, or that took Lean down, are counted apart and named, since no example had its say on them.
+ended, or that took Lean down in another way, are counted apart and named, since no example had its say on them.
 """
 import glob
 import os
@@ -230,7 +231,8 @@ class Examples:
         self.parts = [part.rstrip() for part in re.split(r"\n(?=\S)", text) if part.strip()]
         self.definition = definition
         self.short = definition.name.split(".")[-1]
-        full = ".".join([space for space, _ in definition.around if space] + [definition.name]).split(".")
+        full = ".".join([space for space, _ in definition.around if space] + [definition.name])
+        full = full.split("_root_.")[-1].split(".")     # a name that opens with _root_ starts afresh
         self.ways = sorted((".".join(full[k:]) for k in range(len(full))), key=len, reverse=True)
 
     def renamed(self, text, new):
@@ -240,7 +242,7 @@ class Examples:
 
         def after_a_dot(m):
             # Fraction.add isn't the add of another type, but Hump.peak.early is the early of Hump.
-            own = m[1].startswith(self.definition.name[:-len(self.short)] or ".")
+            own = any(m[1].startswith(way[:-len(self.short)]) for way in self.ways if way != self.short)
             return m[0] if re.fullmatch(r"[A-Z]\w*(\.\w+)*", m[1]) and not own else f"{m[1]}.{new}"
         return re.sub(rf"((?<![\w.])[\w.]*[\w)\]⟩]|(?<=[\s(,]))\.{re.escape(self.short)}(?![\w'])", after_a_dot, text)
 
@@ -270,13 +272,20 @@ class Examples:
         return out
 
 
-class LeanStoppedEarly(Exception):
-    """Lean didn't get through a definition as it stands, so nothing can be said about its wrong versions."""
+class CantRun(Exception):
+    """Lean can't run at all here, so nothing can be said about any wrong version."""
+
+
+OUT_OF_TIME = f"it ran for more than {SECONDS} seconds"
+TOO_DEEP = "it called itself without end"
+# How a run with no end shows in a wrong version, with the words for it. Any other stop is Lean's own trouble.
+ENDLESS = {OUT_OF_TIME: "ran out of time", TOO_DEEP: "called itself without end"}
+Report = namedtuple("Report", "lines complete")     # complete: Lean had its say on every wrong version that has an end
 
 
 class Lean:
-    """Runs copies through Lean. Verdicts: "holds" (no example catches it), "caught", "not Lean", "stopped" (Lean never came
-    to the end), and for the unchanged definition the examples that can't use a copy."""
+    """Runs copies through Lean. Verdicts: "holds" (no example catches it), "caught", "not Lean", "stopped" with
+    the reason (Lean never came to the end), and for the unchanged definition the examples that can't use a copy."""
 
     def __init__(self, examples, side):
         self.examples, self.folder, self.why_stopped = examples, lean_packages.folder(side), ""
@@ -293,14 +302,14 @@ class Lean:
                                      cwd=self.folder, timeout=SECONDS,
                                      env=dict(os.environ, LEAN_PATH=lean_packages.lean_path()))
             except subprocess.TimeoutExpired:
-                self.why_stopped = f"it ran for more than {SECONDS} seconds"
+                self.why_stopped = OUT_OF_TIME
                 return None
             except FileNotFoundError:
-                self.why_stopped = "there is no `lean` on the PATH"
-                return None
+                raise CantRun("There is no `lean` on the PATH (docs/SETUP.md says how to install it), so nothing was tried.")
         output = run.stdout + run.stderr
         if run.returncode not in (0, 1) or end not in output:
-            self.why_stopped = next(iter(output.replace(path + ":", "").splitlines()), f"it ended with code {run.returncode}")
+            first_line = next(iter(output.replace(path + ":", "").splitlines()), f"it ended with code {run.returncode}")
+            self.why_stopped = TOO_DEEP if re.search("deep recursion|[Ss]tack overflow", output) else first_line
             return None
         found = {}
         for m in re.finditer(r"Copies\.lean:(\d+):\d+: error(?:\([^)]*\))?: ?([^\n]*)", output):
@@ -328,7 +337,7 @@ class Lean:
         if errors is None:                  # one of them never ends or takes Lean down: find it by halves
             numbers = list(bodies)
             if len(numbers) == 1:
-                return {numbers[0]: ("stopped", [])}
+                return {numbers[0]: ("stopped", self.why_stopped)}
             half, out = len(numbers) // 2, {}
             for some in (numbers[:half], numbers[half:]):
                 out.update(self.verdicts({number: bodies[number] for number in some}, left_out))
@@ -350,7 +359,7 @@ class Lean:
 def without_proofs(definition, lean):
     """The body with `notProved` in place of each field that is a proof, where Lean takes it."""
     body = definition.body
-    for m in reversed(list(re.finditer(r"^  (\w+)\b[^\n]*:=[^\n]*(?:\n    [^\n]*)*", body, re.M))):
+    for m in reversed(list(re.finditer(r"^  (\w+)\b[^\n]*:=[^\n]*(?:\n    [^\n]*|\n(?=\n))*", body, re.M))):
         shorter = body[:m.start()] + f"  {m[1]} := notProved" + body[m.end():]
         if lean.verdicts({0: shorter}, left_out=range(len(lean.examples.parts)))[0][0] == "holds":
             body = shorter
@@ -366,16 +375,18 @@ def report(definition, test, side):
         lean = Lean(Examples(test, definition), side)
     examples = {number for _, number in lean.examples.copy_of_examples("copy", ()) if number is not None}
     if not examples:
-        return [f"{title}: no example names it"]
+        return Report([f"{title}: no example names it"], True)
     verdict, detail = lean.verdicts({0: definition.body})[0]
+    if verdict == "stopped" and detail == OUT_OF_TIME:
+        return Report([f"{title}: its own examples take more than {SECONDS} seconds, so nothing was tried"], False)
     if verdict == "stopped":
-        raise LeanStoppedEarly(f"Lean couldn't run the examples of {title} as it stands, so nothing was tried: "
-                               f"{lean.why_stopped}\nRun `lake test` in the package's folder first (docs/TESTS.md).")
+        raise CantRun(f"Lean couldn't run the examples of {title} as it stands, so nothing was tried: {detail}\n"
+                      "Run `lake test` in the package's folder first (docs/TESTS.md).")
     if verdict == "not Lean" and detail and isinstance(detail[0], str):
-        return [f"{title}: can't be copied, so look at it by hand ({detail[0]})"]
+        return Report([f"{title}: can't be copied, so look at it by hand ({detail[0]})"], True)
     left_out = set(detail) if verdict in ("caught", "not Lean") else set()
     if left_out >= examples:
-        return [f"{title}: its examples can't use a copy, so look at it by hand"]
+        return Report([f"{title}: its examples can't use a copy, so look at it by hand"], True)
     wrong = wrong_versions(definition)
     verdicts = {}
     parts = max(1, -(-len(wrong) // COPIES))
@@ -385,11 +396,18 @@ def report(definition, test, side):
     through = sorted(k for k, (verdict, _) in verdicts.items() if verdict == "holds")
     stopped = sorted(k for k, (verdict, _) in verdicts.items() if verdict == "stopped")
     if not tried:
-        return [f"{title}: no wrong version of it could be made, so look at it by hand"]
+        return Report([f"{title}: no wrong version of it could be made, so look at it by hand"], True)
     used = f"{len(examples) - len(left_out)} of its {len(examples)} examples" if left_out else f"{len(examples)} examples"
-    never_ended = f", {len(stopped)} never came to an end" if stopped else ""
-    return ([f"{title}: {used}, {len(tried)} wrong versions, {len(through)} not caught{never_ended}"]
-            + [f"    {wrong[k - 1][0]}" for k in through] + [f"    never came to an end: {wrong[k - 1][0]}" for k in stopped])
+    judged = f"{len(tried)} wrong versions, {len(through)} not caught"
+    if stopped and len(stopped) == len(tried):
+        judged = f"none of its {len(tried)} wrong versions could be judged"
+    elif stopped:
+        judged += f", {len(stopped)} couldn't be judged"
+    lines = [f"{title}: {used}, {judged}"] + [f"    {wrong[k - 1][0]}" for k in through]
+    for k in stopped:
+        why = verdicts[k][1]
+        lines.append(f"    {ENDLESS.get(why, f'took Lean down ({why})')}: {wrong[k - 1][0]}")
+    return Report(lines, all(verdicts[k][1] in ENDLESS for k in stopped))
 
 
 def main(arguments):
@@ -409,13 +427,17 @@ def main(arguments):
         sys.exit(f"{file_name} has no definition with the name {', '.join(sorted(missing))}.")
     with open(test, encoding="utf-8") as h:
         test = h.read()
+    complete = True
     with ThreadPoolExecutor(TOGETHER) as pool:
         try:
-            for lines in pool.map(lambda definition: report(definition, test, side), wanted):
-                print("\n".join(lines), flush=True)
-        except LeanStoppedEarly as stopped:
+            for one in pool.map(lambda definition: report(definition, test, side), wanted):
+                print("\n".join(one.lines), flush=True)
+                complete = complete and one.complete
+        except CantRun as why:
             pool.shutdown(cancel_futures=True)
-            sys.exit(str(stopped))
+            sys.exit(str(why))
+    if not complete:
+        sys.exit("Not everything could be tried: see the lines above.")
 
 
 if __name__ == "__main__":

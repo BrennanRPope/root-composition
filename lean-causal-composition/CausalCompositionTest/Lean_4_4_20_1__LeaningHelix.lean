@@ -10,5 +10,13 @@ open LeaningHelix.Zigzag
 #guard sc 2 sx = ⟨0, 2, 2, 0⟩
 #guard sc 0 sx = .zero
 
+-- The diagonal and the imaginary parts are scaled too: half of σz, and twice σy, whose entries are −i and i.
+#guard sc (1 / 2) sz = ⟨⟨1 / 2, 0⟩, 0, 0, ⟨-1 / 2, 0⟩⟩
+#guard sc 2 sy = ⟨0, ⟨0, -2⟩, ⟨0, 2⟩, 0⟩
+
 -- The direction (3/5, 4/5): 3/5 of σx plus 4/5 of σy, whose entries are −i and i.
 #guard dirv (3 / 5) (4 / 5) = ⟨0, ⟨3 / 5, -4 / 5⟩, ⟨3 / 5, 4 / 5⟩, 0⟩
+
+-- The edge: along either axis the direction is that axis's own matrix.
+#guard dirv 1 0 = sx
+#guard dirv 0 1 = sy

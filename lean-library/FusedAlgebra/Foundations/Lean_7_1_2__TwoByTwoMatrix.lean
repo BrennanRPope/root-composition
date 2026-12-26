@@ -30,6 +30,8 @@ deriving DecidableEq, Repr
 
 namespace TwoByTwoMatrix
 
+-- `ext` and `ext_iff` are written out here, not left to `@[ext]` on the structure, so that they stand in a file and a
+-- repeat of them elsewhere can name them (docs/REVIEW.md). `iff := false` because `ext_iff` is stated below.
 /-- Two matrices with the same four entries are equal. -/
 @[ext (iff := false)] theorem ext {R : Type} {x y : TwoByTwoMatrix R} (topLeft : x.topLeft = y.topLeft) (topRight : x.topRight = y.topRight)
     (bottomLeft : x.bottomLeft = y.bottomLeft) (bottomRight : x.bottomRight = y.bottomRight) : x = y := by
