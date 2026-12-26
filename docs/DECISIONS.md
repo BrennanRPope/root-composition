@@ -170,6 +170,10 @@ within each group last. Changes to the axioms and core results have their own lo
 - **Checks: only framework checks run on every push** (Nov 29, 2026); research and slow checks run by hand
   ([CI-COVERAGE.md](CI-COVERAGE.md)). Run `python3 tools/precheck.py` before opening or updating a pull request (Dec 16, 2026;
   reworded Dec 25). Reason: it finds a forgotten generated file in seconds, and CI takes much longer to say the same.
+- **A recorded miss doesn't stop the checks beside it** (Dec 25, 2026). When one check records a miss and the others still
+  matter, the check is listed in [tools/checks_known_misses.txt](../tools/checks_known_misses.txt) and the script keeps running;
+  a script goes on the retired list only when it is a closed result as a whole. Reason: no run should show red on purpose, and
+  one known miss shouldn't cost the checks around it.
 - **Every change goes through a reviewed pull request** (Dec 25, 2026). CI and a review by Claude Fable both pass before
   the maintainer merges ([REVIEW.md](REVIEW.md)). Reason: work arrives from many places at once, and a second reader who
   hasn't seen the author's reasoning catches sentences that say more than their proof.

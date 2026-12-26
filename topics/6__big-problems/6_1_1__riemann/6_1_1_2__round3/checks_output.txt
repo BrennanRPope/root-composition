@@ -14,7 +14,7 @@ PASS C13 the spread of log|zeta| matches the chain: within 10% at sigma = 1.5, 1
 PASS C14 the chain spread grows without bound toward the line: increasing as sigma falls to 0.52, and its sum diverges like (1/2) log(1/(sigma - 1/2))   [1.33 at 0.52]
 PASS C15 S(T) at the first 5,000 zeros averages near 0 and stays inside (-3, 3)   [mean 0.000, max |S| 0.86]
 PASS C16 the Lean statements hold numerically (heat_pair_gap, real_ring, turned_ring with v = i w, barrier_sq)
-PASS P1 README names the theory (Root Composition Theory, built on Fused Hyperoperation Algebra) and follows the label rule (DRAFT, or listed as a finished exploration)
+PASS P1 README names the theory (Root Composition Theory, built on Fused Hyperoperation Algebra)
 PASS P2 every picture the README shows exists, and every picture made is shown   [7 pictures]
 PASS P3 no overclaim phrases in the README
 PASS P4 wording rule: "backward heat flow" and "rewind" used; no "downward"/"going down" for the flow

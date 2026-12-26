@@ -75,13 +75,9 @@ check("C15 each detector peak sits next to a non-real zero's real part (within 1
 check("C16 the Riemann kernel's h* (round 4) stays at 0.705, below the detector line at 1", abs(p3['xi_round4_hmax'] - 0.7048) < 1e-3)
 # ---------- polish ----------
 rd = open('README.md').read(); lean = open('lean/Lean_6_1_1_4__RiemannRound5.lean').read()
-# Label rule (Nov 29, 2026): DRAFT marks open work; a settled page drops DRAFT and is listed
-# under "Finished explorations" in INDEX.md. The page must follow one of the two.
-_index = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'INDEX.md')).read()
-_finished = _index.split('## Finished explorations', 1)[1].split('\n## ', 1)[0] if '## Finished explorations' in _index else ''
-_listed = 'topics/6__big-problems/6_1_1__riemann/6_1_1_4__round5/' in _finished
-check('P1 README names the theory (Root Composition Theory, built on Fused Hyperoperation Algebra) and follows the label rule (DRAFT, or listed as a finished exploration)',
-      'Root Composition Theory, built on Fused Hyperoperation Algebra' in rd and ('DRAFT' in rd.split('\n')[0] or _listed))
+# The page's status mark (working, open, solid, dead end) is checked against docs/TREE.tsv by tools/tree.py.
+check('P1 README names the theory (Root Composition Theory, built on Fused Hyperoperation Algebra)',
+      'Root Composition Theory, built on Fused Hyperoperation Algebra' in rd)
 shown = set(re.findall(r'figures/(fig[^)]+\.png)', rd)); made = set(f for f in os.listdir('figures') if f.endswith('.png'))
 check('P2 every picture the README shows exists, and every picture made is shown', shown == made and len(made) > 0, f'{len(made)} pictures')
 bad = [p for p in ['proves RH', 'proof of RH', 'breakthrough', 'solves', 'we prove the Riemann', 'settles RH'] if p.lower() in rd.lower()]

@@ -2,15 +2,15 @@
 
 **Tree [4.4.29.16-O](../../../../../docs/TREE.md)** · **forced fit** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 4.2 (gravity)
 
-> Brennan, Dec 1, 2026, 19:50: "let's think of our fabric as springs and see how that uh, plays out. / are coils that act that have spring tension basically." 20:01: "Can you find our earlier work on frame dragging?" (page [4.2.4](../../../4_2_4__gravity-from-theory/README.md)).
+**The question.** Think of the fabric as springs, and of the coils as pieces that carry spring tension: what does a net like that do? Does it pull, and does a twisted knot drag it around, as in the earlier work on frame dragging (page [4.2.4](../../../4_2_4__gravity-from-theory/README.md))?
 
 **Result.** A plain net of springs doesn't pull: two knots that each draw in slack barely feel each other, as Eshelby found for point defects in 1956. A pull appears in one place only: the loose coil's width, treated as a spring mattress, gives every pair of knots a 1/r² attraction, in proportion to how deep each knot dents it, but only if the coil has no spring of its own. Give it one and the pull is screened to a short range (Yukawa). The held electron's loose coil has one, so its pull is short range, as 4.4.29.5 found. A knot that keeps winding draws the width to zero over a region that grows in step with the slack it holds, the way a horizon grows with mass. And a twisted knot drags a 3D spring net around it in the pattern of frame dragging (Lense–Thirring): the same way along the spin axis, the other way at the equator, falling as 1/r³. That joins page 4.2.4: the slack field supplies the static pull, and 4.2.4's boost of it supplies the drag. One check misses: the drawn-in shape around one knot fits 1/r only to 8%, not the 5% asked.
 
 ![A plain spring net doesn't pull; the loose coil's width does; its own spring screens it; a horizon-like region; frame dragging](figures/sp1_slack_springs.png)
 
-## What the checks found (one-time run, saved)
+## What the checks found
 
-`checks.py` runs K1 to K5 in about 50 s. 9 of 10 pass. Numerical checks are one-time runs, not CI.
+`checks.py` runs K1 to K5 in about 50 s. 9 of 10 pass, and K1a records a miss. The script runs with the research checks, which are started by hand ([CI-COVERAGE.md](../../../../../docs/CI-COVERAGE.md)). K1a is listed in [checks_known_misses.txt](../../../../../tools/checks_known_misses.txt), so the run shows it as MISS and still fails if any other check does.
 
 | | Question | What came out |
 |---|---|---|

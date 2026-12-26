@@ -22,7 +22,7 @@ PASS G21 probe spin on the primon gas: coherence |zeta(b+it)|/zeta(b) stays abov
 PASS G22 at b = 1/2 the same coherence vanishes at each of the 10 zeros below t = 50 (|zeta| < 1e-15)
 PASS G23 Li split: prime-at-infinity part + finite-primes part = lambda_n to 1e-10 for n = 1..1000
 PASS G24 the prime-at-infinity part is negative exactly for n <= 7 and outweighs |finite-primes part| for every 11 <= n <= 1000; the prime part stays in [-7, 8.5]   [prime part in [-6.95, 8.43]]
-PASS P1 README is marked DRAFT and names the theory (Root Composition Theory, built on Fused Hyperoperation Algebra)
+PASS P1 README names the theory (Root Composition Theory, built on Fused Hyperoperation Algebra)
 PASS P2 every picture the README shows exists, and every picture made is shown   [9 pictures]
 PASS P3 no overclaim phrases in the README
 PASS P4 wording rule: no "downward"/"going down" for the heat flow; "backward heat flow" used

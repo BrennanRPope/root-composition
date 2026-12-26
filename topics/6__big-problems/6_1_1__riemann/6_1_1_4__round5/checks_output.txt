@@ -14,7 +14,7 @@ PASS C13 flux-tube reading: local dimension of the zero count tracks log(T/2pi)/
 PASS C14 detector: h* goes above 1 only for the kernels with non-real zeros (p = 2.5, 3), and stays below 0.28 for p = 4, 6, 8   [p=2.5: 1.932, p=3.0: 1.834, p=4.0: 0.273, p=6.0: 0.201, p=8.0: 0.175]
 PASS C15 each detector peak sits next to a non-real zero's real part (within 1)   [7.89 vs 7.21; 12.16 vs 11.47]
 PASS C16 the Riemann kernel's h* (round 4) stays at 0.705, below the detector line at 1
-PASS P1 README names the theory (Root Composition Theory, built on Fused Hyperoperation Algebra) and follows the label rule (DRAFT, or listed as a finished exploration)
+PASS P1 README names the theory (Root Composition Theory, built on Fused Hyperoperation Algebra)
 PASS P2 every picture the README shows exists, and every picture made is shown   [8 pictures]
 PASS P3 no overclaim phrases in the README
 PASS P4 wording rule: "backward heat flow" and "rewind" used; no "downward"/"going down" for the flow

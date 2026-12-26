@@ -1,9 +1,10 @@
 # The research checks: every quick check script that is not a framework check
 # (tools/checks_framework.txt) and not a slow run (tools/checks_slow.txt). They test results built on the
-# framework, not the framework itself, so they are kept out of per-push CI (Brennan, Nov 29: "I only want the
-# tests that will behave as unit test for the framework we are relying on to be run on each CI build").
+# framework, not the framework itself, so they are kept out of per-push CI, which holds only
+# the checks that work as unit tests of the framework.
 # Started by hand from the Actions tab (Run workflow). Every check script is in exactly one of the three runs
 # (ci.yml, this one, slow-checks.yml), except the one-time runs that record a miss (tools/checks_retired.txt).
+# A single check that records one is listed in tools/checks_known_misses.txt, and its script runs here like any other.
 name: Research checks
 
 on:
