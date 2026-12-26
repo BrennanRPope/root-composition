@@ -117,9 +117,11 @@ open Lean Elab Command Meta
     a reducible definition otherwise), and marks it deprecated in favour of `New.name`.
     A rename after the 1.0 one gives its day: `deprecated_alias Old.name := New.name since "2026-12-25"`. -/
 elab "deprecated_alias " old:ident " := " new:ident day:(" since " str)? : command => liftTermElabM do
-  let since := match day with
-    | some d => (d.raw[1].isStrLit?).getD "2026-11-25"
-    | none => "2026-11-25"
+  let since ← match day with
+    | none => pure "2026-11-25"
+    | some d => match d.raw.find? (·.isStrLit?.isSome) >>= (·.isStrLit?) with
+      | some day => pure day
+      | none => throwError "deprecated_alias: no day after since"
   let oldN := old.getId
   let newN := new.getId
   let some ci := (← getEnv).find? newN | throwError "deprecated_alias: unknown constant {newN}"
