@@ -206,7 +206,7 @@ EDGES = [
  ("SR","EM","L","Electromagnetism (41 theorems)"),
  ("CH","PW","N","why-i P1-P5; unbounded H rests on Chernoff (cited)"),
  ("KS","PW","N","why-i P6 (direction only)"),
- ("CH","CB","L","circ_three, counts_five (Checkerboard); B1-B3 numeric"),
+ ("CH","CB","L","circK_circK_eq_add, counts_five (Checkerboard); B1-B3 numeric"),
  ("CB","CBV","N","checkerboard-potential A2-E3; subsetSum_eq_prod in Lean"),
  ("PW","PS","C","Bargmann, Groenewold-van Hove, Daubechies-Klauder cited; K, Q, M checks"),
  ("HP","PS","N","path-integral-strong M2-M5"),

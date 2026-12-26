@@ -29,6 +29,7 @@
       checks in checks.py and stay checked results.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
@@ -67,27 +68,10 @@ theorem writeAt_seed (k s : R) (l : List R) : writeAt k s l = writeAt k 0 (s :: 
 
 end Order
 
-/-! ## 2. Non-commuting writes show the order -/
+/-! ## 2. Non-commuting writes show the order
 
-/-- A 2×2 integer matrix, row by row. -/
-structure M2 where
-  a : Int
-  b : Int
-  c : Int
-  d : Int
-deriving DecidableEq, Repr
-
-def M2.mul (x y : M2) : M2 :=
-  ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
-
-def M2.add (x y : M2) : M2 := ⟨x.a + y.a, x.b + y.b, x.c + y.c, x.d + y.d⟩
-
-/-- The matrix law on dial 1: A ∘ B = A + B + A·B. -/
-def mcirc (x y : M2) : M2 := M2.add (M2.add x y) (M2.mul x y)
-
-/-- 2. The order shows: two shears whose law compositions differ by order. -/
-theorem matrix_order_shows : mcirc ⟨0, 1, 0, 0⟩ ⟨0, 0, 1, 0⟩ ≠ mcirc ⟨0, 0, 1, 0⟩ ⟨0, 1, 0, 0⟩ := by
-  decide
+Two shears, [[0, 1], [0, 0]] and [[0, 0], [1, 0]], whose compositions A ∘ B = A + B + A·B differ by order: the shared
+matrix's `CircleOp.TwoByTwoMatrix.circ_not_comm`. -/
 
 /-! ## 3. The only eraser is the wall -/
 

@@ -22,6 +22,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 
@@ -48,36 +49,21 @@ theorem boost_norm (b : Moves.Fraction) : (1 + b) * (1 - b) = 1 - b * b := by co
 
 /-! ## 2. The multivector circle operation on 2×2 integer matrices -/
 
-structure M2 where
-  a : Int
-  b : Int
-  c : Int
-  d : Int
-deriving DecidableEq
-
-namespace M2
-def mul (X Y : M2) : M2 := ⟨X.a*Y.a + X.b*Y.c, X.a*Y.b + X.b*Y.d, X.c*Y.a + X.d*Y.c, X.c*Y.b + X.d*Y.d⟩
-def add (X Y : M2) : M2 := ⟨X.a + Y.a, X.b + Y.b, X.c + Y.c, X.d + Y.d⟩
-def one : M2 := ⟨1, 0, 0, 1⟩
-theorem ext' {X Y : M2} (h1 : X.a = Y.a) (h2 : X.b = Y.b) (h3 : X.c = Y.c) (h4 : X.d = Y.d) : X = Y := by
-  cases X; cases Y; simp_all
-end M2
-
-open M2
+open TwoByTwoMatrix (one add mul)
 
 /-- The sandwich circle operation: a + b + a·k·b. -/
-def sand (k a b : M2) : M2 := add (add a b) (mul (mul a k) b)
+def sand (k a b : TwoByTwoMatrix Int) : TwoByTwoMatrix Int := add (add a b) (mul (mul a k) b)
 /-- The front-loaded circle operation: a + b + k·a·b. -/
-def front (k a b : M2) : M2 := add (add a b) (mul k (mul a b))
+def front (k a b : TwoByTwoMatrix Int) : TwoByTwoMatrix Int := add (add a b) (mul k (mul a b))
 
 /-- **The lift holds for every matrix weight k:** 1 + k(a ◯ b) = (1 + k a)(1 + k b). -/
-theorem sand_lift (k a b : M2) :
+theorem sand_lift (k a b : TwoByTwoMatrix Int) :
     add one (mul k (sand k a b)) = mul (add one (mul k a)) (add one (mul k b)) := by
-  apply M2.ext' <;> simp [sand, add, mul, one] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp [sand, add, mul, one] <;> constructive_ring
 
 /-- **The sandwich law is associative for every k.** -/
-theorem sand_assoc (k a b c : M2) : sand k (sand k a b) c = sand k a (sand k b c) := by
-  apply M2.ext' <;> simp [sand, add, mul] <;> constructive_ring
+theorem sand_assoc (k a b c : TwoByTwoMatrix Int) : sand k (sand k a b) c = sand k a (sand k b c) := by
+  apply TwoByTwoMatrix.ext <;> simp [sand, add, mul] <;> constructive_ring
 
 /-- The front-loaded law fails associativity for a non-central weight (explicit witness). -/
 theorem front_not_assoc :
@@ -85,8 +71,9 @@ theorem front_not_assoc :
     front ⟨1, 1, 0, 1⟩ ⟨1, 0, 0, 0⟩ (front ⟨1, 1, 0, 1⟩ ⟨0, 0, 1, 0⟩ ⟨1, 0, 0, 0⟩) := by decide
 
 /-- A central (scalar) weight makes the front-loaded law agree with the sandwich law. -/
-theorem front_eq_sand_scalar (s : Int) (a b : M2) : front ⟨s, 0, 0, s⟩ a b = sand ⟨s, 0, 0, s⟩ a b := by
-  apply M2.ext' <;> simp [front, sand, add, mul] <;> constructive_ring
+theorem front_eq_sand_scalar (s : Int) (a b : TwoByTwoMatrix Int) :
+    front ⟨s, 0, 0, s⟩ a b = sand ⟨s, 0, 0, s⟩ a b := by
+  apply TwoByTwoMatrix.ext <;> simp [front, sand, add, mul] <;> constructive_ring
 
 /-! ## 3. Schur's factor -/
 

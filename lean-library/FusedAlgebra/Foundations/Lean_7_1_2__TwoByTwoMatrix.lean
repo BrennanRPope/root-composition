@@ -42,6 +42,9 @@ def zero : TwoByTwoMatrix R := ⟨0, 0, 0, 0⟩
 /-- The matrix of the numbers p and q on the diagonal: it scales the first direction by p and the second by q. -/
 def diagonal (p q : R) : TwoByTwoMatrix R := ⟨p, 0, 0, q⟩
 
+/-- The number t as a matrix, t times the identity: it scales every direction by t. -/
+def scalar (t : R) : TwoByTwoMatrix R := ⟨t, 0, 0, t⟩
+
 /-- The sum, entry by entry. -/
 def add (x y : TwoByTwoMatrix R) : TwoByTwoMatrix R :=
   ⟨x.topLeft + y.topLeft, x.topRight + y.topRight, x.bottomLeft + y.bottomLeft, x.bottomRight + y.bottomRight⟩

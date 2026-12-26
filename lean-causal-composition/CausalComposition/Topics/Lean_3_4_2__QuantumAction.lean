@@ -20,10 +20,12 @@
        (6 − degree) is 6·(V − E + F) whenever 2E = 3F, and an edge flip leaves it unchanged.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace QuantumAction
+open CircleOp
 
 /-! ## 1. Moves in phase space -/
 
@@ -100,19 +102,7 @@ theorem triangle_loop_reversed (q₁ p₁ q₂ p₂ : Moves.Fraction) :
 
 /-- The unnormalised boost with velocity `u` in the plane with dial `d`, as a 2×2 matrix
     acting on (t, x): t' = t + d·u·x, x' = −u·t + x. -/
-structure M2 where
-  a : Moves.Fraction
-  b : Moves.Fraction
-  c : Moves.Fraction
-  e : Moves.Fraction
-
-@[ext] theorem M2.ext' {m n : M2} (h0 : m.a = n.a) (h1 : m.b = n.b) (h2 : m.c = n.c) (h3 : m.e = n.e) :
-    m = n := by
-  cases m; cases n; simp_all
-
-def M2.mul (m n : M2) : M2 := ⟨m.a * n.a + m.b * n.c, m.a * n.b + m.b * n.e, m.c * n.a + m.e * n.c, m.c * n.b + m.e * n.e⟩
-def M2.smul (r : Moves.Fraction) (m : M2) : M2 := ⟨r * m.a, r * m.b, r * m.c, r * m.e⟩
-def boost (d u : Moves.Fraction) : M2 := ⟨1, d * u, -u, 1⟩
+def boost (d u : Moves.Fraction) : TwoByTwoMatrix Moves.Fraction := ⟨1, d * u, -u, 1⟩
 
 /-- The boost keeps the plane's length form t² + d·x², up to the factor 1 + d·u². -/
 theorem boost_keeps_form (d u t x : Moves.Fraction) :
@@ -122,13 +112,13 @@ theorem boost_keeps_form (d u t x : Moves.Fraction) :
 
 /-- Two boosts make one boost, with velocities composed by the plane law w(1 − d·u·v) = u + v. -/
 theorem boost_compose (d u v w : Moves.Fraction) (hw : w * (1 - d * u * v) = u + v) :
-    M2.mul (boost d u) (boost d v) = M2.smul (1 - d * u * v) (boost d w) := by
-  ext <;> simp [M2.mul, M2.smul, boost] <;> constructive_arith
+    TwoByTwoMatrix.mul (boost d u) (boost d v) = TwoByTwoMatrix.smul (1 - d * u * v) (boost d w) := by
+  ext <;> simp [TwoByTwoMatrix.mul, TwoByTwoMatrix.smul, boost] <;> constructive_arith
 
 /-- Galilean end of the dial: at d = 0 velocities simply add. -/
 theorem galilean_compose (u v : Moves.Fraction) :
-    M2.mul (boost 0 u) (boost 0 v) = boost 0 (u + v) := by
-  ext <;> simp [M2.mul, boost] <;> constructive_arith
+    TwoByTwoMatrix.mul (boost 0 u) (boost 0 v) = boost 0 (u + v) := by
+  ext <;> simp [TwoByTwoMatrix.mul, boost] <;> constructive_arith
 
 /-- The length element √(1 + d·v²) expands as 1 + d·v²/2 + O(d²): the Newtonian term is ½v² for
     every d. Stated as the exact identity (1 + d v²/2)² = 1 + d v² + (d v²/2)². -/

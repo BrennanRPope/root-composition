@@ -116,7 +116,7 @@ The scalar law writes the same field all 40 times, exactly. The 2×2 matrix law 
 The reason is one line: the scalar law commutes and associates, so a reshuffle of what's below changes nothing (proved
 in Lean, `writeAt_perm`). Rideout and Sorkin built this in by hand for their growth models and called it discrete general
 covariance: the birth order is gauge, and only the causal order is physical. Here it comes from the axioms. A matrix write
-breaks it (`matrix_order_shows`), so a writer whose writes don't commute would leave its sequence in the record.
+breaks it (`TwoByTwoMatrix.circ_not_comm`), so a writer whose writes don't commute would leave its sequence in the record.
 
 **S8, the tick.** In 1+1, at one cell per tick, every wavelength moves at exactly the write speed (error 10⁻¹⁵), so no
 wave sees the tick. On a 2+1 square grid at the largest stable step, waves move exactly at light speed along the
