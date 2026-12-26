@@ -14,7 +14,8 @@
   4. Mutation load at many loci combines by the "or" law, wpow(−1).
   LIBRARY NOTE: first compiled in the shared library. 4 exact twins removed (star_def,
   stages, generations, load); each is marked where it stood. No proof step or statement
-  changed.
+  changed. Later removed the same way: generations_add,
+  mult_null, three_mutations and from_the_wall.
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing

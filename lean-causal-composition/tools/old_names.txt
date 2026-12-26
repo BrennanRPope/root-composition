@@ -1320,7 +1320,6 @@ MolecularBiology.zb_ring_relabel name
 NeuroScience.T_mul name+variables
 NeuroScience.clear_den name+variables
 NeuroScience.clear_num name+variables
-NeuroScience.div_mul_cancel' name+variables
 NeuroScience.factor_A name+variables
 NeuroScience.factor_B name+variables
 NeuroScience.lens_dial name
@@ -2130,7 +2129,6 @@ SpeedRuler.turn_adds name
 SpeedRuler.turn_is_turnOf name+variables
 SpeedRuler.turn_scales name
 SpeedRuler.turn_undone name+variables
-SpeedRuler.turns_chain name
 SpeedRuler.undo_reverses name
 SpeedRuler.undo_speed name+variables
 SpeedRuler.wall_absorbs name+variables

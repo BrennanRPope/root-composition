@@ -10,7 +10,8 @@
   3. Many-eyes vigilance is wpow(−1, p, n).
   LIBRARY NOTE: first compiled in the shared library. 4 exact twins removed (star_def,
   rw_curve, exponential_split, many_eyes); each is marked where it stood. No proof step or
-  statement changed.
+  statement changed. Later removed the same way: dial_split
+  and dial_steps.
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
