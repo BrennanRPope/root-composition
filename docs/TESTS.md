@@ -136,7 +136,8 @@ Not tested yet, most fundamental first:
   `python3 tools/untested_definitions.py --all` counts them by file.
 - **The other files of the proof moves:** on page 9.2.5.1 `Animate`, `Curves`, `InvariantDerivative`, `LevelSets` and
   `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`.
-- **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
+- **Curves** (page 9.2.5.9.1.1 and what is built on it): the lengths, faces and boxes of a curve, and joining, undoing and
+  comparing curves.
 - **Numbers as shrinking brackets** (areas, angles, Γ): that a bracket holds the number its name says.
 - **The physics definitions:** only a few have tests so far, and it is where a
   definition is furthest from the plain words it stands for.
