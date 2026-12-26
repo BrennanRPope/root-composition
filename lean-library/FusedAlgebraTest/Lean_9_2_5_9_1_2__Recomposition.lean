@@ -15,6 +15,8 @@ private def stepSize (t : Nat) : Int := [1, -1, 3].getD t 0
 -- From 4: 1 + 4 + 2·4 = 13, −1 + 13 − 2·13 = −14 and 3 − 14 − 2·42 = −95. From 0: 1, −2 and −11.
 #guard [0, 1, 2, 3].map (recomposeFrom 2 stepSize 4) = [4, 13, -14, -95]
 #guard [0, 1, 2, 3].map (recomposeFrom 2 stepSize 0) = [0, 1, -2, -11]
+-- On dial −1 the first step is the wall, where 1 − x is 0: every start goes to 1 and stays there.
+#guard ([0, 1, 2, 3].map (recomposeFrom (-1) stepSize 4), [0, 1, 2, 3].map (recomposeFrom (-1) stepSize 0)) = ([4, 1, 1, 1], [0, 1, 1, 1])
 
 example : IsRecomposition 2 stepSize (fun t => [4, 13, -14, -95, 0].getD t 0) 3 := by unfold IsRecomposition; decide
 -- The next step is 0, so the place after −95 would be −95 again, not 0.
@@ -34,6 +36,8 @@ private def placedWalk : PlacedAggregates Int Nat := placedThroughCorners 2 walk
 #guard [0, 1].map placedWalk.stop = [15, 22]
 -- From zero, lengths are places, and a face has the rectangle under the start as well: 8 + 2·10·2 and 30 + 2·20·5.
 #guard [[0], [1], [0, 1], [1, 0]].map (placedWalk.fromZero 2).entry = [15, 22, 48, 230]
+-- On dial −1: −4 − 10·2 and −15 − 20·5.
+#guard [[0], [1], [0, 1], [1, 0]].map ((placedThroughCorners (-1) walkCorner 3).fromZero (-1)).entry = [15, 22, -24, -115]
 
 /-- The first two steps, and then the third one, which starts where they stop. -/
 private def joinedWalk : PlacedAggregates Int Nat :=

@@ -45,8 +45,13 @@ private def wholeWalk : LayerAggregates Int Nat := layerAggregatesThroughCorners
 #guard [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]].map (undo 2 wholeWalk).entry = [0, -5, -2, 12, -10, 84]
 #guard [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]].map (compose 2 wholeWalk (undo 2 wholeWalk)).entry = [0, 0, 0, 0, 0, 0]
 #guard [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]].map (compose 2 (undo 2 wholeWalk) wholeWalk).entry = [0, 0, 0, 0, 0, 0]
--- On dial −1 the faces are −8 − 5·2 = −18 and −30 − 2·5 = −40.
+-- Boxes that read differently backwards. The walk's are −48 and 48, and its face up, up is −10. Up, up is 10 + 2·2·2 = 18, so
+-- 48 − 2·(5·18 − 8·2) = −100 and −48 − 2·(−2·10 + 10·5) = −108.
+#guard [[0, 1, 1], [1, 1, 0]].map (undo 2 wholeWalk).entry = [-100, -108]
+-- On dial −1 the faces are −8 − 5·2 = −18 and −30 − 2·5 = −40, and nothing is left there either.
 #guard [[0], [0, 1], [1, 0]].map (undo (-1) wholeWalk).entry = [-5, -18, -40]
+#guard [[0], [0, 1], [1, 0], [0, 1, 0], [0, 1, 1]].map (compose (-1) wholeWalk (undo (-1) wholeWalk)).entry = [0, 0, 0, 0, 0]
+#guard [[0], [0, 1], [1, 0], [0, 1, 0], [0, 1, 1]].map (compose (-1) (undo (-1) wholeWalk) wholeWalk).entry = [0, 0, 0, 0, 0]
 -- On dial 0 every entry only changes its sign.
 #guard [[0], [0, 1], [0, 1, 0]].map (undo 0 wholeWalk).entry = [-5, -8, -96]
 -- Worked out for words of up to so many letters. With fewer than the word has, it isn't there yet.
@@ -65,6 +70,9 @@ private def wholeWalk : LayerAggregates Int Nat := layerAggregatesThroughCorners
 -- 0, 1/2, 2 is a cut from 0 to 2 with steps of at most 3/2, and not one with steps of at most 1.
 example : IsCut (fun | 0 => 0 | 1 => 1 / 2 | _ => 2 : Nat → Fraction) 2 0 2 (3 / 2) := ⟨rfl, rfl, by decide, by decide⟩
 example : ¬ IsCut (fun | 0 => 0 | 1 => 1 / 2 | _ => 2 : Nat → Fraction) 2 0 2 1 := fun h => absurd (h.narrow 1 (by decide)) (by decide)
+-- A time may stand still, and what comes after the end doesn't count.
+example : IsCut (fun | 0 => 0 | 1 => 0 | 2 => 2 | _ => 9 : Nat → Fraction) 2 0 2 2 := ⟨rfl, rfl, by decide, by decide⟩
+example : IsCut (fun | 0 => 0 | 1 => 0 | 2 => 2 | _ => -9 : Nat → Fraction) 2 0 2 2 := ⟨rfl, rfl, by decide, by decide⟩
 
 /-! ## A curve
 
@@ -104,6 +112,11 @@ private def unevenCut : Nat → Fraction
 #guard (firstThree (squareCurve.entryBracket [true, false])).take 2 = [(-400, 400), (-197, 203)]
 -- A length is exact from the start.
 #guard firstThree (squareCurve.entryBracket [true]) = [(4, 4), (4, 4), (4, 4)]
+
+-- The part from 1/2 to 1: two boxes give 1/4·(9/16 − 1/4), give or take 2·25 times the width of a box.
+#guard (firstThree (middlePart.entryBracket [false, true])).take 2 = [(-25, 25), (5 / 64 - 25 / 2, 5 / 64 + 25 / 2)]
+-- A box, across twice after up: four boxes give 1/2·(1/8 + 5/8), give or take 2·2000 times the width of a box.
+#guard firstThree (squareCurve.entryBracket [false, false, true]) = [(-8000, 8000), (-4000, 4000), (3 / 8 - 2000, 3 / 8 + 2000)]
 
 -- The curve's own lengths, and its faces as the numbers of these brackets. For no letter there is nothing.
 example : squareCurve.layerAggregates.entry [] = 0 := rfl
