@@ -4,7 +4,7 @@
 
 *Renamed Root Composition on Dec 1, 2026; see `../9_4_3__theory-name/README.md`. The record below is kept as it was.*
 
-the maintainer picked **Affine Composition Theory** on Nov 26 ("Affine composition theory."), after noting that "hypercube doesn't work anymore because we have hyper shapes now, both round ones and pointy ones." Reasons and the other candidates (Conic, Affine Sphere, Unit Ball Composition Theory): `theory-name/README.md`. Every dial already has an affine-geometry name, and the core operation composes stretches about one centre. Order isn't required, but a dial (q, or ħ over the star product) turns it on. The maintainer then raised that the name "loses the fused aspect", and settled it the same day: **Fused Hyperoperation Algebra stays as its own layer, and Affine Composition Theory is built on it** ("Set it up that way"). The algebra holds the operation, its laws, the rungs and the Lean library. The theory holds the shapes, dials, readings, order dial and physics. The dependency runs one way. The repo keeps the algebra's name. Details: `theory-name/LAYERS.md`. The section below is the Nov 25 record and is kept as history.
+**Affine Composition Theory** was picked on Nov 26, because "hypercube" no longer fits a theory with hyper shapes both round and pointy. Reasons and the other candidates (Conic, Affine Sphere, Unit Ball Composition Theory): `theory-name/README.md`. Every dial already has an affine-geometry name, and the core operation composes stretches about one centre. Order isn't required, but a dial (q, or ħ over the star product) turns it on. That name loses the fused aspect, so it was settled the same day: **Fused Hyperoperation Algebra stays as its own layer, and Affine Composition Theory is built on it**. The algebra holds the operation, its laws, the rungs and the Lean library. The theory holds the shapes, dials, readings, order dial and physics. The dependency runs one way. The repo keeps the algebra's name. Details: `theory-name/LAYERS.md`. The section below is the Nov 25 record and is kept as history.
 
 ## Earlier decision (Nov 25, 2026)
 
@@ -53,8 +53,8 @@ theory's name for a ∘ b = a + b + ab (Chick's 1996 thesis is titled *Aspects o
 rings*). "Composition law" is the word the physics and functional-equation papers use for exactly this family:
 Tempesta's group entropies, Biró's composition rules and Kaniadakis's κ-sum all use it. The project already uses it too,
 in its README row "Composition laws", its "map of one-parameter composition laws" and its Zenodo keywords. **The one
-reason that decides it:** it is the only candidate whose words cover the order-and-chains work, which Brennan has called
-the framework's big idea ("a chain of compositions keeps its whole landscape"). The closest rival, Generated Composition
+reason that decides it:** it is the only candidate whose words cover the order-and-chains work, the framework's big idea
+("a chain of compositions keeps its whole landscape"). The closest rival, Generated Composition
 Laws, covers one more cell in the grid below, but the word "generated" rules chains out by theorem: Aczél's generated
 laws are always isomorphic to ordinary addition, so they always commute, and order is exactly what they lose. A second,
 smaller point: the 1.0 rename plan already proposes "circle operation" for mult-add, so this name could become the final

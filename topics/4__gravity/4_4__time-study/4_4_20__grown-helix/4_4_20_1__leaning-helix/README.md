@@ -2,18 +2,15 @@
 
 # A leaning helix: is a particle's speed the tilt of its clock?
 
-> Brennan, Dec 4, 2026, 03:46 UTC: "I wonder if the helix rotation is really the path a particle took and particles
-> are rotating, but not always perpendicular to the flow of time." Told that a tilt could be speed, with a limit where
-> the turn lies flat along time, at 03:48: "Have it checked". On the open question this left, at 04:52: "Check the
-> wall". On the open question that left at 06:24, his picture of a spin axis that can point any way (a
-> propeller, a rolling wheel, a Frisbee), and "Yes" to checking it against the lean. At 06:29: "imagine all particles
-> kind of have this sphere of influence, and then the writers what writes its place in time is not always right in the
-> center." At 06:30: "It might be a center of mass, perhaps." At 06:33, on light: "the little loops can't go faster
-> than light. So then it just becomes a propeller. So that's why light is light", and "Yes" to checking it. At 06:34:
-> "I'd be interested to see if... the off-centeredness might be due to the shape... the underlying shape of
-> particles. And if those are quantized in any way." At 06:41, "Yes" to trying to prove why the writer always moves at
-> light speed, in three steps: the log's front moves one cell per tick, that is the wall's speed in the same units, and
-> a writer can't get ahead of the front or fall behind it.
+> **Question (Dec 4, 2026).** Is the helix's rotation the path a particle takes, with particles rotating but not
+> always at right angles to the flow of time? A tilt could then be speed, with a limit where the turn lies flat
+> along time. The page follows the open questions this left, in order: what sits at the wall; how the lean fits
+> with a spin axis that can point any way (a propeller, a rolling wheel, a Frisbee); whether what writes a
+> particle's place in time can sit off the centre of its sphere of influence, perhaps at a centre of mass; whether
+> light is the case where the small loops can't outrun light, so only a propeller's turn is left; whether the
+> off-centre distance comes from a particle's underlying shape and is quantized; and why the writer always moves at
+> light speed, in three steps: the log's front moves one cell per tick, that is the wall's speed in the same units,
+> and a writer can't get ahead of the front or fall behind it.
 
 ## The result first
 
@@ -36,7 +33,7 @@ light going one way only (the other way sits at infinity, which the operation ne
 wall speeds pass light. A core result since Dec 4, claim C114.
 
 **And the spin axis can point any way** (finding 6). A spin axis along the motion (a propeller) traces a clean helix;
-across it (a wheel, a Frisbee) traces loops, cusps or waves; any angle in between blends the two. That is Brennan's
+across it (a wheel, a Frisbee) traces loops, cusps or waves; any angle in between blends the two. That is the starting
 picture, and it holds. It also answers why a particle needs both a circular turn and a hyperbolic lean: one form,
 t² − x² − y² − z², with one minus sign, is kept by both, turning in circles between two space directions and leaning
 hyperbolically between time and space. A propeller's turn and lean commute (one complex value of the operation
@@ -214,7 +211,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
      turn about the motion keeps it (`light_keeps_along`) and a turn across it swings the motion itself
      (`light_moved_across`). This is the known little-group fact: a massless particle's spin points only along or
      against its motion, its two helicities (Wigner 1939).
-   - His mechanism holds and is stricter than he said: if the centre moves at light speed, a writer turning off the
+   - The mechanism holds and is stricter than first stated: if the centre moves at light speed, a writer turning off the
      centre would pass light at some point of its turn, whatever the axis, propeller included
      (`wall_writer_centred`). So at the wall the offset is zero and the helix collapses to a straight light-speed
      line; the propeller survives only as a twist about the line (a phase), not a visible corkscrew.
@@ -442,7 +439,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       on them. It needs: grains in time independent from tick to tick, the mass weight set to m times the grain, and
       the average taken over amplitudes. It breaks for grains fixed in space (only a limit), for a fixed grid (half
       empty), and for anything read off one placement.
-    - **Note for axiom 6 (added Dec 4, Brennan: "Yes"; a pointer, the rule unchanged):** "This doesn't assume smooth space: steps may be
+    - **Note for axiom 6 (added Dec 4; a pointer, the rule unchanged):** "This doesn't assume smooth space: steps may be
       grainy. Smoothness, if any, belongs to the average over possibilities, including where the grains fall; taken
       that way the built light-speed rule comes out exactly smooth at every scale (4.4.20.1, finding 18)." Axiom 6
       itself doesn't use smoothness, so the note is a pointer, not a change to the rule.
@@ -548,7 +545,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
 
 ## What it means
 
-His picture holds with one correction (lean the helix, not only its circle) and one requirement (the lean must be
+The picture holds with one correction (lean the helix, not only its circle) and one requirement (the lean must be
 hyperbolic). That requirement is a real fork: the turns at a cell are circular (axiom 6, complex values), but the
 lean between time and space must be hyperbolic. The axioms do have a time direction set apart from space (C81 lists
 it among what the axioms give for Lovelock, a checked claim, not Lean), and the operation already has a speed wall
@@ -649,8 +646,8 @@ readouts, not derived here, and the turns at a cell (axiom 6) being complex is s
 - **Reframing (ours):** the plane's speed and mass arrays as turns and their undo from the operation.
 - **Known:** Feynman's checkerboard converges to Dirac's kernel as the grid shrinks; a random (Poisson) clock gives
   Dirac's rule exactly in expectation (Kac; Gaveau, Jacobson, Kac and Schulman 1984); random sprinklings keep
-  symmetry in distribution that a lattice breaks (Bombelli, Henson and Sorkin 2009). **Reframing (ours):** Brennan's
-  "grainy, but the average smooth all the way down" as exactly the random-clock case, with the fixed-grid and
+  symmetry in distribution that a lattice breaks (Bombelli, Henson and Sorkin 2009). **Reframing (ours):** "grainy, but
+  the average smooth all the way down" as exactly the random-clock case, with the fixed-grid and
   fixed-space-grain cases as the misses.
 - **Known:** zitterbewegung's radius ħ/(2mc) and rate 2mc²/ħ, Dirac velocity eigenvalues ±c (Schrödinger 1930,
   Breit 1928); spin and the g = 2 moment read from the trembling loop (Huang 1952; Barut and Zanghi 1984; Hestenes

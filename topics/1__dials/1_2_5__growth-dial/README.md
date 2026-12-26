@@ -5,11 +5,11 @@
 > **Names:** some words or symbols on this page (wall, rung, growth dial, Tsallis q) also mean something else
 > elsewhere. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) lists them.
 
-*Dec 1 2026.* The question: he wanted to look at exponential growth, and asked whether we already have
-dials that show different functions as you turn them. He sees his old high-school idea tying together zero, one, infinity
-and time as a very simple example of such a dial (he'd rather not keep its old name). Later on the same call he added:
-"if we leave out dynamics and only keep geometry, I feel like we're missing half or more of math", so this page shows
-both views side by side. Checks: `checks.py` → `checks_output.txt` (**15/15 pass**, numpy, scipy and sympy, about 1 s).
+*Dec 1 2026.* The question: what does exponential growth look like here, and do we already have
+dials that show different functions as you turn them? An early picture tying together zero, one, infinity and time is a
+very simple example of such a dial. Leaving out dynamics and keeping only geometry would miss half or more of
+mathematics, so this page shows both views side by side. Checks: `checks.py` → `checks_output.txt` (**15/15 pass**,
+numpy, scipy and sympy, about 1 s).
 Lean: [`Lean_1_2_5__GrowthDial.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_1_2_5__GrowthDial.lean) (12
 theorems, core Lean, no `sorry`). Pictures: `figures.py` → `figures/1` to `figures/6`. Notation: the operation is
 a ∘ₖ b = a + b + k·ab; as a map in x it is y = mx + b with m = 1 + k·a, b = a, and its wall is at −1/k.

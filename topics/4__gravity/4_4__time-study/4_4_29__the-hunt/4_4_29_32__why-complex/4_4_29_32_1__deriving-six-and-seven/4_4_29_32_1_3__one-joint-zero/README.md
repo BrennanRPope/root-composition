@@ -2,9 +2,7 @@
 
 # One joint zero: does axiom 2 give axiom 7?
 
-> Brennan, Dec 5, 2026, in the main chat: "I just reset my usage and only have 8 hours, so please do your
-> best to advance all projects". Earlier, on what the axioms should ask (Dec 3): "we wanna have assumptions that
-> require less".
+> **Goal (Dec 5, 2026).** Rest axiom 7 on assumptions that require less.
 
 **Adopted (Dec 5): axiom 7 now rests on these four rules.**
 
@@ -146,8 +144,8 @@ own zero with no such reading. Can the same move carry axiom 7?
    is the textbook universal property of the tensor product, proved here for two-part cells over the integers; larger
    cells and three or more cells are checked numerically only.
 
-**Round 4 (Dec 8): records of many cells.** Brennan, 02:22 CT, said "Yes" to proving the three-cell records in Lean,
-the last numbers-only piece of axiom 7.
+**Round 4 (Dec 8): records of many cells.** The goal: prove the three-cell records in Lean, the
+last numbers-only piece of axiom 7.
 
 17. **Any number of cells** (`multi_is_mix`, in
    [Lean_4_4_29_32_1_3__ManyCells.lean](../../../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_32_1_3__ManyCells.lean)).
@@ -170,7 +168,7 @@ the last numbers-only piece of axiom 7.
    cells, four parts) are not; axiom 6 makes a cell's values complex, two parts, so axiom 7 doesn't need them. The two
    readings, meetings group and meetings lose nothing, are still readings.
 
-**Round 5 (Dec 8): are the two readings forced?** Brennan, 07:06 CT: "Test them". The test: does either reading follow
+**Round 5 (Dec 8): are the two readings forced?** The test: does either reading follow
 from the operation and the other rules, or is each independent, with a counterexample, as axiom 6's last flag was?
 
 22. **The rules split the joint** (`rules_split`, `split_rules`, in section G of
@@ -197,8 +195,8 @@ from the operation and the other rules, or is each independent, with a counterex
    new readings can be traded for one: the joint's zero acts as a zero, which is axiom 2's own zero read on a meeting
    in full rather than in part. That trade is a proposal, not a change; no axiom has changed.
 
-**Round 13 (Dec 18): records are values, read from axiom 1.** Brennan, Dec 18, asked which axiom to try
-to derive next: "7a, records are values". The axiom review (docs/axiom-review/README.md, item 4) had guessed that
+**Round 13 (Dec 18): records are values, read from axiom 1.** The next axiom to try to
+derive was 7a, records are values. The axiom review (docs/axiom-review/README.md, item 4) had guessed that
 7a is axiom 1 read on meetings. The test: read a meeting of two cells as axiom 1's combined pick of their collections,
 and see how much of 7a comes out.
 
@@ -267,15 +265,15 @@ carrying k kinds and the triple k², whichever two meet first.*
    never a pair is the combined pick with no kinds: TheseK Empty A B ≅ A ⊕ B, dial 0, where every slope is 1 and
    meeting two shifts adds them. So axiom 1's builds come down to the combined pick (one zero), pairs alone (none) and
    the kept pair (two), and one zero picks the combined pick.
-39. **The draft move** (Dec 18, the maintainer: "I'm kind of interested to see how if we can move seven A to core
-   result as opposed to being an axiom"). Read item 27 as the definition of a meeting, the same ∘ₖ that core result
+39. **The draft move** (Dec 18: can 7a move from an axiom to a core result?). Read item 27 as the definition of a
+    meeting, the same ∘ₖ that core result
    2.11's pull is built from, and 7a becomes core result 2.13 (docs/AXIOMS.md), each step with its picture above. What
    stays a reading is that nature's interactions are meetings in this sense, the theory's one-operation reading.
    Merged Dec 18; claims row C146.
 
 ### Round 14: a record turns the way its cells do (axiom 7b, Dec 18)
 
-Brennan, Dec 18, typed: "7b next". The axiom review (item 3) found that 7b does two jobs: brackets don't matter, and a
+Axiom 7b came next. The axiom review (item 3) found that 7b does two jobs: brackets don't matter, and a
 record turns the same way its cells do, the one thing conjugation breaks (section E). With a meeting defined as the
 combined pick (core result 2.13), try both.
 
@@ -304,12 +302,12 @@ those corners turns by the same quarter turn. Right: a placement that conjugates
    corners hold the cells themselves, so different cells leave different records. That is axiom 7c for the combined
    pick. Not folded into the axioms: 7c was not the ask.
 45. **What is left.** 7b follows from 2.13's meeting with nothing assumed beyond 2.13's reading (meetings are combined picks), so it can be core result 2.14
-   (docs/AXIOMS.md; merged Dec 18, Brennan: "Yes please merge 2.14 to main"). Its turning content now sits in what "pick" means:
+   (docs/AXIOMS.md; merged Dec 18). Its turning content now sits in what "pick" means:
    an item is picked as it is.
 
 ### Round 15: meetings lose nothing (axiom 7c, Dec 18)
 
-Brennan, Dec 18, typed: "Try 7c". Axiom 7c says different values leave different marks in a meeting's record. Round 14
+Axiom 7c says different values leave different marks in a meeting's record. Round 14
 found the record keeps each cell (item 44); try the rest with a meeting defined as the combined pick (core result 2.13).
 
 ![Three panels: the corners of the record for cells 1, 1 and for both flipped, where the pair corner reads 1 both times but the side corners read 1 and −1; the pick's placement, the line ρ(a) = a, against the size map |a|, which sends −1 and 1 to the same mark; the count a ∘₁ b as lines in a for b = 1, 0, −0.5, −1, with slope 1 + b, flat at b = −1](figures/keeps.png)
@@ -342,7 +340,7 @@ a line in a with slope 1 + k·b, flat where k·b = −1.*
    gives a line in a with slope 1 + k·b, flat at b = −1. 7c is about the record, which keeps the cells; reading the
    record as one number is a reading, and it can lose them.
 51. **What is left.** 7c follows from 2.13's meeting with nothing assumed beyond 2.13's reading (meetings are combined picks), so it can be core result 2.15
-   (docs/AXIOMS.md; merged Dec 18, Brennan: "Yes"). With 7a, 7b and 7c all core results, axiom 7 has no part
+   (docs/AXIOMS.md; merged Dec 18). With 7a, 7b and 7c all core results, axiom 7 has no part
    left: what stays a reading is 2.13's, that nature's interactions are meetings in this sense.
 
 ## What it means

@@ -2,8 +2,8 @@
 
 **Tree [1.5.5.1-O](../../../../docs/TREE.md)** · open · 1 Dials › 1.5 Size r, zoom and fractal dials › 1.5.5 Fractals through the operation · round 2 of [1.5.5](../README.md) · also at 1.6 (chaos) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Nov 30, after round 1: "Back on Mandelbrot, I think the law should expand its scope to be able to explain
-Mandelbrot." Round 1 (Step 5 of [1.5.5](../README.md#step-5-escape-time-fractals-mandelbrot)) found that the operation's
+The goal, set after round 1: widen the operation's scope so that it explains Mandelbrot. Round 1 (Step 5 of
+[1.5.5](../README.md#step-5-escape-time-fractals-mandelbrot)) found that the operation's
 straight-line maps can't build the set, and that "compose with yourself, then shift, starting at the wall" does. This
 round makes that a proper move of the operation and asks how much of the set it then explains, and where it stops.
 

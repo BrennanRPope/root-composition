@@ -10,12 +10,14 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals
 
 open Moves Moves.Limits Moves.Limits.BracketConstructiveReals BracketConstructiveReal SmallBrackets
 
--- 2 as a closing bracket and 2 as a fraction are one number. 2 and 5 are two, apart from the second step on.
+-- 2 as a closing bracket and 2 as a fraction are one number. 2 and 5 are two: their brackets lie apart from the second step on.
 example : mk two = ofQ 2 :=
   sound ⟨fun | 0 => by decide | 1 => by decide | _ + 2 => (by decide : (2 : Fraction) ≤ 2),
     fun | 0 => by decide | 1 => by decide | _ + 2 => (by decide : (2 : Fraction) ≤ 2)⟩
 example : mk two ≠ mk five := fun h => absurd ((exact h).2 1) (by decide)
 example : ofQ (1 / 2 : Fraction) ≠ ofQ (1 / 3) := fun h => absurd ((exact h).1 0) (by decide)
+-- A bracket is read as its constructive real where one is asked for.
+example : ((two : Bracket Fraction) : BracketConstructiveReal Fraction) = mk two := rfl
 
 /-! The ring's signs, on fractions. -/
 

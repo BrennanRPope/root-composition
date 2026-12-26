@@ -114,7 +114,7 @@ One argument for every count, not count by count.
 |---|---|
 | A rule whose bends are given is known up to a straight line; one bend everywhere is a square rule, and the cross term is a times b | known, textbook |
 | Not telling a common motion makes the cost of motion go by its square | known: Galilean relativity |
-| A turn for each pair of particles at one site; one more particle changes the rate by a fixed step | known: Bose–Hubbard sites, charging energy, a rotor's inertia; two cells of such strands (Milburn, Corney, Wright and Walls 1997; Smerzi, Fantoni, Giovanazzi and Shenoy 1997) |
+| A turn for each pair of particles at one site; one more particle changes the rate by a fixed step | known: Bose–Hubbard sites, charging energy, a rotor's inertia; two cells of such strands (Milburn, Corney, Wright and Walls 1997) |
 | A meeting's record has (1 + k)ⁿ less one, over k, items | known: the operation's own count ([2.13](../../../../../docs/AXIOMS.md)) |
 | Own motion read on a clock made of strands, and that it is one demand with a turn for each pair pick | ours as a reading; the proof is short |
 | All the Lean, for any marks that add and multiply, without choice | ours |

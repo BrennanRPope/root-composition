@@ -24,7 +24,7 @@ Polish (Nov 26): the Z-channel cascade capacities in check 7 (bounded search at 
 
 ## The one-time pad and the wall (Dec 17, 2026)
 
-Brennan, Dec 17: "Let's look into the math of secret information", then "Sure" to keeping this picture here.
+The mathematics of secret information, in one picture.
 
 ![pad and wall](secret_wall.png)
 

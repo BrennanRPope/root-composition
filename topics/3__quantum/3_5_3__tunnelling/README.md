@@ -131,7 +131,7 @@ mean transmission, P₋½(1 + 2t), equals (2/π)·√T·K(|r|) (dots). (c) Mean 
 
 ## 5. Rewinds, done with the fused ladder
 
-Brennan: "Try rewinding using the fused operations" and "The goal of fusing is to keep information". Checks:
+The task: rewind using the fused operations, since the goal of fusing is to keep information. Checks:
 `rewind_checks.py` → `rewind_checks_output.txt`, **14/14 pass** (40 digits). Pictures: `rewind_figures.py`.
 
 **The result: a barrier keeps everything.** The spread of a chain's odds is carried, with nothing lost, by a ladder of

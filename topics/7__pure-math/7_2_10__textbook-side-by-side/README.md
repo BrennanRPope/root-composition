@@ -9,9 +9,9 @@
 
 ![Verdict map: 39 examples by chapter, coloured helps, same, doesn't help](figures/1-verdict-map.png)
 
-**Status: working.** Dec 1, 2026. Brennan, in the jet task's thread: "I think either way, the unification of variables
-will still need a side by side on many of the worked examples in textbooks", and "Yes" to running it from Stewart's
-worked examples. He also expects "alternative approaches to [the] standard curriculum", so this page points to the
+**Status: working.** Dec 1, 2026. Whichever way the jets go, the unification of variables still needs a
+side by side on many of the worked examples in textbooks, starting from Stewart's. Alternative approaches to the standard
+curriculum already exist, so this page points to the
 published ones rather than inventing another. Code: [`sbs.py`](sbs.py) (the operation's side, one function per example, on
 the toolkit [`jets.py`](../7_2_9__jet-solver/jets.py)). Checks: [`checks.py`](checks.py) →
 [`checks_output.txt`](checks_output.txt), **39 of 39 pass**, the whole file in under 0.1 s; each check works the

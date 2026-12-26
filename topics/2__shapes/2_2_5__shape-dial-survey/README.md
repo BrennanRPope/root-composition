@@ -11,8 +11,8 @@ The question: across every law the repo has proved, can the shape dial move from
 these two? Every method also gets a cheap polishing step.
 Builds on `simplex/` (section 7, the round-to-triangle dial) and `polar-recast/` (the right shape for each family) and does
 not repeat them. Checks: `checks.py` → `checks_output.txt`, **46 of 46 pass** (numpy, scipy, mpmath), including 6 polish
-checks that cost **1.3 seconds in all**. The new-law pass (asked for next: "check all laws using the shape dial to see if
-a new law emerges and what it might be for", using the smooth-to-angular switch too) is `new_laws.py` →
+checks that cost **1.3 seconds in all**. The new-law pass (the next step: check every law for a new one that emerges,
+and what it might be for, using the smooth-to-angular switch too) is `new_laws.py` →
 `new_laws.json`, **9 of 9 pass**, pictures from `figures_new.py`. Law list: `laws.py` → `laws.json`. Pictures: `figures.py` → `figures/`.
 No new Lean in this pass. Colour key: **blue = our reading, orange = already known, grey = the cube end.**
 
@@ -2239,7 +2239,7 @@ against p; it crosses half a turn between p = 23 and 25.
   step is proving the half-turn bound; here it is floating point only. Past p ≈ 23 the Gamma comparison (B11,
   certified for 8 ≤ p ≤ 50) is the better partner, because its straightening follows the weight's shape where it
   actually sits (about log p/p from t = 1), while the formula only matches the slope at t = 1.
-- *Toward the proof (Dec 11, after "Prove both").* One piece is exact: the weight ratio h = c/m is monotone
+- *Toward the proof (Dec 11).* One piece is exact: the weight ratio h = c/m is monotone
   (falling for a > 1, rising for a < 1) and flat at t = 1, where it equals p^(a−1). In the variable x = log t,
   log((1 − t^p)/(1 − t)) is convex because sinh(z)/z increases, and that is the whole proof
   ([`kummer_disc.py`](kummer_disc.py), D1). With that centre the plain leash already holds: |F − p^(a−1) M| <
@@ -2323,7 +2323,7 @@ meets the Kummer leash's range (shaded) with a little overlap.
   about 2 at small p. Below 4 it stops: 1.002 at p = 3.8 and 1.07 at p = 3.5 (M3). The size-only bound along the
   same ray with this centre is 0.33 at p = 4, so there is still about 3x of room left in the bounds, not in the path.
 - *One argument, no case split.* The same formula runs for every p ≥ 4 and every s; nothing is split by range.
-- *Exact at single points (after "Make it exact").* For a certificate the one-step bounds aren't needed: the
+- *Exact at single points.* For a certificate the one-step bounds aren't needed: the
   remainder Φ̂ − m̂e^Z is one explicit integral along the path, ∫ μ e^(−isu) e^Z (e^X − 1 − X') du, and its size can be
   summed directly in ball arithmetic (Arb), cell by cell, with an explicit tail. That gives a certified 0.33 at
   p = 4, s = 2.2 (the chain gave 0.96 there), 0.25 at p = 5, 0.15 at p = 8 and 0.0014 at p = 10⁵, at 16 sample points
@@ -2331,7 +2331,7 @@ meets the Kummer leash's range (shaded) with a little overlap.
   3x. Two fixes on the way: at very large p, g(u) has to be written as λu²·φ₂(λu) with λ = 1/p, or the subtraction
   inside it blows up the balls (a first run gave 423 at p = 10⁵, kept as a miss); and the flat turn is moved up to
   Im u = −2π, which works for every p. Still open: covering every s and every p, not just sample points.
-- *Toward a hand proof (after "I'd rather go with the hand proof").* Three one-line steps take the exact remainder to
+- *Toward a hand proof.* Three one-line steps take the exact remainder to
   a bound built from just two weights along the path: the Gamma ratio's own integrand |μ e^(−isu)| and the real
   integrand |μ e^(−isu) e^X|. Step 1 is the contour identity above. Step 2 is Taylor's theorem twice:
   |X − X'| ≤ s|v|²/(2p) and |e^X − 1 − X| ≤ ½|X|² max(1, |e^X|) with |X| ≤ s|v|·min(2, G + |v|/(2p)), where
