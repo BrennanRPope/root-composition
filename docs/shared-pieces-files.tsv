@@ -1,0 +1,28 @@
+# What each Lean file of the joint quantum and gravity work is: a shared piece, one side by design, or a link between the two. docs/BOTH-SIDES.md.
+page	kind	why
+3.3.3.4	group	swapped reads and hidden orders, the quantum side of the joint work
+4.4.32+	group	growth, content and curvature read from the log, the gravity side of the joint work
+3.3.3.4	link	relativity gives a pair of reads no order, and quantum odds then force values to change
+3.3.3.4.1	quantum	legal write orders for a given list of events; a log whose events are outcomes has 4.4.38
+3.3.3.4.2	quantum	pairs of questions in a square, and which end has to lead
+3.3.3.4.3	link	one log with quantum shares whose order of far-apart events never shows
+3.3.3.4.4	link	what can show outside an event's future, past Bell's score
+3.3.3.4.5	piece	a hidden order forces adding
+3.3.3.4.6	quantum	adding steps on separate strands of one table
+3.3.3.4.7	link	an order that never shows makes the answers of an even tie equally frequent
+3.3.3.4.8	link	an order that never shows makes counts go as the squares of the arrows
+3.3.3.4.9	link	an order that never shows fixes how the shares of a lopsided tie change with the tilt
+3.3.3.4.10	quantum	ties come only from shared strands
+3.3.3.4.11	link	an order that never shows keeps the score under the quantum cap
+3.3.3.4.12	link	a tied pair inside a log that grows
+3.3.3.4.13	link	one record of strands on the growing log
+3.3.3.4.14	quantum	the odds are the squares when only the record counts
+3.3.3.4.15	quantum	a fair coin that nothing written foretells
+3.3.3.4.16	quantum	why only the record counts
+3.3.3.4.17	link	the tick that syncs clocks turns a strand's arrows
+3.3.3.4.18	link	the same tick, shared by two strands, ties them
+3.3.3.4.19	link	the same tick on a line of cells
+3.3.3.4.20	link	the same tick in any number of directions of space
+3.3.3.4.21	piece	a clock's tick hides its order exactly when its pull sends no signal
+4.4.29.32.1.4	piece	the pull between clocks (core result 2.11) and the floor on its strength (axiom 3c)
+4.4.38	piece	one history, whatever the order of births

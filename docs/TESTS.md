@@ -26,7 +26,7 @@ theorem lists.
 | a definition in the math library, `lean-library/FusedAlgebra/…/Lean_<code>__<Name>.lean` | `lean-library/FusedAlgebraTest/Lean_<code>__<Name>.lean`, the same file name |
 | a definition in the physics library, `lean-causal-composition/CausalComposition/…/Lean_<code>__<Name>.lean` | `lean-causal-composition/CausalCompositionTest/Lean_<code>__<Name>.lean`, the same file name |
 | a build check in `lean-library/LibraryChecks.lean` | `lean-library/FusedAlgebraTest/LibraryChecks.lean`, on small theorems made up for the test |
-| a whole check command, with the list of known cases it reads | the same folder, on a small library written to a temporary folder: `LibraryChecksRepeatedFacts.lean` is the pattern |
+| a whole check command, with the list of known cases it reads | the same folder, on a small library written to a temporary folder: `LibraryChecksRepeatedFacts.lean` is the pattern, and `SmallLibrary.lean` does the writing and compiling |
 | a tool, `tools/<name>.py` | `tools/tests/test_<name>.py` |
 | how a move is called | not here: its one example in `Lean_9_2_5__MoveExamples.lean` |
 | a number or a picture on a page | not here: the page's own check script ([CI-COVERAGE.md](CI-COVERAGE.md)) |

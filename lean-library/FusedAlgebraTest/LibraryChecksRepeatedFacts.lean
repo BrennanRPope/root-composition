@@ -1,44 +1,16 @@
 /-
   Tests of LibraryChecks: the whole command `#check_no_repeated_facts`, run on small libraries made up here, each with its own
-  list of known repeats. Every test writes one in a temporary folder, compiles it and runs the check there, as Check.lean does.
+  list of known repeats. SmallLibrary.lean writes, compiles and checks each one.
   When one theorem repeats another is tested in LibraryChecks.lean, next to this file. How tests work here: docs/TESTS.md.
 -/
-import LibraryChecks
-
-open Lean
+import FusedAlgebraTest.SmallLibrary
 
 namespace RepeatedFactsCommand
 
-/-- A small library: its modules in the order they compile, each with its source. -/
-abbrev Library := List (String × String)
-
-/-- Compile the library, run `check` on it with `known` as the list of known repeats, and say whether it passed and what it said. -/
-def runCheck (library : Library) (known : List String) (check : String) : IO (Bool × String) :=
-  IO.FS.withTempDir fun dir => do
-    let path := (← (← searchPathRef.get).mapM fun p => IO.FS.realPath p) ++ [dir / "build"]
-    let lean (args : Array String) : IO IO.Process.Output := do
-      IO.Process.output { cmd := (← IO.appPath).toString, args, cwd := dir, env := #[("LEAN_PATH", System.SearchPath.toString path)] }
-    IO.FS.createDirAll (dir / "tools")
-    IO.FS.writeFile (dir / "tools" / "repeated_facts_known.txt") ("# known\n" ++ "\n".intercalate known ++ "\n")
-    for (module, source) in library do
-      let compiled := dir / "build" / ((module.replace "." "/") ++ ".olean")
-      if let some folder := compiled.parent then IO.FS.createDirAll folder
-      IO.FS.writeFile (dir / s!"{module}.lean") source
-      let done ← lean #[s!"{module}.lean", "-o", compiled.toString]
-      unless done.exitCode == 0 do throw <| .userError s!"{module} doesn't compile: {done.stdout}{done.stderr}"
-    -- imported last to first, so that nothing leans on the order the files load in
-    let imports := "".intercalate (library.reverse.map fun (module, _) => s!"import {module}\n")
-    IO.FS.writeFile (dir / "Check.lean") s!"import LibraryChecks\n{imports}{check}\n"
-    let done ← lean #["Check.lean"]
-    return (done.exitCode == 0, done.stdout ++ done.stderr)
-
-/-- Fail the build unless the check passes, or fails, as it should, and says each of these things and none of those. -/
-def expect (library : Library) (known : List String := []) (check := "#check_no_repeated_facts Small")
-    (passes : Bool) (says : List String := []) (neverSays : List String := []) : IO Unit := do
-  let (passed, said) ← runCheck library known check
-  let has (part : String) : Bool := (said.splitOn part).length > 1
-  unless passed == passes && says.all has && !neverSays.any has do
-    throw <| .userError s!"expected the check to {if passes then "pass" else "fail"}; it said:\n{said}"
+/-- The check on this library, with `known` as the list of known repeats, passes or fails as it should and says each of these things and none of those. -/
+def expect (library : SmallLibrary.Library) (known : List String := []) (check := "#check_no_repeated_facts Small")
+    (passes : Bool) (says : List String := []) (neverSays : List String := []) : IO Unit :=
+  SmallLibrary.expect library [("tools/repeated_facts_known.txt", "# known\n" ++ "\n".intercalate known ++ "\n")] check passes says neverSays
 
 def original := "theorem one_way (a b : Nat) : a + b = b + a := Nat.add_comm a b\n"
 def repeatOfOriginal := "theorem another_way (x y : Nat) : x + y = y + x := Nat.add_comm x y\n"

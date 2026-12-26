@@ -11,3 +11,4 @@ import LibraryChecks
 #check_every_file_reached CausalComposition
 #check_choice_free CausalComposition
 #check_no_repeated_facts CausalComposition FusedAlgebra
+#check_both_sides CausalComposition FusedAlgebra
