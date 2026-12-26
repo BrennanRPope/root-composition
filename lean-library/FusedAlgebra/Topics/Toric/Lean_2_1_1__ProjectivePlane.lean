@@ -68,9 +68,8 @@ def chart : Cone → K × K → Point K
   | c2, (t, s) => if t = 0 then (if s = 0 then .inr none else .inr (some s⁻¹))
                   else .inl (s * t⁻¹, t⁻¹)
 
-theorem inv_inv' (x : K) : (x⁻¹)⁻¹ = x := OrderedFieldFacts.inv_inv x
-omit [DecidableEq K] in
-theorem inv_ne (x : K) (h : x ≠ 0) : x⁻¹ ≠ 0 := OrderedFieldFacts.inv_ne_zero h
+-- `inv_inv'` (undoing an inverse gives the number back) and `inv_ne` (the inverse of a nonzero number is nonzero): same
+-- statements as `OrderedFieldFacts.inv_inv` and `OrderedFieldFacts.inv_ne_zero`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- Each chart is injective. -/
 theorem chart_injective (c : Cone) (v w : K × K) (h : chart c v = chart c w) : v = w := by

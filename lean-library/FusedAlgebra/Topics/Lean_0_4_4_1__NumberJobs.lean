@@ -40,6 +40,7 @@
   algebra Cl(3,1) is the real 4 × 4 matrices, cited), and the sedenions' extra walls (0.4.4, N3).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 import FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -108,12 +109,8 @@ theorem psize_four (p q : R) (a : Pl R) :
 
 end Plane
 
-private theorem sq_nonneg' (a : Int) : 0 ≤ a * a := by
-  rcases Int.le_total 0 a with h | h
-  · exact Int.mul_nonneg h h
-  · have h' : 0 ≤ -a := by constructive_linarith
-    have := Int.mul_nonneg h' h'
-    rw [Int.neg_mul_neg] at this; exact this
+-- `sq_nonneg'` (a square is never negative): same statement as `CircleOp.JetFields.sq_nonneg_int`,
+-- kept there (one proof per fact, Dec 26, 2026).
 
 /-- **Δ < 0: the complex plane.** With a negative discriminant only the zero value has size zero, so no
     two nonzero values multiply to zero: one wall, a point. -/
@@ -131,7 +128,7 @@ theorem move_complex (p q : Int) (hΔ : p * p + 4 * q < 0) (a b : Pl Int)
           rw [Int.neg_mul_neg] at this; exact this
         · exact Int.mul_pos h1 h1
       have hpos : 0 < -(p * p + 4 * q) * (c.y * c.y) := Int.mul_pos (by constructive_linarith) hyy
-      have hs := sq_nonneg' (2 * c.x + p * c.y)
+      have hs := CircleOp.JetFields.sq_nonneg_int (2 * c.x + p * c.y)
       have : -(p * p + 4 * q) * (c.y * c.y) = -((p * p + 4 * q) * (c.y * c.y)) := Int.neg_mul _ _
       constructive_linarith
     have hx : c.x * c.x = 0 := by

@@ -340,6 +340,6 @@ of the base law.
 ## Small leftovers
 
 A few number-type helpers stay in their topic because they are about one
-type only: `sq_nonneg'` (Rat in Finance, Int in Rulecraft), the Rat and Int
-binomial sums in E and Topology, `FusedConstants.circ_eq_product_of_slopes_sub_one` (the rung-2 case of
-its general hyperoperation), and the topology `layer_pos`.
+type only: the Rat and Int binomial sums in E and Topology,
+`FusedConstants.circ_eq_product_of_slopes_sub_one` (the rung-2 case of its general
+hyperoperation), and the topology `layer_pos`.
