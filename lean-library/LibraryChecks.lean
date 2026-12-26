@@ -384,6 +384,117 @@ elab "#check_move_docs " root:ident : command => do
     logWarning m!"{missingMoves} of {moves.length} moves and {missing.size - missingMoves} of {fields.length} fields lack a plain-words or a formal part in their doc comment: {missing}"
 
 
+/-- Every theorem and definition of the libraries `roots` that rests on `piece`: it uses the piece in its statement or its proof, directly or
+through others. What Lean records as used is what counts, never a comment. -/
+def restingOn (env : Environment) (roots : List Name) (piece : Name) : Std.HashSet Name := Id.run do
+  let mut usedBy : Std.HashMap Name (Array Name) := {}
+  for h : i in [0:env.header.moduleNames.size] do
+    unless roots.any (·.isPrefixOf env.header.moduleNames[i]) do continue
+    for n in env.header.moduleData[i]!.constNames do
+      let some ci := env.find? n | continue
+      for d in ci.getUsedConstantsAsSet do usedBy := usedBy.insert d ((usedBy.getD d #[]).push n)
+  let mut resting : Std.HashSet Name := {}
+  let mut next := usedBy.getD piece #[]
+  while h : next.size > 0 do
+    let n := next.back
+    next := next.pop
+    if resting.contains n then continue
+    resting := resting.insert n
+    next := next ++ usedBy.getD n #[]
+  return resting
+
+/-- The rows of a table in docs/: no header line, no comments, every cell trimmed. -/
+def tableRows (path : System.FilePath) : IO (List (List String)) := do
+  let lines := ((← IO.FS.readFile path).splitOn "\n").filter fun l => !l.trimAscii.isEmpty && !l.startsWith "#"
+  return (lines.drop 1).map fun l => (l.splitOn "\t").map (·.trimAscii.toString)
+
+/-- The page code a Lean file's name carries: `CausalComposition.Topics.Lean_3_3_3_4_5__Name` is 3.3.3.4.5. -/
+def pageCode (module : Name) : Option (List Nat) :=
+  match module with
+  | .str _ s => if s.startsWith "Lean_" then (((s.drop 5).toString.splitOn "__").head!.splitOn "_").mapM (·.toNat?) else none
+  | _ => none
+
+/-- Whether a page belongs to a group: the group's own page and everything under it. A group written with a plus, 4.4.32+, takes in every
+later page beside it too, so that the next one is in the group from the day it is made. -/
+def inGroup (group : String) (page : List Nat) : Bool :=
+  match (((group.takeWhile (· != '+')).toString).splitOn ".").mapM (·.toNat?) with
+  | some code => if group.endsWith "+" then
+      code.dropLast.isPrefixOf page && (match page[code.length - 1]? with | some n => code.getLast! ≤ n | none => false)
+    else code.isPrefixOf page
+  | none => false
+
+/-
+  Both sides. A piece that quantum theory and gravity are meant to share has to do a job for both, or the two halves of the
+  work drift apart. docs/shared-pieces.tsv names each piece with one proved quantum result and one proved relativity result.
+  This follows the proofs and fails unless each of the two really rests on the piece: a name in the table is never enough.
+
+  A side that nothing proved fills yet is written `-`, with what it would take, and passes only while the piece is on
+  tools/one_sided_known.txt. That list only shrinks: a piece whose two sides are filled has to come off.
+
+  No piece is left out quietly. docs/shared-pieces-files.tsv names the page groups where shared pieces are made, and says for
+  every Lean file in them whether it holds a piece, serves one side by design or is a link, which takes something from each side and isn't offered as a piece.
+  A file it doesn't mention fails the build. Whether a job is a real one is for the reviewer (docs/REVIEW.md): a step that a proof never uses counts as resting on the piece. See docs/BOTH-SIDES.md.
+  The theorems resting on each piece go to build/shared-pieces.tsv, which tools/both_sides_score.py reads.
+-/
+elab "#check_both_sides " roots:ident+ : command => do
+  let roots := roots.toList.map (·.getId)
+  let env ← getEnv
+  let isTheorem (n : String) : Bool := env.find? n.toName matches some (.thmInfo _)
+  let moduleOf (n : Name) : Option Name := (env.getModuleIdxFor? n).map fun i => env.header.moduleNames[i]!
+  let known := ((← IO.FS.readFile "tools/one_sided_known.txt").splitOn "\n").map (·.trimAscii.toString) |>.filter fun l => !l.isEmpty && !l.startsWith "#"
+  let mut wrong : Array String := #[]
+  let mut missing : Array String := #[]
+  let mut pieces : Array Name := #[]
+  let mut table : Array String := #[]
+  for row in ← tableRows "../docs/shared-pieces.tsv" do
+    let [piece, page, quantum, quantumJob, relativity, relativityJob] := row
+      | wrong := wrong.push s!"docs/shared-pieces.tsv: a row needs six cells: {row}"; continue
+    unless isTheorem piece do wrong := wrong.push s!"{piece} is no theorem of the libraries"; continue
+    if pieces.contains piece.toName then wrong := wrong.push s!"{piece} is listed twice"
+    pieces := pieces.push piece.toName
+    unless ((moduleOf piece.toName).bind pageCode).any fun code => ".".intercalate (code.map toString) == page do
+      wrong := wrong.push s!"{piece} isn't in the Lean file of page {page}"
+    let resting := restingOn env roots piece.toName
+    table := table ++ (resting.toArray.filter fun n => env.find? n matches some (.thmInfo _)).map fun n => s!"{piece}\t{(privateToUserName? n).getD n}"
+    let mut empty := false
+    for (side, result, job) in [("quantum", quantum, quantumJob), ("relativity", relativity, relativityJob)] do
+      if job.isEmpty then wrong := wrong.push s!"{piece}: say in plain words what its {side} side does, or what it would take"
+      if result == "-" then
+        empty := true
+        if known.contains piece then missing := missing.push s!"{piece} has no {side} side yet: {job}"
+        else wrong := wrong.push s!"{piece} serves one side only: its {side} side is missing"
+      else if !isTheorem result then wrong := wrong.push s!"{piece}: its {side} result {result} is no theorem of the libraries"
+      else if !resting.contains result.toName then wrong := wrong.push s!"{piece}: its {side} result {result} doesn't rest on it"
+    if quantum == relativity && quantum != "-" then wrong := wrong.push s!"{piece}: one result can't stand for both sides"
+    if !empty && known.contains piece then wrong := wrong.push s!"{piece} has both sides now, so take it off tools/one_sided_known.txt"
+  for piece in known do
+    unless pieces.contains piece.toName do wrong := wrong.push s!"{piece} is on tools/one_sided_known.txt and not in docs/shared-pieces.tsv"
+  -- every Lean file in the page groups says what it is
+  let files ← tableRows "../docs/shared-pieces-files.tsv"
+  for row in files do unless row.length == 3 do wrong := wrong.push s!"docs/shared-pieces-files.tsv: a row needs three cells: {row}"
+  let groups := files.filterMap fun | [code, "group", _] => some code | _ => none
+  let said := files.filterMap fun | [code, kind, why] => if kind == "group" then none else some (code, kind, why) | _ => none
+  let mut pages : Array String := #[]
+  for module in env.header.moduleNames do
+    unless roots.any (·.isPrefixOf module) do continue
+    let some code := pageCode module | continue
+    let page := ".".intercalate (code.map toString)
+    pages := pages.push page
+    if groups.any (inGroup · code) && !said.any (·.1 == page) then
+      wrong := wrong.push s!"{module} isn't in docs/shared-pieces-files.tsv: say whether it holds a shared piece, serves one side or links the two"
+  for (page, kind, why) in said do
+    unless pages.contains page do wrong := wrong.push s!"docs/shared-pieces-files.tsv: page {page} has no Lean file in the libraries"
+    unless ["piece", "quantum", "relativity", "link"].contains kind do wrong := wrong.push s!"docs/shared-pieces-files.tsv: page {page} is a {kind}, which is none of piece, quantum, relativity and link"
+    if why.isEmpty then wrong := wrong.push s!"docs/shared-pieces-files.tsv: say why page {page} is a {kind}"
+    let holds := pieces.any fun p => ((moduleOf p).bind pageCode).any fun code => ".".intercalate (code.map toString) == page
+    if kind == "piece" && !holds then wrong := wrong.push s!"docs/shared-pieces-files.tsv: page {page} holds a piece, and docs/shared-pieces.tsv has none from it"
+    if kind != "piece" && holds then wrong := wrong.push s!"docs/shared-pieces-files.tsv: page {page} is a {kind}, and docs/shared-pieces.tsv has a piece from it"
+  IO.FS.createDirAll "build"
+  IO.FS.writeFile "build/shared-pieces.tsv" (String.join ((table.qsort (· < ·)).toList.map (· ++ "\n")))
+  unless wrong.isEmpty do throwError m!"Both sides (docs/BOTH-SIDES.md):\n{"\n".intercalate (wrong.toList.map ("  " ++ ·))}"
+  let list := "\n".intercalate (missing.toList.map ("  MISS " ++ ·))
+  logInfo m!"Both sides: {pieces.size} shared pieces, {pieces.size - known.length} with a proved quantum result and a proved relativity result that rest on them.{if list.isEmpty then "" else "\n" ++ list}"
+
 /-
   Recipes read their core move. docs/move-labels.tsv sorts the moves into four lists, and a recipe names the core move
   it comes from. For each recipe this follows everything its Lean theorems use, directly or through the lemmas they

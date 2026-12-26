@@ -26,7 +26,7 @@ theorem lists.
 | a definition in the math library, `lean-library/FusedAlgebra/…/Lean_<code>__<Name>.lean` | `lean-library/FusedAlgebraTest/Lean_<code>__<Name>.lean`, the same file name |
 | a definition in the physics library, `lean-causal-composition/CausalComposition/…/Lean_<code>__<Name>.lean` | `lean-causal-composition/CausalCompositionTest/Lean_<code>__<Name>.lean`, the same file name |
 | a build check in `lean-library/LibraryChecks.lean` | `lean-library/FusedAlgebraTest/LibraryChecks.lean`, on small theorems made up for the test |
-| a whole check command, with the list of known cases it reads | the same folder, on a small library written to a temporary folder: `LibraryChecksRepeatedFacts.lean` is the pattern |
+| a whole check command, with the list of known cases it reads | the same folder, on a small library written to a temporary folder: `LibraryChecksRepeatedFacts.lean` is the pattern, and `SmallLibrary.lean` does the writing and compiling |
 | a tool, `tools/<name>.py` | `tools/tests/test_<name>.py` |
 | how a move is called | not here: its one example in `Lean_9_2_5__MoveExamples.lean` |
 | a number or a picture on a page | not here: the page's own check script ([CI-COVERAGE.md](CI-COVERAGE.md)) |
@@ -39,7 +39,18 @@ Every file in these folders is run, so there is no list to add it to.
 - **A new rule in a tool, or a changed one:** a test that breaks the rule and sees the tool catch it.
 - **A bug in either:** a test that fails before the fix and passes after it.
 
-A new theorem, a renamed theorem or a reworded page needs none.
+A renamed theorem or a reworded page needs none, and neither do most new theorems: Lean has already checked them. Give a
+theorem a worked example only when the example does one of these:
+
+- **it shows what the statement says in plain numbers.** Slopes multiply: on dial 2 the slopes of 3 and 4 are 7 and 9, and
+  the slope of 31 is 63.
+- **it shows that its hypotheses can be met.** A theorem whose hypotheses nothing satisfies is still proved and says nothing.
+  Use the theorem on actual values: `example : … := circK_rescale 6 2 3 1 2 (by decide)`.
+- **it shows why a hypothesis is there.** 5 divides every middle layer of the 5-cube, but 4 doesn't divide the 6 in the
+  middle of the 4-cube, so the lemma has to ask for a prime.
+
+Start with the theorems other proofs lean on most. A move has its one example already, in `Lean_9_2_5__MoveExamples.lean`,
+so don't write a second one here.
 
 ## How to write one
 
@@ -52,7 +63,9 @@ A new theorem, a renamed theorem or a reworded page needs none.
 
 - Work the value out by hand from the definition's plain words. A value copied from what Lean printed tests nothing.
 - Pick values that would come out differently if the definition were wrong. 2 and 2 can't tell adding from multiplying.
-- Try the edges: dial 0, dial 1, a negative dial, an empty list, and the wall, where 1 + k·a is 0.
+- Give each branch of the definition a value: every line of a `match`, every side of an `if`.
+- Try the edges that apply: dial 0, dial 1, a negative dial, the number 0, an empty list, a list of one, and the wall, where
+  1 + k·a is 0.
 - If order matters, test both orders.
 - Count with whole numbers, integers and the project's own fractions (`Moves.Fraction`): no real numbers, no choice.
 - No theorems about the mathematics in these files. A fact worth proving goes in the library, once.
@@ -73,6 +86,15 @@ python3 -m unittest discover -s tools/tests  # the tools; needs nothing but Pyth
 
 CI runs all three on every push and pull request. `python3 tools/precheck.py` runs the last, and the first two with `--lean`.
 
+To see which definitions have no test yet, after `lake test` in `lean-library`:
+
+```
+python3 tools/untested_definitions.py        # the foundation pages, by name; --all adds the rest of the math library
+```
+
+It covers every definition that hands back a value, and reads what Lean recorded when it compiled the tests, so there is no
+list to keep and a rename changes nothing. It is a report, not a gate: a gap doesn't fail.
+
 If a test shows that a definition or an axiom is wrong, don't change either to make it pass. Open an issue with the value you
 expected and the value you got.
 
@@ -80,6 +102,7 @@ expected and the value you got.
 
 Not tested yet, most fundamental first:
 
+- **The rest of the foundation pages,** a file at a time, until `tools/untested_definitions.py` lists none.
 - **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
 - **Numbers as shrinking brackets** (e, π, logs, areas): that a bracket holds the number its name says.
 - **The physics definitions:** only a few have tests so far, and it is where a

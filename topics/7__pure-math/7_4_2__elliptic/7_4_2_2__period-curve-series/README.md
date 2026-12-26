@@ -25,7 +25,7 @@ y² + xy = x³ + a₄·x + a₆,  a₄ = −5·s₃,  a₆ = −(5·s₃ + 7·s�
 
 where σ_k(n) adds the k-th powers of the divisors of n. Setting q = 0 leaves y² + xy = x³, the nodal cubic, whose
 chord-and-tangent rule is the circle operation itself
-([2.2.8](../../../2__shapes/2_2_8__shape-dependencies/README.md), `nodal_law_is_circ`). So the curve is the operation's
+([2.2.8](../../../2__shapes/2_2_8__shape-dependencies/README.md), `nodal_collinear` to `nodal_negation`). So the curve is the operation's
 own curve, bent by q.
 
 ## Why twelve divides 5d³ + 7d⁵

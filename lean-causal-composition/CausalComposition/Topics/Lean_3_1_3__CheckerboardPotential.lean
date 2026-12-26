@@ -25,7 +25,8 @@ theorem scalar_comm (v : Int) (t : TwoByTwoMatrix Int) : mul (scalar v) t = mul 
   exact ⟨Int.mul_comm _ _, Int.mul_comm _ _, Int.mul_comm _ _, Int.mul_comm _ _⟩
 
 /-- One tick with a potential: (1 + k v)(1 + k t) = 1 + k (v ∘ₖ t). The shared matrix's fact, read from the kicks to
-the composition, with the number v as the first matrix. -/
+the composition, with the number v as the first matrix. It stays because the page's sum over paths starts from this
+product of kicks. -/
 theorem tick_factor (k v : Int) (t : TwoByTwoMatrix Int) :
     mul (add one (smul k (scalar v))) (add one (smul k t)) =
     add one (smul k (TwoByTwoMatrix.circK k (scalar v) t)) :=

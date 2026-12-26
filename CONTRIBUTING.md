@@ -236,9 +236,14 @@ of, before it counts as a result.
    [docs/CHOICE-FREE.md](docs/CHOICE-FREE.md).
 7. **A labeled picture for each result.** Label the axes, the curves and the key points, so the result can be seen and
    not only read. Keep the script that makes the figure next to it.
-8. **A test for a new or changed definition or tool.** Proofs don't show that a definition says what we mean, or that a
+8. **Both sides, for a shared piece.** A result that quantum theory and gravity are both meant to stand on needs one proved quantum
+   result and one proved relativity result that rest on it, in [docs/shared-pieces.tsv](docs/shared-pieces.tsv). The build follows the
+   proofs and fails if a side is missing or a named result doesn't use the piece, so that the two halves of the theory can't drift
+   apart unnoticed. A new Lean file in the joint work also says what it is. [docs/BOTH-SIDES.md](docs/BOTH-SIDES.md) has the rule and
+   how a piece gets on the list.
+9. **A test for a new or changed definition or tool.** Proofs don't show that a definition says what we mean, or that a
    script works. [docs/TESTS.md](docs/TESTS.md) says where a test goes and when a change needs one.
-9. **Honest status.** Numeric checks are evidence, not proof; only the Lean library proves anything. Say which one a
+10. **Honest status.** Numeric checks are evidence, not proof; only the Lean library proves anything. Say which one a
    claim rests on, and never state more than the evidence shows.
 
 A pull request that is missing one of these can still be opened. Say what is missing and why.
