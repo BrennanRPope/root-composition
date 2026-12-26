@@ -2,9 +2,10 @@
   Tests of Lean_9_2_5_9_1_2__Recomposition: known steps and the start they leave open, and a walk's lengths and faces with its start kept
   beside them. How tests work here: docs/TESTS.md.
 -/
+import FusedAlgebraTest.SmallCurves
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1_2__Recomposition
 
-open CircleOp Moves.Layers Moves.Layers.LayerAggregates
+open CircleOp Moves Moves.Layers Moves.Layers.LayerAggregates Moves.Limits.BracketConstructiveReals SmallCurves
 
 /-! ## Known steps, on dial 2 -/
 
@@ -73,3 +74,16 @@ example : ¬ IsHeight 0 stepRight stepRight (fun x y => x * x * (y * y) + x) := 
 example : ClosesRoundEveryCell 0 stepRight stepUp := fun x y => by simp only [circK, stepRight, stepUp]; constructive_ring
 -- On dial 1 the same steps don't close round the first cell: 1 + 1 + 1·1 one way, and 2 + 0 the other.
 example : ¬ ClosesRoundEveryCell 1 stepRight stepUp := fun h => absurd (h 0 0) (by decide)
+
+/-! ## A curve with its start
+
+The part of t² from time 1/2 to time 1, which climbs from 1/4 to 1. -/
+
+/-- That part, its start kept. -/
+private def placedPart : PlacedAggregates (BracketConstructiveReal Fraction) Bool :=
+  (squareCurve.part (a' := 1 / 2) (b' := 1) (by decide) (by decide) (by decide)).placed
+
+example : placedPart.start true = BracketConstructiveReal.ofQ (1 / 4) := congrArg BracketConstructiveReal.ofQ (by decide)
+example : placedPart.start false = BracketConstructiveReal.ofQ (1 / 2) := congrArg BracketConstructiveReal.ofQ (by decide)
+example : placedPart.stop true = BracketConstructiveReal.ofQ 1 :=
+  (Curve.stop_placed _ true).trans (congrArg BracketConstructiveReal.ofQ (by decide))
