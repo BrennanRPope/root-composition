@@ -1,0 +1,7 @@
+{
+ "W1 only a rest moves the total": true,
+ "W2 a pull that isn't returned": true,
+ "W3 one shared value for each cluster": true,
+ "W4 a total of strands is a clock": true,
+ "W5 how often it is found isn't a clock": true
+}

@@ -14,7 +14,7 @@ Something happens here, and something happens far away. Nobody can tell which ca
 
 That is why a clock facing a coasting clock can carry a rest, and an arrow can't when it faces a far step that adds two pages, or a far mirror.
 
-**Are they really two halves?** Of the rule, yes: the far parts make one whole or they don't, there is no third case, and that alone settles whether a rest may stay. Clocks and arrows are one example of each, and other far steps could join either side. What isn't proved is that a clock and an arrow are one thing seen two ways. That is an open question ([below](#future-work)).
+**Are they really two halves?** Of the rule, yes: the far parts make one whole or they don't, there is no third case, and that alone settles whether a rest may stay. Clocks and arrows are one example of each, and other far steps could join either side. Whether a clock and an arrow are one thing seen two ways is another matter: [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md) finds that on a line they are, with two readings put in, and that a far look is what tells the two halves apart.
 
 ## 2.11 now, and as proposed
 
@@ -43,7 +43,7 @@ That is why a clock facing a coasting clock can carry a rest, and an arrow can't
 
 **Two readings hold up the arrows half, so what would it take to derive one?**
 - *The far step that adds* needn't be put in as such. **Half a clock's tick is enough:** if the far strand takes the mirror inside its cell ([3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md)), where some stays and some is passed on, and the same is written in either order, then the shares are fixed and no rest is left (`shares_without_rest_when_trades_with_far_mirror`).
-  **A whole tick alone looks like too little.** *This part is worked by hand and not proved here.* It is two mirrors, and with the growth divided out its parts seem to make one whole again, so a rest could stay. A far look would close that. *Picture:* a look wipes a page, and a rule that writes its rest on a wiped page would give the look away. Turning both into theorems is [future work](#future-work).
+  **A whole tick alone looks like too little.** *This part is worked by hand and not proved here.* It is two mirrors, and with the growth divided out its parts seem to make one whole again, so a rest could stay. A far look closes that: with it, no far step that adds up weighted pages leaves a rest, at least two of the weights not nought (proved on [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md)). *Picture:* a look wipes a page, and a rule that writes its rest on a wiped page would give the look away. That a strand's whole tick is such a far step is [future work](#future-work).
 - *The hidden order* is proved for the births of the growing log (4.4.38), and a log whose far-apart readings never show their order is built on [3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md). To take it off the list, the shared table of values would have to be shown to come from such a log. Then axiom 3a, that a step touches only its own place, would give it. **That is the most useful next piece: it would leave the readings half resting on axioms alone.**
 
 ## Does it serve both sides?
@@ -74,7 +74,7 @@ What is proved here is how the gap between clocks that pull on each other moves.
 
 The rest is where gravity would come in. On [4.4.36](../../../../4__gravity/4_4__time-study/4_4_36__content-in-the-tick/README.md), if the size of a place ticks by 2.11's form, content has one slot to enter by: the rest. And this page says where a rest can stay: where the far parts make one whole, as a coasting clock's do, and not in arrows facing a far step that adds two pages, or a far mirror. So to reach gravity it would take
 1. a proof that the size of a place ticks this way, which 4.4.36 assumes, and
-2. a link from arrows to that rest: how much content a strand carries, counted from its squares, entering the tick of the place's size. For that, the clocks of the world have to be tied to the clocks that make up a strand's arrow, for instance as their average.
+2. a link from arrows to that rest: how much content a strand carries, counted from its squares, entering the tick of the place's size. For that, the clocks of the world have to be tied to the clocks that make up a strand's arrow, for instance as their total ([3.3.3.4.26](../3_3_3_4_26__total-of-clocks/README.md)).
 
 Both are open. The second is where quantum theory and gravity would really meet.
 
@@ -121,8 +121,8 @@ Two weights have to count. With a single far page of weight −1, bent rules sli
 
 ## Future work
 
-- *A whole far tick, and a far look.* Prove that a far strand's whole tick, as a far step, has parts that make one whole, and that a far look then leaves no rest. The arrows half could then stand on a far strand that ticks and may be looked at, with no adding put in.
-- *Are a clock and an arrow one thing seen two ways?* Can an arrow be made from what clocks show, their values or the gaps between them, so that it keeps up through ticks and through looks? And what would have to be assumed?
+- *A whole far tick.* Prove that a far strand's whole tick is a far step whose parts make one whole. With the far look of [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md), which takes the rest away, the arrows half could then stand on a far strand that ticks and may be looked at, with no adding put in. That page has it for a far *gap* between clocks.
+- *A clock and an arrow as one thing* in more than one direction of space, and without the two readings that 3.3.3.4.25 puts in.
 - *The bound on how hard clocks pull,* drawn from the hidden order in place of the no-signal condition.
 
 ## Files

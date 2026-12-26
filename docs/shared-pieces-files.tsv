@@ -28,5 +28,7 @@ page	kind	why
 3.3.3.4.22	link	a clock's pull under averages over many runs: when the hidden order carries over to them
 3.3.3.4.23	link	the clock net's sine pull, seen on a strand's arrows
 3.3.3.4.24	piece	one result under a clock's pull and under steps that add
+3.3.3.4.25	piece	gaps of one table total nought round a ring: a look leaves an arrow no table gives, and a ring of clocks agrees or not
+3.3.3.4.26	relativity	what pulls between clocks never move: their total
 4.4.29.32.1.4	piece	the pull between clocks (core result 2.11) and the floor on its strength (axiom 3c)
 4.4.38	piece	one history, whatever the order of births

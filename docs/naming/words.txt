@@ -672,6 +672,7 @@ linear
 linearly
 lines
 link
+linked
 links
 list
 listed
@@ -919,6 +920,7 @@ product
 products
 profile
 property
+proportional
 prove
 pseudo
 pull
@@ -956,6 +958,7 @@ reads
 ready
 real
 reals
+recipe
 reciprocal
 record
 rectangle
@@ -1058,6 +1061,7 @@ shells
 shift
 shifted
 short
+shown
 shows
 shrinking
 shrinks
@@ -1230,6 +1234,7 @@ torque
 torsion
 torus
 total
+totals
 touches
 tower
 trace

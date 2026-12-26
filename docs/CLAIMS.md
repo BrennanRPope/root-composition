@@ -1170,14 +1170,14 @@ Grains that each carry their own new unit square keep their own number systems s
 
 ### C139 · theorem · unsure · bound
 
-With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero while an on-site pull can't, every connected cluster of grains keeps exactly one ghost, its common motion (proved for four grains, checked on rings of 4 to 14), so a pulled region turns only in its relative motions and a single meeting across a boundary merges two regions' ghosts into one.
+With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero while an on-site pull can't, every connected cluster of grains keeps exactly one ghost, its common motion (proved for four grains, and for any finite net in whole numbers), so a pulled region turns only in its relative motions and a single meeting across a boundary merges two regions' ghosts into one.
 
 - **Page:** [0.4.4.5.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/README.md) Pull by position: a number system whose knob varies from grain to grain (Dec 8, 2026) (write-up ready)
-- **Lean:** `PullByPosition.meet4_zero`, `PullByPosition.common_ghost`, `PullByPosition.onsite_zero_iff`, `PullByPosition.connected_only_common`, `PullByPosition.two_clusters`
+- **Lean:** `PullByPosition.meet4_zero`, `PullByPosition.common_ghost`, `PullByPosition.onsite_zero_iff`, `PullByPosition.connected_only_common`, `PullByPosition.two_clusters`, `TotalOfClocks.no_pull_if_and_only_if_linked_clocks_agree`
 - **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (a sharp edge: under the own-zero rule the dual part can't be removed by any pull, one dual direction per cluster; bounds stop at 2).
 - **Uses:** C121, C136
-- **Sources and notes:** Zero modes of a graph Laplacian are one per connected component (standard spectral graph theory; proved here for four grains, checked with exact ranks on 200 rings of 4 to 14). The near-ghost scaling with a weak meeting and the split of too-strong meetings are checked with floats only.
+- **Sources and notes:** Zero modes of a graph Laplacian are one per connected component (standard spectral graph theory; proved here for four grains over any ordered field and for every finite net in whole numbers, page 3.3.3.4.26; also checked with exact ranks on 200 rings of 4 to 14). The near-ghost scaling with a weak meeting and the split of too-strong meetings are checked with floats only.
 
 ### C140 · theorem · reframing
 
