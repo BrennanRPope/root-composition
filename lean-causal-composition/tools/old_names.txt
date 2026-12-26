@@ -867,9 +867,7 @@ GRBridges.boost_norm name
 GRBridges.brans_dicke name+variables
 GRBridges.bundle_area name
 GRBridges.e2_from_traces name
-GRBridges.flat_focusing name
 GRBridges.focusing_cross name
-GRBridges.focusing_split name
 GRBridges.forward_part_circ name
 GRBridges.front_eq_sand_scalar name
 GRBridges.isotropic_einstein name
@@ -1833,8 +1831,7 @@ QuantumAction.Move.ext' name+variables
 QuantumAction.Move.p name
 QuantumAction.Move.q name
 QuantumAction.Move.s name
-QuantumAction.boost_compose name+variables
-QuantumAction.boost_keeps_form name
+QuantumAction.boost_compose variables
 QuantumAction.galilean_compose name
 QuantumAction.k_is_a_slide name
 QuantumAction.mv name
@@ -1845,9 +1842,6 @@ QuantumAction.quad_loop name
 QuantumAction.regge2d_flip name
 QuantumAction.regge2d_sphere name+variables
 QuantumAction.regge2d_total name+variables
-QuantumAction.swap_costs_area name
-QuantumAction.swap_same_place name
-QuantumAction.triangle_loop name
 QuantumAction.triangle_loop_reversed name
 QuantumNoise.Pauli name
 QuantumNoise.Pauli.i name
@@ -1920,9 +1914,8 @@ Relativity.corner_tax name+variables
 Relativity.dop name
 Relativity.dop_back name+variables
 Relativity.dop_lift name+variables
-Relativity.dop_vel variables
 Relativity.dop_wall name
-Relativity.gap_to_light name+variables
+Relativity.gap_to_light variables
 Relativity.hyperbola name
 Relativity.hyperbola_cone name
 Relativity.kD name
@@ -1944,9 +1937,10 @@ Relativity.rung_zero_is_velocity name
 Relativity.squeeze_minus name
 Relativity.squeeze_plus name
 Relativity.squeeze_ratio name+variables
-Relativity.under_light name+variables
+Relativity.under_light variables
 Relativity.velC name
 Relativity.velC_units name+variables
+Relativity.velocity_addition_equal_composition variables
 RootCompositionCheck.LogRun.F name
 RootCompositionCheck.LogRun.r0 name
 RootCompositionCheck.LogRun.r1 name

@@ -20,7 +20,8 @@
        the pieces is bounded by the fold of their sizes (Moves.Fraction), the inequality behind
        Weierstrass's convergence test.
     6. Tate gluing (1 + a) ~ q(1 + a) respects the circle operation.
-  LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_2__ComplexAnalysis.lean; merged unchanged; no exact twins.
+  LIBRARY NOTE: facts that hold for the operation on every commutative ring (it commutes, groups, does nothing at 0 and
+  multiplies slopes) are kept in Lean_0_1__Base and are not repeated here for complex numbers.
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix

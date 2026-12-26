@@ -7,7 +7,7 @@
 Nov 26, 2026. The question: a deep dive into the concept of action, how to model it with these shapes (really the
 whole model), and whether that gives a clearer picture of what action really is. The page calls it **quantum action**
 and folds in quantum gravity: might action minimization yield a theory of quantum gravity? Checks: `checks.py` → `checks_output.txt`, **27/27 pass**
-(numpy, scipy, sympy, mpmath). Lean: `lean/Lean_3_4_2__QuantumAction.lean`, 18 theorems plus 2 ext lemmas, **compiled into the library as `Topics/Lean_3_4_2__QuantumAction` on Nov 26** (it was first written without a Lean toolchain at hand); every identity in it is checked by `lean_identities_check.py` (10/10). Pictures: `figures.py` → `figures/`.
+(numpy, scipy, sympy, mpmath). Lean: [Lean_3_4_2__QuantumAction.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_3_4_2__QuantumAction.lean), in the physics library; every identity in it is checked by `lean_identities_check.py` (10/10). Pictures: `figures.py` → `figures/`.
 
 Builds on and does not repeat: `quantum-to-classical/` (the action coordinate a = E(ks)/k with k = i/ħ, the path-sum dial),
 `why-i/` (Feynman's dial, Wick rotation, Maslov phase for the oscillator), `precession/` (turn = d × area),
@@ -254,7 +254,7 @@ Roberts 1999; Taylor and Woodward 2005; Lauscher and Reuter 2005. Citations are 
 
 - `checks.py` → `checks_output.txt` (27/27), `results.json`
 - `figures.py` → `figures/fig1` … `fig11`
-- `lean/Lean_3_4_2__QuantumAction.lean` (18 theorems + 2 ext lemmas, compiled into the library as `CausalComposition/Topics/Lean_3_4_2__QuantumAction.lean` on Nov 26; two proofs needed a closing `grind`)
+- [Lean_3_4_2__QuantumAction.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_3_4_2__QuantumAction.lean) (in the physics library)
 - `lean_identities_check.py` (sympy check of every Lean identity, 10/10)
 - `polish.py` → `polish_output.txt`
 - `cut-independence/` (DRAFT, Nov 26): follow-up to section 7. Cut-independence of 3D quantum gravity follows from the swap rule's q weight at a root of unity (11/11 checks; 14 Lean theorems compiled as `CausalComposition.Topics.Lean_3_4_2_1__CutIndependence`). Known mathematics; it closes the question and opens no new direction.

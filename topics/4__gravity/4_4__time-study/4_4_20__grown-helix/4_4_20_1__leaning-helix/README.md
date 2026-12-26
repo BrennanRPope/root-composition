@@ -142,7 +142,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
 
 5. **The wall is the lean's light speed** (section D, `Wall`). Take an element of the circle operation with lift
    s = 1 + d. Reading s as the Doppler factor squared, the speed is v = (s − 1)/(s + 1), and composing elements
-   multiplies lifts, which is velocity addition (`Relativity.dop_vel`, 4.1.1). Then:
+   multiplies lifts, which is velocity addition (`Relativity.velocity_addition_equal_composition`, 4.1.1). Then:
    - v = −1, light, exactly at the wall s = 0 (`light_iff_wall`); below light exactly when s > 0
      (`below_light_iff`); past light when s < 0 (`past_wall`).
    - The lean is hyperbolic: a² = (s + 1)²/(4s), b² = (s − 1)²/(4s), a² − b² = 1 (`lean_hyperbola`), with a = γ.

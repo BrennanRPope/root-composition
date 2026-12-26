@@ -25,7 +25,7 @@
      near the wall. `undo_flips`: the undo s ↦ 1/s turns v into −v, so the other light speed sits at s = ∞, which no
      element reaches. `forced_hyperbola`: a real lean that stretches one light-cone axis by s and shrinks the other
      by 1/s (as the operation multiplies lifts) keeps no circle, only the hyperbola P·M (s² ≠ 1).
-     Composition is velocity addition: Relativity.dop_vel.
+     Composition is velocity addition: Relativity.velocity_addition_equal_composition.
   E. `Spin`: a spinning particle that moves, with its spin axis at any angle. `boost_keeps`,
      `turn_keeps`: one form, t² − x² − y² − z², is kept by the hyperbolic lean (time with space) and by a circular
      turn (space with space): one minus sign holds both. `propeller_commutes`: a turn about the direction of motion

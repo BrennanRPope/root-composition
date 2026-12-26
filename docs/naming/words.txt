@@ -498,6 +498,7 @@ gear
 gears
 general
 generating
+generator
 gently
 genus
 geodetic
@@ -605,6 +606,7 @@ interpolation
 interval
 into
 invariant
+invariants
 inverse
 inversion
 inverted

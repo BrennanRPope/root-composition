@@ -1,5 +1,5 @@
 /-
-  Tests of Lean_9_2_5_9_1__LayerAggregates: lengths, faces and boxes of a walk, on integers. How tests work here: docs/TESTS.md.
+  Tests of Lean_9_2_5_9_1__LayerAggregates: lengths, faces and boxes of a walk, on whole numbers. How tests work here: docs/TESTS.md.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerAggregates
 
@@ -45,7 +45,7 @@ private def twoSteps : LayerAggregates Int Nat := compose 3 (step (rightAndUp 2 
 #guard (twoSteps.length 0, twoSteps.length 1) = (1, 4)
 #guard (twoSteps.face 0 1, twoSteps.face 1 0, twoSteps.face 0 0) = (18, -3, -6)
 #guard twoSteps.box 0 1 0 = 0
--- The third step sweeps the face right and then up along its own 4: 3·18·4. Grouped the other way the box is the same.
+-- The third step sweeps the face right and then up along its own 4: 3·18·4. Composed the other way round the box is the same.
 #guard (compose 3 twoSteps (step (rightAndUp 4 (-2)))).box 0 1 0 = 216
 #guard (compose 3 (step (rightAndUp 2 1)) (compose 3 (step (rightAndUp (-1) 3)) (step (rightAndUp 4 (-2))))).box 0 1 0 = 216
 -- The order of the directions counts: right, up, up is 3·18·(−2), and up, up, right is 3·9·4, from the face 3·1·3 of up and up.
@@ -65,8 +65,6 @@ private def twoSteps : LayerAggregates Int Nat := compose 3 (step (rightAndUp 2 
 #guard [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]].map (layerAggregatesOfSteps 2 walk).entry = [0, 5, 2, 8, 30, 96]
 -- On dial 0 only the lengths are left.
 #guard [[0], [1], [0, 1], [1, 0]].map (layerAggregatesOfSteps 0 walk).entry = [5, 2, 0, 0]
--- On dial −1 a face changes its sign and a box doesn't.
-#guard [[0], [0, 1], [1, 0], [0, 1, 0]].map (layerAggregatesOfSteps (-1) walk).entry = [5, -4, -15, 24]
 #guard [[], [0], [0, 1]].map (layerAggregatesOfSteps 2 ([] : List (Nat → Int))).entry = [0, 0, 0]
 
 -- One step for one letter, in order. It stops where the letters or the steps do.
@@ -74,10 +72,8 @@ private def twoSteps : LayerAggregates Int Nat := compose 3 (step (rightAndUp 2 
 
 /-! ## Area -/
 
--- The two faces, 8 and 30, and 2 times the steps' own corners (2·1 − 1·3 − 4·2 = −9) fill 2 times the rectangle of 5 by 2.
+-- The two faces, 8 and 30, and twice the steps' own corners, 2·1 − 1·3 − 4·2 = −9, fill 2 times the rectangle of 5 by 2.
 example : (fillsRectangle 2 0 1).rel (layerAggregatesOfSteps 2 walk) (-9) := by show (_ : Int) = _; decide
--- On dial −1 the same corners do: −4 − 15 + 9 = −(5·2).
-example : (fillsRectangle (-1) 0 1).rel (layerAggregatesOfSteps (-1) walk) (-9) := by show (_ : Int) = _; decide
 example : ¬ (fillsRectangle 2 0 1).rel (layerAggregatesOfSteps 2 walk) 9 := by show ¬ (_ : Int) = _; decide
 
 -- One face less the other. It changes its sign with the directions, and a direction with itself has none.

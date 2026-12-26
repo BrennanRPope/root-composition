@@ -516,13 +516,12 @@ CircleOp.JetFields.det2_step name
 CircleOp.JetFields.det9 name
 CircleOp.JetFields.det_diag_cube name
 CircleOp.JetFields.det_expand name+variables
-CircleOp.JetFields.det_one_add_smul variables
 CircleOp.JetFields.det_vorticity_strain name+variables
+CircleOp.JetFields.determinant_of_step_equal_cubic_in_step_size variables
 CircleOp.JetFields.diag3 name
 CircleOp.JetFields.diag_layers name
 CircleOp.JetFields.diff_leibniz name
 CircleOp.JetFields.dual_inverse name
-CircleOp.JetFields.dual_units_add name
 CircleOp.JetFields.e2_expand name+variables
 CircleOp.JetFields.e2_vorticity_strain name+variables
 CircleOp.JetFields.eps_sq name
@@ -538,10 +537,10 @@ CircleOp.JetFields.off_wall_inverse name+variables
 CircleOp.JetFields.quad name+variables
 CircleOp.JetFields.re2_frozen name
 CircleOp.JetFields.reStep variables
-CircleOp.JetFields.re_conserved name+variables
+CircleOp.JetFields.re_conserved variables
 CircleOp.JetFields.re_dQ name+variables
 CircleOp.JetFields.re_dR name+variables
-CircleOp.JetFields.re_traceless name+variables
+CircleOp.JetFields.re_traceless variables
 CircleOp.JetFields.shift_is_corner name
 CircleOp.JetFields.sym_e2_nonpos name
 CircleOp.JetFields.sym_e2_sumsq name
@@ -2064,7 +2063,7 @@ FunctionalAnalysis.neumann_miss_right name
 FunctionalAnalysis.nilpotent_pair name
 FunctionalAnalysis.nilpotent_pair_noncomm name
 FunctionalAnalysis.nilpotent_pair_sixth_root name
-FunctionalAnalysis.nilpotent_quasi_inverse name+variables
+FunctionalAnalysis.nilpotent_quasi_inverse variables
 FunctionalAnalysis.nsum name
 FunctionalAnalysis.opCirc name
 FunctionalAnalysis.op_assoc name
@@ -2077,7 +2076,7 @@ FunctionalAnalysis.perlis_iff name
 FunctionalAnalysis.qi_of_inverse name+variables
 FunctionalAnalysis.qi_reverse name+variables
 FunctionalAnalysis.qi_reverse_left name+variables
-FunctionalAnalysis.quasi_inverse_unique name+variables
+FunctionalAnalysis.quasi_inverse_unique variables
 FunctionalAnalysis.resolvent_identity name+variables
 FunctionalAnalysis.rpow name
 FunctionalAnalysis.square_zero_qi name+variables
@@ -2270,7 +2269,6 @@ GroupsLie.br_dilation_translation name
 GroupsLie.br_jacobi name
 GroupsLie.bracket_trace name
 GroupsLie.circle7_closed name
-GroupsLie.circle_counts name
 GroupsLie.deriv_numerator name
 GroupsLie.f11_cyclic name
 GroupsLie.f13_cyclic name
@@ -2556,7 +2554,6 @@ LandscapeMap.units_num name
 LandscapeMap.velocity_point name
 LeeYang.cayley_hamilton name
 LeeYang.colourings_on_wall name+variables
-LeeYang.cycle_chromatic name
 LeeYang.edge_gas name
 LeeYang.edge_gas_free name
 LeeYang.edge_gas_hardcore name
@@ -2571,7 +2568,6 @@ LeeYang.pentagon_count name
 LeeYang.pottsRing name
 LeeYang.pottsRing_lift name+variables
 LeeYang.ringT name
-LeeYang.ring_at_parity name
 LeeYang.ring_at_q2_even name
 LeeYang.ring_disc name
 LeeYang.ring_disc_free name
@@ -2629,8 +2625,8 @@ LinearAlgebraCirc.M3.circ_assoc variables
 LinearAlgebraCirc.M3.circ_zero variables
 LinearAlgebraCirc.M3.det name+variables
 LinearAlgebraCirc.M3.det_mul variables
-LinearAlgebraCirc.M3.det_one_add variables
-LinearAlgebraCirc.M3.det_one_add_smul variables
+LinearAlgebraCirc.M3.determinant_of_one_plus_matrix_equal_sum_of_invariants variables
+LinearAlgebraCirc.M3.determinant_of_one_plus_multiple_equal_cubic_in_scale variables
 LinearAlgebraCirc.M3.e2 name+variables
 LinearAlgebraCirc.M3.ext' name+variables
 LinearAlgebraCirc.M3.lift name+variables
@@ -5322,7 +5318,6 @@ OrderDial.mut_assoc_only_at_ends name
 OrderDial.mut_comm name
 OrderDial.mut_flexible name
 OrderDial.no_functor_half name+variables
-OrderDial.order_gap name
 OrderDial.over_idem name
 OrderDial.over_right_regular name
 OrderDial.pauli name

@@ -7,7 +7,7 @@
 Files
 - index.html: the page (self-contained; slide-rule ruler figure, landscape map, dial-as-dilation, finite clock).
 - checks.py → checks_output.txt: 59 of 59 checks pass (sympy, mpmath, numpy).
-- lean/Lean_7_1_3__GroupsLie.lean: 52 theorems, compiled clean (see lean/README.md).
+- [Lean_7_1_3__GroupsLie.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_1_3__GroupsLie.lean): the theorems, in the library ([lean/README.md](lean/README.md) lists its sections).
 
 Findings
 - Every landscape law F_{p,d} is a one-parameter group of Möbius maps: mob a = I + aX, X = [[p,1],[-d,0]],

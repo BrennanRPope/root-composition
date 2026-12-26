@@ -100,4 +100,4 @@ Nothing here is as promising as the solitons. Each piece matches known math: the
 
 ## Files
 
-The Lean files live in the project folder under math-theory/axioms/lean: MultAddRing, Independence, FusedPeano, Rederive and Check, with a README and a build script.
+The Lean files MultAddRing, FusedPeano, Rederive and Check are in [lean/](lean/README.md), with a build script. The counter-models are in the library: [Lean_0_1_1__Independence.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_0_1_1__Independence.lean).

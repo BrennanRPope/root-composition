@@ -396,3 +396,12 @@ math	ComplexAnalysis.Cx.ma	CircleOp.circ	Dec 26, 2026	the operation z ◯ w = z 
 math	ComplexAnalysis.Cx.mpowC	CircleOp.mpow	Dec 26, 2026	n copies of z under the operation, at complex numbers
 math	PiCircle.q4	CircleOp.ComplexNumber.quarterStep	Dec 26, 2026	the quarter step i − 1, whose slope is i
 math	EIPi.q	CircleOp.ComplexNumber.quarterStep	Dec 26, 2026	the quarter step i − 1, whose slope is i
+physics	Relativity.boost_mul	Relativity.product_of_boosts_equal_boost_up_to_scale	Dec 26, 2026	B(u)·B(v) = (1 + uv)·B(u ⊕ v), written out as a matrix
+physics	Relativity.dop_vel	Relativity.velocity_addition_equal_composition	Dec 26, 2026	d(u ⊕ v) = d(u) ◯ d(v), with d the squared light shift less 1
+math	CircleOp.JetFields.det_one_add_smul	CircleOp.JetFields.determinant_of_step_equal_cubic_in_step_size	Dec 26, 2026	det(I + h∇u) = 1 + h·P + h²·Q + h³·R
+math	CircleOp.TwoByTwoMatrix.determinant_one_add_smul	CircleOp.TwoByTwoMatrix.determinant_of_one_plus_multiple_equal_quadratic_in_scale	Dec 26, 2026	det(I + k·A) = 1 + k·tr A + k²·det A, for 2×2 matrices
+math	LinearAlgebraCirc.M3.det_one_add_smul	LinearAlgebraCirc.M3.determinant_of_one_plus_multiple_equal_cubic_in_scale	Dec 26, 2026	det(I + k·A) = 1 + k·e₁ + k²·e₂ + k³·e₃, for 3×3 matrices
+math	LinearAlgebraCirc.M3.det_one_add	LinearAlgebraCirc.M3.determinant_of_one_plus_matrix_equal_sum_of_invariants	Dec 26, 2026	det(I + A) = 1 + e₁ + e₂ + e₃, for 3×3 matrices
+math	CircleOp.TwoByTwoMatrix.rationalRotation_eq	CircleOp.TwoByTwoMatrix.rational_rotation_entries_equal_half_angle_fractions	Dec 26, 2026	the entries (1 − s²)/(1 + s²) and ±2s/(1 + s²)
+math	CircleOp.TwoByTwoMatrix.rationalRotation.mul_self_add_mul_self_eq_one	CircleOp.TwoByTwoMatrix.rational_rotation_on_unit_circle	Dec 26, 2026	the squares of the rotation's cosine and sine add to 1
+math	GroupsLie.gen_sq	GroupsLie.square_of_generator_equal_combination_of_generator_and_one	Dec 26, 2026	X² = p·X − q·I for the generator X
