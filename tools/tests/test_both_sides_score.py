@@ -23,16 +23,29 @@ OVERLAP = '  o "O1" [.gravity, .quantum] "both"\n'
 class BothSidesScore(SmallRepo):
     TOOLS = ("both_sides_score.py",)
 
-    def score(self, resting, sheet=SHEET):
-        """The row of the piece `Shared.piece`, when these theorems rest on it."""
+    def run_score(self, resting, sheet=SHEET, targets=TARGETS, overlap=OVERLAP):
+        """What the tool says, and whether it ends well, when these theorems rest on the piece `Shared.piece`."""
         self.write("docs/shared-pieces.tsv", "# a note\npiece\tpage\nShared.piece\t1.1\n")
         self.write("lean-causal-composition/build/shared-pieces.tsv", "".join(f"Shared.piece\t{t}\n" for t in resting))
         self.write("lean-causal-composition/RootCompositionRealityCheck.lean", sheet)
-        self.write("rc/RealityCheck/Targets.lean", TARGETS)
-        self.write("rc/RealityCheck/Overlap.lean", OVERLAP)
-        code, said = self.run_tool("both_sides_score.py", "--reality-check", "rc")
+        self.write("rc/RealityCheck/Targets.lean", targets)
+        self.write("rc/RealityCheck/Overlap.lean", overlap)
+        return self.run_tool("both_sides_score.py", "--reality-check", "rc")
+
+    def score(self, resting, sheet=SHEET):
+        """The row of the piece `Shared.piece`, when these theorems rest on it."""
+        code, said = self.run_score(resting, sheet)
         self.assertEqual(code, 0, said)
-        return said.strip().splitlines()[-1]
+        return next(line for line in said.splitlines() if "`Shared.piece`" in line)
+
+    def test_it_says_how_much_it_read(self):
+        self.assertIn("Read: 4 targets and 3 answers, 2 of them with proofs.", self.run_score([])[1])
+
+    def test_lists_it_cannot_read_are_no_empty_score(self):
+        for unread in ({"targets": "", "overlap": ""}, {"sheet": SHEET.replace("proofs :=", "shown by")}):
+            code, said = self.run_score(["Waves.add"], **unread)
+            self.assertNotEqual(code, 0, said)
+            self.assertIn("there is no score", said)
 
     def test_no_answer_rests_on_it(self):
         self.assertEqual(self.score(["Elsewhere.fact"]), "| `Shared.piece` | none | none | not yet |")

@@ -28,12 +28,13 @@ The table is [shared-pieces.tsv](shared-pieces.tsv): the piece, its page, one re
 2. **A named result doesn't rest on the piece.** The check follows what the result's statement and proof use, and what those use, all the
    way down. A name in the table or a mention in a comment counts for nothing. The piece doesn't rest on itself, and one result can't stand for both sides.
 3. **A Lean file of the joint work isn't accounted for.** [shared-pieces-files.tsv](shared-pieces-files.tsv) names the page groups where shared
-   pieces are made and says for each Lean file in them what it is: a **piece**, one side by design (**quantum** or **relativity**), or a **link**, a
-   theorem that takes something from each side and that nothing else is meant to rest on. A new file fails until it has a line.
+   pieces are made and says for each Lean file in them what it is: a **piece**, one side by design (**quantum** or **relativity**), or a **link**,
+   which takes something from each side and isn't offered as a piece, though later files may build on it. A new file fails until it has a line.
 
 **Known misses.** Some pieces had a side missing on the day the check began. They are on
 [one_sided_known.txt](../lean-causal-composition/tools/one_sided_known.txt), the table says what each would take, and the build reports them as
-a MISS without failing. The list only shrinks: once both sides are filled, the build fails until the name comes off. New pieces never go on it.
+a MISS without failing. The list only shrinks: once both sides are filled, the build fails until the name comes off.
+That no new piece goes on it is a rule the build can't check, nor can it see a filled side of a listed piece being emptied again: the reviewer holds both.
 
 ## How a piece gets on the list
 
@@ -48,7 +49,10 @@ a MISS without failing. The list only shrinks: once both sides are filled, the b
 
 It sees that a result rests on a piece. It can't see whether the result is a real job. The reviewer judges that ([REVIEW.md](REVIEW.md)): would the
 result say less without the piece, and is it about the side it is listed under? Nor does it know a file outside the page groups, or a Lean file under
-`topics/` that isn't in the libraries. And a result can rest on a piece through a helper that could easily do without it.
+`topics/` that isn't in the libraries.
+
+**A step that is never used counts too.** An idle line in a proof, or a condition that the result doesn't need, is enough to pass, and so is a helper
+that could easily do without the piece. So a pass says that the proof mentions the piece, not that it needs it.
 
 ## The score beside it: Reality Check
 
@@ -66,7 +70,7 @@ git clone --depth 1 https://github.com/BrennanRPope/reality-check /tmp/reality-c
 python3 tools/both_sides_score.py --reality-check /tmp/reality-check
 ```
 
-The tests run the whole check on a small made-up library: a side missing, a named result that only looks as if it used the piece, a file left out, and a
+The tests run the whole check on a small made-up library: a side missing, a badly written row, an idle step that passes, a named result that only looks as if it used the piece, a file left out, and a
 piece that should have come off the list of known misses.
 
 ## Known vs new

@@ -14,7 +14,8 @@ tagged .quantum, relativity targets those tagged .motion or .gravity. On each si
     started   it helps with a target whose answer isn't met yet
     none      no answer rests on it
 
-The higher mark is `met` on both sides. An empty score is an honest one, so this always ends well when its inputs can be read.
+The higher mark is `met` on both sides. An empty score is an honest one, so this ends well whenever its inputs can be read. It fails
+when it finds no targets or no answers with proofs, so that a list it can't read isn't taken for an empty score.
 """
 import argparse
 import os
@@ -89,8 +90,11 @@ def main():
     for name in ("Targets.lean", "Overlap.lean"):
         with open(os.path.join(where, "RealityCheck", name), encoding="utf-8") as f:
             tagged.update(tags(f.read()))
+    if not (tagged and any(named.values())):
+        sys.exit(f"read {len(tagged)} targets and {len(named)} answers, {sum(map(bool, named.values()))} with proofs: the lists are written in a way this doesn't know, so there is no score")
     print("Reality Check targets that each shared piece helps to meet. A score that may stay empty; it blocks nothing.\n")
     print(show(score(pieces, resting, named, met, tagged)))
+    print(f"\nRead: {len(tagged)} targets and {len(named)} answers, {sum(map(bool, named.values()))} of them with proofs.")
 
 
 if __name__ == "__main__":

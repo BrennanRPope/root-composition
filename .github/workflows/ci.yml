@@ -41,6 +41,7 @@ jobs:
 
       - name: Which Reality Check targets each shared piece helps to meet (a score, never fails; docs/BOTH-SIDES.md)
         continue-on-error: true
+        timeout-minutes: 2
         run: |
           git clone --quiet --depth 1 https://github.com/BrennanRPope/reality-check "$RUNNER_TEMP/reality-check"
           python3 tools/both_sides_score.py --reality-check "$RUNNER_TEMP/reality-check" | tee -a "$GITHUB_STEP_SUMMARY"
