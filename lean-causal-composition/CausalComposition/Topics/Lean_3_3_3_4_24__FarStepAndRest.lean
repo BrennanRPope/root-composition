@@ -194,7 +194,7 @@ theorem order_hidden_if_and_only_if_shares [Entries ι] [DecidableEq ι] {ρ : T
     simp only [none, Int.zero_add, Int.sub_zero]; exact line w j
 
 /-- A table of fixed shares that keeps the sum of the squares, up to one scale q, has columns that stand at right angles and are equally long: Mᵀ·M = q·1. Shape: the unit arrows go to arrows square to each other, all of one length. -/
-theorem transpose_times_eq_scaled_still_of_squares_kept [Entries ι] [DecidableEq ι] [Entries κ] {f : (ι → Int) → κ → Int} (line : ∀ w j, f w j = total fun i => f (unit i) j * w i) {q : Int} (squares : ∀ w, (total fun j => f w j * f w j) = q * total fun i => w i * w i) :
+theorem transpose_times_eq_scaled_still_of_squares [Entries ι] [DecidableEq ι] [Entries κ] {f : (ι → Int) → κ → Int} (line : ∀ w j, f w j = total fun i => f (unit i) j * w i) {q : Int} (squares : ∀ w, (total fun j => f w j * f w j) = q * total fun i => w i * w i) :
     times (transpose fun (j : κ) (i : ι) => f (unit i) j) (fun j i => f (unit i) j) = scaled q still := by
   refine funext fun a => funext fun c => ?_
   have adds (j : κ) : f (fun i => unit a i + unit c i) j = f (unit a) j + f (unit c) j := by
@@ -218,7 +218,7 @@ theorem step_is_table_of_even_columns_when_order_hidden_and_squares_kept [Entrie
     (∀ w j, f w j = total fun i => M j i * w i) ∧ times (transpose M) M = scaled q still := by
   intro M
   have line := (order_hidden_if_and_only_if_shares here_not_before_there there_not_before_here reading_shows_size f).1 hidden
-  exact ⟨line, transpose_times_eq_scaled_still_of_squares_kept line squares⟩
+  exact ⟨line, transpose_times_eq_scaled_still_of_squares line squares⟩
 
 /-- **The step of 3.3.3.4.20 hides its order.** Plain words: the step of a strand's arrow made by two mirrors, in any number of directions, can be taken before or after a far adding step, and no size shows which. -/
 theorem mirrors_hide_order {ρ : Type} (before : Step → Step → Prop) (r : Int → ρ) (c : Int) (s : Nat → Int) (o : Nat → Row C) (n : Nat) :
@@ -263,7 +263,7 @@ theorem step_is_table_of_even_columns_when_order_hidden_from_far_mirror_and_squa
   intro M
   have line : ∀ w j, f w j = total fun i => f (unit i) j * w i := fun w j =>
     shares_without_rest_when_order_hidden_from_far_mirror stays passes (f := fun w => f w j) (fun T p => (hidden T p j).trans (by obtain ⟨_ | _, _⟩ := p <;> rfl)) w
-  exact ⟨line, transpose_times_eq_scaled_still_of_squares_kept line squares⟩
+  exact ⟨line, transpose_times_eq_scaled_still_of_squares line squares⟩
 
 /-! ## 5. The two zeros -/
 
