@@ -107,12 +107,15 @@ python3 tools/wrong_versions.py 0_7__SlopeIntercept lawMap   # --physics for the
 ```
 
 It makes wrong versions of each definition, one slip each: a sign, number or name taken for another, one side of an "and" or a
-line left out, a minus lost, two things turned round, a name held at 0 or 1. It tries the definition's examples on every one, and prints those that no
-example catches. Read them one by one. Some are the same function written another way, or change a line that no input reaches.
-The others are gaps: add an example that tells them apart.
+line left out, a minus lost, two things turned round, a name held at 0 or 1. It tries the definition's examples on every one,
+and prints those that no example catches. Read them one by one. Some are the same function written another way, or change a line
+that no input reaches. The others are gaps: add an example that tells them apart.
 
 Run it by hand, on the files a change touches. It takes seconds for most files, and minutes for a search that calls itself.
-It is a report, not a check, and nothing depends on it. It only knows the slips it makes, so think up a few of your own as well,
+It is a report, not a check, and nothing depends on it. It only knows the slips it makes, so think up a few of your own as well.
+
+A count of 0 not caught only ever comes from a run that Lean finished. The script stops and says why when Lean can't run the
+examples on the definition as it stands, as before `lake test`. It counts apart the wrong versions that never came to an end,
 and it says so when a definition can't be copied and needs looking at by hand.
 
 If a test shows that a definition or an axiom is wrong, don't change either to make it pass. Open an issue with the value you
@@ -124,6 +127,9 @@ Not tested yet, most fundamental first:
 
 - **The rest of the math library,** a file at a time, starting with the files most others build on.
   `python3 tools/untested_definitions.py --all` counts them by file.
+- **The other files of the proof moves:** on page 9.2.5.1 `Animate`, `Curves`, `InvariantDerivative`, `LevelSets` and
+  `ViewAsMirror`; on page 9.2.5 `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`; on page
+  9.2.5.4.53 `BracketConstructiveReals` and `NotNegative`.
 - **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
 - **Numbers as shrinking brackets** (e, π, logs, areas): that a bracket holds the number its name says.
 - **The physics definitions:** only a few have tests so far, and it is where a

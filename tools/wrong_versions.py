@@ -10,7 +10,8 @@ For each definition it makes wrong versions from the definition's own text, one 
 taken for another, two things turned round, one side of an "and" left out, a minus lost, a function not applied, a line or an
 answer left out. It copies the examples that use the definition, once for each wrong version, and prints those that no example
 catches. Read them one by one: some are the same function written another way, or change a line that no input reaches. The
-others are gaps, and each needs an example. It reports and never fails, and no check depends on it.
+others are gaps, and each needs an example. No check depends on it. It fails only when it can't do its work: when Lean isn't
+there or stops early on a definition as it stands, which mostly means that `lake test` hasn't been run.
 
 What it can't tell:
 - a slip it doesn't make. A review by someone who thinks up their own is still worth having.
@@ -18,7 +19,8 @@ What it can't tell:
   those examples are left out, and the report says how many were left.
 - a proof inside a definition is left out of the copies where Lean allows it, since a wrong version would only break the proof.
 
-A definition whose wrong versions run on for ever takes long: each run of Lean is stopped after SECONDS and split in two.
+A wrong version that runs on for ever takes long: each run of Lean is stopped after SECONDS and split in two. Those that never
+came to an end, or that took Lean down, are counted apart and named, since no example had its say on them.
 """
 import glob
 import os
@@ -269,12 +271,16 @@ class Examples:
         return out
 
 
+class LeanStoppedEarly(Exception):
+    """Lean didn't get through a definition as it stands, so nothing can be said about its wrong versions."""
+
+
 class Lean:
-    """Runs copies through Lean. Verdicts: "holds" (no example catches it), "caught", "not Lean", and for the unchanged
-    definition the examples that can't use a copy."""
+    """Runs copies through Lean. Verdicts: "holds" (no example catches it), "caught", "not Lean", "stopped" (Lean never came
+    to the end), and for the unchanged definition the examples that can't use a copy."""
 
     def __init__(self, examples, side):
-        self.examples, self.folder = examples, lean_packages.folder(side)
+        self.examples, self.folder, self.why_stopped = examples, lean_packages.folder(side), ""
 
     def errors(self, text):
         """{line: message}, or None when Lean was stopped or crashed before the end."""
@@ -288,9 +294,14 @@ class Lean:
                                      cwd=self.folder, timeout=SECONDS,
                                      env=dict(os.environ, LEAN_PATH=lean_packages.lean_path()))
             except subprocess.TimeoutExpired:
+                self.why_stopped = f"it ran for more than {SECONDS} seconds"
+                return None
+            except FileNotFoundError:
+                self.why_stopped = "there is no `lean` on the PATH"
                 return None
         output = run.stdout + run.stderr
         if run.returncode not in (0, 1) or end not in output:
+            self.why_stopped = next(iter(output.replace(path + ":", "").splitlines()), f"it ended with code {run.returncode}")
             return None
         found = {}
         for m in re.finditer(r"Copies\.lean:(\d+):\d+: error(?:\([^)]*\))?: ?([^\n]*)", output):
@@ -318,7 +329,7 @@ class Lean:
         if errors is None:                  # one of them never ends or takes Lean down: find it by halves
             numbers = list(bodies)
             if len(numbers) == 1:
-                return {numbers[0]: ("caught", [])}
+                return {numbers[0]: ("stopped", [])}
             half, out = len(numbers) // 2, {}
             for some in (numbers[:half], numbers[half:]):
                 out.update(self.verdicts({number: bodies[number] for number in some}, left_out))
@@ -358,6 +369,9 @@ def report(definition, test, side):
     if not examples:
         return [f"{title}: no example names it"]
     verdict, detail = lean.verdicts({0: definition.body})[0]
+    if verdict == "stopped":
+        raise LeanStoppedEarly(f"Lean couldn't run the examples of {title} as it stands, so nothing was tried: "
+                               f"{lean.why_stopped}\nRun `lake test` in the package's folder first (docs/TESTS.md).")
     if verdict == "not Lean" and detail and isinstance(detail[0], str):
         return [f"{title}: can't be copied, so look at it by hand ({detail[0]})"]
     left_out = set(detail) if verdict in ("caught", "not Lean") else set()
@@ -370,10 +384,13 @@ def report(definition, test, side):
         verdicts.update(lean.verdicts({k + 1: body for k, (_, body) in enumerate(wrong) if k % parts == part}, left_out))
     tried = [k for k, (verdict, _) in verdicts.items() if verdict != "not Lean"]
     through = sorted(k for k, (verdict, _) in verdicts.items() if verdict == "holds")
+    stopped = sorted(k for k, (verdict, _) in verdicts.items() if verdict == "stopped")
     if not tried:
         return [f"{title}: no wrong version of it could be made, so look at it by hand"]
     used = f"{len(examples) - len(left_out)} of its {len(examples)} examples" if left_out else f"{len(examples)} examples"
-    return [f"{title}: {used}, {len(tried)} wrong versions, {len(through)} not caught"] + [f"    {wrong[k - 1][0]}" for k in through]
+    never_ended = f", {len(stopped)} never came to an end" if stopped else ""
+    return ([f"{title}: {used}, {len(tried)} wrong versions, {len(through)} not caught{never_ended}"]
+            + [f"    {wrong[k - 1][0]}" for k in through] + [f"    never came to an end: {wrong[k - 1][0]}" for k in stopped])
 
 
 def main(arguments):
@@ -388,11 +405,18 @@ def main(arguments):
         sys.exit(f"{file_name} needs a file in the {side} library and a test file of the same name.")
     with open(sources[0], encoding="utf-8") as h:
         wanted = [d for d in definitions(h.read()) if len(arguments) == 1 or d.name in arguments[1:]]
+    missing = set(arguments[1:]) - {d.name for d in wanted}
+    if missing:
+        sys.exit(f"{file_name} has no definition with the name {', '.join(sorted(missing))}.")
     with open(test, encoding="utf-8") as h:
         test = h.read()
     with ThreadPoolExecutor(TOGETHER) as pool:
-        for lines in pool.map(lambda definition: report(definition, test, side), wanted):
-            print("\n".join(lines), flush=True)
+        try:
+            for lines in pool.map(lambda definition: report(definition, test, side), wanted):
+                print("\n".join(lines), flush=True)
+        except LeanStoppedEarly as stopped:
+            pool.shutdown(cancel_futures=True)
+            sys.exit(str(stopped))
 
 
 if __name__ == "__main__":

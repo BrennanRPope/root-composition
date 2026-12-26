@@ -1,8 +1,10 @@
 """Tests of tools/wrong_versions.py, without Lean: small definitions, and a stand-in for Lean's answers. How tests work here:
 docs/TESTS.md."""
 import os
+import subprocess
 import sys
 import unittest
+import unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import wrong_versions as wv
@@ -224,8 +226,45 @@ class ReadingLeansAnswers(unittest.TestCase):
         self.assertEqual(self.runs, [4])
 
     def test_one_that_never_ends_doesnt_hide_the_others(self):
-        self.assertEqual(self.verdicts("same", "wrong", "forever", "same"), ["holds", "caught", "caught", "holds"])
+        self.assertEqual(self.verdicts("same", "wrong", "forever", "same"), ["holds", "caught", "stopped", "holds"])
         self.assertEqual(self.runs, [4, 2, 2, 1, 1])
+
+
+class WhenLeanStopsEarly(unittest.TestCase):
+    """A run that never happened must not read as a run in which everything was caught."""
+
+    def setUp(self):
+        self.definition = wv.Definition("f", "", "", " (a b : Nat) : Nat ", ":= a + b", [("", [])], 1)
+        patcher = unittest.mock.patch.object(wv.subprocess, "run", lambda *_, **__: self.answer)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def report(self):
+        return wv.report(self.definition, "import A\n#guard f 2 3 = 5\n", "math")
+
+    def test_a_library_that_isnt_built(self):
+        self.answer = subprocess.CompletedProcess([], 1, "Copies.lean:1:0: error: object file 'A.olean' does not exist\n", "")
+        with self.assertRaisesRegex(wv.LeanStoppedEarly, "A.olean' does not exist"):
+            self.report()
+
+    def test_lean_that_goes_down_without_a_word(self):
+        self.answer = subprocess.CompletedProcess([], 134, "", "")
+        with self.assertRaisesRegex(wv.LeanStoppedEarly, "code 134"):
+            self.report()
+
+    def test_no_lean_at_all(self):
+        with unittest.mock.patch.object(wv.subprocess, "run", side_effect=FileNotFoundError):
+            with self.assertRaisesRegex(wv.LeanStoppedEarly, "no `lean`"):
+                self.report()
+
+    def test_lean_that_never_ends(self):
+        with unittest.mock.patch.object(wv.subprocess, "run", side_effect=subprocess.TimeoutExpired("lean", 1)):
+            with self.assertRaisesRegex(wv.LeanStoppedEarly, "more than"):
+                self.report()
+
+    def test_a_run_that_came_to_its_end(self):
+        self.answer = subprocess.CompletedProcess([], 0, "that was the last line\n", "")
+        self.assertRegex(self.report()[0], r"^f \(line 1\): 1 examples, \d+ wrong versions, \d+ not caught$")
 
 
 if __name__ == "__main__":
