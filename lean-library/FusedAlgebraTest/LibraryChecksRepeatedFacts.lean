@@ -13,7 +13,7 @@ namespace RepeatedFactsCommand
 abbrev Library := List (String × String)
 
 /-- Compile the library, run `check` on it with `known` as the list of known repeats, and say whether it passed and what it said. -/
-def checking (library : Library) (known : List String) (check : String) : IO (Bool × String) :=
+def runCheck (library : Library) (known : List String) (check : String) : IO (Bool × String) :=
   IO.FS.withTempDir fun dir => do
     let path := (← (← searchPathRef.get).mapM fun p => IO.FS.realPath p) ++ [dir / "build"]
     let lean (args : Array String) : IO IO.Process.Output := do
@@ -35,39 +35,39 @@ def checking (library : Library) (known : List String) (check : String) : IO (Bo
 /-- Fail the build unless the check passes, or fails, as it should, and says each of these things and none of those. -/
 def expect (library : Library) (known : List String := []) (check := "#check_no_repeated_facts Small")
     (passes : Bool) (says : List String := []) (neverSays : List String := []) : IO Unit := do
-  let (passed, said) ← checking library known check
+  let (passed, said) ← runCheck library known check
   let has (part : String) : Bool := (said.splitOn part).length > 1
   unless passed == passes && says.all has && !neverSays.any has do
     throw <| .userError s!"expected the check to {if passes then "pass" else "fail"}; it said:\n{said}"
 
 def original := "theorem one_way (a b : Nat) : a + b = b + a := Nat.add_comm a b\n"
-def again := "theorem another_way (x y : Nat) : x + y = y + x := Nat.add_comm x y\n"
+def repeatOfOriginal := "theorem another_way (x y : Nat) : x + y = y + x := Nat.add_comm x y\n"
 def different := "theorem times (a b : Nat) : a * b = b * a := Nat.mul_comm a b\n"
 
 -- Nothing repeated: it passes.
 #eval expect [("Small.A", original ++ different)] (passes := true) (says := ["no new one (0 older"])
 
 -- A new repeat fails, and it names the later one, the earlier one and the file that has the earlier one.
-#eval expect [("Small.A", original ++ again)] (passes := false) (says := ["another_way repeats one_way (Small.A)"])
-#eval expect [("Small.A", again ++ original)] (passes := false) (says := ["one_way repeats another_way (Small.A)"])
+#eval expect [("Small.A", original ++ repeatOfOriginal)] (passes := false) (says := ["another_way repeats one_way (Small.A)"])
+#eval expect [("Small.A", repeatOfOriginal ++ original)] (passes := false) (says := ["one_way repeats another_way (Small.A)"])
 
 -- The same one passes once the list has it, and a second repeat still fails, on its own.
-#eval expect [("Small.A", original ++ again)] (known := ["another_way"]) (passes := true) (says := ["no new one (1 older"])
-#eval expect [("Small.A", original ++ again ++ "theorem third (a b : Nat) : a + b = b + a := one_way a b\n")]
+#eval expect [("Small.A", original ++ repeatOfOriginal)] (known := ["another_way"]) (passes := true) (says := ["no new one (1 older"])
+#eval expect [("Small.A", original ++ repeatOfOriginal ++ "theorem third (a b : Nat) : a + b = b + a := one_way a b\n")]
   (known := ["another_way"]) (passes := false) (says := ["1 theorems say", "third repeats one_way"]) (neverSays := ["another_way repeats"])
 
 -- A name on the list that no longer repeats anything has to come off, so the list only shrinks.
 #eval expect [("Small.A", original ++ different)] (known := ["times"]) (passes := false) (says := ["take them off", "times"])
 
 -- Across files the imported one is the earlier one, whatever the files are called.
-#eval expect [("Small.Z", original), ("Small.A", "import Small.Z\n" ++ again)] (passes := false)
+#eval expect [("Small.Z", original), ("Small.A", "import Small.Z\n" ++ repeatOfOriginal)] (passes := false)
   (says := ["another_way repeats one_way (Small.Z)"])
 
 -- Two files that don't import each other go by the file's name, here against the order they load in: Small.B loads first.
-#eval expect [("Small.A", original), ("Small.B", again)] (passes := false) (says := ["another_way repeats one_way (Small.A)"])
+#eval expect [("Small.A", original), ("Small.B", repeatOfOriginal)] (passes := false) (says := ["another_way repeats one_way (Small.A)"])
 
 -- The library built on top is the one that repeats, also where no import joins the two files. Only its own theorems are reported.
-#eval expect [("Small.B", original ++ "theorem third (a b : Nat) : a + b = b + a := one_way a b\n"), ("Above.A", again)]
+#eval expect [("Small.B", original ++ "theorem third (a b : Nat) : a + b = b + a := one_way a b\n"), ("Above.A", repeatOfOriginal)]
   (check := "#check_no_repeated_facts Above Small") (passes := false) (says := ["1 theorems say", "another_way repeats one_way (Small.B)"])
   (neverSays := ["third repeats"])
 
