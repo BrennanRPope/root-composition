@@ -1,10 +1,13 @@
 /-
   Tests of Lean_9_2_5__ConstructiveRing: the arithmetic behind the ring provers. Each prover reads both sides of an
   equation into sums of products and checks that they cancel. Tested here are the sums and products with a minus, without one,
-  and with the order of the factors kept, and the lists behind `constructive_ac`. How tests work here: docs/TESTS.md.
+  and with the order of the factors kept; the lists behind `constructive_ac`; the search for a contradiction between
+  comparisons, behind `constructive_linarith`; and the division behind `constructive_field`. How tests work here:
+  docs/TESTS.md.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 open Moves.ConstructiveRing
 
@@ -344,3 +347,388 @@ end Matrices
 #guard ¬ acSameBag [] [1]
 #guard ¬ acSameBag [1] []
 #guard acSameBag [] []
+
+/-! ## Comparisons of whole numbers: `constructive_linarith`
+
+A linear form is a list of coefficients, one for each letter, and a constant: 2x − 3y + 5 is ⟨#[2, -3], 5⟩. A fact says that
+its form is at least 0. -/
+
+/-- A linear form as its coefficients and its constant, so that two can be compared. -/
+private def formAsPair (f : LinForm) : List Int × Int := (f.coeffs.toList, f.const)
+
+-- A letter past the end has coefficient 0.
+#guard (LinForm.mk #[2, -3] 5).get 0 = 2
+#guard (LinForm.mk #[2, -3] 5).get 1 = -3
+#guard (LinForm.mk #[2, -3] 5).get 2 = 0
+#guard formAsPair (LinForm.scale (-2) ⟨#[2, -3], 5⟩) = ([-4, 6], -10)
+#guard formAsPair (LinForm.add ⟨#[2, -3], 5⟩ ⟨#[1, 4, 7], -2⟩) = ([3, 1, 7], 3)
+#guard formAsPair (LinForm.add ⟨#[1, 4, 7], -2⟩ ⟨#[2, -3], 5⟩) = ([3, 1, 7], 3)
+#guard formAsPair (LinForm.atom 0) = ([1], 0)
+#guard formAsPair (LinForm.atom 2) = ([0, 0, 1], 0)
+#guard formAsPair (LinForm.const' 7) = ([], 7)
+#guard (LinForm.mk #[0, 0] 5).isConst
+#guard (LinForm.const' 7).isConst
+#guard ¬ (LinForm.mk #[0, 3] 5).isConst
+#guard ¬ (LinForm.mk #[3, 0] 0).isConst
+
+-- The search hands back how often to take each fact so that the sum is a negative number.
+-- 3 ≤ x and x ≤ 2: once each. 2x ≤ 3 and 5 ≤ 3x: three times and twice, 9 − 10. 9 ≤ 4x and 2x ≤ 4: once and twice, 8 − 9.
+#guard fourierMotzkin #[⟨⟨#[1], -3⟩, #[1, 0]⟩, ⟨⟨#[-1], 2⟩, #[0, 1]⟩] 1 = some #[1, 1]
+#guard fourierMotzkin #[⟨⟨#[-2], 3⟩, #[1, 0]⟩, ⟨⟨#[3], -5⟩, #[0, 1]⟩] 1 = some #[3, 2]
+#guard fourierMotzkin #[⟨⟨#[4], -9⟩, #[1, 0]⟩, ⟨⟨#[-2], 4⟩, #[0, 1]⟩] 1 = some #[1, 2]
+-- x ≤ y, 4 ≤ x and y ≤ 3, and with a fact in between that isn't needed.
+#guard fourierMotzkin #[⟨⟨#[-1, 1], 0⟩, #[1, 0, 0]⟩, ⟨⟨#[1], -4⟩, #[0, 1, 0]⟩, ⟨⟨#[0, -1], 3⟩, #[0, 0, 1]⟩] 2 = some #[1, 1, 1]
+#guard fourierMotzkin #[⟨⟨#[1], -3⟩, #[1]⟩, ⟨⟨#[0, 1], 0⟩, #[0, 1]⟩, ⟨⟨#[-1], 2⟩, #[0, 0, 1]⟩] 2 = some #[1, 0, 1]
+#guard fourierMotzkin #[⟨⟨#[-1], 2⟩, #[1]⟩, ⟨⟨#[0, 1], 0⟩, #[0, 1]⟩, ⟨⟨#[1], -3⟩, #[0, 0, 1]⟩] 2 = some #[1, 0, 1]
+-- 0 ≤ −1 needs no search. Nothing is wrong with 0 ≤ 0, with 3 ≤ x ≤ 5, or with 2 ≤ x ≤ 2.
+#guard fourierMotzkin #[⟨⟨#[0], 0⟩, #[1]⟩] 0 = none
+#guard fourierMotzkin #[⟨⟨#[0], -1⟩, #[1]⟩] 0 = some #[1]
+#guard fourierMotzkin #[⟨⟨#[1], -3⟩, #[1, 0]⟩, ⟨⟨#[-1], 5⟩, #[0, 1]⟩] 1 = none
+#guard fourierMotzkin #[⟨⟨#[1], -2⟩, #[1, 0]⟩, ⟨⟨#[-1], 2⟩, #[0, 1]⟩] 1 = none
+-- That one leaves two facts after the first step. With room for two it goes on, and with room for one it gives up.
+#guard fourierMotzkin #[⟨⟨#[-1, 1], 0⟩, #[1, 0, 0]⟩, ⟨⟨#[1], -4⟩, #[0, 1, 0]⟩, ⟨⟨#[0, -1], 3⟩, #[0, 0, 1]⟩] 2 2 =
+  some #[1, 1, 1]
+#guard fourierMotzkin #[⟨⟨#[-1, 1], 0⟩, #[1, 0, 0]⟩, ⟨⟨#[1], -4⟩, #[0, 1, 0]⟩, ⟨⟨#[0, -1], 3⟩, #[0, 0, 1]⟩] 2 1 = none
+
+-- Rounded down, also below 0: 7 = 2·3 + 1 and −7 = 2·(−4) + 1.
+#guard floorDivMod 7 2 = (3, 1)
+#guard floorDivMod (-7) 2 = (-4, 1)
+#guard floorDivMod 6 2 = (3, 0)
+#guard floorDivMod (-6) 2 = (-3, 0)
+#guard floorDivMod (-1) 3 = (-1, 2)
+#guard floorDivMod 0 3 = (0, 0)
+
+/-- How a fact of the rounding search was made, written out. -/
+private def historyWritten : TDeriv → String
+  | .inp i => s!"fact {i}"
+  | .lin a p b q => s!"({a}·{historyWritten p} + {b}·{historyWritten q})"
+  | .tight p => s!"rounded {historyWritten p}"
+
+/-- A fact of the rounding search as its coefficients, its constant and how it was made. -/
+private def factWritten (f : SFact) : (List Int × Int) × String := (formAsPair f.form, historyWritten f.d)
+
+-- 0 ≤ 4x − 6y + 7 says 0 ≤ 2x − 3y + 3, and with −7 the constant is −4. Without a common factor nothing changes.
+#guard factWritten (SFact.tighten ⟨⟨#[4, -6], 7⟩, .inp 0⟩) = (([2, -3], 3), "rounded fact 0")
+#guard factWritten (SFact.tighten ⟨⟨#[4, -6], -7⟩, .inp 0⟩) = (([2, -3], -4), "rounded fact 0")
+#guard factWritten (SFact.tighten ⟨⟨#[6, 10, 15], 7⟩, .inp 0⟩) = (([6, 10, 15], 7), "fact 0")
+#guard factWritten (SFact.tighten ⟨⟨#[], -5⟩, .inp 0⟩) = (([], -5), "fact 0")
+
+-- 2x = 2y + 1 has no whole-number answer. Rounding finds it: x − y ≥ 1 and y − x ≥ 0. Without rounding nothing is wrong.
+#guard (tightSearchForms #[⟨#[2, -2], -1⟩, ⟨#[-2, 2], 1⟩] 2).map factWritten =
+  some (([0, 0], -1), "(1·rounded fact 0 + 1·rounded fact 1)")
+#guard fourierMotzkin #[⟨⟨#[2, -2], -1⟩, #[1, 0]⟩, ⟨⟨#[-2, 2], 1⟩, #[0, 1]⟩] 2 = none
+-- 2x ≤ 3 and 5 ≤ 3x: rounded, x ≤ 1 and 2 ≤ x.
+#guard (tightSearchForms #[⟨#[-2], 3⟩, ⟨#[3], -5⟩] 1).map factWritten =
+  some (([0], -1), "(1·rounded fact 1 + 1·rounded fact 0)")
+-- 3y ≤ 4x, 2x ≤ 3y and y ≤ −1. The first and twice the second give 0 ≤ 3y, which is rounded to 0 ≤ y. That leaves two facts,
+-- so it needs room for two.
+#guard [1500, 2, 1].map (fun room =>
+    (tightSearchForms #[⟨#[4, -3], 0⟩, ⟨#[-2, 3], 0⟩, ⟨#[0, -1], -1⟩] 2 room).map factWritten) =
+  [some (([0, 0], -1), "(1·rounded (1·fact 0 + 2·fact 1) + 1·fact 2)"),
+   some (([0, 0], -1), "(1·rounded (1·fact 0 + 2·fact 1) + 1·fact 2)"), none]
+-- 0 ≤ x + 2y, 5 ≤ x − 2y and x ≤ 2. Taking y out first makes one new fact, and taking x out makes two, so y goes first.
+#guard (tightSearchForms #[⟨#[1, 2], 0⟩, ⟨#[1, -2], -5⟩, ⟨#[-1], 2⟩] 2).map factWritten =
+  some (([0, 0], -1), "(1·rounded (1·fact 0 + 1·fact 1) + 1·fact 2)")
+-- Taking x out would make four new facts (two of these say at least, two at most), and taking y out makes three.
+#guard (tightSearchForms #[⟨#[1, 2], 0⟩, ⟨#[1], -3⟩, ⟨#[-1, 2], 0⟩, ⟨#[-1, -2], 5⟩, ⟨#[0, 1], -1⟩] 2).map factWritten =
+  some (([0, 0], -1), "(1·fact 1 + 1·rounded (1·fact 2 + 1·fact 3))")
+-- 5y ≤ 6x and 9x ≤ 8y: x goes away with three of the first and two of the second, since 6 and 9 share a 3.
+#guard (tightSearchForms #[⟨#[6, -5], 0⟩, ⟨#[-9, 8], 0⟩, ⟨#[0, -1], -1⟩] 2).map factWritten =
+  some (([0, 0], -1), "(1·(3·fact 0 + 2·fact 1) + 1·fact 2)")
+-- x = 2y + 1 and x = 2z + 2: no number is both odd and even. An equality in x lets x go first, though y makes fewer facts.
+#guard (tightSearchForms #[⟨#[1, -2], -1⟩, ⟨#[-1, 2], 1⟩, ⟨#[1, 0, -2], -2⟩, ⟨#[-1, 0, 2], 2⟩] 3).any fun f =>
+  f.form.isConst && f.form.const < 0
+#guard (tightSearchForms #[⟨#[0], -1⟩] 0).map factWritten = some (([0], -1), "fact 0")
+#guard (tightSearchForms #[⟨#[0], 0⟩] 0).isNone
+#guard (tightSearchForms #[⟨#[2, -2], 0⟩, ⟨#[-2, 2], 0⟩] 2).isNone
+
+/-! ## Comparisons of fractions: first the numbers under the line are cleared -/
+
+open Moves
+
+#guard (FExpr.atom 2).denote (α := Fraction) valueOfLetter = 5
+#guard (FExpr.num 7).denote (α := Fraction) valueOfLetter = 7
+#guard (FExpr.add (.atom 0) (.atom 2)).denote (α := Fraction) valueOfLetter = 7
+#guard (FExpr.mul (.atom 0) (.atom 2)).denote (α := Fraction) valueOfLetter = 10
+#guard (FExpr.neg (.atom 0)).denote (α := Fraction) valueOfLetter = -2
+#guard (FExpr.sub (.atom 0) (.atom 2)).denote (α := Fraction) valueOfLetter = -3
+#guard (FExpr.pow (.atom 1) 4).denote (α := Fraction) valueOfLetter = 81
+#guard (FExpr.invNum 7).denote (α := Fraction) valueOfLetter = 1 / 7
+#guard (FExpr.invAtom 2).denote (α := Fraction) valueOfLetter = 1 / 5
+#guard (FExpr.divNum (.atom 0) 7).denote (α := Fraction) valueOfLetter = 2 / 7
+#guard (FExpr.divAtom (.atom 0) 2).denote (α := Fraction) valueOfLetter = 2 / 5
+-- Each letter is followed by its inverse: x, 1/x, y, 1/y, z, 1/z.
+#guard (List.range 6).map (extEnv (α := Fraction) valueOfLetter) = [2, 1 / 2, 3, 1 / 3, 5, 1 / 5]
+
+#guard (numProd [2, 3, 5]).denote (α := Int) valueOfLetter = 30
+#guard (numProd []).denote (α := Int) valueOfLetter = 1
+#guard repeatList [1, 2] 3 = [1, 2, 1, 2, 1, 2]
+#guard repeatList [1, 2] 1 = [1, 2]
+#guard repeatList [1, 2] 0 = []
+#guard allPos [1, 2]
+#guard allPos []
+#guard ¬ allPos [2, 0]
+#guard ¬ allPos [0, 2]
+
+/-- Whether clearing e gives these numbers under the line and this on top, where x is letter 0, 1/x letter 1 and y letter 2. -/
+private def clearedGives (e : FExpr) (under : List Nat) (top : RExpr) : Bool := e.clear.1 = under && e.clear.2.check top
+
+#guard clearedGives (.atom 1) [] (.atom 2)
+#guard clearedGives (.num 7) [] (.num 7)
+-- x/2 + y/3 = (3x + 2y)/6, x/2 − y/3 = (3x − 2y)/6, x/2 · y/3 = xy/6 and (x/2)³ = x³/8.
+#guard clearedGives (.add (.divNum (.atom 0) 2) (.divNum (.atom 1) 3)) [2, 3] (.add (.mul (.num 3) (.atom 0)) (.mul (.num 2)
+  (.atom 2)))
+#guard clearedGives (.sub (.divNum (.atom 0) 2) (.divNum (.atom 1) 3)) [2, 3] (.sub (.mul (.num 3) (.atom 0)) (.mul (.num 2)
+  (.atom 2)))
+#guard clearedGives (.mul (.divNum (.atom 0) 2) (.divNum (.atom 1) 3)) [2, 3] (.mul (.atom 0) (.atom 2))
+#guard clearedGives (.pow (.divNum (.atom 0) 2) 3) [2, 2, 2] (.pow (.atom 0) 3)
+#guard clearedGives (.neg (.divNum (.atom 0) 2)) [2] (.neg (.atom 0))
+#guard clearedGives (.invNum 4) [4] (.num 1)
+#guard clearedGives (.divNum (.divNum (.atom 0) 2) 3) [2, 3] (.atom 0)
+-- 1/y stays as a letter of its own.
+#guard clearedGives (.invAtom 1) [] (.atom 3)
+#guard clearedGives (.divAtom (.divNum (.atom 0) 2) 1) [2] (.mul (.atom 0) (.atom 3))
+-- Dividing by 0 gives 0, by convention.
+#guard clearedGives (.invNum 0) [] (.num 0)
+#guard clearedGives (.divNum (.atom 0) 0) [] (.num 0)
+
+/-! For the search a product is the list of its letters in order: x·x·y is [0, 0, 1]. -/
+
+#guard sortAtoms [2, 0, 1, 0] = [0, 0, 1, 2]
+#guard sortAtoms [] = []
+#guard sortAtoms.insert 1 [0, 2] = [0, 1, 2]
+#guard sortAtoms.insert 5 [0, 2] = [0, 2, 5]
+#guard sortAtoms.insert 3 [] = [3]
+-- Into 2x + 3y: 4y joins the 3y, −3y takes it away, 5xy is new, and 0 leaves no trace.
+#guard sameTerms (MPoly.addTerm [([0], 2), ([1], 3)] [1] 4) [([0], 2), ([1], 7)]
+#guard sameTerms (MPoly.addTerm [([0], 2), ([1], 3)] [1] (-3)) [([0], 2)]
+#guard sameTerms (MPoly.addTerm [([0], 2), ([1], 3)] [0, 1] 5) [([0], 2), ([1], 3), ([0, 1], 5)]
+#guard sameTerms (MPoly.addTerm [([0], 2), ([1], 3)] [0, 1] 0) [([0], 2), ([1], 3)]
+#guard sameTerms (MPoly.add [([0], 2), ([1], 3)] [([1], -3), ([], 4), ([0], 1)]) [([0], 3), ([], 4)]
+#guard sameTerms (MPoly.scale (-2) [([0], 2), ([1], 3)]) [([0], -4), ([1], -6)]
+#guard MPoly.scale 0 [([0], 2), ([1], 3)] = []
+-- (x + y)(x − 2y) = x² − xy − 2y².
+#guard sameTerms (MPoly.mul [([0], 1), ([1], 1)] [([0], 1), ([1], -2)]) [([0, 0], 1), ([0, 1], -1), ([1, 1], -2)]
+#guard MPoly.mul [] [([0], 1)] = []
+-- (x − 2)·y + (−x)² + 3 = x² + xy − 2y + 3.
+#guard sameTerms
+  (RExpr.add (.add (.mul (.sub (.atom 0) (.num 2)) (.atom 1)) (.pow (.neg (.atom 0)) 2)) (.num 3)).mpoly
+  [([0, 0], 1), ([0, 1], 1), ([1], -2), ([], 3)]
+#guard (RExpr.num 0).mpoly = []
+
+/-- What the search over fractions found: how often to take each fact, and whether the sum is said to be above 0. -/
+private def multiplesAndStrictness (f : FLinFact) : List Nat × Bool := (f.comb.toList, f.strict)
+
+-- The last entry says whether the fact is strict. 0 < x and x ≤ 0 clash, either way round; 0 ≤ x and x ≤ 0 don't.
+#guard (fourierMotzkinF #[⟨⟨#[1], 0⟩, #[1, 0], true⟩, ⟨⟨#[-1], 0⟩, #[0, 1], false⟩] 1).map multiplesAndStrictness =
+  some ([1, 1], true)
+#guard (fourierMotzkinF #[⟨⟨#[1], 0⟩, #[1, 0], false⟩, ⟨⟨#[-1], 0⟩, #[0, 1], true⟩] 1).map multiplesAndStrictness =
+  some ([1, 1], true)
+#guard (fourierMotzkinF #[⟨⟨#[1], 0⟩, #[1, 0], false⟩, ⟨⟨#[-1], 0⟩, #[0, 1], false⟩] 1).isNone
+-- 2x ≤ 3 and 5 ≤ 3x: three times and twice. 9 ≤ 4x and 2x ≤ 4: once and twice.
+#guard (fourierMotzkinF #[⟨⟨#[-2], 3⟩, #[1, 0], false⟩, ⟨⟨#[3], -5⟩, #[0, 1], false⟩] 1).map multiplesAndStrictness =
+  some ([3, 2], false)
+#guard (fourierMotzkinF #[⟨⟨#[4], -9⟩, #[1, 0], false⟩, ⟨⟨#[-2], 4⟩, #[0, 1], false⟩] 1).map multiplesAndStrictness =
+  some ([1, 2], false)
+-- x < y, 4 ≤ x and y ≤ 4, with room for as many facts as it needs, for two, and for one, where it gives up.
+#guard (fourierMotzkinF #[⟨⟨#[-1, 1], 0⟩, #[1], true⟩,
+    ⟨⟨#[1], -4⟩, #[0, 1], false⟩, ⟨⟨#[0, -1], 4⟩, #[0, 0, 1], false⟩] 2).map
+  multiplesAndStrictness = some ([1, 1, 1], true)
+#guard (fourierMotzkinF #[⟨⟨#[-1, 1], 0⟩, #[1], true⟩,
+    ⟨⟨#[1], -4⟩, #[0, 1], false⟩, ⟨⟨#[0, -1], 4⟩, #[0, 0, 1], false⟩] 2 2).map
+  multiplesAndStrictness = some ([1, 1, 1], true)
+#guard (fourierMotzkinF #[⟨⟨#[-1, 1], 0⟩, #[1], true⟩,
+    ⟨⟨#[1], -4⟩, #[0, 1], false⟩, ⟨⟨#[0, -1], 4⟩, #[0, 0, 1], false⟩] 2 1).isNone
+-- 0 < 0 and 0 ≤ −1 need no search, and 0 ≤ 0 is fine.
+#guard (fourierMotzkinF #[⟨⟨#[], 0⟩, #[1], true⟩] 0).map multiplesAndStrictness = some ([1], true)
+#guard (fourierMotzkinF #[⟨⟨#[], -1⟩, #[1], false⟩] 0).map multiplesAndStrictness = some ([1], false)
+#guard (fourierMotzkinF #[⟨⟨#[], 0⟩, #[1], false⟩] 0).isNone
+
+/-! ## Letters under the line: `constructive_field` divides sums of products by the facts it knows -/
+
+-- In x·z³: the power of each letter, x·y⁴·z³ with one letter's power made 0, and with one letter taken out.
+#guard Field.Mon.degIn [1, 0, 3] 0 = 1
+#guard Field.Mon.degIn [1, 0, 3] 2 = 3
+#guard Field.Mon.degIn [1, 0, 3] 3 = 0
+#guard Field.Mon.zeroIn [1, 4, 3] 0 = [0, 4, 3]
+#guard Field.Mon.zeroIn [1, 4, 3] 1 = [1, 0, 3]
+#guard Field.Mon.zeroIn [1, 4, 3] 3 = [1, 4, 3]
+#guard Field.Mon.dropIn [1, 4, 3] 2 = [1, 4]
+#guard Field.Mon.dropIn [1, 0, 3] 2 = [1]
+#guard Field.Mon.dropIn [1, 4, 3] 1 = [1, 0, 3]
+#guard Field.Mon.dropIn [5] 0 = []
+#guard Field.Mon.deg [1, 0, 3] = 4
+#guard Field.Mon.deg [] = 0
+
+-- The higher total power comes first, then the higher power of the first letter that differs.
+#guard Field.Mon.gt [1, 1, 1] [2]
+#guard ¬ Field.Mon.gt [2] [1, 1, 1]
+#guard Field.Mon.gt [2, 1] [1, 2]
+#guard ¬ Field.Mon.gt [1, 2] [2, 1]
+#guard Field.Mon.gt [1, 0, 1] [0, 2]
+#guard Field.Mon.gt [1, 1] [1, 0, 1]
+#guard ¬ Field.Mon.gt [1, 0, 1] [1, 1]
+#guard ¬ Field.Mon.gt [2, 1] [2, 1]
+-- x·y² divides x·y³·z and leaves y·z. It doesn't divide x²·y.
+#guard Field.Mon.dvd [1, 2] [1, 3, 1]
+#guard ¬ Field.Mon.dvd [1, 2] [2, 1]
+#guard ¬ Field.Mon.dvd [2, 1] [1, 2]
+#guard ¬ Field.Mon.dvd [0, 0, 1] [1, 1]
+#guard Field.Mon.dvd [] [1]
+#guard Field.Mon.quot [1, 3, 1] [1, 2] = [0, 1, 1]
+#guard Field.Mon.quot [2, 3] [1, 3] = [1]
+#guard Field.Mon.quot [2, 3] [2, 3] = []
+#guard Field.Mon.lcmM [2, 0, 1] [1, 3] = [2, 3, 1]
+#guard Field.Mon.lcmM [1, 3] [2, 0, 1] = [2, 3, 1]
+#guard Field.Mon.lcmM [] [1, 3] = [1, 3]
+#guard Field.Mon.lcmM [1, 3] [] = [1, 3]
+
+-- In x³ + x²y the highest power of x is 3, of y is 1 and of z is 0.
+#guard Field.Poly.degIn [(1, [3]), (1, [2, 1])] 0 = 3
+#guard Field.Poly.degIn [(1, [3]), (1, [2, 1])] 1 = 1
+#guard Field.Poly.degIn [(1, [3]), (1, [2, 1])] 2 = 0
+-- 2x²y + 5x² + 3x + 7 is (2y + 5)·x² + 3·x + 7.
+#guard sameTerms (Field.Poly.coeffIn [(2, [2, 1]), (5, [2]), (3, [1]), (7, [])] 0 2) [(2, [0, 1]), (5, [])]
+#guard Field.Poly.coeffIn [(2, [2, 1]), (5, [2]), (3, [1]), (7, [])] 0 1 = [(3, [])]
+#guard Field.Poly.coeffIn [(2, [2, 1]), (5, [2]), (3, [1]), (7, [])] 0 0 = [(7, [])]
+#guard Field.Poly.coeffIn [(2, [2, 1]), (5, [2]), (3, [1]), (7, [])] 0 3 = []
+#guard Field.Poly.atomPow 1 3 = [(1, [0, 3])]
+#guard Field.Poly.atomPow 1 0 = [(1, [])]
+#guard Field.Poly.lead [(5, []), (3, [2]), (2, [1, 1])] = some (3, [2])
+#guard Field.Poly.lead [(5, []), (2, [1, 1]), (3, [2])] = some (3, [2])
+#guard Field.Poly.lead [] = none
+-- 3x·(x − 2y) = 3x² − 6xy.
+#guard sameTerms (Field.Poly.scaleBy 3 [1] [(1, [1]), (-2, [0, 1])]) [(3, [2]), (-6, [1, 1])]
+
+/-- The same sums in the same places. -/
+private def sameSums (found expected : List Poly) : Bool :=
+  found.length = expected.length && (found.zip expected).all fun pair => sameTerms pair.1 pair.2
+
+/-- The facts, each times its factor, added up. -/
+private def combination (factors facts : List Poly) : Poly :=
+  (factors.zip facts).foldl (fun total pair => Poly.add total (Poly.mul pair.1 pair.2)) []
+
+-- By x − y and y − 1: x − 1 is one of each, and 2x² − 2xy is 2x of the first. x alone leaves 1 over.
+#guard (Field.divideBy #[[(1, [1]), (-1, [0, 1])], [(1, [0, 1]), (-1, [])]] false 9 [(1, [1]), (-1, [])] #[[], []]).any
+  fun factors => sameSums factors.toList [[(1, [])], [(1, [])]]
+#guard (Field.divideBy #[[(1, [1]), (-1, [0, 1])], [(1, [0, 1]), (-1, [])]] false 9 [(2, [2]), (-2, [1, 1])] #[[], []]).any
+  fun factors => sameSums factors.toList [[(2, [1])], []]
+#guard (Field.divideBy #[[(1, [1]), (-1, [0, 1])], [(1, [0, 1]), (-1, [])]] false 9 [(1, [1])] #[[], []]).isNone
+-- 6x is 3 of 2x, and x isn't a whole number of 2x. What was found before is kept: 5 + 3.
+#guard Field.divideBy #[[(2, [1])]] false 9 [(6, [1])] #[[(5, [])]] = some #[[(8, [])]]
+#guard (Field.divideBy #[[(2, [1])]] false 9 [(1, [1])] #[[]]).isNone
+-- An empty fact is passed over.
+#guard Field.divideBy #[[], [(1, [1])]] false 9 [(1, [1])] #[[], []] = some #[[], [(1, [])]]
+-- With two facts that would do, the first is taken, or the last when asked. Without steps left it gives up.
+#guard Field.divideBy #[[(1, [1])], [(1, [1])]] false 9 [(1, [1])] #[[], []] = some #[[(1, [])], []]
+#guard Field.divideBy #[[(1, [1])], [(1, [1])]] true 9 [(1, [1])] #[[], []] = some #[[], [(1, [])]]
+#guard (Field.divideBy #[[(1, [1])]] false 0 [(1, [1])] #[[]]).isNone
+
+/-! A sum with a record of how it was made from the facts. -/
+
+/-- The same sum and the same record. -/
+private def sameTracked (found : Field.Tracked) (sum : Poly) (record : List Poly) : Bool :=
+  sameTerms found.1 sum && sameSums found.2.toList record
+
+#guard sameTracked (Field.Tracked.scale (-2) [0, 1] ([(1, [1])], #[[(1, [])], [(3, [1])]]))
+  [(-2, [1, 1])] [[(-2, [0, 1])], [(-6, [1, 1])]]
+#guard sameTracked (Field.Tracked.sub ([(1, [1])], #[[(1, [])]]) ([(1, [0, 1])], #[[(5, [])], [(3, [])]]))
+  [(1, [1]), (-1, [0, 1])] [[(-4, [])], [(-3, [])]]
+#guard sameTracked (Field.Tracked.sub ([(1, [0, 1])], #[[(5, [])], [(3, [])]]) ([(1, [1])], #[[(1, [])]]))
+  [(1, [0, 1]), (-1, [1])] [[(4, [])], [(3, [])]]
+
+-- x² less x and then y times x − y leaves y². And 2·x less 2x − y leaves y, where the 2 is handed back.
+#guard match Field.topReduce #[([(1, [1]), (-1, [0, 1])], #[[(1, [])]])] 9 1 ([(1, [2])], #[[]]) with
+  | (scale, rest) => scale = 1 && sameTracked rest [(1, [0, 2])] [[(-1, [1]), (-1, [0, 1])]]
+#guard match Field.topReduce #[([(2, [1]), (-1, [0, 1])], #[[(1, [])]])] 9 1 ([(1, [1])], #[[]]) with
+  | (scale, rest) => scale = 2 && sameTracked rest [(1, [0, 1])] [[(-1, [])]]
+-- The scale so far is kept, and an empty fact is passed over: 5 times 2, and 2·3x less 3 times 2x − y leaves 3y.
+#guard match Field.topReduce #[([], #[[]]), ([(2, [1]), (-1, [0, 1])], #[[(1, [])]])] 9 5 ([(3, [1])], #[[]]) with
+  | (scale, rest) => scale = 10 && sameTracked rest [(3, [0, 1])] [[(-3, [])]]
+-- x³ takes three steps to y³. With two steps allowed it stops at x·y².
+#guard match Field.topReduce #[([(1, [1]), (-1, [0, 1])], #[[(1, [])]])] 2 1 ([(1, [3])], #[[]]) with
+  | (scale, rest) => scale = 1 && sameTracked rest [(1, [1, 2])] [[(-1, [2]), (-1, [1, 1])]]
+#guard match Field.topReduce #[([(1, [1]), (-1, [0, 1])], #[[(1, [])]])] 0 1 ([(1, [2])], #[[]]) with
+  | (scale, rest) => scale = 1 && sameTracked rest [(1, [2])] [[]]
+
+-- xy − 1 and y² − x give one more fact, y times the first less x times the second: x² − y. After that nothing new comes.
+#guard match (Field.complete #[([(1, [1, 1]), (-1, [])], #[[(1, [])], []]), ([(1, [0, 2]), (-1, [1])], #[[], [(1, [])]])]
+    [(0, 1)] 99).toList with
+  | [_, _, third] => sameTracked third [(1, [2]), (-1, [0, 1])] [[(1, [0, 1])], [(-1, [1])]]
+  | _ => false
+
+/-- The sums that the completion of these facts holds, with this many steps allowed. The records are left empty. -/
+private def completed (facts : List Poly) (pairs : List (Nat × Nat)) (steps : Nat) : List Poly :=
+  (Field.complete (facts.map fun fact => (fact, #[])).toArray pairs steps).toList.map Prod.fst
+
+-- The textbook pair x³ − 2xy and x²y − 2y² + x gives, one step each, −x², then 2xy, then 2y² − x, and nothing after that.
+#guard sameSums (completed [[(1, [3]), (-2, [1, 1])], [(1, [2, 1]), (-2, [0, 2]), (1, [1])]] [(0, 1)] 99)
+  [[(1, [3]), (-2, [1, 1])], [(1, [2, 1]), (-2, [0, 2]), (1, [1])], [(-1, [2])], [(2, [1, 1])], [(2, [0, 2]), (-1, [1])]]
+#guard [0, 1, 2, 3].map (fun steps => (completed [[(1, [3]), (-2, [1, 1])], [(1, [2, 1]), (-2, [0, 2]), (1, [1])]]
+  [(0, 1)] steps).length) = [2, 3, 4, 5]
+-- A pair that gives nothing takes a step too: with no letter shared (z), the same fact twice, or an empty fact.
+#guard [[(1, [0, 0, 1])], [(1, [3]), (-2, [1, 1])], []].map (fun first => [1, 2].map fun steps => (completed
+  [first, [(1, [3]), (-2, [1, 1])], [(1, [2, 1]), (-2, [0, 2]), (1, [1])]] [(0, 1), (1, 2)] steps).length) =
+  [[3, 4], [3, 4], [3, 4]]
+
+-- From x·u = 1, y·v = 1 and u = v follows x = y, by some combination of the three.
+#guard (Field.groebnerCofactors
+    #[[(1, [1, 0, 1]), (-1, [])], [(1, [0, 1, 0, 1]), (-1, [])], [(1, [0, 0, 1]), (-1, [0, 0, 0, 1])]]
+    [(1, [1]), (-1, [0, 1])]).any fun (scale, factors) => scale ≠ 0 &&
+  sameTerms (combination factors.toList
+      [[(1, [1, 0, 1]), (-1, [])], [(1, [0, 1, 0, 1]), (-1, [])], [(1, [0, 0, 1]), (-1, [0, 0, 0, 1])]])
+    [(scale, [1]), (-scale, [0, 1])]
+-- Twice x − 1 is 2x − 2. The scale and the factors share no number: 2x − 2 is once 2x − 2, not twice of it by 2.
+#guard Field.groebnerCofactors #[[(2, [1]), (-2, [])]] [(1, [1]), (-1, [])] = some (2, #[[(1, [])]])
+#guard Field.groebnerCofactors #[[(2, [1]), (-2, [])]] [(2, [1]), (-2, [])] = some (1, #[[(1, [])]])
+-- An empty fact is passed over, nothing is needed for 0, and x = 1 says nothing about y.
+#guard Field.groebnerCofactors #[[], [(1, [1]), (-1, [])]] [(3, [1]), (-3, [])] = some (1, #[[], [(3, [])]])
+#guard Field.groebnerCofactors #[[(1, [1]), (-1, [])]] [] = some (1, #[[]])
+#guard (Field.groebnerCofactors #[[(1, [1]), (-1, [])]] [(1, [0, 1])]).isNone
+
+-- With u = 1/x: x·u − 1 is once the tie x·u = 1, and x²·u² − 1 is (x·u + 1) times it. x alone isn't a multiple of it.
+#guard Field.certify [(1, [1, 1]), (-1, [])] [(7, (1, [(1, [1])]))] = some [(7, [(1, [])])]
+#guard match Field.certify [(1, [2, 2]), (-1, [])] [(7, (1, [(1, [1])]))] with
+  | some [(7, factor)] => sameTerms factor [(1, [1, 1]), (1, [])]
+  | _ => false
+#guard (Field.certify [(1, [1])] [(7, (1, [(1, [1])]))]).isNone
+#guard Field.certify [] [] = some []
+-- With v = 1/y: y²·v² − 1 is (y·v + 1) times the tie y·v = 1. A tie whose letter isn't there is passed over.
+#guard match Field.certify [(1, [0, 0, 2, 2]), (-1, [])] [(5, (1, [(1, [1])])), (7, (3, [(1, [0, 0, 1])]))] with
+  | some [(7, factor)] => sameTerms factor [(1, [0, 0, 1, 1]), (1, [])]
+  | _ => false
+-- x·u + y·v − 2 is (2 − x·u) times the tie of y and y·v times the tie of x.
+#guard match Field.certify [(1, [1, 1]), (1, [0, 0, 1, 1]), (-2, [])] [(5, (3, [(1, [0, 0, 1])])), (7, (1, [(1, [1])]))] with
+  | some [(5, first), (7, second)] => sameTerms first [(2, []), (-1, [1, 1])] && sameTerms second [(1, [0, 0, 1, 1])]
+  | _ => false
+
+/-! When dividing gets stuck, one letter is cleared from under the line first. The letters are
+x, y, z, u = 1/x, w, s, r and v = 1/w. -/
+
+/-- z = x·y, x·u = 1, r = w·s and w·v = 1, as sums that are 0. -/
+private def tiedFacts : Array Poly :=
+  #[[(1, [0, 0, 1]), (-1, [1, 1])], [(1, [1, 0, 0, 1]), (-1, [])],
+    [(1, [0, 0, 0, 0, 0, 0, 1]), (-1, [0, 0, 0, 0, 1, 1])], [(1, [0, 0, 0, 0, 1, 0, 0, 1]), (-1, [])]]
+
+/-- Whether the sum t is found from those facts with this many letters cleared, and the factors do give t. -/
+private def foundByDivision (t : Poly) (clearings : Nat) : Bool :=
+  (Field.clearAndDivide tiedFacts [(1, 3, [(1, [1])]), (3, 7, [(1, [0, 0, 0, 0, 1])])] clearings t).any fun factors =>
+    sameTerms (combination factors.toList tiedFacts.toList) t
+
+-- u·z = y, u²·z² = y², and v·r = s, each by clearing one letter. For u·z + v·r = y + s two have to go.
+#guard foundByDivision [(1, [0, 0, 1, 1]), (-1, [0, 1])] 1
+#guard ¬ foundByDivision [(1, [0, 0, 1, 1]), (-1, [0, 1])] 0
+#guard foundByDivision [(1, [0, 0, 2, 2]), (-1, [0, 2])] 1
+#guard foundByDivision [(1, [0, 0, 0, 0, 0, 0, 1, 1]), (-1, [0, 0, 0, 0, 0, 1])] 1
+#guard foundByDivision [(1, [0, 0, 1, 1]), (1, [0, 0, 0, 0, 0, 0, 1, 1]), (-1, [0, 1]), (-1, [0, 0, 0, 0, 0, 1])] 2
+#guard ¬ foundByDivision [(1, [0, 0, 1, 1]), (1, [0, 0, 0, 0, 0, 0, 1, 1]), (-1, [0, 1]), (-1, [0, 0, 0, 0, 0, 1])] 1
+-- u·z = y + 1 doesn't follow, however many are cleared.
+#guard ¬ foundByDivision [(1, [0, 0, 1, 1]), (-1, [0, 1]), (-1, [])] 2
+-- The facts are tried from the first, then from the last, then one at a time. Each of these needs its own way.
+#guard Field.clearAndDivide #[[(1, [1]), (-1, [0, 0, 1])], [(1, [0, 0, 1])], [(1, [1]), (-1, [0, 1])]] [] 0 [(1, [1])] =
+  some #[[(1, [])], [(1, [])], []]
+#guard Field.clearAndDivide #[[(1, [1]), (-1, [0, 1])], [(1, [0, 0, 1])], [(1, [1]), (-1, [0, 0, 1])]] [] 0 [(1, [1])] =
+  some #[[], [(1, [])], [(1, [])]]
+#guard Field.clearAndDivide
+    #[[(1, [1]), (-1, [0, 1])], [(1, [1]), (-1, [0, 0, 1])], [(1, [1])], [(1, [1]), (-1, [0, 0, 0, 1])]] [] 0 [(1, [1])] =
+  some #[[], [], [(1, [])], []]
