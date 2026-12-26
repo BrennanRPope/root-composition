@@ -7,6 +7,26 @@ import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 open Moves Moves.Shortcuts
 
+/-! ## Finding the dial in an expression -/
+
+/-- A composition as Lean's tactics see it: its dial and its two inputs, with the type and its arithmetic left as blanks. -/
+private def compositionOnDial (k a b : Lean.Expr) : Lean.Expr :=
+  Lean.mkAppN (.const ``CircleOp.circK []) #[.bvar 0, .bvar 0, k, a, b]
+
+private def letter (name : Lean.Name) : Lean.Expr := .const name []
+
+#guard dialOf? (compositionOnDial (letter `k) (letter `a) (letter `b)) == some (letter `k)
+-- The outermost composition gives the dial. Further in, it is found under a function or in its input, the function first.
+#guard dialOf? (compositionOnDial (letter `k) (compositionOnDial (letter `d) (letter `a) (letter `b)) (letter `c))
+  == some (letter `k)
+#guard dialOf? (.app (letter `f) (compositionOnDial (letter `d) (letter `a) (letter `b))) == some (letter `d)
+#guard dialOf? (.app (.app (letter `f) (compositionOnDial (letter `d) (letter `a) (letter `b)))
+    (compositionOnDial (letter `k) (letter `a) (letter `b))) == some (letter `d)
+-- A repeated composition, a turn or a climb, has a dial too. A name alone has none.
+#guard dialOf? (Lean.mkAppN (.const ``CircleOp.wpow []) #[.bvar 0, .bvar 0, letter `k, letter `a, letter `n]) == some (letter `k)
+#guard dialOf? (letter `a) == none
+#guard dialOf? (.app (letter `f) (letter `a)) == none
+
 /-! ## Bounds on a size -/
 
 /-- The size of a whole number: how far it is from 0, as a fraction. -/
@@ -70,6 +90,8 @@ private instance (h : Hump) (d : Nat → Fraction) (a b j : Nat) : Decidable (h.
 #guard Hump.peak.top (slopes [2, 1, -1, -3]) 0 3 2
 #guard ¬ Hump.peak.top (slopes [2, 1, -1, -3]) 0 3 1
 #guard ¬ Hump.peak.top (slopes [2, 1, -1, -3]) 0 3 3
+-- Every step on the way there must climb, the first too.
+#guard ¬ Hump.peak.top (slopes [-1, 1, -1, -3]) 0 3 2
 -- A slope of 0 is where the climb stops: at 1, not at 2.
 #guard Hump.peak.top (slopes [2, 0, -1]) 0 2 1
 #guard ¬ Hump.peak.top (slopes [2, 0, -1]) 0 2 2
@@ -78,11 +100,14 @@ private instance (h : Hump) (d : Nat → Fraction) (a b j : Nat) : Decidable (h.
 #guard ¬ Hump.peak.top (slopes [2, 1, -1, -3]) 3 4 2
 -- Still climbing at the end: the largest value is at the end, and never past it.
 #guard Hump.peak.top (slopes [2, 1, 1]) 0 1 1
+#guard Hump.peak.top (slopes [2, 1, 1]) 0 2 2
 #guard ¬ Hump.peak.top (slopes [2, 1, -1]) 0 1 2
 -- In a valley the largest value is at either end, and nowhere between.
 #guard Hump.valley.top (slopes [-1, -1, 2, 2]) 0 3 0
 #guard Hump.valley.top (slopes [-1, -1, 2, 2]) 0 3 3
 #guard ¬ Hump.valley.top (slopes [-1, -1, 2, 2]) 0 3 2
+#guard Hump.valley.top (slopes [-1, -1, 2, 2]) 1 3 1
+#guard ¬ Hump.valley.top (slopes [-1, -1, 2, 2]) 1 3 0
 
 -- The tests look at every pair of places, so a proof says that they pass. Falling all the way has one hump. Falling and
 -- then climbing isn't a peak, and climbing and then falling isn't a valley.
