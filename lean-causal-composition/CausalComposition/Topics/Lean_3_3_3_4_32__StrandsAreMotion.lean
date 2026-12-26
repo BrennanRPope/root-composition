@@ -65,6 +65,25 @@ theorem motion_gained_is_same_for_any_count {D : StepCoords X} {step : X → X �
   rw [← made count _ now left right enough went, reads, reads]
   simp only [moved, tick, D.to_op, StepCoords.undo, D.to_of]; constructive_ring
 
+/-- **A pull gives a turn for two.** Plain words: take a clock made of strands, with its own zero and motion. If its pull isn't always nought (axiom 3b), its motion changes at some tick. Its motion goes by the count, so it goes at two rates, and then some two strands in the cell get a turn that they don't have alone. It isn't said that each two get the same one.
+
+*Shape:* a curve of the motion that is flat everywhere has nowhere to go up. -/
+theorem some_two_strands_get_a_turn_when_pull_is_not_always_nought {D : StepCoords X} {step : X → X → X → X → X} (keeps : KeepsZeroAndMotion D step) {marks : Nat → Int} {after : Nat → X → X → X → Nat} {needed : X → X → X → Nat} (made : MadeOfStrands D step (rateAt marks) after needed)
+    {still beside other : X} (pulled : step still still beside other ≠ still) : ∃ strands, turnForTwo marks strands ≠ 0 := by
+  have gained := motion_gained_is_same_for_any_count keeps made (Nat.le_refl (needed still beside other))
+  let count := needed still beside other
+  if first : rateAt marks count = rateAt marks 0 then
+    if second : rateAt marks (after count still beside other) = rateAt marks 0 then
+      refine absurd (D.ext ?_) pulled
+      change _ = rateAt marks count + (D.toSteps _ - D.toSteps still) at gained
+      rw [second, first] at gained; constructive_linarith
+    else
+      have ⟨strands, _, turned⟩ := clock_with_two_rates_has_a_turn_for_two second
+      exact ⟨strands, turned⟩
+  else
+    have ⟨strands, _, turned⟩ := clock_with_two_rates_has_a_turn_for_two first
+    exact ⟨strands, turned⟩
+
 /-- **Strands are motion exactly when a crowd draws no more.** Plain words: take a clock made of strands, with its own zero and motion. Say that some gaps bring one strand to an empty cell, and that the clock's pull isn't always nought. How the motion goes by the count is left open. Then strands are its motion exactly when the same gaps bring as many strands over whoever stands by. So a sentence about a clock's motion comes down to one about strands moving over.
 
 *Shape:* each strand is one step up. If the same gaps always bring the same number of strands, and always lift you as high, all the steps are as high: the curve of the motion is a straight stair, and it isn't flat. -/
