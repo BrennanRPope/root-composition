@@ -105,7 +105,7 @@ python3 tools/wrong_versions.py 0_7__SlopeIntercept lawMap   # --physics for the
 ```
 
 It makes wrong versions of each definition, one slip each: a sign, number or name taken for another, one side of an "and" or a
-line left out, a minus lost, two things turned round. It tries the definition's examples on every one, and prints those that no
+line left out, a minus lost, two things turned round, a name held at 0 or 1. It tries the definition's examples on every one, and prints those that no
 example catches. Read them one by one. Some are the same function written another way, or change a line that no input reaches.
 The others are gaps: add an example that tells them apart.
 

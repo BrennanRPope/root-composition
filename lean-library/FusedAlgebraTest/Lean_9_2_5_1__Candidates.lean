@@ -62,6 +62,8 @@ private def isBoundedBy (k a b : Fraction) : Bool :=
 -- On dial −1 it is the larger number that can go wrong: the slopes of 1 and 2 are 0 and −1.
 #guard isBoundedBy (-1) (1 / 2) 1
 #guard ¬ isBoundedBy (-1) (1 / 2) 2
+-- On dial 2 the slope at −2/3 is 1 − 4/3, which is negative, though 1 − 2/3 isn't.
+#guard ¬ isBoundedBy 2 (-2 / 3) 0
 
 /-! ## Swapping, and the list functions -/
 
