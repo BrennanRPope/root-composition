@@ -1,0 +1,9 @@
+PASS  G1 same pulls: three straight pulls add up the same for both far readings and hide the order; cube, product of the gaps, square, size do neither
+PASS  G2 every pull by threes: on a copy counted by threes: of 19683 pulls, 2.11's condition holds for 27, the 27 straight lines
+PASS  H1 averages: 180 lists of 2, 3 or 5 runs whose averages land on a step: for the straight pulls the tick of the average is the average of the ticks; for every bent one it isn't
+PASS  I1 between steps: one step too many on odd gaps: hidden on 400 tables of even readings, shown on tables with odd averages in them
+PASS  I2 spread: the spread totals 0 when every run has definite neighbours, and twice the square of the step when the far reading ties them
+PASS  I3 average of the pulls: averaging the pulls, all four bent pulls total the same in the joined frame and 8 random ones; pulling on the average, each of them shows the frame, and no straight one does
+PASS  J1 larger clock: take the larger clock: hidden on 500 tables; the rule gives 1 on the average of two runs, and 2 in each run
+PASS  J2 odd or even: odd or even as a bare pull: hidden on 500 tables; the rule gives 1 on the average of the gaps 0 and 2, and 0 in each run
+8/8 pass
