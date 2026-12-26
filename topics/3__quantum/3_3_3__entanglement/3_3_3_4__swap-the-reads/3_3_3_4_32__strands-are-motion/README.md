@@ -53,7 +53,7 @@ The strands of 3.3.3.4.30 are kept, but a hand they pass on is longer when more 
 
 Two readings of it:
 
-- **It is flat at the start.** For a clock that runs at a tenth of the fastest rate its strands could give it, the pull is off by half of one percent. One strand more in a cell of 160 draws about three more in a thousand. So a slow clock with many strands is very nearly the clock of section 2.
+- **It is flat at the start.** For a clock that runs at a tenth of the fastest rate its strands could give it, the pull is off by half of one percent. One strand more in a cell of 160 draws about three more in a thousand. So a slow clock with many strands is very nearly the clock of section 2, tick by tick. Over many ticks there is a second miss that this doesn't speak of: the average hand fades ([3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md), S7 and S9).
 - **It can't be mended by another rule for the rate.** Hold the gap and one cell's own count, and change only its neighbour's crowd: another number comes over. Own motion says that the motion gained is the same each time. So a rule that fits exactly would have to give all those counts one and the same motion, and the clock would never change its pace. (By hand, from the first result.)
 
 A pull that weakens near a fastest rate sounds like relativity. **It isn't that.** Call the rate, as a share of the fastest, u. Here the same gap changes it by the root of 1 less u², and in relativity a steady push changes a speed by the cube of that root. (By hand.)
@@ -87,7 +87,7 @@ So the candidate sentence is no longer needed as an assumption of its own. What 
 
 **What it could become**
 
-- **The clock net as a theorem.** The sine that moves strands is proved, and now so is one step of motion for each strand. What is missing is a bound on the quarter circle over many ticks. With it, the clock net's rule would follow from the strands, and relativity would have a result of its own that rests on them.
+- **The clock net as a theorem.** The sine that moves strands is proved, and now so is one step of motion for each strand. What is missing is a bound over many ticks, on the quarter circle and on how fast the average hand fades. With it, the clock net's rule would follow from the strands, and relativity would have a result of its own that rests on them.
 - **Is a clock made of strands?** The setting says so. A reason for it would be the next thing to look for.
 
 ## How it was found
