@@ -3,6 +3,8 @@
 # everything it imports, in import order, and only what changed since the last build.
 name = "CausalComposition"
 defaultTargets = ["CausalComposition"]
+# `lake test` builds the unit tests below (docs/TESTS.md).
+testDriver = "CausalCompositionTest"
 buildDir = "build"
 leanLibDir = "."
 
@@ -17,3 +19,9 @@ name = "CausalComposition"
 moreLeanArgs = ["-Dlinter.extra=true", "-Dlinter.extra.unreachableTactic=true",
   "-Dlinter.extra.unusedDecidableInType=true", "-Dlinter.extra.dupNamespace=true",
   "-Dlinter.extra.unnecessarySeqFocus=false"]
+
+# The unit tests: worked values of the library's definitions, one file per library file, every file in the folder run.
+# A failing test is a build error. They hold no theorems about the mathematics, and the library never imports them. docs/TESTS.md.
+[[lean_lib]]
+name = "CausalCompositionTest"
+globs = ["CausalCompositionTest.+"]

@@ -24,6 +24,9 @@ bash build.sh       # builds the math library first, then this one; needs Lean 4
 the proof language itself, which live with the language in the math library. It also lists any theorem here whose statement
 repeats one of the math library's.
 
+`lake test` runs the unit tests in `CausalCompositionTest/`: worked values of the definitions, one file per library file
+([docs/TESTS.md](../docs/TESTS.md)).
+
 To add a proof about nature, put the file under `CausalComposition/Topics/`, import what it needs from `FusedAlgebra` and
 `CausalComposition`, add an import line for it to `CausalComposition.lean` (the one list of this library's files), and run
 `bash build.sh`. If a file lands in the wrong package, `python3 tools/sides.py --move` puts it right.
