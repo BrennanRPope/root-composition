@@ -138,7 +138,7 @@ elab "deprecated_alias " old:ident " := " new:ident numbers:(onNumbers)? day:(si
     | none => pure "2026-11-25"
     | some written => match written with
       | `(sinceDay| since $text:str) => pure text.getString
-      | _ => throwError "deprecated_alias: no day after since"
+      | _ => throwError "deprecated_alias: no day after since"      -- a guard only: a line with no day doesn't parse
   let oldN := old.getId
   let newN := new.getId
   let some ci := (← getEnv).find? newN | throwError "deprecated_alias: unknown constant {newN}"
@@ -150,7 +150,7 @@ elab "deprecated_alias " old:ident " := " new:ident numbers:(onNumbers)? day:(si
       | `(onNumbers| on $name:ident) => do
         let val ← onOneNumberSystem whole (mkConst (← realizeGlobalConstNoOverload name))
         pure (val, ← instantiateForall ci.type (val.getAppArgs))
-      | _ => throwError "deprecated_alias: no number system after on"
+      | _ => throwError "deprecated_alias: no number system after on"      -- a guard only, the same way
   match ci with
   | .thmInfo _ =>
     addDecl <| .thmDecl { name := oldN, levelParams := ci.levelParams, type := type, value := val }
