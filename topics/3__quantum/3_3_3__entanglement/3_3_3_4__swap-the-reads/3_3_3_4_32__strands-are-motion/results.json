@@ -1,0 +1,32 @@
+{
+ "passes": 4,
+ "checks": {
+  "M1 strands that are kept come over whoever stands by": true,
+  "M2 there is a clock that meets it all": true,
+  "M3 if a crowd doubles, motion counts the doublings": true,
+  "M4 the strands of the page before meet it only nearly": true
+ },
+ "M4": {
+  "uneven": [
+   0,
+   0.1,
+   0.25,
+   0.5,
+   0.75,
+   0.9
+  ],
+  "drawn": [
+   1.0,
+   0.994987,
+   0.968246,
+   0.866025,
+   0.661438,
+   0.43589
+  ],
+  "one_more": {
+   "10": 0.048809,
+   "40": 0.012423,
+   "160": 0.00312
+  }
+ }
+}

@@ -263,6 +263,7 @@ critical
 cross
 crossed
 crossing
+crowd
 cube
 cubed
 cubes
@@ -336,8 +337,10 @@ double
 doubled
 doubles
 doubling
+doublings
 down
 drag
+draws
 drift
 drop
 dual
@@ -488,6 +491,7 @@ fuse
 fused
 future
 gain
+gained
 game
 gamma
 gap
@@ -1216,6 +1220,7 @@ test
 tetrahedra
 tetrahedral
 tetrahedron
+that
 the
 then
 there

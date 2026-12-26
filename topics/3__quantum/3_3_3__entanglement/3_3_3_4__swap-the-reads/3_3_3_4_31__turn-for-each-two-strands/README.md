@@ -79,7 +79,7 @@ No shared piece is offered yet. The equivalence speaks to both sides, but neithe
 
 **What it could become**
 
-- **What in a cell is its motion?** If something already on the axioms page answers that, the sentence is derived and nothing is added. One place to look is the pull (axiom 3b with core result 2.11): what a clock's motion gains, its neighbours lose, as strands do when they move over.
+- **What in a cell is its motion?** If something already on the axioms page answers that, the sentence is derived and nothing is added. One place to look is the pull (axiom 3b with core result 2.11): what a clock's motion gains, its neighbours lose, as strands do when they move over. *Tried since* on [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md): if a clock is made of strands and strands are kept, the sentence follows. The strands we have meet its conditions nearly.
 - **Own motion for the whole tick.** Here strands standing by don't show in the *turns*. How readily strands move over does go by how many there are, and P5 leaves that out. For large crowds it hardly matters. As a theorem it needs a bound.
 
 ## How it was found
