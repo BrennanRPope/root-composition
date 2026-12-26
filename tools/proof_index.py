@@ -170,7 +170,7 @@ def render(rows, versions=()):
                "same push whenever a proof lands: the next free id, the claim it proves (a K row of "
                "[supporting-claims.tsv](supporting-claims.tsv), new or existing), its route and its scope. When a proof is "
                "rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).\n")
-    out.append("**Labels (Dec 15, 2026), the same as the claims have.** Each row is a "
+    out.append("**Labels (Dec 15, 2026), the same kind the claims carry.** Each row is a "
                "proof of one claim, in the [data model](data-model/README.md). **Route**: *known*, the textbook proof; "
                "*reframing*, the proof runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is "
                "written in moves; *unsure*, only a literature search could say; *new* is given only after one. **Scope**: "

@@ -331,7 +331,7 @@ Grouped by reason. "Lens" means: does the fuller theory touch what failed? In ev
   Sato–Tate, the prime-dial wall and Dahlquist, copies points vs Lee–Yang, Borger lifts); curved space (sombrero,
   scalar place dial); Newton's G (all G dials, running beyond one loop); Navier–Stokes (Osgood for NS, jets, NS
   rungs, the same-shape search).
-- **Not closed, only paused or not chosen:** the rolling dark-energy dial (supernova test on hold), the exploration runners-up, Haldane crowding (deferred, picked up under R4).
+- **Not closed, only paused or not chosen:** the rolling dark-energy dial (supernova test on hold at the maintainer's request), the exploration runners-up, Haldane crowding (deferred, picked up under R4).
 
 ## Sources for the new names
 

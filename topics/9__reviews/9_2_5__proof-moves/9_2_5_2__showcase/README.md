@@ -443,7 +443,7 @@ coefficients" into "it is this product of root arrows" needs the factorisation, 
 algebra, and the core has that only with analytic hypotheses (`fta_huge`, round 2). So for Lee–Yang the chain is:
 far-piece bound (open) → equal turns (proved) → equal zeros (proved, given the factorisation).
 
-**The Mathlib side (Dec 11).** That gap is closed with Mathlib. Mathlib v4.37.0-rc1 has no
+**The Mathlib side (Dec 11).** That gap is closed on the Mathlib side. Mathlib v4.37.0-rc1 has no
 argument principle and no Rouché theorem by name, but it has every part, including the factorisation the core
 lacks: `extract_zeros_poles` writes a function analytic on a closed disc as ∏ (z − u)ⁿ times a function with no
 zeros there. [`MathlibMap/ArgPrinciple.lean`](../../9_1_4__mathlib-map/MathlibMap/ArgPrinciple.lean) puts the parts

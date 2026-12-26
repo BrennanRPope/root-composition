@@ -11,7 +11,7 @@ included.
 The question: build a bridge between the actual Navier–Stokes equations and a
 graphics-program abstraction over them, and see whether the whole system can have a granularity dial. It ties to the
 vortex charts of [6.2.8](../6_2_8__viscous-pins/README.md): the operation has to identify the larger systems, and an event
-tells it that a new coordinate system is in play. A renormalization-style flow fits better than a switch: it is a rule of
+tells it that a new coordinate system is in play. A renormalization-style flow is preferred to a switch: the dial should be a rule of
 mathematics, not a computer program. The dial is built on Marie Farge and Kai Schneider's wavelet split, with credit to
 them, while the problem is also reworked in the operation's own terms to look for other small finds.
 
@@ -138,8 +138,8 @@ complex, a turn about a pin of its own (a chart, as on 6.2.8); when det ∇u < 0
 sign of det ∇u is the Okubo–Weiss criterion (Okubo 1970, Weiss 1991), so "a chart is born" would be "a patch where the
 slope turns complex gains circulation". The code for it is in `grain.py` (`turn_share`, `charts`).
 
-it was set aside: it doesn't feel universal, and a dial should flow, not switch. The confinement result
-above is the measured version of his worry. The idea stays here as a note; nothing below uses it.
+The maintainer set it aside: it doesn't feel universal, and a dial should flow, not switch. The confinement result
+above is the measured version of that worry. The idea stays here as a note; nothing below uses it.
 
 ## 5. The dial as wavelet scale (Farge and Schneider, credited)
 

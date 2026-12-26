@@ -147,7 +147,7 @@ and anneal kept turns (C78), carry a time direction, so they are forced fits by 
 reads axiom 3 as settling to exact agreement (AXIOMS.md, axiom 7), which a lossless update never does; with no time
 direction, "tend to agree" has to mean "pulled toward", not "settles at". With the maintainer's approval (Dec 3), axiom
 5's note on [AXIOMS.md](../../../../../../docs/AXIOMS.md) now rests on "fewest entries"; its flag stands. Later the same
-day it was swapped, and it now rests on round 2's
+day, again with the maintainer's approval, it was swapped, and it now rests on round 2's
 reading instead: every motion a frame's update allows is set by the pull. Round 3 shows that reading is the same as
 "with no pull, a frame's clock runs steady", a statement about axiom 2's clock; whether axiom 2 already says it is
 the maintainer's call.
