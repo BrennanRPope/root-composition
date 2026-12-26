@@ -18,6 +18,10 @@ open TwistedBoosts
 -- Two boosts on dial −1: X = 1 + 11 and Y = 2, and the speeds add off the diagonal.
 #guard boost (-1) ⟨1, 2⟩ * boost (-1) ⟨3, 4⟩ = ⟨⟨12, 2⟩, ⟨4, 6⟩, ⟨4, -6⟩, ⟨12, -2⟩⟩
 
+-- The same X and Y from the sum's divisor, 1 + (1 − 2i)(3 + 4i) = 12 − 2i, and the size |α|² + q|β|² kept: 5 − 25.
+#guard den (-1) ⟨1, 2⟩ ⟨3, 4⟩ = ⟨12, -2⟩
+#guard sdet (-1) ⟨1, 2⟩ ⟨3, 4⟩ = -20
+
 -- The shape on dial 1: −(3 − 4i) below, and the conjugate of 1 + 2i at the bottom right.
 #guard shape 1 ⟨1, 2⟩ ⟨3, 4⟩ = ⟨⟨1, 2⟩, ⟨3, 4⟩, ⟨-3, 4⟩, ⟨1, -2⟩⟩
 

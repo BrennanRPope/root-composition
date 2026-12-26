@@ -37,66 +37,44 @@ open scoped CircleOp
 
 set_option linter.unusedSectionVars false
 
-/-! ## 0. The operation on complex numbers -/
-
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
-namespace Cx
-/-- The complex circle operation z ◯ w = z + w + zw. -/
-def ma (z w : ComplexNumber R) : ComplexNumber R := add (add z w) (mul z w)
-/-- n copies of z under the complex circle operation. -/
-def mpowC (z : ComplexNumber R) : Nat → ComplexNumber R
-  | 0 => zero
-  | n + 1 => ma (mpowC z n) z
-end Cx
+/-! ## 1. A spin and a stretch about the wall
 
-open Cx
-
-/-! ## 1. A spin and a stretch about the wall -/
-
-/-- The lift on the complex plane. -/
-theorem ma_lift (z w : ComplexNumber R) : add one (ma z w) = mul (add one z) (add one w) := by
-  apply ComplexNumber.ext <;> simp only [ma, add, mul, one] <;> constructive_ring
-
-theorem ma_comm (z w : ComplexNumber R) : ma z w = ma w z := by
-  apply ComplexNumber.ext <;> simp only [ma, add, mul] <;> constructive_ring
-
-theorem ma_assoc (z w u : ComplexNumber R) : ma (ma z w) u = ma z (ma w u) := by
-  apply ComplexNumber.ext <;> simp only [ma, add, mul] <;> constructive_ring
-
-theorem ma_zero (z : ComplexNumber R) : ma z zero = z := by
-  apply ComplexNumber.ext <;> simp only [ma, add, mul, zero] <;> constructive_ring
+The operation on the complex plane is the library's own, z ◯ w = z + w + z·w, at complex numbers. That 1 + (z ◯ w) is
+(1 + z)(1 + w), and that it commutes, groups and leaves z alone at 0, are the general facts
+`CircleOp.slope_of_circ_equal_product_of_slopes`, `CircleOp.circ_comm`, `CircleOp.circ_assoc` and `CircleOp.circ_zero`. -/
 
 /-- The wall −1 absorbs: it is the fixed point of every map z ↦ z ◯ w. -/
-theorem wall_fixed (w : ComplexNumber R) : ma wall w = wall := by
-  apply ComplexNumber.ext <;> simp only [ma, add, mul, wall] <;> constructive_ring
+theorem wall_fixed (w : ComplexNumber R) : wall ◯ w = wall := by
+  apply ComplexNumber.ext <;> simp only [circ, re_add, im_add, re_mul, im_mul, wall] <;> constructive_ring
 
 /-- Seen from the wall, z ↦ z ◯ w is multiplication by 1 + w: a spin and a stretch. -/
-theorem spin_about_wall (z w : ComplexNumber R) :
-    sub (ma z w) wall = mul (add one w) (sub z wall) := by
-  apply ComplexNumber.ext <;> simp only [ma, add, sub, mul, one, wall] <;> constructive_ring
+theorem spin_about_wall (z w : ComplexNumber R) : z ◯ w - wall = (1 + w) * (z - wall) := by
+  apply ComplexNumber.ext <;>
+    simp only [circ, re_add, im_add, re_sub, im_sub, re_mul, im_mul, re_one, im_one, wall] <;> constructive_ring
 
 /-- The step from z to z ◯ w is the vector w turned and stretched by 1 + z
     (so triangle (−1, 0, w) and triangle (−1, z, z ◯ w) are similar). -/
-theorem step_is_turned_w (z w : ComplexNumber R) : sub (ma z w) z = mul (add one z) w := by
-  apply ComplexNumber.ext <;> simp only [ma, add, sub, mul, one] <;> constructive_ring
+theorem step_is_turned_w (z w : ComplexNumber R) : z ◯ w - z = (1 + z) * w := by
+  unfold circ; constructive_ring
 
 /-- Squared distances from the wall multiply under the circle operation. -/
 theorem wall_distance_mul (z w : ComplexNumber R) :
-    squaredNorm (add one (ma z w)) = squaredNorm (add one z) * squaredNorm (add one w) := by
-  rw [ma_lift, squaredNorm_mul]
+    squaredNorm (1 + (z ◯ w)) = squaredNorm (1 + z) * squaredNorm (1 + w) := by
+  rw [slope_of_circ_equal_product_of_slopes]; exact squaredNorm_mul _ _
 
 /-- The circle |1 + z| = 1 (centre the wall, through 0) is closed under the circle operation. -/
-theorem circle_closed (z w : ComplexNumber R) (hz : squaredNorm (add one z) = 1) (hw : squaredNorm (add one w) = 1) :
-    squaredNorm (add one (ma z w)) = 1 := by
+theorem circle_closed (z w : ComplexNumber R) (hz : squaredNorm (1 + z) = 1) (hw : squaredNorm (1 + w) = 1) :
+    squaredNorm (1 + (z ◯ w)) = 1 := by
   rw [wall_distance_mul, hz, hw]; constructive_ring
 
 /-- The same circle as an equation: 2x + x² + y² = 0, the k = 1 rotation condition of
     the linear-algebra page. -/
 theorem circle_equation (z : ComplexNumber R) :
-    squaredNorm (add one z) - 1 = 2 * z.re + (z.re * z.re + z.im * z.im) := by
-  simp only [squaredNorm, add, one]; constructive_ring
+    squaredNorm (1 + z) - 1 = 2 * z.re + (z.re * z.re + z.im * z.im) := by
+  simp only [squaredNorm, re_add, im_add, re_one, im_one]; constructive_ring
 
 /-! ## 2. Affine maps that fix the wall -/
 
@@ -118,22 +96,22 @@ theorem mroot_of_unity (ζ : R) (n : Nat) (h : ζ ^ n = 1) : mpow (ζ - 1) n = 0
   rw [e, h]; constructive_ring
 
 /-- n = 4: i − 1 combined by the circle operation four times is 0 (any commutative ring). -/
-theorem gauss_root_four : mpowC (⟨-1, 1⟩ : ComplexNumber R) 4 = zero := by
-  apply ComplexNumber.ext <;> simp only [mpowC, ma, add, mul, zero] <;> constructive_ring
+theorem gauss_root_four : mpow (⟨-1, 1⟩ : ComplexNumber R) 4 = 0 := by
+  apply ComplexNumber.ext <;> simp only [mpow, circ, re_add, im_add, re_mul, im_mul, re_zero, im_zero] <;> constructive_ring
 
 /-- …but not before: twice gives −2, three times gives −1 − i (on the integers). -/
 theorem gauss_root_steps :
-    mpowC (⟨-1, 1⟩ : ComplexNumber Int) 2 = ⟨-2, 0⟩ ∧ mpowC (⟨-1, 1⟩ : ComplexNumber Int) 3 = ⟨-1, -1⟩ := by
+    mpow (⟨-1, 1⟩ : ComplexNumber Int) 2 = ⟨-2, 0⟩ ∧ mpow (⟨-1, 1⟩ : ComplexNumber Int) 3 = ⟨-1, -1⟩ := by
   decide
 
 /-- The four roots of the square combine by the circle operation to −2 (even n). -/
 theorem gauss_roots_total :
-    ma (ma (ma (zero : ComplexNumber Int) ⟨-1, 1⟩) ⟨-2, 0⟩) ⟨-1, -1⟩ = ⟨-2, 0⟩ := by decide
+    (((0 : ComplexNumber Int) ◯ ⟨-1, 1⟩) ◯ ⟨-2, 0⟩) ◯ ⟨-1, -1⟩ = ⟨-2, 0⟩ := by decide
 
 /-- All four lie on the circle |1 + z| = 1. -/
 theorem gauss_roots_on_circle :
-    squaredNorm (add one (⟨-1, 1⟩ : ComplexNumber Int)) = 1 ∧ squaredNorm (add one (⟨-2, 0⟩ : ComplexNumber Int)) = 1 ∧
-    squaredNorm (add one (⟨-1, -1⟩ : ComplexNumber Int)) = 1 ∧ squaredNorm (add one (zero : ComplexNumber Int)) = 1 := by
+    squaredNorm (1 + (⟨-1, 1⟩ : ComplexNumber Int)) = 1 ∧ squaredNorm (1 + (⟨-2, 0⟩ : ComplexNumber Int)) = 1 ∧
+    squaredNorm (1 + (⟨-1, -1⟩ : ComplexNumber Int)) = 1 ∧ squaredNorm (1 + (0 : ComplexNumber Int)) = 1 := by
   decide
 
 /-- Eisenstein numbers a + bω with ω² = −1 − ω. -/
