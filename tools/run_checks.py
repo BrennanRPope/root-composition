@@ -30,7 +30,8 @@ A check line listed in tools/checks_known_stale.txt (it tests a snapshot of a fi
 changed, such as an older theorem count in a topic's Lean file) is reported as STALE, not counted as a
 failure, and lowers the saved pass count by one. Every other line still has to pass.
 A check listed in tools/checks_known_misses.txt records a miss that its page reports. Its FAIL line is reported as MISS, not
-counted as a failure, and the script fails as soon as that check stops missing. Every other line still has to pass.
+counted as a failure, and the script fails as soon as that check stops missing. Every other line still has to pass, the
+script has to end without an error, and its total has to be a pass count ("9/10 passed"), not a count of failures.
 
 Usage: python3 tools/run_checks.py [--jobs N] [--timeout SECONDS] [paths...]
 """
@@ -105,10 +106,11 @@ def passing_lines(text):
     return sum(1 for line in text.splitlines() if PASS_VERDICT.match(line))
 
 
-def reports_failure_of(line, check):
-    """Whether this line is the FAIL verdict of that check, with the label before it or after it."""
-    c = re.escape(check)
-    return bool(re.match(rf"\s*(?:{c}[:)]?\s+\[?(?:FAIL|FAILED)\b|\[?(?:FAIL|FAILED)\]?:?\s+{c}(?![\w.-]))", line))
+def verdict_on(line, check):
+    """The verdict this line gives on that check, "FAIL" or "PASS", with the label before it or after it; None if it gives none."""
+    c, verdict = re.escape(check), r"(FAILED|FAIL|PASSED|PASS|OK)"
+    m = re.match(rf"\s*(?:{c}[:)]?\s+\[?{verdict}\b|\[?{verdict}\]?:?\s+{c}(?![\w.-]))", line)
+    return m and ("FAIL" if (m[1] or m[2]).startswith("FAIL") else "PASS")
 
 
 def run_one(script, timeout, stale_ids=(), cap_threads=True, known_misses=()):
@@ -140,12 +142,16 @@ def run_one(script, timeout, stale_ids=(), cap_threads=True, known_misses=()):
         problems.append(f"exit code {p.returncode}: {tail[:300]}")
     fails = [l.strip() for l in p.stdout.splitlines()
              if FAIL_LINE.match(l) or (FAILED_COUNT.search(l) and not PASS_VERDICT.match(l))]
-    stale = [l for l in fails if any(reports_failure_of(l, i) for i in stale_ids)]
-    misses = [l for l in fails if any(reports_failure_of(l, i) for i in known_misses)]
+    stale = [l for l in fails if any(verdict_on(l, i) == "FAIL" for i in stale_ids)]
+    misses = [l for l in fails if any(verdict_on(l, i) == "FAIL" for i in known_misses)]
     fails = [l for l in fails if l not in stale and l not in misses]
-    for check in known_misses:
-        if not any(reports_failure_of(l, check) for l in misses):
+    for check in known_misses if p.returncode == 0 else ():
+        verdicts = [v for v in (verdict_on(l, check) for l in p.stdout.splitlines()) if v]
+        if verdicts == ["PASS"]:
             problems.append(f"{check} no longer misses: take it off tools/checks_known_misses.txt and update its page")
+        elif verdicts != ["FAIL"]:
+            problems.append(f"{check} is on tools/checks_known_misses.txt, which expects one FAIL line, and it has "
+                            f"{len(verdicts)} verdicts")
     if fails:
         problems.append(f"{len(fails)} failing line(s), first: {fails[0][:200]}")
     if expected is not None:
@@ -212,6 +218,7 @@ def main():
                     sys.exit(f"tools/checks_retired.txt lists {parts[0]}, which does not exist")
                 retired.add(p)
         scripts = [s for s in scripts if s.resolve() not in retired]
+    ever_run = None if a.paths else {s.resolve() for s in scripts}
     # Slow numeric runs (tools/checks_slow.txt: path, then its time in CI) stay out of the per-push
     # run (--quick) and run in their own workflow (--slow-only), started by hand. Nothing is dropped:
     # every script is in exactly one of the two runs.
@@ -227,7 +234,7 @@ def main():
                 slow.add(p)
     # Framework checks (tools/checks_framework.txt) test the framework itself and run on every push
     # (--framework); every other quick script is a research check (--research), run by hand. With the
-    # slow run, every script is in exactly one of the three runs (Brennan, Nov 29).
+    # slow run, every script is in exactly one of the three runs.
     framework = set()
     framework_file = ROOT / "tools" / "checks_framework.txt"
     if framework_file.exists():
@@ -289,6 +296,10 @@ def main():
                 p = (ROOT / parts[0]).resolve()
                 if not p.exists():
                     sys.exit(f"tools/{name} lists {parts[0]}, which does not exist")
+                if len(parts) < 2:
+                    sys.exit(f"tools/{name} lists {parts[0]} without saying which check")
+                if ever_run is not None and p not in ever_run:
+                    sys.exit(f"tools/{name} lists {parts[0]}, which no run includes: it is retired, or not a check script")
                 listed.setdefault(p, []).append(parts[1])
     # Scripts that need most of the runner's memory (tools/checks_run_alone.txt) run after the
     # pool, one at a time, so they never share the machine with other checks.
@@ -312,10 +323,10 @@ def main():
                     sys.exit(f"tools/checks_all_threads.txt lists {parts[0]}, which does not exist")
                 heavy.add(p)
 
-    def run(s):
-        big = s.resolve() in heavy
+    def run(s, by_itself=False):
+        big = s.resolve() in heavy and not by_itself
         return run_one(s, a.timeout * (2 if big else 1), stale_ids.get(s.resolve(), ()),
-                       cap_threads=not big, known_misses=known_misses.get(s.resolve(), ()))
+                       cap_threads=not (big or by_itself), known_misses=known_misses.get(s.resolve(), ()))
 
     pooled = [s for s in scripts if s.resolve() not in alone]
     later = [s for s in scripts if s.resolve() in alone]
@@ -339,8 +350,7 @@ def main():
             report(*r)
     # Run-alone scripts have the machine to themselves, so they keep every core.
     for s in later:
-        report(*run_one(s, a.timeout, stale_ids.get(s.resolve(), ()), cap_threads=False,
-                       known_misses=known_misses.get(s.resolve(), ())))
+        report(*run(s, by_itself=True))
     bad = results.count(False)
     print(f"\n{len(results) - bad} of {len(results)} check scripts pass.")
     if missing:

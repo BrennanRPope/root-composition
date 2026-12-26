@@ -371,7 +371,8 @@ in [`tools/requirements-checks.txt`](tools/requirements-checks.txt) should say s
 that records a miss on purpose goes in `tools/checks_retired.txt`, so CI never shows red on purpose. The whole script stops
 running then, its passing checks too. When one check records a miss and the others still matter, list that check in
 `tools/checks_known_misses.txt` instead, and the script keeps running: the miss is reported as MISS, and the run fails if any
-other check fails or if the miss ever starts passing. Either way the page says what missed.
+other check fails or if the miss ever starts passing. Such a script ends without an error and gives its total as a pass count
+("9/10 passed"), not as a count of failures. Either way the page says what missed.
 
 **SHA256SUMS.** Many newer folders carry a `SHA256SUMS` file: the SHA-256 hash of each file in the folder, one per
 line, so a reader can confirm the files are the ones the write-up describes. To verify a folder, run
