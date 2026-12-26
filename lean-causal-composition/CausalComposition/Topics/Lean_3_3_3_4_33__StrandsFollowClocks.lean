@@ -1,0 +1,916 @@
+/-
+  HEAD
+-/
+import CausalComposition.Topics.Lean_3_3_3_4_32__StrandsAreMotion
+
+namespace StrandsFollowClocks
+
+open CircleOp WhatSetsAClocksRate
+open Lean.Grind (CommSemiring)
+
+/-! ## 1. A record of many strands in two cells -/
+
+attribute [local instance] Lean.Grind.Ring.intCast Lean.Grind.Semiring.natCast
+
+section Pages
+variable {R : Type} [Lean.Grind.CommRing R]
+
+/-- A page says for each strand which of the two cells it stands in: `false` for the first, `true` for the second. -/
+def Page : Nat → Type
+  | 0 => Unit
+  | strands + 1 => Bool × Page strands
+
+/-- A record: a hand on every page. -/
+abbrev Record (R : Type) (strands : Nat) : Type := Page strands → ComplexNumber R
+
+/-- Add up over all pages. -/
+def overPages : (strands : Nat) → (Page strands → R) → R
+  | 0, amount => amount ()
+  | strands + 1, amount => overPages strands (fun rest => amount (false, rest)) + overPages strands fun rest => amount (true, rest)
+
+theorem overPages_congr {strands : Nat} {f g : Page strands → R} (same : ∀ page, f page = g page) : overPages strands f = overPages strands g := congrArg _ (funext same)
+
+theorem overPages_add : (strands : Nat) → (f g : Page strands → R) → overPages strands (fun page => f page + g page) = overPages strands f + overPages strands g
+  | 0, _, _ => rfl
+  | strands + 1, f, g => by
+    show overPages strands (fun rest => f (false, rest) + g (false, rest)) + overPages strands (fun rest => f (true, rest) + g (true, rest)) = (overPages strands _ + overPages strands _) + (overPages strands _ + overPages strands _)
+    rw [overPages_add, overPages_add]; constructive_ring
+
+theorem overPages_times (c : R) : (strands : Nat) → (f : Page strands → R) → overPages strands (fun page => c * f page) = c * overPages strands f
+  | 0, _ => rfl
+  | strands + 1, f => by
+    show overPages strands (fun rest => c * f (false, rest)) + overPages strands (fun rest => c * f (true, rest)) = c * (overPages strands _ + overPages strands _)
+    rw [overPages_times, overPages_times]; constructive_ring
+
+theorem overPages_sub (strands : Nat) (f g : Page strands → R) : overPages strands f - overPages strands g = overPages strands fun page => f page + -1 * g page := by
+  rw [overPages_add, overPages_times]; constructive_ring
+
+theorem overPages_zero : (strands : Nat) → overPages strands (fun _ => (0 : R)) = 0
+  | 0 => rfl
+  | strands + 1 => by show overPages strands _ + overPages strands _ = _; rw [overPages_zero]; constructive_ring
+
+/-- The square on a record: the squares of its hands, over all pages. -/
+def squareOf {strands : Nat} (record : Record R strands) : R := overPages strands fun page => ComplexNumber.squaredNorm (record page)
+
+/-- How many more strands a page has in the first cell than in the second. -/
+def unevenness : {strands : Nat} → Page strands → Int
+  | 0, _ => 0
+  | _ + 1, (second, rest) => unevenness rest + if second then -1 else 1
+
+/-- The hand between the cells, each way round. On each page, for each strand that stands in the cell read, the hand on the page where that strand stands in the other one, twice. -/
+def handInto (cell : Bool) : {strands : Nat} → Record R strands → Record R strands
+  | 0, _ => fun _ => 0
+  | _ + 1, record => fun (stands, rest) => handInto cell (fun others => record (stands, others)) rest + if stands = cell then 2 * record (!stands, rest) else 0
+
+/-- Every strand takes the same exchange between the two cells: `stay` of its own hand, and `go` of the other, turned by a quarter turn. -/
+def everyoneExchanges (stay go : R) : {strands : Nat} → Record R strands → Record R strands
+  | 0, record => record
+  | _ + 1, record => fun (stands, rest) => exchange ⟨stay, 0⟩ ⟨0, go⟩ (everyoneExchanges stay go (fun others => record (stands, others)) rest) (everyoneExchanges stay go (fun others => record (!stands, others)) rest)
+
+/-- How many strands of a page stand in a cell. -/
+def standIn (cell : Bool) : {strands : Nat} → Page strands → Nat
+  | 0, _ => 0
+  | _ + 1, (stands, rest) => standIn cell rest + if stands = cell then 1 else 0
+
+/-- Each two strands that stand together add one turn to the page. -/
+def pairsTurn (turn : ComplexNumber R) {strands : Nat} (record : Record R strands) : Record R strands := fun page => pairTurn turn (standIn false page) * pairTurn turn (standIn true page) * record page
+
+/-- One tick of the crowd: everyone exchanges, and then each two strands in a cell add their turn. -/
+def crowdTick (stay go : R) (turn : ComplexNumber R) {strands : Nat} (record : Record R strands) : Record R strands := pairsTurn turn (everyoneExchanges stay go record)
+
+/-! ### Steps that add -/
+
+theorem handInto_adds (cell : Bool) (x y : ComplexNumber R) : {strands : Nat} → (f g : Record R strands) → (page : Page strands) →
+    handInto cell (fun page => x * f page + y * g page) page = x * handInto cell f page + y * handInto cell g page
+  | 0, _, _, _ => by show (0 : ComplexNumber R) = x * 0 + y * 0; constructive_ring
+  | _ + 1, f, g, (stands, rest) => by
+    show handInto cell (fun others => x * f (stands, others) + y * g (stands, others)) rest + (if stands = cell then 2 * (x * f (!stands, rest) + y * g (!stands, rest)) else 0) =
+      x * (handInto cell (fun others => f (stands, others)) rest + if stands = cell then 2 * f (!stands, rest) else 0) + y * (handInto cell (fun others => g (stands, others)) rest + if stands = cell then 2 * g (!stands, rest) else 0)
+    rw [handInto_adds cell x y]; split <;> constructive_ring
+
+theorem everyoneExchanges_adds (stay go : R) (x y : ComplexNumber R) : {strands : Nat} → (f g : Record R strands) → (page : Page strands) →
+    everyoneExchanges stay go (fun page => x * f page + y * g page) page = x * everyoneExchanges stay go f page + y * everyoneExchanges stay go g page
+  | 0, _, _, _ => rfl
+  | _ + 1, f, g, (stands, rest) => by
+    show ⟨stay, 0⟩ * everyoneExchanges stay go (fun others => x * f (stands, others) + y * g (stands, others)) rest + ⟨0, go⟩ * everyoneExchanges stay go (fun others => x * f (!stands, others) + y * g (!stands, others)) rest =
+      x * (⟨stay, 0⟩ * _ + ⟨0, go⟩ * _) + y * (⟨stay, 0⟩ * _ + ⟨0, go⟩ * _)
+    rw [everyoneExchanges_adds stay go x y, everyoneExchanges_adds stay go x y]; constructive_ring
+
+/-- The exchange holds the square on the record. -/
+theorem squareOf_everyoneExchanges {stay go : R} (whole : stay * stay + go * go = 1) : {strands : Nat} → (record : Record R strands) → squareOf (everyoneExchanges stay go record) = squareOf record
+  | 0, _ => rfl
+  | strands + 1, record => by
+    let near := everyoneExchanges stay go fun others => record (false, others)
+    let far := everyoneExchanges stay go fun others => record (true, others)
+    show overPages strands (fun rest => ComplexNumber.squaredNorm (⟨stay, 0⟩ * near rest + ⟨0, go⟩ * far rest)) + overPages strands (fun rest => ComplexNumber.squaredNorm (⟨stay, 0⟩ * far rest + ⟨0, go⟩ * near rest)) = squareOf (fun others => record (false, others)) + squareOf fun others => record (true, others)
+    rw [← overPages_add, ← squareOf_everyoneExchanges whole fun others => record (false, others), ← squareOf_everyoneExchanges whole fun others => record (true, others)]
+    unfold squareOf
+    rw [← overPages_add]
+    refine overPages_congr fun rest => ?_
+    show (stay * (near rest).re - 0 * (near rest).im + (0 * (far rest).re - go * (far rest).im)) * (stay * (near rest).re - 0 * (near rest).im + (0 * (far rest).re - go * (far rest).im)) + (stay * (near rest).im + 0 * (near rest).re + (0 * (far rest).im + go * (far rest).re)) * (stay * (near rest).im + 0 * (near rest).re + (0 * (far rest).im + go * (far rest).re)) +
+      ((stay * (far rest).re - 0 * (far rest).im + (0 * (near rest).re - go * (near rest).im)) * (stay * (far rest).re - 0 * (far rest).im + (0 * (near rest).re - go * (near rest).im)) + (stay * (far rest).im + 0 * (far rest).re + (0 * (near rest).im + go * (near rest).re)) * (stay * (far rest).im + 0 * (far rest).re + (0 * (near rest).im + go * (near rest).re))) =
+      ((near rest).re * (near rest).re + (near rest).im * (near rest).im) + ((far rest).re * (far rest).re + (far rest).im * (far rest).im)
+    have grown : ∀ m : R, m = (stay * stay + go * go) * m := fun m => by rw [whole]; constructive_ring
+    rw [grown ((near rest).re * (near rest).re + (near rest).im * (near rest).im), grown ((far rest).re * (far rest).re + (far rest).im * (far rest).im)]; constructive_ring
+
+/-- Four at once. -/
+theorem everyoneExchanges_adds_four (stay go : R) (w x y z : ComplexNumber R) {strands : Nat} (e f g h : Record R strands) (page : Page strands) :
+    everyoneExchanges stay go (fun page => w * e page + x * f page + (y * g page + z * h page)) page = w * everyoneExchanges stay go e page + x * everyoneExchanges stay go f page + (y * everyoneExchanges stay go g page + z * everyoneExchanges stay go h page) := by
+  rw [show (fun page => w * e page + x * f page + (y * g page + z * h page)) = fun page => 1 * (w * e page + x * f page) + 1 * (y * g page + z * h page) from funext fun page => by constructive_ring,
+    everyoneExchanges_adds stay go 1 1, everyoneExchanges_adds, everyoneExchanges_adds]; constructive_ring
+
+/-! ### What an exchange does to the unevenness and to the hands -/
+
+theorem squareOf_times (c : ComplexNumber R) {strands : Nat} (record : Record R strands) : squareOf (fun page => c * record page) = ComplexNumber.squaredNorm c * squareOf record :=
+  (overPages_congr fun page => ComplexNumber.squaredNorm_mul c (record page)).trans (overPages_times _ _ _)
+
+/-- What two records do together: the along parts of their hands, over all pages. -/
+def alongEachOther {strands : Nat} (f g : Record R strands) : R := overPages strands fun page => (f page).re * (g page).re + (f page).im * (g page).im
+
+theorem squareOf_add_times {strands : Nat} (x y : R) (f g : Record R strands) : squareOf (fun page => ⟨x, 0⟩ * f page + ⟨y, 0⟩ * g page) = x * x * squareOf f + (2 * (x * y) * alongEachOther f g + y * y * squareOf g) := by
+  unfold squareOf alongEachOther
+  rw [← overPages_times, ← overPages_times, ← overPages_times, ← overPages_add, ← overPages_add]
+  refine overPages_congr fun page => ?_
+  show (x * (f page).re - 0 * (f page).im + (y * (g page).re - 0 * (g page).im)) * (x * (f page).re - 0 * (f page).im + (y * (g page).re - 0 * (g page).im)) + (x * (f page).im + 0 * (f page).re + (y * (g page).im + 0 * (g page).re)) * (x * (f page).im + 0 * (f page).re + (y * (g page).im + 0 * (g page).re)) =
+    x * x * ((f page).re * (f page).re + (f page).im * (f page).im) + (2 * (x * y) * ((f page).re * (g page).re + (f page).im * (g page).im) + y * y * ((g page).re * (g page).re + (g page).im * (g page).im))
+  constructive_ring
+
+/-- How uneven a page is, as a number, times its hand. -/
+def weighUnevenness {strands : Nat} (record : Record R strands) : Record R strands := fun page => ⟨((unevenness page : Int) : R), 0⟩ * record page
+
+theorem weighUnevenness_first {strands : Nat} (record : Record R (strands + 1)) (rest : Page strands) : weighUnevenness record (false, rest) = weighUnevenness (fun others => record (false, others)) rest + record (false, rest) := by
+  show (⟨((unevenness rest + 1 : Int) : R), 0⟩ : ComplexNumber R) * record (false, rest) = ⟨((unevenness rest : Int) : R), 0⟩ * record (false, rest) + record (false, rest)
+  rw [Lean.Grind.Ring.intCast_add, Lean.Grind.Ring.intCast_one]
+  refine ComplexNumber.ext ?_ ?_
+  · show (((unevenness rest : Int) : R) + 1) * (record (false, rest)).re - 0 * (record (false, rest)).im = ((unevenness rest : Int) : R) * (record (false, rest)).re - 0 * (record (false, rest)).im + (record (false, rest)).re; constructive_ring
+  · show (((unevenness rest : Int) : R) + 1) * (record (false, rest)).im + 0 * (record (false, rest)).re = ((unevenness rest : Int) : R) * (record (false, rest)).im + 0 * (record (false, rest)).re + (record (false, rest)).im; constructive_ring
+
+theorem weighUnevenness_second {strands : Nat} (record : Record R (strands + 1)) (rest : Page strands) : weighUnevenness record (true, rest) = weighUnevenness (fun others => record (true, others)) rest - record (true, rest) := by
+  show (⟨((unevenness rest + -1 : Int) : R), 0⟩ : ComplexNumber R) * record (true, rest) = ⟨((unevenness rest : Int) : R), 0⟩ * record (true, rest) - record (true, rest)
+  rw [Lean.Grind.Ring.intCast_add, Lean.Grind.Ring.intCast_neg, Lean.Grind.Ring.intCast_one]
+  refine ComplexNumber.ext ?_ ?_
+  · show (((unevenness rest : Int) : R) + -1) * (record (true, rest)).re - 0 * (record (true, rest)).im = ((unevenness rest : Int) : R) * (record (true, rest)).re - 0 * (record (true, rest)).im - (record (true, rest)).re; constructive_ring
+  · show (((unevenness rest : Int) : R) + -1) * (record (true, rest)).im + 0 * (record (true, rest)).re = ((unevenness rest : Int) : R) * (record (true, rest)).im + 0 * (record (true, rest)).re - (record (true, rest)).im; constructive_ring
+
+/-- What the unevenness was before the exchange that made it what it is. A and G are the two weights, G with its quarter turn. -/
+def unevennessBefore (A G : ComplexNumber R) {strands : Nat} (record : Record R strands) : Record R strands := fun page =>
+  (A * A + G * G) * weighUnevenness record page + A * G * handInto false record page + (-(A * G) * handInto true record page + 0 * record page)
+
+theorem unevenness_after_exchange {stay go : R} (whole : stay * stay + go * go = 1) : {strands : Nat} → (record : Record R strands) → (page : Page strands) →
+    weighUnevenness (everyoneExchanges stay go record) page = everyoneExchanges stay go (unevennessBefore ⟨stay, 0⟩ ⟨0, go⟩ record) page
+  | 0, record, page => by
+    show (⟨((0 : Int) : R), 0⟩ : ComplexNumber R) * record page = (⟨stay, 0⟩ * ⟨stay, 0⟩ + ⟨0, go⟩ * ⟨0, go⟩) * (⟨((0 : Int) : R), 0⟩ * record page) + ⟨stay, 0⟩ * ⟨0, go⟩ * 0 + (-(⟨stay, 0⟩ * ⟨0, go⟩) * 0 + 0 * record page)
+    rw [show (⟨((0 : Int) : R), 0⟩ : ComplexNumber R) = 0 by rw [Lean.Grind.Ring.intCast_zero]; rfl]; constructive_ring
+  | strands + 1, record, (stands, rest) => by
+    have one_weight : (⟨stay, 0⟩ : ComplexNumber R) * ⟨stay, 0⟩ - ⟨0, go⟩ * ⟨0, go⟩ = 1 := ComplexNumber.ext (by show stay * stay - 0 * 0 - (0 * 0 - go * go) = 1; rw [← whole]; constructive_ring) (by show stay * 0 + 0 * stay - (0 * go + go * 0) = 0; constructive_ring)
+    generalize hA : (⟨stay, 0⟩ : ComplexNumber R) = A at one_weight ⊢
+    generalize hG : (⟨0, go⟩ : ComplexNumber R) = G at one_weight ⊢
+    let first : Record R strands := fun others => record (false, others)
+    let second : Record R strands := fun others => record (true, others)
+    have known_first := unevenness_after_exchange whole first rest
+    have known_second := unevenness_after_exchange whole second rest
+    rw [hA, hG] at known_first known_second
+    have at_first : everyoneExchanges stay go (fun others => unevennessBefore A G record (false, others)) rest = weighUnevenness (everyoneExchanges stay go first) rest + (A * A + G * G) * everyoneExchanges stay go first rest + 2 * (A * G) * everyoneExchanges stay go second rest := by
+      rw [known_first, show (fun others => unevennessBefore A G record (false, others)) = fun others => 1 * unevennessBefore A G first others + (A * A + G * G) * first others + (2 * (A * G) * second others + 0 * first others) from funext fun others => by
+        show (A * A + G * G) * weighUnevenness record (false, others) + A * G * (handInto false first others + 2 * second others) + (-(A * G) * (handInto true first others + 0) + 0 * first others) = 1 * ((A * A + G * G) * weighUnevenness first others + A * G * handInto false first others + (-(A * G) * handInto true first others + 0 * first others)) + (A * A + G * G) * first others + (2 * (A * G) * second others + 0 * first others)
+        rw [weighUnevenness_first]; constructive_ring, everyoneExchanges_adds_four]; constructive_ring
+    have at_second : everyoneExchanges stay go (fun others => unevennessBefore A G record (true, others)) rest = weighUnevenness (everyoneExchanges stay go second) rest - (A * A + G * G) * everyoneExchanges stay go second rest - 2 * (A * G) * everyoneExchanges stay go first rest := by
+      rw [known_second, show (fun others => unevennessBefore A G record (true, others)) = fun others => 1 * unevennessBefore A G second others + -(A * A + G * G) * second others + (-(2 * (A * G)) * first others + 0 * first others) from funext fun others => by
+        show (A * A + G * G) * weighUnevenness record (true, others) + A * G * (handInto false second others + 0) + (-(A * G) * (handInto true second others + 2 * first others) + 0 * second others) = 1 * ((A * A + G * G) * weighUnevenness second others + A * G * handInto false second others + (-(A * G) * handInto true second others + 0 * second others)) + -(A * A + G * G) * second others + (-(2 * (A * G)) * first others + 0 * first others)
+        rw [weighUnevenness_second]; constructive_ring, everyoneExchanges_adds_four]; constructive_ring
+    have grown : ∀ m : ComplexNumber R, m = (A * A - G * G) * m := fun m => by rw [one_weight]; constructive_ring
+    cases stands
+    · rw [weighUnevenness_first]
+      show ⟨((unevenness rest : Int) : R), 0⟩ * (⟨stay, 0⟩ * everyoneExchanges stay go first rest + ⟨0, go⟩ * everyoneExchanges stay go second rest) + (⟨stay, 0⟩ * everyoneExchanges stay go first rest + ⟨0, go⟩ * everyoneExchanges stay go second rest) =
+        ⟨stay, 0⟩ * everyoneExchanges stay go (fun others => unevennessBefore A G record (false, others)) rest + ⟨0, go⟩ * everyoneExchanges stay go (fun others => unevennessBefore A G record (true, others)) rest
+      rw [at_first, at_second, hA, hG]
+      refine (congrArg (⟨((unevenness rest : Int) : R), 0⟩ * (A * everyoneExchanges stay go first rest + G * everyoneExchanges stay go second rest) + ·) (grown (A * everyoneExchanges stay go first rest + G * everyoneExchanges stay go second rest))).trans ?_
+      unfold weighUnevenness; constructive_ring
+    · rw [weighUnevenness_second]
+      show ⟨((unevenness rest : Int) : R), 0⟩ * (⟨stay, 0⟩ * everyoneExchanges stay go second rest + ⟨0, go⟩ * everyoneExchanges stay go first rest) - (⟨stay, 0⟩ * everyoneExchanges stay go second rest + ⟨0, go⟩ * everyoneExchanges stay go first rest) =
+        ⟨stay, 0⟩ * everyoneExchanges stay go (fun others => unevennessBefore A G record (true, others)) rest + ⟨0, go⟩ * everyoneExchanges stay go (fun others => unevennessBefore A G record (false, others)) rest
+      rw [at_first, at_second, hA, hG]
+      refine (congrArg (⟨((unevenness rest : Int) : R), 0⟩ * (A * everyoneExchanges stay go second rest + G * everyoneExchanges stay go first rest) - ·) (grown (A * everyoneExchanges stay go second rest + G * everyoneExchanges stay go first rest))).trans ?_
+      unfold weighUnevenness; constructive_ring
+
+theorem eq_of_add_equal {l r x y : ComplexNumber R} (equal : x = y) (sums : l + x = r + y) : l = r := by
+  rw [show l = l + x - x by constructive_ring, sums, ← equal]; constructive_ring
+
+/-- What the hand into a cell was before the exchange. `way` is 1 for the first cell and −1 for the second. -/
+def handBefore (cell : Bool) (way A G : ComplexNumber R) {strands : Nat} (record : Record R strands) : Record R strands := fun page =>
+  1 * handInto cell record page + way * (G * G) * handInto false record page + (-(way * (G * G)) * handInto true record page + way * (2 * (A * G)) * weighUnevenness record page)
+
+theorem hand_after_exchange {stay go : R} (whole : stay * stay + go * go = 1) (cell : Bool) : {strands : Nat} → (record : Record R strands) → (page : Page strands) →
+    handInto cell (everyoneExchanges stay go record) page = everyoneExchanges stay go (handBefore cell (if cell then -1 else 1) ⟨stay, 0⟩ ⟨0, go⟩ record) page
+  | 0, record, page => by
+    show (0 : ComplexNumber R) = 1 * 0 + (if cell then -1 else 1) * (⟨0, go⟩ * ⟨0, go⟩) * 0 + (-((if cell then -1 else 1) * (⟨0, go⟩ * ⟨0, go⟩)) * 0 + (if cell then -1 else 1) * (2 * (⟨stay, 0⟩ * ⟨0, go⟩)) * (⟨((0 : Int) : R), 0⟩ * record page))
+    rw [show (⟨((0 : Int) : R), 0⟩ : ComplexNumber R) = 0 by rw [Lean.Grind.Ring.intCast_zero]; rfl]; constructive_ring
+  | strands + 1, record, (stands, rest) => by
+    have one_weight : (⟨stay, 0⟩ : ComplexNumber R) * ⟨stay, 0⟩ - ⟨0, go⟩ * ⟨0, go⟩ = 1 := ComplexNumber.ext (by show stay * stay - 0 * 0 - (0 * 0 - go * go) = 1; rw [← whole]; constructive_ring) (by show stay * 0 + 0 * stay - (0 * go + go * 0) = 0; constructive_ring)
+    let first : Record R strands := fun others => record (false, others)
+    let second : Record R strands := fun others => record (true, others)
+    have known_first := hand_after_exchange whole cell first rest
+    have known_second := hand_after_exchange whole cell second rest
+    have together : ∀ f g : Record R strands, handInto cell (fun others => ⟨stay, 0⟩ * f others + ⟨0, go⟩ * g others) rest = ⟨stay, 0⟩ * handInto cell f rest + ⟨0, go⟩ * handInto cell g rest := fun f g => handInto_adds cell _ _ f g rest
+    generalize hA : (⟨stay, 0⟩ : ComplexNumber R) = A at one_weight known_first known_second together ⊢
+    generalize hG : (⟨0, go⟩ : ComplexNumber R) = G at one_weight known_first known_second together ⊢
+    generalize hw : (if cell = true then (-1 : ComplexNumber R) else 1) = way at known_first known_second ⊢
+    have at_first : everyoneExchanges stay go (fun others => handBefore cell way A G record (false, others)) rest = handInto cell (everyoneExchanges stay go first) rest + (if false = cell then 2 else 0) * everyoneExchanges stay go second rest + way * (2 * (G * G) * everyoneExchanges stay go second rest + 2 * (A * G) * everyoneExchanges stay go first rest) := by
+      rw [known_first, show (fun others => handBefore cell way A G record (false, others)) = fun others => 1 * handBefore cell way A G first others + (if false = cell then 2 else 0) * second others + (way * (2 * (G * G)) * second others + way * (2 * (A * G)) * first others) from funext fun others => by
+        show 1 * (handInto cell first others + if false = cell then 2 * second others else 0) + way * (G * G) * (handInto false first others + 2 * second others) + (-(way * (G * G)) * (handInto true first others + 0) + way * (2 * (A * G)) * weighUnevenness record (false, others)) =
+          1 * (1 * handInto cell first others + way * (G * G) * handInto false first others + (-(way * (G * G)) * handInto true first others + way * (2 * (A * G)) * weighUnevenness first others)) + (if false = cell then 2 else 0) * second others + (way * (2 * (G * G)) * second others + way * (2 * (A * G)) * first others)
+        rw [weighUnevenness_first]; split <;> constructive_ring, everyoneExchanges_adds_four]; constructive_ring
+    have at_second : everyoneExchanges stay go (fun others => handBefore cell way A G record (true, others)) rest = handInto cell (everyoneExchanges stay go second) rest + (if true = cell then 2 else 0) * everyoneExchanges stay go first rest - way * (2 * (G * G) * everyoneExchanges stay go first rest + 2 * (A * G) * everyoneExchanges stay go second rest) := by
+      rw [known_second, show (fun others => handBefore cell way A G record (true, others)) = fun others => 1 * handBefore cell way A G second others + (if true = cell then 2 else 0) * first others + (-(way * (2 * (G * G))) * first others + -(way * (2 * (A * G))) * second others) from funext fun others => by
+        show 1 * (handInto cell second others + if true = cell then 2 * first others else 0) + way * (G * G) * (handInto false second others + 0) + (-(way * (G * G)) * (handInto true second others + 2 * first others) + way * (2 * (A * G)) * weighUnevenness record (true, others)) =
+          1 * (1 * handInto cell second others + way * (G * G) * handInto false second others + (-(way * (G * G)) * handInto true second others + way * (2 * (A * G)) * weighUnevenness second others)) + (if true = cell then 2 else 0) * first others + (-(way * (2 * (G * G))) * first others + -(way * (2 * (A * G))) * second others)
+        rw [weighUnevenness_second]; split <;> constructive_ring, everyoneExchanges_adds_four]; constructive_ring
+    have weights (m : ComplexNumber R) : (A * A - G * G) * m = m := by rw [one_weight]; constructive_ring
+    let near := everyoneExchanges stay go first rest
+    let far := everyoneExchanges stay go second rest
+    cases stands
+    · show handInto cell (fun others => ⟨stay, 0⟩ * everyoneExchanges stay go first others + ⟨0, go⟩ * everyoneExchanges stay go second others) rest + (if false = cell then 2 * (⟨stay, 0⟩ * far + ⟨0, go⟩ * near) else 0) =
+        ⟨stay, 0⟩ * everyoneExchanges stay go (fun others => handBefore cell way A G record (false, others)) rest + ⟨0, go⟩ * everyoneExchanges stay go (fun others => handBefore cell way A G record (true, others)) rest
+      rw [at_first, at_second, hA, hG, together]
+      cases cell
+      · subst hw
+        refine eq_of_add_equal (weights (2 * G * near)) ?_
+        show _ + 2 * (A * far + G * near) + _ = A * (_ + 2 * far + 1 * (2 * (G * G) * far + 2 * (A * G) * near)) + G * (_ + 0 * near - 1 * (2 * (G * G) * near + 2 * (A * G) * far)) + _; constructive_ring
+      · subst hw
+        refine eq_of_add_equal (weights (-(2 * G * near))) ?_
+        show _ + (0 : ComplexNumber R) + _ = A * (_ + 0 * far + -1 * (2 * (G * G) * far + 2 * (A * G) * near)) + G * (_ + 2 * near - -1 * (2 * (G * G) * near + 2 * (A * G) * far)) + _; constructive_ring
+    · show handInto cell (fun others => ⟨stay, 0⟩ * everyoneExchanges stay go second others + ⟨0, go⟩ * everyoneExchanges stay go first others) rest + (if true = cell then 2 * (⟨stay, 0⟩ * near + ⟨0, go⟩ * far) else 0) =
+        ⟨stay, 0⟩ * everyoneExchanges stay go (fun others => handBefore cell way A G record (true, others)) rest + ⟨0, go⟩ * everyoneExchanges stay go (fun others => handBefore cell way A G record (false, others)) rest
+      rw [at_first, at_second, hA, hG, together]
+      cases cell
+      · subst hw
+        refine eq_of_add_equal (weights (-(2 * G * far))) ?_
+        show _ + (0 : ComplexNumber R) + _ = A * (_ + 0 * near - 1 * (2 * (G * G) * near + 2 * (A * G) * far)) + G * (_ + 2 * far + 1 * (2 * (G * G) * far + 2 * (A * G) * near)) + _; constructive_ring
+      · subst hw
+        refine eq_of_add_equal (weights (2 * G * far)) ?_
+        show _ + 2 * (A * near + G * far) + _ = A * (_ + 2 * near - -1 * (2 * (G * G) * near + 2 * (A * G) * far)) + G * (_ + 0 * far + -1 * (2 * (G * G) * far + 2 * (A * G) * near)) + _; constructive_ring
+
+theorem conjugate_mul_self_of_one {z : ComplexNumber R} (whole : ComplexNumber.squaredNorm z = 1) : ComplexNumber.conjugate z * z = 1 := by
+  refine ComplexNumber.ext ?_ ?_
+  · show z.re * z.re - -z.im * z.im = 1
+    rw [← whole]; show _ = z.re * z.re + z.im * z.im; constructive_ring
+  · show z.re * z.im + -z.im * z.re = 0; constructive_ring
+
+/-! ### What the turn for each two does to the hands -/
+
+/-- Weigh the pages by a number that goes by how many stand in either cell. If moving one strand across changes the number from g to g', the hand comes out weighed by g'. -/
+theorem handInto_weighed_first : {strands : Nat} → {g g' : Nat → Nat → ComplexNumber R} → (∀ a b, g a (b + 1) = g' (a + 1) b) → (record : Record R strands) → (page : Page strands) →
+    handInto false (fun page => g (standIn false page) (standIn true page) * record page) page = g' (standIn false page) (standIn true page) * handInto false record page
+  | 0, _, g', _, _, page => by show (0 : ComplexNumber R) = g' 0 0 * 0; constructive_ring
+  | _ + 1, g, g', across, record, (false, rest) => by
+    show handInto false (fun others => g (standIn false others + 1) (standIn true others) * record (false, others)) rest + 2 * (g (standIn false rest) (standIn true rest + 1) * record (true, rest)) =
+      g' (standIn false rest + 1) (standIn true rest) * (handInto false (fun others => record (false, others)) rest + 2 * record (true, rest))
+    rw [handInto_weighed_first (g := fun a b => g (a + 1) b) (g' := fun a b => g' (a + 1) b) (fun a b => across (a + 1) b), across]; constructive_ring
+  | _ + 1, g, g', across, record, (true, rest) => by
+    show handInto false (fun others => g (standIn false others) (standIn true others + 1) * record (true, others)) rest + 0 = g' (standIn false rest) (standIn true rest + 1) * (handInto false (fun others => record (true, others)) rest + 0)
+    rw [handInto_weighed_first (g := fun a b => g a (b + 1)) (g' := fun a b => g' a (b + 1)) (fun a b => across a (b + 1))]; constructive_ring
+
+theorem handInto_weighed_second : {strands : Nat} → {g g' : Nat → Nat → ComplexNumber R} → (∀ a b, g (a + 1) b = g' a (b + 1)) → (record : Record R strands) → (page : Page strands) →
+    handInto true (fun page => g (standIn false page) (standIn true page) * record page) page = g' (standIn false page) (standIn true page) * handInto true record page
+  | 0, _, g', _, _, page => by show (0 : ComplexNumber R) = g' 0 0 * 0; constructive_ring
+  | _ + 1, g, g', across, record, (true, rest) => by
+    show handInto true (fun others => g (standIn false others) (standIn true others + 1) * record (true, others)) rest + 2 * (g (standIn false rest + 1) (standIn true rest) * record (false, rest)) =
+      g' (standIn false rest) (standIn true rest + 1) * (handInto true (fun others => record (true, others)) rest + 2 * record (false, rest))
+    rw [handInto_weighed_second (g := fun a b => g a (b + 1)) (g' := fun a b => g' a (b + 1)) (fun a b => across a (b + 1)), across]; constructive_ring
+  | _ + 1, g, g', across, record, (false, rest) => by
+    show handInto true (fun others => g (standIn false others + 1) (standIn true others) * record (false, others)) rest + 0 = g' (standIn false rest + 1) (standIn true rest) * (handInto true (fun others => record (false, others)) rest + 0)
+    rw [handInto_weighed_second (g := fun a b => g (a + 1) b) (g' := fun a b => g' (a + 1) b) (fun a b => across (a + 1) b)]; constructive_ring
+
+theorem unevenness_equal_stand_first_sub_second : {strands : Nat} → (page : Page strands) → unevenness page = (standIn false page : Int) - standIn true page
+  | 0, _ => rfl
+  | _ + 1, (false, rest) => by show unevenness rest + 1 = ((standIn false rest + 1 : Nat) : Int) - (standIn true rest : Nat); rw [unevenness_equal_stand_first_sub_second, Int.natCast_succ]; constructive_ring
+  | _ + 1, (true, rest) => by show unevenness rest + -1 = ((standIn false rest : Nat) : Int) - (standIn true rest + 1 : Nat); rw [unevenness_equal_stand_first_sub_second, Int.natCast_succ]; constructive_ring
+
+/-! ### A crowd that starts even, with one hand -/
+
+/-- Every strand stands in both cells alike, with the same hand from the first to the second. -/
+def evenRecord (hand : ComplexNumber R) : {strands : Nat} → Record R strands
+  | 0, _ => 1
+  | _ + 1, (second, rest) => (if second then hand else 1) * evenRecord hand rest
+
+theorem handInto_times (cell : Bool) (c : ComplexNumber R) {strands : Nat} (record : Record R strands) (page : Page strands) : handInto cell (fun page => c * record page) page = c * handInto cell record page := by
+  rw [show (fun page => c * record page) = fun page => c * record page + 0 * record page from funext fun page => by constructive_ring, handInto_adds]; constructive_ring
+
+/-- The two diagonals of a parallelogram: their squares are the squares of its four sides. -/
+theorem squareOf_add_and_sub {strands : Nat} (f g : Record R strands) {c : ComplexNumber R} (whole : ComplexNumber.squaredNorm c = 1) :
+    squareOf (fun page => f page + c * g page) + squareOf (fun page => f page - c * g page) = 2 * squareOf f + 2 * squareOf g := by
+  rw [show squareOf g = squareOf fun page => c * g page by rw [squareOf_times, whole]; constructive_ring]
+  unfold squareOf
+  rw [← overPages_add, ← overPages_times, ← overPages_times, ← overPages_add]
+  refine overPages_congr fun page => ?_
+  show ComplexNumber.squaredNorm (f page + c * g page) + ComplexNumber.squaredNorm (f page - c * g page) = 2 * ComplexNumber.squaredNorm (f page) + 2 * ComplexNumber.squaredNorm (c * g page)
+  generalize c * g page = z
+  show ((f page).re + z.re) * ((f page).re + z.re) + ((f page).im + z.im) * ((f page).im + z.im) + (((f page).re - z.re) * ((f page).re - z.re) + ((f page).im - z.im) * ((f page).im - z.im)) = 2 * ((f page).re * (f page).re + (f page).im * (f page).im) + 2 * (z.re * z.re + z.im * z.im)
+  constructive_ring
+
+/-- A record whose two halves are such diagonals grows by one square of the even record for each strand. -/
+theorem squareOf_even_step {hand : ComplexNumber R} (whole : ComplexNumber.squaredNorm hand = 1) {strands : Nat} {f : Record R strands} {g : Record R (strands + 1)} {c : ComplexNumber R} (unit : ComplexNumber.squaredNorm c = 1) (known : squareOf f = strands * squareOf (evenRecord hand : Record R strands))
+    (first : ∀ rest, g (false, rest) = f rest + c * evenRecord hand rest) (second : ∀ rest, g (true, rest) = hand * (f rest - c * evenRecord hand rest)) : squareOf g = ((strands + 1 : Nat) : R) * squareOf (evenRecord hand : Record R (strands + 1)) := by
+  show squareOf (fun rest => g (false, rest)) + squareOf (fun rest => g (true, rest)) = _ * (squareOf (fun rest => 1 * evenRecord hand rest) + squareOf fun rest => hand * evenRecord hand rest)
+  rw [show (fun rest => g (false, rest)) = _ from funext first, show (fun rest => g (true, rest)) = _ from funext second, squareOf_times, squareOf_times, squareOf_times, whole, show ComplexNumber.squaredNorm (1 : ComplexNumber R) = 1 by show (1 : R) * 1 + 0 * 0 = 1; constructive_ring]
+  have both := squareOf_add_and_sub f (evenRecord hand) unit
+  rw [known] at both
+  rw [Lean.Grind.Semiring.natCast_succ, show squareOf (fun page => f page + c * evenRecord hand page) + 1 * squareOf (fun page => f page - c * evenRecord hand page) = _ from (by constructive_ring : _ = squareOf (fun page => f page + c * evenRecord hand page) + squareOf (fun page => f page - c * evenRecord hand page)).trans both]
+  constructive_ring
+
+theorem squareOf_uneven_evenRecord {hand : ComplexNumber R} (whole : ComplexNumber.squaredNorm hand = 1) : (strands : Nat) → squareOf (weighUnevenness (evenRecord hand : Record R strands)) = strands * squareOf (evenRecord hand : Record R strands)
+  | 0 => by
+    show (((0 : Int) : R) * 1 - 0 * 0) * (((0 : Int) : R) * 1 - 0 * 0) + (((0 : Int) : R) * 0 + 0 * 1) * (((0 : Int) : R) * 0 + 0 * 1) = ((0 : Nat) : R) * _
+    rw [Lean.Grind.Ring.intCast_zero, Lean.Grind.Semiring.natCast_zero]; constructive_ring
+  | strands + 1 => by
+    refine squareOf_even_step whole (c := 1) (by show (1 : R) * 1 + 0 * 0 = 1; constructive_ring) (squareOf_uneven_evenRecord whole strands) (fun rest => ?_) fun rest => ?_
+    · rw [weighUnevenness_first]; show ⟨((unevenness rest : Int) : R), 0⟩ * (1 * evenRecord hand rest) + 1 * evenRecord hand rest = ⟨((unevenness rest : Int) : R), 0⟩ * evenRecord hand rest + 1 * evenRecord hand rest; constructive_ring
+    · rw [weighUnevenness_second]; show ⟨((unevenness rest : Int) : R), 0⟩ * (hand * evenRecord hand rest) - hand * evenRecord hand rest = hand * (⟨((unevenness rest : Int) : R), 0⟩ * evenRecord hand rest - 1 * evenRecord hand rest); constructive_ring
+
+theorem complex_natCast_succ (n : Nat) : (⟨((n + 1 : Nat) : R), 0⟩ : ComplexNumber R) = ⟨(n : R), 0⟩ + 1 := by
+  rw [Lean.Grind.Semiring.natCast_succ]; exact ComplexNumber.ext rfl (by show (0 : R) = 0 + 0; constructive_ring)
+
+theorem squareOf_first_hand_evenRecord {hand : ComplexNumber R} (whole : ComplexNumber.squaredNorm hand = 1) : (strands : Nat) →
+    squareOf (fun page => handInto false (evenRecord hand : Record R strands) page - ⟨(strands : R), 0⟩ * hand * evenRecord hand page) = strands * squareOf (evenRecord hand : Record R strands)
+  | 0 => by
+    rw [show (fun page => handInto false (evenRecord hand : Record R 0) page - ⟨((0 : Nat) : R), 0⟩ * hand * evenRecord hand page) = fun page => (0 : ComplexNumber R) * evenRecord hand page from funext fun page => by
+      rw [Lean.Grind.Semiring.natCast_zero]; show (0 : ComplexNumber R) - 0 * hand * _ = _; constructive_ring, squareOf_times, Lean.Grind.Semiring.natCast_zero]
+    show ((0 : R) * 0 + 0 * 0) * _ = _; constructive_ring
+  | strands + 1 => by
+    refine squareOf_even_step whole whole (squareOf_first_hand_evenRecord whole strands) (fun rest => ?_) fun rest => ?_
+    · show handInto false (fun others => 1 * evenRecord hand others) rest + 2 * (hand * evenRecord hand rest) - _ * hand * (1 * evenRecord hand rest) = _
+      rw [handInto_times, complex_natCast_succ]; constructive_ring
+    · show handInto false (fun others => hand * evenRecord hand others) rest + 0 - _ * hand * (hand * evenRecord hand rest) = _
+      rw [handInto_times, complex_natCast_succ]; constructive_ring
+
+theorem squareOf_second_hand_evenRecord {hand : ComplexNumber R} (whole : ComplexNumber.squaredNorm hand = 1) : (strands : Nat) →
+    squareOf (fun page => handInto true (evenRecord hand : Record R strands) page - ⟨(strands : R), 0⟩ * ComplexNumber.conjugate hand * evenRecord hand page) = strands * squareOf (evenRecord hand : Record R strands)
+  | 0 => by
+    rw [show (fun page => handInto true (evenRecord hand : Record R 0) page - ⟨((0 : Nat) : R), 0⟩ * ComplexNumber.conjugate hand * evenRecord hand page) = fun page => (0 : ComplexNumber R) * evenRecord hand page from funext fun page => by
+      rw [Lean.Grind.Semiring.natCast_zero]; show (0 : ComplexNumber R) - 0 * ComplexNumber.conjugate hand * _ = _; constructive_ring, squareOf_times, Lean.Grind.Semiring.natCast_zero]
+    show ((0 : R) * 0 + 0 * 0) * _ = _; constructive_ring
+  | strands + 1 => by
+    have undone := conjugate_mul_self_of_one whole
+    refine squareOf_even_step whole (c := -ComplexNumber.conjugate hand) (by
+      rw [← whole]; show -hand.re * -hand.re + - -hand.im * - -hand.im = hand.re * hand.re + hand.im * hand.im; constructive_ring) (squareOf_second_hand_evenRecord whole strands) (fun rest => ?_) fun rest => ?_
+    · show handInto true (fun others => 1 * evenRecord hand others) rest + 0 - _ * ComplexNumber.conjugate hand * (1 * evenRecord hand rest) = _
+      rw [handInto_times, complex_natCast_succ]; constructive_ring
+    · show handInto true (fun others => hand * evenRecord hand others) rest + 2 * (1 * evenRecord hand rest) - _ * ComplexNumber.conjugate hand * (hand * evenRecord hand rest) = _
+      rw [handInto_times, complex_natCast_succ]
+      refine eq_of_add_equal (congrArg (2 * · * evenRecord hand rest) undone) ?_
+      constructive_ring
+
+end Pages
+
+/-! ## 2. Lengths of records, without square roots -/
+
+section Lengths
+variable {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]
+
+theorem overPages_le : {strands : Nat} → {f g : Page strands → R} → (∀ page, f page ≤ g page) → overPages strands f ≤ overPages strands g
+  | 0, _, _, each => each ()
+  | strands + 1, f, g, each => by
+    have first := overPages_le fun rest : Page strands => each (false, rest)
+    have second := overPages_le fun rest : Page strands => each (true, rest)
+    show overPages strands (fun rest => f (false, rest)) + overPages strands (fun rest => f (true, rest)) ≤ overPages strands (fun rest => g (false, rest)) + overPages strands fun rest => g (true, rest)
+    constructive_linarith
+
+theorem squaredNorm_nonneg (z : ComplexNumber R) : 0 ≤ ComplexNumber.squaredNorm z := by
+  have h := Moves.Missing.sq_nonneg z.re
+  have h' := Moves.Missing.sq_nonneg z.im
+  show 0 ≤ z.re * z.re + z.im * z.im; constructive_linarith
+
+theorem squareOf_nonneg {strands : Nat} (record : Record R strands) : 0 ≤ squareOf record := by
+  have h := overPages_le (f := fun _ : Page strands => (0 : R)) fun page => squaredNorm_nonneg (record page)
+  rwa [overPages_zero] at h
+
+/-- **At most so many times as long.** The record is at most `times` as long as one whose square is `whole`. Said with squares, so no square root is needed. -/
+def LengthAtMost (whole : R) {strands : Nat} (record : Record R strands) (times : R) : Prop := 0 ≤ times ∧ squareOf record ≤ times * times * whole
+
+theorem LengthAtMost.more {whole : R} (nonneg : 0 ≤ whole) {strands : Nat} {record : Record R strands} {times more : R} (h : LengthAtMost whole record times) (le : times ≤ more) : LengthAtMost whole record more :=
+  ⟨OrderedFieldFacts.le_trans h.1 le, OrderedFieldFacts.le_trans h.2 (OrderedFieldFacts.mul_le_mul_of_nonneg_right (Moves.Shortcuts.mul_le_mul' h.1 h.1 le le) nonneg)⟩
+
+/-- Page by page no longer, so no longer. -/
+theorem LengthAtMost.of_pages {whole : R} {strands : Nat} {record other : Record R strands} {times : R} (h : LengthAtMost whole other times) (each : ∀ page, ComplexNumber.squaredNorm (record page) ≤ ComplexNumber.squaredNorm (other page)) : LengthAtMost whole record times :=
+  ⟨h.1, OrderedFieldFacts.le_trans (overPages_le each) h.2⟩
+
+omit [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] in
+theorem LengthAtMost.of_equal {whole : R} {strands : Nat} {record other : Record R strands} {times : R} (h : LengthAtMost whole other times) (each : ∀ page, record page = other page) : LengthAtMost whole record times := by
+  rwa [show record = other from funext each]
+
+/-- Times a number of length at most `size`. -/
+theorem LengthAtMost.scaled {whole : R} {strands : Nat} {record : Record R strands} {times : R} (h : LengthAtMost whole record times) {size : R} (size_nonneg : 0 ≤ size) {c : ComplexNumber R} (short : ComplexNumber.squaredNorm c ≤ size * size) :
+    LengthAtMost whole (fun page => c * record page) (size * times) := by
+  refine ⟨OrderedFieldFacts.mul_nonneg size_nonneg h.1, ?_⟩
+  rw [squareOf_times, show size * times * (size * times) * whole = size * size * (times * times * whole) by constructive_ring]
+  exact Moves.Shortcuts.mul_le_mul' (squaredNorm_nonneg c) (squareOf_nonneg _) short h.2
+
+theorem pages_zero_of_square_zero : {strands : Nat} → {record : Record R strands} → squareOf record ≤ 0 → ∀ page, record page = 0
+  | 0, record, short, () => by
+    letI : DecidableEq R := fun a b => decidable_of_iff (a ≤ b ∧ b ≤ a) ⟨fun h => Std.IsPartialOrder.le_antisymm _ _ h.1 h.2, fun h => h ▸ ⟨OrderedFieldFacts.le_refl, OrderedFieldFacts.le_refl⟩⟩
+    change (record ()).re * (record ()).re + (record ()).im * (record ()).im ≤ 0 at short
+    have h := Moves.Missing.sq_nonneg (record ()).re
+    have h' := Moves.Missing.sq_nonneg (record ()).im
+    exact ComplexNumber.ext ((fun h => (OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h).elim id id) (Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) h)) ((fun h => (OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h).elim id id) (Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) h'))
+  | strands + 1, record, short, (stands, rest) => by
+    change squareOf (fun others => record (false, others)) + squareOf (fun others => record (true, others)) ≤ 0 at short
+    have h := squareOf_nonneg fun others => record (false, others)
+    have h' := squareOf_nonneg fun others => record (true, others)
+    cases stands
+    · exact pages_zero_of_square_zero (record := fun others => record (false, others)) (by constructive_linarith) rest
+    · exact pages_zero_of_square_zero (record := fun others => record (true, others)) (by constructive_linarith) rest
+
+/-- Two records point along each other by no more than their lengths allow. Standard terms: the Cauchy–Schwarz inequality. -/
+theorem alongEachOther_le {whole : R} {strands : Nat} {f g : Record R strands} {a b : R} (hf : LengthAtMost whole f a) (hg : LengthAtMost whole g b) : alongEachOther f g ≤ a * b * whole := by
+  have nought_left : ∀ {f g : Record R strands}, squareOf f ≤ 0 → alongEachOther f g = 0 := fun {f g} short => by
+    refine (overPages_congr fun page => ?_).trans (overPages_zero strands)
+    rw [pages_zero_of_square_zero short page]; show (0 : R) * _ + 0 * _ = 0; constructive_ring
+  have turned : alongEachOther f g = alongEachOther g f := overPages_congr fun page => by constructive_ring
+  if a_small : a ≤ 0 then
+    have a_zero := Std.IsPartialOrder.le_antisymm _ _ a_small hf.1
+    have h := hf.2; rw [a_zero] at h ⊢
+    rw [nought_left (by constructive_linarith)]; constructive_linarith
+  else if b_small : b ≤ 0 then
+    have b_zero := Std.IsPartialOrder.le_antisymm _ _ b_small hg.1
+    have h := hg.2; rw [b_zero] at h ⊢
+    rw [turned, nought_left (by constructive_linarith)]; constructive_linarith
+  else
+    have a_pos := OrderedFieldFacts.lt_of_not_le a_small
+    have b_pos := OrderedFieldFacts.lt_of_not_le b_small
+    have square := squareOf_nonneg fun page => ⟨b, 0⟩ * f page + ⟨-a, 0⟩ * g page
+    rw [squareOf_add_times] at square
+    have first := OrderedFieldFacts.mul_le_mul_of_nonneg_left hf.2 (Moves.Missing.sq_nonneg b)
+    have second := OrderedFieldFacts.mul_le_mul_of_nonneg_left hg.2 (Moves.Missing.sq_nonneg a)
+    have both : a * b * alongEachOther f g ≤ a * b * (a * b * whole) := by constructive_linarith
+    exact OrderedFieldFacts.le_of_mul_le_mul_right (by rwa [CommSemiring.mul_comm, CommSemiring.mul_comm _ (a * b)]) (OrderedFieldFacts.mul_pos a_pos b_pos)
+
+/-- **Lengths add.** A sum of two records is at most as long as both together. Standard terms: the triangle inequality. -/
+theorem LengthAtMost.add {whole : R} {strands : Nat} {f g : Record R strands} {a b : R} (hf : LengthAtMost whole f a) (hg : LengthAtMost whole g b) : LengthAtMost whole (fun page => f page + g page) (a + b) := by
+  have cross := alongEachOther_le hf hg
+  have h := hf.1; have h' := hg.1; have s := hf.2; have s' := hg.2
+  refine ⟨by constructive_linarith, ?_⟩
+  have expand := squareOf_add_times 1 1 f g
+  rw [show (fun page => (⟨1, 0⟩ : ComplexNumber R) * f page + ⟨1, 0⟩ * g page) = fun page => f page + g page from funext fun page => by show (1 : ComplexNumber R) * f page + 1 * g page = _; constructive_ring] at expand
+  rw [expand]; constructive_linarith
+
+omit [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] in
+/-- The exchange keeps lengths. -/
+theorem LengthAtMost.exchanged {whole : R} {stay go : R} (weights : stay * stay + go * go = 1) {strands : Nat} {record : Record R strands} {times : R} (h : LengthAtMost whole record times) : LengthAtMost whole (everyoneExchanges stay go record) times :=
+  ⟨h.1, by rw [squareOf_everyoneExchanges weights]; exact h.2⟩
+
+/-- Both hands together are at most twice as long as there are strands. -/
+theorem squareOf_hands_apart : {strands : Nat} → (record : Record R strands) → LengthAtMost (squareOf record) (fun page => handInto false record page - handInto true record page) (2 * (strands : R))
+  | 0, record => by
+    refine ⟨by rw [Lean.Grind.Semiring.natCast_zero]; constructive_linarith, ?_⟩
+    rw [Lean.Grind.Semiring.natCast_zero]
+    show ((0 : R) - 0) * (0 - 0) + (0 - 0) * (0 - 0) ≤ 2 * 0 * (2 * 0) * _
+    constructive_linarith
+  | strands + 1, record => by
+    let first : Record R strands := fun others => record (false, others)
+    let second : Record R strands := fun others => record (true, others)
+    have one := squareOf_hands_apart first
+    have two := squareOf_hands_apart second
+    have others_too : LengthAtMost (squareOf record) (fun page : Page (strands + 1) => handInto false (fun others => record (page.1, others)) page.2 - handInto true (fun others => record (page.1, others)) page.2) (2 * (strands : R)) := by
+      refine ⟨one.1, ?_⟩
+      show squareOf (fun rest => handInto false first rest - handInto true first rest) + squareOf (fun rest => handInto false second rest - handInto true second rest) ≤ 2 * (strands : R) * (2 * (strands : R)) * (squareOf first + squareOf second)
+      have h := one.2; have h' := two.2
+      constructive_linarith
+    have flipped : LengthAtMost (squareOf record) (fun page : Page (strands + 1) => (if page.1 then -2 else 2) * record (!page.1, page.2)) 2 := by
+      refine ⟨by constructive_linarith, OrderedFieldFacts.le_of_eq ?_⟩
+      show squareOf (fun rest => 2 * second rest) + squareOf (fun rest => -2 * first rest) = 2 * 2 * (squareOf first + squareOf second)
+      rw [squareOf_times, squareOf_times]
+      show ((2 : R) * 2 + 0 * 0) * _ + (-(2 : R) * -2 + -0 * -0) * _ = _; constructive_ring
+    have both := others_too.add flipped
+    rw [Lean.Grind.Semiring.natCast_succ, show 2 * ((strands : R) + 1) = 2 * (strands : R) + 2 by constructive_ring]
+    refine both.of_equal fun (stands, rest) => ?_
+    cases stands
+    · show handInto false first rest + 2 * second rest - (handInto true first rest + 0) = handInto false first rest - handInto true first rest + 2 * second rest; constructive_ring
+    · show handInto false second rest + 0 - (handInto true second rest + 2 * first rest) = handInto false second rest - handInto true second rest + -2 * first rest; constructive_ring
+
+end Lengths
+
+/-! ## 3. Turns counted in marks, and a clock that counts them -/
+
+/-- **A dial of small marks.** `turn n` is the turn by n marks, so marks add where turns multiply, and a turn holds lengths. One mark moves a hand of length one by at most `size`. The marks may be as fine as you like. -/
+structure Marks (R : Type) [Lean.Grind.Field R] [LE R] where
+  turn : Int → ComplexNumber R
+  turn_add : ∀ m n, turn (m + n) = turn m * turn n
+  turn_whole : ∀ m, ComplexNumber.squaredNorm (turn m) = 1
+  size : R
+  size_nonneg : 0 ≤ size
+  one_mark_small : ComplexNumber.squaredNorm (turn 1 - 1) ≤ size * size
+
+section Dial
+variable {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]
+
+omit [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] in
+theorem Marks.turn_zero (marks : Marks R) : marks.turn 0 = 1 := by
+  have twice := marks.turn_add 0 0
+  have h := conjugate_mul_self_of_one (marks.turn_whole 0)
+  calc marks.turn 0 = ComplexNumber.conjugate (marks.turn 0) * marks.turn 0 * marks.turn 0 := by rw [h]; constructive_ring
+    _ = ComplexNumber.conjugate (marks.turn 0) * marks.turn (0 + 0) := by rw [twice]; constructive_ring
+    _ = 1 := h
+
+omit [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] in
+theorem Marks.turn_neg (marks : Marks R) (m : Int) : marks.turn (-m) = ComplexNumber.conjugate (marks.turn m) := by
+  have h := conjugate_mul_self_of_one (marks.turn_whole m)
+  calc marks.turn (-m) = ComplexNumber.conjugate (marks.turn m) * marks.turn m * marks.turn (-m) := by rw [h]; constructive_ring
+    _ = ComplexNumber.conjugate (marks.turn m) * marks.turn (m + -m) := by rw [marks.turn_add]; constructive_ring
+    _ = _ := by rw [show m + -m = 0 by constructive_ring, marks.turn_zero]; constructive_ring
+
+omit [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] in
+theorem Marks.turn_pow (marks : Marks R) (m : Int) (n : Nat) : marks.turn m ^ n = marks.turn (m * n) := by
+  induction n with
+  | zero => rw [show m * ((0 : Nat) : Int) = 0 by exact Int.mul_zero m, marks.turn_zero]; rfl
+  | succ n known => rw [show m * ((n + 1 : Nat) : Int) = m * n + m by rw [Int.natCast_succ]; constructive_ring, marks.turn_add, ← known]; rfl
+
+/-- Two numbers of length at most so much: as records of no strands. -/
+theorem squaredNorm_add_le {x y : ComplexNumber R} {a b : R} (a_nonneg : 0 ≤ a) (b_nonneg : 0 ≤ b) (hx : ComplexNumber.squaredNorm x ≤ a * a) (hy : ComplexNumber.squaredNorm y ≤ b * b) : ComplexNumber.squaredNorm (x + y) ≤ (a + b) * (a + b) := by
+  have h := (LengthAtMost.add (whole := 1) (strands := 0) (f := fun _ => x) (g := fun _ => y) ⟨a_nonneg, by show ComplexNumber.squaredNorm x ≤ _; constructive_linarith⟩ ⟨b_nonneg, by show ComplexNumber.squaredNorm y ≤ _; constructive_linarith⟩).2
+  change ComplexNumber.squaredNorm (x + y) ≤ _ at h
+  constructive_linarith
+
+theorem Marks.turn_near_one (marks : Marks R) (n : Nat) : ComplexNumber.squaredNorm (marks.turn n - 1) ≤ (n * marks.size) * (n * marks.size) := by
+  induction n with
+  | zero =>
+    rw [show marks.turn ((0 : Nat) : Int) = 1 from marks.turn_zero, Lean.Grind.Semiring.natCast_zero]
+    show ((1 : R) - 1) * (1 - 1) + (0 - 0) * (0 - 0) ≤ 0 * _ * (0 * _); constructive_linarith
+  | succ n known =>
+    have split : marks.turn ((n + 1 : Nat) : Int) - 1 = (marks.turn n - 1) + marks.turn n * (marks.turn 1 - 1) := by
+      rw [show ((n + 1 : Nat) : Int) = (n : Int) + 1 from Int.natCast_succ n, marks.turn_add]; constructive_ring
+    have turned : ComplexNumber.squaredNorm (marks.turn n * (marks.turn 1 - 1)) ≤ marks.size * marks.size := by
+      rw [show ComplexNumber.squaredNorm (marks.turn n * (marks.turn 1 - 1)) = _ from ComplexNumber.squaredNorm_mul _ _, marks.turn_whole]
+      have h := marks.one_mark_small; constructive_linarith
+    have h := squaredNorm_add_le (OrderedFieldFacts.mul_nonneg OrderedFieldFacts.natCast_nonneg marks.size_nonneg) marks.size_nonneg known turned
+    rw [split, Lean.Grind.Semiring.natCast_succ]
+    rwa [show ((n : R) + 1) * marks.size = n * marks.size + marks.size by constructive_ring]
+
+/-- **Turns are as near as their marks.** -/
+theorem Marks.turn_sub_turn_le (marks : Marks R) (m n : Int) : ComplexNumber.squaredNorm (marks.turn m - marks.turn n) ≤ (((m - n : Int) : R) * marks.size) * (((m - n : Int) : R) * marks.size) := by
+  have apart : ∀ (n : Int) (j : Nat), ComplexNumber.squaredNorm (marks.turn (n + j) - marks.turn n) ≤ (j * marks.size) * (j * marks.size) := fun n j => by
+    rw [show marks.turn (n + j) - marks.turn n = marks.turn n * (marks.turn j - 1) by rw [marks.turn_add]; constructive_ring]
+    rw [show ComplexNumber.squaredNorm (marks.turn n * (marks.turn j - 1)) = _ from ComplexNumber.squaredNorm_mul _ _, marks.turn_whole]
+    have h := marks.turn_near_one j; constructive_linarith
+  rcases Int.le_total n m with up | down
+  · have h := apart n (m - n).toNat
+    rw [Int.toNat_of_nonneg (Int.sub_nonneg_of_le up), show n + (m - n) = m by constructive_ring] at h
+    rw [show ((m - n : Int) : R) = (((m - n).toNat : Nat) : R) by rw [← Lean.Grind.Ring.intCast_natCast, Int.toNat_of_nonneg (Int.sub_nonneg_of_le up)]]
+    exact h
+  · have h := apart m (n - m).toNat
+    rw [Int.toNat_of_nonneg (Int.sub_nonneg_of_le down), show m + (n - m) = n by constructive_ring] at h
+    rw [show ((m - n : Int) : R) = -(((n - m).toNat : Nat) : R) by rw [← Lean.Grind.Ring.intCast_natCast, Int.toNat_of_nonneg (Int.sub_nonneg_of_le down), ← Lean.Grind.Ring.intCast_neg]; congr 1; constructive_ring]
+    have mirrored : ComplexNumber.squaredNorm (marks.turn m - marks.turn n) = ComplexNumber.squaredNorm (marks.turn n - marks.turn m) := by
+      show ((marks.turn m).re - (marks.turn n).re) * ((marks.turn m).re - (marks.turn n).re) + ((marks.turn m).im - (marks.turn n).im) * ((marks.turn m).im - (marks.turn n).im) = ((marks.turn n).re - (marks.turn m).re) * ((marks.turn n).re - (marks.turn m).re) + ((marks.turn n).im - (marks.turn m).im) * ((marks.turn n).im - (marks.turn m).im)
+      constructive_ring
+    rw [mirrored]; constructive_linarith
+
+omit [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] in
+/-- After the turns for each two, the hand into a cell goes on by one such turn for each strand by which the other cell holds more, and one. -/
+theorem hand_after_pairsTurn (marks : Marks R) (each : Int) {strands : Nat} (record : Record R strands) (page : Page strands) :
+    handInto false (pairsTurn (marks.turn each) record) page = pairTurn (marks.turn each) (standIn false page) * pairTurn (marks.turn each) (standIn true page) * (marks.turn (each * (1 - unevenness page)) * handInto false record page) ∧
+    handInto true (pairsTurn (marks.turn each) record) page = pairTurn (marks.turn each) (standIn false page) * pairTurn (marks.turn each) (standIn true page) * (marks.turn (each * (1 + unevenness page)) * handInto true record page) := by
+  let w := marks.turn each
+  have more (a b : Nat) : pairTurn w (a + 1) = w ^ a * pairTurn w a := rfl
+  constructor
+  · have h := handInto_weighed_first (g := fun a b => pairTurn w a * pairTurn w b) (g' := fun a b => pairTurn w a * pairTurn w b * marks.turn (each * (1 - ((a : Int) - b)))) (fun a b => by
+      show pairTurn w a * (w ^ b * pairTurn w b) = w ^ a * pairTurn w a * pairTurn w b * marks.turn (each * (1 - (((a + 1 : Nat) : Int) - b)))
+      have joined : w ^ a * marks.turn (each * (1 - (((a + 1 : Nat) : Int) - b))) = w ^ b := by
+        show marks.turn each ^ a * _ = marks.turn each ^ b
+        rw [marks.turn_pow, marks.turn_pow, ← marks.turn_add, Int.natCast_succ]; congr 1; constructive_ring
+      rw [← joined]; constructive_ring) record page
+    rw [unevenness_equal_stand_first_sub_second]
+    refine h.trans ?_; constructive_ring
+  · have h := handInto_weighed_second (g := fun a b => pairTurn w a * pairTurn w b) (g' := fun a b => pairTurn w a * pairTurn w b * marks.turn (each * (1 + ((a : Int) - b)))) (fun a b => by
+      show w ^ a * pairTurn w a * pairTurn w b = pairTurn w a * (w ^ b * pairTurn w b) * marks.turn (each * (1 + ((a : Int) - (b + 1 : Nat))))
+      have joined : w ^ b * marks.turn (each * (1 + ((a : Int) - (b + 1 : Nat)))) = w ^ a := by
+        show marks.turn each ^ b * _ = marks.turn each ^ a
+        rw [marks.turn_pow, marks.turn_pow, ← marks.turn_add, Int.natCast_succ]; congr 1; constructive_ring
+      rw [← joined]; constructive_ring) record page
+    rw [unevenness_equal_stand_first_sub_second]
+    refine h.trans ?_; constructive_ring
+
+end Dial
+
+/-! ## 4. One tick of the crowd beside one tick of the clock -/
+
+/-- A clock: where its hand points, a number of length one, and how many marks it goes on by at a tick. -/
+structure Clock (R : Type) where
+  hand : ComplexNumber R
+  pace : Int
+
+section Follow
+variable {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R]
+
+/-- **The clock net's rule for one gap.** Plain words: at each tick the pace changes by the pull times the sideways part of the hand (the sine of the gap), and then the hand goes on by the new pace. The pace is a whole number of marks, so it may be off by `slip`, which is as small as the marks are fine. -/
+def ClockTicks (marks : Marks R) (pull slip : R) (now next : Clock R) : Prop :=
+  next.hand = now.hand * marks.turn next.pace ∧ 0 ≤ slip ∧ (((next.pace - now.pace : Int) : R) * marks.size - pull * now.hand.im) * (((next.pace - now.pace : Int) : R) * marks.size - pull * now.hand.im) ≤ slip * slip
+
+/-- The clock's hand as the hand into either cell sees it: into the second cell it is mirrored. -/
+def Clock.handInto (clock : Clock R) (cell : Bool) : ComplexNumber R := if cell then ComplexNumber.conjugate clock.hand else clock.hand
+
+/-- **How far a crowd is from a clock.** On average over the record: each hand between the cells is within `inHand` of the clock's hand times the number of strands, the pace that the unevenness gives is within `inPace` of the clock's, and the unevenness is at most `uneven`. -/
+structure Within (marks : Marks R) (each : Int) {strands : Nat} (record : Record R strands) (clock : Clock R) (uneven inHand inPace : R) : Prop where
+  uneven : LengthAtMost (squareOf record) (weighUnevenness record) uneven
+  hand : ∀ cell, LengthAtMost (squareOf record) (fun page => handInto cell record page - ⟨(strands : R), 0⟩ * clock.handInto cell * record page) inHand
+  pace : LengthAtMost (squareOf record) (fun page => ⟨((each * unevenness page + clock.pace : Int) : R) * marks.size, 0⟩ * record page) inPace
+  inverse : ComplexNumber.squaredNorm clock.hand = 1
+
+omit [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] in
+theorem squareOf_crowdTick {stay go : R} (weights : stay * stay + go * go = 1) (marks : Marks R) (each : Int) {strands : Nat} (record : Record R strands) : squareOf (crowdTick stay go (marks.turn each) record) = squareOf record := by
+  rw [← squareOf_everyoneExchanges weights record]
+  refine overPages_congr fun page => ?_
+  show ComplexNumber.squaredNorm (ComplexNumber.mul (ComplexNumber.mul (pairTurn (marks.turn each) (standIn false page)) (pairTurn (marks.turn each) (standIn true page))) (everyoneExchanges stay go record page)) = _
+  rw [ComplexNumber.squaredNorm_mul, ComplexNumber.squaredNorm_mul, squaredNorm_pairTurn (marks.turn_whole each), squaredNorm_pairTurn (marks.turn_whole each)]; constructive_ring
+
+omit [LE R] [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] in
+theorem ofReal_add_mul (x y z : R) : (⟨x * y + z, 0⟩ : ComplexNumber R) = ⟨x, 0⟩ * ⟨y, 0⟩ + ⟨z, 0⟩ :=
+  ComplexNumber.ext (by show x * y + z = x * y - 0 * 0 + z; constructive_ring) (by show (0 : R) = x * 0 + 0 * y + 0; constructive_ring)
+
+/-- Turning each page changes no length. -/
+theorem LengthAtMost.page_turned {whole : R} {strands : Nat} {record : Record R strands} {times : R} (h : LengthAtMost whole record times) {turnOf : Page strands → ComplexNumber R} (unit : ∀ page, ComplexNumber.squaredNorm (turnOf page) = 1) : LengthAtMost whole (fun page => turnOf page * record page) times :=
+  h.of_pages fun page => by rw [show ComplexNumber.squaredNorm (turnOf page * record page) = _ from ComplexNumber.squaredNorm_mul _ _, unit]; constructive_linarith
+
+/-- **The miss after one tick.** Plain words: the crowd ticks, and so does the clock, by a pull worked out from the exchange, the count and the turn for each two. Then the miss in the pace grows by a share of the miss in the hand, and the miss in the hand by the new miss in the pace. The rest are small shares: what the exchange evens out, one turn for two, and the slip. -/
+theorem within_after_tick {marks : Marks R} {each : Int} {stay go eachSize : R} (weights : stay * stay + go * go = 1) (stay_nonneg : 0 ≤ stay) (go_nonneg : 0 ≤ go) (eachSize_nonneg : 0 ≤ eachSize) (each_small : (each : R) * marks.size * ((each : R) * marks.size) ≤ eachSize * eachSize)
+    {strands : Nat} {record : Record R strands} {now next : Clock R} {uneven inHand inPace slip : R} (near : Within marks each record now uneven inHand inPace) (ticks : ClockTicks marks (2 * (stay * go) * ((each : R) * marks.size) * strands) slip now next) :
+    Within marks each (crowdTick stay go (marks.turn each) record) next (uneven + 2 * (stay * go) * strands)
+      (inHand + 2 * (go * go) * strands + 2 * (stay * go) * uneven + strands * (eachSize + (inPace + 2 * (go * go) * eachSize * uneven + 2 * (stay * go) * eachSize * inHand + slip)))
+      (inPace + 2 * (go * go) * eachSize * uneven + 2 * (stay * go) * eachSize * inHand + slip) := by
+  have stay_go : 0 ≤ stay * go := OrderedFieldFacts.mul_nonneg stay_nonneg go_nonneg
+  have go_go : 0 ≤ go * go := Moves.Missing.sq_nonneg go
+  have whole_nonneg := squareOf_nonneg record
+  have itself : LengthAtMost (squareOf record) record 1 := ⟨by constructive_linarith, by constructive_linarith⟩
+  have strands_nonneg : 0 ≤ (strands : R) := OrderedFieldFacts.natCast_nonneg
+  have ⟨next_hand, slip_nonneg, slips⟩ := ticks
+  let A : ComplexNumber R := ⟨stay, 0⟩
+  let G : ComplexNumber R := ⟨0, go⟩
+  let N : ComplexNumber R := ⟨(strands : R), 0⟩
+  let E : ComplexNumber R := ⟨(each : R) * marks.size, 0⟩
+  have one_weight : A * A - G * G = 1 := ComplexNumber.ext (by show stay * stay - 0 * 0 - (0 * 0 - go * go) = 1; rw [← weights]; constructive_ring) (by show stay * 0 + 0 * stay - (0 * go + go * 0) = 0; constructive_ring)
+  have sideways : ComplexNumber.squaredNorm (A * G) ≤ (stay * go) * (stay * go) := OrderedFieldFacts.le_of_eq (by show (stay * 0 - 0 * go) * (stay * 0 - 0 * go) + (stay * go + 0 * 0) * (stay * go + 0 * 0) = _; constructive_ring)
+  have evened : ComplexNumber.squaredNorm (G * G) ≤ (go * go) * (go * go) := OrderedFieldFacts.le_of_eq (by show (0 * 0 - go * go) * (0 * 0 - go * go) + (0 * go + go * 0) * (0 * go + go * 0) = _; constructive_ring)
+  have apart := squareOf_hands_apart record
+  let crossed := everyoneExchanges stay go record
+  -- the pace, after the exchange
+  have pace_marks (m : Int) (page : Page strands) : (⟨((each * unevenness page + m : Int) : R) * marks.size, 0⟩ : ComplexNumber R) = E * ⟨((unevenness page : Int) : R), 0⟩ + ⟨(m : R) * marks.size, 0⟩ := by
+    rw [← ofReal_add_mul, Lean.Grind.Ring.intCast_add, Lean.Grind.Ring.intCast_mul]; congr 1; constructive_ring
+  have pace_after : LengthAtMost (squareOf record) (fun page => ⟨((each * unevenness page + next.pace : Int) : R) * marks.size, 0⟩ * crossed page) (inPace + 2 * (go * go) * eachSize * uneven + 2 * (stay * go) * eachSize * inHand + slip) := by
+    have evens := near.uneven.scaled (size := 2 * (go * go) * eachSize) (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (by constructive_linarith) go_go) eachSize_nonneg) (c := 2 * E * (G * G)) (by
+      show ((2 * ((each : R) * marks.size) - 0 * 0) * (0 * 0 - go * go) - (2 * 0 + 0 * ((each : R) * marks.size)) * (0 * go + go * 0)) * ((2 * ((each : R) * marks.size) - 0 * 0) * (0 * 0 - go * go) - (2 * 0 + 0 * ((each : R) * marks.size)) * (0 * go + go * 0)) + ((2 * ((each : R) * marks.size) - 0 * 0) * (0 * go + go * 0) + (2 * 0 + 0 * ((each : R) * marks.size)) * (0 * 0 - go * go)) * ((2 * ((each : R) * marks.size) - 0 * 0) * (0 * go + go * 0) + (2 * 0 + 0 * ((each : R) * marks.size)) * (0 * 0 - go * go)) ≤ _
+      have h := OrderedFieldFacts.mul_le_mul_of_nonneg_left each_small (Moves.Missing.sq_nonneg (2 * (go * go)))
+      constructive_linarith)
+    have pulls (way : ComplexNumber R) (one : way * way = 1) (real : way.im = 0) (cell : Bool) := (near.hand cell).scaled (size := stay * go * eachSize) (OrderedFieldFacts.mul_nonneg stay_go eachSize_nonneg) (c := way * (E * (A * G))) (by
+      have length_one : way.re * way.re = 1 := by have h := congrArg ComplexNumber.re one; change way.re * way.re - way.im * way.im = 1 at h; rw [real] at h; constructive_linarith
+      show (way.re * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0)) - way.im * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go))) * (way.re * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0)) - way.im * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go))) + (way.re * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go)) + way.im * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0))) * (way.re * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go)) + way.im * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0))) ≤ _
+      rw [real]
+      have h := OrderedFieldFacts.mul_le_mul_of_nonneg_left each_small (Moves.Missing.sq_nonneg (stay * go))
+      rw [show (way.re * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0)) - 0 * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go))) * (way.re * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0)) - 0 * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go))) + (way.re * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go)) + 0 * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0))) * (way.re * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go)) + 0 * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0))) =
+        way.re * way.re * (stay * go * (stay * go) * ((each : R) * marks.size * ((each : R) * marks.size))) by constructive_ring, length_one]
+      constructive_linarith)
+    have slipped := itself.scaled (size := slip) slip_nonneg (c := E * (A * G) * N * (now.hand - ComplexNumber.conjugate now.hand) + (⟨(next.pace : R) * marks.size, 0⟩ - ⟨(now.pace : R) * marks.size, 0⟩)) (by
+      refine OrderedFieldFacts.le_trans (OrderedFieldFacts.le_of_eq ?_) slips
+      rw [Lean.Grind.Ring.intCast_sub]
+      have value : E * (A * G) * N * (now.hand - ComplexNumber.conjugate now.hand) + (⟨(next.pace : R) * marks.size, 0⟩ - ⟨(now.pace : R) * marks.size, 0⟩) = ⟨((next.pace : R) - now.pace) * marks.size - 2 * (stay * go) * ((each : R) * marks.size) * strands * now.hand.im, 0⟩ := by
+        have unit : A * G = ⟨0, stay * go⟩ := ComplexNumber.ext (by show stay * 0 - 0 * go = 0; constructive_ring) (by show stay * go + 0 * 0 = stay * go; constructive_ring)
+        have double : now.hand - ComplexNumber.conjugate now.hand = ⟨0, 2 * now.hand.im⟩ := ComplexNumber.ext (by show now.hand.re - now.hand.re = 0; constructive_ring) (by show now.hand.im - -now.hand.im = 2 * now.hand.im; constructive_ring)
+        rw [unit, double]
+        refine ComplexNumber.ext ?_ ?_
+        · show ((((each : R) * marks.size) * 0 - 0 * (stay * go)) * (strands : R) - (((each : R) * marks.size) * (stay * go) + 0 * 0) * 0) * 0 - ((((each : R) * marks.size) * 0 - 0 * (stay * go)) * 0 + (((each : R) * marks.size) * (stay * go) + 0 * 0) * (strands : R)) * (2 * now.hand.im) + ((next.pace : R) * marks.size - (now.pace : R) * marks.size) = ((next.pace : R) - now.pace) * marks.size - 2 * (stay * go) * ((each : R) * marks.size) * strands * now.hand.im; constructive_ring
+        · show ((((each : R) * marks.size) * 0 - 0 * (stay * go)) * (strands : R) - (((each : R) * marks.size) * (stay * go) + 0 * 0) * 0) * (2 * now.hand.im) + ((((each : R) * marks.size) * 0 - 0 * (stay * go)) * 0 + (((each : R) * marks.size) * (stay * go) + 0 * 0) * (strands : R)) * 0 + (0 - 0) = 0; constructive_ring
+      rw [value]
+      show (((next.pace : R) - now.pace) * marks.size - 2 * (stay * go) * ((each : R) * marks.size) * strands * now.hand.im) * (((next.pace : R) - now.pace) * marks.size - 2 * (stay * go) * ((each : R) * marks.size) * strands * now.hand.im) + 0 * 0 = _; constructive_ring)
+    have sum := (((near.pace.add evens).add ((pulls 1 (by constructive_ring) rfl false).add (pulls (-1) (by constructive_ring) (by show -(0 : R) = 0; constructive_ring) true))).add slipped).exchanged weights
+    refine (sum.more whole_nonneg (by constructive_linarith)).of_equal fun page => ?_
+    have crossing := unevenness_after_exchange weights record page
+    calc (⟨((each * unevenness page + next.pace : Int) : R) * marks.size, 0⟩ : ComplexNumber R) * crossed page
+        = E * weighUnevenness crossed page + ⟨(next.pace : R) * marks.size, 0⟩ * crossed page := by rw [pace_marks]; unfold weighUnevenness; constructive_ring
+      _ = everyoneExchanges stay go (fun page => E * unevennessBefore A G record page + ⟨(next.pace : R) * marks.size, 0⟩ * record page) page := by rw [crossing, everyoneExchanges_adds]
+      _ = _ := congrArg (fun before => everyoneExchanges stay go before page) (funext fun page => by
+          show E * ((A * A + G * G) * weighUnevenness record page + A * G * handInto false record page + (-(A * G) * handInto true record page + 0 * record page)) + ⟨(next.pace : R) * marks.size, 0⟩ * record page =
+            ⟨((each * unevenness page + now.pace : Int) : R) * marks.size, 0⟩ * record page + 2 * E * (G * G) * weighUnevenness record page + (1 * (E * (A * G)) * (handInto false record page - N * now.hand * record page) + -1 * (E * (A * G)) * (handInto true record page - N * ComplexNumber.conjugate now.hand * record page)) +
+              (E * (A * G) * N * (now.hand - ComplexNumber.conjugate now.hand) + (⟨(next.pace : R) * marks.size, 0⟩ - ⟨(now.pace : R) * marks.size, 0⟩)) * record page
+          rw [pace_marks, show A * A + G * G = 1 + 2 * (G * G) by rw [← one_weight]; constructive_ring]
+          unfold weighUnevenness; constructive_ring)
+  -- how uneven it is, after the exchange
+  have uneven_after : LengthAtMost (squareOf record) (fun page => weighUnevenness crossed page) (uneven + 2 * (stay * go) * strands) := by
+    have less : ComplexNumber.squaredNorm (A * A + G * G) ≤ (1 : R) * 1 := by
+      show (stay * stay - 0 * 0 + (0 * 0 - go * go)) * (stay * stay - 0 * 0 + (0 * 0 - go * go)) + (stay * 0 + 0 * stay + (0 * go + go * 0)) * (stay * 0 + 0 * stay + (0 * go + go * 0)) ≤ 1 * 1
+      have h : (stay * stay + go * go) * (stay * stay + go * go) = 1 * 1 := by rw [weights]
+      have h' := Moves.Missing.sq_nonneg (stay * go)
+      constructive_linarith
+    have sum := ((near.uneven.scaled (size := 1) (by constructive_linarith) less).add (apart.scaled stay_go sideways)).exchanged weights
+    refine (sum.more whole_nonneg (by constructive_linarith)).of_equal fun page => ?_
+    rw [show weighUnevenness crossed page = _ from unevenness_after_exchange weights record page]
+    exact congrArg (fun before => everyoneExchanges stay go before page) (funext fun page => by
+      show (A * A + G * G) * weighUnevenness record page + A * G * handInto false record page + (-(A * G) * handInto true record page + 0 * record page) = (A * A + G * G) * weighUnevenness record page + A * G * (handInto false record page - handInto true record page); constructive_ring)
+  -- the hands, after the exchange
+  have hand_after (cell : Bool) : LengthAtMost (squareOf record) (fun page => handInto cell crossed page - N * now.handInto cell * crossed page) (inHand + 2 * (go * go) * strands + 2 * (stay * go) * uneven) := by
+    let way : ComplexNumber R := if cell then -1 else 1
+    have signed (c : ComplexNumber R) : ComplexNumber.squaredNorm (way * c) = ComplexNumber.squaredNorm c := by
+      rw [show ComplexNumber.squaredNorm (way * c) = _ from ComplexNumber.squaredNorm_mul _ _, show ComplexNumber.squaredNorm way = 1 by cases cell; (show (1 : R) * 1 + 0 * 0 = 1; constructive_ring); (show (-1 : R) * -1 + -0 * -0 = 1; constructive_ring)]; constructive_ring
+    have twice : ComplexNumber.squaredNorm (way * (2 * (A * G))) ≤ (2 * (stay * go)) * (2 * (stay * go)) := by
+      rw [signed, show ComplexNumber.squaredNorm (2 * (A * G)) = _ from ComplexNumber.squaredNorm_mul _ _, show ComplexNumber.squaredNorm (2 : ComplexNumber R) = 4 by show (2 : R) * 2 + 0 * 0 = 4; constructive_ring]; constructive_linarith
+    have sum := ((near.hand cell).add ((apart.scaled go_go (by rw [signed]; exact evened : ComplexNumber.squaredNorm (way * (G * G)) ≤ _)).add (near.uneven.scaled (by constructive_linarith) twice))).exchanged weights
+    refine (sum.more whole_nonneg (by constructive_linarith)).of_equal fun page => ?_
+    calc handInto cell crossed page - N * now.handInto cell * crossed page
+        = 1 * everyoneExchanges stay go (handBefore cell way A G record) page + -(N * now.handInto cell) * everyoneExchanges stay go record page := by rw [show handInto cell crossed page = _ from hand_after_exchange weights cell record page]; constructive_ring
+      _ = everyoneExchanges stay go (fun page => 1 * handBefore cell way A G record page + -(N * now.handInto cell) * record page) page := (everyoneExchanges_adds _ _ _ _ _ _ _).symm
+      _ = _ := congrArg (fun before => everyoneExchanges stay go before page) (funext fun page => by
+          show 1 * (1 * handInto cell record page + way * (G * G) * handInto false record page + (-(way * (G * G)) * handInto true record page + way * (2 * (A * G)) * weighUnevenness record page)) + -(N * now.handInto cell) * record page =
+            (handInto cell record page - N * now.handInto cell * record page) + (way * (G * G) * (handInto false record page - handInto true record page) + way * (2 * (A * G)) * weighUnevenness record page)
+          constructive_ring)
+  -- the turn for each two
+  have one_turn : LengthAtMost (squareOf record) crossed 1 := itself.exchanged weights
+  have hand_unit : ∀ cell, ComplexNumber.squaredNorm (now.handInto cell) = 1
+    | false => near.inverse
+    | true => (ComplexNumber.squaredNorm_conjugate _).trans near.inverse
+  have turned (cell : Bool) : LengthAtMost (squareOf record) (fun page => N * now.handInto cell * ((marks.turn (each * (1 + if cell then unevenness page else -unevenness page)) - marks.turn (if cell then -next.pace else next.pace)) * crossed page)) (strands * (eachSize + (inPace + 2 * (go * go) * eachSize * uneven + 2 * (stay * go) * eachSize * inHand + slip))) := by
+    have bigger : LengthAtMost (squareOf record) (fun page => E * crossed page + (if cell then 1 else -1) * (⟨((each * unevenness page + next.pace : Int) : R) * marks.size, 0⟩ * crossed page)) (eachSize * 1 + 1 * (inPace + 2 * (go * go) * eachSize * uneven + 2 * (stay * go) * eachSize * inHand + slip)) :=
+      (one_turn.scaled eachSize_nonneg (by show (each : R) * marks.size * ((each : R) * marks.size) + 0 * 0 ≤ _; constructive_linarith)).add (pace_after.scaled (by constructive_linarith) (by cases cell; (show (-1 : R) * -1 + -0 * -0 ≤ 1 * 1; constructive_linarith); (show (1 : R) * 1 + 0 * 0 ≤ 1 * 1; constructive_linarith)))
+    have near_enough := (bigger.of_pages (record := fun page => (marks.turn (each * (1 + if cell then unevenness page else -unevenness page)) - marks.turn (if cell then -next.pace else next.pace)) * crossed page) fun page => by
+      rw [show ComplexNumber.squaredNorm ((marks.turn (each * (1 + if cell then unevenness page else -unevenness page)) - marks.turn (if cell then -next.pace else next.pace)) * crossed page) = _ from ComplexNumber.squaredNorm_mul _ _]
+      have value : E * crossed page + (if cell then 1 else -1) * (⟨((each * unevenness page + next.pace : Int) : R) * marks.size, 0⟩ * crossed page) = ⟨((each * (1 + if cell then unevenness page else -unevenness page) - (if cell then -next.pace else next.pace) : Int) : R) * marks.size, 0⟩ * crossed page := by
+        have joined : (⟨((each * (1 + if cell then unevenness page else -unevenness page) - (if cell then -next.pace else next.pace) : Int) : R) * marks.size, 0⟩ : ComplexNumber R) = E + (if cell then 1 else -1) * ⟨((each * unevenness page + next.pace : Int) : R) * marks.size, 0⟩ := by
+          cases cell
+          · rw [show each * (1 + if false = true then unevenness page else -unevenness page) - (if false = true then -next.pace else next.pace) = each + -(each * unevenness page + next.pace) by show each * (1 + -unevenness page) - next.pace = _; constructive_ring, Lean.Grind.Ring.intCast_add, Lean.Grind.Ring.intCast_neg]
+            refine ComplexNumber.ext ?_ ?_
+            · show ((each : R) + -((each * unevenness page + next.pace : Int) : R)) * marks.size = (each : R) * marks.size + (-1 * (((each * unevenness page + next.pace : Int) : R) * marks.size) - -0 * 0); constructive_ring
+            · show (0 : R) = 0 + (-1 * 0 + -0 * (((each * unevenness page + next.pace : Int) : R) * marks.size)); constructive_ring
+          · rw [show each * (1 + if true = true then unevenness page else -unevenness page) - (if true = true then -next.pace else next.pace) = each + (each * unevenness page + next.pace) by show each * (1 + unevenness page) - -next.pace = _; constructive_ring, Lean.Grind.Ring.intCast_add]
+            refine ComplexNumber.ext ?_ ?_
+            · show ((each : R) + ((each * unevenness page + next.pace : Int) : R)) * marks.size = (each : R) * marks.size + (1 * (((each * unevenness page + next.pace : Int) : R) * marks.size) - 0 * 0); constructive_ring
+            · show (0 : R) = 0 + (1 * 0 + 0 * (((each * unevenness page + next.pace : Int) : R) * marks.size)); constructive_ring
+        rw [joined]; constructive_ring
+      rw [value, show ∀ c : ComplexNumber R, ComplexNumber.squaredNorm (c * crossed page) = _ from fun c => ComplexNumber.squaredNorm_mul c (crossed page)]
+      refine OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.le_trans (marks.turn_sub_turn_le _ _) (OrderedFieldFacts.le_of_eq ?_)) (squaredNorm_nonneg _)
+      have flat : ∀ m : R, m * m = ComplexNumber.squaredNorm (⟨m, 0⟩ : ComplexNumber R) := fun m => by show m * m = m * m + 0 * 0; constructive_ring
+      exact flat _).scaled strands_nonneg (c := N * now.handInto cell) (by
+        rw [show ComplexNumber.squaredNorm (N * now.handInto cell) = _ from ComplexNumber.squaredNorm_mul _ _, hand_unit]
+        show ((strands : R) * strands + 0 * 0) * 1 ≤ _; constructive_linarith)
+    exact near_enough.more whole_nonneg (OrderedFieldFacts.le_of_eq (by constructive_ring))
+  let turns : Page strands → ComplexNumber R := fun page => pairTurn (marks.turn each) (standIn false page) * pairTurn (marks.turn each) (standIn true page)
+  have turns_unit (page : Page strands) : ComplexNumber.squaredNorm (turns page) = 1 := by
+    rw [show ComplexNumber.squaredNorm (turns page) = _ from ComplexNumber.squaredNorm_mul _ _, squaredNorm_pairTurn (marks.turn_whole each), squaredNorm_pairTurn (marks.turn_whole each)]; constructive_ring
+  have next_into : ∀ cell, next.handInto cell = now.handInto cell * marks.turn (if cell then -next.pace else next.pace)
+    | false => next_hand
+    | true => by show ComplexNumber.conjugate next.hand = ComplexNumber.conjugate now.hand * marks.turn (-next.pace); rw [next_hand, ComplexNumber.conjugate_mul, marks.turn_neg]
+  refine ⟨?_, fun cell => ?_, ?_, ?_⟩
+  · rw [squareOf_crowdTick weights]
+    refine (uneven_after.page_turned turns_unit).of_equal fun page => ?_
+    show _ * (turns page * crossed page) = turns page * (_ * crossed page); constructive_ring
+  · rw [squareOf_crowdTick weights]
+    have sum := (((hand_after cell).page_turned (turnOf := fun page => marks.turn (each * (1 + if cell then unevenness page else -unevenness page))) fun page => marks.turn_whole _).add (turned cell)).page_turned turns_unit
+    refine sum.of_equal fun page => ?_
+    rw [next_into]
+    have into : handInto cell (crowdTick stay go (marks.turn each) record) page = turns page * (marks.turn (each * (1 + if cell then unevenness page else -unevenness page)) * handInto cell crossed page) := by
+      cases cell
+      · exact (hand_after_pairsTurn marks each crossed page).1
+      · exact (hand_after_pairsTurn marks each crossed page).2
+    rw [into]
+    show _ - N * _ * (turns page * crossed page) = _; constructive_ring
+  · rw [squareOf_crowdTick weights]
+    refine (pace_after.page_turned turns_unit).of_equal fun page => ?_
+    show _ * (turns page * crossed page) = turns page * (_ * crossed page); constructive_ring
+  · rw [next_hand]; exact (ComplexNumber.squaredNorm_mul _ _).trans (by rw [near.inverse, marks.turn_whole]; constructive_ring)
+
+/-! ## 5. Any number of ticks -/
+
+/-- The crowd after so many ticks. -/
+def crowdAfter (stay go : R) (turn : ComplexNumber R) {strands : Nat} (record : Record R strands) : Nat → Record R strands
+  | 0 => record
+  | ticks + 1 => crowdTick stay go turn (crowdAfter stay go turn record ticks)
+
+omit [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] in
+theorem squareOf_crowdAfter {stay go : R} (weights : stay * stay + go * go = 1) (marks : Marks R) (each : Int) {strands : Nat} (record : Record R strands) (ticks : Nat) : squareOf (crowdAfter stay go (marks.turn each) record ticks) = squareOf record := by
+  induction ticks with
+  | zero => rfl
+  | succ ticks known => exact (squareOf_crowdTick weights marks each _).trans known
+
+/-- Ones put together on a dial: 0, 1, 1 ∘ 1, and so on. On dial 0 it counts; on any larger dial it grows by factors. -/
+def onesOnDial (dial : R) : Nat → R
+  | 0 => 0
+  | ones + 1 => circK dial (onesOnDial dial ones) 1
+
+theorem onesOnDial_nonneg {dial : R} (nonneg : 0 ≤ dial) (ones : Nat) : 0 ≤ onesOnDial dial ones := by
+  induction ones with
+  | zero => exact OrderedFieldFacts.le_refl
+  | succ ones known =>
+    show 0 ≤ onesOnDial dial ones + 1 + dial * onesOnDial dial ones * 1
+    have h := OrderedFieldFacts.mul_nonneg nonneg known; constructive_linarith
+
+/-- **The limit, for any number of ticks.** Plain words: weigh the miss in the hand by `growth` and the miss in the pace by the number of strands, and add. At each tick that sum grows by the share `growth` of itself and by a small amount that stays the same. So it is what small amounts add up to on the dial `growth`. The growth is any number whose square is at least the pull's strength times one and the growth.
+
+*Shape:* two lengths that each feed the other, seen as one crowd that draws more to itself. -/
+theorem miss_grows_on_dial {marks : Marks R} {each : Int} {stay go eachSize : R} (weights : stay * stay + go * go = 1) (stay_nonneg : 0 ≤ stay) (go_nonneg : 0 ≤ go) (eachSize_nonneg : 0 ≤ eachSize) (each_small : (each : R) * marks.size * ((each : R) * marks.size) ≤ eachSize * eachSize)
+    {strands : Nat} {record : Record R strands} {clock : Nat → Clock R} {uneven inHand inPace slip growth most : R} (start : Within marks each record (clock 0) uneven inHand inPace)
+    (ticking : ∀ ticks, ClockTicks marks (2 * (stay * go) * ((each : R) * marks.size) * strands) slip (clock ticks) (clock (ticks + 1)))
+    (growth_nonneg : 0 ≤ growth) (growth_enough : 2 * (stay * go) * eachSize * strands * (1 + growth) ≤ growth * growth) (ticks : Nat) (most_enough : uneven + ticks * (2 * (stay * go) * strands) ≤ most) :
+    ∃ handMiss paceMiss, Within marks each (crowdAfter stay go (marks.turn each) record ticks) (clock ticks) (uneven + ticks * (2 * (stay * go) * strands)) handMiss paceMiss ∧
+      growth * handMiss + strands * paceMiss ≤ (growth * inHand + strands * inPace) * (1 + growth * onesOnDial growth ticks) +
+        (growth * (2 * (go * go) * strands + 2 * (stay * go) * most + strands * eachSize) + (1 + growth) * strands * (2 * (go * go) * eachSize * most + slip)) * onesOnDial growth ticks := by
+  have stay_go : 0 ≤ stay * go := OrderedFieldFacts.mul_nonneg stay_nonneg go_nonneg
+  have go_go : 0 ≤ go * go := Moves.Missing.sq_nonneg go
+  have strands_nonneg : 0 ≤ (strands : R) := OrderedFieldFacts.natCast_nonneg
+  have per_tick : 0 ≤ 2 * (stay * go) * (strands : R) := by have h := OrderedFieldFacts.mul_nonneg stay_go strands_nonneg; constructive_linarith
+  induction ticks with
+  | zero =>
+    refine ⟨inHand, inPace, ?_, OrderedFieldFacts.le_of_eq (by show _ = _ * (1 + growth * 0) + _ * 0; constructive_ring)⟩
+    rw [Lean.Grind.Semiring.natCast_zero, show uneven + 0 * (2 * (stay * go) * strands) = uneven by constructive_ring]; exact start
+  | succ ticks known =>
+    rw [Lean.Grind.Semiring.natCast_succ] at most_enough ⊢
+    have ⟨handMiss, paceMiss, near, limit⟩ := known (by constructive_linarith)
+    have after := within_after_tick weights stay_nonneg go_nonneg eachSize_nonneg each_small near (ticking ticks)
+    rw [show uneven + ((ticks : R) + 1) * (2 * (stay * go) * strands) = uneven + ticks * (2 * (stay * go) * strands) + 2 * (stay * go) * strands by constructive_ring]
+    refine ⟨_, _, after, ?_⟩
+    · let now := uneven + (ticks : R) * (2 * (stay * go) * strands)
+      show growth * (handMiss + 2 * (go * go) * strands + 2 * (stay * go) * now + strands * (eachSize + (paceMiss + 2 * (go * go) * eachSize * now + 2 * (stay * go) * eachSize * handMiss + slip))) + strands * (paceMiss + 2 * (go * go) * eachSize * now + 2 * (stay * go) * eachSize * handMiss + slip) ≤
+        _ * (1 + growth * (onesOnDial growth ticks + 1 + growth * onesOnDial growth ticks * 1)) + _ * (onesOnDial growth ticks + 1 + growth * onesOnDial growth ticks * 1)
+      have now_le : now ≤ most := by show uneven + (ticks : R) * (2 * (stay * go) * strands) ≤ most; constructive_linarith
+      have hand_nonneg := (near.hand false).1
+      have shared := OrderedFieldFacts.mul_le_mul_of_nonneg_right growth_enough hand_nonneg
+      have more := OrderedFieldFacts.mul_le_mul_of_nonneg_left limit (show 0 ≤ 1 + growth by constructive_linarith)
+      have first := OrderedFieldFacts.mul_le_mul_of_nonneg_left now_le (OrderedFieldFacts.mul_nonneg growth_nonneg stay_go)
+      have second := OrderedFieldFacts.mul_le_mul_of_nonneg_left now_le (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (show 0 ≤ 1 + growth by constructive_linarith) strands_nonneg) (OrderedFieldFacts.mul_nonneg go_go eachSize_nonneg))
+      constructive_linarith
+
+/-! ## 6. The average hand -/
+
+/-- The average hand from the first cell to the second, times the square on the record. -/
+def averageHand {strands : Nat} (record : Record R strands) : ComplexNumber R := ⟨alongEachOther record (handInto false record), overPages strands fun page => (record page).re * (handInto false record page).im - (record page).im * (handInto false record page).re⟩
+
+/-- An even crowd is as near to a clock at rest as its number of strands allows: the square of the miss is one for each strand. -/
+theorem even_crowd_starts_near {marks : Marks R} {each : Int} {eachSize spread : R} (eachSize_nonneg : 0 ≤ eachSize) (each_small : (each : R) * marks.size * ((each : R) * marks.size) ≤ eachSize * eachSize) {hand : ComplexNumber R} (whole : ComplexNumber.squaredNorm hand = 1)
+    {strands : Nat} (spread_nonneg : 0 ≤ spread) (spread_enough : (strands : R) ≤ spread * spread) : Within marks each (evenRecord hand : Record R strands) ⟨hand, 0⟩ spread spread (eachSize * spread) := by
+  have enough := OrderedFieldFacts.mul_le_mul_of_nonneg_right spread_enough (squareOf_nonneg (evenRecord hand : Record R strands))
+  have uneven : LengthAtMost (squareOf (evenRecord hand : Record R strands)) (weighUnevenness (evenRecord hand)) spread := ⟨spread_nonneg, by rw [squareOf_uneven_evenRecord whole]; exact enough⟩
+  refine ⟨uneven, fun cell => ⟨spread_nonneg, ?_⟩, ?_, whole⟩
+  · cases cell
+    · exact OrderedFieldFacts.le_trans (OrderedFieldFacts.le_of_eq (squareOf_first_hand_evenRecord whole strands)) enough
+    · exact OrderedFieldFacts.le_trans (OrderedFieldFacts.le_of_eq (squareOf_second_hand_evenRecord whole strands)) enough
+  · refine (uneven.scaled eachSize_nonneg (c := ⟨(each : R) * marks.size, 0⟩) (by show (each : R) * marks.size * ((each : R) * marks.size) + 0 * 0 ≤ _; constructive_linarith)).of_equal fun page => ?_
+    show (⟨((each * unevenness page + 0 : Int) : R) * marks.size, 0⟩ : ComplexNumber R) * _ = ⟨(each : R) * marks.size, 0⟩ * (⟨((unevenness page : Int) : R), 0⟩ * _)
+    rw [show each * unevenness page + 0 = each * unevenness page by constructive_ring, Lean.Grind.Ring.intCast_mul, show (⟨(each : R) * (unevenness page : Int) * marks.size, 0⟩ : ComplexNumber R) = ⟨(each : R) * marks.size, 0⟩ * ⟨((unevenness page : Int) : R), 0⟩ from
+      ComplexNumber.ext (by show (each : R) * (unevenness page : Int) * marks.size = (each : R) * marks.size * (unevenness page : Int) - 0 * 0; constructive_ring) (by show (0 : R) = (each : R) * marks.size * 0 + 0 * (unevenness page : Int); constructive_ring)]
+    constructive_ring
+
+/-- If the hands are near a clock's on the pages, the average hand is as near. Standard terms: the Cauchy–Schwarz inequality for complex numbers. -/
+theorem averageHand_near {marks : Marks R} {each : Int} {strands : Nat} {record : Record R strands} (stands : 0 < squareOf record) {clock : Clock R} {uneven inHand inPace : R} (near : Within marks each record clock uneven inHand inPace) :
+    ComplexNumber.squaredNorm (averageHand record - ⟨squareOf record * strands, 0⟩ * clock.hand) ≤ (squareOf record * inHand) * (squareOf record * inHand) := by
+  have miss := (near.hand false).2
+  let off : Record R strands := fun page => handInto false record page - ⟨(strands : R), 0⟩ * clock.hand * record page
+  let z := averageHand record - ⟨squareOf record * strands, 0⟩ * clock.hand
+  have along : alongEachOther (fun page => z * record page) off = ComplexNumber.squaredNorm z := by
+    have real : z.re = alongEachOther record off := by
+      show alongEachOther record (handInto false record) - (squareOf record * strands * clock.hand.re - 0 * clock.hand.im) = _
+      unfold alongEachOther squareOf
+      rw [show overPages strands (fun page => ComplexNumber.squaredNorm (record page)) * (strands : R) * clock.hand.re = (strands : R) * clock.hand.re * overPages strands (fun page => ComplexNumber.squaredNorm (record page)) by constructive_ring, ← overPages_times]
+      refine Eq.trans ?_ (overPages_congr (f := fun page => (record page).re * (handInto false record page).re + (record page).im * (handInto false record page).im + -1 * ((strands : R) * clock.hand.re * ComplexNumber.squaredNorm (record page))) fun page => ?_)
+      · refine Eq.trans ?_ (overPages_sub strands _ _); constructive_ring
+      · show _ + -1 * (_ * ((record page).re * (record page).re + (record page).im * (record page).im)) = (record page).re * ((handInto false record page).re - (((strands : R) * clock.hand.re - 0 * clock.hand.im) * (record page).re - ((strands : R) * clock.hand.im + 0 * clock.hand.re) * (record page).im)) + (record page).im * ((handInto false record page).im - (((strands : R) * clock.hand.re - 0 * clock.hand.im) * (record page).im + ((strands : R) * clock.hand.im + 0 * clock.hand.re) * (record page).re)); constructive_ring
+    have side : z.im = overPages strands fun page => (record page).re * (off page).im - (record page).im * (off page).re := by
+      show overPages strands (fun page => (record page).re * (handInto false record page).im - (record page).im * (handInto false record page).re) - (squareOf record * strands * clock.hand.im + 0 * clock.hand.re) = _
+      unfold squareOf
+      rw [show overPages strands (fun page => ComplexNumber.squaredNorm (record page)) * (strands : R) * clock.hand.im = (strands : R) * clock.hand.im * overPages strands (fun page => ComplexNumber.squaredNorm (record page)) by constructive_ring, ← overPages_times]
+      refine Eq.trans ?_ (overPages_congr (f := fun page => (record page).re * (handInto false record page).im - (record page).im * (handInto false record page).re + -1 * ((strands : R) * clock.hand.im * ComplexNumber.squaredNorm (record page))) fun page => ?_)
+      · refine Eq.trans ?_ (overPages_sub strands _ _); constructive_ring
+      · show _ + -1 * (_ * ((record page).re * (record page).re + (record page).im * (record page).im)) = (record page).re * ((handInto false record page).im - (((strands : R) * clock.hand.re - 0 * clock.hand.im) * (record page).im + ((strands : R) * clock.hand.im + 0 * clock.hand.re) * (record page).re)) - (record page).im * ((handInto false record page).re - (((strands : R) * clock.hand.re - 0 * clock.hand.im) * (record page).re - ((strands : R) * clock.hand.im + 0 * clock.hand.re) * (record page).im)); constructive_ring
+    show _ = z.re * z.re + z.im * z.im
+    rw [show z.re * z.re + z.im * z.im = z.re * alongEachOther record off + z.im * overPages strands (fun page => (record page).re * (off page).im - (record page).im * (off page).re) by rw [← real, ← side]]
+    unfold alongEachOther
+    rw [← overPages_times, ← overPages_times, ← overPages_add]
+    refine overPages_congr fun page => ?_
+    show (z.re * (record page).re - z.im * (record page).im) * (off page).re + (z.re * (record page).im + z.im * (record page).re) * (off page).im = _; constructive_ring
+  have square := squareOf_nonneg fun page => ⟨squareOf record, 0⟩ * off page + ⟨-1, 0⟩ * (z * record page)
+  rw [squareOf_add_times, squareOf_times, show alongEachOther off (fun page => z * record page) = alongEachOther (fun page => z * record page) off from overPages_congr fun page => by constructive_ring, along] at square
+  have scaled := OrderedFieldFacts.mul_le_mul_of_nonneg_left miss (Moves.Missing.sq_nonneg (squareOf record))
+  change squareOf record * squareOf record * squareOf off ≤ _ at scaled
+  have both : squareOf record * ComplexNumber.squaredNorm z ≤ squareOf record * (squareOf record * inHand * (squareOf record * inHand)) := by constructive_linarith
+  exact OrderedFieldFacts.le_of_mul_le_mul_right (by rwa [CommSemiring.mul_comm, CommSemiring.mul_comm _ (squareOf record)]) stands
+
+omit [DecidableLE R] in
+theorem squareOf_evenRecord_pos {hand : ComplexNumber R} (whole : ComplexNumber.squaredNorm hand = 1) : (strands : Nat) → 0 < squareOf (evenRecord hand : Record R strands)
+  | 0 => by show 0 < (1 : R) * 1 + 0 * 0; have h : (0 : R) < 1 := OrderedFieldFacts.zero_lt_one; constructive_linarith
+  | strands + 1 => by
+    have known := squareOf_evenRecord_pos whole strands
+    show 0 < squareOf (fun rest => 1 * evenRecord hand rest) + squareOf fun rest => hand * evenRecord hand rest
+    rw [squareOf_times, squareOf_times, whole, show ComplexNumber.squaredNorm (1 : ComplexNumber R) = 1 by show (1 : R) * 1 + 0 * 0 = 1; constructive_ring]; constructive_linarith
+
+/-- **The average hand of a crowd follows the clock net, within a limit.** Plain words: any number of strands start evenly in two cells, all with one hand. At each tick each strand takes the same exchange, and then each two in a cell add one fixed turn. A clock starts with that hand, at rest, and ticks by the clock net's rule, with its pull worked out from the exchange, the turn for each two and the number of strands. Then after any number of ticks the average hand is within `handMiss` of the clock's, and `growth` times that is at most a small start and small amounts put together on the dial `growth`. -/
+theorem average_hand_of_crowd_follows_clock {marks : Marks R} {each : Int} {stay go eachSize : R} (weights : stay * stay + go * go = 1) (stay_nonneg : 0 ≤ stay) (go_nonneg : 0 ≤ go) (eachSize_nonneg : 0 ≤ eachSize) (each_small : (each : R) * marks.size * ((each : R) * marks.size) ≤ eachSize * eachSize)
+    (strands : Nat) {spread : R} (spread_nonneg : 0 ≤ spread) (spread_enough : (strands : R) ≤ spread * spread) {hand : ComplexNumber R} (whole : ComplexNumber.squaredNorm hand = 1) {clock : Nat → Clock R} (starts : clock 0 = ⟨hand, 0⟩) {slip growth : R}
+    (ticking : ∀ ticks, ClockTicks marks (2 * (stay * go) * ((each : R) * marks.size) * strands) slip (clock ticks) (clock (ticks + 1)))
+    (growth_nonneg : 0 ≤ growth) (growth_enough : 2 * (stay * go) * eachSize * strands * (1 + growth) ≤ growth * growth) (ticks : Nat) :
+    ∃ handMiss, growth * handMiss ≤ (growth + strands * eachSize) * spread * (1 + growth * onesOnDial growth ticks) +
+        (growth * (2 * (go * go) * strands + 2 * (stay * go) * (spread + ticks * (2 * (stay * go) * strands)) + strands * eachSize) + (1 + growth) * strands * (2 * (go * go) * eachSize * (spread + ticks * (2 * (stay * go) * strands)) + slip)) * onesOnDial growth ticks ∧
+      let crowd : Record R strands := crowdAfter stay go (marks.turn each) (evenRecord hand) ticks
+      ComplexNumber.squaredNorm (averageHand crowd - ⟨squareOf crowd * strands, 0⟩ * (clock ticks).hand) ≤ (squareOf crowd * handMiss) * (squareOf crowd * handMiss) := by
+  have start : Within marks each (evenRecord hand : Record R strands) (clock 0) spread spread (eachSize * spread) := by rw [starts]; exact even_crowd_starts_near eachSize_nonneg each_small whole spread_nonneg spread_enough
+  have ⟨handMiss, paceMiss, near, limit⟩ := miss_grows_on_dial weights stay_nonneg go_nonneg eachSize_nonneg each_small start ticking growth_nonneg growth_enough ticks OrderedFieldFacts.le_refl
+  refine ⟨handMiss, ?_, averageHand_near ?_ near⟩
+  · have pace := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.natCast_nonneg (α := R) (a := strands)) near.pace.1
+    constructive_linarith
+  · rw [squareOf_crowdAfter weights]; exact squareOf_evenRecord_pos whole strands
+
+end Follow
+
+end StrandsFollowClocks
