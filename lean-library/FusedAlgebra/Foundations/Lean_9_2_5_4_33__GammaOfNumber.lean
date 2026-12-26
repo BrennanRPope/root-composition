@@ -3,7 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog
 /-!
 # Γ(s) for every number s > 0 (page 9.2.5.4.33)
 
-Brennan, Dec 14, 2026: "Start Γ for any s", and "The more geometric proofs, the better."
+Begun Dec 14, 2026: Γ for any s, with geometric proofs where there is a choice.
 
 Γ(s) is the area under t^(s−1)·e^(−t) from 0 out to infinity. Here it is one shape for every number s at least
 some fraction σ > 0, with no split at s = 1:

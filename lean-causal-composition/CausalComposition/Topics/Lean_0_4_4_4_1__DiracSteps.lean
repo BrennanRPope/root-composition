@@ -10,7 +10,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
   and checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Over any commutative ring R (so over
   fractions), except the whole-number examples.
 
-  Brennan, Dec 8, 2026 (math channel): "Chase the Dirac idea", after the monopole test (0.4.4.4) left open
+  Begun Dec 8, 2026, after the monopole test (0.4.4.4) left open
   whether grouping is what forces Dirac's fixed charge steps.
 
   The picture. Three moves a, b, c from a point span a tetrahedron with corners 0, 1 = 0 + a, 2 = 1 + b and

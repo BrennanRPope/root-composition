@@ -4,8 +4,7 @@
 
   Companion: topics/9__reviews/9_2_5__proof-moves/README.md. Core Lean 4 only (no mathlib).
 
-  Brennan, Dec 9, 2026 (call), on the question of one written form for the moves: "Yes, 100%. I would love to
-  have it have that worked out as part of our offering or product". The normal form is:
+  One written form for the moves is part of what the language offers (decided Dec 9, 2026). The normal form is:
 
     elements   the operator `CircleOp.circK k a b`  (written a ◯[k] b)
     slopes     `1 + k * a`

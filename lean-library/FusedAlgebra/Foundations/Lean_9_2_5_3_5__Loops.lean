@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops: the loops move (tree 9.2.5.3.5)
 
-  Brennan, Dec 11, 2026, after hole five (Euler's theorem): "Build loops as a move".
+  Built as a move on Dec 11, 2026, after hole five (Euler's theorem).
 
   A step g that sends a set of places into itself, comes back after d steps, and never comes back sooner, cuts the
   set into loops of exactly d places. So d divides the number of places (`yield_period_divides_size`). This is the general form of

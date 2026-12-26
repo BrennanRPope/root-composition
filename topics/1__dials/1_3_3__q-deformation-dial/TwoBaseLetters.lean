@@ -90,7 +90,7 @@ theorem dial_from_bases (α β : R) :
 d = k²/4 only at k = 2β. -/
 theorem hold_base_tangent (β k : ℝ) : k ^ 2 / 4 - (β * k - β ^ 2) = (k / 2 - β) ^ 2 := by ring
 
-/-- The case Brennan asked about, c = 1/2: the line d = −k/2 − 1/4, tangent at (k, d) = (−1, 1/4). -/
+/-- The case c = 1/2: the line d = −k/2 − 1/4, tangent at (k, d) = (−1, 1/4). -/
 theorem hold_half (α : ℝ) :
     let k := α + (1 / 2 - 1); let d := α * (1 / 2 - 1)
     d = -k / 2 - 1 / 4 ∧ k ^ 2 / 4 - d = (k / 2 + 1 / 2) ^ 2 := by

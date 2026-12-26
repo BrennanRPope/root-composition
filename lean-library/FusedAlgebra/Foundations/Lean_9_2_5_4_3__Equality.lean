@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality: equality of numbers (tree 9.2.5.4.3)
 
-  Brennan, Dec 12, 2026: "Build equality next". A number is its brackets of fractions (page 9.2.5.4). Two numbers
+  Added Dec 12, 2026: when two numbers are equal. A number is its brackets of fractions (page 9.2.5.4). Two numbers
   are equal when their brackets share a point at every step: x ≤ y and y ≤ x.
 
   * **Holds**: a fraction p is inside x's bracket at step n.

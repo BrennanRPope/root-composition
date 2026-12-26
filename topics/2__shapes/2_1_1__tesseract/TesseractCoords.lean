@@ -3,7 +3,7 @@
   ================================================
 
   STATUS: checked. Compiled against mathlib v4.37.0-rc1 on Lean 4.37.0-rc1
-  on Brennan's Mac Studio (Nov 25, 2026) with zero errors and no `sorry`.
+  on a local machine (Nov 25, 2026) with zero errors and no `sorry`.
   An earlier compile failed only because `⊞`, the mult-add symbol used here
   before, is mathlib's global notation for biproducts; mult-add was then
   written with the eight-spoked asterisk (U+2733), which mathlib does not

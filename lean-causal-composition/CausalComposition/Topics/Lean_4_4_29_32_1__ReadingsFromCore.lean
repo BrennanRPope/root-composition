@@ -5,7 +5,7 @@
   Companion: topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/
   README.md and its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`.
 
-  Brennan, Dec 3, 2026: "Let's work on deriving 7 and 7", then "Yes, 6 and 7". Flagged axiom 6 says the turns at a
+  The goal (Dec 3, 2026): derive axioms 6 and 7. Flagged axiom 6 says the turns at a
   cell are multiplications by its values; flagged axiom 7 says two cells combine as a product (the real tensor
   product). Here is what the operation a ∘ₖ b = a + b + k·ab (axiom 1) and the local frames (axioms 2 and 3) give
   toward each, and where each stops.
@@ -40,7 +40,7 @@
        C ⊗_ℝ C. Linearity is the assumption this leans on; the side-by-side record keeps all the information too, just
        not linearly.
 
-  The commutator, AB − BA (section 5; Brennan, Dec 3, 2026: "Look at commutator").
+  The commutator, AB − BA (section 5; added Dec 3, 2026).
     5. `circ_order_gap`: where values need not commute, a ∘ₖ b − b ∘ₖ a = k·(ab − ba): the operation's order gap is the
        ring's commutator times the dial, nothing more. `same_dial_commute`: the line maps x ↦ (1 + k·a)·x + a of one
        dial all commute (they share the fixed point −1/k, `same_dial_fixed`), so one dial never feels order.

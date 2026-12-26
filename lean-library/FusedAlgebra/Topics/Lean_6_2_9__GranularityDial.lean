@@ -5,9 +5,9 @@
   Companion: topics/6__big-problems/6_2_9__granularity-dial/README.md, grain.py, checks.py.
   Core Lean only (no mathlib), no `sorry`. `grind` does the ring arithmetic.
 
-  Brennan (Dec 1, 2026, voice call): "build a bridge between the actual Navier Stokes equations and this
-  graphics program abstraction over it and see if there's a way to have a granularity dial over the whole
-  system." The graphics fluid read here is Stam's stable fluids (1999). Its one coarse step is reading the old
+  The goal (Dec 1, 2026): a bridge between the actual Navier–Stokes equations and the graphics program that abstracts over
+  them, and a granularity dial over the whole system. The graphics fluid read here is Stam's stable fluids (1999). Its one
+  coarse step is reading the old
   field between grid points by linear interpolation. What is proved, over any commutative ring:
 
     1. `interp_parabola`: reading a parabola f(y) = c y² + d y + e a fraction a of the way between two grid

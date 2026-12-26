@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_4_2__Arithmetic: adding and multiplying numbers (tree 9.2.5.4.2)
 
-  Brennan, Dec 12, 2026: "Build it" (adding and multiplying the numbers of page 9.2.5.4). A number is its brackets of
+  Added Dec 12, 2026: adding and multiplying the numbers of page 9.2.5.4. A number is its brackets of
   fractions; here two numbers are added and multiplied bracket by bracket.
 
   * **add**: lower cut plus lower cut, upper cut plus upper cut. The gap is the two gaps added.

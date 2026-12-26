@@ -3,7 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_20__ChainRule
 /-!
 # Γ at fractions, out to infinity (page 9.2.5.4.21)
 
-Step 3 of the road to Γ at fractions (Brennan, Dec 13, 2026: "Yes let's go!"). With t = u^q,
+Step 3 of the road to Γ at fractions (begun Dec 13, 2026). With t = u^q,
 Γ(p/q) = q · ∫₀^∞ u^(p−1) e^(−u^q) du. Here p = n + 1 and q = Q + 1, so only whole powers appear and there is no
 blow-up at 0. The areas out to 1, 2, 3, … settle because past u = 1 the curve u^n e^(−u^q) sits between 0 and
 u^n e^(−u), whose far pieces shrink like 1/X (page 9.2.5.4.18). Check: at q = 1 the number is n!, the whole-number Γ.

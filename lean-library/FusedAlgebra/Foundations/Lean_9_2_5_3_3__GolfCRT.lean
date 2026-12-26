@@ -2,7 +2,7 @@
   FusedAlgebra.Foundations.Lean_9_2_5_3_3__GolfCRT: proof golf, hole four, the Chinese remainder theorem
   (tree 9.2.5.3.3)
 
-  Brennan, Dec 11, 2026, picking the next hole: "Chinese remainder".
+  Picked as the next hole on Dec 11, 2026.
 
   Not in the repo before this (the proof index had only a decide check of the 14 × 15 grid on page 7.4.3.1). The
   picture: put the numbers on two helices at once, one with m steps a turn and one with n. When m and n share no

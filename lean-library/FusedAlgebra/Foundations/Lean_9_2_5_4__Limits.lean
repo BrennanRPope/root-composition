@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_4__Limits: limits in moves (tree 9.2.5.4)
 
-  Brennan, Dec 12, 2026 (relayed): "Work out limits". The gap under the Lee–Yang bounds (docs/LEE-YANG-BOUNDS.md):
+  Begun Dec 12, 2026 to close the gap under the Lee–Yang bounds (docs/LEE-YANG-BOUNDS.md):
   core Lean has fractions but no real-number type, so exp, log, cos, Gamma and integrals were out of reach, and a bound
   proved for "every finite cut" of a series could not be said of the function itself.
 
