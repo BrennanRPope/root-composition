@@ -43,3 +43,6 @@ open Moves Moves.Limits Moves.Limits.FractionPowers SmallBrackets
 #guard firstThree (fracPow 2 (by decide) 1 1) = [(0, 3), (0, 3 / 2), (3 / 4, 3 / 2)]
 #guard firstThree (fracPow 2 (by decide) 0 1) = [(1, 1), (1, 1), (1, 1)]
 #guard firstThree (fracPow 8 (by decide) 1 2) = [(0, 9), (0, 9 / 2), (0, 9 / 4)]
+-- 8^(1/2): 9/4 squared is 81/16, less than 8, so here the lower end moves at the second step. For the third root it doesn't.
+#guard firstThree (fracPow 8 (by decide) 1 1) = [(0, 9), (0, 9 / 2), (9 / 4, 9 / 2)]
+#guard firstThree (rootNum 1 8 (by decide)) = [(0, 9), (0, 9 / 2), (9 / 4, 9 / 2)]
