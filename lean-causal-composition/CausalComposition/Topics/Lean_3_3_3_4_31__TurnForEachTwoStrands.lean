@@ -56,7 +56,7 @@ theorem same_turns_for_two_if_and_only_if_marks_differ_by_own_zero (marks others
     rw [differ, differ, differ, Semiring.natCast_succ, Semiring.natCast_succ]; constructive_ring
 
 /-- If each two strands get the same turn, one more strand always adds one more such turn to the rate. -/
-theorem rate_of_one_turn_for_two {marks : Nat → A} {turn : A} (one_for_all : ∀ strands, turnForTwo marks strands = turn) (strands : Nat) : rateAt marks strands = rateAt marks 0 + strands * turn := by
+theorem rateAt_eq_add_mul {marks : Nat → A} {turn : A} (one_for_all : ∀ strands, turnForTwo marks strands = turn) (strands : Nat) : rateAt marks strands = rateAt marks 0 + strands * turn := by
   induction strands with
   | zero => rw [Semiring.natCast_zero]; constructive_ring
   | succ strands known =>
@@ -73,7 +73,7 @@ theorem turn_for_two_is_one_for_all_if_and_only_if_pair_picks_add (marks : Nat �
     induction come with
     | zero => rw [Semiring.natCast_zero]; show marks here + marks 0 = _; constructive_ring
     | succ come known =>
-      have more : ∀ n, marks (n + 1) = marks n + (rateAt marks 0 + n * turn) := fun n => by rw [← rate_of_one_turn_for_two one_for_all n]; show _ = marks n + (marks (n + 1) - marks n); constructive_ring
+      have more : ∀ n, marks (n + 1) = marks n + (rateAt marks 0 + n * turn) := fun n => by rw [← rateAt_eq_add_mul one_for_all n]; show _ = marks n + (marks (n + 1) - marks n); constructive_ring
       show marks (here + come + 1) + marks 0 = _
       rw [more, more, Semiring.natCast_add, Semiring.natCast_succ, show marks (here + come) + (rateAt marks 0 + (here + come) * turn) + marks 0 = (marks (here + come) + marks 0) + (rateAt marks 0 + (here + come) * turn) by constructive_ring, known]
       constructive_ring
@@ -107,14 +107,14 @@ theorem turn_for_two_is_one_for_all_if_and_only_if_more_strands_only_run_zero (m
     | succ strands known => exact (next strands).trans known
 
 /-- **A clock that can turn at two rates has a turn for some two strands.** Plain words: a cell holds strands and nothing else, so its clock's rate goes by the count. If the rate with some count isn't the rate with none, then somewhere on the way two strands got a turn that they don't have alone. -/
-theorem clock_with_two_rates_has_a_turn_for_two [DecidableEq A] {marks : Nat → A} {strands : Nat} (two_rates : rateAt marks strands ≠ rateAt marks 0) : ∃ fewer, fewer < strands ∧ turnForTwo marks fewer ≠ 0 := by
+theorem clock_with_two_rates_has_a_turn_for_two [DecidableEq A] {marks : Nat → A} {strands : Nat} (rates_differ : rateAt marks strands ≠ rateAt marks 0) : ∃ fewer, fewer < strands ∧ turnForTwo marks fewer ≠ 0 := by
   induction strands with
-  | zero => exact absurd rfl two_rates
+  | zero => exact absurd rfl rates_differ
   | succ strands known =>
     if nought : turnForTwo marks strands = 0 then
       have same : rateAt marks (strands + 1) = rateAt marks strands := by
         rw [show rateAt marks (strands + 1) = turnForTwo marks strands + rateAt marks strands by show _ = rateAt marks (strands + 1) - rateAt marks strands + rateAt marks strands; constructive_ring, nought]; constructive_ring
-      have ⟨fewer, less, turned⟩ := known (same ▸ two_rates)
+      have ⟨fewer, less, turned⟩ := known (same ▸ rates_differ)
       exact ⟨fewer, Nat.lt_succ_of_lt less, turned⟩
     else exact ⟨strands, Nat.lt_succ_self strands, nought⟩
 
