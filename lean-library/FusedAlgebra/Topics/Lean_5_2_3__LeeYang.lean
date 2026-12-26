@@ -68,7 +68,7 @@ theorem edge_gas (k x y : R) : 1 + circK k x y = 1 + x + y + k * x * y := by
 
 /-- At k = 1 (q = 2) the two sites are independent: the gas factors. -/
 theorem edge_gas_free (x y : R) : 1 + circK 1 x y = (1 + x) * (1 + y) := by
-  rw [circK_one, circ_lift]
+  rw [circK_one, slope_of_circ_equal_product_of_slopes]
 
 /-- At k = 0 (q = 1) the two sites exclude each other: hard core. -/
 theorem edge_gas_hardcore (x y : R) : 1 + circK 0 x y = 1 + x + y := by
@@ -265,7 +265,7 @@ theorem pottsRing_lift {K : Type} [Lean.Grind.Field K] (Q v t : K) (n : Nat)
 theorem two_rings (Q t A B : R) (n m : Nat) :
     (A * (1 + (Q - 1) * t ^ n)) * (B * (1 + (Q - 1) * t ^ m))
       = (A * B) * (1 + (Q - 1) * circK (Q - 1) (t ^ n) (t ^ m)) := by
-  have h := circK_lift (Q - 1) (t ^ n) (t ^ m)
+  have h := slope_of_circK_equal_product_of_slopes (Q - 1) (t ^ n) (t ^ m)
   rw [h]; constructive_ring
 
 /-- Proper colourings: v = −1. The chromatic polynomial of the n-cycle. -/

@@ -45,7 +45,7 @@ theorem cisd_is_weight_zero (cA cB : R) : circK 0 cA cB = cA + cB := circK_weigh
 theorem exact_is_weight_one (cA cB : R) : circK 1 cA cB = cA ◯ cB := circK_one cA cB
 
 /-- N identical independent molecules: 1 + c_N = (1 + c)^N, the circle power. -/
-theorem n_fragments (c : R) (N : Nat) : 1 + mpow c N = (1 + c) ^ N := mpow_lift c N
+theorem n_fragments (c : R) (N : Nat) : 1 + mpow c N = (1 + c) ^ N := slope_of_circ_power_equal_power_of_slope c N
 
 /-- Joining N then M molecules is the same as joining N + M. -/
 theorem fragments_assoc (c : R) (N M : Nat) : mpow c (N + M) = mpow c N ◯ mpow c M :=

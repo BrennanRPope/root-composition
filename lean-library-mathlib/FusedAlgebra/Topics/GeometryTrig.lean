@@ -63,7 +63,7 @@ theorem box_corners (a b c : R) :
 /-- Galileo's square-cube law (1638): grow every length by `a`; area grows by `A = a ✳ a` and
 volume by `A ✳ a`, so weight per unit of strength grows by the factor `1 + a`. -/
 theorem square_cube (a : R) : 1 + (a ✳ a ✳ a) = (1 + (a ✳ a)) * (1 + a) :=
-  one_add_circ _ _
+  slope_of_circ_equal_product_of_slopes _ _
 
 end CommSemiring
 

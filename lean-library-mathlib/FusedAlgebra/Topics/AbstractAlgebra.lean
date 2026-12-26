@@ -70,7 +70,7 @@ theorem circ_unit_iff (a : R) : (∃ b, a ✳ b = 0) ↔ IsUnit (1 + a) := by
   rw [isUnit_iff_exists_inv]
   constructor
   · rintro ⟨b, hb⟩
-    exact ⟨1 + b, by rw [← one_add_circ, hb, add_zero]⟩
+    exact ⟨1 + b, by rw [← slope_of_circ_equal_product_of_slopes, hb, add_zero]⟩
   · rintro ⟨c, hc⟩
     exact ⟨c - 1, by rw [circ_def]; linear_combination hc⟩
 
@@ -83,7 +83,7 @@ is a unit. -/
 theorem isUnit_one_add_mul_of_circK_eq_zero (k a : R) (h : ∃ b, circK k a b = 0) :
     IsUnit (1 + k * a) := by
   obtain ⟨b, hb⟩ := h
-  exact isUnit_iff_exists_inv.2 ⟨1 + k * b, by rw [← one_add_mul_circK, hb, mul_zero, add_zero]⟩
+  exact isUnit_iff_exists_inv.2 ⟨1 + k * b, by rw [← slope_of_circK_equal_product_of_slopes, hb, mul_zero, add_zero]⟩
 
 end CommRing
 
@@ -152,13 +152,13 @@ theorem scaleHom_injective [IsLeftCancelMulZero R] (hk : k ≠ 0) :
 
 variable (k) in
 /-- The slope `x ↦ 1 + k * x` as a Mathlib `MonoidHom` (`Weighted k →* R`): the weighted lift
-`one_add_mul_circK` says it carries `circK k` to multiplication. Composing stretches, climbing a
+`slope_of_circK_equal_product_of_slopes` says it carries `circK k` to multiplication. Composing stretches, climbing a
 stretch and shrinking are then Mathlib's `map_mul`, `map_pow` and, on a dial where `Weighted k` is a
 group (`Weighted.commGroupOfPowEqZero`), `map_inv` with `MonoidHom.toHomUnits`. -/
 def slopeHom : Weighted k →* R where
   toFun x := 1 + k * x.val
   map_one' := by rw [val_one, mul_zero, add_zero]
-  map_mul' x y := by rw [val_mul, one_add_mul_circK]
+  map_mul' x y := by rw [val_mul, slope_of_circK_equal_product_of_slopes]
 
 @[simp] theorem slopeHom_apply (x : Weighted k) : slopeHom k x = 1 + k * x.val := rfl
 
@@ -424,7 +424,7 @@ theorem tateRel_circ (q : R) {a a' b b' : R} (ha : tateRel q a a') (hb : tateRel
   obtain ⟨m, n, ha⟩ := ha
   obtain ⟨r, s, hb⟩ := hb
   refine ⟨m + r, n + s, ?_⟩
-  rw [one_add_circ, one_add_circ]
+  rw [slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes]
   calc (1 + a) * (1 + b) * q ^ (m + r) = (1 + a) * q ^ m * ((1 + b) * q ^ r) := by ring
     _ = (1 + a') * (1 + b') * q ^ (n + s) := by rw [ha, hb]; ring
 

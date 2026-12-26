@@ -74,7 +74,7 @@ theorem weight_one (t s : R) : circ (t * 1) (s * 1) = circ t s * 1 :=
 /-- **The half under a twist.** If (1 + k·h)² = 1 + k then k·(h ◯ₖ h) = k. -/
 theorem twisted_half (k h : R) (hh : (1 + k * h) * (1 + k * h) = 1 + k) :
     k * circK k h h = k := by
-  have e := (circK_lift k h h).trans hh
+  have e := (slope_of_circK_equal_product_of_slopes k h h).trans hh
   calc k * circK k h h = (1 + k * circK k h h) - 1 := by constructive_ring
     _ = (1 + k) - 1 := by rw [e]
     _ = k := by constructive_ring

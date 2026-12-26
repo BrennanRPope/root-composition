@@ -168,26 +168,26 @@ open PreQuasiregular
 
 /-- The geometric heart: the circle operation is a box with sides `1 + a` and `1 + b`, minus the
 unit square. -/
-theorem one_add_circ (a b : R) : 1 + (a ✳ b) = (1 + a) * (1 + b) := by
+theorem slope_of_circ_equal_product_of_slopes (a b : R) : 1 + (a ✳ b) = (1 + a) * (1 + b) := by
   simp only [circ, mul_add, add_mul, one_mul, mul_one]; abel
 
 /-- The lift with the `1` on the right (handy on `ℕ`). -/
 theorem circ_add_one (a b : R) : a ✳ b + 1 = (a + 1) * (b + 1) := by
-  rw [add_comm, one_add_circ, add_comm 1 a, add_comm 1 b]
+  rw [add_comm, slope_of_circ_equal_product_of_slopes, add_comm 1 a, add_comm 1 b]
 
 /-- The lift `x ↦ 1 + x` as a monoid homomorphism from `(R, ✳)` to `(R, *)`. -/
 @[simps]
 def oneAddHom : PreQuasiregular R →* R where
   toFun x := 1 + x.val
   map_one' := by simp
-  map_mul' x y := by rw [val_mul_eq_circ, one_add_circ]
+  map_mul' x y := by rw [val_mul_eq_circ, slope_of_circ_equal_product_of_slopes]
 
 /-- `1 + mpow a n = (1 + a) ^ n`. -/
-theorem one_add_mpow (a : R) (n : ℕ) : 1 + mpow a n = (1 + a) ^ n :=
+theorem slope_of_circ_power_equal_power_of_slope (a : R) (n : ℕ) : 1 + mpow a n = (1 + a) ^ n :=
   map_pow oneAddHom (equiv a) n
 
 /-- The list lift: `1 + (x₁ ✳ ⋯ ✳ xₙ) = (1 + x₁) * ⋯ * (1 + xₙ)`. -/
-theorem one_add_foldCirc (l : List R) : 1 + foldCirc l = (l.map (1 + ·)).prod := by
+theorem slope_of_circ_aggregate_equal_product_of_slopes (l : List R) : 1 + foldCirc l = (l.map (1 + ·)).prod := by
   have h := map_list_prod oneAddHom (l.map equiv)
   rwa [List.map_map] at h
 
@@ -198,7 +198,7 @@ theorem one_add_foldCirc_eq_sum_sublists (l : List R) :
   induction l with
   | nil => simp
   | cons a l ih =>
-    rw [foldCirc_cons, one_add_circ, ih, List.sublists'_cons, List.map_append,
+    rw [foldCirc_cons, slope_of_circ_equal_product_of_slopes, ih, List.sublists'_cons, List.map_append,
       List.sum_append, List.map_map, add_mul, one_mul, ← List.sum_map_mul_left]
     simp [Function.comp_def]
 
@@ -216,7 +216,7 @@ def circK (k a b : R) : R := a + b + k * a * b
 theorem circK_def (k a b : R) : circK k a b = a + b + k * a * b := rfl
 
 /-- The weighted lift: `1 + k * circK k a b = (1 + k * a) * (1 + k * b)`. -/
-theorem one_add_mul_circK (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
+theorem slope_of_circK_equal_product_of_slopes (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
   unfold circK; ring
 
 /-- The weighted circle operation is the plain circle operation seen through `x ↦ k * x`. -/
@@ -254,10 +254,10 @@ theorem wpow_zero (k a : R) : wpow k a 0 = 0 := rfl
 theorem wpow_succ (k a : R) (n : ℕ) : wpow k a (n + 1) = circK k (wpow k a n) a := rfl
 
 /-- `1 + k * wpow k a n = (1 + k * a) ^ n`. -/
-theorem one_add_mul_wpow (k a : R) (n : ℕ) : 1 + k * wpow k a n = (1 + k * a) ^ n := by
+theorem slope_of_circK_power_equal_power_of_slope (k a : R) (n : ℕ) : 1 + k * wpow k a n = (1 + k * a) ^ n := by
   induction n with
   | zero => simp
-  | succ n ih => rw [wpow_succ, one_add_mul_circK, ih, pow_succ]
+  | succ n ih => rw [wpow_succ, slope_of_circK_equal_product_of_slopes, ih, pow_succ]
 
 theorem wpow_one (a : R) (n : ℕ) : wpow 1 a n = mpow a n := by
   induction n with
@@ -300,11 +300,11 @@ theorem circ_neg_one (a : R) : a ✳ -1 = -1 := by simp [circ]
 
 /-- The power in closed form: `mpow a n = (1 + a) ^ n - 1`. -/
 theorem mpow_eq (a : R) (n : ℕ) : mpow a n = (1 + a) ^ n - 1 :=
-  eq_sub_of_add_eq' (one_add_mpow a n)
+  eq_sub_of_add_eq' (slope_of_circ_power_equal_power_of_slope a n)
 
 /-- The circle operation is the box minus the unit square. -/
 theorem circ_eq_mul_sub_one (a b : R) : a ✳ b = (1 + a) * (1 + b) - 1 :=
-  eq_sub_of_add_eq' (one_add_circ a b)
+  eq_sub_of_add_eq' (slope_of_circ_equal_product_of_slopes a b)
 
 end Ring
 
@@ -326,7 +326,7 @@ theorem circK_neg_neg (k a b : R) : circK k (-a) (-b) = -circK (-k) a b := by
 
 /-- The weighted power at `k = -1`: `n` independent chances, `1 - (1 - a) ^ n`. -/
 theorem wpow_neg_one (a : R) (n : ℕ) : wpow (-1) a n = 1 - (1 - a) ^ n := by
-  have h := one_add_mul_wpow (-1) a n
+  have h := slope_of_circK_power_equal_power_of_slope (-1) a n
   have e : 1 + -1 * a = 1 - a := by ring
   rw [e] at h
   rw [← h]; ring

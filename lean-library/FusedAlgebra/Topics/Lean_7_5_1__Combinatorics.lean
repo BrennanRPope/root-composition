@@ -61,11 +61,11 @@ theorem foldCirc_replicate (a : R) (n : Nat) : foldCirc (List.replicate n a) = m
     weighing k, add up to (1 + k)ⁿ: every element is off, or on in one of k colours. -/
 theorem painted_subsets (k : R) (n : Nat) :
     sumL ((groups (List.replicate n k)).map prodL) = (1 + k) ^ n := by
-  rw [← one_add_foldCirc_eq_corners, foldCirc_replicate, mpow_lift]
+  rw [← one_add_foldCirc_eq_corners, foldCirc_replicate, slope_of_circ_power_equal_power_of_slope]
 
 /-- The circle operation of a with itself n times, at a = 1: the lift of 2ⁿ − 1 nonempty subsets. -/
 theorem nonempty_subsets_lift (n : Nat) : 1 + foldCirc (List.replicate n (1 : R)) = 2 ^ n := by
-  rw [foldCirc_replicate, mpow_lift]
+  rw [foldCirc_replicate, slope_of_circ_power_equal_power_of_slope]
   have : (1 : R) + 1 = 2 := by constructive_arith
   rw [this]
 
@@ -92,7 +92,7 @@ section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
 /-! The composite x₁ ◯ₖ x₂ ◯ₖ ⋯ ◯ₖ xₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file).
-Its lift is the product of the lifts (`CircleOp.aggregate_lift`). -/
+Its lift is the product of the lifts (`CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`). -/
 
 theorem prodL_eq_zero_of_mem (l : List R) (a : R) (h : a ∈ l) (h0 : a = 0) :
     prodL l = 0 :=
@@ -102,7 +102,7 @@ theorem prodL_eq_zero_of_mem (l : List R) (a : R) (h : a ∈ l) (h0 : a = 0) :
     the lift of the whole aggregate is 0. -/
 theorem wall_entry_absorbs (k : R) (l : List R) (a : R) (h : a ∈ l) (hw : 1 + k * a = 0) :
     1 + k * (chain k l).aggregate = 0 := by
-  rw [aggregate_lift]
+  rw [slope_of_circK_aggregate_equal_product_of_slopes]
   apply prodL_eq_zero_of_mem _ (1 + k * a)
   · exact List.mem_map.mpr ⟨a, h, rfl⟩
   · exact hw
@@ -125,7 +125,7 @@ theorem ffold_fact (m : Nat) : ffold m + 1 = fact (m + 1) := by
   induction m with
   | zero => rfl
   | succ m ih =>
-    rw [ffold, circ_lift', ih,
+    rw [ffold, circ_add_one, ih,
       show fact (m + 1 + 1) = (m + 1 + 1) * fact (m + 1) from rfl, Nat.mul_comm]
 
 theorem ffold_small : (List.range 8).map ffold = [0, 1, 5, 23, 119, 719, 5039, 40319] := by decide
@@ -145,7 +145,7 @@ def rprod (k : Int) : Nat → Int
   | m + 1 => rprod k m * (1 + k * (m + 1))
 
 theorem kfold_lift (k : Int) (m : Nat) : 1 + k * kfold k m = rprod k m := by
-  rw [kfold_eq_aggregate, aggregate_lift, List.map_map]
+  rw [kfold_eq_aggregate, slope_of_circK_aggregate_equal_product_of_slopes, List.map_map]
   exact (Moves.running_product_eq_prodL (rprod k) (fun i => 1 + k * ((i : Int) + 1)) rfl (fun _ => rfl) m).symm
 
 /-- **Signs of permutations balance.** At k = −1 the entry 1 is on the wall, so the

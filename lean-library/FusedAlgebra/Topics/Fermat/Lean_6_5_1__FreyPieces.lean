@@ -564,7 +564,7 @@ theorem node_chord_circ (m1 m2 t1 t2 t3 : Moves.Fraction) (hm : m1 ≠ m2)
   have e3 := sub_ne _ _ h3
   have hlift : (1 + circ (circ ((m2 - m1) / (t1 - m2)) ((m2 - m1) / (t2 - m2))) ((m2 - m1) / (t3 - m2)))
       * ((t1 - m2) * (t2 - m2) * (t3 - m2)) = (t1 - m1) * (t2 - m1) * (t3 - m1) := by
-    rw [circ_lift, circ_lift]
+    rw [slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes]
     have f1 := one_add_div_mul (d := m2 - m1) e1
     have f2 := one_add_div_mul (d := m2 - m1) e2
     have f3 := one_add_div_mul (d := m2 - m1) e3

@@ -42,7 +42,7 @@ open scoped CircleOp
 The core's facts about aggregates, read on a measure:
 
 - disjoint union: μ(A ∪ B) = μ(A) ◯ₖ μ(B) (`Moves.Borrowed.aggregate_append`);
-- the lift: 1 + λ·μ(A) = ∏ (1 + λ·gᵢ) (`CircleOp.aggregate_lift`);
+- the lift: 1 + λ·μ(A) = ∏ (1 + λ·gᵢ) (`CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`);
 - λ = 0 is an ordinary additive measure (`CircleOp.aggregate_zero_eq_sumL`). -/
 
 /-- λ·μ is the plain circle operation of the scaled densities λ·gᵢ. -/
@@ -105,7 +105,7 @@ theorem norm_two_sign (k g1 g2 : Moves.Fraction) (hk : k ≠ 0) (h1 : 0 < g1) (h
 theorem lam_incl_excl (k : Moves.Fraction) (X Y Z : List Moves.Fraction) :
     (1 + k * (chain k (X ++ Y ++ Z)).aggregate) * (1 + k * (chain k Z).aggregate)
       = (1 + k * (chain k (X ++ Z)).aggregate) * (1 + k * (chain k (Y ++ Z)).aggregate) := by
-  simp only [Moves.Borrowed.aggregate_append, circK_lift]; constructive_ring
+  simp only [Moves.Borrowed.aggregate_append, slope_of_circK_equal_product_of_slopes]; constructive_ring
 
 /-- Duality: if the whole space a, b, c is normalized, the dual measure
     μ*(S) = 1 − μ(complement) obeys the dial with weight circInv λ. -/
@@ -115,7 +115,7 @@ theorem dual_weight (k a b c : Moves.Fraction) (hk : 1 + k ≠ 0) (hk0 : k ≠ 0
   have lift (u : Moves.Fraction) : 1 + circInv k * (1 - u) = (1 + k * u) / (1 + k) := by unfold circInv; constructive_arith
   have hj : (-(1 + k) / k) * circInv k = 1 := by unfold circInv; constructive_arith
   refine eq_circK_of_slope_eq_mul hj ?_
-  rw [lift, lift, lift, circK_lift, circK_lift, ← hn]
+  rw [lift, lift, lift, slope_of_circK_equal_product_of_slopes, slope_of_circK_equal_product_of_slopes, ← hn]
   have hn' : (1 + k * a) * (1 + k * b) * (1 + k * c) ≠ 0 := by rw [hn]; exact hk
   constructive_field
 
@@ -143,7 +143,7 @@ theorem lam_equal_atoms (k g : Moves.Fraction) (m : Nat) :
     (chain k (List.replicate m g)).aggregate = g * qnum (1 + k * g) m := by
   rw [aggregate_replicate_eq_wpow,
     Moves.running_sum_eq_aggregate (wpow k g) (fun i => g * pw (1 + k * g) i) rfl (fun n => by
-      rw [pw_eq_pow, ← wpow_lift, wpow]; unfold circK; constructive_ring) m,
+      rw [pw_eq_pow, ← slope_of_circK_power_equal_power_of_slope, wpow]; unfold circK; constructive_ring) m,
     ← Moves.aggregate_map_rescale (Lean.Grind.Semiring.zero_mul g), ← qnum_eq_aggregate]
 
 /-! # 3. The wall must stay outside [0, 1] -/
@@ -151,7 +151,7 @@ theorem lam_equal_atoms (k g : Moves.Fraction) (m : Nat) :
 /-- Below the wall stays below the wall: positive lifts multiply to a positive lift. -/
 theorem wall_blocks (k a b : Moves.Fraction) (ha : 0 < 1 + k * a) (hb : 0 < 1 + k * b) :
     0 < 1 + k * circK k a b := by
-  rw [circK_lift]; exact OrderedFieldFacts.mul_pos ha hb
+  rw [slope_of_circK_equal_product_of_slopes]; exact OrderedFieldFacts.mul_pos ha hb
 
 /-- For any list of atoms below the wall, the measure stays below the wall. -/
 theorem wall_list (k : Moves.Fraction) (l : List Moves.Fraction) (h : ∀ g ∈ l, 0 < 1 + k * g) :
@@ -302,7 +302,7 @@ theorem yor (xs ys : List Moves.Fraction) (h : xs.length = ys.length) :
 
 /-- One step: the increment of X + Y + [X, Y] is exactly Δx ◯ Δy. -/
 theorem yor_step (dx dy : Moves.Fraction) : (1 + dx) * (1 + dy) = 1 + (dx + dy + dx * dy) :=
-  (circ_lift dx dy).symm
+  (slope_of_circ_equal_product_of_slopes dx dy).symm
 
 /-- The self-bracket: one step of ℰ(x) against its own circle inverse is flat. -/
 theorem sexp_inverse (dx : Moves.Fraction) (h : 1 + dx ≠ 0) : dx ◯ circInv dx = 0 :=

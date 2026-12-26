@@ -42,7 +42,7 @@ theorem drag (m s : K) : (1 + m + s) * (1 + m - s) = (1 + m) ^ 2 - s ^ 2 := by r
 
 /-- Composing a list of yearly returns gives the total growth minus `1`. -/
 theorem foldCirc_eq_growth (rs : List K) : foldCirc rs = (rs.map (1 + ·)).prod - 1 :=
-  eq_sub_of_add_eq' (one_add_foldCirc rs)
+  eq_sub_of_add_eq' (slope_of_circ_aggregate_equal_product_of_slopes rs)
 
 /-- The `N`-year price of a unit dividend with discount-over-growth factor `q`:
 `q + q ^ 2 + ⋯ + q ^ N`. -/

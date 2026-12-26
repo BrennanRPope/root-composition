@@ -13,5 +13,5 @@ periods	ported	ChemPeriodic.periods
 nobleZ	ported	ChemPeriodic.nobleZ	now the Finset sum ∑ i ∈ range p, periodLen (i + 1)
 noble_gases	ported	ChemPeriodic.noble_gases	
 period_is_diagonal	ported	ChemPeriodic.period_is_diagonal	
-q_integer	ported	ChemPeriodic.q_integer	commutative semiring; one line from CircleOp.one_add_mul_wpow
+q_integer	ported	ChemPeriodic.q_integer	commutative semiring; one line from CircleOp.slope_of_circK_power_equal_power_of_slope
 q_integer_classical	ported	ChemPeriodic.q_integer_classical	ℚ → any commutative semiring (cast of n)

@@ -72,13 +72,13 @@ theorem partition_multiplies (wA wB : List Rat) :
     reverse, and the corner zA·zB is "both excited". -/
 theorem partition_excess (xs ys : List Rat) :
     sumL (outer (1 :: xs) (1 :: ys)) = 1 + circ (sumL xs) (sumL ys) := by
-  rw [outer_sum]; simp only [sumL]; rw [circ_lift]
+  rw [outer_sum]; simp only [sumL]; rw [slope_of_circ_equal_product_of_slopes]
 
 /-- Free energy (and any log) is the linear coordinate: it adds. -/
 theorem free_energy_adds {G : Type} [Add G] (L : Rat → G)
     (hL : ∀ x y, L (x * y) = L x + L y) (zA zB : Rat) :
     L (1 + circ zA zB) = L (1 + zA) + L (1 + zB) := by
-  rw [circ_lift, hL]
+  rw [slope_of_circ_equal_product_of_slopes, hL]
 
 /-! ## 2. The third law: the identity, and the wall you can't reach -/
 
@@ -92,13 +92,13 @@ theorem residual_degeneracy (g1 g2 : Rat) : g1 * g2 - 1 = circ (g1 - 1) (g2 - 1)
 
 /-- Pauling's ice: W = (3/2)^N, so W − 1 is the circle power (1/2)^(◯N). -/
 theorem pauling_ice (n : Nat) : 1 + mpow (1/2 : Rat) n = (3/2) ^ n := by
-  rw [mpow_lift]
+  rw [slope_of_circ_power_equal_power_of_slope]
   have e : (1 + 1/2 : Rat) = 3/2 := by grind
   rw [e]
 
 /-- Landauer: n bits have 2^n states, 2^n − 1 = 1^(◯n). -/
 theorem landauer_states (n : Nat) : 1 + mpow (1 : Rat) n = 2 ^ n := by
-  rw [mpow_lift]
+  rw [slope_of_circ_power_equal_power_of_slope]
   have e : (1 + 1 : Rat) = 2 := by grind
   rw [e]
 
@@ -106,7 +106,7 @@ theorem landauer_states (n : Nat) : 1 + mpow (1 : Rat) n = 2 ^ n := by
     another, still keeps T above 0. -/
 theorem cooling_step_pos (a b : Rat) (ha : 0 < 1 + a) (hb : 0 < 1 + b) :
     0 < 1 + circ a b := by
-  rw [circ_lift]; exact Rat.mul_pos ha hb
+  rw [slope_of_circ_equal_product_of_slopes]; exact Rat.mul_pos ha hb
 
 /-- Unattainability: any finite list of cooling steps, each short of the wall,
     stays short of it. T = 0 is the wall −1, and the circle operation only reaches the
@@ -116,7 +116,7 @@ theorem unattainable (l : List Rat) (h : ∀ x ∈ l, 0 < 1 + x) : 0 < 1 + foldC
   | nil => simp only [foldCirc]; grind
   | cons a l ih =>
     simp only [foldCirc]
-    rw [circ_lift]
+    rw [slope_of_circ_equal_product_of_slopes]
     exact Rat.mul_pos (h a (by simp)) (ih (fun x hx => h x (by simp [hx])))
 
 theorem never_the_wall (l : List Rat) (h : ∀ x ∈ l, 0 < 1 + x) : foldCirc l ≠ -1 := by
@@ -129,7 +129,7 @@ theorem never_the_wall (l : List Rat) (h : ∀ x ∈ l, 0 < 1 + x) : foldCirc l 
     If s·s = T/T₀ then 1 + (s − 1)^(◯2m) = (T/T₀)^m. -/
 theorem equipartition (s r : Rat) (hs : s * s = r) (m : Nat) :
     1 + mpow (s - 1) (2 * m) = r ^ m := by
-  rw [mpow_lift]
+  rw [slope_of_circ_power_equal_power_of_slope]
   have e : (1 + (s - 1)) = s := by grind
   rw [e, ← pw_eq_pow, ← pw_eq_pow, pw_mul]
   have e2 : pw s 2 = r := by
@@ -142,7 +142,7 @@ theorem equipartition (s r : Rat) (hs : s * s = r) (m : Nat) :
 /-- Fermion grand partition function: each mode empty or full (Pauli), so
     Ξ = Π(1 + zᵢ) = 1 + (z₁ ◯ … ◯ zₙ). -/
 theorem fermion_lift (l : List Rat) : 1 + foldCirc l = prodL (l.map (fun x => 1 + x)) :=
-  foldCirc_lift l
+  slope_of_circ_aggregate_equal_product_of_slopes l
 
 /-- …and that is the sum over every corner of the cube: every many-fermion
     state is one corner (one subset of occupied modes). -/
@@ -263,7 +263,7 @@ theorem power_sum_multiplies (f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * 
 theorem tsallis_composes (k SA SB SAB PA PB : Rat) (hk : k ≠ 0)
     (hA : 1 + k * SA = PA) (hB : 1 + k * SB = PB) (hAB : 1 + k * SAB = PA * PB) :
     SAB = circK k SA SB := by
-  have := circK_lift k SA SB
+  have := slope_of_circK_equal_product_of_slopes k SA SB
   have e : k * SAB = k * circK k SA SB := by grind
   have e2 : SAB = (k * SAB) / k := by grind
   rw [e2, e]; grind
@@ -277,7 +277,7 @@ theorem qlog_qsum (f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * f v) (k u v
 /-- Rényi entropy log(1 + k·S)/k adds: the log of the lift. -/
 theorem renyi_adds {G : Type} [Add G] (L : Rat → G) (hL : ∀ x y, L (x * y) = L x + L y)
     (k SA SB : Rat) : L (1 + k * circK k SA SB) = L (1 + k * SA) + L (1 + k * SB) := by
-  rw [circK_lift, hL]
+  rw [slope_of_circK_equal_product_of_slopes, hL]
 
 /-! ## 6. The Ising chain: series is parity, parallel is velocity, duality is the lens -/
 

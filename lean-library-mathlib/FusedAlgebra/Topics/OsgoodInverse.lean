@@ -67,7 +67,7 @@ theorem ric_step (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
 /-- The same law in the circle operation: the step is `h` times the lift of `y t ✳ y (t + h)`. -/
 theorem ric_step_circ (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
     ric (t + h) - ric t = h * (1 + (ric t ✳ ric (t + h))) := by
-  rw [ric_step t h h1 h2, one_add_circ, mul_assoc]
+  rw [ric_step t h h1 h2, slope_of_circ_equal_product_of_slopes, mul_assoc]
 
 /-- Read in the clock coordinate, the climb is uniform: one step of the operation lowers `(1 + y)⁻¹` by
 exactly `h`. -/
@@ -137,7 +137,7 @@ theorem rung1_lift (y : ℕ → R) (h : R) (hs : ∀ n, y (n + 1) = y n ✳ h) (
     1 + y n = (1 + y 0) * (1 + h) ^ n := by
   induction n with
   | zero => simp
-  | succ n ih => rw [hs n, one_add_circ, ih, pow_succ, mul_assoc]
+  | succ n ih => rw [hs n, slope_of_circ_equal_product_of_slopes, ih, pow_succ, mul_assoc]
 
 /-- In an ordered semiring the rung-1 climb stays on the safe side of the wall forever. -/
 theorem rung1_never_wall [PartialOrder R] [IsStrictOrderedRing R] (y : ℕ → R) (h : R)

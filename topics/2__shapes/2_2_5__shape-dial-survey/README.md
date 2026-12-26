@@ -1285,7 +1285,7 @@ Lean's three standard axioms.** The climb, the break and the interval certificat
   `PolyaSine`, the climb and the break, so the `polya` field is now a theorem given Pólya 1918.
 - **The climb as one more composition.** Is the step a → a + 1 the operation at work? Both readings were tried. [`LeeYangCompose.lean`](../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean) proves
   (1 − x^p)^(a+1) = 1 + ((1 − x^p)^a − 1) ∘₁ (−x^p) for every real a ≥ 0 (`wt_succ_eq_circK`), and, for whole n, that the
-  weight is 1 plus the n-fold circle power of −x^p (`wt_nat_eq_mpow`, from the core library's `mpow_lift`). **Verdict:
+  weight is 1 plus the n-fold circle power of −x^p (`wt_nat_eq_mpow`, from the core library's `slope_of_circ_power_equal_power_of_slope`). **Verdict:
   the operation names the climb exactly but does none of its work.** The identity is the operation's lift read on the
   weight. That the zeros stay real after the step is Krein's theorem plus the alternation certificates, and the
   operation adds nothing there. The wall test below says what each composition does change: one more order of

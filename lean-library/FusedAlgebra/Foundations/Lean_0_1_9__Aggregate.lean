@@ -14,7 +14,7 @@
   the list can be split anywhere, each part composed on its own, and the parts' aggregates composed: the answer is the same
   (map-reduce, GROUP BY then one aggregate of the groups).
 
-  On dial k alone this aggregate is already in the library, `(chain k l).aggregate` (with its lift `aggregate_lift`,
+  On dial k alone this aggregate is already in the library, `(chain k l).aggregate` (with its lift `slope_of_circK_aggregate_equal_product_of_slopes`,
   order-freedom `aggregate_perm`, splitting `Moves.Borrowed.aggregate_append` and the slice-by-slice aggregate
   `yield_aggregate_equal_by_levelwise_composition`). This file does not define it again (one proof per fact).
   What it adds is the second dial d, a ∘ b = (a + b + k·ab)/(1 − d·ab), and what changes there:
@@ -477,7 +477,7 @@ theorem rowMatrix_circK_entries (k p q r s : R) :
 theorem rowMatrix_circK_affine (k p q r s : R) :
     k * (q + (1 + k * p) * s) = k * q + (1 + k * p) * (k * s) ∧
     1 + k * circK k p r = (1 + k * p) * (1 + k * r) :=
-  ⟨by constructive_ring, circK_lift k p r⟩
+  ⟨by constructive_ring, slope_of_circK_equal_product_of_slopes k p r⟩
 
 /-- **Every affine step is a row matrix** (the way back), on any dial k with an inverse k⁻¹. The step with place b and
     stretch m is the row matrix with top row ((m − 1)·k⁻¹, b·k⁻¹): reading it back gives place b and stretch m. So the

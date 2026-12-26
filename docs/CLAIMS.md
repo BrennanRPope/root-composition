@@ -509,7 +509,7 @@ The operation a ∘ₖ b = a + b + k·ab is commutative and associative, with 0 
 The lift turns the operation into multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b).
 
 - **Page:** [0.1.1-S](../topics/0__trunk/0_1_1__axioms/README.md) Mult-add as an axiom: what follows (write-up ready)
-- **Lean:** `CircleOp.circK_lift`
+- **Lean:** `CircleOp.slope_of_circK_equal_product_of_slopes`
 - **Importance 0 (foundation):** Foundation: the lift that turns the operation into multiplication; most other rows are one use of it.
 - **Uses:** C01
 - **Sources and notes:** Same sources as C01

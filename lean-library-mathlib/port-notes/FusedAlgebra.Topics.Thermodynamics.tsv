@@ -15,7 +15,7 @@ cooling_step_pos	ported	ThermoFused.cooling_step_pos	generalised from ℚ to any
 unattainable	ported	ThermoFused.unattainable	generalised from ℚ to any linearly ordered commutative ring; foldMA is foldCirc
 never_the_wall	ported	ThermoFused.never_the_wall	generalised from ℚ to any linearly ordered commutative ring
 equipartition	ported	ThermoFused.equipartition	generalised from ℚ to any commutative ring
-fermion_lift	ported	ThermoFused.fermion_lift	kept as a one-line restatement of CircleOp.one_add_foldCirc
+fermion_lift	ported	ThermoFused.fermion_lift	kept as a one-line restatement of CircleOp.slope_of_circ_aggregate_equal_product_of_slopes
 fermion_cube	ported	ThermoFused.fermion_cube	kept as a one-line restatement of CircleOp.one_add_foldCirc_eq_sum_sublists
 boson_mode	ported	ThermoFused.boson_mode	any field; hypothesis written 1 - z ≠ 0 instead of 1 + -z ≠ 0
 boson_fermion_dual	ported	ThermoFused.boson_fermion_dual	any field; hypothesis written 1 - z ≠ 0 instead of 1 + -z ≠ 0

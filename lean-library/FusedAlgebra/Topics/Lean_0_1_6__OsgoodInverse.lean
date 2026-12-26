@@ -94,7 +94,7 @@ theorem ric_step (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
 /-- The same law in the circle operation: the step is h times the lift of y(t) ◯ y(t+h). -/
 theorem ric_step_circ (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
     ric (t + h) - ric t = h * (1 + circ (ric t) (ric (t + h))) := by
-  rw [ric_step t h h1 h2, circ_lift]; constructive_ring
+  rw [ric_step t h h1 h2, slope_of_circ_equal_product_of_slopes]; constructive_ring
 
 /-- Read in the clock coordinate, the climb is uniform: one step of the operation
     lowers 1/(1+y) by exactly h. -/

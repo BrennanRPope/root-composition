@@ -50,7 +50,7 @@ theorem odds_absorb_k (k t₁ t₂ t₃ : R) :
 /-- The same for the lift: 1 + k·(fusion) is the product of the three factors 1 + k·t. -/
 theorem odds_absorb_k_lift (k t₁ t₂ t₃ : R) :
     1 + k * circK k (circK k t₁ t₂) t₃ = (1 + k * t₁) * (1 + k * t₂) * (1 + k * t₃) := by
-  rw [circK_lift, circK_lift]
+  rw [slope_of_circK_equal_product_of_slopes, slope_of_circK_equal_product_of_slopes]
 
 /-! ## 3. The order dial's counting shadow -/
 

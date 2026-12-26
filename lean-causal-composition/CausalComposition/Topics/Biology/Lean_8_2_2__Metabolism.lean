@@ -78,7 +78,7 @@ theorem limitation_or_three (θ₁ θ₂ θ₃ : R) :
 
 /-- n identical limiting steps: the joint shortfall is a weighted power at dial −1. -/
 theorem limitation_pow (x : R) (n : Nat) : 1 - (1 - x) ^ n = wpow (-1) x n := by
-  have h := wpow_lift (-1 : R) x n
+  have h := slope_of_circK_power_equal_power_of_slope (-1 : R) x n
   have e : (1 : R) + -1 * x = 1 - x := by constructive_ring
   rw [e] at h; constructive_arith
 

@@ -250,7 +250,7 @@ theorem fermat4 (x y z : Nat) (hx : x ≠ 0) (hy : y ≠ 0) : x^4 + y^4 ≠ z^4 
     s^(◯4) = (1 + s)⁴ − 1. (Fractions here are the repo's own `Moves.Fraction`, pairs of whole numbers.) -/
 theorem fourth_power_ne_mpow_four (q s : Moves.Fraction) (hq : q ≠ 0) : q^4 ≠ mpow s 4 := by
   intro h
-  have hlift : 1 + q^4 = (1 + s)^4 := by rw [h]; exact mpow_lift s 4
+  have hlift : 1 + q^4 = (1 + s)^4 := by rw [h]; exact slope_of_circ_power_equal_power_of_slope s 4
   generalize 1 + s = r at hlift
   -- write q = A/B and r = C/D with B, D > 0
   obtain ⟨⟨A, B, hB⟩, rfl⟩ := Moves.Fraction.exists_mk q

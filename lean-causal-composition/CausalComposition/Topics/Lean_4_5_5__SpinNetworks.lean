@@ -38,7 +38,7 @@ set_option linter.unusedSectionVars false
 variable {R : Type} [CommRing R]
 
 /-- Numbers of states multiply: the lift of spin j at dial 2 is 2j + 1. -/
-theorem dim_lift (a b : R) : (1 + 2 * a) * (1 + 2 * b) = 1 + 2 * circK 2 a b := (circK_lift 2 a b).symm
+theorem dim_lift (a b : R) : (1 + 2 * a) * (1 + 2 * b) = 1 + 2 * circK 2 a b := (slope_of_circK_equal_product_of_slopes 2 a b).symm
 
 /-- The Casimir j(j + 1) is half the operation's self-composition at dial 2. -/
 theorem casimir_self (j : R) : circK 2 j j = 2 * (j * (j + 1)) := by

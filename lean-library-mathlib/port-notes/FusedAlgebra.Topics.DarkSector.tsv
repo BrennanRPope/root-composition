@@ -1,7 +1,7 @@
 original	status	new_name	note
-redshift_compose	dropped	CircleOp.one_add_circ	same statement (sides swapped), in Basic for any semiring
-redshift_power	dropped	CircleOp.one_add_mpow	same statement (sides swapped), in Basic for any semiring
-redshift_compose_int	dropped	CircleOp.one_add_circ	the ℤ case of the semiring lemma, with ✳ unfolded (CircleOp.circ_def)
+redshift_compose	dropped	CircleOp.slope_of_circ_equal_product_of_slopes	same statement (sides swapped), in Basic for any semiring
+redshift_power	dropped	CircleOp.slope_of_circ_power_equal_power_of_slope	same statement (sides swapped), in Basic for any semiring
+redshift_compose_int	dropped	CircleOp.slope_of_circ_equal_product_of_slopes	the ℤ case of the semiring lemma, with ✳ unfolded (CircleOp.circ_def)
 cube_layers	ported	DarkSector.cube_layers	any commutative semiring (original over ℕ)
 cube_is_mpow3	ported	DarkSector.mpow_three	renamed; any commutative semiring
 lcdm_is_weighted_cube	ported	DarkSector.lcdm_is_weighted_cube	any commutative ring (original over ℚ); right side written 1 + Om * mpow z 3, equal to the original by mpow_three

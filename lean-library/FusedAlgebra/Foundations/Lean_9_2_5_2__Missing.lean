@@ -145,7 +145,7 @@ theorem yield_discriminant_sign_of_quadratic_of_monic_root {s p x : α} (h : x *
 theorem yield_discriminant_sign_of_quadratic_on_slopes_of_composition (k a b : α) :
     4 * (1 + k * circK k a b) ≤ ((1 + k * a) + (1 + k * b)) * ((1 + k * a) + (1 + k * b)) := by
   apply yield_discriminant_sign_of_quadratic_of_monic_root (x := 1 + k * a)
-  rw [circK_lift]; constructive_ring
+  rw [slope_of_circK_equal_product_of_slopes]; constructive_ring
 
 end OrderedField
 

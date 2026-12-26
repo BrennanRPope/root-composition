@@ -4,7 +4,7 @@ gnomon	ported	SimpleLaws.gnomon	any commutative semiring; a * a written a ^ 2
 euclid_II_4	ported	SimpleLaws.euclid_II_4	any commutative semiring; squares written ^ 2; one-line corollary of mathlib's add_sq
 cube_layers	ported	SimpleLaws.cube_layers	any commutative semiring; powers written ^
 box_corners	ported	SimpleLaws.box_corners	any commutative semiring
-square_cube	ported	SimpleLaws.square_cube	any commutative semiring; CircleOp.one_add_circ
+square_cube	ported	SimpleLaws.square_cube	any commutative semiring; CircleOp.slope_of_circ_equal_product_of_slopes
 fall	ported	SimpleLaws.fall	unchanged; added simp lemmas fall_zero, fall_succ
 fallen	ported	SimpleLaws.fallen	now the Finset sum ∑ i ∈ range n, fall (i + 1)
 fall_is_gnomon	ported	SimpleLaws.fall_is_gnomon	squares written ^ 2

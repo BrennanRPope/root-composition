@@ -28,7 +28,7 @@ open CircleOp Finset
 
 /-- The shell square: `(m + 1) ^ 2 = 1 + m ✳ m`, with `m = n - 1`. -/
 theorem shell_square {R : Type*} [CommSemiring R] (m : R) : (m + 1) ^ 2 = 1 + (m ✳ m) := by
-  rw [one_add_circ]; ring
+  rw [slope_of_circ_equal_product_of_slopes]; ring
 
 /-- Orbitals in subshells `l = 0, …, m`: the sum of `2 * l + 1`. -/
 def shellOrbitals (m : ℕ) : ℕ := ∑ l ∈ range (m + 1), (2 * l + 1)
@@ -49,9 +49,9 @@ theorem shell_capacity (m : ℕ) : 2 * shellOrbitals m = 2 * (m + 1) ^ 2 := by
   rw [gnomons_fill]
 
 /-- SO(4): two independent spins with multiplicity `n` each give `n * n` states, and `n - 1`
-composes with itself. This is `one_add_circ`. -/
+composes with itself. This is `slope_of_circ_equal_product_of_slopes`. -/
 theorem two_spins {R : Type*} [CommSemiring R] (a b : R) : (a + 1) * (b + 1) = 1 + (a ✳ b) := by
-  rw [one_add_circ]; ring
+  rw [slope_of_circ_equal_product_of_slopes]; ring
 
 /-! ### Madelung diagonals and the periods -/
 
@@ -94,7 +94,7 @@ theorem period_is_diagonal (k : ℕ) : periodLen (2 * k + 1) = diagCap (2 * k + 
 the weighted power is the `q`-integer `(q ^ n - 1) / (q - 1)`. -/
 theorem q_integer {R : Type*} [CommSemiring R] (k : R) (n : ℕ) :
     1 + k * wpow k 1 n = (1 + k) ^ n := by
-  simpa using one_add_mul_wpow k 1 n
+  simpa using slope_of_circK_power_equal_power_of_slope k 1 n
 
 /-- At `k = 0` (`q = 1`) the weighted power of `1` is `n` itself: the ordinary shell. -/
 theorem q_integer_classical {R : Type*} [CommSemiring R] (n : ℕ) : wpow (0 : R) 1 n = n := by

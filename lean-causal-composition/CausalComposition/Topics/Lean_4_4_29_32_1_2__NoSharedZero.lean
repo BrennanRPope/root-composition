@@ -66,7 +66,7 @@ theorem dial_rezero_slope (k : Int) (T : Int → Int) (h : ∀ c v, T (circK k c
     (v : Int) : 1 + k * T v = (1 + k * v) * (1 + k * T 0) := by
   -- In moves (9.2.5): the map is composition with its value at 0 (A above); slopes of a composition multiply.
   rw [rezero_is_mult (circK k) 0 (circK_zero k) T h v]                         -- right composition
-  exact CircleOp.circK_lift k v (T 0)   -- stretch
+  exact CircleOp.slope_of_circK_equal_product_of_slopes k v (T 0)   -- stretch
 
 /-! ## D. Misses kept -/
 def circ (a b : Int) : Int := a + b + a * b

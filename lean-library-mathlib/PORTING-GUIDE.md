@@ -44,14 +44,15 @@ Use the namespace the core library uses for the same module today, so names map 
 The circle operation is `a ✳ b = a + b + a * b` (`CircleOp.circ`, scoped notation, precedence 65, the same
 as `+`, so write `1 + (a ✳ b)` with parentheses). It is mathlib's circle operation: multiplication
 in `PreQuasiregular R`. The old names changed; the full tables are
-`port-notes/FusedAlgebra.Base.tsv`, `…Rungs.tsv`, `…Cube.tsv`. The ones you will hit most:
+`port-notes/FusedAlgebra.Base.tsv`, `…Rungs.tsv`, `…Cube.tsv`. Names changed since are in
+[`renames.tsv`](../docs/naming/renames.tsv). The ones you will hit most:
 
 | core Lean | mathlib port |
 |---|---|
 | `a ⊞ b` | `a ✳ b` |
-| `multAdd_lift`, `multAdd_lift'` | `one_add_circ`, `circ_add_one` |
-| `mpow_lift`, `wAdd_lift`, `wpow_lift` | `one_add_mpow`, `one_add_mul_circK`, `one_add_mul_wpow` |
-| `foldMA`, `foldMA_lift` | `foldCirc`, `one_add_foldCirc` |
+| `multAdd_lift`, `multAdd_lift'` | `slope_of_circ_equal_product_of_slopes`, `circ_add_one` |
+| `mpow_lift`, `wAdd_lift`, `wpow_lift` | `slope_of_circ_power_equal_power_of_slope`, `slope_of_circK_equal_product_of_slopes`, `slope_of_circK_power_equal_power_of_slope` |
+| `foldMA`, `foldMA_lift` | `foldCirc`, `slope_of_circ_aggregate_equal_product_of_slopes` |
 | `pw x n`, `prodL`, `sumL`, `groups` | `x ^ n`, `List.prod`, `List.sum`, `List.sublists'` |
 | `Cube.layer n k`, `Cube.fact n` | `Nat.choose n k`, `Nat.factorial n` |
 | `tet`, `pent` | still `tet`, `pent`, now `hyperoperation 4`, `hyperoperation 5` |
@@ -80,8 +81,9 @@ in `PreQuasiregular R`. The old names changed; the full tables are
 
 ## Style (the build must be warning-free)
 
-- Mathlib naming: `snake_case` theorems named after their statement (`one_add_circ`, not
-  `multAdd_lift`), `lowerCamelCase` defs, `UpperCamelCase` structures and types. Rename where the
+- Names follow [the naming rule](../docs/NAMING-RULE.md): the core library's name for the same fact, and for a new one
+  Mathlib naming: `snake_case` theorems named after their statement (`circ_eq_add_add_mul`, not
+  `circ_eq'`), `lowerCamelCase` defs, `UpperCamelCase` structures and types. Rename where the
   original breaks this, and record the rename.
 - Every `def`, `structure`, `class`, `instance` with a name, and every main theorem gets a
   `/-- docstring -/`. Section headers use `/-! ### … -/`.

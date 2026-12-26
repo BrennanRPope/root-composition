@@ -306,7 +306,7 @@ theorem gen_nconv (d e : NDist R) (t : R) : gen (nconv d e) t = gen d t * gen e 
 `1 + k * a = gen d (1 + k)`, then the `k`-moment of `X + Y` is `circK k a b`. -/
 theorem kmoment_law (k a b : R) (d e : NDist R) (ha : 1 + k * a = gen d (1 + k))
     (hb : 1 + k * b = gen e (1 + k)) : 1 + k * circK k a b = gen (nconv d e) (1 + k) := by
-  rw [gen_nconv, ← ha, ← hb, one_add_mul_circK]
+  rw [gen_nconv, ← ha, ← hb, slope_of_circK_equal_product_of_slopes]
 
 /-- A coin on counts: `1` with weight `p`, `0` with weight `1 - p`. -/
 def nbern (p : R) : NDist R := [(0, 1 - p), (1, p)]
@@ -330,7 +330,7 @@ theorem heads_kmoment (k : R) (ps : List R) :
   | cons p ps ih =>
     have h : heads (p :: ps) = nconv (nbern p) (heads ps) := rfl
     have h' : foldW k (p :: ps) = circK k p (foldW k ps) := rfl
-    rw [h, h', gen_nconv, bern_kmoment, ih, one_add_mul_circK]
+    rw [h, h', gen_nconv, bern_kmoment, ih, slope_of_circK_equal_product_of_slopes]
 
 /-- `t = 0` (weight `-1`): `gen d 0 = P(no heads)`, the union rule's survival. -/
 theorem heads_none (ps : List R) : gen (heads ps) 0 = 1 - foldW (-1) ps := by
@@ -382,7 +382,7 @@ theorem binom_kmoment (k p : R) (n : ℕ) : gen (binom p n) (1 + k) = 1 + k * wp
   induction n with
   | zero => simp [binom]
   | succ n ih =>
-    rw [binom, gen_nconv, bern_kmoment, ih, wpow_succ, one_add_mul_circK, mul_comm]
+    rw [binom, gen_nconv, bern_kmoment, ih, wpow_succ, slope_of_circK_equal_product_of_slopes, mul_comm]
 
 /-- The `k`-moment counts lit corners: `(1 + k) ^ x = ∑ j, x.choose j * k ^ j`, so `gen d (1 + k)`
 is the sum over outcomes of weight times `∑ j, x.choose j * k ^ j` (factorial moments). -/

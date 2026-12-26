@@ -64,7 +64,7 @@ def liftProd (d : Nat → R) : Nat → R
 
 /-- Under the lift the circle-operation integral is a product integral. -/
 theorem mint_lift (d : Nat → R) (n : Nat) : 1 + mint d n = liftProd d n := by
-  have s := aggregate_lift 1 ((List.range n).map d)
+  have s := slope_of_circK_aggregate_equal_product_of_slopes 1 ((List.range n).map d)
   rw [← Moves.running_fold_eq_aggregate (mint d) d rfl (fun _ => (circK_one _ _).symm) n, List.map_map, Lean.Grind.Semiring.one_mul] at s
   rw [s, Moves.running_product_eq_prodL (liftProd d) (fun i => 1 + d i) rfl (fun _ => rfl) n]
   exact congrArg prodL (List.map_congr_left fun i _ => congrArg (1 + ·) (Lean.Grind.Semiring.one_mul (d i)))
@@ -87,7 +87,7 @@ theorem ftc (f d : Nat → R) (h : ∀ k, f (k + 1) = circ (f k) (d k)) (n : Nat
 /-- The same in box form: the end box is the start box times every step. -/
 theorem ftc_box (f d : Nat → R) (h : ∀ k, f (k + 1) = circ (f k) (d k)) (n : Nat) :
     1 + f n = (1 + f 0) * liftProd d n := by
-  rw [ftc f d h n, circ_lift, mint_lift]
+  rw [ftc f d h n, slope_of_circ_equal_product_of_slopes, mint_lift]
 
 /-- Straight lines are exponentials: constant circle-operation slope a gives a^(◯n). -/
 theorem mint_const (a : R) (n : Nat) : mint (fun _ => a) n = mpow a n :=
@@ -124,16 +124,16 @@ theorem mpow_mul (a : R) (m n : Nat) : mpow a (m * n) = mpow (mpow a m) n := by
 theorem rate_product (h p q F G F' G' : R)
     (hF : F' = F * (1 + h * p)) (hG : G' = G * (1 + h * q)) :
     F' * G' = (F * G) * (1 + h * circK h p q) := by
-  rw [hF, hG, circK_lift]; constructive_ring
+  rw [hF, hG, slope_of_circK_equal_product_of_slopes]; constructive_ring
 
 -- `rate_product_limit` (Weight 0 (step size 0) is ordinary calculus): same statement as `CircleOp.circK_weight_zero`, kept there (one proof per fact, Dec 17, 2026).
 
--- `ts_exp` (The time-scale exponential after n steps): same statement as `CircleOp.wpow_lift`, kept there (one proof per fact, Dec 17, 2026).
+-- `ts_exp` (The time-scale exponential after n steps): same statement as `CircleOp.slope_of_circK_power_equal_power_of_slope`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- e_p · e_q = e_(p ◯[h] q): the exponential turns the circle operation with dial k into ×. -/
 theorem ts_exp_mul (h p q : R) (n : Nat) :
     (1 + h * wpow h p n) * (1 + h * wpow h q n) = 1 + h * wpow h (circK h p q) n := by
-  rw [CircleOp.wpow_lift, CircleOp.wpow_lift, CircleOp.wpow_lift, ← OrderedFieldFacts.mul_pow, circK_lift]
+  rw [CircleOp.slope_of_circK_power_equal_power_of_slope, CircleOp.slope_of_circK_power_equal_power_of_slope, CircleOp.slope_of_circK_power_equal_power_of_slope, ← OrderedFieldFacts.mul_pow, slope_of_circK_equal_product_of_slopes]
 
 end Semiring
 

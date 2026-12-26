@@ -8,7 +8,7 @@
   The suspect rope (4.4.29.13) unproven three pieces: a second coil, a turn on every link, and two stiffness
   values. What is proved here about where the first two come from:
 
-    1. The link turn (the gauge principle, Weyl 1929). The operation composes by multiplying 1 + k·a (`circK_lift`,
+    1. The link turn (the gauge principle, Weyl 1929). The operation composes by multiplying 1 + k·a (`slope_of_circK_equal_product_of_slopes`,
        Base). Let every point re-zero its own turn, multiplying its coil X by its own g. Comparing two
        neighbours then needs a link element L that re-zeros as g_x · L · g_y⁻¹: the comparison L·Y − X just
        picks up the factor g_x (`link_covariant`). Without a link the comparison Y − X is broken

@@ -162,7 +162,7 @@ theorem invariant_derivative_commutes_with_composition (k b : R) (p : List R) (a
       simp only [DualNumber.compose, DualNumber.add, DualNumber.mul, DualNumber.const, circK] <;> constructive_ring
   rw [hc]
   simp only [evaluate_polynomial_at_dual_number_equal_value_and_tangent, invariant_derivative_equal_slope_times_derivative,
-    slope_view_as_affine_map, CircleOp.circK_lift]
+    slope_view_as_affine_map, CircleOp.slope_of_circK_equal_product_of_slopes]
   constructive_ring
 
 /-- A checked value: on dial 1, f(a) = a² (the list [0, 0, 1]) has invariant derivative (1 + 2)·4 = 12 at a = 2. -/

@@ -128,7 +128,7 @@ theorem evalS_lift (env : Nat → R) (C : Circ R) :
   | add a b iha ihb =>
     simp only [evalS, eval, mapC]; rw [sAdd_lift, iha, ihb]
   | mul a b iha ihb =>
-    simp only [evalS, eval, mapC]; rw [circ_lift, iha, ihb]
+    simp only [evalS, eval, mapC]; rw [slope_of_circ_equal_product_of_slopes, iha, ihb]
 
 end Semiring
 
@@ -253,7 +253,7 @@ theorem gf2_lift_de_morgan (a b : Bool) :
 
 /-- n gates, 2ⁿ − 1 monomials: 1 + (1 ◯ 1 ◯ … ◯ 1) = 2ⁿ. -/
 theorem foldCirc_ones (n : Nat) : 1 + foldCirc (List.replicate n (1 : Nat)) = 2 ^ n := by
-  rw [← aggregate_one_eq_foldCirc, aggregate_replicate_eq_wpow, wpow_one]; exact mpow_lift 1 n
+  rw [← aggregate_one_eq_foldCirc, aggregate_replicate_eq_wpow, wpow_one]; exact slope_of_circ_power_equal_power_of_slope 1 n
 
 /-! ## 5. Min-plus: the algebra of dynamic programming -/
 

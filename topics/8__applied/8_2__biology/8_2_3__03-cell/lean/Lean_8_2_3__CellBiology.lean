@@ -57,7 +57,7 @@ theorem ci_shift (α v₁ v₂ v₂' : R) : ci α v₁ v₂ - ci α v₁ v₂' =
 /-- A cell with n targets survives if any target survives: survival 1 − (1 − s)ⁿ is the
     dial −1 power of the per-target survival s. -/
 theorem multitarget (s : R) (n : Nat) : 1 - (1 - s) ^ n = wpow (-1) s n := by
-  have h := wpow_lift (-1 : R) s n
+  have h := slope_of_circK_power_equal_power_of_slope (-1 : R) s n
   have e : (1 : R) + -1 * s = 1 - s := by grind
   rw [e] at h; grind
 

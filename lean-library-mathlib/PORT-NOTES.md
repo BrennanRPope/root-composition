@@ -65,8 +65,10 @@ The `✳` notation is scoped, so it clashes with nothing. It has the same preced
 Lemma names follow mathlib: `multAdd_lift` became `one_add_circ`, `mpow_lift` became
 `one_add_mpow`, `foldMA` became `foldCirc`, and so on. On Dec 25, 2026 the operation's older name
 ("mult-add") gave way to the core library's: `CircleOp`, `circ`, `circK`. Every old and new name is
-in [`RENAMES.md`](RENAMES.md); the first column of the name tables keeps the original names. The complete old-to-new tables for
-the three core modules are `port-notes/FusedAlgebra.Base.tsv`, `…Rungs.tsv`, `…Cube.tsv`.
+in [`RENAMES.md`](RENAMES.md), and those changed since then are in
+[`renames.tsv`](../docs/naming/renames.tsv) (`one_add_circ` is now
+`slope_of_circ_equal_product_of_slopes`). The first column of the name tables keeps the original
+names. The complete old-to-new tables for the three core modules are `port-notes/FusedAlgebra.Base.tsv`, `…Rungs.tsv`, `…Cube.tsv`.
 
 ## Name tables
 

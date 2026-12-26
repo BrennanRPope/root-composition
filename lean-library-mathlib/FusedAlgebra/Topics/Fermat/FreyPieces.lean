@@ -416,7 +416,7 @@ theorem node_chord_circ {K : Type*} [Field K] (m₁ m₂ t₁ t₂ t₃ : K) (hm
   have hd : m₂ - m₁ ≠ 0 := sub_ne_zero.2 hm.symm
   have hlift : (1 + ((m₂ - m₁) / (t₁ - m₂) ✳ (m₂ - m₁) / (t₂ - m₂) ✳ (m₂ - m₁) / (t₃ - m₂))) *
       ((t₁ - m₂) * (t₂ - m₂) * (t₃ - m₂)) = (t₁ - m₁) * (t₂ - m₁) * (t₃ - m₁) := by
-    rw [one_add_circ, one_add_circ]; field_simp; ring
+    rw [slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes]; field_simp; ring
   have key := node_chord_identity m₁ m₂ t₁ t₂ t₃
   rw [← hlift, add_mul, one_mul, add_sub_cancel_left, ← mul_assoc] at key
   constructor <;> intro h

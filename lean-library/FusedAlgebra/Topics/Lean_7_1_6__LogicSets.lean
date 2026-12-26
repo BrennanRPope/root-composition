@@ -301,6 +301,6 @@ theorem succ_and_add (x y z : Nat) : sadd x 0 = x + 1 ∧ (x + y = z ↔ sadd x 
 /-- The circle operation alone is multiplication in disguise: the lift x ↦ x + 1 carries (Nat, ◯, 0)
     onto the positive numbers under ×, one-to-one. -/
 theorem lift_iso (a b : Nat) : (a ◯ b) + 1 = (a + 1) * (b + 1) ∧ (a + 1 = b + 1 → a = b) :=
-  ⟨circ_lift' a b, fun h => by constructive_linarith⟩
+  ⟨circ_add_one a b, fun h => by constructive_linarith⟩
 
 end LogicSets

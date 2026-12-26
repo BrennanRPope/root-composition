@@ -32,7 +32,7 @@ open CircleOp
 
 /-! ## 1. Every weight is the same circle operation, scaled
   (commutative, associative, identity 0, scaling, the lift and the wall are in Base:
-  circK_comm, circK_assoc, circK_zero, circK_scale, circK_lift, circK_wall) -/
+  circK_comm, circK_assoc, circK_zero, circK_scale, slope_of_circK_equal_product_of_slopes, circK_wall) -/
 
 /-! ## 2. The three channel rules -/
 
@@ -48,7 +48,7 @@ theorem call_rule_gap (p q : Moves.Fraction) : circK (-1) p q - circK (-2) p q =
 
 /-- n stacked bit-flips: the chance of an odd number of flips P satisfies 1 − 2P = (1 − 2p)ⁿ. -/
 theorem stacked_bit_flips (p : Moves.Fraction) (n : Nat) : 1 - 2 * wpow (-2) p n = (1 - 2 * p) ^ n := by
-  have := wpow_lift (-2) p n
+  have := slope_of_circK_power_equal_power_of_slope (-2) p n
   rw [show (1 - 2 * p) = 1 + (-2) * p by constructive_ring, ← this]; constructive_ring
 
 /-! ## 4. Pauli channels: the tetrahedron in the cube -/

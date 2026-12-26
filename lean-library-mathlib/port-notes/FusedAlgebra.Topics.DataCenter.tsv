@@ -1,6 +1,6 @@
 original	status	new_name	note
 lifts	mathlib	List.prod	lifts rs is (rs.map (· + 1)).prod
-foldMA_lift_nat	ported	DataCenterFused.foldCirc_add_one	renamed; any semiring; from CircleOp.one_add_foldCirc
+foldMA_lift_nat	ported	DataCenterFused.foldCirc_add_one	renamed; any semiring; from CircleOp.slope_of_circ_aggregate_equal_product_of_slopes
 lifts_append	mathlib	List.prod_append	with List.map_append
 foldMA_swap	ported	DataCenterFused.foldCirc_swap	renamed; any commutative semiring; from CircleOp.foldCirc_perm
 foldMA_split	ported	DataCenterFused.foldCirc_split	renamed; any non-unital semiring result CircleOp.foldCirc_append restated

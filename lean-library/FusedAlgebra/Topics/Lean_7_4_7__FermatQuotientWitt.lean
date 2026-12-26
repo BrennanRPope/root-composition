@@ -23,7 +23,7 @@
      carry ((x₀ + y₀)ᵖ − x₀ᵖ − y₀ᵖ)/p is a whole number only because p is prime (`witt_carry_divisible_by_prime`,
      from little Fermat); at k = 4 it is not (`witt_carry_not_divisible_at_four`).
 
-  Moves used: the slopes-multiply fact `CircleOp.circK_lift` (through page 7.4.5), `view_as_scaled_one_number` (through page 7.4.6).
+  Moves used: the slopes-multiply fact `CircleOp.slope_of_circK_equal_product_of_slopes` (through page 7.4.5), `view_as_scaled_one_number` (through page 7.4.6).
   Little Fermat: `Moves.ProofGolf.Necklaces.fermat_by_necklaces` (Nat) and `Moves.ProofGolf.Fermat.prime_power_congruence`
   (Int, the proof index's P0646). Euclid: `CircleOp.Cube.euclid`. No new moves or fields.
 

@@ -200,11 +200,11 @@ theorem norm_circ_tilted (x : R) : norm 1 0 1 x = 1 + x := by
 
 /-- The product of two tilted ones has norm `(1 + x) * (1 + y) = 1 + (x ✳ y)`. -/
 theorem norm_circ_lift (x y : R) : norm 1 0 (mre 0 1 x 1 y) (mu 1 1 x 1 y) = 1 + (x ✳ y) := by
-  rw [norm_mul, norm_circ_tilted, norm_circ_tilted, one_add_circ]
+  rw [norm_mul, norm_circ_tilted, norm_circ_tilted, slope_of_circ_equal_product_of_slopes]
 
 /-- The unit circle `N = 1` at the circle operation's point is the curve `x ✳ y = 0`, that is
 `(1 + x) * (1 + y) = 1`: a hyperbola whose asymptotes are the walls `x = -1` and `y = -1`. -/
 theorem unit_circle_is_hyperbola (x y : R) : x ✳ y = 0 ↔ (1 + x) * (1 + y) = 1 := by
-  rw [← one_add_circ, add_eq_left]
+  rw [← slope_of_circ_equal_product_of_slopes, add_eq_left]
 
 end SimpleLaws

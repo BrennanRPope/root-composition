@@ -4,7 +4,7 @@ lift_12	ported	EllipticS3.one_add_smul_gen_mul	entry (0,1) of the matrix identit
 lift_21	ported	EllipticS3.one_add_smul_gen_mul	entry (1,0) of the matrix identity
 lift_22	ported	EllipticS3.one_add_smul_gen_mul	entry (1,1) of the matrix identity
 cayley_hamilton	ported	EllipticS3.gen_mul_self	now the matrix identity G * G = k • G - q • 1 for G = EllipticS3.gen k q (new def); general theorem is Matrix.aeval_self_charpoly
-multAdd_is_1x1	dropped	CircleOp.one_add_circ	was the base lift read backwards
+multAdd_is_1x1	dropped	CircleOp.slope_of_circ_equal_product_of_slopes	was the base lift read backwards
 sq_nonneg_rat	mathlib	mul_self_nonneg	
 turning_no_wall	ported	EllipticS3.turning_no_wall	generalised from ℚ to any linearly ordered commutative ring
 nonsplit_frob_is_inverse	ported	EllipticS3.nonsplit_frob_is_inverse	any commutative ring

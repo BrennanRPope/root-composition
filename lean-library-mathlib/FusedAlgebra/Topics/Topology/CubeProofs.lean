@@ -44,7 +44,7 @@ open Finset
 cut at `1` on every axis falls into the `n`-cube's corner pieces. This is mathlib's `add_pow`. -/
 theorem binomial {R : Type*} [CommSemiring R] (n : ℕ) (x : R) :
     (1 + x) ^ n = ∑ k ∈ range (n + 1), (n.choose k : R) * x ^ k := by
-  rw [← one_add_mpow, one_add_mpow_eq_sum_choose]
+  rw [← slope_of_circ_power_equal_power_of_slope, one_add_mpow_eq_sum_choose]
 
 /-! ### The middle of the prime cube -/
 
@@ -125,7 +125,7 @@ theorem frobenius {p : ℕ} (hp : p.Prime) (x : ℤ) : (1 + x) ^ p ≡ 1 + x ^ p
 `p`-th power. -/
 theorem mpow_prime_modEq {p : ℕ} (hp : p.Prime) (x : ℤ) : mpow x p ≡ x ^ p [ZMOD p] := by
   have h := frobenius hp x
-  rw [← one_add_mpow] at h
+  rw [← slope_of_circ_power_equal_power_of_slope] at h
   exact Int.ModEq.add_left_cancel' 1 h
 
 /-- **Fermat's little theorem.** `a ^ p ≡ a` mod `p`. This is mathlib's `ZMod.pow_card`. -/

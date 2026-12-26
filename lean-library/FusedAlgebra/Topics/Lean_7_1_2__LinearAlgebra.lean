@@ -443,7 +443,7 @@ theorem mono_hom (p q : Nat) (x1 x2 y1 y2 : R) :
     mono p q (circ x1 y1) (circ x2 y2) = circ (mono p q x1 x2) (mono p q y1 y2) := by
   have s (x y : R) : 1 + mono p q x y = (1 + x) ^ p * (1 + y) ^ q := by unfold mono; constructive_ring
   apply eq_circ_of_one_add_eq_mul
-  rw [s, s, s, circ_lift, circ_lift, OrderedFieldFacts.mul_pow, OrderedFieldFacts.mul_pow]; constructive_ring
+  rw [s, s, s, slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes, OrderedFieldFacts.mul_pow, OrderedFieldFacts.mul_pow]; constructive_ring
 
 /-- Composing monomial maps multiplies exponent matrices (first row shown; the second row is
     the same statement with the other row of exponents). -/

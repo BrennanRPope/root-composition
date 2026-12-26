@@ -48,7 +48,7 @@ open scoped CircleOp
 The core's facts about aggregates, read on the eigenvalues:
 
 - two independent groups of modes: the aggregate of the whole is the dial sum of the parts (`Moves.Borrowed.aggregate_append`);
-- the hole lift: 1 + k·aggregate = ∏(1 + k·μᵢ), the determinant det(I + kK) (`CircleOp.aggregate_lift`);
+- the hole lift: 1 + k·aggregate = ∏(1 + k·μᵢ), the determinant det(I + kK) (`CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`);
 - Poisson (k = 0): the aggregate is the expected count Σμ (`CircleOp.aggregate_zero_eq_sumL`);
 - bosons (k = +1): the aggregate is the plain circle operation of the eigenvalues (`CircleOp.aggregate_one_eq_foldCirc`). -/
 
@@ -78,7 +78,7 @@ theorem prodL_zero_of_mem (l : List Moves.Fraction) (y : Moves.Fraction) (h : y 
     so the hole probability (1 + k·aggregate)^(−1/k) is 0 for k < 0. -/
 theorem wall_mode_fills (k x : Moves.Fraction) (l : List Moves.Fraction) (hx : x ∈ l) (hw : k * x = -1) :
     1 + k * (chain k l).aggregate = 0 := by
-  rw [aggregate_lift]
+  rw [slope_of_circK_aggregate_equal_product_of_slopes]
   apply prodL_zero_of_mem _ (1 + k * x)
   · exact List.mem_map_of_mem hx
   · constructive_linarith

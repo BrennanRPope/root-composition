@@ -175,7 +175,7 @@ theorem toPairK_ofPairK {κ : Type} (p : Option (κ × α) × Option (κ × β))
 def optionTheseK {κ : Type} : Iso (Option (κ × TheseK κ α β)) (Option (κ × α) × Option (κ × β)) :=
   ⟨toPairK, ofPairK, ofPairK_toPairK, toPairK_ofPairK⟩
 
-/- The count 1 + k(a + b + k·ab) = (1 + ka)(1 + kb) is the library's `circK_lift`, on Nat. -/
+/- The count 1 + k(a + b + k·ab) = (1 + ka)(1 + kb) is the library's `slope_of_circK_equal_product_of_slopes`, on Nat. -/
 
 /-! ## 2. ◯ is the product in Par (sets and partial functions) -/
 
@@ -272,7 +272,7 @@ theorem allThese_complete (la : List α) (lb : List β) (t : These α β)
 /-- Pointed sets: the product of A₊ and B₊ has (a+1)(b+1) points; take away the base point and
     what is left is the wedge (a + b) plus the smash (ab). -/
 theorem wedge_smash (a b : Nat) : (a + 1) * (b + 1) = 1 + (a + b) + a * b ∧ (a + 1) * (b + 1) = (a ◯ b) + 1 := by
-  refine ⟨by simp [Nat.add_mul, Nat.mul_add]; omega, (circ_lift' a b).symm⟩
+  refine ⟨by simp [Nat.add_mul, Nat.mul_add]; omega, (circ_add_one a b).symm⟩
 
 /-! ## 4. align and zipLongest: the software pattern -/
 

@@ -18,7 +18,7 @@
 
   The count uses the same counting of a list by a yes-or-no test (`List.countP`) as the sizes of sets on page 7.1.5.1
   (`SetsFromOperation.counting`). Already in core, and cited rather than proved again: the pieces add up to the box
-  (`CircleOp.one_add_foldCirc_eq_corners`) and the slopes multiply (`CircleOp.foldCirc_lift`).
+  (`CircleOp.one_add_foldCirc_eq_corners`) and the slopes multiply (`CircleOp.slope_of_circ_aggregate_equal_product_of_slopes`).
 
   Known mathematics: the number of k-subsets, the expansion of ∏(1 + aᵢ), the zeta transform on subsets (Rota 1964),
   Hirota's soliton weights (1971). First proved with Mathlib in topics/2__shapes/2_1_1__tesseract/TesseractCoords.lean.
@@ -82,7 +82,7 @@ theorem toPoint_ofPoint (a : ι → R) : toPoint (ofPoint a) = a := by
     Shape: the pieces of the box with sides 1 + aᵢ, put back together. -/
 theorem zeta_ofPoint (a : ι → R) (T : List ι) : zeta (ofPoint a) T = prodL (T.map fun i => 1 + a i) := by
   have h := one_add_foldCirc_eq_corners (T.map a)
-  rw [groups_map, List.map_map, foldCirc_lift, List.map_map] at h
+  rw [groups_map, List.map_map, slope_of_circ_aggregate_equal_product_of_slopes, List.map_map] at h
   exact h.symm
 
 /-- **Every weight 1, evaluated at x, is the box** ∏ (1 + xᵢ). -/
@@ -96,7 +96,7 @@ theorem zeta_ofPoint_circ (a b : ι → R) (T : List ι) :
   rw [zeta_ofPoint, zeta_ofPoint, zeta_ofPoint]
   induction T with
   | nil => simp only [List.map, prodL]; constructive_ring
-  | cons i T ih => simp only [List.map, prodL]; rw [ih, circ_lift]; constructive_ring
+  | cons i T ih => simp only [List.map, prodL]; rw [ih, slope_of_circ_equal_product_of_slopes]; constructive_ring
 
 /-- Hirota's soliton weights: a corner gets the product of the interactions A i j over its pairs, i before j. -/
 def solitonWeights (A : ι → ι → R) : List ι → R

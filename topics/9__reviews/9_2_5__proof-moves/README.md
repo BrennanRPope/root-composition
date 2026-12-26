@@ -175,7 +175,7 @@ After: the map is a turn by its value at 0, and a turn's slope is the product of
 
 ```lean
   rw [rezero_is_mult (circK k) 0 (circK_zero k) T h v]                         -- compose with T 0
-  exact CircleOp.circK_lift k v (T 0)  -- stretch
+  exact CircleOp.slope_of_circK_equal_product_of_slopes k v (T 0)  -- stretch
 ```
 
 Both theorems keep their names and statements; only the proofs changed.
@@ -226,7 +226,7 @@ lawMap]; grind`), which is the old `unfold circK` under another name, so they ke
 
 **1. What recurs.** The library has 5,118 theorems. Lean's arithmetic solver `grind` is called about 4,900 times
 (lines that use it), and `unfold circK` or `unfold circ` appears 395 times in 85 files: those proofs break the
-operation into a + b + k·ab and let the solver expand. The most cited named facts are the lifts: `circ_lift` (74 uses), `circK_lift` (54), then
+operation into a + b + k·ab and let the solver expand. The most cited named facts are the lifts: `slope_of_circ_equal_product_of_slopes` (74 uses), `slope_of_circK_equal_product_of_slopes` (54), then
 grouping, either order and zero. So the library already leans on one move, the lift, and otherwise mostly does
 arithmetic.
 
@@ -874,7 +874,7 @@ Each one is a fact about an expression you can build, grouped by the expression.
 
 | About | Move | Kind | Status | Real proofs | Call sites | Level | Built on | Example (the expected syntax) |
 |---|---|---|---|---|---|---|---|---|
-| composition | yield slope of composition equal product of slopes | query | move | 68 | 78 | 0 | the operation alone | `example (k a b : Int) : (view_as_affine_map k a ⊚ view_as_affine_map k b).slope = (1 + k * a) * (1 + k * b) := by rw [yield_slope_of_composition_equal_product_of_slopes, slope_view_as_affine_map, slope_view_as_affine_map] example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := CircleOp.circK_lift k a b` |
+| composition | yield slope of composition equal product of slopes | query | move | 68 | 78 | 0 | the operation alone | `example (k a b : Int) : (view_as_affine_map k a ⊚ view_as_affine_map k b).slope = (1 + k * a) * (1 + k * b) := by rw [yield_slope_of_composition_equal_product_of_slopes, slope_view_as_affine_map, slope_view_as_affine_map] example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := CircleOp.slope_of_circK_equal_product_of_slopes k a b` |
 | composition | yield composition with absorbing element equal absorbing element | query | move | 13 | 13 | 1 | view as affine map | `example (k a b : Int) (h : (view_as_affine_map k a).slope = 0) : circK k a b = a ∧ circK k b a = a := yield_composition_with_absorbing_element_equal_absorbing_element h b example (k a : Moves.Fraction) (hk : k ≠ 0) : (view_as_affine_map k a).apply (-1 / k) = -1 / k := Moves.Borrowed.yield_composition_with_absorbing_element_equal_absorbing_element_at_wall k a hk` |
 | composition | view as affine map | camera | move | 6 | 8 | 0 | the operation alone | `example (k a b : Int) : view_as_affine_map k (circK k a b) = view_as_affine_map k a ⊚ view_as_affine_map k b := view_as_affine_map_compose k a b` |
 | composition | yield equal aggregates by equal affine maps | camera | tactic | 0 | 7 | 0 | the operation alone | `example (k c d v : Int) : circK k (circK k v c) d = circK k v (circK k c d) := by yield_equal_aggregates_by_equal_affine_maps` |

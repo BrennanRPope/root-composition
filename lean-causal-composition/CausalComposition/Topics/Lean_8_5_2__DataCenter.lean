@@ -29,7 +29,7 @@ theorem lifts_eq_prodL (rs : List Nat) : lifts rs = prodL (rs.map fun r => r + 1
   Moves.list_product_eq_prodL lifts _ rfl (fun _ _ => rfl) rs
 
 theorem foldCirc_lift_nat (rs : List Nat) : foldCirc rs + 1 = lifts rs := by
-  rw [lifts_eq_prodL, Nat.add_comm, foldCirc_lift]; exact congrArg prodL (List.map_congr_left fun r _ => Nat.add_comm 1 r)
+  rw [lifts_eq_prodL, Nat.add_comm, slope_of_circ_aggregate_equal_product_of_slopes]; exact congrArg prodL (List.map_congr_left fun r _ => Nat.add_comm 1 r)
 
 theorem lifts_append (xs ys : List Nat) : lifts (xs ++ ys) = lifts xs * lifts ys := by
   simp only [lifts_eq_prodL, List.map_append]; exact Moves.prodL_append _ _
@@ -46,7 +46,7 @@ theorem foldCirc_swap (xs ys : List Nat) (a b : Nat) :
 /-- Splitting the foldCirc at the IT meter: (outside ◯ inside) is the whole foldCirc (TUE = PUE·ITUE). -/
 theorem foldCirc_split (xs ys : List Nat) : foldCirc (xs ++ ys) = circ (foldCirc xs) (foldCirc ys) := by
   have h := foldCirc_lift_nat (xs ++ ys)
-  rw [lifts_append, ← foldCirc_lift_nat xs, ← foldCirc_lift_nat ys, ← circ_lift'] at h
+  rw [lifts_append, ← foldCirc_lift_nat xs, ← foldCirc_lift_nat ys, ← circ_add_one] at h
   constructive_linarith
 
 /-- Position independence: scaling one stage's factor scales the facility total by the same
@@ -56,7 +56,7 @@ theorem scale_anywhere (xs ys : List Nat) (f k : Nat) :
 
 /-! ### Lead 2. PUE overhead = electrical ◯ cooling. The corner p*c is cooling the losses. -/
 theorem pue_corner (p c : Nat) : (1 + p) * (1 + c) = 1 + p + c + p * c := by
-  rw [← circ_lift, circ_def]; constructive_ring
+  rw [← slope_of_circ_equal_product_of_slopes, circ_def]; constructive_ring
 /-- The additive breakdown PUE = 1 + PLF + CLF books the corner as cooling: CLF = c + p*c. -/
 theorem additive_books_corner (it p c : Nat) :
     it * (1 + p) * (1 + c) = it + it * p + (it * c + it * p * c) := by constructive_ring

@@ -57,12 +57,12 @@ theorem cooperative_no_real_zero (ω x : Rat) (h : 1 < ω) : ω * x * x + 2 * x 
 /-- Independent pair (ω = 1): the polynomial is (1 + x)², a double zero at x = −1. -/
 theorem independent_double_zero (x : Rat) : 1 * x * x + 2 * x + 1 = (1 + x) * (1 + x) := by grind
 
-/-- The dial folded over n copies of x: 1 + k·(fold) = (1 + kx)^n (library wpow_lift). -/
-theorem fold_lift (k x : Rat) (n : Nat) : 1 + k * wpow k x n = (1 + k * x) ^ n := wpow_lift k x n
+/-- The dial folded over n copies of x: 1 + k·(fold) = (1 + kx)^n (library slope_of_circK_power_equal_power_of_slope). -/
+theorem fold_lift (k x : Rat) (n : Nat) : 1 + k * wpow k x n = (1 + k * x) ^ n := slope_of_circK_power_equal_power_of_slope k x n
 
 /-- MWC with exclusive binding: k·(1 + fold) = (k − 1) + (1 + kx)^n, i.e. L = k − 1. -/
 theorem fold_is_mwc (k x : Rat) (n : Nat) : k * (1 + wpow k x n) = (k - 1) + (1 + k * x) ^ n := by
-  rw [← wpow_lift]; grind
+  rw [← slope_of_circK_power_equal_power_of_slope]; grind
 
 /-- Four sites: the fold's coefficients 4, 6k, 4k², k³ (j ligands carry k^(j−1)). -/
 theorem four_site_coeffs (k x : Rat) :

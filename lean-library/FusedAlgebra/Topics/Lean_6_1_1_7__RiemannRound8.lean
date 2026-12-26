@@ -39,7 +39,7 @@ theorem pair_collision (a d t : Int) (h1 : 4 * a = d * d) (h2 : 8 * t = -(d * d)
 /-- Fusion is multiplication after the shift a ↦ 1 + k a. -/
 theorem fused_shift (k a b : Int) :
     (1 + k * a) * (1 + k * b) = 1 + k * (a + b + k * a * b) :=
-  (circK_lift k a b).symm
+  (slope_of_circK_equal_product_of_slopes k a b).symm
 
 /-- The fused centre absorbs: if k c = −1 then a ∘ₖ c = c. -/
 theorem fused_absorb (k a c : Int) (h : k * c = -1) : a + c + k * a * c = c :=

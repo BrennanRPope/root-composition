@@ -84,7 +84,7 @@ theorem prob_minus_two (h : (1 : K) + (-2) ≠ 0) : prob (-2 : K) = 2 := by
 
 /-- Two items past the wall give a positive lift (the sign bit cancels in pairs). -/
 theorem past_wall_pair (a b : Rat) (ha : a < -1) (hb : b < -1) : 0 < 1 + circ a b := by
-  rw [circ_lift]
+  rw [slope_of_circ_equal_product_of_slopes]
   have h : 0 < (-(1 + a)) * (-(1 + b)) := Rat.mul_pos (by grind) (by grind)
   grind
 

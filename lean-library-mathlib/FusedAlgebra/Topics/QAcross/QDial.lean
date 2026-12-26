@@ -94,12 +94,12 @@ theorem mul_qnum_eq_mpow (q : R) (n : ℕ) : (q - 1) * qnum q n = mpow (q - 1) n
 
 /-- One Tate step: multiplying the lift `1 + a` by `q` is a circle step by `q - 1`. -/
 theorem tate_glue_step (q a : R) : (1 + a) * q = 1 + (a ✳ (q - 1)) := by
-  rw [one_add_circ]; ring
+  rw [slope_of_circ_equal_product_of_slopes]; ring
 
 /-- `n` Tate steps: going `n` times round the `q`-direction of the torus is one circle step of
 length `(q - 1) * [n]_q`. -/
 theorem tate_glue_n (q a : R) (n : ℕ) : (1 + a) * q ^ n = 1 + (a ✳ (q - 1) * qnum q n) := by
-  rw [one_add_circ, one_add_mul_qnum]
+  rw [slope_of_circ_equal_product_of_slopes, one_add_mul_qnum]
 
 /-! ### The dial values -/
 

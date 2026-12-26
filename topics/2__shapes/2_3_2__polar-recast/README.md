@@ -73,7 +73,7 @@ the radius log(1+x). Right: the flip changes nothing radial.*
 Read in the radius Lₖ(x) = log(1 + kx)/k:
 
 - associativity, commutativity and identity 0 become those of addition (A1);
-- the n-th power is n times the radius (A3), so `mpow_eq` and `wpow_lift` say "n equal steps";
+- the n-th power is n times the radius (A3), so `mpow_eq` and `slope_of_circK_power_equal_power_of_slope` say "n equal steps";
 - the inverse is the negative radius; the wall −1/k sits at radius minus infinity and, at k = −1, certainty sits at
   radius plus infinity (A4, A5);
 - **the flip disappears**: the radius of φₖ(x) = x/(1 + kx), read with −k, is the radius of x (A2). So the flip is

@@ -60,7 +60,7 @@ theorem duality (a k j : R) :
     (1 + k * a = 1 + a * k) ∧ (1 + a * circK a k j = (1 + a * k) * (1 + a * j)) := by
   constructor
   · constructive_ring
-  · exact circK_lift a k j
+  · exact slope_of_circK_equal_product_of_slopes a k j
 
 /-- The undo really undoes: o ∘_c undo(o) = 0. -/
 theorem undo_cancel (c o oi : R) (h : (1 + c * o) * oi = 1) : circK c o (undoK o oi) = 0 :=

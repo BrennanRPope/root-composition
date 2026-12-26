@@ -173,8 +173,8 @@ theorem ising_trace (u : R) (n : Nat) : 2 * (ising u n).1 = pw (1 + u) n + pw (1
 theorem ising_circ (u : R) (n : Nat) : 2 * (ising u n).1 = 2 + mpow u n + mpow (-u) n := by
   have h := ising_trace u n
   rw [pw_eq_pow, pw_eq_pow] at h
-  have a := mpow_lift u n
-  have b := mpow_lift (-u) n
+  have a := slope_of_circ_power_equal_power_of_slope u n
+  have b := slope_of_circ_power_equal_power_of_slope (-u) n
   have e : (1 : R) + -u = 1 - u := by constructive_ring
   rw [e] at b
   constructive_arith

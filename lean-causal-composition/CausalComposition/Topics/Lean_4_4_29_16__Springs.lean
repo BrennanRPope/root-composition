@@ -6,7 +6,7 @@
   checks.py. Core Lean only (no mathlib), no `sorry`. Imports Base only.
 
     1. Stretches compose by the operation. Stretch a spring by the ratio 1 + k·a, then stretch the result by 1 + k·b: the
-       total ratio is 1 + k·(a ∘ b) (`stretches_compose`, which is Base's `circK_lift` read for springs). So the
+       total ratio is 1 + k·(a ∘ b) (`stretches_compose`, which is Base's `slope_of_circK_equal_product_of_slopes` read for springs). So the
        law at k = 1 is how engineering strains combine; its flat coordinate is Hencky's log strain (known, 1928).
     2. A coil spring's stiffness is its wire's twist stiffness: k·R²·L = G·J with L = 2πRn, 32J = πd⁴ and D = 2R
        give 8·D³·n·k = G·d⁴, the textbook coil-spring law, multiplied through by π (`helix_stiffness`). Stretching
@@ -24,7 +24,7 @@ namespace Springs
 open CircleOp Lean.Grind
 
 theorem stretches_compose {R : Type} [CommSemiring R] (k a b : R) :
-    (1 + k * a) * (1 + k * b) = 1 + k * circK k a b := (circK_lift k a b).symm
+    (1 + k * a) * (1 + k * b) = 1 + k * circK k a b := (slope_of_circK_equal_product_of_slopes k a b).symm
 
 section Ring
 variable {R : Type} [CommRing R]

@@ -202,7 +202,7 @@ def signSymmetricComp (k x y : K) : K := ofDial k (circK k (toDial k x) (toDial 
 
 private theorem slope_comp_pos {k x y : K} (hx : InsideWalls k x) (hy : InsideWalls k y) :
     0 < 1 + k * circK k (toDial k x) (toDial k y) := by
-  rw [circK_lift]; exact OrderedFieldFacts.mul_pos (slope_toDial_pos hx) (slope_toDial_pos hy)
+  rw [slope_of_circK_equal_product_of_slopes]; exact OrderedFieldFacts.mul_pos (slope_toDial_pos hx) (slope_toDial_pos hy)
 
 /-- **The relabelling carries ⋆ to the operation**: toDial (x ⋆ y) = toDial x ∘ₖ toDial y. -/
 theorem toDial_signSymmetricComp {k x y : K} (hx : InsideWalls k x) (hy : InsideWalls k y) :
@@ -294,9 +294,9 @@ theorem signSymmetricComp_eq_net {k x y : K} (hx : InsideWalls k x) (hy : Inside
   have ax := ne_of_pos hx.2
   have ay := ne_of_pos hy.2
   have hN : 0 < 1 + k * circK k (negPart x) (negPart y) := by
-    rw [circK_lift]; exact OrderedFieldFacts.mul_pos hx.2 hy.2
+    rw [slope_of_circK_equal_product_of_slopes]; exact OrderedFieldFacts.mul_pos hx.2 hy.2
   have hP : 0 < 1 + k * circK k (posPart x) (posPart y) := by
-    rw [circK_lift]; exact OrderedFieldFacts.mul_pos hx.1 hy.1
+    rw [slope_of_circK_equal_product_of_slopes]; exact OrderedFieldFacts.mul_pos hx.1 hy.1
   -- the composite on the dial: the gap over the losses' slope
   have e : circK k (toDial k x) (toDial k y) =
       (circK k (posPart x) (posPart y) - circK k (negPart x) (negPart y)) /

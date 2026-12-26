@@ -103,7 +103,7 @@ theorem two_points_law (k a b : R) :
 
 /-- 1''. n points side by side count (1 + t₁)⋯(1 + tₙ) = 1 + (t₁ ◯ … ◯ tₙ). -/
 theorem antichain_count (ts : List R) : sumL (anti ts) = 1 + foldCirc ts := by
-  rw [foldCirc_lift]
+  rw [slope_of_circ_aggregate_equal_product_of_slopes]
   induction ts with
   | nil => simp only [anti, sumL, List.map, prodL]; grind
   | cons t ts ih =>

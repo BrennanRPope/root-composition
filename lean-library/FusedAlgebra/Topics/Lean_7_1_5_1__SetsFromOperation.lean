@@ -193,7 +193,7 @@ def powIso : Iso (Sum α β → Bool) ((α → Bool) × (β → Bool)) where
 theorem nonempty_subsets (a b : Nat) : 2 ^ (a + b) - 1 = (2 ^ a - 1) ◯ (2 ^ b - 1) := by
   have ha : 1 ≤ 2 ^ a := Nat.one_le_two_pow
   have hb : 1 ≤ 2 ^ b := Nat.one_le_two_pow
-  have hl := circ_lift' (2 ^ a - 1) (2 ^ b - 1)
+  have hl := circ_add_one (2 ^ a - 1) (2 ^ b - 1)
   rw [Nat.sub_add_cancel ha, Nat.sub_add_cancel hb, ← Nat.pow_add] at hl
   constructive_linarith
 
@@ -201,14 +201,14 @@ theorem nonempty_subsets (a b : Nat) : 2 ^ (a + b) - 1 = (2 ^ a - 1) ◯ (2 ^ b 
 theorem ones_compose (n : Nat) : (List.replicate n (1 : Nat)).foldr circ 0 = 2 ^ n - 1 := by
   have e : (List.replicate n (1 : Nat)).foldr circ 0 = mpow 1 n := by
     rw [← wpow_one, ← aggregate_replicate_eq_wpow, show circ = circK (1 : Nat) from funext fun a => funext fun b => (circK_one a b).symm]; rfl
-  have s : 1 + mpow 1 n = 2 ^ n := mpow_lift 1 n
+  have s : 1 + mpow 1 n = 2 ^ n := slope_of_circ_power_equal_power_of_slope 1 n
   rw [e, ← s, Nat.add_sub_cancel_left]
 
 /-! ## 5. Division: undoing the operation is grouping by a shared property -/
 
 /-- **The undo at dial 1:** a ◯ x = c exactly when (1 + a)(1 + x) = 1 + c. -/
 theorem undo_iff (a x c : Nat) : a ◯ x = c ↔ (a + 1) * (x + 1) = c + 1 := by
-  rw [← circ_lift']; exact Nat.add_right_cancel_iff.symm
+  rw [← circ_add_one]; exact Nat.add_right_cancel_iff.symm
 
 /-- **The undo exists exactly when the groups come out even:** some x has a ◯ x = c iff 1 + a divides
 1 + c. -/
@@ -235,7 +235,7 @@ theorem undo_miss : ¬ ∃ x : Nat, (1 : Nat) ◯ x = 2 := by
   rw [undo_exists_iff]; decide
 
 /-- The undo with dial k: 1 + k·c = (1 + k·a)(1 + k·x) when c = a ◯[k] x. -/
-theorem undoK (k a x : Nat) : 1 + k * (a ◯[k] x) = (1 + k * a) * (1 + k * x) := circK_lift k a x
+theorem undoK (k a x : Nat) : 1 + k * (a ◯[k] x) = (1 + k * a) * (1 + k * x) := slope_of_circK_equal_product_of_slopes k a x
 
 /-- **Division on sets.** In (1 + A) × (1 + X), the shared property "same second part" groups the
 pairs; each group is a copy of 1 + A (`fibre`), and the groups are labelled by 1 + X (`label`). So

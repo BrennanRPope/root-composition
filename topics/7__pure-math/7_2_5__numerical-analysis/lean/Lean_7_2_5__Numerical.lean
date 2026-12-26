@@ -38,16 +38,16 @@ theorem fma_shape_left (a b : R) : a ◯ b = b * (1 + a) + a := by unfold circ; 
 /-- Multiply two perturbed values: the relative errors combine by the circle operation. -/
 theorem relerr_mul (x y d₁ d₂ : R) :
     (x * (1 + d₁)) * (y * (1 + d₂)) = x * y * (1 + (d₁ ◯ d₂)) := by
-  have h := circ_lift d₁ d₂; rw [h]; grind
+  have h := slope_of_circ_equal_product_of_slopes d₁ d₂; rw [h]; grind
 
 /-- Three perturbed factors: the errors fold. -/
 theorem relerr_mul3 (x y z d₁ d₂ d₃ : R) :
     (x * (1 + d₁)) * (y * (1 + d₂)) * (z * (1 + d₃)) = x * y * z * (1 + (d₁ ◯ d₂ ◯ d₃)) := by
-  have h := circ_lift (d₁ ◯ d₂) d₃; have h' := circ_lift d₁ d₂; rw [h, h']; grind
+  have h := slope_of_circ_equal_product_of_slopes (d₁ ◯ d₂) d₃; have h' := slope_of_circ_equal_product_of_slopes d₁ d₂; rw [h, h']; grind
 
 /-- Higham's θₙ: the product of the factors (1 + δᵢ), minus 1, is the circle-operation fold. -/
 theorem theta_is_fold (ds : List R) : prodL (ds.map (fun d => 1 + d)) - 1 = foldCirc ds := by
-  have h := foldCirc_lift ds; grind
+  have h := slope_of_circ_aggregate_equal_product_of_slopes ds; grind
 
 /-- A chain of rounded products: each step's error δ multiplies in. -/
 def chain : List R → R → R
@@ -59,7 +59,7 @@ theorem chain_eq (ds : List R) (p : R) : chain ds p = p * (1 + foldCirc ds) := b
   | nil => show p = p * (1 + 0); grind
   | cons d ds ih =>
     show chain ds (p * (1 + d)) = p * (1 + (d ◯ foldCirc ds))
-    rw [ih, circ_lift]; grind
+    rw [ih, slope_of_circ_equal_product_of_slopes]; grind
 
 /-- Perturbing a value moves a ◯ b by exactly h·(1 + b): the sensitivity is the other lift. -/
 theorem circ_sensitivity (a b h : R) : ((a + h) ◯ b) - (a ◯ b) = h * (1 + b) := by

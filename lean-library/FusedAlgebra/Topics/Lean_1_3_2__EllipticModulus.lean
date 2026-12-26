@@ -59,6 +59,6 @@ theorem pendulum_kappa (c s : Int) (h : c * c + s * s = 1) : 1 - 2 * (s * s) = c
 /-- Theta as the lift of a fold: (1 + a)(1 + b)(1 + c) = 1 + ((a ◯ b) ◯ c), three steps of the Tate orbit. -/
 theorem theta_fold_three (a b c : Int) :
     (1 + a) * (1 + b) * (1 + c) = 1 + CircleOp.circ (CircleOp.circ a b) c := by
-  rw [CircleOp.circ_lift, CircleOp.circ_lift]
+  rw [CircleOp.slope_of_circ_equal_product_of_slopes, CircleOp.slope_of_circ_equal_product_of_slopes]
 
 end EllipticModulus

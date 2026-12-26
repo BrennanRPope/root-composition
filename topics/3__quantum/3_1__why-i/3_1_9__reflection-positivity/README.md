@@ -14,7 +14,7 @@ The transfer-matrix criterion is known (references in §8). The dial reading, th
 
 ## 1. What the question means for us
 
-A chain of weighted-circle steps has a multiplier that is the product of the slice multipliers (Base: `circK_lift`):
+A chain of weighted-circle steps has a multiplier that is the product of the slice multipliers (Base: `slope_of_circK_equal_product_of_slopes`):
 
   1 + k·(a_N ∘ₖ … ∘ₖ a₁) = (1 + k·a_N) ⋯ (1 + k·a₁).
 
@@ -111,5 +111,5 @@ Connes and Consani (arXiv:2006.13771) prove Weil positivity for the single archi
 - `rp.py`: slices, brute-force Gram matrices, and the violation measure.
 - `checks.py` → `checks_output.txt`: checks R1–R15, all pass.
 - `figures.py` → `figures/f1…f7`.
-- `lean/Lean_3_1_9__ReflectionPositivity.lean`: 23 theorems, core Lean, no sorry. Library path `CausalComposition/Topics/Lean_3_1_9__ReflectionPositivity.lean`. Compiled clean on Nov 27 in the shared library as `CausalComposition.Topics.Lean_3_1_9__ReflectionPositivity` (namespace `CircleOp.ReflectionPositivity`; library now 3,755 theorems in 172 modules). The topic copy's `MultAdd`, `wAdd` and `wAdd_lift` were renamed to the library's `CircleOp`, `circK` and `circK_lift`; no proof changed.
+- `lean/Lean_3_1_9__ReflectionPositivity.lean`: 23 theorems, core Lean, no sorry. Library path `CausalComposition/Topics/Lean_3_1_9__ReflectionPositivity.lean`. Compiled clean on Nov 27 in the shared library as `CausalComposition.Topics.Lean_3_1_9__ReflectionPositivity` (namespace `CircleOp.ReflectionPositivity`; library now 3,755 theorems in 172 modules). The topic copy's `MultAdd`, `wAdd` and `wAdd_lift` were renamed to the library's `CircleOp`, `circK` and `slope_of_circK_equal_product_of_slopes`; no proof changed.
 - `paper-section-DRAFT.tex`: a new section for `rotations-force-i/arxiv/main.tex`. main.tex itself is untouched.

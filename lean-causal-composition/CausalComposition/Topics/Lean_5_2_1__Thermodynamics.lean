@@ -70,13 +70,13 @@ theorem partition_square (ZA ZB : Moves.Fraction) : ZA * ZB - 1 = circ (ZA - 1) 
     reverse, and the corner zA·zB is "both excited". -/
 theorem partition_excess (xs ys : List Moves.Fraction) :
     sumL (outer (1 :: xs) (1 :: ys)) = 1 + circ (sumL xs) (sumL ys) := by
-  rw [outer_sum]; simp only [sumL]; rw [circ_lift]
+  rw [outer_sum]; simp only [sumL]; rw [slope_of_circ_equal_product_of_slopes]
 
 /-- Free energy (and any log) is the linear coordinate: it adds. -/
 theorem free_energy_adds {G : Type} [Add G] (L : Moves.Fraction → G)
     (hL : ∀ x y, L (x * y) = L x + L y) (zA zB : Moves.Fraction) :
     L (1 + circ zA zB) = L (1 + zA) + L (1 + zB) := by
-  rw [circ_lift, hL]
+  rw [slope_of_circ_equal_product_of_slopes, hL]
 
 /-! ## 2. The third law: the identity, and the wall you can't reach -/
 
@@ -88,13 +88,13 @@ theorem third_law_identity : circ (0 : Moves.Fraction) 0 = 0 := circ_zero 0
 
 /-- Pauling's ice: W = (3/2)^N, so W − 1 is the circle power (1/2)^(◯N). -/
 theorem pauling_ice (n : Nat) : 1 + mpow (1/2 : Moves.Fraction) n = (3/2) ^ n := by
-  rw [mpow_lift]
+  rw [slope_of_circ_power_equal_power_of_slope]
   have e : (1 + 1/2 : Moves.Fraction) = 3/2 := by constructive_linarith
   rw [e]
 
 /-- Landauer: n bits have 2^n states, 2^n − 1 = 1^(◯n). -/
 theorem landauer_states (n : Nat) : 1 + mpow (1 : Moves.Fraction) n = 2 ^ n := by
-  rw [mpow_lift]
+  rw [slope_of_circ_power_equal_power_of_slope]
   have e : (1 + 1 : Moves.Fraction) = 2 := by constructive_ring
   rw [e]
 
@@ -102,13 +102,13 @@ theorem landauer_states (n : Nat) : 1 + mpow (1 : Moves.Fraction) n = 2 ^ n := b
     another, still keeps T above 0. -/
 theorem cooling_step_pos (a b : Moves.Fraction) (ha : 0 < 1 + a) (hb : 0 < 1 + b) :
     0 < 1 + circ a b := by
-  rw [circ_lift]; exact OrderedFieldFacts.mul_pos ha hb
+  rw [slope_of_circ_equal_product_of_slopes]; exact OrderedFieldFacts.mul_pos ha hb
 
 /-- Unattainability: any finite list of cooling steps, each short of the wall,
     stays short of it. T = 0 is the wall −1, and the circle operation only reaches the
     wall if some step is already on it. -/
 theorem unattainable (l : List Moves.Fraction) (h : ∀ x ∈ l, 0 < 1 + x) : 0 < 1 + foldCirc l := by
-  rw [foldCirc_lift]
+  rw [slope_of_circ_aggregate_equal_product_of_slopes]
   refine Moves.prodL_property (fun a : Moves.Fraction => 0 < a) OrderedFieldFacts.zero_lt_one (fun _ _ => OrderedFieldFacts.mul_pos) _ fun y hy => ?_
   obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hy; exact h x hx
 
@@ -122,7 +122,7 @@ theorem never_the_wall (l : List Moves.Fraction) (h : ∀ x ∈ l, 0 < 1 + x) : 
     If s·s = T/T₀ then 1 + (s − 1)^(◯2m) = (T/T₀)^m. -/
 theorem equipartition (s r : Moves.Fraction) (hs : s * s = r) (m : Nat) :
     1 + mpow (s - 1) (2 * m) = r ^ m := by
-  rw [mpow_lift]
+  rw [slope_of_circ_power_equal_power_of_slope]
   have e : (1 + (s - 1)) = s := by constructive_ring
   rw [e, ← pw_eq_pow, ← pw_eq_pow, pw_mul]
   have e2 : pw s 2 = r := by
@@ -135,7 +135,7 @@ theorem equipartition (s r : Moves.Fraction) (hs : s * s = r) (m : Nat) :
 /-- Fermion grand partition function: each mode empty or full (Pauli), so
     Ξ = Π(1 + zᵢ) = 1 + (z₁ ◯ … ◯ zₙ). -/
 theorem fermion_lift (l : List Moves.Fraction) : 1 + foldCirc l = prodL (l.map (fun x => 1 + x)) :=
-  foldCirc_lift l
+  slope_of_circ_aggregate_equal_product_of_slopes l
 
 /-- …and that is the sum over every corner of the cube: every many-fermion
     state is one corner (one subset of occupied modes). -/
@@ -253,7 +253,7 @@ theorem power_sum_multiplies (f : Moves.Fraction → Moves.Fraction) (hf : ∀ u
 theorem tsallis_composes (k SA SB SAB PA PB : Moves.Fraction) (hk : k ≠ 0)
     (hA : 1 + k * SA = PA) (hB : 1 + k * SB = PB) (hAB : 1 + k * SAB = PA * PB) :
     SAB = circK k SA SB := by
-  have := circK_lift k SA SB
+  have := slope_of_circK_equal_product_of_slopes k SA SB
   have e : k * SAB = k * circK k SA SB := by constructive_arith
   have e2 : SAB = (k * SAB) / k := by constructive_arith
   rw [e2, e]; constructive_arith
@@ -393,7 +393,7 @@ theorem chain3_factor (m z : Moves.Fraction) :
     circle (the turning country), as Lee–Yang says. -/
 theorem chain3_ferro_bound (a b : Moves.Fraction) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
     0 ≤ circ a b ∧ circ a b ≤ 3 := by
-  have s := circ_lift a b
+  have s := slope_of_circ_equal_product_of_slopes a b
   have low := Moves.Shortcuts.mul_le_mul' (show (0 : Moves.Fraction) ≤ 1 by constructive_linarith)
     (show (0 : Moves.Fraction) ≤ 1 by constructive_linarith) (show 1 ≤ 1 + a by constructive_linarith)
     (show 1 ≤ 1 + b by constructive_linarith)

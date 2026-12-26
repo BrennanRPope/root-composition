@@ -60,7 +60,7 @@ theorem boyle_partner {K : Type} [Lean.Grind.Field K] (a b : K) (ha : 1 + a ≠ 
     if (1 + a)(1 − d₁) = 1 and (1 + b)(1 − d₂) = 1 then the totals match the same way -/
 theorem boyle_gain_loss (a b d1 d2 : Int) (h1 : (1 + a) * (1 - d1) = 1) (h2 : (1 + b) * (1 - d2) = 1) :
     (1 + circ a b) * (1 - circK (-1) d1 d2) = 1 := by
-  rw [circ_lift, circK_either]
+  rw [slope_of_circ_equal_product_of_slopes, circK_either]
   have : (1 + a) * (1 + b) * (1 - (1 - (1 - d1) * (1 - d2))) = ((1 + a) * (1 - d1)) * ((1 + b) * (1 - d2)) := by grind
   rw [this, h1, h2]; grind
 
@@ -70,7 +70,7 @@ theorem boyle_gain_loss (a b d1 d2 : Int) (h1 : (1 + a) * (1 - d1) = 1) (h2 : (1
     (the square's gnomon equals the cube's layers) -/
 theorem kepler_third (t α : Int) :
     (1 + t) * (1 + t) = (1 + α) * (1 + α) * (1 + α) ↔ circ t t = circ (circ α α) α := by
-  rw [← circ_lift, ← circ_lift, ← circ_lift]; omega
+  rw [← slope_of_circ_equal_product_of_slopes, ← slope_of_circ_equal_product_of_slopes, ← slope_of_circ_equal_product_of_slopes]; omega
 
 /-- four times as far out, eight times as long a year -/
 example : (1 + 7) * (1 + 7) = (1 + 3) * (1 + 3) * (1 + 3) := by decide
@@ -78,7 +78,7 @@ example : (1 + 7) * (1 + 7) = (1 + 3) * (1 + 3) * (1 + 3) := by decide
 /-- gravity: when the distance grows by ρ the force changes by the circle inverse of ρ ◯ ρ -/
 theorem inverse_square {K : Type} [Lean.Grind.Field K] (ρ : K) (h : 1 + circ ρ ρ ≠ 0) :
     ((1 + ρ) * (1 + ρ))⁻¹ = 1 + circInv (circ ρ ρ) := by
-  rw [← circ_lift]; exact inv_one_add _ h
+  rw [← slope_of_circ_equal_product_of_slopes]; exact inv_one_add _ h
 
 /-! ## Newton's law of cooling: the gap left behind compounds at k = −1 -/
 

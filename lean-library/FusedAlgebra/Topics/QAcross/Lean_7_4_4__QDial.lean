@@ -49,7 +49,7 @@ theorem qnum_eq_wpow (q : R) (n : Nat) : qnum q n = wpow (q - 1) 1 n :=
 
 /-- The lift: 1 + (q − 1)·[n]_q = qⁿ. (So q-counting is circle-operation counting through x ↦ 1 + x.) -/
 theorem qnum_lift (q : R) (n : Nat) : 1 + (q - 1) * qnum q n = q ^ n := by
-  rw [qnum_eq_wpow, wpow_lift]
+  rw [qnum_eq_wpow, slope_of_circK_power_equal_power_of_slope]
   congr 1; constructive_ring
 
 /-- q-integers add by the circle operation, weight q − 1: [m+n] = [m] ◯[k] [n]. -/
@@ -66,14 +66,14 @@ theorem qnum_add_std (q : R) (m n : Nat) :
 /-- (q − 1)·[n]_q is the circle power (q − 1)^(◯n). -/
 theorem qnum_mpow (q : R) (n : Nat) : (q - 1) * qnum q n = mpow (q - 1) n := by
   have h1 := qnum_lift q n
-  have h2 := mpow_lift (q - 1) n
+  have h2 := slope_of_circ_power_equal_power_of_slope (q - 1) n
   have h3 : (1 : R) + (q - 1) = q := by constructive_ring
   rw [h3] at h2
   constructive_arith
 
 /-- One Tate step: multiplying the lift 1 + a by q is a circle-operation step by q − 1. -/
 theorem tate_glue_step (q a : R) : (1 + a) * q = 1 + circ a (q - 1) := by
-  rw [circ_lift]; constructive_ring
+  rw [slope_of_circ_equal_product_of_slopes]; constructive_ring
 
 /-- n Tate steps: (1 + a)·qⁿ = 1 + (a ◯ (q − 1)·[n]_q). Going n times round the torus's
     q-direction is one circle-operation step whose length is (q − 1) times the q-integer [n]_q. -/

@@ -134,7 +134,7 @@ theorem nodal_phi (m1 m2 m3 : R) :
     and in a = φ − 1 that is the circle operation (the lift) -/
 theorem nodal_negation (m : R) : (-m - 1) * (m - 1) = (-m + 1) * (m + 1) := by constructive_ring
 
-theorem nodal_law_is_circ (a1 a2 : R) : 1 + circ a1 a2 = (1 + a1) * (1 + a2) := circ_lift a1 a2
+theorem nodal_law_is_circ (a1 a2 : R) : 1 + circ a1 a2 = (1 + a1) * (1 + a2) := slope_of_circ_equal_product_of_slopes a1 a2
 
 /-- the cusp y² = x³ on the line y = m x: (m², m³); collinear ⇔ m₁m₂ + m₁m₃ + m₂m₃ = 0,
     i.e. 1/m₁ + 1/m₂ + 1/m₃ = 0: addition -/

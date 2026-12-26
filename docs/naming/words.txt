@@ -336,6 +336,7 @@ dual
 dyadic
 each
 early
+east
 edge
 edges
 efficient
@@ -783,6 +784,7 @@ nonzero
 norm
 normal
 normals
+north
 not
 nothing
 nowhere

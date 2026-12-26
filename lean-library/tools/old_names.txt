@@ -1,5 +1,6 @@
 # Names from before the naming rule (docs/NAMING-RULE.md), and what in them is still old: the name, the variables or both.
-# This list only shrinks. tools/names.py takes a line out once its name follows the rule; nothing adds one.
+# This list only shrinks. tools/names.py takes a line out once its name follows the rule. A line is added only for
+# a name main already had, when the check itself gets stricter, or for the old variables of a renamed name.
 AbstractAlgebra.CommGroupLaws name
 AbstractAlgebra.CommMonoidLaws name
 AbstractAlgebra.CommMonoidLaws.ident name
@@ -150,7 +151,6 @@ CircFound.FusedPeano.add_definable name
 CircFound.FusedPeano.add_right_cancel' name+variables
 CircFound.FusedPeano.add_succ' name
 CircFound.FusedPeano.add_zero' name
-CircFound.FusedPeano.circ_eq' name
 CircFound.FusedPeano.circ_is name
 CircFound.FusedPeano.fromN name
 CircFound.FusedPeano.fromN_succ name
@@ -939,7 +939,6 @@ CircleOp.Toric.trans2_cocycle name
 CircleOp.aggregateState_det_zero name
 CircleOp.aggregateState_of_perm_append name+variables
 CircleOp.aggregateState_perm name+variables
-CircleOp.aggregate_lift name
 CircleOp.aggregate_of_perm_append name+variables
 CircleOp.aggregate_rest_eq_differenceOnDial name+variables
 CircleOp.aggregate_rest_eq_of_perm_append name+variables
@@ -950,7 +949,6 @@ CircleOp.circInv_circ variables
 CircleOp.circInv_eq_inverse_on_dial_one name+variables
 CircleOp.circK_div_slope variables
 CircleOp.circK_flip name
-CircleOp.circK_lift name
 CircleOp.circK_neg_one_div_one_sub variables
 CircleOp.circK_neg_one_mirror name
 CircleOp.circK_rescale name+variables
@@ -960,8 +958,6 @@ CircleOp.circK_weight_zero name
 CircleOp.circ_circInv name+variables
 CircleOp.circ_eq_zero_iff_eq_circInv variables
 CircleOp.circ_iter name
-CircleOp.circ_lift name
-CircleOp.circ_lift' name
 CircleOp.commutatorLoop_not_shrinkable name
 CircleOp.comp_differenceOnDial name
 CircleOp.comp_right_cancel_nat name+variables
@@ -990,7 +986,6 @@ CircleOp.fexp_lift name
 CircleOp.fexp_sadd name
 CircleOp.fexp_tower name
 CircleOp.finalize_aggregateState_pair name
-CircleOp.foldCirc_lift name
 CircleOp.foldCirc_perm variables
 CircleOp.foldr_append_of_assoc variables
 CircleOp.foldr_eq_of_perm variables
@@ -1011,7 +1006,6 @@ CircleOp.inverse_ofSlopeNeZero_eq_div name+variables
 CircleOp.lift_inj name+variables
 CircleOp.matrixCirc_assoc name
 CircleOp.mpow name
-CircleOp.mpow_lift name
 CircleOp.msub name
 CircleOp.msub_circ name+variables
 CircleOp.msub_eq_difference_on_dial_one name+variables
@@ -1048,7 +1042,6 @@ CircleOp.wordValue_circK_eq_of_cancelEquiv name+variables
 CircleOp.wordValue_eq_of_cancelEquiv name+variables
 CircleOp.wordValue_eq_of_edgeHomotopic name+variables
 CircleOp.wpow name
-CircleOp.wpow_lift name
 CircleOp.wpow_neg_one name
 CliffordW.B4 name
 CliffordW.B4.anticomm name
@@ -6623,7 +6616,6 @@ ZoomDial.word_series name
 ZoomDial.words_weigh name
 ZoomDial.zoom_compose name
 ZoomDial.zoom_is_twist name
-east name
 fermat4 name+variables
 fourth_power_ne_mpow_four name+variables
 intBEqChoiceFree name
@@ -6638,4 +6630,3 @@ natLawfulOrderLTChoiceFree name
 natOrderedAddChoiceFree name
 natOrderedRingChoiceFree name
 no_x4_y4_z2 name+variables
-north name

@@ -21,7 +21,7 @@ Jet2	ported	CircleOp.JetFields.Jet2	CircleOp.JetFields.Jet2.instCommRing is new
 jmul	ported	CircleOp.JetFields.Jet2.instMul	jmul x y is x * y in Jet2 R (unnamed Mul instance)
 jma	mathlib	CircleOp.circ	x ✳ y in the ring Jet2 R
 leibniz2	ported	CircleOp.JetFields.Jet2.leibniz2	
-jma_lift	mathlib	CircleOp.one_add_circ	with the ring structure, ⟨1 + x.c0, x.c1, x.c2⟩ is 1 + x and the statement is the general lift
+jma_lift	mathlib	CircleOp.slope_of_circ_equal_product_of_slopes	with the ring structure, ⟨1 + x.c0, x.c1, x.c2⟩ is 1 + x and the statement is the general lift
 cube_depth_two	ported	CircleOp.JetFields.Jet2.cube_depth_two	
 cube_depth_one	ported	CircleOp.JetFields.WDual.cube_depth_one	
 nilpotent_inverse	ported	CircleOp.JetFields.Jet2.nilpotent_inverse	a * a written a ^ 2; right side is 0

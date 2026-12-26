@@ -15,7 +15,7 @@ M2.det	mathlib	Matrix.det	Matrix.det_fin_two
 M2.madd	mathlib	CircleOp.circ	A ✳ B on the semiring Matrix n n R
 M2.wmadd	ported	LinearAlgebraCirc.algCircK	one definition for any R-algebra: x + y + k • (x * y)
 M2.Dk	ported	LinearAlgebraCirc.dialTwo	renamed
-M2.lift	mathlib	CircleOp.one_add_circ	holds in any semiring, so for matrices of any size
+M2.lift	mathlib	CircleOp.slope_of_circ_equal_product_of_slopes	holds in any semiring, so for matrices of any size
 M2.wlift	ported	LinearAlgebraCirc.one_add_smul_algCircK	renamed; any algebra over a commutative semiring
 M2.madd_assoc	mathlib	CircleOp.circ_assoc	Basic.lean, any non-unital semiring
 M2.madd_zero	mathlib	CircleOp.circ_zero	
@@ -45,7 +45,7 @@ M3.det	mathlib	Matrix.det	Matrix.det_fin_three
 M3.madd	mathlib	CircleOp.circ	
 M3.wmadd	ported	LinearAlgebraCirc.algCircK	same definition as the 2×2 case
 M3.Dk	ported	LinearAlgebraCirc.dialThree	renamed
-M3.lift	mathlib	CircleOp.one_add_circ	
+M3.lift	mathlib	CircleOp.slope_of_circ_equal_product_of_slopes	
 M3.wlift	ported	LinearAlgebraCirc.one_add_smul_algCircK	same theorem as the 2×2 case
 M3.madd_assoc	mathlib	CircleOp.circ_assoc	
 M3.madd_zero	mathlib	CircleOp.circ_zero	

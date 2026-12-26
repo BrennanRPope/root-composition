@@ -13,7 +13,7 @@
     y = mx + b in a with slope 1 − t.
   * **push** (camera; Manim's ApplyComplexFunction): push a closed loop through z ↦ zᵐ and its turn count is
     multiplied by m. In the finite form of `morph` (page 9.2.5.1) angles are whole numbers on a circle of p, the loop
-    is n points, and pushing multiplies each angle by m. The climb reads the same way: `wpow_lift` says climbing m
+    is n points, and pushing multiplies each angle by m. The climb reads the same way: `slope_of_circK_power_equal_power_of_slope` says climbing m
     times raises the stretch to the m-th power, which multiplies its angle by m.
   * **yield zero crossing witness** (query; was yield crossing, was bisect; D3's bisector): a sampled curve that starts at
     or below zero and ends above it crosses zero between two neighbouring samples. The move itself now lives in
