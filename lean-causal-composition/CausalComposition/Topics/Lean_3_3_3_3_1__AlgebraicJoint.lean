@@ -33,6 +33,7 @@
   Not proved here: that every polynomial map is a sum of homogeneous pieces (true over the rationals, reals and complex
   numbers by collecting terms by degree; known), and the real-number limits behind "tear" (stated as the fixed jump).
 -/
+import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
@@ -42,98 +43,79 @@ open Lean.Grind
 
 /-! ### A. The bound: a placement that tears at the wall -/
 
-/-- A 2 × 2 integer cell, rows (a b) and (c d). -/
-structure M2 where
-  a : Int
-  b : Int
-  c : Int
-  d : Int
-deriving DecidableEq, Repr
+open CircleOp
+open TwoByTwoMatrix (one add mul smul determinant scalar diagonal)
 
-namespace M2
-def mul (x y : M2) : M2 :=
-  ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
-def add (x y : M2) : M2 := ⟨x.a + y.a, x.b + y.b, x.c + y.c, x.d + y.d⟩
-def smul (t : Int) (x : M2) : M2 := ⟨t * x.a, t * x.b, t * x.c, t * x.d⟩
-def det (x : M2) : Int := x.a * x.d - x.b * x.c
-def num (t : Int) : M2 := ⟨t, 0, 0, t⟩
-def one : M2 := num 1
-def diag (p q : Int) : M2 := ⟨p, 0, 0, q⟩
-end M2
-
-open M2
-
-theorem det_mul (x y : M2) : det (mul x y) = det x * det y := by
-  cases x; cases y; simp only [det, mul]; constructive_arith
-
-theorem smul_mul_smul (s t : Int) (x y : M2) : mul (smul s x) (smul t y) = smul (s * t) (mul x y) := by
-  cases x; cases y; simp only [smul, mul, M2.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_arith
+theorem smul_mul_smul {R : Type} [CommRing R] (s t : R) (x y : TwoByTwoMatrix R) :
+    mul (smul s x) (smul t y) = smul (s * t) (mul x y) := by
+  cases x; cases y; simp only [smul, mul, TwoByTwoMatrix.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_arith
 
 /-- The tear map's second block: the cell times the sign of its determinant. -/
-def twist (x : M2) : M2 := smul (det x).sign x
+def twist (x : TwoByTwoMatrix Int) : TwoByTwoMatrix Int := smul (determinant x).sign x
 
 /-- The tear map: the cell beside its twisted copy. -/
-def tear (x : M2) : M2 × M2 := (x, twist x)
+def tear (x : TwoByTwoMatrix Int) : TwoByTwoMatrix Int × TwoByTwoMatrix Int := (x, twist x)
 
 /-- It multiplies, block by block. -/
-theorem tear_mul (x y : M2) : tear (mul x y) = (mul (tear x).1 (tear y).1, mul (tear x).2 (tear y).2) := by
+theorem tear_mul (x y : TwoByTwoMatrix Int) : tear (mul x y) = (mul (tear x).1 (tear y).1, mul (tear x).2 (tear y).2) := by
   simp only [tear, twist, Prod.mk.injEq, true_and]
-  rw [smul_mul_smul, det_mul, Int.sign_mul]
+  rw [smul_mul_smul, TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants, Int.sign_mul]
 
 /-- Numbers stay numbers: the number t goes to t in both blocks. -/
-theorem tear_number (t : Int) : tear (num t) = (num t, num t) := by
+theorem tear_number (t : Int) : tear (scalar t) = (scalar t, scalar t) := by
   simp only [tear, twist, Prod.mk.injEq, true_and]
   by_cases h : t = 0
   · subst h; decide
-  · have hs : (det (num t)).sign = 1 := by
-      have : det (num t) = t * t := by simp only [det, num]; constructive_arith
+  · have hs : (determinant (scalar t)).sign = 1 := by
+      have : determinant (scalar t) = t * t := by simp only [determinant, scalar]; constructive_arith
       rw [this, Int.sign_mul]
       rcases Int.lt_or_gt_of_ne h with h' | h'
       · rw [Int.sign_eq_neg_one_of_neg h']; decide
       · rw [Int.sign_eq_one_of_pos h']; decide
-    rw [hs]; simp only [smul, num, M2.mk.injEq]; constructive_arith
+    rw [hs]; simp only [smul, scalar, TwoByTwoMatrix.mk.injEq]; constructive_arith
 
 /-- No two values land on one copy. -/
-theorem tear_injective (x y : M2) (h : tear x = tear y) : x = y := congrArg Prod.fst h
+theorem tear_injective (x y : TwoByTwoMatrix Int) (h : tear x = tear y) : x = y := congrArg Prod.fst h
 
 /-- It scales with numbers: P(t·x) = t·P(x), block by block. -/
-theorem tear_scale (t : Int) (x : M2) : tear (smul t x) = (smul t (tear x).1, smul t (tear x).2) := by
+theorem tear_scale (t : Int) (x : TwoByTwoMatrix Int) : tear (smul t x) = (smul t (tear x).1, smul t (tear x).2) := by
   simp only [tear, twist, Prod.mk.injEq, true_and]
-  have hd : det (smul t x) = (t * t) * det x := by cases x; simp only [det, smul]; constructive_arith
+  have hd : determinant (smul t x) = (t * t) * determinant x := by cases x; simp only [determinant, smul]; constructive_arith
   rw [hd, Int.sign_mul, Int.sign_mul]
   by_cases h : t = 0
-  · subst h; cases x; simp only [smul, M2.mk.injEq]; constructive_arith
+  · subst h; cases x; simp only [smul, TwoByTwoMatrix.mk.injEq]; constructive_arith
   · have : t.sign * t.sign = 1 := by
       rcases Int.lt_or_gt_of_ne h with h' | h'
       · rw [Int.sign_eq_neg_one_of_neg h']; decide
       · rw [Int.sign_eq_one_of_pos h']; decide
-    rw [this]; cases x; simp only [smul, M2.mk.injEq]; constructive_arith
+    rw [this]; cases x; simp only [smul, TwoByTwoMatrix.mk.injEq]; constructive_arith
 
 /-- The wall (det = 0) goes to a wall: its twisted copy is 0. -/
-theorem tear_wall (x : M2) (h : det x = 0) : (tear x).2 = ⟨0, 0, 0, 0⟩ := by
+theorem tear_wall (x : TwoByTwoMatrix Int) (h : determinant x = 0) : (tear x).2 = ⟨0, 0, 0, 0⟩ := by
   simp only [tear, twist, h, Int.sign_zero]; cases x; simp only [smul, Int.zero_mul]
 
 /-- On dial 1 the value placement f(a) = P(1 + a) − 1 carries the operation a ∘ b = a + b + ab, block by block.
 Stated through slopes: the slope of a ∘ b is the product of the slopes, and the tear map multiplies. -/
-theorem tear_carries (ma mb : M2) :
+theorem tear_carries (ma mb : TwoByTwoMatrix Int) :
     (tear (mul ma mb)).2 = mul (tear ma).2 (tear mb).2 := by
   rw [tear_mul]
 
 /-- It doesn't add: I and diag(1, −1) add to diag(2, 0), a wall slope. -/
 theorem tear_not_additive :
-    (tear (add one (diag 1 (-1)))).2 ≠ add (tear one).2 (tear (diag 1 (-1))).2 := by decide
+    (tear (add one (diagonal 1 (-1)))).2 ≠ add (tear one).2 (tear (diagonal 1 (-1))).2 := by decide
 
 /-- The tear: for every ε > 0, the copies of diag(1, ε) and diag(1, −ε) differ by diag(2, 0), however small ε,
 while the copy of the wall slope diag(1, 0) is 0. -/
 theorem tear_jump (e : Int) (he : 0 < e) :
-    (tear (diag 1 e)).2 = diag 1 e ∧ (tear (diag 1 (-e))).2 = diag (-1) e ∧ (tear (diag 1 0)).2 = diag 0 0 := by
-  have h1 : (det (diag 1 e)).sign = 1 := by
-    simp only [det, diag]; rw [Int.sign_eq_one_of_pos]; constructive_linarith_cases
-  have h2 : (det (diag 1 (-e))).sign = -1 := by
-    simp only [det, diag]; rw [Int.sign_eq_neg_one_of_neg]; constructive_linarith_cases
+    (tear (diagonal 1 e)).2 = diagonal 1 e ∧ (tear (diagonal 1 (-e))).2 = diagonal (-1) e ∧
+      (tear (diagonal 1 0)).2 = diagonal 0 0 := by
+  have h1 : (determinant (diagonal 1 e)).sign = 1 := by
+    simp only [determinant, diagonal]; rw [Int.sign_eq_one_of_pos]; constructive_linarith_cases
+  have h2 : (determinant (diagonal 1 (-e))).sign = -1 := by
+    simp only [determinant, diagonal]; rw [Int.sign_eq_neg_one_of_neg]; constructive_linarith_cases
   refine ⟨?_, ?_, ?_⟩
-  · simp only [tear, twist]; rw [h1]; simp only [smul, diag, M2.mk.injEq]; constructive_arith
-  · simp only [tear, twist]; rw [h2]; simp only [smul, diag, M2.mk.injEq]; constructive_arith
+  · simp only [tear, twist]; rw [h1]; simp only [smul, diagonal, TwoByTwoMatrix.mk.injEq]; constructive_arith
+  · simp only [tear, twist]; rw [h2]; simp only [smul, diagonal, TwoByTwoMatrix.mk.injEq]; constructive_arith
   · decide
 
 /-! ### B. The algebraic replacement: built by adding and multiplying -/
@@ -339,53 +321,31 @@ adding and multiplying, multiplies on any commutative ring, keeps every number m
 and doesn't add. Over the integers the same map moves numbers. The step in section B fails
 mod 5 exactly where it should: 2 − 2⁵ = 0 there, so the cancelling hypothesis is false. -/
 
-theorem tear_readBack (x : M2) : (tear x).1 = x := rfl
-
-/-- 2 × 2 cells over any commutative ring. -/
-structure MR (R : Type) where
-  a : R
-  b : R
-  c : R
-  d : R
-deriving DecidableEq, Repr
-
-namespace MR
-variable {R : Type} [CommRing R]
-def mul (x y : MR R) : MR R :=
-  ⟨x.a*y.a + x.b*y.c, x.a*y.b + x.b*y.d, x.c*y.a + x.d*y.c, x.c*y.b + x.d*y.d⟩
-def add (x y : MR R) : MR R := ⟨x.a+y.a, x.b+y.b, x.c+y.c, x.d+y.d⟩
-def smul (t : R) (x : MR R) : MR R := ⟨t*x.a, t*x.b, t*x.c, t*x.d⟩
-def det (x : MR R) : R := x.a*x.d - x.b*x.c
-def num (t : R) : MR R := ⟨t, 0, 0, t⟩
-theorem det_mul (x y : MR R) : det (mul x y) = det x * det y := by
-  cases x; cases y; simp only [det, mul]; constructive_arith
-theorem smul_mul_smul (s t : R) (x y : MR R) :
-    mul (smul s x) (smul t y) = smul (s*t) (mul x y) := by
-  cases x; cases y; simp only [smul, mul, MR.mk.injEq]; refine ⟨?_,?_,?_,?_⟩ <;> constructive_arith
-end MR
+theorem tear_readBack (x : TwoByTwoMatrix Int) : (tear x).1 = x := rfl
 
 theorem pw_mul {R : Type} [CommRing R] (s t : R) : ∀ n, pw (s*t) n = pw s n * pw t n
   | 0 => by simp only [pw]; constructive_arith
   | n+1 => by simp only [pw]; rw [pw_mul s t n]; constructive_arith
 
 /-- The polynomial impostor: scale a cell by a power of its determinant. -/
-def detTwist {R : Type} [CommRing R] (n : Nat) (x : MR R) : MR R := MR.smul (pw x.det n) x
+def detTwist {R : Type} [CommRing R] (n : Nat) (x : TwoByTwoMatrix R) : TwoByTwoMatrix R :=
+  smul (pw x.determinant n) x
 
 /-- It multiplies on every commutative ring, for every power. -/
-theorem detTwist_mul {R : Type} [CommRing R] (n : Nat) (x y : MR R) :
-    detTwist n (MR.mul x y) = MR.mul (detTwist n x) (detTwist n y) := by
-  simp only [detTwist, MR.det_mul, MR.smul_mul_smul, pw_mul]
+theorem detTwist_mul {R : Type} [CommRing R] (n : Nat) (x y : TwoByTwoMatrix R) :
+    detTwist n (mul x y) = mul (detTwist n x) (detTwist n y) := by
+  simp only [detTwist, TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants, smul_mul_smul, pw_mul]
 
 /-- Mod 5 it keeps every number. -/
-theorem mod5_keeps_numbers : ∀ t : Fin 5, detTwist 2 (MR.num t) = MR.num t := by decide
+theorem mod5_keeps_numbers : ∀ t : Fin 5, detTwist 2 (scalar t) = scalar t := by decide
 
 /-- Mod 5 it doesn't add. -/
 theorem mod5_not_additive :
-    detTwist 2 (MR.add (MR.num (1 : Fin 5)) ⟨1, 0, 0, 4⟩)
-      ≠ MR.add (detTwist 2 (MR.num (1 : Fin 5))) (detTwist 2 ⟨1, 0, 0, 4⟩) := by decide
+    detTwist 2 (add (scalar (1 : Fin 5)) ⟨1, 0, 0, 4⟩)
+      ≠ add (detTwist 2 (scalar (1 : Fin 5))) (detTwist 2 ⟨1, 0, 0, 4⟩) := by decide
 
 /-- Over the integers it moves numbers, so "numbers stay numbers" rules it out there. -/
-theorem int_moves_numbers : detTwist 2 (MR.num (2 : Int)) ≠ MR.num 2 := by decide
+theorem int_moves_numbers : detTwist 2 (scalar (2 : Int)) ≠ scalar 2 := by decide
 
 /-- Mod 5 the cancelling hypothesis of section B fails: 2¹ − 2⁵ = 0. -/
 theorem mod5_cancel_fails : pw (2 : Fin 5) 1 - pw 2 5 = 0 := by decide

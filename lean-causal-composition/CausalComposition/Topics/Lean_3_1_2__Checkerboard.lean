@@ -12,50 +12,38 @@
   4. path counts: the number of N-step checkerboard paths with R turns ending at x
      matches the Feynman–Hibbs formula, for every x, R and end direction at N = 5.
 -/
+import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Checkerboard
 
-/-! ## 1. 2×2 integer matrices and the weighted circle operation -/
+open CircleOp
+open TwoByTwoMatrix (one add mul smul)
 
-structure M2 where
-  a : Int
-  b : Int
-  c : Int
-  d : Int
-deriving DecidableEq, Repr
+/-! ## 1. 2×2 integer matrices and the weighted circle operation
 
-def mul (x y : M2) : M2 :=
-  ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
-def add (x y : M2) : M2 := ⟨x.a + y.a, x.b + y.b, x.c + y.c, x.d + y.d⟩
-def smul (k : Int) (x : M2) : M2 := ⟨k * x.a, k * x.b, k * x.c, k * x.d⟩
-def one : M2 := ⟨1, 0, 0, 1⟩
-
-/-- x ∘ₖ y = x + y + k·x·y, with the matrix product in that order. -/
-def circ (k : Int) (x y : M2) : M2 := add (add x y) (smul k (mul x y))
+x ∘ₖ y = x + y + k·x·y (`TwoByTwoMatrix.circK`), with the matrix product in that order. -/
 
 /-- The chain rule of the weighted circle operation holds for non-commuting steps. -/
-theorem circ_chain (k : Int) (x y : M2) :
-    add one (smul k (circ k x y)) = mul (add one (smul k x)) (add one (smul k y)) := by
-  cases x; cases y
-  simp only [circ, add, smul, mul, one, M2.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_arith
+theorem circ_chain (k : Int) (x y : TwoByTwoMatrix Int) :
+    add one (smul k (TwoByTwoMatrix.circK k x y)) = mul (add one (smul k x)) (add one (smul k y)) :=
+  TwoByTwoMatrix.one_add_smul_circK k x y
 
 /-- Three steps: every non-empty ordered sub-chain once, weight k^(size − 1). -/
-theorem circ_three (k : Int) (x y z : M2) :
-    circ k (circ k x y) z =
+theorem circK_circK_eq_add (k : Int) (x y z : TwoByTwoMatrix Int) :
+    TwoByTwoMatrix.circK k (TwoByTwoMatrix.circK k x y) z =
       add (add (add x y) z)
         (add (smul k (add (add (mul x y) (mul x z)) (mul y z))) (smul (k * k) (mul (mul x y) z))) := by
   cases x; cases y; cases z
-  simp only [circ, add, smul, mul, M2.mk.injEq]
+  simp only [TwoByTwoMatrix.circK, add, smul, mul, TwoByTwoMatrix.mk.injEq]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_arith
 
 /-! ## 2. The turn and the move do not commute -/
 
 /-- The swap of the two directions (a turn). -/
-def X : M2 := ⟨0, 1, 1, 0⟩
+def X : TwoByTwoMatrix Int := ⟨0, 1, 1, 0⟩
 /-- A stand-in for the move in momentum space: different factors on the two directions. -/
-def D : M2 := ⟨2, 0, 0, 3⟩
+def D : TwoByTwoMatrix Int := ⟨2, 0, 0, 3⟩
 
 theorem turn_move_order : mul D X ≠ mul X D := by decide
 

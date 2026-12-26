@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: adding a potential to the checkerboard / telegraph
   chain (topics/3__quantum/3_1__why-i/3_1_3__checkerboard-potential).
-  Core Lean 4 only (no mathlib), no `sorry`, no imports.
+  Core Lean 4 only (no mathlib), no `sorry`.
   Library path: CausalComposition/Topics/Lean_3_1_3__CheckerboardPotential.lean (compiled, 3 theorems, standard axioms only).
 
   What is here (integer versions; the complex and limit statements are checks.py):
@@ -12,39 +12,23 @@
      this is the "each path still counted once" step: grouping the sub-chains of the
      2N-element chain by their turns leaves exactly this sum on each path.
 -/
+import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
+
 namespace CheckerboardPotential
 
-structure M2 where
-  a : Int
-  b : Int
-  c : Int
-  d : Int
-deriving DecidableEq, Repr
-
-def mul (x y : M2) : M2 :=
-  ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
-def add (x y : M2) : M2 := ⟨x.a + y.a, x.b + y.b, x.c + y.c, x.d + y.d⟩
-def smul (k : Int) (x : M2) : M2 := ⟨k * x.a, k * x.b, k * x.c, k * x.d⟩
-def one : M2 := ⟨1, 0, 0, 1⟩
-def scalar (v : Int) : M2 := ⟨v, 0, 0, v⟩
-def circ (k : Int) (x y : M2) : M2 := add (add x y) (smul k (mul x y))
+open CircleOp
+open TwoByTwoMatrix (one add mul smul scalar)
 
 /-- A potential element v·I commutes with any turn element. -/
-theorem scalar_comm (v : Int) (t : M2) : mul (scalar v) t = mul t (scalar v) := by
-  cases t; simp only [mul, scalar, M2.mk.injEq, Int.zero_mul, Int.mul_zero, Int.add_zero, Int.zero_add]
+theorem scalar_comm (v : Int) (t : TwoByTwoMatrix Int) : mul (scalar v) t = mul t (scalar v) := by
+  cases t; simp only [mul, scalar, TwoByTwoMatrix.mk.injEq, Int.zero_mul, Int.mul_zero, Int.add_zero, Int.zero_add]
   exact ⟨Int.mul_comm _ _, Int.mul_comm _ _, Int.mul_comm _ _, Int.mul_comm _ _⟩
 
 /-- One tick with a potential: (1 + k v)(1 + k t) = 1 + k (v ∘ₖ t). -/
-theorem tick_factor (k v : Int) (t : M2) :
+theorem tick_factor (k v : Int) (t : TwoByTwoMatrix Int) :
     mul (add one (smul k (scalar v))) (add one (smul k t)) =
-    add one (smul k (circ k (scalar v) t)) := by
-  cases t
-  simp only [mul, add, smul, one, scalar, circ, M2.mk.injEq]
-  -- core-only normalisation; with mathlib this whole line is `refine ⟨?_, ?_, ?_, ?_⟩ <;> ring`
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp only [Int.mul_add, Int.mul_one, Int.mul_zero,
-      Int.add_zero, Int.zero_add, Int.mul_comm, Int.mul_left_comm,
-      Int.add_assoc, Int.add_comm, Int.add_left_comm]
+    add one (smul k (TwoByTwoMatrix.circK k (scalar v) t)) :=
+  (TwoByTwoMatrix.one_add_smul_circK k (scalar v) t).symm
 
 /-! ## 2. Each path: the sum over insertion subsets is the product -/
 

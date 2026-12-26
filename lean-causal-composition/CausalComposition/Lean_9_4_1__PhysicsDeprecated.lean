@@ -44,6 +44,136 @@ import CausalComposition.Topics.Lean_4_2_1__GeneralRelativity
 import CausalComposition.Topics.Lean_4_2_2__GRBridges
 import CausalComposition.Topics.Lean_5_1_1__Electromagnetism
 import CausalComposition.Topics.Lean_5_5_2__DialPotential
+import CausalComposition.Topics.Lean_3_1_2__Checkerboard
+import CausalComposition.Topics.Lean_3_3_3_3_1__AlgebraicJoint
+import CausalComposition.Topics.Lean_4_4_30__AppendOnly
+
+/-! ## The naming rule's renames (docs/NAMING-RULE.md; every old and new name is in docs/naming/renames.tsv)
+
+The shared 2×2 matrix in place of each page's own (Dec 26, 2026). -/
+
+-- CausalComposition.Topics.Lean_3_1_2__Checkerboard
+deprecated_alias Checkerboard.M2 := CircleOp.TwoByTwoMatrix on Int since "2026-12-26"
+deprecated_alias Checkerboard.M2.mk := CircleOp.TwoByTwoMatrix.mk on Int since "2026-12-26"
+deprecated_alias Checkerboard.M2.a := CircleOp.TwoByTwoMatrix.topLeft on Int since "2026-12-26"
+deprecated_alias Checkerboard.M2.b := CircleOp.TwoByTwoMatrix.topRight on Int since "2026-12-26"
+deprecated_alias Checkerboard.M2.c := CircleOp.TwoByTwoMatrix.bottomLeft on Int since "2026-12-26"
+deprecated_alias Checkerboard.M2.d := CircleOp.TwoByTwoMatrix.bottomRight on Int since "2026-12-26"
+deprecated_alias Checkerboard.mul := CircleOp.TwoByTwoMatrix.mul on Int since "2026-12-26"
+deprecated_alias Checkerboard.add := CircleOp.TwoByTwoMatrix.add on Int since "2026-12-26"
+deprecated_alias Checkerboard.smul := CircleOp.TwoByTwoMatrix.smul on Int since "2026-12-26"
+deprecated_alias Checkerboard.one := CircleOp.TwoByTwoMatrix.one on Int since "2026-12-26"
+deprecated_alias Checkerboard.circ := CircleOp.TwoByTwoMatrix.circK on Int since "2026-12-26"
+deprecated_alias Checkerboard.circ_three := Checkerboard.circK_circK_eq_add since "2026-12-26"
+
+-- CausalComposition.Topics.Lean_3_1_3__CheckerboardPotential
+deprecated_alias CheckerboardPotential.M2 := CircleOp.TwoByTwoMatrix on Int since "2026-12-26"
+deprecated_alias CheckerboardPotential.M2.mk := CircleOp.TwoByTwoMatrix.mk on Int since "2026-12-26"
+deprecated_alias CheckerboardPotential.M2.a := CircleOp.TwoByTwoMatrix.topLeft on Int since "2026-12-26"
+deprecated_alias CheckerboardPotential.M2.b := CircleOp.TwoByTwoMatrix.topRight on Int since "2026-12-26"
+deprecated_alias CheckerboardPotential.M2.c := CircleOp.TwoByTwoMatrix.bottomLeft on Int since "2026-12-26"
+deprecated_alias CheckerboardPotential.M2.d := CircleOp.TwoByTwoMatrix.bottomRight on Int since "2026-12-26"
+deprecated_alias CheckerboardPotential.mul := CircleOp.TwoByTwoMatrix.mul on Int since "2026-12-26"
+deprecated_alias CheckerboardPotential.add := CircleOp.TwoByTwoMatrix.add on Int since "2026-12-26"
+deprecated_alias CheckerboardPotential.smul := CircleOp.TwoByTwoMatrix.smul on Int since "2026-12-26"
+deprecated_alias CheckerboardPotential.one := CircleOp.TwoByTwoMatrix.one on Int since "2026-12-26"
+deprecated_alias CheckerboardPotential.scalar := CircleOp.TwoByTwoMatrix.scalar on Int since "2026-12-26"
+deprecated_alias CheckerboardPotential.circ := CircleOp.TwoByTwoMatrix.circK on Int since "2026-12-26"
+
+-- CausalComposition.Topics.Lean_3_3_3_3_1__AlgebraicJoint
+deprecated_alias AlgebraicJoint.M2 := CircleOp.TwoByTwoMatrix on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.M2.mk := CircleOp.TwoByTwoMatrix.mk on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.M2.a := CircleOp.TwoByTwoMatrix.topLeft on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.M2.b := CircleOp.TwoByTwoMatrix.topRight on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.M2.c := CircleOp.TwoByTwoMatrix.bottomLeft on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.M2.d := CircleOp.TwoByTwoMatrix.bottomRight on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.M2.mul := CircleOp.TwoByTwoMatrix.mul on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.M2.add := CircleOp.TwoByTwoMatrix.add on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.M2.smul := CircleOp.TwoByTwoMatrix.smul on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.M2.one := CircleOp.TwoByTwoMatrix.one on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.M2.det := CircleOp.TwoByTwoMatrix.determinant on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.M2.num := CircleOp.TwoByTwoMatrix.scalar on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.M2.diag := CircleOp.TwoByTwoMatrix.diagonal on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.det_mul := CircleOp.TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants on Int since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR := CircleOp.TwoByTwoMatrix since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.mk := CircleOp.TwoByTwoMatrix.mk since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.a := CircleOp.TwoByTwoMatrix.topLeft since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.b := CircleOp.TwoByTwoMatrix.topRight since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.c := CircleOp.TwoByTwoMatrix.bottomLeft since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.d := CircleOp.TwoByTwoMatrix.bottomRight since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.mul := CircleOp.TwoByTwoMatrix.mul since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.add := CircleOp.TwoByTwoMatrix.add since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.smul := CircleOp.TwoByTwoMatrix.smul since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.det := CircleOp.TwoByTwoMatrix.determinant since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.num := CircleOp.TwoByTwoMatrix.scalar since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.det_mul := CircleOp.TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.smul_mul_smul := AlgebraicJoint.smul_mul_smul since "2026-12-26"
+
+-- CausalComposition.Topics.Lean_3_4_2__QuantumAction
+deprecated_alias QuantumAction.M2 := CircleOp.TwoByTwoMatrix on Moves.Fraction since "2026-12-26"
+deprecated_alias QuantumAction.M2.mk := CircleOp.TwoByTwoMatrix.mk on Moves.Fraction since "2026-12-26"
+deprecated_alias QuantumAction.M2.a := CircleOp.TwoByTwoMatrix.topLeft on Moves.Fraction since "2026-12-26"
+deprecated_alias QuantumAction.M2.b := CircleOp.TwoByTwoMatrix.topRight on Moves.Fraction since "2026-12-26"
+deprecated_alias QuantumAction.M2.c := CircleOp.TwoByTwoMatrix.bottomLeft on Moves.Fraction since "2026-12-26"
+deprecated_alias QuantumAction.M2.e := CircleOp.TwoByTwoMatrix.bottomRight on Moves.Fraction since "2026-12-26"
+deprecated_alias QuantumAction.M2.ext' := CircleOp.TwoByTwoMatrix.ext on Moves.Fraction since "2026-12-26"
+deprecated_alias QuantumAction.M2.ext'_iff := CircleOp.TwoByTwoMatrix.ext_iff on Moves.Fraction since "2026-12-26"
+deprecated_alias QuantumAction.M2.mul := CircleOp.TwoByTwoMatrix.mul on Moves.Fraction since "2026-12-26"
+deprecated_alias QuantumAction.M2.smul := CircleOp.TwoByTwoMatrix.smul on Moves.Fraction since "2026-12-26"
+
+-- CausalComposition.Topics.Lean_4_2_2__GRBridges
+deprecated_alias GRBridges.M2 := CircleOp.TwoByTwoMatrix on Int since "2026-12-26"
+deprecated_alias GRBridges.M2.mk := CircleOp.TwoByTwoMatrix.mk on Int since "2026-12-26"
+deprecated_alias GRBridges.M2.a := CircleOp.TwoByTwoMatrix.topLeft on Int since "2026-12-26"
+deprecated_alias GRBridges.M2.b := CircleOp.TwoByTwoMatrix.topRight on Int since "2026-12-26"
+deprecated_alias GRBridges.M2.c := CircleOp.TwoByTwoMatrix.bottomLeft on Int since "2026-12-26"
+deprecated_alias GRBridges.M2.d := CircleOp.TwoByTwoMatrix.bottomRight on Int since "2026-12-26"
+deprecated_alias GRBridges.M2.mul := CircleOp.TwoByTwoMatrix.mul on Int since "2026-12-26"
+deprecated_alias GRBridges.M2.add := CircleOp.TwoByTwoMatrix.add on Int since "2026-12-26"
+deprecated_alias GRBridges.M2.one := CircleOp.TwoByTwoMatrix.one on Int since "2026-12-26"
+deprecated_alias GRBridges.M2.ext' := CircleOp.TwoByTwoMatrix.ext on Int since "2026-12-26"
+
+-- CausalComposition.Topics.Lean_4_4_26__WriterSignatures
+deprecated_alias WriterSignatures.M2 := CircleOp.TwoByTwoMatrix on Int since "2026-12-26"
+deprecated_alias WriterSignatures.M2.mk := CircleOp.TwoByTwoMatrix.mk on Int since "2026-12-26"
+deprecated_alias WriterSignatures.M2.a := CircleOp.TwoByTwoMatrix.topLeft on Int since "2026-12-26"
+deprecated_alias WriterSignatures.M2.b := CircleOp.TwoByTwoMatrix.topRight on Int since "2026-12-26"
+deprecated_alias WriterSignatures.M2.c := CircleOp.TwoByTwoMatrix.bottomLeft on Int since "2026-12-26"
+deprecated_alias WriterSignatures.M2.d := CircleOp.TwoByTwoMatrix.bottomRight on Int since "2026-12-26"
+deprecated_alias WriterSignatures.M2.mul := CircleOp.TwoByTwoMatrix.mul on Int since "2026-12-26"
+deprecated_alias WriterSignatures.M2.add := CircleOp.TwoByTwoMatrix.add on Int since "2026-12-26"
+deprecated_alias WriterSignatures.mcirc := CircleOp.TwoByTwoMatrix.circ on Int since "2026-12-26"
+deprecated_alias WriterSignatures.matrix_order_shows := CircleOp.TwoByTwoMatrix.circ_not_comm since "2026-12-26"
+
+-- CausalComposition.Topics.Lean_4_4_29_32_1__ReadingsFromCore
+deprecated_alias ReadingsFromCore.M2 := CircleOp.TwoByTwoMatrix since "2026-12-26"
+deprecated_alias ReadingsFromCore.M2.mk := CircleOp.TwoByTwoMatrix.mk since "2026-12-26"
+deprecated_alias ReadingsFromCore.M2.p := CircleOp.TwoByTwoMatrix.topLeft since "2026-12-26"
+deprecated_alias ReadingsFromCore.M2.q := CircleOp.TwoByTwoMatrix.topRight since "2026-12-26"
+deprecated_alias ReadingsFromCore.M2.r := CircleOp.TwoByTwoMatrix.bottomLeft since "2026-12-26"
+deprecated_alias ReadingsFromCore.M2.s := CircleOp.TwoByTwoMatrix.bottomRight since "2026-12-26"
+deprecated_alias ReadingsFromCore.mmul := CircleOp.TwoByTwoMatrix.mul since "2026-12-26"
+deprecated_alias ReadingsFromCore.msub := CircleOp.TwoByTwoMatrix.sub since "2026-12-26"
+deprecated_alias ReadingsFromCore.madd := CircleOp.TwoByTwoMatrix.add since "2026-12-26"
+deprecated_alias ReadingsFromCore.msmul := CircleOp.TwoByTwoMatrix.smul since "2026-12-26"
+deprecated_alias ReadingsFromCore.mone := CircleOp.TwoByTwoMatrix.one since "2026-12-26"
+deprecated_alias ReadingsFromCore.mcirc := CircleOp.TwoByTwoMatrix.circK since "2026-12-26"
+
+-- CausalComposition.Topics.Lean_4_4_30__AppendOnly
+deprecated_alias AppendOnly.M2 := CircleOp.TwoByTwoMatrix since "2026-12-26"
+deprecated_alias AppendOnly.M2.mk := CircleOp.TwoByTwoMatrix.mk since "2026-12-26"
+deprecated_alias AppendOnly.M2.a := CircleOp.TwoByTwoMatrix.topLeft since "2026-12-26"
+deprecated_alias AppendOnly.M2.b := CircleOp.TwoByTwoMatrix.topRight since "2026-12-26"
+deprecated_alias AppendOnly.M2.c := CircleOp.TwoByTwoMatrix.bottomLeft since "2026-12-26"
+deprecated_alias AppendOnly.M2.d := CircleOp.TwoByTwoMatrix.bottomRight since "2026-12-26"
+deprecated_alias AppendOnly.M2.mul := CircleOp.TwoByTwoMatrix.mul since "2026-12-26"
+deprecated_alias AppendOnly.M2.one := CircleOp.TwoByTwoMatrix.one since "2026-12-26"
+deprecated_alias AppendOnly.M2.det := CircleOp.TwoByTwoMatrix.determinant since "2026-12-26"
+deprecated_alias AppendOnly.M2.det_mul := CircleOp.TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants since "2026-12-26"
+deprecated_alias AppendOnly.det_stepMat := AppendOnly.determinant_stepMat since "2026-12-26"
+deprecated_alias AppendOnly.det_steps := AppendOnly.determinant_steps since "2026-12-26"
+
+/-! ## The 1.0 rename -/
 
 -- CausalComposition.Topics.Biology.Lean_8_2_3__CellBiology
 deprecated_alias CellBiology.ci_is_wAdd := CellBiology.ci_is_circK
