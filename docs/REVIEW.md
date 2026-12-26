@@ -89,10 +89,14 @@ work. Read for what CI can't see.
 9. **Checks test the claim.** A check could fail if the claim were wrong, and compares with something other than itself.
 10. **Tests came along.** If a definition or a tool changed, a test changed with it, and its expected value was worked out by
     hand ([TESTS.md](TESTS.md)).
-11. **The page reads for an outside contributor** ([DECISIONS.md](DECISIONS.md)): no quotes, session notes or counts that
+11. **A shared piece does a real job on both sides.** For a new or changed row of [shared-pieces.tsv](shared-pieces.tsv), the build has
+    checked that each named result rests on the piece ([BOTH-SIDES.md](BOTH-SIDES.md)). Judge what it can't: the result would say less
+    without the piece, and it is about the side it is listed under, not a quantum result under a relativity label or the other way
+    round. A file listed as one side only, or as a link, really is that. A name added to `one_sided_known.txt` is a must-fix.
+12. **The page reads for an outside contributor** ([DECISIONS.md](DECISIONS.md)): no quotes, session notes or counts that
     go stale; links and pictures match the text.
-12. **`VERSION` is unchanged,** unless the maintainer is making a release.
-13. **The rules guard themselves.** A change to `.github/workflows/`, to a check or its list of exceptions, or to this page
+13. **`VERSION` is unchanged,** unless the maintainer is making a release.
+14. **The rules guard themselves.** A change to `.github/workflows/`, to a check or its list of exceptions, or to this page
     says so in the pull request, and doesn't loosen a check or touch the `Fable review` mark unannounced.
 
 ## How a finding is written
