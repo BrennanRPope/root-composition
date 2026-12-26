@@ -38,7 +38,6 @@ class MadeUpGitHub:
     def checks(self, commit): return self.all_checks[commit]
     def mark(self, commit): return self.marks[commit]
     def reviews(self, number): return self.all_reviews.get(number, [review(number)])
-    def fetch(self, number, main): pass
     def start(self, workflow): self.started.append(workflow)
 
     def merge(self, number, commit):
@@ -52,7 +51,13 @@ class AutoMerge(unittest.TestCase):
     def go(self, github, reasons=None, dry_run=False):
         """Run it once. reasons: {commit: what the maintainer's list says}. Returns everything it said."""
         said = []
-        with mock.patch.object(auto_merge.maintainer_call, "reasons", lambda base, head: (reasons or {}).get(head, [])):
+        def listed(base, head):
+            found = (reasons or {}).get(head, [])
+            if isinstance(found, Exception):
+                raise found
+            return found
+
+        with mock.patch.object(auto_merge, "bring", lambda number, main: None), mock.patch.object(auto_merge.maintainer_call, "reasons", listed):
             self.took = auto_merge.run(github, dry_run, said.append)
         return "\n".join(said)
 
@@ -109,12 +114,35 @@ class AutoMerge(unittest.TestCase):
         body = APPROVE + "Maintainer's call: a warning now fails the build\r\n\nThe rest holds."
         self.stays(MadeUpGitHub(pull(1), reviews={1: [review(1, body)]}), "a warning now fails the build")
 
-    def test_only_the_latest_review_of_this_commit_by_the_owner_counts(self):
-        call = APPROVE + "Maintainer's call: something\n"
-        github = MadeUpGitHub(pull(1), reviews={1: [review(1, call), review(1, call, commit="older"), review(1),
-                                                     review(1, call, who="NONE"), review(1, "Maintainer's call: a comment")]})
+    def test_that_line_is_seen_however_it_is_written(self):
+        for line in ("- Maintainer's call: x", "**Maintainer's call:** x", "> maintainer’s call: x", "  1. MAINTAINER'S CALL - x"):
+            with self.subTest(line):
+                self.stays(MadeUpGitHub(pull(1), reviews={1: [review(1, APPROVE + line)]}), "to the maintainer: x")
+        self.stays(MadeUpGitHub(pull(1), reviews={1: [review(1, APPROVE + "Maintainer's call:")]}), "no reason given")
+
+    def test_words_inside_a_sentence_are_not_that_line(self):
+        body = APPROVE + "Nothing here is the maintainer's call: it is a rename.\nMaintainers called it done."
+        github = MadeUpGitHub(pull(1), reviews={1: [review(1, body)]})
         self.go(github)
         self.assertEqual(github.merged, [(1, "commit1")])
+
+    def test_a_later_review_does_not_drop_it(self):
+        self.stays(MadeUpGitHub(pull(1), reviews={1: [review(1, APPROVE + "Maintainer's call: x"), review(1)]}), "to the maintainer: x")
+
+    def test_only_the_owners_reviews_of_this_commit_count(self):
+        call = APPROVE + "Maintainer's call: something\n"
+        github = MadeUpGitHub(pull(1), reviews={1: [review(1, call, commit="older"), review(1), review(1, call, who="NONE"),
+                                                     review(1, "Maintainer's call: a comment")]})
+        self.go(github)
+        self.assertEqual(github.merged, [(1, "commit1")])
+
+    def test_one_that_cannot_be_read_waits_and_the_next_goes(self):
+        github = MadeUpGitHub(pull(1), pull(2))
+        self.assertIn("couldn't be read", self.go(github, reasons={"commit1": KeyError("id")}))
+        self.assertEqual(github.merged, [(2, "commit2")])
+
+    def test_more_reviews_than_one_page_holds_wait(self):
+        self.stays(MadeUpGitHub(pull(1), reviews={1: [review(1)] * 100}), "more reviews than one page holds")
 
     def test_a_refused_merge_does_not_stop_the_next(self):
         github = MadeUpGitHub(pull(1), pull(2), refuses=(1,))
@@ -122,10 +150,52 @@ class AutoMerge(unittest.TestCase):
         self.assertEqual(github.merged, [(2, "commit2")])
 
     def test_the_required_checks_are_the_ones_ci_runs(self):
-        with open(os.path.join(auto_merge.maintainer_call.ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as f:
-            ci = f.read()
+        said = ""
+        for workflow in ("ci.yml", "mathlib-build.yml"):       # ci.yml calls the second, so its check has both names
+            with open(os.path.join(auto_merge.maintainer_call.ROOT, ".github", "workflows", workflow), encoding="utf-8") as f:
+                said += f.read()
         for name in auto_merge.REQUIRED:
-            self.assertIn("name: " + name.split(" / ")[0] + "\n", ci)
+            for part in name.split(" / "):
+                self.assertIn("name: " + part + "\n", said)
+
+
+class AskingGitHub(unittest.TestCase):
+    """What is asked of the real GitHub, and how its answers are read. gh itself is never run."""
+
+    def ask(self, answer):
+        github, self.asked = auto_merge.GitHub("o/r"), []
+
+        def api(path, *args):
+            self.asked.append((path, *args))
+            return answer
+        github.api = api
+        return github
+
+    def test_only_checks_by_github_actions_count_and_the_latest_wins(self):
+        def one(number, name, ended, app="github-actions"):
+            return dict(id=number, name=name, conclusion=ended, app=dict(slug=app))
+        github = self.ask(dict(check_runs=[one(9, "a", "failure"), one(3, "a", "success"), one(4, "b", None), one(5, "c", "success", "other-app")]))
+        self.assertEqual(github.checks("abc"), {"a": "failure", "b": None})
+
+    def test_only_the_mark_of_that_name_counts(self):
+        other = dict(context="Something else", state="success")
+        self.assertEqual(self.ask(dict(statuses=[other, dict(context="Fable review", state="failure")])).mark("abc"), "failure")
+        self.assertIsNone(self.ask(dict(statuses=[other])).mark("abc"))
+
+    def test_a_merge_names_the_commit_that_was_read(self):
+        self.assertEqual(self.ask(dict(sha="new")).merge(7, "abc"), "new")
+        self.assertEqual(self.asked, [("pulls/7/merge", "-X", "PUT", "-f", "merge_method=merge", "-f", "sha=abc")])
+
+    def test_only_pull_requests_into_main_and_workflows_on_main(self):
+        self.ask([]).open_pull_requests()
+        self.assertIn("base=main", self.asked[0][0])
+        self.ask(None).start("ci.yml")
+        self.assertEqual(self.asked, [("actions/workflows/ci.yml/dispatches", "-X", "POST", "-f", "ref=main")])
+
+    def test_an_error_from_gh_is_raised(self):
+        with mock.patch.object(auto_merge.subprocess, "run", return_value=mock.Mock(returncode=1, stdout="", stderr="no")):
+            with self.assertRaises(RuntimeError):
+                auto_merge.GitHub("o/r").main_commit()
 
 
 if __name__ == "__main__":

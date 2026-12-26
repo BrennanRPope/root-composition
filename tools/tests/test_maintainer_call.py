@@ -4,10 +4,15 @@ Each test makes a small repo with two commits and asks the tool about the change
 
     python3 -m unittest discover -s tools/tests
 """
+import ast
 import os
 import subprocess
+import sys
 
-from small_repo import SmallRepo
+from small_repo import REAL_TOOLS, SmallRepo
+
+sys.path.insert(0, REAL_TOOLS)
+import maintainer_call
 
 LEAN = "lean-library/FusedAlgebra/Lean_0_1__Base.lean"
 OTHER = "lean-library/FusedAlgebra/Lean_0_2__Other.lean"
@@ -24,7 +29,9 @@ class MaintainerCall(SmallRepo):
         "docs/AXIOMS.md": "Axiom 1. Lean: `one`, `Circle.one`, `one_more`.\n",
         "docs/claims.csv": "\ufeffid,claim\nC1,\"first, with a comma\"\nC2,second\n",
         "docs/TREE.tsv": "code\tstatus\n0.1\tS\n0.2\tO\n",
-        RENAMES: HEADER,
+        "docs/supporting-claims.tsv": "id\tname\nK1\tone\nK2\ttwo\n",
+        "docs/proof-index.tsv": "id\tstatement\nP1\tan \"open quote\nP2\ttwo\n",
+        RENAMES: HEADER + "math\tCircle.zero\tCircle.two\tDec 1, 2026\tan older rename\n",
         "docs/REVIEW.md": "How a change reaches main.\n",
         "VERSION": "1.0.0\n",
         "README.md": "A repo.\n",
@@ -84,6 +91,19 @@ class MaintainerCall(SmallRepo):
         self.edit(OTHER, "theorem four", "-- theorem four")
         self.assertIn("Lean facts (four)", self.says())
 
+    def test_a_fact_inside_a_block_comment_waits(self):
+        self.edit(OTHER, "theorem four : 4 = 4 := rfl\n", "/- out for now:\ntheorem four : 4 = 4 := rfl\n-/\n")
+        self.assertIn("Lean facts (four)", self.says())
+
+    def test_one_moved_fact_answers_for_one(self):
+        self.write("topics/0__trunk/Four.lean", "theorem four : 4 = 4 := rfl\n")
+        self.commit()
+        self.git("branch", "-f", "before")
+        self.write(OTHER, "")
+        self.write("topics/0__trunk/Four.lean", "")
+        self.write("topics/0__trunk/New.lean", "theorem four : 4 = 4 := rfl\n")
+        self.assertIn("Lean facts (four)", self.says())
+
     def test_a_moved_fact_is_not_lost(self):
         self.write(OTHER, "")
         self.write("topics/0__trunk/Four.lean", "theorem four : 4 = 4 := rfl\n")
@@ -108,6 +128,33 @@ class MaintainerCall(SmallRepo):
         self.write(RENAMES, HEADER + "math\tCircle.two\tCircle.one\tDec 26, 2026\tone\n")
         self.assertIn("Lean facts (Circle.two)", self.says())
 
+    def test_two_facts_folded_into_one_is_a_loss(self):
+        self.write(LEAN, "namespace Circle\ntheorem both : 1 = 1 ∧ 2 = 2 := ⟨rfl, rfl⟩\ndef three := 3\nend Circle\n")
+        self.write(RENAMES, HEADER + "".join(f"math\tCircle.{n}\tCircle.both\tDec 26, 2026\tboth\n" for n in ("one", "two")))
+        self.assertIn("Lean facts (Circle.two)", self.says())
+
+    def test_an_older_row_excuses_nothing(self):
+        self.edit(LEAN, "theorem two", "theorem zero")
+        self.commit()
+        self.git("branch", "-f", "before")
+        self.edit(LEAN, "theorem zero", "theorem two")
+        self.assertIn("Lean facts (Circle.zero)", self.says())
+
+    def test_a_row_for_what_was_never_a_fact_excuses_nothing(self):
+        self.edit(LEAN, "def three", "def always := 1\ndef three")
+        self.write("docs/AXIOMS.md", "Axiom 1. Lean: `always`, `Circle.one`, `one_more`.\n")
+        self.write(RENAMES, HEADER + "math\tone\talways\tDec 26, 2026\tnot a fact\n")
+        self.assertIn("what the axioms' page says", self.says())
+
+    def test_a_renamed_word_in_an_axiom_s_own_sentence_waits(self):
+        self.write("docs/AXIOMS.md", "There is one zero. Lean: `one`.\n")
+        self.commit()
+        self.git("branch", "-f", "before")
+        self.edit(LEAN, "theorem one", "theorem another")
+        self.write("docs/AXIOMS.md", "There is another zero. Lean: `another`.\n")
+        self.write(RENAMES, HEADER + "math\tCircle.one\tCircle.another\tDec 26, 2026\tone\n")
+        self.assertIn("what the axioms' page says", self.says())
+
     def test_a_reworded_axiom_beside_a_rename_waits(self):
         self.edit(LEAN, "theorem one", "theorem one_equal_one")
         self.write("docs/AXIOMS.md", "Axiom 1, reworded. Lean: `one_equal_one`, `Circle.one_equal_one`, `one_more`.\n")
@@ -126,10 +173,39 @@ class MaintainerCall(SmallRepo):
         self.edit("docs/claims.csv", 'C1,"first, with a comma"\n', "")
         self.assertIn("(C1)", self.says())
 
+    def test_every_table_counts(self):
+        self.edit("docs/supporting-claims.tsv", "K2\ttwo\n", "")
+        self.edit("docs/proof-index.tsv", "P2\ttwo\n", "")
+        said = self.says()
+        self.assertIn("a supporting claim out of docs/supporting-claims.tsv (K2)", said)
+        self.assertIn("a proof out of docs/proof-index.tsv (P2)", said)
+
+    def test_a_moved_version_waits(self):
+        self.git("mv", "VERSION", "OLD-VERSION")
+        self.assertIn("changes VERSION", self.says())
+
+    def test_everything_the_merge_script_runs_is_on_the_path(self):
+        seen, todo = set(), ["auto_merge"]
+        while todo:
+            name = todo.pop()
+            path = os.path.join(REAL_TOOLS, name + ".py")
+            if name in seen or not os.path.exists(path):
+                continue
+            seen.add(name)
+            with open(path, encoding="utf-8") as f:
+                for node in ast.parse(f.read()).body:       # what is imported as the file loads
+                    if isinstance(node, ast.Import):
+                        todo += [a.name for a in node.names]
+                    elif isinstance(node, ast.ImportFrom):
+                        todo.append(node.module)
+        self.assertEqual(seen, {"auto_merge", "maintainer_call", "names", "lean_packages"})
+        for name in seen:
+            self.assertIn(f"tools/{name}.py", maintainer_call.MERGE_PATH)
+
     def test_the_path_to_main_waits(self):
-        for path in ("docs/REVIEW.md", ".github/workflows/new.yml", "tools/maintainer_call.py", "tools/auto_merge.py"):
+        for path in [p for p in maintainer_call.MERGE_PATH if not p.endswith("/")] + [".github/workflows/new.yml"]:
             with self.subTest(path):
-                self.git("checkout", "-q", "-B", "main", "before")
+                self.git("checkout", "-q", "-f", "-B", "main", "before")
                 before = self.read(path) if self.exists(path) else ""
                 self.write(path, before + "# more\n")
                 self.assertIn(f"reviewed or merged ({path})", self.says())

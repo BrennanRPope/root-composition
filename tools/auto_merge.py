@@ -24,7 +24,8 @@ MARK = "Fable review"
 REQUIRED = ("Lean libraries (core Lean, no mathlib)", "Framework checks (tools/checks_framework.txt)",
             "Mathlib version (lean-library-mathlib) / Mathlib library and proof complexity")
 ON_MAIN = ("ci.yml", "reality-check.yml")       # what a push to main starts, apart from a release, which only the maintainer makes
-CALL = re.compile(r"^Maintainer's call:\s*(\S.*)$", re.M)
+# Read loosely, in a list, a quote or bold and with any apostrophe, because a line that isn't seen lets the change in.
+CALL = re.compile(r"^[\W\d_]*maintainer\W?s call\b[^\w\n]*(.*?)\s*$", re.M | re.I)
 
 
 class GitHub:
@@ -57,16 +58,17 @@ class GitHub:
     def reviews(self, number):
         return self.api(f"pulls/{number}/reviews?per_page=100")
 
-    def fetch(self, number, main):
-        """Get a pull request's commits. The diff brings the files' text in one go where the clone left it out."""
-        maintainer_call.git("fetch", "--quiet", "--no-tags", "origin", main, f"refs/pull/{number}/head:refs/pull/{number}")
-        maintainer_call.git("diff", "--shortstat", f"{main}...refs/pull/{number}", "--", "*.lean", "*.csv", "*.tsv", maintainer_call.AXIOMS)
-
     def merge(self, number, commit):
         return self.api(f"pulls/{number}/merge", "-X", "PUT", "-f", "merge_method=merge", "-f", f"sha={commit}")["sha"]
 
     def start(self, workflow):
         self.api(f"actions/workflows/{workflow}/dispatches", "-X", "POST", "-f", "ref=main")
+
+
+def bring(number, main):
+    """Get a pull request's commits into this clone. The diff makes git ask for all the text it lacks at once, not file by file."""
+    maintainer_call.git("fetch", "--quiet", "--no-tags", "origin", main, f"+refs/pull/{number}/head:refs/pull/{number}")
+    maintainer_call.git("diff", "--shortstat", f"{main}...refs/pull/{number}", "--", "*.lean", "*.csv", "*.tsv", maintainer_call.AXIOMS)
 
 
 def not_passed(checks):
@@ -76,10 +78,9 @@ def not_passed(checks):
 
 
 def named_by_review(reviews, commit):
-    """What the maintainer's account's latest Fable review of this commit leaves to the maintainer."""
-    read = [r for r in reviews if r["commit_id"] == commit and r["author_association"] == "OWNER"
-            and (r["body"] or "").startswith("Fable review:")]
-    return CALL.findall(read[-1]["body"].replace("\r", "")) if read else []
+    """What any Fable review of this commit from the maintainer's account leaves to the maintainer."""
+    return [why or "no reason given" for r in reviews if r["commit_id"] == commit and r["author_association"] == "OWNER"
+            and (r["body"] or "").startswith("Fable review:") for why in CALL.findall(r["body"])]
 
 
 def why_not(github, pr, main):
@@ -93,9 +94,12 @@ def why_not(github, pr, main):
         return ["Fable asked for changes" if mark == "failure" else "Fable hasn't read its latest commit"]
     if left := not_passed(github.checks(commit)):
         return left
-    github.fetch(pr["number"], main)
+    reviews = github.reviews(pr["number"])
+    if len(reviews) >= 100:
+        return ["it has more reviews than one page holds, so the maintainer decides"]
+    bring(pr["number"], main)
     return (["the maintainer decides: " + why for why in maintainer_call.reasons(main, commit)]
-            + ["the review leaves this to the maintainer: " + why for why in named_by_review(github.reviews(pr["number"]), commit)])
+            + ["the review leaves this to the maintainer: " + why for why in named_by_review(reviews, commit)])
 
 
 def run(github, dry_run=False, say=print):
@@ -110,7 +114,11 @@ def run(github, dry_run=False, say=print):
         return None
     for pr in github.open_pull_requests():
         title = f"#{pr['number']} {pr['title']}"
-        if why := why_not(github, pr, main):
+        try:
+            why = why_not(github, pr, main)
+        except Exception as e:      # one that can't be read waits, and doesn't hold up the others
+            why = [f"it couldn't be read, so it waits: {type(e).__name__}: {e}"]
+        if why:
             say(f"{title}\n" + "\n".join("  - " + w for w in why))
             continue
         if dry_run:

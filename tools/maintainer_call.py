@@ -5,9 +5,10 @@ It reads the change between a base and a head commit and runs nothing from it. A
     reworded, or what one rests on);
   - changes VERSION;
   - loses a result: a Lean fact, a claim, a proof-index row or a page. A fact that got a new name in docs/naming/renames.tsv
-    isn't lost. One whose repeat stays is, since which proof to keep is a choice;
+    isn't lost, if the row is true. One whose repeat stays is, since which proof to keep is a choice;
   - touches how changes are reviewed or merged.
-It can't see a weaker statement under a kept name, or a decision that is only in words. The review reads for those.
+It goes by names: a weaker statement under a kept name, a fact made private, or a claim's row that says something else gets
+past it, and so does a decision that is only in words. The review reads for those.
 
     python3 tools/maintainer_call.py                          # this branch against origin/main
     python3 tools/maintainer_call.py --base A --head B
@@ -25,8 +26,9 @@ import names
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AXIOMS = "docs/AXIOMS.md"
 # The path to main. .github/ holds every workflow, the ones that run the checks included.
+# names.py and lean_packages.py are here because this script reads the facts through them.
 MERGE_PATH = (".github/", "docs/REVIEW.md", "docs/GOVERNANCE.md", "tools/auto_merge.py", "tools/maintainer_call.py",
-              "tools/tests/test_auto_merge.py", "tools/tests/test_maintainer_call.py")
+              "tools/names.py", "tools/lean_packages.py", "tools/tests/test_auto_merge.py", "tools/tests/test_maintainer_call.py", "tools/tests/small_repo.py")
 # Tables whose ids are permanent: (file, column, separator, what a row is).
 TABLES = (("docs/claims.csv", "id", ",", "claim"), ("docs/supporting-claims.tsv", "id", "\t", "supporting claim"),
           ("docs/proof-index.tsv", "id", "\t", "proof"), ("docs/TREE.tsv", "code", "\t", "page"))
@@ -62,32 +64,47 @@ def facts_at(ref, paths):
     return found
 
 
-def new_renames(base, head):
-    """{(package, old full name): new full name} for the rows this change adds to the table of renames."""
-    there = {tuple(r.values()) for r in rows_at(base, RENAMES, "\t")}
-    return {(r["package"], r["old"]): r["new"] for r in rows_at(head, RENAMES, "\t") if tuple(r.values()) not in there}
+def renamed_facts(base, head, lost, gained):
+    """{(side, old name): new name} for the rows this change adds to the table of renames, where a row is true: the old name
+    was a fact and is gone, and the new one is a new fact. One new fact answers for one lost fact."""
+    there = [tuple(r.values()) for r in rows_at(base, RENAMES, "\t")]
+    lost, gained, renamed = Counter(lost), Counter(gained), {}
+    for r in rows_at(head, RENAMES, "\t"):
+        old, new = (r["package"], r["old"]), (r["package"], r["new"])
+        if tuple(r.values()) not in there and old not in renamed and lost[old] and gained[new]:
+            renamed[old] = r["new"]
+            gained[new] -= 1
+    return renamed
+
+
+def lost_for_good(lost, gained, renamed):
+    """The facts that are neither renamed nor in another file now, under the same name."""
+    lost, gained = Counter(lost), Counter(gained)
+    for (side, old), new in renamed.items():
+        lost[side, old] -= 1
+        gained[side, new] -= 1
+    elsewhere = Counter()
+    for (_, name), times in gained.items():
+        elsewhere[name] += times
+    out = []
+    for _, name in sorted(lost.elements()):
+        if elsewhere[name] > 0:
+            elsewhere[name] -= 1
+        else:
+            out.append(name)
+    return out
 
 
 def rewords_axioms(base, head, renamed):
-    """Whether the axioms' page says something else, beyond the new names of renamed facts."""
+    """Whether the axioms' page says something else, beyond the new names of renamed facts where it quotes them as code."""
     text = text_at(base, AXIOMS)
     for (_, old), new in renamed.items():
         for was, now in ((old, new), (old.split(".")[-1], new.split(".")[-1])):
-            text = re.sub(rf"(?<![\w'.]){re.escape(was)}(?![\w'])", now, text)
+            text = re.sub(r"`[^`\n]*`", lambda code: re.sub(rf"(?<![\w'.]){re.escape(was)}(?![\w'])", now, code.group()), text)
     return text != text_at(head, AXIOMS)
 
 
-def lost_facts(base, head, paths, renamed):
-    """The facts the change takes away: not moved to another file, and not renamed with a row in the table of renames."""
-    lean = [p for p in paths if p.endswith(".lean")]
-    before, after = facts_at(base, lean), facts_at(head, lean)
-    gained = after - before
-    arrived = {name for _, name in gained}
-    return sorted(name for side, name in before - after
-                  if name not in arrived and (side, renamed.get((side, name))) not in gained)
-
-
-def some(items):
+def first_three(items):
     """The first three, and how many more."""
     return ", ".join(items[:3]) + (f" and {len(items) - 3} more" if len(items) > 3 else "")
 
@@ -96,21 +113,24 @@ def reasons(base, head):
     """Why the change from base to head waits for the maintainer, one line each. An empty list: it doesn't."""
     base = git("merge-base", base, head).strip()
     paths = git("diff", "--name-only", "--no-renames", "-z", base, head).split("\0")[:-1]
-    renamed = new_renames(base, head)
+    lean = [p for p in paths if p.endswith(".lean")]
+    before, after = facts_at(base, lean), facts_at(head, lean)
+    lost, gained = before - after, after - before
+    renamed = renamed_facts(base, head, lost, gained)
     out = []
     if AXIOMS in paths and rewords_axioms(base, head, renamed):
         out.append(f"it changes what the axioms' page says ({AXIOMS})")
     if "VERSION" in paths:
         out.append("it changes VERSION")
-    if lost := lost_facts(base, head, paths, renamed):
-        out.append(f"it takes away Lean facts ({some(lost)})")
+    if gone := lost_for_good(lost, gained, renamed):
+        out.append(f"it takes away Lean facts ({first_three(gone)})")
     for path, column, separator, what in TABLES:
         if path in paths:
             left = {r[column] for r in rows_at(head, path, separator)}
             if gone := [r[column] for r in rows_at(base, path, separator) if r[column] not in left]:
-                out.append(f"it takes a {what} out of {path} ({some(gone)})")
+                out.append(f"it takes a {what} out of {path} ({first_three(gone)})")
     if touched := [p for p in paths if p.startswith(MERGE_PATH)]:
-        out.append(f"it changes how changes are reviewed or merged ({some(touched)})")
+        out.append(f"it changes how changes are reviewed or merged ({first_three(touched)})")
     return out
 
 
