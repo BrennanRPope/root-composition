@@ -213,8 +213,14 @@ class MaintainerCall(SmallRepo):
 
     def test_a_repeat_that_the_review_confirms_goes(self):
         self.drop_two()
-        for line in (self.line(), "- " + self.line(), self.line() + "  \r", "```\nsome code\n```\n" + self.line()):
-            self.assertEqual(self.reviewed("What holds up.", line, "The rest."), NOTHING)
+        for lines in ((self.line(),), ("", "- " + self.line() + "  \r", "The rest."), (self.line("other"), "", self.line(), "The rest.")):
+            self.assertEqual(self.reviewed(*lines), NOTHING)
+
+    def test_the_line_counts_only_at_the_top(self):
+        self.drop_two()
+        for above in ("What holds up.", "Not confirmed:", "```", "<!--", "<pre>", "> A quotation"):
+            with self.subTest(above):
+                self.assertIn("doesn't confirm (Circle.two)", self.reviewed(above, self.line()))
 
     def test_a_repeat_that_the_review_does_not_confirm_waits(self):
         self.drop_two()
@@ -226,7 +232,6 @@ class MaintainerCall(SmallRepo):
         self.drop_two()
         for line in (self.line(stays="Circle.one", stays_in=LEAN), self.line(dropped="two"), self.line(file=OTHER), self.line(stays_in=LEAN),
                      self.line().replace(", assumptions included", ""), self.line() + " Nearly.", "Not so: " + self.line(), "> " + self.line(), "    " + self.line(),
-                     f"```\n{self.line()}\n```", f"````\n```\n{self.line()}\n````", f"~~~\n{self.line()}", f"<!--\n{self.line()}\n-->",
                      self.line().replace(" is covered", "\nis covered"), "All\x0b" + self.line(), "All\u2028" + self.line(),
                      self.line().replace("is covered", "isn't covered"), self.line().lower()):
             with self.subTest(line):
@@ -280,8 +285,9 @@ class MaintainerCall(SmallRepo):
         self.git("checkout", "-q", "main")
 
     def test_a_fact_that_main_reworded_meanwhile_does_not_stay(self):
-        for text in ("theorem four (h : 0 = 0) : 4 = 4 := rfl\n", "variable (h : 0 = 0)\ntheorem four : 4 = 4 := rfl\n",
-                     "private theorem four : 4 = 4 := rfl\n"):
+        # A new line above the fact can change what it says too, so any change of its file on main holds the change open.
+        for text in ("theorem four (h : 0 = 0) : 4 = 4 := rfl\n", "variable (h : 0 = 0)\ninclude h\ntheorem four : 4 = 4 := rfl\n",
+                     "private theorem four : 4 = 4 := rfl\n", "theorem four : 4 = 4 := by decide\n"):
             with self.subTest(text):
                 self.git("checkout", "-q", "-f", "-B", "main", "before")
                 self.git("branch", "-f", "start")
@@ -290,9 +296,14 @@ class MaintainerCall(SmallRepo):
                 self.assertIn("Lean facts (Circle.two)", self.reviewed(self.line()))
                 self.git("branch", "-f", "before", "start")
 
-    def test_a_new_proof_on_main_changes_nothing(self):
+    def test_other_changes_on_main_change_nothing(self):
         self.drop_two()
-        self.meanwhile(OTHER, "theorem  four :\n    4 = 4 := by decide\n")
+        self.meanwhile("lean-library/FusedAlgebra/Lean_0_3__New.lean", "theorem five : 5 = 5 := rfl\n")
+        self.assertEqual(self.reviewed(self.line()), NOTHING)
+
+    def test_a_kept_fact_that_the_change_moves_within_its_file_still_stays(self):
+        self.drop_two()
+        self.write(OTHER, "theorem five : 5 = 5 := rfl\n\ntheorem four : 4 = 4 := by decide\n")
         self.assertEqual(self.reviewed(self.line()), NOTHING)
 
     def test_a_fact_that_both_sides_added_did_not_stay(self):
@@ -303,11 +314,16 @@ class MaintainerCall(SmallRepo):
         self.assertIn("Lean facts (Circle.two)", self.reviewed(self.line(stays="five")))
 
     def test_a_private_fact_does_not_stay(self):
-        self.write(OTHER, "@[simp]\nprivate theorem four : 4 = 4 := rfl\n")
-        self.commit()
-        self.git("branch", "-f", "before")
-        self.drop_two()
-        self.assertIn("Lean facts (Circle.two)", self.reviewed(self.line()))
+        for mark in ("private ", "@[simp]\nprivate ", "@[four]\nprivate "):
+            with self.subTest(mark):
+                self.git("checkout", "-q", "-f", "main")
+                self.write(LEAN, self.FILES[LEAN])
+                self.write(REPEATS, DROPS)
+                self.write(OTHER, mark + "theorem four : 4 = 4 := rfl\n")
+                self.commit()
+                self.git("branch", "-f", "before")
+                self.drop_two()
+                self.assertIn("Lean facts (Circle.two)", self.reviewed(self.line()))
 
     def test_where_the_fact_that_stays_may_be(self):
         physics, ported, topic = "lean-causal-composition/CausalComposition/P.lean", "lean-library-mathlib/FusedAlgebra/M.lean", "topics/0__trunk/T.lean"
@@ -316,7 +332,7 @@ class MaintainerCall(SmallRepo):
             self.write(path, "theorem four : 4 = 4 := rfl\ntheorem two : 2 = 2 := rfl\n")
         self.commit()
         self.git("branch", "-f", "before")
-        for file, stays_in, goes in ((physics, OTHER, True), (topic, OTHER, True), (topic, physics, True), (ported, OTHER, True),
+        for file, stays_in, goes in ((physics, OTHER, True), (topic, OTHER, True), (topic, physics, True), (ported, ported, True), (ported, OTHER, False),
                                      (LEAN, physics, False), (LEAN, ported, False), (LEAN, topic, False), (LEAN, beside, False),
                                      (topic, ported, False), (topic, topic, False)):
             with self.subTest(file=file, stays_in=stays_in):
@@ -411,6 +427,7 @@ class MaintainerCall(SmallRepo):
                           (("P1", "K1", "both", LEAN, "two"), stays),                 # a proof on a page goes with it
                           (("P1", "K2", "lean", LEAN, "two"), stays),                 # no row is left for its claim
                           (("P1", "K1", "lean", LEAN, "two"), ("P2", "K1", "lean", OTHER, "five")),
+                          (("P1", "K1", "lean", LEAN, "two"), ("P2", "K1", "lean", OTHER + ".old", "four")),
                           (("P1", "K1", "lean", LEAN, "two"), ("P2", "K1", "lean", LEAN, "four"))):
             with self.subTest(row=row, left=left):
                 self.assertIn("a proof out of docs/proof-index.tsv (P1)", self.index_row_goes(row, left))

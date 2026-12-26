@@ -42,7 +42,7 @@ REPEATS = "docs/naming/repeats.tsv"
 PROOFS = "docs/proof-index.tsv"
 # Where the fact that stays may be, for each side the dropped one can come from: a place that can be cited from there and that
 # holds the same bar. Not every topic file is built, and the Mathlib edition uses real numbers and choice.
-KEEPERS = {"math": ("math",), "physics": ("math", "physics"), "topics": ("math", "physics"), "mathlib": ("math", "physics", "mathlib")}
+KEEPERS = {"math": ("math",), "physics": ("math", "physics"), "topics": ("math", "physics"), "mathlib": ("mathlib",)}
 Repeat = namedtuple("Repeat", "dropped file stays stays_in")        # two facts by full name, each with its Lean file
 SENTENCE = "Repeat: `{0.dropped}` in `{0.file}` is covered by `{0.stays}` in `{0.stays_in}`, assumptions included."
 CONFIRMED = re.compile("(?:[-*] )?" + re.sub(r"\\\{0\\\.\w+\\\}", "([^`]+)", re.escape(SENTENCE)))
@@ -118,13 +118,12 @@ def lost_for_good(lost, gained, renamed):
     return out
 
 
-def statements_at(ref, path):
-    """{full name: what it says} for the facts in a Lean file that other files can cite. What it says is its statement and the
-    file's `variable` lines, which can hold a part of it."""
+def citable_at(ref, path):
+    """The full names of the facts in a Lean file that other files can cite: the private ones are left out."""
     text = names.plain(text_at(ref, path))
-    lines, given = text.split("\n"), re.findall(r"^[ \t]*variable\b[^\n]*(?:\n[ \t]+[^\n]*)*", text, re.M)
-    return {d["full"]: (" ".join(d["sig"].split()), *given) for d in names.read(text, side_of(path), path) if d["kind"] == "fact"
-            and not re.search(r"\bprivate\b", "\n".join(lines[d["line"] - 1:d["line"] + 9]).split(d["name"], 1)[0])}
+    lines = text.split("\n")
+    return {d["full"] for d in names.read(text, side_of(path), path) if d["kind"] == "fact"
+            and "private" not in re.split(r"\b(?:theorem|lemma)\s", "\n".join(lines[d["line"] - 1:d["line"] + 9]), maxsplit=1)[0].split()}
 
 
 def in_library(path):
@@ -136,8 +135,8 @@ def in_library(path):
 def repeats_named(main, base, head):
     """The repeats that this change takes out, from the rows it adds to docs/naming/repeats.tsv, where a row is true: the
     dropped fact was in its file and is gone from it, and the one that stays is in its own file, in a library that KEEPERS
-    allows, before and after. It is on main now too, with the statement it had when the branch began, since main may have
-    dropped or reworded it meanwhile and the review read the branch."""
+    allows, before and after. Main still has that file as it was when the branch began: it may have dropped or reworded the
+    fact meanwhile, and what a statement says can also hang on the lines above it."""
     older, found = rows_at(base, REPEATS, "\t"), []
     for r in rows_at(head, REPEATS, "\t"):
         if r in older:
@@ -148,17 +147,21 @@ def repeats_named(main, base, head):
             continue
         if not facts_at(base, [row.file])[side, row.dropped] or facts_at(head, [row.file])[side, row.dropped]:
             continue
-        said = statements_at(base, row.stays_in).get(row.stays)
-        if said and said == statements_at(main, row.stays_in).get(row.stays) and row.stays in statements_at(head, row.stays_in):
+        if text_at(base, row.stays_in) == text_at(main, row.stays_in) and all(row.stays in citable_at(ref, row.stays_in) for ref in (base, head)):
             found.append(row)
     return found
 
 
 def confirmed(review):
-    """The repeats that a review's text confirms, each in a line of its own that is exactly SENTENCE. What is in a code block or
-    in a comment, which GitHub doesn't show, doesn't count."""
-    shown = re.sub(r"^[ \t]*(`{3,}|~{3,}).*?(?:^[ \t]*\1|\Z)|<!--.*?(?:-->|\Z)", "", review, flags=re.M | re.S)
-    return {Repeat(*m.groups()) for line in shown.split("\n") if (m := CONFIRMED.fullmatch(line.rstrip(" \r")))}
+    """The repeats that a review's text confirms: the lines that are exactly SENTENCE, right under the two that open a review and
+    before anything else. Nothing above them can make them a quotation, code or a list of what is not confirmed."""
+    found = set()
+    for line in review.split("\n")[2:]:
+        if m := CONFIRMED.fullmatch(line.rstrip(" \r")):
+            found.add(Repeat(*m.groups()))
+        elif line.strip():
+            break
+    return found
 
 
 def went_with_repeats(row, repeats, main, base, head):
@@ -251,7 +254,7 @@ def main():
     else:
         print("Nothing here waits for the maintainer.")
     if unsaid := [r for r in repeats_named(a.base, git("merge-base", a.base, a.head).strip(), a.head) if r not in said]:
-        print("A review confirms a repeat, once both statements have been compared, with this line:")
+        print("A review confirms a repeat, once both statements have been compared, with this line right under its two opening ones:")
         for r in unsaid:
             print("  " + SENTENCE.format(r))
 

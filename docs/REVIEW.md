@@ -46,11 +46,12 @@ one of main's own checks is failing, nothing goes in: rerun it, or fix it in a p
 A fact that is taken out because another one says the same or more doesn't hold a change back when both of these are there:
 
 1. **The change names the fact that stays,** in a new row of [repeats.tsv](naming/repeats.tsv): both full names with their
-   files, the date and what the fact says. The one that stays was there before the change, is still there after it, and is on
-   main with the same statement as when the branch began. It is a fact that other files can cite, in the mathematics library,
-   or in the physics library when the dropped one wasn't mathematics, or in the Mathlib edition when the dropped one was there.
+   files, the date and what the fact says. The one that stays was there before the change and is still there after it. Main
+   still has its file as it was when the branch began: if not, take main in, and the review looks again. It is a fact that
+   other files can cite, in the mathematics library, or in the physics library when the dropped one wasn't mathematics. For
+   one dropped from the Mathlib edition it is in that edition.
 2. **The review confirms it:** the latest review of the last commit approves, wasn't dismissed, and has one line for each
-   repeat, on its own and outside any code block, in exactly these words:
+   repeat, straight under its `Read by` line and before anything else, in exactly these words:
 
    ```
    Repeat: `Name.of.dropped` in `path/of/dropped.lean` is covered by `Name.of.kept` in `path/of/kept.lean`, assumptions included.
@@ -58,7 +59,6 @@ A fact that is taken out because another one says the same or more doesn't hold 
 
    It means that the reviewer has put the two statements side by side, and the one that stays says at least as much: the same
    conclusion or a stronger one, on the same numbers or wider ones, with no assumption that the dropped one didn't have.
-   The script can't tell a line that is meant from one that is quoted, so never write it for a repeat you don't confirm.
    `python3 tools/maintainer_call.py` prints the lines still to be written, and with `--review review.json` it says what waits
    once that review is posted.
 
@@ -92,8 +92,8 @@ Any Claude Code session with access to the repository can run one:
    `Fable review: approve` or `Fable review: changes asked`. The second is exactly `Read by` and the model identifier
    the reviewer's own session states, in lower case with nothing after it, such as `Read by claude-fable-5-2`. The mark
    is refused unless it names a Fable model. The words `Maintainer's call:` in `body`, with a reason after them, keep this
-   commit open for the maintainer, whatever a later review of it says, so write them only for that. A line that confirms a repeat goes in `body` too
-   ([what it says](#a-repeat-that-is-taken-out)); leave it out if the fact that stays says less in any way. GitHub refuses a comment on a line outside the diff, so a finding there
+   commit open for the maintainer, whatever a later review of it says, so write them only for that. A line that confirms a repeat goes straight under
+   those two ([what it says](#a-repeat-that-is-taken-out)); leave it out if the fact that stays says less in any way. GitHub refuses a comment on a line outside the diff, so a finding there
    goes in `body` with its `path:line`.
 3. Post it as it came: `gh api -X POST repos/OWNER/REPO/pulls/N/reviews --input review.json`.
 
