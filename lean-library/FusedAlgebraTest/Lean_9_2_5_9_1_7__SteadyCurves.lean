@@ -60,6 +60,10 @@ example : ¬ RoomToGrow [0, 1] (smallSteps (1 / 8)) 2 1 (1 / 8) 1 := fun h => ab
 example : ¬ RoomToGrow [0, 1] (smallSteps (1 / 4)) 2 1 (1 / 8) (3 / 2) :=
   fun h => absurd (h.steps 1 (by decide) 1) (by unfold Within; decide)
 
--- t² from 0 to 2 bends by 2h² over two stretches of h: it is steady with turning 2.
-example : squareCurve.Steady [false, true] :=
-  Curve.graphSteady _ _ _ (K := 2) (by decide) fun s h _ _ _ => by constructive_linarith
+/-- t² from 0 to 2 bends by 2h² over two stretches of h, so it is steady with any turning from 2 up, 3 for one. -/
+def squareSteady : squareCurve.Steady [false, true] :=
+  Curve.graphSteady _ _ _ (K := 3) (by decide) fun s h _ _ _ => by
+    have := Moves.Missing.sq_nonneg (h * h); constructive_linarith
+
+-- Its clock never goes slower than 1, over a stretch of any length up to 1.
+#guard (squareSteady.slowest, squareSteady.reachIn, squareSteady.turning) = (1, 1, 3)

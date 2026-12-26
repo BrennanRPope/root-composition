@@ -61,6 +61,8 @@ example : ¬ EveryFineEnough fun n => n = 3 := fun ⟨start, always⟩ =>
 -- which gives the last stop allowed.
 #guard [0, 1, 2, 3].map (firstPast (fun t => (t : Fraction) * t) 1) = [0, 1, 1, 1]
 #guard [0, 1, 2, 3].map (firstPast (fun t => (t : Fraction) * t) 2) = [0, 1, 2, 2]
+-- Totals 0, 10, 20, 30: 15 is reached at stop 2.
+#guard [0, 1, 2, 3].map (firstPast (fun t => 10 * (t : Fraction)) 15) = [0, 1, 2, 2]
 #guard [0, 4, 100].map (firstPast (fun t => (t : Fraction) * t) · 3) = [0, 2, 3]
 
 /-- A point that climbs at a steady rate from 0 to 5: how high it is at time t is the rate times t, and some more to begin with. -/
