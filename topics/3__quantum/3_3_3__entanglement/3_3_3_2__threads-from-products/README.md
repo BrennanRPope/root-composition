@@ -47,7 +47,7 @@ Nothing is fitted and no measurement is compared. The 2√2 here is a mathematic
 
 ## Assumptions
 
-- Axioms 6 and 7 as on docs/AXIOMS.md at Dec 2, 18:59. Axiom 7 is read as C82 reads it: two complex cells combine as a product, and sync (axiom 3) makes their two quarter turns one, so the pair's record is a vector in C² ⊗ C² (4.4.29.32).
+- Axioms 6 and 7 as on docs/AXIOMS.md at Dec 2, 2026, before axiom 4 was retired. Axiom 7 is read as C82 reads it: two complex cells combine as a product, and sync (axiom 3) makes their two quarter turns one, so the pair's record is a vector in C² ⊗ C² (4.4.29.32).
 - Cells are two-level (spin ½). A meeting is a joint turn that keeps the total chance 1 (a unitary); records are pure. Mixed records and three or more levels are not checked.
 - A reading keeps its entry (reading again gives the same answer). This is motivated by the append-only log (C25, a hypothesis) but is assumed here, not derived.
 - Chances follow the half-turn rule, C44's (1 + cos θ)/2, written as |⟨a|ψ⟩|².

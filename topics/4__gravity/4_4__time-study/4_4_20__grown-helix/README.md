@@ -395,7 +395,7 @@ the arrow added: append rows only at the top and see what changes.
 - **The operation's steps.** An element a on dial k acts as y = (1 + k·a)x + a, used away from the wall a = −1/k where it has an
   undo. The helix is read on the complex dial (complex a, real k); the polar view uses the slope m = 1 + k·a.
 - **Turning and climbing.** "Turn" is arg m and "climb" is ln|m|. Identifying the helix with this cylinder is a
-  modeling choice (his helix came from the time-study pages, where the winding was quantum phase; here it is the operation's own
+  modeling choice (the helix came from the time-study pages, where the winding was quantum phase; here it is the operation's own
   slope). The coil count is read from the turns summed without wrapping.
 - **Semigroups.** H3's claim covers half-plane rules on the cylinder, checked for 70 angles; the general statement (closed
   subsemigroups of a compact group are groups) is quoted, not proved here. H4 is exact on random Gaussian rationals.

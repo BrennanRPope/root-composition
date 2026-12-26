@@ -118,7 +118,7 @@ which has no bright solitons.
 *Figure 4. Left, the grain slows short waves. Right, the clock row slows big ones too (blue). A soliton needs the
 red curve.*
 
-**8. Sweeping k: it drops out.** The coordinator's plan asked for a sweep over the dial. Put the clocks as real elements
+**8. Sweeping k: it drops out.** The plan asked for a sweep over the dial. Put the clocks as real elements
 a on dial k and write both the link cost and the motion through the lift, u = ln(1 + k·a)/k (C02): the row in u is the
 straight spring exactly, whatever k is. I ran the row directly in a for k = −1, 0.5, 1 and 2 and read it back through
 the lift; it matches the k = 0 row to 3 × 10⁻¹⁰ (T8). This is the content of C03 (every nonzero dial is multiplication

@@ -6,7 +6,7 @@ Theorems: 26. GENERAL 22, SAME 2, EQUIV 1, MATHLIB 1. No WEAKER / DIFFERENT / MI
 - `theta2` changed from a match table to a double `Finset` sum with exponents `n * (n - 1) / 2` over ℕ. The exponents 0, 0, 1, 3 and the q = 0 values (0^0 = 1) match the original's r-table (1, 1, q, q³), so it is the same polynomial and `theta2_face`/`theta2_free_face` mean the same.
 - The "iff" lemmas need `NoZeroDivisors`, which ℤ has. `kdv_weight_below_one` now holds in any strictly ordered commutative ring.
 
-Route changes: `kdv_weight_nonneg` → mathlib `sq_nonneg` (his case-split proof is gone). `face_iff` now uses mathlib's `add_eq_zero_iff_of_nonneg`. `tau2_scaled` is proved from `mul_wAdd` (the original's note already called it `wAdd_scale`).
+Route changes: `kdv_weight_nonneg` → mathlib `sq_nonneg` (the library's case-split proof is gone). `face_iff` now uses mathlib's `add_eq_zero_iff_of_nonneg`. `tau2_scaled` is proved from `mul_wAdd` (the original's note already called it `wAdd_scale`).
 
 New port theorems with no original: 0.
 

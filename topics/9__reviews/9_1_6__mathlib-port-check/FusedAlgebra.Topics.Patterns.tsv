@@ -19,7 +19,7 @@ Patterns.multadd_den_one	Patterns.multAdd_den_one	SAME	high	Renamed only; identi
 Patterns.multadd_iter	Patterns.multAdd_iter	SAME	high	(iter 1 0 a (n+1)).2 = 1, identical. route: original used iter_lucas + multadd_den_one (Lucas route); port derives it from new iter_multAdd (step_is_law + mpow_succ).
 Patterns.golden_step	Patterns.golden_step	SAME	high	Identical.
 Patterns.ladder_is_step	Patterns.ladder_is_step	SAME	high	Identical; SimpleLaws.ladderStep unchanged in the port (2*p.1+p.2, p.1+p.2).
-Patterns.mirror_num	Patterns.mirror_num	SAME	high	Identical. route: original unfolded wAdd + grind; port cites library lemma MultAdd.wAdd_neg_neg (his own Basic lemma).
+Patterns.mirror_num	Patterns.mirror_num	SAME	high	Identical. route: original unfolded wAdd + grind; port cites library lemma MultAdd.wAdd_neg_neg (the library's own Basic lemma).
 Patterns.mirror_den	Patterns.mirror_den	SAME	high	Identical.
 Patterns.golden_walls	Patterns.golden_walls	SAME	high	w*w -> w^2; same iff.
 Patterns.lucas_fib_pair	Patterns.lucas_fib	DROPPED-OK	high	Conjuncts are lucas_fib n and lucas_fib (n+1), covered by the (generalised) lucas_fib.

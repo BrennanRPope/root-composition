@@ -295,7 +295,7 @@ For those words the slope is the same one-line rule with ζ(1) read the standard
 value to 25 digits on every such word up to weight 9.
 
 The task: extend the slope proof to words that start with 2, 1. The words ending
-in 3 or more were finished overnight under his 09:46Z go-ahead ("follow any thread you deem worthy").
+in 3 or more are finished too.
 `slope21_checks.py`: **11/11 pass**. `SlopeTwoOne.lean`: 11 theorems on the word patterns the induction uses. The
 analysis is not refereed, and only the word patterns are in Lean.
 

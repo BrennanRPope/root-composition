@@ -18,6 +18,9 @@ example : IsTotalRise (fun t => 5 * (t : Fraction)) height 4 := by unfold IsTota
 -- Only the steps count, not how far they lead in all: 3 a step, four times up or four times down.
 example : IsTotalRise (fun t => 3 * (t : Fraction)) (fun t => 100 + 3 * (t : Fraction)) 4 := by unfold IsTotalRise; decide
 example : IsTotalRise (fun t => 3 * (t : Fraction)) (fun t => 100 - 3 * (t : Fraction)) 4 := by unfold IsTotalRise; decide
+-- The height's own total rise, 3, 6, 10, 15, keeps every step, and a meter that falls keeps none.
+example : IsTotalRise (fun | 0 => 0 | 1 => 3 | 2 => 6 | 3 => 10 | _ => 15 : Nat → Fraction) height 4 := by unfold IsTotalRise; decide
+example : ¬ IsTotalRise (fun t => -(3 * (t : Fraction))) height 2 := by unfold IsTotalRise; decide
 -- Where the meter starts doesn't count, and over no steps any meter will do.
 example : IsTotalRise (fun t => 7 + 3 * (t : Fraction)) height 2 := by unfold IsTotalRise; decide
 example : IsTotalRise (fun t => -(t : Fraction)) height 0 := by unfold IsTotalRise; decide

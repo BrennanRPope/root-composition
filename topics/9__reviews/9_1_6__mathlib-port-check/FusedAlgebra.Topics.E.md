@@ -15,9 +15,9 @@ Numeric checks:
 All three went from `decide +kernel` to `norm_num`.
 
 Route changes:
-- `binomial`: his Pascal induction over `rsum` is replaced by mathlib's `add_pow`.
-- `wt_le`: it no longer goes through his `layer_fact_le`/`layer_mul_fact`; it uses `Nat.choose_le_pow_div`. His `layer_fact_le` (now `choose_mul_factorial_le_pow`) is itself proved from mathlib's descFactorial lemmas.
-- `s_bound`: uses mathlib's `factorial_mul_pow_le_factorial` in place of his `pow2_le_fact`.
-- Kept as his own proofs: `collisions`, `bernoulli`, `bernoulli_strict`, `stair_nat_lt`, `wt_ge`, `stair_lt_succ`, `s_le_stair`.
+- `binomial`: the library's Pascal induction over `rsum` is replaced by mathlib's `add_pow`.
+- `wt_le`: it no longer goes through the library's `layer_fact_le`/`layer_mul_fact`; it uses `Nat.choose_le_pow_div`. The library's `layer_fact_le` (now `choose_mul_factorial_le_pow`) is itself proved from mathlib's descFactorial lemmas.
+- `s_bound`: uses mathlib's `factorial_mul_pow_le_factorial` in place of the library's `pow2_le_fact`.
+- Kept as the library's own proofs: `collisions`, `bernoulli`, `bernoulli_strict`, `stair_nat_lt`, `wt_ge`, `stair_lt_succ`, `s_le_stair`.
 
 New port theorems with no original: 6 (`s_ten_u_ten`, which promotes an example, plus `tendsto_stair`, `tendsto_s`, `s_le_exp_one`, `exp_one_le_u`, `exp_one_bounds`).

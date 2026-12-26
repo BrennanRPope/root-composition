@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.28-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 3.3 (quantum)
 
-> **Retired patch (Dec 2, 2026).** The throat part of this page (and C77) rests on the exponential clock and rulers (C74), which the maintainer retired on Dec 2 at 04:28 after it missed GW250114's ringing ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79; [4.4.29.30](../4_4_29_30__ruler-check/README.md), C80). The bookkeeping of used information (C76) does not depend on it. The throat part is kept as a result about the patch.
+> **Retired patch (Dec 2, 2026).** The throat part of this page (and C77) rests on the exponential clock and rulers (C74), which the maintainer retired on Dec 2 after it missed GW250114's ringing ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79; [4.4.29.30](../4_4_29_30__ruler-check/README.md), C80). The bookkeeping of used information (C76) does not depend on it. The throat part is kept as a result about the patch.
 
 > **Questions (Dec 2, 2026).** Is negative energy erased information, like a low-pressure system in weather? A black hole erases a great deal of information, so there should be a flow that pays the energy back into the system, and it might be Hawking radiation: what is that payback? How does the information paradox fit the current model? And is there a point where no flow inward can cover the debt any more?
 

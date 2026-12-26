@@ -110,7 +110,7 @@ What's ours is only where things sit on the repo's own map. The one physics limi
 - Snyder's law is modelled on the spatial slice (a sphere with Beltrami coordinates and minimal rotations), not the full de Sitter space. Associativity and torsion properties are what the check uses.
 - Torsion and curvature are read off numerically at the origin, following the relative-locality dictionary.
 - The normalisation of k is a choice of units. The repo's a = 2u/(1 − u) uses k = 1 at c = 1.
-- Citations checked by search this session: Magueijo–Smolin 2002, Judes–Visser 2002, Majid–Ruegg 1994, Lukierski–Nowicki–Ruegg 1992, Amelino-Camelia 2001, Kowalski-Glikman 2002, Kowalski-Glikman–Nowak, relative locality 2011, Girelli–Livine 2010, Kaniadakis 2002. Not freshly searched: Snyder 1947, Lukierski–Ruegg–Nowicki–Tolstoy 1991.
+- Citations checked by search when this page was written: Magueijo–Smolin 2002, Judes–Visser 2002, Majid–Ruegg 1994, Lukierski–Nowicki–Ruegg 1992, Amelino-Camelia 2001, Kowalski-Glikman 2002, Kowalski-Glikman–Nowak, relative locality 2011, Girelli–Livine 2010, Kaniadakis 2002. Not freshly searched: Snyder 1947, Lukierski–Ruegg–Nowicki–Tolstoy 1991.
 - One gap: we did not search exhaustively for a paper writing the collinear massless law literally as a + b + k·ab.
 
 ## 9. Files

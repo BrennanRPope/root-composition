@@ -61,7 +61,7 @@ tactic	A move that runs as a Lean tactic.	moves.status			0.1.0
 camera	A move that changes how we look at an object (view as ...).	moves.kind			0.1.0
 query	A move that tests or hands back a proved fact (is ..., yield ...).	moves.kind			0.1.0
 rule	A move that is a proof rule, such as descent along a well-founded order.	moves.kind			0.1.0
-field	A part a structure holds, read by Lean's field access; checked before adding a move (Dec 13, 2026: "first check to see whether it could be done as a field").	fields		field in algebra (a ring where every nonzero element has an inverse); physics field	0.1.0
+field	A part a structure holds, read by Lean's field access; checked before adding a move, since a field may do the job (rule of Dec 13, 2026).	fields		field in algebra (a ring where every nonzero element has an inverse); physics field	0.1.0
 page	A page of the repo tree, by its permanent code (0.1.1), with its status mark.	pages			0.1.0
 status mark	Where a page stands: W working, O open, S solid, X dead end kept.	pages.status	DRAFT		0.1.0
 W	Page mark: working.	pages.status			0.1.0

@@ -8,7 +8,7 @@ Theorems (18): SAME 10, GENERAL 6, EQUIV 1, DROPPED-OK 1. No WEAKER / DIFFERENT 
 - `planar_stretching_zero`: the pointwise ∀ i form is now the function equation `G *ᵥ Pi.single 2 w = 0`. Pi.single 2 w is `if k = 2 then w else 0`, and mulVec has the same G i j convention.
 
 Route changes worth knowing:
-- `annulus_graded`: the original used the user's own binomial theorem (CubeProofs.binomial with bsum). The port uses `Cube.mpow_eq_sum_choose`, i.e. mathlib `add_pow`.
-- `mpow_one_nat`: the user's induction is replaced by Cube's one_add_mpow.
+- `annulus_graded`: the original used the library's own binomial theorem (CubeProofs.binomial with bsum). The port uses `Cube.mpow_eq_sum_choose`, i.e. mathlib `add_pow`.
+- `mpow_one_nat`: the library's induction is replaced by Cube's one_add_mpow.
 
 New port theorems with no original: 0.

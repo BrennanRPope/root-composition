@@ -72,7 +72,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | GROUP BY | split rows into groups by a key, then add up each group | the expansion by layers: a ∘ b ∘ c = a + b + c + k·(ab + bc + ca) + k²·abc, grouped by how many elements each product uses | yes: the open three-way expansion `dial_three` |
 | window SUM | a running aggregate in order | same as scan | yes |
 | CHECK constraint | a rule every row must keep | a property closed under compose: off the wall (slope ≠ 0), slope > 0, a chance in [0, 1] | yes: one closure theorem in place of a check in each proof |
-| interval rows | one row stands for a whole range of values | "for all p" as finitely many rows plus one symbolic step (the hybrid plan from the call) | maybe: needs exact interval arithmetic over fractions |
+| interval rows | one row stands for a whole range of values | "for all p" as finitely many rows plus one symbolic step (the hybrid plan) | maybe: needs exact interval arithmetic over fractions |
 | UNION / EXCEPT | set union and difference | the cube and inclusion–exclusion ([0.1.2](../../../0__trunk/0_1_2__boolean-lattice/README.md)); dial −1 is the chance of a union | have |
 | NULL | "no value" instead of a made-up one | the "no junk values" idea (Dec 9): `solve` could return nothing at the wall instead of a junk value | first marked no (clearer, not shorter); kept as the candidate **decline** |
 

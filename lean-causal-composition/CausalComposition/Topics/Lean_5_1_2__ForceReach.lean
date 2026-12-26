@@ -5,7 +5,7 @@ shared library on Nov 26 as CausalComposition.Topics.Lean_5_1_2__ForceReach.
 The operation a ∘ b = (a + b + k·a·b)/(1 − d·a·b) has generator v(x) = 1 + k x + d x², a Riccati flow.
 Its linear form u'' − k u' + d u = 0 has exponents with λ² − kλ + d = 0; Δ = k² − 4d.
 
-The session that wrote this stated it against Mathlib over ℝ (topics/5__fields/5_1_2__force-reach/lean/ForceReach.lean,
+This was first stated against Mathlib over ℝ (topics/5__fields/5_1_2__force-reach/lean/ForceReach.lean,
 eight statements). Six are pure algebra and are proved here in core Lean, over any field of
 characteristic 0 (or any commutative ring where no division is needed). The other two need Mathlib:
 `rung_mass` uses √ and π, and `yukawa_reduced` uses derivatives (HasDerivAt). They are left out of

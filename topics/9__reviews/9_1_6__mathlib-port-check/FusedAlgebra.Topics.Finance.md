@@ -8,6 +8,6 @@ No WEAKER / DIFFERENT / MISSING / VACUOUS / low-confidence items.
 - `average_factors`: the same reciprocal-hypothesis change, and equivalent for the same reason.
 - Route changes:
   - `am_hm` was a hand-built proof (the key identity and order cases); it is now `field_simp; ring; positivity` on the difference `(u-v)^2/(2uv(u+v))`.
-  - His helpers `sq_nonneg'`, `pow_nonneg'`, `one_le_pow`, `pow_le_pow'` are replaced by mathlib lemmas.
+  - The library's helpers `sq_nonneg'`, `pow_nonneg'`, `one_le_pow`, `pow_le_pow'` are replaced by mathlib lemmas.
   - `mall_growth` is now a corollary of `one_add_multAddList`.
 - New port theorems with no original: 0.
