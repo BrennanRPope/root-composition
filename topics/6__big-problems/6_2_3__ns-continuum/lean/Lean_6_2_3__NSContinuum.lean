@@ -7,7 +7,7 @@
   (FusedAlgebra), no mathlib, no `sorry`.
 
   STATUS: NOT COMPILED. No Lean toolchain was available in the session that
-  wrote this file (installing one needs Brennan's yes). To check it, copy it to
+  wrote this file (installing one needs the maintainer's approval). To check it, copy it to
   lean-library/FusedAlgebra/Topics/Lean_6_2_3__NSContinuum.lean, add it to FusedAlgebra.lean's imports, and run bash build.sh.
 
   What is here:

@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_3_9__GolfRussell: proof golf, Russell's paradox in moves (tree 9.2.5.3.9)
 
-  Brennan, Dec 11, 2026, picking the next hole: "Russell next".
+  Picked as the next hole on Dec 11, 2026.
 
   Russell's paradox: there is no set R whose members are exactly the sets that are not members of themselves. The repo
   already proves it for the append-only log (`naive_russell`, page 7.1.5.1.1). This rework writes it as the second

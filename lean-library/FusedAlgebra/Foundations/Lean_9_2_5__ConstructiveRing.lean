@@ -1030,8 +1030,8 @@ elab "constructive_noncomm_ring" : tactic => withMainContext do
   times. Core's `ac_rfl` reaches choice through the bit operations its sorting uses; this check only removes one
   atom at a time. A leaf list is folded with "nothing" as a unit, so removing the last atom needs no case split.
   When the operation has a unit (a `Std.LawfulIdentity` instance), copies of the unit are dropped as leaves, so
-  `x ∘ 0 ∘ y = y ∘ x` closes too; that is the parameter that took over `circ_ac` (Dec 18, 2026, Brennan's yes:
-  one tactic for grouping, order and dropping a unit, on any operation, in place of one written for `circK` only). -/
+  `x ∘ 0 ∘ y = y ∘ x` closes too; that is the parameter that took over `circ_ac` (Dec 18, 2026: one tactic for grouping,
+  order and dropping a unit, on any operation, in place of one written for `circK` only). -/
 
 /-- A tree of one operation over numbered atoms, with the operation's unit as a leaf of its own. -/
 inductive ACExpr where

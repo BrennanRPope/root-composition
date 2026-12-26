@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos: exp, log and cos as numbers (tree 9.2.5.4.1)
 
-  Brennan, Dec 12, 2026 (relayed): "Go on to exp, log, cos". Page 9.2.5.4 made a number out of shrinking brackets of
+  Added Dec 12, 2026: exp, log and cos. Page 9.2.5.4 made a number out of shrinking brackets of
   fractions. This file builds three functions that way, at any fraction where the series is known to close:
   * **exp x** for every fraction x. For x ≥ 0 the terms xᵏ/k! are all positive: past the step where k + 1 ≥ 2x each
     term is at most half the one before, so the rest of the sum is at most twice the next term. That gives the upper

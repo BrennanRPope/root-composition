@@ -7,9 +7,8 @@
   (`Int`, and any ordered field, so core `Rat` or the choice-free fractions; the units' tower takes scalars from any
   commutative ring); no real number is used (axioms 6 and 7 read over fractions since Dec 8, C123).
 
-  Brennan, Dec 8, 2026 (math channel): "I'm interested in understanding how to form a number system
-  generically", then "Build the recipe", "I'm wondering if we can see the full landscape of possible
-  numbering systems", and the hunch "It feels like we should be able to build all of them."
+  The goal (Dec 8, 2026): understand how to form a number system in general, build the recipe, and see the full landscape of
+  possible number systems. The conjecture is that all of them can be built.
 
   A number system here is a starting set (the fractions), a multiplication table on some new units, and
   optionally a completion by a distance. What is proved:

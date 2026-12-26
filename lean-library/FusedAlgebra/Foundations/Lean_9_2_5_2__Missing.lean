@@ -2,7 +2,7 @@
   FusedAlgebra.Foundations.Lean_9_2_5_2__Missing: the three moves the showcase found missing (tree 9.2.5.2)
   ========================================================================================================
 
-  Brennan, Dec 10, 2026: "Both" (build the three missing moves first, then hull, push and bisect).
+  The order of work (Dec 10, 2026): the three missing moves first, then hull, push and bisect.
 
   The showcase (page 9.2.5.2) wrote seven known proofs in the moves and found three places where the moves didn't
   help, each for want of one move. These are those moves:

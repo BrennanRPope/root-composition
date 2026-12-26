@@ -6,9 +6,8 @@
   figures.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. `grind` does the ring
   arithmetic; `decide` does the small integer grid.
 
-  Brennan (Dec 1, 2026): "Should we have a length unit in the law?", then, on testing whether
-  one cell of the self-writing log could be that unit: "Agreed. And yes", and "I think the
-  length might be a spacetime quantity. Not just a space quantity." What is proved here:
+  The questions (Dec 1, 2026): should the theory have a length unit, could one cell of the self-writing log be that unit, and
+  might the length be a quantity of spacetime and not only of space? What is proved here:
 
     1. A boost keeps a cell's spacetime size (`patch_kept`): in light-line coordinates u, v the
        size of a patch is u·v, and a boost multiplies u by m and v by w with m·w = 1. So the

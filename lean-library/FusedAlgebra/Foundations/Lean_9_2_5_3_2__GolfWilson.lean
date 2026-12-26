@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson: proof golf, hole three, Wilson's theorem (tree 9.2.5.3.2)
 
-  Brennan, Dec 11, 2026, on a call: "Yeah, let's do Wilson first."
+  Picked as the next hole on Dec 11, 2026.
 
   The repo already proves Wilson's theorem (`CircleOp.Cube.wilson`, page 7.3.1) by counting orderings on the
   (p−1)-cube. That proof stays as it is. This file writes it in moves and gives the turn move (yield prime divides binomial coefficient,
@@ -63,8 +63,8 @@ end Moves.ProofGolf.Wilson
 
 /-! ## The cube page's Wilson, from the proof in moves
 
-Before Dec 18, 2026 the cube page (7.3.1) proved Wilson's theorem a second way, with its own alternating layers. Under
-Brennan's one-proof-per-fact rule (Dec 14, 2026: "I don't want to have two different ways to prove the same thing") the
+Before Dec 18, 2026 the cube page (7.3.1) proved Wilson's theorem a second way, with its own alternating layers. Under the
+one-proof-per-fact rule (Dec 14, 2026) the
 cube page's `alt_layer`, `wilson` and `wilson_iff` keep their names and statements and follow from the proof above; the
 old proofs are in the git history. -/
 

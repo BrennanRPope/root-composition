@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin: sin, and cos² + sin² = 1 (tree 9.2.5.4.5)
 
-  Brennan, Dec 12, 2026: "Build sin next".
+  Added Dec 12, 2026.
 
   sin t is the alternating sum of the odd terms of exp t's series, t − t³/3! + t⁵/5! − …, built for t ≥ 0 by the
   alternating builder of page 9.2.5.4.1 and turned over for t < 0 (sin (−t) = −sin t).

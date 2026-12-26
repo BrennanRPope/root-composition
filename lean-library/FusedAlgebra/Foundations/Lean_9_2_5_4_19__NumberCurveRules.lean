@@ -3,7 +3,7 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_19__number-curve-rules/
 
-  Brennan (Dec 13, 2026): "Yes let's go!", to Gamma at fractional points. This is step 1 of that run: the rules of
+  Step 1 of the road to Gamma at fractional points (begun Dec 13, 2026): the rules of
   step 2 (9.2.5.4.15: add, scale, order, split) for curves whose heights are numbers (9.2.5.4.16), such as e^(−t).
   Fractional Gamma needs them: the area out to farther ends is compared piece by piece, and the rule
   Γ(s + 1) = s · Γ(s) subtracts one area from another.

@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler: proof golf, hole five, Euler's theorem (tree 9.2.5.3.4)
 
-  Brennan, Dec 11, 2026, picking the next hole: "Euler's theorem".
+  Picked as the next hole on Dec 11, 2026.
 
   Euler's theorem: if a shares no factor with n, then a^φ(n) ≡ 1 mod n, where φ(n) counts the places on the n-step
   turn that share no factor with n. The repo had φ(30) and φ(210) computed but no proof of the theorem, so this is the

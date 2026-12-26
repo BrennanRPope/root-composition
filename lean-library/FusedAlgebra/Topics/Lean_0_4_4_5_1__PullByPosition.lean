@@ -9,7 +9,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
   Companion: topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/README.md.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`.
 
-  Brennan, Dec 8, 2026 (math channel, on a voice call): "Build an algebra where the pull varies by position."
+  The goal (Dec 8, 2026): an algebra where the pull varies by position.
 
   The build: each grain i carries its own copy of a + b·u with u² = pᵢ·u + qᵢ (0.4.4.5's knob, now a function of
   position); values multiply grain by grain. Pulled grains are complex (u² = −w, w > 0), unpulled grains dual (u² = 0).

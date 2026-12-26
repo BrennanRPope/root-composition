@@ -4,8 +4,8 @@
 
   Companion: topics/9__reviews/9_2_5__proof-moves/README.md. Core Lean 4 only (no mathlib, no `sorry`).
 
-  Brennan, Dec 9, 2026: "Every function we do, I'd like to be if possible, I'd like it to be a step that is kind of
-  part of the theory." This file is that vocabulary. A proof written in it is a chain of moves, and every move is
+  The goal (Dec 9, 2026): every step of a proof should, where possible, be a step of the theory. This file is that
+  vocabulary. A proof written in it is a chain of moves, and every move is
   one of the operation's own steps, read on the line y = m·x + b of page 0.7:
 
     view as affine map  an element a becomes the line y = (1 + k·a)·x + a      `view_as_affine_map` (was lift)
@@ -26,15 +26,16 @@
 
   The names follow the proof gallery's moves (9.2.2) where it had one: lift, regroup, swap, collapse,
   squash. Axiom 6's turn (composing with one fixed value) is composition on the right, a right translation; the
-  move turn was dropped (Brennan's move review, Dec 14, 2026: "Drop turn"). Climb is the gallery's "extrude" for powers, renamed for the helix picture.
+  move turn was dropped (in the move review of Dec 14, 2026). Climb is the gallery's "extrude" for powers, renamed for the
+  helix picture.
 
   The one place arithmetic is done is the line itself (section 1, on page 0.7's `Aff`): composing two lines is a
   ring computation, done once. Every proof above it is a chain of moves, with no `unfold circK; grind`.
 
   Why the line, and not the slope alone. The slope 1 + k·a is the classic lift, but at k = 0 every slope is 1 and
   the element is lost. The line keeps a as its intercept on every dial, so reading the intercept works on dial 0 too, and one
-  proof covers the whole range of k with no case split (Brennan, Dec 9: "an elegant solution would just be one
-  proof for the whole range"). Known math: the ax + b group, and the circle operation as multiplication in the
+  proof covers the whole range of k with no case split (the project prefers one proof for the whole range). Known math: the
+  ax + b group, and the circle operation as multiplication in the
   unitization (Jacobson); see the page's Known vs new.
 
   What is not here: the helix lift as a logarithm and counting by the argument principle need real or complex
@@ -70,7 +71,7 @@ scoped infixr:90 " ⊚ " => Aff.comp
     dial 0 included, and turns the composition into composition of maps (`view_as_affine_map_compose`).
     Example: on dial 1, the number 2 is the line y = 3x + 2.
     Standard terms: affine map (mathematics; Mathlib `AffineMap`); affine transform (graphics, CSS `matrix`, Three.js `Matrix3`); gain and offset, y = mx + b (engineering calibration).
-    Was: view as line (naming pass, Dec 14, 2026: "All of them"). -/
+    Was: view as line (renamed in the naming pass of Dec 14, 2026). -/
 def view_as_affine_map (k a : R) : Aff R := lawMap k a
 
 /-! ## 2. The moves -/
@@ -98,7 +99,7 @@ theorem view_as_affine_map_compose (k a b : R) : view_as_affine_map k (circK k a
     the slope is multiplicative; the weighted lift x ↦ 1 + k·x is a monoid map.
     Mathlib: `AffineMap.linear_comp` (ours: `AffineMap.linear` is the slope), `map_mul`.
     Standard terms: slopes multiply under composition, the chain rule for lines (mathematics; Mathlib `AffineMap.linear`); scales multiply (graphics); gains multiply in series (engineering); magnifications multiply (optics).
-    Was: yield stretch of composition equal product of stretches (naming pass, Dec 14, 2026: "All of them"). -/
+    Was: yield stretch of composition equal product of stretches (renamed in the naming pass of Dec 14, 2026). -/
 theorem yield_slope_of_composition_equal_product_of_slopes (f g : Aff R) :
     (f ⊚ g).slope = f.slope * g.slope := rfl
 
@@ -131,7 +132,7 @@ theorem swap_middle (k a b c d : R) :
 Mathlib: `Function.Injective.eq_iff` (ours: the lift is injective on every dial).
     Was: by_lift (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Standard terms: faithful representation (algebra; Mathlib `AffineMap.ext` for the maps themselves); comparing by canonical form (computer science).
-    Was: yield equal numbers by equal lines (naming pass, Dec 14, 2026: "All of them").
+    Was: yield equal numbers by equal lines (renamed in the naming pass of Dec 14, 2026).
 -/
 theorem yield_equal_numbers_by_equal_affine_maps {k a b : R} (h : view_as_affine_map k a = view_as_affine_map k b) : a = b := by
   rw [← view_as_affine_map_intercept k a, h, view_as_affine_map_intercept]
@@ -196,7 +197,7 @@ def Aff.iter (f : Aff R) : Nat → Aff R
 Mathlib: `Monoid.npow` on `Weighted k`; `Function.iterate`.
     Was: climb (view_as_affine_map_climb) (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Standard terms: iterate of a map (mathematics; Mathlib `Nat.iterate`, `f^[n]`, monoid `pow`); repeated application, a fold (computer science); repeated transform (graphics); linear recurrence, compound growth (engineering, finance).
-    Was: yield line of composition power equal iterated line (naming pass, Dec 14, 2026: "All of them").
+    Was: yield line of composition power equal iterated line (renamed in the naming pass of Dec 14, 2026).
 -/
 theorem yield_affine_map_of_composition_power_equal_iterated_affine_map (k a : R) (n : Nat) : view_as_affine_map k (wpow k a n) = Aff.iter (view_as_affine_map k a) n := by
   induction n with
@@ -220,8 +221,8 @@ theorem slope_of_iterated_affine_map (k a : R) (n : Nat) : (Aff.iter (view_as_af
 
 /-! ### shrink: how composition subtracts, and why the twist is gone
 
-  Brennan, Dec 9, 2026, on the twist of page 0.2.3: "But what about composing with a negative k"; "Shrinkage is
-  what we were referring to before". Composition never subtracts two lines, but it undoes: the line that undoes a
+  The question behind this (Dec 9, 2026), from the twist of page 0.2.3: what does composing with a negative k do, and is
+  that the shrinking seen before? Composition never subtracts two lines, but it undoes: the line that undoes a
   has slope 1/(1 + k·a), a shrink when 1 + k·a > 1 (and on a negative dial every slope 1 − k·a is a shrink). So the
   operation's own difference is composing with a shrink. Measured that way, steps compose, and the twist
   t·h·k of 0.2.3 (measured with plus and minus) is gone: the mixed difference is the identity. The twist measures
@@ -274,8 +275,8 @@ end Field
 
 /-! ## 4. carry: the lift goes through a whole chain at once
 
-  Added for Brennan's rule (Dec 9, 2026): "An[y] time the proof is longer, I think we might need to determine if
-  we are missing something [in] our theory". The first version of inclusion–exclusion in moves was four lines
+  Added under a rule of Dec 9, 2026: whenever a proof in moves is longer, ask whether the theory is missing something. The
+  first version of inclusion–exclusion in moves was four lines
   against the original one-line `unfold circK; grind`, because it pushed the lift through one composition at a
   time and read each letter's slope by hand. What was missing is that the lift respects a whole chain at
   once: lift every element, compose every line, multiply every slope, in one move. `carry` is that move. It may
@@ -292,7 +293,7 @@ end Field
     Was: carry (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it),
     and by_slopes for the slopes setting.
     Standard terms: composition of affine maps (mathematics; Mathlib `AffineMap.comp`); transform composition, matrix multiply (graphics, Three.js `Matrix4.multiply`); function composition (computer science).
-    Was: view as composed lines (naming pass, Dec 14, 2026: "All of them").
+    Was: view as composed lines (renamed in the naming pass of Dec 14, 2026).
 -/
 syntax "view_as_composed_affine_maps" (" [" Lean.Parser.Tactic.simpLemma,* "]")? : tactic
 macro_rules
@@ -308,8 +309,8 @@ macro_rules
 
 /-! ## 5. One written form
 
-  Brennan, Dec 9, 2026 (call): "Yes, 100%. I would love to have it have that worked out as part of our
-  offering or product". The moves state their results in one form: an element is the operator `circK k a b`,
+  One written form is part of what the language offers (decided Dec 9, 2026). The moves state their results in one form: an
+  element is the operator `circK k a b`,
   a slope is `1 + k * a`. The lemmas below carry the `moves_norm` mark (declared in
   `Lean_9_2_5__MovesNorm`), and `view_as_composition_normal_form` rewrites a goal into that form. Files that keep a local copy
   of the operation add their own `moves_norm` bridge, so every copy lands on the same definition. -/
@@ -341,7 +342,7 @@ end NormalFormField
     Formal: a tactic: `simp only [moves_norm]`, the simp set of the one written form.
     Was: moves_normalize (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Standard terms: normal form, canonical form (term rewriting, computer science; Mathlib tactics `ring_nf`, `abel`).
-    Was: view as canonical composition form (naming pass, Dec 14, 2026: "All of them").
+    Was: view as canonical composition form (renamed in the naming pass of Dec 14, 2026).
 -/
 macro "view_as_composition_normal_form" : tactic => `(tactic| simp only [moves_norm])
 

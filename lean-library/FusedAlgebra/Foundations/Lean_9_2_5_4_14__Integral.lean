@@ -3,8 +3,7 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_14__integral/
 
-  Brennan (Dec 13, 2026, call): "In my own words, I want to work on putting integrals and gamma in the root
-  composition language." Typed the same day: "Yes build those 5 steps". This is step 1 of 5: the integral itself.
+  The goal (Dec 13, 2026): integrals and Gamma in Root Composition Language, in five steps. This is step 1 of 5: the integral itself.
 
   The picture: cut [a, b] into 1, 2, 4, 8, ... equal boxes and add up box width times the curve's height at each
   box's left edge (the left sum). If the curve's slope is at most L, the curve can't drift more than L times a box
