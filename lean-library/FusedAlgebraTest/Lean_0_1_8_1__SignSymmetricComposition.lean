@@ -11,6 +11,7 @@ open SignSymmetric Moves
 #guard negPart (3 : Fraction) = 0
 #guard negPart (0 : Fraction) = 0
 #guard negPart (1 / 2 : Fraction) = 0
+#guard negPart (-1 / 2 : Fraction) = 1 / 2
 #guard posPart (3 : Fraction) = 3
 #guard posPart (-3 : Fraction) = 0
 #guard posPart (0 : Fraction) = 0

@@ -13,3 +13,6 @@ open CircleOp ComplexAnalysis
 
 -- p = 0, q = 1 adds tangents: b ↦ (b + 2)/(1 − 2b).
 #guard trans (0 : Int) 1 2 1 = ⟨1, 2, -2, 1⟩
+
+-- By 2/3 with p = 5 and q = 7: 3 + 5·2 = 13 and −7·2 = −14.
+#guard trans (5 : Int) 7 2 3 = ⟨13, 2, -14, 3⟩
