@@ -52,8 +52,6 @@ AppendOnly.readBack_write variables
 AppendOnly.stepMat name
 AppendOnly.wall_forgets name
 AppendOnly.write_readBack variables
-Behaviour.dial_split name
-Behaviour.dial_steps name
 Behaviour.herrnstein name+variables
 Behaviour.hyperbolic_factor name+variables
 Behaviour.hyperbolic_split name
@@ -654,9 +652,7 @@ Electromagnetism.EB.ey name
 Electromagnetism.EB.ez name
 Electromagnetism.S name
 Electromagnetism.S.conj name
-Electromagnetism.S.im name
 Electromagnetism.S.nsq name
-Electromagnetism.S.re name
 Electromagnetism.S_nsq_mul name
 Electromagnetism.bi_cap name+variables
 Electromagnetism.bi_den_pos name+variables
@@ -782,13 +778,9 @@ Evolution.additive_dominance name
 Evolution.common_slope_gap name
 Evolution.consistent_forces_dial name+variables
 Evolution.epistasis name
-Evolution.from_the_wall name
-Evolution.generations_add name
-Evolution.mult_null name
 Evolution.order_gap name
 Evolution.path_consistent_iff name
 Evolution.proportional_consistent name
-Evolution.three_mutations name
 Evolution.wall_at name+variables
 Evolution.wall_neutral name+variables
 FairFieldEquation.Symm name
@@ -1116,8 +1108,6 @@ LeaningHelix.Walker.Cell.aR name
 LeaningHelix.Walker.Cell.bI name
 LeaningHelix.Walker.Cell.bR name
 LeaningHelix.Walker.G name
-LeaningHelix.Walker.G.im name
-LeaningHelix.Walker.G.re name
 LeaningHelix.Walker.M2 name
 LeaningHelix.Walker.M2.b name
 LeaningHelix.Walker.M2.c name
@@ -1292,7 +1282,6 @@ Metabolism.bisub name
 Metabolism.bisub_is_circK name
 Metabolism.bisub_line name
 Metabolism.bisub_shift name
-Metabolism.circK_comm' name
 Metabolism.free_fraction name+variables
 Metabolism.limitation_or name
 Metabolism.limitation_or_three name
@@ -1503,7 +1492,6 @@ OrderNeverShows.given_at name+variables
 OrderNeverShows.given_other name+variables
 OrderNeverShows.given_stays name
 OrderNeverShows.menu_shares_a_box name
-OrderNeverShows.none_counted name
 OrderNeverShows.one_other_factor name
 OrderNeverShows.one_pair_asked name+variables
 OrderNeverShows.one_pair_count variables
@@ -2327,9 +2315,7 @@ TurnsBuilt.swap_not_built name+variables
 TwistedBoosts.C name
 TwistedBoosts.C.conj name
 TwistedBoosts.C.ext' name+variables
-TwistedBoosts.C.im name
 TwistedBoosts.C.nsq name
-TwistedBoosts.C.re name
 TwistedBoosts.M name
 TwistedBoosts.M.b name
 TwistedBoosts.M.c name

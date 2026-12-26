@@ -218,7 +218,7 @@ ring-general `circK_units` is kept beside the Int-only Landscape.units_num.
 GravityProbeB (16) had never been compiled; it compiled unchanged after
 TwistedBoosts, every `grind` step closing, with no exact twins.
 LeeYangSpill (10) compiled unchanged after LeeYangCluster; its Int helper
-`sq_nonneg'` stays local like the others under Small leftovers.
+`sq_nonneg'` is now `CircleOp.JetFields.sq_nonneg_int`.
 The first three chemistry subjects go under Topics/Chemistry. All compiled as
 sent. ChemPeriodic (12) is unchanged. Five theorems were exact twins of Base
 and were removed with a comment naming the Base theorem: in ChemQuantum,
@@ -252,7 +252,7 @@ Chemistry subjects 7 to 9 compiled as sent. ChemGibbs (11) and ChemEquilibrium (
 unchanged. ChemRates lost first_order_compose (ThermoFused.ratio_series), qlog_zero
 (ThermoFused.partition_square) and qlog_two (InformationFull.qlog_neg_one), leaving 8.
 DiamondLattice (48) and DialPointProcesses (40) compiled unchanged after GameTheory, with no
-exact twins; DialPointProcesses keeps its Rat helper sq_nonneg' local.
+exact twins; the Rat helper `sq_nonneg'` of DialPointProcesses is now `Moves.Missing.sq_nonneg`.
 SeveralWaves (23) had never been compiled; it compiled unchanged, the four `rule4` checks
 included, with no exact twins.
 RuleBreakers (14) had never been compiled and builds after SeveralWaves. Its seven symbolic
@@ -340,6 +340,6 @@ of the base law.
 ## Small leftovers
 
 A few number-type helpers stay in their topic because they are about one
-type only: `sq_nonneg'` (Rat in Finance, Int in Rulecraft), the Rat and Int
-binomial sums in E and Topology, `FusedConstants.circ_eq_product_of_slopes_sub_one` (the rung-2 case of
-its general hyperoperation), and the topology `layer_pos`.
+type only: the Rat and Int binomial sums in E and Topology,
+`FusedConstants.circ_eq_product_of_slopes_sub_one` (the rung-2 case of its general
+hyperoperation), and the topology `layer_pos`.

@@ -52,6 +52,8 @@ import FusedAlgebra.Topics.Lean_7_1_3__GroupsLie
 import FusedAlgebra.Topics.Lean_7_1_4__Clifford
 import FusedAlgebra.Topics.Lean_7_5_2__GraphTheory
 import FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability
+import FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals
+import FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle
 import FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
 import FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis
 import FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry
@@ -328,6 +330,40 @@ deprecated_alias LeeYang.ringT_tr := LeeYang.trace_ringT since "2026-12-26"
 deprecated_alias LeeYang.ringT_det := LeeYang.determinant_ringT since "2026-12-26"
 
 -- FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
+deprecated_alias ComplexAnalysis.Cx := CircleOp.ComplexNumber since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.mk := CircleOp.ComplexNumber.mk since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.re := CircleOp.ComplexNumber.re since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.im := CircleOp.ComplexNumber.im since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.ext' := CircleOp.ComplexNumber.ext since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.one := CircleOp.ComplexNumber.one since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.zero := CircleOp.ComplexNumber.zero since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.wall := CircleOp.ComplexNumber.wall since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.I := CircleOp.ComplexNumber.imaginaryUnit since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.add := CircleOp.ComplexNumber.add since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.sub := CircleOp.ComplexNumber.sub since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.mul := CircleOp.ComplexNumber.mul since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.normSq := CircleOp.ComplexNumber.squaredNorm since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.npow := CircleOp.ComplexNumber.pow since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.conj := CircleOp.ComplexNumber.conjugate since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.ofReal := CircleOp.ComplexNumber.ofReal since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.commRing := CircleOp.ComplexNumber.instCommutativeRing since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.add_re' := CircleOp.ComplexNumber.re_add since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.add_im' := CircleOp.ComplexNumber.im_add since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.mul_re' := CircleOp.ComplexNumber.re_mul since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.mul_im' := CircleOp.ComplexNumber.im_mul since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.mul_conj := CircleOp.ComplexNumber.mul_conjugate_eq_ofReal_squaredNorm since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.conj_conj := CircleOp.ComplexNumber.conjugate_conjugate since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.conj_mul := CircleOp.ComplexNumber.conjugate_mul since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.conj_add := CircleOp.ComplexNumber.conjugate_add since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.I_mul_I_eq_neg_one := CircleOp.ComplexNumber.imaginaryUnit_mul_self_eq_neg_one since "2026-12-26"
+deprecated_alias ComplexAnalysis.Cx.eq_ofReal_add_I_mul := CircleOp.ComplexNumber.eq_ofReal_add_imaginaryUnit_mul since "2026-12-26"
+deprecated_alias ComplexAnalysis.I_mul_I := CircleOp.ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall since "2026-12-26"
+deprecated_alias ComplexAnalysis.normSq_mul := CircleOp.ComplexNumber.squaredNorm_mul since "2026-12-26"
+deprecated_alias Moves.Limits.BracketConstructiveReals.ComplexNumber := Moves.Limits.BracketConstructiveReals.BracketConstructiveComplex since "2026-12-26"
+deprecated_alias ChebyshevCircle.normSq_nonneg := ChebyshevCircle.squaredNorm_nonneg since "2026-12-26"
+deprecated_alias Moves.Limits.ComplexFromConstructiveReals.mul_inv_of_normSq_mul_eq_one := Moves.Limits.ComplexFromConstructiveReals.mul_ofReal_mul_conjugate_eq_one_of_squaredNorm_mul_eq_one since "2026-12-26"
+deprecated_alias Moves.Limits.ComplexFromConstructiveReals.turnStretch_I := Moves.Limits.ComplexFromConstructiveReals.turnStretch_imaginaryUnit since "2026-12-26"
+deprecated_alias Moves.Limits.ComplexFromConstructiveReals.ConstructiveComplex.I_mul_I := Moves.Limits.ComplexFromConstructiveReals.ConstructiveComplex.imaginaryUnit_mul_self_eq_neg_one since "2026-12-26"
 deprecated_alias ComplexAnalysis.Mob := CircleOp.TwoByTwoMatrix since "2026-12-26"
 deprecated_alias ComplexAnalysis.Mob.mk := CircleOp.TwoByTwoMatrix.mk since "2026-12-26"
 deprecated_alias ComplexAnalysis.Mob.α := CircleOp.TwoByTwoMatrix.topLeft since "2026-12-26"
@@ -1552,8 +1588,8 @@ deprecated_alias MultAdd.Toric.P2.inChart_iff := CircleOp.Toric.P2.inChart_iff
 deprecated_alias MultAdd.Toric.P2.instDecidableEqCone := CircleOp.Toric.P2.instDecidableEqCone
 deprecated_alias MultAdd.Toric.P2.instReprCone := CircleOp.Toric.P2.instReprCone
 deprecated_alias MultAdd.Toric.P2.instReprCone.repr := CircleOp.Toric.P2.instReprCone.repr
-deprecated_alias MultAdd.Toric.P2.inv_inv' := CircleOp.Toric.P2.inv_inv'
-deprecated_alias MultAdd.Toric.P2.inv_ne := CircleOp.Toric.P2.inv_ne
+deprecated_alias MultAdd.Toric.P2.inv_inv' := OrderedFieldFacts.inv_inv
+deprecated_alias MultAdd.Toric.P2.inv_ne := OrderedFieldFacts.inv_ne_zero
 deprecated_alias MultAdd.Toric.P2.inv_pow' := CircleOp.Toric.P2.inv_pow'
 deprecated_alias MultAdd.Toric.P2.origin_in_one_chart := CircleOp.Toric.P2.origin_in_one_chart
 deprecated_alias MultAdd.Toric.P2.pow_succ_eq_zero := CircleOp.Toric.P2.pow_succ_eq_zero

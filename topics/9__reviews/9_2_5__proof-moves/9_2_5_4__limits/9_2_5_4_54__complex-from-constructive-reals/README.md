@@ -29,7 +29,7 @@ core Lean only, no `sorry`, no real-number type. Its physics use is core result 
 
 ## The journey
 
-1. **Where it started.** Page 9.2.5.4.53 already had complex numbers whose parts are constructive reals, `ComplexNumber α`, with
+1. **Where it started.** Page 9.2.5.4.53 already had complex numbers whose parts are constructive reals, `BracketConstructiveComplex α`, with
    i·i = −1, and on Dec 18, 2026 its whole page was free of choice for any ordered field α. Two things were missing.
    The only worked example was at core Lean's fractions (`Rat`), whose lowest-terms lemmas reach choice, so the
    complex numbers people would actually use were not constructive. And complex numbers were only a record of two
@@ -39,7 +39,7 @@ core Lean only, no `sorry`, no real-number type. Its physics use is core result 
    `ConstructiveReal = BracketConstructiveReal Fraction`, and the complex numbers on them, `ConstructiveComplex`.
    Page 9.2.5.4.53's worked example moved to those fractions.
 3. **A ring, once.** The complex record of page 7.2.2 became a commutative ring in core Lean's sense for any
-   commutative ring of parts (`Cx.commRing`): every law is the parts' law. So `z + w`, `z * w` and
+   commutative ring of parts (`ComplexNumber.instCommutativeRing`): every law is the parts' law. So `z + w`, `z * w` and
    `constructive_ring` work on complex numbers, and complex numbers whose parts are complex numbers (two cells, page
    4.4.29.32) are a ring too, with no new code. The conjugate and the squared size came with it: z·z̄ = |z|².
 4. **i is new.** No constructive real squares to −1 (`mul_self_ne_neg_one`). The proof is a picture: a square's
@@ -73,15 +73,15 @@ All of these reach only `propext` and, where the quotient is used, `Quot.sound`.
 | Lean | Statement |
 |---|---|
 | `ConstructiveReal`, `ConstructiveComplex` | constructive reals on page 9.2.5.7's fractions, and complex numbers whose parts are them |
-| `Cx.commRing` (page 7.2.2) | complex numbers over any commutative ring are a commutative ring |
-| `Cx.conj`, `Cx.mul_conj`, `Cx.conj_mul`, `Cx.conj_add`, `Cx.conj_conj` (page 7.2.2) | the mirror across the real line; z·z̄ = |z|² |
-| `Cx.I_mul_I_eq_neg_one`, `ConstructiveComplex.I_mul_I` | i·i = −1 |
+| `ComplexNumber.instCommutativeRing` (page 7.2.2) | complex numbers over any commutative ring are a commutative ring |
+| `ComplexNumber.conjugate`, `ComplexNumber.mul_conjugate_eq_ofReal_squaredNorm`, `ComplexNumber.conjugate_mul`, `ComplexNumber.conjugate_add`, `ComplexNumber.conjugate_conjugate` (page 7.2.2) | the mirror across the real line; z·z̄ = |z|² |
+| `ComplexNumber.imaginaryUnit_mul_self_eq_neg_one`, `ConstructiveComplex.imaginaryUnit_mul_self_eq_neg_one` | i·i = −1 |
 | `mul_self_ne_neg_one` | no constructive real squares to −1 (brackets over any ordered field) |
 | `two_mul_half`, `eq_zero_of_sub_eq_two_mul`, `eq_zero_of_four_mul_eq_zero` | halves and quarters |
 | `recipOfPos`, `mul_recipOfPos` | a positive bracket's reciprocal, and their product is 1 |
 | `Apart`, `exists_mul_eq_one_of_apart` | every constructive real apart from 0 has an inverse |
 | `ConstructiveComplex.exists_mul_eq_one` | every complex number whose squared size is apart from 0 has an inverse |
-| `turnStretch`, `turnStretch_add`, `turnStretch_mul`, `turnStretch_one`, `turnStretch_I`, `turnStretch_injective` | a + bi as the map [[a, −b], [b, a]], a one-to-one ring map |
+| `turnStretch`, `turnStretch_add`, `turnStretch_mul`, `turnStretch_one`, `turnStretch_imaginaryUnit`, `turnStretch_injective` | a + bi as the map [[a, −b], [b, a]], a one-to-one ring map |
 | `quarterTurn_mul_self` | the quarter turn done twice is −1 |
 | `turnStretch_commutes`, `eq_turnStretch_of_commutes`, `commutes_with_quarter_turn_iff_turn_stretch` | the maps that keep the quarter turn are exactly the complex numbers |
 
