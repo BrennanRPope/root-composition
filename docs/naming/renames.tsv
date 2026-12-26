@@ -113,3 +113,108 @@ math	OrderDial.M2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix produc
 math	OrderDial.M2.smul	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number
 math	OrderDial.M2.neg	CircleOp.TwoByTwoMatrix.neg	Dec 26, 2026	the negative, entry by entry
 math	DialSweep.det_charpoly2	DialSweep.determinant_one_add_smul_eq_mul_charpoly2	Dec 26, 2026	det(1 + k·A) = k²·p_A(−1/k)
+physics	Checkerboard.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	Checkerboard.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	Checkerboard.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	Checkerboard.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	Checkerboard.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	Checkerboard.M2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	Checkerboard.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	Checkerboard.add	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry
+physics	Checkerboard.smul	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number
+physics	Checkerboard.one	CircleOp.TwoByTwoMatrix.one	Dec 26, 2026	the identity matrix
+physics	Checkerboard.circ	CircleOp.TwoByTwoMatrix.circK	Dec 26, 2026	A ∘ₖ B = A + B + k·(A·B), for matrices
+physics	CheckerboardPotential.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	CheckerboardPotential.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	CheckerboardPotential.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	CheckerboardPotential.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	CheckerboardPotential.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	CheckerboardPotential.M2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	CheckerboardPotential.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	CheckerboardPotential.add	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry
+physics	CheckerboardPotential.smul	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number
+physics	CheckerboardPotential.one	CircleOp.TwoByTwoMatrix.one	Dec 26, 2026	the identity matrix
+physics	CheckerboardPotential.scalar	CircleOp.TwoByTwoMatrix.scalar	Dec 26, 2026	t times the identity
+physics	CheckerboardPotential.circ	CircleOp.TwoByTwoMatrix.circK	Dec 26, 2026	A ∘ₖ B = A + B + k·(A·B), for matrices
+physics	AlgebraicJoint.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	AlgebraicJoint.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	AlgebraicJoint.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	AlgebraicJoint.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	AlgebraicJoint.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	AlgebraicJoint.M2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	AlgebraicJoint.M2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	AlgebraicJoint.M2.add	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry
+physics	AlgebraicJoint.M2.smul	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number
+physics	AlgebraicJoint.M2.one	CircleOp.TwoByTwoMatrix.one	Dec 26, 2026	the identity matrix
+physics	AlgebraicJoint.M2.det	CircleOp.TwoByTwoMatrix.determinant	Dec 26, 2026	ad − bc
+physics	AlgebraicJoint.M2.num	CircleOp.TwoByTwoMatrix.scalar	Dec 26, 2026	t times the identity
+physics	AlgebraicJoint.M2.diag	CircleOp.TwoByTwoMatrix.diagonal	Dec 26, 2026	p and q on the diagonal
+physics	AlgebraicJoint.det_mul	CircleOp.TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants	Dec 26, 2026	det(A·B) = det A · det B
+physics	AlgebraicJoint.MR	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	AlgebraicJoint.MR.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	AlgebraicJoint.MR.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	AlgebraicJoint.MR.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	AlgebraicJoint.MR.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	AlgebraicJoint.MR.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	AlgebraicJoint.MR.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	AlgebraicJoint.MR.add	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry
+physics	AlgebraicJoint.MR.smul	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number
+physics	AlgebraicJoint.MR.det	CircleOp.TwoByTwoMatrix.determinant	Dec 26, 2026	ad − bc
+physics	AlgebraicJoint.MR.num	CircleOp.TwoByTwoMatrix.scalar	Dec 26, 2026	t times the identity
+physics	AlgebraicJoint.MR.det_mul	CircleOp.TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants	Dec 26, 2026	det(A·B) = det A · det B
+physics	AlgebraicJoint.MR.smul_mul_smul	AlgebraicJoint.smul_mul_smul	Dec 26, 2026	(s·X)(t·Y) = (s·t)·(X·Y)
+physics	QuantumAction.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	QuantumAction.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	QuantumAction.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	QuantumAction.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	QuantumAction.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	QuantumAction.M2.e	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	QuantumAction.M2.ext'	CircleOp.TwoByTwoMatrix.ext	Dec 26, 2026	two matrices with the same entries are equal
+physics	QuantumAction.M2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	QuantumAction.M2.smul	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number
+physics	GRBridges.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	GRBridges.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	GRBridges.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	GRBridges.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	GRBridges.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	GRBridges.M2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	GRBridges.M2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	GRBridges.M2.add	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry
+physics	GRBridges.M2.one	CircleOp.TwoByTwoMatrix.one	Dec 26, 2026	the identity matrix
+physics	GRBridges.M2.ext'	CircleOp.TwoByTwoMatrix.ext	Dec 26, 2026	two matrices with the same entries are equal
+physics	WriterSignatures.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	WriterSignatures.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	WriterSignatures.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	WriterSignatures.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	WriterSignatures.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	WriterSignatures.M2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	WriterSignatures.M2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	WriterSignatures.M2.add	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry
+physics	WriterSignatures.mcirc	CircleOp.TwoByTwoMatrix.circ	Dec 26, 2026	A ∘ B = A + B + A·B, for matrices
+physics	ReadingsFromCore.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	ReadingsFromCore.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	ReadingsFromCore.M2.p	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	ReadingsFromCore.M2.q	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	ReadingsFromCore.M2.r	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	ReadingsFromCore.M2.s	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	ReadingsFromCore.mmul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	ReadingsFromCore.msub	CircleOp.TwoByTwoMatrix.sub	Dec 26, 2026	the difference, entry by entry
+physics	ReadingsFromCore.madd	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry
+physics	ReadingsFromCore.msmul	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number
+physics	ReadingsFromCore.mone	CircleOp.TwoByTwoMatrix.one	Dec 26, 2026	the identity matrix
+physics	ReadingsFromCore.mcirc	CircleOp.TwoByTwoMatrix.circK	Dec 26, 2026	A ∘ₖ B = A + B + k·(A·B), for matrices
+physics	AppendOnly.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	AppendOnly.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	AppendOnly.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	AppendOnly.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	AppendOnly.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	AppendOnly.M2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	AppendOnly.M2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	AppendOnly.M2.one	CircleOp.TwoByTwoMatrix.one	Dec 26, 2026	the identity matrix
+physics	AppendOnly.M2.det	CircleOp.TwoByTwoMatrix.determinant	Dec 26, 2026	ad − bc
+physics	AppendOnly.M2.det_mul	CircleOp.TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants	Dec 26, 2026	det(A·B) = det A · det B
+physics	WriterSignatures.matrix_order_shows	CircleOp.TwoByTwoMatrix.circ_not_comm	Dec 26, 2026	a pair of matrices where order matters
+physics	Checkerboard.circ_three	Checkerboard.circK_circK_eq_add	Dec 26, 2026	a chain of three on dial k: every ordered sub-chain once, weight k^(size − 1)
+physics	AppendOnly.det_stepMat	AppendOnly.determinant_stepMat	Dec 26, 2026	one step has determinant μ
+physics	AppendOnly.det_steps	AppendOnly.determinant_steps	Dec 26, 2026	n steps have determinant μ^n
+physics	QuantumAction.M2.ext'_iff	CircleOp.TwoByTwoMatrix.ext_iff	Dec 26, 2026	two matrices are equal exactly when their entries are

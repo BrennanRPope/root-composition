@@ -330,13 +330,14 @@ def rename_table():
 def renames(rows):
     """What is wrong with docs/naming/renames.tsv, the one list of old and new names."""
     here = {(d["side"], d["full"]) for d in rows}
-    # Lean makes these for a structure: its constructor, and from @[ext] the fact that equal parts make equal wholes.
+    # Lean makes these for a structure: its constructor, and from @[ext] the facts that equal parts make equal wholes.
     here |= {(d["side"], d["full"] + made) for d in rows if d["kind"] == "structure"
-             for made in ((".mk", ".ext") if d["ext"] else (".mk",))}
+             for made in ((".mk", ".ext", ".ext_iff") if d["ext"] else (".mk",))}
+    math = {("physics", full) for side, full in here if side == "math"}      # physics is built on the mathematics: a name may move there
     bad, table = [], rename_table()
     later = {(r["package"], r["old"]) for r in table}
     for r in table:
-        if (r["package"], r["new"]) not in here | later:
+        if (r["package"], r["new"]) not in here | math | later:
             bad.append(f"docs/naming/renames.tsv: {r['new']} is not in the {r['package']} package")
         if (r["package"], r["old"]) in here:
             bad.append(f"docs/naming/renames.tsv: {r['old']} is still in the {r['package']} package")
