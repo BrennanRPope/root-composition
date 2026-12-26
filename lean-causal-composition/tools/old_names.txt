@@ -989,7 +989,6 @@ HiddenOrderForcesAdding.hidden_order_forces_adding variables
 HiddenOrderForcesAdding.line_adds_iff name
 HiddenOrderForcesAdding.same_size_of_sum variables
 HiddenOrderForcesAdding.trading_places_hides variables
-HiddenOrderGivesThePull.coasting_gives_midpoints name
 HiddenOrderGivesThePull.hidden_order_gives_line variables
 HiddenOrderGivesThePull.larger_clock_hides name
 HoloGluing.conformal name

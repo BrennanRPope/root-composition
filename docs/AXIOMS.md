@@ -711,6 +711,27 @@ listed here so that every proposal under review is on one page.
   which is round 25's open question (what holds a wall together). Rounds 79 and 80, and round 78's cell-shape result
   through them, rest on it.
 
+**Proposed core result 2.11, one result with two halves: proposed Dec 26, 2026; under review.** Not an axiom: a change to
+what core result 2.11 says and rests on. 2.11's adopted text is in section 2 and is unchanged.
+
+- **Proposed 2.11, a far step leaves only shares and a rest (under review)**: far away, a step adds up pages of a shared
+  table with whole-number weights, at least two of them not nought. A rule here trades places with it exactly when the
+  rule is a rest plus fixed shares, f(w) = f(0) + Σ shareᵢ·wᵢ, and (total weight − 1)·f(0) = 0.
+  *Readings half:* a step that keeps its own zero and motion (2b, 2c) hides its order from itself, at two far ends of one
+  shared table, exactly when it goes on as it went and adds P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r), today's form of
+  the pull, on every dial. *Arrows half:* a step that hides its order from two far pages added and subtracted is a table of
+  fixed shares with no rest; if it also keeps the total of the squares, its columns stand at right angles and are equally long.
+- *What it would give:* one proof under the pull between clocks and under steps that add arrows, with a proved result on
+  the relativity side and one on the quantum side ([BOTH-SIDES.md](BOTH-SIDES.md)); today 2.11 has the first only.
+- *What it would trade:* the named reading *ensemble additivity* for another, *a hidden order*: the same step at two far
+  ends of one shared table never shows which went first. For a clock's tick the two are one condition (C165), so nothing is
+  had for free.
+- *What it puts at risk:* averages over many runs, which ensemble additivity speaks of and the hidden order of single
+  values doesn't. The relativity side is about clocks that pull on each other, not gravity yet.
+- *Proved in Lean, whatever becomes of the proposal:* `FarStepAndRest.trades_with_far_row_if_and_only_if_rest_and_shares` and
+  the theorems for the two halves. Side by side with today's text, what is assumed, and what would take a reading off the
+  list: [3.3.3.4.24](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_24__far-step-and-rest/README.md).
+
 ## 2. Core results of the physics
 
 The rest of the story told in Part I's section 2, with the same marks: **Lean** (proved in Lean) or **checked** (checked
