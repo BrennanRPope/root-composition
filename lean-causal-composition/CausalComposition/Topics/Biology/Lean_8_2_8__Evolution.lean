@@ -38,14 +38,12 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 -- LIBRARY: generations (t generations of constant selection: odds multiply by (1 + s)^t = 1 + mpow s t) was an exact twin of MolecularBiology.mwc_R and is removed.
 
-/-- Stages split anywhere: t₁ + t₂ generations are t₁ then t₂. -/
-theorem generations_add (s : R) (t₁ t₂ : Nat) :
-    mpow s (t₁ + t₂) = mpow s t₁ ◯ mpow s t₂ := mpow_add s t₁ t₂
+-- `generations_add` (stages split anywhere: t₁ + t₂ generations are t₁ then t₂): same statement as `CircleOp.mpow_add`,
+-- kept there (one proof per fact, Dec 26, 2026).
 
 /-! ## 2. Epistasis -/
 
-/-- The multiplicative null is dial 1. -/
-theorem mult_null (a b : R) : circK 1 a b = a ◯ b := circK_one a b
+-- `mult_null` (the multiplicative null is dial 1): same statement as `CircleOp.circK_one`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- Epistasis against the multiplicative null is (k − 1)·ab. -/
 theorem epistasis (k a b : R) : circK k a b - (a ◯ b) = (k - 1) * a * b := by
@@ -82,12 +80,11 @@ theorem common_slope_gap (aᵢ aⱼ c x : R) :
     addMut aⱼ c (addMut aᵢ c x) - addMut aᵢ c (addMut aⱼ c x) = c * (aᵢ - aⱼ) := by
   unfold addMut; constructive_ring
 
-/-- The dial is associative, so three mutations reach one fitness in any grouping. -/
-theorem three_mutations (k x a b : R) :
-    circK k (circK k x a) b = circK k x (circK k a b) := circK_assoc k x a b
+-- `three_mutations` (the dial is associative, so three mutations reach one fitness in any grouping): same statement as
+-- `CircleOp.circK_assoc`, kept there (one proof per fact, Dec 26, 2026).
 
-/-- In the shifted coordinate 1 + k·x (fitness measured from the wall) mutations multiply. -/
-theorem from_the_wall (k a x : R) : 1 + k * circK k x a = (1 + k * x) * (1 + k * a) := slope_of_circK_equal_product_of_slopes k x a
+-- `from_the_wall` (in the shifted coordinate 1 + k·x, fitness measured from the wall, mutations multiply): same statement as
+-- `CircleOp.slope_of_circK_equal_product_of_slopes`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- At the wall every mutation is neutral: Δ(x) = a(1 + kx) vanishes when 1 + kx = 0. -/
 theorem wall_neutral (k a x : R) (h : 1 + k * x = 0) : circK k x a = x :=
