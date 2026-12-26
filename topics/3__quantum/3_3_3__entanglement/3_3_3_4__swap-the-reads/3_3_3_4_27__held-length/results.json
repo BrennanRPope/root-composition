@@ -1,0 +1,64 @@
+{
+ "passes": 7,
+ "checks": {
+  "W1 a face with twelve marks": true,
+  "W2 one hand at most": true,
+  "W3 four marks are too few": true,
+  "W4 no straight pull holds a clock's hand": true,
+  "W5 the total is held and no cell is": true,
+  "W6 on a dial a pull is whole marks for each mark": true,
+  "W7 whole pulls and directions of space": true
+ },
+ "cells of W5, tick by tick": [
+  [
+   "25",
+   "25",
+   "25",
+   "25",
+   "25",
+   "25",
+   "25",
+   "25"
+  ],
+  [
+   "61",
+   "1",
+   "50",
+   "4",
+   "13",
+   "9",
+   "53",
+   "9"
+  ],
+  [
+   "17",
+   "49/4",
+   "61/4",
+   "109/4",
+   "5/4",
+   "52",
+   "10",
+   "65"
+  ],
+  [
+   "313/16",
+   "325/16",
+   "10",
+   "37/2",
+   "41/16",
+   "585/16",
+   "113/4",
+   "257/4"
+  ],
+  [
+   "3881/64",
+   "405/64",
+   "1025/64",
+   "769/64",
+   "1825/64",
+   "405/64",
+   "3385/64",
+   "1105/64"
+  ]
+ ]
+}

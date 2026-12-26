@@ -347,4 +347,28 @@ math	FlipsOnPairs.zero_re	CircleOp.ComplexNumber.re_zero	Dec 26, 2026	the real p
 math	FlipsOnPairs.zero_im	CircleOp.ComplexNumber.im_zero	Dec 26, 2026	the imaginary part of 0
 math	FlipsOnPairs.one_re	CircleOp.ComplexNumber.re_one	Dec 26, 2026	the real part of 1
 math	FlipsOnPairs.one_im	CircleOp.ComplexNumber.im_one	Dec 26, 2026	the imaginary part of 1
+physics	LeaningHelix.Zigzag.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	LeaningHelix.Zigzag.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	LeaningHelix.Zigzag.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	LeaningHelix.Zigzag.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	LeaningHelix.Zigzag.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	LeaningHelix.Zigzag.M2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	LeaningHelix.Walker.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	LeaningHelix.Walker.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	LeaningHelix.Walker.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	LeaningHelix.Walker.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	LeaningHelix.Walker.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	LeaningHelix.Walker.M2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	LeaningHelix.Walker.M2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	LeaningHelix.Zigzag.eye	CircleOp.TwoByTwoMatrix.one	Dec 26, 2026	the identity matrix
+physics	LeaningHelix.Zigzag.zero2	CircleOp.TwoByTwoMatrix.zero	Dec 26, 2026	the matrix of 0s
+physics	LeaningHelix.Walker.G	CircleOp.ComplexNumber	Dec 26, 2026	the complex number re + im·i
+physics	LeaningHelix.Walker.G.mk	CircleOp.ComplexNumber.mk	Dec 26, 2026	a complex number from its two parts
+physics	LeaningHelix.Walker.G.re	CircleOp.ComplexNumber.re	Dec 26, 2026	the real part
+physics	LeaningHelix.Walker.G.im	CircleOp.ComplexNumber.im	Dec 26, 2026	the imaginary part
+physics	LeaningHelix.Walker.G.mul	CircleOp.ComplexNumber.mul	Dec 26, 2026	the product of two complex numbers
+physics	LeaningHelix.Walker.G.add	CircleOp.ComplexNumber.add	Dec 26, 2026	the sum of two complex numbers
+physics	LeaningHelix.Zigzag.M2.ext	CircleOp.TwoByTwoMatrix.ext	Dec 26, 2026	two matrices with the same four entries are equal
 math	FlipsOnPairs.GQ.ext	CircleOp.ComplexNumber.ext	Dec 26, 2026	two complex numbers with the same two parts are equal
+math	FlipsOnPairs.GQ.ext_iff	CircleOp.ComplexNumber.ext_iff	Dec 26, 2026	two complex numbers are equal exactly when both parts are
+physics	LeaningHelix.Zigzag.M2.ext_iff	CircleOp.TwoByTwoMatrix.ext_iff	Dec 26, 2026	two matrices are equal exactly when their entries are

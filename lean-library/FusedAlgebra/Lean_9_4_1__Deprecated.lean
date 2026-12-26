@@ -135,7 +135,8 @@ def onOneNumberSystem (constant numbers : Expr) : MetaM Expr := do
     A rename after the 1.0 one gives its day: `deprecated_alias Old.name := New.name since "2026-12-25"`.
     A name for one number system, given up for a name that works on any, says which it was:
     `deprecated_alias Old.name := New.name on Int since "2026-12-26"`. A number system of more than one word goes in
-    parentheses: `on (CircleOp.ComplexNumber Int)`. -/
+    parentheses: `on (CircleOp.ComplexNumber Int)`. The `noConfusion` helpers that Lean writes for a structure don't take
+    the number system first, since they compare two values that may be over different ones, so their lines name none. -/
 elab "deprecated_alias " old:ident " := " new:ident numbers:(onNumbers)? day:(sinceDay)? : command => liftTermElabM do
   let since ← match day with
     | none => pure "2026-11-25"
@@ -385,6 +386,7 @@ deprecated_alias EIPi.G.i := CircleOp.ComplexNumber.imaginaryUnit on Int since "
 deprecated_alias EIPi.G.circ := CircleOp.circ on (CircleOp.ComplexNumber Int) since "2026-12-26"
 deprecated_alias FlipsOnPairs.GQ := CircleOp.ComplexNumber on Moves.Fraction since "2026-12-26"
 deprecated_alias FlipsOnPairs.GQ.ext := CircleOp.ComplexNumber.ext on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.GQ.ext_iff := CircleOp.ComplexNumber.ext_iff on Moves.Fraction since "2026-12-26"
 deprecated_alias FlipsOnPairs.GQ.mk := CircleOp.ComplexNumber.mk on Moves.Fraction since "2026-12-26"
 deprecated_alias FlipsOnPairs.GQ.re := CircleOp.ComplexNumber.re on Moves.Fraction since "2026-12-26"
 deprecated_alias FlipsOnPairs.GQ.im := CircleOp.ComplexNumber.im on Moves.Fraction since "2026-12-26"
