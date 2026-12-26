@@ -20,6 +20,7 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_3__FunctionalAnalysis.lean; merged unchanged; no exact twins.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
@@ -27,6 +28,7 @@ namespace FunctionalAnalysis
 open CircleOp
 
 open scoped CircleOp
+open TwoByTwoMatrix (one add mul trace determinant)
 
 set_option linter.unusedSectionVars false
 
@@ -196,60 +198,41 @@ theorem opCirc_comm_eq {R : Type} [Lean.Grind.CommRing R] (a b : R) : opCirc a b
 
 /-! ## 5. Two noncommuting nilpotents -/
 
-structure M2 (R : Type) where
-  a : R
-  b : R
-  c : R
-  d : R
-deriving DecidableEq
-
-theorem M2.ext' {R : Type} {x y : M2 R} (h1 : x.a = y.a) (h2 : x.b = y.b) (h3 : x.c = y.c)
-    (h4 : x.d = y.d) : x = y := by
-  cases x; cases y; dsimp only at h1 h2 h3 h4; subst h1; subst h2; subst h3; subst h4; rfl
-
-section M2Ring
+section Matrices
 variable {R : Type} [Lean.Grind.CommRing R]
-namespace M2
-def one : M2 R := ⟨1, 0, 0, 1⟩
-def add (x y : M2 R) : M2 R := ⟨x.a + y.a, x.b + y.b, x.c + y.c, x.d + y.d⟩
-def mul (x y : M2 R) : M2 R :=
-  ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
-def circ (x y : M2 R) : M2 R := add (add x y) (mul x y)
-def det (x : M2 R) : R := x.a * x.d - x.b * x.c
-def tr (x : M2 R) : R := x.a + x.d
-end M2
 
 /-- Trace does not see the order of a circle operation. -/
-theorem tr_circ_swap (x y : M2 R) : M2.tr (M2.circ x y) = M2.tr (M2.circ y x) := by
-  simp only [M2.tr, M2.circ, M2.add, M2.mul]; constructive_ring
+theorem tr_circ_swap (x y : TwoByTwoMatrix R) : trace (TwoByTwoMatrix.circ x y) = trace (TwoByTwoMatrix.circ y x) := by
+  simp only [trace, TwoByTwoMatrix.circ, add, mul]; constructive_ring
 
 /-- Neither does the shifted determinant. -/
-theorem det_circ_swap (x y : M2 R) :
-    M2.det (M2.add M2.one (M2.circ x y)) = M2.det (M2.add M2.one (M2.circ y x)) := by
-  simp only [M2.det, M2.add, M2.circ, M2.mul, M2.one]; constructive_ring
+theorem det_circ_swap (x y : TwoByTwoMatrix R) :
+    determinant (add one (TwoByTwoMatrix.circ x y)) = determinant (add one (TwoByTwoMatrix.circ y x)) := by
+  simp only [determinant, add, TwoByTwoMatrix.circ, mul, one]; constructive_ring
 
 /-- N = [[0,1],[0,0]] and t·N' = [[0,0],[−t,0]], both nilpotent: their circle operation has
     det(1 + ·) = 1 and trace −t, so its eigenvalues λ satisfy (1 + λ)(1 + λ̄) = 1:
     they ride the circle |1 + z| = 1 and never reach the wall. -/
 theorem nilpotent_pair (t : R) :
-    M2.det (M2.add M2.one (M2.circ ⟨0, 1, 0, 0⟩ ⟨0, 0, -t, 0⟩)) = 1 ∧
-    M2.tr (M2.circ ⟨0, 1, 0, 0⟩ ⟨0, 0, -t, 0⟩) = -t := by
-  simp only [M2.det, M2.tr, M2.add, M2.circ, M2.mul, M2.one]; constructor <;> constructive_ring
+    determinant (add one (TwoByTwoMatrix.circ ⟨0, 1, 0, 0⟩ ⟨0, 0, -t, 0⟩)) = 1 ∧
+    trace (TwoByTwoMatrix.circ ⟨0, 1, 0, 0⟩ ⟨0, 0, -t, 0⟩) = -t := by
+  simp only [determinant, trace, add, TwoByTwoMatrix.circ, mul, one]; constructor <;> constructive_ring
 
 /-- At t = 1 the order matters… -/
 theorem nilpotent_pair_noncomm :
-    M2.circ (⟨0, 1, 0, 0⟩ : M2 Int) ⟨0, 0, -1, 0⟩ ≠ M2.circ ⟨0, 0, -1, 0⟩ ⟨0, 1, 0, 0⟩ := by decide
+    TwoByTwoMatrix.circ (⟨0, 1, 0, 0⟩ : TwoByTwoMatrix Int) ⟨0, 0, -1, 0⟩
+      ≠ TwoByTwoMatrix.circ ⟨0, 0, -1, 0⟩ ⟨0, 1, 0, 0⟩ := by decide
 
 /-- …and X = N ◯ₒ N' satisfies X² + X + 1 = 0, so its lift cubes to −1: X is a sixth
     circle root of 0, though N and N' each have spectrum {0}. -/
 theorem nilpotent_pair_sixth_root :
-    let X : M2 Int := M2.circ ⟨0, 1, 0, 0⟩ ⟨0, 0, -1, 0⟩
-    let Y := M2.add M2.one X
-    M2.mul (M2.mul Y Y) Y = ⟨-1, 0, 0, -1⟩ ∧
-    M2.mul (M2.mul (M2.mul Y Y) Y) (M2.mul (M2.mul Y Y) Y) = M2.one := by
+    let X : TwoByTwoMatrix Int := TwoByTwoMatrix.circ ⟨0, 1, 0, 0⟩ ⟨0, 0, -1, 0⟩
+    let Y := add one X
+    mul (mul Y Y) Y = ⟨-1, 0, 0, -1⟩ ∧
+    mul (mul (mul Y Y) Y) (mul (mul Y Y) Y) = one := by
   decide
 
-end M2Ring
+end Matrices
 
 /-! ## 6. Gap probabilities: the aggregate on dial k = −1 -/
 
