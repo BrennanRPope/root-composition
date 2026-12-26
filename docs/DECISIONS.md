@@ -160,6 +160,13 @@ within each group last. Changes to the axioms and core results have their own lo
 - **Refactor as soon as an inconsistency is noticed** (Dec 17, 2026). Take every chance to centralize or make things
   consistent, in code, proofs and prose, and say so in the change.
 - **Prefer the option that is better in the long run** (Dec 17, 2026), over the quicker one.
+- **Unit tests for definitions and tools** (Dec 25, 2026). A new or changed definition that others build on, and a new or
+  changed rule in a tool, comes with a test ([TESTS.md](TESTS.md)). Reason: Lean checks that a proof fits its statement, not
+  that a definition says what we mean, and nothing checked the tools that every merge leans on. Tests work out values and
+  prove nothing, so one fact still has one proof. They use Lean's own `#guard` and Python's own `unittest`, with no new package.
+- **No new repeated facts** (Dec 25, 2026). The build fails on a theorem that says what an earlier one already says; older
+  repeats are on a list that only shrinks ([LINTERS.md](LINTERS.md)). Reason: repeats were being found and cleared by hand,
+  and nothing stopped new ones from coming in.
 - **Checks: only framework checks run on every push** (Nov 29, 2026); research and slow checks run by hand
   ([CI-COVERAGE.md](CI-COVERAGE.md)). Run `python3 tools/precheck.py` before opening or updating a pull request (Dec 16, 2026;
   reworded Dec 25). Reason: it finds a forgotten generated file in seconds, and CI takes much longer to say the same.

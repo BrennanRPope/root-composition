@@ -3,6 +3,8 @@
 # compiles it and everything it imports, in import order, and only what changed since the last build.
 name = "FusedAlgebra"
 defaultTargets = ["FusedAlgebra"]
+# `lake test` builds the unit tests below (docs/TESTS.md).
+testDriver = "FusedAlgebraTest"
 # Compiled files go straight into build/ under their module paths (build/FusedAlgebra/....olean), where topic
 # files, Reality Check and the Batteries lint look for them.
 buildDir = "build"
@@ -19,3 +21,9 @@ moreLeanArgs = ["-Dlinter.extra=true", "-Dlinter.extra.unreachableTactic=true",
 # The build checks, written once and used by this package's Check.lean and by the physics package's.
 [[lean_lib]]
 name = "LibraryChecks"
+
+# The unit tests: worked values of the library's definitions, one file per library file, every file in the folder run.
+# A failing test is a build error. They hold no theorems about the mathematics, and the library never imports them. docs/TESTS.md.
+[[lean_lib]]
+name = "FusedAlgebraTest"
+globs = ["FusedAlgebraTest.+"]

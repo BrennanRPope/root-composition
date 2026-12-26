@@ -1371,7 +1371,7 @@ StatFused.skewSq_scale variables
 StatFused.sq_diff_is_xor name+variables
 StatFused.unionL name
 StatFused.union_disjoint name+variables
-StatFused.union_lift variables
+StatFused.union_lift name+variables
 StatFused.var_add name+variables
 StatFused.xor_complement name
 StatFused.xor_ind name+variables

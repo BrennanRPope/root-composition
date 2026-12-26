@@ -61,8 +61,9 @@ runs on its own, outside the author's session, would close that gap and could se
 
 ## What the reviewer checks
 
-CI already rebuilds the proofs and fails on `sorry`, new axioms, choice, real numbers in the language, a stale list
-or an oversized figure ([CI-COVERAGE.md](CI-COVERAGE.md)). Don't repeat that work. Read for what CI can't see.
+CI already rebuilds the proofs and fails on `sorry`, new axioms, choice, real numbers in the language, a theorem
+that repeats an earlier one, a stale list or an oversized figure ([CI-COVERAGE.md](CI-COVERAGE.md)). Don't repeat that
+work. Read for what CI can't see.
 
 1. **The statement says what the page claims.** Open each Lean theorem the change names and compare it with the sentence:
    same hypotheses, same generality, no named input doing the hard step unsaid
@@ -78,13 +79,20 @@ or an oversized figure ([CI-COVERAGE.md](CI-COVERAGE.md)). Don't repeat that wor
 6. **Known and new are labelled honestly,** with sources ([KNOWN-VS-NEW.md](KNOWN-VS-NEW.md)).
 7. **Names** follow [the naming rule](NAMING-RULE.md) where its script can't look: the words are the best ones and not
    taken ([NAMING-COLLISIONS.md](NAMING-COLLISIONS.md)), a sentence says what the statement says, a hypothesis says what to
-   supply, nothing is defined twice, and no name is a person's where a descriptive one exists. A line added to an
-   `old_names.txt` or a poor word added to `words.txt` is a must-fix.
-8. **Checks test the claim.** A check could fail if the claim were wrong, and compares with something other than itself.
-9. **The page reads for an outside contributor** ([DECISIONS.md](DECISIONS.md)): no quotes, session notes or counts that
-   go stale; links and pictures match the text.
-10. **`VERSION` is unchanged,** unless the maintainer is making a release.
-11. **The rules guard themselves.** A change to `.github/workflows/`, to a check or its list of exceptions, or to this page
+   supply, and nothing is defined twice. A new name matches its neighbours: the same word for the same thing as the names
+   beside it in its file and namespace, in the same order and form. No name is a person's where a descriptive one exists. A
+   line added to an `old_names.txt`, other than a renamed name's line that keeps only `variables`, or a poor word added to
+   `words.txt` is a must-fix.
+8. **One job each.** A definition, function, field or move does one thing. Call out one that does two, such as a move that
+   both does work and assembles other moves' work, or a name that needs "and" to be honest, and say how it would split.
+   Different parameters for the same action are one job.
+9. **Checks test the claim.** A check could fail if the claim were wrong, and compares with something other than itself.
+10. **Tests came along.** If a definition or a tool changed, a test changed with it, and its expected value was worked out by
+    hand ([TESTS.md](TESTS.md)).
+11. **The page reads for an outside contributor** ([DECISIONS.md](DECISIONS.md)): no quotes, session notes or counts that
+    go stale; links and pictures match the text.
+12. **`VERSION` is unchanged,** unless the maintainer is making a release.
+13. **The rules guard themselves.** A change to `.github/workflows/`, to a check or its list of exceptions, or to this page
     says so in the pull request, and doesn't loosen a check or touch the `Fable review` mark unannounced.
 
 ## How a finding is written
