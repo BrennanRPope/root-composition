@@ -114,8 +114,7 @@ theorem square_lost_by_mix_of_coasting_and_pulled_hand_equal_link_cost {now besi
   let gap := gapArrow now beside
   have two : ∀ u : Bool → Int, dot u u = u false * u false + u true * u true := fun u => total_two _
   have gap_length : gap false * gap false + gap true * gap true = size * size := by
-    have mirrored : ComplexNumber.squaredNorm (ComplexNumber.conjugate (toComplex now)) = size := by
-      rw [← now_length, two]; show now false * now false + -now true * -now true = _; constructive_ring
+    have mirrored : ComplexNumber.squaredNorm (ComplexNumber.conjugate (toComplex now)) = size := (ComplexNumber.squaredNorm_conjugate _).trans ((dot_self_eq_squaredNorm now).symm.trans now_length)
     rw [← two, show size * size = ComplexNumber.squaredNorm (ComplexNumber.conjugate (toComplex now)) * ComplexNumber.squaredNorm (toComplex beside) by rw [mirrored, ← dot_self_eq_squaredNorm, beside_length], dot_self_eq_squaredNorm]
     exact ComplexNumber.squaredNorm_mul ..
   have pulled_length : dot (turned coasting gap) (turned coasting gap) = size * size * dot coasting coasting := by
