@@ -37,6 +37,7 @@ alone
 along
 alpha
 alternating
+always
 among
 amount
 amplitude
