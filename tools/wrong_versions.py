@@ -12,16 +12,18 @@ answer left out. It copies the examples that use the definition, once for each w
 catches. Read them one by one: some are the same function written another way, or change a line that no input reaches. The
 others are gaps, and each needs an example. No check depends on it. It fails only when it couldn't do all its work: when Lean
 isn't there, or stops early on a definition as it stands, which mostly means that `lake test` hasn't been run, or goes down on a
-wrong version.
+wrong version, or when a definition's own examples take too long.
 
 What it can't tell:
 - a slip it doesn't make. A review by someone who thinks up their own is still worth having.
 - a definition that the examples only reach through another definition or a symbol such as `+`. The copy isn't used there, so
-  those examples are left out, and the report says how many were left.
-- a proof inside a definition is left out of the copies where Lean allows it, since a wrong version would only break the proof.
+  those examples are set aside, and the report says how many.
+- a slip in a proof. Those inside a definition stay as they are, and are left out of the copies where Lean allows it, since a
+  wrong version would only break them.
 
 A wrong version that runs on for ever takes long: each run of Lean is stopped after SECONDS and split in two. Those that never
-ended, or that took Lean down in another way, are counted apart and named, since no example had its say on them.
+ended, that met one of Lean's own limits, or that took Lean down in another way, are counted apart and named, since no example
+had its say on them.
 """
 import glob
 import os
@@ -29,7 +31,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from collections import namedtuple
+from collections import Counter, namedtuple
 from concurrent.futures import ThreadPoolExecutor
 
 import lean_packages
@@ -108,6 +110,8 @@ def wrong_versions(definition):
     found = []
 
     def slip(what, start, end, new):
+        if any(first <= start < last for first, last in proofs):
+            return
         line = body.count("\n", 0, start)
         shown = body.split("\n")[line].strip()
         found.append((f"line {line + 1}: {what}, in {shown[:90]}", body[:start] + new + body[end:]))
@@ -116,7 +120,7 @@ def wrong_versions(definition):
         # After "for all k" with no type given, Lean learns the type of k from its uses, so the wrong version keeps one.
         return f"(insteadOf {new} {old})" if re.search("[∀∃]", body) else new
 
-    names = names_in_scope(signature, body)
+    names, proofs = names_in_scope(signature, body), spans_of_proofs(body)
     patterns = [(m.start(), m.end()) for m in re.finditer(r"^\s*\|[^\n]*?=>|[∀∃][^,\n]*,", body, re.M)]
 
     def only_names(m):
@@ -160,8 +164,10 @@ def wrong_versions(definition):
     for m in each(r"([∀∃][^,∀∃\n]*, *)([∀∃][^,∀∃\n]*, *)", body):
         if m[1][0] != m[2][0]:
             slip("the two choices turned round", *m.span(), m[2].rstrip() + " " + m[1])
-    lines = body.split("\n")
+    lines, starts = body.split("\n"), [0] + [m.end() for m in re.finditer("\n", body)]
     for k, line in enumerate(lines):
+        if any(first <= starts[k] < last for first, last in proofs):
+            continue
         if k and line.strip() and not line.strip().startswith("|") and not line.rstrip().endswith((":=", "=>", "do")):
             found.append((f"line {k + 1} left out: {line.strip()[:90]}", "\n".join(lines[:k] + lines[k + 1:])))
     arms = [m for m in re.finditer(r"^(\s*\|[^\n]*?=>)([^\n]*)", body, re.M) if m[2].strip()]
@@ -174,7 +180,33 @@ def wrong_versions(definition):
         if wrong not in seen:
             seen.add(wrong)
             once.append((what, wrong))
+    # Two slips can read the same when a name stands more than once on a line, so those say which one they are.
+    alike, met = Counter(what for what, _ in once), Counter()
+    for k, (what, wrong) in enumerate(once):
+        if alike[what] > 1:
+            met[what] += 1
+            once[k] = (f"{what} (place {met[what]} of {alike[what]})", wrong)
     return once
+
+
+def spans_of_proofs(body):
+    """Where each `by` starts and where its proof ends: at the bracket it stands in, at a comma, or where the lines step back."""
+    spans = []
+    for m in re.finditer(r"(?<![\w.])by\b", body):
+        if spans and m.start() < spans[-1][1]:
+            continue
+        line = body[body.rfind("\n", 0, m.start()) + 1:]
+        margin, end, depth = len(line) - len(line.lstrip()), m.end(), 0
+        while end < len(body):
+            sign = body[end]
+            if depth == 0 and (sign in CLOSING or sign == ","):
+                break
+            depth += (sign in OPENING) - (sign in CLOSING)
+            if sign == "\n" and (after := re.match(r"\n( *)\S", body[end:])) and len(after[1]) <= margin:
+                break
+            end += 1
+        spans.append((m.start(), end))
+    return spans
 
 
 def each(pattern, text):
@@ -278,14 +310,17 @@ class CantRun(Exception):
 
 OUT_OF_TIME = f"it ran for more than {SECONDS} seconds"
 TOO_DEEP = "it called itself without end"
+AT_A_LIMIT = "it met one of Lean's own limits"
+LIMIT = re.compile("deep recursion|[Ss]tack overflow|maximum recursion depth|maximum number of heartbeats|out of memory")
 # How a run with no end shows in a wrong version, with the words for it. Any other stop is Lean's own trouble.
-ENDLESS = {OUT_OF_TIME: "ran out of time", TOO_DEEP: "called itself without end"}
+ENDLESS = {OUT_OF_TIME: "ran out of time", TOO_DEEP: "called itself without end", AT_A_LIMIT: "met one of Lean's own limits"}
 Report = namedtuple("Report", "lines complete")     # complete: Lean had its say on every wrong version that has an end
 
 
 class Lean:
-    """Runs copies through Lean. Verdicts: "holds" (no example catches it), "caught", "not Lean", "stopped" with
-    the reason (Lean never came to the end), and for the unchanged definition the examples that can't use a copy."""
+    """Runs copies through Lean. Verdicts: "holds" (no example catches it), "caught", "not Lean", "stopped" with the reason
+    (Lean never came to the end), "at a limit" (it did, but gave up on the copy or on an example, and no other catches it).
+    With "caught", "not Lean" and "at a limit" come the examples that failed, or Lean's words when the copy itself did."""
 
     def __init__(self, examples, side):
         self.examples, self.folder, self.why_stopped = examples, lean_packages.folder(side), ""
@@ -313,7 +348,8 @@ class Lean:
             return None
         found = {}
         for m in re.finditer(r"Copies\.lean:(\d+):\d+: error(?:\([^)]*\))?: ?([^\n]*)", output):
-            found.setdefault(int(m[1]), m[2])
+            if int(m[1]) not in found or LIMIT.search(found[int(m[1])]):      # a limit is only the reason if there is no other
+                found[int(m[1])] = m[2]
         return found
 
     def verdicts(self, bodies, left_out=frozenset()):
@@ -345,10 +381,15 @@ class Lean:
         out = {}
         for number, (lines, places_of_examples) in places.items():
             failed = [(example, proof, errors[line]) for line, (example, proof) in places_of_examples.items() if line in errors]
-            if any(line in errors for line in lines):
-                out[number] = ("not Lean", [errors[line] for line in lines if line in errors])
-            elif any(proof or message.startswith("Expression") for _, proof, message in failed):
+            in_copy = [errors[line] for line in lines if line in errors]
+            limits = [bool(LIMIT.search(message)) for message in in_copy or [message for _, _, message in failed]]
+            if in_copy:
+                out[number] = ("at a limit" if all(limits) else "not Lean", in_copy)
+            elif any((proof or message.startswith("Expression")) and not limit
+                     for (_, proof, message), limit in zip(failed, limits)):
                 out[number] = ("caught", [example for example, _, _ in failed])
+            elif any(limits):
+                out[number] = ("at a limit", [example for example, _, _ in failed])
             elif failed:
                 out[number] = ("not Lean", [example for example, _, _ in failed])
             else:
@@ -382,9 +423,9 @@ def report(definition, test, side):
     if verdict == "stopped":
         raise CantRun(f"Lean couldn't run the examples of {title} as it stands, so nothing was tried: {detail}\n"
                       "Run `lake test` in the package's folder first (docs/TESTS.md).")
-    if verdict == "not Lean" and detail and isinstance(detail[0], str):
+    if verdict in ("not Lean", "at a limit") and isinstance(detail[0], str):
         return Report([f"{title}: can't be copied, so look at it by hand ({detail[0]})"], True)
-    left_out = set(detail) if verdict in ("caught", "not Lean") else set()
+    left_out = set() if verdict == "holds" else set(detail)
     if left_out >= examples:
         return Report([f"{title}: its examples can't use a copy, so look at it by hand"], True)
     wrong = wrong_versions(definition)
@@ -392,13 +433,17 @@ def report(definition, test, side):
     parts = max(1, -(-len(wrong) // COPIES))
     for part in range(parts):
         verdicts.update(lean.verdicts({k + 1: body for k, (_, body) in enumerate(wrong) if k % parts == part}, left_out))
+    verdicts = {k: ("stopped", AT_A_LIMIT) if verdict == "at a limit" else (verdict, detail)
+                for k, (verdict, detail) in verdicts.items()}
     tried = [k for k, (verdict, _) in verdicts.items() if verdict != "not Lean"]
     through = sorted(k for k, (verdict, _) in verdicts.items() if verdict == "holds")
     stopped = sorted(k for k, (verdict, _) in verdicts.items() if verdict == "stopped")
     if not tried:
         return Report([f"{title}: no wrong version of it could be made, so look at it by hand"], True)
-    used = f"{len(examples) - len(left_out)} of its {len(examples)} examples" if left_out else f"{len(examples)} examples"
-    judged = f"{len(tried)} wrong versions, {len(through)} not caught"
+    used = f"{len(examples) - len(left_out)} examples"
+    if left_out:        # they fail on a copy of the definition as it stands, so they say nothing about a wrong one
+        used += f" ({len(left_out)} more can't use a copy)"
+    judged = f"{len(tried)} wrong versions: {len(tried) - len(through) - len(stopped)} caught, {len(through)} not caught"
     if stopped and len(stopped) == len(tried):
         judged = f"none of its {len(tried)} wrong versions could be judged"
     elif stopped:
