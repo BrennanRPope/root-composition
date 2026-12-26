@@ -77,7 +77,7 @@ No run got past the limit: 204 of them, with 20 to 400 strands, four strengths, 
 ## 4. What it does for each side
 
 - **For quantum theory:** how long many strands keep a direction. It is a floor under the length of their average hand, for any number of ticks, with the fading counted as a miss.
-- **For relativity:** the clock net's rule for one gap is no longer only given. It is what the average hand of many strands does, within a limit, with its pull worked out from the strands. Before this page that was a trial. Here the turn for each two strands is put in, and the pull comes out. [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md) goes the other way: it takes that there is a pull, and a turn for each two comes out. So one of the two has to be given. The two pages together don't get both from nothing.
+- **For relativity:** the clock net's rule for one gap is no longer only given. It is what the average hand of many strands does, within a limit, with its pull worked out from the strands. Before this page that was a trial. What is new is the pull's shape and strength. That clocks pull at all is given already, by axiom 3b, and for a clock made of strands it gives some two strands a turn ([3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md)). So the way from the turn to a pull is a consistency check for 3b, not a second reason for it.
 
 It is still listed as a link and not offered as a shared piece ([BOTH-SIDES](../../../../../docs/BOTH-SIDES.md)). The two are one limit read twice, the relativity half speaks of a single gap and not yet of a net of clocks, and that a clock is made of strands is assumed.
 
