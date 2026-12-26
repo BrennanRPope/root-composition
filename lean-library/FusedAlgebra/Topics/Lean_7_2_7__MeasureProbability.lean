@@ -4,7 +4,8 @@
 
   Companion page: ../index.html.  Numbers: ../checks.py.
   Core Lean 4.37 only (no mathlib), no `sorry`.  Intended module path:
-  FusedAlgebra/Topics/Lean_7_2_7__MeasureProbability.lean (imports Base and Topics.Lean_7_2_8__Statistics).
+  FusedAlgebra/Topics/Lean_7_2_7__MeasureProbability.lean (imports Base, Topics.Lean_7_2_8__Statistics
+  and Topics.Lean_5_2_4__DialPointProcesses).
 
   1. Sugeno λ-measures (Sugeno 1974).  A finite set of atoms with densities gᵢ;
      μ(A) is the aggregate of A's densities on dial k = λ.  Disjoint union is
@@ -24,6 +25,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
+import FusedAlgebra.Topics.Lean_5_2_4__DialPointProcesses
 import FusedAlgebra.Topics.Lean_7_2_8__Statistics
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -45,25 +47,21 @@ The core's facts about aggregates, read on a measure:
 - the lift: 1 + λ·μ(A) = ∏ (1 + λ·gᵢ) (`CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`);
 - λ = 0 is an ordinary additive measure (`CircleOp.aggregate_zero_eq_sumL`). -/
 
-/-- λ·μ is the plain circle operation of the scaled densities λ·gᵢ. -/
-theorem lam_scale (k : Moves.Fraction) (l : List Moves.Fraction) :
-    k * (chain k l).aggregate = foldCirc (l.map (fun g => k * g)) := by
-  have c := Moves.aggregate_map_rescale (k := k) (k' := 1) (s := k) (by constructive_ring) l fun x => x
-  rwa [List.map_id', aggregate_one_eq_foldCirc] at c
+-- `lam_scale` (λ·μ is the plain circle operation of the scaled densities λ·gᵢ): same statement as
+-- `DialPointProcesses.fold_scale`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- Möbius masses are cube corners: 1 + λμ(A) = Σ over sub-lists S of ∏_{i∈S} λgᵢ. -/
 theorem lam_corners (k : Moves.Fraction) (l : List Moves.Fraction) :
     1 + k * (chain k l).aggregate = sumL ((groups (l.map (fun g => k * g))).map prodL) := by
-  rw [lam_scale, one_add_foldCirc_eq_corners]
+  rw [DialPointProcesses.fold_scale, one_add_foldCirc_eq_corners]
 
 /-- The three-atom expansion: layer 1, layer 2 weighted λ, layer 3 weighted λ². -/
 theorem lam_three (k a b c : Moves.Fraction) :
     (chain k [a, b, c]).aggregate = (a + b + c) + k * (a * b + a * c + b * c) + k * k * (a * b * c) := by
   rw [Moves.Borrowed.groupBy_three]; constructive_ring
 
-/-- λ = −1: μ(A) = 1 − ∏(1 − gᵢ), the chance at least one atom fires. -/
-theorem lam_neg_one (l : List Moves.Fraction) : (chain (-1) l).aggregate = 1 - prodL (l.map (fun g => 1 - g)) := by
-  rw [← StatFused.union_misses l]; constructive_ring
+-- `lam_neg_one` (λ = −1: μ(A) = 1 − ∏(1 − gᵢ), the chance at least one atom fires): same statement as
+-- `DialPointProcesses.fold_fermion`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- Order of the atoms never matters. -/
 theorem lam_comm_two (k : Moves.Fraction) (A B : List Moves.Fraction) : (chain k (A ++ B)).aggregate = (chain k (B ++ A)).aggregate := by
@@ -168,7 +166,7 @@ theorem no_norm_past_wall (k : Moves.Fraction) (hk : k ≤ -1) (l : List Moves.F
 
 /-- At k = −1 the only way to reach 1 is a sure atom: the product of misses vanishes. -/
 theorem sure_atom (l : List Moves.Fraction) (h : (chain (-1) l).aggregate = 1) : prodL (l.map (fun g => 1 - g)) = 0 := by
-  rw [lam_neg_one] at h; constructive_linarith
+  rw [DialPointProcesses.fold_fermion] at h; constructive_linarith
 
 theorem prodL_eq_zero (l : List Moves.Fraction) (h : prodL l = 0) : (0 : Moves.Fraction) ∈ l :=
   Moves.mem_of_prodL_eq_zero (fun e => Lean.Grind.Field.zero_ne_one e.symm)

@@ -258,7 +258,6 @@ CircleOp.ChaosComposition.logistic4 name
 CircleOp.ChaosComposition.logistic_iter_fold name+variables
 CircleOp.ChaosComposition.mod_two_pow_succ_half name
 CircleOp.ChaosComposition.msq_ne_wall name+variables
-CircleOp.ChaosComposition.odd_ne_even name
 CircleOp.ChaosComposition.order_invisible name
 CircleOp.ChaosComposition.order_is_a_shift name
 CircleOp.ChaosComposition.order_periodic name+variables
@@ -893,8 +892,6 @@ CircleOp.Toric.P2.chart_cover name
 CircleOp.Toric.P2.chart_injective variables
 CircleOp.Toric.P2.chart_trans variables
 CircleOp.Toric.P2.fan_count name
-CircleOp.Toric.P2.inv_inv' name
-CircleOp.Toric.P2.inv_ne variables
 CircleOp.Toric.P2.inv_pow' name
 CircleOp.Toric.P2.origin_in_one_chart name
 CircleOp.Toric.P2.pw name
@@ -1168,7 +1165,6 @@ ComplexAnalysis.Mob.α name
 ComplexAnalysis.Mob.β name
 ComplexAnalysis.Mob.γ name
 ComplexAnalysis.Mob.δ name
-ComplexAnalysis.affine_compose name
 ComplexAnalysis.affine_fixing_wall name+variables
 ComplexAnalysis.cayley_tan name+variables
 ComplexAnalysis.circle_closed name+variables
@@ -2786,8 +2782,6 @@ MeasureProbability.lam_comm_two name
 MeasureProbability.lam_corners name
 MeasureProbability.lam_equal_atoms name
 MeasureProbability.lam_incl_excl name
-MeasureProbability.lam_neg_one name
-MeasureProbability.lam_scale name
 MeasureProbability.lam_three name
 MeasureProbability.martingale_step name+variables
 MeasureProbability.no_norm_past_wall name+variables
@@ -5266,7 +5260,6 @@ NumberJobs.quaternions_in_join name
 NumberJobs.spaceI name
 NumberJobs.space_i name
 NumberJobs.split_in_join name
-NumberJobs.sq_nonneg' name
 NumberJobs.th1 name
 NumberJobs.th2 name
 NumberJobs.vcirc name
@@ -6348,7 +6341,6 @@ StatFused.union_corners name
 StatFused.union_disjoint name+variables
 StatFused.union_general name
 StatFused.union_lift name+variables
-StatFused.union_misses name
 StatFused.union_pieces name
 StatFused.var_add name+variables
 StatFused.xor_complement name

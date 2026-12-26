@@ -160,12 +160,8 @@ theorem order_is_a_shift (p q : Int × Int) :
 /-- A 0/1 digit. -/
 def bit (b : Bool) : Nat := if b then 1 else 0
 
-/-- An odd number is never even: 2a + 1 ≠ 2b. -/
-private theorem odd_ne_even (a b : Nat) : 2 * a + 1 ≠ 2 * b := by
-  intro h
-  have h1 : (2 * a + 1) % 2 = 1 := by rw [Nat.add_comm, Nat.add_mul_mod_self_left]
-  have h2 : (2 * b) % 2 = 0 := Nat.mul_mod_right 2 b
-  rw [h] at h1; rw [h1] at h2; exact Nat.one_ne_zero h2
+-- `odd_ne_even` (an odd number is never even: 2a + 1 ≠ 2b): same statement as
+-- `WholeNumberFacts.two_mul_add_one_ne_two_mul`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- Run a word of the two branches x ↦ 2x + b (b = 0, 1), the first letter applied last.
     Their centres are 0 and −1, so they do not commute. -/
@@ -193,8 +189,8 @@ theorem runB_free : ∀ (w v : List Bool), w.length = v.length → runB w 0 = ru
     have hb : b = c := by
       cases b <;> cases c <;> simp only [bit, ↓reduceIte, Bool.false_eq_true, Nat.add_zero] at e
       · rfl
-      · exact absurd e.symm (odd_ne_even _ _)
-      · exact absurd e (odd_ne_even _ _)
+      · exact absurd e.symm (WholeNumberFacts.two_mul_add_one_ne_two_mul _ _)
+      · exact absurd e (WholeNumberFacts.two_mul_add_one_ne_two_mul _ _)
       · rfl
     subst hb
     have : runB w 0 = runB v 0 := by

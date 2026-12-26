@@ -5961,7 +5961,6 @@ FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.mul_re'
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Eis.ext'	
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.I_mul_I	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Mob.ext'	
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.affine_compose	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.affine_fixing_wall	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.cayley_tan	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.circle_closed	propext
@@ -6133,8 +6132,6 @@ FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_comm_t
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_corners	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_equal_atoms	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_incl_excl	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_neg_one	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_scale	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_three	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.martingale_step	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.mass_eq_aggregate	propext, Quot.sound
@@ -6267,7 +6264,6 @@ FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_corners	propext, Quot
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_disjoint	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_general	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_lift	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_misses	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_neg_foldCirc	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_pieces	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.var_add	propext, Quot.sound
@@ -6915,8 +6911,6 @@ FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_tr
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_wind	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.fan_count	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inChart_iff	propext
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inv_inv'	
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inv_ne	
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inv_pow'	
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.origin_in_one_chart	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.pow_succ_eq_zero	
