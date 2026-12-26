@@ -30,6 +30,8 @@ private def clock : Ops (Fin 5) := ⟨0, (· + ·), (- ·), fun a b => a + b + a
 #guard A1 { clock with add := fun a _ => a } ∧ ¬ A2 { clock with add := fun a _ => a }
 #guard A1 { clock with add := fun _ b => b } ∧ ¬ A2 { clock with add := fun _ b => b }
 #guard ¬ A1 { clock with add := fun a b => -(a + b) } ∧ A2 { clock with add := fun a b => -(a + b) }
+-- a·a·b does neither, though with a 0 anywhere it seems to: 1 and 2 give 2 or 4, and 2, 1 and 1 give 1 or 4.
+#guard ¬ A1 { clock with add := fun a b => a * a * b } ∧ ¬ A2 { clock with add := fun a b => a * a * b }
 -- Adding 0 on the right changes nothing (A3). Taking away has that too, though not on the left.
 #guard A3 { clock with add := fun a b => a - b }
 #guard ¬ A3 { clock with add := fun a b => b - a }
@@ -44,6 +46,7 @@ private def clock : Ops (Fin 5) := ⟨0, (· + ·), (- ·), fun a b => a + b + a
 #guard ¬ M1 { clock with circ := fun a _ => a } ∧ M2 { clock with circ := fun a _ => a }
 #guard ¬ M1 { clock with circ := fun _ b => b } ∧ M2 { clock with circ := fun _ b => b }
 #guard M1 { clock with circ := fun a b => -(a + b) } ∧ ¬ M2 { clock with circ := fun a b => -(a + b) }
+#guard ¬ M1 { clock with circ := fun a b => a * a * b } ∧ ¬ M2 { clock with circ := fun a b => a * a * b }
 -- Whatever meets the wall on the right becomes the wall (M3). "The second of the two" does that, and "the first" doesn't.
 #guard M3 { clock with circ := fun _ b => b }
 #guard ¬ M3 { clock with circ := fun a _ => a }
@@ -52,6 +55,8 @@ private def clock : Ops (Fin 5) := ⟨0, (· + ·), (- ·), fun a b => a + b + a
 #guard M4 { clock with circ := fun a _ => a }
 -- With "the first of the two" for adding, both sides are a ∘ b.
 #guard M4 { clock with add := fun a _ => a }
+-- With taking away for adding, the brackets count: a = (a − a) − (−a), where a − (a − (−a)) would be −a.
+#guard M4 { clock with add := fun a b => a - b, circ := fun a _ => a }
 #guard ¬ M4 { clock with circ := fun _ b => b + 1 }
 #guard ¬ M4 { clock with circ := (· * ·) }
 
