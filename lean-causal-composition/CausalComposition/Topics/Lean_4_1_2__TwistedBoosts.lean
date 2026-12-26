@@ -19,7 +19,7 @@
 
   Speeds are half-velocities on the disk: a velocity β in the plane becomes the
   complex number t = tanh(φ/2)·(direction), which is "half a kick" (t ⊕ t = β).
-  Complex numbers are pairs of rationals. The dial q is the landscape's q, the
+  Complex numbers have fraction parts. The dial q is the landscape's q, the
   number in the denominator 1 − q·ab of the one-dimensional law:
   q = −1 relativity (c = 1), q = 0 Galilean, q = +1 rotations (tangent addition).
 
@@ -46,53 +46,46 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
+import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 import CausalComposition.Topics.Lean_5_2_1__Thermodynamics
 import CausalComposition.Topics.Lean_4_1_1__Relativity
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace TwistedBoosts
 open CircleOp ThermoFused Relativity
+open CircleOp.ComplexNumber (conjugate conjugate_conjugate ofReal squaredNorm squaredNorm_conjugate re_add im_add re_mul im_mul
+  re_one im_one)
 
 open scoped CircleOp
 
 theorem star_def (a b : Moves.Fraction) : a ◯ b = a + b + a * b := rfl
 
-/-! ## 0. Complex numbers as pairs of rationals -/
+/-! ## 0. Complex numbers with fraction parts
 
-structure C where
-  re : Moves.Fraction
-  im : Moves.Fraction
-
-@[ext] theorem C.ext' {x y : C} (h1 : x.re = y.re) (h2 : x.im = y.im) : x = y := by
-  cases x; cases y; simp_all
-
-def C.one : C := ⟨1, 0⟩
-def C.add (x y : C) : C := ⟨x.re + y.re, x.im + y.im⟩
-def C.mul (x y : C) : C := ⟨x.re * y.re - x.im * y.im, x.re * y.im + x.im * y.re⟩
-def C.conj (x : C) : C := ⟨x.re, -x.im⟩
-def C.smul (r : Moves.Fraction) (x : C) : C := ⟨r * x.re, r * x.im⟩
-def C.nsq (x : C) : Moves.Fraction := x.re * x.re + x.im * x.im
+They are the library's complex numbers, `ComplexNumber Moves.Fraction` (`Foundations/Lean_7_2_2__ComplexNumber`), and the
+matrices are the shared 2×2 matrix with them as entries (`Foundations/Lean_7_1_2__TwoByTwoMatrix`). -/
 
 /-- Dot and cross of two plane vectors u = (a, b), v = (c, d). -/
-def dot (u v : C) : Moves.Fraction := u.re * v.re + u.im * v.im
-def cross (u v : C) : Moves.Fraction := u.re * v.im - u.im * v.re
+def dot (u v : ComplexNumber Moves.Fraction) : Moves.Fraction := u.re * v.re + u.im * v.im
+def cross (u v : ComplexNumber Moves.Fraction) : Moves.Fraction := u.re * v.im - u.im * v.re
 
 /-- **The corner splits**: ū·v = (u·v) + i(u × v). -/
-theorem corner_split (u v : C) : C.mul (C.conj u) v = ⟨dot u v, cross u v⟩ := by
-  ext <;> simp [C.mul, C.conj, dot, cross] <;> constructive_ring
+theorem corner_split (u v : ComplexNumber Moves.Fraction) : conjugate u * v = ⟨dot u v, cross u v⟩ := by
+  ext <;> simp [conjugate, dot, cross] <;> constructive_ring
 
 /-- The other order is the conjugate: v̄·u = conj(ū·v). -/
-theorem corner_swap (u v : C) : C.mul (C.conj v) u = C.conj (C.mul (C.conj u) v) := by
-  ext <;> simp [C.mul, C.conj] <;> constructive_ring
+theorem corner_swap (u v : ComplexNumber Moves.Fraction) : conjugate v * u = conjugate (conjugate u * v) := by
+  ext <;> simp [conjugate] <;> constructive_ring
 
-theorem cross_anti (u v : C) : cross v u = - cross u v := by unfold cross; constructive_ring
-theorem dot_symm (u v : C) : dot v u = dot u v := by unfold dot; constructive_ring
+theorem cross_anti (u v : ComplexNumber Moves.Fraction) : cross v u = - cross u v := by unfold cross; constructive_ring
+theorem dot_symm (u v : ComplexNumber Moves.Fraction) : dot v u = dot u v := by unfold dot; constructive_ring
 
 /-- The cross part is twice the signed area of the triangle 0, u, v (shoelace). -/
-def area2 (p r s : C) : Moves.Fraction :=
+def area2 (p r s : ComplexNumber Moves.Fraction) : Moves.Fraction :=
   (r.re - p.re) * (s.im - p.im) - (r.im - p.im) * (s.re - p.re)
 
-theorem cross_is_area (u v : C) : cross u v = area2 ⟨0, 0⟩ u v := by
+theorem cross_is_area (u v : ComplexNumber Moves.Fraction) : cross u v = area2 ⟨0, 0⟩ u v := by
   unfold cross area2; constructive_arith
 
 /-- Collinear speeds (both on the real axis) have no cross part. -/
@@ -100,70 +93,56 @@ theorem cross_collinear (a c : Moves.Fraction) : cross ⟨a, 0⟩ ⟨c, 0⟩ = 0
 
 /-! ## 1. The boost of the dial -/
 
-/-- A 2×2 matrix of complex numbers [[a, b], [c, d]]. -/
-structure M where
-  a : C
-  b : C
-  c : C
-  d : C
-
-@[ext] theorem M.ext' {x y : M} (h1 : x.a = y.a) (h2 : x.b = y.b) (h3 : x.c = y.c)
-    (h4 : x.d = y.d) : x = y := by
-  cases x; cases y; simp_all
-
-def M.mul (x y : M) : M :=
-  ⟨C.add (C.mul x.a y.a) (C.mul x.b y.c), C.add (C.mul x.a y.b) (C.mul x.b y.d),
-   C.add (C.mul x.c y.a) (C.mul x.d y.c), C.add (C.mul x.c y.b) (C.mul x.d y.d)⟩
-
 /-- The dial's boost B_q(u) = [[1, u], [−q·ū, 1]]. -/
-def boost (q : Moves.Fraction) (u : C) : M := ⟨C.one, u, C.smul (-q) (C.conj u), C.one⟩
+def boost (q : Moves.Fraction) (u : ComplexNumber Moves.Fraction) : TwoByTwoMatrix (ComplexNumber Moves.Fraction) :=
+  ⟨1, u, ofReal (-q) * conjugate u, 1⟩
 
 /-- At q = −1 on the real axis it is the relativity page's [[1, u], [u, 1]]. -/
 theorem boost_real (u : Moves.Fraction) :
     boost (-1) ⟨u, 0⟩ = ⟨⟨1, 0⟩, ⟨u, 0⟩, ⟨u, 0⟩, ⟨1, 0⟩⟩ := by
-  ext <;> simp [boost, C.one, C.smul, C.conj] <;> constructive_ring
+  ext <;> simp [boost, ofReal, conjugate] <;> constructive_ring
 
 /-- The two entries that carry the twist: X ± iY. -/
-def tX (q : Moves.Fraction) (u v : C) : Moves.Fraction := 1 - q * dot u v
-def tY (q : Moves.Fraction) (u v : C) : Moves.Fraction := q * cross u v
+def tX (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) : Moves.Fraction := 1 - q * dot u v
+def tY (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) : Moves.Fraction := q * cross u v
 
 /-! ## 2. The product of two boosts -/
 
 /-- **Two boosts**: B(u)·B(v) = [[X + iY, u + v], [−q·(ū + v̄), X − iY]]. -/
-theorem boost_mul (q : Moves.Fraction) (u v : C) :
-    M.mul (boost q u) (boost q v)
-      = ⟨⟨tX q u v, tY q u v⟩, C.add u v, C.smul (-q) (C.conj (C.add u v)),
+theorem boost_mul (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) :
+    boost q u * boost q v
+      = ⟨⟨tX q u v, tY q u v⟩, u + v, ofReal (-q) * conjugate (u + v),
          ⟨tX q u v, - tY q u v⟩⟩ := by
-  ext <;> simp [M.mul, boost, C.add, C.mul, C.one, C.smul, C.conj, tX, tY, dot, cross] <;> constructive_ring
+  ext <;> simp [boost, ofReal, conjugate, tX, tY, dot, cross] <;> constructive_ring
 
 /-- The top-left entry is 1 − q·u·v̄ and the bottom-right is 1 − q·ū·v. -/
-theorem entry_tl (q : Moves.Fraction) (u v : C) :
-    C.add C.one (C.smul (-q) (C.mul u (C.conj v))) = ⟨tX q u v, tY q u v⟩ := by
-  ext <;> simp [C.add, C.one, C.smul, C.mul, C.conj, tX, tY, dot, cross] <;> constructive_ring
+theorem entry_tl (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) :
+    1 + ofReal (-q) * (u * conjugate v) = ⟨tX q u v, tY q u v⟩ := by
+  ext <;> simp [ofReal, conjugate, tX, tY, dot, cross] <;> constructive_ring
 
-theorem entry_br (q : Moves.Fraction) (u v : C) :
-    C.add C.one (C.smul (-q) (C.mul (C.conj u) v)) = ⟨tX q u v, - tY q u v⟩ := by
-  ext <;> simp [C.add, C.one, C.smul, C.mul, C.conj, tX, tY, dot, cross] <;> constructive_ring
+theorem entry_br (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) :
+    1 + ofReal (-q) * (conjugate u * v) = ⟨tX q u v, - tY q u v⟩ := by
+  ext <;> simp [ofReal, conjugate, tX, tY, dot, cross] <;> constructive_ring
 
 /-- The diagonal entries are conjugates. -/
-theorem diag_conj (q : Moves.Fraction) (u v : C) :
-    (M.mul (boost q u) (boost q v)).a = C.conj (M.mul (boost q u) (boost q v)).d := by
-  rw [boost_mul]; ext <;> simp [C.conj] <;> constructive_ring
+theorem diag_conj (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) :
+    (boost q u * boost q v).topLeft = conjugate (boost q u * boost q v).bottomRight := by
+  rw [boost_mul]; ext <;> simp [conjugate] <;> constructive_ring
 
 /-- In one dimension at q = −1 this is the relativity page's (1 + uv)·B(u ⊕ v). -/
 theorem boost_mul_real (u v : Moves.Fraction) :
-    M.mul (boost (-1) ⟨u, 0⟩) (boost (-1) ⟨v, 0⟩)
+    (boost (-1) ⟨u, 0⟩) * (boost (-1) ⟨v, 0⟩)
       = ⟨⟨1 + u * v, 0⟩, ⟨u + v, 0⟩, ⟨u + v, 0⟩, ⟨1 + u * v, 0⟩⟩ := by
-  rw [boost_mul]; ext <;> simp [tX, tY, dot, cross, C.add, C.smul, C.conj] <;> constructive_ring
+  rw [boost_mul]; ext <;> simp [tX, tY, dot, cross, ofReal, conjugate] <;> constructive_ring
 
 /-! ## 3. The twist -/
 
 /-- **No twist exactly when the cross part is switched off**: X + iY = X − iY ⇔ q·(u × v) = 0. -/
-theorem twist_trivial_iff (q : Moves.Fraction) (u v : C) :
-    (⟨tX q u v, tY q u v⟩ : C) = ⟨tX q u v, - tY q u v⟩ ↔ q * cross u v = 0 := by
+theorem twist_trivial_iff (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) :
+    (⟨tX q u v, tY q u v⟩ : ComplexNumber Moves.Fraction) = ⟨tX q u v, - tY q u v⟩ ↔ q * cross u v = 0 := by
   constructor
   · intro h
-    have h2 : tY q u v = - tY q u v := congrArg C.im h
+    have h2 : tY q u v = - tY q u v := congrArg ComplexNumber.im h
     unfold tY at h2; constructive_linarith
   · intro h
     ext
@@ -176,17 +155,17 @@ theorem collinear_no_twist (q a c : Moves.Fraction) : tY q ⟨a, 0⟩ ⟨c, 0⟩
   unfold tY cross; constructive_arith
 
 /-- The Galilean dial q = 0 never twists, in any directions. -/
-theorem galilean_no_twist (u v : C) : tY 0 u v = 0 ∧ tX 0 u v = 1 := by
+theorem galilean_no_twist (u v : ComplexNumber Moves.Fraction) : tY 0 u v = 0 ∧ tX 0 u v = 1 := by
   unfold tY tX; constructor <;> constructive_ring
 
 /-- The twist as a rational point on the unit circle: cos ω and sin ω. -/
-def cosT (q : Moves.Fraction) (u v : C) : Moves.Fraction :=
+def cosT (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) : Moves.Fraction :=
   (tX q u v * tX q u v - tY q u v * tY q u v) / (tX q u v * tX q u v + tY q u v * tY q u v)
-def sinT (q : Moves.Fraction) (u v : C) : Moves.Fraction :=
+def sinT (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) : Moves.Fraction :=
   2 * tX q u v * tY q u v / (tX q u v * tX q u v + tY q u v * tY q u v)
 
 /-- It lies on the unit circle. -/
-theorem twist_on_circle (q : Moves.Fraction) (u v : C)
+theorem twist_on_circle (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction)
     (h : tX q u v * tX q u v + tY q u v * tY q u v ≠ 0) :
     cosT q u v * cosT q u v + sinT q u v * sinT q u v = 1 := by
   unfold cosT sinT
@@ -205,16 +184,16 @@ theorem twist_on_circle (q : Moves.Fraction) (u v : C)
   constructive_arith
 
 /-- The twist turns X − iY into X + iY: e^{iω}·(X − iY) = X + iY. -/
-theorem twist_turns (q : Moves.Fraction) (u v : C)
+theorem twist_turns (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction)
     (h : tX q u v * tX q u v + tY q u v * tY q u v ≠ 0) :
-    C.mul ⟨cosT q u v, sinT q u v⟩ ⟨tX q u v, - tY q u v⟩ = ⟨tX q u v, tY q u v⟩ := by
+    (⟨cosT q u v, sinT q u v⟩ : ComplexNumber Moves.Fraction) * ⟨tX q u v, - tY q u v⟩ = ⟨tX q u v, tY q u v⟩ := by
   unfold cosT sinT
   generalize tX q u v = X at *
   generalize tY q u v = Y at *
-  ext <;> simp [C.mul] <;> constructive_arith
+  ext <;> simp <;> constructive_arith
 
 /-- **The half-angle of the twist**: tan(ω/2) = sin ω/(1 + cos ω) = Y/X = q(u × v)/(1 − q(u·v)). -/
-theorem twist_half_angle (q : Moves.Fraction) (u v : C) (hX : tX q u v ≠ 0)
+theorem twist_half_angle (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) (hX : tX q u v ≠ 0)
     (h : tX q u v * tX q u v + tY q u v * tY q u v ≠ 0) :
     sinT q u v / (1 + cosT q u v) = tY q u v / tX q u v := by
   unfold cosT sinT
@@ -231,96 +210,92 @@ theorem twist_half_angle (q : Moves.Fraction) (u v : C) (hX : tX q u v ≠ 0)
 /-! ## 4. Order matters only through the twist -/
 
 /-- The fused sum's denominator D = 1 − q·ū·v, and the other order's is its conjugate. -/
-def den (q : Moves.Fraction) (u v : C) : C := ⟨tX q u v, - tY q u v⟩
+def den (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) : ComplexNumber Moves.Fraction := ⟨tX q u v, - tY q u v⟩
 
-theorem den_swap (q : Moves.Fraction) (u v : C) : den q v u = C.conj (den q u v) := by
-  ext <;> simp [den, C.conj, tX, tY, dot, cross] <;> constructive_ring
+theorem den_swap (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) : den q v u = conjugate (den q u v) := by
+  ext <;> simp [den, conjugate, tX, tY, dot, cross] <;> constructive_ring
 
 /-- u ⊕ v = (u + v)·D̄/|D|² (that is (u + v)/D), written without complex division. -/
-def oplus (q : Moves.Fraction) (u v : C) : C :=
-  C.smul (1 / C.nsq (den q u v)) (C.mul (C.add u v) (C.conj (den q u v)))
+def oplus (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) : ComplexNumber Moves.Fraction :=
+  ofReal (1 / squaredNorm (den q u v)) * ((u + v) * conjugate (den q u v))
 
 /-- The twist D̄/D = D̄²/|D|². -/
-def twist (q : Moves.Fraction) (u v : C) : C :=
-  C.smul (1 / C.nsq (den q u v)) (C.mul (C.conj (den q u v)) (C.conj (den q u v)))
+def twist (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) : ComplexNumber Moves.Fraction :=
+  ofReal (1 / squaredNorm (den q u v)) * (conjugate (den q u v) * conjugate (den q u v))
 
 /-- The twist is exactly the unit-circle point (cos ω, sin ω) of section 3. -/
-theorem twist_eq (q : Moves.Fraction) (u v : C) :
+theorem twist_eq (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) :
     twist q u v = ⟨cosT q u v, sinT q u v⟩ := by
   unfold twist cosT sinT den
   generalize tX q u v = X at *
   generalize tY q u v = Y at *
-  ext <;> simp only [C.smul, C.mul, C.conj, C.nsq] <;>
+  ext <;> simp only [ofReal, conjugate, squaredNorm, re_add, im_add, re_mul, im_mul] <;>
     rw [show X * X + -Y * -Y = X * X + Y * Y by constructive_ring] <;>
     simp only [OrderedFieldFacts.div_def] <;> constructive_ring
 
 /-- **Order swap**: u ⊕ v = twist(u, v) · (v ⊕ u). -/
-theorem order_swap (q : Moves.Fraction) (u v : C)
+theorem order_swap (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction)
     (h : tX q u v * tX q u v + tY q u v * tY q u v ≠ 0) :
-    oplus q u v = C.mul (twist q u v) (oplus q v u) := by
+    oplus q u v = twist q u v * oplus q v u := by
   have hs := den_swap q u v
   unfold oplus twist
   rw [hs]
-  have hn : C.nsq (C.conj (den q u v)) = C.nsq (den q u v) := by
-    simp only [C.nsq, C.conj] <;> constructive_ring
-  rw [hn]
-  have hd : C.conj (C.conj (den q u v)) = den q u v := by ext <;> simp [C.conj] <;> constructive_ring
-  rw [hd]
+  rw [squaredNorm_conjugate, conjugate_conjugate]
   unfold den
-  have hadd : C.add v u = C.add u v := by ext <;> simp [C.add] <;> constructive_ring
-  rw [hadd]
+  rw [show v + u = u + v by constructive_ring]
   generalize tX q u v = X at *
   generalize tY q u v = Y at *
-  generalize C.add u v = s
-  ext <;> simp [C.smul, C.mul, C.conj, C.nsq] <;> constructive_arith
+  generalize u + v = s
+  ext <;> simp [ofReal, conjugate, squaredNorm] <;> constructive_arith
 
 /-! ## 5. One shape per dial, and the light wall in every direction -/
 
 /-- The dial's shape [[α, β], [−q·β̄, ᾱ]]. -/
-def shape (q : Moves.Fraction) (α β : C) : M := ⟨α, β, C.smul (-q) (C.conj β), C.conj α⟩
+def shape (q : Moves.Fraction) (α β : ComplexNumber Moves.Fraction) : TwoByTwoMatrix (ComplexNumber Moves.Fraction) :=
+  ⟨α, β, ofReal (-q) * conjugate β, conjugate α⟩
 
 /-- Boosts have the shape. -/
-theorem boost_shape (q : Moves.Fraction) (u : C) : boost q u = shape q C.one u := by
-  ext <;> simp [boost, shape, C.one, C.conj] <;> constructive_ring
+theorem boost_shape (q : Moves.Fraction) (u : ComplexNumber Moves.Fraction) : boost q u = shape q 1 u := by
+  ext <;> simp [boost, shape, conjugate] <;> constructive_ring
 
 /-- **The shape is closed under products**: one group for each q
     (q = −1 the Lorentz spin group SU(1,1), q = 0 the Galilean one, q = +1 SU(2)). -/
-theorem shape_mul (q : Moves.Fraction) (α β γ δ : C) :
-    M.mul (shape q α β) (shape q γ δ)
-      = shape q (C.add (C.mul α γ) (C.smul (-q) (C.mul β (C.conj δ))))
-                (C.add (C.mul α δ) (C.mul β (C.conj γ))) := by
-  ext <;> simp [M.mul, shape, C.add, C.mul, C.smul, C.conj] <;> constructive_ring
+theorem shape_mul (q : Moves.Fraction) (α β γ δ : ComplexNumber Moves.Fraction) :
+    shape q α β * shape q γ δ
+      = shape q (α * γ + ofReal (-q) * (β * conjugate δ))
+                (α * δ + β * conjugate γ) := by
+  ext <;> simp [shape, ofReal, conjugate] <;> constructive_ring
 
 /-- Determinant of the shape: |α|² + q·|β|². -/
-def sdet (q : Moves.Fraction) (α β : C) : Moves.Fraction := C.nsq α + q * C.nsq β
+def sdet (q : Moves.Fraction) (α β : ComplexNumber Moves.Fraction) : Moves.Fraction := squaredNorm α + q * squaredNorm β
 
 /-- **The determinant multiplies** (a two-square identity for each q). -/
-theorem sdet_mul (q : Moves.Fraction) (α β γ δ : C) :
-    sdet q (C.add (C.mul α γ) (C.smul (-q) (C.mul β (C.conj δ))))
-           (C.add (C.mul α δ) (C.mul β (C.conj γ)))
+theorem sdet_mul (q : Moves.Fraction) (α β γ δ : ComplexNumber Moves.Fraction) :
+    sdet q (α * γ + ofReal (-q) * (β * conjugate δ))
+           (α * δ + β * conjugate γ)
       = sdet q α β * sdet q γ δ := by
-  simp only [sdet, C.nsq, C.add, C.mul, C.smul, C.conj] <;> constructive_ring
+  simp only [sdet, squaredNorm, ofReal, conjugate, re_add, im_add, re_mul, im_mul] <;> constructive_ring
 
 /-- For two boosts: |1 − q·ū·v|² + q·|u + v|² = (1 + q|u|²)(1 + q|v|²). -/
-theorem boost_det (q : Moves.Fraction) (u v : C) :
-    C.nsq (den q u v) + q * C.nsq (C.add u v) = (1 + q * C.nsq u) * (1 + q * C.nsq v) := by
-  simp only [den, tX, tY, dot, cross, C.nsq, C.add] <;> constructive_ring
+theorem boost_det (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) :
+    squaredNorm (den q u v) + q * squaredNorm (u + v) = (1 + q * squaredNorm u) * (1 + q * squaredNorm v) := by
+  simp only [den, tX, tY, dot, cross, squaredNorm, re_add, im_add] <;> constructive_ring
 
 /-- **The light wall in two dimensions** (q = −1):
     |1 + ū·v|² − |u + v|² = (1 − |u|²)(1 − |v|²). -/
-theorem light_wall_2d (u v : C) :
-    C.nsq (den (-1) u v) - C.nsq (C.add u v) = (1 - C.nsq u) * (1 - C.nsq v) := by
+theorem light_wall_2d (u v : ComplexNumber Moves.Fraction) :
+    squaredNorm (den (-1) u v) - squaredNorm (u + v) = (1 - squaredNorm u) * (1 - squaredNorm v) := by
   have := boost_det (-1) u v; constructive_linarith
 
 /-- **Below light stays below light, in any directions**: |u|, |v| < 1 ⇒ |u + v| < |1 + ū·v|,
     so |u ⊕ v| < 1. -/
-theorem under_light_2d (u v : C) (hu : C.nsq u < 1) (hv : C.nsq v < 1) :
-    C.nsq (C.add u v) < C.nsq (den (-1) u v) := by
-  have hp : 0 < (1 - C.nsq u) * (1 - C.nsq v) := OrderedFieldFacts.mul_pos (by constructive_linarith) (by constructive_linarith)
+theorem under_light_2d (u v : ComplexNumber Moves.Fraction) (hu : squaredNorm u < 1) (hv : squaredNorm v < 1) :
+    squaredNorm (u + v) < squaredNorm (den (-1) u v) := by
+  have hp : 0 < (1 - squaredNorm u) * (1 - squaredNorm v) := OrderedFieldFacts.mul_pos (by constructive_linarith) (by constructive_linarith)
   have := light_wall_2d u v; constructive_linarith
 
 /-- At the sphere end q = +1 there is no wall: the determinant of a boost is ≥ 1. -/
-theorem sphere_no_wall (u : C) : 1 ≤ sdet 1 C.one u := by
+theorem sphere_no_wall (u : ComplexNumber Moves.Fraction) : 1 ≤ sdet 1 1 u := by
   have h1 : 0 ≤ u.re * u.re := by
     rcases (OrderedFieldFacts.le_total : (0 : Moves.Fraction) ≤ u.re ∨ u.re ≤ 0) with h | h
     · exact OrderedFieldFacts.mul_nonneg h h
@@ -329,7 +304,7 @@ theorem sphere_no_wall (u : C) : 1 ≤ sdet 1 C.one u := by
     rcases (OrderedFieldFacts.le_total : (0 : Moves.Fraction) ≤ u.im ∨ u.im ≤ 0) with h | h
     · exact OrderedFieldFacts.mul_nonneg h h
     · have := OrderedFieldFacts.mul_nonneg (by constructive_linarith : 0 ≤ -u.im) (by constructive_linarith : 0 ≤ -u.im); constructive_linarith
-  simp only [sdet, C.nsq, C.one] <;> constructive_linarith
+  simp only [sdet, squaredNorm, re_one, im_one] <;> constructive_linarith
 
 /-! ## 6. Half a kick, and the tie to the circle operation (called mult-add before 1.0) -/
 
@@ -345,8 +320,8 @@ theorem half_kick_ruler (t : Moves.Fraction) (h : 1 - t ≠ 0) (h2 : 1 + t * t �
 
 /-- The twist's tangent, written with the circle-operation corner: Y/X = q(u × v)/(1 − q(u·v)),
     and both parts come from the one corner ū·v. -/
-theorem twist_from_corner (q : Moves.Fraction) (u v : C) :
-    tX q u v = 1 - q * (C.mul (C.conj u) v).re ∧ tY q u v = q * (C.mul (C.conj u) v).im := by
+theorem twist_from_corner (q : Moves.Fraction) (u v : ComplexNumber Moves.Fraction) :
+    tX q u v = 1 - q * (conjugate u * v).re ∧ tY q u v = q * (conjugate u * v).im := by
   rw [corner_split]; exact ⟨rfl, rfl⟩
 
 end TwistedBoosts

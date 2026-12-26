@@ -1209,10 +1209,6 @@ CausalComposition.Topics.Lean_4_1_2__GravityProbeB	GravityProbeB.polar_average_p
 CausalComposition.Topics.Lean_4_1_2__GravityProbeB	GravityProbeB.ppn_geodetic	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__GravityProbeB	GravityProbeB.thirds	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__GravityProbeB	GravityProbeB.weak_split	propext, Quot.sound
-CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.C.ext'	propext
-CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.C.ext'_iff	propext
-CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.M.ext'	propext
-CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.M.ext'_iff	propext
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.boost_det	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.boost_mul	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.boost_mul_real	propext, Quot.sound
@@ -2423,6 +2419,7 @@ CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.bi_den_po
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.bi_inverse	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.boost_closed	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.charge_conserved	propext, Quot.sound
+CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.circ_conjugate_eq_ofReal_squaredNorm_one_add_sub_one	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.dop_compose	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.dop_vD	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.doppler_circ	propext, Quot.sound
@@ -2437,11 +2434,8 @@ CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.lc_minus	
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.lc_pair2	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.lc_plus	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.lc_ratio	propext, Quot.sound
-CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.maC_conj	propext, Quot.sound
-CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.maC_lift	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.maS_conj	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.maS_lift	propext, Quot.sound
-CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.nsq_mul	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.null_stays_null	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.phase_closed	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.plaquette	propext, Quot.sound

@@ -34,6 +34,8 @@ deriving DecidableEq, Repr
 
 namespace ComplexNumber
 
+-- `ext` and `ext_iff` are written out here, not left to `@[ext]` on the structure, so that they stand in a file and a
+-- repeat of them elsewhere can name them (docs/REVIEW.md). `iff := false` because `ext_iff` is stated below.
 /-- Two complex numbers with the same two parts are equal. -/
 @[ext (iff := false)] theorem ext {R : Type} {x y : ComplexNumber R} (same_re : x.re = y.re) (same_im : x.im = y.im) : x = y := by
   cases x; cases y; dsimp only at same_re same_im; subst same_re; subst same_im; rfl

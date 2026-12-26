@@ -458,6 +458,10 @@ private def factWritten (f : SFact) : (List Int × Int) × String := (formAsPair
 #guard (tightSearchForms #[⟨#[-1, 1], 0⟩, ⟨#[0, -1, 1], 0⟩, ⟨#[1], -4⟩, ⟨#[0, 0, -1], 3⟩, ⟨#[1], -3⟩, ⟨#[1], -2⟩,
     ⟨#[0, 0, -1], 9⟩] 3).map factWritten =
   some (([0, 0, 0], -1), "(1·fact 2 + 1·(1·(1·fact 0 + 1·fact 1) + 1·fact 3))")
+-- The same with y and z trading places, so that the letter with the fewest new facts is the last one.
+#guard (tightSearchForms #[⟨#[-1, 0, 1], 0⟩, ⟨#[0, 1, -1], 0⟩, ⟨#[1], -4⟩, ⟨#[0, -1], 3⟩, ⟨#[1], -3⟩, ⟨#[1], -2⟩,
+    ⟨#[0, -1], 9⟩] 3).map factWritten =
+  some (([0, 0, 0], -1), "(1·fact 2 + 1·(1·(1·fact 0 + 1·fact 1) + 1·fact 3))")
 -- x = 2y + 1 and x = 2z + 2: no number is both odd and even. An equality in x lets x go first, though y makes fewer facts.
 #guard (tightSearchForms #[⟨#[1, -2], -1⟩, ⟨#[-1, 2], 1⟩, ⟨#[1, 0, -2], -2⟩, ⟨#[-1, 0, 2], 2⟩] 3).any fun f =>
   f.form.isConst && f.form.const < 0
@@ -572,6 +576,10 @@ private def multiplesAndStrictness (f : FLinFact) : List Nat × Bool := (f.comb.
 #guard (fourierMotzkinF #[⟨⟨#[-1, 0, 1], 0⟩, #[1], true⟩,
     ⟨⟨#[1], -4⟩, #[0, 1], false⟩, ⟨⟨#[0, 0, -1], 4⟩, #[0, 0, 1], false⟩] 3).map
   multiplesAndStrictness = some ([1, 1, 1], true)
+-- x ≤ y ≤ z, 4 ≤ x and z ≤ 3: once x is out three facts are left, and once y is out two, so room for three is enough.
+#guard [3, 2].map (fun room => (fourierMotzkinF #[⟨⟨#[-1, 1], 0⟩, #[1], false⟩, ⟨⟨#[0, -1, 1], 0⟩, #[0, 1], false⟩,
+    ⟨⟨#[1], -4⟩, #[0, 0, 1], false⟩, ⟨⟨#[0, 0, -1], 3⟩, #[0, 0, 0, 1], false⟩] 3 room).map multiplesAndStrictness) =
+  [some ([1, 1, 1, 1], false), none]
 -- 0 < 0 and 0 ≤ −1 need no search, and 0 ≤ 0 is fine.
 #guard (fourierMotzkinF #[⟨⟨#[], 0⟩, #[1], true⟩] 0).map multiplesAndStrictness = some ([1], true)
 #guard (fourierMotzkinF #[⟨⟨#[], -1⟩, #[1], false⟩] 0).map multiplesAndStrictness = some ([1], false)
@@ -605,6 +613,8 @@ private def multiplesAndStrictness (f : FLinFact) : List Nat × Bool := (f.comb.
 #guard Field.Mon.gt [1, 1] [1, 0, 1]
 #guard ¬ Field.Mon.gt [1, 0, 1] [1, 1]
 #guard ¬ Field.Mon.gt [2, 1] [2, 1]
+-- The first letter that differs is the second one here: y² comes before y·z.
+#guard Field.Mon.gt [0, 2] [0, 1, 1]
 -- x·y² divides x·y³·z and leaves y·z. It doesn't divide x²·y.
 #guard Field.Mon.dvd [1, 2] [1, 3, 1]
 #guard ¬ Field.Mon.dvd [1, 2] [2, 1]
@@ -628,8 +638,11 @@ private def multiplesAndStrictness (f : FLinFact) : List Nat × Bool := (f.comb.
 #guard Field.Poly.coeffIn [(2, [2, 1]), (5, [2]), (3, [1]), (7, [])] 0 1 = [(3, [])]
 #guard Field.Poly.coeffIn [(2, [2, 1]), (5, [2]), (3, [1]), (7, [])] 0 0 = [(7, [])]
 #guard Field.Poly.coeffIn [(2, [2, 1]), (5, [2]), (3, [1]), (7, [])] 0 3 = []
+-- By the powers of y instead, the part of 2x²y + 5x² that y multiplies is 2x².
+#guard Field.Poly.coeffIn [(2, [2, 1]), (5, [2])] 1 1 = [(2, [2])]
 #guard Field.Poly.atomPow 1 3 = [(1, [0, 3])]
 #guard Field.Poly.atomPow 1 0 = [(1, [])]
+#guard Field.Poly.atomPow 2 2 = [(1, [0, 0, 2])]
 #guard Field.Poly.lead [(5, []), (3, [2]), (2, [1, 1])] = some (3, [2])
 #guard Field.Poly.lead [(5, []), (2, [1, 1]), (3, [2])] = some (3, [2])
 #guard Field.Poly.lead [] = none
@@ -689,6 +702,8 @@ private def sameTracked (found : Field.Tracked) (sum : Poly) (record : List Poly
   | (scale, rest) => scale = 1 && sameTracked rest [(1, [1, 2])] [[(-1, [2]), (-1, [1, 1])]]
 #guard match Field.topReduce #[([(1, [1]), (-1, [0, 1])], #[[(1, [])]])] 0 1 ([(1, [2])], #[[]]) with
   | (scale, rest) => scale = 1 && sameTracked rest [(1, [2])] [[]]
+#guard match Field.topReduce #[([(1, [1]), (-1, [0, 1])], #[[(1, [])]])] 0 5 ([(1, [2])], #[[]]) with
+  | (scale, rest) => scale = 5 && sameTracked rest [(1, [2])] [[]]
 -- 4x − 2y is twice 2x − y, so nothing is left. The scale goes from 5 to 5·2, and the record says 4 times the fact came off.
 #guard match Field.topReduce #[([(2, [1]), (-1, [0, 1])], #[[(1, [])]])] 9 5 ([(4, [1]), (-2, [0, 1])], #[[]]) with
   | (scale, rest) => scale = 10 && sameTracked rest [] [[(-4, [])]]
@@ -747,6 +762,13 @@ private def completed (facts : List Poly) (pairs : List (Nat × Nat)) (steps : N
 #guard Field.groebnerCofactors #[[], [(1, [1]), (-1, [])]] [(3, [1]), (-3, [])] = some (1, #[[], [(3, [])]])
 #guard Field.groebnerCofactors #[[(1, [1]), (-1, [])]] [] = some (1, #[[]])
 #guard (Field.groebnerCofactors #[[(1, [1]), (-1, [])]] [(1, [0, 1])]).isNone
+-- z = 5, x·u = 1 and y·u = 1 give x = y, from the last two alone: y times the second less x times the third.
+#guard (Field.groebnerCofactors
+    #[[(1, [0, 0, 0, 1]), (-5, [])], [(1, [1, 0, 1]), (-1, [])], [(1, [0, 1, 1]), (-1, [])]]
+    [(1, [1]), (-1, [0, 1])]).any fun (scale, factors) => scale ≠ 0 &&
+  sameTerms (combination factors.toList
+      [[(1, [0, 0, 0, 1]), (-5, [])], [(1, [1, 0, 1]), (-1, [])], [(1, [0, 1, 1]), (-1, [])]])
+    [(scale, [1]), (-scale, [0, 1])]
 
 -- With u = 1/x: x·u − 1 is once the tie x·u = 1, and x²·u² − 1 is (x·u + 1) times it. x alone isn't a multiple of it.
 #guard Field.certify [(1, [1, 1]), (-1, [])] [(7, (1, [(1, [1])]))] = some [(7, [(1, [])])]
@@ -771,6 +793,10 @@ private def completed (facts : List Poly) (pairs : List (Nat × Nat)) (steps : N
 -- 3x·u·y·v − 3 is 3 times the tie of y and 3y·v times the tie of x.
 #guard match Field.certify [(3, [1, 1, 1, 1]), (-3, [])] [(5, (3, [(1, [0, 0, 1])])), (7, (1, [(1, [1])]))] with
   | some [(5, first), (7, second)] => sameTerms first [(3, [])] && sameTerms second [(3, [0, 0, 1, 1])]
+  | _ => false
+-- x²·u²·y·v − 1, with the tie of x used first, is (x·u + 1) times that tie and x²·u² times the tie of y.
+#guard match Field.certify [(1, [2, 2, 1, 1]), (-1, [])] [(7, (1, [(1, [1])])), (5, (3, [(1, [0, 0, 1])]))] with
+  | some [(7, first), (5, second)] => sameTerms first [(1, [1, 1]), (1, [])] && sameTerms second [(1, [2, 2])]
   | _ => false
 
 /-! When dividing gets stuck, one letter is cleared from under the line first. The letters are
@@ -803,3 +829,7 @@ private def foundByDivision (t : Poly) (clearings : Nat) : Bool :=
 #guard Field.clearAndDivide
     #[[(1, [1]), (-1, [0, 1])], [(1, [1]), (-1, [0, 0, 1])], [(1, [1])], [(1, [1]), (-1, [0, 0, 0, 1])]] [] 0 [(1, [1])] =
   some #[[], [], [(1, [])], []]
+-- With x² = 4 and x·u = 1, 4u² − 1 is u² times 4 − x² and more of the tie. Both powers of u have to go in one clearing.
+#guard (Field.clearAndDivide #[[(1, [2]), (-4, [])], [(1, [1, 1]), (-1, [])]] [(1, 1, [(1, [1])])] 1
+    [(4, [0, 2]), (-1, [])]).any fun factors =>
+  sameTerms (combination factors.toList [[(1, [2]), (-4, [])], [(1, [1, 1]), (-1, [])]]) [(4, [0, 2]), (-1, [])]
