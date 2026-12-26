@@ -66,9 +66,11 @@ The clock net draws each clock as a hand and pulls by the sine of the gap ([3.3.
 
 ## How it was found
 
-**The question came from a miss.** On 3.3.3.4.23 the sine turned out to be straight on arrows, and the clash moved into whatever keeps the arrows at length one. One guess was that some straight step might do it, with the right strengths. Searching small steps by script turned up only steps that read one hand (W2). A first search with hands at the four quarter turns had let others through, which is how the face came to have twelve marks. Then the reason showed itself: right angles, and a plane with room for only one pair.
+**The question came from a miss.** On 3.3.3.4.23 the sine turned out to be straight on arrows, and the clash moved into whatever keeps the arrows at length one. A no was expected before the proof: for arrows that can point at every angle, it is known that a fixed mix of two turning arrows can't keep one length.
 
-The converse question gave section 2. What a single arrow has no room for, a long enough list of arrows has.
+What was open was whether whole numbers are enough to say it, and whether one argument covers clocks and strands together. A face needs enough marks: with four, steps that read two hands slip through (W3), and twelve is what whole numbers give at length five. Then the reason fits in a line: right angles, and a plane with room for only one pair.
+
+Asking the same of many arrows at once gave section 2. What a single arrow has no room for, a longer list of arrows has.
 
 ## Set down before the proof
 

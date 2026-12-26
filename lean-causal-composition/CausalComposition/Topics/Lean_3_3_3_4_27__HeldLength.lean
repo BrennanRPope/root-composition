@@ -231,7 +231,7 @@ theorem eq_zero_of_crossTotal_eq_zero {v p q : Bool → Int} (first : crossTotal
 
 omit [Entries κ] in
 /-- If one hand is read, nothing else is written. -/
-theorem eq_zero_and_share_eq_zero_of_lengthHeld {rest : Bool → Int} {share : Bool → ι × Bool → Int} (held : LengthHeld (restAndShares rest share)) {i : ι} {b c : Bool} (read : share b (i, c) ≠ 0) :
+theorem eq_zero_and_eq_zero_of_lengthHeld {rest : Bool → Int} {share : Bool → ι × Bool → Int} (held : LengthHeld (restAndShares rest share)) {i : ι} {b c : Bool} (read : share b (i, c) ≠ 0) :
     (∀ part, rest part = 0) ∧ ∀ x : ι × Bool, x.1 ≠ i → ∀ part, share part x = 0 := by
   have ⟨from_rest, at_angles, even⟩ := (length_held_if_and_only_if_columns_at_right_angles rest share).1 held
   have square : crossTotal (fun k => share k (i, false)) (fun k => share k (i, true)) = 0 := at_angles _ _ fun h => Bool.noConfusion (congrArg Prod.snd h)
@@ -288,7 +288,7 @@ theorem one_hand_at_most_is_read_when_order_hidden_and_length_held {α : Type} [
     refine .inr fun w w' same => same_shares w w' fun (j, c) => ?_
     by_cases e : j = i
     · exact .inr (by rw [e]; exact same c)
-    · exact .inl ((eq_zero_and_share_eq_zero_of_lengthHeld (line ▸ held) read).2 (j, c) e)
+    · exact .inl ((eq_zero_and_eq_zero_of_lengthHeld (line ▸ held) read).2 (j, c) e)
 
 end Step
 
