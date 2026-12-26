@@ -79,17 +79,17 @@ def steadyRise {start stop : Fraction} (rate more : Fraction) (in_order : start 
 /-- From time 2 to 4 at rate 2, starting high: 4 in all. -/
 def longRise : Curve (Fin 1) (2 : Fraction) 4 := steadyRise 2 7 (by decide) (by decide)
 
--- From time 4 to 5 at rate 4 it climbs 4 too, so each time t of the long rise is met at 4 + (t − 2)/2.
-example : longRise.Follows (steadyRise (start := 4) (stop := 5) 4 1 (by decide) (by decide)) [0] := fun ε positive =>
-  ⟨fun t => 4 + 1 / 2 * (t - 2), by decide, fun s t h => show 4 + 1 / 2 * (s - 2) ≤ 4 + 1 / 2 * (t - 2) by constructive_linarith,
-    fun t h h' => ⟨show 4 ≤ 4 + 1 / 2 * (t - 2) by constructive_linarith, show 4 + 1 / 2 * (t - 2) ≤ 5 by constructive_linarith,
-      show (2 * t + 7 - (2 * 2 + 7) - (4 * (4 + 1 / 2 * (t - 2)) + 1 - (4 * 4 + 1))) *
-        (2 * t + 7 - (2 * 2 + 7) - (4 * (4 + 1 / 2 * (t - 2)) + 1 - (4 * 4 + 1))) + 0 ≤ ε by constructive_linarith⟩⟩
+-- From time 7 to 8 at rate 4 it climbs 4 too, so each time t of the long rise is met at 7 + (t − 2)/2.
+example : longRise.Follows (steadyRise (start := 7) (stop := 8) 4 1 (by decide) (by decide)) [0] := fun ε positive =>
+  ⟨fun t => 7 + 1 / 2 * (t - 2), by decide, fun s t h => show 7 + 1 / 2 * (s - 2) ≤ 7 + 1 / 2 * (t - 2) by constructive_linarith,
+    fun t h h' => ⟨show 7 ≤ 7 + 1 / 2 * (t - 2) by constructive_linarith, show 7 + 1 / 2 * (t - 2) ≤ 8 by constructive_linarith,
+      show (2 * t + 7 - (2 * 2 + 7) - (4 * (7 + 1 / 2 * (t - 2)) + 1 - (4 * 7 + 1))) *
+        (2 * t + 7 - (2 * 2 + 7) - (4 * (7 + 1 / 2 * (t - 2)) + 1 - (4 * 7 + 1))) + 0 ≤ ε by constructive_linarith⟩⟩
 -- At rate 3 it climbs 3 at most, so at the end it is 1 short, whatever the times.
-example : ¬ longRise.Follows (steadyRise (start := 4) (stop := 5) 3 1 (by decide) (by decide)) [0] := fun follows => by
+example : ¬ longRise.Follows (steadyRise (start := 7) (stop := 8) 3 1 (by decide) (by decide)) [0] := fun follows => by
   obtain ⟨clock, _, _, near⟩ := follows (1 / 2) (by decide);
   obtain ⟨_, last, close⟩ := near 4 (by decide) (by decide);
-  have close : (2 * 4 + 7 - (2 * 2 + 7) - (3 * clock 4 + 1 - (3 * 4 + 1))) *
-    (2 * 4 + 7 - (2 * 2 + 7) - (3 * clock 4 + 1 - (3 * 4 + 1))) + 0 ≤ 1 / 2 := close;
-  have := OrderedFieldFacts.mul_nonneg (show 0 ≤ 5 - clock 4 by constructive_linarith) (show 0 ≤ 5 - clock 4 by constructive_linarith);
+  have close : (2 * 4 + 7 - (2 * 2 + 7) - (3 * clock 4 + 1 - (3 * 7 + 1))) *
+    (2 * 4 + 7 - (2 * 2 + 7) - (3 * clock 4 + 1 - (3 * 7 + 1))) + 0 ≤ 1 / 2 := close;
+  have := OrderedFieldFacts.mul_nonneg (show 0 ≤ 8 - clock 4 by constructive_linarith) (show 0 ≤ 8 - clock 4 by constructive_linarith);
   constructive_linarith
