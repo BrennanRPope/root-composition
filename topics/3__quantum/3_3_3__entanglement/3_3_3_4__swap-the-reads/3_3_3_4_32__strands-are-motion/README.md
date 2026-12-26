@@ -39,7 +39,12 @@ Leave everything as it is and let one strand more stand by in a cell (first pict
 
 **What does it use, and is it a circle?** It uses the clock's own zero and motion, that strands are kept, that neighbours see the hand and not the count, and one thing about the pull: it isn't always nought. It doesn't use the clock net's rule or its sine, core result 2.11's straight pull, a turn for each two strands, or a hidden order. How motion goes by the count was left open at the start, and came out as the straight stair.
 
-Still, the clock net's rule is made of a pull, and *that there is one* goes in here. Without it, a clock could run at one rate whoever stands in its cell. On 3.3.3.4.30 it goes the other way: there the turn for each two strands is put in, and the pull comes out. **Each gives the other. So the two pages together don't get both from nothing**, and one of the two has to come from somewhere else. Read this way round, axiom 3b gives the pull, and the strands give its shape.
+Still, the clock net's rule is made of a pull, and *that there is one* goes in here. On [3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md) it goes the other way: there the turn for each two strands is put in, and a pull comes out. Used one after the other, as if neither were given, that would be a circle. It is ordered like this:
+
+- **Given:** that neighbouring clocks pull on each other. It is axiom 3b already.
+- **Follows, for a clock made of strands:** a turn for some two strands (section 3), and the same turn for each two under the conditions of section 6.
+- **A consistency check, not a second source:** that the turn on 3.3.3.4.30 gives a pull again. It can't count as a reason for 3b.
+- **New there all the same:** the pull's *shape*, the sine of the gap, and how its strength goes with the turn. Axiom 3b says neither.
 
 **Can the keeping be spared? No.** The clock of the right-hand picture has its own zero and motion, is made of strands, and is pulled. Its neighbours see only its hand. But its crowd doubles out of nothing, and the sentence fails for it (`clock_made_of_strands_that_are_not_motion`). In general, if a crowd draws k more for each that stands there, the motion counts the steps of dial k that built the crowd: the count itself on dial 0, and its logarithm in kind on any other (`motion_counts_steps_when_more_come_to_a_crowd`).
 
