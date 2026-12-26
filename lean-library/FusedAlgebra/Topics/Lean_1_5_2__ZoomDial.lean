@@ -19,7 +19,7 @@
     are certified at d = 1/2 (`half_box_walls`).
   * A zoom is a twist: scaling dial values by the natural weight w = r^d turns
     the circle operation into the weighted rule at k = w (`zoom_is_twist`), and two zooms
-    in a row multiply (`zoom_compose`), so zoom 1/2 at dimension β is the size
+    in a row multiply (`OrderedFieldFacts.mul_pow`), so zoom 1/2 at dimension β is the size
     dial's doubling weight 2^(−β).
   Complex dimensions (the wobble) are the complex s with x(s) = 1; they are
   computed in checks.py, not proved here.
@@ -116,10 +116,8 @@ variable {R : Type} [Lean.Grind.CommRing R]
 theorem zoom_is_twist (w t u : R) : circ (w * t) (w * u) = w * circK w t u :=
   (circK_scale w t u).symm
 
-/-- **Zooms compose by multiplying:** zoom r₁ then r₂ weighs (r₁r₂)ⁿ = r₁ⁿr₂ⁿ
-    (n a whole-number exponent; checks.py covers real s). -/
-theorem zoom_compose (r₁ r₂ : R) (n : Nat) : (r₁ * r₂) ^ n = r₁ ^ n * r₂ ^ n :=
-  OrderedFieldFacts.mul_pow r₁ r₂ n
+-- `zoom_compose` (zooms compose by multiplying: zoom r₁ then r₂ weighs (r₁r₂)ⁿ = r₁ⁿr₂ⁿ, n a whole-number exponent;
+-- checks.py covers real s): same statement as `OrderedFieldFacts.mul_pow`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- Zoom 1/2 in dimension β (whole β) weighs (1/2)^β, the size dial's 2^(−β). -/
 theorem halving_weight (β : Nat) : ((1 : Moves.Fraction) / 2) ^ β * 2 ^ β = 1 := by

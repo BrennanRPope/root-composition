@@ -50,8 +50,8 @@ theorem odds_union (p q : K) (hp : 1 - p ≠ 0) (hq : 1 - q ≠ 0) :
     odds (1 - (1 - p) * (1 - q)) = circ (odds p) (odds q) := by
   rw [← circK_either]; exact circK_neg_one_div_one_sub p q hp hq
 
-/-- The wall swallows every stack. -/
-theorem wall_absorbs (s : K) : circ (-1) s = -1 := neg_one_absorbs s
+-- `wall_absorbs` (the wall swallows every stack): same statement as `CircleOp.neg_one_absorbs`,
+-- kept there (one proof per fact, Dec 26, 2026).
 
 /-- The complement mirror fixes the wall. -/
 theorem mirror_fixes_wall : (1 : K) / (-1) = -1 := by constructive_arith
@@ -80,8 +80,8 @@ theorem rewind_rewind (t : K) (h : 1 + t ≠ 0) : rewind (rewind t) = t := by
 /-- Example: a −1/3 "chance" cancels a 1/4 chance (p + q − pq = 0). -/
 theorem anti_chance_example : (1/4 : Moves.Fraction) + (-1/3) - (1/4) * (-1/3) = 0 := by constructive_linarith
 
-/-- 200% twice is never: t = −2 is its own undo. -/
-theorem two_hundred_twice : circ (-2 : K) (-2) = 0 := neg_two_circ_neg_two
+-- `two_hundred_twice` (200% twice is never: t = −2 is its own undo): same statement as
+-- `CircleOp.neg_two_circ_neg_two`, kept there (one proof per fact, Dec 26, 2026).
 
 theorem prob_minus_two (h : (1 : K) + (-2) ≠ 0) : prob (-2 : K) = 2 := by
   unfold prob; constructive_arith

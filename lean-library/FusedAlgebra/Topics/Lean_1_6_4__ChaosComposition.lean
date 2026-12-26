@@ -125,15 +125,14 @@ theorem order_invisible {α β : Type} (f : β → α) (g : α → β) (n : Nat)
     g (iter (fun y => f (g y)) n x) = iter (fun z => g (f z)) n (g x) :=
   iter_semiconj _ _ g (fun _ => rfl) n x
 
-/-- A cycle of f ∘ g is carried by g to a cycle of g ∘ f with the same period. -/
+/-- A cycle of f ∘ g is carried by g to a cycle of g ∘ f with the same period. Read with f and g exchanged
+    (`order_periodic g f`), f carries it back, so the periodic points of the two orders match up. -/
 theorem order_periodic {α β : Type} (f : β → α) (g : α → β) (p : Nat) (x : α)
     (hx : iter (fun y => f (g y)) p x = x) : iter (fun z => g (f z)) p (g x) = g x := by
   rw [← order_invisible, hx]
 
-/-- …and back again by f, so periodic points of the two orders match up. -/
-theorem order_periodic_back {α β : Type} (f : β → α) (g : α → β) (p : Nat) (z : β)
-    (hz : iter (fun z => g (f z)) p z = z) : iter (fun y => f (g y)) p (f z) = f z :=
-  order_periodic g f p z hz
+-- `order_periodic_back` (the way back, by f): same statement as `order_periodic` above with f and g exchanged,
+-- kept there (one proof per fact, Dec 26, 2026).
 
 /-- Affine maps: doing q carries the centre of p ∘ q onto the centre of q ∘ p. -/
 theorem affine_centre_transfer (p q : Int × Int) (x : Int)

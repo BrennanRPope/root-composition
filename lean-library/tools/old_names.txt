@@ -262,7 +262,6 @@ CircleOp.ChaosComposition.odd_ne_even name
 CircleOp.ChaosComposition.order_invisible name
 CircleOp.ChaosComposition.order_is_a_shift name
 CircleOp.ChaosComposition.order_periodic name+variables
-CircleOp.ChaosComposition.order_periodic_back name+variables
 CircleOp.ChaosComposition.periodic_semiconj name+variables
 CircleOp.ChaosComposition.quadratic_lift name
 CircleOp.ChaosComposition.runB name
@@ -633,8 +632,6 @@ CircleOp.NegativeOdds.rewind_rewind variables
 CircleOp.NegativeOdds.third_involution name
 CircleOp.NegativeOdds.third_swaps name
 CircleOp.NegativeOdds.turn_order_three name+variables
-CircleOp.NegativeOdds.two_hundred_twice name
-CircleOp.NegativeOdds.wall_absorbs name
 CircleOp.NegativeOdds.wall_absorbs_inter name+variables
 CircleOp.NewTies.and_from_or name
 CircleOp.NewTies.centres_distinct_mod name+variables
@@ -2257,7 +2254,6 @@ GameTheory.kelly_loss_lift name+variables
 GameTheory.kelly_many name
 GameTheory.kelly_ratio name+variables
 GameTheory.kelly_ruin name+variables
-GameTheory.kelly_stake name
 GameTheory.kelly_win_lift name+variables
 GameTheory.lifted_regret name+variables
 GameTheory.marginal name
@@ -5270,7 +5266,6 @@ Moves.yield_equal_numbers_by_equal_affine_maps variables
 MultiplicativePeriodCurve.a_four name
 MultiplicativePeriodCurve.a_six name
 MultiplicativePeriodCurve.coeff_divisor_power_series name+variables
-MultiplicativePeriodCurve.coeff_numeral_mul name
 MultiplicativePeriodCurve.coeff_one_a_six name
 MultiplicativePeriodCurve.coeff_zero_a_four name
 MultiplicativePeriodCurve.coeff_zero_a_six name
@@ -6076,7 +6071,6 @@ SeveralWaves.tau4 name
 SeveralWaves.tau4_exclusion name
 SeveralWaves.tau4_free name
 SeveralWaves.tau4_splits name
-ShapeDependencies.addition_is_dial_zero name
 ShapeDependencies.circ_needs_add_and_mul name
 ShapeDependencies.cusp_collinear name
 ShapeDependencies.cusp_is_addition name
@@ -6084,7 +6078,6 @@ ShapeDependencies.disc name
 ShapeDependencies.law_is_addition_plus_corner name
 ShapeDependencies.merged_is_addition name
 ShapeDependencies.nodal_collinear name
-ShapeDependencies.nodal_law_is_circ name
 ShapeDependencies.nodal_negation name
 ShapeDependencies.nodal_on_curve name
 ShapeDependencies.nodal_phi name
@@ -6614,7 +6607,6 @@ ZoomDial.wall_every_depth name+variables
 ZoomDial.wall_partial name
 ZoomDial.word_series name
 ZoomDial.words_weigh name
-ZoomDial.zoom_compose name
 ZoomDial.zoom_is_twist name
 fermat4 name+variables
 fourth_power_ne_mpow_four name+variables

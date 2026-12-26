@@ -307,7 +307,7 @@ in the code, `κ` keeps its existing local meanings (the k dial in `Behaviour`, 
 | ℓp dial (roundness dial) | p | not in the library yet |
 | cubic-form dial (shape dial) | C | not in the library yet |
 | odds (per-element dial) | t; the chance t/(1 + t) is a reading | `t`, `s` in `PowersetDials`, `DialSurvey` |
-| similarity ratio (zoom dial) | r; the dimension D is a reading | `ZoomDial` (`zoom_is_twist`, `zoom_compose`) |
+| similarity ratio (zoom dial) | r; the dimension D is a reading | `ZoomDial` (`zoom_is_twist`; zooms multiply by `OrderedFieldFacts.mul_pow`) |
 | growth degree (size dial), a setting | β | `SizeDialResidual` works with the weight w = 2^(−β) |
 | holonomy (twist), a reading | ω | `TwistedBoosts`; the order gap a·e − b·c is `order_gap` in `OrderDial` |
 
