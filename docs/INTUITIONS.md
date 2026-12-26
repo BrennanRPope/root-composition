@@ -21,6 +21,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   [3.3.3.4.30](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_30__what-sets-a-clocks-rate/README.md). It is how many strands stand there, and then the clock net comes out of their average in trials. The count and the turn for each two strands are put in by hand. That turn doesn't come from
   the axioms; it is own motion, read on a clock made of strands ([3.3.3.4.31](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_31__turn-for-each-two-strands/README.md)). If strands are kept and a cell
   shows its hand and not its count, that needn't be assumed; the strands we have meet it nearly ([3.3.3.4.32](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_32__strands-are-motion/README.md)).
+  For one gap the miss now has a proved limit, close for a clock that starts upright and very loose for one that swings ([3.3.3.4.33](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_33__strands-follow-clocks/README.md)).
 - *Known:* the pair of superconductors with a thin gap has a count that moves by the sine and a voltage that sets the rate (Josephson 1962); a wave's rate at rest is its mass.
 
 ### The clock net's sine is what many whole steps look like together

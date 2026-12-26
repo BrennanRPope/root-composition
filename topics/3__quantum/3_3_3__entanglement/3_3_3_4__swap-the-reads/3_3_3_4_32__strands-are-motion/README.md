@@ -87,7 +87,7 @@ So the candidate sentence is no longer needed as an assumption of its own. What 
 
 **What it could become**
 
-- **The clock net as a theorem.** The sine that moves strands is proved, and now so is one step of motion for each strand. What is missing is a bound over many ticks, on the quarter circle and on how fast the average hand fades. With it, the clock net's rule would follow from the strands, and relativity would have a result of its own that rests on them.
+- **The clock net as a theorem.** The sine that moves strands is proved, and now so is one step of motion for each strand. What is missing is a bound over many ticks, on the quarter circle and on how fast the average hand fades. With it, the clock net's rule would follow from the strands, and relativity would have a result of its own that rests on them. ([3.3.3.4.33](../3_3_3_4_33__strands-follow-clocks/README.md) has such a bound for one gap; it is loose for a clock that swings.)
 - **Is a clock made of strands?** The setting says so. A reason for it would be the next thing to look for.
 
 ## How it was found

@@ -2,7 +2,89 @@
 
 **Tree [3.3.3.4.33-O](../../../../../docs/TREE.md)** · open · 3 Quantum › 3.3.3.4 Swap the reads
 
-**What this is.** Bars only so far. On [3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md) the average hand of many strands in two cells follows the clock net's rule for a while, in trials. This page asks for a proved limit on the miss. Parent: [3.3.3.4](../README.md).
+**What this is.** On [3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md) many strands stand in two cells, and their average hand follows the clock net's rule for a while, in trials. This page proves it, **with a limit on the miss, for one gap between two cells**. One argument covers every number of strands, every turn for each two of them, every strength and every number of ticks. Add strands fast enough while each cell turns faster, and the miss goes to nought. Two things have to be said at once. The limit is **very loose for a clock that swings**: for one full swing it asks for about a million million strands, where a few dozen are enough in the runs. And for a clock that starts upright it is close, so no limit that covers every start can grow much slower. That a clock is made of strands is still assumed, and so are their count and the turn for each two of them. Nothing is added to the axioms. Parent: [3.3.3.4](../README.md).
+
+![Four faces, at the start and after 2, 4 and 6 ticks: the clock's hand, the average hand of 2000 strands on top of it, and a ring round its tip that grows](figures/sf1_the_ring.png)
+
+## 1. Two misses that feed each other
+
+The strands take a tick in two parts. Each strand passes a little of its hand to the other cell, at a right angle. Then each two strands in a cell add one small fixed turn. Beside them stands a clock that ticks by the clock net's rule. Its pull isn't fitted: it is twice what stays, times what comes over, times the turn for each two, times the number of strands.
+
+How far apart can they get? The average hand alone can't say, since many crowds have the same average. So look at every page of the record at once, and follow two lengths:
+
+- **the miss in the hand**: how far the pages are from having the clock's hand;
+- **the miss in the pace**: how far the turn that a page's unevenness gives is from the clock's own pace.
+
+> **One tick.** The pull reads the hand, so a miss in the hand becomes a small miss in the pace. The pace turns the hand, so a miss in the pace becomes a miss in the hand. What a tick adds besides is small, and it is worked out.
+> (`crowd_near_clock_is_near_after_tick`)
+
+That is all the dynamics there is. The rest is adding up. Two amounts that feed each other are awkward, but weighed in the right way and added they are one amount, and it feeds only itself. At each tick it grows by one share of itself, the *growth*, and by a little that stays the same.
+
+> **Any number of ticks.** So the miss is what a small amount adds up to when it is put together with itself, once for each tick, on the dial of the growth.
+> (`misses_stay_within_limit_for_any_number_of_ticks`)
+
+It is the operation of this repo at work on an error: a + b + k·ab, with the growth as k. On dial 0 the misses would only add up. The pull is what moves the dial off nought. How far? The growth's square is the pull's strength times one and the growth. For a strength of 0.04 that is about a fifth a tick.
+
+*How to read the sizes.* Say a cell with half the strands turns its hand by R in a tick, N is the number of strands, and the strength is held. Then the limit is made of two parts, and each grows by the same factor at each tick. The **start** is R over the root of N, since a crowd's hand is only so sharp. The **floor** is what the ticks add even if there is no end of strands, and it goes down as one over the square of R. So it takes both: a fast cell for the floor, and more than R squared strands for the start.
+
+## 2. The average hand follows the clock
+
+An even crowd, all with one hand, starts as near to a clock at rest as its number allows: the square of its miss is one for each strand (`even_crowd_starts_near_clock_at_rest`). From there:
+
+> **The average hand follows the clock net's rule, within the limit.** It holds for one gap, for any number of strands that start evenly with one hand, any fixed turn for each two, any exchange at a right angle that keeps the total, and any number of ticks.
+> (`average_hand_of_crowd_follows_clock_within_limit`)
+
+The length of the hand counts here. A hand that has faded is a miss, however well it points. So the same line says how long a crowd keeps a direction:
+
+> **A crowd near a clock keeps its direction.** Seen along the clock's hand, the average hand is as long as the number of strands, less the miss.
+> (`average_hand_along_clock_at_least_strands_less_miss`)
+
+A clock in Lean counts its pace in whole marks, as fine as you like, and any turn makes such a dial of marks (`marksOfTurn`). Its pace may be off by a rounding, the *slip*, and the limit carries that along.
+
+No run got past the limit: 204 of them, with 20 to 400 strands, four strengths, slow and fast cells and four starts, 40 ticks each (F2).
+
+## 3. Sharp for one start, loose for the other
+
+![Two charts with the same limit: from an upright start 2000 strands stay just under it, from one radian over they soon fall far below it](figures/sf2_two_starts.png)
+
+*Picture, left:* a clock that starts upright, like a pencil on its tip. Two such clocks that differ by a hair get further apart by one and the growth at each tick. That is a clock against a clock, with no strands in it. So **a limit that is to hold for every start can't grow slower than this one** (by hand, and F5). The crowd stays close under it: after 12 ticks its pages are off by 0.98, the limit taken tick by tick is 1.44, and in one line it is 2.78.
+
+*Right:* a clock that swings. There the pull hands back most of what a miss gains, and the argument doesn't use that. It takes every push as a push outward.
+
+![How many strands keep the average hand within a quarter radian: the limit asks for ever more, up to a million million million, and the runs stay near a few dozen](figures/sf3_how_many_strands.png)
+
+*Picture:* the price. For 800 strands and one radian a tick, the run on 3.3.3.4.30, the limit is past the length of the hand after five ticks. The run itself stays within a tenth for sixty (F4). So the limit proves that crowds follow clocks as finely and as long as you like, and it says very little about a crowd you could count.
+
+## 4. What it does for each side
+
+- **For quantum theory:** how long many strands keep a direction. It is a floor under the length of their average hand, for any number of ticks, with the fading counted as a miss.
+- **For relativity:** the clock net's rule for one gap is no longer only given. It is what the average hand of many strands does, within a limit, with its pull worked out from the strands. Before this page that was a trial.
+
+It is still listed as a link and not offered as a shared piece ([BOTH-SIDES](../../../../../docs/BOTH-SIDES.md)). The two are one limit read twice, the relativity half speaks of a single gap and not yet of a net of clocks, and that a clock is made of strands is assumed.
+
+## 5. Against what was set down
+
+**Yes, and loose.** There is one proved line for every number of strands, rate, strength and number of ticks, and for any start whose misses are given. It does the three things that were asked for (F3 works them out from the line):
+
+1. With R fixed, more strands bring it down to a floor, and the floor is the lower the larger R is.
+2. With the number of strands fixed it gets worse when R gets large.
+3. It goes to nought, for any number of ticks, when R grows and the strands grow faster than its square.
+
+By the measure that was set down it is loose, and by far: for one swing it asks for more than a thousand million times what the runs need. The four ways to hide a miss: the looseness is in the first paragraph, the clock's strength is worked out from the exchange and the turn, the length of the hand is counted, and the start is any even one, with the general line for any other.
+
+**What it could become**
+
+- **A limit for clocks that swing.** The clock keeps an energy, nearly, and a small miss about a swinging clock is itself a small swing. A measure of the miss made from that would grow by a little at each swing and not by a fifth at each tick. What makes it more than a rewrite: a page far from the average feels the bend of the sine, so the spread of the pages has to be followed too. That was the second shape of argument set down below, and it hasn't been tried.
+- **A net and not a gap.** With more cells each page has a count for each of them, and the pairs of neighbours take the exchange one after another. The two misses would be followed for each gap.
+- **Is a clock made of strands?** Still the open sentence under all of this ([3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md)).
+
+## How it was found
+
+The first of the three shapes went through, so the others were not tried. By hand it was a table of two misses, tick by tick, and that already gave numbers. The step to one line came from asking which mixture of the two grows by a share of itself. The answer was a composition power, which the repo already has.
+
+The average hand can't be followed on its own, since what the next tick does goes by all the pages. That is why both misses are lengths over the whole record. And a proof that was done turned out to reach for choice, through a small fact about whole numbers in Lean's own library; the repo has its own proof of that fact, and with it the choice was gone.
+
+The numbers for a swinging clock came out huge. The upright start says where that comes from: not from the adding up, but from asking one line to cover both starts.
 
 ## Set down before any trial or proof
 
@@ -31,3 +113,28 @@ The setting is that of 3.3.3.4.30: N strands in two cells. At each tick every st
 3. Page by page, with the count's spread followed on its own.
 
 **For each side**: what it says about how long a crowd of strands keeps a direction, and what it says about the clocks' rule.
+
+## Known vs new
+
+| Piece | Status |
+|---|---|
+| Two linked cells of many strands swing like a pendulum, and their average hand follows it for a while and fades | known: Milburn, Corney, Wright and Walls 1997; Smerzi, Fantoni, Giovanazzi and Shenoy 1997. In steps, a kicked top (Haake, Kuś and Scharf 1987) beside a kicked pendulum, the standard map (Chirikov 1979) |
+| Many alike parts follow a mean rule, with a limit that grows by a factor in time and shrinks as parts are added | known: Hepp 1974; Spohn 1980; Rodnianski and Schlein 2009 get a limit of the same shape as this one, a start over the root of the number of parts and a factor in time, for particles in space and going on without steps |
+| Following a miss that feeds itself at each step | known, textbook: the discrete Grönwall inequality |
+| Near an upright start small gaps grow by a factor at each tick | known, textbook |
+| This limit: explicit, in steps, for any number of strands and any rate at once, with the miss as a composition power | ours as far as a short look shows; the method is the known one |
+| All the Lean, with no square roots, no angles, no real numbers and no choice | ours |
+
+## Assumptions
+
+- That a clock is made of strands is assumed, and it isn't on the axioms page. The count on the page, that every strand takes the same exchange, and one fixed turn for each two strands in a cell are put in by hand, as on 3.3.3.4.30.
+- Two cells, so one gap. The exchange has a right angle in it and its two weights' squares add up to one. The turn has length one and is a whole number of marks. It may go either way round.
+- The average hand is proved for a crowd that starts evenly, all strands with one hand, beside a clock at rest. For another start the general line needs its two misses and its unevenness given.
+- The clock may be off by the slip at each tick. The runs and the numbers on this page have slip nought.
+- The growth can be any number that isn't negative and whose square is at least the strength times one and itself. The numbers here use the least one.
+- By hand and not in Lean: that no limit for every start can grow slower, and how the sizes go with R and N. F5 and F3 check them.
+- Checked and not proved: how loose it is (F4), and that the runs by the count are the crowd of the Lean file (F1, for 7 strands).
+
+## Files
+
+Lean, with no real numbers and no choice: [`Lean_3_3_3_4_33__StrandsFollowClocks.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_33__StrandsFollowClocks.lean), worked values in [`CausalCompositionTest`](../../../../../lean-causal-composition/CausalCompositionTest/Lean_3_3_3_4_33__StrandsFollowClocks.lean). Trials: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json), a few seconds. Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) sf1 to sf3.
