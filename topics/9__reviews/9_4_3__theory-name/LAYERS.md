@@ -13,7 +13,7 @@ The dependency runs one way only. Nothing in the algebra mentions shapes, dials 
 
 ## Names
 
-- The repo kept the name **fused-hyperoperation-algebra**, the algebra's name, until Nov 29, 2026, when the maintainer renamed it **affine-composition**, and on Dec 1, 2026 he renamed it **root-composition**.
+- The repo kept the name **fused-hyperoperation-algebra**, the algebra's name, until Nov 29, 2026, when the maintainer renamed it **affine-composition**, and on Dec 1, 2026 renamed it **root-composition**.
 - The README presents both layers: the algebra first, then the theory built on it.
 - CITATION.cff and .zenodo.json were titled Fused Hyperoperation Algebra until Nov 29, 2026, when they were retitled
   **Affine Composition Theory**; since Dec 1, 2026 they read **Root Composition Theory**. The version number follows the

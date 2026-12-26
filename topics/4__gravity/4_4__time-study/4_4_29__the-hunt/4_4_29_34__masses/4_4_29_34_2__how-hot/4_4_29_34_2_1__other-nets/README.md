@@ -51,7 +51,7 @@ Nothing is fitted and no measurement of nature is compared. The cubic grid's cri
 
 ## Assumptions
 
-- The axioms as on docs/AXIOMS.md at Dec 2, 05:48: unit clocks, cost 1 − cos per link, lossless x = 2 update (leapfrog, time step 0.05, unit inertia; energy kept to about 1e-4 per clock or better). Axiom 4 read as on the axioms page: a long thread carries no sync.
+- The axioms as on docs/AXIOMS.md at Dec 2, 2026: unit clocks, cost 1 − cos per link, lossless x = 2 update (leapfrog, time step 0.05, unit inertia; energy kept to about 1e-4 per clock or better). Axiom 4 read as on the axioms page: a long thread carries no sync.
 - The nets are choices: random points uniform in a periodic box; Delaunay joining (no knob) and radius joining (knob: 6 or 12 neighbours on average, largest connected piece kept); brain-like nets made by moving 2% or 10% of the Delaunay links to random far points. Real brains and real spacetime may be wired differently.
 - "No shared zero" read as on 4.4.29.34.2: independent turns spread evenly round the circle, all at rest. One run per net (two for the three random nets), to 600 time units; settled temperature averaged over the second half.
 - Critical points from the crossing of ⟨m⁴⟩/⟨m²⟩² at 1000 and 8000 clocks, with a heat bath (Metropolis plus cost-keeping reflections) as a measuring tool only; the random nets averaged over 3 and 2 random nets per size. Two sizes only, so each critical point carries a correction of about a per cent (the cubic control is off by 0.3%).

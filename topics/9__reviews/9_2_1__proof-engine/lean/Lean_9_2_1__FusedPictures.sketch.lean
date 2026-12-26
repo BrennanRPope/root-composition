@@ -2,7 +2,7 @@
 /-
   FusedPictures (SKETCH): a geometric proof engine for Fused Hyperoperation Algebra.
 
-  STATUS: design sketch. NOT COMPILED. No Lean toolchain in the session that wrote it,
+  STATUS: design sketch. NOT COMPILED. No Lean toolchain when it was written,
   and installing one needs the maintainer's approval. Core Lean 4 only (no mathlib, no ProofWidgets).
   Lean's user-widget API is marked unstable, so names below may need small changes
   against the toolchain the library settles on (other files here were checked with

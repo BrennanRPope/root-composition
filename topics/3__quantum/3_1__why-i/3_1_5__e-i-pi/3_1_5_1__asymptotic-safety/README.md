@@ -158,7 +158,7 @@ Calcagni's complex dimensions (log-oscillations from discrete scale invariance, 
 
 ## Sources
 
-Checked by search or fetch this session:
+Checked by search or fetch when this page was written:
 
 - D. Litim, *Fixed points of quantum gravity*, PRL 92, 201301 (2004), hep-th/0312114.
 - O. Lauscher, M. Reuter, *Fractal spacetime structure in asymptotically safe gravity*, JHEP 0510:050 (2005), hep-th/0508202; review hep-th/0511260; M. Reuter, F. Saueressig, arXiv 1110.5224.

@@ -117,7 +117,7 @@ The cube of theories (c, G, ħ) is a classification, not a derivation. Its relat
 - G2 uses the ADM shell with c = 1 and bare masses that add on one shell.
 - G3 is a scalar toy, labelled ours. It is not the Deser argument.
 - G4 is κ-Poincaré in 1+1 dimensions in the bicrossproduct basis. Other bases give other composition formulas for the same algebra.
-- Citations checked by search this session: Okun 2001, Gorelik 2005, Mendes 1994, Chryssomalakos–Okon 2004, Ehlers 1981, Deser 1970, Kowalski-Glikman–Nowak 2003, Fermi-LAT 2009. Quoted from standard references without a fresh search: Gupta, Kraichnan, Weinberg, Boulware–Deser, Lovelock, MacDowell–Mansouri, Lukierski et al., Lévy-Nahas, Bacry–Lévy-Leblond, Vey, Bayen et al., Inönü–Wigner, ADM.
+- Citations checked by search when this page was written: Okun 2001, Gorelik 2005, Mendes 1994, Chryssomalakos–Okon 2004, Ehlers 1981, Deser 1970, Kowalski-Glikman–Nowak 2003, Fermi-LAT 2009. Quoted from standard references without a fresh search: Gupta, Kraichnan, Weinberg, Boulware–Deser, Lovelock, MacDowell–Mansouri, Lukierski et al., Lévy-Nahas, Bacry–Lévy-Leblond, Vey, Bayen et al., Inönü–Wigner, ADM.
 
 ## 7. Files
 

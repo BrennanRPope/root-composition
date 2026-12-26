@@ -5,7 +5,7 @@
   Companion checks: ../gpb_checks.py (21 checks: exact Schwarzschild parallel transport,
   the space slice's curvature and holonomy, the GP-B numbers, frame dragging by Stokes).
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Imports Base only.
-  Not compiled in the session that wrote it (no Lean there).
+  Not compiled when it was written (no Lean toolchain at hand).
   LIBRARY NOTE: first compiled in the shared library, at CausalComposition/Topics/Lean_4_1_2__GravityProbeB.lean
   after TwistedBoosts; copied unchanged, every constructive_arith step closed. No exact twins: fuse_weight_minus_one
   is a relative of CircleOp.circK_either, stated on circ of negated fractions.

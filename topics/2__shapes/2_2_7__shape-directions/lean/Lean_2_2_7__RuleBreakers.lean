@@ -4,7 +4,7 @@
   Companion checks: ../waves/ (breakers.py, breakers2.py, breakers_graphs.json).
   Core Lean 4 only (no mathlib), no `sorry`. Imports FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves
   (for `rule4` and `crossR`). Intended path: FusedAlgebra/Topics/Lean_2_2_7__RuleBreakers.lean.
-  Not compiled in the session that wrote it; every statement was checked with sympy.
+  Not compiled when it was written; every statement was checked with sympy.
 
   `rule4` (SeveralWaves) is the one polynomial rule that the six pair weights of four
   point-waves obey. Its zero set is exactly the closure of the arrays that come from points,

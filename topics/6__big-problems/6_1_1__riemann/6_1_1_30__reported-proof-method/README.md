@@ -24,7 +24,7 @@ series: `series.py`. No Lean file; every number here is exact rational arithmeti
 place, and there the two sit one rung apart on a ladder that the operation can't climb:
 
 - **The touch.** The proof's engine (its step 3) is the formal group of an elliptic curve with complex
-  multiplication. a ∘ₖ b = a + b + k·ab is a formal group too, the simplest one. So the comparison the main chat
+  multiplication. a ∘ₖ b = a + b + k·ab is a formal group too, the simplest one. So the comparison first
   guessed at is right as far as it goes.
 - **The gap.** Formal groups at a prime p come in heights. The operation is height 1 (or height infinite at k = 0,
   or when p divides k). The proof needs height 2, which the curve has at the primes p ≡ 3 mod 4, and only there do

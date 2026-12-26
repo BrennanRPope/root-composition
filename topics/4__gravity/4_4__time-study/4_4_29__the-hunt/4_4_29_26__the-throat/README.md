@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.26-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 4.2 (gravity) · **forced fit**
 
-> **Retired patch (Dec 2, 2026).** This page rests on the exponential clock and rulers (C74), which the maintainer retired on Dec 2 at 04:28 after it missed GW250114's ringing ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79). Frame sync kept fair at every order gives general relativity's horizon, not a throat ([4.4.29.30](../4_4_29_30__ruler-check/README.md), C80). Kept as a result about the patch.
+> **Retired patch (Dec 2, 2026).** This page rests on the exponential clock and rulers (C74), which the maintainer retired on Dec 2 after it missed GW250114's ringing ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79). Frame sync kept fair at every order gives general relativity's horizon, not a throat ([4.4.29.30](../4_4_29_30__ruler-check/README.md), C80). Kept as a result about the patch.
 
 > **Question (Dec 1, 2026).** What sits at the throat that the flagged exponential clock puts where a horizon would be? The hope going in was that nothing goes to infinity. Background: just before this, the exponential clock and rulers were added as a flagged patch ([AXIOMS.md](../../../../../docs/AXIOMS.md), C74). Its known costs were no horizon, a shadow 4.6% wider and neutron stars about 1% redder. This page asks what is there instead, and runs it against the telescopes and the detectors.
 

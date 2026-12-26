@@ -7,7 +7,7 @@
   LIBRARY NOTE: first compiled in the shared library, unchanged. No exact twins. Int
   specializations kept beside their general forms: star_def (CircleOp.circ_def),
   weight_is_units (LeeYangCluster.circK_units, ring-general).
-  Not compiled in the session that wrote it (no Lean there); written in the library's
+  Not compiled when it was written (no Lean toolchain at hand); written in the library's
   `unfold …; constructive_arith` style for its first compile. Every identity was checked with sympy.
 
   Three levels of "the same law":

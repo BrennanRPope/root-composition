@@ -2,7 +2,7 @@
 
 Theorems: 17. SAME 13, EQUIV 2, MATHLIB 2. No WEAKER / DIFFERENT / MISSING / VACUOUS.
 
-- `addPow_eq` → `smul_eq_mul` (MATHLIB, medium). The definition `addPow a d` (d copies of a added, on ℕ) was replaced by `d • a`, and the theorem became `d • a = d * a`. That is true, and `nsmul_eq_mul` is the more apt mathlib name. But his induction proof that repeated addition equals multiplication is gone: on ℕ the content is now part of how nsmul is defined. Worth knowing as a lost proof, not as a wrong statement. A one-line Lean check would settle the exact lemma: `example (a d : ℕ) : d • a = d * a := smul_eq_mul ..`.
+- `addPow_eq` → `smul_eq_mul` (MATHLIB, medium). The definition `addPow a d` (d copies of a added, on ℕ) was replaced by `d • a`, and the theorem became `d • a = d * a`. That is true, and `nsmul_eq_mul` is the more apt mathlib name. But the library's induction proof that repeated addition equals multiplication is gone: on ℕ the content is now part of how nsmul is defined. Worth knowing as a lost proof, not as a wrong statement. A one-line Lean check would settle the exact lemma: `example (a d : ℕ) : d • a = d * a := smul_eq_mul ..`.
 - `sheet_rung0` → mathlib `add_sub_cancel` (`a + (b - a) = b` in post-2024 naming). Correct.
 - `sheet_iff_line` and `sheet_diagonal`: the hypotheses `∀ u, ψ (φ u) = u` and `∀ x, φ (ψ x) = x` are now `Function.LeftInverse ψ φ` and `Function.LeftInverse φ ψ`. These unfold to exactly the same thing.
 

@@ -76,7 +76,7 @@ With n slabs in an n-dimensional box the union is a₁ ∘ₖ … ∘ₖ aₙ, a
 inclusion–exclusion term by term (A4, A4b). So **the cube's corner sums are inclusion–exclusion on slabs**, which is
 why they kept appearing.
 
-**The coordinator's algebra, checked (A1).** With P = −k·a, −k(a ∘ₖ b) = 1 − (1 − P_a)(1 − P_b) at every k ≠ 0. That
+**The union-rule algebra, checked (A1).** With P = −k·a, −k(a ∘ₖ b) = 1 − (1 − P_a)(1 − P_b) at every k ≠ 0. That
 is the union rule for independent events, and it reads as a probability while −k·a stays in [0, 1]. Section 2 gives the
 reading outside that range: P is then the share of an ambient whose size has the other sign.
 
