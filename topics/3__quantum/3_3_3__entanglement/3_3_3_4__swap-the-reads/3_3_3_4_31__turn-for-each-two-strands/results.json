@@ -1,0 +1,25 @@
+{
+ "passes": 6,
+ "checks": {
+  "P1 one turn for all, pair picks and own motion are one demand": true,
+  "P2 a meeting adds no turn": true,
+  "P3 a turn for each item grows": true,
+  "P4 of the three, only a turn for each pair gives the clock net": true,
+  "P5 strands standing by in both cells don't show": true,
+  "P6 strands standing by in one cell set its clock going": true
+ },
+ "P4": {
+  "pairs": [
+   0.2,
+   0.884
+  ],
+  "alone": [
+   1.979,
+   0.703
+  ],
+  "items": [
+   1.806,
+   0.361
+  ]
+ }
+}
