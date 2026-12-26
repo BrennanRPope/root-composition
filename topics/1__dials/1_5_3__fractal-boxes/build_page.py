@@ -36,7 +36,7 @@ html = f"""<!DOCTYPE html>
 <li><strong>The choice-free open lead is out of reach of geometry.</strong> Every Cantor set, of any dimension, is P(ℕ) as a set, and no closed set has a size strictly between ℕ and P(ℕ). The open half lives only among sets that are not geometric in this sense.</li>
 </ol></div>
 <div class="plate">{P['p1_half_box_layers']}</div>
-<p class="cap">Plate 1. Left: the stick, square and cube from the call, each corner piece counted once. Right: a box of dimension ½. Its layers are C(½,k); from layer 2 on they alternate in sign, and the running total settles on √2.</p>
+<p class="cap">Plate 1. Left: the stick, square and cube, each corner piece counted once. Right: a box of dimension ½. Its layers are C(½,k); from layer 2 on they alternate in sign, and the running total settles on √2.</p>
 </div></header>
 <nav class="nav" aria-label="Sections"><a href="#join">Two halves join</a><a href="#shape">As a real shape</a><a href="#iterate">Iterating</a><a href="#infinite">At infinity</a><a href="#tests">Consistency</a><a href="#known">Known vs new</a></nav>
 

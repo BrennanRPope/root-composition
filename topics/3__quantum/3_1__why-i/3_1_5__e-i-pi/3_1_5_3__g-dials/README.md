@@ -163,7 +163,7 @@ Asymptotic safety lets the dimensionless g = Gk² run from a Gaussian point (ord
 
 ## Sources
 
-Checked by search this session:
+Checked by search when this page was written:
 
 - Freidel, Starodubtsev, *Quantum gravity in terms of topological observables*, hep-th/0501191.
 - Vilela Mendes, J. Phys. A 27, 8091 (1994); Chryssomalakos, Okon (2004); related: arXiv 1111.5576, 1112.3246, hep-th/0505124, hep-th/0611034; independence of the two scales: arXiv 1901.01613.

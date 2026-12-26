@@ -1068,7 +1068,7 @@ where G does: the same real zeros. Off the line it also vanishes wherever k·G =
 (figure 28 E against F). So it can't show zeros are real, because the fused function has zeros that aren't. The product
 that does the work is on the coefficient side: the Weierstrass product of 1/Γ, one safe factor per step.
 
-**What it uses, set against Riemann's kernel Φ** (asked for by the main chat). Riemann's Ξ is the wave transform of
+**What it uses, set against Riemann's kernel Φ**. Riemann's Ξ is the wave transform of
 Φ(t) = Σ (2π²n⁴e^(9t) − 3πn²e^(5t)) exp(−πn²e^(4t)), so it's the same kind of question.
 
 | What the proof uses | p-ball weight | Riemann's Φ |
@@ -2359,7 +2359,7 @@ meets the Kummer leash's range (shaded) with a little overlap.
   |1 − e^(−u)| ≤ (1 − e^(−x))·(a sine factor) with a Beta integral on the real line, is valid but off by a factor
   of 10¹⁰⁰ or more, because tilting the path multiplies q factors that are each a little over 1; the second, a
   straight path in the Beta variable v = e^(−u), misses that the steepest path spirals into v = 0. Both kept.
-- *The skeleton around the new centre (after the go-ahead to keep going).* Around m̂·e^(is E[g]) the remainder is
+- *The skeleton around the new centre.* Around m̂·e^(is E[g]) the remainder is
   one integral of e^W − 1 − W with W = is(g(u) − E[g]), whose mean is zero exactly, so only two one-line bounds
   are needed: Taylor, ½|W|² max(1, |e^W|), and the crude |e^W| + 1 + |W|, keeping the smaller at each point.
   The path now crosses the peak at its steepest angle, half of −(arg(1 + is) + arg(a + is)), instead of along the

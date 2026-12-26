@@ -49,7 +49,7 @@ Effect on the pick: none, or a stronger case. Affine geometry keeps area, and or
 
 ![Figure 3](fig3-affine-spheres.png)
 
-Dropped: anything with "convex composition" (reads as the composition rules for convex functions in convex optimisation); "superellipsoid" (a graphics term, and the ball family only); "Projective Composition Theory" (true for the plane, but the affine names were his steer and projective was only a bridge on `affine-names/`).
+Dropped: anything with "convex composition" (reads as the composition rules for convex functions in convex optimisation); "superellipsoid" (a graphics term, and the ball family only); "Projective Composition Theory" (true for the plane, but the affine names were the chosen direction and projective was only a bridge on `affine-names/`).
 
 ## Where I am unsure
 

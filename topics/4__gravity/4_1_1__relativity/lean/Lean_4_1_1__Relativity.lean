@@ -5,7 +5,7 @@
   Companion page and checks: ../index.html, ../checks.py (37 checks).
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Imports Base and
   Topics.Lean_5_2_1__Thermodynamics (reuses its `vel` and `lens`). Compiled against the
-  shared library in the session that wrote it.
+  shared library when it was written.
 
   Speeds are in units of light (c = 1); `velC` keeps c and shows that is only
   a change of units. Velocity addition u ⊕ v = (u + v)/(1 + uv).

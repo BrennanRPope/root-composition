@@ -10,9 +10,9 @@ Medium-confidence items:
 - `rate_product` (EQUIV, high): the hypotheses F' = …, G' = … are substituted into the conclusion.
 
 Route changes worth knowing:
-- `newton`: the user's hand proof (dif_shift, dif_one, pascal_sum, induction on n) is replaced by one line from mathlib's `shift_eq_sum_fwdDiff_iter`. `pascal_sum` is kept as a statement but is no longer used.
-- `ftc_add`: the user's induction is replaced by mathlib `Finset.sum_range_sub`.
-- `mint_lift`/`one_add_mint`, `mint_add`, `mint_multAdd`: the user's inductions are replaced by monoid product lemmas (map_prod, prod_range_add, prod_mul_distrib).
+- `newton`: the library's hand proof (dif_shift, dif_one, pascal_sum, induction on n) is replaced by one line from mathlib's `shift_eq_sum_fwdDiff_iter`. `pascal_sum` is kept as a statement but is no longer used.
+- `ftc_add`: the library's induction is replaced by mathlib `Finset.sum_range_sub`.
+- `mint_lift`/`one_add_mint`, `mint_add`, `mint_multAdd`: the library's inductions are replaced by monoid product lemmas (map_prod, prod_range_add, prod_mul_distrib).
 - `mpow_mul` now comes from Basic via monoid `pow_mul`.
 
 New port theorems with no original: 1 (mint_zero).

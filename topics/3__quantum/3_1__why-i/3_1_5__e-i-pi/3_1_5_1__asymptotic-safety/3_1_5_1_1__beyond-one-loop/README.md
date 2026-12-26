@@ -125,7 +125,7 @@ So graviton loops are what turn the plane elliptic (L7). Λ is not the plane's d
 
 ## Lean
 
-`lean/Lean_3_1_5_1_1__BeyondOneLoop.lean` holds exact Int identities: the plane law's generator and its ± exponents, Litim's partial fractions and the 1/46 mismatch, the large-N decoupling in (1/g, λ/g), DEP's extra term with C − A = 30, and the Gaussian boost J² = 4. Proofs use `grind`/`omega`/`decide`, as in `EIPi.lean`. **Not yet compiled:** this session could not download the Lean toolchain, so the repo thread should compile it before adding it to `build.sh`.
+`lean/Lean_3_1_5_1_1__BeyondOneLoop.lean` holds exact Int identities: the plane law's generator and its ± exponents, Litim's partial fractions and the 1/46 mismatch, the large-N decoupling in (1/g, λ/g), DEP's extra term with C − A = 30, and the Gaussian boost J² = 4. Proofs use `grind`/`omega`/`decide`, as in `EIPi.lean`. No Lean toolchain was available when this page was written; the file has since joined the physics library, whose build compiles it.
 
 ## Files
 
@@ -136,7 +136,7 @@ So graviton loops are what turn the plane elliptic (L7). Λ is not the plane's d
 
 ## Sources
 
-Checked by fetch this session:
+Checked by fetch when this page was written:
 
 - A. Bonanno, M. Reuter, *Renormalization group improved black hole spacetimes*, PRD 62, 043008 (2000), hep-th/0002196.
 - T. Aida, Y. Kitazawa, *Two-loop prediction for scaling exponents in (2+ε)-dimensional quantum gravity*, Nucl. Phys. B 491, 427 (1997), hep-th/9609077 (eq. 4.18).

@@ -6,7 +6,7 @@
   test-gyroscope limit, the orbit average 1/(1 − e²), the double pulsar and
   Hulse–Taylor numbers, and the field-strength estimate).
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Imports Base only.
-  Not compiled in the session that wrote it (no Lean there).
+  Not compiled when it was written (no Lean toolchain at hand).
 
   A pulsar of mass m₁ orbiting a companion of mass m₂ (total M) turns its spin
   axis by three twists per orbit, each weighted by the companion's mass m₂:

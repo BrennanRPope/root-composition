@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.23-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 4.2 (gravity) · **forced fit**
 
-> **Retired patch (Dec 2, 2026).** The strong-field part of this page rests on the exponential clock and rulers (C74), which the maintainer retired on Dec 2 at 04:28 after it missed GW250114's ringing ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79) and frame sync kept fair at every order gave general relativity instead ([4.4.29.30](../4_4_29_30__ruler-check/README.md), C80). The first-order results stand; the rest is kept as a result about the patch.
+> **Retired patch (Dec 2, 2026).** The strong-field part of this page rests on the exponential clock and rulers (C74), which the maintainer retired on Dec 2 after it missed GW250114's ringing ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79) and frame sync kept fair at every order gave general relativity instead ([4.4.29.30](../4_4_29_30__ruler-check/README.md), C80). The first-order results stand; the rest is kept as a result about the patch.
 
 > **Question (Dec 1, 2026).** What does the whole jet do, not only its first order? Strings have an infinite-dimensional view that has to be accounted for, so how do they map onto what is already here: does the vector space of a plucked string fit, already at the lower levels? The next step was to follow if the results were favourable.
 

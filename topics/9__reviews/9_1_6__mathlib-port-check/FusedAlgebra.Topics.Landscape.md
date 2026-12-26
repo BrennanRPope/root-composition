@@ -4,7 +4,7 @@ Theorems: 27. GENERAL 27 (ℤ → any CommRing; `channel_floor` → any linearly
 
 - `num` = `wAdd p` and `den q a b = 1 - q*a*b` are unchanged. The point names `multAdd_point` and `velocity_point` plug in the same (u, v) values.
 
-Route changes: `lens_lift` is now derived from `lens_factor_u` and `lens_factor_v`, which are his own lemmas, and `parabola_den` is the term `lens_factor_u u u`. These are not meaningful changes.
+Route changes: `lens_lift` is now derived from `lens_factor_u` and `lens_factor_v`, which are the library's own lemmas, and `parabola_den` is the term `lens_factor_u u u`. These are not meaningful changes.
 
 New port theorems with no original: 2 (`num_def`, `den_def`).
 

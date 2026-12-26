@@ -1,6 +1,6 @@
 # Brief: check that a mathlib port says the same thing as its core-Lean original
 
-You are one of several parallel reviewers. Work read-only. Do NOT run git commands that change anything, do NOT push, do NOT install anything (no elan, lake, pip), do NOT call any mcp__hearthbot__ tool, and do NOT message anyone. There is no Lean on this machine: judge by careful reading and reasoning. Only write files under /home/user/portcheck/results/.
+You are one of several parallel reviewers. Work read-only: change nothing in the repository and install nothing (no elan, lake, pip). There is no Lean on this machine: judge by careful reading and reasoning. Only write files under /home/user/portcheck/results/.
 
 ## Where things are
 Repo checkout (branch mathlib-port): /home/claude/fused-hyperoperation-algebra
@@ -26,7 +26,7 @@ For every original theorem (and every definition the theorems depend on), find i
 
 Be strict about definitions: if a definition changed (e.g. list recursion became a Finset sum, a record became a mathlib Matrix, pairs of rationals became ℂ, indices shifted by one, a natural subtraction appeared), check that theorems using it still mean the same; a definition that changed meaning is a DIFFERENT/VACUOUS finding on every theorem that relies on it. For numeric `decide`/`norm_num` checks, check that the numbers are the same. For generalisations that added a hypothesis "automatic in the original's type" (e.g. nonnegativity, which is automatic over ℕ but not over ℚ), check that it really is automatic in the original; if the original was over ℚ and the hypothesis is new, that is WEAKER.
 
-Also note, separately from the verdict, when the PROOF ROUTE changed in a way the user would care about (e.g. the original proved something by hand, the port cites mathlib for it), because the user cares that his own proofs are kept. Put that in the reason as "route: ...".
+Also note, separately from the verdict, when the PROOF ROUTE changed in a way the maintainer would care about (e.g. the original proved something by hand, the port cites mathlib for it), because the library's own proofs are meant to be kept. Put that in the reason as "route: ...".
 
 Give a confidence for each verdict: high / medium / low. Mark low when you'd want a Lean check, and say in one line what lemma would settle it.
 

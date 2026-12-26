@@ -60,8 +60,8 @@ StatFused.binom_kmoment	StatFused.binom_kmoment	GENERAL	high	ℚ → any comm ri
 StatFused.gen_is_lit_corners	StatFused.gen_eq_litCorners	GENERAL	high	Renamed; ℚ → any comm ring; same statement.
 StatFused.pw_neg_one_parity	neg_one_pow_eq_ite (Even/Odd.neg_one_pow)	MATHLIB	medium	(-1)^n = if Even n then 1 else -1, with Even n ↔ n % 2 = 0. The port itself uses Even.neg_one_pow/Odd.neg_one_pow. Settle: #check neg_one_pow_eq_ite.
 StatFused.bp_layers	StatFused.bp_layers	GENERAL	high	Hypothesis j ≤ n dropped. Still true: above the diagonal choose n j = 0 and bp = 0. Pascal case uses choose_succ_succ'. ℚ → comm ring.
-StatFused.bp_zero_col	StatFused.bp_zero_col	GENERAL	high	pw q n = q^n; ℚ → comm ring. route: his own induction → corollary of bp_layers (still his lemma).
-StatFused.bp_above	StatFused.bp_above	GENERAL	high	Same n < j → 0; ℚ → comm ring. route: his own induction → corollary of bp_layers plus choose_eq_zero_of_lt.
+StatFused.bp_zero_col	StatFused.bp_zero_col	GENERAL	high	pw q n = q^n; ℚ → comm ring. route: the library's own induction → corollary of bp_layers (still the library's lemma).
+StatFused.bp_above	StatFused.bp_above	GENERAL	high	Same n < j → 0; ℚ → comm ring. route: the library's own induction → corollary of bp_layers plus choose_eq_zero_of_lt.
 StatFused.mass_append	StatFused.moment_append	GENERAL	high	moment_append for every r; r = 0 is the original.
 StatFused.m1_append	StatFused.moment_append	GENERAL	high	moment_append for every r; r = 1 is the original.
 StatFused.m2_append	StatFused.moment_append	GENERAL	high	moment_append for every r; r = 2 is the original.
@@ -98,7 +98,7 @@ StatFused.binom_mean_var	StatFused.binom_mean_var	GENERAL	high	ℚ → any comm 
 StatFused.fair_coin_kurt	StatFused.fair_coin_kurt	GENERAL	high	ℚ → char-0 field; 0 < n → n ≠ 0; same -2.
 StatFused.bayes_odds	StatFused.bayes_odds	GENERAL	high	Drops p ≠ 0 and lH ≠ 0. Still true: both sides are p*lH/((1-p)*lN) given D ≠ 0, 1-p ≠ 0, lN ≠ 0. Keeps p ≠ 1, lN ≠ 0, hden. ℚ → field.
 StatFused.evidence_multAdd	StatFused.evidence_multAdd	GENERAL	high	✳ is infixl, so it is left-nested as in the original; ℚ → any comm ring; same statement.
-StatFused.repeated_evidence	StatFused.repeated_evidence	GENERAL	high	ℚ → any comm ring; same statement. route: via mpow_eq instead of mpow_lift (both his Base lemmas).
+StatFused.repeated_evidence	StatFused.repeated_evidence	GENERAL	high	ℚ → any comm ring; same statement. route: via mpow_eq instead of mpow_lift (both the library's Base lemmas).
 StatFused.complement_is_inverse	StatFused.complement_is_inverse	GENERAL	high	multAddInv is the same -u/(1+u); ℚ → any field; same statement.
 StatFused.complement_cancels	StatFused.complement_cancels	GENERAL	high	ℚ → any field; same statement.
 StatFused.pool_velocity	StatFused.pool_velocity	GENERAL	high	ℚ → field with NeZero 2 (automatic for ℚ); same.

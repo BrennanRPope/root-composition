@@ -4,7 +4,7 @@
   Companion page and checks: ../index.html, ../checks.py (29 checks, sympy + mpmath).
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Imports only FusedAlgebra.Lean_0_1__Base.
   Intended path: FusedAlgebra/Topics/Lean_2_2_7__ShapeDirections.lean.
-  Not compiled in the session that wrote it (no Lean there); written in the library's
+  Not compiled when it was written (no Lean toolchain at hand); written in the library's
   `unfold …; grind` style for its first compile. Every identity was checked with sympy.
 
   Three levels of "the same law":

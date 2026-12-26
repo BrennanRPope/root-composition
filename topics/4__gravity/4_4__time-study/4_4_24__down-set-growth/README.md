@@ -48,7 +48,7 @@ to be chaotic, and inside their own rules the only growth that is deterministic 
 1. **The partial power set is the down-sets (B1, known).** The subsets of a causal set that keep their whole past form
    a lattice. Its building blocks are exactly the past light cones, and by Birkhoff's theorem (1937) they rebuild the
    order. Every path up the lattice is one birth order. By Hawking–Malament the order fixes the geometry up to scale, and
-   counting fixes the scale. So this slice of the power set carries the whole story, as the call guessed.
+   counting fixes the scale. So this slice of the power set carries the whole story, as first guessed.
 2. **Seen before, in disguise.** For an unordered set the down-sets are the whole power set, and their weighted count
    is the operation, 1 + (t₁ ∘ … ∘ tₙ): that was [1.4.6](../../../1__dials/1_4_6__fractional-powerset-dials/). "Birth order is
    gauge" on [4.4.21](../4_4_21__written-edge/) (W10, W11) is the statement that a field of the operation depends on the down-set

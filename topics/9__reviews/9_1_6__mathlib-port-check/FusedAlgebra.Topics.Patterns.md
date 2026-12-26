@@ -11,6 +11,6 @@ Route changes:
 - `lucas_add`, `lucas_fib`, `one_add_mfib` (was `mfib_lift`): paired induction through the helper lemmas replaced by `Nat.twoStepInduction`.
 - `multAdd_iter`: was derived from the Lucas formula (`iter_lucas` + `multadd_den_one`); now a corollary of the new `iter_multAdd`, so it no longer goes through the Lucas route.
 - `step_trace`/`step_det` use mathlib's `trace_fin_two`/`det_fin_two`.
-- `mirror_num` cites `MultAdd.wAdd_neg_neg` (his own library lemma).
+- `mirror_num` cites `MultAdd.wAdd_neg_neg` (the library's own lemma).
 
 New port theorems with no original: 7 (stepMatrix_mulVec, iter_zero, iter_succ, iter_multAdd, mfib_zero, mfib_one, mfib_succ_succ). The porter's claim is true: `iter_multAdd` proves what the original `multadd_iter` docstring promised but didn't state.
