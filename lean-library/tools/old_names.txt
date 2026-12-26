@@ -4737,10 +4737,8 @@ Moves.Limits.WallisSinePowers.close_halfAngleSine name
 Moves.Limits.WallisSinePowers.close_one_add_sq name
 Moves.Limits.WallisSinePowers.close_sine_pow name
 Moves.Limits.WallisSinePowers.close_sine_pow_cos name
-Moves.Limits.WallisSinePowers.halfAngleCosine name
 Moves.Limits.WallisSinePowers.halfAngleCosine_slope name
 Moves.Limits.WallisSinePowers.halfAngleRate_slope name
-Moves.Limits.WallisSinePowers.halfAngleSine name
 Moves.Limits.WallisSinePowers.halfAngleSine_rises name
 Moves.Limits.WallisSinePowers.halfAngleSine_slope name
 Moves.Limits.WallisSinePowers.halfAngle_circle name
@@ -4749,11 +4747,9 @@ Moves.Limits.WallisSinePowers.oddShare_mul_middle name
 Moves.Limits.WallisSinePowers.rates_product_between name+variables
 Moves.Limits.WallisSinePowers.sineHalf_sub name
 Moves.Limits.WallisSinePowers.sinePowSlope name
-Moves.Limits.WallisSinePowers.sinePowerArea name
 Moves.Limits.WallisSinePowers.sinePowerArea_even name
 Moves.Limits.WallisSinePowers.sinePowerArea_odd name
 Moves.Limits.WallisSinePowers.sinePowerArea_step name
-Moves.Limits.WallisSinePowers.sinePowerCurve name
 Moves.Limits.WallisSinePowers.sine_pow_between name+variables
 Moves.Limits.WallisSinePowers.sine_power_reduction name
 Moves.Limits.WallisSinePowers.slopeBound_add variables

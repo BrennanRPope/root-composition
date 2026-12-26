@@ -39,7 +39,7 @@ That is why a clock facing a coasting clock can carry a rest, and an arrow can't
 
 **"A clock goes on as it went" is not a third assumption.** It comes out of own zero and own motion, which are axioms.
 
-**What the trade gives up.** Ensemble additivity speaks of averages over many runs. The hidden order here speaks of single values on a record. A bridge between the two is needed wherever 2.11 is used for averages.
+**What the trade gives up.** Ensemble additivity speaks of averages over many runs. The hidden order here speaks of single values on a record. [3.3.3.4.22](../3_3_3_4_22__hidden-order-and-averages/README.md) proves a bridge for a clock's tick, with one condition: the order has to be hidden on the numbers that the pull acts on, and the averages are of counts of steps. Hidden on single readings only, it leaves the averages free.
 
 **Two readings hold up the arrows half, so what would it take to derive one?**
 - *The far step that adds* needn't be put in as such. **Half a clock's tick is enough:** if the far strand takes the mirror inside its cell ([3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md)), where some stays and some is passed on, and the same is written in either order, then the shares are fixed and no rest is left (`shares_without_rest_when_trades_with_far_mirror`).
@@ -85,7 +85,7 @@ Both are open. The second is where quantum theory and gravity would really meet.
 | Complex values (C82) | turns are multiplications (C119, from axiom 2b) and core results 2.13 to 2.15 |
 | Threads, the ties between strands (C98) | the same |
 | Mass as a turn (C144) | the number systems, core result 2.3 (C115): that is all its Lean uses. Its wording still names 2.11, and would need a second look |
-| The clock net's sine pull | a modelling choice of the clock-net pages. A bent pull on single readings shows its order, so 2.11 rules it out for them, now and as proposed |
+| The clock net's sine pull | a modelling choice of the clock-net pages. A bent pull on single readings shows its order, so 2.11 rules it out for them, now and as proposed. On arrows it is a straight pull, and holding the arrow's length is what shows the order ([3.3.3.4.23](../3_3_3_4_23__sine-pull-on-arrows/README.md)) |
 
 The first three never needed 2.11, so the proposal doesn't touch them. Everything else that names 2.11 uses the pull's form, which stays: axiom 3c's floor, a frame's tick as a turn, clusters keeping a common motion, and the ticks of [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) to 3.3.3.4.20.
 
@@ -117,7 +117,7 @@ Two weights have to count. With a single far page of weight −1, bent rules sli
 
 ## If it is adopted, and if not
 
-*Adopted,* by the maintainer: 2.11's text in AXIOMS.md becomes the right-hand column above; the named reading *ensemble additivity* gives way to *the hidden order*; C121 is reworded; the longer of the two proofs of the readings half can go (step 4 above); the averages need their bridge. *Withdrawn:* the theorems and this page stay as they are, as a fact about hidden orders.
+*Adopted,* by the maintainer: 2.11's text in AXIOMS.md becomes the right-hand column above; the named reading *ensemble additivity* gives way to *the hidden order*; C121 is reworded; the longer of the two proofs of the readings half can go (step 4 above); where 2.11 is used for averages, the order has to be hidden on those averages (3.3.3.4.22). *Withdrawn:* the theorems and this page stay as they are, as a fact about hidden orders.
 
 ## Future work
 

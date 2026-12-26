@@ -1,0 +1,13 @@
+PASS  K1 sideways part: 200 draws with 1 to 6 neighbours, any lengths, any push along the arrow: the turning changes by exactly the strength times the sideways parts
+PASS  L1 lengths drift: a ring of 12 arrows of length one, strength one half, 20 straight ticks: lengths run from 0.11 to 1.90, while the ring's one kept total stays the same to the last digit
+PASS  M0 straight tick: with 2 and 6 neighbours, at three strengths: the order never shows on 120 tables of clocks
+PASS  M1 mirrored length: 37 strengths from minus a half to two and a half: with 2 neighbours the order is hidden only at strengths 0 and 1, with 3 or 6 only at 0
+PASS  M2 strength one: with 2 neighbours at strength one the mirrored next value is left times right with before undone, on 200 draws
+PASS  M3 the bend: on the middle-gap table with gap g to the neighbours that moved, held by the mirror, the piece that shows the order is 2mn(n - m) sin g (1 - cos g), exactly, where m weighs the clock and the level neighbours together and n the ones that moved
+PASS  M4 the pages' rule: the pages' sine rule shows the order at every strength and number of neighbours tried (60 tables each, in floating point; from 2.2e-02 at the smallest step to 2.0); so do three ways to put the length back at strength 0.3 (push along the arrow, divide by the length, mirror)
+PASS  M6 pushed length: the push along the arrow at the same 37 strengths, on the table of the proof with a gap small enough for the push: only strength 0 passes with 2, 3 or 6 neighbours; one neighbour alone passes at 1 too, and then shows the order on other tables (by 6.7e-03)
+PASS  M5 small gaps: the same 400 tables with every gap halved: what shows of the order falls 7.8-fold, as the cube of the gap: for small gaps the sine is straight
+PASS  N0 same rule: the step as the clock net's pages write it, with rates, is this file's sine rule, to rounding over 60 ticks
+PASS  N1 small steps: a row of 16 clocks for 3 time units: the straight tick with its length put back closes in on the pages' rule fourfold when the step is halved (push 4.31, mirror 4.29)
+PASS  O1 one whole count: written on arrows with one entry for each whole count, the cost cos moves one count over, a straight step; what it does to the count is up less down, twice i times the sine, exactly
+12/12 pass

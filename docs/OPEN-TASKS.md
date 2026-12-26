@@ -60,7 +60,7 @@ Each would be unblocked once one claim it uses is proved. Proving that one first
 - **C81** waits on **C80**: Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no shared clock forces loop turns) and to renaming cells; smoothness and second order hold far above the cell; 4D follows from complex values (C82); fairness to sliding points holds exactly at first order on any grid, and fully only as the grid refines.
 - **C131** waits on **C130**: Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying size and zero divisors) and 7 parts has none; the operation's unit shell closes into a sphere only in 1, 2, 4 and 8 parts, the Hopf reading loses a frame's own zero of turn, and lowering k loses no dimension: gaining and losing dimensions hold in form, not derived.
 
-## 3. Open pages: 300 pages with a named gap
+## 3. Open pages: 302 pages with a named gap
 
 Each page marked O on the [tree](TREE.md) says what is missing near its top. Anyone may pick one up.
 
@@ -131,7 +131,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 3: 51 open pages</summary>
+<details><summary>Branch 3: 53 open pages</summary>
 
 - [3.1.10](../topics/3__quantum/3_1__why-i/3_1_10__bridge-paper/README.md) Why quantum needs i, and a small bridge toward gravity (Nov 28, 2026)
 - [3.1.11](../topics/3__quantum/3_1__why-i/3_1_11__unimodular/README.md) Unimodular gravity and why quantum needs i (Nov 28, 2026)
@@ -179,6 +179,8 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 - [3.3.3.4.19](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_19__hands-on-a-line/README.md) Hands on a line of any length: the clock's tick is turn, step, turn back, with parts that reach one cell; a strand leaves its cell with odds equal to the strength (Lean)
 - [3.3.3.4.20](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/README.md) Two mirrors: in any number of directions the clock's tick is two mirrors, one inside the cells and one with a step; a strand leaves along each direction with that direction's strength (Lean)
 - [3.3.3.4.21](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/README.md) A hidden order gives the pull: on every dial, a clock that adds a pull to its own motion, used at two far-apart ends, hides which end ticked first exactly when the pull sends no signal, and exactly when it is a straight line in steps (Lean)
+- [3.3.3.4.22](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_22__hidden-order-and-averages/README.md) A hidden order, and averages over many runs: on every dial, a clock's tick hides which far-apart end went first exactly when ensemble additivity holds as core result 2.11 has it, and exactly when averaging the runs, by their counts of steps, trades places with ticking; asked of single readings only, it leaves the averages free (Lean)
+- [3.3.3.4.23](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_23__sine-pull-on-arrows/README.md) The sine pull, seen on arrows: the clock net's sine is exactly the sideways part of a straight pull on arrows, but a clock is an arrow held at length one, holding it is not straight, and neither the net's own rule nor the straight tick held by a push can hide which far-apart clock went first (Lean); two other ways to hold it are tried
 - [3.3.3.4.24](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_24__far-step-and-rest/README.md) One result under the pull: a rule whose order is hidden from any far step that adds up weighted pages, with at least two weights that count, is a rest plus fixed shares, and the rest stays only where the weights total one; a proposal that core result 2.11 become this one result with a readings half and an arrows half, under review (Lean)
 - [3.4.1](../topics/3__quantum/3_4_1__quantum-to-classical/README.md) How quantum paths add up to everyday laws, and path sums as database aggregates
 - [3.4.2](../topics/3__quantum/3_4_2__quantum-action/README.md) Quantum action: what action really is, seen through our shapes, dials and swap rule

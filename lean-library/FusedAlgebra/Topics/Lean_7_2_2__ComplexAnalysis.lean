@@ -373,6 +373,48 @@ theorem eq_ofReal_add_I_mul (z : Cx R) : z = ofReal z.re + I * ofReal z.im := Cx
   (by show z.re = z.re + (0 * z.im - 1 * 0); constructive_ring)
   (by show z.im = 0 + (0 * 0 + 1 * z.im); constructive_ring)
 end Cx
+
+/-! ### The unit circle
+
+The complex values of length one, with multiplying: turns, and nothing else. -/
+
+/-- **The unit circle**: the complex values of squared length one, over any commutative ring.
+    Plain words: turns without a stretch. Multiplying two is one turn after another.
+    Formal: {z : Cx R // |z|² = 1} with the product of `Cx R`. Standard terms: the circle group, U(1), unit complex numbers. -/
+def UnitCircle (R : Type) [CommRing R] : Type := { z : Cx R // Cx.normSq z = 1 }
+
+namespace UnitCircle
+
+theorem ext {a b : UnitCircle R} (same : a.1 = b.1) : a = b := Subtype.ext same
+
+/-- One turn after another. -/
+instance : Mul (UnitCircle R) := ⟨fun a b => ⟨a.1 * b.1, (normSq_mul a.1 b.1).trans (by rw [a.2, b.2]; constructive_ring)⟩⟩
+
+/-- No turn. -/
+instance : One (UnitCircle R) := ⟨⟨1, by show (1 : R) * 1 + 0 * 0 = 1; constructive_ring⟩⟩
+
+/-- The turn undone: the mirror image across the real line. -/
+instance : Inv (UnitCircle R) := ⟨fun a => ⟨Cx.conj a.1, Eq.trans (show a.1.re * a.1.re + -a.1.im * -a.1.im = a.1.re * a.1.re + a.1.im * a.1.im by constructive_ring) a.2⟩⟩
+
+theorem mul_assoc (a b c : UnitCircle R) : a * b * c = a * (b * c) := ext (by show a.1 * b.1 * c.1 = a.1 * (b.1 * c.1); constructive_ring)
+theorem mul_comm (a b : UnitCircle R) : a * b = b * a := ext (by show a.1 * b.1 = b.1 * a.1; constructive_ring)
+theorem mul_one (a : UnitCircle R) : a * 1 = a := ext (by show a.1 * 1 = a.1; constructive_ring)
+theorem one_mul (a : UnitCircle R) : 1 * a = a := (mul_comm 1 a).trans (mul_one a)
+theorem mul_inv_cancel (a : UnitCircle R) : a * a⁻¹ = 1 := ext (by show a.1 * Cx.conj a.1 = 1; rw [Cx.mul_conj, a.2]; rfl)
+theorem inv_mul_cancel (a : UnitCircle R) : a⁻¹ * a = 1 := (mul_comm _ a).trans (mul_inv_cancel a)
+theorem inv_one : (1 : UnitCircle R)⁻¹ = 1 := (one_mul _).symm.trans (mul_inv_cancel 1)
+theorem inv_inv (a : UnitCircle R) : a⁻¹⁻¹ = a := ext (Cx.conj_conj a.1)
+theorem mul_inv (a b : UnitCircle R) : (a * b)⁻¹ = a⁻¹ * b⁻¹ := ext (Cx.conj_mul a.1 b.1)
+
+/-- A turn and the same turn undone drop out. -/
+theorem mul_inv_cancel_right (a b : UnitCircle R) : a * b * b⁻¹ = a := by rw [mul_assoc, mul_inv_cancel, mul_one]
+
+theorem mul_right_cancel {a b : UnitCircle R} (c : UnitCircle R) (same : a * c = b * c) : a = b := by rw [← mul_inv_cancel_right a c, same, mul_inv_cancel_right]
+
+/-- The quarter turn, i. -/
+def quarterTurn : UnitCircle R := ⟨⟨0, 1⟩, by show (0 : R) * 0 + 1 * 1 = 1; constructive_ring⟩
+
+end UnitCircle
 end CxRing
 
 /-! ## 5. Products: wall hits and the size bound -/
