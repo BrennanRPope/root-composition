@@ -29,8 +29,8 @@ A pull request stays open for the maintainer to merge, however good its review, 
 - **changes what [AXIOMS.md](AXIOMS.md) says:** an axiom or a core result added, retired or reworded, or what one rests on;
 - **changes `VERSION`;**
 - **takes a result away:** a Lean fact, a claim, a proof-index row or a page. A fact renamed with a row in
-  [renames.tsv](naming/renames.tsv), one new fact for one old, isn't lost. A repeat that is taken out is, since which proof to
-  keep is a choice;
+  [renames.tsv](naming/renames.tsv), one new fact for one old, isn't lost, and neither is
+  [a repeat that the review confirms](#a-repeat-that-is-taken-out);
 - **touches this path:** anything under `.github/`, this page, [GOVERNANCE.md](GOVERNANCE.md), or the two scripts below with
   what they import and their tests, or a new file in `tools/` that Python would load in place of one of its own modules;
 - **has a decision in it that the review leaves to the maintainer,** in its own text: `Maintainer's call:` and what it is.
@@ -40,6 +40,31 @@ asks the same script, and [`auto-merge.yml`](../.github/workflows/auto-merge.yml
 once an hour. Each run, under Actions, says what went in and what the ones before it wait for. It always runs main's own copy,
 never one from a pull request, and the rule on main holds for it as for everyone. The maintainer can switch it off there. While
 one of main's own checks is failing, nothing goes in: rerun it, or fix it in a pull request that the maintainer merges.
+
+### A repeat that is taken out
+
+A fact that is taken out because another one says the same or more doesn't hold a change back when both of these are there:
+
+1. **The change names the fact that stays,** in a new row of [repeats.tsv](naming/repeats.tsv): both full names with their
+   files, the date and what the fact says. The one that stays was there before the change and is still there after it. Main
+   still has its file as it was when the branch began: if not, take main in, and the review looks again. It is a fact that
+   other files can cite, in the mathematics library, or in the physics library when the dropped one wasn't mathematics. For
+   one dropped from the Mathlib edition it is in that edition.
+2. **The review confirms it:** the latest review of the last commit approves, wasn't dismissed, and has one line for each
+   repeat, straight under its `Read by` line and before anything else, in exactly these words:
+
+   ```
+   Repeat: `Name.of.dropped` in `path/of/dropped.lean` is covered by `Name.of.kept` in `path/of/kept.lean`, assumptions included.
+   ```
+
+   It means that the reviewer has put the two statements side by side, and the one that stays says at least as much: the same
+   conclusion or a stronger one, on the same numbers or wider ones, with no assumption that the dropped one didn't have.
+   `python3 tools/maintainer_call.py` prints the lines still to be written, and with `--review review.json` it says what waits
+   once that review is posted.
+
+The repeat's row in the [proof index](PROOF-INDEX.md) may go with it when that row names nothing else and the index has the
+fact that stays under the same claim. Everything else that is taken away waits as before: a fact with no such row or no such
+line, a claim, a page, and anything on the axioms' page.
 
 ## The reviewer
 
@@ -67,7 +92,8 @@ Any Claude Code session with access to the repository can run one:
    `Fable review: approve` or `Fable review: changes asked`. The second is exactly `Read by` and the model identifier
    the reviewer's own session states, in lower case with nothing after it, such as `Read by claude-fable-5-2`. The mark
    is refused unless it names a Fable model. The words `Maintainer's call:` in `body`, with a reason after them, keep this
-   commit open for the maintainer, whatever a later review of it says, so write them only for that. GitHub refuses a comment on a line outside the diff, so a finding there
+   commit open for the maintainer, whatever a later review of it says, so write them only for that. A line that confirms a repeat goes straight under
+   those two ([what it says](#a-repeat-that-is-taken-out)); leave it out if the fact that stays says less in any way. GitHub refuses a comment on a line outside the diff, so a finding there
    goes in `body` with its `path:line`.
 3. Post it as it came: `gh api -X POST repos/OWNER/REPO/pulls/N/reviews --input review.json`.
 

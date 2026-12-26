@@ -16,6 +16,7 @@
 
   LIBRARY NOTE: copied from axioms/lean/Axioms/Independence.lean (Nov 25) as Foundations/Lean_0_1_1__Independence.
 -/
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircFound.Independence
@@ -76,37 +77,24 @@ theorem no_M3 : ∀ w : Int,
 
 /-! ## No M1: 2×2 integer matrices -/
 
-structure Mat where
-  a : Int
-  b : Int
-  c : Int
-  d : Int
-deriving DecidableEq
+open CircleOp (TwoByTwoMatrix)
 
-def Mat.add (x y : Mat) : Mat := ⟨x.a + y.a, x.b + y.b, x.c + y.c, x.d + y.d⟩
-def Mat.mul (x y : Mat) : Mat :=
-  ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
-def Mat.neg (x : Mat) : Mat := ⟨-x.a, -x.b, -x.c, -x.d⟩
-def matOps : Ops Mat :=
-  ⟨⟨0, 0, 0, 0⟩, Mat.add, Mat.neg, fun x y => Mat.add (Mat.add x y) (Mat.mul x y), ⟨-1, 0, 0, -1⟩⟩
-
-theorem Mat.ext' {x y : Mat} (h1 : x.a = y.a) (h2 : x.b = y.b) (h3 : x.c = y.c) (h4 : x.d = y.d) :
-    x = y := by
-  cases x; cases y; simp_all
+def matOps : Ops (TwoByTwoMatrix Int) :=
+  ⟨⟨0, 0, 0, 0⟩, TwoByTwoMatrix.add, TwoByTwoMatrix.neg, TwoByTwoMatrix.circ, ⟨-1, 0, 0, -1⟩⟩
 
 theorem no_M1 :
     A1 matOps ∧ A2 matOps ∧ A3 matOps ∧ A4 matOps ∧ ¬ M1 matOps ∧ M2 matOps ∧ M3 matOps ∧ M4 matOps := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add] <;> constructive_ring
-  · intro x y; apply Mat.ext' <;> simp only [matOps, Mat.add] <;> constructive_ring
-  · intro x; apply Mat.ext' <;> simp only [matOps, Mat.add] <;> constructive_ring
-  · intro x; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.neg] <;> constructive_ring
+  · intro x y z; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.add] <;> constructive_ring
+  · intro x y; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.add] <;> constructive_ring
+  · intro x; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.add] <;> constructive_ring
+  · intro x; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.add, TwoByTwoMatrix.neg] <;> constructive_ring
   · intro h
     have := h ⟨0, 1, 0, 0⟩ ⟨0, 0, 1, 0⟩
     revert this; decide
-  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul] <;> constructive_ring
-  · intro x; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul] <;> constructive_ring
-  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul, Mat.neg] <;> constructive_ring
+  · intro x y z; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.circ, TwoByTwoMatrix.add, TwoByTwoMatrix.mul] <;> constructive_ring
+  · intro x; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.circ, TwoByTwoMatrix.add, TwoByTwoMatrix.mul] <;> constructive_ring
+  · intro x y z; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.circ, TwoByTwoMatrix.add, TwoByTwoMatrix.mul, TwoByTwoMatrix.neg] <;> constructive_ring
 
 /-! ## No M2: a commutative product that is not associative -/
 

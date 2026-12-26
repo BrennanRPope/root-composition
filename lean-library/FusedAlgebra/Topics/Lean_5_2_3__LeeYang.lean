@@ -1,6 +1,6 @@
 /-
   Fused Hyperoperation Algebra: Lee–Yang zeros and the dial.
-  Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base.
+  Core Lean 4.37 only (no mathlib), no `sorry`.
   Intended library path: FusedAlgebra/Topics/Lean_5_2_3__LeeYang.lean
 
   LIBRARY NOTE: copied from lee-yang/lean/LeeYang.lean (Nov 25), unchanged apart from this
@@ -21,6 +21,7 @@
      never at Q = −1 (the parity point): there the count is ±(2ⁿ − 2).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace LeeYang
@@ -28,36 +29,10 @@ open CircleOp
 
 set_option linter.unusedSectionVars false
 
-/-! ## A 2×2 matrix record (self-contained) -/
-
-structure Mat2 (R : Type) where
-  a : R
-  b : R
-  c : R
-  d : R
-
-theorem Mat2.ext' {R : Type} {x y : Mat2 R} (h1 : x.a = y.a) (h2 : x.b = y.b)
-    (h3 : x.c = y.c) (h4 : x.d = y.d) : x = y := by
-  cases x; cases y
-  dsimp only at h1 h2 h3 h4
-  subst h1; subst h2; subst h3; subst h4; rfl
-
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
-namespace Mat2
-def one : Mat2 R := ⟨1, 0, 0, 1⟩
-def mul (x y : Mat2 R) : Mat2 R :=
-  ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
-def smul (s : R) (x : Mat2 R) : Mat2 R := ⟨s * x.a, s * x.b, s * x.c, s * x.d⟩
-def tr (x : Mat2 R) : R := x.a + x.d
-def det (x : Mat2 R) : R := x.a * x.d - x.b * x.c
-def pow (x : Mat2 R) : Nat → Mat2 R
-  | 0 => one
-  | n + 1 => mul x (pow x n)
-end Mat2
-
-open Mat2
+open TwoByTwoMatrix (one mul smul trace determinant pow)
 
 /-! ## A. The dial gas -/
 
@@ -76,85 +51,85 @@ theorem edge_gas_hardcore (x y : R) : 1 + circK 0 x y = 1 + x + y := by
 
 /-- The ring transfer matrix: from an empty site the next site weighs 1 (empty) or z
     (occupied); from an occupied site, 1 or k·z. -/
-def ringT (k z : R) : Mat2 R := ⟨1, z, 1, k * z⟩
+def ringT (k z : R) : TwoByTwoMatrix R := ⟨1, z, 1, k * z⟩
 
 /-- Its trace is the weighted lift of z. -/
-theorem ringT_tr (k z : R) : tr (ringT k z) = 1 + k * z := by
-  unfold ringT tr; rfl
+theorem trace_ringT (k z : R) : trace (ringT k z) = 1 + k * z := by
+  unfold ringT trace; rfl
 
-theorem ringT_det (k z : R) : det (ringT k z) = z * (k - 1) := by
-  unfold ringT det; constructive_arith
+theorem determinant_ringT (k z : R) : determinant (ringT k z) = z * (k - 1) := by
+  unfold ringT determinant; constructive_arith
 
 /-- Cayley–Hamilton for 2×2 matrices: x² = tr(x)·x − det(x)·I. -/
-theorem cayley_hamilton (x : Mat2 R) :
-    mul x x = ⟨tr x * x.a - det x, tr x * x.b, tr x * x.c, tr x * x.d - det x⟩ := by
-  apply Mat2.ext' <;> simp only [mul, tr, det] <;> constructive_ring
+theorem cayley_hamilton (x : TwoByTwoMatrix R) :
+    mul x x = ⟨trace x * x.topLeft - determinant x, trace x * x.topRight, trace x * x.bottomLeft, trace x * x.bottomRight - determinant x⟩ := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, trace, determinant] <;> constructive_ring
 
 /-- With trace 0, every odd power is a multiple of x: x^(2m+1) = (−det x)^m · x. -/
-theorem odd_pow_of_tr_zero (x : Mat2 R) (h : tr x = 0) (m : Nat) :
-    pow x (2 * m + 1) = smul ((-det x) ^ m) x := by
+theorem odd_pow_of_tr_zero (x : TwoByTwoMatrix R) (h : trace x = 0) (m : Nat) :
+    pow x (2 * m + 1) = smul ((-determinant x) ^ m) x := by
   induction m with
   | zero =>
-    apply Mat2.ext' <;> simp only [pow, mul, one, smul] <;> constructive_ring
+    apply TwoByTwoMatrix.ext <;> simp only [pow, mul, one, smul] <;> constructive_ring
   | succ m ih =>
     have e : 2 * (m + 1) + 1 = (2 * m + 1) + 1 + 1 := by constructive_linarith
     rw [e]
     simp only [pow]
     simp only [pow] at ih
     rw [ih]
-    have hd : x.d = -x.a := by simp only [tr] at h; constructive_arith
-    apply Mat2.ext' <;> simp only [mul, smul, det] <;> rw [hd] <;> constructive_arith
+    have hd : x.bottomRight = -x.topLeft := by simp only [trace] at h; constructive_arith
+    apply TwoByTwoMatrix.ext <;> simp only [mul, smul, determinant] <;> rw [hd] <;> constructive_arith
 
 /-- Odd powers of a traceless 2×2 matrix are traceless. -/
-theorem tr_odd_pow_zero (x : Mat2 R) (h : tr x = 0) (m : Nat) : tr (pow x (2 * m + 1)) = 0 := by
+theorem tr_odd_pow_zero (x : TwoByTwoMatrix R) (h : trace x = 0) (m : Nat) : trace (pow x (2 * m + 1)) = 0 := by
   rw [odd_pow_of_tr_zero x h m]
-  simp only [tr, smul] at h ⊢
+  simp only [trace, smul] at h ⊢
   constructive_arith
 
 /-- **The wall theorem for rings.** The dial gas on a ring of 2m + 1 sites, tr(Tⁿ), vanishes
     whenever 1 + k·z = 0, that is at z = −1/k, for every weight k. -/
 theorem odd_ring_vanishes_on_wall (k z : R) (hw : 1 + k * z = 0) (m : Nat) :
-    tr (pow (ringT k z) (2 * m + 1)) = 0 :=
-  tr_odd_pow_zero _ (by rw [ringT_tr]; exact hw) m
+    trace (pow (ringT k z) (2 * m + 1)) = 0 :=
+  tr_odd_pow_zero _ (by rw [trace_ringT]; exact hw) m
 
 /-- Even powers of a traceless 2×2 matrix are scalar: x^(2m) = (−det x)^m · I. -/
-theorem even_pow_of_tr_zero (x : Mat2 R) (h : tr x = 0) (m : Nat) :
-    pow x (2 * m) = smul ((-det x) ^ m) one := by
+theorem even_pow_of_tr_zero (x : TwoByTwoMatrix R) (h : trace x = 0) (m : Nat) :
+    pow x (2 * m) = smul ((-determinant x) ^ m) one := by
   induction m with
-  | zero => apply Mat2.ext' <;> simp only [pow, one, smul] <;> constructive_ring
+  | zero => apply TwoByTwoMatrix.ext <;> simp only [pow, one, smul] <;> constructive_ring
   | succ m ih =>
     have e : 2 * (m + 1) = 2 * m + 1 + 1 := by constructive_linarith
     rw [e]
     simp only [pow]
     rw [ih]
-    have hd : x.d = -x.a := by simp only [tr] at h; constructive_arith
-    apply Mat2.ext' <;> simp only [mul, smul, one, det] <;> rw [hd] <;> constructive_arith
+    have hd : x.bottomRight = -x.topLeft := by simp only [trace] at h; constructive_arith
+    apply TwoByTwoMatrix.ext <;> simp only [mul, smul, one, determinant] <;> rw [hd] <;> constructive_arith
 
 /-- On the wall an even ring is 2·(z(1 − k))^m, not zero (unless k = 1). -/
 theorem even_ring_on_wall (k z : R) (hw : 1 + k * z = 0) (m : Nat) :
-    tr (pow (ringT k z) (2 * m)) = 2 * (z * (1 - k)) ^ m := by
-  rw [even_pow_of_tr_zero _ (by rw [ringT_tr]; exact hw) m, ringT_det]
-  simp only [tr, smul, one]
+    trace (pow (ringT k z) (2 * m)) = 2 * (z * (1 - k)) ^ m := by
+  rw [even_pow_of_tr_zero _ (by rw [trace_ringT]; exact hw) m, determinant_ringT]
+  simp only [trace, smul, one]
   have : -(z * (k - 1)) = z * (1 - k) := by constructive_ring
   rw [this]; constructive_ring
 
 /-- The transfer matrix counts correctly: the 3-ring (triangle) is
     1 + 3z + 3k·z² + k³·z³ (each pair of occupied sites shares an edge). -/
 theorem triangle_count (k z : R) :
-    tr (pow (ringT k z) 3) = 1 + 3 * z + 3 * k * z ^ 2 + k ^ 3 * z ^ 3 := by
-  simp only [pow, mul, one, ringT, tr]; constructive_ring
+    trace (pow (ringT k z) 3) = 1 + 3 * z + 3 * k * z ^ 2 + k ^ 3 * z ^ 3 := by
+  simp only [pow, mul, one, ringT, trace]; constructive_ring
 
 /-- The 4-ring: 1 + 4z + (2 + 4k)z² + 4k²z³ + k⁴z⁴. -/
 theorem square_count (k z : R) :
-    tr (pow (ringT k z) 4) = 1 + 4 * z + (2 + 4 * k) * z ^ 2 + 4 * k ^ 2 * z ^ 3 + k ^ 4 * z ^ 4 := by
-  simp only [pow, mul, one, ringT, tr]; constructive_ring
+    trace (pow (ringT k z) 4) = 1 + 4 * z + (2 + 4 * k) * z ^ 2 + 4 * k ^ 2 * z ^ 3 + k ^ 4 * z ^ 4 := by
+  simp only [pow, mul, one, ringT, trace]; constructive_ring
 
 /-- The 5-ring: 1 + 5z + (5 + 5k)z² + (5k + 5k²)z³ + 5k³z⁴ + k⁵z⁵. -/
 theorem pentagon_count (k z : R) :
-    tr (pow (ringT k z) 5) =
+    trace (pow (ringT k z) 5) =
       1 + 5 * z + (5 + 5 * k) * z ^ 2 + (5 * k + 5 * k ^ 2) * z ^ 3 + 5 * k ^ 3 * z ^ 4
         + k ^ 5 * z ^ 5 := by
-  simp only [pow, mul, one, ringT, tr]; constructive_ring
+  simp only [pow, mul, one, ringT, trace]; constructive_ring
 
 /-- The triangle splits off the wall: (1 + kz) times a quadratic. -/
 theorem triangle_factor (k z : R) :
@@ -221,12 +196,12 @@ def pottsRing (Q v : R) (n : Nat) : R := (Q + v) ^ n + (Q - 1) * v ^ n
 
 /-- For Q = 2 (Ising) the formula is the trace of the transfer matrix [[1+v, 1], [1, 1+v]]. -/
 theorem ising_ring_transfer (v : R) (n : Nat) :
-    tr (pow (⟨1 + v, 1, 1, 1 + v⟩ : Mat2 R) n) = pottsRing 2 v n := by
-  have key : ∀ n, (pow (⟨1 + v, 1, 1, 1 + v⟩ : Mat2 R) n).a + (pow (⟨1 + v, 1, 1, 1 + v⟩ : Mat2 R) n).b
+    trace (pow (⟨1 + v, 1, 1, 1 + v⟩ : TwoByTwoMatrix R) n) = pottsRing 2 v n := by
+  have key : ∀ n, (pow (⟨1 + v, 1, 1, 1 + v⟩ : TwoByTwoMatrix R) n).topLeft + (pow (⟨1 + v, 1, 1, 1 + v⟩ : TwoByTwoMatrix R) n).topRight
         = (2 + v) ^ n ∧
-      (pow (⟨1 + v, 1, 1, 1 + v⟩ : Mat2 R) n).a - (pow (⟨1 + v, 1, 1, 1 + v⟩ : Mat2 R) n).b = v ^ n ∧
-      (pow (⟨1 + v, 1, 1, 1 + v⟩ : Mat2 R) n).d = (pow (⟨1 + v, 1, 1, 1 + v⟩ : Mat2 R) n).a ∧
-      (pow (⟨1 + v, 1, 1, 1 + v⟩ : Mat2 R) n).c = (pow (⟨1 + v, 1, 1, 1 + v⟩ : Mat2 R) n).b := by
+      (pow (⟨1 + v, 1, 1, 1 + v⟩ : TwoByTwoMatrix R) n).topLeft - (pow (⟨1 + v, 1, 1, 1 + v⟩ : TwoByTwoMatrix R) n).topRight = v ^ n ∧
+      (pow (⟨1 + v, 1, 1, 1 + v⟩ : TwoByTwoMatrix R) n).bottomRight = (pow (⟨1 + v, 1, 1, 1 + v⟩ : TwoByTwoMatrix R) n).topLeft ∧
+      (pow (⟨1 + v, 1, 1, 1 + v⟩ : TwoByTwoMatrix R) n).bottomLeft = (pow (⟨1 + v, 1, 1, 1 + v⟩ : TwoByTwoMatrix R) n).topRight := by
     intro n
     induction n with
     | zero => simp only [pow, one]; constructive_arith
@@ -241,7 +216,7 @@ theorem ising_ring_transfer (v : R) (n : Nat) :
       · rw [h3, h4]; constructive_ring
       · rw [h3, h4]; constructive_ring
   obtain ⟨h1, h2, h3, _⟩ := key n
-  simp only [tr, pottsRing]
+  simp only [trace, pottsRing]
   rw [h3]
   have : (2 : R) - 1 = 1 := by constructive_ring
   rw [this]; constructive_arith

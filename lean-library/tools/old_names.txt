@@ -192,11 +192,6 @@ CircFound.Independence.M1 name
 CircFound.Independence.M2 name
 CircFound.Independence.M3 name
 CircFound.Independence.M4 name
-CircFound.Independence.Mat name
-CircFound.Independence.Mat.b name
-CircFound.Independence.Mat.c name
-CircFound.Independence.Mat.d name
-CircFound.Independence.Mat.ext' name+variables
 CircFound.Independence.Ops name
 CircFound.Independence.Tri name
 CircFound.Independence.Tri.ext' name+variables
@@ -480,7 +475,6 @@ CircleOp.HopfOne.psiT name
 CircleOp.HopfOne.psi_compose name+variables
 CircleOp.HopfOne.two_adic_split name
 CircleOp.HopfOne.two_pow_dvd_of_mul_odd name
-CircleOp.IntMatrix2 name
 CircleOp.InvertibleOnDial.cancel_right variables
 CircleOp.InvertibleOnDial.eq_inverse_of_comp_eq_zero name+variables
 CircleOp.InvertibleOnDial.inverse_comp name
@@ -993,7 +987,6 @@ CircleOp.hollowLoop_not_shrinkable name
 CircleOp.inv_one_add name+variables
 CircleOp.inverse_ofSlopeNeZero_eq_div name+variables
 CircleOp.lift_inj name+variables
-CircleOp.matrixCirc_assoc name
 CircleOp.mpow name
 CircleOp.msub name
 CircleOp.msub_circ name+variables
@@ -1162,12 +1155,6 @@ ComplexAnalysis.Eis.b name
 ComplexAnalysis.Eis.ext' name+variables
 ComplexAnalysis.Eis.ma name
 ComplexAnalysis.I_mul_I name
-ComplexAnalysis.Mob name
-ComplexAnalysis.Mob.ext' name+variables
-ComplexAnalysis.Mob.α name
-ComplexAnalysis.Mob.β name
-ComplexAnalysis.Mob.γ name
-ComplexAnalysis.Mob.δ name
 ComplexAnalysis.affine_compose name
 ComplexAnalysis.affine_fixing_wall name+variables
 ComplexAnalysis.cayley_tan name+variables
@@ -2607,13 +2594,6 @@ LandscapeMap.rung_equivalent name
 LandscapeMap.units_den name
 LandscapeMap.units_num name
 LandscapeMap.velocity_point name
-LeeYang.Mat2 name
-LeeYang.Mat2.b name
-LeeYang.Mat2.c name
-LeeYang.Mat2.d name
-LeeYang.Mat2.det name
-LeeYang.Mat2.ext' name+variables
-LeeYang.Mat2.tr name
 LeeYang.cayley_hamilton name
 LeeYang.colourings_on_wall name+variables
 LeeYang.cycle_chromatic name
