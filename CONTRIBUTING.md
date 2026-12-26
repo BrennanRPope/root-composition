@@ -220,7 +220,9 @@ of, before it counts as a result.
 4. **An Assumptions section** in every new write-up that says what is assumed: the setting (numbers, rings, fields),
    sign conventions, which claims are only checked numerically, and anything taken on trust. Many older write-ups
    don't have one yet; adding them is a 1.0 item in [docs/ROADMAP.md](docs/ROADMAP.md).
-5. **Follow existing names.** Use the standard name and symbol for a thing when one exists. For example, the circle
+5. **Lean names follow [the naming rule](docs/NAMING-RULE.md)**: whole words for what you build, a sentence for a move or a
+   listed fact, the statement spelled out for every other fact, and words for hypotheses. CI checks the names you add.
+   **Follow existing names.** Use the standard name and symbol for a thing when one exists. For example, the circle
    operation is written ∘ₖ on the page, always with its subscript, because a bare ∘ is function composition. If a
    name you use means something else elsewhere, add a row to [NAMING-COLLISIONS.md](docs/NAMING-COLLISIONS.md).
 6. **Lean proofs: no `sorry`, standard axioms only** (propext, Classical.choice, Quot.sound). each package's `build.sh`

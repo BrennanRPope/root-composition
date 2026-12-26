@@ -1,0 +1,104 @@
+piece	stands for
+or	∨
+and	∧
+of	→, before each hypothesis, in the order the hypotheses come
+imp	→ inside a statement
+iff	↔
+not	¬
+exists	∃
+forall	∀
+all	∀
+eq	=
+ne	≠
+comp	function composition
+mem	∈
+notMem	∉
+union	∪
+inter	∩
+iUnion	⋃
+iInter	⋂
+sdiff	set difference
+compl	complement
+singleton	{x} or [x]
+pair	{x, y}
+zero	0
+one	1
+two	2
+three	3
+four	4
+five	5
+six	6
+seven	7
+eight	8
+nine	9
+ten	10
+add	+
+neg	− of one number; at the end of a name, below 0
+sub	− between two numbers
+mul	*
+pow	^
+div	/
+smul	•
+inv	⁻¹
+mod	%
+abs	|x|
+sq	the power 2
+dvd	divides
+sum	∑
+prod	∏
+lt	<
+gt	< with its sides swapped
+le	≤
+ge	≤ with its sides swapped
+sup	⊔
+inf	⊓
+iSup	⨆
+iInf	⨅
+bot	⊥
+top	⊤
+def	unfolds a definition
+refl	each thing is related to itself
+irrefl	nothing is related to itself
+symm	the relation can be turned round
+trans	two steps of the relation make one
+antisymm	related both ways means equal
+asymm	never related both ways
+congr	equal inputs give equal outputs
+comm	the order of the two inputs doesn't matter
+assoc	the brackets don't matter
+left	the left input, or the left version
+right	the right input, or the right version
+cancel	the same thing drops off both sides
+self	both inputs are the same thing
+inj	equal outputs come from equal inputs, as an iff
+injective	equal outputs come from equal inputs
+surjective	every output is reached
+bijective	injective and surjective
+mono	bigger inputs give bigger outputs
+anti	bigger inputs give smaller outputs
+monotone	mono, said of the function
+antitone	anti, said of the function
+strictMono	strictly bigger inputs give strictly bigger outputs
+strictAnti	strictly bigger inputs give strictly smaller outputs
+pos	above 0
+nonneg	0 or above
+nonpos	0 or below
+ext	equal when all parts are equal
+induction	an induction principle into statements
+rec	a recursion principle into types
+map	the function is the variable, as in map_add
+apply	the function is fixed and its input is the variable
+nil	the empty list
+cons	an item put in front of a list
+append	two lists joined
+succ	n + 1
+cast	a number read in another number type
+natCast	a whole number read in another number type
+intCast	an integer read in another number type
+fst	the first of a pair
+snd	the second of a pair
+ite	if … then … else …
+true	True
+false	False
+min	the smaller of two
+max	the larger of two
