@@ -176,18 +176,19 @@ theorem move_split (p q t : Int) (hΔ : p * p + 4 * q = t * t) (ht : t ≠ 0) :
 section Join
 
 open FlipsOnPairs hiding mt flip
+open CircleOp.ComplexNumber (conjugate)
 
 /-- The zero pair. -/
 def z0 : Pair := ⟨0, 0⟩
 
 /-- A speed Z.flip squares to +1: the split unit is in the join. -/
 theorem split_in_join (x : Pair) : s1 (s1 x) = x := by
-  simp only [s1, undo]; ext <;> simp <;> constructive_arith
+  simp only [s1, conjugate]; ext <;> simp <;> constructive_arith
 
 /-- The mass turn squares to −1: the complex unit is in the join. This is also finding 16's fact that the mass turn
 done twice is −1 (it was `LeaningHelix.Zigzag.space_mass_twice` there; one proof per fact, Dec 17, 2026). -/
 theorem complex_in_join (x : Pair) : Z.mt (Z.mt x) = psc (-1) x := by
-  simp only [FlipsOnPairs.mt, psc, FlipsOnPairs.flip, undo]; ext <;> simp <;> constructive_ring
+  simp only [FlipsOnPairs.mt, psc, FlipsOnPairs.flip, conjugate]; ext <;> simp <;> constructive_ring
 
 /-- A light ray: a speed Z.flip plus the mass turn. -/
 def ray (x : Pair) : Pair := s1 x + Z.mt x
@@ -195,8 +196,8 @@ def ray (x : Pair) : Pair := s1 x + Z.mt x
 /-- **The dual unit is in the join:** the light ray squares to zero, and it is not zero. -/
 theorem dual_in_join : (∀ x, ray (ray x) = z0) ∧ ray ⟨1, 0⟩ ≠ z0 := by
   refine ⟨?_, ?_⟩
-  · intro x; simp only [ray, s1, Z.mt, Z.flip, undo, z0]; ext <;> simp <;> constructive_ring
-  · intro h; have := congrArg (fun w => w.p.re) h; simp [ray, s1, Z.mt, Z.flip, undo, z0] at this; constructive_linarith
+  · intro x; simp only [ray, s1, Z.mt, Z.flip, conjugate, z0]; ext <;> simp <;> constructive_ring
+  · intro h; have := congrArg (fun w => w.p.re) h; simp [ray, s1, Z.mt, Z.flip, conjugate, z0] at this; constructive_linarith
 
 /-- Hamilton's units as products of two speed flips (turns of space). -/
 def qi (x : Pair) : Pair := s3 (s2 x)
@@ -208,7 +209,7 @@ theorem quaternions_in_join (x : Pair) :
     qi (qi x) = psc (-1) x ∧ qj (qj x) = psc (-1) x ∧ qk (qk x) = psc (-1) x ∧
     qi (qj x) = qk x ∧ qj (qk x) = qi x ∧ qk (qi x) = qj x := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp only [qi, qj, qk, s1, s2, s3, psc, Z.flip, undo] <;> ext <;> simp <;> constructive_ring
+  simp only [qi, qj, qk, s1, s2, s3, psc, Z.flip, conjugate] <;> ext <;> simp <;> constructive_ring
 
 /-- The three speed flips multiplied: a quarter turn of space. -/
 def spaceI (x : Pair) : Pair := s1 (s2 (s3 x))
@@ -219,7 +220,7 @@ theorem space_i (x : Pair) :
     spaceI (spaceI x) = psc (-1) x ∧ spaceI (s1 x) = s1 (spaceI x) ∧ spaceI (s2 x) = s2 (spaceI x) ∧
     spaceI (s3 x) = s3 (spaceI x) ∧ spaceI (Z.mt x) = psc (-1) (Z.mt (spaceI x)) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-  simp only [spaceI, s1, s2, s3, Z.mt, psc, Z.flip, undo] <;> ext <;> simp <;> constructive_ring
+  simp only [spaceI, s1, s2, s3, Z.mt, psc, Z.flip, conjugate] <;> ext <;> simp <;> constructive_ring
 
 /-- Two square-zero values of the join. -/
 def th1 (x : Pair) : Pair := s1 x + Z.mt x
@@ -231,12 +232,12 @@ theorem grassmann_in_join :
     (∀ x, th1 (th1 x) = z0) ∧ (∀ x, th2 (th2 x) = z0) ∧
     (∀ x, th1 (th2 x) + th2 (th1 x) = z0) ∧ th1 (th2 ⟨⟨0, 1⟩, 0⟩) ≠ z0 := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro x; simp only [th1, s1, Z.mt, Z.flip, undo, z0]; ext <;> simp <;> constructive_ring
-  · intro x; simp only [th2, s1, s2, s3, Z.mt, Z.flip, undo, z0]; ext <;> simp <;> constructive_ring
-  · intro x; simp only [th1, th2, s1, s2, s3, Z.mt, Z.flip, undo, z0]; ext <;> simp <;> constructive_ring
+  · intro x; simp only [th1, s1, Z.mt, Z.flip, conjugate, z0]; ext <;> simp <;> constructive_ring
+  · intro x; simp only [th2, s1, s2, s3, Z.mt, Z.flip, conjugate, z0]; ext <;> simp <;> constructive_ring
+  · intro x; simp only [th1, th2, s1, s2, s3, Z.mt, Z.flip, conjugate, z0]; ext <;> simp <;> constructive_ring
   · intro h
     have h1 := congrArg (fun w => w.p.re) h
-    simp [th1, th2, s1, s2, s3, Z.mt, Z.flip, undo, z0] at h1; constructive_linarith
+    simp [th1, th2, s1, s2, s3, Z.mt, Z.flip, conjugate, z0] at h1; constructive_linarith
 
 end Join
 

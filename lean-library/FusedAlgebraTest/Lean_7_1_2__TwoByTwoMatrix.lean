@@ -36,6 +36,12 @@ def secondMatrix : TwoByTwoMatrix Int := ⟨0, 1, 5, -2⟩
 #guard (TwoByTwoMatrix.scalar 3).mul firstMatrix = ⟨3, 6, 9, 12⟩
 #guard (TwoByTwoMatrix.diagonal 2 5).mul firstMatrix = ⟨2, 4, 15, 20⟩
 
+-- The signs mean the same operations: [[1, 2], [3, 4]] with [[2, 0], [1, 3]] by hand.
+#guard (⟨1, 2, 3, 4⟩ + ⟨2, 0, 1, 3⟩ : TwoByTwoMatrix Int) = ⟨3, 2, 4, 7⟩
+#guard (⟨1, 2, 3, 4⟩ - ⟨2, 0, 1, 3⟩ : TwoByTwoMatrix Int) = ⟨-1, 2, 2, 1⟩
+#guard (⟨1, 2, 3, 4⟩ * ⟨2, 0, 1, 3⟩ : TwoByTwoMatrix Int) = ⟨4, 6, 10, 12⟩
+#guard (⟨2, 0, 1, 3⟩ * ⟨1, 2, 3, 4⟩ : TwoByTwoMatrix Int) = ⟨2, 4, 10, 14⟩
+
 -- Powers: the identity, the matrix, its square [[7, 10], [15, 22]]; a shear done three times shears three times as far.
 #guard [0, 1, 2].map firstMatrix.pow = [.one, firstMatrix, ⟨7, 10, 15, 22⟩]
 #guard (⟨1, 2, 0, 1⟩ : TwoByTwoMatrix Int).pow 3 = ⟨1, 6, 0, 1⟩
