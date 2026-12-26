@@ -17,7 +17,7 @@ open scoped CircleOp
 -- i − 1 with itself: once, twice, three times and four times, all the way round the square.
 #guard [0, 1, 2, 3, 4].map (mpow (⟨-1, 1⟩ : ComplexNumber Int)) = [0, ⟨-1, 1⟩, ⟨-2, 0⟩, ⟨-1, -1⟩, 0]
 
--- The cube root's three copies, in Eisenstein numbers, where ω² = −1 − ω: (ω − 1) twice is ω² − 1 = −2 − ω.
+-- Two of the cube root's three copies, in Eisenstein numbers, where ω² = −1 − ω: (ω − 1) twice is ω² − 1 = −2 − ω.
 #guard ((Eis.ma ⟨-1, 1⟩ ⟨-1, 1⟩ : Eis Int).a, (Eis.ma ⟨-1, 1⟩ ⟨-1, 1⟩ : Eis Int).b) = (-2, -1)
 
 -- p = 1, q = 0, a = 2 is the operation on dial 1: b ↦ 3b + 2. The step 0 does nothing.

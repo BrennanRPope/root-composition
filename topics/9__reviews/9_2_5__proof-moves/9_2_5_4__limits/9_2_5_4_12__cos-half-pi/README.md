@@ -36,7 +36,7 @@ half turn, where cos is −1 and sin is 0.
 
 ## What is still open
 
-- **π is the first zero of cos.** That cos has no zero between 0 and π/2 is not proved here.
+- **π/2 is the first zero of cos.** That cos has no zero between 0 and π/2 is not proved here.
 - ~~**e^(iπ) = −1.**~~ Done Dec 13, 2026 on [9.2.5.4.13](../9_2_5_4_13__euler-identity/README.md).
 
 ## Assumptions
