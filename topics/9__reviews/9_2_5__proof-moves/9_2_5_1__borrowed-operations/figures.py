@@ -2,7 +2,7 @@
 
 borrowed.png: three columns, one per source (functional languages, SQL, shader languages). Each box is one
 operation, with the proof move or Root Composition step it lines up with underneath. Colour says where it stands:
-green, already here (a move on page 9.2.5 or a library page); orange, a candidate that might shorten proofs; grey, no proof gain expected (none since Dec 10: Brennan kept the three as candidates).
+green, already here (a move on page 9.2.5 or a library page); orange, a candidate that might shorten proofs; grey, no proof gain expected (none since Dec 10: the three were kept as candidates).
 The table on the page is the source of truth; this picture only lays it out.
 """
 import matplotlib

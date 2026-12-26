@@ -4,7 +4,7 @@
 
 *Nov 26, 2026. Follow-up to the force-reach page. The goal: find a new dial that would create a flux tube.*
 
-Checks: `checks.py` → `checks_output.txt`, **25 / 25 pass** (numpy, scipy, sympy; about 19 s), with a polishing step (part P). Heavy runs: `make_data.py` (about 4 min) writes `data/`. Pictures: `figures.py` → `figures/g1` to `g6`. Lean: `lean/FluxTubeDial.lean`, 9 pure-algebra statements, uncompiled here (no Lean toolchain in this container), every one checked true by `lean/check_statements.py`.
+Checks: `checks.py` → `checks_output.txt`, **25 / 25 pass** (numpy, scipy, sympy; about 19 s), with a polishing step (part P). Heavy runs: `make_data.py` (about 4 min) writes `data/`. Pictures: `figures.py` → `figures/g1` to `g6`. Lean: `lean/FluxTubeDial.lean`, 9 pure-algebra statements stated against Mathlib, eight of them compiled in the physics library in core Lean, every one checked true by `lean/check_statements.py`.
 
 ## The result in two sentences
 

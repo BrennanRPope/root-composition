@@ -1,7 +1,6 @@
 """Run try_moves, with its per-move time budget, on the try-list's 25 goals (page 9.2.5).
 
-Brennan, Dec 10, 2026 (call): a time budget per move is "just the responsible thing to do", and "it should give a
-warning, whenever it does that". This script runs `try_moves` at its default budget on every goal of try_list.py,
+The rule (Dec 10, 2026): each move has a time budget and gives a warning whenever it runs out. This script runs `try_moves` at its default budget on every goal of try_list.py,
 then once more at a small budget on a few goals, and reports which move closed each goal and every move that ran out
 of its budget (each one logs a Lean warning naming the move and the goal).
 

@@ -385,7 +385,7 @@ xor = size(P(a) + P(b) - 2 * P(a) * P(b))
 inter = size(P(a) * P(b))
 diff = size(P(a) * (1 - P(b)))
 comp = size(1 - P(a))
-check("K1 coordinator's algebra: union a o_k b, XOR a o_2k b, AND -k ab, A minus B a + k ab, complement -1/k - a",
+check("K1 the union-rule algebra: union a o_k b, XOR a o_2k b, AND -k ab, A minus B a + k ab, complement -1/k - a",
       sp.simplify(union - circ(a, b, k)) == 0 and sp.simplify(xor - circ(a, b, 2 * k)) == 0 and sp.simplify(inter + k * a * b) == 0
       and sp.simplify(diff - (a + k * a * b)) == 0 and sp.simplify(comp - (-1 / k - a)) == 0, "all five exact")
 

@@ -1,9 +1,9 @@
 == 1. How two noise channels combine ==
 bit-flip  p+q-2pq : max PTM error 1.11e-16
-bit-flip  p+q-pq  : max PTM error 7.02e-02   <- the call's rule, wrong for bit-flips
+bit-flip  p+q-pq  : max PTM error 7.02e-02   <- the first rule, wrong for bit-flips
 phase-flip p+q-2pq: max PTM error 1.11e-16
 depolarizing p+q-(4/3)pq: max PTM error 1.11e-16
-amplitude damping g+h-gh: max PTM error 1.11e-16   <- the call's rule fits here (T1 decay)
+amplitude damping g+h-gh: max PTM error 1.11e-16   <- the first rule fits here (T1 decay)
 
 == 2. Every rule is the circle operation with a weight k: a + b + k*a*b, and (1 + k*a) multiplies ==
 amplitude damping  k=-1.000: 6 stacked at 0.05 -> predicted 0.264908, density matrix 0.264908, wall at p*=-1/k=1.000

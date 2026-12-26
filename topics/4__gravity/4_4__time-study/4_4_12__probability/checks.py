@@ -1,4 +1,4 @@
-"""DRAFT probability checks. Brennan: "Test it" -- does keeping probability at exactly 1 supply the "balanced for every
+"""DRAFT probability checks. Question: does keeping probability at exactly 1 supply the "balanced for every
 observer" input the shape test (../4_4_3__shape) was missing? Units c = 1, linear order, wave along z, u = t - z."""
 import itertools, json, numpy as np, sympy as sp
 R = {}

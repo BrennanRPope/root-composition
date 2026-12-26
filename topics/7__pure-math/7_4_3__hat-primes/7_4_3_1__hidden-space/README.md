@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 *Follow-up to [the hat tile and primes](../README.md). Nov 27 2026. Numbers are evidence, not proofs;
-29 of 29 checks pass (`checks.py`); `lean/Lean_7_4_3_1__HiddenSpace.lean` has 2 statements, not yet compiled.*
+29 of 29 checks pass (`checks.py`); `lean/Lean_7_4_3_1__HiddenSpace.lean` has 2 statements; a copy has since joined the library, whose build compiles it.*
 
 ## The answer first
 

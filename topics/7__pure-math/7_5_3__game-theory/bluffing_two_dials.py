@@ -1,4 +1,4 @@
-# Dec 17, 2026 (Brennan: "secret information in game theory"). Checks with exact fractions, then draws bluffing_two_dials.png.
+# Dec 17, 2026: secret information in game theory. Checks with exact fractions, then draws bluffing_two_dials.png.
 """Hidden information in betting games, read through a ∘ₖ b = a + b + k·ab (exact fractions)."""
 from fractions import Fraction as F
 from itertools import product

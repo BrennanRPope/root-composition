@@ -1,6 +1,6 @@
 """DRAFT round 25 checks: the other forces' twist and gravity's tidal pull, together.
 
-Brennan asked to merge two open threads because he expects them to depend on each other: (1) the weak and strong forces'
+Two open threads are merged here because they are expected to depend on each other: (1) the weak and strong forces'
 twist (rounds 4-5: a hidden 3-sphere for SU(2), SU(3)'s group space) put on the law's expanding 3-sphere slices
 (rounds 20-22), and (2) whether a dial that varies from place to place, plus the twist, can make the tidal pull that round 23
 found missing. Here: the law's own transport is the slice's bending, which in the weak force's language is the 'meron'

@@ -1,7 +1,8 @@
 """Part Q of the new-force DRAFT (Nov 27 2026): a reason, a hold and a precision check for section 15's near-hit.
 Section 15 found one near-hit: reading the wound circle's force as the electric force with unit e, three circles wound (1,1,1)
-(the cube's body diagonal) give the measured strength ratio to 2.5%. Brennan: "Please look for a reason in our law for the electric
-reading and for the cube, a hold that keeps the sphere above the fundamental length, and the 2.5% surviving a more precise calculation."
+(the cube's body diagonal) give the measured strength ratio to 2.5%. Three things to look for: a reason in the operation
+for the electric reading and for the cube, a hold that keeps the sphere above the fundamental length, and whether the 2.5% survives
+a more precise calculation.
   Q1 the geometry's own electric arrow: the one that stands still on one fiber; Q2 the circle alone can't be the electric force;
   Q3 that fixes the weak angle at the winding's rest: sin^2 = 7/19 for every winding; Q4 against the measured angle;
   Q5 the cube: what picks it, and whether it still matters; Q6 a hold (vacuum energy) moves the angle;

@@ -9,7 +9,7 @@ Mapping 2, the law as the rule for "at least one" of several chances (k = -1 for
   chances that move together).  Event A_i = "vortex i is in a given half of the disk".  Fit one k from pairs, then
   predict "at least one of n" for n = 3..10 from the law's own n-fold composition.  Random crowd: k = -1.  Perfect
   clumping: the element sits at the wall (k = -1/p), the absorbing element.
-Mapping 3, Brennan's hidden rotation: no dice at all.  Start crowds from samples, let them move by their own
+Mapping 3, the hidden rotation: no dice at all.  Start crowds from samples, let them move by their own
   deterministic flow (every vortex circling the others), and ask whether time averages along that motion give the
   same k and the same order as the random sampling.  If so, the randomness is carried by deterministic rotation.
 """

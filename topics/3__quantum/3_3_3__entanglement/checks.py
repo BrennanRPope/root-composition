@@ -1,7 +1,7 @@
 # Entanglement against the axioms: neighbour trading, a far account, and common descent (3.3.3)
-# Brennan, Dec 1 2026 (call): "I don't think entanglement falls out of the law that we have currently. But correct me
-# if I'm wrong." Then: entanglement as a second channel next to neighbour trading ("sometimes ... you can trade with
-# partners that are far away"), and: look at evolution, where everything forked from one origin pattern.
+# Starting conjecture (Dec 1, 2026): entanglement doesn't follow from the operation as it stands. Two ideas to test:
+# entanglement as a second channel next to neighbour trading, where a trade can reach a partner far away; and common
+# descent, as in evolution, where everything forked from one origin pattern.
 #
 # The axioms: (1) the operation a o_k b = a + b + k ab (slopes m = 1 + k a multiply); (2, 3) each point carries its own
 # frame (a clock and three rulers), with no shared clock, and a sync process pulls neighbouring frames toward agreeing.
@@ -9,8 +9,8 @@
 #   E1  rule-it-out: every model built from the axioms as they stand (a pair that meets, syncs frames, then parts;
 #       neighbour sync afterwards) stays within Bell's |CHSH| <= 2.
 #   E2  what the loophole-free experiments measured.
-#   Main line (Brennan, 22:56: "the neighbor might mean something a little different than nearby in space"; 23:00:
-#   "It is the same space." "Entangled particles are the same particle."):
+#   Main line: a neighbour may mean something other than nearby in space; the space is the same space, and entangled
+#   particles are the same particle:
 #   E3  two kinds of neighbour: a far link that syncs like any other sends messages and bends gravity; one that
 #       carries no sync does neither.
 #   E4  the far account / one cell read at two spots, with the axioms' half turn: the quantum curve.
@@ -138,7 +138,7 @@ def corr(P): return sum(s * t * v for (s, t), v in P.items())
 singlet = np.array([0, 1, -1, 0], complex) / math.sqrt(2)
 
 # ------------------------------------------------------------------ E3: what kind of link is the far partner?
-# Brennan, Dec 1 22:56: "I feel like the neighbor might mean something a little different than nearby in space."
+# The conjecture: a neighbour may mean something other than nearby in space.
 # So a neighbour is a link in the log, not a place. Space is the net of mostly short links; a meeting can leave a link
 # that lasts after the two move apart. Which kind of link? Try both on a sync net.
 # The net: a 61 x 61 grid of frames, each linked to its four neighbours; a mass at the centre holds its clock offset,
@@ -192,7 +192,7 @@ chk("E3 two kinds of neighbour: a far sync link trades and bends gravity, an acc
     ring_change=ring_change, whole_change=whole_change, felt_sync=float(felt_sync), grid_steps=gd,
     radial=radial, radial_sync=radial_sync)
 
-# ------------------------------------------------------------------ E4: Brennan's far account
+# ------------------------------------------------------------------ E4: the far account
 # Opened at a local meeting (the pair is made by a local interaction, total spin 0). When either side draws on it, it
 # settles at once: the partner's frame is set opposite to what was drawn. Each side then reads its own frame with the
 # axioms' half-turn chance (1 + b.n)/2 (the quaternion level; the same chance as Penrose's spin networks, C44).
@@ -339,7 +339,7 @@ chk("E7 account links are opened only by meetings, can be chained, and fade when
     meet_t=list(map(float, meet_t)), meet_S=meet_S, swap=swap_S, fade_t=list(map(float, fade_t)),
     fade_AB=[a for a, _ in fade], fade_EB=[b for _, b in fade], t_below=t_below)
 # ------------------------------------------------------------------ E8: one cell in two places, and in three
-# Brennan, Dec 1 23:00: "It is the same space." "Entangled particles are the same particle." The pair is one cell that
+# The conjecture: it is the same space, and entangled particles are the same particle. The pair is one cell that
 # shows up at two spots. (a) Its value is one 2 x 2 table of amplitudes (the tensor level, which the axioms already run
 # on, C23), and two separate frames could only ever make a table of rank 1 (an outer product, determinant 0). The
 # singlet's table has determinant 1/2 in size: it is not two things. (b) Three spots (GHZ): Mermin's test, local most
@@ -370,8 +370,8 @@ chk("E8 one cell in two places, and in three",
     det_singlet=det_singlet, mermin=mermin, mermin_local=mermin_local, pair_S_in_ghz=pair_S)
 
 # ------------------------------------------------------------------ E9: looser threads, longer threads
-# Brennan, Dec 1 23:01: "these entanglements really are the same threads that are between neighbors, but they're just
-# longer." (a) Looser thread: a lopsided pair cos(al)|00> + sin(al)|11>; the best CHSH is 2 sqrt(1 + sin^2 2al)
+# The conjecture: entanglements are the same threads that run between neighbours, only
+# longer. (a) Looser thread: a lopsided pair cos(al)|00> + sin(al)|11>; the best CHSH is 2 sqrt(1 + sin^2 2al)
 # (Horodecki), above 2 for every al > 0 (Gisin 1991). (b) Length: the account's numbers don't contain the distance at
 # all, so the correlation can't fade with length (none seen from Delft's 1.3 km to satellite links of ~1200 km). (c) Why
 # most threads are short: a gas of points on a ring, each holding at most one thread (one cell can't be fully shared, E8);
@@ -506,7 +506,7 @@ chk("E13 contextuality alone is no way out",
     f"level already doesn't commute (4.4.26 matrix_order_shows), and it can't by itself reach across",
     best=best_ctx)
 
-# ------------------------------------------------------------------ E14: the thread-length ladder (Brennan, Dec 1 23:05)
+# ------------------------------------------------------------------ E14: the thread-length ladder
 # Hunch: as a thread gets longer it carries less, in stages, like the number ladder losing order, commutativity,
 # associativity; the longest threads keep one bare property. Rule-it-out test: give a long thread a small leftover
 # message, strength eps (Alice's choice moves Bob's odds by eps). Repeat over n pairs: Bob reads it once n ~ (3/eps)^2.
@@ -537,7 +537,7 @@ chk("E14 the ladder has two rungs, not many: a long thread carries correlation o
 # ------------------------------------------------------------------ E15: force range is a dial on the sync channel
 # Short range can't come from thread length (E14). It can come from sync that leaks a little at every hop:
 # (Laplacian + mu) u = source. On a 3D grid this gives Yukawa's e^{-m r}/r with m = 2 asinh(sqrt(mu)/2).
-# mu = 0 is the no-leak case: crowding across the whole net, 1/r, gravity's shape (4.4.29), which Brennan keeps off
+# mu = 0 is the no-leak case: crowding across the whole net, 1/r, gravity's shape (4.4.29), which stays off
 # the ladder: it isn't carried by one thread at all.
 N3 = 81; c3 = N3 // 2
 def lap3(n):
@@ -560,9 +560,9 @@ chk("E15 short range comes from sync that leaks at each hop (Yukawa), not from t
     "whose cost grows with length snaps once it pays for a new pair (the QCD string, known physics)",
     yuk={str(k): v for k, v in yuk.items()})
 
-# ------------------------------------------------------------------ E16: entangle a big mass with a big mass (Brennan, 23:14)
-# "could we ... engineer ... an unnatural arrangement where there's a very large mass of particles that's entangled to
-# another very large mass of particles, would that bend space-time". Two bodies of 25 cells each, 30 cells apart, one
+# ------------------------------------------------------------------ E16: entangle a big mass with a big mass
+# Question: if a very large mass of particles were arranged to be entangled with another very large mass of particles,
+# would that bend spacetime? Two bodies of 25 cells each, 30 cells apart, one
 # holding a mass. Measure the sync field and its pull (gradient) at the other body, with threads between the bodies:
 # (a) account threads (the proposed kind), (b) threads that sync (ruled out in E3, shown for scale), (c) the in-between
 # variant where each long thread uses up one short link at each end (a particle has only so many threads).

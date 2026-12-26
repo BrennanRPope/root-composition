@@ -19,7 +19,7 @@ TL: orbits tilted out of the equator: Kepler in the shift's distance is equatori
 PL: Kerr's orbits over the poles against the shifted source's exact polar law (round 19, polar.py -> polar.json).
 PX: Kerr's polar orbit split into the field's pieces: frame dragging twice, or the shape meeting the mass? (round 20,
     polar_split.py -> polar_split.json).
-JB: the river's push and twist combined as one jet (Brennan's jet rule) or as two velocities (round 21,
+JB: the river's push and twist combined as one jet (the jet rule) or as two velocities (round 21,
     jet_boost.py -> jet_boost.json).
 WL: one law for both wobbles of an equatorial orbit, and why the push's +28 equals the twist's 28 (round 22,
     wobble_law.py -> wobble_law.json).
@@ -1436,7 +1436,7 @@ results["PX_polar_split"] = {"equator_k2u": eq_px_, "settings": pxj_["settings"]
                              "node_exact": ne_px_}
 
 # ================================================================ JB1-JB4  push and twist: one jet or two velocities? (round 21)
-# Brennan's jet rule: where velocities combine, use the jet. Push and twist composed as one jet add the cross piece P.S
+# The jet rule: where velocities combine, use the jet. Push and twist composed as one jet add the cross piece P.S
 # to the field; added as two velocities they don't. jet_boost.py.
 import jet_boost as jb_  # noqa: E402
 jbj_ = json.load(open(os.path.join(HERE, "jet_boost.json")))

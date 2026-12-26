@@ -1,4 +1,4 @@
-"""Lee-Yang, Dec 10: why each small-s centre fails where it does (Brennan: "can we find a root cause?").
+"""Lee-Yang, Dec 10: why each small-s centre fails where it does (is there a root cause?).
 
 R1  The two-end centre is e^{is} B1(s), the far end's piece of the exact split (ends_split.py). A centre must have no
     zeros near the real line. B1 does have zeros, and they reach the real line: at a = 2 they close in as p rises

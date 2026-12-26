@@ -11,7 +11,7 @@ docs/TREE.tsv is the registry: one row per page with its code, status mark, fold
   - each page README that has a tree header (**Tree [3.3.1-O](...)**) agrees with the registry,
     and every README of a registered page has one;
   - every Lean file named Lean_<code>__<Name>.lean carries a code that exists;
-  - a page marked F in the "fit" column (a forced fit, Brennan, Dec 1, 2026) says "**forced fit**" in its
+  - a page marked F in the "fit" column (a forced fit, the rule of Dec 1, 2026) says "**forced fit**" in its
     tree header and has a "## Forced fit" section (what was tuned, against what, where it broke), and a page
     whose header says forced fit is marked F.
 Usage: python3 tools/tree.py

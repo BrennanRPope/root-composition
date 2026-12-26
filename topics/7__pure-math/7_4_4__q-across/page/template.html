@@ -51,7 +51,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
 <div class="eq">[m + n]<sub>q</sub> = [m]<sub>q</sub> ∘<sub>q−1</sub> [n]<sub>q</sub> &nbsp;&nbsp; and &nbsp;&nbsp; (1 + a)·qⁿ = 1 + (a ∘₁ (q − 1)·[n]<sub>q</sub>)</div>
 <p>The first line says q-integers add by the circle operation ∘ₖ with dial k (called weighted mult-add before 1.0). The second says that going n times round the torus's q-direction is one circle-operation step of length (q − 1)·[n]<sub>q</sub>. Both are proved in Lean for every n.</p>
 <div class="stats"><div><b>61</b>theorems in 4 Lean files</div><div><b>0</b>new theorems of mathematics</div><div><b>1</b>picture that joins them</div></div>
-<p class="mute" style="margin-top:12px">The Lean files are written but not yet compiled (Lean isn't installed where this was built). Every finite list in them was checked against a line-for-line Python copy.</p>
+<p class="mute" style="margin-top:12px">Copies of the Lean files have since joined the library, whose build compiles them. Every finite list in them was checked against a line-for-line Python copy.</p>
 </div>
 <figure>{{dial}}{{tate}}</figure>
 </div></section>
@@ -177,7 +177,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
 
 <section class="band" id="lean"><div class="wrap">
 <h2>The Lean files</h2>
-<p>Core Lean 4 in the shared library's style (no mathlib, no sorry). <b>Not yet compiled</b>: Lean isn't installed in the workspace where they were written, so they still need one build in the library. Each file says so at the top.</p>
+<p>Core Lean 4 in the shared library's style (no mathlib, no sorry). Copies have since joined the library, whose build compiles them; the first drafts here still say at the top that they were written without a Lean toolchain.</p>
 <table class="stack"><thead><tr><th>File</th><th>Theorems</th><th>Full proofs</th><th>Finite checks</th></tr></thead><tbody>
 <tr><td><code>q-across/lean/QDial.lean</code></td><td class="n">16</td><td>all, for every n</td><td>small dial values</td></tr>
 <tr><td><code>q-across/lean/Knots.lean</code></td><td class="n">19</td><td>loop value, Reidemeister I and II</td><td>six diagrams' invariants</td></tr>

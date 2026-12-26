@@ -1,5 +1,5 @@
 """Is there a potential energy for the zeros under heat flow whose minimum or balance point sits at t = 0?
-Brennan's hypothesis (Nov 27 2026 call): "I think it's action minimization." / "maybe it's potential energy."
+Hypothesis (Nov 27, 2026): it is action minimization, or potential energy.
 
 Setting (Rodgers-Tao normalisation, z = 2*gamma): real zeros of H_t move by
     dz_j/dt = 2 sum_{k != j} 1/(z_j - z_k)                       (de Bruijn; Csordas-Smith-Varga 1994; Rodgers-Tao 2018)

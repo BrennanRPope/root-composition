@@ -1,4 +1,4 @@
-"""Friction check for 6.2.9.3.1 (Brennan, Dec 2: "Let's check the friction hunch."). Is the freeze made by hidden
+"""Friction check for 6.2.9.3.1. Is the freeze made by hidden
 damping in the code? Runs with no loss (gamma = 0): the cost kept step by step, with and without particles; the
 particle count is only read; a pushed particle's motion traced as it spreads; then the run reversed. About a minute."""
 import hashlib, json, sys, os

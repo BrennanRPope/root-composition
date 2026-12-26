@@ -1,7 +1,7 @@
 # Does the log's cell give Penrose's gravity clock tau = hbar/E_G? And the time helix's second axis. (4.4.28.1)
-# Brennan, Dec 1 2026 (call): follow the lead from 4.4.28; tie in the time helix, where a second axis had to be added
-# for superposition to show up (4.4.2.1, 4.4.2.2, 3.2.19); and his hunch that the second axis "might represent ...
-# the pull of probability".
+# The task (Dec 1, 2026): follow the lead from 4.4.28; tie in the time helix, where a second axis had to be added
+# for superposition to show up (4.4.2.1, 4.4.2.2, 3.2.19); and test the conjecture that the second axis is the pull of
+# probability.
 # The law: a o_k b = a + b + k a b, lift m = 1 + k a. A clock in a weak gravitational potential Phi runs at the slope
 # m = 1 + Phi/c^2, the lift at k = 1/c^2 (0.4.4: the second dial s = 1/c^2).
 #   D1 Diosi-Penrose's E_G = (1/8 pi G) int |g1 - g2|^2 equals the self-energy of the mass difference (grid vs exact).
@@ -15,7 +15,7 @@
 #   D8 Time-dilation decoherence (Pikovski et al.) is the "tighter helix" kind of settling, and scales unlike D-P.
 #   D9 The second axis is the pull of probability: flow between readings = W |a||b| sin(phase gap); odds are the
 #      projection on the helix's own axis.
-#   D10 Probability as "a mod over a very tight coil" (Brennan): each path's weight is the action's helix taken mod 2 pi
+#   D10 Probability as a mod over a very tight coil: each path's weight is the action's helix taken mod 2 pi
 #      (the lift at k = i). Tighten the coil (smaller hbar) and the sum is pulled onto the least-action path: the
 #      Cornu spiral. The pull's width shrinks like sqrt(hbar).
 #   D11 The pull in space is the same formula as D9: the current between neighbouring places is 2 t |a||b| sin(phase gap),

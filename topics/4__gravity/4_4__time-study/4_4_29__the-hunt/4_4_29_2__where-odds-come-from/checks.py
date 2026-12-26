@@ -8,7 +8,7 @@ P2  Same steering, wrong start: begin uniform in a box whose wave has 16 modes. 
     the coarse entropy rises. Odds and information come from one root: not knowing where it started.
 P3  The steering velocity is the earlier page's pull: in a two-reading system it reproduces
     W|a||b| sin(phase gap) as the flow of odds.
-P4  Brennan's "we're starting to sound like the dials in our law": at k = i the lift u = 1 + k a turns the law
+P4  the link to the dials of the operation: at k = i the lift u = 1 + k a turns the law
     into multiplication, so along one path widths multiply and angles add. Odds are the width squared and
     information log(1/p) is minus twice the log of the width, so it adds step by step. The Bloch precession
     helix is a different coil: its height carries the odds, its width 2|a||b| carries the size of the pull.

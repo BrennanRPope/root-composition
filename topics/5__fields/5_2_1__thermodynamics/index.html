@@ -64,7 +64,7 @@ td code,p code{font-size:13px;overflow-wrap:anywhere}
 <div class="nums">
 <div><big>30</big>laws tested, every one placed on the map</div>
 <div><big>55 / 55</big>Python checks pass, plus 25 / 25 for the Lean identities</div>
-<div><big>68</big>Lean theorems written in core Lean, not yet compiled</div>
+<div><big>68</big>Lean theorems written in core Lean</div>
 <div><big>0</big>new laws: one new placement (Stokes on the border) and some tidy readings</div>
 </div>
 </div></section>
@@ -163,7 +163,7 @@ td code,p code{font-size:13px;overflow-wrap:anywhere}
 <h2>Proofs and files</h2>
 <p>All in <code>math-theory/thermodynamics/</code> in the project folder.</p>
 <ul>
-<li><code>lean/Lean_5_2_1__ThermoFused.lean</code>: 68 theorems, core Lean 4.37.0-rc1, no <code>sorry</code>, phrased through the library's the circle operation (<code>import FusedAlgebra.Lean_0_1__Base</code>). <b>Not compiled yet:</b> Lean isn't installed where this was written. The shared library's build can compile it as a new topic. Real exp, log and square roots enter as abstract quantities with the one property each proof needs.</li>
+<li><code>lean/Lean_5_2_1__ThermoFused.lean</code>: 68 theorems, core Lean 4.37.0-rc1, no <code>sorry</code>, phrased through the library's circle operation (<code>import FusedAlgebra.Lean_0_1__Base</code>). Its statements have since joined the physics library as Thermodynamics.lean, whose build compiles them. Real exp, log and square roots enter as abstract quantities with the one property each proof needs.</li>
 <li><code>checks.py</code>: 55 checks pass, exact sympy algebra plus numerics: brute-force state sums, ray-by-ray bounce sums, transfer-matrix decimation, Lee–Yang zeros and Asano gluing (<code>checks_output.txt</code>).</li>
 <li><code>lean_identities.py</code>: every ring and field identity in the Lean file, checked symbolically: 25 / 25.</li>
 <li><code>figures.py</code>, <code>figures/</code>: the pictures.</li>
