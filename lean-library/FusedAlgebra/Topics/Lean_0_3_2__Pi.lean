@@ -65,10 +65,8 @@ theorem mul_assoc' (a b c : ComplexNumber Int) : a * b * c = a * (b * c) := Lean
 
 /-! ## 2. The circle around the wall -/
 
-/-- the circle |1 + a| = 1 (centre: the wall −1, radius 1) is closed under the circle operation -/
-theorem circle_closed (a b : ComplexNumber Int) (ha : squaredNorm (1 + a) = 1) (hb : squaredNorm (1 + b) = 1) :
-    squaredNorm (1 + (a ◯ b)) = 1 := by
-  rw [slope_of_circ_equal_product_of_slopes]; exact (squaredNorm_mul _ _).trans (by rw [ha, hb]; rfl)
+-- `circle_closed` (the circle |1 + a| = 1, centre the wall −1 and radius 1, is closed under the circle operation): same
+-- statement as `ComplexAnalysis.circle_closed`, kept there for any commutative ring (one proof per fact, Dec 26, 2026).
 
 section CircleRealPoints
 open Lean.Grind
@@ -131,13 +129,14 @@ theorem lens_infinity (n : Int) : toG ⟨n, 0⟩ = ⟨-1, 0⟩ * conjugate (toG 
 
 /-! ## 4. The quarter step -/
 
-/-- a = −1 + i, the lens image of slope 1 (a quarter of the way round) -/
-def q4 : ComplexNumber Int := ⟨-1, 1⟩
+-- The step a = −1 + i, the lens image of slope 1 and a quarter of the way round, is `ComplexNumber.quarterStep`. Its facts
+-- are kept on other pages (one proof per fact, Dec 26, 2026):
+-- `quarter_twice` (twice makes −2): `EIPi.two_quarter_turns`;
+-- `quarter_four` (four times makes 0): `ComplexAnalysis.gauss_root_four`, for any commutative ring.
 
-theorem quarter_twice : q4 ◯ q4 = ⟨-2, 0⟩ := by decide
-theorem quarter_four : mpow q4 4 = 0 := by decide
-theorem quarter_on_circle : squaredNorm (1 + q4) = 1 := by decide
-/-- the same in slopes: 1 ⊕ 1 = 2/0 = ∞, and four steps of slope 1 come back to slope 0 -/
+/-- the quarter step is on the circle |1 + a| = 1 -/
+theorem quarter_on_circle : squaredNorm (1 + (quarterStep : ComplexNumber Int)) = 1 := by decide
+/-- the quarter step in slopes: 1 ⊕ 1 = 2/0 = ∞, and four steps of slope 1 come back to slope 0 -/
 theorem slope_one_twice : tl ⟨1, 1⟩ ⟨1, 1⟩ = ⟨2, 0⟩ := by decide
 theorem slope_one_four : tl (tl (tl ⟨1, 1⟩ ⟨1, 1⟩) ⟨1, 1⟩) ⟨1, 1⟩ = ⟨0, -4⟩ := by decide
 -- `parity_twice` (the parity point is its own way back, (−2) ◯ (−2) = 0): same statement as
