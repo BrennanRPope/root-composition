@@ -64,12 +64,12 @@ It isn't on the axioms page. There, 2c says that no point can tell it is moving.
 
 ![The gap between two cells of 320 strands under three rules; only the turn for each pair follows the clock net](figures/tt4_which_turn.png)
 
-*Picture:* with a turn for each pair, 320 strands in two cells follow the clock net. With each strand turned alone they hardly stir in that time, and with a turn for each item of the record they are soon out of step (P4). And let the same strands stand by in both cells: with a turn for each pair the hand between the cells is the same at every tick, to the last digit (P5). Let them stand by in one, and its clock runs on (P6).
+*Picture:* with a turn for each pair, 320 strands in two cells follow the clock net for these 60 ticks. The turn is put in by hand, small enough that a full cell turns by one radian a tick; a faster full cell needs more strands ([3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md), S9). With each strand turned alone they hardly stir in that time, and with a turn for each item of the record they are soon out of step (P4). And let the same strands stand by in both cells: with a turn for each pair the hand between the cells is the same at every tick, to the last digit (P5). Let them stand by in one, and its clock runs on (P6).
 
 ## 5. What it does for each side
 
 - **For quantum theory:** it says which turns of a crowd mean anything, and that the turn for each two is axiom 1's pair pick, turned. A turn worked out from the whole record would grow without end.
-- **For relativity:** it says what a clock's own motion would be made of, and that own motion leaves no choice but one turn for all. The clock net's rule comes out of it in trials only, as before.
+- **For relativity:** it says what a clock's own motion would be made of, and that own motion leaves no choice but one turn for all. The clock net's rule comes out of it in trials only, as before, and near a limit.
 
 No shared piece is offered yet. The equivalence speaks to both sides, but neither has a result of its own that rests on it: for relativity that would be the clock net's rule, or a whole tick of many cells that can't tell a common motion, as a theorem. The page is listed as a link ([BOTH-SIDES](../../../../../docs/BOTH-SIDES.md)).
 
@@ -114,7 +114,7 @@ One argument for every count, not count by count.
 |---|---|
 | A rule whose bends are given is known up to a straight line; one bend everywhere is a square rule, and the cross term is a times b | known, textbook |
 | Not telling a common motion makes the cost of motion go by its square | known: Galilean relativity |
-| A turn for each pair of particles at one site; one more particle changes the rate by a fixed step | known: Bose–Hubbard sites, charging energy, a rotor's inertia |
+| A turn for each pair of particles at one site; one more particle changes the rate by a fixed step | known: Bose–Hubbard sites, charging energy, a rotor's inertia; two cells of such strands (Milburn, Corney, Wright and Walls 1997; Smerzi, Fantoni, Giovanazzi and Shenoy 1997) |
 | A meeting's record has (1 + k)ⁿ less one, over k, items | known: the operation's own count ([2.13](../../../../../docs/AXIOMS.md)) |
 | Own motion read on a clock made of strands, and that it is one demand with a turn for each pair pick | ours as a reading; the proof is short |
 | All the Lean, for any marks that add and multiply, without choice | ours |
@@ -125,6 +125,7 @@ One argument for every count, not count by count.
 - A tick turns a page by marks that go by the count in the cell and by nothing else. The marks may be of any kind that adds and multiplies in any order, a dial that wraps round included. In "a clock that can turn at two rates" it must also be possible to tell two amounts of marks apart.
 - "Strands standing by" are strands that the turn counts and that don't move over. In Lean the statement is about the turns alone. P5 keeps what moves over the same.
 - That the tick which turns each strand alone meets the axioms looked at (locality, meetings that group and lose nothing, a hidden order) is put together by hand from results proved elsewhere. Axioms 3b and 3c were not tried on it here.
+- In P4 the size of the turn for each two strands is chosen, as on 3.3.3.4.30, so that a full cell of the 320 turns by one radian a tick. Which rule follows the clock net is shown at that size and for 60 ticks.
 - "Strands are motion" is a candidate. Nothing on this page is adopted, and AXIOMS.md is not changed.
 - Checked and not proved: P2 for crowds of up to three, P4, P5 and P6.
 
