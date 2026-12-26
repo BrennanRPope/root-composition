@@ -80,9 +80,6 @@ example : IsCut (fun | 0 => 0 | 1 => 0 | 2 => 2 | _ => -9 : Nat → Fraction) 2 
 #guard squareCurve.speed = 5
 #guard squareCurve.reach = 10
 
-/-- From time 1/2 to time 1. -/
-private def middlePart : Curve Bool (1 / 2 : Fraction) 1 := squareCurve.part (by decide) (by decide) (by decide)
-
 #guard ([1 / 2, 1].map (middlePart.place true), middlePart.speed, middlePart.reach) = ([1 / 4, 1], 5, 5 / 2)
 
 -- The bounds grow by a letter at a time: 10 for each; 5 times the size before; (0 + 2·5)·10, then (100 + 2·50)·10.

@@ -21,6 +21,8 @@ example : ¬ FadesAfter (2 : Fraction) 0 fun x => x * (x - 1) * (x - 2) := fun h
   [[1, 0, 0, 0, 0], [2, 1, 0, 0, 0], [6, 4, 1, 0, 0], [20, 15, 6, 1, 0]]
 -- Two bends of x⁵ at 1, strides of 1: 6·1 − 4·(32 + 0) + (243 − 1).
 #guard [0, 1, 2].map (fun n => bends 1 n (fun x : Fraction => x ^ 5) 1) = [1, 2 - 0 - 32, 120]
+-- The same with strides of 2: 6·1 − 4·(243 − 1) + (3125 − 243).
+#guard bends 2 2 (fun x : Fraction => x ^ 5) 1 = 1920
 -- x³ + x² three strides of 2 out: 216 + 36 on one side and −216 + 36 on the other.
 #guard [0, 3].map (bothSides 2 fun x : Fraction => x * x * x + x * x + 5) = [10, 72 + 10]
 -- Weights 6, 4, 1 on 1, 10, 100: 6, then less 2·40, then 2·100 more.
@@ -51,11 +53,39 @@ example : ¬ EveryFineEnough fun n => n = 3 := fun ⟨start, always⟩ =>
 
 -- t² from 0 to 2 in two steps: 1 across each time, and up 1, then 3.
 #guard [0, 1].map (fun t => (squareCurve.stepsAt 1 t false, squareCurve.stepsAt 1 t true)) = [(1, 1), (1, 3)]
+-- From 1/2 to 1 in four steps: 1/8 across, and up from 16/64 to 25/64, 36/64, 49/64 and 1.
+#guard [0, 1, 2, 3].map (fun t => (middlePart.stepsAt 2 t false, middlePart.stepsAt 2 t true)) =
+  [(1 / 8, 9 / 64), (1 / 8, 11 / 64), (1 / 8, 13 / 64), (1 / 8, 15 / 64)]
 
 -- Totals 0, 1, 4, 9: 2 is reached at stop 2, 4 exactly there too, 0 at once, and 100 never, which gives the last stop allowed.
 #guard [0, 1, 2, 3].map (firstPast (fun t => (t : Fraction) * t) 2) = [0, 1, 2, 2]
 #guard [0, 4, 100].map (firstPast (fun t => (t : Fraction) * t) · 3) = [0, 2, 3]
 
--- A curve follows itself, by its own clock.
-example : squareCurve.Follows squareCurve [false, true] := fun ε positive => ⟨fun t => t, rfl, fun _ _ h => h, fun t h h' => ⟨h, h', by
-  show dot _ _ _ ≤ ε; simp only [dot, overDirections]; constructive_linarith⟩⟩
+/-- A point that climbs at a steady rate from 0 to 5: how high it is at time t is the rate times t, and some more to begin with. -/
+def climb {start stop : Fraction} (rate more : Fraction) (h : start ≤ stop) (up : 0 ≤ rate) : Curve (Fin 1) start stop where
+  le := h
+  place _ t := rate * t + more
+  speed := rate
+  speed_nonneg := up
+  steady _ x y _ hxy _ := by
+    have := OrderedFieldFacts.mul_nonneg up (show 0 ≤ y - x by constructive_linarith)
+    exact ⟨show rate * y + more - (rate * x + more) ≤ rate * (y - x) by constructive_linarith,
+      show rate * x + more - (rate * y + more) ≤ rate * (y - x) by constructive_linarith⟩
+
+/-- From time 1 to 3 at rate 2, starting high: 4 in all. -/
+def slowClimb : Curve (Fin 1) (1 : Fraction) 3 := climb 2 7 (by decide) (by decide)
+
+-- From time 4 to 5 at rate 4 it climbs 4 too, so each time t of the slow climb is met at 4 + (t − 1)/2.
+example : slowClimb.Follows (climb (start := 4) (stop := 5) 4 1 (by decide) (by decide)) [0] := fun ε positive =>
+  ⟨fun t => 4 + 1 / 2 * (t - 1), by decide, fun s t h => show 4 + 1 / 2 * (s - 1) ≤ 4 + 1 / 2 * (t - 1) by constructive_linarith,
+    fun t h h' => ⟨show 4 ≤ 4 + 1 / 2 * (t - 1) by constructive_linarith, show 4 + 1 / 2 * (t - 1) ≤ 5 by constructive_linarith,
+      show (2 * t + 7 - (2 * 1 + 7) - (4 * (4 + 1 / 2 * (t - 1)) + 1 - (4 * 4 + 1))) *
+        (2 * t + 7 - (2 * 1 + 7) - (4 * (4 + 1 / 2 * (t - 1)) + 1 - (4 * 4 + 1))) + 0 ≤ ε by constructive_linarith⟩⟩
+-- At rate 3 it climbs 3 at most, so at the end it is 1 short, whatever the times.
+example : ¬ slowClimb.Follows (climb (start := 4) (stop := 5) 3 1 (by decide) (by decide)) [0] := fun follows => by
+  obtain ⟨clock, _, _, near⟩ := follows (1 / 2) (by decide);
+  obtain ⟨_, last, close⟩ := near 3 (by decide) (by decide);
+  have close : (2 * 3 + 7 - (2 * 1 + 7) - (3 * clock 3 + 1 - (3 * 4 + 1))) *
+    (2 * 3 + 7 - (2 * 1 + 7) - (3 * clock 3 + 1 - (3 * 4 + 1))) + 0 ≤ 1 / 2 := close;
+  have := OrderedFieldFacts.mul_nonneg (show 0 ≤ 5 - clock 3 by constructive_linarith) (show 0 ≤ 5 - clock 3 by constructive_linarith);
+  constructive_linarith

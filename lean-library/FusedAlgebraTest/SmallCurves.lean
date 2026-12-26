@@ -29,4 +29,7 @@ def squareCurve : Curve Bool (0 : Fraction) 2 :=
       OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith)
     exact ⟨show y * y - x * x ≤ 4 * (y - x) by constructive_linarith, show x * x - y * y ≤ 4 * (y - x) by constructive_linarith⟩
 
+/-- The same curve from time 1/2 to time 1 only. -/
+def middlePart : Curve Bool (1 / 2 : Fraction) 1 := squareCurve.part (by decide) (by decide) (by decide)
+
 end SmallCurves
