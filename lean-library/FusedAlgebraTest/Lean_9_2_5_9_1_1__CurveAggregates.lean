@@ -47,6 +47,8 @@ private def wholeWalk : LayerAggregates Int Nat := layerAggregatesThroughCorners
 #guard [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]].map (undo 2 wholeWalk).entry = [0, -5, -2, 12, -10, 84]
 #guard [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]].map (compose 2 wholeWalk (undo 2 wholeWalk)).entry = [0, 0, 0, 0, 0, 0]
 #guard [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]].map (compose 2 (undo 2 wholeWalk) wholeWalk).entry = [0, 0, 0, 0, 0, 0]
+-- On dial −1 the faces are −8 − 5·2 = −18 and −30 − 2·5 = −40.
+#guard [[0], [0, 1], [1, 0]].map (undo (-1) wholeWalk).entry = [-5, -18, -40]
 -- On dial 0 every entry only changes its sign.
 #guard [[0], [0, 1], [0, 1, 0]].map (undo 0 wholeWalk).entry = [-5, -8, -96]
 -- Worked out for words of up to so many letters. With fewer than the word has, it isn't there yet.
