@@ -3,8 +3,8 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_18__gamma/
 
-  Brennan (Dec 13, 2026): "Yes build those 5 steps"; "In my own words, I want to work on putting integrals and gamma in
-  the root composition language." This is step 5 of 5: Γ(n + 1) = ∫₀^∞ tⁿ e^(−t) dt = n! for every whole n, and
+  The goal (Dec 13, 2026): integrals and Gamma in Root Composition Language. This is step 5 of 5: Γ(n + 1) = ∫₀^∞ tⁿ e^(−t)
+  dt = n! for every whole n, and
   Γ(n + 2) = (n + 1) · Γ(n + 1), the rule Γ(s + 1) = s · Γ(s) at whole s.
 
   The picture: tⁿ e^(−t) is a fraction curve (tⁿ) times a number curve (e^(−t)), so it is a number curve too

@@ -174,7 +174,7 @@ theorem guard_pos_slope (k : K) : Guarded k (fun a => 0 < 1 + k * a) :=
     Formal: Guarded (−1) (fun a => 0 ≤ a ∧ a ≤ 1): on dial −1, a ∘ b = a + b − ab stays in [0, 1] when a and b do.
 Mathlib: `unitInterval`.
     Standard terms: probabilistic sum, a t-conorm (fuzzy logic); P(A or B) for independent events (probability); screen blend mode 1 − (1 − a)(1 − b) (graphics); reliability of parallel parts (engineering).
-    Was: yield chance range (naming pass, Dec 14, 2026: "All of them"). -/
+    Was: yield chance range (renamed in the naming pass of Dec 14, 2026). -/
 theorem yield_probabilistic_sum_stays_in_unit_interval : Guarded (-1 : K) (fun a => 0 ≤ a ∧ a ≤ 1) := by
   refine ⟨⟨by constructive_linarith, by constructive_linarith⟩, fun a b ⟨a0, a1⟩ ⟨b0, b1⟩ => ?_⟩
   have h1 : 0 ≤ (1 - a) * b := yield_product_keeps_sign_above_zero .weak (by constructive_linarith) b0
@@ -493,7 +493,7 @@ theorem probe {k : R} {P : R → Prop} (hP : ∀ a b, P (circK k a b) ↔ P a �
 Mathlib: `List.prod_eq_zero_iff`.
     Was: is on wall (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Standard terms: zero-product property, no zero divisors (algebra; Mathlib `mul_eq_zero`, `NoZeroDivisors`); absorbing element (computer science).
-    Was: yield chain equals absorbing element iff some piece does (naming pass, Dec 14, 2026: "All of them").
+    Was: yield chain equals absorbing element iff some piece does (renamed in the naming pass of Dec 14, 2026).
     Was: yield zero product property of chain (renamed on review, Dec 24, 2026: the fact is about the aggregate, not the links).
 -/
 theorem yield_zero_product_property_of_aggregate {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :

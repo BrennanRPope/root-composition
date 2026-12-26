@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct: the series product, exp (a + b) = exp a · exp b (tree 9.2.5.4.4)
 
-  Brennan, Dec 12, 2026: "Yes, after caching" (to exp (a + b) = exp a · exp b and exp x · exp (−x) = 1).
+  Added Dec 12, 2026: exp (a + b) = exp a · exp b and exp x · exp (−x) = 1.
 
   Multiply the first M terms of exp a by the first M terms of exp b: that fills an M × M square of products
   aⁱ/i! · bʲ/j!. The diagonal i + j = s adds up to (a + b)ˢ/s! (the binomial theorem over s!), so the triangle
@@ -425,7 +425,7 @@ theorem sign_within {c : α} (hc : c = 1 ∨ c = 0 ∨ c = -1) {u U : α} (hu : 
 
 /-! ## Terms of the series: bounded, and moving slowly -/
 
-/-- Each term xᵏ/k! of the exponential series grows with x, for x ≥ 0. -/
+/-- Each term of the exponential series keeps order for numbers that aren't negative: 0 ≤ x ≤ y gives xᵏ/k! ≤ yᵏ/k!. -/
 theorem expTerm_le_of_le {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) : ∀ k, expTerm x k ≤ expTerm y k := fun k => by
   have hw : ∀ k : Nat, (0 : α) ≤ ((k : α) + 1)⁻¹ := fun k =>
     inv_nonneg_of_pos (by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k); constructive_linarith)

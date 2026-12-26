@@ -1,8 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor: proof golf, Cantor's diagonal in moves (tree 9.2.5.3.8)
 
-  Brennan, Dec 11, 2026, picking the next hole: "Cantor diagonal"; and on the call: "I'm excited about anything
-  related to sets ... It feels very fundamental".
+  Picked as the next hole on Dec 11, 2026: facts about sets are among the most fundamental, so they come early.
 
   Cantor's theorem: no list of sequences, one for each index, holds every sequence. The repo already proves it in
   three lines (`cantor`, page 0.3.6, for 0/1 sequences). This rework names the one trick as a move and puts the

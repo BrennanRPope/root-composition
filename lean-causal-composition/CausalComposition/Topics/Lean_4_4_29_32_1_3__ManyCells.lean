@@ -9,7 +9,7 @@
   Round 3 (OneJointZero, section F) proved that every reading of two two-part cells that adds and scales in each cell
   is a fixed mix of the four products, so the four-product record keeps everything such a reading can tell. Axiom 7
   stayed flagged in part because records of three or more cells were checked by numbers only (eight products of three
-  cells span all eight directions). Brennan, Dec 8, 2026, 02:22 CT: "Yes", to proving them in Lean.
+  cells span all eight directions). Here they are proved in Lean (Dec 8, 2026).
 
   - `multi_is_mix`: for any number n of two-part cells, every reading that adds and scales in each cell is a fixed
     mix (`dot`) of the 2^n products, one entry from each cell (`prods`).

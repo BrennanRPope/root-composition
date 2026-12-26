@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout: proof golf, Bézout by the least (tree 9.2.5.3.7)
 
-  Brennan, Dec 11, 2026, picking the next hole: "Bézout".
+  Picked as the next hole on Dec 11, 2026.
 
   Bézout's identity: for whole numbers a and b, not both 0, some a·x + b·y equals gcd(a, b). The proof in moves: of
   all the positive numbers a·x + b·y can make, take the least (yield minimum witness), d. Divide any other one by d: the

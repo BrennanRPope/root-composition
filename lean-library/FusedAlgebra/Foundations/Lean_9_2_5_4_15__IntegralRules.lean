@@ -3,7 +3,7 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_15__integral-rules/
 
-  Brennan (Dec 13, 2026): "Yes build those 5 steps". This is step 2 of 5 toward Gamma: areas add, scale, keep order,
+  Part of the five steps toward Gamma set on Dec 13, 2026. This is step 2 of 5 toward Gamma: areas add, scale, keep order,
   and split at any point.
 
   Add, scale and order are one line each: the left sum of f + g is the left sum of f plus that of g, so one fraction
@@ -18,7 +18,7 @@
   Since Dec 18, 2026 everything here holds in any ordered field with whole numbers above every element (the
   fractions of page 9.2.5.7, or core's `Rat`), proved without choice. Until then the split used that a, b and c are
   fractions, so b − a and c − b are whole numbers of one 1/D (`exists_common_grid`, on `Rat`); the edge of a fine grid
-  near b replaced it, and the unused grid fact was deleted on Brennan's yes (Dec 18, 2026).
+  near b replaced it, and the unused grid fact was deleted (Dec 18, 2026).
 
   Known math: all of it (linearity, monotonicity and additivity of the Riemann integral). Ours: the route on brackets
   in core Lean. Core Lean only, no `sorry`.

@@ -5,8 +5,8 @@
   Companion: topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_18__clock-sync/README.md and its
   checks.py. Core Lean only (no mathlib), no `sorry`. Imports Base and 4.4.29.15 (RopeFromLaw).
 
-  Brennan, Dec 1, 2026, 20:08 (folded into the axioms): "let's move it to local turns. And no shared clocks. But a
-  synchronization process that tends for them to be shared", then "it tends for them to be the same, not shared."
+  Folded into the axioms on Dec 1, 2026: turns are local and no clock is shared, but a synchronization process tends to make
+  clocks the same.
 
   The local-turn assumption is made explicit here as a structure, `LocalClocks`: every point carries its own
   clock (its own zero of turn) with an inverse, and nothing else; there is no field for a shared clock. Proved:

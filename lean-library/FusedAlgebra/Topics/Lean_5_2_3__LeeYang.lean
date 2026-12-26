@@ -271,7 +271,7 @@ theorem ring_zero_at_q1 (n : Nat) : pottsRing (1 : R) (-1) (n + 1) = 0 := by
   have : (0 : R) ^ (n + 1) = 0 := by constructive_arith
   rw [this]; constructive_ring
 
--- `one_pow'`: same statement as `OrderedFieldFacts.one_pow`, kept there (one proof per fact).
+-- `one_pow'`: covered by `OrderedFieldFacts.one_pow`, kept there (one proof per fact).
 
 /-- q = 2 (the circle operation, k = 1) is a zero exactly for odd rings. -/
 theorem ring_zero_at_q2_odd (m : Nat) : pottsRing (2 : R) (-1) (2 * m + 1) = 0 := by

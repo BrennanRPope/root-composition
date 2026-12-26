@@ -91,7 +91,7 @@ theorem circK_rescale (k k' s a b : R) (h : k' * s = k) : s * circK k a b = circ
 theorem circK_comm (k a b : R) : circK k a b = circK k b a := by
   unfold circK; constructive_ring
 
-/-- **Grouping doesn't matter** on any dial k: (a ∘ b) ∘ c = a ∘ (b ∘ c). -/
+/-- **Grouping doesn't matter** on any dial k: (a ◯[k] b) ◯[k] c = a ◯[k] (b ◯[k] c). -/
 theorem circK_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by
   unfold circK; constructive_ring
 
@@ -100,7 +100,7 @@ theorem circK_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k
 theorem circK_circK_circK_comm (k a b c d : R) :
     circK k (circK k a b) (circK k c d) = circK k (circK k a c) (circK k b d) := by
   rw [circK_assoc, ← circK_assoc k b, circK_comm k b c, circK_assoc k c, ← circK_assoc]
-/-- Composing with 0 on the right changes nothing, on any dial k: a ∘ 0 = a. -/
+/-- Composing with 0 on the right changes nothing, on any dial k: a ◯[k] 0 = a. -/
 theorem circK_zero (k a : R) : circK k a 0 = a := by
   unfold circK; constructive_ring
 

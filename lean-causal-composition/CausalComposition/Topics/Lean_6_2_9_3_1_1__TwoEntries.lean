@@ -5,7 +5,7 @@
   Companion: topics/6__big-problems/6_2_9__granularity-dial/6_2_9_3__particles-on-dial/6_2_9_3_1__with-momentum/
   6_2_9_3_1_1__two-entries/README.md and its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`.
 
-  One proof per fact (Brennan, Dec 14, 2026: "I don't want to have two different ways to prove the same thing"):
+  One proof per fact (a rule of the repo since Dec 14, 2026):
   `verlet_undoes`, `verlet_free_steady` and `second_difference_is_pull` keep their names and statements here, and are
   now read on dial 0 off the proofs in moves on page 9.2.5.6 (`Moves.Motion.tick_reverses`,
   `Moves.Motion.pull_is_second_step`).

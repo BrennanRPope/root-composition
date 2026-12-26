@@ -8,8 +8,7 @@
   Several topic files write the dial operation out again so that they stand alone (some say so in their
   headers). This file leaves them standing alone and adds, for each copy, one `moves_norm` bridge to the core
   `CircleOp.circK`, so `view_as_composition_normal_form` brings any of them into the expression language's one written form
-  (Brennan, Dec 9, 2026: "Yes, 100%. I would love to have it have that worked out as part of our offering or
-  product"). Each bridge is `rfl`: the copies are the same definition.
+  (a goal since Dec 9, 2026). Each bridge is `rfl`: the copies are the same definition.
 
   This file holds the bridges for the math library. The copies written in physics pages have theirs in the physics
   library, `Lean_9_2_5__PhysicsBridges` (Dec 25, 2026), since a math file never imports a physics one.
