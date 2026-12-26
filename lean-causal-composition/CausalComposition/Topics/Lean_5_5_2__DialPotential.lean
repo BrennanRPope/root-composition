@@ -44,7 +44,7 @@ theorem dial_rescale (k k' s a b : R) (h : k' * s = k) :
     circK k' (s * a) (s * b) = s * circK k a b :=
   (circK_rescale k k' s a b h).symm
 
--- `dial_zero` (At weight zero the dial is plain addition): same statement as `ShapeDependencies.addition_is_dial_zero`, kept there (one proof per fact, Dec 17, 2026).
+-- `dial_zero` (At weight zero the dial is plain addition): same statement as `CircleOp.circK_weight_zero`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 3. The mirror well -/
 

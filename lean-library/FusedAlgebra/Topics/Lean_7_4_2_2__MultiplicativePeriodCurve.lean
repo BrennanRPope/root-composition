@@ -11,8 +11,8 @@
   whose coefficients are formal power series in q with whole-number coefficients:
       a₄ = −5·s₃,   a₆ = −(5·s₃ + 7·s₅)/12,   s_k = Σ_{n ≥ 1} σ_k(n)·qⁿ,
   with σ_k(n) the sum of the k-th powers of the divisors of n. Setting q = 0 leaves y² + xy = x³, the nodal cubic,
-  whose chord-and-tangent rule is the circle operation itself (page 2.2.8, `nodal_law_is_circ`). So the curve is a
-  q-deformation of the operation's own curve.
+  whose chord-and-tangent rule is the circle operation itself (page 2.2.8, `nodal_collinear` to `nodal_negation`).
+  So the curve is a q-deformation of the operation's own curve.
 
   What is here, all over any commutative ring R, with the library's one series object (`FormalPowerSeries`, page
   9.2.5.8):
@@ -181,10 +181,8 @@ theorem coeff_divisor_power_series (k n : Nat) :
 theorem coeff_zero_divisor_power_series (k : Nat) : (divisor_power_series R k).coeff 0 = 0 := by
   rw [coeff_divisor_power_series, divisor_power_sum_zero]; exact Semiring.natCast_zero
 
-/-- A whole number times a series scales its coefficients. Mathlib draft: `TateCurve.coeff_numeral_mul`. -/
-theorem coeff_numeral_mul (m n : Nat) (f : FormalPowerSeries R) :
-    ((OfNat.ofNat m : FormalPowerSeries R) * f).coeff n = (m : R) * f.coeff n :=
-  coeff_ofNat_mul m f n
+-- `coeff_numeral_mul` (a whole number times a series scales its coefficients; Mathlib draft: `TateCurve.coeff_numeral_mul`):
+-- same statement as `FormalPowerSeries.coeff_ofNat_mul`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- **12·a₆ = −(5·s₃ + 7·s₅).** Coefficient by coefficient this is 12·t(n) = 5σ₃(n) + 7σ₅(n), carried into R.
     Mathlib draft: `TateCurve.twelve_mul_a₆`. -/
@@ -193,7 +191,7 @@ theorem twelve_mul_a_six :
   apply ext; intro n
   have h := congrArg (fun m : Nat => (m : R)) (twelve_mul_twelfth_of_divisor_power_sum_combination n)
   simp only [OrderedFieldFacts.natCast_add, OrderedFieldFacts.natCast_mul] at h
-  rw [coeff_numeral_mul, coeff_neg, coeff_add, coeff_numeral_mul, coeff_numeral_mul, a_six, coeff_neg]
+  rw [coeff_ofNat_mul, coeff_neg, coeff_add, coeff_ofNat_mul, coeff_ofNat_mul, a_six, coeff_neg]
   show (12 : Nat) * -((twelfth_of_divisor_power_sum_combination n : Nat) : R)
     = -((5 : Nat) * ((divisor_power_sum 3 n : Nat) : R) + (7 : Nat) * ((divisor_power_sum 5 n : Nat) : R))
   apply Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (-1) h
@@ -202,7 +200,7 @@ theorem twelve_mul_a_six :
 /-- a₄ has no constant term. Mathlib draft: `TateCurve.constantCoeff_a₄`. -/
 theorem coeff_zero_a_four : (a_four R).coeff 0 = 0 := by
   rw [a_four, show (-5 * divisor_power_series R 3 : FormalPowerSeries R) = -(5 * divisor_power_series R 3) by
-    constructive_ring, coeff_neg, coeff_numeral_mul, coeff_zero_divisor_power_series]
+    constructive_ring, coeff_neg, coeff_ofNat_mul, coeff_zero_divisor_power_series]
   show -(((5 : Nat) : R) * 0) = 0
   rw [Semiring.mul_zero]
   exact (OrderedFieldFacts.eq_neg_of_add_eq_zero (OrderedFieldFacts.add_zero 0)).symm
@@ -265,7 +263,7 @@ theorem curve_c_relation :
 theorem weight_four_modular_series_has_inverse : ∃ g, weight_four_modular_series R * g = 1 := by
   refine ⟨inverse (weight_four_modular_series R) 1, mul_inverse_equal_one _ 1 ?_⟩
   unfold weight_four_modular_series
-  rw [coeff_add, coeff_numeral_mul, coeff_zero_divisor_power_series, coeff_one_series_zero]
+  rw [coeff_add, coeff_ofNat_mul, coeff_zero_divisor_power_series, coeff_one_series_zero]
   show (1 + ((240 : Nat) : R) * 0) * 1 = 1
   constructive_ring
 

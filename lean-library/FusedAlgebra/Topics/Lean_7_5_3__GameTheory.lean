@@ -49,8 +49,8 @@ theorem kelly_compose (f r₁ r₂ : R) :
 theorem kelly_many (f : R) (rs : List R) :
     prodL (rs.map (fun r => 1 + f * r)) = 1 + f * (chain f rs).aggregate := (slope_of_circK_aggregate_equal_product_of_slopes f rs).symm
 
-/-- In money terms the stakes' returns f·r combine by the circle operation plainly. -/
-theorem kelly_stake (f r₁ r₂ : R) : f * circK f r₁ r₂ = (f * r₁) ◯ (f * r₂) := circK_scale f r₁ r₂
+-- `kelly_stake` (in money terms the stakes' returns f·r combine by the circle operation plainly): same statement as
+-- `CircleOp.circK_scale` at k = f, kept there (one proof per fact, Dec 26, 2026).
 
 /-- Ruin is the wall: one outcome with f·r = −1 leaves nothing, whatever follows. -/
 theorem kelly_ruin (f r : R) (h : f * r = -1) (rs : List R) : 1 + f * (chain f (r :: rs)).aggregate = 0 := by
