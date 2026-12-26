@@ -2,8 +2,8 @@
 
 Rounds 25-27 found that, per unit energy, Kerr's orbits are Newton's spinning ring (the time part) plus the push plus
 the twist. Light is the cleanest case: for a photon "per unit energy" is the only way to count, so the time part is
-exactly Newton's pull on a corpuscle moving at c. Brennan asked for the shadow, the outline the Event Horizon Telescope
-photographed, split the same way.
+exactly Newton's pull on a corpuscle moving at c. Here the shadow, the outline the Event Horizon Telescope
+photographed, is split the same way.
 
 Findings:
 1. Light bending, no spin (exact). The time part alone bends a ray by exactly 2 arctan(M/b), Newton's hyperbola for

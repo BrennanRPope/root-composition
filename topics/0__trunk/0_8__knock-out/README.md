@@ -37,7 +37,7 @@ memory) leaves it frozen. The only knock-outs that unfreeze a far pair cost some
    (C82), and with it the 1 + 3 of spacetime, breaks.
 3. **No sync (axiom 3 out) freezes everything**, even a pair 4 cells apart: nothing pulls.
 4. **The patches don't touch it.** Axiom 4's threads aren't used by the net at all (axiom 4 was retired later the same
-   day, 19:36, as following from axioms 6 and 7, C98; that changes nothing here). Axiom 5 at x = 2 was tested in
+   day, as following from axioms 6 and 7, C98; that changes nothing here). Axiom 5 at x = 2 was tested in
    6.2.9.3.1 (C78): reach 11 → 18 cells, and stuck pairs stay stuck.
 5. **It isn't the square grid.** On a random 3D net the pair, now two lines, sticks at the same distance (part 2,
    figure 4): they crawl a few cells closer, then snag on the randomness instead of the rows.
@@ -100,7 +100,7 @@ would be a much bigger job, so for the rest I read off what each derivation uses
 - **Entanglement is the one result that needs axiom 4**, and needs nothing from 2, 3 or 5 for the 2√2 itself (C71
   shows the rest stop at Bell's 2). Axiom 3 comes in only through C95, which derives axiom 4's no-sync part. A page
   pushed the same afternoon ([3.3.3.2](../../3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products/README.md),
-  C98) derives axiom 4's other two parts from axioms 6 and 7, and axiom 4 was retired on it at 19:36, so entanglement
+  C98) derives axiom 4's other two parts from axioms 6 and 7, and axiom 4 was retired on it the same day, so entanglement
   now needs 6 and 7 instead of 4; figure 3's entanglement row marks that.
 - **The freezing row has the same needs as the gravity rows plus axioms 6 and 7.** That is the knot: the particles
   freeze for the same reasons gravity reaches far.

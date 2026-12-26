@@ -1,6 +1,6 @@
 """DRAFT · Rewinding a barrier chain with the fused operations (Nov 26, 2026).
 
-Brennan: "Try rewinding using the fused operations" and "The goal of fusing is to keep information".
+Goal: rewind using the fused operations, since the point of fusing is to keep information.
 Run: python3 rewind_checks.py > rewind_checks_output.txt   (mpmath, sympy, numpy; about three minutes)
 
 The fused ladder: for each whole n, g_n(t) = (P_n(1 + 2t) − 1)/(n(n + 1)) starts as t + ..., and its average over a

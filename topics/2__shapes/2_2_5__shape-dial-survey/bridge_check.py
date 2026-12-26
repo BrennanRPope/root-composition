@@ -26,7 +26,7 @@ B9 fractional a, what was tried: (i) smooth weights in the class times a fractio
    root factors (the error stalls near 0.008 however many roots), so the whole-number proof can't be stretched;
    (iii) kept miss: the ratio of real to model moments is not a Polya-Schur multiplier sequence (a Jensen polynomial
    has non-real roots already at degree 3 for p = 3, a = 2, a case the root-factor proof covers).
-B10 the helix comparison (Brennan's idea, Dec 9): read the real transform and a model transform on the axis as two
+B10 the helix comparison (Dec 9): read the real transform and a model transform on the axis as two
    helices and compare them (symmetric Rouche: equal zero counts in Re w > 0 if the ratio never points along the
    negative real axis). Kept miss: the same-a model helix turns more than half a turn from the real one near a = p.
    A retuned model, t^(A-1) (1 - t)^(B-1) with A larger and B just under a, stays under half a turn at a = p for

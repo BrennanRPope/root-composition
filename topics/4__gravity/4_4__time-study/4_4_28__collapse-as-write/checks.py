@@ -1,7 +1,7 @@
 # Is wave-function collapse the law writing a new entry in the log, with energy still balanced? (4.4.28)
-# Brennan, Dec 1 2026, on a call: things "pop in and out" at the lowest level while energy and mass are conserved overall,
-# and "where it finally ends up" may be the collapse of the wave function. Then: Feynman's path integrals look
-# promising, "this is the path it will probably take ... based on the path integrals, previous writings".
+# The conjecture (Dec 1, 2026): things pop in and out at the lowest level while energy and mass are conserved overall,
+# and where one finally ends up may be the collapse of the wave function. Feynman's path integrals look promising
+# here: the path it will probably take, given the path integrals and the earlier writes.
 #
 # The law: a o_k b = a + b + k*a*b. Element a on dial k is y = m x + b with slope m = 1 + k*a (the lift); lifts multiply.
 # Its flat coordinate log(1 + k a)/k adds (Hoffman's log map, 0.1.5). Here k = i (turning) and k = -1 (records, 4.4.2.3).

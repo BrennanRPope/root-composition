@@ -1,10 +1,9 @@
 """4.4.29.25 The price of the cell budget. One-time run (not CI); about a minute; numpy and scipy.
 
-Brennan, Dec 1, 2026 (call): use game theory and economics on particle interactions, "the game being the field, and the
-particles being the players", and "economics tools like supply and demand ... to see if there's some things where we can
-find a price"; the price is of "the overall supply" (22:43). 22:44: "prices can be different between players, and not be
-the universal price because people don't know the universal price yet until it reaches them." 22:45: "it's only checking
-its neighbor's prices, not all of the prices in the whole universe."
+Goal (Dec 1, 2026): use game theory and economics on particle interactions, with the field as the game and the particles as
+the players, and economic tools such as supply and demand to look for things that have a price. The price is of the
+overall supply. Prices can differ between players, and differ from the universal price, because a player doesn't know the
+universal price until it arrives: each one checks only its neighbours' prices, not every price in the universe.
 
 Every price below is the Lagrange multiplier (shadow price) of a budget: how much the best total cost changes if one cell
 gets one more unit. Every update is nearest-neighbour only: no global price anywhere in the model.
@@ -19,7 +18,7 @@ Rule-it-out tests, written before the runs:
       imposed at every cell, its price must be zero where nothing pushes on the rulers; where something does push, the
       price must be found and named. A control with an unfair cost must give a nonzero, spread-out price, or the test
       can't tell. (b) In a dense star (exact GR), the budget's leak rate must be set by a local quantity; name it.
-  T3  local prices of heat, neighbours only (Brennan's hunch). Cells with their own clocks (rate N = e^(-U), the lift)
+  T3  local prices of heat, neighbours only (the conjecture above). Cells with their own clocks (rate N = e^(-U), the lift)
       trade energy only with neighbours; a packet's energy is redshifted by the ratio of clock rates. Two candidate
       'one prices': the same local temperature everywhere, or the same temperature times clock rate (Tolman 1930). The
       right one must maximise total entropy with the conserved energy fixed; the other must leave a trade that both sides

@@ -1,6 +1,6 @@
 """DRAFT. Faster blow-up hunt solver: same equations, diagnostics, stopping rules and output as hunt.py.
 du/dt = -P_theta[(u.grad)u] + nu Lap u,  P_theta = I - theta k k^T/|k|^2  (theta = 1: Navier-Stokes / Euler; 0: pressureless dust).
-Speed-ups over hunt.py (asked for by Brennan: "Please refactor the approach to improve performance"):
+Speed-ups over hunt.py:
   - single precision (float32 / complex64): half the memory traffic, faster FFTs;
   - wavenumbers kept as 1D vectors that broadcast, never as full 3D arrays;
   - every array operation done per slab in a thread pool (numpy releases the lock on large arrays), with no np.cross temporaries;

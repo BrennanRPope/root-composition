@@ -256,7 +256,7 @@ def law(a, b, k):
 
 
 def law_inv(a, k):
-    """The way back (Brennan's div-minus): a o_k law_inv(a) = 0, except on the wall a = -1/k."""
+    """The way back (the div-minus): a o_k law_inv(a) = 0, except on the wall a = -1/k."""
     return -a / (1 + k * a)
 
 

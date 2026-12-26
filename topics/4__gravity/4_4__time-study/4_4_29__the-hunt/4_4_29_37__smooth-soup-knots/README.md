@@ -9,11 +9,10 @@
 > (Faddeev term on a 2-sphere). A **hit rate** and a **tear chance** are this page's names for the two factors of a
 > decay rate in the soup picture. See [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md).
 
-*Dec 3, 2026.* On a call, the maintainer put the lattice line on the shelf: "let's go with this approach. for now. and leave
-the other approach with the lattice on its, on the shelf for a little while." The approach: particles are knots in a
-smooth "quantum soup", they interact only where they are frayed, soup grains grab frayed ends like enzymes, and "the
-soup itself needs to have the spring tensions". Two later asks joined the round: what the scientists who thought of
-particles as knots got to ("it's okay if things are borrowed as long as we get a full picture by the end"), and
+*Dec 3, 2026.* The maintainer put the lattice line on the shelf for now, to try another approach: particles are knots in a
+smooth "quantum soup", they interact only where they are frayed, soup grains grab frayed ends like enzymes, and the
+soup itself has the spring tensions. Two later questions joined the round: what the scientists who thought of
+particles as knots got to (borrowed pieces are fine here, as long as the picture is whole by the end), and
 whether radioactive decay could be soup hits tearing a knot, with the hit rate telling us how dense the soup is and how
 thick its threads are. These hunches are logged in [INTUITIONS.md](../../../../../docs/INTUITIONS.md). Nothing here
 changes an axiom.

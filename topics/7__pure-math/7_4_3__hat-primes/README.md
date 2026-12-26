@@ -11,7 +11,7 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 (numpy, sympy, matplotlib only). Numbers: [`substitution.py`](substitution.py) → `substitution.json`,
 [`lattice_primes.py`](lattice_primes.py) → `lattice_primes.json`, [`spectra.py`](spectra.py) → `spectra.json`.
 Hat generator: [`hatgen.py`](hatgen.py). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/).
-Lean: [`lean/Lean_7_4_3__HatPrimes.lean`](lean/Lean_7_4_3__HatPrimes.lean), 7 statements in core Lean, **not compiled here** (no Lean toolchain).
+Lean: [`lean/Lean_7_4_3__HatPrimes.lean`](lean/Lean_7_4_3__HatPrimes.lean), 7 statements in core Lean; a copy has since joined the library, whose build compiles it.
 Colour key in every picture: **green = built and measured here, blue = our earlier pieces, orange = known, red = closed.**
 
 ## The answer first

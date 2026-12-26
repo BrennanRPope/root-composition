@@ -1,4 +1,4 @@
-"""Round 21 pictures (DRAFT): fig68 where Brennan's 1, 2, 4, 8 comes from (the letters' powers of 2);
+"""Round 21 pictures (DRAFT): fig68 where the levels 1, 2, 4, 8 come from (the letters' powers of 2);
 fig69 vanishing sums of 2-5-19 numbers: thousands in general, only 19 + 1 = 20 with word-shaped sides;
 fig70 the all-lengths reduction (Theorem 21.1) and where it stops.  Usage: python3 figures21.py (needs explore21.json)."""
 import json, math

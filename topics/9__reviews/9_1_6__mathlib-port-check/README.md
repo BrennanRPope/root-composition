@@ -49,7 +49,7 @@ downstream in the port depends on what they lost.
    foundation modules. Fix: add the lemma, or an `IsCancelAdd N` instance.
 2. **`Fermat3.measure_lt` is MISSING.** Original: for integers with `x, y ≠ 0` and `N1³ < |z³|`,
    `N1 < |xyz|`. The table says `fermatLastTheoremThree` covers it, which is wrong: its hypotheses can
-   hold, so FLT3 does not make it trivial. It was bookkeeping for your hand-written Euler descent,
+   hold, so FLT3 does not make it trivial. It was bookkeeping for the library's hand-written Euler descent,
    which the port drops in favour of mathlib's FLT3. Fix: restate it, or accept the drop with the descent.
 3. **`FreyPieces.pow_dvd_bound` is WEAKER.** Original: for any `q ≥ 2` with `q ∤ m`,
    `q^a ∣ q^b · m → a ≤ b`. The mathlib replacement (`Nat.Prime.pow_dvd_iff_le_factorization`) needs
@@ -79,7 +79,7 @@ Two build questions also can't be answered by reading: Partitions `triple_produc
   The original still follows from FLT3 because its hypotheses can't hold.
 - Helpers inlined with no lemma in the port, though the row names a "replacement": Fermat3
   `pow_mod_two`, `one_add_div_mul`, `Eis.small_of_sq_le_one`; KummerWilson `blockCount_eq`;
-  Calculus `dif_one`; Infinities `evalL_addL` and `layers_eval` (the port never proves your recursive
+  Calculus `dif_one`; Infinities `evalL_addL` and `layers_eval` (the port never proves the library's recursive
   Pascal rows equal `Nat.choose`; true, but unstated).
 - `le_of_dvd_two_pow_odd` maps to a mathlib lemma that gives only half of it; the other half is
   proved inline in `level_three_pow`.
@@ -88,24 +88,24 @@ Two build questions also can't be answered by reading: Partitions `triple_produc
   complex arithmetic, but the port has no lemma that carries the ℂ statements back to rational
   pairs, so the original's form follows only by a cast argument.
 
-## Where your own proofs were replaced
+## Where the library's own proofs were replaced
 
-The statements survive, but in these places the port proves them by citing mathlib instead of your
-argument. Your originals are untouched on main.
+The statements survive, but in these places the port proves them by citing mathlib instead of the library's
+argument. The originals are untouched on main.
 
 - **Fermat:** Euler's FLT3 descent (about 190 lines, `step` and bookkeeping) and the FLT4 descent
   are gone; the headline theorems come from mathlib's `fermatLastTheoremThree` and
-  `not_fermat_42`. `key_cube` (Euler's cube lemma) and `case1` are still your proofs, but your
+  `not_fermat_42`. `key_cube` (Euler's cube lemma) and `case1` are still the library's proofs, but its
   hand-written Bézout is replaced by mathlib's Euclidean-domain machinery.
 - **Wilson, Lucas, Fermat's little theorem, Kummer, the freshman's dream:** statements identical,
-  proofs now mathlib's. The pieces of your cube route to Wilson survive as separate lemmas, but
+  proofs now mathlib's. The pieces of the library's cube route to Wilson survive as separate lemmas, but
   nothing in the port puts them together; the docstring describes the route without proving it.
-- **FusedPeano:** you built + and × on a model from the fused operations and derived the Peano laws;
+- **FusedPeano:** the library builds + and × on a model from the fused operations and derives the Peano laws;
   the port copies ℕ's semiring across the bijection instead, so `add_assoc'`, `mul_succ'` and the
-  like hold by construction. The operations are pinned to yours by `succ_add_eq_sadd` and `madd_eq`.
-- **Cube:** all seven theorems are mathlib lemmas now, including your 30-line `layer_step`.
-- **Elsewhere:** `sylvester2`/`sylvester3` (your 3×3 expansion), the binomial theorem in Infinities,
-  E and NSContinuum, Calculus `newton`, `qnum_lift` (now via the geometric sum, not your mult-add
+  like hold by construction. The operations are pinned to the library's by `succ_add_eq_sadd` and `madd_eq`.
+- **Cube:** all seven theorems are mathlib lemmas now, including the library's 30-line `layer_step`.
+- **Elsewhere:** `sylvester2`/`sylvester3` (the library's 3×3 expansion), the binomial theorem in Infinities,
+  E and NSContinuum, Calculus `newton`, `qnum_lift` (now via the geometric sum, not the library's mult-add
   lift), `addPow_eq`, and a few dozen one-liners. Each module's file in `mathlib-port-check/` marks
   these rows "route:".
 
