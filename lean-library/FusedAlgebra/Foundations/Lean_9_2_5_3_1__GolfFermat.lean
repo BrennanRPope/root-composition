@@ -35,7 +35,7 @@ open CircleOp CircleOp.Cube Lean.Grind Moves
 /-- **yield prime divides binomial coefficient** (candidate): turning the p axes of the p-cube round makes every axis alike, so a count
     of marked corners (a corner with k switches on, one of them marked) comes in p equal groups, one per marked
     axis: k · N = p · M. With p prime and 0 < k < p, k shares nothing with p, so p divides N itself.
-    Brennan, Dec 11, 2026: "Let's build it." Renamed on his review the same day (first yield groups of p): it is the
+    Built Dec 11, 2026, and renamed the same day (first yield groups of p): it is the
     count N, here the combination count C(p, k), that p divides, not each combination.
     Plain words: A count that splits into p equal groups, for a prime p, is divisible by p.
     Formal: for p prime, 0 < k < p and k·N = p·M: p ∣ N (so p ∣ C(p, k)).

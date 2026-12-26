@@ -162,12 +162,11 @@ theorem area_holds (hab : a ≤ b) {n m : Nat} (h : n ≤ m) :
 end NumberCurve
 
 /-- **yield area equal by antiderivative** (candidate move, query level; merges the number-curve and fraction-curve
-    forms, Brennan's move review, Dec 14, 2026: "Merge them"). Settings: curves whose heights are numbers (this theorem, one
+    forms, in the move review of Dec 14, 2026). Settings: curves whose heights are numbers (this theorem, one
     antiderivative F k per fraction curve of the run); one fraction curve with one F
     (`Integral.yield_area_equal_by_antiderivative_of_fraction_curve`); a rising part times a falling part, with Φ
     climbing between the lowest and highest box over every piece
-    (`HalfSquare.yield_area_equal_by_antiderivative_of_rising_falling`, page 9.2.5.4.37; merged Brennan, Dec 14, 2026:
-    "Just having different parameters").
+    (`HalfSquare.yield_area_equal_by_antiderivative_of_rising_falling`, page 9.2.5.4.37; merged Dec 14, 2026).
     Was: yield area of number curve equal by antiderivatives; for the rising-falling setting, yield area of rising
     falling equal by antiderivative.
 

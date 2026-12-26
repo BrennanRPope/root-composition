@@ -309,7 +309,7 @@ box r(k)·f(0). Thin strips along a staircase fit inside one rectangle.
 Formal: for r, f : ℕ → ℝ≥0 with r monotone and f antitone,
 Σ_{i<k} (r(i+1)·f(i) − r(i)·f(i+1)) ≤ 2·r(k)·f(0). It is the bookkeeping behind summation by
 parts (Abel summation); Mathlib's nearest is `Finset.sum_range_by_parts`.
-    Was: yield rising falling gaps stack into one box (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: yield rising falling gaps stack into one box (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
 theorem yield_successive_cross_product_sum_at_most_twice_end_product (r f : Nat → Bracket 𝕜) (hr0 : ∀ k, ofRat (0 : 𝕜) ≤ r k)
     (hf0 : ∀ k, ofRat (0 : 𝕜) ≤ f k) (hr : ∀ k, r k ≤ r (k + 1)) (hf : ∀ k, f (k + 1) ≤ f k) (k : Nat) :
@@ -785,7 +785,7 @@ given as two-sided difference bounds, the fields of `ByPartsCurves`),
 ∫_a^b U·(−V') = c·∫_a^b R₁F₁·V + U(a)V(a) − U(b)V(b). Integration by parts (Abel summation in the limit); Mathlib
 `intervalIntegral.integral_mul_deriv_eq_deriv_mul`. The Γ step's t^s times e^(−t) is the named setting
 `yield_area_by_parts_of_power_times_exp`.
-    Was: yield power times exp area by parts (generalized in Brennan's move review, Dec 14, 2026: "Generalize it"). -/
+    Was: yield power times exp area by parts (generalized in the move review, Dec 14, 2026). -/
 theorem yield_area_by_parts :
     (C.acrossOn OrderedFieldFacts.le_refl C.le OrderedFieldFacts.le_refl).toBoxHeights.area ≈
       add (mul C.scale (C.downOn OrderedFieldFacts.le_refl C.le OrderedFieldFacts.le_refl).toBoxHeights.area)
@@ -828,8 +828,7 @@ def powerTimesExp (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b : 𝕜} 
 
 /-- **Setting of yield area by parts: t^s times e^(−t).** The area under t^s·e^(−t) on [a, b] is s times the area
 under t^(s−1)·e^(−t), plus a^s·e^(−a), minus b^s·e^(−b) (Γ(s + 1) = s·Γ(s) on a piece).
-    Was: yield power times exp area by parts (now this setting of yield area by parts, Brennan's move review,
-    Dec 14, 2026: "Generalize it"). -/
+    Was: yield power times exp area by parts (now this setting of yield area by parts, in the move review of Dec 14, 2026). -/
 theorem yield_area_by_parts_of_power_times_exp (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b : 𝕜} (ha : 0 < a) (hab : a ≤ b) :
     stepPiece S hS ha hab ≈
       add (mul S (gammaPiece S hS ha hab)) (sub (cornerTerm S ha) (cornerTerm S (OrderedFieldFacts.lt_of_lt_of_le ha hab))) := by

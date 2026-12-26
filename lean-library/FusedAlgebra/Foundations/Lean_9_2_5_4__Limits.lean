@@ -167,8 +167,7 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
   | .below, q, x => x ≤ ofRat q
 
 /-- **yield bound of limit by every bracket end** (candidate; merges yield upper bound of limit by every lower bracket end
-    and yield lower bound of limit by every upper bracket end, Brennan, Dec 14, 2026: "As long as they're maintaining
-    their single responsibility", "Just having different parameters"). One action, a limit keeps a bound; the side is
+    and yield lower bound of limit by every upper bracket end, Dec 14, 2026). One action, a limit keeps a bound; the side is
     the parameter.
     Interface: takes a side (`LineSide`: `below` for an upper bound, `above` for a lower bound), a number x (its
     brackets) and a fraction q, with every far-side bracket end of x on that side of q; returns x on that side of q.

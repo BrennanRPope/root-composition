@@ -21,7 +21,7 @@ open CircleOp.Cube
 
 /-- **yield lone step witness** (candidate): when m and n share no factor, some number steps one notch on the m-helix and
     makes only whole turns on the n-helix: e ≡ 1 mod m and e ≡ 0 mod n. It is n·t from Bezout's 1 = m·s + n·t (WholeNumberFacts).
-    Not an RCL move: the move yield lone step witness was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Nat.chineseRemainder`. -/
+    Not an RCL move: the move yield lone step witness was dropped Dec 12, 2026 as a copy. Mathlib: `Nat.chineseRemainder`. -/
 theorem exists_modEq_one_zero_of_coprime {m n : Nat} (h : Nat.Coprime m n) : ∃ e : Int, MEq m e 1 ∧ MEq n e 0 := by
   obtain ⟨x, y, e⟩ := WholeNumberFacts.Coprime.exists_combination h
   exact ⟨n * y, ⟨-x, by rw [show (n : Int) * y - 1 = (m * x + n * y) - 1 - m * x by constructive_ring, ← e]; constructive_ring⟩,

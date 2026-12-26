@@ -229,7 +229,7 @@ theorem _root_.Moves.Limits.AreaLog.leftSum_near_rise {F f : α → α} {a b : �
 
 /-- **The fraction-curve setting of yield area equal by antiderivative** (one antiderivative F for one fraction curve;
     the move itself, for curves whose heights are numbers, is `NumberCurves.yield_area_equal_by_antiderivative`)
-    (Brennan's move review, Dec 14, 2026: "Merge them").
+    (merged in the move review of Dec 14, 2026).
 
     Plain words: if F climbs like f, so that over any short stretch F's rise is f's height times the length up to
     a square of the length, then the area under f from a to b is F's whole rise, F(b) − F(a).

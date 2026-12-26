@@ -26,8 +26,7 @@ open Moves.ProofGolf
 def Makes (a b n : Int) : Prop := ∃ x y : Int, n = a * x + b * y
 
 /-- **Bézout's identity**: some a·x + b·y is gcd(a, b). Since Dec 18, 2026 this comes from Euclid's walk in
-    WholeNumberFacts (`WholeNumberFacts.bezout`), one proof per fact (Brennan, Dec 14, 2026: "I don't want to have two
-    different ways to prove the same thing") and no choice. The least-number proof this page was built for (Dec 11, 2026)
+    WholeNumberFacts (`WholeNumberFacts.bezout`), one proof per fact and no choice. The least-number proof this page was built for (Dec 11, 2026)
     decided "a and b make n" classically; it is in the git history (commit 1eab66ab) and told on the page's README. -/
 theorem bezout {a b : Int} (_h : a ≠ 0 ∨ b ≠ 0) : ∃ x y : Int, a * x + b * y = Int.gcd a b := by
   obtain ⟨x, y, e⟩ := WholeNumberFacts.bezout a.natAbs b.natAbs

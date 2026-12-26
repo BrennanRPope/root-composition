@@ -55,7 +55,7 @@ theorem holds_lo_later (x : Bracket α) {n m : Nat} (h : n ≤ m) : x.Holds n (x
   ⟨x.lo_mono h, x.lo_le_hi_any m n⟩
 
 /-- **yield equal by close points at every step** (move, query level; merged Dec 13, 2026 with *yield equal by
-    shared point at every step*, which is now its gap-zero setting below; Brennan: "Merge them").
+    shared point at every step*, which is now its gap-zero setting below).
 
     Plain words: two numbers built as shrinking brackets are the same number if, at every step, you can always find
     a point in each bracket with the two points as close together as you like.
