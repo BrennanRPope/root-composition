@@ -74,20 +74,20 @@ def steadyRise {start stop : Fraction} (rate more : Fraction) (in_order : start 
     exact ⟨show rate * y + more - (rate * x + more) ≤ rate * (y - x) by constructive_linarith,
       show rate * x + more - (rate * y + more) ≤ rate * (y - x) by constructive_linarith⟩
 
-/-- From time 1 to 3 at rate 2, starting high: 4 in all. -/
-def longRise : Curve (Fin 1) (1 : Fraction) 3 := steadyRise 2 7 (by decide) (by decide)
+/-- From time 2 to 4 at rate 2, starting high: 4 in all. -/
+def longRise : Curve (Fin 1) (2 : Fraction) 4 := steadyRise 2 7 (by decide) (by decide)
 
--- From time 4 to 5 at rate 4 it climbs 4 too, so each time t of the long rise is met at 4 + (t − 1)/2.
+-- From time 4 to 5 at rate 4 it climbs 4 too, so each time t of the long rise is met at 4 + (t − 2)/2.
 example : longRise.Follows (steadyRise (start := 4) (stop := 5) 4 1 (by decide) (by decide)) [0] := fun ε positive =>
-  ⟨fun t => 4 + 1 / 2 * (t - 1), by decide, fun s t h => show 4 + 1 / 2 * (s - 1) ≤ 4 + 1 / 2 * (t - 1) by constructive_linarith,
-    fun t h h' => ⟨show 4 ≤ 4 + 1 / 2 * (t - 1) by constructive_linarith, show 4 + 1 / 2 * (t - 1) ≤ 5 by constructive_linarith,
-      show (2 * t + 7 - (2 * 1 + 7) - (4 * (4 + 1 / 2 * (t - 1)) + 1 - (4 * 4 + 1))) *
-        (2 * t + 7 - (2 * 1 + 7) - (4 * (4 + 1 / 2 * (t - 1)) + 1 - (4 * 4 + 1))) + 0 ≤ ε by constructive_linarith⟩⟩
+  ⟨fun t => 4 + 1 / 2 * (t - 2), by decide, fun s t h => show 4 + 1 / 2 * (s - 2) ≤ 4 + 1 / 2 * (t - 2) by constructive_linarith,
+    fun t h h' => ⟨show 4 ≤ 4 + 1 / 2 * (t - 2) by constructive_linarith, show 4 + 1 / 2 * (t - 2) ≤ 5 by constructive_linarith,
+      show (2 * t + 7 - (2 * 2 + 7) - (4 * (4 + 1 / 2 * (t - 2)) + 1 - (4 * 4 + 1))) *
+        (2 * t + 7 - (2 * 2 + 7) - (4 * (4 + 1 / 2 * (t - 2)) + 1 - (4 * 4 + 1))) + 0 ≤ ε by constructive_linarith⟩⟩
 -- At rate 3 it climbs 3 at most, so at the end it is 1 short, whatever the times.
 example : ¬ longRise.Follows (steadyRise (start := 4) (stop := 5) 3 1 (by decide) (by decide)) [0] := fun follows => by
   obtain ⟨clock, _, _, near⟩ := follows (1 / 2) (by decide);
-  obtain ⟨_, last, close⟩ := near 3 (by decide) (by decide);
-  have close : (2 * 3 + 7 - (2 * 1 + 7) - (3 * clock 3 + 1 - (3 * 4 + 1))) *
-    (2 * 3 + 7 - (2 * 1 + 7) - (3 * clock 3 + 1 - (3 * 4 + 1))) + 0 ≤ 1 / 2 := close;
-  have := OrderedFieldFacts.mul_nonneg (show 0 ≤ 5 - clock 3 by constructive_linarith) (show 0 ≤ 5 - clock 3 by constructive_linarith);
+  obtain ⟨_, last, close⟩ := near 4 (by decide) (by decide);
+  have close : (2 * 4 + 7 - (2 * 2 + 7) - (3 * clock 4 + 1 - (3 * 4 + 1))) *
+    (2 * 4 + 7 - (2 * 2 + 7) - (3 * clock 4 + 1 - (3 * 4 + 1))) + 0 ≤ 1 / 2 := close;
+  have := OrderedFieldFacts.mul_nonneg (show 0 ≤ 5 - clock 4 by constructive_linarith) (show 0 ≤ 5 - clock 4 by constructive_linarith);
   constructive_linarith
