@@ -68,8 +68,8 @@ so don't write a second one here.
   1 + k·a is 0.
 - If order matters, test both orders.
 - Count with whole numbers, integers and the project's own fractions (`Moves.Fraction`): no real numbers, no choice.
-- For a number given by shrinking brackets, `SmallBrackets.lean` has a few that close in three steps, with the ends above 0,
-  below 0 and on both sides of it.
+- For a number given by shrinking brackets, `SmallBrackets.lean` has a few that are exact by the third step, with the ends above 0,
+  below 0, on both sides of it, and starting at 0.
 - No theorems about the mathematics in these files. A fact worth proving goes in the library, once.
 
 **For a tool,** use Python's own `unittest`. Build a small repo in a temporary folder, break one thing, run the real tool
