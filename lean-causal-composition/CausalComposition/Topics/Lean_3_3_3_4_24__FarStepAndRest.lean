@@ -9,7 +9,7 @@
   1. The one result. `trades_with_far_row_if_and_only_if_rest_and_shares`: far away, a step adds up some pages of a shared table, each with its weight, at least two of the weights not nought. A rule here trades places with it exactly when the rule is a rest plus fixed shares of what it reads, and (total weight − 1) · rest = 0. So the shares never depend on the far step, and the rest stays only where the weights total one.
   2. The readings half. A clock that coasts takes twice now and leaves off before: weights 2 and −1, total one (`tick_hides_order_if_and_only_if_pull_trades_with_coasting`). So its pull is a rest plus shares of the gaps (`pull_is_rest_and_gaps_when_order_hidden`, on every dial), and `checker_gap_when_order_hidden` is the line axiom 3c's floor reads. `step_hides_order_if_and_only_if_tick_of_rest_and_gaps`: on every dial, own zero, own motion and a hidden order are all it takes.
   3. The arrows half. Two far pages added have weights 1 and 1, total two, so nothing is left at rest (`order_hidden_if_and_only_if_shares`). `step_is_table_of_even_columns_when_order_hidden_and_squares_kept`: with squares kept as well, the step is a turn. `mirrors_hide_order`: the step of 3.3.3.4.20 is one of them.
-  4. The far adding needn't be put in. `shares_without_rest_when_order_hidden_from_far_mirror`: it is enough that the far strand takes the mirror inside its cell, the first half of the clocks' tick on arrows (3.3.3.4.20). The whole tick, with its growth divided out, has weights that total one, so by itself it would let a rest stay.
+  4. The far adding needn't be put in. `shares_without_rest_when_order_hidden_from_far_mirror`: it is enough that the far strand takes the mirror inside its cell, the first half of the clocks' tick on arrows (3.3.3.4.20). The whole tick, with its growth divided out, has weights that total one, so by itself it would let a rest stay. `step_is_table_of_even_columns_when_order_hidden_from_far_mirror_and_squares_kept`: with squares kept, a step beside a far mirror is a turn, with no adding put in.
   5. The two zeros. `keeps_own_zero_if_and_only_if_shares_total_zero`: moving every entry alike changes nothing exactly when the shares total nought, so only gaps are read.
 
   Known: weighted sums that a rule keeps force a straight line (Aczél 1966). See the page's Known vs new.
@@ -193,14 +193,10 @@ theorem order_hidden_if_and_only_if_shares [Entries ι] [DecidableEq ι] {ρ : T
     refine (trades_with_far_row_if_and_only_if_rest_and_shares (a := false) (b := true) (by decide) (by decide) (by decide) fun w => f w j).2 ⟨by rw [none, Int.mul_zero], fun w => ?_⟩
     simp only [none, Int.zero_add, Int.sub_zero]; exact line w j
 
-/-- **What the arrows half gives quantum theory: a step is a turn.** Plain words: if nobody can tell whether a step here or a far adding step came first, and the step keeps the sum of the squares up to one scale, then it is a table of fixed shares whose columns stand at right angles and are equally long. Shape: the unit arrows go to arrows as long as each other, square to each other. Formally: with M j i = f eᵢ j, f w j = Σᵢ M j i · wᵢ and Mᵀ·M = q·1. -/
-theorem step_is_table_of_even_columns_when_order_hidden_and_squares_kept [Entries ι] [DecidableEq ι] [Entries κ] {ρ : Type} {before : Step → Step → Prop} (here_not_before_there : ¬ before .here .there) (there_not_before_here : ¬ before .there .here) {r : Int → ρ} (reading_shows_size : ∀ x y, r x = r y → x * x = y * y)
-    {f : (ι → Int) → κ → Int} (hidden : OrderHidden before r f) {q : Int} (squares : ∀ w, (total fun j => f w j * f w j) = q * total fun i => w i * w i) :
-    let M : Tab κ ι := fun j i => f (unit i) j
-    (∀ w j, f w j = total fun i => M j i * w i) ∧ times (transpose M) M = scaled q still := by
-  intro M
-  have line := (order_hidden_if_and_only_if_shares here_not_before_there there_not_before_here reading_shows_size f).1 hidden
-  refine ⟨line, funext fun a => funext fun c => ?_⟩
+/-- A table of fixed shares that keeps the sum of the squares, up to one scale q, has columns that stand at right angles and are equally long: Mᵀ·M = q·1. Shape: the unit arrows go to arrows square to each other, all of one length. -/
+theorem transpose_times_eq_scaled_still_of_squares_kept [Entries ι] [DecidableEq ι] [Entries κ] {f : (ι → Int) → κ → Int} (line : ∀ w j, f w j = total fun i => f (unit i) j * w i) {q : Int} (squares : ∀ w, (total fun j => f w j * f w j) = q * total fun i => w i * w i) :
+    times (transpose fun (j : κ) (i : ι) => f (unit i) j) (fun j i => f (unit i) j) = scaled q still := by
+  refine funext fun a => funext fun c => ?_
   have adds (j : κ) : f (fun i => unit a i + unit c i) j = f (unit a) j + f (unit c) j := by
     rw [line, line (unit a), line (unit c), ← total_add]; exact total_congr fun i => by constructive_ring
   -- the square of a sum, summed: once over what the step writes and once over what it reads
@@ -214,6 +210,15 @@ theorem step_is_table_of_even_columns_when_order_hidden_and_squares_kept [Entrie
   show (total fun j => f (unit a) j * f (unit c) j) = q * unit c a
   rw [unit_comm c a]
   constructive_linarith
+
+/-- **What the arrows half gives quantum theory: a step is a turn.** Plain words: if nobody can tell whether a step here or a far adding step came first, and the step keeps the sum of the squares up to one scale, then it is a table of fixed shares whose columns stand at right angles and are equally long. Shape: the unit arrows go to arrows as long as each other, square to each other. Formally: with M j i = f eᵢ j, f w j = Σᵢ M j i · wᵢ and Mᵀ·M = q·1. -/
+theorem step_is_table_of_even_columns_when_order_hidden_and_squares_kept [Entries ι] [DecidableEq ι] [Entries κ] {ρ : Type} {before : Step → Step → Prop} (here_not_before_there : ¬ before .here .there) (there_not_before_here : ¬ before .there .here) {r : Int → ρ} (reading_shows_size : ∀ x y, r x = r y → x * x = y * y)
+    {f : (ι → Int) → κ → Int} (hidden : OrderHidden before r f) {q : Int} (squares : ∀ w, (total fun j => f w j * f w j) = q * total fun i => w i * w i) :
+    let M : Tab κ ι := fun j i => f (unit i) j
+    (∀ w j, f w j = total fun i => M j i * w i) ∧ times (transpose M) M = scaled q still := by
+  intro M
+  have line := (order_hidden_if_and_only_if_shares here_not_before_there there_not_before_here reading_shows_size f).1 hidden
+  exact ⟨line, transpose_times_eq_scaled_still_of_squares_kept line squares⟩
 
 /-- **The step of 3.3.3.4.20 hides its order.** Plain words: the step of a strand's arrow made by two mirrors, in any number of directions, can be taken before or after a far adding step, and no size shows which. -/
 theorem mirrors_hide_order {ρ : Type} (before : Step → Step → Prop) (r : Int → ρ) (c : Int) (s : Nat → Int) (o : Nat → Row C) (n : Nat) :
@@ -249,6 +254,16 @@ theorem shares_without_rest_when_order_hidden_from_far_mirror [Entries ι] [Deci
     exact (Int.mul_eq_zero.1 this).resolve_left (by decide)
   have := line w
   simpa only [none, Int.zero_add, Int.sub_zero] using this
+
+/-- **A step beside a far mirror is a turn, with no adding put in.** Plain words: a step on a strand's arrow keeps the sum of the squares up to one scale. Far away another strand takes one mirror, half a tick, and nobody can tell which came first. Then the step is a table of fixed shares whose columns stand at right angles and are equally long. Shape: the unit arrows go to arrows as long as each other, square to each other. Nothing here was told to add. Formally: with M j i = f eᵢ j and c, s ≠ 0, f w j = Σᵢ M j i · wᵢ and Mᵀ·M = q·1. -/
+theorem step_is_table_of_even_columns_when_order_hidden_from_far_mirror_and_squares_kept [Entries ι] [DecidableEq ι] [Entries κ] {c : Int} {s : Nat → Int} (stays : c ≠ 0) (passes : s 0 ≠ 0) {f : (ι → Int) → κ → Int}
+    (hidden : ∀ (T : TwoMirrors.Corner 1 → ι → Int) p j, f (mirror c s (stay ι) 1 T p) j = mirror c s (stay κ) 1 (fun q => f (T q)) p j) {q : Int} (squares : ∀ w, (total fun j => f w j * f w j) = q * total fun i => w i * w i) :
+    let M : Tab κ ι := fun j i => f (unit i) j
+    (∀ w j, f w j = total fun i => M j i * w i) ∧ times (transpose M) M = scaled q still := by
+  intro M
+  have line : ∀ w j, f w j = total fun i => f (unit i) j * w i := fun w j =>
+    shares_without_rest_when_order_hidden_from_far_mirror stays passes (f := fun w => f w j) (fun T p => (hidden T p j).trans (by obtain ⟨_ | _, _⟩ := p <;> rfl)) w
+  exact ⟨line, transpose_times_eq_scaled_still_of_squares_kept line squares⟩
 
 /-! ## 5. The two zeros -/
 

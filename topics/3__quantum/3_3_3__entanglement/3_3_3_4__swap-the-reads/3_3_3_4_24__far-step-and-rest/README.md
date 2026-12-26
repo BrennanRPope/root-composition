@@ -55,9 +55,11 @@ The build's [both-sides check](../../../../../docs/BOTH-SIDES.md) asks for one p
 | | Relativity | Quantum | Sides |
 |---|---|---|---|
 | **2.11 now** | how the gap between clocks moves, which axiom 3c's floor turns into a bound on their strength (`OwnZeroTick.checker_gap_of_pull`) | missing | 1 of 2 |
-| **The one result** | the same, from the hidden order (`checker_gap_when_order_hidden`) | a step that hides its order and keeps squares is a turn (`step_is_table_of_even_columns_when_order_hidden_and_squares_kept`) | 2 of 2 |
+| **The one result** | the same, from the hidden order (`checker_gap_when_order_hidden`) | a step that keeps squares is a turn, once its order is hidden from a far strand taking half a tick (`step_is_table_of_even_columns_when_order_hidden_from_far_mirror_and_squares_kept`) | 2 of 2 |
 | *Readings half alone* | yes | missing | 1 of 2 |
 | *Arrows half alone* | missing | yes | 1 of 2 |
+
+*Why the far mirror and not the far sum on the quantum side:* against a far step that adds, [3.3.3.4.5](../3_3_3_4_5__hidden-order-forces-adding/README.md) already gives the shares, and the one result would only be passing by. Against a mirror nothing adds, and the one result does the work.
 
 So two separate core results would each stand on one side only. That is why the proposal keeps one.
 
@@ -129,6 +131,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_24__FarStepAndRest.lean
 | `step_hides_order_if_and_only_if_tick_of_rest_and_gaps` | own zero, own motion and a hidden order are all it takes |
 | `order_hidden_if_and_only_if_shares` | the arrows half, weights 1 and 1 |
 | `shares_without_rest_when_order_hidden_from_far_mirror` | half a tick on the far strand, its inner mirror, is enough |
+| `step_is_table_of_even_columns_when_order_hidden_from_far_mirror_and_squares_kept` | with squares kept, the step here is then a turn |
 | `keeps_own_zero_if_and_only_if_shares_total_zero` | own zero is a separate matter: the shares total nought, so only gaps are read |
 | `mirrors_hide_order` | the step of 3.3.3.4.20 is one of the steps this is about |
 
