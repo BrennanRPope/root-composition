@@ -73,7 +73,7 @@ A history, not a list of every module. Notes on how each one was first compiled 
 | `Topics/Biology/Lean_8_2_4__Genetics` | biology/04-genetics/lean/Genetics.lean | 3 twins removed |
 | `Topics/Biology/Lean_8_2_5__Development` | biology/05-development/lean/Development.lean | 3 twins removed, 1 kept |
 | `Topics/Biology/Lean_8_2_6__Physiology` | biology/06-physiology/lean/Physiology.lean | 5 twins removed |
-| `Topics/Biology/Lean_8_2_7__NeuroScience` | biology/07-neuroscience/lean/NeuroScience.lean | 3 twins removed |
+| `Topics/Biology/Lean_8_2_7__NeuroScience` | biology/07-neuroscience/lean/NeuroScience.lean | 4 twins removed |
 | `Topics/Biology/Lean_8_2_8__Evolution` | biology/08-evolution/lean/Evolution.lean | 8 twins removed |
 | `Topics/Biology/Lean_8_2_9__Population` | biology/09-population/lean/Population.lean | 7 twins removed |
 | `Topics/Biology/Lean_8_2_10__Ecology` | biology/10-ecology/lean/Ecology.lean | 3 twins removed |

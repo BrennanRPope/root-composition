@@ -612,7 +612,7 @@ theorem order_keeping_changes_compose (q c k : Fraction) (hq : q * (c * c) = 1) 
   have h₁₂ := isFrame_chain q c hq h₁ h₂
   refine ⟨?_, ?_, ((isFrame_iff_slower_than_light q c hq _).mp h₁₂).2, ?_⟩
   · intro e f
-    rw [e₂, e₁, turns_chain]
+    rw [e₂, e₁, pmul_assoc]
   · apply einstein q w₁ w₂ hx₁ hx₂
     intro h0
     have hx : (pmul 0 q w₁ w₂).x = w₁.x * w₂.x * (1 + q * speed w₁ * speed w₂) := by

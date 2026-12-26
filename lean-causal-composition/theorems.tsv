@@ -98,7 +98,6 @@ CausalComposition.Topics.Biology.Lean_8_2_6__Physiology	Physiology.series_gain	p
 CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.T_mul	propext
 CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.clear_den	propext
 CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.clear_num	propext
-CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.div_mul_cancel'	
 CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.factor_A	propext
 CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.factor_B	propext
 CausalComposition.Topics.Biology.Lean_8_2_7__NeuroScience	NeuroScience.lens_dial	propext
@@ -1293,7 +1292,6 @@ CausalComposition.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turn_adds	propext, Qu
 CausalComposition.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turn_is_turnOf	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turn_scales	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turn_undone	propext, Quot.sound
-CausalComposition.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.turns_chain	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.undo_reverses	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.undo_speed	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_5__SpeedRuler	SpeedRuler.wall_absorbs	propext, Quot.sound

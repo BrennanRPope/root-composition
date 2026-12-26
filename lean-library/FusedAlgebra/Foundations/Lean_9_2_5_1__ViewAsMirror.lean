@@ -28,6 +28,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 
 namespace Moves.Borrowed
 
@@ -84,11 +85,8 @@ theorem view_as_reflected_keeps_mirror {n : Nat} (nrm : Fin n → K) (c : K) (p 
   funext i; unfold view_as_reflected
   rw [hp, show c - c = 0 by constructive_ring, Field.div_eq_mul_inv]; constructive_ring
 
-/-- Dividing by a nonzero number and multiplying back gives the number again. -/
-private theorem div_mul_cancel' {a b : K} (hb : b ≠ 0) : a / b * b = a := by
-  rw [Field.div_eq_mul_inv]
-  calc a * b⁻¹ * b = a * (b⁻¹ * b) := by constructive_ring
-    _ = a := by rw [Field.inv_mul_cancel hb]; constructive_ring
+-- `div_mul_cancel'` (dividing by a nonzero number and multiplying back gives the number again): same statement as
+-- `OrderedFieldFacts.div_mul_cancel`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- Mirroring twice gives back the point: the move is its own undo. -/
 theorem view_as_reflected_twice {n : Nat} (nrm : Fin n → K) (c : K) (hn : dotParts nrm nrm ≠ 0)
@@ -96,7 +94,7 @@ theorem view_as_reflected_twice {n : Nat} (nrm : Fin n → K) (c : K) (hn : dotP
   funext i
   unfold view_as_reflected
   generalize ht : 2 * (dotParts nrm p - c) / dotParts nrm nrm = t
-  have ht' : t * dotParts nrm nrm = 2 * (dotParts nrm p - c) := by rw [← ht]; exact div_mul_cancel' hn
+  have ht' : t * dotParts nrm nrm = 2 * (dotParts nrm p - c) := by rw [← ht]; exact OrderedFieldFacts.div_mul_cancel hn
   rw [dotParts_slide nrm p t]
   have hs : 2 * (dotParts nrm p - t * dotParts nrm nrm - c) = -t * dotParts nrm nrm := by
     rw [show 2 * (dotParts nrm p - t * dotParts nrm nrm - c)
