@@ -30,5 +30,12 @@ example (x y : CircleOp.TwoByTwoMatrix Int) (first : x.topLeft = y.topLeft) (sec
     (third : x.bottomLeft = y.bottomLeft) (fourth : x.bottomRight = y.bottomRight) : x = y :=
   OrderDial.M2.ext' first second third fourth
 
+-- So does one whose number system is itself the complex numbers, and a type's old name still names the type. Its parts are
+-- read by their full old names: `a.re` doesn't find them when `a` is given the old type name.
+set_option linter.deprecated false in
+example : PiCircle.gma = (CircleOp.circ : CircleOp.ComplexNumber Int → CircleOp.ComplexNumber Int → CircleOp.ComplexNumber Int) := rfl
+set_option linter.deprecated false in
+example (a : PiCircle.G) : a = (⟨PiCircle.G.re a, PiCircle.G.im a⟩ : CircleOp.ComplexNumber Int) := rfl
+
 -- The words `on` and `since` in those lines stay free to be names everywhere else.
 example (on since : Nat) (same : on = since) : since = on := same.symm
