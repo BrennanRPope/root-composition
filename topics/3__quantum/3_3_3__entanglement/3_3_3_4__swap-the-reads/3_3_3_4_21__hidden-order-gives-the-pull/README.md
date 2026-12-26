@@ -77,7 +77,7 @@ Q(2z − u) + Q(u) = 2·Q(z), for the pull Q as a function of the two gaps, in s
 
 **What it could become**
 - *2.11 resting on the hidden order instead of ensemble additivity.* For single values on the record nothing in the mathematics stands in the way now: the two are equivalent for the tick of every pull 2.11 speaks of. What it would take is the maintainer's word, since it changes what a core result rests on. No axiom page changes with this page. *Since Dec 26, 2026* a proposal for it, under review, is on [3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md).
-- *Clock readings that are averages.* Ensemble additivity speaks of averages over many runs; the table here holds single values. What it would take: a bridge from one to the other, or keeping the old reading for averages only. That is the next step.
+- *Clock readings that are averages.* Ensemble additivity speaks of averages over many runs; the table here holds single values. What it would take: a bridge from one to the other, or keeping the old reading for averages only. *The bridge is built* on [3.3.3.4.22](../3_3_3_4_22__hidden-order-and-averages/README.md) for a clock's tick, on one condition: the order has to be hidden on the averages themselves, taken over counts of steps. Hidden on single readings only, it leaves the averages free.
 - *More than one kind of step on a dial.* Here, as in 2.11, all values come from one step. What it would take: the same table on every value of a dial that has an undo.
 
 ## Set down before the proof

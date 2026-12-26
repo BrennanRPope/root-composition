@@ -1,0 +1,10 @@
+{
+ "G1 same pulls": true,
+ "G2 every pull by threes": true,
+ "H1 averages": true,
+ "I1 between steps": true,
+ "I2 spread": true,
+ "I3 average of the pulls": true,
+ "J1 larger clock": true,
+ "J2 odd or even": true
+}

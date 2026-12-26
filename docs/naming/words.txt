@@ -247,6 +247,7 @@ corner
 corners
 corrections
 cos
+cosine
 cost
 costs
 count
@@ -314,6 +315,7 @@ discriminate
 disjoint
 dispersion
 displacement
+distance
 distinct
 distribution
 divergence
@@ -1073,6 +1075,8 @@ signals
 signed
 signs
 sin
+sine
+sines
 single
 singlet
 singular
