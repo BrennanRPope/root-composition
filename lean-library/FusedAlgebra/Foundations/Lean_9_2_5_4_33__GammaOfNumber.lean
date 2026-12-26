@@ -263,7 +263,7 @@ theorem pieces_widen {a b A C : 𝕜} {P P' : 𝕜 → 𝕜 → 𝕜 → Prop} (
       pieces_widen hA hC hP rest p hL.2.2.2.2.2.2⟩
 
 /-- **The box-heights setting of yield equal area and sum of areas split at point** (the move is on page 9.2.5.4.19;
-    Brennan's move review, Dec 14, 2026: "Merge them"). Was: yield area over joined intervals equal sum of areas.
+    merged in the move review of Dec 14, 2026). Was: yield area over joined intervals equal sum of areas.
 
     Layman's: the area from a to c is the area from a to b plus the area from b to c. Lay the boxes of the two
     pieces side by side and they are boxes for the whole.
@@ -402,7 +402,7 @@ theorem rising_falling_area_nonneg {a b : 𝕜} (R : RisingFalling a b) : ofRat 
 
 /-- The area of a rising-times-falling height is at most its corner box, r · f · (b − a), read off the field
     `RisingFalling.height_at_most_corner` (was the move yield rising falling area at most corner box, dropped in
-    Brennan's move review, Dec 14, 2026: the corner height is now a field). Familiar name: bounding an integral by
+    the move review, Dec 14, 2026: the corner height is now a field). Familiar name: bounding an integral by
     its sup times the length. Mathlib: `intervalIntegral.integral_mono_on` with `intervalIntegral.integral_const`. -/
 theorem rising_falling_area_at_most_corner_box {a b : 𝕜} (R : RisingFalling a b) {r f : 𝕜}
     (hr : R.rising b ⟨R.le, OrderedFieldFacts.le_refl⟩ ≤ ofRat r) (hf : R.falling a ⟨OrderedFieldFacts.le_refl, R.le⟩ ≤ ofRat f) :

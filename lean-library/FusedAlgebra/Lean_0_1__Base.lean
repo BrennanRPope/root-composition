@@ -37,6 +37,7 @@ def circ (a b : R) : R := a + b + a * b
 
 @[inherit_doc] scoped infixl:65 " ◯ " => circ
 
+/-- What the operation is: a and b composed is a + b + a·b. -/
 theorem circ_def (a b : R) : circ a b = a + b + a * b := rfl
 
 /-- The lift: the circle operation is multiplication seen through x ↦ 1 + x. -/
@@ -50,6 +51,7 @@ theorem circ_add_one (a b : R) : circ a b + 1 = (a + 1) * (b + 1) := by
 theorem circ_comm (a b : R) : circ a b = circ b a := by
   unfold circ; constructive_ring
 
+/-- **Grouping doesn't matter**: composing a with b and then c is composing a with the composition of b and c. The slopes 1 + a multiply, and products can be grouped either way. -/
 theorem circ_assoc (a b c : R) :
     circ (circ a b) c = circ a (circ b c) := by
   unfold circ; constructive_ring
@@ -85,9 +87,11 @@ theorem circK_scale (k a b : R) : k * circK k a b = circ (k * a) (k * b) := by
 theorem circK_rescale (k k' s a b : R) (h : k' * s = k) : s * circK k a b = circK k' (s * a) (s * b) := by
   unfold circK; rw [← h]; constructive_ring
 
+/-- **Order doesn't matter** on any dial k: a composed with b is b composed with a. -/
 theorem circK_comm (k a b : R) : circK k a b = circK k b a := by
   unfold circK; constructive_ring
 
+/-- **Grouping doesn't matter** on any dial k: (a ∘ b) ∘ c = a ∘ (b ∘ c). -/
 theorem circK_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by
   unfold circK; constructive_ring
 
@@ -96,6 +100,7 @@ theorem circK_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k
 theorem circK_circK_circK_comm (k a b c d : R) :
     circK k (circK k a b) (circK k c d) = circK k (circK k a c) (circK k b d) := by
   rw [circK_assoc, ← circK_assoc k b, circK_comm k b c, circK_assoc k c, ← circK_assoc]
+/-- Composing with 0 on the right changes nothing, on any dial k: a ∘ 0 = a. -/
 theorem circK_zero (k a : R) : circK k a 0 = a := by
   unfold circK; constructive_ring
 

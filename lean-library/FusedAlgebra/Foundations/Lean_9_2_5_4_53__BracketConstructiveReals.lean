@@ -42,8 +42,7 @@ def bracketSetoid : Setoid (Bracket α) where
   iseqv := ⟨equal_refl, equal_symm, equal_trans⟩
 
 variable (α) in
-/-- **A constructive real** (name: Brennan, Dec 18, 2026, "Rename", once the page was free of choice; on Dec 17
-    he had said "maybe right now they're computable reals, but then our target, our goal is constructive reals").
+/-- **A constructive real** (named so on Dec 18, 2026, once the page was free of choice; before that, a computable real).
     The Lean name carries `Bracket` so it never reads as Alex Meiburg's `ComputableReal` package. Constructive here
     means every definition and proof about these numbers is free of `Classical.choice`, and a check proves it on every
     build (docs/CHOICE-FREE.md).

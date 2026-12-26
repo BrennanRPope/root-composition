@@ -169,7 +169,7 @@ theorem yield_number_curve_area_between_lower_and_upper_box_sums (c : NumberCurv
 
     Formal: for a number curve c and box heights B on [a, b] with B.height t ≈ value c t at every t,
     area c ≈ B.area. Known: the Riemann and Darboux integrals agree. Mathlib: `intervalIntegral`.
-    Was: yield equal area of number curve and box heights (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: yield equal area of number curve and box heights (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
 theorem yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights (c : NumberCurve a b) (hab : a ≤ b) (B : BoxHeights a b)
     (hH : ∀ t ht, B.height t ht ≈ c.value t ht) : c.area hab ≈ B.area :=

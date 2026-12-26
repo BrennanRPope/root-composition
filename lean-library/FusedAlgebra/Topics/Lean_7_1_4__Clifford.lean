@@ -187,6 +187,7 @@ theorem circ_dial_null (c : Int) :
 
 -- `sq_nonneg'` (Squares are nonnegative (core Int has no named lemma for this)): same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
 
+/-- An integer whose square is zero is zero. -/
 theorem sq_eq_zero' (x : Int) (h : x * x = 0) : x = 0 := by
   rcases Int.mul_eq_zero.mp h with h | h <;> exact h
 

@@ -163,6 +163,7 @@ theorem map_aggregate {k : R} {S : Type} {op' : S → S → S} {e' : S} (f : R �
 
 /-! ## 2. Regroup -/
 
+/-- Composing with 0 on the left changes nothing, on any dial k: 0 ∘ a = a. -/
 theorem Borrowed.zero_compose (k a : R) : circK k 0 a = a := (circK_comm k 0 a).trans (circK_zero k a)
 
 /-- **append**: the aggregate of two joined lists is the composition of their aggregates: cut a chain anywhere. The brackets half of

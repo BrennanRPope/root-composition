@@ -49,7 +49,7 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 
 /-! ## Powers on [−X, X] -/
 
--- `one_pow_rat`: same statement as `Moves.Limits.GammaTFormToInfinity.one_pow_rat`, kept there (one proof per fact, Dec 17, 2026).
+-- `one_pow_rat`: same statement as `OrderedFieldFacts.one_pow`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- tⁿ stays within Xⁿ of 0 on [−X, X]. -/
 theorem pow_within {X : 𝕜} : ∀ n : Nat, BoundedBy (fun t => t ^ n) (-X) X (X ^ n)
@@ -494,7 +494,7 @@ theorem leftSum_reciprocal_scale {a b c : 𝕜} (ha : 0 < a) (hab : a ≤ b) (hc
     Layman's: multiply both ends a and b by any c > 0 and the area under 1/x stays the same.
     Formal: for 0 < a ≤ b and c > 0, ∫_{ca}^{cb} dx/x ≈ ∫_a^b dx/x; the left sums are equal box for box.
     Familiar name: scale invariance of dx/x (the substitution x = c u). Mathlib: `integral_comp_mul_left`.
-    Was: yield equal area under reciprocal by scaling (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: yield equal area under reciprocal by scaling (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
 theorem yield_equal_area_under_reciprocal_by_scaling_both_ends {a b c : 𝕜} (ha : 0 < a) (hab : a ≤ b) (hc : 0 < c) :
     areaUnderReciprocal (c * a) (c * b) (yield_product_keeps_sign_above_zero .strict hc ha)

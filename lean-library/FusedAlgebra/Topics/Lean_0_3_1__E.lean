@@ -260,6 +260,7 @@ theorem rsum_mul (c : α) (f : Nat → α) (m : Nat) : rsum (fun k => c * f k) m
   rw [List.map_map, aggregate_zero_range_eq_rsum] at e
   exact (e.trans (aggregate_zero_range_eq_rsum _ m)).symm
 
+/-- A sum of m + 1 terms is its first term plus the sum of the m terms after it. -/
 theorem rsum_shift (f : Nat → α) : ∀ m, rsum f (m + 1) = f 0 + rsum (fun k => f (k + 1)) m := by
   intro m
   rw [← aggregate_zero_range_eq_rsum, List.range_succ_eq_map, List.map_cons, List.map_map, aggregate_cons, circK_weight_zero,

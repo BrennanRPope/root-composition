@@ -34,7 +34,7 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
     (∀ k, G k b' − G k a' = r (F k b − F k a)) → d.area ≈ r · c.area. Familiar name: change of variables in an
     integral, ∫ f(g(v)) g'(v) dv = ∫ f(u) du, when both antiderivatives are in hand; Mathlib has
     `intervalIntegral.integral_comp_mul_deriv`.
-    Was: yield area equal scaled area by matching rises (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: yield area equal scaled area by matching rises (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
 theorem yield_area_equal_scaled_area_by_scaled_antiderivative_rises {a b a' b' : α} (c : NumberCurve a b)
     (d : NumberCurve a' b') (hab : a ≤ b) (hab' : a' ≤ b') (r : α) (hr : 0 ≤ r) (F G : Nat → α → α)

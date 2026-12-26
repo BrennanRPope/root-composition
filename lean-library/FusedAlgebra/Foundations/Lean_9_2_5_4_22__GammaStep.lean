@@ -32,9 +32,11 @@ theorem le_of_points {x y : Bracket α} (h : ∀ n, ∃ p q, x.Holds n p ∧ y.H
   obtain ⟨p, q, hp, hq, hpq⟩ := h n
   have := hp.1; have := hq.2; constructive_linarith
 
+/-- Scaling a bracket by c ≥ 0 scales its lower end by c, at every step. -/
 theorem scale_lo {c : α} (hc : 0 ≤ c) (x : Bracket α) (n : Nat) : (scale c x).lo n = c * x.lo n := by
   unfold scale; simp only [dite_eq_left hc]; rfl
 
+/-- Scaling a bracket by c ≥ 0 scales its upper end by c, at every step. -/
 theorem scale_hi {c : α} (hc : 0 ≤ c) (x : Bracket α) (n : Nat) : (scale c x).hi n = c * x.hi n := by
   unfold scale; simp only [dite_eq_left hc]; rfl
 

@@ -587,6 +587,7 @@ decreasing_by all_goals (simp_wf <;> constructive_linarith)
 theorem div_eq' (a b c : Moves.Fraction) (hb : b ≠ 0) (h : a = c * b) : a / b = c := by
   exact OrderedFieldFacts.div_eq_of_eq_mul hb h
 
+/-- A nonzero factor cancels on the right: x·d = y·d gives x = y. -/
 theorem cancel' (x y d : Moves.Fraction) (hd : d ≠ 0) (h : x * d = y * d) : x = y := by
   have z : (x - y) * d = 0 := by constructive_arith
   rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero z with z | z

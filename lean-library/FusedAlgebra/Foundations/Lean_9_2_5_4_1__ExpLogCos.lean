@@ -216,6 +216,7 @@ theorem expTerm_of_product (c x : α) (k : Nat) : expTerm (c * x) k = expTerm c 
   rw [expTerm_eq_prodL, expTerm_eq_prodL, powers, ← Moves.prodL_map_mul]
   exact congrArg CircleOp.prodL (List.map_congr_left fun i _ => by constructive_ring)
 
+/-- Each term xᵏ/k! of the exponential series isn't negative when x isn't. -/
 theorem expTerm_nonneg {x : α} (hx : 0 ≤ x) : ∀ k, 0 ≤ expTerm x k := fun k => by
   rw [expTerm_eq_prodL]
   refine Moves.prodL_property (fun a : α => 0 ≤ a) (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) (fun _ _ => OrderedFieldFacts.mul_nonneg) _ fun y hy => ?_
@@ -342,6 +343,7 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 def logTerm (x : α) (k : Nat) : α := x ^ (k + 1) * ((k : α) + 1)⁻¹
 
 omit [OrderedFieldFacts.WholeNumbersUnbounded α] in
+/-- A power of a number between 0 and 1 is at most 1. -/
 theorem pow_le_one_of_le_one {x : α} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ n : Nat, x ^ n ≤ 1
   | 0 => by rw [OrderedFieldFacts.pow_zero]; exact OrderedFieldFacts.le_refl
   | n + 1 => by

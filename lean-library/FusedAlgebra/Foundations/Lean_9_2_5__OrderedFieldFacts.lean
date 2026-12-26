@@ -118,6 +118,7 @@ theorem one_pow : ∀ n : Nat, (1 : α) ^ n = 1
 theorem add_left_comm (a b c : α) : a + (b + c) = b + (a + c) := by
   rw [← Semiring.add_assoc, Semiring.add_comm a b, Semiring.add_assoc]
 
+/-- Powers add in the exponent: aᵐ⁺ⁿ = aᵐ·aⁿ. -/
 theorem pow_add (a : α) (m n : Nat) : a ^ (m + n) = a ^ m * a ^ n := by
   induction n with
   | zero => rw [Nat.add_zero, Semiring.pow_zero, Semiring.mul_one]
@@ -304,6 +305,7 @@ theorem lt_of_le_of_lt {a b c : α} (h1 : a ≤ b) (h2 : b < c) : a < c := by
   have ⟨h2a, h2b⟩ := (Std.LawfulOrderLT.lt_iff b c).mp h2
   exact (Std.LawfulOrderLT.lt_iff a c).mpr ⟨le_trans h1 h2a, fun h => h2b (le_trans h h1)⟩
 
+/-- Below, then at most, is below: a < b and b ≤ c give a < c. -/
 theorem lt_of_lt_of_le {a b c : α} (h1 : a < b) (h2 : b ≤ c) : a < c := by
   have ⟨h1a, h1b⟩ := (Std.LawfulOrderLT.lt_iff a b).mp h1
   exact (Std.LawfulOrderLT.lt_iff a c).mpr ⟨le_trans h1a h2, fun h => h1b (le_trans h2 h)⟩
@@ -473,6 +475,7 @@ theorem mul_le_mul_of_nonneg_left {a b c : α} (h : a ≤ b) (hc : 0 ≤ c) : c 
 theorem mul_le_mul_of_nonneg_right {a b c : α} (h : a ≤ b) (hc : 0 ≤ c) : a * c ≤ b * c := by
   rw [mul_comm a, mul_comm b]; exact mul_le_mul_of_nonneg_left h hc
 
+/-- A positive factor cancels from both sides of ≤: a·c ≤ b·c with c > 0 gives a ≤ b. -/
 theorem le_of_mul_le_mul_right {a b c : α} (h : a * c ≤ b * c) (hc : 0 < c) : a ≤ b :=
   le_of_lt_imp_false fun hba => by
     have := mul_lt_mul_of_pos_left hba hc
@@ -487,6 +490,7 @@ theorem pow_pos {a : α} {n : Nat} (ha : 0 < a) : 0 < a ^ n := by
   | zero => rw [pow_zero]; exact zero_lt_one
   | succ n ih => rw [pow_succ]; exact mul_pos ih ha
 
+/-- A power of a number that isn't negative isn't negative: 0 ≤ a gives 0 ≤ aⁿ. -/
 theorem pow_nonneg {a : α} {n : Nat} (ha : 0 ≤ a) : 0 ≤ a ^ n := by
   induction n with
   | zero => rw [pow_zero]; exact le_of_lt zero_lt_one
@@ -508,6 +512,7 @@ theorem div_def (a b : α) : a / b = a * b⁻¹ := Field.div_eq_mul_inv a b
 /-- Dividing by zero gives zero (the field's convention 0⁻¹ = 0). -/
 theorem div_zero (a : α) : a / 0 = 0 := by rw [div_def, Field.inv_zero, mul_zero]
 
+/-- Dividing by a nonzero number and multiplying back gives the number again: a / b · b = a. -/
 theorem div_mul_cancel {a b : α} (h : b ≠ 0) : a / b * b = a := by
   rw [div_def, mul_assoc, inv_mul_cancel b h, mul_one]
 
@@ -559,6 +564,7 @@ theorem mul_one_div_cancel {a : α} (h : a ≠ 0) : a * (1 / a) = 1 := by
 
 variable [DecidableEq α]
 
+/-- Undoing an inverse gives the number back: (a⁻¹)⁻¹ = a. -/
 theorem inv_inv (a : α) : a⁻¹⁻¹ = a :=
   if h : a = 0 then by rw [h, Field.inv_zero, Field.inv_zero]
   else eq_of_mul_eq_one (a := a⁻¹) (inv_mul_cancel _ (inv_ne_zero h)) (mul_inv_cancel a h)
@@ -637,6 +643,7 @@ theorem div_lt_of_lt_mul {a b c : α} (hc : 0 < c) (h : a < b * c) : a / c < b :
 theorem one_div_nonneg {a : α} (ha : 0 ≤ a) : 0 ≤ 1 / a := by
   rw [div_def, one_mul]; exact inv_nonneg_of_nonneg ha
 
+/-- One over a positive number is positive. -/
 theorem one_div_pos {a : α} (ha : 0 < a) : 0 < 1 / a := by
   rw [div_def, one_mul]; exact inv_pos_of_pos ha
 

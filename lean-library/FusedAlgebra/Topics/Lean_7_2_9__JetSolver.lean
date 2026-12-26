@@ -76,7 +76,7 @@ end Ring
 section Field
 variable {K : Type} [Field K]
 
-/-- The operation's inverse with dial k (Brennan's div-minus): −a/(1 + k·a). -/
+/-- The operation's inverse with dial k (the div-minus): −a/(1 + k·a). -/
 def lawInv (k a : K) : K := -a / (1 + k * a)
 
 /-- The operation's inverse undoes the operation, everywhere off the wall 1 + k·a = 0. -/
