@@ -129,6 +129,7 @@ private instance instDecidableReducedWord : (word : List (String × Bool)) → D
 #guard ¬ ReducedWord [first, firstBack]
 #guard ¬ ReducedWord [firstBack, first]
 #guard ¬ ReducedWord [first, second, secondBack]
+#guard ¬ ReducedWord [first, second, secondBack, first]
 
 -- The way back turns the order round and each step too.
 #guard reverseWord [first, second, thirdBack] = [third, secondBack, firstBack]

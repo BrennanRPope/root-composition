@@ -344,6 +344,7 @@ end Matrices
 
 #guard acRemove 2 [1, 2, 3, 2] = some [1, 3, 2]
 #guard acRemove 4 [1, 2, 3, 2] = none
+#guard acRemove 4 [2, 5, 4] = some [2, 5]
 #guard acRemove 2 [] = none
 #guard acSameBag [1, 2, 2] [2, 1, 2]
 #guard ¬ acSameBag [1, 2, 2] [1, 1, 2]
