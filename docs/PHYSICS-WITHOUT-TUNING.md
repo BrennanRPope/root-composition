@@ -289,7 +289,7 @@ no signalling for every collection with one mix, and axiom 6 moved to core resul
 four values, read in two far frames with the same mix, leaves {u, u, v, v} or {u + v, u − v, 0, 0}, so a local
 reading keeps the parallelogram rule, which with an empty slot reading nothing is all of rule 2
 (`OwnZeroTick.localReading_iff_readingNoSignal`). Miss kept: a constant reading passes every steering and still fails
-rule 2, so "an empty slot reads nothing" was left; the maintainer read it into locality (Dec 18: "Read it into 3a"; the far
+rule 2, so "an empty slot reads nothing" was left; the maintainer read it into locality (into 3a, Dec 18, 2026; the far
 cell's unlinked values are not an input, `unlinked_far_values_read_nothing`), so no signalling is no longer a separate
 assumption.
 

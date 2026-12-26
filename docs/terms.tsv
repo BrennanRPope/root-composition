@@ -49,7 +49,7 @@ theorem	The rung of a core claim proved in Lean.	claims.rung			0.1.0
 checked result	The rung of a core claim checked by a script, not proved.	claims.rung			0.1.0
 open	The rung of a core claim still open: a hypothesis, or one that uses an open claim.	claims.rung		open, the status mark O	0.1.0
 core result	A core claim on the main path from the axioms to what we observe, listed in docs/AXIOMS.md section 2; a core result proved in Lean is a core theorem.	claims.core_result			0.1.0
-axiom	A starting assumption, taken as true without proof. Listed only in docs/AXIOMS.md; the model reads them from there.	axioms	law (Dec 1, 2026: "I don't want to use the word law anymore")	axiom in Lean (an unproved declaration; CI forbids them)	0.1.0
+axiom	A starting assumption, taken as true without proof. Listed only in docs/AXIOMS.md; the model reads them from there.	axioms	law (not used for the theory since Dec 1, 2026)	axiom in Lean (an unproved declaration; CI forbids them)	0.1.0
 flagged	An axiom that is a reading or a patch, not yet derived.	axioms.flagged			0.1.0
 Lean theorem	A theorem or lemma in the Lean library, by its full name, with the axioms it rests on.	lean_theorems		lemma (a Lean keyword; same thing here)	0.1.0
 uses	How often something is used: for a move, call sites in Lean proofs and the real proofs that make them; for a Lean theorem, mentions of its short name in other Lean code; for a field, Lean files besides its own that name its structure. Worked out when the kit is built, never stored by hand.	moves.uses; lean_theorems.uses; fields.uses	use count		0.1.0

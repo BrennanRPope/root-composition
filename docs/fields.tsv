@@ -1,5 +1,5 @@
 field	structure	file	novelty	importance	importance-why	meaning
-Aff.slope	Aff	lean-library/FusedAlgebra/Foundations/Lean_0_7__SlopeIntercept.lean	known	0		A line's slope m in y = mx + b; for the element a on dial k it is the lift 1 + k·a. Was the move stretch (Dec 14, 2026: "Make it a field").
+Aff.slope	Aff	lean-library/FusedAlgebra/Foundations/Lean_0_7__SlopeIntercept.lean	known	0		A line's slope m in y = mx + b; for the element a on dial k it is the lift 1 + k·a. Was the move stretch (a field since Dec 14, 2026).
 Aff.b	Aff	lean-library/FusedAlgebra/Foundations/Lean_0_7__SlopeIntercept.lean	known	0		A line's intercept b in y = mx + b; for the element a it is a itself.
 Bracket.lo	Bracket	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4__Limits.lean	known	1		The lower ends of a run of fractions that pins a number, rising step by step.
 Bracket.hi	Bracket	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4__Limits.lean	known	1		The upper ends of the same run, falling step by step.
