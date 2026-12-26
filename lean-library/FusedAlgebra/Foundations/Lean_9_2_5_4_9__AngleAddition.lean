@@ -3,7 +3,7 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_9__angle-addition/
 
-  The order set on Dec 13, 2026, to prove that π/2 is where cos first reaches 0.
+  The order set on Dec 13, 2026, to prove that π, built as a number, is where cos turns: cos (π/2) = 0, cos π = −1.
   Step 1 of 4 toward cos (π/2) = 0: angle addition, then cos and sin of a number, then the link between Gregory's
   sum and the angle of 1 + ix, then Machin's product and doubling.
 

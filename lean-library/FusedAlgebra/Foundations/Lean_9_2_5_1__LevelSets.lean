@@ -32,7 +32,7 @@
 
   The way of slicing is the cover, a parameter: level sets of any key (`partition_into_level_sets`), overlapping patches
   (any list of tests), residues mod p (the key x mod p, as with elliptic curves mod p). Fields first (the fields rule, Dec
-  14, 2026): what a piece covers and what it holds are its two fields, read as `piece.patch` and `piece.localSection`;
+  13, 2026): what a piece covers and what it holds are its two fields, read as `piece.patch` and `piece.localSection`;
   restricting and gluing change shape, so they are moves. The act step is Lean's own `List.map` over the pieces (the
   move map was dropped as a copy, Dec 12, 2026), so it is not a new move. The whole chain cover → restrict → act →
   glue is split-apply-combine; it is not yet a shortcut, since no proof uses it (shortcuts name chains that recur). A

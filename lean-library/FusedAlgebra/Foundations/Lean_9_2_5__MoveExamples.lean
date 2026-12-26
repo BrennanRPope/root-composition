@@ -2,8 +2,9 @@
   FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples: every move, with one example in the expected syntax (tree 9.2.5)
   ===================================================================================================================
 
-  Each move comes with an example of how to use it, so that readers see the common syntax that is expected and the proof tree
-  works properly, and with a use count, how many times proofs have depended on it, that drives what `try_moves` recommends.
+  Since Dec 10, 2026, each move comes with an example of how to use it, so that readers see the common syntax that is expected
+  and the proof tree works properly, and with a use count, how many times proofs have depended on it, that drives what
+  `try_moves` recommends.
 
   This file is the register of moves. Each entry is a comment line
 
