@@ -10,7 +10,7 @@ namespace BothSides
 -- Pages 3.1 and 4.2 as files. `quantum` uses the piece straight away, `gravity` only through `step`, and `stranger` not at all.
 def library : SmallLibrary.Library := [
   ("Small.Lean_3_1__Piece", "theorem piece (a b : Nat) : a + b = b + a := Nat.add_comm a b\ntheorem quantum (a : Nat) : a + 1 = 1 + a := piece a 1\n"),
-  ("Small.Lean_4_2__Gravity", "import Small.Lean_3_1__Piece\ntheorem step (a : Nat) : a + 2 = 2 + a := piece a 2\ntheorem gravity : 5 + 2 = 2 + 5 := step 5\n-- it names the piece in a comment only\ntheorem stranger (a b : Nat) : a * b = b * a := Nat.mul_comm a b\n")]
+  ("Small.Lean_4_2__Gravity", "import Small.Lean_3_1__Piece\ntheorem step (a : Nat) : a + 2 = 2 + a := piece a 2\ntheorem gravity : 5 + 2 = 2 + 5 := step 5\n-- it names the piece in a comment only\ntheorem stranger (a b : Nat) : a * b = b * a := Nat.mul_comm a b\ntheorem idle (a b : Nat) : a * b = b * a := have _unused := piece a b; Nat.mul_comm a b\n")]
 
 def row (piece page quantum relativity : String) : String := "\t".intercalate [piece, page, quantum, "a job", relativity, "a job"]
 def files : List String := ["3.1\tgroup\tthe small quantum pages", "4.1+\tgroup\tthe small gravity pages", "3.1\tpiece\tholds the piece", "4.2\trelativity\tserves gravity"]
@@ -37,6 +37,21 @@ def expect (rows : List String) (files : List String := files) (known : List Str
 -- A piece on the list of known one-sided ones is reported and passes, but a named result still has to rest on it.
 #eval expect [row "piece" "3.1" "quantum" "-"] (known := ["piece"]) (passes := true) (says := ["1 shared pieces, 0 with", "MISS piece has no relativity side yet"])
 #eval expect [row "piece" "3.1" "stranger" "-"] (known := ["piece"]) (passes := false) (says := ["its quantum result stranger doesn't rest on it"])
+
+-- The limit of the check, kept in view: a step that is never used counts, so `idle` passes though it could do without the piece.
+#eval expect [row "piece" "3.1" "quantum" "idle"] (passes := true) (says := ["1 shared pieces, 1 with"])
+
+-- A piece on that list may have both sides open.
+#eval expect [row "piece" "3.1" "-" "-"] (known := ["piece"]) (passes := true) (says := ["no quantum side yet", "no relativity side yet"])
+
+-- A badly written table fails and says where.
+#eval expect [row "piece" "3.1" "quantum" "gravity", row "piece" "3.1" "quantum" "gravity"] (passes := false) (says := ["piece is listed twice"])
+#eval expect ["piece\t3.1\tquantum\ta job\tgravity"] (passes := false) (says := ["shared-pieces.tsv: a row needs six cells"])
+#eval expect ["piece\t3.1\tquantum\t\tgravity\ta job"] (passes := false) (says := ["say in plain words what its quantum side does"])
+#eval expect [row "piece" "3.1" "quantum" "gravity"] (files := files ++ ["5.1\tlink"]) (passes := false) (says := ["shared-pieces-files.tsv: a row needs three cells: [5.1, link]"])
+#eval expect [row "piece" "3.1" "quantum" "gravity"] (files := files ++ ["5.1\tlink\tjoins the two"]) (passes := false) (says := ["page 5.1 has no Lean file"])
+#eval expect [row "piece" "3.1" "quantum" "gravity"] (files := files.dropLast ++ ["4.2\tbridge\tjoins the two"]) (passes := false) (says := ["page 4.2 is a bridge, which is none of"])
+#eval expect [row "piece" "3.1" "quantum" "gravity"] (files := files.dropLast ++ ["4.2\trelativity\t"]) (passes := false) (says := ["say why page 4.2 is a relativity"])
 
 -- Once both sides are filled, it has to come off that list, and so does a piece nobody lists.
 #eval expect [row "piece" "3.1" "quantum" "gravity"] (known := ["piece"]) (passes := false) (says := ["take it off tools/one_sided_known.txt"])

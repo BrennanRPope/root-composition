@@ -432,8 +432,8 @@ def inGroup (group : String) (page : List Nat) : Bool :=
   tools/one_sided_known.txt. That list only shrinks: a piece whose two sides are filled has to come off.
 
   No piece is left out quietly. docs/shared-pieces-files.tsv names the page groups where shared pieces are made, and says for
-  every Lean file in them whether it holds a piece, serves one side by design or is a link between the two. A file it doesn't
-  mention fails the build. Whether a job is a real one is for the reviewer (docs/REVIEW.md). See docs/BOTH-SIDES.md.
+  every Lean file in them whether it holds a piece, serves one side by design or is a link, which takes something from each side and isn't offered as a piece.
+  A file it doesn't mention fails the build. Whether a job is a real one is for the reviewer (docs/REVIEW.md): a step that a proof never uses counts as resting on the piece. See docs/BOTH-SIDES.md.
   The theorems resting on each piece go to build/shared-pieces.tsv, which tools/both_sides_score.py reads.
 -/
 elab "#check_both_sides " roots:ident+ : command => do
@@ -471,6 +471,7 @@ elab "#check_both_sides " roots:ident+ : command => do
     unless pieces.contains piece.toName do wrong := wrong.push s!"{piece} is on tools/one_sided_known.txt and not in docs/shared-pieces.tsv"
   -- every Lean file in the page groups says what it is
   let files ← tableRows "../docs/shared-pieces-files.tsv"
+  for row in files do unless row.length == 3 do wrong := wrong.push s!"docs/shared-pieces-files.tsv: a row needs three cells: {row}"
   let groups := files.filterMap fun | [code, "group", _] => some code | _ => none
   let said := files.filterMap fun | [code, kind, why] => if kind == "group" then none else some (code, kind, why) | _ => none
   let mut pages : Array String := #[]
