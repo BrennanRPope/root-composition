@@ -16,7 +16,8 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_5_2_3__LeeYang
 
 namespace MolecularBiology
-open CircleOp LeeYang LeeYang.Mat2
+open CircleOp LeeYang
+open TwoByTwoMatrix (one mul trace determinant pow)
 
 set_option linter.unusedSectionVars false
 
@@ -31,52 +32,52 @@ theorem star_def (a b : R) : a ◯ b = a + b + a * b := rfl
 
 /-- Zimm–Bragg transfer matrix, states ordered (helix, coil): a helix after a helix weighs s,
     a helix after a coil weighs σ·s (nucleation), a coil weighs 1. -/
-def zb (σ s : R) : Mat2 R := ⟨s, 1, σ * s, 1⟩
+def zb (σ s : R) : TwoByTwoMatrix R := ⟨s, 1, σ * s, 1⟩
 
 /-- Relabel the two states (conjugate by the swap). -/
-def swap (x : Mat2 R) : Mat2 R := ⟨x.d, x.c, x.b, x.a⟩
+def swap (x : TwoByTwoMatrix R) : TwoByTwoMatrix R := ⟨x.bottomRight, x.bottomLeft, x.topRight, x.topLeft⟩
 
-theorem swap_mul (x y : Mat2 R) : swap (mul x y) = mul (swap x) (swap y) := by
-  apply Mat2.ext' <;> simp only [swap, mul] <;> grind
+theorem swap_mul (x y : TwoByTwoMatrix R) : swap (mul x y) = mul (swap x) (swap y) := by
+  apply TwoByTwoMatrix.ext <;> simp only [swap, mul] <;> grind
 
-theorem swap_one : swap (one : Mat2 R) = one := by
-  apply Mat2.ext' <;> simp only [swap, one]
+theorem swap_one : swap (one : TwoByTwoMatrix R) = one := by
+  apply TwoByTwoMatrix.ext <;> simp only [swap, one]
 
-theorem swap_pow (x : Mat2 R) (n : Nat) : swap (pow x n) = pow (swap x) n := by
+theorem swap_pow (x : TwoByTwoMatrix R) (n : Nat) : swap (pow x n) = pow (swap x) n := by
   induction n with
   | zero => simp only [pow]; exact swap_one
   | succ n ih => simp only [pow]; rw [swap_mul, ih]
 
-theorem tr_swap (x : Mat2 R) : tr (swap x) = tr x := by
-  simp only [tr, swap]; grind
+theorem trace_swap (x : TwoByTwoMatrix R) : trace (swap x) = trace x := by
+  simp only [trace, swap]; grind
 
 /-- Relabelling the states does not change any ring's partition function. -/
-theorem zb_ring_relabel (σ s : R) (n : Nat) : tr (pow (swap (zb σ s)) n) = tr (pow (zb σ s) n) := by
-  rw [← swap_pow, tr_swap]
+theorem zb_ring_relabel (σ s : R) (n : Nat) : trace (pow (swap (zb σ s)) n) = trace (pow (zb σ s) n) := by
+  rw [← swap_pow, trace_swap]
 
 /-- **Helix–coil = dial gas.** If k·σ = 1, the relabelled Zimm–Bragg matrix is the Lee–Yang
     ring matrix with dial k and fugacity σ·s. -/
 theorem zb_is_dial_gas (k σ s : R) (h : k * σ = 1) : swap (zb σ s) = ringT k (σ * s) := by
-  apply Mat2.ext' <;> simp only [swap, zb, ringT]
+  apply TwoByTwoMatrix.ext <;> simp only [swap, zb, ringT]
   have : k * (σ * s) = (k * σ) * s := by grind
   rw [this, h]; grind
 
 /-- So the helix–coil ring has the same partition function as the dial-gas ring. -/
 theorem zb_ring_eq_dial_ring (k σ s : R) (h : k * σ = 1) (n : Nat) :
-    tr (pow (zb σ s) n) = tr (pow (ringT k (σ * s)) n) := by
+    trace (pow (zb σ s) n) = trace (pow (ringT k (σ * s)) n) := by
   rw [← zb_ring_relabel, zb_is_dial_gas k σ s h]
 
-theorem zb_tr (σ s : R) : tr (zb σ s) = s + 1 := by simp only [zb, tr]
+theorem trace_zb (σ s : R) : trace (zb σ s) = s + 1 := by simp only [zb, trace]
 
-theorem zb_det (σ s : R) : det (zb σ s) = s * (1 - σ) := by simp only [zb, det]; grind
+theorem determinant_zb (σ s : R) : determinant (zb σ s) = s * (1 - σ) := by simp only [zb, determinant]; grind
 
 /-- **Wall theorem for helix–coil.** At s = −1 every odd ring vanishes, for every σ. -/
-theorem zb_odd_ring_wall (σ : R) (m : Nat) : tr (pow (zb σ (-1)) (2 * m + 1)) = 0 :=
-  tr_odd_pow_zero _ (by rw [zb_tr]; grind) m
+theorem zb_odd_ring_wall (σ : R) (m : Nat) : trace (pow (zb σ (-1)) (2 * m + 1)) = 0 :=
+  tr_odd_pow_zero _ (by rw [trace_zb]; grind) m
 
 /-- σ = 1 (no nucleation penalty): the matrix has determinant 0, so the chain is a free
     gas whose ring partition function is (1 + s)ⁿ. -/
-theorem zb_free (s : R) : det (zb 1 s) = 0 := by rw [zb_det]; grind
+theorem zb_free (s : R) : determinant (zb 1 s) = 0 := by rw [determinant_zb]; grind
 
 /-! ## 2. Two binding sites: cooperativity is the dial -/
 

@@ -23,6 +23,7 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_2__ComplexAnalysis.lean; merged unchanged; no exact twins.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
@@ -194,39 +195,25 @@ theorem eis_roots_total : Eis.ma (Eis.ma (Eis.zero : Eis R) ⟨-1, 1⟩) ⟨-2, 
 theorem fixed_points_are_walls (p q a b : R) :
     (a + b + p * a * b) - b * (1 - q * a * b) = a * (1 + p * b + q * b * b) := by constructive_ring
 
-/-- A Möbius map in projective form [[α, β], [γ, δ]]. -/
-structure Mob (R : Type) where
-  α : R
-  β : R
-  γ : R
-  δ : R
-
-omit [Lean.Grind.CommRing R] in
-theorem Mob.ext' {x y : Mob R} (h1 : x.α = y.α) (h2 : x.β = y.β) (h3 : x.γ = y.γ)
-    (h4 : x.δ = y.δ) : x = y := by
-  cases x; cases y; dsimp only at h1 h2 h3 h4; subst h1; subst h2; subst h3; subst h4; rfl
-
-def Mob.comp (x y : Mob R) : Mob R :=
-  ⟨x.α * y.α + x.β * y.γ, x.α * y.β + x.β * y.δ, x.γ * y.α + x.δ * y.γ, x.γ * y.β + x.δ * y.δ⟩
-
-/-- Translation by the point N/D of the operation (p, q): b ↦ F(N/D, b). -/
-def trans (p q N D : R) : Mob R := ⟨D + p * N, N, -(q * N), D⟩
+/-- Translation by the point N/D of the operation (p, q): b ↦ F(N/D, b). A Möbius map b ↦ (α·b + β)/(γ·b + δ) in
+projective form is the matrix [[α, β], [γ, δ]], and doing one after another is the matrix product. -/
+def trans (p q N D : R) : TwoByTwoMatrix R := ⟨D + p * N, N, -(q * N), D⟩
 
 /-- Translations compose by the operation itself: T(a)∘T(b) = T(a + b + p·ab over 1 − q·ab). -/
 theorem trans_compose (p q a b : R) :
-    Mob.comp (trans p q a 1) (trans p q b 1) = trans p q (a + b + p * a * b) (1 - q * a * b) := by
-  apply Mob.ext' <;> simp only [Mob.comp, trans] <;> constructive_ring
+    TwoByTwoMatrix.mul (trans p q a 1) (trans p q b 1) = trans p q (a + b + p * a * b) (1 - q * a * b) := by
+  apply TwoByTwoMatrix.ext <;> simp only [TwoByTwoMatrix.mul, trans] <;> constructive_ring
 
 /-- det T(a) is the wall polynomial: the translation degenerates exactly at a wall. -/
 theorem trans_det (p q a : R) :
-    (trans p q a 1).α * (trans p q a 1).δ - (trans p q a 1).β * (trans p q a 1).γ
+    (trans p q a 1).topLeft * (trans p q a 1).bottomRight - (trans p q a 1).topRight * (trans p q a 1).bottomLeft
       = 1 + p * a + q * a * a := by
   simp only [trans]; constructive_ring
 
 /-- tr² − 4·det = N²(p² − 4q): the discriminant alone sets every translation's type. -/
 theorem trans_type (p q N D : R) :
-    ((trans p q N D).α + (trans p q N D).δ) * ((trans p q N D).α + (trans p q N D).δ)
-      - 4 * ((trans p q N D).α * (trans p q N D).δ - (trans p q N D).β * (trans p q N D).γ)
+    ((trans p q N D).topLeft + (trans p q N D).bottomRight) * ((trans p q N D).topLeft + (trans p q N D).bottomRight)
+      - 4 * ((trans p q N D).topLeft * (trans p q N D).bottomRight - (trans p q N D).topRight * (trans p q N D).bottomLeft)
       = N * N * (p * p - 4 * q) := by
   simp only [trans]; constructive_ring
 

@@ -65,6 +65,11 @@ def mul (x y : TwoByTwoMatrix R) : TwoByTwoMatrix R :=
 def smul (c : R) (x : TwoByTwoMatrix R) : TwoByTwoMatrix R :=
   ⟨c * x.topLeft, c * x.topRight, c * x.bottomLeft, c * x.bottomRight⟩
 
+/-- The n-th power x·x·…·x, with the identity for n = 0: do x, n times. -/
+def pow (x : TwoByTwoMatrix R) : Nat → TwoByTwoMatrix R
+  | 0 => one
+  | n + 1 => mul x (pow x n)
+
 /-- The transpose: rows become columns. -/
 def transpose (x : TwoByTwoMatrix R) : TwoByTwoMatrix R := ⟨x.topLeft, x.bottomLeft, x.topRight, x.bottomRight⟩
 

@@ -34,6 +34,10 @@ def secondMatrix : TwoByTwoMatrix Int := ⟨0, 1, 5, -2⟩
 #guard (TwoByTwoMatrix.scalar 3).mul firstMatrix = ⟨3, 6, 9, 12⟩
 #guard (TwoByTwoMatrix.diagonal 2 5).mul firstMatrix = ⟨2, 4, 15, 20⟩
 
+-- Powers: the identity, the matrix, its square [[7, 10], [15, 22]]; a shear done three times shears three times as far.
+#guard [0, 1, 2].map firstMatrix.pow = [.one, firstMatrix, ⟨7, 10, 15, 22⟩]
+#guard (⟨1, 2, 0, 1⟩ : TwoByTwoMatrix Int).pow 3 = ⟨1, 6, 0, 1⟩
+
 -- The transpose swaps the two off the diagonal; the trace is 1 + 4 and the determinant 1·4 − 2·3.
 #guard firstMatrix.transpose = ⟨1, 3, 2, 4⟩
 #guard firstMatrix.trace = 5
