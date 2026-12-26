@@ -626,11 +626,11 @@ theorem far_piece_le (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {K : Nat} 
       _ = expTerm u (K + 2) * (fact (K + 2) : 𝕜) * (fact (K + 2) : 𝕜)⁻¹ := by constructive_ring
       _ = _ := by rw [this]
   rw [hE, OrderedFieldFacts.pow_succ]
-  have hP := pow_pos_of_pos hu0 K
+  have hP := OrderedFieldFacts.pow_pos (n := K) hu0
   have hQ := pow_le_pow_of_le (show (0:𝕜) ≤ u + 1 by constructive_linarith)
     (show u + 1 ≤ 2 * u by constructive_linarith) K
   rw [two_mul_pow] at hQ
-  exact far_numeric hu (pow_pos_of_pos (by constructive_linarith) K) hP hF hQ
+  exact far_numeric hu (OrderedFieldFacts.pow_pos (by constructive_linarith)) hP hF hQ
 
 end Far
 
@@ -833,7 +833,7 @@ theorem nearConst_nonneg {σ : 𝕜} (hσ0 : 0 < σ) : 0 ≤ nearConst σ := by
 
 theorem farConst_nonneg (K : Nat) : (0 : 𝕜) ≤ farConst K := by
   have hF : (0:𝕜) < (fact (K + 2) : 𝕜) := OrderedFieldFacts.natCast_pos.mpr (fact_pos (K + 2))
-  exact yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (pow_pos_of_pos (by constructive_linarith) _))
+  exact yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.pow_pos (by constructive_linarith)))
     (OrderedFieldFacts.le_of_lt hF)
 
 

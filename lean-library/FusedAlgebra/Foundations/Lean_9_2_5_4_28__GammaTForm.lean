@@ -101,8 +101,8 @@ theorem pow_succ_sub_between {u v : K} (hv : 0 ≤ v) (h : v ≤ u) : ∀ Q : Na
 
 -- `lt_le_trans`: same statement as `OrderedFieldFacts.lt_of_lt_of_le`, kept there (one proof per fact, Dec 25, 2026).
 
-theorem pow_pos_of_pos {u : K} (hu : 0 < u) (Q : Nat) : 0 < u ^ Q :=
-  yield_product_keeps_sign_above_zero_power .strict hu
+-- `pow_pos_of_pos` (0 < u gives 0 < u^Q): same statement as `OrderedFieldFacts.pow_pos`, kept there (one proof per
+-- fact, Dec 26, 2026).
 
 /-- A bigger factor, a bigger scaled number (for numbers at or above 0). -/
 theorem scale_le_scale_of_factor {c c' : K} (hc : 0 ≤ c) (h : c ≤ c') {x : Bracket K} (hx : ofRat (0 : K) ≤ x) :
@@ -126,15 +126,15 @@ def uSide : RisingFalling α β where
   rising_nonneg u hu := fun _ => (Moves.Limits.Gamma.pow_between (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hu.1))
     (OrderedFieldFacts.le_refl) (n + Q)).1
   falling_nonneg u hu := zero_le_scale
-    (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos (pow_pos_of_pos (OrderedFieldFacts.lt_of_lt_of_le hα hu.1) Q)))
+    (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos (OrderedFieldFacts.pow_pos (n := Q) (OrderedFieldFacts.lt_of_lt_of_le hα hu.1))))
     (exp_neg_between_zero_and_two_over _ (Moves.Limits.Gamma.pow_between
       (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hu.1)) (OrderedFieldFacts.le_refl) (Q + 1)).1).1
   rises x y hx hy hxy := fun _ => pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hx.1)) hxy (n + Q)
   falls x y hx hy hxy := by
     have x0 : 0 < x := OrderedFieldFacts.lt_of_lt_of_le hα hx.1
     have y0 : 0 < y := OrderedFieldFacts.lt_of_lt_of_le x0 hxy
-    have px := pow_pos_of_pos x0 Q
-    have py := pow_pos_of_pos y0 Q
+    have px := OrderedFieldFacts.pow_pos (n := Q) x0
+    have py := OrderedFieldFacts.pow_pos (n := Q) y0
     have pxy := pow_le_pow_of_le (OrderedFieldFacts.le_of_lt x0) hxy Q
     have qx := (Moves.Limits.Gamma.pow_between (OrderedFieldFacts.le_of_lt x0) (OrderedFieldFacts.le_refl) (Q + 1)).1
     have qxy := pow_le_pow_of_le (OrderedFieldFacts.le_of_lt x0) hxy (Q + 1)
@@ -150,7 +150,7 @@ theorem uSide_height (u : K) (hu : α ≤ u ∧ u ≤ β) :
   have e2 := Moves.Limits.GammaStep.scale_scale (u ^ (n + Q)) ((u ^ Q)⁻¹) (exp (-(u ^ (Q + 1))))
   have e3 : u ^ (n + Q) * (u ^ Q)⁻¹ = u ^ n := by
     rw [OrderedFieldFacts.pow_add, OrderedFieldFacts.mul_assoc,
-      OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (pow_pos_of_pos u0 Q)), OrderedFieldFacts.mul_one]
+      OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (OrderedFieldFacts.pow_pos (n := Q) u0)), OrderedFieldFacts.mul_one]
   rw [e3] at e2
   exact equal_trans e1 e2
 
@@ -172,7 +172,7 @@ end USide
 /-! ## The t-side: t^(n/q) times t^(−Q/q) e^(−t) on [α^q, β^q] -/
 
 theorem tPos {α β : K} (hα : 0 < α) (Q : Nat) {t : K} (ht : α ^ (Q + 1) ≤ t ∧ t ≤ β ^ (Q + 1)) : 0 < t :=
-  OrderedFieldFacts.lt_of_lt_of_le (pow_pos_of_pos hα (Q + 1)) ht.1
+  OrderedFieldFacts.lt_of_lt_of_le (OrderedFieldFacts.pow_pos (n := Q + 1) hα) ht.1
 
 section TSide
 
@@ -361,13 +361,13 @@ def powerPullback : RisingFalling α β where
   le := hαβ
   rising u hu := scale (u ^ Q) (T.rising (u ^ (Q + 1)) (pow_in Q hα hu))
   falling u hu := T.falling (u ^ (Q + 1)) (pow_in Q hα hu)
-  rising_nonneg u hu := zero_le_scale (Moves.Limits.Gamma.X_pow_nonneg (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hu.1)) Q) (T.rising_nonneg _ _)
+  rising_nonneg u hu := zero_le_scale (OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hu.1))) (T.rising_nonneg _ _)
   falling_nonneg _ _ := T.falling_nonneg _ _
   rises x y hx hy hxy := by
     have x0 : 0 ≤ x := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hx.1)
     have y0 : 0 ≤ y := OrderedFieldFacts.le_trans x0 hxy
-    exact le_trans (scale_le_scale_of_factor (Moves.Limits.Gamma.X_pow_nonneg x0 Q) (pow_le_pow_of_le x0 hxy Q) (T.rising_nonneg _ _))
-      (scale_le_scale_of_nonneg (Moves.Limits.Gamma.X_pow_nonneg y0 Q) (T.rises _ _ _ _ (pow_le_pow_of_le x0 hxy (Q + 1))))
+    exact le_trans (scale_le_scale_of_factor (OrderedFieldFacts.pow_nonneg x0) (pow_le_pow_of_le x0 hxy Q) (T.rising_nonneg _ _))
+      (scale_le_scale_of_nonneg (OrderedFieldFacts.pow_nonneg y0) (T.rises _ _ _ _ (pow_le_pow_of_le x0 hxy (Q + 1))))
   falls x y hx hy hxy := T.falls _ _ _ _ (pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hx.1)) hxy (Q + 1))
 
 /-- q times a floor grid sum of the pulled-back curve is under the t-area. -/
@@ -399,8 +399,8 @@ theorem scaled_pullback_floor_le_area (N m : Nat) :
   unfold RisingFalling.floor
   rw [loAt_of hx, loAt_of hy, loAt_of (pow_in Q hα hx), loAt_of (pow_in Q hα hy)]
   show ((Q : K) + 1) * (max ((scale _ _).lo m) 0 * _ * _) ≤ _
-  rw [Moves.Limits.GammaStep.scale_lo (Moves.Limits.Gamma.X_pow_nonneg x0 Q)]
-  exact floor_piece Q (Moves.Limits.Gamma.X_pow_nonneg x0 Q) hpow
+  rw [Moves.Limits.GammaStep.scale_lo (OrderedFieldFacts.pow_nonneg x0)]
+  exact floor_piece Q (OrderedFieldFacts.pow_nonneg x0) hpow
 
 /-- The t-area is under q times any ceiling grid sum of the pulled-back curve. -/
 theorem area_le_scaled_pullback_ceiling (N m : Nat) :
@@ -434,7 +434,7 @@ theorem area_le_scaled_pullback_ceiling (N m : Nat) :
   unfold RisingFalling.ceiling
   rw [hiAt_of hx, hiAt_of hy, hiAt_of (pow_in Q hα hx), hiAt_of (pow_in Q hα hy)]
   show _ ≤ ((Q : K) + 1) * ((scale _ _).hi m * _ * _)
-  rw [Moves.Limits.GammaStep.scale_hi (Moves.Limits.Gamma.X_pow_nonneg y0 Q)]
+  rw [Moves.Limits.GammaStep.scale_hi (OrderedFieldFacts.pow_nonneg y0)]
   exact ceiling_piece Q r0 f0 hpow
 
 /-- **The rising-falling, power-map setting of yield equal area by substitution** (the move is on page 9.2.5.4.36;
@@ -484,7 +484,7 @@ theorem pullback_tSide_height (u : K) (hu : α ≤ u ∧ u ≤ β) :
   have h1 : scale (u ^ Q) (ofRat (u ^ n)) ≈ ofRat (u ^ (n + Q)) := by
     have := equal_trans (equal_symm (mul_ofRat_equal_scale (u ^ Q) (ofRat (u ^ n)))) (mul_ofRat (u ^ Q) (u ^ n))
     rwa [e] at this
-  exact mul_congr (equal_trans (scale_congr_of_nonneg (Moves.Limits.Gamma.X_pow_nonneg u0 Q) (tSide_rising_at_power n Q hα hαβ hu)) h1)
+  exact mul_congr (equal_trans (scale_congr_of_nonneg (OrderedFieldFacts.pow_nonneg u0) (tSide_rising_at_power n Q hα hαβ hu)) h1)
     (tSide_falling_at_power n Q hα hαβ hu)
 
 /-- **Setting of `yield_equal_area_by_substitution_of_rising_falling_power_map` for Γ's height**: the area under t^(s−1)·e^(−t),

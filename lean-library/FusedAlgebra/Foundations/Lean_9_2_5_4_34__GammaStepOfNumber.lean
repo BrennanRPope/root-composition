@@ -949,7 +949,7 @@ theorem outer_corner_le (S : Bracket 𝕜) {K : Nat} (hK : S ≤ ofRat (K : 𝕜
     rw [OrderedFieldFacts.pow_succ] at this
     have hFi := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hF)
     rw [← this, OrderedFieldFacts.mul_assoc, hFi, OrderedFieldFacts.mul_one]
-  have hP := pow_pos_of_pos hb K
+  have hP := OrderedFieldFacts.pow_pos (n := K) hb
   have e : (overNext j : 𝕜) = (outerEnd j)⁻¹ := rfl
   rw [hE, e]
   have : outerEnd j ^ K * (outerEnd j ^ K * outerEnd j * (fact (K + 1) : 𝕜)⁻¹)⁻¹ =

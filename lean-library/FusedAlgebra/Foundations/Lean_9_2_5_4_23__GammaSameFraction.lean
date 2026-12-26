@@ -166,9 +166,9 @@ theorem pow_of_scaled_exponent (Y : α) (Q K : Nat) :
     u^(p−1) e^(−u^q) out to Y^k (p = n + 1, q = Q + 1). -/
 theorem area_at_scaled_fraction (n Q K : Nat) (Y : α) (hY : 0 ≤ Y) :
     (fracCurve ((K + 1) * n + K) ((K + 1) * Q + K) Y hY).area hY ≈
-      scale ((K : α) + 1)⁻¹ ((fracCurve n Q (Y ^ (K + 1)) (X_pow_nonneg hY (K + 1))).area
-        (X_pow_nonneg hY (K + 1))) := by
-  have hZ := X_pow_nonneg hY (K + 1)
+      scale ((K : α) + 1)⁻¹ ((fracCurve n Q (Y ^ (K + 1)) (OrderedFieldFacts.pow_nonneg hY)).area
+        (OrderedFieldFacts.pow_nonneg hY)) := by
+  have hZ := OrderedFieldFacts.pow_nonneg (n := K + 1) hY
   have hk : (0 : α) < (K : α) + 1 := by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := K); constructive_linarith
   refine yield_area_equal_scaled_area_by_scaled_antiderivative_rises _ _ hZ hY _ (inv_nonneg_of_pos hk)
     (fun k => seriesPrim n Q (expStart ((Y ^ (K + 1)) ^ (Q + 1)) + k))

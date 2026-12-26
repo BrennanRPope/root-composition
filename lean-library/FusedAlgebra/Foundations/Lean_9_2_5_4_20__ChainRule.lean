@@ -151,13 +151,13 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 
 /-- **e^(−u^q) on [0, X]** for q = Q + 1, as a number curve: e^(−t) on [0, X^q] read along u ↦ u^q. -/
 def expNegPowCurve (Q : Nat) (X : α) (hX : 0 ≤ X) : NumberCurve 0 X :=
-  (expNegCurve (X ^ (Q + 1)) (X_pow_nonneg hX (Q + 1))).along (fun u => u ^ (Q + 1))
+  (expNegCurve (X ^ (Q + 1)) (OrderedFieldFacts.pow_nonneg hX)).along (fun u => u ^ (Q + 1))
     (powSlope_nonneg hX (Q + 1)) (slope_pow (Q + 1)) (pow_rises X (Q + 1)) (pow_mapsInto (Q + 1))
 
 /-- Its heights are e^(−u^q). -/
 theorem expNegPowCurve_value_equal_exp (Q : Nat) (X : α) (hX : 0 ≤ X) (u : α) (hu : 0 ≤ u ∧ u ≤ X) :
     (expNegPowCurve Q X hX).value u hu ≈ exp (-(u ^ (Q + 1))) :=
-  expNegCurve_value_equal_exp (X ^ (Q + 1)) (X_pow_nonneg hX (Q + 1)) (u ^ (Q + 1)) (pow_mapsInto (Q + 1) u hu.1 hu.2)
+  expNegCurve_value_equal_exp (X ^ (Q + 1)) (OrderedFieldFacts.pow_nonneg hX) (u ^ (Q + 1)) (pow_mapsInto (Q + 1) u hu.1 hu.2)
 
 /-- The constant curve c has slope 0. -/
 theorem slope_const (c a b : α) : SlopeBound (fun _ => c) a b 0 := fun _ _ _ _ _ => by
@@ -192,16 +192,16 @@ def substCheckCurve (Q : Nat) (X : α) (hX : 0 ≤ X) : NumberCurve 0 X :=
     (((Q : α) + 1) * powSlope X Q + X ^ Q * 0) (((Q : α) + 1) * X ^ Q) (negSumBound (X ^ (Q + 1)))
     (powRate_slope_nonneg Q hX)
     (by have hq : (0 : α) ≤ (Q : α) + 1 := by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := Q); constructive_linarith
-        exact yield_product_keeps_sign_above_zero .weak hq (X_pow_nonneg hX Q))
-    (negSumBound_nonneg (X_pow_nonneg hX (Q + 1))) (slope_powRate Q) (powRate_boundedBy Q hX)
-    (fun k u hu huX => expSum_neg_boundedBy (X_pow_nonneg hX (Q + 1)) _ (u ^ (Q + 1))
+        exact yield_product_keeps_sign_above_zero .weak hq (OrderedFieldFacts.pow_nonneg hX))
+    (negSumBound_nonneg (OrderedFieldFacts.pow_nonneg hX)) (slope_powRate Q) (powRate_boundedBy Q hX)
+    (fun k u hu huX => expSum_neg_boundedBy (OrderedFieldFacts.pow_nonneg hX) _ (u ^ (Q + 1))
       (pow_between hu huX (Q + 1)).1 (pow_between hu huX (Q + 1)).2)
 
 /-- The antiderivative of curve k, by the chain rule: −(partial sum of e^(−t)) at t = u^q. -/
 theorem substCheck_close (Q : Nat) (X : α) (hX : 0 ≤ X) (k : Nat) :
     CloseAntiderivative (fun u => expNegAntiderivative (X ^ (Q + 1)) k (u ^ (Q + 1)))
       ((substCheckCurve Q X hX).approx k) 0 X := by
-  have hXq := X_pow_nonneg hX (Q + 1)
+  have hXq := OrderedFieldFacts.pow_nonneg (n := Q + 1) hX
   have hF : CloseAntiderivative (expNegAntiderivative (X ^ (Q + 1)) k)
       ((expNegCurve (X ^ (Q + 1)) hXq).approx k) 0 (X ^ (Q + 1)) := expNegAntiderivative_close _ hXq k
   have h := yield_close_antiderivative_along_rising_curve hF (close_pow hX Q) (pow_rises X (Q + 1))

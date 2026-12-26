@@ -342,11 +342,9 @@ CircleOp.EnergyShift.E_comm_H name+variables
 CircleOp.EnergyShift.E_sq_zero name+variables
 CircleOp.EnergyShift.J_comm_H name+variables
 CircleOp.EnergyShift.J_comm_anticomm name+variables
-CircleOp.EnergyShift.add_comm' name
 CircleOp.EnergyShift.coeffs_of_shifts name+variables
 CircleOp.EnergyShift.comm_sq variables
 CircleOp.EnergyShift.dbl_sub name+variables
-CircleOp.EnergyShift.eq_neg_of_add variables
 CircleOp.EnergyShift.eq_of_sub variables
 CircleOp.EnergyShift.lin_a name+variables
 CircleOp.EnergyShift.lin_x name+variables
@@ -1060,7 +1058,6 @@ LeaningHelix.Doppler.speed_pos variables
 LeaningHelix.Doppler.sq_pos_iff variables
 LeaningHelix.Front.cancel' name+variables
 LeaningHelix.Front.cone_and_edge name
-LeaningHelix.Front.div_eq' name+variables
 LeaningHelix.Front.front_is_wall name+variables
 LeaningHelix.Front.lg name
 LeaningHelix.Front.mass_stays_behind name
