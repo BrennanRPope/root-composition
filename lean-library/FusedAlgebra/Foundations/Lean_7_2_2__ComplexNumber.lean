@@ -35,8 +35,12 @@ deriving DecidableEq, Repr
 namespace ComplexNumber
 
 /-- Two complex numbers with the same two parts are equal. -/
-@[ext] theorem ext {R : Type} {x y : ComplexNumber R} (same_re : x.re = y.re) (same_im : x.im = y.im) : x = y := by
+@[ext (iff := false)] theorem ext {R : Type} {x y : ComplexNumber R} (same_re : x.re = y.re) (same_im : x.im = y.im) : x = y := by
   cases x; cases y; dsimp only at same_re same_im; subst same_re; subst same_im; rfl
+
+/-- Two complex numbers are equal exactly when both parts are. -/
+theorem ext_iff {R : Type} {x y : ComplexNumber R} : x = y ↔ x.re = y.re ∧ x.im = y.im :=
+  ⟨fun same => same ▸ ⟨rfl, rfl⟩, fun same => ext same.1 same.2⟩
 
 variable {R : Type} [Lean.Grind.CommRing R]
 

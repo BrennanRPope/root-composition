@@ -21,7 +21,7 @@ import FusedAlgebra.Lean_0_1__Base
 namespace CircleOp
 
 /-- A 2×2 matrix, by its four entries: the top row, then the bottom row, so ⟨a, b, c, d⟩ is [[a, b], [c, d]]. -/
-@[ext] structure TwoByTwoMatrix (R : Type) where
+structure TwoByTwoMatrix (R : Type) where
   topLeft : R
   topRight : R
   bottomLeft : R
@@ -29,6 +29,16 @@ namespace CircleOp
 deriving DecidableEq, Repr
 
 namespace TwoByTwoMatrix
+
+/-- Two matrices with the same four entries are equal. -/
+@[ext (iff := false)] theorem ext {R : Type} {x y : TwoByTwoMatrix R} (topLeft : x.topLeft = y.topLeft) (topRight : x.topRight = y.topRight)
+    (bottomLeft : x.bottomLeft = y.bottomLeft) (bottomRight : x.bottomRight = y.bottomRight) : x = y := by
+  cases x; cases y; cases topLeft; cases topRight; cases bottomLeft; cases bottomRight; rfl
+
+/-- Two matrices are equal exactly when their four entries are. -/
+theorem ext_iff {R : Type} {x y : TwoByTwoMatrix R} :
+    x = y ↔ x.topLeft = y.topLeft ∧ x.topRight = y.topRight ∧ x.bottomLeft = y.bottomLeft ∧ x.bottomRight = y.bottomRight :=
+  ⟨fun same => same ▸ ⟨rfl, rfl, rfl, rfl⟩, fun same => ext same.1 same.2.1 same.2.2.1 same.2.2.2⟩
 
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]

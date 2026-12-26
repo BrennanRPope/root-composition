@@ -132,10 +132,11 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Topics.Lean_1_4_3__CornerWeights
 import FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 namespace LeaningHelix
-open CircleOp (ComplexNumber)
-open CircleOp.ComplexNumber (conjugate)
+open CircleOp (ComplexNumber TwoByTwoMatrix)
+open CircleOp.ComplexNumber (conjugate ofReal)
 
 /-! ## A. A circular lean: no speed limit, and moving clocks run fast -/
 
@@ -917,77 +918,58 @@ theorem same_tick_ratio (H x y : Moves.Fraction) (hH : H ≠ 0) (hy : y ≠ 0) :
 
 /-! ### L. No grid: open space, any direction -/
 
-/-- A 2 × 2 matrix with Gaussian-rational entries. -/
-@[ext] structure M2 where
-  a : ComplexNumber Moves.Fraction
-  b : ComplexNumber Moves.Fraction
-  c : ComplexNumber Moves.Fraction
-  d : ComplexNumber Moves.Fraction
+section OpenSpace
+open CircleOp.TwoByTwoMatrix (one zero smul)
 
-instance : Mul M2 := ⟨fun x y => ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩⟩
-instance : Add M2 := ⟨fun x y => ⟨x.a + y.a, x.b + y.b, x.c + y.c, x.d + y.d⟩⟩
-instance : Sub M2 := ⟨fun x y => ⟨x.a - y.a, x.b - y.b, x.c - y.c, x.d - y.d⟩⟩
-
-@[simp] theorem m_a (x y : M2) : (x * y).a = x.a * y.a + x.b * y.c := rfl
-@[simp] theorem m_b (x y : M2) : (x * y).b = x.a * y.b + x.b * y.d := rfl
-@[simp] theorem m_c (x y : M2) : (x * y).c = x.c * y.a + x.d * y.c := rfl
-@[simp] theorem m_d (x y : M2) : (x * y).d = x.c * y.b + x.d * y.d := rfl
-@[simp] theorem s_a (x y : M2) : (x - y).a = x.a - y.a := rfl
-@[simp] theorem s_b (x y : M2) : (x - y).b = x.b - y.b := rfl
-@[simp] theorem s_c (x y : M2) : (x - y).c = x.c - y.c := rfl
-@[simp] theorem s_d (x y : M2) : (x - y).d = x.d - y.d := rfl
-@[simp] theorem p_a (x y : M2) : (x + y).a = x.a + y.a := rfl
-@[simp] theorem p_b (x y : M2) : (x + y).b = x.b + y.b := rfl
-@[simp] theorem p_c (x y : M2) : (x + y).c = x.c + y.c := rfl
-@[simp] theorem p_d (x y : M2) : (x + y).d = x.d + y.d := rfl
+-- The matrices are the shared 2 × 2 matrix with two-part fractions as entries, `TwoByTwoMatrix (ComplexNumber
+-- Moves.Fraction)` (`Foundations/Lean_7_1_2__TwoByTwoMatrix`), with its identity `one` and its `zero`.
 
 /-- Scale a matrix by a rational. -/
-def sc (r : Moves.Fraction) (x : M2) : M2 := ⟨⟨r, 0⟩ * x.a, ⟨r, 0⟩ * x.b, ⟨r, 0⟩ * x.c, ⟨r, 0⟩ * x.d⟩
+def sc (r : Moves.Fraction) (x : TwoByTwoMatrix (ComplexNumber Moves.Fraction)) : TwoByTwoMatrix (ComplexNumber Moves.Fraction) :=
+  smul (ofReal r) x
 
-/-- Identity and the three Pauli matrices. -/
-def eye : M2 := ⟨⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩⟩
-def sx : M2 := ⟨⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨0, 0⟩⟩
-def sy : M2 := ⟨⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 0⟩⟩
-def sz : M2 := ⟨⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩⟩
-def zero2 : M2 := ⟨⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩⟩
+/-- The three Pauli matrices. -/
+def sx : TwoByTwoMatrix (ComplexNumber Moves.Fraction) := ⟨⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨0, 0⟩⟩
+def sy : TwoByTwoMatrix (ComplexNumber Moves.Fraction) := ⟨⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 0⟩⟩
+def sz : TwoByTwoMatrix (ComplexNumber Moves.Fraction) := ⟨⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩⟩
 
 /-- The speed along direction (c, s) of the plane. -/
-def dirv (c s : Moves.Fraction) : M2 := sc c sx + sc s sy
+def dirv (c s : Moves.Fraction) : TwoByTwoMatrix (ComplexNumber Moves.Fraction) := sc c sx + sc s sy
 
 /-- No grid: along every direction of the plane (any point of the circle c² + s² = 1, not only the grid's axes), the
 speed squares to 1: a measured speed is always ±1, light speed. -/
-theorem speed_one_every_way (c s : Moves.Fraction) (h : c * c + s * s = 1) : dirv c s * dirv c s = eye := by
-  simp only [dirv, sc, sx, sy, eye]; ext <;> simp <;> constructive_arith
+theorem speed_one_every_way (c s : Moves.Fraction) (h : c * c + s * s = 1) : dirv c s * dirv c s = one := by
+  simp only [dirv, sc, smul, ofReal, sx, sy, one]; ext <;> simp <;> constructive_arith
 
 /-- And light speed in every direction forces it: if speeds A, B along two axes and along the 3-4-5 diagonal all
 square to 1, then A and B anticommute, so the speed along every direction squares to 1 (the Clifford relation). -/
-theorem expand_sq (c s : Moves.Fraction) (A B : M2) :
+theorem expand_sq (c s : Moves.Fraction) (A B : TwoByTwoMatrix (ComplexNumber Moves.Fraction)) :
     (sc c A + sc s B) * (sc c A + sc s B) = sc (c * c) (A * A) + sc (s * s) (B * B) + sc (c * s) (A * B + B * A) := by
-  simp only [sc]; ext <;> simp <;> constructive_arith
+  simp only [sc, smul, ofReal]; ext <;> simp <;> constructive_arith
 
-theorem every_way_forces (A B : M2) (hA : A * A = eye) (hB : B * B = eye)
-    (hd : (sc (3/5) A + sc (4/5) B) * (sc (3/5) A + sc (4/5) B) = eye) : A * B + B * A = zero2 := by
+theorem every_way_forces (A B : TwoByTwoMatrix (ComplexNumber Moves.Fraction)) (hA : A * A = one) (hB : B * B = one)
+    (hd : (sc (3/5) A + sc (4/5) B) * (sc (3/5) A + sc (4/5) B) = one) : A * B + B * A = zero := by
   rw [expand_sq, hA, hB] at hd
   generalize A * B + B * A = S at hd ⊢
-  have e1 := congrArg (fun x => x.a.re) hd; have e2 := congrArg (fun x => x.a.im) hd
-  have e3 := congrArg (fun x => x.b.re) hd; have e4 := congrArg (fun x => x.b.im) hd
-  have e5 := congrArg (fun x => x.c.re) hd; have e6 := congrArg (fun x => x.c.im) hd
-  have e7 := congrArg (fun x => x.d.re) hd; have e8 := congrArg (fun x => x.d.im) hd
-  simp [sc, eye] at e1 e2 e3 e4 e5 e6 e7 e8
-  ext <;> simp [zero2] <;> constructive_arith
+  have e1 := congrArg (fun x => x.topLeft.re) hd; have e2 := congrArg (fun x => x.topLeft.im) hd
+  have e3 := congrArg (fun x => x.topRight.re) hd; have e4 := congrArg (fun x => x.topRight.im) hd
+  have e5 := congrArg (fun x => x.bottomLeft.re) hd; have e6 := congrArg (fun x => x.bottomLeft.im) hd
+  have e7 := congrArg (fun x => x.bottomRight.re) hd; have e8 := congrArg (fun x => x.bottomRight.im) hd
+  simp [sc, smul, ofReal, one] at e1 e2 e3 e4 e5 e6 e7 e8
+  ext <;> simp [zero] <;> constructive_arith
 
 /-- The mass shell with no grid: speed parts p, q in the plane and mass m, H = p·σx + q·σy + m·σz squares to
 (p² + q² + m²)·1. -/
 theorem mass_shell_plane (p q m : Moves.Fraction) :
-    (sc p sx + sc q sy + sc m sz) * (sc p sx + sc q sy + sc m sz) = sc (p * p + q * q + m * m) eye := by
-  simp only [sc, sx, sy, sz, eye]; ext <;> simp <;> constructive_arith
+    (sc p sx + sc q sy + sc m sz) * (sc p sx + sc q sy + sc m sz) = sc (p * p + q * q + m * m) one := by
+  simp only [sc, smul, ofReal, sx, sy, sz, one]; ext <;> simp <;> constructive_arith
 
 /-- A mass that turns hyperbolically (a mass term squaring to −1) gives p² + q² − m² instead: no mass gap, the real
 turn's miss again. -/
 theorem hyper_mass_no_gap (p q m : Moves.Fraction) :
-    let T : M2 := ⟨⟨0, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -1⟩⟩
-    (sc p sx + sc q sy + sc m T) * (sc p sx + sc q sy + sc m T) = sc (p * p + q * q - m * m) eye := by
-  intro T; simp only [T, sc, sx, sy, eye]; ext <;> simp <;> constructive_arith
+    let T : TwoByTwoMatrix (ComplexNumber Moves.Fraction) := ⟨⟨0, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -1⟩⟩
+    (sc p sx + sc q sy + sc m T) * (sc p sx + sc q sy + sc m T) = sc (p * p + q * q - m * m) one := by
+  intro T; simp only [T, sc, smul, ofReal, sx, sy, one]; ext <;> simp <;> constructive_arith
 
 /-- Mass turns the speed off the line: σz·σx − σx·σz = 2i·σy. On a line only σx exists, so the turn into σy shows as
 the speed flipping: the zigzag is the line's shadow of a turn in the plane. -/
@@ -995,51 +977,53 @@ theorem mass_turns_speed : sz * sx - sx * sz = ⟨⟨0, 0⟩, ⟨2, 0⟩, ⟨-2,
   simp only [sz, sx]; ext <;> simp <;> constructive_arith
 
 /-- A turn by mass: U = c − i·s·σz and its undo V = c + i·s·σz (c² + s² = 1). -/
-def turnU (c s : Moves.Fraction) : M2 := ⟨⟨c, -s⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨c, s⟩⟩
-def turnV (c s : Moves.Fraction) : M2 := ⟨⟨c, s⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨c, -s⟩⟩
+def turnU (c s : Moves.Fraction) : TwoByTwoMatrix (ComplexNumber Moves.Fraction) := ⟨⟨c, -s⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨c, s⟩⟩
+def turnV (c s : Moves.Fraction) : TwoByTwoMatrix (ComplexNumber Moves.Fraction) := ⟨⟨c, s⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨c, -s⟩⟩
 
 /-- The turn mass makes is a circle in the plane: U carries the speed along x to (c² − s²)·σx + 2cs·σy, the speed
 along the direction turned by the double angle, still light speed (that direction is on the circle). -/
 theorem mass_turn_is_circle (c s : Moves.Fraction) (h : c * c + s * s = 1) :
-    turnU c s * turnV c s = eye ∧ turnU c s * sx * turnV c s = dirv (c * c - s * s) (2 * c * s) ∧
+    turnU c s * turnV c s = one ∧ turnU c s * sx * turnV c s = dirv (c * c - s * s) (2 * c * s) ∧
       (c * c - s * s) * (c * c - s * s) + (2 * c * s) * (2 * c * s) = 1 := by
   refine ⟨?_, ?_, ?_⟩
-  · simp only [turnU, turnV, eye]; ext <;> simp <;> constructive_arith
-  · simp only [turnU, turnV, sx, dirv, sc, sy]; ext <;> simp <;> constructive_arith
+  · simp only [turnU, turnV, one]; ext <;> simp <;> constructive_arith
+  · simp only [turnU, turnV, sx, dirv, sc, smul, ofReal, sy]; ext <;> simp <;> constructive_arith
   · have : (c * c - s * s) * (c * c - s * s) + (2 * c * s) * (2 * c * s) = (c * c + s * s) * (c * c + s * s) := by
       constructive_arith
     rw [this, h] <;> constructive_arith
 
 /-- In three directions of space with a mass, two components are not enough: anything that anticommutes with all
 three of σx, σy, σz is zero, so a mass term needs a bigger matrix (Dirac's four components). -/
-theorem plane_is_full (B : M2) (hx : B * sx + sx * B = zero2) (hy : B * sy + sy * B = zero2)
-    (hz : B * sz + sz * B = zero2) : B = zero2 := by
-  have hxare := congrArg (fun x => x.a.re) hx
-  have hxaim := congrArg (fun x => x.a.im) hx
-  have hxbre := congrArg (fun x => x.b.re) hx
-  have hxbim := congrArg (fun x => x.b.im) hx
-  have hxcre := congrArg (fun x => x.c.re) hx
-  have hxcim := congrArg (fun x => x.c.im) hx
-  have hxdre := congrArg (fun x => x.d.re) hx
-  have hxdim := congrArg (fun x => x.d.im) hx
-  have hyare := congrArg (fun x => x.a.re) hy
-  have hyaim := congrArg (fun x => x.a.im) hy
-  have hybre := congrArg (fun x => x.b.re) hy
-  have hybim := congrArg (fun x => x.b.im) hy
-  have hycre := congrArg (fun x => x.c.re) hy
-  have hycim := congrArg (fun x => x.c.im) hy
-  have hydre := congrArg (fun x => x.d.re) hy
-  have hydim := congrArg (fun x => x.d.im) hy
-  have hzare := congrArg (fun x => x.a.re) hz
-  have hzaim := congrArg (fun x => x.a.im) hz
-  have hzbre := congrArg (fun x => x.b.re) hz
-  have hzbim := congrArg (fun x => x.b.im) hz
-  have hzcre := congrArg (fun x => x.c.re) hz
-  have hzcim := congrArg (fun x => x.c.im) hz
-  have hzdre := congrArg (fun x => x.d.re) hz
-  have hzdim := congrArg (fun x => x.d.im) hz
-  simp [sx, sy, sz, zero2] at hxare hxaim hxbre hxbim hxcre hxcim hxdre hxdim hyare hyaim hybre hybim hycre hycim hydre hydim hzare hzaim hzbre hzbim hzcre hzcim hzdre hzdim
-  ext <;> simp [zero2] <;> constructive_arith
+theorem plane_is_full (B : TwoByTwoMatrix (ComplexNumber Moves.Fraction)) (hx : B * sx + sx * B = zero) (hy : B * sy + sy * B = zero)
+    (hz : B * sz + sz * B = zero) : B = zero := by
+  have hxare := congrArg (fun x => x.topLeft.re) hx
+  have hxaim := congrArg (fun x => x.topLeft.im) hx
+  have hxbre := congrArg (fun x => x.topRight.re) hx
+  have hxbim := congrArg (fun x => x.topRight.im) hx
+  have hxcre := congrArg (fun x => x.bottomLeft.re) hx
+  have hxcim := congrArg (fun x => x.bottomLeft.im) hx
+  have hxdre := congrArg (fun x => x.bottomRight.re) hx
+  have hxdim := congrArg (fun x => x.bottomRight.im) hx
+  have hyare := congrArg (fun x => x.topLeft.re) hy
+  have hyaim := congrArg (fun x => x.topLeft.im) hy
+  have hybre := congrArg (fun x => x.topRight.re) hy
+  have hybim := congrArg (fun x => x.topRight.im) hy
+  have hycre := congrArg (fun x => x.bottomLeft.re) hy
+  have hycim := congrArg (fun x => x.bottomLeft.im) hy
+  have hydre := congrArg (fun x => x.bottomRight.re) hy
+  have hydim := congrArg (fun x => x.bottomRight.im) hy
+  have hzare := congrArg (fun x => x.topLeft.re) hz
+  have hzaim := congrArg (fun x => x.topLeft.im) hz
+  have hzbre := congrArg (fun x => x.topRight.re) hz
+  have hzbim := congrArg (fun x => x.topRight.im) hz
+  have hzcre := congrArg (fun x => x.bottomLeft.re) hz
+  have hzcim := congrArg (fun x => x.bottomLeft.im) hz
+  have hzdre := congrArg (fun x => x.bottomRight.re) hz
+  have hzdim := congrArg (fun x => x.bottomRight.im) hz
+  simp [sx, sy, sz, zero] at hxare hxaim hxbre hxbim hxcre hxcim hxdre hxdim hyare hyaim hybre hybim hycre hycim hydre hydim hzare hzaim hzbre hzbim hzcre hzcim hzdre hzdim
+  ext <;> simp [zero] <;> constructive_arith
+
+end OpenSpace
 
 /-! ### M. The turning arrays built from turns and their undo -/
 
@@ -1651,38 +1635,21 @@ theorem step_keeps (m : Nat) (c s : Moves.Fraction) (h : c * c + s * s = 1) (ψ 
   have := coin_keeps c s h (ψ x)
   unfold norm normA normB at *; constructive_arith
 
-/-- Complex values written out. -/
-structure G where
-  re : Moves.Fraction
-  im : Moves.Fraction
-
-def G.mul (x y : G) : G := ⟨x.re * y.re - x.im * y.im, x.re * y.im + x.im * y.re⟩
-def G.add (x y : G) : G := ⟨x.re + y.re, x.im + y.im⟩
-
-/-- A 2 × 2 array of complex values. -/
-structure M2 where
-  a : G
-  b : G
-  c : G
-  d : G
-
-def M2.mul (x y : M2) : M2 :=
-  ⟨(x.a.mul y.a).add (x.b.mul y.c), (x.a.mul y.b).add (x.b.mul y.d),
-   (x.c.mul y.a).add (x.d.mul y.c), (x.c.mul y.b).add (x.d.mul y.d)⟩
-
 /-- One tick on a plane wave with wave factor e^{ik} = p + iq: the turn (keep c, turn s), then the right part picks
 up e^{−ik} and the left part e^{ik}. -/
-def tick (c s p q : Moves.Fraction) : M2 :=
+def tick (c s p q : Moves.Fraction) : TwoByTwoMatrix (ComplexNumber Moves.Fraction) :=
   ⟨⟨c * p, -(c * q)⟩, ⟨-(s * q), -(s * p)⟩, ⟨s * q, -(s * p)⟩, ⟨c * p, c * q⟩⟩
 
 /-- The wave's tick obeys U² = 2·c·cos k·U − 1, so its two frequencies ω have cos ω = c·cos k. -/
 theorem tick_square (c s p q : Moves.Fraction) (hcs : c * c + s * s = 1) (hpq : p * p + q * q = 1) :
     let U := tick c s p q
-    let W := U.mul U
-    W.a = ⟨2 * c * p * U.a.re - 1, 2 * c * p * U.a.im⟩ ∧ W.b = ⟨2 * c * p * U.b.re, 2 * c * p * U.b.im⟩ ∧
-    W.c = ⟨2 * c * p * U.c.re, 2 * c * p * U.c.im⟩ ∧ W.d = ⟨2 * c * p * U.d.re - 1, 2 * c * p * U.d.im⟩ := by
-  simp only [tick, M2.mul, G.mul, G.add, G.mk.injEq]
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> constructive_arith
+    let W := U * U
+    W.topLeft = ⟨2 * c * p * U.topLeft.re - 1, 2 * c * p * U.topLeft.im⟩ ∧
+    W.topRight = ⟨2 * c * p * U.topRight.re, 2 * c * p * U.topRight.im⟩ ∧
+    W.bottomLeft = ⟨2 * c * p * U.bottomLeft.re, 2 * c * p * U.bottomLeft.im⟩ ∧
+    W.bottomRight = ⟨2 * c * p * U.bottomRight.re - 1, 2 * c * p * U.bottomRight.im⟩ := by
+  simp only [tick, ComplexNumber.ext_iff]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp <;> constructive_arith
 
 /-- Squared group speed of the wave with cos k = p: c²(1 − p²)/(1 − c²p²). -/
 def speedSq (c p : Moves.Fraction) : Moves.Fraction := c * c * (1 - p * p) / (1 - c * c * p * p)
