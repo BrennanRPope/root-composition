@@ -47,76 +47,28 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 
 namespace PiCircle
-open CircleOp
+open CircleOp CircleOp.ComplexNumber
 
-/-! ## 1. Gaussian integers and the circle operation on them -/
+/-! ## 1. Gaussian integers and the circle operation on them
 
-/-- a Gaussian integer re + i·im -/
-structure G where
-  re : Int
-  im : Int
-deriving DecidableEq, Repr
+The Gaussian integers are the library's complex number with whole parts, `ComplexNumber Int`
+(`Foundations/Lean_7_2_2__ComplexNumber`), a commutative ring, so the operation on them is the library's own `◯` and its
+facts are the ring's: `slope_of_circ_equal_product_of_slopes` (1 + (a ◯ b) = (1 + a)(1 + b)), `circ_comm`, `circ_assoc`,
+`circ_zero`, and `slope_of_circ_power_equal_power_of_slope` for n copies, 1 + a^(◯n) = (1 + a)ⁿ. Lengths multiply by
+`ComplexNumber.squaredNorm_mul`, and `ComplexNumber.squaredNorm_conjugate` says that the mirror keeps them. -/
 
-@[ext] theorem G.ext' {a b : G} (h1 : a.re = b.re) (h2 : a.im = b.im) : a = b := by
-  cases a; cases b; simp_all
-
-def G.add (a b : G) : G := ⟨a.re + b.re, a.im + b.im⟩
-def G.mul (a b : G) : G := ⟨a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re⟩
-def G.one : G := ⟨1, 0⟩
-def G.zero : G := ⟨0, 0⟩
-def G.conj (a : G) : G := ⟨a.re, -a.im⟩
-/-- squared length |a|² -/
-def G.norm (a : G) : Int := a.re * a.re + a.im * a.im
-
-/-- The gaussian circle operation a ◯ b = a + b + ab -/
-def gma (a b : G) : G := G.add (G.add a b) (G.mul a b)
-
-/-- circle power: n copies of a combined together by the circle operation -/
-def gpow (a : G) : Nat → G
-  | 0 => G.zero
-  | n + 1 => gma (gpow a n) a
-
-/-- ordinary power of a Gaussian integer -/
-def G.pow (a : G) : Nat → G
-  | 0 => G.one
-  | n + 1 => G.mul (G.pow a n) a
-
-theorem gma_lift (a b : G) : G.add G.one (gma a b) = G.mul (G.add G.one a) (G.add G.one b) := by
-  ext <;> simp [gma, G.add, G.mul, G.one] <;> constructive_ring
-
-theorem gma_comm (a b : G) : gma a b = gma b a := by
-  ext <;> simp [gma, G.add, G.mul] <;> constructive_ring
-
-theorem gma_assoc (a b c : G) : gma (gma a b) c = gma a (gma b c) := by
-  ext <;> simp [gma, G.add, G.mul] <;> constructive_ring
-
-theorem gma_zero (a : G) : gma a G.zero = a := by
-  ext <;> simp [gma, G.add, G.mul, G.zero]
-
-theorem mul_assoc' (a b c : G) : G.mul (G.mul a b) c = G.mul a (G.mul b c) := by
-  ext <;> simp [G.mul] <;> constructive_ring
-
-/-- the lift of a circle power is an ordinary power: 1 + a^(◯n) = (1 + a)ⁿ -/
-theorem gpow_lift (a : G) (n : Nat) : G.add G.one (gpow a n) = G.pow (G.add G.one a) n := by
-  induction n with
-  | zero => ext <;> simp [gpow, G.pow, G.add, G.one, G.zero]
-  | succ n ih => rw [gpow, G.pow, gma_lift, ih]
+/-- grouping does not matter in a product, as in every ring -/
+theorem mul_assoc' (a b c : ComplexNumber Int) : a * b * c = a * (b * c) := Lean.Grind.Semiring.mul_assoc a b c
 
 /-! ## 2. The circle around the wall -/
 
-/-- lengths multiply (Brahmagupta–Fibonacci) -/
-theorem norm_mul (a b : G) : G.norm (G.mul a b) = G.norm a * G.norm b := by
-  simp [G.norm, G.mul]; constructive_ring
-
-theorem norm_conj (a : G) : G.norm (G.conj a) = G.norm a := by
-  simp [G.norm, G.conj]; constructive_ring
-
 /-- the circle |1 + a| = 1 (centre: the wall −1, radius 1) is closed under the circle operation -/
-theorem circle_closed (a b : G) (ha : G.norm (G.add G.one a) = 1) (hb : G.norm (G.add G.one b) = 1) :
-    G.norm (G.add G.one (gma a b)) = 1 := by
-  rw [gma_lift, norm_mul, ha, hb]; rfl
+theorem circle_closed (a b : ComplexNumber Int) (ha : squaredNorm (1 + a) = 1) (hb : squaredNorm (1 + b) = 1) :
+    squaredNorm (1 + (a ◯ b)) = 1 := by
+  rw [slope_of_circ_equal_product_of_slopes]; exact (squaredNorm_mul _ _).trans (by rw [ha, hb]; rfl)
 
 section CircleRealPoints
 open Lean.Grind
@@ -155,36 +107,36 @@ deriving DecidableEq, Repr
 def tl (x y : Slope) : Slope := ⟨x.num * y.den + y.num * x.den, x.den * y.den - x.num * y.num⟩
 
 /-- the Gaussian number den + i·num that a slope stands for (its lift is this over its conjugate) -/
-def toG (x : Slope) : G := ⟨x.den, x.num⟩
+def toG (x : Slope) : ComplexNumber Int := ⟨x.den, x.num⟩
 
 /-- THE LENS. Slope addition is exactly Gaussian multiplication. -/
-theorem lens (x y : Slope) : toG (tl x y) = G.mul (toG x) (toG y) := by
-  ext <;> simp [toG, tl, G.mul] <;> constructive_ring
+theorem lens (x y : Slope) : toG (tl x y) = toG x * toG y := by
+  ext <;> simp only [toG, tl, re_mul, im_mul] <;> constructive_ring
 
 /-- and the conjugates multiply the same way, so the lift W/W̄ of a sum is the product of
     the lifts: 1 + a(x ⊕ y) = (1 + a(x))·(1 + a(y)), i.e. a(x ⊕ y) = a(x) ◯ a(y). -/
-theorem lens_conj (x y : Slope) : G.conj (toG (tl x y)) = G.mul (G.conj (toG x)) (G.conj (toG y)) := by
-  ext <;> simp [toG, tl, G.mul, G.conj] <;> constructive_ring
+theorem lens_conj (x y : Slope) : conjugate (toG (tl x y)) = conjugate (toG x) * conjugate (toG y) := by
+  rw [lens, conjugate_mul]
 
 /-- every real slope lands on the circle: W and W̄ have the same length, so |W/W̄| = 1 -/
-theorem lens_on_circle (x : Slope) : G.norm (toG x) = G.norm (G.conj (toG x)) := (norm_conj _).symm
+theorem lens_on_circle (x : Slope) : squaredNorm (toG x) = squaredNorm (conjugate (toG x)) := (squaredNorm_conjugate _).symm
 
 /-- slope 0 lands on the identity: W = W̄, lift 1, a = 0 -/
-theorem lens_zero (d : Int) : toG ⟨0, d⟩ = G.conj (toG ⟨0, d⟩) := by
-  ext <;> simp [toG, G.conj]
+theorem lens_zero (d : Int) : toG ⟨0, d⟩ = conjugate (toG ⟨0, d⟩) := by
+  ext <;> simp [toG, conjugate]
 
 /-- slope ∞ lands on the parity point: W = −W̄, lift −1, a = −2 -/
-theorem lens_infinity (n : Int) : toG ⟨n, 0⟩ = G.mul ⟨-1, 0⟩ (G.conj (toG ⟨n, 0⟩)) := by
-  ext <;> simp [toG, G.conj, G.mul]
+theorem lens_infinity (n : Int) : toG ⟨n, 0⟩ = ⟨-1, 0⟩ * conjugate (toG ⟨n, 0⟩) := by
+  ext <;> simp [toG, conjugate, re_mul, im_mul]
 
 /-! ## 4. The quarter step -/
 
 /-- a = −1 + i, the lens image of slope 1 (a quarter of the way round) -/
-def q4 : G := ⟨-1, 1⟩
+def q4 : ComplexNumber Int := ⟨-1, 1⟩
 
-theorem quarter_twice : gma q4 q4 = ⟨-2, 0⟩ := by decide
-theorem quarter_four : gpow q4 4 = G.zero := by decide
-theorem quarter_on_circle : G.norm (G.add G.one q4) = 1 := by decide
+theorem quarter_twice : q4 ◯ q4 = ⟨-2, 0⟩ := by decide
+theorem quarter_four : mpow q4 4 = 0 := by decide
+theorem quarter_on_circle : squaredNorm (1 + q4) = 1 := by decide
 /-- the same in slopes: 1 ⊕ 1 = 2/0 = ∞, and four steps of slope 1 come back to slope 0 -/
 theorem slope_one_twice : tl ⟨1, 1⟩ ⟨1, 1⟩ = ⟨2, 0⟩ := by decide
 theorem slope_one_four : tl (tl (tl ⟨1, 1⟩ ⟨1, 1⟩) ⟨1, 1⟩) ⟨1, 1⟩ = ⟨0, -4⟩ := by decide
@@ -197,13 +149,13 @@ theorem slope_one_four : tl (tl (tl ⟨1, 1⟩ ⟨1, 1⟩) ⟨1, 1⟩) ⟨1, 1�
   A mix of steps lands on the 45° ray when the product is k·(1 + i), k > 0. -/
 
 /-- Machin (1706): four steps of i/5, one step back of i/239 -/
-theorem machin : G.mul (G.pow ⟨5, 1⟩ 4) ⟨239, -1⟩ = ⟨114244, 114244⟩ := by decide
+theorem machin : (⟨5, 1⟩ : ComplexNumber Int) ^ 4 * ⟨239, -1⟩ = ⟨114244, 114244⟩ := by decide
 /-- Euler: one step of i/2, one of i/3 -/
-theorem euler : G.mul ⟨2, 1⟩ ⟨3, 1⟩ = ⟨5, 5⟩ := by decide
+theorem euler : (⟨2, 1⟩ : ComplexNumber Int) * ⟨3, 1⟩ = ⟨5, 5⟩ := by decide
 /-- Hermann: two steps of i/2, one back of i/7 -/
-theorem hermann : G.mul (G.pow ⟨2, 1⟩ 2) ⟨7, -1⟩ = ⟨25, 25⟩ := by decide
+theorem hermann : (⟨2, 1⟩ : ComplexNumber Int) ^ 2 * ⟨7, -1⟩ = ⟨25, 25⟩ := by decide
 /-- Hutton: two steps of i/3, one of i/7 -/
-theorem hutton : G.mul (G.pow ⟨3, 1⟩ 2) ⟨7, 1⟩ = ⟨50, 50⟩ := by decide
+theorem hutton : (⟨3, 1⟩ : ComplexNumber Int) ^ 2 * ⟨7, 1⟩ = ⟨50, 50⟩ := by decide
 
 /-- Machin again, in the turning law itself: 1/5 ⊕ 1/5 ⊕ 1/5 ⊕ 1/5 ⊕ (−1/239) = 1 -/
 theorem machin_slopes :
@@ -215,18 +167,18 @@ theorem machin_slopes :
   which side of the real line m circle-operation steps of i/n have reached. -/
 
 /-- the first m ≤ fuel at which (n + i)^m has negative imaginary part (0 if none) -/
-def firstCross (n : Int) : Nat → Nat → G → Nat
+def firstCross (n : Int) : Nat → Nat → ComplexNumber Int → Nat
   | 0, _, _ => 0
   | fuel + 1, m, z =>
-      let z' := G.mul z ⟨n, 1⟩
+      let z' := z * ⟨n, 1⟩
       if z'.im < 0 then m + 1 else firstCross n fuel (m + 1) z'
 
 /-- 32 steps of i/10 pass −2; 31 do not -/
-theorem cross_10 : firstCross 10 100 0 G.one = 32 := by decide +kernel
+theorem cross_10 : firstCross 10 100 0 1 = 32 := by decide +kernel
 /-- 315 steps of i/100 -/
-theorem cross_100 : firstCross 100 1000 0 G.one = 315 := by decide +kernel
+theorem cross_100 : firstCross 100 1000 0 1 = 315 := by decide +kernel
 /-- 3142 steps of i/1000 -/
-theorem cross_1000 : firstCross 1000 4000 0 G.one = 3142 := by decide +kernel
+theorem cross_1000 : firstCross 1000 4000 0 1 = 3142 := by decide +kernel
 
 /-! ## 7. The circle operation's logarithm, Gregory's sums, and nested intervals
 

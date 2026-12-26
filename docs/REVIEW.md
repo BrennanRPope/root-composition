@@ -36,10 +36,11 @@ A pull request stays open for the maintainer to merge, however good its review, 
 - **has a decision in it that the review leaves to the maintainer,** in its own text: `Maintainer's call:` and what it is.
 
 `python3 tools/maintainer_call.py` says which of the first four hold for a branch. [`auto_merge.py`](../tools/auto_merge.py)
-asks the same script, and [`auto-merge.yml`](../.github/workflows/auto-merge.yml) runs it each time CI or a review ends, and
-once an hour. Each run, under Actions, says what went in and what the ones before it wait for. It always runs main's own copy,
-never one from a pull request, and the rule on main holds for it as for everyone. The maintainer can switch it off there. While
-one of main's own checks is failing, nothing goes in: rerun it, or fix it in a pull request that the maintainer merges.
+asks the same script, and [`auto-merge.yml`](../.github/workflows/auto-merge.yml) runs it each time CI or a review ends, main's
+own CI after a merge included, and once an hour. Each run, under Actions, says what went in and what the ones before it wait
+for. It always runs main's own copy, never one from a pull request, and the rule on main holds for it as for everyone. The
+maintainer can switch it off there. While one of main's own checks is failing, nothing goes in: rerun it, or fix it in a pull
+request that the maintainer merges.
 
 ### A repeat that is taken out
 

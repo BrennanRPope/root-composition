@@ -322,8 +322,20 @@ FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_compose	p
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_mul	propext
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_zero_at_wall	propext
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_zero_iff	propext
+FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.bottomLeft_add	
+FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.bottomLeft_mul	
+FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.bottomLeft_sub	
+FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.bottomRight_add	
+FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.bottomRight_mul	
+FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.bottomRight_sub	
 FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.ext	
 FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.ext_iff	
+FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.topLeft_add	
+FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.topLeft_mul	
+FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.topLeft_sub	
+FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.topRight_add	
+FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.topRight_mul	
+FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix	CircleOp.TwoByTwoMatrix.topRight_sub	
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.conjugate_add	propext
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.conjugate_conjugate	propext
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.conjugate_mul	propext
@@ -332,11 +344,18 @@ FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.ext
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.ext_iff	
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.im_add	
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.im_mul	
+FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.im_one	
+FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.im_sub	
+FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.im_zero	
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.imaginaryUnit_mul_self_eq_neg_one	propext
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.mul_conjugate_eq_ofReal_squaredNorm	propext
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall	propext
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.re_add	
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.re_mul	
+FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.re_one	
+FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.re_sub	
+FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.re_zero	
+FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.squaredNorm_conjugate	propext
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.ComplexNumber.squaredNorm_mul	propext
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.UnitCircle.ext	
 FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber	CircleOp.UnitCircle.inv_inv	propext
@@ -3958,8 +3977,6 @@ FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_le	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_nonneg	
 FusedAlgebra.Topics.Lean_0_3_1__E	Moves.Limits.NonnegPart.rise_le_of_step_le	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	Moves.Limits.NonnegPart.rsum_le	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.G.ext'	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.G.ext'_iff	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cast_greg	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cast_gt	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cast_machinHi	propext, Quot.sound
@@ -3967,16 +3984,11 @@ FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cast_machinLo	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.circ_self_zero	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.circle_closed	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.circle_real_points	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cross_10	
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cross_100	
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cross_1000	
+FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cross_10	propext
+FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cross_100	propext
+FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cross_1000	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.div_le_div_of	
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.euler	
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.gma_assoc	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.gma_comm	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.gma_lift	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.gma_zero	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.gpow_lift	propext
+FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.euler	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.greg_eq_aggregate	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.greg_even_le_odd	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.greg_even_up	propext
@@ -3984,25 +3996,23 @@ FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.greg_odd_above	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.greg_odd_down	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.greg_two	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.gt_nonneg	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.hermann	
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.hutton	
+FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.hermann	propext
+FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.hutton	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.lens	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.lens_conj	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.lens_infinity	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.lens_on_circle	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.lens_zero	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.machin	
+FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.machin	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.machin_50_digits	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.machin_lo_le_hi	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.machin_nested	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.machin_slopes	
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.mul_assoc'	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.norm_conj	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.norm_mul	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.one_div_succ_bounds	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_four	
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_on_circle	
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_twice	
+FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_four	propext
+FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_on_circle	propext
+FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_twice	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.slope_one_four	
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.slope_one_twice	
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.term_shrink	propext
@@ -4122,18 +4132,10 @@ FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.split_point	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.tilted_re	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.tilted_u	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.unit_circle_is_hyperbola	propext
-FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.GQ.ext	propext
-FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.GQ.ext_iff	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.Pair.ext	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.Pair.ext_iff	propext
-FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.add_im	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.add_re	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.flip_twice	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.flips_anticommute	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.mul_im	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.mul_re	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.one_im	propext
-FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.one_re	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.pair_add_p	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.pair_add_q	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.psc_add	propext, Quot.sound
@@ -4145,12 +4147,8 @@ FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.psc_q	propext, Quot.
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.quarter_flip	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.quarter_twice	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.space_flip_twice	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.sub_im	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.sub_re	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.two_flips_turn	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.undo_is_inverse	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.zero_im	propext
-FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.zero_re	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.Pl.ext	
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.Pl.ext_iff	
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.complex_in_join	propext, Quot.sound
@@ -5072,17 +5070,15 @@ FusedAlgebra.Topics.Lean_2_2_8__ShapeDependencies	ShapeDependencies.walls_merge_
 FusedAlgebra.Topics.Lean_2_2_8__ShapeDependencies	ShapeDependencies.zoom_den	propext
 FusedAlgebra.Topics.Lean_2_2_8__ShapeDependencies	ShapeDependencies.zoom_disc	propext
 FusedAlgebra.Topics.Lean_2_2_8__ShapeDependencies	ShapeDependencies.zoom_num	propext
-FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.G_lift_hom	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.circK_assoc	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.circK_zero	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.complex_counts	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.complex_reads_exact	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.counts_circ	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.dial_is_direction	propext
-FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.four_quarter_turns	
-FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.full_turn_lifts_to_one	
-FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.half_turn_lifts_to_minus_one	
-FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.i_squared	
+FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.four_quarter_turns	propext
+FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.full_turn_lifts_to_one	propext
+FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.half_turn_lifts_to_minus_one	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.kind_factor_sign	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.lift_three	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.lift_two	propext
@@ -5093,7 +5089,7 @@ FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.local_reading_lacks_room_iff	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.local_reading_with_triples_iff	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.plane_mirror_fixed_iff	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.positive_times_sign	propext
-FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.q_lifts_to_i	
+FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.q_lifts_to_i	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.quaternion_lacks_room	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.quaternion_mirror_fixed_iff	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.real_hides_record	propext
@@ -5101,7 +5097,7 @@ FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.sixCount_pairs_only	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.size_factor_pos	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.tally_reads_exact	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.triples_count_is_cube	propext
-FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.two_quarter_turns	
+FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.two_quarter_turns	propext
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.two_quaterbits	
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.two_qubits	
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.two_rebits	

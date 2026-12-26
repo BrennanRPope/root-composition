@@ -5,6 +5,7 @@ A made-up GitHub stands in for the real one, so nothing is asked of it and nothi
     python3 -m unittest discover -s tools/tests
 """
 import os
+import re
 import sys
 import unittest
 from unittest import mock
@@ -180,6 +181,20 @@ class AutoMerge(unittest.TestCase):
         for name in auto_merge.REQUIRED:
             for part in name.split(" / "):
                 self.assertIn("name: " + part + "\n", said)
+
+    def test_the_checks_on_main_end_by_asking_for_the_next_look(self):
+        def workflow(name):
+            with open(os.path.join(auto_merge.maintainer_call.ROOT, ".github", "workflows", name), encoding="utf-8") as f:
+                return f.read()
+        jobs = dict(re.findall(r"^  ([\w-]+):\n((?:    .*\n|\n)+)", workflow("ci.yml").split("\njobs:\n")[1], re.M))
+        last = jobs.pop("next-merge")
+        needs = re.search(r"^    needs: \[(.*)\]$", last, re.M).group(1).split(", ")
+        self.assertEqual(sorted(needs), sorted(jobs))       # after every other job, and only if they all passed
+        self.assertIn("    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'\n", last)
+        self.assertEqual(re.findall(r"^ +(?:- )?(?:run|uses): (.*)$", last, re.M),       # its only step
+                         ['gh api "repos/$GITHUB_REPOSITORY/actions/workflows/auto-merge.yml/dispatches" -X POST -f ref=main'])
+        self.assertEqual(re.findall(r"^      (\w[\w-]*: \w+)", last, re.M), ["actions: write"])       # its only permission
+        self.assertIn("\n  workflow_dispatch:\n", workflow("auto-merge.yml"))
 
 
 class AskingGitHub(unittest.TestCase):

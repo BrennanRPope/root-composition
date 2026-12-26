@@ -118,7 +118,7 @@ open Lean Elab Command Meta
 syntax sinceDay := &" since " str
 
 /-- The number system an old name was for, when the new name works on any. -/
-syntax onNumbers := &" on " ident
+syntax onNumbers := &" on " term:max
 
 /-- A constant that works on any number system R, on this one: R filled in, and what R has to be (a ring, a field) found. -/
 def onOneNumberSystem (constant numbers : Expr) : MetaM Expr := do
@@ -134,7 +134,8 @@ def onOneNumberSystem (constant numbers : Expr) : MetaM Expr := do
     a reducible definition otherwise), and marks it deprecated in favour of `New.name`.
     A rename after the 1.0 one gives its day: `deprecated_alias Old.name := New.name since "2026-12-25"`.
     A name for one number system, given up for a name that works on any, says which it was:
-    `deprecated_alias Old.name := New.name on Int since "2026-12-26"`. -/
+    `deprecated_alias Old.name := New.name on Int since "2026-12-26"`. A number system of more than one word goes in
+    parentheses: `on (CircleOp.ComplexNumber Int)`. -/
 elab "deprecated_alias " old:ident " := " new:ident numbers:(onNumbers)? day:(sinceDay)? : command => liftTermElabM do
   let since ← match day with
     | none => pure "2026-11-25"
@@ -149,8 +150,8 @@ elab "deprecated_alias " old:ident " := " new:ident numbers:(onNumbers)? day:(si
   let (val, type) ← match numbers with
     | none => pure (whole, ci.type)
     | some written => match written with
-      | `(onNumbers| on $name:ident) => do
-        let val ← onOneNumberSystem whole (mkConst (← realizeGlobalConstNoOverload name))
+      | `(onNumbers| on $system:term) => do
+        let val ← onOneNumberSystem whole (← Term.elabType system)
         pure (val, ← instantiateForall ci.type (val.getAppArgs))
       | _ => throwError "deprecated_alias: no number system after on"      -- a guard only, the same way
   match ci with
@@ -359,6 +360,54 @@ deprecated_alias ComplexAnalysis.Cx.I_mul_I_eq_neg_one := CircleOp.ComplexNumber
 deprecated_alias ComplexAnalysis.Cx.eq_ofReal_add_I_mul := CircleOp.ComplexNumber.eq_ofReal_add_imaginaryUnit_mul since "2026-12-26"
 deprecated_alias ComplexAnalysis.I_mul_I := CircleOp.ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall since "2026-12-26"
 deprecated_alias ComplexAnalysis.normSq_mul := CircleOp.ComplexNumber.squaredNorm_mul since "2026-12-26"
+deprecated_alias PiCircle.G := CircleOp.ComplexNumber on Int since "2026-12-26"
+deprecated_alias EIPi.G := CircleOp.ComplexNumber on Int since "2026-12-26"
+deprecated_alias PiCircle.G.mk := CircleOp.ComplexNumber.mk on Int since "2026-12-26"
+deprecated_alias EIPi.G.mk := CircleOp.ComplexNumber.mk on Int since "2026-12-26"
+deprecated_alias PiCircle.G.re := CircleOp.ComplexNumber.re on Int since "2026-12-26"
+deprecated_alias EIPi.G.re := CircleOp.ComplexNumber.re on Int since "2026-12-26"
+deprecated_alias PiCircle.G.im := CircleOp.ComplexNumber.im on Int since "2026-12-26"
+deprecated_alias EIPi.G.im := CircleOp.ComplexNumber.im on Int since "2026-12-26"
+deprecated_alias PiCircle.G.add := CircleOp.ComplexNumber.add on Int since "2026-12-26"
+deprecated_alias EIPi.G.add := CircleOp.ComplexNumber.add on Int since "2026-12-26"
+deprecated_alias PiCircle.G.mul := CircleOp.ComplexNumber.mul on Int since "2026-12-26"
+deprecated_alias EIPi.G.mul := CircleOp.ComplexNumber.mul on Int since "2026-12-26"
+deprecated_alias PiCircle.G.one := CircleOp.ComplexNumber.one on Int since "2026-12-26"
+deprecated_alias EIPi.G.one := CircleOp.ComplexNumber.one on Int since "2026-12-26"
+deprecated_alias PiCircle.G.zero := CircleOp.ComplexNumber.zero on Int since "2026-12-26"
+deprecated_alias PiCircle.G.conj := CircleOp.ComplexNumber.conjugate on Int since "2026-12-26"
+deprecated_alias PiCircle.G.norm := CircleOp.ComplexNumber.squaredNorm on Int since "2026-12-26"
+deprecated_alias PiCircle.G.pow := CircleOp.ComplexNumber.pow on Int since "2026-12-26"
+deprecated_alias PiCircle.norm_conj := CircleOp.ComplexNumber.squaredNorm_conjugate on Int since "2026-12-26"
+deprecated_alias PiCircle.gma := CircleOp.circ on (CircleOp.ComplexNumber Int) since "2026-12-26"
+deprecated_alias PiCircle.gpow := CircleOp.mpow on (CircleOp.ComplexNumber Int) since "2026-12-26"
+deprecated_alias EIPi.G.i := CircleOp.ComplexNumber.imaginaryUnit on Int since "2026-12-26"
+deprecated_alias EIPi.G.circ := CircleOp.circ on (CircleOp.ComplexNumber Int) since "2026-12-26"
+deprecated_alias FlipsOnPairs.GQ := CircleOp.ComplexNumber on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.GQ.ext := CircleOp.ComplexNumber.ext on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.GQ.mk := CircleOp.ComplexNumber.mk on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.GQ.re := CircleOp.ComplexNumber.re on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.GQ.im := CircleOp.ComplexNumber.im on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.undo := CircleOp.ComplexNumber.conjugate on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.add_re := CircleOp.ComplexNumber.re_add on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.add_im := CircleOp.ComplexNumber.im_add on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.sub_re := CircleOp.ComplexNumber.re_sub on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.sub_im := CircleOp.ComplexNumber.im_sub on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.mul_re := CircleOp.ComplexNumber.re_mul on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.mul_im := CircleOp.ComplexNumber.im_mul on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.zero_re := CircleOp.ComplexNumber.re_zero on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.zero_im := CircleOp.ComplexNumber.im_zero on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.one_re := CircleOp.ComplexNumber.re_one on Moves.Fraction since "2026-12-26"
+deprecated_alias FlipsOnPairs.one_im := CircleOp.ComplexNumber.im_one on Moves.Fraction since "2026-12-26"
+deprecated_alias PiCircle.G.ext' := CircleOp.ComplexNumber.ext on Int since "2026-12-26"
+deprecated_alias PiCircle.gma_lift := CircleOp.slope_of_circ_equal_product_of_slopes on (CircleOp.ComplexNumber Int) since "2026-12-26"
+deprecated_alias PiCircle.gma_comm := CircleOp.circ_comm on (CircleOp.ComplexNumber Int) since "2026-12-26"
+deprecated_alias PiCircle.gma_assoc := CircleOp.circ_assoc on (CircleOp.ComplexNumber Int) since "2026-12-26"
+deprecated_alias PiCircle.gma_zero := CircleOp.circ_zero on (CircleOp.ComplexNumber Int) since "2026-12-26"
+deprecated_alias PiCircle.gpow_lift := CircleOp.slope_of_circ_power_equal_power_of_slope on (CircleOp.ComplexNumber Int) since "2026-12-26"
+deprecated_alias PiCircle.norm_mul := CircleOp.ComplexNumber.squaredNorm_mul on Int since "2026-12-26"
+deprecated_alias EIPi.i_squared := CircleOp.ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall on Int since "2026-12-26"
+deprecated_alias EIPi.G_lift_hom := CircleOp.slope_of_circ_equal_product_of_slopes on (CircleOp.ComplexNumber Int) since "2026-12-26"
 deprecated_alias Moves.Limits.BracketConstructiveReals.ComplexNumber := Moves.Limits.BracketConstructiveReals.BracketConstructiveComplex since "2026-12-26"
 deprecated_alias ChebyshevCircle.normSq_nonneg := ChebyshevCircle.squaredNorm_nonneg since "2026-12-26"
 deprecated_alias Moves.Limits.ComplexFromConstructiveReals.mul_inv_of_normSq_mul_eq_one := Moves.Limits.ComplexFromConstructiveReals.mul_ofReal_mul_conjugate_eq_one_of_squaredNorm_mul_eq_one since "2026-12-26"
@@ -1325,24 +1374,24 @@ deprecated_alias MultAdd.OsgoodInverse.steps_quarter := CircleOp.OsgoodInverse.s
 deprecated_alias MultAdd.OsgoodInverse.time_left_pos := CircleOp.OsgoodInverse.time_left_pos
 
 -- FusedAlgebra.Topics.Lean_0_3_2__Pi
-deprecated_alias PiMultAdd.G := PiCircle.G
-deprecated_alias PiMultAdd.G.add := PiCircle.G.add
-deprecated_alias PiMultAdd.G.casesOn := PiCircle.G.casesOn
-deprecated_alias PiMultAdd.G.conj := PiCircle.G.conj
-deprecated_alias PiMultAdd.G.ext' := PiCircle.G.ext'
-deprecated_alias PiMultAdd.G.ext'_iff := PiCircle.G.ext'_iff
-deprecated_alias PiMultAdd.G.im := PiCircle.G.im
-deprecated_alias PiMultAdd.G.mk := PiCircle.G.mk
-deprecated_alias PiMultAdd.G.mk.noConfusion := PiCircle.G.mk.noConfusion
-deprecated_alias PiMultAdd.G.mul := PiCircle.G.mul
-deprecated_alias PiMultAdd.G.noConfusion := PiCircle.G.noConfusion
-deprecated_alias PiMultAdd.G.norm := PiCircle.G.norm
-deprecated_alias PiMultAdd.G.one := PiCircle.G.one
-deprecated_alias PiMultAdd.G.pow := PiCircle.G.pow
-deprecated_alias PiMultAdd.G.re := PiCircle.G.re
-deprecated_alias PiMultAdd.G.rec := PiCircle.G.rec
-deprecated_alias PiMultAdd.G.recOn := PiCircle.G.recOn
-deprecated_alias PiMultAdd.G.zero := PiCircle.G.zero
+deprecated_alias PiMultAdd.G := CircleOp.ComplexNumber on Int
+deprecated_alias PiMultAdd.G.add := CircleOp.ComplexNumber.add on Int
+deprecated_alias PiMultAdd.G.casesOn := CircleOp.ComplexNumber.casesOn on Int
+deprecated_alias PiMultAdd.G.conj := CircleOp.ComplexNumber.conjugate on Int
+deprecated_alias PiMultAdd.G.ext' := CircleOp.ComplexNumber.ext on Int
+deprecated_alias PiMultAdd.G.ext'_iff := CircleOp.ComplexNumber.ext_iff on Int
+deprecated_alias PiMultAdd.G.im := CircleOp.ComplexNumber.im on Int
+deprecated_alias PiMultAdd.G.mk := CircleOp.ComplexNumber.mk on Int
+deprecated_alias PiMultAdd.G.mk.noConfusion := CircleOp.ComplexNumber.mk.noConfusion
+deprecated_alias PiMultAdd.G.mul := CircleOp.ComplexNumber.mul on Int
+deprecated_alias PiMultAdd.G.noConfusion := CircleOp.ComplexNumber.noConfusion
+deprecated_alias PiMultAdd.G.norm := CircleOp.ComplexNumber.squaredNorm on Int
+deprecated_alias PiMultAdd.G.one := CircleOp.ComplexNumber.one on Int
+deprecated_alias PiMultAdd.G.pow := CircleOp.ComplexNumber.pow on Int
+deprecated_alias PiMultAdd.G.re := CircleOp.ComplexNumber.re on Int
+deprecated_alias PiMultAdd.G.rec := CircleOp.ComplexNumber.rec on Int
+deprecated_alias PiMultAdd.G.recOn := CircleOp.ComplexNumber.recOn on Int
+deprecated_alias PiMultAdd.G.zero := CircleOp.ComplexNumber.zero on Int
 deprecated_alias PiMultAdd.Slope := PiCircle.Slope
 deprecated_alias PiMultAdd.Slope.casesOn := PiCircle.Slope.casesOn
 deprecated_alias PiMultAdd.Slope.den := PiCircle.Slope.den
@@ -1360,13 +1409,13 @@ deprecated_alias PiMultAdd.cross_1000 := PiCircle.cross_1000
 deprecated_alias PiMultAdd.div_le_div_of := PiCircle.div_le_div_of
 deprecated_alias PiMultAdd.euler := PiCircle.euler
 deprecated_alias PiMultAdd.firstCross := PiCircle.firstCross
-deprecated_alias PiMultAdd.gma := PiCircle.gma
-deprecated_alias PiMultAdd.gma_assoc := PiCircle.gma_assoc
-deprecated_alias PiMultAdd.gma_comm := PiCircle.gma_comm
-deprecated_alias PiMultAdd.gma_lift := PiCircle.gma_lift
-deprecated_alias PiMultAdd.gma_zero := PiCircle.gma_zero
-deprecated_alias PiMultAdd.gpow := PiCircle.gpow
-deprecated_alias PiMultAdd.gpow_lift := PiCircle.gpow_lift
+deprecated_alias PiMultAdd.gma := CircleOp.circ on (CircleOp.ComplexNumber Int)
+deprecated_alias PiMultAdd.gma_assoc := CircleOp.circ_assoc on (CircleOp.ComplexNumber Int)
+deprecated_alias PiMultAdd.gma_comm := CircleOp.circ_comm on (CircleOp.ComplexNumber Int)
+deprecated_alias PiMultAdd.gma_lift := CircleOp.slope_of_circ_equal_product_of_slopes on (CircleOp.ComplexNumber Int)
+deprecated_alias PiMultAdd.gma_zero := CircleOp.circ_zero on (CircleOp.ComplexNumber Int)
+deprecated_alias PiMultAdd.gpow := CircleOp.mpow on (CircleOp.ComplexNumber Int)
+deprecated_alias PiMultAdd.gpow_lift := CircleOp.slope_of_circ_power_equal_power_of_slope on (CircleOp.ComplexNumber Int)
 deprecated_alias PiMultAdd.greg := PiCircle.greg
 deprecated_alias PiMultAdd.greg_even_le_odd := PiCircle.greg_even_le_odd
 deprecated_alias PiMultAdd.greg_even_up := PiCircle.greg_even_up
@@ -1377,12 +1426,12 @@ deprecated_alias PiMultAdd.gt := PiCircle.gt
 deprecated_alias PiMultAdd.gt_nonneg := PiCircle.gt_nonneg
 deprecated_alias PiMultAdd.hermann := PiCircle.hermann
 deprecated_alias PiMultAdd.hutton := PiCircle.hutton
-deprecated_alias PiMultAdd.instDecidableEqG := PiCircle.instDecidableEqG
-deprecated_alias PiMultAdd.instDecidableEqG.decEq := PiCircle.instDecidableEqG.decEq
+deprecated_alias PiMultAdd.instDecidableEqG := CircleOp.instDecidableEqComplexNumber on Int
+deprecated_alias PiMultAdd.instDecidableEqG.decEq := CircleOp.instDecidableEqComplexNumber.decEq on Int
 deprecated_alias PiMultAdd.instDecidableEqSlope := PiCircle.instDecidableEqSlope
 deprecated_alias PiMultAdd.instDecidableEqSlope.decEq := PiCircle.instDecidableEqSlope.decEq
-deprecated_alias PiMultAdd.instReprG := PiCircle.instReprG
-deprecated_alias PiMultAdd.instReprG.repr := PiCircle.instReprG.repr
+deprecated_alias PiMultAdd.instReprG := CircleOp.instReprComplexNumber on Int
+deprecated_alias PiMultAdd.instReprG.repr := CircleOp.instReprComplexNumber.repr on Int
 deprecated_alias PiMultAdd.instReprSlope := PiCircle.instReprSlope
 deprecated_alias PiMultAdd.instReprSlope.repr := PiCircle.instReprSlope.repr
 deprecated_alias PiMultAdd.lens := PiCircle.lens
@@ -1401,8 +1450,8 @@ deprecated_alias PiMultAdd.mul_assoc' := PiCircle.mul_assoc'
 deprecated_alias PiMultAdd.multAdd_self_zero := PiCircle.circ_self_zero
 deprecated_alias PiMultAdd.neg_one_pow_even := Moves.Limits.neg_one_pow_even
 deprecated_alias PiMultAdd.neg_one_pow_odd := Moves.Limits.neg_one_pow_odd
-deprecated_alias PiMultAdd.norm_conj := PiCircle.norm_conj
-deprecated_alias PiMultAdd.norm_mul := PiCircle.norm_mul
+deprecated_alias PiMultAdd.norm_conj := CircleOp.ComplexNumber.squaredNorm_conjugate on Int
+deprecated_alias PiMultAdd.norm_mul := CircleOp.ComplexNumber.squaredNorm_mul on Int
 deprecated_alias PiMultAdd.parity_twice := CircleOp.neg_two_circ_neg_two
 deprecated_alias PiMultAdd.q4 := PiCircle.q4
 deprecated_alias PiMultAdd.quarter_four := PiCircle.quarter_four

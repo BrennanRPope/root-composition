@@ -85,6 +85,43 @@ def circ (x y : TwoByTwoMatrix R) : TwoByTwoMatrix R := add (add x y) (mul x y)
 /-- The circle operation on matrices with dial k, a number: A ∘ₖ B = A + B + k·(A·B). -/
 def circK (k : R) (x y : TwoByTwoMatrix R) : TwoByTwoMatrix R := add (add x y) (smul k (mul x y))
 
+/-! ## The signs `+`, `-` and `*`
+
+The same three operations written with the usual signs, and each entry of a sum, a difference and a product. -/
+
+instance : Add (TwoByTwoMatrix R) := ⟨add⟩
+instance : Sub (TwoByTwoMatrix R) := ⟨sub⟩
+instance : Mul (TwoByTwoMatrix R) := ⟨mul⟩
+
+/-- The top left entry of a sum. -/
+@[simp] theorem topLeft_add (x y : TwoByTwoMatrix R) : (x + y).topLeft = x.topLeft + y.topLeft := rfl
+/-- The top right entry of a sum. -/
+@[simp] theorem topRight_add (x y : TwoByTwoMatrix R) : (x + y).topRight = x.topRight + y.topRight := rfl
+/-- The bottom left entry of a sum. -/
+@[simp] theorem bottomLeft_add (x y : TwoByTwoMatrix R) : (x + y).bottomLeft = x.bottomLeft + y.bottomLeft := rfl
+/-- The bottom right entry of a sum. -/
+@[simp] theorem bottomRight_add (x y : TwoByTwoMatrix R) : (x + y).bottomRight = x.bottomRight + y.bottomRight := rfl
+/-- The top left entry of a difference. -/
+@[simp] theorem topLeft_sub (x y : TwoByTwoMatrix R) : (x - y).topLeft = x.topLeft - y.topLeft := rfl
+/-- The top right entry of a difference. -/
+@[simp] theorem topRight_sub (x y : TwoByTwoMatrix R) : (x - y).topRight = x.topRight - y.topRight := rfl
+/-- The bottom left entry of a difference. -/
+@[simp] theorem bottomLeft_sub (x y : TwoByTwoMatrix R) : (x - y).bottomLeft = x.bottomLeft - y.bottomLeft := rfl
+/-- The bottom right entry of a difference. -/
+@[simp] theorem bottomRight_sub (x y : TwoByTwoMatrix R) : (x - y).bottomRight = x.bottomRight - y.bottomRight := rfl
+/-- The top left entry of a product. -/
+@[simp] theorem topLeft_mul (x y : TwoByTwoMatrix R) : (x * y).topLeft = x.topLeft * y.topLeft + x.topRight * y.bottomLeft :=
+  rfl
+/-- The top right entry of a product. -/
+@[simp] theorem topRight_mul (x y : TwoByTwoMatrix R) : (x * y).topRight = x.topLeft * y.topRight + x.topRight * y.bottomRight :=
+  rfl
+/-- The bottom left entry of a product. -/
+@[simp] theorem bottomLeft_mul (x y : TwoByTwoMatrix R) : (x * y).bottomLeft = x.bottomLeft * y.topLeft + x.bottomRight * y.bottomLeft :=
+  rfl
+/-- The bottom right entry of a product. -/
+@[simp] theorem bottomRight_mul (x y : TwoByTwoMatrix R) : (x * y).bottomRight = x.bottomLeft * y.topRight + x.bottomRight * y.bottomRight :=
+  rfl
+
 end Ring
 
 section Field
