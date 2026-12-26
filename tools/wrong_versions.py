@@ -190,16 +190,17 @@ def wrong_versions(definition):
 
 
 def spans_of_proofs(body):
-    """Where each `by` starts and where its proof ends: at the bracket it stands in, at a comma, or where the lines step back."""
+    """Where each `by` starts and where its proof ends: where the lines step back, or, in brackets, at their end or at a comma."""
     spans = []
     for m in re.finditer(r"(?<![\w.])by\b", body):
         if spans and m.start() < spans[-1][1]:
             continue
         line = body[body.rfind("\n", 0, m.start()) + 1:]
         margin, end, depth = len(line) - len(line.lstrip()), m.end(), 0
+        in_brackets = sum((sign in OPENING) - (sign in CLOSING) for sign in body[:m.start()]) > 0
         while end < len(body):
             sign = body[end]
-            if depth == 0 and (sign in CLOSING or sign == ","):
+            if depth == 0 and (sign in CLOSING or in_brackets and sign == ","):
                 break
             depth += (sign in OPENING) - (sign in CLOSING)
             if sign == "\n" and (after := re.match(r"\n( *)\S", body[end:])) and len(after[1]) <= margin:
@@ -311,7 +312,9 @@ class CantRun(Exception):
 OUT_OF_TIME = f"it ran for more than {SECONDS} seconds"
 TOO_DEEP = "it called itself without end"
 AT_A_LIMIT = "it met one of Lean's own limits"
-LIMIT = re.compile("deep recursion|[Ss]tack overflow|maximum recursion depth|maximum number of heartbeats|out of memory")
+# In Lean's own words: the elaborator's and the interpreter's, and the kernel's (src/lean/Lean/Message.lean).
+LIMIT = re.compile(r"deep recursion|[Ss]tack overflow|maximum recursion depth|maximum number of heartbeats|deterministic\)? timeout"
+                   "|excessive memory consumption|out of memory")
 # How a run with no end shows in a wrong version, with the words for it. Any other stop is Lean's own trouble.
 ENDLESS = {OUT_OF_TIME: "ran out of time", TOO_DEEP: "called itself without end", AT_A_LIMIT: "met one of Lean's own limits"}
 Report = namedtuple("Report", "lines complete")     # complete: Lean had its say on every wrong version that has an end

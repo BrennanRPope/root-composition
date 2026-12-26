@@ -3982,7 +3982,6 @@ FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cast_gt	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cast_machinHi	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cast_machinLo	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.circ_self_zero	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.circle_closed	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.circle_real_points	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cross_10	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.cross_100	propext
@@ -4010,9 +4009,7 @@ FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.machin_nested	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.machin_slopes	
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.mul_assoc'	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.one_div_succ_bounds	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_four	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_on_circle	propext
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_twice	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.slope_one_four	
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.slope_one_twice	
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.term_shrink	propext

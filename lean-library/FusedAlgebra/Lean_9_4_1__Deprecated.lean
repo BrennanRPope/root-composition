@@ -50,6 +50,7 @@ import FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory
 import FusedAlgebra.Topics.Lean_7_5_1__Combinatorics
 import FusedAlgebra.Topics.Lean_7_1_3__GroupsLie
 import FusedAlgebra.Topics.Lean_7_1_4__Clifford
+import FusedAlgebra.Topics.Lean_3_1_5__EIPi
 import FusedAlgebra.Topics.Lean_7_5_2__GraphTheory
 import FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability
 import FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals
@@ -390,6 +391,11 @@ deprecated_alias PiCircle.gma := CircleOp.circ on (CircleOp.ComplexNumber Int) s
 deprecated_alias PiCircle.gpow := CircleOp.mpow on (CircleOp.ComplexNumber Int) since "2026-12-26"
 deprecated_alias EIPi.G.i := CircleOp.ComplexNumber.imaginaryUnit on Int since "2026-12-26"
 deprecated_alias EIPi.G.circ := CircleOp.circ on (CircleOp.ComplexNumber Int) since "2026-12-26"
+deprecated_alias PiCircle.q4 := CircleOp.ComplexNumber.quarterStep on Int since "2026-12-26"
+deprecated_alias EIPi.q := CircleOp.ComplexNumber.quarterStep on Int since "2026-12-26"
+deprecated_alias PiCircle.circle_closed := ComplexAnalysis.circle_closed on Int since "2026-12-26"
+deprecated_alias PiCircle.quarter_twice := EIPi.two_quarter_turns since "2026-12-26"
+deprecated_alias PiCircle.quarter_four := ComplexAnalysis.gauss_root_four on Int since "2026-12-26"
 deprecated_alias FlipsOnPairs.GQ := CircleOp.ComplexNumber on Moves.Fraction since "2026-12-26"
 deprecated_alias FlipsOnPairs.GQ.ext := CircleOp.ComplexNumber.ext on Moves.Fraction since "2026-12-26"
 deprecated_alias FlipsOnPairs.GQ.ext_iff := CircleOp.ComplexNumber.ext_iff on Moves.Fraction since "2026-12-26"
@@ -1409,7 +1415,7 @@ deprecated_alias PiMultAdd.Slope.noConfusion := PiCircle.Slope.noConfusion
 deprecated_alias PiMultAdd.Slope.num := PiCircle.Slope.num
 deprecated_alias PiMultAdd.Slope.rec := PiCircle.Slope.rec
 deprecated_alias PiMultAdd.Slope.recOn := PiCircle.Slope.recOn
-deprecated_alias PiMultAdd.circle_closed := PiCircle.circle_closed
+deprecated_alias PiMultAdd.circle_closed := ComplexAnalysis.circle_closed on Int
 deprecated_alias PiMultAdd.circle_real_points := PiCircle.circle_real_points
 deprecated_alias PiMultAdd.cross_10 := PiCircle.cross_10
 deprecated_alias PiMultAdd.cross_100 := PiCircle.cross_100
@@ -1461,10 +1467,10 @@ deprecated_alias PiMultAdd.neg_one_pow_odd := Moves.Limits.neg_one_pow_odd
 deprecated_alias PiMultAdd.norm_conj := CircleOp.ComplexNumber.squaredNorm_conjugate on Int
 deprecated_alias PiMultAdd.norm_mul := CircleOp.ComplexNumber.squaredNorm_mul on Int
 deprecated_alias PiMultAdd.parity_twice := CircleOp.neg_two_circ_neg_two
-deprecated_alias PiMultAdd.q4 := PiCircle.q4
-deprecated_alias PiMultAdd.quarter_four := PiCircle.quarter_four
+deprecated_alias PiMultAdd.q4 := CircleOp.ComplexNumber.quarterStep on Int
+deprecated_alias PiMultAdd.quarter_four := ComplexAnalysis.gauss_root_four on Int
 deprecated_alias PiMultAdd.quarter_on_circle := PiCircle.quarter_on_circle
-deprecated_alias PiMultAdd.quarter_twice := PiCircle.quarter_twice
+deprecated_alias PiMultAdd.quarter_twice := EIPi.two_quarter_turns
 deprecated_alias PiMultAdd.slope_one_four := PiCircle.slope_one_four
 deprecated_alias PiMultAdd.slope_one_twice := PiCircle.slope_one_twice
 deprecated_alias PiMultAdd.term_shrink := PiCircle.term_shrink

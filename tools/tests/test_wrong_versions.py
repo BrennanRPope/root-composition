@@ -143,6 +143,9 @@ class MakingWrongVersions(unittest.TestCase):
         self.assertEqual(proofs("where\n  up := by\n    omega\n\n    done\n  low := a"), ["by\n    omega\n\n    done"])
         self.assertEqual(proofs(":= f (fun i => by\n    exact (by omega)) a"), ["by\n    exact (by omega)"])
         self.assertEqual(proofs(":= nearby + by_two"), [])
+        # A comma ends a proof only in brackets.
+        whole = "by\n    have all : ∀ a b : Nat, a = b := h\n    exact all 1 2"
+        self.assertEqual(proofs("where\n  up := " + whole + "\n  low := 1"), [whole])
 
     def test_two_slips_that_read_the_same_say_which_they_are(self):
         definition = wv.Definition("f", "", "", " (n : Nat) : Nat ", ":= g n n", [("", [])], 1)
@@ -252,6 +255,14 @@ class ReadingLeansAnswers(unittest.TestCase):
 
     def test_a_limit_of_leans_own_is_no_catch(self):
         self.assertEqual(self.verdicts("tooMuch", "wrong"), ["at a limit", "caught"])
+
+    def test_every_way_lean_says_that_it_gave_up(self):
+        for words in ("(deterministic) timeout at `whnf`, maximum number of heartbeats (40000) has been reached",
+                      "maximum recursion depth has been reached", "(kernel) deterministic timeout",
+                      "(kernel) excessive memory consumption detected",
+                      "(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit"):
+            self.assertRegex(words, wv.LIMIT)
+        self.assertNotRegex("(kernel) declaration type mismatch", wv.LIMIT)
 
     def test_a_limit_doesnt_hide_a_catch(self):
         definition = wv.Definition("f", "", "", " ", ":= right", [("", [])], 1)
