@@ -11,6 +11,16 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 26, 2026
 
+### The sine of the gap is why a clock turns
+
+- *The conjecture (not a result):* the pull that goes by the sine is what makes a clock turn at all.
+- *Context:* the clock net's one pull is the sine, and an across part, as a strand has, looked like the place where the lost length and the turn could stand.
+- *Tried:* [3.3.3.4.29](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_29__clocks-with-an-across-part/README.md), hands with an across part, ticked as a strand.
+- *How it came out:* partly. The sine is how a turn *changes*, at every tick, counted by the area the hand sweeps (Lean). With no gap it is nought, and then a clock goes on turning, while the hand of a strand
+  with no mass stands still (Lean). *Left to try:* an amount in the cell that the sine moves
+  between neighbours and that sets how fast the clock turns. In this tick what the sine moves is the swept area, the turn itself.
+- *Known:* the pair of superconductors with a thin gap has a count that moves by the sine and a voltage that sets the rate (Josephson 1962); a wave's rate at rest is its mass.
+
 ### The clock net's sine is what many whole steps look like together
 
 - *The conjecture (not a result):* a clock pulls only in whole marks, and the smooth sine of the clock net is an average over many histories.
