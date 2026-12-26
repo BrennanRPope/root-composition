@@ -6623,7 +6623,6 @@ ZoomDial.word_series name
 ZoomDial.words_weigh name
 ZoomDial.zoom_compose name
 ZoomDial.zoom_is_twist name
-east name
 fermat4 name+variables
 fourth_power_ne_mpow_four name+variables
 intBEqChoiceFree name
@@ -6638,4 +6637,3 @@ natLawfulOrderLTChoiceFree name
 natOrderedAddChoiceFree name
 natOrderedRingChoiceFree name
 no_x4_y4_z2 name+variables
-north name

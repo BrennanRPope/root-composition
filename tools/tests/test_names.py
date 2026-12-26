@@ -57,6 +57,11 @@ class NamingRule(unittest.TestCase):
         self.bad("structure Pair where\n  Slope : R\n", "a field starts with a small letter")
         self.good("structure Pair where\n  Range : Type\n  property : R → Prop\n")
 
+    def test_a_field_after_an_attribute_and_a_fields_own_hypotheses(self):
+        self.bad("structure Pair where\n  @[simp] slp : R\n", "'slp' is not on")
+        self.bad("structure Pair where\n  slope (h : 0 < 1) : R\n", "needs words")
+        self.good("structure Pair where\n  slope (positive : 0 < 1) (x : R) : R\n")
+
     def test_a_constructor_is_not_a_field(self):
         self.assertEqual(self.full_names("structure Pair where\n  mk ::\n  slope : R\n"), ["Pair", "Pair.slope"])
 
@@ -133,6 +138,9 @@ class NamingRule(unittest.TestCase):
     def test_what_may_stand_before_a_declaration(self):
         self.assertEqual(self.full_names("@[simp] @[inline] def a := 1\nnonrec theorem b : 1 = 1 := p\nopen Nat in theorem c : 1 = 1 := p\n"),
                          ["a", "b", "c"])
+        self.assertEqual(self.full_names("theorem\n  a : 1 = 1 := p\npublic def b := 1\n@[expose] public meta def c := 1\n"
+                                         "@[implemented_by foo [x]] def d := 1\ninstance (priority := (low + 1)) e : A := p\n"),
+                         ["a", "b", "c", "d", "e"])
         self.assertEqual(self.full_names("class abbrev Two := A\nnamespace A\ndef _root_.B.d := 1\nend A\n"), ["Two", "B.d"])
 
     def test_the_shipped_lists(self):
@@ -206,6 +214,9 @@ class WholeScript(unittest.TestCase):
             self.write(rel, "def rsumTwo (n : Nat) : Nat := n\n")
             self.fails(f"{rel}:1 rsumTwo: ")
             os.remove(os.path.join(self.root, rel))
+        self.write("lean-library/FusedAlgebra/build/New.lean", "def rsumTwo (n : Nat) : Nat := n\n")
+        self.fails("rsumTwo: ")
+        shutil.rmtree(os.path.join(self.root, "lean-library/FusedAlgebra/build"))
         self.write("lean-library/build/New.lean", "def rsumTwo (n : Nat) : Nat := n\n")
         self.assertEqual(self.run_tool("--check")[0], 0)
 
@@ -232,12 +243,34 @@ class WholeScript(unittest.TestCase):
         self.assertEqual(self.run_tool("--check")[0], 0)
         self.fails("rsumTwo was not on this list before", "--base", "HEAD")
 
-    def test_a_line_widened_by_hand_fails(self):
-        lean = "theorem {} (h : 1 = 1) : 1 = 1 := p\n"
-        self.write(BASE, lean.format("eq") + "theorem two (h : 1 = 1) : 1 = 1 := p\n")
-        self.write(OLD, "eq variables\ntwo variables\n")
+    def test_a_stricter_check_may_list_what_was_there_already(self):
+        """The base has these two facts and no line for them, as if the check of its day let them through."""
+        lean = "theorem eq (h : 1 = 1) : 1 = 1 := p\ntheorem two (positive : 1 = 1) : 1 = 1 := p\n"
+        words = REPO["docs/naming/words.txt"] + "positive\n"
+        self.write("docs/naming/words.txt", words)
+        self.write(BASE, REPO[BASE] + lean)
         self.commit()
-        self.write(OLD, "eq variables\ntwo name+variables\n")
+        self.write(OLD, "eq variables\nrsum name\ntwo name\n")
+        self.assertEqual(self.run_tool("--check", "--base", "HEAD")[0], 0)
+        self.write(BASE, REPO[BASE] + lean.replace("positive", "h"))           # an old name, but a hypothesis made worse now
+        self.write(OLD, "eq variables\nrsum name\ntwo name+variables\n")
+        self.fails("two was not on this list before", "--base", "HEAD")
+
+    def test_one_name_in_two_files_of_a_package_fails(self):
+        self.write("lean-library/FusedAlgebraTest/New.lean", "def rsum (rsm : Nat) : Nat := rsm\n")
+        self.fails("already declares this name")
+        os.remove(os.path.join(self.root, "lean-library/FusedAlgebraTest/New.lean"))
+        self.write("lean-causal-composition/New.lean", REPO[BASE].splitlines()[1] + "\n")
+        self.assertEqual(self.run_tool("--check")[0], 0)
+
+    def test_a_line_widened_by_hand_fails(self):
+        lean = "theorem two ({} : 1 = 1) : 1 = 1 := p\n"
+        self.write("docs/naming/words.txt", REPO["docs/naming/words.txt"] + "positive\n")
+        self.write(BASE, lean.format("positive"))
+        self.write(OLD, "two name\n")
+        self.commit()
+        self.write(BASE, lean.format("h"))
+        self.write(OLD, "two name+variables\n")
         self.assertEqual(self.run_tool("--check")[0], 0)
         self.fails("two was not on this list before", "--base", "HEAD")
 

@@ -42,11 +42,12 @@ No name ends in a prime mark. If two facts would get the same name, say what set
 - a word missing from [words.txt](naming/words.txt). Add it in the same pull request if it is a good one;
 - a part of a small fact that is neither a piece nor something its statement names. A piece may be added to [pieces.tsv](naming/pieces.tsv) only if Mathlib or core Lean already spells names with it;
 - `yield_`, `view_as_` or `is_` on something that is not a listed move;
-- a retired word, a prime mark, the wrong case, a hypothesis not named in words, or `k` used as a count.
+- a retired word, a prime mark, the wrong case, a hypothesis not named in words, or `k` used as a count;
+- one full name declared in two files of the same package.
 
 `python3 tools/names.py --why NAME` explains one name. Tests: [test_names.py](../tools/tests/test_names.py), and [test_rename.py](../tools/tests/test_rename.py) for the renaming script.
 
-Names from before the rule are let through by a list in each package: [math](../lean-library/tools/old_names.txt), [physics](../lean-causal-composition/tools/old_names.txt), [Mathlib edition](../lean-library-mathlib/tools/old_names.txt). The lists only shrink: a finished name comes off with `python3 tools/names.py`, and on a pull request CI fails if a list has a line that main doesn't. A renamed name may keep a line for its `variables`, never for the name itself, so an old name can't be swapped for a new one that also breaks the rule.
+Names from before the rule are let through by a list in each package: [math](../lean-library/tools/old_names.txt), [physics](../lean-causal-composition/tools/old_names.txt), [Mathlib edition](../lean-library-mathlib/tools/old_names.txt). The lists only shrink: a finished name comes off with `python3 tools/names.py`, and on a pull request CI fails if a list has a line that main doesn't. A renamed name may keep a line for its `variables`, never for the name itself, so an old name can't be swapped for a new one that also breaks the rule. When a change makes the check itself stricter, a name that main already has, and that already breaks the stricter rule there, may go on a list; a name the change brings in may not.
 
 **Left to the reviewer:** whether the words are the best ones, whether a sentence says what the statement says, whether a name matches its neighbours, whether two names sit too close, whether a thing is defined twice, and whether it does one job.
 
@@ -55,6 +56,7 @@ Names from before the rule are let through by a list in each package: [math](../
 - the letters of values: `(val : Nat)` passes, so the roles under Variables are the reviewer's to check;
 - hypotheses declared by `variable`, after the colon (`: ∀ positive : 0 < x, …`) or in square brackets (`[h : Fact (0 < x)]`);
 - functions defined inside another one, by `where` or `let rec`;
+- a field whose type starts on the next line, and a declaration after an attribute with brackets two deep;
 - a hypothesis whose type has no relation sign and isn't a test defined in this repo or one of Lean's usual ones (`IsUnit x`, `Even n` are seen);
 - the case of a definition or a field that doesn't say what it hands back;
 - `k` used as a count when its type isn't `Nat` or `Fin`, or beside `circK k`;
