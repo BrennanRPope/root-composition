@@ -11,4 +11,4 @@ mathlib	CircleOp.one_add_mpow	CircleOp.slope_of_circ_power_equal_power_of_slope	
 math	CircleOp.foldCirc_lift	CircleOp.slope_of_circ_aggregate_equal_product_of_slopes	Dec 25, 2026	1 + the aggregate of a list on dial 1 = the product of the slopes
 mathlib	CircleOp.one_add_foldCirc	CircleOp.slope_of_circ_aggregate_equal_product_of_slopes	Dec 25, 2026	1 + the aggregate of a list on dial 1 = the product of the slopes
 math	CircFound.FusedPeano.circ_eq'	CircFound.FusedPeano.circ_eq_add_add_mul	Dec 25, 2026	a ∘ b = a + b + a·b, in the foundations built on counting
-math	CircleOp.aggregate_lift	CircleOp.slope_of_circK_aggregate_equal_product_of_slopes	Dec 26, 2026	1 + k·(the aggregate of a chain on dial k) = the product of the slopes
+math	CircleOp.aggregate_lift	CircleOp.slope_of_circK_aggregate_equal_product_of_slopes	Dec 25, 2026	1 + k·(the aggregate of a chain on dial k) = the product of the slopes
