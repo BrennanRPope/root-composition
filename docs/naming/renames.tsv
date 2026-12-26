@@ -218,3 +218,22 @@ physics	Checkerboard.circ_three	Checkerboard.circK_circK_eq_add	Dec 26, 2026	a c
 physics	AppendOnly.det_stepMat	AppendOnly.determinant_stepMat	Dec 26, 2026	one step has determinant μ
 physics	AppendOnly.det_steps	AppendOnly.determinant_steps	Dec 26, 2026	n steps have determinant μ^n
 physics	QuantumAction.M2.ext'_iff	CircleOp.TwoByTwoMatrix.ext_iff	Dec 26, 2026	two matrices are equal exactly when their entries are
+physics	Relativity.B2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	Relativity.B2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	Relativity.B2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	Relativity.B2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	Relativity.B2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	Relativity.B2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	Relativity.B2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	SimpleLaws.Ray	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	SimpleLaws.Ray.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	SimpleLaws.Ray.A	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	SimpleLaws.Ray.B	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	SimpleLaws.Ray.C	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	SimpleLaws.Ray.D	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	SimpleLaws.Ray.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	CircleOp.ReflectionPositivity.add4	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry (it took its matrices as four numbers in brackets)
+physics	CircleOp.ReflectionPositivity.smul4	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number (it took its matrices as four numbers in brackets)
+physics	CircleOp.ReflectionPositivity.mul4	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product (it took its matrices as four numbers in brackets)
+physics	OwnZeroTick.turnMul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product (it took its matrices as four numbers in brackets)
+physics	Checkerboard.circK_circK_eq_add	Checkerboard.circK_circK_eq_add_add_smul_add_smul	Dec 26, 2026	the same chain of three, its right side spelled further

@@ -3,7 +3,7 @@
   ==========================================================================================================
 
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/3_3_3_3_1__algebraic-joint/README.md and
-  its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no imports.
+  its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`.
 
   Brennan, Dec 3, 2026: "Let's keep hammering away ... from a purely mathematical approach", then, on axiom 7 and the
   tensor product, "I feel strongly that we should include [it] ... as well as we can". Round 4 of 3.3.3.3 left axiom 7

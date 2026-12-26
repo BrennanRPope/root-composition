@@ -3,7 +3,7 @@
   ================================================================
 
   Companion: topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/
-  README.md and its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no imports.
+  README.md and its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`.
 
   Brennan, Dec 3, 2026: "Let's work on deriving 7 and 7", then "Yes, 6 and 7". Flagged axiom 6 says the turns at a
   cell are multiplications by its values; flagged axiom 7 says two cells combine as a product (the real tensor
