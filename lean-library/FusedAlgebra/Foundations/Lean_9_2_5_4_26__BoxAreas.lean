@@ -205,7 +205,7 @@ theorem floor_sum_le_ceiling_sum (H : Heights a b) : ∀ (N : Nat) (L U : List (
     Familiar name: every lower Darboux sum is at most every upper Darboux sum (common refinement). Mathlib: no single
     lemma; `MeasureTheory` builds the integral another way.
     Standard terms: lower and upper Darboux sums (analysis; Mathlib `BoxIntegral`); left and right Riemann sums, interval bounds (numerical computing).
-    Was: yield floor box sum at most ceiling box sum (naming pass, Dec 14, 2026: "All of them"). -/
+    Was: yield floor box sum at most ceiling box sum (renamed in the naming pass of Dec 14, 2026). -/
 theorem yield_lower_box_sum_at_most_upper_box_sum (H : Heights a b) {L U : List (α × α × α × α)} {s : α}
     (hL : Pieces a b (IsFloorOn H) s L) (hU : Pieces a b (IsCeilingOn H) s U) (he : pieceEnd s L = pieceEnd s U) :
     pieceSum s L ≤ pieceSum s U :=

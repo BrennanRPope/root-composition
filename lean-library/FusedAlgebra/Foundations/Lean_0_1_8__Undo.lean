@@ -11,8 +11,8 @@
   across the diagonal y = x, the inverse function, and composing the two gives y = x, the element 0. A flat line
   (slope 1 + k·a = 0, the wall) has no mirror image that is a function, so the wall has no undo.
 
-  The undo is a field that an element carries, not a new operation (his fields rule, Dec 13, 2026: "first check to
-  see whether it could be done as a field"). `InvertibleOnDial k a` is a with its undo attached as data, the way
+  The undo is a field that an element carries, not a new operation (the fields rule of Dec 13, 2026: before adding
+  a move, check whether it could be a field). `InvertibleOnDial k a` is a with its undo attached as data, the way
   Mathlib's `Invertible` carries ⅟a and a graphics engine stores a transform together with its inverse. Because the
   undo is data, nothing has to be found or chosen: removing a known part is one composition.
 

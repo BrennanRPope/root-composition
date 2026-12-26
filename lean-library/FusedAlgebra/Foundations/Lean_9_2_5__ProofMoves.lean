@@ -71,7 +71,7 @@ scoped infixr:90 " ⊚ " => Aff.comp
     dial 0 included, and turns the composition into composition of maps (`view_as_affine_map_compose`).
     Example: on dial 1, the number 2 is the line y = 3x + 2.
     Standard terms: affine map (mathematics; Mathlib `AffineMap`); affine transform (graphics, CSS `matrix`, Three.js `Matrix3`); gain and offset, y = mx + b (engineering calibration).
-    Was: view as line (naming pass, Dec 14, 2026: "All of them"). -/
+    Was: view as line (renamed in the naming pass of Dec 14, 2026). -/
 def view_as_affine_map (k a : R) : Aff R := lawMap k a
 
 /-! ## 2. The moves -/
@@ -99,7 +99,7 @@ theorem view_as_affine_map_compose (k a b : R) : view_as_affine_map k (circK k a
     the slope is multiplicative; the weighted lift x ↦ 1 + k·x is a monoid map.
     Mathlib: `AffineMap.linear_comp` (ours: `AffineMap.linear` is the slope), `map_mul`.
     Standard terms: slopes multiply under composition, the chain rule for lines (mathematics; Mathlib `AffineMap.linear`); scales multiply (graphics); gains multiply in series (engineering); magnifications multiply (optics).
-    Was: yield stretch of composition equal product of stretches (naming pass, Dec 14, 2026: "All of them"). -/
+    Was: yield stretch of composition equal product of stretches (renamed in the naming pass of Dec 14, 2026). -/
 theorem yield_slope_of_composition_equal_product_of_slopes (f g : Aff R) :
     (f ⊚ g).slope = f.slope * g.slope := rfl
 
@@ -132,7 +132,7 @@ theorem swap_middle (k a b c d : R) :
 Mathlib: `Function.Injective.eq_iff` (ours: the lift is injective on every dial).
     Was: by_lift (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Standard terms: faithful representation (algebra; Mathlib `AffineMap.ext` for the maps themselves); comparing by canonical form (computer science).
-    Was: yield equal numbers by equal lines (naming pass, Dec 14, 2026: "All of them").
+    Was: yield equal numbers by equal lines (renamed in the naming pass of Dec 14, 2026).
 -/
 theorem yield_equal_numbers_by_equal_affine_maps {k a b : R} (h : view_as_affine_map k a = view_as_affine_map k b) : a = b := by
   rw [← view_as_affine_map_intercept k a, h, view_as_affine_map_intercept]
@@ -197,7 +197,7 @@ def Aff.iter (f : Aff R) : Nat → Aff R
 Mathlib: `Monoid.npow` on `Weighted k`; `Function.iterate`.
     Was: climb (view_as_affine_map_climb) (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Standard terms: iterate of a map (mathematics; Mathlib `Nat.iterate`, `f^[n]`, monoid `pow`); repeated application, a fold (computer science); repeated transform (graphics); linear recurrence, compound growth (engineering, finance).
-    Was: yield line of composition power equal iterated line (naming pass, Dec 14, 2026: "All of them").
+    Was: yield line of composition power equal iterated line (renamed in the naming pass of Dec 14, 2026).
 -/
 theorem yield_affine_map_of_composition_power_equal_iterated_affine_map (k a : R) (n : Nat) : view_as_affine_map k (wpow k a n) = Aff.iter (view_as_affine_map k a) n := by
   induction n with
@@ -293,7 +293,7 @@ end Field
     Was: carry (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it),
     and by_slopes for the slopes setting.
     Standard terms: composition of affine maps (mathematics; Mathlib `AffineMap.comp`); transform composition, matrix multiply (graphics, Three.js `Matrix4.multiply`); function composition (computer science).
-    Was: view as composed lines (naming pass, Dec 14, 2026: "All of them").
+    Was: view as composed lines (renamed in the naming pass of Dec 14, 2026).
 -/
 syntax "view_as_composed_affine_maps" (" [" Lean.Parser.Tactic.simpLemma,* "]")? : tactic
 macro_rules
@@ -342,7 +342,7 @@ end NormalFormField
     Formal: a tactic: `simp only [moves_norm]`, the simp set of the one written form.
     Was: moves_normalize (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Standard terms: normal form, canonical form (term rewriting, computer science; Mathlib tactics `ring_nf`, `abel`).
-    Was: view as canonical composition form (naming pass, Dec 14, 2026: "All of them").
+    Was: view as canonical composition form (renamed in the naming pass of Dec 14, 2026).
 -/
 macro "view_as_composition_normal_form" : tactic => `(tactic| simp only [moves_norm])
 

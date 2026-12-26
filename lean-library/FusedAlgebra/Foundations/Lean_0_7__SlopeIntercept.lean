@@ -39,7 +39,7 @@ structure Aff (R : Type) where
       (since Dec 14, 2026).
       Standard terms: slope (mathematics, y = mx + b); the linear part of an affine map (Mathlib `AffineMap.linear`);
       scale (graphics, Three.js `scale`); gain (signal processing and control); multiplier (dynamics).
-      Was: stretch (renamed in the naming pass, Dec 14, 2026: "All of them"). -/
+      Was: stretch (renamed in the naming pass of Dec 14, 2026). -/
   slope : R
   /-- **b**: a line's intercept b, read as Lean's own field access `f.b`.
       Plain words: Where the line crosses the vertical axis: what you get back when you feed it zero.

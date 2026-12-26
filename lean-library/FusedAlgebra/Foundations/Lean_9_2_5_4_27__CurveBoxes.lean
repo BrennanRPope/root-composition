@@ -155,7 +155,7 @@ theorem curve_area_le_ceiling_sum (c : NumberCurve a b) (hab : a ≤ b) {U : Lis
     `GammaTFormToInfinity.yield_number_curve_area_between_lower_and_upper_box_sums_with_one_box`, was yield number
     curve area between height bounds times width). Mathlib: `MeasureTheory.integral_mono`, `intervalIntegral.integral_mono_on`.
     Standard terms: Darboux integral squeezed by lower and upper sums (analysis; Mathlib `intervalIntegral`); quadrature with an error bound (numerical computing, engineering).
-    Was: yield number curve area between floor and ceiling box sums (naming pass, Dec 14, 2026: "All of them"). -/
+    Was: yield number curve area between floor and ceiling box sums (renamed in the naming pass of Dec 14, 2026). -/
 theorem yield_number_curve_area_between_lower_and_upper_box_sums (c : NumberCurve a b) (hab : a ≤ b)
     {L U : List (α × α × α × α)} (hL : Pieces a b (IsFloorOn c.value) a L) (heL : pieceEnd a L = b)
     (hU : Pieces a b (IsCeilingOn c.value) a U) (heU : pieceEnd a U = b) :

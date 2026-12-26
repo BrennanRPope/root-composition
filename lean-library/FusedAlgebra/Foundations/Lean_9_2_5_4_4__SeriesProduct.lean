@@ -425,7 +425,7 @@ theorem sign_within {c : α} (hc : c = 1 ∨ c = 0 ∨ c = -1) {u U : α} (hu : 
 
 /-! ## Terms of the series: bounded, and moving slowly -/
 
-/-- Each term xᵏ/k! of the exponential series grows with x, for x ≥ 0. -/
+/-- Each term of the exponential series keeps order for numbers that aren't negative: 0 ≤ x ≤ y gives xᵏ/k! ≤ yᵏ/k!. -/
 theorem expTerm_le_of_le {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) : ∀ k, expTerm x k ≤ expTerm y k := fun k => by
   have hw : ∀ k : Nat, (0 : α) ≤ ((k : α) + 1)⁻¹ := fun k =>
     inv_nonneg_of_pos (by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k); constructive_linarith)

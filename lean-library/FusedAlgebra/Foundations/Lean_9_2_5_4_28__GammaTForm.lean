@@ -9,7 +9,7 @@ is ∫ t^(s−1) e^(−t) dt. At a fraction s = (n + 1)/q its height t^(n/q)·t^
 Substituting t = u^q turns it into q times the area of u^n·e^(−u^q), the height page 9.2.5.4.21 built Γ at
 fractions from (`yield_equal_area_by_substitution_of_gamma_height`).
 
-Move review round 2 (Dec 14, 2026, "Generalize it"): the substitution is proved once for any rising-times-falling
+Generalized in round 2 of the move review (Dec 14, 2026): the substitution is proved once for any rising-times-falling
 height R(t)·F(t) (`yield_equal_area_by_substitution_of_rising_falling_power_map`, pulled-back curve `powerPullback`: u^Q·R(u^q) times
 F(u^q)), and Γ's height is its named setting.
 
@@ -439,7 +439,7 @@ theorem area_le_scaled_pullback_ceiling (N m : Nat) :
 
 /-- **The rising-falling, power-map setting of yield equal area by substitution** (the move is on page 9.2.5.4.36;
     merged Dec 14, 2026). The map is g(u) = u^q and the height is any rising part times a falling part.
-    Was: the move yield equal area by power substitution (move review round 2, Dec 14, 2026: "Generalize it", from the
+    Was: the move yield equal area by power substitution (generalized in round 2 of the move review, Dec 14, 2026, from the
     Γ-only version to any curve).
 
     Layman's: stretching the ruler by t = u^q changes an area only by the stretch. For any height made of a rising

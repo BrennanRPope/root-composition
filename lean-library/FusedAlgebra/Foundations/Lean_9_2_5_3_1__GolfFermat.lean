@@ -40,7 +40,7 @@ open CircleOp CircleOp.Cube Lean.Grind Moves
     Formal: for p prime, 0 < k < p and k·N = p·M: p ∣ N (so p ∣ C(p, k)).
 Mathlib: `Nat.Prime.dvd_choose_self`.
     Standard terms: p divides the binomial coefficient C(p, k) for 0 < k < p (number theory; Mathlib `Nat.Prime.dvd_choose_self`); freshman's dream, the Frobenius map (algebra, coding theory).
-    Was: yield prime divides combination count (naming pass, Dec 14, 2026: "All of them"). -/
+    Was: yield prime divides combination count (renamed in the naming pass of Dec 14, 2026). -/
 theorem yield_prime_divides_binomial_coefficient {p k N M : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) (h : k * N = p * M) :
     p ∣ N :=
   WholeNumberFacts.Coprime.dvd_of_dvd_mul_left (coprime_of_lt hp hk0 hkp) ⟨M, h⟩
