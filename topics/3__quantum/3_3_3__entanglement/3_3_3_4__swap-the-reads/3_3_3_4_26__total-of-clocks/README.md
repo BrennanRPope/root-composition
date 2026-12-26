@@ -64,7 +64,7 @@ So this isn't offered as a [shared piece](../../../../../docs/BOTH-SIDES.md). *W
 
 - *How such a total could be read.* Compare a strand with a part of itself that stays still. Asked whether the two go together or against each other, the difference of the counts would go by the arrow and not by its square. To prove: that such averages tick by the pull, and that a far look nobody tells of never shows in them.
 - *Content as a rest on the total,* joined to 4.4.36.
-- *The quiet pull* over any ordered numbers, not only whole ones. It would then take in the four-clock proof of 0.4.4.5.1, and one proof could go.
+- *The quiet pull* over any ordered numbers, not only whole ones. It would then take in the four-clock proof of 0.4.4.5.1, and one proof could go. That proof is in the mathematics package, and mathematics can't cite physics, so the quiet pull has to move there first. Sections 1 to 3 of the Lean file use no physics axiom and no reading, and belong there.
 
 ## Files
 
@@ -82,6 +82,11 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_26__TotalOfClocks.lean`
 | Piece | Status |
 |---|---|
 | Equal and opposite pulls leave the total motion alone | known since Newton |
-| Quiet only where linked clocks agree | known: the kernel of a net's Laplacian, one dimension for each cluster |
+| Quiet only where linked clocks agree | known: the kernel of a net's Laplacian, one dimension for each cluster (Chung 1997, chapter 1) |
 | A total of strands is a clock exactly when all are pulled alike, and hides what they do to each other | ours as a statement; a short step from the first row, and not expected to be new |
 | All of it in Lean, for any finite net, in whole numbers and without choice | ours |
+
+## Sources
+
+- F. R. K. Chung, *Spectral Graph Theory*, American Mathematical Society, 1997: the kernel of a net's Laplacian. Cited from general knowledge.
+- I. Newton, *Principia*, 1687, corollary 3 to the laws of motion: equal and opposite pulls leave the total motion alone. Cited from general knowledge.

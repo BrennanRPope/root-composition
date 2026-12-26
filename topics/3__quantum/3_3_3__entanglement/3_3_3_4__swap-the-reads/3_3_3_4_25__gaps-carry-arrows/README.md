@@ -24,7 +24,7 @@ Take any recipe that makes arrows from the clocks' values now and before. It may
 
 One argument covers any strength and any number of directions. *A tick keeps the arrows' totals.* Of the clocks' values it keeps only one thing that adds, their common motion, because a pull is quiet only where linked clocks agree ([3.3.3.4.26](../3_3_3_4_26__total-of-clocks/README.md)). So every total an arrow has must be a multiple of that one number.
 
-Such recipes do exist (`recipeFromUndoneTick`), so the no isn't about nothing. *Not covered:* a recipe that doesn't add. It would treat two pages of a record differently together than apart.
+Such recipes do exist (`recipeFromUndoneTick`), so the no isn't about nothing. *Not covered:* a recipe that doesn't add, which would treat two pages of a record differently together than apart; and a recipe that reads further back than one tick.
 
 ## 2. What carries it through
 
@@ -39,27 +39,31 @@ This is more than a new name for the arrow. The two readings follow the rules cl
 
 **On a line only.** In a plane or in space, a motion and one gap for each direction are too few numbers: the step of [3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md) has four parts a cell in a plane and eight in space, against three and four readings. Section 1's no, and section 4, hold in any number of directions.
 
-**And these clocks are the strand's own.** If they were the clocks of the world, a look here would show next door at once: the clock there has moved and has a gap, and when the strand is found here both are nought (check W3). So the link needs two named readings:
+**And these clocks are the strand's own.** If they were the clocks of the world, a look here would show next door at once: the clock there has moved and has a gap, and when the strand is found here both are nought (check W3). So the link needs two readings put in:
 
 1. *a gap is a reading of its own;*
 2. *each strand has its own set of these clocks, and only looks reach them.*
 
+Both readings are put in on this page only. Neither is adopted, neither is one of the named readings of [docs/AXIOMS.md](../../../../../docs/AXIOMS.md), and no core result rests on them.
+
 The second is the big one. It says that the clocks gravity works on and the clocks that make up a strand's arrow follow one rule without being the same clocks. [3.3.3.4.26](../3_3_3_4_26__total-of-clocks/README.md) takes up what could join them.
 
-## 3. One small fact, a job on each side
+## 3. One small fact, read on each side
 
-*Gaps that come from one table total nought round a ring.* Two results rest on it ([both-sides table](../../../../../docs/shared-pieces.tsv)):
+*Gaps that come from one table total nought round a ring.*
 
 - **Quantum:** a look leaves an arrow that no table of values gives.
-- **Relativity:** a ring of clocks can be set to one time exactly when its gaps total nought (`ring_of_clocks_agrees_if_and_only_if_total_gap_zero`), and letting each clock move its own zero doesn't change that total (`total_gap_unchanged_by_own_zeros`).
+- **Clocks:** a ring of clocks can be set to one time exactly when its gaps total nought (`ring_of_clocks_agrees_if_and_only_if_total_gap_zero`), and letting each clock move its own zero doesn't change that total (`total_gap_unchanged_by_own_zeros`).
 
 The fact is short: each value is added once and taken away once. What it says on the two sides isn't the same news, though. For clocks it is a condition that nature can meet or miss. Known physics: round a turning ring the total isn't nought, which is the Sagnac effect. That isn't proved here. For the arrow it says that a look *always* leaves a climb, if the arrow found points across at all.
+
+**It isn't offered as a [shared piece](../../../../../docs/BOTH-SIDES.md).** On the relativity side the result above is the fact itself with its converse added: nothing in it pulls or moves. *What that side would take:* a proved result about clocks that pull, or frames that move, which needs the total. For instance, that core result 2.11's pull never changes a ring's total gap.
 
 ## 4. The look is what tells the two halves apart
 
 ![Two panels. A far gap that ticks takes the old gap, adds one motion and takes the other away: the parts make one whole, and shares and any rest are left here. If someone may look, the far pages can be wiped, and only shares are left](figures/gc2_a_far_look_takes_the_rest.png)
 
-[3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md) has one result for clocks and arrows: if nobody can tell whether a rule here or a far step came first, the rule is a rest plus fixed shares, and the rest stays only where the far step's parts make one whole. Two far steps, taken in turn:
+[3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md) has one result for clocks and arrows: if nobody can tell whether a rule here or a far step came first, the rule is a rest plus fixed shares, and the rest stays only where the far step's parts make one whole. (Clocks and arrows as the two halves of one result is the wording of a proposal for core result 2.11, on that page. It is under review and not adopted.) Two far steps, taken in turn:
 
 | Far away | The rule here is | Whose rule |
 |---|---|---|
@@ -67,6 +71,8 @@ The fact is short: each value is added once and taken away once. What it says on
 | a gap ticks, *and someone may look* | fixed shares and no rest: it adds, exactly (`adds_if_and_only_if_trades_with_far_gap_and_look`) | arrows |
 
 *Picture:* a look wipes a page. A rule that writes its rest on a wiped page would give the look away.
+
+**How much is new here.** Trading places with a far look comes to one plain condition, that the rule writes nought on a blank page. So these are 3.3.3.4.24's result with the rest set to nought. What this page adds is the reading that a look wipes a page.
 
 The same goes for any far step that adds up weighted pages, if at least two of them count: with a far look, the rule here adds, whatever the weights total (`adds_if_and_only_if_trades_with_far_row_and_look`). So the arrows half doesn't need a far step that adds two pages, put in as such. A far gap that ticks and a far look are enough.
 
@@ -85,6 +91,7 @@ What survived is the smallest change: keep the gaps, and drop the demand that th
 
 ## Future work
 
+- *A relativity result that needs a ring's total gap.* Take a ring of clocks that pull as core result 2.11 says, or frames in motion round a loop, and prove something about them that can't be had without the total. Section 3's fact would then serve both sides.
 - *More than one direction.* Read more than motions and gaps, for instance the gap of a gap round a small square, or show that fewer parts will do.
 - *Two tied strands* need an arrow for each *pair* of cells. The readings are then the pair's too, and no longer a set for each strand.
 - *What joins a strand's clocks to the world's.* See [3.3.3.4.26](../3_3_3_4_26__total-of-clocks/README.md).
@@ -98,18 +105,18 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_25__GapsCarryArrows.lea
 
 - Whole numbers, up to one scale for everything. The strengths are m² out of m² + k² where the log's own tick is used.
 - Section 1's recipe adds and keeps step with the tick; some of the arrow stays and some goes; every cell can be reached from every other; and the world isn't so small that two steps lead back.
-- Section 2: one line of cells, one strand, and the two named readings above. That a strand's answers can be places is a reading too, as on 3.3.3.4.17.
+- Section 2: one line of cells, one strand, and the two readings above. Both are put in on this page only. Neither is adopted, neither is one of the named readings of docs/AXIOMS.md, and no core result rests on them. That a strand's answers can be places is a reading too, as on 3.3.3.4.17.
 - Section 4: the same rule is used on every page of one shared table; a look keeps a page or wipes it. That nature's far-apart steps hide their order this way is a given, not a result.
 
 ## Known vs new
 
 | Piece | Status |
 |---|---|
-| Differences of one function round a closed loop total nought; a system of gaps comes from values exactly when they do | known: standard |
+| Differences of one function round a closed loop total nought; a system of gaps comes from values exactly when they do | known: standard. The repo has the first part already for steps counted from 0 to m, on any dial (`Moves.yield_aggregate_equal_by_closed_loop_of_corrections`, with `CircleOp.E.rsum_telescope` and `CircleOp.E.rsum_eq_of_closed_loop` on dial 0). Here it is for any finite set with a step and its undoing, in whole numbers; neither covers the other |
 | A wave on a net as a quantum state needs parts for the links, not only for the points | known: Costa, Jordan and Ostrander 2017 |
 | Clocks can be set to one time all over only if every round trip closes; on a turning ring it doesn't | known: Sagnac 1913; Minguzzi 2010 |
 | Far looks that never show force rules that add | known: Gisin 1990; Simon, Bužek and Gisin 2001 |
-| The no for every recipe that adds; motion and gap as readings that carry the arrow through every look; the far look as what takes the rest away, for any weighted far step; one fact behind a look and a ring of clocks | ours as statements and Lean proofs, each a short step from known mathematics. Not new physics |
+| The no for every recipe that adds; motion and gap as readings that carry the arrow through every look; the reading that a far look wipes a page, so that 3.3.3.4.24's rest has to be nought, for any weighted far step | ours as statements and Lean proofs, each a short step from known mathematics. Not new physics |
 
 ## Sources
 

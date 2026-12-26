@@ -8,16 +8,20 @@
   1. What breaks. `gaps_of_one_table_total_zero`: gaps between the values of one table total nought round a ring. `look_leaves_arrow_of_no_table`: so no table of values gives the arrow that a look leaves in one cell. `ring_of_clocks_agrees_if_and_only_if_total_gap_zero`: the same number says whether a ring of clocks can be set to one time.
   2. No cleverer recipe. There are recipes from values (`recipeFromUndoneTick`), and `recipe_from_values_makes_proportional_totals`: any adding recipe from values now and before, however far it reaches, in any number of directions. `no_recipe_from_values_makes_both_looks`.
   3. What carries it. `every_arrow_is_one_motion_and_one_gap`; `arrow_of_ticked_readings`; `readings_carry_arrow_through_every_history`: a clock's motion and its gap to the neighbour, through any ticks and looks.
-  4. The two halves. `trades_with_far_gap_if_and_only_if_rest_and_shares`: a far gap that ticks is a far step of 3.3.3.4.24 with weights 1, 1 and −1, so it leaves fixed shares and any rest. `adds_if_and_only_if_trades_with_far_row_and_look`: a far look takes the rest away, whatever weighted pages the far step adds up. `adds_if_and_only_if_trades_with_far_gap_and_look` is the case of the far gap.
+  4. The two halves. `trades_with_far_gap_if_and_only_if_rest_and_shares`: a far gap that ticks is a far step of 3.3.3.4.24 with weights 1, 1 and −1, so it leaves fixed shares and any rest. A far look asks one plain thing of a rule here, that it writes nought on a blank page. `adds_if_and_only_if_trades_with_far_row_and_look`: so the result of 3.3.3.4.24 with the rest set to nought is adding. `adds_if_and_only_if_trades_with_far_gap_and_look` is the case of the far gap.
+
+  Two readings are put in here, and neither is adopted: a gap is a reading of its own (`Readings`), and each strand has its own set of these clocks, which only looks reach (`lookReadings`).
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_24__FarStepAndRest
 import CausalComposition.Topics.Lean_3_3_3_4_26__TotalOfClocks
+import FusedAlgebra.Topics.Lean_0_3_1__E
 
 namespace GapsCarryArrows
 
 open HiddenOrderForcesAdding AnyNumberOfSteps EvenHere SquaresHere OnlyTheRecordCounts WhyOnlyTheRecord TheTickMixesArrows HandsOnALine
 open TwoMirrors hiding tick ticked
 open FarStepAndRest TotalOfClocks
+open CircleOp.E (rsum)
 
 variable {C : Type}
 
@@ -65,11 +69,6 @@ end Finite
 
 /-! ### The same number for a ring of clocks -/
 
-/-- Total of the first i steps. -/
-def sumOfFirst (gap : Nat → Int) : Nat → Int
-  | 0 => 0
-  | i + 1 => sumOfFirst gap i + gap i
-
 /-- A ring of n + 1 clocks. -/
 def ring (n : Nat) : Row (Fin (n + 1)) where
   next i := if e : i.val < n then ⟨i.val + 1, Nat.succ_lt_succ e⟩ else ⟨0, Nat.succ_pos n⟩
@@ -86,13 +85,14 @@ def ring (n : Nat) : Row (Fin (n + 1)) where
       rw [dite_eq_left (show i.val - 1 < n from Nat.lt_of_lt_of_le (Nat.sub_lt pos (by decide)) (Nat.le_of_lt_succ i.isLt))]
       exact Nat.sub_add_cancel pos)
 
-theorem total_eq_sumOfFirst (n : Nat) (gap : Nat → Int) : (total fun i : Fin n => gap i.val) = sumOfFirst gap n := by
-  have below : ∀ m, m ≤ n → (total fun i : Fin n => if i.val < m then gap i.val else 0) = sumOfFirst gap m := fun m => by
+/-- A total over the first n cells, in the library's own running sum. -/
+theorem total_eq_rsum (n : Nat) (gap : Nat → Int) : (total fun i : Fin n => gap i.val) = rsum gap n := by
+  have below : ∀ m, m ≤ n → (total fun i : Fin n => if i.val < m then gap i.val else 0) = rsum gap m := fun m => by
     induction m with
     | zero => exact fun _ => (total_congr fun i => (ite_eq_right (Nat.not_lt_zero _)).trans (Int.zero_mul 0).symm).trans ((total_times 0 fun _ => 0).trans (Int.zero_mul _))
     | succ m ih =>
       intro within
-      show _ = sumOfFirst gap m + gap m
+      show _ = rsum gap m + gap m
       rw [← ih (Nat.le_of_succ_le within), ← total_unit (fun i : Fin n => gap i.val) ⟨m, within⟩, ← total_add]
       refine total_congr fun i => ?_
       show _ = _ + gap i.val * unit ⟨m, within⟩ i
@@ -112,19 +112,19 @@ theorem ring_of_clocks_agrees_if_and_only_if_total_gap_zero (n : Nat) (gap : Fin
   · exact fun ⟨value, fits⟩ => (total_congr fits).trans (gaps_of_one_table_total_zero _ value)
   · intro closes
     let step : Nat → Int := fun i => if e : i < n + 1 then gap ⟨i, e⟩ else 0
-    have closed : sumOfFirst step (n + 1) = 0 := by
-      rw [← total_eq_sumOfFirst, ← closes]
+    have closed : rsum step (n + 1) = 0 := by
+      rw [← total_eq_rsum, ← closes]
       exact total_congr fun i => dite_eq_left i.isLt
-    refine ⟨fun j => sumOfFirst step (j.val + 1), fun j => ?_⟩
+    refine ⟨fun j => rsum step (j.val + 1), fun j => ?_⟩
     have here : step j.val = gap j := dite_eq_left j.isLt
-    have climb : sumOfFirst step (j.val + 1) = sumOfFirst step j.val + gap j := congrArg (sumOfFirst step j.val + ·) here
-    show _ = sumOfFirst step (j.val + 1) - sumOfFirst step ((if j.val = 0 then _ else _ : Fin (n + 1)).val + 1)
+    have climb : rsum step (j.val + 1) = rsum step j.val + gap j := congrArg (rsum step j.val + ·) here
+    show _ = rsum step (j.val + 1) - rsum step ((if j.val = 0 then _ else _ : Fin (n + 1)).val + 1)
     by_cases e : j.val = 0
     · rw [ite_eq_left e, climb]
-      show _ = sumOfFirst step j.val + gap j - sumOfFirst step (n + 1)
+      show _ = rsum step j.val + gap j - rsum step (n + 1)
       rw [closed, e]; show _ = 0 + gap j - 0; constructive_ring
     · rw [ite_eq_right e, climb]
-      show _ = sumOfFirst step j.val + gap j - sumOfFirst step (j.val - 1 + 1)
+      show _ = rsum step j.val + gap j - rsum step (j.val - 1 + 1)
       rw [Nat.sub_add_cancel (Nat.pos_of_ne_zero e)]; constructive_ring
 
 /-! ## 2. No cleverer recipe -/
@@ -371,7 +371,7 @@ end NoRecipe
 
 /-! ## 3. What carries the arrow -/
 
-/-- What is read of a line of clocks: how each one moved, and its gap to the one before. The gap is a reading of its own. -/
+/-- What is read of a line of clocks: how each one moved, and its gap to the one before. The first reading enters here: a gap is a reading of its own, and need not come from two values. It is put in, and not adopted. -/
 structure Readings (C : Type) where
   motion : C → Int
   gap : C → Int
@@ -412,7 +412,7 @@ theorem arrow_of_ticked_readings (o : Row C) (k m : Int) (r : Readings C) : arro
   · rw [turned.1]; simp only [arrowOf, tickReadings]; rw [o.there]; constructive_ring
   · rw [turned.2]; simp only [arrowOf, tickReadings]; constructive_ring
 
-/-- What a look leaves of the readings, if the strand is found among the cells that say yes: nought everywhere else. -/
+/-- What a look leaves of the readings, if the strand is found among the cells that say yes: nought everywhere else. Here the second reading enters: each strand has its own set of these clocks, and only looks reach them. It is put in, and not adopted. -/
 def lookReadings (kept : C → Bool) (r : Readings C) : Readings C := ⟨fun j => if kept j then r.motion j else 0, fun j => if kept j then r.gap j else 0⟩
 
 omit [Entries C] [DecidableEq C] in
@@ -476,7 +476,7 @@ variable {ι : Type}
 /-- A rule here trades places with a far gap's tick. Far away the new gap is the old one, plus one clock's motion, less the other's. Do that to the pages first, or use the rule on each page first: the same is written. -/
 def TradesWithFarGap (f : (ι → Int) → Int) : Prop := ∀ gap ahead behind : ι → Int, f (fun i => gap i + (ahead i - behind i)) = f gap + (f ahead - f behind)
 
-/-- A rule here trades places with a far look. A far look keeps a page or wipes it. -/
+/-- A rule here trades places with a far look. A far look keeps a page or wipes it. Trading places with a far look comes to one plain condition, that the rule writes nought on a blank page. -/
 def TradesWithFarLook (f : (ι → Int) → Int) : Prop := ∀ (kept : Bool) (page : ι → Int), f (fun i => if kept then page i else 0) = if kept then f page else 0
 
 /-- How much of each page a far gap takes when it ticks: the old gap once (0), one clock's motion once (1), and the other's taken away once (2). -/
@@ -506,7 +506,7 @@ theorem trades_with_far_gap_if_and_only_if_rest_and_shares [Entries ι] [Decidab
   exact (trades_with_far_gap_if_and_only_if_trades_with_far_row f).trans <|
     (trades_with_far_row_if_and_only_if_rest_and_shares (a := 0) (b := 1) (by decide) (by decide) (by decide) f).trans ⟨And.right, fun line => ⟨whole, line⟩⟩
 
-/-- **A far look takes the rest away, and nothing else.** Plain words: let a far step add up weighted pages, at least two of them for something, and let someone far away look. If neither shows here in the order of things, the rule here adds, with no rest. The look wipes a page, and a rule that wrote its rest on a wiped page would show it. And every rule that adds hides both.
+/-- **With a far look the rest is nought, so the rule adds.** Plain words: let a far step add up weighted pages, at least two of them for something, and let someone far away look. If neither shows here in the order of things, the rule here adds, with no rest. The look's part is one condition, that a blank page gets nought: this is `adds_of_trades_with_far_row` of 3.3.3.4.24 with the rest set to nought. And every rule that adds hides both.
 Shape: the look pins the sheet to nought on a blank page.
 Formally: with weight a, weight b ≠ 0 and a ≠ b, f trades with the far step and the far look exactly when f(u + v) = f u + f v. -/
 theorem adds_if_and_only_if_trades_with_far_row_and_look {α : Type} [Entries α] [DecidableEq α] {weight : α → Int} {a b : α} (apart : a ≠ b) (first_counts : weight a ≠ 0) (second_counts : weight b ≠ 0) (f : (ι → Int) → Int) :

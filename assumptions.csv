@@ -802,7 +802,7 @@ CausalComposition.Topics.Lean_3_3_3_4_25__GapsCarryArrows,GapsCarryArrows.streng
 CausalComposition.Topics.Lean_3_3_3_4_25__GapsCarryArrows,GapsCarryArrows.strengthAlong_nonneg,yes,,,
 CausalComposition.Topics.Lean_3_3_3_4_25__GapsCarryArrows,GapsCarryArrows.ticks_keep_total_gap,yes,,yes,
 CausalComposition.Topics.Lean_3_3_3_4_25__GapsCarryArrows,GapsCarryArrows.total_comp,yes,,yes,
-CausalComposition.Topics.Lean_3_3_3_4_25__GapsCarryArrows,GapsCarryArrows.total_eq_sumOfFirst,yes,,yes,
+CausalComposition.Topics.Lean_3_3_3_4_25__GapsCarryArrows,GapsCarryArrows.total_eq_rsum,yes,,yes,
 CausalComposition.Topics.Lean_3_3_3_4_25__GapsCarryArrows,GapsCarryArrows.total_gap_unchanged_by_own_zeros,yes,,yes,
 CausalComposition.Topics.Lean_3_3_3_4_25__GapsCarryArrows,GapsCarryArrows.total_mirror,yes,,yes,
 CausalComposition.Topics.Lean_3_3_3_4_25__GapsCarryArrows,GapsCarryArrows.total_tick,yes,,yes,

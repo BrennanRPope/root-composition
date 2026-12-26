@@ -14,7 +14,7 @@ Something happens here, and something happens far away. Nobody can tell which ca
 
 That is why a clock facing a coasting clock can carry a rest, and an arrow can't when it faces a far step that adds two pages, or a far mirror.
 
-**Are they really two halves?** Of the rule, yes: the far parts make one whole or they don't, there is no third case, and that alone settles whether a rest may stay. Clocks and arrows are one example of each, and other far steps could join either side. Whether a clock and an arrow are one thing seen two ways is another matter: [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md) finds that on a line they are, with two readings put in, and that a far look is what tells the two halves apart.
+**Are they really two halves?** Of the rule, yes: the far parts make one whole or they don't, there is no third case, and that alone settles whether a rest may stay. Clocks and arrows are one example of each, and other far steps could join either side. Whether a clock and an arrow are one thing seen two ways is another matter: [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md) finds that on a line they are, with two readings put in and not adopted, and that a far look is what tells the two halves apart.
 
 ## 2.11 now, and as proposed
 
@@ -121,8 +121,8 @@ Two weights have to count. With a single far page of weight −1, bent rules sli
 
 ## Future work
 
-- *A whole far tick.* Prove that a far strand's whole tick is a far step whose parts make one whole. With the far look of [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md), which takes the rest away, the arrows half could then stand on a far strand that ticks and may be looked at, with no adding put in. That page has it for a far *gap* between clocks.
-- *A clock and an arrow as one thing* in more than one direction of space, and without the two readings that 3.3.3.4.25 puts in.
+- *A whole far tick.* Prove that a far strand's whole tick is a far step whose parts make one whole. With the far look of [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md), which asks that a blank page gets nought and so leaves no rest, the arrows half could then stand on a far strand that ticks and may be looked at, with no adding put in. That page has it for a far *gap* between clocks.
+- *A clock and an arrow as one thing* in more than one direction of space, and without the two readings that 3.3.3.4.25 puts in, neither of them adopted.
 - *The bound on how hard clocks pull,* drawn from the hidden order in place of the no-signal condition.
 
 ## Files
