@@ -93,12 +93,13 @@ check("W9 a strand keeps what the crowd loses", ok, "300 rings of eight: a stran
 
 # W10: gentler pulls over more ticks. A quarter of the share and twice the ticks turn the clock net's hands about as far
 def turned(z): return np.degrees(np.angle(z * arrow(start).conj()))
-gentler = []
-for w, ticks in ((.4, 3), (.1, 6), (.025, 12), (.00625, 24)):
-    m, h = crowd(start, w, ticks)[-1], net(start, w, ticks)[-1]
-    gentler.append((float(np.abs(turned(h)).mean()), float((np.sign(turned(h)) * turned(m)).mean()), float(np.abs(m).mean())))
-check("W10 gentler pulls over more ticks follow worse", all(11 < g[0] < 15 and g[2] < .95 for g in gentler) and all(a[1] > b[1] for a, b in zip(gentler, gentler[1:])) and gentler[0][1] > 13 and gentler[-1][1] < 2,
-      "same ring, shares .4, .1, .025 and .00625 over 3, 6, 12 and 24 ticks: the net's hands turn " + ", ".join(f"{g[0]:.0f}" for g in gentler) + " degrees, the average hands " + ", ".join(f"{g[1]:.1f}" for g in gentler) + " the same way, and are " + ", ".join(f"{g[2]:.2f}" for g in gentler) + " long")
+def follow(share, ticks):
+    m, h = crowd(start, share, ticks)[-1], net(start, share, ticks)[-1]
+    return float(np.abs(turned(h)).mean()), float((np.sign(turned(h)) * turned(m)).mean()), float(np.abs(m).mean())
+gentler = [follow(w, ticks) for w, ticks in ((.4, 3), (.1, 6), (.025, 12), (.00625, 24))]
+few, many_ticks = ([follow(w, ticks) for w in (.4, .1, .025)] for ticks in (3, 12))
+check("W10 gentler pulls over more ticks follow worse, and it's the ticks", all(11 < g[0] < 15 and g[2] < .95 for g in gentler) and all(a[1] > b[1] for a, b in zip(gentler, gentler[1:])) and gentler[0][1] > 13 and gentler[-1][1] < 2 and all(g[1] > .85 * g[0] for g in few) and all(g[1] < .15 * g[0] for g in many_ticks),
+      "same ring, shares .4, .1, .025 and .00625 over 3, 6, 12 and 24 ticks: the net's hands turn " + ", ".join(f"{g[0]:.0f}" for g in gentler) + " degrees, the average hands " + ", ".join(f"{g[1]:.1f}" for g in gentler) + " the same way, and are " + ", ".join(f"{g[2]:.2f}" for g in gentler) + " long. With the share held at .4, .1 or .025, the average hands make " + ", ".join(f"{100 * g[1] / g[0]:.0f}" for g in few) + " hundredths of the net's turn after 3 ticks, and " + ", ".join(f"{100 * g[1] / g[0]:.0f}" for g in many_ticks) + " after 12")
 
 if __name__ == "__main__":
     json.dump({"passes": sum(results.values()), "checks": results, **data}, open(os.path.join(here, "results.json"), "w"), indent=1)
