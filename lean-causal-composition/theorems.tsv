@@ -1567,8 +1567,6 @@ CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.lean_hype
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.light_iff_wall	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.past_wall	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Wall.undo_flips	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.M2.ext	propext
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.M2.ext_iff	propext
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.M3.ext	propext
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.M3.ext_iff	propext
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.Works.a12	propext, Quot.sound
@@ -1608,10 +1606,6 @@ CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.hyper_m
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.lin_zero	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.log_mass_not_zigzag	propext
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.loop_twice_spin	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.m_a	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.m_b	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.m_c	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.m_d	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_keeps_size	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_shell_plane	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.mass_skew	propext, Quot.sound
@@ -1624,19 +1618,11 @@ CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.off_twi
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.offset_size	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.offset_turns_back	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.one_plane_too_small	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.p_a	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.p_b	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.p_c	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.p_d	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.parity	propext
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.plane_is_full	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.psc_eq_zero	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.pythagorean_rule	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.real_turn_grows	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.s_a	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.s_b	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.s_c	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.s_d	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.same_tick_ratio	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.selfPow_eq_wpow	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.selfPow_hom	propext, Quot.sound
