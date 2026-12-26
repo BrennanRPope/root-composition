@@ -60,3 +60,5 @@ lines.append('ALL PASS: only p=2 keeps all three' if ok else 'SOMETHING FAILED')
 txt = "\n".join(lines); print(txt)
 open('checks_shape_output.txt', 'w').write(txt+"\n")
 json.dump(res, open('results_shape.json', 'w'), indent=1)
+if not ok:
+    raise SystemExit(1)

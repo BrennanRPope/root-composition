@@ -367,8 +367,9 @@ checks, which CI runs on every push, are listed in [`tools/checks_framework.txt`
 test the framework itself, and adding to that list is the maintainer's call. A check that needs a Python package not
 in [`tools/requirements-checks.txt`](tools/requirements-checks.txt) should say so in the pull request.
 
-**Never make a check pass by weakening it.** If a claim turns out false, the write-up changes, not the test. A closed
-result whose check records a failure on purpose goes in `tools/checks_retired.txt`, so CI never shows red on purpose.
+**Never make a check pass by weakening it.** If a claim turns out false, the write-up changes, not the test. A script
+that records a miss on purpose goes in `tools/checks_retired.txt`, so CI never shows red on purpose. The whole script stops
+running then, its passing checks too.
 
 **SHA256SUMS.** Many newer folders carry a `SHA256SUMS` file: the SHA-256 hash of each file in the folder, one per
 line, so a reader can confirm the files are the ones the write-up describes. To verify a folder, run

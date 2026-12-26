@@ -129,3 +129,5 @@ open('checks_div_output.txt', 'w').write(txt + "\n")
 json.dump({'props': {str(n): out[n] for n in out}, 'zero_divisor': zd,
            'residual': {str(n): resid[n] for n in resid}, 'spacetime': {str(n): st[n] for n in st}},
           open('results_div.json', 'w'), indent=1)
+if not ok:
+    raise SystemExit(1)

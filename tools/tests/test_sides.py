@@ -5,15 +5,13 @@ repo is read or changed, apart from copying the two tools. How tests work here: 
 
     python3 -m unittest discover -s tools/tests
 """
-import os
-import shutil
 import subprocess
 import sys
-import tempfile
 import unittest
 
-TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, TOOLS)
+from small_repo import REAL_TOOLS, SmallRepo
+
+sys.path.insert(0, REAL_TOOLS)
 import lean_packages as lp
 
 COUNTING = "lean-library/FusedAlgebra/Topics/Lean_1_1__Counting.lean"
@@ -35,31 +33,17 @@ REPO = {
 }
 
 
-class SmallRepo(unittest.TestCase):
+class SidesRepo(SmallRepo):
+    TOOLS = ("sides.py", "lean_packages.py")
+    FILES = REPO
+
     def setUp(self):
-        self.root = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.root)
-        for path, text in REPO.items():
-            self.write(path, text)
-        os.makedirs(os.path.join(self.root, "tools"))
-        for tool in ("sides.py", "lean_packages.py"):
-            shutil.copy(os.path.join(TOOLS, tool), os.path.join(self.root, "tools", tool))
+        super().setUp()
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
         self.sides()  # writes the tables of docs/MATH-AND-PHYSICS.md
 
-    def write(self, path, text):
-        full = os.path.join(self.root, path)
-        os.makedirs(os.path.dirname(full), exist_ok=True)
-        with open(full, "w", encoding="utf-8") as f:
-            f.write(text)
-
-    def read(self, path):
-        with open(os.path.join(self.root, path), encoding="utf-8") as f:
-            return f.read()
-
     def sides(self, *flags):
-        r = subprocess.run([sys.executable, "tools/sides.py", *flags], cwd=self.root, capture_output=True, text=True)
-        return r.returncode, r.stdout + r.stderr
+        return self.run_tool("sides.py", *flags)
 
     def assert_caught(self, *words):
         code, said = self.sides("--check")
@@ -68,7 +52,7 @@ class SmallRepo(unittest.TestCase):
             self.assertIn(word, said)
 
 
-class Check(SmallRepo):
+class Check(SidesRepo):
     def test_a_repo_in_order_passes(self):
         code, said = self.sides("--check")
         self.assertEqual(code, 0, said)
@@ -105,14 +89,14 @@ class Check(SmallRepo):
         self.assert_caught("stale")
 
 
-class Move(SmallRepo):
+class Move(SidesRepo):
     def test_a_misplaced_file_is_caught_then_moved_with_every_mention_of_it(self):
         self.write("docs/sides.tsv", REPO["docs/sides.tsv"] + "4.1/Orbits\tmath\tyes\tOnly arithmetic.\n")
         self.assert_caught(ORBITS, "sits in the physics package")
         self.sides("--move")
         moved = "lean-library/FusedAlgebra/Topics/Lean_4_1__Orbits.lean"
-        self.assertTrue(os.path.exists(os.path.join(self.root, moved)))
-        self.assertFalse(os.path.exists(os.path.join(self.root, ORBITS)))
+        self.assertTrue(self.exists(moved))
+        self.assertFalse(self.exists(ORBITS))
         self.assertEqual(self.read("topics/4__gravity/4_1__orbits/Draft.lean"), "import FusedAlgebra.Topics.Lean_4_1__Orbits\n")
         self.assertIn("import FusedAlgebra.Topics.Lean_4_1__Orbits\n", self.read("lean-library/FusedAlgebra.lean"))
         self.assertNotIn("Orbits", self.read("lean-causal-composition/CausalComposition.lean"))

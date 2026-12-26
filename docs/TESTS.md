@@ -26,6 +26,7 @@ theorem lists.
 | a definition in the math library, `lean-library/FusedAlgebra/…/Lean_<code>__<Name>.lean` | `lean-library/FusedAlgebraTest/Lean_<code>__<Name>.lean`, the same file name |
 | a definition in the physics library | the same, in `lean-causal-composition/CausalCompositionTest/`. The first such test adds the folder, with the two settings that `lean-library/lakefile.toml` has for tests, and a step in `ci.yml` |
 | a build check in `lean-library/LibraryChecks.lean` | `lean-library/FusedAlgebraTest/LibraryChecks.lean`, on small theorems made up for the test |
+| a whole check command, with the list of known cases it reads | the same folder, on a small library written to a temporary folder: `LibraryChecksRepeatedFacts.lean` is the pattern |
 | a tool, `tools/<name>.py` | `tools/tests/test_<name>.py` |
 | how a move is called | not here: its one example in `Lean_9_2_5__MoveExamples.lean` |
 | a number or a picture on a page | not here: the page's own check script ([CI-COVERAGE.md](CI-COVERAGE.md)) |
@@ -58,7 +59,7 @@ A new theorem, a renamed theorem or a reworded page needs none.
 
 **For a tool,** use Python's own `unittest`. Build a small repo in a temporary folder, break one thing, run the real tool
 there, and check that it fails and says why. Test one repo that is in order too, so a tool that always complains is caught.
-[test_sides.py](../tools/tests/test_sides.py) is the pattern.
+[test_sides.py](../tools/tests/test_sides.py) is the pattern, and `small_repo.py` next to it makes the folder.
 
 **Then see it fail.** Change the definition or the tool on a copy and run the test. A test that still passes isn't testing it.
 
@@ -81,5 +82,4 @@ Not tested yet, most fundamental first:
 - **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
 - **Numbers as shrinking brackets** (e, π, logs, areas): that a bracket holds the number its name says.
 - **The physics definitions:** no test yet, and it is where a definition is furthest from the plain words it stands for.
-- **The tool that decides whether a check passed** (`tools/run_checks.py`), then the ones that keep the lists of claims, theorems
-  and assumptions (`claims.py`, `theorem_lists.py`, `assumptions.py`).
+- **The tools that keep the lists of claims, theorems and assumptions** (`claims.py`, `theorem_lists.py`, `assumptions.py`).
