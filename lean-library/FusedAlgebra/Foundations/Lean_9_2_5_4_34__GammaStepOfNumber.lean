@@ -37,12 +37,14 @@ section MinFacts
 variable {α : Type} [LE α] [Std.IsLinearOrder α] [DecidableLE α]
 attribute [local instance] minOfLe
 
+/-- The smaller of two numbers is at most the first. -/
 theorem min_le_left (a b : α) : min a b ≤ a := by
   show (if a ≤ b then a else b) ≤ a
   split
   · exact Std.IsPreorder.le_refl a
   · exact (Std.IsLinearPreorder.le_total a b).resolve_left (by assumption)
 
+/-- The smaller of two numbers is at most the second. -/
 theorem min_le_right (a b : α) : min a b ≤ b := by
   show (if a ≤ b then a else b) ≤ b
   split

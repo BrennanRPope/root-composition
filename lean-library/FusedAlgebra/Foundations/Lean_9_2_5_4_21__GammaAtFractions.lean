@@ -56,6 +56,7 @@ theorem scale_one_equal (x : Bracket α) : scale 1 x ≈ x := by
   intro n ε hε
   refine ⟨1 * x.lo n, x.lo n, scale_holds 1 (holds_lo x n), holds_lo x n, ?_, ?_⟩ <;> constructive_linarith
 
+/-- Turning fractions into brackets keeps their order: p ≤ q gives the same for their brackets. -/
 theorem ofRat_le_ofRat {p q : α} (h : p ≤ q) : ofRat p ≤ ofRat q := fun _ => h
 
 theorem le_add_of_zero_le {x y : Bracket α} (hy : ofRat (0 : α) ≤ y) : x ≤ add x y := by
@@ -105,6 +106,7 @@ theorem exp_neg_antitone {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) : exp (-y) �
 
 /-! ## Powers past 1 -/
 
+/-- A power of a number that is at least 1 is at least 1. -/
 theorem one_le_pow {u : α} (hu : 1 ≤ u) : ∀ n : Nat, 1 ≤ u ^ n
   | 0 => by rw [OrderedFieldFacts.pow_zero]; exact OrderedFieldFacts.le_refl
   | n + 1 => by

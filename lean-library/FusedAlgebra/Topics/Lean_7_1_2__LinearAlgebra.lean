@@ -87,12 +87,14 @@ theorem one_add_smul_circK (k : R) (x y : TwoByTwoMatrix R) :
     add one (smul k (circK k x y)) = mul (add one (smul k x)) (add one (smul k y)) := by
   apply TwoByTwoMatrix.ext <;> simp only [circK, add, mul, smul, one] <;> constructive_ring
 
+/-- The operation on two-by-two matrices can be grouped either way: (x ∘ y) ∘ z = x ∘ (y ∘ z). -/
 theorem circ_assoc (x y z : TwoByTwoMatrix R) : circ (circ x y) z = circ x (circ y z) := by
   apply TwoByTwoMatrix.ext <;> simp only [circ, add, mul] <;> constructive_ring
 
 theorem circ_zero (x : TwoByTwoMatrix R) : circ x zero = x := by
   apply TwoByTwoMatrix.ext <;> simp only [circ, add, mul, zero] <;> constructive_ring
 
+/-- Composing with the zero matrix on the left changes nothing: 0 ∘ x = x. -/
 theorem zero_circ (x : TwoByTwoMatrix R) : circ zero x = x := by
   apply TwoByTwoMatrix.ext <;> simp only [circ, add, mul, zero] <;> constructive_ring
 

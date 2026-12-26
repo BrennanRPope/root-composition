@@ -393,6 +393,7 @@ end Telescope
 /-! ## Closing in on y -/
 
 
+/-- If a is at most b plus every positive gap, however small, then a is at most b. -/
 theorem le_of_le_add_every {a b : 𝕜} (h : ∀ δ : 𝕜, 0 < δ → a ≤ b + δ) : a ≤ b := by
   apply OrderedFieldFacts.le_of_lt_imp_false; intro hc
   have := h ((a - b) / 2) (by constructive_linarith); constructive_linarith

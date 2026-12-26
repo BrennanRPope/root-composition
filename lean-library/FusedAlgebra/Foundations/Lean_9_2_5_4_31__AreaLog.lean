@@ -49,7 +49,7 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 
 /-! ## Powers on [−X, X] -/
 
--- `one_pow_rat`: same statement as `Moves.Limits.GammaTFormToInfinity.one_pow_rat`, kept there (one proof per fact, Dec 17, 2026).
+-- `one_pow_rat`: same statement as `OrderedFieldFacts.one_pow`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- tⁿ stays within Xⁿ of 0 on [−X, X]. -/
 theorem pow_within {X : 𝕜} : ∀ n : Nat, BoundedBy (fun t => t ^ n) (-X) X (X ^ n)

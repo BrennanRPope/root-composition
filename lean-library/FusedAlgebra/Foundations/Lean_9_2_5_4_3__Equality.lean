@@ -238,6 +238,7 @@ theorem mul_assoc (x y z : Bracket α) : mul (mul x y) z ≈ mul x (mul y z) := 
 theorem mul_one (x : Bracket α) : mul x (ofRat (1 : α)) ≈ x := by
   bracket_ring
 
+/-- Multiplying a sum of brackets multiplies each part: x·(y + z) ≈ x·y + x·z, equal as limits. -/
 theorem mul_add (x y z : Bracket α) : mul x (add y z) ≈ add (mul x y) (mul x z) := by
   bracket_ring
 

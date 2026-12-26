@@ -302,6 +302,7 @@ theorem secondCoef_nonneg {X : α} (hX : 0 ≤ X) : ∀ k, 0 ≤ secondCoef X k
     have h2 := expTerm_nonneg hX k
     exact yield_product_keeps_sign_above_zero .weak (show (0 : α) ≤ expTerm X k + X * secondCoef X k by constructive_linarith) hw
 
+/-- The first-power term of the exponential series is x itself: x¹/1! = x. -/
 theorem expTerm_one_eq_self (x : α) : expTerm x 1 = x := by
   have h : (((0:Nat):α) + 1)⁻¹ = 1 := by rw [Semiring.natCast_zero, OrderedFieldFacts.zero_add, OrderedFieldFacts.inv_one]
   show 1 * (x * (((0:Nat):α) + 1)⁻¹) = x

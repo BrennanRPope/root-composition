@@ -27,6 +27,7 @@ variable {R : Type} [Ring R]
 /-- The operation with values that need not commute; k is the dial. -/
 def circN (k a b : R) : R := a + b + k * a * b
 
+/-- Slopes multiply in order, also where a and b don't commute, as long as the dial k commutes with everything: 1 + k·(a ∘ b) = (1 + k·a)(1 + k·b). -/
 theorem lift (k a b : R) (hk : ∀ x : R, k * x = x * k) :
     1 + k * circN k a b = (1 + k * a) * (1 + k * b) := by
   unfold circN

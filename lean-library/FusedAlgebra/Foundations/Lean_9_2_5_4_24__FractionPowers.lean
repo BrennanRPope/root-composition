@@ -75,6 +75,7 @@ theorem powNum_nonneg {x : Bracket α} (hx : ofRat (0 : α) ≤ x) (k : Nat) : o
 
 /-! ## Equal powers, equal numbers -/
 
+/-- Powers keep order for numbers that aren't negative: 0 ≤ b ≤ a gives bᵏ ≤ aᵏ. -/
 theorem pow_le_pow_of_le {a b : α} (hb : 0 ≤ b) (h : b ≤ a) (k : Nat) : b ^ k ≤ a ^ k :=
   (pow_between hb h k).2
 

@@ -450,6 +450,7 @@ theorem condensation (a : Nat → α) (ha : Antitone1 a) (hpos : ∀ k, 0 ≤ a 
 
 end OrderedField
 
+/-- A whole number is less than 2 to its power: n < 2ⁿ. -/
 theorem lt_pow2 : ∀ n : Nat, n < 2 ^ n
   | 0 => by decide
   | n + 1 => by have := lt_pow2 n; have := one_le_pow2 n; rw [Nat.pow_succ]; constructive_linarith

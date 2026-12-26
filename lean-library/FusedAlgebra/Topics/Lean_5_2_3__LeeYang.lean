@@ -271,7 +271,7 @@ theorem ring_zero_at_q1 (n : Nat) : pottsRing (1 : R) (-1) (n + 1) = 0 := by
   have : (0 : R) ^ (n + 1) = 0 := by constructive_arith
   rw [this]; constructive_ring
 
--- `one_pow'`: same statement as `CircleOp.one_pow'` on the base page, kept there (one proof per fact).
+-- `one_pow'`: same statement as `OrderedFieldFacts.one_pow`, kept there (one proof per fact).
 
 /-- q = 2 (the circle operation, k = 1) is a zero exactly for odd rings. -/
 theorem ring_zero_at_q2_odd (m : Nat) : pottsRing (2 : R) (-1) (2 * m + 1) = 0 := by
@@ -329,6 +329,7 @@ theorem two_pow_ge_four (n : Nat) (hn : 2 ≤ n) : (4 : Int) ≤ 2 ^ n := by
     · rcases (show m = 1 by constructive_linarith) with h; subst h; decide
     · have := ih hm; rw [Int.pow_succ]; constructive_linarith
 
+/-- A power of the integer −1 is 1 or −1. -/
 theorem neg_one_pow_cases (n : Nat) : ((-1 : Int)) ^ n = 1 ∨ ((-1 : Int)) ^ n = -1 := by
   induction n with
   | zero => left; rfl

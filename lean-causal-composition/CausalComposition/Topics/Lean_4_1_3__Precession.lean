@@ -111,9 +111,11 @@ theorem swap_pure (k a b c d e f : Moves.Fraction) :
       = Q.smul (2 * k) (cross3 (pure a b c) (pure d e f)) := by
   ext <;> simp [circ, Q.add, Q.sub, Q.smul, Q.mul, cross3, pure] <;> constructive_ring
 
+/-- The cross product of u and v is at right angles to u. -/
 theorem cross_perp_left (u v : Q) : dot3 u (cross3 u v) = 0 := by
   simp [dot3, cross3]; constructive_ring
 
+/-- The cross product of u and v is at right angles to v. -/
 theorem cross_perp_right (u v : Q) : dot3 v (cross3 u v) = 0 := by
   simp [dot3, cross3]; constructive_ring
 

@@ -86,6 +86,7 @@ private theorem inv_mul' {r s : α} (hr : r ≠ 0) (hs : s ≠ 0) : (r * s)⁻¹
 
 /-! ## A. Arrows: whole-number powers and their sums -/
 
+/-- A power of a nonzero number is nonzero. -/
 theorem pow_ne (p : α) (hp : p ≠ 0) : ∀ a : Nat, p ^ a ≠ 0
   | 0 => by rw [pow_zero]; exact one_ne
   | n + 1 => by rw [pow_succ]; exact mul_ne_zero (pow_ne p hp n) hp

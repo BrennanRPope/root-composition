@@ -66,13 +66,16 @@ theorem Aff.apply_comp (f g : Aff R) (x : R) :
     (Aff.comp f g).apply x = f.apply (g.apply x) := by
   unfold Aff.comp Aff.apply; dsimp only; constructive_ring
 
+/-- Composing affine maps can be grouped either way: (f ∘ g) ∘ h = f ∘ (g ∘ h). -/
 theorem Aff.comp_assoc (f g h : Aff R) :
     Aff.comp (Aff.comp f g) h = Aff.comp f (Aff.comp g h) := by
   unfold Aff.comp; apply Aff.ext' <;> simp only <;> constructive_ring
 
+/-- Composing with the identity map on the left changes nothing. -/
 theorem Aff.id_comp (f : Aff R) : Aff.comp Aff.id f = f := by
   unfold Aff.comp Aff.id; apply Aff.ext' <;> simp only <;> constructive_ring
 
+/-- Composing with the identity map on the right changes nothing. -/
 theorem Aff.comp_id (f : Aff R) : Aff.comp f Aff.id = f := by
   unfold Aff.comp Aff.id; apply Aff.ext' <;> simp only <;> constructive_ring
 
