@@ -40,8 +40,19 @@ def text_of(rel):
 
 
 def in_reach(rel, text, package):
-    """Whether a Lean file sees this package's names: the Mathlib edition and the core packages are never imported together."""
-    mathlib = rel.startswith("lean-library-mathlib/") or bool(re.search(r"^import Mathlib", text, re.M))
+    """Whether a Lean file sees this package's names. The Mathlib edition and the core packages have the same module names, so no
+    file imports both. A folder with a lakefile of its own says which it is built on; elsewhere a file that imports Mathlib
+    belongs with the edition."""
+    mathlib = rel.startswith("lean-library-mathlib/") or bool(re.search(r"^import Mathlib\b", text, re.M))
+    folder = os.path.dirname(rel)
+    while folder:
+        lakefile = os.path.join(ROOT, folder, "lakefile.toml")
+        if os.path.exists(lakefile):
+            built_on = re.findall(r'^path = ".*?([\w-]+)/?"', text_of(lakefile), re.M)
+            if "lean-library" in built_on or "lean-causal-composition" in built_on:
+                mathlib = False
+            break
+        folder = os.path.dirname(folder)
     return mathlib == (package == "mathlib")
 
 

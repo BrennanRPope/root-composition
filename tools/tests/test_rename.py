@@ -14,11 +14,16 @@ BASE = "lean-library/FusedAlgebra/Base.lean"
 USES = "lean-causal-composition/CausalComposition/Uses.lean"
 OWN = "topics/own/Own.lean"
 EDITION = "lean-library-mathlib/FusedAlgebra/Basic.lean"
+LINKED = "topics/linked"
+USE = "theorem used_here (a : R) : a = a := CircleOp.circ_lift a\n"
 REPO = {
     BASE: "namespace CircleOp\ntheorem circ_lift (a : R) : a = a := p\ntheorem circ_lift' (a : R) : a = a := circ_lift a\nend CircleOp\n",
     USES: "theorem used (a : R) : a = a := CircleOp.circ_lift a\n",
     OWN: "theorem circ_lift (a : Nat) : a = a := p\ntheorem two : 1 = 1 := (circ_lift 1).trans (CircleOp.circ_lift 1)\n",
     EDITION: "namespace CircleOp\ntheorem circ_lift (a : R) : a = a := p\nend CircleOp\n",
+    LINKED + "/lakefile.toml": '[[require]]\nname = "FusedAlgebra"\npath = "../../lean-library"\n',
+    LINKED + "/Links/One.lean": "import Mathlib.Order\nimport FusedAlgebra.Base\n" + USE,
+    "topics/loose/Loose.lean": "import Mathlib.Order\nimport FusedAlgebra.Basic\n" + USE,
     "docs/page.md": "It rests on `circ_lift`.\n",
     "CHANGELOG.md": "Added `circ_lift`.\n",
     "docs/naming/renames.tsv": "package\told\tnew\twhat it is\n",
@@ -65,6 +70,10 @@ class Rename(unittest.TestCase):
     def test_the_other_edition_and_the_history_are_left_alone(self):
         self.assertEqual(self.read(EDITION), REPO[EDITION])
         self.assertEqual(self.read("CHANGELOG.md"), REPO["CHANGELOG.md"])
+
+    def test_a_file_that_uses_mathlib_beside_the_core_library_is_renamed(self):
+        self.assertIn("CircleOp.slope_of_circ a", self.read(LINKED + "/Links/One.lean"))
+        self.assertEqual(self.read("topics/loose/Loose.lean"), REPO["topics/loose/Loose.lean"])       # built on the edition
 
     def test_verify(self):
         self.assertEqual(self.run_tool("--verify", "HEAD").returncode, 0)
