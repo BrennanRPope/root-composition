@@ -32,7 +32,7 @@ This doesn't need the strength, the number of neighbours or the exact form: any 
 
 ![Eight arrows in a ring, all of length one. Twenty straight ticks later they have eight different lengths](figures/sp2_lengths_drift.png)
 
-None of the three things looked at on this page does. [3.3.3.4.27](../3_3_3_4_27__held-length/README.md) has the answer for every step that hides its order: no arrow's own step can, once it feels a neighbour.
+None of the three things looked at on this page does. [3.3.3.4.27](../3_3_3_4_27__held-length/README.md) has the answer for every step that is straight on arrows, which is what hiding the order from a far step that adds pages leaves: if such a step reads the arrow's own hand and a neighbour's, it can't hold the length. The exception below composes turns and is not of that kind.
 
 - **Undoing** doesn't. The straight tick is undone by the same rule run backwards (`arrow_tick_undone_by_itself`), and lengths still drift.
 - **Its own zero, a turn and a size together,** doesn't. The straight tick has it (`arrow_tick_keeps_turn_zero`).

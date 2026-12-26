@@ -28,7 +28,7 @@ Other whole numbers may join in only if they balance. Pulls by two or more gaps 
 > **What a mix of arrows loses of its square is the spread between them:** over every pair of histories, both shares times the square of the distance between their arrows.
 > (`square_lost_by_mix_equal_spread`, for any finite number of histories and any shares)
 
-Used on a clock that goes on as it went, a share of whole pulls gives both at once (`mix_of_pulled_and_coasting_hand_turns_by_sine_and_loses_link_cost`):
+Used on a clock that goes on as it went, turning once more by its last turn, a share of whole pulls gives both at once (`mix_of_pulled_and_coasting_hand_turns_by_sine_and_loses_link_cost`):
 
 - sideways, the sum moves by the share times the **sine** of the gap;
 - its square falls short by both shares times twice **one minus the cosine**, which is the clock net's own cost for that link.
@@ -123,6 +123,8 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_28__SineFromWholeSteps.
 
 - Finitely many histories, each with a whole-number share. Hands are whole-number arrows of one length; everything is grown by a common number in place of fractions.
 - In Lean the sine is a sideways part and the cosine a forward part. No angle is used.
+- A clock goes on by *turning* as before, so each history's hand keeps its length. On 3.3.3.4.27 clocks go on *straight*, twice now less before as arrows, and lose their length even with no pull. That loss isn't in the price worked out here: all of the price is the mix's.
+- The order that every history hides is that of two such ticks, one here and one far away. It isn't hidden from a far step that adds up arrows, which is the order 3.3.3.4.27 asks about. The mix itself is straight on arrows, but it isn't what a history does.
 - Whether a history pulls is settled without reading the clocks or the far strand.
 - Proved for one neighbour. With more, the shares of the neighbours' pulls add up where each history is pulled by one neighbour at most; that is not in Lean.
 - The strand starts with nothing across. The tick is 3.3.3.4.19's.

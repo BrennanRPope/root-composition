@@ -2,22 +2,22 @@
 
 # What holds an arrow's length?
 
-**What this is.** A clock can be drawn as an arrow whose length never changes: a hand on a face. This page asks what could hold that length, when the clock feels its neighbours and nobody can tell which of two far-apart clocks ticked first. **Not the arrow's own step.** Proved in Lean, for any number of hands: a step that hides its order and holds an arrow's length reads one hand at most. The length is held in one of two other places, by the whole record or by counting in whole marks. Parent: [3.3.3.4](../README.md).
+**What this is.** A clock can be drawn as an arrow whose length never changes: a hand on a face. This page asks what could hold that length, when the clock feels its neighbours and nobody can tell which of two far-apart clocks ticked first. **Not the arrow's own step, if that step is straight on arrows and reads a neighbour as well.** Proved in Lean, for any number of whole-number hands of length five: a step that hides its order from a far step that adds weighted pages, and holds the length of the arrow it writes, reads one hand at most. So it can't read its own hand and a neighbour's. The length can be held in two other places: by the whole record, or by counting in whole marks, where a step composes turns and isn't of this kind (section 4). Parent: [3.3.3.4](../README.md).
 
 ![Twelve black hands of one length. Read one hand and turn it, and twelve blue answers still have one length. Read two hands and add them, and orange answers fill the disc from nought to ten](figures/hl1_one_hand_or_two.png)
 
-*Picture:* a turned hand is still a hand. Two hands added can cancel, or stretch to twice the length.
+*Picture:* a turned hand is still a hand (here turned by 3 and 4, and brought back to length five). Two hands added can cancel, or stretch to twice the length.
 
 ## 1. One arrow reads one hand
 
 A step writes one new arrow from any finite number of hands. A *hand* is a whole-number arrow of length five, and there are twelve of them, a face with twelve marks.
 
-> **If nobody can tell whether the step or a step far away came first, and the new arrow has the same length whatever the hands show, then for each hand the step either doesn't read it, or reads nothing else.**
+> **If nobody can tell whether the step or a far step that adds weighted pages came first, and the new arrow has the same length whatever the hands show, then for each hand the step either doesn't read it, or reads nothing else.**
 > (`one_hand_at_most_is_read_when_order_hidden_and_length_held`)
 
 *Why.* A hidden order leaves a rest plus fixed shares ([3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md)). Turn one hand right round. If the length stays, what that hand adds must stand at right angles to all the rest that is written. But one hand, turned all the way round, already points everywhere in the plane. No direction is left for a second hand, or for a rest.
 
-It is one argument, for any number of hands and any shares. The one hand that is read can be turned, mirrored or stretched.
+It is one argument, for any number of hands and any shares. The one hand that is read can be turned, mirrored or stretched. It can be the arrow's own or a neighbour's: a copy of a neighbour's hand keeps its length too. What can't be had is both.
 
 **Four marks wouldn't have told.** With hands at the quarter turns only, some steps that read two hands slip through (check W3). Twelve marks are enough.
 
@@ -36,10 +36,10 @@ That is the shape a quantum tick already has. So the record can hold what no arr
 
 | Side | What the one result does there | |
 |---|---|---|
-| **Relativity** | Clocks that go on as they went and pull on each other can't be hands, for any pull with a zero of its own and a hidden order, with any number of neighbours. Going on already reads two arrows, now and before | `length_of_pulled_hand_not_held` |
-| **Quantum theory** | A strand's tick ([3.3.3.4.19](../3_3_3_4_19__hands-on-a-line/README.md)) holds the total over all cells and the length in no cell, since each cell reads itself and the next | `tick_of_strand_holds_total_and_length_of_no_cell` |
+| **Relativity** | Clocks whose arrows go on straight (next is twice now less before, as in 3.3.3.4.23's straight tick) can't be hands. That is so with no pull at all, and no pull puts the length back if it hides its order from an adding far step, has a zero of its own and doesn't read *before*, with any number of neighbours | `length_of_pulled_hand_not_held` |
+| **Quantum theory** | A strand's tick ([3.3.3.4.19](../3_3_3_4_19__hands-on-a-line/README.md)) lets the length go in every cell whose next cell is another one, since each cell reads itself and the next. It holds the total over all cells (`tick_of_strand_holds_total`), which is 3.3.3.4.19's result read on hands | `tick_of_strand_holds_length_of_no_cell` |
 
-Both proofs go through the result of section 1, so it is offered as a [shared piece](../../../../../docs/BOTH-SIDES.md). *How much it does there:* for clocks, it takes in every such pull at once. For the strand it does less. That a cell's length changes could also be seen from two pages worked out by hand; what the result adds is the reason, which is the same one as for clocks.
+Both proofs go through the result of section 1, so it is offered as a [shared piece](../../../../../docs/BOTH-SIDES.md). *How much it does there:* for clocks, the case with no pull is one line by hand, and the result takes in every such pull at once. It is about the clock net's hands, and not yet about the whole-number clocks of core result 2.11. For the strand it does less. That a cell's length changes could also be seen from two pages worked out by hand; what the result adds is the reason, which is the same one as for clocks.
 
 ## 4. The other place: counting
 
@@ -50,9 +50,9 @@ A hand can also be kept as a mark on a dial. Then its length can't change, and s
 > **A rest, and a whole number of marks for each mark of the gap.** Up to whole rounds of the dial, that is all a pull can be if it hides its order from a far clock that coasts.
 > (`pull_on_dial_is_rest_and_whole_marks_for_each_mark`)
 
-*Why:* the graph is a straight line on rolled-up paper, and only whole slopes close up. There is no sine in it.
+*Why:* trading places with a coasting clock makes the pull straight, up to whole rounds. A pull counted in whole marks then has a whole slope. The picture shows why a dial leaves no other choice: only whole slopes close up. There is no sine in it.
 
-**And whole strengths are few.** With three directions of space, clocks can't pull on each other in whole numbers at all, if their gaps are to stay bounded ([`three_dims_whole_no_pull`](../../../../4__gravity/4_4__time-study/4_4_29__the-hunt/README.md)). That theorem is for clocks that show whole numbers and not marks on a dial, where "bounded" says nothing. So this is a pointer and not a proof about dials.
+**And whole strengths are few.** With three directions of space, clocks can't pull on each other in whole numbers at all, if their gaps are to stay bounded ([`three_dims_whole_no_pull`](../../../../4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)). That theorem is for clocks that show whole numbers and not marks on a dial, where "bounded" says nothing. So this is a pointer and not a proof about dials.
 
 ## 5. What it means for the clock net
 
@@ -60,7 +60,7 @@ The clock net draws each clock as a hand and pulls by the sine of the gap ([3.3.
 
 - **The arrows are free,** and only a total is held. The pull is straight, the order is hidden, and this is how quantum ticks work.
 - **The hands are marks on a dial.** Each holds its length, the order is hidden, and the pull goes in whole marks.
-- **Hands that feel a sine** need a step that shows its order, or they are a summary of something finer.
+- **Hands that feel a sine** need a step whose order shows on some whole-number page (hidden on hands alone is a weaker demand, not looked at here), or they are a summary of something finer.
 
 **The last one is the lead.** An average is such a summary: many dials, each pulled in whole marks, can add up to an arrow that is shorter than any of them and turns smoothly. [3.3.3.4.28](../3_3_3_4_28__sine-from-whole-steps/README.md) works that out: it does for one tick, and then the average fades. So the hand of full length can't be what a crowd shows, unless the crowd keeps something more than its average.
 
@@ -98,7 +98,7 @@ Both must rest on one result, each with a job of its own.
 
 ## How the bars came out
 
-- **Part A: a no,** proved for any number of hands and any shares, by one argument. No step feels a neighbour, hides its order and holds each hand.
+- **Part A: a no for steps that read two hands,** proved for any number of hands and any shares, by one argument. No step that hides its order from an adding far step reads its own hand and another and holds the length. A step that copies a neighbour's hand, turned or mirrored, does feel a neighbour, hide its order and hold the length. So the *yes* above asked for too little: it should have asked for the arrow's own hand as well. A copy gives the clock net no footing, since it forgets where the clock was.
 - **Part B: a condition that is needed and enough,** proved.
 - **Part C: a job on each side,** proved. The quantum one is the lighter of the two, as section 3 says.
 - **Part D: whole marks for each mark,** proved. What that leaves in three directions of space is not proved for a dial.
@@ -117,11 +117,11 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_27__HeldLength.lean`](.
 ## Assumptions
 
 - Finitely many hands, whole numbers. Strengths that are fractions are taken in by growing everything by a common number.
-- The order is hidden from a far step that adds weighted pages, at least two of the weights not nought. It is asked on all whole-number pages, not only on pages that hold hands. That is how 3.3.3.4.24 states it; asked on hands alone it would be a weaker demand, and that isn't looked at.
+- The order is hidden from a far step that adds weighted pages, at least two of the weights not nought. It is asked on all whole-number pages, not only on pages that hold hands. That is how 3.3.3.4.24 states it. (That page also holds a proposal for core result 2.11, under review. The theorems here take the hidden order as a condition and rest on nothing that isn't adopted.) Asked on hands alone it would be a weaker demand, and that isn't looked at.
 - "Held" means the same whatever the hands show, not a given number.
-- For clocks: they go on as they went, the pull has a zero of its own, and it doesn't ask what the clock showed before.
+- For clocks: the arrow goes on straight, twice now less before, part by part, and not by turning as before, which would keep the length ([3.3.3.4.23](../3_3_3_4_23__sine-pull-on-arrows/README.md) has both). The pull hides its order from the same far step, has a zero of its own, and doesn't ask what the clock showed before.
 - For the strand: the tick of 3.3.3.4.19 with both its numbers not nought, at a cell whose next cell is another one.
-- For the dial: the pull hides its order from a far clock that coasts, up to whole rounds.
+- For the dial: the pull is counted in whole marks, reads the gap as a whole number, and hides its order from a far clock that coasts, up to whole rounds.
 - The trials W2 to W4 cover small shares and a list of strengths; the theorems cover all of them.
 
 ## Known vs new
@@ -129,12 +129,15 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_27__HeldLength.lean`](.
 | Piece | Status |
 |---|---|
 | A sum of turning arrows with fixed weights keeps one length only if it has one term | known in mathematics, for arrows at every angle |
-| A step keeps the total of squares exactly when its columns stand at right angles and are equally long | known linear algebra. Here only the two columns of one hand have to match, since only hands are fed in |
+| A step keeps the total of squares exactly when its columns stand at right angles and are equally long | known linear algebra (Horn and Johnson 2013). 3.3.3.4.24 has it for steps that keep the squares on every page, and there all columns are equally long. Here only hands are fed in and a rest is allowed, so only the two columns of one hand have to match, and it goes both ways |
 | A quantum step keeps the total and not each place's share | known |
-| A pull on a dial that respects adding goes in whole steps | known: the maps of a cyclic group to itself |
+| A pull on a dial that respects adding goes in whole steps | known: the maps of a cyclic group to itself (Dummit and Foote 2004) |
 | The one-hand result from a hidden order, with twelve whole-number marks, used for clocks and for a strand | ours as a statement; a short argument, and not expected to be deep |
 | All of it in Lean, for any finite number of hands, in whole numbers and without choice | ours |
 
 ## Sources
 
-No paper was followed. The first four rows of the table are standard textbook facts, cited from general knowledge.
+- R. A. Horn and C. R. Johnson, *Matrix Analysis*, 2nd edition, Cambridge University Press, 2013, section 2.1: matrices that keep length, and their columns.
+- D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd edition, Wiley, 2004, section 2.3: cyclic groups.
+
+Both are cited from general knowledge, and so are the other known rows. No paper was followed.

@@ -15,8 +15,8 @@ def parts (u : Bool → Int) : List Int := [u false, u true]
 
 -- Three histories at (5, 0) and one at (0, 5): the sum is (15, 5), its square 250. All alike it would be 20 · 20 = 400, so 150 is lost: 3 · 1 · 50.
 #guard parts (mix (fun a : Bool => if a then 1 else 3) fun a => if a then arrowOf 0 5 else arrowOf 5 0) = [15, 5]
-#guard crossTotal (arrowOf 15 5) (arrowOf 15 5) = 250
-#guard 3 * 1 * crossTotal (arrowOf 5 (-5)) (arrowOf 5 (-5)) = 150
+#guard dot (arrowOf 15 5) (arrowOf 15 5) = 250
+#guard 3 * 1 * dot (arrowOf 5 (-5)) (arrowOf 5 (-5)) = 150
 
 -- (3, 4) turned by (0, 5) is (−20, 15). Turned back it goes the other way: (20, −15).
 #guard parts (turned (arrowOf 3 4) (arrowOf 0 5)) = [-20, 15]

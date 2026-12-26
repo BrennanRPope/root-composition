@@ -4,5 +4,5 @@ PASS  W3 four marks are too few: with hands at the quarter turns only, 128 of th
 PASS  W4 no straight pull holds a clock's hand: 49 strengths, with one, two, three and six neighbours: the length changes every time, with strength nought as well
 PASS  W5 the total is held and no cell is: ring of 8, four ticks: the squares total 200 each time, while a cell runs from 1.0 to 65.0
 PASS  W6 on a dial a pull is whole marks for each mark: 46656 pulls on a dial of 6 marks: 36 hide their order from a far clock that coasts, and they are a rest and a whole share of the gap
-PASS  W7 whole pulls and directions of space: a gap that alternates from cell to cell stays bounded for whole strengths 0 and 1 on a line, and only for 0 in two and three directions
+PASS  W7 whole pulls and directions of space: as `three_dims_whole_no_pull` says: a gap that alternates from cell to cell stays bounded for whole strengths 0 and 1 on a line, and only for 0 in two and three directions
 7 of 7 pass
