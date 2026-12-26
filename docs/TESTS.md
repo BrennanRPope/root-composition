@@ -114,9 +114,9 @@ that no input reaches. The others are gaps: add an example that tells them apart
 Run it by hand, on the files a change touches. It takes seconds for most files, and minutes for a search that calls itself.
 It is a report, not a check, and nothing depends on it. It only knows the slips it makes, so think up a few of your own as well.
 
-A count of 0 not caught only ever comes from a run that Lean finished. The script stops and says why when Lean can't run the
-examples on the definition as it stands, as before `lake test`. It counts apart the wrong versions that never came to an end,
-and it says so when a definition can't be copied and needs looking at by hand.
+A line that ends in "0 not caught" only ever comes from runs that Lean finished. The script stops and says why when Lean can't
+run the examples on the definition as it stands, as before `lake test`. Wrong versions that never ended or took Lean down are
+counted apart and named, and a definition that can't be copied is named too, to be looked at by hand.
 
 If a test shows that a definition or an axiom is wrong, don't change either to make it pass. Open an issue with the value you
 expected and the value you got.
@@ -128,8 +128,8 @@ Not tested yet, most fundamental first:
 - **The rest of the math library,** a file at a time, starting with the files most others build on.
   `python3 tools/untested_definitions.py --all` counts them by file.
 - **The other files of the proof moves:** on page 9.2.5.1 `Animate`, `Curves`, `InvariantDerivative`, `LevelSets` and
-  `ViewAsMirror`; on page 9.2.5 `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`; on page
-  9.2.5.4.53 `BracketConstructiveReals` and `NotNegative`.
+  `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`;
+  on page 9.2.5.4.53 `BracketConstructiveReals` and `NotNegative`.
 - **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
 - **Numbers as shrinking brackets** (e, π, logs, areas): that a bracket holds the number its name says.
 - **The physics definitions:** only a few have tests so far, and it is where a

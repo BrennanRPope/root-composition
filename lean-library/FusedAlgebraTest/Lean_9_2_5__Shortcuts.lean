@@ -101,6 +101,9 @@ private instance (h : Hump) (d : Nat → Fraction) (a b j : Nat) : Decidable (h.
 -- Still climbing at the end: the largest value is at the end, and never past it.
 #guard Hump.peak.top (slopes [2, 1, 1]) 0 1 1
 #guard Hump.peak.top (slopes [2, 1, 1]) 0 2 2
+#guard ¬ Hump.peak.top (slopes [2, 1, 1]) 0 2 1
+-- A gentle climb is still a climb.
+#guard Hump.peak.top (slopes [1 / 2, 1 / 2, -1]) 0 2 2
 #guard ¬ Hump.peak.top (slopes [2, 1, -1]) 0 1 2
 -- In a valley the largest value is at either end, and nowhere between.
 #guard Hump.valley.top (slopes [-1, -1, 2, 2]) 0 3 0
@@ -108,6 +111,7 @@ private instance (h : Hump) (d : Nat → Fraction) (a b j : Nat) : Decidable (h.
 #guard ¬ Hump.valley.top (slopes [-1, -1, 2, 2]) 0 3 2
 #guard Hump.valley.top (slopes [-1, -1, 2, 2]) 1 3 1
 #guard ¬ Hump.valley.top (slopes [-1, -1, 2, 2]) 1 3 0
+#guard ¬ Hump.valley.top (slopes [-1, -1, 2, 2]) 0 3 4
 
 -- The tests look at every pair of places, so a proof says that they pass. Falling all the way has one hump. Falling and
 -- then climbing isn't a peak, and climbing and then falling isn't a valley.
@@ -115,7 +119,7 @@ example : IsUnimodalWith .peak (fun _ => (-1 : Fraction)) := fun _ _ _ falls => 
 example : IsUnimodalWith .valley (fun _ => (1 : Fraction)) := fun _ _ _ climbs => climbs
 example : ¬ IsUnimodalWith .peak (slopes [-1, 1]) := fun h => absurd (h 0 1 (by decide) (by decide)) (by decide)
 example : ¬ IsUnimodalWith .valley (slopes [1, -1]) := fun h => absurd (h 0 1 (by decide) (by decide)) (by decide)
--- A flat stretch counts as the turn: after a slope of 0 there is no more climbing before a valley's end, or falling after one.
+-- A flat stretch counts as the turn: after a slope of 0 a peak has no more climbing, and a valley no more falling.
 example : ¬ IsUnimodalWith .peak (slopes [0, 1]) := fun h => absurd (h 0 1 (by decide) (by decide)) (by decide)
 example : ¬ IsUnimodalWith .valley (slopes [0, -1]) := fun h => absurd (h 0 1 (by decide) (by decide)) (by decide)
 -- The order of the places matters: 1 and then −1 is a peak.
@@ -130,6 +134,8 @@ example : IsUnimodalWith .peak (fun i => if i = 0 then (1 : Fraction) else -1) :
 #guard cos2 (3 / 5 : Fraction) (4 / 5) = -7 / 25
 #guard cos2 (1 : Fraction) 0 = 1
 #guard cos2 (0 : Fraction) 1 = -1
+-- An arrow whose length isn't 1: 2·2 − 1·1 = 3.
+#guard cos2 (2 : Fraction) 1 = 3
 
 -- (2 + 3i)(5 + 7i) = 10 − 21 + (14 + 15)i, and i·i = −1.
 #guard cmul ((2 : Int), 3) (5, 7) = (-11, 29)

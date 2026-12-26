@@ -233,38 +233,67 @@ class ReadingLeansAnswers(unittest.TestCase):
 class WhenLeanStopsEarly(unittest.TestCase):
     """A run that never happened must not read as a run in which everything was caught."""
 
-    def setUp(self):
-        self.definition = wv.Definition("f", "", "", " (a b : Nat) : Nat ", ":= a + b", [("", [])], 1)
-        patcher = unittest.mock.patch.object(wv.subprocess, "run", lambda *_, **__: self.answer)
-        patcher.start()
-        self.addCleanup(patcher.stop)
+    AT_ITS_END = subprocess.CompletedProcess([], 0, "that was the last line\n", "")
 
-    def report(self):
-        return wv.report(self.definition, "import A\n#guard f 2 3 = 5\n", "math")
+    def report(self, answer):
+        """The report on f, where `answer` stands in for Lean: it gets the text of each run."""
+        def run(command, **_):
+            with open(command[-1], encoding="utf-8") as h:
+                return answer(h.read())
+        definition = wv.Definition("f", "", "", " (a b : Nat) : Nat ", ":= a + b", [("", [])], 1)
+        with unittest.mock.patch.object(wv.subprocess, "run", run):
+            return wv.report(definition, "import A\n#guard f 2 3 = 5\n", "math")
 
     def test_a_library_that_isnt_built(self):
-        self.answer = subprocess.CompletedProcess([], 1, "Copies.lean:1:0: error: object file 'A.olean' does not exist\n", "")
-        with self.assertRaisesRegex(wv.LeanStoppedEarly, "A.olean' does not exist"):
-            self.report()
+        unbuilt = subprocess.CompletedProcess([], 1, "Copies.lean:1:0: error: object file 'A.olean' does not exist\n", "")
+        with self.assertRaisesRegex(wv.CantRun, "A.olean' does not exist\nRun `lake test`"):
+            self.report(lambda _: unbuilt)
 
     def test_lean_that_goes_down_without_a_word(self):
-        self.answer = subprocess.CompletedProcess([], 134, "", "")
-        with self.assertRaisesRegex(wv.LeanStoppedEarly, "code 134"):
-            self.report()
+        with self.assertRaisesRegex(wv.CantRun, "code 134"):
+            self.report(lambda _: subprocess.CompletedProcess([], 134, "", ""))
 
     def test_no_lean_at_all(self):
-        with unittest.mock.patch.object(wv.subprocess, "run", side_effect=FileNotFoundError):
-            with self.assertRaisesRegex(wv.LeanStoppedEarly, "no `lean`"):
-                self.report()
+        def missing(_):
+            raise FileNotFoundError
+        with self.assertRaisesRegex(wv.CantRun, "no `lean`.*SETUP"):
+            self.report(missing)
 
-    def test_lean_that_never_ends(self):
-        with unittest.mock.patch.object(wv.subprocess, "run", side_effect=subprocess.TimeoutExpired("lean", 1)):
-            with self.assertRaisesRegex(wv.LeanStoppedEarly, "more than"):
-                self.report()
+    def test_examples_that_take_too_long(self):
+        def slow(_):
+            raise subprocess.TimeoutExpired("lean", 1)
+        lines, complete = self.report(slow)
+        self.assertRegex(lines[0], "its own examples take more than .* nothing was tried")
+        self.assertFalse(complete)
 
     def test_a_run_that_came_to_its_end(self):
-        self.answer = subprocess.CompletedProcess([], 0, "that was the last line\n", "")
-        self.assertRegex(self.report()[0], r"^f \(line 1\): 1 examples, \d+ wrong versions, \d+ not caught$")
+        lines, complete = self.report(lambda _: self.AT_ITS_END)
+        self.assertRegex(lines[0], r"^f \(line 1\): 1 examples, \d+ wrong versions, \d+ not caught$")
+        self.assertTrue(complete)
+
+    def test_one_wrong_version_that_never_ends(self):
+        def answer(text):
+            if ":= a * b" in text:
+                raise subprocess.TimeoutExpired("lean", 1)
+            return self.AT_ITS_END
+        lines, complete = self.report(answer)
+        self.assertRegex(lines[0], r"not caught, 1 couldn't be judged$")
+        self.assertIn("    ran out of time: line 1: + → *, in := a + b", lines)
+        self.assertTrue(complete)
+
+    def test_one_wrong_version_that_calls_itself_without_end(self):
+        deep = subprocess.CompletedProcess([], 134, "", "uncaught exception: deep recursion was detected at 'interpreter'\n")
+        lines, complete = self.report(lambda text: deep if ":= a * b" in text else self.AT_ITS_END)
+        self.assertIn("    called itself without end: line 1: + → *, in := a + b", lines)
+        self.assertTrue(complete)
+
+    def test_lean_that_goes_down_on_every_wrong_version(self):
+        def answer(text):
+            return self.AT_ITS_END if "def f0q" in text else subprocess.CompletedProcess([], 137, "", "")
+        lines, complete = self.report(answer)
+        self.assertRegex(lines[0], r"1 examples, none of its \d+ wrong versions could be judged$")
+        self.assertIn("    took Lean down (it ended with code 137): line 1: + → *, in := a + b", lines)
+        self.assertFalse(complete)
 
 
 if __name__ == "__main__":
