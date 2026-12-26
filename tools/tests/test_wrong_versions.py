@@ -106,6 +106,16 @@ class MakingWrongVersions(unittest.TestCase):
                  "\n  | 0 => some []\n  | n => some n")
         self.has(" (kept : Array Nat) (next : Nat) : Array Nat ", ":= kept.push next", ":= #[next]")
 
+    def test_one_value_in_place_of_a_name(self):
+        self.has(" (k a : Nat) : Nat ", ":= f k a", ":= f 1 a", ":= f 0 a", ":= f k 1")
+
+    def test_for_all_and_there_is(self):
+        body = ":= ∀ k, ∃ b, f k a b = 0"
+        self.has(" (a : R) : Prop ", body, ":= ∃ b, ∀ k, f k a b = 0", ":= ∀ k, ∃ b, f (insteadOf 1 k) a b = 0",
+                 ":= ∀ k, ∃ b, f (insteadOf b k) a b = 0")
+        for wrong in bodies(" (a : R) : Prop ", body):
+            self.assertTrue(wrong.startswith((":= ∀ k, ∃ b,", ":= ∃ b, ∀ k,")), wrong)
+
     def test_the_pattern_of_a_case_is_left_alone(self):
         for body in bodies(" : Nat → Nat", "\n  | 0 => 5\n  | n + 1 => n"):
             self.assertTrue(body.startswith("\n  | 0 =>"), body)

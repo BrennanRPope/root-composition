@@ -109,17 +109,27 @@ def wrong_versions(definition):
         shown = body.split("\n")[line].strip()
         found.append((f"line {line + 1}: {what}, in {shown[:90]}", body[:start] + new + body[end:]))
 
+    def in_place_of(old, new):
+        # After "for all k" with no type given, Lean learns the type of k from its uses, so the wrong version keeps one.
+        return f"(insteadOf {new} {old})" if re.search("[∀∃]", body) else new
+
     names = names_in_scope(signature, body)
-    patterns = [(m.start(), m.end()) for m in re.finditer(r"^\s*\|[^\n]*?=>", body, re.M)]
+    patterns = [(m.start(), m.end()) for m in re.finditer(r"^\s*\|[^\n]*?=>|[∀∃][^,\n]*,", body, re.M)]
+
+    def only_names(m):
+        return any(start <= m.start() < end for start, end in patterns)
+
     for m in TOKEN.finditer(body):
-        if any(start <= m.start() < end for start, end in patterns):
+        if only_names(m):
             continue
         for other in SWAPS.get(m[0], ()):
             slip(f"{m[0]} → {other}", *m.span(), other)
         first, dot, rest = m[0].partition(".")
         if first in names and not re.search(r"\b(let|mut|fun|for) \(?$", body[:m.start()]):
             for other in sorted(names - {first}):
-                slip(f"{m[0]} → {other}{dot}{rest}", *m.span(), other + dot + rest)
+                slip(f"{m[0]} → {other}{dot}{rest}", *m.span(), in_place_of(m[0], other + dot + rest))
+            for fixed in "01" if not dot else "":
+                slip(f"{m[0]} fixed at {fixed}", *m.span(), in_place_of(m[0], fixed))
             if dot:
                 slip(f"{m[0]} → {first}", *m.span(), first)
             if rest in ("1", "2"):
@@ -131,12 +141,12 @@ def wrong_versions(definition):
     for m in re.finditer(r"(?<=[(,⟨\[])-(?=[\w(])|(?<=[=>≤<*+/] )-(?=[\w(])|(?<=(?:then|else) )-(?=[\w(])", body):
         slip("the minus lost", *m.span(), "")
     for m in each(rf"(?<![\w.])([^\W\d][\w.]*) ({ATOM}) ({ATOM}){VALUE_ENDS}", body):
-        if m[1] not in WORDS:
+        if m[1] not in WORDS and not only_names(m):
             slip(f"{m[1]} with its two turned round", *m.span(), f"{m[1]} {m[3]} {m[2]}")
             slip(f"{m[1]} gives its first", *m.span(), m[2])
             slip(f"{m[1]} gives its second", *m.span(), m[3])
     for m in each(rf"(?<![\w.])([^\W\d][\w.]*) ({ATOM}){VALUE_ENDS}", body):
-        if m[1] not in WORDS:
+        if m[1] not in WORDS and not only_names(m):
             slip(f"{m[1]} not applied", *m.span(), m[2])
     for m in each(rf"(?<=[\w)\]⟩])\.([a-z]\w*)((?: {ATOM})*){VALUE_ENDS}", body):
         slip(f".{m[1]} left out", *m.span(), "")
@@ -144,6 +154,9 @@ def wrong_versions(definition):
         slip("turned round", *m.span(), f"{m[3]} {m[2]} {m[1]}")
     for m in re.finditer(r"([\w.]+)\.push (\w+)", body):
         slip("only the last kept", *m.span(), f"#[{m[2]}]")
+    for m in each(r"([∀∃][^,∀∃\n]*, *)([∀∃][^,∀∃\n]*, *)", body):
+        if m[1][0] != m[2][0]:
+            slip("the two choices turned round", *m.span(), m[2].rstrip() + " " + m[1])
     lines = body.split("\n")
     for k, line in enumerate(lines):
         if k and line.strip() and not line.strip().startswith("|") and not line.rstrip().endswith((":=", "=>", "do")):
@@ -175,6 +188,7 @@ def names_in_scope(signature, body):
     groups += re.findall(r"\blet (?:mut )?([\w']+)|\bfor (\w+) in", body)
     groups += re.findall(r"\blet \(([^()]*)\)|\bfun \(?([\w ,']+)", body)
     groups += re.findall(r"^\s*\|([^\n]*?)=>", body, re.M)
+    groups += re.findall(r"[∀∃] \(?([^,:∈<>≤≥\n]*)", body)
     text = " ".join(part if isinstance(part, str) else " ".join(part) for part in groups)
     return set(re.findall(r"(?<![\w.])[^\W\d]\w*'?", text)) - WORDS - {"_"}
 
@@ -284,7 +298,8 @@ class Lean:
 
     def verdicts(self, bodies, left_out=frozenset()):
         """{number: (verdict, detail)} for {number: body}."""
-        text = self.examples.imports + ("axiom notProved {p : Prop} : p\nset_option maxRecDepth 2000\n"
+        text = self.examples.imports + ("axiom notProved {p : Prop} : p\n"
+                                        "@[reducible] def insteadOf {α : Sort _} (new _old : α) : α := new\nset_option maxRecDepth 2000\n"
                                         "set_option maxHeartbeats 40000\nset_option linter.all false\n")
         places = {}
         for number, body in bodies.items():
