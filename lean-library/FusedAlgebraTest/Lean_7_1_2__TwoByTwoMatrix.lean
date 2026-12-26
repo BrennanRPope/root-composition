@@ -29,6 +29,9 @@ def secondMatrix : TwoByTwoMatrix Int := ⟨0, 1, 5, -2⟩
 #guard firstMatrix.mul .one = firstMatrix
 #guard TwoByTwoMatrix.one.mul firstMatrix = firstMatrix
 
+-- The diagonal 2 and 5 scales the rows by 2 and by 5.
+#guard (TwoByTwoMatrix.diagonal 2 5).mul firstMatrix = ⟨2, 4, 15, 20⟩
+
 -- The transpose swaps the two off the diagonal; the trace is 1 + 4 and the determinant 1·4 − 2·3.
 #guard firstMatrix.transpose = ⟨1, 3, 2, 4⟩
 #guard firstMatrix.trace = 5

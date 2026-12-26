@@ -160,6 +160,7 @@ def read(text, side, rel):
         row = dict(side=side, file=rel, line=text.count("\n", 0, m.start()) + 1, name=name.split(".")[-1], full=full, sig=signature(body))
         row["kind"] = ("fact" if kind in ("theorem", "lemma") else "function" if kind in ("def", "abbrev") else
                        "instance" if kind == "instance" else "structure")
+        row["ext"] = bool(re.search(r"@\[[^\]]*\bext\b", text[m.start():m.start(2)]))
         rows.append(row)
         if kind in ("structure", "class") and "where" in body:
             for f in re.finditer(rf"^[ \t]+{ATTRIBUTES}\(?((?:{IDENT})(?:[ \t]+{IDENT})*)[ \t]*((?:[({{\[][^\n]*?)?:(?![=:])[^\n]*)", body.split("where", 1)[1], re.M):
@@ -329,8 +330,9 @@ def rename_table():
 def renames(rows):
     """What is wrong with docs/naming/renames.tsv, the one list of old and new names."""
     here = {(d["side"], d["full"]) for d in rows}
-    # Lean makes these for a structure: its constructor, and (from @[ext]) the fact that equal parts make equal wholes.
-    here |= {(d["side"], d["full"] + made) for d in rows if d["kind"] == "structure" for made in (".mk", ".ext")}
+    # Lean makes these for a structure: its constructor, and from @[ext] the fact that equal parts make equal wholes.
+    here |= {(d["side"], d["full"] + made) for d in rows if d["kind"] == "structure"
+             for made in ((".mk", ".ext") if d["ext"] else (".mk",))}
     bad, table = [], rename_table()
     later = {(r["package"], r["old"]) for r in table}
     for r in table:

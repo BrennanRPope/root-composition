@@ -39,6 +39,9 @@ def one : TwoByTwoMatrix R := ⟨1, 0, 0, 1⟩
 /-- The matrix of four 0s. -/
 def zero : TwoByTwoMatrix R := ⟨0, 0, 0, 0⟩
 
+/-- The matrix of the numbers p and q on the diagonal: it scales the first direction by p and the second by q. -/
+def diagonal (p q : R) : TwoByTwoMatrix R := ⟨p, 0, 0, q⟩
+
 /-- The sum, entry by entry. -/
 def add (x y : TwoByTwoMatrix R) : TwoByTwoMatrix R :=
   ⟨x.topLeft + y.topLeft, x.topRight + y.topRight, x.bottomLeft + y.bottomLeft, x.bottomRight + y.bottomRight⟩
@@ -55,9 +58,9 @@ def mul (x y : TwoByTwoMatrix R) : TwoByTwoMatrix R :=
   ⟨x.topLeft * y.topLeft + x.topRight * y.bottomLeft, x.topLeft * y.topRight + x.topRight * y.bottomRight,
    x.bottomLeft * y.topLeft + x.bottomRight * y.bottomLeft, x.bottomLeft * y.topRight + x.bottomRight * y.bottomRight⟩
 
-/-- Every entry multiplied by the number k. -/
-def smul (k : R) (x : TwoByTwoMatrix R) : TwoByTwoMatrix R :=
-  ⟨k * x.topLeft, k * x.topRight, k * x.bottomLeft, k * x.bottomRight⟩
+/-- Every entry multiplied by the number c. -/
+def smul (c : R) (x : TwoByTwoMatrix R) : TwoByTwoMatrix R :=
+  ⟨c * x.topLeft, c * x.topRight, c * x.bottomLeft, c * x.bottomRight⟩
 
 /-- The transpose: rows become columns. -/
 def transpose (x : TwoByTwoMatrix R) : TwoByTwoMatrix R := ⟨x.topLeft, x.bottomLeft, x.topRight, x.bottomRight⟩

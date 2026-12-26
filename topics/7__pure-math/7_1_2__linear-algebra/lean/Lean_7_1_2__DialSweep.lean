@@ -184,7 +184,7 @@ section Field
 variable {K : Type} [Lean.Grind.Field K]
 
 /-- det(I + kA) = k²·p_A(−1/k) (2×2), for k ≠ 0. -/
-theorem det_charpoly2 (k : K) (hk : k ≠ 0) (x : TwoByTwoMatrix K) :
+theorem determinant_one_add_smul_eq_mul_charpoly2 (k : K) (dial_nonzero : k ≠ 0) (x : TwoByTwoMatrix K) :
     determinant (add one (smul k x)) = k * k * charpoly2 x (-1 / k) := by
   rw [TwoByTwoMatrix.determinant_one_add_smul]; unfold charpoly2; grind
 
@@ -196,7 +196,7 @@ theorem det_charpoly3 (k : K) (hk : k ≠ 0) (x : M3 K) :
 /-- The matrix sits on the wall of weight k exactly when −1/k is an eigenvalue. -/
 theorem wall_iff_eigen2 (k : K) (hk : k ≠ 0) (x : TwoByTwoMatrix K) :
     determinant (add one (smul k x)) = 0 ↔ charpoly2 x (-1 / k) = 0 := by
-  rw [det_charpoly2 k hk x]
+  rw [determinant_one_add_smul_eq_mul_charpoly2 k hk x]
   constructor
   · intro h; grind
   · intro h; rw [h]; grind

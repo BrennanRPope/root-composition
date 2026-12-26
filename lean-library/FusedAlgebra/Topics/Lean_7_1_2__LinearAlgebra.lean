@@ -74,6 +74,9 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-- The dial invariant: D_k(A) = trace A + k·determinant A, so determinant(I + kA) = 1 + k·D_k(A). -/
 def dialInvariant (k : R) (x : TwoByTwoMatrix R) : R := trace x + k * determinant x
 
+/-- The 2×2 skew matrix [[0, −s], [s, 0]]. -/
+def skew (s : R) : TwoByTwoMatrix R := ⟨0, -s, s, 0⟩
+
 /-! ## 1. The slope of a composition is the product of the slopes: the matrix circle operation is matrix
 multiplication through A ↦ I + A -/
 
@@ -123,15 +126,16 @@ theorem determinant_one_add_circ_sub_one (x y : TwoByTwoMatrix R) :
 
 /-! ## 3. The off-diagonal entries set the dial -/
 
-/-- determinant(I + M) − 1 = m₁₁ ◯[w] m₂₂ whenever m₁₂·m₂₁ = (1 − w)·m₁₁·m₂₂. -/
-theorem determinant_one_add_sub_one_eq_circK_of_coupling (w : R) (m : TwoByTwoMatrix R)
-    (coupling : m.topRight * m.bottomLeft = (1 - w) * m.topLeft * m.bottomRight) :
-    determinant (add one m) - 1 = CircleOp.circK w m.topLeft m.bottomRight := by
+/-- determinant(I + M) − 1 = m₁₁ ◯[k] m₂₂ whenever m₁₂·m₂₁ = (1 − k)·m₁₁·m₂₂. -/
+theorem determinant_one_add_sub_one_eq_circK_of_coupling (k : R) (m : TwoByTwoMatrix R)
+    (coupling : m.topRight * m.bottomLeft = (1 - k) * m.topLeft * m.bottomRight) :
+    determinant (add one m) - 1 = CircleOp.circK k m.topLeft m.bottomRight := by
   simp only [determinant, add, one, CircleOp.circK]; constructive_arith
 
 /-- No coupling (diagonal): the circle operation, weight 1. -/
-theorem determinant_one_add_sub_one_eq_circ (p q : R) : determinant (add one ⟨p, 0, 0, q⟩) - 1 = CircleOp.circ p q := by
-  simp only [determinant, add, one, CircleOp.circ]; constructive_ring
+theorem determinant_one_add_diagonal_sub_one (p q : R) :
+    determinant (add one (diagonal p q)) - 1 = CircleOp.circ p q := by
+  simp only [diagonal, determinant, add, one, CircleOp.circ]; constructive_ring
 
 /-- Rank one (m₁₂m₂₁ = m₁₁m₂₂, determinant 0): plain addition, weight 0. -/
 theorem determinant_one_add_sub_one_eq_add_of_singular (m : TwoByTwoMatrix R)
@@ -154,11 +158,11 @@ theorem transpose_one_add_smul_mul_self (k : R) (x : TwoByTwoMatrix R) :
       = add one (smul k (circK k (transpose x) x)) := by
   apply TwoByTwoMatrix.ext <;> simp only [transpose, circK, add, mul, smul, one] <;> constructive_ring
 
-/-- For X = [[x, −y], [y, x]], Xᵀ ◯[k] X is (2x + k(x² + y²))·I. -/
-theorem circK_transpose_self (k x y : R) :
-    circK k (transpose ⟨x, -y, y, x⟩) ⟨x, -y, y, x⟩
-      = ⟨2 * x + k * (x * x + y * y), 0, 0, 2 * x + k * (x * x + y * y)⟩ := by
-  apply TwoByTwoMatrix.ext <;> simp only [transpose, circK, add, mul, smul] <;> constructive_ring
+/-- For X = x·I + S, with S the skew matrix of y, so X = [[x, −y], [y, x]]: Xᵀ ◯[k] X is (2x + k(x² + y²))·I. -/
+theorem circK_transpose_smul_one_add_skew_self (k x y : R) :
+    circK k (transpose (add (smul x one) (skew y))) (add (smul x one) (skew y))
+      = smul (2 * x + k * (x * x + y * y)) one := by
+  apply TwoByTwoMatrix.ext <;> simp only [transpose, circK, add, mul, smul, one, skew] <;> constructive_ring
 
 /-- k = 0 drops the corner: the condition becomes Xᵀ + X = 0 (skew, the Lie algebra). -/
 theorem circK_zero_transpose_self (x : TwoByTwoMatrix R) : circK 0 (transpose x) x = add (transpose x) x :=
@@ -318,9 +322,6 @@ theorem circDifference_circ_cancel (x a : TwoByTwoMatrix K) (determinant_nonzero
   rw [hA] at this
   exact this
 
-/-- The 2×2 skew matrix [[0, −s], [s, 0]]. -/
-def skew (s : K) : TwoByTwoMatrix K := ⟨0, -s, s, 0⟩
-
 /-- The rational rotation of s: the Cayley transform (I + S)⁻¹(I − S) of the skew matrix S = [[0, −s], [s, 0]]. -/
 def rationalRotation (s : K) : TwoByTwoMatrix K := mul (inv (add one (skew s))) (sub one (skew s))
 
@@ -339,7 +340,7 @@ theorem rationalRotation_eq (s : K) :
     constructive_arith
 
 /-- The Cayley transform is circle-operation subtraction of S from its transpose: I + (Sᵀ ⊟ S). -/
-theorem rationalRotation_eq_one_add_circDifference (s : K) (nonzero : 1 + s * s ≠ 0) :
+theorem rationalRotation_eq_one_add_circDifference (s : K) (one_add_mul_self_nonzero : 1 + s * s ≠ 0) :
     rationalRotation s = add one (circDifference (transpose (skew s)) (skew s)) := by
   rw [rationalRotation_eq s]
   apply TwoByTwoMatrix.ext <;>
@@ -349,14 +350,15 @@ theorem rationalRotation_eq_one_add_circDifference (s : K) (nonzero : 1 + s * s 
     constructive_arith
 
 /-- The Cayley point lies on the unit circle (the matrix is a rotation). -/
-theorem rationalRotation.mul_self_add_mul_self_eq_one (s : K) (nonzero : 1 + s * s ≠ 0) :
+theorem rationalRotation.mul_self_add_mul_self_eq_one (s : K) (one_add_mul_self_nonzero : 1 + s * s ≠ 0) :
     ((1 - s * s) / (1 + s * s)) * ((1 - s * s) / (1 + s * s))
       + (2 * s / (1 + s * s)) * (2 * s / (1 + s * s)) = 1 := by
   constructive_arith
 
 /-- The same point, shifted by −1, satisfies the k = 1 rotation condition 2x + x² + y² = 0:
     it lies on the circle centred at the wall −1. -/
-theorem rationalRotation.two_mul_add_mul_self_add_mul_self_eq_zero (s : K) (nonzero : 1 + s * s ≠ 0) :
+theorem rationalRotation.two_mul_add_mul_self_add_mul_self_eq_zero (s : K)
+    (one_add_mul_self_nonzero : 1 + s * s ≠ 0) :
     2 * ((1 - s * s) / (1 + s * s) - 1)
       + ((1 - s * s) / (1 + s * s) - 1) * ((1 - s * s) / (1 + s * s) - 1)
       + (2 * s / (1 + s * s)) * (2 * s / (1 + s * s)) = 0 := by

@@ -16,6 +16,7 @@ AlgebraicJoint.MR.b name
 AlgebraicJoint.MR.c name
 AlgebraicJoint.MR.d name
 AlgebraicJoint.MR.det name
+AlgebraicJoint.MR.det_mul name
 AlgebraicJoint.MR.num name
 AlgebraicJoint.OpTerm name
 AlgebraicJoint.OpTerm.eval name
@@ -30,7 +31,7 @@ AlgebraicJoint.S_zero_of name+variables
 AlgebraicJoint.absorbing_unique name+variables
 AlgebraicJoint.chart_swaps_walls name+variables
 AlgebraicJoint.detTwist name
-AlgebraicJoint.det_mul variables
+AlgebraicJoint.det_mul name+variables
 AlgebraicJoint.env name
 AlgebraicJoint.eval_free name
 AlgebraicJoint.int_moves_numbers name
