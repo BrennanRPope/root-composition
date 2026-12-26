@@ -8,6 +8,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
+import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_8__FormalPowerSeries
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerAggregates
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1_1__CurvedEdges

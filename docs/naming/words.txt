@@ -1,7 +1,7 @@
 # The whole words that names are built from (docs/NAMING-RULE.md), one a line, in order. tools/names.py reads this list.
 # A name needs a word that isn't here: add it, if it is a whole word that mathematics, physics, computer science or
 # engineering already uses for this: American spelling, no person's name, and no abbreviation beyond the ones printed
-# mathematics itself uses (exp, log, sin, cos, tan, gcd, lcm, sqrt).
+# mathematics itself uses (exp, log, sin, cos, tan, gcd, lcm, sqrt, re, im).
 a
 about
 above
@@ -199,6 +199,7 @@ combination
 combine
 come
 common
+commutative
 commutator
 commute
 commutes
@@ -575,6 +576,8 @@ hyperbolic
 identity
 idle
 if
+im
+imaginary
 in
 inclusion
 independent
@@ -945,6 +948,7 @@ rate
 ratio
 rational
 ray
+re
 reach
 reaches
 read

@@ -34,11 +34,11 @@ import FusedAlgebra.Topics.Lean_9_2_4__Patterns
 import FusedAlgebra.Foundations.Lean_0_1_9__Aggregate
 import FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct
 import FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative
-import FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
+import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 
 namespace ChebyshevCircle
 
-open Moves.Limits CircleOp CircleOp.QuadraticPair CircleOp.E Lean.Grind Dynamics Patterns ComplexAnalysis
+open Moves.Limits CircleOp CircleOp.QuadraticPair CircleOp.E Lean.Grind Dynamics Patterns
 
 attribute [local instance] Semiring.natCast Ring.intCast
 
@@ -156,39 +156,39 @@ theorem lucas_cheb (u : R) (m n : Nat) :
 /-! ## 2. The arrows wind one way -/
 
 /-- **How far p has turned from q**: Im(p·q̄), the signed area of the box on the arrows q and p. -/
-def crossIm (p q : Cx R) : R := p.im * q.re - p.re * q.im
+def crossIm (p q : ComplexNumber R) : R := p.im * q.re - p.re * q.im
 
 /-- One step of the ladder y ↦ 2x·y − (the one before) turns the arrow by 2b·|y|² more, b = Im x. -/
-theorem crossIm_step (x p q : Cx R) :
-    crossIm (2 * x * p - q) p = 2 * x.im * Cx.normSq p + crossIm p q := by
+theorem crossIm_step (x p q : ComplexNumber R) :
+    crossIm (2 * x * p - q) p = 2 * x.im * ComplexNumber.squaredNorm p + crossIm p q := by
   show ((2 * x.re - 0 * x.im) * p.im + (2 * x.im + 0 * x.re) * p.re - q.im) * p.re -
     ((2 * x.re - 0 * x.im) * p.re - (2 * x.im + 0 * x.re) * p.im - q.re) * p.im = _
-  unfold crossIm Cx.normSq; constructive_ring
+  unfold crossIm ComplexNumber.squaredNorm; constructive_ring
 
 /-- Multiplying by x turns the arrow by b·|p|². -/
-theorem crossIm_mul_sub (x p q : Cx R) : crossIm (x * p - q) p = x.im * Cx.normSq p + crossIm p q := by
+theorem crossIm_mul_sub (x p q : ComplexNumber R) : crossIm (x * p - q) p = x.im * ComplexNumber.squaredNorm p + crossIm p q := by
   show (x.re * p.im + x.im * p.re - q.im) * p.re - (x.re * p.re - x.im * p.im - q.re) * p.im = _
-  unfold crossIm Cx.normSq; constructive_ring
+  unfold crossIm ComplexNumber.squaredNorm; constructive_ring
 
 /-- The squares gathered on the way from T₁ to Tₙ, counted twice, on top of a first 1. -/
-def chebEnergy (x : Cx R) (n : Nat) : R := 1 + rsum (fun j => 2 * Cx.normSq (cheb x (j + 1))) n
+def chebEnergy (x : ComplexNumber R) (n : Nat) : R := 1 + rsum (fun j => 2 * ComplexNumber.squaredNorm (cheb x (j + 1))) n
 /-- The squares gathered on the way from U₁ to Uₙ, counted twice. -/
-def lucasEnergy (x : Cx R) (n : Nat) : R := rsum (fun j => 2 * Cx.normSq (lucas (2 * x) 1 (j + 1))) n
+def lucasEnergy (x : ComplexNumber R) (n : Nat) : R := rsum (fun j => 2 * ComplexNumber.squaredNorm (lucas (2 * x) 1 (j + 1))) n
 
 /-- **The arrows Tₙ(x) wind one way**: Im(Tₙ₊₁·T̄ₙ) = b·(1 + 2·Σ_{1 ≤ j ≤ n} |Tⱼ|²), with b = Im x.
     Shape: a fan of arrows, each turned from the last to the same side. Known as the Christoffel–Darboux sum. -/
-theorem crossIm_cheb (x : Cx R) : ∀ n, crossIm (cheb x (n + 1)) (cheb x n) = x.im * chebEnergy x n
+theorem crossIm_cheb (x : ComplexNumber R) : ∀ n, crossIm (cheb x (n + 1)) (cheb x n) = x.im * chebEnergy x n
   | 0 => by show x.im * 1 - x.re * 0 = x.im * (1 + 0); constructive_ring
   | n + 1 => by
     show crossIm (2 * x * cheb x (n + 1) - cheb x n) (cheb x (n + 1)) = x.im * (1 + (_ + 2 * _))
     rw [crossIm_step, crossIm_cheb x n]; unfold chebEnergy; constructive_ring
 
-theorem crossIm_lucas (x : Cx R) : ∀ n,
+theorem crossIm_lucas (x : ComplexNumber R) : ∀ n,
     crossIm (lucas (2 * x) 1 (n + 1)) (lucas (2 * x) 1 n) = x.im * lucasEnergy x n
   | 0 => by show (0 : R) * 0 - 1 * 0 = x.im * 0; constructive_ring
   | n + 1 => by
     show crossIm (2 * x * lucas (2 * x) 1 (n + 1) - 1 * lucas (2 * x) 1 n) (lucas (2 * x) 1 (n + 1)) = x.im * (_ + 2 * _)
-    rw [show (1 : Cx R) * lucas (2 * x) 1 n = lucas (2 * x) 1 n from Semiring.one_mul _, crossIm_step,
+    rw [show (1 : ComplexNumber R) * lucas (2 * x) 1 n = lucas (2 * x) 1 n from Semiring.one_mul _, crossIm_step,
       crossIm_lucas x n]
     unfold lucasEnergy; constructive_ring
 
@@ -200,20 +200,20 @@ section Zeros
 variable {R : Type} [CommRing R] (P : NonnegPart R)
 
 /-- |z|² is never negative. -/
-theorem normSq_nonneg (z : Cx R) : P.nonneg (Cx.normSq z) := P.add (P.mul_self _) (P.mul_self _)
+theorem squaredNorm_nonneg (z : ComplexNumber R) : P.nonneg (ComplexNumber.squaredNorm z) := P.add (P.mul_self _) (P.mul_self _)
 
-theorem chebEnergy_eq (x : Cx R) (n : Nat) : ∃ r, P.nonneg r ∧ chebEnergy x n = 1 + r :=
-  ⟨_, P.rsum (fun _ => P.two_mul (normSq_nonneg P _)) n, rfl⟩
+theorem chebEnergy_eq (x : ComplexNumber R) (n : Nat) : ∃ r, P.nonneg r ∧ chebEnergy x n = 1 + r :=
+  ⟨_, P.rsum (fun _ => P.two_mul (squaredNorm_nonneg P _)) n, rfl⟩
 
-theorem lucasEnergy_eq (x : Cx R) (m : Nat) :
-    ∃ r, P.nonneg r ∧ Cx.normSq (lucas (2 * x) 1 (m + 1)) + lucasEnergy x m = 1 + r := by
+theorem lucasEnergy_eq (x : ComplexNumber R) (m : Nat) :
+    ∃ r, P.nonneg r ∧ ComplexNumber.squaredNorm (lucas (2 * x) 1 (m + 1)) + lucasEnergy x m = 1 + r := by
   match m with
   | 0 => exact ⟨0, P.zero, by show (1 * 1 + 0 * 0 : R) + 0 = 1 + 0; constructive_ring⟩
   | m + 1 =>
-    refine ⟨Cx.normSq (lucas (2 * x) 1 (m + 1 + 1)) + (1 + rsum (fun j => 2 * Cx.normSq (lucas (2 * x) 1 (j + 1 + 1))) m),
-      P.add (normSq_nonneg P _) (P.add P.one (P.rsum (fun _ => P.two_mul (normSq_nonneg P _)) m)), ?_⟩
+    refine ⟨ComplexNumber.squaredNorm (lucas (2 * x) 1 (m + 1 + 1)) + (1 + rsum (fun j => 2 * ComplexNumber.squaredNorm (lucas (2 * x) 1 (j + 1 + 1))) m),
+      P.add (squaredNorm_nonneg P _) (P.add P.one (P.rsum (fun _ => P.two_mul (squaredNorm_nonneg P _)) m)), ?_⟩
     unfold lucasEnergy
-    rw [rsum_shift, show Cx.normSq (lucas (2 * x) 1 (0 + 1)) = 1 by show (1 * 1 + 0 * 0 : R) = 1; constructive_ring]
+    rw [rsum_shift, show ComplexNumber.squaredNorm (lucas (2 * x) 1 (0 + 1)) = 1 by show (1 * 1 + 0 * 0 : R) = 1; constructive_ring]
     constructive_ring
 
 /-- **Every solution of Tₙ(x) = c is real when −1 ≤ c ≤ 1**, looked for among all complex numbers, n ≥ 1.
@@ -223,7 +223,7 @@ theorem lucasEnergy_eq (x : Cx R) (m : Nat) :
     Shape: write b for the imaginary part. The arrows T, U wind one way by S₂ and S₁, sums of squares from 1 up. Meeting the
     level c forces b⁴·S₁·S₂² + b²·c²·S₁·r² + b²·S₂·c²·(1 − c²) = 0. Nothing there is negative, so b⁴ = 0. At c = 0 this is
     "all zeros of Tₙ are real". -/
-theorem level_real (m : Nat) (x : Cx R) (c : R) (hc : P.nonneg (1 - c * c)) (hx : cheb x (m + 1) = ⟨c, 0⟩) :
+theorem level_real (m : Nat) (x : ComplexNumber R) (c : R) (hc : P.nonneg (1 - c * c)) (hx : cheb x (m + 1) = ⟨c, 0⟩) :
     x.im = 0 := by
   obtain ⟨r1, h1, e1⟩ := lucasEnergy_eq P x m
   obtain ⟨r2, h2, e2⟩ := chebEnergy_eq P x m
@@ -234,12 +234,12 @@ theorem level_real (m : Nat) (x : Cx R) (c : R) (hc : P.nonneg (1 - c * c)) (hx 
     rw [show x * lucas (2 * x) 1 (m + 1) - lucas (2 * x) 1 m = ⟨c, 0⟩ from ?_, crossIm_lucas] at h
     · rw [← hq] at h e1
       calc -(c * q.im) = crossIm ⟨c, 0⟩ q := by unfold crossIm; dsimp only; constructive_ring
-        _ = x.im * (Cx.normSq q + lucasEnergy x m) := by rw [h]; constructive_ring
+        _ = x.im * (ComplexNumber.squaredNorm q + lucasEnergy x m) := by rw [h]; constructive_ring
         _ = _ := by rw [e1]
     · rw [← hx, (cheb_lucas_step x m).1, (cheb_lucas_step x m).2]; constructive_ring
   -- the second winding: (x² − 1)·U against T
   obtain ⟨r, hr⟩ : ∃ r, r = x * cheb x (m + 1) - cheb x m := ⟨_, rfl⟩
-  have E2 : r.im * c = x.im * (Cx.normSq (⟨c, 0⟩ : Cx R) + (1 + r2)) := by
+  have E2 : r.im * c = x.im * (ComplexNumber.squaredNorm (⟨c, 0⟩ : ComplexNumber R) + (1 + r2)) := by
     have h := crossIm_mul_sub x (cheb x (m + 1)) (cheb x m)
     rw [← hr, crossIm_cheb, e2, hx] at h
     calc r.im * c = crossIm r ⟨c, 0⟩ := by unfold crossIm; dsimp only; constructive_ring
@@ -252,12 +252,12 @@ theorem level_real (m : Nat) (x : Cx R) (c : R) (hc : P.nonneg (1 - c * c)) (hx 
     rw [← hq, hx] at h
     calc r * q = ⟨c, 0⟩ * ⟨c, 0⟩ - (⟨c, 0⟩ * ⟨c, 0⟩ + (1 - x * x) * (q * q)) := by rw [hrU]; constructive_ring
       _ = ⟨c, 0⟩ * ⟨c, 0⟩ - 1 := by rw [h]
-      _ = _ := Cx.ext' (by show c * c - 0 * 0 - 1 = c * c - 1; constructive_ring)
+      _ = _ := ComplexNumber.ext (by show c * c - 0 * 0 - 1 = c * c - 1; constructive_ring)
           (by show c * 0 + 0 * c - 0 = 0; constructive_ring)
-  have re3 : r.re * q.re - r.im * q.im = c * c - 1 := congrArg Cx.re E3
-  have im3 : r.re * q.im + r.im * q.re = 0 := congrArg Cx.im E3
-  obtain ⟨s2, hs2⟩ : ∃ s2, s2 = Cx.normSq (⟨c, 0⟩ : Cx R) + r2 := ⟨_, rfl⟩
-  have hs2n : P.nonneg s2 := hs2 ▸ P.add (normSq_nonneg P _) h2
+  have re3 : r.re * q.re - r.im * q.im = c * c - 1 := congrArg ComplexNumber.re E3
+  have im3 : r.re * q.im + r.im * q.re = 0 := congrArg ComplexNumber.im E3
+  obtain ⟨s2, hs2⟩ : ∃ s2, s2 = ComplexNumber.squaredNorm (⟨c, 0⟩ : ComplexNumber R) + r2 := ⟨_, rfl⟩
+  have hs2n : P.nonneg s2 := hs2 ▸ P.add (squaredNorm_nonneg P _) h2
   have E2' : r.im * c = x.im * (1 + s2) := by rw [E2, hs2]; constructive_ring
   clear E2 E3 hr hq hx hs2 e1 e2
   revert E1 E2' re3 im3
@@ -355,23 +355,23 @@ theorem level_between (n : Nat) (v a c : R) (hv : (n : R) * v = 1) (hc : P.nonne
     Formal: Tₙ₊₁(x) = 0 in R[i] gives Im x = 0, 1 − (Re x)² not negative, and (1 − (Re x)²)·U² = 1 for a U in R, so the room
     1 − (Re x)² is never 0: it is 1/U².
     Shape: at a zero the arrow stands straight up, so its shadow is strictly inside the circle. -/
-theorem zeros_real_inside (m : Nat) (x : Cx R) (hx : cheb x (m + 1) = 0) :
+theorem zeros_real_inside (m : Nat) (x : ComplexNumber R) (hx : cheb x (m + 1) = 0) :
     x.im = 0 ∧ P.nonneg (1 - x.re * x.re) ∧ ∃ U, (1 - x.re * x.re) * (U * U) = 1 := by
   have him := level_real P m x 0 (by rw [show (1 : R) - 0 * 0 = 1 by constructive_ring]; exact P.one) hx
   -- on the real line the ladder over R[i] is the ladder over R
-  have real : ∀ (a : R) n, cheb (⟨a, 0⟩ : Cx R) n = ⟨cheb a n, 0⟩ ∧ cheb (⟨a, 0⟩ : Cx R) (n + 1) = ⟨cheb a (n + 1), 0⟩ := by
+  have real : ∀ (a : R) n, cheb (⟨a, 0⟩ : ComplexNumber R) n = ⟨cheb a n, 0⟩ ∧ cheb (⟨a, 0⟩ : ComplexNumber R) (n + 1) = ⟨cheb a (n + 1), 0⟩ := by
     intro a n; induction n with
     | zero => exact ⟨rfl, rfl⟩
     | succ n ih =>
       refine ⟨ih.2, ?_⟩
-      show 2 * (⟨a, 0⟩ : Cx R) * cheb _ (n + 1) - cheb _ n = _
+      show 2 * (⟨a, 0⟩ : ComplexNumber R) * cheb _ (n + 1) - cheb _ n = _
       rw [ih.1, ih.2]
-      exact Cx.ext' (by show (2 * a - 0 * 0) * _ - (2 * 0 + 0 * a) * 0 - _ = 2 * a * _ - _; constructive_ring)
+      exact ComplexNumber.ext (by show (2 * a - 0 * 0) * _ - (2 * 0 + 0 * a) * 0 - _ = 2 * a * _ - _; constructive_ring)
         (by show (2 * a - 0 * 0) * 0 + (2 * 0 + 0 * a) * _ - 0 = 0; constructive_ring)
   have hre : cheb x.re (m + 1) = 0 := by
     have h := (real x.re m).2
-    rw [show (⟨x.re, 0⟩ : Cx R) = x from Cx.ext' rfl him.symm, hx] at h
-    exact (congrArg Cx.re h).symm
+    rw [show (⟨x.re, 0⟩ : ComplexNumber R) = x from ComplexNumber.ext rfl him.symm, hx] at h
+    exact (congrArg ComplexNumber.re h).symm
   have hs := cheb_sq_add x.re (m + 1)
   rw [hre] at hs
   have hu : (1 - x.re * x.re) * (lucas (2 * x.re) 1 (m + 1) * lucas (2 * x.re) 1 (m + 1)) = 1 := by

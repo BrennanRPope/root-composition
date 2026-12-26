@@ -652,9 +652,7 @@ Electromagnetism.EB.ey name
 Electromagnetism.EB.ez name
 Electromagnetism.S name
 Electromagnetism.S.conj name
-Electromagnetism.S.im name
 Electromagnetism.S.nsq name
-Electromagnetism.S.re name
 Electromagnetism.S_nsq_mul name
 Electromagnetism.bi_cap name+variables
 Electromagnetism.bi_den_pos name+variables
@@ -1110,8 +1108,6 @@ LeaningHelix.Walker.Cell.aR name
 LeaningHelix.Walker.Cell.bI name
 LeaningHelix.Walker.Cell.bR name
 LeaningHelix.Walker.G name
-LeaningHelix.Walker.G.im name
-LeaningHelix.Walker.G.re name
 LeaningHelix.Walker.M2 name
 LeaningHelix.Walker.M2.b name
 LeaningHelix.Walker.M2.c name
@@ -2319,9 +2315,7 @@ TurnsBuilt.swap_not_built name+variables
 TwistedBoosts.C name
 TwistedBoosts.C.conj name
 TwistedBoosts.C.ext' name+variables
-TwistedBoosts.C.im name
 TwistedBoosts.C.nsq name
-TwistedBoosts.C.re name
 TwistedBoosts.M name
 TwistedBoosts.M.b name
 TwistedBoosts.M.c name

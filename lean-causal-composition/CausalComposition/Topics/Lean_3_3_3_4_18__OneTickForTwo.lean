@@ -15,7 +15,7 @@
   Known: Hardy (1993), Goldstein (1994). See the page's Known vs new.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_17__TheTickMixesArrows
-import FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
+import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 
 namespace OneTickForTwo
 
@@ -139,40 +139,40 @@ end Whole
 /-! ## C. No list fits -/
 
 section List
-open ComplexAnalysis
+open CircleOp (ComplexNumber)
 
 variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- The arrow left when the two ends find x and y: each answer is a pair of weights for here and there. -/
-def found (M : Bool → Bool → Cx R) (x y : Cx R × Cx R) : Cx R := x.1 * (M false false * y.1 + M false true * y.2) + x.2 * (M true false * y.1 + M true true * y.2)
+def found (M : Bool → Bool → ComplexNumber R) (x y : ComplexNumber R × ComplexNumber R) : ComplexNumber R := x.1 * (M false false * y.1 + M false true * y.2) + x.2 * (M true false * y.1 + M true true * y.2)
 
 /-- The other answer to the same question: the pair square to x. -/
-def other (x : Cx R × Cx R) : Cx R × Cx R := (-Cx.conj x.2, Cx.conj x.1)
+def other (x : ComplexNumber R × ComplexNumber R) : ComplexNumber R × ComplexNumber R := (-ComplexNumber.conjugate x.2, ComplexNumber.conjugate x.1)
 
 /-- The answer that an end writes: x for yes, the other one for no. -/
-def answer (x : Cx R × Cx R) (yes : Bool) : Cx R × Cx R := if yes then x else other x
+def answer (x : ComplexNumber R × ComplexNumber R) (yes : Bool) : ComplexNumber R × ComplexNumber R := if yes then x else other x
 
 /-- How far the two rows of a record are from being square to each other. -/
-def overlap (M : Bool → Bool → Cx R) : Cx R := M false false * Cx.conj (M true false) + M false true * Cx.conj (M true true)
+def overlap (M : Bool → Bool → ComplexNumber R) : ComplexNumber R := M false false * ComplexNumber.conjugate (M true false) + M false true * ComplexNumber.conjugate (M true true)
 
 /-- **No list fits a tie.**
 Plain words: take any record of two ends that is tied, and whose rows are not square to each other. Then each end has two questions such that no answers fixed beforehand, one for each end and question, fit what the record allows and what it forbids.
 Shape: three doors are shut one after the other, by aiming each question square to what the last one left. The fourth stays open, and the list would need it shut.
 Formal: some A, B with: answers live at all four pairs of questions are not both yes at the second ones, though yes and yes is live there. -/
-theorem no_list_fits (M : Bool → Bool → Cx R) (real : overlap M * tie M ≠ 0) : ∃ A B : Bool → Cx R × Cx R,
+theorem no_list_fits (M : Bool → Bool → ComplexNumber R) (real : overlap M * tie M ≠ 0) : ∃ A B : Bool → ComplexNumber R × ComplexNumber R,
     found M (A true) (B true) ≠ 0 ∧ ∀ a b : Bool → Bool, (∀ s t, found M (answer (A s) (a s)) (answer (B t) (b t)) ≠ 0) → ¬ (a true = true ∧ b true = true) := by
-  let n : Cx R × Cx R := (Cx.conj (M true false), Cx.conj (M true true))
-  let A : Bool → Cx R × Cx R := fun s => if s then (M true false * n.1 + M true true * n.2, -(M false false * n.1 + M false true * n.2)) else (0, 1)
-  let B : Bool → Cx R × Cx R := fun s => if s then (M false true, -M false false) else (-M true true, M true false)
+  let n : ComplexNumber R × ComplexNumber R := (ComplexNumber.conjugate (M true false), ComplexNumber.conjugate (M true true))
+  let A : Bool → ComplexNumber R × ComplexNumber R := fun s => if s then (M true false * n.1 + M true true * n.2, -(M false false * n.1 + M false true * n.2)) else (0, 1)
+  let B : Bool → ComplexNumber R × ComplexNumber R := fun s => if s then (M false true, -M false false) else (-M true true, M true false)
   have shut0 : found M (A false) (B false) = 0 := by
     show 0 * (M false false * -M true true + M false true * M true false) + 1 * (M true false * -M true true + M true true * M true false) = 0; constructive_ring
   have shut1 : found M (A true) (other (B false)) = 0 := by
     have e : other (B false) = (-n.1, -n.2) := by
-      show (-Cx.conj (M true false), Cx.conj (-M true true)) = _
+      show (-ComplexNumber.conjugate (M true false), ComplexNumber.conjugate (-M true true)) = _
       rfl
     rw [e]; show (M true false * n.1 + M true true * n.2) * (M false false * -n.1 + M false true * -n.2) + -(M false false * n.1 + M false true * n.2) * (M true false * -n.1 + M true true * -n.2) = 0; constructive_ring
   have shut2 : found M (other (A false)) (B true) = 0 := by
-    have e : other (A false) = (-1, 0) := Prod.ext (Cx.ext' rfl (by show -(-(0 : R)) = -0; constructive_ring)) (Cx.ext' rfl (by show -(0 : R) = 0; constructive_ring))
+    have e : other (A false) = (-1, 0) := Prod.ext (ComplexNumber.ext rfl (by show -(-(0 : R)) = -0; constructive_ring)) (ComplexNumber.ext rfl (by show -(0 : R) = 0; constructive_ring))
     rw [e]; show -1 * (M false false * M false true + M false true * -M false false) + 0 * (M true false * M false true + M true true * -M false false) = 0; constructive_ring
   have opened : found M (A true) (B true) = overlap M * tie M := by
     show (M true false * n.1 + M true true * n.2) * (M false false * M false true + M false true * -M false false) + -(M false false * n.1 + M false true * n.2) * (M true false * M false true + M true true * -M false false) = (M false false * n.1 + M false true * n.2) * (M false false * M true true - M false true * M true false); constructive_ring
@@ -187,14 +187,14 @@ theorem no_list_fits (M : Bool → Bool → Cx R) (real : overlap M * tie M ≠ 
   · exact h3 shut0
 
 /-- A number that points across, times one that isn't zero, isn't zero. -/
-theorem across_times {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {z t : Cx R} (up : 0 < z.im) (live : t ≠ 0) : z * t ≠ 0 := fun h => by
+theorem across_times {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {z t : ComplexNumber R} (up : 0 < z.im) (live : t ≠ 0) : z * t ≠ 0 := fun h => by
   have e : ∀ x : R, (z.re * z.re + z.im * z.im) * x = 0 → x = 0 := fun x hx => by
     have a := Moves.Missing.sq_nonneg z.re; have b := OrderedFieldFacts.mul_pos up up
     have : 0 < z.re * z.re + z.im * z.im := by constructive_linarith
     exact OrderedFieldFacts.mul_left_cancel_of_ne_zero (a := z.re * z.re + z.im * z.im) (fun n => by rw [n] at this; constructive_linarith) (hx.trans (Lean.Grind.Semiring.mul_zero _).symm)
-  have r : z.re * t.re - z.im * t.im = 0 := congrArg Cx.re h
-  have i : z.re * t.im + z.im * t.re = 0 := congrArg Cx.im h
-  refine live (Cx.ext' (e _ ?_) (e _ ?_))
+  have r : z.re * t.re - z.im * t.im = 0 := congrArg ComplexNumber.re h
+  have i : z.re * t.im + z.im * t.re = 0 := congrArg ComplexNumber.im h
+  refine live (ComplexNumber.ext (e _ ?_) (e _ ?_))
   · rw [show (z.re * z.re + z.im * z.im) * t.re = z.re * (z.re * t.re - z.im * t.im) + z.im * (z.re * t.im + z.im * t.re) by constructive_ring, r, i]; constructive_ring
   · rw [show (z.re * z.re + z.im * z.im) * t.im = z.re * (z.re * t.im + z.im * t.re) - z.im * (z.re * t.re - z.im * t.im) by constructive_ring, r, i]; constructive_ring
 
@@ -202,10 +202,10 @@ theorem across_times {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE 
 Plain words: two strands stood here, both are pulled, and the two strengths together stay under the floor's edge. Let the pair tick once. Then turned questions exist at which no answers fixed beforehand fit.
 Shape: the three hands all turn the same way round, the one for both strands furthest. That keeps the rows of the record from standing square to each other.
 Formal: hands (c, s) on the circle with s > 0; both strengths' hand sits at c₁ + c₂ − 1, since each c is 1 − 2·strength; under the edge means c₁ + c₂ > 0. -/
-theorem every_shared_tick_beats_every_list {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {u v w : Cx R}
+theorem every_shared_tick_beats_every_list {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {u v w : ComplexNumber R}
     (hu : u.re * u.re + u.im * u.im = 1) (hv : v.re * v.re + v.im * v.im = 1) (hw : w.re * w.re + w.im * w.im = 1)
     (su : 0 < u.im) (sv : 0 < v.im) (sw : 0 < w.im) (both : w.re = u.re + v.re - 1) (under : 0 < u.re + v.re) :
-    ∃ A B : Bool → Cx R × Cx R, found (wave (turnOf u v w)) (A true) (B true) ≠ 0 ∧
+    ∃ A B : Bool → ComplexNumber R × ComplexNumber R, found (wave (turnOf u v w)) (A true) (B true) ≠ 0 ∧
       ∀ a b : Bool → Bool, (∀ s t, found (wave (turnOf u v w)) (answer (A s) (a s)) (answer (B t) (b t)) ≠ 0) → ¬ (a true = true ∧ b true = true) := by
   have short : ∀ {c s : R}, c * c + s * s = 1 → 0 < s → c < 1 := fun {c s} h hs => by
     have p := OrderedFieldFacts.mul_pos hs hs; have q := Moves.Missing.sq_nonneg (c - 1)
@@ -238,7 +238,7 @@ theorem every_shared_tick_beats_every_list {R : Type} [Lean.Grind.Field R] [LE R
     rw [this]; constructive_linarith
   · intro flat
     rw [tie_size] at flat
-    have r : 4 * (w.re - (u.re * v.re - u.im * v.im)) - 0 * (w.im - (u.re * v.im + u.im * v.re)) = 0 := congrArg Cx.re flat
+    have r : 4 * (w.re - (u.re * v.re - u.im * v.im)) - 0 * (w.im - (u.re * v.im + u.im * v.re)) = 0 := congrArg ComplexNumber.re flat
     have e : u.im * v.im = (1 - u.re) * (1 - v.re) := by rw [both] at r; constructive_linarith
     have p := OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos (show 0 < 1 - u.re by constructive_linarith) (show 0 < 1 - v.re by constructive_linarith)) under
     have sq : (u.im * v.im) * (u.im * v.im) = ((1 - u.re) * (1 - v.re)) * ((1 - u.re) * (1 - v.re)) := by rw [e]
@@ -251,7 +251,7 @@ end List
 /-! ## D. The shared tick as a step of the log -/
 
 section Whole
-open ComplexAnalysis
+open CircleOp (ComplexNumber)
 
 /-- Two strands, with one arrow in two parts for each way they can stand. -/
 abbrev Pair : World := ⟨(Bool × Bool) × Bool⟩

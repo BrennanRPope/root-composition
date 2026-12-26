@@ -1,0 +1,178 @@
+/-
+  FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber: the one complex number of the library (tree 7.2.2)
+
+  A complex number re + im·i written out as its two parts, over any commutative ring: whole numbers give the Gaussian
+  integers, fractions the Gaussian rationals, constructive reals the constructive complex numbers (page 9.2.5.4.54), and
+  complex numbers themselves the joint value of two cells (page 4.4.29.32). With the usual operations: sum, difference,
+  product, powers, conjugate and squared norm.
+
+  **The picture.** The two parts say where a point of the plane is. Multiplying by a number turns the plane and stretches
+  it, i is the quarter turn, the conjugate is the mirror across the real line, and the squared norm is the squared distance
+  from 0.
+
+  **Why it is here.** Pages that need a complex number use this one, so what is proved about it on one page can be used on
+  every other. Some older pages still write out their own; moving them here is future work. It is one case of the pair on two
+  dials, `QuadraticPair` (page 0.1.9), whose product is this one at k = 0, d = 1. The operation on the complex plane, seen from the wall, is on the page `Topics/Lean_7_2_2__ComplexAnalysis`.
+
+  Known math throughout. Core Lean has no complex numbers. Mathlib's `Complex` is the case of real parts; the names `re` and
+  `im` are Mathlib's. Core Lean only: no `sorry`, no real numbers, no choice.
+-/
+import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+
+namespace CircleOp
+
+/-- A complex number by its two parts: ⟨a, b⟩ is a + b·i. -/
+structure ComplexNumber (R : Type) where
+  /-- The real part. -/
+  re : R
+  /-- The imaginary part, the number in front of i. -/
+  im : R
+deriving DecidableEq, Repr
+
+namespace ComplexNumber
+
+/-- Two complex numbers with the same two parts are equal. -/
+@[ext] theorem ext {R : Type} {x y : ComplexNumber R} (same_re : x.re = y.re) (same_im : x.im = y.im) : x = y := by
+  cases x; cases y; dsimp only at same_re same_im; subst same_re; subst same_im; rfl
+
+variable {R : Type} [Lean.Grind.CommRing R]
+
+/-! ## The operations -/
+
+/-- The number 1. -/
+def one : ComplexNumber R := ⟨1, 0⟩
+/-- The number 0. -/
+def zero : ComplexNumber R := ⟨0, 0⟩
+/-- The wall of dial 1: the number −1. -/
+def wall : ComplexNumber R := ⟨-1, 0⟩
+/-- **The imaginary unit** i = ⟨0, 1⟩: the quarter turn's image of 1. -/
+def imaginaryUnit : ComplexNumber R := ⟨0, 1⟩
+/-- The sum, part by part. -/
+def add (z w : ComplexNumber R) : ComplexNumber R := ⟨z.re + w.re, z.im + w.im⟩
+/-- The difference, part by part. -/
+def sub (z w : ComplexNumber R) : ComplexNumber R := ⟨z.re - w.re, z.im - w.im⟩
+/-- The product, from i·i = −1: sizes multiply and turns add. -/
+def mul (z w : ComplexNumber R) : ComplexNumber R := ⟨z.re * w.re - z.im * w.im, z.re * w.im + z.im * w.re⟩
+/-- **Squared norm**, the squared length |z|² = re² + im². -/
+def squaredNorm (z : ComplexNumber R) : R := z.re * z.re + z.im * z.im
+
+/-! ## Two first facts -/
+
+/-- i · i = −1 with the wall written out: the quarter turn twice is the half turn. -/
+theorem mul_imaginaryUnit_imaginaryUnit_eq_wall : mul (imaginaryUnit : ComplexNumber R) imaginaryUnit = wall := by
+  apply ComplexNumber.ext <;> simp only [mul, imaginaryUnit, wall] <;> constructive_ring
+
+/-- Lengths multiply (Brahmagupta–Fibonacci two-square identity). -/
+theorem squaredNorm_mul (z w : ComplexNumber R) : squaredNorm (mul z w) = squaredNorm z * squaredNorm w := by
+  simp only [squaredNorm, mul]; constructive_ring
+
+/-! ## Complex numbers form a commutative ring
+
+The sums and products, with negation, numerals and powers, satisfy every ring law, so `ComplexNumber R` is a
+`Lean.Grind.CommRing` whenever `R` is: `z + w`, `z * w` and `constructive_ring` work on complex numbers as on any ring. Each
+law is the matching law of the parts. -/
+
+section Ring
+open Lean.Grind
+attribute [local instance] Semiring.natCast Ring.intCast
+
+instance : Add (ComplexNumber R) := ⟨add⟩
+instance : Mul (ComplexNumber R) := ⟨mul⟩
+instance : Neg (ComplexNumber R) := ⟨fun z => ⟨-z.re, -z.im⟩⟩
+instance : Sub (ComplexNumber R) := ⟨sub⟩
+instance : NatCast (ComplexNumber R) := ⟨fun n => ⟨n, 0⟩⟩
+instance : IntCast (ComplexNumber R) := ⟨fun i => ⟨i, 0⟩⟩
+instance (n : Nat) : OfNat (ComplexNumber R) n := ⟨⟨OfNat.ofNat n, 0⟩⟩
+/-- Whole powers by repeated products. -/
+def pow (z : ComplexNumber R) : Nat → ComplexNumber R
+  | 0 => one
+  | n + 1 => mul (pow z n) z
+instance : HPow (ComplexNumber R) Nat (ComplexNumber R) := ⟨pow⟩
+instance : SMul Nat (ComplexNumber R) := ⟨fun n z => mul (n : ComplexNumber R) z⟩
+instance : SMul Int (ComplexNumber R) := ⟨fun i z => mul (i : ComplexNumber R) z⟩
+
+/-- The real part of a sum. -/
+theorem re_add (z w : ComplexNumber R) : (z + w).re = z.re + w.re := rfl
+/-- The imaginary part of a sum. -/
+theorem im_add (z w : ComplexNumber R) : (z + w).im = z.im + w.im := rfl
+/-- The real part of a product. -/
+theorem re_mul (z w : ComplexNumber R) : (z * w).re = z.re * w.re - z.im * w.im := rfl
+/-- The imaginary part of a product. -/
+theorem im_mul (z w : ComplexNumber R) : (z * w).im = z.re * w.im + z.im * w.re := rfl
+
+/-- **Complex numbers are a commutative ring** whenever their parts are: every law is the parts' law. -/
+instance instCommutativeRing : CommRing (ComplexNumber R) where
+  add_zero z := ComplexNumber.ext (by show z.re + 0 = z.re; constructive_ring) (by show z.im + 0 = z.im; constructive_ring)
+  add_comm z w := ComplexNumber.ext (by show z.re + w.re = w.re + z.re; constructive_ring) (by show z.im + w.im = w.im + z.im; constructive_ring)
+  add_assoc z w u := ComplexNumber.ext (by show z.re + w.re + u.re = z.re + (w.re + u.re); constructive_ring)
+    (by show z.im + w.im + u.im = z.im + (w.im + u.im); constructive_ring)
+  mul_assoc z w u := ComplexNumber.ext
+    (by show (z.re * w.re - z.im * w.im) * u.re - (z.re * w.im + z.im * w.re) * u.im =
+          z.re * (w.re * u.re - w.im * u.im) - z.im * (w.re * u.im + w.im * u.re); constructive_ring)
+    (by show (z.re * w.re - z.im * w.im) * u.im + (z.re * w.im + z.im * w.re) * u.re =
+          z.re * (w.re * u.im + w.im * u.re) + z.im * (w.re * u.re - w.im * u.im); constructive_ring)
+  mul_one z := ComplexNumber.ext (by show z.re * 1 - z.im * 0 = z.re; constructive_ring) (by show z.re * 0 + z.im * 1 = z.im; constructive_ring)
+  one_mul z := ComplexNumber.ext (by show 1 * z.re - 0 * z.im = z.re; constructive_ring) (by show 1 * z.im + 0 * z.re = z.im; constructive_ring)
+  left_distrib z w u := ComplexNumber.ext
+    (by show z.re * (w.re + u.re) - z.im * (w.im + u.im) = (z.re * w.re - z.im * w.im) + (z.re * u.re - z.im * u.im); constructive_ring)
+    (by show z.re * (w.im + u.im) + z.im * (w.re + u.re) = (z.re * w.im + z.im * w.re) + (z.re * u.im + z.im * u.re); constructive_ring)
+  right_distrib z w u := ComplexNumber.ext
+    (by show (z.re + w.re) * u.re - (z.im + w.im) * u.im = (z.re * u.re - z.im * u.im) + (w.re * u.re - w.im * u.im); constructive_ring)
+    (by show (z.re + w.re) * u.im + (z.im + w.im) * u.re = (z.re * u.im + z.im * u.re) + (w.re * u.im + w.im * u.re); constructive_ring)
+  zero_mul z := ComplexNumber.ext (by show 0 * z.re - 0 * z.im = 0; constructive_ring) (by show 0 * z.im + 0 * z.re = 0; constructive_ring)
+  mul_zero z := ComplexNumber.ext (by show z.re * 0 - z.im * 0 = 0; constructive_ring) (by show z.re * 0 + z.im * 0 = 0; constructive_ring)
+  pow_zero _ := rfl
+  pow_succ _ _ := rfl
+  ofNat_succ n := ComplexNumber.ext (Semiring.ofNat_succ n) (by show (0 : R) = 0 + 0; constructive_ring)
+  neg_add_cancel z := ComplexNumber.ext (by show -z.re + z.re = 0; constructive_ring) (by show -z.im + z.im = 0; constructive_ring)
+  sub_eq_add_neg z w := ComplexNumber.ext (by show z.re - w.re = z.re + -w.re; constructive_ring) (by show z.im - w.im = z.im + -w.im; constructive_ring)
+  neg_zsmul i z := ComplexNumber.ext
+    (by show ((-i : Int) : R) * z.re - 0 * z.im = -((i : R) * z.re - 0 * z.im); rw [Ring.intCast_neg]; constructive_ring)
+    (by show ((-i : Int) : R) * z.im + 0 * z.re = -((i : R) * z.im + 0 * z.re); rw [Ring.intCast_neg]; constructive_ring)
+  zsmul_natCast_eq_nsmul n z := ComplexNumber.ext
+    (by show ((n : Int) : R) * z.re - 0 * z.im = (n : R) * z.re - 0 * z.im; rw [Ring.intCast_natCast])
+    (by show ((n : Int) : R) * z.im + 0 * z.re = (n : R) * z.im + 0 * z.re; rw [Ring.intCast_natCast])
+  intCast_ofNat n := ComplexNumber.ext (Ring.intCast_ofNat n) rfl
+  intCast_neg i := ComplexNumber.ext (Ring.intCast_neg i) (by show (0 : R) = -0; constructive_ring)
+  mul_comm z w := ComplexNumber.ext (by show z.re * w.re - z.im * w.im = w.re * z.re - w.im * z.im; constructive_ring)
+    (by show z.re * w.im + z.im * w.re = w.re * z.im + w.im * z.re; constructive_ring)
+  ofNat_eq_natCast n := ComplexNumber.ext (Semiring.ofNat_eq_natCast n) rfl
+
+/-- **Complex conjugate**: the mirror across the real line, ⟨re, −im⟩.
+    Plain words: flip the picture top to bottom; the real line stays put.
+    Formal: conjugate ⟨a, b⟩ = ⟨a, −b⟩. Standard terms: complex conjugation (z̄, z*). -/
+def conjugate (z : ComplexNumber R) : ComplexNumber R := ⟨z.re, -z.im⟩
+
+/-- A real number as a complex number, ⟨r, 0⟩. -/
+def ofReal (r : R) : ComplexNumber R := ⟨r, 0⟩
+
+/-- A number times its mirror is its squared size, a real number: z·z̄ = |z|². -/
+theorem mul_conjugate_eq_ofReal_squaredNorm (z : ComplexNumber R) : z * conjugate z = ofReal (squaredNorm z) := ComplexNumber.ext
+  (by show z.re * z.re - z.im * -z.im = z.re * z.re + z.im * z.im; constructive_ring)
+  (by show z.re * -z.im + z.im * z.re = 0; constructive_ring)
+
+/-- Mirroring twice gives the number back. -/
+theorem conjugate_conjugate (z : ComplexNumber R) : conjugate (conjugate z) = z := ComplexNumber.ext rfl (by show -(-z.im) = z.im; constructive_ring)
+
+/-- The mirror of a product is the product of the mirrors. -/
+theorem conjugate_mul (z w : ComplexNumber R) : conjugate (z * w) = conjugate z * conjugate w := ComplexNumber.ext
+  (by show z.re * w.re - z.im * w.im = z.re * w.re - -z.im * -w.im; constructive_ring)
+  (by show -(z.re * w.im + z.im * w.re) = z.re * -w.im + -z.im * w.re; constructive_ring)
+
+/-- The mirror of a sum is the sum of the mirrors. -/
+theorem conjugate_add (z w : ComplexNumber R) : conjugate (z + w) = conjugate z + conjugate w := ComplexNumber.ext rfl
+  (by show -(z.im + w.im) = -z.im + -w.im; constructive_ring)
+
+/-- The quarter turn squares to −1 in the ring's own notation: i·i = −1. -/
+theorem imaginaryUnit_mul_self_eq_neg_one : (imaginaryUnit : ComplexNumber R) * imaginaryUnit = -1 := ComplexNumber.ext
+  (by show (0 : R) * 0 - 1 * 1 = -1; constructive_ring) (by show (0 : R) * 1 + 1 * 0 = -0; constructive_ring)
+
+/-- Every complex number is its real part plus i times its imaginary part: z = re + i·im. -/
+theorem eq_ofReal_add_imaginaryUnit_mul (z : ComplexNumber R) : z = ofReal z.re + imaginaryUnit * ofReal z.im := ComplexNumber.ext
+  (by show z.re = z.re + (0 * z.im - 1 * 0); constructive_ring)
+  (by show z.im = 0 + (0 * 0 + 1 * z.im); constructive_ring)
+end Ring
+
+end ComplexNumber
+end CircleOp
