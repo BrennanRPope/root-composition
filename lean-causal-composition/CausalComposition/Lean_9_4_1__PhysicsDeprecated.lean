@@ -110,7 +110,7 @@ deprecated_alias AlgebraicJoint.MR.smul := CircleOp.TwoByTwoMatrix.smul since "2
 deprecated_alias AlgebraicJoint.MR.det := CircleOp.TwoByTwoMatrix.determinant since "2026-12-26"
 deprecated_alias AlgebraicJoint.MR.num := CircleOp.TwoByTwoMatrix.scalar since "2026-12-26"
 deprecated_alias AlgebraicJoint.MR.det_mul := CircleOp.TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants since "2026-12-26"
-deprecated_alias AlgebraicJoint.MR.smul_mul_smul := AlgebraicJoint.smul_mul_smul since "2026-12-26"
+deprecated_alias AlgebraicJoint.MR.smul_mul_smul := CircleOp.TwoByTwoMatrix.smul_mul_smul since "2026-12-26"
 
 -- CausalComposition.Topics.Lean_3_4_2__QuantumAction
 deprecated_alias QuantumAction.M2 := CircleOp.TwoByTwoMatrix on Moves.Fraction since "2026-12-26"
@@ -201,6 +201,15 @@ deprecated_alias CircleOp.ReflectionPositivity.mul4 := CircleOp.TwoByTwoMatrix.m
 
 -- CausalComposition.Topics.Lean_4_4_29_32_1_4__OwnZeroTick
 deprecated_alias OwnZeroTick.turnMul := CircleOp.TwoByTwoMatrix.mul on Int since "2026-12-26"
+
+-- CausalComposition.Topics.Biology.Lean_8_2_1__MolecularBiology
+deprecated_alias MolecularBiology.tr_swap := MolecularBiology.trace_swap since "2026-12-26"
+deprecated_alias MolecularBiology.zb_tr := MolecularBiology.trace_zb since "2026-12-26"
+deprecated_alias MolecularBiology.zb_det := MolecularBiology.determinant_zb since "2026-12-26"
+
+-- Facts about the matrix alone, now beside the shared matrix
+deprecated_alias AlgebraicJoint.smul_mul_smul := CircleOp.TwoByTwoMatrix.smul_mul_smul since "2026-12-26"
+deprecated_alias ReadingsFromCore.commutator_trace_zero := CircleOp.TwoByTwoMatrix.trace_mul_sub_mul_eq_zero since "2026-12-26"
 
 /-! ## The 1.0 rename -/
 

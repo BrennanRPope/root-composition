@@ -5,23 +5,27 @@ It reads the change between a base and a head commit and runs nothing from it. A
     reworded, or what one rests on);
   - changes VERSION;
   - loses a result: a Lean fact, a claim, a proof-index row or a page. A fact that got a new name in docs/naming/renames.tsv
-    isn't lost, if the row is true. One whose repeat stays is, since which proof to keep is a choice;
+    isn't lost, if the row is true. Nor is a repeat, when docs/naming/repeats.tsv names the fact that stays and the review
+    says of it, in the words of confirmed() below, that it says the same or more. Its proof-index row may go with it;
   - touches how changes are reviewed or merged.
 It goes by names: a weaker statement under a kept name, a fact made private, or a claim's row that says something else gets
 past it, and so does a decision that is only in words. The review reads for those.
 
     python3 tools/maintainer_call.py                          # this branch against origin/main
     python3 tools/maintainer_call.py --base A --head B
+    python3 tools/maintainer_call.py --review review.json     # with what that review confirms
 """
 import argparse
 import csv
 import io
+import json
 import os
 import re
 import subprocess
 import sys
-from collections import Counter
+from collections import Counter, namedtuple
 
+import lean_packages
 import names
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,6 +38,14 @@ MERGE_PATH = (".github/", "docs/REVIEW.md", "docs/GOVERNANCE.md", "tools/auto_me
 TABLES = (("docs/claims.csv", "id", ",", "claim"), ("docs/supporting-claims.tsv", "id", "\t", "supporting claim"),
           ("docs/proof-index.tsv", "id", "\t", "proof"), ("docs/TREE.tsv", "code", "\t", "page"))
 RENAMES = "docs/naming/renames.tsv"
+REPEATS = "docs/naming/repeats.tsv"
+PROOFS = "docs/proof-index.tsv"
+# Where the fact that stays may be, for each side the dropped one can come from: a place that can be cited from there and that
+# holds the same bar. Not every topic file is built, and the Mathlib edition uses real numbers and choice.
+KEEPERS = {"math": ("math",), "physics": ("math", "physics"), "topics": ("math", "physics"), "mathlib": ("mathlib",)}
+Repeat = namedtuple("Repeat", "dropped file stays stays_in")        # two facts by full name, each with its Lean file
+SENTENCE = "Repeat: `{0.dropped}` in `{0.file}` is covered by `{0.stays}` in `{0.stays_in}`, assumptions included."
+CONFIRMED = re.compile("(?:[-*] )?" + re.sub(r"\\\{0\\\.\w+\\\}", "([^`]+)", re.escape(SENTENCE)))
 
 
 def on_merge_path(path):
@@ -64,16 +76,15 @@ def rows_at(ref, path, separator):
     return list(csv.DictReader(io.StringIO(text, newline=""), delimiter=separator, quoting=quoting))
 
 
+def side_of(path):
+    """The package a file is in, or "topics" for one outside the packages."""
+    return {folder: side for side, (folder, _) in names.LISTS.items()}.get(path.split("/")[0], "topics")
+
+
 def facts_at(ref, paths):
-    """How often each (side, full name) is a theorem in these Lean files. A file outside the packages has the side "topics"."""
-    folders = {folder: side for side, (folder, _) in names.LISTS.items()}
-    found = Counter()
-    for path in paths:
-        side = folders.get(path.split("/")[0], "topics")
-        for d in names.read(names.plain(text_at(ref, path)), side, path):
-            if d["kind"] == "fact":
-                found[side, d["full"]] += 1
-    return found
+    """How often each (side, full name) is a theorem in these Lean files."""
+    return Counter((side_of(path), d["full"]) for path in paths
+                   for d in names.read(names.plain(text_at(ref, path)), side_of(path), path) if d["kind"] == "fact")
 
 
 def renamed_facts(base, head, lost, gained):
@@ -107,6 +118,76 @@ def lost_for_good(lost, gained, renamed):
     return out
 
 
+def citable_at(ref, path):
+    """The full names of the facts in a Lean file that other files can cite: the private ones are left out."""
+    text = names.plain(text_at(ref, path))
+    lines = text.split("\n")
+    return {d["full"] for d in names.read(text, side_of(path), path) if d["kind"] == "fact"
+            and "private" not in re.split(r"\b(?:theorem|lemma)\s", "\n".join(lines[d["line"] - 1:d["line"] + 9]), maxsplit=1)[0].split()}
+
+
+def in_library(path):
+    """Whether a file is one of a package's own modules, not a test or a tool beside them."""
+    packages = (*lean_packages.PACKAGES.values(), ("lean-library-mathlib", "FusedAlgebra"))
+    return path.startswith(tuple(f"{folder}/{root}/" for folder, root in packages))
+
+
+def repeats_named(main, base, head):
+    """The repeats that this change takes out, from the rows it adds to docs/naming/repeats.tsv, where a row is true: the
+    dropped fact was in its file and is gone from it, and the one that stays is in its own file, in a library that KEEPERS
+    allows, before and after. Main still has that file as it was when the branch began: it may have dropped or reworded the
+    fact meanwhile, and what a statement says can also hang on the lines above it."""
+    older, found = rows_at(base, REPEATS, "\t"), []
+    for r in rows_at(head, REPEATS, "\t"):
+        if r in older:
+            continue
+        row = Repeat(r["dropped"], r["from"], r["stays"], r["in"])
+        side = side_of(row.file)
+        if side_of(row.stays_in) not in KEEPERS[side] or not in_library(row.stays_in):
+            continue
+        if not facts_at(base, [row.file])[side, row.dropped] or facts_at(head, [row.file])[side, row.dropped]:
+            continue
+        if text_at(base, row.stays_in) == text_at(main, row.stays_in) and all(row.stays in citable_at(ref, row.stays_in) for ref in (base, head)):
+            found.append(row)
+    return found
+
+
+def confirmed(review):
+    """The repeats that a review's text confirms: the lines that are exactly SENTENCE, right under the two that open a review and
+    before anything else. Nothing above them can make them a quotation, code or a list of what is not confirmed."""
+    found = set()
+    for line in review.split("\n")[2:]:
+        if m := CONFIRMED.fullmatch(line.rstrip(" \r")):
+            found.add(Repeat(*m.groups()))
+        elif line.strip():
+            break
+    return found
+
+
+def went_with_repeats(row, repeats, main, base, head):
+    """Whether a proof-index row that is gone went with its proof: every fact it names was dropped from its file as one of
+    these repeats, and the index has, for the same claim, a row for the fact that stays, here and on main."""
+    def named(r):
+        return [n.strip() for n in (r.get("lean") or "").split(",") if n.strip()]
+
+    def says(name, full):       # the index gives a fact's name without its namespace, or with a part of it
+        return full == name or full.endswith("." + name)
+
+    def listed(ref, fact):      # a row may name several files, with ; between them
+        return any(r["claim"] == row["claim"] and fact.stays_in in re.split(r"\s*;\s*", r["file"])
+                   and any(says(n, fact.stays) for n in named(r)) for r in rows_at(ref, PROOFS, "\t"))
+
+    gone = {r.dropped: r for r in repeats if r.file == row.get("file")}
+    if not gone or not named(row) or row.get("form") != "lean":       # a row for a proof on a page too would lose that one
+        return False
+    here = [full for _, full in facts_at(base, [row["file"]])]
+    for name in named(row):
+        facts = [full for full in here if says(name, full)]
+        if not facts or not all(full in gone and listed(head, gone[full]) and listed(main, gone[full]) for full in facts):
+            return False
+    return True
+
+
 def rewords_axioms(base, head, renamed):
     """Whether the axioms' page says something else, beyond the new names of renamed facts where it quotes them as code."""
     text = text_at(base, AXIOMS)
@@ -121,14 +202,20 @@ def first_three(items):
     return ", ".join(items[:3]) + (f" and {len(items) - 3} more" if len(items) > 3 else "")
 
 
-def reasons(base, head):
-    """Why the change from base to head waits for the maintainer, one line each. An empty list: it doesn't."""
-    base = git("merge-base", base, head).strip()
+def reasons(main, head, said=frozenset()):
+    """Why the change that head makes to main waits for the maintainer, one line each. An empty list: it doesn't.
+    said: the repeats that its review confirms."""
+    base = git("merge-base", main, head).strip()
     paths = git("diff", "--name-only", "--no-renames", "-z", base, head).split("\0")[:-1]
     lean = [p for p in paths if p.endswith(".lean")]
     before, after = facts_at(base, lean), facts_at(head, lean)
     lost, gained = before - after, after - before
     renamed = renamed_facts(base, head, lost, gained)
+    repeats, unsaid = [], []
+    for r in sorted(dict.fromkeys(repeats_named(main, base, head)), key=lambda r: r not in said):     # one row for one lost fact
+        if lost[side_of(r.file), r.dropped] > 0:
+            lost[side_of(r.file), r.dropped] -= 1
+            (repeats if r in said else unsaid).append(r)
     out = []
     if AXIOMS in paths and rewords_axioms(base, head, renamed):
         out.append(f"it changes what the axioms' page says ({AXIOMS})")
@@ -136,10 +223,13 @@ def reasons(base, head):
         out.append("it changes VERSION")
     if gone := lost_for_good(lost, gained, renamed):
         out.append(f"it takes away Lean facts ({first_three(gone)})")
+    if unsaid:
+        out.append(f"it takes away repeats that the review doesn't confirm ({first_three([r.dropped for r in unsaid])})")
     for path, column, separator, what in TABLES:
         if path in paths:
             left = {r[column] for r in rows_at(head, path, separator)}
-            if gone := [r[column] for r in rows_at(base, path, separator) if r[column] not in left]:
+            if gone := [r[column] for r in rows_at(base, path, separator) if r[column] not in left
+                        and not (path == PROOFS and went_with_repeats(r, repeats, main, base, head))]:
                 out.append(f"it takes a {what} out of {path} ({first_three(gone)})")
     if touched := [p for p in paths if on_merge_path(p)]:
         out.append(f"it changes how changes are reviewed or merged ({first_three(touched)})")
@@ -150,14 +240,23 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--base", default="origin/main")
     ap.add_argument("--head", default="HEAD")
+    ap.add_argument("--review", help="a review as JSON, with its text in `body`")
     a = ap.parse_args()
-    found = reasons(a.base, a.head)
+    said = set()
+    if a.review:
+        with open(a.review, encoding="utf-8") as f:
+            said = confirmed(json.load(f)["body"])
+    found = reasons(a.base, a.head, said)
     if found:
         print("This change waits for the maintainer:")
         for why in found:
             print("  - " + why)
     else:
         print("Nothing here waits for the maintainer.")
+    if unsaid := [r for r in repeats_named(a.base, git("merge-base", a.base, a.head).strip(), a.head) if r not in said]:
+        print("A review confirms a repeat, once both statements have been compared, with this line right under its two opening ones:")
+        for r in unsaid:
+            print("  " + SENTENCE.format(r))
 
 
 if __name__ == "__main__":

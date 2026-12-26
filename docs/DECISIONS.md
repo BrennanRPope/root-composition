@@ -187,6 +187,11 @@ within each group last. Changes to the axioms and core results have their own lo
   to the axioms or core results, to the version or to the path to main, and changes that take a result away, still wait for the
   maintainer ([what waits](REVIEW.md#what-waits-for-the-maintainer)). Reason: the review and the checks settle whether an
   ordinary change is right, and waiting for a second yes only held it up; the changes that wait are choices, not checks.
+- **A confirmed repeat may go without waiting** (Dec 26, 2026). A fact that says what another one says is taken out with no
+  second yes, when the change names the fact that stays and the review confirms, one by one, that it says the same or more,
+  assumptions included ([how](REVIEW.md#a-repeat-that-is-taken-out)). Its proof-index row goes with it. Anything else that is
+  taken away still waits. Reason: one proof per fact is already the rule, and whether two statements say the same is something a
+  review can settle.
 - **Releases** (Dec 15, 2026). Axiom changes go to main when ready, with no version change. A new version is released
   only for a result worth announcing, and only by the maintainer; each version should stand on its own as finished
   work, with open leads marked as future work.

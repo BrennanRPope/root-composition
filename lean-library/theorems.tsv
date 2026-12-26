@@ -120,7 +120,6 @@ FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.transfer3
 FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.zero_add'	
 FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.zero_circ	
 FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano	CircFound.FusedPeano.zero_sadd	
-FusedAlgebra.Foundations.Lean_0_1_1__Independence	CircFound.Independence.Mat.ext'	propext
 FusedAlgebra.Foundations.Lean_0_1_1__Independence	CircFound.Independence.Tri.ext'	propext
 FusedAlgebra.Foundations.Lean_0_1_1__Independence	CircFound.Independence.int_group	propext
 FusedAlgebra.Foundations.Lean_0_1_1__Independence	CircFound.Independence.no_M1	propext
@@ -230,7 +229,6 @@ FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.flipLetter_flipLetter
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.hollowLoop_not_shrinkable	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.hollowLoop_shrinks_when_filled	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.letterValue_cancel	propext
-FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.matrixCirc_assoc	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.normOnDials_aggregateState	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.palindromePoly_eq_trace	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.palindromePoly_neg_one	propext
@@ -256,7 +254,6 @@ FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.wordValue_eq_of_cancelEq
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.wordValue_eq_of_edgeHomotopic	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.wordValue_pushLetter	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.wordValue_reduceWord	propext
-FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.zero_matrixCirc	propext
 FusedAlgebra.Foundations.Lean_0_4_3__RungOneLineage	RungOneLineage.circ_eq_unified_circ	
 FusedAlgebra.Foundations.Lean_0_4_3__RungOneLineage	RungOneLineage.circ_fadd_distrib_from_unified	propext
 FusedAlgebra.Foundations.Lean_0_4_3__RungOneLineage	RungOneLineage.circ_sAdd_distrib_from_unified	propext
@@ -5085,10 +5082,10 @@ FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.two_rebits
 FusedAlgebra.Topics.Lean_3_2_10__CoinRule	CoinRule.coin_forces_dial_zero	propext
 FusedAlgebra.Topics.Lean_3_2_10__CoinRule	CoinRule.coin_rule_iff	propext
 FusedAlgebra.Topics.Lean_3_2_10__CoinRule	CoinRule.tsallis_breaks_coin_rule	propext, Quot.sound
-FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.Mat2.ext'	
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.cayley_hamilton	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.colourings_on_wall	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.cycle_chromatic	propext
+FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.determinant_ringT	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.edge_gas	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.edge_gas_free	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.edge_gas_hardcore	propext
@@ -5101,8 +5098,6 @@ FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.odd_ring_vanishes_on_wall	propex
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.parity_never_zero	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.pentagon_count	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.pottsRing_lift	propext
-FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.ringT_det	propext
-FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.ringT_tr	
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.ring_at_parity	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.ring_at_q2_even	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.ring_disc	propext
@@ -5116,6 +5111,7 @@ FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.ring_zero_at_q2_odd	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.ring_zero_family	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.square_count	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.tr_odd_pow_zero	propext
+FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.trace_ringT	
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.triangle_count	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.triangle_disc	propext
 FusedAlgebra.Topics.Lean_5_2_3__LeeYang	LeeYang.triangle_disc_nonpos	propext
@@ -5555,7 +5551,9 @@ FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.rationalRo
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.rationalRotation.two_mul_add_mul_self_add_mul_self_eq_zero	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.rationalRotation_eq	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.rationalRotation_eq_one_add_circDifference	propext
+FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.smul_mul_smul	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.trace_add	propext
+FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.trace_mul_sub_mul_eq_zero	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.transpose_one_add_smul_mul_self	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.zero_circ	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	LinearAlgebraCirc.M3.Dk_hom	propext
@@ -5960,7 +5958,6 @@ FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.mul_im'
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.mul_re'	
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Eis.ext'	
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.I_mul_I	propext
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Mob.ext'	
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.UnitCircle.ext	
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.UnitCircle.inv_inv	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.UnitCircle.inv_mul_cancel	propext

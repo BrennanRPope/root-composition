@@ -7,7 +7,8 @@ How decisions are made in this project, and who makes them.
 Brennan Pope ([BrennanRPope](https://github.com/BrennanRPope)) started the project and is its maintainer. The maintainer decides:
 
 - **What merges.** An ordinary change goes into main by itself once CI and its review pass. A change to the axioms or core
-  results, the version, or the path to main, and one that takes a result away, waits for the maintainer
+  results, the version, or the path to main, and one that takes a result away, waits for the maintainer. A repeat may go without waiting when the review confirms
+  that the fact that stays says the same or more
   ([what waits](REVIEW.md#what-waits-for-the-maintainer)).
 - **What counts as a result.** A page's status mark (W, O, S or X; [TREE.md](TREE.md)), what joins the "What's here that could help
   mathematicians" catalogue, and which leads clear the five boxes in [LEADS.md](LEADS.md) for the README.

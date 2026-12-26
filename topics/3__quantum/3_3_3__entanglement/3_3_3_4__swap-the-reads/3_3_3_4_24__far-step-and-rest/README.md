@@ -39,7 +39,7 @@ That is why a clock facing a coasting clock can carry a rest, and an arrow can't
 
 **"A clock goes on as it went" is not a third assumption.** It comes out of own zero and own motion, which are axioms.
 
-**What the trade gives up.** Ensemble additivity speaks of averages over many runs. The hidden order here speaks of single values on a record. [3.3.3.4.22](../3_3_3_4_22__hidden-order-and-averages/README.md) proves a bridge for a clock's tick, with one condition: the order has to be hidden on the numbers that the pull acts on, and the averages are of counts of steps. Hidden on single readings only, it leaves the averages free.
+**What the trade gives up.** Ensemble additivity speaks of averages over many runs. The hidden order here speaks of single values on a record. [3.3.3.4.22](../3_3_3_4_22__hidden-order-and-averages/README.md) proves that bridge for a clock's tick, with one condition: the order has to be hidden on the averages themselves, since they are the numbers the pull acts on. The averages are taken over counts of steps. Hidden on single readings only, it leaves the averages free.
 
 **Two readings hold up the arrows half, so what would it take to derive one?**
 - *The far step that adds* needn't be put in as such. **Half a clock's tick is enough:** if the far strand takes the mirror inside its cell ([3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md)), where some stays and some is passed on, and the same is written in either order, then the shares are fixed and no rest is left (`shares_without_rest_when_trades_with_far_mirror`).
