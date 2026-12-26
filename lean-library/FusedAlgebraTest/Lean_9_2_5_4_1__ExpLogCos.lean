@@ -75,6 +75,7 @@ private def halvingFromTheFifth : Nat → Fraction
 -- exp (−1) starts with eight, 1 − 1 + 1/2 − 1/6 + … − 1/5040, and the ends are the cuts from there on.
 #guard firstThree (exp (-1)) =
   [(1854 / 5040, 14833 / 40320), (133496 / 362880, 1334961 / 3628800), (14684570 / 39916800, 176214841 / 479001600)]
+#guard ((exp (-1 / 2)).lo 0, (exp (-1 / 2)).hi 0) = ((2329 / 3840, 27949 / 46080) : Fraction × Fraction)
 -- The two halves of exp, each asked by name. The second takes the number without its minus sign.
 #guard firstThree (expOfNonneg (1 / 2) (by decide)) = [(13 / 8, 5 / 3), (79 / 48, 317 / 192), (211 / 128, 1583 / 960)]
 #guard ((expOfNonpos (1 / 2) (by decide)).lo 0, (expOfNonpos (1 / 2) (by decide)).hi 0) =
@@ -104,5 +105,7 @@ private def halvingFromTheFifth : Nat → Fraction
 -- cos 1 starts with two terms, 1 − 1/2, then adds 1/24, and so on. cos 0 has nothing to add first, so its first cut is empty.
 #guard firstThree (cos 1) =
   [(1 / 2, 13 / 24), (389 / 720, 21785 / 40320), (1960649 / 3628800, 258805669 / 479001600)]
+-- cos (3/2) starts with six, since 9/4 is rounded up to 3. The next one is 2187/8074035200.
+#guard ((cos (3 / 2)).lo 0, (cos (3 / 2)).hi 0) = ((3245071 / 45875200, 81590669 / 1153433600) : Fraction × Fraction)
 #guard ((cos (-1 / 2)).lo 0, (cos (-1 / 2)).hi 0) = ((7 / 8, 337 / 384) : Fraction × Fraction)
 #guard firstThree (cos 0) = [(0, 1), (1, 1), (1, 1)]
