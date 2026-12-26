@@ -27,6 +27,8 @@ def meet (first second : Nat) : Nat := 5 * first + second
 
 -- Cut 1 and 2 in every way: 1·22 + 5·8 + 2·17 + 6·3.
 #guard cutBoth (fun u v => 1 + digits u + 2 * digits v) (fun u v => 3 + 5 * digits u + 7 * digits v) [1] [2] = 114
+-- And 1, 3 against 2: 1·82 + 5·68 + 2·32 + 6·18 + 14·17 + 18·3.
+#guard cutBoth (fun u v => 1 + digits u + 2 * digits v) (fun u v => 3 + 5 * digits u + 7 * digits v) [1, 3] [2] = 886
 
 -- The walk goes right 5 and up 2 in all, with faces 8 and 30 on dial 2 (page 9.2.5.9.1): its slope is 1 in front, then twice each entry.
 #guard [[], [0], [1], [0, 1], [1, 0]].map ((layerAggregatesThroughCorners 2 walkCorner 3).slope 2) = [1, 10, 4, 16, 60]
