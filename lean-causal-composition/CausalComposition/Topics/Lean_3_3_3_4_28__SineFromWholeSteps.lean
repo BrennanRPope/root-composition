@@ -1,0 +1,169 @@
+/-
+  3.3.3.4.28 Does the sine come out as an average of whole steps?
+  ===============================================================
+
+  Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_28__sine-from-whole-steps/README.md, checks.py.
+  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
+
+  Many histories, each a clock on a dial that pulls by a whole number of gaps. The *mix* adds up the arrows of all histories, each with its share. Everything is grown by the total share, so there are no fractions.
+
+  1. `square_lost_by_mix_equal_spread`: what the mix loses of its squares is the spread between the histories' arrows, for any finite number of histories and any shares.
+  2. Relativity's job, `mix_of_pulled_and_coasting_hand_turns_by_sine_and_loses_link_cost`: some histories pull a clock by the whole gap, the others don't. The mix turns by the share times the sine of the gap, exactly, and the square it loses is the shares times the link's cost, one minus the cosine.
+  3. Quantum theory's job, `square_lost_by_mix_of_two_cells_equal_square_across`: a strand's tick makes the same mix of a cell and the next, and the square that the mix loses stands in the strand's across part.
+  4. `whole_pull_hides_order`: every single history hides which of two far-apart clocks ticked first.
+  5. `average_hand_does_not_fix_next_average`: the averages before and now don't say what the average will be next.
+-/
+import CausalComposition.Topics.Lean_3_3_3_4_27__HeldLength
+
+namespace SineFromWholeSteps
+
+open SinePullOnArrows (Reading)
+open FarStepAndRest AnyNumberOfSteps EvenHere SquaresHere OnlyTheRecordCounts WhyOnlyTheRecord TheTickMixesArrows HandsOnALine TotalOfClocks HeldLength
+
+variable {α κ C : Type}
+
+/-! ## 1. A mix, and what it loses -/
+
+section Mix
+variable [Entries α] [Entries κ]
+
+/-- The arrows of all histories added up, each with its share. -/
+def mix (share : α → Int) (arrow : α → κ → Int) : κ → Int := fun part => total fun a => share a * arrow a part
+
+theorem crossTotal_mix (share : α → Int) (arrow : α → κ → Int) (v : κ → Int) : crossTotal (mix share arrow) v = total fun a => share a * crossTotal (arrow a) v := by
+  show (total fun part => (total fun a => share a * arrow a part) * v part) = _
+  rw [show (fun part => (total fun a => share a * arrow a part) * v part) = fun part => total fun a => share a * (arrow a part * v part) from funext fun part => (Int.mul_comm _ _).trans ((total_times _ _).symm.trans (total_congr fun a => by constructive_ring)), total_swap]
+  exact total_congr fun a => total_times _ _
+
+/-- **What a mix loses is the spread.** Plain words: many histories each hold an arrow. Add the arrows up, each with its share. If all the arrows agree, nothing is lost. If they don't, the square of the sum falls short, and it falls short by just this much: take every pair of histories, square the distance between their two arrows, and add up, each pair with both its shares.
+
+*Shape:* arrows of one length laid tip to tail reach furthest when they all point one way. What they fall short by is measured by the straight lines between their tips. -/
+theorem square_lost_by_mix_equal_spread (share : α → Int) (arrow : α → κ → Int) :
+    2 * (total share * (total fun a => share a * crossTotal (arrow a) (arrow a)) - crossTotal (mix share arrow) (mix share arrow)) = total fun a => total fun b => share a * share b * crossTotal (fun part => arrow a part + -1 * arrow b part) fun part => arrow a part + -1 * arrow b part := by
+  have apart : ∀ a b, share a * share b * crossTotal (fun part => arrow a part + -1 * arrow b part) (fun part => arrow a part + -1 * arrow b part) = share a * crossTotal (arrow a) (arrow a) * share b + ((-2 * share a) * (share b * crossTotal (arrow b) (arrow a)) + share a * (share b * crossTotal (arrow b) (arrow b))) := fun a b => by
+    rw [crossTotal_add_add, crossTotal_comm (arrow a) fun part => -1 * _, crossTotal_mul_left, crossTotal_mul_left, crossTotal_comm (arrow b) fun part => -1 * _, crossTotal_mul_left]; constructive_ring
+  have inner : ∀ a, (total fun b => share a * share b * crossTotal (fun part => arrow a part + -1 * arrow b part) fun part => arrow a part + -1 * arrow b part) = total share * (share a * crossTotal (arrow a) (arrow a)) + (-2 * (share a * crossTotal (arrow a) (mix share arrow)) + (total fun b => share b * crossTotal (arrow b) (arrow b)) * share a) := fun a => by
+    rw [total_congr (apart a), total_add, total_add, total_times, total_times, total_times, ← crossTotal_mix, crossTotal_comm (mix share arrow)]; constructive_ring
+  rw [total_congr inner, total_add, total_add, total_times, total_times, total_times, ← crossTotal_mix]
+  constructive_ring
+
+end Mix
+
+/-- Two histories, or two kinds of history: what is lost is both shares times the square of the distance. -/
+theorem square_lost_by_mix_of_two [Entries κ] (stay go : Int) (first second : κ → Int) :
+    (stay + go) * (stay * crossTotal first first + go * crossTotal second second) - crossTotal (fun part => stay * first part + go * second part) (fun part => stay * first part + go * second part) = stay * go * crossTotal (fun part => first part + -1 * second part) fun part => first part + -1 * second part := by
+  let share : Bool → Int := fun b => if b then go else stay
+  let arrow : Bool → κ → Int := fun b => if b then second else first
+  have spread := square_lost_by_mix_equal_spread share arrow
+  have swapped : crossTotal (fun part => second part + -1 * first part) (fun part => second part + -1 * first part) = crossTotal (fun part => first part + -1 * second part) fun part => first part + -1 * second part := total_congr fun part => show (second part + -1 * first part) * (second part + -1 * first part) = (first part + -1 * second part) * (first part + -1 * second part) by constructive_ring
+  have none : ∀ v : κ → Int, crossTotal (fun part => v part + -1 * v part) (fun part => v part + -1 * v part) = 0 := fun v => (total_congr fun part => show (v part + -1 * v part) * (v part + -1 * v part) = 0 by constructive_ring).trans total_zero
+  have mixed : mix share arrow = fun part => stay * first part + go * second part := funext fun part => total_two _
+  rw [mixed, total_two, total_two, total_two, total_two, total_two] at spread
+  have shown : 2 * ((stay + go) * (stay * crossTotal first first + go * crossTotal second second) - crossTotal (fun part => stay * first part + go * second part) (fun part => stay * first part + go * second part)) = stay * stay * crossTotal (fun part => first part + -1 * first part) (fun part => first part + -1 * first part) + stay * go * crossTotal (fun part => first part + -1 * second part) (fun part => first part + -1 * second part) + (go * stay * crossTotal (fun part => second part + -1 * first part) (fun part => second part + -1 * first part) + go * go * crossTotal (fun part => second part + -1 * second part) fun part => second part + -1 * second part) := spread
+  rw [none, none, swapped] at shown
+  constructive_linarith
+
+/-! ## 2. Clocks: the sine, and its price -/
+
+/-- One arrow turned by another. -/
+def turned (u v : Bool → Int) : Bool → Int := fun part => if part then u false * v true + u true * v false else u false * v false - u true * v true
+
+/-- The same arrow mirrored: a turn the other way. -/
+def undone (u : Bool → Int) : Bool → Int := fun part => if part then -1 * u true else u false
+
+/-- The gap from one hand to another, as an arrow: its first part goes by the cosine, its second by the sine. -/
+def gapArrow (now beside : Bool → Int) : Bool → Int := turned (undone now) beside
+
+/-- How far an arrow stands to the side of another. -/
+def sideways (u v : Bool → Int) : Int := u false * v true - u true * v false
+
+/-- A clock that goes on as it went, before any pull. -/
+def goesOn (before now : Bool → Int) : Bool → Int := turned (turned now now) (undone before)
+
+/-- **A share of whole pulls turns a clock by the sine, and costs the link's cost.** Plain words: a clock goes on as it went. In some histories its neighbour pulls it by the whole gap, in the others not at all. Add up the hands of all histories. The sum stands to the side by the share that pulled times the sine of the gap, at every gap, though no history knows a sine. And the sum is shorter than hands that agree: its square falls short by both shares times one minus the cosine, which is what the clock net charges for a link.
+
+*Shape:* two hands of one length, some pointing here and some a gap further on. The sum lies on the straight line between them. Its height is the sine, and it dips below the circle as far as a chord does. -/
+theorem mix_of_pulled_and_coasting_hand_turns_by_sine_and_loses_link_cost {before now beside : Bool → Int} {size : Int} (now_length : crossTotal now now = size) (beside_length : crossTotal beside beside = size) (stay go : Int) :
+    let coasting := goesOn before now
+    let gap := gapArrow now beside
+    let hands : Bool → Int := fun part => stay * (size * coasting part) + go * turned coasting gap part
+    sideways coasting hands = go * (crossTotal coasting coasting * gap true) ∧
+      (stay + go) * (stay + go) * (size * size * crossTotal coasting coasting) - crossTotal hands hands = stay * go * (crossTotal coasting coasting * (2 * size * (size - gap false))) := by
+  intro coasting gap hands
+  have two : ∀ u : Bool → Int, crossTotal u u = u false * u false + u true * u true := fun u => total_two _
+  have gap_length : gap false * gap false + gap true * gap true = size * size := by
+    rw [two] at now_length beside_length
+    show (now false * beside false - -1 * now true * beside true) * (now false * beside false - -1 * now true * beside true) + (now false * beside true + -1 * now true * beside false) * (now false * beside true + -1 * now true * beside false) = size * size
+    rw [show size * size = (now false * now false + now true * now true) * (beside false * beside false + beside true * beside true) by rw [now_length, beside_length]]; constructive_ring
+  have pulled_length : crossTotal (turned coasting gap) (turned coasting gap) = size * size * crossTotal coasting coasting := by
+    rw [two, two, ← gap_length]
+    show (coasting false * gap false - coasting true * gap true) * (coasting false * gap false - coasting true * gap true) + (coasting false * gap true + coasting true * gap false) * (coasting false * gap true + coasting true * gap false) = _
+    constructive_ring
+  constructor
+  · rw [two]
+    show coasting false * (stay * (size * coasting true) + go * (coasting false * gap true + coasting true * gap false)) - coasting true * (stay * (size * coasting false) + go * (coasting false * gap false - coasting true * gap true)) = _
+    constructive_ring
+  · have lost := square_lost_by_mix_of_two stay go (fun part => size * coasting part) (turned coasting gap)
+    have unpulled_length : crossTotal (fun part => size * coasting part) (fun part => size * coasting part) = size * size * crossTotal coasting coasting := by rw [two, two]; constructive_ring
+    have cost : crossTotal (fun part => size * coasting part + -1 * turned coasting gap part) (fun part => size * coasting part + -1 * turned coasting gap part) = crossTotal coasting coasting * (2 * size * (size - gap false)) := by
+      rw [two, two]
+      show (size * coasting false + -1 * (coasting false * gap false - coasting true * gap true)) * (size * coasting false + -1 * (coasting false * gap false - coasting true * gap true)) + (size * coasting true + -1 * (coasting false * gap true + coasting true * gap false)) * (size * coasting true + -1 * (coasting false * gap true + coasting true * gap false)) = _
+      rw [show (coasting false * coasting false + coasting true * coasting true) * (2 * size * (size - gap false)) = (coasting false * coasting false + coasting true * coasting true) * (size * size - 2 * size * gap false + size * size) by constructive_ring]
+      rw [show (coasting false * coasting false + coasting true * coasting true) * (size * size - 2 * size * gap false + size * size) = (coasting false * coasting false + coasting true * coasting true) * (size * size - 2 * size * gap false + (gap false * gap false + gap true * gap true)) by rw [gap_length]]
+      constructive_ring
+    rw [pulled_length, unpulled_length, cost] at lost
+    rw [← lost]; constructive_ring
+
+/-- Turn every hand alike, and the gap is the same, grown by the turn's own size: the pull has a zero of its own. -/
+theorem gapArrow_turned (z now beside : Bool → Int) : gapArrow (turned now z) (turned beside z) = fun part => crossTotal z z * gapArrow now beside part := funext fun part => by
+  rw [show crossTotal z z = z false * z false + z true * z true from total_two _]
+  cases part
+  · show (now false * z false - now true * z true) * (beside false * z false - beside true * z true) - -1 * (now false * z true + now true * z false) * (beside false * z true + beside true * z false) = _ * (now false * beside false - -1 * now true * beside true)
+    constructive_ring
+  · show (now false * z false - now true * z true) * (beside false * z true + beside true * z false) + -1 * (now false * z true + now true * z false) * (beside false * z false - beside true * z true) = _ * (now false * beside true + -1 * now true * beside false)
+    constructive_ring
+
+/-! ## 3. A strand keeps what the mix loses -/
+
+/-- **What the mix loses, a strand keeps across.** Plain words: take a strand with nothing in its across parts and let it tick. Along, each cell gets a mix of itself and the next one, in shares k·k and m·m, just as a crowd of clocks would. That mix loses some of the square. In a strand the lost square isn't gone: it is the square of the across part next door, to the last whole number.
+
+*Shape:* the crowd only knows the point on the chord. The strand also knows how long the chord is, and writes that down at right angles. -/
+theorem square_lost_by_mix_of_two_cells_equal_square_across [Entries C] [DecidableEq C] (o : Row C) (k m : Int) {v : C × Bool → Int} (nothing_across : ∀ j, v (j, true) = 0) (j : C) :
+    let next := onArrows (lineTable o k m) v
+    next (j, false) = (k * k) * v (j, false) + (m * m) * v (o.next j, false) ∧
+      (k * k + m * m) * ((k * k) * (v (j, false) * v (j, false)) + (m * m) * (v (o.next j, false) * v (o.next j, false))) - next (j, false) * next (j, false) = next (o.next j, true) * next (o.next j, true) := by
+  intro next
+  have along : next (j, false) = (k * k) * v (j, false) + (m * m) * v (o.next j, false) := by
+    rw [show next (j, false) = _ from (line_table_is_the_tick o k m v j).1, nothing_across, nothing_across]; constructive_ring
+  have across : next (o.next j, true) = (k * m) * (v (o.next j, false) - v (j, false)) := by
+    rw [show next (o.next j, true) = _ from (line_table_is_the_tick o k m v (o.next j)).2, nothing_across, nothing_across, o.there j]; constructive_ring
+  refine ⟨along, ?_⟩
+  -- one number is an arrow with nothing in its second part
+  have lost := square_lost_by_mix_of_two (κ := Bool) (k * k) (m * m) (fun b => if b then 0 else v (j, false)) fun b => if b then 0 else v (o.next j, false)
+  unfold crossTotal at lost
+  rw [total_two, total_two, total_two, total_two] at lost
+  have shown : (k * k + m * m) * ((k * k) * (v (j, false) * v (j, false) + 0 * 0) + (m * m) * (v (o.next j, false) * v (o.next j, false) + 0 * 0)) - (((k * k) * v (j, false) + (m * m) * v (o.next j, false)) * ((k * k) * v (j, false) + (m * m) * v (o.next j, false)) + ((k * k) * 0 + (m * m) * 0) * ((k * k) * 0 + (m * m) * 0)) = (k * k) * (m * m) * ((v (j, false) + -1 * v (o.next j, false)) * (v (j, false) + -1 * v (o.next j, false)) + (0 + -1 * 0) * (0 + -1 * 0)) := lost
+  rw [along, across]
+  rw [show (k * m) * (v (o.next j, false) - v (j, false)) * ((k * m) * (v (o.next j, false) - v (j, false))) = (k * k) * (m * m) * ((v (j, false) + -1 * v (o.next j, false)) * (v (j, false) + -1 * v (o.next j, false)) + (0 + -1 * 0) * (0 + -1 * 0)) by constructive_ring, ← shown]
+  constructive_ring
+
+/-! ## 4. Every single history hides its order -/
+
+/-- One tick on the marks of a dial: go on as before, and add a whole number of gaps. -/
+def wholeTick (pull : Int) (w : Reading Unit → Int) : Int := 2 * w .now - w .before + pull * (w (.beside ()) - w .now)
+
+/-- **Every history hides its order,** whichever whole numbers of gaps it pulls by here and there. So what is counted over many histories hides it too. -/
+theorem whole_pull_hides_order (here there : Int) (T : Reading Unit → Reading Unit → Int) : wholeTick here (fun i => wholeTick there (T i)) = wholeTick there fun j => wholeTick here fun i => T i j := by
+  show 2 * (2 * T .now .now - T .now .before + there * (T .now (.beside ()) - T .now .now)) - (2 * T .before .now - T .before .before + there * (T .before (.beside ()) - T .before .now)) + here * ((2 * T (.beside ()) .now - T (.beside ()) .before + there * (T (.beside ()) (.beside ()) - T (.beside ()) .now)) - (2 * T .now .now - T .now .before + there * (T .now (.beside ()) - T .now .now))) =
+    2 * (2 * T .now .now - T .before .now + here * (T (.beside ()) .now - T .now .now)) - (2 * T .now .before - T .before .before + here * (T (.beside ()) .before - T .now .before)) + there * ((2 * T .now (.beside ()) - T .before (.beside ()) + here * (T (.beside ()) (.beside ()) - T .now (.beside ()))) - (2 * T .now .now - T .before .now + here * (T (.beside ()) .now - T .now .now)))
+  constructive_ring
+
+/-! ## 5. The average isn't a clock -/
+
+/-- **The average hand doesn't say where it goes next.** Plain words: two crowds of clocks with no pull at all. Added up, their hands agree before and agree now. One tick later their sums point opposite ways. So the average can't be a clock of its own. -/
+theorem average_hand_does_not_fix_next_average : ∃ before now before' now' : Bool → Bool → Int, (∀ a, crossTotal (before a) (before a) = 25 ∧ crossTotal (now a) (now a) = 25 ∧ crossTotal (before' a) (before' a) = 25 ∧ crossTotal (now' a) (now' a) = 25) ∧
+    (∀ part, mix (fun _ => 1) before part = mix (fun _ => 1) before' part ∧ mix (fun _ => 1) now part = mix (fun _ => 1) now' part) ∧
+    mix (fun _ => 1) (fun a => goesOn (before a) (now a)) false = 250 ∧ mix (fun _ => 1) (fun a => goesOn (before' a) (now' a)) false = -250 :=
+  ⟨fun a part => if part then 0 else if a then -5 else 5, fun a part => if part = a then 5 else 0, fun a part => if part then 0 else if a then -5 else 5, fun a part => if part = a then 0 else 5, by decide, by decide, by decide, by decide⟩
+
+end SineFromWholeSteps

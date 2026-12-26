@@ -11,6 +11,16 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 26, 2026
 
+### The clock net's sine is what many whole steps look like together
+
+- *The conjecture (not a result):* a clock pulls only in whole marks, and the smooth sine of the clock net is an average over many histories.
+- *Context:* a hand whose length is held can't feel a sine and hide its order ([3.3.3.4.27](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_27__held-length/README.md)), so the sine has to
+  be a summary of something finer, if it stays.
+- *Tried:* [3.3.3.4.28](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_28__sine-from-whole-steps/README.md). *Miss:* many dials that all pull by one whole number give whole marks again. *Miss:* averaged marks give a straight line.
+- *How it came out:* partly. Pull in a share of the histories, and the average hand turns by that share of the sine, for one tick. It loses length by the
+  link's cost, and fades. A strand's tick makes the same mix and keeps the loss in its across part (Lean).
+- *Known:* averages of random turns fade (dephasing).
+
 ### A clock's value now and before is the arrow
 
 - *The conjecture (not a result):* a clock and an arrow are one thing seen two ways. A strand's arrow is what neighbouring clocks show now
