@@ -41,7 +41,7 @@ So the sine and the cost of the clock net come out of one mix, one as its height
 
 ## 3. Tick after tick, it fades
 
-![Four dials. At first twelve orange hands reach the circle. After four ticks they are a little shorter than the grey ones. After eight they are less than half as long, and after twelve they are stubs near the middle](figures/ws2_the_average_fades.png)
+![Four dials. At first twelve orange hands, seven to be seen, reach the circle. After four ticks they are a little shorter than the grey ones. After eight they are less than half as long, and after twelve they are stubs near the middle](figures/ws2_the_average_fades.png)
 
 Twelve clocks in a ring, one link in ten pulling at each tick. After one tick the average hands are within a tenth of a degree of the clock net's and hardly shorter. After twelve ticks they have about an eighth of their length left, and they no longer point where the net's hands point.
 
@@ -108,6 +108,7 @@ Then came the plainest mix, pulled or not pulled, and the sine was there at once
 - *What is lost:* the length. By twice both shares times the link's cost, at one tick, and gentler pulls over more ticks don't avoid it in a trial.
 - *Tick after tick:* no. The average fades, and it doesn't say what comes next.
 - *Where the length could go:* into an across part, as in a strand. Proved for the strand's tick, and not tried for the clock net.
+- *Both sides:* the identity is read on each and needed by neither, so no shared piece is offered (section 5).
 - What was said beforehand held: a sine for one tick, and a length that can't be held.
 - *Put in by hand:* which histories pull; the share, a free number here, as the pull's strength was before; and that a history pulls by one whole gap or not at all. With other whole numbers in the mix other waves come in, unless they balance (W4).
 
