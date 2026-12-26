@@ -255,7 +255,7 @@ theorem eq_restAndShares_of_tradesWithFarRow {α : Type} [Entries α] [Decidable
   funext fun w => funext fun k => ((trades_with_far_row_if_and_only_if_rest_and_shares apart first_counts second_counts _).1 (hidden k)).2 w
 
 omit [Entries κ] in
-/-- **An arrow whose length is held reads one hand at most.** Plain words: write one new arrow from any number of hands, by a step that nobody can put before or after a step far away. If the new arrow has one length whatever the hands show, then for each hand the step either takes no notice of it, or takes notice of nothing else. A step that feels a neighbour as well as itself lets the length go.
+/-- **An arrow whose length is held reads one hand at most.** Plain words: write one new arrow from any number of hands, by a step that nobody can put before or after a far step that adds weighted pages. If the new arrow has one length whatever the hands show, then for each hand the step either takes no notice of it, or takes notice of nothing else. A step that feels a neighbour as well as itself lets the length go.
 
 *Shape:* what two hands add to the new arrow would have to stand at right angles whatever the hands show. One hand, turned all the way round, already points everywhere in the plane, so there is no direction left for a second. -/
 theorem one_hand_at_most_is_read_when_order_hidden_and_length_held {α : Type} [Entries α] [DecidableEq α] {weight : α → Int} {a b : α} (apart : a ≠ b) (first_counts : weight a ≠ 0) (second_counts : weight b ≠ 0) {f : (ι × Bool → Int) → Bool → Int} (hidden : ∀ part, TradesWithFarRow weight fun w => f w part) (held : LengthHeld f)
@@ -344,13 +344,10 @@ end Clocks
 section Strand
 variable [Entries C] [DecidableEq C]
 
-/-- **A strand's tick holds the total.** Plain words: the tick of 3.3.3.4.19 keeps the total of the squares over all the cells, whatever hands the cells show. (`line_turns` says it for arrows of any length.)
+/-- **A strand's tick holds the total.** Plain words: the tick of 3.3.3.4.19 keeps the total of the squares over all the cells, whatever hands the cells show. Its two numbers may be any but both nought. (`line_turns` says it for arrows of any length.)
 
 *Shape:* over the whole record the columns of the tick stand at right angles, and there are as many directions as columns, so all of them fit. -/
-theorem tick_of_strand_holds_total (o : Row C) {k m : Int} (stays : k ≠ 0) : LengthHeld (onArrows (lineTable o k m)) := by
-  have a := CircleOp.JetFields.sq_nonneg_int k
-  have b := CircleOp.JetFields.sq_nonneg_int m
-  have some : 0 < m * m + k * k := Int.lt_iff_le_and_ne.2 ⟨by constructive_linarith, fun none => Int.mul_ne_zero stays stays (Int.le_antisymm (by constructive_linarith) a)⟩
+theorem tick_of_strand_holds_total (o : Row C) {k m : Int} (some : 0 < m * m + k * k) : LengthHeld (onArrows (lineTable o k m)) := by
   have turned := line_turns o some
   have columns : ∀ x y, dot (fun z => lineTable o k m z x) (fun z => lineTable o k m z y) = ((m * m + k * k) * (m * m + k * k)) * still x y := fun x y => congrFun (congrFun turned.columns x) y
   have none : (total fun _ : C × Bool => (0 : Int)) = 0 := total_zero

@@ -694,6 +694,7 @@ looks
 loop
 loops
 loses
+lost
 low
 lower
 made
@@ -1074,6 +1075,7 @@ shrinks
 shuffle
 side
 sides
+sideways
 sigma
 sign
 signal
