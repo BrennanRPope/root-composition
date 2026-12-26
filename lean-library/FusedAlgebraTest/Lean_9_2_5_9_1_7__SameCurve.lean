@@ -57,7 +57,8 @@ example : ¬ EveryFineEnough fun n => n = 3 := fun ⟨start, always⟩ =>
 #guard [0, 1, 2, 3].map (fun t => (middlePart.stepsAt 2 t false, middlePart.stepsAt 2 t true)) =
   [(1 / 8, 9 / 64), (1 / 8, 11 / 64), (1 / 8, 13 / 64), (1 / 8, 15 / 64)]
 
--- Totals 0, 1, 4, 9: 1 is reached at stop 1 and 2 at stop 2, 4 exactly there too, 0 at once, and 100 never, which gives the last stop allowed.
+-- Totals 0, 1, 4, 9: 1 is reached at stop 1 and 2 at stop 2, 4 exactly there too, 0 at once, and 100 never,
+-- which gives the last stop allowed.
 #guard [0, 1, 2, 3].map (firstPast (fun t => (t : Fraction) * t) 1) = [0, 1, 1, 1]
 #guard [0, 1, 2, 3].map (firstPast (fun t => (t : Fraction) * t) 2) = [0, 1, 2, 2]
 #guard [0, 4, 100].map (firstPast (fun t => (t : Fraction) * t) · 3) = [0, 2, 3]
