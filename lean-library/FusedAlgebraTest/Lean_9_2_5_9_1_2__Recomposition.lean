@@ -10,23 +10,21 @@ open CircleOp Moves Moves.Layers Moves.Layers.LayerAggregates Moves.Limits.Brack
 /-! ## Known steps, on dial 2 -/
 
 /-- The steps 1, −1, 3, and then none. -/
-private def knownStep (t : Nat) : Int := [1, -1, 3].getD t 0
+private def stepSize (t : Nat) : Int := [1, -1, 3].getD t 0
 
 -- From 4: 1 + 4 + 2·4 = 13, −1 + 13 − 2·13 = −14 and 3 − 14 − 2·42 = −95. From 0: 1, −2 and −11.
-#guard [0, 1, 2, 3].map (recomposeFrom 2 knownStep 4) = [4, 13, -14, -95]
-#guard [0, 1, 2, 3].map (recomposeFrom 2 knownStep 0) = [0, 1, -2, -11]
+#guard [0, 1, 2, 3].map (recomposeFrom 2 stepSize 4) = [4, 13, -14, -95]
+#guard [0, 1, 2, 3].map (recomposeFrom 2 stepSize 0) = [0, 1, -2, -11]
 
-example : IsRecomposition 2 knownStep (fun t => [4, 13, -14, -95, 0].getD t 0) 3 := by unfold IsRecomposition; decide
+example : IsRecomposition 2 stepSize (fun t => [4, 13, -14, -95, 0].getD t 0) 3 := by unfold IsRecomposition; decide
 -- The next step is 0, so the place after −95 would be −95 again, not 0.
-example : ¬ IsRecomposition 2 knownStep (fun t => [4, 13, -14, -95, 0].getD t 0) 4 := by unfold IsRecomposition; decide
-example : ¬ IsRecomposition 1 knownStep (fun t => [4, 13, -14, -95, 0].getD t 0) 3 := by unfold IsRecomposition; decide
+example : ¬ IsRecomposition 2 stepSize (fun t => [4, 13, -14, -95, 0].getD t 0) 4 := by unfold IsRecomposition; decide
+example : ¬ IsRecomposition 1 stepSize (fun t => [4, 13, -14, -95, 0].getD t 0) 3 := by unfold IsRecomposition; decide
 
 /-! ## A walk with its start
 
-Right 2 and up 1, then left 1 and up 3, then right 4 and down 2, from the point 10, 20. Direction 0 is to the right, 1 is up. -/
-
-/-- The corners of the walk. -/
-private def walkCorner (t direction : Nat) : Int := (([[10, 20], [12, 21], [11, 24], [15, 22]].getD t []).getD direction 0)
+`walkCorner` goes right 2 and up 1, then left 1 and up 3, then right 4 and down 2, from the point 10, 20. Direction 0 is to the right, 1
+is up. -/
 
 /-- The whole walk on dial 2, its start kept. -/
 private def placedWalk : PlacedAggregates Int Nat := placedThroughCorners 2 walkCorner 3

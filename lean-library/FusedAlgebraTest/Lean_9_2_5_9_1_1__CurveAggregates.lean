@@ -9,10 +9,8 @@ open Moves Moves.Limits Moves.Limits.BracketConstructiveReals Moves.Layers Moves
 
 /-! ## A walk of three steps
 
-Right 2 and up 1, then left 1 and up 3, then right 4 and down 2, from the point 10, 20. Direction 0 is to the right, 1 is up. -/
-
-/-- The corners of the walk. -/
-private def walkCorner (t direction : Nat) : Int := (([[10, 20], [12, 21], [11, 24], [15, 22]].getD t []).getD direction 0)
+`walkCorner` goes right 2 and up 1, then left 1 and up 3, then right 4 and down 2, from the point 10, 20. Direction 0 is to the right, 1
+is up. -/
 
 -- The word is read last letter first. So 1, 0 is right and then up: 2·3 + 1·(−2) = 4, and 0, 1 is up and then right:
 -- 1·(−1) + 4·4 = 15.

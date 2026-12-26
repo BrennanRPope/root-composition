@@ -42,12 +42,11 @@ private def heightWithJump : Curve Bool (0 : Fraction) (2 + (5 + 1 - 5) + (2 + 1
 example : crossing.StandsStill false := fun t _ _ => by
   show (2 : Fraction) + 0 * (t - 5) = 2 + 0 * (5 - 5); constructive_ring
 -- In the whole height it stands still from time 2 to 3, and moves before and after.
-example : (heightWithJump.part (a' := 2) (b' := 3) (by decide) (by decide) (by decide)).StandsStill false := fun t after before => by
-  show (if t ≤ 2 + (5 + 1 - 5) then if t ≤ 2 then t else 2 + 0 * (t - 2 + 5 - 5) else _) = _
-  rw [ite_eq_left (show t ≤ 2 + (5 + 1 - 5) from before)]
-  by_cases atStart : t ≤ 2
-  · rw [ite_eq_left atStart, Std.le_antisymm atStart after]; decide
-  · rw [ite_eq_right atStart, show (2 : Fraction) + 0 * (t - 2 + 5 - 5) = 2 by constructive_ring]; decide
+example : (heightWithJump.part (a' := 2) (b' := 3) (by decide) (by decide) (by decide)).StandsStill false := fun t after before =>
+  show (if t ≤ 2 + (5 + 1 - 5) then if t ≤ 2 then t else 2 + 0 * (t - 2 + 5 - 5) else _) = _ from
+    (ite_eq_left (show t ≤ 2 + (5 + 1 - 5) from before)).trans
+      (if atStart : t ≤ 2 then (ite_eq_left atStart).trans (by rw [Std.le_antisymm atStart after]; decide)
+      else (ite_eq_right atStart).trans (by rw [show (2 : Fraction) + 0 * (t - 2 + 5 - 5) = 2 by constructive_ring]; decide))
 example : ¬ crossing.StandsStill true := fun h => absurd (h 6 (by decide) (by decide)) (by decide)
 example : ¬ fall.StandsStill false := fun h => absurd (h 3 (by decide) (by decide)) (by decide)
 
