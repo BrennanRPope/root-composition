@@ -166,7 +166,7 @@ splits at k = −1.*
 - Sugeno's λ-measure, μ(A ∪ B) = μA ∘λ μB for disjoint sets, is the dial with k = λ. **Normalisation pins k** (E1): Σg < 1
   gives λ > 0, where the Möbius masses λ^(|S|−1)∏g are all ≥ 0 (a belief function, E2); Σg > 1 gives −1 < λ < 0, where
   the masses change sign (the plausibility side, whose dual measure has weight −λ/(1 + λ) > 0, E3); Σg = 1 gives a
-  probability (E4). Lean: `aggregate_lift`, `lam_corners`, `lam_neg_one`, `no_norm_past_wall`, `dual_weight`.
+  probability (E4). Lean: `slope_of_circK_aggregate_equal_product_of_slopes`, `lam_corners`, `lam_neg_one`, `no_norm_past_wall`, `dual_weight`.
 - **The split at −1.** λ never reaches −1: the wall −1/λ must stay outside [0, 1]. The "or" laws of chances do the
   opposite: they need the wall inside [0, 1], at the cure share π = −1/k (`where-k-moves/`), so k ≤ −1. k = −1, the union
   rule, is the one value that is both.

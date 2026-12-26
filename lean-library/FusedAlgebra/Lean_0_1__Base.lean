@@ -243,7 +243,7 @@ structure Chain (A : Type) where
     It is the one word for composing a whole list. The older names are settings of it, each with a one-line bridge: a sum
     is the aggregate on dial 0 (`aggregate_zero_eq_sumL`; over 0, …, m − 1, `CircleOp.E.aggregate_zero_range_eq_rsum`), the plain
     circle fold is dial 1 (`aggregate_one_eq_foldCirc`), a power is n copies of one link (`aggregate_replicate_eq_wpow`), and 1
-    plus the aggregate on dial 1 is a product of 1 + x (`aggregate_lift`).
+    plus the aggregate on dial 1 is a product of 1 + x (`slope_of_circK_aggregate_equal_product_of_slopes`).
     Standard terms: fold, reduce (computer science); an aggregate such as `SUM` over a column (SQL); a finite product in a
     monoid (algebra; Mathlib `List.prod`); the composite of a transform stack (graphics). -/
 def Chain.aggregate {A : Type} (c : Chain A) : A := c.links.foldr c.operation c.identity
@@ -300,9 +300,9 @@ theorem aggregate_replicate_eq_wpow (k a : R) : ∀ n : Nat, (chain k (List.repl
   | n + 1 => by rw [List.replicate_succ, aggregate_cons, aggregate_replicate_eq_wpow k a n, circK_comm]; rfl
 
 /-- **The slope of an aggregate is the product of the slopes**: 1 + k·(x₁ ∘ₖ … ∘ₖ xₙ) = (1 + k·x₁)⋯(1 + k·xₙ). -/
-theorem aggregate_lift (k : R) : ∀ l : List R, 1 + k * (chain k l).aggregate = prodL (l.map fun x => 1 + k * x)
+theorem slope_of_circK_aggregate_equal_product_of_slopes (k : R) : ∀ l : List R, 1 + k * (chain k l).aggregate = prodL (l.map fun x => 1 + k * x)
   | [] => by rw [aggregate_nil]; show _ = (1 : R); constructive_ring
-  | a :: l => by rw [aggregate_cons, slope_of_circK_equal_product_of_slopes, aggregate_lift k l]; rfl
+  | a :: l => by rw [aggregate_cons, slope_of_circK_equal_product_of_slopes, slope_of_circK_aggregate_equal_product_of_slopes k l]; rfl
 
 /-- The whole is the first part ◯ the second part. -/
 theorem foldCirc_append (S T : List R) :
@@ -310,9 +310,9 @@ theorem foldCirc_append (S T : List R) :
   simp only [← aggregate_one_eq_foldCirc, ← circK_one]
   exact foldr_append_of_assoc (circK 1) 0 (circK_assoc 1) (fun a => (circK_comm 1 0 a).trans (circK_zero 1 a)) S T
 
-/-- The list lift: 1 + (x₁ ◯ … ◯ xₙ) = (1 + x₁)⋯(1 + xₙ). -/
+/-- The slope of an aggregate on dial 1 is the product of the slopes: 1 + (x₁ ◯ … ◯ xₙ) = (1 + x₁)⋯(1 + xₙ). -/
 theorem slope_of_circ_aggregate_equal_product_of_slopes (l : List R) : 1 + foldCirc l = prodL (l.map (fun x => 1 + x)) := by
-  have s := aggregate_lift 1 l
+  have s := slope_of_circK_aggregate_equal_product_of_slopes 1 l
   simp only [Semiring.one_mul, aggregate_one_eq_foldCirc] at s; exact s
 
 /-- Order never matters: any reshuffle gives the same aggregate. -/

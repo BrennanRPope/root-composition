@@ -42,7 +42,7 @@ open scoped CircleOp
 The core's facts about aggregates, read on a measure:
 
 - disjoint union: μ(A ∪ B) = μ(A) ◯ₖ μ(B) (`Moves.Borrowed.aggregate_append`);
-- the lift: 1 + λ·μ(A) = ∏ (1 + λ·gᵢ) (`CircleOp.aggregate_lift`);
+- the lift: 1 + λ·μ(A) = ∏ (1 + λ·gᵢ) (`CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`);
 - λ = 0 is an ordinary additive measure (`CircleOp.aggregate_zero_eq_sumL`). -/
 
 /-- λ·μ is the plain circle operation of the scaled densities λ·gᵢ. -/

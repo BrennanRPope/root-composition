@@ -140,7 +140,7 @@ variable {R : Type} [CommSemiring R]
     Settings of the relation:
     - a map through a chain (`map_aggregate`): the affine map of an aggregate is the composition of the links' affine maps
       (`Moves.Borrowed.fuse`), its slope is the product of the links' slopes
-      (`CircleOp.aggregate_lift`);
+      (`CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`);
     - a kept property (`Moves.Borrowed.guard_aggregate`): a slope above zero, off the wall, a chance staying in [0, 1];
     - a test (`Moves.Veneer.probe`): the aggregate lands on the wall exactly when a link does (yield zero product property
       of aggregate);

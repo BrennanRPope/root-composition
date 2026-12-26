@@ -51,8 +51,8 @@ STOP = re.compile(BEFORE +
                   r"macro|macro_rules|syntax|elab|notation|infix|infixl|infixr|set_option|deriving|#\w+)\b", re.M)
 
 
-def plain(text):
-    """The text without comments and strings, line breaks kept."""
+def plain(text, strings=False):
+    """The text without comments, and without what is inside strings unless they are asked for, line breaks kept."""
     out, i, depth, n = [], 0, 0, len(text)
     for m in re.finditer(r'/-|-/|--[^\n]*|"(?:[^"\\]|\\.)*"|\n', text):
         if m.start() < i:
@@ -70,7 +70,7 @@ def plain(text):
             if depth and t.startswith("--") and "-/" in t:      # a comment that closes on a line with --
                 depth -= 1
         elif t.startswith('"'):
-            out.append('""' + "\n" * t.count("\n"))
+            out.append(t if strings else '""' + "\n" * t.count("\n"))
     return "".join(out + ([] if depth else [text[i:n]]))
 
 
@@ -316,7 +316,8 @@ def tests(rows):
 
 
 HEADER = """# Names from before the naming rule (docs/NAMING-RULE.md), and what in them is still old: the name, the variables or both.
-# This list only shrinks. tools/names.py takes a line out once its name follows the rule; nothing adds one.
+# This list only shrinks. tools/names.py takes a line out once its name follows the rule. A line is added only for
+# a name main already had, when the check itself gets stricter, or for the old variables of a renamed name.
 """
 
 

@@ -204,7 +204,7 @@ facts below, which sit next to the moves (`Lean_9_2_5_9__ChainMoves.lean`), in t
 | About | Facts | Move |
 |---|---|---|
 | any operation | `list_fold_eq_aggregate_of_any_operation`, `map_aggregate_of_any_operation`, `aggregate_property_of_any_operation` | carry |
-| slopes of a chain | `aggregate_lift` | carry, with x ↦ 1 + k·x |
+| slopes of a chain | `slope_of_circK_aggregate_equal_product_of_slopes` | carry, with x ↦ 1 + k·x |
 | sums of a list | `map_sumL`, `sumL_map_add`, `sumL_map_mul`, `sumL_map_zero`, `sumL_map_one`, `sumL_swap` | regroup and carry, dial 0 |
 | products of a list | `map_prodL`, `prodL_append`, `prodL_map_mul`, `prodL_replicate`, `prodL_property`, `prodL_eq_zero_of_mem`, `mem_of_prodL_eq_zero` | carry, for multiplying |
 | powers on a dial | `wpow_add_copies`, `wpow_mul_copies`, `wpow_of_composition`, `wpow_of_zero`, `wpow_on_dial_zero` | regroup, equal links |

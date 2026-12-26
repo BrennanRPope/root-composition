@@ -164,7 +164,7 @@ REPO = {
     "docs/naming/words.txt": "over\nrange\nsum\n",
     "docs/naming/retired.tsv": "word\tuse\twhy\n",
     "docs/naming/pieces.tsv": "piece\tstands for\neq\t=\n",
-    "docs/naming/renames.tsv": "package\told\tnew\twhat it is\n",
+    "docs/naming/renames.tsv": "package\told\tnew\tdate\twhat it is\n",
     "tools/move_counts.py": "def register():\n    return []\n",
 }
 
@@ -256,7 +256,22 @@ class WholeScript(unittest.TestCase):
         self.write(OLD, "eq variables\nrsum name\ntwo name+variables\n")
         self.fails("two was not on this list before", "--base", "HEAD")
 
+    def test_the_base_is_judged_by_its_own_tests(self):
+        """The hypothesis h is one only since this change made Range a test, so the old name was fine before."""
+        lean = "def Range (n : Nat) : {} := p\ntheorem eq (h : Range 1) : 1 = 1 := p\n"
+        self.write(BASE, lean.format("Type"))
+        self.write(OLD, "")
+        self.commit()
+        self.write(BASE, lean.format("Prop"))
+        self.write(OLD, "eq variables\n")
+        self.assertEqual(self.run_tool("--check")[0], 0)
+        self.fails("eq was not on this list before", "--base", "HEAD")
+
     def test_one_name_in_two_files_of_a_package_fails(self):
+        self.write("lean-library/FusedAlgebraTest/New.lean", "structure Range where\n  sum : Nat\n")
+        self.write("lean-library/New.lean", "structure Range where\n  sum : Nat\n")
+        self.fails("\n1 things to put right")                       # said once, not again for each field
+        os.remove(os.path.join(self.root, "lean-library/New.lean"))
         self.write("lean-library/FusedAlgebraTest/New.lean", "def rsum (rsm : Nat) : Nat := rsm\n")
         self.fails("already declares this name")
         os.remove(os.path.join(self.root, "lean-library/FusedAlgebraTest/New.lean"))
@@ -286,7 +301,7 @@ class WholeScript(unittest.TestCase):
         self.assertEqual(self.run_tool("--check", "--base", "HEAD")[0], 0)
 
     def rename(self, old, new):
-        self.write("docs/naming/renames.tsv", REPO["docs/naming/renames.tsv"] + f"math\t{old}\t{new}\tx\n")
+        self.write("docs/naming/renames.tsv", REPO["docs/naming/renames.tsv"] + f"math\t{old}\t{new}\tDec 25, 2026\tx\n")
 
     def test_an_old_bad_name_cannot_become_a_new_bad_name(self):
         self.commit()

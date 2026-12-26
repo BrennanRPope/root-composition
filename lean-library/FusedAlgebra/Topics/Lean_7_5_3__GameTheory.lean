@@ -36,7 +36,7 @@ section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
 /-! The composite x₁ ◯ₖ x₂ ◯ₖ … ◯ₖ xₙ is the aggregate of the chain on dial k (`CircleOp.Chain.aggregate`, the base file).
-Its lift is the product of the lifts (`CircleOp.aggregate_lift`), and two lists run together compose
+Its lift is the product of the lifts (`CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`), and two lists run together compose
 (`Moves.Borrowed.aggregate_append`). -/
 
 /-! ## 2. Kelly betting -/
@@ -47,14 +47,14 @@ theorem kelly_compose (f r₁ r₂ : R) :
 
 /-- Many bets: wealth is 1 + f·(r₁ ◯_f r₂ ◯_f … ◯_f rₙ). -/
 theorem kelly_many (f : R) (rs : List R) :
-    prodL (rs.map (fun r => 1 + f * r)) = 1 + f * (chain f rs).aggregate := (aggregate_lift f rs).symm
+    prodL (rs.map (fun r => 1 + f * r)) = 1 + f * (chain f rs).aggregate := (slope_of_circK_aggregate_equal_product_of_slopes f rs).symm
 
 /-- In money terms the stakes' returns f·r combine by the circle operation plainly. -/
 theorem kelly_stake (f r₁ r₂ : R) : f * circK f r₁ r₂ = (f * r₁) ◯ (f * r₂) := circK_scale f r₁ r₂
 
 /-- Ruin is the wall: one outcome with f·r = −1 leaves nothing, whatever follows. -/
 theorem kelly_ruin (f r : R) (h : f * r = -1) (rs : List R) : 1 + f * (chain f (r :: rs)).aggregate = 0 := by
-  rw [aggregate_lift]; simp only [List.map, prodL]; rw [h]; constructive_arith
+  rw [slope_of_circK_aggregate_equal_product_of_slopes]; simp only [List.map, prodL]; rw [h]; constructive_arith
 
 /-! ## 3. Multiplicative weights: one round -/
 

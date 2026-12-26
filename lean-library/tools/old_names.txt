@@ -1,5 +1,6 @@
 # Names from before the naming rule (docs/NAMING-RULE.md), and what in them is still old: the name, the variables or both.
-# This list only shrinks. tools/names.py takes a line out once its name follows the rule; nothing adds one.
+# This list only shrinks. tools/names.py takes a line out once its name follows the rule. A line is added only for
+# a name main already had, when the check itself gets stricter, or for the old variables of a renamed name.
 AbstractAlgebra.CommGroupLaws name
 AbstractAlgebra.CommMonoidLaws name
 AbstractAlgebra.CommMonoidLaws.ident name
@@ -939,7 +940,6 @@ CircleOp.Toric.trans2_cocycle name
 CircleOp.aggregateState_det_zero name
 CircleOp.aggregateState_of_perm_append name+variables
 CircleOp.aggregateState_perm name+variables
-CircleOp.aggregate_lift name
 CircleOp.aggregate_of_perm_append name+variables
 CircleOp.aggregate_rest_eq_differenceOnDial name+variables
 CircleOp.aggregate_rest_eq_of_perm_append name+variables
