@@ -1,5 +1,6 @@
 # Names from before the naming rule (docs/NAMING-RULE.md), and what in them is still old: the name, the variables or both.
-# This list only shrinks. tools/names.py takes a line out once its name follows the rule; nothing adds one.
+# This list only shrinks. tools/names.py takes a line out once its name follows the rule. A line is added only for
+# a name main already had, when the check itself gets stricter, or for the old variables of a renamed name.
 AlgebraicJoint.M2 name
 AlgebraicJoint.M2.add variables
 AlgebraicJoint.M2.b name
@@ -1048,7 +1049,6 @@ HiddenOrderForcesAdding.hidden_order_forces_adding variables
 HiddenOrderForcesAdding.line_adds_iff name
 HiddenOrderForcesAdding.same_size_of_sum variables
 HiddenOrderForcesAdding.trading_places_hides variables
-HiddenOrderGivesThePull.coasting_gives_midpoints name
 HiddenOrderGivesThePull.hidden_order_gives_line variables
 HiddenOrderGivesThePull.larger_clock_hides name
 HoloGluing.conformal name

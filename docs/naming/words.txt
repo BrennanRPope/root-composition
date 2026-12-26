@@ -181,6 +181,7 @@ closes
 closing
 closure
 clusters
+coasting
 cocycle
 code
 coefficient
@@ -550,6 +551,7 @@ helicity
 helix
 here
 hidden
+hide
 hides
 high
 histories
@@ -788,6 +790,7 @@ normals
 north
 not
 nothing
+now
 nowhere
 null
 number

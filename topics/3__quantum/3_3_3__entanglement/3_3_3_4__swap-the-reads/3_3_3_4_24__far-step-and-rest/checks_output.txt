@@ -1,0 +1,7 @@
+PASS  W1 the far clock coasts: weights 2 and -1, total 1: of 3125 rules, 25 trade places, and they are the 25 straight lines, any rest
+PASS  W2 two pages added: weights 1 and 1, total 2: 5 trade places, the straight lines with no rest
+PASS  W3 three pages: weights 1, 1 and -1, total 1: 25 trade places, the straight lines with any rest again
+PASS  W4 one page is not enough: with one far page of weight 1 every rule trades places; with weight -1, 25 do and 20 of them are bent; so two weights have to count
+PASS  W5 a far mirror: a far strand that keeps some and passes some on leaves shares and no rest, for every strength counting by 3 and 5 (all rules) and by 7 (straight lines)
+PASS  W6 the whole clock: 27 pulls of a rest plus shares hide the order on 300 tables; cube, product of the gaps, odd or even and size don't
+6/6 pass
