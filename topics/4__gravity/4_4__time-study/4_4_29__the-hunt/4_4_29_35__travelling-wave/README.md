@@ -9,10 +9,10 @@
 > changing shape; "tore" means a link between two cells slipped by a whole turn. See
 > [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md).
 
-*Dec 2, 2026.* Brennan, Dec 2, 21:20: "I think particles are like waves on the lattice", then "A knotted wave", then
-"We should probably start with just solitions though ... See what [you] figure out". The open question it answers to is
+*Dec 2, 2026.* The conjecture: particles are like waves on the lattice, perhaps knotted
+waves. Plain solitons are the place to start. The open question it answers to is
 C99's (page [0.8](../../../../0__trunk/0_8__knock-out/README.md)): what makes a particle last? This page is the first
-step only: plain solitons on one row, no knots, no 2D or 3D. It changes no axiom. His hunch is logged in
+step only: plain solitons on one row, no knots, no 2D or 3D. It changes no axiom. The conjecture is logged in
 [INTUITIONS.md](../../../../../docs/INTUITIONS.md).
 
 Runs: [`runs.py`](runs.py) → [`runs_results.json`](runs_results.json), [`runs_output.txt`](runs_output.txt) (about

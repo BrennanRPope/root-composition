@@ -2,10 +2,10 @@
 
 **Tree [4.4.29.5-O](../../../../../docs/TREE.md)** · **forced fit** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 1, 2026, 17:55: "wow. I would actually want to try all three." This is the first of the three: can a
-> tangle's energy pull everything alike, never cancelling, the way gravity does? It follows the crowd test
-> ([4.4.29.4](../4_4_29_4__crowd-of-coils/README.md)), where the pull came out charge-like. No new claims: the physics
-> is known (Ginzburg–Landau vortices). Reading it as a test of gravity from the operation's coils is ours.
+> **Question (Dec 1, 2026).** This is the first of three tests: can a tangle's energy pull everything alike, never
+> cancelling, the way gravity does? It follows the crowd test ([4.4.29.4](../4_4_29_4__crowd-of-coils/README.md)),
+> where the pull came out charge-like. No new claims: the physics is known (Ginzburg–Landau vortices). Reading it
+> as a test of gravity from the operation's coils is ours.
 
 ## The result first
 
@@ -51,7 +51,7 @@ cancelling), have energy about 345. At distance 60 they thin the coils by 0.015,
 worth (0.125), and the thinning keeps falling as 1/r⁴. Newton's pull would be set by the clump's energy and add for
 every pair.
 
-## a follow-up question, answered as far as this goes
+## A follow-up question, answered as far as this goes
 
 **Can a tangle's energy pull everything alike?** Each tangle's surroundings do pull every other tangle alike, by sign
 (E1–E3). But the pull comes from the turning, not from the energy, so it cancels in a neutral crowd and fades fast

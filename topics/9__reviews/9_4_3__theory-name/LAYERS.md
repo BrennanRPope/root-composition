@@ -1,6 +1,6 @@
 # Two layers: Fused Hyperoperation Algebra under Root Composition Theory
 
-Decided by the maintainer, Nov 26, 2026 ("Set it up that way", answering whether Fused Hyperoperation Algebra can be its own thing that Affine Composition Theory relies on).
+Decided by the maintainer, Nov 26, 2026: Fused Hyperoperation Algebra is its own layer, and Affine Composition Theory relies on it.
 
 ## The split
 
@@ -15,7 +15,9 @@ The dependency runs one way only. Nothing in the algebra mentions shapes, dials 
 
 - The repo kept the name **fused-hyperoperation-algebra**, the algebra's name, until Nov 29, 2026, when the maintainer renamed it **affine-composition**, and on Dec 1, 2026 he renamed it **root-composition**.
 - The README presents both layers: the algebra first, then the theory built on it.
-- CITATION.cff and .zenodo.json were titled Fused Hyperoperation Algebra until Nov 29, 2026, when Brennan retitled them **Affine Composition Theory**; since Dec 1, 2026 they read **Root Composition Theory**. The version number follows the releases.
+- CITATION.cff and .zenodo.json were titled Fused Hyperoperation Algebra until Nov 29, 2026, when they were retitled
+  **Affine Composition Theory**; since Dec 1, 2026 they read **Root Composition Theory**. The version number follows the
+  releases.
 - Earlier names of the theory: Affine Composition Theory (Nov 26 to Dec 1), Hypercube Composition Theory (Nov 25), and Fused Mult-Add Algebra / Fused Hyperoperation Algebra for the whole project before that.
 
 ## Which topic folders sit where (first pass, by folder name; to be confirmed as the README is rebuilt)

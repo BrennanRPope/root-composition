@@ -10,9 +10,8 @@
 
 **open (Dec 1, 2026).** Written as the journey, misses included.
 
-The question: "can we add a dial that would allow us to view particles at the most infinite
-versus a coarser grain or a finer grain versus a coarser grain", tied to the same dial as Navier–Stokes (6.2.9 to
-6.2.9.2). Then "Yeah." to putting the theory's particles on that dial, finest grain to coarse.
+The question: can a dial let particles be viewed from the finest grain to the coarsest, tied to the same dial as Navier–Stokes (6.2.9 to
+6.2.9.2). The page puts the theory's particles on that dial.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **8 of 8 pass** in a tenth of a second
 (they read the saved runs, plus a small live check). Runs: [`runs.py`](runs.py) → [`runs_results.json`](runs_results.json),

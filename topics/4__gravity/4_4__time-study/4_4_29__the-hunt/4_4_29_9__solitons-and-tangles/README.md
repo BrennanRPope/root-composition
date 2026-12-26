@@ -2,12 +2,11 @@
 
 **Tree [4.4.29.9-O](../../../../../docs/TREE.md)** · **forced fit** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 5.4 (waves and solitons)
 
-> Brennan, Dec 1, 2026, 18:18: "Yeah, let's check it." His question: "solitons were something that we had found pretty
-> early on in our work as something that this law points to. So I'm curious if that's just a coincidence that we're
-> running into solitons again here, or if it's just that solitons are a pretty basic idea." The early page is
-> [5.4.1 Solitons on the rungs](../../../../5__fields/5_4_1__solitons-rungs/README.md) (KdV), with the pair weights of
-> [1.4.3](../../../../1__dials/1_4_3__corner-weights/) and [1.4.4](../../../../1__dials/1_4_4__cube-weights/).
-> No new claims: the physics is known.
+> **Question (Dec 1, 2026).** Solitons turned up early in this work as something the operation points to. Is it a
+> coincidence that they turn up again here, or are solitons just a basic idea? The early page is [5.4.1 Solitons on
+> the rungs](../../../../5__fields/5_4_1__solitons-rungs/README.md) (KdV), with the pair weights of
+> [1.4.3](../../../../1__dials/1_4_3__corner-weights/) and [1.4.4](../../../../1__dials/1_4_4__cube-weights/). No
+> new claims: the physics is known.
 
 ## The result first
 

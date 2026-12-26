@@ -88,33 +88,28 @@ one picture.
 
 ## How it came up
 
-On the call, after causal sets came up, the maintainer said (recorded): "that actually kind of ties back to that power set uh,
-partial power set idea we were looking at earlier ... the power set of everything is like this one power set and then
-the power set of these two particles might be its own ... if you start thinking about reality in terms of power sets and
-where to draw the line between sets ... that kind of yields some functions we might be able to have for this uh,
-toolkit." Also: "every particle ... is part of a lot of different sets", and reality as a distributed system, with causal
-consistency rather than a global clock. The call's assistant offered to tie the down-sets of a causal set to that idea;
-he said "Yeah, that'd be great."
+The question came up with causal sets. They tie back to the partial power set idea: the power set of everything is one
+power set, and the power set of two particles might be its own. Thinking of reality in terms of power sets, and of where
+to draw the line between sets, may yield functions for the toolkit. Every particle is part of many different sets, and
+reality looks like a distributed system, with causal consistency rather than a global clock. So the page ties the
+down-sets of a causal set to that idea.
 
-Then, while the work ran, he added three things:
+Three more points were added while the work ran:
 
 - "have we already looked at this in disguise? Because I feel like we're coming around to ... the same ideas ... from a
   different angle." (Answered in Step 2.)
 - "let's read that whole paper for Rideout and Sorkin to make sure. ... Sequential growth sounds awesome. It sounds
   exactly like what I believe it to be." Then: "we could at least compare them and see which one's more precise."
   (Step 4.)
-- Last, before dinner: "I was thinking maybe that their law is one step above mine cuz ... the randomness and all that
-  might show up the same, but I think there's a deterministic cause to the randomness ... it might not be a direct
-  comparison." (Step 5. This reframing turned out to be the right test.)
+- Last: their law may be one step above this one, since the randomness might show up the same, but with a
+  deterministic cause behind it, so it may not be a direct comparison. (Step 5. This reframing turned out to be the
+  right test.)
 
-After the first round, on another call, he said (recorded): "I think it looks random. but I think it's actually
-determinism underneath." Asked whether nature needs true randomness or randomness good enough to pass every test: "I
-think that's it. Randomness, uh, the latter." He said yes to testing a small-seed writer; to sweeping seed sizes 8, 16,
-32 and 64 bits ("you have to choose how big it is... how many different possibilities you want to have"); to a second
-version where "the seed might not be just a number, but rather a set of switches, like different configurations",
-perhaps "a function at its heart" ("instead of just having one number, it might be ... a few different ones. I don't
-know how many"); and to "an iterative approach and see which ones create the closest fit, and then kind of go from there
-and try again." (Step 7.)
+After the first round the conjecture was that the growth looks random but is determinism underneath, and that nature needs
+only randomness good enough to pass every test, not true randomness. That led to testing a small-seed writer; to sweeping
+seed sizes 8, 16, 32 and 64 bits (the size sets how many different possibilities there are); to a second version where
+the seed is not one number but a set of switches, like different configurations, perhaps a function at its heart; and to
+an iterative search that keeps the closest fit and tries again from there. (Step 7.)
 
 ## The steps, including the misses
 
@@ -124,7 +119,7 @@ A search of the repo for "power set", "partial", "subset" and "lattice" found tw
 [1.4.5](../../../1__dials/1_4_5__fractional-powerset/) (a *fractional* power set, a size between X and P(X), which is a
 different idea) and [1.4.6](../../../1__dials/1_4_6__fractional-powerset-dials/) (the power set with one dial per element,
 where each element takes part only partly). Nothing used "partial power set" for a slice of subsets. So the page builds
-from his words on the call. The closest earlier fact is 1.4.6's first finding: weigh each subset by the product of its
+from the idea as stated above. The closest earlier fact is 1.4.6's first finding: weigh each subset by the product of its
 members' dials, and the total is (1 + t₁)⋯(1 + tₙ) = 1 + (t₁ ∘ … ∘ tₙ).
 
 ### Step 2: the slice that keeps its past (B1), and what repeats
@@ -345,7 +340,7 @@ bits:
 | 2^22 | 8 to 20 | 22 and up |
 
 The edge is the line w = log₂(bits read): a w-bit writer passes until it has come round once and starts repeating.
-(Small seeds fail even before that: 14 bits fails at 2^14. A repeat is the giveaway, so Brennan's 8- and 16-bit seeds
+(Small seeds fail even before that: 14 bits fails at 2^14. A repeat is the giveaway, so the 8- and 16-bit seeds
 repeat long before a million bits are read, and the collision and byte tests see it.) The reference passed every run.
 The grown causal sets are much weaker tests: with 261,000 bits read, the seven statistics catch the 8-bit seed every
 time (p below 10⁻³⁷ in Q4). At 10 and 12 bits one seed in three shows a weak signal (p of 0.001 to 0.003), and from 14
@@ -366,7 +361,7 @@ starting point. Every one of the 2^s configurations was run, for s = 0 to 6:
 
 So the answer to "how few switches" is none. Looking random comes from the rule (every piece multiplies) and from room
 in the state (at least log₂ of what is read). The switches choose *which* random-looking universe, and their number is
-the number of universes, as Brennan put it: how many different possibilities you want.
+the number of universes: how many different possibilities you want.
 
 **the iterative search (Figure 5).** Score each setting by how far its seven causal-set statistics sit from the
 reference's (a χ² over the seven means; two independent random-looking streams score between 2 and 16.5, typically
@@ -401,7 +396,8 @@ pass, the causal-set statistics have nothing left to choose with.
   correlates with what experimenters will choose to measure, which is superdeterminism, built in from the start
   ('t Hooft's cellular automaton interpretation, 2016, is the known version). Passing statistical tests does not choose
   between them.
-- Brennan's "a function at its heart" fits the switches result: the configuration is the rule, and what makes it
+- The conjecture that there is a function at its heart fits the switches result: the configuration is the rule, and what
+  makes it
   random-looking is a property of the rule (every piece multiplies) plus room in the state.
 
 ## What this means
@@ -411,8 +407,9 @@ the geometry up to scale (Hawking–Malament). Through it, three of our earlier 
 different sides: 1.4.6's count, 4.4.21's label invariance and 4.4.20's missing arrow are all "the operation is the rule for
 what is side by side". Order needs the full family of lines y = mx + b.
 
-On Rideout and Sorkin: Brennan's "one step above" is right in a precise sense. Their dice can be exactly the coarse view of
-a deterministic writer made of operation steps, so his deterministic cause is allowed. What it costs is the honest part: the
+On Rideout and Sorkin: the conjecture that this work sits one step above theirs is right in a precise sense. Their dice
+can be exactly the coarse view of
+a deterministic writer made of operation steps, so a deterministic cause is allowed. What it costs is the honest part: the
 seed must hold as much information as everything it grows, the writer must be chaotic, and inside their framework
 determinism can't live in the order itself. A deterministic cause becomes a *theory* only if it is short: a small rule,
 a simple seed, and a rule for where each element is born. That is the open target, and this page doesn't reach it.

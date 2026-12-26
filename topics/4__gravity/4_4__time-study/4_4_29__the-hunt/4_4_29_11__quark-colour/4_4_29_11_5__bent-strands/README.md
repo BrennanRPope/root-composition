@@ -2,8 +2,7 @@
 
 **Tree [4.4.29.11.5-O](../../../../../../docs/TREE.md)** · open · **forced fit** · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../../README.md) › [4.4.29.11 quark colour](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 2, 2026, 12:20 (his time), "Yes", to: "Should I try bent or looped strands next to see if a string
-> forms? It's a longer, full 3D run."
+> **Question (Dec 2, 2026).** With bent or looped strands, does a string form? This is a longer, full 3D run.
 
 **Result.** Only in a weak sense. In full 3D a strand can never end, so pulling the red strand away from green and
 blue drags out two legs as well as the part you pull. Every bit of red that is apart from its partners pays the same

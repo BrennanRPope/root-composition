@@ -4,9 +4,8 @@
 
 # Turns built by the operation: does axiom 7's reading also give axiom 6?
 
-> Brennan, Dec 3, 2026, 20:38 UTC: "Let's keep hammering away at the law from a purely mathematical approach. No
-> picture". At 20:53: "if we've identified something as central and not proven, I think we can just keep working on it
-> until we run into an answer." At 21:23, on axiom 7's note: "Just pick one, and I will be happy with it."
+> **Goal (Dec 3, 2026).** Keep working on the operation from a purely mathematical approach. What is central and
+> not proven stays open until there is an answer.
 
 **Round 2 (Dec 3): a clock's turn that comes home uses the value once (Lean), so axiom 6 follows from axiom 7's
 reading, a clock that comes home and one dial per cell, for values that never wrap round.**
@@ -51,8 +50,8 @@ Does the same reading, applied to the value itself, give axiom 6?
    value. The cube fails exactly here: its ticks give powers 3, 9, 27 and never come home. This needs values that never
    wrap round: on integers mod p the map m ↦ m^p is the identity, so a power can come home there.
 
-5. **Round 3: undoing is enough, and no time direction gives it** (`undone_turn_is_mult`; Dec 3, Brennan: "let's
-   look at that and see which piece of that is harder to show"). Does axiom 2's clock give finite order? Not quite: a
+5. **Round 3: undoing is enough, and no time direction gives it** (`undone_turn_is_mult`; Dec 3, on which piece
+   is harder to show). Does axiom 2's clock give finite order? Not quite: a
    clock that ticks by a step that isn't a whole fraction of a turn never comes home exactly. But Lean shows finite
    order is more than needed: if some change built by the operation undoes the turn, the turn uses the value once
    (degrees multiply, d·d′ = 1). A turn of finite order is undone by its remaining ticks, and with no time direction
@@ -69,9 +68,9 @@ Does the same reading, applied to the value itself, give axiom 6?
    7, so that route is circular. What's missing is a statement about time: every step can be run backward by a step
    the operation builds.
 
-7. **Round 5: smooth both ways, the wall included** (`steep_at_wall`, `no_smooth_undo`, `one_power_undo`; Dec 4,
-   03:26, Brennan: "Yes, let's just look at that", after saying squaring and cubing are so simple there should be a way
-   around them). Ask instead that a turn and its undo both be smooth at every value. A built turn is C·s^d on the slope
+7. **Round 5: smooth both ways, the wall included** (`steep_at_wall`, `no_smooth_undo`, `one_power_undo`; Dec 4, on the
+   conjecture that squaring and cubing are simple enough for there to be a way around them). Ask instead that a turn and
+   its undo both be smooth at every value. A built turn is C·s^d on the slope
    s = 1 + v. For d ≥ 2 it is flat at the wall s = 0 (v = −1), so near the wall it climbs C·s^d over a run of s and its
    undo is steeper than any bound: on rationals no undo has a bounded slope there (Lean), while a smooth undo would
    (its slope at the wall). For d = 1 the undo y ↦ y / C has slope 1 / C everywhere. So smooth both ways forces d = 1
@@ -90,9 +89,10 @@ Axiom 6 follows from axiom 7's reading plus one more plain reading: **a turn use
 turns are exactly the operation's own steps, on either side. This is the same shape as axiom 7's story: the bare laws
 leave room, and a reading of "nothing is made except by the operation" closes most of it. Whether "the value is used
 once" can itself be drawn from the axioms (for instance from a turn being the same at every size of value, or from a
-clock that ticks by one repeated step) is the open question. On the maintainer's approval (Dec 3, "Yes, reword them"),
-axiom 6's note on [AXIOMS.md](../../../../../../../docs/AXIOMS.md) now rests on this reading; its flag stands. On his "Swap it" (22:18) it
-now rests on round 2's instead: a turn has finite order (Tⁿ = id), values don't wrap round. On Dec 4, 03:19 ("we wanna have assumptions that require less") it rests on round 3's, the weaker one: a turn can be undone by a turn built by the operation, values don't wrap round.
+clock that ticks by one repeated step) is the open question. With the maintainer's approval (Dec 3),
+axiom 6's note on [AXIOMS.md](../../../../../../../docs/AXIOMS.md) now rests on this reading; its flag stands. Later the
+same day, again with the maintainer's approval, it was swapped, and it
+now rests on round 2's instead: a turn has finite order (Tⁿ = id), values don't wrap round. Since Dec 4, to assume less, it rests on round 3's, the weaker one: a turn can be undone by a turn built by the operation, values don't wrap round.
 
 ## Assumptions
 

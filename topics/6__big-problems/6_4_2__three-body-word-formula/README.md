@@ -94,7 +94,7 @@ We also made 30 new words, by splicing halves of catalog words in the same symme
 
 ## 6. Hyperspherical coordinates: the words' home, but nothing gets simpler
 
-The maintainer asked to try the problem on a hypersphere, in polar coordinates there. Once the centre of mass is taken out, three bodies in a plane are one point in four dimensions. Polar coordinates there split it into one size, the hyperradius R, and a direction on a 3-sphere. Forgetting the overall turn leaves Montgomery's shape sphere, where the three collisions are the punctures and the words come from (known). So this is the natural home for the words, and we rewrote our 66 polished orbits and Li and Liao's 695 in it.
+Does it help to put the problem on a hypersphere, in polar coordinates there? Once the centre of mass is taken out, three bodies in a plane are one point in four dimensions. Polar coordinates there split it into one size, the hyperradius R, and a direction on a 3-sphere. Forgetting the overall turn leaves Montgomery's shape sphere, where the three collisions are the punctures and the words come from (known). So this is the natural home for the words, and we rewrote our 66 polished orbits and Li and Liao's 695 in it.
 
 ![Six of our polished orbits: direction on the shape sphere and size over one period](figures/fig9-hyperspherical-orbits.png)
 
@@ -113,7 +113,7 @@ One useful thing did come out. On our 66 polished orbits the run law works on ev
 
 ## 7. Gluing three hyperspheres: only one way works, and it is the shape sphere
 
-The maintainer also asked whether gluing three hyperspheres together might help. The words are loops round the collision points, written in two letters, so a glued shape can only help if it has two independent loops. That decides it:
+Might gluing three hyperspheres together help? The words are loops round the collision points, written in two letters, so a glued shape can only help if it has two independent loops. That decides it:
 
 ![Ways of gluing three spheres, and which ones can hold the words](figures/fig11-gluing-spheres.png)
 

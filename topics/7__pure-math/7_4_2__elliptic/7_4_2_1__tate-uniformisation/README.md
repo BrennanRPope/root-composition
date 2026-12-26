@@ -6,7 +6,7 @@
 
 **What this is:** the plan for proving Tate's uniformisation (the Tate curve is the multiplicative group rolled up into a torus) with the circle operation doing real work in it, and its first step. Status: working. Step 1 and the operation's half of step 2 are built in Lean on main (Dec 15, 2026); steps 3 and 4 are future work. Parent: [Elliptic curves lead](../README.md). Lean: [`Lean_7_4_2_1__TateDifferential.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_7_4_2_1__TateDifferential.lean) (step 1), [`Lean_7_4_2_1__TateFormalLogarithm.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_7_4_2_1__TateFormalLogarithm.lean) (step 2, the operation's half), and the candidate field [`Lean_9_2_5_1__InvariantDerivative.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__InvariantDerivative.lean). The curve itself: [`MathlibCandidates/TateCurve.lean`](../../../../lean-library-mathlib/MathlibCandidates/TateCurve.lean).
 
-Started Dec 15, 2026, on the pick: "Let's start with the Tate curve."
+Started Dec 15, 2026, with the Tate curve as the first pick.
 
 ## The picture
 

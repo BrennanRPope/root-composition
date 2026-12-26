@@ -2,10 +2,10 @@
 
 **Tree [4.4.29.8-O](../../../../../docs/TREE.md)** · **forced fit** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 1, 2026, 18:16: "is it possible to look at the stretchiness of the the rope that makes up the tangles to
-> see if a stretchier rope might behave differently." It follows the particle list
+> **Question (Dec 1, 2026).** Does a stretchier rope make tangles behave differently? It follows the particle list
 > ([4.4.29.7](../4_4_29_7__particle-list/README.md)), whose miss was that nothing binds or sizes a particle. No new
-> claims: the physics is known (Ginzburg–Landau and the abelian Higgs model). Reading the pieces as the operation's is ours.
+> claims: the physics is known (Ginzburg–Landau and the abelian Higgs model). Reading the pieces as the operation's
+> is ours.
 
 ## The result first
 
@@ -67,7 +67,7 @@ either.
 
 ## What this means for the hunt
 
-- **Size: answered, with an input.** The width's stiffness sets a tangle's size, as Brennan guessed.
+- **Size: answered, with an input.** The width's stiffness sets a tangle's size, as conjectured.
 - **Binding: answered, with a bigger input.** Like tangles stick only once the links carry turns of their own. Those
   link turns are the operation's own elements, but putting them on every link is our choice, not forced by the operation. In
   physics this is the electromagnetic field coupled to the coils (the abelian Higgs model).
