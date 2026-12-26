@@ -124,7 +124,7 @@ work. Read for what CI can't see.
 13. **`VERSION` is unchanged,** unless the maintainer is making a release.
 14. **The rules guard themselves.** A change to `.github/workflows/`, to a check or its list of exceptions, or to this page
     says so in the pull request, and doesn't loosen a check or touch the `Fable review` mark unannounced.
-14. **What the script can't see goes to the maintainer.** Write `Maintainer's call:` and what it is for a kept name whose
+15. **What the script can't see goes to the maintainer.** Write `Maintainer's call:` and what it is for a kept name whose
     statement got weaker, a fact made private, a claim that now says less, a warning turned into a build failure, a check
     loosened outside `.github/`, a rule or a standing decision changed, or a lead or a page closed.
 
