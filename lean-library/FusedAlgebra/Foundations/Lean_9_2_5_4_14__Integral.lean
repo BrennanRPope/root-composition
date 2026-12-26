@@ -98,9 +98,8 @@ theorem rsum_pairs (g : Nat → α) : ∀ M, rsum g (2 * M) = rsum (fun k => g (
   eq_rsum (fun M => rsum g (2 * M)) _ rfl (fun M => by
     show rsum g (2 * M) + g (2 * M) + g (2 * M + 1) = _; constructive_ring) M
 
-/-- Adding the same c, m times, gives m · c. -/
-theorem rsum_const (c : α) : ∀ m, rsum (fun _ => c) m = (m : α) * c :=
-  rsum_of_constant c
+-- `rsum_const` (adding the same c, m times, gives m · c): same statement as `CircleOp.E.rsum_of_constant`,
+-- kept there (one proof per fact, Dec 25, 2026).
 
 end Generic
 
@@ -291,7 +290,7 @@ theorem two_leftSum_x_add_boxWidth (n : Nat) :
   have corner : ∀ k, k < boxCount n → (((k + 1 : Nat) : α) * boxWidth (0 : α) 1 n - (k : α) * boxWidth 0 1 n)
       * (((k + 1 : Nat) : α) * boxWidth 0 1 n - (k : α) * boxWidth 0 1 n) = boxWidth 0 1 n * boxWidth 0 1 n := fun k _ => by
     rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one]; constructive_ring
-  rw [rsum_congr _ under, rsum_congr _ corner, rsum_const, Semiring.natCast_zero] at f
+  rw [rsum_congr _ under, rsum_congr _ corner, rsum_of_constant, Semiring.natCast_zero] at f
   have s : leftSum (fun x : α => x) 0 1 n = rsum (fun k => boxWidth (0 : α) 1 n * boxPoint 0 1 n k) (boxCount n) := rfl
   rw [← s] at f
   generalize leftSum (fun x : α => x) 0 1 n = s at f ⊢

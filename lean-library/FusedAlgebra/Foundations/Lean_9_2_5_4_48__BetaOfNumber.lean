@@ -158,9 +158,9 @@ theorem far_shell_le (k : Nat) (hx : 0 < (2:α) ^ (k + 1)) (hxy : (2:α) ^ (k + 
   have h2u : 0 < 2 * u := by constructive_linarith
   let E : α := expTerm (((k:α) + 1) * (1/2) * σ) 2
   -- the corner of the box: rising at the right end, falling at the left end
-  have corner : mul (powOfNumber ((2:α) ^ (k + 1 + 1)) (lt_le_trans hx hxy) A)
+  have corner : mul (powOfNumber ((2:α) ^ (k + 1 + 1)) (OrderedFieldFacts.lt_of_lt_of_le hx hxy) A)
       (betaFalling (add A B) hx) ≤ ofRat ((2:α) ^ K * u⁻¹ * E⁻¹) := by
-    have b1 : powOfNumber ((2:α) ^ (k + 1 + 1)) (lt_le_trans hx hxy) A ≈
+    have b1 : powOfNumber ((2:α) ^ (k + 1 + 1)) (OrderedFieldFacts.lt_of_lt_of_le hx hxy) A ≈
         mul (powOfNumber 2 h2 A) (powOfNumber u hu A) :=
       equal_trans (powOfNumber_base_eq (show (2:α) ^ (k + 1 + 1) = 2 * u by rw [OrderedFieldFacts.pow_succ]; constructive_linarith) _ h2u A)
         (GammaWithRate.powOfNumber_mul_base A h2 hu h2u)
@@ -177,7 +177,7 @@ theorem far_shell_le (k : Nat) (hx : 0 < (2:α) ^ (k + 1)) (hxy : (2:α) ^ (k + 
         (mul (ofRat u⁻¹) (powOfNumber u⁻¹ hu' (add A B))) ≈
         mul (powOfNumber 2 h2 A) (mul (ofRat u⁻¹) (mul (powOfNumber u hu A) (powOfNumber u⁻¹ hu' (add A B)))) := by
       bracket_ring
-    have s1 : mul (powOfNumber ((2:α) ^ (k + 1 + 1)) (lt_le_trans hx hxy) A) (betaFalling (add A B) hx) ≤
+    have s1 : mul (powOfNumber ((2:α) ^ (k + 1 + 1)) (OrderedFieldFacts.lt_of_lt_of_le hx hxy) A) (betaFalling (add A B) hx) ≤
         mul (mul (powOfNumber 2 h2 A) (powOfNumber u hu A)) (mul (ofRat u⁻¹) (powOfNumber u⁻¹ hu' (add A B))) :=
       le_of_equal_le (equal_refl _) (equal_refl _)
         (bracket_mul_le_mul_of_nonneg (expOfNumber_nonneg _) (betaFalling_nonneg _ hx) (le_of_equal_le (equal_refl _) b1 (le_refl _))

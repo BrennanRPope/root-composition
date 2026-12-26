@@ -189,10 +189,10 @@ theorem expOfNumber_le_inv_expTerm {X : Bracket 𝕜} {v : 𝕜} (hv : 0 < v) (h
 
 /-! ## log is rising, and log 2^k grows -/
 
-theorem log_mono {x y : 𝕜} (hx : 0 < x) (hxy : x ≤ y) : log x hx ≤ log y (lt_le_trans hx hxy) := by
+theorem log_mono {x y : 𝕜} (hx : 0 < x) (hxy : x ≤ y) : log x hx ≤ log y (OrderedFieldFacts.lt_of_lt_of_le hx hxy) := by
   apply le_of_zero_le_sub
   have hb := (yield_log_rise_between_inner_and_outer_box_areas hx hxy).1
-  have hy : 0 < y := lt_le_trans hx hxy
+  have hy : 0 < y := OrderedFieldFacts.lt_of_lt_of_le hx hxy
   have h0 : (0 : 𝕜) ≤ (y - x) * y⁻¹ :=
     yield_product_keeps_sign_above_zero .weak (by constructive_linarith)
       (yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hy))
@@ -338,7 +338,7 @@ theorem yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights {a b c :
 
 section Height
 
-theorem pos_of_ge {a t : 𝕜} (ha : 0 < a) (h : a ≤ t) : 0 < t := lt_le_trans ha h
+theorem pos_of_ge {a t : 𝕜} (ha : 0 < a) (h : a ≤ t) : 0 < t := OrderedFieldFacts.lt_of_lt_of_le ha h
 
 /-- t^s is rising in t for s ≥ 0. -/
 theorem pow_rises (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {x y : 𝕜} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) : powOfNumber x hx S ≤ powOfNumber y hy S :=
@@ -353,8 +353,8 @@ theorem fallingPart_nonneg {t : 𝕜} (ht : 0 < t) : ofRat (0 : 𝕜) ≤ fallin
 
 theorem fallingPart_falls {x y : 𝕜} (hx : 0 < x) (hxy : x ≤ y) : fallingPart y ≤ fallingPart x :=
   bracket_mul_le_mul_of_nonneg
-    (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (lt_le_trans hx hxy)))
-    (exp_neg_between_zero_and_two_over y (OrderedFieldFacts.le_of_lt (lt_le_trans hx hxy))).1
+    (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hx hxy)))
+    (exp_neg_between_zero_and_two_over y (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hx hxy))).1
     (fun _ => OrderedFieldFacts.inv_le_inv_of_le hx hxy) (exp_neg_antitone (OrderedFieldFacts.le_of_lt hx) hxy)
 
 /-- **Γ's height t^(s−1)·e^(−t) on [a, b], 0 < a**, as rising t^s times falling e^(−t)/t: one shape for every
@@ -374,7 +374,7 @@ def gammaPiece (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b : 𝕜} (ha
 /-- Pieces over touching intervals add up. -/
 theorem gammaPiece_join (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b c : 𝕜} (ha : 0 < a) (hab : a ≤ b) (hbc : b ≤ c) :
     gammaPiece S hS ha (OrderedFieldFacts.le_trans hab hbc) ≈
-      add (gammaPiece S hS ha hab) (gammaPiece S hS (lt_le_trans ha hab) hbc) :=
+      add (gammaPiece S hS ha hab) (gammaPiece S hS (OrderedFieldFacts.lt_of_lt_of_le ha hab) hbc) :=
   yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _ (fun _ _ _ => equal_refl _) (fun _ _ _ => equal_refl _)
 
 
@@ -611,7 +611,7 @@ theorem far_piece_le (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {K : Nat} 
     (hu0 : 0 < u) (hle : u ≤ u + 1) :
     gammaPiece S hS hu0 hle ≤ ofRat ((2:𝕜) ^ (K + 1) * (fact (K + 2) : 𝕜) * (u⁻¹ - (u + 1)⁻¹)) := by
   have hF : (0:𝕜) < (fact (K + 2) : 𝕜) := OrderedFieldFacts.natCast_pos.mpr (fact_pos (K + 2))
-  have hr := pow_le_whole_of_one_le S hK (lt_le_trans hu0 hle) (show 1 ≤ u + 1 by constructive_linarith)
+  have hr := pow_le_whole_of_one_le S hK (OrderedFieldFacts.lt_of_lt_of_le hu0 hle) (show 1 ≤ u + 1 by constructive_linarith)
   refine le_trans (rising_falling_area_at_most_corner_box (gammaShape S hS hu0 hle) (r := (u + 1) ^ K) hr
     (fallingPart_le_inv_expTerm hu0 (K + 2))) (fun _ => ?_)
   show _ ≤ _
@@ -708,7 +708,7 @@ structure ShellBounds (𝕜 : Type := Rat) [Field 𝕜] [LE 𝕜] [LT 𝕜] [Std
   piece : (x y : 𝕜) → 0 < x → x ≤ y → Bracket 𝕜
   piece_nonneg : ∀ x y hx hxy, ofRat (0 : 𝕜) ≤ piece x y hx hxy
   piece_join : ∀ {x y z : 𝕜} (hx : 0 < x) (hxy : x ≤ y) (hyz : y ≤ z),
-    piece x z hx (OrderedFieldFacts.le_trans hxy hyz) ≈ add (piece x y hx hxy) (piece y z (lt_le_trans hx hxy) hyz)
+    piece x z hx (OrderedFieldFacts.le_trans hxy hyz) ≈ add (piece x y hx hxy) (piece y z (OrderedFieldFacts.lt_of_lt_of_le hx hxy) hyz)
   piece_zero : ∀ x hx, piece x x hx OrderedFieldFacts.le_refl ≤ ofRat (0 : 𝕜)
   inner : Nat → 𝕜
   outer : Nat → 𝕜
@@ -722,7 +722,7 @@ structure ShellBounds (𝕜 : Type := Rat) [Field 𝕜] [LE 𝕜] [LT 𝕜] [Std
   farC_nonneg : 0 ≤ farC
   near_shell : ∀ k, piece (inner (k + 1)) (inner k) (inner_pos (k + 1)) (inner_succ_le k) ≤
     ofRat (nearC * (overNext k - overNext (k + 1)))
-  far_shell : ∀ k, piece (outer k) (outer (k + 1)) (lt_le_trans (inner_pos k) (inner_le_outer k)) (outer_le_succ k) ≤
+  far_shell : ∀ k, piece (outer k) (outer (k + 1)) (OrderedFieldFacts.lt_of_lt_of_le (inner_pos k) (inner_le_outer k)) (outer_le_succ k) ≤
     ofRat (farC * (overNext k - overNext (k + 1)))
 
 namespace ShellBounds
@@ -737,7 +737,7 @@ theorem outer_mono (j : Nat) : ∀ d, B.outer j ≤ B.outer (j + d)
   | 0 => OrderedFieldFacts.le_refl
   | d + 1 => OrderedFieldFacts.le_trans (outer_mono j d) (B.outer_le_succ (j + d))
 
-theorem outer_pos (j : Nat) : 0 < B.outer j := lt_le_trans (B.inner_pos j) (B.inner_le_outer j)
+theorem outer_pos (j : Nat) : 0 < B.outer j := OrderedFieldFacts.lt_of_lt_of_le (B.inner_pos j) (B.inner_le_outer j)
 
 /-- The band between the inner ends of steps j and j + d holds at most nearC · (1/(j+1) − 1/(j+d+1)). -/
 theorem near_band (j : Nat) : ∀ d, B.piece (B.inner (j + d)) (B.inner j) (B.inner_pos (j + d)) (B.inner_anti j d) ≤
@@ -1019,7 +1019,7 @@ theorem gamma_one_step_split (j : Nat) :
     (by rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_zero]; constructive_ring)
     (by simp only [outerEnd]; rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_zero]; constructive_ring)
     _ _ (fun t ht ht' => ?_)
-  exact equal_trans (pow_one_height (lt_le_trans α0 ht.1)) (equal_symm (t_form_one_height _ _ t ht'))
+  exact equal_trans (pow_one_height (OrderedFieldFacts.lt_of_lt_of_le α0 ht.1)) (equal_symm (t_form_one_height _ _ t ht'))
 
 /-- **Check: Γ(1) = 1.** The new Γ at s = 1 settles on the earlier t-form's value 0! = 1 (page 9.2.5.4.29). -/
 theorem gamma_of_number_at_one_equal_one :
@@ -1050,7 +1050,7 @@ theorem gamma_of_number_at_one_equal_one :
   have P0 : ofRat (0 : 𝕜) ≤ P := rising_falling_area_nonneg _
   have P1 : P ≤ ofRat (2 * (Moves.Limits.GammaTFormToInfinity.innerEnd j - innerEnd j)) :=
     area_le_one_box _ fun t ht => by
-      have t0 : 0 < t := lt_le_trans (innerEnd_pos j) ht.1
+      have t0 : 0 < t := OrderedFieldFacts.lt_of_lt_of_le (innerEnd_pos j) ht.1
       have b := exp_neg_between_zero_and_two_over t (OrderedFieldFacts.le_of_lt t0)
       have i : (1 + t)⁻¹ ≤ (1:𝕜)⁻¹ := OrderedFieldFacts.inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith)
       have i2 : (1:𝕜)⁻¹ = 1 := OrderedFieldFacts.inv_one
